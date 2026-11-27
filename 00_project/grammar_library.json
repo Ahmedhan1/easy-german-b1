@@ -2395,5 +2395,66 @@
    }
   ],
   "first_ep": 25
+ },
+ "konj1_redewiedergabe": {
+  "title_de": "Indirekte Rede mit Konjunktiv I: sei, habe",
+  "title_en": "Reported speech with Konjunktiv I (sei, habe, könne)",
+  "level_note": null,
+  "explanation": "In written German and in the news, reported statements often use the Konjunktiv I to show 'this is what others say': Manche sagen, Köln sei die freundlichste Stadt. The most common forms are er/sie/es sei (sein), habe (haben), könne (können), werde (werden) – formed from the infinitive stem + -e. In spoken German, people usually use the indicative (dass Köln … ist) or würde instead.",
+  "table": {
+   "head": [
+    "Infinitiv",
+    "Indikativ",
+    "Konjunktiv I (er/sie/es)"
+   ],
+   "rows": [
+    [
+     "sein",
+     "ist",
+     "sei"
+    ],
+    [
+     "haben",
+     "hat",
+     "habe"
+    ],
+    [
+     "können",
+     "kann",
+     "könne"
+    ],
+    [
+     "werden",
+     "wird",
+     "werde"
+    ],
+    [
+     "kommen",
+     "kommt",
+     "komme"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Er sagt, er habe keine Zeit.",
+   "Die Zeitung schreibt, der Zug sei ausgefallen.",
+   "Sie meint, sie könne morgen nicht kommen."
+  ],
+  "pitfall": "The Konjunktiv I does not mean the statement is false – it only marks that someone else said it. In everyday speech: Er sagt, dass er keine Zeit hat – perfectly correct.",
+  "quick_check": [
+   {
+    "q": "Man sagt, Köln ___ freundlich. (sein)",
+    "a": "sei"
+   },
+   {
+    "q": "Er sagt, er ___ keinen Hunger. (haben)",
+    "a": "habe"
+   },
+   {
+    "q": "Sie sagt, sie ___ nicht kommen. (können)",
+    "a": "könne"
+   }
+  ],
+  "first_ep": 27
  }
 }

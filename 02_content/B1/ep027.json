@@ -1,0 +1,1848 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 27,
+ "video_id": "nMtzEgBuDHk",
+ "video_title": "Germany’s Friendliest City? | Easy German 485",
+ "duration_s": 744,
+ "title_de": "Die freundlichste Stadt Deutschlands?",
+ "title_en": "Cologne and its people",
+ "hook": "Is Cologne really Germany's friendliest city? People at the cathedral steps talk about carnival, the 'Kölsches Grundgesetz', small talk with strangers, linking arms in the pub – and the city's downsides: dirt, traffic lights and friends who oversleep on moving day.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann Menschen und Mentalitäten beschreiben.",
+   "en": "I can describe people and mentalities."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile einer Stadt nennen.",
+   "en": "I can name pros and cons of a city."
+  },
+  {
+   "de": "Ich kann Gründe mit „Das liegt daran, dass …“ erklären.",
+   "en": "I can explain reasons with Das liegt daran, dass …"
+  },
+  {
+   "de": "Ich kann den Konjunktiv I in Texten verstehen (sei, habe).",
+   "en": "I can understand Konjunktiv I in texts."
+  },
+  {
+   "de": "Ich kann mit dem unpersönlichen Passiv sagen, was man allgemein macht.",
+   "en": "I can say what people generally do with the impersonal passive."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Mentalitäten beschreiben",
+   "Gründe nennen",
+   "Vor- und Nachteile abwägen"
+  ],
+  "wortschatz": [
+   "Persönlichkeit",
+   "Kontakt mit Fremden",
+   "Stadtleben"
+  ],
+  "grammatik": [
+   "Konjunktiv I: Köln sei …",
+   "Unpersönliches Passiv: Dann wird zusammengerückt",
+   "Woran liegt das? – Das liegt daran, dass …"
+  ],
+  "aussprache": [
+   "Kölsch: Et hätt noch immer jot jejange"
+  ],
+  "landeskunde": "Köln, Kölsch und das Kölsche Grundgesetz",
+  "film": "Germany's Friendliest City?"
+ },
+ "meet_episode": {
+  "intro": "Many people say Cologne is the friendliest city in Germany. Easy German goes there during carnival time and asks locals and visitors whether this is true, why Cologne people are so open, how you notice it in everyday life – and what the city's disadvantages are.",
+  "speakers": [],
+  "format": "Street interviews in Cologne's old town; some Rhineland dialect and colloquial language.",
+  "before_watch": [
+   "Which city in your country is known as friendly?",
+   "Do you talk to strangers in cafés or on trains?",
+   "What do you know about Cologne?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What do most people answer?",
+     "options": [
+      "Yes, Cologne is very friendly.",
+      "No, Cologne is unfriendly.",
+      "They don't know Cologne."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which famous event in Cologne is mentioned often?",
+     "options": [
+      "Carnival",
+      "Oktoberfest",
+      "The Berlinale"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which disadvantages are mentioned?",
+     "options": [
+      "Dirt, traffic and expensive flats",
+      "Bad weather and no culture",
+      "Too few people"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where are the waiters not friendly, according to Person 11?",
+     "options": [
+      "In the Brauhaus",
+      "In cafés",
+      "At the station"
+     ],
+     "answer": 0,
+     "t": 137
+    },
+    {
+     "q": "Where is Person 13 from?",
+     "options": [
+      "Solingen",
+      "Düsseldorf",
+      "Bonn"
+     ],
+     "answer": 0,
+     "t": 171
+    },
+    {
+     "q": "What happens to Cologne people at a petrol station in Berlin?",
+     "options": [
+      "Their cheerful manner hits a wall.",
+      "They get free coffee.",
+      "Nobody understands their dialect."
+     ],
+     "answer": 0,
+     "t": 215
+    },
+    {
+     "q": "Where did Person 21 learn German?",
+     "options": [
+      "In Leipzig",
+      "In Cologne",
+      "In Munich"
+     ],
+     "answer": 0,
+     "t": 391
+    },
+    {
+     "q": "What does Person 32 criticise?",
+     "options": [
+      "People are unreliable and often late.",
+      "People are too quiet.",
+      "The beer is bad."
+     ],
+     "answer": 0,
+     "t": 598
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Die Stadt Köln hat einige wunderschöne und auch einige nicht so schöne Seiten. Aber eines hat sie ganz bestimmt, nämlich freundliche Menschen. Manche Menschen sagen sogar, Köln sei die freundlichste Stadt Deutschlands. Und das wollen wir heute mal untersuchen, ob das wirklich stimmt. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 18,
+   "speaker": "Interview",
+   "text": "Ist Köln die freundlichste Stadt Deutschlands?"
+  },
+  {
+   "id": "s003",
+   "t": 23,
+   "speaker": "Person 1",
+   "text": "Ja, laut Tippel aus dem FC-Stadion: ja!",
+   "flag": "unclear",
+   "note": "ASR: 'laut Tippel aus dem FC Stadion' – a joke about the football club, unclear"
+  },
+  {
+   "id": "s004",
+   "t": 27,
+   "speaker": "Person 2",
+   "text": "Ich komme viel in Deutschland rum, und ich würde sagen, Köln gehört da auf jeden Fall ganz vorne dazu."
+  },
+  {
+   "id": "s005",
+   "t": 34,
+   "speaker": "Person 3",
+   "text": "Ich würde ja sagen. Also alle sind sehr offen hier."
+  },
+  {
+   "id": "s006",
+   "t": 38,
+   "speaker": "Interview",
+   "text": "Freundlicher als Berlin?"
+  },
+  {
+   "id": "s007",
+   "t": 39,
+   "speaker": "Person 3",
+   "text": "Ich bin ehrlich: ja."
+  },
+  {
+   "id": "s008",
+   "t": 40,
+   "speaker": "Person 4",
+   "text": "Also ich kann es bestätigen. Wenn wir hier sind, haben wir immer gute Bekanntschaften gemacht."
+  },
+  {
+   "id": "s009",
+   "t": 47,
+   "speaker": "Person 5",
+   "text": "Ist Köln die freundlichste Stadt Deutschlands? Da würde ich ein ganz klares Ja sagen. Jeder kennt unseren Karneval. Köln ist schon immer eine Einwandererstadt gewesen. Die römische Geschichte kennen, glaube ich, alle."
+  },
+  {
+   "id": "s010",
+   "t": 60,
+   "speaker": "Person 5",
+   "text": "Und über die Jahrhunderte hinweg war Köln ja immer von der Stadtmauer umgeben und hat sich aus allem, was in Deutschland passiert ist, mehr oder weniger rausgehalten. Und so war es immer eine Einwanderer-, Zuwandererstadt."
+  },
+  {
+   "id": "s011",
+   "t": 72,
+   "speaker": "Person 6",
+   "text": "Also das werden wir ausprobieren, würde ich sagen."
+  },
+  {
+   "id": "s012",
+   "t": 76,
+   "speaker": "Interview",
+   "text": "Sind Sie zum ersten Mal hier?"
+  },
+  {
+   "id": "s013",
+   "t": 78,
+   "speaker": "Person 6",
+   "text": "Nee, ich war schon hier. Mein Mann ist Amerikaner, und er ist zum ersten Mal zum Karneval hier. Und da werden wir die Freundlichkeit testen.",
+   "flag": "unclear",
+   "note": "ASR: 'nee ich war schon mein Mann ist Amerikaner und aber zum ersten Mal'"
+  },
+  {
+   "id": "s014",
+   "t": 86,
+   "speaker": "Person 7",
+   "text": "Ja, doch, schon. Also wenn ich das jetzt so vergleiche, dann würde ich schon sagen, dass Köln schon so eine tolerantere Stadt ist, auch so gegenüber Flüchtlingen, Homosexuellen. Da würde ich schon eher sagen: ja."
+  },
+  {
+   "id": "s015",
+   "t": 98,
+   "speaker": "Person 8",
+   "text": "Weiß ich nicht. Kann ich ja nicht beurteilen, die anderen Städte. Also Hamburg finde ich genauso freundlich. München weiß ich nicht so. Aber Köln ist natürlich freundlicher als Düsseldorf."
+  },
+  {
+   "id": "s016",
+   "t": 111,
+   "speaker": "Interview",
+   "text": "Unsere Frage lautet: Ist Köln die freundlichste Stadt Deutschlands?"
+  },
+  {
+   "id": "s017",
+   "t": 115,
+   "speaker": "Person 9",
+   "text": "Ich denke, die Menschen in Köln sind tatsächlich die freundlichsten Menschen in Deutschland. Ja."
+  },
+  {
+   "id": "s018",
+   "t": 121,
+   "speaker": "Person 10",
+   "text": "Also ich liebe Köln. Ich bin hier aufgewachsen. Und also freundlich ist sie halt schon. Also die Menschen sind ja halt eher lustig drauf. Ich war jetzt noch nicht so viel in anderen Städten, aber ich liebe auf jeden Fall die Stadt hier."
+  },
+  {
+   "id": "s019",
+   "t": 137,
+   "speaker": "Person 11",
+   "text": "Stimmt eigentlich. Die sind aufgeschlossen und freundlich. Außer im Brauhaus: Die Bedienungen sind in der Regel nicht freundlich.",
+   "flag": "unclear",
+   "note": "ASR: 'Auer ein Brauhaus'"
+  },
+  {
+   "id": "s020",
+   "t": 148,
+   "speaker": "Interview",
+   "text": "Viele Leute sagen: Köln ist die freundlichste Stadt Deutschlands. Stimmt das?"
+  },
+  {
+   "id": "s021",
+   "t": 152,
+   "speaker": "Person 12",
+   "text": "Ja, schon. Ja, auf jeden Fall. Weil egal wo man ist, in Hamburg oder in Berlin oder auch jetzt unten in Koblenz, München: Da sind die nicht so freundlich wie hier. Da merkt man schon, dass man sich hier eigentlich sehr gut connecten kann. Also man kann hier auf jeden Fall direkt Anschluss finden, anstatt wie in anderen Städten, finde ich persönlich.",
+   "flag": "unclear",
+   "note": "ASR: 'direkt Anstoß finden' – probably 'Anschluss'"
+  },
+  {
+   "id": "s022",
+   "t": 171,
+   "speaker": "Person 13",
+   "text": "Ja, also ich bin nicht aus Köln, aber ich bin aus Solingen, und hier sind die Menschen auf jeden Fall offener als bei uns, muss ich sagen. Hier ist jeder ein bisschen warmherziger."
+  },
+  {
+   "id": "s023",
+   "t": 182,
+   "speaker": "Interview",
+   "text": "Und woran liegt das denn, dass die Kölner so offen sind?"
+  },
+  {
+   "id": "s024",
+   "t": 186,
+   "speaker": "Person 14",
+   "text": "Ja, wahrscheinlich in der Natur. Weiß ich nicht. Weil man so aufgewachsen ist, weil man so erzogen wird, weil sich das so entwickelt. Vielleicht, weil hier so viele Kulturen gemischt sind und es sehr viele Menschen gibt."
+  },
+  {
+   "id": "s025",
+   "t": 199,
+   "speaker": "Person 5",
+   "text": "Ja, die Emotion. Der Kölner zeigt gerne seine tatsächliche Emotion, und die ist meist positiv. Zumindest versucht er, das positiv zu sehen. Wir haben die elf Grundgesetze: „Et hätt noch immer jot jejange“, „Kölle is wie Kölle“, und das sagt ja auch schon viel aus, was er so für ein Mindset hat.",
+   "flag": "unclear",
+   "note": "Kölsch sayings reconstructed from the ASR ('hätte schon immer jegange Kü wie Kü'); the speaker says '12 Grundgesetze' – the well-known list has eleven"
+  },
+  {
+   "id": "s026",
+   "t": 215,
+   "speaker": "Person 5",
+   "text": "Und dementsprechend geht der Kölner auch so morgens vor die Tür. Wenn man das mit Berlin vergleicht: Da ecken wir Kölner ab und zu an, wenn wir mal nach Berlin fahren. Wir merken das auch immer relativ schnell, dass wir mit unserer fröhlichen Art schon an der Tankstelle gegen eine Wand laufen. So kann man es vielleicht ganz gut beschreiben."
+  },
+  {
+   "id": "s027",
+   "t": 231,
+   "speaker": "Interview",
+   "text": "Woran macht ihr das aus? Wo sind die Kölner vielleicht anders, als man das in anderen Städten erlebt?"
+  },
+  {
+   "id": "s028",
+   "t": 238,
+   "speaker": "Person 15",
+   "text": "Dass man eher ins Gespräch kommt, dass sie auch ein bisschen Small Talk machen. Small Talk ist in Deutschland ja nicht so verbreitet."
+  },
+  {
+   "id": "s029",
+   "t": 244,
+   "speaker": "Person 16",
+   "text": "Sie haben weniger Distanz, ja. Also sind schon direkt sehr offen, und es wird schneller persönlich."
+  },
+  {
+   "id": "s030",
+   "t": 249,
+   "speaker": "Person 15",
+   "text": "Das stimmt."
+  },
+  {
+   "id": "s031",
+   "t": 339,
+   "speaker": "Interview",
+   "text": "Und wie merkt man das im Alltag? Haben Sie ein Beispiel?"
+  },
+  {
+   "id": "s032",
+   "t": 342,
+   "speaker": "Person 17",
+   "text": "Die Menschen sind halt sehr offen, und man fühlt sich eigentlich nicht blöd, wenn man irgendeine Frage hat oder so, und wird eigentlich offen empfangen. Also, wo ich hingezogen bin, kann ich eigentlich nichts anderes sagen."
+  },
+  {
+   "id": "s033",
+   "t": 354,
+   "speaker": "Person 18",
+   "text": "Also Sie hatten uns ja hier von der Treppe abgefischt. Wenn ich da jetzt oben mit dem schweren Koffer stehen würde und drei Tage älter aussehen würde, dann würde mit Sicherheit jemand kommen und fragen, ob er mir helfen kann."
+  },
+  {
+   "id": "s034",
+   "t": 366,
+   "speaker": "Person 19",
+   "text": "Ja, an so alltäglichen Szenen: im Umgang im Supermarkt, wenn man mal Hilfe braucht, irgendwen nach dem Weg fragen muss, bei Bahntickets oder halt eben bei Großveranstaltungen wie dem Karneval."
+  },
+  {
+   "id": "s035",
+   "t": 377,
+   "speaker": "Person 20",
+   "text": "Mir ist eben im Parkhaus passiert, dass ich mich nicht zurechtfand, und die Dame sagt: „Ich fahre weg“, und dann hat sie mir den Parkplatz gezeigt und so. Das ist also eine nette Kommunikation, auch mit fremden Leuten. Das sieht man in anderen Städten Deutschlands nicht so."
+  },
+  {
+   "id": "s036",
+   "t": 391,
+   "speaker": "Person 21",
+   "text": "Ja, also wir haben beide die Sprache in Leipzig gelernt, und da war es anders. Ja, also die Leute sind hier freundlicher, in NRW, also generell, würde ich sagen."
+  },
+  {
+   "id": "s037",
+   "t": 406,
+   "speaker": "Person 22",
+   "text": "Ja, so eine gewisse Toleranz, das schon. Also ich kann mich erinnern: Als ich nach Köln gekommen bin – das ist fast 50 Jahre her – war ich erstaunt, wie die Leute auf jeden zugehen und sich auch in alles einmischen. Das ist heute nicht mehr so. Und es ist schon, denke ich mir, eine gewisse rheinische Zugewandtheit da."
+  },
+  {
+   "id": "s038",
+   "t": 434,
+   "speaker": "Person 23",
+   "text": "Ich merke, dass man hier schneller ins Gespräch kommt. Die Leute sind nicht so verschlossen, sei es beim Einkaufen oder wenn man jetzt irgendwo sitzt. Man kommt halt schneller ins Gespräch als bei uns."
+  },
+  {
+   "id": "s039",
+   "t": 452,
+   "speaker": "Person 24",
+   "text": "Gerade eben: Wir sind jetzt einfach mal für einen Tag hier, und wir waren gerade eben essen, und dann haben sich einfach Leute neben uns gesetzt. Und dann kam man halt ins Gespräch: was sie so gemacht haben, was sie heute so machen, halt allgemeines Gerede. War schön."
+  },
+  {
+   "id": "s040",
+   "t": 465,
+   "speaker": "Interview",
+   "text": "Und das erlebt man in anderen Städten nicht so?"
+  },
+  {
+   "id": "s041",
+   "t": 468,
+   "speaker": "Person 24",
+   "text": "Nee, eigentlich nicht. Da setzen sich die Leute eigentlich nicht einfach so neben dich, nicht mal auf eine Parkbank.",
+   "flag": "unclear",
+   "note": "Remainder of this answer unclear and omitted"
+  },
+  {
+   "id": "s042",
+   "t": 481,
+   "speaker": "Person 25",
+   "text": "Man ist schneller per du, man macht schneller Witze. Ich denke, es liegt aber auch an der Karnevalsmentalität. Wenn man irgendwo hinkommt, wo es voll ist, dann wird zusammengerutscht. Dann wird einfach zusammengerutscht, dann wird sich eingehakt, und dann geht das weiter. Und das kenne ich aus nicht vielen Städten.",
+   "flag": "unclear",
+   "note": "ASR: 'man ist schneller perd'"
+  },
+  {
+   "id": "s043",
+   "t": 497,
+   "speaker": "Person 26",
+   "text": "Ja, das stimmt. Wenn man irgendwo ist und da sind zwei Plätze frei, dann rückst du, und dann setzt man sich dazu, und dann passt das. Bei einem Kölsch geht alles. Das macht man in anderen Städten in Deutschland eh nicht."
+  },
+  {
+   "id": "s044",
+   "t": 508,
+   "speaker": "Person 27",
+   "text": "Kann ich so nicht sagen. Also in unserer Richtung nicht, nein. Da ist jeder für sich. Und in Westfalen, Richtung Bocholt, Münsterland, auch nicht. Wie sagt man bei uns so schön in Bocholt: Da hängst du eher tot über dem Zaun oder über der Theke, bevor du jemanden kennenlernst.",
+   "flag": "unclear",
+   "note": "ASR: 'im bochel häkst du eher tot über ein Zaun'"
+  },
+  {
+   "id": "s045",
+   "t": 525,
+   "speaker": "Interview",
+   "text": "Ist das wirklich so?"
+  },
+  {
+   "id": "s046",
+   "t": 526,
+   "speaker": "Person 27",
+   "text": "Ja, ja. Da kann man den ganzen Abend an der Kneipe stehen und lernt niemanden kennen."
+  },
+  {
+   "id": "s047",
+   "t": 533,
+   "speaker": "Interview",
+   "text": "Und hat Köln auch irgendwelche Nachteile?"
+  },
+  {
+   "id": "s048",
+   "t": 536,
+   "speaker": "Person 28",
+   "text": "Köln ist jetzt nicht die attraktivste Stadt, was Architektur und Gebäude angeht. Also jetzt nicht so viele Sightseeing-Highlights, nicht zwingend, würde ich sagen."
+  },
+  {
+   "id": "s049",
+   "t": 547,
+   "speaker": "Person 29",
+   "text": "Wie bei jeder anderen Großstadt gibt es so diese Vor- und Nachteile, die man eben so hat: mit viel Armut, aber eben auch viel Tourismus, und so ein bisschen den Gap dazwischen. Aber das, finde ich, hat man in jeder Großstadt."
+  },
+  {
+   "id": "s050",
+   "t": 563,
+   "speaker": "Person 30",
+   "text": "Keine grüne Welle beim Fahren. Radwege."
+  },
+  {
+   "id": "s051",
+   "t": 565,
+   "speaker": "Interview",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s052",
+   "t": 568,
+   "speaker": "Person 30",
+   "text": "Ja, also die Ampeln sind nicht optimal geschaltet, sagen wir.",
+   "flag": "unclear",
+   "note": "ASR: 'keine rote Welle beim Fahren' – the expression is 'grüne Welle'; a swear word is omitted"
+  },
+  {
+   "id": "s053",
+   "t": 576,
+   "speaker": "Person 31",
+   "text": "Es ist ziemlich schmutzig, würde ich sagen. Und es ist halt auch verkehrstechnisch schwierig. Aber in so einer alten Stadt ist das natürlich wahrscheinlich auch nicht so leicht zu lösen."
+  },
+  {
+   "id": "s054",
+   "t": 595,
+   "speaker": "Interview",
+   "text": "Und gibt's auch irgendwelche Nachteile an Köln? Ist dir schon irgendwas aufgefallen?"
+  },
+  {
+   "id": "s055",
+   "t": 598,
+   "speaker": "Person 32",
+   "text": "Also wenn ich jetzt arbeitstechnisch denke – ich habe ja hier auch beruflich gearbeitet: Die sind ein bisschen unzuverlässig. Also die sind nicht immer pünktlich, sag ich mal so. Also ich hatte ehrlich gesagt meistens immer ein bisschen Probleme arbeitsmäßig. Dann kommen die quasi immer ein bisschen zu spät oder gar nicht."
+  },
+  {
+   "id": "s056",
+   "t": 616,
+   "speaker": "Person 32",
+   "text": "Oder wenn du jetzt Freunde fragst, zum Umzug zum Beispiel oder irgendwas Spezielles, dann heißt es erst mal: „Ja, wir kommen“, und dann sind die doch nicht da und haben es verpennt oder verschlafen oder sind dann quasi gar nicht aufgetaucht. Das passiert dann auch. Aber mit Bier ist das dann meistens okay."
+  },
+  {
+   "id": "s057",
+   "t": 630,
+   "speaker": "Person 33",
+   "text": "Also mir wird immer gesagt, dass die Stadt total hässlich ist und dass man lange braucht, um reinzukommen. Aber wenn man drin ist, will man nicht mehr raus."
+  },
+  {
+   "id": "s058",
+   "t": 640,
+   "speaker": "Interview",
+   "text": "Hat Köln auch irgendwelche Nachteile?"
+  },
+  {
+   "id": "s059",
+   "t": 641,
+   "speaker": "Person 5",
+   "text": "Ich sag mal so: Wir sind natürlich dadurch, dass wir so gerne Besucher aufnehmen, eine sehr lebendige Stadt. Und wenn man sich hier die Altstadt mal nach dem Wochenende anschaut, sieht's hier schon manchmal aus, als ob hier wirklich ein Karnevalszug durchgegangen ist."
+  },
+  {
+   "id": "s060",
+   "t": 656,
+   "speaker": "Person 5",
+   "text": "Aber das sind wir auch gewohnt, das räumen wir schnell wieder auf, und dann dürfen die Nächsten kommen. Vielleicht würde ich das als Nachteil sehen. Aber ansonsten sind wir froh, dass es so ist, denn es bringt immer frischen Wind in die Stadt, und das macht Köln aus.",
+   "flag": "unclear",
+   "note": "ASR: 'das sindmer auch geübt das räum schnell wieder auf'"
+  },
+  {
+   "id": "s061",
+   "t": 668,
+   "speaker": "Interview",
+   "text": "Also wenn Sie jetzt neu wären in Deutschland: Würden Sie jemandem empfehlen, nach Köln zu ziehen?"
+  },
+  {
+   "id": "s062",
+   "t": 674,
+   "speaker": "Person 34",
+   "text": "Das ist wieder eine andere Frage, weil Köln nicht ganz billig ist. Wenn man gut wohnen möchte, dann wird es hier sehr teuer. Und Köln ist auch eine sehr große Stadt, das muss man mögen. Aber ansonsten würde ich sagen: ja."
+  },
+  {
+   "id": "s063",
+   "t": 686,
+   "speaker": "Host",
+   "text": "Jetzt wollen wir mal von euch wissen: Was sagt ihr denn? Was ist denn die freundlichste Stadt in Deutschland, wenn es so was gibt? Ist das Köln oder vielleicht eine andere Stadt? Wir freuen uns auf eure Erfahrungen. Schreibt uns gerne mal einen Kommentar auf Deutsch, dann übt ihr gleichzeitig euer Deutsch."
+  },
+  {
+   "id": "s064",
+   "t": 702,
+   "speaker": "Host",
+   "text": "Und natürlich könnt ihr weiterüben, auch mit unseren interaktiven Übungen. Das Ganze gibt's als Mitglied von Easy German unter easygerman.org/membership. Danke fürs Zusehen, und ich freue mich schon wieder auf nächste Woche. Bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 259,
+   "asr": "wenn ihr Deutsch lernt dann ist es wichtig … italky … go.italky.com/easygerman",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:19–05:38) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 53,
+   "asr": "einwandererstadt",
+   "edited": "Einwandererstadt",
+   "reason": "Capitalised compound",
+   "confidence": "high"
+  },
+  {
+   "t": 93,
+   "asr": "kann ich ja nicht beteilen",
+   "edited": "Kann ich ja nicht beurteilen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 142,
+   "asr": "kölnind eigentlich ein freundliches fök",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 207,
+   "asr": "Et hätt noch immer jot jejange",
+   "edited": "Et hätt noch immer jot jejange",
+   "reason": "Kölsch saying from the 'Kölsches Grundgesetz' (flagged)",
+   "confidence": "medium"
+  },
+  {
+   "t": 215,
+   "asr": "da Ecken wir",
+   "edited": "Da ecken wir … an",
+   "reason": "anecken = to cause offence",
+   "confidence": "medium"
+  },
+  {
+   "t": 402,
+   "asr": "in NW",
+   "edited": "in NRW",
+   "reason": "Nordrhein-Westfalen",
+   "confidence": "high"
+  },
+  {
+   "t": 433,
+   "asr": "reinische Zugewandtheit",
+   "edited": "rheinische Zugewandtheit",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 514,
+   "asr": "westwalen Richtung Bochold",
+   "edited": "Westfalen, Richtung Bocholt",
+   "reason": "Place names",
+   "confidence": "high"
+  },
+  {
+   "t": 565,
+   "asr": "wir scheiße",
+   "edited": "(omitted)",
+   "reason": "Swear word omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 652,
+   "asr": "karnevalszucht",
+   "edited": "Karnevalszug",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "untersuchen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to examine, to investigate",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Und das wollen wir heute mal untersuchen",
+    "t": 0
+   },
+   "example_new": "Die Ärztin untersucht den Patienten.",
+   "forms": "untersucht – hat untersucht",
+   "note": "die Untersuchung"
+  },
+  {
+   "id": "v02",
+   "de": "rumkommen",
+   "pos": "Verb, trennbar (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to get around, to travel a lot",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Ich komme viel in Deutschland rum",
+    "t": 27
+   },
+   "example_new": "Als Journalist kommt man viel rum.",
+   "forms": "kommt rum – ist rumgekommen"
+  },
+  {
+   "id": "v03",
+   "de": "bestätigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to confirm",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Also ich kann es bestätigen.",
+    "t": 40
+   },
+   "example_new": "Können Sie den Termin bestätigen?",
+   "forms": "bestätigt – hat bestätigt",
+   "note": "Recycled from chapter 26: sich bestätigen"
+  },
+  {
+   "id": "v04",
+   "de": "Bekanntschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bekanntschaften",
+   "en": "acquaintance",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "haben wir immer gute Bekanntschaften gemacht",
+    "t": 40
+   },
+   "example_new": "Im Urlaub habe ich eine nette Bekanntschaft gemacht.",
+   "collocation": "eine Bekanntschaft machen"
+  },
+  {
+   "id": "v05",
+   "de": "sich raushalten",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to stay out of (something)",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "hat sich aus allem, was in Deutschland passiert ist, mehr oder weniger rausgehalten",
+    "t": 60
+   },
+   "example_new": "Halt dich da raus!",
+   "forms": "hält sich raus – hat sich rausgehalten"
+  },
+  {
+   "id": "v06",
+   "de": "tolerant",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "tolerant",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "dass Köln schon so eine tolerantere Stadt ist",
+    "t": 86
+   },
+   "example_new": "Meine Eltern sind sehr tolerant.",
+   "note": "die Toleranz"
+  },
+  {
+   "id": "v07",
+   "de": "Flüchtling",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Flüchtlinge",
+   "en": "refugee",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "auch so gegenüber Flüchtlingen, Homosexuellen",
+    "t": 86
+   },
+   "example_new": "Die Stadt hat viele Flüchtlinge aufgenommen.",
+   "note": "also: der/die Geflüchtete"
+  },
+  {
+   "id": "v08",
+   "de": "beurteilen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to judge, to assess",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Kann ich ja nicht beurteilen, die anderen Städte.",
+    "t": 98
+   },
+   "example_new": "Das kann ich nicht beurteilen.",
+   "forms": "beurteilt – hat beurteilt"
+  },
+  {
+   "id": "v09",
+   "de": "aufwachsen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to grow up",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Ich bin hier aufgewachsen.",
+    "t": 121
+   },
+   "example_new": "Sie ist auf dem Land aufgewachsen.",
+   "forms": "wächst auf – ist aufgewachsen"
+  },
+  {
+   "id": "v10",
+   "de": "aufgeschlossen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "open-minded, outgoing",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Die sind aufgeschlossen und freundlich.",
+    "t": 137
+   },
+   "example_new": "Er ist neuen Ideen gegenüber aufgeschlossen.",
+   "note": "Gegenteil: verschlossen (chapter 22)"
+  },
+  {
+   "id": "v11",
+   "de": "Anschluss finden",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make friends, to fit in",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "man kann hier auf jeden Fall direkt Anschluss finden",
+    "t": 152
+   },
+   "example_new": "In einem Verein findet man schnell Anschluss.",
+   "note": "der Anschluss also = train connection (chapter 22)"
+  },
+  {
+   "id": "v12",
+   "de": "warmherzig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "warm-hearted",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Hier ist jeder ein bisschen warmherziger.",
+    "t": 171
+   },
+   "example_new": "Meine Oma ist ein sehr warmherziger Mensch."
+  },
+  {
+   "id": "v13",
+   "de": "erziehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to raise, to bring up",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "weil man so erzogen wird",
+    "t": 186
+   },
+   "example_new": "Sie haben ihre Kinder streng erzogen.",
+   "forms": "erzieht – hat erzogen",
+   "note": "die Erziehung"
+  },
+  {
+   "id": "v14",
+   "de": "anecken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to cause offence, to rub people the wrong way",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Da ecken wir Kölner ab und zu an",
+    "t": 215
+   },
+   "example_new": "Mit seiner direkten Art eckt er oft an.",
+   "forms": "eckt an – ist angeeckt"
+  },
+  {
+   "id": "v15",
+   "de": "gegen eine Wand laufen",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to hit a brick wall",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "dass wir mit unserer fröhlichen Art schon an der Tankstelle gegen eine Wand laufen",
+    "t": 215
+   },
+   "example_new": "Mit meinen Ideen bin ich gegen eine Wand gelaufen."
+  },
+  {
+   "id": "v16",
+   "de": "ins Gespräch kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get talking, to start a conversation",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dass man eher ins Gespräch kommt",
+    "t": 238
+   },
+   "example_new": "Im Zug bin ich mit einer Frau ins Gespräch gekommen."
+  },
+  {
+   "id": "v17",
+   "de": "verbreitet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "widespread, common",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Small Talk ist in Deutschland ja nicht so verbreitet.",
+    "t": 238
+   },
+   "example_new": "Diese Meinung ist weit verbreitet."
+  },
+  {
+   "id": "v18",
+   "de": "sich zurechtfinden",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to find one's way, to cope",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "dass ich mich nicht zurechtfand",
+    "t": 377
+   },
+   "example_new": "In der neuen Stadt finde ich mich gut zurecht.",
+   "forms": "findet sich zurecht – hat sich zurechtgefunden"
+  },
+  {
+   "id": "v19",
+   "de": "erstaunt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "astonished, amazed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "war ich erstaunt, wie die Leute auf jeden zugehen",
+    "t": 406
+   },
+   "example_new": "Ich war erstaunt über die vielen Menschen.",
+   "note": "das Erstaunen"
+  },
+  {
+   "id": "v20",
+   "de": "auf jemanden zugehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to approach someone",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "wie die Leute auf jeden zugehen",
+    "t": 406
+   },
+   "example_new": "Sie geht offen auf neue Kollegen zu."
+  },
+  {
+   "id": "v21",
+   "de": "sich einmischen",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to interfere, to get involved",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und sich auch in alles einmischen",
+    "t": 406
+   },
+   "example_new": "Misch dich bitte nicht ein!",
+   "forms": "mischt sich ein – hat sich eingemischt"
+  },
+  {
+   "id": "v22",
+   "de": "per du sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be on first-name terms (use 'du')",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Man ist schneller per du",
+    "t": 481
+   },
+   "example_new": "Im Team sind wir alle per du.",
+   "note": "duzen ↔ siezen"
+  },
+  {
+   "id": "v23",
+   "de": "zusammenrücken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to move closer together, to make room",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "dann wird zusammengerutscht",
+    "t": 481
+   },
+   "example_new": "Können wir ein bisschen zusammenrücken?",
+   "forms": "rückt zusammen – ist zusammengerückt",
+   "note": "In the video: zusammenrutschen (coll.)"
+  },
+  {
+   "id": "v24",
+   "de": "sich einhaken",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to link arms",
+   "level": "extra",
+   "group": "Karneval",
+   "example_video": {
+    "text": "dann wird sich eingehakt",
+    "t": 481
+   },
+   "example_new": "Beim Schunkeln hakt man sich ein.",
+   "forms": "hakt sich ein – hat sich eingehakt"
+  },
+  {
+   "id": "v25",
+   "de": "Nachteil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Nachteile",
+   "en": "disadvantage",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Und hat Köln auch irgendwelche Nachteile?",
+    "t": 533
+   },
+   "example_new": "Der Nachteil ist der lange Weg.",
+   "note": "Gegenteil: der Vorteil"
+  },
+  {
+   "id": "v26",
+   "de": "unzuverlässig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unreliable",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Die sind ein bisschen unzuverlässig.",
+    "t": 598
+   },
+   "example_new": "Der Bus ist total unzuverlässig.",
+   "note": "Gegenteil: zuverlässig"
+  },
+  {
+   "id": "v27",
+   "de": "auftauchen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to show up, to appear",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "sind dann quasi gar nicht aufgetaucht",
+    "t": 616
+   },
+   "example_new": "Er ist erst um zehn aufgetaucht.",
+   "forms": "taucht auf – ist aufgetaucht"
+  },
+  {
+   "id": "v28",
+   "de": "lebendig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "lively, alive",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "eine sehr lebendige Stadt",
+    "t": 641
+   },
+   "example_new": "Die Altstadt ist abends sehr lebendig."
+  }
+ ],
+ "vocab_map": {
+  "title": "Freundlich, offen, kölsch",
+  "groups": [
+   {
+    "label": "Persönlichkeit",
+    "items": [
+     "tolerant",
+     "aufgeschlossen",
+     "warmherzig",
+     "unzuverlässig",
+     "erstaunt",
+     "lebendig"
+    ]
+   },
+   {
+    "label": "Kontakt",
+    "items": [
+     "die Bekanntschaft",
+     "Anschluss finden",
+     "ins Gespräch kommen",
+     "auf jemanden zugehen",
+     "per du sein",
+     "sich einmischen",
+     "anecken",
+     "gegen eine Wand laufen"
+    ]
+   },
+   {
+    "label": "Im Alltag",
+    "items": [
+     "rumkommen",
+     "sich zurechtfinden",
+     "zusammenrücken",
+     "sich einhaken",
+     "auftauchen",
+     "aufwachsen",
+     "erziehen"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "untersuchen",
+     "bestätigen",
+     "beurteilen",
+     "verbreitet",
+     "der Nachteil",
+     "sich raushalten",
+     "der Flüchtling"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Indirekte Rede mit Konjunktiv I: sei, habe",
+   "title_en": "Reported speech with Konjunktiv I (sei, habe, könne)",
+   "level_note": null,
+   "explanation": "In written German and in the news, reported statements often use the Konjunktiv I to show 'this is what others say': Manche sagen, Köln sei die freundlichste Stadt. The most common forms are er/sie/es sei (sein), habe (haben), könne (können), werde (werden) – formed from the infinitive stem + -e. In spoken German, people usually use the indicative (dass Köln … ist) or würde instead.",
+   "table": {
+    "head": [
+     "Infinitiv",
+     "Indikativ",
+     "Konjunktiv I (er/sie/es)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ist",
+      "sei"
+     ],
+     [
+      "haben",
+      "hat",
+      "habe"
+     ],
+     [
+      "können",
+      "kann",
+      "könne"
+     ],
+     [
+      "werden",
+      "wird",
+      "werde"
+     ],
+     [
+      "kommen",
+      "kommt",
+      "komme"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Manche Menschen sagen sogar, Köln sei die freundlichste Stadt Deutschlands.",
+     "t": 0
+    }
+   ],
+   "examples_new": [
+    "Er sagt, er habe keine Zeit.",
+    "Die Zeitung schreibt, der Zug sei ausgefallen.",
+    "Sie meint, sie könne morgen nicht kommen."
+   ],
+   "pitfall": "The Konjunktiv I does not mean the statement is false – it only marks that someone else said it. In everyday speech: Er sagt, dass er keine Zeit hat – perfectly correct.",
+   "quick_check": [
+    {
+     "q": "Man sagt, Köln ___ freundlich. (sein)",
+     "a": "sei"
+    },
+    {
+     "q": "Er sagt, er ___ keinen Hunger. (haben)",
+     "a": "habe"
+    },
+    {
+     "q": "Sie sagt, sie ___ nicht kommen. (können)",
+     "a": "könne"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: impersonal passive – Hier wird gefeiert",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Impersonal passive (subjektloses Passiv): es wird + Partizip II without a subject describes what people generally do: Dann wird zusammengerückt (then everyone moves closer). If nothing else is in position 1, es fills it: Es wird viel gefeiert.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Am Sonntag wird nicht gearbeitet.",
+    "Hier wird viel gelacht.",
+    "Im Karneval wird getanzt und gesungen."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "dann wird zusammengerutscht",
+     "t": 481
+    },
+    {
+     "text": "dann wird sich eingehakt",
+     "t": 481
+    },
+    {
+     "text": "Also mir wird immer gesagt, dass die Stadt total hässlich ist",
+     "t": 630
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Verben mit Präposition und da-Wörter",
+   "title_en": "Review: Woran liegt das? – Das liegt daran, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "Many verbs need a fixed preposition: nachdenken über + Akk., denken an + Akk., sich entscheiden für + Akk., helfen bei + Dat. When you refer to a thing or an idea (not a person), replace the preposition + it with da(r)- + preposition: darüber, daran, dafür, dabei. In speech, daran is often shortened to dran. liegen an + Dativ = to be because of: Woran liegt das? – Das liegt an … / Es liegt daran, dass … Question word for things: wo(r) + preposition (woran, worüber, wofür).",
+   "table": {
+    "head": [
+     "Verb + Präposition",
+     "da-Wort",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "nachdenken über",
+      "darüber",
+      "Hast du schon mal darüber nachgedacht?"
+     ],
+     [
+      "denken an",
+      "daran / dran",
+      "Da habe ich nicht dran gedacht."
+     ],
+     [
+      "filmen bei",
+      "dabei",
+      "Er filmt mich dabei."
+     ],
+     [
+      "Geld ausgeben für",
+      "dafür / wofür",
+      "Wofür geben wir das Geld aus?"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Woran liegt es, dass du so müde bist?",
+    "Das liegt an dem schlechten Wetter.",
+    "Es liegt daran, dass ich zu wenig schlafe."
+   ],
+   "pitfall": "For people, keep the preposition + pronoun: Ich denke an dich (not: *daran*). Before a vowel use dar-: darüber, daran, darauf.",
+   "quick_check": [
+    {
+     "q": "Hast du ___ nachgedacht? (über das Angebot)",
+     "a": "darüber"
+    },
+    {
+     "q": "___ gibst du so viel Geld aus? (Frage)",
+     "a": "Wofür"
+    },
+    {
+     "q": "Ich denke oft an meine Oma. → Ich denke oft an ___.",
+     "a": "sie"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Und woran liegt das denn, dass die Kölner so offen sind?",
+     "t": 182
+    },
+    {
+     "text": "Ich denke, es liegt aber auch an der Karnevalsmentalität.",
+     "t": 481
+    },
+    {
+     "text": "Woran macht ihr das aus?",
+     "t": 231
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Kölsch: Et hätt noch immer jot jejange",
+  "explanation": "Kölsch is both the dialect and the beer of Cologne. Typical features: g at the start of a syllable often becomes j (gut → jot, gegangen → jejange), das/es → dat/et, ist → is. Final -n is often dropped. You don't need to speak it, but recognising it helps in the Rhineland.",
+  "items": [
+   {
+    "de": "Et hätt noch immer jot jejange.",
+    "note": "= Es ist noch immer gut gegangen."
+   },
+   {
+    "de": "Et es wie et es.",
+    "note": "= Es ist, wie es ist."
+   },
+   {
+    "de": "Kölle",
+    "note": "= Köln"
+   },
+   {
+    "de": "jot",
+    "note": "= gut"
+   }
+  ],
+  "task": "Übersetzen Sie ins Hochdeutsche: „Et kütt wie et kütt.“ (= Es kommt, wie es kommt.)"
+ },
+ "real_life": [
+  {
+   "title": "Im Brauhaus",
+   "context": "Ein Paar sucht einen Platz. / A couple looks for a seat.",
+   "lines": [
+    {
+     "speaker": "Lisa",
+     "text": "Entschuldigung, ist hier noch frei?"
+    },
+    {
+     "speaker": "Mann",
+     "text": "Klar! Wir rücken ein bisschen zusammen. Setzt euch!"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Danke! Wir sind zum ersten Mal in Köln."
+    },
+    {
+     "speaker": "Mann",
+     "text": "Dann herzlich willkommen! Probiert mal ein Kölsch."
+    }
+   ]
+  },
+  {
+   "title": "Neu in der Stadt",
+   "context": "Zwei Kolleginnen in der Mittagspause. / Two colleagues at lunch.",
+   "lines": [
+    {
+     "speaker": "Nadia",
+     "text": "Wie gefällt es dir in Köln?"
+    },
+    {
+     "speaker": "Eva",
+     "text": "Super! Ich habe schnell Anschluss gefunden. Die Leute gehen hier offen auf einen zu."
+    },
+    {
+     "speaker": "Nadia",
+     "text": "Woran liegt das, glaubst du?"
+    },
+    {
+     "speaker": "Eva",
+     "text": "Ich glaube, es liegt am Karneval. Da wird zusammen gefeiert, und man ist sofort per du."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Persönlichkeit",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "aufgeschlossen",
+     "open-minded"
+    ],
+    [
+     "warmherzig",
+     "warm-hearted"
+    ],
+    [
+     "unzuverlässig",
+     "unreliable"
+    ],
+    [
+     "aufwachsen",
+     "to grow up"
+    ],
+    [
+     "auftauchen",
+     "to show up"
+    ],
+    [
+     "der Nachteil",
+     "disadvantage"
+    ],
+    [
+     "sich einmischen",
+     "to interfere"
+    ],
+    [
+     "erstaunt",
+     "astonished"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was sagen die Leute?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Warum war Köln immer eine Zuwandererstadt, laut Person 5?",
+     "options": [
+      "römische Geschichte und Stadtmauer",
+      "wegen der Universität",
+      "wegen der Industrie"
+     ],
+     "answer": 0,
+     "explain": "Römische Geschichte, Stadtmauer, man hat sich rausgehalten.",
+     "t": 47
+    },
+    {
+     "q": "Wem gegenüber ist Köln laut Person 7 toleranter?",
+     "options": [
+      "Flüchtlingen und Homosexuellen",
+      "Touristen",
+      "Fußballfans"
+     ],
+     "answer": 0,
+     "explain": "„… gegenüber Flüchtlingen, Homosexuellen.“",
+     "t": 86
+    },
+    {
+     "q": "Was ist Person 20 im Parkhaus passiert?",
+     "options": [
+      "Eine Frau hat ihr den Parkplatz gezeigt.",
+      "Ihr Auto wurde gestohlen.",
+      "Sie hat sich gestritten."
+     ],
+     "answer": 0,
+     "explain": "„… dann hat sie mir den Parkplatz gezeigt.“",
+     "t": 377
+    },
+    {
+     "q": "Was ist in Bocholt anders, laut Person 27?",
+     "options": [
+      "Man lernt in der Kneipe niemanden kennen.",
+      "Es gibt keine Kneipen.",
+      "Alle sind sehr laut."
+     ],
+     "answer": 0,
+     "explain": "„… den ganzen Abend an der Kneipe stehen und lernt niemanden kennen.“",
+     "t": 526
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 8 findet Hamburg genauso freundlich.",
+     "answer": true,
+     "explain": "„Also Hamburg finde ich genauso freundlich.“",
+     "t": 98
+    },
+    {
+     "q": "Small Talk ist in Deutschland sehr verbreitet.",
+     "answer": false,
+     "explain": "„… nicht so verbreitet.“",
+     "t": 238
+    },
+    {
+     "q": "Person 22 ist vor fast 50 Jahren nach Köln gekommen.",
+     "answer": true,
+     "explain": "„… das ist fast 50 Jahre her.“",
+     "t": 406
+    },
+    {
+     "q": "Person 34 findet Köln billig.",
+     "answer": false,
+     "explain": "„… weil Köln nicht ganz billig ist.“",
+     "t": 674
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv I",
+   "instruction_de": "Ergänzen Sie sei, habe oder könne.",
+   "instruction_en": "Fill in the Konjunktiv I.",
+   "items": [
+    {
+     "q": "Viele sagen, Köln ___ die freundlichste Stadt.",
+     "answers": [
+      "sei"
+     ],
+     "explain": "sein → sei."
+    },
+    {
+     "q": "Er erzählt, er ___ in Köln schnell Freunde gefunden.",
+     "answers": [
+      "habe"
+     ],
+     "explain": "haben → habe."
+    },
+    {
+     "q": "Sie meint, man ___ dort leicht ins Gespräch kommen.",
+     "answers": [
+      "könne"
+     ],
+     "explain": "können → könne."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Unpersönliches Passiv",
+   "instruction_de": "Ergänzen Sie wird und das Partizip.",
+   "instruction_en": "Fill in the passive.",
+   "items": [
+    {
+     "q": "Im Karneval ___ viel gefeiert.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "es wird gefeiert."
+    },
+    {
+     "q": "Dann wird ___. (zusammenrücken)",
+     "answers": [
+      "zusammengerückt"
+     ],
+     "explain": "Partizip II: zusammengerückt."
+    },
+    {
+     "q": "Im Brauhaus wird viel ___. (lachen)",
+     "answers": [
+      "gelacht"
+     ],
+     "explain": "lachen → gelacht."
+    },
+    {
+     "q": "Am Sonntag ___ nicht gearbeitet.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "es wird nicht gearbeitet."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Woran liegt das?",
+   "instruction_de": "Ergänzen Sie woran, an, am oder daran.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ liegt es, dass die Kölner so offen sind?",
+     "answers": [
+      "Woran"
+     ],
+     "explain": "Frage: woran."
+    },
+    {
+     "q": "Es liegt ___, dass hier viele Kulturen gemischt sind.",
+     "answers": [
+      "daran"
+     ],
+     "explain": "Platzhalter + dass."
+    },
+    {
+     "q": "Das liegt ___ Karneval.",
+     "answers": [
+      "am"
+     ],
+     "explain": "an + dem = am."
+    },
+    {
+     "q": "Das liegt ___ der Mentalität.",
+     "answers": [
+      "an"
+     ],
+     "explain": "an + Dativ."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "schneller",
+      "Man",
+      "ins Gespräch.",
+      "kommt",
+      "hier"
+     ],
+     "answer": "Man kommt hier schneller ins Gespräch.",
+     "alt": [
+      "Hier kommt man schneller ins Gespräch."
+     ]
+    },
+    {
+     "words": [
+      "daran,",
+      "Das liegt",
+      "dass",
+      "viele Kulturen gemischt sind.",
+      "hier"
+     ],
+     "answer": "Das liegt daran, dass hier viele Kulturen gemischt sind.",
+     "alt": []
+    },
+    {
+     "words": [
+      "aufgewachsen.",
+      "bin",
+      "Ich",
+      "in Köln"
+     ],
+     "answer": "Ich bin in Köln aufgewachsen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "sei",
+      "Man sagt,",
+      "freundlich.",
+      "die Stadt"
+     ],
+     "answer": "Man sagt, die Stadt sei freundlich.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Ausdrücke",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Man ist schneller per du.“",
+     "options": [
+      "Man duzt sich schneller.",
+      "Man ist schneller fertig.",
+      "Man ist allein."
+     ],
+     "answer": 0,
+     "explain": "per du sein = sich duzen.",
+     "t": 481
+    },
+    {
+     "q": "„Man kann hier direkt Anschluss finden.“",
+     "options": [
+      "Man findet schnell Kontakt zu Menschen.",
+      "Man findet schnell einen Zug.",
+      "Man findet schnell Arbeit."
+     ],
+     "answer": 0,
+     "explain": "Anschluss finden = Freunde finden.",
+     "t": 152
+    },
+    {
+     "q": "„… haben es verpennt“",
+     "options": [
+      "… haben verschlafen",
+      "… haben es vergessen",
+      "… haben es kaputt gemacht"
+     ],
+     "answer": 0,
+     "explain": "verpennen (ugs.) = verschlafen.",
+     "t": 616
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Die freundlichste Stadt",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Welche Stadt finden Sie besonders freundlich (oder unfreundlich)? Woran liegt das? Nennen Sie auch einen Nachteil.",
+   "instruction_en": "Write 80–100 words about a friendly (or unfriendly) city.",
+   "items": [
+    {
+     "q": "Welche Stadt? Ein Beispiel. Woran liegt es? Ein Nachteil."
+    }
+   ],
+   "model": "Für mich ist Porto die freundlichste Stadt, die ich kenne. Als ich dort zum ersten Mal war, habe ich mich in der Altstadt nicht zurechtgefunden. Sofort ist eine ältere Frau auf mich zugegangen und hat mir den Weg gezeigt. Im Restaurant kommt man schnell mit anderen Gästen ins Gespräch, und abends wird auf den Plätzen gesungen und gelacht. Ich glaube, das liegt daran, dass die Menschen dort viel Zeit draußen verbringen. Ein Nachteil ist, dass die Stadt sehr touristisch geworden ist und die Wohnungen teurer werden."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Stellen Sie eine Stadt vor: Wie sind die Menschen dort? / Present a city and its people.",
+  "prep": [
+   "Wählen Sie eine Stadt, die Sie gut kennen.",
+   "Nennen Sie zwei Beispiele aus dem Alltag.",
+   "Erklären Sie einen Grund mit „Das liegt daran, dass …“.",
+   "Nennen Sie einen Nachteil."
+  ],
+  "starters": [
+   "Die Menschen in … sind sehr …",
+   "Man kommt dort schnell ins Gespräch, zum Beispiel …",
+   "Das liegt daran, dass …",
+   "Ein Nachteil ist, dass …",
+   "Man sagt, … sei …"
+  ],
+  "checklist": [
+   "I described people with two adjectives.",
+   "I gave an example from everyday life.",
+   "I explained a reason with daran, dass.",
+   "I mentioned a disadvantage."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Konjunktiv I von „ist“?",
+    "a": "sei"
+   },
+   {
+    "q": "Woran liegt das? – Das liegt ___, dass …",
+    "a": "daran"
+   },
+   {
+    "q": "Unpersönliches Passiv: Im Karneval ___ gefeiert.",
+    "a": "wird"
+   },
+   {
+    "q": "Was ist Kölsch?",
+    "a": "der Dialekt und das Bier von Köln"
+   },
+   {
+    "q": "Gegenteil von „Vorteil“?",
+    "a": "Nachteil"
+   },
+   {
+    "q": "„per du sein“ bedeutet …",
+    "a": "sich duzen"
+   },
+   {
+    "q": "Gegenteil von „zuverlässig“?",
+    "a": "unzuverlässig"
+   }
+  ],
+  "can_do": [
+   "I can describe the mentality of people in a city.",
+   "I can give reasons with Das liegt daran, dass …",
+   "I can recognise Konjunktiv I in reported speech.",
+   "I can use the impersonal passive."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welche Stadt finden Sie besonders freundlich? Warum?",
+   "Kommen Sie leicht mit Fremden ins Gespräch?",
+   "Was sind Vor- und Nachteile Ihrer Stadt?",
+   "Würden Sie gern in Köln wohnen? Warum (nicht)?"
+  ]
+ },
+ "culture_note": {
+  "title": "Köln, Kölsch und das Kölsche Grundgesetz",
+  "text": "Cologne, Germany's fourth-largest city, was founded by the Romans as Colonia almost 2,000 years ago. Its Gothic cathedral (Kölner Dom) is a UNESCO World Heritage site. 'Kölsch' is both the local dialect and the light beer served in small 0.2-litre glasses (Stangen) by waiters called 'Köbes' – famous for their rough charm. The unofficial 'Kölsches Grundgesetz' (Cologne constitution) lists eleven sayings that sum up the local attitude, for example 'Et es wie et es' (It is what it is), 'Et kütt wie et kütt' (What will be, will be) and 'Et hätt noch immer jot jejange' (It has always turned out fine). The street carnival starts on 'Weiberfastnacht', the Thursday before Lent, and hundreds of thousands of people celebrate in costume."
+ }
+}
