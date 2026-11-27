@@ -32,6 +32,8 @@ class Chapter:
     def t(self, text):
         for s in self.transcript():
             if text in s["text"]: return s["t"]
+        for s in self.transcript():
+            if text.lower() in s["text"].lower(): return s["t"]
         raise SystemExit(f"ep{self.ep:03d}: not verbatim in transcript: {text!r}")
     def log(self, t, asr, edited, reason, conf="high"): self._log.append({"t": t, "asr": asr, "edited": edited, "reason": reason, "confidence": conf})
     def vocab(self, de, pos, en, ex, new, level="core", group="", article=None, plural=None, forms=None, note=None, colloc=None):

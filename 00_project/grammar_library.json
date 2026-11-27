@@ -1146,5 +1146,66 @@
    }
   ],
   "first_ep": 9
+ },
+ "adj_nomen": {
+  "title_de": "Adjektive als Nomen: der Erwachsene, ein Jugendlicher",
+  "title_en": "Adjectives used as nouns: der Erwachsene, ein Erwachsener",
+  "level_note": null,
+  "explanation": "Some nouns are adjectives (or participles) written with a capital letter: der/die Erwachsene, der/die Jugendliche, der/die Vorgesetzte, der/die Deutsche. They keep adjective endings, so the ending changes with the article and the case: der Erwachsene, ein Erwachsener, die Erwachsenen, mit den Jugendlichen. Neuter forms after etwas/nichts/viel/alles work the same way: etwas Neues, nichts Besonderes, das Beste.",
+  "table": {
+   "head": [
+    "",
+    "maskulin",
+    "feminin",
+    "Plural"
+   ],
+   "rows": [
+    [
+     "bestimmt (Nom.)",
+     "der Erwachsene",
+     "die Erwachsene",
+     "die Erwachsenen"
+    ],
+    [
+     "unbestimmt (Nom.)",
+     "ein Erwachsener",
+     "eine Erwachsene",
+     "Erwachsene"
+    ],
+    [
+     "Dativ",
+     "mit dem Jugendlichen",
+     "mit der Jugendlichen",
+     "mit (den) Jugendlichen"
+    ],
+    [
+     "neutral",
+     "etwas Neues",
+     "nichts Besonderes",
+     "das Wichtigste"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Für Jugendliche unter 16 ist der Film verboten.",
+   "Mein Nachbar ist ein Deutscher aus Hamburg.",
+   "Gibt es etwas Neues?"
+  ],
+  "pitfall": "The ending depends on the article: ein Erwachsener, but der Erwachsene (like ein großer Mann / der große Mann).",
+  "quick_check": [
+   {
+    "q": "Das Ticket kostet für ___ 10 Euro. (Erwachsene, Plural ohne Artikel)",
+    "a": "Erwachsene"
+   },
+   {
+    "q": "Er ist ein ___. (Jugendlich-, mask., Nom.)",
+    "a": "Jugendlicher"
+   },
+   {
+    "q": "Ich habe etwas ___ gekauft. (neu)",
+    "a": "Neues"
+   }
+  ],
+  "first_ep": 10
  }
 }
