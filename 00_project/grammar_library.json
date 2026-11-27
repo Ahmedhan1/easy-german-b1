@@ -2511,5 +2511,60 @@
    }
   ],
   "first_ep": 28
+ },
+ "haeufigkeit": {
+  "title_de": "Wie oft? Häufigkeitsangaben",
+  "title_en": "Frequency: täglich, regelmäßig, zweimal die Woche",
+  "level_note": null,
+  "explanation": "To say how often you do something, German has adverbs (immer, meistens, oft, manchmal, selten, nie), adjectives in -lich (täglich, wöchentlich, monatlich) and phrases with Mal: einmal, zweimal + die Woche / pro Woche / im Monat. jeden Tag / jede Woche (Akkusativ, no preposition). These time expressions usually come early in the middle field: Ich fahre jeden Tag zweimal 13 Kilometer.",
+  "table": {
+   "head": [
+    "Typ",
+    "Beispiele"
+   ],
+   "rows": [
+    [
+     "Adverbien",
+     "immer – meistens – oft – manchmal – selten – nie"
+    ],
+    [
+     "-lich",
+     "täglich, wöchentlich, monatlich, jährlich"
+    ],
+    [
+     "… Mal",
+     "einmal / zweimal die Woche, dreimal pro Monat"
+    ],
+    [
+     "jede/r/s + Akk.",
+     "jeden Tag, jede Woche, jedes Jahr"
+    ],
+    [
+     "andere",
+     "regelmäßig, ab und zu, hier und da, ständig"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich gehe zweimal pro Woche ins Fitnessstudio.",
+   "Am Wochenende wandere ich manchmal.",
+   "Ich esse fast nie Fleisch."
+  ],
+  "pitfall": "jeden Tag (Akkusativ) – not *an jedem Tag* in everyday speech. And: einmal is one word (einmal, zweimal), but: ein paar Mal, jedes Mal (two words).",
+  "quick_check": [
+   {
+    "q": "Ich gehe ___ Tag joggen. (every)",
+    "a": "jeden"
+   },
+   {
+    "q": "Er trainiert zwei___ die Woche.",
+    "a": "mal"
+   },
+   {
+    "q": "Jeden Tag = ___",
+    "a": "täglich"
+   }
+  ],
+  "first_ep": 29
  }
 }
