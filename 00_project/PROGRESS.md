@@ -52,3 +52,8 @@ Open: page budget (see owner question) before books.json is final.
 - GitHub Actions panel run 46052690157: success. 210 transcript files in 01_sources/captions_raw/*.panel.json (committed).
 - 8 videos without transcript button → 07_qa/MISSING_CAPTIONS.md (owner can supply audio for Whisper).
 - Chapters done & validated: ep001, ep002, ep003, ep004, ep006 (ep005 = no captions).
+
+## 2026-11-27 — speed-up (single agent kept)
+- 00_project/scripts/chapter_kit.py: shared builder (alignment, timestamps, logging, validation in one call) → chapter source files ~40 % shorter.
+- 00_project/grammar_library.json: reusable B1 grammar topics; recycled topics are marked 'Wiederholung und Vertiefung (zuerst in Video N)'.
+- Chapters done & validated: 1, 2, 3, 4, 6, 7, 8, 9 (8 chapters). ep009 captions are poor → many 'unclear' flags for human review.

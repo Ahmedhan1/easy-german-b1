@@ -1090,5 +1090,61 @@
    }
   ],
   "first_ep": 8
+ },
+ "sollte_nicht": {
+  "title_de": "Ratschläge: sollte (nicht), auf keinen Fall, man",
+  "title_en": "Dos and don'ts: man sollte (nicht), auf keinen Fall",
+  "level_note": null,
+  "explanation": "General advice uses the impersonal pronoun man + sollte (+ nicht/kein). Strong warnings use auf keinen Fall (under no circumstances) and auf jeden Fall (definitely). The negation comes before the part it negates: man sollte nicht zu offen sein; man sollte keine Witze über die Ex machen.",
+  "table": {
+   "head": [
+    "Funktion",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Empfehlung",
+     "man sollte + Inf.",
+     "Man sollte authentisch sein."
+    ],
+    [
+     "Warnung",
+     "man sollte nicht / kein …",
+     "Man sollte nicht zu schnell zu viel erzählen."
+    ],
+    [
+     "starke Warnung",
+     "auf keinen Fall + Verb",
+     "Das sollte man auf keinen Fall vermissen."
+    ],
+    [
+     "starke Empfehlung",
+     "auf jeden Fall + Verb",
+     "Locker bleiben, auf jeden Fall."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Beim ersten Date sollte man pünktlich sein.",
+   "Man sollte auf keinen Fall die ganze Zeit aufs Handy schauen.",
+   "Man sollte keine zu persönlichen Fragen stellen."
+  ],
+  "pitfall": "kein negates nouns without an article: man sollte keine Witze machen (not: *nicht Witze*). nicht negates verbs, adjectives and nouns with a definite article.",
+  "quick_check": [
+   {
+    "q": "Man ___ pünktlich sein. (sollen)",
+    "a": "sollte"
+   },
+   {
+    "q": "Man sollte ___ Alkohol trinken. (Negation)",
+    "a": "keinen"
+   },
+   {
+    "q": "Das sollte man auf ___ Fall machen. (never)",
+    "a": "keinen"
+   }
+  ],
+  "first_ep": 9
  }
 }
