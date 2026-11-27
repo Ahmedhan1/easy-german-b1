@@ -1,0 +1,2386 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 25,
+ "video_id": "JgDYckZCvAQ",
+ "video_title": "Germans Answer 6 Personal Questions | Easy German 570",
+ "duration_s": 826,
+ "title_de": "Ich kann, ich will, ich habe Lust",
+ "title_en": "Abilities, wishes and moods",
+ "hook": "Janusch asks people in Berlin to finish six sentences: Ich kann …, Ich kann nicht …, Ich will …, Ich will nicht …, Ich habe Lust auf … and Ich habe keine Lust auf … The answers range from unicycling circus artists to a future octopus expert – and a man who has discovered the power nap.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, was ich kann und was ich nicht kann.",
+   "en": "I can say what I can and can't do."
+  },
+  {
+   "de": "Ich kann Wünsche und Pläne mit „wollen“ ausdrücken.",
+   "en": "I can express wishes and plans with wollen."
+  },
+  {
+   "de": "Ich kann mit „Lust haben auf / zu“ sagen, worauf ich Lust habe.",
+   "en": "I can say what I feel like with Lust haben."
+  },
+  {
+   "de": "Ich kann Wünsche für andere mit „Ich will, dass …“ formulieren.",
+   "en": "I can express wishes for others with dass."
+  },
+  {
+   "de": "Ich kann spontan auf persönliche Fragen antworten.",
+   "en": "I can answer personal questions spontaneously."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Fähigkeiten nennen",
+   "Wünsche und Pläne äußern",
+   "Lust und Unlust ausdrücken"
+  ],
+  "wortschatz": [
+   "Fähigkeiten",
+   "Gefühle und Laune",
+   "Persönlichkeit"
+  ],
+  "grammatik": [
+   "können / wollen – mit nicht",
+   "Lust haben auf / Lust haben, … zu",
+   "Ich will, dass …"
+  ],
+  "aussprache": [
+   "Satzakzent: Kontrast mit nicht und kein"
+  ],
+  "landeskunde": "Das Abitur und das Leben nach der Schule",
+  "film": "Germans Answer 6 Personal Questions"
+ },
+ "meet_episode": {
+  "intro": "In this quick-fire episode, Janusch asks passers-by in Berlin to complete six sentences. The answers are spontaneous, funny and sometimes serious: about skills, wishes for the world, holidays, football, the weather and things people really don't want.",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Sentence-completion game in the street; many very short answers.",
+  "before_watch": [
+   "Complete: Ich kann … / Ich kann nicht …",
+   "What do you really want this year?",
+   "What do you feel like doing right now?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How many sentence beginnings does Janusch use?",
+     "options": [
+      "Six",
+      "Three",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where do two of the people work?",
+     "options": [
+      "In a circus",
+      "In a hospital",
+      "At a school"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Janusch not feel like doing at the end?",
+     "options": [
+      "Tidying his room",
+      "Going to work",
+      "Cooking"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where does Person 10 come from?",
+     "options": [
+      "France and Morocco",
+      "Spain",
+      "Italy"
+     ],
+     "answer": 0,
+     "t": 66
+    },
+    {
+     "q": "What can't Person 19 do as well as his wife?",
+     "options": [
+      "Be patient",
+      "Cook",
+      "Dance"
+     ],
+     "answer": 0,
+     "t": 153
+    },
+    {
+     "q": "What has Person 41 just finished?",
+     "options": [
+      "The Abitur (school-leaving exam)",
+      "University",
+      "An apprenticeship"
+     ],
+     "answer": 0,
+     "t": 329
+    },
+    {
+     "q": "What did Person 54 study?",
+     "options": [
+      "Classical archaeology",
+      "Medicine",
+      "History of art"
+     ],
+     "answer": 0,
+     "t": 538
+    },
+    {
+     "q": "How long should a power nap be, according to Person 56?",
+     "options": [
+      "15 to 30 minutes",
+      "Two hours",
+      "Five minutes"
+     ],
+     "answer": 0,
+     "t": 572
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Janusch, vervollständige bitte diesen Satz: Ich will …"
+  },
+  {
+   "id": "s002",
+   "t": 4,
+   "speaker": "Janusch",
+   "text": "Ich will heute mit den Menschen auf der Straße reden."
+  },
+  {
+   "id": "s003",
+   "t": 9,
+   "speaker": "Host",
+   "text": "Toller Satz! Und genau das ist heute unser Thema: Wir bitten Menschen, Sätze zu vervollständigen. Das hat vor ein paar Monaten Manuel schon mal gemacht – eine ganz tolle Episode – und du wirst das heute fortsetzen, mit anderen Fragen. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'wir fragen Menschen Sätze zu vervollständigen'"
+  },
+  {
+   "id": "s004",
+   "t": 29,
+   "speaker": "Janusch",
+   "text": "Ich kann …"
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Person 1",
+   "text": "Ich kann Basketball spielen."
+  },
+  {
+   "id": "s006",
+   "t": 32,
+   "speaker": "Person 2",
+   "text": "Ich kann Sport machen."
+  },
+  {
+   "id": "s007",
+   "t": 35,
+   "speaker": "Person 3",
+   "text": "Ich kann gut malen."
+  },
+  {
+   "id": "s008",
+   "t": 37,
+   "speaker": "Person 4",
+   "text": "Ich kann morgen ordentlich ausschlafen."
+  },
+  {
+   "id": "s009",
+   "t": 40,
+   "speaker": "Person 5",
+   "text": "Ich kann Ihre Frage jetzt beantworten."
+  },
+  {
+   "id": "s010",
+   "t": 43,
+   "speaker": "Person 6",
+   "text": "Ich kann spazieren gehen."
+  },
+  {
+   "id": "s011",
+   "t": 46,
+   "speaker": "Person 7",
+   "text": "Ich kann mich glücklich schätzen, dass ich heute hier sein darf."
+  },
+  {
+   "id": "s012",
+   "t": 51,
+   "speaker": "Person 8",
+   "text": "Ich kann in manchen Bereichen zum Beispiel gut organisieren."
+  },
+  {
+   "id": "s013",
+   "t": 55,
+   "speaker": "Person 9",
+   "text": "Ich kann gut mit Pflanzen und mit Kindern umgehen."
+  },
+  {
+   "id": "s014",
+   "t": 61,
+   "speaker": "Janusch",
+   "text": "Wow!"
+  },
+  {
+   "id": "s015",
+   "t": 62,
+   "speaker": "Person 10",
+   "text": "Ich kann auf Deutsch reden."
+  },
+  {
+   "id": "s016",
+   "t": 64,
+   "speaker": "Janusch",
+   "text": "Wow! Wo kommst du her?"
+  },
+  {
+   "id": "s017",
+   "t": 66,
+   "speaker": "Person 10",
+   "text": "Aus Frankreich und Marokko."
+  },
+  {
+   "id": "s018",
+   "t": 68,
+   "speaker": "Janusch",
+   "text": "Wow, das ist ja toll! Ich lerne jetzt Französisch."
+  },
+  {
+   "id": "s019",
+   "t": 71,
+   "speaker": "Person 11",
+   "text": "Ich kann alles."
+  },
+  {
+   "id": "s020",
+   "t": 85,
+   "speaker": "Person 12",
+   "text": "Ich kann gut lesen.",
+   "flag": "unclear",
+   "note": "ASR: 'ich kann g lesen'"
+  },
+  {
+   "id": "s021",
+   "t": 88,
+   "speaker": "Person 13",
+   "text": "Ich kann mir was Schönes zu essen holen, weil ich habe Hunger."
+  },
+  {
+   "id": "s022",
+   "t": 91,
+   "speaker": "Person 14",
+   "text": "Ich kann heute mit meinem Freund essen gehen, weil er mich einladen wird."
+  },
+  {
+   "id": "s023",
+   "t": 96,
+   "speaker": "Person 15",
+   "text": "Ich kann meine Freundin sehr gut verstehen."
+  },
+  {
+   "id": "s024",
+   "t": 101,
+   "speaker": "Janusch",
+   "text": "Oh, solche Freunde braucht man."
+  },
+  {
+   "id": "s025",
+   "t": 108,
+   "speaker": "Person 16",
+   "text": "Ich kann morgen auf die Arbeit gehen, würde ich sagen. Wenn Sie wollen – und wenn nicht, dann nicht."
+  },
+  {
+   "id": "s026",
+   "t": 120,
+   "speaker": "Person 17",
+   "text": "Ich kann Einrad fahren und währenddessen jonglieren und ein Lied singen."
+  },
+  {
+   "id": "s027",
+   "t": 128,
+   "speaker": "Janusch",
+   "text": "Wow! Kannst du sie schlagen?"
+  },
+  {
+   "id": "s028",
+   "t": 130,
+   "speaker": "Person 18",
+   "text": "Easy, ganz einfach für mich, gar kein Problem. Ich kann auch Einrad fahren mit einem Pferd an der Hand und in so eine Tuba reinpusten."
+  },
+  {
+   "id": "s029",
+   "t": 143,
+   "speaker": "Janusch",
+   "text": "Wow, ich bin richtig beeindruckt! Und arbeitet ihr im Zirkus?"
+  },
+  {
+   "id": "s030",
+   "t": 149,
+   "speaker": "Person 18",
+   "text": "Ja, natürlich."
+  },
+  {
+   "id": "s031",
+   "t": 150,
+   "speaker": "Janusch",
+   "text": "Ich kann nicht …"
+  },
+  {
+   "id": "s032",
+   "t": 153,
+   "speaker": "Person 19",
+   "text": "Ich kann nicht gut geduldig sein, wie meine Frau."
+  },
+  {
+   "id": "s033",
+   "t": 162,
+   "speaker": "Person 20",
+   "text": "Ich kann nicht so viel essen, wie ich möchte."
+  },
+  {
+   "id": "s034",
+   "t": 167,
+   "speaker": "Person 21",
+   "text": "Ich kann nicht gut Mathe."
+  },
+  {
+   "id": "s035",
+   "t": 170,
+   "speaker": "Person 22",
+   "text": "Ich kann nicht heute in England sein, weil ich in Berlin bin."
+  },
+  {
+   "id": "s036",
+   "t": 176,
+   "speaker": "Janusch",
+   "text": "Logisch."
+  },
+  {
+   "id": "s037",
+   "t": 180,
+   "speaker": "Person 23",
+   "text": "Ich kann nicht so gut streiten."
+  },
+  {
+   "id": "s038",
+   "t": 183,
+   "speaker": "Person 24",
+   "text": "Ich kann mich nicht darüber beklagen, dass heute die Sonne scheint."
+  },
+  {
+   "id": "s039",
+   "t": 187,
+   "speaker": "Person 25",
+   "text": "Ich kann nicht in Urlaub fliegen gerade."
+  },
+  {
+   "id": "s040",
+   "t": 190,
+   "speaker": "Janusch",
+   "text": "Warum?"
+  },
+  {
+   "id": "s041",
+   "t": 191,
+   "speaker": "Person 25",
+   "text": "Weil ich arbeiten muss."
+  },
+  {
+   "id": "s042",
+   "t": 194,
+   "speaker": "Janusch",
+   "text": "Das ist ungerecht."
+  },
+  {
+   "id": "s043",
+   "t": 201,
+   "speaker": "Person 10",
+   "text": "Ich kann nicht singen."
+  },
+  {
+   "id": "s044",
+   "t": 203,
+   "speaker": "Janusch",
+   "text": "Und wenn du singen würdest, würdest du marokkanisch singen oder französisch?"
+  },
+  {
+   "id": "s045",
+   "t": 208,
+   "speaker": "Person 10",
+   "text": "Ähm, oder beides. Wahrscheinlich Französisch. Ja, auch Deutsch, ein bisschen Englisch."
+  },
+  {
+   "id": "s046",
+   "t": 217,
+   "speaker": "Janusch",
+   "text": "Das ist ein Privileg, ne? Du bist eine Polyglottin."
+  },
+  {
+   "id": "s047",
+   "t": 221,
+   "speaker": "Person 26",
+   "text": "Ich kann nicht hochspringen."
+  },
+  {
+   "id": "s048",
+   "t": 223,
+   "speaker": "Person 27",
+   "text": "Ich kann nicht jetzt weglaufen. Ist unhöflich."
+  },
+  {
+   "id": "s049",
+   "t": 227,
+   "speaker": "Person 28",
+   "text": "Ich kann nicht direkt in die Kamera schauen."
+  },
+  {
+   "id": "s050",
+   "t": 232,
+   "speaker": "Janusch",
+   "text": "Das sollst du auch nicht. Du sollst mich anschauen."
+  },
+  {
+   "id": "s051",
+   "t": 237,
+   "speaker": "Person 29",
+   "text": "Ich kann nicht … oh Gott … ich kann nicht Spanisch sprechen."
+  },
+  {
+   "id": "s052",
+   "t": 242,
+   "speaker": "Person 11",
+   "text": "Ich kann nicht eine Antwort finden."
+  },
+  {
+   "id": "s053",
+   "t": 250,
+   "speaker": "Janusch",
+   "text": "Das ist toll, weil wir sind jetzt in so einem logischen Kreis: Du kannst alles, aber du kannst nicht die Antwort finden."
+  },
+  {
+   "id": "s054",
+   "t": 258,
+   "speaker": "Person 30",
+   "text": "Ich kann nicht lügen."
+  },
+  {
+   "id": "s055",
+   "t": 261,
+   "speaker": "Janusch",
+   "text": "Ich kann nicht lügen – und bin ich ein schöner Mensch?"
+  },
+  {
+   "id": "s056",
+   "t": 268,
+   "speaker": "Person 30",
+   "text": "Ja, Sie sind ein schöner Mensch."
+  },
+  {
+   "id": "s057",
+   "t": 271,
+   "speaker": "Janusch",
+   "text": "Ja, siehst du: Sie kann nicht lügen. Das heißt, das ist wahr."
+  },
+  {
+   "id": "s058",
+   "t": 276,
+   "speaker": "Janusch",
+   "text": "Ich will …"
+  },
+  {
+   "id": "s059",
+   "t": 277,
+   "speaker": "Person 31",
+   "text": "Ich will gerne noch den Tag hier genießen."
+  },
+  {
+   "id": "s060",
+   "t": 281,
+   "speaker": "Person 32",
+   "text": "Ich will gerne morgen auf ein Konzert gehen."
+  },
+  {
+   "id": "s061",
+   "t": 286,
+   "speaker": "Janusch",
+   "text": "Was für ein Konzert?"
+  },
+  {
+   "id": "s062",
+   "t": 288,
+   "speaker": "Person 32",
+   "text": "Ein Konzert einer kanadischen Band.",
+   "flag": "unclear",
+   "note": "The band's name is not clear in the captions"
+  },
+  {
+   "id": "s063",
+   "t": 294,
+   "speaker": "Person 33",
+   "text": "Ich will glücklich sein."
+  },
+  {
+   "id": "s064",
+   "t": 296,
+   "speaker": "Person 34",
+   "text": "Ich will Oktopus-Expertin werden."
+  },
+  {
+   "id": "s065",
+   "t": 299,
+   "speaker": "Person 35",
+   "text": "Ich will ganz, ganz viel lernen."
+  },
+  {
+   "id": "s066",
+   "t": 302,
+   "speaker": "Person 36",
+   "text": "Ich will schön schlafen."
+  },
+  {
+   "id": "s067",
+   "t": 305,
+   "speaker": "Person 37",
+   "text": "Ich will jetzt Kaffee trinken gehen."
+  },
+  {
+   "id": "s068",
+   "t": 308,
+   "speaker": "Person 38",
+   "text": "Ich will heute ein Bier trinken."
+  },
+  {
+   "id": "s069",
+   "t": 312,
+   "speaker": "Person 39",
+   "text": "Ich will nach Berlin ziehen."
+  },
+  {
+   "id": "s070",
+   "t": 314,
+   "speaker": "Janusch",
+   "text": "Das ist eine sehr gute Idee."
+  },
+  {
+   "id": "s071",
+   "t": 316,
+   "speaker": "Person 40",
+   "text": "Ich will eine gute Arbeit kriegen."
+  },
+  {
+   "id": "s072",
+   "t": 320,
+   "speaker": "Person 41",
+   "text": "Ich will jetzt Urlaub machen."
+  },
+  {
+   "id": "s073",
+   "t": 327,
+   "speaker": "Janusch",
+   "text": "Und was hast du … Urlaub? Arbeitest du?"
+  },
+  {
+   "id": "s074",
+   "t": 329,
+   "speaker": "Person 41",
+   "text": "Äh, nein, ich arbeite gerade nicht. Ich habe jetzt mein Abi bekommen, aber ich fahre bald nach Kroatien."
+  },
+  {
+   "id": "s075",
+   "t": 335,
+   "speaker": "Person 42",
+   "text": "Ich will in Urlaub fliegen, und ich will mir jetzt auch ein Eis holen."
+  },
+  {
+   "id": "s076",
+   "t": 346,
+   "speaker": "Person 43",
+   "text": "Ich will gerne mal nach Maui fliegen."
+  },
+  {
+   "id": "s077",
+   "t": 350,
+   "speaker": "Janusch",
+   "text": "Fantastisch! Ich auch. Nehmen Sie uns beide mit!",
+   "flag": "unclear",
+   "note": "ASR: 'nhmen uns beide mit'"
+  },
+  {
+   "id": "s078",
+   "t": 355,
+   "speaker": "Person 44",
+   "text": "Ich will, dass sich alle Menschen vertragen. Ja, oder sich gegenseitig wertschätzen."
+  },
+  {
+   "id": "s079",
+   "t": 365,
+   "speaker": "Person 45",
+   "text": "Ich will Freiheit für die Ukraine, für alle, die gute Menschen sind."
+  },
+  {
+   "id": "s080",
+   "t": 372,
+   "speaker": "Person 46",
+   "text": "Ich will morgen auf alle Fälle meine Garnelenbecken in Ordnung bringen."
+  },
+  {
+   "id": "s081",
+   "t": 378,
+   "speaker": "Janusch",
+   "text": "Viel Spaß dabei und viel Erfolg!"
+  },
+  {
+   "id": "s082",
+   "t": 381,
+   "speaker": "Person 47",
+   "text": "Ich will heute noch sehen, wie die Stimmung in Deutschland ist bei einem Fußballmatch. Ich will, dass Deutschland gewinnt."
+  },
+  {
+   "id": "s083",
+   "t": 389,
+   "speaker": "Person 48",
+   "text": "Ich will gleich gerne ein gutes Fußballspiel sehen."
+  },
+  {
+   "id": "s084",
+   "t": 399,
+   "speaker": "Janusch",
+   "text": "Wer gewinnt?"
+  },
+  {
+   "id": "s085",
+   "t": 402,
+   "speaker": "Person 48",
+   "text": "Ich glaube, Spanien gewinnt."
+  },
+  {
+   "id": "s086",
+   "t": 487,
+   "speaker": "Janusch",
+   "text": "Ich will nicht …"
+  },
+  {
+   "id": "s087",
+   "t": 488,
+   "speaker": "Person 49",
+   "text": "Ich will nicht noch mal zur Schule gehen."
+  },
+  {
+   "id": "s088",
+   "t": 492,
+   "speaker": "Person 50",
+   "text": "Ich will nicht zu viel Bier trinken."
+  },
+  {
+   "id": "s089",
+   "t": 496,
+   "speaker": "Person 51",
+   "text": "Ich will nicht unfreundlich zu anderen Menschen sein."
+  },
+  {
+   "id": "s090",
+   "t": 499,
+   "speaker": "Person 52",
+   "text": "Ich will nicht von einer Biene gestochen werden."
+  },
+  {
+   "id": "s091",
+   "t": 503,
+   "speaker": "Janusch",
+   "text": "Hast du eine Allergie?"
+  },
+  {
+   "id": "s092",
+   "t": 505,
+   "speaker": "Person 52",
+   "text": "Ja."
+  },
+  {
+   "id": "s093",
+   "t": 505,
+   "speaker": "Person 53",
+   "text": "Ich will nicht Streit, Konflikt, Gewalt. Ich will nicht, dass unsere Welt im Krieg versinkt. Bitte."
+  },
+  {
+   "id": "s094",
+   "t": 518,
+   "speaker": "Person 10",
+   "text": "Ich will nicht, dass der Rassemblement National regiert."
+  },
+  {
+   "id": "s095",
+   "t": 528,
+   "speaker": "Person 54",
+   "text": "Ich will nicht vergessen, was ich an der Uni studiert habe."
+  },
+  {
+   "id": "s096",
+   "t": 535,
+   "speaker": "Janusch",
+   "text": "Und was hast du studiert?"
+  },
+  {
+   "id": "s097",
+   "t": 538,
+   "speaker": "Person 54",
+   "text": "Klassische Archäologie."
+  },
+  {
+   "id": "s098",
+   "t": 541,
+   "speaker": "Person 32",
+   "text": "Ich will nicht mehr krank sein, wenn ich auf das Konzert gehe."
+  },
+  {
+   "id": "s099",
+   "t": 545,
+   "speaker": "Janusch",
+   "text": "Bist du ein bisschen krank?"
+  },
+  {
+   "id": "s100",
+   "t": 546,
+   "speaker": "Person 32",
+   "text": "Bisschen erkältet."
+  },
+  {
+   "id": "s101",
+   "t": 547,
+   "speaker": "Person 55",
+   "text": "Ich will nicht arbeiten."
+  },
+  {
+   "id": "s102",
+   "t": 551,
+   "speaker": "Person 56",
+   "text": "Ich will nicht einschlafen."
+  },
+  {
+   "id": "s103",
+   "t": 554,
+   "speaker": "Janusch",
+   "text": "Magst du nicht?"
+  },
+  {
+   "id": "s104",
+   "t": 555,
+   "speaker": "Person 56",
+   "text": "Na ja, ich habe mich gerade so als Kind gefühlt, weißt du: Ich will jetzt nicht schlafen gehen. Als Kind habe ich das gehasst, aber jetzt als alter Mann liebe ich einen Powernap."
+  },
+  {
+   "id": "s105",
+   "t": 569,
+   "speaker": "Janusch",
+   "text": "Stimmt, das stimmt. Darf nicht zu lange sein."
+  },
+  {
+   "id": "s106",
+   "t": 572,
+   "speaker": "Person 56",
+   "text": "Nur eine halbe Stunde. Oder 15 Minuten."
+  },
+  {
+   "id": "s107",
+   "t": 577,
+   "speaker": "Person 57",
+   "text": "Ich will nicht, dass der Sommer schnell vorbeigeht. Das will ich nicht."
+  },
+  {
+   "id": "s108",
+   "t": 585,
+   "speaker": "Janusch",
+   "text": "Ich habe Lust auf …"
+  },
+  {
+   "id": "s109",
+   "t": 587,
+   "speaker": "Person 58",
+   "text": "Ich habe Lust auf etwas Süßes, jetzt gerade."
+  },
+  {
+   "id": "s110",
+   "t": 590,
+   "speaker": "Person 59",
+   "text": "Ich habe Lust auf viel Bier."
+  },
+  {
+   "id": "s111",
+   "t": 593,
+   "speaker": "Person 60",
+   "text": "Ich habe Lust auf ein Eis, obwohl es gerade sehr kühl ist."
+  },
+  {
+   "id": "s112",
+   "t": 597,
+   "speaker": "Person 61",
+   "text": "Ich habe Lust auf Pfannkuchen.",
+   "flag": "unclear",
+   "note": "ASR: 'pfunnkuch'"
+  },
+  {
+   "id": "s113",
+   "t": 599,
+   "speaker": "Person 62",
+   "text": "Ich habe Lust auf ein sehr gutes Essen mit guten Drinks gleich."
+  },
+  {
+   "id": "s114",
+   "t": 603,
+   "speaker": "Person 63",
+   "text": "Ich habe Lust auf viele verschiedene Erfahrungen."
+  },
+  {
+   "id": "s115",
+   "t": 606,
+   "speaker": "Janusch",
+   "text": "Ja, du bist, keine Ahnung, 18 oder so?"
+  },
+  {
+   "id": "s116",
+   "t": 612,
+   "speaker": "Person 63",
+   "text": "20."
+  },
+  {
+   "id": "s117",
+   "t": 613,
+   "speaker": "Janusch",
+   "text": "20, Entschuldigung."
+  },
+  {
+   "id": "s118",
+   "t": 614,
+   "speaker": "Person 64",
+   "text": "Ich habe Lust auf viel gute Laune und Leichtigkeit."
+  },
+  {
+   "id": "s119",
+   "t": 618,
+   "speaker": "Person 65",
+   "text": "Ich habe Lust, Campari zu trinken.",
+   "flag": "unclear",
+   "note": "ASR: 'Campari tänken'"
+  },
+  {
+   "id": "s120",
+   "t": 622,
+   "speaker": "Person 66",
+   "text": "Ich habe Lust, meine Freunde zu sehen und Kuchen zu machen.",
+   "flag": "unclear",
+   "note": "Spoken: 'Lust auf meine Freunde sehen und Kuchen machen' – smoothed"
+  },
+  {
+   "id": "s121",
+   "t": 631,
+   "speaker": "Person 10",
+   "text": "Ich habe Lust auf den Atlantik."
+  },
+  {
+   "id": "s122",
+   "t": 635,
+   "speaker": "Janusch",
+   "text": "Was bedeutet das?"
+  },
+  {
+   "id": "s123",
+   "t": 636,
+   "speaker": "Person 10",
+   "text": "Atlantischer Ozean: Frankreich, ein Meer, ein großes Meer, Portugal, ganz viele Länder, die daran grenzen."
+  },
+  {
+   "id": "s124",
+   "t": 645,
+   "speaker": "Person 67",
+   "text": "Ich habe Lust, so in einem Park zu tanzen."
+  },
+  {
+   "id": "s125",
+   "t": 652,
+   "speaker": "Person 68",
+   "text": "Ich habe Lust darauf, im Meer zu schwimmen."
+  },
+  {
+   "id": "s126",
+   "t": 655,
+   "speaker": "Person 69",
+   "text": "Ich habe Lust, nach Italien zu ziehen und dort mit voll vielen Tieren und meiner besten Freundin zu leben.",
+   "flag": "unclear",
+   "note": "ASR: 'ich habe Lust nach Italien zu auf zu leben mit voll vielen Tieren'"
+  },
+  {
+   "id": "s127",
+   "t": 664,
+   "speaker": "Janusch",
+   "text": "Ich habe keine Lust auf …"
+  },
+  {
+   "id": "s128",
+   "t": 670,
+   "speaker": "Person 70",
+   "text": "Ich habe keine Lust auf Menschen, die das Aussehen von anderen kommentieren."
+  },
+  {
+   "id": "s129",
+   "t": 681,
+   "speaker": "Person 71",
+   "text": "Ich habe keine Lust auf Fußball."
+  },
+  {
+   "id": "s130",
+   "t": 685,
+   "speaker": "Person 72",
+   "text": "Ich habe keine Lust auf weiteren Regen diesen Sommer."
+  },
+  {
+   "id": "s131",
+   "t": 691,
+   "speaker": "Person 73",
+   "text": "Ich habe keine Lust auf aggressive Menschen."
+  },
+  {
+   "id": "s132",
+   "t": 694,
+   "speaker": "Person 74",
+   "text": "Ich habe keine Lust auf schlechte Stimmung."
+  },
+  {
+   "id": "s133",
+   "t": 698,
+   "speaker": "Person 75",
+   "text": "Ich habe keine Lust auf Stress und schlechte Laune."
+  },
+  {
+   "id": "s134",
+   "t": 702,
+   "speaker": "Person 76",
+   "text": "Ich habe keine Lust auf schlechte Laune und Regentage, und die Idioten um uns herum."
+  },
+  {
+   "id": "s135",
+   "t": 710,
+   "speaker": "Janusch",
+   "text": "Da kann ich zustimmen."
+  },
+  {
+   "id": "s136",
+   "t": 711,
+   "speaker": "Person 77",
+   "text": "Ich habe keine Lust auf ein stressiges Wochenende."
+  },
+  {
+   "id": "s137",
+   "t": 721,
+   "speaker": "Person 78",
+   "text": "Ich habe keine Lust auf große Autos in dieser Stadt."
+  },
+  {
+   "id": "s138",
+   "t": 732,
+   "speaker": "Person 79",
+   "text": "Ich habe keine Lust auf Hunde."
+  },
+  {
+   "id": "s139",
+   "t": 736,
+   "speaker": "Janusch",
+   "text": "Magst du keine Hunde?"
+  },
+  {
+   "id": "s140",
+   "t": 738,
+   "speaker": "Person 79",
+   "text": "Nein."
+  },
+  {
+   "id": "s141",
+   "t": 738,
+   "speaker": "Janusch",
+   "text": "Was für ein Monster bist du!"
+  },
+  {
+   "id": "s142",
+   "t": 741,
+   "speaker": "Person 80",
+   "text": "Ich habe keine Lust auf Club heute Nacht."
+  },
+  {
+   "id": "s143",
+   "t": 751,
+   "speaker": "Person 81",
+   "text": "Ich habe keine Lust auf Regen jetzt gleich. Das wäre nicht schön."
+  },
+  {
+   "id": "s144",
+   "t": 756,
+   "speaker": "Person 82",
+   "text": "Ich habe keine Lust auf schlechtes Wetter."
+  },
+  {
+   "id": "s145",
+   "t": 760,
+   "speaker": "Person 83",
+   "text": "Ich habe keine Lust auf Nazis."
+  },
+  {
+   "id": "s146",
+   "t": 763,
+   "speaker": "Person 84",
+   "text": "Ich habe keine Lust auf Hausarbeit."
+  },
+  {
+   "id": "s147",
+   "t": 768,
+   "speaker": "Janusch",
+   "text": "Welche Arbeit?"
+  },
+  {
+   "id": "s148",
+   "t": 771,
+   "speaker": "Person 84",
+   "text": "Hausarbeit."
+  },
+  {
+   "id": "s149",
+   "t": 775,
+   "speaker": "Host",
+   "text": "Jetzt seid ihr dran! Beantwortet doch mal unsere Fragen aus dem Video heute in den Kommentaren: Ich kann, ich kann nicht, ich will, ich will nicht, ich habe Lust auf und ich habe keine Lust auf. Janusch, was sagst du?"
+  },
+  {
+   "id": "s150",
+   "t": 788,
+   "speaker": "Janusch",
+   "text": "Ich habe keine Lust darauf, mein Zimmer aufzuräumen."
+  },
+  {
+   "id": "s151",
+   "t": 794,
+   "speaker": "Host",
+   "text": "Das stimmt. Janusch lebt immer noch wie ein Kind."
+  },
+  {
+   "id": "s152",
+   "t": 799,
+   "speaker": "Janusch",
+   "text": "Wie ein Künstler, würde ich sagen."
+  },
+  {
+   "id": "s153",
+   "t": 801,
+   "speaker": "Host",
+   "text": "War schön mit euch! Wir freuen uns, wenn ihr auch das nächste Video wieder anguckt. Schaut mal auf unseren Kanal, wir haben über 1000 Videos zum Deutschlernen. Bis bald, ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 405,
+   "asr": "unser heutiger Sponsor heißt lingopie … 7 Tage lang umsonst",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:45–07:58) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 135,
+   "asr": "in so eine tuber reinpusten",
+   "edited": "in so eine Tuba reinpusten",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 217,
+   "asr": "polyglottin",
+   "edited": "Polyglottin",
+   "reason": "Capitalised noun",
+   "confidence": "high"
+  },
+  {
+   "t": 294,
+   "asr": "Octopus Expertin",
+   "edited": "Oktopus-Expertin",
+   "reason": "German spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 373,
+   "asr": "Garnelenbecken",
+   "edited": "Garnelenbecken",
+   "reason": "Kept (shrimp tank)",
+   "confidence": "high"
+  },
+  {
+   "t": 522,
+   "asr": "rassembl national",
+   "edited": "Rassemblement National",
+   "reason": "French political party",
+   "confidence": "high"
+  },
+  {
+   "t": 594,
+   "asr": "pfunnkuch",
+   "edited": "Pfannkuchen",
+   "reason": "ASR (flagged)",
+   "confidence": "medium"
+  },
+  {
+   "t": 712,
+   "asr": "ich habe keine Lust dass du viel Bier trinkst ja toll dann kannst du mit meine Frau lange in die Hand schüttel",
+   "edited": "(omitted)",
+   "reason": "Unclear exchange omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 749,
+   "asr": "ich habe keine Lust auf einfach Club",
+   "edited": "Ich habe keine Lust auf Club",
+   "reason": "Filler removed",
+   "confidence": "medium"
+  },
+  {
+   "t": 795,
+   "asr": "das stimmt Jan lebt immer noch wie ein Kind",
+   "edited": "Janusch lebt immer noch wie ein Kind",
+   "reason": "Name",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "vervollständigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to complete",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Janusch, vervollständige bitte diesen Satz",
+    "t": 0
+   },
+   "example_new": "Bitte vervollständigen Sie das Formular.",
+   "forms": "vervollständigt – hat vervollständigt",
+   "note": "vollständig = complete"
+  },
+  {
+   "id": "v02",
+   "de": "fortsetzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to continue",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "du wirst das heute fortsetzen",
+    "t": 9
+   },
+   "example_new": "Wir setzen das Gespräch morgen fort.",
+   "forms": "setzt fort – hat fortgesetzt",
+   "note": "die Fortsetzung = sequel"
+  },
+  {
+   "id": "v03",
+   "de": "ausschlafen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to sleep in",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Ich kann morgen ordentlich ausschlafen.",
+    "t": 37
+   },
+   "example_new": "Am Sonntag schlafe ich immer aus.",
+   "forms": "schläft aus – hat ausgeschlafen"
+  },
+  {
+   "id": "v04",
+   "de": "sich glücklich schätzen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to consider oneself lucky",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich kann mich glücklich schätzen, dass ich heute hier sein darf.",
+    "t": 46
+   },
+   "example_new": "Wir können uns glücklich schätzen."
+  },
+  {
+   "id": "v05",
+   "de": "mit etwas umgehen können",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be good with something",
+   "level": "expression",
+   "group": "Fähigkeiten",
+   "example_video": {
+    "text": "Ich kann gut mit Pflanzen und mit Kindern umgehen.",
+    "t": 55
+   },
+   "example_new": "Sie kann gut mit Geld umgehen.",
+   "note": "Recycled from chapter 23"
+  },
+  {
+   "id": "v06",
+   "de": "einladen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to invite; to treat (pay for)",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "weil er mich einladen wird",
+    "t": 91
+   },
+   "example_new": "Ich lade dich zum Essen ein.",
+   "forms": "lädt ein – hat eingeladen",
+   "note": "Ich lade dich ein = I'll pay"
+  },
+  {
+   "id": "v07",
+   "de": "Einrad",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Einräder",
+   "en": "unicycle",
+   "level": "extra",
+   "group": "Fähigkeiten",
+   "example_video": {
+    "text": "Ich kann Einrad fahren",
+    "t": 120
+   },
+   "example_new": "Mein Sohn lernt Einrad fahren."
+  },
+  {
+   "id": "v08",
+   "de": "jonglieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to juggle",
+   "level": "core",
+   "group": "Fähigkeiten",
+   "example_video": {
+    "text": "und währenddessen jonglieren",
+    "t": 120
+   },
+   "example_new": "Er kann mit fünf Bällen jonglieren.",
+   "forms": "jongliert – hat jongliert"
+  },
+  {
+   "id": "v09",
+   "de": "währenddessen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "meanwhile, at the same time",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "und währenddessen jonglieren",
+    "t": 120
+   },
+   "example_new": "Ich koche, und währenddessen höre ich Musik.",
+   "note": "während (conj./prep.) = while, during"
+  },
+  {
+   "id": "v10",
+   "de": "beeindruckt",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "impressed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ich bin richtig beeindruckt",
+    "t": 143
+   },
+   "example_new": "Ich bin von deinem Deutsch beeindruckt.",
+   "note": "beeindrucken; beeindruckend = impressive"
+  },
+  {
+   "id": "v11",
+   "de": "geduldig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "patient",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Ich kann nicht gut geduldig sein, wie meine Frau.",
+    "t": 153
+   },
+   "example_new": "Sei bitte geduldig mit mir!",
+   "note": "die Geduld; Gegenteil: ungeduldig"
+  },
+  {
+   "id": "v12",
+   "de": "streiten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to argue",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich kann nicht so gut streiten.",
+    "t": 180
+   },
+   "example_new": "Meine Geschwister streiten oft.",
+   "forms": "streitet – hat gestritten",
+   "note": "sich streiten; der Streit"
+  },
+  {
+   "id": "v13",
+   "de": "sich beklagen",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to complain",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich kann mich nicht darüber beklagen, dass heute die Sonne scheint.",
+    "t": 183
+   },
+   "example_new": "Er beklagt sich über den Lärm.",
+   "forms": "beklagt sich – hat sich beklagt",
+   "note": "= sich beschweren"
+  },
+  {
+   "id": "v14",
+   "de": "ungerecht",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unfair",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Das ist ungerecht.",
+    "t": 194
+   },
+   "example_new": "Ich finde die Entscheidung ungerecht.",
+   "note": "Gegenteil: gerecht; die Gerechtigkeit"
+  },
+  {
+   "id": "v15",
+   "de": "unhöflich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "impolite, rude",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Ich kann nicht jetzt weglaufen. Ist unhöflich.",
+    "t": 223
+   },
+   "example_new": "Es ist unhöflich, nicht zu grüßen.",
+   "note": "Gegenteil: höflich"
+  },
+  {
+   "id": "v16",
+   "de": "lügen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to lie",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich kann nicht lügen.",
+    "t": 258
+   },
+   "example_new": "Kinder sollen nicht lügen.",
+   "forms": "lügt – hat gelogen",
+   "note": "die Lüge"
+  },
+  {
+   "id": "v17",
+   "de": "genießen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to enjoy",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich will gerne noch den Tag hier genießen.",
+    "t": 277
+   },
+   "example_new": "Genieß deinen Urlaub!",
+   "forms": "genießt – hat genossen"
+  },
+  {
+   "id": "v18",
+   "de": "ziehen (nach)",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to move (to a place)",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Ich will nach Berlin ziehen.",
+    "t": 312
+   },
+   "example_new": "Wir ziehen nächstes Jahr nach Hamburg.",
+   "forms": "zieht – ist gezogen",
+   "note": "umziehen = to move house"
+  },
+  {
+   "id": "v19",
+   "de": "sich vertragen",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to get along",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich will, dass sich alle Menschen vertragen.",
+    "t": 355
+   },
+   "example_new": "Die Kinder vertragen sich wieder.",
+   "forms": "verträgt sich – hat sich vertragen"
+  },
+  {
+   "id": "v20",
+   "de": "wertschätzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to appreciate, to value",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "oder sich gegenseitig wertschätzen",
+    "t": 355
+   },
+   "example_new": "Ich schätze deine Hilfe sehr wert.",
+   "forms": "schätzt wert – hat wertgeschätzt",
+   "note": "die Wertschätzung"
+  },
+  {
+   "id": "v21",
+   "de": "in Ordnung bringen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to sort out, to fix",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "meine Garnelenbecken in Ordnung bringen",
+    "t": 372
+   },
+   "example_new": "Ich muss meine Papiere in Ordnung bringen."
+  },
+  {
+   "id": "v22",
+   "de": "stechen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to sting, to stab",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Ich will nicht von einer Biene gestochen werden.",
+    "t": 499
+   },
+   "example_new": "Mich hat eine Wespe gestochen.",
+   "forms": "sticht – hat gestochen"
+  },
+  {
+   "id": "v23",
+   "de": "erkältet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "having a cold",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Bisschen erkältet.",
+    "t": 546
+   },
+   "example_new": "Ich bin stark erkältet.",
+   "note": "die Erkältung; sich erkälten"
+  },
+  {
+   "id": "v24",
+   "de": "Lust auf etwas haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to feel like (having) something",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich habe Lust auf etwas Süßes, jetzt gerade.",
+    "t": 587
+   },
+   "example_new": "Hast du Lust auf Kino?",
+   "note": "Lust haben, etwas zu tun"
+  },
+  {
+   "id": "v25",
+   "de": "Laune",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Launen",
+   "en": "mood",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich habe Lust auf viel gute Laune und Leichtigkeit.",
+    "t": 614
+   },
+   "example_new": "Heute habe ich schlechte Laune.",
+   "collocation": "gute / schlechte Laune haben"
+  },
+  {
+   "id": "v26",
+   "de": "grenzen an",
+   "pos": "Verb + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to border on",
+   "level": "core",
+   "group": "Geografie",
+   "example_video": {
+    "text": "ganz viele Länder, die daran grenzen",
+    "t": 636
+   },
+   "example_new": "Deutschland grenzt an neun Länder.",
+   "forms": "grenzt – hat gegrenzt",
+   "note": "die Grenze"
+  },
+  {
+   "id": "v27",
+   "de": "Aussehen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "appearance, looks",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Menschen, die das Aussehen von anderen kommentieren",
+    "t": 670
+   },
+   "example_new": "Das Aussehen ist nicht so wichtig.",
+   "note": "aussehen (verb) = to look"
+  },
+  {
+   "id": "v28",
+   "de": "zustimmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to agree",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Da kann ich zustimmen.",
+    "t": 710
+   },
+   "example_new": "Ich stimme dir völlig zu.",
+   "forms": "stimmt zu – hat zugestimmt",
+   "note": "+ Dativ: jemandem zustimmen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Ich kann, ich will, ich habe Lust",
+  "groups": [
+   {
+    "label": "Fähigkeiten",
+    "items": [
+     "mit etwas umgehen können",
+     "das Einrad",
+     "jonglieren",
+     "währenddessen",
+     "vervollständigen",
+     "fortsetzen"
+    ]
+   },
+   {
+    "label": "Wünsche und Pläne",
+    "items": [
+     "genießen",
+     "ziehen (nach)",
+     "einladen",
+     "ausschlafen",
+     "in Ordnung bringen",
+     "Lust auf etwas haben"
+    ]
+   },
+   {
+    "label": "Persönlichkeit",
+    "items": [
+     "geduldig",
+     "unhöflich",
+     "lügen",
+     "streiten",
+     "sich beklagen",
+     "das Aussehen",
+     "zustimmen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "sich glücklich schätzen",
+     "beeindruckt",
+     "ungerecht",
+     "sich vertragen",
+     "wertschätzen",
+     "die Laune",
+     "erkältet",
+     "stechen",
+     "grenzen an"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "können, wollen und ihre Verneinung",
+   "title_en": "Modal verbs können and wollen – affirmative and negative",
+   "level_note": null,
+   "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations.",
+   "table": {
+    "head": [
+     "Person",
+     "können",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "kann",
+      "will"
+     ],
+     [
+      "du",
+      "kannst",
+      "willst"
+     ],
+     [
+      "er/sie/es",
+      "kann",
+      "will"
+     ],
+     [
+      "wir",
+      "können",
+      "wollen"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "wollt"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "wollen"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich kann Einrad fahren und währenddessen jonglieren und ein Lied singen.",
+     "t": 120
+    },
+    {
+     "text": "Ich will nicht noch mal zur Schule gehen.",
+     "t": 488
+    },
+    {
+     "text": "Ich will nicht, dass der Sommer schnell vorbeigeht.",
+     "t": 577
+    }
+   ],
+   "examples_new": [
+    "Ich kann gut kochen, aber ich kann nicht backen.",
+    "Wir wollen im Sommer nach Kroatien fahren.",
+    "Ich will nicht, dass du traurig bist."
+   ],
+   "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+   "quick_check": [
+    {
+     "q": "Er ___ gut malen. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "___ du mit ins Kino kommen? (wollen)",
+     "a": "Willst"
+    },
+    {
+     "q": "Ich will nicht, ___ es regnet.",
+     "a": "dass"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Lust haben auf + Akk. / Lust haben, … zu + Infinitiv",
+   "title_en": "Expressing wishes: Lust haben auf (noun) and Lust haben, … zu (verb)",
+   "level_note": null,
+   "explanation": "To say what you feel like, use Lust haben auf + Akkusativ with a noun (Ich habe Lust auf ein Eis) or Lust haben + zu-infinitive with an action (Ich habe Lust, im Meer zu schwimmen). Negation with keine: Ich habe keine Lust auf Stress / keine Lust, aufzuräumen. darauf can anticipate the infinitive: Ich habe Lust darauf, im Meer zu schwimmen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Lust auf + Akk.",
+      "Ich habe Lust auf etwas Süßes."
+     ],
+     [
+      "keine Lust auf + Akk.",
+      "Ich habe keine Lust auf schlechtes Wetter."
+     ],
+     [
+      "Lust, … zu + Inf.",
+      "Ich habe Lust, in einem Park zu tanzen."
+     ],
+     [
+      "Lust darauf, … zu + Inf.",
+      "Ich habe Lust darauf, im Meer zu schwimmen."
+     ],
+     [
+      "Frage",
+      "Hast du Lust auf Kino? / Hast du Lust, mitzukommen?"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich habe Lust auf etwas Süßes, jetzt gerade.",
+     "t": 587
+    },
+    {
+     "text": "Ich habe Lust darauf, im Meer zu schwimmen.",
+     "t": 652
+    },
+    {
+     "text": "Ich habe keine Lust darauf, mein Zimmer aufzuräumen.",
+     "t": 788
+    }
+   ],
+   "examples_new": [
+    "Hast du Lust auf einen Spaziergang?",
+    "Ich habe keine Lust, heute zu kochen.",
+    "Wir haben Lust, ans Meer zu fahren."
+   ],
+   "pitfall": "Don't mix the two structures: *Ich habe Lust auf meine Freunde sehen* is spoken German but not correct – say Ich habe Lust, meine Freunde zu sehen. And negation is keine Lust (not *nicht Lust*).",
+   "quick_check": [
+    {
+     "q": "Ich habe Lust ___ eine Pizza.",
+     "a": "auf"
+    },
+    {
+     "q": "Ich habe ___ Lust auf Regen.",
+     "a": "keine"
+    },
+    {
+     "q": "Hast du Lust, ins Kino ___ gehen?",
+     "a": "zu"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+   "title_en": "Review: Ich will, dass … – wishes for other people",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 4)",
+   "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt). With wollen: Ich will etwas tun (same subject, infinitive) vs. Ich will, dass du etwas tust (different subject, dass-clause). Reflexive pronouns stand early in the dass-clause: dass sich alle Menschen vertragen.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "dass-Satz (Verb am Ende)"
+    ],
+    "rows": [
+     [
+      "Ich habe gelernt,",
+      "dass ich sparsam sein kann."
+     ],
+     [
+      "Ich habe gemerkt,",
+      "dass ich in einer Stadt wohnen möchte."
+     ],
+     [
+      "Ich denke,",
+      "dass es mir leichter fällt."
+     ],
+     [
+      "Ich glaube, (ohne dass)",
+      "ich bin toleranter geworden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich will, dass du glücklich bist.",
+    "Ich will nicht, dass der Urlaub vorbei ist.",
+    "Ich freue mich darüber, dass du da bist."
+   ],
+   "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+   "quick_check": [
+    {
+     "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+     "a": "dass"
+    },
+    {
+     "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+     "a": "ist"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich will, dass sich alle Menschen vertragen.",
+     "t": 355
+    },
+    {
+     "text": "Ich will nicht, dass unsere Welt im Krieg versinkt.",
+     "t": 505
+    },
+    {
+     "text": "Ich kann mich nicht darüber beklagen, dass heute die Sonne scheint.",
+     "t": 183
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Satzakzent: Kontrast mit nicht und kein",
+  "explanation": "In contrast sentences, the stress falls on the word that makes the difference. In 'Ich kann NICHT singen' the stress is on nicht; in 'Ich habe KEINE Lust auf Regen' it is on keine. When a person contrasts two things, both get stress: 'Ich kann Fran-ZÖ-sisch, aber nicht SPA-nisch.'",
+  "items": [
+   {
+    "de": "Ich kann NICHT lügen.",
+    "note": "stress on nicht"
+   },
+   {
+    "de": "Ich habe KEINE Lust auf Stress.",
+    "note": "stress on keine"
+   },
+   {
+    "de": "Ich will nicht ARBEITEN – ich will SCHLAFEN.",
+    "note": "contrast"
+   }
+  ],
+  "task": "Vervollständigen Sie mit Kontrast: „Ich kann …, aber ich kann nicht …“ / Complete with a contrast."
+ },
+ "real_life": [
+  {
+   "title": "Verabredung",
+   "context": "Zwei Freundinnen planen den Abend. / Two friends plan the evening.",
+   "lines": [
+    {
+     "speaker": "Nora",
+     "text": "Hast du Lust, heute Abend ins Kino zu gehen?"
+    },
+    {
+     "speaker": "Ida",
+     "text": "Ehrlich gesagt habe ich keine Lust auf Kino. Ich bin ein bisschen erkältet."
+    },
+    {
+     "speaker": "Nora",
+     "text": "Oh nein! Dann komme ich mit Suppe vorbei, und wir machen es uns gemütlich."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Das ist lieb. Ich will aber nicht, dass du dich ansteckst!"
+    },
+    {
+     "speaker": "Nora",
+     "text": "Keine Sorge, ich bin ganz gesund."
+    }
+   ]
+  },
+  {
+   "title": "Im Vorstellungsgespräch",
+   "context": "Eine Chefin fragt nach Stärken und Schwächen. / A job interview.",
+   "lines": [
+    {
+     "speaker": "Frau Kaya",
+     "text": "Was können Sie besonders gut?"
+    },
+    {
+     "speaker": "Herr Lenz",
+     "text": "Ich kann gut organisieren und gut mit Kunden umgehen."
+    },
+    {
+     "speaker": "Frau Kaya",
+     "text": "Und was können Sie nicht so gut?"
+    },
+    {
+     "speaker": "Herr Lenz",
+     "text": "Ich bin manchmal nicht sehr geduldig. Aber ich will das verbessern."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "ausschlafen",
+     "to sleep in"
+    ],
+    [
+     "geduldig",
+     "patient"
+    ],
+    [
+     "lügen",
+     "to lie"
+    ],
+    [
+     "genießen",
+     "to enjoy"
+    ],
+    [
+     "sich vertragen",
+     "to get along"
+    ],
+    [
+     "erkältet",
+     "having a cold"
+    ],
+    [
+     "die Laune",
+     "mood"
+    ],
+    [
+     "zustimmen",
+     "to agree"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer sagt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Warum kann Person 14 heute essen gehen?",
+     "options": [
+      "Ihr Freund lädt sie ein.",
+      "Sie hat Geburtstag.",
+      "Sie hat frei."
+     ],
+     "answer": 0,
+     "explain": "„… weil er mich einladen wird.“",
+     "t": 91
+    },
+    {
+     "q": "Warum kann Person 25 nicht in Urlaub fliegen?",
+     "options": [
+      "Sie muss arbeiten.",
+      "Sie hat kein Geld.",
+      "Sie hat Flugangst."
+     ],
+     "answer": 0,
+     "explain": "„Weil ich arbeiten muss.“",
+     "t": 191
+    },
+    {
+     "q": "Was will Person 34 werden?",
+     "options": [
+      "Oktopus-Expertin",
+      "Ärztin",
+      "Lehrerin"
+     ],
+     "answer": 0,
+     "explain": "„Ich will Oktopus-Expertin werden.“",
+     "t": 296
+    },
+    {
+     "q": "Warum will Person 52 nicht gestochen werden?",
+     "options": [
+      "Sie hat eine Allergie.",
+      "Sie hat Angst vor Schmerzen.",
+      "Sie ist Imkerin."
+     ],
+     "answer": 0,
+     "explain": "„Hast du eine Allergie?“ – „Ja.“",
+     "t": 503
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 10 spricht nur Französisch.",
+     "answer": false,
+     "explain": "Französisch, auch Deutsch, ein bisschen Englisch.",
+     "t": 208
+    },
+    {
+     "q": "Person 41 fährt bald nach Kroatien.",
+     "answer": true,
+     "explain": "„… ich fahre bald nach Kroatien.“",
+     "t": 329
+    },
+    {
+     "q": "Person 56 hat als Kind gern geschlafen.",
+     "answer": false,
+     "explain": "„Als Kind habe ich das gehasst …“",
+     "t": 555
+    },
+    {
+     "q": "Person 60 hat Lust auf ein Eis, obwohl es kühl ist.",
+     "answer": true,
+     "explain": "„… obwohl es gerade sehr kühl ist.“",
+     "t": 593
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "können und wollen",
+   "instruction_de": "Ergänzen Sie die richtige Form.",
+   "instruction_en": "Fill in the modal verb.",
+   "items": [
+    {
+     "q": "Er ___ Einrad fahren. (können)",
+     "answers": [
+      "kann"
+     ],
+     "explain": "er kann."
+    },
+    {
+     "q": "Wir ___ nach Berlin ziehen. (wollen)",
+     "answers": [
+      "wollen"
+     ],
+     "explain": "wir wollen."
+    },
+    {
+     "q": "___ du jonglieren? (können)",
+     "answers": [
+      "Kannst"
+     ],
+     "explain": "du kannst."
+    },
+    {
+     "q": "Sie ___ nicht noch mal zur Schule gehen. (wollen, sie = Singular)",
+     "answers": [
+      "will"
+     ],
+     "explain": "sie will – ohne -t."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Lust haben",
+   "instruction_de": "Ergänzen Sie auf, keine, zu oder darauf.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich habe Lust ___ etwas Süßes.",
+     "answers": [
+      "auf"
+     ],
+     "explain": "Lust auf + Akk."
+    },
+    {
+     "q": "Ich habe ___ Lust auf Stress.",
+     "answers": [
+      "keine"
+     ],
+     "explain": "Negation: keine Lust."
+    },
+    {
+     "q": "Hast du Lust, im Park ___ tanzen?",
+     "answers": [
+      "zu"
+     ],
+     "explain": "Lust, … zu + Inf."
+    },
+    {
+     "q": "Ich habe keine Lust ___, mein Zimmer aufzuräumen.",
+     "answers": [
+      "darauf"
+     ],
+     "explain": "Platzhalter darauf."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Ich will, dass …",
+   "instruction_de": "Ergänzen Sie das Verb am Ende.",
+   "instruction_en": "Put the verb at the end.",
+   "items": [
+    {
+     "q": "Ich will, dass sich alle Menschen ___. (vertragen)",
+     "answers": [
+      "vertragen"
+     ],
+     "explain": "Verb am Ende."
+    },
+    {
+     "q": "Ich will nicht, dass der Sommer schnell ___. (vorbeigehen)",
+     "answers": [
+      "vorbeigeht"
+     ],
+     "explain": "trennbares Verb am Ende zusammen."
+    },
+    {
+     "q": "Ich will, dass Deutschland ___. (gewinnen)",
+     "answers": [
+      "gewinnt"
+     ],
+     "explain": "Verb am Ende."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "ausschlafen.",
+      "Ich",
+      "morgen",
+      "kann"
+     ],
+     "answer": "Ich kann morgen ausschlafen.",
+     "alt": [
+      "Morgen kann ich ausschlafen."
+     ]
+    },
+    {
+     "words": [
+      "im Meer",
+      "Ich habe Lust,",
+      "zu schwimmen."
+     ],
+     "answer": "Ich habe Lust, im Meer zu schwimmen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "dass",
+      "Ich will nicht,",
+      "es",
+      "regnet."
+     ],
+     "answer": "Ich will nicht, dass es regnet.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf",
+      "keine Lust",
+      "Ich habe",
+      "schlechte Laune."
+     ],
+     "answer": "Ich habe keine Lust auf schlechte Laune.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the right word.",
+   "items": [
+    {
+     "q": "Jemand, der immer ruhig wartet, ist …",
+     "options": [
+      "geduldig",
+      "unhöflich",
+      "beeindruckt"
+     ],
+     "answer": 0,
+     "explain": "geduldig = patient.",
+     "t": 153
+    },
+    {
+     "q": "Wenn man etwas nicht fair findet, sagt man: „Das ist …“",
+     "options": [
+      "ungerecht",
+      "ungeduldig",
+      "unhöflich"
+     ],
+     "answer": 0,
+     "explain": "ungerecht = unfair.",
+     "t": 194
+    },
+    {
+     "q": "Wenn man derselben Meinung ist, sagt man: „Da kann ich …“",
+     "options": [
+      "zustimmen",
+      "streiten",
+      "lügen"
+     ],
+     "answer": 0,
+     "explain": "zustimmen = to agree.",
+     "t": 710
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Sechs Sätze über mich",
+   "instruction_de": "Vervollständigen Sie die sechs Sätze aus dem Video und begründen Sie zwei davon mit weil oder denn (60–90 Wörter).",
+   "instruction_en": "Complete the six sentences from the video and give reasons for two of them.",
+   "items": [
+    {
+     "q": "Ich kann … / Ich kann nicht … / Ich will … / Ich will nicht … / Ich habe Lust auf … / Ich habe keine Lust auf …"
+    }
+   ],
+   "model": "Ich kann gut kochen, denn meine Oma hat es mir beigebracht. Ich kann aber nicht singen – das finden meine Freunde sehr lustig. Ich will nächstes Jahr nach Wien ziehen, weil ich dort einen Job gefunden habe. Ich will nicht, dass meine Freunde mich vergessen, deshalb rufe ich sie oft an. Im Moment habe ich Lust auf einen langen Spaziergang am Fluss. Und ich habe überhaupt keine Lust darauf, am Wochenende meine Wohnung aufzuräumen!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spielen Sie das Spiel aus dem Video mit einer Partnerin oder einem Partner. / Play the game from the video.",
+  "prep": [
+   "Eine Person sagt den Satzanfang, die andere vervollständigt ihn spontan.",
+   "Stellen Sie eine Nachfrage (Warum? Wirklich? Seit wann?).",
+   "Wechseln Sie nach sechs Sätzen die Rollen."
+  ],
+  "starters": [
+   "Ich kann …",
+   "Ich kann nicht …",
+   "Ich will …",
+   "Ich will nicht, dass …",
+   "Ich habe Lust auf …",
+   "Ich habe keine Lust, … zu …"
+  ],
+  "checklist": [
+   "I used können and wollen correctly.",
+   "I used Lust auf + noun and Lust, … zu + verb.",
+   "I used one dass-clause.",
+   "I reacted to my partner's answers."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "er ___ (wollen)",
+    "a": "will"
+   },
+   {
+    "q": "Ich habe Lust ___ ein Eis.",
+    "a": "auf"
+   },
+   {
+    "q": "Negation: Ich habe ___ Lust.",
+    "a": "keine"
+   },
+   {
+    "q": "Was bedeutet „ausschlafen“?",
+    "a": "lange schlafen"
+   },
+   {
+    "q": "Gegenteil von „höflich“?",
+    "a": "unhöflich"
+   },
+   {
+    "q": "Was ist das Abi?",
+    "a": "das Abitur, der Schulabschluss für die Uni"
+   },
+   {
+    "q": "Ich will nicht, ___ es regnet.",
+    "a": "dass"
+   }
+  ],
+  "can_do": [
+   "I can talk about my abilities and limits.",
+   "I can express wishes and plans with wollen.",
+   "I can say what I (don't) feel like with Lust haben.",
+   "I can express wishes for others with dass."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was können Sie besonders gut – und was nicht?",
+   "Was wollen Sie in den nächsten fünf Jahren machen?",
+   "Worauf haben Sie gerade Lust?",
+   "Worauf haben Sie überhaupt keine Lust?"
+  ]
+ },
+ "culture_note": {
+  "title": "Das Abitur – und danach?",
+  "text": "The Abitur ('Abi') is the German school-leaving exam that qualifies students for university. Most students take it after 12 or 13 years of school, at around 18 or 19. Many young Germans do not start studying or working right away: they travel, work abroad, do a voluntary social or ecological year (FSJ/FÖJ) or simply take a 'Gap Year' – a popular trip after the Abi goes to Croatia, Spain or further away. Afterwards, about half of a year group goes to university, while many others start an apprenticeship (Ausbildung) in Germany's dual vocational training system."
+ }
+}

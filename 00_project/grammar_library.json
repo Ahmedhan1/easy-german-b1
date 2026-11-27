@@ -2274,5 +2274,126 @@
    }
   ],
   "first_ep": 24
+ },
+ "modalverben_wollen_koennen": {
+  "title_de": "können, wollen und ihre Verneinung",
+  "title_en": "Modal verbs können and wollen – affirmative and negative",
+  "level_note": null,
+  "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations.",
+  "table": {
+   "head": [
+    "Person",
+    "können",
+    "wollen"
+   ],
+   "rows": [
+    [
+     "ich",
+     "kann",
+     "will"
+    ],
+    [
+     "du",
+     "kannst",
+     "willst"
+    ],
+    [
+     "er/sie/es",
+     "kann",
+     "will"
+    ],
+    [
+     "wir",
+     "können",
+     "wollen"
+    ],
+    [
+     "ihr",
+     "könnt",
+     "wollt"
+    ],
+    [
+     "sie/Sie",
+     "können",
+     "wollen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich kann gut kochen, aber ich kann nicht backen.",
+   "Wir wollen im Sommer nach Kroatien fahren.",
+   "Ich will nicht, dass du traurig bist."
+  ],
+  "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+  "quick_check": [
+   {
+    "q": "Er ___ gut malen. (können)",
+    "a": "kann"
+   },
+   {
+    "q": "___ du mit ins Kino kommen? (wollen)",
+    "a": "Willst"
+   },
+   {
+    "q": "Ich will nicht, ___ es regnet.",
+    "a": "dass"
+   }
+  ],
+  "first_ep": 25
+ },
+ "lust_haben": {
+  "title_de": "Lust haben auf + Akk. / Lust haben, … zu + Infinitiv",
+  "title_en": "Expressing wishes: Lust haben auf (noun) and Lust haben, … zu (verb)",
+  "level_note": null,
+  "explanation": "To say what you feel like, use Lust haben auf + Akkusativ with a noun (Ich habe Lust auf ein Eis) or Lust haben + zu-infinitive with an action (Ich habe Lust, im Meer zu schwimmen). Negation with keine: Ich habe keine Lust auf Stress / keine Lust, aufzuräumen. darauf can anticipate the infinitive: Ich habe Lust darauf, im Meer zu schwimmen.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Lust auf + Akk.",
+     "Ich habe Lust auf etwas Süßes."
+    ],
+    [
+     "keine Lust auf + Akk.",
+     "Ich habe keine Lust auf schlechtes Wetter."
+    ],
+    [
+     "Lust, … zu + Inf.",
+     "Ich habe Lust, in einem Park zu tanzen."
+    ],
+    [
+     "Lust darauf, … zu + Inf.",
+     "Ich habe Lust darauf, im Meer zu schwimmen."
+    ],
+    [
+     "Frage",
+     "Hast du Lust auf Kino? / Hast du Lust, mitzukommen?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Hast du Lust auf einen Spaziergang?",
+   "Ich habe keine Lust, heute zu kochen.",
+   "Wir haben Lust, ans Meer zu fahren."
+  ],
+  "pitfall": "Don't mix the two structures: *Ich habe Lust auf meine Freunde sehen* is spoken German but not correct – say Ich habe Lust, meine Freunde zu sehen. And negation is keine Lust (not *nicht Lust*).",
+  "quick_check": [
+   {
+    "q": "Ich habe Lust ___ eine Pizza.",
+    "a": "auf"
+   },
+   {
+    "q": "Ich habe ___ Lust auf Regen.",
+    "a": "keine"
+   },
+   {
+    "q": "Hast du Lust, ins Kino ___ gehen?",
+    "a": "zu"
+   }
+  ],
+  "first_ep": 25
  }
 }
