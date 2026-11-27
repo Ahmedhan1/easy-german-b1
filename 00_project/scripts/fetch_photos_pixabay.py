@@ -9,7 +9,9 @@ from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "02_content/B1/photo_plan"; CAND = ROOT / "03_assets/photo_candidates"; CAND.mkdir(parents=True, exist_ok=True)
+import os
 RELAY = "https://eg-pixabay.gymio-lic.workers.dev/api/"
+DIRECT_KEY = os.environ.get("PIXABAY_KEY")   # external machines: call pixabay.com directly with the key from the environment (never commit it)
 DB = CAND / "candidates.json"; db = json.loads(DB.read_text()) if DB.exists() else {}
 jobs = []
 for f in sorted(PLAN.glob("ep*.json")):
@@ -29,8 +31,10 @@ def pace():
 def search(q):
     for attempt in range(6):
         pace()
-        url = RELAY + "?" + urllib.parse.urlencode({"q": q, "image_type": "photo", "orientation": "horizontal", "per_page": 5, "safesearch": "true", "min_width": 640})
-        req = urllib.request.Request(url, headers={"X-Pixabay-Key": "proxy-injected", "User-Agent": "EasyGermanBook/1.0"})
+        params = {"q": q, "image_type": "photo", "orientation": "horizontal", "per_page": 5, "safesearch": "true", "min_width": 640}
+        if DIRECT_KEY: url = "https://pixabay.com/api/?" + urllib.parse.urlencode({**params, "key": DIRECT_KEY}); hdr = {"User-Agent": "EasyGermanBook/1.0"}
+        else: url = RELAY + "?" + urllib.parse.urlencode(params); hdr = {"X-Pixabay-Key": "proxy-injected", "User-Agent": "EasyGermanBook/1.0"}
+        req = urllib.request.Request(url, headers=hdr)
         try:
             with urllib.request.urlopen(req, timeout=90) as r: return json.loads(r.read()).get("hits", [])
         except urllib.error.HTTPError as e:

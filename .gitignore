@@ -1,10 +1,13 @@
+**/__pycache__/
+*.key
+*.zip
+.env
+.uploaded.json
 01_sources/a1_ref/
 03_assets/photo_candidates/
 03_assets/video_frames/test/
 04_design/build/
 06_exports/
 07_qa/render/
-*.zip
-.uploaded.json
-.env
-**/__pycache__/
+media/
+out/
