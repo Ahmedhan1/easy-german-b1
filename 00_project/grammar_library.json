@@ -1720,5 +1720,117 @@
    }
   ],
   "first_ep": 15
+ },
+ "verben_konflikt": {
+  "title_de": "Verben für Konflikte: sich beschweren über/bei, sich aufregen über",
+  "title_en": "Verbs for conflicts: sich beschweren, sich aufregen, sich ärgern",
+  "level_note": null,
+  "explanation": "Many verbs for complaining and conflicts are reflexive and need a preposition: sich beschweren über + Akk. (about sth./sb.) bei + Dat. (to sb.), sich aufregen über + Akk., sich ärgern über + Akk., auskommen mit + Dat., sich verstehen mit + Dat. For a thing, use da-/wo-compounds: Worüber hast du dich beschwert? – Darüber, dass …",
+  "table": {
+   "head": [
+    "Verb",
+    "Präposition + Kasus",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich beschweren",
+     "über + Akk. / bei + Dat.",
+     "Sie hat sich bei der Hausverwaltung über die Musik beschwert."
+    ],
+    [
+     "sich aufregen",
+     "über + Akk.",
+     "Die Leute haben sich über den Krach aufgeregt."
+    ],
+    [
+     "sich ärgern",
+     "über + Akk.",
+     "Ich ärgere mich über die Nachbarn."
+    ],
+    [
+     "auskommen",
+     "mit + Dat.",
+     "Wir kommen gut miteinander aus."
+    ],
+    [
+     "sich verstehen",
+     "mit + Dat.",
+     "Wir verstehen uns wunderbar."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe mich beim Vermieter über die kaputte Heizung beschwert.",
+   "Reg dich nicht über so etwas auf!",
+   "Worüber ärgerst du dich? – Über den Lärm."
+  ],
+  "pitfall": "über + Akkusativ: sich beschweren über den Lärm (not: *über dem Lärm*). And the reflexive pronoun is needed: Ich beschwere MICH.",
+  "quick_check": [
+   {
+    "q": "Er hat sich ___ den Krach beschwert.",
+    "a": "über"
+   },
+   {
+    "q": "Sie hat sich ___ der Hausverwaltung beschwert.",
+    "a": "bei"
+   },
+   {
+    "q": "Wir kommen gut ___ unseren Nachbarn aus.",
+    "a": "mit"
+   }
+  ],
+  "first_ep": 18
+ },
+ "bitten_damit": {
+  "title_de": "Höflich bitten: jdn. bitten, … zu …; damit",
+  "title_en": "Polite complaints: jdn. bitten, … zu …; damit-clauses",
+  "level_note": null,
+  "explanation": "A polite request in a conflict often combines three steps: greeting + problem (Sie sind gerade ein bisschen laut), a request with Konjunktiv II or bitten + zu-infinitive (Ich würde Sie bitten, die Musik leiser zu machen), and a reason/purpose with damit (…, damit wir alle schlafen können). damit introduces a purpose clause with the verb at the end; use it especially when the subject changes.",
+  "table": {
+   "head": [
+    "Schritt",
+    "Redemittel"
+   ],
+   "rows": [
+    [
+     "Problem nennen",
+     "Entschuldigung, die Musik ist sehr laut."
+    ],
+    [
+     "bitten",
+     "Ich würde Sie bitten, … zu … / Könnten Sie bitte …?"
+    ],
+    [
+     "Zweck",
+     "…, damit wir schlafen können."
+    ],
+    [
+     "freundlich abschließen",
+     "Das wäre sehr nett. Vielen Dank!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich möchte Sie bitten, Ihr Fahrrad nicht im Flur abzustellen.",
+   "Wir schließen die Tür, damit die Katze nicht rausläuft.",
+   "Könnten Sie bitte nach 22 Uhr leiser sein? Das wäre sehr freundlich."
+  ],
+  "pitfall": "After bitten the person is in the accusative (Ich bitte Sie / dich), and the request follows with zu + infinitive: Ich bitte dich, leise zu sein (not: *dir*).",
+  "quick_check": [
+   {
+    "q": "Ich bitte ___, leiser zu sein. (du)",
+    "a": "dich"
+   },
+   {
+    "q": "Ich würde Sie bitten, das Fenster ___ schließen.",
+    "a": "zu"
+   },
+   {
+    "q": "Mach die Musik leiser, ___ das Baby schlafen kann.",
+    "a": "damit"
+   }
+  ],
+  "first_ep": 18
  }
 }
