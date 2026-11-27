@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Cover {{ book.code }}</title>
+<style>
+@font-face { font-family: "Bowlby One SC"; src: url("{{ F }}/BowlbyOneSC-Regular.ttf"); }
+@font-face { font-family: "Oswald"; font-weight: 700; src: url("{{ F }}/Oswald-Bold.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("{{ F }}/SourceSans3-Regular.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; src: url("{{ F }}/SourceSans3-SemiBold.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; src: url("{{ F }}/SourceSans3-Bold.ttf"); }
+@page { size: {{ W }}mm {{ H }}mm; margin: 0; {% if marks %}bleed: 0; marks: crop;{% endif %} }
+:root { --g: #65418A; --gd: #30203F; --gl: #D8C8E8; --ink: #111; }
+html, body { margin: 0; font-family: "Source Sans 3", sans-serif; color: var(--ink); }
+.sheet { position: relative; width: {{ W }}mm; height: {{ H }}mm; overflow: hidden; background: #FAFAF7; }
+.panel { position: absolute; top: 0; height: {{ H }}mm; }
+.back { left: 0; width: {{ B + 210 }}mm; }
+.spine { left: {{ B + 210 }}mm; width: {{ S }}mm; background: var(--g); color: #fff; }
+.front { left: {{ B + 210 + S }}mm; width: {{ 210 + B }}mm; }
+/* inner content boxes use trim coordinates (offset by bleed) */
+.fi { position: absolute; left: 0; top: {{ B }}mm; width: 210mm; height: 297mm; }
+.bi { position: absolute; left: {{ B }}mm; top: {{ B }}mm; width: 210mm; height: 297mm; }
+.brush { position: absolute; background: url("{{ A }}/original_illustrations/brush_green.svg") no-repeat; background-size: 100% 100%; }
+.brushd { background-image: url("{{ A }}/original_illustrations/brush_dark.svg"); }
+.wm { position: absolute; font: 400 25pt/0.92 "Bowlby One SC"; letter-spacing: .02em; }
+.wm .e { display: inline-block; background: var(--ink); color: #fff; padding: 1.2mm 3mm .6mm; transform: rotate(-2.5deg); }
+.wm .g { display: inline-block; background: var(--g); color: #fff; padding: 1.2mm 3mm .6mm; margin-left: 9mm; transform: rotate(1.5deg); margin-top: .6mm; }
+.wm small { display: block; font: italic 600 6.6pt "Source Sans 3"; letter-spacing: .08em; margin: 1.6mm 0 0 12mm; text-transform: uppercase; }
+.corner { position: absolute; right: 0; top: 0; }
+.corner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.corner .t { position: absolute; right: 9mm; top: 8mm; color: #fff; text-align: right; }
+.corner .t b { display: block; font: 400 34pt/1 "Bowlby One SC"; }
+.corner .t span { display: block; font: 700 9pt "Oswald"; letter-spacing: .12em; text-transform: uppercase; }
+.title { position: absolute; left: 16mm; right: 14mm; top: 58mm; }
+.title .l1 { font: 400 50pt/0.95 "Bowlby One SC"; color: var(--ink); letter-spacing: .01em; }
+.title .l2 { font: 400 50pt/0.95 "Bowlby One SC"; color: var(--g); }
+.title .l3 { display: flex; align-items: center; gap: 4mm; margin-top: 4mm; font: 700 13pt "Oswald"; letter-spacing: .32em; text-transform: uppercase; }
+.title .l3 i { flex: 1; border-top: .5mm solid var(--ink); }
+.title .sub { font: 700 15pt "Oswald"; color: var(--gd); text-transform: uppercase; letter-spacing: .04em; margin-top: 3mm; }
+.skills { position: absolute; left: 16mm; right: 14mm; top: 119mm; display: flex; justify-content: space-between; font: 700 8.6pt "Oswald"; color: var(--g); letter-spacing: .1em; text-transform: uppercase; }
+.stills { position: absolute; left: 18mm; width: 174mm; top: 128mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.stills div { height: 30.5mm; border-radius: 2mm; overflow: hidden; border: .9mm solid #fff; box-shadow: 0 0 0 .4mm var(--g), 0 1mm 3mm rgba(0,0,0,.25); background: #000; }
+.stills img { width: 100%; height: 100%; object-fit: cover; }
+.sky { position: absolute; left: 10mm; top: 199mm; width: 190mm; }
+.banner { position: absolute; left: 30mm; width: 150mm; top: 243mm; height: 11mm; color: #fff; text-align: center; font: 700 10pt/11mm "Oswald"; letter-spacing: .12em; text-transform: uppercase; }
+.feat { position: absolute; left: 12mm; right: 12mm; top: 258mm; display: flex; justify-content: space-between; }
+.feat div { width: 32mm; text-align: center; font: 700 6.6pt "Source Sans 3"; text-transform: uppercase; letter-spacing: .06em; }
+.feat .c { width: 13mm; height: 13mm; border-radius: 50%; margin: 0 auto 1.6mm; position: relative; background: var(--g); }
+.feat div:nth-child(even) .c { background: var(--ink); }
+.feat .c img { position: absolute; left: 3mm; top: 3mm; width: 7mm; height: 7mm; }
+.fnote { position: absolute; left: 16mm; right: 14mm; bottom: 6mm; font: 600 6.4pt "Source Sans 3"; color: #666; text-align: center; letter-spacing: .04em; }
+/* back */
+.bwm { left: 16mm; top: 16mm; }
+.bh { position: absolute; left: 16mm; top: 46mm; width: 110mm; height: 10mm; color: #fff; font: 700 11pt/10mm "Oswald"; letter-spacing: .1em; text-transform: uppercase; padding-left: 6mm; }
+.blurb { position: absolute; left: 16mm; width: 112mm; top: 61mm; font-size: 10.2pt; line-height: 1.45; }
+.bfeat { position: absolute; left: 16mm; width: 112mm; top: 104mm; }
+.bfeat .r { display: flex; gap: 4mm; margin-bottom: 4.2mm; align-items: center; }
+.bfeat .c { width: 11mm; height: 11mm; border-radius: 50%; background: var(--g); flex-shrink: 0; position: relative; }
+.bfeat .c img { position: absolute; left: 2.5mm; top: 2.5mm; width: 6mm; height: 6mm; }
+.bfeat b { display: block; font: 700 9.6pt "Oswald"; color: var(--g); text-transform: uppercase; letter-spacing: .05em; }
+.bfeat span { font-size: 8.6pt; }
+.toc { position: absolute; left: 136mm; right: 14mm; top: 46mm; background: #fff; border: .4mm solid var(--gl); border-radius: 2mm; padding: 4mm; }
+.toc h4 { margin: 0 0 2mm; font: 700 10pt "Oswald"; color: var(--gd); text-transform: uppercase; letter-spacing: .08em; }
+.toc ol { margin: 0; padding: 0; list-style: none; font-size: 7.8pt; line-height: 1.25; }
+.toc li { display: flex; gap: 2mm; margin-bottom: 1.5mm; }
+.toc li b { color: #fff; background: var(--g); font: 700 7pt/4mm "Oswald"; min-width: 4.6mm; height: 4mm; text-align: center; border-radius: .6mm; flex-shrink: 0; }
+.bqr { position: absolute; left: 136mm; top: 200mm; width: 60mm; display: flex; gap: 3mm; align-items: center; font-size: 7.6pt; }
+.bqr img { width: 20mm; height: 20mm; }
+.bfoot { position: absolute; left: 0; right: 0; bottom: 0; height: 70mm; }
+.bfoot svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+.bsky { position: absolute; left: 10mm; width: 130mm; bottom: 46mm; opacity: .9; }
+.isbn { position: absolute; right: 14mm; bottom: 14mm; width: 52mm; height: 28mm; background: #fff; border: .3mm dashed #999; font: 600 6.6pt "Source Sans 3"; color: #777; text-align: center; padding-top: 10mm; box-sizing: border-box; }
+.web { position: absolute; left: 16mm; bottom: 12mm; color: #fff; font: 700 9pt "Oswald"; letter-spacing: .08em; }
+.web small { display: block; font: 600 7pt "Source Sans 3"; letter-spacing: .02em; opacity: .9; margin-top: 1mm; }
+/* spine */
+.sp-top { position: absolute; top: {{ B + 10 }}mm; left: 0; right: 0; text-align: center; font: 400 {{ [S*0.36, 9]|min }}pt/1 "Bowlby One SC"; }
+.sp-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font: 400 {{ [S*0.62, 20]|min }}pt/1 "Bowlby One SC"; letter-spacing: .04em; }
+.sp-title span { font: 700 {{ [S*0.42, 12]|min }}pt "Oswald"; letter-spacing: .2em; margin-left: 5mm; color: var(--gl); }
+.sp-bot { position: absolute; bottom: {{ B + 10 }}mm; left: 1mm; right: 1mm; text-align: center; background: #fff; color: var(--g); border-radius: 1.5mm; padding: 1.5mm 0; font: 400 {{ [S*0.5, 12]|min }}pt/1 "Bowlby One SC"; }
+.sp-bot small { display: block; font: 700 5pt "Oswald"; letter-spacing: .06em; margin-top: .6mm; }
+</style></head>
+<body><div class="sheet">
+{# ===================== BACK ===================== #}
+<div class="panel back"><div class="bi">
+  <div class="wm bwm"><span class="e">EASY</span><br><span class="g">GERMAN</span><small>… learning German from real conversations</small></div>
+  <div class="brush bh">Learn German the natural way</div>
+  <p class="blurb">{{ blurb }}</p>
+  <div class="bfeat">
+    {% for ic, t, d in [('play','Echte Videos','Every chapter is built on one Easy German episode – real people, real German.'),('book','Komplettes Transkript','Read along line by line; every timestamp jumps to the exact moment in the video.'),('cards','Wortschatz mit System','Articles in colour, plurals, examples from the video, word maps and an A–Z word list.'),('bulb','Grammatik, die man sieht','Clear tables, typical mistakes and quick checks – all at B1 level.'),('chat','Sprechen & Sprachmemo','Speaking missions, voice-note reflection and can-do checklists.'),('qr','Interaktive Ausgabe','Flashcards, self-checking exercises, video-synced transcript – on phone and computer.')] %}
+    <div class="r"><div class="c"><img src="{{ A }}/icons/{{ ic }}_white.svg" alt=""></div><div><b>{{ t }}</b><span>{{ d }}</span></div></div>{% endfor %}
+  </div>
+  <div class="toc"><h4>In diesem Band · {{ book.code }}</h4><ol>{% for ch in chapters %}<li><b>{{ ch.kap }}</b><span>{{ ch.title_de }} <i style="color:#777">· {{ ch.title_en }}</i></span></li>{% endfor %}</ol></div>
+  <div class="bqr"><img src="{{ A }}/qr/playlist.svg" alt=""><div><b>Alle Videos der B1-Playlist</b><br>Scan the code to open the playlist on YouTube.</div></div>
+  <div class="bfoot"><svg viewBox="0 0 216 70" preserveAspectRatio="none"><path d="{{ hill }}" fill="#65418A"/></svg></div>
+  <img class="bsky" src="{{ A }}/original_illustrations/skyline.svg" alt="">
+  <div class="web">EASYGERMAN.ORG<small>Videos: Easy German · {{ series }} · {{ book.label }} ({{ book.code }})</small></div>
+  <div class="isbn">ISBN / Barcode<br>(Platzhalter · placeholder)</div>
+</div></div>
+{# ===================== SPINE ===================== #}
+<div class="panel spine">
+  <div class="sp-top">EASY<br>GERMAN</div>
+  <div class="sp-title">EASY GERMAN B1<span>BAND {{ book.no }} · {{ book.subtitle|upper }}</span></div>
+  <div class="sp-bot">{{ book.code }}<small>B1</small></div>
+</div>
+{# ===================== FRONT ===================== #}
+<div class="panel front"><div class="fi">
+  <div class="wm" style="left:16mm;top:14mm"><span class="e">EASY</span><br><span class="g">GERMAN</span><small>… learning German from real conversations</small></div>
+  <div class="corner" style="right:-{{ B }}mm;top:-{{ B }}mm;width:{{ 80 + B }}mm;height:{{ 62 + B }}mm"><svg viewBox="0 0 100 80" preserveAspectRatio="none"><path d="{{ corner }}" fill="#65418A"/></svg>
+    <div class="t" style="right:{{ 9 + B }}mm;top:{{ 8 + B }}mm"><b>{{ book.code }}</b><span>Band {{ book.no }} von 5</span><span style="font-size:7.5pt;opacity:.85">Anfänger · Beginner</span></div></div>
+  <div class="title"><div class="l1">EASY</div><div class="l2">GERMAN B1</div>
+    <div class="l3"><i></i>Kurs- &amp; Übungsbuch mit Videos<i></i></div>
+    <div class="sub">{{ book.subtitle }}</div></div>
+  <div class="skills"><span>Sehen</span><span>•</span><span>Wortschatz</span><span>•</span><span>Grammatik</span><span>•</span><span>Hören</span><span>•</span><span>Sprechen</span><span>•</span><span>Übungen</span></div>
+  <div class="stills">{% for ch in chapters[:6] %}<div><img src="{{ A }}/authentic_stills/{{ ch.video_id }}.jpg" alt=""></div>{% endfor %}</div>
+  <img class="sky" src="{{ A }}/original_illustrations/skyline.svg" alt="">
+  <div class="brush banner">{{ chapters|length }} echte Videos · {{ chapters|length }} Kapitel · Based on real German conversations</div>
+  <div class="feat">{% for ic, t in [('play','Echte Gespräche'),('headphones','Hörtraining'),('chat','Sprechtraining'),('pencil','Übungen + Lösungen'),('qr','QR-Code: Video ansehen')] %}
+    <div><div class="c"><img src="{{ A }}/icons/{{ ic }}_white.svg" alt=""></div>{{ t }}</div>{% endfor %}</div>
+  <div class="fnote">Mit interaktiver Online-Ausgabe · Transkripte · Wortlisten · Lösungen</div>
+</div></div>
+</div></body></html>

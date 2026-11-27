@@ -1,0 +1,302 @@
+{#- =========================================================================
+    EASY GERMAN B1 — BOOK TEMPLATE (Jinja2)
+    One template renders every book. Modules = macros below. Content comes only from 02_content/B1/epNN.json.
+    ========================================================================= -#}
+{%- macro ts(ch, t) -%}<a class="C-TIMESTAMP" href="https://www.youtube.com/watch?v={{ ch.video_id }}&amp;t={{ t|int }}s">{{ t|mmss }}</a>{%- endmacro -%}
+{%- macro art(a) -%}{% if a in ['der','die','das'] %}<span class="C-ART {{ a }}">{{ a }}</span>{% endif %}{%- endmacro -%}
+{%- macro section(letter, name, en, icon, cls='') -%}
+<h2 class="P-SECTION {{ cls }}" data-name="{{ name }}"><span class="letter">{{ letter }}</span><img class="ic" src="{{ A }}/icons/{{ icon }}.svg" alt=""><span class="name">{{ name }}</span><span class="en">{{ en }}</span></h2>
+{%- endmacro -%}
+{%- macro exhead(n, title, skill, instr_de, instr_en) -%}
+<div class="O-EX-HEAD"><span class="O-EX-NUM">{{ n }}</span><div class="O-EX-TITLE">{{ title }}{% if skill %}<span class="O-EX-SKILL">{{ skill }}</span>{% endif %}</div></div>
+<div class="O-EX-BODY">{% if instr_de %}<p class="P-INSTR">{{ instr_de }}</p>{% endif %}{% if instr_en %}<p class="P-INSTR-EN">{{ instr_en }}</p>{% endif %}
+{%- endmacro -%}
+{%- macro mcitems(ch, items) -%}
+<ol class="items">{% for it in items %}<li>{{ it.q }}{% if it.t is defined and it.t is not none %} {{ ts(ch, it.t) }}{% endif %}
+<div class="opts">{% for o in it.options %}<span data-l="{{ 'abcdef'[loop.index0] }}"><i class="box"></i>{{ o }}</span>{% endfor %}</div></li>{% endfor %}</ol>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>{{ book.title }}</title>
+<meta name="author" content="Easy German book project — editorial team">
+<meta name="description" content="{{ book.title }} – Video-based German course book, CEFR B1">
+<meta name="keywords" content="Deutsch, DaF, B1, Easy German">
+<link rel="stylesheet" href="{{ CSS }}">
+</head>
+<body data-bookline="EASY GERMAN B1  ·  {{ book.label|upper }} ({{ book.code }})">
+
+{# ======================= PAGES 1–2: INHALTSVERZEICHNIS ======================= #}
+<section class="toc-section" id="toc">
+  <div class="TOC-TITLE"><h1 class="P-TOC-TITLE" style="bookmark-level:1; bookmark-label:'Inhalt'">Inhalt</h1><span>{{ book.code }} · {{ book.subtitle }}</span></div>
+  {% for ch in chapters %}
+  <div class="O-TOC-ENTRY">
+    <a class="O-TOC-BAR" href="#k{{ ch.kap }}"><span class="n">{{ ch.kap }}</span>{{ ch.title_de }}<span class="pg" href="#k{{ ch.kap }}"></span></a>
+    <div class="O-TOC-BODY">
+      <div class="rows">
+        <p class="comm">{{ ch.toc.kommunikation|join(' <span class="sep">|</span> ')|safe }}</p>
+        {% for key, lab in [('wortschatz','Wortschatz'),('grammatik','Grammatik'),('aussprache','Aussprache')] %}{% if ch.toc[key] %}
+        <div class="row"><b>{{ lab }}</b><span>{{ ch.toc[key]|join(' <span class="sep">|</span> ')|safe }}</span></div>{% endif %}{% endfor %}
+        {% if ch.toc.landeskunde %}<div class="row"><b>Landeskunde</b><span>{{ ch.toc.landeskunde }}</span></div>{% endif %}
+        <div class="row"><b>Film</b><span>„{{ ch.video_title }}“ ({{ ch.duration_s|mmss }} min)</span></div>
+      </div>
+      <div class="thumb"><img src="{{ A }}/authentic_stills/{{ ch.video_id }}.jpg" alt=""></div>
+    </div>
+  </div>
+  {% endfor %}
+  <p class="O-TOC-ANHANG"><b>Anhang</b> <span class="sep">|</span> <a href="#loesungen">Lösungen</a> <span class="sep">|</span> <a href="#wortliste">Alphabetische Wortliste</a> <span class="sep">|</span> <a href="#hinweise">So arbeiten Sie mit dem Buch · Quellen</a></p>
+</section>
+
+{# =============================== CHAPTERS =============================== #}
+{% for ch in chapters %}
+<article class="chapter" data-num="{{ ch.kap }}" data-title="{{ ch.title_de|upper }}">
+  {# ---------- OPENER ---------- #}
+  <section class="L-opener" id="k{{ ch.kap }}" style="bookmark-level:1; bookmark-label:'{{ ch.kap }} {{ ch.title_de|replace("'", "’") }}'">
+    <div class="O-OPENER-BAND">
+      <img class="sky" src="{{ A }}/original_illustrations/skyline_white.svg" alt="">
+      <div class="corner"><b>B1</b><i>{{ book.code }}</i></div>
+      <p class="O-OPENER-KICK">Kapitel · Video {{ ch.episode }} der B1-Playlist</p>
+      <p class="P-CHAPTER-NUMBER">{{ '%02d'|format(ch.kap) }}</p>
+      <h1 class="P-CHAPTER-TITLE">{{ ch.title_de }}</h1>
+      <p class="P-CHAPTER-SUB">{{ ch.title_en }}</p>
+    </div>
+    <div class="O-OPENER-STILL"><img src="{{ A }}/authentic_stills/{{ ch.video_id }}.jpg" alt="Episode image: {{ ch.video_title }}"></div>
+    <p class="O-STILL-CREDIT">Episode image © Easy German · „{{ ch.video_title }}“</p>
+    <div class="O-OPENER-LOWER">
+      <p class="P-HOOK hook">{{ ch.hook }}</p>
+      <div class="O-VIDEO-PANEL"><img class="qr" src="{{ A }}/qr/{{ ch.video_id }}.svg" alt="QR code to the video">
+        <div class="meta"><b>Video ansehen</b>Scan or click:<br><a href="https://www.youtube.com/watch?v={{ ch.video_id }}">youtu.be/{{ ch.video_id }}</a><br>Dauer: {{ ch.duration_s|mmss }} min<br>Lernzeit: ca. {{ (ch.study_time_min or 120) }} min (estimate)</div></div>
+    </div>
+    <div class="O-GOALS"><p class="P-SUBHEAD" style="margin:0">In diesem Kapitel · <span style="color:var(--grey)">In this chapter</span></p>
+      <ul>{% for o in ch.outcomes[:6] %}<li>{{ o.de }}<i>{{ o.en }}</i></li>{% endfor %}</ul></div>
+    <div class="O-OPENER-FOOT">
+      <span><img class="white-ic" src="{{ A }}/icons/play.svg" alt="">Sehen</span>
+      <span><img class="white-ic" src="{{ A }}/icons/book.svg" alt="">Lesen</span>
+      <span><img class="white-ic" src="{{ A }}/icons/cards.svg" alt="">Wortschatz</span>
+      <span><img class="white-ic" src="{{ A }}/icons/bulb.svg" alt="">Grammatik</span>
+      <span><img class="white-ic" src="{{ A }}/icons/chat.svg" alt="">Sprechen</span>
+      <span class="pg">B1 · {{ book.code }}</span>
+    </div>
+  </section>
+
+  <div class="chapter-body">
+  {# ---------- A: VIDEO KENNENLERNEN ---------- #}
+  {{ section('A', 'Das Video', 'Meet the episode', 'eye') }}
+  <div class="O-MEET">
+    <div class="txt">
+      <p class="L-NOTE-NEW">Editorial introduction</p>
+      <p class="P-BODY" style="margin-top:2mm">{{ ch.meet_episode.intro }}</p>
+      <div class="O-PROMPT"><p class="P-SUBHEAD" style="margin:0">Vor dem Sehen · Before you watch</p>
+        <ol>{% for p in ch.meet_episode.before_watch %}<li>{{ p }}</li>{% endfor %}</ol></div>
+    </div>
+    <div class="side">
+      <div class="O-FACTS">
+        <div><span class="k">Video</span><span class="v">„{{ ch.video_title }}“</span></div>
+        <div><span class="k">Dauer</span><span class="v">{{ ch.duration_s|mmss }} min</span></div>
+        <div><span class="k">Format</span><span class="v">{{ ch.meet_episode.format }}</span></div>
+        {% if ch.meet_episode.speakers %}<div><span class="k">Im Video</span><span class="v">{{ ch.meet_episode.speakers|join(', ') }}</span></div>{% endif %}
+        <div><span class="k">Niveau</span><span class="v">B1 (GER/CEFR)</span></div>
+        <div><span class="k">Link</span><span class="v"><a href="https://www.youtube.com/watch?v={{ ch.video_id }}" style="color:var(--c-primary);font-weight:600">youtube.com/watch?v={{ ch.video_id }}</a></span></div>
+      </div>
+      <div class="O-PREVIEW"><p class="P-SUBHEAD" style="margin:4mm 0 2mm">Wörter im Video · Key words</p>
+        <div class="pv">{% for v in ch.preview[:6] %}<div class="pvi"><b>{{ art(v.article) }}{{ v.de }}</b><i>{{ v.en }}</i></div>{% endfor %}</div></div>
+    </div>
+  </div>
+  {% if ch.frames %}
+  <div class="O-FILMSTRIP"><p class="fs-head"><span class="L-NOTE-VIDEO">Szenen aus dem Video</span> Scenes from the episode – find them while you watch.</p>
+    <div class="fs-row">{% for f in ch.frames %}<figure><img src="{{ A }}/{{ f.file }}" alt="Scene at {{ f.t|mmss }}"><figcaption>{{ ts(ch, f.t) }}{% if f.approx %} <i>ca.</i>{% endif %} {{ f.caption }}</figcaption></figure>{% endfor %}</div>
+  </div>
+  {% endif %}
+
+  {# ---------- B: SEHEN & VERSTEHEN ---------- #}
+  {{ section('B', 'Sehen & verstehen', 'Watch & understand', 'play') }}
+  <div class="O-EX">{{ exhead(ch.exnum.first, 'Erstes Sehen: Worum geht es?', 'Hören · Global', 'Sehen Sie das ganze Video. Sie müssen nicht jedes Wort verstehen.', ch.viewing_tasks.first_watch.instruction) }}
+    {{ mcitems(ch, ch.viewing_tasks.first_watch['items']) }}</div></div>
+  <div class="O-EX">{{ exhead(ch.exnum.second, 'Zweites Sehen: Details', 'Hören · Detail', 'Sehen Sie das Video noch einmal. Kreuzen Sie an.', ch.viewing_tasks.second_watch.instruction) }}
+    {{ mcitems(ch, ch.viewing_tasks.second_watch['items']) }}</div></div>
+
+  {# ---------- C: TRANSKRIPT ---------- #}
+  {{ section('C', 'Transkript', 'Full transcript', 'book') }}
+  <div class="O-TRANSCRIPT-INFO"><img src="{{ A }}/qr/{{ ch.video_id }}.svg" alt="">
+    <div><span class="L-NOTE-VIDEO">Original video dialogue</span><br>Read along while you listen. Every <span class="C-TIMESTAMP">00:00</span> mark opens the video at that moment. <mark class="hl">Highlighted</mark> words are in the Wortschatz. ★ = keyword card shown in the video.
+    <br><span style="color:var(--grey);font-size:7.6pt">Transcript edited for reading: punctuation and speaker labels added, recognition errors corrected and logged. Source and status: {{ ch.verif_label }}.</span></div></div>
+  <div class="O-TRANSCRIPT">
+  {% for s in ch.transcript %}
+    {% if s.frame %}<figure class="O-TR-FRAME"><img src="{{ A }}/{{ s.frame.file }}" alt="Scene at {{ s.frame.t|mmss }}"><figcaption><span class="L-NOTE-VIDEO">Szene</span> {{ ts(ch, s.frame.t) }}{% if s.frame.approx %} ca.{% endif %}</figcaption></figure>{% endif %}
+    <div class="P-TRANSCRIPT{% if s.kind == 'keyword' %} keyword{% endif %}{% if s.cont %} cont{% endif %}"><span class="ts">{{ ts(ch, s.t) }}</span><span class="sp P-SPEAKER-LABEL">{{ s.speaker or '' }}</span><span class="tx">{{ s.html|safe }}{% if s.flag %}<span class="flag" title="{{ s.note }}">unklar</span>{% endif %}</span></div>
+  {% endfor %}
+  </div>
+
+  {# ---------- D: WORTSCHATZ ---------- #}
+  {{ section('D', 'Wortschatz', 'Vocabulary', 'cards') }}
+  <p class="legend"><span><span class="C-ART der">der</span>masculine</span><span><span class="C-ART die">die</span>feminine</span><span><span class="C-ART das">das</span>neuter</span><span>· <b style="color:var(--c-primary)">KERN</b> = core (learn actively) · <b style="color:var(--c-mid)">AUSDRUCK</b> = useful phrase · <b style="color:var(--c-light)">EXTRA</b> = extension / recognition</span></p>
+  <div class="O-VOCAB-GRID">
+  {% for v in ch.vocabulary %}
+    <div class="O-VOCAB-CARD lvl-{{ v.level }}{% if v.frame %} has-photo{% endif %}">
+      {% if v.frame %}<img class="vc-photo" src="{{ A }}/{{ v.frame }}" alt="">{% endif %}
+      <div class="vc-top"><span class="P-VOCAB-HEADWORD">{{ art(v.article) }}{{ v.de }}{% if v.plural %} <span class="pl">· {{ v.plural }}</span>{% endif %}</span><span class="vc-lvl">{{ {'core':'Kern','expression':'Ausdruck','extra':'Extra','recognition':'Verstehen'}[v.level] }}</span></div>
+      <p class="vc-en">{{ v.en }}{% if v.pos %}<span class="vc-pos">{{ v.pos }}</span>{% endif %}</p>
+      {% if v.example_video %}<p class="vc-ex"><span class="lab">Video</span>„{{ v.example_video.text }}“ {% if v.example_video.t is not none %}{{ ts(ch, v.example_video.t) }}{% endif %}</p>{% endif %}
+      {% if v.example_new %}<p class="vc-ex"><span class="lab">Beispiel</span>{{ v.example_new }}</p>{% endif %}
+      {% if v.collocation %}<p class="vc-note"><b>Muster:</b> {{ v.collocation }}</p>{% endif %}
+      {% if v.note %}<p class="vc-note">{{ v.note }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <div class="O-MAP-WRAP"><p class="P-SUBHEAD" style="margin-top:7mm">Wortschatz-Karte · Vocabulary map</p>
+  <div class="O-VOCAB-MAP">
+    <div class="center">{{ ch.vocab_map.title }}</div>
+    <table class="groups-t">{% for row in ch.vocab_map.groups|batch(3) %}<tr>{% for g in row %}<td class="g"><h4>{{ g.label }}</h4>{% for i in g['items'] %}<p>{{ i }}</p>{% endfor %}</td>{% endfor %}{% for k in range(3 - row|length) %}<td></td>{% endfor %}</tr>{% endfor %}</table>
+  </div></div>
+
+  {# ---------- E: GRAMMATIK ---------- #}
+  {{ section('E', 'Grammatik', 'Grammar lab', 'bulb') }}
+  {% for g in ch.grammar %}
+  <div class="O-GRAMMAR">
+    <div class="O-GRAMMAR-HEAD"><h3>{{ g.title_de }}</h3><span class="en">{{ g.title_en }}</span></div>
+    <div class="O-GRAMMAR-BODY">
+      {% if g.level_note %}<span class="level-tag">{{ g.level_note }}</span>{% endif %}
+      <p class="P-BODY">{{ g.explanation }}</p>
+      {% if g.table %}<table class="T-GRAMMAR"><thead><tr>{% for h in g.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+        {% for r in g.table.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}
+      <div class="ex-cols">
+        {% if g.examples_video %}<div><span class="L-NOTE-VIDEO">Aus dem Video</span><ul>{% for e in g.examples_video %}<li>{{ e.text }} {% if e.t is defined and e.t is not none %}{{ ts(ch, e.t) }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+        {% if g.examples_new %}<div><span class="L-NOTE-NEW">Weitere Beispiele</span><ul>{% for e in g.examples_new %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+      </div>
+      {% if g.pitfall %}<div class="O-PITFALL"><div><b>Achtung!</b><br>{{ g.pitfall }}</div></div>{% endif %}
+      {% if g.quick_check %}<div class="O-QUICK"><b>Kurz-Check</b><ol>{% for q in g.quick_check %}<li>{{ q.q|gaps|safe }}</li>{% endfor %}</ol></div>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {# ---------- F: AUSSPRACHE ---------- #}
+  {% if ch.pronunciation %}
+  {{ section('F', 'Aussprache', 'Pronunciation studio', 'sound') }}
+  <div class="O-PRON"><img class="ic white-ic" src="{{ A }}/icons/sound.svg" alt="">
+    <div><p class="P-SUBHEAD" style="margin-top:0">{{ ch.pronunciation.focus }}</p>
+      <p class="P-BODY">{{ ch.pronunciation.explanation }}</p>
+      {% if ch.pronunciation['items'] %}<table>{% for i in ch.pronunciation['items'] %}<tr><td>{{ i.de }}</td><td>{{ i.note }}</td></tr>{% endfor %}</table>{% endif %}
+      {% if ch.pronunciation.task %}<p class="P-BODY"><b>Hören &amp; nachsprechen:</b> {{ ch.pronunciation.task }}</p>{% endif %}
+    </div></div>
+  {% endif %}
+
+  {# ---------- G: DEUTSCH IM ALLTAG ---------- #}
+  {{ section('G', 'Deutsch im Alltag', 'German in real life', 'people') }}
+  <p class="P-BODY" style="font-size:9pt;color:var(--grey)"><span class="L-NOTE-NEW">Neu geschrieben</span> These dialogues are new learning material written for this book — they are not from the video.</p>
+  {% for d in ch.real_life %}
+  <div class="O-DIALOG{% if d.photo %} has-photo{% endif %}">{% if d.photo %}<img class="dlg-photo" src="{{ A }}/{{ d.photo }}" alt="">{% endif %}<h4>{{ d.title }}</h4><p class="ctx">{{ d.context }}</p>
+    {% for l in d.lines %}<div class="line"><span class="who">{{ l.speaker }}</span><span>{{ l.text }}</span></div>{% endfor %}</div>
+  {% endfor %}
+  {% if ch.culture_note and ch.culture_note.text %}<div class="O-CULTURE">{% if ch.culture_note.photo %}<img class="cult-photo" src="{{ A }}/{{ ch.culture_note.photo }}" alt="">{% else %}<img class="ic" src="{{ A }}/icons/globe.svg" alt="">{% endif %}<div><h4>Landeskunde · {{ ch.culture_note.title }}</h4><p>{{ ch.culture_note.text }}</p></div></div>{% endif %}
+
+  {# ---------- H: ÜBUNGEN ---------- #}
+  {{ section('H', 'Übungen', 'Practice', 'pencil') }}
+  {% for ex in ch.exercises %}
+  <div class="O-EX">{{ exhead(ex.num, ex.title_de or 'Übung', ex.skill, ex.instruction_de, ex.instruction_en) }}
+    {% if ex.type == 'match' %}
+      <table class="T-MATCH">{% for p in ex.left_right %}<tr><td class="l"><span class="lt">{{ loop.index }}</span>{{ p[0] }}</td><td class="dot">•&nbsp;&nbsp;&nbsp;•</td><td><span class="lt">{{ 'abcdefghijklmnop'[loop.index0] }}</span>{{ p[1] }}</td></tr>{% endfor %}</table>
+    {% elif ex.type == 'mc' %}{{ mcitems(ch, ex['items']) }}
+    {% elif ex.type == 'tf' %}
+      <ol class="items">{% for it in ex['items'] %}<li><div class="tf-row"><span class="q">{{ it.q }}{% if it.t is defined and it.t is not none %} {{ ts(ch, it.t) }}{% endif %}</span><span class="rf"><i class="box"></i>R &nbsp; <i class="box"></i>F</span></div></li>{% endfor %}</ol>
+    {% elif ex.type == 'gap' %}
+      {% if ex.wordbank %}<div class="chips">{% for w in ex.wordbank %}<span>{{ w }}</span>{% endfor %}</div>{% endif %}
+      <ol class="items">{% for it in ex['items'] %}<li>{{ it.q|gaps|safe }}</li>{% endfor %}</ol>
+    {% elif ex.type == 'order' %}
+      <ol class="items">{% for it in ex['items'] %}<li><div class="chips">{% for w in it.words %}<span>{{ w }}</span>{% endfor %}</div><div class="writeline"></div></li>{% endfor %}</ol>
+    {% else %}
+      <ol class="items">{% for it in ex['items'] %}<li>{{ it.q }}<div class="writeline"></div><div class="writeline"></div></li>{% endfor %}</ol>
+    {% endif %}
+  </div></div>
+  {% endfor %}
+
+  {# ---------- I: SPRECHEN · RÜCKBLICK · SPRACHMEMO ---------- #}
+  {{ section('I', 'Sprechen & Rückblick', 'Speak · review · reflect', 'chat') }}
+  <div class="O-MISSION"><h3>Sprech-Mission</h3><p class="goal">{{ ch.speaking_mission.goal }}</p>
+    <div class="cols">
+      <div><h5>Vorbereitung</h5><ul>{% for p in ch.speaking_mission.prep %}<li>{{ p }}</li>{% endfor %}</ul></div>
+      <div><h5>Satzanfänge</h5>{% for s in ch.speaking_mission.starters %}<span class="starter">{{ s }}</span>{% endfor %}</div>
+    </div>
+    <div class="cols" style="margin-top:3mm"><div><h5>Checkliste</h5><ul>{% for c in ch.speaking_mission.checklist %}<li>{{ c }}</li>{% endfor %}</ul></div></div>
+    <p class="dur">Dauer: {{ ch.speaking_mission.duration }} · Record yourself with any voice-recorder app and listen back.</p>
+  </div>
+  <div class="O-REVIEW">
+    <div><p class="P-SUBHEAD" style="margin-top:0">Schnell-Quiz · Quick quiz</p>
+      <ol style="padding-left:5mm;margin:0;font-size:9.6pt">{% for q in ch.review.quiz %}<li style="margin-bottom:1.2mm">{{ q.q }}<div class="writeline" style="height:5.2mm"></div></li>{% endfor %}</ol></div>
+    <div class="O-CANDO"><p class="P-SUBHEAD" style="margin-top:0">Das kann ich · Can you do it?</p>
+      <ul>{% for c in ch.review.can_do %}<li><span class="faces">☐ ☺ ☐ ◔ ☐ ☹</span><span>{{ c }}</span></li>{% endfor %}</ul>
+      <p class="P-SUBHEAD">Meine Wörter</p><p style="font-size:8.6pt;color:var(--grey)">Choose 5 words from this chapter you want to remember. Review them in 1, 3 and 7 days.</p>
+      <div class="writeline" style="height:6mm"></div><div class="writeline" style="height:6mm"></div>
+  <div class="O-REFLECTION"><img class="mic" src="{{ A }}/icons/mic.svg" alt="">
+    <div><h3>Sprachmemo <span class="memo-en">1–2 Min. · Record a voice note on your phone and answer:</span></h3>
+      <ol>{% for p in ch.sprachmemo.prompts %}<li>{{ p }}</li>{% endfor %}</ol>
+      </div></div></div>
+  </div>
+  {# ---------- AUF EINEN BLICK ---------- #}
+  <section class="O-GLANCE" data-name="Auf einen Blick">
+    <h2 class="P-SECTION" data-name="Auf einen Blick"><span class="letter">★</span><img class="ic" src="{{ A }}/icons/target.svg" alt=""><span class="name">Auf einen Blick</span><span class="en">Chapter summary</span></h2>
+    {% if ch.banner %}<div class="O-GLANCE-BANNER"><img src="{{ A }}/{{ ch.banner }}" alt=""><span>{{ ch.title_de }}</span></div>{% endif %}
+    <div class="glance-cols">
+      <div class="gcol"><h4>Kernwortschatz</h4>
+        <ul class="gwords">{% for v in (ch.vocabulary|selectattr('level','equalto','core')|list)[:22] %}<li>{% if v.icon %}<img src="{{ A }}/icons/tabler_b1/{{ v.icon }}.svg" alt="">{% else %}<span class="noic"></span>{% endif %}<b>{{ art(v.article) }}{{ v.de }}</b><i>{{ v.en }}</i></li>{% endfor %}</ul></div>
+      <div class="gcol">
+        {% set exprs = ch.vocabulary|selectattr('level','equalto','expression')|list %}
+        {% if exprs %}<h4>Redemittel · Useful phrases</h4><ul class="gphr">{% for v in exprs[:6] %}<li><b>{{ v.de }}</b> – {{ v.en }}</li>{% endfor %}</ul>{% endif %}
+        <h4>Grammatik</h4><ul class="gphr">{% for g in ch.grammar %}<li><b>{{ g.title_de }}</b><br>{% for e in (g.examples_video[:1] if g.examples_video else []) %}„{{ e.text }}“{% endfor %}{% if not g.examples_video and g.examples_new %}{{ g.examples_new[0] }}{% endif %}</li>{% endfor %}</ul>
+        <h4>Das kann ich jetzt</h4><ul class="gcan">{% for o in ch.outcomes[:5] %}<li>☐ {{ o.de }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% set ncore = ch.vocabulary|selectattr('level','equalto','core')|list|length %}{% set nl = 3 %}
+    {% if nl %}<div class="O-NOTES"><h4>Notizen</h4>{% for i in range(nl) %}<div class="writeline"></div>{% endfor %}</div>{% endif %}
+  </section>
+  </div>
+</article>
+{% endfor %}
+
+{# ============================== BACK MATTER ============================== #}
+<section class="backmatter" id="loesungen" style="bookmark-level:1; bookmark-label:'Lösungen'">
+  <h1 class="P-BACK-TITLE" data-name="Lösungen">Lösungen</h1>
+  <div class="O-KEY">
+  {% for ch in chapters %}
+    <h3>Kapitel {{ ch.kap }} · {{ ch.title_de }}</h3>
+    {% for k in ch.key %}<h4>{{ k.label }}</h4>{% for line in k.lines %}<p>{{ line|safe }}</p>{% endfor %}{% endfor %}
+  {% endfor %}
+  </div>
+</section>
+
+<section class="backmatter" id="wortliste" style="bookmark-level:1; bookmark-label:'Wortliste'">
+  <h1 class="P-BACK-TITLE" data-name="Wortliste">Alphabetische Wortliste</h1>
+  <p style="font-size:8.6pt;color:var(--grey);margin-bottom:3mm">Number = chapter (Kapitel). Nouns with article and plural.</p>
+  <div class="O-WORDLIST">
+  {% for letter, words in wordlist %}<h4>{{ letter }}</h4>{% for w in words %}<div class="w"><b>{{ w.head }}</b>{% if w.plural %}, {{ w.plural }}{% endif %} – {{ w.en }} <span class="k">{{ w.kaps }}</span></div>{% endfor %}{% endfor %}
+  </div>
+</section>
+
+<section class="backmatter" id="hinweise" style="bookmark-level:1; bookmark-label:'Hinweise & Quellen'">
+  <h1 class="P-BACK-TITLE" data-name="Hinweise & Quellen">So arbeiten Sie mit dem Buch</h1>
+  <div class="HOW" style="height:auto;padding:0">
+    <div class="steps">
+      {% for n, t, d in [('1','Vorbereiten','Read the opener and goals. Answer the “Before you watch” prompts.'),('2','Sehen','Watch the whole video once. Do the gist task – no need to understand every word.'),('3','Noch einmal sehen','Watch again for details. Use the timestamps to jump to the right moment.'),('4','Lesen','Read the transcript while listening. Notice the highlighted words.'),('5','Ordnen','Study the vocabulary cards, the map and the grammar boxes.'),('6','Üben','Do the exercises. Check yourself in the answer key at the back.'),('7','Sprechen','Complete the speaking mission and record your Sprachmemo.'),('8','Reflektieren','Tick the can-do list. Be honest – it shows you what to repeat.'),('9','Wiederholen','Review “Meine Wörter” after 1, 3 and 7 days, e.g. with the flashcards of the interactive edition.')] %}
+      <div class="step"><span class="n">{{ n }}</span><b>{{ t }}</b>{{ d }}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="O-CREDITS">
+    <h3>Transkripte · Transcripts</h3>
+    <p>The transcripts reproduce the spoken German of the original Easy German episodes. They were prepared from the videos' German caption track: punctuation, capitalisation, paragraphing and speaker labels were added and obvious recognition errors were corrected. Every wording correction is documented in the production change log. Passages that could not be confirmed are marked <span class="flag" style="font:700 6.6pt var(--f-body);color:#8A5A00;background:#FFF1D6;padding:.2mm 1.2mm">unklar</span>. Verification status of this edition: {{ verif_note }}</p>
+    <h3>Original und neues Material · Source vs. new material</h3>
+    <p><span class="L-NOTE-VIDEO">Original video dialogue</span> marks language taken from the episodes. <span class="L-NOTE-NEW">Editorial / new</span> marks explanations, examples, dialogues and exercises written for this book. New material is never attributed to the people in the videos.</p>
+    <h3>Farben der Artikel · Article colours</h3>
+    <p>This book uses blue for <b>der</b>, red for <b>die</b> and green for <b>das</b>, plus the shapes ▲ ● ■ and the printed article, so the information never depends on colour alone. The colours are a learning aid of this book, not a grammatical rule.</p>
+    <h3>Videos und Bilder · Videos & images</h3>
+    <p>All videos: Easy German (easygerman.org), playlist „German B1 | For Absolute Beginners“: {{ playlist_url }}. Episode images are the official episode images of the respective videos, © Easy German. Icons, brush shapes and line illustrations are original artwork created for this book. Use of Easy German materials requires written permission from the rights holder; see the rights register in the production package.</p>
+    {% if photo_credits %}<h3>Bildnachweis · Photo credits</h3>
+    <p style="font-size:7pt;line-height:1.25">Alle Fotos: Pixabay (Pixabay Content License, kommerziell frei nutzbar). Fotograf:innen nach Kapitel – {% for k, g in photo_credits|groupby("kap") %}Kap. {{ k }}: {{ g|map(attribute="by")|reject("equalto","")|unique|join(", ") }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    <h3>Videoverzeichnis · Video list</h3>
+    <table><thead><tr><th>Kap.</th><th>Playlist-Nr.</th><th>Video</th><th>Dauer</th><th>Link</th></tr></thead><tbody>
+    {% for ch in chapters %}<tr><td>{{ ch.kap }}</td><td>{{ ch.episode }}</td><td>{{ ch.video_title }}</td><td>{{ ch.duration_s|mmss }}</td><td>youtu.be/{{ ch.video_id }}</td></tr>{% endfor %}
+    </tbody></table>
+    <p style="margin-top:4mm;color:var(--grey)">{{ edition }} · Built {{ build_date }}. Fonts: Bowlby One SC, Oswald, Source Sans 3 (SIL Open Font License).</p>
+  </div>
+</section>
+</body>
+</html>

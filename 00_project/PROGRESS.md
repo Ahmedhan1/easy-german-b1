@@ -1,0 +1,41 @@
+# PROGRESS — Easy German B1
+_Last update: 2026-11-27 13:30 UTC_
+
+## Phase 1 — Audit & protection: DONE (no production change)
+- Drive folder read: 5 A1 book packages, A1 Cloudflare package, Netzwerk A1.2 PDF, print spec (Arabic), 3 photos.
+- A1 editable toolchain (schema, validate.py, build.py, qa_pdf.py, templates, app, Playwright tests) copied into this project as the B1 base. A1 originals untouched (`01_sources/a1_ref/`).
+- Cloudflare (connector, account 4679bb21…): Worker `easygerman-a1` bindings verified = brief (LIC 17a4…, BOOKS 300c…, secrets SECRET + ADMIN_PASSWORD present, vars ADMIN_USER/MAX_DEVICES=3). Other workers: `eg-pixabay` (photo relay), `gymio-license-cloud` (unrelated, do not touch).
+- **Production Worker backed up** → `05_digital/cloudflare/backup_prod_2026-11-27/` (worker.js, admin.html (Arabic), source map). NOTE: production is NEWER than the Drive zip — all B1 Worker edits must start from this backup.
+- Worker changes needed for B1 (confirmed in prod code): `for n<=5` → 12; licence filter `n<=9` → 12; route regex `band(\d)` → `band(\d+)`; library grouping A1/B1; admin "Alle A1/Alle B1".
+- Live baseline: `/` 200, `/band1/` 302, `/admin` 401.
+
+## Phase 2 — Playlist & captions: IN PROGRESS
+- 218 videos, 42.9 h. 75 % = 164 chapters.
+- yt-dlp from this container: blocked by YouTube (429 / bot check). Not worked around.
+- **Working route:** Cloudflare Browser Rendering (owner's account, free plan) opens the YouTube page and reads the public "Show transcript" panel, sequentially. ~6 s/video. Free quota 10 browser-min/day → ~90 videos/day.
+- Fetched: 5/218 (ep1–4, ep6; ep5 retry pending). All German auto-generated (ASR) → full editorial pass required.
+- Auto-resume scheduled 2026-11-28 00:15 UTC (trigger trig_01TZfMfpQJTv8MRPoexpeP1x).
+- Scripts: `br_transcript_script.js`, `import_br_batch.py` (raw kept, sha256, resumable `_state.json`).
+
+## Phase 2 — Draft book split (playlist order, balanced by duration ~6 h/book)
+B1.1 ep1–25 (25) · B1.2 ep26–62 (37) · B1.3 ep63–105 (43) · B1.4 ep106–146 (41) · B1.5 ep147–174 (28) · B1.6 ep175–194 (20) · B1.7 ep195–218 (24)
+Open: page budget (see owner question) before books.json is final.
+
+## Research on captions (2026-11-27, owner asked for alternatives)
+- yt-dlp from this container: tried node JS runtime + EJS solver, curl_cffi, clients web_embedded/mweb/tv/web_safari/android_vr → always 'no subtitles' / bot check. IP is flagged. Cookies, spoofing and PO-token generators are NOT used (brief + safety rules).
+- Working, legitimate route remains Cloudflare Browser Rendering → YouTube transcript panel (full transcript, first to last line). Free: ~90 videos/day. Option for the owner: Workers Paid ($5/month, 10 browser-hours) would fetch all 218 in one run – needs owner approval.
+- Video stills: i.ytimg.com maxresdefault + maxres1-3 (1280x720) reachable. Every still is checked for ads (ep1 maxres2 = WERBUNG Lingopie → rejected, logged in 03_assets/video_frames/ad_check.tsv). Next: storyboard frames (many per video) via the Browser Rendering batch.
+
+## Phase 3/4 — Pilot chapter: DONE (v0.1)
+- 02_content/B1/ep001.json (source: 02_content/B1/src/ep001.py): 130 transcript segments aligned to captions (94 % word match), 41 editorial-log entries, 14 unclear flags, 28 vocab, 3 grammar points (Relativsatz mit was, Perfekt/Präteritum, reflexive Verben), 9 exercises. validate.py: OK, 0 warnings.
+- Toolchain parametrised (LEVEL=B1, 3-digit episode ids), recoloured to Deep Violet / Warm Amber, Tabler icons (MIT) recoloured, 2-column compact transcript (fixes A1 float/flex overlap).
+- Pilot screen PDF 24 pages, qa_pdf: no near-empty pages, no artefacts, 191 valid links. Sent to owner.
+- Pixabay relay key saved via secure form; photo fetch for ep1 running (07_qa/pixabay_fetch.log).
+
+## Not started (by design): e2 (Phase 7), deploy (Phase 8), domain (Phase 10).
+
+## Update 13:55 UTC
+- ep001 photos: 26 items fetched (Pixabay relay), visually reviewed on contact sheets, 18 chosen / 8 rejected (wrong meaning, toy figures, Rio carnival for a Cologne note). Choices: 07_qa/photo_choices_ep001.json. Page count unchanged (24) after adding photos.
+- Pilot PDF v0.2 (2.1 MB) sent to owner.
+- br_transcript_script.js v2: captures the transcript network response (faster, ~2x videos/day) + storyboard spec for more video stills.
+- Resume trigger updated (2026-11-28 00:15 UTC): fetch captions → import → continue authoring ep002+.

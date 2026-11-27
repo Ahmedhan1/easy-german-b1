@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "embarrassed woman covering face with hands"
+  },
+  {
+   "id": "v02",
+   "query": "man embarrassed laughing people pointing at him"
+  },
+  {
+   "id": "v03",
+   "query": "man facepalm stupid mistake"
+  },
+  {
+   "id": "v04",
+   "query": "sad woman thinking regret looking out window"
+  },
+  {
+   "id": "v05",
+   "query": "spilled coffee on desk accident"
+  },
+  {
+   "id": "v06",
+   "query": "person avoiding puddle on street"
+  },
+  {
+   "id": "v07",
+   "query": "nervous girl hesitating before diving into pool"
+  },
+  {
+   "id": "v08",
+   "query": "woman whispering secret into friend ear"
+  },
+  {
+   "id": "v09",
+   "query": "colleagues discussing plan at table"
+  },
+  {
+   "id": "v11",
+   "query": "young man moving out carrying boxes"
+  },
+  {
+   "id": "v12",
+   "query": "drunk man holding beer bottle at night"
+  },
+  {
+   "id": "v13",
+   "query": "bouncer security guard at club entrance"
+  },
+  {
+   "id": "v14",
+   "query": "german identity card id card"
+  },
+  {
+   "id": "v15",
+   "query": "pickpocket stealing phone from pocket"
+  },
+  {
+   "id": "v16",
+   "query": "woman unpacking boxes in new apartment"
+  },
+  {
+   "id": "v17",
+   "query": "relaxed woman on sofa at home with tea"
+  },
+  {
+   "id": "v20",
+   "query": "police officer chasing thief running"
+  },
+  {
+   "id": "v21",
+   "query": "rock band performing on stage drummer"
+  },
+  {
+   "id": "v22",
+   "query": "man running after departing train platform"
+  },
+  {
+   "id": "v23",
+   "query": "awkward silence business meeting uncomfortable"
+  },
+  {
+   "id": "v24",
+   "query": "school class trip children hiking"
+  },
+  {
+   "id": "v25",
+   "query": "scooter tipped over on road"
+  },
+  {
+   "id": "v27",
+   "query": "man fallen asleep on sofa in front of tv"
+  },
+  {
+   "id": "v28",
+   "query": "man snoring in bed"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "colleagues talking in office kitchen coffee"
+  },
+  {
+   "index": 1,
+   "query": "train station information desk traveller"
+  }
+ ],
+ "culture": "cologne carnival parade costumes"
+}

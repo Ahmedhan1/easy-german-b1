@@ -1,0 +1,6 @@
+/* PRINT VARIANT: 3 mm bleed + crop marks. Full-bleed opener elements extend into the bleed. */
+@page { bleed: 3mm; marks: crop; }
+.L-opener { overflow: visible; }
+.O-OPENER-BAND { margin: -3mm -3mm 0 -3mm; padding: 19mm 19mm 0 25mm; height: 121mm; }
+.O-OPENER-BAND .splash { right: 0; top: 0; }
+.O-OPENER-FOOT { left: -3mm; right: -3mm; bottom: -3mm; height: 18mm; padding: 0 19mm 3mm 25mm; }
