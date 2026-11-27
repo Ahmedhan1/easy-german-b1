@@ -1374,5 +1374,173 @@
    }
   ],
   "first_ep": 12
+ },
+ "indirekte_fragen": {
+  "title_de": "Indirekte Fragen: ob, wann, warum, wo",
+  "title_en": "Indirect questions: ob and question words",
+  "level_note": null,
+  "explanation": "An indirect question is a question inside another sentence, often after: Es kommt darauf an, …; Ich weiß nicht, …; Wir wollen herausfinden, …; Sag mir, … Yes/no questions become ob-clauses; W-questions keep their question word. In both cases the conjugated verb goes to the END.",
+  "table": {
+   "head": [
+    "direkte Frage",
+    "indirekte Frage"
+   ],
+   "rows": [
+    [
+     "Sind die Deutschen pünktlich?",
+     "Wir wollen herausfinden, ob die Deutschen pünktlich sind."
+    ],
+    [
+     "Gibt es eine Erklärung?",
+     "Es kommt darauf an, ob es eine Erklärung gibt."
+    ],
+    [
+     "Wohin geht man?",
+     "Es kommt darauf an, wo man hingeht."
+    ],
+    [
+     "Warum kommt er zu spät?",
+     "Er soll Bescheid sagen, warum er zu spät kommt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Weißt du, wann der Film anfängt?",
+   "Ich frage mich, ob er noch kommt.",
+   "Kannst du mir sagen, wo der Bahnhof ist?"
+  ],
+  "pitfall": "No question word order in indirect questions: Weißt du, wann der Zug kommt? (not: *wann kommt der Zug*). And ob (whether), not wenn, for yes/no questions.",
+  "quick_check": [
+   {
+    "q": "Ich weiß nicht, ___ er heute kommt. (yes/no)",
+    "a": "ob"
+   },
+   {
+    "q": "Kannst du mir sagen, wann der Kurs ___? (anfangen)",
+    "a": "anfängt"
+   },
+   {
+    "q": "Es kommt darauf an, ___ wir uns treffen. (where)",
+    "a": "wo"
+   }
+  ],
+  "first_ep": 13
+ },
+ "kausal": {
+  "title_de": "Gründe nennen: weil, denn, deshalb, deswegen",
+  "title_en": "Giving reasons: weil, denn, deshalb, deswegen",
+  "level_note": null,
+  "explanation": "To give a reason, use weil (verb at the end), denn (normal word order, position 0) or a main clause with deshalb/deswegen (consequence; verb directly after it). In spoken German you often hear weil with main-clause word order (weil dann wartet ja jemand) – this is very common in speech but not correct in writing.",
+  "table": {
+   "head": [
+    "Wort",
+    "Wortstellung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "weil",
+     "Verb am Ende",
+     "…, weil die Bahn nicht rechtzeitig gekommen ist."
+    ],
+    [
+     "denn",
+     "Position 0 – normale Stellung",
+     "…, denn die Bahn ist nicht gekommen."
+    ],
+    [
+     "deshalb / deswegen",
+     "Position 1 – Verb danach",
+     "Die Bahn war spät, deshalb bin ich zu spät."
+    ],
+    [
+     "gesprochen",
+     "weil + Hauptsatz (nur mündlich)",
+     "…, weil dann wartet ja jemand."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe ein Taxi genommen, weil ich keine Zeit hatte.",
+   "Ich komme später, denn mein Bus hat Verspätung.",
+   "Er kommt immer zu spät, deshalb sage ich ihm eine frühere Uhrzeit."
+  ],
+  "pitfall": "deshalb is followed by the verb: Deshalb bin ich zu spät (not: *Deshalb ich bin zu spät*).",
+  "quick_check": [
+   {
+    "q": "Ich bin spät, ___ der Zug Verspätung hatte. (verb at the end)",
+    "a": "weil"
+   },
+   {
+    "q": "Es regnet, ___ nehme ich den Bus.",
+    "a": "deshalb"
+   },
+   {
+    "q": "Ich warte, ___ ich habe Zeit.",
+    "a": "denn"
+   }
+  ],
+  "first_ep": 13
+ },
+ "zeitangaben": {
+  "title_de": "Zeitangaben: vorher, danach, seit, um, halb",
+  "title_en": "Time expressions: vorher, danach, seit, um, halb",
+  "level_note": null,
+  "explanation": "Useful time expressions: um 18:30 Uhr (exact time), eine Viertelstunde vorher (before) / danach (after), seit + Dativ (since, for – still ongoing: seit einer Ewigkeit, seit zwei Jahren), vor + Dativ (ago: vor zwei Jahren). Informal clock times: halb sieben = 6:30; zwanzig nach vier = 4:20; Viertel vor acht = 7:45.",
+  "table": {
+   "head": [
+    "Ausdruck",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "um + Uhrzeit",
+     "at",
+     "Wir sind um 18:30 Uhr verabredet."
+    ],
+    [
+     "vorher / danach",
+     "before / after",
+     "Ich bin fünf Minuten vorher da."
+    ],
+    [
+     "seit + Dativ",
+     "for (still now)",
+     "Ich warte seit einer Ewigkeit."
+    ],
+    [
+     "vor + Dativ",
+     "ago",
+     "Ich habe ihn vor zwei Jahren gesehen."
+    ],
+    [
+     "halb / Viertel nach / vor",
+     "clock times",
+     "halb fünf = 4:30; zwanzig nach vier = 4:20"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Kurs beginnt um Viertel nach neun.",
+   "Ich lerne seit drei Monaten Deutsch.",
+   "Wir treffen uns um halb acht – also um 7:30 Uhr."
+  ],
+  "pitfall": "halb acht = 7:30, not 8:30! German counts towards the next hour.",
+  "quick_check": [
+   {
+    "q": "Ich wohne ___ fünf Jahren in Berlin. (still now)",
+    "a": "seit"
+   },
+   {
+    "q": "halb neun = ___ Uhr",
+    "a": "8:30"
+   },
+   {
+    "q": "Ich war ___ zwei Wochen in Wien. (ago)",
+    "a": "vor"
+   }
+  ],
+  "first_ep": 13
  }
 }

@@ -1,0 +1,1875 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 13,
+ "video_id": "Yydu1FrTYT0",
+ "video_title": "How Punctual Are Germans? | Easy German 458",
+ "duration_s": 684,
+ "title_de": "Wie pünktlich sind die Deutschen?",
+ "title_en": "Punctuality, lateness and excuses",
+ "hook": "Five minutes early, the 'academic quarter' or one hour late? Germans are famous for punctuality – but are they really? Berliners talk about their time management, what counts as late, how they react when friends keep them waiting, and Janusch acts out a very late arrival in a funny role-play.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über Pünktlichkeit und Verspätung sprechen.",
+   "en": "I can talk about punctuality and lateness."
+  },
+  {
+   "de": "Ich kann mich entschuldigen und Gründe nennen (weil, denn, deshalb).",
+   "en": "I can apologise and give reasons."
+  },
+  {
+   "de": "Ich kann indirekte Fragen mit ob und Fragewörtern bilden.",
+   "en": "I can form indirect questions with ob and question words."
+  },
+  {
+   "de": "Ich kann Uhrzeiten und Zeitangaben sicher verwenden.",
+   "en": "I can use clock times and time expressions confidently."
+  },
+  {
+   "de": "Ich kann ausdrücken, wie ich mich beim Warten fühle.",
+   "en": "I can express how I feel when I have to wait."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "sich entschuldigen",
+   "Gründe nennen",
+   "sich beschweren"
+  ],
+  "wortschatz": [
+   "Zeit und Pünktlichkeit",
+   "Gefühle beim Warten",
+   "Kommunikation"
+  ],
+  "grammatik": [
+   "indirekte Fragen (ob, wo, warum)",
+   "weil, denn, deshalb",
+   "Zeitangaben"
+  ],
+  "aussprache": [
+   "Uhrzeiten sprechen"
+  ],
+  "landeskunde": "Das akademische Viertel",
+  "film": "How Punctual Are Germans?"
+ },
+ "meet_episode": {
+  "intro": "The host admits she is often five to ten minutes late – and Janusch often 25. Easy German asks people in Berlin whether they are punctual, from when on it counts as late, and how they react when a friend keeps them waiting. At the end Janusch plays the late friend in a role-play with several passers-by.",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Street interviews and improvised role-plays; older episode with low-quality automatic captions (flagged passages).",
+  "before_watch": [
+   "Are you usually punctual?",
+   "From how many minutes is it 'late' in your culture?",
+   "What do you say when you arrive late?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the main question?",
+     "options": [
+      "Are Germans punctual?",
+      "What time do Germans eat?",
+      "Do Germans like trains?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happens at the end of the video?",
+     "options": [
+      "Role-plays: Janusch arrives late",
+      "A train arrives",
+      "An interview with a teacher"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the host's conclusion?",
+     "options": [
+      "It depends on what you consider punctual.",
+      "All Germans are always on time.",
+      "Germans are always late."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "How did Person 4 manage to be on time today?",
+     "options": [
+      "She took a taxi.",
+      "She ran.",
+      "She left very early."
+     ],
+     "answer": 0,
+     "t": 91
+    },
+    {
+     "q": "What is Person 6's problem?",
+     "options": [
+      "His time management",
+      "His bike",
+      "His job"
+     ],
+     "answer": 0,
+     "t": 122
+    },
+    {
+     "q": "Up to how many minutes is still OK for Person 8?",
+     "options": [
+      "A quarter of an hour",
+      "Five minutes",
+      "One hour"
+     ],
+     "answer": 0,
+     "t": 147
+    },
+    {
+     "q": "What trick does Person 18 use with late friends?",
+     "options": [
+      "He tells them an earlier time.",
+      "He leaves after five minutes.",
+      "He calls them every minute."
+     ],
+     "answer": 0,
+     "t": 406
+    },
+    {
+     "q": "What is Janusch's excuse in the last role-play?",
+     "options": [
+      "He met people and chatted.",
+      "His train was late.",
+      "He was ill."
+     ],
+     "answer": 0,
+     "t": 574
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Seid ihr auch immer fünf bis zehn Minuten zu spät, so wie ich? Oder seid ihr vielleicht sogar 25 Minuten zu spät, so wie Janusch, fast jeden Tag?"
+  },
+  {
+   "id": "s002",
+   "t": 22,
+   "speaker": "Host",
+   "text": "Wir wollen jetzt mal auf der Straße hier in Berlin herausfinden, ob die Deutschen wirklich so pünktlich sind, wie man es ihnen nachsagt. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR before: a short teaser of the role-play at the end ('wieso kommst du zu spät, schon wieder? …') – repeated later, not printed twice"
+  },
+  {
+   "id": "s003",
+   "t": 35,
+   "speaker": "Interview",
+   "text": "Sind Sie pünktlich?"
+  },
+  {
+   "id": "s004",
+   "t": 40,
+   "speaker": "Person 1",
+   "text": "Überpünktlich. Ich komme meistens fünf Minuten vorher."
+  },
+  {
+   "id": "s005",
+   "t": 45,
+   "speaker": "Interview",
+   "text": "Bist du pünktlich?"
+  },
+  {
+   "id": "s006",
+   "t": 47,
+   "speaker": "Person 2",
+   "text": "Bin ich. Meine Frau sagt das andere."
+  },
+  {
+   "id": "s007",
+   "t": 58,
+   "speaker": "Interview",
+   "text": "Bist du pünktlich?"
+  },
+  {
+   "id": "s008",
+   "t": 62,
+   "speaker": "Person 3",
+   "text": "Leider oft nicht.",
+   "flag": "unclear",
+   "note": "ASR before/after: 'ja wissen punkt oft … endlich jemanden wirklich möglich ist' – unintelligible"
+  },
+  {
+   "id": "s009",
+   "t": 70,
+   "speaker": "Interview",
+   "text": "Seid ihr pünktlich?"
+  },
+  {
+   "id": "s010",
+   "t": 73,
+   "speaker": "Person 4",
+   "text": "Also ich bin eigentlich gar nicht pünktlich, komme immer zu spät, generell. Aber heute war ich auf die Minute pünktlich."
+  },
+  {
+   "id": "s011",
+   "t": 83,
+   "speaker": "Interview",
+   "text": "Erzählt uns diese Situation!"
+  },
+  {
+   "id": "s012",
+   "t": 84,
+   "speaker": "Person 4",
+   "text": "Ich habe einen Freund seit zwei Jahren das erste Mal wieder gesehen, und wir hatten uns für 18:30 Uhr verabredet."
+  },
+  {
+   "id": "s013",
+   "t": 91,
+   "speaker": "Person 4",
+   "text": "Ich wäre wahrscheinlich zu spät gekommen, war dann aber zu faul, die öffentlichen Verkehrsmittel zu benutzen, habe ein Taxi genommen und kam um 18:29 Uhr vor seiner Haustür an."
+  },
+  {
+   "id": "s014",
+   "t": 102,
+   "speaker": "Person 5",
+   "text": "Ob ich pünktlich bin? Selten, ehrlich gesagt. Ich bin immer ein bisschen spät dran und komme dann so in der letzten Minute irgendwo an."
+  },
+  {
+   "id": "s015",
+   "t": 113,
+   "speaker": "Interview",
+   "text": "Sind die Deutschen pünktlich? Wo kommst du her?"
+  },
+  {
+   "id": "s016",
+   "t": 118,
+   "speaker": "Person 6",
+   "text": "Aus Pakistan."
+  },
+  {
+   "id": "s017",
+   "t": 119,
+   "speaker": "Interview",
+   "text": "Sind die Leute in Pakistan auch so?",
+   "flag": "unclear",
+   "note": "ASR: 'es kam dass pakistan sind leute in pakistan auch sein ja so' – partly reconstructed"
+  },
+  {
+   "id": "s018",
+   "t": 122,
+   "speaker": "Person 6",
+   "text": "Das Problem ist halt mein Zeitmanagement. Ich versuche immer, pünktlich zu sein, aber ich schaffe es oft nicht."
+  },
+  {
+   "id": "s019",
+   "t": 129,
+   "speaker": "Person 6",
+   "text": "Weil ich denke: Okay, ich mache jetzt noch mal das und das, und dann fahre ich los. Und dann fahre ich zu spät los."
+  },
+  {
+   "id": "s020",
+   "t": 136,
+   "speaker": "Interview",
+   "text": "Wann ist es noch pünktlich, und wann ist es schon zu spät?"
+  },
+  {
+   "id": "s021",
+   "t": 142,
+   "speaker": "Person 7",
+   "text": "Bis zu fünf Minuten ist noch pünktlich, und danach ist zu spät."
+  },
+  {
+   "id": "s022",
+   "t": 147,
+   "speaker": "Person 8",
+   "text": "15 Minuten sind okay. Also bis eine Viertelstunde nach dem vereinbarten Moment ist es eigentlich noch okay. Das akademische Viertel. Danach ist es schwierig.",
+   "flag": "unclear",
+   "note": "ASR: 'danach es schmerze' – last word uncertain"
+  },
+  {
+   "id": "s023",
+   "t": 160,
+   "speaker": "Person 9",
+   "text": "15 Minuten ist für mich in Ordnung. Danach wird es so ein bisschen unhöflich."
+  },
+  {
+   "id": "s024",
+   "t": 167,
+   "speaker": "Person 10",
+   "text": "Zehn Minuten Verspätung ist im Rahmen, über eine Viertelstunde nicht so. Und pünktlich ist einfach, dann da zu sein, wenn man sich verabredet hat.",
+   "flag": "unclear",
+   "note": "ASR: 'zehn minuten verspätung ist jemand unguten über viertelstunde so'"
+  },
+  {
+   "id": "s025",
+   "t": 176,
+   "speaker": "Person 11",
+   "text": "Ich bin immer eine Viertelstunde vorher da, normalerweise. Und ich würde sagen, eine Viertelstunde danach ist es zu spät."
+  },
+  {
+   "id": "s026",
+   "t": 183,
+   "speaker": "Person 12",
+   "text": "Also wenn ich irgendwo pünktlich sein will und es ist was Offizielles, Wichtiges, dann bin ich schon fünf Minuten vorher da.",
+   "flag": "unclear",
+   "note": "ASR: 'wenn ich irgendwo endlich sein will und es ist nichts offizielles wichtiges' – 'nichts' contradicts the rest; reading uncertain"
+  },
+  {
+   "id": "s027",
+   "t": 190,
+   "speaker": "Person 12",
+   "text": "Wenn es nicht so offiziell ist, dann bin ich mal 20 Minuten zu spät oder so. Also es kommt darauf an, wo man hingeht.",
+   "flag": "unclear",
+   "note": "ASR: 'ein wenig offiziell bist dann bist du mir halten er 20 minuten oder so'"
+  },
+  {
+   "id": "s028",
+   "t": 202,
+   "speaker": "Person 13",
+   "text": "Also jetzt bei einem Freund ist es entspannt. Da ist es nicht schlimm, wenn man halt auch mal länger zu spät kommt, wenn man einen Grund dafür hatte vielleicht."
+  },
+  {
+   "id": "s029",
+   "t": 211,
+   "speaker": "Person 13",
+   "text": "Aber sonst, also im Zeitrahmen: Eine Stunde ist schon nicht so angenehm, weil dann wartet ja jemand so lange."
+  },
+  {
+   "id": "s030",
+   "t": 220,
+   "speaker": "Person 14",
+   "text": "Also wir sind Menschen, die die Pünktlichkeit lieben. Unpünktlichkeit kann ich auch von anderen Leuten überhaupt nicht haben. Wir sind lieber ein bisschen früher als zu spät.",
+   "flag": "unclear",
+   "note": "ASR: 'die pünktlichkeit liegen um pünktlichkeit kann ich auch von andere leute überhaupt nicht habe' – reconstructed"
+  },
+  {
+   "id": "s031",
+   "t": 319,
+   "speaker": "Interview",
+   "text": "Und stell dir vor, du wartest auf deinen Freund, und der ist zehn Minuten, 15 Minuten, 20 Minuten zu spät. Was geht in deinem Kopf vor?",
+   "flag": "unclear",
+   "note": "ASR: 'du wartest auf deinen traurig und das ist in zehn minuten 15 minuten 20 minuten 22 minuten'"
+  },
+  {
+   "id": "s032",
+   "t": 330,
+   "speaker": "Person 10",
+   "text": "Also, wie gesagt, so ab zehn, 15 Minuten würde ich erwarten, dass er sich mal meldet und Bescheid sagt, warum er zu spät kommt oder wann er kommt. Und wenn er das nicht macht, dann würde ich schnell etwas ungeduldig werden.",
+   "flag": "unclear",
+   "note": "ASR: 'dass es sich mal mädels ja und bescheid sagt … oder wasser kommt'"
+  },
+  {
+   "id": "s033",
+   "t": 349,
+   "speaker": "Person 5",
+   "text": "Ich würde halt abhauen, wenn niemand kommt und ich niemanden erreiche.",
+   "flag": "unclear",
+   "note": "ASR: 'ich wird halt abbauen wenn niemand kommt und ich niemandem bereich'"
+  },
+  {
+   "id": "s034",
+   "t": 357,
+   "speaker": "Person 15",
+   "text": "Ich würde vielleicht ein bisschen warten, würde mir Sorgen machen, ob etwas passiert ist, oder würde mich melden bei der Person."
+  },
+  {
+   "id": "s035",
+   "t": 367,
+   "speaker": "Person 16",
+   "text": "Ja, dann ärgere ich mich. Aber es kommt dann eben darauf an, ob es eine Erklärung gibt fürs Zuspätkommen, oder ob es einfach, ja, wie soll ich sagen, Schlamperei ist."
+  },
+  {
+   "id": "s036",
+   "t": 381,
+   "speaker": "Person 16",
+   "text": "Wenn es einen richtigen Grund gibt, zu spät zu kommen, zum Beispiel, weil die Bahn nicht rechtzeitig gekommen ist, dann kann man ja nichts dafür. Dann ist es okay."
+  },
+  {
+   "id": "s037",
+   "t": 390,
+   "speaker": "Person 17",
+   "text": "Ja, Warten fällt einem immer schwer. Aber meistens, wenn ich dann noch da bin, dann habe ich die Person sehr gerne, und dann verzeihe ich diesem Menschen auch."
+  },
+  {
+   "id": "s038",
+   "t": 400,
+   "speaker": "Person 18",
+   "text": "Kommt auf den Freund drauf an. Also, man kennt ja seine Pappenheimer, und dann weiß man halt: Okay, der kommt immer zu spät."
+  },
+  {
+   "id": "s039",
+   "t": 406,
+   "speaker": "Person 18",
+   "text": "Also ich habe auch ein paar Freunde, da sage ich halt immer so: Hey, komm eine halbe Stunde vorher. Also man sagt einfach: Wir treffen uns um halb, und dann weißt du, dass er eine halbe Stunde später da ist.",
+   "flag": "unclear",
+   "note": "ASR: 'also man sagt einfach betreffen und zum halb' – reconstructed"
+  },
+  {
+   "id": "s040",
+   "t": 416,
+   "speaker": "Person 18",
+   "text": "Aber es kommt wirklich auf den Freund drauf an. Wenn ich weiß, der ist normalerweise pünktlich, dann denke ich: Entweder ist was passiert, ruf irgendwann mal an. Aber meistens kennt man ja eigentlich seine Freunde."
+  },
+  {
+   "id": "s041",
+   "t": 431,
+   "speaker": "Person 19",
+   "text": "Ich weiß es schon, weil ich ihn kenne. Aber ja, es ist gut, wenn man vorher Bescheid sagt.",
+   "flag": "unclear",
+   "note": "ASR before: 'und weist die kommt wirklich die kann mich glücklich wenn er eine halbe stunde zu spät kommt' – unintelligible"
+  },
+  {
+   "id": "s042",
+   "t": 438,
+   "speaker": "Janusch",
+   "text": "Dann lass uns ganz kurz ein kleines Theater spielen. Ich komme zu spät, und du bist sauer, und wir gucken, wie sich das entwickelt. Du fängst an mit dem Satz: Warum kommst du zu spät?",
+   "flag": "unclear",
+   "note": "ASR: 'ein im kurtheater spielen dh … mitnehmen'"
+  },
+  {
+   "id": "s043",
+   "t": 459,
+   "speaker": "Person 20",
+   "text": "Warum bist du so spät gekommen?"
+  },
+  {
+   "id": "s044",
+   "t": 462,
+   "speaker": "Janusch",
+   "text": "Wieso zu spät? Es ist 20:05 Uhr."
+  },
+  {
+   "id": "s045",
+   "t": 464,
+   "speaker": "Person 20",
+   "text": "Ja, wir waren aber um sieben verabredet. Das sind 65 Minuten!",
+   "flag": "unclear",
+   "note": "ASR: 'wir waren aber um heizung verabredet das sind 50 minuten' – time and number uncertain"
+  },
+  {
+   "id": "s046",
+   "t": 468,
+   "speaker": "Janusch",
+   "text": "Oh ja. Aber du hast dich nicht gelangweilt, weil du konntest was lesen oder Kaffee trinken oder so.",
+   "flag": "unclear",
+   "note": "ASR: 'aber du hast nicht durch nicht gelang weil du könntest was lesen oder kaffee trinken oder kim'"
+  },
+  {
+   "id": "s047",
+   "t": 475,
+   "speaker": "Person 20",
+   "text": "Okay, das ist jetzt mein dritter Kaffee, und inzwischen habe ich keine mobilen Daten mehr, und zum Lesen hatte ich nichts."
+  },
+  {
+   "id": "s048",
+   "t": 483,
+   "speaker": "Janusch",
+   "text": "Aber zumindest hast du eine gute Lebenserfahrung: zu warten."
+  },
+  {
+   "id": "s049",
+   "t": 486,
+   "speaker": "Person 21",
+   "text": "Wo kommst du jetzt her? Mein Gott, ich warte seit einer Ewigkeit! Sag mal, geht's dir noch gut?"
+  },
+  {
+   "id": "s050",
+   "t": 493,
+   "speaker": "Janusch",
+   "text": "Ja, wieso? Was hast du denn?"
+  },
+  {
+   "id": "s051",
+   "t": 496,
+   "speaker": "Person 21",
+   "text": "Das ist eine Stunde! Habe ich nichts Besseres zu tun, als hier herumzustehen, oder was glaubst du überhaupt? Warum hast du kein Bier mitgebracht, wenn du so spät bist, Alter?"
+  },
+  {
+   "id": "s052",
+   "t": 508,
+   "speaker": "Janusch",
+   "text": "Schade, dass ich nicht daran gedacht habe. Nächstes Mal denke ich dran."
+  },
+  {
+   "id": "s053",
+   "t": 513,
+   "speaker": "Person 21",
+   "text": "Du hättest aber wenigstens beim Späti vorbeigehen können, wenn ich schon so lange warte!",
+   "flag": "unclear",
+   "note": "ASR: 'also hätte sich aber später vorbeigehen können wenigstens warte ich schon so lange' – 'Späti' (Berlin corner shop) is a reconstruction"
+  },
+  {
+   "id": "s054",
+   "t": 516,
+   "speaker": "Person 22",
+   "text": "Okay. Wieso kommst du zu spät, schon wieder?"
+  },
+  {
+   "id": "s055",
+   "t": 519,
+   "speaker": "Janusch",
+   "text": "Ja, aber komm, es ist zwanzig nach fünf."
+  },
+  {
+   "id": "s056",
+   "t": 524,
+   "speaker": "Person 22",
+   "text": "Wir hatten zwanzig nach vier."
+  },
+  {
+   "id": "s057",
+   "t": 526,
+   "speaker": "Janusch",
+   "text": "Ja, das stimmt. Aber pass auf: Ich habe jemanden getroffen, und wir haben die Zeit vergessen.",
+   "flag": "unclear",
+   "note": "ASR: 'ich habe jemanden getroffen und wir haben nicht vergessen ich habe diesen erreger gehst'"
+  },
+  {
+   "id": "s058",
+   "t": 535,
+   "speaker": "Janusch",
+   "text": "Ich dachte, du bist eine Persönlichkeit, die sich auch selber unterhalten kann. Du kannst lesen, du kannst Kaffee trinken. Mein Gott, du kannst einmal so ein bisschen warten auf andere Leute."
+  },
+  {
+   "id": "s059",
+   "t": 545,
+   "speaker": "Person 22",
+   "text": "Aber doch nicht, wenn ich jetzt hier mitten im Regen stehe!"
+  },
+  {
+   "id": "s060",
+   "t": 549,
+   "speaker": "Janusch",
+   "text": "Ja, das stimmt."
+  },
+  {
+   "id": "s061",
+   "t": 559,
+   "speaker": "Person 23",
+   "text": "Ja, also nächstes Mal bitte wirklich ein bisschen pünktlicher. Du hast ja gesagt, du kommst in zwei Minuten, und dann wollten wir los, und dann kommst du halt doch später. Man denkt so, du wartest …"
+  },
+  {
+   "id": "s062",
+   "t": 574,
+   "speaker": "Janusch",
+   "text": "Ja, es tut mir leid. Ich habe jemanden getroffen, den ich lange nicht gesehen habe, und dann haben wir ein bisschen gequatscht. Und dann habe ich euch die Message geschickt, und dann habe ich noch einen getroffen, mit dem ich wieder ein bisschen gequatscht habe."
+  },
+  {
+   "id": "s063",
+   "t": 588,
+   "speaker": "Janusch",
+   "text": "Ja, es tut mir leid. Aber was willst du machen?"
+  },
+  {
+   "id": "s064",
+   "t": 591,
+   "speaker": "Person 23",
+   "text": "Na ja, aber das ist jetzt eine Erklärung. Das ist eine Erklärung. Also das würde ich jetzt nicht mehr so schlimm finden. Das passiert mir auch."
+  },
+  {
+   "id": "s065",
+   "t": 599,
+   "speaker": "Janusch",
+   "text": "Und das ist schön. Danke sehr! Wir kommen gut miteinander aus."
+  },
+  {
+   "id": "s066",
+   "t": 606,
+   "speaker": "Host",
+   "text": "Wart ihr überrascht, dass die Deutschen gar nicht so pünktlich sind, wie man immer sagt? Aber auch, dass sie so pünktlich sind, wie wir es annehmen? Ach doch, beides. Hängt nämlich davon ab, was man eigentlich für pünktlich hält und was nicht."
+  },
+  {
+   "id": "s067",
+   "t": 622,
+   "speaker": "Host",
+   "text": "Ich glaube, in Deutschland ist es so: Alles, was fünf Minuten zu spät ist, ist noch in Ordnung. Aber ich denke, in anderen Ländern ist das ein bisschen anders, und das wollen wir jetzt von euch hören."
+  },
+  {
+   "id": "s068",
+   "t": 631,
+   "speaker": "Host",
+   "text": "Was ist denn für euch pünktlich und was nicht? Wenn ihr euch verabredet: Was wäre für euch normal? Wenn dann eure Freundin eine halbe Stunde später kommt, ist das okay oder nicht? Schreibt uns mal einen Kommentar, gerne auf Deutsch!"
+  },
+  {
+   "id": "s069",
+   "t": 648,
+   "speaker": "Host",
+   "text": "Und natürlich laden wir euch wieder ein, ein Mitglied zu werden im Easy German Club. Als Mitglied könnt ihr zum Beispiel mit mir sonntagabends zum Tatort chatten, oder ihr kriegt auch interaktive Übungen zu dieser Episode und zu allen anderen. Danke, Janusch, für diese tollen Interviews!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 234,
+   "asr": "wisst ihr wozu ich nie zu spät komme … vokabel übung … app",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (03:54–05:18) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(caption quality)",
+   "edited": "(note)",
+   "reason": "Older episode with low-quality automatic captions; garbled passages are flagged or left out (see entries).",
+   "confidence": "medium"
+  },
+  {
+   "t": 89,
+   "asr": "uns für 18.30 verabredet",
+   "edited": "uns für 18:30 Uhr verabredet",
+   "reason": "Time format",
+   "confidence": "high"
+  },
+  {
+   "t": 96,
+   "asr": "kam um 18 29 vor seiner haustür",
+   "edited": "kam um 18:29 Uhr vor seiner Haustür an",
+   "reason": "Time format",
+   "confidence": "high"
+  },
+  {
+   "t": 151,
+   "asr": "das akademische viertel",
+   "edited": "Das akademische Viertel",
+   "reason": "Fixed term (15 minutes' grace at German universities)",
+   "confidence": "high"
+  },
+  {
+   "t": 379,
+   "asr": "schlamperei",
+   "edited": "Schlamperei",
+   "reason": "Capitalisation",
+   "confidence": "high"
+  },
+  {
+   "t": 397,
+   "asr": "man kennt ja seine pappenheimer",
+   "edited": "man kennt ja seine Pappenheimer",
+   "reason": "Idiom",
+   "confidence": "high"
+  },
+  {
+   "t": 581,
+   "asr": "die messe geschickt",
+   "edited": "die Message geschickt",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 655,
+   "asr": "sonntags abends zum tatort chatten",
+   "edited": "sonntagabends zum Tatort chatten",
+   "reason": "TV series 'Tatort'",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "pünktlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "punctual, on time",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Sind Sie pünktlich?",
+    "t": 35
+   },
+   "example_new": "Der Zug ist pünktlich angekommen.",
+   "note": "die Pünktlichkeit; unpünktlich"
+  },
+  {
+   "id": "v02",
+   "de": "jdm. etwas nachsagen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to say sth. about sb. (a reputation)",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "ob die Deutschen wirklich so pünktlich sind, wie man es ihnen nachsagt",
+    "t": 22
+   },
+   "example_new": "Man sagt den Berlinern nach, dass sie direkt sind."
+  },
+  {
+   "id": "v03",
+   "de": "überpünktlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "extremely punctual, early",
+   "level": "extra",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Überpünktlich.",
+    "t": 40
+   },
+   "example_new": "Meine Oma ist immer überpünktlich."
+  },
+  {
+   "id": "v04",
+   "de": "sich verabreden",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to arrange to meet",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "wir hatten uns für 18:30 Uhr verabredet",
+    "t": 84
+   },
+   "example_new": "Wollen wir uns für Samstag verabreden?",
+   "forms": "verabredet sich – hat sich verabredet",
+   "note": "die Verabredung = appointment, date"
+  },
+  {
+   "id": "v05",
+   "de": "öffentliche Verkehrsmittel",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "public transport",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "die öffentlichen Verkehrsmittel zu benutzen",
+    "t": 91
+   },
+   "example_new": "In Berlin nutze ich nur öffentliche Verkehrsmittel."
+  },
+  {
+   "id": "v06",
+   "de": "spät dran sein",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to be running late",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Ich bin immer ein bisschen spät dran",
+    "t": 102
+   },
+   "example_new": "Beeil dich, wir sind spät dran!"
+  },
+  {
+   "id": "v07",
+   "de": "Zeitmanagement",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "–",
+   "en": "time management",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Das Problem ist halt mein Zeitmanagement.",
+    "t": 122
+   },
+   "example_new": "Gutes Zeitmanagement ist im Studium wichtig."
+  },
+  {
+   "id": "v08",
+   "de": "schaffen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to manage (to do)",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "aber ich schaffe es oft nicht",
+    "t": 122
+   },
+   "example_new": "Schaffst du es bis acht Uhr?",
+   "forms": "schafft – hat geschafft"
+  },
+  {
+   "id": "v09",
+   "de": "Viertelstunde",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Viertelstunden",
+   "en": "quarter of an hour",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Also bis eine Viertelstunde nach dem vereinbarten Moment",
+    "t": 147
+   },
+   "example_new": "Der Bus kommt in einer Viertelstunde."
+  },
+  {
+   "id": "v10",
+   "de": "vereinbart",
+   "pos": "Adj. (Partizip)",
+   "article": null,
+   "plural": null,
+   "en": "agreed, arranged",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "nach dem vereinbarten Moment",
+    "t": 147
+   },
+   "example_new": "Wir treffen uns am vereinbarten Ort.",
+   "note": "vereinbaren = to agree on"
+  },
+  {
+   "id": "v11",
+   "de": "unhöflich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "impolite, rude",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "Danach wird es so ein bisschen unhöflich.",
+    "t": 160
+   },
+   "example_new": "Es ist unhöflich, ständig aufs Handy zu schauen."
+  },
+  {
+   "id": "v12",
+   "de": "Verspätung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Verspätungen",
+   "en": "delay, lateness",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Zehn Minuten Verspätung ist im Rahmen",
+    "t": 167
+   },
+   "example_new": "Der Zug hat 20 Minuten Verspätung.",
+   "collocation": "Verspätung haben"
+  },
+  {
+   "id": "v13",
+   "de": "es kommt darauf an",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "it depends",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Also es kommt darauf an, wo man hingeht.",
+    "t": 190
+   },
+   "example_new": "Ob wir grillen? Es kommt aufs Wetter an."
+  },
+  {
+   "id": "v14",
+   "de": "Grund",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gründe",
+   "en": "reason",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "wenn man einen Grund dafür hatte vielleicht",
+    "t": 202
+   },
+   "example_new": "Gibt es einen Grund für deine Verspätung?",
+   "note": "Recycled from chapter 1"
+  },
+  {
+   "id": "v15",
+   "de": "sich melden",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to get in touch",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "würde mich melden bei der Person",
+    "t": 357
+   },
+   "example_new": "Melde dich, wenn du angekommen bist!",
+   "forms": "meldet sich – hat sich gemeldet"
+  },
+  {
+   "id": "v16",
+   "de": "Bescheid sagen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to let sb. know",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "es ist gut, wenn man vorher Bescheid sagt",
+    "t": 431
+   },
+   "example_new": "Sag mir bitte Bescheid, wenn du später kommst."
+  },
+  {
+   "id": "v17",
+   "de": "ungeduldig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "impatient",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "dann würde ich schnell etwas ungeduldig werden",
+    "t": 330
+   },
+   "example_new": "Die Kunden wurden langsam ungeduldig.",
+   "note": "die Ungeduld (chapter 7)"
+  },
+  {
+   "id": "v18",
+   "de": "sich Sorgen machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to worry",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "würde mir Sorgen machen, ob etwas passiert ist",
+    "t": 357
+   },
+   "example_new": "Mach dir keine Sorgen!",
+   "collocation": "sich Sorgen machen um + Akk."
+  },
+  {
+   "id": "v19",
+   "de": "sich ärgern",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to be annoyed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ja, dann ärgere ich mich.",
+    "t": 367
+   },
+   "example_new": "Ich ärgere mich über den Stau.",
+   "forms": "ärgert sich – hat sich geärgert",
+   "collocation": "sich ärgern über + Akk."
+  },
+  {
+   "id": "v20",
+   "de": "Schlamperei",
+   "pos": "Nomen (ugs.)",
+   "article": "die",
+   "plural": "–",
+   "en": "sloppiness",
+   "level": "extra",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "oder ob es einfach, ja, wie soll ich sagen, Schlamperei ist",
+    "t": 367
+   },
+   "example_new": "Diese Fehler sind reine Schlamperei."
+  },
+  {
+   "id": "v21",
+   "de": "rechtzeitig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "in time, on time",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "weil die Bahn nicht rechtzeitig gekommen ist",
+    "t": 381
+   },
+   "example_new": "Ich bin rechtzeitig zum Film gekommen."
+  },
+  {
+   "id": "v22",
+   "de": "nichts dafür können",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "not to be to blame",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dann kann man ja nichts dafür",
+    "t": 381
+   },
+   "example_new": "Ich kann nichts dafür, dass der Bus zu spät war."
+  },
+  {
+   "id": "v23",
+   "de": "schwerfallen",
+   "pos": "Verb, trennbar (+ Dat.)",
+   "article": null,
+   "plural": null,
+   "en": "to be difficult for sb.",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ja, Warten fällt einem immer schwer.",
+    "t": 390
+   },
+   "example_new": "Früh aufzustehen fällt mir schwer.",
+   "forms": "fällt schwer – ist schwergefallen"
+  },
+  {
+   "id": "v24",
+   "de": "verzeihen",
+   "pos": "Verb (+ Dat.)",
+   "article": null,
+   "plural": null,
+   "en": "to forgive",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und dann verzeihe ich diesem Menschen auch",
+    "t": 390
+   },
+   "example_new": "Kannst du mir verzeihen?",
+   "forms": "verzeiht – hat verziehen"
+  },
+  {
+   "id": "v25",
+   "de": "seine Pappenheimer kennen",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to know one's people (and their habits)",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "man kennt ja seine Pappenheimer",
+    "t": 400
+   },
+   "example_new": "Ich kenne meine Pappenheimer – die kommen nie pünktlich."
+  },
+  {
+   "id": "v26",
+   "de": "seit einer Ewigkeit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "for ages",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "ich warte seit einer Ewigkeit!",
+    "t": 486
+   },
+   "example_new": "Wir haben uns seit einer Ewigkeit nicht gesehen."
+  },
+  {
+   "id": "v27",
+   "de": "quatschen",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to chat",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und dann haben wir ein bisschen gequatscht",
+    "t": 574
+   },
+   "example_new": "Wir haben stundenlang gequatscht.",
+   "forms": "quatscht – hat gequatscht"
+  },
+  {
+   "id": "v28",
+   "de": "miteinander auskommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get along (with each other)",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Wir kommen gut miteinander aus.",
+    "t": 599
+   },
+   "example_new": "Die Nachbarn kommen gut miteinander aus.",
+   "forms": "kommt aus – ist ausgekommen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Pünktlich oder zu spät?",
+  "groups": [
+   {
+    "label": "Zeit",
+    "items": [
+     "pünktlich",
+     "überpünktlich",
+     "die Verspätung",
+     "rechtzeitig",
+     "die Viertelstunde",
+     "spät dran sein",
+     "seit einer Ewigkeit"
+    ]
+   },
+   {
+    "label": "Verabredungen",
+    "items": [
+     "sich verabreden",
+     "vereinbart",
+     "Bescheid sagen",
+     "sich melden",
+     "das Zeitmanagement",
+     "schaffen"
+    ]
+   },
+   {
+    "label": "Gefühle beim Warten",
+    "items": [
+     "ungeduldig",
+     "sich ärgern",
+     "sich Sorgen machen",
+     "schwerfallen",
+     "verzeihen"
+    ]
+   },
+   {
+    "label": "Ausreden",
+    "items": [
+     "der Grund",
+     "nichts dafür können",
+     "die Schlamperei",
+     "quatschen",
+     "es kommt darauf an"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Indirekte Fragen: ob, wann, warum, wo",
+   "title_en": "Indirect questions: ob and question words",
+   "level_note": null,
+   "explanation": "An indirect question is a question inside another sentence, often after: Es kommt darauf an, …; Ich weiß nicht, …; Wir wollen herausfinden, …; Sag mir, … Yes/no questions become ob-clauses; W-questions keep their question word. In both cases the conjugated verb goes to the END.",
+   "table": {
+    "head": [
+     "direkte Frage",
+     "indirekte Frage"
+    ],
+    "rows": [
+     [
+      "Sind die Deutschen pünktlich?",
+      "Wir wollen herausfinden, ob die Deutschen pünktlich sind."
+     ],
+     [
+      "Gibt es eine Erklärung?",
+      "Es kommt darauf an, ob es eine Erklärung gibt."
+     ],
+     [
+      "Wohin geht man?",
+      "Es kommt darauf an, wo man hingeht."
+     ],
+     [
+      "Warum kommt er zu spät?",
+      "Er soll Bescheid sagen, warum er zu spät kommt."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "ob die Deutschen wirklich so pünktlich sind, wie man es ihnen nachsagt",
+     "t": 22
+    },
+    {
+     "text": "Aber es kommt dann eben darauf an, ob es eine Erklärung gibt fürs Zuspätkommen",
+     "t": 367
+    },
+    {
+     "text": "Also es kommt darauf an, wo man hingeht.",
+     "t": 190
+    }
+   ],
+   "examples_new": [
+    "Weißt du, wann der Film anfängt?",
+    "Ich frage mich, ob er noch kommt.",
+    "Kannst du mir sagen, wo der Bahnhof ist?"
+   ],
+   "pitfall": "No question word order in indirect questions: Weißt du, wann der Zug kommt? (not: *wann kommt der Zug*). And ob (whether), not wenn, for yes/no questions.",
+   "quick_check": [
+    {
+     "q": "Ich weiß nicht, ___ er heute kommt. (yes/no)",
+     "a": "ob"
+    },
+    {
+     "q": "Kannst du mir sagen, wann der Kurs ___? (anfangen)",
+     "a": "anfängt"
+    },
+    {
+     "q": "Es kommt darauf an, ___ wir uns treffen. (where)",
+     "a": "wo"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Gründe nennen: weil, denn, deshalb, deswegen",
+   "title_en": "Giving reasons: weil, denn, deshalb, deswegen",
+   "level_note": null,
+   "explanation": "To give a reason, use weil (verb at the end), denn (normal word order, position 0) or a main clause with deshalb/deswegen (consequence; verb directly after it). In spoken German you often hear weil with main-clause word order (weil dann wartet ja jemand) – this is very common in speech but not correct in writing.",
+   "table": {
+    "head": [
+     "Wort",
+     "Wortstellung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "weil",
+      "Verb am Ende",
+      "…, weil die Bahn nicht rechtzeitig gekommen ist."
+     ],
+     [
+      "denn",
+      "Position 0 – normale Stellung",
+      "…, denn die Bahn ist nicht gekommen."
+     ],
+     [
+      "deshalb / deswegen",
+      "Position 1 – Verb danach",
+      "Die Bahn war spät, deshalb bin ich zu spät."
+     ],
+     [
+      "gesprochen",
+      "weil + Hauptsatz (nur mündlich)",
+      "…, weil dann wartet ja jemand."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "zum Beispiel, weil die Bahn nicht rechtzeitig gekommen ist",
+     "t": 381
+    },
+    {
+     "text": "Ich weiß es schon, weil ich ihn kenne.",
+     "t": 431
+    },
+    {
+     "text": "weil dann wartet ja jemand so lange",
+     "t": 211
+    }
+   ],
+   "examples_new": [
+    "Ich habe ein Taxi genommen, weil ich keine Zeit hatte.",
+    "Ich komme später, denn mein Bus hat Verspätung.",
+    "Er kommt immer zu spät, deshalb sage ich ihm eine frühere Uhrzeit."
+   ],
+   "pitfall": "deshalb is followed by the verb: Deshalb bin ich zu spät (not: *Deshalb ich bin zu spät*).",
+   "quick_check": [
+    {
+     "q": "Ich bin spät, ___ der Zug Verspätung hatte. (verb at the end)",
+     "a": "weil"
+    },
+    {
+     "q": "Es regnet, ___ nehme ich den Bus.",
+     "a": "deshalb"
+    },
+    {
+     "q": "Ich warte, ___ ich habe Zeit.",
+     "a": "denn"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Zeitangaben: vorher, danach, seit, um, halb",
+   "title_en": "Time expressions: vorher, danach, seit, um, halb",
+   "level_note": null,
+   "explanation": "Useful time expressions: um 18:30 Uhr (exact time), eine Viertelstunde vorher (before) / danach (after), seit + Dativ (since, for – still ongoing: seit einer Ewigkeit, seit zwei Jahren), vor + Dativ (ago: vor zwei Jahren). Informal clock times: halb sieben = 6:30; zwanzig nach vier = 4:20; Viertel vor acht = 7:45.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "um + Uhrzeit",
+      "at",
+      "Wir sind um 18:30 Uhr verabredet."
+     ],
+     [
+      "vorher / danach",
+      "before / after",
+      "Ich bin fünf Minuten vorher da."
+     ],
+     [
+      "seit + Dativ",
+      "for (still now)",
+      "Ich warte seit einer Ewigkeit."
+     ],
+     [
+      "vor + Dativ",
+      "ago",
+      "Ich habe ihn vor zwei Jahren gesehen."
+     ],
+     [
+      "halb / Viertel nach / vor",
+      "clock times",
+      "halb fünf = 4:30; zwanzig nach vier = 4:20"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich komme meistens fünf Minuten vorher.",
+     "t": 40
+    },
+    {
+     "text": "ich warte seit einer Ewigkeit!",
+     "t": 486
+    },
+    {
+     "text": "Ja, aber komm, es ist zwanzig nach fünf.",
+     "t": 519
+    }
+   ],
+   "examples_new": [
+    "Der Kurs beginnt um Viertel nach neun.",
+    "Ich lerne seit drei Monaten Deutsch.",
+    "Wir treffen uns um halb acht – also um 7:30 Uhr."
+   ],
+   "pitfall": "halb acht = 7:30, not 8:30! German counts towards the next hour.",
+   "quick_check": [
+    {
+     "q": "Ich wohne ___ fünf Jahren in Berlin. (still now)",
+     "a": "seit"
+    },
+    {
+     "q": "halb neun = ___ Uhr",
+     "a": "8:30"
+    },
+    {
+     "q": "Ich war ___ zwei Wochen in Wien. (ago)",
+     "a": "vor"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Uhrzeiten sprechen",
+  "explanation": "Official times are read with Uhr: 18:30 = achtzehn Uhr dreißig. In everyday speech people use halb, Viertel and nach/vor: halb sieben (6:30), Viertel nach fünf (5:15), zwanzig nach vier (4:20), Viertel vor acht (7:45). Stress the number: ZWANzig nach VIER.",
+  "items": [
+   {
+    "de": "18:29 Uhr",
+    "note": "achtzehn Uhr neunundzwanzig"
+   },
+   {
+    "de": "halb sieben",
+    "note": "6:30"
+   },
+   {
+    "de": "zwanzig nach vier",
+    "note": "4:20"
+   },
+   {
+    "de": "Viertel vor acht",
+    "note": "7:45"
+   }
+  ],
+  "task": "Lesen Sie die Uhrzeiten auf zwei Arten: 8:15, 9:30, 17:45, 20:05. / Read the times in two ways."
+ },
+ "real_life": [
+  {
+   "title": "Ich komme später",
+   "context": "Eine Freundin ruft an. / A friend calls.",
+   "lines": [
+    {
+     "speaker": "Aylin",
+     "text": "Hallo Ben, ich bin spät dran. Tut mir leid! Meine Bahn hat 20 Minuten Verspätung."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Kein Problem, danke, dass du Bescheid sagst. Weißt du, wann du ungefähr da bist?"
+    },
+    {
+     "speaker": "Aylin",
+     "text": "Ich denke, um Viertel nach sieben. Ich kann leider nichts dafür."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Alles gut. Ich trinke schon mal einen Kaffee."
+    }
+   ]
+  },
+  {
+   "title": "Im Büro",
+   "context": "Ein Mitarbeiter kommt zu spät zur Besprechung. / An employee is late for a meeting.",
+   "lines": [
+    {
+     "speaker": "Chefin",
+     "text": "Herr Novak, die Besprechung hat um neun angefangen."
+    },
+    {
+     "speaker": "Herr Novak",
+     "text": "Entschuldigung, es tut mir sehr leid. Auf der Autobahn war ein Unfall, deshalb stand ich im Stau."
+    },
+    {
+     "speaker": "Chefin",
+     "text": "Das kann passieren. Aber bitte melden Sie sich nächstes Mal, wenn Sie später kommen."
+    },
+    {
+     "speaker": "Herr Novak",
+     "text": "Natürlich. Kann ich kurz fragen, ob ich etwas Wichtiges verpasst habe?"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "pünktlich",
+     "on time"
+    ],
+    [
+     "die Verspätung",
+     "delay"
+    ],
+    [
+     "sich verabreden",
+     "to arrange to meet"
+    ],
+    [
+     "Bescheid sagen",
+     "to let sb. know"
+    ],
+    [
+     "ungeduldig",
+     "impatient"
+    ],
+    [
+     "verzeihen",
+     "to forgive"
+    ],
+    [
+     "rechtzeitig",
+     "in time"
+    ],
+    [
+     "quatschen",
+     "to chat"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was sagen die Leute?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was sagt die Frau von Person 2?",
+     "options": [
+      "Dass er nicht pünktlich ist",
+      "Dass er immer zu früh ist",
+      "Nichts"
+     ],
+     "answer": 0,
+     "explain": "„Meine Frau sagt das andere.“",
+     "t": 47
+    },
+    {
+     "q": "Um wie viel Uhr kam Person 4 an?",
+     "options": [
+      "Um 18:29 Uhr",
+      "Um 18:45 Uhr",
+      "Um 19:00 Uhr"
+     ],
+     "answer": 0,
+     "explain": "„… kam um 18:29 Uhr vor seiner Haustür an.“",
+     "t": 91
+    },
+    {
+     "q": "Wann ist es für Person 9 unhöflich?",
+     "options": [
+      "Nach 15 Minuten",
+      "Nach fünf Minuten",
+      "Nach einer Stunde"
+     ],
+     "answer": 0,
+     "explain": "„15 Minuten ist für mich in Ordnung. Danach wird es … unhöflich.“",
+     "t": 160
+    },
+    {
+     "q": "Wann ist Zuspätkommen für Person 16 okay?",
+     "options": [
+      "Wenn es einen richtigen Grund gibt, z. B. die Bahn",
+      "Nie",
+      "Immer"
+     ],
+     "answer": 0,
+     "explain": "„… weil die Bahn nicht rechtzeitig gekommen ist, dann kann man ja nichts dafür.“",
+     "t": 381
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 1 kommt meistens fünf Minuten zu früh.",
+     "answer": true,
+     "explain": "„Ich komme meistens fünf Minuten vorher.“",
+     "t": 40
+    },
+    {
+     "q": "Person 11 ist normalerweise eine Viertelstunde zu spät.",
+     "answer": false,
+     "explain": "Er ist eine Viertelstunde vorher da.",
+     "t": 176
+    },
+    {
+     "q": "Bei Freunden ist es für Person 13 entspannter.",
+     "answer": true,
+     "explain": "„… bei einem Freund ist es entspannt.“",
+     "t": 202
+    },
+    {
+     "q": "Im Rollenspiel steht Person 22 im Regen.",
+     "answer": true,
+     "explain": "„… wenn ich jetzt hier mitten im Regen stehe!“",
+     "t": 545
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Indirekte Fragen",
+   "instruction_de": "Ergänzen Sie ob, wo, wann oder warum.",
+   "instruction_en": "Fill in ob, wo, wann or warum.",
+   "items": [
+    {
+     "q": "Wir wollen herausfinden, ___ die Deutschen pünktlich sind.",
+     "answers": [
+      "ob"
+     ],
+     "explain": "Yes/no question → ob."
+    },
+    {
+     "q": "Er soll Bescheid sagen, ___ er zu spät kommt.",
+     "answers": [
+      "warum"
+     ],
+     "explain": "Reason → warum."
+    },
+    {
+     "q": "Weißt du, ___ der Zug ankommt?",
+     "answers": [
+      "wann"
+     ],
+     "explain": "Time → wann."
+    },
+    {
+     "q": "Es kommt darauf an, ___ man hingeht.",
+     "answers": [
+      "wo"
+     ],
+     "explain": "Place → wo (+ hin)."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "weil, denn, deshalb",
+   "instruction_de": "Ergänzen Sie weil, denn oder deshalb.",
+   "instruction_en": "Fill in weil, denn or deshalb.",
+   "items": [
+    {
+     "q": "Ich habe ein Taxi genommen, ___ ich zu faul war.",
+     "answers": [
+      "weil"
+     ],
+     "explain": "Verb at the end (war) → weil."
+    },
+    {
+     "q": "Die Bahn hatte Verspätung, ___ bin ich zu spät gekommen.",
+     "answers": [
+      "deshalb"
+     ],
+     "explain": "Verb directly after → deshalb."
+    },
+    {
+     "q": "Ich komme später, ___ ich muss noch arbeiten.",
+     "answers": [
+      "denn"
+     ],
+     "explain": "Normal word order → denn."
+    },
+    {
+     "q": "Er kommt immer zu spät, ___ sage ich ihm eine frühere Zeit.",
+     "answers": [
+      "deshalb"
+     ],
+     "explain": "Consequence → deshalb."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Zeitangaben",
+   "instruction_de": "Ergänzen Sie um, seit, vor oder vorher.",
+   "instruction_en": "Fill in um, seit, vor or vorher.",
+   "items": [
+    {
+     "q": "Wir sind ___ halb sieben verabredet.",
+     "answers": [
+      "um"
+     ],
+     "explain": "Exact time → um."
+    },
+    {
+     "q": "Ich warte ___ einer Stunde!",
+     "answers": [
+      "seit"
+     ],
+     "explain": "Still waiting → seit."
+    },
+    {
+     "q": "Ich habe ihn ___ zwei Jahren zuletzt gesehen.",
+     "answers": [
+      "vor"
+     ],
+     "explain": "ago → vor."
+    },
+    {
+     "q": "Ich bin immer fünf Minuten ___ da.",
+     "answers": [
+      "vorher"
+     ],
+     "explain": "before (adverb) → vorher."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "darauf an,",
+      "Es kommt",
+      "man hingeht.",
+      "wo"
+     ],
+     "answer": "Es kommt darauf an, wo man hingeht.",
+     "alt": []
+    },
+    {
+     "words": [
+      "spät dran.",
+      "Ich",
+      "ein bisschen",
+      "bin",
+      "immer"
+     ],
+     "answer": "Ich bin immer ein bisschen spät dran.",
+     "alt": []
+    },
+    {
+     "words": [
+      "deshalb",
+      "Die Bahn war spät,",
+      "zu spät.",
+      "bin",
+      "ich"
+     ],
+     "answer": "Die Bahn war spät, deshalb bin ich zu spät.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Bescheid,",
+      "Sag",
+      "wenn",
+      "später kommst.",
+      "du"
+     ],
+     "answer": "Sag Bescheid, wenn du später kommst.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Redewendungen",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Man kennt ja seine Pappenheimer.“",
+     "options": [
+      "Man kennt die Gewohnheiten seiner Leute.",
+      "Man kennt alle Nachbarn.",
+      "Man kennt die Stadt Pappenheim."
+     ],
+     "answer": 0,
+     "explain": "= Man weiß, wie die eigenen Freunde/Kollegen sind.",
+     "t": 400
+    },
+    {
+     "q": "„das akademische Viertel“",
+     "options": [
+      "15 Minuten später als angegeben",
+      "ein Stadtteil mit Universität",
+      "eine Prüfung"
+     ],
+     "answer": 0,
+     "explain": "An der Uni beginnt eine Vorlesung oft 15 Minuten später (c. t.).",
+     "t": 147
+    },
+    {
+     "q": "„Ich warte seit einer Ewigkeit.“",
+     "options": [
+      "Ich warte schon sehr lange.",
+      "Ich warte für immer.",
+      "Ich warte seit einem Jahr."
+     ],
+     "answer": 0,
+     "explain": "Übertreibung: sehr lange.",
+     "t": 486
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Eine Entschuldigung",
+   "instruction_de": "Sie kommen 40 Minuten zu spät zu einem Treffen mit einer Freundin. Schreiben Sie eine Nachricht (60–80 Wörter): Entschuldigen Sie sich, nennen Sie einen Grund (weil/denn/deshalb) und fragen Sie indirekt, ob sie noch wartet.",
+   "instruction_en": "Write an apology message (60–80 words).",
+   "items": [
+    {
+     "q": "Entschuldigung – Grund – neue Uhrzeit – Frage"
+    }
+   ],
+   "model": "Liebe Mia, es tut mir wahnsinnig leid! Ich bin heute total spät dran, weil meine S-Bahn wegen einer Störung 30 Minuten stand. Ich kann leider nichts dafür, und mein Handy-Akku war auch noch leer – deshalb konnte ich dir nicht früher Bescheid sagen. Ich bin jetzt am Alexanderplatz und komme um Viertel nach sieben. Kannst du mir sagen, ob du noch im Café bist? Der nächste Kaffee geht natürlich auf mich! Bis gleich, Jana"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spielen Sie wie Janusch: Eine Person kommt zu spät, die andere ist sauer. / Role-play like Janusch: one person is late, the other is annoyed.",
+  "prep": [
+   "Entscheiden Sie: Wer kommt zu spät? Wie spät?",
+   "Sammeln Sie Ausreden und Gründe.",
+   "Überlegen Sie, wie die wartende Person reagiert."
+  ],
+  "starters": [
+   "Wo kommst du jetzt her? Ich warte seit …!",
+   "Tut mir leid, ich bin zu spät, weil …",
+   "Ich kann nichts dafür, denn …",
+   "Du hättest wenigstens Bescheid sagen können!",
+   "Okay, ich verzeihe dir."
+  ],
+  "checklist": [
+   "I used weil, denn or deshalb.",
+   "I used at least one time expression (seit, um, vorher).",
+   "I apologised or reacted to an apology.",
+   "I used one indirect question."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was ist das akademische Viertel?",
+    "a": "15 Minuten Toleranz, z. B. an der Uni"
+   },
+   {
+    "q": "halb acht = ?",
+    "a": "7:30 Uhr"
+   },
+   {
+    "q": "Indirekte Frage: Ich weiß nicht, ___ er kommt. (ja/nein)",
+    "a": "ob"
+   },
+   {
+    "q": "Ergänzen Sie: Ich war krank, ___ bin ich nicht gekommen.",
+    "a": "deshalb"
+   },
+   {
+    "q": "Was bedeutet „spät dran sein“?",
+    "a": "zu spät sein / sich verspäten"
+   },
+   {
+    "q": "Seit oder vor: Ich lerne ___ zwei Jahren Deutsch.",
+    "a": "seit"
+   },
+   {
+    "q": "Wie viele Minuten ist laut Video meistens noch okay?",
+    "a": "etwa 5 bis 15 Minuten"
+   }
+  ],
+  "can_do": [
+   "I can say if I am punctual and what counts as late.",
+   "I can apologise and give reasons with weil/denn/deshalb.",
+   "I can ask indirect questions with ob and question words.",
+   "I can use clock times and time expressions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Sind Sie pünktlich? Erzählen Sie ein Beispiel.",
+   "Ab wann ist es in Ihrem Land „zu spät“?",
+   "Wie reagieren Sie, wenn jemand zu spät kommt?",
+   "Was war Ihre beste Ausrede fürs Zuspätkommen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Das akademische Viertel",
+  "text": "One speaker mentions 'das akademische Viertel' – the academic quarter of an hour. At German universities a lecture marked 'c. t.' (cum tempore, with time) starts 15 minutes after the full hour: 10:00 c. t. means 10:15. A lecture marked 's. t.' (sine tempore, without time) starts exactly on time. The tradition goes back to times when people had no watches and waited for the church bells. In everyday life, being a few minutes late is usually fine, but for job interviews, appointments with doctors or authorities, Germans expect you to be on time – or a few minutes early."
+ }
+}
