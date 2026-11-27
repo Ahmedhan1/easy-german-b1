@@ -18,8 +18,11 @@ for f in sorted(PLAN.glob("ep*.json")):
     jobs += [(f"{ep}_dlg{d['index']}", d["query"]) for d in p.get("dialogues", [])]
     if p.get("culture"): jobs.append((f"{ep}_culture", p["culture"]))
 last = 0.0
+import threading as _th
+_pl = _th.Lock()
 def pace():
-    global last
+  global last
+  with _pl:
     wait = 0.4 - (time.time() - last)          # ≤ 88 requests/minute for ALL Pixabay requests (search + images)
     if wait > 0: time.sleep(wait)
     last = time.time()
@@ -59,6 +62,7 @@ def work(job):
         if n % 10 == 0:
             DB.write_text(json.dumps(db, indent=1)); print(f"{len([x for x in db.values() if x])}/{len(jobs)} items", flush=True)
 todo = [j for j in jobs if len(db.get(j[0]) or []) < 2]
-for j in todo: work(j)          # sequential, one request at a time
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(4) as ex: list(ex.map(work, todo))   # 4 in flight: the relay is slow (~12 s per search), well under 100 requests/min
 DB.write_text(json.dumps(db, indent=1))
 print("done:", len([x for x in db.values() if x]), "of", len(jobs), "items have candidates", flush=True)
