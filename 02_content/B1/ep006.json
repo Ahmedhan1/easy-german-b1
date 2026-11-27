@@ -1,0 +1,2313 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 6,
+ "video_id": "9RZI_ZKQwRc",
+ "video_title": "A Day in Berlin with 100€ | Easy German 577",
+ "duration_s": 1639,
+ "title_de": "Ein Tag in Berlin mit 100 Euro",
+ "title_en": "Spending a budget in the city",
+ "hook": "Three hosts, three 100-euro notes and one city: a gluten-free bakery, a lost banknote that comes back, a first moped ride, a mystery parcel full of electronic junk, a museum, a rickshaw and a film alone in the cinema. Follow the Easy German team through Berlin and learn how to talk about money, plans and what might have been.",
+ "study_time_min": 210,
+ "outcomes": [
+  {
+   "de": "Ich kann über Geld, Preise und Ausgaben sprechen.",
+   "en": "I can talk about money, prices and spending."
+  },
+  {
+   "de": "Ich kann einen Tagesplan beschreiben und Pläne mit dem Futur I ankündigen.",
+   "en": "I can describe a day's plan and announce plans with the Futur I."
+  },
+  {
+   "de": "Ich kann mit dem Konjunktiv II der Vergangenheit sagen, was anders hätte sein können.",
+   "en": "I can say what could have been different with the past subjunctive."
+  },
+  {
+   "de": "Ich kann Verben mit Präposition und da-Wörter verwenden.",
+   "en": "I can use verbs with prepositions and da-compounds."
+  },
+  {
+   "de": "Ich kann in Geschäften bezahlen, Geld wechseln und Trinkgeld geben.",
+   "en": "I can pay in shops, change money and give a tip."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Geld und Ausgaben sprechen",
+   "Pläne ankündigen",
+   "bestellen und bezahlen"
+  ],
+  "wortschatz": [
+   "Geld",
+   "Stadt und Verkehr",
+   "Freizeit"
+  ],
+  "grammatik": [
+   "Konjunktiv II der Vergangenheit",
+   "Futur I",
+   "Verben mit Präposition, da-Wörter"
+  ],
+  "aussprache": [
+   "Zahlen und Preise"
+  ],
+  "landeskunde": "Trinkgeld und Bezahlen in Deutschland",
+  "film": "A Day in Berlin with 100€"
+ },
+ "meet_episode": {
+  "intro": "Cari, Manuel and Janusch each get 100 euros and spend one day separately in Berlin. One host starts in a café, loses the banknote and gets it back, buys a book and rides a sharing moped for the first time. Another goes to a gluten-free bakery, buys a mystery parcel and watches a film alone. Janusch starts on Kastanienallee, visits a fair, the Alte Nationalgalerie and takes a cargo-bike rickshaw. At the end they count what is left.",
+  "speakers": [
+   "Cari",
+   "Manuel",
+   "Janusch"
+  ],
+  "format": "Vlog with three separate storylines that alternate; short scenes in shops and cafés; some English with friends.",
+  "before_watch": [
+   "What would you do with 100 euros for one day in a city?",
+   "Make a quick budget: breakfast, transport, one activity, dinner. How much does each cost where you live?",
+   "Have you ever lost money? What happened?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. Sie müssen nicht jedes Wort verstehen. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the challenge?",
+     "options": [
+      "Spend 100 € in one day in Berlin, separately",
+      "Save 100 € in one week",
+      "Find the cheapest restaurant in Berlin"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How does the day end for the host who went to the cinema?",
+     "options": [
+      "With a big dinner",
+      "With a beer in the park, because money is short",
+      "At a concert"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the last speaker ask the viewers?",
+     "options": [
+      "How they would have spent their day and their money",
+      "Which bakery is the best",
+      "If they have a moped"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal und beantworten Sie die Fragen. / Watch the sections again and answer.",
+   "items": [
+    {
+     "q": "How much did the gluten-free breakfast cost?",
+     "options": [
+      "11,70 €",
+      "20 €",
+      "5 €"
+     ],
+     "answer": 0,
+     "t": 306
+    },
+    {
+     "q": "What happened to Host 1's 100-euro note?",
+     "options": [
+      "It was stolen.",
+      "It was lost and the café staff brought it back.",
+      "It was used for a taxi."
+     ],
+     "answer": 1,
+     "t": 394
+    },
+    {
+     "q": "How much did the moped ride cost?",
+     "options": [
+      "8 €",
+      "28 €",
+      "44 €"
+     ],
+     "answer": 1,
+     "t": 946
+    },
+    {
+     "q": "What was in the mystery parcel?",
+     "options": [
+      "Books",
+      "A watch, a cable and electronic junk",
+      "Clothes"
+     ],
+     "answer": 1,
+     "t": 1235
+    },
+    {
+     "q": "How much money is left after the cinema?",
+     "options": [
+      "13,39 €",
+      "35 €",
+      "86,61 €"
+     ],
+     "answer": 0,
+     "t": 1440
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 30,
+   "speaker": "Host 1",
+   "text": "Was kann man eigentlich alles machen, wenn man 100 € an einem Tag in Berlin hat? Wir wollen das heute testen, aber nicht zusammen, sondern getrennt."
+  },
+  {
+   "id": "s002",
+   "t": 39,
+   "speaker": "Host 1",
+   "text": "Manuel bekommt 100 €, Janusch bekommt 100 €, und ich habe 100 €, und wir werden jetzt einen Tag einzeln, getrennt in Berlin verbringen, und ihr könnt mal sehen, wofür wir unsere 100 € ausgeben."
+  },
+  {
+   "id": "s003",
+   "t": 55,
+   "speaker": "Host 1",
+   "text": "Manuel, was willst du Tolles machen?"
+  },
+  {
+   "id": "s004",
+   "t": 57,
+   "speaker": "Host 2",
+   "text": "Weiß ich noch nicht."
+  },
+  {
+   "id": "s005",
+   "t": 58,
+   "speaker": "Host 1",
+   "text": "Und du, Janusch?"
+  },
+  {
+   "id": "s006",
+   "t": 59,
+   "speaker": "Janusch",
+   "text": "Ich auch nicht. Ich habe mir tatsächlich vorgenommen, dass ich improvisiere."
+  },
+  {
+   "id": "s007",
+   "t": 63,
+   "speaker": "Host 1",
+   "text": "Das ist das Schönste. Ein Tag in Berlin mit 100 €. Wir werden alles dokumentieren. Los geht's!"
+  },
+  {
+   "id": "s008",
+   "t": 70,
+   "speaker": "Host 1",
+   "text": "Für mich gibt's kaum was Gemütlicheres, als den Tag in einem Café zu starten. Und ich setze mich jetzt in eins meiner Lieblingscafés, das ist da drüben."
+  },
+  {
+   "id": "s009",
+   "t": 80,
+   "speaker": "Host 1",
+   "text": "Und dann arbeite ich noch ein bisschen am Laptop und überlege mir, was ich heute machen möchte."
+  },
+  {
+   "id": "s010",
+   "t": 91,
+   "speaker": "Host 2",
+   "text": "Bevor ich mit irgendwas anfange, muss ich erst mal frühstücken. Ich habe mega Hunger, und fürs Frühstück habe ich mir was Besonderes überlegt."
+  },
+  {
+   "id": "s011",
+   "t": 102,
+   "speaker": "Host 2",
+   "text": "Und zwar fahre ich zu einer Bäckerei, die liegt in einem anderen Stadtteil, und ich fahre jetzt erst mal nach Friedrichshain."
+  },
+  {
+   "id": "s012",
+   "t": 136,
+   "speaker": "Janusch",
+   "text": "Heute fange ich meine Reise durch Berlin an einem Ort an, den ich am meisten liebe: in dieser Straße hier. Das ist die Kastanienallee, wo ich meine Gespräche mit den Menschen mache.",
+   "flag": "unclear",
+   "note": "Janusch's own (non-native) phrasing: 'heute fange ich an meine Reise durch Berlin aus einem Ort dass ich am meisten liebe aus dieser Straße hier' – lightly regularised, see editorial log"
+  },
+  {
+   "id": "s013",
+   "t": 150,
+   "speaker": "Janusch",
+   "text": "Und ich fange diese Reise an mit einem späten Frühstück in einem Café, wo ich mir immer einen Kaffee hole, bevor wir anfangen, die Interviews zu machen."
+  },
+  {
+   "id": "s014",
+   "t": 165,
+   "speaker": "Janusch",
+   "text": "Hi, ich hätte gerne einen schwarzen Kaffee, einen Americano, groß, zum Mitnehmen. Aber heute esse ich auch bei euch."
+  },
+  {
+   "id": "s015",
+   "t": 180,
+   "speaker": "Janusch",
+   "text": "Was möchtest du essen?"
+  },
+  {
+   "id": "s016",
+   "t": 183,
+   "speaker": "Janusch",
+   "text": "Ich glaube, ein Brötchen und ein Stück von diesem Spinat… Nein, zum Hieressen.",
+   "flag": "unclear",
+   "note": "ASR: 'ein Stück von diesen spinatfilter Nein zu hier en' – order partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 216,
+   "speaker": "Host 2",
+   "text": "Muss erst mal gucken, wo ich hinmuss. Boah, ich bin so lange nicht U-Bahn gefahren. Okay, da bin ich."
+  },
+  {
+   "id": "s018",
+   "t": 238,
+   "speaker": "Host 2",
+   "text": "Jetzt bin ich endlich da. Ich habe so einen Hunger! Die Leute hier auf der Straße, die sind schon alle am Mittagessen, und ich habe noch nicht mal gefrühstückt."
+  },
+  {
+   "id": "s019",
+   "t": 246,
+   "speaker": "Host 2",
+   "text": "Und ich bin jetzt zu einem Ort gefahren … Ich kann kein Gluten essen. Das ist leider richtig doof, weil das ist in fast allen Broten, Nudeln, also in allen Weizenprodukten drin."
+  },
+  {
+   "id": "s020",
+   "t": 260,
+   "speaker": "Host 2",
+   "text": "Und es gibt sehr wenige glutenfreie Bäckereien, und hier in Friedrichshain gibt es die Brotquelle. Das ist eine glutenfreie Bäckerei."
+  },
+  {
+   "id": "s021",
+   "t": 269,
+   "speaker": "Host 2",
+   "text": "Und da wollte ich schon immer mal hinfahren, aber einfach nur, weil es eine halbe Stunde weg ist, habe ich es noch nie gemacht. Und da gehe ich jetzt rein."
+  },
+  {
+   "id": "s022",
+   "t": 306,
+   "speaker": "Host 2",
+   "text": "So, 11,70 € hat mein Frühstück gekostet, Frühstück plus der Brownie. Danke schön!"
+  },
+  {
+   "id": "s023",
+   "t": 314,
+   "speaker": "Host 2",
+   "text": "Hier sind schon mal die Brötchen, und gleich gibt's noch Aufschnitt. Das ist eigentlich ganz günstig, vor allem für eine glutenfreie Bäckerei, weil die Produkte kosten meistens mehr als normale Brötchen."
+  },
+  {
+   "id": "s024",
+   "t": 325,
+   "speaker": "Host 2",
+   "text": "Aber ich habe jetzt schon 20 € ausgegeben, also ein Viertel meines Geldes ist weg, nur für die Tickets, die Scooterfahrt und das Frühstück."
+  },
+  {
+   "id": "s025",
+   "t": 346,
+   "speaker": "Host 2",
+   "text": "Hi! Habe noch 1 € Trinkgeld gegeben. Ist nicht so viel, aber besser als nichts. Also noch 1 € weg."
+  },
+  {
+   "id": "s026",
+   "t": 360,
+   "speaker": "Host 1",
+   "text": "So, ich hatte einen fantastischen Kaffee, einen richtig leckeren Kuchen, ich war produktiv, und ich hatte einen kleinen Schock."
+  },
+  {
+   "id": "s027",
+   "t": 367,
+   "speaker": "Host 1",
+   "text": "Denn ich habe, kurz nachdem ich mit der Karte, mit dem Handy bezahlt habe, diese 100 € irgendwie verloren. Es war irgendwie alles zu viel mit der Kamera und dem Laptop, und dann waren die 100 € weg."
+  },
+  {
+   "id": "s028",
+   "t": 378,
+   "speaker": "Host 1",
+   "text": "Und ich dachte: Scheiße, das wird ein kurzer Tag für mich. Aber nicht nur machen die Leute dort richtig guten Kaffee, sie sind auch unfassbar lieb."
+  },
+  {
+   "id": "s029",
+   "t": 387,
+   "speaker": "Host 1",
+   "text": "Denn irgendwer hat 15 Minuten später diesen Schein irgendwo rumfliegen sehen, auf dem Boden. Der muss mir einfach aus der Hand gefallen sein."
+  },
+  {
+   "id": "s030",
+   "t": 394,
+   "speaker": "Host 1",
+   "text": "Und dann sind sie zu mir gekommen und haben gesagt: „Waren das nicht deine 100 €?“ Super lieb!"
+  },
+  {
+   "id": "s031",
+   "t": 400,
+   "speaker": "Host 1",
+   "text": "Und ich habe mich jetzt entschieden: Ich werde Richtung Friedrichshain fahren, denn das ist eine Gegend in Berlin, wo es viele schöne Sachen gibt, wo ich aber irgendwie nie hinkomme."
+  },
+  {
+   "id": "s032",
+   "t": 429,
+   "speaker": "Host 1",
+   "text": "Jetzt bin ich am Boxhagener Platz, eine kleine grüne Oase mitten in Friedrichshain. Und hier gibt es ganz viele süße kleine Cafés, Restaurants und Läden."
+  },
+  {
+   "id": "s033",
+   "t": 439,
+   "speaker": "Host 1",
+   "text": "Und ich werde hier einfach mal ein bisschen rumschlendern und schauen, ob ich mir etwas Schönes gönne von meinen noch ungefähr 80 €."
+  },
+  {
+   "id": "s034",
+   "t": 464,
+   "speaker": "Host 1",
+   "text": "Hallo! So, ich würde dieses Buch gern nehmen."
+  },
+  {
+   "id": "s035",
+   "t": 469,
+   "speaker": "Buchhändlerin",
+   "text": "Ja, super gerne. Das werden dann 18,90 €."
+  },
+  {
+   "id": "s036",
+   "t": 474,
+   "speaker": "Host 1",
+   "text": "Kannst du zufällig 100 € wechseln?"
+  },
+  {
+   "id": "s037",
+   "t": 478,
+   "speaker": "Buchhändlerin",
+   "text": "Ja, das dürfte gehen."
+  },
+  {
+   "id": "s038",
+   "t": 481,
+   "speaker": "Host 1",
+   "text": "Danke schön! Dann alles Gute euch. Ciao!"
+  },
+  {
+   "id": "s039",
+   "t": 483,
+   "speaker": "Buchhändlerin",
+   "text": "Danke, tschüssi!"
+  },
+  {
+   "id": "s040",
+   "t": 484,
+   "speaker": "Host 1",
+   "text": "Ich war jetzt fast eine Dreiviertelstunde in diesem wunderschönen kleinen Buchladen, habe auch ein sehr schönes, interessantes Buch gefunden, für 18,90 €."
+  },
+  {
+   "id": "s041",
+   "t": 494,
+   "speaker": "Host 1",
+   "text": "Ich liebe das einfach, in einen Buchladen zu gehen, mich umzugucken und mir dann ein Buch auszusuchen."
+  },
+  {
+   "id": "s042",
+   "t": 501,
+   "speaker": "Host 1",
+   "text": "Leider, leider muss dieser kleine Buchladen bald schließen, haben sie mir erzählt. Sie können sich nicht mehr supporten im Zeitalter von den großen Internetseiten, die wir alle kennen. Also: Support local bookstores!"
+  },
+  {
+   "id": "s043",
+   "t": 540,
+   "speaker": "Host 1",
+   "text": "Meine Mission heute ist: Ich möchte zum ersten Mal Moped fahren, so ein richtiges Moped im Straßenverkehr. Wollte ich schon immer mal machen, habe ich aber nie gemacht."
+  },
+  {
+   "id": "s044",
+   "t": 551,
+   "speaker": "Host 1",
+   "text": "Und hier in Berlin gibt es so eine App, da kann man sich so Scooter, so Mopeds ausleihen. Das will ich heute zum ersten Mal ausprobieren, mit Kamera, und ich bin schon total aufgeregt. Das ist heute mein Action-Item."
+  },
+  {
+   "id": "s045",
+   "t": 566,
+   "speaker": "Host 1",
+   "text": "So, da vorne sollte einer sein. So, da ist das Ding. Ganz schön groß!"
+  },
+  {
+   "id": "s046",
+   "t": 584,
+   "speaker": "Host 1",
+   "text": "Und das Problem … zwei Probleme, die ich jetzt lösen muss: Erstens, ich bin noch nie Scooter gefahren oder Moped gefahren. Keine Ahnung, wie das funktioniert. Ich muss wahrscheinlich erst mal ein Tutorial angucken."
+  },
+  {
+   "id": "s047",
+   "t": 600,
+   "speaker": "Host 1",
+   "text": "Und zweitens: Wer filmt mich bei meiner ersten Mopedfahrt? Da habe ich auch nicht so ganz dran gedacht. Da muss ich vielleicht erst mal jemanden organisieren, der mich filmt. Soll ich einfach jemanden auf der Straße fragen?"
+  },
+  {
+   "id": "s048",
+   "t": 622,
+   "speaker": "Host 1",
+   "text": "Hey, are you at home? I want to ride a moped and film it, but I figured that doing both at the same time is difficult.",
+   "flag": "unclear",
+   "note": "English phone call; ASR partly garbled"
+  },
+  {
+   "id": "s049",
+   "t": 639,
+   "speaker": "Host 1",
+   "text": "Top, erste Person angerufen, hat Zeit: Jeremy wird mich gleich filmen bei meiner ersten Mopedfahrt."
+  },
+  {
+   "id": "s050",
+   "t": 647,
+   "speaker": "Host 1",
+   "text": "Unsere liebe Esti, die mit uns arbeitet, lebt ganz hier in der Nähe. Es würde ein bisschen dauern, jetzt mit der Tram dahin zu fahren, und laufen würde auch ziemlich lange dauern."
+  },
+  {
+   "id": "s051",
+   "t": 659,
+   "speaker": "Host 1",
+   "text": "Aber zum Glück stehen überall in Berlin Leihfahrräder rum, und ich schaue einfach mal, ob ich mir das hier kurz ausleihen kann. Yes, los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'live Fahrräder' – most likely 'Leihfahrräder' (rental bikes)"
+  },
+  {
+   "id": "s052",
+   "t": 672,
+   "speaker": "Host 1",
+   "text": "Ich wollte eigentlich schon den ganzen Tag lieber Fahrrad fahren, und würde euch das auch empfehlen, wenn ihr mal in Berlin seid: Leiht euch ein Fahrrad, und ab geht die Post!"
+  },
+  {
+   "id": "s053",
+   "t": 703,
+   "speaker": "Host 1",
+   "text": "Hallo! Hallo! Ich wusste gar nicht, dass du alleine bist. Hallo, Ludi!"
+  },
+  {
+   "id": "s054",
+   "t": 716,
+   "speaker": "Esti",
+   "text": "Hi! Kann ich dir einen Eiskaffee anbieten?"
+  },
+  {
+   "id": "s055",
+   "t": 720,
+   "speaker": "Host 1",
+   "text": "Oh, sehr gerne!"
+  },
+  {
+   "id": "s056",
+   "t": 737,
+   "speaker": "Host 1",
+   "text": "So, Mittagessen bei Esti: 0 €. So sparsam bin ich mit meinen 100 €."
+  },
+  {
+   "id": "s057",
+   "t": 747,
+   "speaker": "Esti",
+   "text": "Die sehen jetzt nicht so genial aus. Das war auch mein erster Versuch."
+  },
+  {
+   "id": "s058",
+   "t": 752,
+   "speaker": "Host 1",
+   "text": "Die sehen richtig genial aus!"
+  },
+  {
+   "id": "s059",
+   "t": 840,
+   "speaker": "Host 1",
+   "text": "So, Leute, ich habe Jeremy getroffen. Hallo! Meinen alten Freund – vielleicht kennt ihr den noch."
+  },
+  {
+   "id": "s060",
+   "t": 845,
+   "speaker": "Jeremy",
+   "text": "Sehr alt."
+  },
+  {
+   "id": "s061",
+   "t": 847,
+   "speaker": "Host 1",
+   "text": "Mein alter Freund, heißt das. Wir sind sehr lange Freunde, genau."
+  },
+  {
+   "id": "s062",
+   "t": 852,
+   "speaker": "Host 1",
+   "text": "Und Jeremy hilft mir jetzt, meinen Traum zu verwirklichen und dieses Moped zu fahren, und er filmt mich dabei. Du hältst die Kamera, ich fahr Moped."
+  },
+  {
+   "id": "s063",
+   "t": 865,
+   "speaker": "Host 1",
+   "text": "Okay, da ist der Scooter. Okay, ich habe das noch nie benutzt. Ich habe ein bisschen Angst. Die fahren sehr schnell, die Autos. Das Ding ist schwer."
+  },
+  {
+   "id": "s064",
+   "t": 904,
+   "speaker": "Host 1",
+   "text": "Ready for the road, Jeremy? Okay, ich fahre jetzt durch Berlin. Okay, tschüss!"
+  },
+  {
+   "id": "s065",
+   "t": 904,
+   "speaker": "Jeremy",
+   "text": "Tschüss!"
+  },
+  {
+   "id": "s066",
+   "t": 916,
+   "speaker": "Host 1",
+   "text": "Ich hoffe, ich habe keinen Unfall."
+  },
+  {
+   "id": "s067",
+   "t": 940,
+   "speaker": "Host 1",
+   "text": "Da ist er, mein Scooter, mein Moped."
+  },
+  {
+   "id": "s068",
+   "t": 946,
+   "speaker": "Host 1",
+   "text": "So, ich bin eine Stunde oder so durch die Stadt gefahren. Meine Haare sind platt vom Helm, und jetzt kommt der Moment der Wahrheit: Was hat der Spaß gekostet? Sieht man das? 28 €!"
+  },
+  {
+   "id": "s069",
+   "t": 973,
+   "speaker": "Host 1",
+   "text": "Oh, 44 Minuten Fahrzeit. Das heißt, ich war fast anderthalb Stunden unterwegs. Hat sich gar nicht so angefühlt. Aber also, es war Spaß."
+  },
+  {
+   "id": "s070",
+   "t": 984,
+   "speaker": "Host 1",
+   "text": "Ich glaube, privat wäre mir das zu teuer gewesen, aber ist ja von Easy German, das Geld. Boah, krass, 28 €! Das hätte ich nicht gedacht."
+  },
+  {
+   "id": "s071",
+   "t": 998,
+   "speaker": "Host 1",
+   "text": "Na, krass. War ein teurer Spaß, aber ein guter Spaß."
+  },
+  {
+   "id": "s072",
+   "t": 1009,
+   "speaker": "Janusch",
+   "text": "Ganz zufällig sind wir hier bei irgendeinem Volksfest. Eine sehr typische Stimmung für Deutschland, ja, mit dieser dämlichen Musik auch dahinter. Passt."
+  },
+  {
+   "id": "s073",
+   "t": 1043,
+   "speaker": "Janusch",
+   "text": "Also, ich war hier an diesen Stellen schon etliche Male. Ich mag hier Sachen anzugucken, ich habe aber noch nie was gekauft. Und heute, da ich ja dieses Budget habe von der Firma, kaufe ich mir ein Buch."
+  },
+  {
+   "id": "s074",
+   "t": 1064,
+   "speaker": "Janusch",
+   "text": "So. 5 €. Also geben Sie mir 5 € zurück. Danke sehr!"
+  },
+  {
+   "id": "s075",
+   "t": 1087,
+   "speaker": "Janusch",
+   "text": "Wir sind in der Alten Nationalgalerie. Ich habe mir eine Karte gekauft. Ich habe jetzt ungefähr 35 Minuten Zeit noch, und wir dürfen sogar fotografieren. Los geht's!"
+  },
+  {
+   "id": "s076",
+   "t": 1130,
+   "speaker": "Janusch",
+   "text": "Hast du schon mal darüber nachgedacht, Rikschafahrerin zu werden?"
+  },
+  {
+   "id": "s077",
+   "t": 1133,
+   "speaker": "Rikschafahrerin",
+   "text": "Ja, wenn das so gut bezahlt wäre wie mein jetziger Job."
+  },
+  {
+   "id": "s078",
+   "t": 1138,
+   "speaker": "Janusch",
+   "text": "Also, wenn ich gewusst hätte, dass ich so einen Service hier bekomme, dann hätte ich mir das BVG-Tagesticket gespart. Dieses Lastenrad ist deutlich angenehmer als die Tram."
+  },
+  {
+   "id": "s079",
+   "t": 1155,
+   "speaker": "Host 2",
+   "text": "Hallo! Hallo, Jack! Ich habe vergessen zu erwähnen: Wir müssen Deutsch reden heute. Es ist ein Easy-German-Video."
+  },
+  {
+   "id": "s080",
+   "t": 1164,
+   "speaker": "Jack",
+   "text": "Ah, viel Spaß!"
+  },
+  {
+   "id": "s081",
+   "t": 1165,
+   "speaker": "Host 2",
+   "text": "Jack und ich sind vor 14 Jahren nach Berlin gekommen, beide hatten damals den gleichen Job, und wir sprechen meistens Englisch."
+  },
+  {
+   "id": "s082",
+   "t": 1176,
+   "speaker": "Host 2",
+   "text": "Jack, eine Sache, die mir hier empfohlen wurde zum Geldausgeben auf diesem Gelände, ist Secret Packs."
+  },
+  {
+   "id": "s083",
+   "t": 1182,
+   "speaker": "Jack",
+   "text": "Ah, okay."
+  },
+  {
+   "id": "s084",
+   "t": 1183,
+   "speaker": "Host 2",
+   "text": "Kennst du das?"
+  },
+  {
+   "id": "s085",
+   "t": 1184,
+   "speaker": "Jack",
+   "text": "Nee."
+  },
+  {
+   "id": "s086",
+   "t": 1185,
+   "speaker": "Host 2",
+   "text": "Ich auch nicht."
+  },
+  {
+   "id": "s087",
+   "t": 1186,
+   "speaker": "Host 2",
+   "text": "Angeblich kann man dort Pakete, Päckchen, die nicht zugestellt wurden, kaufen. Also eine Wundertüte für Erwachsene sozusagen, für 10 €."
+  },
+  {
+   "id": "s088",
+   "t": 1194,
+   "speaker": "Host 2",
+   "text": "Und da ich, ich glaube, noch 50 € über hab, werden wir da jetzt einfach mal 10 € reinschmeißen. Okay, in diesen Automaten werden wir jetzt diese 10 € stecken. Welches Paket sollen wir nehmen?"
+  },
+  {
+   "id": "s089",
+   "t": 1213,
+   "speaker": "Jack",
+   "text": "17."
+  },
+  {
+   "id": "s090",
+   "t": 1221,
+   "speaker": "Host 2",
+   "text": "Nummer 17."
+  },
+  {
+   "id": "s091",
+   "t": 1235,
+   "speaker": "Host 2",
+   "text": "Oh, wir haben zwei! Wir haben zwei Retoursendungen. Oh, eine Uhr! Oh, eine richtig gute Uhr. Und es kommt noch was … noch ein Kabel. Sehr viel Elektronikschrott."
+  },
+  {
+   "id": "s092",
+   "t": 1264,
+   "speaker": "Host 2",
+   "text": "Okay, also ich würde sagen: eher Elektroschrott als eine gute Investition. Aber man kann's mal probieren."
+  },
+  {
+   "id": "s093",
+   "t": 1280,
+   "speaker": "Host 2",
+   "text": "Okay, wir haben uns dazu entschlossen, die Sachen zu verschenken, weil wir sie selbst nicht brauchen."
+  },
+  {
+   "id": "s094",
+   "t": 1288,
+   "speaker": "Host 2",
+   "text": "Und jetzt habe ich mir noch was anderes vorgenommen, was ich schon immer mal machen wollte, noch nie gemacht habe, und zwar: alleine ins Kino gehen."
+  },
+  {
+   "id": "s095",
+   "t": 1299,
+   "speaker": "Host 2",
+   "text": "Ich gehe sowieso selten ins Kino, und alleine im Kino, das stelle ich mir interessant vor. Ich weiß es nicht, wie es ist. Ich find es auf jeden Fall cool. Ich habe immer Leute bewundert, die das machen, und heute mache ich das selbst."
+  },
+  {
+   "id": "s096",
+   "t": 1316,
+   "speaker": "Host 2",
+   "text": "Ich gehe jetzt in ein Kino, das ist auf einem ehemaligen Brauereigelände. Heute ist da keine Brauerei mehr, aber das nennt sich heute die Kulturbrauerei, denn heute wird dort Kultur gemacht."
+  },
+  {
+   "id": "s097",
+   "t": 1330,
+   "speaker": "Host 2",
+   "text": "Es gibt da Kinos, Clubs, es gibt noch Bars, wo es Musikauftritte gibt."
+  },
+  {
+   "id": "s098",
+   "t": 1338,
+   "speaker": "Host 2",
+   "text": "Den will ich nicht sehen, den will ich nicht sehen, den will ich nicht sehen. Den Film wollte ich sehen."
+  },
+  {
+   "id": "s099",
+   "t": 1350,
+   "speaker": "Host 2",
+   "text": "Hallo! Kann ich hier auch Tickets kaufen? Ich hätte gern ein Ticket für „Ellbogen“ und eine kleine Packung Popcorn und ein Wasser."
+  },
+  {
+   "id": "s100",
+   "t": 1362,
+   "speaker": "Host 2",
+   "text": "25 € hat das gekostet, und zwar ein Wasser, ein kleines Popcorn und das Ticket. Das heißt, mein Geld ist jetzt fast weg. Aber macht nichts."
+  },
+  {
+   "id": "s101",
+   "t": 1415,
+   "speaker": "Host 2",
+   "text": "Kinofilm vorbei. Der Film war gut, aber verstörender, als ich dachte. Ich wollte was Entspanntes gucken bei meinem ersten Kinofilm alleine. Es war nicht brutal, aber verstörend."
+  },
+  {
+   "id": "s102",
+   "t": 1432,
+   "speaker": "Host 2",
+   "text": "Jetzt muss ich erst mal einen Kassensturz machen und gucken, wie viel Geld ich noch habe für den Rest des Abends."
+  },
+  {
+   "id": "s103",
+   "t": 1440,
+   "speaker": "Host 2",
+   "text": "So, ich habe jetzt mal ausgerechnet, was ich noch habe, und das ist nicht viel. Ich habe insgesamt 86,61 € ausgegeben, das heißt, ich habe noch 13,39 €."
+  },
+  {
+   "id": "s104",
+   "t": 1459,
+   "speaker": "Host 2",
+   "text": "Das reicht nicht für ein Abendessen. Eigentlich wollte ich jetzt Abendessen gehen und dann noch ein Bierchen im Sonnengang trinken, aber ja, ich habe nicht mehr genug Geld.",
+   "flag": "unclear",
+   "note": "'im Sonnen Gang' – name of a bar/place, spelling not verified"
+  },
+  {
+   "id": "s105",
+   "t": 1471,
+   "speaker": "Host 2",
+   "text": "13 €, kann man was zu essen kaufen, aber dann wird's knapp, dann kann ich nichts mehr zu trinken bestellen."
+  },
+  {
+   "id": "s106",
+   "t": 1479,
+   "speaker": "Host 2",
+   "text": "Und da ich gerade so viel Popcorn gegessen habe, werde ich mir jetzt ein Bier holen und mich mit diesem Bier in den Park setzen und kein Abendessen bestellen."
+  },
+  {
+   "id": "s107",
+   "t": 1511,
+   "speaker": "Host 1",
+   "text": "Ich habe noch knapp 35 €, und für diese 35 € werden wir jetzt in dieses schöne Restaurant gehen."
+  },
+  {
+   "id": "s108",
+   "t": 1518,
+   "speaker": "Host 1",
+   "text": "Ich habe ehrlich gesagt nicht ins Menü geguckt, aber ich denke, in Berlin kann man für 35 € essen, zu zweit. Und was machen wir jetzt?"
+  },
+  {
+   "id": "s109",
+   "t": 1543,
+   "speaker": "Janusch",
+   "text": "Super! Ich höre, da vorne ist ein Konzert. Ich glaube, da gehe ich mal hin und guck mal, was es da gibt."
+  },
+  {
+   "id": "s110",
+   "t": 1563,
+   "speaker": "Janusch",
+   "text": "Also, das ist Rus, der Mensch, der die Kamera bedient hat, der die Aufnahmen gemacht hat. Vielen Dank erst mal! Unsere Aufgabe ist getan. Das ist jetzt unsere letzte Challenge, und wir bedanken uns und schalten zu Manuel und Cari.",
+   "flag": "unclear",
+   "note": "ASR: 'Rus' (camera person's name) and 'karium' – names not verified"
+  },
+  {
+   "id": "s111",
+   "t": 1584,
+   "speaker": "Host 1",
+   "text": "So, ich habe es geschafft, genau 100 € und 86 Cent auszugeben heute, außer das Trinkgeld beim Abendessen, das habe ich noch privat oben draufgelegt."
+  },
+  {
+   "id": "s112",
+   "t": 1594,
+   "speaker": "Host 1",
+   "text": "Aber mit 100 € kann man eine Menge machen an einem Tag in Berlin. Und im Gegensatz zu den ganzen Leuten hier gehe ich jetzt nach Hause und ins Bett. Schlaf gut!"
+  },
+  {
+   "id": "s113",
+   "t": 1607,
+   "speaker": "Host 1",
+   "text": "Jetzt möchte ich von euch wissen: Wie hättet ihr denn euren Tag in Berlin verbracht, und wie hättet ihr euer Geld ausgegeben? Seid ihr eher Team Janusch, Team Cari oder Team Manuel, oder vielleicht sogar eine Mischung von allem?"
+  },
+  {
+   "id": "s114",
+   "t": 1623,
+   "speaker": "Host 1",
+   "text": "Ich freue mich auf eure Kommentare. Tschüss und bis zum nächsten Mal!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Source: YouTube German auto-generated captions (ASR), transcript panel. Vlog with three hosts (Cari, Manuel, Janusch) who each spend 100 € separately. The video shows who is speaking, the captions do not: Janusch's storyline is identified from content (Kastanienallee interviews, camera person Rus, 'wir schalten zu Manuel und Cari'). The other two storylines are labelled 'Host 1' and 'Host 2' (Cari and Manuel, attribution not verified without the picture). Friends and shop staff are named only where the name is said. Timestamps ±2 s.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "hey are you at home … fulfill my dream … wir haben zwei oh",
+   "edited": "(omitted)",
+   "reason": "00:00–00:29 is a teaser of later scenes (repeated in full later).",
+   "confidence": "high"
+  },
+  {
+   "t": 772,
+   "asr": "vielen Dank an den Sponsor unseres heutigen Videos … nordvpn … Geld-zurück-Garantie",
+   "edited": "(omitted)",
+   "reason": "Sponsor segment (12:52–13:58) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 72,
+   "asr": "lieblingsaffes",
+   "edited": "Lieblingscafés",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 97,
+   "asr": "was besonderes überlebt",
+   "edited": "was Besonderes überlegt",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 104,
+   "asr": "in dem anderen Leute in anderen anderentig in anderen Stadtteil",
+   "edited": "(removed)",
+   "reason": "ASR repetition/stammering, meaning unchanged ('in einem anderen Stadtteil')",
+   "confidence": "medium"
+  },
+  {
+   "t": 113,
+   "asr": "friedrichshein / friedrichshin / friedrichsheim",
+   "edited": "Friedrichshain",
+   "reason": "Berlin district",
+   "confidence": "high"
+  },
+  {
+   "t": 136,
+   "asr": "heute fange ich an meine Reise … aus einem Ort dass ich am meisten liebe aus dieser Straße hier",
+   "edited": "Heute fange ich meine Reise … an einem Ort an, den ich am meisten liebe: in dieser Straße hier.",
+   "reason": "Janusch is a non-native speaker; sentence lightly regularised for readability, marked unclear",
+   "confidence": "medium"
+  },
+  {
+   "t": 150,
+   "asr": "in einen Kaffee wo ich mir immer ein Kaffee Holle",
+   "edited": "in einem Café, wo ich mir immer einen Kaffee hole",
+   "reason": "ASR / endings",
+   "confidence": "medium"
+  },
+  {
+   "t": 216,
+   "asr": "Bo ich bin so lange kein U-Bahn gefahren",
+   "edited": "Boah, ich bin so lange nicht U-Bahn gefahren",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 262,
+   "asr": "brotquelle … Gluten freie",
+   "edited": "Brotquelle … glutenfreie",
+   "reason": "Name of the bakery; compound adjective",
+   "confidence": "high"
+  },
+  {
+   "t": 474,
+   "asr": "das dfte",
+   "edited": "das dürfte gehen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 540,
+   "asr": "Mopet / moopet / Mop / mppet",
+   "edited": "Moped",
+   "reason": "ASR spelling variants",
+   "confidence": "high"
+  },
+  {
+   "t": 654,
+   "asr": "live Fahrräder",
+   "edited": "Leihfahrräder",
+   "reason": "Rental bikes; context: 'ob ich mir das hier kurz ausleihen kann'",
+   "confidence": "medium"
+  },
+  {
+   "t": 679,
+   "asr": "leid euch ein Fahrrad",
+   "edited": "Leiht euch ein Fahrrad",
+   "reason": "Imperative ihr",
+   "confidence": "high"
+  },
+  {
+   "t": 955,
+   "asr": "was hat der SP gekostet sit man das",
+   "edited": "Was hat der Spaß gekostet? Sieht man das?",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 973,
+   "asr": "fast einerhalb Stunden",
+   "edited": "fast anderthalb Stunden",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 981,
+   "asr": "privat W mir zu teuer gewesen",
+   "edited": "privat wäre mir das zu teuer gewesen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1130,
+   "asr": "rikchfahrerin … wä",
+   "edited": "Rikschafahrerin … wäre",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1144,
+   "asr": "Trum",
+   "edited": "Tram",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1152,
+   "asr": "vergessen zu erwählen",
+   "edited": "vergessen zu erwähnen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1235,
+   "asr": "retursendungen … kabo … Elektronik Schrott",
+   "edited": "Retoursendungen … Kabel … Elektronikschrott",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 1268,
+   "asr": "not man kannst mal probieren Design be smart Tool Team in China",
+   "edited": "Aber man kann's mal probieren.",
+   "reason": "Remaining ASR text is the label printed on a parcel, read aloud; not printed",
+   "confidence": "medium"
+  },
+  {
+   "t": 1320,
+   "asr": "brauereielände",
+   "edited": "Brauereigelände",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1375,
+   "asr": "gut einfach lie wir schen keine Frauen an",
+   "edited": "(omitted)",
+   "reason": "Unintelligible fragment, probably film audio; not speech of the hosts",
+   "confidence": "low"
+  },
+  {
+   "t": 1415,
+   "asr": "Kinofilm verbei",
+   "edited": "Kinofilm vorbei",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1432,
+   "asr": "ein katensturz",
+   "edited": "einen Kassensturz",
+   "reason": "Fixed expression 'Kassensturz machen'",
+   "confidence": "high"
+  },
+  {
+   "t": 1440,
+   "asr": "86€ 61 … 13,40 € 13,39 €",
+   "edited": "86,61 € … 13,39 €",
+   "reason": "Speaker corrects herself/himself; final amount kept",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "ausgeben",
+   "pos": "Verb, trennbar",
+   "en": "to spend (money)",
+   "level": "core",
+   "group": "Geld",
+   "forms": "gibt aus – hat ausgegeben",
+   "example_video": {
+    "text": "wofür wir unsere 100 € ausgeben",
+    "t": 39
+   },
+   "example_new": "Wie viel Geld gibst du im Monat für Lebensmittel aus?",
+   "note": "Money: ausgeben. Time: verbringen.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v02",
+   "de": "sich vornehmen",
+   "pos": "Verb, refl. (+ Dat.), trennbar",
+   "en": "to plan, to resolve (to do sth.)",
+   "level": "core",
+   "group": "Pläne",
+   "forms": "nimmt sich vor – hat sich vorgenommen",
+   "example_video": {
+    "text": "Ich habe mir tatsächlich vorgenommen, dass ich improvisiere.",
+    "t": 59
+   },
+   "example_new": "Für das neue Jahr habe ich mir vorgenommen, mehr Sport zu machen.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v03",
+   "de": "gemütlich",
+   "pos": "Adj.",
+   "en": "cosy, relaxed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Für mich gibt's kaum was Gemütlicheres",
+    "t": 70
+   },
+   "example_new": "Das Café ist klein und sehr gemütlich.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v04",
+   "de": "Stadtteil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Stadtteile",
+   "en": "district, part of town",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "die liegt in einem anderen Stadtteil",
+    "t": 102
+   },
+   "example_new": "Kreuzberg ist ein bekannter Stadtteil in Berlin.",
+   "note": "In Berlin also: der Bezirk / der Kiez"
+  },
+  {
+   "id": "v05",
+   "de": "Trinkgeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Trinkgelder",
+   "en": "tip",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Habe noch 1 € Trinkgeld gegeben.",
+    "t": 346
+   },
+   "example_new": "In Deutschland gibt man im Restaurant meistens fünf bis zehn Prozent Trinkgeld.",
+   "collocation": "Trinkgeld geben"
+  },
+  {
+   "id": "v06",
+   "de": "günstig",
+   "pos": "Adj.",
+   "en": "cheap, good value",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Das ist eigentlich ganz günstig",
+    "t": 314
+   },
+   "example_new": "Im Supermarkt ist das Obst heute besonders günstig.",
+   "note": "Positive word for 'cheap'; billig can sound like low quality.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v07",
+   "de": "verlieren",
+   "pos": "Verb",
+   "en": "to lose",
+   "level": "core",
+   "group": "Geld",
+   "forms": "verliert – hat verloren",
+   "example_video": {
+    "text": "diese 100 € irgendwie verloren",
+    "t": 367
+   },
+   "example_new": "Ich habe meinen Schlüssel verloren.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v08",
+   "de": "Schein",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Scheine",
+   "en": "(bank)note, bill",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "diesen Schein irgendwo rumfliegen sehen",
+    "t": 387
+   },
+   "example_new": "Haben Sie es kleiner? Ich kann den 50-Euro-Schein nicht wechseln.",
+   "note": "Coins: die Münze"
+  },
+  {
+   "id": "v09",
+   "de": "sich entscheiden",
+   "pos": "Verb, refl.",
+   "en": "to decide",
+   "level": "core",
+   "group": "Pläne",
+   "forms": "entscheidet sich – hat sich entschieden",
+   "example_video": {
+    "text": "Und ich habe mich jetzt entschieden",
+    "t": 400
+   },
+   "example_new": "Ich habe mich für den roten Mantel entschieden.",
+   "collocation": "sich entscheiden für + Akk.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v10",
+   "de": "rumschlendern",
+   "pos": "Verb, trennbar (ugs.)",
+   "en": "to stroll around",
+   "level": "extra",
+   "group": "Freizeit",
+   "forms": "schlendert rum – ist rumgeschlendert",
+   "example_video": {
+    "text": "ein bisschen rumschlendern",
+    "t": 439
+   },
+   "example_new": "Am Sonntag schlendern wir gern über den Flohmarkt.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v11",
+   "de": "sich etwas gönnen",
+   "pos": "Ausdruck",
+   "en": "to treat oneself to sth.",
+   "level": "expression",
+   "group": "Freizeit",
+   "forms": "gönnt sich – hat sich gegönnt",
+   "example_video": {
+    "text": "ob ich mir etwas Schönes gönne",
+    "t": 439
+   },
+   "example_new": "Nach der Prüfung gönne ich mir ein großes Eis.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v12",
+   "de": "wechseln",
+   "pos": "Verb",
+   "en": "to change (money)",
+   "level": "core",
+   "group": "Geld",
+   "forms": "wechselt – hat gewechselt",
+   "example_video": {
+    "text": "Kannst du zufällig 100 € wechseln?",
+    "t": 474
+   },
+   "example_new": "Können Sie mir zehn Euro in Münzen wechseln?",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v13",
+   "de": "ausleihen",
+   "pos": "Verb, trennbar",
+   "en": "to borrow, to rent",
+   "level": "core",
+   "group": "Verkehr",
+   "forms": "leiht aus – hat ausgeliehen",
+   "example_video": {
+    "text": "da kann man sich so Scooter, so Mopeds ausleihen",
+    "t": 551
+   },
+   "example_new": "Ich leihe mir in der Bibliothek oft Bücher aus.",
+   "note": "sich etw. ausleihen = borrow; jdm. etw. leihen = lend",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v14",
+   "de": "aufgeregt",
+   "pos": "Adj.",
+   "en": "excited, nervous",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ich bin schon total aufgeregt",
+    "t": 551
+   },
+   "example_new": "Vor der Hochzeit war sie sehr aufgeregt.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v15",
+   "de": "Straßenverkehr",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "–",
+   "en": "(road) traffic",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "so ein richtiges Moped im Straßenverkehr",
+    "t": 540
+   },
+   "example_new": "Im Straßenverkehr muss man immer aufpassen."
+  },
+  {
+   "id": "v16",
+   "de": "Unfall",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Unfälle",
+   "en": "accident",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Ich hoffe, ich habe keinen Unfall.",
+    "t": 916
+   },
+   "example_new": "Auf der Autobahn gab es heute einen Unfall."
+  },
+  {
+   "id": "v17",
+   "de": "sich anfühlen",
+   "pos": "Verb, refl., trennbar",
+   "en": "to feel (like)",
+   "level": "core",
+   "group": "Gefühle",
+   "forms": "fühlt sich an – hat sich angefühlt",
+   "example_video": {
+    "text": "Hat sich gar nicht so angefühlt.",
+    "t": 973
+   },
+   "example_new": "Der Stoff fühlt sich weich an.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v18",
+   "de": "Volksfest",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Volksfeste",
+   "en": "fair, funfair",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ganz zufällig sind wir hier bei irgendeinem Volksfest.",
+    "t": 1009
+   },
+   "example_new": "Das bekannteste Volksfest ist das Oktoberfest in München."
+  },
+  {
+   "id": "v19",
+   "de": "sparen",
+   "pos": "Verb",
+   "en": "to save",
+   "level": "core",
+   "group": "Geld",
+   "forms": "spart – hat gespart",
+   "example_video": {
+    "text": "dann hätte ich mir das BVG-Tagesticket gespart",
+    "t": 1138
+   },
+   "example_new": "Ich spare für ein neues Fahrrad.",
+   "note": "sich etw. sparen = to save oneself (the cost/trouble of) sth.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v20",
+   "de": "empfehlen",
+   "pos": "Verb",
+   "en": "to recommend",
+   "level": "core",
+   "group": "Kommunikation",
+   "forms": "empfiehlt – hat empfohlen",
+   "example_video": {
+    "text": "eine Sache, die mir hier empfohlen wurde",
+    "t": 1176
+   },
+   "example_new": "Der Kellner hat uns den Fisch empfohlen.",
+   "note": "Recycled from chapter 4 – here in the passive: wurde empfohlen.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v21",
+   "de": "zustellen",
+   "pos": "Verb, trennbar",
+   "en": "to deliver (mail/parcels)",
+   "level": "extra",
+   "group": "Alltag",
+   "forms": "stellt zu – hat zugestellt",
+   "example_video": {
+    "text": "Päckchen, die nicht zugestellt wurden",
+    "t": 1186
+   },
+   "example_new": "Das Paket wird morgen zugestellt.",
+   "note": "der Zusteller / die Zustellerin = delivery person",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v22",
+   "de": "verschenken",
+   "pos": "Verb",
+   "en": "to give away (as a present)",
+   "level": "core",
+   "group": "Alltag",
+   "forms": "verschenkt – hat verschenkt",
+   "example_video": {
+    "text": "die Sachen zu verschenken",
+    "t": 1280
+   },
+   "example_new": "Wir verschenken unser altes Sofa.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v23",
+   "de": "bewundern",
+   "pos": "Verb",
+   "en": "to admire",
+   "level": "core",
+   "group": "Gefühle",
+   "forms": "bewundert – hat bewundert",
+   "example_video": {
+    "text": "Ich habe immer Leute bewundert, die das machen",
+    "t": 1299
+   },
+   "example_new": "Ich bewundere Menschen, die mehrere Sprachen sprechen.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v24",
+   "de": "ehemalig",
+   "pos": "Adj.",
+   "en": "former",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "auf einem ehemaligen Brauereigelände",
+    "t": 1316
+   },
+   "example_new": "Das Museum ist in einem ehemaligen Bahnhof.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v25",
+   "de": "verstörend",
+   "pos": "Adj.",
+   "en": "disturbing",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Es war nicht brutal, aber verstörend.",
+    "t": 1415
+   },
+   "example_new": "Die Bilder in den Nachrichten waren verstörend.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v26",
+   "de": "Kassensturz machen",
+   "pos": "Redewendung",
+   "en": "to check one's finances, to count one's money",
+   "level": "expression",
+   "group": "Geld",
+   "example_video": {
+    "text": "Jetzt muss ich erst mal einen Kassensturz machen",
+    "t": 1432
+   },
+   "example_new": "Am Monatsende mache ich immer einen Kassensturz.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v27",
+   "de": "reichen",
+   "pos": "Verb",
+   "en": "to be enough",
+   "level": "core",
+   "group": "Geld",
+   "forms": "reicht – hat gereicht",
+   "example_video": {
+    "text": "Das reicht nicht für ein Abendessen.",
+    "t": 1459
+   },
+   "example_new": "Reicht das Brot für alle? – Ja, das reicht.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v28",
+   "de": "knapp",
+   "pos": "Adj.",
+   "en": "tight, scarce; just under",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "dann wird's knapp",
+    "t": 1471
+   },
+   "example_new": "Ich habe noch knapp eine Stunde Zeit.",
+   "note": "knapp werden = to get tight; knapp 35 € = just under 35 €",
+   "article": null,
+   "plural": null
+  }
+ ],
+ "vocab_map": {
+  "title": "100 Euro in Berlin",
+  "groups": [
+   {
+    "label": "Geld",
+    "items": [
+     "ausgeben",
+     "sparen",
+     "reichen",
+     "knapp",
+     "günstig",
+     "der Schein",
+     "wechseln",
+     "das Trinkgeld",
+     "Kassensturz machen"
+    ]
+   },
+   {
+    "label": "Stadt und Verkehr",
+    "items": [
+     "der Stadtteil",
+     "ausleihen",
+     "der Straßenverkehr",
+     "der Unfall",
+     "ehemalig"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "rumschlendern",
+     "sich etwas gönnen",
+     "das Volksfest",
+     "verschenken"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "gemütlich",
+     "aufgeregt",
+     "verstörend",
+     "bewundern",
+     "sich anfühlen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "title_en": "Unreal past: hätte / wäre + Partizip II",
+   "level_note": null,
+   "explanation": "To talk about something that did NOT happen in the past (regret, imagined alternatives), use the Konjunktiv II of the past: hätte or wäre + Partizip II. The choice between hätte and wäre follows the Perfekt (haben/sein). Very common: Wenn ich das gewusst hätte, … – Das hätte ich nicht gedacht. – Wie hättet ihr euren Tag verbracht?",
+   "table": {
+    "head": [
+     "Perfekt (real)",
+     "Konjunktiv II Vergangenheit (unreal)",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich habe es gewusst.",
+      "Wenn ich es gewusst hätte, …",
+      "if I had known"
+     ],
+     [
+      "Ich habe das Ticket gekauft.",
+      "Dann hätte ich mir das Ticket gespart.",
+      "I would have saved"
+     ],
+     [
+      "Es ist teuer gewesen.",
+      "Privat wäre mir das zu teuer gewesen.",
+      "would have been"
+     ],
+     [
+      "Ihr habt den Tag verbracht.",
+      "Wie hättet ihr den Tag verbracht?",
+      "how would you have spent"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Also, wenn ich gewusst hätte, dass ich so einen Service hier bekomme, dann hätte ich mir das BVG-Tagesticket gespart.",
+     "t": 1138
+    },
+    {
+     "text": "Ich glaube, privat wäre mir das zu teuer gewesen",
+     "t": 984
+    },
+    {
+     "text": "Das hätte ich nicht gedacht.",
+     "t": 984
+    },
+    {
+     "text": "Wie hättet ihr denn euren Tag in Berlin verbracht",
+     "t": 1607
+    }
+   ],
+   "examples_new": [
+    "Wenn ich früher aufgestanden wäre, hätte ich den Zug nicht verpasst.",
+    "Ich hätte gern mehr Zeit gehabt.",
+    "Ohne dein Navi wären wir nie angekommen."
+   ],
+   "pitfall": "Movement verbs take wäre: Ich wäre gern mitgefahren (not: *hätte mitgefahren*). Don't use würde + Partizip in normal speech: Ich hätte es gemacht (not: *würde es gemacht haben*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich das gewusst ___, wäre ich gekommen.",
+     "a": "hätte"
+    },
+    {
+     "q": "Ich ___ gern länger geblieben. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Das ___ ich nicht gedacht!",
+     "a": "hätte"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Futur I",
+   "title_en": "Talking about plans: werden + infinitive",
+   "level_note": null,
+   "explanation": "German often uses the present tense for the future (Ich fahre jetzt nach Friedrichshain). The Futur I (werden + infinitive at the end) is used to announce plans and intentions clearly, to make promises and to express assumptions about the present or future. In the video the hosts use it to tell viewers what they are going to do.",
+   "table": {
+    "head": [
+     "Person",
+     "werden",
+     "Infinitiv am Ende"
+    ],
+    "rows": [
+     [
+      "ich",
+      "werde",
+      "… Richtung Friedrichshain fahren."
+     ],
+     [
+      "du",
+      "wirst",
+      "… den Film mögen."
+     ],
+     [
+      "er/sie",
+      "wird",
+      "Jeremy wird mich filmen."
+     ],
+     [
+      "wir",
+      "werden",
+      "Wir werden alles dokumentieren."
+     ],
+     [
+      "ihr",
+      "werdet",
+      "… viel Spaß haben."
+     ],
+     [
+      "sie/Sie",
+      "werden",
+      "… pünktlich kommen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wir werden alles dokumentieren.",
+     "t": 63
+    },
+    {
+     "text": "Ich werde Richtung Friedrichshain fahren",
+     "t": 400
+    },
+    {
+     "text": "Jeremy wird mich gleich filmen bei meiner ersten Mopedfahrt.",
+     "t": 639
+    },
+    {
+     "text": "werde ich mir jetzt ein Bier holen",
+     "t": 1479
+    }
+   ],
+   "examples_new": [
+    "Nächstes Jahr werde ich nach Hamburg ziehen.",
+    "Keine Sorge, ich werde dich anrufen.",
+    "Er wird wohl noch im Büro sein. (assumption)"
+   ],
+   "pitfall": "Do not confuse werden + Infinitiv (future: Ich werde fahren) with werden + Partizip II (passive: Das Paket wird zugestellt) or werden + adjective (change: Ich werde müde).",
+   "quick_check": [
+    {
+     "q": "Wir ___ morgen ins Kino gehen.",
+     "a": "werden"
+    },
+    {
+     "q": "___ du mich vom Bahnhof abholen?",
+     "a": "Wirst"
+    },
+    {
+     "q": "Ich werde das Buch heute noch ___. (kaufen)",
+     "a": "kaufen"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Verben mit Präposition und da-Wörter",
+   "title_en": "Verbs with prepositions and da-compounds (darüber, daran, dabei)",
+   "level_note": null,
+   "explanation": "Many verbs need a fixed preposition: nachdenken über + Akk., denken an + Akk., sich entscheiden für + Akk., helfen bei + Dat. When you refer to a thing or an idea (not a person), replace the preposition + it with da(r)- + preposition: darüber, daran, dafür, dabei. In speech, daran is often shortened to dran.",
+   "table": {
+    "head": [
+     "Verb + Präposition",
+     "da-Wort",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "nachdenken über",
+      "darüber",
+      "Hast du schon mal darüber nachgedacht?"
+     ],
+     [
+      "denken an",
+      "daran / dran",
+      "Da habe ich nicht dran gedacht."
+     ],
+     [
+      "filmen bei",
+      "dabei",
+      "Er filmt mich dabei."
+     ],
+     [
+      "Geld ausgeben für",
+      "dafür / wofür",
+      "Wofür geben wir das Geld aus?"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Hast du schon mal darüber nachgedacht, Rikschafahrerin zu werden?",
+     "t": 1130
+    },
+    {
+     "text": "Da habe ich auch nicht so ganz dran gedacht.",
+     "t": 600
+    },
+    {
+     "text": "und er filmt mich dabei",
+     "t": 852
+    },
+    {
+     "text": "wofür wir unsere 100 € ausgeben",
+     "t": 39
+    }
+   ],
+   "examples_new": [
+    "Ich denke oft daran, wie schön der Urlaub war.",
+    "Wofür hast du dich entschieden? – Für das Kino.",
+    "Wir freuen uns darauf."
+   ],
+   "pitfall": "For people, keep the preposition + pronoun: Ich denke an dich (not: *daran*). Before a vowel use dar-: darüber, daran, darauf.",
+   "quick_check": [
+    {
+     "q": "Hast du ___ nachgedacht? (über das Angebot)",
+     "a": "darüber"
+    },
+    {
+     "q": "___ gibst du so viel Geld aus? (Frage)",
+     "a": "Wofür"
+    },
+    {
+     "q": "Ich denke oft an meine Oma. → Ich denke oft an ___.",
+     "a": "sie"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Preise und Zahlen sprechen",
+  "explanation": "Prices are read as Euro + Cent: 11,70 € = elf Euro siebzig; 18,90 € = achtzehn Euro neunzig; 0,86 € = sechsundachtzig Cent. In numbers from 21 to 99 the unit comes first: 86 = sechsundachtzig. Stress is on the first part: SECHSundachtzig, DREIzehn.",
+  "items": [
+   {
+    "de": "11,70 €",
+    "note": "elf Euro siebzig"
+   },
+   {
+    "de": "18,90 €",
+    "note": "achtzehn Euro neunzig"
+   },
+   {
+    "de": "86,61 €",
+    "note": "sechsundachtzig Euro einundsechzig"
+   },
+   {
+    "de": "13,39 €",
+    "note": "dreizehn Euro neununddreißig"
+   }
+  ],
+  "task": "Lesen Sie die Preise laut und kontrollieren Sie mit dem Video (Frühstück, Buch, Moped, Kino). / Read the prices aloud and check with the video."
+ },
+ "real_life": [
+  {
+   "title": "An der Kasse",
+   "context": "Eine Kundin bezahlt in einer Bäckerei. / A customer pays in a bakery.",
+   "lines": [
+    {
+     "speaker": "Verkäufer",
+     "text": "Das macht dann 7,40 €."
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Kann ich mit Karte zahlen?"
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Leider erst ab zehn Euro. Haben Sie es bar?"
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Ich habe nur einen 50-Euro-Schein. Machen Sie bitte 8 Euro."
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Danke schön! Dann bekommen Sie 42 Euro zurück."
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Gern. Vielen Dank und schönen Tag noch!"
+    }
+   ]
+  },
+  {
+   "title": "Pläne fürs Wochenende",
+   "context": "Zwei Mitbewohner planen ihr Wochenende mit wenig Geld. / Two flatmates plan a weekend on a small budget.",
+   "lines": [
+    {
+     "speaker": "Paul",
+     "text": "Ich habe nur noch 30 Euro bis zum Monatsende. Was machen wir am Samstag?"
+    },
+    {
+     "speaker": "Nina",
+     "text": "Wir werden einfach ins Museum gehen. Am ersten Sonntag im Monat ist der Eintritt in vielen Museen frei."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Gute Idee! Und danach?"
+    },
+    {
+     "speaker": "Nina",
+     "text": "Danach leihen wir uns Fahrräder aus und fahren an den See."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Hätte ich das gewusst, hätte ich mir letzte Woche nicht die teuren Konzertkarten gekauft."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Tja, nächstes Mal machst du vorher einen Kassensturz!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Rund ums Geld",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "ausgeben",
+     "to spend"
+    ],
+    [
+     "sparen",
+     "to save"
+    ],
+    [
+     "wechseln",
+     "to change (money)"
+    ],
+    [
+     "das Trinkgeld",
+     "tip"
+    ],
+    [
+     "der Schein",
+     "banknote"
+    ],
+    [
+     "reichen",
+     "to be enough"
+    ],
+    [
+     "günstig",
+     "good value"
+    ],
+    [
+     "ausleihen",
+     "to borrow, to rent"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer hat was gemacht?",
+   "instruction_de": "Hören Sie und wählen Sie die richtige Antwort.",
+   "instruction_en": "Listen and choose.",
+   "items": [
+    {
+     "q": "Warum fährt Host 2 zur Brotquelle?",
+     "options": [
+      "Er/Sie kann kein Gluten essen.",
+      "Dort ist es am billigsten.",
+      "Ein Freund arbeitet dort."
+     ],
+     "answer": 0,
+     "explain": "„Ich kann kein Gluten essen.“ Die Brotquelle ist eine glutenfreie Bäckerei.",
+     "t": 246
+    },
+    {
+     "q": "Warum muss der kleine Buchladen bald schließen?",
+     "options": [
+      "Wegen der großen Internetseiten",
+      "Der Besitzer geht in Rente.",
+      "Die Miete ist zu hoch."
+     ],
+     "answer": 0,
+     "explain": "„Sie können sich nicht mehr supporten im Zeitalter von den großen Internetseiten.“",
+     "t": 501
+    },
+    {
+     "q": "Wie viel kostet das Secret Pack?",
+     "options": [
+      "5 €",
+      "10 €",
+      "25 €"
+     ],
+     "answer": 1,
+     "explain": "„… eine Wundertüte für Erwachsene sozusagen, für 10 €.“",
+     "t": 1186
+    },
+    {
+     "q": "Was kauft Host 2 im Kino?",
+     "options": [
+      "Ein Ticket, kleines Popcorn und Wasser",
+      "Zwei Tickets und Cola",
+      "Nur ein Ticket"
+     ],
+     "answer": 0,
+     "explain": "„… ein Wasser, ein kleines Popcorn und das Ticket.“",
+     "t": 1362
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Host 1 ist schon oft Moped gefahren.",
+     "answer": false,
+     "explain": "„Ich bin noch nie Scooter gefahren oder Moped gefahren.“",
+     "t": 584
+    },
+    {
+     "q": "Das Mittagessen bei Esti kostet nichts.",
+     "answer": true,
+     "explain": "„Mittagessen bei Esti: 0 €.“",
+     "t": 737
+    },
+    {
+     "q": "Janusch findet die Rikscha angenehmer als die Tram.",
+     "answer": true,
+     "explain": "„Dieses Lastenrad ist deutlich angenehmer als die Tram.“",
+     "t": 1138
+    },
+    {
+     "q": "Der Film im Kino war ganz entspannt.",
+     "answer": false,
+     "explain": "„Der Film war gut, aber verstörender, als ich dachte.“",
+     "t": 1415
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "instruction_de": "Ergänzen Sie hätte oder wäre (in der richtigen Form).",
+   "instruction_en": "Fill in the right form of hätte or wäre.",
+   "items": [
+    {
+     "q": "Wenn ich das gewusst ___, hätte ich mir das Ticket gespart.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "wissen → Perfekt mit haben → hätte."
+    },
+    {
+     "q": "Privat ___ mir das zu teuer gewesen.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → Perfekt mit sein → wäre … gewesen."
+    },
+    {
+     "q": "Wie ___ ihr euer Geld ausgegeben?",
+     "answers": [
+      "hättet"
+     ],
+     "explain": "ihr → hättet."
+    },
+    {
+     "q": "Wir ___ gern länger im Museum geblieben.",
+     "answers": [
+      "wären"
+     ],
+     "explain": "bleiben → Perfekt mit sein → wären."
+    },
+    {
+     "q": "Ohne das Navi ___ ich den Weg nicht gefunden.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "finden → haben → hätte."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Futur I",
+   "instruction_de": "Ergänzen Sie die Form von werden.",
+   "instruction_en": "Fill in the form of werden.",
+   "items": [
+    {
+     "q": "Wir ___ heute alles dokumentieren.",
+     "answers": [
+      "werden"
+     ],
+     "explain": "wir → werden."
+    },
+    {
+     "q": "Ich ___ jetzt Richtung Friedrichshain fahren.",
+     "answers": [
+      "werde"
+     ],
+     "explain": "ich → werde."
+    },
+    {
+     "q": "Jeremy ___ mich gleich filmen.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "er → wird."
+    },
+    {
+     "q": "___ ihr am Wochenende auch nach Berlin kommen?",
+     "answers": [
+      "Werdet"
+     ],
+     "explain": "ihr → werdet."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "da-Wörter und wo-Wörter",
+   "instruction_de": "Ergänzen Sie darüber, daran, dabei, dafür oder wofür.",
+   "instruction_en": "Fill in the da-/wo-compound.",
+   "items": [
+    {
+     "q": "Hast du schon mal ___ nachgedacht, Rikschafahrer zu werden?",
+     "answers": [
+      "darüber"
+     ],
+     "explain": "nachdenken über → darüber."
+    },
+    {
+     "q": "An die Kamera? Nein, ___ habe ich nicht gedacht.",
+     "answers": [
+      "daran"
+     ],
+     "explain": "denken an → daran (spoken: dran)."
+    },
+    {
+     "q": "Jeremy fährt nicht, aber er filmt mich ___.",
+     "answers": [
+      "dabei"
+     ],
+     "explain": "bei etwas → dabei."
+    },
+    {
+     "q": "___ hast du die 100 € ausgegeben?",
+     "answers": [
+      "Wofür"
+     ],
+     "explain": "Question: ausgeben für → wofür."
+    },
+    {
+     "q": "Ein Moped für 28 €? So viel Geld würde ich ___ nicht ausgeben.",
+     "answers": [
+      "dafür"
+     ],
+     "explain": "Geld ausgeben für etwas → dafür."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "werde",
+      "Ich",
+      "ein Buch",
+      "kaufen.",
+      "heute"
+     ],
+     "answer": "Ich werde heute ein Buch kaufen.",
+     "alt": [
+      "Heute werde ich ein Buch kaufen."
+     ]
+    },
+    {
+     "words": [
+      "hätte",
+      "Das",
+      "nicht",
+      "gedacht.",
+      "ich"
+     ],
+     "answer": "Das hätte ich nicht gedacht.",
+     "alt": []
+    },
+    {
+     "words": [
+      "reicht",
+      "Das Geld",
+      "nicht",
+      "für",
+      "ein Abendessen."
+     ],
+     "answer": "Das Geld reicht nicht für ein Abendessen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mir",
+      "Ich",
+      "etwas Schönes.",
+      "gönne"
+     ],
+     "answer": "Ich gönne mir etwas Schönes.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Ausdrücke im Kontext",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Dann wird's knapp.“",
+     "options": [
+      "Dann ist fast kein Geld mehr da.",
+      "Dann wird es kalt.",
+      "Dann wird es lustig."
+     ],
+     "answer": 0,
+     "explain": "knapp werden = nicht mehr genug sein.",
+     "t": 1471
+    },
+    {
+     "q": "„Leiht euch ein Fahrrad, und ab geht die Post!“",
+     "options": [
+      "… und schickt einen Brief!",
+      "… und los geht's, schnell!",
+      "… und geht zur Post!"
+     ],
+     "answer": 1,
+     "explain": "ab geht die Post (ugs.) = los geht's, es geht schnell.",
+     "t": 672
+    },
+    {
+     "q": "„Das ist ein teurer Spaß.“",
+     "options": [
+      "etwas, das Spaß macht, aber viel kostet",
+      "ein schlechter Witz",
+      "ein billiges Hobby"
+     ],
+     "answer": 0,
+     "explain": "Ironic: Es hat Spaß gemacht, war aber teuer.",
+     "t": 998
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Tag mit 100 Euro",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie würden Sie einen Tag mit 100 € in Ihrer Stadt verbringen? Benutzen Sie das Futur I, einen Satz mit da-/wo-Wort und einen Satz im Konjunktiv II der Vergangenheit (Was hätten Sie anders gemacht?).",
+   "instruction_en": "Write 80–100 words about your own 100-euro day.",
+   "items": [
+    {
+     "q": "Was werden Sie machen? Wofür geben Sie das Geld aus? Was hätten Sie anders gemacht als die Leute im Video?"
+    }
+   ],
+   "model": "Mit 100 Euro werde ich zuerst in meinem Lieblingscafé frühstücken. Dafür gebe ich ungefähr 12 Euro aus, mit Trinkgeld. Danach werde ich mir ein Fahrrad ausleihen und an den Fluss fahren. Am Nachmittag gönne ich mir eine Massage – darauf freue ich mich am meisten. Am Abend werde ich mit einer Freundin essen gehen. Anders als im Video hätte ich kein Moped gemietet, weil mir das zu teuer gewesen wäre. Und das Secret Pack hätte ich auch nicht gekauft: Elektroschrott brauche ich nicht! Am Ende mache ich einen Kassensturz und hoffe, dass noch ein paar Euro übrig sind."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Planen Sie mit einer Partnerin / einem Partner einen Tag mit 100 € und präsentieren Sie den Plan. / Plan a 100-euro day with a partner and present it.",
+  "prep": [
+   "Machen Sie eine Liste mit Aktivitäten und Preisen.",
+   "Rechnen Sie: Reicht das Geld?",
+   "Überlegen Sie: Was hätten Sie im Video anders gemacht?"
+  ],
+  "starters": [
+   "Zuerst werden wir …",
+   "Dafür geben wir … aus.",
+   "Das reicht (nicht) für …",
+   "Wir gönnen uns …",
+   "Wenn wir mehr Zeit gehabt hätten, …"
+  ],
+  "checklist": [
+   "I used the Futur I to present the plan.",
+   "I said prices correctly (Euro + Cent).",
+   "I used at least one da-/wo-compound.",
+   "I said what I would have done differently (hätte/wäre)."
+  ],
+  "duration": "2–3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was bedeutet „Kassensturz machen“?",
+    "a": "nachrechnen, wie viel Geld man noch hat"
+   },
+   {
+    "q": "Ergänzen Sie: Wenn ich das gewusst ___, …",
+    "a": "hätte"
+   },
+   {
+    "q": "Futur I: Wir ___ alles dokumentieren.",
+    "a": "werden"
+   },
+   {
+    "q": "Wie viel hat die Mopedfahrt gekostet?",
+    "a": "28 €"
+   },
+   {
+    "q": "da-Wort: nachdenken über → ?",
+    "a": "darüber"
+   },
+   {
+    "q": "Geld oder Zeit: verbringen oder ausgeben? – Geld ___",
+    "a": "ausgeben"
+   },
+   {
+    "q": "Wie liest man 18,90 €?",
+    "a": "achtzehn Euro neunzig"
+   }
+  ],
+  "can_do": [
+   "I can talk about prices, spending and saving.",
+   "I can announce plans with the Futur I.",
+   "I can say what would have been different with hätte/wäre.",
+   "I can use da- and wo-compounds with verbs + prepositions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wessen Tag hat Ihnen am besten gefallen – Team Cari, Team Manuel oder Team Janusch? Warum?",
+   "Was hätten Sie mit den 100 € anders gemacht?",
+   "Waren Sie schon einmal allein im Kino oder im Restaurant? Wie war das?",
+   "Geben Sie in Ihrem Land Trinkgeld? Wie viel?"
+  ]
+ },
+ "culture_note": {
+  "title": "Bezahlen und Trinkgeld in Deutschland",
+  "text": "In the video one host pays 'mit der Karte, mit dem Handy', while another needs change for a 100-euro note in a small bookshop. Germany has long been known for its love of cash, and some small shops and cafés still prefer it or accept cards only above a minimum amount, although card and phone payments have become much more common. Tipping is usual but moderate: in cafés and restaurants people often round up or add around five to ten percent, and they say the total when paying ('Machen Sie 12 Euro' or 'Stimmt so'). Leaving money on the table is less common than telling the amount to the waiter."
+ }
+}
