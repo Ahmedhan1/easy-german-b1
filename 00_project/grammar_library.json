@@ -2566,5 +2566,66 @@
    }
   ],
   "first_ep": 29
+ },
+ "verben_praep_wohnung": {
+  "title_de": "Verben mit Präposition: sich wenden an, sich kümmern um, sich erkundigen nach",
+  "title_en": "Verbs with prepositions for problems and requests",
+  "level_note": null,
+  "explanation": "Many verbs used for official contacts have a fixed preposition: sich wenden an + Akk. (to contact), sich kümmern um + Akk. (to take care of), sich erkundigen nach + Dat. (to inquire about), sich beschweren über + Akk. (to complain about), weiterleiten an + Akk. (to forward to). For things, use wo(r)-/da(r)- forms: Worum kümmert er sich? – Darum.",
+  "table": {
+   "head": [
+    "Verb",
+    "Präposition + Kasus",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich wenden an",
+     "+ Akk.",
+     "Ich wende mich an die Hausverwaltung."
+    ],
+    [
+     "sich kümmern um",
+     "+ Akk.",
+     "Der Hausmeister kümmert sich um Reparaturen."
+    ],
+    [
+     "sich erkundigen nach",
+     "+ Dat.",
+     "Ich erkundige mich nach der Mietminderung."
+    ],
+    [
+     "sich beschweren über",
+     "+ Akk.",
+     "Sie beschwert sich über den Lärm."
+    ],
+    [
+     "weiterleiten an",
+     "+ Akk.",
+     "Ich leite das an den Vermieter weiter."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe mich beim Vermieter über die Heizung beschwert.",
+   "Wer kümmert sich um den Garten?",
+   "Ich möchte mich nach einer Wohnung erkundigen."
+  ],
+  "pitfall": "sich wenden an takes the accusative: an Sie, an den Hausmeister (not *an dem*). sich beschweren bei + person / über + thing: Ich beschwere mich beim Vermieter über den Lärm.",
+  "quick_check": [
+   {
+    "q": "Bitte wenden Sie sich ___ den Hausmeister.",
+    "a": "an"
+   },
+   {
+    "q": "Wer kümmert sich ___ die Heizung?",
+    "a": "um"
+   },
+   {
+    "q": "Ich beschwere mich ___ den Lärm.",
+    "a": "über"
+   }
+  ],
+  "first_ep": 31
  }
 }
