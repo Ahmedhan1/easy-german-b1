@@ -1,0 +1,1872 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 23,
+ "video_id": "UXe5aZ2eDFY",
+ "video_title": "Are Germans Paranoid About Privacy? | Easy German 519",
+ "duration_s": 816,
+ "title_de": "Daten, Privatsphäre und Vertrauen",
+ "title_en": "Data protection and privacy",
+ "hook": "Are Germans paranoid about their data? People in Berlin talk about passwords, phishing SMS, stolen identities, cash versus card, Payback cards and why so many Germans had their houses blurred on Google Street View.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann über Datenschutz und Privatsphäre sprechen.",
+   "en": "I can talk about data protection and privacy."
+  },
+  {
+   "de": "Ich kann von einer schlechten Erfahrung im Internet erzählen.",
+   "en": "I can tell about a bad experience online."
+  },
+  {
+   "de": "Ich kann mit „etwas machen lassen“ sagen, was andere für mich tun.",
+   "en": "I can say what I have done by others with lassen."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile von Bargeld und Karte nennen.",
+   "en": "I can name pros and cons of cash and card."
+  },
+  {
+   "de": "Ich kann eine Meinung äußern und begründen: übertrieben oder wichtig?",
+   "en": "I can give and justify an opinion."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Datenschutz diskutieren",
+   "von Betrug und Hacking erzählen",
+   "Meinung begründen"
+  ],
+  "wortschatz": [
+   "Daten und Internet",
+   "Geld und Bezahlen",
+   "Meinung"
+  ],
+  "grammatik": [
+   "Passiv: wurde geklaut, ist betrogen worden",
+   "etwas machen lassen",
+   "dass-Sätze: Ich möchte nicht, dass …"
+  ],
+  "aussprache": [
+   "Anglizismen im Deutschen: Phishing, Scam, Shitstorm"
+  ],
+  "landeskunde": "Datenschutz in Deutschland: DSGVO, Street View und Bargeld",
+  "film": "Are Germans Paranoid About Privacy?"
+ },
+ "meet_episode": {
+  "intro": "Easy German asks people in Berlin how they protect their data, whether they have had bad experiences with scams or hacking, whether they prefer cash or card, what they think about Payback cards and Google Street View – and whether Germans are paranoid about privacy.",
+  "speakers": [],
+  "format": "Street interviews in Berlin; personal stories and opinions, some colloquial language.",
+  "before_watch": [
+   "How careful are you with your data online?",
+   "Do you prefer to pay cash or by card?",
+   "Have you ever received a phishing SMS or e-mail?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the main topic of the video?",
+     "options": [
+      "Data protection and privacy",
+      "Online shopping",
+      "Social media influencers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which Google service is discussed?",
+     "options": [
+      "Street View",
+      "Gmail",
+      "Google Translate"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What phrase does one person say people use for Germans in Sweden?",
+     "options": [
+      "German Angst",
+      "German Ordnung",
+      "German Bürokratie"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why doesn't Person 4's family use WhatsApp?",
+     "options": [
+      "She doesn't want photos of her child online.",
+      "It is too expensive.",
+      "Her phone is too old."
+     ],
+     "answer": 0,
+     "t": 72
+    },
+    {
+     "q": "How much money was stolen from Person 13's relative?",
+     "options": [
+      "5000 euros",
+      "500 euros",
+      "50,000 euros"
+     ],
+     "answer": 0,
+     "t": 281
+    },
+    {
+     "q": "What did Person 14 do about the unwanted calls?",
+     "options": [
+      "Called back and demanded the data be deleted",
+      "Changed the phone number",
+      "Went to the police"
+     ],
+     "answer": 0,
+     "t": 332
+    },
+    {
+     "q": "Why does Person 17 like cash?",
+     "options": [
+      "For social reasons and privacy",
+      "Because it is faster",
+      "Because cards are expensive"
+     ],
+     "answer": 0,
+     "t": 486
+    },
+    {
+     "q": "Why didn't Person 26's friend rent the scooter?",
+     "options": [
+      "The company didn't know what happens to the data.",
+      "It was too expensive.",
+      "It was broken."
+     ],
+     "answer": 0,
+     "t": 665
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "In kaum einem anderen Land spielen Datenschutz und Privatsphäre so eine große Rolle wie in Deutschland. Das hört man zumindest immer wieder. Ob das wirklich stimmt, werde ich heute mal hier in Berlin herausfinden."
+  },
+  {
+   "id": "s002",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 32,
+   "speaker": "Person 1",
+   "text": "Ich finde, das ist so ein aussichtsloses Thema."
+  },
+  {
+   "id": "s004",
+   "t": 32,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s005",
+   "t": 32,
+   "speaker": "Person 1",
+   "text": "Ähm, weil wir das sowieso nicht überprüfen können, was da läuft mit dem Datenschutz, mit unseren Daten."
+  },
+  {
+   "id": "s006",
+   "t": 40,
+   "speaker": "Interview",
+   "text": "Und wie ist es in deinem Leben? Wie gehst du mit deinen Daten um, im Internet etc.?"
+  },
+  {
+   "id": "s007",
+   "t": 45,
+   "speaker": "Person 2",
+   "text": "Ich passe da schon sehr auf. Meine Passwörter sind groß und lang, und ich gucke natürlich auch, welche Daten ich nicht teile, welche Bilder ich online stelle, welche Nummer ich nicht austausche oder wie auch immer. Aber das ist, glaube ich, so ein Bewusstsein, was man dann entwickelt, wenn man mal schlimme Storys gehört hat."
+  },
+  {
+   "id": "s008",
+   "t": 61,
+   "speaker": "Person 3",
+   "text": "Boah, ich versuche, möglichst wenig zu teilen, tatsächlich. Ich habe einen Kanal, den ich nutze. Ich sag jetzt nicht, welchen."
+  },
+  {
+   "id": "s009",
+   "t": 72,
+   "speaker": "Person 4",
+   "text": "Ja, ich versuche schon, darauf zu achten. Ich versuche schon, da so wenig wie möglich Spuren zu hinterlassen, sage ich mal. Und auch bei meinem Kind möchte ich nicht, dass irgendwelche Fotos von ihm im Internet sind. Deswegen nutzen wir auch kein WhatsApp."
+  },
+  {
+   "id": "s010",
+   "t": 86,
+   "speaker": "Person 5",
+   "text": "Also erstens: Alle Profile sind privat. Und wenn ich was teile, dann teile ich das mit engen Freunden, die sind ausgewählt. Und ansonsten poste ich nie was über mein Kind, frontal zum Beispiel, oder Dinge, wo ich mich jetzt aufhalte – um 22 Uhr, Mitternacht – oder: Meine Wohnung ist leer, ich bin jetzt vier Wochen im Urlaub. Also das mache ich nicht. Da gucke ich schon, mit wem ich was teile."
+  },
+  {
+   "id": "s011",
+   "t": 110,
+   "speaker": "Person 6",
+   "text": "Ich war schon damals dagegen, als Facebook kam und das iPhone 2G kam. Ich hatte so meine Bedenken, Zweifel, und habe das nie genutzt. Ich sehe auch keinen Nutzen.",
+   "flag": "unclear",
+   "note": "ASR: 'ich war schon hierher dagegen schon damals so' – start of the sentence unclear"
+  },
+  {
+   "id": "s012",
+   "t": 122,
+   "speaker": "Person 6",
+   "text": "Es kommt doch auf die Person an. Jemand, der seine Ruhe haben will in der Freizeit, braucht so was nicht. Der ist dann froh, wenn er sich im engen Kreis befinden kann, ohne viel Aufmerksamkeit. Das macht eher Sinn und eher Spaß, für meine Begriffe.",
+   "flag": "unclear",
+   "note": "Part of this answer is unclear in the captions and is shortened"
+  },
+  {
+   "id": "s013",
+   "t": 145,
+   "speaker": "Interview",
+   "text": "Hattest du denn auch mal irgendeine schlechte Erfahrung mit Datenmissbrauch oder Scams oder so?"
+  },
+  {
+   "id": "s014",
+   "t": 151,
+   "speaker": "Person 7",
+   "text": "Das nicht. Aber die Mutter einer Kollegin von mir ist über Scammer um mehrere tausend Euro quasi betrogen worden, über sogenanntes Love-Scamming, wie man sagt. Und da sollte man natürlich auch aufpassen, wer einem über Social-Media-Plattformen und Kanäle schreibt, und vor allen Dingen, was da geschrieben wird."
+  },
+  {
+   "id": "s015",
+   "t": 174,
+   "speaker": "Person 8",
+   "text": "Meinem Freund wurde tatsächlich schon mal die gesamte Identität geklaut, eigentlich alle Informationen, die man über eine Person klauen kann. Ja, der hatte viele Probleme damit. Er kann sich auch bis heute zum Beispiel bei PayPal nicht mehr anmelden."
+  },
+  {
+   "id": "s016",
+   "t": 187,
+   "speaker": "Person 9",
+   "text": "Ja, es gab mal ein paar Versuche, den Computer zu hacken, oder wie heißt das: Phishing? Wenn da steht: „Du kannst jetzt nicht weitermachen, wenn du nicht das und das machst.“ Da habe ich den Computer einfach ausgeschaltet, und beim nächsten Anschalten ging es dann wieder.",
+   "flag": "unclear",
+   "note": "ASR: 'Fischen Fischen' = Phishing; sentence shortened"
+  },
+  {
+   "id": "s017",
+   "t": 214,
+   "speaker": "Person 9",
+   "text": "Meistens ist die Antwort: einmal aus- und wieder anmachen. Da ist man erst mal ein bisschen geschockt und denkt: Oh, was ist jetzt los? Aber es hat dann immer funktioniert. Also ansonsten noch keine schlechten Erfahrungen."
+  },
+  {
+   "id": "s018",
+   "t": 228,
+   "speaker": "Person 10",
+   "text": "Ich habe ein paar Mal erfahren, dass meine Daten geklaut wurden durch irgendein Leak irgendwo, aber es ist nichts Schlimmes passiert bei mir.",
+   "flag": "unclear",
+   "note": "ASR: 'durch irgendein Lied' – probably 'Leak'"
+  },
+  {
+   "id": "s019",
+   "t": 236,
+   "speaker": "Interview",
+   "text": "Hattest du schon mal schlechte Erfahrungen so mit Datenmissbrauch, Scams, solchen Sachen?"
+  },
+  {
+   "id": "s020",
+   "t": 241,
+   "speaker": "Person 11",
+   "text": "Gar nicht, null, gar nicht. Ich hatte nicht mal einen Shitstorm, gar nichts. Nicht mal einen Shitstorm und nicht mal gemobbt im Leben. Also ich bin da sehr privilegiert."
+  },
+  {
+   "id": "s021",
+   "t": 251,
+   "speaker": "Person 12",
+   "text": "Nein, überhaupt nicht, gar nicht. Was ich manchmal merke, ist, dass ich Telefonate bekomme und jemand mir einen Kaffeeautomaten verkaufen will, und dann irgendwie an meine E-Mail-Adresse oder Telefonnummer gekommen ist.",
+   "flag": "unclear",
+   "note": "ASR: 'eine E-Mail-Adresse an Telefonnummer angekommen ist'"
+  },
+  {
+   "id": "s022",
+   "t": 261,
+   "speaker": "Interview",
+   "text": "Ist das nicht Datenmissbrauch?"
+  },
+  {
+   "id": "s023",
+   "t": 262,
+   "speaker": "Person 12",
+   "text": "Ja, meine Güte! Das Leben besteht aus Angebot und Nachfrage, die Wirtschaft auch. Dann bin ich sehr höflich und sage: „Sie haben es versucht, ich habe kein Interesse, alles ist gut.“ Also ich finde, das muss man nicht so eng nehmen."
+  },
+  {
+   "id": "s024",
+   "t": 281,
+   "speaker": "Person 13",
+   "text": "Naja, in der Familie gab es mal einen Fall, wo jemandem das Konto gehackt wurde, und da waren 5000 Euro weg."
+  },
+  {
+   "id": "s025",
+   "t": 292,
+   "speaker": "Interview",
+   "text": "Hat er sie zurückbekommen?"
+  },
+  {
+   "id": "s026",
+   "t": 295,
+   "speaker": "Person 13",
+   "text": "50 Euro zurückbekommen."
+  },
+  {
+   "id": "s027",
+   "t": 297,
+   "speaker": "Interview",
+   "text": "Ja, Scheiße. Und wie ist das passiert?"
+  },
+  {
+   "id": "s028",
+   "t": 303,
+   "speaker": "Person 13",
+   "text": "Er hat irgendwann eine SMS gekriegt: „Ihre Verifizierung läuft ab, bitte verifizieren Sie sich.“ Er hat drauf geklickt, und das war's dann. Da muss man vorsichtig sein, was man da für Daten eingibt.",
+   "flag": "unclear",
+   "note": "ASR: 'er hat deine Ruf geklickt … da muss man vor sich sein'"
+  },
+  {
+   "id": "s029",
+   "t": 319,
+   "speaker": "Person 14",
+   "text": "Was ich eine Zeit lang hatte, sind diese Anrufe, dass irgendjemand aus Hamburg oder irgendjemand aus Berlin oder mit einer anderen Vorwahl anruft. Und ich denke: Okay, ich kenne jemanden in Buxtehude, Wuppertal oder so."
+  },
+  {
+   "id": "s030",
+   "t": 332,
+   "speaker": "Person 14",
+   "text": "Aber da habe ich ganz klar angerufen und gesagt: „Wo habt ihr die Daten her? Ich möchte, dass das gesperrt wird, ich möchte, dass das rausgenommen wird, und ich habe kein Interesse daran, weiter bei euch in der Datei zu sein.“ Und seitdem ist auch Ruhe. Man muss sich halt nur trauen.",
+   "flag": "unclear",
+   "note": "ASR: 'weiter bei euch in der Datei irgendwo aufzuschauen'"
+  },
+  {
+   "id": "s031",
+   "t": 342,
+   "speaker": "Person 14",
+   "text": "Viele blockieren dann die Nummern. Es ist ja alles immer so eine Grauzone, wo die sich bewegen."
+  },
+  {
+   "id": "s032",
+   "t": 358,
+   "speaker": "Interview",
+   "text": "Das sind dann oft Datenbroker, die die Daten speichern."
+  },
+  {
+   "id": "s033",
+   "t": 361,
+   "speaker": "Person 14",
+   "text": "Richtig, genau."
+  },
+  {
+   "id": "s034",
+   "t": 445,
+   "speaker": "Interview",
+   "text": "Wie ist es so mit dem Zahlungsverkehr? Zahlst du auch lieber Bargeld statt mit Kreditkarte oder so?"
+  },
+  {
+   "id": "s035",
+   "t": 450,
+   "speaker": "Person 15",
+   "text": "Immer wenn ich mit Karte zahle, ist mir klar: Aha, ist wieder irgendwo ein Häkchen. Also man kann ja total nachvollziehen, wo man ist. Man könnte ja so eine Karte machen, wie die kleinen Ameisen sich den ganzen Tag lang bewegen, was sie da machen.",
+   "flag": "unclear",
+   "note": "ASR: 'eine Karte in der Musik die ganzen Tag lang'"
+  },
+  {
+   "id": "s036",
+   "t": 467,
+   "speaker": "Person 16",
+   "text": "Ich zahle cash oder PayPal. Viel mit PayPal."
+  },
+  {
+   "id": "s037",
+   "t": 471,
+   "speaker": "Interview",
+   "text": "Ist das nicht auch so ein Datensammelladen?"
+  },
+  {
+   "id": "s038",
+   "t": 475,
+   "speaker": "Person 16",
+   "text": "Keine Ahnung. Ich finde es gut, das funktioniert sehr gut, sowohl im Nehmen als auch im Geben. Bin sehr zufrieden damit. Und EC zahle ich natürlich auch manchmal, aber Kreditkarte nicht."
+  },
+  {
+   "id": "s039",
+   "t": 486,
+   "speaker": "Person 17",
+   "text": "Ich bin Fan von Cash oder Barbezahlung, weil ich einfach finde, dass Bargeld auch für bestimmte soziale Aspekte sehr wichtig ist: für Menschen, die ohne Obdach sind, auf der Straße sind. Wenn die dann alle ein Kartenzahlgerät haben müssen, um irgendwie Geld zu erschnorren …"
+  },
+  {
+   "id": "s040",
+   "t": 501,
+   "speaker": "Person 17",
+   "text": "Bzw. will ich mich auch nicht so transparent machen in meinem Konsum. Wenn ich mit Karte alles zahle, dann weiß meine Bank alles, wofür ich mein Geld ausgebe. Und ich finde, dieser Teil der Privatsphäre ist mir auch noch wichtig."
+  },
+  {
+   "id": "s041",
+   "t": 513,
+   "speaker": "Interview",
+   "text": "Wie ist es mit so Payback und solchen Rewards-Karten?"
+  },
+  {
+   "id": "s042",
+   "t": 515,
+   "speaker": "Person 18",
+   "text": "Mache ich gar nichts mit."
+  },
+  {
+   "id": "s043",
+   "t": 517,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s044",
+   "t": 518,
+   "speaker": "Person 18",
+   "text": "Weil mir das alles auf den Keks geht. Und ich glaube, dass es nichts auf dieser Welt gibt, was irgendwie umsonst ist. Alles, was umsonst ist, bezahlst du mit deinen Daten, zum Beispiel.",
+   "flag": "unclear",
+   "note": "ASR: 'wenn wir das alles auf den Keks geht'"
+  },
+  {
+   "id": "s045",
+   "t": 529,
+   "speaker": "Person 19",
+   "text": "Tatsächlich nicht. Da enttäusche ich die Kassiererin immer, aber da habe ich überhaupt keinen Bock drauf. Ich halte das wirklich flach mit meinen Daten."
+  },
+  {
+   "id": "s046",
+   "t": 537,
+   "speaker": "Person 20",
+   "text": "Das Portemonnaie ist bei uns Männern sowieso sehr schlank, und diese tausend Karten, Paybacks, dabeizuhaben … Meine Lebensgefährtinnen haben das immer propagiert, ich eher weniger."
+  },
+  {
+   "id": "s047",
+   "t": 547,
+   "speaker": "Interview",
+   "text": "Wie viele Lebensgefährtinnen hast du denn?"
+  },
+  {
+   "id": "s048",
+   "t": 551,
+   "speaker": "Person 20",
+   "text": "Das wäre jetzt wieder Privatsphäre. Das kann ich selbst bestimmen und entscheiden."
+  },
+  {
+   "id": "s049",
+   "t": 555,
+   "speaker": "Interview",
+   "text": "Google Street View: Da haben ja viele Deutsche ihr Haus verpixeln lassen."
+  },
+  {
+   "id": "s050",
+   "t": 567,
+   "speaker": "Person 21",
+   "text": "Was soll das, das Haus zu verpixeln? Ich bin ja auch hier, ich kann mir das auch angucken. Ich meine, da guckt ja keiner in dein Wohnzimmer. Das Haus von außen anzusehen oder die Straße ist ja sehr hilfreich für Leute, die vielleicht die Stadt besuchen oder so."
+  },
+  {
+   "id": "s051",
+   "t": 581,
+   "speaker": "Person 22",
+   "text": "Ich habe mein Haus nicht verpixelt und würde das, glaube ich, auch nicht machen, weil ich mir nicht vorstellen kann, wer so wahnsinnig interessiert an mir persönlich ist. Eher geht es um die Menschen, die sich zufälligerweise da aufhalten, wo gerade fotografiert wird. Aber ein Haus an sich ist ein Haus.",
+   "flag": "unclear",
+   "note": "ASR: 'ich habe mein Haus nicht gebläht'"
+  },
+  {
+   "id": "s052",
+   "t": 599,
+   "speaker": "Interview",
+   "text": "Ein Haus ist ein Haus. Das können wir so stehen lassen."
+  },
+  {
+   "id": "s053",
+   "t": 601,
+   "speaker": "Person 23",
+   "text": "Ich wohne im Hinterhaus. Mir ist völlig egal, ob man das Haus von vorne sieht oder nicht. Es soll jeder auch für sich entscheiden. Also ich habe damit jetzt kein Problem. Ich glaube, so wichtig bin ich nicht.",
+   "flag": "unclear",
+   "note": "ASR: 'ob man das Haus von erfordert sieht'"
+  },
+  {
+   "id": "s054",
+   "t": 617,
+   "speaker": "Interview",
+   "text": "Findest du das okay, dass dein Haus bei Google Street View sichtbar ist?"
+  },
+  {
+   "id": "s055",
+   "t": 621,
+   "speaker": "Person 24",
+   "text": "Meins ist tatsächlich verpixelt. Ich weiß noch nicht, warum.",
+   "flag": "unclear",
+   "note": "ASR: 'meins ist tatsächlich blöd' – probably 'verpixelt'"
+  },
+  {
+   "id": "s056",
+   "t": 629,
+   "speaker": "Interview",
+   "text": "Dann hat irgendwer in deinem Gebäude datenschutzrechtliche Bedenken und hat gesagt: Ich widerspreche. Sehr interessant. Und ist das nicht schade, dass du jetzt nicht dein eigenes Haus auf Google siehst?"
+  },
+  {
+   "id": "s057",
+   "t": 643,
+   "speaker": "Person 24",
+   "text": "Nein. Wenn jemand einen Grund hat, ist es gut."
+  },
+  {
+   "id": "s058",
+   "t": 648,
+   "speaker": "Interview",
+   "text": "Fazit, Thema Datenschutz in Deutschland?"
+  },
+  {
+   "id": "s059",
+   "t": 650,
+   "speaker": "Person 25",
+   "text": "Jeder soll es für sein Leben entscheiden, wie er damit umgehen möchte. Aber es ist definitiv auch wichtig, darauf zu achten, was man teilt, wie man es teilt und wo man es teilt."
+  },
+  {
+   "id": "s060",
+   "t": 661,
+   "speaker": "Person 26",
+   "text": "Genau. Und Privatsphäre soll jeder selber handhaben, wie er es am besten findet."
+  },
+  {
+   "id": "s061",
+   "t": 665,
+   "speaker": "Person 26",
+   "text": "Mein Freund ist zum Beispiel sehr misstrauisch, und der liest sich das alles durch. Der wollte sich mal so einen Roller ausleihen und hat dann mit dem Datenschutzbeauftragten der Firma geredet und gemerkt: Die haben überhaupt keine Ahnung. Er hat es dann einfach nicht gemacht, weil die nicht wussten, was mit den Daten passiert. Er konnte keinen Roller fahren, aber dafür sind seine Daten sicher."
+  },
+  {
+   "id": "s062",
+   "t": 687,
+   "speaker": "Person 27",
+   "text": "Naja, ich würde sagen, es ist gut, dass man da aufpasst. Aber ich finde es im Gegensatz zu anderen Ländern etwas übertrieben."
+  },
+  {
+   "id": "s063",
+   "t": 697,
+   "speaker": "Interview",
+   "text": "Ist es so, dass wir paranoid sind, wir Deutschen? Weil in anderen Ländern spielt das doch gar nicht so eine große Rolle."
+  },
+  {
+   "id": "s064",
+   "t": 707,
+   "speaker": "Person 28",
+   "text": "Schon. Es überwiegt immer erst mal irgendwelche negativen Dinge, die damit verbunden sind, und die Angst vor Betrug und so weiter."
+  },
+  {
+   "id": "s065",
+   "t": 723,
+   "speaker": "Person 29",
+   "text": "In Schweden habe ich gelernt: German Angst. Wohlgemerkt: German Angst. Das ist plakativ für dieses Land. Wenn man das einmal von außen betrachtet hat, ist das sicherlich so, dass die Deutschen etwas konservativer unterwegs sind, wenn man sich andere Länder anguckt, wie die mit der Öffentlichkeit umgehen."
+  },
+  {
+   "id": "s066",
+   "t": 739,
+   "speaker": "Person 30",
+   "text": "Ja, ich glaube, dass Deutschland und Österreich auch einfach wenig digitalaffin sind und sich da sozusagen schwerer tun als andere Länder. Und Datenschutz ist eher sozusagen die Konsequenz von diesem ganzen Digitalen. Das ist natürlich viel schwieriger zu verfolgen, was mit den Daten passiert."
+  },
+  {
+   "id": "s067",
+   "t": 761,
+   "speaker": "Host",
+   "text": "Was denkt ihr? Ist das Thema Datenschutz ein Thema, das wir ernster nehmen sollten, oder ist das alles ein bisschen übertrieben? Sind wir paranoid? Schreibt uns mal einen Kommentar!"
+  },
+  {
+   "id": "s068",
+   "t": 772,
+   "speaker": "Host",
+   "text": "Und wenn ihr uns eure Kreditkartendaten geben wollt, dann werdet doch Mitglied von Easy German. Denn wir finanzieren unsere Arbeit tatsächlich über unsere Community, über euch. Für ein paar Euro im Monat seid ihr dabei, und ihr bekommt auch was dafür: Ihr könnt mit uns gemeinsam Deutsch lernen, ihr bekommt interaktive Übungen, und ihr könnt mit uns chatten auf Discord."
+  },
+  {
+   "id": "s069",
+   "t": 799,
+   "speaker": "Host",
+   "text": "Wir würden uns riesig freuen, wenn ihr euch das mal anschaut. Vielen Dank und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 13,
+   "asr": "gesponsert sind wir heute von inkogny … 60% Rabatt",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (00:13–00:30) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 360,
+   "asr": "was mir lange gar nicht bewusst war es gibt sogenannte datenbroker … inkogny",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:00–07:24) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 41,
+   "asr": "wie gehst du mit deinem Daten um",
+   "edited": "Wie gehst du mit deinen Daten um",
+   "reason": "Grammar of the question (deinen)",
+   "confidence": "high"
+  },
+  {
+   "t": 191,
+   "asr": "Fischen Fischen",
+   "edited": "Phishing",
+   "reason": "ASR spelling of the English loanword",
+   "confidence": "high"
+  },
+  {
+   "t": 232,
+   "asr": "durch irgendein Lied irgendwo",
+   "edited": "durch irgendein Leak irgendwo",
+   "reason": "Probable ASR error (flagged)",
+   "confidence": "medium"
+  },
+  {
+   "t": 355,
+   "asr": "Soldaten Broker",
+   "edited": "Datenbroker",
+   "reason": "ASR error",
+   "confidence": "high"
+  },
+  {
+   "t": 469,
+   "asr": "datensammeladen",
+   "edited": "Datensammelladen",
+   "reason": "Compound written together",
+   "confidence": "high"
+  },
+  {
+   "t": 499,
+   "asr": "Geld zu erschnurren",
+   "edited": "Geld zu erschnorren",
+   "reason": "ASR; erschnorren = to beg for",
+   "confidence": "high"
+  },
+  {
+   "t": 583,
+   "asr": "nicht gebläht",
+   "edited": "nicht verpixelt",
+   "reason": "Context: Street View blurring (flagged)",
+   "confidence": "medium"
+  },
+  {
+   "t": 721,
+   "asr": "German Angst Nord 4",
+   "edited": "German Angst. Wohlgemerkt",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 120,
+   "asr": "ich komme doch auf die Person an wenn eine Person so jetzt ohne böse gemeint soweit unten ist sein Leben mit jedem teilen zu müssen für Aufmerksamkeit der meldet sich bei sowas an",
+   "edited": "(shortened)",
+   "reason": "Hard-to-follow passage shortened to its main point",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Datenschutz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "data protection",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "spielen Datenschutz und Privatsphäre so eine große Rolle",
+    "t": 0
+   },
+   "example_new": "Datenschutz ist in Deutschland ein großes Thema.",
+   "note": "die DSGVO = GDPR"
+  },
+  {
+   "id": "v02",
+   "de": "Privatsphäre",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "privacy",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "dieser Teil der Privatsphäre ist mir auch noch wichtig",
+    "t": 501
+   },
+   "example_new": "Ich schütze meine Privatsphäre im Internet."
+  },
+  {
+   "id": "v03",
+   "de": "eine Rolle spielen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to matter, to play a role",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "so eine große Rolle wie in Deutschland",
+    "t": 0
+   },
+   "example_new": "Geld spielt für mich keine große Rolle."
+  },
+  {
+   "id": "v04",
+   "de": "aussichtslos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "hopeless",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "ich finde, das ist so ein aussichtsloses Thema",
+    "t": 32
+   },
+   "example_new": "Die Situation ist nicht aussichtslos."
+  },
+  {
+   "id": "v05",
+   "de": "überprüfen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to check, to verify",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "weil wir das sowieso nicht überprüfen können",
+    "t": 32
+   },
+   "example_new": "Bitte überprüfen Sie Ihre Angaben.",
+   "forms": "überprüft – hat überprüft"
+  },
+  {
+   "id": "v06",
+   "de": "mit etwas umgehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to deal with, to handle",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Wie gehst du mit deinen Daten um",
+    "t": 40
+   },
+   "example_new": "Wie gehst du mit Stress um?",
+   "forms": "geht um – ist umgegangen",
+   "note": "der Umgang mit"
+  },
+  {
+   "id": "v07",
+   "de": "auf etwas achten",
+   "pos": "Verb + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to pay attention to",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "ich versuche schon, darauf zu achten",
+    "t": 72
+   },
+   "example_new": "Achte bitte auf deine Passwörter!",
+   "forms": "achtet – hat geachtet"
+  },
+  {
+   "id": "v08",
+   "de": "Spuren hinterlassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to leave traces",
+   "level": "expression",
+   "group": "Daten",
+   "example_video": {
+    "text": "so wenig wie möglich Spuren zu hinterlassen",
+    "t": 72
+   },
+   "example_new": "Im Internet hinterlässt man immer Spuren."
+  },
+  {
+   "id": "v09",
+   "de": "Bedenken",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(meist Plural)",
+   "en": "concerns, doubts",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ich hatte so meine Bedenken",
+    "t": 110
+   },
+   "example_new": "Hast du Bedenken wegen der neuen App?",
+   "collocation": "Bedenken haben"
+  },
+  {
+   "id": "v10",
+   "de": "Missbrauch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(selten Plural)",
+   "en": "misuse, abuse",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "irgendeine schlechte Erfahrung mit Datenmissbrauch",
+    "t": 145
+   },
+   "example_new": "Das ist ein Missbrauch meiner Daten.",
+   "note": "der Datenmissbrauch; missbrauchen"
+  },
+  {
+   "id": "v11",
+   "de": "betrügen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cheat, to defraud",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "um mehrere tausend Euro quasi betrogen worden",
+    "t": 151
+   },
+   "example_new": "Er wurde im Internet betrogen.",
+   "forms": "betrügt – hat betrogen",
+   "note": "der Betrug; der Betrüger"
+  },
+  {
+   "id": "v12",
+   "de": "aufpassen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to watch out, to be careful",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "da sollte man natürlich auch aufpassen",
+    "t": 151
+   },
+   "example_new": "Pass auf, das ist eine Fake-Mail!",
+   "forms": "passt auf – hat aufgepasst"
+  },
+  {
+   "id": "v13",
+   "de": "klauen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to steal (coll.)",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "die gesamte Identität geklaut",
+    "t": 174
+   },
+   "example_new": "Mir wurde das Fahrrad geklaut.",
+   "forms": "klaut – hat geklaut",
+   "note": "neutral: stehlen"
+  },
+  {
+   "id": "v14",
+   "de": "sich anmelden",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to log in, to register",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "bei PayPal nicht mehr anmelden",
+    "t": 174
+   },
+   "example_new": "Melde dich mit deinem Passwort an.",
+   "forms": "meldet sich an – hat sich angemeldet"
+  },
+  {
+   "id": "v15",
+   "de": "hacken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to hack",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "den Computer zu hacken",
+    "t": 187
+   },
+   "example_new": "Mein Konto wurde gehackt.",
+   "forms": "hackt – hat gehackt"
+  },
+  {
+   "id": "v16",
+   "de": "Angebot und Nachfrage",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "supply and demand",
+   "level": "expression",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "Das Leben besteht aus Angebot und Nachfrage",
+    "t": 262
+   },
+   "example_new": "Der Preis hängt von Angebot und Nachfrage ab."
+  },
+  {
+   "id": "v17",
+   "de": "eng nehmen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take strictly / too seriously",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "das muss man nicht so eng nehmen",
+    "t": 262
+   },
+   "example_new": "Sieh das nicht so eng!"
+  },
+  {
+   "id": "v18",
+   "de": "vorsichtig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "careful",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "Da muss man vorsichtig sein",
+    "t": 303
+   },
+   "example_new": "Sei vorsichtig mit Links in SMS!"
+  },
+  {
+   "id": "v19",
+   "de": "sich trauen",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to dare",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Man muss sich halt nur trauen.",
+    "t": 332
+   },
+   "example_new": "Ich traue mich nicht, ihn anzurufen.",
+   "forms": "traut sich – hat sich getraut"
+  },
+  {
+   "id": "v20",
+   "de": "Bargeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "cash",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "dass Bargeld auch für bestimmte soziale Aspekte sehr wichtig ist",
+    "t": 486
+   },
+   "example_new": "Hast du Bargeld dabei?",
+   "note": "bar zahlen = to pay in cash"
+  },
+  {
+   "id": "v21",
+   "de": "nachvollziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to trace; to understand",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "man kann ja total nachvollziehen, wo man ist",
+    "t": 450
+   },
+   "example_new": "Ich kann deine Meinung gut nachvollziehen.",
+   "forms": "vollzieht nach – hat nachvollzogen"
+  },
+  {
+   "id": "v22",
+   "de": "umsonst",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "free (of charge); in vain",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Alles, was umsonst ist, bezahlst du mit deinen Daten",
+    "t": 518
+   },
+   "example_new": "Der Eintritt ist umsonst.",
+   "note": "= kostenlos, gratis"
+  },
+  {
+   "id": "v23",
+   "de": "auf den Keks gehen",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to get on someone's nerves",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "Weil mir das alles auf den Keks geht.",
+    "t": 518
+   },
+   "example_new": "Der Lärm geht mir auf den Keks."
+  },
+  {
+   "id": "v24",
+   "de": "verpixeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to blur, to pixelate",
+   "level": "extra",
+   "group": "Daten",
+   "example_video": {
+    "text": "Da haben ja viele Deutsche ihr Haus verpixeln lassen",
+    "t": 555
+   },
+   "example_new": "Die Gesichter im Video wurden verpixelt.",
+   "forms": "verpixelt – hat verpixelt"
+  },
+  {
+   "id": "v25",
+   "de": "misstrauisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "suspicious, distrustful",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Mein Freund ist zum Beispiel sehr misstrauisch",
+    "t": 665
+   },
+   "example_new": "Bei so einem guten Angebot bin ich misstrauisch.",
+   "note": "das Misstrauen; Gegenteil: vertrauensvoll"
+  },
+  {
+   "id": "v26",
+   "de": "übertrieben",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "exaggerated, over the top",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Aber ich finde es im Gegensatz zu anderen Ländern etwas übertrieben.",
+    "t": 687
+   },
+   "example_new": "Deine Reaktion ist total übertrieben.",
+   "note": "übertreiben = to exaggerate"
+  },
+  {
+   "id": "v27",
+   "de": "im Gegensatz zu",
+   "pos": "Präp. + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "in contrast to",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "im Gegensatz zu anderen Ländern",
+    "t": 687
+   },
+   "example_new": "Im Gegensatz zu dir zahle ich bar.",
+   "note": "Recycled from chapter 22"
+  },
+  {
+   "id": "v28",
+   "de": "Betrug",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "fraud",
+   "level": "core",
+   "group": "Daten",
+   "example_video": {
+    "text": "die Angst vor Betrug und so weiter",
+    "t": 707
+   },
+   "example_new": "Das war ein klarer Fall von Betrug."
+  }
+ ],
+ "vocab_map": {
+  "title": "Daten und Privatsphäre",
+  "groups": [
+   {
+    "label": "Daten schützen",
+    "items": [
+     "der Datenschutz",
+     "die Privatsphäre",
+     "auf etwas achten",
+     "aufpassen",
+     "vorsichtig",
+     "Spuren hinterlassen",
+     "überprüfen"
+    ]
+   },
+   {
+    "label": "Probleme",
+    "items": [
+     "der Missbrauch",
+     "der Betrug",
+     "betrügen",
+     "klauen",
+     "hacken",
+     "sich anmelden",
+     "verpixeln"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "das Bargeld",
+     "umsonst",
+     "Angebot und Nachfrage"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "eine Rolle spielen",
+     "aussichtslos",
+     "Bedenken haben",
+     "mit etwas umgehen",
+     "eng nehmen",
+     "übertrieben",
+     "misstrauisch",
+     "im Gegensatz zu",
+     "auf den Keks gehen",
+     "nachvollziehen",
+     "sich trauen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: Passiv in the Präteritum and Perfekt (wurde geklaut, ist betrogen worden)",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Here the Passiv is used for crimes and data problems, where the person who did it is unknown: Mir wurde das Konto gehackt (someone – unknown – hacked it). In the Perfekt, the Passiv uses worden: Sie ist um tausend Euro betrogen worden.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mein Passwort wurde gestohlen.",
+    "Die Daten werden an Firmen verkauft.",
+    "Das Haus ist verpixelt worden."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Meinem Freund wurde tatsächlich schon mal die gesamte Identität geklaut",
+     "t": 174
+    },
+    {
+     "text": "dass meine Daten geklaut wurden",
+     "t": 228
+    },
+    {
+     "text": "wo jemandem das Konto gehackt wurde",
+     "t": 281
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "etwas machen lassen",
+   "title_en": "lassen + infinitive: having something done",
+   "level_note": null,
+   "explanation": "lassen + infinitive means that you do not do something yourself but arrange for someone else to do it: Ich lasse mein Haus verpixeln (Google does it, I ask for it). lassen is conjugated in position 2, the infinitive goes to the end. In the Perfekt, lassen uses the infinitive form, not *gelassen*: Ich habe mein Haus verpixeln lassen.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Ich lasse mein Haus verpixeln."
+     ],
+     [
+      "Präteritum",
+      "Er ließ seine Daten löschen."
+     ],
+     [
+      "Perfekt",
+      "Viele haben ihr Haus verpixeln lassen."
+     ],
+     [
+      "Modalverb",
+      "Ich möchte meine Daten löschen lassen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Da haben ja viele Deutsche ihr Haus verpixeln lassen",
+     "t": 555
+    },
+    {
+     "text": "Was soll das, das Haus zu verpixeln?",
+     "t": 567
+    },
+    {
+     "text": "Ich möchte, dass das gesperrt wird",
+     "t": 332
+    }
+   ],
+   "examples_new": [
+    "Ich lasse mein Auto reparieren.",
+    "Sie hat sich die Haare schneiden lassen.",
+    "Wir müssen die Heizung prüfen lassen."
+   ],
+   "pitfall": "Perfekt: Ich habe das Auto reparieren lassen (double infinitive) – NOT *Ich habe das Auto reparieren gelassen*. Also: lassen alone (without another verb) = to leave: Ich lasse mein Handy zu Hause.",
+   "quick_check": [
+    {
+     "q": "Ich ___ mein Handy reparieren. (Präsens)",
+     "a": "lasse"
+    },
+    {
+     "q": "Sie hat ihre Daten löschen ___.",
+     "a": "lassen"
+    },
+    {
+     "q": "Er ___ sich die Haare schneiden. (Präsens)",
+     "a": "lässt"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+   "title_en": "Review: dass-clauses – Ich möchte nicht, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 4)",
+   "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt). Note the pattern ich möchte, dass … when the subject of the wish is a different person or thing: Ich möchte nicht, dass Fotos von meinem Kind im Internet sind.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "dass-Satz (Verb am Ende)"
+    ],
+    "rows": [
+     [
+      "Ich habe gelernt,",
+      "dass ich sparsam sein kann."
+     ],
+     [
+      "Ich habe gemerkt,",
+      "dass ich in einer Stadt wohnen möchte."
+     ],
+     [
+      "Ich denke,",
+      "dass es mir leichter fällt."
+     ],
+     [
+      "Ich glaube, (ohne dass)",
+      "ich bin toleranter geworden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich möchte nicht, dass meine Fotos online sind.",
+    "Ich finde, dass Datenschutz wichtig ist.",
+    "Er hat gemerkt, dass die Firma keine Ahnung hat."
+   ],
+   "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+   "quick_check": [
+    {
+     "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+     "a": "dass"
+    },
+    {
+     "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+     "a": "ist"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich habe ein paar Mal erfahren, dass meine Daten geklaut wurden",
+     "t": 228
+    },
+    {
+     "text": "Und auch bei meinem Kind möchte ich nicht, dass irgendwelche Fotos von ihm im Internet sind.",
+     "t": 72
+    },
+    {
+     "text": "Ich glaube, dass es nichts auf dieser Welt gibt, was irgendwie umsonst ist.",
+     "t": 518
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Anglizismen im Deutschen: Phishing, Scam, Shitstorm",
+  "explanation": "Many English words are used in German, especially about the internet. They keep a roughly English pronunciation but get German grammar: a gender (der Shitstorm, das Phishing, der Scam), German verb endings (gehackt, gepostet, geleakt) and German capitalisation for nouns.",
+  "items": [
+   {
+    "de": "der Shitstorm",
+    "note": "English pronunciation, masculine"
+   },
+   {
+    "de": "gehackt",
+    "note": "ge-HACKT – German Partizip"
+   },
+   {
+    "de": "gepostet",
+    "note": "ge-POS-tet"
+   },
+   {
+    "de": "das Phishing",
+    "note": "FI-shing"
+   }
+  ],
+  "task": "Sagen Sie: „Mein Konto wurde gehackt, und dann habe ich nichts mehr gepostet.“ / Say the sentence."
+ },
+ "real_life": [
+  {
+   "title": "Am Telefon: Werbeanruf",
+   "context": "Ein Werbeanruf – und eine klare Antwort. / An unwanted sales call.",
+   "lines": [
+    {
+     "speaker": "Anrufer",
+     "text": "Guten Tag, ich möchte Ihnen ein tolles Angebot für Kaffeeautomaten vorstellen."
+    },
+    {
+     "speaker": "Frau Berger",
+     "text": "Woher haben Sie meine Nummer?"
+    },
+    {
+     "speaker": "Anrufer",
+     "text": "Ähm, aus einer Datenbank."
+    },
+    {
+     "speaker": "Frau Berger",
+     "text": "Ich möchte, dass Sie meine Daten sofort löschen. Ich habe kein Interesse."
+    },
+    {
+     "speaker": "Anrufer",
+     "text": "Selbstverständlich. Entschuldigen Sie die Störung."
+    }
+   ]
+  },
+  {
+   "title": "Unter Freunden: Eine verdächtige SMS",
+   "context": "Lena zeigt Tim eine SMS. / Lena shows Tim a text message.",
+   "lines": [
+    {
+     "speaker": "Lena",
+     "text": "Guck mal: „Ihre Verifizierung läuft ab. Bitte klicken Sie hier.“ Soll ich draufklicken?"
+    },
+    {
+     "speaker": "Tim",
+     "text": "Auf keinen Fall! Das ist Phishing. Meinem Onkel wurde so das Konto gehackt."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Echt? Dann lösche ich sie sofort."
+    },
+    {
+     "speaker": "Tim",
+     "text": "Gute Idee. Und lass dein Passwort sicherheitshalber ändern – oder mach es selbst."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Datenwörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Datenschutz",
+     "data protection"
+    ],
+    [
+     "die Privatsphäre",
+     "privacy"
+    ],
+    [
+     "klauen",
+     "to steal"
+    ],
+    [
+     "der Betrug",
+     "fraud"
+    ],
+    [
+     "das Bargeld",
+     "cash"
+    ],
+    [
+     "verpixeln",
+     "to blur"
+    ],
+    [
+     "misstrauisch",
+     "suspicious"
+    ],
+    [
+     "umsonst",
+     "free of charge"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was sagen die Leute?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie schützt Person 2 ihre Daten?",
+     "options": [
+      "Mit langen Passwörtern",
+      "Sie hat kein Handy.",
+      "Sie benutzt nur Bargeld."
+     ],
+     "answer": 0,
+     "explain": "„Meine Passwörter sind groß und lang …“",
+     "t": 45
+    },
+    {
+     "q": "Was ist Person 8s Freund passiert?",
+     "options": [
+      "Seine Identität wurde geklaut.",
+      "Sein Auto wurde gestohlen.",
+      "Er hat sein Handy verloren."
+     ],
+     "answer": 0,
+     "explain": "„… die gesamte Identität geklaut …“",
+     "t": 174
+    },
+    {
+     "q": "Wie reagiert Person 12 auf Werbeanrufe?",
+     "options": [
+      "Sehr höflich",
+      "Sehr wütend",
+      "Er ruft die Polizei."
+     ],
+     "answer": 0,
+     "explain": "„Dann bin ich sehr höflich …“",
+     "t": 262
+    },
+    {
+     "q": "Was denkt Person 18 über Payback-Karten?",
+     "options": [
+      "Man bezahlt mit seinen Daten.",
+      "Sie sind sehr praktisch.",
+      "Sie sind teuer."
+     ],
+     "answer": 0,
+     "explain": "„Alles, was umsonst ist, bezahlst du mit deinen Daten …“",
+     "t": 518
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 5 postet, wenn ihre Wohnung leer ist.",
+     "answer": false,
+     "explain": "„Also das mache ich nicht.“",
+     "t": 86
+    },
+    {
+     "q": "Person 11 hatte noch nie schlechte Erfahrungen.",
+     "answer": true,
+     "explain": "„Gar nicht, null, gar nicht.“",
+     "t": 241
+    },
+    {
+     "q": "Person 13s Verwandter hat das ganze Geld zurückbekommen.",
+     "answer": false,
+     "explain": "Nur 50 Euro.",
+     "t": 295
+    },
+    {
+     "q": "Person 27 findet den Datenschutz in Deutschland etwas übertrieben.",
+     "answer": true,
+     "explain": "„… etwas übertrieben.“",
+     "t": 687
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv",
+   "instruction_de": "Ergänzen Sie wurde, wurden, worden oder werden.",
+   "instruction_en": "Fill in the passive auxiliary.",
+   "items": [
+    {
+     "q": "Mein Konto ___ letzte Woche gehackt.",
+     "answers": [
+      "wurde"
+     ],
+     "explain": "Präteritum Singular."
+    },
+    {
+     "q": "Meine Daten ___ geklaut.",
+     "answers": [
+      "wurden"
+     ],
+     "explain": "Präteritum Plural."
+    },
+    {
+     "q": "Sie ist um 5000 Euro betrogen ___.",
+     "answers": [
+      "worden"
+     ],
+     "explain": "Perfekt Passiv: ist … worden."
+    },
+    {
+     "q": "Unsere Daten ___ oft an Firmen verkauft. (Präsens)",
+     "answers": [
+      "werden"
+     ],
+     "explain": "Präsens Plural."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "etwas machen lassen",
+   "instruction_de": "Ergänzen Sie die richtige Form von lassen.",
+   "instruction_en": "Fill in lassen.",
+   "items": [
+    {
+     "q": "Viele Deutsche haben ihr Haus verpixeln ___.",
+     "answers": [
+      "lassen"
+     ],
+     "explain": "Perfekt: haben … verpixeln lassen."
+    },
+    {
+     "q": "Ich ___ meine Daten löschen.",
+     "answers": [
+      "lasse"
+     ],
+     "explain": "ich lasse."
+    },
+    {
+     "q": "___ du dein Handy reparieren?",
+     "answers": [
+      "Lässt"
+     ],
+     "explain": "du lässt."
+    },
+    {
+     "q": "Wir ___ das Passwort ändern.",
+     "answers": [
+      "lassen"
+     ],
+     "explain": "wir lassen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "dass-Sätze",
+   "instruction_de": "Ergänzen Sie das Verb am Ende.",
+   "instruction_en": "Put the verb at the end.",
+   "items": [
+    {
+     "q": "Ich möchte nicht, dass Fotos von meinem Kind im Internet ___. (sein)",
+     "answers": [
+      "sind"
+     ],
+     "explain": "Verb am Ende."
+    },
+    {
+     "q": "Er hat gemerkt, dass die Firma keine Ahnung ___. (haben)",
+     "answers": [
+      "hat"
+     ],
+     "explain": "Verb am Ende."
+    },
+    {
+     "q": "Ich glaube, dass nichts umsonst ___. (sein)",
+     "answers": [
+      "ist"
+     ],
+     "explain": "Verb am Ende."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "verpixeln lassen.",
+      "Ich",
+      "mein Haus",
+      "habe"
+     ],
+     "answer": "Ich habe mein Haus verpixeln lassen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "wurde",
+      "Mein Konto",
+      "gehackt.",
+      "gestern"
+     ],
+     "answer": "Mein Konto wurde gestern gehackt.",
+     "alt": [
+      "Gestern wurde mein Konto gehackt."
+     ]
+    },
+    {
+     "words": [
+      "dass",
+      "Ich möchte,",
+      "meine Daten",
+      "gelöscht werden."
+     ],
+     "answer": "Ich möchte, dass meine Daten gelöscht werden.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf den Keks.",
+      "Diese Anrufe",
+      "mir",
+      "gehen"
+     ],
+     "answer": "Diese Anrufe gehen mir auf den Keks.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Redewendungen",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Das muss man nicht so eng nehmen.“",
+     "options": [
+      "Man muss das nicht so ernst nehmen.",
+      "Man muss es festhalten.",
+      "Es ist zu klein."
+     ],
+     "answer": 0,
+     "explain": "eng nehmen = streng / ernst sehen.",
+     "t": 262
+    },
+    {
+     "q": "„Das geht mir auf den Keks.“",
+     "options": [
+      "Das nervt mich.",
+      "Das schmeckt mir.",
+      "Das freut mich."
+     ],
+     "answer": 0,
+     "explain": "= Das nervt mich.",
+     "t": 518
+    },
+    {
+     "q": "„Man muss sich halt nur trauen.“",
+     "options": [
+      "Man muss nur mutig sein.",
+      "Man muss heiraten.",
+      "Man muss vertrauen."
+     ],
+     "answer": 0,
+     "explain": "sich trauen = den Mut haben.",
+     "t": 332
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Sind die Deutschen paranoid?",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie wichtig ist Datenschutz für Sie? Wie schützen Sie Ihre Daten? Ist Datenschutz in Deutschland übertrieben? Benutzen Sie einen dass-Satz und ein Passiv.",
+   "instruction_en": "Write 80–100 words about data protection.",
+   "items": [
+    {
+     "q": "Ihre Meinung, ein Beispiel, ein Fazit."
+    }
+   ],
+   "model": "Für mich spielt Datenschutz eine große Rolle. Ich benutze lange Passwörter und poste keine Fotos von meiner Familie. Vor zwei Jahren wurde das E-Mail-Konto meiner Schwester gehackt, und seitdem bin ich vorsichtiger. Ich zahle meistens mit Karte, weil es praktisch ist, aber ich weiß, dass meine Bank dann alles sieht. Payback-Karten benutze ich nicht, denn nichts ist wirklich umsonst. Ich finde nicht, dass die Deutschen paranoid sind. Im Gegensatz zu anderen Ländern denkt man hier einfach mehr darüber nach, was mit den Daten passiert. Das finde ich eigentlich gut."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Diskutieren Sie: Ist Datenschutz in Deutschland übertrieben? / Discuss: Is data protection in Germany exaggerated?",
+  "prep": [
+   "Notieren Sie zwei Argumente dafür und zwei dagegen.",
+   "Erzählen Sie ein Beispiel (eigene Erfahrung oder aus dem Video).",
+   "Benutzen Sie „Ich finde, dass …“ und „im Gegensatz zu“."
+  ],
+  "starters": [
+   "Ich finde, dass Datenschutz …",
+   "Im Gegensatz zu anderen Ländern …",
+   "Mir wurde einmal …",
+   "Ich habe meine Daten löschen lassen, weil …",
+   "Das muss man nicht so eng nehmen."
+  ],
+  "checklist": [
+   "I gave my opinion with a reason.",
+   "I used one passive sentence.",
+   "I used lassen + infinitive.",
+   "I reacted to the other person's opinion."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was bedeutet „Privatsphäre“?",
+    "a": "privacy"
+   },
+   {
+    "q": "Passiv Präteritum: Mein Konto ___ gehackt.",
+    "a": "wurde"
+   },
+   {
+    "q": "Perfekt: Ich habe mein Haus verpixeln ___.",
+    "a": "lassen"
+   },
+   {
+    "q": "Was ist Phishing?",
+    "a": "ein Versuch, mit falschen Mails/SMS an Daten zu kommen"
+   },
+   {
+    "q": "„auf den Keks gehen“ bedeutet …",
+    "a": "nerven"
+   },
+   {
+    "q": "Gegenteil von „umsonst“ (kostenlos)?",
+    "a": "kostenpflichtig / teuer"
+   },
+   {
+    "q": "Was ist „German Angst“?",
+    "a": "ein Klischee: Deutsche sind vorsichtig und haben oft Angst vor Risiken"
+   }
+  ],
+  "can_do": [
+   "I can talk about how I protect my data.",
+   "I can tell a story about scams or hacking with the Passiv.",
+   "I can say what I have done by others (lassen).",
+   "I can discuss whether data protection is exaggerated."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie schützen Sie Ihre Daten im Internet?",
+   "Zahlen Sie lieber bar oder mit Karte? Warum?",
+   "Hatten Sie schon mal eine schlechte Erfahrung (Phishing, Hacking)?",
+   "Sind die Deutschen paranoid? Was denken Sie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Datenschutz in Deutschland",
+  "text": "Privacy has a special status in Germany. Many people link it to history: both the Nazi regime and the East German Stasi collected huge amounts of data about citizens. In 1983 the Constitutional Court created a 'right to informational self-determination', and the EU's General Data Protection Regulation (DSGVO/GDPR, 2018) was strongly influenced by German ideas. When Google Street View started in Germany in 2010, around 250,000 households asked for their houses to be blurred – and Google stopped updating the German images for years. Germans also still use cash more than many other Europeans, partly for privacy reasons. The English phrase 'German Angst' is used, half-jokingly, for a cautious, worried attitude."
+ }
+}

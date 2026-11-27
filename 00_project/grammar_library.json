@@ -2111,5 +2111,56 @@
    }
   ],
   "first_ep": 22
+ },
+ "lassen_veranlassen": {
+  "title_de": "etwas machen lassen",
+  "title_en": "lassen + infinitive: having something done",
+  "level_note": null,
+  "explanation": "lassen + infinitive means that you do not do something yourself but arrange for someone else to do it: Ich lasse mein Haus verpixeln (Google does it, I ask for it). lassen is conjugated in position 2, the infinitive goes to the end. In the Perfekt, lassen uses the infinitive form, not *gelassen*: Ich habe mein Haus verpixeln lassen.",
+  "table": {
+   "head": [
+    "Zeit",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Präsens",
+     "Ich lasse mein Haus verpixeln."
+    ],
+    [
+     "Präteritum",
+     "Er ließ seine Daten löschen."
+    ],
+    [
+     "Perfekt",
+     "Viele haben ihr Haus verpixeln lassen."
+    ],
+    [
+     "Modalverb",
+     "Ich möchte meine Daten löschen lassen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lasse mein Auto reparieren.",
+   "Sie hat sich die Haare schneiden lassen.",
+   "Wir müssen die Heizung prüfen lassen."
+  ],
+  "pitfall": "Perfekt: Ich habe das Auto reparieren lassen (double infinitive) – NOT *Ich habe das Auto reparieren gelassen*. Also: lassen alone (without another verb) = to leave: Ich lasse mein Handy zu Hause.",
+  "quick_check": [
+   {
+    "q": "Ich ___ mein Handy reparieren. (Präsens)",
+    "a": "lasse"
+   },
+   {
+    "q": "Sie hat ihre Daten löschen ___.",
+    "a": "lassen"
+   },
+   {
+    "q": "Er ___ sich die Haare schneiden. (Präsens)",
+    "a": "lässt"
+   }
+  ],
+  "first_ep": 23
  }
 }
