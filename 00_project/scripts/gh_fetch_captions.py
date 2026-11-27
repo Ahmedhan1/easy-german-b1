@@ -5,6 +5,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "01_sources/captions_raw"); ST = os.path.join(OUT, "_gh_state.json")
 vids = json.load(open(os.path.join(ROOT, "01_sources/playlist_metadata/playlist.json")))["videos"]
 st = json.load(open(ST)) if os.path.exists(ST) else {}
+def ta_fetch(vid):
+    """Fallback: youtube-transcript-api (German manual first, then generated). Saves <id>.yta.json."""
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+        tl = YouTubeTranscriptApi().list(vid)
+        try: t = tl.find_manually_created_transcript(["de"]); kind = "manual"
+        except Exception: t = tl.find_generated_transcript(["de"]); kind = "asr"
+        segs = [{"start": s.start, "dur": s.duration, "text": s.text} for s in t.fetch()]
+        if not segs: return False
+        json.dump({"video_id": vid, "kind": kind, "segments": segs}, open(os.path.join(OUT, vid + ".yta.json"), "w"), ensure_ascii=False)
+        return True
+    except Exception as e:
+        print("  yta:", type(e).__name__, str(e)[:120], flush=True); return False
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else 999; done = blocked = 0
 for v in vids:
     vid = v["video_id"]
@@ -16,6 +29,8 @@ for v in vids:
     err = (r.stderr or "")[-300:]; files = have()
     if any(".de" in f for f in files):
         st[vid] = {"status": "ok", "files": {f: hashlib.sha256(open(os.path.join(OUT, f), "rb").read()).hexdigest() for f in files}}; blocked = 0
+    elif ta_fetch(vid):
+        st[vid] = {"status": "ok", "via": "youtube-transcript-api"}; blocked = 0
     elif "not a bot" in err or "429" in err:
         blocked += 1; st[vid] = {"status": "blocked", "err": err[-150:]}
         print("blocked", vid, flush=True)
