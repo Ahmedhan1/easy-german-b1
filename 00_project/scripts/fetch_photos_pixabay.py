@@ -43,18 +43,22 @@ def work(job):
     hits = search(q) or search(" ".join(q.split()[:3]))
     saved = []
     for k, h in enumerate(hits[:3]):
-        try:
-            pace()
-            req = urllib.request.Request(h["webformatURL"], headers={"User-Agent": "EasyGermanBook/1.0"})
-            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB"); im.thumbnail((900, 900))
-            im.save(CAND / f"{fid}_{k}.jpg", quality=86)
-            saved.append({"k": k, "user": h.get("user", ""), "page": h.get("pageURL", ""), "tags": h.get("tags", "")})
-        except Exception as e: print("download error", fid, k, e, flush=True)
+        for attempt in range(4):
+            try:
+                pace(); time.sleep(1.2)
+                req = urllib.request.Request(h["webformatURL"], headers={"User-Agent": "EasyGermanBook/1.0"})
+                im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB"); im.thumbnail((900, 900))
+                im.save(CAND / f"{fid}_{k}.jpg", quality=86)
+                saved.append({"k": k, "user": h.get("user", ""), "page": h.get("pageURL", ""), "tags": h.get("tags", "")}); break
+            except urllib.error.HTTPError as e:
+                if e.code == 429: print("image rate limit – waiting 30 s", flush=True); time.sleep(30); continue
+                print("download error", fid, k, e, flush=True); break
+            except Exception as e: print("download error", fid, k, e, flush=True); break
     with lock:
         db[fid] = saved; n += 1
         if n % 10 == 0:
             DB.write_text(json.dumps(db, indent=1)); print(f"{len([x for x in db.values() if x])}/{len(jobs)} items", flush=True)
-todo = [j for j in jobs if not db.get(j[0])]
+todo = [j for j in jobs if len(db.get(j[0]) or []) < 2]
 for j in todo: work(j)          # sequential, one request at a time
 DB.write_text(json.dumps(db, indent=1))
 print("done:", len([x for x in db.values() if x]), "of", len(jobs), "items have candidates", flush=True)

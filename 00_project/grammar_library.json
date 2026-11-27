@@ -2456,5 +2456,60 @@
    }
   ],
   "first_ep": 27
+ },
+ "es_wetter": {
+  "title_de": "Das unpersönliche „es“: Wetter und Gefühle",
+  "title_en": "Impersonal 'es' with weather verbs and sensations",
+  "level_note": null,
+  "explanation": "Weather verbs only have the subject es: es regnet, es schneit, es hagelt, es donnert, es blitzt. Also with sein/werden + adjective: es ist kalt, es wird warm, es ist hell. When another element stands in position 1, es moves after the verb: Gestern hat es geschneit. With mir/dir: Mir ist kalt (I feel cold) – here es disappears: Mir ist kalt, NOT *Ich bin kalt*.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "es + Wetterverb",
+     "Es schneit. Es hat geregnet."
+    ],
+    [
+     "es ist / wird + Adjektiv",
+     "Es ist kalt. Ab null Grad wird es richtig kalt."
+    ],
+    [
+     "es gibt + Akk.",
+     "In Berlin gibt es einen langen Sommer."
+    ],
+    [
+     "mir / dir ist + Adj.",
+     "Mir ist kalt. Ist dir warm?"
+    ],
+    [
+     "Inversion",
+     "Gestern hat es geschneit."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Morgen soll es regnen.",
+   "Im Winter wird es früh dunkel.",
+   "Mir ist zu warm – kann ich das Fenster öffnen?"
+  ],
+  "pitfall": "Ich bin kalt means 'I am a cold person' (unfriendly)! Say: Mir ist kalt. And: es must not be left out in normal word order: Es regnet (not *Regnet*), but: Heute regnet es.",
+  "quick_check": [
+   {
+    "q": "Gestern hat ___ geschneit.",
+    "a": "es"
+   },
+   {
+    "q": "___ ist kalt. (I feel cold)",
+    "a": "Mir"
+   },
+   {
+    "q": "Im Sommer wird ___ spät dunkel.",
+    "a": "es"
+   }
+  ],
+  "first_ep": 28
  }
 }

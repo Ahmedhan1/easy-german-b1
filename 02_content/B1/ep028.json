@@ -1,0 +1,1791 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 28,
+ "video_id": "K09knvYldj4",
+ "video_title": "The Weather in Germany | Easy German 177",
+ "duration_s": 493,
+ "title_de": "Wie ist das Wetter?",
+ "title_en": "Weather and seasons in Germany",
+ "hook": "On a sunny but freezing January day in Berlin, Nicole from Peru and Jamie from Cape Town ask Berliners about the weather: What counts as cold? What is their dream weather? And why is Münster rainier than Berlin?",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann das Wetter beschreiben.",
+   "en": "I can describe the weather."
+  },
+  {
+   "de": "Ich kann sagen, was ich als warm oder kalt empfinde.",
+   "en": "I can say what I feel is warm or cold."
+  },
+  {
+   "de": "Ich kann mein Traumwetter und meine Lieblingsjahreszeit beschreiben.",
+   "en": "I can describe my dream weather and favourite season."
+  },
+  {
+   "de": "Ich kann das Wetter in zwei Regionen vergleichen.",
+   "en": "I can compare the weather in two regions."
+  },
+  {
+   "de": "Ich kann „es“ und „mir ist kalt“ richtig benutzen.",
+   "en": "I can use impersonal es and 'mir ist kalt' correctly."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über das Wetter sprechen",
+   "Vorlieben ausdrücken",
+   "Regionen vergleichen"
+  ],
+  "wortschatz": [
+   "Wetter und Temperatur",
+   "Jahreszeiten",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "unpersönliches es: es schneit, mir ist kalt",
+   "Konjunktiv II: Es könnte kälter sein",
+   "Vergleiche: wärmer als, so warm wie"
+  ],
+  "aussprache": [
+   "Grad, minus, Celsius – Zahlen und Temperaturen"
+  ],
+  "landeskunde": "Klima und Wetter in Deutschland",
+  "film": "The Weather in Germany"
+ },
+ "meet_episode": {
+  "intro": "In an early Easy German episode, the hosts welcome Nicole from Peru and Jamie from Cape Town, who find German winter 'far too cold'. The two then ask people in Berlin how they like today's weather, what a cold temperature is for them, what their dream weather is and how German summers are.",
+  "speakers": [
+   "Nicole",
+   "Jamie"
+  ],
+  "format": "Older episode; two guests interview people in winter. Some answers are unclear in the captions.",
+  "before_watch": [
+   "What is the weather like in your country in January?",
+   "What temperature is 'cold' for you?",
+   "What is your favourite season?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where do the two guests come from?",
+     "options": [
+      "Peru and South Africa",
+      "Spain and Italy",
+      "Canada and the USA"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the weather like on the day of filming?",
+     "options": [
+      "Cold, sunny, a little snow",
+      "Hot and sunny",
+      "Rainy and warm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do the guests think about the weather?",
+     "options": [
+      "It is too cold.",
+      "It is perfect.",
+      "It is too hot."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What would Person 7 like?",
+     "options": [
+      "It could be colder so the snow stays.",
+      "It could be warmer.",
+      "No snow at all."
+     ],
+     "answer": 0,
+     "t": 145
+    },
+    {
+     "q": "What is Person 14's dream weather?",
+     "options": [
+      "30 degrees in the sun",
+      "20 degrees",
+      "Snow"
+     ],
+     "answer": 0,
+     "t": 211
+    },
+    {
+     "q": "Why does Person 17 like Berlin's climate?",
+     "options": [
+      "It is continental: warmer summers, colder winters.",
+      "It never rains.",
+      "It is always mild."
+     ],
+     "answer": 0,
+     "t": 264
+    },
+    {
+     "q": "Which season does Person 21 like best?",
+     "options": [
+      "Autumn",
+      "Spring",
+      "Winter"
+     ],
+     "answer": 0,
+     "t": 309
+    },
+    {
+     "q": "Why is Nicole not surprised?",
+     "options": [
+      "Her family lives in Austria.",
+      "She has lived in Berlin for years.",
+      "She read about it."
+     ],
+     "answer": 0,
+     "t": 417
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 27,
+   "speaker": "Host",
+   "text": "Hallo Leute, herzlich willkommen zurück bei einer neuen Episode! Bei uns sind heute Nicole aus Peru und Jamie aus Kapstadt in Südafrika zu Besuch. Ich wollte euch mal fragen: Wie findet ihr eigentlich das Wetter in Deutschland?"
+  },
+  {
+   "id": "s002",
+   "t": 40,
+   "speaker": "Nicole",
+   "text": "Viel zu kalt. Das ist viel zu kalt für mich."
+  },
+  {
+   "id": "s003",
+   "t": 44,
+   "speaker": "Host",
+   "text": "Wie findest du das Wetter?"
+  },
+  {
+   "id": "s004",
+   "t": 45,
+   "speaker": "Jamie",
+   "text": "Verrückt. Verrücktes Wetter. Es ist zu kalt für mich. Zum Beispiel: Für mich ist Winter 17 Grad oder so."
+  },
+  {
+   "id": "s005",
+   "t": 53,
+   "speaker": "Host",
+   "text": "Ja, für uns ist heute ein ganz normaler Wintertag hier im Januar in Berlin. Deswegen haben wir uns gedacht, weil die beiden bei uns sind, machen wir heute mal ein Thema zum Wetter. Das haben wir noch nie gemacht."
+  },
+  {
+   "id": "s006",
+   "t": 64,
+   "speaker": "Host",
+   "text": "Und die beiden werden heute mal Menschen in Berlin fragen, wie das Wetter in Deutschland ist, wie es im Sommer ist, wie es im Winter ist, was sie als warm und was sie als kalt empfinden. Fangen wir mal an!"
+  },
+  {
+   "id": "s007",
+   "t": 81,
+   "speaker": "Interview",
+   "text": "Hallo! Wie gefällt dir das Wetter heute?"
+  },
+  {
+   "id": "s008",
+   "t": 86,
+   "speaker": "Person 1",
+   "text": "Sehr gut, aber auch sehr schlecht. Es ist so schön, aber es ist arschkalt.",
+   "flag": "unclear",
+   "note": "Vulgar colloquial intensifier, kept as spoken"
+  },
+  {
+   "id": "s009",
+   "t": 93,
+   "speaker": "Person 2",
+   "text": "Am Anfang hat es mir gut gefallen, weil es sonnig war und man noch so ein bisschen Schnee gesehen hat. Aber jetzt ist es einfach nur kalt. Also nicht so gut."
+  },
+  {
+   "id": "s010",
+   "t": 103,
+   "speaker": "Person 3",
+   "text": "Es ist wunderschön, weil hinter den Wolken die Sonne scheint. Schön kalt, frisch, sonnig. Die Sonne scheint."
+  },
+  {
+   "id": "s011",
+   "t": 115,
+   "speaker": "Person 4",
+   "text": "Es ist kalt, aber die Sonne scheint. Also ich mag es. Ich glaube, gestern hat es auch geschneit, aber heute ist es auf dem Boden geblieben. Und na ja, normalerweise mag ich keinen Winter, aber so mit Sonne und Schnee, ja, das geht schon."
+  },
+  {
+   "id": "s012",
+   "t": 135,
+   "speaker": "Person 5",
+   "text": "Ist kalt. Ich bin der Sommermensch, auf jeden Fall."
+  },
+  {
+   "id": "s013",
+   "t": 139,
+   "speaker": "Person 6",
+   "text": "Sehr gut. Ich bin froh, dass es endlich schneit. Das ist angenehm kalt."
+  },
+  {
+   "id": "s014",
+   "t": 145,
+   "speaker": "Person 7",
+   "text": "Das Wetter heute ist toll. Aber es könnte noch ein bisschen kälter sein, dann würde der Schnee liegen bleiben.",
+   "flag": "unclear",
+   "note": "ASR: 'aber es könnte noch ein bisschen sein' – 'kälter' added from context"
+  },
+  {
+   "id": "s015",
+   "t": 152,
+   "speaker": "Interview",
+   "text": "Und was ist für dich eine kalte Temperatur?"
+  },
+  {
+   "id": "s016",
+   "t": 159,
+   "speaker": "Person 8",
+   "text": "Jetzt. Jetzt ist es minus, schon."
+  },
+  {
+   "id": "s017",
+   "t": 162,
+   "speaker": "Person 9",
+   "text": "Ja, also minus, ab null Grad wird es richtig kalt."
+  },
+  {
+   "id": "s018",
+   "t": 168,
+   "speaker": "Person 10",
+   "text": "Ich war noch nie in Kanada, aber ich würde sagen: Minus zehn ist für mich kalt.",
+   "flag": "unclear",
+   "note": "ASR: 'minus ze ist'"
+  },
+  {
+   "id": "s019",
+   "t": 176,
+   "speaker": "Person 11",
+   "text": "Alles unter zehn Grad, das ist Kälte."
+  },
+  {
+   "id": "s020",
+   "t": 180,
+   "speaker": "Person 12",
+   "text": "Also am schönsten finde ich es, wenn es so eine klare, frische Luft ist, also, wie soll ich sagen, so beißend kalt, durchdringend kalt, so wie jetzt.",
+   "flag": "unclear",
+   "note": "ASR: 'beißen kalt durchdringlich kalt'"
+  },
+  {
+   "id": "s021",
+   "t": 193,
+   "speaker": "Person 12",
+   "text": "Aber es geht noch kälter in Deutschland. Es kann manchmal auch minus zehn Grad sein oder mehr. Dann ist es noch kälter."
+  },
+  {
+   "id": "s022",
+   "t": 203,
+   "speaker": "Interview",
+   "text": "Und was ist dein Traumwetter?"
+  },
+  {
+   "id": "s023",
+   "t": 205,
+   "speaker": "Person 13",
+   "text": "20 Grad und Sonnenschein."
+  },
+  {
+   "id": "s024",
+   "t": 208,
+   "speaker": "Interview",
+   "text": "20 Grad, okay. Und für dich?"
+  },
+  {
+   "id": "s025",
+   "t": 211,
+   "speaker": "Person 14",
+   "text": "Noch wärmer! So, dass ich schwitze. Ich liebe Schwitzen. 30 Grad in der Sonne."
+  },
+  {
+   "id": "s026",
+   "t": 220,
+   "speaker": "Interview",
+   "text": "Okay. Also am Strand oder hier?"
+  },
+  {
+   "id": "s027",
+   "t": 224,
+   "speaker": "Person 14",
+   "text": "Strand, auch hier. Aber generell warm."
+  },
+  {
+   "id": "s028",
+   "t": 227,
+   "speaker": "Person 15",
+   "text": "Was warm für mich ist: über 25 Grad brauche ich schon. Deswegen fliege ich meistens im Januar, Februar irgendwohin, wo Traumwetter ist.",
+   "flag": "unclear",
+   "note": "ASR: 'deswegen muss ich wechseln meistens fliege ich auch dann über Januar Februar meistens irgendwo ins'"
+  },
+  {
+   "id": "s029",
+   "t": 243,
+   "speaker": "Person 16",
+   "text": "Mein Traumwetter ist so 27 Grad, Sonne, leichter Wind."
+  },
+  {
+   "id": "s030",
+   "t": 252,
+   "speaker": "Person 17",
+   "text": "Der Sommer in Deutschland ist so unterschiedlich. Also da, wo ich herkomme, in Münster, gibt es manchmal gar keinen richtigen Sommer. Es ist vielleicht einen Monat warm, und der Rest ist so geht so."
+  },
+  {
+   "id": "s031",
+   "t": 264,
+   "speaker": "Person 17",
+   "text": "Aber hier in Berlin gibt es einen sehr langen Sommer, und es gibt ein mehr kontinentales Klima. Das heißt, im Sommer ist es wärmer und im Winter ist es kälter, und das gefällt mir sehr gut. Es gibt halt Sommer oder Winter. In Münster kann es manchmal im Dezember genauso aussehen wie im Juni."
+  },
+  {
+   "id": "s032",
+   "t": 283,
+   "speaker": "Person 18",
+   "text": "Mein Traumwetter sind 20 bis 25 Grad, Sonne, ohne Wind und ohne Regen."
+  },
+  {
+   "id": "s033",
+   "t": 292,
+   "speaker": "Person 19",
+   "text": "Mein Traumwetter sind so 20 Grad plus Sonne. Das reicht mir schon. Kein Regen, ja."
+  },
+  {
+   "id": "s034",
+   "t": 303,
+   "speaker": "Person 20",
+   "text": "Es müssen keine 30 sein. So 20 Grad sind nett. Frühlingswetter.",
+   "flag": "unclear",
+   "note": "ASR: 'ja ja es müssen keine so 20° sind nett'"
+  },
+  {
+   "id": "s035",
+   "t": 309,
+   "speaker": "Person 21",
+   "text": "Traumwetter: Ich mag den Herbst eigentlich am meisten. Ja, auch sonnig, aber halt auch so ein bisschen frischer, nicht so warm wie der Sommer. Gerade ist es mir ein bisschen zu kalt."
+  },
+  {
+   "id": "s036",
+   "t": 321,
+   "speaker": "Person 22",
+   "text": "Jeden Tag gemütliche 20 Grad. Also dann hat man nicht das zu Kalte und das zu Warme. Also zu warm mag ich auch nicht, und zu kalt ist auch nicht schön. Mittelmaß."
+  },
+  {
+   "id": "s037",
+   "t": 332,
+   "speaker": "Interview",
+   "text": "Und magst du den Schnee so sehr?"
+  },
+  {
+   "id": "s038",
+   "t": 336,
+   "speaker": "Person 22",
+   "text": "Nee, zu kalt. Ja, und er liegt im Weg."
+  },
+  {
+   "id": "s039",
+   "t": 340,
+   "speaker": "Interview",
+   "text": "Und wann habt ihr Regen?"
+  },
+  {
+   "id": "s040",
+   "t": 342,
+   "speaker": "Person 17",
+   "text": "Regen haben wir immer. Das ist nicht so gut. Aber es kommt auch drauf an, wo man ist. Zum Beispiel in Norddeutschland und in Westdeutschland hat man mehr Regen. In Berlin habe ich das Gefühl, regnet es weniger als in Münster. Und in Süddeutschland, oder auch zum Beispiel in Köln, ist es auch sonniger als in Hamburg zum Beispiel."
+  },
+  {
+   "id": "s041",
+   "t": 363,
+   "speaker": "Interview",
+   "text": "Und was ist dein Traumwetter?"
+  },
+  {
+   "id": "s042",
+   "t": 366,
+   "speaker": "Person 23",
+   "text": "Am liebsten eigentlich richtig warm, mit Sonne und allem."
+  },
+  {
+   "id": "s043",
+   "t": 370,
+   "speaker": "Interview",
+   "text": "Und was ist die beste Jahreszeit für dich?"
+  },
+  {
+   "id": "s044",
+   "t": 374,
+   "speaker": "Person 23",
+   "text": "Sommer. Ja, wenn es lange hell ist und man viel draußen sein kann."
+  },
+  {
+   "id": "s045",
+   "t": 378,
+   "speaker": "Interview",
+   "text": "Und in Deutschland: Wie ist der Sommer normalerweise?"
+  },
+  {
+   "id": "s046",
+   "t": 384,
+   "speaker": "Person 24",
+   "text": "Unterschiedlich. Manchmal richtig warm, manchmal nicht. Immer durchwachsen irgendwie. Es kommt drauf an."
+  },
+  {
+   "id": "s047",
+   "t": 388,
+   "speaker": "Person 25",
+   "text": "Im Winter gibt es Schnee und es ist kalt, und im Sommer ist es warm und sonnig."
+  },
+  {
+   "id": "s048",
+   "t": 394,
+   "speaker": "Interview",
+   "text": "Also beides gefällt dir?"
+  },
+  {
+   "id": "s049",
+   "t": 396,
+   "speaker": "Person 25",
+   "text": "Ja, beides gefällt mir, genau."
+  },
+  {
+   "id": "s050",
+   "t": 398,
+   "speaker": "Host",
+   "text": "Ja, das war's schon mit unserer Episode für heute. Jetzt frage ich euch mal: Fandet ihr die Antworten überraschend?"
+  },
+  {
+   "id": "s051",
+   "t": 405,
+   "speaker": "Jamie",
+   "text": "Ja. Ich kann nicht so leben, aber für alle ist es normal.",
+   "flag": "unclear",
+   "note": "ASR: 'ich kann nicht das U leben'"
+  },
+  {
+   "id": "s052",
+   "t": 410,
+   "speaker": "Host",
+   "text": "Du findest es zu kalt hier."
+  },
+  {
+   "id": "s053",
+   "t": 413,
+   "speaker": "Jamie",
+   "text": "Super kalt."
+  },
+  {
+   "id": "s054",
+   "t": 413,
+   "speaker": "Host",
+   "text": "Und warst du auch überrascht von den Antworten?"
+  },
+  {
+   "id": "s055",
+   "t": 417,
+   "speaker": "Nicole",
+   "text": "Nein, nicht so überrascht, weil meine Familie in Europa wohnt, in Österreich. Und für sie ist das Wetter nicht so kalt, und sie sagen immer, auch wenn es schneit, ist es nicht so kalt für sie. Also ja, das habe ich erwartet."
+  },
+  {
+   "id": "s056",
+   "t": 431,
+   "speaker": "Host",
+   "text": "Und du persönlich: Findest du es kalt oder nicht?"
+  },
+  {
+   "id": "s057",
+   "t": 433,
+   "speaker": "Nicole",
+   "text": "Für mich ist es sehr kalt. Der Schnee ist sehr schön, aber das ist viel zu kalt für mich."
+  },
+  {
+   "id": "s058",
+   "t": 440,
+   "speaker": "Jamie",
+   "text": "Für mich sind auch 15 Grad sehr kalt."
+  },
+  {
+   "id": "s059",
+   "t": 443,
+   "speaker": "Host",
+   "text": "Also nein, das geht nicht! Wir in Deutschland freuen uns schon auf 15 Grad."
+  },
+  {
+   "id": "s060",
+   "t": 449,
+   "speaker": "Host",
+   "text": "Und jetzt wollen wir mal von euch wissen, wie das Wetter in eurem Land ist. Benutzt mal die Vokabeln, die ihr heute gehört habt. Schreibt uns in die Kommentare: Wie ist euer Wetter? Was ist für euch warm, was ist für euch kalt? Was ist euer Traumwetter?"
+  },
+  {
+   "id": "s061",
+   "t": 464,
+   "speaker": "Host",
+   "text": "Und wenn ihr Lust habt, zu der Episode heute noch Übungen zu machen, dann werdet unbedingt ein Patron bei Easy German. Dort könnt ihr nämlich Übungen bekommen und auch die Texte zu den Episoden. Danke, dass ihr hier wart! Und viel Spaß noch im Winter!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(0:00–0:25)",
+   "edited": "(omitted)",
+   "reason": "Unclear studio banter before the greeting is not printed",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Caption quality: older episode with weaker ASR; unclear words are flagged, nothing invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 29,
+   "asr": "Jamie aus kppstadt",
+   "edited": "Jamie aus Kapstadt",
+   "reason": "Cape Town",
+   "confidence": "high"
+  },
+  {
+   "t": 90,
+   "asr": "es ist arschkalt",
+   "edited": "es ist arschkalt",
+   "reason": "Vulgar intensifier kept and explained",
+   "confidence": "high"
+  },
+  {
+   "t": 226,
+   "asr": "über 25 bra ich schon",
+   "edited": "über 25 Grad brauche ich schon",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 269,
+   "asr": "kontinental eres Klima",
+   "edited": "ein mehr kontinentales Klima",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 483,
+   "asr": "hallo hallo ja ich KNE aus den USA oh cool",
+   "edited": "(omitted)",
+   "reason": "Outtake after the outro not printed",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "verrückt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "crazy",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Verrückt. Verrücktes Wetter.",
+    "t": 45
+   },
+   "example_new": "Das Wetter im April ist total verrückt."
+  },
+  {
+   "id": "v02",
+   "de": "empfinden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to feel, to perceive",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "was sie als warm und was sie als kalt empfinden",
+    "t": 64
+   },
+   "example_new": "Ich empfinde 15 Grad als kalt.",
+   "forms": "empfindet – hat empfunden",
+   "note": "etwas als … empfinden"
+  },
+  {
+   "id": "v03",
+   "de": "sonnig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sunny",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "weil es sonnig war",
+    "t": 93
+   },
+   "example_new": "Morgen wird es sonnig und warm.",
+   "note": "die Sonne scheint"
+  },
+  {
+   "id": "v04",
+   "de": "Wolke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wolken",
+   "en": "cloud",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "weil hinter den Wolken die Sonne scheint",
+    "t": 103
+   },
+   "example_new": "Heute ist keine Wolke am Himmel.",
+   "note": "bewölkt = cloudy"
+  },
+  {
+   "id": "v05",
+   "de": "schneien",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to snow",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Ich glaube, gestern hat es auch geschneit",
+    "t": 115
+   },
+   "example_new": "Im Winter schneit es oft in den Alpen.",
+   "forms": "es schneit – es hat geschneit",
+   "note": "der Schnee"
+  },
+  {
+   "id": "v06",
+   "de": "angenehm",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "pleasant",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Das ist angenehm kalt.",
+    "t": 139
+   },
+   "example_new": "Heute ist es angenehm warm.",
+   "note": "Gegenteil: unangenehm"
+  },
+  {
+   "id": "v07",
+   "de": "liegen bleiben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to settle, to stay (on the ground)",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "dann würde der Schnee liegen bleiben",
+    "t": 145
+   },
+   "example_new": "Der Schnee bleibt heute nicht liegen.",
+   "forms": "bleibt liegen – ist liegen geblieben"
+  },
+  {
+   "id": "v08",
+   "de": "Temperatur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Temperaturen",
+   "en": "temperature",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Und was ist für dich eine kalte Temperatur?",
+    "t": 152
+   },
+   "example_new": "Die Temperatur fällt heute Nacht unter null.",
+   "collocation": "Die Temperatur steigt / fällt."
+  },
+  {
+   "id": "v09",
+   "de": "Kälte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "cold(ness)",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Alles unter zehn Grad, das ist Kälte.",
+    "t": 176
+   },
+   "example_new": "Ich hasse die Kälte im Winter.",
+   "note": "die Hitze = heat; die Wärme = warmth"
+  },
+  {
+   "id": "v10",
+   "de": "frisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "fresh, cool, chilly",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Schön kalt, frisch, sonnig.",
+    "t": 103
+   },
+   "example_new": "Heute Morgen ist es ganz schön frisch.",
+   "note": "about weather: a bit cold"
+  },
+  {
+   "id": "v11",
+   "de": "beißend",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "biting, bitter (cold)",
+   "level": "extra",
+   "group": "Wetter",
+   "example_video": {
+    "text": "so beißend kalt, durchdringend kalt",
+    "t": 180
+   },
+   "example_new": "Draußen weht ein beißender Wind."
+  },
+  {
+   "id": "v12",
+   "de": "Traumwetter",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "perfect weather",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Und was ist dein Traumwetter?",
+    "t": 203
+   },
+   "example_new": "Am Wochenende hatten wir Traumwetter."
+  },
+  {
+   "id": "v13",
+   "de": "schwitzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to sweat",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "So, dass ich schwitze.",
+    "t": 211
+   },
+   "example_new": "Im Sommer schwitze ich viel.",
+   "forms": "schwitzt – hat geschwitzt"
+  },
+  {
+   "id": "v14",
+   "de": "Strand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Strände",
+   "en": "beach",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Also am Strand oder hier?",
+    "t": 220
+   },
+   "example_new": "Wir liegen den ganzen Tag am Strand."
+  },
+  {
+   "id": "v15",
+   "de": "leicht",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "light, easy",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "27 Grad, Sonne, leichter Wind",
+    "t": 243
+   },
+   "example_new": "Es weht ein leichter Wind.",
+   "note": "also: easy"
+  },
+  {
+   "id": "v16",
+   "de": "unterschiedlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "different, varying",
+   "level": "core",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "Der Sommer in Deutschland ist so unterschiedlich.",
+    "t": 252
+   },
+   "example_new": "Die Preise sind sehr unterschiedlich."
+  },
+  {
+   "id": "v17",
+   "de": "Klima",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Klimata / Klimas",
+   "en": "climate",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "es gibt ein mehr kontinentales Klima",
+    "t": 264
+   },
+   "example_new": "Das Klima in Spanien ist trocken und heiß.",
+   "note": "der Klimawandel = climate change"
+  },
+  {
+   "id": "v18",
+   "de": "Regen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "rain",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Sonne, ohne Wind und ohne Regen",
+    "t": 283
+   },
+   "example_new": "Morgen gibt es viel Regen.",
+   "note": "es regnet; regnerisch = rainy"
+  },
+  {
+   "id": "v19",
+   "de": "Wind",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Winde",
+   "en": "wind",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Sonne, ohne Wind und ohne Regen",
+    "t": 283
+   },
+   "example_new": "Heute ist es sehr windig.",
+   "note": "windig = windy"
+  },
+  {
+   "id": "v20",
+   "de": "Herbst",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Herbste",
+   "en": "autumn",
+   "level": "core",
+   "group": "Jahreszeiten",
+   "example_video": {
+    "text": "Ich mag den Herbst eigentlich am meisten.",
+    "t": 309
+   },
+   "example_new": "Im Herbst fallen die Blätter.",
+   "note": "der Frühling, der Sommer, der Winter"
+  },
+  {
+   "id": "v21",
+   "de": "Mittelmaß",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "the middle, average",
+   "level": "extra",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "Mittelmaß.",
+    "t": 321
+   },
+   "example_new": "Sein Deutsch ist Mittelmaß.",
+   "note": "often negative: mediocre"
+  },
+  {
+   "id": "v22",
+   "de": "im Weg liegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be in the way",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Ja, und er liegt im Weg.",
+    "t": 336
+   },
+   "example_new": "Deine Schuhe liegen im Weg!"
+  },
+  {
+   "id": "v23",
+   "de": "es kommt darauf an",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "it depends",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Aber es kommt auch drauf an, wo man ist.",
+    "t": 342
+   },
+   "example_new": "Kommst du mit? – Es kommt darauf an, wie das Wetter ist.",
+   "note": "spoken: drauf"
+  },
+  {
+   "id": "v24",
+   "de": "Jahreszeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Jahreszeiten",
+   "en": "season",
+   "level": "core",
+   "group": "Jahreszeiten",
+   "example_video": {
+    "text": "Und was ist die beste Jahreszeit für dich?",
+    "t": 370
+   },
+   "example_new": "Der Herbst ist meine liebste Jahreszeit."
+  },
+  {
+   "id": "v25",
+   "de": "hell",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "light, bright",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "wenn es lange hell ist",
+    "t": 374
+   },
+   "example_new": "Im Sommer ist es bis 22 Uhr hell.",
+   "note": "Gegenteil: dunkel"
+  },
+  {
+   "id": "v26",
+   "de": "durchwachsen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "mixed (weather), so-so",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Immer durchwachsen irgendwie.",
+    "t": 384
+   },
+   "example_new": "Das Wetter war im Urlaub eher durchwachsen.",
+   "note": "mix of sun and rain"
+  },
+  {
+   "id": "v27",
+   "de": "überrascht",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "surprised",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und warst du auch überrascht von den Antworten?",
+    "t": 413
+   },
+   "example_new": "Ich war überrascht, wie kalt es war.",
+   "note": "überraschend = surprising"
+  },
+  {
+   "id": "v28",
+   "de": "erwarten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to expect",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Also ja, das habe ich erwartet.",
+    "t": 417
+   },
+   "example_new": "Ich habe mehr Sonne erwartet.",
+   "forms": "erwartet – hat erwartet",
+   "note": "die Erwartung"
+  }
+ ],
+ "vocab_map": {
+  "title": "Das Wetter",
+  "groups": [
+   {
+    "label": "Wetter",
+    "items": [
+     "sonnig",
+     "die Wolke",
+     "schneien",
+     "der Regen",
+     "der Wind",
+     "frisch",
+     "durchwachsen",
+     "liegen bleiben"
+    ]
+   },
+   {
+    "label": "Temperatur",
+    "items": [
+     "die Temperatur",
+     "die Kälte",
+     "beißend",
+     "angenehm",
+     "schwitzen",
+     "hell"
+    ]
+   },
+   {
+    "label": "Jahreszeiten und Klima",
+    "items": [
+     "der Herbst",
+     "die Jahreszeit",
+     "das Klima",
+     "das Traumwetter",
+     "der Strand",
+     "leicht"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "verrückt",
+     "empfinden",
+     "unterschiedlich",
+     "das Mittelmaß",
+     "im Weg liegen",
+     "es kommt darauf an",
+     "überrascht",
+     "erwarten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Das unpersönliche „es“: Wetter und Gefühle",
+   "title_en": "Impersonal 'es' with weather verbs and sensations",
+   "level_note": null,
+   "explanation": "Weather verbs only have the subject es: es regnet, es schneit, es hagelt, es donnert, es blitzt. Also with sein/werden + adjective: es ist kalt, es wird warm, es ist hell. When another element stands in position 1, es moves after the verb: Gestern hat es geschneit. With mir/dir: Mir ist kalt (I feel cold) – here es disappears: Mir ist kalt, NOT *Ich bin kalt*.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "es + Wetterverb",
+      "Es schneit. Es hat geregnet."
+     ],
+     [
+      "es ist / wird + Adjektiv",
+      "Es ist kalt. Ab null Grad wird es richtig kalt."
+     ],
+     [
+      "es gibt + Akk.",
+      "In Berlin gibt es einen langen Sommer."
+     ],
+     [
+      "mir / dir ist + Adj.",
+      "Mir ist kalt. Ist dir warm?"
+     ],
+     [
+      "Inversion",
+      "Gestern hat es geschneit."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich glaube, gestern hat es auch geschneit",
+     "t": 115
+    },
+    {
+     "text": "Ich bin froh, dass es endlich schneit.",
+     "t": 139
+    },
+    {
+     "text": "Es ist kalt, aber die Sonne scheint.",
+     "t": 115
+    }
+   ],
+   "examples_new": [
+    "Morgen soll es regnen.",
+    "Im Winter wird es früh dunkel.",
+    "Mir ist zu warm – kann ich das Fenster öffnen?"
+   ],
+   "pitfall": "Ich bin kalt means 'I am a cold person' (unfriendly)! Say: Mir ist kalt. And: es must not be left out in normal word order: Es regnet (not *Regnet*), but: Heute regnet es.",
+   "quick_check": [
+    {
+     "q": "Gestern hat ___ geschneit.",
+     "a": "es"
+    },
+    {
+     "q": "___ ist kalt. (I feel cold)",
+     "a": "Mir"
+    },
+    {
+     "q": "Im Sommer wird ___ spät dunkel.",
+     "a": "es"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Review: Konjunktiv II – Es könnte kälter sein",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Here the Konjunktiv II expresses a wish about the weather (es könnte kälter sein) and a polite, careful opinion (ich würde sagen …).",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Es könnte wärmer sein.",
+    "Wenn es schneien würde, würden wir Ski fahren.",
+    "Bei 30 Grad würde ich am liebsten im See schwimmen."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Aber es könnte noch ein bisschen kälter sein, dann würde der Schnee liegen bleiben.",
+     "t": 145
+    },
+    {
+     "text": "Ich war noch nie in Kanada, aber ich würde sagen: Minus zehn ist für mich kalt.",
+     "t": 168
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Review: wärmer als, nicht so warm wie",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. Equality: (genau)so + adjective + wie; inequality: comparative + als. Weather comparatives: wärmer, kälter (with umlaut), sonniger, mehr / weniger Regen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "In Hamburg regnet es mehr als in München.",
+    "Der Herbst ist nicht so warm wie der Sommer.",
+    "Heute ist es genauso kalt wie gestern."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "In Berlin habe ich das Gefühl, regnet es weniger als in Münster.",
+     "t": 342
+    },
+    {
+     "text": "nicht so warm wie der Sommer",
+     "t": 309
+    },
+    {
+     "text": "im Sommer ist es wärmer und im Winter ist es kälter",
+     "t": 264
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Grad, minus, Celsius – Temperaturen sprechen",
+  "explanation": "Germans give temperatures in degrees Celsius: 20 Grad (zwanzig Grad), minus 10 Grad, null Grad. Grad does not take a plural -e. Note: 'Es sind 25 Grad' (plural verb) and 'Es ist ein Grad'. Decimal comma: 2,5 Grad = zwei Komma fünf Grad.",
+  "items": [
+   {
+    "de": "minus zehn Grad",
+    "note": "-10 °C"
+   },
+   {
+    "de": "null Grad",
+    "note": "0 °C – Gefrierpunkt"
+   },
+   {
+    "de": "siebenundzwanzig Grad",
+    "note": "27 °C"
+   },
+   {
+    "de": "Es sind 30 Grad im Schatten.",
+    "note": "in the shade"
+   }
+  ],
+  "task": "Sagen Sie das Wetter in Ihrer Stadt heute: „Heute sind es … Grad, und es …“"
+ },
+ "real_life": [
+  {
+   "title": "Small Talk an der Bushaltestelle",
+   "context": "Zwei Nachbarn warten auf den Bus. / Two neighbours at the bus stop.",
+   "lines": [
+    {
+     "speaker": "Herr Klein",
+     "text": "Kalt heute, oder?"
+    },
+    {
+     "speaker": "Frau Yilmaz",
+     "text": "Ja, minus fünf Grad! Mir ist richtig kalt."
+    },
+    {
+     "speaker": "Herr Klein",
+     "text": "Aber immerhin scheint die Sonne. Und morgen soll es schneien."
+    },
+    {
+     "speaker": "Frau Yilmaz",
+     "text": "Schön! Wenn der Schnee liegen bleibt, gehe ich mit den Kindern rodeln."
+    }
+   ]
+  },
+  {
+   "title": "Urlaubsplanung",
+   "context": "Ein Paar plant den Urlaub. / A couple plans a holiday.",
+   "lines": [
+    {
+     "speaker": "Ben",
+     "text": "Wohin fahren wir im Februar? Ich brauche Sonne!"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Auf den Kanaren sind es im Februar etwa 22 Grad. Das ist mein Traumwetter."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Perfekt. Wärmer als hier ist es überall."
+    },
+    {
+     "speaker": "Mia",
+     "text": "Stimmt. Dann buchen wir!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wetterwörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "sonnig",
+     "sunny"
+    ],
+    [
+     "die Wolke",
+     "cloud"
+    ],
+    [
+     "schneien",
+     "to snow"
+    ],
+    [
+     "die Kälte",
+     "cold(ness)"
+    ],
+    [
+     "schwitzen",
+     "to sweat"
+    ],
+    [
+     "der Herbst",
+     "autumn"
+    ],
+    [
+     "durchwachsen",
+     "mixed (weather)"
+    ],
+    [
+     "die Jahreszeit",
+     "season"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was sagen die Leute?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was ist für Jamie Winter?",
+     "options": [
+      "17 Grad",
+      "null Grad",
+      "minus 10 Grad"
+     ],
+     "answer": 0,
+     "explain": "„Für mich ist Winter 17 Grad oder so.“",
+     "t": 45
+    },
+    {
+     "q": "Was ist für Person 11 kalt?",
+     "options": [
+      "alles unter zehn Grad",
+      "alles unter null Grad",
+      "alles unter 20 Grad"
+     ],
+     "answer": 0,
+     "explain": "„Alles unter zehn Grad, das ist Kälte.“",
+     "t": 176
+    },
+    {
+     "q": "Was ist das Traumwetter von Person 16?",
+     "options": [
+      "27 Grad, Sonne, leichter Wind",
+      "20 Grad und Regen",
+      "Schnee"
+     ],
+     "answer": 0,
+     "explain": "„… 27 Grad, Sonne, leichter Wind.“",
+     "t": 243
+    },
+    {
+     "q": "Wo ist es laut Person 17 sonniger als in Hamburg?",
+     "options": [
+      "in Köln",
+      "in Münster",
+      "in Kiel"
+     ],
+     "answer": 0,
+     "explain": "„… in Köln, ist es auch sonniger als in Hamburg.“",
+     "t": 342
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 5 ist ein Wintermensch.",
+     "answer": false,
+     "explain": "„Ich bin der Sommermensch.“",
+     "t": 135
+    },
+    {
+     "q": "In Münster gibt es manchmal keinen richtigen Sommer.",
+     "answer": true,
+     "explain": "„… gibt es manchmal gar keinen richtigen Sommer.“",
+     "t": 252
+    },
+    {
+     "q": "Person 22 mag Schnee sehr.",
+     "answer": false,
+     "explain": "„Nee, zu kalt.“",
+     "t": 336
+    },
+    {
+     "q": "Person 23 mag den Sommer, weil es lange hell ist.",
+     "answer": true,
+     "explain": "„… wenn es lange hell ist …“",
+     "t": 374
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "es und mir",
+   "instruction_de": "Ergänzen Sie es oder mir.",
+   "instruction_en": "Fill in es or mir.",
+   "items": [
+    {
+     "q": "Gestern hat ___ den ganzen Tag geregnet.",
+     "answers": [
+      "es"
+     ],
+     "explain": "Wetterverb: es regnet."
+    },
+    {
+     "q": "Kannst du die Heizung anmachen? ___ ist kalt.",
+     "answers": [
+      "Mir"
+     ],
+     "explain": "Gefühl: mir ist kalt."
+    },
+    {
+     "q": "Im Winter wird ___ früh dunkel.",
+     "answers": [
+      "es"
+     ],
+     "explain": "es wird dunkel."
+    },
+    {
+     "q": "Ich bin froh, dass ___ endlich schneit.",
+     "answers": [
+      "es"
+     ],
+     "explain": "es schneit."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II",
+   "instruction_de": "Ergänzen Sie könnte oder würde.",
+   "instruction_en": "Fill in könnte or würde.",
+   "items": [
+    {
+     "q": "Es ___ noch ein bisschen kälter sein.",
+     "answers": [
+      "könnte"
+     ],
+     "explain": "Wunsch: es könnte."
+    },
+    {
+     "q": "Dann ___ der Schnee liegen bleiben.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "würde + Infinitiv."
+    },
+    {
+     "q": "Ich ___ sagen: Minus zehn ist kalt.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "höfliche Meinung."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Vergleiche",
+   "instruction_de": "Ergänzen Sie als oder wie.",
+   "instruction_en": "Fill in als or wie.",
+   "items": [
+    {
+     "q": "In Berlin regnet es weniger ___ in Münster.",
+     "answers": [
+      "als"
+     ],
+     "explain": "Komparativ + als."
+    },
+    {
+     "q": "Der Herbst ist nicht so warm ___ der Sommer.",
+     "answers": [
+      "wie"
+     ],
+     "explain": "so … wie."
+    },
+    {
+     "q": "Im Dezember kann es genauso aussehen ___ im Juni.",
+     "answers": [
+      "wie"
+     ],
+     "explain": "genauso … wie."
+    },
+    {
+     "q": "Im Sommer ist es wärmer ___ im Winter.",
+     "answers": [
+      "als"
+     ],
+     "explain": "Komparativ + als."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "geschneit.",
+      "Gestern",
+      "es",
+      "hat"
+     ],
+     "answer": "Gestern hat es geschneit.",
+     "alt": [
+      "Es hat gestern geschneit."
+     ]
+    },
+    {
+     "words": [
+      "kalt.",
+      "Mir",
+      "richtig",
+      "ist"
+     ],
+     "answer": "Mir ist richtig kalt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "darauf an,",
+      "Es kommt",
+      "wo",
+      "man ist."
+     ],
+     "answer": "Es kommt darauf an, wo man ist.",
+     "alt": []
+    },
+    {
+     "words": [
+      "sind",
+      "Mein Traumwetter",
+      "20 Grad",
+      "und Sonne."
+     ],
+     "answer": "Mein Traumwetter sind 20 Grad und Sonne.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was passt?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Das Wetter ist durchwachsen.“",
+     "options": [
+      "mal Sonne, mal Regen",
+      "immer Sonne",
+      "sehr kalt"
+     ],
+     "answer": 0,
+     "explain": "durchwachsen = gemischt.",
+     "t": 384
+    },
+    {
+     "q": "„Das ist angenehm kalt.“",
+     "options": [
+      "kalt, aber schön",
+      "zu kalt",
+      "warm"
+     ],
+     "answer": 0,
+     "explain": "angenehm = pleasant.",
+     "t": 139
+    },
+    {
+     "q": "„Er liegt im Weg.“ (der Schnee)",
+     "options": [
+      "Er stört.",
+      "Er schmilzt.",
+      "Er ist schön."
+     ],
+     "answer": 0,
+     "explain": "im Weg liegen = stören.",
+     "t": 336
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Das Wetter in meinem Land",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie ist das Wetter in Ihrem Land im Sommer und im Winter? Was ist für Sie warm und kalt? Was ist Ihr Traumwetter? Vergleichen Sie mit Deutschland.",
+   "instruction_en": "Write 80–100 words about the weather in your country.",
+   "items": [
+    {
+     "q": "Sommer – Winter – warm/kalt – Traumwetter – Vergleich"
+    }
+   ],
+   "model": "In meiner Heimat, in Kairo, ist es im Sommer sehr heiß: Oft sind es über 35 Grad, und es regnet fast nie. Im Winter ist es angenehm, ungefähr 20 Grad am Tag. Für mich sind 15 Grad schon kalt, deshalb ist mir in Deutschland im Winter immer kalt. Hier wird es im Dezember schon um vier Uhr dunkel, und das Wetter ist oft durchwachsen. Mein Traumwetter sind 25 Grad, Sonne und ein leichter Wind. Am liebsten mag ich den Frühling, weil es nicht so heiß wie im Sommer und nicht so kalt wie im Winter ist."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie eine kleine Wetterumfrage. / Do a small weather survey.",
+  "prep": [
+   "Fragen Sie drei Personen: Was ist für dich kalt? Was ist dein Traumwetter? Welche Jahreszeit magst du am liebsten?",
+   "Notieren Sie die Antworten.",
+   "Berichten Sie: Wer mag es warm, wer kalt?"
+  ],
+  "starters": [
+   "Wie findest du das Wetter heute?",
+   "Was ist für dich eine kalte Temperatur?",
+   "Was ist dein Traumwetter?",
+   "Welche Jahreszeit magst du am liebsten?",
+   "Mir ist …"
+  ],
+  "checklist": [
+   "I used es + weather verbs.",
+   "I said mir ist kalt / warm correctly.",
+   "I compared with als or wie.",
+   "I gave temperatures in Grad."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Ich fühle Kälte: ___ ist kalt.",
+    "a": "Mir"
+   },
+   {
+    "q": "Perfekt von „es schneit“?",
+    "a": "es hat geschneit"
+   },
+   {
+    "q": "Die vier Jahreszeiten?",
+    "a": "Frühling, Sommer, Herbst, Winter"
+   },
+   {
+    "q": "Was bedeutet „durchwachsen“?",
+    "a": "gemischt, mal gut, mal schlecht"
+   },
+   {
+    "q": "Komparativ von „kalt“?",
+    "a": "kälter"
+   },
+   {
+    "q": "Gegenteil von „hell“?",
+    "a": "dunkel"
+   },
+   {
+    "q": "„Es kommt darauf an“ bedeutet …",
+    "a": "it depends"
+   }
+  ],
+  "can_do": [
+   "I can describe the weather and temperatures.",
+   "I can say what I feel is warm or cold.",
+   "I can describe my dream weather and favourite season.",
+   "I can compare the weather of two places."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie ist das Wetter heute bei Ihnen?",
+   "Was ist für Sie kalt, was ist warm?",
+   "Was ist Ihr Traumwetter und Ihre Lieblingsjahreszeit?",
+   "Wie unterscheidet sich das Wetter in Ihrem Land vom Wetter in Deutschland?"
+  ]
+ },
+ "culture_note": {
+  "title": "Klima und Wetter in Deutschland",
+  "text": "Germany has a temperate climate: the north-west, near the sea, is milder and rainier (maritime climate), while the east and south-east have warmer summers and colder winters (more continental climate). Average temperatures are around 0 °C in January and 18–20 °C in July, but heatwaves of 35 °C and more have become more frequent with climate change. The weather is a classic small-talk topic, and Germans have many sayings about it, for example: 'Es gibt kein schlechtes Wetter, nur schlechte Kleidung' (There is no bad weather, only bad clothing) and 'April, April, der macht, was er will' for the changeable spring weather."
+ }
+}
