@@ -1626,9 +1626,9 @@
    "instruction_en": "Complete with the right greeting or closing.",
    "items": [
     {
-     "q": "An die Bank: ___ ___ Damen und Herren,",
+     "q": "An die Bank: Sehr ___ Damen und Herren,",
      "answers": [
-      "Sehr geehrte"
+      "geehrte"
      ],
      "explain": "Formal: Sehr geehrte Damen und Herren."
     },

@@ -164,7 +164,7 @@ c.write(
    {"q": "___ du morgen kurz Zeit?", "answers": ["Hättest"], "explain": "Zeit haben → hättest."},
    {"q": "Wir ___ uns freuen, wenn Sie kommen.", "answers": ["würden"], "explain": "würden + Infinitiv."}]},
   {"id": "6", "type": "gap", "skill": "Schreiben", "title_de": "Formell oder informell?", "instruction_de": "Ergänzen Sie die passende Anrede oder Grußformel.", "instruction_en": "Complete with the right greeting or closing.", "items": [
-   {"q": "An die Bank: ___ ___ Damen und Herren,", "answers": ["Sehr geehrte"], "explain": "Formal: Sehr geehrte Damen und Herren."},
+   {"q": "An die Bank: Sehr ___ Damen und Herren,", "answers": ["geehrte"], "explain": "Formal: Sehr geehrte Damen und Herren."},
    {"q": "An die Bank, am Ende: Mit ___ Grüßen", "answers": ["freundlichen"], "explain": "Mit freundlichen Grüßen."},
    {"q": "An eine Freundin: ___ Anna,", "answers": ["Liebe"], "explain": "Informal: Liebe Anna."},
    {"q": "An eine Kollegin (halbformell), am Ende: ___ Grüße", "answers": ["Viele"], "explain": "Viele Grüße (VG)."}]},

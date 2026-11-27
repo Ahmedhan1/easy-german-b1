@@ -69,6 +69,8 @@ class Chapter:
         for k in ("pronunciation", "real_life", "exercises", "speaking_mission", "review", "sprachmemo", "culture_note"): ch[k] = f[k]
         out = ROOT / f"02_content/B1/ep{self.ep:03d}.json"; out.write_text(json.dumps(ch, ensure_ascii=False, indent=1))
         r = subprocess.run([sys.executable, str(ROOT / "00_project/scripts/validate.py"), str(out)], capture_output=True, text=True)
+        if r.returncode != 0:
+            print(r.stdout); sys.exit(1)
         print(f"ep{self.ep:03d}: {len(ch['transcript'])} segs, ratio {self.ratio}, last t {ch['transcript'][-1]['t']}/{self.duration} | {r.stdout.strip()}")
 def raw(vid, frm=0, to=99999):
     d = json.loads((ROOT / "01_sources/captions_raw" / f"{vid}.panel.json").read_text())
