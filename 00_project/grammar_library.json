@@ -1268,5 +1268,111 @@
    }
   ],
   "first_ep": 11
+ },
+ "wenn_konj2": {
+  "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+  "title_en": "Unreal conditions: wenn + Konjunktiv II",
+  "level_note": null,
+  "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …?",
+  "table": {
+   "head": [
+    "wenn-Satz (Bedingung)",
+    "Hauptsatz (Folge)"
+   ],
+   "rows": [
+    [
+     "Wenn ich viel Geld hätte,",
+     "würde ich eine Burg kaufen."
+    ],
+    [
+     "Wenn die Pandemie vorbei wäre,",
+     "würde ich eine große Feier machen."
+    ],
+    [
+     "Wenn ich heilen könnte,",
+     "würde ich allen helfen."
+    ],
+    [
+     "(Ich würde reisen,)",
+     "wenn ich Zeit hätte."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wenn ich einen Wunsch frei hätte, würde ich die Zeit anhalten.",
+   "Wenn es keine Autos gäbe, wäre die Stadt viel ruhiger.",
+   "Was würdest du machen, wenn du im Lotto gewinnen würdest?"
+  ],
+  "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+  "quick_check": [
+   {
+    "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+    "a": "hätte"
+   },
+   {
+    "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+    "a": "wäre"
+   },
+   {
+    "q": "Was ___ du machen, wenn du reich wärst?",
+    "a": "würdest"
+   }
+  ],
+  "first_ep": 12
+ },
+ "superlativ": {
+  "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+  "title_en": "Superlatives before nouns: der größte Wunsch, mein größter Wunsch",
+  "level_note": null,
+  "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten.",
+  "table": {
+   "head": [
+    "Artikel",
+    "maskulin (der Wunsch)",
+    "feminin (die Zeit)",
+    "neutral (das Video)"
+   ],
+   "rows": [
+    [
+     "der/die/das",
+     "der größte Wunsch",
+     "die schönste Zeit",
+     "das beste Video"
+    ],
+    [
+     "mein/meine/mein",
+     "mein größter Wunsch",
+     "meine schönste Zeit",
+     "mein bestes Video"
+    ],
+    [
+     "prädikativ",
+     "am größten",
+     "am schönsten",
+     "am besten"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das war der schönste Tag meines Lebens.",
+   "Mein bester Freund wohnt in Graz.",
+   "Welches Geschenk hat dir am besten gefallen?"
+  ],
+  "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+  "quick_check": [
+   {
+    "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+    "a": "größter"
+   },
+   {
+    "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+    "a": "beste"
+   },
+   {
+    "q": "Am ___ trinke ich Tee. (gern)",
+    "a": "liebsten"
+   }
+  ],
+  "first_ep": 12
  }
 }
