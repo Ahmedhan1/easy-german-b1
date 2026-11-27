@@ -2162,5 +2162,117 @@
    }
   ],
   "first_ep": 23
+ },
+ "verben_praep_freuen": {
+  "title_de": "sich freuen auf / über; worauf? – darauf",
+  "title_en": "Verbs with prepositions: sich freuen auf (future) vs. sich freuen über (now/past)",
+  "level_note": null,
+  "explanation": "sich freuen auf + Akk. = to look forward to (something in the future). sich freuen über + Akk. = to be happy about (something that is here or has happened). Question word: worauf? / worüber? (things), auf wen? / über wen? (people). If a clause or infinitive follows, use darauf / darüber as a placeholder: Ich freue mich darauf, mit Freunden Zeit zu verbringen.",
+  "table": {
+   "head": [
+    "Verb",
+    "Bedeutung",
+    "Frage",
+    "Platzhalter"
+   ],
+   "rows": [
+    [
+     "sich freuen auf + Akk.",
+     "Zukunft: look forward to",
+     "Worauf?",
+     "darauf, … zu / dass …"
+    ],
+    [
+     "sich freuen über + Akk.",
+     "Gegenwart/Vergangenheit: be glad about",
+     "Worüber?",
+     "darüber, dass …"
+    ],
+    [
+     "sich konzentrieren auf",
+     "concentrate on",
+     "Worauf?",
+     "darauf"
+    ],
+    [
+     "zu tun haben mit",
+     "be busy with",
+     "Womit?",
+     "damit"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich freue mich auf den Urlaub.",
+   "Sie freut sich über das Geschenk.",
+   "Wir freuen uns darauf, dass du kommst."
+  ],
+  "pitfall": "auf = future, über = present/past: Ich freue mich auf deinen Besuch (it will happen) – Ich freue mich über deinen Besuch (you are here now). And: worauf (not *auf was* in written German).",
+  "quick_check": [
+   {
+    "q": "Ich freue mich ___ das Wochenende. (Zukunft)",
+    "a": "auf"
+   },
+   {
+    "q": "Sie freut sich ___ die Blumen. (hat sie bekommen)",
+    "a": "über"
+   },
+   {
+    "q": "___ freust du dich am meisten?",
+    "a": "Worauf"
+   }
+  ],
+  "first_ep": 24
+ },
+ "indem_statt": {
+  "title_de": "indem, statt … zu, um … zu",
+  "title_en": "Clauses of manner and purpose: indem (by doing), statt … zu (instead of), um … zu (in order to)",
+  "level_note": null,
+  "explanation": "indem answers the question 'How? / By what means?' and is a subordinating conjunction (verb at the end): Ich gestalte meinen Feierabend, indem ich koche. statt … zu + infinitive = instead of doing: statt sich zu treffen. um … zu + infinitive = in order to: um früh aufstehen zu können. With all three, the infinitive with zu goes to the end; with separable verbs, zu goes in the middle (aufzustehen).",
+  "table": {
+   "head": [
+    "Konnektor",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "indem + Verb am Ende",
+     "by (doing)",
+     "…, indem ich einkaufen gehe."
+    ],
+    [
+     "statt … zu + Inf.",
+     "instead of (doing)",
+     "statt sich zu treffen"
+    ],
+    [
+     "um … zu + Inf.",
+     "in order to",
+     "um mit Freunden abzuhängen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich entspanne mich, indem ich Musik höre.",
+   "Statt fernzusehen, lese ich ein Buch.",
+   "Ich gehe früh ins Bett, um fit zu sein."
+  ],
+  "pitfall": "indem is NOT the same as 'in dem' (= in which): Ich lerne, indem ich lese (by reading) vs. das Haus, in dem ich wohne. Separable verbs: um früh aufzustehen, statt fernzusehen.",
+  "quick_check": [
+   {
+    "q": "Ich lerne Deutsch, ___ ich Videos schaue.",
+    "a": "indem"
+   },
+   {
+    "q": "___ zu kochen, bestellen wir Pizza.",
+    "a": "Statt"
+   },
+   {
+    "q": "Ich jogge, ___ fit zu bleiben.",
+    "a": "um"
+   }
+  ],
+  "first_ep": 24
  }
 }
