@@ -1542,5 +1542,66 @@
    }
   ],
   "first_ep": 13
+ },
+ "verben_praep_bewerbung": {
+  "title_de": "Verben mit festen Präpositionen (Arbeit und Bewerbung)",
+  "title_en": "Verbs with fixed prepositions: applying for jobs",
+  "level_note": null,
+  "explanation": "Many verbs around work and job hunting have a fixed preposition, which decides the case: sich bewerben um/auf + Akk. (for a job) / bei + Dat. (at a company) / als (as a …); warten auf + Akk.; einladen zu + Dat.; helfen bei + Dat.; sprechen über + Akk. Learn verb + preposition + case together.",
+  "table": {
+   "head": [
+    "Verb + Präposition",
+    "Kasus",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich bewerben um / auf",
+     "Akk.",
+     "Ich bewerbe mich um die Stelle."
+    ],
+    [
+     "sich bewerben bei",
+     "Dat.",
+     "Ich habe mich bei einem Start-up beworben."
+    ],
+    [
+     "warten auf",
+     "Akk.",
+     "Ich habe auf Anrufe gewartet."
+    ],
+    [
+     "einladen zu",
+     "Dat.",
+     "Ich wurde zu einem Vorstellungsgespräch eingeladen."
+    ],
+    [
+     "helfen bei",
+     "Dat.",
+     "Das Jobcenter hat mir dabei geholfen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich bewerbe mich bei Siemens als Ingenieurin.",
+   "Wir warten auf die Antwort der Firma.",
+   "Kannst du mir bei der Bewerbung helfen?"
+  ],
+  "pitfall": "Don't mix the prepositions: sich bewerben UM/AUF eine Stelle, BEI einer Firma, ALS Kellner. Not: *sich bewerben für eine Firma*.",
+  "quick_check": [
+   {
+    "q": "Ich bewerbe mich ___ eine Stelle als Koch.",
+    "a": "um / auf"
+   },
+   {
+    "q": "Sie hat sich ___ einer Bank beworben.",
+    "a": "bei"
+   },
+   {
+    "q": "Wir warten ___ den Anruf.",
+    "a": "auf"
+   }
+  ],
+  "first_ep": 14
  }
 }
