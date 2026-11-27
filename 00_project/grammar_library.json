@@ -2627,5 +2627,117 @@
    }
   ],
   "first_ep": 31
+ },
+ "komparativ_attributiv": {
+  "title_de": "Komparativ vor dem Nomen: die jüngeren Menschen, eine schönere Stadt",
+  "title_en": "Comparatives before nouns – with adjective endings",
+  "level_note": null,
+  "explanation": "A comparative used before a noun gets the normal adjective ending on top of -er: jung → jünger → die jüngeren Menschen, eine schönere Stadt, bodenständigere Menschen. Without an article, it takes the strong ending (bodenständigere Menschen). After the noun or with sein, no ending: Köln ist cooler. Irregular: gut – besser – der bessere Ort; viel – mehr (no ending: mehr jüngere Menschen).",
+  "table": {
+   "head": [
+    "",
+    "Komparativ",
+    "vor dem Nomen"
+   ],
+   "rows": [
+    [
+     "jung",
+     "jünger",
+     "viel mehr jüngere Menschen"
+    ],
+    [
+     "schön",
+     "schöner",
+     "eine schönere Stadt"
+    ],
+    [
+     "bodenständig",
+     "bodenständiger",
+     "bodenständigere Menschen"
+    ],
+    [
+     "lebenswert",
+     "lebenswerter",
+     "die lebenswertere Stadt"
+    ],
+    [
+     "gut",
+     "besser",
+     "das bessere Bier"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Düsseldorf hat die schönere Promenade.",
+   "Ich suche eine günstigere Wohnung.",
+   "Köln ist die größere Stadt."
+  ],
+  "pitfall": "Don't forget the ending: eine schönere Stadt (not *eine schöner Stadt*). And: mehr never changes – mehr Menschen, mehr Geld.",
+  "quick_check": [
+   {
+    "q": "Köln ist die größ___ Stadt. (groß)",
+    "a": "größere"
+   },
+   {
+    "q": "Ich suche eine billig___ Wohnung.",
+    "a": "billigere"
+   },
+   {
+    "q": "Das Kölsch ist das bess___ Bier! (gut)",
+    "a": "bessere"
+   }
+  ],
+  "first_ep": 32
+ },
+ "obwohl_trotzdem": {
+  "title_de": "Gegensätze: obwohl, trotzdem, aber",
+  "title_en": "Concession: obwohl (although) and trotzdem (nevertheless)",
+  "level_note": null,
+  "explanation": "obwohl introduces a subordinate clause (verb at the end) with an unexpected contrast: Obwohl ich kein Bier trinke, schmeckt mir das Kölner Bier besser. trotzdem is an adverb in the main clause (verb in position 2 right after it): Ich trinke kein Bier. Trotzdem schmeckt mir das Kölner Bier besser. aber connects two main clauses without changing the word order.",
+  "table": {
+   "head": [
+    "Konnektor",
+    "Wortstellung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "obwohl",
+     "Nebensatz – Verb am Ende",
+     "Obwohl ich Düsseldorfer bin, liebe ich Köln."
+    ],
+    [
+     "trotzdem",
+     "Hauptsatz – Verb direkt danach",
+     "Ich bin Düsseldorfer. Trotzdem liebe ich Köln."
+    ],
+    [
+     "aber",
+     "Hauptsatz – normale Stellung",
+     "Ich bin Düsseldorfer, aber ich liebe Köln."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Obwohl es regnet, gehen wir spazieren.",
+   "Es regnet. Trotzdem gehen wir spazieren.",
+   "Er wohnt in Düsseldorf, aber er arbeitet in Köln."
+  ],
+  "pitfall": "If the obwohl-clause comes first, the main clause starts with the verb: Obwohl ich müde bin, gehe ich aus. Don't mix: *Obwohl ich müde bin, trotzdem gehe ich aus* is wrong.",
+  "quick_check": [
+   {
+    "q": "___ er aus Köln kommt, mag er Alt.",
+    "a": "Obwohl"
+   },
+   {
+    "q": "Es ist teuer. ___ wohne ich gern hier.",
+    "a": "Trotzdem"
+   },
+   {
+    "q": "Obwohl es spät ist, ___ wir noch ein Kölsch. (trinken)",
+    "a": "trinken"
+   }
+  ],
+  "first_ep": 32
  }
 }
