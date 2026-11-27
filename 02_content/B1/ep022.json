@@ -1,0 +1,2412 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 22,
+ "video_id": "HFfDfQxgJKU",
+ "video_title": "We Asked People At The Train Station… Where Are You Going? | Easy German 539",
+ "duration_s": 896,
+ "title_de": "Wohin geht die Reise?",
+ "title_en": "Trains, travel and the Deutsche Bahn",
+ "hook": "At Berlin's main station, Easy German asks travellers where they are going, how they feel about the Deutsche Bahn – and about their longest train journeys: Lisbon, Istanbul on the Orient Express, Peru, Lapland and a two-hour odyssey from Schönefeld to Spandau.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann über Reisen mit dem Zug sprechen.",
+   "en": "I can talk about travelling by train."
+  },
+  {
+   "de": "Ich kann sagen, wohin ich fahre und woher ich komme.",
+   "en": "I can say where I am going and where I come from."
+  },
+  {
+   "de": "Ich kann Relativsätze im Akkusativ und Dativ bilden.",
+   "en": "I can form relative clauses in the accusative and dative."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile von Bahn und Auto vergleichen.",
+   "en": "I can compare the pros and cons of train and car."
+  },
+  {
+   "de": "Ich kann von meiner längsten Reise erzählen.",
+   "en": "I can tell about my longest journey."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Reisepläne beschreiben",
+   "über die Bahn sprechen",
+   "Reiseerlebnisse erzählen"
+  ],
+  "wortschatz": [
+   "Bahn und Reisen",
+   "Unterwegs",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "wohin / wo / woher: nach, zu, in, aus",
+   "Relativsätze: den, dem, denen",
+   "Superlativ + Relativsatz"
+  ],
+  "aussprache": [
+   "Ortsnamen: Braunschweig, Spandau, Rudow"
+  ],
+  "landeskunde": "Die Deutsche Bahn und das Deutschlandticket",
+  "film": "We Asked People At The Train Station… Where Are You Going?"
+ },
+ "meet_episode": {
+  "intro": "At Berlin Hauptbahnhof, Easy German asks people with suitcases where they are travelling to or coming from, what they think about the Deutsche Bahn, what their longest train trip was, how they pass the time on the train and which train journey they dream of. At the end, Janusch and the host reveal their own next trip – to Warsaw.",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Street interviews at a busy station; short questions and answers, many place names.",
+  "before_watch": [
+   "Do you like travelling by train? Why (not)?",
+   "What was your longest journey?",
+   "What do you do on long train rides?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where was the video filmed?",
+     "options": [
+      "At Berlin Hauptbahnhof",
+      "At an airport",
+      "At a bus station"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do several people criticise about the Deutsche Bahn?",
+     "options": [
+      "Delays",
+      "Prices of food",
+      "The colour of the trains"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where are Janusch and the host going in February?",
+     "options": [
+      "To Warsaw",
+      "To Paris",
+      "To Lapland"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 4 study in Cologne?",
+     "options": [
+      "Art",
+      "Medicine",
+      "Law"
+     ],
+     "answer": 0,
+     "t": 43
+    },
+    {
+     "q": "How long did Person 11's trip from Rheine take?",
+     "options": [
+      "Eight hours",
+      "Two hours",
+      "Twelve hours"
+     ],
+     "answer": 0,
+     "t": 155
+    },
+    {
+     "q": "Which train company does Person 17 recommend?",
+     "options": [
+      "Flixtrain",
+      "SNCF",
+      "ÖBB"
+     ],
+     "answer": 0,
+     "t": 243
+    },
+    {
+     "q": "How long did Person 15's trip to Warsaw once take because of a delay?",
+     "options": [
+      "Twelve hours",
+      "Five hours",
+      "Two days"
+     ],
+     "answer": 0,
+     "t": 505
+    },
+    {
+     "q": "What did Person 40's students have to do on the S-Bahn?",
+     "options": [
+      "Observe and write down what they see",
+      "Sell tickets",
+      "Interview the driver"
+     ],
+     "answer": 0,
+     "t": 797
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Hallo Leute! Wir stehen gerade hier am Hauptbahnhof in Berlin, und wir wollen heute mal rausfinden, wo die ganzen Menschen mit den Koffern eigentlich hinwollen. Ja, los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 15,
+   "speaker": "Interview",
+   "text": "Magst du Bahn fahren?"
+  },
+  {
+   "id": "s003",
+   "t": 17,
+   "speaker": "Person 1",
+   "text": "Ja, schon. Nicht so doll, weil es da immer so voll ist."
+  },
+  {
+   "id": "s004",
+   "t": 23,
+   "speaker": "Interview",
+   "text": "Fahren Sie jetzt mit dem Zug irgendwohin, oder sind Sie gerade gekommen mit dem Zug?"
+  },
+  {
+   "id": "s005",
+   "t": 27,
+   "speaker": "Person 2",
+   "text": "Ich bin gerade gekommen."
+  },
+  {
+   "id": "s006",
+   "t": 29,
+   "speaker": "Interview",
+   "text": "Und wie war die Fahrt?"
+  },
+  {
+   "id": "s007",
+   "t": 30,
+   "speaker": "Person 2",
+   "text": "Nett."
+  },
+  {
+   "id": "s008",
+   "t": 31,
+   "speaker": "Interview",
+   "text": "Fährst du irgendwohin, oder bist du gerade gekommen?"
+  },
+  {
+   "id": "s009",
+   "t": 34,
+   "speaker": "Person 3",
+   "text": "Ich bringe sie tatsächlich gerade zum Bahnhof. Sie fährt jetzt zurück nach Polen."
+  },
+  {
+   "id": "s010",
+   "t": 39,
+   "speaker": "Interview",
+   "text": "Wo geht's hin?"
+  },
+  {
+   "id": "s011",
+   "t": 40,
+   "speaker": "Person 4",
+   "text": "Nach Köln."
+  },
+  {
+   "id": "s012",
+   "t": 41,
+   "speaker": "Interview",
+   "text": "Und was machst du in Köln?"
+  },
+  {
+   "id": "s013",
+   "t": 43,
+   "speaker": "Person 4",
+   "text": "Ich studiere Kunst."
+  },
+  {
+   "id": "s014",
+   "t": 44,
+   "speaker": "Person 5",
+   "text": "Zum Hotel gehen wir jetzt."
+  },
+  {
+   "id": "s015",
+   "t": 46,
+   "speaker": "Interview",
+   "text": "Aha, das heißt, ihr seid jetzt angekommen?"
+  },
+  {
+   "id": "s016",
+   "t": 48,
+   "speaker": "Person 5",
+   "text": "Ja."
+  },
+  {
+   "id": "s017",
+   "t": 49,
+   "speaker": "Interview",
+   "text": "Woher seid ihr gekommen?"
+  },
+  {
+   "id": "s018",
+   "t": 50,
+   "speaker": "Person 5",
+   "text": "Aus Freiburg."
+  },
+  {
+   "id": "s019",
+   "t": 51,
+   "speaker": "Interview",
+   "text": "Und was habt ihr vor in Berlin?"
+  },
+  {
+   "id": "s020",
+   "t": 54,
+   "speaker": "Person 5",
+   "text": "Also so sightseeing und bisschen Shopping.",
+   "flag": "unclear",
+   "note": "ASR: 'also so zeen und bisschen Shopping'"
+  },
+  {
+   "id": "s021",
+   "t": 56,
+   "speaker": "Interview",
+   "text": "Und wie war die Fahrt?"
+  },
+  {
+   "id": "s022",
+   "t": 59,
+   "speaker": "Person 5",
+   "text": "Wunderbar."
+  },
+  {
+   "id": "s023",
+   "t": 59,
+   "speaker": "Person 6",
+   "text": "Also ich komme gerade aus Bochum."
+  },
+  {
+   "id": "s024",
+   "t": 62,
+   "speaker": "Interview",
+   "text": "Aus Bochum. Ja, das heißt, du hast eine längere Reise hinter dir?"
+  },
+  {
+   "id": "s025",
+   "t": 67,
+   "speaker": "Person 6",
+   "text": "Ja, es geht. Waren drei Stunden.",
+   "flag": "unclear",
+   "note": "ASR: 'ja es geht voll sind 3 Stunden'"
+  },
+  {
+   "id": "s026",
+   "t": 69,
+   "speaker": "Interview",
+   "text": "Wo fahrt ihr hin?"
+  },
+  {
+   "id": "s027",
+   "t": 71,
+   "speaker": "Person 7",
+   "text": "Frankfurt am Main."
+  },
+  {
+   "id": "s028",
+   "t": 72,
+   "speaker": "Interview",
+   "text": "Und was erwartet euch dort?"
+  },
+  {
+   "id": "s029",
+   "t": 75,
+   "speaker": "Person 7",
+   "text": "Ich treffe mich mit meinen Freunden aus dem Studium, und wir werden heute Abend essen gehen dort. Und dann schlafe ich bei einem Bruder von meinem Freund, und morgen geht das dann wieder nach Hause, nach Bayern."
+  },
+  {
+   "id": "s030",
+   "t": 87,
+   "speaker": "Interview",
+   "text": "Seid ihr jetzt gerade mit dem Zug angekommen?"
+  },
+  {
+   "id": "s031",
+   "t": 90,
+   "speaker": "Person 8",
+   "text": "Nein, wir fahren gleich mit dem Zug nach Hause."
+  },
+  {
+   "id": "s032",
+   "t": 93,
+   "speaker": "Interview",
+   "text": "Was ist euer Zuhause?"
+  },
+  {
+   "id": "s033",
+   "t": 94,
+   "speaker": "Person 8",
+   "text": "Wir kommen aus Braunschweig."
+  },
+  {
+   "id": "s034",
+   "t": 96,
+   "speaker": "Interview",
+   "text": "Wie lange fährt man von hier nach Braunschweig?"
+  },
+  {
+   "id": "s035",
+   "t": 99,
+   "speaker": "Person 8",
+   "text": "Lass mich raten: zweieinhalb Stunden? Ein bisschen weniger. Zwei Stunden.",
+   "flag": "unclear",
+   "note": "ASR: 'lass mich Ratten zweieinhalb Stunden nur ein bisschen weniger Z Stunden'"
+  },
+  {
+   "id": "s036",
+   "t": 104,
+   "speaker": "Interview",
+   "text": "Und fahrt ihr regelmäßig? Pendelt ihr?"
+  },
+  {
+   "id": "s037",
+   "t": 108,
+   "speaker": "Person 8",
+   "text": "Nee."
+  },
+  {
+   "id": "s038",
+   "t": 109,
+   "speaker": "Interview",
+   "text": "Woher seid ihr gekommen?"
+  },
+  {
+   "id": "s039",
+   "t": 113,
+   "speaker": "Person 9",
+   "text": "Rathaus Spandau."
+  },
+  {
+   "id": "s040",
+   "t": 113,
+   "speaker": "Interview",
+   "text": "Ah, aus Spandau. Dann seid ihr so ungefähr eine halbe Stunde gefahren?"
+  },
+  {
+   "id": "s041",
+   "t": 119,
+   "speaker": "Person 9",
+   "text": "Oder 35 Minuten, genau. Ja, 35 Minuten."
+  },
+  {
+   "id": "s042",
+   "t": 122,
+   "speaker": "Interview",
+   "text": "Und mögt ihr Zug fahren?"
+  },
+  {
+   "id": "s043",
+   "t": 127,
+   "speaker": "Person 9",
+   "text": "Ja, bisschen, bisschen, ja."
+  },
+  {
+   "id": "s044",
+   "t": 129,
+   "speaker": "Person 10",
+   "text": "Also wir kommen aus Hannover gerade und haben uns gedacht: Wir sind eine Woche in dem schönen Berlin und schauen uns alles an.",
+   "flag": "unclear",
+   "note": "ASR: 'aus hanhof gerade' – probably Hannover"
+  },
+  {
+   "id": "s045",
+   "t": 136,
+   "speaker": "Interview",
+   "text": "Und kennt ihr Berlin schon, oder ist das euer erstes Mal?"
+  },
+  {
+   "id": "s046",
+   "t": 140,
+   "speaker": "Person 10",
+   "text": "Nee, ich war schon zweimal hier. Sie hat hier kurzzeitig gewohnt."
+  },
+  {
+   "id": "s047",
+   "t": 145,
+   "speaker": "Person 11",
+   "text": "Ja, zu Besuch bei Freunden. Aus Rheine, das ist bisschen weiter weg."
+  },
+  {
+   "id": "s048",
+   "t": 151,
+   "speaker": "Interview",
+   "text": "Und wie war die Fahrt?"
+  },
+  {
+   "id": "s049",
+   "t": 153,
+   "speaker": "Person 11",
+   "text": "Anstrengend."
+  },
+  {
+   "id": "s050",
+   "t": 154,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s051",
+   "t": 155,
+   "speaker": "Person 11",
+   "text": "Acht Stunden."
+  },
+  {
+   "id": "s052",
+   "t": 155,
+   "speaker": "Interview",
+   "text": "Na, lange! Acht Stunden, ja."
+  },
+  {
+   "id": "s053",
+   "t": 157,
+   "speaker": "Interview",
+   "text": "Wie findest du das Zugfahren? Gemütlich?"
+  },
+  {
+   "id": "s054",
+   "t": 161,
+   "speaker": "Person 12",
+   "text": "Ja, gemütlich. Bisschen dreckig."
+  },
+  {
+   "id": "s055",
+   "t": 163,
+   "speaker": "Interview",
+   "text": "Ein bisschen dreckig, ne? Aber langweilst du dich manchmal während der Zugfahrt, oder hast du immer was dabei?"
+  },
+  {
+   "id": "s056",
+   "t": 171,
+   "speaker": "Person 12",
+   "text": "Ja, ich habe immer was dabei: meinen Papa."
+  },
+  {
+   "id": "s057",
+   "t": 174,
+   "speaker": "Interview",
+   "text": "Deinen Papa! Das hilft natürlich, ja."
+  },
+  {
+   "id": "s058",
+   "t": 177,
+   "speaker": "Interview",
+   "text": "Fährst du gerne mit der Bahn?"
+  },
+  {
+   "id": "s059",
+   "t": 180,
+   "speaker": "Person 13",
+   "text": "Einigermaßen. Ich muss sagen, die Züge sind toll. Der ICE ist ein toller Zug. Wenn man auf die SNCF in Frankreich schaut: Ich muss sagen, die Züge sind sehr modern in Deutschland. Wenn es funktioniert, ist es toll. Wenn es nicht funktioniert, ist es nicht toll."
+  },
+  {
+   "id": "s060",
+   "t": 195,
+   "speaker": "Person 14",
+   "text": "Ja, ich fahre sehr selten Bahn, und wenn ich fahre, dann fahre ich in Richtung Ruhrgebiet. Und die erste Strecke geht von Berlin nach Hannover, und da fährt der Zug in einem durch, und er rauscht dahin, und es ist wunderbar. Das liebe ich."
+  },
+  {
+   "id": "s061",
+   "t": 211,
+   "speaker": "Interview",
+   "text": "Magst du Zugfahren?"
+  },
+  {
+   "id": "s062",
+   "t": 213,
+   "speaker": "Person 15",
+   "text": "Ja, geht. Also man kommt schon gut überallhin, so."
+  },
+  {
+   "id": "s063",
+   "t": 216,
+   "speaker": "Interview",
+   "text": "Wo fährst du hin, wenn du Zug fährst?"
+  },
+  {
+   "id": "s064",
+   "t": 219,
+   "speaker": "Person 15",
+   "text": "Nach Polen auch."
+  },
+  {
+   "id": "s065",
+   "t": 220,
+   "speaker": "Interview",
+   "text": "Nach Polen auch? Und was findest du in Polen so schön?"
+  },
+  {
+   "id": "s066",
+   "t": 224,
+   "speaker": "Person 15",
+   "text": "Sie."
+  },
+  {
+   "id": "s067",
+   "t": 224,
+   "speaker": "Interview",
+   "text": "Und magst du Bahnfahren, oder ist das langweilig und unangenehm?"
+  },
+  {
+   "id": "s068",
+   "t": 228,
+   "speaker": "Person 16",
+   "text": "Ich find es eigentlich noch angenehm, aber je nachdem: mit Verspätungen und wenn der Zug voll ist, ist das nicht mehr so angenehm. Aber sonst ist es eigentlich eine gute Fahrt, eigentlich meistens."
+  },
+  {
+   "id": "s069",
+   "t": 241,
+   "speaker": "Interview",
+   "text": "Wie gefiel dir die Zugreise?"
+  },
+  {
+   "id": "s070",
+   "t": 243,
+   "speaker": "Person 17",
+   "text": "Die Zugreise war eigentlich ganz angenehm. Wir sind im Flixtrain gefahren. Kann ich auch empfehlen, weil die Deutsche Bahn hat massiv Probleme gerade, die Personen irgendwie pünktlich an die Orte zu bringen. Aber ja, Flixtrain super."
+  },
+  {
+   "id": "s071",
+   "t": 257,
+   "speaker": "Person 18",
+   "text": "Ich finde, im Gegensatz zum Auto ist man halt gebunden. Man muss immer genau die Taktung haben, und ein sehr großer Vorteil im Auto ist, dass man unabhängig fahren kann. Deswegen: Die Bahn ist praktisch, aber nicht unbedingt die einzige Alternative.",
+   "flag": "unclear",
+   "note": "ASR: 'deswegen bin ich von der Bahn äh es ist praktisch' – start of the sentence unclear"
+  },
+  {
+   "id": "s072",
+   "t": 279,
+   "speaker": "Interview",
+   "text": "Wie läuft es mit der Deutschen Bahn?"
+  },
+  {
+   "id": "s073",
+   "t": 281,
+   "speaker": "Person 19",
+   "text": "Ja, so bei Direktzügen hat man meistens Glück, aber so, wenn man umsteigen muss, muss man meistens bangen.",
+   "flag": "unclear",
+   "note": "ASR: 'muss man meistens Bang'"
+  },
+  {
+   "id": "s074",
+   "t": 287,
+   "speaker": "Interview",
+   "text": "Bist du öfter sauer auf die Deutsche Bahn, oder denkst du, die Deutsche Bahn geht eigentlich?"
+  },
+  {
+   "id": "s075",
+   "t": 292,
+   "speaker": "Person 20",
+   "text": "Nee, in meinem Fall geht es. Es ist meistens pünktlich. Wenn es nicht pünktlich ist, dann gibt's immer eine Alternative. Also für mich ist es ja gut bisher."
+  },
+  {
+   "id": "s076",
+   "t": 302,
+   "speaker": "Interview",
+   "text": "Und wie findest du die Deutsche Bahn?"
+  },
+  {
+   "id": "s077",
+   "t": 304,
+   "speaker": "Person 21",
+   "text": "Eigentlich ganz in Ordnung, aber halt diese Verspätungen sind manchmal sehr nervig."
+  },
+  {
+   "id": "s078",
+   "t": 309,
+   "speaker": "Interview",
+   "text": "Was hast du in letzter Zeit für Erfahrungen gemacht?"
+  },
+  {
+   "id": "s079",
+   "t": 313,
+   "speaker": "Person 22",
+   "text": "Ich habe eigentlich hauptsächlich positive Erfahrungen gemacht. Zu Verspätungen kann es immer mal kommen."
+  },
+  {
+   "id": "s080",
+   "t": 320,
+   "speaker": "Interview",
+   "text": "Wie stehen Sie dazu, dass sich so viele Leute über die Deutsche Bahn beschweren?"
+  },
+  {
+   "id": "s081",
+   "t": 325,
+   "speaker": "Person 23",
+   "text": "Die sollen doch ein bisschen entspannen. Oder wenn man warten muss, na und?",
+   "flag": "unclear",
+   "note": "ASR: 'oder wenn man Stunden muss na und'"
+  },
+  {
+   "id": "s082",
+   "t": 330,
+   "speaker": "Person 24",
+   "text": "Ja, kann man sagen. Ich warte auch nicht so gerne, weil es gibt ja dramatische Situationen: dass man einen Anschluss hat, dass man eine Urlaubsreise machen möchte, dass man ein Flugzeug erreichen muss. Und dann kann es schon richtig schmerzen, wenn man da nicht ankommt."
+  },
+  {
+   "id": "s083",
+   "t": 448,
+   "speaker": "Interview",
+   "text": "Und was war die längste Zugfahrt, die du je gemacht hast?"
+  },
+  {
+   "id": "s084",
+   "t": 453,
+   "speaker": "Person 11",
+   "text": "Acht Stunden."
+  },
+  {
+   "id": "s085",
+   "t": 454,
+   "speaker": "Interview",
+   "text": "Von wo bis wohin?"
+  },
+  {
+   "id": "s086",
+   "t": 456,
+   "speaker": "Person 11",
+   "text": "Von Freiburg nach Hamburg-Altona."
+  },
+  {
+   "id": "s087",
+   "t": 458,
+   "speaker": "Interview",
+   "text": "Und schon mal irgendwann übernachtet im Zug?"
+  },
+  {
+   "id": "s088",
+   "t": 461,
+   "speaker": "Person 11",
+   "text": "Ne. Habe ich in Russland, aber."
+  },
+  {
+   "id": "s089",
+   "t": 463,
+   "speaker": "Interview",
+   "text": "Ah, in Russland! Bist du von Moskau nach Peking gefahren?"
+  },
+  {
+   "id": "s090",
+   "t": 467,
+   "speaker": "Person 11",
+   "text": "Nein, von Murmansk nach Moskau oder St. Petersburg.",
+   "flag": "unclear",
+   "note": "ASR: 'von Moral nach Moskau' – the city is uncertain"
+  },
+  {
+   "id": "s091",
+   "t": 470,
+   "speaker": "Interview",
+   "text": "Was ist die längste Strecke, die Sie mit einem Zug gemacht haben?"
+  },
+  {
+   "id": "s092",
+   "t": 477,
+   "speaker": "Person 14",
+   "text": "Oh, das war, als Teenager, da bin ich von Bochum bis nach Lissabon gefahren, und nach zwei Tagen schon wieder zurück nach Amsterdam."
+  },
+  {
+   "id": "s093",
+   "t": 489,
+   "speaker": "Interview",
+   "text": "Fantastisch!"
+  },
+  {
+   "id": "s094",
+   "t": 490,
+   "speaker": "Person 9",
+   "text": "Ja, von Schönefeld aus nach Spandau ist widerlich. Das sind gute zwei Stunden. Dann mit dem Bus von Schönefeld nach Rudow und dann von Rudow mit der 7 durch nach Spandau. Kann ich niemandem empfehlen."
+  },
+  {
+   "id": "s095",
+   "t": 505,
+   "speaker": "Person 15",
+   "text": "Boah, also da war mal Zugverspätung. Da sollte es nach Warschau gehen, und da habe ich zwölf Stunden gebraucht."
+  },
+  {
+   "id": "s096",
+   "t": 512,
+   "speaker": "Interview",
+   "text": "Ai, ai! Das war schon sehr lange."
+  },
+  {
+   "id": "s097",
+   "t": 513,
+   "speaker": "Person 15",
+   "text": "Es war nicht so cool."
+  },
+  {
+   "id": "s098",
+   "t": 515,
+   "speaker": "Person 25",
+   "text": "Die längste Strecke: Berlin–Lissabon, Berlin–Budapest."
+  },
+  {
+   "id": "s099",
+   "t": 518,
+   "speaker": "Interview",
+   "text": "Hallo! Das ist schon einiges. Berlin–Lissabon fährt man wahrscheinlich zwölf Stunden oder so?"
+  },
+  {
+   "id": "s100",
+   "t": 525,
+   "speaker": "Person 25",
+   "text": "Eher zwei Tage. Also erst mal nach Paris, und dann von Paris im Nachtzug. Das ist ein bisschen länger."
+  },
+  {
+   "id": "s101",
+   "t": 532,
+   "speaker": "Person 26",
+   "text": "Also meine längste Fahrt war von hier bis nach Italien."
+  },
+  {
+   "id": "s102",
+   "t": 534,
+   "speaker": "Person 13",
+   "text": "Ich bin schon in Peru, glaube ich, vier Tage mit dem Zug gefahren. Also ich kenne mich aus in der Welt.",
+   "flag": "unclear",
+   "note": "ASR: 'also ich k mich aus in der Welt es nicht'"
+  },
+  {
+   "id": "s103",
+   "t": 541,
+   "speaker": "Interview",
+   "text": "Ja? Und hat das Spaß gemacht, oder war es anstrengend?"
+  },
+  {
+   "id": "s104",
+   "t": 543,
+   "speaker": "Person 13",
+   "text": "Mit dem Orient-Express gefahren, war auch schön."
+  },
+  {
+   "id": "s105",
+   "t": 546,
+   "speaker": "Interview",
+   "text": "Der Orient-Express, das heißt von Paris bis nach Istanbul?"
+  },
+  {
+   "id": "s106",
+   "t": 549,
+   "speaker": "Person 13",
+   "text": "Ja, genau. Und der fährt immer noch."
+  },
+  {
+   "id": "s107",
+   "t": 551,
+   "speaker": "Interview",
+   "text": "Ich will den auch fahren. Der fährt immer noch?"
+  },
+  {
+   "id": "s108",
+   "t": 554,
+   "speaker": "Person 13",
+   "text": "Ja."
+  },
+  {
+   "id": "s109",
+   "t": 554,
+   "speaker": "Interview",
+   "text": "Wow."
+  },
+  {
+   "id": "s110",
+   "t": 555,
+   "speaker": "Person 13",
+   "text": "Ungefähr 140 € die Strecke.",
+   "flag": "unclear",
+   "note": "Price as stated by the speaker; not verified"
+  },
+  {
+   "id": "s111",
+   "t": 557,
+   "speaker": "Interview",
+   "text": "Gar nicht so viel."
+  },
+  {
+   "id": "s112",
+   "t": 559,
+   "speaker": "Interview",
+   "text": "Was war deine längste Zugreise?"
+  },
+  {
+   "id": "s113",
+   "t": 562,
+   "speaker": "Person 27",
+   "text": "Oh, mit einem Liegewagen nach Paris. Also von Unterhaching nach Paris. Das war über Nacht. Ich denke, um die zehn bis zwölf Stunden.",
+   "flag": "unclear",
+   "note": "ASR: 'vonunsteig nach Paris' – the starting town is uncertain"
+  },
+  {
+   "id": "s114",
+   "t": 572,
+   "speaker": "Person 28",
+   "text": "Oh ja, Tatsache, eigentlich nur nach Spanien, weil ich reise gerne mit dem Zug. Lieber Zug und Bus. Ist besser als Flugzeug. Ich hasse Flugzeug."
+  },
+  {
+   "id": "s115",
+   "t": 581,
+   "speaker": "Person 29",
+   "text": "Vielleicht, keine Ahnung, vielleicht so zehn Stunden, ca., plus minus. Vielleicht von Zürich nach Hamburg."
+  },
+  {
+   "id": "s116",
+   "t": 587,
+   "speaker": "Interview",
+   "text": "Und dann, was machst du im Zug? Wie unterhältst du dich im Zug? Das ist manchmal langweilig, Zug zu fahren."
+  },
+  {
+   "id": "s117",
+   "t": 594,
+   "speaker": "Person 12",
+   "text": "Also ich spreche eigentlich mit meiner Mama oder mit meinem Papa immer über etwas."
+  },
+  {
+   "id": "s118",
+   "t": 600,
+   "speaker": "Interview",
+   "text": "Das ist ein Glücksfall, dass du einen interessanten Papa hast."
+  },
+  {
+   "id": "s119",
+   "t": 607,
+   "speaker": "Person 30",
+   "text": "Opa! Ach, ich bin Opa."
+  },
+  {
+   "id": "s120",
+   "t": 609,
+   "speaker": "Interview",
+   "text": "Ja, das ist ja toll!"
+  },
+  {
+   "id": "s121",
+   "t": 610,
+   "speaker": "Interview",
+   "text": "Wie unterhältst du dich im Zug? Wie verbringst du die Zeit?"
+  },
+  {
+   "id": "s122",
+   "t": 614,
+   "speaker": "Person 14",
+   "text": "Gerade hatte ich ein zweistündiges Gespräch mit jemandem, den ich noch nicht kannte, im Restaurant. Das mache ich sehr häufig."
+  },
+  {
+   "id": "s123",
+   "t": 619,
+   "speaker": "Interview",
+   "text": "Ist ja toll! Ich habe immer das Gefühl, dass die Leute eher verschlossen sind, eher so: Lass mich in Ruhe."
+  },
+  {
+   "id": "s124",
+   "t": 625,
+   "speaker": "Person 14",
+   "text": "Deswegen sitze ich immer im Restaurant beim Bierchen, und dann geht's. Genau, beim Bierchen oder beim Kaffee oder was auch immer, und dann ist eigentlich immer ein Gespräch drin, meiner Erfahrung nach."
+  },
+  {
+   "id": "s125",
+   "t": 635,
+   "speaker": "Interview",
+   "text": "Das ist echt ein guter Tipp."
+  },
+  {
+   "id": "s126",
+   "t": 637,
+   "speaker": "Person 31",
+   "text": "Ich schaue Filme, lese, und ja, so was."
+  },
+  {
+   "id": "s127",
+   "t": 642,
+   "speaker": "Person 32",
+   "text": "Also ich bin gerne alleine im Zug und schau aus dem Fenster, und manchmal habe ich auch einen Laptop dabei oder ein Buch zum Lesen. Aber das Gefühl, dahinzurauschen, das reicht schon manchmal."
+  },
+  {
+   "id": "s128",
+   "t": 660,
+   "speaker": "Interview",
+   "text": "Wenn du jetzt Bahn fährst: Wie unterhältst du dich, und was machst du da?"
+  },
+  {
+   "id": "s129",
+   "t": 665,
+   "speaker": "Person 33",
+   "text": "Entweder bin ich mit Madame, oder ich habe halt Musik in den Ohren, ja, so."
+  },
+  {
+   "id": "s130",
+   "t": 670,
+   "speaker": "Person 34",
+   "text": "Früher wurde mir gesagt, dass man sich auch mal so spontan irgendwie unterhalten hat in der Bahn. Aber ich kenne so was gar nicht, dass man sich jetzt mit seinen Sitznachbarn irgendwie über Gott und die Welt unterhält. Ich kenne das nicht."
+  },
+  {
+   "id": "s131",
+   "t": 685,
+   "speaker": "Person 35",
+   "text": "Das kenne ich auch nicht. Ich fahre oft mit der Bahn, aber die Leute wollen alleine gelassen werden."
+  },
+  {
+   "id": "s132",
+   "t": 689,
+   "speaker": "Person 34",
+   "text": "Ja, genau, genau. So kenne ich das auch."
+  },
+  {
+   "id": "s133",
+   "t": 691,
+   "speaker": "Person 35",
+   "text": "Deswegen Musik. Und wenn ich mal keine Kopfhörer dabeihab, dann ärgere ich mich immer, weil ich keine Unterhaltung hab, dann in dem Fall. Aber so soll's sein."
+  },
+  {
+   "id": "s134",
+   "t": 699,
+   "speaker": "Interview",
+   "text": "Und plant ihr vielleicht eine Strecke, so eine richtig lange Strecke mit dem Zug?"
+  },
+  {
+   "id": "s135",
+   "t": 704,
+   "speaker": "Person 36",
+   "text": "Mit dem Zug leider noch nicht. Aber so eine Europareise kann man ja auch super machen mit dem Zug."
+  },
+  {
+   "id": "s136",
+   "t": 711,
+   "speaker": "Person 37",
+   "text": "Das kann man. Und man kann super schön zu den Nordlichtern fahren, Finnland, Schweden. Das ist total schön im Zug. Da gibt es auch tolle Züge, Schlafzüge. Kann ich auch empfehlen."
+  },
+  {
+   "id": "s137",
+   "t": 721,
+   "speaker": "Person 37",
+   "text": "Stehst du morgens auf, bist in deinem Bett, kannst die Gardinen zur Seite ziehen und siehst schon die Schneelandschaft draußen. Das ist unheimlich schön."
+  },
+  {
+   "id": "s138",
+   "t": 730,
+   "speaker": "Interview",
+   "text": "Habt ihr Träume oder Pläne, irgendwo so eine längere Strecke mit dem Zug zu fahren?"
+  },
+  {
+   "id": "s139",
+   "t": 738,
+   "speaker": "Person 38",
+   "text": "Paris–Berlin, ja. Ein Traum. Und Moskau, Sibirien, aber jetzt nicht möglich."
+  },
+  {
+   "id": "s140",
+   "t": 744,
+   "speaker": "Interview",
+   "text": "Jetzt nicht möglich. Es gibt auch Moskau–Peking. Das wäre unglaublich."
+  },
+  {
+   "id": "s141",
+   "t": 755,
+   "speaker": "Person 13",
+   "text": "Aber ich habe das gemacht."
+  },
+  {
+   "id": "s142",
+   "t": 758,
+   "speaker": "Interview",
+   "text": "Du hast das gemacht?"
+  },
+  {
+   "id": "s143",
+   "t": 760,
+   "speaker": "Person 13",
+   "text": "Los Angeles, New Orleans, Memphis, Chicago, New York, mit dem Zug."
+  },
+  {
+   "id": "s144",
+   "t": 766,
+   "speaker": "Person 39",
+   "text": "Oh, im August sind wir von New York, New Orleans, Memphis, Chicago, Montreal, New York mit dem Auto gefahren."
+  },
+  {
+   "id": "s145",
+   "t": 774,
+   "speaker": "Interview",
+   "text": "Ihr mit dem Auto, aber ihr habt das gemacht! Wie fantastisch!"
+  },
+  {
+   "id": "s146",
+   "t": 779,
+   "speaker": "Interview",
+   "text": "Und machst du so Pläne, mit dem Zug durch die USA oder durch …?"
+  },
+  {
+   "id": "s147",
+   "t": 783,
+   "speaker": "Person 40",
+   "text": "Ja, sehr gerne. Ja, ja. Ich würde sehr gerne längere Zugreisen machen, auch mit Nachtzügen. Ich finde es eine sehr viel schönere Art zu reisen, eben weil man mit Menschen in Kontakt kommt, weil man sehr viel beobachten kann, sowohl in der Landschaft als auch im Sozialen."
+  },
+  {
+   "id": "s148",
+   "t": 797,
+   "speaker": "Person 40",
+   "text": "Also das gibt's ja schon in Berlin, wenn man in Berlin die Ringbahn fährt. Ich habe lange an der Universität gearbeitet, und meine Studierenden mussten im ersten Semester beobachten und aufschreiben, was sie sehen in der S-Bahn: wie sich die Menschen ändern, wie die Verhältnisse sich ändern. Und das finde ich sehr interessant.",
+   "flag": "unclear",
+   "note": "ASR: 'mussten im halt erstes beobachten'"
+  },
+  {
+   "id": "s149",
+   "t": 815,
+   "speaker": "Person 41",
+   "text": "Ja, das ist ein schönes Erlebnis. Also geplant im Moment nicht. Aber was ich vielleicht mal machen würde: zum Beispiel in Finnland, von Helsinki ins Lappland, genau, um diese Auroras zu sehen."
+  },
+  {
+   "id": "s150",
+   "t": 830,
+   "speaker": "Interview",
+   "text": "Genau, ja, das wäre noch eine Idee."
+  },
+  {
+   "id": "s151",
+   "t": 833,
+   "speaker": "Host",
+   "text": "Janusch, hast du jetzt auch Lust bekommen, in einen Zug einzusteigen? Nicht nur jetzt, sondern generell?"
+  },
+  {
+   "id": "s152",
+   "t": 840,
+   "speaker": "Janusch",
+   "text": "Und zwar: Ich freue mich sehr darauf, im Februar nach Warschau zu fahren."
+  },
+  {
+   "id": "s153",
+   "t": 845,
+   "speaker": "Host",
+   "text": "Wir beide fahren zusammen nach Warschau."
+  },
+  {
+   "id": "s154",
+   "t": 847,
+   "speaker": "Host",
+   "text": "Wo fahrt ihr denn als Nächstes hin? Schreibt uns doch mal einen Kommentar! Wo fahrt ihr als Nächstes hin, freut ihr euch darauf, und habt ihr vielleicht auch lustige Geschichten beim Bahnfahren erlebt? Wir freuen uns auf eure Antworten."
+  },
+  {
+   "id": "s155",
+   "t": 860,
+   "speaker": "Host",
+   "text": "Und ihr könnt natürlich weiterüben, auch mit unserem Material als Mitglied von Easy German. easygerman.org/membership ist unser Link, und dann bekommt ihr zu diesem Video interaktive Übungen, Vokabeln und vieles mehr. Wir freuen uns auf euch! Tschüss, und danke, Janusch!"
+  },
+  {
+   "id": "s156",
+   "t": 894,
+   "speaker": "Janusch",
+   "text": "Ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 352,
+   "asr": "wenn ihr mal auf Reisen seid … nordvpn … ein gutes Angebot",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:52–07:27) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 103,
+   "asr": "woher seid ihr g Rus Spannung Rathaus Spandau",
+   "edited": "Woher seid ihr gekommen? – Rathaus Spandau.",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 184,
+   "asr": "SNCF",
+   "edited": "SNCF",
+   "reason": "French railway company",
+   "confidence": "high"
+  },
+  {
+   "t": 200,
+   "asr": "Ruhrgebiet",
+   "edited": "Ruhrgebiet",
+   "reason": "Kept",
+   "confidence": "high"
+  },
+  {
+   "t": 246,
+   "asr": "im flixrain Gefahren … flixin",
+   "edited": "im Flixtrain gefahren … Flixtrain",
+   "reason": "Name of a private rail operator",
+   "confidence": "high"
+  },
+  {
+   "t": 465,
+   "asr": "Moral nach Moskau",
+   "edited": "Murmansk nach Moskau",
+   "reason": "City uncertain (flagged)",
+   "confidence": "low"
+  },
+  {
+   "t": 493,
+   "asr": "ist wiederlich … nach Rudo",
+   "edited": "ist widerlich … nach Rudow",
+   "reason": "ASR; Berlin district Rudow",
+   "confidence": "high"
+  },
+  {
+   "t": 540,
+   "asr": "mit or und Express gefahren war auch sch or",
+   "edited": "Mit dem Orient-Express gefahren, war auch schön.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 821,
+   "asr": "ins labland … diese Auras",
+   "edited": "ins Lappland … diese Auroras",
+   "reason": "Northern lights",
+   "confidence": "high"
+  },
+  {
+   "t": 861,
+   "asr": "easygerman. /membership",
+   "edited": "easygerman.org/membership",
+   "reason": "URL",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Hauptbahnhof",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hauptbahnhöfe",
+   "en": "central station",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "Wir stehen gerade hier am Hauptbahnhof in Berlin",
+    "t": 0
+   },
+   "example_new": "Wir treffen uns am Hauptbahnhof.",
+   "note": "Abbreviation: Hbf"
+  },
+  {
+   "id": "v02",
+   "de": "Koffer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Koffer",
+   "en": "suitcase",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "wo die ganzen Menschen mit den Koffern eigentlich hinwollen",
+    "t": 0
+   },
+   "example_new": "Mein Koffer ist zu schwer."
+  },
+  {
+   "id": "v03",
+   "de": "irgendwohin",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "somewhere (direction)",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Fahren Sie jetzt mit dem Zug irgendwohin",
+    "t": 23
+   },
+   "example_new": "Lass uns am Wochenende irgendwohin fahren!",
+   "note": "irgendwo = somewhere (location)"
+  },
+  {
+   "id": "v04",
+   "de": "ankommen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to arrive",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "das heißt, ihr seid jetzt angekommen?",
+    "t": 46
+   },
+   "example_new": "Der Zug kommt um 14 Uhr an.",
+   "forms": "kommt an – ist angekommen",
+   "note": "die Ankunft"
+  },
+  {
+   "id": "v05",
+   "de": "etwas vorhaben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to plan, to have in mind",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Und was habt ihr vor in Berlin?",
+    "t": 51
+   },
+   "example_new": "Hast du am Wochenende schon etwas vor?",
+   "forms": "hat vor – hat vorgehabt"
+  },
+  {
+   "id": "v06",
+   "de": "pendeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to commute",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "Und fahrt ihr regelmäßig? Pendelt ihr?",
+    "t": 104
+   },
+   "example_new": "Ich pendle jeden Tag von Potsdam nach Berlin.",
+   "forms": "pendelt – ist gependelt",
+   "note": "der Pendler / die Pendlerin"
+  },
+  {
+   "id": "v07",
+   "de": "anstrengend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "exhausting, tiring",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Anstrengend.",
+    "t": 153
+   },
+   "example_new": "Die Reise war lang und anstrengend."
+  },
+  {
+   "id": "v08",
+   "de": "gemütlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "comfortable, cosy",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Ja, gemütlich. Bisschen dreckig.",
+    "t": 161
+   },
+   "example_new": "Im Nachtzug war es gemütlicher als gedacht.",
+   "note": "Recycled from chapter 6"
+  },
+  {
+   "id": "v09",
+   "de": "Strecke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Strecken",
+   "en": "route, distance, line",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "die erste Strecke geht von Berlin nach Hannover",
+    "t": 195
+   },
+   "example_new": "Die Strecke Berlin–Hamburg ist sehr schnell."
+  },
+  {
+   "id": "v10",
+   "de": "Verspätung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Verspätungen",
+   "en": "delay",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "mit Verspätungen und wenn der Zug voll ist",
+    "t": 228
+   },
+   "example_new": "Der ICE hat 20 Minuten Verspätung.",
+   "note": "Recycled from chapter 13"
+  },
+  {
+   "id": "v11",
+   "de": "gebunden sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be tied (to), not free",
+   "level": "expression",
+   "group": "Reisen",
+   "example_video": {
+    "text": "im Gegensatz zum Auto ist man halt gebunden",
+    "t": 257
+   },
+   "example_new": "Mit Kindern ist man zeitlich gebunden."
+  },
+  {
+   "id": "v12",
+   "de": "Taktung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Taktungen",
+   "en": "schedule, frequency (of trains)",
+   "level": "extra",
+   "group": "Bahn",
+   "example_video": {
+    "text": "Man muss immer genau die Taktung haben",
+    "t": 257
+   },
+   "example_new": "Die S-Bahn fährt in einer Taktung von zehn Minuten.",
+   "note": "der Takt"
+  },
+  {
+   "id": "v13",
+   "de": "umsteigen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to change (trains)",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "wenn man umsteigen muss",
+    "t": 281
+   },
+   "example_new": "In Hannover müssen Sie umsteigen.",
+   "forms": "steigt um – ist umgestiegen"
+  },
+  {
+   "id": "v14",
+   "de": "Anschluss",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Anschlüsse",
+   "en": "connection (train)",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "dass man einen Anschluss hat",
+    "t": 330
+   },
+   "example_new": "Ich habe meinen Anschluss verpasst."
+  },
+  {
+   "id": "v15",
+   "de": "übernachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to stay overnight",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Und schon mal irgendwann übernachtet im Zug?",
+    "t": 458
+   },
+   "example_new": "Wir übernachten in einem kleinen Hotel.",
+   "forms": "übernachtet – hat übernachtet",
+   "note": "Recycled from chapter 10"
+  },
+  {
+   "id": "v16",
+   "de": "widerlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "disgusting, horrible",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ja, von Schönefeld aus nach Spandau ist widerlich.",
+    "t": 490
+   },
+   "example_new": "Das Essen war widerlich."
+  },
+  {
+   "id": "v17",
+   "de": "Nachtzug",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Nachtzüge",
+   "en": "night train",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "und dann von Paris im Nachtzug",
+    "t": 525
+   },
+   "example_new": "Mit dem Nachtzug fahren wir nach Wien."
+  },
+  {
+   "id": "v18",
+   "de": "Liegewagen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Liegewagen",
+   "en": "couchette car",
+   "level": "extra",
+   "group": "Bahn",
+   "example_video": {
+    "text": "mit einem Liegewagen nach Paris",
+    "t": 562
+   },
+   "example_new": "Im Liegewagen gibt es sechs Betten pro Abteil.",
+   "note": "der Schlafwagen = sleeping car"
+  },
+  {
+   "id": "v19",
+   "de": "sich unterhalten",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to talk, to chat; to entertain oneself",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Wie unterhältst du dich im Zug?",
+    "t": 587
+   },
+   "example_new": "Wir haben uns lange über Politik unterhalten.",
+   "forms": "unterhält sich – hat sich unterhalten",
+   "note": "die Unterhaltung = conversation; entertainment"
+  },
+  {
+   "id": "v20",
+   "de": "verschlossen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "reserved, closed",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "dass die Leute eher verschlossen sind",
+    "t": 619
+   },
+   "example_new": "Er ist ein sehr verschlossener Mensch."
+  },
+  {
+   "id": "v21",
+   "de": "Sitznachbar",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sitznachbarn",
+   "en": "person sitting next to you",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "mit seinen Sitznachbarn",
+    "t": 670
+   },
+   "example_new": "Mein Sitznachbar hat die ganze Fahrt geschlafen."
+  },
+  {
+   "id": "v22",
+   "de": "über Gott und die Welt reden",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to talk about anything and everything",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "irgendwie über Gott und die Welt unterhält",
+    "t": 670
+   },
+   "example_new": "Wir haben stundenlang über Gott und die Welt geredet."
+  },
+  {
+   "id": "v23",
+   "de": "Kopfhörer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kopfhörer",
+   "en": "headphones",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "wenn ich mal keine Kopfhörer dabeihab",
+    "t": 691
+   },
+   "example_new": "Ohne Kopfhörer fahre ich nicht Bahn."
+  },
+  {
+   "id": "v24",
+   "de": "Nordlichter",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "northern lights",
+   "level": "extra",
+   "group": "Reisen",
+   "example_video": {
+    "text": "zu den Nordlichtern fahren",
+    "t": 711
+   },
+   "example_new": "In Lappland kann man im Winter Nordlichter sehen."
+  },
+  {
+   "id": "v25",
+   "de": "unheimlich",
+   "pos": "Adv./Adj.",
+   "article": null,
+   "plural": null,
+   "en": "incredibly; eerie",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Das ist unheimlich schön.",
+    "t": 721
+   },
+   "example_new": "Der Wald war nachts unheimlich.",
+   "note": "As intensifier: unheimlich schön = really beautiful"
+  },
+  {
+   "id": "v26",
+   "de": "beobachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to observe, to watch",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "weil man sehr viel beobachten kann",
+    "t": 783
+   },
+   "example_new": "Ich beobachte gern die Leute im Café.",
+   "forms": "beobachtet – hat beobachtet"
+  },
+  {
+   "id": "v27",
+   "de": "einsteigen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to get on, to board",
+   "level": "core",
+   "group": "Bahn",
+   "example_video": {
+    "text": "in einen Zug einzusteigen",
+    "t": 833
+   },
+   "example_new": "Bitte einsteigen und Türen schließen!",
+   "forms": "steigt ein – ist eingestiegen",
+   "note": "aussteigen = to get off"
+  },
+  {
+   "id": "v28",
+   "de": "Erfahrung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Erfahrungen",
+   "en": "experience",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Ich habe eigentlich hauptsächlich positive Erfahrungen gemacht.",
+    "t": 313
+   },
+   "example_new": "Ich habe gute Erfahrungen mit der Bahn gemacht.",
+   "collocation": "Erfahrungen machen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Mit der Bahn unterwegs",
+  "groups": [
+   {
+    "label": "Bahn",
+    "items": [
+     "der Hauptbahnhof",
+     "die Strecke",
+     "umsteigen",
+     "der Anschluss",
+     "die Verspätung",
+     "der Nachtzug",
+     "der Liegewagen",
+     "einsteigen"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "der Koffer",
+     "irgendwohin",
+     "ankommen",
+     "etwas vorhaben",
+     "pendeln",
+     "übernachten",
+     "die Erfahrung"
+    ]
+   },
+   {
+    "label": "Im Zug",
+    "items": [
+     "sich unterhalten",
+     "der Sitznachbar",
+     "die Kopfhörer",
+     "über Gott und die Welt reden",
+     "beobachten"
+    ]
+   },
+   {
+    "label": "Bewertungen",
+    "items": [
+     "anstrengend",
+     "gemütlich",
+     "widerlich",
+     "verschlossen",
+     "unheimlich schön",
+     "gebunden sein"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Wohin? Wo? Woher? – nach, zu, in, aus, von",
+   "title_en": "Direction and place: wohin, wo, woher with nach, zu, in, aus, von",
+   "level_note": null,
+   "explanation": "For directions (wohin?) use nach + cities/countries without article (nach Köln, nach Polen, nach Hause), zu + people/places/buildings (zum Bahnhof, zum Hotel, zu Freunden) and in + Akk. for countries with an article and closed spaces (in die Schweiz, in einen Zug). For places (wo?) use in + Dat., bei + people, zu Hause. For origin (woher?) use aus (aus Freiburg, aus dem Studium) or von (von hier, von Paris nach …).",
+   "table": {
+    "head": [
+     "Frage",
+     "Präposition",
+     "Beispiele aus dem Video"
+    ],
+    "rows": [
+     [
+      "Wohin?",
+      "nach (Stadt/Land), nach Hause",
+      "nach Köln, nach Polen, nach Hause"
+     ],
+     [
+      "Wohin?",
+      "zu + Dat. (Person/Gebäude)",
+      "zum Bahnhof, zum Hotel"
+     ],
+     [
+      "Wohin?",
+      "in + Akk.",
+      "in einen Zug einsteigen, ins Lappland"
+     ],
+     [
+      "Wo?",
+      "in + Dat., bei, zu Hause",
+      "im Zug, im Restaurant, bei einem Bruder"
+     ],
+     [
+      "Woher?",
+      "aus / von",
+      "aus Freiburg, aus Bochum, von Paris"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Sie fährt jetzt zurück nach Polen.",
+     "t": 34
+    },
+    {
+     "text": "Zum Hotel gehen wir jetzt.",
+     "t": 44
+    },
+    {
+     "text": "Also ich komme gerade aus Bochum.",
+     "t": 59
+    }
+   ],
+   "examples_new": [
+    "Ich fahre am Wochenende nach Hamburg.",
+    "Wir gehen jetzt zum Bahnhof.",
+    "Sie kommt aus der Schweiz und fährt in die Türkei."
+   ],
+   "pitfall": "nach Hause = (going) home; zu Hause = (being) at home. And: in die Schweiz / in die Türkei (countries with article) – not *nach die Schweiz*.",
+   "quick_check": [
+    {
+     "q": "Ich fahre ___ Köln.",
+     "a": "nach"
+    },
+    {
+     "q": "Wir gehen jetzt ___ Hotel. (zu + dem)",
+     "a": "zum"
+    },
+    {
+     "q": "Er kommt gerade ___ Bochum.",
+     "a": "aus"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Relativsätze: der, den, dem, die, denen",
+   "title_en": "Relative clauses in the accusative and dative",
+   "level_note": null,
+   "explanation": "The relative pronoun takes its gender and number from the noun it refers to, but its CASE from its role in the relative clause. Accusative masculine: den; dative: dem (m./n.), der (f.), denen (plural). The verb goes to the end of the relative clause.",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "feminin",
+     "neutral",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akkusativ",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Dativ",
+      "dem",
+      "der",
+      "dem",
+      "denen"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Und was war die längste Zugfahrt, die du je gemacht hast?",
+     "t": 448
+    },
+    {
+     "text": "Gerade hatte ich ein zweistündiges Gespräch mit jemandem, den ich noch nicht kannte, im Restaurant.",
+     "t": 614
+    },
+    {
+     "text": "Was ist die längste Strecke, die Sie mit einem Zug gemacht haben?",
+     "t": 470
+    }
+   ],
+   "examples_new": [
+    "Der Zug, den ich nehme, fährt um acht.",
+    "Die Freunde, mit denen ich reise, kommen aus Bonn.",
+    "Das ist der Mann, dem ich meinen Platz gegeben habe."
+   ],
+   "pitfall": "Don't use the nominative by default: der Mann, den ich kenne (Akkusativ – I know him), not *der ich kenne*. Dative plural is denen, not *den*: die Leute, mit denen ich spreche.",
+   "quick_check": [
+    {
+     "q": "Das ist der Zug, ___ ich jeden Tag nehme.",
+     "a": "den"
+    },
+    {
+     "q": "Die Kollegen, mit ___ ich pendle, sind nett.",
+     "a": "denen"
+    },
+    {
+     "q": "Die Reise, ___ wir gemacht haben, war toll.",
+     "a": "die"
+    }
+   ]
+  },
+  {
+   "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+   "title_en": "Review: der/die/das längste …, die du je …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten. New combination: superlative + relative clause with je (ever): die längste Fahrt, die du je gemacht hast = the longest trip you have ever taken.",
+   "table": {
+    "head": [
+     "Artikel",
+     "maskulin (der Wunsch)",
+     "feminin (die Zeit)",
+     "neutral (das Video)"
+    ],
+    "rows": [
+     [
+      "der/die/das",
+      "der größte Wunsch",
+      "die schönste Zeit",
+      "das beste Video"
+     ],
+     [
+      "mein/meine/mein",
+      "mein größter Wunsch",
+      "meine schönste Zeit",
+      "mein bestes Video"
+     ],
+     [
+      "prädikativ",
+      "am größten",
+      "am schönsten",
+      "am besten"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das war die schönste Reise meines Lebens.",
+    "Der ICE ist der schnellste Zug in Deutschland.",
+    "Meine längste Fahrt dauerte zwei Tage."
+   ],
+   "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+   "quick_check": [
+    {
+     "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+     "a": "größter"
+    },
+    {
+     "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ trinke ich Tee. (gern)",
+     "a": "liebsten"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Und was war die längste Zugfahrt, die du je gemacht hast?",
+     "t": 448
+    },
+    {
+     "text": "Was ist die längste Strecke, die Sie mit einem Zug gemacht haben?",
+     "t": 470
+    },
+    {
+     "text": "Also meine längste Fahrt war von hier bis nach Italien.",
+     "t": 532
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Ortsnamen: Braunschweig, Spandau, Rudow",
+  "explanation": "German place names follow normal pronunciation rules: au [aʊ̯] (Spandau, Braunschweig), ei [aɪ̯] (Braunschweig, Freiburg), eu [ɔʏ̯]. Some names have special spellings: in Rudow and Pankow the final -w is silent (RU-do, PAN-ko); in Coesfeld the oe is a long o.",
+  "items": [
+   {
+    "de": "Braunschweig",
+    "note": "BRAUN-schweig [aʊ̯] [aɪ̯]"
+   },
+   {
+    "de": "Spandau",
+    "note": "SPAN-dau"
+   },
+   {
+    "de": "Rudow",
+    "note": "RU-do (w silent)"
+   },
+   {
+    "de": "Freiburg",
+    "note": "FREI-burg"
+   }
+  ],
+  "task": "Sagen Sie: „Ich fahre von Spandau über Rudow nach Braunschweig.“ / Say the sentence."
+ },
+ "real_life": [
+  {
+   "title": "Am Fahrkartenautomaten",
+   "context": "Eine Touristin fragt einen Mann am Bahnhof. / A tourist asks a man at the station.",
+   "lines": [
+    {
+     "speaker": "Touristin",
+     "text": "Entschuldigung, ich muss nach Potsdam. Wissen Sie, wo der Zug abfährt?"
+    },
+    {
+     "speaker": "Mann",
+     "text": "Der Regionalzug fährt von Gleis 14. Sie müssen nicht umsteigen."
+    },
+    {
+     "speaker": "Touristin",
+     "text": "Und wie lange dauert die Fahrt?"
+    },
+    {
+     "speaker": "Mann",
+     "text": "Ungefähr 25 Minuten. Aber Achtung: Heute hat er oft Verspätung."
+    },
+    {
+     "speaker": "Touristin",
+     "text": "Kein Problem, ich habe es nicht eilig. Vielen Dank!"
+    }
+   ]
+  },
+  {
+   "title": "Im Nachtzug",
+   "context": "Zwei Fremde im Liegewagen nach Wien. / Two strangers in a couchette to Vienna.",
+   "lines": [
+    {
+     "speaker": "Anja",
+     "text": "Fahren Sie auch bis Wien?"
+    },
+    {
+     "speaker": "Herr Toth",
+     "text": "Ja, und dann weiter nach Budapest. Das ist die längste Reise, die ich dieses Jahr mache."
+    },
+    {
+     "speaker": "Anja",
+     "text": "Toll! Ich fahre zu einer Freundin, die in Wien studiert."
+    },
+    {
+     "speaker": "Herr Toth",
+     "text": "Dann wünsche ich Ihnen eine gute Nacht. Morgen früh sind wir da."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Bahnwörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "umsteigen",
+     "to change trains"
+    ],
+    [
+     "der Anschluss",
+     "connection"
+    ],
+    [
+     "pendeln",
+     "to commute"
+    ],
+    [
+     "die Strecke",
+     "route"
+    ],
+    [
+     "der Liegewagen",
+     "couchette car"
+    ],
+    [
+     "einsteigen",
+     "to board"
+    ],
+    [
+     "die Verspätung",
+     "delay"
+    ],
+    [
+     "der Koffer",
+     "suitcase"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wohin fahren sie?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wohin fährt die Freundin von Person 3?",
+     "options": [
+      "Zurück nach Polen",
+      "Nach Köln",
+      "Nach Bayern"
+     ],
+     "answer": 0,
+     "explain": "„Sie fährt jetzt zurück nach Polen.“",
+     "t": 34
+    },
+    {
+     "q": "Was macht Person 7 in Frankfurt?",
+     "options": [
+      "Sie trifft Freunde aus dem Studium.",
+      "Sie hat ein Vorstellungsgespräch.",
+      "Sie besucht ihre Eltern."
+     ],
+     "answer": 0,
+     "explain": "„Ich treffe mich mit meinen Freunden aus dem Studium …“",
+     "t": 75
+    },
+    {
+     "q": "Was findet Person 13 an deutschen Zügen gut?",
+     "options": [
+      "Sie sind sehr modern.",
+      "Sie sind billig.",
+      "Sie sind immer pünktlich."
+     ],
+     "answer": 0,
+     "explain": "„… die Züge sind sehr modern in Deutschland.“",
+     "t": 180
+    },
+    {
+     "q": "Mit welchem berühmten Zug ist Person 13 gefahren?",
+     "options": [
+      "Mit dem Orient-Express",
+      "Mit dem Glacier Express",
+      "Mit der Transsibirischen Eisenbahn"
+     ],
+     "answer": 0,
+     "explain": "„Mit dem Orient-Express gefahren …“",
+     "t": 543
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 8 pendelt regelmäßig nach Braunschweig.",
+     "answer": false,
+     "explain": "„Nee.“",
+     "t": 104
+    },
+    {
+     "q": "Person 18 findet das Auto flexibler als die Bahn.",
+     "answer": true,
+     "explain": "„… dass man unabhängig fahren kann.“",
+     "t": 257
+    },
+    {
+     "q": "Person 14 spricht im Zug oft mit fremden Menschen.",
+     "answer": true,
+     "explain": "„… ein zweistündiges Gespräch mit jemandem, den ich noch nicht kannte … Das mache ich sehr häufig.“",
+     "t": 614
+    },
+    {
+     "q": "Person 35 unterhält sich gern mit Sitznachbarn.",
+     "answer": false,
+     "explain": "Die Leute wollen alleine gelassen werden – deswegen Musik.",
+     "t": 685
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wohin? Wo? Woher?",
+   "instruction_de": "Ergänzen Sie nach, zum, aus, im oder in.",
+   "instruction_en": "Fill in nach, zum, aus, im or in.",
+   "items": [
+    {
+     "q": "Wir fahren morgen ___ Hause.",
+     "answers": [
+      "nach"
+     ],
+     "explain": "Richtung nach Hause."
+    },
+    {
+     "q": "Ich bringe dich ___ Bahnhof.",
+     "answers": [
+      "zum"
+     ],
+     "explain": "zu + dem Bahnhof."
+    },
+    {
+     "q": "Sie kommt gerade ___ Freiburg.",
+     "answers": [
+      "aus"
+     ],
+     "explain": "Herkunft: aus."
+    },
+    {
+     "q": "___ Zug lese ich meistens.",
+     "answers": [
+      "Im"
+     ],
+     "explain": "Ort (wo?): in + Dativ = im."
+    },
+    {
+     "q": "Wir fahren im Sommer ___ die Schweiz.",
+     "answers": [
+      "in"
+     ],
+     "explain": "Land mit Artikel: in die Schweiz."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Relativpronomen",
+   "instruction_de": "Ergänzen Sie den, dem, die, das oder denen.",
+   "instruction_en": "Fill in the relative pronoun.",
+   "items": [
+    {
+     "q": "Das war die längste Fahrt, ___ ich je gemacht habe.",
+     "answers": [
+      "die"
+     ],
+     "explain": "die Fahrt (f), Akkusativ → die."
+    },
+    {
+     "q": "Ich sprach mit einem Mann, ___ ich nicht kannte.",
+     "answers": [
+      "den"
+     ],
+     "explain": "maskulin, Akkusativ → den."
+    },
+    {
+     "q": "Das sind die Freunde, mit ___ ich reise.",
+     "answers": [
+      "denen"
+     ],
+     "explain": "Plural, mit + Dativ → denen."
+    },
+    {
+     "q": "Der Zug, mit ___ wir gefahren sind, war voll.",
+     "answers": [
+      "dem"
+     ],
+     "explain": "maskulin, mit + Dativ → dem."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Superlativ",
+   "instruction_de": "Ergänzen Sie den Superlativ.",
+   "instruction_en": "Fill in the superlative.",
+   "items": [
+    {
+     "q": "Was war die ___ Reise, die du je gemacht hast? (lang)",
+     "answers": [
+      "längste"
+     ],
+     "explain": "die längste."
+    },
+    {
+     "q": "Der ICE ist der ___ Zug in Deutschland. (schnell)",
+     "answers": [
+      "schnellste"
+     ],
+     "explain": "der schnellste."
+    },
+    {
+     "q": "Am ___ fahre ich mit dem Nachtzug. (gern)",
+     "answers": [
+      "liebsten"
+     ],
+     "explain": "gern → am liebsten."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "umsteigen.",
+      "In Hannover",
+      "wir",
+      "müssen"
+     ],
+     "answer": "In Hannover müssen wir umsteigen.",
+     "alt": [
+      "Wir müssen in Hannover umsteigen."
+     ]
+    },
+    {
+     "words": [
+      "vor",
+      "Was",
+      "ihr",
+      "in Berlin?",
+      "habt"
+     ],
+     "answer": "Was habt ihr in Berlin vor?",
+     "alt": []
+    },
+    {
+     "words": [
+      "den",
+      "Das ist der Zug,",
+      "ich",
+      "nehme.",
+      "jeden Tag"
+     ],
+     "answer": "Das ist der Zug, den ich jeden Tag nehme.",
+     "alt": []
+    },
+    {
+     "words": [
+      "über Gott und die Welt.",
+      "Wir",
+      "uns",
+      "unterhalten"
+     ],
+     "answer": "Wir unterhalten uns über Gott und die Welt.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Ausdrücke",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Wenn man umsteigen muss, muss man meistens bangen.“",
+     "options": [
+      "Man hat Angst, den Anschluss zu verpassen.",
+      "Man muss viel bezahlen.",
+      "Man muss laufen."
+     ],
+     "answer": 0,
+     "explain": "bangen = Angst haben, sich Sorgen machen.",
+     "t": 281
+    },
+    {
+     "q": "„Der Zug fährt in einem durch.“",
+     "options": [
+      "Er fährt ohne Halt.",
+      "Er fährt im Kreis.",
+      "Er ist kaputt."
+     ],
+     "answer": 0,
+     "explain": "in einem durchfahren = ohne Pause fahren.",
+     "t": 195
+    },
+    {
+     "q": "„über Gott und die Welt reden“",
+     "options": [
+      "über alles Mögliche reden",
+      "über Religion streiten",
+      "beten"
+     ],
+     "answer": 0,
+     "explain": "= über viele verschiedene Themen sprechen.",
+     "t": 670
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine längste Reise",
+   "instruction_de": "Schreiben Sie 80–100 Wörter über Ihre längste (oder schönste) Reise. Wohin? Wie lange? Was haben Sie unterwegs gemacht? Benutzen Sie Präpositionen für Richtung und Ort und einen Relativsatz.",
+   "instruction_en": "Write 80–100 words about your longest journey.",
+   "items": [
+    {
+     "q": "Von wo nach wo? Wie? Wie lange? Was war besonders?"
+    }
+   ],
+   "model": "Die längste Reise, die ich je gemacht habe, war von München nach Istanbul – mit dem Zug! Ich bin zuerst nach Wien gefahren und dort in einen Nachtzug nach Budapest umgestiegen. Insgesamt war ich drei Tage unterwegs. Im Zug habe ich viel gelesen und aus dem Fenster geschaut. In Rumänien hat mich eine ältere Frau angesprochen, mit der ich lange über Gott und die Welt geredet habe. Sie hat mir sogar ihr Essen angeboten. Die Reise war anstrengend, aber unheimlich schön. Nächstes Jahr möchte ich mit dem Nachtzug nach Lappland fahren, um die Nordlichter zu sehen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie ein Bahnhofs-Interview: Fragen Sie eine Person nach ihrer Reise. / Do a station interview.",
+  "prep": [
+   "Bereiten Sie fünf Fragen vor (Wohin? Woher? Wie lange? Wie war die Fahrt? Längste Reise?).",
+   "Antworten Sie auch selbst.",
+   "Benutzen Sie mindestens einen Relativsatz."
+  ],
+  "starters": [
+   "Wo geht's hin?",
+   "Woher kommst du gerade?",
+   "Wie war die Fahrt?",
+   "Was war die längste Reise, die du je gemacht hast?",
+   "Was machst du im Zug?"
+  ],
+  "checklist": [
+   "I used nach / zu / aus / in correctly.",
+   "I used one relative clause (den/dem/denen).",
+   "I used one superlative.",
+   "I gave my opinion about the train."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Präposition: Ich fahre ___ Hause.",
+    "a": "nach"
+   },
+   {
+    "q": "Relativpronomen: der Mann, ___ ich kenne (Akk.)",
+    "a": "den"
+   },
+   {
+    "q": "Was bedeutet „umsteigen“?",
+    "a": "den Zug wechseln"
+   },
+   {
+    "q": "Wohin fahren Janusch und die Moderatorin im Februar?",
+    "a": "nach Warschau"
+   },
+   {
+    "q": "Was ist ein Nachtzug?",
+    "a": "ein Zug, der nachts fährt (mit Betten)"
+   },
+   {
+    "q": "Dativ Plural Relativpronomen?",
+    "a": "denen"
+   },
+   {
+    "q": "Superlativ von „lang“ (die … Reise)?",
+    "a": "die längste"
+   }
+  ],
+  "can_do": [
+   "I can talk about train travel and my travel plans.",
+   "I can use nach, zu, in, aus, von correctly.",
+   "I can form relative clauses in the accusative and dative.",
+   "I can tell about my longest journey."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Fahren Sie gern Zug? Warum (nicht)?",
+   "Was war Ihre längste Reise?",
+   "Was machen Sie im Zug, um sich zu unterhalten?",
+   "Von welcher Zugreise träumen Sie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Die Deutsche Bahn",
+  "text": "The Deutsche Bahn (DB) is Germany's main railway company. Its high-speed ICE trains connect big cities, regional trains (RE, RB) and the S-Bahn serve shorter routes, and private operators like Flixtrain offer cheaper long-distance tickets. Germans complain a lot about delays and missed connections – long-distance punctuality has often been well below 70 percent in recent years. Since 2023, the 'Deutschlandticket', a monthly subscription, lets you use all local and regional public transport in Germany (but not ICE/IC trains). Night trains have become popular again: the Austrian ÖBB Nightjet, for example, connects Berlin with Vienna, Paris and other cities."
+ }
+}

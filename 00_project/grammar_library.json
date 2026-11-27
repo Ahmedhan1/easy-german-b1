@@ -1991,5 +1991,125 @@
    }
   ],
   "first_ep": 21
+ },
+ "wohin_wo": {
+  "title_de": "Wohin? Wo? Woher? – nach, zu, in, aus, von",
+  "title_en": "Direction and place: wohin, wo, woher with nach, zu, in, aus, von",
+  "level_note": null,
+  "explanation": "For directions (wohin?) use nach + cities/countries without article (nach Köln, nach Polen, nach Hause), zu + people/places/buildings (zum Bahnhof, zum Hotel, zu Freunden) and in + Akk. for countries with an article and closed spaces (in die Schweiz, in einen Zug). For places (wo?) use in + Dat., bei + people, zu Hause. For origin (woher?) use aus (aus Freiburg, aus dem Studium) or von (von hier, von Paris nach …).",
+  "table": {
+   "head": [
+    "Frage",
+    "Präposition",
+    "Beispiele aus dem Video"
+   ],
+   "rows": [
+    [
+     "Wohin?",
+     "nach (Stadt/Land), nach Hause",
+     "nach Köln, nach Polen, nach Hause"
+    ],
+    [
+     "Wohin?",
+     "zu + Dat. (Person/Gebäude)",
+     "zum Bahnhof, zum Hotel"
+    ],
+    [
+     "Wohin?",
+     "in + Akk.",
+     "in einen Zug einsteigen, ins Lappland"
+    ],
+    [
+     "Wo?",
+     "in + Dat., bei, zu Hause",
+     "im Zug, im Restaurant, bei einem Bruder"
+    ],
+    [
+     "Woher?",
+     "aus / von",
+     "aus Freiburg, aus Bochum, von Paris"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich fahre am Wochenende nach Hamburg.",
+   "Wir gehen jetzt zum Bahnhof.",
+   "Sie kommt aus der Schweiz und fährt in die Türkei."
+  ],
+  "pitfall": "nach Hause = (going) home; zu Hause = (being) at home. And: in die Schweiz / in die Türkei (countries with article) – not *nach die Schweiz*.",
+  "quick_check": [
+   {
+    "q": "Ich fahre ___ Köln.",
+    "a": "nach"
+   },
+   {
+    "q": "Wir gehen jetzt ___ Hotel. (zu + dem)",
+    "a": "zum"
+   },
+   {
+    "q": "Er kommt gerade ___ Bochum.",
+    "a": "aus"
+   }
+  ],
+  "first_ep": 22
+ },
+ "relativ_akk_dat": {
+  "title_de": "Relativsätze: der, den, dem, die, denen",
+  "title_en": "Relative clauses in the accusative and dative",
+  "level_note": null,
+  "explanation": "The relative pronoun takes its gender and number from the noun it refers to, but its CASE from its role in the relative clause. Accusative masculine: den; dative: dem (m./n.), der (f.), denen (plural). The verb goes to the end of the relative clause.",
+  "table": {
+   "head": [
+    "",
+    "maskulin",
+    "feminin",
+    "neutral",
+    "Plural"
+   ],
+   "rows": [
+    [
+     "Nominativ",
+     "der",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Akkusativ",
+     "den",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Dativ",
+     "dem",
+     "der",
+     "dem",
+     "denen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Zug, den ich nehme, fährt um acht.",
+   "Die Freunde, mit denen ich reise, kommen aus Bonn.",
+   "Das ist der Mann, dem ich meinen Platz gegeben habe."
+  ],
+  "pitfall": "Don't use the nominative by default: der Mann, den ich kenne (Akkusativ – I know him), not *der ich kenne*. Dative plural is denen, not *den*: die Leute, mit denen ich spreche.",
+  "quick_check": [
+   {
+    "q": "Das ist der Zug, ___ ich jeden Tag nehme.",
+    "a": "den"
+   },
+   {
+    "q": "Die Kollegen, mit ___ ich pendle, sind nett.",
+    "a": "denen"
+   },
+   {
+    "q": "Die Reise, ___ wir gemacht haben, war toll.",
+    "a": "die"
+   }
+  ],
+  "first_ep": 22
  }
 }
