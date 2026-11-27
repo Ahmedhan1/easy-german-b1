@@ -1832,5 +1832,61 @@
    }
   ],
   "first_ep": 18
+ },
+ "partikeln": {
+  "title_de": "Modalpartikeln: halt, eben, ja, doch, mal",
+  "title_en": "Modal particles: halt, eben, ja, doch, mal",
+  "level_note": null,
+  "explanation": "Spoken German is full of small words that don't change the facts but add attitude. halt / eben: that's just how it is (resignation, obviousness). ja: as we both know (shared knowledge), or surprise. doch: contradiction or emphasis (Das ist doch klar!). mal: softens requests and suggestions (Checkt den mal aus! Erzähl mal!). They usually stand in the middle of the sentence and are unstressed.",
+  "table": {
+   "head": [
+    "Partikel",
+    "Wirkung",
+    "Beispiel aus dem Video"
+   ],
+   "rows": [
+    [
+     "halt / eben",
+     "So ist es nun mal.",
+     "Viele sagen halt einfach, was los ist."
+    ],
+    [
+     "ja",
+     "bekannt / selbstverständlich",
+     "Leute vergessen Sachen, das ist ja okay."
+    ],
+    [
+     "doch",
+     "Widerspruch / Betonung",
+     "Die Deutschen sind doch eher harmoniebedürftig."
+    ],
+    [
+     "mal",
+     "weicher, freundlicher",
+     "Checkt den mal aus! / Erzähl mal!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das ist halt so in Berlin.",
+   "Komm doch mit!",
+   "Kannst du mal das Fenster aufmachen?"
+  ],
+  "pitfall": "Particles are not translated word for word and are usually unstressed. Don't overuse them in formal writing – they are typical of speech.",
+  "quick_check": [
+   {
+    "q": "Weicher machen: Erzähl ___! (particle)",
+    "a": "mal"
+   },
+   {
+    "q": "Resignation: Das ist ___ so. (particle)",
+    "a": "halt / eben"
+   },
+   {
+    "q": "Widerspruch: Das stimmt ___ gar nicht!",
+    "a": "doch"
+   }
+  ],
+  "first_ep": 19
  }
 }
