@@ -1888,5 +1888,108 @@
    }
   ],
   "first_ep": 19
+ },
+ "wegen_genitiv": {
+  "title_de": "Gründe mit Präpositionen: wegen + Genitiv, für, zum",
+  "title_en": "Reasons with prepositions: wegen + genitive, für, zum",
+  "level_note": null,
+  "explanation": "Besides weil-clauses, reasons can be given with a preposition + noun. wegen takes the genitive in standard written German (wegen des Studiums, wegen eines Teils meiner Familie); in everyday speech many people use the dative (wegen dem Studium). With pronouns: wegen mir / meinetwegen. Also common: für + Akk. (fürs Studium = für das Studium) and zum + Nomen (zum Arbeiten).",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel",
+    "Register"
+   ],
+   "rows": [
+    [
+     "wegen + Genitiv",
+     "wegen des Studiums / wegen eines Teils meiner Familie",
+     "Standard, schriftlich"
+    ],
+    [
+     "wegen + Dativ",
+     "wegen dem Studium",
+     "gesprochen"
+    ],
+    [
+     "wegen mir / meinetwegen",
+     "Sie kam wegen mir nach Deutschland.",
+     "beides"
+    ],
+    [
+     "für + Akkusativ",
+     "Ich bin fürs Studium nach Berlin gekommen.",
+     "neutral"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wegen des schlechten Wetters fällt das Konzert aus.",
+   "Er ist wegen der Arbeit nach München gezogen.",
+   "Ich bin für einen Sprachkurs hier."
+  ],
+  "pitfall": "Genitive endings: masculine/neuter -es/-s on the article AND the noun: wegen des Regens, wegen eines Jobs; feminine: wegen der Arbeit (no ending on the noun).",
+  "quick_check": [
+   {
+    "q": "Wegen ___ Regens bleiben wir zu Hause. (der Regen)",
+    "a": "des"
+   },
+   {
+    "q": "Sie ist wegen ___ Arbeit umgezogen. (die Arbeit)",
+    "a": "der"
+   },
+   {
+    "q": "Ich bin ___ Studium nach Berlin gekommen. (für das)",
+    "a": "fürs"
+   }
+  ],
+  "first_ep": 21
+ },
+ "nebensatz_verbende": {
+  "title_de": "Wortstellung im Nebensatz: Verb am Ende",
+  "title_en": "Word order in subordinate clauses: verb at the end",
+  "level_note": null,
+  "explanation": "In subordinate clauses (after als, wenn, weil, dass, ob, obwohl …) the conjugated verb goes to the END. A frequent learner mistake is main-clause word order: *als ich kam nach Deutschland* → als ich nach Deutschland kam. If the subordinate clause comes first, the main clause starts with its verb (verb, verb in the middle): Als ich nach Deutschland kam, war alles neu. In spoken German, weil is sometimes followed by main-clause order – but not als, dass or obwohl.",
+  "table": {
+   "head": [
+    "falsch (Lernerfehler)",
+    "richtig"
+   ],
+   "rows": [
+    [
+     "als ich kam nach Deutschland",
+     "als ich nach Deutschland kam"
+    ],
+    [
+     "obwohl die Leute sagen, dass die Berliner sind nicht nett",
+     "obwohl die Leute sagen, dass die Berliner nicht nett sind"
+    ],
+    [
+     "Als ich nach Berlin kam, ich war schockiert.",
+     "Als ich nach Berlin kam, war ich schockiert."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Als ich nach Deutschland kam, konnte ich kein Wort Deutsch.",
+   "Ich wusste nicht, dass man hier oft bar bezahlt.",
+   "Obwohl es regnet, gehen wir spazieren."
+  ],
+  "pitfall": "With modal verbs or Perfekt, the conjugated verb is last: …, weil ich es nicht verstanden habe / weil ich nicht kommen kann.",
+  "quick_check": [
+   {
+    "q": "Ordnen Sie: als / ich / kam / nach Berlin → als ich nach Berlin ___",
+    "a": "kam"
+   },
+   {
+    "q": "Ich glaube, dass Berlin sehr grün ___. (sein)",
+    "a": "ist"
+   },
+   {
+    "q": "Als ich ankam, ___ ich müde. (sein, Präteritum)",
+    "a": "war"
+   }
+  ],
+  "first_ep": 21
  }
 }
