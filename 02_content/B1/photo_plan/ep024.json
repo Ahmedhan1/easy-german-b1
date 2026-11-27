@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "end of the working day"
+  },
+  {
+   "id": "v02",
+   "query": "draw to a close"
+  },
+  {
+   "id": "v03",
+   "query": "relax evening"
+  },
+  {
+   "id": "v04",
+   "query": "origin"
+  },
+  {
+   "id": "v05",
+   "query": "prejudice"
+  },
+  {
+   "id": "v06",
+   "query": "spend evening"
+  },
+  {
+   "id": "v07",
+   "query": "organise evening"
+  },
+  {
+   "id": "v08",
+   "query": "idea"
+  },
+  {
+   "id": "v09",
+   "query": "get something over with"
+  },
+  {
+   "id": "v10",
+   "query": "end  in a relaxed way"
+  },
+  {
+   "id": "v11",
+   "query": "read aloud family"
+  },
+  {
+   "id": "v12",
+   "query": "be finished with something"
+  },
+  {
+   "id": "v13",
+   "query": "drop by family"
+  },
+  {
+   "id": "v14",
+   "query": "three of us"
+  },
+  {
+   "id": "v15",
+   "query": "tidy up home"
+  },
+  {
+   "id": "v16",
+   "query": "treat oneself to something"
+  },
+  {
+   "id": "v17",
+   "query": "have to get up early"
+  },
+  {
+   "id": "v18",
+   "query": "adult education centre"
+  },
+  {
+   "id": "v19",
+   "query": "sign language"
+  },
+  {
+   "id": "v20",
+   "query": "restricted"
+  },
+  {
+   "id": "v21",
+   "query": "look back on"
+  },
+  {
+   "id": "v22",
+   "query": "get on someone's nerves"
+  },
+  {
+   "id": "v23",
+   "query": "calm down evening"
+  },
+  {
+   "id": "v24",
+   "query": "make oneself comfortable"
+  },
+  {
+   "id": "v25",
+   "query": "unwind evening"
+  },
+  {
+   "id": "v26",
+   "query": "in person"
+  },
+  {
+   "id": "v27",
+   "query": "not my thing"
+  },
+  {
+   "id": "v28",
+   "query": "hang out evening"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues say goodbye"
+  },
+  {
+   "index": 1,
+   "query": "Two friends plan to meet"
+  }
+ ],
+ "culture": "evening relaxing sofa reading"
+}

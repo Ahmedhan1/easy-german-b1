@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "adult"
+  },
+  {
+   "id": "v02",
+   "query": "adult"
+  },
+  {
+   "id": "v03",
+   "query": "young person"
+  },
+  {
+   "id": "v04",
+   "query": "take seriously"
+  },
+  {
+   "id": "v05",
+   "query": "implement"
+  },
+  {
+   "id": "v06",
+   "query": "stop"
+  },
+  {
+   "id": "v07",
+   "query": "trust"
+  },
+  {
+   "id": "v08",
+   "query": "stay overnight travel"
+  },
+  {
+   "id": "v09",
+   "query": "section"
+  },
+  {
+   "id": "v10",
+   "query": "hang out evening"
+  },
+  {
+   "id": "v11",
+   "query": "describe as"
+  },
+  {
+   "id": "v12",
+   "query": "responsibility"
+  },
+  {
+   "id": "v13",
+   "query": "sort out"
+  },
+  {
+   "id": "v14",
+   "query": "rent"
+  },
+  {
+   "id": "v15",
+   "query": "health insurance"
+  },
+  {
+   "id": "v16",
+   "query": "self-determination"
+  },
+  {
+   "id": "v17",
+   "query": "maturity"
+  },
+  {
+   "id": "v18",
+   "query": "be responsible for"
+  },
+  {
+   "id": "v19",
+   "query": "nostalgia"
+  },
+  {
+   "id": "v20",
+   "query": "curious"
+  },
+  {
+   "id": "v21",
+   "query": "immerse oneself in"
+  },
+  {
+   "id": "v22",
+   "query": "heartache"
+  },
+  {
+   "id": "v23",
+   "query": "constraint"
+  },
+  {
+   "id": "v24",
+   "query": "get lost"
+  },
+  {
+   "id": "v25",
+   "query": "carefree"
+  },
+  {
+   "id": "v26",
+   "query": "level-headed"
+  },
+  {
+   "id": "v27",
+   "query": "naive"
+  },
+  {
+   "id": "v28",
+   "query": "dizzy"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A daughter calls her mother"
+  },
+  {
+   "index": 1,
+   "query": "Two old school friends meet after 30 years"
+  }
+ ],
+ "culture": "youth hostel backpackers"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "compliment"
+  },
+  {
+   "id": "v02",
+   "query": "accept"
+  },
+  {
+   "id": "v03",
+   "query": "smile"
+  },
+  {
+   "id": "v04",
+   "query": "lively health"
+  },
+  {
+   "id": "v05",
+   "query": "be pleased about"
+  },
+  {
+   "id": "v06",
+   "query": "surprising"
+  },
+  {
+   "id": "v07",
+   "query": "expect"
+  },
+  {
+   "id": "v08",
+   "query": "voluntary"
+  },
+  {
+   "id": "v09",
+   "query": "association"
+  },
+  {
+   "id": "v10",
+   "query": "donation"
+  },
+  {
+   "id": "v11",
+   "query": "get it"
+  },
+  {
+   "id": "v12",
+   "query": "look good for one's age"
+  },
+  {
+   "id": "v13",
+   "query": "confirm"
+  },
+  {
+   "id": "v14",
+   "query": "self-confidence"
+  },
+  {
+   "id": "v15",
+   "query": "have difficulty"
+  },
+  {
+   "id": "v16",
+   "query": "care for family"
+  },
+  {
+   "id": "v17",
+   "query": "treasure"
+  },
+  {
+   "id": "v18",
+   "query": "put up a good fight"
+  },
+  {
+   "id": "v19",
+   "query": "make contacts work"
+  },
+  {
+   "id": "v20",
+   "query": "follow one's own path"
+  },
+  {
+   "id": "v21",
+   "query": "opportunity"
+  },
+  {
+   "id": "v22",
+   "query": "notice"
+  },
+  {
+   "id": "v23",
+   "query": "miss"
+  },
+  {
+   "id": "v24",
+   "query": "insinuate"
+  },
+  {
+   "id": "v25",
+   "query": "make an effort"
+  },
+  {
+   "id": "v26",
+   "query": "hold out"
+  },
+  {
+   "id": "v27",
+   "query": "brave"
+  },
+  {
+   "id": "v28",
+   "query": "persuade"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues in the office kitchen"
+  },
+  {
+   "index": 1,
+   "query": "A guest praises the food"
+  }
+ ],
+ "culture": "volunteers helping community"
+}

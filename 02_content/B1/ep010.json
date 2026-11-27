@@ -1051,7 +1051,9 @@
     "t": 94
    },
    "example_new": "Du musst die Warnung ernst nehmen.",
-   "forms": "nimmt ernst – hat ernst genommen"
+   "forms": "nimmt ernst – hat ernst genommen",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1131,7 +1133,9 @@
     "text": "weil es noch mal so ein neuer Abschnitt von meinem Leben war",
     "t": 181
    },
-   "example_new": "Das Studium war ein wichtiger Abschnitt in meinem Leben."
+   "example_new": "Das Studium war ein wichtiger Abschnitt in meinem Leben.",
+   "icon": "section",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1271,7 +1275,9 @@
     "text": "man ist jetzt für seine Taten verantwortlich",
     "t": 402
    },
-   "example_new": "Wer ist für das Projekt verantwortlich?"
+   "example_new": "Wer ist für das Projekt verantwortlich?",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1440,7 +1446,8 @@
      "der/die Jugendliche",
      "der Abschnitt",
      "die Reife"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verantwortung",
@@ -1451,7 +1458,8 @@
      "die Miete",
      "die Krankenversicherung",
      "die Selbstbestimmung"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Jung bleiben",
@@ -1462,7 +1470,8 @@
      "eintauchen in",
      "rumhängen",
      "die Nostalgie"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
@@ -1471,7 +1480,8 @@
      "abhandenkommen",
      "abgeklärt",
      "der Zwang"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

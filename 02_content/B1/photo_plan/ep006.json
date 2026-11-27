@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "spend money"
+  },
+  {
+   "id": "v02",
+   "query": "plan"
+  },
+  {
+   "id": "v03",
+   "query": "cosy"
+  },
+  {
+   "id": "v04",
+   "query": "district"
+  },
+  {
+   "id": "v05",
+   "query": "tip"
+  },
+  {
+   "id": "v06",
+   "query": "cheap money"
+  },
+  {
+   "id": "v07",
+   "query": "lose money"
+  },
+  {
+   "id": "v08",
+   "query": "note"
+  },
+  {
+   "id": "v09",
+   "query": "decide"
+  },
+  {
+   "id": "v10",
+   "query": "stroll around evening"
+  },
+  {
+   "id": "v11",
+   "query": "treat oneself to sth."
+  },
+  {
+   "id": "v12",
+   "query": "change money"
+  },
+  {
+   "id": "v13",
+   "query": "borrow"
+  },
+  {
+   "id": "v14",
+   "query": "excited"
+  },
+  {
+   "id": "v15",
+   "query": "traffic"
+  },
+  {
+   "id": "v16",
+   "query": "accident"
+  },
+  {
+   "id": "v17",
+   "query": "feel"
+  },
+  {
+   "id": "v18",
+   "query": "fair"
+  },
+  {
+   "id": "v19",
+   "query": "save money"
+  },
+  {
+   "id": "v20",
+   "query": "recommend"
+  },
+  {
+   "id": "v21",
+   "query": "deliver"
+  },
+  {
+   "id": "v22",
+   "query": "give away"
+  },
+  {
+   "id": "v23",
+   "query": "admire"
+  },
+  {
+   "id": "v24",
+   "query": "former"
+  },
+  {
+   "id": "v25",
+   "query": "disturbing"
+  },
+  {
+   "id": "v26",
+   "query": "check one's finances"
+  },
+  {
+   "id": "v27",
+   "query": "be enough money"
+  },
+  {
+   "id": "v28",
+   "query": "tight money"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A customer pays in a bakery"
+  },
+  {
+   "index": 1,
+   "query": "Two flatmates plan a weekend on a small budget"
+  }
+ ],
+ "culture": "paying cash cafe waiter tip"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "central station"
+  },
+  {
+   "id": "v02",
+   "query": "suitcase"
+  },
+  {
+   "id": "v03",
+   "query": "somewhere travel"
+  },
+  {
+   "id": "v04",
+   "query": "arrive travel"
+  },
+  {
+   "id": "v05",
+   "query": "plan travel"
+  },
+  {
+   "id": "v06",
+   "query": "commute train"
+  },
+  {
+   "id": "v07",
+   "query": "exhausting travel"
+  },
+  {
+   "id": "v08",
+   "query": "comfortable travel"
+  },
+  {
+   "id": "v09",
+   "query": "route"
+  },
+  {
+   "id": "v10",
+   "query": "delay"
+  },
+  {
+   "id": "v11",
+   "query": "be tied travel"
+  },
+  {
+   "id": "v12",
+   "query": "schedule"
+  },
+  {
+   "id": "v13",
+   "query": "change train"
+  },
+  {
+   "id": "v14",
+   "query": "connection"
+  },
+  {
+   "id": "v15",
+   "query": "stay overnight travel"
+  },
+  {
+   "id": "v16",
+   "query": "disgusting"
+  },
+  {
+   "id": "v17",
+   "query": "night train"
+  },
+  {
+   "id": "v18",
+   "query": "couchette car"
+  },
+  {
+   "id": "v19",
+   "query": "talk"
+  },
+  {
+   "id": "v20",
+   "query": "reserved"
+  },
+  {
+   "id": "v21",
+   "query": "person sitting next to you"
+  },
+  {
+   "id": "v22",
+   "query": "talk about anything and everything"
+  },
+  {
+   "id": "v23",
+   "query": "headphones"
+  },
+  {
+   "id": "v24",
+   "query": "northern lights"
+  },
+  {
+   "id": "v25",
+   "query": "incredibly"
+  },
+  {
+   "id": "v26",
+   "query": "observe travel"
+  },
+  {
+   "id": "v27",
+   "query": "get on train"
+  },
+  {
+   "id": "v28",
+   "query": "experience"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tourist asks a man at the station"
+  },
+  {
+   "index": 1,
+   "query": "Two strangers in a couchette to Vienna"
+  }
+ ],
+ "culture": "ice train germany station"
+}

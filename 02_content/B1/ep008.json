@@ -869,7 +869,9 @@
     "t": 6
    },
    "example_new": "Vor Wut konnte er nicht schlafen.",
-   "note": "wütend = angry"
+   "note": "wütend = angry",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -885,7 +887,9 @@
     "t": 6
    },
    "example_new": "Nach dem Tod ihres Vaters war die Trauer groß.",
-   "note": "traurig = sad; trauern um + Akk. = to mourn"
+   "note": "traurig = sad; trauern um + Akk. = to mourn",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -902,7 +906,9 @@
    },
    "example_new": "Wie gehst du mit Stress um?",
    "forms": "geht um – ist umgegangen",
-   "note": "der Umgang mit + Dat. = the way of dealing with"
+   "note": "der Umgang mit + Dat. = the way of dealing with",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -917,7 +923,9 @@
     "text": "Ich bin sehr gespannt auf die Antworten.",
     "t": 6
    },
-   "example_new": "Ich bin gespannt auf den neuen Film."
+   "example_new": "Ich bin gespannt auf den neuen Film.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -933,7 +941,9 @@
     "t": 53
    },
    "example_new": "Ich habe meinen Ärger runtergeschluckt.",
-   "forms": "schluckt runter – hat runtergeschluckt"
+   "forms": "schluckt runter – hat runtergeschluckt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -966,7 +976,9 @@
     "t": 201
    },
    "example_new": "Sie konnte ihre Freude nicht verbergen.",
-   "forms": "verbirgt – hat verborgen"
+   "forms": "verbirgt – hat verborgen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -981,7 +993,9 @@
     "text": "Ich mach das mit mir selber aus.",
     "t": 233
    },
-   "example_new": "Er spricht nie über Probleme, er macht alles mit sich selbst aus."
+   "example_new": "Er spricht nie über Probleme, er macht alles mit sich selbst aus.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -996,7 +1010,9 @@
     "text": "einen kleinen, engen Freundeskreis",
     "t": 233
    },
-   "example_new": "In meinem Freundeskreis spielen alle Volleyball."
+   "example_new": "In meinem Freundeskreis spielen alle Volleyball.",
+   "icon": "circle",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1028,7 +1044,9 @@
     "t": 281
    },
    "example_new": "Sie unterdrückte ein Lachen.",
-   "forms": "unterdrückt – hat unterdrückt"
+   "forms": "unterdrückt – hat unterdrückt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1045,7 +1063,9 @@
    },
    "example_new": "Bei dem Film habe ich geheult.",
    "forms": "heult – hat geheult",
-   "note": "Neutral: weinen"
+   "note": "Neutral: weinen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1061,7 +1081,9 @@
     "t": 314
    },
    "example_new": "Im Urlaub lebe ich meine Kreativität aus.",
-   "forms": "lebt aus – hat ausgelebt"
+   "forms": "lebt aus – hat ausgelebt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1077,7 +1099,9 @@
     "t": 341
    },
    "example_new": "Ich habe den Geruch erst später wahrgenommen.",
-   "forms": "nimmt wahr – hat wahrgenommen"
+   "forms": "nimmt wahr – hat wahrgenommen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1093,7 +1117,9 @@
     "t": 341
    },
    "example_new": "Ich bin mir der Gefahr bewusst.",
-   "note": "With genitive: dieser Gefühle"
+   "note": "With genitive: dieser Gefühle",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1109,7 +1135,9 @@
     "t": 354
    },
    "example_new": "Ich spüre die Sonne auf der Haut.",
-   "forms": "spürt – hat gespürt"
+   "forms": "spürt – hat gespürt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1158,7 +1186,9 @@
     "t": 471
    },
    "example_new": "Rauchen ist hier verboten.",
-   "forms": "verbietet – hat verboten"
+   "forms": "verbietet – hat verboten",
+   "icon": "forbid",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1191,7 +1221,9 @@
     "t": 534
    },
    "example_new": "Im Job muss man sich manchmal abgrenzen.",
-   "forms": "grenzt sich ab – hat sich abgegrenzt"
+   "forms": "grenzt sich ab – hat sich abgegrenzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1206,7 +1238,9 @@
     "text": "dass er so angespannt ist",
     "t": 542
    },
-   "example_new": "Vor dem Gespräch war die Stimmung angespannt."
+   "example_new": "Vor dem Gespräch war die Stimmung angespannt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1222,7 +1256,9 @@
     "t": 554
    },
    "example_new": "Im Job habe ich gerade viel Druck.",
-   "collocation": "unter Druck stehen"
+   "collocation": "unter Druck stehen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1253,7 +1289,9 @@
     "text": "Die ist selber von Rassismus betroffen.",
     "t": 630
    },
-   "example_new": "Viele Familien sind von der Krise betroffen."
+   "example_new": "Viele Familien sind von der Krise betroffen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1269,7 +1307,9 @@
     "t": 639
    },
    "example_new": "Bist du sauer auf mich?",
-   "collocation": "sauer sein auf + Akk."
+   "collocation": "sauer sein auf + Akk.",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1285,7 +1325,9 @@
     "t": 697
    },
    "example_new": "Man muss auch Trauer zulassen.",
-   "forms": "lässt zu – hat zugelassen"
+   "forms": "lässt zu – hat zugelassen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1300,7 +1342,9 @@
     "text": "nicht gleich so durch die Decke gehen",
     "t": 736
    },
-   "example_new": "Als er die Rechnung sah, ging er durch die Decke."
+   "example_new": "Als er die Rechnung sah, ging er durch die Decke.",
+   "icon": "walk",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1316,7 +1360,8 @@
      "der Druck",
      "heulen",
      "spüren"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Umgang mit Gefühlen",
@@ -1329,7 +1374,8 @@
      "wahrnehmen",
      "ausleben",
      "sich abgrenzen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Berührt sein",
@@ -1338,7 +1384,8 @@
      "mitnehmen",
      "betroffen sein von",
      "streicheln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Redewendungen",
@@ -1346,7 +1393,8 @@
      "durch die Decke gehen",
      "mit sich selbst ausmachen",
      "gespannt sein auf"
-    ]
+    ],
+    "icon": "message-circle"
    }
   ]
  },

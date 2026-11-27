@@ -908,7 +908,9 @@
     "t": 58
    },
    "example_new": "Im Sommer mache ich ein Praktikum bei einer Bank.",
-   "note": "der Praktikant / die Praktikantin"
+   "note": "der Praktikant / die Praktikantin",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -923,7 +925,9 @@
     "text": "und das war ein Minijob",
     "t": 82
    },
-   "example_new": "Neben dem Studium habe ich einen Minijob im Café."
+   "example_new": "Neben dem Studium habe ich einen Minijob im Café.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -954,7 +958,9 @@
     "text": "einen Termin vereinbart mit der Agentur für Arbeit",
     "t": 140
    },
-   "example_new": "Bei der Agentur für Arbeit kann man sich arbeitslos melden."
+   "example_new": "Bei der Agentur für Arbeit kann man sich arbeitslos melden.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -985,7 +991,9 @@
     "text": "habe dann meinen Lebenslauf übergeben",
     "t": 158
    },
-   "example_new": "Schicken Sie uns bitte Ihren Lebenslauf."
+   "example_new": "Schicken Sie uns bitte Ihren Lebenslauf.",
+   "icon": "sum",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1078,7 +1086,9 @@
     "t": 275
    },
    "example_new": "Als Freiberufler kann ich meine Zeit frei einteilen.",
-   "note": "freiberuflich"
+   "note": "freiberuflich",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1108,7 +1118,9 @@
     "text": "zu der Abteilung, wo ich mich beworben habe",
     "t": 349
    },
-   "example_new": "Sie arbeitet in der Marketingabteilung."
+   "example_new": "Sie arbeitet in der Marketingabteilung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1138,7 +1150,9 @@
     "text": "dass ich da für eine Gewerkschaft gearbeitet habe",
     "t": 588
    },
-   "example_new": "Die Gewerkschaft fordert mehr Lohn."
+   "example_new": "Die Gewerkschaft fordert mehr Lohn.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1153,7 +1167,9 @@
     "text": "Da waren die Arbeitsbedingungen sehr gut",
     "t": 588
    },
-   "example_new": "Die Arbeitsbedingungen in der Pflege müssen besser werden."
+   "example_new": "Die Arbeitsbedingungen in der Pflege müssen besser werden.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1169,7 +1185,9 @@
     "t": 607
    },
    "example_new": "Diese Woche habe ich zehn Überstunden gemacht.",
-   "collocation": "Überstunden machen"
+   "collocation": "Überstunden machen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1184,7 +1202,9 @@
     "text": "Ja, Feierabend ist Feierabend.",
     "t": 626
    },
-   "example_new": "Schönen Feierabend!"
+   "example_new": "Schönen Feierabend!",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1200,7 +1220,9 @@
     "t": 629
    },
    "example_new": "Ich arbeite Vollzeit, mein Mann Teilzeit.",
-   "note": "Teilzeit = part time"
+   "note": "Teilzeit = part time",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1248,7 +1270,9 @@
     "text": "dass das Verhältnis zwischen den Kollegen mehr professionell ist",
     "t": 731
    },
-   "example_new": "Ich habe ein gutes Verhältnis zu meiner Chefin."
+   "example_new": "Ich habe ein gutes Verhältnis zu meiner Chefin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1263,7 +1287,9 @@
     "text": "In den USA muss man seine Urlaubstage benutzen, wenn man krank ist.",
     "t": 807
    },
-   "example_new": "Ich habe noch drei Urlaubstage."
+   "example_new": "Ich habe noch drei Urlaubstage.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1296,7 +1322,9 @@
    },
    "example_new": "Er hat den Job gewechselt.",
    "forms": "wechselt – hat gewechselt",
-   "note": "Recycled from chapter 6 (Geld wechseln)"
+   "note": "Recycled from chapter 6 (Geld wechseln)",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1328,7 +1356,8 @@
      "die Unterlagen",
      "das Vorstellungsgespräch",
      "der Eindruck"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1340,7 +1369,8 @@
      "die Überstunden",
      "der Feierabend",
      "der Urlaubstag"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Arbeitswelt",
@@ -1350,7 +1380,8 @@
      "die Arbeitsbedingungen",
      "die Abteilung",
      "das Verhältnis"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Migration",
@@ -1360,7 +1391,8 @@
      "der Einstieg",
      "wechseln",
      "schätzen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

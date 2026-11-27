@@ -692,7 +692,9 @@
     "t": 35
    },
    "example_new": "Der Zug ist pünktlich angekommen.",
-   "note": "die Pünktlichkeit; unpünktlich"
+   "note": "die Pünktlichkeit; unpünktlich",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -722,7 +724,9 @@
     "text": "Überpünktlich.",
     "t": 40
    },
-   "example_new": "Meine Oma ist immer überpünktlich."
+   "example_new": "Meine Oma ist immer überpünktlich.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -769,7 +773,9 @@
     "text": "Ich bin immer ein bisschen spät dran",
     "t": 102
    },
-   "example_new": "Beeil dich, wir sind spät dran!"
+   "example_new": "Beeil dich, wir sind spät dran!",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -815,7 +821,9 @@
     "text": "Also bis eine Viertelstunde nach dem vereinbarten Moment",
     "t": 147
    },
-   "example_new": "Der Bus kommt in einer Viertelstunde."
+   "example_new": "Der Bus kommt in einer Viertelstunde.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -862,7 +870,9 @@
     "t": 167
    },
    "example_new": "Der Zug hat 20 Minuten Verspätung.",
-   "collocation": "Verspätung haben"
+   "collocation": "Verspätung haben",
+   "icon": "clock-exclamation",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -924,7 +934,9 @@
     "text": "es ist gut, wenn man vorher Bescheid sagt",
     "t": 431
    },
-   "example_new": "Sag mir bitte Bescheid, wenn du später kommst."
+   "example_new": "Sag mir bitte Bescheid, wenn du später kommst.",
+   "icon": "message-circle",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -940,7 +952,9 @@
     "t": 330
    },
    "example_new": "Die Kunden wurden langsam ungeduldig.",
-   "note": "die Ungeduld (chapter 7)"
+   "note": "die Ungeduld (chapter 7)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -956,7 +970,9 @@
     "t": 357
    },
    "example_new": "Mach dir keine Sorgen!",
-   "collocation": "sich Sorgen machen um + Akk."
+   "collocation": "sich Sorgen machen um + Akk.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -973,7 +989,9 @@
    },
    "example_new": "Ich ärgere mich über den Stau.",
    "forms": "ärgert sich – hat sich geärgert",
-   "collocation": "sich ärgern über + Akk."
+   "collocation": "sich ärgern über + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1003,7 +1021,9 @@
     "text": "weil die Bahn nicht rechtzeitig gekommen ist",
     "t": 381
    },
-   "example_new": "Ich bin rechtzeitig zum Film gekommen."
+   "example_new": "Ich bin rechtzeitig zum Film gekommen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1018,7 +1038,9 @@
     "text": "dann kann man ja nichts dafür",
     "t": 381
    },
-   "example_new": "Ich kann nichts dafür, dass der Bus zu spät war."
+   "example_new": "Ich kann nichts dafür, dass der Bus zu spät war.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1034,7 +1056,9 @@
     "t": 390
    },
    "example_new": "Früh aufzustehen fällt mir schwer.",
-   "forms": "fällt schwer – ist schwergefallen"
+   "forms": "fällt schwer – ist schwergefallen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1050,7 +1074,9 @@
     "t": 390
    },
    "example_new": "Kannst du mir verzeihen?",
-   "forms": "verzeiht – hat verziehen"
+   "forms": "verzeiht – hat verziehen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1080,7 +1106,9 @@
     "text": "ich warte seit einer Ewigkeit!",
     "t": 486
    },
-   "example_new": "Wir haben uns seit einer Ewigkeit nicht gesehen."
+   "example_new": "Wir haben uns seit einer Ewigkeit nicht gesehen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1128,7 +1156,8 @@
      "die Viertelstunde",
      "spät dran sein",
      "seit einer Ewigkeit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Verabredungen",
@@ -1139,7 +1168,8 @@
      "sich melden",
      "das Zeitmanagement",
      "schaffen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle beim Warten",
@@ -1149,7 +1179,8 @@
      "sich Sorgen machen",
      "schwerfallen",
      "verzeihen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Ausreden",
@@ -1159,7 +1190,8 @@
      "die Schlamperei",
      "quatschen",
      "es kommt darauf an"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

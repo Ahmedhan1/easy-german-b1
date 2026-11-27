@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "neighbour"
+  },
+  {
+   "id": "v02",
+   "query": "complain"
+  },
+  {
+   "id": "v03",
+   "query": "puberty"
+  },
+  {
+   "id": "v04",
+   "query": "jump around"
+  },
+  {
+   "id": "v05",
+   "query": "not that I know of"
+  },
+  {
+   "id": "v06",
+   "query": "property management"
+  },
+  {
+   "id": "v07",
+   "query": "get along with"
+  },
+  {
+   "id": "v08",
+   "query": "sunbathe evening"
+  },
+  {
+   "id": "v09",
+   "query": "refrain from"
+  },
+  {
+   "id": "v10",
+   "query": "embarrassed"
+  },
+  {
+   "id": "v11",
+   "query": "noise"
+  },
+  {
+   "id": "v12",
+   "query": "get worked up"
+  },
+  {
+   "id": "v13",
+   "query": "poorly soundproofed"
+  },
+  {
+   "id": "v14",
+   "query": "slippers"
+  },
+  {
+   "id": "v15",
+   "query": "slam the door in sb.'s face"
+  },
+  {
+   "id": "v16",
+   "query": "vacuum cleaner"
+  },
+  {
+   "id": "v17",
+   "query": "be considerate of"
+  },
+  {
+   "id": "v18",
+   "query": "all the same"
+  },
+  {
+   "id": "v19",
+   "query": "apartment building"
+  },
+  {
+   "id": "v20",
+   "query": "agreement"
+  },
+  {
+   "id": "v21",
+   "query": "get involved in"
+  },
+  {
+   "id": "v22",
+   "query": "turn down"
+  },
+  {
+   "id": "v23",
+   "query": "bear"
+  },
+  {
+   "id": "v24",
+   "query": "turn down"
+  },
+  {
+   "id": "v25",
+   "query": "stand"
+  },
+  {
+   "id": "v26",
+   "query": "determine"
+  },
+  {
+   "id": "v27",
+   "query": "disturb"
+  },
+  {
+   "id": "v28",
+   "query": "request"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "It is 11 pm A tenant rings the neighbours bell"
+  },
+  {
+   "index": 1,
+   "query": "A neighbour reads a note"
+  }
+ ],
+ "culture": "apartment building quiet night windows"
+}

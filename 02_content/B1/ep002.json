@@ -1044,7 +1044,9 @@
    "example_new": "Nach der Arbeit im Garten fühle ich mich erfüllt.",
    "note": "die Erfüllung = fulfilment",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1123,7 +1125,9 @@
    },
    "example_new": "Ich finde Sprachen faszinierend.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1138,7 +1142,9 @@
    },
    "example_new": "Alle Mitglieder im Team sind gleichwertig.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1234,7 +1240,9 @@
     "text": "einfach eine Erfüllung im Leben zu haben",
     "t": 260
    },
-   "example_new": "Für viele Menschen ist die Familie die größte Erfüllung."
+   "example_new": "Für viele Menschen ist die Familie die größte Erfüllung.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1313,7 +1321,9 @@
    },
    "example_new": "Gib dir Mühe, dann schaffst du die Prüfung!",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1345,7 +1355,9 @@
    },
    "example_new": "Es ist frustrierend, wenn der Zug immer Verspätung hat.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1376,7 +1388,8 @@
      "erreichen",
      "verfolgen",
      "sich Mühe geben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1385,7 +1398,8 @@
      "die Erfüllung",
      "faszinierend",
      "frustrierend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Leben und Familie",
@@ -1395,7 +1409,8 @@
      "der Enkel",
      "abschließen",
      "die Ausbildung"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Gesellschaft",
@@ -1404,7 +1419,8 @@
      "die Nachhaltigkeit",
      "gleichwertig",
      "behandeln"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

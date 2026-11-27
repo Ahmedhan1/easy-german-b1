@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "change"
+  },
+  {
+   "id": "v02",
+   "query": "strict"
+  },
+  {
+   "id": "v03",
+   "query": "dissatisfied"
+  },
+  {
+   "id": "v04",
+   "query": "undo"
+  },
+  {
+   "id": "v05",
+   "query": "take up"
+  },
+  {
+   "id": "v06",
+   "query": "household"
+  },
+  {
+   "id": "v07",
+   "query": "get neglected"
+  },
+  {
+   "id": "v08",
+   "query": "pull oneself together"
+  },
+  {
+   "id": "v09",
+   "query": "lazy"
+  },
+  {
+   "id": "v10",
+   "query": "comfortable"
+  },
+  {
+   "id": "v11",
+   "query": "bring oneself to"
+  },
+  {
+   "id": "v12",
+   "query": "content"
+  },
+  {
+   "id": "v13",
+   "query": "calm"
+  },
+  {
+   "id": "v14",
+   "query": "angry"
+  },
+  {
+   "id": "v15",
+   "query": "impatience"
+  },
+  {
+   "id": "v16",
+   "query": "get rid of"
+  },
+  {
+   "id": "v17",
+   "query": "scatterbrained"
+  },
+  {
+   "id": "v18",
+   "query": "inner peace"
+  },
+  {
+   "id": "v19",
+   "query": "brave"
+  },
+  {
+   "id": "v20",
+   "query": "hesitate"
+  },
+  {
+   "id": "v21",
+   "query": "take a deep breath"
+  },
+  {
+   "id": "v22",
+   "query": "cope with"
+  },
+  {
+   "id": "v23",
+   "query": "advice"
+  },
+  {
+   "id": "v24",
+   "query": "overnight"
+  },
+  {
+   "id": "v25",
+   "query": "harm"
+  },
+  {
+   "id": "v26",
+   "query": "waste"
+  },
+  {
+   "id": "v27",
+   "query": "gratitude"
+  },
+  {
+   "id": "v28",
+   "query": "appreciate"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues talk about New Years resolutions"
+  },
+  {
+   "index": 1,
+   "query": "A friend asks for advice"
+  }
+ ],
+ "culture": "therapy session psychologist talking"
+}

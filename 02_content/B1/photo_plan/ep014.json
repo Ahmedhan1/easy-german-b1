@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "immigrant"
+  },
+  {
+   "id": "v02",
+   "query": "internship"
+  },
+  {
+   "id": "v03",
+   "query": "marginal part-time job"
+  },
+  {
+   "id": "v04",
+   "query": "fellow student"
+  },
+  {
+   "id": "v05",
+   "query": "Federal Employment Agency"
+  },
+  {
+   "id": "v06",
+   "query": "position"
+  },
+  {
+   "id": "v07",
+   "query": "CV"
+  },
+  {
+   "id": "v08",
+   "query": "job interview"
+  },
+  {
+   "id": "v09",
+   "query": "impression"
+  },
+  {
+   "id": "v10",
+   "query": "apply"
+  },
+  {
+   "id": "v11",
+   "query": "cover letter"
+  },
+  {
+   "id": "v12",
+   "query": "entry"
+  },
+  {
+   "id": "v13",
+   "query": "freelancer"
+  },
+  {
+   "id": "v14",
+   "query": "application process"
+  },
+  {
+   "id": "v15",
+   "query": "department"
+  },
+  {
+   "id": "v16",
+   "query": "documents"
+  },
+  {
+   "id": "v17",
+   "query": "trade union"
+  },
+  {
+   "id": "v18",
+   "query": "working conditions"
+  },
+  {
+   "id": "v19",
+   "query": "overtime"
+  },
+  {
+   "id": "v20",
+   "query": "end of the working day"
+  },
+  {
+   "id": "v21",
+   "query": "full time"
+  },
+  {
+   "id": "v22",
+   "query": "expect work"
+  },
+  {
+   "id": "v23",
+   "query": "clear off work"
+  },
+  {
+   "id": "v24",
+   "query": "relationship"
+  },
+  {
+   "id": "v25",
+   "query": "day of holiday / annual leave"
+  },
+  {
+   "id": "v26",
+   "query": "appreciate"
+  },
+  {
+   "id": "v27",
+   "query": "switch"
+  },
+  {
+   "id": "v28",
+   "query": "integrated"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "An HR employee calls an applicant"
+  },
+  {
+   "index": 1,
+   "query": "A new colleague talks to her team leader"
+  }
+ ],
+ "culture": "office team meeting desk"
+}

@@ -783,7 +783,9 @@
     "text": "Du hast mehr Grünflächen, Parks.",
     "t": 212
    },
-   "example_new": "Die Stadt plant neue Grünflächen."
+   "example_new": "Die Stadt plant neue Grünflächen.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -814,7 +816,9 @@
     "text": "das ist sehr kosmopolitisch",
     "t": 229
    },
-   "example_new": "Berlin ist eine kosmopolitische Stadt."
+   "example_new": "Berlin ist eine kosmopolitische Stadt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -829,7 +833,9 @@
     "text": "es ist einfach sehr viel los",
     "t": 259
    },
-   "example_new": "Am Wochenende ist in der Stadt viel los."
+   "example_new": "Am Wochenende ist in der Stadt viel los.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -875,7 +881,9 @@
     "t": 307
    },
    "example_new": "Der Lärm von der Baustelle stört mich.",
-   "note": "der Straßenlärm"
+   "note": "der Straßenlärm",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -890,7 +898,9 @@
     "text": "Es gibt hier ein kulturelles Angebot",
     "t": 307
    },
-   "example_new": "Das kulturelle Angebot in Berlin ist riesig."
+   "example_new": "Das kulturelle Angebot in Berlin ist riesig.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -920,7 +930,9 @@
     "text": "Also das hatte ich tatsächlich nicht gut im Griff",
     "t": 458
    },
-   "example_new": "Hast du deine Zeit im Griff?"
+   "example_new": "Hast du deine Zeit im Griff?",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -966,7 +978,9 @@
     "text": "dass keine Menschen hier einen Fahrradhelm tragen",
     "t": 511
    },
-   "example_new": "Kinder sollten immer einen Fahrradhelm tragen."
+   "example_new": "Kinder sollten immer einen Fahrradhelm tragen.",
+   "icon": "helmet",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1012,7 +1026,9 @@
     "text": "Es ist unmöglich, eine WG zu finden.",
     "t": 583
    },
-   "example_new": "In Berlin wohnen viele Studierende in einer WG."
+   "example_new": "In Berlin wohnen viele Studierende in einer WG.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1027,7 +1043,9 @@
     "text": "ich muss mir ein bisschen ein dickeres Fell antrainieren",
     "t": 594
    },
-   "example_new": "Als Politiker braucht man ein dickes Fell."
+   "example_new": "Als Politiker braucht man ein dickes Fell.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1042,7 +1060,9 @@
     "text": "Bargeld ist einfach … also es ist okay",
     "t": 621
    },
-   "example_new": "Haben Sie Bargeld dabei?"
+   "example_new": "Haben Sie Bargeld dabei?",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1075,7 +1095,9 @@
    },
    "example_new": "Nach dem Umzug muss man sich beim Bürgeramt anmelden.",
    "forms": "meldet sich an – hat sich angemeldet",
-   "note": "die Anmeldung"
+   "note": "die Anmeldung",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1091,7 +1113,9 @@
     "t": 673
    },
    "example_new": "Ich muss morgen aufs Amt.",
-   "note": "das Bürgeramt, das Ausländeramt"
+   "note": "das Bürgeramt, das Ausländeramt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1122,7 +1146,8 @@
      "kosmopolitisch",
      "das Angebot",
      "die WG"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Kultur und Freiheit",
@@ -1133,7 +1158,8 @@
      "sich kleiden",
      "blöd angucken",
      "die Diskriminierung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konflikte",
@@ -1142,7 +1168,8 @@
      "der Tonfall",
      "sich rechtfertigen",
      "ein dickes Fell haben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -1152,7 +1179,8 @@
      "sich anmelden",
      "das Amt",
      "im Griff haben"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

@@ -891,7 +891,9 @@
     "t": 90
    },
    "example_new": "In unserer WG wohnt eine Austauschstudentin aus Brasilien.",
-   "note": "feminine: die Austauschstudentin; also: das Austauschstudium"
+   "note": "feminine: die Austauschstudentin; also: das Austauschstudium",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -968,7 +970,9 @@
     "text": "oder auch von ihrer Weltanschauung",
     "t": 128
    },
-   "example_new": "Religion und Politik prägen die Weltanschauung vieler Menschen."
+   "example_new": "Religion und Politik prägen die Weltanschauung vieler Menschen.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1014,7 +1018,9 @@
     "t": 240
    },
    "example_new": "Du machst große Fortschritte im Deutschen!",
-   "collocation": "Fortschritte machen"
+   "collocation": "Fortschritte machen",
+   "icon": "progress",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1171,7 +1177,9 @@
    "example_new": "Die Stadt ist mir richtig ans Herz gewachsen.",
    "note": "Dative: Er ist MIR ans Herz gewachsen.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1186,7 +1194,9 @@
     "text": "wird es eine totale Reizüberflutung",
     "t": 583
    },
-   "example_new": "In der Großstadt habe ich manchmal eine Reizüberflutung."
+   "example_new": "In der Großstadt habe ich manchmal eine Reizüberflutung.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1218,7 +1228,9 @@
    },
    "example_new": "Ohne Erfahrung hat er den Sprung ins kalte Wasser gewagt und ein Café eröffnet.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "glass-full",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1233,7 +1245,9 @@
     "text": "wenn irgendwie Zweifel aufkommen",
     "t": 686
    },
-   "example_new": "Ich habe keinen Zweifel, dass du es schaffst."
+   "example_new": "Ich habe keinen Zweifel, dass du es schaffst.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1249,7 +1263,9 @@
    },
    "example_new": "Im Kurs setzen wir uns mit dem Thema Migration auseinander.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1278,7 +1294,8 @@
      "der Austauschstudent",
      "die Klausur",
      "verbringen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Persönlichkeit",
@@ -1289,7 +1306,8 @@
      "abenteuerlich",
      "das Selbstbewusstsein",
      "die Unabhängigkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
@@ -1298,7 +1316,8 @@
      "grundlegend",
      "den Horizont erweitern",
      "Fortschritte machen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1306,7 +1325,8 @@
      "der Zweifel",
      "die Reizüberflutung",
      "ans Herz wachsen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

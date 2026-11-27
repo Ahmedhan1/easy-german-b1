@@ -756,7 +756,9 @@
    },
    "example_new": "Ich freue mich über dein Geschenk.",
    "forms": "freut sich – hat sich gefreut",
-   "note": "sich freuen auf + Akk. = to look forward to"
+   "note": "sich freuen auf + Akk. = to look forward to",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -772,7 +774,9 @@
     "t": 125
    },
    "example_new": "Die Nachricht kam ganz überraschend.",
-   "note": "die Überraschung; überrascht sein"
+   "note": "die Überraschung; überrascht sein",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -788,7 +792,9 @@
     "t": 140
    },
    "example_new": "Mit so viel Regen habe ich nicht gerechnet.",
-   "forms": "rechnet – hat gerechnet"
+   "forms": "rechnet – hat gerechnet",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -867,7 +873,9 @@
     "text": "Mensch, du hast dich aber gut gehalten!",
     "t": 239
    },
-   "example_new": "Für 70 hat er sich wirklich gut gehalten."
+   "example_new": "Für 70 hat er sich wirklich gut gehalten.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -914,7 +922,9 @@
     "text": "dass man Schwierigkeiten hat, Komplimente anzunehmen",
     "t": 292
    },
-   "example_new": "Ich habe Schwierigkeiten, früh aufzustehen."
+   "example_new": "Ich habe Schwierigkeiten, früh aufzustehen.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -931,7 +941,9 @@
    },
    "example_new": "Sie pflegt ihre kranke Mutter.",
    "forms": "pflegt – hat gepflegt",
-   "note": "die Pflege, der Pfleger / die Pflegerin"
+   "note": "die Pflege, der Pfleger / die Pflegerin",
+   "icon": "nurse",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -976,7 +988,9 @@
     "text": "und hat neue Kontakte geknüpft",
     "t": 442
    },
-   "example_new": "Auf der Messe kann man gut Kontakte knüpfen."
+   "example_new": "Auf der Messe kann man gut Kontakte knüpfen.",
+   "icon": "network",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -991,7 +1005,9 @@
     "text": "wie sie ihren Weg geht",
     "t": 454
    },
-   "example_new": "Sie geht ihren Weg, egal was andere sagen."
+   "example_new": "Sie geht ihren Weg, egal was andere sagen.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1039,7 +1055,9 @@
     "t": 553
    },
    "example_new": "Ich vermisse meine Familie.",
-   "forms": "vermisst – hat vermisst"
+   "forms": "vermisst – hat vermisst",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1071,7 +1089,9 @@
     "t": 601
    },
    "example_new": "Der Koch hat sich viel Mühe gegeben.",
-   "note": "Recycled from chapter 2"
+   "note": "Recycled from chapter 2",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1134,7 +1154,8 @@
      "seinen Weg gehen",
      "sich gut halten",
      "durchhalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1143,7 +1164,8 @@
      "überraschend",
      "vermissen",
      "rechnen mit"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Ehrenamt",
@@ -1152,7 +1174,8 @@
      "der Verein",
      "die Spende",
      "pflegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -1163,7 +1186,8 @@
      "überreden",
      "die Gelegenheit",
      "kapieren"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

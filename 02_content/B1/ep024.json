@@ -582,7 +582,9 @@
     "t": 0
    },
    "example_new": "Schönen Feierabend!",
-   "collocation": "Feierabend machen / haben"
+   "collocation": "Feierabend machen / haben",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -598,7 +600,9 @@
     "t": 0
    },
    "example_new": "Der Sommer neigt sich dem Ende.",
-   "note": "Formal / written style"
+   "note": "Formal / written style",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -645,7 +649,9 @@
     "text": "Das ist ein Vorurteil",
     "t": 28
    },
-   "example_new": "Das ist nur ein Vorurteil über Deutsche."
+   "example_new": "Das ist nur ein Vorurteil über Deutsche.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -662,7 +668,9 @@
    },
    "example_new": "Wie verbringst du deine Ferien?",
    "forms": "verbringt – hat verbracht",
-   "note": "Zeit verbringen – but: Geld ausgeben"
+   "note": "Zeit verbringen – but: Geld ausgeben",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -678,7 +686,9 @@
     "t": 182
    },
    "example_new": "Wir gestalten den Abend gemeinsam.",
-   "forms": "gestaltet – hat gestaltet"
+   "forms": "gestaltet – hat gestaltet",
+   "icon": "shape",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -694,7 +704,9 @@
     "t": 68
    },
    "example_new": "Hast du eine Vorstellung, wie teuer das ist?",
-   "note": "also: performance, introduction"
+   "note": "also: performance, introduction",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -709,7 +721,9 @@
     "text": "einen harten Arbeitstag hinter sich gebracht haben",
     "t": 68
    },
-   "example_new": "Endlich habe ich die Prüfung hinter mich gebracht."
+   "example_new": "Endlich habe ich die Prüfung hinter mich gebracht.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -755,7 +769,9 @@
     "text": "wenn ich mit meiner restlichen Arbeit durch bin",
     "t": 144
    },
-   "example_new": "Bist du mit dem Buch schon durch?"
+   "example_new": "Bist du mit dem Buch schon durch?",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -803,7 +819,9 @@
     "t": 231
    },
    "example_new": "Ich muss noch mein Zimmer aufräumen.",
-   "forms": "räumt auf – hat aufgeräumt"
+   "forms": "räumt auf – hat aufgeräumt",
+   "icon": "box",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -834,7 +852,9 @@
     "text": "weil ich am nächsten Tag wieder früh raus muss",
     "t": 289
    },
-   "example_new": "Ich gehe schlafen, ich muss morgen früh raus."
+   "example_new": "Ich gehe schlafen, ich muss morgen früh raus.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -865,7 +885,9 @@
     "text": "und lerne da Gebärdensprache",
     "t": 338
    },
-   "example_new": "Sie unterrichtet Deutsche Gebärdensprache."
+   "example_new": "Sie unterrichtet Deutsche Gebärdensprache.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -881,7 +903,9 @@
     "t": 358
    },
    "example_new": "Wegen der Baustelle ist der Verkehr eingeschränkt.",
-   "note": "einschränken; die Einschränkung"
+   "note": "einschränken; die Einschränkung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -896,7 +920,9 @@
     "text": "den Arbeitstag im Kopf noch mal Revue passieren zu lassen",
     "t": 380
    },
-   "example_new": "Am Jahresende lasse ich das Jahr Revue passieren."
+   "example_new": "Am Jahresende lasse ich das Jahr Revue passieren.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -912,7 +938,9 @@
     "t": 400
    },
    "example_new": "Sein Handy geht mir auf die Nerven.",
-   "note": "Vulgar variant in the video: auf den Sack gehen – do not use in polite situations!"
+   "note": "Vulgar variant in the video: auf den Sack gehen – do not use in polite situations!",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -927,7 +955,9 @@
     "text": "einfach zur Ruhe kommen",
     "t": 418
    },
-   "example_new": "Im Urlaub komme ich endlich zur Ruhe."
+   "example_new": "Im Urlaub komme ich endlich zur Ruhe.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -942,7 +972,9 @@
     "text": "in der Wohnung es sich gemütlich machen",
     "t": 418
    },
-   "example_new": "Mach es dir gemütlich!"
+   "example_new": "Mach es dir gemütlich!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -974,7 +1006,9 @@
     "t": 478
    },
    "example_new": "Der Kurs findet wieder in Präsenz statt.",
-   "note": "Gegenteil: online, digital"
+   "note": "Gegenteil: online, digital",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -989,7 +1023,9 @@
     "text": "Das ist einfach nicht mein Ding.",
     "t": 506
    },
-   "example_new": "Tanzen ist nicht mein Ding."
+   "example_new": "Tanzen ist nicht mein Ding.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1021,7 +1057,8 @@
      "runterkommen",
      "es sich gemütlich machen",
      "den Abend ausklingen lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Aktivitäten",
@@ -1032,7 +1069,8 @@
      "abhängen",
      "die Volkshochschule",
      "die Gebärdensprache"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit und Arbeit",
@@ -1044,7 +1082,8 @@
      "mit etwas durch sein",
      "früh raus müssen",
      "sich dem Ende neigen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Meinung und Gefühle",
@@ -1056,7 +1095,8 @@
      "in Präsenz",
      "eingeschränkt",
      "Revue passieren lassen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

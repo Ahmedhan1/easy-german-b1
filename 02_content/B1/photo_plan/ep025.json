@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "complete"
+  },
+  {
+   "id": "v02",
+   "query": "continue"
+  },
+  {
+   "id": "v03",
+   "query": "sleep in"
+  },
+  {
+   "id": "v04",
+   "query": "consider oneself lucky"
+  },
+  {
+   "id": "v05",
+   "query": "be good with something"
+  },
+  {
+   "id": "v06",
+   "query": "invite"
+  },
+  {
+   "id": "v07",
+   "query": "unicycle"
+  },
+  {
+   "id": "v08",
+   "query": "juggle"
+  },
+  {
+   "id": "v09",
+   "query": "meanwhile"
+  },
+  {
+   "id": "v10",
+   "query": "impressed"
+  },
+  {
+   "id": "v11",
+   "query": "patient"
+  },
+  {
+   "id": "v12",
+   "query": "argue"
+  },
+  {
+   "id": "v13",
+   "query": "complain"
+  },
+  {
+   "id": "v14",
+   "query": "unfair"
+  },
+  {
+   "id": "v15",
+   "query": "impolite"
+  },
+  {
+   "id": "v16",
+   "query": "lie"
+  },
+  {
+   "id": "v17",
+   "query": "enjoy"
+  },
+  {
+   "id": "v18",
+   "query": "move"
+  },
+  {
+   "id": "v19",
+   "query": "get along"
+  },
+  {
+   "id": "v20",
+   "query": "appreciate"
+  },
+  {
+   "id": "v21",
+   "query": "sort out"
+  },
+  {
+   "id": "v22",
+   "query": "sting nature"
+  },
+  {
+   "id": "v23",
+   "query": "having a cold"
+  },
+  {
+   "id": "v24",
+   "query": "feel like  something"
+  },
+  {
+   "id": "v25",
+   "query": "mood"
+  },
+  {
+   "id": "v26",
+   "query": "border on"
+  },
+  {
+   "id": "v27",
+   "query": "appearance"
+  },
+  {
+   "id": "v28",
+   "query": "agree"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends plan the evening"
+  },
+  {
+   "index": 1,
+   "query": "A job interview"
+  }
+ ],
+ "culture": "graduation students celebration"
+}

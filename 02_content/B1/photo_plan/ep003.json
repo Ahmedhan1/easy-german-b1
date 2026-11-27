@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "childhood"
+  },
+  {
+   "id": "v02",
+   "query": "grow up"
+  },
+  {
+   "id": "v03",
+   "query": "grow up"
+  },
+  {
+   "id": "v04",
+   "query": "carefree"
+  },
+  {
+   "id": "v05",
+   "query": "worry"
+  },
+  {
+   "id": "v06",
+   "query": "on the whole"
+  },
+  {
+   "id": "v07",
+   "query": "post-war period"
+  },
+  {
+   "id": "v08",
+   "query": "fall ill with"
+  },
+  {
+   "id": "v09",
+   "query": "outsider"
+  },
+  {
+   "id": "v10",
+   "query": "divorce"
+  },
+  {
+   "id": "v11",
+   "query": "freedom"
+  },
+  {
+   "id": "v12",
+   "query": "siblings"
+  },
+  {
+   "id": "v13",
+   "query": "sheltered"
+  },
+  {
+   "id": "v14",
+   "query": "rural"
+  },
+  {
+   "id": "v15",
+   "query": "memory"
+  },
+  {
+   "id": "v16",
+   "query": "look after family"
+  },
+  {
+   "id": "v17",
+   "query": "punishment"
+  },
+  {
+   "id": "v18",
+   "query": "wish for sth."
+  },
+  {
+   "id": "v19",
+   "query": "found"
+  },
+  {
+   "id": "v20",
+   "query": "boredom"
+  },
+  {
+   "id": "v21",
+   "query": "monitor"
+  },
+  {
+   "id": "v22",
+   "query": "be left to one's own devices"
+  },
+  {
+   "id": "v23",
+   "query": "community"
+  },
+  {
+   "id": "v24",
+   "query": "bring up family"
+  },
+  {
+   "id": "v25",
+   "query": "independent"
+  },
+  {
+   "id": "v26",
+   "query": "child-friendly"
+  },
+  {
+   "id": "v27",
+   "query": "differ from"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends look at old photos"
+  },
+  {
+   "index": 1,
+   "query": "A father and a nursery teacher talk at the Kita"
+  }
+ ],
+ "culture": "kindergarten children playing teacher"
+}

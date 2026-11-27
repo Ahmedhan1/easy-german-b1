@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "anger"
+  },
+  {
+   "id": "v02",
+   "query": "grief"
+  },
+  {
+   "id": "v03",
+   "query": "deal with"
+  },
+  {
+   "id": "v04",
+   "query": "be curious / excited about"
+  },
+  {
+   "id": "v05",
+   "query": "swallow"
+  },
+  {
+   "id": "v06",
+   "query": "express oneself"
+  },
+  {
+   "id": "v07",
+   "query": "hide"
+  },
+  {
+   "id": "v08",
+   "query": "deal with sth. on one's own"
+  },
+  {
+   "id": "v09",
+   "query": "circle of friends"
+  },
+  {
+   "id": "v10",
+   "query": "keep"
+  },
+  {
+   "id": "v11",
+   "query": "suppress"
+  },
+  {
+   "id": "v12",
+   "query": "cry"
+  },
+  {
+   "id": "v13",
+   "query": "live out"
+  },
+  {
+   "id": "v14",
+   "query": "perceive"
+  },
+  {
+   "id": "v15",
+   "query": "be aware of sth."
+  },
+  {
+   "id": "v16",
+   "query": "feel"
+  },
+  {
+   "id": "v17",
+   "query": "touch"
+  },
+  {
+   "id": "v18",
+   "query": "superior"
+  },
+  {
+   "id": "v19",
+   "query": "forbid work"
+  },
+  {
+   "id": "v20",
+   "query": "affect deeply"
+  },
+  {
+   "id": "v21",
+   "query": "distance oneself"
+  },
+  {
+   "id": "v22",
+   "query": "tense"
+  },
+  {
+   "id": "v23",
+   "query": "pressure"
+  },
+  {
+   "id": "v24",
+   "query": "stroke"
+  },
+  {
+   "id": "v25",
+   "query": "be affected by"
+  },
+  {
+   "id": "v26",
+   "query": "annoyed"
+  },
+  {
+   "id": "v27",
+   "query": "allow"
+  },
+  {
+   "id": "v28",
+   "query": "hit the roof"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A flatmate comes home frustrated"
+  },
+  {
+   "index": 1,
+   "query": "Two friends on the phone"
+  }
+ ],
+ "culture": "germany village market people"
+}

@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "stay abroad"
+  },
+  {
+   "id": "v02",
+   "query": "spend"
+  },
+  {
+   "id": "v03",
+   "query": "exchange student"
+  },
+  {
+   "id": "v04",
+   "query": "semester abroad"
+  },
+  {
+   "id": "v05",
+   "query": "broaden one's horizons"
+  },
+  {
+   "id": "v06",
+   "query": "open-minded"
+  },
+  {
+   "id": "v07",
+   "query": "tolerant"
+  },
+  {
+   "id": "v08",
+   "query": "world view"
+  },
+  {
+   "id": "v09",
+   "query": "fundamental"
+  },
+  {
+   "id": "v10",
+   "query": "independence"
+  },
+  {
+   "id": "v11",
+   "query": "progress"
+  },
+  {
+   "id": "v12",
+   "query": "independent"
+  },
+  {
+   "id": "v13",
+   "query": "written exam"
+  },
+  {
+   "id": "v14",
+   "query": "keep at it"
+  },
+  {
+   "id": "v15",
+   "query": "way of thinking"
+  },
+  {
+   "id": "v16",
+   "query": "thrifty"
+  },
+  {
+   "id": "v17",
+   "query": "superficial"
+  },
+  {
+   "id": "v18",
+   "query": "self-confidence"
+  },
+  {
+   "id": "v19",
+   "query": "rely on"
+  },
+  {
+   "id": "v20",
+   "query": "adapt"
+  },
+  {
+   "id": "v21",
+   "query": "grow fond of"
+  },
+  {
+   "id": "v22",
+   "query": "sensory overload"
+  },
+  {
+   "id": "v23",
+   "query": "recommend"
+  },
+  {
+   "id": "v24",
+   "query": "take the plunge"
+  },
+  {
+   "id": "v25",
+   "query": "doubt"
+  },
+  {
+   "id": "v26",
+   "query": "deal with"
+  },
+  {
+   "id": "v27",
+   "query": "adventurous"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A student talks to an adviser at the International Office"
+  },
+  {
+   "index": 1,
+   "query": "Two friends meet again after a year"
+  }
+ ],
+ "culture": "university students lecture hall"
+}

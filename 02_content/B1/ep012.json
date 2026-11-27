@@ -713,7 +713,9 @@
     "text": "eine heruntergekommene Burg in Schottland zu kaufen",
     "t": 81
    },
-   "example_new": "Das Haus war total heruntergekommen."
+   "example_new": "Das Haus war total heruntergekommen.",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -744,7 +746,9 @@
     "text": "und ich habe einen Wunsch frei",
     "t": 176
    },
-   "example_new": "Du hast drei Wünsche frei!"
+   "example_new": "Du hast drei Wünsche frei!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -759,7 +763,9 @@
     "text": "Weltfrieden, das wäre mein größter Wunsch.",
     "t": 102
    },
-   "example_new": "Viele wünschen sich Weltfrieden."
+   "example_new": "Viele wünschen sich Weltfrieden.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -963,7 +969,9 @@
     "text": "Leider kann ich mir das nicht leisten",
     "t": 424
    },
-   "example_new": "Ein neues Auto kann ich mir nicht leisten."
+   "example_new": "Ein neues Auto kann ich mir nicht leisten.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1058,7 +1066,9 @@
     "t": 521
    },
    "example_new": "Ich kann mir vorstellen, in Wien zu leben.",
-   "note": "Dative pronoun: Ich kann MIR das vorstellen."
+   "note": "Dative pronoun: Ich kann MIR das vorstellen.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1120,7 +1130,8 @@
      "sich etwas leisten können",
      "sich vorstellen können",
      "die Freiheit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
@@ -1129,7 +1140,8 @@
      "renovieren",
      "die Dachterrasse",
      "im Schatten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
@@ -1138,7 +1150,8 @@
      "die Krankheit",
      "heilen",
      "hinwegkommen über"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Welt und Gesellschaft",
@@ -1147,7 +1160,8 @@
      "der Klimawandel",
      "achten auf",
      "die Vergangenheit"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -1170,7 +1170,9 @@
    },
    "example_new": "Sie ist in Hamburg groß geworden.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "arrows-maximize",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -1185,7 +1187,9 @@
    },
    "example_new": "Wir hatten einen unbeschwerten Sommer am See.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1201,7 +1205,9 @@
     "t": 142
    },
    "example_new": "Mach dir keine Sorgen, alles wird gut.",
-   "collocation": "sich Sorgen machen um + Akk."
+   "collocation": "sich Sorgen machen um + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1247,7 +1253,9 @@
    },
    "example_new": "Im Winter erkranken viele Menschen an Grippe.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1309,7 +1317,9 @@
     "text": "Ich habe eine große Familie, Geschwister, Cousinen.",
     "t": 200
    },
-   "example_new": "Hast du Geschwister? – Ja, einen Bruder und zwei Schwestern."
+   "example_new": "Hast du Geschwister? – Ja, einen Bruder und zwei Schwestern.",
+   "icon": "users",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1435,7 +1445,9 @@
     "t": 556
    },
    "example_new": "Aus Langeweile habe ich angefangen zu malen.",
-   "note": "sich langweilen = to be bored; langweilig = boring"
+   "note": "sich langweilen = to be bored; langweilig = boring",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1466,7 +1478,9 @@
    },
    "example_new": "Im Auslandsjahr war ich ganz auf mich selbst gestellt.",
    "article": null,
-   "plural": null
+   "plural": null,
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1562,7 +1576,8 @@
      "die Freiheit",
      "behütet",
      "selbstständig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
@@ -1571,7 +1586,8 @@
      "die Scheidung",
      "erziehen",
      "sich kümmern um"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Gefühle",
@@ -1579,7 +1595,8 @@
      "unbeschwert",
      "die Sorge",
      "die Langeweile"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gesellschaft",
@@ -1588,7 +1605,8 @@
      "der Außenseiter",
      "kinderfreundlich",
      "gründen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

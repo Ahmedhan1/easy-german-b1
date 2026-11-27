@@ -753,7 +753,9 @@
     "t": 32
    },
    "example_new": "Bitte überprüfen Sie Ihre Angaben.",
-   "forms": "überprüft – hat überprüft"
+   "forms": "überprüft – hat überprüft",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -770,7 +772,9 @@
    },
    "example_new": "Wie gehst du mit Stress um?",
    "forms": "geht um – ist umgegangen",
-   "note": "der Umgang mit"
+   "note": "der Umgang mit",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -930,7 +934,9 @@
     "text": "Das Leben besteht aus Angebot und Nachfrage",
     "t": 262
    },
-   "example_new": "Der Preis hängt von Angebot und Nachfrage ab."
+   "example_new": "Der Preis hängt von Angebot und Nachfrage ab.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -945,7 +951,9 @@
     "text": "das muss man nicht so eng nehmen",
     "t": 262
    },
-   "example_new": "Sieh das nicht so eng!"
+   "example_new": "Sieh das nicht so eng!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -992,7 +1000,9 @@
     "t": 486
    },
    "example_new": "Hast du Bargeld dabei?",
-   "note": "bar zahlen = to pay in cash"
+   "note": "bar zahlen = to pay in cash",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1024,7 +1034,9 @@
     "t": 518
    },
    "example_new": "Der Eintritt ist umsonst.",
-   "note": "= kostenlos, gratis"
+   "note": "= kostenlos, gratis",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1039,7 +1051,9 @@
     "text": "Weil mir das alles auf den Keks geht.",
     "t": 518
    },
-   "example_new": "Der Lärm geht mir auf den Keks."
+   "example_new": "Der Lärm geht mir auf den Keks.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1055,7 +1069,9 @@
     "t": 555
    },
    "example_new": "Die Gesichter im Video wurden verpixelt.",
-   "forms": "verpixelt – hat verpixelt"
+   "forms": "verpixelt – hat verpixelt",
+   "icon": "blur",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1103,7 +1119,9 @@
     "t": 687
    },
    "example_new": "Im Gegensatz zu dir zahle ich bar.",
-   "note": "Recycled from chapter 22"
+   "note": "Recycled from chapter 22",
+   "icon": "contrast",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1134,7 +1152,8 @@
      "vorsichtig",
      "Spuren hinterlassen",
      "überprüfen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
@@ -1146,7 +1165,8 @@
      "hacken",
      "sich anmelden",
      "verpixeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1154,7 +1174,8 @@
      "das Bargeld",
      "umsonst",
      "Angebot und Nachfrage"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Meinung",
@@ -1170,7 +1191,8 @@
      "auf den Keks gehen",
      "nachvollziehen",
      "sich trauen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

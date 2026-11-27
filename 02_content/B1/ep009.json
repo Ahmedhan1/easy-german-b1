@@ -957,7 +957,9 @@
     "text": "um das Ganze einfacher zu machen und das Eis zu brechen",
     "t": 112
    },
-   "example_new": "Ein kleiner Witz kann das Eis brechen."
+   "example_new": "Ein kleiner Witz kann das Eis brechen.",
+   "icon": "ice-cream",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -1281,7 +1283,9 @@
     "text": "Kommt immer gut an.",
     "t": 724
    },
-   "example_new": "Dein Vorschlag ist bei allen gut angekommen."
+   "example_new": "Dein Vorschlag ist bei allen gut angekommen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1312,7 +1316,8 @@
      "einen Drink ausgeben",
      "das Kompliment",
      "die Datingplattform"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Persönlichkeit",
@@ -1324,7 +1329,8 @@
      "aufdringlich",
      "authentisch",
      "verkopft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
@@ -1334,7 +1340,8 @@
      "der Funke springt über",
      "die Verflossenen",
      "der Hintergedanke"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausgehen",
@@ -1343,7 +1350,8 @@
      "bevorzugen",
      "belebt",
      "gut ankommen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

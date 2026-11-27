@@ -751,7 +751,9 @@
     "text": "Nicht, dass ich wüsste.",
     "t": 95
    },
-   "example_new": "Hat jemand angerufen? – Nicht, dass ich wüsste."
+   "example_new": "Hat jemand angerufen? – Nicht, dass ich wüsste.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -783,7 +785,9 @@
     "t": 138
    },
    "example_new": "Ich komme gut mit meinen Nachbarn aus.",
-   "forms": "kommt aus – ist ausgekommen"
+   "forms": "kommt aus – ist ausgekommen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -908,7 +912,9 @@
     "text": "hat er mir einfach die Tür vor der Nase zugeknallt",
     "t": 255
    },
-   "example_new": "Sie hat mir die Tür vor der Nase zugeknallt."
+   "example_new": "Sie hat mir die Tür vor der Nase zugeknallt.",
+   "icon": "door",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -938,7 +944,9 @@
     "text": "Da muss man Rücksicht nehmen.",
     "t": 270
    },
-   "example_new": "Nimm bitte Rücksicht auf die Nachbarn!"
+   "example_new": "Nimm bitte Rücksicht auf die Nachbarn!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -969,7 +977,9 @@
     "text": "Wir wohnen in einem Mehrfamilienhaus",
     "t": 414
    },
-   "example_new": "In unserem Mehrfamilienhaus wohnen zwölf Parteien."
+   "example_new": "In unserem Mehrfamilienhaus wohnen zwölf Parteien.",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -985,7 +995,9 @@
     "t": 423
    },
    "example_new": "Nach Absprache mit der Chefin darf ich früher gehen.",
-   "note": "sich absprechen (chapter 1)"
+   "note": "sich absprechen (chapter 1)",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1048,7 +1060,9 @@
     "text": "die Musik etwas leiser zu machen",
     "t": 553
    },
-   "example_new": "Kannst du den Fernseher leiser machen?"
+   "example_new": "Kannst du den Fernseher leiser machen?",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1112,7 +1126,9 @@
     "t": 632
    },
    "example_new": "Ich habe eine Bitte: Kannst du mir helfen?",
-   "collocation": "eine Bitte an jdn. haben"
+   "collocation": "eine Bitte an jdn. haben",
+   "icon": "pray",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1127,7 +1143,8 @@
      "aushalten",
      "unterlassen",
      "die Tür vor der Nase zuknallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lärm",
@@ -1137,7 +1154,8 @@
      "leiser machen",
      "runterdrehen",
      "hellhörig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
@@ -1147,7 +1165,8 @@
      "die Hausschuhe",
      "der Staubsauger",
      "sich einlassen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gute Nachbarschaft",
@@ -1156,7 +1175,8 @@
      "Rücksicht nehmen",
      "die Absprache",
      "die Bitte"
-    ]
+    ],
+    "icon": "map-pin"
    }
   ]
  },

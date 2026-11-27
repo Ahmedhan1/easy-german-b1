@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "data protection"
+  },
+  {
+   "id": "v02",
+   "query": "privacy"
+  },
+  {
+   "id": "v03",
+   "query": "matter"
+  },
+  {
+   "id": "v04",
+   "query": "hopeless"
+  },
+  {
+   "id": "v05",
+   "query": "check internet"
+  },
+  {
+   "id": "v06",
+   "query": "deal with"
+  },
+  {
+   "id": "v07",
+   "query": "pay attention to"
+  },
+  {
+   "id": "v08",
+   "query": "leave traces internet"
+  },
+  {
+   "id": "v09",
+   "query": "concerns"
+  },
+  {
+   "id": "v10",
+   "query": "misuse"
+  },
+  {
+   "id": "v11",
+   "query": "cheat internet"
+  },
+  {
+   "id": "v12",
+   "query": "watch out internet"
+  },
+  {
+   "id": "v13",
+   "query": "steal internet"
+  },
+  {
+   "id": "v14",
+   "query": "log in internet"
+  },
+  {
+   "id": "v15",
+   "query": "hack internet"
+  },
+  {
+   "id": "v16",
+   "query": "supply and demand"
+  },
+  {
+   "id": "v17",
+   "query": "take strictly / too seriously"
+  },
+  {
+   "id": "v18",
+   "query": "careful internet"
+  },
+  {
+   "id": "v19",
+   "query": "dare"
+  },
+  {
+   "id": "v20",
+   "query": "cash"
+  },
+  {
+   "id": "v21",
+   "query": "trace"
+  },
+  {
+   "id": "v22",
+   "query": "free money"
+  },
+  {
+   "id": "v23",
+   "query": "get on someone's nerves"
+  },
+  {
+   "id": "v24",
+   "query": "blur internet"
+  },
+  {
+   "id": "v25",
+   "query": "suspicious"
+  },
+  {
+   "id": "v26",
+   "query": "exaggerated"
+  },
+  {
+   "id": "v27",
+   "query": "in contrast to"
+  },
+  {
+   "id": "v28",
+   "query": "fraud"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "An unwanted sales call"
+  },
+  {
+   "index": 1,
+   "query": "Lena shows Tim a text message"
+  }
+ ],
+ "culture": "data privacy laptop lock"
+}

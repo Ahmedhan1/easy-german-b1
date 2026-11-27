@@ -810,7 +810,9 @@
     "text": "Also drei mögliche Grußformeln.",
     "t": 166
    },
-   "example_new": "„Mit freundlichen Grüßen“ ist eine formelle Grußformel."
+   "example_new": "„Mit freundlichen Grüßen“ ist eine formelle Grußformel.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -902,7 +904,9 @@
     "text": "An einem Badesee gibt es einen FKK-Bereich",
     "t": 388
    },
-   "example_new": "Am Wochenende fahren wir zum Badesee."
+   "example_new": "Am Wochenende fahren wir zum Badesee.",
+   "icon": "swimming",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -996,7 +1000,9 @@
     "text": "Das benutzt man gerne bei Aufzählungen.",
     "t": 683
    },
-   "example_new": "Am Ende der Aufzählung steht oft „usw.“"
+   "example_new": "Am Ende der Aufzählung steht oft „usw.“",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1012,7 +1018,9 @@
     "t": 712
    },
    "example_new": "Ich möchte Sie darauf hinweisen, dass das Büro morgen geschlossen ist.",
-   "forms": "weist hin – hat hingewiesen"
+   "forms": "weist hin – hat hingewiesen",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1042,7 +1050,9 @@
     "text": "und die Fluchtwege freizuhalten",
     "t": 730
    },
-   "example_new": "Der Fluchtweg muss immer frei sein."
+   "example_new": "Der Fluchtweg muss immer frei sein.",
+   "icon": "route",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1088,7 +1098,8 @@
      "i. A. – im Auftrag",
      "u. a. – unter anderem",
      "die Grußformel"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Alltag und Chat",
@@ -1099,7 +1110,8 @@
      "ggf. – gegebenenfalls",
      "vll. – vielleicht",
      "HDL / HDGDL"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Institutionen",
@@ -1109,7 +1121,8 @@
      "FKK – Freikörperkultur",
      "die Hausverwaltung",
      "der Hausmeister"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
@@ -1119,7 +1132,8 @@
      "der Fluchtweg",
      "umgehend",
      "jdn. auf etwas hinweisen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

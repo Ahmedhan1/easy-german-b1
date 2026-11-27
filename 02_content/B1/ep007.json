@@ -958,7 +958,9 @@
     "t": 44
    },
    "example_new": "Viele Mitarbeiter sind mit dem Gehalt unzufrieden.",
-   "collocation": "unzufrieden mit + Dat."
+   "collocation": "unzufrieden mit + Dat.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -973,7 +975,9 @@
     "text": "ich würde das gerne wieder rückgängig machen",
     "t": 44
    },
-   "example_new": "Kann man die Bestellung noch rückgängig machen?"
+   "example_new": "Kann man die Bestellung noch rückgängig machen?",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -988,7 +992,9 @@
     "text": "Das nimmt halt viel Zeit in Anspruch.",
     "t": 74
    },
-   "example_new": "Das Projekt nimmt mehr Zeit in Anspruch als geplant."
+   "example_new": "Das Projekt nimmt mehr Zeit in Anspruch als geplant.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1018,7 +1024,9 @@
     "text": "und dann kommen eben so Sachen für mich selber meistens zu kurz",
     "t": 80
    },
-   "example_new": "Bei so viel Arbeit kommt die Familie oft zu kurz."
+   "example_new": "Bei so viel Arbeit kommt die Familie oft zu kurz.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1099,7 +1107,9 @@
    },
    "example_new": "Bist du mit deiner neuen Wohnung zufrieden?",
    "note": "die Zufriedenheit",
-   "collocation": "zufrieden mit + Dat."
+   "collocation": "zufrieden mit + Dat.",
+   "icon": "mood-smile-beam",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1130,7 +1140,9 @@
     "t": 205
    },
    "example_new": "Warum bist du so wütend?",
-   "note": "die Wut = anger"
+   "note": "die Wut = anger",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1146,7 +1158,9 @@
     "t": 242
    },
    "example_new": "Seine Ungeduld macht alle nervös.",
-   "note": "Opposite: die Geduld; geduldig / ungeduldig"
+   "note": "Opposite: die Geduld; geduldig / ungeduldig",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1192,7 +1206,9 @@
     "text": "Innere Ruhe, genau.",
     "t": 323
    },
-   "example_new": "Beim Yoga finde ich meine innere Ruhe."
+   "example_new": "Beim Yoga finde ich meine innere Ruhe.",
+   "icon": "peace",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1208,7 +1224,9 @@
     "t": 363
    },
    "example_new": "Es war mutig, die Wahrheit zu sagen.",
-   "note": "der Mut = courage"
+   "note": "der Mut = courage",
+   "icon": "shield",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1256,7 +1274,9 @@
     "t": 570
    },
    "example_new": "Kommst du mit dem neuen Programm zurecht?",
-   "forms": "kommt zurecht – ist zurechtgekommen"
+   "forms": "kommt zurecht – ist zurechtgekommen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1288,7 +1308,9 @@
     "text": "das geht nicht von heute auf morgen",
     "t": 672
    },
-   "example_new": "Man lernt eine Sprache nicht von heute auf morgen."
+   "example_new": "Man lernt eine Sprache nicht von heute auf morgen.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1351,7 +1373,9 @@
     "text": "das muss man zu schätzen wissen",
     "t": 794
    },
-   "example_new": "Ich weiß deine Hilfe sehr zu schätzen."
+   "example_new": "Ich weiß deine Hilfe sehr zu schätzen.",
+   "icon": "brain",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1366,7 +1390,8 @@
      "gelassen",
      "zerstreut",
      "mutig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1376,7 +1401,8 @@
      "wütend",
      "die Ungeduld",
      "innere Ruhe"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Veränderung und Motivation",
@@ -1387,7 +1413,8 @@
      "sich durchringen",
      "zögern",
      "von heute auf morgen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
@@ -1397,7 +1424,8 @@
      "schaden",
      "verschwenden",
      "der Rat"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

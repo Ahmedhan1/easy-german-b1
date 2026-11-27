@@ -1184,7 +1184,9 @@
    },
    "example_new": "Bitte vervollständigen Sie das Formular.",
    "forms": "vervollständigt – hat vervollständigt",
-   "note": "vollständig = complete"
+   "note": "vollständig = complete",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -1201,7 +1203,9 @@
    },
    "example_new": "Wir setzen das Gespräch morgen fort.",
    "forms": "setzt fort – hat fortgesetzt",
-   "note": "die Fortsetzung = sequel"
+   "note": "die Fortsetzung = sequel",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -1232,7 +1236,9 @@
     "text": "Ich kann mich glücklich schätzen, dass ich heute hier sein darf.",
     "t": 46
    },
-   "example_new": "Wir können uns glücklich schätzen."
+   "example_new": "Wir können uns glücklich schätzen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1248,7 +1254,9 @@
     "t": 55
    },
    "example_new": "Sie kann gut mit Geld umgehen.",
-   "note": "Recycled from chapter 23"
+   "note": "Recycled from chapter 23",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1280,7 +1288,9 @@
     "text": "Ich kann Einrad fahren",
     "t": 120
    },
-   "example_new": "Mein Sohn lernt Einrad fahren."
+   "example_new": "Mein Sohn lernt Einrad fahren.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1296,7 +1306,9 @@
     "t": 120
    },
    "example_new": "Er kann mit fünf Bällen jonglieren.",
-   "forms": "jongliert – hat jongliert"
+   "forms": "jongliert – hat jongliert",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1312,7 +1324,9 @@
     "t": 120
    },
    "example_new": "Ich koche, und währenddessen höre ich Musik.",
-   "note": "während (conj./prep.) = while, during"
+   "note": "während (conj./prep.) = while, during",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1328,7 +1342,9 @@
     "t": 143
    },
    "example_new": "Ich bin von deinem Deutsch beeindruckt.",
-   "note": "beeindrucken; beeindruckend = impressive"
+   "note": "beeindrucken; beeindruckend = impressive",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1394,7 +1410,9 @@
     "t": 194
    },
    "example_new": "Ich finde die Entscheidung ungerecht.",
-   "note": "Gegenteil: gerecht; die Gerechtigkeit"
+   "note": "Gegenteil: gerecht; die Gerechtigkeit",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1476,7 +1494,9 @@
     "t": 355
    },
    "example_new": "Die Kinder vertragen sich wieder.",
-   "forms": "verträgt sich – hat sich vertragen"
+   "forms": "verträgt sich – hat sich vertragen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1493,7 +1513,9 @@
    },
    "example_new": "Ich schätze deine Hilfe sehr wert.",
    "forms": "schätzt wert – hat wertgeschätzt",
-   "note": "die Wertschätzung"
+   "note": "die Wertschätzung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1524,7 +1546,9 @@
     "t": 499
    },
    "example_new": "Mich hat eine Wespe gestochen.",
-   "forms": "sticht – hat gestochen"
+   "forms": "sticht – hat gestochen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1540,7 +1564,9 @@
     "t": 546
    },
    "example_new": "Ich bin stark erkältet.",
-   "note": "die Erkältung; sich erkälten"
+   "note": "die Erkältung; sich erkälten",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1556,7 +1582,9 @@
     "t": 587
    },
    "example_new": "Hast du Lust auf Kino?",
-   "note": "Lust haben, etwas zu tun"
+   "note": "Lust haben, etwas zu tun",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1572,7 +1600,9 @@
     "t": 614
    },
    "example_new": "Heute habe ich schlechte Laune.",
-   "collocation": "gute / schlechte Laune haben"
+   "collocation": "gute / schlechte Laune haben",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1589,7 +1619,9 @@
    },
    "example_new": "Deutschland grenzt an neun Länder.",
    "forms": "grenzt – hat gegrenzt",
-   "note": "die Grenze"
+   "note": "die Grenze",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1637,7 +1669,8 @@
      "währenddessen",
      "vervollständigen",
      "fortsetzen"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Wünsche und Pläne",
@@ -1648,7 +1681,8 @@
      "ausschlafen",
      "in Ordnung bringen",
      "Lust auf etwas haben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Persönlichkeit",
@@ -1660,7 +1694,8 @@
      "sich beklagen",
      "das Aussehen",
      "zustimmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1674,7 +1709,8 @@
      "erkältet",
      "stechen",
      "grenzen an"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

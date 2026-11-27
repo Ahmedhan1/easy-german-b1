@@ -1209,7 +1209,9 @@
     "t": 683
    },
    "example_new": "Bei ihr weiß man immer, woran man ist.",
-   "note": "also: wissen, wo man dran ist"
+   "note": "also: wissen, wo man dran ist",
+   "icon": "brain",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1287,7 +1289,8 @@
      "missverstehen",
      "wissen, woran man ist",
      "die Klappe halten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -1297,7 +1300,8 @@
      "die Haltung",
      "es kommt auf … an",
      "missfallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte und Charakter",
@@ -1308,7 +1312,8 @@
      "harmoniebedürftig",
      "frech",
      "unverschämt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kultur",
@@ -1318,7 +1323,8 @@
      "gebürtig",
      "sich gewöhnen an",
      "sich angegriffen fühlen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

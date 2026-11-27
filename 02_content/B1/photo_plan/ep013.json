@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "punctual"
+  },
+  {
+   "id": "v02",
+   "query": "say sth. about sb."
+  },
+  {
+   "id": "v03",
+   "query": "extremely punctual"
+  },
+  {
+   "id": "v04",
+   "query": "arrange to meet"
+  },
+  {
+   "id": "v05",
+   "query": "public transport"
+  },
+  {
+   "id": "v06",
+   "query": "be running late"
+  },
+  {
+   "id": "v07",
+   "query": "time management"
+  },
+  {
+   "id": "v08",
+   "query": "manage"
+  },
+  {
+   "id": "v09",
+   "query": "quarter of an hour"
+  },
+  {
+   "id": "v10",
+   "query": "agreed"
+  },
+  {
+   "id": "v11",
+   "query": "impolite"
+  },
+  {
+   "id": "v12",
+   "query": "delay"
+  },
+  {
+   "id": "v13",
+   "query": "it depends"
+  },
+  {
+   "id": "v14",
+   "query": "reason"
+  },
+  {
+   "id": "v15",
+   "query": "get in touch"
+  },
+  {
+   "id": "v16",
+   "query": "let sb. know"
+  },
+  {
+   "id": "v17",
+   "query": "impatient"
+  },
+  {
+   "id": "v18",
+   "query": "worry"
+  },
+  {
+   "id": "v19",
+   "query": "be annoyed"
+  },
+  {
+   "id": "v20",
+   "query": "sloppiness"
+  },
+  {
+   "id": "v21",
+   "query": "in time"
+  },
+  {
+   "id": "v22",
+   "query": "not to be to blame"
+  },
+  {
+   "id": "v23",
+   "query": "be difficult for sb."
+  },
+  {
+   "id": "v24",
+   "query": "forgive"
+  },
+  {
+   "id": "v25",
+   "query": "know one's people"
+  },
+  {
+   "id": "v26",
+   "query": "for ages"
+  },
+  {
+   "id": "v27",
+   "query": "chat"
+  },
+  {
+   "id": "v28",
+   "query": "get along"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A friend calls"
+  },
+  {
+   "index": 1,
+   "query": "An employee is late for a meeting"
+  }
+ ],
+ "culture": "university clock lecture"
+}
