@@ -1,0 +1,987 @@
+{
+ "relativ_was": {
+  "id": "g1",
+  "title_de": "Relativsätze mit „was“",
+  "title_en": "Relative clauses with 'was' after superlatives, alles, etwas, das",
+  "level_note": null,
+  "explanation": "After a superlative used as a noun (das Dümmste, das Peinlichste, das Beste), after alles, etwas, nichts, vieles and after das, German uses the relative pronoun 'was' – not 'das'. The conjugated verb goes to the end of the relative clause. The question of the whole video is built like this: Was ist das Dümmste, was du je gemacht hast?",
+  "table": {
+   "head": [
+    "Bezugswort",
+    "Relativsatz mit „was“",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "das Dümmste",
+     "…, was du je gemacht hast",
+     "the most stupid thing (that) you have ever done"
+    ],
+    [
+     "das Peinlichste",
+     "…, was dir je passiert ist",
+     "the most embarrassing thing that ever happened to you"
+    ],
+    [
+     "das",
+     "…, was mir auf jeden Fall einfällt",
+     "what I can definitely think of"
+    ],
+    [
+     "alles / etwas / nichts",
+     "…, was ich weiß",
+     "everything / something / nothing (that) I know"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das Schönste, was ich in Berlin erlebt habe, war ein Konzert im Park.",
+   "Gibt es etwas, was du noch nie probiert hast?",
+   "Alles, was du sagst, stimmt."
+  ],
+  "pitfall": "Not: *das Dümmste, das du gemacht hast* (after a superlative noun, 'was' is the standard choice). And keep the verb at the end: … was du je gemacht hast (not: *was hast du je gemacht*).",
+  "quick_check": [
+   {
+    "q": "Das ist das Beste, ___ ich je gegessen habe.",
+    "a": "was"
+   },
+   {
+    "q": "Es gibt nichts, ___ mich mehr nervt.",
+    "a": "was"
+   },
+   {
+    "q": "Der Film, ___ ich gestern gesehen habe, war super.",
+    "a": "den"
+   }
+  ],
+  "first_ep": 1
+ },
+ "perfekt_praeteritum": {
+  "id": "g2",
+  "title_de": "Erzählen: Perfekt und Präteritum",
+  "title_en": "Telling stories in the past: Perfekt and Präteritum",
+  "level_note": null,
+  "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story.",
+  "table": {
+   "head": [
+    "Verb",
+    "Perfekt (Gespräch)",
+    "Präteritum (Erzählung, sein/haben/Modalverben)"
+   ],
+   "rows": [
+    [
+     "sein",
+     "ich bin gewesen",
+     "ich war"
+    ],
+    [
+     "haben",
+     "ich habe gehabt",
+     "ich hatte"
+    ],
+    [
+     "wollen",
+     "ich habe gewollt",
+     "ich wollte"
+    ],
+    [
+     "fahren",
+     "wir sind gefahren",
+     "wir fuhren"
+    ],
+    [
+     "versuchen",
+     "ich habe versucht",
+     "ich versuchte"
+    ],
+    [
+     "enden",
+     "es ist geendet",
+     "es endete"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Letztes Jahr bin ich nach Wien gefahren. Ich hatte nur zwei Tage Zeit, aber es war wunderschön.",
+   "Als Kind wollte ich Pilot werden.",
+   "Wir saßen im Café, als plötzlich das Licht ausging. (written style)"
+  ],
+  "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+  "quick_check": [
+   {
+    "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+    "a": "hatte"
+   },
+   {
+    "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+    "a": "bin"
+   },
+   {
+    "q": "Wir ___ den Bus verpasst. (Perfekt)",
+    "a": "haben"
+   }
+  ],
+  "first_ep": 1
+ },
+ "reflexiv": {
+  "id": "g3",
+  "title_de": "Reflexive Verben",
+  "title_en": "Reflexive verbs: sich blamieren, sich einleben, sich wohlfühlen",
+  "level_note": null,
+  "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause.",
+  "table": {
+   "head": [
+    "Person",
+    "sich blamieren (Präsens)",
+    "Perfekt"
+   ],
+   "rows": [
+    [
+     "ich",
+     "ich blamiere mich",
+     "ich habe mich blamiert"
+    ],
+    [
+     "du",
+     "du blamierst dich",
+     "du hast dich blamiert"
+    ],
+    [
+     "er/sie/es",
+     "sie blamiert sich",
+     "sie hat sich blamiert"
+    ],
+    [
+     "wir",
+     "wir blamieren uns",
+     "wir haben uns blamiert"
+    ],
+    [
+     "ihr",
+     "ihr blamiert euch",
+     "ihr habt euch blamiert"
+    ],
+    [
+     "sie/Sie",
+     "sie blamieren sich",
+     "sie haben sich blamiert"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe mich in der neuen Stadt schnell eingelebt.",
+   "Fühlst du dich in deinem Job wohl?",
+   "Wir haben uns vor dem Treffen kurz abgesprochen."
+  ],
+  "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+  "quick_check": [
+   {
+    "q": "Ich habe ___ total blamiert.",
+    "a": "mich"
+   },
+   {
+    "q": "Habt ihr ___ schon eingelebt?",
+    "a": "euch"
+   },
+   {
+    "q": "Er fühlt ___ hier nicht wohl.",
+    "a": "sich"
+   }
+  ],
+  "first_ep": 1
+ },
+ "inf_zu": {
+  "id": "g1",
+  "title_de": "Infinitiv mit zu und um … zu",
+  "title_en": "Talking about dreams and goals: infinitive with zu and um … zu",
+  "level_note": null,
+  "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "Mein Traum ist (es), … zu + Inf.",
+     "Mein Traum ist, gesund zu bleiben.",
+     "dream / goal"
+    ],
+    [
+     "Ich habe (keine) Lust, … zu + Inf.",
+     "Ich habe Lust, viele Leute zu fragen.",
+     "desire"
+    ],
+    [
+     "trennbares Verb",
+     "versuchen, mich weiterzuentwickeln",
+     "zu in the middle"
+    ],
+    [
+     "um … zu + Inf.",
+     "studieren, um Astronautin zu werden",
+     "purpose, same subject"
+    ],
+    [
+     "damit + Nebensatz",
+     "…, damit ich mehr Geld verdiene",
+     "purpose (also with a different subject)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mein Ziel ist es, nächstes Jahr in Wien zu arbeiten.",
+   "Ich lerne jeden Tag, um die Prüfung zu bestehen.",
+   "Ich spreche langsam, damit meine Großmutter mich versteht."
+  ],
+  "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+  "quick_check": [
+   {
+    "q": "Mein Traum ist es, Pilotin ___ werden.",
+    "a": "zu"
+   },
+   {
+    "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+    "a": "um"
+   },
+   {
+    "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+    "a": "früh aufzustehen"
+   }
+  ],
+  "first_ep": 2
+ },
+ "konj2": {
+  "id": "g2",
+  "title_de": "Konjunktiv II: wäre, würde, könnte",
+  "title_en": "Konjunktiv II for wishes and imagined situations",
+  "level_note": null,
+  "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future.",
+  "table": {
+   "head": [
+    "Verb",
+    "Indikativ",
+    "Konjunktiv II"
+   ],
+   "rows": [
+    [
+     "sein",
+     "es ist cool",
+     "es wäre cool"
+    ],
+    [
+     "haben",
+     "ich habe Zeit",
+     "ich hätte Zeit"
+    ],
+    [
+     "können",
+     "wir können fliegen",
+     "wir könnten fliegen"
+    ],
+    [
+     "andere Verben",
+     "sich verändern",
+     "würde sich verändern"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.",
+   "Es wäre schön, wenn du mitkommen könntest.",
+   "An deiner Stelle würde ich das Angebot annehmen."
+  ],
+  "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+  "quick_check": [
+   {
+    "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+    "a": "hätte"
+   },
+   {
+    "q": "Das ___ toll! (sein)",
+    "a": "wäre"
+   },
+   {
+    "q": "Was ___ du mit einer Million Euro machen?",
+    "a": "würdest"
+   }
+  ],
+  "first_ep": 2
+ },
+ "relativ_praep": {
+  "id": "g3",
+  "title_de": "Relativsätze mit Präposition",
+  "title_en": "Relative clauses with prepositions: eine Welt, in der …",
+  "level_note": null,
+  "explanation": "When the verb in the relative clause needs a preposition, the preposition comes first, then the relative pronoun in the case the preposition requires: eine Welt, in der es allen gut geht (in + Dativ, feminine → der). In spoken German, people often use wo instead (eine Welt, wo …) – this is common in speech but less formal.",
+  "table": {
+   "head": [
+    "Bezugswort",
+    "Präposition + Relativpronomen",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "die Welt (f)",
+     "in der (Dat.)",
+     "eine Welt, in der es allen gut geht"
+    ],
+    [
+     "der Planet (m)",
+     "auf dem (Dat.)",
+     "der Planet, auf dem wir leben"
+    ],
+    [
+     "das Ziel (n)",
+     "an das (Akk.)",
+     "das Ziel, an das ich denke"
+    ],
+    [
+     "die Menschen (Pl.)",
+     "mit denen (Dat.)",
+     "die Menschen, mit denen ich arbeite"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das ist die Stadt, in der ich geboren bin.",
+   "Die Kollegin, mit der ich arbeite, kommt aus Graz.",
+   "Das ist ein Thema, über das wir oft sprechen."
+  ],
+  "pitfall": "The case comes from the preposition, the gender/number from the noun: der Freund, mit dem (not: *mit der*) ich spiele.",
+  "quick_check": [
+   {
+    "q": "Das ist die Wohnung, in ___ ich wohne.",
+    "a": "der"
+   },
+   {
+    "q": "Der Freund, mit ___ ich Basketball spiele, heißt Tom.",
+    "a": "dem"
+   },
+   {
+    "q": "Das Projekt, an ___ ich arbeite, ist neu.",
+    "a": "dem"
+   }
+  ],
+  "first_ep": 2
+ },
+ "als_wenn": {
+  "id": "g1",
+  "title_de": "Temporalsätze mit als und wenn",
+  "title_en": "Talking about the past: als vs. wenn",
+  "level_note": null,
+  "explanation": "Both als and wenn mean 'when' and send the verb to the end. Use als for ONE event or ONE period in the past (als ich vier Jahre alt wurde; als wir kleine Kinder waren). Use wenn for repeated events in the past (whenever) and for the present and future. If the subordinate clause comes first, the main clause starts with the verb: Als ich in die Schule kam, war es schwierig.",
+  "table": {
+   "head": [
+    "",
+    "Vergangenheit",
+    "Gegenwart / Zukunft"
+   ],
+   "rows": [
+    [
+     "einmal (once)",
+     "als: Als er auszog, schickte seine Mutter ihm Essen.",
+     "wenn: Wenn ich fertig bin, rufe ich an."
+    ],
+    [
+     "mehrmals (repeated)",
+     "wenn / immer wenn: Wenn es regnete, spielten wir drinnen.",
+     "wenn: Wenn man sich langweilt, findet man etwas."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Als ich zehn war, sind wir nach Leipzig gezogen.",
+   "Immer wenn meine Oma kam, hat sie Kuchen mitgebracht.",
+   "Wenn ich groß bin, werde ich Tierärztin."
+  ],
+  "pitfall": "Not: *Wenn ich ein Kind war, …* for one period in the past → Als ich ein Kind war, … And not *als* for the future: Wenn ich nach Hause komme, … (not: *als ich nach Hause komme*).",
+  "quick_check": [
+   {
+    "q": "___ ich klein war, wohnten wir in Bonn.",
+    "a": "Als"
+   },
+   {
+    "q": "Immer ___ es schneite, gingen wir Schlitten fahren.",
+    "a": "wenn"
+   },
+   {
+    "q": "___ du morgen kommst, koche ich.",
+    "a": "Wenn"
+   }
+  ],
+  "first_ep": 3
+ },
+ "passiv": {
+  "id": "g2",
+  "title_de": "Passiv (Vorgangspassiv)",
+  "title_en": "The passive: wird gemacht, wurde gemacht",
+  "level_note": null,
+  "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ.",
+  "table": {
+   "head": [
+    "Zeit",
+    "Aktiv",
+    "Passiv"
+   ],
+   "rows": [
+    [
+     "Präsens",
+     "Die Eltern organisieren viel.",
+     "Es wird viel organisiert."
+    ],
+    [
+     "Präteritum",
+     "Die Oma lud alle ein.",
+     "Alle wurden eingeladen."
+    ],
+    [
+     "Perfekt",
+     "Man hat uns nicht überwacht.",
+     "Wir sind nicht überwacht worden."
+    ],
+    [
+     "mit Agens",
+     "Die Mutter schickt Essen.",
+     "Essen wird von der Mutter geschickt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "In Deutschland wird viel Fahrrad gefahren.",
+   "Die Kita wurde 1985 gegründet.",
+   "Das Problem ist schon gelöst worden."
+  ],
+  "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+  "quick_check": [
+   {
+    "q": "Hier ___ viel gefeiert. (Präsens)",
+    "a": "wird"
+   },
+   {
+    "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+    "a": "wurde"
+   },
+   {
+    "q": "Wir sind nicht gefragt ___.",
+    "a": "worden"
+   }
+  ],
+  "first_ep": 3
+ },
+ "vergleich": {
+  "id": "g3",
+  "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+  "title_en": "Comparing: anders als, im Vergleich zu, comparatives",
+  "level_note": null,
+  "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Komparativ + als",
+     "Die Kindheit war schöner als heute."
+    ],
+    [
+     "anders als",
+     "Man wächst hier anders auf als in anderen Ländern."
+    ],
+    [
+     "im Vergleich zu + Dat.",
+     "die Kindheit damals im Vergleich zu heute"
+    ],
+    [
+     "sich unterscheiden von + Dat.",
+     "Wie unterscheidet sich die Kindheit …?"
+    ],
+    [
+     "so … wie",
+     "Es ist hier so ruhig wie auf dem Land."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Heute spielen Kinder weniger draußen als früher.",
+   "Im Vergleich zu Berlin ist Bonn sehr ruhig.",
+   "Meine Kindheit war genauso schön wie deine."
+  ],
+  "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+  "quick_check": [
+   {
+    "q": "Früher war alles ruhiger ___ heute.",
+    "a": "als"
+   },
+   {
+    "q": "Mein Bruder ist so alt ___ ich.",
+    "a": "wie"
+   },
+   {
+    "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+    "a": "zu"
+   }
+  ],
+  "first_ep": 3
+ },
+ "werden_komparativ": {
+  "id": "g1",
+  "title_de": "Veränderungen ausdrücken: werden + Komparativ, sich verändern",
+  "title_en": "Describing change: werden + comparative, sich verändern",
+  "level_note": null,
+  "explanation": "To say how a person has changed, use werden + adjective, very often in the comparative (toleranter, freundlicher, amerikanischer). In the Perfekt werden takes sein: ich bin … geworden. For things that change, use the reflexive verb sich verändern (Perfekt with haben) or sich annähern / sich anpassen.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Präsens",
+    "Perfekt"
+   ],
+   "rows": [
+    [
+     "werden + Komparativ",
+     "Ich werde flexibler.",
+     "Ich bin flexibler geworden."
+    ],
+    [
+     "sich verändern",
+     "Meine Denkweise verändert sich.",
+     "Meine Denkweise hat sich verändert."
+    ],
+    [
+     "sich anpassen an + Akk.",
+     "Ich passe mich schnell an.",
+     "Ich habe mich schnell angepasst."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Seit dem Umzug bin ich viel ruhiger geworden.",
+   "Die Stadt hat sich in zehn Jahren stark verändert.",
+   "Mit der Zeit wird es leichter."
+  ],
+  "pitfall": "Perfekt of werden: ich BIN … geworden (not: *ich habe … geworden*). And sich verändern needs the reflexive pronoun: Ich habe mich verändert.",
+  "quick_check": [
+   {
+    "q": "Ich ___ im Ausland selbstständiger geworden.",
+    "a": "bin"
+   },
+   {
+    "q": "Berlin hat ___ sehr verändert.",
+    "a": "sich"
+   },
+   {
+    "q": "Sie ist mutiger ___.",
+    "a": "geworden"
+   }
+  ],
+  "first_ep": 4
+ },
+ "dass_saetze": {
+  "id": "g2",
+  "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+  "title_en": "dass-clauses after verbs of thinking, learning and noticing",
+  "level_note": null,
+  "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt).",
+  "table": {
+   "head": [
+    "Hauptsatz",
+    "dass-Satz (Verb am Ende)"
+   ],
+   "rows": [
+    [
+     "Ich habe gelernt,",
+     "dass ich sparsam sein kann."
+    ],
+    [
+     "Ich habe gemerkt,",
+     "dass ich in einer Stadt wohnen möchte."
+    ],
+    [
+     "Ich denke,",
+     "dass es mir leichter fällt."
+    ],
+    [
+     "Ich glaube, (ohne dass)",
+     "ich bin toleranter geworden."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe gemerkt, dass mir die Arbeit im Team Spaß macht.",
+   "Weißt du, dass Lisa nach Wien zieht?",
+   "Er hat verstanden, dass er mehr üben muss."
+  ],
+  "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+  "quick_check": [
+   {
+    "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+    "a": "kann"
+   },
+   {
+    "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+    "a": "dass"
+   },
+   {
+    "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+    "a": "ist"
+   }
+  ],
+  "first_ep": 4
+ },
+ "empfehlung": {
+  "id": "g3",
+  "title_de": "Empfehlungen: würde empfehlen, … zu; Imperativ",
+  "title_en": "Giving recommendations: Konjunktiv II and the imperative",
+  "level_note": null,
+  "explanation": "A polite recommendation: Ich würde (dir/Ihnen) empfehlen, … zu + Infinitiv. Stronger and more direct: the imperative (du: Sei abenteuerlich! / ihr: Geht nach Deutschland! / Sie: Gehen Sie …!). Fixed expressions make advice vivid: den Sprung ins kalte Wasser wagen.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Ich würde empfehlen, … zu …",
+     "Ich würde empfehlen, nicht nur mit Deutschen abzuhängen."
+    ],
+    [
+     "An deiner Stelle würde ich …",
+     "An deiner Stelle würde ich ein Semester ins Ausland gehen."
+    ],
+    [
+     "Imperativ (du)",
+     "Sei abenteuerlich! Mach es!"
+    ],
+    [
+     "Imperativ (ihr)",
+     "Geht bitte nach Deutschland!"
+    ],
+    [
+     "Imperativ (Sie)",
+     "Informieren Sie sich vorher über das Land!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich würde dir empfehlen, vor der Reise etwas Spanisch zu lernen.",
+   "Probier es einfach aus!",
+   "Melden Sie sich rechtzeitig für das Programm an!"
+  ],
+  "pitfall": "Imperative of sein: du → Sei!, ihr → Seid!, Sie → Seien Sie! Separable verbs split: Melde dich an! (not: *Anmelde dich!*).",
+  "quick_check": [
+   {
+    "q": "Ich würde empfehlen, früh ___ buchen.",
+    "a": "zu"
+   },
+   {
+    "q": "(ihr, gehen) ___ ins Ausland!",
+    "a": "Geht"
+   },
+   {
+    "q": "(du, sein) ___ mutig!",
+    "a": "Sei"
+   }
+  ],
+  "first_ep": 4
+ },
+ "konj2_verg": {
+  "id": "g1",
+  "title_de": "Konjunktiv II der Vergangenheit",
+  "title_en": "Unreal past: hätte / wäre + Partizip II",
+  "level_note": null,
+  "explanation": "To talk about something that did NOT happen in the past (regret, imagined alternatives), use the Konjunktiv II of the past: hätte or wäre + Partizip II. The choice between hätte and wäre follows the Perfekt (haben/sein). Very common: Wenn ich das gewusst hätte, … – Das hätte ich nicht gedacht. – Wie hättet ihr euren Tag verbracht?",
+  "table": {
+   "head": [
+    "Perfekt (real)",
+    "Konjunktiv II Vergangenheit (unreal)",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "Ich habe es gewusst.",
+     "Wenn ich es gewusst hätte, …",
+     "if I had known"
+    ],
+    [
+     "Ich habe das Ticket gekauft.",
+     "Dann hätte ich mir das Ticket gespart.",
+     "I would have saved"
+    ],
+    [
+     "Es ist teuer gewesen.",
+     "Privat wäre mir das zu teuer gewesen.",
+     "would have been"
+    ],
+    [
+     "Ihr habt den Tag verbracht.",
+     "Wie hättet ihr den Tag verbracht?",
+     "how would you have spent"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wenn ich früher aufgestanden wäre, hätte ich den Zug nicht verpasst.",
+   "Ich hätte gern mehr Zeit gehabt.",
+   "Ohne dein Navi wären wir nie angekommen."
+  ],
+  "pitfall": "Movement verbs take wäre: Ich wäre gern mitgefahren (not: *hätte mitgefahren*). Don't use würde + Partizip in normal speech: Ich hätte es gemacht (not: *würde es gemacht haben*).",
+  "quick_check": [
+   {
+    "q": "Wenn ich das gewusst ___, wäre ich gekommen.",
+    "a": "hätte"
+   },
+   {
+    "q": "Ich ___ gern länger geblieben. (sein)",
+    "a": "wäre"
+   },
+   {
+    "q": "Das ___ ich nicht gedacht!",
+    "a": "hätte"
+   }
+  ],
+  "first_ep": 6
+ },
+ "futur1": {
+  "id": "g2",
+  "title_de": "Futur I",
+  "title_en": "Talking about plans: werden + infinitive",
+  "level_note": null,
+  "explanation": "German often uses the present tense for the future (Ich fahre jetzt nach Friedrichshain). The Futur I (werden + infinitive at the end) is used to announce plans and intentions clearly, to make promises and to express assumptions about the present or future. In the video the hosts use it to tell viewers what they are going to do.",
+  "table": {
+   "head": [
+    "Person",
+    "werden",
+    "Infinitiv am Ende"
+   ],
+   "rows": [
+    [
+     "ich",
+     "werde",
+     "… Richtung Friedrichshain fahren."
+    ],
+    [
+     "du",
+     "wirst",
+     "… den Film mögen."
+    ],
+    [
+     "er/sie",
+     "wird",
+     "Jeremy wird mich filmen."
+    ],
+    [
+     "wir",
+     "werden",
+     "Wir werden alles dokumentieren."
+    ],
+    [
+     "ihr",
+     "werdet",
+     "… viel Spaß haben."
+    ],
+    [
+     "sie/Sie",
+     "werden",
+     "… pünktlich kommen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Nächstes Jahr werde ich nach Hamburg ziehen.",
+   "Keine Sorge, ich werde dich anrufen.",
+   "Er wird wohl noch im Büro sein. (assumption)"
+  ],
+  "pitfall": "Do not confuse werden + Infinitiv (future: Ich werde fahren) with werden + Partizip II (passive: Das Paket wird zugestellt) or werden + adjective (change: Ich werde müde).",
+  "quick_check": [
+   {
+    "q": "Wir ___ morgen ins Kino gehen.",
+    "a": "werden"
+   },
+   {
+    "q": "___ du mich vom Bahnhof abholen?",
+    "a": "Wirst"
+   },
+   {
+    "q": "Ich werde das Buch heute noch ___. (kaufen)",
+    "a": "kaufen"
+   }
+  ],
+  "first_ep": 6
+ },
+ "da_woerter": {
+  "id": "g3",
+  "title_de": "Verben mit Präposition und da-Wörter",
+  "title_en": "Verbs with prepositions and da-compounds (darüber, daran, dabei)",
+  "level_note": null,
+  "explanation": "Many verbs need a fixed preposition: nachdenken über + Akk., denken an + Akk., sich entscheiden für + Akk., helfen bei + Dat. When you refer to a thing or an idea (not a person), replace the preposition + it with da(r)- + preposition: darüber, daran, dafür, dabei. In speech, daran is often shortened to dran.",
+  "table": {
+   "head": [
+    "Verb + Präposition",
+    "da-Wort",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "nachdenken über",
+     "darüber",
+     "Hast du schon mal darüber nachgedacht?"
+    ],
+    [
+     "denken an",
+     "daran / dran",
+     "Da habe ich nicht dran gedacht."
+    ],
+    [
+     "filmen bei",
+     "dabei",
+     "Er filmt mich dabei."
+    ],
+    [
+     "Geld ausgeben für",
+     "dafür / wofür",
+     "Wofür geben wir das Geld aus?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich denke oft daran, wie schön der Urlaub war.",
+   "Wofür hast du dich entschieden? – Für das Kino.",
+   "Wir freuen uns darauf."
+  ],
+  "pitfall": "For people, keep the preposition + pronoun: Ich denke an dich (not: *daran*). Before a vowel use dar-: darüber, daran, darauf.",
+  "quick_check": [
+   {
+    "q": "Hast du ___ nachgedacht? (über das Angebot)",
+    "a": "darüber"
+   },
+   {
+    "q": "___ gibst du so viel Geld aus? (Frage)",
+    "a": "Wofür"
+   },
+   {
+    "q": "Ich denke oft an meine Oma. → Ich denke oft an ___.",
+    "a": "sie"
+   }
+  ],
+  "first_ep": 6
+ },
+ "konj2_modal": {
+  "title_de": "Selbstkritik und Rat: müsste, sollte, könnte",
+  "title_en": "Self-criticism and advice with modal verbs in Konjunktiv II",
+  "level_note": null,
+  "explanation": "The Konjunktiv II of modal verbs softens obligations and gives advice: ich müsste (I really ought to), man sollte (one should), du könntest (you could). Ich müsste mehr Sport machen sounds like self-criticism – I know I should, but I don't. Man sollte … is a polite general recommendation.",
+  "table": {
+   "head": [
+    "Modalverb",
+    "Konjunktiv II",
+    "Funktion",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "müssen",
+     "müsste",
+     "Selbstkritik / starke Empfehlung",
+     "Ich müsste weniger Alkohol trinken."
+    ],
+    [
+     "sollen",
+     "sollte",
+     "Rat, Empfehlung",
+     "Man sollte Zeit einplanen."
+    ],
+    [
+     "können",
+     "könnte",
+     "Vorschlag, Möglichkeit",
+     "Du könntest meditieren."
+    ],
+    [
+     "dürfen",
+     "dürfte",
+     "Vermutung (höflich)",
+     "Das dürfte gehen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich müsste eigentlich früher ins Bett gehen.",
+   "Du solltest mal mit einem Therapeuten sprechen.",
+   "Wir könnten am Wochenende zusammen joggen."
+  ],
+  "pitfall": "No umlaut in sollte and wollte: man sollte (not: *söllte*). müsste, könnte, dürfte have an umlaut.",
+  "quick_check": [
+   {
+    "q": "Ich ___ mehr Wasser trinken. (müssen, Selbstkritik)",
+    "a": "müsste"
+   },
+   {
+    "q": "Du ___ dich ausruhen. (sollen, Rat)",
+    "a": "solltest"
+   },
+   {
+    "q": "Wir ___ ins Kino gehen. (können, Vorschlag)",
+    "a": "könnten"
+   }
+  ],
+  "first_ep": 7
+ },
+ "nomen_heit_keit": {
+  "title_de": "Nomen aus Adjektiven: -heit, -keit, -ung",
+  "title_en": "Building nouns from adjectives and verbs: -heit, -keit, -ung",
+  "level_note": null,
+  "explanation": "Many abstract nouns are formed from adjectives with -heit or -keit, and from verbs with -ung. All these nouns are feminine (die). -keit is used after -ig, -lich, -bar, -sam: dankbar → die Dankbarkeit. Some nouns change their form: geduldig → die Geduld; nervös → die Nervosität.",
+  "table": {
+   "head": [
+    "Basis",
+    "Endung",
+    "Nomen (immer die)"
+   ],
+   "rows": [
+    [
+     "faul, frei",
+     "-heit",
+     "die Faulheit, die Freiheit"
+    ],
+    [
+     "dankbar, pünktlich",
+     "-keit",
+     "die Dankbarkeit, die Pünktlichkeit"
+    ],
+    [
+     "entscheiden, bessern",
+     "-ung",
+     "die Entscheidung, die Besserung"
+    ],
+    [
+     "nervös, geduldig (Sonderform)",
+     "–",
+     "die Nervosität, die Geduld"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Pünktlichkeit ist in Deutschland wichtig.",
+   "Ich wünsche dir Gesundheit und Zufriedenheit.",
+   "Die Lösung war ganz einfach."
+  ],
+  "pitfall": "All nouns ending in -heit, -keit, -ung are feminine: die Freiheit (not: *das Freiheit*).",
+  "quick_check": [
+   {
+    "q": "ehrlich → die ___",
+    "a": "Ehrlichkeit"
+   },
+   {
+    "q": "krank → die ___",
+    "a": "Krankheit"
+   },
+   {
+    "q": "üben → die ___",
+    "a": "Übung"
+   }
+  ],
+  "first_ep": 7
+ }
+}
