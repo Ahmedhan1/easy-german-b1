@@ -2739,5 +2739,112 @@
    }
   ],
   "first_ep": 32
+ },
+ "je_desto": {
+  "title_de": "je … desto / umso",
+  "title_en": "The more …, the more …: je + comparative …, desto + comparative",
+  "level_note": null,
+  "explanation": "To link two developments, German uses je + comparative (subordinate clause, verb at the end), followed by desto or umso + comparative (main clause, verb right after the comparative phrase). In short spoken versions the verb is often left out: Je höher die Mieten, desto weniger die Coolheit.",
+  "table": {
+   "head": [
+    "Teil 1: je …",
+    "Teil 2: desto / umso …"
+   ],
+   "rows": [
+    [
+     "Je höher die Mieten sind,",
+     "desto weniger cool ist die Stadt."
+    ],
+    [
+     "Je mehr Spaß du selbst hast,",
+     "desto mehr Spaß haben die anderen mit dir."
+    ],
+    [
+     "Je älter ich werde,",
+     "umso cooler finde ich mich."
+    ],
+    [
+     "Je früher, ",
+     "desto besser. (kurz)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Je mehr ich übe, desto besser spreche ich.",
+   "Je länger ich in Berlin wohne, umso mehr mag ich die Stadt.",
+   "Je früher wir losfahren, desto weniger Stau gibt es."
+  ],
+  "pitfall": "Word order: je-part = verb at the END (Je mehr ich übe,); desto-part = comparative phrase, then the VERB (desto besser spreche ich) – not *desto ich spreche besser*.",
+  "quick_check": [
+   {
+    "q": "Je mehr ich lese, ___ mehr lerne ich.",
+    "a": "desto"
+   },
+   {
+    "q": "Je älter er wird, desto ruhiger ___ er. (werden)",
+    "a": "wird"
+   },
+   {
+    "q": "___ früher, desto besser.",
+    "a": "Je"
+   }
+  ],
+  "first_ep": 33
+ },
+ "ohne_zu": {
+  "title_de": "ohne … zu / ohne dass",
+  "title_en": "Without doing something: ohne … zu + infinitive",
+  "level_note": null,
+  "explanation": "ohne … zu + infinitive means 'without doing': Sei du selbst, ohne dich zu entschuldigen. It is used when both parts have the same subject. If the subjects are different, use ohne dass + verb at the end: Er ging, ohne dass ich es gemerkt habe. Similar structures: um … zu (in order to), statt … zu (instead of).",
+  "table": {
+   "head": [
+    "Konstruktion",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "ohne … zu + Inf.",
+     "without doing",
+     "ohne anderen zu schaden"
+    ],
+    [
+     "ohne dass + Verb am Ende",
+     "without (another person) doing",
+     "ohne dass es jemand merkt"
+    ],
+    [
+     "um … zu + Inf.",
+     "in order to",
+     "um cool zu sein"
+    ],
+    [
+     "statt … zu + Inf.",
+     "instead of",
+     "statt sich aufzuregen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Er ist gegangen, ohne Tschüss zu sagen.",
+   "Ich habe den Test bestanden, ohne viel zu lernen.",
+   "Sie hat das Zimmer verlassen, ohne dass es jemand gemerkt hat."
+  ],
+  "pitfall": "With separable verbs, zu goes in the middle: ohne zurückzulächeln, ohne anzurufen. Reflexive pronouns come before zu: ohne sich zu entschuldigen.",
+  "quick_check": [
+   {
+    "q": "Er ging, ___ Tschüss zu sagen.",
+    "a": "ohne"
+   },
+   {
+    "q": "Sie lacht, ohne sich ___ schämen.",
+    "a": "zu"
+   },
+   {
+    "q": "Er kam rein, ohne ___ es jemand sah.",
+    "a": "dass"
+   }
+  ],
+  "first_ep": 33
  }
 }
