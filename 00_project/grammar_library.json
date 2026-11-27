@@ -1207,5 +1207,66 @@
    }
   ],
   "first_ep": 10
+ },
+ "dativ_verben": {
+  "title_de": "Verben mit Dativ: jdm. etwas sagen, gefallen, auffallen",
+  "title_en": "Verbs with the dative: compliments to someone",
+  "level_note": null,
+  "explanation": "Compliments are given TO someone, so many verbs in this topic need a dative object (the person) and often an accusative (the thing): jemandem ein Kompliment machen, jemandem etwas sagen, schenken, geben. Some verbs have only a dative object: gefallen, gehören, helfen, auffallen, schmecken. The thing that pleases or tastes good is the subject: Das Essen schmeckt ihm.",
+  "table": {
+   "head": [
+    "Verb",
+    "Dativ (Person)",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "jdm. ein Kompliment machen",
+     "meiner Schwester",
+     "Ich habe meiner Schwester ein Kompliment gemacht."
+    ],
+    [
+     "jdm. etwas sagen",
+     "meinem Mann",
+     "Ich sage meinem Mann, dass er gut kocht."
+    ],
+    [
+     "jdm. schmecken",
+     "ihm",
+     "Das Essen schmeckt ihm."
+    ],
+    [
+     "jdm. auffallen",
+     "dir",
+     "Das ist dir aufgefallen."
+    ],
+    [
+     "jdm. gefallen",
+     "mir",
+     "Dein Kleid gefällt mir."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe meinem Kollegen zum neuen Job gratuliert.",
+   "Die Farbe steht dir sehr gut.",
+   "Dein Vortrag hat allen gefallen."
+  ],
+  "pitfall": "The person who likes something is in the dative and the thing is the subject: Der Film gefällt mir (not: *Ich gefalle den Film*).",
+  "quick_check": [
+   {
+    "q": "Das Kleid gefällt ___. (ich)",
+    "a": "mir"
+   },
+   {
+    "q": "Ich mache ___ ein Kompliment. (du)",
+    "a": "dir"
+   },
+   {
+    "q": "Das Essen schmeckt ___ Kindern.",
+    "a": "den"
+   }
+  ],
+  "first_ep": 11
  }
 }

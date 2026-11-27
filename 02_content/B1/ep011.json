@@ -1,0 +1,1888 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 11,
+ "video_id": "bPy3Fx4VXtU",
+ "video_title": "Do Germans Give Compliments? | Easy German 401",
+ "duration_s": 698,
+ "title_de": "Komplimente machen",
+ "title_en": "Giving and receiving compliments",
+ "hook": "Do Germans give compliments – and can they accept them? A dog that keeps its owner fit, a beautiful first name, a friend who has 'aged well', volunteers in a park and a speaker from Egypt who misses the compliment culture of home: an episode about kind words and why they are sometimes so hard to say in Germany.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann Komplimente machen und auf Komplimente reagieren.",
+   "en": "I can give compliments and react to them."
+  },
+  {
+   "de": "Ich kann von Komplimenten erzählen, die ich bekommen habe.",
+   "en": "I can report compliments I have received."
+  },
+  {
+   "de": "Ich kann Verben mit Dativ verwenden (jdm. gefallen, schmecken, auffallen).",
+   "en": "I can use verbs with the dative."
+  },
+  {
+   "de": "Ich kann mit dass-Sätzen wiedergeben, was jemand gesagt hat.",
+   "en": "I can report what someone said with dass-clauses."
+  },
+  {
+   "de": "Ich kann über kulturelle Unterschiede bei Komplimenten sprechen.",
+   "en": "I can talk about cultural differences in compliments."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Komplimente machen",
+   "auf Komplimente reagieren",
+   "Kulturen vergleichen"
+  ],
+  "wortschatz": [
+   "Komplimente",
+   "Ehrenamt",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Verben mit Dativ",
+   "dass-Sätze (Wiedergabe)",
+   "sich freuen, sich Mühe geben"
+  ],
+  "aussprache": [
+   "Komplimente freundlich betonen"
+  ],
+  "landeskunde": "Ehrenamt und Vereine in Deutschland",
+  "film": "Do Germans Give Compliments?"
+ },
+ "meet_episode": {
+  "intro": "The host starts with compliments for the Easy German community and then asks people in Berlin about the last compliment they received or gave, how it felt and whether Germans find it hard to accept compliments. Volunteers from a park association, a couple where one cares for the other, and a speaker from Egypt share their views.",
+  "speakers": [],
+  "format": "Street interviews in a Berlin park; older episode with low-quality automatic captions (flagged passages).",
+  "before_watch": [
+   "What was the last compliment you received?",
+   "Is it easy for you to accept compliments?",
+   "Are compliments common in your culture?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the video about?",
+     "options": [
+      "Compliments – receiving and giving them",
+      "Gardening in Berlin",
+      "Learning languages"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do some speakers say about Germans?",
+     "options": [
+      "They give few compliments and find it hard to accept them.",
+      "They give compliments all the time.",
+      "They never smile."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where do many interviews take place?",
+     "options": [
+      "In a park run by volunteers",
+      "In a shopping mall",
+      "At a university"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why is Person 2 more 'vital' now?",
+     "options": [
+      "Because of the new dog",
+      "Because of a new diet",
+      "Because of a new job"
+     ],
+     "answer": 0,
+     "t": 99
+    },
+    {
+     "q": "What compliment did Person 3 get?",
+     "options": [
+      "For her name",
+      "For her clothes",
+      "For her German"
+     ],
+     "answer": 0,
+     "t": 113
+    },
+    {
+     "q": "How long has the park association been working?",
+     "options": [
+      "Five years",
+      "Ten years",
+      "One year"
+     ],
+     "answer": 0,
+     "t": 157
+    },
+    {
+     "q": "What does 'du hast dich gut gehalten' mean according to Person 6?",
+     "options": [
+      "You don't look as old as you are.",
+      "You are very strong.",
+      "You kept your promise."
+     ],
+     "answer": 0,
+     "t": 239
+    },
+    {
+     "q": "Where does Person 13 come from?",
+     "options": [
+      "Egypt",
+      "Bulgaria",
+      "Turkey"
+     ],
+     "answer": 0,
+     "t": 509
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Liebe Easy-German-Community, ihr seid einfach toll! Ihr lernt engagiert Deutsch, ihr schreibt tolle Kommentare auf YouTube und auf Patreon, und ihr seht einfach gut aus. Ich hoffe, dass ihr diese Komplimente annehmen könnt.",
+   "flag": "unclear",
+   "note": "ASR: 'auf youtube und offpage' – probably Patreon (mentioned again at the end)"
+  },
+  {
+   "id": "s002",
+   "t": 14,
+   "speaker": "Host",
+   "text": "Ich werde heute mal hier in Berlin schauen, welche Komplimente die Menschen so in letzter Zeit bekommen haben und welche Komplimente sie anderen Leuten geben. Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 36,
+   "speaker": "Host",
+   "text": "Also, erst mal möchte ich Ihnen ein Kompliment geben. Ich habe Sie vorhin schon gesehen: Sie haben die ganze Zeit so ein schönes Lächeln auf dem Gesicht."
+  },
+  {
+   "id": "s004",
+   "t": 42,
+   "speaker": "Person 1",
+   "text": "Hier kann man doch so richtig entspannt seine Runden drehen. Man muss nichts, kann alles, was man will. Die Kinder sind hier mittendrin. Ist doch schön.",
+   "flag": "unclear",
+   "note": "ASR between: 'und keiner lässt ich den anderen das geht so anderen da vorbei … mitten bank' – partly unintelligible, shortened"
+  },
+  {
+   "id": "s005",
+   "t": 59,
+   "speaker": "Host",
+   "text": "Bekommen Sie das Kompliment häufiger?"
+  },
+  {
+   "id": "s006",
+   "t": 62,
+   "speaker": "Person 1",
+   "text": "Ab und zu, ja. Also in letzter Zeit nicht mehr so, da ist die Lage etwas angespannt.",
+   "flag": "unclear",
+   "note": "ASR: 'also in letzter zeit nicht mehr so hoch ist die lage etwas angespannt'"
+  },
+  {
+   "id": "s007",
+   "t": 71,
+   "speaker": "Host",
+   "text": "Was ist das letzte Kompliment, das ihr bekommen habt oder jemand anderem gemacht habt?"
+  },
+  {
+   "id": "s008",
+   "t": 99,
+   "speaker": "Person 2",
+   "text": "Meine Frau hat neulich zu mir gesagt: Seit wir die Hündin haben, werde ich vitaler. Wir haben sie jetzt erst seit sechs Wochen."
+  },
+  {
+   "id": "s009",
+   "t": 107,
+   "speaker": "Person 2",
+   "text": "Darüber habe ich mich sehr gefreut, weil ich dreimal am Tag mit ihr raus muss. Das fand ich schön.",
+   "flag": "unclear",
+   "note": "ASR: 'weil ich es drei mal am tag fahren raus muss'"
+  },
+  {
+   "id": "s010",
+   "t": 113,
+   "speaker": "Person 3",
+   "text": "Doch, ich habe tatsächlich neulich ein Kompliment für meinen Namen bekommen. Das war das Letzte, was ich bekommen habe: Lena-Maria. Da hat man mir gesagt, dass es ein sehr schöner Name ist.",
+   "flag": "unclear",
+   "note": "ASR: 'neuerlichen com die menschen meinen namen … nachdem man es mir gemeint dass es ein sehr schöner hammer ist' – 'Name' from context; spelling of the name uncertain"
+  },
+  {
+   "id": "s011",
+   "t": 125,
+   "speaker": "Person 3",
+   "text": "Das war auch sehr überraschend, tatsächlich."
+  },
+  {
+   "id": "s012",
+   "t": 128,
+   "speaker": "Host",
+   "text": "Ja, das ist ein schöner Name. Wieso war das überraschend für dich?"
+  },
+  {
+   "id": "s013",
+   "t": 131,
+   "speaker": "Person 3",
+   "text": "Weiß nicht. Hat halt irgendwie noch nie jemand gesagt, also so offensichtlich: Das ist ja ein schöner Name, habe ich so noch nie gehört.",
+   "flag": "unclear",
+   "note": "ASR: 'dieses soja vor der schöne name'"
+  },
+  {
+   "id": "s014",
+   "t": 138,
+   "speaker": "Host",
+   "text": "Und wie hast du dich gefühlt?"
+  },
+  {
+   "id": "s015",
+   "t": 140,
+   "speaker": "Person 3",
+   "text": "Gut. Ein gutes Gefühl, ja. Doch, ist schon mal schön. Gerade wenn man nicht damit rechnet, glaube ich, dann ist das ja immer ganz cool."
+  },
+  {
+   "id": "s016",
+   "t": 149,
+   "speaker": "Host",
+   "text": "Also, erst mal, bevor ich Ihnen die Frage stelle: Das ist ja fantastisch, was Sie hier machen! Das sieht ja total schön aus."
+  },
+  {
+   "id": "s017",
+   "t": 157,
+   "speaker": "Person 4",
+   "text": "Wir sind ein ehrenamtlicher Verein. Das ist der Bürgerpark-Verein hier für den Bürgerpark, entsprechend. Und wir arbeiten ehrenamtlich seit fünf Jahren."
+  },
+  {
+   "id": "s018",
+   "t": 167,
+   "speaker": "Host",
+   "text": "Und bekommen Sie öfter Komplimente für das, was Sie machen?"
+  },
+  {
+   "id": "s019",
+   "t": 172,
+   "speaker": "Person 4",
+   "text": "Ja, dass Menschen kommen und Dankeschön sagen, dass man das hier macht.",
+   "flag": "unclear",
+   "note": "ASR: 'so wie sie das menschen kommen und dankeschön sagen'"
+  },
+  {
+   "id": "s020",
+   "t": 176,
+   "speaker": "Host",
+   "text": "Wie fühlt sich das an, wenn Sie so ein Kompliment bekommen?"
+  },
+  {
+   "id": "s021",
+   "t": 181,
+   "speaker": "Person 4",
+   "text": "Eigentlich ganz gut, sehr gut.",
+   "flag": "unclear",
+   "note": "ASR: 'das ist ja schade wenn wenn sie so ein kompliment bekommt … heiligen kleinen nämlich' – question and answer partly unintelligible"
+  },
+  {
+   "id": "s022",
+   "t": 186,
+   "speaker": "Person 4",
+   "text": "Wirklich, es kommen auch manchmal Leute, die drücken einem fünf Euro in die Hand als Spende. Oder die Jüngeren, die gehen jetzt hier auf diese QR-Codes, und da kommen immer viele Gelder zusammen, und damit können wir neue Pflanzen kaufen."
+  },
+  {
+   "id": "s023",
+   "t": 231,
+   "speaker": "Person 5",
+   "text": "Man hat gesagt, ich kapiere Dinge schnell."
+  },
+  {
+   "id": "s024",
+   "t": 235,
+   "speaker": "Host",
+   "text": "Ein gutes Kompliment, finde ich.",
+   "flag": "unclear",
+   "note": "ASR before (188–231): fragments about 'Entwicklungszusammenarbeit und Klimafinanzierung' and children who are praised – unintelligible, not printed"
+  },
+  {
+   "id": "s025",
+   "t": 239,
+   "speaker": "Person 6",
+   "text": "Ich habe jemandem ein Foto geschickt, und dann hat sie zu mir geschrieben, eine Freundin in Bulgarien. Die schrieb: Mensch, du hast dich aber gut gehalten!"
+  },
+  {
+   "id": "s026",
+   "t": 248,
+   "speaker": "Person 6",
+   "text": "Wenn man über 50 ist, findet man das ein schönes Kompliment. „Gut gehalten“ bedeutet, dass man nicht so alt aussieht, wie man ist.",
+   "flag": "unclear",
+   "note": "ASR: 'man findet schöngeist kompliment rot gehalten bedeutet weil sie nicht so alt aus wie man'"
+  },
+  {
+   "id": "s027",
+   "t": 255,
+   "speaker": "Host",
+   "text": "Ja, das kann ich bestätigen."
+  },
+  {
+   "id": "s028",
+   "t": 263,
+   "speaker": "Person 7",
+   "text": "Mein Mann macht mir schon Komplimente manchmal. Ich kann jetzt nicht sagen, was das letzte Kompliment war. Häufig geht es ums Essen, dass es ihm gut schmeckt."
+  },
+  {
+   "id": "s029",
+   "t": 272,
+   "speaker": "Host",
+   "text": "Ich spüre jetzt heraus, dass Sie nicht so gern diese Komplimente annehmen können.",
+   "flag": "unclear",
+   "note": "ASR before: 'ich weiß nicht ob das aufzugehen kommt ja keine nahrung kochen es schmeckt ihm finde ich' – unintelligible"
+  },
+  {
+   "id": "s030",
+   "t": 289,
+   "speaker": "Person 7",
+   "text": "Da können Sie recht haben, ja."
+  },
+  {
+   "id": "s031",
+   "t": 290,
+   "speaker": "Host",
+   "text": "Und wie kommt das?"
+  },
+  {
+   "id": "s032",
+   "t": 292,
+   "speaker": "Person 7",
+   "text": "Das weiß ich nicht. Vielleicht hat man da nicht genug Selbstbewusstsein. Könnte ich mir vorstellen, dass man Schwierigkeiten hat, Komplimente anzunehmen."
+  },
+  {
+   "id": "s033",
+   "t": 303,
+   "speaker": "Person 8",
+   "text": "Ein Kompliment, woran ich mich jetzt besonders erinnern kann: dass, nachdem ich eine Zeit lang trainieren war, viel Sport gemacht habe, irgendwie eine Freundin zu mir gekommen ist und meinte, man sieht auf jeden Fall, dass du trainiert hast.",
+   "flag": "unclear",
+   "note": "ASR: 'woran ich mich jetzt nicht so besonders erinnern kann … meinte er hätte sich aber gut dass man es nicht auf jeden fall dass du trainiert' – reconstructed"
+  },
+  {
+   "id": "s034",
+   "t": 335,
+   "speaker": "Person 9",
+   "text": "Ich bin krank, und sie ist meine Helferin, oder wie sagt man?"
+  },
+  {
+   "id": "s035",
+   "t": 343,
+   "speaker": "Person 10",
+   "text": "Ja, ich pflege ihn.",
+   "flag": "unclear",
+   "note": "ASR around: 'aber ein cash carry jetzt' and 'er macht dafür bildet sich und und olfen' – unintelligible"
+  },
+  {
+   "id": "s036",
+   "t": 350,
+   "speaker": "Host",
+   "text": "Und machen Sie ihm auch Komplimente?"
+  },
+  {
+   "id": "s037",
+   "t": 354,
+   "speaker": "Person 10",
+   "text": "Ja, ja, natürlich. Weil wir sind ja auch jetzt schon sehr, sehr lange verheiratet, und er ist immer noch mein größter Schatz, und ich möchte, dass das noch lange so bleibt."
+  },
+  {
+   "id": "s038",
+   "t": 420,
+   "speaker": "Host",
+   "text": "Und wann haben Sie denn das letzte Mal jemandem ein Kompliment gegeben?"
+  },
+  {
+   "id": "s039",
+   "t": 424,
+   "speaker": "Person 11",
+   "text": "Das war letzte Woche, meinen beiden Kindern, weil sie mit mir bei Ikea einkaufen waren. Sie haben sich so wacker geschlagen. Das war ganz toll.",
+   "flag": "unclear",
+   "note": "ASR: 'letzte woche verhandeln sondern am sondern man meinen beiden kindern … wann ich will'"
+  },
+  {
+   "id": "s040",
+   "t": 442,
+   "speaker": "Person 12",
+   "text": "Ein Kompliment habe ich gerade eben am Telefon meiner Schwester gemacht. Die ist Tierärztin und hat sich jetzt spezialisiert und hat neue Kontakte geknüpft."
+  },
+  {
+   "id": "s041",
+   "t": 454,
+   "speaker": "Person 12",
+   "text": "Und da habe ich zu ihr gesagt – wie habe ich das denn formuliert? Aber es war ein Kompliment –, dass ich es richtig gut finde, wie sie ihren Weg geht."
+  },
+  {
+   "id": "s042",
+   "t": 463,
+   "speaker": "Person 12",
+   "text": "Sie hatte auch mal so eine Zeit, wo sie ein bisschen überlegt hat: Ist das alles richtig, was ich mache? Und jetzt ist sie so aktiv. Und da habe ich ihr ein Kompliment gemacht."
+  },
+  {
+   "id": "s043",
+   "t": 473,
+   "speaker": "Host",
+   "text": "Und wie hat sie das angenommen?"
+  },
+  {
+   "id": "s044",
+   "t": 474,
+   "speaker": "Person 12",
+   "text": "Sie hat sich gefreut, wenn man es als Schwester zu ihr sagt."
+  },
+  {
+   "id": "s045",
+   "t": 477,
+   "speaker": "Person 13",
+   "text": "Ja, ich mache wahrscheinlich nicht so viele Komplimente. Es gibt nicht so viele Gelegenheiten dafür. Aber wahrscheinlich habe ich meiner Mutter gesagt, dass sie gut Spanisch spricht, und das war wahrscheinlich ein Kompliment.",
+   "flag": "unclear",
+   "note": "ASR: 'meine mutter habe gesagt dass sie gut macht sie sprechen während' – the language is not clear"
+  },
+  {
+   "id": "s046",
+   "t": 497,
+   "speaker": "Person 13",
+   "text": "Meine Mutter lernt immer noch Sprachen. Sie ist 60 Jahre alt, und sie lernt immer noch."
+  },
+  {
+   "id": "s047",
+   "t": 505,
+   "speaker": "Host",
+   "text": "Schön, dass dir das aufgefallen ist. Und wo kommst du her?"
+  },
+  {
+   "id": "s048",
+   "t": 509,
+   "speaker": "Person 13",
+   "text": "Ich komme aus Ägypten."
+  },
+  {
+   "id": "s049",
+   "t": 511,
+   "speaker": "Host",
+   "text": "Aus Ägypten! Und gibt es Unterschiede in der Komplimente-Kultur in Deutschland und Ägypten?"
+  },
+  {
+   "id": "s050",
+   "t": 519,
+   "speaker": "Person 13",
+   "text": "Ja, das ist total unterschiedlich.",
+   "flag": "unclear",
+   "note": "ASR afterwards (519–543): Arabic example and fragments – not printed"
+  },
+  {
+   "id": "s051",
+   "t": 543,
+   "speaker": "Host",
+   "text": "Hast du das Gefühl, dass man weniger Komplimente gibt in Deutschland?"
+  },
+  {
+   "id": "s052",
+   "t": 547,
+   "speaker": "Person 13",
+   "text": "Ja. In Deutschland gibt es ja keine Komplimente."
+  },
+  {
+   "id": "s053",
+   "t": 553,
+   "speaker": "Host",
+   "text": "Und vermisst du das?"
+  },
+  {
+   "id": "s054",
+   "t": 558,
+   "speaker": "Person 13",
+   "text": "Natürlich."
+  },
+  {
+   "id": "s055",
+   "t": 562,
+   "speaker": "Host",
+   "text": "Was sind denn gute Komplimente, die man Fremden machen kann? Oder kann man das überhaupt in Deutschland?"
+  },
+  {
+   "id": "s056",
+   "t": 570,
+   "speaker": "Person 14",
+   "text": "Schwierig, schwierig. Also ich habe das auch schon erlebt: Wenn ich mit diesem freundlichen Gesicht unterwegs bin, dass man mir unterstellt, ich würde jemandem etwas wollen. Es ist wirklich … gerade in Deutschland, glaube ich, ist es schwierig.",
+   "flag": "unclear",
+   "note": "ASR: 'dass man mir unterstellt ich würde jemand aus das was lassen sie so hämisch'"
+  },
+  {
+   "id": "s057",
+   "t": 593,
+   "speaker": "Host",
+   "text": "Unabhängig von dieser Arbeit: Haben Sie auch in letzter Zeit jemandem ein Kompliment gemacht?"
+  },
+  {
+   "id": "s058",
+   "t": 598,
+   "speaker": "Person 4",
+   "text": "Meinem Mann, ständig."
+  },
+  {
+   "id": "s059",
+   "t": 599,
+   "speaker": "Host",
+   "text": "Sagen Sie mal ein Beispiel."
+  },
+  {
+   "id": "s060",
+   "t": 601,
+   "speaker": "Person 4",
+   "text": "Dass er sich sehr viel Mühe gibt beim Bauen. Wir bauen gerade eine Kartoffelpyramide und ein Hochbeet auf dem Hof bei uns. Und unserer Vorsitzenden, dass sie das alles so toll organisiert, und all den fleißigen Helfern, dass sie das mitmachen."
+  },
+  {
+   "id": "s061",
+   "t": 617,
+   "speaker": "Host",
+   "text": "Also Sie sparen nicht."
+  },
+  {
+   "id": "s062",
+   "t": 619,
+   "speaker": "Person 4",
+   "text": "Nein, nein. Und meinen Enkelkindern, dass sie trotz allem durchhalten und sich toll aufs Abitur vorbereiten. Und ja, meinen ehemaligen Kollegen, dass sie tapfer sind."
+  },
+  {
+   "id": "s063",
+   "t": 631,
+   "speaker": "Host",
+   "text": "Ich sehe schon, Sie sind eine sehr positive Person."
+  },
+  {
+   "id": "s064",
+   "t": 634,
+   "speaker": "Person 4",
+   "text": "Ja, muss man ja.",
+   "flag": "unclear",
+   "note": "ASR afterwards (639–647): unintelligible fragment, not printed"
+  },
+  {
+   "id": "s065",
+   "t": 647,
+   "speaker": "Person 15",
+   "text": "Ich finde, Sie machen das sehr gut, die Leute anlocken. Ich habe schon gesagt: Da kommt ihr hin, da machen wir auf keinen Fall mit, habe ich so gedacht. Aber Sie haben uns super überredet. Also Kompliment für Ihre Überredungskünste!"
+  },
+  {
+   "id": "s066",
+   "t": 658,
+   "speaker": "Host",
+   "text": "Dankeschön!"
+  },
+  {
+   "id": "s067",
+   "t": 658,
+   "speaker": "Host",
+   "text": "Wenn ihr uns ein Kompliment machen möchtet, dann gibt es hier ein paar Optionen: Ihr könnt dieses Video liken, ihr könnt uns abonnieren und auf die Glocke drücken, ihr könnt einen Kommentar schreiben."
+  },
+  {
+   "id": "s068",
+   "t": 670,
+   "speaker": "Host",
+   "text": "Und ihr könnt uns natürlich auf Patreon unterstützen. Als Mitglied unterstützt ihr unsere Arbeit, und ihr bekommt alles Mögliche an zusätzlichen Materialien zum Deutschlernen von uns. Ich freue mich, dass es euch gibt. Ihr seid toll, und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 370,
+   "asr": "… ein kompliment eure app ist wirklich super … sponsor … nord vpn … zusätzlichen monat gratis",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:10–06:54) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(caption quality)",
+   "edited": "(note)",
+   "reason": "Older episode with low-quality automatic captions. Unrecoverable passages are left out and logged; uncertain readings are flagged with the original ASR text. Please check against the audio (review list).",
+   "confidence": "medium"
+  },
+  {
+   "t": 76,
+   "asr": "aber zugesagt was schon vorgelesen … die kirche nur warum tritt tour ist faszinierend",
+   "edited": "(omitted)",
+   "reason": "Unintelligible exchange (76–98)",
+   "confidence": "low"
+  },
+  {
+   "t": 98,
+   "asr": "dem wir die hündin haben werde ich vitaler",
+   "edited": "Seit wir die Hündin haben, werde ich vitaler.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 159,
+   "asr": "bürgerpark verein hierfür den bürgerpark",
+   "edited": "Bürgerpark-Verein hier für den Bürgerpark",
+   "reason": "Association for a public park (Bürgerpark Pankow)",
+   "confidence": "medium"
+  },
+  {
+   "t": 231,
+   "asr": "ich kapiere dinge schnell",
+   "edited": "ich kapiere Dinge schnell",
+   "reason": "Kept (colloquial kapieren = verstehen)",
+   "confidence": "high"
+  },
+  {
+   "t": 437,
+   "asr": "sie haben sich so wacker geschlagen",
+   "edited": "Sie haben sich so wacker geschlagen",
+   "reason": "Idiom sich wacker schlagen = to put up a good fight",
+   "confidence": "high"
+  },
+  {
+   "t": 607,
+   "asr": "kartoffel pyramide und ein hochbeet",
+   "edited": "Kartoffelpyramide und ein Hochbeet",
+   "reason": "Gardening terms",
+   "confidence": "high"
+  },
+  {
+   "t": 655,
+   "asr": "überredungskünste",
+   "edited": "Überredungskünste",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 670,
+   "asr": "auf pajun",
+   "edited": "auf Patreon",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Kompliment",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Komplimente",
+   "en": "compliment",
+   "level": "core",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "Ich hoffe, dass ihr diese Komplimente annehmen könnt.",
+    "t": 0
+   },
+   "example_new": "Danke für das nette Kompliment!",
+   "note": "Recycled from chapter 9",
+   "collocation": "jdm. ein Kompliment machen / geben"
+  },
+  {
+   "id": "v02",
+   "de": "annehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to accept",
+   "level": "core",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "Ich hoffe, dass ihr diese Komplimente annehmen könnt.",
+    "t": 0
+   },
+   "example_new": "Sie hat das Angebot angenommen.",
+   "forms": "nimmt an – hat angenommen"
+  },
+  {
+   "id": "v03",
+   "de": "Lächeln",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "–",
+   "en": "smile",
+   "level": "core",
+   "group": "Aussehen",
+   "example_video": {
+    "text": "Sie haben die ganze Zeit so ein schönes Lächeln auf dem Gesicht.",
+    "t": 36
+   },
+   "example_new": "Ihr Lächeln ist ansteckend.",
+   "note": "lächeln (verb) = to smile"
+  },
+  {
+   "id": "v04",
+   "de": "vital",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "lively, energetic",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "werde ich vitaler",
+    "t": 99
+   },
+   "example_new": "Mit 80 ist meine Oma noch sehr vital."
+  },
+  {
+   "id": "v05",
+   "de": "sich freuen über",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to be pleased about",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Darüber habe ich mich sehr gefreut",
+    "t": 107
+   },
+   "example_new": "Ich freue mich über dein Geschenk.",
+   "forms": "freut sich – hat sich gefreut",
+   "note": "sich freuen auf + Akk. = to look forward to"
+  },
+  {
+   "id": "v06",
+   "de": "überraschend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "surprising",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Das war auch sehr überraschend, tatsächlich.",
+    "t": 125
+   },
+   "example_new": "Die Nachricht kam ganz überraschend.",
+   "note": "die Überraschung; überrascht sein"
+  },
+  {
+   "id": "v07",
+   "de": "rechnen mit",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to expect, to reckon with",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Gerade wenn man nicht damit rechnet",
+    "t": 140
+   },
+   "example_new": "Mit so viel Regen habe ich nicht gerechnet.",
+   "forms": "rechnet – hat gerechnet"
+  },
+  {
+   "id": "v08",
+   "de": "ehrenamtlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "voluntary, unpaid",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Wir sind ein ehrenamtlicher Verein.",
+    "t": 157
+   },
+   "example_new": "Sie arbeitet ehrenamtlich bei der Tafel.",
+   "note": "das Ehrenamt = voluntary work"
+  },
+  {
+   "id": "v09",
+   "de": "Verein",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vereine",
+   "en": "association, club",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Wir sind ein ehrenamtlicher Verein.",
+    "t": 157
+   },
+   "example_new": "Ich bin Mitglied in einem Sportverein."
+  },
+  {
+   "id": "v10",
+   "de": "Spende",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Spenden",
+   "en": "donation",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "die drücken einem fünf Euro in die Hand als Spende",
+    "t": 186
+   },
+   "example_new": "Vielen Dank für Ihre Spende!",
+   "note": "spenden = to donate"
+  },
+  {
+   "id": "v11",
+   "de": "kapieren",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to get it, to understand",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Man hat gesagt, ich kapiere Dinge schnell.",
+    "t": 231
+   },
+   "example_new": "Hast du's kapiert?",
+   "forms": "kapiert – hat kapiert",
+   "note": "Neutral: verstehen"
+  },
+  {
+   "id": "v12",
+   "de": "sich gut halten",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to look good for one's age",
+   "level": "expression",
+   "group": "Aussehen",
+   "example_video": {
+    "text": "Mensch, du hast dich aber gut gehalten!",
+    "t": 239
+   },
+   "example_new": "Für 70 hat er sich wirklich gut gehalten."
+  },
+  {
+   "id": "v13",
+   "de": "bestätigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to confirm",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ja, das kann ich bestätigen.",
+    "t": 255
+   },
+   "example_new": "Können Sie den Termin bitte bestätigen?",
+   "forms": "bestätigt – hat bestätigt"
+  },
+  {
+   "id": "v14",
+   "de": "Selbstbewusstsein",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "–",
+   "en": "self-confidence",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Vielleicht hat man da nicht genug Selbstbewusstsein.",
+    "t": 292
+   },
+   "example_new": "Komplimente stärken das Selbstbewusstsein.",
+   "note": "Recycled from chapter 4"
+  },
+  {
+   "id": "v15",
+   "de": "Schwierigkeiten haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to have difficulty",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dass man Schwierigkeiten hat, Komplimente anzunehmen",
+    "t": 292
+   },
+   "example_new": "Ich habe Schwierigkeiten, früh aufzustehen."
+  },
+  {
+   "id": "v16",
+   "de": "pflegen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to care for, to nurse",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Ja, ich pflege ihn.",
+    "t": 343
+   },
+   "example_new": "Sie pflegt ihre kranke Mutter.",
+   "forms": "pflegt – hat gepflegt",
+   "note": "die Pflege, der Pfleger / die Pflegerin"
+  },
+  {
+   "id": "v17",
+   "de": "Schatz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schätze",
+   "en": "treasure; (term of endearment) darling",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "er ist immer noch mein größter Schatz",
+    "t": 354
+   },
+   "example_new": "Komm, Schatz, wir müssen los!"
+  },
+  {
+   "id": "v18",
+   "de": "sich wacker schlagen",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to put up a good fight, to do well",
+   "level": "expression",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "Sie haben sich so wacker geschlagen.",
+    "t": 424
+   },
+   "example_new": "Die Mannschaft hat sich wacker geschlagen."
+  },
+  {
+   "id": "v19",
+   "de": "Kontakte knüpfen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make contacts, to network",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "und hat neue Kontakte geknüpft",
+    "t": 442
+   },
+   "example_new": "Auf der Messe kann man gut Kontakte knüpfen."
+  },
+  {
+   "id": "v20",
+   "de": "seinen Weg gehen",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to follow one's own path",
+   "level": "expression",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "wie sie ihren Weg geht",
+    "t": 454
+   },
+   "example_new": "Sie geht ihren Weg, egal was andere sagen."
+  },
+  {
+   "id": "v21",
+   "de": "Gelegenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gelegenheiten",
+   "en": "opportunity, occasion",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Es gibt nicht so viele Gelegenheiten dafür.",
+    "t": 477
+   },
+   "example_new": "Bei der nächsten Gelegenheit rufe ich dich an."
+  },
+  {
+   "id": "v22",
+   "de": "auffallen",
+   "pos": "Verb, trennbar (+ Dat.)",
+   "article": null,
+   "plural": null,
+   "en": "to notice; to stand out",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Schön, dass dir das aufgefallen ist.",
+    "t": 505
+   },
+   "example_new": "Mir ist aufgefallen, dass du neue Schuhe hast.",
+   "forms": "fällt auf – ist aufgefallen",
+   "note": "The person who notices is in the dative: MIR fällt etwas auf."
+  },
+  {
+   "id": "v23",
+   "de": "vermissen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to miss",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und vermisst du das?",
+    "t": 553
+   },
+   "example_new": "Ich vermisse meine Familie.",
+   "forms": "vermisst – hat vermisst"
+  },
+  {
+   "id": "v24",
+   "de": "unterstellen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to insinuate, to imply",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dass man mir unterstellt, ich würde jemandem etwas wollen",
+    "t": 570
+   },
+   "example_new": "Du unterstellst mir böse Absichten!",
+   "forms": "unterstellt – hat unterstellt"
+  },
+  {
+   "id": "v25",
+   "de": "sich Mühe geben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make an effort",
+   "level": "expression",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "Dass er sich sehr viel Mühe gibt beim Bauen.",
+    "t": 601
+   },
+   "example_new": "Der Koch hat sich viel Mühe gegeben.",
+   "note": "Recycled from chapter 2"
+  },
+  {
+   "id": "v26",
+   "de": "durchhalten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to hold out, to persevere",
+   "level": "core",
+   "group": "Komplimente",
+   "example_video": {
+    "text": "dass sie trotz allem durchhalten",
+    "t": 619
+   },
+   "example_new": "Halte durch, es sind nur noch zwei Wochen!",
+   "forms": "hält durch – hat durchgehalten"
+  },
+  {
+   "id": "v27",
+   "de": "tapfer",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "brave",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "dass sie tapfer sind",
+    "t": 619
+   },
+   "example_new": "Das Kind war beim Arzt sehr tapfer."
+  },
+  {
+   "id": "v28",
+   "de": "überreden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to persuade",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Aber Sie haben uns super überredet.",
+    "t": 647
+   },
+   "example_new": "Er hat mich überredet, mitzukommen.",
+   "forms": "überredet – hat überredet",
+   "note": "die Überredungskunst"
+  }
+ ],
+ "vocab_map": {
+  "title": "Komplimente",
+  "groups": [
+   {
+    "label": "Komplimente",
+    "items": [
+     "das Kompliment",
+     "annehmen",
+     "sich wacker schlagen",
+     "seinen Weg gehen",
+     "sich gut halten",
+     "durchhalten"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "sich freuen über",
+     "überraschend",
+     "vermissen",
+     "rechnen mit"
+    ]
+   },
+   {
+    "label": "Ehrenamt",
+    "items": [
+     "ehrenamtlich",
+     "der Verein",
+     "die Spende",
+     "pflegen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "auffallen",
+     "bestätigen",
+     "unterstellen",
+     "überreden",
+     "die Gelegenheit",
+     "kapieren"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Verben mit Dativ: jdm. etwas sagen, gefallen, auffallen",
+   "title_en": "Verbs with the dative: compliments to someone",
+   "level_note": null,
+   "explanation": "Compliments are given TO someone, so many verbs in this topic need a dative object (the person) and often an accusative (the thing): jemandem ein Kompliment machen, jemandem etwas sagen, schenken, geben. Some verbs have only a dative object: gefallen, gehören, helfen, auffallen, schmecken. The thing that pleases or tastes good is the subject: Das Essen schmeckt ihm.",
+   "table": {
+    "head": [
+     "Verb",
+     "Dativ (Person)",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "jdm. ein Kompliment machen",
+      "meiner Schwester",
+      "Ich habe meiner Schwester ein Kompliment gemacht."
+     ],
+     [
+      "jdm. etwas sagen",
+      "meinem Mann",
+      "Ich sage meinem Mann, dass er gut kocht."
+     ],
+     [
+      "jdm. schmecken",
+      "ihm",
+      "Das Essen schmeckt ihm."
+     ],
+     [
+      "jdm. auffallen",
+      "dir",
+      "Das ist dir aufgefallen."
+     ],
+     [
+      "jdm. gefallen",
+      "mir",
+      "Dein Kleid gefällt mir."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ein Kompliment habe ich gerade eben am Telefon meiner Schwester gemacht.",
+     "t": 442
+    },
+    {
+     "text": "Häufig geht es ums Essen, dass es ihm gut schmeckt.",
+     "t": 263
+    },
+    {
+     "text": "Schön, dass dir das aufgefallen ist.",
+     "t": 505
+    }
+   ],
+   "examples_new": [
+    "Ich habe meinem Kollegen zum neuen Job gratuliert.",
+    "Die Farbe steht dir sehr gut.",
+    "Dein Vortrag hat allen gefallen."
+   ],
+   "pitfall": "The person who likes something is in the dative and the thing is the subject: Der Film gefällt mir (not: *Ich gefalle den Film*).",
+   "quick_check": [
+    {
+     "q": "Das Kleid gefällt ___. (ich)",
+     "a": "mir"
+    },
+    {
+     "q": "Ich mache ___ ein Kompliment. (du)",
+     "a": "dir"
+    },
+    {
+     "q": "Das Essen schmeckt ___ Kindern.",
+     "a": "den"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+   "title_en": "Reporting compliments: Sie hat gesagt, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 4)",
+   "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt). New here: dass-clauses report compliments (jdm. sagen / schreiben, dass …) and react to them (Ich finde es schön, dass …).",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "dass-Satz (Verb am Ende)"
+    ],
+    "rows": [
+     [
+      "Ich habe gelernt,",
+      "dass ich sparsam sein kann."
+     ],
+     [
+      "Ich habe gemerkt,",
+      "dass ich in einer Stadt wohnen möchte."
+     ],
+     [
+      "Ich denke,",
+      "dass es mir leichter fällt."
+     ],
+     [
+      "Ich glaube, (ohne dass)",
+      "ich bin toleranter geworden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Meine Chefin hat gesagt, dass ich gute Arbeit mache.",
+    "Ich finde es toll, dass du so hilfsbereit bist.",
+    "Er hat mir geschrieben, dass er stolz auf mich ist."
+   ],
+   "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+   "quick_check": [
+    {
+     "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+     "a": "dass"
+    },
+    {
+     "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+     "a": "ist"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Da hat man mir gesagt, dass es ein sehr schöner Name ist.",
+     "t": 113
+    },
+    {
+     "text": "dass ich es richtig gut finde, wie sie ihren Weg geht",
+     "t": 454
+    },
+    {
+     "text": "Gerade wenn man nicht damit rechnet",
+     "t": 140
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Reflexive Verben",
+   "title_en": "Reflexive expressions around compliments: sich freuen, sich Mühe geben",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause. Many expressions around compliments are reflexive: sich freuen über, sich gut halten, sich Mühe geben, sich wacker schlagen. Note: sich Mühe geben uses the dative pronoun with ich/du: Ich gebe mir Mühe. Du gibst dir Mühe.",
+   "table": {
+    "head": [
+     "Person",
+     "sich blamieren (Präsens)",
+     "Perfekt"
+    ],
+    "rows": [
+     [
+      "ich",
+      "ich blamiere mich",
+      "ich habe mich blamiert"
+     ],
+     [
+      "du",
+      "du blamierst dich",
+      "du hast dich blamiert"
+     ],
+     [
+      "er/sie/es",
+      "sie blamiert sich",
+      "sie hat sich blamiert"
+     ],
+     [
+      "wir",
+      "wir blamieren uns",
+      "wir haben uns blamiert"
+     ],
+     [
+      "ihr",
+      "ihr blamiert euch",
+      "ihr habt euch blamiert"
+     ],
+     [
+      "sie/Sie",
+      "sie blamieren sich",
+      "sie haben sich blamiert"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe mich über dein Kompliment sehr gefreut.",
+    "Du hast dich gar nicht verändert!",
+    "Sie haben sich wacker geschlagen."
+   ],
+   "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+   "quick_check": [
+    {
+     "q": "Ich habe ___ total blamiert.",
+     "a": "mich"
+    },
+    {
+     "q": "Habt ihr ___ schon eingelebt?",
+     "a": "euch"
+    },
+    {
+     "q": "Er fühlt ___ hier nicht wohl.",
+     "a": "sich"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Darüber habe ich mich sehr gefreut",
+     "t": 107
+    },
+    {
+     "text": "Mensch, du hast dich aber gut gehalten!",
+     "t": 239
+    },
+    {
+     "text": "Dass er sich sehr viel Mühe gibt beim Bauen.",
+     "t": 601
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komplimente freundlich betonen",
+  "explanation": "A compliment sounds warm when the key word is stressed and the voice goes up a little before falling: Das ist ja FANtastisch! – Du hast dich aber GUT gehalten! The particles ja and aber make it sound spontaneous and surprised.",
+  "items": [
+   {
+    "de": "Das ist ja fantastisch!",
+    "note": "stress: FANtastisch"
+   },
+   {
+    "de": "Du hast dich aber gut gehalten!",
+    "note": "stress: GUT"
+   },
+   {
+    "de": "Das ist ein schöner Name!",
+    "note": "stress: SCHÖner"
+   },
+   {
+    "de": "Kompliment für Ihre Überredungskünste!",
+    "note": "Kompli-MENT"
+   }
+  ],
+  "task": "Machen Sie drei Personen im Kurs ein Kompliment. Betonen Sie das wichtigste Wort. / Give three classmates a compliment."
+ },
+ "real_life": [
+  {
+   "title": "Ein Kompliment im Büro",
+   "context": "Zwei Kolleginnen in der Kaffeeküche. / Two colleagues in the office kitchen.",
+   "lines": [
+    {
+     "speaker": "Eva",
+     "text": "Deine Präsentation gestern hat mir wirklich gut gefallen."
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Ach, echt? Ich war so nervös."
+    },
+    {
+     "speaker": "Eva",
+     "text": "Das hat man gar nicht gemerkt. Der Chef hat auch gesagt, dass du das super gemacht hast."
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Danke, darüber freue ich mich sehr! Ich habe mir auch viel Mühe gegeben."
+    },
+    {
+     "speaker": "Eva",
+     "text": "Und das sieht man. Kompliment!"
+    }
+   ]
+  },
+  {
+   "title": "Beim Abendessen",
+   "context": "Ein Gast lobt das Essen. / A guest praises the food.",
+   "lines": [
+    {
+     "speaker": "Gast",
+     "text": "Das Essen schmeckt mir ausgezeichnet. Hast du das selbst gekocht?"
+    },
+    {
+     "speaker": "Gastgeber",
+     "text": "Ja, das ist ein Rezept von meiner Oma."
+    },
+    {
+     "speaker": "Gast",
+     "text": "Dann richte deiner Oma bitte ein Kompliment aus!"
+    },
+    {
+     "speaker": "Gastgeber",
+     "text": "Mache ich gern. Es freut mich, dass es dir schmeckt."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "annehmen",
+     "to accept"
+    ],
+    [
+     "ehrenamtlich",
+     "voluntary"
+    ],
+    [
+     "die Spende",
+     "donation"
+    ],
+    [
+     "pflegen",
+     "to care for"
+    ],
+    [
+     "vermissen",
+     "to miss"
+    ],
+    [
+     "tapfer",
+     "brave"
+    ],
+    [
+     "überreden",
+     "to persuade"
+    ],
+    [
+     "die Gelegenheit",
+     "opportunity"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Welches Kompliment?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie lange hat Person 2 die Hündin schon?",
+     "options": [
+      "Seit sechs Wochen",
+      "Seit sechs Jahren",
+      "Seit einem Jahr"
+     ],
+     "answer": 0,
+     "explain": "„Wir haben sie jetzt erst seit sechs Wochen.“",
+     "t": 99
+    },
+    {
+     "q": "Was kaufen die Freiwilligen mit den Spenden?",
+     "options": [
+      "Neue Pflanzen",
+      "Werkzeug",
+      "Essen"
+     ],
+     "answer": 0,
+     "explain": "„… damit können wir neue Pflanzen kaufen.“",
+     "t": 186
+    },
+    {
+     "q": "Worum geht es bei den Komplimenten des Mannes von Person 7 oft?",
+     "options": [
+      "Ums Essen",
+      "Um ihre Kleidung",
+      "Um ihre Arbeit"
+     ],
+     "answer": 0,
+     "explain": "„Häufig geht es ums Essen …“",
+     "t": 263
+    },
+    {
+     "q": "Was macht die Schwester von Person 12 beruflich?",
+     "options": [
+      "Sie ist Tierärztin.",
+      "Sie ist Lehrerin.",
+      "Sie ist Köchin."
+     ],
+     "answer": 0,
+     "explain": "„Die ist Tierärztin …“",
+     "t": 442
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 3 hat dieses Kompliment schon oft bekommen.",
+     "answer": false,
+     "explain": "„Hat halt irgendwie noch nie jemand gesagt.“",
+     "t": 131
+    },
+    {
+     "q": "Person 10 pflegt ihren kranken Mann.",
+     "answer": true,
+     "explain": "„Ja, ich pflege ihn.“",
+     "t": 343
+    },
+    {
+     "q": "Die Kinder von Person 11 waren bei Ikea schwierig.",
+     "answer": false,
+     "explain": "Sie haben sich „wacker geschlagen“.",
+     "t": 424
+    },
+    {
+     "q": "Person 13 vermisst die Komplimente aus Ägypten.",
+     "answer": true,
+     "explain": "„Natürlich.“",
+     "t": 553
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Verben mit Dativ",
+   "instruction_de": "Ergänzen Sie das Pronomen oder den Artikel im Dativ.",
+   "instruction_en": "Fill in the dative.",
+   "items": [
+    {
+     "q": "Deine Jacke gefällt ___ sehr gut. (ich)",
+     "answers": [
+      "mir"
+     ],
+     "explain": "gefallen + Dativ."
+    },
+    {
+     "q": "Ich habe ___ Schwester ein Kompliment gemacht. (meine)",
+     "answers": [
+      "meiner"
+     ],
+     "explain": "jdm. (Dativ) etw. machen: meiner Schwester."
+    },
+    {
+     "q": "Ist ___ das auch aufgefallen? (du)",
+     "answers": [
+      "dir"
+     ],
+     "explain": "auffallen + Dativ."
+    },
+    {
+     "q": "Die Suppe schmeckt ___ Gästen. (die, Plural)",
+     "answers": [
+      "den"
+     ],
+     "explain": "Dativ Plural: den Gästen."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Komplimente wiedergeben",
+   "instruction_de": "Ergänzen Sie dass und das Verb am Ende.",
+   "instruction_en": "Complete with dass and the verb at the end.",
+   "items": [
+    {
+     "q": "Sie hat gesagt, ___ mein Name sehr schön ist.",
+     "answers": [
+      "dass"
+     ],
+     "explain": "Reporting: dass + verb at the end."
+    },
+    {
+     "q": "Mein Chef findet, dass ich gute Arbeit ___. (machen)",
+     "answers": [
+      "mache"
+     ],
+     "explain": "Verb at the end: mache."
+    },
+    {
+     "q": "Ich finde es toll, dass du immer so freundlich ___. (sein)",
+     "answers": [
+      "bist"
+     ],
+     "explain": "du → bist, at the end."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reflexive Ausdrücke",
+   "instruction_de": "Ergänzen Sie mich, dich, sich, mir oder dir.",
+   "instruction_en": "Fill in the reflexive pronoun.",
+   "items": [
+    {
+     "q": "Ich habe ___ über dein Kompliment gefreut.",
+     "answers": [
+      "mich"
+     ],
+     "explain": "sich freuen: Akkusativ mich."
+    },
+    {
+     "q": "Du hast ___ gut gehalten!",
+     "answers": [
+      "dich"
+     ],
+     "explain": "du → dich."
+    },
+    {
+     "q": "Ich gebe ___ viel Mühe.",
+     "answers": [
+      "mir"
+     ],
+     "explain": "sich Mühe geben: Dativ mir (Mühe is the accusative object)."
+    },
+    {
+     "q": "Er gibt ___ sehr viel Mühe.",
+     "answers": [
+      "sich"
+     ],
+     "explain": "3rd person: sich."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "mir",
+      "Dein Kleid",
+      "gut.",
+      "gefällt"
+     ],
+     "answer": "Dein Kleid gefällt mir gut.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gefreut.",
+      "Ich",
+      "darüber",
+      "habe",
+      "mich"
+     ],
+     "answer": "Ich habe mich darüber gefreut.",
+     "alt": [
+      "Darüber habe ich mich gefreut."
+     ]
+    },
+    {
+     "words": [
+      "meiner Mutter",
+      "Ich",
+      "ein Kompliment",
+      "gemacht.",
+      "habe"
+     ],
+     "answer": "Ich habe meiner Mutter ein Kompliment gemacht.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Schwierigkeiten,",
+      "Viele",
+      "haben",
+      "anzunehmen.",
+      "Komplimente"
+     ],
+     "answer": "Viele haben Schwierigkeiten, Komplimente anzunehmen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Ausdrücke",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Du hast dich gut gehalten.“",
+     "options": [
+      "Du siehst jünger aus, als du bist.",
+      "Du hast dich gut festgehalten.",
+      "Du hast lange gewartet."
+     ],
+     "answer": 0,
+     "explain": "sich gut halten = gut aussehen für sein Alter.",
+     "t": 239
+    },
+    {
+     "q": "„Sie haben sich wacker geschlagen.“",
+     "options": [
+      "Sie haben sich gut gehalten / gut gemacht.",
+      "Sie haben sich geprügelt.",
+      "Sie waren müde."
+     ],
+     "answer": 0,
+     "explain": "sich wacker schlagen = sich tapfer zeigen.",
+     "t": 424
+    },
+    {
+     "q": "„Kompliment für Ihre Überredungskünste!“",
+     "options": [
+      "Sie können gut andere überzeugen.",
+      "Sie malen schön.",
+      "Sie reden zu viel."
+     ],
+     "answer": 0,
+     "explain": "Überredungskunst = Fähigkeit, andere zu überreden.",
+     "t": 647
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Drei Komplimente",
+   "instruction_de": "Schreiben Sie drei kurze Nachrichten mit einem Kompliment: an eine Kollegin, einen Freund und ein Familienmitglied (je 2–3 Sätze). Benutzen Sie Verben mit Dativ.",
+   "instruction_en": "Write three short compliment messages.",
+   "items": [
+    {
+     "q": "Wem? Wofür? Wie formulieren Sie das Kompliment?"
+    }
+   ],
+   "model": "Liebe Frau Klein, Ihr Vortrag heute hat mir sehr gut gefallen. Man hat gemerkt, dass Sie sich viel Mühe gegeben haben. – Hey Jonas, danke für das Abendessen! Die Lasagne hat mir super geschmeckt. Du bist ein toller Koch! – Liebe Mama, mir ist aufgefallen, dass du jeden Tag Spanisch lernst. Ich finde es toll, dass du mit 60 noch so neugierig bist!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie einer Person ein Kompliment und reagieren Sie auf ein Kompliment. / Give and receive a compliment.",
+  "prep": [
+   "Überlegen Sie: Wofür kann man ein Kompliment machen (Aussehen, Arbeit, Charakter)?",
+   "Sammeln Sie drei Reaktionen (Danke, das freut mich! …).",
+   "Spielen Sie die Szene zu zweit."
+  ],
+  "starters": [
+   "Mir gefällt dein/Ihr …",
+   "Ich finde es toll, dass …",
+   "Das hast du super gemacht!",
+   "Danke, das freut mich!",
+   "Oh, das ist nett von dir!"
+  ],
+  "checklist": [
+   "I gave a compliment with a dative verb.",
+   "I reacted politely.",
+   "I reported a compliment with dass.",
+   "I stressed the key word."
+  ],
+  "duration": "1–2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie reagiert man auf ein Kompliment? (ein Beispiel)",
+    "a": "Danke, das freut mich!"
+   },
+   {
+    "q": "Ergänzen Sie: Das Kleid gefällt ___ (ich).",
+    "a": "mir"
+   },
+   {
+    "q": "Was ist ein Verein?",
+    "a": "eine Gruppe/Organisation von Mitgliedern mit einem gemeinsamen Ziel"
+   },
+   {
+    "q": "Was bedeutet „ehrenamtlich“?",
+    "a": "freiwillig und ohne Bezahlung"
+   },
+   {
+    "q": "Ergänzen Sie: Ich gebe ___ Mühe.",
+    "a": "mir"
+   },
+   {
+    "q": "Woher kommt Person 13?",
+    "a": "aus Ägypten"
+   },
+   {
+    "q": "Was bedeutet „kapieren“?",
+    "a": "verstehen (ugs.)"
+   }
+  ],
+  "can_do": [
+   "I can give and accept compliments.",
+   "I can use dative verbs like gefallen, schmecken, auffallen.",
+   "I can report compliments with dass.",
+   "I can compare compliment cultures."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welches Kompliment aus dem Video finden Sie am schönsten?",
+   "Fällt es Ihnen leicht, Komplimente anzunehmen?",
+   "Wie sind Komplimente in Ihrem Land?",
+   "Welches Kompliment haben Sie zuletzt gemacht?"
+  ]
+ },
+ "culture_note": {
+  "title": "Ehrenamt und Vereine",
+  "text": "Several speakers work as volunteers (ehrenamtlich) in a 'Bürgerpark-Verein' that looks after a public park. Voluntary work is a big part of German society: millions of people are active in an Ehrenamt – in sports clubs, the volunteer fire brigade (Freiwillige Feuerwehr), food banks (Tafel), churches or neighbourhood initiatives. Many activities are organised as an 'eingetragener Verein' (e. V.), a registered association with members, a board (Vorstand) and a chairperson (Vorsitzende/r) – like the chairwoman the speaker thanks in the video. There is a well-known saying: Wo drei Deutsche sind, gründen sie einen Verein."
+ }
+}
