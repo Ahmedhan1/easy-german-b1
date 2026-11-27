@@ -47,3 +47,8 @@ Open: page budget (see owner question) before books.json is final.
 - Test run: 5/6 ok (G-WTBhyoK7o = ep5 has no transcript button → likely no captions; to be confirmed).
 - Full run dispatched: run 46052690157. After it finishes: `git pull`, then check counts.
 - Cloudflare Browser Rendering route remains as backup (trigger trig_01TZfMfpQJTv8MRPoexpeP1x).
+
+## 2026-11-27 19:40 UTC — TRANSCRIPTS: 210/218 (96.3 %)
+- GitHub Actions panel run 46052690157: success. 210 transcript files in 01_sources/captions_raw/*.panel.json (committed).
+- 8 videos without transcript button → 07_qa/MISSING_CAPTIONS.md (owner can supply audio for Whisper).
+- Chapters done & validated: ep001, ep002, ep003, ep004, ep006 (ep005 = no captions).
