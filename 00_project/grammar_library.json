@@ -1603,5 +1603,122 @@
    }
   ],
   "first_ep": 14
+ },
+ "sowohl_als_auch": {
+  "title_de": "Zweiteilige Konnektoren: sowohl … als auch",
+  "title_en": "Two-part connectors: sowohl … als auch (both … and)",
+  "level_note": null,
+  "explanation": "Sowohl … als auch connects two parts of a sentence that are both true: both … and. It is more emphatic than und. It connects any kind of parts (nouns, adjectives, prepositional phrases). If two subjects are connected, the verb is usually plural. Related two-part connectors you will meet at B1: weder … noch (neither … nor), entweder … oder (either … or), nicht nur … sondern auch (not only … but also).",
+  "table": {
+   "head": [
+    "Konnektor",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sowohl … als auch",
+     "both … and",
+     "Man benutzt das sowohl in Briefen als auch in E-Mails."
+    ],
+    [
+     "nicht nur … sondern auch",
+     "not only … but also",
+     "Das Wort ist nicht nur kurz, sondern auch nützlich."
+    ],
+    [
+     "entweder … oder",
+     "either … or",
+     "Entweder schreibe ich MfG oder VG."
+    ],
+    [
+     "weder … noch",
+     "neither … nor",
+     "Ich benutze weder MfG noch LG."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sie spricht sowohl Deutsch als auch Arabisch.",
+   "Das Museum ist sowohl für Kinder als auch für Erwachsene interessant.",
+   "Ich trinke weder Kaffee noch Tee."
+  ],
+  "pitfall": "The second part is als auch – not *und auch* and not *wie auch* in standard German: sowohl … als auch.",
+  "quick_check": [
+   {
+    "q": "Ich lerne sowohl Deutsch ___ ___ Spanisch.",
+    "a": "als auch"
+   },
+   {
+    "q": "___ Bus ___ Bahn fahren heute. (neither … nor)",
+    "a": "Weder … noch"
+   },
+   {
+    "q": "Er ist nicht nur nett, ___ auch lustig.",
+    "a": "sondern"
+   }
+  ],
+  "first_ep": 15
+ },
+ "register": {
+  "title_de": "Formell oder informell? Briefe, E-Mails und Chats",
+  "title_en": "Formal vs. informal register: letters, e-mails and chats",
+  "level_note": null,
+  "explanation": "Written German distinguishes clearly between formal and informal texts. Formal: Sie, Ihr/Ihnen (capitalised), Sehr geehrte Frau … / Sehr geehrter Herr …, Mit freundlichen Grüßen (MfG – written out in real letters). Semi-formal: Hallo Frau …, Viele Grüße (VG). Informal: du, Liebe/Lieber …, Hallo …, Liebe Grüße (LG), HDL. Formal letters also use fixed phrases like Wir bitten Sie, … zu …; Bitte beachten Sie …; i. A. (im Auftrag).",
+  "table": {
+   "head": [
+    "",
+    "formell",
+    "halbformell",
+    "informell"
+   ],
+   "rows": [
+    [
+     "Anrede",
+     "Sehr geehrte Frau Schneider,",
+     "Hallo Frau Schneider,",
+     "Liebe Anna, / Hallo Anna,"
+    ],
+    [
+     "Bitte",
+     "Wir bitten Sie, … zu …",
+     "Könnten Sie bitte …?",
+     "Kannst du …?"
+    ],
+    [
+     "Gruß",
+     "Mit freundlichen Grüßen",
+     "Viele Grüße",
+     "Liebe Grüße / HDL"
+    ],
+    [
+     "Pronomen",
+     "Sie, Ihnen, Ihr",
+     "Sie",
+     "du, dir, dein"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sehr geehrte Damen und Herren, ich bitte Sie um einen Termin.",
+   "Hallo Frau Weber, könnten Sie mir bitte die Rechnung schicken? Viele Grüße",
+   "Hi Tom, kommst du morgen? LG"
+  ],
+  "pitfall": "In formal texts, Sie and all its forms are capitalised (Sie, Ihnen, Ihr). Don't write MfG as an abbreviation in a real formal letter – write it out.",
+  "quick_check": [
+   {
+    "q": "Formelle Anrede (Herr Krause): ___ ___ Herr Krause,",
+    "a": "Sehr geehrter"
+   },
+   {
+    "q": "Informeller Gruß an eine Freundin: ___ Grüße",
+    "a": "Liebe"
+   },
+   {
+    "q": "Formell: Wir bitten ___, den Keller zu räumen.",
+    "a": "Sie"
+   }
+  ],
+  "first_ep": 15
  }
 }
