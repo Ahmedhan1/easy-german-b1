@@ -2846,5 +2846,56 @@
    }
   ],
   "first_ep": 33
+ },
+ "falls_sofern": {
+  "title_de": "Bedingungen: falls, wenn, im Fall",
+  "title_en": "Conditions: falls (in case) vs. wenn",
+  "level_note": null,
+  "explanation": "falls introduces a condition that may or may not happen – often a precaution: Ich habe Bargeld dabei, falls es nicht mit Karte geht. Like wenn, it sends the verb to the end. wenn is more general (if/when). Synonyms: im Fall, dass …; für den Fall, dass … (formal). The prepositional phrase zur Sicherheit (as a precaution) often goes with falls.",
+  "table": {
+   "head": [
+    "Konnektor",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "wenn",
+     "if / whenever",
+     "Wenn ich Kaffee trinke, zahle ich bar."
+    ],
+    [
+     "falls",
+     "in case (maybe)",
+     "Ich habe Bargeld dabei, falls die Karte nicht geht."
+    ],
+    [
+     "für den Fall, dass",
+     "in the event that (formal)",
+     "Für den Fall, dass es regnet, nehmen wir das Auto."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ruf mich an, falls du Hilfe brauchst.",
+   "Falls der Laden nur Bargeld nimmt, gehe ich zum Automaten.",
+   "Nimm Kleingeld mit, falls du parken musst."
+  ],
+  "pitfall": "falls is only for conditions, never for time: Wenn ich nach Hause komme, … (when I come home) – NOT *Falls ich nach Hause komme* unless it is uncertain.",
+  "quick_check": [
+   {
+    "q": "Nimm Geld mit, ___ du Hunger bekommst.",
+    "a": "falls"
+   },
+   {
+    "q": "Falls es nicht ___, zahle ich bar. (gehen)",
+    "a": "geht"
+   },
+   {
+    "q": "Zur ___ habe ich immer 20 Euro dabei.",
+    "a": "Sicherheit"
+   }
+  ],
+  "first_ep": 35
  }
 }
