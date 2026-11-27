@@ -58,3 +58,10 @@ Open: page budget (see owner question) before books.json is final.
 - 00_project/grammar_library.json: reusable B1 grammar topics; recycled topics are marked 'Wiederholung und Vertiefung (zuerst in Video N)'.
 - Chapters done & validated: 1, 2, 3, 4, 6, 7, 8, 9 (8 chapters). ep009 captions are poor → many 'unclear' flags for human review.
 - Update: chapters done & validated: 1–4, 6–15 (14 chapters). Next: ep018 (ep016, ep017 have no captions). chapter_kit now exits non-zero on validation errors.
+
+## 2026-11-27 (evening)
+- Band 6 content complete (ep001–025 minus 5,16,17), screen PDF built (432 pp, 19.5 MB), qa_pdf: no errors; sent to owner (without Pixabay photos yet).
+- Video stills: maxres1–3 for all Band 6 videos; 8 ad/promo frames rejected (03_assets/video_frames/rejected, ad_check.tsv); frames located with locate_frames.py (rapidocr).
+- Photo plans auto-generated (make_photo_plans.py); Pixabay fetch running (relay ~12 s per search; 3 threads, resumable).
+- Band 7: ep026–033 done (validated). Next: ep035 (34 has no captions).
+- Rule: no "…" inside vocab/grammar example quotes – examples must be verbatim substrings.

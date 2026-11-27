@@ -63,6 +63,6 @@ def work(job):
             DB.write_text(json.dumps(db, indent=1)); print(f"{len([x for x in db.values() if x])}/{len(jobs)} items", flush=True)
 todo = [j for j in jobs if len(db.get(j[0]) or []) < 2]
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(4) as ex: list(ex.map(work, todo))   # 4 in flight: the relay is slow (~12 s per search), well under 100 requests/min
+with ThreadPoolExecutor(3) as ex: list(ex.map(work, todo))   # 4 in flight: the relay is slow (~12 s per search), well under 100 requests/min
 DB.write_text(json.dumps(db, indent=1))
 print("done:", len([x for x in db.values() if x]), "of", len(jobs), "items have candidates", flush=True)
