@@ -2897,5 +2897,71 @@
    }
   ],
   "first_ep": 35
+ },
+ "relativ_tabelle": {
+  "title_de": "Die Tabelle der Relativpronomen (mit Genitiv)",
+  "title_en": "The full relative pronoun table, including genitive and plural",
+  "level_note": null,
+  "explanation": "Relative pronouns look like the definite article, with four exceptions that you must learn by heart: dative plural denen, and the genitive forms dessen (m./n.) and deren (f./pl.). The genitive pronoun expresses possession and is followed directly by a noun without an article: der Mann, dessen Hund lacht (the man whose dog …); die Frau, deren Katze gewonnen hat.",
+  "table": {
+   "head": [
+    "",
+    "maskulin",
+    "feminin",
+    "neutral",
+    "Plural"
+   ],
+   "rows": [
+    [
+     "Nominativ",
+     "der",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Akkusativ",
+     "den",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Dativ",
+     "dem",
+     "der",
+     "dem",
+     "denen"
+    ],
+    [
+     "Genitiv",
+     "dessen",
+     "deren",
+     "dessen",
+     "deren"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das ist der Mann, dessen Hund ein Kostüm trägt.",
+   "Das ist die Frau, deren Katze zehn Punkte bekommen hat.",
+   "Das sind die Kinder, denen ich geholfen habe."
+  ],
+  "pitfall": "The forms that differ from the article are exactly the ones learners forget: denen (not *den* for dative plural), dessen and deren. After dessen/deren, the following noun has no article: dessen Hund (not *dessen der Hund*).",
+  "quick_check": [
+   {
+    "q": "Das sind die Leute, mit ___ ich spreche. (Dat. Pl.)",
+    "a": "denen"
+   },
+   {
+    "q": "Der Mann, ___ Auto rot ist, wohnt hier. (Gen.)",
+    "a": "dessen"
+   },
+   {
+    "q": "Die Frau, ___ Katze süß ist, heißt Ana. (Gen.)",
+    "a": "deren"
+   }
+  ],
+  "first_ep": 36
  }
 }
