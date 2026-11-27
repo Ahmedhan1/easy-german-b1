@@ -57,3 +57,4 @@ Open: page budget (see owner question) before books.json is final.
 - 00_project/scripts/chapter_kit.py: shared builder (alignment, timestamps, logging, validation in one call) → chapter source files ~40 % shorter.
 - 00_project/grammar_library.json: reusable B1 grammar topics; recycled topics are marked 'Wiederholung und Vertiefung (zuerst in Video N)'.
 - Chapters done & validated: 1, 2, 3, 4, 6, 7, 8, 9 (8 chapters). ep009 captions are poor → many 'unclear' flags for human review.
+- Update: chapters done & validated: 1–4, 6–15 (14 chapters). Next: ep018 (ep016, ep017 have no captions). chapter_kit now exits non-zero on validation errors.
