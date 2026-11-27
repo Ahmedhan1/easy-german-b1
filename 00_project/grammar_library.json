@@ -983,5 +983,112 @@
    }
   ],
   "first_ep": 7
+ },
+ "als_ob": {
+  "title_de": "Irreale Vergleiche: als ob, als + Konjunktiv II",
+  "title_en": "Unreal comparisons: als ob / als + Konjunktiv II",
+  "level_note": null,
+  "explanation": "To say that something only seems to be true, German uses als ob (+ verb at the end) or als (+ verb directly after als), usually with the Konjunktiv II. Typical verbs: so tun, aussehen, sich fühlen, wirken. In spoken German you will also hear als ob with the indicative.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "so tun, als ob … + Konj. II (Verb am Ende)",
+     "Er tut so, als ob er nichts wüsste.",
+     "as if he didn't know"
+    ],
+    [
+     "so tun, als + Konj. II (Verb direkt nach als)",
+     "… so tu, als gäbe es sie nicht.",
+     "as if they didn't exist"
+    ],
+    [
+     "aussehen, als ob …",
+     "Du siehst aus, als ob du müde wärst.",
+     "you look as if"
+    ],
+    [
+     "sich geben, als ob …",
+     "Sie geben sich, als ob sie nicht emotional wären.",
+     "they act as if"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sie tut so, als ob sie mich nicht kennen würde.",
+   "Es sieht aus, als würde es gleich regnen.",
+   "Er lacht, als wäre nichts passiert."
+  ],
+  "pitfall": "Word order: als ob → verb at the end (als ob er müde wäre); als alone → verb directly after als (als wäre er müde).",
+  "quick_check": [
+   {
+    "q": "Er tut so, als ob er krank ___. (sein)",
+    "a": "wäre"
+   },
+   {
+    "q": "Sie tut so, als ___ sie alles. (wissen)",
+    "a": "wüsste"
+   },
+   {
+    "q": "Du siehst aus, als ob du nicht geschlafen ___.",
+    "a": "hättest"
+   }
+  ],
+  "first_ep": 8
+ },
+ "gefuehle_machen": {
+  "title_de": "Gefühle beschreiben: jdn. + Adjektiv machen, Partizipien",
+  "title_en": "Describing feelings: something makes me angry; moved, stressed, annoyed",
+  "level_note": null,
+  "explanation": "To say what causes a feeling, use machen + person (accusative) + adjective: Das macht mich wütend / glücklich / traurig. Many feelings are expressed with past participles used as adjectives: gerührt (moved), gestresst, genervt, angespannt, befreit, berührt.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "etwas macht mich + Adjektiv",
+     "Das hat mich sauer gemacht."
+    ],
+    [
+     "etwas hat mich + Partizip II (Verb)",
+     "Was hat dich letztens berührt?"
+    ],
+    [
+     "ich bin + Partizip als Adjektiv",
+     "Ich war müde, gestresst und genervt."
+    ],
+    [
+     "ich bin von etwas gerührt",
+     "Ich war da sehr von gerührt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Die Nachricht hat mich sehr glücklich gemacht.",
+   "Lange Wartezeiten machen mich nervös.",
+   "Nach dem Urlaub fühle ich mich befreit."
+  ],
+  "pitfall": "Accusative after machen: Das macht MICH wütend (not: *mir*). But with sein + adjective some feelings use the dative: Mir ist kalt / langweilig / schlecht.",
+  "quick_check": [
+   {
+    "q": "Der Lärm macht ___ nervös. (ich)",
+    "a": "mich"
+   },
+   {
+    "q": "Das hat sie sehr traurig ___.",
+    "a": "gemacht"
+   },
+   {
+    "q": "Ich bin heute total ___. (nerven, Partizip)",
+    "a": "genervt"
+   }
+  ],
+  "first_ep": 8
  }
 }
