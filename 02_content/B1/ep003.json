@@ -1,0 +1,2329 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 3,
+ "video_id": "eFXS0qZ6SFc",
+ "video_title": "What's Childhood in Germany Like? | Easy German 584",
+ "duration_s": 875,
+ "title_de": "Kindheit in Deutschland",
+ "title_en": "Growing up then and now",
+ "hook": "Bullerbü-style village life, post-war poverty, a toy drum kit for Christmas and a borrowed car: Berliners from Mannheim to Buenos Aires remember their childhood – and discuss how growing up in Germany has changed and how it compares with other countries.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann über meine Kindheit erzählen.",
+   "en": "I can talk about my childhood."
+  },
+  {
+   "de": "Ich kann früher und heute vergleichen.",
+   "en": "I can compare the past and the present."
+  },
+  {
+   "de": "Ich kann als und wenn richtig verwenden.",
+   "en": "I can use als and wenn correctly."
+  },
+  {
+   "de": "Ich kann das Passiv verstehen und einfache Passivsätze bilden.",
+   "en": "I can understand the passive and form simple passive sentences."
+  },
+  {
+   "de": "Ich kann über kulturelle Unterschiede in der Erziehung sprechen.",
+   "en": "I can talk about cultural differences in bringing up children."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "von der Kindheit erzählen",
+   "früher und heute vergleichen",
+   "Länder vergleichen"
+  ],
+  "wortschatz": [
+   "Kindheit und Familie",
+   "Gefühle",
+   "Gesellschaft"
+  ],
+  "grammatik": [
+   "als und wenn",
+   "Passiv",
+   "Vergleiche"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Kinderladen, Kita und Elterninitiative",
+  "film": "What's Childhood in Germany Like?"
+ },
+ "meet_episode": {
+  "intro": "Janusch, who grew up in Poland in the 1960s, asks people in Berlin where they grew up, what their childhood was like, what has changed since then and how childhood in Germany compares with other countries. The answers cover the post-war years, life in East and West, small towns and big cities, and the debate about freedom versus protection for children today.",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Street interviews in Berlin, framed by a short conversation between the hosts. Speakers of all ages, some from abroad (Argentina, England).",
+  "before_watch": [
+   "Where did you grow up? Was it a city, a small town or the countryside?",
+   "What do you think: Do children today have more or less freedom than 30 years ago?",
+   "Write down three words you connect with your childhood."
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. Sie müssen nicht jedes Wort verstehen. / Watch the whole video. You don't need to understand every word.",
+   "items": [
+    {
+     "q": "What is the main topic of the video?",
+     "options": [
+      "Schools in Berlin",
+      "Childhood – then, now and in other countries",
+      "Toys for children"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Janusch grow up?",
+     "options": [
+      "In Berlin",
+      "In Poland",
+      "In England"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do many speakers say about childhood in the past?",
+     "options": [
+      "Children had more freedom and played outside.",
+      "Children had more technology.",
+      "Children were always supervised."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal und beantworten Sie die Fragen. / Watch the sections again and answer the questions.",
+   "items": [
+    {
+     "q": "What happened to Person 14's father when she was four?",
+     "options": [
+      "He lost his job.",
+      "He got polio and walked on crutches.",
+      "He moved to the West."
+     ],
+     "answer": 1,
+     "t": 159
+    },
+    {
+     "q": "What did Person 22 wish for at Christmas at the age of eight?",
+     "options": [
+      "A bicycle",
+      "A drum kit",
+      "A guitar"
+     ],
+     "answer": 1,
+     "t": 324
+    },
+    {
+     "q": "What did Person 21 do without permission?",
+     "options": [
+      "Borrowed the parents' car",
+      "Went to a concert",
+      "Took money"
+     ],
+     "answer": 0,
+     "t": 309
+    },
+    {
+     "q": "According to Person 16, what do many restaurants in Scandinavia have?",
+     "options": [
+      "A playground",
+      "A changing table, also in the men's toilet",
+      "A children's menu only"
+     ],
+     "answer": 1,
+     "t": 769
+    },
+    {
+     "q": "What did the mother of Person 2's Greek friend do?",
+     "options": [
+      "She sent him food to Athens.",
+      "She visited him every week.",
+      "She found him a flat."
+     ],
+     "answer": 0,
+     "t": 816
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Janusch, wo bist du eigentlich aufgewachsen?"
+  },
+  {
+   "id": "s002",
+   "t": 3,
+   "speaker": "Janusch",
+   "text": "Ich bin in Polen aufgewachsen."
+  },
+  {
+   "id": "s003",
+   "t": 5,
+   "speaker": "Host",
+   "text": "Und wie war deine Kindheit?"
+  },
+  {
+   "id": "s004",
+   "t": 8,
+   "speaker": "Janusch",
+   "text": "Na ja, interessant. Gute Musik, 60er-Jahre in Polen."
+  },
+  {
+   "id": "s005",
+   "t": 12,
+   "speaker": "Host",
+   "text": "Viele von euch sind wahrscheinlich zu ganz unterschiedlichen Zeiten und in ganz unterschiedlichen Ländern aufgewachsen. Wir wollen heute mal rausfinden: Wie ist das eigentlich, als Kind in Deutschland aufzuwachsen?"
+  },
+  {
+   "id": "s006",
+   "t": 24,
+   "speaker": "Host",
+   "text": "Und sprechen darüber mit den Menschen hier in Berlin auf der Straße. Los geht's!"
+  },
+  {
+   "id": "s007",
+   "t": 32,
+   "speaker": "Janusch",
+   "text": "Wo bist du aufgewachsen?"
+  },
+  {
+   "id": "s008",
+   "t": 33,
+   "speaker": "Person 1",
+   "text": "Ich bin in Mannheim aufgewachsen, in Westdeutschland."
+  },
+  {
+   "id": "s009",
+   "t": 36,
+   "speaker": "Person 2",
+   "text": "Hier in Berlin, tatsächlich."
+  },
+  {
+   "id": "s010",
+   "t": 38,
+   "speaker": "Janusch",
+   "text": "Wo bist du aufgewachsen?"
+  },
+  {
+   "id": "s011",
+   "t": 40,
+   "speaker": "Person 3",
+   "text": "In Baden-Württemberg."
+  },
+  {
+   "id": "s012",
+   "t": 41,
+   "speaker": "Person 4",
+   "text": "In Deutschland, in der Stadt Bonn."
+  },
+  {
+   "id": "s013",
+   "t": 43,
+   "speaker": "Janusch",
+   "text": "Wo bist du aufgewachsen?"
+  },
+  {
+   "id": "s014",
+   "t": 45,
+   "speaker": "Person 5",
+   "text": "Ich bin auch in Bonn aufgewachsen."
+  },
+  {
+   "id": "s015",
+   "t": 47,
+   "speaker": "Janusch",
+   "text": "Ja, das sieht man euch an, weil ihr eine gute Laune habt. Wie heißt das? Rheinländer."
+  },
+  {
+   "id": "s016",
+   "t": 54,
+   "speaker": "Person 6",
+   "text": "Ich bin in Hannover aufgewachsen."
+  },
+  {
+   "id": "s017",
+   "t": 57,
+   "speaker": "Janusch",
+   "text": "Dann sprechen Sie ein perfektes Deutsch."
+  },
+  {
+   "id": "s018",
+   "t": 60,
+   "speaker": "Person 6",
+   "text": "Ja, könnte man sagen. Besser als andere."
+  },
+  {
+   "id": "s019",
+   "t": 63,
+   "speaker": "Janusch",
+   "text": "Wo bist du aufgewachsen?"
+  },
+  {
+   "id": "s020",
+   "t": 65,
+   "speaker": "Person 7",
+   "text": "In Marzahn-Hellersdorf."
+  },
+  {
+   "id": "s021",
+   "t": 66,
+   "speaker": "Janusch",
+   "text": "Und Marzahn-Hellersdorf ist doch ein Teil von Berlin, oder?"
+  },
+  {
+   "id": "s022",
+   "t": 70,
+   "speaker": "Person 7",
+   "text": "Genau, ist Randbezirk von Berlin, ja."
+  },
+  {
+   "id": "s023",
+   "t": 72,
+   "speaker": "Janusch",
+   "text": "Und von welcher Seite? West oder Ost?"
+  },
+  {
+   "id": "s024",
+   "t": 75,
+   "speaker": "Person 7",
+   "text": "Im Osten."
+  },
+  {
+   "id": "s025",
+   "t": 76,
+   "speaker": "Person 8",
+   "text": "Wir sind in Argentinien aufgewachsen, in Buenos Aires."
+  },
+  {
+   "id": "s026",
+   "t": 78,
+   "speaker": "Person 9",
+   "text": "Ich bin in Liverpool in England aufgewachsen."
+  },
+  {
+   "id": "s027",
+   "t": 82,
+   "speaker": "Janusch",
+   "text": "He! Das ist eine sehr intensive Nachbarschaft dort. Jede Menge Musik."
+  },
+  {
+   "id": "s028",
+   "t": 90,
+   "speaker": "Person 10",
+   "text": "In Deutschland. Wollen Sie die Stadt wissen?"
+  },
+  {
+   "id": "s029",
+   "t": 93,
+   "speaker": "Janusch",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s030",
+   "t": 94,
+   "speaker": "Person 10",
+   "text": "In Fallersleben."
+  },
+  {
+   "id": "s031",
+   "t": 95,
+   "speaker": "Janusch",
+   "text": "Wo ist das denn?"
+  },
+  {
+   "id": "s032",
+   "t": 97,
+   "speaker": "Person 10",
+   "text": "Bei Wolfsburg. Und Fallersleben ist die Stadt, wo Heinrich Hoffmann herkommt. Der hat das Deutschlandlied geschrieben, „Deutschland, Deutschland über alles“, das hat er geschrieben, und viele Kinderlieder.",
+   "flag": "unclear",
+   "note": "ASR: 'Bran palasleben … paslm' – the town connected with Heinrich Hoffmann (von Fallersleben) near Wolfsburg is Fallersleben"
+  },
+  {
+   "id": "s033",
+   "t": 108,
+   "speaker": "Person 11",
+   "text": "Ich bin aufgewachsen in Werder (Havel). Das ist bei Berlin."
+  },
+  {
+   "id": "s034",
+   "t": 113,
+   "speaker": "Janusch",
+   "text": "Ostberlin oder Westberlin?"
+  },
+  {
+   "id": "s035",
+   "t": 115,
+   "speaker": "Person 11",
+   "text": "Das ist westlich von Berlin, das heißt in Brandenburg. Das heißt, früher war es Osten."
+  },
+  {
+   "id": "s036",
+   "t": 123,
+   "speaker": "Person 12",
+   "text": "Ich bin in Sachsen aufgewachsen, bei Dresden, in einem kleinen Ort, heißt Oederan. Und da bin ich ja bis zu meinem zehnten Lebensjahr gewesen.",
+   "flag": "unclear",
+   "note": "ASR: 'bis zu meinem Z lebensjahr' – the number is not clear"
+  },
+  {
+   "id": "s037",
+   "t": 134,
+   "speaker": "Janusch",
+   "text": "Wo bist du aufgewachsen?"
+  },
+  {
+   "id": "s038",
+   "t": 136,
+   "speaker": "Person 13",
+   "text": "Ich bin eigentlich ursprünglich in Thüringen aufgewachsen."
+  },
+  {
+   "id": "s039",
+   "t": 140,
+   "speaker": "Janusch",
+   "text": "Und wie war deine Kindheit?"
+  },
+  {
+   "id": "s040",
+   "t": 142,
+   "speaker": "Person 13",
+   "text": "Relativ unbeschwert, würde ich sagen. Ja, es gab immer mal irgendwelche Sorgen, Nöte, gehört dazu. Aber im Großen und Ganzen, denke ich, war das schon in Ordnung."
+  },
+  {
+   "id": "s041",
+   "t": 152,
+   "speaker": "Janusch",
+   "text": "Wie war Ihre Kindheit?"
+  },
+  {
+   "id": "s042",
+   "t": 153,
+   "speaker": "Person 14",
+   "text": "Schön? Was heißt schön? Sie war etwas schwierig geprägt. Das war die Nachkriegszeit in den 50er-Jahren. Meine Eltern haben nicht viel gehabt."
+  },
+  {
+   "id": "s043",
+   "t": 159,
+   "speaker": "Person 14",
+   "text": "Und als ich vier Jahre alt wurde, ist mein Vater an Kinderlähmung erkrankt und ging mit Krücken. Da war ich vier Jahre."
+  },
+  {
+   "id": "s044",
+   "t": 165,
+   "speaker": "Person 14",
+   "text": "Und als ich dann in die Schule kam, war es etwas schwierig. Mein Vater hatte immer die Kinderlähmung behalten, und die anderen Kinder konnten mit ihren Vätern toben, und ich hatte mal jemand, der an Krücken ging.",
+   "flag": "unclear",
+   "note": "ASR: 'mein Vater hatimmer die kinderle beibalten gehabt … mit ihren Vätern toen' – reconstructed"
+  },
+  {
+   "id": "s045",
+   "t": 175,
+   "speaker": "Person 14",
+   "text": "Da war man so ein bisschen Außenseiter. Aber gut."
+  },
+  {
+   "id": "s046",
+   "t": 178,
+   "speaker": "Janusch",
+   "text": "Wie war deine Kindheit?"
+  },
+  {
+   "id": "s047",
+   "t": 180,
+   "speaker": "Person 15",
+   "text": "Gut, möchte ich sagen. Scheidung meiner Eltern, nicht so optimal. Aber ich sag mal, es gibt andere Probleme in der Welt, die problematischer sind, dementsprechend."
+  },
+  {
+   "id": "s048",
+   "t": 187,
+   "speaker": "Person 16",
+   "text": "Ich bin in den 70er-Jahren geboren. Da hatte man noch mehr Freiheiten, würde ich sagen. Die Eltern haben nicht so nach einem geguckt."
+  },
+  {
+   "id": "s049",
+   "t": 194,
+   "speaker": "Person 16",
+   "text": "Wir hatten relativ viel Freiheiten als Kind, gefühlt. Wir haben viel mit unseren Freunden gespielt und unseren Freundinnen."
+  },
+  {
+   "id": "s050",
+   "t": 200,
+   "speaker": "Person 17",
+   "text": "Meine Kindheit war sehr schön. Ich habe eine große Familie, Geschwister, Cousinen. Also ganz schön, sehr toll."
+  },
+  {
+   "id": "s051",
+   "t": 207,
+   "speaker": "Janusch",
+   "text": "Wie war deine Kindheit?"
+  },
+  {
+   "id": "s052",
+   "t": 208,
+   "speaker": "Person 3",
+   "text": "Schön. Ich bin in einer kleinen Stadt groß geworden, mit Wald rundrum und vielen Seen. Kommt mit Fahrrad schnell in die Natur. War schön."
+  },
+  {
+   "id": "s053",
+   "t": 216,
+   "speaker": "Janusch",
+   "text": "Auch einige Hügel da bei euch, oder?"
+  },
+  {
+   "id": "s054",
+   "t": 218,
+   "speaker": "Person 3",
+   "text": "Auf jeden Fall, ja. Der Schwarzwald. Eine hohe Erhebung, 1100 Meter. Mit Skifahren war möglich, genau."
+  },
+  {
+   "id": "s055",
+   "t": 224,
+   "speaker": "Person 18",
+   "text": "In meiner Kindheit war ich sehr behütet bei meiner Oma, und die hat mich immer sehr, sehr geliebt und hat mich immer vorgezogen, meinem Bruder gegenüber."
+  },
+  {
+   "id": "s056",
+   "t": 235,
+   "speaker": "Person 18",
+   "text": "Und vor ihrem Haus, da standen immer riesengroße Bäume. Ja, wunderschön."
+  },
+  {
+   "id": "s057",
+   "t": 243,
+   "speaker": "Janusch",
+   "text": "Wie war deine Kindheit?"
+  },
+  {
+   "id": "s058",
+   "t": 245,
+   "speaker": "Person 19",
+   "text": "Ich würde sagen, sehr ländlich, mit allem, was daran schön ist oder auch schwierig. Also, es war sehr grün, wir hatten ein Haus, und der Ort war so klein, dass sich jeder kannte."
+  },
+  {
+   "id": "s059",
+   "t": 261,
+   "speaker": "Person 19",
+   "text": "Das war schön: mit den Nachbarskindern spielen, zur Schule gehen, und man kannte immer jeden. Das war schön."
+  },
+  {
+   "id": "s060",
+   "t": 268,
+   "speaker": "Janusch",
+   "text": "Schön, wie „Die Kinder aus Bullerbü“. Kennst du das Buch?"
+  },
+  {
+   "id": "s061",
+   "t": 271,
+   "speaker": "Person 19",
+   "text": "Ja, ja, ja. So ein bisschen, so ein bisschen, genau. Jeder kannte die Oma, die am Ende der Straße wohnte, und die hat dann Kuchen gebacken, und dann wurden alle eingeladen."
+  },
+  {
+   "id": "s062",
+   "t": 283,
+   "speaker": "Person 19",
+   "text": "Und Grillfeste im Sommer, und alle waren eingeladen. Dieses Kleinstädtische, das war ganz schön."
+  },
+  {
+   "id": "s063",
+   "t": 288,
+   "speaker": "Janusch",
+   "text": "Kannst du uns irgendeine Erinnerung aus deiner Kindheit erzählen, irgendwas, woran du gerne denkst?"
+  },
+  {
+   "id": "s064",
+   "t": 293,
+   "speaker": "Person 20",
+   "text": "Ich denke zum Beispiel an Ferienlager oder solche Sachen, die es eben heute in dieser Form nicht mehr gibt, wo die Kinder auch wirklich umsorgt waren, wo man sich drum gekümmert hat."
+  },
+  {
+   "id": "s065",
+   "t": 302,
+   "speaker": "Janusch",
+   "text": "Das waren doch noch die Jungen Pioniere oder so?"
+  },
+  {
+   "id": "s066",
+   "t": 305,
+   "speaker": "Person 20",
+   "text": "Ja, ja, ja."
+  },
+  {
+   "id": "s067",
+   "t": 306,
+   "speaker": "Janusch",
+   "text": "Ich komme aus Polen, ich war auch bei den Jungen Pionieren."
+  },
+  {
+   "id": "s068",
+   "t": 309,
+   "speaker": "Person 21",
+   "text": "Ja, tatsächlich habe ich mir mal das Auto unerlaubt von meinen Eltern ausgeliehen, rumgefahren."
+  },
+  {
+   "id": "s069",
+   "t": 317,
+   "speaker": "Janusch",
+   "text": "Und ist hoffentlich nichts passiert?"
+  },
+  {
+   "id": "s070",
+   "t": 318,
+   "speaker": "Person 21",
+   "text": "Nein, dem Auto ist nichts passiert. Aber es gab schon noch eine dolle Strafe dafür."
+  },
+  {
+   "id": "s071",
+   "t": 324,
+   "speaker": "Person 22",
+   "text": "Ja, ich habe mir im Alter von acht, glaube ich, war es, ein Schlagzeug gewünscht, weil ich spiele immer noch Schlagzeug in der Band und wollte früh eben Schlagzeug lernen, und hatte mir zu Weihnachten ein Schlagzeug gewünscht."
+  },
+  {
+   "id": "s072",
+   "t": 335,
+   "speaker": "Person 22",
+   "text": "Und habe dann so ein … das waren so Metallfelle, das war gar kein richtiges Fell, sondern Metallfelle, und so eine kleine Plastik-Schlagzeugsticks dazu und so."
+  },
+  {
+   "id": "s073",
+   "t": 344,
+   "speaker": "Person 22",
+   "text": "Genau, und dann mein erstes Schlagzeugset bekommen, ganz klein, als kleines Kind. Das hat mich sehr, sehr gefreut und mich eben bis heute begleitet."
+  },
+  {
+   "id": "s074",
+   "t": 352,
+   "speaker": "Person 4",
+   "text": "Meine Mutter, zum Glück, als wir kleine Kinder waren, war sie von der Kinderladen-Idee begeistert: die Kinder nicht in den Kindergarten zu schicken, sondern Elterninitiative."
+  },
+  {
+   "id": "s075",
+   "t": 365,
+   "speaker": "Person 4",
+   "text": "Also haben sie am Fuße des Siebengebirges in einem sehr romantischen alten Anwesen eine kleine Kita gegründet. Und da hatte ich sehr glückliche Jahre. Ich glaub, das waren die schönsten Jahre."
+  },
+  {
+   "id": "s076",
+   "t": 382,
+   "speaker": "Person 5",
+   "text": "Römlinghoven, im Kinderclub, ja."
+  },
+  {
+   "id": "s077",
+   "t": 383,
+   "speaker": "Janusch",
+   "text": "Voll schön!"
+  },
+  {
+   "id": "s078",
+   "t": 473,
+   "speaker": "Janusch",
+   "text": "Was war in deiner Kindheit anders als heute?"
+  },
+  {
+   "id": "s079",
+   "t": 476,
+   "speaker": "Person 20",
+   "text": "Na ja, ich denke mal, dass der soziale Aspekt, also die Einbindung der Kinder in die Gesellschaft, wesentlich höherwertiger war. Ja, also das fängt beim Schulessen an, es fängt bei der Betreuung der Kinder an."
+  },
+  {
+   "id": "s080",
+   "t": 493,
+   "speaker": "Person 20",
+   "text": "Es geht auch darum, die Kinder nicht zu Individualisten zu erziehen, sondern mehr, dass sie es schaffen, sich in der Gemeinschaft zu integrieren."
+  },
+  {
+   "id": "s081",
+   "t": 503,
+   "speaker": "Janusch",
+   "text": "Ja. Was war in deiner Kindheit anders als heute?"
+  },
+  {
+   "id": "s082",
+   "t": 508,
+   "speaker": "Person 9",
+   "text": "Natürlich, Technologie hat sich sehr viel geändert."
+  },
+  {
+   "id": "s083",
+   "t": 515,
+   "speaker": "Person 9",
+   "text": "Langweilig … Langeweile war ein Teil davon und hat bestimmt die Kreativität ein bisschen unterstützt. Wenn man sich langweilt, dann findet man etwas, was nicht langweilig ist."
+  },
+  {
+   "id": "s084",
+   "t": 529,
+   "speaker": "Person 9",
+   "text": "Ich bin eigentlich ein Fan von Langeweile als Erfahrung.",
+   "flag": "unclear",
+   "note": "ASR: 'ich bin eigentlich ein Fan von Langweiler als erferis Mel richtig' – end of the sentence unclear"
+  },
+  {
+   "id": "s085",
+   "t": 535,
+   "speaker": "Person 23",
+   "text": "Ich glaube, dass wir Kinder damals in unserer Generation nicht so sehr überwacht worden sind und sehr viel mehr selber gemacht haben."
+  },
+  {
+   "id": "s086",
+   "t": 542,
+   "speaker": "Person 23",
+   "text": "Ich meine, es mag auch sein, es war nicht Berlin, aber es war auch keine Kleinstadt. Aber wir waren einfach viel auf uns selbst gestellt, glaub ich."
+  },
+  {
+   "id": "s087",
+   "t": 551,
+   "speaker": "Janusch",
+   "text": "Und gab es auch ein bisschen Langeweile in deiner Kindheit? Weil es gab ja keine iPhones."
+  },
+  {
+   "id": "s088",
+   "t": 556,
+   "speaker": "Person 23",
+   "text": "Also ja, klar gab es Langeweile, ja, ja, ja. Aber ich empfinde Langeweile gar nicht so als negativ unbedingt."
+  },
+  {
+   "id": "s089",
+   "t": 564,
+   "speaker": "Janusch",
+   "text": "Wie war die Kindheit damals im Vergleich zu heute?"
+  },
+  {
+   "id": "s090",
+   "t": 568,
+   "speaker": "Person 24",
+   "text": "Also, ich find, war schöner. Wir haben alle draußen gespielt, alle Kinder waren draußen. Es gab keine Handys, keine Notebooks. Man war eigentlich eine große Gemeinschaft, im Grunde, toll gespielt."
+  },
+  {
+   "id": "s091",
+   "t": 578,
+   "speaker": "Person 19",
+   "text": "Ich glaube, heute ist es ganz oft so, was ich mitbekomme, dass sehr viel gemanagt wird, sehr viel organisiert wird für die Kinder, sehr viel abgenommen wird."
+  },
+  {
+   "id": "s092",
+   "t": 587,
+   "speaker": "Person 19",
+   "text": "Und das ist irgendwie schön, es hat auch was Behütendes. Aber ich glaube, es ist auch schwierig, weil irgendwann müssen wir alle erwachsen werden, und dann müssen wir uns um Dinge selber kümmern."
+  },
+  {
+   "id": "s093",
+   "t": 595,
+   "speaker": "Janusch",
+   "text": "Ich nicht. Ich weigere mich bis heute."
+  },
+  {
+   "id": "s094",
+   "t": 597,
+   "speaker": "Person 19",
+   "text": "Ich auch. Manchmal bin ich zwölf im Herzen, manchmal bin ich 80, je nachdem."
+  },
+  {
+   "id": "s095",
+   "t": 604,
+   "speaker": "Janusch",
+   "text": "Alter ist eine Einstellung."
+  },
+  {
+   "id": "s096",
+   "t": 607,
+   "speaker": "Person 14",
+   "text": "Unsere Eltern, die waren da großzügig. Aber ich kannte das auch von anderen Eltern. Das waren andere Eltern, die hatten ja eine ganz andere Zeit hinter sich."
+  },
+  {
+   "id": "s097",
+   "t": 619,
+   "speaker": "Person 14",
+   "text": "Und ich glaube, die waren froh, dass sie ihren Kindern mal mehr geben können, als sie selbst hatten. Denn die waren ja alle eingeschränkt in ihrer Freizeit, ne?",
+   "flag": "unclear",
+   "note": "ASR: 'eingeschränkt in jahrfreiezeit'"
+  },
+  {
+   "id": "s098",
+   "t": 629,
+   "speaker": "Person 14",
+   "text": "Die mussten ja immer den Kopf einziehen, wenn irgendwo geschossen wurde, sag ich mal. Die waren ja alle im Krieg noch, aus dem Krieg, die hatten ja noch Erinnerungen."
+  },
+  {
+   "id": "s099",
+   "t": 638,
+   "speaker": "Person 14",
+   "text": "Und das ist heute nicht so. Heute haben die Leute aus anderen Gründen Angst und bringen ihre Kinder zur Schule, und die können sich gar nicht selbst entwickeln, ne?"
+  },
+  {
+   "id": "s100",
+   "t": 646,
+   "speaker": "Person 25",
+   "text": "Ich glaube, der Unterschied ist vielleicht ein bisschen, dass wir einfach globaler geworden sind. Es gibt viele Nationen, das ist total toll."
+  },
+  {
+   "id": "s101",
+   "t": 654,
+   "speaker": "Person 25",
+   "text": "Und Kinder wachsen heute, glaube ich, ein bisschen, hoffe ich, auf mit Blick für die Welt, für die gesamte Welt. Man kann anders reisen."
+  },
+  {
+   "id": "s102",
+   "t": 663,
+   "speaker": "Person 25",
+   "text": "Also früher war der Raum irgendwie Deutschland, Frankreich, und dann war so ein bisschen zu Ende oder so. Und jetzt ist halt die Welt näher zusammengerückt. Man ist schnell irgendwo hin, lernt mehr Leute kennen. Das ist toll, bringt uns vorwärts, würde ich sagen."
+  },
+  {
+   "id": "s103",
+   "t": 677,
+   "speaker": "Janusch",
+   "text": "Wie unterscheidet sich die Kindheit in Deutschland im Vergleich mit anderen Ländern?"
+  },
+  {
+   "id": "s104",
+   "t": 682,
+   "speaker": "Person 17",
+   "text": "Oh, ich würde sagen, dass die Kindheit hier in Deutschland sehr, sehr strukturiert ist. Ich meine, wir haben Schulpflicht, wir haben Lehrpläne."
+  },
+  {
+   "id": "s105",
+   "t": 689,
+   "speaker": "Person 17",
+   "text": "Wir haben immer wieder pädagogische Starthilfen, die uns immer wieder auf die richtige Spur bringen und uns irgendwie wieder auf den Weg der Karriereleiter führen."
+  },
+  {
+   "id": "s106",
+   "t": 698,
+   "speaker": "Person 17",
+   "text": "Ich glaube, das ist in anderen Ländern halt leider nicht so gang und gäbe, und ich glaube, damit könnten wir halt doch schon woanders weiterhelfen."
+  },
+  {
+   "id": "s107",
+   "t": 704,
+   "speaker": "Janusch",
+   "text": "Wie anders ist Kindheit in Deutschland als Kindheit in Argentinien?"
+  },
+  {
+   "id": "s108",
+   "t": 712,
+   "speaker": "Person 8",
+   "text": "Heutzutage, würde ich sagen: Hier können die Kinder immer noch selbstständig viele Sachen machen. Und in Argentinien muss man aufpassen.",
+   "flag": "unclear",
+   "note": "ASR: 'der Zeit wurde ich sagen' – probably 'Heutzutage, würde ich sagen'"
+  },
+  {
+   "id": "s109",
+   "t": 728,
+   "speaker": "Janusch",
+   "text": "Genau, ja."
+  },
+  {
+   "id": "s110",
+   "t": 729,
+   "speaker": "Person 8",
+   "text": "Man sieht nicht Kinder, dass die allein zur Schule gehen oder mit dem Bus fahren oder so, weil das gefährlich ist."
+  },
+  {
+   "id": "s111",
+   "t": 738,
+   "speaker": "Janusch",
+   "text": "Ja, das ist gefährlich, also in einigen Ländern bestimmt schon."
+  },
+  {
+   "id": "s112",
+   "t": 742,
+   "speaker": "Person 10",
+   "text": "Und wenn man jetzt zum Beispiel Südeuropäer nimmt, Italiener, Spanier, da geht man ja im Grunde erst abends um neun essen. Die Kinder sind mit dabei."
+  },
+  {
+   "id": "s113",
+   "t": 750,
+   "speaker": "Person 10",
+   "text": "Wenn man hier um 18:30 Uhr mit einem Kind rumläuft, ist schon so: Na nu, warum sind die noch nicht beim Abendessen? Wann gehen die denn ins Bett? Da gibt's natürlich Unterschiede, ja."
+  },
+  {
+   "id": "s114",
+   "t": 759,
+   "speaker": "Person 16",
+   "text": "Also, man wächst mindestens in Italien oder in Spanien anders auf als Kind. In jedem Urlaub denke ich immer wieder: Mein Gott, was sind die Spanier kinderfreundlich, was sind die Italiener kinderfreundlich!"
+  },
+  {
+   "id": "s115",
+   "t": 769,
+   "speaker": "Person 16",
+   "text": "Oder man muss ja nur ins Ausland, irgendwie nach Skandinavien: jedes Restaurant, ganz oft, finde ich toll, bei Männern auch Wickeltisch in der Toilette."
+  },
+  {
+   "id": "s116",
+   "t": 779,
+   "speaker": "Person 16",
+   "text": "Da ist Deutschland leider noch ganz, ganz hinten dran, was so Kinderfreundlichkeit, Familienfreundlichkeit angeht."
+  },
+  {
+   "id": "s117",
+   "t": 787,
+   "speaker": "Person 1",
+   "text": "Wächst man definitiv hier anders auf als in anderen Ländern? Das ist schon so. Das kommt ganz doll auf die unterschiedlichen Kulturen an."
+  },
+  {
+   "id": "s118",
+   "t": 796,
+   "speaker": "Person 2",
+   "text": "Was ich in Medien mitbekomme, zum Beispiel: In westlichen Ländern ist es mehr so, dass man Kinder behütet, aufpasst."
+  },
+  {
+   "id": "s119",
+   "t": 803,
+   "speaker": "Person 2",
+   "text": "Aber in Japan zum Beispiel habe ich erlebt, dass Kinder schon viel früher alleine zur Schule gehen, sich zurechtfinden, auch in so einer Großstadt wie Tokio. Also auch da: Selbstständigkeit, ein großer, großer Wert."
+  },
+  {
+   "id": "s120",
+   "t": 816,
+   "speaker": "Person 2",
+   "text": "Ich glaube, das kommt ganz auf die Kultur an. Gleichzeitig habe ich einen sehr guten Freund aus Griechenland, der hat noch bis Anfang 30 zu Hause gewohnt, und als er ausgezogen ist, hat seine Mutter ihm nach Athen Essen geschickt."
+  },
+  {
+   "id": "s121",
+   "t": 828,
+   "speaker": "Person 2",
+   "text": "Also, das sind so … ich glaube, das hat alles was Gutes, und das ist sehr kulturell unterschiedlich."
+  },
+  {
+   "id": "s122",
+   "t": 833,
+   "speaker": "Person 23",
+   "text": "Ich glaube, wenn Kinder wissen, dass sie immer nach Hause kommen können, wenn es mal schlecht läuft, dann ist alles ganz gut gelaufen, glaube ich.",
+   "flag": "unclear",
+   "note": "ASR: 'wenn es mal Sch läuft' – cut off; probably 'scheiße' or 'schlecht'"
+  },
+  {
+   "id": "s123",
+   "t": 842,
+   "speaker": "Host",
+   "text": "Jetzt wollen wir von euch wissen: Wie war denn eure Kindheit, und wie hat sie sich unterschieden von den Geschichten, die ihr hier aus Berlin gehört habt? Schreibt uns unbedingt einen Kommentar!"
+  },
+  {
+   "id": "s124",
+   "t": 853,
+   "speaker": "Host",
+   "text": "Wir lesen die Kommentare durch, und wir freuen uns auf die Diskussion mit euch. Janusch, danke, dass du wieder unterwegs warst!"
+  },
+  {
+   "id": "s125",
+   "t": 864,
+   "speaker": "Janusch",
+   "text": "Super gerne. Ciao!"
+  },
+  {
+   "id": "s126",
+   "t": 866,
+   "speaker": "Host",
+   "text": "Tschüss und bis nächstes Mal!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation and sentence breaks added. Janusch is named and identifies himself in the interviews ('Ich komme aus Polen'); passers-by have neutral labels; the same label is reused when the same person clearly speaks again. Timestamps ±2 s.",
+   "confidence": "high"
+  },
+  {
+   "t": 386,
+   "asr": "[Musik] … italky … erste Stunde gebucht",
+   "edited": "(omitted)",
+   "reason": "Sponsor segment (06:26–07:52) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 41,
+   "asr": "BadenWürttemberg",
+   "edited": "Baden-Württemberg",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 48,
+   "asr": "reheinländer reinländer",
+   "edited": "Rheinländer",
+   "reason": "ASR repetition",
+   "confidence": "high"
+  },
+  {
+   "t": 64,
+   "asr": "marzan hellersof",
+   "edited": "Marzahn-Hellersdorf",
+   "reason": "Berlin district name",
+   "confidence": "high"
+  },
+  {
+   "t": 80,
+   "asr": "ich bin im Liverpool im England",
+   "edited": "Ich bin in Liverpool in England",
+   "reason": "ASR errors",
+   "confidence": "high"
+  },
+  {
+   "t": 95,
+   "asr": "palasleben … paslm … heinrich Hoffmann",
+   "edited": "Fallersleben … Heinrich Hoffmann",
+   "reason": "Hoffmann von Fallersleben wrote the 'Lied der Deutschen'; Fallersleben is a district of Wolfsburg",
+   "confidence": "medium"
+  },
+  {
+   "t": 110,
+   "asr": "werderhafel",
+   "edited": "Werder (Havel)",
+   "reason": "Town west of Berlin",
+   "confidence": "high"
+  },
+  {
+   "t": 126,
+   "asr": "öderan",
+   "edited": "Oederan",
+   "reason": "Town near Dresden (Saxony)",
+   "confidence": "high"
+  },
+  {
+   "t": 150,
+   "asr": "was Heß schön sie war ETW schwierig",
+   "edited": "Was heißt schön? Sie war etwas schwierig",
+   "reason": "ASR errors",
+   "confidence": "high"
+  },
+  {
+   "t": 158,
+   "asr": "kinderlemung",
+   "edited": "Kinderlähmung",
+   "reason": "Polio – ASR spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 174,
+   "asr": "außenseit",
+   "edited": "Außenseiter",
+   "reason": "ASR cut-off",
+   "confidence": "high"
+  },
+  {
+   "t": 182,
+   "asr": "das gibt andere Probleme",
+   "edited": "es gibt andere Probleme",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 221,
+   "asr": "beon meiner Oma",
+   "edited": "bei meiner Oma",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 229,
+   "asr": "mein Bruder gegenüber und auf der ihren Haus",
+   "edited": "meinem Bruder gegenüber. Und vor ihrem Haus",
+   "reason": "Dative after gegenüber; 'vor' from context (Bäume davor)",
+   "confidence": "medium"
+  },
+  {
+   "t": 267,
+   "asr": "Kinder von bullerab",
+   "edited": "„Die Kinder aus Bullerbü“",
+   "reason": "Astrid Lindgren's book, very well known in Germany",
+   "confidence": "high"
+  },
+  {
+   "t": 292,
+   "asr": "irgendwas V dran du gerne denkst",
+   "edited": "irgendwas, woran du gerne denkst",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 292,
+   "asr": "wo alte Kinder auch wirklich umsorgt waren",
+   "edited": "wo die Kinder auch wirklich umsorgt waren",
+   "reason": "'alte' is an ASR error for 'die'",
+   "confidence": "medium"
+  },
+  {
+   "t": 309,
+   "asr": "unerlaub",
+   "edited": "unerlaubt",
+   "reason": "ASR cut-off",
+   "confidence": "high"
+  },
+  {
+   "t": 327,
+   "asr": "ich spielemer noch",
+   "edited": "ich spiele immer noch",
+   "reason": "ASR merge",
+   "confidence": "high"
+  },
+  {
+   "t": 335,
+   "asr": "metallfälle",
+   "edited": "Metallfelle",
+   "reason": "Drum skins (Fell) – ASR spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 375,
+   "asr": "römmlinghofen",
+   "edited": "Römlinghoven",
+   "reason": "Place in the Siebengebirge near Bonn",
+   "confidence": "medium"
+  },
+  {
+   "t": 528,
+   "asr": "Langweiler",
+   "edited": "Langeweile",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 576,
+   "asr": "im grundeom toll gespielt",
+   "edited": "im Grunde, toll gespielt",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 697,
+   "asr": "nicht so Gang geben",
+   "edited": "nicht so gang und gäbe",
+   "reason": "Fixed expression",
+   "confidence": "high"
+  },
+  {
+   "t": 742,
+   "asr": "um neuen essen",
+   "edited": "um neun essen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 750,
+   "asr": "um 6:30 Uhr",
+   "edited": "um 18:30 Uhr",
+   "reason": "Context: evening (Abendessen)",
+   "confidence": "medium"
+  },
+  {
+   "t": 774,
+   "asr": "Deutchland",
+   "edited": "Deutschland",
+   "reason": "Spelling",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Kindheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Kindheiten (selten)",
+   "en": "childhood",
+   "level": "core",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "Und wie war deine Kindheit?",
+    "t": 5
+   },
+   "example_new": "Ich hatte eine glückliche Kindheit auf dem Land."
+  },
+  {
+   "id": "v02",
+   "de": "aufwachsen",
+   "pos": "Verb, trennbar",
+   "en": "to grow up",
+   "level": "core",
+   "group": "Kindheit",
+   "forms": "wächst auf – ist aufgewachsen",
+   "example_video": {
+    "text": "Ich bin in Polen aufgewachsen.",
+    "t": 3
+   },
+   "example_new": "Meine Kinder wachsen zweisprachig auf.",
+   "note": "Recycled from chapter 2 – now in the Perfekt with sein.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v03",
+   "de": "groß werden",
+   "pos": "Ausdruck",
+   "en": "to grow up (informal)",
+   "level": "expression",
+   "group": "Kindheit",
+   "forms": "wird groß – ist groß geworden",
+   "example_video": {
+    "text": "Ich bin in einer kleinen Stadt groß geworden",
+    "t": 208
+   },
+   "example_new": "Sie ist in Hamburg groß geworden.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v04",
+   "de": "unbeschwert",
+   "pos": "Adj.",
+   "en": "carefree",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Relativ unbeschwert, würde ich sagen.",
+    "t": 142
+   },
+   "example_new": "Wir hatten einen unbeschwerten Sommer am See.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v05",
+   "de": "Sorge",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Sorgen",
+   "en": "worry",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "es gab immer mal irgendwelche Sorgen",
+    "t": 142
+   },
+   "example_new": "Mach dir keine Sorgen, alles wird gut.",
+   "collocation": "sich Sorgen machen um + Akk."
+  },
+  {
+   "id": "v06",
+   "de": "im Großen und Ganzen",
+   "pos": "Redewendung",
+   "en": "on the whole, all in all",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "Aber im Großen und Ganzen",
+    "t": 142
+   },
+   "example_new": "Im Großen und Ganzen bin ich mit dem Kurs zufrieden.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v07",
+   "de": "Nachkriegszeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "–",
+   "en": "post-war period",
+   "level": "extra",
+   "group": "Geschichte",
+   "example_video": {
+    "text": "Das war die Nachkriegszeit in den 50er-Jahren.",
+    "t": 153
+   },
+   "example_new": "In der Nachkriegszeit hatten viele Familien wenig Geld."
+  },
+  {
+   "id": "v08",
+   "de": "erkranken an",
+   "pos": "Verb",
+   "en": "to fall ill with",
+   "level": "extra",
+   "group": "Gesundheit",
+   "forms": "erkrankt – ist erkrankt",
+   "example_video": {
+    "text": "ist mein Vater an Kinderlähmung erkrankt",
+    "t": 159
+   },
+   "example_new": "Im Winter erkranken viele Menschen an Grippe.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v09",
+   "de": "Außenseiter",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Außenseiter",
+   "en": "outsider",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Da war man so ein bisschen Außenseiter.",
+    "t": 175
+   },
+   "example_new": "In der neuen Klasse fühlte er sich wie ein Außenseiter.",
+   "note": "feminine: die Außenseiterin"
+  },
+  {
+   "id": "v10",
+   "de": "Scheidung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Scheidungen",
+   "en": "divorce",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Scheidung meiner Eltern, nicht so optimal.",
+    "t": 180
+   },
+   "example_new": "Nach der Scheidung hat sie mit den Kindern in Köln gewohnt.",
+   "note": "sich scheiden lassen = to get divorced"
+  },
+  {
+   "id": "v11",
+   "de": "Freiheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Freiheiten",
+   "en": "freedom",
+   "level": "core",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "Da hatte man noch mehr Freiheiten",
+    "t": 187
+   },
+   "example_new": "Als Student genießt man viele Freiheiten."
+  },
+  {
+   "id": "v12",
+   "de": "Geschwister",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(nur Plural)",
+   "en": "siblings",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Ich habe eine große Familie, Geschwister, Cousinen.",
+    "t": 200
+   },
+   "example_new": "Hast du Geschwister? – Ja, einen Bruder und zwei Schwestern."
+  },
+  {
+   "id": "v13",
+   "de": "behütet",
+   "pos": "Adj.",
+   "en": "sheltered, protected",
+   "level": "extra",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "In meiner Kindheit war ich sehr behütet bei meiner Oma",
+    "t": 224
+   },
+   "example_new": "Sie ist sehr behütet aufgewachsen.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v14",
+   "de": "ländlich",
+   "pos": "Adj.",
+   "en": "rural",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "Ich würde sagen, sehr ländlich",
+    "t": 245
+   },
+   "example_new": "Wir wohnen in einer ländlichen Gegend ohne Bahnhof.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v15",
+   "de": "Erinnerung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Erinnerungen",
+   "en": "memory",
+   "level": "core",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "Kannst du uns irgendeine Erinnerung aus deiner Kindheit erzählen",
+    "t": 288
+   },
+   "example_new": "An diesen Tag habe ich schöne Erinnerungen.",
+   "collocation": "sich erinnern an + Akk."
+  },
+  {
+   "id": "v16",
+   "de": "sich kümmern um",
+   "pos": "Verb, refl.",
+   "en": "to look after, to take care of",
+   "level": "core",
+   "group": "Familie",
+   "forms": "kümmert sich – hat sich gekümmert",
+   "example_video": {
+    "text": "dann müssen wir uns um Dinge selber kümmern",
+    "t": 587
+   },
+   "example_new": "Am Wochenende kümmere ich mich um meine kleine Schwester.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v17",
+   "de": "Strafe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Strafen",
+   "en": "punishment",
+   "level": "core",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "Aber es gab schon noch eine dolle Strafe dafür.",
+    "t": 318
+   },
+   "example_new": "Als Strafe durfte ich eine Woche nicht fernsehen."
+  },
+  {
+   "id": "v18",
+   "de": "sich etwas wünschen",
+   "pos": "Verb, refl. (+ Dat.)",
+   "en": "to wish for sth.",
+   "level": "core",
+   "group": "Kindheit",
+   "forms": "wünscht sich – hat sich gewünscht",
+   "example_video": {
+    "text": "ein Schlagzeug gewünscht",
+    "t": 324
+   },
+   "example_new": "Was wünschst du dir zum Geburtstag?",
+   "note": "Dative pronoun: ich wünsche MIR etwas.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v19",
+   "de": "gründen",
+   "pos": "Verb",
+   "en": "to found, to set up",
+   "level": "core",
+   "group": "Gesellschaft",
+   "forms": "gründet – hat gegründet",
+   "example_video": {
+    "text": "eine kleine Kita gegründet",
+    "t": 365
+   },
+   "example_new": "2019 haben die beiden eine Firma gegründet.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v20",
+   "de": "Langeweile",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "–",
+   "en": "boredom",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Also ja, klar gab es Langeweile",
+    "t": 556
+   },
+   "example_new": "Aus Langeweile habe ich angefangen zu malen.",
+   "note": "sich langweilen = to be bored; langweilig = boring"
+  },
+  {
+   "id": "v21",
+   "de": "überwachen",
+   "pos": "Verb",
+   "en": "to monitor, to supervise",
+   "level": "extra",
+   "group": "Kindheit",
+   "forms": "überwacht – hat überwacht",
+   "example_video": {
+    "text": "nicht so sehr überwacht worden sind",
+    "t": 535
+   },
+   "example_new": "Der Eingang wird mit Kameras überwacht.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v22",
+   "de": "auf sich selbst gestellt sein",
+   "pos": "Redewendung",
+   "en": "to be left to one's own devices",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "Aber wir waren einfach viel auf uns selbst gestellt",
+    "t": 542
+   },
+   "example_new": "Im Auslandsjahr war ich ganz auf mich selbst gestellt.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v23",
+   "de": "Gemeinschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gemeinschaften",
+   "en": "community",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Man war eigentlich eine große Gemeinschaft",
+    "t": 568
+   },
+   "example_new": "In unserem Dorf ist die Gemeinschaft sehr stark."
+  },
+  {
+   "id": "v24",
+   "de": "erziehen",
+   "pos": "Verb",
+   "en": "to bring up, to raise, to educate",
+   "level": "core",
+   "group": "Familie",
+   "forms": "erzieht – hat erzogen",
+   "example_video": {
+    "text": "die Kinder nicht zu Individualisten zu erziehen",
+    "t": 493
+   },
+   "example_new": "Meine Eltern haben mich sehr frei erzogen.",
+   "note": "die Erziehung = upbringing",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v25",
+   "de": "selbstständig",
+   "pos": "Adj.",
+   "en": "independent",
+   "level": "core",
+   "group": "Kindheit",
+   "example_video": {
+    "text": "Hier können die Kinder immer noch selbstständig viele Sachen machen.",
+    "t": 712
+   },
+   "example_new": "Mit zehn ist sie selbstständig mit dem Bus zur Schule gefahren.",
+   "note": "die Selbstständigkeit; also: selbstständig sein = self-employed",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v26",
+   "de": "kinderfreundlich",
+   "pos": "Adj.",
+   "en": "child-friendly",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "was sind die Italiener kinderfreundlich",
+    "t": 759
+   },
+   "example_new": "Das Hotel ist sehr kinderfreundlich.",
+   "article": null,
+   "plural": null
+  },
+  {
+   "id": "v27",
+   "de": "sich unterscheiden von",
+   "pos": "Verb, refl.",
+   "en": "to differ from",
+   "level": "core",
+   "group": "Vergleiche",
+   "forms": "unterscheidet sich – hat sich unterschieden",
+   "example_video": {
+    "text": "wie hat sie sich unterschieden von den Geschichten",
+    "t": 842
+   },
+   "example_new": "Das Leben in der Stadt unterscheidet sich sehr vom Leben auf dem Land.",
+   "note": "der Unterschied = difference",
+   "article": null,
+   "plural": null
+  }
+ ],
+ "vocab_map": {
+  "title": "Kindheit",
+  "groups": [
+   {
+    "label": "Kindheit",
+    "items": [
+     "die Kindheit",
+     "aufwachsen",
+     "groß werden",
+     "die Erinnerung",
+     "die Freiheit",
+     "behütet",
+     "selbstständig"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "die Geschwister",
+     "die Scheidung",
+     "erziehen",
+     "sich kümmern um"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "unbeschwert",
+     "die Sorge",
+     "die Langeweile"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Gemeinschaft",
+     "der Außenseiter",
+     "kinderfreundlich",
+     "gründen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Temporalsätze mit als und wenn",
+   "title_en": "Talking about the past: als vs. wenn",
+   "level_note": null,
+   "explanation": "Both als and wenn mean 'when' and send the verb to the end. Use als for ONE event or ONE period in the past (als ich vier Jahre alt wurde; als wir kleine Kinder waren). Use wenn for repeated events in the past (whenever) and for the present and future. If the subordinate clause comes first, the main clause starts with the verb: Als ich in die Schule kam, war es schwierig.",
+   "table": {
+    "head": [
+     "",
+     "Vergangenheit",
+     "Gegenwart / Zukunft"
+    ],
+    "rows": [
+     [
+      "einmal (once)",
+      "als: Als er auszog, schickte seine Mutter ihm Essen.",
+      "wenn: Wenn ich fertig bin, rufe ich an."
+     ],
+     [
+      "mehrmals (repeated)",
+      "wenn / immer wenn: Wenn es regnete, spielten wir drinnen.",
+      "wenn: Wenn man sich langweilt, findet man etwas."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Und als ich vier Jahre alt wurde, ist mein Vater an Kinderlähmung erkrankt",
+     "t": 159
+    },
+    {
+     "text": "Und als ich dann in die Schule kam, war es etwas schwierig.",
+     "t": 165
+    },
+    {
+     "text": "Wenn man sich langweilt, dann findet man etwas, was nicht langweilig ist.",
+     "t": 515
+    }
+   ],
+   "examples_new": [
+    "Als ich zehn war, sind wir nach Leipzig gezogen.",
+    "Immer wenn meine Oma kam, hat sie Kuchen mitgebracht.",
+    "Wenn ich groß bin, werde ich Tierärztin."
+   ],
+   "pitfall": "Not: *Wenn ich ein Kind war, …* for one period in the past → Als ich ein Kind war, … And not *als* for the future: Wenn ich nach Hause komme, … (not: *als ich nach Hause komme*).",
+   "quick_check": [
+    {
+     "q": "___ ich klein war, wohnten wir in Bonn.",
+     "a": "Als"
+    },
+    {
+     "q": "Immer ___ es schneite, gingen wir Schlitten fahren.",
+     "a": "wenn"
+    },
+    {
+     "q": "___ du morgen kommst, koche ich.",
+     "a": "Wenn"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "The passive: wird gemacht, wurde gemacht",
+   "level_note": null,
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "dass sehr viel gemanagt wird, sehr viel organisiert wird für die Kinder",
+     "t": 578
+    },
+    {
+     "text": "und dann wurden alle eingeladen",
+     "t": 271
+    },
+    {
+     "text": "nicht so sehr überwacht worden sind",
+     "t": 535
+    },
+    {
+     "text": "wenn irgendwo geschossen wurde",
+     "t": 629
+    }
+   ],
+   "examples_new": [
+    "In Deutschland wird viel Fahrrad gefahren.",
+    "Die Kita wurde 1985 gegründet.",
+    "Das Problem ist schon gelöst worden."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparing: anders als, im Vergleich zu, comparatives",
+   "level_note": null,
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Was war in deiner Kindheit anders als heute?",
+     "t": 473
+    },
+    {
+     "text": "Wie war die Kindheit damals im Vergleich zu heute?",
+     "t": 564
+    },
+    {
+     "text": "Ja, könnte man sagen. Besser als andere.",
+     "t": 60
+    },
+    {
+     "text": "Also, man wächst mindestens in Italien oder in Spanien anders auf als Kind.",
+     "t": 759
+    }
+   ],
+   "examples_new": [
+    "Heute spielen Kinder weniger draußen als früher.",
+    "Im Vergleich zu Berlin ist Bonn sehr ruhig.",
+    "Meine Kindheit war genauso schön wie deine."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In German compound nouns the main stress is usually on the first part: die KINDheit, die NACHkriegszeit, die SCHULpflicht, der WICKeltisch. With adjectives like kinderfreundlich the stress is also on the first part: KINderfreundlich.",
+  "items": [
+   {
+    "de": "die Nachkriegszeit",
+    "note": "NACH-kriegs-zeit"
+   },
+   {
+    "de": "die Kinderlähmung",
+    "note": "KIN-der-läh-mung"
+   },
+   {
+    "de": "der Randbezirk",
+    "note": "RAND-be-zirk"
+   },
+   {
+    "de": "kinderfreundlich",
+    "note": "KIN-der-freund-lich"
+   }
+  ],
+  "task": "Sprechen Sie die Wörter laut und klopfen Sie auf der betonten Silbe auf den Tisch. / Say the words aloud and tap on the stressed syllable."
+ },
+ "real_life": [
+  {
+   "title": "Fotos von früher",
+   "context": "Zwei Freundinnen sehen sich alte Fotos an. / Two friends look at old photos.",
+   "lines": [
+    {
+     "speaker": "Lena",
+     "text": "Schau mal, das bin ich mit sechs. Da wohnten wir noch auf dem Dorf."
+    },
+    {
+     "speaker": "Mira",
+     "text": "Wie süß! Wo ist das Foto gemacht worden?"
+    },
+    {
+     "speaker": "Lena",
+     "text": "Bei meiner Oma im Garten. Als ich klein war, war ich jeden Sommer bei ihr."
+    },
+    {
+     "speaker": "Mira",
+     "text": "Ich bin in der Stadt aufgewachsen. Wir haben viel weniger draußen gespielt als ihr."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Dafür hattet ihr bestimmt mehr Kinos und Museen."
+    },
+    {
+     "speaker": "Mira",
+     "text": "Stimmt. Aber ich hätte gern einen Garten gehabt!"
+    }
+   ]
+  },
+  {
+   "title": "Elternabend",
+   "context": "Ein Vater und eine Erzieherin sprechen in der Kita. / A father and a nursery teacher talk at the Kita.",
+   "lines": [
+    {
+     "speaker": "Vater",
+     "text": "Darf mein Sohn eigentlich allein nach Hause gehen, wenn er sechs ist?"
+    },
+    {
+     "speaker": "Erzieherin",
+     "text": "Bei uns werden die Kinder bis zum Schuleintritt immer abgeholt."
+    },
+    {
+     "speaker": "Vater",
+     "text": "Verstehe. Als ich Kind war, bin ich schon mit fünf allein zum Kindergarten gelaufen."
+    },
+    {
+     "speaker": "Erzieherin",
+     "text": "Das hören wir oft. Heute ist der Verkehr aber viel stärker als früher."
+    },
+    {
+     "speaker": "Vater",
+     "text": "Das stimmt natürlich. Dann hole ich ihn weiter ab."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Kindheit",
+     "childhood"
+    ],
+    [
+     "die Geschwister",
+     "siblings"
+    ],
+    [
+     "die Scheidung",
+     "divorce"
+    ],
+    [
+     "unbeschwert",
+     "carefree"
+    ],
+    [
+     "der Außenseiter",
+     "outsider"
+    ],
+    [
+     "die Langeweile",
+     "boredom"
+    ],
+    [
+     "erziehen",
+     "to bring up"
+    ],
+    [
+     "selbstständig",
+     "independent"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer ist wo aufgewachsen?",
+   "instruction_de": "Hören Sie und wählen Sie die richtige Antwort.",
+   "instruction_en": "Listen and choose.",
+   "items": [
+    {
+     "q": "Wo ist Person 7 aufgewachsen?",
+     "options": [
+      "In Marzahn-Hellersdorf, im Osten Berlins",
+      "In Bonn",
+      "In Hannover"
+     ],
+     "answer": 0,
+     "explain": "„In Marzahn-Hellersdorf … Im Osten.“",
+     "t": 65
+    },
+    {
+     "q": "Was erzählt Person 10 über ihre Heimatstadt?",
+     "options": [
+      "Dort kommt der Autor des Deutschlandlieds her.",
+      "Dort gibt es einen großen Flughafen.",
+      "Dort wurde Volkswagen gegründet."
+     ],
+     "answer": 0,
+     "explain": "Heinrich Hoffmann (von Fallersleben) hat das Deutschlandlied geschrieben.",
+     "t": 97
+    },
+    {
+     "q": "Wie war das Leben im Dorf von Person 19?",
+     "options": [
+      "Jeder kannte jeden.",
+      "Es war sehr anonym.",
+      "Es gab keine Kinder."
+     ],
+     "answer": 0,
+     "explain": "„… der Ort war so klein, dass sich jeder kannte.“",
+     "t": 245
+    },
+    {
+     "q": "Was denkt Person 9 über Langeweile?",
+     "options": [
+      "Sie ist schlecht für Kinder.",
+      "Sie hat die Kreativität unterstützt.",
+      "Es gab früher keine Langeweile."
+     ],
+     "answer": 1,
+     "explain": "„… hat bestimmt die Kreativität ein bisschen unterstützt.“",
+     "t": 515
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 14 ist in der Nachkriegszeit aufgewachsen.",
+     "answer": true,
+     "explain": "„Das war die Nachkriegszeit in den 50er-Jahren.“",
+     "t": 153
+    },
+    {
+     "q": "Dem Auto von Person 21 ist etwas passiert.",
+     "answer": false,
+     "explain": "„Nein, dem Auto ist nichts passiert.“",
+     "t": 318
+    },
+    {
+     "q": "In Argentinien gehen viele Kinder allein mit dem Bus zur Schule.",
+     "answer": false,
+     "explain": "Das ist dort gefährlich, sagt Person 8.",
+     "t": 729
+    },
+    {
+     "q": "Person 17 findet die Kindheit in Deutschland sehr strukturiert.",
+     "answer": true,
+     "explain": "„… dass die Kindheit hier in Deutschland sehr, sehr strukturiert ist.“",
+     "t": 682
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "als oder wenn?",
+   "instruction_de": "Ergänzen Sie als oder wenn.",
+   "instruction_en": "Fill in als or wenn.",
+   "items": [
+    {
+     "q": "___ ich acht war, habe ich ein Schlagzeug bekommen.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "One time in the past → als."
+    },
+    {
+     "q": "Immer ___ wir bei Oma waren, gab es Kuchen.",
+     "answers": [
+      "wenn"
+     ],
+     "explain": "Repeated in the past → (immer) wenn."
+    },
+    {
+     "q": "___ man sich langweilt, wird man kreativ.",
+     "answers": [
+      "Wenn"
+     ],
+     "explain": "General / present → wenn."
+    },
+    {
+     "q": "___ er ausgezogen ist, hat seine Mutter ihm Essen geschickt.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "One event in the past → als."
+    },
+    {
+     "q": "Ruf mich an, ___ du in Berlin bist.",
+     "answers": [
+      "wenn"
+     ],
+     "explain": "Future → wenn."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv",
+   "instruction_de": "Ergänzen Sie die Passivformen.",
+   "instruction_en": "Fill in the passive forms.",
+   "items": [
+    {
+     "q": "Heute ___ für die Kinder sehr viel organisiert. (Präsens)",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Präsens Passiv: wird + Partizip II."
+    },
+    {
+     "q": "Im Sommer ___ alle Nachbarn zum Grillfest eingeladen. (Präteritum, Plural)",
+     "answers": [
+      "wurden"
+     ],
+     "explain": "Präteritum Passiv, plural: wurden."
+    },
+    {
+     "q": "Wir sind als Kinder nicht so sehr überwacht ___.",
+     "answers": [
+      "worden"
+     ],
+     "explain": "Perfekt Passiv: sein + Partizip II + worden."
+    },
+    {
+     "q": "Die Kita wurde von den Eltern ___. (gründen)",
+     "answers": [
+      "gegründet"
+     ],
+     "explain": "Partizip II: gegründet."
+    },
+    {
+     "q": "In Deutschland ___ viel Fahrrad gefahren. (Präsens)",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Impersonal passive: Es wird viel gefahren."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Vergleiche",
+   "instruction_de": "Ergänzen Sie als, wie oder zu.",
+   "instruction_en": "Fill in als, wie or zu.",
+   "items": [
+    {
+     "q": "Früher haben Kinder mehr draußen gespielt ___ heute.",
+     "answers": [
+      "als"
+     ],
+     "explain": "mehr … als."
+    },
+    {
+     "q": "Im Vergleich ___ Spanien essen die Deutschen früh.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "im Vergleich zu + Dativ."
+    },
+    {
+     "q": "Meine Kindheit war genauso schön ___ deine.",
+     "answers": [
+      "wie"
+     ],
+     "explain": "Equality: genauso … wie."
+    },
+    {
+     "q": "Hier wächst man anders auf ___ in Argentinien.",
+     "answers": [
+      "als"
+     ],
+     "explain": "anders als."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "war,",
+      "Als",
+      "ich",
+      "klein",
+      "wir",
+      "wohnten",
+      "in Bonn."
+     ],
+     "answer": "Als ich klein war, wohnten wir in Bonn.",
+     "alt": []
+    },
+    {
+     "words": [
+      "eingeladen.",
+      "Alle",
+      "wurden"
+     ],
+     "answer": "Alle wurden eingeladen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "anders",
+      "Was",
+      "war",
+      "als",
+      "heute?",
+      "früher"
+     ],
+     "answer": "Was war früher anders als heute?",
+     "alt": []
+    },
+    {
+     "words": [
+      "bin",
+      "Ich",
+      "in",
+      "aufgewachsen.",
+      "einer kleinen Stadt"
+     ],
+     "answer": "Ich bin in einer kleinen Stadt aufgewachsen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Redewendungen",
+   "instruction_de": "Was bedeutet der Ausdruck?",
+   "instruction_en": "What does it mean?",
+   "items": [
+    {
+     "q": "„Wir waren viel auf uns selbst gestellt.“",
+     "options": [
+      "Wir mussten vieles allein machen.",
+      "Wir standen oft im Weg.",
+      "Wir hatten viele Lehrer."
+     ],
+     "answer": 0,
+     "explain": "auf sich selbst gestellt sein = ohne Hilfe zurechtkommen.",
+     "t": 542
+    },
+    {
+     "q": "„Das ist in anderen Ländern nicht so gang und gäbe.“",
+     "options": [
+      "nicht so üblich",
+      "nicht so teuer",
+      "nicht so gefährlich"
+     ],
+     "answer": 0,
+     "explain": "gang und gäbe = üblich, normal.",
+     "t": 698
+    },
+    {
+     "q": "„Da ist Deutschland noch ganz hinten dran.“",
+     "options": [
+      "Deutschland ist führend.",
+      "Deutschland ist im Rückstand.",
+      "Deutschland ist weit weg."
+     ],
+     "answer": 1,
+     "explain": "hinten dran sein = zurückliegen.",
+     "t": 779
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Kindheit",
+   "instruction_de": "Schreiben Sie 80–100 Wörter über Ihre Kindheit. Benutzen Sie als und wenn, einen Vergleich (früher – heute) und einen Passivsatz.",
+   "instruction_en": "Write 80–100 words about your childhood using als/wenn, a comparison and a passive sentence.",
+   "items": [
+    {
+     "q": "Wo sind Sie aufgewachsen? Wie war Ihre Kindheit? Was war anders als heute?"
+    }
+   ],
+   "model": "Ich bin in einem kleinen Dorf in der Nähe von Izmir aufgewachsen. Als ich ein Kind war, haben wir fast jeden Tag draußen gespielt. Immer wenn es heiß war, sind wir zum Fluss gegangen. Bei uns wurden alle Feste zusammen gefeiert, und jeder kannte jeden. Heute ist vieles anders als früher: Die Kinder verbringen mehr Zeit mit dem Handy und werden öfter mit dem Auto zur Schule gebracht. Im Vergleich zu meiner Kindheit haben sie weniger Freiheit, aber mehr Sicherheit. Trotzdem denke ich gern an diese unbeschwerte Zeit zurück."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Erzählen Sie eine Kindheitserinnerung und vergleichen Sie früher und heute. / Tell a childhood memory and compare then and now.",
+  "prep": [
+   "Wählen Sie ein Foto oder einen Gegenstand aus Ihrer Kindheit.",
+   "Notieren Sie: Wo? Wann? Wer? Was ist passiert?",
+   "Überlegen Sie zwei Unterschiede zwischen damals und heute."
+  ],
+  "starters": [
+   "Ich bin in … aufgewachsen.",
+   "Als ich … Jahre alt war, …",
+   "Immer wenn …, …",
+   "Damals wurde … / Heute wird …",
+   "Im Vergleich zu früher …"
+  ],
+  "checklist": [
+   "I used als and wenn correctly.",
+   "I compared then and now (als, anders als, im Vergleich zu).",
+   "I used one passive sentence.",
+   "I described a feeling (unbeschwert, Langeweile, Sorgen …)."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "als oder wenn: ___ ich sechs war, kam ich in die Schule.",
+    "a": "Als"
+   },
+   {
+    "q": "Passiv Präteritum: Alle ___ eingeladen.",
+    "a": "wurden"
+   },
+   {
+    "q": "Was bedeutet „die Geschwister“?",
+    "a": "Brüder und Schwestern, siblings"
+   },
+   {
+    "q": "Komparativ + ___: schöner ___ heute.",
+    "a": "als"
+   },
+   {
+    "q": "Woher kommt Janusch?",
+    "a": "aus Polen"
+   },
+   {
+    "q": "Was ist ein Kinderladen?",
+    "a": "eine von Eltern organisierte Kita (Elterninitiative)"
+   },
+   {
+    "q": "Perfekt Passiv: Wir sind nicht überwacht ___.",
+    "a": "worden"
+   }
+  ],
+  "can_do": [
+   "I can talk about where and how I grew up.",
+   "I can tell a childhood memory with als and wenn.",
+   "I can compare childhood then and now.",
+   "I can recognise and use the passive in simple sentences."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welche Kindheitserinnerung aus dem Video hat Ihnen am besten gefallen?",
+   "Hatten Kinder früher mehr Freiheit? Was meinen Sie?",
+   "Wie unterscheidet sich die Kindheit in Ihrem Land von der Kindheit in Deutschland?",
+   "Was haben Sie sich als Kind am meisten gewünscht?"
+  ]
+ },
+ "culture_note": {
+  "title": "Kinderladen und Elterninitiative",
+  "text": "One speaker went to a Kinderladen near Bonn, a childcare group founded by parents. Kinderläden appeared in West Germany around 1968: parents' initiatives opened small nurseries in empty shops ('Läden') because they wanted a freer, less authoritarian upbringing than in traditional kindergartens. Many still exist as Elterninitiativen, where parents run the association and help with cooking, cleaning or repairs. In the GDR, by contrast, most children went to state-run Krippen and Kindergärten, and many children were members of the Young Pioneers – the organisation Janusch also remembers from Poland."
+ }
+}

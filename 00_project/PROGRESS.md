@@ -39,3 +39,11 @@ Open: page budget (see owner question) before books.json is final.
 - Pilot PDF v0.2 (2.1 MB) sent to owner.
 - br_transcript_script.js v2: captures the transcript network response (faster, ~2x videos/day) + storyboard spec for more video stills.
 - Resume trigger updated (2026-11-28 00:15 UTC): fetch captions → import → continue authoring ep002+.
+
+## 2026-11-27 18:50 UTC — CAPTION ROUTE SOLVED (GitHub Actions)
+- Repo: github.com/Ahmedhan1/easy-german-b1 (private). Project pushed (branch main).
+- yt-dlp + youtube-transcript-api on GitHub runners: blocked (RequestBlocked) → workflow captions.yml kept but not used. NOTE: its _gh_state.json marked 8 videos "no_de" wrongly – ignore that file.
+- WORKING: .github/workflows/panel.yml → tools/panel_fetch.js (Playwright on the runner reads the public transcript panel, sequential, 8 s pause per 5 videos, resumable, commits 01_sources/captions_raw/<id>.panel.json). ~12 s/video, no daily cap.
+- Test run: 5/6 ok (G-WTBhyoK7o = ep5 has no transcript button → likely no captions; to be confirmed).
+- Full run dispatched: run 46052690157. After it finishes: `git pull`, then check counts.
+- Cloudflare Browser Rendering route remains as backup (trigger trig_01TZfMfpQJTv8MRPoexpeP1x).
