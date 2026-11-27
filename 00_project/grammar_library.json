@@ -2963,5 +2963,66 @@
    }
   ],
   "first_ep": 36
+ },
+ "passiv_modal": {
+  "title_de": "Passiv mit Modalverb: soll geredet werden, muss bezahlt werden",
+  "title_en": "Passive with modal verbs",
+  "level_note": null,
+  "explanation": "The passive can combine with modal verbs: modal verb (conjugated) + Partizip II + werden (infinitive at the end). Präsens: Das muss bezahlt werden. Viele Jobs sollten besser bezahlt werden. In a subordinate clause, the modal goes to the very end: …, dass nicht so viel geredet werden soll. Without a subject (impersonal), es may be left out: Hier darf nicht geraucht werden.",
+  "table": {
+   "head": [
+    "Modalverb",
+    "Passiv-Infinitiv",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "muss",
+     "bezahlt werden",
+     "Die Miete muss bezahlt werden."
+    ],
+    [
+     "sollte",
+     "besser bezahlt werden",
+     "Viele Jobs sollten besser bezahlt werden."
+    ],
+    [
+     "soll (Nebensatz)",
+     "geredet werden soll",
+     "…, dass nicht so viel geredet werden soll."
+    ],
+    [
+     "kann",
+     "gelöst werden",
+     "Das Problem kann gelöst werden."
+    ],
+    [
+     "darf",
+     "verraten werden",
+     "Das Gehalt darf nicht verraten werden."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Pflegekräfte sollten besser bezahlt werden.",
+   "Das Gehalt darf nicht öffentlich gemacht werden.",
+   "Die Rechnung muss bis Freitag bezahlt werden."
+  ],
+  "pitfall": "Order at the end: Partizip + werden + (modal in subordinate clauses): bezahlt werden muss – not *werden bezahlt muss*. In the main clause, the modal is in position 2.",
+  "quick_check": [
+   {
+    "q": "Die Miete muss pünktlich bezahlt ___.",
+    "a": "werden"
+   },
+   {
+    "q": "Viele Jobs ___ besser bezahlt werden. (sollen, Konj. II)",
+    "a": "sollten"
+   },
+   {
+    "q": "…, dass das Gehalt nicht verraten werden ___. (dürfen)",
+    "a": "darf"
+   }
+  ],
+  "first_ep": 37
  }
 }
