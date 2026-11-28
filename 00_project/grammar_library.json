@@ -9250,5 +9250,54 @@
    ]
   ],
   "first_ep": 215
+ },
+ "passiv_praesens_b1": {
+  "title_de": "Passiv Präsens",
+  "title_en": "Present passive",
+  "level_note": null,
+  "explanation": "The passive focuses on the action, not on who does it. Form: werden (conjugated) + Partizip II at the end. In subordinate clauses, 'werden' moves to the end: dass ich korrigiert werde.",
+  "table": [
+   [
+    "Person",
+    "Passiv Präsens"
+   ],
+   [
+    "ich",
+    "werde korrigiert"
+   ],
+   [
+    "du",
+    "wirst korrigiert"
+   ],
+   [
+    "er/sie/es",
+    "wird korrigiert"
+   ],
+   [
+    "wir/sie/Sie",
+    "werden korrigiert"
+   ],
+   [
+    "ihr",
+    "werdet korrigiert"
+   ]
+  ],
+  "examples_new": [
+   "Ich möchte gern korrigiert werden.",
+   "Im Sprachcafé wird viel gesprochen.",
+   "Fehler werden meistens akzeptiert."
+  ],
+  "pitfall": "With a modal verb: Ich möchte korrigiert werden (modal + Partizip II + werden).",
+  "quick_check": [
+   [
+    "Man korrigiert mich oft. → Ich ___ oft ___.",
+    "werde … korrigiert"
+   ],
+   [
+    "Man schätzt Deutschlernende. → Deutschlernende ___ ___.",
+    "werden geschätzt"
+   ]
+  ],
+  "first_ep": 216
  }
 }
