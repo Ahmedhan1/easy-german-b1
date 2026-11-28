@@ -71,3 +71,11 @@ Open: page budget (see owner question) before books.json is final.
 - The auto tracks have the same text as the transcript-panel captions already used, so chapters written so far stay unchanged.
 - No new coverage: videos 5, 16, 17, 34, 47, 152, 162 and 188 have no captions in either source (99 is covered by the panel only).
 - New scripts/caption_source.py: chapter_kit and align_transcript now prefer the human-made subtitles when they exist, and the source note in the editorial log says so.
+
+## Final build – 2026-11-28
+- All 210 chapters written and validated (8 videos without captions excluded, see 07_qa/MISSING_CAPTIONS.md).
+- 7 books (Band 6–12, B1.1–B1.7) built in four editions: print PDF + cover wrap, screen PDF, editable package, interactive web.
+- QA: qa_pdf on all 14 PDFs – no invalid links; 2 notes-only overflow pages (Band 6); "None" hits are real answer options. webtest (Band 6, 9, 12, desktop + phone): no errors, no horizontal overflow.
+- Photos: 170 culture photos (Pixabay, reviewed); cards without a suitable photo stay text-only. Frames reviewed, rejects logged in ad_check.tsv.
+- Delivery assembled in 06_exports/DELIVERY (1.6 GB). B1 Worker prepared locally in 05_digital/server (NOT deployed; needs owner approval).
+- Open: Worker deploy (approval), iDrive e2 upload (credentials), domain (last).

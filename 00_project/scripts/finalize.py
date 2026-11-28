@@ -31,7 +31,8 @@ for b in cfg["books"]:
         for f in bd.rglob("*"):
             if f.is_file(): z.write(f, f.relative_to(D))
 qa = D / "QA_and_Review"; qa.mkdir()
-for f in (ROOT / "07_qa").glob("*"): shutil.copy(f, qa / f.name)
+for f in (ROOT / "07_qa").glob("*"):
+    if f.is_file(): shutil.copy(f, qa / f.name)
 for f in ("README_EDITABLE.md",): shutil.copy(ROOT / "08_documentation" / f, qa / f)
 shutil.copy(ROOT / "00_project/PROGRESS.md", qa / "PROJECT_STATUS.md")
 # protected online edition (licence server + all 5 interactive books)
