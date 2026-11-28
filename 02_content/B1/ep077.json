@@ -1,0 +1,1740 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 77,
+ "video_id": "V9HQJ9hKZQk",
+ "video_title": "What do Germans think about the USA? | Easy German 104",
+ "duration_s": 608,
+ "title_de": "Was denken Deutsche über die USA?",
+ "title_en": "What do Germans think about the USA?",
+ "hook": "American guest presenter Amy asks Berliners what they like most about the USA: national parks, freedom, tolerance, the 'melting pot' – but the conversation soon turns to war, fast food and differences in mentality. At the end, Amy is surprised – and a little sad – about the many prejudices.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann Kulturen vergleichen.",
+   "en": "I can compare cultures."
+  },
+  {
+   "de": "Ich kann Meinungen relativieren und Vorurteile vermeiden.",
+   "en": "I can qualify opinions and avoid stereotypes."
+  },
+  {
+   "de": "Ich kann über positive und negative Seiten eines Landes sprechen.",
+   "en": "I can talk about positive and negative sides of a country."
+  },
+  {
+   "de": "Ich kann „Ich hätte … sollen“ verwenden.",
+   "en": "I can use 'Ich hätte … sollen'."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Länder vergleichen",
+   "Meinungen relativieren",
+   "auf Kritik reagieren"
+  ],
+  "wortschatz": [
+   "Eigenschaften",
+   "Politik und Gesellschaft",
+   "Vergleich"
+  ],
+  "grammatik": [
+   "höflicher, gelassener",
+   "Meinungen relativieren",
+   "Ich hätte es wissen sollen"
+  ],
+  "aussprache": [
+   "Englische Wörter: Fast Food, Party, Drive-in"
+  ],
+  "landeskunde": "Deutschland und die USA",
+  "film": "What do Germans think about the USA?"
+ },
+ "meet_episode": {
+  "intro": "A neuroscience student from the USA who studies in Marburg is the guest presenter. She asks Berliners about the USA – and is surprised by the answers.",
+  "speakers": [
+   {
+    "name": "Amy",
+    "role": "guest presenter from the USA"
+   }
+  ],
+  "format": "Street interviews and a conversation at the end.",
+  "before_watch": [
+   "What do you know about the USA?",
+   "Which clichés exist about Americans?",
+   "How do you react to prejudices about your country?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where does Amy study?",
+     "options": [
+      "In Marburg",
+      "In Berlin",
+      "In New York"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How were most answers, according to Amy?",
+     "options": [
+      "Mostly negative",
+      "Mostly positive",
+      "Neutral"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the host plan?",
+     "options": [
+      "A follow-up episode",
+      "A trip to the USA",
+      "Nothing"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 2 like?",
+     "options": [
+      "The vast nature and national parks",
+      "The cities",
+      "The cars"
+     ],
+     "answer": 0,
+     "t": 81
+    },
+    {
+     "q": "What does Person 6 like about New York?",
+     "options": [
+      "Tolerance and many cultures",
+      "The skyscrapers",
+      "The shopping"
+     ],
+     "answer": 0,
+     "t": 105
+    },
+    {
+     "q": "What does Person 11 like least?",
+     "options": [
+      "The food – a lot of fast food",
+      "The weather",
+      "The music"
+     ],
+     "answer": 0,
+     "t": 194
+    },
+    {
+     "q": "What does Person 21 focus on?",
+     "options": [
+      "Similarities, not differences",
+      "Politics",
+      "Food"
+     ],
+     "answer": 0,
+     "t": 346
+    },
+    {
+     "q": "Why is Berlin different, according to Amy?",
+     "options": [
+      "It is international, with many Americans",
+      "It is smaller",
+      "It is in the east"
+     ],
+     "answer": 0,
+     "t": 504
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Hallo, liebe Zuschauer, und herzlich willkommen zurück zu einer neuen Episode von Easy German! Ich bin heute ein bisschen krank, aber das macht gar nichts, denn wir haben heute einen wunderbaren Gastmoderator, nämlich Amy aus den USA.",
+   "flag": "unclear",
+   "note": "Name in captions: 'armee' / 'army'"
+  },
+  {
+   "id": "s002",
+   "t": 15,
+   "speaker": "Host",
+   "text": "Was machst du denn in Deutschland?"
+  },
+  {
+   "id": "s003",
+   "t": 18,
+   "speaker": "Amy",
+   "text": "Ich studiere an der Universität Marburg. Ich studiere Neurowissenschaft, und heute bin ich extra in Berlin, um mit euch eine Episode zu drehen."
+  },
+  {
+   "id": "s004",
+   "t": 28,
+   "speaker": "Host",
+   "text": "Amy, was wirst du die Leute fragen?"
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Amy",
+   "text": "Ich möchte wissen, was den Leuten am meisten an den USA gefällt."
+  },
+  {
+   "id": "s006",
+   "t": 35,
+   "speaker": "Host",
+   "text": "Das ist eine sehr gute Frage. Wisst ihr, wir hatten ja schon mal eine Episode „Typical American“, mit Shane. Da gab es sehr viele Diskussionen unter dieser Episode, weil wir einmal natürlich viele Zuschauer in den USA haben, aber weil es auch ein sehr kontroverses Thema ist. Viele Deutsche haben eine Meinung zu den USA, und heute wollen wir wissen: Was ist das Positivste, das Beste? Hier ist ein Mikrofon. Los geht's!"
+  },
+  {
+   "id": "s007",
+   "t": 62,
+   "speaker": "Amy",
+   "text": "Was gefällt Ihnen am meisten an den USA?"
+  },
+  {
+   "id": "s008",
+   "t": 78,
+   "speaker": "Person 1",
+   "text": "Die Natur."
+  },
+  {
+   "id": "s009",
+   "t": 81,
+   "speaker": "Person 2",
+   "text": "Mir gefällt die Weitläufigkeit. Also sehr viel schöne Natur in den USA, ihre Nationalparks."
+  },
+  {
+   "id": "s010",
+   "t": 92,
+   "speaker": "Person 3",
+   "text": "Ben & Jerry's, vielleicht. Das Eis."
+  },
+  {
+   "id": "s011",
+   "t": 95,
+   "speaker": "Amy",
+   "text": "Das stimmt."
+  },
+  {
+   "id": "s012",
+   "t": 97,
+   "speaker": "Person 4",
+   "text": "Dass sie sehr gut feiern können. Das kann sonst kein anderer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s013",
+   "t": 102,
+   "speaker": "Person 5",
+   "text": "Das Gefühl der Freiheit. Das Gefühl, dass alles möglich ist."
+  },
+  {
+   "id": "s014",
+   "t": 105,
+   "speaker": "Person 6",
+   "text": "Mir gefällt die Toleranz der Leute. Dass man in New York zum Beispiel ganz viel Kultur hat, aber auch ganz viele unterschiedliche Kulturen, die zusammen sind. Also Melting Pot, im positiven Sinne."
+  },
+  {
+   "id": "s015",
+   "t": 121,
+   "speaker": "Person 7",
+   "text": "Also was mir am besten gefällt an den USA: dass es so gemischt ist. Also viele Menschen. So wie Deutschland, oder, wisst ihr, wie Berlin, nur ein bisschen größer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 144,
+   "speaker": "Person 8",
+   "text": "Und wir haben zum Beispiel Drive-ins, wenn Sie Geld abheben wollen. Das fand ich schon sehr lustig.",
+   "flag": "unclear",
+   "note": "Partly unclear; a remark on drug laws omitted"
+  },
+  {
+   "id": "s017",
+   "t": 152,
+   "speaker": "Person 9",
+   "text": "Die Leute leben ein bisschen lockerer, habe ich das Gefühl. Wenn sie zum Beispiel ein Haus bauen, dann verkaufen sie es auch wieder und ziehen um. In Deutschland baut man ein Haus und will da sein ganzes Leben verbringen.",
+   "flag": "unclear",
+   "note": "Answer reconstructed from weak captions"
+  },
+  {
+   "id": "s018",
+   "t": 167,
+   "speaker": "Amy",
+   "text": "Was gefällt Ihnen am wenigsten an den USA?"
+  },
+  {
+   "id": "s019",
+   "t": 174,
+   "speaker": "Person 10",
+   "text": "Ihre Kriegsmentalität. Möchtegern-Weltpolizei. Ich will jetzt nicht weit ausholen, aber dass sie sich überall einmischen, in jegliche internationale Beziehungen. Dass sie immer meinen, sie müssten überall mitmischen."
+  },
+  {
+   "id": "s020",
+   "t": 194,
+   "speaker": "Person 11",
+   "text": "Am wenigsten das Essen. Dass man also viel Fast Food hat, und es gibt wenig richtige Esskultur."
+  },
+  {
+   "id": "s021",
+   "t": 203,
+   "speaker": "Amy",
+   "text": "Ja, das stimmt. Aber hier gibt es auch viele nette Restaurants."
+  },
+  {
+   "id": "s022",
+   "t": 208,
+   "speaker": "Person 11",
+   "text": "Das findet man dort seltener."
+  },
+  {
+   "id": "s023",
+   "t": 213,
+   "speaker": "Person 12",
+   "text": "Am wenigsten: die Kriegsführung. Das finde ich nicht so gut, was da gemacht wird.",
+   "flag": "unclear",
+   "note": "Political remark shortened"
+  },
+  {
+   "id": "s024",
+   "t": 229,
+   "speaker": "Amy",
+   "text": "Was ist der größte Unterschied zwischen Deutschen und Amerikanern?"
+  },
+  {
+   "id": "s025",
+   "t": 239,
+   "speaker": "Person 13",
+   "text": "Schwer zu beantworten."
+  },
+  {
+   "id": "s026",
+   "t": 243,
+   "speaker": "Person 14",
+   "text": "Amerikaner dürfen auf ihr Land stolz sein, und Deutsche dürfen auf ihr Land nicht so stolz sein. Die sind ehrlicher mit sich selber, die Deutschen. Die Geschichte, und auch die Kultur, die dahintersteckt.",
+   "flag": "unclear",
+   "note": "ASR: 'und deutsche dürfen sich auf ihr land stolz sind'"
+  },
+  {
+   "id": "s027",
+   "t": 260,
+   "speaker": "Person 15",
+   "text": "Deutsche sind oft sehr verbissen. Also ich habe selbst lange im Ausland gelebt, und da habe ich den Unterschied gemerkt. Aber letztlich wächst ja alles immer mehr zusammen, deswegen sind die Unterschiede auch gar nicht mehr so groß."
+  },
+  {
+   "id": "s028",
+   "t": 274,
+   "speaker": "Person 15",
+   "text": "Aber ich denke, da ist man viel lässiger. Wenn man mal nicht pünktlich ist, dann ist es auch okay, und man ist nicht so schnell sauer."
+  },
+  {
+   "id": "s029",
+   "t": 283,
+   "speaker": "Person 16",
+   "text": "Ich finde das schwierig zu sagen, weil in Amerika alles möglich ist. Es gibt alles in Amerika: Es gibt die Intelligentesten, es gibt die Dümmsten. Also ich finde das sehr schwierig zu sagen. Ich würde dann doch sagen, dass die Deutschen mehr Tiefe haben, vielleicht. Ja, die Kultur."
+  },
+  {
+   "id": "s030",
+   "t": 304,
+   "speaker": "Person 17",
+   "text": "Ich bin halb Engländerin. Die Deutschen sind sehr stramm. Die sind halt immer in der Spur, und in Amerika ist meistens alles okay.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s031",
+   "t": 324,
+   "speaker": "Person 18",
+   "text": "Die Deutschen sind, habe ich das Gefühl, ein bisschen gelassener."
+  },
+  {
+   "id": "s032",
+   "t": 334,
+   "speaker": "Person 19",
+   "text": "Aber sie sind ja ehrlich. Wir haben keine Doppelmoral.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s033",
+   "t": 338,
+   "speaker": "Person 20",
+   "text": "Ich glaube, dass die Deutschen irgendwann mal so eine Niederlage erlitten haben, dass sie daraus gelernt haben, und die Amerikaner nicht."
+  },
+  {
+   "id": "s034",
+   "t": 346,
+   "speaker": "Person 21",
+   "text": "Also ich habe Freundinnen in den USA. Wir haben denselben Musikgeschmack, und ich achte wahrscheinlich eher auf die Gemeinsamkeiten anstatt auf die Unterschiede."
+  },
+  {
+   "id": "s035",
+   "t": 356,
+   "speaker": "Person 22",
+   "text": "Was Politisches: Die USA sind viel, viel gespaltener, in extrem Liberale und extrem Konservative. Und bei uns ist das mehr kontinuierlich."
+  },
+  {
+   "id": "s036",
+   "t": 367,
+   "speaker": "Person 23",
+   "text": "Abgesehen davon, dass sie sehr auf ihr Äußeres achten: Sie machen sehr gerne Party."
+  },
+  {
+   "id": "s037",
+   "t": 375,
+   "speaker": "Amy",
+   "text": "Die Deutschen machen keine Party?"
+  },
+  {
+   "id": "s038",
+   "t": 377,
+   "speaker": "Person 23",
+   "text": "Doch, aber es ist ein anderes Lebensgefühl, was sie haben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 383,
+   "speaker": "Person 24",
+   "text": "Amerikaner sind höflicher."
+  },
+  {
+   "id": "s040",
+   "t": 442,
+   "speaker": "Host",
+   "text": "Liebe Leute, mittlerweile ist es schon dunkel geworden. Amy ist zurück. Ihr habt echt viel gefragt, so lange, dass es schon dunkel geworden ist. Wie war's denn?"
+  },
+  {
+   "id": "s041",
+   "t": 452,
+   "speaker": "Amy",
+   "text": "Es war eine Überraschung. Ich hätte wissen sollen, dass die Deutschen viele Vorurteile gegen die Amerikaner haben. Also es gab viele negative Antworten, fast alle waren negativ."
+  },
+  {
+   "id": "s042",
+   "t": 463,
+   "speaker": "Host",
+   "text": "Das ist krass."
+  },
+  {
+   "id": "s043",
+   "t": 465,
+   "speaker": "Amy",
+   "text": "Ja, ich bin traurig. Aber ich werde drüber hinwegkommen.",
+   "flag": "unclear",
+   "note": "ASR: 'aber ich würde besser sein'"
+  },
+  {
+   "id": "s044",
+   "t": 469,
+   "speaker": "Host",
+   "text": "Das tut mir natürlich leid. Was haben die Leute denn gesagt?"
+  },
+  {
+   "id": "s045",
+   "t": 474,
+   "speaker": "Amy",
+   "text": "Sie haben gesagt, dass wir schlecht essen, dass wir dumm sind, dass wir dick sind, und so weiter. Schlechte Dinge.",
+   "flag": "unclear",
+   "note": "ASR: 'dass wir schließlich sind'"
+  },
+  {
+   "id": "s046",
+   "t": 485,
+   "speaker": "Host",
+   "text": "Das ist krass. Ich habe es ja selber noch nicht gesehen, ich bin gespannt, das anzugucken. Was denkst du denn: Waren das alles Linke, die ihr gefragt habt, die haben ja in der Regel mehr Vorurteile gegen Amerikaner? Oder sind Deutsche einfach an sich unfreundlich?"
+  },
+  {
+   "id": "s047",
+   "t": 504,
+   "speaker": "Amy",
+   "text": "Nein, nicht alle. Es gab ein paar Deutsche, die sehr freundlich waren, aber es war selten. Ich finde, es gibt einen Unterschied zwischen Berlin und ganz Deutschland. Berlin ist eigentlich eine internationale Stadt, mit vielen Amerikanern."
+  },
+  {
+   "id": "s048",
+   "t": 522,
+   "speaker": "Host",
+   "text": "Wir sind gespannt. Wir gucken uns das Material selber noch mal an, wir freuen uns auf eure Rückmeldungen dazu, und wir werden auf jeden Fall eine Nachfolge dazu machen. In welcher Form, werden wir euch später noch verraten. Und danke erst mal fürs Zuschauen!"
+  },
+  {
+   "id": "s049",
+   "t": 537,
+   "speaker": "Host",
+   "text": "Liebe Amis, tut mir leid: Nicht alle Deutschen sind so. Nicht alle Deutschen haben so viele Vorurteile. Ich mag auch Amerika. Tschüss und bis zum nächsten Mal!",
+   "flag": "unclear",
+   "note": "Closing lines partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Berlin episode with a guest presenter from the USA. The lower-case auto captions are weak; unclear and very offensive passages are omitted and logged. Nothing has been invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 69,
+   "asr": "dass eine beschissene frage",
+   "edited": "(omitted)",
+   "reason": "Rude remark without content",
+   "confidence": "high"
+  },
+  {
+   "t": 133,
+   "asr": "marihuana in kalifornien legalisiert ist finde ich auch ganz toll",
+   "edited": "(omitted)",
+   "reason": "Drug-related remark omitted from the learning text",
+   "confidence": "medium"
+  },
+  {
+   "t": 189,
+   "asr": "ich finde amerika nicht cool ok vielen dank",
+   "edited": "(omitted)",
+   "reason": "Short negative remark",
+   "confidence": "medium"
+  },
+  {
+   "t": 210,
+   "asr": "am wenigsten obamas kriegsführung",
+   "edited": "Am wenigsten: die Kriegsführung",
+   "reason": "Name of politician removed; political remark shortened",
+   "confidence": "medium"
+  },
+  {
+   "t": 243,
+   "asr": "sind beide bekloppt",
+   "edited": "(omitted)",
+   "reason": "Insult",
+   "confidence": "medium"
+  },
+  {
+   "t": 292,
+   "asr": "es gibt die dicksten es gibt in münchen",
+   "edited": "(omitted)",
+   "reason": "Body-shaming remark and unclear fragment",
+   "confidence": "medium"
+  },
+  {
+   "t": 322,
+   "asr": "chef wollte glaubt der amerikaner sind oberflächlich und die deutschen scheinbar noch keine ahnung",
+   "edited": "(omitted)",
+   "reason": "Unclear, stereotype",
+   "confidence": "low"
+  },
+  {
+   "t": 330,
+   "asr": "die namen sind ein bisschen mehr dauernd us-amerikanische begriff",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 385,
+   "asr": "ich bin eigentlich ein usa groß geworden … 2000 deutschen die sind sofort weg … vor der kammer",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage with insults",
+   "confidence": "low"
+  },
+  {
+   "t": 369,
+   "asr": "achten sehr viel auf der ausländer",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Gastmoderator",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gastmoderatoren",
+   "en": "guest presenter",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "denn wir haben heute einen wunderbaren Gastmoderator",
+    "t": 0
+   },
+   "example_new": "Heute haben wir einen Gastmoderator aus Wien.",
+   "note": "die Gastmoderatorin"
+  },
+  {
+   "id": "v02",
+   "de": "Neurowissenschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Neurowissenschaften",
+   "en": "neuroscience",
+   "level": "extra",
+   "group": "Studium",
+   "example_video": {
+    "text": "Ich studiere Neurowissenschaft",
+    "t": 18
+   },
+   "example_new": "Sie forscht in der Neurowissenschaft."
+  },
+  {
+   "id": "v03",
+   "de": "kontrovers",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "controversial",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "weil es auch ein sehr kontroverses Thema ist",
+    "t": 35
+   },
+   "example_new": "Das Thema wird kontrovers diskutiert."
+  },
+  {
+   "id": "v04",
+   "de": "Weitläufigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "vastness, spaciousness",
+   "level": "extra",
+   "group": "Natur",
+   "example_video": {
+    "text": "Mir gefällt die Weitläufigkeit.",
+    "t": 81
+   },
+   "example_new": "Die Weitläufigkeit der Landschaft ist beeindruckend.",
+   "note": "weitläufig"
+  },
+  {
+   "id": "v05",
+   "de": "Nationalpark",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Nationalparks",
+   "en": "national park",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "ihre Nationalparks",
+    "t": 81
+   },
+   "example_new": "Der Yellowstone ist ein berühmter Nationalpark."
+  },
+  {
+   "id": "v06",
+   "de": "Toleranz",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "tolerance",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Mir gefällt die Toleranz der Leute.",
+    "t": 105
+   },
+   "example_new": "Toleranz ist in einer Großstadt wichtig.",
+   "note": "tolerant"
+  },
+  {
+   "id": "v07",
+   "de": "gemischt",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "mixed",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass es so gemischt ist",
+    "t": 121
+   },
+   "example_new": "Die Klasse ist sehr gemischt."
+  },
+  {
+   "id": "v08",
+   "de": "Geld abheben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to withdraw money",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "wenn Sie Geld abheben wollen",
+    "t": 144
+   },
+   "example_new": "Ich muss noch Geld abheben."
+  },
+  {
+   "id": "v09",
+   "de": "locker",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relaxed, laid-back",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Die Leute leben ein bisschen lockerer",
+    "t": 152
+   },
+   "example_new": "Sie sieht das ganz locker."
+  },
+  {
+   "id": "v10",
+   "de": "sich einmischen",
+   "pos": "Verb, reflexiv, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to interfere",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "dass sie sich überall einmischen",
+    "t": 174
+   },
+   "example_new": "Misch dich nicht in meine Sachen ein!",
+   "forms": "mischt sich ein – hat sich eingemischt"
+  },
+  {
+   "id": "v11",
+   "de": "weit ausholen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go far back (when explaining)",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich will jetzt nicht weit ausholen",
+    "t": 174
+   },
+   "example_new": "Um das zu erklären, muss ich weit ausholen."
+  },
+  {
+   "id": "v12",
+   "de": "Esskultur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Esskulturen",
+   "en": "food culture",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "es gibt wenig richtige Esskultur",
+    "t": 194
+   },
+   "example_new": "Italien hat eine reiche Esskultur."
+  },
+  {
+   "id": "v13",
+   "de": "Unterschied",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Unterschiede",
+   "en": "difference",
+   "level": "core",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "Was ist der größte Unterschied zwischen Deutschen und Amerikanern?",
+    "t": 229
+   },
+   "example_new": "Ich sehe keinen Unterschied."
+  },
+  {
+   "id": "v14",
+   "de": "verbissen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dogged, grim, overly serious",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Deutsche sind oft sehr verbissen.",
+    "t": 260
+   },
+   "example_new": "Er arbeitet verbissen an seinem Projekt."
+  },
+  {
+   "id": "v15",
+   "de": "merken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to notice",
+   "level": "core",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "da habe ich den Unterschied gemerkt",
+    "t": 260
+   },
+   "example_new": "Hast du gemerkt, dass sie traurig war?",
+   "forms": "merkt – hat gemerkt"
+  },
+  {
+   "id": "v16",
+   "de": "zusammenwachsen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to grow together",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Aber letztlich wächst ja alles immer mehr zusammen",
+    "t": 260
+   },
+   "example_new": "Europa wächst zusammen.",
+   "forms": "wächst zusammen – ist zusammengewachsen"
+  },
+  {
+   "id": "v17",
+   "de": "lässig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "casual, relaxed",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "da ist man viel lässiger",
+    "t": 274
+   },
+   "example_new": "Er trägt immer lässige Kleidung."
+  },
+  {
+   "id": "v18",
+   "de": "Tiefe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tiefen",
+   "en": "depth",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "dass die Deutschen mehr Tiefe haben",
+    "t": 283
+   },
+   "example_new": "Der Film hat keine Tiefe.",
+   "note": "tief"
+  },
+  {
+   "id": "v19",
+   "de": "gelassen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "calm, composed",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "ein bisschen gelassener",
+    "t": 324
+   },
+   "example_new": "Bleib gelassen!",
+   "note": "Recycled from chapter 61"
+  },
+  {
+   "id": "v20",
+   "de": "Doppelmoral",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "double standards",
+   "level": "extra",
+   "group": "Politik",
+   "example_video": {
+    "text": "Wir haben keine Doppelmoral.",
+    "t": 334
+   },
+   "example_new": "Das ist reine Doppelmoral!"
+  },
+  {
+   "id": "v21",
+   "de": "Niederlage",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Niederlagen",
+   "en": "defeat",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "dass die Deutschen irgendwann mal so eine Niederlage erlitten haben",
+    "t": 338
+   },
+   "example_new": "Die Mannschaft hat eine Niederlage erlitten.",
+   "note": "Gegenteil: der Sieg"
+  },
+  {
+   "id": "v22",
+   "de": "Gemeinsamkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gemeinsamkeiten",
+   "en": "something in common",
+   "level": "core",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "eher auf die Gemeinsamkeiten anstatt auf die Unterschiede",
+    "t": 346
+   },
+   "example_new": "Wir haben viele Gemeinsamkeiten.",
+   "note": "gemeinsam"
+  },
+  {
+   "id": "v23",
+   "de": "gespalten",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "divided",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "Die USA sind viel, viel gespaltener",
+    "t": 356
+   },
+   "example_new": "Die Gesellschaft ist gespalten.",
+   "note": "spalten"
+  },
+  {
+   "id": "v24",
+   "de": "Äußeres",
+   "pos": "Nomen (Adj.)",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "appearance, looks",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "dass sie sehr auf ihr Äußeres achten",
+    "t": 367
+   },
+   "example_new": "Er achtet sehr auf sein Äußeres."
+  },
+  {
+   "id": "v25",
+   "de": "Lebensgefühl",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lebensgefühle",
+   "en": "attitude to life, way of life",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "es ist ein anderes Lebensgefühl",
+    "t": 377
+   },
+   "example_new": "Am Meer habe ich ein anderes Lebensgefühl."
+  },
+  {
+   "id": "v26",
+   "de": "Vorurteil",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Vorurteile",
+   "en": "prejudice",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass die Deutschen viele Vorurteile gegen die Amerikaner haben",
+    "t": 452
+   },
+   "example_new": "Wir sollten keine Vorurteile haben.",
+   "note": "Vorurteile gegen + Akk."
+  },
+  {
+   "id": "v27",
+   "de": "Rückmeldung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Rückmeldungen",
+   "en": "feedback",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "wir freuen uns auf eure Rückmeldungen dazu",
+    "t": 522
+   },
+   "example_new": "Danke für deine Rückmeldung!"
+  },
+  {
+   "id": "v28",
+   "de": "verraten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to reveal; to betray",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "werden wir euch später noch verraten",
+    "t": 522
+   },
+   "example_new": "Ich verrate dir ein Geheimnis.",
+   "forms": "verrät – hat verraten"
+  }
+ ],
+ "vocab_map": {
+  "title": "USA und Deutschland",
+  "groups": [
+   {
+    "label": "Eigenschaften",
+    "items": [
+     "locker",
+     "verbissen",
+     "lässig",
+     "gelassen",
+     "die Tiefe",
+     "das Äußere",
+     "das Lebensgefühl"
+    ]
+   },
+   {
+    "label": "Politik und Gesellschaft",
+    "items": [
+     "kontrovers",
+     "die Toleranz",
+     "gemischt",
+     "sich einmischen",
+     "die Doppelmoral",
+     "die Niederlage",
+     "gespalten",
+     "das Vorurteil"
+    ]
+   },
+   {
+    "label": "Vergleich",
+    "items": [
+     "der Unterschied",
+     "die Gemeinsamkeit",
+     "merken",
+     "zusammenwachsen"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "der Gastmoderator",
+     "die Neurowissenschaft",
+     "die Weitläufigkeit",
+     "der Nationalpark",
+     "Geld abheben",
+     "weit ausholen",
+     "die Esskultur",
+     "die Rückmeldung",
+     "verraten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparing cultures: höflicher, gelassener, viel gespaltener",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. Comparing countries: viel / ein bisschen + comparative (viel gespaltener, ein bisschen gelassener), + als: höflicher als die Deutschen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "In den USA ist vieles größer als in Deutschland.",
+    "Die Deutschen sind pünktlicher, die Amerikaner lockerer.",
+    "Berlin ist internationaler als viele andere Städte."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Die USA sind viel, viel gespaltener",
+     "t": 356
+    },
+    {
+     "text": "Amerikaner sind höflicher.",
+     "t": 383
+    },
+    {
+     "text": "Die Deutschen sind, habe ich das Gefühl, ein bisschen gelassener.",
+     "t": 324
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Meinungen relativieren und Vorurteile vermeiden",
+   "title_en": "Qualifying opinions and avoiding stereotypes",
+   "level_note": null,
+   "explanation": "Generalisations ('Die Deutschen sind …', 'Die Amerikaner sind …') easily become stereotypes. German has many ways to soften or qualify: Ich habe das Gefühl, dass … / Habe ich das Gefühl. – Vielleicht, eher, oft, meistens. – Nicht alle … / Es gibt solche und solche. – Das ist schwierig zu sagen. – Ich achte eher auf die Gemeinsamkeiten. – Ich würde (dann doch) sagen, dass …",
+   "table": {
+    "head": [
+     "pauschal",
+     "relativiert"
+    ],
+    "rows": [
+     [
+      "Die Deutschen sind verbissen.",
+      "Deutsche sind oft ein bisschen verbissen, habe ich das Gefühl."
+     ],
+     [
+      "Amerikaner essen schlecht.",
+      "In den USA gibt es vielleicht mehr Fast Food."
+     ],
+     [
+      "Alle Deutschen haben Vorurteile.",
+      "Nicht alle Deutschen haben Vorurteile."
+     ],
+     [
+      "Das ist so.",
+      "Das ist schwierig zu sagen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Die Deutschen sind, habe ich das Gefühl, ein bisschen gelassener.",
+     "t": 324
+    },
+    {
+     "text": "Ich finde das schwierig zu sagen",
+     "t": 283
+    },
+    {
+     "text": "Nicht alle Deutschen haben so viele Vorurteile.",
+     "t": 537
+    }
+   ],
+   "examples_new": [
+    "Ich habe das Gefühl, dass die Leute hier offener sind.",
+    "Viele Amerikaner sind vielleicht höflicher.",
+    "Es gibt solche und solche."
+   ],
+   "pitfall": "Words like oft, eher, vielleicht, meistens and 'habe ich das Gefühl' make a generalisation sound fairer.",
+   "quick_check": [
+    {
+     "q": "Deutsche sind ___ pünktlich. (often)",
+     "a": "oft"
+    },
+    {
+     "q": "___ alle Amerikaner essen Fast Food.",
+     "a": "Nicht"
+    },
+    {
+     "q": "Das ist schwierig zu ___.",
+     "a": "sagen"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "title_en": "Ich hätte es wissen sollen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "To talk about something that did NOT happen in the past (regret, imagined alternatives), use the Konjunktiv II of the past: hätte or wäre + Partizip II. The choice between hätte and wäre follows the Perfekt (haben/sein). Very common: Wenn ich das gewusst hätte, … – Das hätte ich nicht gedacht. – Wie hättet ihr euren Tag verbracht? hätte + infinitive + sollen = should have (Konjunktiv II past with a modal verb): Ich hätte es wissen sollen.",
+   "table": {
+    "head": [
+     "Perfekt (real)",
+     "Konjunktiv II Vergangenheit (unreal)",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich habe es gewusst.",
+      "Wenn ich es gewusst hätte, …",
+      "if I had known"
+     ],
+     [
+      "Ich habe das Ticket gekauft.",
+      "Dann hätte ich mir das Ticket gespart.",
+      "I would have saved"
+     ],
+     [
+      "Es ist teuer gewesen.",
+      "Privat wäre mir das zu teuer gewesen.",
+      "would have been"
+     ],
+     [
+      "Ihr habt den Tag verbracht.",
+      "Wie hättet ihr den Tag verbracht?",
+      "how would you have spent"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich hätte das nicht gedacht.",
+    "Wir hätten früher fragen sollen.",
+    "Das hätte ich gern gewusst."
+   ],
+   "pitfall": "Movement verbs take wäre: Ich wäre gern mitgefahren (not: *hätte mitgefahren*). Don't use würde + Partizip in normal speech: Ich hätte es gemacht (not: *würde es gemacht haben*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich das gewusst ___, wäre ich gekommen.",
+     "a": "hätte"
+    },
+    {
+     "q": "Ich ___ gern länger geblieben. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Das ___ ich nicht gedacht!",
+     "a": "hätte"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich hätte wissen sollen, dass die Deutschen viele Vorurteile gegen die Amerikaner haben.",
+     "t": 452
+    },
+    {
+     "text": "Ich würde dann doch sagen, dass die Deutschen mehr Tiefe haben",
+     "t": 283
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Englische Wörter im Deutschen",
+  "explanation": "Many English words are used in German with German grammar: das Fast Food, die Party (die Partys), der Drive-in, der Melting Pot. They keep a roughly English pronunciation, but Germans often pronounce the final consonant hard and use a German r. Plural of English words ending in -y: -ys (die Partys, die Hobbys).",
+  "items": [
+   {
+    "de": "die Party / die Partys",
+    "note": "plural -ys"
+   },
+   {
+    "de": "das Fast Food",
+    "note": "[ˈfaːstfuːt]"
+   },
+   {
+    "de": "der Drive-in",
+    "note": "[ˈdraɪ̯fɪn]"
+   },
+   {
+    "de": "die Toleranz",
+    "note": "to-le-RANZ"
+   }
+  ],
+  "task": "Sagen Sie: „In den USA gibt es viele Partys, Fast Food und Drive-ins – aber auch viel Toleranz.“"
+ },
+ "real_life": [
+  {
+   "title": "Austauschstudentin",
+   "context": "Eine Amerikanerin und ein Deutscher im Wohnheim. / An American and a German in a dorm.",
+   "lines": [
+    {
+     "speaker": "Kelly",
+     "text": "Was denkst du eigentlich über die USA?"
+    },
+    {
+     "speaker": "Max",
+     "text": "Mir gefallen die Nationalparks und das Gefühl, dass alles möglich ist."
+    },
+    {
+     "speaker": "Kelly",
+     "text": "Und was gefällt dir nicht?"
+    },
+    {
+     "speaker": "Max",
+     "text": "Das ist schwierig zu sagen. Vielleicht, dass die Gesellschaft so gespalten ist. Aber das sind ja nicht alle."
+    },
+    {
+     "speaker": "Kelly",
+     "text": "Ich finde, die Deutschen sind manchmal ein bisschen verbissen."
+    },
+    {
+     "speaker": "Max",
+     "text": "Da hast du wahrscheinlich recht!"
+    }
+   ]
+  },
+  {
+   "title": "Nach der Umfrage",
+   "context": "Zwei Reporter. / Two reporters.",
+   "lines": [
+    {
+     "speaker": "Reporterin",
+     "text": "Die Antworten waren fast alle negativ."
+    },
+    {
+     "speaker": "Kollege",
+     "text": "Das hätte ich nicht gedacht. Ich hätte mehr positive Antworten erwartet."
+    },
+    {
+     "speaker": "Reporterin",
+     "text": "Wir sollten eine Nachfolge machen und auf die Gemeinsamkeiten schauen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Vorurteil",
+     "prejudice"
+    ],
+    [
+     "der Unterschied",
+     "difference"
+    ],
+    [
+     "die Gemeinsamkeit",
+     "similarity"
+    ],
+    [
+     "verbissen",
+     "dogged"
+    ],
+    [
+     "gespalten",
+     "divided"
+    ],
+    [
+     "sich einmischen",
+     "to interfere"
+    ],
+    [
+     "die Niederlage",
+     "defeat"
+    ],
+    [
+     "locker",
+     "relaxed"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "USA",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was gefällt Person 5 an den USA?",
+     "options": [
+      "das Gefühl der Freiheit",
+      "das Eis",
+      "die Politik"
+     ],
+     "answer": 0,
+     "explain": "„Das Gefühl der Freiheit.“",
+     "t": 102
+    },
+    {
+     "q": "Was gefällt Person 10 am wenigsten?",
+     "options": [
+      "die Kriegsmentalität",
+      "das Essen",
+      "die Natur"
+     ],
+     "answer": 0,
+     "explain": "„Ihre Kriegsmentalität.“",
+     "t": 174
+    },
+    {
+     "q": "Was sagt Person 15 über die Deutschen?",
+     "options": [
+      "Sie sind oft sehr verbissen.",
+      "Sie sind sehr locker.",
+      "Sie feiern viel."
+     ],
+     "answer": 0,
+     "explain": "„Deutsche sind oft sehr verbissen.“",
+     "t": 260
+    },
+    {
+     "q": "Was sagt Person 22?",
+     "options": [
+      "Die USA sind gespaltener.",
+      "Die USA sind kleiner.",
+      "Die USA sind langweilig."
+     ],
+     "answer": 0,
+     "explain": "„Die USA sind viel, viel gespaltener …“",
+     "t": 356
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Moderatorin ist heute krank.",
+     "answer": true,
+     "explain": "„Ich bin heute ein bisschen krank …“",
+     "t": 0
+    },
+    {
+     "q": "Amy studiert Medizin.",
+     "answer": false,
+     "explain": "„Ich studiere Neurowissenschaft …“",
+     "t": 18
+    },
+    {
+     "q": "Person 24 findet Amerikaner höflicher.",
+     "answer": true,
+     "explain": "„Amerikaner sind höflicher.“",
+     "t": 383
+    },
+    {
+     "q": "Amy sagt, alle Deutschen waren unfreundlich.",
+     "answer": false,
+     "explain": "„Nein, nicht alle.“",
+     "t": 504
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Komparativ",
+   "instruction_de": "Ergänzen Sie den Komparativ.",
+   "instruction_en": "Fill in the comparative.",
+   "items": [
+    {
+     "q": "Amerikaner sind ___. (höflich)",
+     "answers": [
+      "höflicher"
+     ],
+     "explain": "-er."
+    },
+    {
+     "q": "Die Deutschen sind ein bisschen ___. (gelassen)",
+     "answers": [
+      "gelassener"
+     ],
+     "explain": "-er."
+    },
+    {
+     "q": "Die USA sind viel ___. (gespalten)",
+     "answers": [
+      "gespaltener"
+     ],
+     "explain": "-er."
+    },
+    {
+     "q": "Die Leute leben ___. (locker)",
+     "answers": [
+      "lockerer"
+     ],
+     "explain": "-er."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Relativieren",
+   "instruction_de": "Ergänzen Sie oft, nicht, Gefühl oder schwierig.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Deutsche sind ___ sehr verbissen.",
+     "answers": [
+      "oft"
+     ],
+     "explain": "oft = nicht immer."
+    },
+    {
+     "q": "___ alle Deutschen haben Vorurteile.",
+     "answers": [
+      "Nicht"
+     ],
+     "explain": "nicht alle."
+    },
+    {
+     "q": "Ich habe das ___, dass sie gelassener sind.",
+     "answers": [
+      "Gefühl"
+     ],
+     "explain": "Ich habe das Gefühl, dass …"
+    },
+    {
+     "q": "Das ist ___ zu sagen.",
+     "answers": [
+      "schwierig"
+     ],
+     "explain": "schwierig zu sagen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Ich hätte … sollen",
+   "instruction_de": "Ergänzen Sie hätte oder sollen.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich ___ das wissen sollen.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "hätte + Inf. + sollen."
+    },
+    {
+     "q": "Wir hätten früher fragen ___.",
+     "answers": [
+      "sollen"
+     ],
+     "explain": "Modalverb am Ende: sollen."
+    },
+    {
+     "q": "Das ___ ich nicht gedacht.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "Konj. II Vergangenheit."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "am meisten",
+      "Was",
+      "an den USA?",
+      "gefällt Ihnen"
+     ],
+     "answer": "Was gefällt Ihnen am meisten an den USA?",
+     "alt": []
+    },
+    {
+     "words": [
+      "Vorurteile.",
+      "Viele",
+      "haben",
+      "Deutsche"
+     ],
+     "answer": "Viele Deutsche haben Vorurteile.",
+     "alt": []
+    },
+    {
+     "words": [
+      "wissen sollen.",
+      "Ich",
+      "das",
+      "hätte"
+     ],
+     "answer": "Ich hätte das wissen sollen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "den Unterschied",
+      "Ich",
+      "gemerkt.",
+      "habe"
+     ],
+     "answer": "Ich habe den Unterschied gemerkt.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Ich will jetzt nicht weit ausholen.“",
+     "options": [
+      "Ich will es kurz erklären.",
+      "Ich will weit reisen.",
+      "Ich will nicht schlagen."
+     ],
+     "answer": 0,
+     "explain": "= nicht lange erklären.",
+     "t": 174
+    },
+    {
+     "q": "„Möchtegern-Weltpolizei“",
+     "options": [
+      "jemand, der gern die Welt kontrollieren möchte",
+      "eine echte Polizei",
+      "ein Polizeifilm"
+     ],
+     "answer": 0,
+     "explain": "Möchtegern = will etwas sein, ist es aber nicht.",
+     "t": 174
+    },
+    {
+     "q": "„Wir haben keine Doppelmoral.“",
+     "options": [
+      "Wir haben nicht zwei verschiedene Standards.",
+      "Wir haben keine Moral.",
+      "Wir sind sehr moralisch."
+     ],
+     "answer": 0,
+     "explain": "Doppelmoral = unterschiedliche Regeln für sich und andere.",
+     "t": 334
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Zwei Kulturen",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Vergleichen Sie Ihr Land mit Deutschland oder den USA. Benutzen Sie Komparative und relativieren Sie Ihre Aussagen.",
+   "instruction_en": "Write 80–100 words comparing two cultures fairly.",
+   "items": [
+    {
+     "q": "Unterschiede – Gemeinsamkeiten – relativieren"
+    }
+   ],
+   "model": "Ich komme aus Kanada und lebe seit einem Jahr in Leipzig. Es ist schwierig, die beiden Länder zu vergleichen, weil es überall solche und solche gibt. Ich habe aber das Gefühl, dass die Deutschen oft direkter sind. In Kanada sind die Leute vielleicht etwas höflicher, aber manchmal auch oberflächlicher. Die Deutschen sind meistens pünktlicher, die Kanadier lockerer. Was mich überrascht hat: In Deutschland gibt es eine reiche Esskultur mit vielen regionalen Gerichten. Insgesamt sehe ich aber mehr Gemeinsamkeiten als Unterschiede. Ich hätte vorher nicht gedacht, dass ich mich hier so schnell wohlfühle."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Fair vergleichen: Diskutieren Sie zu zweit über zwei Länder. Jede pauschale Aussage muss relativiert werden. / Compare fairly.",
+  "prep": [
+   "Was gefällt dir an Land X?",
+   "Was ist der größte Unterschied?",
+   "Welche Gemeinsamkeiten gibt es?"
+  ],
+  "starters": [
+   "Ich habe das Gefühl, dass …",
+   "Das ist schwierig zu sagen.",
+   "Nicht alle …",
+   "Vielleicht sind … ein bisschen …er",
+   "Ich achte eher auf die Gemeinsamkeiten."
+  ],
+  "checklist": [
+   "I used comparatives.",
+   "I qualified every generalisation.",
+   "I named similarities.",
+   "I reacted politely to the other opinion."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Komparativ von „höflich“?",
+    "a": "höflicher"
+   },
+   {
+    "q": "Gegenteil von „Unterschied“?",
+    "a": "Gemeinsamkeit"
+   },
+   {
+    "q": "Ich ___ es wissen sollen.",
+    "a": "hätte"
+   },
+   {
+    "q": "Was ist ein Vorurteil?",
+    "a": "eine feste Meinung ohne Erfahrung"
+   },
+   {
+    "q": "Gegenteil von „Niederlage“?",
+    "a": "Sieg"
+   },
+   {
+    "q": "Was bedeutet „gespalten“?",
+    "a": "in zwei Teile geteilt"
+   }
+  ],
+  "can_do": [
+   "I can compare cultures.",
+   "I can qualify opinions.",
+   "I can talk about prejudices.",
+   "I can use 'Ich hätte … sollen'."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was gefällt Ihnen an den USA oder einem anderen Land?",
+   "Welche Vorurteile gibt es über Ihr Land?",
+   "Was ist der größte Unterschied zwischen Ihrem Land und Deutschland?",
+   "Worauf achten Sie mehr: Unterschiede oder Gemeinsamkeiten?"
+  ]
+ },
+ "culture_note": {
+  "title": "Deutschland und die USA",
+  "text": "After the Second World War, the USA played a central role in West Germany: the Marshall Plan helped to rebuild the economy, the Berlin Airlift of 1948/49 supplied West Berlin, and many US soldiers were stationed in Germany for decades. American films, music and fast food have shaped German everyday life. At the same time, German views of the USA are mixed: many Germans admire American nature, openness and optimism, but are critical of US foreign policy, military interventions and social inequality. Surveys show that opinions change considerably depending on who is president."
+ }
+}

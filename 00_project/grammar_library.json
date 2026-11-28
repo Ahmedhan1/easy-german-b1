@@ -5526,5 +5526,56 @@
    }
   ],
   "first_ep": 76
+ },
+ "vorurteile_ausdruecken": {
+  "title_de": "Meinungen relativieren und Vorurteile vermeiden",
+  "title_en": "Qualifying opinions and avoiding stereotypes",
+  "level_note": null,
+  "explanation": "Generalisations ('Die Deutschen sind …', 'Die Amerikaner sind …') easily become stereotypes. German has many ways to soften or qualify: Ich habe das Gefühl, dass … / Habe ich das Gefühl. – Vielleicht, eher, oft, meistens. – Nicht alle … / Es gibt solche und solche. – Das ist schwierig zu sagen. – Ich achte eher auf die Gemeinsamkeiten. – Ich würde (dann doch) sagen, dass …",
+  "table": {
+   "head": [
+    "pauschal",
+    "relativiert"
+   ],
+   "rows": [
+    [
+     "Die Deutschen sind verbissen.",
+     "Deutsche sind oft ein bisschen verbissen, habe ich das Gefühl."
+    ],
+    [
+     "Amerikaner essen schlecht.",
+     "In den USA gibt es vielleicht mehr Fast Food."
+    ],
+    [
+     "Alle Deutschen haben Vorurteile.",
+     "Nicht alle Deutschen haben Vorurteile."
+    ],
+    [
+     "Das ist so.",
+     "Das ist schwierig zu sagen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe das Gefühl, dass die Leute hier offener sind.",
+   "Viele Amerikaner sind vielleicht höflicher.",
+   "Es gibt solche und solche."
+  ],
+  "pitfall": "Words like oft, eher, vielleicht, meistens and 'habe ich das Gefühl' make a generalisation sound fairer.",
+  "quick_check": [
+   {
+    "q": "Deutsche sind ___ pünktlich. (often)",
+    "a": "oft"
+   },
+   {
+    "q": "___ alle Amerikaner essen Fast Food.",
+    "a": "Nicht"
+   },
+   {
+    "q": "Das ist schwierig zu ___.",
+    "a": "sagen"
+   }
+  ],
+  "first_ep": 77
  }
 }
