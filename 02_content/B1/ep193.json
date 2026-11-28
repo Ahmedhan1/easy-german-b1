@@ -1,0 +1,1780 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 193,
+ "video_id": "g_h1DtGIAfQ",
+ "video_title": "Do Germans Like to Work? | Easy German 636",
+ "duration_s": 838,
+ "title_de": "Arbeiten Deutsche gern?",
+ "title_en": "Do Germans like to work?",
+ "hook": "Do Berliners like going to work? A lawyer at the pension insurance, a future teacher, a 73-year-old ex-fitter from the GDR, a nurse turned saleswoman – and what they would do if they never had to work again.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über meine Arbeit und meinen Beruf.",
+   "en": "I talk about my work and profession."
+  },
+  {
+   "de": "Ich beschreibe die Rolle der Arbeit in meinem Leben.",
+   "en": "I describe the role of work in my life."
+  },
+  {
+   "de": "Ich spreche über hypothetische Situationen.",
+   "en": "I talk about hypothetical situations."
+  },
+  {
+   "de": "Ich benutze den doppelten Infinitiv mit hätte.",
+   "en": "I use the double infinitive with hätte."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Beruf beschreiben",
+   "Hypothesen formulieren",
+   "Erwartungen äußern"
+  ],
+  "wortschatz": [
+   "Arbeit",
+   "Berufe",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "Konjunktiv II: wäre, würde, könnte"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Arbeit in Deutschland",
+  "film": "Do Germans Like to Work?"
+ },
+ "meet_episode": {
+  "intro": "Janusch asks people in Berlin whether they like their job and what they would do if they didn't have to work.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Do you like your job (or studies)?",
+   "What role does work play in your life?",
+   "What would you do if you didn't have to work?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Does Janusch feel like working?",
+     "options": [
+      "Not really",
+      "Very much",
+      "Only on Mondays"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do most people say?",
+     "options": [
+      "They like their work if it's meaningful and the people are nice",
+      "They hate work",
+      "They want to stop working"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What would many people do without work?",
+     "options": [
+      "Travel, read, hobbies and social projects",
+      "Nothing at all",
+      "Watch TV all day"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where does the woman from Vienna work now?",
+     "options": [
+      "At the city of Vienna, communications",
+      "At a bank",
+      "At a school"
+     ],
+     "answer": 0,
+     "t": 51
+    },
+    {
+     "q": "How old is the pensioner?",
+     "options": [
+      "Almost 73",
+      "65",
+      "80"
+     ],
+     "answer": 0,
+     "t": 164
+    },
+    {
+     "q": "What training is one young woman doing?",
+     "options": [
+      "Event management assistant",
+      "Nurse",
+      "Cook"
+     ],
+     "answer": 0,
+     "t": 229
+    },
+    {
+     "q": "What did the former nurse do next?",
+     "options": [
+      "Customer service at a stove shop",
+      "Open a café",
+      "Retire"
+     ],
+     "answer": 0,
+     "t": 251
+    },
+    {
+     "q": "Where is one woman building a youth centre?",
+     "options": [
+      "In Gambia",
+      "In Berlin",
+      "In Brazil"
+     ],
+     "answer": 0,
+     "t": 627
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, hast du Lust auf Arbeiten?"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Janusch",
+   "text": "Eher nicht."
+  },
+  {
+   "id": "s003",
+   "t": 7,
+   "speaker": "Cari",
+   "text": "Wir sprechen heute mit Menschen hier in Berlin darüber, ob sie ihre Arbeit mögen und was sie machen würden, wenn sie nicht mehr arbeiten müssten. Du musst aber noch arbeiten, Janusch. Für unsere Zuschauer gehst du jetzt wieder los."
+  },
+  {
+   "id": "s004",
+   "t": 25,
+   "speaker": "Janusch",
+   "text": "Ja, gerne. Los geht's!"
+  },
+  {
+   "id": "s005",
+   "t": 29,
+   "speaker": "Janusch",
+   "text": "Gehst du gern arbeiten?"
+  },
+  {
+   "id": "s006",
+   "t": 41,
+   "speaker": "Passant/in",
+   "text": "Ja, ich gehe tatsächlich gerne arbeiten, aber erst seit einem Jahr. Vorher war es mühsam, aber jetzt habe ich meinen Job gewechselt, und es geht."
+  },
+  {
+   "id": "s007",
+   "t": 48,
+   "speaker": "Janusch",
+   "text": "Was ist das für ein Job, und welchen Job hattest du davor?"
+  },
+  {
+   "id": "s008",
+   "t": 51,
+   "speaker": "Passant/in",
+   "text": "Vorher war ich Onlineredakteurin, und jetzt arbeite ich bei der Stadt Wien in der Kommunikationsabteilung. Das macht Spaß."
+  },
+  {
+   "id": "s009",
+   "t": 60,
+   "speaker": "Janusch",
+   "text": "Und ihr kommt beide aus Wien?"
+  },
+  {
+   "id": "s010",
+   "t": 62,
+   "speaker": "Passant/in",
+   "text": "Genau, ich bin Wienerin."
+  },
+  {
+   "id": "s011",
+   "t": 64,
+   "speaker": "Janusch",
+   "text": "Gehst du gern arbeiten?"
+  },
+  {
+   "id": "s012",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Schon, ja."
+  },
+  {
+   "id": "s013",
+   "t": 67,
+   "speaker": "Janusch",
+   "text": "Was ist dein Job?"
+  },
+  {
+   "id": "s014",
+   "t": 71,
+   "speaker": "Passant/in",
+   "text": "Ich bin Rechtsberater bei der Rentenversicherung."
+  },
+  {
+   "id": "s015",
+   "t": 75,
+   "speaker": "Janusch",
+   "text": "Oh, wie spannend! Warum magst du deinen Job?"
+  },
+  {
+   "id": "s016",
+   "t": 80,
+   "speaker": "Passant/in",
+   "text": "Weil er Spaß macht, weil ich das studiert habe und weil es ein guter Job ist. Ein sicherer Job."
+  },
+  {
+   "id": "s017",
+   "t": 90,
+   "speaker": "Passant/in",
+   "text": "Ja, weil ich einen Job gefunden habe, den ich seit siebeneinhalb Jahren mache. Ich habe Kundenkontakt, ich habe Sozialkontakt, und dadurch finde ich auch Freunde. Es ist ein super Job."
+  },
+  {
+   "id": "s018",
+   "t": 109,
+   "speaker": "Passant/in",
+   "text": "Im Moment studiere ich noch, aber bald arbeite ich als Lehrerin."
+  },
+  {
+   "id": "s019",
+   "t": 114,
+   "speaker": "Janusch",
+   "text": "Und wie stellst du dir diesen Beruf vor? Welche Erwartungen hast du?"
+  },
+  {
+   "id": "s020",
+   "t": 120,
+   "speaker": "Passant/in",
+   "text": "Ich freue mich darauf, den Kindern etwas zu vermitteln. Ich unterrichte Französisch und Sport. Ich freue mich, ihnen eine Fremdsprache beizubringen, aber auch, ihnen im Sport etwas fürs Leben mitzugeben, weil Bewegung wichtig ist."
+  },
+  {
+   "id": "s021",
+   "t": 141,
+   "speaker": "Passant/in",
+   "text": "Na ja, manchmal ja, manchmal habe ich weniger Lust."
+  },
+  {
+   "id": "s022",
+   "t": 145,
+   "speaker": "Janusch",
+   "text": "Was machst du? Kellner?"
+  },
+  {
+   "id": "s023",
+   "t": 148,
+   "speaker": "Passant/in",
+   "text": "Ja, es ist ein guter Job, aber man wird langsam alt."
+  },
+  {
+   "id": "s024",
+   "t": 154,
+   "speaker": "Janusch",
+   "text": "Und manchmal gibt's Stress, kann ich mir vorstellen."
+  },
+  {
+   "id": "s025",
+   "t": 159,
+   "speaker": "Passant/in",
+   "text": "Nicht bei mir, aber bei uns.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 162,
+   "speaker": "Janusch",
+   "text": "Gehen Sie gern arbeiten?"
+  },
+  {
+   "id": "s027",
+   "t": 164,
+   "speaker": "Passant/in",
+   "text": "Ich bin schon lange Rentner. Ich werde jetzt 73, da muss ich nicht mehr arbeiten. Wissen Sie, was mein erster Beruf war? Ich war Monteur für Bergbauaggregate. Da müssten Sie mal die von heute hinschicken, die mit den langen Fingernägeln, die nicht mal wissen, wie man richtig eine Butterstulle schmiert.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 182,
+   "speaker": "Passant/in",
+   "text": "Dann bin ich 1971 nach Bernau gekommen, weil ich dann bei der Militärbautechnik war, aber als Zivilbeschäftigter."
+  },
+  {
+   "id": "s029",
+   "t": 196,
+   "speaker": "Janusch",
+   "text": "Das war damals noch in der DDR?"
+  },
+  {
+   "id": "s030",
+   "t": 200,
+   "speaker": "Passant/in",
+   "text": "Na, wenn ich sage 1971, junger Mann, dann ist das natürlich die DDR!"
+  },
+  {
+   "id": "s031",
+   "t": 204,
+   "speaker": "Janusch",
+   "text": "Entschuldigung!"
+  },
+  {
+   "id": "s032",
+   "t": 207,
+   "speaker": "Passant/in",
+   "text": "Ich gehe gern arbeiten, wenn es mir gut geht, wenn ich gut drauf bin, weil ich eine neue Ausbildung angefangen habe, und die macht mir sehr viel Spaß, mit tollen Leuten, in einer schönen Umgebung, für eine tolle Sache."
+  },
+  {
+   "id": "s033",
+   "t": 226,
+   "speaker": "Janusch",
+   "text": "Und was ist das für eine Ausbildung?"
+  },
+  {
+   "id": "s034",
+   "t": 229,
+   "speaker": "Passant/in",
+   "text": "Ich mache eine Ausbildung zur Veranstaltungskauffrau in einem Theater für modernen Zirkus, und zurzeit arbeite ich dort in der Gastronomie.",
+   "flag": "unclear",
+   "note": "Theatre name omitted"
+  },
+  {
+   "id": "s035",
+   "t": 251,
+   "speaker": "Passant/in",
+   "text": "Das ist eine interessante Frage. Ich habe jahrelang als Krankenschwester gearbeitet, und jetzt arbeite ich tatsächlich nicht mehr als Krankenschwester, sondern in der Kundenbetreuung eines großen Ofenhauses.",
+   "flag": "unclear",
+   "note": "Company name generalised"
+  },
+  {
+   "id": "s036",
+   "t": 266,
+   "speaker": "Janusch",
+   "text": "Ah, toll! Das heißt, du hast dich noch nie in deinem Leben gelangweilt, sozusagen."
+  },
+  {
+   "id": "s037",
+   "t": 270,
+   "speaker": "Passant/in",
+   "text": "Keine Zeit dafür. Ich lebe jetzt in der Natur und genieße mein Leben."
+  },
+  {
+   "id": "s038",
+   "t": 283,
+   "speaker": "Passant/in",
+   "text": "Ja, wenn es eine schöne Arbeit ist und die Leute nett sind, dann gehe ich da gerne hin. Gerade arbeite ich in der Grundschule, und das macht mit den Kindern auf jeden Fall Spaß."
+  },
+  {
+   "id": "s039",
+   "t": 303,
+   "speaker": "Passant/in",
+   "text": "Ich arbeite im Grafikdesign und mache Plakate und Videos."
+  },
+  {
+   "id": "s040",
+   "t": 310,
+   "speaker": "Janusch",
+   "text": "Gehen Sie gerne arbeiten?"
+  },
+  {
+   "id": "s041",
+   "t": 313,
+   "speaker": "Passant/in",
+   "text": "Ja, ich gehe gerne arbeiten. Ich bin Architektin, und mir macht meine Arbeit sehr viel Spaß."
+  },
+  {
+   "id": "s042",
+   "t": 323,
+   "speaker": "Janusch",
+   "text": "Gibt es nicht immer Stress?"
+  },
+  {
+   "id": "s043",
+   "t": 327,
+   "speaker": "Passant/in",
+   "text": "Selten. Wenn es Stress gibt, dann macht es keinen Spaß."
+  },
+  {
+   "id": "s044",
+   "t": 335,
+   "speaker": "Passant/in",
+   "text": "Geht so. Im Moment habe ich keine feste Arbeit. Ich habe Menschenrechte studiert und arbeite in verschiedenen Projekten, aber meistens ehrenamtlich. Es werden immer wieder Gelder gekürzt.",
+   "flag": "unclear",
+   "note": "Political remarks shortened"
+  },
+  {
+   "id": "s045",
+   "t": 367,
+   "speaker": "Janusch",
+   "text": "Welche Rolle spielt der Job in deinem Leben?"
+  },
+  {
+   "id": "s046",
+   "t": 450,
+   "speaker": "Passant/in",
+   "text": "Eine sehr große. Er nimmt viel Zeit in Anspruch, und man lernt Leute kennen."
+  },
+  {
+   "id": "s047",
+   "t": 461,
+   "speaker": "Passant/in",
+   "text": "Ich bin unter der Woche natürlich 90 Prozent der Zeit in diesem Job, und er ist mittlerweile mein zweites Zuhause geworden. Ein sehr gemütliches. Unser Shop sieht tatsächlich aus wie ein Wohnzimmer."
+  },
+  {
+   "id": "s048",
+   "t": 476,
+   "speaker": "Passant/in",
+   "text": "Gerade nicht so eine große Rolle, weil es nur eine Zwischenphase ist. Ich suche noch etwas in dem Bereich, den ich studiert habe."
+  },
+  {
+   "id": "s049",
+   "t": 485,
+   "speaker": "Janusch",
+   "text": "Und was ist dein Traum, als Arbeit?"
+  },
+  {
+   "id": "s050",
+   "t": 491,
+   "speaker": "Passant/in",
+   "text": "Ich würde gerne eher in die medienpädagogische Richtung gehen."
+  },
+  {
+   "id": "s051",
+   "t": 499,
+   "speaker": "Passant/in",
+   "text": "Ich habe lange für meinen Beruf gekämpft, dafür, dass ich ihn erlernen durfte und jetzt darin praktizieren kann, und deswegen ist er für mich sehr bedeutend."
+  },
+  {
+   "id": "s052",
+   "t": 509,
+   "speaker": "Janusch",
+   "text": "Welche Rolle spielt die Ausbildung jetzt in deinem Leben? Was verändert sich?"
+  },
+  {
+   "id": "s053",
+   "t": 522,
+   "speaker": "Passant/in",
+   "text": "Zurzeit verändert sich sehr viel, weil es ein 40-Stunden-Job ist. Das heißt, ich bin wirklich sehr beschäftigt. Trotzdem macht es Spaß, viele neue Sachen zu lernen, und ich hoffe, dass ich irgendwann meine eigenen Veranstaltungen planen kann."
+  },
+  {
+   "id": "s054",
+   "t": 537,
+   "speaker": "Janusch",
+   "text": "Und welche Rolle hat der neue Job jetzt in deinem Leben? Was hat sich verändert?"
+  },
+  {
+   "id": "s055",
+   "t": 543,
+   "speaker": "Passant/in",
+   "text": "Ich habe nicht mehr ganz so viel Verantwortung, und ich habe mehr Ruhe. Es ist schon eine andere Lebensqualität. Es ist ein wunderschön dekoriertes Haus, und wir verkaufen da Öfen, Deko und Möbel, und wir bauen auch selbst Öfen."
+  },
+  {
+   "id": "s056",
+   "t": 575,
+   "speaker": "Janusch",
+   "text": "Und jetzt angenommen, Sie hätten nicht arbeiten müssen. Sie hätten im Lotto gewonnen oder jemand Reiches kennengelernt, wie auch immer. Wie würden Sie Ihr Leben dann organisieren? Womit würden Sie sich beschäftigen?"
+  },
+  {
+   "id": "s057",
+   "t": 598,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, dann würde ich eine Firma gründen."
+  },
+  {
+   "id": "s058",
+   "t": 602,
+   "speaker": "Janusch",
+   "text": "Noch mehr Stress!"
+  },
+  {
+   "id": "s059",
+   "t": 604,
+   "speaker": "Passant/in",
+   "text": "Ich würde genauso viel arbeiten, aber ich hätte noch Leute, die für mich arbeiten. Ich glaube, ich hätte dann eine Kreativagentur."
+  },
+  {
+   "id": "s060",
+   "t": 615,
+   "speaker": "Janusch",
+   "text": "Stell dir vor, du hast genug Geld, als ob du arbeiten würdest, aber du müsstest nicht arbeiten. Wie würdest du dein Leben dann frei gestalten?"
+  },
+  {
+   "id": "s061",
+   "t": 627,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, ich würde weiterhin soziale Projekte umsetzen. Momentan bin ich mit meinem Projektpartner in Gambia dabei, ein Jugendzentrum zu errichten, und wenn ich viel Geld hätte, könnte ich das leichter umsetzen."
+  },
+  {
+   "id": "s062",
+   "t": 641,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, gar nicht zu arbeiten finde ich nicht so schön. Man kann ja eine Arbeit machen, die einem gefällt und Spaß macht."
+  },
+  {
+   "id": "s063",
+   "t": 648,
+   "speaker": "Janusch",
+   "text": "Was wäre dein Lebensprojekt, wenn du nicht arbeiten müsstest? Wie würdest du dich nicht langweilen?"
+  },
+  {
+   "id": "s064",
+   "t": 657,
+   "speaker": "Passant/in",
+   "text": "Ich würde auf jeden Fall sehr viel lesen, weil das gerade sehr zu kurz kommt. Ich tätowiere hobbymäßig und würde das auf jeden Fall deutlich vergrößern, mich viel mit meinen Freunden treffen, rausgehen, vielleicht auch reisen, wenn ich das Geld habe."
+  },
+  {
+   "id": "s065",
+   "t": 677,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, wenn man nicht arbeiten geht, muss man sich sehr gezielt selbst eine Routine aufbauen. Ich würde trotzdem immer zur selben Uhrzeit aufstehen. Auch wenn ich einen Tag frei habe, mache ich das so. Und man befasst sich dann mit seinen Leidenschaften, man baut Fähigkeiten weiter aus: Sauerteig ansetzen, Marmelade einkochen, mehr über Naturkunde erfahren, mehr über Pilze und Pilzheilkunde. Das ist natürlich auch zeitfüllend."
+  },
+  {
+   "id": "s066",
+   "t": 717,
+   "speaker": "Passant/in",
+   "text": "Viel um die Welt reisen, andere Länder kennenlernen und einfach nur die Welt erkunden."
+  },
+  {
+   "id": "s067",
+   "t": 722,
+   "speaker": "Janusch",
+   "text": "Und machst du das jetzt schon im Urlaub?"
+  },
+  {
+   "id": "s068",
+   "t": 725,
+   "speaker": "Passant/in",
+   "text": "Ja, sehr gerne. Nach Brasilien, zum Beispiel."
+  },
+  {
+   "id": "s069",
+   "t": 729,
+   "speaker": "Passant/in",
+   "text": "Ich würde vielleicht tatsächlich versuchen, in meinem Berufsfeld zu bleiben und mein Wissen ehrenamtlich einzubringen. Man könnte Wohngruppen helfen oder Gemeinschaften mit aufbauen."
+  },
+  {
+   "id": "s070",
+   "t": 746,
+   "speaker": "Passant/in",
+   "text": "Ich will schon arbeiten, aber wahrscheinlich würde ich dann viel Zeit mit meinen Hobbys verbringen, mit Sport, mit Reisen, mit Französisch."
+  },
+  {
+   "id": "s071",
+   "t": 756,
+   "speaker": "Passant/in",
+   "text": "Auf dem Land steht ja vieles an. Man hat einen Garten, man ist draußen in der Natur, man hat Hobbys, Fotografie, Musik. Familie und Menschen um einen herum sind ganz wichtig. Und reisen, solange es geht."
+  },
+  {
+   "id": "s072",
+   "t": 774,
+   "speaker": "Janusch",
+   "text": "Aber wäre dein Leben dann wesentlich besser?"
+  },
+  {
+   "id": "s073",
+   "t": 781,
+   "speaker": "Passant/in",
+   "text": "Ich muss sagen, ich habe gerade ein ganz tolles Leben. Ich kann nicht meckern. Ich habe es geschafft, den Sprung zu machen, und habe mir jetzt ein schönes Leben kreiert."
+  },
+  {
+   "id": "s074",
+   "t": 794,
+   "speaker": "Cari",
+   "text": "Jetzt seid ihr dran: Mögt ihr eure Arbeit, und was würdet ihr tun, wenn ihr nicht mehr arbeiten müsstet? Schreibt uns mal einen Kommentar. Und Janusch, was würdest du machen, wenn du nicht mehr Easy German moderieren müsstest?"
+  },
+  {
+   "id": "s075",
+   "t": 810,
+   "speaker": "Janusch",
+   "text": "Ich glaube, ich würde weiter umsonst bei Easy German arbeiten."
+  },
+  {
+   "id": "s076",
+   "t": 816,
+   "speaker": "Cari",
+   "text": "Das ist gut, weil wir dich hier noch sehr lange brauchen, und ich brauche Easy German noch sehr lange. Danke fürs Zusehen und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 373,
+   "asr": "Sponsor: streaming app",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:13–07:25) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 822,
+   "asr": "Outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:42–13:58) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about work. Passers-by are not named. A company name and a theatre name are generalised; a partisan political comment about government spending is shortened. The sponsor segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 41,
+   "asr": "du lagst über sie?",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "high"
+  },
+  {
+   "t": 80,
+   "asr": "guter drop",
+   "edited": "guter Job",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 171,
+   "asr": "ich rate für bergbauaggregate",
+   "edited": "Ich war Monteur für Bergbauaggregate",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 229,
+   "asr": "im chamon",
+   "edited": "in einem Theater für modernen Zirkus",
+   "reason": "Business name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 259,
+   "asr": "im größten ofenhaus in deutschland",
+   "edited": "eines großen Ofenhauses",
+   "reason": "Company generalised",
+   "confidence": "medium"
+  },
+  {
+   "t": 347,
+   "asr": "(human rights / armaments)",
+   "edited": "(shortened)",
+   "reason": "Political remark shortened (neutrality)",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Lust haben auf",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to feel like",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Janusch, hast du Lust auf Arbeiten?",
+    "t": 0
+   },
+   "example_new": "Ich habe Lust auf Pizza."
+  },
+  {
+   "id": "v02",
+   "de": "mühsam",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "arduous, tiresome",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Vorher war es mühsam",
+    "t": 41
+   },
+   "example_new": "Die Suche war mühsam."
+  },
+  {
+   "id": "v03",
+   "de": "Kommunikationsabteilung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Kommunikationsabteilungen",
+   "en": "communications department",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "in der Kommunikationsabteilung",
+    "t": 51
+   },
+   "example_new": "Sie arbeitet in der Kommunikationsabteilung."
+  },
+  {
+   "id": "v04",
+   "de": "Rentenversicherung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Rentenversicherungen",
+   "en": "pension insurance",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich bin Rechtsberater bei der Rentenversicherung.",
+    "t": 71
+   },
+   "example_new": "Die Rentenversicherung schickt jedes Jahr einen Brief."
+  },
+  {
+   "id": "v05",
+   "de": "Kundenkontakt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "customer contact",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe Kundenkontakt",
+    "t": 90
+   },
+   "example_new": "Im Job habe ich viel Kundenkontakt."
+  },
+  {
+   "id": "v06",
+   "de": "vermitteln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to convey, to teach",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "den Kindern etwas zu vermitteln",
+    "t": 120
+   },
+   "example_new": "Lehrer vermitteln Wissen.",
+   "forms": "vermittelt – hat vermittelt"
+  },
+  {
+   "id": "v07",
+   "de": "beibringen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to teach",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "ihnen eine Fremdsprache beizubringen",
+    "t": 120
+   },
+   "example_new": "Kannst du mir Gitarre beibringen?",
+   "forms": "bringt bei – hat beigebracht"
+  },
+  {
+   "id": "v08",
+   "de": "Rentner",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Rentner",
+   "en": "pensioner",
+   "level": "core",
+   "group": "Alter",
+   "example_video": {
+    "text": "Ich bin schon lange Rentner.",
+    "t": 164
+   },
+   "example_new": "Mein Opa ist Rentner."
+  },
+  {
+   "id": "v09",
+   "de": "Zivilbeschäftigte",
+   "pos": "Nomen",
+   "article": "der/die",
+   "plural": "die Zivilbeschäftigten",
+   "en": "civilian employee",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "aber als Zivilbeschäftigter",
+    "t": 182
+   },
+   "example_new": "Er war Zivilbeschäftigter bei der Armee."
+  },
+  {
+   "id": "v10",
+   "de": "Veranstaltungskauffrau",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Veranstaltungskauffrauen",
+   "en": "event management assistant (f.)",
+   "level": "extra",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Ich mache eine Ausbildung zur Veranstaltungskauffrau",
+    "t": 229
+   },
+   "example_new": "Sie arbeitet als Veranstaltungskauffrau."
+  },
+  {
+   "id": "v11",
+   "de": "Krankenschwester",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Krankenschwestern",
+   "en": "nurse (f.)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Ich habe jahrelang als Krankenschwester gearbeitet",
+    "t": 251
+   },
+   "example_new": "Die Krankenschwester misst Fieber."
+  },
+  {
+   "id": "v12",
+   "de": "Kundenbetreuung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "customer service",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "in der Kundenbetreuung",
+    "t": 251
+   },
+   "example_new": "Rufen Sie unsere Kundenbetreuung an."
+  },
+  {
+   "id": "v13",
+   "de": "Architektin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Architektinnen",
+   "en": "architect (f.)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Ich bin Architektin",
+    "t": 313
+   },
+   "example_new": "Der Architekt plant das Haus."
+  },
+  {
+   "id": "v14",
+   "de": "Zwischenphase",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Zwischenphasen",
+   "en": "interim phase",
+   "level": "extra",
+   "group": "Zeit",
+   "example_video": {
+    "text": "weil es nur eine Zwischenphase ist",
+    "t": 476
+   },
+   "example_new": "Das ist nur eine Zwischenphase."
+  },
+  {
+   "id": "v15",
+   "de": "bedeutend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "significant, important",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "deswegen ist er für mich sehr bedeutend",
+    "t": 499
+   },
+   "example_new": "Das war ein bedeutender Tag."
+  },
+  {
+   "id": "v16",
+   "de": "Verantwortung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "responsibility",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe nicht mehr ganz so viel Verantwortung",
+    "t": 543
+   },
+   "example_new": "Sie trägt viel Verantwortung."
+  },
+  {
+   "id": "v17",
+   "de": "angenommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "supposing",
+   "level": "expression",
+   "group": "Hypothesen",
+   "example_video": {
+    "text": "Und jetzt angenommen, Sie hätten nicht arbeiten müssen.",
+    "t": 575
+   },
+   "example_new": "Angenommen, du gewinnst im Lotto …"
+  },
+  {
+   "id": "v18",
+   "de": "eine Firma gründen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to start a company",
+   "level": "expression",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "dann würde ich eine Firma gründen",
+    "t": 598
+   },
+   "example_new": "Sie hat mit 25 eine Firma gegründet."
+  },
+  {
+   "id": "v19",
+   "de": "umsetzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to implement",
+   "level": "core",
+   "group": "Planung",
+   "example_video": {
+    "text": "ich würde weiterhin soziale Projekte umsetzen",
+    "t": 627
+   },
+   "example_new": "Wir setzen den Plan um.",
+   "forms": "setzt um – hat umgesetzt"
+  },
+  {
+   "id": "v20",
+   "de": "zu kurz kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get neglected",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "weil das gerade sehr zu kurz kommt",
+    "t": 657
+   },
+   "example_new": "Der Sport kommt bei mir zu kurz."
+  },
+  {
+   "id": "v21",
+   "de": "eine Routine aufbauen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to establish a routine",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "muss man sich sehr gezielt selbst eine Routine aufbauen",
+    "t": 677
+   },
+   "example_new": "Im Homeoffice baue ich mir eine Routine auf."
+  },
+  {
+   "id": "v22",
+   "de": "sich befassen mit",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to deal with, to occupy oneself with",
+   "level": "extra",
+   "group": "Interessen",
+   "example_video": {
+    "text": "man befasst sich dann mit seinen Leidenschaften",
+    "t": 677
+   },
+   "example_new": "Ich befasse mich mit Geschichte.",
+   "forms": "befasst sich – hat sich befasst"
+  },
+  {
+   "id": "v23",
+   "de": "einkochen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to preserve (by boiling)",
+   "level": "extra",
+   "group": "Küche",
+   "example_video": {
+    "text": "Marmelade einkochen",
+    "t": 677
+   },
+   "example_new": "Oma kocht Marmelade ein.",
+   "forms": "kocht ein – hat eingekocht"
+  },
+  {
+   "id": "v24",
+   "de": "nicht meckern können",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "can't complain",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich kann nicht meckern.",
+    "t": 781
+   },
+   "example_new": "Wie geht's? – Kann nicht meckern!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Arbeiten Deutsche gern?",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "Lust haben auf",
+     "nicht meckern können"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "mühsam",
+     "bedeutend"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "die Kommunikationsabteilung",
+     "die Rentenversicherung",
+     "der Kundenkontakt",
+     "der/die Zivilbeschäftigte",
+     "die Kundenbetreuung",
+     "die Verantwortung"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "vermitteln",
+     "beibringen"
+    ]
+   },
+   {
+    "label": "Alter",
+    "items": [
+     "der Rentner"
+    ]
+   },
+   {
+    "label": "Berufe",
+    "items": [
+     "die Veranstaltungskauffrau",
+     "die Krankenschwester",
+     "die Architektin"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "die Zwischenphase",
+     "zu kurz kommen"
+    ]
+   },
+   {
+    "label": "Hypothesen",
+    "items": [
+     "angenommen"
+    ]
+   },
+   {
+    "label": "Wirtschaft",
+    "items": [
+     "eine Firma gründen"
+    ]
+   },
+   {
+    "label": "Planung",
+    "items": [
+     "umsetzen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "eine Routine aufbauen"
+    ]
+   },
+   {
+    "label": "Interessen",
+    "items": [
+     "sich befassen mit"
+    ]
+   },
+   {
+    "label": "Küche",
+    "items": [
+     "einkochen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "hätte … arbeiten müssen (double infinitive)",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). Modal verb in the unreal past: hätte + infinitive + modal infinitive (double infinitive). In a subordinate clause 'hätte' comes before the two infinitives: …, wenn ich nicht hätte arbeiten müssen.",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich nicht hätte arbeiten müssen, wäre ich gereist.",
+    "Hätte ich im Lotto gewonnen, hätte ich eine Firma gegründet.",
+    "Sie hätte nicht arbeiten müssen."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Und jetzt angenommen, Sie hätten nicht arbeiten müssen.",
+     "t": 575
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "If I didn't have to work …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Present unreal: wenn + müsste/hätte/wäre, … würde/könnte + infinitive.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich nicht arbeiten müsste, würde ich viel lesen.",
+    "Ich würde eine Kreativagentur gründen.",
+    "Wenn ich Zeit hätte, könnte ich mehr reisen."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wie würdest du dein Leben dann frei gestalten?",
+     "t": 615
+    },
+    {
+     "text": "und wenn ich viel Geld hätte, könnte ich das leichter umsetzen",
+     "t": 627
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Rentenversicherung",
+    "note": "REN-ten-ver-si-che-rung"
+   },
+   {
+    "de": "die Veranstaltungskauffrau",
+    "note": "ver-AN-stal-tungs-kauf-frau"
+   },
+   {
+    "de": "die Kundenbetreuung",
+    "note": "KUN-den-be-treu-ung"
+   },
+   {
+    "de": "die Verantwortung",
+    "note": "ver-ANT-wor-tung"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Neuer Job",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Mia",
+     "text": "Wie gefällt dir dein neuer Job?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Super! Vorher war es mühsam, jetzt habe ich nette Kollegen und weniger Verantwortung."
+    },
+    {
+     "speaker": "Mia",
+     "text": "Und was machst du genau?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Ich arbeite in der Kundenbetreuung einer Versicherung."
+    }
+   ]
+  },
+  {
+   "title": "Lottogewinn",
+   "context": "In der Pause. / At break.",
+   "lines": [
+    {
+     "speaker": "Ali",
+     "text": "Angenommen, du hättest im Lotto gewonnen – würdest du noch arbeiten?"
+    },
+    {
+     "speaker": "Sara",
+     "text": "Ja! Ich würde eine eigene Firma gründen."
+    },
+    {
+     "speaker": "Ali",
+     "text": "Ich nicht. Ich würde um die Welt reisen und viel lesen."
+    },
+    {
+     "speaker": "Sara",
+     "text": "Und wenn du nicht hättest arbeiten müssen, was hättest du studiert?"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Lust haben auf",
+     "to feel like"
+    ],
+    [
+     "mühsam",
+     "arduous"
+    ],
+    [
+     "Kommunikationsabteilung",
+     "communications department"
+    ],
+    [
+     "Rentenversicherung",
+     "pension insurance"
+    ],
+    [
+     "Kundenkontakt",
+     "customer contact"
+    ],
+    [
+     "vermitteln",
+     "to convey"
+    ],
+    [
+     "beibringen",
+     "to teach"
+    ],
+    [
+     "Rentner",
+     "pensioner"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Kundenbetreuung“ in diesem Satz? „in der Kundenbetreuung“",
+     "options": [
+      "customer service",
+      "to preserve (by boiling)",
+      "arduous, tiresome"
+     ],
+     "answer": 0,
+     "explain": "customer service",
+     "t": 251
+    },
+    {
+     "q": "Was bedeutet „Architektin“ in diesem Satz? „Ich bin Architektin“",
+     "options": [
+      "to deal with, to occupy oneself with",
+      "to feel like",
+      "architect (f.)"
+     ],
+     "answer": 2,
+     "explain": "architect (f.)",
+     "t": 313
+    },
+    {
+     "q": "Was bedeutet „bedeutend“ in diesem Satz? „deswegen ist er für mich sehr bedeutend“",
+     "options": [
+      "significant, important",
+      "can't complain",
+      "to convey, to teach"
+     ],
+     "answer": 0,
+     "explain": "significant, important",
+     "t": 499
+    },
+    {
+     "q": "Was bedeutet „Verantwortung“ in diesem Satz? „Ich habe nicht mehr ganz so viel Verantwortung“",
+     "options": [
+      "responsibility",
+      "customer service",
+      "event management assistant (f.)"
+     ],
+     "answer": 0,
+     "explain": "responsibility",
+     "t": 543
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Der Rechtsberater findet seinen Job sicher.",
+     "answer": true,
+     "explain": "„Ein sicherer Job.“",
+     "t": 80
+    },
+    {
+     "q": "Die Architektin hat ständig Stress.",
+     "answer": false,
+     "explain": "„Selten.“",
+     "t": 327
+    },
+    {
+     "q": "Eine Frau würde ohne Arbeit trotzdem jeden Tag zur selben Zeit aufstehen.",
+     "answer": true,
+     "explain": "„… immer zur selben Uhrzeit aufstehen.“",
+     "t": 677
+    },
+    {
+     "q": "Janusch würde aufhören, für Easy German zu arbeiten.",
+     "answer": false,
+     "explain": "„… weiter umsonst bei Easy German arbeiten.“",
+     "t": 627
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Vorher war es ___",
+     "answers": [
+      "mühsam"
+     ],
+     "explain": "mühsam – arduous, tiresome",
+     "t": 41
+    },
+    {
+     "q": "in der ___",
+     "answers": [
+      "Kommunikationsabteilung"
+     ],
+     "explain": "Kommunikationsabteilung – communications department",
+     "t": 51
+    },
+    {
+     "q": "Ich bin Rechtsberater bei der ___.",
+     "answers": [
+      "Rentenversicherung"
+     ],
+     "explain": "Rentenversicherung – pension insurance",
+     "t": 71
+    },
+    {
+     "q": "Ich habe ___",
+     "answers": [
+      "Kundenkontakt"
+     ],
+     "explain": "Kundenkontakt – customer contact",
+     "t": 90
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "den Kindern etwas zu ___",
+     "answers": [
+      "vermitteln"
+     ],
+     "explain": "vermitteln – to convey, to teach",
+     "t": 120
+    },
+    {
+     "q": "Ich bin schon lange ___.",
+     "answers": [
+      "Rentner"
+     ],
+     "explain": "Rentner – pensioner",
+     "t": 164
+    },
+    {
+     "q": "aber als ___",
+     "answers": [
+      "Zivilbeschäftigter"
+     ],
+     "explain": "Zivilbeschäftigte – civilian employee",
+     "t": 182
+    },
+    {
+     "q": "Ich mache eine Ausbildung zur ___",
+     "answers": [
+      "Veranstaltungskauffrau"
+     ],
+     "explain": "Veranstaltungskauffrau – event management assistant (f.)",
+     "t": 229
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Sie arbeitet als ___. (Veranstaltungskauffrau)",
+     "answers": [
+      "Veranstaltungskauffrau"
+     ],
+     "explain": "Veranstaltungskauffrau – event management assistant (f.)"
+    },
+    {
+     "q": "Die ___ misst Fieber. (Krankenschwester)",
+     "answers": [
+      "Krankenschwester"
+     ],
+     "explain": "Krankenschwester – nurse (f.)"
+    },
+    {
+     "q": "Rufen Sie unsere ___ an. (Kundenbetreuung)",
+     "answers": [
+      "Kundenbetreuung"
+     ],
+     "explain": "Kundenbetreuung – customer service"
+    },
+    {
+     "q": "Der ___ plant das Haus. (Architektin)",
+     "answers": [
+      "Architekt"
+     ],
+     "explain": "Architektin – architect (f.)"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Uhrzeit aufstehen.",
+      "zur selben",
+      "trotzdem immer",
+      "Ich würde"
+     ],
+     "answer": "Ich würde trotzdem immer zur selben Uhrzeit aufstehen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Und ihr",
+      "aus Wien?",
+      "kommt beide"
+     ],
+     "answer": "Und ihr kommt beide aus Wien?",
+     "alt": []
+    },
+    {
+     "words": [
+      "du",
+      "deinen Job?",
+      "Warum magst"
+     ],
+     "answer": "Warum magst du deinen Job?",
+     "alt": []
+    },
+    {
+     "words": [
+      "keine",
+      "Im Moment",
+      "feste Arbeit.",
+      "habe ich"
+     ],
+     "answer": "Im Moment habe ich keine feste Arbeit.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Sie trägt viel ___.",
+     "options": [
+      "mühsam",
+      "angenommen",
+      "Verantwortung"
+     ],
+     "answer": 2,
+     "explain": "Verantwortung – responsibility"
+    },
+    {
+     "q": "Das war ein ___ Tag.",
+     "options": [
+      "umsetzen",
+      "bedeutender",
+      "Architektin"
+     ],
+     "answer": 1,
+     "explain": "bedeutend – significant, important"
+    },
+    {
+     "q": "Das ist nur eine ___.",
+     "options": [
+      "umsetzen",
+      "Zivilbeschäftigte",
+      "Zwischenphase"
+     ],
+     "answer": 2,
+     "explain": "Zwischenphase – interim phase"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie Ihre Arbeit (oder Ihr Studium): Was machen Sie? Gefällt es Ihnen? Welche Rolle spielt es in Ihrem Leben? Was würden Sie machen, wenn Sie nicht arbeiten müssten?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Arbeiten Deutsche gern?"
+    }
+   ],
+   "model": "Ich arbeite als Pflegefachkraft in einem Krankenhaus. Meine Arbeit ist anstrengend, aber sie hat für mich einen großen Sinn, weil ich Menschen helfen kann. Sie spielt eine sehr große Rolle in meinem Leben, auch weil ich Schichtdienst habe. Wenn ich nicht arbeiten müsste, würde ich trotzdem ehrenamtlich in einem Hospiz helfen. Außerdem würde ich mehr reisen und endlich Spanisch lernen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Führen Sie ein kurzes Interview mit jemandem über seinen Beruf: Was machst du? Gehst du gern arbeiten? Was würdest du ohne Arbeit machen?",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich arbeite als …",
+   "Ich gehe gern arbeiten, weil …",
+   "Die Arbeit spielt eine … Rolle in meinem Leben.",
+   "Wenn ich nicht arbeiten müsste, würde ich …",
+   "Angenommen, …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to feel like“ auf Deutsch?",
+    "a": "Lust haben auf"
+   },
+   {
+    "q": "Wie sagt man „arduous, tiresome“ auf Deutsch?",
+    "a": "mühsam"
+   },
+   {
+    "q": "Wie sagt man „pension insurance“ auf Deutsch?",
+    "a": "Rentenversicherung"
+   },
+   {
+    "q": "Wie sagt man „customer contact“ auf Deutsch?",
+    "a": "Kundenkontakt"
+   },
+   {
+    "q": "Wie sagt man „to convey, to teach“ auf Deutsch?",
+    "a": "vermitteln"
+   },
+   {
+    "q": "Wie sagt man „to teach“ auf Deutsch?",
+    "a": "beibringen"
+   }
+  ],
+  "can_do": [
+   "I talk about my work and profession.",
+   "I describe the role of work in my life.",
+   "I talk about hypothetical situations.",
+   "I use the double infinitive with hätte."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Gehen Sie gern arbeiten?",
+   "Was war Ihr erster Job?",
+   "Welche Rolle spielt die Arbeit für Sie?",
+   "Was würden Sie ohne Arbeit machen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Arbeit in Deutschland",
+  "text": "Germans work on average about 34 hours a week – fewer than in many other countries, partly because of the high number of part-time jobs. Full-time contracts usually mean 38–40 hours. 'Work–life balance' is a big topic, and the idea of a four-day week is being tested by some companies. Vocational training ('Ausbildung') is highly respected, and there are over 300 recognised training occupations – from 'Veranstaltungskauffrau' to 'Tischler'. Many people also volunteer: about 40 percent of Germans do some form of unpaid voluntary work."
+ }
+}
