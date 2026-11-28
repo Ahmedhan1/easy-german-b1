@@ -1,0 +1,1795 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 128,
+ "video_id": "1B1PnLMJKh8",
+ "video_title": "What Annoys You? | Easy German 392",
+ "duration_s": 538,
+ "title_de": "Was nervt dich?",
+ "title_en": "What annoys you?",
+ "hook": "Slow walkers, people blocking the train doors, the endless Berlin winter, slow bureaucracy, crooked walls in old flats – and people who always see the negative. Janusch asks Berliners what gets on their nerves.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, was mich nervt.",
+   "en": "I can say what annoys me."
+  },
+  {
+   "de": "Ich verwende sich ärgern/aufregen über.",
+   "en": "I use sich ärgern/aufregen über."
+  },
+  {
+   "de": "Ich bilde Sätze mit „Mich nervt, dass …“.",
+   "en": "I make sentences with 'Mich nervt, dass …'."
+  },
+  {
+   "de": "Ich kann über Alltagsprobleme sprechen.",
+   "en": "I can talk about everyday problems."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "sich beschweren",
+   "Ärger ausdrücken",
+   "relativieren: im Großen und Ganzen"
+  ],
+  "wortschatz": [
+   "Gesellschaft",
+   "Wohnen",
+   "Ärger"
+  ],
+  "grammatik": [
+   "Ärger ausdrücken: sich ärgern, sich aufregen, durchdrehen",
+   "Infinitive als Nomen: das Lernen, beim Essen",
+   "dass-Sätze nach Verben des Denkens und Lernens"
+  ],
+  "aussprache": [
+   "Das R am Wortende"
+  ],
+  "landeskunde": "Meckern – ein deutscher Volkssport?",
+  "film": "What Annoys You?"
+ },
+ "meet_episode": {
+  "intro": "Janusch asks Berliners what annoys them in everyday life – in spring during the COVID-19 restrictions.",
+  "speakers": [
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What annoys you in everyday life?",
+   "Do you get annoyed quickly?",
+   "What annoys you about your city?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the question?",
+     "options": [
+      "What annoys you?",
+      "What makes you happy?",
+      "What do you eat?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When was the video filmed?",
+     "options": [
+      "During the COVID-19 restrictions",
+      "At Christmas",
+      "In summer 2010"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which topics come up?",
+     "options": [
+      "Transport, weather, work, politics, flats",
+      "Holidays",
+      "Sports results"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What annoys Person 1 on trains?",
+     "options": [
+      "People blocking each other at the doors",
+      "Loud music",
+      "Dirty seats"
+     ],
+     "answer": 0,
+     "t": 40
+    },
+    {
+     "q": "What annoys the young mother?",
+     "options": [
+      "Care work at home stays invisible",
+      "Her job",
+      "Her neighbours"
+     ],
+     "answer": 0,
+     "t": 68
+    },
+    {
+     "q": "How many hours does the student work per week?",
+     "options": [
+      "30",
+      "10",
+      "50"
+     ],
+     "answer": 0,
+     "t": 237
+    },
+    {
+     "q": "What is the problem with old buildings?",
+     "options": [
+      "The walls are crooked",
+      "They are too cold",
+      "No balconies"
+     ],
+     "answer": 0,
+     "t": 371
+    },
+    {
+     "q": "Why are meetings rarely spontaneous in Berlin?",
+     "options": [
+      "The distances are long",
+      "People are busy",
+      "It rains"
+     ],
+     "answer": 0,
+     "t": 453
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Janusch",
+   "text": "Herzlich willkommen bei Easy German! Heute frage ich die Leute hier in Berlin, was sie nervt. Was sind die Dinge, über die sie sich ärgern oder aufregen, in ihrem Alltag oder im Leben an sich? Los geht's!",
+   "flag": "unclear",
+   "note": "Presenter identified from the video"
+  },
+  {
+   "id": "s002",
+   "t": 20,
+   "speaker": "Janusch",
+   "text": "Was nervt euch?"
+  },
+  {
+   "id": "s003",
+   "t": 22,
+   "speaker": "Person 1",
+   "text": "Was nervt mich generell gerade? Schwer. Ich bin gar nicht schnell genervt. Langsam laufende Menschen nerven mich auch, vor allen Dingen, wenn die so vor einem gehen und man muss drumrum tänzeln.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s004",
+   "t": 40,
+   "speaker": "Person 1",
+   "text": "Genau. Was mich sonst nervt, ist das Rumgestehe in der Bahn, wenn man einsteigt und aussteigt, dass die Leute sich immer entgegenlaufen. Ich habe mir immer vorgestellt, dass alle auf einer Seite einsteigen und alle auf einer Seite aussteigen. Dann hätte man einen Fluss und keinen Stau.",
+   "flag": "unclear",
+   "note": "ASR: 'in der wahren'"
+  },
+  {
+   "id": "s005",
+   "t": 68,
+   "speaker": "Person 2",
+   "text": "Ich bin Mutter geworden, und mich nervt nach wie vor, dass die Arbeit, die Mütter zu Hause machen, unsichtbar bleibt, die Care-Arbeit. Dass das etwas ist, was nicht anerkannt wird, nicht ausreichend, weil es unsichtbar bleibt, irgendwie verhallt. Man bekommt erst so zwei, drei Jahre später, wenn die Kinder ein bisschen größer sind, die Anerkennung zurück, aber gesellschaftlich bleibt es nach wie vor unsichtbar, irgendwie. Das nervt mich.",
+   "flag": "unclear",
+   "note": "ASR: 'chorarbeit'"
+  },
+  {
+   "id": "s006",
+   "t": 98,
+   "speaker": "Person 3",
+   "text": "Was nervt? Ja, der Berliner Winter. Der könnte jetzt auch mal wieder vorbei sein. Es wurde ja schon ein bisschen angeboten, mit warmen Frühlingstemperaturen, und jetzt ist es wieder so kalt. Das ist schon nervig. Aber hoffentlich nicht mehr lange. Winter: alles grau, zu kalt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 128,
+   "speaker": "Person 4",
+   "text": "Ich glaube, Jona nervt gerade … Sie geht gerade in den Kindergarten, hat jetzt gerade angefangen, und dann nervt sie, wenn es zu laut ist, wenn zu viel Trubel ist im Kindergarten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s008",
+   "t": 143,
+   "speaker": "Janusch",
+   "text": "Was nervt Sie?"
+  },
+  {
+   "id": "s009",
+   "t": 145,
+   "speaker": "Person 5",
+   "text": "Die gesamte Situation. Die allgemeine Situation. Aber das ist ja wohl immer nervig. Sehr nervig. Also, man lernt, damit zu leben, aber es bleibt nervig.",
+   "flag": "unclear",
+   "note": "The video was filmed during the COVID-19 restrictions"
+  },
+  {
+   "id": "s010",
+   "t": 159,
+   "speaker": "Person 6",
+   "text": "Gerade keinen Sport machen zu können, keinen Mannschaftssport machen zu können.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 166,
+   "speaker": "Person 7",
+   "text": "Mich nervt, dass man nicht essen gehen kann, zum Beispiel, dass man keine Freunde treffen kann, wenn man das möchte. Aber im Großen und Ganzen sind wir gar nicht so genervt, glaube ich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 179,
+   "speaker": "Person 8",
+   "text": "Die Unentschlossenheit. Politisch, privat und allgemein."
+  },
+  {
+   "id": "s013",
+   "t": 184,
+   "speaker": "Janusch",
+   "text": "Du bist ein Decision-Maker. Du möchtest Entscheidungen."
+  },
+  {
+   "id": "s014",
+   "t": 188,
+   "speaker": "Person 8",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s015",
+   "t": 191,
+   "speaker": "Person 9",
+   "text": "Mich nervt es, wenn Dinge zu langsam gehen, wenn die Prozesse so langsam sind, wenn alles unnötig kompliziert ist, und wenn man einfach nicht zu Ergebnissen kommt. Das ist in einer Demokratie klar, aber auch in einer Demokratie könnten die Dinge ja mal vorangehen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 212,
+   "speaker": "Person 10",
+   "text": "Zu wenig Freizeit, zu viel Arbeit."
+  },
+  {
+   "id": "s017",
+   "t": 215,
+   "speaker": "Janusch",
+   "text": "Was arbeitest du?"
+  },
+  {
+   "id": "s018",
+   "t": 217,
+   "speaker": "Person 10",
+   "text": "Ich bin Student und arbeite. Ich würde gern mehr Zeit für Hobbys haben und trotzdem nicht am Existenzminimum leben wollen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s019",
+   "t": 229,
+   "speaker": "Janusch",
+   "text": "Wie viel arbeitest du in der Woche, also jetzt mit Studium und Arbeit zusammen?"
+  },
+  {
+   "id": "s020",
+   "t": 237,
+   "speaker": "Person 10",
+   "text": "30. Und das ist mir zu viel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 240,
+   "speaker": "Janusch",
+   "text": "Na ja, das sind ja auch nur 75 Prozent der Normalarbeitszeit in Deutschland. Vielleicht ist die sogar zu viel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s022",
+   "t": 268,
+   "speaker": "Person 11",
+   "text": "Dummheit, letzten Endes, in jegliche Richtung. Genau: Dummheit und Unverständnis und Intoleranz, so was generell. Das nervt mich schon.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 350,
+   "speaker": "Janusch",
+   "text": "Hat dich heute schon etwas genervt?"
+  },
+  {
+   "id": "s024",
+   "t": 352,
+   "speaker": "Person 12",
+   "text": "Nein. Mich hat heute nur genervt, dass es ein bisschen zu kalt war und dass ich nicht länger auf dem Balkon sitzen konnte. Mich hat genervt, dass die Sonne weggeht und dass dann der Balkon im Dunkeln liegt. Aber da kann man wirklich nichts machen. Das ist eines der wenigen Dinge, die man wirklich nicht verändern kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 371,
+   "speaker": "Person 13",
+   "text": "Dass die Wände schräg sind im Altbau.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 374,
+   "speaker": "Janusch",
+   "text": "Das ist bei mir in der Wohnung auch so. Wie habt ihr das bemerkt? Habt ihr Bilder aufgehängt?"
+  },
+  {
+   "id": "s027",
+   "t": 381,
+   "speaker": "Person 13",
+   "text": "Wenn wir die Wände streichen wollen, kannst du nicht einfach so einen Laser nehmen, der dir den geraden Strich macht. Ich habe das Gefühl, Augenmaß hilft mehr als Technik.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 403,
+   "speaker": "Person 14",
+   "text": "Man kann vielleicht sagen: Es gibt für die vielen Leute, die jetzt gerade alle in der Stadt sind, zu wenig Freiflächen. Es gibt Spaziergang-Marathon, und das ist nicht gut. Es könnte mehr Räume geben, und es könnte weniger Autos geben, und mehr Räume für Leute zum Spazieren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s029",
+   "t": 422,
+   "speaker": "Person 15",
+   "text": "Mich nervt, dass die Menschen generell, egal ob es jetzt politisch oder privat ist, aus den vielen Sachen immer nur das Negative sehen und nicht das Positive. Also mehr Pessimisten anstelle von Optimisten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 434,
+   "speaker": "Janusch",
+   "text": "Also dich nervt es, wenn Leute genervt sind."
+  },
+  {
+   "id": "s031",
+   "t": 438,
+   "speaker": "Person 15",
+   "text": "Ja. Und ich finde, das ist auch ein Wohlstandsnerven, was wir zum Teil haben, wenn man sich so über kleine Sachen aufregt, die eigentlich total egal sind. Dass die Milch links statt rechts im Regal im Supermarkt steht, obwohl wir 25 Sorten haben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 453,
+   "speaker": "Person 16",
+   "text": "Genau. Mich nervt es, dass man immer alles so im Voraus plant. Also zum Beispiel unser Treffen haben wir jetzt auch schon eine Woche vorher geplant. Es ist irgendwie nie spontan. Es liegt auch in Berlin daran, weil die Wege so lang sind. Und das nervt mich auch sehr.",
+   "flag": "unclear",
+   "note": "ASR: 'weil die regel so lang sind'"
+  },
+  {
+   "id": "s033",
+   "t": 470,
+   "speaker": "Janusch",
+   "text": "Es ist auch eine sehr deutsche Angewohnheit, soziale Treffen so sehr genau im Voraus zu planen."
+  },
+  {
+   "id": "s034",
+   "t": 475,
+   "speaker": "Person 16",
+   "text": "Das stimmt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s035",
+   "t": 492,
+   "speaker": "Janusch",
+   "text": "Und jetzt wollen wir natürlich von euch wissen: Was nervt euch? Schreibt uns einen Kommentar hier unten, gerne auf Deutsch, zum Deutschüben. Bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 286,
+   "asr": "Podcast and membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:46–05:45) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 494,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:14–08:58) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Janusch in Berlin, filmed during COVID-19 restrictions; captions partly garbled. Unclear passages reconstructed only where clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 8,
+   "asr": "sich chauffieren ärgern oder aufregenden",
+   "edited": "sich ärgern oder aufregen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 45,
+   "asr": "das rum gestehe in der wahren",
+   "edited": "das Rumgestehe in der Bahn",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 52,
+   "asr": "dann hätte man einfluss und nicht ein stau",
+   "edited": "Dann hätte man einen Fluss und keinen Stau.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 70,
+   "asr": "chorarbeit",
+   "edited": "Care-Arbeit",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 120,
+   "asr": "in kurzen hosen röcke heftig",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 184,
+   "asr": "es noch gut",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 200,
+   "asr": "demokratie können die könnte ich dinge ja mal vorangehen",
+   "edited": "auch in einer Demokratie könnten die Dinge ja mal vorangehen",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 228,
+   "asr": "gefischt und arbeitest du",
+   "edited": "Wie viel arbeitest du",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 239,
+   "asr": "na ja wenn du dann irgendwie noch wie man auch sport … hätte es doch nur",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 256,
+   "asr": "heftig auch irgendwas kommen wir fragen aber dass jetzt keine anspielung auf deine fragen seien bestimmt nicht",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 313,
+   "asr": "manuel propan und kari safari … macht was lustiges",
+   "edited": "(ads)",
+   "reason": "Podcast excerpt in the plug",
+   "confidence": "medium"
+  },
+  {
+   "t": 390,
+   "asr": "ja ich dich auch optisch gerade … im altbau wurden jetzt lernen sonst noch ganz schön",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 443,
+   "asr": "links von rechts im blick im regal",
+   "edited": "links statt rechts im Regal",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 474,
+   "asr": "er bald macht das auch der ist nicht deutsch relativ wenig muss ich sagen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "nerven",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to annoy, to get on one's nerves",
+   "level": "core",
+   "group": "Ärger",
+   "example_video": {
+    "text": "Heute frage ich die Leute hier in Berlin, was sie nervt.",
+    "t": 0
+   },
+   "example_new": "Der Lärm nervt mich.",
+   "forms": "nervt – hat genervt",
+   "note": "genervt sein, nervig"
+  },
+  {
+   "id": "v02",
+   "de": "sich aufregen über",
+   "pos": "Verb, trennbar + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to get worked up about",
+   "level": "core",
+   "group": "Ärger",
+   "example_video": {
+    "text": "über die sie sich ärgern oder aufregen",
+    "t": 0
+   },
+   "example_new": "Reg dich nicht so auf!",
+   "forms": "regt sich auf – hat sich aufgeregt"
+  },
+  {
+   "id": "v03",
+   "de": "genervt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "annoyed",
+   "level": "core",
+   "group": "Ärger",
+   "example_video": {
+    "text": "Ich bin gar nicht schnell genervt.",
+    "t": 22
+   },
+   "example_new": "Sie war total genervt."
+  },
+  {
+   "id": "v04",
+   "de": "entgegenlaufen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to walk towards",
+   "level": "extra",
+   "group": "Alltag",
+   "example_video": {
+    "text": "dass die Leute sich immer entgegenlaufen",
+    "t": 40
+   },
+   "example_new": "Das Kind läuft der Mutter entgegen.",
+   "forms": "läuft entgegen – ist entgegengelaufen"
+  },
+  {
+   "id": "v05",
+   "de": "Stau",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Staus",
+   "en": "traffic jam, queue",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Dann hätte man einen Fluss und keinen Stau.",
+    "t": 40
+   },
+   "example_new": "Auf der Autobahn ist Stau."
+  },
+  {
+   "id": "v06",
+   "de": "unsichtbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "invisible",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass die Arbeit, die Mütter zu Hause machen, unsichtbar bleibt",
+    "t": 68
+   },
+   "example_new": "Viele Hausarbeit ist unsichtbar.",
+   "note": "Gegenteil: sichtbar"
+  },
+  {
+   "id": "v07",
+   "de": "anerkennen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to recognise, to acknowledge",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "was nicht anerkannt wird",
+    "t": 68
+   },
+   "example_new": "Ihre Arbeit wird nicht genug anerkannt.",
+   "forms": "erkennt an – hat anerkannt",
+   "note": "die Anerkennung"
+  },
+  {
+   "id": "v08",
+   "de": "gesellschaftlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "social, societal",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "aber gesellschaftlich bleibt es nach wie vor unsichtbar",
+    "t": 68
+   },
+   "example_new": "Das ist ein gesellschaftliches Problem.",
+   "note": "die Gesellschaft"
+  },
+  {
+   "id": "v09",
+   "de": "nach wie vor",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "still, as before",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "mich nervt nach wie vor",
+    "t": 68
+   },
+   "example_new": "Er wohnt nach wie vor in Berlin."
+  },
+  {
+   "id": "v10",
+   "de": "Trubel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "hustle and bustle",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "wenn zu viel Trubel ist im Kindergarten",
+    "t": 128
+   },
+   "example_new": "Auf dem Markt ist viel Trubel."
+  },
+  {
+   "id": "v11",
+   "de": "Mannschaftssport",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "team sport",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "keinen Mannschaftssport machen zu können",
+    "t": 159
+   },
+   "example_new": "Fußball ist ein Mannschaftssport."
+  },
+  {
+   "id": "v12",
+   "de": "im Großen und Ganzen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "on the whole",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Aber im Großen und Ganzen sind wir gar nicht so genervt",
+    "t": 166
+   },
+   "example_new": "Im Großen und Ganzen bin ich zufrieden."
+  },
+  {
+   "id": "v13",
+   "de": "Unentschlossenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "indecisiveness",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Die Unentschlossenheit.",
+    "t": 179
+   },
+   "example_new": "Seine Unentschlossenheit nervt mich.",
+   "note": "unentschlossen"
+  },
+  {
+   "id": "v14",
+   "de": "Entscheidung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Entscheidungen",
+   "en": "decision",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Du möchtest Entscheidungen.",
+    "t": 184
+   },
+   "example_new": "Das ist eine schwierige Entscheidung.",
+   "note": "entscheiden"
+  },
+  {
+   "id": "v15",
+   "de": "unnötig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unnecessary",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "wenn alles unnötig kompliziert ist",
+    "t": 191
+   },
+   "example_new": "Das ist unnötiger Stress."
+  },
+  {
+   "id": "v16",
+   "de": "Ergebnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ergebnisse",
+   "en": "result",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "wenn man einfach nicht zu Ergebnissen kommt",
+    "t": 191
+   },
+   "example_new": "Das Ergebnis ist gut."
+  },
+  {
+   "id": "v17",
+   "de": "vorangehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to make progress",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "aber auch in einer Demokratie könnten die Dinge ja mal vorangehen",
+    "t": 191
+   },
+   "example_new": "Das Projekt geht gut voran.",
+   "forms": "geht voran – ist vorangegangen"
+  },
+  {
+   "id": "v18",
+   "de": "Existenzminimum",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "subsistence level",
+   "level": "extra",
+   "group": "Geld",
+   "example_video": {
+    "text": "trotzdem nicht am Existenzminimum leben wollen",
+    "t": 217
+   },
+   "example_new": "Viele Studenten leben am Existenzminimum."
+  },
+  {
+   "id": "v19",
+   "de": "Dummheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Dummheiten",
+   "en": "stupidity",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Dummheit, letzten Endes, in jegliche Richtung.",
+    "t": 268
+   },
+   "example_new": "Das war eine Dummheit."
+  },
+  {
+   "id": "v20",
+   "de": "letzten Endes",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in the end, ultimately",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dummheit, letzten Endes",
+    "t": 268
+   },
+   "example_new": "Letzten Endes entscheidest du."
+  },
+  {
+   "id": "v21",
+   "de": "Intoleranz",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "intolerance",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Dummheit und Unverständnis und Intoleranz",
+    "t": 268
+   },
+   "example_new": "Intoleranz nervt mich."
+  },
+  {
+   "id": "v22",
+   "de": "schräg",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "slanting, crooked",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Dass die Wände schräg sind im Altbau.",
+    "t": 371
+   },
+   "example_new": "Das Bild hängt schräg."
+  },
+  {
+   "id": "v23",
+   "de": "Altbau",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Altbauten",
+   "en": "old building (pre-1949)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Dass die Wände schräg sind im Altbau.",
+    "t": 371
+   },
+   "example_new": "Wir wohnen in einem schönen Altbau.",
+   "note": "Gegenteil: der Neubau"
+  },
+  {
+   "id": "v24",
+   "de": "streichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to paint (walls)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Wenn wir die Wände streichen wollen",
+    "t": 381
+   },
+   "example_new": "Wir streichen das Zimmer gelb.",
+   "forms": "streicht – strich – hat gestrichen"
+  },
+  {
+   "id": "v25",
+   "de": "Augenmaß",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "judgement by eye",
+   "level": "extra",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Augenmaß hilft mehr als Technik",
+    "t": 381
+   },
+   "example_new": "Beim Aufhängen braucht man Augenmaß."
+  },
+  {
+   "id": "v26",
+   "de": "Pessimist",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Pessimisten",
+   "en": "pessimist",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Also mehr Pessimisten anstelle von Optimisten.",
+    "t": 422
+   },
+   "example_new": "Er ist ein großer Pessimist.",
+   "note": "der Optimist"
+  },
+  {
+   "id": "v27",
+   "de": "anstelle von",
+   "pos": "Präp. + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "instead of",
+   "level": "core",
+   "group": "Konnektoren",
+   "example_video": {
+    "text": "mehr Pessimisten anstelle von Optimisten",
+    "t": 422
+   },
+   "example_new": "Anstelle von Zucker nehme ich Honig."
+  },
+  {
+   "id": "v28",
+   "de": "Regal",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Regale",
+   "en": "shelf",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Dass die Milch links statt rechts im Regal im Supermarkt steht",
+    "t": 438
+   },
+   "example_new": "Die Bücher stehen im Regal."
+  },
+  {
+   "id": "v29",
+   "de": "im Voraus",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in advance",
+   "level": "expression",
+   "group": "Planung",
+   "example_video": {
+    "text": "dass man immer alles so im Voraus plant",
+    "t": 453
+   },
+   "example_new": "Wir planen den Urlaub im Voraus."
+  }
+ ],
+ "vocab_map": {
+  "title": "Was nervt dich?",
+  "groups": [
+   {
+    "label": "Ärger",
+    "items": [
+     "nerven",
+     "sich aufregen über",
+     "genervt"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "entgegenlaufen",
+     "der Stau",
+     "der Trubel"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "unsichtbar",
+     "anerkennen",
+     "gesellschaftlich",
+     "die Intoleranz"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "nach wie vor"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "der Mannschaftssport"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "im Großen und Ganzen",
+     "unnötig"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "die Unentschlossenheit",
+     "die Dummheit",
+     "der Pessimist"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "die Entscheidung"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "das Ergebnis",
+     "vorangehen"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "das Existenzminimum"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "letzten Endes"
+    ]
+   },
+   {
+    "label": "Wohnen",
+    "items": [
+     "schräg",
+     "der Altbau",
+     "streichen",
+     "das Augenmaß"
+    ]
+   },
+   {
+    "label": "Konnektoren",
+    "items": [
+     "anstelle von"
+    ]
+   },
+   {
+    "label": "Einkaufen",
+    "items": [
+     "das Regal"
+    ]
+   },
+   {
+    "label": "Planung",
+    "items": [
+     "im Voraus"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ärger ausdrücken: sich ärgern, sich aufregen, durchdrehen",
+   "title_en": "sich ärgern / aufregen über",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 71)",
+   "explanation": "Reflexive verbs for anger: sich ärgern über + Akk. (Ich ärgere mich über den Chef), sich aufregen über + Akk. (Reg dich nicht auf!), sauer sein auf + Akk. Colloquial: durchdrehen (Ich drehe durch!), die Nerven verlieren. When something doesn't work: Das klappt nicht. Das haut nicht hin. Das läuft schief. Calming someone: Reg dich ab! Bleib ruhig! Ganz ruhig! sich ärgern über / sich aufregen über + Akkusativ; Frage: Worüber …? – Darüber.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "sich ärgern",
+      "über + Akk.",
+      "Ich habe mich über die Absage geärgert."
+     ],
+     [
+      "sich aufregen",
+      "über + Akk.",
+      "Er regt sich über alles auf."
+     ],
+     [
+      "durchdrehen",
+      "(ugs.)",
+      "Wenn nichts klappt, drehe ich durch."
+     ],
+     [
+      "Das klappt nicht.",
+      "(ugs.)",
+      "= Das haut nicht hin."
+     ],
+     [
+      "Reg dich ab!",
+      "Imperativ",
+      "Ganz ruhig!"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich ärgere mich über die Verspätung.",
+    "Reg dich nicht über Kleinigkeiten auf!",
+    "Worüber regst du dich auf?"
+   ],
+   "pitfall": "sich ärgern = inner annoyance; sich aufregen = visibly getting worked up. Both are reflexive: ich ärgere mich, du regst dich auf.",
+   "quick_check": [
+    {
+     "q": "Ich ärgere ___ über den Stau.",
+     "a": "mich"
+    },
+    {
+     "q": "Reg ___ nicht so auf! (du)",
+     "a": "dich"
+    },
+    {
+     "q": "Er regt sich ___ alles auf.",
+     "a": "über"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "über die sie sich ärgern oder aufregen",
+     "t": 0
+    },
+    {
+     "text": "wenn man sich so über kleine Sachen aufregt",
+     "t": 438
+    }
+   ]
+  },
+  {
+   "title_de": "Infinitive als Nomen: das Lernen, beim Essen",
+   "title_en": "Was nervt? – Nomen, dass-Satz, zu-Infinitiv",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 76)",
+   "explanation": "Any infinitive can become a neuter noun with a capital letter: lernen → das Lernen, feiern → das Feiern (colloquial: die Feierei). With prepositions: beim Lernen (while learning), zum Lernen (for learning), vom Lernen. Compound nouns: das Selbststudium, das Studentenleben. This is very common in descriptions of activities: Was bedeutet Studieren für dich? – Lernen, Feiern, Freunde treffen. What annoys you can be a noun, a dass-clause, a zu-infinitive or a nominalised verb (das Warten, das Rumgestehe).",
+   "table": {
+    "head": [
+     "Verb",
+     "Nomen",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "lernen",
+      "das Lernen",
+      "Das Lernen fällt mir schwer."
+     ],
+     [
+      "essen",
+      "beim Essen",
+      "Beim Essen reden wir viel."
+     ],
+     [
+      "schlafen",
+      "zum Schlafen",
+      "Ich habe keine Zeit zum Schlafen."
+     ],
+     [
+      "studieren",
+      "das Studieren",
+      "Studieren bedeutet Freiheit."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mich nervt das lange Warten.",
+    "Das Rumstehen in der Bahn nervt.",
+    "Früh aufzustehen, nervt mich."
+   ],
+   "pitfall": "beim + infinitive = while doing: beim Lernen, beim Essen, beim Autofahren.",
+   "quick_check": [
+    {
+     "q": "Ich höre Musik ___ Lernen. (while)",
+     "a": "beim"
+    },
+    {
+     "q": "lernen → ___ Lernen",
+     "a": "das"
+    },
+    {
+     "q": "Ich habe keine Zeit ___ Schlafen. (for)",
+     "a": "zum"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Gerade keinen Sport machen zu können, keinen Mannschaftssport machen zu können.",
+     "t": 159
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+   "title_en": "Mich nervt, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 4)",
+   "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt). Mich nervt / Mich stört / Mich ärgert, dass … – the dass-clause is the subject.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "dass-Satz (Verb am Ende)"
+    ],
+    "rows": [
+     [
+      "Ich habe gelernt,",
+      "dass ich sparsam sein kann."
+     ],
+     [
+      "Ich habe gemerkt,",
+      "dass ich in einer Stadt wohnen möchte."
+     ],
+     [
+      "Ich denke,",
+      "dass es mir leichter fällt."
+     ],
+     [
+      "Ich glaube, (ohne dass)",
+      "ich bin toleranter geworden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mich nervt, dass der Bus immer zu spät kommt.",
+    "Es stört mich, dass es so laut ist.",
+    "Mich ärgert, dass niemand aufräumt."
+   ],
+   "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+   "quick_check": [
+    {
+     "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+     "a": "dass"
+    },
+    {
+     "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+     "a": "ist"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "dass die Leute sich immer entgegenlaufen",
+     "t": 40
+    },
+    {
+     "text": "Mich nervt, dass man nicht essen gehen kann",
+     "t": 166
+    },
+    {
+     "text": "dass man immer alles so im Voraus plant",
+     "t": 453
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Das R am Wortende",
+  "explanation": "At the end of a word and in -er the r is vocalised to a short [ɐ]: Lehrer [ˈleːrɐ], besser, mehr. A consonantal r is in the throat: Reise, Straße.",
+  "items": [
+   {
+    "de": "nerven",
+    "note": "NER-ven: r vocalised"
+   },
+   {
+    "de": "der Winter",
+    "note": "WIN-ta"
+   },
+   {
+    "de": "ärgern",
+    "note": "ÄR-gern"
+   },
+   {
+    "de": "die Regel",
+    "note": "consonantal r"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "In der WG",
+   "context": "Mitbewohner beschweren sich. / Flatmates complain.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Mich nervt, dass hier nie jemand den Müll rausbringt."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Reg dich nicht auf, ich mache es gleich."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Das sagst du jeden Tag! Ich ärgere mich wirklich darüber."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Okay, okay. Ab jetzt bringe ich ihn jeden Montag raus. Versprochen."
+    }
+   ]
+  },
+  {
+   "title": "Auf dem Bahnsteig",
+   "context": "Zwei Pendler warten. / Commuters waiting.",
+   "lines": [
+    {
+     "speaker": "Herr Bauer",
+     "text": "Schon wieder zehn Minuten Verspätung. Das nervt!"
+    },
+    {
+     "speaker": "Frau Ince",
+     "text": "Ja, und gleich stehen wieder alle in der Tür."
+    },
+    {
+     "speaker": "Herr Bauer",
+     "text": "Wenn alle erst aussteigen lassen würden, ginge es viel schneller."
+    },
+    {
+     "speaker": "Frau Ince",
+     "text": "Na ja, im Großen und Ganzen funktioniert es ja trotzdem."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "nerven",
+     "to annoy"
+    ],
+    [
+     "sich aufregen über",
+     "to get worked up about"
+    ],
+    [
+     "genervt",
+     "annoyed"
+    ],
+    [
+     "entgegenlaufen",
+     "to walk towards"
+    ],
+    [
+     "Stau",
+     "traffic jam"
+    ],
+    [
+     "unsichtbar",
+     "invisible"
+    ],
+    [
+     "anerkennen",
+     "to recognise"
+    ],
+    [
+     "gesellschaftlich",
+     "social"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Trubel“ in diesem Satz? „wenn zu viel Trubel ist im Kindergarten“",
+     "options": [
+      "hustle and bustle",
+      "old building (pre-1949)",
+      "judgement by eye"
+     ],
+     "answer": 0,
+     "explain": "hustle and bustle",
+     "t": 128
+    },
+    {
+     "q": "Was bedeutet „Mannschaftssport“ in diesem Satz? „keinen Mannschaftssport machen zu können“",
+     "options": [
+      "team sport",
+      "on the whole",
+      "shelf"
+     ],
+     "answer": 0,
+     "explain": "team sport",
+     "t": 159
+    },
+    {
+     "q": "Was bedeutet „im Großen und Ganzen“ in diesem Satz? „Aber im Großen und Ganzen sind wir gar nicht so genervt“",
+     "options": [
+      "to walk towards",
+      "on the whole",
+      "intolerance"
+     ],
+     "answer": 1,
+     "explain": "on the whole",
+     "t": 166
+    },
+    {
+     "q": "Was bedeutet „Entscheidung“ in diesem Satz? „Du möchtest Entscheidungen.“",
+     "options": [
+      "to get worked up about",
+      "decision",
+      "shelf"
+     ],
+     "answer": 1,
+     "explain": "decision",
+     "t": 184
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 1 ist sehr schnell genervt.",
+     "answer": false,
+     "explain": "„Ich bin gar nicht schnell genervt.“",
+     "t": 22
+    },
+    {
+     "q": "Person 3 nervt der Berliner Winter.",
+     "answer": true,
+     "explain": "„… der Berliner Winter.“",
+     "t": 98
+    },
+    {
+     "q": "Person 8 nervt die Unentschlossenheit.",
+     "answer": true,
+     "explain": "„Die Unentschlossenheit.“",
+     "t": 179
+    },
+    {
+     "q": "Person 15 findet, die Leute sehen zu viel Positives.",
+     "answer": false,
+     "explain": "„… immer nur das Negative …“",
+     "t": 422
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Heute frage ich die Leute hier in Berlin, was sie ___.",
+     "answers": [
+      "nervt"
+     ],
+     "explain": "nerven – to annoy, to get on one's nerves",
+     "t": 0
+    },
+    {
+     "q": "Ich bin gar nicht schnell ___.",
+     "answers": [
+      "genervt"
+     ],
+     "explain": "genervt – annoyed",
+     "t": 22
+    },
+    {
+     "q": "dass die Leute sich immer ___",
+     "answers": [
+      "entgegenlaufen"
+     ],
+     "explain": "entgegenlaufen – to walk towards",
+     "t": 40
+    },
+    {
+     "q": "Dann hätte man einen Fluss und keinen ___.",
+     "answers": [
+      "Stau"
+     ],
+     "explain": "Stau – traffic jam, queue",
+     "t": 40
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "dass die Arbeit, die Mütter zu Hause machen, ___ bleibt",
+     "answers": [
+      "unsichtbar"
+     ],
+     "explain": "unsichtbar – invisible",
+     "t": 68
+    },
+    {
+     "q": "aber ___ bleibt es nach wie vor unsichtbar",
+     "answers": [
+      "gesellschaftlich"
+     ],
+     "explain": "gesellschaftlich – social, societal",
+     "t": 68
+    },
+    {
+     "q": "wenn zu viel ___ ist im Kindergarten",
+     "answers": [
+      "Trubel"
+     ],
+     "explain": "Trubel – hustle and bustle",
+     "t": 128
+    },
+    {
+     "q": "keinen ___ machen zu können",
+     "answers": [
+      "Mannschaftssport"
+     ],
+     "explain": "Mannschaftssport – team sport",
+     "t": 159
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Fußball ist ein ___. (Mannschaftssport)",
+     "answers": [
+      "Mannschaftssport"
+     ],
+     "explain": "Mannschaftssport – team sport"
+    },
+    {
+     "q": "Seine ___ nervt mich. (Unentschlossenheit)",
+     "answers": [
+      "Unentschlossenheit"
+     ],
+     "explain": "Unentschlossenheit – indecisiveness"
+    },
+    {
+     "q": "Das ist eine schwierige ___. (Entscheidung)",
+     "answers": [
+      "Entscheidung"
+     ],
+     "explain": "Entscheidung – decision"
+    },
+    {
+     "q": "Das ist ___ Stress. (unnötig)",
+     "answers": [
+      "unnötiger"
+     ],
+     "explain": "unnötig – unnecessary"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Das ist",
+      "in der Wohnung",
+      "auch so.",
+      "bei mir"
+     ],
+     "answer": "Das ist bei mir in der Wohnung auch so.",
+     "alt": []
+    },
+    {
+     "words": [
+      "und arbeite.",
+      "Student",
+      "Ich bin"
+     ],
+     "answer": "Ich bin Student und arbeite.",
+     "alt": []
+    },
+    {
+     "words": [
+      "immer nervig.",
+      "wohl",
+      "Aber das",
+      "ist ja"
+     ],
+     "answer": "Aber das ist ja wohl immer nervig.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mich",
+      "Was nervt",
+      "generell gerade?"
+     ],
+     "answer": "Was nervt mich generell gerade?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Die Bücher stehen im ___.",
+     "options": [
+      "im",
+      "genervt",
+      "Regal"
+     ],
+     "answer": 2,
+     "explain": "Regal – shelf"
+    },
+    {
+     "q": "___ von Zucker nehme ich Honig.",
+     "options": [
+      "im",
+      "unnötig",
+      "Anstelle"
+     ],
+     "answer": 2,
+     "explain": "anstelle von – instead of"
+    },
+    {
+     "q": "Er ist ein großer ___.",
+     "options": [
+      "Pessimist",
+      "Existenzminimum",
+      "vorangehen"
+     ],
+     "answer": 0,
+     "explain": "Pessimist – pessimist"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Was nervt Sie? Schreiben Sie einen Kommentar wie im Video (60–80 Wörter) mit „Mich nervt, dass …“, „Ich ärgere mich über …“ und „im Großen und Ganzen …“.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was nervt dich?"
+    }
+   ],
+   "model": "Mich nervt, dass in meiner Stadt die Busse so oft zu spät kommen. Außerdem ärgere ich mich über Leute, die im Kino laut telefonieren. Und ehrlich gesagt nervt mich auch das ständige Planen: Für einen Kaffee mit Freunden braucht man drei Wochen Vorlauf! Im Großen und Ganzen bin ich aber ein entspannter Mensch. Ich versuche, mich nicht über Kleinigkeiten aufzuregen, denn das bringt nichts. Was nervt euch?"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Mecker-Runde: Jede Person nennt drei Dinge, die sie nervt. Danach sagt jemand etwas Positives dazu.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Mich nervt, dass …",
+   "Ich rege mich über … auf.",
+   "Das Rumstehen / Warten nervt.",
+   "Im Großen und Ganzen …",
+   "Positiv ist aber, dass …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to annoy, to get on one's nerves“ auf Deutsch?",
+    "a": "nerven"
+   },
+   {
+    "q": "Wie sagt man „to get worked up about“ auf Deutsch?",
+    "a": "sich aufregen über"
+   },
+   {
+    "q": "Wie sagt man „annoyed“ auf Deutsch?",
+    "a": "genervt"
+   },
+   {
+    "q": "Wie sagt man „traffic jam, queue“ auf Deutsch?",
+    "a": "Stau"
+   },
+   {
+    "q": "Wie sagt man „invisible“ auf Deutsch?",
+    "a": "unsichtbar"
+   },
+   {
+    "q": "Wie sagt man „to recognise, to acknowledge“ auf Deutsch?",
+    "a": "anerkennen"
+   }
+  ],
+  "can_do": [
+   "I can say what annoys me.",
+   "I use sich ärgern/aufregen über.",
+   "I make sentences with 'Mich nervt, dass …'.",
+   "I can talk about everyday problems."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was nervt Sie im Alltag?",
+   "Worüber haben Sie sich zuletzt aufgeregt?",
+   "Sind Sie eher Optimist oder Pessimist?",
+   "Was nervt Sie beim Deutschlernen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Meckern – ein deutscher Volkssport?",
+  "text": "Germans have a reputation for complaining (meckern, nörgeln) – about the weather, Deutsche Bahn, bureaucracy or neighbours. Many Germans see it as a kind of social glue: complaining together about the train being late creates a feeling of community. At the same time, there is a self-critical word for it: Jammern auf hohem Niveau (complaining at a high level), similar to the 'Wohlstandsnerven' mentioned in the video – being annoyed by small things in a wealthy society. Constructive criticism is valued, though: if something annoys you, Germans often expect you to say it directly."
+ }
+}
