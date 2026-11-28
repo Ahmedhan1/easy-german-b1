@@ -3545,5 +3545,56 @@
    }
   ],
   "first_ep": 44
+ },
+ "werkzeug_mit_dem": {
+  "title_de": "Mit diesem Werkzeug …: Instrument mit mit + Dativ, um … zu",
+  "title_en": "Saying what a tool is for: mit + dative, um … zu, Relativsatz mit Präposition",
+  "level_note": null,
+  "explanation": "To say what something is used for, German typically uses: Mit diesem Schlüssel + verb (Mit diesem Schlüssel werden wir die Pedale festziehen.), um … zu + infinitive (die Luftpumpe, um die Reifen aufzupumpen) or a relative clause with a preposition (die Werkzeuge, mit denen wir das Fahrrad überprüfen). dieser/diese/dieses + Dativ after mit: mit diesem Schlüssel, mit dieser Zange.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Mit + Dativ, Verb an Position 2",
+     "Mit dieser Zange stellen wir die Bremsen ein."
+    ],
+    [
+     "…, um … zu + Infinitiv",
+     "eine Luftpumpe, um die Reifen aufzupumpen"
+    ],
+    [
+     "Relativsatz mit mit",
+     "die Werkzeuge, mit denen wir das Fahrrad überprüfen"
+    ],
+    [
+     "zum + nominalisierter Infinitiv",
+     "ein Schlüssel zum Festziehen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mit diesem Werkzeug repariere ich mein Fahrrad.",
+   "Ich brauche eine Pumpe, um den Reifen aufzupumpen.",
+   "Das ist der Schlüssel, mit dem man den Sattel verstellt."
+  ],
+  "pitfall": "After mit always dative: mit dieser Zange (die → dieser), mit diesem Schlüssel (der → diesem). With separable verbs in um … zu: aufzupumpen, festzuziehen.",
+  "quick_check": [
+   {
+    "q": "Mit ___ Zange stelle ich die Bremse ein. (diese)",
+    "a": "dieser"
+   },
+   {
+    "q": "Ich brauche Werkzeug, ___ das Rad zu reparieren.",
+    "a": "um"
+   },
+   {
+    "q": "die Werkzeuge, mit ___ wir arbeiten",
+    "a": "denen"
+   }
+  ],
+  "first_ep": 45
  }
 }

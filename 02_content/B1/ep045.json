@@ -1,0 +1,1575 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 45,
+ "video_id": "rpT7dVgK9oQ",
+ "video_title": "German Bicycle Vocab | Super Easy German (139)",
+ "duration_s": 343,
+ "title_de": "Fahrrad fit für den Sommer",
+ "title_en": "Bicycle vocabulary and repairs",
+ "hook": "In her father's garage, Isabelle gets her bike ready for summer: the 'bike expert' shows his tool box, they adjust the brakes, tighten the pedals, tension the chain, raise the saddle and pump up the tyres – and you learn why Germans call an adjustable spanner 'Engländer'.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann die Teile eines Fahrrads benennen.",
+   "en": "I can name the parts of a bicycle."
+  },
+  {
+   "de": "Ich kann einfache Reparaturen beschreiben.",
+   "en": "I can describe simple repairs."
+  },
+  {
+   "de": "Ich kann sagen, wofür man ein Werkzeug benutzt.",
+   "en": "I can say what a tool is used for."
+  },
+  {
+   "de": "Ich kann Arbeitsschritte im Futur I ankündigen.",
+   "en": "I can announce steps with Futur I."
+  },
+  {
+   "de": "Ich kann Anweisungen verstehen und geben.",
+   "en": "I can understand and give instructions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Anweisungen geben",
+   "ein Problem beschreiben",
+   "um Hilfe bitten"
+  ],
+  "wortschatz": [
+   "Fahrradteile",
+   "Werkzeug",
+   "Reparieren"
+  ],
+  "grammatik": [
+   "Mit diesem Schlüssel …; um … zu",
+   "Futur I: Jetzt werden wir …",
+   "Passiv: wird genannt, sollte eingestellt werden"
+  ],
+  "aussprache": [
+   "Komposita: Vorderrad, Gepäckträger, Luftpumpe"
+  ],
+  "landeskunde": "Fahrradland Deutschland",
+  "film": "German Bicycle Vocab"
+ },
+ "meet_episode": {
+  "intro": "Isabelle and her father, a passionate hobby mechanic, check and repair her bicycle in his garage. First they name all the parts of the bike and the tools, then they carry out the repairs step by step.",
+  "speakers": [
+   "Isabelle",
+   "Vater"
+  ],
+  "format": "Practical demonstration in a garage (filmed at a distance during the pandemic); weak captions in parts.",
+  "before_watch": [
+   "Do you ride a bike? How often?",
+   "Which parts of a bike do you know in German?",
+   "Can you repair a flat tyre?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Who helps Isabelle?",
+     "options": [
+      "Her father",
+      "A bike shop",
+      "Janusch"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where are they?",
+     "options": [
+      "In her father's garage",
+      "In a bike shop",
+      "In a park"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the goal?",
+     "options": [
+      "To get the bike ready for summer",
+      "To sell the bike",
+      "To build a new bike"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What do they use the pliers for?",
+     "options": [
+      "To adjust the brakes",
+      "To pump up the tyres",
+      "To clean the chain"
+     ],
+     "answer": 0,
+     "t": 106
+    },
+    {
+     "q": "Why must the pedals be tight?",
+     "options": [
+      "They can fall off.",
+      "They make noise.",
+      "They get dirty."
+     ],
+     "answer": 0,
+     "t": 106
+    },
+    {
+     "q": "What happened to the father earlier?",
+     "options": [
+      "His pedals fell off while riding.",
+      "He had an accident with a car.",
+      "He lost his tools."
+     ],
+     "answer": 0,
+     "t": 183
+    },
+    {
+     "q": "What is the adjustable spanner called in Germany?",
+     "options": [
+      "Engländer",
+      "Franzose",
+      "Amerikaner"
+     ],
+     "answer": 0,
+     "t": 224
+    },
+    {
+     "q": "What is wrong with the tyres?",
+     "options": [
+      "They look flat.",
+      "They are too big.",
+      "They are new."
+     ],
+     "answer": 0,
+     "t": 248
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Isabelle",
+   "text": "Hallo Leute! Heute zeigen wir euch einige Vokabeln rund um das Radfahren und die Fahrradreparatur, denn wir machen mein Fahrrad fit für den Sommer, und dazu haben wir uns einen Experten dazugeholt. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 24,
+   "speaker": "Isabelle",
+   "text": "Und dieser Experte, von dem ich gerade gesprochen habe, ist mein Vater."
+  },
+  {
+   "id": "s003",
+   "t": 30,
+   "speaker": "Vater",
+   "text": "Hallo, ich bin der Fahrradexperte."
+  },
+  {
+   "id": "s004",
+   "t": 32,
+   "speaker": "Isabelle",
+   "text": "Wir sind hier in der Garage meines Vaters, in den heiligen Hallen, wo er an seinem Motorrad schraubt, an Autos, an Fahrrädern, an so ziemlich allem. Und er wird mir heute dabei helfen, mein Fahrrad fit für den Sommer zu machen. Los geht's!"
+  },
+  {
+   "id": "s005",
+   "t": 48,
+   "speaker": "Isabelle",
+   "text": "Und falls ihr euch wundert, wie wir während der Coronapandemie so ein Video drehen: alles auf Distanz."
+  },
+  {
+   "id": "s006",
+   "t": 55,
+   "speaker": "Vater",
+   "text": "Ja, hier ist meine Werkzeugbox. In dieser Werkzeugbox sind die Werkzeuge, um dieses Fahrrad zu reparieren. Da haben wir alles, um die entsprechenden Reparaturen durchzuführen."
+  },
+  {
+   "id": "s007",
+   "t": 73,
+   "speaker": "Isabelle",
+   "text": "Am Fahrrad haben wir die Reflektoren, den Vorderreifen, das Vorderlicht, das Körbchen, die Klingel, die Handbremse, die Gangschaltung, den Rahmen, die Pedale, den Sattel, den Gepäckträger, das Hinterrad und das Rücklicht."
+  },
+  {
+   "id": "s008",
+   "t": 106,
+   "speaker": "Vater",
+   "text": "Ja, ich zeige euch jetzt die Werkzeuge, mit denen wir das Fahrrad überprüfen. Mit dieser Zange werden wir die Bremsen einstellen. Mit diesem Schlüssel werden wir die Pedale festziehen. Das ist ganz wichtig, die können nämlich auch abfallen, die Pedale."
+  },
+  {
+   "id": "s009",
+   "t": 129,
+   "speaker": "Vater",
+   "text": "Mit diesem Schlüssel werden wir das Vorderrad festziehen und das Hinterrad lösen, um die Kette nachspannen zu können. Mit diesem uralten Schlüssel kann man den Sattel verstellen."
+  },
+  {
+   "id": "s010",
+   "t": 145,
+   "speaker": "Isabelle",
+   "text": "Und was ist das?"
+  },
+  {
+   "id": "s011",
+   "t": 147,
+   "speaker": "Vater",
+   "text": "Ah, das ist, glaube ich, die Luftpumpe, um die Reifen aufzupumpen. Ja, da bin ich mir jetzt ganz sicher.",
+   "flag": "unclear",
+   "note": "ASR: 'um die reifen aufzupassen'"
+  },
+  {
+   "id": "s012",
+   "t": 158,
+   "speaker": "Vater",
+   "text": "Überprüf mal die Speichen. Nicht kaputtbrechen! Nicht so fest, nur leicht drücken.",
+   "flag": "unclear",
+   "note": "ASR: 'ja ich sie überprüft mal die speicher nicht kaputt brechen'"
+  },
+  {
+   "id": "s013",
+   "t": 164,
+   "speaker": "Vater",
+   "text": "Isabelle, jetzt stellen wir die Bremse ein. Das Werkzeug hast du ja schon. Du musst aufpassen, dass da gleich nichts abbricht. Gefühlvoll! Ja, so ist gut. Noch mal nachstellen, noch etwas nachstellen. Ja, so ist okay. So können wir es lassen.",
+   "flag": "unclear",
+   "note": "Instructions partly unclear in the captions"
+  },
+  {
+   "id": "s014",
+   "t": 183,
+   "speaker": "Vater",
+   "text": "So, Isabelle, jetzt stellen wir mit dem 15er-Schlüssel die Pedale nach, beziehungsweise wir schrauben sie fest. Die müssen ganz fest sein. Das ist mir früher schon mal passiert, dass die Pedale beim Fahren abgefallen sind. Das ist ganz saugefährlich.",
+   "flag": "unclear",
+   "note": "ASR: 'dass die pedalen ab verhalten gefahren'"
+  },
+  {
+   "id": "s015",
+   "t": 197,
+   "speaker": "Vater",
+   "text": "Ja, jetzt sind wir dabei, die Kette nachzustellen. Die ist nämlich ziemlich wacklig, die Kette. Isabelle hat die Schrauben schon gelöst. Jetzt ziehen wir das Rad nach hinten, und jetzt, ja, so ist gut. So sieht's gut aus. Jetzt kannst du die Schrauben wieder festdrehen, Isabelle. Ja, sehr gut. Nicht zu fest, aber handfest. Ja, das sieht gut aus. So lassen wir das."
+  },
+  {
+   "id": "s016",
+   "t": 224,
+   "speaker": "Isabelle",
+   "text": "Isabelle hat sich jetzt die Zange genommen, die „Engländer“ genannt wird. Diese Zange wird in Deutschland tatsächlich „Engländer“ genannt. Ich weiß nicht, warum. Und mit diesem Engländer stellt Isabelle jetzt den Sattel ein. Er sollte etwas höher eingestellt werden.",
+   "flag": "unclear",
+   "note": "ASR: 'sowieso welt hat sich jetzt die zange genommen'"
+  },
+  {
+   "id": "s017",
+   "t": 240,
+   "speaker": "Vater",
+   "text": "Erst die Schraube lösen. Das ist schon gut. Jetzt den Sattel etwas hochziehen, und jetzt die Schraube wieder mit dem Engländer festziehen.",
+   "flag": "unclear",
+   "note": "ASR: 'der jurist die schraube das ist schon gut erzählt'"
+  },
+  {
+   "id": "s018",
+   "t": 248,
+   "speaker": "Vater",
+   "text": "Jetzt wollen wir noch den Luftdruck korrigieren. Die Reifen sehen ziemlich platt aus. Jetzt pumpst du mal die Reifen auf, vorn und hinten.",
+   "flag": "unclear",
+   "note": "ASR: 'ziemlich glatt aus dieser welt dann kommt mal das fahrrad auf die reifen'"
+  },
+  {
+   "id": "s019",
+   "t": 263,
+   "speaker": "Vater",
+   "text": "Das wirst du wohl schaffen. Okay, dann komme ich in einer halben Stunde wieder, dann bist du fertig.",
+   "flag": "unclear",
+   "note": "Part of this utterance is unclear"
+  },
+  {
+   "id": "s020",
+   "t": 294,
+   "speaker": "Isabelle",
+   "text": "Ich habe alles schon fertig gemacht!",
+   "flag": "unclear",
+   "note": "End of the repair partly unclear in the captions"
+  },
+  {
+   "id": "s021",
+   "t": 304,
+   "speaker": "Isabelle",
+   "text": "So, das war's: Mein Fahrrad ist repariert und fit für den Sommer. Bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 308,
+   "asr": "wenn ihr jetzt noch mehr vokabeln lernen wollt … app seedlang … aussprache",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:08–05:28) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Super Easy German vocabulary episode filmed in a garage. Weak captions in the practical part; unclear instructions are marked, nothing invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "einige kabel",
+   "edited": "einige Vokabeln",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 24,
+   "asr": "ich bin die der fahrradexperte",
+   "edited": "ich bin der Fahrradexperte",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 79,
+   "asr": "das vorder licht das körbchen",
+   "edited": "das Vorderlicht, das Körbchen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 136,
+   "asr": "kette nachspannen",
+   "edited": "die Kette nachspannen",
+   "reason": "Kept",
+   "confidence": "high"
+  },
+  {
+   "t": 187,
+   "asr": "der schüssel",
+   "edited": "Schlüssel",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 195,
+   "asr": "saugefährlich",
+   "edited": "saugefährlich",
+   "reason": "Kept: colloquial intensifier (very dangerous)",
+   "confidence": "high"
+  },
+  {
+   "t": 277,
+   "asr": "glaubt wir sind fertig wir machen zwei jahren keine sorge sie das kriegen wir schon hin wohl erstmal 24",
+   "edited": "(omitted)",
+   "reason": "Unclear fragments omitted",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Fahrrad",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fahrräder",
+   "en": "bicycle",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "denn wir machen mein Fahrrad fit für den Sommer",
+    "t": 0
+   },
+   "example_new": "Ich fahre jeden Tag mit dem Fahrrad.",
+   "note": "ugs.: das Rad"
+  },
+  {
+   "id": "v02",
+   "de": "Reparatur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Reparaturen",
+   "en": "repair",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "die Fahrradreparatur",
+    "t": 0
+   },
+   "example_new": "Die Reparatur kostet 50 Euro.",
+   "note": "reparieren"
+  },
+  {
+   "id": "v03",
+   "de": "Werkzeug",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Werkzeuge",
+   "en": "tool(s)",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "In dieser Werkzeugbox sind die Werkzeuge",
+    "t": 55
+   },
+   "example_new": "Hast du das richtige Werkzeug?"
+  },
+  {
+   "id": "v04",
+   "de": "durchführen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to carry out",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "um die entsprechenden Reparaturen durchzuführen",
+    "t": 55
+   },
+   "example_new": "Wir führen eine Umfrage durch.",
+   "forms": "führt durch – hat durchgeführt"
+  },
+  {
+   "id": "v05",
+   "de": "Reifen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Reifen",
+   "en": "tyre",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "den Vorderreifen",
+    "t": 73
+   },
+   "example_new": "Mein Reifen ist platt.",
+   "collocation": "einen Platten haben = to have a flat tyre"
+  },
+  {
+   "id": "v06",
+   "de": "Licht",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lichter",
+   "en": "light",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "das Vorderlicht",
+    "t": 73
+   },
+   "example_new": "Ohne Licht darf man nachts nicht fahren.",
+   "note": "das Rücklicht = rear light"
+  },
+  {
+   "id": "v07",
+   "de": "Klingel",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Klingeln",
+   "en": "bell",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "die Klingel",
+    "t": 73
+   },
+   "example_new": "Die Klingel ist kaputt.",
+   "note": "klingeln"
+  },
+  {
+   "id": "v08",
+   "de": "Bremse",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bremsen",
+   "en": "brake",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "die Handbremse",
+    "t": 73
+   },
+   "example_new": "Die Bremsen müssen gut funktionieren.",
+   "note": "bremsen = to brake"
+  },
+  {
+   "id": "v09",
+   "de": "Gangschaltung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gangschaltungen",
+   "en": "gears",
+   "level": "extra",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "die Gangschaltung",
+    "t": 73
+   },
+   "example_new": "Mein Rad hat eine Gangschaltung mit 21 Gängen."
+  },
+  {
+   "id": "v10",
+   "de": "Rahmen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Rahmen",
+   "en": "frame",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "den Rahmen",
+    "t": 73
+   },
+   "example_new": "Der Rahmen ist aus Aluminium."
+  },
+  {
+   "id": "v11",
+   "de": "Sattel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sättel",
+   "en": "saddle",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "den Sattel",
+    "t": 73
+   },
+   "example_new": "Der Sattel ist zu niedrig."
+  },
+  {
+   "id": "v12",
+   "de": "Gepäckträger",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gepäckträger",
+   "en": "luggage rack, carrier",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "den Gepäckträger",
+    "t": 73
+   },
+   "example_new": "Ich transportiere meine Tasche auf dem Gepäckträger."
+  },
+  {
+   "id": "v13",
+   "de": "überprüfen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to check",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "mit denen wir das Fahrrad überprüfen",
+    "t": 106
+   },
+   "example_new": "Überprüf bitte die Bremsen.",
+   "forms": "überprüft – hat überprüft",
+   "note": "Recycled from chapter 23"
+  },
+  {
+   "id": "v14",
+   "de": "Zange",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Zangen",
+   "en": "pliers",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Mit dieser Zange werden wir die Bremsen einstellen.",
+    "t": 106
+   },
+   "example_new": "Gib mir mal die Zange."
+  },
+  {
+   "id": "v15",
+   "de": "einstellen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to adjust, to set",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Mit dieser Zange werden wir die Bremsen einstellen.",
+    "t": 106
+   },
+   "example_new": "Kannst du den Sattel höher einstellen?",
+   "forms": "stellt ein – hat eingestellt",
+   "note": "also: to hire (chapter 40)"
+  },
+  {
+   "id": "v16",
+   "de": "Schlüssel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schlüssel",
+   "en": "spanner, wrench; key",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Mit diesem Schlüssel werden wir die Pedale festziehen.",
+    "t": 106
+   },
+   "example_new": "Ich brauche einen 15er-Schlüssel.",
+   "note": "also: key (Hausschlüssel)"
+  },
+  {
+   "id": "v17",
+   "de": "festziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to tighten",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "werden wir die Pedale festziehen",
+    "t": 106
+   },
+   "example_new": "Zieh die Schraube gut fest!",
+   "forms": "zieht fest – hat festgezogen"
+  },
+  {
+   "id": "v18",
+   "de": "abfallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to fall off",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "die können nämlich auch abfallen, die Pedale",
+    "t": 106
+   },
+   "example_new": "Der Knopf ist abgefallen.",
+   "forms": "fällt ab – ist abgefallen",
+   "note": "ab- = weg (chapter 44)"
+  },
+  {
+   "id": "v19",
+   "de": "lösen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to loosen; to solve",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "und das Hinterrad lösen",
+    "t": 129
+   },
+   "example_new": "Löse zuerst die Schraube.",
+   "forms": "löst – hat gelöst",
+   "note": "also: ein Problem lösen"
+  },
+  {
+   "id": "v20",
+   "de": "Kette",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ketten",
+   "en": "chain",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "um die Kette nachspannen zu können",
+    "t": 129
+   },
+   "example_new": "Die Kette ist herausgesprungen."
+  },
+  {
+   "id": "v21",
+   "de": "verstellen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to adjust",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "kann man den Sattel verstellen",
+    "t": 129
+   },
+   "example_new": "Man kann die Höhe verstellen.",
+   "forms": "verstellt – hat verstellt"
+  },
+  {
+   "id": "v22",
+   "de": "aufpumpen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to pump up, to inflate",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "um die Reifen aufzupumpen",
+    "t": 147
+   },
+   "example_new": "Ich muss die Reifen aufpumpen.",
+   "forms": "pumpt auf – hat aufgepumpt",
+   "note": "die Luftpumpe"
+  },
+  {
+   "id": "v23",
+   "de": "aufpassen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be careful",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Du musst aufpassen",
+    "t": 164
+   },
+   "example_new": "Pass auf, die Straße ist glatt!",
+   "forms": "passt auf – hat aufgepasst",
+   "note": "Recycled from chapter 23"
+  },
+  {
+   "id": "v24",
+   "de": "gefährlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dangerous",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Das ist ganz saugefährlich.",
+    "t": 183
+   },
+   "example_new": "Radfahren ohne Licht ist gefährlich.",
+   "note": "die Gefahr"
+  },
+  {
+   "id": "v25",
+   "de": "wacklig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wobbly, loose",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Die ist nämlich ziemlich wacklig, die Kette.",
+    "t": 197
+   },
+   "example_new": "Der Tisch ist wacklig."
+  },
+  {
+   "id": "v26",
+   "de": "Schraube",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schrauben",
+   "en": "screw, bolt",
+   "level": "core",
+   "group": "Werkstatt",
+   "example_video": {
+    "text": "Isabelle hat die Schrauben schon gelöst.",
+    "t": 197
+   },
+   "example_new": "Eine Schraube fehlt.",
+   "note": "schrauben = to screw"
+  },
+  {
+   "id": "v27",
+   "de": "Luftdruck",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "air pressure",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "Jetzt wollen wir noch den Luftdruck korrigieren.",
+    "t": 248
+   },
+   "example_new": "Der Luftdruck in den Reifen ist zu niedrig."
+  },
+  {
+   "id": "v28",
+   "de": "platt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "flat",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "Die Reifen sehen ziemlich platt aus.",
+    "t": 248
+   },
+   "example_new": "Mein Hinterrad ist platt.",
+   "note": "ugs. einen Platten haben"
+  }
+ ],
+ "vocab_map": {
+  "title": "Das Fahrrad",
+  "groups": [
+   {
+    "label": "Fahrradteile",
+    "items": [
+     "der Reifen",
+     "das Licht",
+     "die Klingel",
+     "die Bremse",
+     "die Gangschaltung",
+     "der Rahmen",
+     "der Sattel",
+     "der Gepäckträger",
+     "die Kette"
+    ]
+   },
+   {
+    "label": "Werkzeug",
+    "items": [
+     "das Werkzeug",
+     "die Zange",
+     "der Schlüssel",
+     "die Schraube",
+     "der Luftdruck"
+    ]
+   },
+   {
+    "label": "Reparieren",
+    "items": [
+     "die Reparatur",
+     "durchführen",
+     "überprüfen",
+     "einstellen",
+     "festziehen",
+     "lösen",
+     "verstellen",
+     "aufpumpen"
+    ]
+   },
+   {
+    "label": "Probleme",
+    "items": [
+     "abfallen",
+     "wacklig",
+     "platt",
+     "gefährlich",
+     "aufpassen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Mit diesem Werkzeug …: Instrument mit mit + Dativ, um … zu",
+   "title_en": "Saying what a tool is for: mit + dative, um … zu, Relativsatz mit Präposition",
+   "level_note": null,
+   "explanation": "To say what something is used for, German typically uses: Mit diesem Schlüssel + verb (Mit diesem Schlüssel werden wir die Pedale festziehen.), um … zu + infinitive (die Luftpumpe, um die Reifen aufzupumpen) or a relative clause with a preposition (die Werkzeuge, mit denen wir das Fahrrad überprüfen). dieser/diese/dieses + Dativ after mit: mit diesem Schlüssel, mit dieser Zange.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Mit + Dativ, Verb an Position 2",
+      "Mit dieser Zange stellen wir die Bremsen ein."
+     ],
+     [
+      "…, um … zu + Infinitiv",
+      "eine Luftpumpe, um die Reifen aufzupumpen"
+     ],
+     [
+      "Relativsatz mit mit",
+      "die Werkzeuge, mit denen wir das Fahrrad überprüfen"
+     ],
+     [
+      "zum + nominalisierter Infinitiv",
+      "ein Schlüssel zum Festziehen"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Mit dieser Zange werden wir die Bremsen einstellen.",
+     "t": 106
+    },
+    {
+     "text": "das ist, glaube ich, die Luftpumpe, um die Reifen aufzupumpen",
+     "t": 147
+    },
+    {
+     "text": "mit denen wir das Fahrrad überprüfen",
+     "t": 106
+    }
+   ],
+   "examples_new": [
+    "Mit diesem Werkzeug repariere ich mein Fahrrad.",
+    "Ich brauche eine Pumpe, um den Reifen aufzupumpen.",
+    "Das ist der Schlüssel, mit dem man den Sattel verstellt."
+   ],
+   "pitfall": "After mit always dative: mit dieser Zange (die → dieser), mit diesem Schlüssel (der → diesem). With separable verbs in um … zu: aufzupumpen, festzuziehen.",
+   "quick_check": [
+    {
+     "q": "Mit ___ Zange stelle ich die Bremse ein. (diese)",
+     "a": "dieser"
+    },
+    {
+     "q": "Ich brauche Werkzeug, ___ das Rad zu reparieren.",
+     "a": "um"
+    },
+    {
+     "q": "die Werkzeuge, mit ___ wir arbeiten",
+     "a": "denen"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Futur I",
+   "title_en": "Review: Futur I to announce steps",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "German often uses the present tense for the future (Ich fahre jetzt nach Friedrichshain). The Futur I (werden + infinitive at the end) is used to announce plans and intentions clearly, to make promises and to express assumptions about the present or future. In the video the hosts use it to tell viewers what they are going to do. Here Futur I announces the next steps of a plan or a demonstration: Jetzt werden wir … – typical in instructions and presentations.",
+   "table": {
+    "head": [
+     "Person",
+     "werden",
+     "Infinitiv am Ende"
+    ],
+    "rows": [
+     [
+      "ich",
+      "werde",
+      "… Richtung Friedrichshain fahren."
+     ],
+     [
+      "du",
+      "wirst",
+      "… den Film mögen."
+     ],
+     [
+      "er/sie",
+      "wird",
+      "Jeremy wird mich filmen."
+     ],
+     [
+      "wir",
+      "werden",
+      "Wir werden alles dokumentieren."
+     ],
+     [
+      "ihr",
+      "werdet",
+      "… viel Spaß haben."
+     ],
+     [
+      "sie/Sie",
+      "werden",
+      "… pünktlich kommen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir werden zuerst die Reifen aufpumpen.",
+    "Danach werden wir die Kette nachspannen.",
+    "Mein Vater wird mir helfen."
+   ],
+   "pitfall": "Do not confuse werden + Infinitiv (future: Ich werde fahren) with werden + Partizip II (passive: Das Paket wird zugestellt) or werden + adjective (change: Ich werde müde).",
+   "quick_check": [
+    {
+     "q": "Wir ___ morgen ins Kino gehen.",
+     "a": "werden"
+    },
+    {
+     "q": "___ du mich vom Bahnhof abholen?",
+     "a": "Wirst"
+    },
+    {
+     "q": "Ich werde das Buch heute noch ___. (kaufen)",
+     "a": "kaufen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Mit dieser Zange werden wir die Bremsen einstellen.",
+     "t": 106
+    },
+    {
+     "text": "Mit diesem Schlüssel werden wir die Pedale festziehen.",
+     "t": 106
+    },
+    {
+     "text": "Und er wird mir heute dabei helfen, mein Fahrrad fit für den Sommer zu machen.",
+     "t": 32
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: passive – wird genannt, sollte eingestellt werden",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Names: X wird … genannt (X is called …). Instructions: Der Sattel sollte eingestellt werden (modal + passive infinitive).",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das Fahrrad wird repariert.",
+    "Die Bremsen müssen eingestellt werden.",
+    "Der Sattel sollte höher eingestellt werden."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Diese Zange wird in Deutschland tatsächlich „Engländer“ genannt.",
+     "t": 224
+    },
+    {
+     "text": "Er sollte etwas höher eingestellt werden.",
+     "t": 224
+    },
+    {
+     "text": "Isabelle hat sich jetzt die Zange genommen, die „Engländer“ genannt wird.",
+     "t": 224
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komposita am Fahrrad",
+  "explanation": "Bike vocabulary is full of compounds. Stress the first part, and the last part gives the article: das VORderrad (das Rad), der GEpäckträger (der Träger), die LUFTpumpe (die Pumpe), das RÜCKlicht (das Licht), die GANGschaltung (die Schaltung).",
+  "items": [
+   {
+    "de": "das Vorderrad / das Hinterrad",
+    "note": "VOR-der-rad / HIN-ter-rad"
+   },
+   {
+    "de": "der Gepäckträger",
+    "note": "ge-PÄCK-trä-ger"
+   },
+   {
+    "de": "die Luftpumpe",
+    "note": "LUFT-pum-pe"
+   },
+   {
+    "de": "die Gangschaltung",
+    "note": "GANG-schal-tung"
+   }
+  ],
+  "task": "Zeigen Sie auf ein Fahrrad (oder ein Foto) und nennen Sie zehn Teile mit Artikel."
+ },
+ "real_life": [
+  {
+   "title": "In der Fahrradwerkstatt",
+   "context": "Ein Kunde bringt sein Rad. / A customer brings his bike.",
+   "lines": [
+    {
+     "speaker": "Mechanikerin",
+     "text": "Guten Tag! Was ist das Problem?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Die Bremsen sind zu schwach, und die Kette ist wacklig."
+    },
+    {
+     "speaker": "Mechanikerin",
+     "text": "Okay, wir werden die Bremsen einstellen und die Kette nachspannen. Soll ich auch das Licht überprüfen?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Ja, bitte. Das Rücklicht funktioniert manchmal nicht."
+    },
+    {
+     "speaker": "Mechanikerin",
+     "text": "Gut. Sie können das Rad morgen um zehn abholen."
+    }
+   ]
+  },
+  {
+   "title": "Unterwegs",
+   "context": "Zwei Freundinnen auf einer Radtour. / A bike tour.",
+   "lines": [
+    {
+     "speaker": "Lea",
+     "text": "Oh nein, mein Hinterreifen ist platt!"
+    },
+    {
+     "speaker": "Sina",
+     "text": "Kein Problem, ich habe eine Luftpumpe dabei."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Super! Und hast du auch Werkzeug, um den Sattel höher einzustellen?"
+    },
+    {
+     "speaker": "Sina",
+     "text": "Klar, mit diesem Schlüssel geht das ganz einfach."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Fahrradteile",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Reifen",
+     "tyre"
+    ],
+    [
+     "die Bremse",
+     "brake"
+    ],
+    [
+     "der Sattel",
+     "saddle"
+    ],
+    [
+     "die Klingel",
+     "bell"
+    ],
+    [
+     "die Kette",
+     "chain"
+    ],
+    [
+     "der Rahmen",
+     "frame"
+    ],
+    [
+     "der Gepäckträger",
+     "luggage rack"
+    ],
+    [
+     "die Zange",
+     "pliers"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "In der Garage",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Woran schraubt der Vater sonst?",
+     "options": [
+      "an Motorrad, Autos, Fahrrädern",
+      "nur an Computern",
+      "an Booten"
+     ],
+     "answer": 0,
+     "explain": "„… wo er an seinem Motorrad schraubt, an Autos, an Fahrrädern …“",
+     "t": 32
+    },
+    {
+     "q": "Wofür ist die Luftpumpe?",
+     "options": [
+      "um die Reifen aufzupumpen",
+      "um die Kette zu ölen",
+      "um zu bremsen"
+     ],
+     "answer": 0,
+     "explain": "„… um die Reifen aufzupumpen.“",
+     "t": 147
+    },
+    {
+     "q": "Wie fest sollen die Schrauben an der Kette sein?",
+     "options": [
+      "nicht zu fest, aber handfest",
+      "so fest wie möglich",
+      "locker"
+     ],
+     "answer": 0,
+     "explain": "„Nicht zu fest, aber handfest.“",
+     "t": 197
+    },
+    {
+     "q": "Wie soll der Sattel eingestellt werden?",
+     "options": [
+      "etwas höher",
+      "etwas tiefer",
+      "schräg"
+     ],
+     "answer": 0,
+     "explain": "„Er sollte etwas höher eingestellt werden.“",
+     "t": 224
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Das Video wurde während der Coronapandemie gedreht.",
+     "answer": true,
+     "explain": "„… während der Coronapandemie … alles auf Distanz.“",
+     "t": 48
+    },
+    {
+     "q": "Die Kette ist zu fest.",
+     "answer": false,
+     "explain": "Sie ist ziemlich wacklig.",
+     "t": 197
+    },
+    {
+     "q": "Isabelle weiß, warum die Zange „Engländer“ heißt.",
+     "answer": false,
+     "explain": "„Ich weiß nicht, warum.“",
+     "t": 224
+    },
+    {
+     "q": "Mit einem Schlüssel kann man den Sattel verstellen.",
+     "answer": true,
+     "explain": "„Mit diesem uralten Schlüssel kann man den Sattel verstellen.“",
+     "t": 129
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wofür ist das?",
+   "instruction_de": "Ergänzen Sie dieser, diesem, um oder denen.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Mit ___ Zange stellen wir die Bremsen ein.",
+     "answers": [
+      "dieser"
+     ],
+     "explain": "die Zange → mit dieser."
+    },
+    {
+     "q": "Mit ___ Schlüssel ziehen wir die Pedale fest.",
+     "answers": [
+      "diesem"
+     ],
+     "explain": "der Schlüssel → mit diesem."
+    },
+    {
+     "q": "Ich brauche eine Pumpe, ___ die Reifen aufzupumpen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "um … zu."
+    },
+    {
+     "q": "Das sind die Werkzeuge, mit ___ wir arbeiten.",
+     "answers": [
+      "denen"
+     ],
+     "explain": "Dativ Plural."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Futur I",
+   "instruction_de": "Ergänzen Sie werde, wirst, wird oder werden.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Jetzt ___ wir die Bremsen einstellen.",
+     "answers": [
+      "werden"
+     ],
+     "explain": "wir werden."
+    },
+    {
+     "q": "Mein Vater ___ mir helfen.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "er wird."
+    },
+    {
+     "q": "Das ___ du wohl schaffen.",
+     "answers": [
+      "wirst"
+     ],
+     "explain": "du wirst."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv",
+   "instruction_de": "Ergänzen Sie wird, genannt oder werden.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Diese Zange ___ „Engländer“ genannt.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Passiv Präsens."
+    },
+    {
+     "q": "Diese Zange wird „Engländer“ ___.",
+     "answers": [
+      "genannt"
+     ],
+     "explain": "Partizip von nennen."
+    },
+    {
+     "q": "Der Sattel sollte höher eingestellt ___.",
+     "answers": [
+      "werden"
+     ],
+     "explain": "Modalverb + Partizip + werden."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "fest.",
+      "Wir",
+      "die Pedale",
+      "ziehen"
+     ],
+     "answer": "Wir ziehen die Pedale fest.",
+     "alt": []
+    },
+    {
+     "words": [
+      "werden wir",
+      "Mit dieser Zange",
+      "einstellen.",
+      "die Bremsen"
+     ],
+     "answer": "Mit dieser Zange werden wir die Bremsen einstellen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf.",
+      "Ich",
+      "die Reifen",
+      "pumpe"
+     ],
+     "answer": "Ich pumpe die Reifen auf.",
+     "alt": []
+    },
+    {
+     "words": [
+      "platt.",
+      "Die Reifen",
+      "ziemlich",
+      "sind"
+     ],
+     "answer": "Die Reifen sind ziemlich platt.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the right word.",
+   "items": [
+    {
+     "q": "Damit warnt man andere Radfahrer:",
+     "options": [
+      "die Klingel",
+      "die Kette",
+      "der Sattel"
+     ],
+     "answer": 0,
+     "explain": "klingeln = warnen.",
+     "t": 73
+    },
+    {
+     "q": "Darauf sitzt man:",
+     "options": [
+      "der Sattel",
+      "der Rahmen",
+      "der Reifen"
+     ],
+     "answer": 0,
+     "explain": "Sattel = seat.",
+     "t": 73
+    },
+    {
+     "q": "„Das ist ganz saugefährlich.“",
+     "options": [
+      "sehr gefährlich",
+      "ein bisschen gefährlich",
+      "nicht gefährlich"
+     ],
+     "answer": 0,
+     "explain": "sau- (ugs.) = sehr.",
+     "t": 183
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Eine Anleitung",
+   "instruction_de": "Schreiben Sie eine kurze Anleitung (80–100 Wörter): Wie macht man ein Fahrrad fit für den Sommer? Benutzen Sie „mit diesem/dieser …“, „um … zu“ und zuerst/dann/danach.",
+   "instruction_en": "Write short instructions: how to get a bike ready for summer.",
+   "items": [
+    {
+     "q": "Werkzeug – Bremsen – Pedale – Kette – Sattel – Reifen"
+    }
+   ],
+   "model": "So machen Sie Ihr Fahrrad fit für den Sommer: Zuerst überprüfen Sie die Bremsen. Mit einer Zange können Sie sie einstellen, wenn sie zu schwach sind. Dann ziehen Sie mit einem 15er-Schlüssel die Pedale fest, denn lockere Pedale sind gefährlich. Danach kontrollieren Sie die Kette: Wenn sie wacklig ist, lösen Sie die Schrauben am Hinterrad und spannen die Kette nach. Stellen Sie auch den Sattel auf die richtige Höhe ein. Zum Schluss brauchen Sie eine Luftpumpe, um die Reifen aufzupumpen. Gute Fahrt!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Erklären Sie einer Partnerin / einem Partner Ihr Fahrrad oder eine kleine Reparatur. / Explain your bike or a repair.",
+  "prep": [
+   "Nennen Sie zehn Teile des Fahrrads.",
+   "Beschreiben Sie ein Problem (platter Reifen, lockere Kette …).",
+   "Erklären Sie in drei Schritten, was man macht."
+  ],
+  "starters": [
+   "Das ist mein Fahrrad. Hier ist …",
+   "Das Problem ist: …",
+   "Zuerst …, dann …, danach …",
+   "Mit diesem Werkzeug kann man …",
+   "Man braucht …, um … zu …"
+  ],
+  "checklist": [
+   "I named ten parts with the article.",
+   "I used mit + dative.",
+   "I used um … zu.",
+   "I gave instructions in order."
+  ],
+  "duration": "2–3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Worauf sitzt man beim Radfahren?",
+    "a": "auf dem Sattel"
+   },
+   {
+    "q": "Mit ___ Zange … (diese)",
+    "a": "dieser"
+   },
+   {
+    "q": "Was braucht man, um Reifen aufzupumpen?",
+    "a": "eine Luftpumpe"
+   },
+   {
+    "q": "Wie heißt die verstellbare Zange in Deutschland?",
+    "a": "Engländer"
+   },
+   {
+    "q": "Gegenteil von „festziehen“?",
+    "a": "lösen"
+   },
+   {
+    "q": "Diese Zange ___ „Engländer“ genannt.",
+    "a": "wird"
+   },
+   {
+    "q": "Artikel von „Gepäckträger“?",
+    "a": "der"
+   }
+  ],
+  "can_do": [
+   "I can name the parts of a bicycle.",
+   "I can describe simple repairs.",
+   "I can say what tools are for.",
+   "I can give instructions in order."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Beschreiben Sie Ihr Fahrrad (oder Ihr Traumfahrrad).",
+   "Was machen Sie, wenn Ihr Reifen platt ist?",
+   "Fahren Sie in Ihrer Stadt gern Fahrrad? Warum (nicht)?",
+   "Erklären Sie, wie man die Bremsen einstellt."
+  ]
+ },
+ "culture_note": {
+  "title": "Fahrradland Deutschland",
+  "text": "There are about 80 million bicycles in Germany – almost one per inhabitant. Cities like Münster, Freiburg and Karlsruhe are known as bike-friendly, and many companies offer 'Dienstrad' leasing so employees can get an (e-)bike cheaply. By law, a bicycle in Germany must have two independent brakes, a bell, front and rear lights and several reflectors. Many Germans repair their bikes themselves; in bigger cities you also find self-help workshops ('Selbsthilfewerkstatt') where you can use tools for free. Every spring, many people make their bike 'fit für den Sommer' – exactly as in this video."
+ }
+}
