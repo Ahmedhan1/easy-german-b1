@@ -363,8 +363,8 @@
     "t": 0
    },
    "example_new": "Am Wochenende haben wir Besuch.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v02",
@@ -380,8 +380,8 @@
     "t": 11
    },
    "example_new": "Nach dem Essen machen wir einen Spaziergang.",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   },
   {
    "id": "v03",
@@ -398,8 +398,8 @@
    },
    "example_new": "Die Mauer stand von 1961 bis 1989.",
    "note": "der Mauerbau, der Mauerfall",
-   "icon": "wall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wall"
   },
   {
    "id": "v04",
@@ -432,8 +432,8 @@
    "example_new": "Der Fluss teilt die Stadt.",
    "forms": "teilt – hat geteilt",
    "note": "die Teilung",
-   "icon": "divide",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "divide"
   },
   {
    "id": "v06",
@@ -449,8 +449,8 @@
     "t": 42
    },
    "example_new": "Der Zweite Weltkrieg endete 1945.",
-   "icon": "world",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "world"
   },
   {
    "id": "v07",
@@ -466,8 +466,8 @@
     "t": 42
    },
    "example_new": "Die vier Besatzungsmächte teilten Berlin.",
-   "icon": "power",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "power"
   },
   {
    "id": "v08",
@@ -499,8 +499,8 @@
    },
    "example_new": "An der Grenze wurden alle kontrolliert.",
    "forms": "kontrolliert – hat kontrolliert",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v10",
@@ -645,8 +645,8 @@
     "t": 181
    },
    "example_new": "Der Polizist ist heute im Dienst.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v19",
@@ -662,8 +662,8 @@
     "t": 208
    },
    "example_new": "Das Museum ist faszinierend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -679,8 +679,8 @@
     "t": 208
    },
    "example_new": "Ich wohne in der Nähe vom Bahnhof.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -698,8 +698,8 @@
    "example_new": "Die Mauer fiel am 9. November 1989.",
    "forms": "fällt – fiel – ist gefallen",
    "note": "der Mauerfall",
-   "icon": "fall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fall"
   },
   {
    "id": "v22",
@@ -732,8 +732,8 @@
    },
    "example_new": "Weck mich bitte um sieben auf!",
    "forms": "weckt auf – hat aufgeweckt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v24",
@@ -749,8 +749,8 @@
     "t": 225
    },
    "example_new": "Sie hat unter Tränen gelacht.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -767,8 +767,8 @@
    },
    "example_new": "Wir haben noch Hoffnung.",
    "note": "hoffen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v26",
@@ -785,8 +785,8 @@
    },
    "example_new": "Die Situation wirkt bedrohlich.",
    "note": "die Bedrohung",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v27",
@@ -803,8 +803,8 @@
    },
    "example_new": "Er wirkt müde.",
    "forms": "wirkt – hat gewirkt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

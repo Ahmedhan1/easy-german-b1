@@ -798,8 +798,8 @@
     "t": 0
    },
    "example_new": "Mein Lieblingsrestaurant ist ein kleiner Vietnamese.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v02",
@@ -831,8 +831,8 @@
     "t": 25
    },
    "example_new": "Der Laden hat eine große Auswahl an Käse.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v04",
@@ -848,8 +848,8 @@
     "t": 48
    },
    "example_new": "Iss mehr Gemüse – man ist, was man isst!",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v05",
@@ -865,8 +865,8 @@
     "t": 65
    },
    "example_new": "Eine Currywurst mit Pommes, bitte!",
-   "icon": "sausage",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sausage"
   },
   {
    "id": "v06",
@@ -883,8 +883,8 @@
    },
    "example_new": "Sie betreibt ein kleines Café.",
    "forms": "betreibt – betrieb – hat betrieben",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v07",
@@ -900,8 +900,8 @@
     "t": 83
    },
    "example_new": "Die Firma ist in der dritten Generation.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v08",
@@ -917,8 +917,8 @@
     "t": 83
    },
    "example_new": "Die Firma hat einen neuen Standort.",
-   "icon": "location",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "location"
   },
   {
    "id": "v09",
@@ -935,8 +935,8 @@
    },
    "example_new": "Abends habe ich oft Heißhunger auf Schokolade.",
    "note": "Heißhunger auf + Akk.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v10",
@@ -967,8 +967,8 @@
     "t": 130
    },
    "example_new": "Ich esse Frischkäse aufs Brötchen.",
-   "icon": "cheese",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cheese"
   },
   {
    "id": "v12",
@@ -984,8 +984,8 @@
     "t": 173
    },
    "example_new": "Zum Frühstück gibt es Rührei.",
-   "icon": "eggs",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "eggs"
   },
   {
    "id": "v13",
@@ -1016,8 +1016,8 @@
     "t": 173
    },
    "example_new": "Er lebt sehr gesundheitsbewusst.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v15",
@@ -1033,8 +1033,8 @@
     "t": 197
    },
    "example_new": "Quark mit Obst ist ein gesunder Snack.",
-   "icon": "cheese",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cheese"
   },
   {
    "id": "v16",
@@ -1050,8 +1050,8 @@
     "t": 221
    },
    "example_new": "Als Vorspeise nehmen wir eine Käseplatte.",
-   "icon": "cheese",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cheese"
   },
   {
    "id": "v17",
@@ -1068,8 +1068,8 @@
    },
    "example_new": "Heute Abend gehen wir zum Italiener.",
    "note": "also: zum Griechen, zum Chinesen",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   },
   {
    "id": "v18",
@@ -1100,8 +1100,8 @@
     "t": 257
    },
    "example_new": "Morgens schmiere ich mir zwei Brote für die Arbeit.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v20",
@@ -1195,8 +1195,8 @@
    },
    "example_new": "Das Frühstück ist die wichtigste Mahlzeit.",
    "note": "„Mahlzeit!“ = Gruß zur Mittagszeit",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v26",
@@ -1212,8 +1212,8 @@
     "t": 411
    },
    "example_new": "Zum Abendbrot gibt es Brot mit Käse.",
-   "icon": "bread",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bread"
   },
   {
    "id": "v27",
@@ -1245,8 +1245,8 @@
    },
    "example_new": "Das Mittagsmenü ist sehr günstig.",
    "note": "= preiswert",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   }
  ],
  "vocab_map": {

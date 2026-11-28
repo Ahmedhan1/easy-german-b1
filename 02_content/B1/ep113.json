@@ -910,7 +910,9 @@
    },
    "example_new": "Ich rufe dich morgen an.",
    "forms": "ruft an – hat angerufen",
-   "note": "der Anruf"
+   "note": "der Anruf",
+   "icon": "phone",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -925,7 +927,9 @@
     "text": "Bin ich da richtig beim Lungenfacharzt Müller?",
     "t": 30
    },
-   "example_new": "Bin ich da richtig bei der Firma Schmidt?"
+   "example_new": "Bin ich da richtig bei der Firma Schmidt?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -956,7 +960,9 @@
     "text": "Ich würde gerne einen Termin machen.",
     "t": 39
    },
-   "example_new": "Ich möchte einen Termin beim Zahnarzt machen."
+   "example_new": "Ich möchte einen Termin beim Zahnarzt machen.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1099,7 +1105,9 @@
     "text": "Vielen Dank! Auf Wiederhören!",
     "t": 103
    },
-   "example_new": "Danke für Ihren Anruf. Auf Wiederhören!"
+   "example_new": "Danke für Ihren Anruf. Auf Wiederhören!",
+   "icon": "phone",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1146,7 +1154,9 @@
     "text": "Ich weiß nicht, ob das heute so das Wahre ist.",
     "t": 166
    },
-   "example_new": "Regen im Urlaub ist nicht das Wahre."
+   "example_new": "Regen im Urlaub ist nicht das Wahre.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1271,7 +1281,9 @@
     "text": "Ich würde gerne einen Tisch reservieren.",
     "t": 319
    },
-   "example_new": "Ich möchte für Samstag einen Tisch reservieren."
+   "example_new": "Ich möchte für Samstag einen Tisch reservieren.",
+   "icon": "table",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1286,7 +1298,9 @@
     "text": "Angedacht sind jetzt vier.",
     "t": 348
    },
-   "example_new": "Angedacht ist ein Treffen im Mai."
+   "example_new": "Angedacht ist ein Treffen im Mai.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1332,7 +1346,8 @@
      "sich melden",
      "buchstabieren",
      "Auf welchen Namen?"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
@@ -1345,7 +1360,8 @@
      "einatmen",
      "wehtun",
      "laktoseintolerant"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Pläne und Verabredungen",
@@ -1358,7 +1374,8 @@
      "Was hältst du davon?",
      "angedacht sein",
      "in der Früh"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bestellen und Reservieren",
@@ -1368,7 +1385,8 @@
      "einen Tisch reservieren",
      "anbieten",
      "erleichtern"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

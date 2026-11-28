@@ -415,8 +415,8 @@
    },
    "example_new": "Am Sonntag machen wir einen Familienausflug an den See.",
    "note": "der Ausflug",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v02",
@@ -433,8 +433,8 @@
    },
    "example_new": "Wir wohnen außerhalb der Stadt.",
    "note": "Gegenteil: innerhalb",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v03",
@@ -466,8 +466,8 @@
    },
    "example_new": "Ich sehe mich nur ein bisschen um.",
    "forms": "sieht sich um – hat sich umgesehen",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v05",
@@ -483,8 +483,8 @@
     "t": 42
    },
    "example_new": "Die Fahrt nach Hamburg dauert zwei Stunden.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v06",
@@ -516,8 +516,8 @@
    },
    "example_new": "Ich esse gern saure Gurken.",
    "note": "saure Gurke = pickled gherkin",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v08",
@@ -533,8 +533,8 @@
     "t": 67
    },
    "example_new": "Auf meinem Laptop sind viele Aufkleber.",
-   "icon": "sticker",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sticker"
   },
   {
    "id": "v09",
@@ -550,8 +550,8 @@
     "t": 80
    },
    "example_new": "Die Reise war ein echtes Abenteuer.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v10",
@@ -567,8 +567,8 @@
     "t": 142
    },
    "example_new": "Das Café ist bei Studenten sehr beliebt.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v11",
@@ -600,8 +600,8 @@
    },
    "example_new": "Wir mieten ein Fahrrad für den Tag.",
    "forms": "mietet – hat gemietet",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v13",
@@ -617,8 +617,8 @@
     "t": 142
    },
    "example_new": "Nach der Party lasse ich mich mit dem Taxi fahren.",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   },
   {
    "id": "v14",
@@ -680,8 +680,8 @@
    },
    "example_new": "Wir haben den Zug gerade noch erreicht.",
    "forms": "erreicht – hat erreicht",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v18",
@@ -714,8 +714,8 @@
    },
    "example_new": "Die Augen brennen vom Rauch.",
    "forms": "brennt – brannte – hat gebrannt",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v20",
@@ -731,8 +731,8 @@
     "t": 253
    },
    "example_new": "In der Fischräucherei gibt es frischen Räucherfisch.",
-   "icon": "fish",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fish"
   },
   {
    "id": "v21",
@@ -748,8 +748,8 @@
     "t": 264
    },
    "example_new": "An der Nordsee esse ich immer ein Fischbrötchen.",
-   "icon": "fish",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fish"
   },
   {
    "id": "v22",
@@ -766,8 +766,8 @@
    },
    "example_new": "Die Altstadt ist sehr touristisch.",
    "note": "der Tourist, der Tourismus",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v23",
@@ -783,8 +783,8 @@
     "t": 290
    },
    "example_new": "Das Dorf ist klein und beschaulich.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v24",
@@ -818,8 +818,8 @@
    "example_new": "Am Wochenende entkommen wir dem Alltag.",
    "forms": "entkommt – ist entkommen",
    "note": "der Stadtlärm = city noise",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   }
  ],
  "vocab_map": {
