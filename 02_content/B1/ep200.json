@@ -1,0 +1,1681 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 200,
+ "video_id": "jUjV9oxd_AE",
+ "video_title": "How Do Berliners Cope with Winter? | Easy German",
+ "duration_s": 870,
+ "title_de": "Winter in Berlin",
+ "title_en": "How do Berliners cope with winter?",
+ "hook": "Grey skies, slush, early darkness – or snow, sledging and blue skies? People in Berlin tell Janusch how winter affects their mood, what they love and hate about it and whether they'd like to escape to somewhere warmer.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich beschreibe das Wetter im Winter genau.",
+   "en": "I describe winter weather precisely."
+  },
+  {
+   "de": "Ich spreche darüber, wie das Wetter meine Stimmung beeinflusst.",
+   "en": "I talk about how the weather affects my mood."
+  },
+  {
+   "de": "Ich sage, was ich mag und nicht leiden kann.",
+   "en": "I say what I like and can't stand."
+  },
+  {
+   "de": "Ich benutze 'als ob' und 'je … desto'.",
+   "en": "I use 'als ob' and 'je … desto'."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "beschreiben",
+   "Vorlieben äußern",
+   "vergleichen"
+  ],
+  "wortschatz": [
+   "Wetter",
+   "Gefühle",
+   "Kleidung"
+  ],
+  "grammatik": [
+   "je … desto / umso",
+   "Vergleichssätze mit als ob"
+  ],
+  "aussprache": [
+   "ö und ä"
+  ],
+  "landeskunde": "Es gibt kein schlechtes Wetter …",
+  "film": "How Do Berliners Cope with Winter?"
+ },
+ "meet_episode": {
+  "intro": "On a snowy day, Janusch asks people in Berlin how they feel in winter and how they cope with the cold and the darkness.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "How do you feel in winter?",
+   "What do you like doing when it snows?",
+   "Would you like to escape the winter?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Why does one woman feel fine in the snow?",
+     "options": [
+      "She comes from St Petersburg",
+      "She loves skiing",
+      "She has a warm jacket"
+     ],
+     "answer": 0,
+     "t": 98
+    },
+    {
+     "q": "What does the man from Arizona think?",
+     "options": [
+      "It's too cold for him",
+      "He loves the snow",
+      "It's like at home"
+     ],
+     "answer": 0,
+     "t": 163
+    },
+    {
+     "q": "What does one woman not like?",
+     "options": [
+      "That it gets dark so quickly",
+      "Snow",
+      "Christmas"
+     ],
+     "answer": 0,
+     "t": 262
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What annoys one person?",
+     "options": [
+      "Slush and salt",
+      "Children",
+      "Music"
+     ],
+     "answer": 0,
+     "t": 484
+    },
+    {
+     "q": "What helps against the winter mood?",
+     "options": [
+      "Meeting friends, sauna, choir",
+      "Sleeping a lot",
+      "Eating chocolate"
+     ],
+     "answer": 0,
+     "t": 562
+    },
+    {
+     "q": "At what temperature is it still pleasant for one man?",
+     "options": [
+      "Minus 35, if it's dry",
+      "Minus 5",
+      "Zero"
+     ],
+     "answer": 0,
+     "t": 589
+    },
+    {
+     "q": "Where did one couple go for a month?",
+     "options": [
+      "Thailand",
+      "Portugal",
+      "Italy"
+     ],
+     "answer": 0,
+     "t": 655
+    },
+    {
+     "q": "Where are Cari and Janusch going soon?",
+     "options": [
+      "Australia and New Zealand",
+      "Thailand",
+      "Spain"
+     ],
+     "answer": 0,
+     "t": 817
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Es ist Winter in Berlin, und es ist sehr kalt. Und das ist jetzt der Moment, wo wir wissen wollen, wie die Berliner mit dem Winter klarkommen."
+  },
+  {
+   "id": "s002",
+   "t": 10,
+   "speaker": "Janusch",
+   "text": "Genau. Wir fragen jetzt mal wieder auf der Straße für euch die Menschen nach dem Winter in Berlin und in Deutschland. Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 19,
+   "speaker": "Cari",
+   "text": "Wie fühlt ihr euch im Winter in Berlin?"
+  },
+  {
+   "id": "s004",
+   "t": 24,
+   "speaker": "Passant/in",
+   "text": "Kalt."
+  },
+  {
+   "id": "s005",
+   "t": 26,
+   "speaker": "Cari",
+   "text": "Und wie ist eure Stimmung im Winter?"
+  },
+  {
+   "id": "s006",
+   "t": 29,
+   "speaker": "Passant/in",
+   "text": "Nicht so munter wie im Sommer, sage ich mal so."
+  },
+  {
+   "id": "s007",
+   "t": 32,
+   "speaker": "Passant/in",
+   "text": "Ich mag den Winter. Endlich schneit's mal! Man kann rausgucken, wenn man im Warmen sitzt, und das ist super.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s008",
+   "t": 43,
+   "speaker": "Passant/in",
+   "text": "Vor allem jetzt im Winter, wenn der Himmel die ganze Zeit so grau ist, finde ich es sehr deprimierend und kalt."
+  },
+  {
+   "id": "s009",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "Wenn es so schneit wie im Augenblick, fühlen wir uns gut. Wir haben sogar schon Schneeflocken auf den Haaren."
+  },
+  {
+   "id": "s010",
+   "t": 71,
+   "speaker": "Passant/in",
+   "text": "Eigentlich, wenn es so ist wie jetzt, ganz schön, weil endlich mal ein bisschen Schnee liegt. Wenn es rutschig ist, ist das jetzt nicht so meins, aber sonst ist es eigentlich schön."
+  },
+  {
+   "id": "s011",
+   "t": 81,
+   "speaker": "Passant/in",
+   "text": "Genauso, wie ich mich im Sommer fühle. Gar kein Unterschied. Na ja, schon, dass es ein bisschen kalt ist, aber ansonsten ist es nicht anders. Also, mir ist das wurscht."
+  },
+  {
+   "id": "s012",
+   "t": 90,
+   "speaker": "Passant/in",
+   "text": "Der Winter in Berlin kann etwas sehr Graues haben, aber heute nicht. Deswegen bin ich auch draußen spazieren. Aber ich war diese Woche nicht so viel draußen."
+  },
+  {
+   "id": "s013",
+   "t": 98,
+   "speaker": "Passant/in",
+   "text": "Jetzt beim Schnee fühle ich mich wunderbar, aber ich glaube, ich bin eine Minderheit, weil ich ursprünglich aus Sankt Petersburg komme. Für mich sind 60 Zentimeter Schnee am Tag normal."
+  },
+  {
+   "id": "s014",
+   "t": 110,
+   "speaker": "Passant/in",
+   "text": "In erster Linie ist es kalt, aber man kennt ja kein schlechtes Wetter. Es ist eine Frage der Kleidung. Ich habe eine Skihose an und eine dicke Jacke. Man muss ausgerüstet sein."
+  },
+  {
+   "id": "s015",
+   "t": 124,
+   "speaker": "Cari",
+   "text": "Sie sind richtig gut eingepackt."
+  },
+  {
+   "id": "s016",
+   "t": 131,
+   "speaker": "Passant/in",
+   "text": "Ich fühle mich sehr kalt. Und ein bisschen mehr alleine als sonst, weil man nicht so viele Leute sieht."
+  },
+  {
+   "id": "s017",
+   "t": 145,
+   "speaker": "Passant/in",
+   "text": "Ich fühle mich nicht gut. Es ist sehr kalt, und ich komme nicht aus Deutschland. Ich bin die Kälte nicht gewohnt.",
+   "flag": "unclear",
+   "note": "Learner German smoothed"
+  },
+  {
+   "id": "s018",
+   "t": 159,
+   "speaker": "Cari",
+   "text": "Und aus welchem Teil von Amerika kommst du?"
+  },
+  {
+   "id": "s019",
+   "t": 163,
+   "speaker": "Passant/in",
+   "text": "Ich komme aus Arizona."
+  },
+  {
+   "id": "s020",
+   "t": 166,
+   "speaker": "Cari",
+   "text": "Sehr heiß!"
+  },
+  {
+   "id": "s021",
+   "t": 170,
+   "speaker": "Passant/in",
+   "text": "Dieses Jahr haben wir auch einen richtigen Winter. Also, gut eigentlich. Aber ich verstehe jeden, der zu dieser Winterdepression neigt, weil die Sonne nicht mehr ganz so viel da ist. Ich fühle mich gut, aber viele nicht."
+  },
+  {
+   "id": "s022",
+   "t": 186,
+   "speaker": "Cari",
+   "text": "Was magst du am meisten am Winter in Berlin, und was kannst du gar nicht leiden?"
+  },
+  {
+   "id": "s023",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "Am meisten mag ich auf jeden Fall den Schnee, wenn er da ist, und ich mag es total, durch den Park zu spazieren, wenn es schneit. Gar nicht mag ich, wenn es nicht schneit und sehr stark windet. Vor allem windig und grau."
+  },
+  {
+   "id": "s024",
+   "t": 217,
+   "speaker": "Passant/in",
+   "text": "Ich finde es schlimm, dass es in manchen Jahren in Berlin nur grau ist, nur Hochnebel. Wir hatten diesen Winter schon kalte Tage, aber auch Sonne. Das hebt das Gemüt. Aber wenn es monatelang nur grau ist, drückt das wirklich auf die Stimmung.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 234,
+   "speaker": "Passant/in",
+   "text": "Es ist auch schön, wenn man sich mit den Kindern zum Spielen trifft und, wie morgen auch, rodeln geht. Im Schnee ein bisschen Zeit zu verbringen, ist auch mal was Schönes."
+  },
+  {
+   "id": "s026",
+   "t": 247,
+   "speaker": "Passant/in",
+   "text": "Ich finde es schön, wenn man draußen spazieren gehen kann: klare Luft, Schnee und Sonne. Schneemann bauen, auf jeden Fall, und Mandarinen essen."
+  },
+  {
+   "id": "s027",
+   "t": 262,
+   "speaker": "Passant/in",
+   "text": "Was ich nicht mag, ist, dass es so schnell dunkel wird. Dann fühlt sich der Tag immer sehr kurz an, als ob man nicht so viel machen kann."
+  },
+  {
+   "id": "s028",
+   "t": 274,
+   "speaker": "Passant/in",
+   "text": "Im Winter spielt man mit Freunden mehr zu Hause. Gesellschaftsspiele. Das macht man im Winter mehr."
+  },
+  {
+   "id": "s029",
+   "t": 282,
+   "speaker": "Passant/in",
+   "text": "Ich mag den Winter nicht so. Ich bin eher zu Hause, und wenn ich mal draußen bin, dann gehe ich mit Freunden Schlitten fahren. Schlitten fahren mag ich."
+  },
+  {
+   "id": "s030",
+   "t": 293,
+   "speaker": "Cari",
+   "text": "Hast du gesehen, wie die Kinder da runterkommen? Wie sie über den Bordstein gesprungen sind? Das sah heftig aus."
+  },
+  {
+   "id": "s031",
+   "t": 301,
+   "speaker": "Passant/in",
+   "text": "Was ich im Winter am meisten mag: mir den Hund zu schnappen und durch den Schnee spazieren zu gehen. Ich versuche auch, im Winter wenig in Berlin zu sein, sondern viel auf dem Land in meiner Heimat bei der Familie."
+  },
+  {
+   "id": "s032",
+   "t": 315,
+   "speaker": "Cari",
+   "text": "Was ist deine Heimat?"
+  },
+  {
+   "id": "s033",
+   "t": 316,
+   "speaker": "Passant/in",
+   "text": "Die Lüneburger Heide in Niedersachsen. Kann ich jedem nur empfehlen."
+  },
+  {
+   "id": "s034",
+   "t": 320,
+   "speaker": "Passant/in",
+   "text": "Was ich an Berlin im Winter mag, ist, wenn es so richtig kalt ist und der Himmel blau ist. Dann mache ich sehr gerne einen langen Spaziergang, vielleicht am Stadtrand um einen See, wenn er zugefroren ist und man Menschen beim Schlittschuhlaufen zugucken kann."
+  },
+  {
+   "id": "s035",
+   "t": 338,
+   "speaker": "Passant/in",
+   "text": "Es gibt aber auch Tage in Berlin, da ist alles sehr grau. Man fährt abends aus dem Büro nach Hause, und es ist vielleicht sogar glatt, oder es ist um 0 Grad, der Schnee schmilzt, und man kriegt alles an die Hose. Aber dann freut man sich, dass man gleich zu Hause ist."
+  },
+  {
+   "id": "s036",
+   "t": 461,
+   "speaker": "Cari",
+   "text": "Beeinflusst der Winter deine Stimmung?"
+  },
+  {
+   "id": "s037",
+   "t": 464,
+   "speaker": "Passant/in",
+   "text": "Auf jeden Fall. Ich merke: Im Winter bin ich generell den ganzen Tag über viel müder und auch erschöpfter. Im Gegensatz dazu bin ich im Sommer irgendwie viel glücklicher, so von innen."
+  },
+  {
+   "id": "s038",
+   "t": 484,
+   "speaker": "Passant/in",
+   "text": "Die Stadt ist ruhiger, und mit Schnee ist sowieso alles gedämpft. Was nervt, sind der Matsch und das Salz auf den Straßen und Gehwegen."
+  },
+  {
+   "id": "s039",
+   "t": 494,
+   "speaker": "Passant/in",
+   "text": "Im Sommer geht man natürlich viel raus. Im Winter bin ich auch gerne mal zu Hause und mache mir Tee, wenn es so kalt ist. Die letzten Tage war blitzblauer Himmel. Dann zieht man sich warm an, geht schön spazieren und hat gute Laune."
+  },
+  {
+   "id": "s040",
+   "t": 511,
+   "speaker": "Passant/in",
+   "text": "Wenn Sonne ist und ein bisschen Schnee, dann ist die Stimmung genauso gut wie im Sommer. Aber wenn es so regnerisch und nasskalt ist, dann mummelt man sich ein und muss einfach durch.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 529,
+   "speaker": "Passant/in",
+   "text": "Wenn es so früh dunkel wird, ist man schon müder, finde ich. Und morgens ist es auch schwerer aufzustehen."
+  },
+  {
+   "id": "s042",
+   "t": 548,
+   "speaker": "Cari",
+   "text": "Du bist also wetterfühlig."
+  },
+  {
+   "id": "s043",
+   "t": 549,
+   "speaker": "Passant/in",
+   "text": "Ja, ich bin etwas wetterfühlig. Aber was hilft, ist, dass man sich mit Freunden trifft, dass man versucht, nicht so viel allein zu sein, und den Kontakt zu anderen Menschen sucht."
+  },
+  {
+   "id": "s044",
+   "t": 562,
+   "speaker": "Passant/in",
+   "text": "Man kann ja in die Sauna gehen, da hebt sich auch die Stimmung. Ich singe im Chor, das hebt auch die Stimmung und zieht mich immer raus. Und ich muss jeden Tag zur Arbeit, wenn ich nicht gerade Ferien habe. Dann hat man gar keine Zeit, schlecht gelaunt zu sein.",
+   "flag": "unclear",
+   "note": "Slang paraphrased"
+  },
+  {
+   "id": "s045",
+   "t": 589,
+   "speaker": "Passant/in",
+   "text": "Bei mir gilt: Je kälter, desto besser. Ich habe noch nie minus 40 Grad erlebt, vielleicht liegt da die Grenze. Aber bei minus 35, wenn es nicht feucht ist, ist es eigentlich ganz angenehm.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s046",
+   "t": 609,
+   "speaker": "Passant/in",
+   "text": "Ich bin ein bisschen betrübter, gedrückter, weil man eben nicht so viel raus kann und weil ich das Sonnenlicht sehr vermisse."
+  },
+  {
+   "id": "s047",
+   "t": 617,
+   "speaker": "Cari",
+   "text": "Ich habe irgendwo gehört, dass am Ende des Winters alle Berliner zu wenig Vitamin D haben."
+  },
+  {
+   "id": "s048",
+   "t": 630,
+   "speaker": "Cari",
+   "text": "Haben Sie manchmal Lust, im Winter Berlin zu verlassen? Und wenn ja, wohin?"
+  },
+  {
+   "id": "s049",
+   "t": 638,
+   "speaker": "Passant/in",
+   "text": "Nicht dauerhaft. Es ist immer schön, mal ins Warme zu kommen. Das Warme kann entweder das geheizte Wohnzimmer sein oder ein Kurzurlaub, wobei man im Winter schon wirklich weit fliegen muss. Südeuropa reicht ja noch nicht mal. Insofern bleiben wir im Winter eher hier."
+  },
+  {
+   "id": "s050",
+   "t": 655,
+   "speaker": "Passant/in",
+   "text": "Wir haben Berlin einen Monat lang verlassen. Wir waren in Thailand, das war auch schön. Aber ich würde nicht den ganzen Winter überspringen."
+  },
+  {
+   "id": "s051",
+   "t": 668,
+   "speaker": "Passant/in",
+   "text": "Ich würde gerne ins Wärmere, aber dann würde ich, glaube ich, diesen ganzen Trubel hier vermissen. Dass die Leute so sind, wie sie sind. Das hat man nur in Berlin."
+  },
+  {
+   "id": "s052",
+   "t": 692,
+   "speaker": "Passant/in",
+   "text": "Ich bin mit Berlin verbunden. Ich bin in Berlin geboren und aufgewachsen. Ich fliege auch in den Urlaub, aber ich fühle mich mit Berlin sehr verbunden, gerade mit dem Prenzlauer Berg."
+  },
+  {
+   "id": "s053",
+   "t": 716,
+   "speaker": "Passant/in",
+   "text": "Das kann ich leider nicht, ich arbeite an der Schule. Für eine Woche kann ich Berlin verlassen. Skiurlaub haben wir mit den Kindern immer in Italien gemacht. Aber nicht ins Warme."
+  },
+  {
+   "id": "s054",
+   "t": 739,
+   "speaker": "Passant/in",
+   "text": "Ich würde das sehr gerne machen. Ich habe das einmal gemacht: Da war ich ein halbes Jahr in Südostasien reisen. Da bin ich dem Winter sehr gut entkommen. Finanziell reicht's leider gerade nicht, aber ich träume auf jeden Fall davon."
+  },
+  {
+   "id": "s055",
+   "t": 756,
+   "speaker": "Passant/in",
+   "text": "Es gibt ein gewisses Klischee über Berliner um die 30, dass sie die richtigen Jobs haben, um einen ganzen Monat aus Portugal oder Kapstadt zu arbeiten. Ich habe das noch nicht gemacht, aber attraktiv ist es schon."
+  },
+  {
+   "id": "s056",
+   "t": 772,
+   "speaker": "Passant/in",
+   "text": "Ich liebe die vier Jahreszeiten, die wir in Deutschland haben. Das ist so abwechslungsreich und facettenreich. Und irgendwie wartet man immer auf die nächste Jahreszeit. Ich glaube, auch der Winter kann viel Gutes mit sich bringen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s057",
+   "t": 812,
+   "speaker": "Cari",
+   "text": "Janusch, was ist deine Erkenntnis zum Winter in Berlin nach all den Interviews?"
+  },
+  {
+   "id": "s058",
+   "t": 817,
+   "speaker": "Janusch",
+   "text": "Meine Erkenntnis ist eindeutig: Die Leute kommen sehr gut mit dem Winter klar, die Leute genießen den Winter. Und die Jahreszeiten machen Spaß, aber mir nicht genug. Ich möchte mehr Sommer. Deshalb fahren wir beide bald in den Urlaub nach Australien und Neuseeland."
+  },
+  {
+   "id": "s059",
+   "t": 845,
+   "speaker": "Cari",
+   "text": "Genau. Wir sind dann ein paar Wochen weg, aber ansonsten genießen wir noch den Winter."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 361,
+   "asr": "Sponsor segment (tutoring platform)",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:01–07:41) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin in the snow. Passers-by are not named. Slang and repetitions smoothed; the sponsor segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 34,
+   "asr": "total geil",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 242,
+   "asr": "rudeln",
+   "edited": "rodeln",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 521,
+   "asr": "murmelt man sich ein",
+   "edited": "mummelt man sich ein",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 579,
+   "asr": "depri zu schieben",
+   "edited": "schlecht gelaunt zu sein",
+   "reason": "Slang paraphrased",
+   "confidence": "high"
+  },
+  {
+   "t": 596,
+   "asr": "ist geil",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 709,
+   "asr": "prinz lauerberg",
+   "edited": "Prenzlauer Berg",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "munter",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "lively, cheerful",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "nicht so munter wie im Sommer",
+    "t": 29
+   },
+   "example_new": "Am Morgen bin ich nicht sehr munter."
+  },
+  {
+   "id": "v02",
+   "de": "deprimierend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "depressing",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "finde ich es sehr deprimierend",
+    "t": 43
+   },
+   "example_new": "Das Wetter ist deprimierend."
+  },
+  {
+   "id": "v03",
+   "de": "Schneeflocke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schneeflocken",
+   "en": "snowflake",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Schneeflocken auf den Haaren",
+    "t": 59
+   },
+   "example_new": "Die ersten Schneeflocken fallen."
+  },
+  {
+   "id": "v04",
+   "de": "rutschig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "slippery",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Wenn es rutschig ist",
+    "t": 71
+   },
+   "example_new": "Vorsicht, die Straße ist rutschig!"
+  },
+  {
+   "id": "v05",
+   "de": "wurscht",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "all the same (coll.)",
+   "level": "extra",
+   "group": "Meinung",
+   "example_video": {
+    "text": "mir ist das wurscht",
+    "t": 81
+   },
+   "example_new": "Das ist mir wurscht."
+  },
+  {
+   "id": "v06",
+   "de": "Minderheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Minderheiten",
+   "en": "minority",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "ich bin eine Minderheit",
+    "t": 98
+   },
+   "example_new": "Wir sind hier in der Minderheit."
+  },
+  {
+   "id": "v07",
+   "de": "ausgerüstet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "equipped",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "Man muss ausgerüstet sein.",
+    "t": 110
+   },
+   "example_new": "Wir sind gut ausgerüstet."
+  },
+  {
+   "id": "v08",
+   "de": "eingepackt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wrapped up",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "richtig gut eingepackt",
+    "t": 124
+   },
+   "example_new": "Das Kind ist warm eingepackt."
+  },
+  {
+   "id": "v09",
+   "de": "gewohnt sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be used to",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Ich bin die Kälte nicht gewohnt.",
+    "t": 145
+   },
+   "example_new": "Ich bin frühes Aufstehen gewohnt."
+  },
+  {
+   "id": "v10",
+   "de": "neigen zu",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to tend to",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "der zu dieser Winterdepression neigt",
+    "t": 170
+   },
+   "example_new": "Er neigt zu Übertreibungen.",
+   "forms": "neigt – hat geneigt"
+  },
+  {
+   "id": "v11",
+   "de": "Hochnebel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "high fog",
+   "level": "extra",
+   "group": "Wetter",
+   "example_video": {
+    "text": "nur Hochnebel",
+    "t": 217
+   },
+   "example_new": "Heute gibt es viel Hochnebel."
+  },
+  {
+   "id": "v12",
+   "de": "auf die Stimmung drücken",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to dampen the mood",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "drückt das wirklich auf die Stimmung",
+    "t": 217
+   },
+   "example_new": "Das graue Wetter drückt auf die Stimmung."
+  },
+  {
+   "id": "v13",
+   "de": "rodeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to go sledging",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "rodeln geht",
+    "t": 234
+   },
+   "example_new": "Die Kinder rodeln den Berg hinunter.",
+   "forms": "rodelt – ist gerodelt"
+  },
+  {
+   "id": "v14",
+   "de": "Gesellschaftsspiel",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gesellschaftsspiele",
+   "en": "board game",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Gesellschaftsspiele",
+    "t": 274
+   },
+   "example_new": "Am Wochenende spielen wir Gesellschaftsspiele."
+  },
+  {
+   "id": "v15",
+   "de": "Schlittschuhlaufen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "ice skating",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "beim Schlittschuhlaufen zugucken",
+    "t": 320
+   },
+   "example_new": "Schlittschuhlaufen macht Spaß."
+  },
+  {
+   "id": "v16",
+   "de": "glatt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "icy, slippery",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "es ist vielleicht sogar glatt",
+    "t": 338
+   },
+   "example_new": "Die Straßen sind heute glatt."
+  },
+  {
+   "id": "v17",
+   "de": "schmelzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to melt",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "der Schnee schmilzt",
+    "t": 338
+   },
+   "example_new": "Das Eis schmilzt in der Sonne.",
+   "forms": "schmilzt – ist geschmolzen"
+  },
+  {
+   "id": "v18",
+   "de": "erschöpft",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "exhausted",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "erschöpfter",
+    "t": 464
+   },
+   "example_new": "Nach der Arbeit bin ich erschöpft."
+  },
+  {
+   "id": "v19",
+   "de": "Matsch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "slush, mud",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Was nervt, sind der Matsch und das Salz",
+    "t": 484
+   },
+   "example_new": "Nach dem Regen ist überall Matsch."
+  },
+  {
+   "id": "v20",
+   "de": "nasskalt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "cold and damp",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "so regnerisch und nasskalt",
+    "t": 511
+   },
+   "example_new": "Im November ist es oft nasskalt."
+  },
+  {
+   "id": "v21",
+   "de": "wetterfühlig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sensitive to the weather",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Du bist also wetterfühlig.",
+    "t": 548
+   },
+   "example_new": "Viele ältere Menschen sind wetterfühlig."
+  },
+  {
+   "id": "v22",
+   "de": "überspringen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to skip",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "nicht den ganzen Winter überspringen",
+    "t": 655
+   },
+   "example_new": "Ich überspringe das Frühstück.",
+   "forms": "überspringt – hat übersprungen"
+  },
+  {
+   "id": "v23",
+   "de": "Trubel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "hustle and bustle",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "diesen ganzen Trubel hier vermissen",
+    "t": 668
+   },
+   "example_new": "Ich mag den Trubel der Großstadt."
+  },
+  {
+   "id": "v24",
+   "de": "entkommen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to escape",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Da bin ich dem Winter sehr gut entkommen.",
+    "t": 739
+   },
+   "example_new": "Der Dieb ist entkommen.",
+   "forms": "entkommt – ist entkommen"
+  },
+  {
+   "id": "v25",
+   "de": "abwechslungsreich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "varied",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Das ist so abwechslungsreich",
+    "t": 772
+   },
+   "example_new": "Mein Job ist abwechslungsreich."
+  }
+ ],
+ "vocab_map": {
+  "title": "Winter in Berlin",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "munter",
+     "deprimierend",
+     "neigen zu",
+     "auf die Stimmung drücken",
+     "erschöpft"
+    ]
+   },
+   {
+    "label": "Wetter",
+    "items": [
+     "die Schneeflocke",
+     "rutschig",
+     "der Hochnebel",
+     "glatt",
+     "schmelzen",
+     "der Matsch",
+     "nasskalt"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "wurscht"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Minderheit"
+    ]
+   },
+   {
+    "label": "Kleidung",
+    "items": [
+     "ausgerüstet",
+     "eingepackt"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "gewohnt sein"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "rodeln",
+     "das Gesellschaftsspiel"
+    ]
+   },
+   {
+    "label": "Sport",
+    "items": [
+     "das Schlittschuhlaufen"
+    ]
+   },
+   {
+    "label": "Gesundheit",
+    "items": [
+     "wetterfühlig"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "überspringen"
+    ]
+   },
+   {
+    "label": "Stadt",
+    "items": [
+     "der Trubel"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "entkommen"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "abwechslungsreich"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "je … desto / umso",
+   "title_en": "Je kälter, desto besser",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 33)",
+   "explanation": "To link two developments, German uses je + comparative (subordinate clause, verb at the end), followed by desto or umso + comparative (main clause, verb right after the comparative phrase). In short spoken versions the verb is often left out: Je höher die Mieten, desto weniger die Coolheit. Short form without verb: Je kälter, desto besser.",
+   "table": {
+    "head": [
+     "Teil 1: je …",
+     "Teil 2: desto / umso …"
+    ],
+    "rows": [
+     [
+      "Je höher die Mieten sind,",
+      "desto weniger cool ist die Stadt."
+     ],
+     [
+      "Je mehr Spaß du selbst hast,",
+      "desto mehr Spaß haben die anderen mit dir."
+     ],
+     [
+      "Je älter ich werde,",
+      "umso cooler finde ich mich."
+     ],
+     [
+      "Je früher, ",
+      "desto besser. (kurz)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Je dunkler es ist, desto müder bin ich.",
+    "Je mehr Schnee, desto schöner!",
+    "Je öfter ich rausgehe, desto besser ist meine Stimmung."
+   ],
+   "pitfall": "Word order: je-part = verb at the END (Je mehr ich übe,); desto-part = comparative phrase, then the VERB (desto besser spreche ich) – not *desto ich spreche besser*.",
+   "quick_check": [
+    {
+     "q": "Je mehr ich lese, ___ mehr lerne ich.",
+     "a": "desto"
+    },
+    {
+     "q": "Je älter er wird, desto ruhiger ___ er. (werden)",
+     "a": "wird"
+    },
+    {
+     "q": "___ früher, desto besser.",
+     "a": "Je"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Je kälter, desto besser.",
+     "t": 589
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Vergleichssätze mit als ob",
+   "title_en": "Comparative clauses with als ob",
+   "level_note": null,
+   "explanation": "'als ob' introduces an unreal comparison ('as if'). The verb goes to the end, usually in Konjunktiv II: als ob ich krank wäre. In everyday speech, the indicative is also used: als ob man nicht so viel machen kann.",
+   "table": [
+    [
+     "Hauptsatz",
+     "als ob + …",
+     "Verb am Ende"
+    ],
+    [
+     "Es fühlt sich an,",
+     "als ob der Tag kurz",
+     "wäre."
+    ],
+    [
+     "Er tut so,",
+     "als ob er nichts",
+     "wüsste."
+    ],
+    [
+     "Es sieht aus,",
+     "als ob es gleich",
+     "schneien würde."
+    ]
+   ],
+   "examples_video": [
+    {
+     "text": "als ob man nicht so viel machen kann",
+     "t": 262
+    }
+   ],
+   "examples_new": [
+    "Es ist so kalt, als ob wir in Sibirien wären.",
+    "Sie tut so, als ob sie den Winter lieben würde.",
+    "Es fühlt sich an, als ob es schon Abend wäre."
+   ],
+   "pitfall": "With 'als' alone, the verb comes directly after 'als': als wäre der Tag kurz.",
+   "quick_check": [
+    [
+     "Es fühlt sich an, als ob es schon dunkel ___ (sein).",
+     "wäre"
+    ],
+    [
+     "Er tut so, als ob er keine Zeit ___ (haben).",
+     "hätte"
+    ]
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ö und ä",
+  "explanation": "ö: say e with rounded lips (schön, hören); ä is an open e (Käse, Männer). Long ä [ɛː] and short ä [ɛ] (Äpfel).",
+  "items": [
+   {
+    "de": "rutschig",
+    "note": "u kurz"
+   },
+   {
+    "de": "müde",
+    "note": "ü lang"
+   },
+   {
+    "de": "schmelzen / schmilzt",
+    "note": "e → i"
+   },
+   {
+    "de": "erschöpft",
+    "note": "ö kurz"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wintertief",
+   "context": "Im Büro. / At the office.",
+   "lines": [
+    {
+     "speaker": "Sara",
+     "text": "Ich bin so müde in letzter Zeit."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Das ist das Wetter. Es wird so früh dunkel – es fühlt sich an, als ob der Tag nur fünf Stunden hätte."
+    },
+    {
+     "speaker": "Sara",
+     "text": "Genau! Was machst du dagegen?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Ich gehe mittags spazieren und nehme Vitamin D."
+    }
+   ]
+  },
+  {
+   "title": "Schnee!",
+   "context": "Am Telefon. / On the phone.",
+   "lines": [
+    {
+     "speaker": "Opa",
+     "text": "Hier liegen 20 Zentimeter Schnee!"
+    },
+    {
+     "speaker": "Mila",
+     "text": "Super! Können wir morgen rodeln gehen?"
+    },
+    {
+     "speaker": "Opa",
+     "text": "Klar. Aber zieh dich warm an – es ist glatt draußen."
+    },
+    {
+     "speaker": "Mila",
+     "text": "Je mehr Schnee, desto besser!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "munter",
+     "lively"
+    ],
+    [
+     "deprimierend",
+     "depressing"
+    ],
+    [
+     "Schneeflocke",
+     "snowflake"
+    ],
+    [
+     "rutschig",
+     "slippery"
+    ],
+    [
+     "wurscht",
+     "all the same (coll.)"
+    ],
+    [
+     "Minderheit",
+     "minority"
+    ],
+    [
+     "ausgerüstet",
+     "equipped"
+    ],
+    [
+     "eingepackt",
+     "wrapped up"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „neigen zu“ in diesem Satz? „der zu dieser Winterdepression neigt“",
+     "options": [
+      "to tend to",
+      "to escape",
+      "exhausted"
+     ],
+     "answer": 0,
+     "explain": "to tend to",
+     "t": 170
+    },
+    {
+     "q": "Was bedeutet „auf die Stimmung drücken“ in diesem Satz? „drückt das wirklich auf die Stimmung“",
+     "options": [
+      "to dampen the mood",
+      "to be used to",
+      "high fog"
+     ],
+     "answer": 0,
+     "explain": "to dampen the mood",
+     "t": 217
+    },
+    {
+     "q": "Was bedeutet „rodeln“ in diesem Satz? „rodeln geht“",
+     "options": [
+      "wrapped up",
+      "snowflake",
+      "to go sledging"
+     ],
+     "answer": 2,
+     "explain": "to go sledging",
+     "t": 234
+    },
+    {
+     "q": "Was bedeutet „Gesellschaftsspiel“ in diesem Satz? „Gesellschaftsspiele“",
+     "options": [
+      "hustle and bustle",
+      "all the same (coll.)",
+      "board game"
+     ],
+     "answer": 2,
+     "explain": "board game",
+     "t": 274
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Viele Leute im Video genießen den Winter.",
+     "answer": true,
+     "explain": "„… die Leute genießen den Winter.“",
+     "t": 817
+    },
+    {
+     "q": "Für eine Frau sind 60 Zentimeter Schnee am Tag normal.",
+     "answer": true,
+     "explain": "„Für mich sind 60 Zentimeter Schnee am Tag normal.“",
+     "t": 98
+    },
+    {
+     "q": "Eine Lehrerin fährt jeden Winter einen Monat nach Thailand.",
+     "answer": false,
+     "explain": "„Das kann ich leider nicht, ich arbeite an der Schule.“",
+     "t": 716
+    },
+    {
+     "q": "Eine Frau würde den Berliner Trubel vermissen.",
+     "answer": true,
+     "explain": "„… diesen ganzen Trubel hier vermissen.“",
+     "t": 668
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "nicht so ___ wie im Sommer",
+     "answers": [
+      "munter"
+     ],
+     "explain": "munter – lively, cheerful",
+     "t": 29
+    },
+    {
+     "q": "finde ich es sehr ___",
+     "answers": [
+      "deprimierend"
+     ],
+     "explain": "deprimierend – depressing",
+     "t": 43
+    },
+    {
+     "q": "___ auf den Haaren",
+     "answers": [
+      "Schneeflocken"
+     ],
+     "explain": "Schneeflocke – snowflake",
+     "t": 59
+    },
+    {
+     "q": "Wenn es ___ ist",
+     "answers": [
+      "rutschig"
+     ],
+     "explain": "rutschig – slippery",
+     "t": 71
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "mir ist das ___",
+     "answers": [
+      "wurscht"
+     ],
+     "explain": "wurscht – all the same (coll.)",
+     "t": 81
+    },
+    {
+     "q": "ich bin eine ___",
+     "answers": [
+      "Minderheit"
+     ],
+     "explain": "Minderheit – minority",
+     "t": 98
+    },
+    {
+     "q": "Man muss ___ sein.",
+     "answers": [
+      "ausgerüstet"
+     ],
+     "explain": "ausgerüstet – equipped",
+     "t": 110
+    },
+    {
+     "q": "richtig gut ___",
+     "answers": [
+      "eingepackt"
+     ],
+     "explain": "eingepackt – wrapped up",
+     "t": 124
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Er ___ zu Übertreibungen. (neigen)",
+     "answers": [
+      "neigt"
+     ],
+     "explain": "neigen zu – to tend to"
+    },
+    {
+     "q": "Heute gibt es viel ___. (Hochnebel)",
+     "answers": [
+      "Hochnebel"
+     ],
+     "explain": "Hochnebel – high fog"
+    },
+    {
+     "q": "Die Kinder ___ den Berg hinunter. (rodeln)",
+     "answers": [
+      "rodeln"
+     ],
+     "explain": "rodeln – to go sledging"
+    },
+    {
+     "q": "Am Wochenende spielen wir ___. (Gesellschaftsspiel)",
+     "answers": [
+      "Gesellschaftsspiele"
+     ],
+     "explain": "Gesellschaftsspiel – board game"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "im Winter Berlin",
+      "manchmal Lust,",
+      "Haben Sie",
+      "zu verlassen?"
+     ],
+     "answer": "Haben Sie manchmal Lust, im Winter Berlin zu verlassen?",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ich bin",
+      "und aufgewachsen.",
+      "geboren",
+      "in Berlin"
+     ],
+     "answer": "Ich bin in Berlin geboren und aufgewachsen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auch einen",
+      "haben wir",
+      "Dieses Jahr",
+      "richtigen Winter."
+     ],
+     "answer": "Dieses Jahr haben wir auch einen richtigen Winter.",
+     "alt": []
+    },
+    {
+     "words": [
+      "über den",
+      "Bordstein",
+      "gesprungen sind?",
+      "Wie sie"
+     ],
+     "answer": "Wie sie über den Bordstein gesprungen sind?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Mein Job ist ___.",
+     "options": [
+      "Matsch",
+      "Minderheit",
+      "abwechslungsreich"
+     ],
+     "answer": 2,
+     "explain": "abwechslungsreich – varied"
+    },
+    {
+     "q": "Der Dieb ist ___.",
+     "options": [
+      "entkommen",
+      "wetterfühlig",
+      "neigen"
+     ],
+     "answer": 0,
+     "explain": "entkommen – to escape"
+    },
+    {
+     "q": "Ich mag den ___ der Großstadt.",
+     "options": [
+      "schmelzen",
+      "Trubel",
+      "abwechslungsreich"
+     ],
+     "answer": 1,
+     "explain": "Trubel – hustle and bustle"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie den Winter in Ihrer Stadt oder Region. Wie ist das Wetter? Was mögen Sie, was können Sie gar nicht leiden? Wie beeinflusst der Winter Ihre Stimmung, und was hilft Ihnen?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Winter in Berlin"
+    }
+   ],
+   "model": "In meiner Stadt ist der Winter meistens nasskalt und grau. Schnee gibt es nur selten, und wenn, dann schmilzt er schnell, und überall ist Matsch. Was ich gar nicht leiden kann, ist, dass es schon um 16 Uhr dunkel wird. Dann fühle ich mich, als ob der Tag vorbei wäre. Was mir hilft: Ich treffe mich oft mit Freunden zu Gesellschaftsspielen und gehe am Wochenende in die Sauna. Je mehr ich mich bewege, desto besser ist meine Stimmung."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie eine Liste: fünf Dinge, die Ihnen im Winter guttun. Vergleichen Sie sie mit einer anderen Person.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Im Winter fühle ich mich …",
+   "Am meisten mag ich …",
+   "Gar nicht leiden kann ich …",
+   "Es fühlt sich an, als ob …",
+   "Was mir hilft, ist …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „lively, cheerful“ auf Deutsch?",
+    "a": "munter"
+   },
+   {
+    "q": "Wie sagt man „depressing“ auf Deutsch?",
+    "a": "deprimierend"
+   },
+   {
+    "q": "Wie sagt man „snowflake“ auf Deutsch?",
+    "a": "Schneeflocke"
+   },
+   {
+    "q": "Wie sagt man „slippery“ auf Deutsch?",
+    "a": "rutschig"
+   },
+   {
+    "q": "Wie sagt man „minority“ auf Deutsch?",
+    "a": "Minderheit"
+   },
+   {
+    "q": "Wie sagt man „equipped“ auf Deutsch?",
+    "a": "ausgerüstet"
+   }
+  ],
+  "can_do": [
+   "I describe winter weather precisely.",
+   "I talk about how the weather affects my mood.",
+   "I say what I like and can't stand.",
+   "I use 'als ob' and 'je … desto'."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie fühlen Sie sich im Winter?",
+   "Was mögen Sie am Winter?",
+   "Sind Sie wetterfühlig?",
+   "Wohin würden Sie im Winter gern fahren?"
+  ]
+ },
+ "culture_note": {
+  "title": "Es gibt kein schlechtes Wetter …",
+  "text": "A popular German saying is 'Es gibt kein schlechtes Wetter, nur schlechte Kleidung' – there is no bad weather, only the wrong clothes. Germans like to go for a 'Winterspaziergang' even in the cold. Typical winter pleasures are sledging ('rodeln'), ice skating on frozen lakes, Christmas markets, sauna and board game evenings. Because the days in northern Germany are very short in December (sunset around 4 pm in Berlin), many people take vitamin D and talk about the 'Winterblues'."
+ }
+}
