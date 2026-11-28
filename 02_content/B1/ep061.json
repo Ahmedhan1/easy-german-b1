@@ -1,0 +1,1767 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 61,
+ "video_id": "vkt4gNbE_YE",
+ "video_title": "What is typical German? (1) | Easy German 20",
+ "duration_s": 403,
+ "title_de": "Typisch deutsch?",
+ "title_en": "What is typical German?",
+ "hook": "Punctuality, socks in sandals, bureaucracy and Currywurst – but also hospitality and open-mindedness. In the second part, the question gets harder: are Germans proud to be German? The answers range from a clear yes to 'that is not my own achievement'.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über Klischees und Eigenschaften sprechen.",
+   "en": "I can talk about stereotypes and qualities."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile nennen.",
+   "en": "I can name advantages and disadvantages."
+  },
+  {
+   "de": "Ich kann Nomen auf -keit, -heit und -ung bilden.",
+   "en": "I can form nouns with -keit, -heit and -ung."
+  },
+  {
+   "de": "Ich kann vorsichtig meine Meinung sagen.",
+   "en": "I can give opinions carefully."
+  },
+  {
+   "de": "Ich kann sagen, worauf ich stolz bin.",
+   "en": "I can say what I am proud of."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Klischees nennen",
+   "Meinung begründen",
+   "über Stolz und Heimat sprechen"
+  ],
+  "wortschatz": [
+   "Eigenschaften",
+   "Staat und Regeln",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Nomen auf -keit, -heit, -ung, -ei",
+   "froh / stolz sein, … zu",
+   "Ich würde sagen, das wäre …"
+  ],
+  "aussprache": [
+   "Die Endungen -ig und -lich"
+  ],
+  "landeskunde": "Nationalstolz in Deutschland",
+  "film": "What is typical German? (1)"
+ },
+ "meet_episode": {
+  "intro": "An early Easy German episode: people on the street name what they find typically German – and then talk about whether they are proud to be German.",
+  "speakers": [],
+  "format": "Street interviews; many short answers.",
+  "before_watch": [
+   "What is typical of your country?",
+   "Which clichés about Germans do you know?",
+   "Can one be proud of one's country?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Which quality is mentioned most often?",
+     "options": [
+      "Punctuality",
+      "Humour",
+      "Spontaneity"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the second question of the video?",
+     "options": [
+      "Are you proud to be German?",
+      "Where do you go on holiday?",
+      "What do you eat for breakfast?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do most people answer about pride?",
+     "options": [
+      "Rather 'glad' than 'proud'",
+      "Everybody is very proud",
+      "Nobody answers"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 3 say about German rules?",
+     "options": [
+      "Everything is regulated – with advantages and disadvantages",
+      "There are no rules",
+      "Rules are only good"
+     ],
+     "answer": 0,
+     "t": 38
+    },
+    {
+     "q": "What is Person 8's current example of 'going to extremes'?",
+     "options": [
+      "The energy transition",
+      "Football",
+      "Bureaucracy"
+     ],
+     "answer": 0,
+     "t": 160
+    },
+    {
+     "q": "Which of the clichés does Person 12 see in himself?",
+     "options": [
+      "Stress and beer",
+      "Order and discipline",
+      "Punctuality"
+     ],
+     "answer": 0,
+     "t": 217
+    },
+    {
+     "q": "Which advantages does Person 18 name?",
+     "options": [
+      "Economic security, order, reliable authorities",
+      "Good weather",
+      "Cheap food"
+     ],
+     "answer": 0,
+     "t": 279
+    },
+    {
+     "q": "Why is Person 23 not proud?",
+     "options": [
+      "It is not her own achievement",
+      "She does not like Germany",
+      "She is not German"
+     ],
+     "answer": 0,
+     "t": 352
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 4,
+   "speaker": "Interview",
+   "text": "Was ist für Sie typisch deutsch?"
+  },
+  {
+   "id": "s002",
+   "t": 8,
+   "speaker": "Person 1",
+   "text": "Typisch deutsch ist für mich Pünktlichkeit, Zuverlässigkeit. Bestimmte Mahlzeiten fallen mir ein, das ist ja noch typisch deutsch. Manchmal leider etwas Sturheit."
+  },
+  {
+   "id": "s003",
+   "t": 29,
+   "speaker": "Person 2",
+   "text": "Socken in den Sandalen, Bier, Fleiß, Zuverlässigkeit, Sauberkeit, Bürokratie."
+  },
+  {
+   "id": "s004",
+   "t": 38,
+   "speaker": "Person 3",
+   "text": "Ja, das haben wir auch schon herausgefunden: Es ist ja alles überbürokratisiert, kann man ja fast schon sagen. Es gibt ja nichts, wofür es keine Gesetze oder Vorschriften gibt. Also alles ist reglementiert. Aber das hat Vorteile, aber auch Nachteile.",
+   "flag": "unclear",
+   "note": "Speaker restarts the sentence; smoothed"
+  },
+  {
+   "id": "s005",
+   "t": 59,
+   "speaker": "Person 4",
+   "text": "Und Currywurst."
+  },
+  {
+   "id": "s006",
+   "t": 61,
+   "speaker": "Person 5",
+   "text": "Oh nein. Was ist für mich typisch deutsch? Das Spießerhafte finde ich typisch deutsch."
+  },
+  {
+   "id": "s007",
+   "t": 68,
+   "speaker": "Person 6",
+   "text": "Es gibt ganz typisch deutsches Essen: Brezel, Pommes und Bratwurst. Luxus, Unpünktlichkeit.",
+   "flag": "unclear",
+   "note": "ASR: 'Breetzel … Unpüglichkeit'"
+  },
+  {
+   "id": "s008",
+   "t": 82,
+   "speaker": "Interview",
+   "text": "Und sonst noch irgendwas, was für die Nation steht?"
+  },
+  {
+   "id": "s009",
+   "t": 88,
+   "speaker": "Person 7",
+   "text": "Ja, ich würde sagen: kalt. Nicht so diese Gastfreundschaft, die die Ausländer haben."
+  },
+  {
+   "id": "s010",
+   "t": 95,
+   "speaker": "Interview",
+   "text": "Haben Sie das zur WM auch so gesehen?"
+  },
+  {
+   "id": "s011",
+   "t": 99,
+   "speaker": "Person 7",
+   "text": "Wo waren wir zur WM? In Italien. Nee, da war Deutschland schon noch der Gastfreund, das muss ich sagen.",
+   "flag": "unclear",
+   "note": "ASR: 'Wo waren wir zu wel? In Italien. Ich meine wir.'"
+  },
+  {
+   "id": "s012",
+   "t": 136,
+   "speaker": "Person 8",
+   "text": "Überzogenheit. Etwas bis zum Extrem sozusagen durchzusetzen, manchmal auch gegen alle Vernunft. Also die mittlere, vernünftige Lösung muss manchmal leiden."
+  },
+  {
+   "id": "s013",
+   "t": 152,
+   "speaker": "Interview",
+   "text": "Also sollten die Deutschen vernünftiger sein?"
+  },
+  {
+   "id": "s014",
+   "t": 154,
+   "speaker": "Person 8",
+   "text": "Ja. Ruhiger, gelassener und nicht so verstiegen."
+  },
+  {
+   "id": "s015",
+   "t": 157,
+   "speaker": "Interview",
+   "text": "Haben Sie ein aktuelles Beispiel?"
+  },
+  {
+   "id": "s016",
+   "t": 160,
+   "speaker": "Person 8",
+   "text": "Die Energiewende. Absoluter Unsinn."
+  },
+  {
+   "id": "s017",
+   "t": 165,
+   "speaker": "Person 9",
+   "text": "Typisch deutsch: Man sagt den Deutschen bestimmte Tugenden nach, sprich, dass man pünktlich ist, dass man ehrgeizig ist, so wie beim Fußball, und dass man diszipliniert ist. Das ist auch für mich dann, sag ich mal, typisch deutsch."
+  },
+  {
+   "id": "s018",
+   "t": 183,
+   "speaker": "Person 10",
+   "text": "Typisch deutsch? Gemeinschaft, also unter den Völkern, das ist für mich typisch deutsch."
+  },
+  {
+   "id": "s019",
+   "t": 194,
+   "speaker": "Person 11",
+   "text": "Rechthaberei, Meckertum. Aber ich finde das eigentlich gar nicht. Ich finde, die Leute sind weltoffen, die sind freundlich, und das ist für mich auch typisch deutsch.",
+   "flag": "unclear",
+   "note": "ASR: 'aber ich finde das immer alles gar nicht'"
+  },
+  {
+   "id": "s020",
+   "t": 207,
+   "speaker": "Person 12",
+   "text": "Bier."
+  },
+  {
+   "id": "s021",
+   "t": 207,
+   "speaker": "Interview",
+   "text": "Sonst noch was?"
+  },
+  {
+   "id": "s022",
+   "t": 210,
+   "speaker": "Person 12",
+   "text": "Disziplin, Ordnung, Pünktlichkeit, Stress."
+  },
+  {
+   "id": "s023",
+   "t": 212,
+   "speaker": "Interview",
+   "text": "Siehst du das alles bei dir selbst?"
+  },
+  {
+   "id": "s024",
+   "t": 217,
+   "speaker": "Person 12",
+   "text": "Ordnung, Disziplin nicht. Nein. Stress schon, und Bier auch."
+  },
+  {
+   "id": "s025",
+   "t": 224,
+   "speaker": "Person 13",
+   "text": "Dass man hier zum Beispiel Hilfe vom Staat kriegt, ist ganz cool.",
+   "flag": "unclear",
+   "note": "ASR: 'Hilfe vom Start'"
+  },
+  {
+   "id": "s026",
+   "t": 232,
+   "speaker": "Interview",
+   "text": "Und würden Sie sagen, Sie sind stolz, Deutscher zu sein?"
+  },
+  {
+   "id": "s027",
+   "t": 235,
+   "speaker": "Person 14",
+   "text": "Nee. Nein."
+  },
+  {
+   "id": "s028",
+   "t": 235,
+   "speaker": "Interview",
+   "text": "Können Sie das begründen?"
+  },
+  {
+   "id": "s029",
+   "t": 237,
+   "speaker": "Person 14",
+   "text": "Ja, weil es immer mehr wird. Die kommen aus allen Ländern hierher, und ich habe so ein Gefühl, dass ich nicht mehr deutsch bin oder dass Deutschland gar nicht mehr so ist wie früher.",
+   "flag": "unclear",
+   "note": "ASR: 'von allen heren Ländern'"
+  },
+  {
+   "id": "s030",
+   "t": 246,
+   "speaker": "Person 15",
+   "text": "Ich bin froh, in Deutschland zu leben. Stolz, weiß ich nicht, finde ich den falschen Begriff. Aber ich bin ganz froh, in Deutschland zu leben."
+  },
+  {
+   "id": "s031",
+   "t": 256,
+   "speaker": "Person 16",
+   "text": "Nein."
+  },
+  {
+   "id": "s032",
+   "t": 257,
+   "speaker": "Interview",
+   "text": "Wieso nein?"
+  },
+  {
+   "id": "s033",
+   "t": 257,
+   "speaker": "Person 17",
+   "text": "Doch, wir sind zufrieden, dass wir Deutsche sind. Klar."
+  },
+  {
+   "id": "s034",
+   "t": 261,
+   "speaker": "Interview",
+   "text": "Du sagst nein. Wieso?"
+  },
+  {
+   "id": "s035",
+   "t": 263,
+   "speaker": "Person 16",
+   "text": "Ja, ist doch cool. Also, wenn man Engländerin wäre oder so …",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 276,
+   "speaker": "Interview",
+   "text": "Sind Sie stolz, Deutscher zu sein?"
+  },
+  {
+   "id": "s037",
+   "t": 279,
+   "speaker": "Person 18",
+   "text": "Kann man nicht sagen. Ich bin froh, dass ich es bin, wegen der Vorteile, die man dadurch hat: die wirtschaftliche Absicherung, die Ordnung, die Zuverlässigkeit, immer noch, der Behörden. Aber stolz würde ich das nicht nennen."
+  },
+  {
+   "id": "s038",
+   "t": 295,
+   "speaker": "Interview",
+   "text": "Weißt du, wieso?"
+  },
+  {
+   "id": "s039",
+   "t": 297,
+   "speaker": "Person 19",
+   "text": "Weil man hier aufgewachsen ist, weil das unsere Heimat ist und weil man hier die meisten Freunde hat.",
+   "flag": "unclear",
+   "note": "ASR: 'an all meisten Freunde'"
+  },
+  {
+   "id": "s040",
+   "t": 305,
+   "speaker": "Person 20",
+   "text": "Nein, stolz wäre der falsche Ausdruck."
+  },
+  {
+   "id": "s041",
+   "t": 309,
+   "speaker": "Interview",
+   "text": "Wie würden Sie es formulieren?"
+  },
+  {
+   "id": "s042",
+   "t": 311,
+   "speaker": "Person 20",
+   "text": "Ich bin ganz gerne Deutsche, aber stolz drauf bin ich nicht."
+  },
+  {
+   "id": "s043",
+   "t": 317,
+   "speaker": "Person 21",
+   "text": "Das ist heutzutage natürlich immer schwierig mit unserer Vergangenheit. Aber mittlerweile, denke ich schon, ist auch dieses Deutschgefühl wieder ein bisschen zurückgekehrt, und natürlich bin ich auch stolz, Deutscher zu sein. Auf jeden Fall."
+  },
+  {
+   "id": "s044",
+   "t": 331,
+   "speaker": "Interview",
+   "text": "Und wieso?"
+  },
+  {
+   "id": "s045",
+   "t": 331,
+   "speaker": "Person 21",
+   "text": "Ja, weil Deutschland halt ein schönes Land ist und wir auch stolz auf unser Land sein können."
+  },
+  {
+   "id": "s046",
+   "t": 337,
+   "speaker": "Interview",
+   "text": "Sind Sie froh, hier in Deutschland zu leben?"
+  },
+  {
+   "id": "s047",
+   "t": 340,
+   "speaker": "Person 22",
+   "text": "Ja."
+  },
+  {
+   "id": "s048",
+   "t": 341,
+   "speaker": "Interview",
+   "text": "Sind Sie stolz?"
+  },
+  {
+   "id": "s049",
+   "t": 342,
+   "speaker": "Person 22",
+   "text": "Da kenne ich die Sprache, da kenne ich die Leute, ich bin wie die. Ja, klar.",
+   "flag": "unclear",
+   "note": "Question and answer overlap"
+  },
+  {
+   "id": "s050",
+   "t": 347,
+   "speaker": "Interview",
+   "text": "Würden Sie auch sagen, dass Sie stolz sind, Deutsch zu sein?"
+  },
+  {
+   "id": "s051",
+   "t": 352,
+   "speaker": "Person 23",
+   "text": "Was heißt Stolz? Das ist nicht meine eigene Leistung. Ich bin auf eigene Leistungen stolz, aber das haben meine Eltern vollbracht, nicht ich."
+  },
+  {
+   "id": "s052",
+   "t": 377,
+   "speaker": "Interview",
+   "text": "Jeder, der hier lebt, ist für dich automatisch deutsch?"
+  },
+  {
+   "id": "s053",
+   "t": 380,
+   "speaker": "Person 24",
+   "text": "Ja."
+  },
+  {
+   "id": "s054",
+   "t": 385,
+   "speaker": "Person 25",
+   "text": "Wurst ist die Antwort auf alles."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Early street-interview episode; captions are auto-generated but fairly good. Music/applause markers removed.",
+   "confidence": "high"
+  },
+  {
+   "t": 106,
+   "asr": "For you, what's typical German? Beer sausages. … Germans are sausage and beer.",
+   "edited": "(omitted)",
+   "reason": "Short exchange in English with a tourist (beer and sausages) – not German content",
+   "confidence": "high"
+  },
+  {
+   "t": 263,
+   "asr": "And do you think it's good? Germany is a good country. Yeah. Better than England. So, you would want to live here?",
+   "edited": "(omitted)",
+   "reason": "English exchange omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 44,
+   "asr": "nichts, was ähm nicht irgendwie, wo es keine Gesetze oder oder Vorschriften für gibt",
+   "edited": "nichts, wofür es keine Gesetze oder Vorschriften gibt",
+   "reason": "Self-correction smoothed",
+   "confidence": "medium"
+  },
+  {
+   "t": 70,
+   "asr": "Breetzel … Unpüglichkeit",
+   "edited": "Brezel … Unpünktlichkeit",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 224,
+   "asr": "Hilfe vom Start",
+   "edited": "Hilfe vom Staat",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 365,
+   "asr": "Polizen oder alle Leute ist du bist aus. Aber ich besser gerne zurück Türkei.",
+   "edited": "(omitted)",
+   "reason": "Unintelligible non-native answer; not reconstructed",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "typisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "typical",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Was ist für Sie typisch deutsch?",
+    "t": 4
+   },
+   "example_new": "Das ist typisch für ihn!"
+  },
+  {
+   "id": "v02",
+   "de": "Pünktlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "punctuality",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Typisch deutsch ist für mich Pünktlichkeit",
+    "t": 8
+   },
+   "example_new": "Pünktlichkeit ist im Job wichtig.",
+   "note": "pünktlich; Gegenteil: die Unpünktlichkeit"
+  },
+  {
+   "id": "v03",
+   "de": "Zuverlässigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "reliability",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Pünktlichkeit, Zuverlässigkeit",
+    "t": 8
+   },
+   "example_new": "Ich schätze seine Zuverlässigkeit.",
+   "note": "zuverlässig"
+  },
+  {
+   "id": "v04",
+   "de": "Sturheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "stubbornness",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Manchmal leider etwas Sturheit.",
+    "t": 8
+   },
+   "example_new": "Seine Sturheit nervt mich.",
+   "note": "stur"
+  },
+  {
+   "id": "v05",
+   "de": "Fleiß",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "diligence, hard work",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Bier, Fleiß, Zuverlässigkeit",
+    "t": 29
+   },
+   "example_new": "Ohne Fleiß kein Preis.",
+   "note": "fleißig"
+  },
+  {
+   "id": "v06",
+   "de": "Sauberkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "cleanliness",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Sauberkeit, Bürokratie",
+    "t": 29
+   },
+   "example_new": "In der Küche ist Sauberkeit wichtig.",
+   "note": "sauber"
+  },
+  {
+   "id": "v07",
+   "de": "Bürokratie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "bureaucracy",
+   "level": "core",
+   "group": "Staat",
+   "example_video": {
+    "text": "Sauberkeit, Bürokratie.",
+    "t": 29
+   },
+   "example_new": "Die Bürokratie in Deutschland ist kompliziert.",
+   "note": "bürokratisch"
+  },
+  {
+   "id": "v08",
+   "de": "Vorschrift",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Vorschriften",
+   "en": "regulation, rule",
+   "level": "core",
+   "group": "Staat",
+   "example_video": {
+    "text": "wofür es keine Gesetze oder Vorschriften gibt",
+    "t": 38
+   },
+   "example_new": "Das ist gegen die Vorschriften."
+  },
+  {
+   "id": "v09",
+   "de": "reglementiert",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "regulated",
+   "level": "extra",
+   "group": "Staat",
+   "example_video": {
+    "text": "Also alles ist reglementiert.",
+    "t": 38
+   },
+   "example_new": "Der Markt ist streng reglementiert."
+  },
+  {
+   "id": "v10",
+   "de": "Vorteil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vorteile",
+   "en": "advantage",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Aber das hat Vorteile, aber auch Nachteile.",
+    "t": 38
+   },
+   "example_new": "Ein Vorteil der Stadt ist der Nahverkehr.",
+   "note": "Gegenteil: der Nachteil"
+  },
+  {
+   "id": "v11",
+   "de": "spießig",
+   "pos": "Adj. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "petty-bourgeois, square",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Das Spießerhafte finde ich typisch deutsch.",
+    "t": 61
+   },
+   "example_new": "Meine Nachbarn sind ein bisschen spießig.",
+   "note": "der Spießer; spießerhaft"
+  },
+  {
+   "id": "v12",
+   "de": "Gastfreundschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "hospitality",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Nicht so diese Gastfreundschaft, die die Ausländer haben.",
+    "t": 88
+   },
+   "example_new": "Die Gastfreundschaft in Georgien ist berühmt.",
+   "note": "gastfreundlich; der Gastgeber"
+  },
+  {
+   "id": "v13",
+   "de": "durchsetzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to push through, to enforce",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "Etwas bis zum Extrem sozusagen durchzusetzen",
+    "t": 136
+   },
+   "example_new": "Sie hat ihre Idee durchgesetzt.",
+   "forms": "setzt durch – hat durchgesetzt"
+  },
+  {
+   "id": "v14",
+   "de": "Vernunft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "reason, good sense",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "manchmal auch gegen alle Vernunft",
+    "t": 136
+   },
+   "example_new": "Nimm doch Vernunft an!",
+   "note": "vernünftig"
+  },
+  {
+   "id": "v15",
+   "de": "gelassen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "calm, composed",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Ruhiger, gelassener und nicht so verstiegen.",
+    "t": 154
+   },
+   "example_new": "Sie bleibt immer gelassen.",
+   "note": "die Gelassenheit"
+  },
+  {
+   "id": "v16",
+   "de": "Energiewende",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "energy transition",
+   "level": "core",
+   "group": "Staat",
+   "example_video": {
+    "text": "Die Energiewende.",
+    "t": 160
+   },
+   "example_new": "Die Energiewende soll das Klima schützen."
+  },
+  {
+   "id": "v17",
+   "de": "Tugend",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tugenden",
+   "en": "virtue",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Man sagt den Deutschen bestimmte Tugenden nach",
+    "t": 165
+   },
+   "example_new": "Geduld ist eine Tugend."
+  },
+  {
+   "id": "v18",
+   "de": "nachsagen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to say of someone (reputation)",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Man sagt den Deutschen bestimmte Tugenden nach",
+    "t": 165
+   },
+   "example_new": "Man sagt ihm nach, dass er sehr streng ist.",
+   "forms": "sagt nach – hat nachgesagt"
+  },
+  {
+   "id": "v19",
+   "de": "ehrgeizig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "ambitious",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "dass man ehrgeizig ist",
+    "t": 165
+   },
+   "example_new": "Sie ist sehr ehrgeizig im Beruf.",
+   "note": "der Ehrgeiz"
+  },
+  {
+   "id": "v20",
+   "de": "diszipliniert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "disciplined",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "und dass man diszipliniert ist",
+    "t": 165
+   },
+   "example_new": "Er trainiert sehr diszipliniert.",
+   "note": "die Disziplin"
+  },
+  {
+   "id": "v21",
+   "de": "Rechthaberei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "always wanting to be right",
+   "level": "extra",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Rechthaberei, Meckertum.",
+    "t": 194
+   },
+   "example_new": "Seine Rechthaberei ist anstrengend.",
+   "note": "rechthaberisch"
+  },
+  {
+   "id": "v22",
+   "de": "meckern",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to moan, to grumble",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Rechthaberei, Meckertum.",
+    "t": 194
+   },
+   "example_new": "Hör auf zu meckern!",
+   "forms": "meckert – hat gemeckert",
+   "note": "das Meckern; im Video: das Meckertum"
+  },
+  {
+   "id": "v23",
+   "de": "weltoffen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "cosmopolitan, open-minded",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Ich finde, die Leute sind weltoffen",
+    "t": 194
+   },
+   "example_new": "Hamburg ist eine weltoffene Stadt."
+  },
+  {
+   "id": "v24",
+   "de": "stolz sein auf",
+   "pos": "Ausdruck + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to be proud of",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und wir auch stolz auf unser Land sein können",
+    "t": 331
+   },
+   "example_new": "Ich bin stolz auf meine Tochter.",
+   "note": "der Stolz"
+  },
+  {
+   "id": "v25",
+   "de": "begründen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to give reasons for",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Können Sie das begründen?",
+    "t": 235
+   },
+   "example_new": "Bitte begründen Sie Ihre Meinung.",
+   "forms": "begründet – hat begründet",
+   "note": "der Grund, die Begründung"
+  },
+  {
+   "id": "v26",
+   "de": "Absicherung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Absicherungen",
+   "en": "security, protection",
+   "level": "core",
+   "group": "Staat",
+   "example_video": {
+    "text": "Die wirtschaftliche Absicherung",
+    "t": 279
+   },
+   "example_new": "Eine Versicherung ist eine gute Absicherung.",
+   "note": "sich absichern"
+  },
+  {
+   "id": "v27",
+   "de": "Heimat",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(selten: die Heimaten)",
+   "en": "home, homeland",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "weil das unsere Heimat ist",
+    "t": 297
+   },
+   "example_new": "Berlin ist meine zweite Heimat."
+  },
+  {
+   "id": "v28",
+   "de": "Leistung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Leistungen",
+   "en": "achievement, performance",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "Ich bin auf eigene Leistungen stolz",
+    "t": 352
+   },
+   "example_new": "Das war eine tolle Leistung!",
+   "note": "leisten"
+  }
+ ],
+ "vocab_map": {
+  "title": "Typisch deutsch",
+  "groups": [
+   {
+    "label": "Eigenschaften",
+    "items": [
+     "die Pünktlichkeit",
+     "die Zuverlässigkeit",
+     "die Sturheit",
+     "der Fleiß",
+     "die Sauberkeit",
+     "spießig",
+     "die Gastfreundschaft",
+     "gelassen",
+     "die Tugend",
+     "ehrgeizig",
+     "diszipliniert",
+     "die Rechthaberei",
+     "meckern",
+     "weltoffen"
+    ]
+   },
+   {
+    "label": "Staat und Regeln",
+    "items": [
+     "die Bürokratie",
+     "die Vorschrift",
+     "reglementiert",
+     "die Energiewende",
+     "die Absicherung"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "typisch",
+     "der Vorteil",
+     "nachsagen",
+     "begründen",
+     "durchsetzen",
+     "die Vernunft"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "stolz sein auf",
+     "die Heimat",
+     "die Leistung"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Eigenschaften als Nomen: -keit, -heit, -ung, -ei",
+   "title_en": "Qualities as nouns: -keit, -heit, -ung, -ei",
+   "level_note": null,
+   "explanation": "Many nouns for qualities are formed from adjectives and are always feminine: -heit (stur → die Sturheit, gelassen → die Gelassenheit), -keit after -ig, -lich, -bar, -sam (pünktlich → die Pünktlichkeit, zuverlässig → die Zuverlässigkeit, sauber → die Sauberkeit). From verbs, -ung (absichern → die Absicherung, leisten → die Leistung). -ei often sounds critical: die Rechthaberei, die Bürokratie (loan word), die Meckerei.",
+   "table": {
+    "head": [
+     "Basis",
+     "Nomen",
+     "Endung"
+    ],
+    "rows": [
+     [
+      "pünktlich",
+      "die Pünktlichkeit",
+      "-keit"
+     ],
+     [
+      "zuverlässig",
+      "die Zuverlässigkeit",
+      "-keit"
+     ],
+     [
+      "stur",
+      "die Sturheit",
+      "-heit"
+     ],
+     [
+      "gelassen",
+      "die Gelassenheit",
+      "-heit"
+     ],
+     [
+      "leisten",
+      "die Leistung",
+      "-ung"
+     ],
+     [
+      "recht haben",
+      "die Rechthaberei",
+      "-ei"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Typisch deutsch ist für mich Pünktlichkeit, Zuverlässigkeit.",
+     "t": 8
+    },
+    {
+     "text": "Manchmal leider etwas Sturheit.",
+     "t": 8
+    },
+    {
+     "text": "Die wirtschaftliche Absicherung",
+     "t": 279
+    }
+   ],
+   "examples_new": [
+    "Ehrlichkeit ist mir sehr wichtig.",
+    "Ich bewundere ihre Gelassenheit.",
+    "Die Lösung war eine gute Leistung."
+   ],
+   "pitfall": "Nouns with -heit, -keit, -ung and -ei are always feminine: die. That helps you guess the article.",
+   "quick_check": [
+    {
+     "q": "sauber → die ___",
+     "a": "Sauberkeit"
+    },
+    {
+     "q": "frei → die ___",
+     "a": "Freiheit"
+    },
+    {
+     "q": "Artikel von „Zuverlässigkeit“?",
+     "a": "die"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "Review: froh / stolz sein, … zu",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. Adjective + infinitive with zu: froh / stolz / bereit sein, … zu + infinitive. With separable verbs: durchzusetzen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich bin froh, hier zu wohnen.",
+    "Es ist wichtig, pünktlich zu sein.",
+    "Sie ist stolz, die Prüfung bestanden zu haben."
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Sind Sie stolz, Deutscher zu sein?",
+     "t": 276
+    },
+    {
+     "text": "Ich bin froh, in Deutschland zu leben.",
+     "t": 246
+    },
+    {
+     "text": "Etwas bis zum Extrem sozusagen durchzusetzen",
+     "t": 136
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Careful opinions: Ich würde sagen, das wäre …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Konjunktiv II for careful opinions: Ich würde sagen … / Das wäre … / Man sollte … It sounds less direct than the indicative.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich würde sagen: Die Deutschen sind pünktlich.",
+    "Man sollte nicht alles verallgemeinern.",
+    "Das wäre ein Klischee."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Also sollten die Deutschen vernünftiger sein?",
+     "t": 152
+    },
+    {
+     "text": "Nein, stolz wäre der falsche Ausdruck.",
+     "t": 305
+    },
+    {
+     "text": "Wie würden Sie es formulieren?",
+     "t": 309
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Die Endungen -ig und -lich",
+  "explanation": "At the end of a word or before a consonant, -ig is pronounced like 'ich' in standard German: fleißig [ˈflaɪ̯sɪç], ehrgeizig, zuverlässig. Before a vowel it is a normal g: fleißige, zuverlässiger. -lich always has the ich-sound: pünktlich, freundlich. In -keit, the k is clear: Pünktlichkeit [ˈpʏŋktlɪçkaɪ̯t].",
+  "items": [
+   {
+    "de": "zuverlässig",
+    "note": "-ig = [ɪç]"
+   },
+   {
+    "de": "ehrgeizig",
+    "note": "-ig = [ɪç]"
+   },
+   {
+    "de": "pünktlich",
+    "note": "-lich = [lɪç]"
+   },
+   {
+    "de": "Zuverlässigkeit",
+    "note": "[ɪçkaɪ̯t]"
+   }
+  ],
+  "task": "Sagen Sie: „Man sagt, die Deutschen sind pünktlich, fleißig und zuverlässig – aber ist das wirklich so?“"
+ },
+ "real_life": [
+  {
+   "title": "Im Sprachkurs",
+   "context": "Diskussion über Klischees. / Discussion about clichés.",
+   "lines": [
+    {
+     "speaker": "Lehrerin",
+     "text": "Was sagt man den Deutschen nach?"
+    },
+    {
+     "speaker": "Kenji",
+     "text": "Pünktlichkeit und Zuverlässigkeit. In meiner Firma stimmt das auch."
+    },
+    {
+     "speaker": "Sara",
+     "text": "Ich würde sagen, das ist ein Klischee. Meine WG-Mitbewohner kommen immer zu spät!"
+    },
+    {
+     "speaker": "Lehrerin",
+     "text": "Und was sagt man über Ihr Land?"
+    },
+    {
+     "speaker": "Sara",
+     "text": "Dass wir sehr gastfreundlich sind. Das stimmt meistens."
+    }
+   ]
+  },
+  {
+   "title": "Unter Freunden",
+   "context": "Nach der Fußball-WM. / After the World Cup.",
+   "lines": [
+    {
+     "speaker": "Max",
+     "text": "Bist du eigentlich stolz, Deutscher zu sein?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Stolz wäre der falsche Ausdruck. Ich bin froh, hier zu leben."
+    },
+    {
+     "speaker": "Max",
+     "text": "Warum nicht stolz?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Weil das nicht meine eigene Leistung ist. Auf meinen Abschluss bin ich stolz."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Eigenschaften",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Pünktlichkeit",
+     "punctuality"
+    ],
+    [
+     "die Zuverlässigkeit",
+     "reliability"
+    ],
+    [
+     "die Sturheit",
+     "stubbornness"
+    ],
+    [
+     "der Fleiß",
+     "diligence"
+    ],
+    [
+     "die Gastfreundschaft",
+     "hospitality"
+    ],
+    [
+     "ehrgeizig",
+     "ambitious"
+    ],
+    [
+     "weltoffen",
+     "open-minded"
+    ],
+    [
+     "gelassen",
+     "calm"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Typisch deutsch",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was findet Person 5 typisch deutsch?",
+     "options": [
+      "das Spießerhafte",
+      "die Gastfreundschaft",
+      "das Wetter"
+     ],
+     "answer": 0,
+     "explain": "„Das Spießerhafte finde ich typisch deutsch.“",
+     "t": 61
+    },
+    {
+     "q": "Wie war Deutschland laut Person 7 bei der WM?",
+     "options": [
+      "ein guter Gastgeber",
+      "kalt und unfreundlich",
+      "chaotisch"
+     ],
+     "answer": 0,
+     "explain": "„… da war Deutschland schon noch der Gastfreund …“",
+     "t": 88
+    },
+    {
+     "q": "Wie sollten die Deutschen laut Person 8 sein?",
+     "options": [
+      "ruhiger und gelassener",
+      "schneller",
+      "lauter"
+     ],
+     "answer": 0,
+     "explain": "„Ruhiger, gelassener …“",
+     "t": 154
+    },
+    {
+     "q": "Was findet Person 11 eigentlich typisch deutsch?",
+     "options": [
+      "Die Leute sind weltoffen und freundlich.",
+      "Die Leute meckern immer.",
+      "Die Leute sind kalt."
+     ],
+     "answer": 0,
+     "explain": "„… die Leute sind weltoffen …“",
+     "t": 194
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 2 nennt Socken in Sandalen.",
+     "answer": true,
+     "explain": "„Socken in den Sandalen …“",
+     "t": 29
+    },
+    {
+     "q": "Person 15 sagt, sie ist sehr stolz.",
+     "answer": false,
+     "explain": "„Stolz … finde ich den falschen Begriff.“",
+     "t": 246
+    },
+    {
+     "q": "Person 21 findet die Frage wegen der Vergangenheit schwierig.",
+     "answer": true,
+     "explain": "„… immer schwierig mit unserer Vergangenheit …“",
+     "t": 317
+    },
+    {
+     "q": "Person 20 ist gar nicht gern Deutsche.",
+     "answer": false,
+     "explain": "„Ich bin ganz gerne Deutsche, aber stolz drauf bin ich nicht.“",
+     "t": 311
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "-keit oder -heit?",
+   "instruction_de": "Ergänzen Sie -keit oder -heit.",
+   "instruction_en": "Fill in -keit or -heit.",
+   "items": [
+    {
+     "q": "pünktlich → die Pünktlich___",
+     "answers": [
+      "keit"
+     ],
+     "explain": "-lich → -keit."
+    },
+    {
+     "q": "stur → die Stur___",
+     "answers": [
+      "heit"
+     ],
+     "explain": "-heit."
+    },
+    {
+     "q": "sauber → die Sauber___",
+     "answers": [
+      "keit"
+     ],
+     "explain": "-er → -keit."
+    },
+    {
+     "q": "gelassen → die Gelassen___",
+     "answers": [
+      "heit"
+     ],
+     "explain": "-heit."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "froh / stolz sein, … zu",
+   "instruction_de": "Ergänzen Sie zu oder die Infinitivform mit zu.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich bin froh, in Deutschland ___ leben.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "froh sein, … zu + Infinitiv."
+    },
+    {
+     "q": "Sind Sie stolz, Deutscher ___ sein?",
+     "answers": [
+      "zu"
+     ],
+     "explain": "stolz sein, … zu."
+    },
+    {
+     "q": "Es ist schwer, so eine Idee ___. (durchsetzen)",
+     "answers": [
+      "durchzusetzen"
+     ],
+     "explain": "trennbar: durch-zu-setzen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Vorsichtig formulieren",
+   "instruction_de": "Ergänzen Sie würde, wäre oder sollte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Stolz ___ der falsche Ausdruck.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Wie ___ Sie es formulieren?",
+     "answers": [
+      "würden"
+     ],
+     "explain": "würden + Infinitiv."
+    },
+    {
+     "q": "Man ___ nicht so stur sein. (advice)",
+     "answers": [
+      "sollte"
+     ],
+     "explain": "sollte = Rat."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "typisch deutsch?",
+      "Was",
+      "für Sie",
+      "ist"
+     ],
+     "answer": "Was ist für Sie typisch deutsch?",
+     "alt": []
+    },
+    {
+     "words": [
+      "Vorteile,",
+      "Das hat",
+      "aber auch Nachteile."
+     ],
+     "answer": "Das hat Vorteile, aber auch Nachteile.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf eigene Leistungen",
+      "Ich",
+      "stolz.",
+      "bin"
+     ],
+     "answer": "Ich bin auf eigene Leistungen stolz.",
+     "alt": [
+      "Auf eigene Leistungen bin ich stolz."
+     ]
+    },
+    {
+     "words": [
+      "bestimmte Tugenden",
+      "Man",
+      "den Deutschen",
+      "nach.",
+      "sagt"
+     ],
+     "answer": "Man sagt den Deutschen bestimmte Tugenden nach.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Alles ist reglementiert.“",
+     "options": [
+      "Für alles gibt es Regeln.",
+      "Alles ist kaputt.",
+      "Alles ist teuer."
+     ],
+     "answer": 0,
+     "explain": "reglementiert = durch Regeln bestimmt.",
+     "t": 38
+    },
+    {
+     "q": "„Rechthaberei“",
+     "options": [
+      "immer recht haben wollen",
+      "Gerechtigkeit",
+      "ein Gesetz"
+     ],
+     "answer": 0,
+     "explain": "rechthaberisch sein.",
+     "t": 194
+    },
+    {
+     "q": "„Können Sie das begründen?“",
+     "options": [
+      "Können Sie sagen, warum?",
+      "Können Sie das wiederholen?",
+      "Können Sie das gründen?"
+     ],
+     "answer": 0,
+     "explain": "begründen = Gründe nennen.",
+     "t": 235
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Typisch für mein Land",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was ist typisch für Ihr Land? Welche Klischees stimmen, welche nicht? Sind Sie stolz auf Ihr Land oder eher froh?",
+   "instruction_en": "Write 80–100 words about what is typical of your country.",
+   "items": [
+    {
+     "q": "Klischees – stimmt / stimmt nicht – Stolz oder Freude"
+    }
+   ],
+   "model": "Man sagt den Brasilianern nach, dass sie immer fröhlich sind und gern tanzen. Das stimmt teilweise: Musik und Feste sind bei uns wirklich wichtig, und die Gastfreundschaft ist groß. Pünktlichkeit ist dagegen nicht so typisch – ein Termin um acht beginnt oft erst um halb neun. Das hat Vorteile, aber auch Nachteile. Nicht alle Klischees stimmen: Nicht jeder spielt Fußball, und viele Menschen arbeiten sehr diszipliniert. Stolz wäre für mich nicht das richtige Wort. Ich würde sagen, ich bin froh, aus einem so vielfältigen Land zu kommen, und auf meine Familie bin ich stolz."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Diskussion: Klischees über Deutschland und Ihr Land – stimmen sie? / Discuss clichés.",
+  "prep": [
+   "Was sagt man den Deutschen nach?",
+   "Was sagt man über Ihr Land?",
+   "Worauf sind Sie stolz?"
+  ],
+  "starters": [
+   "Man sagt den … nach, dass …",
+   "Ich würde sagen, das ist ein Klischee.",
+   "Das hat Vorteile, aber auch Nachteile.",
+   "Stolz wäre der falsche Ausdruck.",
+   "Ich bin froh, … zu …"
+  ],
+  "checklist": [
+   "I used nouns with -keit / -heit.",
+   "I used Konjunktiv II for careful opinions.",
+   "I gave reasons (weil …).",
+   "I asked others for their opinion."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "pünktlich → die ___",
+    "a": "Pünktlichkeit"
+   },
+   {
+    "q": "Artikel von „Sturheit“?",
+    "a": "die"
+   },
+   {
+    "q": "Gegenteil von „Vorteil“?",
+    "a": "Nachteil"
+   },
+   {
+    "q": "Ich bin stolz ___ meine Familie.",
+    "a": "auf"
+   },
+   {
+    "q": "Was ist ein „Spießer“?",
+    "a": "jemand, der sehr konservativ und kleinbürgerlich ist"
+   },
+   {
+    "q": "Stolz ___ der falsche Ausdruck. (Konj. II)",
+    "a": "wäre"
+   },
+   {
+    "q": "Was bedeutet „weltoffen“?",
+    "a": "offen für andere Kulturen"
+   }
+  ],
+  "can_do": [
+   "I can talk about clichés.",
+   "I can form nouns with -keit/-heit/-ung.",
+   "I can express careful opinions.",
+   "I can talk about pride and Heimat."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was ist für Sie typisch deutsch?",
+   "Welches Klischee über Ihr Land stimmt, welches nicht?",
+   "Sind Sie stolz auf Ihr Land? Begründen Sie.",
+   "Worauf sind Sie persönlich stolz?"
+  ]
+ },
+ "culture_note": {
+  "title": "Nationalstolz in Deutschland",
+  "text": "Because of the Nazi past, many Germans are careful with the words 'Stolz' and 'Nation'. Instead of 'Ich bin stolz, Deutscher zu sein', many prefer 'Ich bin froh, in Deutschland zu leben' or 'Ich bin gern Deutsche'. Big events like the 2006 football World Cup in Germany changed the mood a little: for the first time in decades, many people waved black-red-gold flags without discomfort. Clichés such as punctuality, order and bureaucracy are still common – but many Germans themselves see them with humour, and big cities such as Berlin, Hamburg or Cologne are known for being open and international."
+ }
+}

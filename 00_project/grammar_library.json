@@ -4620,5 +4620,71 @@
    }
   ],
   "first_ep": 60
+ },
+ "nomen_ung_keit_heit": {
+  "title_de": "Eigenschaften als Nomen: -keit, -heit, -ung, -ei",
+  "title_en": "Qualities as nouns: -keit, -heit, -ung, -ei",
+  "level_note": null,
+  "explanation": "Many nouns for qualities are formed from adjectives and are always feminine: -heit (stur → die Sturheit, gelassen → die Gelassenheit), -keit after -ig, -lich, -bar, -sam (pünktlich → die Pünktlichkeit, zuverlässig → die Zuverlässigkeit, sauber → die Sauberkeit). From verbs, -ung (absichern → die Absicherung, leisten → die Leistung). -ei often sounds critical: die Rechthaberei, die Bürokratie (loan word), die Meckerei.",
+  "table": {
+   "head": [
+    "Basis",
+    "Nomen",
+    "Endung"
+   ],
+   "rows": [
+    [
+     "pünktlich",
+     "die Pünktlichkeit",
+     "-keit"
+    ],
+    [
+     "zuverlässig",
+     "die Zuverlässigkeit",
+     "-keit"
+    ],
+    [
+     "stur",
+     "die Sturheit",
+     "-heit"
+    ],
+    [
+     "gelassen",
+     "die Gelassenheit",
+     "-heit"
+    ],
+    [
+     "leisten",
+     "die Leistung",
+     "-ung"
+    ],
+    [
+     "recht haben",
+     "die Rechthaberei",
+     "-ei"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ehrlichkeit ist mir sehr wichtig.",
+   "Ich bewundere ihre Gelassenheit.",
+   "Die Lösung war eine gute Leistung."
+  ],
+  "pitfall": "Nouns with -heit, -keit, -ung and -ei are always feminine: die. That helps you guess the article.",
+  "quick_check": [
+   {
+    "q": "sauber → die ___",
+    "a": "Sauberkeit"
+   },
+   {
+    "q": "frei → die ___",
+    "a": "Freiheit"
+   },
+   {
+    "q": "Artikel von „Zuverlässigkeit“?",
+    "a": "die"
+   }
+  ],
+  "first_ep": 61
  }
 }
