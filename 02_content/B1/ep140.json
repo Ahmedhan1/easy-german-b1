@@ -1,0 +1,2002 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 140,
+ "video_id": "DsFcOjFUgBU",
+ "video_title": "What Berliners like about their apartments | Easy German 298",
+ "duration_s": 500,
+ "title_de": "Meine Wohnung",
+ "title_en": "What Berliners like about their apartments",
+ "hook": "Creaky floorboards, high ceilings with stucco, a porcelain dog because real dogs aren't allowed, a kitchen-living room full of children and plants – Maria asks Berliners what they love about their flats and what their dream flat would look like.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann meine Wohnung beschreiben.",
+   "en": "I can describe my flat."
+  },
+  {
+   "de": "Ich kann sagen, wo ich mich am liebsten aufhalte.",
+   "en": "I can say where I like to spend time."
+  },
+  {
+   "de": "Ich beschreibe meine Traumwohnung.",
+   "en": "I describe my dream flat."
+  },
+  {
+   "de": "Ich verwende Adjektivendungen und am liebsten.",
+   "en": "I use adjective endings and am liebsten."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "eine Wohnung beschreiben",
+   "Vorlieben nennen",
+   "Wünsche äußern"
+  ],
+  "wortschatz": [
+   "Wohnen",
+   "Einrichtung",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Wechselpräpositionen: Wo? → Dativ",
+   "Superlativ vor dem Nomen: mein größter Wunsch",
+   "Adjektivendungen nach ein / kein / mein"
+  ],
+  "aussprache": [
+   "ö und ä"
+  ],
+  "landeskunde": "Wohnen in Deutschland",
+  "film": "What Berliners like about their apartments"
+ },
+ "meet_episode": {
+  "intro": "Maria asks people in Berlin what they like about their flats, where they spend most time and what their dream flat looks like.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Maria",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Describe your flat or room.",
+   "Where do you spend most time at home?",
+   "What does your dream flat look like?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Flats and living in Berlin",
+      "Holidays",
+      "Work"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people like?",
+     "options": [
+      "A cosy place, like the sofa or the bed",
+      "The neighbours",
+      "The rent"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is typical for Berlin flats?",
+     "options": [
+      "Old buildings with high ceilings",
+      "Small modern flats only",
+      "Houses with gardens"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 1 love about her flat?",
+     "options": [
+      "The creaky floorboards",
+      "The view",
+      "The bathroom"
+     ],
+     "answer": 0,
+     "t": 33
+    },
+    {
+     "q": "Why does Person 7 love his kitchen?",
+     "options": [
+      "He built it himself – a high-tech kitchen",
+      "It's big",
+      "It's old"
+     ],
+     "answer": 0,
+     "t": 83
+    },
+    {
+     "q": "Why does Person 10 have a porcelain dog?",
+     "options": [
+      "Real dogs aren't allowed",
+      "It's a present",
+      "She hates dogs"
+     ],
+     "answer": 0,
+     "t": 166
+    },
+    {
+     "q": "What did Person 22 see on TV?",
+     "options": [
+      "Everyone had the same IKEA shelf",
+      "Expensive flats",
+      "Empty rooms"
+     ],
+     "answer": 0,
+     "t": 355
+    },
+    {
+     "q": "Where does Cari spend most time?",
+     "options": [
+      "At her desk in her room",
+      "In the kitchen",
+      "On the balcony"
+     ],
+     "answer": 0,
+     "t": 117
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Heute möchten wir darüber reden, wie Menschen in Deutschland und speziell in Berlin wohnen. Was fragen wir gleich auf der Straße, Maria?"
+  },
+  {
+   "id": "s002",
+   "t": 9,
+   "speaker": "Maria",
+   "text": "Also, zuerst würde ich erst mal fragen, wo du dich am liebsten in deiner Wohnung aufhältst, wie deine Wohnung aussieht, ob du etwas verändern möchtest und wie deine Traumwohnung aussieht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s003",
+   "t": 19,
+   "speaker": "Cari",
+   "text": "Das sind doch gute Fragen. Ich gebe dir das Mikrofon, und los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 29,
+   "speaker": "Maria",
+   "text": "Was mögen Sie an Ihrer Wohnung am liebsten?"
+  },
+  {
+   "id": "s005",
+   "t": 33,
+   "speaker": "Person 1",
+   "text": "An meiner Wohnung mag ich am liebsten die knarrenden Dielenböden. So viel zum Thema Deutschlernen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 42,
+   "speaker": "Person 2",
+   "text": "In meiner Wohnung: mein Laptop und meine Couch und mein Bett."
+  },
+  {
+   "id": "s007",
+   "t": 46,
+   "speaker": "Person 3",
+   "text": "Ich glaube, meine Bücher mag ich am liebsten."
+  },
+  {
+   "id": "s008",
+   "t": 50,
+   "speaker": "Maria",
+   "text": "Wie sieht das aus?"
+  },
+  {
+   "id": "s009",
+   "t": 52,
+   "speaker": "Person 3",
+   "text": "Es ist halt ein Bücherregal. Sie stehen über Eck und sind voll."
+  },
+  {
+   "id": "s010",
+   "t": 60,
+   "speaker": "Person 4",
+   "text": "Meine Couch."
+  },
+  {
+   "id": "s011",
+   "t": 61,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s012",
+   "t": 61,
+   "speaker": "Person 4",
+   "text": "Weil ich da einfach am besten entspannen kann."
+  },
+  {
+   "id": "s013",
+   "t": 65,
+   "speaker": "Person 5",
+   "text": "Mein Bett."
+  },
+  {
+   "id": "s014",
+   "t": 66,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s015",
+   "t": 67,
+   "speaker": "Person 5",
+   "text": "Weil es gemütlich ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 77,
+   "speaker": "Person 6",
+   "text": "Meine Katze.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 82,
+   "speaker": "Person 7",
+   "text": "Meine Küche."
+  },
+  {
+   "id": "s018",
+   "t": 82,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s019",
+   "t": 83,
+   "speaker": "Person 7",
+   "text": "Weil ich die selber hingebaut habe. Das ist eine Hightech-Küche für Köche, mit Kombidämpfer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 92,
+   "speaker": "Maria",
+   "text": "Können Sie die Wohnung noch ein kleines bisschen beschreiben?"
+  },
+  {
+   "id": "s021",
+   "t": 96,
+   "speaker": "Person 1",
+   "text": "Ja, es ist eine Altbauwohnung, und genau, überall sind halt in den Zimmern diese großen, alten, breiten Dielenböden, mit so großen Lücken zwischen den einzelnen Brettern. Hohe Decken, also richtig schöne Altbauwohnung, mit diesem alten Berliner Charme."
+  },
+  {
+   "id": "s022",
+   "t": 114,
+   "speaker": "Maria",
+   "text": "Kannst du deine Wohnung ein bisschen beschreiben?"
+  },
+  {
+   "id": "s023",
+   "t": 117,
+   "speaker": "Person 8",
+   "text": "Also, ich habe zurzeit noch keine eigene Wohnung, aber ich wohne im Studentenwohnheim, und da besteht mein Zimmer aus einem Schreibtisch, einem Bett und einem Kleiderschrank und dem Kleiderständer.",
+   "flag": "unclear",
+   "note": "ASR: 'im schlimmen wohnheim'"
+  },
+  {
+   "id": "s024",
+   "t": 130,
+   "speaker": "Maria",
+   "text": "Und was magst du da am liebsten?"
+  },
+  {
+   "id": "s025",
+   "t": 132,
+   "speaker": "Person 8",
+   "text": "Das Bett.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 139,
+   "speaker": "Maria",
+   "text": "Und wie sieht eine Traumwohnung aus?"
+  },
+  {
+   "id": "s027",
+   "t": 143,
+   "speaker": "Person 9",
+   "text": "Schwierige Frage. Ich kann mich, glaube ich, gar nicht so festlegen. Ich glaube, es ist eher so ein Gefühl, also vielleicht schön hell, und dass man ein Gemütlichkeitsgefühl hat. Ja, dann ist es auch egal, ob das jetzt am Wasser ist oder irgendwo in einem Hochhaus oder was weiß ich. Wenn das Feeling stimmt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 161,
+   "speaker": "Maria",
+   "text": "Können Sie Ihr Wohnzimmer ein bisschen genauer beschreiben?"
+  },
+  {
+   "id": "s029",
+   "t": 166,
+   "speaker": "Person 10",
+   "text": "Also, wir haben einen Fernseher drin, einen kleinen Balkon dran und einen kleinen Porzellanhund, weil wir keinen richtigen Hund haben dürfen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 180,
+   "speaker": "Maria",
+   "text": "Ihr Lieblingsort in Ihrer Wohnung?"
+  },
+  {
+   "id": "s031",
+   "t": 184,
+   "speaker": "Person 11",
+   "text": "Die Wohnung besteht eigentlich nur aus Schlafzimmer, Wohnzimmer und Küche, und ich glaube, das Wohnzimmer, das ist schon am gemütlichsten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 184,
+   "speaker": "Maria",
+   "text": "Deine Traumwohnung?"
+  },
+  {
+   "id": "s033",
+   "t": 195,
+   "speaker": "Person 12",
+   "text": "Viel Platz, hohe Wände, Fenster.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 202,
+   "speaker": "Maria",
+   "text": "Wenn du was verändern kannst, was wäre das?"
+  },
+  {
+   "id": "s035",
+   "t": 207,
+   "speaker": "Person 12",
+   "text": "Einen Hund in der Wohnung zu haben. Ich glaube, dafür ist erst Platz nötig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 211,
+   "speaker": "Person 13",
+   "text": "Mein Lieblingsplatz in unserer Wohnung: im Wohnzimmer."
+  },
+  {
+   "id": "s037",
+   "t": 220,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s038",
+   "t": 221,
+   "speaker": "Person 13",
+   "text": "Da ist es am bequemsten."
+  },
+  {
+   "id": "s039",
+   "t": 222,
+   "speaker": "Maria",
+   "text": "Können Sie das Wohnzimmer ein bisschen beschreiben?"
+  },
+  {
+   "id": "s040",
+   "t": 229,
+   "speaker": "Person 13",
+   "text": "Fernsehecke, große Couch, viele Fenster, viele Pflanzen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 231,
+   "speaker": "Person 14",
+   "text": "Wo ich mich am liebsten aufhalte? In der warmen Küche, Wohnküche. Also da können die Kinder spielen, kann ich kochen. Da halte ich mich am liebsten auf. Also ein großer Raum: In einer Ecke sind die Kinder, dann ist das Sofa, Fernseher, Küchentisch, Küche, große Fenster, viel Licht und viele bunte Farben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 253,
+   "speaker": "Person 15",
+   "text": "Am liebsten draußen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 256,
+   "speaker": "Person 15",
+   "text": "Ich habe eine Wohnung, und ich habe da ein Bett, und da halte ich mich nachts auf, und tagsüber gern draußen. Im Winter lieber im Bett. Kommt drauf an.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 269,
+   "speaker": "Person 16",
+   "text": "Am liebsten schon in meinem Zimmer, oder in der Küche, um mit anderen zusammenzusitzen. Ich wohne in einer WG.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s045",
+   "t": 285,
+   "speaker": "Person 17",
+   "text": "Im Wohnzimmer."
+  },
+  {
+   "id": "s046",
+   "t": 286,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s047",
+   "t": 287,
+   "speaker": "Person 17",
+   "text": "Weil da die meisten Menschen sind, mit denen wir zusammen sind, mit meiner Familie.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s048",
+   "t": 296,
+   "speaker": "Person 18",
+   "text": "Im Studentenwohnheim wohnten einfach noch andere Studenten oder auch noch andere Leute, ganz unterschiedliche Nationen, komplett gemixt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s049",
+   "t": 306,
+   "speaker": "Maria",
+   "text": "Können Sie Ihre Wohnung ein bisschen beschreiben?"
+  },
+  {
+   "id": "s050",
+   "t": 310,
+   "speaker": "Person 19",
+   "text": "Zwei Zimmer, Küche, Bad. Die Wohnung war sehr klein, aber ich hatte so ein Wohn-Schlafzimmer als einen Raum und eine große Küche. Das war sehr schön. Ich mag die Küche gerne, mit einem schönen Küchentisch, wo alle zusammensitzen können, abends zusammen essen können.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s051",
+   "t": 329,
+   "speaker": "Maria",
+   "text": "Wie sieht deine Wohnung aus? Kannst du sie ein bisschen beschreiben?"
+  },
+  {
+   "id": "s052",
+   "t": 333,
+   "speaker": "Person 20",
+   "text": "Also, wir haben eine Dreiraumwohnung: große Küche, großes Wohnzimmer und dann quasi die beiden Schlafzimmer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 339,
+   "speaker": "Maria",
+   "text": "Meinen Sie, Ihre Wohnung ist typisch für Berlin?"
+  },
+  {
+   "id": "s054",
+   "t": 342,
+   "speaker": "Person 21",
+   "text": "Ich glaube schon. Es ist ein schöner Altbau, relativ puristisch eingerichtet, aber mit so ein paar alten und neuen Akzenten. Ich glaube schon."
+  },
+  {
+   "id": "s055",
+   "t": 352,
+   "speaker": "Maria",
+   "text": "Meinen Sie, Ihre Wohnung ist typisch für Berlin?"
+  },
+  {
+   "id": "s056",
+   "t": 355,
+   "speaker": "Person 22",
+   "text": "Ja. Ich habe letztens einen Fernsehbericht gesehen. Da ging es um typische Wohnzimmer in Berlin, und jeder hatte in der Ecke das gleiche Regal von IKEA.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s057",
+   "t": 369,
+   "speaker": "Maria",
+   "text": "Meinst du, deine Wohnung ist typisch für Berlin?"
+  },
+  {
+   "id": "s058",
+   "t": 373,
+   "speaker": "Person 23",
+   "text": "Ja, ich denke schon. So ein typischer Berliner Schnitt, so ein schmaler Gang, so von der Form. Ich denke schon, dass es eine typische Berliner Wohnung ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s059",
+   "t": 391,
+   "speaker": "Maria",
+   "text": "Wie sieht deine Traumwohnung aus?"
+  },
+  {
+   "id": "s060",
+   "t": 394,
+   "speaker": "Person 24",
+   "text": "Traumwohnung: Altbauwohnung, hohe Decken, Stuck, alles in Weiß und Schwarz, große Couch, großes Bett.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s061",
+   "t": 404,
+   "speaker": "Maria",
+   "text": "Und wie sieht eine Traumwohnung aus?"
+  },
+  {
+   "id": "s062",
+   "t": 408,
+   "speaker": "Person 25",
+   "text": "Ich kann ihr nur zustimmen. Also auf jeden Fall viel Licht, gemütlich, auf jeden Fall viel Platz für Bücherregale, und viel Platz, um sich auch mit den Büchern irgendwohin zu setzen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s063",
+   "t": 420,
+   "speaker": "Maria",
+   "text": "Und wenn Sie was verändern könnten, was würden Sie verändern?"
+  },
+  {
+   "id": "s064",
+   "t": 424,
+   "speaker": "Person 26",
+   "text": "Ein Haus bauen und dahin ziehen, ins Grüne."
+  },
+  {
+   "id": "s065",
+   "t": 427,
+   "speaker": "Maria",
+   "text": "Und du, Cari, wo hältst du dich am liebsten in deiner Wohnung auf?",
+   "flag": "unclear",
+   "note": "ASR: 'caribo'"
+  },
+  {
+   "id": "s066",
+   "t": 433,
+   "speaker": "Cari",
+   "text": "Das ist gar nicht so schwierig zu beantworten, denn wir haben nur zwei Zimmer, und eins ist Janusch' Zimmer, und eins ist mein Zimmer. Deswegen bin ich natürlich immer in meinem.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s067",
+   "t": 442,
+   "speaker": "Maria",
+   "text": "Und was ist da dein Lieblingsplatz?"
+  },
+  {
+   "id": "s068",
+   "t": 445,
+   "speaker": "Cari",
+   "text": "Der Schreibtisch, wo ich eure Kommentare beantworte und den ganzen Tag auf YouTube surfe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s069",
+   "t": 452,
+   "speaker": "Maria",
+   "text": "Okay, cool. Was können denn jetzt noch unsere Zuschauer machen?"
+  },
+  {
+   "id": "s070",
+   "t": 452,
+   "speaker": "Cari",
+   "text": "Ihr könnt uns erzählen, wie eure Wohnung aussieht, was ihr an eurer Wohnung mögt, wie eure Wohnsituation ist. Schreibt uns dazu einen Kommentar."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 455,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:35–08:20) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Maria in Berlin; captions partly garbled. Unclear passages reconstructed only where clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 8,
+   "asr": "woher du dich am liebsten in einer wohnung auf",
+   "edited": "wo du dich am liebsten in deiner Wohnung aufhältst",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 37,
+   "asr": "dielen bögen böden",
+   "edited": "Dielenböden",
+   "reason": "ASR (self-correction)",
+   "confidence": "high"
+  },
+  {
+   "t": 67,
+   "asr": "war ich mich da requiem nämlich selber",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 82,
+   "asr": "ist das so nachhaltig oder ist das meer ist",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 114,
+   "asr": "im schlimmen wohnheim",
+   "edited": "im Studentenwohnheim",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 130,
+   "asr": "ein deutsches wird mit dem monster zusammen und auf uns alle meint",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 161,
+   "asr": "wunder dass ein fernseher",
+   "edited": "einen Fernseher",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 192,
+   "asr": "eine wohnung wissen schreiben",
+   "edited": "Deine Traumwohnung?",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 205,
+   "asr": "ich glaube ja erst platz",
+   "edited": "dafür ist erst Platz nötig",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 228,
+   "asr": "fernseher ecke es ergibt coach",
+   "edited": "Fernsehecke, große Couch",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 268,
+   "asr": "überall lange",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 277,
+   "asr": "mit anderen worten laden 19 rwg",
+   "edited": "Ich wohne in einer WG.",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 296,
+   "asr": "da wurden nur stimmten also dass sie mal begeht sich",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 363,
+   "asr": "jeder hatte den zeitpunkt von ikea und jeder hatte weil sie was noch dabei war",
+   "edited": "jeder hatte in der Ecke das gleiche Regal von IKEA",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 378,
+   "asr": "berliner schnitt moment so ein schmales band",
+   "edited": "Berliner Schnitt, so ein schmaler Gang",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 386,
+   "asr": "ich hätte gerne willkommen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 394,
+   "asr": "wird stück alles",
+   "edited": "Stuck, alles",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 440,
+   "asr": "1 des jahres zimmer",
+   "edited": "eins ist Janusch' Zimmer",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 440,
+   "asr": "der lyxor zusammen schreibtisch",
+   "edited": "Der Schreibtisch",
+   "reason": "ASR",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich aufhalten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to stay, to spend time",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "wo du dich am liebsten in deiner Wohnung aufhältst",
+    "t": 9
+   },
+   "example_new": "Wo hältst du dich am liebsten auf?",
+   "forms": "hält sich auf – hat sich aufgehalten"
+  },
+  {
+   "id": "v02",
+   "de": "Traumwohnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Traumwohnungen",
+   "en": "dream flat",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "und wie deine Traumwohnung aussieht",
+    "t": 9
+   },
+   "example_new": "Meine Traumwohnung hat einen Balkon."
+  },
+  {
+   "id": "v03",
+   "de": "knarren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to creak",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "die knarrenden Dielenböden",
+    "t": 33
+   },
+   "example_new": "Die Tür knarrt.",
+   "forms": "knarrt – hat geknarrt"
+  },
+  {
+   "id": "v04",
+   "de": "Dielenboden",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Dielenböden",
+   "en": "floorboards",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "die knarrenden Dielenböden",
+    "t": 33
+   },
+   "example_new": "Wir haben schöne alte Dielenböden."
+  },
+  {
+   "id": "v05",
+   "de": "über Eck",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "across the corner",
+   "level": "expression",
+   "group": "Einrichtung",
+   "example_video": {
+    "text": "Sie stehen über Eck und sind voll.",
+    "t": 52
+   },
+   "example_new": "Das Sofa steht über Eck."
+  },
+  {
+   "id": "v06",
+   "de": "gemütlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "cosy",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Weil es gemütlich ist.",
+    "t": 67
+   },
+   "example_new": "Das Café ist sehr gemütlich.",
+   "note": "die Gemütlichkeit"
+  },
+  {
+   "id": "v07",
+   "de": "Altbauwohnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Altbauwohnungen",
+   "en": "flat in an old building",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "es ist eine Altbauwohnung",
+    "t": 96
+   },
+   "example_new": "Altbauwohnungen haben hohe Decken."
+  },
+  {
+   "id": "v08",
+   "de": "Lücke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Lücken",
+   "en": "gap",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "mit so großen Lücken zwischen den einzelnen Brettern",
+    "t": 96
+   },
+   "example_new": "Zwischen den Zähnen ist eine Lücke."
+  },
+  {
+   "id": "v09",
+   "de": "Decke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Decken",
+   "en": "ceiling",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Hohe Decken, also richtig schöne Altbauwohnung",
+    "t": 96
+   },
+   "example_new": "Die Decke ist drei Meter hoch.",
+   "note": "also: blanket"
+  },
+  {
+   "id": "v10",
+   "de": "Charme",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "charm",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "mit diesem alten Berliner Charme",
+    "t": 96
+   },
+   "example_new": "Die Stadt hat viel Charme."
+  },
+  {
+   "id": "v11",
+   "de": "Studentenwohnheim",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Studentenwohnheime",
+   "en": "student hall of residence",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "aber ich wohne im Studentenwohnheim",
+    "t": 117
+   },
+   "example_new": "Im Studentenwohnheim ist es laut."
+  },
+  {
+   "id": "v12",
+   "de": "bestehen aus",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to consist of",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "da besteht mein Zimmer aus einem Schreibtisch, einem Bett und einem Kleiderschrank",
+    "t": 117
+   },
+   "example_new": "Die Wohnung besteht aus drei Zimmern.",
+   "forms": "besteht – bestand – hat bestanden"
+  },
+  {
+   "id": "v13",
+   "de": "Kleiderschrank",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kleiderschränke",
+   "en": "wardrobe",
+   "level": "core",
+   "group": "Einrichtung",
+   "example_video": {
+    "text": "einem Bett und einem Kleiderschrank",
+    "t": 117
+   },
+   "example_new": "Der Kleiderschrank ist voll."
+  },
+  {
+   "id": "v14",
+   "de": "sich festlegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to commit oneself",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Ich kann mich, glaube ich, gar nicht so festlegen.",
+    "t": 143
+   },
+   "example_new": "Ich will mich noch nicht festlegen.",
+   "forms": "legt sich fest – hat sich festgelegt"
+  },
+  {
+   "id": "v15",
+   "de": "hell",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "bright, light",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "also vielleicht schön hell",
+    "t": 143
+   },
+   "example_new": "Die Wohnung ist schön hell.",
+   "note": "Gegenteil: dunkel"
+  },
+  {
+   "id": "v16",
+   "de": "Hochhaus",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Hochhäuser",
+   "en": "high-rise",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "irgendwo in einem Hochhaus",
+    "t": 143
+   },
+   "example_new": "Wir wohnen im 12. Stock eines Hochhauses."
+  },
+  {
+   "id": "v17",
+   "de": "bequem",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "comfortable",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Da ist es am bequemsten.",
+    "t": 221
+   },
+   "example_new": "Das Sofa ist sehr bequem."
+  },
+  {
+   "id": "v18",
+   "de": "Pflanze",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Pflanzen",
+   "en": "plant",
+   "level": "core",
+   "group": "Einrichtung",
+   "example_video": {
+    "text": "viele Fenster, viele Pflanzen",
+    "t": 229
+   },
+   "example_new": "Ich habe viele Pflanzen auf dem Balkon."
+  },
+  {
+   "id": "v19",
+   "de": "Wohnküche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wohnküchen",
+   "en": "kitchen-living room",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "In der warmen Küche, Wohnküche.",
+    "t": 231
+   },
+   "example_new": "Wir essen in der Wohnküche."
+  },
+  {
+   "id": "v20",
+   "de": "WG",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die WGs",
+   "en": "shared flat",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Ich wohne in einer WG.",
+    "t": 269
+   },
+   "example_new": "In meiner WG wohnen vier Leute.",
+   "note": "die Wohngemeinschaft"
+  },
+  {
+   "id": "v21",
+   "de": "Dreiraumwohnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Dreiraumwohnungen",
+   "en": "three-room flat",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "wir haben eine Dreiraumwohnung",
+    "t": 333
+   },
+   "example_new": "Sie suchen eine Dreiraumwohnung.",
+   "note": "also: Dreizimmerwohnung"
+  },
+  {
+   "id": "v22",
+   "de": "puristisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "minimalist",
+   "level": "extra",
+   "group": "Einrichtung",
+   "example_video": {
+    "text": "relativ puristisch eingerichtet",
+    "t": 342
+   },
+   "example_new": "Das Zimmer ist puristisch eingerichtet."
+  },
+  {
+   "id": "v23",
+   "de": "einrichten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to furnish",
+   "level": "core",
+   "group": "Einrichtung",
+   "example_video": {
+    "text": "relativ puristisch eingerichtet",
+    "t": 342
+   },
+   "example_new": "Wir richten die neue Wohnung ein.",
+   "forms": "richtet ein – hat eingerichtet"
+  },
+  {
+   "id": "v24",
+   "de": "Schnitt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schnitte",
+   "en": "layout",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "So ein typischer Berliner Schnitt",
+    "t": 373
+   },
+   "example_new": "Die Wohnung hat einen guten Schnitt."
+  },
+  {
+   "id": "v25",
+   "de": "Stuck",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "stucco (ceiling decoration)",
+   "level": "extra",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Altbauwohnung, hohe Decken, Stuck",
+    "t": 394
+   },
+   "example_new": "Im Altbau gibt es oft Stuck an der Decke."
+  },
+  {
+   "id": "v26",
+   "de": "zustimmen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to agree",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich kann ihr nur zustimmen.",
+    "t": 408
+   },
+   "example_new": "Ich stimme dir zu.",
+   "forms": "stimmt zu – hat zugestimmt"
+  },
+  {
+   "id": "v27",
+   "de": "ins Grüne",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to the countryside",
+   "level": "expression",
+   "group": "Natur",
+   "example_video": {
+    "text": "Ein Haus bauen und dahin ziehen, ins Grüne.",
+    "t": 424
+   },
+   "example_new": "Am Wochenende fahren wir ins Grüne."
+  }
+ ],
+ "vocab_map": {
+  "title": "Meine Wohnung",
+  "groups": [
+   {
+    "label": "Wohnen",
+    "items": [
+     "sich aufhalten",
+     "die Traumwohnung",
+     "knarren",
+     "der Dielenboden",
+     "gemütlich",
+     "die Altbauwohnung",
+     "die Lücke",
+     "die Decke",
+     "das Studentenwohnheim",
+     "bestehen aus",
+     "hell",
+     "das Hochhaus",
+     "bequem",
+     "die Wohnküche",
+     "die WG",
+     "die Dreiraumwohnung",
+     "der Schnitt",
+     "der Stuck"
+    ]
+   },
+   {
+    "label": "Einrichtung",
+    "items": [
+     "über Eck",
+     "der Kleiderschrank",
+     "die Pflanze",
+     "puristisch",
+     "einrichten"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "der Charme"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "sich festlegen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "zustimmen"
+    ]
+   },
+   {
+    "label": "Natur",
+    "items": [
+     "ins Grüne"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Wechselpräpositionen: Wo? → Dativ",
+   "title_en": "Where? in der Küche, im Wohnzimmer",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 54)",
+   "explanation": "Nine prepositions can take the dative or the accusative: in, an, auf, unter, über, vor, hinter, neben, zwischen. When they describe a LOCATION (Wo?), they take the dative: Justina ist in der Kirche / sitzt auf dem Tisch / steht zwischen den Fahrrädern. Contractions: in dem → im, an dem → am. Dative plural nouns get -n: zwischen den Büschen, den Fahrrädern. wo? → Dativ: in der Küche, im Wohnzimmer, auf dem Balkon.",
+   "table": {
+    "head": [
+     "Präposition",
+     "Beispiel (Wo? + Dativ)"
+    ],
+    "rows": [
+     [
+      "in",
+      "in der Kirche, im Geschäft"
+     ],
+     [
+      "an",
+      "an der Säule, am Telefon"
+     ],
+     [
+      "auf",
+      "auf dem Tisch, auf der Bank"
+     ],
+     [
+      "unter",
+      "unter dem Tisch, unter der Treppe"
+     ],
+     [
+      "über",
+      "über dem Mülleimer"
+     ],
+     [
+      "vor",
+      "vor dem Motorrad, vor der Tür"
+     ],
+     [
+      "hinter",
+      "hinter dem Schild, hinter der Pflanze"
+     ],
+     [
+      "neben",
+      "neben dem Brunnen, neben dem Bus"
+     ],
+     [
+      "zwischen",
+      "zwischen den Fahrrädern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich sitze am liebsten auf dem Sofa.",
+    "Die Bücher stehen im Regal.",
+    "Wir essen in der Küche."
+   ],
+   "pitfall": "Wo? (location) → Dativ: Ich bin in der Küche. Wohin? (direction) → Akkusativ: Ich gehe in die Küche. Don't forget the dative plural -n: zwischen den Büschen.",
+   "quick_check": [
+    {
+     "q": "Justina ist in ___ Kirche. (die)",
+     "a": "der"
+    },
+    {
+     "q": "Er sitzt ___ Tisch. (an + dem)",
+     "a": "am"
+    },
+    {
+     "q": "zwischen den Fahrräd___",
+     "a": "ern"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Wo hältst du dich am liebsten in deiner Wohnung auf?",
+     "t": 427
+    },
+    {
+     "text": "Mein Lieblingsplatz in unserer Wohnung: im Wohnzimmer.",
+     "t": 211
+    },
+    {
+     "text": "In der warmen Küche, Wohnküche.",
+     "t": 231
+    }
+   ]
+  },
+  {
+   "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+   "title_en": "am liebsten, am gemütlichsten",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten. am liebsten, am bequemsten, am gemütlichsten (am + -sten).",
+   "table": {
+    "head": [
+     "Artikel",
+     "maskulin (der Wunsch)",
+     "feminin (die Zeit)",
+     "neutral (das Video)"
+    ],
+    "rows": [
+     [
+      "der/die/das",
+      "der größte Wunsch",
+      "die schönste Zeit",
+      "das beste Video"
+     ],
+     [
+      "mein/meine/mein",
+      "mein größter Wunsch",
+      "meine schönste Zeit",
+      "mein bestes Video"
+     ],
+     [
+      "prädikativ",
+      "am größten",
+      "am schönsten",
+      "am besten"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Am liebsten bin ich auf dem Balkon.",
+    "Die Küche ist am hellsten.",
+    "Mein Bett ist am gemütlichsten."
+   ],
+   "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+   "quick_check": [
+    {
+     "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+     "a": "größter"
+    },
+    {
+     "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ trinke ich Tee. (gern)",
+     "a": "liebsten"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "An meiner Wohnung mag ich am liebsten die knarrenden Dielenböden.",
+     "t": 33
+    },
+    {
+     "text": "Da ist es am bequemsten.",
+     "t": 221
+    },
+    {
+     "text": "das ist schon am gemütlichsten",
+     "t": 184
+    }
+   ]
+  },
+  {
+   "title_de": "Adjektivendungen nach ein / kein / mein",
+   "title_en": "Describing rooms: einen kleinen Balkon",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 40)",
+   "explanation": "After ein-words (ein, kein, mein, dein, unser …), the adjective shows the gender when the article does not: ein großer Freundeskreis (m.), ein buntes Leben (n.), eine große Gruppe (f.). In the dative and genitive and in the plural after kein/mein, the ending is -en: mit einem guten Freund, meine engsten Freunde, keine neuen Leute. Describing a flat: adjective endings after ein/eine/einen (Nom. and Akk.).",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "neutral",
+     "feminin",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "ein großer Kreis",
+      "ein buntes Leben",
+      "eine große Gruppe",
+      "meine guten Freunde"
+     ],
+     [
+      "Akkusativ",
+      "einen großen Kreis",
+      "ein buntes Leben",
+      "eine große Gruppe",
+      "meine guten Freunde"
+     ],
+     [
+      "Dativ",
+      "einem großen Kreis",
+      "einem bunten Leben",
+      "einer großen Gruppe",
+      "meinen guten Freunden"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir haben einen großen Balkon.",
+    "Es ist eine helle Wohnung.",
+    "Ich wünsche mir ein großes Bett."
+   ],
+   "pitfall": "Masculine accusative: einen großen Freundeskreis (not *einen großer*). Neuter nominative/accusative: ein buntes Leben (the -es shows it is neuter).",
+   "quick_check": [
+    {
+     "q": "Er ist ein ehrlich___ Mensch.",
+     "a": "ehrlicher"
+    },
+    {
+     "q": "Ich habe einen groß___ Freundeskreis.",
+     "a": "großen"
+    },
+    {
+     "q": "Sie hat ein bunt___ Leben.",
+     "a": "buntes"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "eine Hightech-Küche für Köche",
+     "t": 83
+    },
+    {
+     "text": "einen kleinen Balkon dran und einen kleinen Porzellanhund",
+     "t": 166
+    },
+    {
+     "text": "ein schöner Altbau",
+     "t": 342
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ö und ä",
+  "explanation": "ö: say e with rounded lips (schön, hören); ä is an open e (Käse, Männer). Long ä [ɛː] and short ä [ɛ] (Äpfel).",
+  "items": [
+   {
+    "de": "die Dielenböden",
+    "note": "ö"
+   },
+   {
+    "de": "gemütlich",
+    "note": "ü"
+   },
+   {
+    "de": "die Lücke",
+    "note": "short ü"
+   },
+   {
+    "de": "die Küche",
+    "note": "short ü"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wohnungsbesichtigung",
+   "context": "Eine Interessentin besichtigt eine Wohnung. / Viewing a flat.",
+   "lines": [
+    {
+     "speaker": "Vermieter",
+     "text": "Das ist das Wohnzimmer. Es ist ein Altbau mit hohen Decken."
+    },
+    {
+     "speaker": "Lara",
+     "text": "Oh, die Dielenböden sind wunderschön! Und es ist so hell."
+    },
+    {
+     "speaker": "Vermieter",
+     "text": "Hier ist noch ein kleiner Balkon."
+    },
+    {
+     "speaker": "Lara",
+     "text": "Perfekt. Darf man hier Haustiere haben?"
+    },
+    {
+     "speaker": "Vermieter",
+     "text": "Eine Katze ja, einen Hund leider nicht."
+    }
+   ]
+  },
+  {
+   "title": "Neue Wohnung",
+   "context": "Freunde am Telefon. / Friends on the phone.",
+   "lines": [
+    {
+     "speaker": "Tim",
+     "text": "Und, wie ist deine neue Wohnung?"
+    },
+    {
+     "speaker": "Ece",
+     "text": "Klein, aber gemütlich. Am liebsten bin ich in der Wohnküche."
+    },
+    {
+     "speaker": "Tim",
+     "text": "Und wie sieht deine Traumwohnung aus?"
+    },
+    {
+     "speaker": "Ece",
+     "text": "Ein großes Bücherregal, viel Licht und ein Garten im Grünen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "sich aufhalten",
+     "to stay"
+    ],
+    [
+     "Traumwohnung",
+     "dream flat"
+    ],
+    [
+     "knarren",
+     "to creak"
+    ],
+    [
+     "Dielenboden",
+     "floorboards"
+    ],
+    [
+     "über Eck",
+     "across the corner"
+    ],
+    [
+     "gemütlich",
+     "cosy"
+    ],
+    [
+     "Altbauwohnung",
+     "flat in an old building"
+    ],
+    [
+     "Lücke",
+     "gap"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Decke“ in diesem Satz? „Hohe Decken, also richtig schöne Altbauwohnung“",
+     "options": [
+      "ceiling",
+      "layout",
+      "student hall of residence"
+     ],
+     "answer": 0,
+     "explain": "ceiling",
+     "t": 96
+    },
+    {
+     "q": "Was bedeutet „Charme“ in diesem Satz? „mit diesem alten Berliner Charme“",
+     "options": [
+      "to agree",
+      "charm",
+      "wardrobe"
+     ],
+     "answer": 1,
+     "explain": "charm",
+     "t": 96
+    },
+    {
+     "q": "Was bedeutet „Studentenwohnheim“ in diesem Satz? „aber ich wohne im Studentenwohnheim“",
+     "options": [
+      "shared flat",
+      "student hall of residence",
+      "to stay, to spend time"
+     ],
+     "answer": 1,
+     "explain": "student hall of residence",
+     "t": 117
+    },
+    {
+     "q": "Was bedeutet „bestehen aus“ in diesem Satz? „da besteht mein Zimmer aus einem Schreibtisch, einem Bett und einem Kleiderschrank“",
+     "options": [
+      "to consist of",
+      "gap",
+      "shared flat"
+     ],
+     "answer": 0,
+     "explain": "to consist of",
+     "t": 117
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 3 mag ihre Bücher am liebsten.",
+     "answer": true,
+     "explain": "„… meine Bücher mag ich am liebsten.“",
+     "t": 46
+    },
+    {
+     "q": "Person 8 hat schon eine eigene große Wohnung.",
+     "answer": false,
+     "explain": "„… ich habe zurzeit noch keine eigene Wohnung …“",
+     "t": 117
+    },
+    {
+     "q": "Für Person 9 ist das Gefühl wichtiger als der Ort.",
+     "answer": true,
+     "explain": "„Wenn das Feeling stimmt.“",
+     "t": 143
+    },
+    {
+     "q": "Person 26 möchte in der Stadt bleiben.",
+     "answer": false,
+     "explain": "„Ein Haus bauen … ins Grüne.“",
+     "t": 424
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "und wie deine ___ aussieht",
+     "answers": [
+      "Traumwohnung"
+     ],
+     "explain": "Traumwohnung – dream flat",
+     "t": 9
+    },
+    {
+     "q": "die ___ Dielenböden",
+     "answers": [
+      "knarrenden"
+     ],
+     "explain": "knarren – to creak",
+     "t": 33
+    },
+    {
+     "q": "Weil es ___ ist.",
+     "answers": [
+      "gemütlich"
+     ],
+     "explain": "gemütlich – cosy",
+     "t": 67
+    },
+    {
+     "q": "es ist eine ___",
+     "answers": [
+      "Altbauwohnung"
+     ],
+     "explain": "Altbauwohnung – flat in an old building",
+     "t": 96
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "mit so großen ___ zwischen den einzelnen Brettern",
+     "answers": [
+      "Lücken"
+     ],
+     "explain": "Lücke – gap",
+     "t": 96
+    },
+    {
+     "q": "Hohe ___, also richtig schöne Altbauwohnung",
+     "answers": [
+      "Decken"
+     ],
+     "explain": "Decke – ceiling",
+     "t": 96
+    },
+    {
+     "q": "mit diesem alten Berliner ___",
+     "answers": [
+      "Charme"
+     ],
+     "explain": "Charme – charm",
+     "t": 96
+    },
+    {
+     "q": "aber ich wohne im ___",
+     "answers": [
+      "Studentenwohnheim"
+     ],
+     "explain": "Studentenwohnheim – student hall of residence",
+     "t": 117
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Die Stadt hat viel ___. (Charme)",
+     "answers": [
+      "Charme"
+     ],
+     "explain": "Charme – charm"
+    },
+    {
+     "q": "Im ___ ist es laut. (Studentenwohnheim)",
+     "answers": [
+      "Studentenwohnheim"
+     ],
+     "explain": "Studentenwohnheim – student hall of residence"
+    },
+    {
+     "q": "Die Wohnung ___ aus drei Zimmern. (bestehen)",
+     "answers": [
+      "besteht"
+     ],
+     "explain": "bestehen aus – to consist of"
+    },
+    {
+     "q": "Der ___ ist voll. (Kleiderschrank)",
+     "answers": [
+      "Kleiderschrank"
+     ],
+     "explain": "Kleiderschrank – wardrobe"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Ihrer Wohnung?",
+      "in",
+      "Ihr Lieblingsort"
+     ],
+     "answer": "Ihr Lieblingsort in Ihrer Wohnung?",
+     "alt": []
+    },
+    {
+     "words": [
+      "halt",
+      "ein Bücherregal.",
+      "Es ist"
+     ],
+     "answer": "Es ist halt ein Bücherregal.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ist typisch",
+      "Meinst du,",
+      "für Berlin?",
+      "deine Wohnung"
+     ],
+     "answer": "Meinst du, deine Wohnung ist typisch für Berlin?",
+     "alt": []
+    },
+    {
+     "words": [
+      "meine Bücher",
+      "Ich glaube,",
+      "am liebsten.",
+      "mag ich"
+     ],
+     "answer": "Ich glaube, meine Bücher mag ich am liebsten.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Im Altbau gibt es oft ___ an der Decke.",
+     "options": [
+      "puristisch",
+      "Stuck",
+      "hell"
+     ],
+     "answer": 1,
+     "explain": "Stuck – stucco (ceiling decoration)"
+    },
+    {
+     "q": "Die Wohnung hat einen guten ___.",
+     "options": [
+      "Schnitt",
+      "Hochhaus",
+      "Studentenwohnheim"
+     ],
+     "answer": 0,
+     "explain": "Schnitt – layout"
+    },
+    {
+     "q": "Das Zimmer ist ___ eingerichtet.",
+     "options": [
+      "Hochhaus",
+      "bequem",
+      "puristisch"
+     ],
+     "answer": 2,
+     "explain": "puristisch – minimalist"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie Ihre Wohnung oder Ihr Zimmer (60–80 Wörter): Wie sieht sie aus? Wo halten Sie sich am liebsten auf und warum? Wie sähe Ihre Traumwohnung aus?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Meine Wohnung"
+    }
+   ],
+   "model": "Ich wohne in einer kleinen Zweizimmerwohnung in einem Altbau. Die Wohnung hat hohe Decken, alte Dielenböden und einen kleinen Balkon nach Süden. Am liebsten halte ich mich im Wohnzimmer auf, weil dort mein bequemes Sofa und viele Pflanzen stehen. Die Küche ist leider sehr klein. Meine Traumwohnung wäre hell und ruhig, mit einer großen Wohnküche, einem Garten und viel Platz für Bücher – am besten im Grünen, aber nicht zu weit von der Stadt."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Wohnungsrundgang: Beschreiben Sie Ihre Wohnung so genau, dass Ihr Partner einen Grundriss zeichnen kann.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Wenn man reinkommt, …",
+   "Links ist …, rechts ist …",
+   "Am liebsten halte ich mich … auf, weil …",
+   "Wir haben einen großen …",
+   "Meine Traumwohnung hätte …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to stay, to spend time“ auf Deutsch?",
+    "a": "sich aufhalten"
+   },
+   {
+    "q": "Wie sagt man „dream flat“ auf Deutsch?",
+    "a": "Traumwohnung"
+   },
+   {
+    "q": "Wie sagt man „to creak“ auf Deutsch?",
+    "a": "knarren"
+   },
+   {
+    "q": "Wie sagt man „floorboards“ auf Deutsch?",
+    "a": "Dielenboden"
+   },
+   {
+    "q": "Wie sagt man „across the corner“ auf Deutsch?",
+    "a": "über Eck"
+   },
+   {
+    "q": "Wie sagt man „cosy“ auf Deutsch?",
+    "a": "gemütlich"
+   }
+  ],
+  "can_do": [
+   "I can describe my flat.",
+   "I can say where I like to spend time.",
+   "I describe my dream flat.",
+   "I use adjective endings and am liebsten."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie sieht Ihre Wohnung aus?",
+   "Wo halten Sie sich am liebsten auf?",
+   "Was würden Sie verändern?",
+   "Wie sieht Ihre Traumwohnung aus?"
+  ]
+ },
+ "culture_note": {
+  "title": "Wohnen in Deutschland",
+  "text": "More than half of Germans rent rather than own their home – in Berlin over 80 % are tenants. Berlin's typical 'Altbau' flats were built around 1900: high ceilings (often over 3 metres), stucco, wooden floorboards and tiled stoves, often around a courtyard. Flats are described by the number of rooms excluding kitchen and bathroom (a 'Zweizimmerwohnung' has a living room and a bedroom); in East Germany people often say 'Zweiraumwohnung'. Rental contracts often forbid dogs without the landlord's permission – hence the porcelain dog in the video."
+ }
+}
