@@ -5307,5 +5307,61 @@
    }
   ],
   "first_ep": 72
+ },
+ "was_macht_dich_gluecklich": {
+  "title_de": "Was macht dich glücklich? – Subjekt am Satzende",
+  "title_en": "What makes you happy? – subject at the end",
+  "level_note": null,
+  "explanation": "In 'Was macht dich glücklich?', was is the subject and dich is the accusative object. In the answer, the thing that makes you happy is the subject, and it can come first or later: Freundschaft macht mich glücklich. / Glücklich macht mich Freundschaft. Also with infinitive phrases: Zeit mit der Familie zu verbringen (macht mich glücklich). With wenn-clauses: Es macht mich glücklich, wenn ich andere glücklich machen kann. Note the verb agrees with the subject: Bücher machen mich glücklich.",
+  "table": {
+   "head": [
+    "Satz",
+    "Subjekt",
+    "Objekt"
+   ],
+   "rows": [
+    [
+     "Was macht dich glücklich?",
+     "was",
+     "dich"
+    ],
+    [
+     "Schokolade macht mich glücklich.",
+     "Schokolade",
+     "mich"
+    ],
+    [
+     "Glücklich macht mich Freundschaft.",
+     "Freundschaft",
+     "mich"
+    ],
+    [
+     "Bücher machen mich glücklich.",
+     "Bücher (Plural!)",
+     "mich"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Was macht euch glücklich?",
+   "Gute Gespräche machen mich glücklich.",
+   "Mich macht Musik glücklich."
+  ],
+  "pitfall": "With a plural subject, the verb is plural: Freunde machen mich glücklich (not: macht).",
+  "quick_check": [
+   {
+    "q": "Was macht ___ glücklich? (du)",
+    "a": "dich"
+   },
+   {
+    "q": "Bücher ___ mich glücklich.",
+    "a": "machen"
+   },
+   {
+    "q": "Was macht ___ glücklich? (Sie)",
+    "a": "Sie"
+   }
+  ],
+  "first_ep": 73
  }
 }
