@@ -1,0 +1,1975 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 103,
+ "video_id": "t3-kExglgdk",
+ "video_title": "What kind of person are you? | Easy German 255",
+ "duration_s": 533,
+ "title_de": "Was für ein Mensch sind Sie?",
+ "title_en": "What kind of person are you?",
+ "hook": "Happy, balanced, a little bit spontaneous? Janosch asks people in Berlin what kind of person they are, what their strengths are, what makes them happy – and what shaped them. An ice-cream maker who surfs in winter gives the longest answers.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann meinen Charakter beschreiben.",
+   "en": "I can describe my personality."
+  },
+  {
+   "de": "Ich kann über Stärken und Vorlieben sprechen.",
+   "en": "I can talk about strengths and likes."
+  },
+  {
+   "de": "Ich bilde Nomen mit -heit und -keit.",
+   "en": "I form nouns with -heit and -keit."
+  },
+  {
+   "de": "Ich verwende Adjektivendungen nach ein.",
+   "en": "I use adjective endings after ein."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "sich beschreiben",
+   "Stärken nennen",
+   "über Prägungen sprechen"
+  ],
+  "wortschatz": [
+   "Charakter",
+   "Eigenschaften",
+   "Gefühle und Lebensstil"
+  ],
+  "grammatik": [
+   "ein guter Mensch",
+   "-heit / -keit",
+   "Relativsatz mit was"
+  ],
+  "aussprache": [
+   "Endung -ig: [ɪç]"
+  ],
+  "landeskunde": "Stärken und Schwächen im Vorstellungsgespräch",
+  "film": "What kind of person are you?"
+ },
+ "meet_episode": {
+  "intro": "Janosch asks people on the streets of Berlin what kind of person they are, what makes them happy and how they became who they are.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Janosch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What kind of person are you?",
+   "What are your strengths?",
+   "Who shaped you most?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Personality",
+      "Jobs",
+      "Holidays"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man who appears several times do?",
+     "options": [
+      "He makes ice cream",
+      "He is a teacher",
+      "He is a pilot"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who shaped many of the people?",
+     "options": [
+      "Their parents",
+      "Their teachers",
+      "Celebrities"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why is one man very happy right now?",
+     "options": [
+      "He has just become a father",
+      "He won money",
+      "He is on holiday"
+     ],
+     "answer": 0,
+     "t": 193
+    },
+    {
+     "q": "What does the ice-cream maker do in winter?",
+     "options": [
+      "Travel and surf",
+      "Make more ice cream",
+      "Ski"
+     ],
+     "answer": 0,
+     "t": 269
+    },
+    {
+     "q": "Which food does someone not like?",
+     "options": [
+      "Peanuts",
+      "Bread",
+      "Fish"
+     ],
+     "answer": 0,
+     "t": 290
+    },
+    {
+     "q": "Why does one person need balance?",
+     "options": [
+      "Working only is too much",
+      "He is ill",
+      "He has children"
+     ],
+     "answer": 0,
+     "t": 334
+    },
+    {
+     "q": "What else shaped the ice-cream maker?",
+     "options": [
+      "Berlin and time abroad",
+      "School",
+      "Sport"
+     ],
+     "answer": 0,
+     "t": 449
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Letzte Woche hat Janosch ein neues Video gemacht, und das ist so gut angekommen, dass wir ihn direkt noch mal losschicken. Hier ist Janosch!"
+  },
+  {
+   "id": "s002",
+   "t": 7,
+   "speaker": "Janosch",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 8,
+   "speaker": "Cari",
+   "text": "Janosch geht gleich raus, und unser Thema heute ist Menschsein. Wir möchten mit Menschen darüber reden, was für Menschen sie sind, und einfach mal gucken, was sie darauf antworten. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'die amish geht gleich raus'"
+  },
+  {
+   "id": "s004",
+   "t": 28,
+   "speaker": "Janosch",
+   "text": "Was sind Sie für ein Mensch?"
+  },
+  {
+   "id": "s005",
+   "t": 31,
+   "speaker": "Person 1",
+   "text": "Ein guter Mensch. Der Welt offen, hoffentlich."
+  },
+  {
+   "id": "s006",
+   "t": 36,
+   "speaker": "Person 2",
+   "text": "Fröhlich, und genießt das Leben."
+  },
+  {
+   "id": "s007",
+   "t": 39,
+   "speaker": "Person 3",
+   "text": "Ein lustiger Mensch."
+  },
+  {
+   "id": "s008",
+   "t": 40,
+   "speaker": "Janosch",
+   "text": "Was sind Sie für ein Mensch?"
+  },
+  {
+   "id": "s009",
+   "t": 46,
+   "speaker": "Person 4",
+   "text": "Ich bin sehr ausgeglichen, würde ich sagen."
+  },
+  {
+   "id": "s010",
+   "t": 55,
+   "speaker": "Person 5",
+   "text": "Lebensfroh."
+  },
+  {
+   "id": "s011",
+   "t": 57,
+   "speaker": "Person 6",
+   "text": "Ein netter Mensch."
+  },
+  {
+   "id": "s012",
+   "t": 63,
+   "speaker": "Person 7",
+   "text": "Ein normaler."
+  },
+  {
+   "id": "s013",
+   "t": 67,
+   "speaker": "Person 8",
+   "text": "Ein fröhlicher Mensch."
+  },
+  {
+   "id": "s014",
+   "t": 69,
+   "speaker": "Person 9",
+   "text": "Ein cooler Mensch."
+  },
+  {
+   "id": "s015",
+   "t": 72,
+   "speaker": "Person 10",
+   "text": "Ich bin ein hoffentlich herzensguter, offener und fröhlicher Mensch, der das Leben genießt, aber auch gerne anpackt, arbeitet und leckeres Eis macht."
+  },
+  {
+   "id": "s016",
+   "t": 81,
+   "speaker": "Janosch",
+   "text": "Und was zeichnet dich aus? Was zeichnet Sie aus?"
+  },
+  {
+   "id": "s017",
+   "t": 93,
+   "speaker": "Person 11",
+   "text": "Spontanität."
+  },
+  {
+   "id": "s018",
+   "t": 100,
+   "speaker": "Person 12",
+   "text": "Ich arbeite viel freiwillig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s019",
+   "t": 106,
+   "speaker": "Person 13",
+   "text": "Geduld, ja."
+  },
+  {
+   "id": "s020",
+   "t": 110,
+   "speaker": "Person 14",
+   "text": "Vielleicht mein Humor."
+  },
+  {
+   "id": "s021",
+   "t": 116,
+   "speaker": "Person 15",
+   "text": "Toleranz."
+  },
+  {
+   "id": "s022",
+   "t": 120,
+   "speaker": "Person 16",
+   "text": "Ehrlichkeit, Spontaneität und Selbstironie."
+  },
+  {
+   "id": "s023",
+   "t": 124,
+   "speaker": "Person 17",
+   "text": "Immer gelassen zu bleiben."
+  },
+  {
+   "id": "s024",
+   "t": 128,
+   "speaker": "Person 10",
+   "text": "Ich glaube, ich bin sehr ausgeglichen. Also, ich bin fröhlich, aber trotzdem arbeite ich gern und hart. Und ich bin ein Freund des Lebens, also ich genieße das Leben."
+  },
+  {
+   "id": "s025",
+   "t": 140,
+   "speaker": "Janosch",
+   "text": "Und was sind deine Stärken?"
+  },
+  {
+   "id": "s026",
+   "t": 143,
+   "speaker": "Person 18",
+   "text": "Ich kann gut mit Menschen. Ich kann, glaube ich, relativ gut kommunizieren."
+  },
+  {
+   "id": "s027",
+   "t": 152,
+   "speaker": "Person 19",
+   "text": "Ich bin gutmütig."
+  },
+  {
+   "id": "s028",
+   "t": 154,
+   "speaker": "Janosch",
+   "text": "Und was sind Ihre Stärken?"
+  },
+  {
+   "id": "s029",
+   "t": 163,
+   "speaker": "Person 20",
+   "text": "Kann ich spontan nicht sagen."
+  },
+  {
+   "id": "s030",
+   "t": 169,
+   "speaker": "Person 21",
+   "text": "Zielstrebigkeit, Genauigkeit."
+  },
+  {
+   "id": "s031",
+   "t": 172,
+   "speaker": "Person 22",
+   "text": "Laut sein, argumentieren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 176,
+   "speaker": "Person 10",
+   "text": "Dass meine Stärken sind, dass ich anpacken kann, aber trotzdem auch eine gewisse Portion Leidenschaft mitbringe und Spaß an der Arbeit habe."
+  },
+  {
+   "id": "s033",
+   "t": 190,
+   "speaker": "Janosch",
+   "text": "Und was macht Sie glücklich?"
+  },
+  {
+   "id": "s034",
+   "t": 193,
+   "speaker": "Person 23",
+   "text": "Liebe. Ich bin gerade Vater geworden."
+  },
+  {
+   "id": "s035",
+   "t": 198,
+   "speaker": "Janosch",
+   "text": "Gratulation!"
+  },
+  {
+   "id": "s036",
+   "t": 198,
+   "speaker": "Person 23",
+   "text": "Deswegen bin ich sehr glücklich momentan."
+  },
+  {
+   "id": "s037",
+   "t": 201,
+   "speaker": "Person 24",
+   "text": "Das Wetter, und wir sind hierher geflogen, der Flug von Saarbrücken hierher nach Berlin, über die Ferien."
+  },
+  {
+   "id": "s038",
+   "t": 210,
+   "speaker": "Person 25",
+   "text": "Meine Kinder und meine Familie."
+  },
+  {
+   "id": "s039",
+   "t": 213,
+   "speaker": "Person 26",
+   "text": "Dass ich in Berlin lebe."
+  },
+  {
+   "id": "s040",
+   "t": 222,
+   "speaker": "Person 27",
+   "text": "Mein Leben, mein Verlobter."
+  },
+  {
+   "id": "s041",
+   "t": 231,
+   "speaker": "Person 10",
+   "text": "Dass ich die Sonne genießen kann, in Berlin zu sein, dass der Sommer in Berlin so wunderbar ist. Wir haben 30 Grad den ganzen Tag. Schon seit April ist eigentlich Sommer, und es scheint so weiterzugehen. Und dafür bin ich dankbar, wirklich."
+  },
+  {
+   "id": "s042",
+   "t": 250,
+   "speaker": "Janosch",
+   "text": "Und was mögen Sie gerne?"
+  },
+  {
+   "id": "s043",
+   "t": 253,
+   "speaker": "Person 28",
+   "text": "Meine Familie."
+  },
+  {
+   "id": "s044",
+   "t": 257,
+   "speaker": "Person 29",
+   "text": "Ehrlichkeit."
+  },
+  {
+   "id": "s045",
+   "t": 260,
+   "speaker": "Person 30",
+   "text": "Essen."
+  },
+  {
+   "id": "s046",
+   "t": 261,
+   "speaker": "Person 31",
+   "text": "Sommer, Sonne und Strand."
+  },
+  {
+   "id": "s047",
+   "t": 269,
+   "speaker": "Person 10",
+   "text": "Am liebsten mag ich natürlich Eis, und zwar selbst gemachtes. Ansonsten surfe ich liebend gern. Das geht in Berlin natürlich schlecht, aber das passt dann ganz gut mit dem Eisladen zusammen: Der hat im Winter zu, und dann kann ich die Welt bereisen und wellenreiten.",
+   "flag": "unclear",
+   "note": "ASR: 'heiß und es ist dann auch selber'"
+  },
+  {
+   "id": "s048",
+   "t": 284,
+   "speaker": "Janosch",
+   "text": "Und was magst du nicht so gern?"
+  },
+  {
+   "id": "s049",
+   "t": 290,
+   "speaker": "Person 32",
+   "text": "Erdnüsse."
+  },
+  {
+   "id": "s050",
+   "t": 291,
+   "speaker": "Person 33",
+   "text": "Was ich nicht mag, ist, wenn man unpünktlich ist. Das mag ich nicht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s051",
+   "t": 311,
+   "speaker": "Person 34",
+   "text": "Streiten."
+  },
+  {
+   "id": "s052",
+   "t": 312,
+   "speaker": "Person 35",
+   "text": "Zur Schule gehen."
+  },
+  {
+   "id": "s053",
+   "t": 316,
+   "speaker": "Person 36",
+   "text": "Unehrlichkeit."
+  },
+  {
+   "id": "s054",
+   "t": 317,
+   "speaker": "Person 37",
+   "text": "Wenn Leute das Leben zu ernst nehmen."
+  },
+  {
+   "id": "s055",
+   "t": 325,
+   "speaker": "Person 38",
+   "text": "Heiße Suppe."
+  },
+  {
+   "id": "s056",
+   "t": 329,
+   "speaker": "Person 39",
+   "text": "Die Rechtsextremen."
+  },
+  {
+   "id": "s057",
+   "t": 334,
+   "speaker": "Person 40",
+   "text": "Schlafmangel."
+  },
+  {
+   "id": "s058",
+   "t": 334,
+   "speaker": "Person 10",
+   "text": "Was mache ich nicht so gerne? Nur arbeiten. Also wenn ich jeden Tag zwölf Stunden arbeiten muss, dann wird es zu viel. Man braucht den Ausgleich.",
+   "flag": "unclear",
+   "note": "ASR: 'zwei stunden'; 'zwölf' fits the context"
+  },
+  {
+   "id": "s059",
+   "t": 350,
+   "speaker": "Janosch",
+   "text": "Und was magst du gerne an dir?"
+  },
+  {
+   "id": "s060",
+   "t": 357,
+   "speaker": "Person 41",
+   "text": "Meine Haare."
+  },
+  {
+   "id": "s061",
+   "t": 359,
+   "speaker": "Person 42",
+   "text": "Meine Beine."
+  },
+  {
+   "id": "s062",
+   "t": 369,
+   "speaker": "Person 43",
+   "text": "Meine Zuverlässigkeit, die Ehrlichkeit und, ja, die Spontaneität, und dass ich gerne lache."
+  },
+  {
+   "id": "s063",
+   "t": 379,
+   "speaker": "Person 44",
+   "text": "Das weiß ich nicht."
+  },
+  {
+   "id": "s064",
+   "t": 382,
+   "speaker": "Person 45",
+   "text": "Dass ich so offen bin. Ich verstehe mich mit jedem gut."
+  },
+  {
+   "id": "s065",
+   "t": 392,
+   "speaker": "Person 46",
+   "text": "Meinen Bauch."
+  },
+  {
+   "id": "s066",
+   "t": 393,
+   "speaker": "Person 47",
+   "text": "Meine Augen."
+  },
+  {
+   "id": "s067",
+   "t": 394,
+   "speaker": "Person 10",
+   "text": "An mir selbst mag ich, dass ich Eismacher bin und ein schönes Produkt herstelle. Das finde ich toll.",
+   "flag": "unclear",
+   "note": "ASR: 'vor dezember'"
+  },
+  {
+   "id": "s068",
+   "t": 404,
+   "speaker": "Janosch",
+   "text": "Und wie wurden Sie zu dem, was Sie sind?"
+  },
+  {
+   "id": "s069",
+   "t": 409,
+   "speaker": "Person 48",
+   "text": "Das ist eine schwierige Frage."
+  },
+  {
+   "id": "s070",
+   "t": 412,
+   "speaker": "Person 49",
+   "text": "Durch die Eltern."
+  },
+  {
+   "id": "s071",
+   "t": 415,
+   "speaker": "Person 50",
+   "text": "Einfach meine Ziele verfolgen."
+  },
+  {
+   "id": "s072",
+   "t": 420,
+   "speaker": "Person 51",
+   "text": "Ja, ich muss sagen: einfach mal selbst sein. Also Vertrauen."
+  },
+  {
+   "id": "s073",
+   "t": 433,
+   "speaker": "Person 52",
+   "text": "Durch, ja, wahrscheinlich Ehrgeiz und Unterstützung von meinen Eltern."
+  },
+  {
+   "id": "s074",
+   "t": 442,
+   "speaker": "Person 53",
+   "text": "Durch meine Eltern und Freunde."
+  },
+  {
+   "id": "s075",
+   "t": 447,
+   "speaker": "Person 54",
+   "text": "Durch die Menschen, die ich kenne, bestimmt."
+  },
+  {
+   "id": "s076",
+   "t": 449,
+   "speaker": "Person 10",
+   "text": "Vor allem durch meine Eltern. Die haben mir viel Gutes vorgelebt. Und ansonsten hat Berlin mich sicherlich geprägt, und viele Auslandserfahrungen auch, die mich Stück für Stück auch immer, auch durch neue Sprachen und das Erlernen neuer Kulturen und das Kennenlernen neuer Menschen, immer wieder auch geprägt haben."
+  },
+  {
+   "id": "s077",
+   "t": 479,
+   "speaker": "Person 55",
+   "text": "Durch die Eltern, durch richtige Entscheidungen an den richtigen Stellen, hoffentlich. Vielleicht auch falsche Entscheidungen, weiß man ja nie so genau."
+  },
+  {
+   "id": "s078",
+   "t": 488,
+   "speaker": "Cari",
+   "text": "Und jetzt seid ihr dran! Schreibt uns in die Kommentare: Was für ein Typ Mensch seid ihr? Beantwortet die Frage für euch selbst. Wir freuen uns auf eure Antworten, und wir freuen uns, euch kennenzulernen. Wir sehen uns nächste Woche schon wieder. Bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 500,
+   "asr": "Membership exercises and subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:20–08:53) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews with very short answers; the ice-cream maker (Person 10) appears several times. Only clear answers are printed.",
+   "confidence": "medium"
+  },
+  {
+   "t": 6,
+   "asr": "die amish geht gleich raus",
+   "edited": "Janosch geht gleich raus",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 44,
+   "asr": "kleiner ausblick",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 51,
+   "asr": "nein",
+   "edited": "(omitted)",
+   "reason": "Filler",
+   "confidence": "medium"
+  },
+  {
+   "t": 93,
+   "asr": "der dicke behaupten kämpfen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 161,
+   "asr": "(music)",
+   "edited": "(omitted)",
+   "reason": "",
+   "confidence": "high"
+  },
+  {
+   "t": 172,
+   "asr": "kann ich spontan nicht sozusagen",
+   "edited": "Kann ich spontan nicht sagen.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 214,
+   "asr": "in berlin lebe ich auch",
+   "edited": "Dass ich in Berlin lebe.",
+   "reason": "Answer split by ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 221,
+   "asr": "über mein leben über meinen verlobten",
+   "edited": "Mein Leben, mein Verlobter.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 269,
+   "asr": "am liebsten mag ich natürlich heiß und es ist dann auch selber",
+   "edited": "Am liebsten mag ich natürlich Eis, und zwar selbst gemachtes.",
+   "reason": "ASR; ice-cream maker",
+   "confidence": "low"
+  },
+  {
+   "t": 291,
+   "asr": "was ich nicht mag ist wenn man [music] und pünktlich ist",
+   "edited": "wenn man unpünktlich ist",
+   "reason": "Partly covered by music",
+   "confidence": "low"
+  },
+  {
+   "t": 341,
+   "asr": "zwei stunden",
+   "edited": "zwölf Stunden",
+   "reason": "ASR; context ('dann wird es zu viel')",
+   "confidence": "low"
+  },
+  {
+   "t": 359,
+   "asr": "ich mag gerne dass ich und ich bin",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 386,
+   "asr": "also mein bauch meine augen",
+   "edited": "Meinen Bauch. / Meine Augen.",
+   "reason": "Separate answers",
+   "confidence": "medium"
+  },
+  {
+   "t": 397,
+   "asr": "ein schönes produkt vor dezember",
+   "edited": "ein schönes Produkt herstelle",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 468,
+   "asr": "diese werde ich ja",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "gut ankommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be well received",
+   "level": "expression",
+   "group": "Reaktion",
+   "example_video": {
+    "text": "das ist so gut angekommen",
+    "t": 0
+   },
+   "example_new": "Die Idee ist bei allen gut angekommen."
+  },
+  {
+   "id": "v02",
+   "de": "losschicken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to send off/out",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "dass wir ihn direkt noch mal losschicken",
+    "t": 0
+   },
+   "example_new": "Wir schicken den Praktikanten los.",
+   "forms": "schickt los – hat losgeschickt"
+  },
+  {
+   "id": "v03",
+   "de": "offen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "open(-minded)",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Dass ich so offen bin.",
+    "t": 382
+   },
+   "example_new": "Sie ist offen für Neues.",
+   "note": "die Offenheit"
+  },
+  {
+   "id": "v04",
+   "de": "ausgeglichen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "balanced, even-tempered",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ich bin sehr ausgeglichen, würde ich sagen.",
+    "t": 46
+   },
+   "example_new": "Nach dem Urlaub bin ich ausgeglichen.",
+   "note": "der Ausgleich"
+  },
+  {
+   "id": "v05",
+   "de": "lebensfroh",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "full of life, cheerful",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Lebensfroh.",
+    "t": 55
+   },
+   "example_new": "Meine Oma ist sehr lebensfroh."
+  },
+  {
+   "id": "v06",
+   "de": "herzensgut",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "kind-hearted",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ich bin ein hoffentlich herzensguter, offener und fröhlicher Mensch",
+    "t": 72
+   },
+   "example_new": "Er ist ein herzensguter Mensch."
+  },
+  {
+   "id": "v07",
+   "de": "anpacken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to get stuck in, to roll up one's sleeves",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "der das Leben genießt, aber auch gerne anpackt",
+    "t": 72
+   },
+   "example_new": "Sie packt immer mit an.",
+   "forms": "packt an – hat angepackt"
+  },
+  {
+   "id": "v08",
+   "de": "jemanden auszeichnen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to characterise, to distinguish",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Und was zeichnet dich aus?",
+    "t": 81
+   },
+   "example_new": "Geduld zeichnet gute Lehrer aus.",
+   "forms": "zeichnet aus – hat ausgezeichnet"
+  },
+  {
+   "id": "v09",
+   "de": "Spontaneität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "spontaneity",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Ehrlichkeit, Spontaneität und Selbstironie.",
+    "t": 120
+   },
+   "example_new": "Ich liebe seine Spontaneität.",
+   "note": "also: Spontanität; spontan"
+  },
+  {
+   "id": "v10",
+   "de": "Geduld",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "patience",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Geduld, ja.",
+    "t": 106
+   },
+   "example_new": "Mit Kindern braucht man viel Geduld.",
+   "note": "geduldig"
+  },
+  {
+   "id": "v11",
+   "de": "Selbstironie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "self-irony, ability to laugh at oneself",
+   "level": "extra",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Ehrlichkeit, Spontaneität und Selbstironie.",
+    "t": 120
+   },
+   "example_new": "Mit etwas Selbstironie ist alles leichter."
+  },
+  {
+   "id": "v12",
+   "de": "gelassen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "calm, relaxed",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Immer gelassen zu bleiben.",
+    "t": 124
+   },
+   "example_new": "Bleib gelassen, das wird schon!",
+   "note": "die Gelassenheit"
+  },
+  {
+   "id": "v13",
+   "de": "Stärke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Stärken",
+   "en": "strength",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Und was sind deine Stärken?",
+    "t": 140
+   },
+   "example_new": "Meine Stärke ist Organisation.",
+   "note": "Gegenteil: die Schwäche"
+  },
+  {
+   "id": "v14",
+   "de": "gutmütig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "good-natured",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ich bin gutmütig.",
+    "t": 152
+   },
+   "example_new": "Unser Hund ist sehr gutmütig."
+  },
+  {
+   "id": "v15",
+   "de": "Zielstrebigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "determination, single-mindedness",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Zielstrebigkeit, Genauigkeit.",
+    "t": 169
+   },
+   "example_new": "Mit Zielstrebigkeit erreicht sie viel.",
+   "note": "zielstrebig"
+  },
+  {
+   "id": "v16",
+   "de": "Genauigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "precision, accuracy",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Zielstrebigkeit, Genauigkeit.",
+    "t": 169
+   },
+   "example_new": "In diesem Job ist Genauigkeit wichtig.",
+   "note": "genau"
+  },
+  {
+   "id": "v17",
+   "de": "Leidenschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Leidenschaften",
+   "en": "passion",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "eine gewisse Portion Leidenschaft mitbringe",
+    "t": 176
+   },
+   "example_new": "Kochen ist meine Leidenschaft.",
+   "note": "leidenschaftlich"
+  },
+  {
+   "id": "v18",
+   "de": "dankbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "grateful",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und dafür bin ich dankbar, wirklich.",
+    "t": 231
+   },
+   "example_new": "Ich bin dir sehr dankbar.",
+   "note": "dankbar sein für + Akk."
+  },
+  {
+   "id": "v19",
+   "de": "liebend gern",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "with great pleasure, love to",
+   "level": "expression",
+   "group": "Vorlieben",
+   "example_video": {
+    "text": "Ansonsten surfe ich liebend gern.",
+    "t": 269
+   },
+   "example_new": "Ich würde liebend gern mitkommen."
+  },
+  {
+   "id": "v20",
+   "de": "ernst nehmen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take seriously",
+   "level": "expression",
+   "group": "Einstellung",
+   "example_video": {
+    "text": "Wenn Leute das Leben zu ernst nehmen.",
+    "t": 317
+   },
+   "example_new": "Nimm das nicht so ernst!"
+  },
+  {
+   "id": "v21",
+   "de": "Schlafmangel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "lack of sleep",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Schlafmangel.",
+    "t": 334
+   },
+   "example_new": "Schlafmangel macht krank."
+  },
+  {
+   "id": "v22",
+   "de": "Ausgleich",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "balance, compensation",
+   "level": "core",
+   "group": "Lebensstil",
+   "example_video": {
+    "text": "Man braucht den Ausgleich.",
+    "t": 334
+   },
+   "example_new": "Sport ist ein guter Ausgleich zur Arbeit."
+  },
+  {
+   "id": "v23",
+   "de": "Zuverlässigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "reliability",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Meine Zuverlässigkeit, die Ehrlichkeit",
+    "t": 369
+   },
+   "example_new": "Zuverlässigkeit ist mir wichtig.",
+   "note": "zuverlässig"
+  },
+  {
+   "id": "v24",
+   "de": "sich verstehen mit",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to get on with",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Ich verstehe mich mit jedem gut.",
+    "t": 382
+   },
+   "example_new": "Ich verstehe mich gut mit meiner Schwester."
+  },
+  {
+   "id": "v25",
+   "de": "Ziele verfolgen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to pursue goals",
+   "level": "expression",
+   "group": "Lebensstil",
+   "example_video": {
+    "text": "Einfach meine Ziele verfolgen.",
+    "t": 415
+   },
+   "example_new": "Sie verfolgt ihre Ziele konsequent."
+  },
+  {
+   "id": "v26",
+   "de": "Ehrgeiz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "ambition",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "wahrscheinlich Ehrgeiz und Unterstützung von meinen Eltern",
+    "t": 433
+   },
+   "example_new": "Er hat viel Ehrgeiz.",
+   "note": "ehrgeizig"
+  },
+  {
+   "id": "v27",
+   "de": "vorleben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to set an example (by living it)",
+   "level": "extra",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Die haben mir viel Gutes vorgelebt.",
+    "t": 449
+   },
+   "example_new": "Eltern sollten Respekt vorleben.",
+   "forms": "lebt vor – hat vorgelebt"
+  },
+  {
+   "id": "v28",
+   "de": "prägen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to shape, to influence",
+   "level": "core",
+   "group": "Lebensstil",
+   "example_video": {
+    "text": "hat Berlin mich sicherlich geprägt",
+    "t": 449
+   },
+   "example_new": "Die Reise hat mich stark geprägt.",
+   "forms": "prägt – hat geprägt"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was für ein Mensch?",
+  "groups": [
+   {
+    "label": "Charakter (Adjektive)",
+    "items": [
+     "offen",
+     "ausgeglichen",
+     "lebensfroh",
+     "herzensgut",
+     "gelassen",
+     "gutmütig",
+     "dankbar"
+    ]
+   },
+   {
+    "label": "Eigenschaften (Nomen)",
+    "items": [
+     "die Spontaneität",
+     "die Geduld",
+     "die Selbstironie",
+     "die Stärke",
+     "die Zielstrebigkeit",
+     "die Genauigkeit",
+     "die Zuverlässigkeit",
+     "der Ehrgeiz",
+     "die Leidenschaft"
+    ]
+   },
+   {
+    "label": "Leben und Beziehungen",
+    "items": [
+     "anpacken",
+     "jemanden auszeichnen",
+     "sich verstehen mit",
+     "Ziele verfolgen",
+     "vorleben",
+     "prägen",
+     "der Ausgleich",
+     "der Schlafmangel"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "gut ankommen",
+     "losschicken",
+     "liebend gern",
+     "ernst nehmen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Adjektivendungen nach ein / kein / mein",
+   "title_en": "Adjective endings after ein: ein guter Mensch",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 40)",
+   "explanation": "After ein-words (ein, kein, mein, dein, unser …), the adjective shows the gender when the article does not: ein großer Freundeskreis (m.), ein buntes Leben (n.), eine große Gruppe (f.). In the dative and genitive and in the plural after kein/mein, the ending is -en: mit einem guten Freund, meine engsten Freunde, keine neuen Leute. After ein (Nominativ): -er (masc.), -e (fem.), -es (neut.).",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "neutral",
+     "feminin",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "ein großer Kreis",
+      "ein buntes Leben",
+      "eine große Gruppe",
+      "meine guten Freunde"
+     ],
+     [
+      "Akkusativ",
+      "einen großen Kreis",
+      "ein buntes Leben",
+      "eine große Gruppe",
+      "meine guten Freunde"
+     ],
+     [
+      "Dativ",
+      "einem großen Kreis",
+      "einem bunten Leben",
+      "einer großen Gruppe",
+      "meinen guten Freunden"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Sie ist eine offene Person.",
+    "Er ist ein ruhiger Typ.",
+    "Das ist ein nettes Kind."
+   ],
+   "pitfall": "Masculine accusative: einen großen Freundeskreis (not *einen großer*). Neuter nominative/accusative: ein buntes Leben (the -es shows it is neuter).",
+   "quick_check": [
+    {
+     "q": "Er ist ein ehrlich___ Mensch.",
+     "a": "ehrlicher"
+    },
+    {
+     "q": "Ich habe einen groß___ Freundeskreis.",
+     "a": "großen"
+    },
+    {
+     "q": "Sie hat ein bunt___ Leben.",
+     "a": "buntes"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Ein guter Mensch.",
+     "t": 31
+    },
+    {
+     "text": "Ein lustiger Mensch.",
+     "t": 39
+    },
+    {
+     "text": "Ich bin ein hoffentlich herzensguter, offener und fröhlicher Mensch",
+     "t": 72
+    }
+   ]
+  },
+  {
+   "title_de": "Nomen aus Adjektiven: -heit, -keit, -ung",
+   "title_en": "Nouns for qualities: -heit, -keit",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 7)",
+   "explanation": "Many abstract nouns are formed from adjectives with -heit or -keit, and from verbs with -ung. All these nouns are feminine (die). -keit is used after -ig, -lich, -bar, -sam: dankbar → die Dankbarkeit. Some nouns change their form: geduldig → die Geduld; nervös → die Nervosität. Adjective + -keit/-heit = feminine noun for a quality. -ig/-lich/-bar usually take -keit.",
+   "table": {
+    "head": [
+     "Basis",
+     "Endung",
+     "Nomen (immer die)"
+    ],
+    "rows": [
+     [
+      "faul, frei",
+      "-heit",
+      "die Faulheit, die Freiheit"
+     ],
+     [
+      "dankbar, pünktlich",
+      "-keit",
+      "die Dankbarkeit, die Pünktlichkeit"
+     ],
+     [
+      "entscheiden, bessern",
+      "-ung",
+      "die Entscheidung, die Besserung"
+     ],
+     [
+      "nervös, geduldig (Sonderform)",
+      "–",
+      "die Nervosität, die Geduld"
+     ]
+    ]
+   },
+   "examples_new": [
+    "ehrlich → die Ehrlichkeit",
+    "zuverlässig → die Zuverlässigkeit",
+    "offen → die Offenheit"
+   ],
+   "pitfall": "All nouns ending in -heit, -keit, -ung are feminine: die Freiheit (not: *das Freiheit*).",
+   "quick_check": [
+    {
+     "q": "ehrlich → die ___",
+     "a": "Ehrlichkeit"
+    },
+    {
+     "q": "krank → die ___",
+     "a": "Krankheit"
+    },
+    {
+     "q": "üben → die ___",
+     "a": "Übung"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Ehrlichkeit, Spontaneität und Selbstironie.",
+     "t": 120
+    },
+    {
+     "text": "Zielstrebigkeit, Genauigkeit.",
+     "t": 169
+    },
+    {
+     "text": "Meine Zuverlässigkeit, die Ehrlichkeit",
+     "t": 369
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Relativsätze mit „was“",
+   "title_en": "Relative clauses with was",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "After a superlative used as a noun (das Dümmste, das Peinlichste, das Beste), after alles, etwas, nichts, vieles and after das, German uses the relative pronoun 'was' – not 'das'. The conjugated verb goes to the end of the relative clause. The question of the whole video is built like this: Was ist das Dümmste, was du je gemacht hast? was refers to das, alles, etwas, nichts or a whole idea; a 'was' clause can be the subject.",
+   "table": {
+    "head": [
+     "Bezugswort",
+     "Relativsatz mit „was“",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "das Dümmste",
+      "…, was du je gemacht hast",
+      "the most stupid thing (that) you have ever done"
+     ],
+     [
+      "das Peinlichste",
+      "…, was dir je passiert ist",
+      "the most embarrassing thing that ever happened to you"
+     ],
+     [
+      "das",
+      "…, was mir auf jeden Fall einfällt",
+      "what I can definitely think of"
+     ],
+     [
+      "alles / etwas / nichts",
+      "…, was ich weiß",
+      "everything / something / nothing (that) I know"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist alles, was ich weiß.",
+    "Was mich glücklich macht, ist meine Familie.",
+    "Ich mache das, was mir Spaß macht."
+   ],
+   "pitfall": "Not: *das Dümmste, das du gemacht hast* (after a superlative noun, 'was' is the standard choice). And keep the verb at the end: … was du je gemacht hast (not: *was hast du je gemacht*).",
+   "quick_check": [
+    {
+     "q": "Das ist das Beste, ___ ich je gegessen habe.",
+     "a": "was"
+    },
+    {
+     "q": "Es gibt nichts, ___ mich mehr nervt.",
+     "a": "was"
+    },
+    {
+     "q": "Der Film, ___ ich gestern gesehen habe, war super.",
+     "a": "den"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Und wie wurden Sie zu dem, was Sie sind?",
+     "t": 404
+    },
+    {
+     "text": "Was ich nicht mag, ist, wenn man unpünktlich ist.",
+     "t": 291
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Endung -ig: [ɪç]",
+  "explanation": "In standard German, -ig at the end of a word is pronounced like 'ich': gutmütig [ˈɡuːtmyːtɪç], ehrgeizig, zielstrebig. Before a vowel it is a normal g: gutmütige, zielstrebiger. In the south you also hear [ɪk].",
+  "items": [
+   {
+    "de": "gutmütig",
+    "note": "-ich"
+   },
+   {
+    "de": "zielstrebig",
+    "note": "-ich"
+   },
+   {
+    "de": "ein zielstrebiger Mensch",
+    "note": "g before a vowel"
+   },
+   {
+    "de": "die Zuverlässigkeit",
+    "note": "-ich-keit"
+   }
+  ],
+  "task": "Sagen Sie laut: „Ich bin geduldig, zuverlässig und ehrgeizig.“"
+ },
+ "real_life": [
+  {
+   "title": "Im Vorstellungsgespräch",
+   "context": "Frage nach Stärken und Schwächen. / Strengths and weaknesses.",
+   "lines": [
+    {
+     "speaker": "Personalchefin",
+     "text": "Was würden Sie als Ihre Stärken bezeichnen?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Ich bin sehr zuverlässig und kann gut mit Menschen kommunizieren."
+    },
+    {
+     "speaker": "Personalchefin",
+     "text": "Und Ihre Schwächen?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Manchmal bin ich etwas ungeduldig. Aber ich arbeite daran."
+    },
+    {
+     "speaker": "Personalchefin",
+     "text": "Was zeichnet Sie im Team aus?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Ich packe gern mit an und bleibe auch unter Stress gelassen."
+    }
+   ]
+  },
+  {
+   "title": "Neue Mitbewohnerin",
+   "context": "Ein WG-Casting. / A flatshare interview.",
+   "lines": [
+    {
+     "speaker": "Jonas",
+     "text": "Erzähl mal, was bist du für ein Mensch?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Ich bin ziemlich offen und lebensfroh. Ich lache gern."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Und was magst du gar nicht?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Unehrlichkeit. Und wenn jemand nie aufräumt."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Dann verstehen wir uns bestimmt gut!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Adjektiv und Nomen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match adjective and noun.",
+   "pairs": [
+    [
+     "ehrlich",
+     "die Ehrlichkeit"
+    ],
+    [
+     "zuverlässig",
+     "die Zuverlässigkeit"
+    ],
+    [
+     "genau",
+     "die Genauigkeit"
+    ],
+    [
+     "zielstrebig",
+     "die Zielstrebigkeit"
+    ],
+    [
+     "geduldig",
+     "die Geduld"
+    ],
+    [
+     "gelassen",
+     "die Gelassenheit"
+    ],
+    [
+     "offen",
+     "die Offenheit"
+    ],
+    [
+     "ehrgeizig",
+     "der Ehrgeiz"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer sagt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Woher ist die Familie nach Berlin geflogen?",
+     "options": [
+      "aus Saarbrücken",
+      "aus München",
+      "aus Hamburg"
+     ],
+     "answer": 0,
+     "explain": "„… von Saarbrücken hierher nach Berlin …“",
+     "t": 201
+    },
+    {
+     "q": "Seit wann ist in Berlin eigentlich Sommer?",
+     "options": [
+      "seit April",
+      "seit Juni",
+      "seit März"
+     ],
+     "answer": 0,
+     "explain": "„Schon seit April …“",
+     "t": 231
+    },
+    {
+     "q": "Was mag eine Person nicht?",
+     "options": [
+      "heiße Suppe",
+      "kaltes Eis",
+      "Sonne"
+     ],
+     "answer": 0,
+     "explain": "„Heiße Suppe.“",
+     "t": 325
+    },
+    {
+     "q": "Wer hat dem Eismacher viel Gutes vorgelebt?",
+     "options": [
+      "seine Eltern",
+      "seine Freunde",
+      "seine Lehrer"
+     ],
+     "answer": 0,
+     "explain": "„… meine Eltern. Die haben mir viel Gutes vorgelebt.“",
+     "t": 449
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janoschs letztes Video ist gut angekommen.",
+     "answer": true,
+     "explain": "„… so gut angekommen …“",
+     "t": 0
+    },
+    {
+     "q": "Der Eismacher kann in Berlin gut surfen.",
+     "answer": false,
+     "explain": "„Das geht in Berlin natürlich schlecht …“",
+     "t": 269
+    },
+    {
+     "q": "Der Eisladen hat im Winter zu.",
+     "answer": true,
+     "explain": "„Der hat im Winter zu …“",
+     "t": 269
+    },
+    {
+     "q": "Eine Person sagt, sie habe nur richtige Entscheidungen getroffen.",
+     "answer": false,
+     "explain": "„Vielleicht auch falsche Entscheidungen …“",
+     "t": 479
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "ein + Adjektiv",
+   "instruction_de": "Ergänzen Sie die Adjektivendung (Nominativ).",
+   "instruction_en": "Adjective endings after ein.",
+   "items": [
+    {
+     "q": "Er ist ein fröhlich___ Mensch.",
+     "answers": [
+      "er"
+     ],
+     "explain": "der Mensch → -er."
+    },
+    {
+     "q": "Sie ist eine offen___ Person.",
+     "answers": [
+      "e"
+     ],
+     "explain": "die Person → -e."
+    },
+    {
+     "q": "Das ist ein nett___ Kind.",
+     "answers": [
+      "es"
+     ],
+     "explain": "das Kind → -es."
+    },
+    {
+     "q": "Ich bin ein herzensgut___ Typ.",
+     "answers": [
+      "er"
+     ],
+     "explain": "der Typ → -er."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "-heit oder -keit?",
+   "instruction_de": "Bilden Sie das Nomen.",
+   "instruction_en": "Form the noun.",
+   "items": [
+    {
+     "q": "ehrlich → die ___",
+     "answers": [
+      "Ehrlichkeit"
+     ],
+     "explain": "-lich → -keit."
+    },
+    {
+     "q": "gesund → die ___",
+     "answers": [
+      "Gesundheit"
+     ],
+     "explain": "-heit."
+    },
+    {
+     "q": "pünktlich → die ___",
+     "answers": [
+      "Pünktlichkeit"
+     ],
+     "explain": "-lich → -keit."
+    },
+    {
+     "q": "frei → die ___",
+     "answers": [
+      "Freiheit"
+     ],
+     "explain": "-heit."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "was-Sätze",
+   "instruction_de": "Ergänzen Sie was oder das.",
+   "instruction_en": "was or das.",
+   "items": [
+    {
+     "q": "Das ist alles, ___ ich weiß.",
+     "answers": [
+      "was"
+     ],
+     "explain": "nach alles → was."
+    },
+    {
+     "q": "___ mich glücklich macht, ist meine Familie.",
+     "answers": [
+      "Was"
+     ],
+     "explain": "was-Satz als Subjekt."
+    },
+    {
+     "q": "Das Kind, ___ dort spielt, ist mein Sohn.",
+     "answers": [
+      "das"
+     ],
+     "explain": "Bezug auf ein Nomen → das."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "ausgeglichen.",
+      "Ich",
+      "bin",
+      "sehr"
+     ],
+     "answer": "Ich bin sehr ausgeglichen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gut",
+      "Ich verstehe",
+      "mit jedem.",
+      "mich"
+     ],
+     "answer": "Ich verstehe mich mit jedem gut.",
+     "alt": [
+      "Ich verstehe mich gut mit jedem."
+     ]
+    },
+    {
+     "words": [
+      "hat mich",
+      "Berlin",
+      "geprägt.",
+      "sicherlich"
+     ],
+     "answer": "Berlin hat mich sicherlich geprägt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "was Sie sind?",
+      "Wie wurden Sie",
+      "zu dem,"
+     ],
+     "answer": "Wie wurden Sie zu dem, was Sie sind?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Er packt gerne an.“",
+     "options": [
+      "Er arbeitet gern aktiv mit.",
+      "Er packt gern Koffer.",
+      "Er fasst gern Sachen an."
+     ],
+     "answer": 0,
+     "explain": "anpacken = mitarbeiten.",
+     "t": 72
+    },
+    {
+     "q": "„Was zeichnet Sie aus?“",
+     "options": [
+      "Was ist typisch und besonders an Ihnen?",
+      "Was zeichnen Sie gern?",
+      "Was haben Sie gewonnen?"
+     ],
+     "answer": 0,
+     "explain": "auszeichnen = charakterisieren.",
+     "t": 81
+    },
+    {
+     "q": "„Selbstironie“",
+     "options": [
+      "über sich selbst lachen können",
+      "sehr ernst sein",
+      "andere kritisieren"
+     ],
+     "answer": 0,
+     "explain": "= Humor über sich selbst.",
+     "t": 120
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Ich über mich",
+   "instruction_de": "Beantworten Sie die Frage aus dem Video: Was für ein Typ Mensch sind Sie? Schreiben Sie 60–80 Wörter: Charakter, Stärken, was Sie glücklich macht, was Sie nicht mögen und was Sie geprägt hat.",
+   "instruction_en": "Describe yourself.",
+   "items": [
+    {
+     "q": "Was für ein Mensch bin ich?"
+    }
+   ],
+   "model": "Ich bin ein ziemlich ruhiger und ausgeglichener Mensch, aber auch neugierig. Meine Stärken sind Geduld und Zuverlässigkeit: Wenn ich etwas verspreche, mache ich es auch. Glücklich machen mich meine Familie, gute Bücher und lange Spaziergänge am Wochenende. Was ich nicht mag, ist Unehrlichkeit, und ich stehe nicht gern früh auf. Geprägt haben mich vor allem meine Großeltern, die mir viel vorgelebt haben, und ein Jahr in Spanien, in dem ich viel offener geworden bin."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Interview: Stellen Sie einer Partnerin oder einem Partner die Fragen aus dem Video und berichten Sie dann über sie oder ihn. / Interview a partner.",
+  "prep": [
+   "Was für ein Mensch?",
+   "Stärken?",
+   "Was macht glücklich?",
+   "Was hat geprägt?"
+  ],
+  "starters": [
+   "Was bist du für ein Mensch?",
+   "Was zeichnet dich aus?",
+   "Sie/Er ist ein … Mensch.",
+   "Was sie/ihn glücklich macht, ist …",
+   "Geprägt haben sie/ihn …"
+  ],
+  "checklist": [
+   "I asked all five questions.",
+   "I used adjective endings after ein.",
+   "I used at least two -heit/-keit nouns.",
+   "I reported in the third person."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "ein ___ Mensch (gut)",
+    "a": "guter"
+   },
+   {
+    "q": "Nomen zu „zuverlässig“?",
+    "a": "die Zuverlässigkeit"
+   },
+   {
+    "q": "Gegenteil von „Stärke“?",
+    "a": "Schwäche"
+   },
+   {
+    "q": "„Was zeichnet dich aus?“ bedeutet …?",
+    "a": "Was ist besonders an dir?"
+   },
+   {
+    "q": "Wer hat viele Menschen geprägt?",
+    "a": "die Eltern"
+   },
+   {
+    "q": "Was macht der Eismacher im Winter?",
+    "a": "Er reist und surft."
+   }
+  ],
+  "can_do": [
+   "I can describe my personality.",
+   "I can talk about strengths.",
+   "I can form -heit/-keit nouns.",
+   "I can use adjective endings after ein."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was für ein Mensch sind Sie?",
+   "Was sind Ihre Stärken?",
+   "Was macht Sie glücklich?",
+   "Wer oder was hat Sie geprägt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Stärken und Schwächen im Vorstellungsgespräch",
+  "text": "'Was sind Ihre Stärken und Schwächen?' is one of the most common questions in German job interviews. Employers like concrete examples rather than lists of adjectives: not just 'Ich bin zuverlässig', but a short story that proves it. Typical strengths named in Germany are Zuverlässigkeit, Teamfähigkeit, Belastbarkeit (resilience) and Genauigkeit. For weaknesses, people usually choose something honest but harmless and say how they are working on it – for example 'Ich bin manchmal ungeduldig, aber ich habe gelernt, Aufgaben besser zu planen.'"
+ }
+}
