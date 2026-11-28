@@ -3647,5 +3647,66 @@
    }
   ],
   "first_ep": 46
+ },
+ "imperativ_du": {
+  "title_de": "Der Imperativ für Tipps: Schreibe! Bedenke! Sende nie …!",
+  "title_en": "The du-imperative for tips and instructions",
+  "level_note": null,
+  "explanation": "Tips and instructions often use the du-imperative: verb stem (+ -e in written or formal style) at the beginning, no subject: Schreib(e) ein Profil! Bedenke, dass … Verbs with e → i change: geben → gib, sehen → sieh, nehmen → nimm. Separable verbs put the prefix at the end: Füll den Fragebogen aus! Negation: Sende niemals …! Unterschreibe keinen Vertrag!",
+  "table": {
+   "head": [
+    "Infinitiv",
+    "du-Imperativ",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "schreiben",
+     "schreib(e)!",
+     "Schreibe ein Profil über dich."
+    ],
+    [
+     "bedenken",
+     "bedenke!",
+     "Bedenke, dass manche Viertel teurer sind."
+    ],
+    [
+     "senden",
+     "sende!",
+     "Sende niemals Geld an Fremde."
+    ],
+    [
+     "ausfüllen",
+     "füll(e) … aus!",
+     "Füll die Selbstauskunft aus."
+    ],
+    [
+     "geben",
+     "gib!",
+     "Gib nicht zu viel Geld aus."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Vergleiche die Preise!",
+   "Nimm alle Dokumente mit!",
+   "Füll den Fragebogen vollständig aus!"
+  ],
+  "pitfall": "The du-imperative has no -st and no du: Schreib! (not *Schreibst!*). With the polite Sie: Schreiben Sie! – the verb stays the infinitive form + Sie.",
+  "quick_check": [
+   {
+    "q": "___ ein Profil über dich! (schreiben)",
+    "a": "Schreib"
+   },
+   {
+    "q": "___ nicht zu viel Geld aus! (geben)",
+    "a": "Gib"
+   },
+   {
+    "q": "Füll den Fragebogen ___!",
+    "a": "aus"
+   }
+  ],
+  "first_ep": 48
  }
 }
