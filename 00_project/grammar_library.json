@@ -4046,5 +4046,158 @@
    }
   ],
   "first_ep": 52
+ },
+ "ablaut_ie_o_o": {
+  "title_de": "Starke Verben: ie – o – o",
+  "title_en": "Irregular (strong) verbs of the group ie – o – o",
+  "level_note": null,
+  "explanation": "Many strong verbs change their stem vowel in the Präteritum and Partizip II. In the group ie – o – o, the infinitive has ie (or ie-like ü/ö/ä in a few verbs), the Präteritum and the Partizip have o: fliegen – flog – geflogen. Before ss/ß the o is short (fließen – floss – geflossen, schießen – schoss, schließen – schloss, gießen – goss, genießen – genoss); otherwise long (bog, flog, fror, kroch, roch, schob, zog, wog, verlor). The Partizip ends in -en. ziehen also changes the consonant: zog – gezogen.",
+  "table": {
+   "head": [
+    "Infinitiv",
+    "Präteritum",
+    "Partizip II",
+    "Hilfsverb"
+   ],
+   "rows": [
+    [
+     "bieten",
+     "bot",
+     "geboten",
+     "hat"
+    ],
+    [
+     "fliegen",
+     "flog",
+     "geflogen",
+     "ist"
+    ],
+    [
+     "fließen",
+     "floss",
+     "geflossen",
+     "ist"
+    ],
+    [
+     "frieren",
+     "fror",
+     "gefroren",
+     "hat"
+    ],
+    [
+     "kriechen",
+     "kroch",
+     "gekrochen",
+     "ist"
+    ],
+    [
+     "riechen",
+     "roch",
+     "gerochen",
+     "hat"
+    ],
+    [
+     "schließen",
+     "schloss",
+     "geschlossen",
+     "hat"
+    ],
+    [
+     "ziehen",
+     "zog",
+     "gezogen",
+     "hat / ist"
+    ],
+    [
+     "verlieren",
+     "verlor",
+     "verloren",
+     "hat"
+    ],
+    [
+     "genießen",
+     "genoss",
+     "genossen",
+     "hat"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Im Winter fror der See.",
+   "Sie zog die Jacke an.",
+   "Wir haben das Wochenende genossen."
+  ],
+  "pitfall": "The Präteritum of strong verbs has no -te: *biegte, *wiegte are wrong – bog, wog. The ich- and er-forms are identical: ich flog, er flog.",
+  "quick_check": [
+   {
+    "q": "Präteritum: Lisa ___ die Tür. (schließen)",
+    "a": "schloss"
+   },
+   {
+    "q": "Partizip: Ich habe den Schlüssel ___. (verlieren)",
+    "a": "verloren"
+   },
+   {
+    "q": "Präteritum: Wir ___ nach Rom. (fliegen)",
+    "a": "flogen"
+   }
+  ],
+  "first_ep": 53
+ },
+ "partizip_ohne_ge": {
+  "title_de": "Partizip II ohne ge-: verloren, erschossen, angeboten",
+  "title_en": "Participles without ge- (inseparable prefixes) and with -ge- (separable)",
+  "level_note": null,
+  "explanation": "Verbs with an inseparable prefix (be-, ver-, er-, ent-, ge-, zer-, emp-, miss-) have no ge- in the Partizip II: verlieren → verloren, erschießen → erschossen, genießen → genossen, bekommen → bekommen. Separable verbs put -ge- after the prefix: anbieten → angeboten, abbiegen → abgebogen. Verbs on -ieren also have no ge-: probieren → probiert.",
+  "table": {
+   "head": [
+    "Typ",
+    "Infinitiv",
+    "Partizip II"
+   ],
+   "rows": [
+    [
+     "einfach",
+     "fliegen",
+     "geflogen"
+    ],
+    [
+     "untrennbar (ver-, er-, ge-)",
+     "verlieren / erschießen / genießen",
+     "verloren / erschossen / genossen"
+    ],
+    [
+     "trennbar (an-, ab-)",
+     "anbieten / abbiegen",
+     "angeboten / abgebogen"
+    ],
+    [
+     "-ieren",
+     "probieren",
+     "probiert"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Er hat das Spiel verloren.",
+   "Wir haben den Urlaub sehr genossen.",
+   "Sie hat mir Hilfe angeboten."
+  ],
+  "pitfall": "Not *geverloren, *gegenossen – the prefix ver-/ge- already blocks ge-. But: angeboten has -ge- in the middle because an- is separable.",
+  "quick_check": [
+   {
+    "q": "verlieren → Partizip: ___",
+    "a": "verloren"
+   },
+   {
+    "q": "anbieten → Partizip: ___",
+    "a": "angeboten"
+   },
+   {
+    "q": "genießen → Partizip: ___",
+    "a": "genossen"
+   }
+  ],
+  "first_ep": 53
  }
 }
