@@ -5363,5 +5363,56 @@
    }
   ],
   "first_ep": 73
+ },
+ "passiv_dativ": {
+  "title_de": "Passiv mit Dativ: Ihm wird gekündigt.",
+  "title_en": "Passive with dative verbs: Ihm wird gekündigt",
+  "level_note": null,
+  "explanation": "Some verbs take a dative object: kündigen (jemandem), helfen, danken, gratulieren. In the passive, the dative stays dative – there is no subject, and the verb is always singular: Man kündigt mir. → Mir wird gekündigt. Man hilft den Leuten. → Den Leuten wird geholfen. Compare with the accusative: Man entlässt ihn. → Er wird entlassen.",
+  "table": {
+   "head": [
+    "Aktiv",
+    "Passiv",
+    "Hinweis"
+   ],
+   "rows": [
+    [
+     "Die Firma kündigt mir.",
+     "Mir wird gekündigt.",
+     "Dativ bleibt"
+    ],
+    [
+     "Der Staat hilft den Menschen.",
+     "Den Menschen wird geholfen.",
+     "Verb: Singular"
+    ],
+    [
+     "Die Firma entlässt ihn.",
+     "Er wird entlassen.",
+     "Akkusativ → Subjekt"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mir wurde nach zwei Jahren gekündigt.",
+   "Hier wird jedem geholfen.",
+   "Ihr wurde zum Geburtstag gratuliert."
+  ],
+  "pitfall": "With dative verbs there is no 'ich werde gekündigt' – correct is 'mir wird gekündigt'. (Colloquially, 'ich wurde gekündigt' is common but non-standard.)",
+  "quick_check": [
+   {
+    "q": "Man hilft uns. → Uns ___ geholfen.",
+    "a": "wird"
+   },
+   {
+    "q": "Man kündigt ihm. → ___ wird gekündigt.",
+    "a": "Ihm"
+   },
+   {
+    "q": "Man dankt den Helfern. → Den Helfern wird ___.",
+    "a": "gedankt"
+   }
+  ],
+  "first_ep": 74
  }
 }
