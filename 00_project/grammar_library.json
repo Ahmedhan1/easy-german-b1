@@ -6152,5 +6152,56 @@
    }
   ],
   "first_ep": 87
+ },
+ "reziprok_einander": {
+  "title_de": "einander und sich gegenseitig",
+  "title_en": "einander and sich gegenseitig",
+  "level_note": null,
+  "explanation": "To express 'each other', German uses the reflexive pronoun (uns, euch, sich), often with gegenseitig, or the more formal einander: Wir helfen uns (gegenseitig). = Wir helfen einander. With prepositions, einander joins the preposition: miteinander, voneinander, nebeneinander, füreinander. In speech, people sometimes combine both ('sich einander mögen'), but standard German uses only one of them.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich (gegenseitig)",
+     "Die Menschen mögen sich (gegenseitig)."
+    ],
+    [
+     "einander",
+     "Die Menschen mögen einander."
+    ],
+    [
+     "Präposition + einander",
+     "Wir sprechen miteinander. Sie lernen voneinander."
+    ],
+    [
+     "ugs. Doppelform",
+     "sich einander mögen (nicht Standard)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Deutsche und Polen besuchen einander oft.",
+   "Wir lernen viel voneinander.",
+   "Die Nachbarn helfen sich gegenseitig."
+  ],
+  "pitfall": "Standard: Sie besuchen sich. / Sie besuchen einander. – not both at once.",
+  "quick_check": [
+   {
+    "q": "Wir sprechen ___. (with each other)",
+    "a": "miteinander"
+   },
+   {
+    "q": "Sie lernen ___. (from each other)",
+    "a": "voneinander"
+   },
+   {
+    "q": "Die Länder verstehen ___ gut.",
+    "a": "sich"
+   }
+  ],
+  "first_ep": 88
  }
 }
