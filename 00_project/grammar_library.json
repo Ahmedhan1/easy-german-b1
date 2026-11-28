@@ -8731,5 +8731,71 @@
    }
   ],
   "first_ep": 178
+ },
+ "nomen_verb_verbindungen": {
+  "title_de": "Nomen-Verb-Verbindungen",
+  "title_en": "Noun–verb combinations",
+  "level_note": null,
+  "explanation": "In a noun–verb combination (Funktionsverbgefüge) the verb loses its own meaning; the noun carries the meaning. Many have a simple verb as an alternative and sound more formal: eine Entscheidung treffen = entscheiden, in Anspruch nehmen = nutzen, zum Ausdruck bringen = ausdrücken, in der Lage sein = können, zur Verfügung stehen = es gibt. Others are very common in everyday speech: Bescheid geben/sagen, sich Mühe geben, sich Sorgen machen, Rücksicht nehmen, in Frage kommen, in Erfüllung gehen. Learn them as whole phrases – don't translate word for word (not *eine Entscheidung machen).",
+  "table": {
+   "head": [
+    "Nomen-Verb-Verbindung",
+    "einfaches Verb",
+    "Register"
+   ],
+   "rows": [
+    [
+     "eine Entscheidung treffen",
+     "entscheiden",
+     "neutral"
+    ],
+    [
+     "in Anspruch nehmen",
+     "nutzen",
+     "formell"
+    ],
+    [
+     "zum Ausdruck bringen",
+     "ausdrücken",
+     "formell"
+    ],
+    [
+     "in der Lage sein",
+     "können",
+     "formell"
+    ],
+    [
+     "zur Verfügung stehen",
+     "es gibt",
+     "formell"
+    ],
+    [
+     "Bescheid sagen/geben",
+     "informieren",
+     "alltäglich"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sag mir bitte Bescheid!",
+   "Das kommt nicht in Frage.",
+   "Wir nehmen das Problem morgen in Angriff."
+  ],
+  "pitfall": "Negation often uses 'kein' with the noun (keine Rücksicht nehmen) or 'nicht' before the prepositional phrase (nicht in Frage kommen).",
+  "quick_check": [
+   {
+    "q": "to make a decision",
+    "a": "eine Entscheidung treffen"
+   },
+   {
+    "q": "einfaches Verb für „in Anspruch nehmen“?",
+    "a": "nutzen"
+   },
+   {
+    "q": "Ein Wunsch wird wahr = Er geht in …",
+    "a": "in Erfüllung"
+   }
+  ],
+  "first_ep": 184
  }
 }
