@@ -1,0 +1,1721 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 46,
+ "video_id": "86YgrypWSB0",
+ "video_title": "Culture Shocks Germans Had Abroad | Easy German 435",
+ "duration_s": 856,
+ "title_de": "Kulturschock!",
+ "title_en": "Experiences abroad",
+ "hook": "Metre-long icicles and racing cars in St Petersburg, shops that open at 11 in Spain, a power cut that nobody minds, coriander instead of parsley, the 'Death Road' in Bolivia and a typhoon in Vietnam: Berliners tell their culture-shock stories from abroad.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann von einem Auslandsaufenthalt erzählen.",
+   "en": "I can talk about a stay abroad."
+  },
+  {
+   "de": "Ich kann einen Kulturschock beschreiben.",
+   "en": "I can describe a culture shock."
+  },
+  {
+   "de": "Ich kann Geschichten mit als und im Präteritum erzählen.",
+   "en": "I can tell stories with als and the Präteritum."
+  },
+  {
+   "de": "Ich kann den Passiv-Infinitiv verstehen und benutzen.",
+   "en": "I can understand and use the passive infinitive."
+  },
+  {
+   "de": "Ich kann Mentalitäten vergleichen.",
+   "en": "I can compare mentalities."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Auslandserfahrungen erzählen",
+   "Gefühle beschreiben",
+   "Kulturen vergleichen"
+  ],
+  "wortschatz": [
+   "Reisen und Ausland",
+   "Gefühle",
+   "Gesellschaft"
+  ],
+  "grammatik": [
+   "Als ich ankam, …",
+   "Präteritum in Geschichten",
+   "Passiv-Infinitiv: erschlagen zu werden"
+  ],
+  "aussprache": [
+   "Ländernamen und Städte"
+  ],
+  "landeskunde": "Erasmus, Au-pair und Work and Travel",
+  "film": "Culture Shocks Germans Had Abroad"
+ },
+ "meet_episode": {
+  "intro": "Easy German asks people in Berlin whether they have lived abroad, what culture shocks they experienced, and which funny or strange stories they remember. The answers lead from Russia and South Africa to Spain, England, Israel, California and Vietnam.",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Street interviews with personal stories; older episode with weaker captions.",
+  "before_watch": [
+   "Have you lived abroad? Where?",
+   "What surprised you most in Germany?",
+   "Have you ever had a culture shock?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Culture shocks abroad",
+      "Holidays in Germany",
+      "Learning languages"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do people feel about culture shocks?",
+     "options": [
+      "Some were difficult, many were exciting and enriching.",
+      "They were all terrible.",
+      "Nobody had one."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which story ends with admiration for local people?",
+     "options": [
+      "The storm in Vietnam",
+      "The coriander soup",
+      "The power cut"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What was dangerous in St Petersburg?",
+     "options": [
+      "Falling icicles and fast cars",
+      "Wild animals",
+      "The river"
+     ],
+     "answer": 0,
+     "t": 94
+    },
+    {
+     "q": "What surprised Person 2 in Spain?",
+     "options": [
+      "Everything starts and opens later.",
+      "People speak English.",
+      "Food is expensive."
+     ],
+     "answer": 0,
+     "t": 206
+    },
+    {
+     "q": "How do English people see Berliners, according to Person 6?",
+     "options": [
+      "Rough and sometimes unfriendly",
+      "Very polite",
+      "Very quiet"
+     ],
+     "answer": 0,
+     "t": 388
+    },
+    {
+     "q": "What did Person 3 buy instead of parsley?",
+     "options": [
+      "Coriander",
+      "Basil",
+      "Mint"
+     ],
+     "answer": 0,
+     "t": 610
+    },
+    {
+     "q": "What did the woman in Vietnam do?",
+     "options": [
+      "She gave them a hotel room during the storm.",
+      "She called the police.",
+      "She drove them to the airport."
+     ],
+     "answer": 0,
+     "t": 724
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Heute fragen wir die Menschen in Berlin nach Kulturschocks, die sie im Ausland hatten. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 20,
+   "speaker": "Interview",
+   "text": "Warst du schon einmal länger im Ausland? Wo?"
+  },
+  {
+   "id": "s003",
+   "t": 25,
+   "speaker": "Person 1",
+   "text": "Ich war sieben Monate in Südamerika unterwegs, und ich war in Indien. Genau, ich war auch in Afrika. Ja, also auf unterschiedlichen Kontinenten, länger.",
+   "flag": "unclear",
+   "note": "ASR: 'ich war an der ku die wahl in afrika'"
+  },
+  {
+   "id": "s004",
+   "t": 42,
+   "speaker": "Person 2",
+   "text": "Ja, ich war schon mal längere Zeit im Ausland. Ich habe während meines Erasmus-Studiums in Barcelona gelebt, für ein Jahr, und habe dort auch letztes Jahr noch mal ein Jahr gearbeitet."
+  },
+  {
+   "id": "s005",
+   "t": 58,
+   "speaker": "Person 3",
+   "text": "Ich war ein halbes Jahr in Sankt Petersburg, im Zusammenhang mit meinem Studium."
+  },
+  {
+   "id": "s006",
+   "t": 64,
+   "speaker": "Person 4",
+   "text": "Ich habe in Südafrika studiert."
+  },
+  {
+   "id": "s007",
+   "t": 76,
+   "speaker": "Interview",
+   "text": "In welcher Zeit?"
+  },
+  {
+   "id": "s008",
+   "t": 78,
+   "speaker": "Person 4",
+   "text": "Gute Frage. 2010."
+  },
+  {
+   "id": "s009",
+   "t": 86,
+   "speaker": "Person 5",
+   "text": "Ja, ich habe ein halbes Jahr in Kopenhagen gelebt."
+  },
+  {
+   "id": "s010",
+   "t": 89,
+   "speaker": "Interview",
+   "text": "Und was waren Ihre größten Kulturschocks?"
+  },
+  {
+   "id": "s011",
+   "t": 94,
+   "speaker": "Person 3",
+   "text": "Das war in Sankt Petersburg das Wetter. Als ich ankam, war das Wetter extrem, deswegen gab es riesige, meterhohe Eiszapfen an den Häusern oben. Dann fing die Tauzeit an, und die fielen runter.",
+   "flag": "unclear",
+   "note": "ASR: 'dann fing die zeit an' – probably 'Tauzeit' (thaw)"
+  },
+  {
+   "id": "s012",
+   "t": 109,
+   "speaker": "Person 3",
+   "text": "Und man musste sich entscheiden: Auf dem Gehweg begebe ich mich zu nah an die Straße, wo die Autos mich fast umfahren – denn das war auch ein Kulturschock, dass da gerast wurde wie verrückt. Oder begebe ich mich in die Gefahr, von einem Eiszapfen erschlagen zu werden, was tatsächlich auch passiert ist, dass Leute wirklich erschlagen wurden."
+  },
+  {
+   "id": "s013",
+   "t": 131,
+   "speaker": "Person 1",
+   "text": "Also ja, definitiv. Es war auf jeden Fall anders. Also ich habe mich in manchen Situationen bestimmt auch mal hilflos gefühlt, weil ich fremd war. Aber gleichzeitig ist dieser Kulturschock, wenn man das so sagen mag, auch total spannend. Das ist ja auch der Grund, warum ich sehr gerne in andere Länder gehe: weil ich mich dem gerne aussetzen will."
+  },
+  {
+   "id": "s014",
+   "t": 163,
+   "speaker": "Person 5",
+   "text": "In Kopenhagen? Schwierig. In Kopenhagen ist alles sehr ähnlich wie bei uns, wirklich. Die Menschen sind sehr nett.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s015",
+   "t": 182,
+   "speaker": "Person 4",
+   "text": "Absolut. Das ist zum Beispiel die Gewalt auf der Straße, und das ist auch die Armut auf der Straße, und das ist auch das Leben mit so viel Gewalt um sich: mit verriegelten Fenstern, mit verriegelten Türen, mit dem Auto in die Garage fahren, im Dunkeln nicht überall langlaufen können und so was. Das war schon ein Kulturschock, ja, absolut."
+  },
+  {
+   "id": "s016",
+   "t": 206,
+   "speaker": "Person 2",
+   "text": "Na ja, Kulturschock eigentlich weniger. Aber überraschend war für mich als geborene und aufgewachsene Deutsche, dass dort alles einfach mal um 9 oder um 10 anfängt, um 11. Also alles: die Arbeit, die Geschäfte öffnen später. Alles hat abends bis 21 Uhr auf, also auch die regulären Bekleidungsgeschäfte. Das war schon ein Kulturschock, aber positiv.",
+   "flag": "unclear",
+   "note": "ASR: 'bis 19 uhr' – the time may be misrecognised"
+  },
+  {
+   "id": "s017",
+   "t": 249,
+   "speaker": "Interview",
+   "text": "Warst du schon einmal oder mehrmals länger im Ausland?"
+  },
+  {
+   "id": "s018",
+   "t": 253,
+   "speaker": "Person 6",
+   "text": "Ja, ich habe im Ausland zum Beispiel studiert, einen Master in England gemacht – da haben wir uns kennengelernt – und da habe ich zwei Jahre lang in England gelebt. Und davor war ich ein Jahr in Paris."
+  },
+  {
+   "id": "s019",
+   "t": 266,
+   "speaker": "Person 7",
+   "text": "Ja, schon mehrere Jahre her, in Spanien zum Beispiel, für eine etwas längere Zeit. Und da habe ich dann halt auch selber so ein bisschen die Sprache gelernt. Da war ich auch selber ein bisschen jünger. Aber es fällt einem irgendwie ein bisschen einfacher, wenn man in dem Land ist, sich so anzupassen, quasi, auch an die Gepflogenheiten und die Sprache. Man fängt ja auch immer mit den Basics an: Hallo, wie geht's und so."
+  },
+  {
+   "id": "s020",
+   "t": 303,
+   "speaker": "Interview",
+   "text": "Waren Sie schon eine längere Zeit im Ausland?"
+  },
+  {
+   "id": "s021",
+   "t": 307,
+   "speaker": "Person 8",
+   "text": "Ja, mehrmals. Nach der Schule als Au-pair in Paris, dann ein Jahr während des Studiums in Südfrankreich, dann noch ein halbes Jahr in Spanien, in Madrid. Und davor ein Jahr lang in Australien, nach der Schule. Der Klassiker.",
+   "flag": "unclear",
+   "note": "ASR: 'als opa in paris' = Au-pair; part of the list unclear"
+  },
+  {
+   "id": "s022",
+   "t": 340,
+   "speaker": "Person 9",
+   "text": "Wir waren in Israel, 20 Mal, jeweils ein paar Wochen. Und das ist toll."
+  },
+  {
+   "id": "s023",
+   "t": 347,
+   "speaker": "Interview",
+   "text": "Und waren Sie dort beruflich oder privat?"
+  },
+  {
+   "id": "s024",
+   "t": 351,
+   "speaker": "Person 9",
+   "text": "Privat."
+  },
+  {
+   "id": "s025",
+   "t": 352,
+   "speaker": "Person 10",
+   "text": "Es kommt drauf an, was eine längere Zeit ist. Aber ja, ich war schon eine längere Zeit im Ausland. Ich war zum Beispiel für vier Wochen in Australien als Jugendliche. Ich war nach dem Abitur fünf Monate in Asien reisen. Meine Oma lebt in Kalifornien, da habe ich auch mehrere Wochen immer mal am Stück verbracht."
+  },
+  {
+   "id": "s026",
+   "t": 377,
+   "speaker": "Interview",
+   "text": "Und welche Kulturschocks hast du in England erlebt?"
+  },
+  {
+   "id": "s027",
+   "t": 388,
+   "speaker": "Person 6",
+   "text": "Gute Frage. Also ich habe keine Kulturschocks erwartet, aber trotzdem gibt es Unterschiede in der Art, wie Menschen sich begegnen. Man könnte das umgekehrt so beschreiben: Wenn man als Engländer nach Berlin kommt, ist man ein bisschen schockiert, wie ruppig oder unfreundlich manchmal die Leute sind. Wohingegen in England, selbst wenn man genervt oder sauer auf jemanden ist, bleibt man höflich.",
+   "flag": "unclear",
+   "note": "End of the sentence unclear in the captions"
+  },
+  {
+   "id": "s028",
+   "t": 423,
+   "speaker": "Person 8",
+   "text": "Doch, doch, schon. Irgendwo ist einmal ein Blitz eingeschlagen, und er hat tatsächlich eine Leitung getroffen, und dann war einfach ein Stromausfall für eine Stunde. Und die Leute haben ganz normal die Kerzen angemacht und weitergemacht. Mein Austauschschüler hat weiter an seinen Hausaufgaben gearbeitet, die Mutter hat weiter versucht, irgendwie das Essen zu machen – war ein bisschen schwierig ohne Strom. Und das war irgendwie ein Kulturschock. Wenn hier ein Stromausfall ist, ist das etwas Besonderes."
+  },
+  {
+   "id": "s029",
+   "t": 450,
+   "speaker": "Interview",
+   "text": "Hattest du so eine Art Kulturschock in Spanien?"
+  },
+  {
+   "id": "s030",
+   "t": 454,
+   "speaker": "Person 7",
+   "text": "Nicht direkt. Also ich fand es, da ich ein offener Mensch bin, sehr, sehr schön, da zu sein."
+  },
+  {
+   "id": "s031",
+   "t": 467,
+   "speaker": "Person 9",
+   "text": "Ich bin in der DDR aufgewachsen, und Israel hat mich sehr viel an die DDR erinnert. Also ich hatte keine fremden Gefühle. Die sind sehr erfindungsreich mit Provisorien: Wenn es etwas nicht gibt, dann baut man es selber. Das haben wir auch gemacht.",
+   "flag": "unclear",
+   "note": "ASR: 'also sehen in der ddr und in israel' – start reconstructed"
+  },
+  {
+   "id": "s032",
+   "t": 485,
+   "speaker": "Person 10",
+   "text": "Den größten Kulturschock hatte ich in Amerika, glaube ich, also in Kalifornien. Ich war das Jahr vorher in Asien und hatte eigentlich erwartet, dass ich da einen Kulturschock habe. Und das ist gar nicht passiert, ich habe mich da sehr wohlgefühlt. Und dann war ich im Jahr darauf mehrere Wochen in Kalifornien, und da hatte ich das Gefühl, der Umgang mit Emotionen ist ein ganz, ganz anderer."
+  },
+  {
+   "id": "s033",
+   "t": 511,
+   "speaker": "Person 10",
+   "text": "Also die Leute da sind nach außen hin sehr herzlich, aber da fehlt mir so eine Echtheit dahinter. Und ich habe das Gefühl, die Deutschen sind oft sehr reserviert und immer erst mal auf Abstand. Aber wenn die mal sagen: „Hey, ich hab dich gerne“, meinen sie es auch ernst."
+  },
+  {
+   "id": "s034",
+   "t": 591,
+   "speaker": "Interview",
+   "text": "Und kannst du dich an eine oder zwei Geschichten erinnern, wo du lachen musstest, die du lustig fandest oder merkwürdig?"
+  },
+  {
+   "id": "s035",
+   "t": 610,
+   "speaker": "Person 3",
+   "text": "Eine ganz kleine Geschichte, die witzig war: Ich habe auf dem Markt Petersilie gekauft, dachte ich. Dann haben wir eine Suppe gekocht, und es schmeckte irgendwie ganz komisch. Das ist keine Petersilie! Was haben die mit der Petersilie gemacht? Haben die die vorher in Seifenlauge eingelegt oder so? Und dann stellte sich heraus, dass es Korianderkraut ist. Ach so! Das schmeckt ja völlig anders, kannte ich ja gar nicht. Also ich bin nach Sankt Petersburg gereist, um Koriander kennenzulernen."
+  },
+  {
+   "id": "s036",
+   "t": 645,
+   "speaker": "Person 1",
+   "text": "In Bolivien bin ich die Death Road runtergefahren. Das ist die sogenannte Todesstraße, genau. Da bin ich mit dem Fahrrad runtergefahren, und das war auch sehr aufregend, so direkt an Klippen entlang. Ich glaube, ich hatte ganz viele so Naturerlebnisse in Südamerika, die wahnsinnig bereichernd waren, und auch die Menschen, die man dann unterwegs getroffen hat.",
+   "flag": "unclear",
+   "note": "ASR: 'die destroyed runtergefahren … die todesstrafe straße'"
+  },
+  {
+   "id": "s037",
+   "t": 672,
+   "speaker": "Person 6",
+   "text": "Na ja, es ist keine richtig lustige Geschichte. Aber wenn man sich zum Beispiel die Parlamentsdebatten in England anschaut, ist es einfach wie Theater und unglaublich unterhaltsam anzuschauen. Wohingegen die Bundestagsdebatten schaut sich oft niemand so richtig von A bis Z an, weil es einfach sehr gemächlich vorangeht.",
+   "flag": "unclear",
+   "note": "Rest of the answer unclear and omitted"
+  },
+  {
+   "id": "s038",
+   "t": 699,
+   "speaker": "Person 11",
+   "text": "Als ich in Vietnam war, 2013, gab es einen sehr, sehr starken Sturm, und wir waren an der Küste unterwegs und sind einfach die Küste runtergelaufen. Und eine Frau hat neben uns gehalten und meinte: „Ihr könnt hier nicht rumlaufen, das ist total gefährlich!“"
+  },
+  {
+   "id": "s039",
+   "t": 724,
+   "speaker": "Person 11",
+   "text": "Und da habe ich gesagt: „Ja, aber wir sind Backpacker, wir haben gerade kein Hostel.“ Meinte sie: „Ist egal, ich habe ein Hotel. Ihr zahlt mir, was ihr könnt, ich gebe euch ein Zimmer. Ihr müsst von der Straße runter.“ Sie hat uns mitgenommen, und es war ein Hotel, das hätten wir uns niemals leisten können."
+  },
+  {
+   "id": "s040",
+   "t": 740,
+   "speaker": "Person 11",
+   "text": "Das hatte so eine große Glasfront, und wir saßen die ganze Nacht hinter dieser Glasfront, und vorne auf der Straße flogen die Häuser vorbei. Die Scheibe hat gewackelt ohne Ende, Bäume sind ausgerissen worden, und wir dachten: Okay, jetzt ist hier alles im Eimer. Die ganze Straße ist komplett ruiniert."
+  },
+  {
+   "id": "s041",
+   "t": 757,
+   "speaker": "Person 11",
+   "text": "Dann sind wir am nächsten Tag auf die Straße gegangen, und dann haben die Leute in Seelenruhe angefangen, ihre Häuser wieder aufzubauen. Und ich hatte so eine Bewunderung für die Menschen dort, dass die sagen: Mir wurde gerade alles, was ich habe, einmal durch die Luft gewirbelt, und ich baue das jetzt einfach wieder auf, weil das alle fünf Jahre passiert und das normal ist. Und diese Genügsamkeit und diese Ruhe, mit der die das gemacht haben, war unfassbar ergreifend und bewundernswert.",
+   "flag": "unclear",
+   "note": "ASR: 'ich habe so eine wanderung gehabt' – probably 'Bewunderung'"
+  },
+  {
+   "id": "s042",
+   "t": 787,
+   "speaker": "Host",
+   "text": "Hattet ihr schon mal einen Kulturschock in Deutschland oder vielleicht in einem anderen Land? Erzählt uns mal eure Geschichte hier in den Kommentaren. Schreibt ruhig auf Deutsch, damit könnt ihr euer Deutsch üben!"
+  },
+  {
+   "id": "s043",
+   "t": 802,
+   "speaker": "Host",
+   "text": "Und wenn ihr noch mehr üben möchtet mit dieser Episode und mit unseren anderen Videos, dann laden wir euch ein, Mitglied von Easy German zu werden. Damit unterstützt ihr unsere Arbeit, und ihr bekommt jede Woche interaktive Übungen zu all unseren Videos. Janusch?"
+  },
+  {
+   "id": "s044",
+   "t": 826,
+   "speaker": "Janusch",
+   "text": "Ja, mit meinen Outtakes. Ich freue mich schon auf die Outtakes, wo ich erzähle, welche Kulturschocks ich erlebt habe. Viel Spaß, und schreibt uns eure Geschichten! Bis bald!",
+   "flag": "unclear",
+   "note": "ASR: 'ich freue mich schon auf die autos'"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 535,
+   "asr": "wusstet ihr dass wir zu diesem video auch interaktive übungen … mitgliedschaft",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:55–09:45) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Caption quality: older episode with weak lower-case ASR; several answers shortened or flagged, nothing invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 62,
+   "asr": "ich persönlich ja meine kinder nicht haben noch zeit ein bisschen",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 101,
+   "asr": "meter hohe eiszapfen",
+   "edited": "meterhohe Eiszapfen",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 131,
+   "asr": "das fand ich schon sehr roja",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 288,
+   "asr": "geflogenheiten",
+   "edited": "Gepflogenheiten",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 336,
+   "asr": "schon ab zwei tagen zwei worten",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 481,
+   "asr": "erfindungsreichen mit provisorien",
+   "edited": "erfindungsreich mit Provisorien",
+   "reason": "Grammar",
+   "confidence": "high"
+  },
+  {
+   "t": 641,
+   "asr": "verlässlich also ich bin noch sankt petersburg gereist",
+   "edited": "Also ich bin nach Sankt Petersburg gereist",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 695,
+   "asr": "die kritischen wählen sogar nachdem langweiliger …",
+   "edited": "(omitted)",
+   "reason": "Unclear passage omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 751,
+   "asr": "alles im eimer",
+   "edited": "alles im Eimer",
+   "reason": "Colloquial idiom kept",
+   "confidence": "high"
+  },
+  {
+   "t": 843,
+   "asr": "saulgau",
+   "edited": "(omitted)",
+   "reason": "ASR noise",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Kulturschock",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kulturschocks",
+   "en": "culture shock",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "nach Kulturschocks, die sie im Ausland hatten",
+    "t": 0
+   },
+   "example_new": "In Japan hatte ich einen Kulturschock.",
+   "note": "Recycled from chapter 26"
+  },
+  {
+   "id": "v02",
+   "de": "Ausland",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "abroad, foreign countries",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Warst du schon einmal länger im Ausland?",
+    "t": 20
+   },
+   "example_new": "Sie hat ein Jahr im Ausland studiert.",
+   "note": "im Ausland (wo?), ins Ausland (wohin?)"
+  },
+  {
+   "id": "v03",
+   "de": "Zusammenhang",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Zusammenhänge",
+   "en": "context, connection",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "im Zusammenhang mit meinem Studium",
+    "t": 58
+   },
+   "example_new": "Ich verstehe den Zusammenhang nicht."
+  },
+  {
+   "id": "v04",
+   "de": "Eiszapfen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Eiszapfen",
+   "en": "icicle",
+   "level": "extra",
+   "group": "Wetter",
+   "example_video": {
+    "text": "riesige, meterhohe Eiszapfen an den Häusern",
+    "t": 94
+   },
+   "example_new": "Am Dach hängen lange Eiszapfen."
+  },
+  {
+   "id": "v05",
+   "de": "sich entscheiden",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to decide",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "Und man musste sich entscheiden",
+    "t": 109
+   },
+   "example_new": "Ich kann mich nicht entscheiden.",
+   "forms": "entscheidet sich – hat sich entschieden",
+   "note": "die Entscheidung"
+  },
+  {
+   "id": "v06",
+   "de": "rasen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to speed, to race",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "dass da gerast wurde wie verrückt",
+    "t": 109
+   },
+   "example_new": "Auf der Autobahn rasen viele Leute.",
+   "forms": "rast – ist gerast"
+  },
+  {
+   "id": "v07",
+   "de": "Gefahr",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gefahren",
+   "en": "danger",
+   "level": "core",
+   "group": "Sicherheit",
+   "example_video": {
+    "text": "begebe ich mich in die Gefahr",
+    "t": 109
+   },
+   "example_new": "Hier besteht Lebensgefahr!",
+   "note": "gefährlich (chapter 45)"
+  },
+  {
+   "id": "v08",
+   "de": "hilflos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "helpless",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ich habe mich in manchen Situationen bestimmt auch mal hilflos gefühlt",
+    "t": 131
+   },
+   "example_new": "Ohne Sprache fühlt man sich hilflos."
+  },
+  {
+   "id": "v09",
+   "de": "fremd",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "foreign, strange, unfamiliar",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "weil ich fremd war",
+    "t": 131
+   },
+   "example_new": "Ich bin hier fremd.",
+   "note": "der Fremde; die Fremdsprache"
+  },
+  {
+   "id": "v10",
+   "de": "sich einer Sache aussetzen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to expose oneself to something",
+   "level": "extra",
+   "group": "Reisen",
+   "example_video": {
+    "text": "weil ich mich dem gerne aussetzen will",
+    "t": 131
+   },
+   "example_new": "Man sollte sich nicht zu lange der Sonne aussetzen."
+  },
+  {
+   "id": "v11",
+   "de": "Gewalt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "violence",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Das ist zum Beispiel die Gewalt auf der Straße",
+    "t": 182
+   },
+   "example_new": "Gewalt ist keine Lösung."
+  },
+  {
+   "id": "v12",
+   "de": "Armut",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "poverty",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "und das ist auch die Armut auf der Straße",
+    "t": 182
+   },
+   "example_new": "Viele Kinder leben in Armut.",
+   "note": "arm; Gegenteil: der Reichtum"
+  },
+  {
+   "id": "v13",
+   "de": "überraschend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "surprising",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "aber überraschend war für mich",
+    "t": 206
+   },
+   "example_new": "Das Ergebnis war überraschend.",
+   "note": "überrascht (chapter 28)"
+  },
+  {
+   "id": "v14",
+   "de": "sich anpassen",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to adapt",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "wenn man in dem Land ist, sich so anzupassen",
+    "t": 266
+   },
+   "example_new": "Man muss sich an die neue Kultur anpassen.",
+   "forms": "passt sich an – hat sich angepasst",
+   "note": "sich anpassen an + Akk."
+  },
+  {
+   "id": "v15",
+   "de": "Gepflogenheiten",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "customs, conventions",
+   "level": "extra",
+   "group": "Kultur",
+   "example_video": {
+    "text": "auch an die Gepflogenheiten und die Sprache",
+    "t": 266
+   },
+   "example_new": "Jedes Land hat seine eigenen Gepflogenheiten."
+  },
+  {
+   "id": "v16",
+   "de": "Au-pair",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Au-pairs",
+   "en": "au pair",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Nach der Schule als Au-pair in Paris",
+    "t": 307
+   },
+   "example_new": "Sie arbeitet als Au-pair in London."
+  },
+  {
+   "id": "v17",
+   "de": "am Stück",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in one go, at a stretch",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "da habe ich auch mehrere Wochen immer mal am Stück verbracht",
+    "t": 352
+   },
+   "example_new": "Ich habe sechs Stunden am Stück gearbeitet."
+  },
+  {
+   "id": "v18",
+   "de": "ruppig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "gruff, rough",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "wie ruppig oder unfreundlich manchmal die Leute sind",
+    "t": 388
+   },
+   "example_new": "Der Busfahrer war ziemlich ruppig."
+  },
+  {
+   "id": "v19",
+   "de": "Stromausfall",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Stromausfälle",
+   "en": "power cut",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "und dann war einfach ein Stromausfall für eine Stunde",
+    "t": 423
+   },
+   "example_new": "Wegen eines Stromausfalls war es ganz dunkel."
+  },
+  {
+   "id": "v20",
+   "de": "erfindungsreich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "inventive, resourceful",
+   "level": "extra",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Die sind sehr erfindungsreich mit Provisorien",
+    "t": 467
+   },
+   "example_new": "Kinder sind oft sehr erfindungsreich."
+  },
+  {
+   "id": "v21",
+   "de": "herzlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "warm, cordial",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Also die Leute da sind nach außen hin sehr herzlich",
+    "t": 511
+   },
+   "example_new": "Herzlich willkommen!"
+  },
+  {
+   "id": "v22",
+   "de": "reserviert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "reserved",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "die Deutschen sind oft sehr reserviert",
+    "t": 511
+   },
+   "example_new": "Am Anfang war er etwas reserviert.",
+   "note": "= zurückhaltend"
+  },
+  {
+   "id": "v23",
+   "de": "sich herausstellen",
+   "pos": "Verb, refl., trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to turn out",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Und dann stellte sich heraus, dass es Korianderkraut ist.",
+    "t": 610
+   },
+   "example_new": "Es hat sich herausgestellt, dass er recht hatte.",
+   "forms": "stellt sich heraus – hat sich herausgestellt"
+  },
+  {
+   "id": "v24",
+   "de": "aufregend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "exciting",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und das war auch sehr aufregend",
+    "t": 645
+   },
+   "example_new": "Die Reise war sehr aufregend.",
+   "note": "sich aufregen = to get upset (chapter 33)!"
+  },
+  {
+   "id": "v25",
+   "de": "bereichernd",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "enriching",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "die wahnsinnig bereichernd waren",
+    "t": 645
+   },
+   "example_new": "Ein Auslandsjahr ist sehr bereichernd.",
+   "note": "bereichern; die Bereicherung"
+  },
+  {
+   "id": "v26",
+   "de": "sich etwas leisten können",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be able to afford",
+   "level": "expression",
+   "group": "Geld",
+   "example_video": {
+    "text": "das hätten wir uns niemals leisten können",
+    "t": 724
+   },
+   "example_new": "Ein neues Auto kann ich mir nicht leisten."
+  },
+  {
+   "id": "v27",
+   "de": "im Eimer sein",
+   "pos": "Redewendung (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to be ruined, broken",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "jetzt ist hier alles im Eimer",
+    "t": 740
+   },
+   "example_new": "Mein Handy ist im Eimer."
+  },
+  {
+   "id": "v28",
+   "de": "bewundernswert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "admirable",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "war unfassbar ergreifend und bewundernswert",
+    "t": 757
+   },
+   "example_new": "Ihr Mut ist bewundernswert.",
+   "note": "bewundern; die Bewunderung"
+  }
+ ],
+ "vocab_map": {
+  "title": "Im Ausland",
+  "groups": [
+   {
+    "label": "Reisen und Leben im Ausland",
+    "items": [
+     "das Ausland",
+     "der Kulturschock",
+     "das Au-pair",
+     "sich anpassen",
+     "die Gepflogenheiten",
+     "am Stück",
+     "sich einer Sache aussetzen"
+    ]
+   },
+   {
+    "label": "Gefahren und Probleme",
+    "items": [
+     "der Eiszapfen",
+     "rasen",
+     "die Gefahr",
+     "die Gewalt",
+     "die Armut",
+     "der Stromausfall",
+     "im Eimer sein"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "hilflos",
+     "fremd",
+     "überraschend",
+     "aufregend",
+     "bereichernd",
+     "bewundernswert"
+    ]
+   },
+   {
+    "label": "Menschen",
+    "items": [
+     "ruppig",
+     "herzlich",
+     "reserviert",
+     "erfindungsreich",
+     "sich entscheiden",
+     "sich herausstellen",
+     "sich etwas leisten können",
+     "der Zusammenhang"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Temporalsätze mit als und wenn",
+   "title_en": "Review: Als ich ankam, … – telling travel stories",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "Both als and wenn mean 'when' and send the verb to the end. Use als for ONE event or ONE period in the past (als ich vier Jahre alt wurde; als wir kleine Kinder waren). Use wenn for repeated events in the past (whenever) and for the present and future. If the subordinate clause comes first, the main clause starts with the verb: Als ich in die Schule kam, war es schwierig. Travel stories: als + one situation in the past (Als ich in Vietnam war, …). For repeated events in the past use (immer) wenn: Immer wenn es einen Sturm gab, …",
+   "table": {
+    "head": [
+     "",
+     "Vergangenheit",
+     "Gegenwart / Zukunft"
+    ],
+    "rows": [
+     [
+      "einmal (once)",
+      "als: Als er auszog, schickte seine Mutter ihm Essen.",
+      "wenn: Wenn ich fertig bin, rufe ich an."
+     ],
+     [
+      "mehrmals (repeated)",
+      "wenn / immer wenn: Wenn es regnete, spielten wir drinnen.",
+      "wenn: Wenn man sich langweilt, findet man etwas."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Als ich in Madrid lebte, habe ich viel Spanisch gelernt.",
+    "Als wir ankamen, war es schon dunkel.",
+    "Immer wenn ich reise, kaufe ich lokale Gewürze."
+   ],
+   "pitfall": "Not: *Wenn ich ein Kind war, …* for one period in the past → Als ich ein Kind war, … And not *als* for the future: Wenn ich nach Hause komme, … (not: *als ich nach Hause komme*).",
+   "quick_check": [
+    {
+     "q": "___ ich klein war, wohnten wir in Bonn.",
+     "a": "Als"
+    },
+    {
+     "q": "Immer ___ es schneite, gingen wir Schlitten fahren.",
+     "a": "wenn"
+    },
+    {
+     "q": "___ du morgen kommst, koche ich.",
+     "a": "Wenn"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Als ich ankam, war das Wetter extrem",
+     "t": 94
+    },
+    {
+     "text": "Als ich in Vietnam war, 2013, gab es einen sehr, sehr starken Sturm",
+     "t": 699
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "Review: Präteritum in stories – fing an, fielen, saßen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. In longer stories, many speakers switch to the Präteritum for actions (fing an, fielen, saßen, stellte sich heraus), especially in northern Germany and in written narration.",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Als ich ankam, regnete es.",
+    "Wir saßen die ganze Nacht am Fenster.",
+    "Am nächsten Tag fingen alle an aufzuräumen."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Dann fing die Tauzeit an, und die fielen runter.",
+     "t": 94
+    },
+    {
+     "text": "Und dann stellte sich heraus, dass es Korianderkraut ist.",
+     "t": 610
+    },
+    {
+     "text": "Den größten Kulturschock hatte ich in Amerika",
+     "t": 485
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv-Infinitiv: erschlagen zu werden, aufgebaut werden müssen",
+   "title_en": "The passive infinitive: … zu werden / … werden müssen",
+   "level_note": null,
+   "explanation": "The passive infinitive is Partizip II + werden: erschlagen werden, ausgerissen werden. With zu: Ich habe Angst, erschlagen zu werden. After modal verbs: Die Häuser müssen aufgebaut werden. In the Perfekt passive, worden is used: Bäume sind ausgerissen worden. These forms are common when talking about dangers and events where the doer is not important.",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Passiv-Infinitiv",
+      "erschlagen werden, umgefahren werden"
+     ],
+     [
+      "mit zu",
+      "die Gefahr, von einem Eiszapfen erschlagen zu werden"
+     ],
+     [
+      "mit Modalverb",
+      "Die Straße muss repariert werden."
+     ],
+     [
+      "Perfekt Passiv",
+      "Bäume sind ausgerissen worden."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "oder begebe ich mich in die Gefahr, von einem Eiszapfen erschlagen zu werden",
+     "t": 109
+    },
+    {
+     "text": "Bäume sind ausgerissen worden",
+     "t": 740
+    },
+    {
+     "text": "dass da gerast wurde wie verrückt",
+     "t": 109
+    }
+   ],
+   "examples_new": [
+    "Ich habe Angst, überfahren zu werden.",
+    "Das Dach muss repariert werden.",
+    "Viele Häuser sind zerstört worden."
+   ],
+   "pitfall": "The doer comes with von + Dativ: von einem Eiszapfen erschlagen. Don't confuse worden (passive Perfekt) and geworden (werden as a full verb): Er ist Arzt geworden – Das Haus ist gebaut worden.",
+   "quick_check": [
+    {
+     "q": "Ich habe Angst, vergessen zu ___.",
+     "a": "werden"
+    },
+    {
+     "q": "Bäume sind ausgerissen ___.",
+     "a": "worden"
+    },
+    {
+     "q": "Er wurde ___ einem Auto angefahren.",
+     "a": "von"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Ländernamen und Städte",
+  "explanation": "Most country names are neuter and used without an article: in Spanien, in England, nach Australien. Some have an article: in der Türkei, in den USA, in der Schweiz. German pronunciation differs from English: Australien [aʊsˈtraːliən], Kalifornien [kaliˈfɔrniən], Südafrika, Kopenhagen [ˈkoːpn̩haːɡn̩].",
+  "items": [
+   {
+    "de": "in Kalifornien",
+    "note": "ka-li-FOR-ni-en"
+   },
+   {
+    "de": "nach Australien",
+    "note": "aus-TRA-li-en"
+   },
+   {
+    "de": "in den USA",
+    "note": "u-es-A, plural article"
+   },
+   {
+    "de": "Sankt Petersburg",
+    "note": "PE-ters-burg"
+   }
+  ],
+  "task": "Sagen Sie, in welchen drei Ländern Sie gern ein Jahr leben würden und warum."
+ },
+ "real_life": [
+  {
+   "title": "Nach dem Auslandsjahr",
+   "context": "Zwei Freundinnen treffen sich wieder. / Two friends meet again.",
+   "lines": [
+    {
+     "speaker": "Mara",
+     "text": "Und, wie war dein Jahr in Japan?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Total bereichernd! Am Anfang hatte ich einen richtigen Kulturschock."
+    },
+    {
+     "speaker": "Mara",
+     "text": "Warum?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Als ich ankam, verstand ich gar nichts. Ich habe mich ziemlich hilflos gefühlt. Aber dann habe ich mich angepasst."
+    },
+    {
+     "speaker": "Mara",
+     "text": "Und was war am lustigsten?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Ich habe im Supermarkt Zucker gekauft – dachte ich. Es stellte sich heraus, dass es Salz war!"
+    }
+   ]
+  },
+  {
+   "title": "Ein Kulturschock in Deutschland",
+   "context": "Ein internationaler Student erzählt. / An international student.",
+   "lines": [
+    {
+     "speaker": "Lucas",
+     "text": "Mein größter Kulturschock in Deutschland: Sonntags hat fast alles zu!"
+    },
+    {
+     "speaker": "Anna",
+     "text": "Ja, das ist typisch deutsch. Und was noch?"
+    },
+    {
+     "speaker": "Lucas",
+     "text": "Die Leute sind am Anfang sehr reserviert. Aber wenn sie dich mögen, sind sie sehr herzlich."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Im Ausland",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Ausland",
+     "abroad"
+    ],
+    [
+     "hilflos",
+     "helpless"
+    ],
+    [
+     "fremd",
+     "strange, foreign"
+    ],
+    [
+     "sich anpassen",
+     "to adapt"
+    ],
+    [
+     "die Armut",
+     "poverty"
+    ],
+    [
+     "der Stromausfall",
+     "power cut"
+    ],
+    [
+     "herzlich",
+     "warm, cordial"
+    ],
+    [
+     "aufregend",
+     "exciting"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wo waren sie?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wo hat Person 2 ihr Erasmus-Jahr gemacht?",
+     "options": [
+      "in Barcelona",
+      "in Kopenhagen",
+      "in Paris"
+     ],
+     "answer": 0,
+     "explain": "„… während meines Erasmus-Studiums in Barcelona …“",
+     "t": 42
+    },
+    {
+     "q": "Was war in Südafrika ein Kulturschock?",
+     "options": [
+      "Gewalt und Armut auf der Straße",
+      "das Wetter",
+      "das Essen"
+     ],
+     "answer": 0,
+     "explain": "„… die Gewalt auf der Straße … die Armut …“",
+     "t": 182
+    },
+    {
+     "q": "Woran hat Israel Person 9 erinnert?",
+     "options": [
+      "an die DDR",
+      "an Spanien",
+      "an Kindheitsurlaube"
+     ],
+     "answer": 0,
+     "explain": "„Israel hat mich sehr viel an die DDR erinnert.“",
+     "t": 467
+    },
+    {
+     "q": "Was fehlt Person 10 in Kalifornien?",
+     "options": [
+      "Echtheit hinter der Herzlichkeit",
+      "gutes Essen",
+      "Sonne"
+     ],
+     "answer": 0,
+     "explain": "„… da fehlt mir so eine Echtheit dahinter.“",
+     "t": 511
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "In Kopenhagen hatte Person 5 einen großen Kulturschock.",
+     "answer": false,
+     "explain": "Alles war sehr ähnlich wie bei uns.",
+     "t": 163
+    },
+    {
+     "q": "Beim Stromausfall haben die Leute einfach weitergemacht.",
+     "answer": true,
+     "explain": "„… haben ganz normal die Kerzen angemacht und weitergemacht.“",
+     "t": 423
+    },
+    {
+     "q": "Person 6 findet die Debatten im Bundestag sehr unterhaltsam.",
+     "answer": false,
+     "explain": "Die englischen Debatten sind unterhaltsam, die deutschen gemächlich.",
+     "t": 672
+    },
+    {
+     "q": "Die Leute in Vietnam haben nach dem Sturm ruhig ihre Häuser aufgebaut.",
+     "answer": true,
+     "explain": "„… in Seelenruhe angefangen, ihre Häuser wieder aufzubauen.“",
+     "t": 757
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "als oder wenn?",
+   "instruction_de": "Ergänzen Sie als oder wenn.",
+   "instruction_en": "Fill in als or wenn.",
+   "items": [
+    {
+     "q": "___ ich in Sankt Petersburg ankam, war es extrem kalt.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "einmal, Vergangenheit → als."
+    },
+    {
+     "q": "Immer ___ ich reise, probiere ich das lokale Essen.",
+     "answers": [
+      "wenn"
+     ],
+     "explain": "wiederholt → wenn."
+    },
+    {
+     "q": "___ ich in Vietnam war, gab es einen Sturm.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "einmal → als."
+    },
+    {
+     "q": "___ du nach Spanien fährst, lern ein bisschen Spanisch!",
+     "answers": [
+      "Wenn"
+     ],
+     "explain": "Zukunft/Bedingung → wenn."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Präteritum",
+   "instruction_de": "Ergänzen Sie das Präteritum.",
+   "instruction_en": "Fill in the Präteritum.",
+   "items": [
+    {
+     "q": "Dann ___ die Tauzeit an. (anfangen)",
+     "answers": [
+      "fing"
+     ],
+     "explain": "anfangen → fing an."
+    },
+    {
+     "q": "Die Eiszapfen ___ runter. (fallen)",
+     "answers": [
+      "fielen"
+     ],
+     "explain": "fallen → fielen."
+    },
+    {
+     "q": "Wir ___ die ganze Nacht hinter der Glasfront. (sitzen)",
+     "answers": [
+      "saßen"
+     ],
+     "explain": "sitzen → saßen."
+    },
+    {
+     "q": "Dann ___ sich heraus, dass es Koriander war. (stellen)",
+     "answers": [
+      "stellte"
+     ],
+     "explain": "stellen → stellte."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv-Infinitiv",
+   "instruction_de": "Ergänzen Sie werden, worden oder von.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "die Gefahr, ___ einem Eiszapfen erschlagen zu werden",
+     "answers": [
+      "von"
+     ],
+     "explain": "Täter mit von."
+    },
+    {
+     "q": "die Gefahr, von einem Eiszapfen erschlagen zu ___",
+     "answers": [
+      "werden"
+     ],
+     "explain": "Passiv-Infinitiv."
+    },
+    {
+     "q": "Bäume sind ausgerissen ___.",
+     "answers": [
+      "worden"
+     ],
+     "explain": "Perfekt Passiv."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "war",
+      "Als ich ankam,",
+      "extrem.",
+      "das Wetter"
+     ],
+     "answer": "Als ich ankam, war das Wetter extrem.",
+     "alt": []
+    },
+    {
+     "words": [
+      "hilflos gefühlt.",
+      "Ich habe",
+      "manchmal",
+      "mich"
+     ],
+     "answer": "Ich habe mich manchmal hilflos gefühlt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "leisten können.",
+      "Das",
+      "nie",
+      "hätten wir uns"
+     ],
+     "answer": "Das hätten wir uns nie leisten können.",
+     "alt": []
+    },
+    {
+     "words": [
+      "heraus,",
+      "Es stellte sich",
+      "dass es Koriander war."
+     ],
+     "answer": "Es stellte sich heraus, dass es Koriander war.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Jetzt ist hier alles im Eimer.“",
+     "options": [
+      "Alles ist kaputt.",
+      "Alles ist sauber.",
+      "Alles ist nass."
+     ],
+     "answer": 0,
+     "explain": "im Eimer (ugs.) = kaputt.",
+     "t": 740
+    },
+    {
+     "q": "„Die Deutschen sind oft erst mal auf Abstand.“",
+     "options": [
+      "Sie sind am Anfang zurückhaltend.",
+      "Sie wohnen weit weg.",
+      "Sie laufen schnell."
+     ],
+     "answer": 0,
+     "explain": "auf Abstand = reserviert.",
+     "t": 511
+    },
+    {
+     "q": "„in Seelenruhe“",
+     "options": [
+      "ganz ruhig",
+      "sehr schnell",
+      "traurig"
+     ],
+     "answer": 0,
+     "explain": "= ohne Stress, ganz gelassen.",
+     "t": 757
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Kulturschock",
+   "instruction_de": "Schreiben Sie 80–100 Wörter über einen Kulturschock (im Ausland oder in Deutschland). Benutzen Sie als, das Präteritum und ein Gefühlsadjektiv.",
+   "instruction_en": "Write 80–100 words about a culture shock.",
+   "items": [
+    {
+     "q": "Wo? Wann? Was ist passiert? Wie haben Sie sich gefühlt?"
+    }
+   ],
+   "model": "Als ich vor drei Jahren nach Deutschland kam, hatte ich einen kleinen Kulturschock. An meinem ersten Sonntag wollte ich einkaufen gehen, aber alle Supermärkte waren geschlossen! Ich hatte nur noch ein Stück Brot im Kühlschrank und fühlte mich ziemlich hilflos. Mein Nachbar sah mich im Treppenhaus und lud mich spontan zum Essen ein. Es stellte sich heraus, dass er auch einmal fremd in einem Land war. Seitdem habe ich mich gut angepasst: Ich kaufe immer am Samstag ein. Die Erfahrung war am Ende sehr bereichernd."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Erzählen Sie eine Kulturschock-Geschichte in zwei Minuten. / Tell a culture-shock story.",
+  "prep": [
+   "Wählen Sie eine Situation (Reise, Umzug, Austausch).",
+   "Erzählen Sie mit als und im Präteritum/Perfekt.",
+   "Sagen Sie, wie Sie sich gefühlt haben und was Sie gelernt haben."
+  ],
+  "starters": [
+   "Als ich in … war, …",
+   "Mein größter Kulturschock war …",
+   "Ich habe mich … gefühlt.",
+   "Es stellte sich heraus, dass …",
+   "Heute denke ich, das war …"
+  ],
+  "checklist": [
+   "I used als for a past situation.",
+   "I used at least two Präteritum forms.",
+   "I described my feelings.",
+   "I compared two cultures."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "___ ich ankam, war es kalt. (one time, past)",
+    "a": "Als"
+   },
+   {
+    "q": "Präteritum von „fallen“ (Plural)?",
+    "a": "fielen"
+   },
+   {
+    "q": "Bäume sind ausgerissen ___.",
+    "a": "worden"
+   },
+   {
+    "q": "Was ist ein Au-pair?",
+    "a": "eine junge Person, die im Ausland in einer Familie lebt und hilft"
+   },
+   {
+    "q": "Gegenteil von „herzlich“?",
+    "a": "kühl, reserviert"
+   },
+   {
+    "q": "„im Eimer“ bedeutet …",
+    "a": "kaputt"
+   },
+   {
+    "q": "im Ausland oder ins Ausland: Ich gehe ___ Ausland.",
+    "a": "ins"
+   }
+  ],
+  "can_do": [
+   "I can talk about a stay abroad.",
+   "I can describe a culture shock and my feelings.",
+   "I can tell a story with als and the Präteritum.",
+   "I can understand the passive infinitive."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Waren Sie schon einmal länger im Ausland? Erzählen Sie.",
+   "Was war Ihr größter Kulturschock?",
+   "Was hat Sie in Deutschland überrascht?",
+   "Erzählen Sie eine lustige Geschichte von einer Reise."
+  ]
+ },
+ "culture_note": {
+  "title": "Erasmus, Au-pair und Work and Travel",
+  "text": "Spending time abroad is very popular among young Germans. Since 1987, more than 700,000 German students have studied in another European country with the EU's Erasmus programme. After the Abitur, many go abroad for a gap year as an au pair (living with a host family and looking after the children), with 'Work and Travel' in Australia or New Zealand, or with a voluntary service such as 'weltwärts'. Germans are also among the world's most frequent travellers. Interestingly, a common experience for Germans abroad is the 'reverse' culture shock when they come back: suddenly German directness, Sunday shop closures and punctuality feel unusual."
+ }
+}

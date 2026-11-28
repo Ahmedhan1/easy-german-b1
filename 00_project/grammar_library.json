@@ -3596,5 +3596,56 @@
    }
   ],
   "first_ep": 45
+ },
+ "passiv_infinitiv": {
+  "title_de": "Passiv-Infinitiv: erschlagen zu werden, aufgebaut werden müssen",
+  "title_en": "The passive infinitive: … zu werden / … werden müssen",
+  "level_note": null,
+  "explanation": "The passive infinitive is Partizip II + werden: erschlagen werden, ausgerissen werden. With zu: Ich habe Angst, erschlagen zu werden. After modal verbs: Die Häuser müssen aufgebaut werden. In the Perfekt passive, worden is used: Bäume sind ausgerissen worden. These forms are common when talking about dangers and events where the doer is not important.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Passiv-Infinitiv",
+     "erschlagen werden, umgefahren werden"
+    ],
+    [
+     "mit zu",
+     "die Gefahr, von einem Eiszapfen erschlagen zu werden"
+    ],
+    [
+     "mit Modalverb",
+     "Die Straße muss repariert werden."
+    ],
+    [
+     "Perfekt Passiv",
+     "Bäume sind ausgerissen worden."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe Angst, überfahren zu werden.",
+   "Das Dach muss repariert werden.",
+   "Viele Häuser sind zerstört worden."
+  ],
+  "pitfall": "The doer comes with von + Dativ: von einem Eiszapfen erschlagen. Don't confuse worden (passive Perfekt) and geworden (werden as a full verb): Er ist Arzt geworden – Das Haus ist gebaut worden.",
+  "quick_check": [
+   {
+    "q": "Ich habe Angst, vergessen zu ___.",
+    "a": "werden"
+   },
+   {
+    "q": "Bäume sind ausgerissen ___.",
+    "a": "worden"
+   },
+   {
+    "q": "Er wurde ___ einem Auto angefahren.",
+    "a": "von"
+   }
+  ],
+  "first_ep": 46
  }
 }
