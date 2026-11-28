@@ -1,0 +1,1815 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 210,
+ "video_id": "EhOONXEZRTA",
+ "video_title": "What Are Germans' Hobbies? | Easy German",
+ "duration_s": 860,
+ "title_de": "Was sind deine Hobbys?",
+ "title_en": "What are Germans' hobbies?",
+ "hook": "Knitting, Zumba, photography, skateboarding, singing in a choir – and a dog called Otto who loves fetching: Janusch asks people in Berlin about their hobbies, which hobbies they find silly, what they would do with unlimited time and money, and whether a hobby should become a job.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über meine Hobbys.",
+   "en": "I talk about my hobbies."
+  },
+  {
+   "de": "Ich sage, was ich mit mehr Zeit und Geld machen würde.",
+   "en": "I say what I'd do with more time and money."
+  },
+  {
+   "de": "Ich bewerte Hobbys tolerant mit 'solange'.",
+   "en": "I judge hobbies tolerantly with 'solange'."
+  },
+  {
+   "de": "Ich diskutiere: Hobby oder Beruf?",
+   "en": "I discuss: hobby or job?"
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "beschreiben",
+   "hypothetisch sprechen",
+   "Meinung äußern"
+  ],
+  "wortschatz": [
+   "Handarbeit",
+   "Freizeit",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "Die Konjunktion „solange“"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Vereine in Deutschland",
+  "film": "What Are Germans' Hobbies?"
+ },
+ "meet_episode": {
+  "intro": "Janusch asks people in Berlin what their hobbies are and what they'd do if time and money didn't matter.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What are your hobbies?",
+   "Is sport a hobby for you?",
+   "Would you like to turn your hobby into a job?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How did two friends meet?",
+     "options": [
+      "At a knitting group",
+      "At school",
+      "At work"
+     ],
+     "answer": 0,
+     "t": 66
+    },
+    {
+     "q": "What are Otto's hobbies?",
+     "options": [
+      "Running and fetching things",
+      "Sleeping",
+      "Swimming"
+     ],
+     "answer": 0,
+     "t": 94
+    },
+    {
+     "q": "Why does one student go to the gym?",
+     "options": [
+      "She forces herself because it's important",
+      "She loves it",
+      "Her friends go"
+     ],
+     "answer": 0,
+     "t": 187
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What do Finns enjoy in summer, jokingly?",
+     "options": [
+      "The sun and the mosquitoes",
+      "Snow",
+      "Saunas only"
+     ],
+     "answer": 0,
+     "t": 257
+    },
+    {
+     "q": "Which hobbies are bad for the climate?",
+     "options": [
+      "Driving big cars",
+      "Knitting",
+      "Reading"
+     ],
+     "answer": 0,
+     "t": 442
+    },
+    {
+     "q": "What would one woman like to do more?",
+     "options": [
+      "Pottery",
+      "Skiing",
+      "Cooking"
+     ],
+     "answer": 0,
+     "t": 588
+    },
+    {
+     "q": "Where does the sailor come from?",
+     "options": [
+      "Norway",
+      "Finland",
+      "Venezuela"
+     ],
+     "answer": 0,
+     "t": 641
+    },
+    {
+     "q": "Why doesn't Janusch want to play guitar in public?",
+     "options": [
+      "It would immediately be work",
+      "He's shy",
+      "He's not good enough"
+     ],
+     "answer": 0,
+     "t": 781
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, hast du eigentlich Hobbys, oder ist das hier dein Hobby?"
+  },
+  {
+   "id": "s002",
+   "t": 5,
+   "speaker": "Janusch",
+   "text": "Nein, das ist mein Job. Mein Hobby ist Gitarre spielen, mein Hobby ist Singen, mein Hobby ist Lesen."
+  },
+  {
+   "id": "s003",
+   "t": 14,
+   "speaker": "Cari",
+   "text": "Schöne Hobbys. Und heute wollen wir von den Menschen hier in Berlin wissen: Was ist dein Hobby? Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 22,
+   "speaker": "Janusch",
+   "text": "Welche Hobbys haben Sie?"
+  },
+  {
+   "id": "s005",
+   "t": 28,
+   "speaker": "Passant/in",
+   "text": "Vor allem mit dem Hund spazieren gehen. Und Fotografie ist mein Hobby. Ich lese viel, ich höre gerne Musik, und ich versuche mich im Zumba."
+  },
+  {
+   "id": "s006",
+   "t": 44,
+   "speaker": "Janusch",
+   "text": "Und Zumba ist dieses Tanzen aus Ghana?"
+  },
+  {
+   "id": "s007",
+   "t": 48,
+   "speaker": "Passant/in",
+   "text": "Nee, hauptsächlich aus Südamerika. Meine Lehrerin kommt aus Venezuela."
+  },
+  {
+   "id": "s008",
+   "t": 54,
+   "speaker": "Passant/in",
+   "text": "Ich spiele Fußball und Tischtennis, also viel Sport."
+  },
+  {
+   "id": "s009",
+   "t": 57,
+   "speaker": "Janusch",
+   "text": "Ist Sport ein Hobby?"
+  },
+  {
+   "id": "s010",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "Ja, auf jeden Fall, wenn man es schon länger macht, würde ich sagen."
+  },
+  {
+   "id": "s011",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Wir haben sogar ein Hobby, das uns sehr verbindet, nämlich Stricken. So haben wir uns auch kennengelernt, bei einem Stricktreff in einem Kindercafé. Wir stricken sehr gerne."
+  },
+  {
+   "id": "s012",
+   "t": 80,
+   "speaker": "Passant/in",
+   "text": "Ich komme gerade vom Sport. Vielleicht zählt Sport. Sport ist eigentlich schon ein Hobby, oder?"
+  },
+  {
+   "id": "s013",
+   "t": 88,
+   "speaker": "Janusch",
+   "text": "Man kann es auslegen. Ich glaube schon. Welche Hobbys hat Otto?"
+  },
+  {
+   "id": "s014",
+   "t": 94,
+   "speaker": "Passant/in",
+   "text": "Laufen, Dinge holen und im Mund tragen. Das macht ihm sehr viel Spaß.",
+   "flag": "unclear",
+   "note": "Otto is a dog"
+  },
+  {
+   "id": "s015",
+   "t": 106,
+   "speaker": "Passant/in",
+   "text": "Keine aktiven, aktuell. Nicht mehr so wie früher: Sport und Geige spielen. Aber ich versuche, es wieder aufzunehmen."
+  },
+  {
+   "id": "s016",
+   "t": 117,
+   "speaker": "Passant/in",
+   "text": "Ich mache gerne Kunst. Ich möchte Kunst studieren, und weil ich Kunst studiere, wird es ein bisschen weniger mein Hobby. Aber ich mache sehr gerne Kunst. Ich bastle sehr gerne."
+  },
+  {
+   "id": "s017",
+   "t": 133,
+   "speaker": "Passant/in",
+   "text": "Videospiele spielen. Ich gehe einfach gerne raus ins Café, ich gucke Fußball und entspanne, weil ich arbeitslos bin.",
+   "flag": "unclear",
+   "note": "Brand and slang generalised"
+  },
+  {
+   "id": "s018",
+   "t": 147,
+   "speaker": "Passant/in",
+   "text": "Einmal natürlich Skateboard fahren. Und sonst tanze ich auch immer mal wieder Ballett oder Hip-Hop. Und singen, in einem Chor."
+  },
+  {
+   "id": "s019",
+   "t": 162,
+   "speaker": "Passant/in",
+   "text": "Ich lese gerne, und aktuell studiere ich sehr viel."
+  },
+  {
+   "id": "s020",
+   "t": 165,
+   "speaker": "Janusch",
+   "text": "Und was studierst du?"
+  },
+  {
+   "id": "s021",
+   "t": 167,
+   "speaker": "Passant/in",
+   "text": "Politikwissenschaft."
+  },
+  {
+   "id": "s022",
+   "t": 168,
+   "speaker": "Janusch",
+   "text": "Ist es ein bisschen frustrierend?"
+  },
+  {
+   "id": "s023",
+   "t": 173,
+   "speaker": "Passant/in",
+   "text": "Ich würde nicht sagen frustrierend, aber es ist viel zu tun."
+  },
+  {
+   "id": "s024",
+   "t": 176,
+   "speaker": "Janusch",
+   "text": "Und was machst du sportmäßig?"
+  },
+  {
+   "id": "s025",
+   "t": 179,
+   "speaker": "Passant/in",
+   "text": "Ich gehe ins Fitnessstudio."
+  },
+  {
+   "id": "s026",
+   "t": 184,
+   "speaker": "Janusch",
+   "text": "Betrachtest du das als ein Hobby?"
+  },
+  {
+   "id": "s027",
+   "t": 187,
+   "speaker": "Passant/in",
+   "text": "Nicht so ganz. Ich zwinge mich eher hin, weil ich weiß, dass es wichtig ist."
+  },
+  {
+   "id": "s028",
+   "t": 192,
+   "speaker": "Janusch",
+   "text": "Das mache ich auch."
+  },
+  {
+   "id": "s029",
+   "t": 194,
+   "speaker": "Passant/in",
+   "text": "Hauptsächlich Fotografieren und Sport."
+  },
+  {
+   "id": "s030",
+   "t": 203,
+   "speaker": "Janusch",
+   "text": "Wie lebst du das aus?"
+  },
+  {
+   "id": "s031",
+   "t": 207,
+   "speaker": "Passant/in",
+   "text": "Ich halte sehr gerne einfach meine Kamera auf Menschen in gewissen Situationen. Ich betreibe sehr gerne Porträtfotografie, aber auch Landschaftsfotografie."
+  },
+  {
+   "id": "s032",
+   "t": 220,
+   "speaker": "Janusch",
+   "text": "Aber du fotografierst nicht mehr analog, oder?"
+  },
+  {
+   "id": "s033",
+   "t": 222,
+   "speaker": "Passant/in",
+   "text": "Nee. Ich habe zwar Analogkameras zu Hause, aber die verwende ich inzwischen nicht mehr. Hauptsächlich digital."
+  },
+  {
+   "id": "s034",
+   "t": 232,
+   "speaker": "Passant/in",
+   "text": "Ich male sehr gerne. Ich spiele Gitarre."
+  },
+  {
+   "id": "s035",
+   "t": 235,
+   "speaker": "Janusch",
+   "text": "Welche Gitarre spielst du?"
+  },
+  {
+   "id": "s036",
+   "t": 238,
+   "speaker": "Passant/in",
+   "text": "Eine E-Gitarre."
+  },
+  {
+   "id": "s037",
+   "t": 238,
+   "speaker": "Janusch",
+   "text": "Und spielst du mehr Akkorde und singst dazu, oder bist du am Dudeln?"
+  },
+  {
+   "id": "s038",
+   "t": 244,
+   "speaker": "Passant/in",
+   "text": "Ich bin eher so am Dudeln, ein bisschen vor mich hin."
+  },
+  {
+   "id": "s039",
+   "t": 248,
+   "speaker": "Janusch",
+   "text": "Ich auch übrigens."
+  },
+  {
+   "id": "s040",
+   "t": 252,
+   "speaker": "Janusch",
+   "text": "Was sind in Finnland populäre Hobbys?"
+  },
+  {
+   "id": "s041",
+   "t": 257,
+   "speaker": "Passant/in",
+   "text": "Im Sommer vielleicht Radfahren, laufen, lange Spaziergänge in der Natur machen, im Sommerhaus bleiben und entspannen. Im Winter macht man Langlaufen, Schlittschuhlaufen, alle Wintersportarten. Im Winter ist es ganz dunkel, dann bleiben wir viel zu Hause. Aber jetzt im Sommer gibt es viel Licht, und wir genießen die Sonne und die Mücken."
+  },
+  {
+   "id": "s042",
+   "t": 393,
+   "speaker": "Janusch",
+   "text": "Gibt es Hobbys, die du ein bisschen albern oder dämlich findest?"
+  },
+  {
+   "id": "s043",
+   "t": 400,
+   "speaker": "Passant/in",
+   "text": "Ich will nicht sagen, dass ich irgendein Hobby albern finde. Briefmarken sammeln: Wenn man eine Leidenschaft dafür hat, ist das voll schön. Solange es einem Freude bereitet und niemandem schadet, warum nicht?"
+  },
+  {
+   "id": "s044",
+   "t": 423,
+   "speaker": "Passant/in",
+   "text": "Wenn Leute Spaß haben, sollen sie es machen. Solange sie die anderen nicht verletzen, ist es doch in Ordnung. Solange es glücklich macht."
+  },
+  {
+   "id": "s045",
+   "t": 432,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, es gibt keine komischen Hobbys, solange man sich wirklich mit Leidenschaft hineinbegibt. Aber es gibt natürlich klimaschädliche Hobbys."
+  },
+  {
+   "id": "s046",
+   "t": 432,
+   "speaker": "Janusch",
+   "text": "Zum Beispiel?"
+  },
+  {
+   "id": "s047",
+   "t": 442,
+   "speaker": "Passant/in",
+   "text": "Dicke Autos fahren."
+  },
+  {
+   "id": "s048",
+   "t": 459,
+   "speaker": "Passant/in",
+   "text": "Angeln vielleicht, oder generell Jagen. Und Slacklinen."
+  },
+  {
+   "id": "s049",
+   "t": 468,
+   "speaker": "Janusch",
+   "text": "Was ist das?"
+  },
+  {
+   "id": "s050",
+   "t": 471,
+   "speaker": "Passant/in",
+   "text": "Wenn man auf einem Band balanciert, zum Beispiel zwischen zwei Bäumen."
+  },
+  {
+   "id": "s051",
+   "t": 482,
+   "speaker": "Passant/in",
+   "text": "Ehrlich gesagt verstehe ich auch das Fahrradfahren in kompletter Montur nicht. Für wahrscheinlich 1000 Euro ist man ausgestattet, aber am Ende ist man nur Hobby-Fahrradfahrer und fährt durch die Stadt."
+  },
+  {
+   "id": "s052",
+   "t": 511,
+   "speaker": "Passant/in",
+   "text": "Ich weiß nicht, ob es ein Hobby ist, aber Influencer: Das kann ich nicht ernst nehmen."
+  },
+  {
+   "id": "s053",
+   "t": 517,
+   "speaker": "Janusch",
+   "text": "Obwohl, eigentlich sind wir auch Influencer!"
+  },
+  {
+   "id": "s054",
+   "t": 531,
+   "speaker": "Janusch",
+   "text": "Welches Hobby würdest du betreiben, wenn Geld und Zeit keine Rolle spielen würden?"
+  },
+  {
+   "id": "s055",
+   "t": 538,
+   "speaker": "Passant/in",
+   "text": "Das ist eine sehr gute Frage. Darüber habe ich mir tatsächlich noch keine Gedanken gemacht. Ich glaube, wahrscheinlich mehr Zeichnen oder Reisen."
+  },
+  {
+   "id": "s056",
+   "t": 560,
+   "speaker": "Passant/in",
+   "text": "Katzen pflegen. Ich würde gerne mit ihnen schmusen und sie streicheln. Und ich würde gerne in einem Garten arbeiten, irgendwas mit Pflanzen."
+  },
+  {
+   "id": "s057",
+   "t": 579,
+   "speaker": "Passant/in",
+   "text": "Tauchen und fliegen. Kleine Propellerflugzeuge fände ich voll cool."
+  },
+  {
+   "id": "s058",
+   "t": 588,
+   "speaker": "Passant/in",
+   "text": "Strickmaschinen finde ich richtig spannend. Die sind richtig teuer, so eine Strickmaschine kostet mehrere 1000 Euro. Aber ich glaube auch, ich würde voll gerne mehr töpfern. Ich habe eine Zeit lang viel getöpfert, aber ich finde es manchmal sehr teuer. Ich finde viele Handarbeitssachen ganz gut."
+  },
+  {
+   "id": "s059",
+   "t": 641,
+   "speaker": "Passant/in",
+   "text": "Ich komme ursprünglich aus Norwegen, und als ich ganz klein war, war ich ganz viel auf dem Wasser: Segeln, Wassersport. Wenn ich die Möglichkeit hätte und der Ort nicht das Problem wäre, dann würde ich sehr gerne wieder Wassersport betreiben, wieder rudern, wieder segeln."
+  },
+  {
+   "id": "s060",
+   "t": 663,
+   "speaker": "Passant/in",
+   "text": "Vielleicht Reiten. Das habe ich gemacht, als ich jung war."
+  },
+  {
+   "id": "s061",
+   "t": 671,
+   "speaker": "Passant/in",
+   "text": "Vielleicht würde ich ein bisschen weniger arbeiten, und dann hätte ich viel mehr Zeit für etwas in der Natur."
+  },
+  {
+   "id": "s062",
+   "t": 682,
+   "speaker": "Janusch",
+   "text": "Das ist eine schöne Idee. Was ist dein Hobby?"
+  },
+  {
+   "id": "s063",
+   "t": 685,
+   "speaker": "Passant/in",
+   "text": "Freie Zeit. Dann kann man wählen, was man machen will."
+  },
+  {
+   "id": "s064",
+   "t": 690,
+   "speaker": "Janusch",
+   "text": "Was macht dich glücklicher: dein Job oder dein Hobby?"
+  },
+  {
+   "id": "s065",
+   "t": 696,
+   "speaker": "Passant/in",
+   "text": "Das ist eine schwere Frage. Ich bin Krankenschwester auf einer Intensivstation, und der Job macht mich eigentlich auch sehr glücklich, muss ich sagen. Da würde ich ganz langweilig sagen: Beides macht mich gleich glücklich. Es ist die Mischung."
+  },
+  {
+   "id": "s066",
+   "t": 718,
+   "speaker": "Passant/in",
+   "text": "Sich selbst entfalten zu können und das Leben so gestalten zu können, wie man das möchte, dazu gehören auch Hobbys. Das ist ein sehr wichtiger Teil. Aber ich finde, etwas Sinnstiftendes an die Gemeinschaft zurückzugeben, ist genauso wichtig."
+  },
+  {
+   "id": "s067",
+   "t": 733,
+   "speaker": "Janusch",
+   "text": "Was macht dich glücklicher: deine Arbeit oder dein Hobby? Was ist dein Job?"
+  },
+  {
+   "id": "s068",
+   "t": 745,
+   "speaker": "Passant/in",
+   "text": "Ich arbeite als Grafikdesigner, und ich muss sagen, ich habe mein Hobby schon zum Teil zum Beruf gemacht. Es ist ein großes Privileg, wenn man beides miteinander kombinieren kann. Das Privileg haben sehr viele Leute in unserer Gesellschaft nicht."
+  },
+  {
+   "id": "s069",
+   "t": 767,
+   "speaker": "Passant/in",
+   "text": "Ich versuche, meine Hobbys zu meinem Studium zu machen. Das fängt jetzt im September an. Meine Hobbys haben mir so viel Spaß gemacht, ich möchte sie wirklich zu meinem Leben machen."
+  },
+  {
+   "id": "s070",
+   "t": 781,
+   "speaker": "Janusch",
+   "text": "Ich finde, vieles kann ja ein Hobby sein, aber nicht jedes Hobby muss man zum Beruf machen, weil es dann manchmal aufhört, ein Hobby zu sein. Ich spiele zum Beispiel Gitarre und könnte auch Konzerte geben oder zumindest auf der Straße spielen, aber ich hasse diese Vorstellung. Das ist dann sofort Arbeit."
+  },
+  {
+   "id": "s071",
+   "t": 803,
+   "speaker": "Passant/in",
+   "text": "Finde ich auch.",
+   "flag": "unclear",
+   "note": "Speaker attribution uncertain"
+  },
+  {
+   "id": "s072",
+   "t": 804,
+   "speaker": "Cari",
+   "text": "Janusch, jetzt möchte ich von dir wissen: Welches Hobby würdest du denn gerne mal ausprobieren?"
+  },
+  {
+   "id": "s073",
+   "t": 813,
+   "speaker": "Janusch",
+   "text": "Was ich schon mache, ist, einer KI dämliche Fragen zu stellen. Das liebe ich. Aber vielleicht auch einen Hund, einen kleinen Hund.",
+   "flag": "unclear",
+   "note": "Product name generalised"
+  },
+  {
+   "id": "s074",
+   "t": 829,
+   "speaker": "Cari",
+   "text": "Oh, ist das ein Hobby?"
+  },
+  {
+   "id": "s075",
+   "t": 830,
+   "speaker": "Janusch",
+   "text": "Ja, das ist mein Freund."
+  },
+  {
+   "id": "s076",
+   "t": 832,
+   "speaker": "Cari",
+   "text": "Was sagt ihr? Ist einen Hund zu haben und sich um ihn zu kümmern ein Hobby? Schreibt uns einen Kommentar hier unter das Video, und schreibt uns auch: Was sind eure Hobbys?"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 293,
+   "asr": "Sponsor segment (language app)",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:53–06:33) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 848,
+   "asr": "Outtake",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (14:08–14:20) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews about hobbies. Passers-by are not named. Slang, brand names and a joke about partying and homelessness are omitted or generalised; the sponsor segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 133,
+   "asr": "playstation",
+   "edited": "Videospiele",
+   "reason": "Brand generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 140,
+   "asr": "schill mein leben",
+   "edited": "entspanne",
+   "reason": "Slang",
+   "confidence": "high"
+  },
+  {
+   "t": 179,
+   "asr": "gym",
+   "edited": "Fitnessstudio",
+   "reason": "Anglicism",
+   "confidence": "high"
+  },
+  {
+   "t": 238,
+   "asr": "duddeln",
+   "edited": "Dudeln",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 482,
+   "asr": "monur",
+   "edited": "Montur",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 588,
+   "asr": "(Los Angeles, party, homeless)",
+   "edited": "(omitted)",
+   "reason": "Content policy",
+   "confidence": "high"
+  },
+  {
+   "t": 813,
+   "asr": "chpt",
+   "edited": "einer KI",
+   "reason": "Brand generalised",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "verbinden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to connect, to unite",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "ein Hobby, das uns sehr verbindet",
+    "t": 66
+   },
+   "example_new": "Musik verbindet Menschen.",
+   "forms": "verbindet – hat verbunden"
+  },
+  {
+   "id": "v02",
+   "de": "Stricken",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "knitting",
+   "level": "core",
+   "group": "Handarbeit",
+   "example_video": {
+    "text": "nämlich Stricken",
+    "t": 66
+   },
+   "example_new": "Stricken ist wieder modern."
+  },
+  {
+   "id": "v03",
+   "de": "auslegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to interpret",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "Man kann es auslegen.",
+    "t": 88
+   },
+   "example_new": "Wie legst du diese Regel aus?",
+   "forms": "legt aus – hat ausgelegt"
+  },
+  {
+   "id": "v04",
+   "de": "wieder aufnehmen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take up again",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "ich versuche, es wieder aufzunehmen",
+    "t": 106
+   },
+   "example_new": "Ich nehme das Klavierspielen wieder auf."
+  },
+  {
+   "id": "v05",
+   "de": "basteln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to do crafts",
+   "level": "core",
+   "group": "Handarbeit",
+   "example_video": {
+    "text": "Ich bastle sehr gerne.",
+    "t": 117
+   },
+   "example_new": "Die Kinder basteln Sterne.",
+   "forms": "bastelt – hat gebastelt"
+  },
+  {
+   "id": "v06",
+   "de": "sich zwingen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to force oneself",
+   "level": "core",
+   "group": "Gewohnheiten",
+   "example_video": {
+    "text": "Ich zwinge mich eher hin",
+    "t": 187
+   },
+   "example_new": "Ich zwinge mich, früh aufzustehen.",
+   "forms": "zwingt sich – hat sich gezwungen"
+  },
+  {
+   "id": "v07",
+   "de": "ausleben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to live out",
+   "level": "extra",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Wie lebst du das aus?",
+    "t": 203
+   },
+   "example_new": "Im Urlaub lebe ich meine Kreativität aus.",
+   "forms": "lebt aus – hat ausgelebt"
+  },
+  {
+   "id": "v08",
+   "de": "betreiben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to pursue, to practise",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ich betreibe sehr gerne Porträtfotografie",
+    "t": 207
+   },
+   "example_new": "Er betreibt viel Sport.",
+   "forms": "betreibt – hat betrieben"
+  },
+  {
+   "id": "v09",
+   "de": "dudeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to noodle (on an instrument)",
+   "level": "extra",
+   "group": "Musik",
+   "example_video": {
+    "text": "ich bin eher so am Dudeln",
+    "t": 244
+   },
+   "example_new": "Er dudelt auf seiner Gitarre.",
+   "forms": "dudelt – hat gedudelt"
+  },
+  {
+   "id": "v10",
+   "de": "Mücke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mücken",
+   "en": "mosquito",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "wir genießen die Sonne und die Mücken",
+    "t": 257
+   },
+   "example_new": "Im Sommer gibt es viele Mücken."
+  },
+  {
+   "id": "v11",
+   "de": "albern",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "silly",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "die du ein bisschen albern oder dämlich findest",
+    "t": 393
+   },
+   "example_new": "Sei nicht so albern!"
+  },
+  {
+   "id": "v12",
+   "de": "Leidenschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Leidenschaften",
+   "en": "passion",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Wenn man eine Leidenschaft dafür hat",
+    "t": 400
+   },
+   "example_new": "Fotografie ist meine Leidenschaft."
+  },
+  {
+   "id": "v13",
+   "de": "schaden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to harm",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "und niemandem schadet",
+    "t": 400
+   },
+   "example_new": "Rauchen schadet der Gesundheit.",
+   "forms": "schadet – hat geschadet"
+  },
+  {
+   "id": "v14",
+   "de": "klimaschädlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "harmful to the climate",
+   "level": "core",
+   "group": "Umwelt",
+   "example_video": {
+    "text": "klimaschädliche Hobbys",
+    "t": 432
+   },
+   "example_new": "Fliegen ist klimaschädlich."
+  },
+  {
+   "id": "v15",
+   "de": "balancieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to balance",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "wenn man auf einem Band balanciert",
+    "t": 471
+   },
+   "example_new": "Das Kind balanciert auf der Mauer.",
+   "forms": "balanciert – hat balanciert"
+  },
+  {
+   "id": "v16",
+   "de": "ausgestattet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "equipped",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "ist man ausgestattet",
+    "t": 482
+   },
+   "example_new": "Die Küche ist gut ausgestattet."
+  },
+  {
+   "id": "v17",
+   "de": "eine Rolle spielen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to matter",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "wenn Geld und Zeit keine Rolle spielen würden",
+    "t": 531
+   },
+   "example_new": "Das Alter spielt keine Rolle."
+  },
+  {
+   "id": "v18",
+   "de": "schmusen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cuddle",
+   "level": "core",
+   "group": "Tiere",
+   "example_video": {
+    "text": "mit ihnen schmusen",
+    "t": 560
+   },
+   "example_new": "Die Katze schmust gern.",
+   "forms": "schmust – hat geschmust"
+  },
+  {
+   "id": "v19",
+   "de": "töpfern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to do pottery",
+   "level": "core",
+   "group": "Handarbeit",
+   "example_video": {
+    "text": "ich würde voll gerne mehr töpfern",
+    "t": 588
+   },
+   "example_new": "Im Kurs töpfern wir Tassen.",
+   "forms": "töpfert – hat getöpfert"
+  },
+  {
+   "id": "v20",
+   "de": "Handarbeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Handarbeiten",
+   "en": "handicraft",
+   "level": "core",
+   "group": "Handarbeit",
+   "example_video": {
+    "text": "viele Handarbeitssachen",
+    "t": 588
+   },
+   "example_new": "Das ist echte Handarbeit."
+  },
+  {
+   "id": "v21",
+   "de": "rudern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to row",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "wieder rudern, wieder segeln",
+    "t": 641
+   },
+   "example_new": "Wir rudern über den See.",
+   "forms": "rudert – ist/hat gerudert"
+  },
+  {
+   "id": "v22",
+   "de": "Intensivstation",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Intensivstationen",
+   "en": "intensive care unit",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "auf einer Intensivstation",
+    "t": 696
+   },
+   "example_new": "Er liegt auf der Intensivstation."
+  },
+  {
+   "id": "v23",
+   "de": "sich entfalten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to develop, to flourish",
+   "level": "extra",
+   "group": "Entwicklung",
+   "example_video": {
+    "text": "Sich selbst entfalten zu können",
+    "t": 718
+   },
+   "example_new": "Hier kann ich mich entfalten.",
+   "forms": "entfaltet sich – hat sich entfaltet"
+  },
+  {
+   "id": "v24",
+   "de": "sinnstiftend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "meaningful",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "etwas Sinnstiftendes",
+    "t": 718
+   },
+   "example_new": "Meine Arbeit ist sinnstiftend."
+  },
+  {
+   "id": "v25",
+   "de": "zum Beruf machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to turn into a career",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "ich habe mein Hobby schon zum Teil zum Beruf gemacht",
+    "t": 745
+   },
+   "example_new": "Sie hat ihr Hobby zum Beruf gemacht."
+  }
+ ],
+ "vocab_map": {
+  "title": "Was sind deine Hobbys?",
+  "groups": [
+   {
+    "label": "Beziehungen",
+    "items": [
+     "verbinden"
+    ]
+   },
+   {
+    "label": "Handarbeit",
+    "items": [
+     "das Stricken",
+     "basteln",
+     "töpfern",
+     "die Handarbeit"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "auslegen"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "wieder aufnehmen",
+     "ausleben",
+     "betreiben"
+    ]
+   },
+   {
+    "label": "Gewohnheiten",
+    "items": [
+     "sich zwingen"
+    ]
+   },
+   {
+    "label": "Musik",
+    "items": [
+     "dudeln"
+    ]
+   },
+   {
+    "label": "Natur",
+    "items": [
+     "die Mücke"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "albern",
+     "eine Rolle spielen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Leidenschaft"
+    ]
+   },
+   {
+    "label": "Gesundheit",
+    "items": [
+     "schaden",
+     "die Intensivstation"
+    ]
+   },
+   {
+    "label": "Umwelt",
+    "items": [
+     "klimaschädlich"
+    ]
+   },
+   {
+    "label": "Sport",
+    "items": [
+     "balancieren",
+     "rudern"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "ausgestattet"
+    ]
+   },
+   {
+    "label": "Tiere",
+    "items": [
+     "schmusen"
+    ]
+   },
+   {
+    "label": "Entwicklung",
+    "items": [
+     "sich entfalten"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "sinnstiftend",
+     "zum Beruf machen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "Wenn ich Zeit hätte, würde ich …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …?",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich mehr Zeit hätte, würde ich töpfern.",
+    "Wenn ich am Meer wohnen würde, würde ich segeln.",
+    "Ich würde reiten, wenn es nicht so teuer wäre."
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "wenn Geld und Zeit keine Rolle spielen würden",
+     "t": 531
+    },
+    {
+     "text": "Wenn ich die Möglichkeit hätte und der Ort nicht das Problem wäre, dann würde ich sehr gerne wieder Wassersport betreiben",
+     "t": 641
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Die Konjunktion „solange“",
+   "title_en": "The conjunction 'solange'",
+   "level_note": null,
+   "explanation": "'Solange' (as long as) introduces a subordinate clause with the verb at the end. It expresses a condition ('as long as / provided that') or a time span ('while').",
+   "table": [
+    [
+     "Hauptsatz",
+     "Nebensatz mit solange"
+    ],
+    [
+     "Warum nicht,",
+     "solange es niemandem schadet?"
+    ],
+    [
+     "Es ist in Ordnung,",
+     "solange sie die anderen nicht verletzen."
+    ],
+    [
+     "Ich bleibe,",
+     "solange du willst."
+    ]
+   ],
+   "examples_video": [
+    {
+     "text": "Solange es einem Freude bereitet und niemandem schadet, warum nicht?",
+     "t": 400
+    },
+    {
+     "text": "Solange sie die anderen nicht verletzen, ist es doch in Ordnung.",
+     "t": 423
+    }
+   ],
+   "examples_new": [
+    "Solange es Spaß macht, ist jedes Hobby gut.",
+    "Du kannst hier bleiben, solange du möchtest.",
+    "Solange das Wetter schön ist, gehen wir raus."
+   ],
+   "pitfall": "Don't confuse 'solange' (conjunction, one word) with 'so lange' (adverb + adjective): Ich habe so lange gewartet!",
+   "quick_check": [
+    [
+     "___ du glücklich bist, ist alles gut.",
+     "Solange"
+    ],
+    [
+     "Ich habe ___ gewartet! (so lange / solange)",
+     "so lange"
+    ]
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Porträtfotografie",
+    "note": "Por-TRÄT-fo-to-gra-fie"
+   },
+   {
+    "de": "die Strickmaschine",
+    "note": "STRICK-ma-schi-ne"
+   },
+   {
+    "de": "das Fitnessstudio",
+    "note": "FIT-ness-stu-di-o"
+   },
+   {
+    "de": "die Intensivstation",
+    "note": "In-ten-SIEF-sta-tion"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Neues Hobby",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Sara",
+     "text": "Ich suche ein neues Hobby. Hast du eine Idee?"
+    },
+    {
+     "speaker": "Leo",
+     "text": "Wie wäre es mit Töpfern? Das ist total entspannend."
+    },
+    {
+     "speaker": "Sara",
+     "text": "Ist das nicht teuer?"
+    },
+    {
+     "speaker": "Leo",
+     "text": "Ein bisschen. Aber solange es dir Spaß macht, lohnt es sich."
+    }
+   ]
+  },
+  {
+   "title": "Traumhobby",
+   "context": "In der Pause. / During the break.",
+   "lines": [
+    {
+     "speaker": "Ina",
+     "text": "Was würdest du machen, wenn Zeit und Geld keine Rolle spielen würden?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Ich würde tauchen lernen und um die Welt reisen."
+    },
+    {
+     "speaker": "Ina",
+     "text": "Und ich würde ein kleines Flugzeug fliegen."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Wow! Das wäre ein teures Hobby."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "verbinden",
+     "to connect"
+    ],
+    [
+     "Stricken",
+     "knitting"
+    ],
+    [
+     "auslegen",
+     "to interpret"
+    ],
+    [
+     "wieder aufnehmen",
+     "to take up again"
+    ],
+    [
+     "basteln",
+     "to do crafts"
+    ],
+    [
+     "sich zwingen",
+     "to force oneself"
+    ],
+    [
+     "ausleben",
+     "to live out"
+    ],
+    [
+     "betreiben",
+     "to pursue"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Leidenschaft“ in diesem Satz? „Wenn man eine Leidenschaft dafür hat“",
+     "options": [
+      "handicraft",
+      "to balance",
+      "passion"
+     ],
+     "answer": 2,
+     "explain": "passion",
+     "t": 400
+    },
+    {
+     "q": "Was bedeutet „schaden“ in diesem Satz? „und niemandem schadet“",
+     "options": [
+      "to turn into a career",
+      "to pursue, to practise",
+      "to harm"
+     ],
+     "answer": 2,
+     "explain": "to harm",
+     "t": 400
+    },
+    {
+     "q": "Was bedeutet „klimaschädlich“ in diesem Satz? „klimaschädliche Hobbys“",
+     "options": [
+      "mosquito",
+      "harmful to the climate",
+      "to harm"
+     ],
+     "answer": 1,
+     "explain": "harmful to the climate",
+     "t": 432
+    },
+    {
+     "q": "Was bedeutet „balancieren“ in diesem Satz? „wenn man auf einem Band balanciert“",
+     "options": [
+      "to balance",
+      "to pursue, to practise",
+      "to take up again"
+     ],
+     "answer": 0,
+     "explain": "to balance",
+     "t": 471
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Zumba kommt aus Ghana.",
+     "answer": false,
+     "explain": "„Nee, hauptsächlich aus Südamerika.“",
+     "t": 48
+    },
+    {
+     "q": "Der Fotograf fotografiert hauptsächlich digital.",
+     "answer": true,
+     "explain": "„Hauptsächlich digital.“",
+     "t": 222
+    },
+    {
+     "q": "Die Krankenschwester ist mit ihrem Job unglücklich.",
+     "answer": false,
+     "explain": "„… der Job macht mich eigentlich auch sehr glücklich …“",
+     "t": 696
+    },
+    {
+     "q": "Der Grafikdesigner hat sein Hobby teilweise zum Beruf gemacht.",
+     "answer": true,
+     "explain": "„… mein Hobby schon zum Teil zum Beruf gemacht.“",
+     "t": 745
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "ein Hobby, das uns sehr ___",
+     "answers": [
+      "verbindet"
+     ],
+     "explain": "verbinden – to connect, to unite",
+     "t": 66
+    },
+    {
+     "q": "nämlich ___",
+     "answers": [
+      "Stricken"
+     ],
+     "explain": "Stricken – knitting",
+     "t": 66
+    },
+    {
+     "q": "Man kann es ___.",
+     "answers": [
+      "auslegen"
+     ],
+     "explain": "auslegen – to interpret",
+     "t": 88
+    },
+    {
+     "q": "Ich ___ sehr gerne.",
+     "answers": [
+      "bastle"
+     ],
+     "explain": "basteln – to do crafts",
+     "t": 117
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich ___ mich eher hin",
+     "answers": [
+      "zwinge"
+     ],
+     "explain": "sich zwingen – to force oneself",
+     "t": 187
+    },
+    {
+     "q": "Ich ___ sehr gerne Porträtfotografie",
+     "answers": [
+      "betreibe"
+     ],
+     "explain": "betreiben – to pursue, to practise",
+     "t": 207
+    },
+    {
+     "q": "ich bin eher so am ___",
+     "answers": [
+      "Dudeln"
+     ],
+     "explain": "dudeln – to noodle (on an instrument)",
+     "t": 244
+    },
+    {
+     "q": "wir genießen die Sonne und die ___",
+     "answers": [
+      "Mücken"
+     ],
+     "explain": "Mücke – mosquito",
+     "t": 257
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Im Sommer gibt es viele ___. (Mücke)",
+     "answers": [
+      "Mücken"
+     ],
+     "explain": "Mücke – mosquito"
+    },
+    {
+     "q": "Sei nicht so ___! (albern)",
+     "answers": [
+      "albern"
+     ],
+     "explain": "albern – silly"
+    },
+    {
+     "q": "Fotografie ist meine ___. (Leidenschaft)",
+     "answers": [
+      "Leidenschaft"
+     ],
+     "explain": "Leidenschaft – passion"
+    },
+    {
+     "q": "Rauchen ___ der Gesundheit. (schaden)",
+     "answers": [
+      "schadet"
+     ],
+     "explain": "schaden – to harm"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "dein Hobby?",
+      "dich glücklicher:",
+      "Was macht",
+      "deine Arbeit oder"
+     ],
+     "answer": "Was macht dich glücklicher: deine Arbeit oder dein Hobby?",
+     "alt": []
+    },
+    {
+     "words": [
+      "ist",
+      "Und Fotografie",
+      "mein Hobby."
+     ],
+     "answer": "Und Fotografie ist mein Hobby.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gerne Kunst.",
+      "mache sehr",
+      "Aber ich"
+     ],
+     "answer": "Aber ich mache sehr gerne Kunst.",
+     "alt": []
+    },
+    {
+     "words": [
+      "aus Venezuela.",
+      "kommt",
+      "Meine Lehrerin"
+     ],
+     "answer": "Meine Lehrerin kommt aus Venezuela.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Meine Arbeit ist ___.",
+     "options": [
+      "sinnstiftend",
+      "basteln",
+      "ausleben"
+     ],
+     "answer": 0,
+     "explain": "sinnstiftend – meaningful"
+    },
+    {
+     "q": "Hier kann ich mich ___.",
+     "options": [
+      "verbinden",
+      "entfalten",
+      "dudeln"
+     ],
+     "answer": 1,
+     "explain": "sich entfalten – to develop, to flourish"
+    },
+    {
+     "q": "Er liegt auf der ___.",
+     "options": [
+      "zwingen",
+      "albern",
+      "Intensivstation"
+     ],
+     "answer": 2,
+     "explain": "Intensivstation – intensive care unit"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Stellen Sie Ihre Hobbys vor. Seit wann machen Sie sie? Was gefällt Ihnen daran? Welches Hobby würden Sie anfangen, wenn Zeit und Geld keine Rolle spielen würden? Würden Sie Ihr Hobby gern zum Beruf machen?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was sind deine Hobbys?"
+    }
+   ],
+   "model": "Mein liebstes Hobby ist Fotografieren. Ich habe vor fünf Jahren damit angefangen, als ich meine erste Kamera geschenkt bekommen habe. Am liebsten mache ich Porträts von Menschen auf dem Markt. Außerdem gehe ich zweimal pro Woche schwimmen, aber ehrlich gesagt zwinge ich mich manchmal hin. Wenn Zeit und Geld keine Rolle spielen würden, würde ich segeln lernen. Mein Hobby zum Beruf machen möchte ich aber nicht, denn dann wäre es Arbeit."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Suchen Sie im Internet einen Verein oder Kurs für ein Hobby in einer deutschen Stadt. Notieren Sie: Was, wann, wo, wie viel kostet es?",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Mein Hobby ist …",
+   "Ich mache das seit …",
+   "Wenn ich mehr Zeit hätte, würde ich …",
+   "Solange es Spaß macht, …",
+   "Ich würde mein Hobby (nicht) zum Beruf machen, weil …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to connect, to unite“ auf Deutsch?",
+    "a": "verbinden"
+   },
+   {
+    "q": "Wie sagt man „knitting“ auf Deutsch?",
+    "a": "Stricken"
+   },
+   {
+    "q": "Wie sagt man „to take up again“ auf Deutsch?",
+    "a": "wieder aufnehmen"
+   },
+   {
+    "q": "Wie sagt man „to do crafts“ auf Deutsch?",
+    "a": "basteln"
+   },
+   {
+    "q": "Wie sagt man „to force oneself“ auf Deutsch?",
+    "a": "sich zwingen"
+   },
+   {
+    "q": "Wie sagt man „to pursue, to practise“ auf Deutsch?",
+    "a": "betreiben"
+   }
+  ],
+  "can_do": [
+   "I talk about my hobbies.",
+   "I say what I'd do with more time and money.",
+   "I judge hobbies tolerantly with 'solange'.",
+   "I discuss: hobby or job?"
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was sind Ihre Hobbys?",
+   "Welches Hobby finden Sie seltsam?",
+   "Was würden Sie mit unbegrenzter Zeit machen?",
+   "Hobby oder Beruf – was macht Sie glücklicher?"
+  ]
+ },
+ "culture_note": {
+  "title": "Vereine in Deutschland",
+  "text": "Germany has around 600,000 registered clubs ('eingetragene Vereine', e.V.) – from football and choir to knitting, allotment gardening ('Schrebergarten') and even dog training. Almost half of all Germans are members of at least one club. Clubs are a big part of local social life and a classic way to meet people. The most popular sports in clubs are football, gymnastics ('Turnen') and tennis."
+ }
+}
