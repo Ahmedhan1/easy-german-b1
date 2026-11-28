@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "tenant"
+  },
+  {
+   "id": "v02",
+   "query": "rented flat"
+  },
+  {
+   "id": "v03",
+   "query": "side wing"
+  },
+  {
+   "id": "v04",
+   "query": "tenancy agreement"
+  },
+  {
+   "id": "v05",
+   "query": "against one's will"
+  },
+  {
+   "id": "v06",
+   "query": "owner"
+  },
+  {
+   "id": "v07",
+   "query": "pay off money"
+  },
+  {
+   "id": "v08",
+   "query": "lavish"
+  },
+  {
+   "id": "v09",
+   "query": "opulent"
+  },
+  {
+   "id": "v10",
+   "query": "complain"
+  },
+  {
+   "id": "v11",
+   "query": "flat in an old building"
+  },
+  {
+   "id": "v12",
+   "query": "seize the opportunity"
+  },
+  {
+   "id": "v13",
+   "query": "estate agent"
+  },
+  {
+   "id": "v14",
+   "query": "advertisement"
+  },
+  {
+   "id": "v15",
+   "query": "vacancy"
+  },
+  {
+   "id": "v16",
+   "query": "sublet"
+  },
+  {
+   "id": "v17",
+   "query": "housing market"
+  },
+  {
+   "id": "v18",
+   "query": "walk-through room"
+  },
+  {
+   "id": "v19",
+   "query": "afford money"
+  },
+  {
+   "id": "v20",
+   "query": "drawback"
+  },
+  {
+   "id": "v21",
+   "query": "uniform"
+  },
+  {
+   "id": "v22",
+   "query": "within walking distance"
+  },
+  {
+   "id": "v23",
+   "query": "inexpensive money"
+  },
+  {
+   "id": "v24",
+   "query": "arm oneself with patience"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "By phone"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "apartment building berlin"
+}

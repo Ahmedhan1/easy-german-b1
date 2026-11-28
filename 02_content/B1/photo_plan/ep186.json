@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "loneliness"
+  },
+  {
+   "id": "v02",
+   "query": "lonely"
+  },
+  {
+   "id": "v03",
+   "query": "express"
+  },
+  {
+   "id": "v04",
+   "query": "communicate"
+  },
+  {
+   "id": "v05",
+   "query": "community of residents in a building"
+  },
+  {
+   "id": "v06",
+   "query": "get divorced family"
+  },
+  {
+   "id": "v07",
+   "query": "deceased family"
+  },
+  {
+   "id": "v08",
+   "query": "start thinking"
+  },
+  {
+   "id": "v09",
+   "query": "comparison"
+  },
+  {
+   "id": "v10",
+   "query": "tightness"
+  },
+  {
+   "id": "v11",
+   "query": "helpless"
+  },
+  {
+   "id": "v12",
+   "query": "get rid of"
+  },
+  {
+   "id": "v13",
+   "query": "involuntary"
+  },
+  {
+   "id": "v14",
+   "query": "perception"
+  },
+  {
+   "id": "v15",
+   "query": "miss"
+  },
+  {
+   "id": "v16",
+   "query": "state"
+  },
+  {
+   "id": "v17",
+   "query": "balance"
+  },
+  {
+   "id": "v18",
+   "query": "grief"
+  },
+  {
+   "id": "v19",
+   "query": "allow"
+  },
+  {
+   "id": "v20",
+   "query": "outlet"
+  },
+  {
+   "id": "v21",
+   "query": "snapshot"
+  },
+  {
+   "id": "v22",
+   "query": "distract oneself"
+  },
+  {
+   "id": "v23",
+   "query": "unbearable"
+  },
+  {
+   "id": "v24",
+   "query": "life-affirming"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "person alone window"
+}

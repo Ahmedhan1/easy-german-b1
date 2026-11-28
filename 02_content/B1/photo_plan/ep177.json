@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "influence"
+  },
+  {
+   "id": "v02",
+   "query": "entertaining"
+  },
+  {
+   "id": "v03",
+   "query": "be set in"
+  },
+  {
+   "id": "v04",
+   "query": "classic"
+  },
+  {
+   "id": "v05",
+   "query": "religious"
+  },
+  {
+   "id": "v06",
+   "query": "white-collar crime"
+  },
+  {
+   "id": "v07",
+   "query": "leading role"
+  },
+  {
+   "id": "v08",
+   "query": "engage sb"
+  },
+  {
+   "id": "v09",
+   "query": "experience"
+  },
+  {
+   "id": "v10",
+   "query": "excellent"
+  },
+  {
+   "id": "v11",
+   "query": "space"
+  },
+  {
+   "id": "v12",
+   "query": "varied"
+  },
+  {
+   "id": "v13",
+   "query": "plot"
+  },
+  {
+   "id": "v14",
+   "query": "in the course of"
+  },
+  {
+   "id": "v15",
+   "query": "parallel world"
+  },
+  {
+   "id": "v16",
+   "query": "victim"
+  },
+  {
+   "id": "v17",
+   "query": "be enthusiastic about"
+  },
+  {
+   "id": "v18",
+   "query": "be based on a true story"
+  },
+  {
+   "id": "v19",
+   "query": "dropout"
+  },
+  {
+   "id": "v20",
+   "query": "shape"
+  },
+  {
+   "id": "v21",
+   "query": "pursuit of profit"
+  },
+  {
+   "id": "v22",
+   "query": "address"
+  },
+  {
+   "id": "v23",
+   "query": "limitation"
+  },
+  {
+   "id": "v24",
+   "query": "be capable of"
+  },
+  {
+   "id": "v25",
+   "query": "follow one's passion"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In a flat share"
+  },
+  {
+   "index": 1,
+   "query": "Outside the cinema"
+  }
+ ],
+ "culture": "cinema audience"
+}

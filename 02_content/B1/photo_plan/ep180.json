@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "pension"
+  },
+  {
+   "id": "v02",
+   "query": "retire work"
+  },
+  {
+   "id": "v03",
+   "query": "retirement age"
+  },
+  {
+   "id": "v04",
+   "query": "achieve work"
+  },
+  {
+   "id": "v05",
+   "query": "think about"
+  },
+  {
+   "id": "v06",
+   "query": "low"
+  },
+  {
+   "id": "v07",
+   "query": "pension gap"
+  },
+  {
+   "id": "v08",
+   "query": "invest money"
+  },
+  {
+   "id": "v09",
+   "query": "employed work"
+  },
+  {
+   "id": "v10",
+   "query": "aches and pains"
+  },
+  {
+   "id": "v11",
+   "query": "interpreter"
+  },
+  {
+   "id": "v12",
+   "query": "retired work"
+  },
+  {
+   "id": "v13",
+   "query": "shape"
+  },
+  {
+   "id": "v14",
+   "query": "raised bed"
+  },
+  {
+   "id": "v15",
+   "query": "meaning"
+  },
+  {
+   "id": "v16",
+   "query": "obligation"
+  },
+  {
+   "id": "v17",
+   "query": "sprightly"
+  },
+  {
+   "id": "v18",
+   "query": "secure money"
+  },
+  {
+   "id": "v19",
+   "query": "put aside money"
+  },
+  {
+   "id": "v20",
+   "query": "laze about work"
+  },
+  {
+   "id": "v21",
+   "query": "build up savings"
+  },
+  {
+   "id": "v22",
+   "query": "put aside money"
+  },
+  {
+   "id": "v23",
+   "query": "save for a rainy day"
+  },
+  {
+   "id": "v24",
+   "query": "be provided for"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues"
+  },
+  {
+   "index": 1,
+   "query": "Grandmother and granddaughter"
+  }
+ ],
+ "culture": "retired couple garden"
+}

@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "travel travel"
+  },
+  {
+   "id": "v02",
+   "query": "My stomach is rumbling."
+  },
+  {
+   "id": "v03",
+   "query": "market hall"
+  },
+  {
+   "id": "v04",
+   "query": "stall"
+  },
+  {
+   "id": "v05",
+   "query": "pretzel"
+  },
+  {
+   "id": "v06",
+   "query": "calorie bomb"
+  },
+  {
+   "id": "v07",
+   "query": "intern"
+  },
+  {
+   "id": "v08",
+   "query": "dough"
+  },
+  {
+   "id": "v09",
+   "query": "sourdough"
+  },
+  {
+   "id": "v10",
+   "query": "yeast"
+  },
+  {
+   "id": "v11",
+   "query": "knead"
+  },
+  {
+   "id": "v12",
+   "query": "standard"
+  },
+  {
+   "id": "v13",
+   "query": "snack bar"
+  },
+  {
+   "id": "v14",
+   "query": "queue"
+  },
+  {
+   "id": "v15",
+   "query": "queue"
+  },
+  {
+   "id": "v16",
+   "query": "rating"
+  },
+  {
+   "id": "v17",
+   "query": "on purpose"
+  },
+  {
+   "id": "v18",
+   "query": "snack stand"
+  },
+  {
+   "id": "v19",
+   "query": "gluten-free"
+  },
+  {
+   "id": "v20",
+   "query": "savoury"
+  },
+  {
+   "id": "v21",
+   "query": "filled roll"
+  },
+  {
+   "id": "v22",
+   "query": "lye pastry"
+  },
+  {
+   "id": "v23",
+   "query": "poppy-seed cake"
+  },
+  {
+   "id": "v24",
+   "query": "stuff oneself"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In Berlin"
+  },
+  {
+   "index": 1,
+   "query": "In the morning"
+  }
+ ],
+ "culture": "pretzel bakery"
+}

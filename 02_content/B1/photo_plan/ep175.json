@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "excess weight"
+  },
+  {
+   "id": "v02",
+   "query": "unemployed work"
+  },
+  {
+   "id": "v03",
+   "query": "decide"
+  },
+  {
+   "id": "v04",
+   "query": "hay fever"
+  },
+  {
+   "id": "v05",
+   "query": "tackle"
+  },
+  {
+   "id": "v06",
+   "query": "work health"
+  },
+  {
+   "id": "v07",
+   "query": "climate change"
+  },
+  {
+   "id": "v08",
+   "query": "apply work"
+  },
+  {
+   "id": "v09",
+   "query": "understand"
+  },
+  {
+   "id": "v10",
+   "query": "hurt health"
+  },
+  {
+   "id": "v11",
+   "query": "work out"
+  },
+  {
+   "id": "v12",
+   "query": "teacher training period"
+  },
+  {
+   "id": "v13",
+   "query": "effort"
+  },
+  {
+   "id": "v14",
+   "query": "divide up"
+  },
+  {
+   "id": "v15",
+   "query": "scatterbrained"
+  },
+  {
+   "id": "v16",
+   "query": "environment"
+  },
+  {
+   "id": "v17",
+   "query": "take one's time"
+  },
+  {
+   "id": "v18",
+   "query": "challenge"
+  },
+  {
+   "id": "v19",
+   "query": "run away"
+  },
+  {
+   "id": "v20",
+   "query": "accept help"
+  },
+  {
+   "id": "v21",
+   "query": "sleep on it"
+  },
+  {
+   "id": "v22",
+   "query": "nuanced"
+  },
+  {
+   "id": "v23",
+   "query": "avoid"
+  },
+  {
+   "id": "v24",
+   "query": "accumulate"
+  },
+  {
+   "id": "v25",
+   "query": "diary"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Between friends"
+  },
+  {
+   "index": 1,
+   "query": "Between colleagues"
+  }
+ ],
+ "culture": "people talking problems"
+}

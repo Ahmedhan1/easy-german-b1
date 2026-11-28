@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "pharmacy"
+  },
+  {
+   "id": "v02",
+   "query": "opening hours"
+  },
+  {
+   "id": "v03",
+   "query": "be on duty"
+  },
+  {
+   "id": "v04",
+   "query": "emergency service"
+  },
+  {
+   "id": "v05",
+   "query": "counter"
+  },
+  {
+   "id": "v06",
+   "query": "moisturiser"
+  },
+  {
+   "id": "v07",
+   "query": "cough"
+  },
+  {
+   "id": "v08",
+   "query": "ointment"
+  },
+  {
+   "id": "v09",
+   "query": "plaster"
+  },
+  {
+   "id": "v10",
+   "query": "fever"
+  },
+  {
+   "id": "v11",
+   "query": "observe health"
+  },
+  {
+   "id": "v12",
+   "query": "Get well soon!"
+  },
+  {
+   "id": "v13",
+   "query": "prescription"
+  },
+  {
+   "id": "v14",
+   "query": "prescription-only health"
+  },
+  {
+   "id": "v15",
+   "query": "inflamed health"
+  },
+  {
+   "id": "v16",
+   "query": "fill a prescription"
+  },
+  {
+   "id": "v17",
+   "query": "health insurance card"
+  },
+  {
+   "id": "v18",
+   "query": "dosage"
+  },
+  {
+   "id": "v19",
+   "query": "co-payment"
+  },
+  {
+   "id": "v20",
+   "query": "receipt"
+  },
+  {
+   "id": "v21",
+   "query": "burp health"
+  },
+  {
+   "id": "v22",
+   "query": "calm health"
+  },
+  {
+   "id": "v23",
+   "query": "over-the-counter health"
+  },
+  {
+   "id": "v24",
+   "query": "advice"
+  },
+  {
+   "id": "v25",
+   "query": "cause health"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the pharmacy"
+  },
+  {
+   "index": 1,
+   "query": "At the pharmacy"
+  }
+ ],
+ "culture": "pharmacy counter"
+}

@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "feel like"
+  },
+  {
+   "id": "v02",
+   "query": "arduous"
+  },
+  {
+   "id": "v03",
+   "query": "communications department"
+  },
+  {
+   "id": "v04",
+   "query": "pension insurance"
+  },
+  {
+   "id": "v05",
+   "query": "customer contact"
+  },
+  {
+   "id": "v06",
+   "query": "convey"
+  },
+  {
+   "id": "v07",
+   "query": "teach"
+  },
+  {
+   "id": "v08",
+   "query": "pensioner"
+  },
+  {
+   "id": "v09",
+   "query": "civilian employee"
+  },
+  {
+   "id": "v10",
+   "query": "event management assistant"
+  },
+  {
+   "id": "v11",
+   "query": "nurse"
+  },
+  {
+   "id": "v12",
+   "query": "customer service"
+  },
+  {
+   "id": "v13",
+   "query": "architect"
+  },
+  {
+   "id": "v14",
+   "query": "interim phase"
+  },
+  {
+   "id": "v15",
+   "query": "significant"
+  },
+  {
+   "id": "v16",
+   "query": "responsibility"
+  },
+  {
+   "id": "v17",
+   "query": "supposing"
+  },
+  {
+   "id": "v18",
+   "query": "start a company"
+  },
+  {
+   "id": "v19",
+   "query": "implement"
+  },
+  {
+   "id": "v20",
+   "query": "get neglected"
+  },
+  {
+   "id": "v21",
+   "query": "establish a routine"
+  },
+  {
+   "id": "v22",
+   "query": "deal with"
+  },
+  {
+   "id": "v23",
+   "query": "preserve"
+  },
+  {
+   "id": "v24",
+   "query": "can't complain"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "At break"
+  }
+ ],
+ "culture": "office workers"
+}

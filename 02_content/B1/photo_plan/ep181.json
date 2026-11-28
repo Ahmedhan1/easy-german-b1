@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "skilled worker"
+  },
+  {
+   "id": "v02",
+   "query": "country of immigration"
+  },
+  {
+   "id": "v03",
+   "query": "further training"
+  },
+  {
+   "id": "v04",
+   "query": "project manager"
+  },
+  {
+   "id": "v05",
+   "query": "exchange year"
+  },
+  {
+   "id": "v06",
+   "query": "software developer"
+  },
+  {
+   "id": "v07",
+   "query": "long-term"
+  },
+  {
+   "id": "v08",
+   "query": "opportunity"
+  },
+  {
+   "id": "v09",
+   "query": "ethnic German resettler"
+  },
+  {
+   "id": "v10",
+   "query": "naturalisation"
+  },
+  {
+   "id": "v11",
+   "query": "apply for"
+  },
+  {
+   "id": "v12",
+   "query": "developed"
+  },
+  {
+   "id": "v13",
+   "query": "care"
+  },
+  {
+   "id": "v14",
+   "query": "immigrate"
+  },
+  {
+   "id": "v15",
+   "query": "legally obliged"
+  },
+  {
+   "id": "v16",
+   "query": "employee"
+  },
+  {
+   "id": "v17",
+   "query": "in need of improvement"
+  },
+  {
+   "id": "v18",
+   "query": "on the whole"
+  },
+  {
+   "id": "v19",
+   "query": "deter"
+  },
+  {
+   "id": "v20",
+   "query": "authority"
+  },
+  {
+   "id": "v21",
+   "query": "documents"
+  },
+  {
+   "id": "v22",
+   "query": "digitalisation"
+  },
+  {
+   "id": "v23",
+   "query": "reserved"
+  },
+  {
+   "id": "v24",
+   "query": "found"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At a meetup"
+  },
+  {
+   "index": 1,
+   "query": "On the phone"
+  }
+ ],
+ "culture": "international people meetup"
+}

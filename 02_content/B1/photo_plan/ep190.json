@@ -1,0 +1,107 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "own"
+  },
+  {
+   "id": "v02",
+   "query": "rent travel"
+  },
+  {
+   "id": "v03",
+   "query": "stopover"
+  },
+  {
+   "id": "v04",
+   "query": "harmful to the environment"
+  },
+  {
+   "id": "v05",
+   "query": "carry out work"
+  },
+  {
+   "id": "v06",
+   "query": "drift off"
+  },
+  {
+   "id": "v07",
+   "query": "road user"
+  },
+  {
+   "id": "v08",
+   "query": "bump into"
+  },
+  {
+   "id": "v09",
+   "query": "make oneself understood"
+  },
+  {
+   "id": "v10",
+   "query": "haulage company"
+  },
+  {
+   "id": "v11",
+   "query": "seem"
+  },
+  {
+   "id": "v12",
+   "query": "rest area"
+  },
+  {
+   "id": "v13",
+   "query": "petrol station"
+  },
+  {
+   "id": "v14",
+   "query": "monotonous"
+  },
+  {
+   "id": "v15",
+   "query": "be on a diet"
+  },
+  {
+   "id": "v16",
+   "query": "toll"
+  },
+  {
+   "id": "v17",
+   "query": "speed limit"
+  },
+  {
+   "id": "v18",
+   "query": "overtake"
+  },
+  {
+   "id": "v19",
+   "query": "have a concern"
+  },
+  {
+   "id": "v20",
+   "query": "push through"
+  },
+  {
+   "id": "v21",
+   "query": "urge"
+  },
+  {
+   "id": "v22",
+   "query": "English Channel"
+  },
+  {
+   "id": "v23",
+   "query": "eerie"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A break on the road"
+  },
+  {
+   "index": 1,
+   "query": "In the car"
+  }
+ ],
+ "culture": "motorway car road trip"
+}

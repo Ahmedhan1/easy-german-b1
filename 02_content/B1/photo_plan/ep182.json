@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "plan"
+  },
+  {
+   "id": "v02",
+   "query": "university holidays"
+  },
+  {
+   "id": "v03",
+   "query": "visit travel"
+  },
+  {
+   "id": "v04",
+   "query": "proper"
+  },
+  {
+   "id": "v05",
+   "query": "spring cleaning"
+  },
+  {
+   "id": "v06",
+   "query": "after work work"
+  },
+  {
+   "id": "v07",
+   "query": "season ticket"
+  },
+  {
+   "id": "v08",
+   "query": "promotion"
+  },
+  {
+   "id": "v09",
+   "query": "job interview"
+  },
+  {
+   "id": "v10",
+   "query": "retail"
+  },
+  {
+   "id": "v11",
+   "query": "exchange"
+  },
+  {
+   "id": "v12",
+   "query": "registry office"
+  },
+  {
+   "id": "v13",
+   "query": "coincidence"
+  },
+  {
+   "id": "v14",
+   "query": "native-speaker"
+  },
+  {
+   "id": "v15",
+   "query": "dye"
+  },
+  {
+   "id": "v16",
+   "query": "produce"
+  },
+  {
+   "id": "v17",
+   "query": "relate to"
+  },
+  {
+   "id": "v18",
+   "query": "boat trip on the Rhine"
+  },
+  {
+   "id": "v19",
+   "query": "interested in art"
+  },
+  {
+   "id": "v20",
+   "query": "counter"
+  },
+  {
+   "id": "v21",
+   "query": "promenade"
+  },
+  {
+   "id": "v22",
+   "query": "help oneself"
+  },
+  {
+   "id": "v23",
+   "query": "restaurateur"
+  },
+  {
+   "id": "v24",
+   "query": "look after family"
+  },
+  {
+   "id": "v25",
+   "query": "event"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "At the hotel"
+  }
+ ],
+ "culture": "dusseldorf rhine promenade"
+}

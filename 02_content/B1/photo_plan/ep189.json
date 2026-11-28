@@ -1,0 +1,103 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "article"
+  },
+  {
+   "id": "v02",
+   "query": "decline"
+  },
+  {
+   "id": "v03",
+   "query": "ending"
+  },
+  {
+   "id": "v04",
+   "query": "instinct"
+  },
+  {
+   "id": "v05",
+   "query": "number"
+  },
+  {
+   "id": "v06",
+   "query": "switch"
+  },
+  {
+   "id": "v07",
+   "query": "sum up concisely"
+  },
+  {
+   "id": "v08",
+   "query": "leave out"
+  },
+  {
+   "id": "v09",
+   "query": "exception"
+  },
+  {
+   "id": "v10",
+   "query": "in standard language"
+  },
+  {
+   "id": "v11",
+   "query": "dismiss work"
+  },
+  {
+   "id": "v12",
+   "query": "consistent"
+  },
+  {
+   "id": "v13",
+   "query": "numeral"
+  },
+  {
+   "id": "v14",
+   "query": "relieving"
+  },
+  {
+   "id": "v15",
+   "query": "illustrate"
+  },
+  {
+   "id": "v16",
+   "query": "abstract"
+  },
+  {
+   "id": "v17",
+   "query": "make sense"
+  },
+  {
+   "id": "v18",
+   "query": "fixed expression"
+  },
+  {
+   "id": "v19",
+   "query": "finish work for the day"
+  },
+  {
+   "id": "v20",
+   "query": "break up"
+  },
+  {
+   "id": "v21",
+   "query": "feel for language"
+  },
+  {
+   "id": "v22",
+   "query": "distinguish"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the supermarket"
+  },
+  {
+   "index": 1,
+   "query": "In a language course"
+  }
+ ],
+ "culture": "grammar book study"
+}
