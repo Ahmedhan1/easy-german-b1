@@ -1,0 +1,1670 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 202,
+ "video_id": "KcOqqF-4OHI",
+ "video_title": "What Do Germans Dream About? | Easy German",
+ "duration_s": 818,
+ "title_de": "Wovon träumst du?",
+ "title_en": "What do Germans dream about?",
+ "hook": "Flying like swimming, a medieval village with walls, a crashing plane, an oral exam that never ends: people in Berlin tell Cari about their last dream, their nightmares and whether dreams have a meaning.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erzähle einen Traum.",
+   "en": "I tell a dream."
+  },
+  {
+   "de": "Ich spreche über Ängste und Albträume.",
+   "en": "I talk about fears and nightmares."
+  },
+  {
+   "de": "Ich drücke Wünsche im Konjunktiv II aus.",
+   "en": "I express wishes in Konjunktiv II."
+  },
+  {
+   "de": "Ich benutze Relativsätze mit Präposition.",
+   "en": "I use relative clauses with prepositions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "erzählen",
+   "deuten",
+   "Wünsche äußern"
+  ],
+  "wortschatz": [
+   "Gefühle",
+   "Schlaf",
+   "Zeit"
+  ],
+  "grammatik": [
+   "Relativsätze mit Präposition",
+   "Wünsche mit würde, hätte, könnte"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Sigmund Freud und die Traumdeutung",
+  "film": "What Do Germans Dream About?"
+ },
+ "meet_episode": {
+  "intro": "Cari asks people in Berlin about the last dream they can remember, recurring dreams and nightmares.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Can you remember your last dream?",
+   "Do you often have nightmares?",
+   "Do you think dreams have a meaning?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What happens in one person's nightmare?",
+     "options": [
+      "They fall into nothing",
+      "They lose their keys",
+      "They miss a train"
+     ],
+     "answer": 0,
+     "t": 36
+    },
+    {
+     "q": "Why doesn't one man drive any more?",
+     "options": [
+      "His car has been sold",
+      "He lost his licence",
+      "He's afraid"
+     ],
+     "answer": 0,
+     "t": 79
+    },
+    {
+     "q": "What did one man's wife do after his dream?",
+     "options": [
+      "She booked a flight",
+      "She laughed",
+      "She called a doctor"
+     ],
+     "answer": 0,
+     "t": 119
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What is one person's nightmare about?",
+     "options": [
+      "Burglars breaking in",
+      "Spiders",
+      "Exams"
+     ],
+     "answer": 0,
+     "t": 292
+    },
+    {
+     "q": "Which exam does one man dream about?",
+     "options": [
+      "His Abitur (oral, history)",
+      "His driving test",
+      "A job interview"
+     ],
+     "answer": 0,
+     "t": 322
+    },
+    {
+     "q": "How do several people fly in their dreams?",
+     "options": [
+      "Like swimming",
+      "Like a bird",
+      "In a plane"
+     ],
+     "answer": 0,
+     "t": 457
+    },
+    {
+     "q": "What did one woman dream as a child?",
+     "options": [
+      "Flying from a treehouse on a broom",
+      "Being a princess",
+      "Living on the moon"
+     ],
+     "answer": 0,
+     "t": 546
+    },
+    {
+     "q": "What does the Korean learner dream?",
+     "options": [
+      "Speaking Korean fluently",
+      "Travelling to Seoul",
+      "Failing an exam"
+     ],
+     "answer": 0,
+     "t": 752
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Ich habe letzte Nacht geträumt, dass ich durch einen Park geflogen bin und danach mit ganz vielen Easy German Zuschauern Eis gegessen habe. Das war ein echt schöner Traum. Ich möchte heute von den Leuten wissen, was der letzte Traum ist, an den sie sich erinnern können. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 20,
+   "speaker": "Cari",
+   "text": "Was ist der letzte Traum, an den du dich erinnern kannst?"
+  },
+  {
+   "id": "s003",
+   "t": 24,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, das war vor ein, zwei Nächten, und es waren sehr abgedriftete Sachen, so Fetzen aus der Kindheit. Aber ich weiß es nicht mehr ganz genau, ehrlich gesagt."
+  },
+  {
+   "id": "s004",
+   "t": 36,
+   "speaker": "Passant/in",
+   "text": "Ich kann mich nicht so ganz an meine Träume erinnern, aber ich glaube, der letzte Traum war leider tatsächlich ein Albtraum. Ich weiß nicht, ob du das kennst: Man fällt ins Nichts, und dann wacht man richtig geschockt auf."
+  },
+  {
+   "id": "s005",
+   "t": 56,
+   "speaker": "Passant/in",
+   "text": "Gestern oder eigentlich heute habe ich von meiner Cousine in Italien geträumt. Wir waren im Theater für ihren Geburtstag. Sie hatte nämlich letzte Woche Geburtstag."
+  },
+  {
+   "id": "s006",
+   "t": 69,
+   "speaker": "Passant/in",
+   "text": "Ich träume ganz selten, und vorletzte Woche habe ich geträumt, dass ich Auto gefahren bin."
+  },
+  {
+   "id": "s007",
+   "t": 77,
+   "speaker": "Cari",
+   "text": "Fahren Sie noch oft Auto?"
+  },
+  {
+   "id": "s008",
+   "t": 79,
+   "speaker": "Passant/in",
+   "text": "Ich fahre gar nicht mehr Auto, weil mein Auto verkauft ist. Es war so alt."
+  },
+  {
+   "id": "s009",
+   "t": 84,
+   "speaker": "Cari",
+   "text": "War das dann ein schöner Traum oder ein bisschen traurig?"
+  },
+  {
+   "id": "s010",
+   "t": 88,
+   "speaker": "Passant/in",
+   "text": "Ich bin gern Auto gefahren."
+  },
+  {
+   "id": "s011",
+   "t": 90,
+   "speaker": "Passant/in",
+   "text": "Der letzte Traum, an den ich mich erinnern kann, ist eine spannende Sache. Ich war irgendwie in einem mittelalterlichen Dorf, das von Mauern umgeben war, und bin da nicht so richtig rausgekommen. Es gab auch Strukturen darin, die sich schwer überwinden ließen. Das war ein sehr intensiver, ausgiebiger Traum."
+  },
+  {
+   "id": "s012",
+   "t": 119,
+   "speaker": "Passant/in",
+   "text": "Der letzte Traum, an den ich mich erinnern kann, war, dass ich in einem abstürzenden Flugzeug das Flugzeug gerettet habe. Daraufhin sagte meine Frau: „Das ist super, da sparen wir beim nächsten Urlaub“, und hat eine Flugreise gebucht: „Du kannst ja jetzt fliegen.“"
+  },
+  {
+   "id": "s013",
+   "t": 135,
+   "speaker": "Cari",
+   "text": "Wow, das ist sehr unterhaltsam!"
+  },
+  {
+   "id": "s014",
+   "t": 142,
+   "speaker": "Passant/in",
+   "text": "Der letzte Traum, an den ich mich erinnern kann, war letzte Nacht. Da habe ich geträumt, dass ich mit einem professionellen E-Sportler befreundet war, weil ich sehr gerne E-Sport gucke. In meinem Traum war ich einfach mit ihm befreundet und habe mit ihm entspannt."
+  },
+  {
+   "id": "s015",
+   "t": 168,
+   "speaker": "Passant/in",
+   "text": "Mein Traum war tatsächlich relativ schön. Ich bin geflogen. Ich habe öfter so Actionträume, in denen ich einfach fliege, aus der Vogelperspektive, und gar nicht mehr aufwachen will, weil es zu cool ist."
+  },
+  {
+   "id": "s016",
+   "t": 179,
+   "speaker": "Cari",
+   "text": "Was machst du da in den Actionträumen? Leute retten?"
+  },
+  {
+   "id": "s017",
+   "t": 182,
+   "speaker": "Passant/in",
+   "text": "Manchmal rette ich Leute, meistens rette ich mich selbst, weil ich irgendwo wegrennen muss. Das ist wie eine Verfolgungsjagd, und ich weiß, dass ich gewinne. Ich weiß nicht, woher es kommt, aber es ist irgendwie ganz cool.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s018",
+   "t": 196,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, meine Träume sind immer ganz kompliziert, weil sie immer ganz viele Situationen vermischen. Sehr verwirrend. Ich war, glaube ich, in Korea, habe aber hier gewohnt, und meine Eltern waren da und Freunde aus der Grundschule."
+  },
+  {
+   "id": "s019",
+   "t": 220,
+   "speaker": "Cari",
+   "text": "Es ist immer lustig, wenn man so viele Dinge durcheinanderwirft."
+  },
+  {
+   "id": "s020",
+   "t": 223,
+   "speaker": "Passant/in",
+   "text": "Einer meiner letzten Träume, an die ich mich erinnern kann, ist, dass ich hochschwanger im Krankenhaus war und komischerweise darüber erfreut war."
+  },
+  {
+   "id": "s021",
+   "t": 233,
+   "speaker": "Cari",
+   "text": "Ist das gerade nah an Ihrem Alltag dran?"
+  },
+  {
+   "id": "s022",
+   "t": 235,
+   "speaker": "Passant/in",
+   "text": "Nein, es ist überhaupt nicht nah an meinem Alltag, und deshalb war ich umso erstaunter, dass ich in dem Traum so freudig war, weil ich eigentlich keinen Kinderwunsch habe."
+  },
+  {
+   "id": "s023",
+   "t": 246,
+   "speaker": "Cari",
+   "text": "Haben Sie eher schöne Träume oder auch Albträume?"
+  },
+  {
+   "id": "s024",
+   "t": 250,
+   "speaker": "Passant/in",
+   "text": "Ich hatte viele schöne Träume. Die Albträume habe ich, glaube ich, zum großen Teil vergessen. Ich bin ja auch schon alt."
+  },
+  {
+   "id": "s025",
+   "t": 261,
+   "speaker": "Passant/in",
+   "text": "Eher schöne Träume. Albträume auch manchmal, die sind dann meistens über die Arbeit. In meinem Traum arbeite ich dann weiter. Eigentlich will man natürlich nicht darüber träumen. Aber größtenteils schöne Träume."
+  },
+  {
+   "id": "s026",
+   "t": 283,
+   "speaker": "Cari",
+   "text": "Hast du auch manchmal Albträume? Wovon träumst du da?"
+  },
+  {
+   "id": "s027",
+   "t": 292,
+   "speaker": "Passant/in",
+   "text": "Dass Leute bei uns in die Wohnung einbrechen oder so."
+  },
+  {
+   "id": "s028",
+   "t": 298,
+   "speaker": "Cari",
+   "text": "Ah, das ist gruselig."
+  },
+  {
+   "id": "s029",
+   "t": 299,
+   "speaker": "Passant/in",
+   "text": "Ich habe früher immer von Wölfen oder irgendwelchen Tieren geträumt. Ich glaube, das sind innere Ängste. Ich habe zum Beispiel Angst vor Feuer. Dann träume ich ganz oft, dass ein Raum brennt und ich meinen Eltern Bescheid sage, dass wir die Feuerwehr rufen müssen, und sie sagen: „Nee, machen wir später.“ Also ein bisschen verzwickt."
+  },
+  {
+   "id": "s030",
+   "t": 322,
+   "speaker": "Passant/in",
+   "text": "Ich träume manchmal, ich müsste mein Abitur noch mal machen, oder ich befinde mich am Tag vor meinem Abitur."
+  },
+  {
+   "id": "s031",
+   "t": 329,
+   "speaker": "Cari",
+   "text": "Mündlich? Welches Fach?"
+  },
+  {
+   "id": "s032",
+   "t": 331,
+   "speaker": "Passant/in",
+   "text": "Geschichte. Ich war so unvorbereitet und dachte: Kriegst du sowieso hin. Und dann träume ich, ich stehe vor der Tafel und rede nicht. Und dann wache ich manchmal auf.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s033",
+   "t": 350,
+   "speaker": "Passant/in",
+   "text": "Nicht schweißgebadet, nicht albtraumhaft, sondern eher: Gott sei Dank! Es ist so ein erleichterndes Gefühl, wenn man aufwacht und merkt: Der Traum ist nur ein Traum. Nicht noch mal Abitur!"
+  },
+  {
+   "id": "s034",
+   "t": 451,
+   "speaker": "Cari",
+   "text": "Gibt es noch einen besonderen Traum, an den du dich gerne erinnerst?"
+  },
+  {
+   "id": "s035",
+   "t": 457,
+   "speaker": "Passant/in",
+   "text": "Ja, darüber unterhalte ich mich auch manchmal mit Freundinnen: dass ich fliegen kann, aber das Fliegen ist wie Schwimmen. Ich mache im Grunde Schwimmbewegungen und fliege dann ein paar Meter über der Erde. Wie in einem Videospiel, wenn man gerade eine Flugfunktion bekommen hat. Das fühlt sich leicht an."
+  },
+  {
+   "id": "s036",
+   "t": 484,
+   "speaker": "Cari",
+   "text": "Oh, das finde ich richtig cool."
+  },
+  {
+   "id": "s037",
+   "t": 490,
+   "speaker": "Passant/in",
+   "text": "Als Kind musste ich auf meinem Schulweg zu einer U-Bahn. Das war in Hamburg. Und wenn ich auf der Hälfte des Weges war, dann stellte sich alles auf wie ein Berg, und es war so rutschig wie jetzt, und man konnte ihn runterrutschen. Das habe ich mehrfach geträumt. Das sind Träume, die man nicht vergisst."
+  },
+  {
+   "id": "s038",
+   "t": 512,
+   "speaker": "Passant/in",
+   "text": "Ich hatte öfter mal denselben Traum: Ich bin in irgendeiner anderen Welt, die lila, rosa und schwarz ist. Da sind nur ganz große Menschen mit ganz weißen, ganz langen Haaren. Und ich war in einem Käfig. Diesen Traum hatte ich wiederkehrend über Jahrzehnte hinweg."
+  },
+  {
+   "id": "s039",
+   "t": 546,
+   "speaker": "Passant/in",
+   "text": "Das war als Kind. Wir hatten zu Hause ein Baumhaus, und ich habe geträumt, dass ich mit dem Besen aus dem Baumhaus geflogen bin. Das weiß ich noch ganz genau.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 559,
+   "speaker": "Cari",
+   "text": "Oh, wie cool. Das hätte ich auch gerne gekonnt."
+  },
+  {
+   "id": "s041",
+   "t": 562,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, ich habe ein Muster. Ich träume immer wieder, eigentlich seit meiner Kindheit, dass ich fliege, aber es sieht aus wie Schwimmen, und es ist unmittelbar in Bodennähe. Es ist eine Technik, die ich nur im Traum kann."
+  },
+  {
+   "id": "s042",
+   "t": 577,
+   "speaker": "Cari",
+   "text": "Das ist sehr lustig, weil ich gerade eine Frau interviewt habe, die genau das Gleiche macht. Ich habe zum ersten Mal davon gehört: Sie schwimmt, aber sie fliegt."
+  },
+  {
+   "id": "s043",
+   "t": 594,
+   "speaker": "Passant/in",
+   "text": "Das ist auch so ein Traum, der von Zeit zu Zeit immer wieder kommt: dass ich über die Stadt fliege. Wir haben uns in der Uni darüber unterhalten, wie das aussieht, wenn man im Traum fliegt. Manche Leute schwimmen, und andere schweben wirklich. Und ich bin der Schwebetyp."
+  },
+  {
+   "id": "s044",
+   "t": 638,
+   "speaker": "Cari",
+   "text": "Geben Sie Ihren Träumen Bedeutung, oder denken Sie, das ist wahllos?"
+  },
+  {
+   "id": "s045",
+   "t": 645,
+   "speaker": "Passant/in",
+   "text": "Nach Freud ist es ja, glaube ich, der Königsweg zur Psyche oder zur Seele. Aber ich selbst habe da nichts finden können."
+  },
+  {
+   "id": "s046",
+   "t": 663,
+   "speaker": "Passant/in",
+   "text": "Ich glaube schon, dass Träume eine Bedeutung haben, dass wir versuchen, in den Träumen das zu verarbeiten, was in unserem Unterbewusstsein ist. Allerdings erinnere ich mich meistens nicht genug an die Träume. Ich müsste sie mir einfach mal aufschreiben."
+  },
+  {
+   "id": "s047",
+   "t": 680,
+   "speaker": "Passant/in",
+   "text": "Ich weiß, dass das rein wissenschaftlich Verknüpfungen im Gehirn sind, die Erinnerungen, Erlebnisse und Vorstellungen irgendwie zufällig verknüpfen. Insofern bin ich keine, die sagt: Ich habe das geträumt, was bedeutet das, und deswegen muss ich jetzt danach leben."
+  },
+  {
+   "id": "s048",
+   "t": 699,
+   "speaker": "Passant/in",
+   "text": "Kaum Bedeutung, weil sie für mich so verwirrend sind und weil ich sie immer direkt danach vergesse. Einfach nur mein Unterbewusstsein, das ein bisschen Chaos hatte."
+  },
+  {
+   "id": "s049",
+   "t": 738,
+   "speaker": "Passant/in",
+   "text": "Ich glaube schon, dass sie irgendwie einen Grund haben, unterbewusst: was man sich wünscht oder was einen gerade beschäftigt. Wenn ich über die Arbeit träume, dann beschäftigt mich das einfach den Tag über sehr viel."
+  },
+  {
+   "id": "s050",
+   "t": 752,
+   "speaker": "Passant/in",
+   "text": "Ich lerne zurzeit Koreanisch, und in meinem Traum konnte ich es fließend. Dann bin ich aufgewacht und dachte: Das wäre so schön, wenn es wirklich so wäre. Und dann ist das natürlich eine Inspiration weiterzumachen, damit der Traum irgendwann wahr wird."
+  },
+  {
+   "id": "s051",
+   "t": 779,
+   "speaker": "Cari",
+   "text": "Sehr cool, das noch als Motivation zu nutzen!"
+  },
+  {
+   "id": "s052",
+   "t": 782,
+   "speaker": "Cari",
+   "text": "Am meisten hat mich heute fasziniert, dass mehrere Leute schwimmend fliegen. Jetzt bin ich sehr gespannt: Was ist das Letzte, was ihr geträumt habt? Schreibt uns eure Träume unten in die Kommentare."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 375,
+   "asr": "Membership offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:15–07:31) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 793,
+   "asr": "Membership plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:13–13:38) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews about dreams. Passers-by are not named. Slang and repetitions smoothed; the membership segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 41,
+   "asr": "macht man so richtig geschockt auf",
+   "edited": "wacht man richtig geschockt auf",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 150,
+   "asr": "essportler",
+   "edited": "E-Sportler",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 190,
+   "asr": "geil",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 340,
+   "asr": "alter",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 546,
+   "asr": "biosberke",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Fetzen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Fetzen",
+   "en": "scrap, fragment",
+   "level": "extra",
+   "group": "Erinnerung",
+   "example_video": {
+    "text": "so Fetzen aus der Kindheit",
+    "t": 24
+   },
+   "example_new": "Ich erinnere mich nur an Fetzen."
+  },
+  {
+   "id": "v02",
+   "de": "Albtraum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Albträume",
+   "en": "nightmare",
+   "level": "core",
+   "group": "Schlaf",
+   "example_video": {
+    "text": "der letzte Traum war leider tatsächlich ein Albtraum",
+    "t": 36
+   },
+   "example_new": "Ich hatte einen schrecklichen Albtraum."
+  },
+  {
+   "id": "v03",
+   "de": "mittelalterlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "medieval",
+   "level": "core",
+   "group": "Geschichte",
+   "example_video": {
+    "text": "in einem mittelalterlichen Dorf",
+    "t": 90
+   },
+   "example_new": "Die Altstadt ist mittelalterlich."
+  },
+  {
+   "id": "v04",
+   "de": "umgeben",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "surrounded",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "das von Mauern umgeben war",
+    "t": 90
+   },
+   "example_new": "Das Haus ist von Bäumen umgeben."
+  },
+  {
+   "id": "v05",
+   "de": "überwinden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to overcome",
+   "level": "core",
+   "group": "Herausforderungen",
+   "example_video": {
+    "text": "die sich schwer überwinden ließen",
+    "t": 90
+   },
+   "example_new": "Sie hat ihre Angst überwunden.",
+   "forms": "überwindet – hat überwunden"
+  },
+  {
+   "id": "v06",
+   "de": "ausgiebig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "extensive, lengthy",
+   "level": "extra",
+   "group": "Zeit",
+   "example_video": {
+    "text": "ein sehr intensiver, ausgiebiger Traum",
+    "t": 90
+   },
+   "example_new": "Wir haben ausgiebig gefrühstückt."
+  },
+  {
+   "id": "v07",
+   "de": "abstürzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to crash",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "in einem abstürzenden Flugzeug",
+    "t": 119
+   },
+   "example_new": "Mein Computer ist abgestürzt.",
+   "forms": "stürzt ab – ist abgestürzt"
+  },
+  {
+   "id": "v08",
+   "de": "unterhaltsam",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "entertaining",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "das ist sehr unterhaltsam",
+    "t": 135
+   },
+   "example_new": "Der Abend war sehr unterhaltsam."
+  },
+  {
+   "id": "v09",
+   "de": "Vogelperspektive",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Vogelperspektiven",
+   "en": "bird's-eye view",
+   "level": "extra",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "aus der Vogelperspektive",
+    "t": 168
+   },
+   "example_new": "Aus der Vogelperspektive sieht die Stadt klein aus."
+  },
+  {
+   "id": "v10",
+   "de": "Verfolgungsjagd",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Verfolgungsjagden",
+   "en": "chase",
+   "level": "extra",
+   "group": "Film",
+   "example_video": {
+    "text": "Das ist wie eine Verfolgungsjagd",
+    "t": 182
+   },
+   "example_new": "Im Film gibt es eine lange Verfolgungsjagd."
+  },
+  {
+   "id": "v11",
+   "de": "vermischen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to mix",
+   "level": "core",
+   "group": "Kochen",
+   "example_video": {
+    "text": "weil sie immer ganz viele Situationen vermischen",
+    "t": 196
+   },
+   "example_new": "Man darf die Farben nicht vermischen.",
+   "forms": "vermischt – hat vermischt"
+  },
+  {
+   "id": "v12",
+   "de": "hochschwanger",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "heavily pregnant",
+   "level": "extra",
+   "group": "Familie",
+   "example_video": {
+    "text": "dass ich hochschwanger im Krankenhaus war",
+    "t": 223
+   },
+   "example_new": "Sie ist hochschwanger."
+  },
+  {
+   "id": "v13",
+   "de": "erstaunt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "astonished",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "deshalb war ich umso erstaunter",
+    "t": 235
+   },
+   "example_new": "Ich war erstaunt über seine Antwort."
+  },
+  {
+   "id": "v14",
+   "de": "Kinderwunsch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kinderwünsche",
+   "en": "wish to have children",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "weil ich eigentlich keinen Kinderwunsch habe",
+    "t": 235
+   },
+   "example_new": "Das Paar hat einen Kinderwunsch."
+  },
+  {
+   "id": "v15",
+   "de": "einbrechen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to break in",
+   "level": "core",
+   "group": "Sicherheit",
+   "example_video": {
+    "text": "Dass Leute bei uns in die Wohnung einbrechen",
+    "t": 292
+   },
+   "example_new": "Bei den Nachbarn wurde eingebrochen.",
+   "forms": "bricht ein – ist eingebrochen"
+  },
+  {
+   "id": "v16",
+   "de": "gruselig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "creepy, scary",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "das ist gruselig",
+    "t": 298
+   },
+   "example_new": "Der Film war ganz schön gruselig."
+  },
+  {
+   "id": "v17",
+   "de": "verzwickt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "tricky",
+   "level": "extra",
+   "group": "Probleme",
+   "example_video": {
+    "text": "Also ein bisschen verzwickt.",
+    "t": 299
+   },
+   "example_new": "Die Situation ist verzwickt."
+  },
+  {
+   "id": "v18",
+   "de": "schweißgebadet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "bathed in sweat",
+   "level": "extra",
+   "group": "Schlaf",
+   "example_video": {
+    "text": "Nicht schweißgebadet",
+    "t": 350
+   },
+   "example_new": "Ich bin schweißgebadet aufgewacht."
+  },
+  {
+   "id": "v19",
+   "de": "erleichternd",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relieving",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "so ein erleichterndes Gefühl",
+    "t": 350
+   },
+   "example_new": "Die Nachricht war erleichternd."
+  },
+  {
+   "id": "v20",
+   "de": "wiederkehrend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "recurring",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Diesen Traum hatte ich wiederkehrend",
+    "t": 512
+   },
+   "example_new": "Ich habe wiederkehrende Kopfschmerzen."
+  },
+  {
+   "id": "v21",
+   "de": "Muster",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Muster",
+   "en": "pattern",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "ich habe ein Muster",
+    "t": 562
+   },
+   "example_new": "Erkennst du das Muster?"
+  },
+  {
+   "id": "v22",
+   "de": "schweben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to float, to hover",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "andere schweben wirklich",
+    "t": 594
+   },
+   "example_new": "Der Ballon schwebt über der Stadt.",
+   "forms": "schwebt – hat geschwebt"
+  },
+  {
+   "id": "v23",
+   "de": "wahllos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "random, indiscriminate",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "das ist wahllos",
+    "t": 638
+   },
+   "example_new": "Er hat wahllos Bücher gekauft."
+  },
+  {
+   "id": "v24",
+   "de": "Unterbewusstsein",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "subconscious",
+   "level": "core",
+   "group": "Psychologie",
+   "example_video": {
+    "text": "was in unserem Unterbewusstsein ist",
+    "t": 663
+   },
+   "example_new": "Das Unterbewusstsein arbeitet im Schlaf."
+  },
+  {
+   "id": "v25",
+   "de": "verarbeiten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to process",
+   "level": "core",
+   "group": "Psychologie",
+   "example_video": {
+    "text": "das zu verarbeiten",
+    "t": 663
+   },
+   "example_new": "Ich muss das Erlebnis erst verarbeiten.",
+   "forms": "verarbeitet – hat verarbeitet"
+  }
+ ],
+ "vocab_map": {
+  "title": "Wovon träumst du?",
+  "groups": [
+   {
+    "label": "Erinnerung",
+    "items": [
+     "der Fetzen"
+    ]
+   },
+   {
+    "label": "Schlaf",
+    "items": [
+     "der Albtraum",
+     "schweißgebadet"
+    ]
+   },
+   {
+    "label": "Geschichte",
+    "items": [
+     "mittelalterlich"
+    ]
+   },
+   {
+    "label": "Orte",
+    "items": [
+     "umgeben"
+    ]
+   },
+   {
+    "label": "Herausforderungen",
+    "items": [
+     "überwinden"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "ausgiebig",
+     "wiederkehrend"
+    ]
+   },
+   {
+    "label": "Verkehr",
+    "items": [
+     "abstürzen"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "unterhaltsam"
+    ]
+   },
+   {
+    "label": "Wahrnehmung",
+    "items": [
+     "die Vogelperspektive"
+    ]
+   },
+   {
+    "label": "Film",
+    "items": [
+     "die Verfolgungsjagd"
+    ]
+   },
+   {
+    "label": "Kochen",
+    "items": [
+     "vermischen"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "hochschwanger",
+     "der Kinderwunsch"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "erstaunt",
+     "gruselig",
+     "erleichternd"
+    ]
+   },
+   {
+    "label": "Sicherheit",
+    "items": [
+     "einbrechen"
+    ]
+   },
+   {
+    "label": "Probleme",
+    "items": [
+     "verzwickt"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "das Muster",
+     "wahllos"
+    ]
+   },
+   {
+    "label": "Bewegung",
+    "items": [
+     "schweben"
+    ]
+   },
+   {
+    "label": "Psychologie",
+    "items": [
+     "das Unterbewusstsein",
+     "verarbeiten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Relativsätze mit Präposition",
+   "title_en": "der Traum, an den ich mich erinnere",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "When the verb in the relative clause needs a preposition, the preposition comes first, then the relative pronoun in the case the preposition requires: eine Welt, in der es allen gut geht (in + Dativ, feminine → der). In spoken German, people often use wo instead (eine Welt, wo …) – this is common in speech but less formal. Verb with fixed preposition (sich erinnern an, träumen von) → the preposition moves in front of the relative pronoun.",
+   "table": {
+    "head": [
+     "Bezugswort",
+     "Präposition + Relativpronomen",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "die Welt (f)",
+      "in der (Dat.)",
+      "eine Welt, in der es allen gut geht"
+     ],
+     [
+      "der Planet (m)",
+      "auf dem (Dat.)",
+      "der Planet, auf dem wir leben"
+     ],
+     [
+      "das Ziel (n)",
+      "an das (Akk.)",
+      "das Ziel, an das ich denke"
+     ],
+     [
+      "die Menschen (Pl.)",
+      "mit denen (Dat.)",
+      "die Menschen, mit denen ich arbeite"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist der Traum, von dem ich dir erzählt habe.",
+    "Die Stadt, über die ich geflogen bin, war Hamburg.",
+    "Das ist ein Gefühl, an das ich mich gut erinnere."
+   ],
+   "pitfall": "The case comes from the preposition, the gender/number from the noun: der Freund, mit dem (not: *mit der*) ich spiele.",
+   "quick_check": [
+    {
+     "q": "Das ist die Wohnung, in ___ ich wohne.",
+     "a": "der"
+    },
+    {
+     "q": "Der Freund, mit ___ ich Basketball spiele, heißt Tom.",
+     "a": "dem"
+    },
+    {
+     "q": "Das Projekt, an ___ ich arbeite, ist neu.",
+     "a": "dem"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "was der letzte Traum ist, an den sie sich erinnern können",
+     "t": 0
+    },
+    {
+     "text": "Einer meiner letzten Träume, an die ich mich erinnern kann",
+     "t": 223
+    }
+   ]
+  },
+  {
+   "title_de": "Wünsche mit würde, hätte, könnte",
+   "title_en": "Das wäre so schön, wenn …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 96)",
+   "explanation": "To talk about what you would like to take from other cultures: Ich würde gern … importieren. Ich hätte gern den Mut, … zu … Wenn ich etwas mitnehmen könnte, wäre das … Da könnten sich die Deutschen eine Scheibe abschneiden. Most verbs use würde + infinitive; haben, sein, können, mögen use their own Konjunktiv forms (hätte, wäre, könnte, möchte).",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "würde + Inf.",
+      "Ich würde gern die Lockerheit importieren."
+     ],
+     [
+      "hätte gern",
+      "Ich hätte gern den Mut, Nein zu sagen."
+     ],
+     [
+      "wenn … könnte, wäre",
+      "Wenn ich etwas mitnehmen könnte, wäre das die Gastfreundschaft."
+     ],
+     [
+      "könnten (Vorschlag)",
+      "Davon könnten sich die Deutschen eine Scheibe abschneiden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich wünschte, ich könnte fliegen.",
+    "Wenn ich doch fließend Deutsch sprechen könnte!",
+    "Es wäre schön, wenn der Traum wahr würde."
+   ],
+   "pitfall": "hätte gern = would like to have; würde gern = would like to do.",
+   "quick_check": [
+    {
+     "q": "Ich ___ gern den Mut, Nein zu sagen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Was ___ du gern importieren?",
+     "a": "würdest"
+    },
+    {
+     "q": "Wenn ich etwas mitnehmen ___, … (können)",
+     "a": "könnte"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Das wäre so schön, wenn es wirklich so wäre.",
+     "t": 752
+    },
+    {
+     "text": "Das hätte ich auch gerne gekonnt.",
+     "t": 559
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "träumen",
+    "note": "äu = eu"
+   },
+   {
+    "de": "der Albtraum",
+    "note": "ALB-traum"
+   },
+   {
+    "de": "schweben",
+    "note": "langes e"
+   },
+   {
+    "de": "das Unterbewusstsein",
+    "note": "UN-ter-be-wusst-sein"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Am Frühstückstisch",
+   "context": "Familie. / Family.",
+   "lines": [
+    {
+     "speaker": "Tim",
+     "text": "Ich hatte heute Nacht einen verrückten Traum!"
+    },
+    {
+     "speaker": "Mama",
+     "text": "Erzähl!"
+    },
+    {
+     "speaker": "Tim",
+     "text": "Ich bin über die Stadt geflogen – aber wie beim Schwimmen."
+    },
+    {
+     "speaker": "Mama",
+     "text": "Das ist ein Traum, den ich auch kenne. Wie schön!"
+    }
+   ]
+  },
+  {
+   "title": "Albtraum",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Ela",
+     "text": "Du siehst müde aus."
+    },
+    {
+     "speaker": "Can",
+     "text": "Ich hatte einen Albtraum. Ich musste noch mal eine Prüfung machen und wusste nichts."
+    },
+    {
+     "speaker": "Ela",
+     "text": "Oh nein! Aber das ist doch ein klassischer Albtraum."
+    },
+    {
+     "speaker": "Can",
+     "text": "Ja – und ich war so erleichtert, als ich aufgewacht bin."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Fetzen",
+     "scrap"
+    ],
+    [
+     "Albtraum",
+     "nightmare"
+    ],
+    [
+     "mittelalterlich",
+     "medieval"
+    ],
+    [
+     "umgeben",
+     "surrounded"
+    ],
+    [
+     "überwinden",
+     "to overcome"
+    ],
+    [
+     "ausgiebig",
+     "extensive"
+    ],
+    [
+     "abstürzen",
+     "to crash"
+    ],
+    [
+     "unterhaltsam",
+     "entertaining"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Kinderwunsch“ in diesem Satz? „weil ich eigentlich keinen Kinderwunsch habe“",
+     "options": [
+      "medieval",
+      "wish to have children",
+      "heavily pregnant"
+     ],
+     "answer": 1,
+     "explain": "wish to have children",
+     "t": 235
+    },
+    {
+     "q": "Was bedeutet „einbrechen“ in diesem Satz? „Dass Leute bei uns in die Wohnung einbrechen“",
+     "options": [
+      "extensive, lengthy",
+      "to crash",
+      "to break in"
+     ],
+     "answer": 2,
+     "explain": "to break in",
+     "t": 292
+    },
+    {
+     "q": "Was bedeutet „gruselig“ in diesem Satz? „das ist gruselig“",
+     "options": [
+      "bird's-eye view",
+      "pattern",
+      "creepy, scary"
+     ],
+     "answer": 2,
+     "explain": "creepy, scary",
+     "t": 298
+    },
+    {
+     "q": "Was bedeutet „erleichternd“ in diesem Satz? „so ein erleichterndes Gefühl“",
+     "options": [
+      "random, indiscriminate",
+      "relieving",
+      "tricky"
+     ],
+     "answer": 1,
+     "explain": "relieving",
+     "t": 350
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Eine Frau hatte im Traum einen Kinderwunsch, im Alltag aber nicht.",
+     "answer": true,
+     "explain": "„… weil ich eigentlich keinen Kinderwunsch habe.“",
+     "t": 235
+    },
+    {
+     "q": "Eine Frau hatte über Jahrzehnte denselben Traum.",
+     "answer": true,
+     "explain": "„… über Jahrzehnte hinweg.“",
+     "t": 512
+    },
+    {
+     "q": "Alle Befragten glauben, dass Träume eine tiefe Bedeutung haben.",
+     "answer": false,
+     "explain": "„Kaum Bedeutung …“",
+     "t": 699
+    },
+    {
+     "q": "Ein Mann ist nach dem Abitur-Traum schweißgebadet aufgewacht.",
+     "answer": false,
+     "explain": "„Nicht schweißgebadet, nicht albtraumhaft …“",
+     "t": 350
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "so ___ aus der Kindheit",
+     "answers": [
+      "Fetzen"
+     ],
+     "explain": "Fetzen – scrap, fragment",
+     "t": 24
+    },
+    {
+     "q": "der letzte Traum war leider tatsächlich ein ___",
+     "answers": [
+      "Albtraum"
+     ],
+     "explain": "Albtraum – nightmare",
+     "t": 36
+    },
+    {
+     "q": "in einem ___ Dorf",
+     "answers": [
+      "mittelalterlichen"
+     ],
+     "explain": "mittelalterlich – medieval",
+     "t": 90
+    },
+    {
+     "q": "das von Mauern ___ war",
+     "answers": [
+      "umgeben"
+     ],
+     "explain": "umgeben – surrounded",
+     "t": 90
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "die sich schwer ___ ließen",
+     "answers": [
+      "überwinden"
+     ],
+     "explain": "überwinden – to overcome",
+     "t": 90
+    },
+    {
+     "q": "ein sehr intensiver, ___ Traum",
+     "answers": [
+      "ausgiebiger"
+     ],
+     "explain": "ausgiebig – extensive, lengthy",
+     "t": 90
+    },
+    {
+     "q": "in einem ___ Flugzeug",
+     "answers": [
+      "abstürzenden"
+     ],
+     "explain": "abstürzen – to crash",
+     "t": 119
+    },
+    {
+     "q": "das ist sehr ___",
+     "answers": [
+      "unterhaltsam"
+     ],
+     "explain": "unterhaltsam – entertaining",
+     "t": 135
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Aus der ___ sieht die Stadt klein aus. (Vogelperspektive)",
+     "answers": [
+      "Vogelperspektive"
+     ],
+     "explain": "Vogelperspektive – bird's-eye view"
+    },
+    {
+     "q": "Im Film gibt es eine lange ___. (Verfolgungsjagd)",
+     "answers": [
+      "Verfolgungsjagd"
+     ],
+     "explain": "Verfolgungsjagd – chase"
+    },
+    {
+     "q": "Man darf die Farben nicht ___. (vermischen)",
+     "answers": [
+      "vermischen"
+     ],
+     "explain": "vermischen – to mix"
+    },
+    {
+     "q": "Sie ist ___. (hochschwanger)",
+     "answers": [
+      "hochschwanger"
+     ],
+     "explain": "hochschwanger – heavily pregnant"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "das ein bisschen",
+      "mein Unterbewusstsein,",
+      "Einfach nur",
+      "Chaos hatte."
+     ],
+     "answer": "Einfach nur mein Unterbewusstsein, das ein bisschen Chaos hatte.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ich glaube,",
+      "innere Ängste.",
+      "das sind"
+     ],
+     "answer": "Ich glaube, das sind innere Ängste.",
+     "alt": []
+    },
+    {
+     "words": [
+      "wache ich",
+      "manchmal auf.",
+      "Und dann"
+     ],
+     "answer": "Und dann wache ich manchmal auf.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gerade nah",
+      "Ist das",
+      "an Ihrem",
+      "Alltag dran?"
+     ],
+     "answer": "Ist das gerade nah an Ihrem Alltag dran?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Ich muss das Erlebnis erst ___.",
+     "options": [
+      "erstaunt",
+      "schweißgebadet",
+      "verarbeiten"
+     ],
+     "answer": 2,
+     "explain": "verarbeiten – to process"
+    },
+    {
+     "q": "Das ___ arbeitet im Schlaf.",
+     "options": [
+      "Unterbewusstsein",
+      "Fetzen",
+      "verarbeiten"
+     ],
+     "answer": 0,
+     "explain": "Unterbewusstsein – subconscious"
+    },
+    {
+     "q": "Er hat ___ Bücher gekauft.",
+     "options": [
+      "verzwickt",
+      "wahllos",
+      "schweben"
+     ],
+     "answer": 1,
+     "explain": "wahllos – random, indiscriminate"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Erzählen Sie einen Traum, an den Sie sich erinnern – einen schönen, einen seltsamen oder einen Albtraum. Was ist passiert? Wie haben Sie sich gefühlt? Glauben Sie, dass der Traum etwas bedeutet?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Wovon träumst du?"
+    }
+   ],
+   "model": "Ein Traum, an den ich mich gut erinnere, war ganz seltsam. Ich war in meiner alten Schule, aber alle Räume waren voller Wasser, und ich musste zu meiner Prüfung schwimmen. Meine Lehrerin saß auf einem Boot und sagte: „Du bist zu spät!“ Ich war total gestresst und bin dann schweißgebadet aufgewacht. Ich glaube, der Traum hatte etwas mit meinem Stress bei der Arbeit zu tun. Ich wünschte, ich könnte öfter schöne Träume haben!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Führen Sie eine Woche lang ein kleines Traumtagebuch auf Deutsch. Schreiben Sie jeden Morgen zwei, drei Sätze.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Letzte Nacht habe ich geträumt, dass …",
+   "Ich war in …",
+   "Ich habe mich … gefühlt.",
+   "Das ist ein Traum, an den …",
+   "Ich glaube, der Traum bedeutet …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „nightmare“ auf Deutsch?",
+    "a": "Albtraum"
+   },
+   {
+    "q": "Wie sagt man „medieval“ auf Deutsch?",
+    "a": "mittelalterlich"
+   },
+   {
+    "q": "Wie sagt man „surrounded“ auf Deutsch?",
+    "a": "umgeben"
+   },
+   {
+    "q": "Wie sagt man „to overcome“ auf Deutsch?",
+    "a": "überwinden"
+   },
+   {
+    "q": "Wie sagt man „to crash“ auf Deutsch?",
+    "a": "abstürzen"
+   },
+   {
+    "q": "Wie sagt man „entertaining“ auf Deutsch?",
+    "a": "unterhaltsam"
+   }
+  ],
+  "can_do": [
+   "I tell a dream.",
+   "I talk about fears and nightmares.",
+   "I express wishes in Konjunktiv II.",
+   "I use relative clauses with prepositions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Woran erinnern Sie sich aus Ihrem letzten Traum?",
+   "Haben Sie einen wiederkehrenden Traum?",
+   "Wovon haben Sie Albträume?",
+   "Haben Träume eine Bedeutung?"
+  ]
+ },
+ "culture_note": {
+  "title": "Sigmund Freud und die Traumdeutung",
+  "text": "The Austrian neurologist Sigmund Freud published 'Die Traumdeutung' (The Interpretation of Dreams) in Vienna in 1899/1900. He called dreams 'der Königsweg zum Unbewussten' – the royal road to the unconscious – and founded psychoanalysis. Today, sleep researchers see dreams more as the brain processing memories and emotions. Popular German sayings include 'Träume sind Schäume' (dreams are froth, i.e. meaningless) and 'Das fällt mir nicht im Traum ein!' (I wouldn't dream of it!)."
+ }
+}
