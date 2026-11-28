@@ -1,0 +1,1264 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 212,
+ "video_id": "uqhNQ7fiQSQ",
+ "video_title": "What Does 'Na ja' Mean in German? | Easy German",
+ "duration_s": 297,
+ "title_de": "Was bedeutet „na ja“?",
+ "title_en": "What does 'na ja' mean in German?",
+ "hook": "Not yes, not no – something in between: a viewer from Kazakhstan asks people in Berlin what 'na ja' means, and Cari explains how Germans use it to express doubt, put things into perspective and forgive small mistakes.",
+ "study_time_min": 90,
+ "outcomes": [
+  {
+   "de": "Ich verstehe die Bedeutungen von „na ja“.",
+   "en": "I understand the meanings of 'na ja'."
+  },
+  {
+   "de": "Ich drücke Zweifel höflich aus.",
+   "en": "I express doubt politely."
+  },
+  {
+   "de": "Ich relativiere eine Aussage.",
+   "en": "I qualify a statement."
+  },
+  {
+   "de": "Ich benutze weder … noch.",
+   "en": "I use weder … noch."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "zweifeln",
+   "relativieren",
+   "reagieren"
+  ],
+  "wortschatz": [
+   "Kommunikation",
+   "Grammatik",
+   "Meinung"
+  ],
+  "grammatik": [
+   "Zweiteilige Konjunktionen: sowohl … als auch, entweder … oder, weder … noch",
+   "Zweifel und Einschränkung mit „na ja“"
+  ],
+  "aussprache": [
+   "Satzmelodie"
+  ],
+  "landeskunde": "Na ja, tja, jein",
+  "film": "What Does 'Na ja' Mean in German?"
+ },
+ "meet_episode": {
+  "intro": "A viewer from Kazakhstan visits Berlin and asks passers-by what 'na ja' means.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Gast",
+    "role": "viewer from Kazakhstan"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Short word explainer with street voices.",
+  "before_watch": [
+   "How do you say 'so-so' in your language?",
+   "How do you show doubt without saying 'no'?",
+   "Have you heard 'na ja'?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where does the guest come from?",
+     "options": [
+      "Kazakhstan",
+      "Russia",
+      "Ukraine"
+     ],
+     "answer": 0,
+     "t": 0
+    },
+    {
+     "q": "What does 'na ja' mean, according to many people?",
+     "options": [
+      "Something between yes and no",
+      "Definitely yes",
+      "Definitely no"
+     ],
+     "answer": 0,
+     "t": 77
+    },
+    {
+     "q": "What do you express with 'na ja'?",
+     "options": [
+      "Doubt",
+      "Joy",
+      "Anger"
+     ],
+     "answer": 0,
+     "t": 77
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What is Cari's example about singing?",
+     "options": [
+      "'I can sing very well.' – 'Na ja …'",
+      "'I love singing.'",
+      "'Let's sing!'"
+     ],
+     "answer": 0,
+     "t": 96
+    },
+    {
+     "q": "What does 'relativieren' mean?",
+     "options": [
+      "To put something into perspective",
+      "To relax",
+      "To repeat"
+     ],
+     "answer": 0,
+     "t": 140
+    },
+    {
+     "q": "Which gesture fits 'na ja'?",
+     "options": [
+      "Shrugging the shoulders",
+      "Nodding",
+      "Waving"
+     ],
+     "answer": 0,
+     "t": 193
+    },
+    {
+     "q": "What does 'Na ja' mean as an answer to 'Wie geht es Ihnen?'",
+     "options": [
+      "Neither good nor bad",
+      "Very good",
+      "Very bad"
+     ],
+     "answer": 0,
+     "t": 209
+    },
+    {
+     "q": "What does one say to someone who is late and apologises?",
+     "options": [
+      "Na ja, nicht so schlimm.",
+      "Na ja, geh nach Hause.",
+      "Na ja, danke."
+     ],
+     "answer": 0,
+     "t": 218
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo Leute, wir haben heute Besuch von einer Zuschauerin aus Kasachstan. Willkommen in Berlin!"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Gast",
+   "text": "Dankeschön, ich freue mich sehr."
+  },
+  {
+   "id": "s003",
+   "t": 8,
+   "speaker": "Cari",
+   "text": "Wir stellen euch heute ein neues Wort im Deutschen vor, und dieses Wort heißt „na ja“. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 22,
+   "speaker": "Gast",
+   "text": "Was bedeutet der Ausdruck „na ja“?"
+  },
+  {
+   "id": "s005",
+   "t": 27,
+   "speaker": "Passant/in",
+   "text": "Das bedeutet so viel wie: Es ist okay."
+  },
+  {
+   "id": "s006",
+   "t": 35,
+   "speaker": "Passant/in",
+   "text": "Wenn man etwas nicht so ganz genau weiß, sagt man erst mal „na ja“. Nicht Nein und nicht Ja, so etwas dazwischen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 51,
+   "speaker": "Passant/in",
+   "text": "Man benutzt das Wort „na ja“, wenn etwas nicht so gut ist, aber auch nicht so schlecht."
+  },
+  {
+   "id": "s008",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Eine Mischung aus Ja und Nein."
+  },
+  {
+   "id": "s009",
+   "t": 71,
+   "speaker": "Passant/in",
+   "text": "Na ja, das ist so: Es ist nicht Ja, es ist nicht Nein."
+  },
+  {
+   "id": "s010",
+   "t": 77,
+   "speaker": "Cari",
+   "text": "„Na ja“ ist eine Interjektion, also ein Ausrufewort. Mit einer Interjektion kann man eine Stimmung ausdrücken. Viele Leute haben gesagt, dass „na ja“ zwischen Ja und Nein liegt, und tatsächlich drückt man mit „na ja“ Zweifel aus."
+  },
+  {
+   "id": "s011",
+   "t": 96,
+   "speaker": "Cari",
+   "text": "Wenn man zum Beispiel eine Frage stellt und jemand antwortet mit „na ja“, dann sagt er damit, dass er nicht wirklich zustimmt, aber die Aussage auch nicht komplett ablehnt. – Ich kann sehr gut singen. – Na ja … – In Berlin ist das Wetter immer schön. – Na ja …"
+  },
+  {
+   "id": "s012",
+   "t": 121,
+   "speaker": "Passant/in",
+   "text": "„Na ja“ bedeutet so viel wie: vielleicht, mal schauen, wer weiß. Wenn man etwas vage ausdrücken möchte."
+  },
+  {
+   "id": "s013",
+   "t": 140,
+   "speaker": "Cari",
+   "text": "„Das Wetter ist echt schlecht.“ – „Na ja, was will man machen?“ Mit „na ja“ kann man eine Aussage relativieren. Das heißt, man setzt etwas in eine Perspektive und gibt sozusagen ein Gegenargument: Etwas ist entweder nicht so schlecht oder eben nicht so gut.",
+   "flag": "unclear",
+   "note": "Vulgar word softened"
+  },
+  {
+   "id": "s014",
+   "t": 164,
+   "speaker": "Passant/in",
+   "text": "„Schmeckt dir das Essen?“ – „Na ja.“ „Wie sehe ich in diesem Kleid aus?“ – „Na ja.“ So was in die Richtung.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s015",
+   "t": 182,
+   "speaker": "Passant/in",
+   "text": "„Na ja“ heißt Ja, aber nicht richtig Ja. Man wägt ab. Kann man machen, muss man nicht."
+  },
+  {
+   "id": "s016",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "Wenn man versuchen würde, „na ja“ mit einer Geste auszudrücken, dann würde ich am ehesten einfach mit den Schultern zucken."
+  },
+  {
+   "id": "s017",
+   "t": 205,
+   "speaker": "Gast",
+   "text": "Können Sie ein paar Beispiele geben?"
+  },
+  {
+   "id": "s018",
+   "t": 209,
+   "speaker": "Passant/in",
+   "text": "Wenn Sie mich fragen: „Wie geht es Ihnen?“, dann kann ich antworten: „Na ja.“ Das heißt: weder gut noch schlecht."
+  },
+  {
+   "id": "s019",
+   "t": 218,
+   "speaker": "Passant/in",
+   "text": "Oder wenn man sich verabredet hat und einer kommt zu spät und sagt: „Entschuldigung!“, dann sagt man: „Na ja, nicht so schlimm.“"
+  },
+  {
+   "id": "s020",
+   "t": 231,
+   "speaker": "Cari",
+   "text": "Und weißt du jetzt, was „na ja“ bedeutet?"
+  },
+  {
+   "id": "s021",
+   "t": 237,
+   "speaker": "Gast",
+   "text": "Na ja, eigentlich schon! Und ich habe viele nette Leute kennengelernt, das war eine tolle Erfahrung."
+  },
+  {
+   "id": "s022",
+   "t": 244,
+   "speaker": "Cari",
+   "text": "Dankeschön, das freut mich sehr. Wir hoffen, dass ihr jetzt auch wisst, was „na ja“ bedeutet."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 248,
+   "asr": "App plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:08–04:57) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Short video about 'na ja' with a viewer from Kazakhstan as guest interviewer. The automatic captions were of poor quality; text is reconstructed where clear. The guest's name is not given; a vulgar word is softened; the app plug is omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 43,
+   "asr": "nur wasser zwischen zürich",
+   "edited": "so etwas dazwischen",
+   "reason": "ASR (uncertain)",
+   "confidence": "low"
+  },
+  {
+   "t": 133,
+   "asr": "beschissen",
+   "edited": "echt schlecht",
+   "reason": "Vulgar word softened",
+   "confidence": "high"
+  },
+  {
+   "t": 172,
+   "asr": "maxime einen neuen freund",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Besuch haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to have a visitor",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "wir haben heute Besuch von einer Zuschauerin",
+    "t": 0
+   },
+   "example_new": "Am Wochenende haben wir Besuch."
+  },
+  {
+   "id": "v02",
+   "de": "dazwischen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "in between",
+   "level": "core",
+   "group": "Ort",
+   "example_video": {
+    "text": "so etwas dazwischen",
+    "t": 35
+   },
+   "example_new": "Die Wahrheit liegt irgendwo dazwischen."
+  },
+  {
+   "id": "v03",
+   "de": "Ausrufewort",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ausrufewörter",
+   "en": "exclamation word",
+   "level": "extra",
+   "group": "Grammatik",
+   "example_video": {
+    "text": "also ein Ausrufewort",
+    "t": 77
+   },
+   "example_new": "„Oh!“ ist ein Ausrufewort."
+  },
+  {
+   "id": "v04",
+   "de": "Stimmung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Stimmungen",
+   "en": "mood",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "kann man eine Stimmung ausdrücken",
+    "t": 77
+   },
+   "example_new": "Die Stimmung war super."
+  },
+  {
+   "id": "v05",
+   "de": "Zweifel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Zweifel",
+   "en": "doubt",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "drückt man mit „na ja“ Zweifel aus",
+    "t": 77
+   },
+   "example_new": "Ich habe Zweifel an seiner Geschichte."
+  },
+  {
+   "id": "v06",
+   "de": "zustimmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to agree",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "dass er nicht wirklich zustimmt",
+    "t": 96
+   },
+   "example_new": "Ich stimme dir zu.",
+   "forms": "stimmt zu – hat zugestimmt"
+  },
+  {
+   "id": "v07",
+   "de": "ablehnen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to reject",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "auch nicht komplett ablehnt",
+    "t": 96
+   },
+   "example_new": "Sie hat das Angebot abgelehnt.",
+   "forms": "lehnt ab – hat abgelehnt"
+  },
+  {
+   "id": "v08",
+   "de": "Aussage",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Aussagen",
+   "en": "statement",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "die Aussage",
+    "t": 96
+   },
+   "example_new": "Diese Aussage stimmt nicht."
+  },
+  {
+   "id": "v09",
+   "de": "vage",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "vague",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Wenn man etwas vage ausdrücken möchte.",
+    "t": 121
+   },
+   "example_new": "Seine Antwort war sehr vage."
+  },
+  {
+   "id": "v10",
+   "de": "relativieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to put into perspective, to qualify",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "kann man eine Aussage relativieren",
+    "t": 140
+   },
+   "example_new": "Er relativiert seine Kritik.",
+   "forms": "relativiert – hat relativiert"
+  },
+  {
+   "id": "v11",
+   "de": "Gegenargument",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gegenargumente",
+   "en": "counter-argument",
+   "level": "core",
+   "group": "Diskussion",
+   "example_video": {
+    "text": "ein Gegenargument",
+    "t": 140
+   },
+   "example_new": "Hast du ein Gegenargument?"
+  },
+  {
+   "id": "v12",
+   "de": "abwägen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to weigh up",
+   "level": "core",
+   "group": "Entscheidungen",
+   "example_video": {
+    "text": "Man wägt ab.",
+    "t": 182
+   },
+   "example_new": "Ich wäge die Möglichkeiten ab.",
+   "forms": "wägt ab – hat abgewogen"
+  },
+  {
+   "id": "v13",
+   "de": "Geste",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gesten",
+   "en": "gesture",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "mit einer Geste auszudrücken",
+    "t": 193
+   },
+   "example_new": "Das war eine nette Geste."
+  },
+  {
+   "id": "v14",
+   "de": "mit den Schultern zucken",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to shrug",
+   "level": "expression",
+   "group": "Körpersprache",
+   "example_video": {
+    "text": "mit den Schultern zucken",
+    "t": 193
+   },
+   "example_new": "Er zuckte nur mit den Schultern."
+  },
+  {
+   "id": "v15",
+   "de": "weder … noch",
+   "pos": "Konjunktion",
+   "article": null,
+   "plural": null,
+   "en": "neither … nor",
+   "level": "core",
+   "group": "Grammatik",
+   "example_video": {
+    "text": "weder gut noch schlecht",
+    "t": 209
+   },
+   "example_new": "Ich trinke weder Kaffee noch Tee."
+  }
+ ],
+ "vocab_map": {
+  "title": "Was bedeutet „na ja“?",
+  "groups": [
+   {
+    "label": "Alltag",
+    "items": [
+     "Besuch haben"
+    ]
+   },
+   {
+    "label": "Ort",
+    "items": [
+     "dazwischen"
+    ]
+   },
+   {
+    "label": "Grammatik",
+    "items": [
+     "das Ausrufewort",
+     "weder … noch"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Stimmung"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "der Zweifel"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "zustimmen",
+     "ablehnen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "die Aussage",
+     "vage",
+     "relativieren",
+     "die Geste"
+    ]
+   },
+   {
+    "label": "Diskussion",
+    "items": [
+     "das Gegenargument"
+    ]
+   },
+   {
+    "label": "Entscheidungen",
+    "items": [
+     "abwägen"
+    ]
+   },
+   {
+    "label": "Körpersprache",
+    "items": [
+     "mit den Schultern zucken"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Zweiteilige Konjunktionen: sowohl … als auch, entweder … oder, weder … noch",
+   "title_en": "weder … noch",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 142)",
+   "explanation": "Two-part conjunctions connect two words, phrases or even clauses. sowohl … als auch = both … and (like 'und', a bit more formal, sounds like a list). entweder … oder = either … or (stresses that there are two options). weder … noch = neither … nor (negates both parts – no extra 'nicht' or 'kein'!). Word order: with phrases nothing changes (Ich habe weder Zeit noch Lust). When 'entweder' or 'weder' start a main clause, the verb can come right after them or in position 2: Entweder wir fahren Rad, oder wir gehen ins Museum. – Ich kann weder mein Handy finden, noch kann ich meinen Computer hochfahren (after noch: verb second).",
+   "table": {
+    "head": [
+     "Konjunktion",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "sowohl … als auch",
+      "das eine und das andere",
+      "Ich mache sowohl Memes als auch TikToks."
+     ],
+     [
+      "entweder … oder",
+      "nur eins von zwei",
+      "Entweder Facebook oder Instagram."
+     ],
+     [
+      "weder … noch",
+      "keins von beiden",
+      "Ich habe weder Lust aufs Rad noch aufs Museum."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Der Film war weder gut noch schlecht.",
+    "Entweder kommst du mit, oder du bleibst hier.",
+    "Na ja, das Essen war sowohl zu salzig als auch zu kalt."
+   ],
+   "pitfall": "weder … noch already contains the negation: not 'weder … noch nicht'.",
+   "quick_check": [
+    {
+     "q": "Ich mag Hunde und Katzen. → Ich mag sowohl … als auch …",
+     "a": "sowohl Hunde als auch Katzen"
+    },
+    {
+     "q": "Ich habe keine Zeit und keine Lust. → weder … noch",
+     "a": "Ich habe weder Zeit noch Lust."
+    },
+    {
+     "q": "Nur eins von zwei: …",
+     "a": "entweder … oder"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Das heißt: weder gut noch schlecht.",
+     "t": 209
+    },
+    {
+     "text": "Etwas ist entweder nicht so schlecht oder eben nicht so gut.",
+     "t": 140
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Zweifel und Einschränkung mit „na ja“",
+   "title_en": "Expressing doubt and qualification with 'na ja'",
+   "level_note": null,
+   "explanation": "'Na ja' signals doubt, mild disagreement or a compromise. It often introduces a qualifying sentence ('Na ja, aber …'). Typical related expressions are 'Geht so', 'Es geht', 'Nicht so ganz' and 'Jein'.",
+   "table": [
+    [
+     "Situation",
+     "Reaktion"
+    ],
+    [
+     "Doubt",
+     "Na ja … (I don't really agree.)"
+    ],
+    [
+     "Qualifying",
+     "Na ja, aber … / Na ja, eigentlich …"
+    ],
+    [
+     "Resignation",
+     "Na ja, was will man machen?"
+    ],
+    [
+     "Forgiving",
+     "Na ja, nicht so schlimm."
+    ],
+    [
+     "So-so",
+     "Na ja. / Geht so."
+    ]
+   ],
+   "examples_video": [
+    {
+     "text": "Na ja, nicht so schlimm.",
+     "t": 218
+    },
+    {
+     "text": "Na ja, eigentlich schon!",
+     "t": 237
+    }
+   ],
+   "examples_new": [
+    "Na ja, das Wetter könnte besser sein.",
+    "Na ja, aber der Preis ist hoch.",
+    "Wie war die Prüfung? – Na ja, geht so."
+   ],
+   "pitfall": "'Na ja' with a long, falling tone sounds sceptical. Said too often to a person's question about their appearance or cooking, it can sound impolite!",
+   "quick_check": [
+    [
+     "„Hat dir der Film gefallen?“ – (so-so) …",
+     "Na ja, geht so."
+    ],
+    [
+     "Your friend is 10 minutes late and apologises. You forgive him: …",
+     "Na ja, nicht so schlimm."
+    ]
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Satzmelodie",
+  "explanation": "Statements and W-questions fall at the end ↘; yes/no questions rise ↗. Lists rise before each comma and fall at the end.",
+  "items": [
+   {
+    "de": "Na ja …",
+    "note": "lang, fallend"
+   },
+   {
+    "de": "Na ja, geht so.",
+    "note": "fallend"
+   },
+   {
+    "de": "Na ja, nicht so schlimm.",
+    "note": "freundlich, fallend"
+   },
+   {
+    "de": "Na ja?",
+    "note": "steigend: Wirklich?"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wie war's?",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Lukas",
+     "text": "Wie war dein Wochenende?"
+    },
+    {
+     "speaker": "Hanna",
+     "text": "Na ja, geht so. Es hat die ganze Zeit geregnet."
+    },
+    {
+     "speaker": "Lukas",
+     "text": "Na ja, was will man machen?"
+    },
+    {
+     "speaker": "Hanna",
+     "text": "Eben. Nächstes Wochenende wird bestimmt besser."
+    }
+   ]
+  },
+  {
+   "title": "Zu spät",
+   "context": "Vor dem Kino. / Outside the cinema.",
+   "lines": [
+    {
+     "speaker": "Ben",
+     "text": "Entschuldigung, ich bin zehn Minuten zu spät!"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Na ja, nicht so schlimm. Der Film hat noch nicht angefangen."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Hast du schon Karten?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Ja – weder Popcorn noch Getränke, aber Karten!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Besuch haben",
+     "to have a visitor"
+    ],
+    [
+     "dazwischen",
+     "in between"
+    ],
+    [
+     "Ausrufewort",
+     "exclamation word"
+    ],
+    [
+     "Stimmung",
+     "mood"
+    ],
+    [
+     "Zweifel",
+     "doubt"
+    ],
+    [
+     "zustimmen",
+     "to agree"
+    ],
+    [
+     "ablehnen",
+     "to reject"
+    ],
+    [
+     "Aussage",
+     "statement"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Gegenargument“ in diesem Satz? „ein Gegenargument“",
+     "options": [
+      "to agree",
+      "counter-argument",
+      "mood"
+     ],
+     "answer": 1,
+     "explain": "counter-argument",
+     "t": 140
+    },
+    {
+     "q": "Was bedeutet „abwägen“ in diesem Satz? „Man wägt ab.“",
+     "options": [
+      "exclamation word",
+      "mood",
+      "to weigh up"
+     ],
+     "answer": 2,
+     "explain": "to weigh up",
+     "t": 182
+    },
+    {
+     "q": "Was bedeutet „Geste“ in diesem Satz? „mit einer Geste auszudrücken“",
+     "options": [
+      "exclamation word",
+      "to reject",
+      "gesture"
+     ],
+     "answer": 2,
+     "explain": "gesture",
+     "t": 193
+    },
+    {
+     "q": "Was bedeutet „mit den Schultern zucken“ in diesem Satz? „mit den Schultern zucken“",
+     "options": [
+      "to agree",
+      "to reject",
+      "to shrug"
+     ],
+     "answer": 2,
+     "explain": "to shrug",
+     "t": 193
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "„Na ja“ bedeutet immer Ja.",
+     "answer": false,
+     "explain": "„Es ist nicht Ja, es ist nicht Nein.“",
+     "t": 35
+    },
+    {
+     "q": "Mit „na ja“ stimmt man nicht wirklich zu.",
+     "answer": true,
+     "explain": "„… dass er nicht wirklich zustimmt …“",
+     "t": 96
+    },
+    {
+     "q": "„Na ja“ ist eine Interjektion.",
+     "answer": true,
+     "explain": "„„Na ja“ ist eine Interjektion …“",
+     "t": 77
+    },
+    {
+     "q": "Der Gast hat keine netten Leute kennengelernt.",
+     "answer": false,
+     "explain": "„… ich habe viele nette Leute kennengelernt …“",
+     "t": 237
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "so etwas ___",
+     "answers": [
+      "dazwischen"
+     ],
+     "explain": "dazwischen – in between",
+     "t": 35
+    },
+    {
+     "q": "also ein ___",
+     "answers": [
+      "Ausrufewort"
+     ],
+     "explain": "Ausrufewort – exclamation word",
+     "t": 77
+    },
+    {
+     "q": "kann man eine ___ ausdrücken",
+     "answers": [
+      "Stimmung"
+     ],
+     "explain": "Stimmung – mood",
+     "t": 77
+    },
+    {
+     "q": "drückt man mit „na ja“ ___ aus",
+     "answers": [
+      "Zweifel"
+     ],
+     "explain": "Zweifel – doubt",
+     "t": 77
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "dass er nicht wirklich ___",
+     "answers": [
+      "zustimmt"
+     ],
+     "explain": "zustimmen – to agree",
+     "t": 96
+    },
+    {
+     "q": "auch nicht komplett ___",
+     "answers": [
+      "ablehnt"
+     ],
+     "explain": "ablehnen – to reject",
+     "t": 96
+    },
+    {
+     "q": "die ___",
+     "answers": [
+      "Aussage"
+     ],
+     "explain": "Aussage – statement",
+     "t": 96
+    },
+    {
+     "q": "Wenn man etwas ___ ausdrücken möchte.",
+     "answers": [
+      "vage"
+     ],
+     "explain": "vage – vague",
+     "t": 121
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Er ___ seine Kritik. (relativieren)",
+     "answers": [
+      "relativiert"
+     ],
+     "explain": "relativieren – to put into perspective, to qualify"
+    },
+    {
+     "q": "Hast du ein ___? (Gegenargument)",
+     "answers": [
+      "Gegenargument"
+     ],
+     "explain": "Gegenargument – counter-argument"
+    },
+    {
+     "q": "Das war eine nette ___. (Geste)",
+     "answers": [
+      "Geste"
+     ],
+     "explain": "Geste – gesture"
+    },
+    {
+     "q": "Die Wahrheit liegt irgendwo ___. (dazwischen)",
+     "answers": [
+      "dazwischen"
+     ],
+     "explain": "dazwischen – in between"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "kann sehr",
+      "gut singen.",
+      "– Ich"
+     ],
+     "answer": "– Ich kann sehr gut singen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "so viel",
+      "wie: Es",
+      "ist okay.",
+      "Das bedeutet"
+     ],
+     "answer": "Das bedeutet so viel wie: Es ist okay.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Kann man",
+      "man nicht.",
+      "machen, muss"
+     ],
+     "answer": "Kann man machen, muss man nicht.",
+     "alt": []
+    },
+    {
+     "words": [
+      "etwas dazwischen.",
+      "Ja, so",
+      "Nicht Nein",
+      "und nicht"
+     ],
+     "answer": "Nicht Nein und nicht Ja, so etwas dazwischen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Das war eine nette ___.",
+     "options": [
+      "Ausrufewort",
+      "Geste",
+      "Gegenargument"
+     ],
+     "answer": 1,
+     "explain": "Geste – gesture"
+    },
+    {
+     "q": "Hast du ein ___?",
+     "options": [
+      "relativieren",
+      "Gegenargument",
+      "Stimmung"
+     ],
+     "answer": 1,
+     "explain": "Gegenargument – counter-argument"
+    },
+    {
+     "q": "Er ___ seine Kritik.",
+     "options": [
+      "dazwischen",
+      "relativiert",
+      "Stimmung"
+     ],
+     "answer": 1,
+     "explain": "relativieren – to put into perspective, to qualify"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Schreiben Sie fünf kurze Mini-Dialoge, in denen jemand mit „na ja“ antwortet. Was bedeutet „na ja“ jeweils (Zweifel, geht so, Verzeihen, Resignation)?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was bedeutet „na ja“?"
+    }
+   ],
+   "model": "1) „Ist das Restaurant gut?“ – „Na ja, das Essen ist okay, aber teuer.“ (Einschränkung) 2) „Ich bin der beste Fußballer der Welt!“ – „Na ja …“ (Zweifel) 3) „Wie geht's?“ – „Na ja, geht so.“ (weder gut noch schlecht) 4) „Sorry, ich habe dein Buch vergessen.“ – „Na ja, nicht so schlimm.“ (Verzeihen) 5) „Es regnet schon wieder.“ – „Na ja, was will man machen?“ (Resignation)"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Benutzen Sie diese Woche „na ja“ in einem Gespräch auf Deutsch – und achten Sie auf die Reaktion Ihres Gesprächspartners.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Na ja, …",
+   "Na ja, aber …",
+   "Na ja, geht so.",
+   "Weder … noch …",
+   "Na ja, was will man machen?"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to have a visitor“ auf Deutsch?",
+    "a": "Besuch haben"
+   },
+   {
+    "q": "Wie sagt man „in between“ auf Deutsch?",
+    "a": "dazwischen"
+   },
+   {
+    "q": "Wie sagt man „mood“ auf Deutsch?",
+    "a": "Stimmung"
+   },
+   {
+    "q": "Wie sagt man „doubt“ auf Deutsch?",
+    "a": "Zweifel"
+   },
+   {
+    "q": "Wie sagt man „to agree“ auf Deutsch?",
+    "a": "zustimmen"
+   },
+   {
+    "q": "Wie sagt man „to reject“ auf Deutsch?",
+    "a": "ablehnen"
+   }
+  ],
+  "can_do": [
+   "I understand the meanings of 'na ja'.",
+   "I express doubt politely.",
+   "I qualify a statement.",
+   "I use weder … noch."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wann sagen Sie „na ja“?",
+   "Wie drücken Sie in Ihrer Sprache Zweifel aus?",
+   "Welche Geste passt zu „na ja“?",
+   "Kennen Sie andere Wörter wie „na ja“?"
+  ]
+ },
+ "culture_note": {
+  "title": "Na ja, tja, jein",
+  "text": "German has several small words for 'something in between': 'na ja' (doubt, so-so), 'tja' (resignation: 'well, what can you do?'), 'jein' (yes and no) and 'geht so' (so-so). They are very typical of spoken German and are often accompanied by a shrug. In writing, both 'na ja' and 'naja' are common; the official spelling is 'na ja'."
+ }
+}
