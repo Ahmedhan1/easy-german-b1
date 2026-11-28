@@ -5083,5 +5083,56 @@
    }
   ],
   "first_ep": 68
+ },
+ "als_wenn_vergangenheit": {
+  "title_de": "als oder wenn? Zeitangaben in der Vergangenheit",
+  "title_en": "als or wenn? Time clauses in the past",
+  "level_note": null,
+  "explanation": "als is used for a single event or period in the past: Als ich über die Ziellinie gelaufen bin, … / Als meine Tochter zur Welt kam, … wenn is used for repeated events (whenever) and for the present/future: Wenn ich Geburtstag habe, … / Immer wenn wir uns trafen, … The verb goes to the end in both. When the als-clause comes first, the main clause starts with the verb: Als ich den Hund bekommen habe, war ich glücklich.",
+  "table": {
+   "head": [
+    "Konjunktion",
+    "Verwendung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "als",
+     "einmal, Vergangenheit",
+     "Als ich in Sizilien war, …"
+    ],
+    [
+     "wenn",
+     "immer wieder (Vergangenheit)",
+     "Wenn wir Ferien hatten, …"
+    ],
+    [
+     "wenn",
+     "Gegenwart / Zukunft",
+     "Wenn man Single ist, …"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Als ich 18 war, bin ich nach Mexiko gegangen.",
+   "Wenn wir im Sommer in Italien waren, haben wir immer Eis gegessen.",
+   "Als ich die Prüfung bestanden habe, habe ich gefeiert."
+  ],
+  "pitfall": "One single moment in the past = als. Never: 'Wenn ich 18 war …'.",
+  "quick_check": [
+   {
+    "q": "___ ich klein war, hatte ich einen Hund.",
+    "a": "Als"
+   },
+   {
+    "q": "___ ich Zeit habe, gehe ich laufen.",
+    "a": "Wenn"
+   },
+   {
+    "q": "___ meine Tochter zur Welt kam, war ich glücklich.",
+    "a": "Als"
+   }
+  ],
+  "first_ep": 69
  }
 }

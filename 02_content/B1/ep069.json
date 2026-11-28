@@ -1,0 +1,1819 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 69,
+ "video_id": "HDhaOtDR4ZA",
+ "video_title": "The most beautiful Moment in Life | Easy German 38",
+ "duration_s": 448,
+ "title_de": "Der glücklichste Moment",
+ "title_en": "The happiest moment in life",
+ "hook": "A scooter ride through the mountains of Sicily, crossing the finish line of the New York Marathon in tears, the first day with a new dog, the birth of a child, a year in Mexico and the opening of one's own practice – Berliners share the happiest moments of their lives.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann von einem glücklichen Moment erzählen.",
+   "en": "I can tell about a happy moment."
+  },
+  {
+   "de": "Ich kann als und wenn richtig verwenden.",
+   "en": "I can use als and wenn correctly."
+  },
+  {
+   "de": "Ich kann Gefühle beschreiben.",
+   "en": "I can describe feelings."
+  },
+  {
+   "de": "Ich kann über Familie und wichtige Ereignisse sprechen.",
+   "en": "I can talk about family and important events."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "von Erlebnissen erzählen",
+   "Gefühle beschreiben",
+   "nachfragen"
+  ],
+  "wortschatz": [
+   "Gefühle",
+   "Familie",
+   "Erfolg und Sport"
+  ],
+  "grammatik": [
+   "der glücklichste Moment",
+   "als oder wenn?",
+   "Erzählen in der Vergangenheit"
+  ],
+  "aussprache": [
+   "Gefühle betonen"
+  ],
+  "landeskunde": "Der Berlin-Marathon und Volksläufe",
+  "film": "The most beautiful moment in life"
+ },
+ "meet_episode": {
+  "intro": "An early Berlin episode with a big question: what was the happiest moment of your life? The answers range from funny to very moving.",
+  "speakers": [],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What was the happiest moment in your life?",
+   "Do you remember your first day at school?",
+   "What is a moment you will never forget?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Which answer is very common?",
+     "options": [
+      "The birth of a child",
+      "Winning money",
+      "A new car"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which sporting event is mentioned?",
+     "options": [
+      "The New York Marathon",
+      "The Olympics",
+      "A football final"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which animal plays a role?",
+     "options": [
+      "A dog",
+      "A cat",
+      "A horse"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What did Person 1 feel on the scooter in Sicily?",
+     "options": [
+      "Freedom",
+      "Fear",
+      "Tiredness"
+     ],
+     "answer": 0,
+     "t": 30
+    },
+    {
+     "q": "What was Person 3's marathon time?",
+     "options": [
+      "4 hours 2 minutes",
+      "3 hours",
+      "5 hours 30 minutes"
+     ],
+     "answer": 0,
+     "t": 70
+    },
+    {
+     "q": "When did the two friends (Persons 4 and 5) meet?",
+     "options": [
+      "In year 7 at school",
+      "At university",
+      "On holiday"
+     ],
+     "answer": 0,
+     "t": 77
+    },
+    {
+     "q": "Why is a dog good for singles, according to Person 7?",
+     "options": [
+      "You get talking to other dog owners",
+      "Dogs are good listeners",
+      "You stay at home more"
+     ],
+     "answer": 0,
+     "t": 152
+    },
+    {
+     "q": "What did Person 17 open?",
+     "options": [
+      "A physiotherapy practice",
+      "A café",
+      "A shop"
+     ],
+     "answer": 0,
+     "t": 364
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Guten Tag, liebe Easy-German-Gemeinde! Wir sind wieder in Berlin, wo ich lebe, und heute haben wir uns überlegt: Fragen wir die Leute, was eigentlich der glücklichste Moment in ihrem Leben war. Mal schauen, ob sie darauf eine Antwort haben."
+  },
+  {
+   "id": "s002",
+   "t": 19,
+   "speaker": "Interview",
+   "text": "Was war der glücklichste Moment in deinem Leben?"
+  },
+  {
+   "id": "s003",
+   "t": 21,
+   "speaker": "Person 1",
+   "text": "Oh, ich glaube, als ich in Sizilien auf so einem Roller saß und durch die Berge gefahren bin."
+  },
+  {
+   "id": "s004",
+   "t": 26,
+   "speaker": "Interview",
+   "text": "Kannst du das Bild noch ein bisschen weiter ausschmücken für mich?"
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Person 1",
+   "text": "Es war Freiheit. Man saß auf dem Roller, die Haare sind so weggeflogen, und man ist so losgefahren. Und das tolle Wetter, und alles war schön.",
+   "flag": "unclear",
+   "note": "ASR: 'ne ich nicht mehr ein war Freiheit irgendwas was so man s auf dem Roller'"
+  },
+  {
+   "id": "s006",
+   "t": 39,
+   "speaker": "Person 2",
+   "text": "Ja, vermutlich die Geburt, ne? Aber da kann man sich schlecht dran erinnern, ne?"
+  },
+  {
+   "id": "s007",
+   "t": 55,
+   "speaker": "Person 3",
+   "text": "Als ich über die Ziellinie gelaufen bin, beim New-York-Marathon. Über mir der Hubschrauber, ich hörte „New York, New York“, und ich wusste: Ich bin jetzt dabei. Und mir sind die Tränen übers Gesicht gelaufen. Das war richtig toll.",
+   "flag": "unclear",
+   "note": "ASR: 'als ich über die ge leef … wir sind gerade die trainen üers Gesicht gelaufen'"
+  },
+  {
+   "id": "s008",
+   "t": 69,
+   "speaker": "Interview",
+   "text": "Welche Zeit bist du gelaufen?"
+  },
+  {
+   "id": "s009",
+   "t": 70,
+   "speaker": "Person 3",
+   "text": "4 Stunden und 2 Minuten."
+  },
+  {
+   "id": "s010",
+   "t": 72,
+   "speaker": "Interview",
+   "text": "Nicht schlecht!"
+  },
+  {
+   "id": "s011",
+   "t": 73,
+   "speaker": "Person 3",
+   "text": "Das war mein erster. Insofern war es okay."
+  },
+  {
+   "id": "s012",
+   "t": 75,
+   "speaker": "Person 4",
+   "text": "Als du mich getroffen hast!"
+  },
+  {
+   "id": "s013",
+   "t": 77,
+   "speaker": "Person 5",
+   "text": "Ja, ganz genau. In der siebten Klasse haben wir uns getroffen."
+  },
+  {
+   "id": "s014",
+   "t": 80,
+   "speaker": "Interview",
+   "text": "Echt? In der siebten Klasse? Und könnt ihr euch noch daran erinnern, wie das war?"
+  },
+  {
+   "id": "s015",
+   "t": 85,
+   "speaker": "Person 5",
+   "text": "Ja, sie hatte eine Mickymaus um den Hals. Ja, war witzig. Wir haben uns nicht gemocht am Anfang, aber jetzt sind wir die dicksten Freundinnen.",
+   "flag": "unclear",
+   "note": "ASR: 'siete mickeymaus halst rum'"
+  },
+  {
+   "id": "s016",
+   "t": 93,
+   "speaker": "Person 6",
+   "text": "Die Aufnahme an der Akademie für Darstellende Künste."
+  },
+  {
+   "id": "s017",
+   "t": 97,
+   "speaker": "Interview",
+   "text": "Wie war da der Bewerbungsprozess?"
+  },
+  {
+   "id": "s018",
+   "t": 100,
+   "speaker": "Person 6",
+   "text": "Ja, das dauerte sieben Tage lang. Also, ja, war sehr schwer."
+  },
+  {
+   "id": "s019",
+   "t": 106,
+   "speaker": "Person 3",
+   "text": "Ein Marathon ist richtig viel Engagement, und es lohnt sich. Aber ich kann das nur, wenn ich in der Stadt bin, wo ich schon immer davon geträumt habe, und deswegen kam nur New York infrage. Ich hätte das jetzt nicht in Hamburg oder Frankfurt gekonnt, da hätte mir die Motivation gefehlt.",
+   "flag": "unclear",
+   "note": "ASR: 'in Hamburg oder Frank Ken da hte mir'"
+  },
+  {
+   "id": "s020",
+   "t": 122,
+   "speaker": "Interview",
+   "text": "Was ist der glücklichste Tag in deinem Leben gewesen, bis jetzt?"
+  },
+  {
+   "id": "s021",
+   "t": 130,
+   "speaker": "Person 7",
+   "text": "Letztes Jahr, als ich mir den Wunsch erfüllt habe, meinen ersten Hund zu holen."
+  },
+  {
+   "id": "s022",
+   "t": 136,
+   "speaker": "Interview",
+   "text": "Echt?"
+  },
+  {
+   "id": "s023",
+   "t": 138,
+   "speaker": "Person 7",
+   "text": "Also der glücklichste Moment in meinem Leben: als ich den Hund bekommen habe. Das war am 4. September, und das war morgens, 10:30 Uhr.",
+   "flag": "unclear",
+   "note": "Year unclear in the captions"
+  },
+  {
+   "id": "s024",
+   "t": 152,
+   "speaker": "Person 7",
+   "text": "Also, es ist, wenn man Single ist, glaube ich, die beste Flirtbörse."
+  },
+  {
+   "id": "s025",
+   "t": 158,
+   "speaker": "Interview",
+   "text": "Echt? Aber wie läuft denn das dann praktisch ab? Also, wie führt ein Hund zu einem Date?"
+  },
+  {
+   "id": "s026",
+   "t": 164,
+   "speaker": "Person 7",
+   "text": "Mein Hund rennt zu einem anderen Hund hin, die haben Spaß, dann kommt man ins Gespräch mit dem Besitzer. Und wenn der dann hoffentlich nicht schon vergeben ist, hat man Chancen, sich wiederzusehen, weil man sich ja wegen dem Hund noch mal wiedersieht.",
+   "flag": "unclear",
+   "note": "Part of the sentence shortened"
+  },
+  {
+   "id": "s027",
+   "t": 176,
+   "speaker": "Interview",
+   "text": "Was war der schönste Moment in Ihrem Leben?"
+  },
+  {
+   "id": "s028",
+   "t": 179,
+   "speaker": "Person 8",
+   "text": "Geboren zu werden."
+  },
+  {
+   "id": "s029",
+   "t": 180,
+   "speaker": "Interview",
+   "text": "Können Sie sich da noch dran erinnern, an diesen Moment? Das können doch nur richtig krasse Buddhisten, dachte ich. Sind Sie Buddhist?"
+  },
+  {
+   "id": "s030",
+   "t": 188,
+   "speaker": "Person 8",
+   "text": "Nein, nein."
+  },
+  {
+   "id": "s031",
+   "t": 188,
+   "speaker": "Interview",
+   "text": "Aber Sie erinnern sich an die Geburt? Und wie war das? Beschreiben Sie mal! Das ist doch schmerzhaft, oder nicht?"
+  },
+  {
+   "id": "s032",
+   "t": 194,
+   "speaker": "Person 8",
+   "text": "Nicht für mich. Ich kam ja raus."
+  },
+  {
+   "id": "s033",
+   "t": 196,
+   "speaker": "Interview",
+   "text": "Was war, wenn ihr mal so zurückdenkt, einer der glücklichsten Momente, die ihr zusammen verbracht habt in eurer Freundschaft?"
+  },
+  {
+   "id": "s034",
+   "t": 202,
+   "speaker": "Person 9",
+   "text": "Also ich finde: als sie das Kind gekriegt hat. Sie ist jetzt schon Mama."
+  },
+  {
+   "id": "s035",
+   "t": 207,
+   "speaker": "Person 10",
+   "text": "Ja, bei mir ist es so. Und das haben wir auch zusammen durchgemacht."
+  },
+  {
+   "id": "s036",
+   "t": 214,
+   "speaker": "Person 11",
+   "text": "Der glücklichste Moment in meinem Leben: als meine Tochter zur Welt kam."
+  },
+  {
+   "id": "s037",
+   "t": 220,
+   "speaker": "Interview",
+   "text": "Wie war das? Beschreiben Sie mal!"
+  },
+  {
+   "id": "s038",
+   "t": 223,
+   "speaker": "Person 11",
+   "text": "Na ja, sie kam halt auf die Welt, im Krankenhaus."
+  },
+  {
+   "id": "s039",
+   "t": 228,
+   "speaker": "Person 12",
+   "text": "Die Geburt meiner Kinder."
+  },
+  {
+   "id": "s040",
+   "t": 231,
+   "speaker": "Interview",
+   "text": "Das sagen irgendwie alle Mütter. Also nicht die Geburt an sich, aber der Moment danach."
+  },
+  {
+   "id": "s041",
+   "t": 236,
+   "speaker": "Person 12",
+   "text": "Ich vermute, dass die Frauen einfach erleichtert sind, dass alles gut gegangen ist. Die Babys sind geboren, und man ist erst mal beruhigt. Dass man es überlebt hat, dass es vorbei ist, dass das Kind da ist, dass die Schwangerschaft endlich vorbei ist. Und das kleine, süße Wesen, das zwar jetzt nervt, aber …"
+  },
+  {
+   "id": "s042",
+   "t": 256,
+   "speaker": "Person 13",
+   "text": "Oh, das war ziemlich anstrengend. Also meine Frau war eine Woche lang im Krankenhaus gewesen, und endlich hatte sie Wehen bekommen, also nach fünf Tagen. Und da kam sie dann durch Kaiserschnitt, und ist schön munter und gedeiht. Also das war schon ein Erlebnis.",
+   "flag": "unclear",
+   "note": "ASR: 'hatte sie wenne bekommen … schön munter und Gedeih'"
+  },
+  {
+   "id": "s043",
+   "t": 277,
+   "speaker": "Interview",
+   "text": "Und wie alt ist sie jetzt?"
+  },
+  {
+   "id": "s044",
+   "t": 279,
+   "speaker": "Person 13",
+   "text": "Zweieinhalb Monate."
+  },
+  {
+   "id": "s045",
+   "t": 280,
+   "speaker": "Person 14",
+   "text": "Danach ist einfach ein neuer Mensch auf die Welt gekommen, und ich fand das einfach so, dass es wie ein Wunder ist, dass so was geht."
+  },
+  {
+   "id": "s046",
+   "t": 292,
+   "speaker": "Person 15",
+   "text": "Ich hatte Geburtstag, und da waren wir in so einem Freizeitpark. Da gab's noch eine Schlangenrutsche. Die gibt's nicht mehr, da wurde was Neues gebaut. Aber da runterzurutschen, das war der schönste Moment.",
+   "flag": "unclear",
+   "note": "Child's answer, partly unclear and shortened"
+  },
+  {
+   "id": "s047",
+   "t": 323,
+   "speaker": "Person 16",
+   "text": "Vielleicht mein Jahr in Mexiko, zum Beispiel."
+  },
+  {
+   "id": "s048",
+   "t": 325,
+   "speaker": "Interview",
+   "text": "Ich war auch ein Jahr in Mexiko!"
+  },
+  {
+   "id": "s049",
+   "t": 329,
+   "speaker": "Person 16",
+   "text": "Ach echt? Lustig!"
+  },
+  {
+   "id": "s050",
+   "t": 341,
+   "speaker": "Interview",
+   "text": "Was hast du in Puebla gemacht?"
+  },
+  {
+   "id": "s051",
+   "t": 343,
+   "speaker": "Person 16",
+   "text": "Ich habe gearbeitet, in einem Waisenhaus. Ich war nach dem Abi da, also schon vor zehn Jahren.",
+   "flag": "unclear",
+   "note": "ASR: 'in weißenus' – probably Waisenhaus"
+  },
+  {
+   "id": "s052",
+   "t": 347,
+   "speaker": "Interview",
+   "text": "Krass, das hat sich bestimmt sehr geändert seitdem."
+  },
+  {
+   "id": "s053",
+   "t": 349,
+   "speaker": "Person 16",
+   "text": "Ja, ja. Ich war jetzt gerade im Sommer da, und es hat sich geändert."
+  },
+  {
+   "id": "s054",
+   "t": 359,
+   "speaker": "Person 17",
+   "text": "Meine Praxiseröffnung."
+  },
+  {
+   "id": "s055",
+   "t": 360,
+   "speaker": "Interview",
+   "text": "Was hast du denn eröffnet für eine Praxis?"
+  },
+  {
+   "id": "s056",
+   "t": 364,
+   "speaker": "Person 17",
+   "text": "Physiotherapiepraxis."
+  },
+  {
+   "id": "s057",
+   "t": 364,
+   "speaker": "Interview",
+   "text": "Deine eigene, sozusagen?"
+  },
+  {
+   "id": "s058",
+   "t": 366,
+   "speaker": "Person 17",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s059",
+   "t": 367,
+   "speaker": "Interview",
+   "text": "Und wie war da die Eröffnung?"
+  },
+  {
+   "id": "s060",
+   "t": 371,
+   "speaker": "Person 17",
+   "text": "Ja, wir haben gefeiert, wir haben alle möglichen Leute eingeladen, und dann haben wir eine schöne, große Party gemacht."
+  },
+  {
+   "id": "s061",
+   "t": 383,
+   "speaker": "Interview",
+   "text": "Gab es Luftballons?"
+  },
+  {
+   "id": "s062",
+   "t": 385,
+   "speaker": "Person 17",
+   "text": "Ja, gab's auch."
+  },
+  {
+   "id": "s063",
+   "t": 387,
+   "speaker": "Person 18",
+   "text": "Freunde, die es heute noch gibt, ne? Rein von der Erinnerung: die Jugend, alte Freundschaften. Das ist immer ein gutes Gefühl."
+  },
+  {
+   "id": "s064",
+   "t": 426,
+   "speaker": "Person 19",
+   "text": "An Feiertagen ist alles irgendwie schön."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Early Berlin episode with weak auto-generated captions; unclear passages flagged or shortened, nothing invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 36,
+   "asr": "das geile Wetter",
+   "edited": "das tolle Wetter",
+   "reason": "Colloquial word softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 46,
+   "asr": "ja und seitdem der erste Sex das erste mal mit meinem Freund",
+   "edited": "(omitted)",
+   "reason": "Intimate answer omitted from the learning text",
+   "confidence": "high"
+  },
+  {
+   "t": 63,
+   "asr": "war richtig geil",
+   "edited": "Das war richtig toll",
+   "reason": "Colloquial word softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 166,
+   "asr": "wenn der dann hoffentlich auch nicht schwul ist oder schon vergeben",
+   "edited": "wenn der dann hoffentlich nicht schon vergeben ist",
+   "reason": "Sentence shortened",
+   "confidence": "medium"
+  },
+  {
+   "t": 329,
+   "asr": "nee ich habe schon direkt in puebl gewohnt aber meine Frau er ist Mexikaner er kommt gerade aus Hamburg zu Besuch … ich hab da studiert an der A",
+   "edited": "(omitted)",
+   "reason": "Confused side conversation shortened",
+   "confidence": "low"
+  },
+  {
+   "t": 345,
+   "asr": "sau geändert",
+   "edited": "sehr geändert",
+   "reason": "Colloquial word softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 354,
+   "asr": "warst du auch mal ein schululla … Partymeile",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 397,
+   "asr": "was sind noch so die Pläne … schmeiß von dar Süßigkeiten oder Geld",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage during music",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Gemeinde",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gemeinden",
+   "en": "community",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "liebe Easy-German-Gemeinde",
+    "t": 0
+   },
+   "example_new": "Die Gemeinde trifft sich jeden Sonntag."
+  },
+  {
+   "id": "v02",
+   "de": "glücklich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "happy",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Was war der glücklichste Moment in deinem Leben?",
+    "t": 19
+   },
+   "example_new": "Ich bin sehr glücklich mit meiner Arbeit.",
+   "note": "das Glück"
+  },
+  {
+   "id": "v03",
+   "de": "Roller",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Roller",
+   "en": "scooter",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "als ich in Sizilien auf so einem Roller saß",
+    "t": 21
+   },
+   "example_new": "Mit dem Roller fahren wir zum Strand."
+  },
+  {
+   "id": "v04",
+   "de": "ausschmücken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to embellish, to describe in detail",
+   "level": "extra",
+   "group": "Erzählen",
+   "example_video": {
+    "text": "Kannst du das Bild noch ein bisschen weiter ausschmücken für mich?",
+    "t": 26
+   },
+   "example_new": "Er schmückt seine Geschichten gern aus.",
+   "forms": "schmückt aus – hat ausgeschmückt"
+  },
+  {
+   "id": "v05",
+   "de": "Freiheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "freedom",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Es war Freiheit.",
+    "t": 30
+   },
+   "example_new": "Auf Reisen spüre ich Freiheit.",
+   "note": "frei"
+  },
+  {
+   "id": "v06",
+   "de": "Geburt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Geburten",
+   "en": "birth",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Ja, vermutlich die Geburt, ne?",
+    "t": 39
+   },
+   "example_new": "Die Geburt meiner Tochter war der schönste Tag.",
+   "note": "geboren werden"
+  },
+  {
+   "id": "v07",
+   "de": "sich erinnern an",
+   "pos": "Verb, reflexiv + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to remember",
+   "level": "core",
+   "group": "Erzählen",
+   "example_video": {
+    "text": "Aber da kann man sich schlecht dran erinnern, ne?",
+    "t": 39
+   },
+   "example_new": "Erinnerst du dich an unseren ersten Urlaub?",
+   "forms": "erinnert sich – hat sich erinnert",
+   "note": "die Erinnerung"
+  },
+  {
+   "id": "v08",
+   "de": "Ziellinie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ziellinien",
+   "en": "finish line",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "Als ich über die Ziellinie gelaufen bin",
+    "t": 55
+   },
+   "example_new": "Kurz vor der Ziellinie war ich sehr müde."
+  },
+  {
+   "id": "v09",
+   "de": "Hubschrauber",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hubschrauber",
+   "en": "helicopter",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "Über mir der Hubschrauber",
+    "t": 55
+   },
+   "example_new": "Ein Hubschrauber fliegt über die Stadt."
+  },
+  {
+   "id": "v10",
+   "de": "Träne",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tränen",
+   "en": "tear",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und mir sind die Tränen übers Gesicht gelaufen.",
+    "t": 55
+   },
+   "example_new": "Sie hatte Tränen in den Augen."
+  },
+  {
+   "id": "v11",
+   "de": "Aufnahme",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Aufnahmen",
+   "en": "admission; recording",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "Die Aufnahme an der Akademie für Darstellende Künste.",
+    "t": 93
+   },
+   "example_new": "Die Aufnahmeprüfung war schwer.",
+   "note": "aufnehmen"
+  },
+  {
+   "id": "v12",
+   "de": "Bewerbungsprozess",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bewerbungsprozesse",
+   "en": "application process",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "Wie war da der Bewerbungsprozess?",
+    "t": 97
+   },
+   "example_new": "Der Bewerbungsprozess dauert drei Monate.",
+   "note": "sich bewerben"
+  },
+  {
+   "id": "v13",
+   "de": "Engagement",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Engagements",
+   "en": "commitment",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "Ein Marathon ist richtig viel Engagement",
+    "t": 106
+   },
+   "example_new": "Danke für Ihr Engagement!",
+   "note": "französische Aussprache: [ɑ̃ɡaʒəˈmɑ̃ː]"
+  },
+  {
+   "id": "v14",
+   "de": "sich lohnen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to be worth it",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "und es lohnt sich",
+    "t": 106
+   },
+   "example_new": "Der Besuch im Museum lohnt sich.",
+   "forms": "lohnt sich – hat sich gelohnt"
+  },
+  {
+   "id": "v15",
+   "de": "infrage kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be an option",
+   "level": "expression",
+   "group": "Erzählen",
+   "example_video": {
+    "text": "und deswegen kam nur New York infrage",
+    "t": 106
+   },
+   "example_new": "Ein Umzug kommt für mich nicht infrage."
+  },
+  {
+   "id": "v16",
+   "de": "sich einen Wunsch erfüllen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to fulfil a wish",
+   "level": "expression",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "als ich mir den Wunsch erfüllt habe, meinen ersten Hund zu holen",
+    "t": 130
+   },
+   "example_new": "Mit der Reise habe ich mir einen Wunsch erfüllt."
+  },
+  {
+   "id": "v17",
+   "de": "Besitzer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Besitzer",
+   "en": "owner",
+   "level": "core",
+   "group": "Tiere",
+   "example_video": {
+    "text": "dann kommt man ins Gespräch mit dem Besitzer",
+    "t": 164
+   },
+   "example_new": "Der Besitzer des Hundes ist sehr nett.",
+   "note": "besitzen"
+  },
+  {
+   "id": "v18",
+   "de": "vergeben sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be taken (in a relationship)",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "wenn der dann hoffentlich nicht schon vergeben ist",
+    "t": 164
+   },
+   "example_new": "Sorry, ich bin schon vergeben."
+  },
+  {
+   "id": "v19",
+   "de": "schmerzhaft",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "painful",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Das ist doch schmerzhaft, oder nicht?",
+    "t": 188
+   },
+   "example_new": "Die Behandlung war schmerzhaft.",
+   "note": "der Schmerz"
+  },
+  {
+   "id": "v20",
+   "de": "durchmachen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to go through",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Und das haben wir auch zusammen durchgemacht.",
+    "t": 207
+   },
+   "example_new": "Sie hat viel durchgemacht.",
+   "forms": "macht durch – hat durchgemacht"
+  },
+  {
+   "id": "v21",
+   "de": "zur Welt kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be born",
+   "level": "expression",
+   "group": "Familie",
+   "example_video": {
+    "text": "als meine Tochter zur Welt kam",
+    "t": 214
+   },
+   "example_new": "Unser Sohn kam im Mai zur Welt."
+  },
+  {
+   "id": "v22",
+   "de": "erleichtert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relieved",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass die Frauen einfach erleichtert sind",
+    "t": 236
+   },
+   "example_new": "Ich bin erleichtert, dass alles gut gegangen ist.",
+   "note": "die Erleichterung"
+  },
+  {
+   "id": "v23",
+   "de": "Schwangerschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schwangerschaften",
+   "en": "pregnancy",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "dass die Schwangerschaft endlich vorbei ist",
+    "t": 236
+   },
+   "example_new": "Die Schwangerschaft dauert neun Monate.",
+   "note": "schwanger"
+  },
+  {
+   "id": "v24",
+   "de": "anstrengend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "exhausting, strenuous",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Oh, das war ziemlich anstrengend.",
+    "t": 256
+   },
+   "example_new": "Der Tag war sehr anstrengend."
+  },
+  {
+   "id": "v25",
+   "de": "Erlebnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Erlebnisse",
+   "en": "experience",
+   "level": "core",
+   "group": "Erzählen",
+   "example_video": {
+    "text": "Also das war schon ein Erlebnis.",
+    "t": 256
+   },
+   "example_new": "Die Reise war ein tolles Erlebnis.",
+   "note": "erleben"
+  },
+  {
+   "id": "v26",
+   "de": "Wunder",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Wunder",
+   "en": "miracle, wonder",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass es wie ein Wunder ist",
+    "t": 280
+   },
+   "example_new": "Es ist ein Wunder, dass du pünktlich bist!"
+  },
+  {
+   "id": "v27",
+   "de": "Waisenhaus",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Waisenhäuser",
+   "en": "orphanage",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe gearbeitet, in einem Waisenhaus.",
+    "t": 343
+   },
+   "example_new": "Sie hat ein Jahr in einem Waisenhaus geholfen."
+  },
+  {
+   "id": "v28",
+   "de": "eröffnen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to open (a business)",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "Was hast du denn eröffnet für eine Praxis?",
+    "t": 360
+   },
+   "example_new": "Sie hat ein Café eröffnet.",
+   "forms": "eröffnet – hat eröffnet",
+   "note": "die Eröffnung"
+  }
+ ],
+ "vocab_map": {
+  "title": "Glückliche Momente",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "glücklich",
+     "die Freiheit",
+     "die Träne",
+     "schmerzhaft",
+     "erleichtert",
+     "anstrengend",
+     "das Wunder"
+    ]
+   },
+   {
+    "label": "Familie und Beziehungen",
+    "items": [
+     "die Geburt",
+     "zur Welt kommen",
+     "die Schwangerschaft",
+     "vergeben sein",
+     "durchmachen",
+     "der Besitzer"
+    ]
+   },
+   {
+    "label": "Erfolg und Sport",
+    "items": [
+     "die Ziellinie",
+     "der Hubschrauber",
+     "das Engagement",
+     "sich lohnen",
+     "die Aufnahme",
+     "der Bewerbungsprozess",
+     "eröffnen",
+     "sich einen Wunsch erfüllen"
+    ]
+   },
+   {
+    "label": "Erzählen",
+    "items": [
+     "die Gemeinde",
+     "der Roller",
+     "ausschmücken",
+     "sich erinnern an",
+     "infrage kommen",
+     "das Erlebnis",
+     "das Waisenhaus"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+   "title_en": "Review: der glücklichste Moment",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten. Superlative before a noun: der/die/das + -ste: der glücklichste Moment, die dicksten Freundinnen (= sehr gute Freundinnen).",
+   "table": {
+    "head": [
+     "Artikel",
+     "maskulin (der Wunsch)",
+     "feminin (die Zeit)",
+     "neutral (das Video)"
+    ],
+    "rows": [
+     [
+      "der/die/das",
+      "der größte Wunsch",
+      "die schönste Zeit",
+      "das beste Video"
+     ],
+     [
+      "mein/meine/mein",
+      "mein größter Wunsch",
+      "meine schönste Zeit",
+      "mein bestes Video"
+     ],
+     [
+      "prädikativ",
+      "am größten",
+      "am schönsten",
+      "am besten"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das war der schönste Tag meines Lebens.",
+    "Mein glücklichster Moment war meine Hochzeit.",
+    "Sie ist meine beste Freundin."
+   ],
+   "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+   "quick_check": [
+    {
+     "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+     "a": "größter"
+    },
+    {
+     "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ trinke ich Tee. (gern)",
+     "a": "liebsten"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Was war der glücklichste Moment in deinem Leben?",
+     "t": 19
+    },
+    {
+     "text": "Was war der schönste Moment in Ihrem Leben?",
+     "t": 176
+    },
+    {
+     "text": "jetzt sind wir die dicksten Freundinnen",
+     "t": 85
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "als oder wenn? Zeitangaben in der Vergangenheit",
+   "title_en": "als or wenn? Time clauses in the past",
+   "level_note": null,
+   "explanation": "als is used for a single event or period in the past: Als ich über die Ziellinie gelaufen bin, … / Als meine Tochter zur Welt kam, … wenn is used for repeated events (whenever) and for the present/future: Wenn ich Geburtstag habe, … / Immer wenn wir uns trafen, … The verb goes to the end in both. When the als-clause comes first, the main clause starts with the verb: Als ich den Hund bekommen habe, war ich glücklich.",
+   "table": {
+    "head": [
+     "Konjunktion",
+     "Verwendung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "als",
+      "einmal, Vergangenheit",
+      "Als ich in Sizilien war, …"
+     ],
+     [
+      "wenn",
+      "immer wieder (Vergangenheit)",
+      "Wenn wir Ferien hatten, …"
+     ],
+     [
+      "wenn",
+      "Gegenwart / Zukunft",
+      "Wenn man Single ist, …"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "als ich in Sizilien auf so einem Roller saß und durch die Berge gefahren bin",
+     "t": 21
+    },
+    {
+     "text": "als meine Tochter zur Welt kam",
+     "t": 214
+    },
+    {
+     "text": "wenn man Single ist",
+     "t": 152
+    }
+   ],
+   "examples_new": [
+    "Als ich 18 war, bin ich nach Mexiko gegangen.",
+    "Wenn wir im Sommer in Italien waren, haben wir immer Eis gegessen.",
+    "Als ich die Prüfung bestanden habe, habe ich gefeiert."
+   ],
+   "pitfall": "One single moment in the past = als. Never: 'Wenn ich 18 war …'.",
+   "quick_check": [
+    {
+     "q": "___ ich klein war, hatte ich einen Hund.",
+     "a": "Als"
+    },
+    {
+     "q": "___ ich Zeit habe, gehe ich laufen.",
+     "a": "Wenn"
+    },
+    {
+     "q": "___ meine Tochter zur Welt kam, war ich glücklich.",
+     "a": "Als"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "Review: telling stories – Perfekt and Präteritum",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. In storytelling, speakers mix Perfekt and Präteritum: Präteritum for sein, haben, modal verbs and some common verbs (saß, kam, dauerte), Perfekt for most others.",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich saß im Zug und war sehr aufgeregt.",
+    "Wir haben eine große Party gemacht.",
+    "Das dauerte drei Stunden."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "als ich in Sizilien auf so einem Roller saß und durch die Berge gefahren bin",
+     "t": 21
+    },
+    {
+     "text": "Ja, das dauerte sieben Tage lang.",
+     "t": 100
+    },
+    {
+     "text": "Wir haben gefeiert, wir haben alle möglichen Leute eingeladen",
+     "t": 371
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Gefühle betonen",
+  "explanation": "When people tell emotional stories, they stress the key words strongly and stretch vowels: Das war SO schön! Es war ein WUNder. Small words like richtig, total, echt, so are stressed to intensify: Das war RICHtig toll. Notice also the French word Engagement [ɑ̃ɡaʒəˈmɑ̃ː] with a nasal vowel.",
+  "items": [
+   {
+    "de": "Das war so schön!",
+    "note": "stress on SO"
+   },
+   {
+    "de": "richtig toll",
+    "note": "RICH-tig"
+   },
+   {
+    "de": "Engagement",
+    "note": "French pronunciation"
+   },
+   {
+    "de": "erleichtert",
+    "note": "er-LEICH-tert"
+   }
+  ],
+  "task": "Erzählen Sie mit Betonung: „Das war RICHtig schön – ich war SO glücklich!“"
+ },
+ "real_life": [
+  {
+   "title": "Beim Kaffee",
+   "context": "Zwei Kolleginnen erzählen. / Two colleagues talk.",
+   "lines": [
+    {
+     "speaker": "Selin",
+     "text": "Was war eigentlich der glücklichste Moment in deinem Leben?"
+    },
+    {
+     "speaker": "Kati",
+     "text": "Als ich über die Ziellinie beim Berlin-Marathon gelaufen bin. Ich hatte Tränen in den Augen."
+    },
+    {
+     "speaker": "Selin",
+     "text": "Wow! Hat sich das Training gelohnt?"
+    },
+    {
+     "speaker": "Kati",
+     "text": "Auf jeden Fall. Und bei dir?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Als mein Sohn zur Welt kam. Ich war so erleichtert, dass alles gut gegangen ist."
+    }
+   ]
+  },
+  {
+   "title": "Eröffnungsfeier",
+   "context": "Bei der Eröffnung einer Praxis. / At a practice opening.",
+   "lines": [
+    {
+     "speaker": "Gast",
+     "text": "Herzlichen Glückwunsch zur Eröffnung!"
+    },
+    {
+     "speaker": "Frau Dr. Roth",
+     "text": "Danke! Damit habe ich mir einen großen Wunsch erfüllt."
+    },
+    {
+     "speaker": "Gast",
+     "text": "War es anstrengend?"
+    },
+    {
+     "speaker": "Frau Dr. Roth",
+     "text": "Sehr! Aber heute ist ein Erlebnis, an das ich mich immer erinnern werde."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Freiheit",
+     "freedom"
+    ],
+    [
+     "die Geburt",
+     "birth"
+    ],
+    [
+     "die Träne",
+     "tear"
+    ],
+    [
+     "erleichtert",
+     "relieved"
+    ],
+    [
+     "anstrengend",
+     "exhausting"
+    ],
+    [
+     "das Erlebnis",
+     "experience"
+    ],
+    [
+     "sich lohnen",
+     "to be worth it"
+    ],
+    [
+     "eröffnen",
+     "to open"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Glückliche Momente",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Warum kam für Person 3 nur New York infrage?",
+     "options": [
+      "Sie hat immer davon geträumt.",
+      "Der Flug war billig.",
+      "Sie wohnt dort."
+     ],
+     "answer": 0,
+     "explain": "„… wo ich schon immer davon geträumt habe …“",
+     "t": 106
+    },
+    {
+     "q": "Wie lange dauerte der Bewerbungsprozess an der Akademie?",
+     "options": [
+      "sieben Tage",
+      "sieben Wochen",
+      "ein Jahr"
+     ],
+     "answer": 0,
+     "explain": "„… das dauerte sieben Tage lang.“",
+     "t": 100
+    },
+    {
+     "q": "Wie alt ist die Tochter von Person 13?",
+     "options": [
+      "zweieinhalb Monate",
+      "zwei Jahre",
+      "fünf Tage"
+     ],
+     "answer": 0,
+     "explain": "„Zweieinhalb Monate.“",
+     "t": 279
+    },
+    {
+     "q": "Was hat Person 16 in Mexiko gemacht?",
+     "options": [
+      "in einem Waisenhaus gearbeitet",
+      "studiert",
+      "Urlaub gemacht"
+     ],
+     "answer": 0,
+     "explain": "„… in einem Waisenhaus.“",
+     "t": 343
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die beiden Freundinnen mochten sich von Anfang an.",
+     "answer": false,
+     "explain": "„Wir haben uns nicht gemocht am Anfang …“",
+     "t": 85
+    },
+    {
+     "q": "Der New-York-Marathon war der erste Marathon von Person 3.",
+     "answer": true,
+     "explain": "„Das war mein erster.“",
+     "t": 73
+    },
+    {
+     "q": "Person 8 ist Buddhist.",
+     "answer": false,
+     "explain": "„Nein, nein.“",
+     "t": 180
+    },
+    {
+     "q": "Bei der Praxiseröffnung gab es eine große Party.",
+     "answer": true,
+     "explain": "„… eine schöne, große Party …“",
+     "t": 371
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "als oder wenn?",
+   "instruction_de": "Ergänzen Sie als oder wenn.",
+   "instruction_en": "Fill in als or wenn.",
+   "items": [
+    {
+     "q": "___ meine Tochter zur Welt kam, war ich sehr glücklich.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "einmal, Vergangenheit."
+    },
+    {
+     "q": "___ man Single ist, ist ein Hund eine gute Flirtbörse.",
+     "answers": [
+      "Wenn"
+     ],
+     "explain": "Gegenwart, allgemein."
+    },
+    {
+     "q": "___ ich in Sizilien war, bin ich Roller gefahren.",
+     "answers": [
+      "Als"
+     ],
+     "explain": "einmal, Vergangenheit."
+    },
+    {
+     "q": "Immer ___ wir Ferien hatten, sind wir ans Meer gefahren.",
+     "answers": [
+      "wenn"
+     ],
+     "explain": "wiederholt."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Superlativ",
+   "instruction_de": "Ergänzen Sie den Superlativ.",
+   "instruction_en": "Fill in the superlative.",
+   "items": [
+    {
+     "q": "Das war der ___ Moment in meinem Leben. (glücklich)",
+     "answers": [
+      "glücklichste"
+     ],
+     "explain": "der + -ste."
+    },
+    {
+     "q": "Was war der ___ Tag? (schön)",
+     "answers": [
+      "schönste"
+     ],
+     "explain": "der schönste."
+    },
+    {
+     "q": "Wir sind die ___ Freundinnen. (dick)",
+     "answers": [
+      "dicksten"
+     ],
+     "explain": "Plural: die dicksten."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Erzählen",
+   "instruction_de": "Ergänzen Sie saß, kam, dauerte oder haben.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich ___ auf einem Roller.",
+     "answers": [
+      "saß"
+     ],
+     "explain": "sitzen → saß."
+    },
+    {
+     "q": "Meine Tochter ___ im Krankenhaus zur Welt.",
+     "answers": [
+      "kam"
+     ],
+     "explain": "kommen → kam."
+    },
+    {
+     "q": "Das ___ sieben Tage lang.",
+     "answers": [
+      "dauerte"
+     ],
+     "explain": "dauern → dauerte."
+    },
+    {
+     "q": "Wir ___ alle möglichen Leute eingeladen.",
+     "answers": [
+      "haben"
+     ],
+     "explain": "Perfekt mit haben."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "der glücklichste Moment?",
+      "Was",
+      "war"
+     ],
+     "answer": "Was war der glücklichste Moment?",
+     "alt": []
+    },
+    {
+     "words": [
+      "zur Welt kam,",
+      "Als meine Tochter",
+      "glücklich.",
+      "war ich"
+     ],
+     "answer": "Als meine Tochter zur Welt kam, war ich glücklich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "sich.",
+      "Es",
+      "lohnt"
+     ],
+     "answer": "Es lohnt sich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "daran erinnern?",
+      "Kannst du",
+      "dich"
+     ],
+     "answer": "Kannst du dich daran erinnern?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Kannst du das Bild weiter ausschmücken?“",
+     "options": [
+      "Kannst du mehr Details erzählen?",
+      "Kannst du ein Foto machen?",
+      "Kannst du das Bild malen?"
+     ],
+     "answer": 0,
+     "explain": "ausschmücken = detailliert beschreiben.",
+     "t": 26
+    },
+    {
+     "q": "„Nur New York kam infrage.“",
+     "options": [
+      "Nur New York war eine Option.",
+      "New York war eine Frage.",
+      "New York war zu teuer."
+     ],
+     "answer": 0,
+     "explain": "infrage kommen = möglich sein.",
+     "t": 106
+    },
+    {
+     "q": "„Ist er schon vergeben?“",
+     "options": [
+      "Hat er schon eine Partnerin / einen Partner?",
+      "Hat er schon bezahlt?",
+      "Hat er schon verziehen?"
+     ],
+     "answer": 0,
+     "explain": "vergeben sein = in einer Beziehung sein.",
+     "t": 164
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein glücklichster Moment",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was war der glücklichste Moment in Ihrem Leben? Wann und wo war das? Wie haben Sie sich gefühlt?",
+   "instruction_en": "Write 80–100 words about your happiest moment.",
+   "items": [
+    {
+     "q": "wann – wo – was – Gefühle"
+    }
+   ],
+   "model": "Der glücklichste Moment in meinem Leben war, als ich meine Zulassung für die Universität bekommen habe. Ich war damals 19 und wohnte noch bei meinen Eltern. Der Bewerbungsprozess war sehr anstrengend, und ich hatte lange Angst, dass es nicht klappt. Als ich den Brief geöffnet habe, sind mir die Tränen übers Gesicht gelaufen. Ich war so erleichtert! Am Abend haben wir mit der ganzen Familie gefeiert. Heute weiß ich: Die viele Arbeit hat sich gelohnt. An diesen Tag werde ich mich immer erinnern."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Erzählrunde: Jede Person erzählt eine Minute von einem glücklichen Moment. Die anderen fragen nach. / Storytelling round.",
+  "prep": [
+   "Was war der glücklichste Moment in deinem Leben?",
+   "Wann war das?",
+   "Wie hast du dich gefühlt?"
+  ],
+  "starters": [
+   "Der glücklichste Moment war, als …",
+   "Ich war so erleichtert / glücklich.",
+   "Kannst du das noch ein bisschen ausschmücken?",
+   "Wie war das genau?",
+   "Das war ein echtes Erlebnis."
+  ],
+  "checklist": [
+   "I used als correctly.",
+   "I used the superlative.",
+   "I described feelings.",
+   "I asked follow-up questions."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "___ ich 18 war, bin ich nach Mexiko gegangen.",
+    "a": "Als"
+   },
+   {
+    "q": "der ___ Moment (glücklich)",
+    "a": "glücklichste"
+   },
+   {
+    "q": "Was bedeutet „erleichtert“?",
+    "a": "froh, dass etwas Schweres vorbei ist"
+   },
+   {
+    "q": "zur Welt kommen = ?",
+    "a": "geboren werden"
+   },
+   {
+    "q": "Präteritum von „sitzen“?",
+    "a": "saß"
+   },
+   {
+    "q": "Lohnt ___ das? (reflexiv)",
+    "a": "sich"
+   }
+  ],
+  "can_do": [
+   "I can tell about a happy moment.",
+   "I can use als and wenn.",
+   "I can describe feelings.",
+   "I can talk about life events."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was war der glücklichste Moment in Ihrem Leben?",
+   "Erzählen Sie von einem sportlichen Erfolg oder einer Prüfung.",
+   "Woran erinnern Sie sich aus Ihrer Kindheit besonders gern?",
+   "Was war ein großes Erlebnis auf einer Reise?"
+  ]
+ },
+ "culture_note": {
+  "title": "Der Berlin-Marathon und Volksläufe",
+  "text": "Running is one of the most popular sports in Germany. The Berlin Marathon, held every September, is one of the six World Marathon Majors; because the course is very flat, several world records have been set there. More than 40,000 runners take part, and hundreds of thousands of spectators cheer them on. Besides the big marathons, almost every town has a Volkslauf – a public run of 5 or 10 kilometres open to everyone. Many Germans also travel abroad to run famous races such as the New York Marathon."
+ }
+}
