@@ -9156,5 +9156,58 @@
    ]
   ],
   "first_ep": 212
+ },
+ "ansprechen_redemittel": {
+  "title_de": "Jemanden ansprechen",
+  "title_en": "Starting a conversation",
+  "level_note": null,
+  "explanation": "To start a conversation with a stranger, Germans often (1) apologise for interrupting, (2) comment on the situation or pay a compliment, or (3) ask for help or a recommendation. A good follow-up is an open question. Politely declining is also part of it.",
+  "table": [
+   [
+    "Funktion",
+    "Redemittel"
+   ],
+   [
+    "Einstieg",
+    "Entschuldige, ich will dich nicht stören, aber … / Sorry, wenn ich gerade störe …"
+   ],
+   [
+    "Kompliment",
+    "Du hast eine coole Tasche! / Du hast ein schönes Kleid."
+   ],
+   [
+    "Hilfe / Tipp",
+    "Kannst du mir helfen? / Können Sie mir etwas empfehlen?"
+   ],
+   [
+    "Weiterfragen",
+    "Wo kommst du her? / Was machst du heute noch?"
+   ],
+   [
+    "Vorschlag",
+    "Hättest du Lust auf einen Kaffee? / Hättest du was dagegen, wenn …?"
+   ],
+   [
+    "Ablehnen",
+    "Ich finde es toll, dass du mich ansprichst, aber ich habe kein Interesse."
+   ]
+  ],
+  "examples_new": [
+   "Entschuldigung, ist hier noch frei?",
+   "Sorry, darf ich kurz fragen, wo du die Jacke her hast?",
+   "Hättest du Lust, mal einen Kaffee zu trinken?"
+  ],
+  "pitfall": "Use 'du' with people your age in informal places (parks, parties, gyms); with older people or in formal situations use 'Sie'.",
+  "quick_check": [
+   [
+    "Start politely: you want to ask a stranger for a café tip.",
+    "Entschuldigung, können Sie mir ein Café empfehlen?"
+   ],
+   [
+    "Decline politely an invitation for coffee.",
+    "Danke, das ist nett, aber ich habe leider keine Zeit."
+   ]
+  ],
+  "first_ep": 213
  }
 }
