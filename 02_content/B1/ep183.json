@@ -1,0 +1,1890 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 183,
+ "video_id": "2jg3DR3vthU",
+ "video_title": "One City. Three Countries? | Easy German 614",
+ "duration_s": 1418,
+ "title_de": "Eine Stadt, drei Länder?",
+ "title_en": "One city. Three countries?",
+ "hook": "Jogging through three countries before breakfast: in Basel, Switzerland meets France and Germany. Cari, Manuel and Janusch explore the border region – open borders, four languages a day, living in France, working in Switzerland and shopping in Germany.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über Grenzen und Grenzregionen.",
+   "en": "I talk about borders and border regions."
+  },
+  {
+   "de": "Ich beschreibe Mehrsprachigkeit im Alltag.",
+   "en": "I describe multilingualism in daily life."
+  },
+  {
+   "de": "Ich verstehe Begriffe wie Zoll und Mehrwertsteuer.",
+   "en": "I understand terms like customs and VAT."
+  },
+  {
+   "de": "Ich drücke unreale Vergangenheit aus.",
+   "en": "I express unreal past situations."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "vergleichen",
+   "Vor- und Nachteile nennen",
+   "erklären"
+  ],
+  "wortschatz": [
+   "Bewertung",
+   "Geld",
+   "Geografie"
+  ],
+  "grammatik": [
+   "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "Passiv (Vorgangspassiv)"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Schengen und die Schweiz",
+  "film": "One City. Three Countries?"
+ },
+ "meet_episode": {
+  "intro": "The team travels to Basel in the three-country corner of Switzerland, France and Germany. Manuel lived there for almost two years.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Manuel",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "Easy German"
+   },
+   {
+    "name": "Joggerin",
+    "role": "from Mexico, lives in Basel"
+   },
+   {
+    "name": "Italienerin",
+    "role": "lives in France"
+   },
+   {
+    "name": "Fotografin",
+    "role": "lives in Germany"
+   }
+  ],
+  "format": "Documentary / street interviews.",
+  "before_watch": [
+   "Do you live near a border?",
+   "How many languages do you use every day?",
+   "Have you ever crossed a border on foot?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is Basel?",
+     "options": [
+      "Where Switzerland, France and Germany meet",
+      "On the Baltic Sea",
+      "In Austria"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is typical for people in the region?",
+     "options": [
+      "Living, working and shopping in different countries",
+      "Never crossing the border",
+      "Speaking only English"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the popular saying?",
+     "options": [
+      "Live in France, work in Switzerland, shop in Germany",
+      "Eat in Italy, sleep in France",
+      "Work in Germany, live in Switzerland"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why did the jogger always carry papers at the beginning?",
+     "options": [
+      "She was afraid of controls",
+      "For her job",
+      "For the gym"
+     ],
+     "answer": 0,
+     "t": 103
+    },
+    {
+     "q": "When did Switzerland join Schengen?",
+     "options": [
+      "2004",
+      "1995",
+      "2015"
+     ],
+     "answer": 0,
+     "t": 176
+    },
+    {
+     "q": "Why did the Italian family choose France?",
+     "options": [
+      "School was easier for the children",
+      "France is warmer",
+      "Their family lives there"
+     ],
+     "answer": 0,
+     "t": 696
+    },
+    {
+     "q": "How much VAT was in the 87-euro shopping?",
+     "options": [
+      "Almost 8 euros",
+      "20 euros",
+      "1 euro"
+     ],
+     "answer": 0,
+     "t": 1286
+    },
+    {
+     "q": "Where do people go to the dentist, according to one woman?",
+     "options": [
+      "France",
+      "Germany",
+      "Italy"
+     ],
+     "answer": 0,
+     "t": 568
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 5,
+   "speaker": "Cari",
+   "text": "Stell dir vor, du gehst morgens auf deine ganz normale Joggingroute und überschreitest dabei drei Ländergrenzen. Was für viele von uns verrückt klingt, ist für sie ganz normal. Sie kommt aus Mexiko und lebt seit drei Jahren in Basel, einer Stadt im Nordwesten der Schweiz. Das Besondere an Basel: Basel liegt so nah an der Grenze, dass einige Vororte der Stadt bereits in Deutschland und Frankreich liegen. Und so kommt es, dass sie jeden Morgen durch drei Länder joggt.",
+   "flag": "unclear",
+   "note": "Names of the people visited are omitted"
+  },
+  {
+   "id": "s002",
+   "t": 44,
+   "speaker": "Cari",
+   "text": "Wir begrüßen euch heute aus Basel, einer besonderen Stadt, die im Dreiländereck liegt, zwischen der Schweiz, Deutschland und Frankreich. Und Manuel, du hast in dieser besonderen Stadt schon mal gelebt?"
+  },
+  {
+   "id": "s003",
+   "t": 56,
+   "speaker": "Manuel",
+   "text": "Ja, ich habe fast zwei Jahre hier gelebt, und ich muss sagen, das Leben an so einer Grenze ist wirklich spannend."
+  },
+  {
+   "id": "s004",
+   "t": 62,
+   "speaker": "Cari",
+   "text": "Wir wollen heute mal rausfinden, wie das eigentlich im Alltag der Menschen aussieht. Welche Rolle spielt diese Grenze, und wie lebt es sich in der Grenzregion? Los geht's!"
+  },
+  {
+   "id": "s005",
+   "t": 76,
+   "speaker": "Cari",
+   "text": "Sie hat gerade ihre Joggingroute beendet. Vor Jahren ist sie aus Mexiko nach Basel gezogen. Das Leben in einer Stadt an der Grenze war für sie erst mal etwas gewöhnungsbedürftig. Du wohnst jetzt seit drei Jahren in Basel und kommst aus Mexiko. Wie war das für dich, als du hier neu warst?"
+  },
+  {
+   "id": "s006",
+   "t": 103,
+   "speaker": "Joggerin",
+   "text": "Basel ist eine sehr schöne Stadt. Ich fühle mich sicherer, ich fühle mich willkommen. Und was mir am besten gefällt, ist, dass ich hier frei laufen kann, weil es in Mexiko nicht so sicher ist, als Frau allein draußen zu laufen. Hier fühle ich mich sicherer. Aber trotzdem hatte ich am Anfang immer meine Papiere dabei, weil ich so viel Angst hatte, dass mich jemand kontrollieren könnte.",
+   "flag": "unclear",
+   "note": "Learner German, lightly corrected"
+  },
+  {
+   "id": "s007",
+   "t": 142,
+   "speaker": "Cari",
+   "text": "Wenn du über die Grenze gegangen bist. Aber mittlerweile joggst du ohne deinen Pass?"
+  },
+  {
+   "id": "s008",
+   "t": 150,
+   "speaker": "Joggerin",
+   "text": "Ja, jetzt jogge ich ohne Pass. Ich habe immer alle Fotos dabei. Ich kann frei über die Grenze laufen, und sie vertrauen mir, dass ich hier wohne."
+  },
+  {
+   "id": "s009",
+   "t": 165,
+   "speaker": "Cari",
+   "text": "Und wurdest du schon mal kontrolliert? Du joggst seit drei Jahren hier."
+  },
+  {
+   "id": "s010",
+   "t": 172,
+   "speaker": "Joggerin",
+   "text": "Nein. Noch nie."
+  },
+  {
+   "id": "s011",
+   "t": 176,
+   "speaker": "Cari",
+   "text": "Die Schweiz gehört zwar nicht zur Europäischen Union, ist aber 2004 dem sogenannten Schengen-Abkommen beigetreten, einem Abkommen verschiedener europäischer Länder, das vereinbart, dass es keine regulären Passkontrollen zwischen diesen Ländern gibt. In den letzten Jahren wurden die Grenzanlagen in der Region so weit abgebaut, dass man heute teilweise gar nicht mehr erkennen kann, wann und wo man die Grenze zum Nachbarland überschreitet."
+  },
+  {
+   "id": "s012",
+   "t": 208,
+   "speaker": "Cari",
+   "text": "Manuel, wann hast du eigentlich hier in Basel gelebt?"
+  },
+  {
+   "id": "s013",
+   "t": 211,
+   "speaker": "Manuel",
+   "text": "Es ist mittlerweile zehn Jahre her. 2015 bin ich in die Schweiz gezogen."
+  },
+  {
+   "id": "s014",
+   "t": 216,
+   "speaker": "Cari",
+   "text": "Du hast damals hier auf dieser Straße in einem Geschäft gearbeitet. Welche Rolle hat diese Grenzregion damals in deinem Alltag gespielt?"
+  },
+  {
+   "id": "s015",
+   "t": 226,
+   "speaker": "Manuel",
+   "text": "Man merkt das total, denn die Kolleginnen kommen aus vielen verschiedenen Ländern, also Schweiz, Deutschland, Frankreich sowieso, aber auch aus Italien und zum Teil noch aus anderen Ländern. Und die Kunden, die hier einkaufen gehen, kommen auch aus all diesen Ländern und wollen zum Teil gerne Französisch oder Italienisch sprechen. Man muss also viel hin und her wechseln: Schweizerdeutsch, Hochdeutsch, Italienisch, Französisch, Englisch, alles dabei."
+  },
+  {
+   "id": "s016",
+   "t": 254,
+   "speaker": "Cari",
+   "text": "Wie viele Sprachen konntest du bedienen?"
+  },
+  {
+   "id": "s017",
+   "t": 256,
+   "speaker": "Manuel",
+   "text": "Ich nur Deutsch, Englisch und Spanisch, aber man hat dann immer auch Kolleginnen, die Italienisch oder Französisch können."
+  },
+  {
+   "id": "s018",
+   "t": 264,
+   "speaker": "Cari",
+   "text": "Spannend. Man kann also sagen, dass hier wirklich alles täglich in mehreren Sprachen stattfindet."
+  },
+  {
+   "id": "s019",
+   "t": 270,
+   "speaker": "Manuel",
+   "text": "Absolut. Es ist sehr international, und die Menschen, die hier leben, sind das auch total gewöhnt."
+  },
+  {
+   "id": "s020",
+   "t": 281,
+   "speaker": "Cari",
+   "text": "Als Nächstes interessiert uns, wie das eigentlich für die Basler selbst ist. Ist es für sie immer noch etwas Besonderes, in einer Stadt im Dreiländereck zu wohnen?"
+  },
+  {
+   "id": "s021",
+   "t": 294,
+   "speaker": "Manuel",
+   "text": "Was ist das für ein Gefühl, in Basel zu leben?"
+  },
+  {
+   "id": "s022",
+   "t": 298,
+   "speaker": "Passant/in",
+   "text": "Ein ausgezeichnetes. Basel ist die schönste Stadt der Welt."
+  },
+  {
+   "id": "s023",
+   "t": 303,
+   "speaker": "Manuel",
+   "text": "Die schönste Stadt der Welt? Wieso?"
+  },
+  {
+   "id": "s024",
+   "t": 306,
+   "speaker": "Passant/in",
+   "text": "Weil wir hier den Rhein haben. Wir haben ein gutes Verhältnis untereinander. Letzte Woche haben Sie es beim ESC gesehen: Da war wirklich Feierlaune und eine gute Stimmung in der Stadt, und das ist immer so."
+  },
+  {
+   "id": "s025",
+   "t": 322,
+   "speaker": "Passant/in",
+   "text": "Also ein tolles Lebensgefühl, weil man hier am Wasser lebt, weil man aufsteht und den Rhein vor sich hat, weil die Leute entspannt sind und das Leben genießen, und generell eine gute Lebensqualität."
+  },
+  {
+   "id": "s026",
+   "t": 333,
+   "speaker": "Passant/in",
+   "text": "Für mich ist es vor allem der Rhein. Ich habe Flüsse gern und die Verbindung zum Meer. Das kann ich jeden Tag sehen und spüren. Aber auch, dass Basel mehrheitlich eine europäische Stadt ist und nicht so schweizerisch."
+  },
+  {
+   "id": "s027",
+   "t": 348,
+   "speaker": "Manuel",
+   "text": "Woran macht sich das fest, dass es eine europäische Stadt ist und keine schweizerische?"
+  },
+  {
+   "id": "s028",
+   "t": 355,
+   "speaker": "Passant/in",
+   "text": "Natürlich die Grenzen, dass man rasch über die Grenze kann. Wenn ich Besuch aus dem Ausland bekomme, staunen sie immer, dass wir in drei Schritten in Deutschland sind und in drei anderen in Frankreich."
+  },
+  {
+   "id": "s029",
+   "t": 367,
+   "speaker": "Manuel",
+   "text": "Welche Rolle spielt die Grenze in deinem Alltag?"
+  },
+  {
+   "id": "s030",
+   "t": 370,
+   "speaker": "Passant/in",
+   "text": "Eigentlich nicht so viel. Ich habe in St. Johann gelebt, und da sieht man einfach rüber, nach Deutschland und nach Frankreich. Und ich habe auch persönlich noch viele Verwandte in Deutschland, deshalb hat sich das immer näher angefühlt."
+  },
+  {
+   "id": "s031",
+   "t": 393,
+   "speaker": "Manuel",
+   "text": "Die Grenzen sind offen, man kann sich frei bewegen. Wie finden Sie das?"
+  },
+  {
+   "id": "s032",
+   "t": 397,
+   "speaker": "Passant/in",
+   "text": "Das finden wir sehr gut. Wir haben uns gerade daran erinnert, wie wir zum ersten Mal nach Belgien zu einem unserer Kinder gefahren sind. Da waren die Grenzen zum ersten Mal offen, und wir haben so gestaunt, weil wir natürlich anders aufgewachsen sind. Es war ein gutes Gefühl. Wenn es jetzt wegen der Migration wieder ein bisschen zugeht, dann finden wir das schade und nicht richtig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s033",
+   "t": 423,
+   "speaker": "Manuel",
+   "text": "Es gibt ja auch keine Grenzkontrollen. Wie findest du das?"
+  },
+  {
+   "id": "s034",
+   "t": 427,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, das stimmt nicht mehr. Es gibt mittlerweile Grenzkontrollen, die stärker durchgeführt werden. Auf der einen Seite finde ich das gut, weil an den Grenzen schon auch viel passiert, Schmuggel und so weiter. Es war schon sehr unkontrolliert. Mittlerweile ist es aber in einem Maß, dass es vielleicht auch zu stark kontrolliert wird, dass die Trams, die nach Deutschland wollen, stehen bleiben und dass häufig Stau ist. Man merkt die Veränderung. Ich habe da noch keine feste Meinung, ehrlich gesagt."
+  },
+  {
+   "id": "s035",
+   "t": 469,
+   "speaker": "Manuel",
+   "text": "Und welche Vorteile haben Sie persönlich dadurch, dass Sie nah an diesen beiden anderen Ländern leben?"
+  },
+  {
+   "id": "s036",
+   "t": 477,
+   "speaker": "Passant/in",
+   "text": "Der Vorteil für mich persönlich ist, dass wir auch in Deutschland problemlos in Konzerte gehen können. Das ist eine Trinationalregion, die gehört zusammen."
+  },
+  {
+   "id": "s037",
+   "t": 494,
+   "speaker": "Passant/in",
+   "text": "Man hat sehr viel Kontakt mit verschiedenen Leuten aus verschiedenen Kulturen, was ich sehr bereichernd finde, und eben auch mit der Sprache. Dadurch, dass wir so nah an Frankreich sind, kann man sich ein bisschen austauschen."
+  },
+  {
+   "id": "s038",
+   "t": 512,
+   "speaker": "Manuel",
+   "text": "Sprichst du auch mehrere Sprachen?"
+  },
+  {
+   "id": "s039",
+   "t": 515,
+   "speaker": "Passant/in",
+   "text": "Primär Englisch, aber Französisch lerne ich auch, seit ich klein bin."
+  },
+  {
+   "id": "s040",
+   "t": 523,
+   "speaker": "Manuel",
+   "text": "Es ist schon recht normal hier, dass man drei oder sogar vier Sprachen spricht, oder?"
+  },
+  {
+   "id": "s041",
+   "t": 527,
+   "speaker": "Passant/in",
+   "text": "Ja, sehr viele meiner Kolleginnen sind auch französischsprachig und auch deutschsprachig, also mit Hochdeutsch zu Hause. Das ist schon sehr normal hier, würde ich sagen."
+  },
+  {
+   "id": "s042",
+   "t": 535,
+   "speaker": "Passant/in",
+   "text": "Es erweitert das Lebensgefühl, denke ich, und das schätzen wir. Mein Mann kommt aus Deutschland, also ist es auch gut, dass wir nah dran sind. Und Frankreich habe ich immer schon gern gehabt und gehe auch gern dahin."
+  },
+  {
+   "id": "s043",
+   "t": 557,
+   "speaker": "Manuel",
+   "text": "Da gibt's ja wahrscheinlich auch viele interkulturelle Paare hier."
+  },
+  {
+   "id": "s044",
+   "t": 562,
+   "speaker": "Passant/in",
+   "text": "Ja, stimmt. Wir haben uns zwar nicht hier kennengelernt, aber immerhin."
+  },
+  {
+   "id": "s045",
+   "t": 568,
+   "speaker": "Manuel",
+   "text": "Ich habe schon gehört: Nach Deutschland geht man zum Einkaufen und zum Zahnarzt, und zur Erholung und zum Croissant geht man nach Frankreich."
+  },
+  {
+   "id": "s046",
+   "t": 577,
+   "speaker": "Passant/in",
+   "text": "Zum Zahnarzt geht man auch nach Frankreich."
+  },
+  {
+   "id": "s047",
+   "t": 577,
+   "speaker": "Manuel",
+   "text": "Ah, okay. Warum? Noch etwas billiger?"
+  },
+  {
+   "id": "s048",
+   "t": 580,
+   "speaker": "Passant/in",
+   "text": "Ja, doch billiger."
+  },
+  {
+   "id": "s049",
+   "t": 594,
+   "speaker": "Cari",
+   "text": "Nachdem wir jetzt so viel über die Grenzen gehört haben, wollen wir uns diese Grenzen auch einmal ansehen. Unsere Joggerin hat uns eingeladen, mit ihrem Auto die Umgebung von Basel zu erkunden. Unsere erste Station ist ein kleiner Ort in Frankreich. Willkommen in Frankreich! Bonjour!"
+  },
+  {
+   "id": "s050",
+   "t": 629,
+   "speaker": "Cari",
+   "text": "Hier wohnt eine Italienerin. Ihr Mann kommt aus der italienischen Schweiz. Beide arbeiten in Basel. Gemeinsam haben sie sich vor ein paar Jahren entschieden, auf die französische Seite der Grenze zu ziehen."
+  },
+  {
+   "id": "s051",
+   "t": 644,
+   "speaker": "Italienerin",
+   "text": "Herzlich willkommen! Das ist das Wohnzimmer."
+  },
+  {
+   "id": "s052",
+   "t": 648,
+   "speaker": "Cari",
+   "text": "Danke schön. Hier ist direkt eine Schweizer Flagge."
+  },
+  {
+   "id": "s053",
+   "t": 651,
+   "speaker": "Italienerin",
+   "text": "Ja, wir sind Schweizer."
+  },
+  {
+   "id": "s054",
+   "t": 655,
+   "speaker": "Cari",
+   "text": "Du bist Italienerin, dein Mann ist Schweizer, und ihr lebt in Frankreich. Das ist ja der europäische Traum, den ihr hier lebt."
+  },
+  {
+   "id": "s055",
+   "t": 665,
+   "speaker": "Italienerin",
+   "text": "Ja, total. Mein Leben ist so schön. Ich bin so froh, hier zu leben, viele Kulturen, viele Leute zu treffen."
+  },
+  {
+   "id": "s056",
+   "t": 674,
+   "speaker": "Cari",
+   "text": "Wie habt ihr euch dafür entschieden, aus der Schweiz auf die französische Seite zu ziehen? Ihr wohnt ja direkt an der Grenze."
+  },
+  {
+   "id": "s057",
+   "t": 682,
+   "speaker": "Italienerin",
+   "text": "Vor sieben Jahren hat mein Mann seinen Job verloren, und er hat einen neuen Job hier in der Region gefunden. So haben wir entschieden, hierherzukommen."
+  },
+  {
+   "id": "s058",
+   "t": 694,
+   "speaker": "Cari",
+   "text": "Aber warum Frankreich?"
+  },
+  {
+   "id": "s059",
+   "t": 696,
+   "speaker": "Italienerin",
+   "text": "Wir haben zwei Kinder, und sie waren damals 14 und 11 Jahre alt. Es war ein schwieriger Moment: neue Sprache, neue Schule, neues Land. Frankreich war einfacher. Wenn wir die Schweiz gewählt hätten, wäre es für unsere Kinder schwieriger gewesen, weil sie dann ihr Abitur auf Deutsch hätten machen müssen. Jetzt machen sie es auf Französisch. In der Schweiz hätten sie ein Schuljahr verloren.",
+   "flag": "unclear",
+   "note": "Learner German, lightly corrected"
+  },
+  {
+   "id": "s060",
+   "t": 734,
+   "speaker": "Cari",
+   "text": "Solche Überlegungen spielen also auch eine Rolle, wenn man den Ort wählt. Und jetzt lebt ihr hier kurz vor Basel an der Grenze."
+  },
+  {
+   "id": "s061",
+   "t": 743,
+   "speaker": "Italienerin",
+   "text": "Ja, nur 20 Minuten entfernt. Wir wohnen auf dem Land, der Wald ist ganz in der Nähe, die Atmosphäre ist sehr schön, aber in nur 20 Minuten bin ich im Zentrum von Basel."
+  },
+  {
+   "id": "s062",
+   "t": 761,
+   "speaker": "Cari",
+   "text": "Und wie nimmst du das Leben in der Grenzregion wahr? Wie nutzt ihr das im Alltag?"
+  },
+  {
+   "id": "s063",
+   "t": 767,
+   "speaker": "Italienerin",
+   "text": "Ich finde es sehr, sehr schön. Hier gibt es einen Ausdruck: Man soll in Frankreich leben, in der Schweiz arbeiten und in Deutschland einkaufen. Und so ist es. Wir wohnen hier in Frankreich, die Mieten sind gut, mein Mann arbeitet in der Schweiz, wo die Gehälter höher sind."
+  },
+  {
+   "id": "s064",
+   "t": 789,
+   "speaker": "Cari",
+   "text": "Ganz fantastisch! Und Deutschland nur zum Einkaufen?"
+  },
+  {
+   "id": "s065",
+   "t": 792,
+   "speaker": "Italienerin",
+   "text": "Ja, ich fahre regelmäßig nach Deutschland, nur 30 Minuten, zum Einkaufen. Lebensmittel sind günstiger als in Frankreich und auch in der Schweiz."
+  },
+  {
+   "id": "s066",
+   "t": 807,
+   "speaker": "Cari",
+   "text": "Du bist also richtig begeistert von dieser Grenzregion."
+  },
+  {
+   "id": "s067",
+   "t": 811,
+   "speaker": "Italienerin",
+   "text": "Ja, ich sehe nur Vorteile, keine Nachteile."
+  },
+  {
+   "id": "s068",
+   "t": 815,
+   "speaker": "Cari",
+   "text": "Wie ist das mit Sprachen? Du bist Italienerin und sprichst hier Französisch und Deutsch."
+  },
+  {
+   "id": "s069",
+   "t": 822,
+   "speaker": "Italienerin",
+   "text": "Und Englisch, ja. Aber das ist ziemlich normal in der Schweiz, finde ich. Drei Sprachen sind ganz normal, viele Leute können vier Sprachen sprechen. In der Schweiz gibt es drei Teile: den italienischen Teil, das Tessin, den deutschen Teil und den französischen Teil. Es ist sehr einfach, die anderen Sprachen zu üben."
+  },
+  {
+   "id": "s070",
+   "t": 864,
+   "speaker": "Cari",
+   "text": "Und im Alltag, wie viele Sprachen benutzt du jeden Tag?"
+  },
+  {
+   "id": "s071",
+   "t": 869,
+   "speaker": "Italienerin",
+   "text": "Zu Hause Italienisch, bei der Arbeit Französisch, und wenn ich in Basel bin, auch Deutsch. Schweizerdeutsch kann ich nicht sprechen, vielleicht in der Zukunft."
+  },
+  {
+   "id": "s072",
+   "t": 1014,
+   "speaker": "Cari",
+   "text": "Unser Roadtrip geht weiter. Jetzt sind wir auf dem Weg nach Deutschland. 20 Minuten von Basel lebt eine Fotografin, die ihr vielleicht schon aus einer früheren Episode von Easy German kennt."
+  },
+  {
+   "id": "s073",
+   "t": 1030,
+   "speaker": "Cari",
+   "text": "Du hast einen Großteil deines Lebens hier in der Grenzregion verbracht. Was sind die großen Vorteile, wenn man an der Grenze zu mehreren Ländern lebt?"
+  },
+  {
+   "id": "s074",
+   "t": 1043,
+   "speaker": "Fotografin",
+   "text": "Für mich ist es natürlich Standard. Es gehört dazu. Wenn jemand von außerhalb kommt, der in einer Großstadt wohnt und das gar nicht kennt, ist das für die so: „Oh, wow, drei Länder!“ Du kannst an einem Wochenende in Deutschland, in der Schweiz und in Frankreich sein."
+  },
+  {
+   "id": "s075",
+   "t": 1059,
+   "speaker": "Cari",
+   "text": "Ich war heute schon in Frankreich, in der Schweiz und in Deutschland."
+  },
+  {
+   "id": "s076",
+   "t": 1063,
+   "speaker": "Fotografin",
+   "text": "Mega cool, oder? Und das ist überhaupt nicht weit."
+  },
+  {
+   "id": "s077",
+   "t": 1078,
+   "speaker": "Fotografin",
+   "text": "Es gibt viele Vorteile. Du kannst in der Schweiz arbeiten und verdienst dementsprechend viel mehr, weil der Standard in der Schweiz auch ein bisschen höher ist. Was viele hier machen, so ein Grundkonzept: Viele arbeiten in der Schweiz, wohnen in Frankreich und gehen in Deutschland einkaufen. Das lohnt sich total. Das machen sehr, sehr viele, nicht alle natürlich, aber das ist ein riesiger Vorteil."
+  },
+  {
+   "id": "s078",
+   "t": 1103,
+   "speaker": "Cari",
+   "text": "Mich würde noch interessieren: Wie ist die Stimmung zwischen den Menschen? Es sind ja auch unterschiedliche Kulturen, die da zusammenprallen: Deutsche, Schweizer, Franzosen. Du bist Fotografin und hast Kunden auf verschiedenen Seiten. Sind die Leute hier alle wie eine Familie, oder sind es unterschiedliche Kulturen mit entsprechenden Missverständnissen?"
+  },
+  {
+   "id": "s079",
+   "t": 1131,
+   "speaker": "Fotografin",
+   "text": "Ich habe natürlich viele Kunden aus der Schweiz, weil es für die Schweizer in Deutschland ein bisschen günstiger ist. Aber rein kulturell erlebe ich da eigentlich gar keine Reibereien. Ich bin ja auch öfter in der Schweiz unterwegs, am Rheinufer oder so, und man kommt gut mit den Schweizern in Kontakt. Da gibt's nie Reibereien."
+  },
+  {
+   "id": "s080",
+   "t": 1172,
+   "speaker": "Cari",
+   "text": "Zum Abschluss der Tour fahren wir noch mit unserer Joggerin einkaufen. In unseren Straßeninterviews habt ihr schon gehört, dass es in Basel sehr populär ist, zum Einkaufen nach Deutschland zu fahren. Das liegt nicht nur daran, dass viele Lebensmittel und andere Produkte in Deutschland generell günstiger sind. Es liegt auch daran, dass man beim Einkaufen hinter der Grenze richtig Steuern sparen kann."
+  },
+  {
+   "id": "s081",
+   "t": 1201,
+   "speaker": "Manuel",
+   "text": "Du nimmst uns jetzt mit auf deinen Wocheneinkauf. Wo sind wir?"
+  },
+  {
+   "id": "s082",
+   "t": 1205,
+   "speaker": "Joggerin",
+   "text": "Wir sind in einem sehr großen Einkaufszentrum hier in Deutschland, direkt an der Grenze."
+  },
+  {
+   "id": "s083",
+   "t": 1212,
+   "speaker": "Manuel",
+   "text": "50 Meter hinter der Grenze gibt es dieses Einkaufszentrum. Ich war damals auch öfter hier einkaufen, denn hier sind die Produkte natürlich günstiger als in der Schweiz. Aber wenn man in der Schweiz lebt, gibt's noch einen zusätzlichen Vorteil."
+  },
+  {
+   "id": "s084",
+   "t": 1228,
+   "speaker": "Joggerin",
+   "text": "Wir können auch unsere Mehrwertsteuer zurückbekommen."
+  },
+  {
+   "id": "s085",
+   "t": 1278,
+   "speaker": "Manuel",
+   "text": "Wie viel Geld hast du ausgegeben?"
+  },
+  {
+   "id": "s086",
+   "t": 1283,
+   "speaker": "Joggerin",
+   "text": "87 Euro."
+  },
+  {
+   "id": "s087",
+   "t": 1286,
+   "speaker": "Manuel",
+   "text": "87 Euro, und davon sind knapp 8 Euro Mehrwertsteuer. Und da du diese Waren aus Deutschland, also aus der EU, in das Land bringst, in dem du lebst, in die Schweiz, kannst du diese Mehrwertsteuer zurückbekommen. Hinter uns ist so ein Zollhaus, und da sitzen deutsche Zollbeamte. Direkt nach dem Einkauf stellt man sich dort in die Schlange, dann kriegt man einen Stempel, und beim nächsten Einkauf kriegt man diese Mehrwertsteuer erstattet."
+  },
+  {
+   "id": "s088",
+   "t": 1319,
+   "speaker": "Cari",
+   "text": "Ich frage mich, ob das moralisch vertretbar ist."
+  },
+  {
+   "id": "s089",
+   "t": 1323,
+   "speaker": "Manuel",
+   "text": "Das muss jeder selbst entscheiden. Es gibt auch Menschen in der Schweiz, die sagen: Ich gehe nur in der Schweiz einkaufen, auch wenn es hier günstiger ist, denn ich möchte die lokale Wirtschaft unterstützen."
+  },
+  {
+   "id": "s090",
+   "t": 1338,
+   "speaker": "Joggerin",
+   "text": "Das finde ich lobenswert, und trotzdem bin ich für die Flexibilität, die man hat, wenn man in Basel lebt."
+  },
+  {
+   "id": "s091",
+   "t": 1355,
+   "speaker": "Cari",
+   "text": "Zum Abschluss dieser Reise sind wir jetzt noch mal genau an dem Punkt, an dem die drei Länder zusammenkommen, am Dreiländereck. Janusch, was hast du von dieser Reise mitgenommen?"
+  },
+  {
+   "id": "s092",
+   "t": 1365,
+   "speaker": "Janusch",
+   "text": "Ich kann es nur empfehlen. Kommt zu diesem Dreieck und macht so ein Kulturhüpfen: von der Schweiz nach Frankreich, von Frankreich nach Deutschland. Es ist faszinierend."
+  },
+  {
+   "id": "s093",
+   "t": 1379,
+   "speaker": "Cari",
+   "text": "Und meint ihr, es gibt irgendwo auch Vierländerecken, wo vier Länder zusammentreffen? Das könnt ihr uns ja mal sagen. Wo wohnt ihr? Habt ihr vielleicht auch eine besondere Grenze bei euch? Wie oft fahrt ihr in eure Nachbarländer? Schreibt uns eure Kommentare. Danke, dass ihr dabei wart auf dieser Reise, und bis zum nächsten Mal. Tschüss, ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 903,
+   "asr": "Sponsor: streaming app",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (15:03–16:46) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Documentary episode in Basel and the border region with France and Germany. The people visited (a jogger from Mexico, an Italian woman living in France, a photographer in Germany) are referred to by role; their names are omitted. A French song, short French phrases and the sponsor segment are omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 13,
+   "asr": "maria / paola / denise",
+   "edited": "(roles)",
+   "reason": "Private names replaced by roles",
+   "confidence": "high"
+  },
+  {
+   "t": 32,
+   "asr": "vor der stadt",
+   "edited": "Vororte der Stadt",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 306,
+   "asr": "den rin / den reihen / der rein",
+   "edited": "den Rhein",
+   "reason": "ASR / Swiss pronunciation",
+   "confidence": "high"
+  },
+  {
+   "t": 415,
+   "asr": "dann finden wir das scharf",
+   "edited": "dann finden wir das schade",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 484,
+   "asr": "triion",
+   "edited": "Trinationalregion",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 608,
+   "asr": "agental leo",
+   "edited": "ein kleiner Ort in Frankreich",
+   "reason": "Place name unclear",
+   "confidence": "medium"
+  },
+  {
+   "t": 1228,
+   "asr": "melbuer",
+   "edited": "Mehrwertsteuer",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Ländergrenze",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ländergrenzen",
+   "en": "national border",
+   "level": "core",
+   "group": "Geografie",
+   "example_video": {
+    "text": "und überschreitest dabei drei Ländergrenzen",
+    "t": 5
+   },
+   "example_new": "Wir haben drei Ländergrenzen überquert."
+  },
+  {
+   "id": "v02",
+   "de": "überschreiten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cross",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "und überschreitest dabei drei Ländergrenzen",
+    "t": 5
+   },
+   "example_new": "Wir überschreiten die Grenze.",
+   "forms": "überschreitet – hat überschritten"
+  },
+  {
+   "id": "v03",
+   "de": "Vorort",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vororte",
+   "en": "suburb",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "dass einige Vororte der Stadt bereits in Deutschland und Frankreich liegen",
+    "t": 5
+   },
+   "example_new": "Wir wohnen in einem Vorort."
+  },
+  {
+   "id": "v04",
+   "de": "Dreiländereck",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Dreiländerecke",
+   "en": "point where three countries meet",
+   "level": "extra",
+   "group": "Geografie",
+   "example_video": {
+    "text": "die im Dreiländereck liegt",
+    "t": 44
+   },
+   "example_new": "Am Dreiländereck steht ein Denkmal."
+  },
+  {
+   "id": "v05",
+   "de": "gewöhnungsbedürftig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "takes some getting used to",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "war für sie erst mal etwas gewöhnungsbedürftig",
+    "t": 76
+   },
+   "example_new": "Das Essen ist gewöhnungsbedürftig."
+  },
+  {
+   "id": "v06",
+   "de": "kontrollieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to check",
+   "level": "core",
+   "group": "Behörden",
+   "example_video": {
+    "text": "dass mich jemand kontrollieren könnte",
+    "t": 103
+   },
+   "example_new": "Die Polizei kontrolliert die Pässe.",
+   "forms": "kontrolliert – hat kontrolliert"
+  },
+  {
+   "id": "v07",
+   "de": "Abkommen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Abkommen",
+   "en": "agreement, treaty",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "dem sogenannten Schengen-Abkommen beigetreten",
+    "t": 176
+   },
+   "example_new": "Die Länder haben ein Abkommen unterschrieben."
+  },
+  {
+   "id": "v08",
+   "de": "beitreten",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to join",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "ist aber 2004 dem sogenannten Schengen-Abkommen beigetreten",
+    "t": 176
+   },
+   "example_new": "Er ist einem Verein beigetreten.",
+   "forms": "tritt bei – ist beigetreten"
+  },
+  {
+   "id": "v09",
+   "de": "vereinbaren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to agree on",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "das vereinbart, dass es keine regulären Passkontrollen zwischen diesen Ländern gibt",
+    "t": 176
+   },
+   "example_new": "Wir haben einen Termin vereinbart.",
+   "forms": "vereinbart – hat vereinbart"
+  },
+  {
+   "id": "v10",
+   "de": "abbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to dismantle; to reduce",
+   "level": "core",
+   "group": "Veränderung",
+   "example_video": {
+    "text": "wurden die Grenzanlagen in der Region so weit abgebaut",
+    "t": 176
+   },
+   "example_new": "Die Firma baut Stellen ab.",
+   "forms": "baut ab – hat abgebaut"
+  },
+  {
+   "id": "v11",
+   "de": "gewöhnt sein an",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be used to",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "und die Menschen, die hier leben, sind das auch total gewöhnt",
+    "t": 270
+   },
+   "example_new": "Ich bin an das Wetter gewöhnt."
+  },
+  {
+   "id": "v12",
+   "de": "ausgezeichnet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "excellent",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Ein ausgezeichnetes.",
+    "t": 298
+   },
+   "example_new": "Das Essen war ausgezeichnet."
+  },
+  {
+   "id": "v13",
+   "de": "Feierlaune",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "party mood",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Da war wirklich Feierlaune",
+    "t": 306
+   },
+   "example_new": "Alle sind in Feierlaune."
+  },
+  {
+   "id": "v14",
+   "de": "staunen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to be amazed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "staunen sie immer",
+    "t": 355
+   },
+   "example_new": "Die Kinder staunen über die Tiere.",
+   "forms": "staunt – hat gestaunt"
+  },
+  {
+   "id": "v15",
+   "de": "Schmuggel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "smuggling",
+   "level": "extra",
+   "group": "Recht",
+   "example_video": {
+    "text": "Schmuggel und so weiter",
+    "t": 427
+   },
+   "example_new": "Der Zoll kämpft gegen Schmuggel."
+  },
+  {
+   "id": "v16",
+   "de": "bereichernd",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "enriching",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "was ich sehr bereichernd finde",
+    "t": 494
+   },
+   "example_new": "Die Reise war sehr bereichernd."
+  },
+  {
+   "id": "v17",
+   "de": "Gehalt",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gehälter",
+   "en": "salary",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "wo die Gehälter höher sind",
+    "t": 767
+   },
+   "example_new": "Die Gehälter sind in der Schweiz hoch."
+  },
+  {
+   "id": "v18",
+   "de": "zusammenprallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to collide, to clash",
+   "level": "extra",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Kulturen, die da zusammenprallen",
+    "t": 1103
+   },
+   "example_new": "Zwei Meinungen prallen zusammen.",
+   "forms": "prallt zusammen – ist zusammengeprallt"
+  },
+  {
+   "id": "v19",
+   "de": "Reiberei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Reibereien",
+   "en": "friction",
+   "level": "extra",
+   "group": "Konflikte",
+   "example_video": {
+    "text": "erlebe ich da eigentlich gar keine Reibereien",
+    "t": 1131
+   },
+   "example_new": "Im Team gibt es manchmal Reibereien."
+  },
+  {
+   "id": "v20",
+   "de": "Mehrwertsteuer",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "VAT",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Wir können auch unsere Mehrwertsteuer zurückbekommen.",
+    "t": 1228
+   },
+   "example_new": "Die Mehrwertsteuer beträgt 19 Prozent."
+  },
+  {
+   "id": "v21",
+   "de": "erstatten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to refund",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "kriegt man diese Mehrwertsteuer erstattet",
+    "t": 1286
+   },
+   "example_new": "Die Kosten werden erstattet.",
+   "forms": "erstattet – hat erstattet"
+  },
+  {
+   "id": "v22",
+   "de": "vertretbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "justifiable",
+   "level": "extra",
+   "group": "Werte",
+   "example_video": {
+    "text": "ob das moralisch vertretbar ist",
+    "t": 1319
+   },
+   "example_new": "Das ist nicht vertretbar."
+  },
+  {
+   "id": "v23",
+   "de": "lobenswert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "praiseworthy",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Das finde ich lobenswert",
+    "t": 1338
+   },
+   "example_new": "Sein Engagement ist lobenswert."
+  }
+ ],
+ "vocab_map": {
+  "title": "Eine Stadt, drei Länder?",
+  "groups": [
+   {
+    "label": "Geografie",
+    "items": [
+     "die Ländergrenze",
+     "das Dreiländereck"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "überschreiten"
+    ]
+   },
+   {
+    "label": "Stadt",
+    "items": [
+     "der Vorort"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "gewöhnungsbedürftig",
+     "ausgezeichnet",
+     "bereichernd",
+     "lobenswert"
+    ]
+   },
+   {
+    "label": "Behörden",
+    "items": [
+     "kontrollieren"
+    ]
+   },
+   {
+    "label": "Politik",
+    "items": [
+     "das Abkommen",
+     "beitreten"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "vereinbaren"
+    ]
+   },
+   {
+    "label": "Veränderung",
+    "items": [
+     "abbauen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "gewöhnt sein an"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Feierlaune",
+     "staunen"
+    ]
+   },
+   {
+    "label": "Recht",
+    "items": [
+     "der Schmuggel"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "das Gehalt",
+     "die Mehrwertsteuer",
+     "erstatten"
+    ]
+   },
+   {
+    "label": "Kultur",
+    "items": [
+     "zusammenprallen"
+    ]
+   },
+   {
+    "label": "Konflikte",
+    "items": [
+     "die Reiberei"
+    ]
+   },
+   {
+    "label": "Werte",
+    "items": [
+     "vertretbar"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Wenn wir … gewählt hätten, wäre es … gewesen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). Past unreal condition with a modal verb: … hätten … machen müssen (double infinitive).",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn wir in der Schweiz geblieben wären, hätten die Kinder Deutsch lernen müssen.",
+    "Hätte er den Job nicht verloren, wären wir nicht umgezogen.",
+    "Das wäre teurer gewesen."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Wenn wir die Schweiz gewählt hätten, wäre es für unsere Kinder schwieriger gewesen",
+     "t": 696
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive and bekommen-passive",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. werden-passive (process); colloquial 'kriegen/bekommen + participle' is a dative passive: Man kriegt das Geld erstattet.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Die Grenzen wurden geöffnet.",
+    "Die Pässe werden nicht mehr kontrolliert.",
+    "Die Steuer wird erstattet."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "wurden die Grenzanlagen in der Region so weit abgebaut",
+     "t": 176
+    },
+    {
+     "text": "kriegt man diese Mehrwertsteuer erstattet",
+     "t": 1286
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "das Dreiländereck",
+    "note": "DREI-län-der-eck"
+   },
+   {
+    "de": "gewöhnungsbedürftig",
+    "note": "ge-WÖH-nungs-be-dürf-tig"
+   },
+   {
+    "de": "die Mehrwertsteuer",
+    "note": "MEHR-wert-steu-er"
+   },
+   {
+    "de": "Schweizerdeutsch",
+    "note": "SCHWEI-zer-deutsch"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wochenendausflug",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Ana",
+     "text": "Was machen wir am Samstag?"
+    },
+    {
+     "speaker": "Luc",
+     "text": "Frühstück in Frankreich, Mittagessen in der Schweiz und abends einkaufen in Deutschland!"
+    },
+    {
+     "speaker": "Ana",
+     "text": "Brauchen wir unsere Pässe?"
+    },
+    {
+     "speaker": "Luc",
+     "text": "Nimm lieber den Ausweis mit – manchmal wird kontrolliert."
+    }
+   ]
+  },
+  {
+   "title": "Am Zollhaus",
+   "context": "Nach dem Einkauf. / After shopping.",
+   "lines": [
+    {
+     "speaker": "Kundin",
+     "text": "Guten Tag, ich möchte die Mehrwertsteuer zurückbekommen."
+    },
+    {
+     "speaker": "Zollbeamter",
+     "text": "Wohnen Sie in der Schweiz?"
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Ja, in Basel. Hier ist der Beleg."
+    },
+    {
+     "speaker": "Zollbeamter",
+     "text": "Danke. Hier ist Ihr Stempel. Die Steuer wird beim nächsten Einkauf erstattet."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Ländergrenze",
+     "national border"
+    ],
+    [
+     "überschreiten",
+     "to cross"
+    ],
+    [
+     "Vorort",
+     "suburb"
+    ],
+    [
+     "Dreiländereck",
+     "point where three countries meet"
+    ],
+    [
+     "gewöhnungsbedürftig",
+     "takes some getting used to"
+    ],
+    [
+     "kontrollieren",
+     "to check"
+    ],
+    [
+     "Abkommen",
+     "agreement"
+    ],
+    [
+     "beitreten",
+     "to join"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „gewöhnt sein an“ in diesem Satz? „und die Menschen, die hier leben, sind das auch total gewöhnt“",
+     "options": [
+      "salary",
+      "to be used to",
+      "praiseworthy"
+     ],
+     "answer": 1,
+     "explain": "to be used to",
+     "t": 270
+    },
+    {
+     "q": "Was bedeutet „ausgezeichnet“ in diesem Satz? „Ein ausgezeichnetes.“",
+     "options": [
+      "to check",
+      "to refund",
+      "excellent"
+     ],
+     "answer": 2,
+     "explain": "excellent",
+     "t": 298
+    },
+    {
+     "q": "Was bedeutet „staunen“ in diesem Satz? „staunen sie immer“",
+     "options": [
+      "to be amazed",
+      "to cross",
+      "to dismantle"
+     ],
+     "answer": 0,
+     "explain": "to be amazed",
+     "t": 355
+    },
+    {
+     "q": "Was bedeutet „bereichernd“ in diesem Satz? „was ich sehr bereichernd finde“",
+     "options": [
+      "point where three countries meet",
+      "national border",
+      "enriching"
+     ],
+     "answer": 2,
+     "explain": "enriching",
+     "t": 494
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Joggerin wurde schon oft kontrolliert.",
+     "answer": false,
+     "explain": "„Noch nie.“",
+     "t": 172
+    },
+    {
+     "q": "Manuel hat 2015 in Basel gelebt und gearbeitet.",
+     "answer": true,
+     "explain": "„2015 bin ich in die Schweiz gezogen.“",
+     "t": 211
+    },
+    {
+     "q": "Eine Frau meint, es gibt mittlerweile wieder mehr Grenzkontrollen.",
+     "answer": true,
+     "explain": "„Es gibt mittlerweile Grenzkontrollen …“",
+     "t": 423
+    },
+    {
+     "q": "Die Italienerin sieht viele Nachteile in der Grenzregion.",
+     "answer": false,
+     "explain": "„… nur Vorteile, keine Nachteile.“",
+     "t": 811
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "und überschreitest dabei drei ___",
+     "answers": [
+      "Ländergrenzen"
+     ],
+     "explain": "Ländergrenze – national border",
+     "t": 5
+    },
+    {
+     "q": "und ___ dabei drei Ländergrenzen",
+     "answers": [
+      "überschreitest"
+     ],
+     "explain": "überschreiten – to cross",
+     "t": 5
+    },
+    {
+     "q": "dass einige ___ der Stadt bereits in Deutschland und Frankreich liegen",
+     "answers": [
+      "Vororte"
+     ],
+     "explain": "Vorort – suburb",
+     "t": 5
+    },
+    {
+     "q": "die im ___ liegt",
+     "answers": [
+      "Dreiländereck"
+     ],
+     "explain": "Dreiländereck – point where three countries meet",
+     "t": 44
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "war für sie erst mal etwas ___",
+     "answers": [
+      "gewöhnungsbedürftig"
+     ],
+     "explain": "gewöhnungsbedürftig – takes some getting used to",
+     "t": 76
+    },
+    {
+     "q": "dass mich jemand ___ könnte",
+     "answers": [
+      "kontrollieren"
+     ],
+     "explain": "kontrollieren – to check",
+     "t": 103
+    },
+    {
+     "q": "dem sogenannten Schengen-___ beigetreten",
+     "answers": [
+      "Abkommen"
+     ],
+     "explain": "Abkommen – agreement, treaty",
+     "t": 176
+    },
+    {
+     "q": "das ___, dass es keine regulären Passkontrollen zwischen diesen Ländern gibt",
+     "answers": [
+      "vereinbart"
+     ],
+     "explain": "vereinbaren – to agree on",
+     "t": 176
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Wir haben einen Termin ___. (vereinbaren)",
+     "answers": [
+      "vereinbart"
+     ],
+     "explain": "vereinbaren – to agree on"
+    },
+    {
+     "q": "Das Essen war ___. (ausgezeichnet)",
+     "answers": [
+      "ausgezeichnet"
+     ],
+     "explain": "ausgezeichnet – excellent"
+    },
+    {
+     "q": "Alle sind in ___. (Feierlaune)",
+     "answers": [
+      "Feierlaune"
+     ],
+     "explain": "Feierlaune – party mood"
+    },
+    {
+     "q": "Die Kinder ___ über die Tiere. (staunen)",
+     "answers": [
+      "staunen"
+     ],
+     "explain": "staunen – to be amazed"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "sagen, das",
+      "nicht mehr.",
+      "Ich würde",
+      "stimmt"
+     ],
+     "answer": "Ich würde sagen, das stimmt nicht mehr.",
+     "alt": []
+    },
+    {
+     "words": [
+      "sehr schön.",
+      "Ich finde",
+      "es sehr,"
+     ],
+     "answer": "Ich finde es sehr, sehr schön.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Schweiz hätten",
+      "Schuljahr verloren.",
+      "sie ein",
+      "In der"
+     ],
+     "answer": "In der Schweiz hätten sie ein Schuljahr verloren.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Tag sehen",
+      "Das kann",
+      "ich jeden",
+      "und spüren."
+     ],
+     "answer": "Das kann ich jeden Tag sehen und spüren.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Sein Engagement ist ___.",
+     "options": [
+      "lobenswert",
+      "beitreten",
+      "Gehalt"
+     ],
+     "answer": 0,
+     "explain": "lobenswert – praiseworthy"
+    },
+    {
+     "q": "Das ist nicht ___.",
+     "options": [
+      "Vorort",
+      "vertretbar",
+      "Ländergrenze"
+     ],
+     "answer": 1,
+     "explain": "vertretbar – justifiable"
+    },
+    {
+     "q": "Die Kosten werden ___.",
+     "options": [
+      "beitreten",
+      "erstattet",
+      "Feierlaune"
+     ],
+     "answer": 1,
+     "explain": "erstatten – to refund"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Wie wäre es, in einer Grenzregion zu leben? Beschreiben Sie Vorteile und Nachteile und erzählen Sie, ob Sie selbst schon einmal an einer Grenze gelebt oder eine Grenze überquert haben.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Eine Stadt, drei Länder?"
+    }
+   ],
+   "model": "In einer Grenzregion zu leben, stelle ich mir sehr spannend vor. Ein großer Vorteil ist, dass man jeden Tag mehrere Sprachen hört und Menschen aus verschiedenen Kulturen kennenlernt. Außerdem kann man dort einkaufen, wo es am günstigsten ist. Ein Nachteil könnten Grenzkontrollen und Staus sein. Ich bin einmal mit dem Zug von Deutschland nach Polen gefahren und habe die Grenze gar nicht bemerkt – das fand ich beeindruckend."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Recherchieren Sie ein anderes Drei- oder Vierländereck in der Welt und stellen Sie es kurz im Kurs vor.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "In der Grenzregion kann man …",
+   "Ein Vorteil ist, dass …",
+   "Wenn ich dort gelebt hätte, …",
+   "Man muss sich daran gewöhnen, dass …",
+   "Ich finde es bereichernd, dass …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „national border“ auf Deutsch?",
+    "a": "Ländergrenze"
+   },
+   {
+    "q": "Wie sagt man „to cross“ auf Deutsch?",
+    "a": "überschreiten"
+   },
+   {
+    "q": "Wie sagt man „suburb“ auf Deutsch?",
+    "a": "Vorort"
+   },
+   {
+    "q": "Wie sagt man „to check“ auf Deutsch?",
+    "a": "kontrollieren"
+   },
+   {
+    "q": "Wie sagt man „agreement, treaty“ auf Deutsch?",
+    "a": "Abkommen"
+   },
+   {
+    "q": "Wie sagt man „to join“ auf Deutsch?",
+    "a": "beitreten"
+   }
+  ],
+  "can_do": [
+   "I talk about borders and border regions.",
+   "I describe multilingualism in daily life.",
+   "I understand terms like customs and VAT.",
+   "I express unreal past situations."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Leben Sie in der Nähe einer Grenze?",
+   "Wie viele Sprachen benutzen Sie täglich?",
+   "Wo kaufen Sie am liebsten ein?",
+   "Was halten Sie von offenen Grenzen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Schengen und die Schweiz",
+  "text": "The Schengen Agreement (named after a village in Luxembourg) abolished regular passport checks between most European countries. Switzerland is not in the EU but joined Schengen in 2004/2008. Since 2015, and especially since 2023, Germany has carried out temporary checks at some borders again. Switzerland has four national languages: German (about 62%), French, Italian and Romansh; 'Schweizerdeutsch' is spoken in everyday life and can be hard to understand even for Germans. In Basel, the Rhine is central to life – people even swim in it in summer."
+ }
+}
