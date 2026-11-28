@@ -8853,5 +8853,66 @@
    }
   ],
   "first_ep": 185
+ },
+ "kein_artikel": {
+  "title_de": "Wann man keinen Artikel benutzt",
+  "title_en": "When not to use an article",
+  "level_note": null,
+  "explanation": "German usually needs an article, but there are typical exceptions – mostly when we speak generally, not about something specific: 1) first names (Ich gehe mit Erik essen); 2) company names (Audi hat …; but: zum Aldi is also common); 3) most countries, cities, continents (nach Polen – but: in die Türkei, in die Schweiz, in die USA, in den Iran); 4) indefinite plural (Das sind Gläser); 5) nationalities after sein (Ich bin Pole); 6) abstract nouns and feelings (Ich habe Angst / Geduld); 7) professions after sein/werden (Ich bin Pilot); 8) uncountable nouns (Ich trinke Wasser); 9) celebrations (Ich habe Geburtstag, Ich feiere Weihnachten); 10) fixed expressions (mit Karte zahlen, Auto fahren, Pause/Feierabend/Urlaub machen, Gitarre spielen, Hunger haben, Musik hören, Schlange stehen). When you mean something specific, use the article: der Pole, den ich kennengelernt habe.",
+  "table": {
+   "head": [
+    "Fall",
+    "Ohne Artikel",
+    "Mit Artikel (spezifisch)"
+   ],
+   "rows": [
+    [
+     "Nationalität",
+     "Ich bin Pole.",
+     "Er ist ein cooler Pole."
+    ],
+    [
+     "Abstrakt",
+     "Ich habe Angst.",
+     "Die Angst in der Prüfung war groß."
+    ],
+    [
+     "Stoff",
+     "Ich trinke Wasser.",
+     "Ich trinke das Wasser (dieses)."
+    ],
+    [
+     "fester Ausdruck",
+     "Ich zahle mit Karte.",
+     "Ich zahle mit der Karte (von fünf)."
+    ],
+    [
+     "Hobby",
+     "Ich spiele Gitarre.",
+     "Ich spiele die rote Gitarre."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sie ist Ärztin.",
+   "Wir fahren nach Spanien, aber in die Schweiz.",
+   "Heute mache ich früher Feierabend."
+  ],
+  "pitfall": "If an adjective is added, the article usually comes back: Ich bin Lehrer – Ich bin ein guter Lehrer.",
+  "quick_check": [
+   {
+    "q": "I am a teacher.",
+    "a": "Ich bin Lehrer."
+   },
+   {
+    "q": "Ich fahre … Schweiz.",
+    "a": "in die Schweiz"
+   },
+   {
+    "q": "It's my birthday (have).",
+    "a": "Ich habe Geburtstag."
+   }
+  ],
+  "first_ep": 189
  }
 }
