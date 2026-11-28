@@ -1,0 +1,1614 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 82,
+ "video_id": "jA9niNF7WoE",
+ "video_title": "Easy German Basic Phrases - Hospitality",
+ "duration_s": 270,
+ "title_de": "Im Hotel und im Restaurant",
+ "title_en": "Basic phrases: hospitality",
+ "hook": "Forty-five essential phrases for hotels and restaurants – from 'Haben Sie eine Reservierung?' and 'Die Toiletten sind im Erdgeschoss' to 'Möchten Sie das Rindfleisch durch oder halb durch?' and 'Behalten Sie das Wechselgeld'.",
+ "study_time_min": 100,
+ "outcomes": [
+  {
+   "de": "Ich verstehe typische Sätze im Hotel und im Restaurant.",
+   "en": "I understand typical hotel and restaurant phrases."
+  },
+  {
+   "de": "Ich kann als Gast höflich bestellen und bezahlen.",
+   "en": "I can order and pay politely as a guest."
+  },
+  {
+   "de": "Ich kann im Service höfliche Fragen stellen.",
+   "en": "I can ask polite service questions."
+  },
+  {
+   "de": "Ich kenne Wörter für Besteck, Gänge und Getränke.",
+   "en": "I know words for cutlery, courses and drinks."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "im Hotel einchecken",
+   "im Restaurant bestellen",
+   "bezahlen"
+  ],
+  "wortschatz": [
+   "Hotel",
+   "Restaurant",
+   "Bezahlen"
+  ],
+  "grammatik": [
+   "Möchten Sie …? Darf ich …?",
+   "Hat es Ihnen geschmeckt?",
+   "einen trockenen Wein"
+  ],
+  "aussprache": [
+   "Höfliche Intonation"
+  ],
+  "landeskunde": "Arbeiten in der Gastronomie",
+  "film": "Basic Phrases – Hospitality"
+ },
+ "meet_episode": {
+  "intro": "A phrase video for people who work in – or visit – hotels and restaurants. Each sentence is spoken twice, slowly and clearly.",
+  "speakers": [],
+  "format": "Phrase list, each sentence repeated.",
+  "before_watch": [
+   "What do you say when you arrive at a hotel?",
+   "Which restaurant words do you already know?",
+   "How do you ask for the bill?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Who would say most of these sentences?",
+     "options": [
+      "Hotel and restaurant staff",
+      "Doctors",
+      "Teachers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How often is each sentence spoken?",
+     "options": [
+      "Twice",
+      "Once",
+      "Three times"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which form of address is used?",
+     "options": [
+      "Sie (formal)",
+      "du (informal)",
+      "ihr"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where are the toilets?",
+     "options": [
+      "On the ground floor",
+      "In the basement",
+      "On the first floor"
+     ],
+     "answer": 0,
+     "t": 61
+    },
+    {
+     "q": "What does the double room have?",
+     "options": [
+      "Its own bathroom",
+      "A balcony",
+      "A kitchen"
+     ],
+     "answer": 0,
+     "t": 72
+    },
+    {
+     "q": "What is missing?",
+     "options": [
+      "The cutlery",
+      "The bread",
+      "The menu"
+     ],
+     "answer": 0,
+     "t": 152
+    },
+    {
+     "q": "Where is lunch served?",
+     "options": [
+      "On the terrace",
+      "In the garden",
+      "In the room"
+     ],
+     "answer": 0,
+     "t": 195
+    },
+    {
+     "q": "What is the dish of the day?",
+     "options": [
+      "Fish",
+      "Beef",
+      "Vegetables"
+     ],
+     "answer": 0,
+     "t": 241
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 2,
+   "speaker": "Sprecher",
+   "text": "Willkommen in unserem Hotel!"
+  },
+  {
+   "id": "s002",
+   "t": 5,
+   "speaker": "Sprecher",
+   "text": "Entschuldigen Sie bitte."
+  },
+  {
+   "id": "s003",
+   "t": 9,
+   "speaker": "Sprecher",
+   "text": "Bitte schön!"
+  },
+  {
+   "id": "s004",
+   "t": 16,
+   "speaker": "Sprecher",
+   "text": "Gern geschehen."
+  },
+  {
+   "id": "s005",
+   "t": 18,
+   "speaker": "Sprecher",
+   "text": "Guten Tag!"
+  },
+  {
+   "id": "s006",
+   "t": 23,
+   "speaker": "Sprecher",
+   "text": "Tschüss!"
+  },
+  {
+   "id": "s007",
+   "t": 28,
+   "speaker": "Sprecher",
+   "text": "Auf Wiedersehen!"
+  },
+  {
+   "id": "s008",
+   "t": 31,
+   "speaker": "Sprecher",
+   "text": "Gute Reise!"
+  },
+  {
+   "id": "s009",
+   "t": 38,
+   "speaker": "Sprecher",
+   "text": "Wie geht es Ihnen?"
+  },
+  {
+   "id": "s010",
+   "t": 41,
+   "speaker": "Sprecher",
+   "text": "Haben Sie eine Reservierung?"
+  },
+  {
+   "id": "s011",
+   "t": 49,
+   "speaker": "Sprecher",
+   "text": "Wie heißen Sie bitte?"
+  },
+  {
+   "id": "s012",
+   "t": 51,
+   "speaker": "Sprecher",
+   "text": "Genießen Sie Ihren Aufenthalt bei uns!"
+  },
+  {
+   "id": "s013",
+   "t": 60,
+   "speaker": "Sprecher",
+   "text": "Benötigen Sie etwas?"
+  },
+  {
+   "id": "s014",
+   "t": 61,
+   "speaker": "Sprecher",
+   "text": "Die Toiletten sind im Erdgeschoss."
+  },
+  {
+   "id": "s015",
+   "t": 70,
+   "speaker": "Sprecher",
+   "text": "Haben Sie gut geschlafen?"
+  },
+  {
+   "id": "s016",
+   "t": 72,
+   "speaker": "Sprecher",
+   "text": "Das Doppelzimmer hat ein eigenes Bad."
+  },
+  {
+   "id": "s017",
+   "t": 82,
+   "speaker": "Sprecher",
+   "text": "Hat es Ihnen geschmeckt?"
+  },
+  {
+   "id": "s018",
+   "t": 84,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie noch etwas trinken?"
+  },
+  {
+   "id": "s019",
+   "t": 93,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie gerne einen Kaffee?"
+  },
+  {
+   "id": "s020",
+   "t": 96,
+   "speaker": "Sprecher",
+   "text": "Bitte folgen Sie mir zu Ihrem Tisch."
+  },
+  {
+   "id": "s021",
+   "t": 104,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie einen Aperitif?"
+  },
+  {
+   "id": "s022",
+   "t": 112,
+   "speaker": "Sprecher",
+   "text": "Darf ich Ihnen die Speisekarte geben?"
+  },
+  {
+   "id": "s023",
+   "t": 115,
+   "speaker": "Sprecher",
+   "text": "Welchen Wein bevorzugen Sie?"
+  },
+  {
+   "id": "s024",
+   "t": 126,
+   "speaker": "Sprecher",
+   "text": "Bevorzugen Sie einen trockenen oder lieblichen Wein?"
+  },
+  {
+   "id": "s025",
+   "t": 130,
+   "speaker": "Sprecher",
+   "text": "Wie möchten Sie bezahlen?"
+  },
+  {
+   "id": "s026",
+   "t": 138,
+   "speaker": "Sprecher",
+   "text": "Wir akzeptieren Kreditkarten."
+  },
+  {
+   "id": "s027",
+   "t": 140,
+   "speaker": "Sprecher",
+   "text": "Können Sie die Rechnung teilen?"
+  },
+  {
+   "id": "s028",
+   "t": 150,
+   "speaker": "Sprecher",
+   "text": "Hier ist der Tafellöffel."
+  },
+  {
+   "id": "s029",
+   "t": 152,
+   "speaker": "Sprecher",
+   "text": "Das Besteck fehlt."
+  },
+  {
+   "id": "s030",
+   "t": 160,
+   "speaker": "Sprecher",
+   "text": "Hier sind Messer und Gabel."
+  },
+  {
+   "id": "s031",
+   "t": 163,
+   "speaker": "Sprecher",
+   "text": "Das Geschirr ist dreckig."
+  },
+  {
+   "id": "s032",
+   "t": 169,
+   "speaker": "Sprecher",
+   "text": "Wir haben keine Stoffservietten."
+  },
+  {
+   "id": "s033",
+   "t": 179,
+   "speaker": "Sprecher",
+   "text": "Heute bieten wir ein Dreigangmenü an."
+  },
+  {
+   "id": "s034",
+   "t": 183,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie jetzt bestellen?"
+  },
+  {
+   "id": "s035",
+   "t": 191,
+   "speaker": "Sprecher",
+   "text": "Ich empfehle Ihnen ein kaltes Bier."
+  },
+  {
+   "id": "s036",
+   "t": 195,
+   "speaker": "Sprecher",
+   "text": "Wir servieren das Mittagessen auf der Terrasse."
+  },
+  {
+   "id": "s037",
+   "t": 204,
+   "speaker": "Sprecher",
+   "text": "Behalten Sie das Wechselgeld."
+  },
+  {
+   "id": "s038",
+   "t": 212,
+   "speaker": "Sprecher",
+   "text": "Vielen Dank für das Trinkgeld!"
+  },
+  {
+   "id": "s039",
+   "t": 216,
+   "speaker": "Sprecher",
+   "text": "Das ist eine kalte Vorspeise."
+  },
+  {
+   "id": "s040",
+   "t": 223,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie das Rindfleisch durch oder halb durch?"
+  },
+  {
+   "id": "s041",
+   "t": 232,
+   "speaker": "Sprecher",
+   "text": "Zum Hauptgang servieren wir Gemüse."
+  },
+  {
+   "id": "s042",
+   "t": 241,
+   "speaker": "Sprecher",
+   "text": "Das Tagesmenü ist Fisch."
+  },
+  {
+   "id": "s043",
+   "t": 243,
+   "speaker": "Sprecher",
+   "text": "Wie wär's mit einem Sekt?"
+  },
+  {
+   "id": "s044",
+   "t": 253,
+   "speaker": "Sprecher",
+   "text": "Möchten Sie Wasser mit oder ohne Kohlensäure?"
+  },
+  {
+   "id": "s045",
+   "t": 257,
+   "speaker": "Sprecher",
+   "text": "Dieser Rotwein ist ein guter Jahrgang."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Phrase video: every sentence is spoken twice. The transcript lists each phrase once. Auto captions are clear; only spelling corrected.",
+   "confidence": "high"
+  },
+  {
+   "t": 100,
+   "asr": "ein Aperitiv … ein aperativ",
+   "edited": "einen Aperitif",
+   "reason": "Spelling; der Aperitif",
+   "confidence": "high"
+  },
+  {
+   "t": 118,
+   "asr": "welchen Wein Bor sie",
+   "edited": "(repeat omitted)",
+   "reason": "ASR in the repetition",
+   "confidence": "high"
+  },
+  {
+   "t": 175,
+   "asr": "stoffservierten",
+   "edited": "Stoffservietten",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 223,
+   "asr": "rinnfleisch",
+   "edited": "Rindfleisch",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Reservierung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Reservierungen",
+   "en": "reservation, booking",
+   "level": "core",
+   "group": "Hotel",
+   "example_video": {
+    "text": "Haben Sie eine Reservierung?",
+    "t": 41
+   },
+   "example_new": "Ich habe eine Reservierung auf den Namen Weber.",
+   "note": "reservieren"
+  },
+  {
+   "id": "v02",
+   "de": "Aufenthalt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aufenthalte",
+   "en": "stay",
+   "level": "core",
+   "group": "Hotel",
+   "example_video": {
+    "text": "Genießen Sie Ihren Aufenthalt bei uns!",
+    "t": 51
+   },
+   "example_new": "Wir wünschen Ihnen einen schönen Aufenthalt.",
+   "note": "Recycled from chapter 80"
+  },
+  {
+   "id": "v03",
+   "de": "benötigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to need (formal)",
+   "level": "core",
+   "group": "Hotel",
+   "example_video": {
+    "text": "Benötigen Sie etwas?",
+    "t": 60
+   },
+   "example_new": "Benötigen Sie Hilfe mit dem Gepäck?",
+   "forms": "benötigt – hat benötigt",
+   "note": "= brauchen (formell)"
+  },
+  {
+   "id": "v04",
+   "de": "Erdgeschoss",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Erdgeschosse",
+   "en": "ground floor",
+   "level": "core",
+   "group": "Hotel",
+   "example_video": {
+    "text": "Die Toiletten sind im Erdgeschoss.",
+    "t": 61
+   },
+   "example_new": "Die Rezeption ist im Erdgeschoss.",
+   "note": "1. Stock = first floor"
+  },
+  {
+   "id": "v05",
+   "de": "Doppelzimmer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Doppelzimmer",
+   "en": "double room",
+   "level": "core",
+   "group": "Hotel",
+   "example_video": {
+    "text": "Das Doppelzimmer hat ein eigenes Bad.",
+    "t": 72
+   },
+   "example_new": "Wir hätten gern ein Doppelzimmer.",
+   "note": "das Einzelzimmer"
+  },
+  {
+   "id": "v06",
+   "de": "schmecken",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to taste (good)",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Hat es Ihnen geschmeckt?",
+    "t": 82
+   },
+   "example_new": "Die Suppe schmeckt mir sehr gut.",
+   "forms": "schmeckt – hat geschmeckt"
+  },
+  {
+   "id": "v07",
+   "de": "folgen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to follow",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Bitte folgen Sie mir zu Ihrem Tisch.",
+    "t": 96
+   },
+   "example_new": "Folgen Sie den Schildern.",
+   "forms": "folgt – ist gefolgt"
+  },
+  {
+   "id": "v08",
+   "de": "Aperitif",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aperitifs",
+   "en": "aperitif",
+   "level": "extra",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Möchten Sie einen Aperitif?",
+    "t": 104
+   },
+   "example_new": "Als Aperitif nehme ich einen Sekt."
+  },
+  {
+   "id": "v09",
+   "de": "Speisekarte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Speisekarten",
+   "en": "menu",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Darf ich Ihnen die Speisekarte geben?",
+    "t": 112
+   },
+   "example_new": "Könnte ich bitte die Speisekarte haben?",
+   "note": "Achtung: das Menü = set meal"
+  },
+  {
+   "id": "v10",
+   "de": "bevorzugen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to prefer",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Welchen Wein bevorzugen Sie?",
+    "t": 115
+   },
+   "example_new": "Ich bevorzuge Tee.",
+   "forms": "bevorzugt – hat bevorzugt"
+  },
+  {
+   "id": "v11",
+   "de": "trocken / lieblich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dry / sweet (wine)",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Bevorzugen Sie einen trockenen oder lieblichen Wein?",
+    "t": 126
+   },
+   "example_new": "Ich mag lieber trockenen Wein."
+  },
+  {
+   "id": "v12",
+   "de": "akzeptieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to accept",
+   "level": "core",
+   "group": "Bezahlen",
+   "example_video": {
+    "text": "Wir akzeptieren Kreditkarten.",
+    "t": 138
+   },
+   "example_new": "Akzeptieren Sie Kartenzahlung?",
+   "forms": "akzeptiert – hat akzeptiert"
+  },
+  {
+   "id": "v13",
+   "de": "Rechnung teilen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to split the bill",
+   "level": "expression",
+   "group": "Bezahlen",
+   "example_video": {
+    "text": "Können Sie die Rechnung teilen?",
+    "t": 140
+   },
+   "example_new": "Wir möchten die Rechnung teilen.",
+   "note": "auch: getrennt zahlen"
+  },
+  {
+   "id": "v14",
+   "de": "Besteck",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "cutlery",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Das Besteck fehlt.",
+    "t": 152
+   },
+   "example_new": "Das Besteck liegt neben dem Teller."
+  },
+  {
+   "id": "v15",
+   "de": "Messer / Gabel",
+   "pos": "Nomen",
+   "article": "das / die",
+   "plural": "die Messer / die Gabeln",
+   "en": "knife / fork",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Hier sind Messer und Gabel.",
+    "t": 160
+   },
+   "example_new": "Kann ich bitte noch eine Gabel haben?",
+   "note": "der Löffel = spoon"
+  },
+  {
+   "id": "v16",
+   "de": "Geschirr",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "crockery, dishes",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Das Geschirr ist dreckig.",
+    "t": 163
+   },
+   "example_new": "Ich spüle das Geschirr."
+  },
+  {
+   "id": "v17",
+   "de": "Serviette",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Servietten",
+   "en": "napkin",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Wir haben keine Stoffservietten.",
+    "t": 169
+   },
+   "example_new": "Könnten Sie mir eine Serviette bringen?"
+  },
+  {
+   "id": "v18",
+   "de": "Dreigangmenü",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Dreigangmenüs",
+   "en": "three-course meal",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Heute bieten wir ein Dreigangmenü an.",
+    "t": 179
+   },
+   "example_new": "Das Dreigangmenü kostet 35 Euro.",
+   "note": "der Gang = course"
+  },
+  {
+   "id": "v19",
+   "de": "Wechselgeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "change (money)",
+   "level": "core",
+   "group": "Bezahlen",
+   "example_video": {
+    "text": "Behalten Sie das Wechselgeld.",
+    "t": 204
+   },
+   "example_new": "Hier ist Ihr Wechselgeld."
+  },
+  {
+   "id": "v20",
+   "de": "Vorspeise",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Vorspeisen",
+   "en": "starter",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Das ist eine kalte Vorspeise.",
+    "t": 216
+   },
+   "example_new": "Als Vorspeise nehme ich eine Suppe.",
+   "note": "die Hauptspeise, die Nachspeise"
+  },
+  {
+   "id": "v21",
+   "de": "durch / halb durch",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "well done / medium (meat)",
+   "level": "expression",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Möchten Sie das Rindfleisch durch oder halb durch?",
+    "t": 223
+   },
+   "example_new": "Das Steak bitte halb durch.",
+   "note": "auch: englisch = rare"
+  },
+  {
+   "id": "v22",
+   "de": "Hauptgang",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hauptgänge",
+   "en": "main course",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Zum Hauptgang servieren wir Gemüse.",
+    "t": 232
+   },
+   "example_new": "Was gibt es zum Hauptgang?"
+  },
+  {
+   "id": "v23",
+   "de": "Sekt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sekte",
+   "en": "sparkling wine",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Wie wär's mit einem Sekt?",
+    "t": 243
+   },
+   "example_new": "Zum Geburtstag trinken wir Sekt."
+  },
+  {
+   "id": "v24",
+   "de": "Kohlensäure",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "carbonation, fizz",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Möchten Sie Wasser mit oder ohne Kohlensäure?",
+    "t": 253
+   },
+   "example_new": "Ich trinke Wasser ohne Kohlensäure.",
+   "note": "still / sprudelnd"
+  },
+  {
+   "id": "v25",
+   "de": "Jahrgang",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Jahrgänge",
+   "en": "vintage; year group",
+   "level": "extra",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Dieser Rotwein ist ein guter Jahrgang.",
+    "t": 257
+   },
+   "example_new": "Wir sind derselbe Jahrgang."
+  }
+ ],
+ "vocab_map": {
+  "title": "Hotel und Restaurant",
+  "groups": [
+   {
+    "label": "Hotel",
+    "items": [
+     "die Reservierung",
+     "der Aufenthalt",
+     "benötigen",
+     "das Erdgeschoss",
+     "das Doppelzimmer"
+    ]
+   },
+   {
+    "label": "Restaurant",
+    "items": [
+     "schmecken",
+     "folgen",
+     "der Aperitif",
+     "die Speisekarte",
+     "bevorzugen",
+     "trocken / lieblich",
+     "das Besteck",
+     "Messer / Gabel",
+     "das Geschirr",
+     "die Serviette",
+     "das Dreigangmenü",
+     "die Vorspeise",
+     "der Hauptgang",
+     "durch / halb durch",
+     "der Sekt",
+     "die Kohlensäure",
+     "der Jahrgang"
+    ]
+   },
+   {
+    "label": "Bezahlen",
+    "items": [
+     "akzeptieren",
+     "Rechnung teilen",
+     "das Wechselgeld"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Höflich fragen im Service: möchten, darf ich, können Sie",
+   "title_en": "Polite service questions",
+   "level_note": null,
+   "explanation": "In hotels and restaurants staff use the formal Sie and polite modal forms: Möchten Sie …? (offer), Darf ich Ihnen …? (permission to serve), Benötigen Sie etwas? (need), Bitte folgen Sie mir. (polite imperative with Sie). Guests ask: Können Sie …? / Könnten Sie …? (more polite) / Ich hätte gern … Thanks and answers: Bitte schön! – Danke schön! – Gern geschehen.",
+   "table": {
+    "head": [
+     "Funktion",
+     "Service",
+     "Gast"
+    ],
+    "rows": [
+     [
+      "anbieten",
+      "Möchten Sie einen Kaffee?",
+      "Ja, gern. / Nein, danke."
+     ],
+     [
+      "erlauben",
+      "Darf ich Ihnen die Speisekarte geben?",
+      "Ja, bitte."
+     ],
+     [
+      "bitten",
+      "Bitte folgen Sie mir.",
+      "Könnten Sie die Rechnung teilen?"
+     ],
+     [
+      "danken",
+      "Gern geschehen.",
+      "Vielen Dank!"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Möchten Sie noch etwas trinken?",
+     "t": 84
+    },
+    {
+     "text": "Darf ich Ihnen die Speisekarte geben?",
+     "t": 112
+    },
+    {
+     "text": "Können Sie die Rechnung teilen?",
+     "t": 140
+    }
+   ],
+   "examples_new": [
+    "Möchten Sie einen Nachtisch?",
+    "Darf ich Ihren Mantel nehmen?",
+    "Könnten Sie mir bitte noch eine Gabel bringen?"
+   ],
+   "pitfall": "With Sie, the imperative keeps the pronoun after the verb: Folgen Sie mir! Behalten Sie das Wechselgeld!",
+   "quick_check": [
+    {
+     "q": "___ Sie noch etwas trinken? (offer)",
+     "a": "Möchten"
+    },
+    {
+     "q": "___ ich Ihnen die Speisekarte geben?",
+     "a": "Darf"
+    },
+    {
+     "q": "Behalten ___ das Wechselgeld!",
+     "a": "Sie"
+    }
+   ]
+  },
+  {
+   "title_de": "Verben mit Dativ: jdm. etwas sagen, gefallen, auffallen",
+   "title_en": "Review: Hat es Ihnen geschmeckt?",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 11)",
+   "explanation": "Compliments are given TO someone, so many verbs in this topic need a dative object (the person) and often an accusative (the thing): jemandem ein Kompliment machen, jemandem etwas sagen, schenken, geben. Some verbs have only a dative object: gefallen, gehören, helfen, auffallen, schmecken. The thing that pleases or tastes good is the subject: Das Essen schmeckt ihm. Dative verbs in service language: schmecken, folgen, helfen, danken; with two objects: geben, empfehlen, bringen (Ihnen = dative, die Speisekarte = accusative).",
+   "table": {
+    "head": [
+     "Verb",
+     "Dativ (Person)",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "jdm. ein Kompliment machen",
+      "meiner Schwester",
+      "Ich habe meiner Schwester ein Kompliment gemacht."
+     ],
+     [
+      "jdm. etwas sagen",
+      "meinem Mann",
+      "Ich sage meinem Mann, dass er gut kocht."
+     ],
+     [
+      "jdm. schmecken",
+      "ihm",
+      "Das Essen schmeckt ihm."
+     ],
+     [
+      "jdm. auffallen",
+      "dir",
+      "Das ist dir aufgefallen."
+     ],
+     [
+      "jdm. gefallen",
+      "mir",
+      "Dein Kleid gefällt mir."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das Essen hat mir sehr gut geschmeckt.",
+    "Folgen Sie mir bitte.",
+    "Ich empfehle Ihnen den Fisch."
+   ],
+   "pitfall": "The person who likes something is in the dative and the thing is the subject: Der Film gefällt mir (not: *Ich gefalle den Film*).",
+   "quick_check": [
+    {
+     "q": "Das Kleid gefällt ___. (ich)",
+     "a": "mir"
+    },
+    {
+     "q": "Ich mache ___ ein Kompliment. (du)",
+     "a": "dir"
+    },
+    {
+     "q": "Das Essen schmeckt ___ Kindern.",
+     "a": "den"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Hat es Ihnen geschmeckt?",
+     "t": 82
+    },
+    {
+     "text": "Bitte folgen Sie mir zu Ihrem Tisch.",
+     "t": 96
+    },
+    {
+     "text": "Darf ich Ihnen die Speisekarte geben?",
+     "t": 112
+    }
+   ]
+  },
+  {
+   "title_de": "Adjektive als Nomen: der Erwachsene, ein Jugendlicher",
+   "title_en": "Review: einen trockenen Wein, ein kaltes Bier",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 10)",
+   "explanation": "Some nouns are adjectives (or participles) written with a capital letter: der/die Erwachsene, der/die Jugendliche, der/die Vorgesetzte, der/die Deutsche. They keep adjective endings, so the ending changes with the article and the case: der Erwachsene, ein Erwachsener, die Erwachsenen, mit den Jugendlichen. Neuter forms after etwas/nichts/viel/alles work the same way: etwas Neues, nichts Besonderes, das Beste. Adjective endings after ein/eine in the accusative: einen trockenen Wein (m), eine kalte Vorspeise (f), ein kaltes Bier (n).",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "feminin",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "bestimmt (Nom.)",
+      "der Erwachsene",
+      "die Erwachsene",
+      "die Erwachsenen"
+     ],
+     [
+      "unbestimmt (Nom.)",
+      "ein Erwachsener",
+      "eine Erwachsene",
+      "Erwachsene"
+     ],
+     [
+      "Dativ",
+      "mit dem Jugendlichen",
+      "mit der Jugendlichen",
+      "mit (den) Jugendlichen"
+     ],
+     [
+      "neutral",
+      "etwas Neues",
+      "nichts Besonderes",
+      "das Wichtigste"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich hätte gern einen trockenen Weißwein.",
+    "Wir haben eine warme Suppe.",
+    "Möchten Sie ein großes Bier?"
+   ],
+   "pitfall": "The ending depends on the article: ein Erwachsener, but der Erwachsene (like ein großer Mann / der große Mann).",
+   "quick_check": [
+    {
+     "q": "Das Ticket kostet für ___ 10 Euro. (Erwachsene, Plural ohne Artikel)",
+     "a": "Erwachsene"
+    },
+    {
+     "q": "Er ist ein ___. (Jugendlich-, mask., Nom.)",
+     "a": "Jugendlicher"
+    },
+    {
+     "q": "Ich habe etwas ___ gekauft. (neu)",
+     "a": "Neues"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Das ist eine kalte Vorspeise.",
+     "t": 216
+    },
+    {
+     "text": "Ich empfehle Ihnen ein kaltes Bier.",
+     "t": 191
+    },
+    {
+     "text": "Bevorzugen Sie einen trockenen oder lieblichen Wein?",
+     "t": 126
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Höfliche Intonation",
+  "explanation": "Polite yes/no questions rise at the end: Möchten Sie einen KAFfee? ↗ Wh-questions fall: Wie möchten Sie beZAHlen? ↘ Greetings and wishes are said with a friendly, slightly rising-falling melody: Gute REIse! Herzlich WILLkommen!",
+  "items": [
+   {
+    "de": "Möchten Sie noch etwas trinken?",
+    "note": "rising ↗"
+   },
+   {
+    "de": "Wie möchten Sie bezahlen?",
+    "note": "falling ↘"
+   },
+   {
+    "de": "Gern geschehen.",
+    "note": "GERN ge-sche-hen"
+   },
+   {
+    "de": "Erdgeschoss",
+    "note": "ERD-ge-schoss"
+   }
+  ],
+  "task": "Sagen Sie freundlich: „Willkommen in unserem Hotel! Haben Sie eine Reservierung?“"
+ },
+ "real_life": [
+  {
+   "title": "An der Rezeption",
+   "context": "Ein Gast checkt ein. / A guest checks in.",
+   "lines": [
+    {
+     "speaker": "Rezeptionistin",
+     "text": "Guten Tag und willkommen in unserem Hotel! Haben Sie eine Reservierung?"
+    },
+    {
+     "speaker": "Herr Okafor",
+     "text": "Ja, auf den Namen Okafor. Ein Doppelzimmer für drei Nächte."
+    },
+    {
+     "speaker": "Rezeptionistin",
+     "text": "Hier ist Ihr Schlüssel. Das Zimmer hat ein eigenes Bad. Benötigen Sie noch etwas?"
+    },
+    {
+     "speaker": "Herr Okafor",
+     "text": "Wo ist das Frühstück?"
+    },
+    {
+     "speaker": "Rezeptionistin",
+     "text": "Im Erdgeschoss, ab sieben Uhr. Genießen Sie Ihren Aufenthalt!"
+    }
+   ]
+  },
+  {
+   "title": "Im Restaurant",
+   "context": "Ein Paar bestellt und bezahlt. / A couple orders and pays.",
+   "lines": [
+    {
+     "speaker": "Kellner",
+     "text": "Bitte folgen Sie mir zu Ihrem Tisch. Darf ich Ihnen die Speisekarte geben?"
+    },
+    {
+     "speaker": "Frau Lind",
+     "text": "Danke. Wir nehmen das Dreigangmenü. Das Steak bitte halb durch."
+    },
+    {
+     "speaker": "Kellner",
+     "text": "Möchten Sie Wasser mit oder ohne Kohlensäure?"
+    },
+    {
+     "speaker": "Herr Lind",
+     "text": "Ohne, bitte. – Später: Wir möchten zahlen. Können Sie die Rechnung teilen?"
+    },
+    {
+     "speaker": "Kellner",
+     "text": "Natürlich. Hat es Ihnen geschmeckt?"
+    },
+    {
+     "speaker": "Frau Lind",
+     "text": "Sehr gut! Behalten Sie das Wechselgeld."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Speisekarte",
+     "menu"
+    ],
+    [
+     "das Besteck",
+     "cutlery"
+    ],
+    [
+     "die Vorspeise",
+     "starter"
+    ],
+    [
+     "der Hauptgang",
+     "main course"
+    ],
+    [
+     "das Wechselgeld",
+     "change"
+    ],
+    [
+     "das Erdgeschoss",
+     "ground floor"
+    ],
+    [
+     "die Serviette",
+     "napkin"
+    ],
+    [
+     "bevorzugen",
+     "to prefer"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was sagt man?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was sagt man, wenn jemand „Danke“ sagt?",
+     "options": [
+      "Gern geschehen.",
+      "Gute Reise.",
+      "Entschuldigen Sie."
+     ],
+     "answer": 0,
+     "explain": "„Gern geschehen.“",
+     "t": 16
+    },
+    {
+     "q": "Was fragt man nach dem Essen?",
+     "options": [
+      "Hat es Ihnen geschmeckt?",
+      "Haben Sie gut geschlafen?",
+      "Wie heißen Sie?"
+     ],
+     "answer": 0,
+     "explain": "„Hat es Ihnen geschmeckt?“",
+     "t": 82
+    },
+    {
+     "q": "Wie bezahlt man laut Video?",
+     "options": [
+      "auch mit Kreditkarte",
+      "nur bar",
+      "nur online"
+     ],
+     "answer": 0,
+     "explain": "„Wir akzeptieren Kreditkarten.“",
+     "t": 138
+    },
+    {
+     "q": "Was ist das Gegenteil von „trockenem“ Wein?",
+     "options": [
+      "lieblicher Wein",
+      "nasser Wein",
+      "roter Wein"
+     ],
+     "answer": 0,
+     "explain": "trocken – lieblich.",
+     "t": 126
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Heute gibt es ein Dreigangmenü.",
+     "answer": true,
+     "explain": "„Heute bieten wir ein Dreigangmenü an.“",
+     "t": 179
+    },
+    {
+     "q": "Es gibt Stoffservietten.",
+     "answer": false,
+     "explain": "„Wir haben keine Stoffservietten.“",
+     "t": 169
+    },
+    {
+     "q": "Zum Hauptgang gibt es Gemüse.",
+     "answer": true,
+     "explain": "„Zum Hauptgang servieren wir Gemüse.“",
+     "t": 232
+    },
+    {
+     "q": "Das Geschirr ist sauber.",
+     "answer": false,
+     "explain": "„Das Geschirr ist dreckig.“",
+     "t": 163
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Höfliche Fragen",
+   "instruction_de": "Ergänzen Sie Möchten, Darf, Können oder Sie.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ Sie einen Kaffee?",
+     "answers": [
+      "Möchten"
+     ],
+     "explain": "Angebot."
+    },
+    {
+     "q": "___ ich Ihnen die Speisekarte geben?",
+     "answers": [
+      "Darf"
+     ],
+     "explain": "Erlaubnis."
+    },
+    {
+     "q": "___ Sie die Rechnung teilen?",
+     "answers": [
+      "Können",
+      "Könnten"
+     ],
+     "explain": "Bitte."
+    },
+    {
+     "q": "Bitte folgen ___ mir.",
+     "answers": [
+      "Sie"
+     ],
+     "explain": "Imperativ Sie."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Dativ",
+   "instruction_de": "Ergänzen Sie Ihnen oder mir.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Hat es ___ geschmeckt? (Sie)",
+     "answers": [
+      "Ihnen"
+     ],
+     "explain": "schmecken + Dativ."
+    },
+    {
+     "q": "Bitte folgen Sie ___. (ich)",
+     "answers": [
+      "mir"
+     ],
+     "explain": "folgen + Dativ."
+    },
+    {
+     "q": "Ich empfehle ___ ein kaltes Bier. (Sie)",
+     "answers": [
+      "Ihnen"
+     ],
+     "explain": "empfehlen + Dativ."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Adjektivendungen",
+   "instruction_de": "Ergänzen Sie die Endung.",
+   "instruction_en": "Fill in the ending.",
+   "items": [
+    {
+     "q": "Ich empfehle Ihnen ein kalt___ Bier.",
+     "answers": [
+      "es"
+     ],
+     "explain": "neutral Akk.: -es."
+    },
+    {
+     "q": "Bevorzugen Sie einen trocken___ Wein?",
+     "answers": [
+      "en"
+     ],
+     "explain": "maskulin Akk.: -en."
+    },
+    {
+     "q": "Das ist eine kalt___ Vorspeise.",
+     "answers": [
+      "e"
+     ],
+     "explain": "feminin: -e."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "eine Reservierung?",
+      "Haben",
+      "Sie"
+     ],
+     "answer": "Haben Sie eine Reservierung?",
+     "alt": []
+    },
+    {
+     "words": [
+      "das Wechselgeld.",
+      "Behalten",
+      "Sie"
+     ],
+     "answer": "Behalten Sie das Wechselgeld.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf der Terrasse.",
+      "Wir",
+      "das Mittagessen",
+      "servieren"
+     ],
+     "answer": "Wir servieren das Mittagessen auf der Terrasse.",
+     "alt": []
+    },
+    {
+     "words": [
+      "bezahlen?",
+      "Wie",
+      "Sie",
+      "möchten"
+     ],
+     "answer": "Wie möchten Sie bezahlen?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Benötigen Sie etwas?“",
+     "options": [
+      "Brauchen Sie etwas?",
+      "Möchten Sie bezahlen?",
+      "Sind Sie müde?"
+     ],
+     "answer": 0,
+     "explain": "benötigen = brauchen.",
+     "t": 60
+    },
+    {
+     "q": "„halb durch“ (Fleisch)",
+     "options": [
+      "medium",
+      "roh",
+      "sehr gut gebraten"
+     ],
+     "answer": 0,
+     "explain": "= innen noch rosa.",
+     "t": 223
+    },
+    {
+     "q": "„ein guter Jahrgang“",
+     "options": [
+      "ein gutes Jahr für den Wein",
+      "ein langes Jahr",
+      "ein junger Kellner"
+     ],
+     "answer": 0,
+     "explain": "Jahrgang = Erntejahr.",
+     "t": 257
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Ein Restaurantbesuch",
+   "instruction_de": "Schreiben Sie einen Dialog (8–10 Zeilen) im Restaurant: begrüßen, bestellen, Problem (z. B. Besteck fehlt), bezahlen mit Trinkgeld.",
+   "instruction_en": "Write a restaurant dialogue.",
+   "items": [
+    {
+     "q": "begrüßen – bestellen – Problem – bezahlen"
+    }
+   ],
+   "model": "Kellnerin: Guten Abend! Haben Sie eine Reservierung? – Gast: Ja, auf den Namen Hassan. – Kellnerin: Bitte folgen Sie mir. Darf ich Ihnen die Speisekarte geben? – Gast: Danke. Ich nehme die Suppe als Vorspeise und den Fisch zum Hauptgang. – Kellnerin: Möchten Sie Wasser mit oder ohne Kohlensäure? – Gast: Ohne, bitte. Entschuldigen Sie, das Besteck fehlt. – Kellnerin: Oh, hier sind Messer und Gabel. – Gast (später): Ich möchte bitte zahlen. – Kellnerin: Hat es Ihnen geschmeckt? Das macht 23,50 Euro. – Gast: Sehr gut! Machen Sie 26. Behalten Sie den Rest."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Rollenspiel: Hotel und Restaurant. Eine Person arbeitet im Service, die andere ist Gast. Tauschen Sie die Rollen. / Role-play.",
+  "prep": [
+   "Ankunft im Hotel",
+   "Bestellung im Restaurant",
+   "Bezahlen"
+  ],
+  "starters": [
+   "Willkommen! Haben Sie eine Reservierung?",
+   "Darf ich Ihnen …?",
+   "Möchten Sie …?",
+   "Ich hätte gern …",
+   "Können Sie die Rechnung teilen?"
+  ],
+  "checklist": [
+   "I used Sie throughout.",
+   "I used möchten / darf ich / können.",
+   "I solved a small problem politely.",
+   "I paid with a tip."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wo ist das Erdgeschoss?",
+    "a": "unten, auf Straßenhöhe"
+   },
+   {
+    "q": "Hat es ___ geschmeckt? (Sie)",
+    "a": "Ihnen"
+   },
+   {
+    "q": "Was ist Besteck?",
+    "a": "Messer, Gabel, Löffel"
+   },
+   {
+    "q": "Gegenteil von „trocken“ (Wein)?",
+    "a": "lieblich"
+   },
+   {
+    "q": "Was sagt man auf „Danke“?",
+    "a": "Gern geschehen. / Bitte schön."
+   },
+   {
+    "q": "Was ist eine Vorspeise?",
+    "a": "der erste Gang"
+   }
+  ],
+  "can_do": [
+   "I understand hotel and restaurant phrases.",
+   "I can order and pay.",
+   "I can ask polite service questions.",
+   "I know restaurant vocabulary."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Beschreiben Sie Ihr letztes Restaurant-Erlebnis.",
+   "Was bestellen Sie gern als Vorspeise und Hauptgang?",
+   "Wie bezahlen Sie meistens?",
+   "Haben Sie schon in der Gastronomie gearbeitet?"
+  ]
+ },
+ "culture_note": {
+  "title": "Arbeiten in der Gastronomie",
+  "text": "Germany's hotel and restaurant sector (Gastronomie or Gastgewerbe) employs around two million people, and many newcomers to Germany find their first job there. Typical training occupations are Hotelfachmann/-frau, Restaurantfachmann/-frau and Koch/Köchin, usually as a three-year dual vocational training. Service staff address guests with Sie and use polite forms such as 'Darf ich …?' and 'Möchten Sie …?'. In restaurants, guests normally pay at the table: the waiter brings the bill, you say the total including the tip, and you can ask to pay separately (getrennt) or together (zusammen)."
+ }
+}

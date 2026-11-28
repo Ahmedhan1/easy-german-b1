@@ -5785,5 +5785,61 @@
    }
   ],
   "first_ep": 81
+ },
+ "hoefliche_fragen_sie": {
+  "title_de": "Höflich fragen im Service: möchten, darf ich, können Sie",
+  "title_en": "Polite service questions",
+  "level_note": null,
+  "explanation": "In hotels and restaurants staff use the formal Sie and polite modal forms: Möchten Sie …? (offer), Darf ich Ihnen …? (permission to serve), Benötigen Sie etwas? (need), Bitte folgen Sie mir. (polite imperative with Sie). Guests ask: Können Sie …? / Könnten Sie …? (more polite) / Ich hätte gern … Thanks and answers: Bitte schön! – Danke schön! – Gern geschehen.",
+  "table": {
+   "head": [
+    "Funktion",
+    "Service",
+    "Gast"
+   ],
+   "rows": [
+    [
+     "anbieten",
+     "Möchten Sie einen Kaffee?",
+     "Ja, gern. / Nein, danke."
+    ],
+    [
+     "erlauben",
+     "Darf ich Ihnen die Speisekarte geben?",
+     "Ja, bitte."
+    ],
+    [
+     "bitten",
+     "Bitte folgen Sie mir.",
+     "Könnten Sie die Rechnung teilen?"
+    ],
+    [
+     "danken",
+     "Gern geschehen.",
+     "Vielen Dank!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Möchten Sie einen Nachtisch?",
+   "Darf ich Ihren Mantel nehmen?",
+   "Könnten Sie mir bitte noch eine Gabel bringen?"
+  ],
+  "pitfall": "With Sie, the imperative keeps the pronoun after the verb: Folgen Sie mir! Behalten Sie das Wechselgeld!",
+  "quick_check": [
+   {
+    "q": "___ Sie noch etwas trinken? (offer)",
+    "a": "Möchten"
+   },
+   {
+    "q": "___ ich Ihnen die Speisekarte geben?",
+    "a": "Darf"
+   },
+   {
+    "q": "Behalten ___ das Wechselgeld!",
+    "a": "Sie"
+   }
+  ],
+  "first_ep": 82
  }
 }
