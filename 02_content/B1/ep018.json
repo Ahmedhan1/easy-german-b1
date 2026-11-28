@@ -752,8 +752,8 @@
     "t": 95
    },
    "example_new": "Hat jemand angerufen? – Nicht, dass ich wüsste.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v06",
@@ -786,8 +786,8 @@
    },
    "example_new": "Ich komme gut mit meinen Nachbarn aus.",
    "forms": "kommt aus – ist ausgekommen",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v08",
@@ -913,8 +913,8 @@
     "t": 255
    },
    "example_new": "Sie hat mir die Tür vor der Nase zugeknallt.",
-   "icon": "door",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "door"
   },
   {
    "id": "v16",
@@ -945,8 +945,8 @@
     "t": 270
    },
    "example_new": "Nimm bitte Rücksicht auf die Nachbarn!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v18",
@@ -978,8 +978,8 @@
     "t": 414
    },
    "example_new": "In unserem Mehrfamilienhaus wohnen zwölf Parteien.",
-   "icon": "building",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "building"
   },
   {
    "id": "v20",
@@ -996,8 +996,8 @@
    },
    "example_new": "Nach Absprache mit der Chefin darf ich früher gehen.",
    "note": "sich absprechen (chapter 1)",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v21",
@@ -1061,8 +1061,8 @@
     "t": 553
    },
    "example_new": "Kannst du den Fernseher leiser machen?",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v25",
@@ -1127,8 +1127,8 @@
    },
    "example_new": "Ich habe eine Bitte: Kannst du mir helfen?",
    "collocation": "eine Bitte an jdn. haben",
-   "icon": "pray",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pray"
   }
  ],
  "vocab_map": {

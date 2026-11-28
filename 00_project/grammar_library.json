@@ -4752,5 +4752,61 @@
    }
   ],
   "first_ep": 62
+ },
+ "wuenschen_traeumen": {
+  "title_de": "sich etwas wünschen, träumen von, Lust haben auf",
+  "title_en": "Wishing and dreaming: sich etwas wünschen, träumen von",
+  "level_note": null,
+  "explanation": "sich (Dativ) etwas (Akkusativ) wünschen: Ich wünsche mir eine Gitarre. Was wünschst du dir? – The reflexive pronoun is in the dative (mir, dir), the wish is in the accusative. träumen von + Dativ: Ich träume von einer Profiausrüstung. Wovon träumst du? – Davon, nach Irland zu fahren. With an infinitive: Mein größter Traum ist (es), nach Afrika zu fahren.",
+  "table": {
+   "head": [
+    "Verb",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich wünschen",
+     "mir/dir + Akk.",
+     "Ich wünsche mir einen Hund."
+    ],
+    [
+     "träumen von",
+     "von + Dat.",
+     "Ich träume von einer Reise."
+    ],
+    [
+     "Wovon? – Davon, …",
+     "da(r)- + zu-Infinitiv",
+     "Davon, in Irland zu leben."
+    ],
+    [
+     "Mein Traum ist,",
+     "… zu + Infinitiv",
+     "Mein Traum ist, fliegen zu können."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Was wünschst du dir zum Geburtstag?",
+   "Sie träumt von einem eigenen Café.",
+   "Mein größter Traum ist, die Welt zu sehen."
+  ],
+  "pitfall": "Don't forget the pronoun: Ich wünsche mir … (not: Ich wünsche …). Ich wünsche dir … is a wish for another person: Ich wünsche dir viel Glück!",
+  "quick_check": [
+   {
+    "q": "Was wünschst du ___ zum Geburtstag?",
+    "a": "dir"
+   },
+   {
+    "q": "Ich träume ___ einem Haus am Meer.",
+    "a": "von"
+   },
+   {
+    "q": "___ träumst du? (question word)",
+    "a": "Wovon"
+   }
+  ],
+  "first_ep": 63
  }
 }

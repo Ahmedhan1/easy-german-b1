@@ -511,7 +511,9 @@
     "t": 81
    },
    "example_new": "Die Abfahrt des Zuges ist um 8 Uhr.",
-   "note": "abfahren = to depart"
+   "note": "abfahren = to depart",
+   "icon": "clock-play",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -575,7 +577,9 @@
     "text": "Janusch hat einen Aufkleber auf dem Rücken.",
     "t": 132
    },
-   "example_new": "Auf meinem Laptop sind viele Aufkleber."
+   "example_new": "Auf meinem Laptop sind viele Aufkleber.",
+   "icon": "sticker",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -643,7 +647,9 @@
    },
    "example_new": "Wer wäscht heute ab?",
    "forms": "wäscht ab – hat abgewaschen",
-   "note": "der Abwasch = the washing-up"
+   "note": "der Abwasch = the washing-up",
+   "icon": "wash",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -723,7 +729,9 @@
    },
    "example_new": "Mein Pass läuft nächstes Jahr ab.",
    "forms": "läuft ab – ist abgelaufen",
-   "note": "das Ablaufdatum = expiry date"
+   "note": "das Ablaufdatum = expiry date",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -804,7 +812,9 @@
     "text": "dass man einfach irgendwo ohne Ziel rumhängt",
     "t": 352
    },
-   "example_new": "Wir sind ohne Ziel durch die Stadt gelaufen."
+   "example_new": "Wir sind ohne Ziel durch die Stadt gelaufen.",
+   "icon": "unlink",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -867,7 +877,8 @@
      "die Hälfte",
      "der Aufkleber",
      "das Geschirr"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Verben (wörtlich)",
@@ -879,7 +890,8 @@
      "abbrechen",
      "abgeben",
      "ablehnen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Verben (übertragen)",
@@ -891,7 +903,8 @@
      "verlieren",
      "Abgemacht!",
      "ohne Ziel"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Sprache",
@@ -903,7 +916,8 @@
      "fortgeschritten",
      "wörtlich",
      "der Dreh"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

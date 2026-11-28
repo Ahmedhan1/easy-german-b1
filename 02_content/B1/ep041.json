@@ -480,7 +480,9 @@
     "t": 0
    },
    "example_new": "Ich habe eine Bitte an dich.",
-   "note": "bitten um + Akk.; bitte (adverb) = please"
+   "note": "bitten um + Akk.; bitte (adverb) = please",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -496,7 +498,9 @@
     "t": 0
    },
    "example_new": "Wie formuliert man das höflich?",
-   "forms": "formuliert – hat formuliert"
+   "forms": "formuliert – hat formuliert",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -512,7 +516,9 @@
     "t": 14
    },
    "example_new": "Vor Kurzem bin ich umgezogen.",
-   "note": "= neulich, kürzlich"
+   "note": "= neulich, kürzlich",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -527,7 +533,9 @@
     "text": "in einer Nachbarschafts-WhatsApp-Gruppe",
     "t": 14
    },
-   "example_new": "In unserer Nachbarschaft gibt es einen Park."
+   "example_new": "In unserer Nachbarschaft gibt es einen Park.",
+   "icon": "building-community",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -575,7 +583,9 @@
     "t": 14
    },
    "example_new": "Das klingt gut!",
-   "forms": "klingt – hat geklungen"
+   "forms": "klingt – hat geklungen",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -691,7 +701,9 @@
    },
    "example_new": "Darf ich dich um einen Gefallen bitten?",
    "forms": "bittet – hat gebeten",
-   "note": "NOT: fragen nach (to ask about)"
+   "note": "NOT: fragen nach (to ask about)",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -721,7 +733,9 @@
     "text": "dann sind die Rollen ziemlich klar verteilt",
     "t": 186
    },
-   "example_new": "Welche Rolle spielst du im Team?"
+   "example_new": "Welche Rolle spielst du im Team?",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -737,7 +751,9 @@
     "t": 186
    },
    "example_new": "Die Lehrerin verteilt die Hefte.",
-   "forms": "verteilt – hat verteilt"
+   "forms": "verteilt – hat verteilt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -753,7 +769,9 @@
     "t": 200
    },
    "example_new": "Das war keine Frage, sondern eine Aufforderung.",
-   "note": "auffordern = to call on, to ask to"
+   "note": "auffordern = to call on, to ask to",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -801,7 +819,9 @@
     "t": 292
    },
    "example_new": "Der Umzug war sehr anstrengend.",
-   "note": "umziehen"
+   "note": "umziehen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -849,7 +869,9 @@
     "t": 301
    },
    "example_new": "Mit einem Lächeln signalisiert man Freundlichkeit.",
-   "forms": "signalisiert – hat signalisiert"
+   "forms": "signalisiert – hat signalisiert",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -882,7 +904,9 @@
    },
    "example_new": "Kannst du mein Paket annehmen?",
    "forms": "nimmt an – hat angenommen",
-   "note": "Recycled from chapter 35"
+   "note": "Recycled from chapter 35",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -913,7 +937,9 @@
     "text": "Oder andersherum gesagt",
     "t": 241
    },
-   "example_new": "Du hältst das Buch andersherum."
+   "example_new": "Du hältst das Buch andersherum.",
+   "icon": "pray",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -931,7 +957,8 @@
      "der Gesprächspartner",
      "die Rolle",
      "andersherum"
-    ]
+    ],
+    "icon": "pray"
    },
    {
     "label": "Höflichkeit",
@@ -943,7 +970,8 @@
      "die Erwartung",
      "nerven",
      "aufhören"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -955,7 +983,8 @@
      "unreal",
      "zutreffen",
      "sich etwas ausdenken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -965,7 +994,8 @@
      "der Umzug",
      "annehmen",
      "verteilen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

@@ -801,7 +801,9 @@
     "t": 119
    },
    "example_new": "Umgib dich mit positiven Menschen.",
-   "forms": "umgibt sich – hat sich umgeben"
+   "forms": "umgibt sich – hat sich umgeben",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -931,7 +933,9 @@
     "text": "Den Herd brauche ich auf jeden Fall.",
     "t": 243
    },
-   "example_new": "Das Essen steht auf dem Herd."
+   "example_new": "Das Essen steht auf dem Herd.",
+   "icon": "cooker",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -946,7 +950,9 @@
     "text": "Töpfe, Pfannen, Besteck, Gewürze",
     "t": 276
    },
-   "example_new": "Das Besteck liegt in der Schublade."
+   "example_new": "Das Besteck liegt in der Schublade.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -961,7 +967,9 @@
     "text": "Töpfe, Pfannen, Besteck, Gewürze",
     "t": 276
    },
-   "example_new": "Ohne Gewürze schmeckt das Essen langweilig."
+   "example_new": "Ohne Gewürze schmeckt das Essen langweilig.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -976,7 +984,9 @@
     "text": "und einen Kühlschrank eigentlich auch, um Sachen zu kühlen",
     "t": 288
    },
-   "example_new": "Die Milch steht im Kühlschrank."
+   "example_new": "Die Milch steht im Kühlschrank.",
+   "icon": "fridge",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -991,7 +1001,9 @@
     "text": "Und natürlich Lebensmittel.",
     "t": 288
    },
-   "example_new": "Lebensmittel sind teurer geworden."
+   "example_new": "Lebensmittel sind teurer geworden.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1006,7 +1018,9 @@
     "text": "Essen, und Töpfe und Schüsseln und Tassen.",
     "t": 332
    },
-   "example_new": "Gib mir bitte die große Schüssel."
+   "example_new": "Gib mir bitte die große Schüssel.",
+   "icon": "bowl",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1022,7 +1036,9 @@
     "t": 345
    },
    "example_new": "Mein Rasierapparat ist kaputt.",
-   "note": "sich rasieren"
+   "note": "sich rasieren",
+   "icon": "razor",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1037,7 +1053,9 @@
     "text": "Toilette, Waschbecken, Dusche.",
     "t": 356
    },
-   "example_new": "Das Waschbecken ist verstopft."
+   "example_new": "Das Waschbecken ist verstopft.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1052,7 +1070,9 @@
     "text": "Zahnbürste, Shampoo, Duschgel, Handtücher",
     "t": 373
    },
-   "example_new": "Ich brauche ein frisches Handtuch."
+   "example_new": "Ich brauche ein frisches Handtuch.",
+   "icon": "texture",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1068,7 +1088,9 @@
     "t": 399
    },
    "example_new": "Das Sofa ist sehr bequem.",
-   "note": "Gegenteil: unbequem"
+   "note": "Gegenteil: unbequem",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1083,7 +1105,9 @@
     "text": "Ein Bett und Bettzeug und schöne Bettwäsche.",
     "t": 399
    },
-   "example_new": "Ich wechsle jede Woche die Bettwäsche."
+   "example_new": "Ich wechsle jede Woche die Bettwäsche.",
+   "icon": "bed",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1134,7 +1158,8 @@
      "sich umgeben mit",
      "abfärben auf",
      "anstecken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Küche",
@@ -1145,7 +1170,8 @@
      "der Kühlschrank",
      "die Lebensmittel",
      "die Schüssel"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Bad und Schlafzimmer",
@@ -1155,7 +1181,8 @@
      "das Handtuch",
      "bequem",
      "die Bettwäsche"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Leben und Dinge",
@@ -1167,7 +1194,8 @@
      "vorsätzlich",
      "der Zufall",
      "die Anforderung"
-    ]
+    ],
+    "icon": "box"
    }
   ]
  },

@@ -414,7 +414,9 @@
     "text": "Das ist der Schatten des Baumes.",
     "t": 8
    },
-   "example_new": "Im Sommer sitze ich gern im Schatten."
+   "example_new": "Im Sommer sitze ich gern im Schatten.",
+   "icon": "shadow",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -445,7 +447,9 @@
     "t": 36
    },
    "example_new": "Das Gerät ist kaputt.",
-   "note": "das Fitnessgerät, das Küchengerät"
+   "note": "das Fitnessgerät, das Küchengerät",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -460,7 +464,9 @@
     "text": "Das ist der Boxsack.",
     "t": 48
    },
-   "example_new": "Er trainiert jeden Tag am Boxsack."
+   "example_new": "Er trainiert jeden Tag am Boxsack.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -476,7 +482,9 @@
     "t": 48
    },
    "example_new": "Man darf niemanden schlagen.",
-   "forms": "schlägt – hat geschlagen"
+   "forms": "schlägt – hat geschlagen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -506,7 +514,9 @@
     "text": "Das Gewicht der Hantel ist 10 Kilo.",
     "t": 62
    },
-   "example_new": "Wie viel Gewicht kannst du heben?"
+   "example_new": "Wie viel Gewicht kannst du heben?",
+   "icon": "weight",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -521,7 +531,9 @@
     "text": "Die Wucht des Balles haut Camilla um.",
     "t": 70
    },
-   "example_new": "Der Ball kam mit voller Wucht."
+   "example_new": "Der Ball kam mit voller Wucht.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -537,7 +549,9 @@
     "t": 70
    },
    "example_new": "Die Nachricht hat mich umgehauen!",
-   "forms": "haut um – hat umgehauen"
+   "forms": "haut um – hat umgehauen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -567,7 +581,9 @@
     "text": "Der Punktestand des Spiels ist 1:0.",
     "t": 94
    },
-   "example_new": "Wie ist der Punktestand?"
+   "example_new": "Wie ist der Punktestand?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -582,7 +598,9 @@
     "text": "Das ist der Torwart des blauen Teams.",
     "t": 105
    },
-   "example_new": "Unser Torwart hat drei Bälle gehalten."
+   "example_new": "Unser Torwart hat drei Bälle gehalten.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -598,7 +616,9 @@
     "t": 105
    },
    "example_new": "Wer hat das Tor geschossen?",
-   "collocation": "ein Tor schießen"
+   "collocation": "ein Tor schießen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -630,7 +650,9 @@
     "text": "die Taktik des Spiels",
     "t": 120
    },
-   "example_new": "Der Trainer erklärt die Taktik."
+   "example_new": "Der Trainer erklärt die Taktik.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -646,7 +668,9 @@
     "t": 131
    },
    "example_new": "Der Ball ging ins Netz.",
-   "note": "also: das Internet = das Netz"
+   "note": "also: das Internet = das Netz",
+   "icon": "network",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -661,7 +685,9 @@
     "text": "Wessen Schlüsselbund ist das?",
     "t": 152
    },
-   "example_new": "Ich habe meinen Schlüsselbund verloren."
+   "example_new": "Ich habe meinen Schlüsselbund verloren.",
+   "icon": "key",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -692,7 +718,9 @@
     "t": 174
    },
    "example_new": "Unsere Mannschaft hat gewonnen.",
-   "note": "= das Team"
+   "note": "= das Team",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -708,7 +736,9 @@
     "t": 174
    },
    "example_new": "Das Training beginnt um 17 Uhr.",
-   "note": "trainieren"
+   "note": "trainieren",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -739,7 +769,9 @@
     "text": "Das ist die Flagge Dänemarks.",
     "t": 196
    },
-   "example_new": "Die deutsche Flagge ist schwarz-rot-gold."
+   "example_new": "Die deutsche Flagge ist schwarz-rot-gold.",
+   "icon": "flag",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -754,7 +786,8 @@
      "der Schlüsselbund",
      "der Eingang",
      "die Seite"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sport",
@@ -772,7 +805,8 @@
      "das Netz",
      "die Mannschaft",
      "das Training"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Grammatik",
@@ -781,14 +815,16 @@
      "wessen",
      "selten",
      "besprechen"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Sonstiges",
     "items": [
      "der Schatten",
      "die Flagge"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

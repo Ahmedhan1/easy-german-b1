@@ -685,7 +685,9 @@
     "text": "Bier und Schweinshaxe.",
     "t": 27
    },
-   "example_new": "In Bayern isst man gern Schweinshaxe."
+   "example_new": "In Bayern isst man gern Schweinshaxe.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -716,7 +718,9 @@
     "text": "Es gibt ja diese Klischees, die im Ausland so kursieren.",
     "t": 71
    },
-   "example_new": "Das ist doch nur ein Klischee!"
+   "example_new": "Das ist doch nur ein Klischee!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -732,7 +736,9 @@
     "t": 71
    },
    "example_new": "Im Internet kursieren viele Gerüchte.",
-   "forms": "kursiert – hat kursiert"
+   "forms": "kursiert – hat kursiert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -764,7 +770,9 @@
     "t": 81
    },
    "example_new": "Zum Braten gibt es Klöße und Rotkohl.",
-   "note": "süddeutsch auch: der Knödel"
+   "note": "süddeutsch auch: der Knödel",
+   "icon": "dumpling",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -810,7 +818,9 @@
     "text": "im Verhältnis zu allen anderen",
     "t": 94
    },
-   "example_new": "Im Verhältnis zu Berlin ist München teuer."
+   "example_new": "Im Verhältnis zu Berlin ist München teuer.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -841,7 +851,9 @@
     "text": "Die sogenannten deutschen Tugenden.",
     "t": 105
    },
-   "example_new": "Das ist das sogenannte Wirtschaftswunder."
+   "example_new": "Das ist das sogenannte Wirtschaftswunder.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -873,7 +885,9 @@
     "t": 130
    },
    "example_new": "Entschuldigung, ich bin in Eile.",
-   "note": "sich beeilen"
+   "note": "sich beeilen",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -889,7 +903,9 @@
     "t": 147
    },
    "example_new": "Mir fällt sein Name nicht ein.",
-   "forms": "fällt ein – ist eingefallen"
+   "forms": "fällt ein – ist eingefallen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -937,7 +953,9 @@
     "t": 175
    },
    "example_new": "Bist du mit deiner Wohnung zufrieden?",
-   "note": "die Zufriedenheit"
+   "note": "die Zufriedenheit",
+   "icon": "mood-smile-beam",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -953,7 +971,9 @@
     "t": 187
    },
    "example_new": "Ich fühle mich in Berlin sehr wohl.",
-   "forms": "fühlt sich wohl – hat sich wohlgefühlt"
+   "forms": "fühlt sich wohl – hat sich wohlgefühlt",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -968,7 +988,9 @@
     "text": "dass es keine deutschen Pommesbuden mehr gibt",
     "t": 217
    },
-   "example_new": "An der Ecke ist eine Pommesbude."
+   "example_new": "An der Ecke ist eine Pommesbude.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1015,7 +1037,9 @@
     "t": 257
    },
    "example_new": "Er neigt zu Übertreibungen.",
-   "forms": "neigt – hat geneigt"
+   "forms": "neigt – hat geneigt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1031,7 +1055,9 @@
     "t": 262
    },
    "example_new": "Ich verstehe mich gut mit meinen Kollegen.",
-   "forms": "versteht sich – hat sich verstanden"
+   "forms": "versteht sich – hat sich verstanden",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1061,7 +1087,9 @@
     "text": "Australien war für mich so ein Lebenstraum",
     "t": 281
    },
-   "example_new": "Ein eigenes Café ist ihr Lebenstraum."
+   "example_new": "Ein eigenes Café ist ihr Lebenstraum.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1095,7 +1123,8 @@
      "hektisch",
      "in Eile sein",
      "leidenschaftlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Essen",
@@ -1103,7 +1132,8 @@
      "die Schweinshaxe",
      "der Kloß",
      "die Pommesbude"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Länder",
@@ -1114,7 +1144,8 @@
      "die Mentalität",
      "multikulturell",
      "das Zusammenleben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken und Gefühle",
@@ -1129,7 +1160,8 @@
      "neigen zu",
      "sich verstehen mit",
      "der Lebenstraum"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

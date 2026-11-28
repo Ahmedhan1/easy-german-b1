@@ -549,7 +549,9 @@
     "t": 0
    },
    "example_new": "In Japan hatte ich einen Kulturschock.",
-   "note": "Recycled from chapter 26"
+   "note": "Recycled from chapter 26",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -565,7 +567,9 @@
     "t": 20
    },
    "example_new": "Sie hat ein Jahr im Ausland studiert.",
-   "note": "im Ausland (wo?), ins Ausland (wohin?)"
+   "note": "im Ausland (wo?), ins Ausland (wohin?)",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -659,7 +663,9 @@
     "text": "ich habe mich in manchen Situationen bestimmt auch mal hilflos gefühlt",
     "t": 131
    },
-   "example_new": "Ohne Sprache fühlt man sich hilflos."
+   "example_new": "Ohne Sprache fühlt man sich hilflos.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -675,7 +681,9 @@
     "t": 131
    },
    "example_new": "Ich bin hier fremd.",
-   "note": "der Fremde; die Fremdsprache"
+   "note": "der Fremde; die Fremdsprache",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -690,7 +698,9 @@
     "text": "weil ich mich dem gerne aussetzen will",
     "t": 131
    },
-   "example_new": "Man sollte sich nicht zu lange der Sonne aussetzen."
+   "example_new": "Man sollte sich nicht zu lange der Sonne aussetzen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -737,7 +747,9 @@
     "t": 206
    },
    "example_new": "Das Ergebnis war überraschend.",
-   "note": "überrascht (chapter 28)"
+   "note": "überrascht (chapter 28)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -754,7 +766,9 @@
    },
    "example_new": "Man muss sich an die neue Kultur anpassen.",
    "forms": "passt sich an – hat sich angepasst",
-   "note": "sich anpassen an + Akk."
+   "note": "sich anpassen an + Akk.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -769,7 +783,9 @@
     "text": "auch an die Gepflogenheiten und die Sprache",
     "t": 266
    },
-   "example_new": "Jedes Land hat seine eigenen Gepflogenheiten."
+   "example_new": "Jedes Land hat seine eigenen Gepflogenheiten.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -784,7 +800,9 @@
     "text": "Nach der Schule als Au-pair in Paris",
     "t": 307
    },
-   "example_new": "Sie arbeitet als Au-pair in London."
+   "example_new": "Sie arbeitet als Au-pair in London.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -799,7 +817,9 @@
     "text": "da habe ich auch mehrere Wochen immer mal am Stück verbracht",
     "t": 352
    },
-   "example_new": "Ich habe sechs Stunden am Stück gearbeitet."
+   "example_new": "Ich habe sechs Stunden am Stück gearbeitet.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -829,7 +849,9 @@
     "text": "und dann war einfach ein Stromausfall für eine Stunde",
     "t": 423
    },
-   "example_new": "Wegen eines Stromausfalls war es ganz dunkel."
+   "example_new": "Wegen eines Stromausfalls war es ganz dunkel.",
+   "icon": "power",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -907,7 +929,9 @@
     "t": 645
    },
    "example_new": "Die Reise war sehr aufregend.",
-   "note": "sich aufregen = to get upset (chapter 33)!"
+   "note": "sich aufregen = to get upset (chapter 33)!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -923,7 +947,9 @@
     "t": 645
    },
    "example_new": "Ein Auslandsjahr ist sehr bereichernd.",
-   "note": "bereichern; die Bereicherung"
+   "note": "bereichern; die Bereicherung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -938,7 +964,9 @@
     "text": "das hätten wir uns niemals leisten können",
     "t": 724
    },
-   "example_new": "Ein neues Auto kann ich mir nicht leisten."
+   "example_new": "Ein neues Auto kann ich mir nicht leisten.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -953,7 +981,9 @@
     "text": "jetzt ist hier alles im Eimer",
     "t": 740
    },
-   "example_new": "Mein Handy ist im Eimer."
+   "example_new": "Mein Handy ist im Eimer.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -969,7 +999,9 @@
     "t": 757
    },
    "example_new": "Ihr Mut ist bewundernswert.",
-   "note": "bewundern; die Bewunderung"
+   "note": "bewundern; die Bewunderung",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -985,7 +1017,8 @@
      "die Gepflogenheiten",
      "am Stück",
      "sich einer Sache aussetzen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Gefahren und Probleme",
@@ -997,7 +1030,8 @@
      "die Armut",
      "der Stromausfall",
      "im Eimer sein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1008,7 +1042,8 @@
      "aufregend",
      "bereichernd",
      "bewundernswert"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Menschen",
@@ -1021,7 +1056,8 @@
      "sich herausstellen",
      "sich etwas leisten können",
      "der Zusammenhang"
-    ]
+    ],
+    "icon": "users"
    }
   ]
  },

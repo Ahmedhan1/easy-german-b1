@@ -900,7 +900,9 @@
     "t": 0
    },
    "example_new": "Er übt den Beruf seit 20 Jahren aus.",
-   "forms": "übt aus – hat ausgeübt"
+   "forms": "übt aus – hat ausgeübt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -915,7 +917,9 @@
     "text": "Was wollt ihr mal von Beruf werden?",
     "t": 16
    },
-   "example_new": "Ich bin von Beruf Lehrerin."
+   "example_new": "Ich bin von Beruf Lehrerin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -931,7 +935,9 @@
     "t": 24
    },
    "example_new": "Sie ist an Kunst interessiert.",
-   "note": "sich interessieren für + Akk."
+   "note": "sich interessieren für + Akk.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -946,7 +952,9 @@
     "text": "Seit ungefähr anderthalb Wochen.",
     "t": 41
    },
-   "example_new": "Ich warte schon anderthalb Stunden."
+   "example_new": "Ich warte schon anderthalb Stunden.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -962,7 +970,9 @@
     "t": 47
    },
    "example_new": "Der Chirurg operiert am Herz.",
-   "note": "n-Deklination: den Chirurgen"
+   "note": "n-Deklination: den Chirurgen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -978,7 +988,9 @@
     "t": 47
    },
    "example_new": "Kannst du das Brot aufschneiden?",
-   "forms": "schneidet auf – hat aufgeschnitten"
+   "forms": "schneidet auf – hat aufgeschnitten",
+   "icon": "cut",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -994,7 +1006,9 @@
     "t": 59
    },
    "example_new": "Mein Opa ist seit fünf Jahren Rentner.",
-   "note": "die Rente"
+   "note": "die Rente",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1041,7 +1055,9 @@
     "text": "in der Kaffeebranche, 35 Jahre",
     "t": 66
    },
-   "example_new": "Er arbeitet in der IT-Branche."
+   "example_new": "Er arbeitet in der IT-Branche.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1072,7 +1088,9 @@
     "t": 79
    },
    "example_new": "Der Bau des Hauses dauert ein Jahr.",
-   "note": "bauen"
+   "note": "bauen",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1088,7 +1106,9 @@
     "t": 108
    },
    "example_new": "Was für ein Zufall, dich hier zu treffen!",
-   "note": "zufällig"
+   "note": "zufällig",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1103,7 +1123,9 @@
     "text": "So Vitamin B, sage ich mal, war das.",
     "t": 108
    },
-   "example_new": "Ohne Vitamin B hätte er den Job nicht bekommen."
+   "example_new": "Ohne Vitamin B hätte er den Job nicht bekommen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1118,7 +1140,9 @@
     "text": "erst als Aushilfe gearbeitet",
     "t": 108
    },
-   "example_new": "Wir suchen eine Aushilfe für den Sommer."
+   "example_new": "Wir suchen eine Aushilfe für den Sommer.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1133,7 +1157,9 @@
     "text": "in diesem Zusammenhang erklären",
     "t": 116
    },
-   "example_new": "In diesem Zusammenhang ist das wichtig."
+   "example_new": "In diesem Zusammenhang ist das wichtig.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1148,7 +1174,9 @@
     "text": "wir kontrollieren Lebensmittel auf die Qualität",
     "t": 150
    },
-   "example_new": "Lebensmittel kaufe ich auf dem Markt."
+   "example_new": "Lebensmittel kaufe ich auf dem Markt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1163,7 +1191,9 @@
     "text": "Wenn Sie nah an den Siedepunkt kommen",
     "t": 162
    },
-   "example_new": "Der Siedepunkt von Wasser liegt bei 100 Grad."
+   "example_new": "Der Siedepunkt von Wasser liegt bei 100 Grad.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1194,7 +1224,9 @@
     "t": 203
    },
    "example_new": "Sie arbeitet auf ihr Examen hin.",
-   "forms": "arbeitet hin – hat hingearbeitet"
+   "forms": "arbeitet hin – hat hingearbeitet",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1210,7 +1242,9 @@
     "t": 226
    },
    "example_new": "Er arbeitet freiberuflich als Übersetzer.",
-   "note": "der Freiberufler, selbstständig"
+   "note": "der Freiberufler, selbstständig",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1286,7 +1320,9 @@
     "text": "Ich fahre nicht normal auf Streife",
     "t": 331
    },
-   "example_new": "Zwei Polizisten fahren nachts auf Streife."
+   "example_new": "Zwei Polizisten fahren nachts auf Streife.",
+   "icon": "car",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1301,7 +1337,9 @@
     "text": "Ich habe ein Praktikum gemacht, 1980",
     "t": 366
    },
-   "example_new": "Im Sommer mache ich ein Praktikum bei einer Bank."
+   "example_new": "Im Sommer mache ich ein Praktikum bei einer Bank.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1337,7 +1375,8 @@
      "auf Streife fahren",
      "der Bau",
      "die Lebensmittel"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Tätigkeiten",
@@ -1347,7 +1386,8 @@
      "verkosten",
      "der Siedepunkt",
      "die Bühne"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lebensweg",
@@ -1359,7 +1399,8 @@
      "hinarbeiten auf",
      "anderthalb",
      "der Zusammenhang"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Eigenschaften",
@@ -1369,7 +1410,8 @@
      "der Kleidungsstil",
      "schluderig",
      "sich totarbeiten"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

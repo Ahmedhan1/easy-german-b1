@@ -439,7 +439,9 @@
    },
    "example_new": "Wir teilen die Klasse in zwei Gruppen.",
    "forms": "teilt – hat geteilt",
-   "note": "also: to share"
+   "note": "also: to share",
+   "icon": "divide",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -521,7 +523,9 @@
     "t": 55
    },
    "example_new": "Wir fliegen im Sommer nach Spanien.",
-   "forms": "fliegt – flog – ist geflogen"
+   "forms": "fliegt – flog – ist geflogen",
+   "icon": "plane",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -538,7 +542,9 @@
    },
    "example_new": "Der Rhein fließt durch Köln.",
    "forms": "fließt – floss – ist geflossen",
-   "note": "fließend Deutsch sprechen = fluently"
+   "note": "fließend Deutsch sprechen = fluently",
+   "icon": "plane",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -555,7 +561,9 @@
    },
    "example_new": "Ich friere an den Händen.",
    "forms": "friert – fror – hat gefroren",
-   "note": "Recycled from chapter 31"
+   "note": "Recycled from chapter 31",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -571,7 +579,9 @@
     "t": 103
    },
    "example_new": "Das Baby kriecht durch die Wohnung.",
-   "forms": "kriecht – kroch – ist gekrochen"
+   "forms": "kriecht – kroch – ist gekrochen",
+   "icon": "plane",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -605,7 +615,9 @@
    },
    "example_new": "Hier riecht es nach Kaffee.",
    "forms": "riecht – roch – hat gerochen",
-   "note": "riechen an + Dat. / riechen nach + Dat."
+   "note": "riechen an + Dat. / riechen nach + Dat.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -620,7 +632,9 @@
     "text": "Pia roch an der Blume.",
     "t": 140
    },
-   "example_new": "Ich kaufe dir einen Strauß Blumen."
+   "example_new": "Ich kaufe dir einen Strauß Blumen.",
+   "icon": "flower",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -766,7 +780,9 @@
     "t": 0
    },
    "example_new": "Kein Problem!",
-   "collocation": "Probleme haben mit + Dat."
+   "collocation": "Probleme haben mit + Dat.",
+   "icon": "alert-triangle",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -796,7 +812,9 @@
     "text": "Lisa schließt die Tür.",
     "t": 190
    },
-   "example_new": "Mach bitte die Tür zu!"
+   "example_new": "Mach bitte die Tür zu!",
+   "icon": "door",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -812,7 +830,9 @@
     "t": 225
    },
    "example_new": "Wo ist mein Schlüssel?",
-   "note": "Recycled from chapter 45"
+   "note": "Recycled from chapter 45",
+   "icon": "key",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -825,7 +845,8 @@
      "fließen",
      "kriechen",
      "ziehen (umziehen)"
-    ]
+    ],
+    "icon": "plane"
    },
    {
     "label": "Mit Objekt (Perfekt mit haben)",
@@ -840,14 +861,16 @@
      "verlieren",
      "gießen",
      "genießen"
-    ]
+    ],
+    "icon": "box"
    },
    {
     "label": "Gefühle und Sinne",
     "items": [
      "frieren",
      "riechen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Dinge",
@@ -862,7 +885,8 @@
      "das Problem",
      "unregelmäßig",
      "teilen in"
-    ]
+    ],
+    "icon": "box"
    }
   ]
  },

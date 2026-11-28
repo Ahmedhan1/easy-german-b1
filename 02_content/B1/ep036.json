@@ -917,7 +917,9 @@
     "text": "Die muss man leider einfach auswendig lernen.",
     "t": 592
    },
-   "example_new": "Ich lerne das Gedicht auswendig."
+   "example_new": "Ich lerne das Gedicht auswendig.",
+   "icon": "school",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -932,7 +934,8 @@
      "das Geschlecht",
      "die Regel",
      "die Besonderheit"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Lernen",
@@ -947,7 +950,8 @@
      "auswendig lernen",
      "Schritt für Schritt",
      "dazugehören"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Vergleichen",
@@ -956,7 +960,8 @@
      "identisch",
      "ähnlich",
      "je nachdem"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -969,7 +974,8 @@
      "der Trend",
      "verwirrend",
      "das Kostüm"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

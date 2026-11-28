@@ -625,7 +625,9 @@
     "t": 21
    },
    "example_new": "Hast du Bargeld dabei?",
-   "note": "Recycled from chapter 23; bargeldlos = cashless"
+   "note": "Recycled from chapter 23; bargeldlos = cashless",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -641,7 +643,9 @@
     "t": 55
    },
    "example_new": "Kann ich auch bar zahlen?",
-   "note": "in bar / mit Karte zahlen"
+   "note": "in bar / mit Karte zahlen",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -657,7 +661,9 @@
     "t": 37
    },
    "example_new": "Ich gebe zu viel Geld für Kleidung aus.",
-   "note": "ausgeben – hat ausgegeben; die Ausgaben = expenses"
+   "note": "ausgeben – hat ausgegeben; die Ausgaben = expenses",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -673,7 +679,9 @@
     "t": 44
    },
    "example_new": "Er hat großes Misstrauen gegenüber Banken.",
-   "note": "misstrauisch (chapter 23)"
+   "note": "misstrauisch (chapter 23)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -688,7 +696,9 @@
     "text": "damit man nicht alles ans Finanzamt abdrücken muss",
     "t": 73
    },
-   "example_new": "Ich muss meine Steuererklärung ans Finanzamt schicken."
+   "example_new": "Ich muss meine Steuererklärung ans Finanzamt schicken.",
+   "icon": "tax",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -703,7 +713,9 @@
     "text": "Außerdem habe ich auch gerne Kleingeld",
     "t": 82
    },
-   "example_new": "Ich habe kein Kleingeld für den Automaten."
+   "example_new": "Ich habe kein Kleingeld für den Automaten.",
+   "icon": "coins",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -718,7 +730,9 @@
     "text": "ein bisschen suspekt",
     "t": 103
    },
-   "example_new": "Das Angebot ist mir suspekt."
+   "example_new": "Das Angebot ist mir suspekt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -733,7 +747,9 @@
     "text": "wir sind vielleicht ein wenig immun gegen Neuerungen",
     "t": 128
    },
-   "example_new": "Die Firma führt viele Neuerungen ein."
+   "example_new": "Die Firma führt viele Neuerungen ein.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -749,7 +765,9 @@
     "t": 128
    },
    "example_new": "Ich bin es gewöhnt, früh aufzustehen.",
-   "note": "sich gewöhnen an + Akk."
+   "note": "sich gewöhnen an + Akk.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -781,7 +799,9 @@
     "t": 136
    },
    "example_new": "Mein Kopf tut weh.",
-   "forms": "tut weh – hat wehgetan"
+   "forms": "tut weh – hat wehgetan",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -796,7 +816,9 @@
     "text": "Ich bin da fast schon eine Ausnahme",
     "t": 152
    },
-   "example_new": "Keine Regel ohne Ausnahme."
+   "example_new": "Keine Regel ohne Ausnahme.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -875,7 +897,9 @@
     "text": "falls es irgendwo nicht geht, mit Karte zu zahlen",
     "t": 259
    },
-   "example_new": "Nimm einen Schirm mit, falls es regnet."
+   "example_new": "Nimm einen Schirm mit, falls es regnet.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -938,7 +962,9 @@
     "text": "Vor Corona habe ich überwiegend bar bezahlt",
     "t": 464
    },
-   "example_new": "Die Gäste sind überwiegend Touristen."
+   "example_new": "Die Gäste sind überwiegend Touristen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -954,7 +980,9 @@
     "t": 464
    },
    "example_new": "Die Mieter wehren sich gegen die Erhöhung.",
-   "forms": "wehrt sich – hat sich gewehrt"
+   "forms": "wehrt sich – hat sich gewehrt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1003,7 +1031,9 @@
     "t": 567
    },
    "example_new": "Die Werbung ist total nervig.",
-   "note": "nerven = to annoy"
+   "note": "nerven = to annoy",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1020,7 +1050,9 @@
    },
    "example_new": "Die Gäste beschweren sich über das Essen.",
    "forms": "beschwert sich – hat sich beschwert",
-   "note": "die Beschwerde"
+   "note": "die Beschwerde",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1036,7 +1068,9 @@
     "t": 618
    },
    "example_new": "Mein Portemonnaie ist leer.",
-   "note": "also: der Geldbeutel, die Geldbörse"
+   "note": "also: der Geldbeutel, die Geldbörse",
+   "icon": "wallet",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1051,7 +1085,9 @@
     "text": "auch auf dem Flohmarkt beispielsweise",
     "t": 674
    },
-   "example_new": "Am Sonntag gehe ich auf den Flohmarkt."
+   "example_new": "Am Sonntag gehe ich auf den Flohmarkt.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1068,7 +1104,8 @@
      "annehmen",
      "das Portemonnaie",
      "einstecken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bank und Staat",
@@ -1080,7 +1117,8 @@
      "überwachen",
      "verankert",
      "ausleihen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gewohnheiten",
@@ -1091,7 +1129,8 @@
      "die Neuerung",
      "falls",
      "der Flohmarkt"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Meinung und Gefühle",
@@ -1103,7 +1142,8 @@
      "nervig",
      "sich beschweren",
      "die Obdachlosen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

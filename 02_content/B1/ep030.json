@@ -691,7 +691,9 @@
     "t": 51
    },
    "example_new": "Ich stelle ein Programm für die Gäste zusammen.",
-   "forms": "stellt zusammen – hat zusammengestellt"
+   "forms": "stellt zusammen – hat zusammengestellt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -707,7 +709,9 @@
     "t": 51
    },
    "example_new": "Am Wochenende erkunden wir die Altstadt.",
-   "forms": "erkundet – hat erkundet"
+   "forms": "erkundet – hat erkundet",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -724,7 +728,9 @@
    },
    "example_new": "Die Brücke verbindet zwei Stadtteile.",
    "forms": "verbindet – hat verbunden",
-   "note": "die Verbindung"
+   "note": "die Verbindung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -739,7 +745,9 @@
     "text": "das schöne Elbufer",
     "t": 94
    },
-   "example_new": "Wir sitzen am Ufer und schauen auf den Fluss."
+   "example_new": "Wir sitzen am Ufer und schauen auf den Fluss.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -754,7 +762,9 @@
     "text": "einen wunderschönen Blick über die ganze Stadt",
     "t": 94
    },
-   "example_new": "Vom Turm hat man einen tollen Blick."
+   "example_new": "Vom Turm hat man einen tollen Blick.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -820,7 +830,9 @@
     "t": 199
    },
    "example_new": "Das war eine peinliche Verwechslung.",
-   "note": "verwechseln = to confuse"
+   "note": "verwechseln = to confuse",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -899,7 +911,9 @@
     "t": 352
    },
    "example_new": "In Dresden gibt es viel zu entdecken.",
-   "forms": "entdeckt – hat entdeckt"
+   "forms": "entdeckt – hat entdeckt",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -929,7 +943,9 @@
     "text": "Das ist eine beliebte Gegend?",
     "t": 479
    },
-   "example_new": "Das Café ist bei Studenten sehr beliebt."
+   "example_new": "Das Café ist bei Studenten sehr beliebt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -944,7 +960,9 @@
     "text": "an einem Ort, der angeblich extrem populär ist",
     "t": 513
    },
-   "example_new": "Angeblich ist das das beste Restaurant der Stadt."
+   "example_new": "Angeblich ist das das beste Restaurant der Stadt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -960,7 +978,9 @@
     "t": 536
    },
    "example_new": "Benimm dich bitte!",
-   "forms": "benimmt sich – hat sich benommen"
+   "forms": "benimmt sich – hat sich benommen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -976,7 +996,9 @@
     "t": 615
    },
    "example_new": "Ich hole noch schnell etwas im Spätkauf.",
-   "note": "ugs. der Späti"
+   "note": "ugs. der Späti",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -992,7 +1014,9 @@
     "t": 678
    },
    "example_new": "Ich habe mir Dresden kleiner vorgestellt.",
-   "forms": "stellt sich vor – hat sich vorgestellt"
+   "forms": "stellt sich vor – hat sich vorgestellt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1007,7 +1031,9 @@
     "text": "wir sind jetzt total durchgefroren",
     "t": 717
    },
-   "example_new": "Nach dem Spaziergang waren wir total durchgefroren."
+   "example_new": "Nach dem Spaziergang waren wir total durchgefroren.",
+   "icon": "bone",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1023,7 +1049,9 @@
     "t": 717
    },
    "example_new": "Komm rein und wärm dich auf!",
-   "forms": "wärmt sich auf – hat sich aufgewärmt"
+   "forms": "wärmt sich auf – hat sich aufgewärmt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1038,7 +1066,9 @@
     "text": "an einem echten Wahrzeichen, der Frauenkirche",
     "t": 777
    },
-   "example_new": "Das Brandenburger Tor ist das Wahrzeichen Berlins."
+   "example_new": "Das Brandenburger Tor ist das Wahrzeichen Berlins.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1086,7 +1116,9 @@
     "text": "mit Rosinen und verschiedenen anderen Zutaten",
     "t": 924
    },
-   "example_new": "Für das Rezept brauche ich fünf Zutaten."
+   "example_new": "Für das Rezept brauche ich fünf Zutaten.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1102,7 +1134,9 @@
     "t": 996
    },
    "example_new": "Zum Abschluss trinken wir einen Kaffee.",
-   "note": "also: degree (Schulabschluss)"
+   "note": "also: degree (Schulabschluss)",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1119,7 +1153,8 @@
      "der Spätkauf",
      "erkunden",
      "entdecken"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Kultur",
@@ -1130,7 +1165,8 @@
      "bedeutend",
      "stattfinden",
      "der Prunk"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geschichte",
@@ -1140,7 +1176,8 @@
      "herrschen",
      "der Brand",
      "verwenden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Winter und Alltag",
@@ -1154,7 +1191,8 @@
      "angeblich",
      "sich etwas vorstellen",
      "zusammenstellen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

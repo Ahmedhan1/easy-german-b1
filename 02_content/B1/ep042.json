@@ -525,7 +525,9 @@
     "text": "„Weil“, „denn“ und „da“ haben eines gemeinsam",
     "t": 20
    },
-   "example_new": "Wir haben viel gemeinsam."
+   "example_new": "Wir haben viel gemeinsam.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -587,7 +589,9 @@
     "t": 33
    },
    "example_new": "Männer und Frauen sind gleichberechtigt.",
-   "note": "die Gleichberechtigung"
+   "note": "die Gleichberechtigung",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -633,7 +637,9 @@
     "t": 68
    },
    "example_new": "Ich habe seit heute Morgen Kopfschmerzen.",
-   "note": "usually plural; Bauchschmerzen, Zahnschmerzen"
+   "note": "usually plural; Bauchschmerzen, Zahnschmerzen",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -648,7 +654,9 @@
     "text": "Janusch, kannst du den Müll rausbringen?",
     "t": 119
    },
-   "example_new": "Wer bringt heute den Müll raus?"
+   "example_new": "Wer bringt heute den Müll raus?",
+   "icon": "trash",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -664,7 +672,9 @@
     "t": 124
    },
    "example_new": "Ich bin heute sehr beschäftigt.",
-   "note": "sich beschäftigen mit"
+   "note": "sich beschäftigen mit",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -713,7 +723,9 @@
    },
    "example_new": "Ich sauge jeden Samstag Staub.",
    "forms": "saugt Staub – hat Staub gesaugt",
-   "note": "der Staubsauger"
+   "note": "der Staubsauger",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -729,7 +741,9 @@
     "t": 242
    },
    "example_new": "Ich muss das Buch bis Montag durcharbeiten.",
-   "forms": "arbeitet durch – hat durchgearbeitet"
+   "forms": "arbeitet durch – hat durchgearbeitet",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -746,7 +760,9 @@
    },
    "example_new": "Was hast du heute Abend vor?",
    "forms": "hat vor – hat vorgehabt",
-   "note": "Recycled from chapters 22 and 26"
+   "note": "Recycled from chapters 22 and 26",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -871,7 +887,9 @@
     "t": 346
    },
    "example_new": "Ich lerne die Liste auswendig.",
-   "note": "Recycled from chapter 36"
+   "note": "Recycled from chapter 36",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -902,7 +920,9 @@
     "text": "ist „weil“ mit Sicherheit immer eine gute Wahl",
     "t": 331
    },
-   "example_new": "Er kommt mit Sicherheit zu spät."
+   "example_new": "Er kommt mit Sicherheit zu spät.",
+   "icon": "link",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -919,7 +939,8 @@
      "konjugieren",
      "die Art",
      "gleichberechtigt"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Sprache",
@@ -932,7 +953,8 @@
      "wissenschaftlich",
      "häufig",
      "verwirrend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausreden im Haushalt",
@@ -943,7 +965,8 @@
      "vorhaben",
      "durcharbeiten",
      "die Kopfschmerzen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Meinung",
@@ -954,7 +977,8 @@
      "mit Sicherheit",
      "der Vorschlag",
      "auswendig lernen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

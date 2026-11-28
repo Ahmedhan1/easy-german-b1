@@ -1210,8 +1210,8 @@
    },
    "example_new": "Wir treffen uns am Hauptbahnhof.",
    "note": "Abbreviation: Hbf",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v02",
@@ -1227,8 +1227,8 @@
     "t": 0
    },
    "example_new": "Mein Koffer ist zu schwer.",
-   "icon": "luggage",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "luggage"
   },
   {
    "id": "v03",
@@ -1245,8 +1245,8 @@
    },
    "example_new": "Lass uns am Wochenende irgendwohin fahren!",
    "note": "irgendwo = somewhere (location)",
-   "icon": "direction",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "direction"
   },
   {
    "id": "v04",
@@ -1264,8 +1264,8 @@
    "example_new": "Der Zug kommt um 14 Uhr an.",
    "forms": "kommt an – ist angekommen",
    "note": "die Ankunft",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v05",
@@ -1282,8 +1282,8 @@
    },
    "example_new": "Hast du am Wochenende schon etwas vor?",
    "forms": "hat vor – hat vorgehabt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v06",
@@ -1301,8 +1301,8 @@
    "example_new": "Ich pendle jeden Tag von Potsdam nach Berlin.",
    "forms": "pendelt – ist gependelt",
    "note": "der Pendler / die Pendlerin",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v07",
@@ -1349,8 +1349,8 @@
     "t": 195
    },
    "example_new": "Die Strecke Berlin–Hamburg ist sehr schnell.",
-   "icon": "route",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "route"
   },
   {
    "id": "v10",
@@ -1367,8 +1367,8 @@
    },
    "example_new": "Der ICE hat 20 Minuten Verspätung.",
    "note": "Recycled from chapter 13",
-   "icon": "clock-exclamation",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock-exclamation"
   },
   {
    "id": "v11",
@@ -1384,8 +1384,8 @@
     "t": 257
    },
    "example_new": "Mit Kindern ist man zeitlich gebunden.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v12",
@@ -1402,8 +1402,8 @@
    },
    "example_new": "Die S-Bahn fährt in einer Taktung von zehn Minuten.",
    "note": "der Takt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v13",
@@ -1420,8 +1420,8 @@
    },
    "example_new": "In Hannover müssen Sie umsteigen.",
    "forms": "steigt um – ist umgestiegen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v14",
@@ -1437,8 +1437,8 @@
     "t": 330
    },
    "example_new": "Ich habe meinen Anschluss verpasst.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v15",
@@ -1456,8 +1456,8 @@
    "example_new": "Wir übernachten in einem kleinen Hotel.",
    "forms": "übernachtet – hat übernachtet",
    "note": "Recycled from chapter 10",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v16",
@@ -1488,8 +1488,8 @@
     "t": 525
    },
    "example_new": "Mit dem Nachtzug fahren wir nach Wien.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -1506,8 +1506,8 @@
    },
    "example_new": "Im Liegewagen gibt es sechs Betten pro Abteil.",
    "note": "der Schlafwagen = sleeping car",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   },
   {
    "id": "v19",
@@ -1525,8 +1525,8 @@
    "example_new": "Wir haben uns lange über Politik unterhalten.",
    "forms": "unterhält sich – hat sich unterhalten",
    "note": "die Unterhaltung = conversation; entertainment",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v20",
@@ -1557,8 +1557,8 @@
     "t": 670
    },
    "example_new": "Mein Sitznachbar hat die ganze Fahrt geschlafen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v22",
@@ -1574,8 +1574,8 @@
     "t": 670
    },
    "example_new": "Wir haben stundenlang über Gott und die Welt geredet.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v23",
@@ -1591,8 +1591,8 @@
     "t": 691
    },
    "example_new": "Ohne Kopfhörer fahre ich nicht Bahn.",
-   "icon": "headphones",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "headphones"
   },
   {
    "id": "v24",
@@ -1640,8 +1640,8 @@
    },
    "example_new": "Ich beobachte gern die Leute im Café.",
    "forms": "beobachtet – hat beobachtet",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v27",
@@ -1659,8 +1659,8 @@
    "example_new": "Bitte einsteigen und Türen schließen!",
    "forms": "steigt ein – ist eingestiegen",
    "note": "aussteigen = to get off",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v28",
@@ -1677,8 +1677,8 @@
    },
    "example_new": "Ich habe gute Erfahrungen mit der Bahn gemacht.",
    "collocation": "Erfahrungen machen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   }
  ],
  "vocab_map": {

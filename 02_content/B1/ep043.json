@@ -693,7 +693,9 @@
     "t": 43
    },
    "example_new": "Der neue Chef ist etwas gewöhnungsbedürftig.",
-   "note": "sich gewöhnen an + Akk."
+   "note": "sich gewöhnen an + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -710,7 +712,9 @@
    },
    "example_new": "Genieß die Sonne!",
    "forms": "genießt – hat genossen",
-   "note": "Recycled from chapter 25"
+   "note": "Recycled from chapter 25",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -806,7 +810,9 @@
     "t": 167
    },
    "example_new": "Lass uns einen Spaziergang machen.",
-   "note": "spazieren gehen"
+   "note": "spazieren gehen",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -821,7 +827,9 @@
     "text": "und jetzt bin ich auf dem Heimweg",
     "t": 192
    },
-   "example_new": "Auf dem Heimweg habe ich Brot gekauft."
+   "example_new": "Auf dem Heimweg habe ich Brot gekauft.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -838,7 +846,9 @@
    },
    "example_new": "Ich muss noch einkaufen.",
    "forms": "kauft ein – hat eingekauft",
-   "note": "einkaufen gehen"
+   "note": "einkaufen gehen",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -854,7 +864,9 @@
     "t": 252
    },
    "example_new": "Zurzeit arbeite ich von zu Hause.",
-   "note": "= im Moment, momentan"
+   "note": "= im Moment, momentan",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -870,7 +882,9 @@
     "t": 310
    },
    "example_new": "Der Verkehr ist eingeschränkt.",
-   "note": "Recycled from chapter 24"
+   "note": "Recycled from chapter 24",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -886,7 +900,9 @@
     "t": 310
    },
    "example_new": "Heute machen wir es uns auf dem Sofa gemütlich.",
-   "note": "Recycled from chapter 24"
+   "note": "Recycled from chapter 24",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -919,7 +935,9 @@
     "t": 310
    },
    "example_new": "In der vergangenen Woche war ich krank.",
-   "note": "die Vergangenheit"
+   "note": "die Vergangenheit",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -967,7 +985,9 @@
     "text": "Wir geben unser Bestes.",
     "t": 352
    },
-   "example_new": "Ich gebe mein Bestes!"
+   "example_new": "Ich gebe mein Bestes!",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -999,7 +1019,9 @@
    },
    "example_new": "Sie umarmt ihre Mutter.",
    "forms": "umarmt – hat umarmt",
-   "note": "die Umarmung"
+   "note": "die Umarmung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1016,7 +1038,9 @@
    },
    "example_new": "Was macht eine gute Freundschaft aus?",
    "forms": "macht aus – hat ausgemacht",
-   "note": "also: Mach das Licht aus!"
+   "note": "also: Mach das Licht aus!",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1032,7 +1056,9 @@
     "t": 520
    },
    "example_new": "Der Unterricht fällt heute aus.",
-   "forms": "fällt aus – ist ausgefallen"
+   "forms": "fällt aus – ist ausgefallen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1081,7 +1107,9 @@
    },
    "example_new": "Du fehlst mir!",
    "forms": "fehlt – hat gefehlt",
-   "note": "Mir fehlt … = I miss …"
+   "note": "Mir fehlt … = I miss …",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1097,7 +1125,9 @@
     "t": 612
    },
    "example_new": "Ich habe mich an das Wetter gewöhnt.",
-   "forms": "gewöhnt sich – hat sich gewöhnt"
+   "forms": "gewöhnt sich – hat sich gewöhnt",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1115,7 +1145,8 @@
      "die Bachelorarbeit",
      "fleißig",
      "erleben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Pläne",
@@ -1128,7 +1159,8 @@
      "ausgehen",
      "anschließend",
      "großartig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
@@ -1137,7 +1169,8 @@
      "vergangen",
      "eingeschränkt",
      "ausfallen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Wünsche und Gefühle",
@@ -1149,7 +1182,8 @@
      "sich gewöhnen an",
      "gewöhnungsbedürftig",
      "sein Bestes geben"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

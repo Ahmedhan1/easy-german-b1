@@ -917,7 +917,9 @@
     "text": "es gibt die Börse",
     "t": 0
    },
-   "example_new": "Die Frankfurter Börse ist die größte in Deutschland."
+   "example_new": "Die Frankfurter Börse ist die größte in Deutschland.",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -932,7 +934,9 @@
     "text": "die einzige Stadt in Deutschland mit echten Hochhäusern",
     "t": 0
    },
-   "example_new": "Er arbeitet im 40. Stock eines Hochhauses."
+   "example_new": "Er arbeitet im 40. Stock eines Hochhauses.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -997,7 +1001,9 @@
     "t": 56
    },
    "example_new": "Seit zwei Jahren bin ich selbstständig.",
-   "note": "die Selbstständigkeit; Gegenteil: angestellt"
+   "note": "die Selbstständigkeit; Gegenteil: angestellt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -1012,7 +1018,9 @@
     "text": "Das steht leider in unserem Vertrag.",
     "t": 58
    },
-   "example_new": "Ich habe den Vertrag unterschrieben."
+   "example_new": "Ich habe den Vertrag unterschrieben.",
+   "icon": "contract",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1042,7 +1050,9 @@
     "text": "Im Vertrieb.",
     "t": 81
    },
-   "example_new": "Sie arbeitet im Vertrieb einer großen Firma."
+   "example_new": "Sie arbeitet im Vertrieb einer großen Firma.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1059,7 +1069,9 @@
    },
    "example_new": "Mit 1500 Euro komme ich kaum zurecht.",
    "forms": "kommt zurecht – ist zurechtgekommen",
-   "note": "also: klarkommen (ugs.)"
+   "note": "also: klarkommen (ugs.)",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1075,7 +1087,9 @@
     "t": 118
    },
    "example_new": "Wie schätzt du die Situation ein?",
-   "forms": "schätzt ein – hat eingeschätzt"
+   "forms": "schätzt ein – hat eingeschätzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1107,7 +1121,9 @@
     "t": 205
    },
    "example_new": "Verrat mir dein Geheimnis!",
-   "forms": "verrät – hat verraten"
+   "forms": "verrät – hat verraten",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1123,7 +1139,9 @@
     "t": 205
    },
    "example_new": "Über Geld zu sprechen ist ein Tabu.",
-   "note": "das Tabuthema"
+   "note": "das Tabuthema",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1155,7 +1173,9 @@
    },
    "example_new": "Die Firma hat zehn neue Leute angestellt.",
    "forms": "stellt an – hat angestellt",
-   "note": "fest angestellt = permanently employed"
+   "note": "fest angestellt = permanently employed",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1171,7 +1191,9 @@
     "t": 682
    },
    "example_new": "Neid ist ein schlechtes Gefühl.",
-   "note": "neidisch; jemandem etwas neiden; der Neider"
+   "note": "neidisch; jemandem etwas neiden; der Neider",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1188,7 +1210,9 @@
    },
    "example_new": "Ihre Arbeit wird nicht anerkannt.",
    "forms": "erkennt an – hat anerkannt",
-   "note": "die Anerkennung"
+   "note": "die Anerkennung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1218,7 +1242,9 @@
     "text": "Also bitte für sich behalten",
     "t": 255
    },
-   "example_new": "Kannst du das bitte für dich behalten?"
+   "example_new": "Kannst du das bitte für dich behalten?",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1235,7 +1261,9 @@
    },
    "example_new": "Ich schäme mich für meinen Fehler.",
    "forms": "schämt sich – hat sich geschämt",
-   "note": "sich schämen für + Akk."
+   "note": "sich schämen für + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1250,7 +1278,9 @@
     "text": "dann ist es ja auch gerechtfertigt",
     "t": 372
    },
-   "example_new": "Die Kritik ist gerechtfertigt."
+   "example_new": "Die Kritik ist gerechtfertigt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1281,7 +1311,9 @@
     "t": 571
    },
    "example_new": "Sie hat hohe Ansprüche an ihre Wohnung.",
-   "note": "anspruchsvoll (chapter 29)"
+   "note": "anspruchsvoll (chapter 29)",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1296,7 +1328,9 @@
     "text": "Ich wohne im Umland",
     "t": 625
    },
-   "example_new": "Viele Pendler wohnen im Umland."
+   "example_new": "Viele Pendler wohnen im Umland.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1311,7 +1345,9 @@
     "text": "die in der Altenpflege arbeiten",
     "t": 625
    },
-   "example_new": "In der Altenpflege fehlen Fachkräfte."
+   "example_new": "In der Altenpflege fehlen Fachkräfte.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1328,7 +1364,9 @@
    },
    "example_new": "Ich rate dir davon ab.",
    "forms": "rät ab – hat abgeraten",
-   "note": "Gegenteil: raten zu, empfehlen"
+   "note": "Gegenteil: raten zu, empfehlen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1345,7 +1383,9 @@
    },
    "example_new": "Ich gönne dir deinen Erfolg.",
    "forms": "gönnt – hat gegönnt",
-   "note": "sich etwas gönnen = treat oneself (chapter 24)"
+   "note": "sich etwas gönnen = treat oneself (chapter 24)",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1361,7 +1401,8 @@
      "im Schnitt",
      "das Durchschnittseinkommen",
      "die Gehaltserhöhung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1372,7 +1413,8 @@
      "der Vertrag",
      "der Vertrieb",
      "die Altenpflege"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Stadt und Leben",
@@ -1383,7 +1425,8 @@
      "zurechtkommen",
      "der Anspruch",
      "abraten"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gefühle und Gesellschaft",
@@ -1397,7 +1440,8 @@
      "anerkennen",
      "gerechtfertigt",
      "einschätzen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

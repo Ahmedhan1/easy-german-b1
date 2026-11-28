@@ -583,7 +583,9 @@
     "t": 0
    },
    "example_new": "Der Herbst ist oft regnerisch.",
-   "note": "der Regen; regnen"
+   "note": "der Regen; regnen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -599,7 +601,9 @@
     "t": 0
    },
    "example_new": "Ich bin heute sehr motiviert.",
-   "note": "die Motivation"
+   "note": "die Motivation",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -614,7 +618,9 @@
     "text": "Was ist dein Traumurlaub oder deine Traumreise?",
     "t": 0
    },
-   "example_new": "Meine Traumreise geht nach Japan."
+   "example_new": "Meine Traumreise geht nach Japan.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -692,7 +698,9 @@
     "text": "ich würde lieber so schöne Fernwanderwege machen",
     "t": 92
    },
-   "example_new": "Der Fernwanderweg führt durch drei Länder."
+   "example_new": "Der Fernwanderweg führt durch drei Länder.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -707,7 +715,9 @@
     "text": "so von Hütte zu Hütte mit dem Hund",
     "t": 92
    },
-   "example_new": "Wir übernachten in einer Hütte in den Bergen."
+   "example_new": "Wir übernachten in einer Hütte in den Bergen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -754,7 +764,9 @@
     "t": 126
    },
    "example_new": "Im Urlaub bin ich immer entspannt.",
-   "note": "sich entspannen (chapter 24)"
+   "note": "sich entspannen (chapter 24)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -785,7 +797,9 @@
     "text": "Es ist ja einmalig",
     "t": 177
    },
-   "example_new": "Das war ein einmaliges Erlebnis."
+   "example_new": "Das war ein einmaliges Erlebnis.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -801,7 +815,9 @@
     "t": 190
    },
    "example_new": "Wir machen im August Urlaub.",
-   "note": "in Urlaub fahren; Urlaub haben"
+   "note": "in Urlaub fahren; Urlaub haben",
+   "icon": "beach",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -816,7 +832,9 @@
     "text": "als wir mit dem Interrail gefahren sind",
     "t": 193
    },
-   "example_new": "Mit Interrail kann man durch ganz Europa fahren."
+   "example_new": "Mit Interrail kann man durch ganz Europa fahren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -831,7 +849,9 @@
     "text": "mit einem guten Kumpel",
     "t": 277
    },
-   "example_new": "Ich gehe mit meinen Kumpels Fußball spielen."
+   "example_new": "Ich gehe mit meinen Kumpels Fußball spielen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -909,7 +929,9 @@
     "text": "Also würden Sie mit dem Rucksack reisen",
     "t": 332
    },
-   "example_new": "Ich reise nur mit Rucksack."
+   "example_new": "Ich reise nur mit Rucksack.",
+   "icon": "backpack",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -924,7 +946,9 @@
     "text": "Auto oder Wohnmobil.",
     "t": 338
    },
-   "example_new": "Mit dem Wohnmobil fahren wir nach Norwegen."
+   "example_new": "Mit dem Wohnmobil fahren wir nach Norwegen.",
+   "icon": "camper",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -939,7 +963,9 @@
     "text": "Einfach so eine Rundreise machen",
     "t": 365
    },
-   "example_new": "Wir machen eine Rundreise durch Mexiko."
+   "example_new": "Wir machen eine Rundreise durch Mexiko.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -956,7 +982,9 @@
    },
    "example_new": "Sie hat ihren Job gekündigt.",
    "forms": "kündigt – hat gekündigt",
-   "note": "die Kündigung"
+   "note": "die Kündigung",
+   "icon": "cancel",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -972,7 +1000,9 @@
     "t": 413
    },
    "example_new": "Wir verreisen über Ostern.",
-   "forms": "verreist – ist verreist"
+   "forms": "verreist – ist verreist",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1002,7 +1032,9 @@
     "text": "ein schönes, warmes, wohliges Wochenende",
     "t": 463
    },
-   "example_new": "Am Kamin ist es schön wohlig."
+   "example_new": "Am Kamin ist es schön wohlig.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1020,7 +1052,8 @@
      "das Interrail",
      "verreisen",
      "Urlaub machen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Kultur und Natur",
@@ -1030,7 +1063,8 @@
      "verbreitet",
      "die Einsamkeit",
      "der Bundesstaat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planen",
@@ -1043,7 +1077,8 @@
      "teils, teils",
      "kündigen",
      "der Urlaubstag"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1054,7 +1089,8 @@
      "einmalig",
      "wohlig",
      "der Kumpel"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

@@ -872,7 +872,9 @@
     "t": 131
    },
    "example_new": "Der Plan ist sehr unübersichtlich.",
-   "note": "Gegenteil: übersichtlich"
+   "note": "Gegenteil: übersichtlich",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -888,7 +890,9 @@
     "t": 134
    },
    "example_new": "Der Garten ist sehr gepflegt.",
-   "note": "pflegen = to look after"
+   "note": "pflegen = to look after",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -934,7 +938,9 @@
     "t": 173
    },
    "example_new": "Heute bist du aber gut gelaunt!",
-   "note": "die Laune (chapter 25)"
+   "note": "die Laune (chapter 25)",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -998,7 +1004,9 @@
     "text": "der ganze Kreisverkehr",
     "t": 262
    },
-   "example_new": "Am Kreisverkehr die zweite Ausfahrt nehmen."
+   "example_new": "Am Kreisverkehr die zweite Ausfahrt nehmen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1014,7 +1022,9 @@
     "t": 262
    },
    "example_new": "Biegen Sie an der Ampel rechts ab.",
-   "forms": "biegt ab – ist abgebogen"
+   "forms": "biegt ab – ist abgebogen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1044,7 +1054,9 @@
     "text": "Die Innenstadt finde ich sehr zugebaut",
     "t": 282
    },
-   "example_new": "Das Ufer ist leider total zugebaut."
+   "example_new": "Das Ufer ist leider total zugebaut.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1060,7 +1072,9 @@
     "t": 423
    },
    "example_new": "Auf der linken Spur ist Stau.",
-   "note": "Spuren hinterlassen = leave traces (chapter 23)"
+   "note": "Spuren hinterlassen = leave traces (chapter 23)",
+   "icon": "lane",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1137,7 +1151,9 @@
     "t": 551
    },
    "example_new": "Meine Nachbarn sind ein bisschen spießig.",
-   "note": "der Spießer"
+   "note": "der Spießer",
+   "icon": "square",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1152,7 +1168,9 @@
     "text": "Und welche Stadt ist lebenswerter?",
     "t": 592
    },
-   "example_new": "Wien gilt als eine der lebenswertesten Städte der Welt."
+   "example_new": "Wien gilt als eine der lebenswertesten Städte der Welt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1183,7 +1201,9 @@
     "t": 680
    },
    "example_new": "Die Stadt ist im Wandel.",
-   "note": "sich wandeln; der Klimawandel"
+   "note": "sich wandeln; der Klimawandel",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1217,7 +1237,8 @@
      "locker",
      "spießig",
      "verwurzelt"
-    ]
+    ],
+    "icon": "adjustments"
    },
    {
     "label": "Die Stadt",
@@ -1230,7 +1251,8 @@
      "der Kreisverkehr",
      "abbiegen",
      "die Spur"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Meinung",
@@ -1242,7 +1264,8 @@
      "angeben",
      "der Scherz",
      "sprachlos"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
@@ -1251,7 +1274,8 @@
      "übereinander",
      "der Schwiegersohn",
      "herb"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

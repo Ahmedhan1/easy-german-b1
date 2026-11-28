@@ -565,7 +565,9 @@
     "t": 0
    },
    "example_new": "Ich habe gleich ein wichtiges Telefonat.",
-   "note": "= das Telefongespräch, der Anruf"
+   "note": "= das Telefongespräch, der Anruf",
+   "icon": "phone",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -580,7 +582,9 @@
     "text": "solltet ihr das die Person am Telefon direkt zu Beginn des Gesprächs wissen lassen",
     "t": 8
    },
-   "example_new": "Lass mich wissen, wann du ankommst."
+   "example_new": "Lass mich wissen, wann du ankommst.",
+   "icon": "brain",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -628,7 +632,9 @@
    },
    "example_new": "Wiederholen Sie bitte die Nummer.",
    "forms": "wiederholt – hat wiederholt",
-   "note": "inseparable: ich wiederhole"
+   "note": "inseparable: ich wiederhole",
+   "icon": "repeat",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -660,7 +666,9 @@
     "t": 87
    },
    "example_new": "Ich möchte einen Termin beim Arzt vereinbaren.",
-   "note": "also: ausmachen (ugs.)"
+   "note": "also: ausmachen (ugs.)",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -675,7 +683,9 @@
     "text": "Waren Sie schon einmal bei uns in der Praxis?",
     "t": 96
    },
-   "example_new": "Die Praxis ist mittwochs geschlossen."
+   "example_new": "Die Praxis ist mittwochs geschlossen.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -690,7 +700,9 @@
     "text": "Dann nennen Sie mir doch bitte einmal Ihr Geburtsdatum.",
     "t": 109
    },
-   "example_new": "Bitte geben Sie Ihr Geburtsdatum an."
+   "example_new": "Bitte geben Sie Ihr Geburtsdatum an.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -706,7 +718,9 @@
     "t": 124
    },
    "example_new": "Welche Beschwerden haben Sie?",
-   "note": "die Beschwerde (Sg.) = complaint (shop)"
+   "note": "die Beschwerde (Sg.) = complaint (shop)",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -721,7 +735,9 @@
     "text": "Wenn Sie akut Schmerzen haben",
     "t": 140
    },
-   "example_new": "Das ist ein akutes Problem."
+   "example_new": "Das ist ein akutes Problem.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -736,7 +752,9 @@
     "text": "können Sie zu unserer Notfallsprechstunde kommen",
     "t": 140
    },
-   "example_new": "Die Sprechstunde ist von 8 bis 12 Uhr."
+   "example_new": "Die Sprechstunde ist von 8 bis 12 Uhr.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -751,7 +769,9 @@
     "text": "und bringen etwas Wartezeit mit",
     "t": 140
    },
-   "example_new": "Die Wartezeit beträgt etwa 30 Minuten."
+   "example_new": "Die Wartezeit beträgt etwa 30 Minuten.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -767,7 +787,9 @@
     "t": 173
    },
    "example_new": "Passt es dir am Freitag?",
-   "forms": "passt – hat gepasst"
+   "forms": "passt – hat gepasst",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -782,7 +804,9 @@
     "text": "Ich bin recht flexibel, aber gerne vormittags.",
     "t": 180
    },
-   "example_new": "Meine Arbeitszeiten sind flexibel."
+   "example_new": "Meine Arbeitszeiten sind flexibel.",
+   "icon": "calendar-event",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -798,7 +822,9 @@
     "t": 195
    },
    "example_new": "Trag dich bitte in die Liste ein.",
-   "forms": "trägt ein – hat eingetragen"
+   "forms": "trägt ein – hat eingetragen",
+   "icon": "calendar",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -846,7 +872,9 @@
     "text": "Drücken Sie die Taste 1",
     "t": 243
    },
-   "example_new": "Drücken Sie die Taste mit dem Stern."
+   "example_new": "Drücken Sie die Taste mit dem Stern.",
+   "icon": "key",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -862,7 +890,9 @@
     "t": 274
    },
    "example_new": "Bitte bleiben Sie in der Leitung.",
-   "note": "also: management (die Leitung einer Firma)"
+   "note": "also: management (die Leitung einer Firma)",
+   "icon": "line",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1008,7 +1038,8 @@
      "das Gegenüber",
      "sich einstellen auf",
      "wissen lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arzttermin",
@@ -1023,7 +1054,8 @@
      "passen",
      "flexibel",
      "eintragen"
-    ]
+    ],
+    "icon": "calendar-event"
    },
    {
     "label": "Reklamation",
@@ -1036,13 +1068,15 @@
      "zurückerstatten",
      "umgehend",
      "der Gutschein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
     "items": [
      "begegnen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -911,7 +911,9 @@
     "text": "Weil das Brot einfach so unglaublich lecker ist",
     "t": 57
    },
-   "example_new": "Der Kuchen ist sehr lecker."
+   "example_new": "Der Kuchen ist sehr lecker.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -944,7 +946,9 @@
     "t": 90
    },
    "example_new": "Das Angebot ist sehr vielfältig.",
-   "note": "die Vielfalt"
+   "note": "die Vielfalt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -960,7 +964,9 @@
     "t": 120
    },
    "example_new": "Gemüse ist gesund.",
-   "note": "Komparativ: gesünder / gesunder"
+   "note": "Komparativ: gesünder / gesunder",
+   "icon": "heartbeat",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -975,7 +981,9 @@
     "text": "Aber auf Dauer ist es nicht gut.",
     "t": 139
    },
-   "example_new": "Auf Dauer ist das zu teuer."
+   "example_new": "Auf Dauer ist das zu teuer.",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1006,7 +1014,9 @@
     "t": 180
    },
    "example_new": "Sie hat das Haus um acht verlassen.",
-   "forms": "verlässt – verließ – hat verlassen"
+   "forms": "verlässt – verließ – hat verlassen",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1037,7 +1047,9 @@
     "text": "und habe die Vorteile von Deutschland dann schätzen gelernt",
     "t": 188
    },
-   "example_new": "Im Ausland habe ich mein Land schätzen gelernt."
+   "example_new": "Im Ausland habe ich mein Land schätzen gelernt.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1053,7 +1065,9 @@
     "t": 211
    },
    "example_new": "Für die Reise fehlt mir das nötige Kleingeld.",
-   "note": "das nötige Kleingeld (ugs.) = enough money"
+   "note": "das nötige Kleingeld (ugs.) = enough money",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1068,7 +1082,9 @@
     "text": "weil es da einfach atemberaubend schön ist",
     "t": 219
    },
-   "example_new": "Die Aussicht war atemberaubend."
+   "example_new": "Die Aussicht war atemberaubend.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1083,7 +1099,9 @@
     "text": "im Körper einer Ratte oder im Körper eines Fisches",
     "t": 266
    },
-   "example_new": "Sport ist gut für Körper und Geist."
+   "example_new": "Sport ist gut für Körper und Geist.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1099,7 +1117,9 @@
     "t": 266
    },
    "example_new": "Der Vogel ist im Käfig gefangen.",
-   "note": "fangen = to catch"
+   "note": "fangen = to catch",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1115,7 +1135,9 @@
     "t": 278
    },
    "example_new": "Wir müssen das Thema eingrenzen.",
-   "forms": "grenzt ein – hat eingegrenzt"
+   "forms": "grenzt ein – hat eingegrenzt",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1131,7 +1153,9 @@
     "t": 294
    },
    "example_new": "Freiheit ist mir sehr wichtig.",
-   "note": "frei"
+   "note": "frei",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1146,7 +1170,9 @@
     "text": "eine kleine Auszeit",
     "t": 312
    },
-   "example_new": "Ich brauche eine Auszeit vom Job."
+   "example_new": "Ich brauche eine Auszeit vom Job.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1162,7 +1188,9 @@
     "t": 330
    },
    "example_new": "Im Urlaub gehen wir tauchen.",
-   "forms": "taucht – ist / hat getaucht"
+   "forms": "taucht – ist / hat getaucht",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1178,7 +1206,9 @@
     "t": 330
    },
    "example_new": "Atme tief ein!",
-   "forms": "atmet – hat geatmet"
+   "forms": "atmet – hat geatmet",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1288,7 +1318,8 @@
      "auf Dauer",
      "schaden",
      "ganz trocken ausgedrückt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Essen und Reisen",
@@ -1299,7 +1330,8 @@
      "verlassen",
      "atemberaubend",
      "das Kleingeld"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Körper und Natur",
@@ -1311,7 +1343,8 @@
      "die Auszeit",
      "tauchen",
      "atmen"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Gesellschaft",
@@ -1323,7 +1356,8 @@
      "moderieren",
      "formulieren",
      "schwerfallen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

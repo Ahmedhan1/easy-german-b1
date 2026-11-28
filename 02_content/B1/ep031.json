@@ -486,7 +486,9 @@
     "text": "In Deutschland leben 58 Prozent der Menschen zur Miete.",
     "t": 0
    },
-   "example_new": "Wir wohnen zur Miete, nicht im Eigentum."
+   "example_new": "Wir wohnen zur Miete, nicht im Eigentum.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -597,7 +599,9 @@
     "t": 34
    },
    "example_new": "Die Miete beträgt 800 Euro plus Nebenkosten.",
-   "note": "die Nebenkostenabrechnung = annual statement"
+   "note": "die Nebenkostenabrechnung = annual statement",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -660,7 +664,9 @@
     "t": 71
    },
    "example_new": "Bitte melden Sie den Schaden sofort.",
-   "forms": "meldet – hat gemeldet"
+   "forms": "meldet – hat gemeldet",
+   "icon": "report",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -675,7 +681,9 @@
     "text": "der Lärm ist wirklich unzumutbar",
     "t": 87
    },
-   "example_new": "Der Lärm von der Baustelle stört mich."
+   "example_new": "Der Lärm von der Baustelle stört mich.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -754,7 +762,9 @@
     "text": "ich habe noch kein ordentliches Klingelschild",
     "t": 118
    },
-   "example_new": "Dein Name steht nicht auf dem Klingelschild."
+   "example_new": "Dein Name steht nicht auf dem Klingelschild.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -818,7 +828,9 @@
     "t": 245
    },
    "example_new": "Der Heizkörper im Bad ist kalt.",
-   "note": "die Heizung = heating"
+   "note": "die Heizung = heating",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -849,7 +861,9 @@
     "t": 286
    },
    "example_new": "Beim Auszug muss die Wohnung sauber sein.",
-   "note": "einziehen / ausziehen"
+   "note": "einziehen / ausziehen",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -913,7 +927,9 @@
     "t": 361
    },
    "example_new": "Wenn das so weitergeht, schalte ich die Polizei ein.",
-   "forms": "schaltet ein – hat eingeschaltet"
+   "forms": "schaltet ein – hat eingeschaltet",
+   "icon": "switch",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -927,7 +943,8 @@
      "die Hausverwaltung",
      "der Eigentümer",
      "der Ansprechpartner"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Wohnung",
@@ -938,7 +955,8 @@
      "der Heizkörper",
      "der Einzug / Auszug",
      "der Lärm"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Probleme lösen",
@@ -951,7 +969,8 @@
      "sich erkundigen",
      "nachholen",
      "anstehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Forderungen",
@@ -965,7 +984,8 @@
      "bezüglich",
      "frieren",
      "in die Höhe treiben"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

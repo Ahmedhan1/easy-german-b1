@@ -1149,7 +1149,9 @@
     "text": "Danke, ich kann nicht klagen.",
     "t": 8
    },
-   "example_new": "Wie geht's? – Ich kann nicht klagen."
+   "example_new": "Wie geht's? – Ich kann nicht klagen.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -1164,7 +1166,9 @@
     "text": "Bestens, bestens!",
     "t": 10
    },
-   "example_new": "Mir geht's bestens."
+   "example_new": "Mir geht's bestens.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -1179,7 +1183,9 @@
     "text": "Hallöchen! Eine kurze Frage an euch",
     "t": 35
    },
-   "example_new": "Hallöchen, wie geht's?"
+   "example_new": "Hallöchen, wie geht's?",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -1194,7 +1200,9 @@
     "text": "Kauft ihr was Bestimmtes ein?",
     "t": 43
    },
-   "example_new": "Suchen Sie etwas Bestimmtes?"
+   "example_new": "Suchen Sie etwas Bestimmtes?",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1209,7 +1217,9 @@
     "text": "Also ich bin heute zu Besuch.",
     "t": 50
    },
-   "example_new": "Meine Eltern sind zu Besuch."
+   "example_new": "Meine Eltern sind zu Besuch.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1225,7 +1235,9 @@
     "t": 66
    },
    "example_new": "Die Suppe schmeckt sehr gut.",
-   "forms": "schmeckt – hat geschmeckt"
+   "forms": "schmeckt – hat geschmeckt",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -1240,7 +1252,9 @@
     "text": "Ach, das Übliche, fürs Examen.",
     "t": 76
    },
-   "example_new": "Was gibt's Neues? – Das Übliche."
+   "example_new": "Was gibt's Neues? – Das Übliche.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1255,7 +1269,9 @@
     "text": "fürs Examen",
     "t": 76
    },
-   "example_new": "Sie schreibt im Juni ihr Examen."
+   "example_new": "Sie schreibt im Juni ihr Examen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1270,7 +1286,9 @@
     "text": "Meine Wanderreisen, natürlich.",
     "t": 86
    },
-   "example_new": "Wir machen eine Wanderreise in den Alpen."
+   "example_new": "Wir machen eine Wanderreise in den Alpen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1285,7 +1303,9 @@
     "text": "in deutsche Nationalparks",
     "t": 108
    },
-   "example_new": "Der Nationalpark Harz ist sehr schön."
+   "example_new": "Der Nationalpark Harz ist sehr schön.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1301,7 +1321,9 @@
     "t": 118
    },
    "example_new": "Die Taufe ist am Sonntag in der Kirche.",
-   "note": "taufen; getauft werden"
+   "note": "taufen; getauft werden",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1316,7 +1338,9 @@
     "text": "mit der Schwiegermutter in Münster",
     "t": 138
    },
-   "example_new": "Meine Schwiegermutter kocht sehr gut."
+   "example_new": "Meine Schwiegermutter kocht sehr gut.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1333,7 +1357,9 @@
    },
    "example_new": "Am Samstag bummeln wir durch die Stadt.",
    "forms": "bummelt – ist gebummelt",
-   "note": "der Einkaufsbummel"
+   "note": "der Einkaufsbummel",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1350,7 +1376,9 @@
    },
    "example_new": "Wer führt die Tour durch?",
    "forms": "führt durch – hat durchgeführt",
-   "note": "Recycled from chapter 45"
+   "note": "Recycled from chapter 45",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1365,7 +1393,9 @@
     "text": "Wocheneinkauf fürs Wochenende.",
     "t": 194
    },
-   "example_new": "Den Wocheneinkauf mache ich samstags."
+   "example_new": "Den Wocheneinkauf mache ich samstags.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1380,7 +1410,9 @@
     "text": "Herzlichen Glückwunsch dazu!",
     "t": 204
    },
-   "example_new": "Herzlichen Glückwunsch zum Geburtstag!"
+   "example_new": "Herzlichen Glückwunsch zum Geburtstag!",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1397,7 +1429,9 @@
    },
    "example_new": "Heute gönne ich mir ein Eis.",
    "forms": "gönnt sich – hat sich gegönnt",
-   "note": "Recycled from chapter 24"
+   "note": "Recycled from chapter 24",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1412,7 +1446,9 @@
     "text": "Und welche Altersgruppe sprechen Sie an?",
     "t": 239
    },
-   "example_new": "Das Buch ist für alle Altersgruppen."
+   "example_new": "Das Buch ist für alle Altersgruppen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1428,7 +1464,9 @@
     "t": 300
    },
    "example_new": "Wir bewirten heute zehn Gäste.",
-   "forms": "bewirtet – hat bewirtet"
+   "forms": "bewirtet – hat bewirtet",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1443,7 +1481,9 @@
     "text": "Wir kaufen scharfe Soßen.",
     "t": 313
    },
-   "example_new": "Das Curry ist mir zu scharf."
+   "example_new": "Das Curry ist mir zu scharf.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1459,7 +1499,9 @@
     "t": 345
    },
    "example_new": "Die Anmeldung ist bis Freitag möglich.",
-   "note": "sich anmelden"
+   "note": "sich anmelden",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1475,7 +1517,9 @@
     "t": 350
    },
    "example_new": "Der Markt hat eine große Auswahl.",
-   "collocation": "eine Auswahl treffen"
+   "collocation": "eine Auswahl treffen",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1491,7 +1535,9 @@
     "t": 360
    },
    "example_new": "Wir schlendern am Fluss entlang.",
-   "forms": "schlendert – ist geschlendert"
+   "forms": "schlendert – ist geschlendert",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1506,7 +1552,9 @@
     "text": "Ich bin noch übermüdet momentan.",
     "t": 396
    },
-   "example_new": "Nach der Nachtschicht war sie total übermüdet."
+   "example_new": "Nach der Nachtschicht war sie total übermüdet.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1521,7 +1569,9 @@
     "text": "Dann haben Sie noch ein bisschen Jetlag?",
     "t": 404
    },
-   "example_new": "Nach dem Flug hatte ich drei Tage Jetlag."
+   "example_new": "Nach dem Flug hatte ich drei Tage Jetlag.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1536,7 +1586,9 @@
     "text": "Die habe ich geschenkt bekommen",
     "t": 426
    },
-   "example_new": "Das Buch habe ich geschenkt bekommen."
+   "example_new": "Das Buch habe ich geschenkt bekommen.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1551,7 +1603,9 @@
     "text": "sind Sie schon fündig geworden?",
     "t": 480
    },
-   "example_new": "Auf dem Flohmarkt bin ich fündig geworden."
+   "example_new": "Auf dem Flohmarkt bin ich fündig geworden.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1566,7 +1620,9 @@
     "text": "Macht euch selbst ein Bild davon.",
     "t": 512
    },
-   "example_new": "Mach dir selbst ein Bild!"
+   "example_new": "Mach dir selbst ein Bild!",
+   "icon": "hammer",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1581,7 +1637,8 @@
      "der Jetlag",
      "Hallöchen",
      "das Übliche"
-    ]
+    ],
+    "icon": "ban"
    },
    {
     "label": "Markt und Einkaufen",
@@ -1592,7 +1649,8 @@
      "die Auswahl",
      "scharf",
      "schmecken"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Freizeit und Feste",
@@ -1606,7 +1664,8 @@
      "sich etwas gönnen",
      "bewirten",
      "die Schwiegermutter"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Reisen und Organisation",
@@ -1618,7 +1677,8 @@
      "die Anmeldung",
      "das Examen",
      "sich ein Bild machen"
-    ]
+    ],
+    "icon": "train"
    }
   ]
  },

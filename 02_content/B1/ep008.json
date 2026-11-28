@@ -870,8 +870,8 @@
    },
    "example_new": "Vor Wut konnte er nicht schlafen.",
    "note": "wütend = angry",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -888,8 +888,8 @@
    },
    "example_new": "Nach dem Tod ihres Vaters war die Trauer groß.",
    "note": "traurig = sad; trauern um + Akk. = to mourn",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -907,8 +907,8 @@
    "example_new": "Wie gehst du mit Stress um?",
    "forms": "geht um – ist umgegangen",
    "note": "der Umgang mit + Dat. = the way of dealing with",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v04",
@@ -924,8 +924,8 @@
     "t": 6
    },
    "example_new": "Ich bin gespannt auf den neuen Film.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v05",
@@ -942,8 +942,8 @@
    },
    "example_new": "Ich habe meinen Ärger runtergeschluckt.",
    "forms": "schluckt runter – hat runtergeschluckt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -977,8 +977,8 @@
    },
    "example_new": "Sie konnte ihre Freude nicht verbergen.",
    "forms": "verbirgt – hat verborgen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -994,8 +994,8 @@
     "t": 233
    },
    "example_new": "Er spricht nie über Probleme, er macht alles mit sich selbst aus.",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v09",
@@ -1011,8 +1011,8 @@
     "t": 233
    },
    "example_new": "In meinem Freundeskreis spielen alle Volleyball.",
-   "icon": "circle",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "circle"
   },
   {
    "id": "v10",
@@ -1045,8 +1045,8 @@
    },
    "example_new": "Sie unterdrückte ein Lachen.",
    "forms": "unterdrückt – hat unterdrückt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -1064,8 +1064,8 @@
    "example_new": "Bei dem Film habe ich geheult.",
    "forms": "heult – hat geheult",
    "note": "Neutral: weinen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -1082,8 +1082,8 @@
    },
    "example_new": "Im Urlaub lebe ich meine Kreativität aus.",
    "forms": "lebt aus – hat ausgelebt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -1100,8 +1100,8 @@
    },
    "example_new": "Ich habe den Geruch erst später wahrgenommen.",
    "forms": "nimmt wahr – hat wahrgenommen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -1118,8 +1118,8 @@
    },
    "example_new": "Ich bin mir der Gefahr bewusst.",
    "note": "With genitive: dieser Gefühle",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v16",
@@ -1136,8 +1136,8 @@
    },
    "example_new": "Ich spüre die Sonne auf der Haut.",
    "forms": "spürt – hat gespürt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -1187,8 +1187,8 @@
    },
    "example_new": "Rauchen ist hier verboten.",
    "forms": "verbietet – hat verboten",
-   "icon": "forbid",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "forbid"
   },
   {
    "id": "v20",
@@ -1222,8 +1222,8 @@
    },
    "example_new": "Im Job muss man sich manchmal abgrenzen.",
    "forms": "grenzt sich ab – hat sich abgegrenzt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -1239,8 +1239,8 @@
     "t": 542
    },
    "example_new": "Vor dem Gespräch war die Stimmung angespannt.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -1257,8 +1257,8 @@
    },
    "example_new": "Im Job habe ich gerade viel Druck.",
    "collocation": "unter Druck stehen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v24",
@@ -1290,8 +1290,8 @@
     "t": 630
    },
    "example_new": "Viele Familien sind von der Krise betroffen.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v26",
@@ -1308,8 +1308,8 @@
    },
    "example_new": "Bist du sauer auf mich?",
    "collocation": "sauer sein auf + Akk.",
-   "icon": "mood-angry",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-angry"
   },
   {
    "id": "v27",
@@ -1326,8 +1326,8 @@
    },
    "example_new": "Man muss auch Trauer zulassen.",
    "forms": "lässt zu – hat zugelassen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v28",
@@ -1343,8 +1343,8 @@
     "t": 736
    },
    "example_new": "Als er die Rechnung sah, ging er durch die Decke.",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   }
  ],
  "vocab_map": {

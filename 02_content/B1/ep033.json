@@ -686,7 +686,9 @@
     "text": "Ich gebe mir Mühe.",
     "t": 20
    },
-   "example_new": "Ich gebe mir Mühe, pünktlich zu sein."
+   "example_new": "Ich gebe mir Mühe, pünktlich zu sein.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -717,7 +719,9 @@
     "text": "Liegt immer im Auge des Betrachters.",
     "t": 43
    },
-   "example_new": "Schönheit liegt im Auge des Betrachters."
+   "example_new": "Schönheit liegt im Auge des Betrachters.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -764,7 +768,9 @@
     "t": 102
    },
    "example_new": "Er hat mich auf der Straße angesprochen.",
-   "forms": "spricht an – hat angesprochen"
+   "forms": "spricht an – hat angesprochen",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -871,7 +877,9 @@
     "text": "und ihr Ding durchziehen",
     "t": 175
    },
-   "example_new": "Sie zieht einfach ihr Ding durch."
+   "example_new": "Sie zieht einfach ihr Ding durch.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -888,7 +896,9 @@
    },
    "example_new": "Rauchen schadet der Gesundheit.",
    "forms": "schadet – hat geschadet",
-   "note": "der Schaden; Schaden zufügen"
+   "note": "der Schaden; Schaden zufügen",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -921,7 +931,9 @@
     "t": 253
    },
    "example_new": "Ich ernähre mich bewusst.",
-   "note": "Gegenteil: unbewusst"
+   "note": "Gegenteil: unbewusst",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -937,7 +949,9 @@
     "t": 291
    },
    "example_new": "Danke für das Kompliment!",
-   "collocation": "jemandem ein Kompliment machen"
+   "collocation": "jemandem ein Kompliment machen",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -969,7 +983,9 @@
     "text": "wenn man einfach einen kühlen Kopf bewahrt",
     "t": 450
    },
-   "example_new": "In Notfällen muss man einen kühlen Kopf bewahren."
+   "example_new": "In Notfällen muss man einen kühlen Kopf bewahren.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -986,7 +1002,9 @@
    },
    "example_new": "Reg dich nicht so auf!",
    "forms": "regt sich auf – hat sich aufgeregt",
-   "note": "sich aufregen über + Akk."
+   "note": "sich aufregen über + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1001,7 +1019,9 @@
     "text": "wo du so richtig ins Fettnäpfchen getreten bist",
     "t": 477
    },
-   "example_new": "Mit der Frage bin ich voll ins Fettnäpfchen getreten."
+   "example_new": "Mit der Frage bin ich voll ins Fettnäpfchen getreten.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1017,7 +1037,9 @@
     "t": 491
    },
    "example_new": "Mein Chef meckert mich ständig an.",
-   "forms": "meckert an – hat angemeckert"
+   "forms": "meckert an – hat angemeckert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1048,7 +1070,9 @@
     "t": 521
    },
    "example_new": "Das hat er nicht absichtlich gemacht.",
-   "note": "Gegenteil: aus Versehen"
+   "note": "Gegenteil: aus Versehen",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1064,7 +1088,9 @@
     "t": 521
    },
    "example_new": "Sein Verhalten war unmöglich.",
-   "note": "sich verhalten"
+   "note": "sich verhalten",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1079,7 +1105,9 @@
     "text": "nicht in der Lage sein zu sagen, was los ist",
     "t": 549
    },
-   "example_new": "Ich bin nicht in der Lage, das zu bezahlen."
+   "example_new": "Ich bin nicht in der Lage, das zu bezahlen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1126,7 +1154,8 @@
      "lässig",
      "weltoffen",
      "sein Ding durchziehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirkung",
@@ -1139,7 +1168,8 @@
      "ein Bild erfüllen",
      "angesagt",
      "einheitlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
@@ -1152,7 +1182,8 @@
      "das Verhalten",
      "in der Lage sein",
      "das Kompliment"
-    ]
+    ],
+    "icon": "gift"
    },
    {
     "label": "Gefühle und Redewendungen",
@@ -1162,7 +1193,8 @@
      "einen kühlen Kopf bewahren",
      "ins Fettnäpfchen treten",
      "im Auge des Betrachters liegen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

@@ -465,7 +465,9 @@
     "text": "in jeder Phase meines Lebens habe ich Freundschaften geschlossen",
     "t": 99
    },
-   "example_new": "Im Studium habe ich viele Freundschaften geschlossen."
+   "example_new": "Im Studium habe ich viele Freundschaften geschlossen.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -482,7 +484,9 @@
    },
    "example_new": "Er behauptet, dass er recht hat.",
    "forms": "behauptet – hat behauptet",
-   "note": "die Behauptung"
+   "note": "die Behauptung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -497,7 +501,9 @@
     "text": "und inzwischen auch im Kollegium",
     "t": 82
    },
-   "example_new": "Das Kollegium trifft sich jeden Montag."
+   "example_new": "Das Kollegium trifft sich jeden Montag.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -545,7 +551,9 @@
     "text": "Da habe ich schon auch Freunde fürs Leben gefunden",
     "t": 161
    },
-   "example_new": "Sie sind Freunde fürs Leben."
+   "example_new": "Sie sind Freunde fürs Leben.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -576,7 +584,9 @@
     "text": "Im Deutschen gibt es sogar einen Begriff",
     "t": 248
    },
-   "example_new": "Kennst du diesen Begriff?"
+   "example_new": "Kennst du diesen Begriff?",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -641,7 +651,9 @@
     "t": 279
    },
    "example_new": "Seine Erwartungshaltung ist zu hoch.",
-   "note": "die Erwartung (chapter 41)"
+   "note": "die Erwartung (chapter 41)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -674,7 +686,9 @@
    },
    "example_new": "Die Kinder haben sich schnell angefreundet.",
    "forms": "freundet sich an – hat sich angefreundet",
-   "note": "sich anfreunden mit + Dat."
+   "note": "sich anfreunden mit + Dat.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -705,7 +719,9 @@
     "text": "es gibt ein Sprichwort",
     "t": 427
    },
-   "example_new": "Kennst du dieses Sprichwort?"
+   "example_new": "Kennst du dieses Sprichwort?",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -736,7 +752,9 @@
     "t": 446
    },
    "example_new": "Versuch dich in meine Lage hineinzuversetzen.",
-   "forms": "versetzt sich hinein – hat sich hineinversetzt"
+   "forms": "versetzt sich hinein – hat sich hineinversetzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -798,7 +816,9 @@
     "t": 530
    },
    "example_new": "Sie war völlig verzweifelt.",
-   "note": "die Verzweiflung"
+   "note": "die Verzweiflung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -830,7 +850,9 @@
     "t": 557
    },
    "example_new": "Wir knüpfen an das letzte Gespräch an.",
-   "forms": "knüpft an – hat angeknüpft"
+   "forms": "knüpft an – hat angeknüpft",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -916,7 +938,8 @@
      "anknüpfen",
      "entstehen",
      "Kontakte knüpfen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
@@ -927,7 +950,8 @@
      "die Hürde",
      "distanziert",
      "das Kollegium"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Aktiv werden",
@@ -937,7 +961,8 @@
      "sich engagieren",
      "widmen",
      "klappen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung und Gefühle",
@@ -948,7 +973,8 @@
      "die Erwartungshaltung",
      "sich hineinversetzen in",
      "verzweifelt"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

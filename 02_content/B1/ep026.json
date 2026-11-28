@@ -834,7 +834,9 @@
    },
    "example_new": "Sie ist letztes Jahr nach Köln gezogen.",
    "forms": "zieht – ist gezogen",
-   "note": "Recycled from chapter 25; umziehen = to move house"
+   "note": "Recycled from chapter 25; umziehen = to move house",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -850,7 +852,9 @@
     "t": 0
    },
    "example_new": "Viele Zuwanderer kommen aus Osteuropa.",
-   "note": "die Zuwanderung"
+   "note": "die Zuwanderung",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -881,7 +885,9 @@
     "t": 26
    },
    "example_new": "Wo sind Sie geboren?",
-   "note": "Für Lebende: Ich bin … geboren; Biografie: Goethe wurde 1749 geboren."
+   "note": "Für Lebende: Ich bin … geboren; Biografie: Goethe wurde 1749 geboren.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -897,7 +903,9 @@
     "t": 45
    },
    "example_new": "Als Nordlicht mag ich die Berge nicht so.",
-   "note": "also: northern lights (chapter 22)"
+   "note": "also: northern lights (chapter 22)",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1054,7 +1062,9 @@
     "t": 229
    },
    "example_new": "Berlin ist eine Mischung aus Alt und Neu.",
-   "note": "mischen = to mix"
+   "note": "mischen = to mix",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1069,7 +1079,9 @@
     "text": "eine echte Weltstadt",
     "t": 229
    },
-   "example_new": "London ist eine echte Weltstadt."
+   "example_new": "London ist eine echte Weltstadt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1086,7 +1098,9 @@
    },
    "example_new": "Die Stadt hat sich sehr verändert.",
    "forms": "verändert sich – hat sich verändert",
-   "note": "die Veränderung"
+   "note": "die Veränderung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1118,7 +1132,9 @@
     "t": 264
    },
    "example_new": "Meine Heimat ist ein kleines Dorf in Bayern.",
-   "note": "emotional word: where you feel you belong"
+   "note": "emotional word: where you feel you belong",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1134,7 +1150,9 @@
     "t": 392
    },
    "example_new": "Alte Fotos machen mich nostalgisch.",
-   "note": "die Nostalgie"
+   "note": "die Nostalgie",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1197,7 +1215,9 @@
     "text": "Aber Kulturschock: nein.",
     "t": 477
    },
-   "example_new": "In Japan hatte ich einen Kulturschock."
+   "example_new": "In Japan hatte ich einen Kulturschock.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1213,7 +1233,9 @@
     "t": 489
    },
    "example_new": "In Berlin gibt es kaum noch bezahlbare Wohnungen.",
-   "note": "Gegenteil: unbezahlbar"
+   "note": "Gegenteil: unbezahlbar",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1228,7 +1250,9 @@
     "text": "zum Glück bezahlbaren Wohnraum",
     "t": 489
    },
-   "example_new": "In Großstädten fehlt Wohnraum."
+   "example_new": "In Großstädten fehlt Wohnraum.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1276,7 +1300,8 @@
      "das Nordlicht",
      "der Kulturschock",
      "nostalgisch"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Geografie",
@@ -1286,7 +1311,8 @@
      "ländlich",
      "ehemalig",
      "der Speckgürtel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen und Stadt",
@@ -1297,7 +1323,8 @@
      "die Mischung",
      "die Weltstadt",
      "sich verändern"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Meinung und Vergleich",
@@ -1312,7 +1339,8 @@
      "sich ausprobieren",
      "der Anlass",
      "die Rentnerin"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

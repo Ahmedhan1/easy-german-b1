@@ -527,7 +527,9 @@
     "text": "die mit dem Verbstamm „gehen“ kombiniert werden können",
     "t": 12
    },
-   "example_new": "Der Verbstamm von „gehen“ ist „geh-“."
+   "example_new": "Der Verbstamm von „gehen“ ist „geh-“.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -543,7 +545,9 @@
     "t": 12
    },
    "example_new": "Man kann viele Präfixe kombinieren.",
-   "forms": "kombiniert – hat kombiniert"
+   "forms": "kombiniert – hat kombiniert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -607,7 +611,9 @@
     "text": "Ich gehe die Treppe rauf.",
     "t": 61
    },
-   "example_new": "Der Aufzug ist kaputt, wir nehmen die Treppe."
+   "example_new": "Der Aufzug ist kaputt, wir nehmen die Treppe.",
+   "icon": "stairs",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -641,7 +647,9 @@
    },
    "example_new": "Die Titanic ist 1912 untergegangen.",
    "forms": "geht unter – ist untergegangen",
-   "note": "der Sonnenuntergang"
+   "note": "der Sonnenuntergang",
+   "icon": "sun",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -658,7 +666,9 @@
    },
    "example_new": "Er kann gut mit Kindern umgehen.",
    "forms": "geht um – ist umgegangen",
-   "note": "Recycled from chapters 23 and 25"
+   "note": "Recycled from chapters 23 and 25",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -674,7 +684,9 @@
     "t": 119
    },
    "example_new": "Vor Prüfungen bin ich immer gestresst.",
-   "note": "der Stress"
+   "note": "der Stress",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -691,7 +703,9 @@
    },
    "example_new": "Die Tür geht nicht auf.",
    "forms": "geht auf – ist aufgegangen",
-   "note": "der Sonnenaufgang"
+   "note": "der Sonnenaufgang",
+   "icon": "sun",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -756,7 +770,9 @@
     "text": "häufiger im alltäglichen Sprachgebrauch",
     "t": 207
    },
-   "example_new": "Im Sprachgebrauch sagt man das anders."
+   "example_new": "Im Sprachgebrauch sagt man das anders.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -771,7 +787,9 @@
     "text": "Wir gehen schick essen und dann in die Oper.",
     "t": 229
    },
-   "example_new": "Du siehst heute aber schick aus!"
+   "example_new": "Du siehst heute aber schick aus!",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -786,7 +804,9 @@
     "text": "dann in die Kneipe um die Ecke",
     "t": 237
    },
-   "example_new": "Wir treffen uns in der Kneipe."
+   "example_new": "Wir treffen uns in der Kneipe.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -818,7 +838,9 @@
     "t": 243
    },
    "example_new": "Meine Eltern haben sich scheiden lassen.",
-   "note": "die Scheidung; geschieden"
+   "note": "die Scheidung; geschieden",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -834,7 +856,9 @@
     "t": 243
    },
    "example_new": "Mit so viel Regen habe ich nicht gerechnet.",
-   "forms": "rechnet – hat gerechnet"
+   "forms": "rechnet – hat gerechnet",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -883,7 +907,9 @@
     "t": 291
    },
    "example_new": "Ich gehe hier ein vor Langeweile! (ugs.)",
-   "forms": "geht ein – ist eingegangen"
+   "forms": "geht ein – ist eingegangen",
+   "icon": "plant",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -899,7 +925,9 @@
     "t": 291
    },
    "example_new": "Kannst du die Blumen gießen?",
-   "forms": "gießt – hat gegossen"
+   "forms": "gießt – hat gegossen",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -964,7 +992,9 @@
     "t": 298
    },
    "example_new": "Aus Langeweile habe ich aufgeräumt.",
-   "note": "langweilig"
+   "note": "langweilig",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -981,7 +1011,8 @@
      "losgehen",
      "weitergehen",
      "die Treppe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "übertragen",
@@ -996,7 +1027,8 @@
      "vorgehen",
      "kaputtgehen",
      "fremdgehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit und Beziehungen",
@@ -1006,7 +1038,8 @@
      "sich scheiden lassen",
      "rechnen mit",
      "gießen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Sprache und Gefühle",
@@ -1016,7 +1049,8 @@
      "der Sprachgebrauch",
      "gestresst",
      "die Langeweile"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

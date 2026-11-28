@@ -725,7 +725,9 @@
     "t": 61
    },
    "example_new": "Meine Nachbarn sind ein bisschen spießig.",
-   "note": "der Spießer; spießerhaft"
+   "note": "der Spießer; spießerhaft",
+   "icon": "square",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -931,7 +933,9 @@
     "t": 331
    },
    "example_new": "Ich bin stolz auf meine Tochter.",
-   "note": "der Stolz"
+   "note": "der Stolz",
+   "icon": "trophy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -979,7 +983,9 @@
     "text": "weil das unsere Heimat ist",
     "t": 297
    },
-   "example_new": "Berlin ist meine zweite Heimat."
+   "example_new": "Berlin ist meine zweite Heimat.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -995,7 +1001,9 @@
     "t": 352
    },
    "example_new": "Das war eine tolle Leistung!",
-   "note": "leisten"
+   "note": "leisten",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1018,7 +1026,8 @@
      "die Rechthaberei",
      "meckern",
      "weltoffen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Staat und Regeln",
@@ -1028,7 +1037,8 @@
      "reglementiert",
      "die Energiewende",
      "die Absicherung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -1039,7 +1049,8 @@
      "begründen",
      "durchsetzen",
      "die Vernunft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1047,7 +1058,8 @@
      "stolz sein auf",
      "die Heimat",
      "die Leistung"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

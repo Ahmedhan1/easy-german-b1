@@ -644,7 +644,9 @@
     "t": 9
    },
    "example_new": "Schreibt uns einen Kommentar!",
-   "note": "kommentieren"
+   "note": "kommentieren",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -659,7 +661,9 @@
     "text": "einige richtig fiese Kommentare",
     "t": 9
    },
-   "example_new": "Das war echt fies von dir!"
+   "example_new": "Das war echt fies von dir!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -675,7 +679,9 @@
     "t": 9
    },
    "example_new": "Deine Aussprache ist sehr gut.",
-   "note": "aussprechen"
+   "note": "aussprechen",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -690,7 +696,9 @@
     "text": "deinen amerikanischen Akzent",
     "t": 9
    },
-   "example_new": "Sie spricht mit einem leichten Akzent."
+   "example_new": "Sie spricht mit einem leichten Akzent.",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -705,7 +713,9 @@
     "text": "Aber wir lassen uns natürlich von so was nicht unterkriegen",
     "t": 36
    },
-   "example_new": "Lass dich nicht unterkriegen!"
+   "example_new": "Lass dich nicht unterkriegen!",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -722,7 +732,9 @@
    },
    "example_new": "Wie hat er auf die Nachricht reagiert?",
    "forms": "reagiert – hat reagiert",
-   "note": "die Reaktion"
+   "note": "die Reaktion",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -770,7 +782,9 @@
     "t": 79
    },
    "example_new": "Wie spricht man dieses Wort aus?",
-   "forms": "spricht aus – hat ausgesprochen"
+   "forms": "spricht aus – hat ausgesprochen",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -785,7 +799,9 @@
     "text": "Ich bin sehr gespannt auf die Episode.",
     "t": 79
    },
-   "example_new": "Ich bin gespannt auf deine Antwort."
+   "example_new": "Ich bin gespannt auf deine Antwort.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -849,7 +865,9 @@
     "t": 169
    },
    "example_new": "Die Betonung liegt auf der ersten Silbe.",
-   "note": "betonen"
+   "note": "betonen",
+   "icon": "emphasis",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -880,7 +898,9 @@
     "t": 198
    },
    "example_new": "Deutsch und Englisch sind verwandte Sprachen.",
-   "note": "der/die Verwandte = relative"
+   "note": "der/die Verwandte = relative",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -895,7 +915,9 @@
     "text": "und diese dann trainieren, in den Silben",
     "t": 198
    },
-   "example_new": "Das Wort hat drei Silben."
+   "example_new": "Das Wort hat drei Silben.",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -976,7 +998,9 @@
     "t": 314
    },
    "example_new": "Bis zu einem gewissen Grad hast du recht.",
-   "note": "gewisse = certain (some)"
+   "note": "gewisse = certain (some)",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1039,7 +1063,9 @@
     "t": 36
    },
    "example_new": "Zu Weihnachten gibt es eine Sonderepisode.",
-   "note": "Sonder- = special"
+   "note": "Sonder- = special",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1055,7 +1081,8 @@
      "die Silbe",
      "verwandt",
      "gewiss"
-    ]
+    ],
+    "icon": "speakerphone"
    },
    {
     "label": "Lernen",
@@ -1067,7 +1094,8 @@
      "die Schwierigkeit",
      "spüren",
      "sich anhören"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Medien und Gefühle",
@@ -1079,7 +1107,8 @@
      "reagieren auf",
      "gespannt sein auf",
      "sich nicht unterkriegen lassen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wörter aus dem Video",
@@ -1090,7 +1119,8 @@
      "offensichtlich",
      "der Senf",
      "der Trödel"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -387,7 +387,9 @@
     "t": 0
    },
    "example_new": "Ich fahre jeden Tag mit dem Fahrrad.",
-   "note": "ugs.: das Rad"
+   "note": "ugs.: das Rad",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -418,7 +420,9 @@
     "text": "In dieser Werkzeugbox sind die Werkzeuge",
     "t": 55
    },
-   "example_new": "Hast du das richtige Werkzeug?"
+   "example_new": "Hast du das richtige Werkzeug?",
+   "icon": "tool",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -482,7 +486,9 @@
     "t": 73
    },
    "example_new": "Die Klingel ist kaputt.",
-   "note": "klingeln"
+   "note": "klingeln",
+   "icon": "bell",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -528,7 +534,9 @@
     "text": "den Rahmen",
     "t": 73
    },
-   "example_new": "Der Rahmen ist aus Aluminium."
+   "example_new": "Der Rahmen ist aus Aluminium.",
+   "icon": "frame",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -558,7 +566,9 @@
     "text": "den Gepäckträger",
     "t": 73
    },
-   "example_new": "Ich transportiere meine Tasche auf dem Gepäckträger."
+   "example_new": "Ich transportiere meine Tasche auf dem Gepäckträger.",
+   "icon": "luggage",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -575,7 +585,9 @@
    },
    "example_new": "Überprüf bitte die Bremsen.",
    "forms": "überprüft – hat überprüft",
-   "note": "Recycled from chapter 23"
+   "note": "Recycled from chapter 23",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -623,7 +635,9 @@
     "t": 106
    },
    "example_new": "Ich brauche einen 15er-Schlüssel.",
-   "note": "also: key (Hausschlüssel)"
+   "note": "also: key (Hausschlüssel)",
+   "icon": "key",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -656,7 +670,9 @@
    },
    "example_new": "Der Knopf ist abgefallen.",
    "forms": "fällt ab – ist abgefallen",
-   "note": "ab- = weg (chapter 44)"
+   "note": "ab- = weg (chapter 44)",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -785,7 +801,9 @@
     "t": 197
    },
    "example_new": "Eine Schraube fehlt.",
-   "note": "schrauben = to screw"
+   "note": "schrauben = to screw",
+   "icon": "bolt",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -834,7 +852,8 @@
      "der Sattel",
      "der Gepäckträger",
      "die Kette"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werkzeug",
@@ -844,7 +863,8 @@
      "der Schlüssel",
      "die Schraube",
      "der Luftdruck"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reparieren",
@@ -857,7 +877,8 @@
      "lösen",
      "verstellen",
      "aufpumpen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
@@ -867,7 +888,8 @@
      "platt",
      "gefährlich",
      "aufpassen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

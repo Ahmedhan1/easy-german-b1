@@ -636,7 +636,9 @@
    },
    "example_new": "Viele Wörter werden aus dem Englischen übernommen.",
    "forms": "übernimmt – hat übernommen",
-   "note": "Recycled from chapter 48"
+   "note": "Recycled from chapter 48",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -668,7 +670,9 @@
     "text": "auf Deutsch würden wir sagen: den Löffel abgeben",
     "t": 7
    },
-   "example_new": "Bevor ich den Löffel abgebe, will ich Japan sehen."
+   "example_new": "Bevor ich den Löffel abgebe, will ich Japan sehen.",
+   "icon": "tools-kitchen",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -778,7 +782,9 @@
     "text": "Welttournee, also Weltreise",
     "t": 119
    },
-   "example_new": "Nach dem Studium mache ich eine Weltreise."
+   "example_new": "Nach dem Studium mache ich eine Weltreise.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -808,7 +814,9 @@
     "text": "so auf einer beruflichen Ebene",
     "t": 165
    },
-   "example_new": "Auf persönlicher Ebene verstehen wir uns gut."
+   "example_new": "Auf persönlicher Ebene verstehen wir uns gut.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -824,7 +832,9 @@
     "t": 211
    },
    "example_new": "Er macht eine Ausbildung zum Koch.",
-   "note": "Recycled from chapter 2"
+   "note": "Recycled from chapter 2",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -839,7 +849,9 @@
     "text": "aber ob die jetzt in Erfüllung gehen, weiß man nicht",
     "t": 211
    },
-   "example_new": "Mein Traum ist in Erfüllung gegangen."
+   "example_new": "Mein Traum ist in Erfüllung gegangen.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -919,7 +931,9 @@
     "text": "ortsunabhängig arbeiten zu können",
     "t": 368
    },
-   "example_new": "Mit dem Laptop kann ich ortsunabhängig arbeiten."
+   "example_new": "Mit dem Laptop kann ich ortsunabhängig arbeiten.",
+   "icon": "location",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -951,7 +965,9 @@
     "text": "mit Kindern oder Leuten mit Beeinträchtigung",
     "t": 394
    },
-   "example_new": "Menschen mit Beeinträchtigung brauchen Barrierefreiheit."
+   "example_new": "Menschen mit Beeinträchtigung brauchen Barrierefreiheit.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -967,7 +983,9 @@
     "t": 417
    },
    "example_new": "Unabhängigkeit ist mir sehr wichtig.",
-   "note": "unabhängig"
+   "note": "unabhängig",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1030,7 +1048,9 @@
     "t": 499
    },
    "example_new": "Sie hat ein gutes Einkommen.",
-   "note": "Durchschnittseinkommen (chapter 37)"
+   "note": "Durchschnittseinkommen (chapter 37)",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1077,7 +1097,8 @@
      "in Erfüllung gehen",
      "der Fußabdruck",
      "das Enkelkind"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Pläne",
@@ -1089,7 +1110,8 @@
      "selbstverständlich",
      "stillstehen",
      "bewundern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Erlebnisse",
@@ -1100,7 +1122,8 @@
      "Regie führen",
      "aufführen",
      "das Publikum"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit und Geld",
@@ -1112,7 +1135,8 @@
      "das Einkommen",
      "die Beeinträchtigung",
      "übernehmen"
-    ]
+    ],
+    "icon": "briefcase"
    }
   ]
  },

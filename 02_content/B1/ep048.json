@@ -359,7 +359,9 @@
     "t": 0
    },
    "example_new": "Ich habe den Bus verpasst.",
-   "forms": "verpasst – hat verpasst"
+   "forms": "verpasst – hat verpasst",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -375,7 +377,9 @@
     "t": 11
    },
    "example_new": "Vor allen Dingen brauchst du Geduld.",
-   "note": "= vor allem"
+   "note": "= vor allem",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -391,7 +395,9 @@
     "t": 11
    },
    "example_new": "Die Suche nach einer Wohnung ist schwer.",
-   "note": "die Wohnungssuche; suchen nach"
+   "note": "die Wohnungssuche; suchen nach",
+   "icon": "search",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -408,7 +414,9 @@
    },
    "example_new": "Ich gebe viel Geld für Miete aus.",
    "forms": "gibt aus – hat ausgegeben",
-   "note": "Recycled from chapter 35"
+   "note": "Recycled from chapter 35",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -424,7 +432,9 @@
     "t": 32
    },
    "example_new": "Ich benutze eine abgewandelte Version des Rezepts.",
-   "note": "abwandeln = to modify"
+   "note": "abwandeln = to modify",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -440,7 +450,9 @@
     "t": 42
    },
    "example_new": "Kreuzberg ist ein lebendiges Viertel.",
-   "note": "also: quarter (ein Viertel = 1/4)"
+   "note": "also: quarter (ein Viertel = 1/4)",
+   "icon": "clock-hour-3",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -457,7 +469,9 @@
    },
    "example_new": "Bedenke, dass die Wohnung weit weg ist.",
    "forms": "bedenkt – hat bedacht",
-   "note": "Recycled from chapter 29"
+   "note": "Recycled from chapter 29",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -473,7 +487,9 @@
     "t": 53
    },
    "example_new": "Außerhalb der Stadt sind die Mieten niedriger.",
-   "note": "+ Genitiv: innerhalb des Rings"
+   "note": "+ Genitiv: innerhalb des Rings",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -489,7 +505,9 @@
     "t": 65
    },
    "example_new": "Die Preise variieren stark.",
-   "forms": "variiert – hat variiert"
+   "forms": "variiert – hat variiert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -584,7 +602,9 @@
     "t": 87
    },
    "example_new": "Er hat Schulden bei der Bank.",
-   "note": "schulden = to owe"
+   "note": "schulden = to owe",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -617,7 +637,9 @@
    },
    "example_new": "Die Firma übernimmt die Kosten.",
    "forms": "übernimmt – hat übernommen",
-   "note": "inseparable"
+   "note": "inseparable",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -664,7 +686,9 @@
    },
    "example_new": "Sie hat mich zum Casting eingeladen.",
    "forms": "lädt ein – hat eingeladen",
-   "note": "Recycled from chapter 25"
+   "note": "Recycled from chapter 25",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -695,7 +719,9 @@
     "t": 131
    },
    "example_new": "Die Wohnung passt gut zu uns.",
-   "forms": "passt – hat gepasst"
+   "forms": "passt – hat gepasst",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -726,7 +752,9 @@
     "text": "Wenn du ganz woanders wohnst",
     "t": 157
    },
-   "example_new": "Lass uns woanders hingehen."
+   "example_new": "Lass uns woanders hingehen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -773,7 +801,9 @@
     "text": "wie frustrierend und wie schwierig manchmal der Weg bis zu einem WG-Zimmer",
     "t": 208
    },
-   "example_new": "Die Suche war sehr frustrierend."
+   "example_new": "Die Suche war sehr frustrierend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -789,7 +819,8 @@
      "der Mietvertrag",
      "die Kleinanzeige",
      "die Suche"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Dokumente",
@@ -802,7 +833,8 @@
      "der Einkommensnachweis",
      "unterschreiben",
      "benötigen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -810,7 +842,8 @@
      "ausgeben",
      "die Schulden",
      "übernehmen"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Planen und Gefühle",
@@ -825,7 +858,8 @@
      "abgewandelt",
      "vor allen Dingen",
      "frustrierend"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

@@ -1,0 +1,1914 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 63,
+ "video_id": "wzolLWz4m6Y",
+ "video_title": "Dreams and Wishes | Easy German 22",
+ "duration_s": 480,
+ "title_de": "Träume und Wünsche",
+ "title_en": "Dreams and wishes",
+ "hook": "At minus six degrees on the Baltic coast in Kiel, people share their dreams: baby penguins, mountains in northern Germany, a Lego Death Star, a trip to Ireland, flying – and a frozen fjord for ice-skating.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über Träume und Wünsche sprechen.",
+   "en": "I can talk about dreams and wishes."
+  },
+  {
+   "de": "Ich kann sich wünschen und träumen von richtig verwenden.",
+   "en": "I can use sich wünschen and träumen von."
+  },
+  {
+   "de": "Ich kann irreale Wünsche mit Konjunktiv II ausdrücken.",
+   "en": "I can express unreal wishes with Konjunktiv II."
+  },
+  {
+   "de": "Ich kann über kaltes Wetter sprechen.",
+   "en": "I can talk about cold weather."
+  },
+  {
+   "de": "Ich kann Ziele mit um … zu und damit ausdrücken.",
+   "en": "I can express goals with um … zu and damit."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Wünsche äußern",
+   "von Träumen erzählen",
+   "über Kälte sprechen"
+  ],
+  "wortschatz": [
+   "Wünsche und Träume",
+   "Winter und Wetter",
+   "Spielzeug und Technik"
+  ],
+  "grammatik": [
+   "Mein größter Wunsch wäre …",
+   "sich wünschen, träumen von",
+   "um … zu, damit"
+  ],
+  "aussprache": [
+   "Die Endung -ig und -ch nach a/o/u"
+  ],
+  "landeskunde": "Kiel und die Kieler Förde",
+  "film": "Dreams and Wishes"
+ },
+ "meet_episode": {
+  "intro": "One of the earliest Easy German episodes, filmed in Kiel on the Baltic coast on a freezing winter day. Children and adults talk about their biggest dreams and wishes.",
+  "speakers": [],
+  "format": "Street interviews; very cold, many laughs.",
+  "before_watch": [
+   "What is your biggest wish?",
+   "What would you wish for your birthday?",
+   "If you had one wish, what would it be?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the video filmed?",
+     "options": [
+      "In Kiel, on the Baltic Sea",
+      "In Munich",
+      "In Hamburg"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the weather like?",
+     "options": [
+      "Freezing cold",
+      "Hot and sunny",
+      "Rainy and mild"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which country is a dream destination for two people?",
+     "options": [
+      "Ireland",
+      "Spain",
+      "Canada"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "When does Person 2 want to jump into the Baltic Sea?",
+     "options": [
+      "At the end of March at the latest",
+      "In August",
+      "At Christmas"
+     ],
+     "answer": 0,
+     "t": 31
+    },
+    {
+     "q": "What does Person 4 want?",
+     "options": [
+      "The Lego Star Wars Death Star",
+      "A bike",
+      "A dog"
+     ],
+     "answer": 0,
+     "t": 87
+    },
+    {
+     "q": "What does the host dream of?",
+     "options": [
+      "Professional film equipment",
+      "A trip to Ireland",
+      "A new car"
+     ],
+     "answer": 0,
+     "t": 166
+    },
+    {
+     "q": "What did Person 11 get for her birthday?",
+     "options": [
+      "An acoustic guitar",
+      "A camera",
+      "A coffee machine"
+     ],
+     "answer": 0,
+     "t": 273
+    },
+    {
+     "q": "Why does Person 15 want to stay in Germany?",
+     "options": [
+      "To work",
+      "To study medicine",
+      "Because of the weather"
+     ],
+     "answer": 0,
+     "t": 359
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Hallo, liebes Internet, hallo, liebe Freunde von Easy German! Wir sind heute in Kiel, einer Stadt ganz im Norden von Deutschland. Hinter mir beginnt bereits die Ostsee, und wir wollen heute Leute interviewen, obwohl es schweinekalt ist. Und es geht um Träume und um Wünsche."
+  },
+  {
+   "id": "s002",
+   "t": 17,
+   "speaker": "Interview",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 17,
+   "speaker": "Person 1",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s004",
+   "t": 18,
+   "speaker": "Interview",
+   "text": "Ah, sprecht ihr auch Deutsch?"
+  },
+  {
+   "id": "s005",
+   "t": 22,
+   "speaker": "Person 1",
+   "text": "Ja."
+  },
+  {
+   "id": "s006",
+   "t": 23,
+   "speaker": "Interview",
+   "text": "Ihr habt beide „Hello“ gesagt, ne?"
+  },
+  {
+   "id": "s007",
+   "t": 31,
+   "speaker": "Person 2",
+   "text": "Mein größter Wunsch? Oh, was ist mein größter? Das ist aber irgendwie ganz schön schwierig. Also mein allergrößter Wunsch wäre, dass wir jetzt noch schön Winter haben, mindestens drei Tage lang, und dass wir dann unmittelbar, direkt in den Frühling kehren, und dass es dann in einer Woche 25 Grad warm wäre und satte Sonne. Das Wasser wärmt sich langsam auf, und wir können spätestens Ende März das erste Mal in die Ostsee springen."
+  },
+  {
+   "id": "s008",
+   "t": 56,
+   "speaker": "Person 3",
+   "text": "Was ich mir jetzt wünsche: kleine Pinguine, die langsam hier mal ankommen, die sich hier so rumtummeln. Das wäre schön. Und dann kann man mit denen spielen, und dann ist das Wetter auch passend zu allen Tieren."
+  },
+  {
+   "id": "s009",
+   "t": 71,
+   "speaker": "Interview",
+   "text": "Ich glaube aber gehört zu haben, dass Pinguine mehr Menschen umbringen als Haie."
+  },
+  {
+   "id": "s010",
+   "t": 80,
+   "speaker": "Person 3",
+   "text": "Nein, nein, nee. Eisbären wären auch okay. Dann hat man mal eine wilde Jagd zu tun.",
+   "flag": "unclear",
+   "note": "ASR: 'Eisbeären'"
+  },
+  {
+   "id": "s011",
+   "t": 87,
+   "speaker": "Person 4",
+   "text": "Mein größter Traum: Von Lego Star Wars gibt's den Todesstern. Den möchte ich gerne haben."
+  },
+  {
+   "id": "s012",
+   "t": 95,
+   "speaker": "Interview",
+   "text": "Den Todesstern?"
+  },
+  {
+   "id": "s013",
+   "t": 96,
+   "speaker": "Person 4",
+   "text": "Ja. Von Lego Star Wars."
+  },
+  {
+   "id": "s014",
+   "t": 98,
+   "speaker": "Interview",
+   "text": "Und was wünschst du dir?"
+  },
+  {
+   "id": "s015",
+   "t": 100,
+   "speaker": "Person 5",
+   "text": "Ich wünsche mir Berge, aber trotzdem in Norddeutschland. Also ich möchte jetzt nicht nach Bayern, weil ich nicht weiß, was ich anfangen soll mit dem Wetter. Und dieses Flachland … Also, verstehen Sie?",
+   "flag": "unclear",
+   "note": "Sentence partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 110,
+   "speaker": "Interview",
+   "text": "Ich glaube schon. Ja. Pinguine, Eisbären und Berge."
+  },
+  {
+   "id": "s017",
+   "t": 114,
+   "speaker": "Interview",
+   "text": "Stell dir vor, du hättest morgen Geburtstag. Was würdest du dir wünschen?"
+  },
+  {
+   "id": "s018",
+   "t": 121,
+   "speaker": "Person 6",
+   "text": "Also ich habe bald Geburtstag, aber das habe ich mir schon fast gedacht. Was ich mir wünsche, das ist der Tempel von Playmobil.",
+   "flag": "unclear",
+   "note": "ASR: 'ich habe gentann Geburtstag'"
+  },
+  {
+   "id": "s019",
+   "t": 134,
+   "speaker": "Interview",
+   "text": "Welcher Tempel?"
+  },
+  {
+   "id": "s020",
+   "t": 135,
+   "speaker": "Person 6",
+   "text": "Der von den Schatzjägern."
+  },
+  {
+   "id": "s021",
+   "t": 137,
+   "speaker": "Interview",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s022",
+   "t": 140,
+   "speaker": "Person 6",
+   "text": "Weil es bei dem so eine Falltür gibt. Bisher kenne ich immer nur Sachen, wo das Gitter runtergeht. Da geht das Gitter aber hoch.",
+   "flag": "unclear",
+   "note": "ASR: 'so einfach Falluke und das komische'"
+  },
+  {
+   "id": "s023",
+   "t": 154,
+   "speaker": "Interview",
+   "text": "Wie funktioniert das denn? Ist da eine Feder drin, oder wie?"
+  },
+  {
+   "id": "s024",
+   "t": 158,
+   "speaker": "Person 6",
+   "text": "Nee, da ist keine Feder, da ist irgendwie ein Trick. Da müsste man irgendwas mit einem Knopf oder einem Hebel machen, wahrscheinlich."
+  },
+  {
+   "id": "s025",
+   "t": 166,
+   "speaker": "Interview",
+   "text": "Ich habe übrigens auch einen Traum. Ich träume seit Jahren von einer professionellen Ausrüstung: eine tolle Kamera, Objektive, ein Stativ, Mikrofone, eine Steadicam. Denn eigentlich stehe ich viel lieber hinter der Kamera als vor der Kamera."
+  },
+  {
+   "id": "s026",
+   "t": 214,
+   "speaker": "Interview",
+   "text": "Was ist dein größter Traum?"
+  },
+  {
+   "id": "s027",
+   "t": 216,
+   "speaker": "Person 7",
+   "text": "Nach Afrika zu fahren."
+  },
+  {
+   "id": "s028",
+   "t": 218,
+   "speaker": "Interview",
+   "text": "Welches Land?"
+  },
+  {
+   "id": "s029",
+   "t": 219,
+   "speaker": "Person 7",
+   "text": "Südafrika, Kapstadt."
+  },
+  {
+   "id": "s030",
+   "t": 220,
+   "speaker": "Interview",
+   "text": "Ah, ich komme mit! Aber müssen wir rennen oder können wir fliegen?"
+  },
+  {
+   "id": "s031",
+   "t": 230,
+   "speaker": "Person 8",
+   "text": "Noch mal nach Irland zu fahren."
+  },
+  {
+   "id": "s032",
+   "t": 232,
+   "speaker": "Interview",
+   "text": "Nach Irland? Da waren Sie aber schon mal?"
+  },
+  {
+   "id": "s033",
+   "t": 235,
+   "speaker": "Person 8",
+   "text": "Nein, da war ich noch nie. Deswegen ist es ja ein großer Traum."
+  },
+  {
+   "id": "s034",
+   "t": 238,
+   "speaker": "Interview",
+   "text": "Und warum ist gerade Irland der große Traum?"
+  },
+  {
+   "id": "s035",
+   "t": 240,
+   "speaker": "Person 8",
+   "text": "Weil das total spannend und mystisch ist, das Land, und wunderschön."
+  },
+  {
+   "id": "s036",
+   "t": 244,
+   "speaker": "Person 9",
+   "text": "Mein größter Traum: jetzt nach Irland zu fahren."
+  },
+  {
+   "id": "s037",
+   "t": 247,
+   "speaker": "Interview",
+   "text": "Und weißt du, was witzig ist? Gerade hat vor dir genau jemand das Gleiche gesagt. Die wollte auch nach Irland."
+  },
+  {
+   "id": "s038",
+   "t": 254,
+   "speaker": "Person 9",
+   "text": "Oh. Viele Schafe gibt es da auch."
+  },
+  {
+   "id": "s039",
+   "t": 255,
+   "speaker": "Interview",
+   "text": "Ja, aber die Schafe sind ja nicht das Wichtigste."
+  },
+  {
+   "id": "s040",
+   "t": 257,
+   "speaker": "Person 9",
+   "text": "Die Menschen sind das Wichtigste, glaube ich."
+  },
+  {
+   "id": "s041",
+   "t": 259,
+   "speaker": "Person 10",
+   "text": "Was wollt ihr alle in Irland? Da ist doch nichts."
+  },
+  {
+   "id": "s042",
+   "t": 262,
+   "speaker": "Interview",
+   "text": "Ich war da ein Jahr und habe da bei einer Familie gelebt."
+  },
+  {
+   "id": "s043",
+   "t": 273,
+   "speaker": "Person 11",
+   "text": "Ich hatte vor einem Monat erst Geburtstag und habe eine Gitarre bekommen. Damit sind gerade alle meine Wünsche erfüllt."
+  },
+  {
+   "id": "s044",
+   "t": 280,
+   "speaker": "Interview",
+   "text": "Eine akustische?"
+  },
+  {
+   "id": "s045",
+   "t": 280,
+   "speaker": "Person 11",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s046",
+   "t": 282,
+   "speaker": "Interview",
+   "text": "Und kannst du schon spielen?"
+  },
+  {
+   "id": "s047",
+   "t": 283,
+   "speaker": "Person 11",
+   "text": "Ja, ein bisschen. Ich übe so ein bisschen."
+  },
+  {
+   "id": "s048",
+   "t": 287,
+   "speaker": "Person 12",
+   "text": "Fliegen. Fliegen können."
+  },
+  {
+   "id": "s049",
+   "t": 289,
+   "speaker": "Interview",
+   "text": "High five! Das ist auch mein größter Traum."
+  },
+  {
+   "id": "s050",
+   "t": 292,
+   "speaker": "Person 13",
+   "text": "Eine neue Kaffeemaschine. So eine Padmaschine oder eine ganz normale kleine Kaffeemaschine.",
+   "flag": "unclear",
+   "note": "Brand name replaced by a neutral word"
+  },
+  {
+   "id": "s051",
+   "t": 298,
+   "speaker": "Interview",
+   "text": "Wenn du einen Wunsch frei hättest, was würdest du dir wünschen?"
+  },
+  {
+   "id": "s052",
+   "t": 305,
+   "speaker": "Person 14",
+   "text": "Dass die Förde ganz zufriert, zum Schlittschuhlaufen.",
+   "flag": "unclear",
+   "note": "ASR: 'Dass die Förder ganz zufriert zum Schlitschullafen'"
+  },
+  {
+   "id": "s053",
+   "t": 306,
+   "speaker": "Interview",
+   "text": "Und was meinst du, wie kalt muss es hier werden, damit sie zufriert? Es ist ja Salzwasser."
+  },
+  {
+   "id": "s054",
+   "t": 310,
+   "speaker": "Person 14",
+   "text": "Da oben ist die Ostsee, hier ist die Förde. Ich glaube, so bei minus 0,6 Grad friert Salzwasser."
+  },
+  {
+   "id": "s055",
+   "t": 319,
+   "speaker": "Interview",
+   "text": "Bei 0,6 Grad? Aber es ist minus 6 Grad."
+  },
+  {
+   "id": "s056",
+   "t": 321,
+   "speaker": "Person 14",
+   "text": "Ja, gut, aber das dauert einen Moment, ne? Es ist ja auch in Bewegung."
+  },
+  {
+   "id": "s057",
+   "t": 326,
+   "speaker": "Interview",
+   "text": "Also, was ist deine Prognose? Wie lange müssen wir noch warten?"
+  },
+  {
+   "id": "s058",
+   "t": 330,
+   "speaker": "Person 14",
+   "text": "Wenn es noch zwei Wochen durchgehend Minusgrade hat, friert sie zu.",
+   "flag": "unclear",
+   "note": "ASR: 'wenn es zwei Wochen noch weiter minusgrade durchgehend macht, friert zu'"
+  },
+  {
+   "id": "s059",
+   "t": 333,
+   "speaker": "Interview",
+   "text": "Guten Tag! Wie geht's?"
+  },
+  {
+   "id": "s060",
+   "t": 335,
+   "speaker": "Person 15",
+   "text": "Oh Gott, nein, mein Deutsch ist nicht so gut. Wir machen einen Sprachkurs, um Deutsch zu lernen."
+  },
+  {
+   "id": "s061",
+   "t": 341,
+   "speaker": "Interview",
+   "text": "Oh, ehrlich? Wo kommst du denn her?"
+  },
+  {
+   "id": "s062",
+   "t": 346,
+   "speaker": "Person 15",
+   "text": "Aus Spanien."
+  },
+  {
+   "id": "s063",
+   "t": 355,
+   "speaker": "Interview",
+   "text": "Was ist denn dein größter Wunsch?"
+  },
+  {
+   "id": "s064",
+   "t": 359,
+   "speaker": "Person 15",
+   "text": "Mein größter Wunsch: hier in Deutschland zu bleiben, um hier zu arbeiten."
+  },
+  {
+   "id": "s065",
+   "t": 364,
+   "speaker": "Interview",
+   "text": "Aber hier ist es doch so kalt!"
+  },
+  {
+   "id": "s066",
+   "t": 367,
+   "speaker": "Person 15",
+   "text": "Na ja, es ist schön. In Spanien gibt es keine Arbeit.",
+   "flag": "unclear",
+   "note": "Non-native speaker; lightly smoothed"
+  },
+  {
+   "id": "s067",
+   "t": 374,
+   "speaker": "Interview",
+   "text": "Echt? Okay, abgefahren."
+  },
+  {
+   "id": "s068",
+   "t": 385,
+   "speaker": "Person 16",
+   "text": "Ich will hier meinen Bachelor beenden. Also, ich will hier meinen Abschluss machen. Das ist mein Wunsch jetzt.",
+   "flag": "unclear",
+   "note": "Non-native speaker; ASR: 'Achluss … mein Christ jetzt'"
+  },
+  {
+   "id": "s069",
+   "t": 394,
+   "speaker": "Person 16",
+   "text": "Aber ich bin nicht aus Spanien. Aus Polen."
+  },
+  {
+   "id": "s070",
+   "t": 415,
+   "speaker": "Interview",
+   "text": "Dann wäre mein nächster Traum mein Auto."
+  },
+  {
+   "id": "s071",
+   "t": 420,
+   "speaker": "Person 17",
+   "text": "Welches Auto jetzt? Wirklich wunschtraummäßig? Ich weiß nicht, vielleicht ein schöner alter Jaguar oder so was. Das finde ich cool.",
+   "flag": "unclear",
+   "note": "Speakers overlap"
+  },
+  {
+   "id": "s072",
+   "t": 429,
+   "speaker": "Person 18",
+   "text": "Ich möchte mit 30 meine Kinder haben. Ich möchte in einen Bioladen einkaufen gehen und den Kindern so einen Sirup-Lolli am Holzstiel geben. Und wenn ich auf den Markt gehe, dann kriegen die eine Wurst am Wurststand, und wir gehen zusammen Schlitten fahren. Das wünsche ich mir.",
+   "flag": "unclear",
+   "note": "ASR: 'so ein ahnsirup Lolli'"
+  },
+  {
+   "id": "s073",
+   "t": 446,
+   "speaker": "Interview",
+   "text": "Das waren eine Menge nette Träume und Wünsche. Wir sehen uns demnächst. Vielen Dank!"
+  },
+  {
+   "id": "s074",
+   "t": 457,
+   "speaker": "Interview",
+   "text": "Mir friert alles ein. Meine Hände, meine Füße, alles."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Early episode filmed in Kiel at minus 6 degrees; auto-generated captions with many errors. Unclear passages flagged or shortened; nothing invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "Kie",
+   "edited": "Kiel",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 23,
+   "asr": "Unserewinkel sind schon eing das stimmt. Das ist da kommt nichts Gutes bei raus.",
+   "edited": "(omitted)",
+   "reason": "Unintelligible fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 175,
+   "asr": "Und hier kommt der Clue. Es gibt ein Stipendium … mit Facebook abstimmen …",
+   "edited": "(omitted)",
+   "reason": "The host's 2012 appeal to vote for a film scholarship on Facebook (self-promotion, no longer relevant) omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 225,
+   "asr": "Rennen wä cooler oder nach Afrika?",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 261,
+   "asr": "Es ist -7° CSUS.",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 270,
+   "asr": "Erstmal ohne die Dusche. Komm, ist kalt.",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 293,
+   "asr": "Senso",
+   "edited": "Padmaschine",
+   "reason": "Brand name replaced by a neutral word",
+   "confidence": "medium"
+  },
+  {
+   "t": 341,
+   "asr": "Oh, hola, español, pero con mexicano, creo.",
+   "edited": "(omitted)",
+   "reason": "Spanish small talk omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 381,
+   "asr": "Ich komme so viel erwischer. Das ist sch zu weilen.",
+   "edited": "(omitted)",
+   "reason": "Unintelligible non-native passage",
+   "confidence": "low"
+  },
+  {
+   "t": 397,
+   "asr": "Ah, gib mir mal ein Beispiel. Wovon träumst du denn? Ich träume von einer Profiausrüstung …",
+   "edited": "(omitted)",
+   "reason": "Repetition of the host's own dream",
+   "confidence": "medium"
+  },
+  {
+   "t": 445,
+   "asr": "Hier könnt ihr für mich abstimmen, wenn ihr mir meinen Traum erfüllen wollt",
+   "edited": "(omitted)",
+   "reason": "Voting appeal omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 457,
+   "asr": "Mir friht alles ein",
+   "edited": "Mir friert alles ein",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "schweinekalt",
+   "pos": "Adj. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "freezing cold",
+   "level": "extra",
+   "group": "Wetter",
+   "example_video": {
+    "text": "obwohl es schweinekalt ist",
+    "t": 0
+   },
+   "example_new": "Heute ist es schweinekalt draußen.",
+   "note": "schweine- = sehr (ugs.): schweineteuer"
+  },
+  {
+   "id": "v02",
+   "de": "Wunsch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Wünsche",
+   "en": "wish",
+   "level": "core",
+   "group": "Wünsche",
+   "example_video": {
+    "text": "Mein größter Wunsch?",
+    "t": 31
+   },
+   "example_new": "Hast du einen Wunsch für deinen Geburtstag?",
+   "note": "sich etwas wünschen"
+  },
+  {
+   "id": "v03",
+   "de": "Traum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Träume",
+   "en": "dream",
+   "level": "core",
+   "group": "Wünsche",
+   "example_video": {
+    "text": "Mein größter Traum",
+    "t": 87
+   },
+   "example_new": "Mein Traum ist ein Haus am Meer.",
+   "note": "träumen von + Dat."
+  },
+  {
+   "id": "v04",
+   "de": "unmittelbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "immediately, directly",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "dass wir dann unmittelbar, direkt in den Frühling kehren",
+    "t": 31
+   },
+   "example_new": "Das Hotel liegt unmittelbar am Strand."
+  },
+  {
+   "id": "v05",
+   "de": "satt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "full; (fig.) plenty of",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "und satte Sonne",
+    "t": 31
+   },
+   "example_new": "Danke, ich bin satt.",
+   "note": "satte Sonne = viel Sonne (ugs.)"
+  },
+  {
+   "id": "v06",
+   "de": "sich aufwärmen",
+   "pos": "Verb, reflexiv, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to warm up",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Das Wasser wärmt sich langsam auf",
+    "t": 31
+   },
+   "example_new": "Komm rein und wärm dich auf!",
+   "forms": "wärmt sich auf – hat sich aufgewärmt"
+  },
+  {
+   "id": "v07",
+   "de": "spätestens",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "at the latest",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "spätestens Ende März",
+    "t": 31
+   },
+   "example_new": "Ich bin spätestens um acht zu Hause.",
+   "note": "Gegenteil: frühestens"
+  },
+  {
+   "id": "v08",
+   "de": "sich tummeln",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to romp around, to bustle",
+   "level": "extra",
+   "group": "Natur",
+   "example_video": {
+    "text": "die sich hier so rumtummeln",
+    "t": 56
+   },
+   "example_new": "Im Sommer tummeln sich viele Kinder am Strand."
+  },
+  {
+   "id": "v09",
+   "de": "umbringen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to kill",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "dass Pinguine mehr Menschen umbringen als Haie",
+    "t": 71
+   },
+   "example_new": "Die Hitze bringt mich noch um!",
+   "forms": "bringt um – hat umgebracht"
+  },
+  {
+   "id": "v10",
+   "de": "Flachland",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "lowlands, flat country",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Und dieses Flachland …",
+    "t": 100
+   },
+   "example_new": "Norddeutschland ist Flachland."
+  },
+  {
+   "id": "v11",
+   "de": "anfangen mit",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to do with",
+   "level": "core",
+   "group": "Wünsche",
+   "example_video": {
+    "text": "weil ich nicht weiß, was ich anfangen soll mit dem Wetter",
+    "t": 100
+   },
+   "example_new": "Mit dem Geschenk kann ich nichts anfangen.",
+   "forms": "fängt an – hat angefangen",
+   "note": "nichts anfangen können mit = nicht brauchen / nicht verstehen"
+  },
+  {
+   "id": "v12",
+   "de": "Schatzjäger",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schatzjäger",
+   "en": "treasure hunter",
+   "level": "extra",
+   "group": "Spiel",
+   "example_video": {
+    "text": "Der von den Schatzjägern.",
+    "t": 135
+   },
+   "example_new": "Die Schatzjäger suchen Gold."
+  },
+  {
+   "id": "v13",
+   "de": "Falltür",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Falltüren",
+   "en": "trapdoor",
+   "level": "extra",
+   "group": "Spiel",
+   "example_video": {
+    "text": "Weil es bei dem so eine Falltür gibt.",
+    "t": 140
+   },
+   "example_new": "Unter dem Teppich ist eine Falltür."
+  },
+  {
+   "id": "v14",
+   "de": "Feder",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Federn",
+   "en": "spring; feather",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Ist da eine Feder drin, oder wie?",
+    "t": 154
+   },
+   "example_new": "Die Feder im Kugelschreiber ist kaputt."
+  },
+  {
+   "id": "v15",
+   "de": "Hebel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hebel",
+   "en": "lever",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "irgendwas mit einem Knopf oder einem Hebel",
+    "t": 158
+   },
+   "example_new": "Zieh den Hebel nach unten!"
+  },
+  {
+   "id": "v16",
+   "de": "Ausrüstung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausrüstungen",
+   "en": "equipment, gear",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Ich träume seit Jahren von einer professionellen Ausrüstung",
+    "t": 166
+   },
+   "example_new": "Für die Bergtour brauchen wir eine gute Ausrüstung."
+  },
+  {
+   "id": "v17",
+   "de": "Stativ",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Stative",
+   "en": "tripod",
+   "level": "extra",
+   "group": "Technik",
+   "example_video": {
+    "text": "Objektive, ein Stativ, Mikrofone",
+    "t": 166
+   },
+   "example_new": "Für Nachtfotos brauchst du ein Stativ."
+  },
+  {
+   "id": "v18",
+   "de": "mystisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "mystical",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Weil das total spannend und mystisch ist",
+    "t": 240
+   },
+   "example_new": "Der Wald hat etwas Mystisches."
+  },
+  {
+   "id": "v19",
+   "de": "Schaf",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Schafe",
+   "en": "sheep",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Viele Schafe gibt es da auch.",
+    "t": 254
+   },
+   "example_new": "Auf dem Deich stehen Schafe."
+  },
+  {
+   "id": "v20",
+   "de": "erfüllen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to fulfil",
+   "level": "core",
+   "group": "Wünsche",
+   "example_video": {
+    "text": "Damit sind gerade alle meine Wünsche erfüllt.",
+    "t": 273
+   },
+   "example_new": "Der Job erfüllt mich.",
+   "forms": "erfüllt – hat erfüllt",
+   "note": "sich einen Traum erfüllen"
+  },
+  {
+   "id": "v21",
+   "de": "üben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to practise",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Ich übe so ein bisschen.",
+    "t": 283
+   },
+   "example_new": "Du musst jeden Tag üben.",
+   "forms": "übt – hat geübt",
+   "note": "die Übung"
+  },
+  {
+   "id": "v22",
+   "de": "zufrieren",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to freeze over",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Dass die Förde ganz zufriert",
+    "t": 305
+   },
+   "example_new": "Im Januar ist der See zugefroren.",
+   "forms": "friert zu – ist zugefroren"
+  },
+  {
+   "id": "v23",
+   "de": "Schlittschuh laufen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to ice-skate",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "zum Schlittschuhlaufen",
+    "t": 305
+   },
+   "example_new": "Im Winter laufen wir auf dem See Schlittschuh.",
+   "note": "der Schlittschuh"
+  },
+  {
+   "id": "v24",
+   "de": "Prognose",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Prognosen",
+   "en": "forecast, prediction",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Also, was ist deine Prognose?",
+    "t": 326
+   },
+   "example_new": "Die Prognose für morgen ist gut."
+  },
+  {
+   "id": "v25",
+   "de": "Minusgrade",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Minusgrade",
+   "en": "sub-zero temperatures",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Wenn es noch zwei Wochen durchgehend Minusgrade hat",
+    "t": 330
+   },
+   "example_new": "Heute Nacht gibt es Minusgrade."
+  },
+  {
+   "id": "v26",
+   "de": "abgefahren",
+   "pos": "Adj. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "crazy, wild",
+   "level": "extra",
+   "group": "Umgangssprache",
+   "example_video": {
+    "text": "Okay, abgefahren.",
+    "t": 374
+   },
+   "example_new": "Die Party war total abgefahren."
+  },
+  {
+   "id": "v27",
+   "de": "Abschluss",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Abschlüsse",
+   "en": "degree, qualification",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Also, ich will hier meinen Abschluss machen.",
+    "t": 385
+   },
+   "example_new": "Nach dem Abschluss will ich reisen."
+  },
+  {
+   "id": "v28",
+   "de": "Schlitten fahren",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go sledging",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "und wir gehen zusammen Schlitten fahren",
+    "t": 429
+   },
+   "example_new": "Die Kinder fahren am Hügel Schlitten.",
+   "note": "der Schlitten"
+  }
+ ],
+ "vocab_map": {
+  "title": "Träume und Wünsche",
+  "groups": [
+   {
+    "label": "Wünsche",
+    "items": [
+     "der Wunsch",
+     "der Traum",
+     "erfüllen",
+     "anfangen mit",
+     "die Ausrüstung",
+     "der Abschluss",
+     "üben"
+    ]
+   },
+   {
+    "label": "Winter und Wetter",
+    "items": [
+     "schweinekalt",
+     "satt",
+     "sich aufwärmen",
+     "zufrieren",
+     "Schlittschuh laufen",
+     "die Prognose",
+     "die Minusgrade",
+     "Schlitten fahren"
+    ]
+   },
+   {
+    "label": "Natur und Reisen",
+    "items": [
+     "sich tummeln",
+     "umbringen",
+     "das Flachland",
+     "mystisch",
+     "das Schaf"
+    ]
+   },
+   {
+    "label": "Spiel und Technik",
+    "items": [
+     "der Schatzjäger",
+     "die Falltür",
+     "die Feder",
+     "der Hebel",
+     "das Stativ",
+     "unmittelbar",
+     "spätestens",
+     "abgefahren"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Wishes: Mein größter Wunsch wäre …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Wishes: Mein größter Wunsch wäre … / Stell dir vor, du hättest … / Wenn du einen Wunsch frei hättest, was würdest du dir wünschen?",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mein größter Wunsch wäre ein Haus am Meer.",
+    "Wenn ich einen Wunsch frei hätte, würde ich fliegen können.",
+    "Ein Hund wäre auch schön."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Mein allergrößter Wunsch wäre, dass wir jetzt noch schön Winter haben",
+     "t": 31
+    },
+    {
+     "text": "Eisbären wären auch okay.",
+     "t": 80
+    },
+    {
+     "text": "Stell dir vor, du hättest morgen Geburtstag. Was würdest du dir wünschen?",
+     "t": 114
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "sich etwas wünschen, träumen von, Lust haben auf",
+   "title_en": "Wishing and dreaming: sich etwas wünschen, träumen von",
+   "level_note": null,
+   "explanation": "sich (Dativ) etwas (Akkusativ) wünschen: Ich wünsche mir eine Gitarre. Was wünschst du dir? – The reflexive pronoun is in the dative (mir, dir), the wish is in the accusative. träumen von + Dativ: Ich träume von einer Profiausrüstung. Wovon träumst du? – Davon, nach Irland zu fahren. With an infinitive: Mein größter Traum ist (es), nach Afrika zu fahren.",
+   "table": {
+    "head": [
+     "Verb",
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "sich wünschen",
+      "mir/dir + Akk.",
+      "Ich wünsche mir einen Hund."
+     ],
+     [
+      "träumen von",
+      "von + Dat.",
+      "Ich träume von einer Reise."
+     ],
+     [
+      "Wovon? – Davon, …",
+      "da(r)- + zu-Infinitiv",
+      "Davon, in Irland zu leben."
+     ],
+     [
+      "Mein Traum ist,",
+      "… zu + Infinitiv",
+      "Mein Traum ist, fliegen zu können."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Und was wünschst du dir?",
+     "t": 98
+    },
+    {
+     "text": "Ich träume seit Jahren von einer professionellen Ausrüstung",
+     "t": 166
+    },
+    {
+     "text": "Ich wünsche mir Berge, aber trotzdem in Norddeutschland.",
+     "t": 100
+    }
+   ],
+   "examples_new": [
+    "Was wünschst du dir zum Geburtstag?",
+    "Sie träumt von einem eigenen Café.",
+    "Mein größter Traum ist, die Welt zu sehen."
+   ],
+   "pitfall": "Don't forget the pronoun: Ich wünsche mir … (not: Ich wünsche …). Ich wünsche dir … is a wish for another person: Ich wünsche dir viel Glück!",
+   "quick_check": [
+    {
+     "q": "Was wünschst du ___ zum Geburtstag?",
+     "a": "dir"
+    },
+    {
+     "q": "Ich träume ___ einem Haus am Meer.",
+     "a": "von"
+    },
+    {
+     "q": "___ träumst du? (question word)",
+     "a": "Wovon"
+    }
+   ]
+  },
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Review: um … zu and damit",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? um … zu when the subject is the same; damit when the subjects are different (es muss kalt werden – sie friert zu).",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich spare, um mir eine Kamera zu kaufen.",
+    "Sie lernt Deutsch, um in Kiel zu studieren.",
+    "Es muss kalt sein, damit das Wasser zufriert."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Wir machen einen Sprachkurs, um Deutsch zu lernen.",
+     "t": 335
+    },
+    {
+     "text": "hier in Deutschland zu bleiben, um hier zu arbeiten.",
+     "t": 359
+    },
+    {
+     "text": "Wie kalt muss es hier werden, damit sie zufriert?",
+     "t": 306
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ach-Laut und ich-Laut",
+  "explanation": "After a, o, u and au, ch is pronounced at the back of the mouth (ach-sound): auch, Bach, noch, Buch. After e, i, ä, ö, ü, ei, eu and consonants, it is the front ich-sound: ich, mich, Bücher, Milch. Compare: das Buch – die Bücher, die Nacht – die Nächte.",
+  "items": [
+   {
+    "de": "auch",
+    "note": "ach-Laut"
+   },
+   {
+    "de": "Bücher",
+    "note": "ich-Laut"
+   },
+   {
+    "de": "Wunsch / Wünsche",
+    "note": "sch – no change"
+   },
+   {
+    "de": "mich / mach",
+    "note": "ich – ach"
+   }
+  ],
+  "task": "Sagen Sie: „Ich wünsche mir auch noch ein Buch und viele Bücher.“"
+ },
+ "real_life": [
+  {
+   "title": "Vor dem Geburtstag",
+   "context": "Eine Mutter und ihr Sohn. / A mother and her son.",
+   "lines": [
+    {
+     "speaker": "Mutter",
+     "text": "Was wünschst du dir eigentlich zum Geburtstag?"
+    },
+    {
+     "speaker": "Leon",
+     "text": "Ich wünsche mir ein Schlagzeug!"
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Ein Schlagzeug? Damit kann ich ehrlich gesagt nicht viel anfangen. Das ist so laut!"
+    },
+    {
+     "speaker": "Leon",
+     "text": "Ich übe nur nachmittags, versprochen. Das ist mein größter Traum."
+    }
+   ]
+  },
+  {
+   "title": "Im Café",
+   "context": "Zwei Freundinnen. / Two friends.",
+   "lines": [
+    {
+     "speaker": "Ida",
+     "text": "Wenn du einen Wunsch frei hättest, was würdest du dir wünschen?"
+    },
+    {
+     "speaker": "Nora",
+     "text": "Ich träume davon, ein Jahr in Irland zu leben."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Und was hält dich auf?"
+    },
+    {
+     "speaker": "Nora",
+     "text": "Zuerst muss ich meinen Abschluss machen. Aber spätestens nächstes Jahr fahre ich!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Wunsch",
+     "wish"
+    ],
+    [
+     "die Ausrüstung",
+     "equipment"
+    ],
+    [
+     "das Stativ",
+     "tripod"
+    ],
+    [
+     "zufrieren",
+     "to freeze over"
+    ],
+    [
+     "die Prognose",
+     "forecast"
+    ],
+    [
+     "spätestens",
+     "at the latest"
+    ],
+    [
+     "der Hebel",
+     "lever"
+    ],
+    [
+     "das Schaf",
+     "sheep"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Träume",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was wünscht sich Person 3?",
+     "options": [
+      "kleine Pinguine",
+      "einen Hund",
+      "ein Auto"
+     ],
+     "answer": 0,
+     "explain": "„… kleine Pinguine …“",
+     "t": 56
+    },
+    {
+     "q": "Was wünscht sich Person 5?",
+     "options": [
+      "Berge in Norddeutschland",
+      "Sonne in Bayern",
+      "das Meer in Bayern"
+     ],
+     "answer": 0,
+     "explain": "„Ich wünsche mir Berge, aber trotzdem in Norddeutschland.“",
+     "t": 100
+    },
+    {
+     "q": "Warum ist Irland für Person 8 ein Traum?",
+     "options": [
+      "Es ist spannend, mystisch und wunderschön.",
+      "Es ist warm.",
+      "Dort wohnt ihre Familie."
+     ],
+     "answer": 0,
+     "explain": "„… spannend und mystisch …“",
+     "t": 240
+    },
+    {
+     "q": "Was wünscht sich Person 14?",
+     "options": [
+      "Dass die Förde zufriert",
+      "Dass es wärmer wird",
+      "Einen neuen Schlitten"
+     ],
+     "answer": 0,
+     "explain": "„Dass die Förde ganz zufriert …“",
+     "t": 305
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Es ist minus 6 Grad.",
+     "answer": true,
+     "explain": "„Aber es ist minus 6 Grad.“",
+     "t": 319
+    },
+    {
+     "q": "Person 8 war schon oft in Irland.",
+     "answer": false,
+     "explain": "„Nein, da war ich noch nie.“",
+     "t": 235
+    },
+    {
+     "q": "Die Interviewerin hat ein Jahr in Irland gelebt.",
+     "answer": true,
+     "explain": "„Ich war da ein Jahr …“",
+     "t": 262
+    },
+    {
+     "q": "Person 16 kommt aus Spanien.",
+     "answer": false,
+     "explain": "„Aber ich bin nicht aus Spanien. Aus Polen.“",
+     "t": 394
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II",
+   "instruction_de": "Ergänzen Sie wäre, wären, hättest oder würdest.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Mein größter Wunsch ___ ein Haus am Meer.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Eisbären ___ auch okay.",
+     "answers": [
+      "wären"
+     ],
+     "explain": "Plural: wären."
+    },
+    {
+     "q": "Stell dir vor, du ___ morgen Geburtstag.",
+     "answers": [
+      "hättest"
+     ],
+     "explain": "haben → hättest."
+    },
+    {
+     "q": "Was ___ du dir wünschen?",
+     "answers": [
+      "würdest"
+     ],
+     "explain": "du würdest."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "wünschen und träumen",
+   "instruction_de": "Ergänzen Sie mir, dir, von oder wovon.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich wünsche ___ eine Gitarre.",
+     "answers": [
+      "mir"
+     ],
+     "explain": "ich → mir (Dativ)."
+    },
+    {
+     "q": "Was wünschst du ___?",
+     "answers": [
+      "dir"
+     ],
+     "explain": "du → dir."
+    },
+    {
+     "q": "Ich träume ___ einer Profiausrüstung.",
+     "answers": [
+      "von"
+     ],
+     "explain": "träumen von + Dativ."
+    },
+    {
+     "q": "___ träumst du?",
+     "answers": [
+      "Wovon"
+     ],
+     "explain": "wo(r)- + von."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu oder damit?",
+   "instruction_de": "Ergänzen Sie um oder damit.",
+   "instruction_en": "Fill in um or damit.",
+   "items": [
+    {
+     "q": "Wir machen einen Sprachkurs, ___ Deutsch zu lernen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "gleiches Subjekt."
+    },
+    {
+     "q": "Es muss kalt werden, ___ die Förde zufriert.",
+     "answers": [
+      "damit"
+     ],
+     "explain": "anderes Subjekt."
+    },
+    {
+     "q": "Sie bleibt in Deutschland, ___ hier zu arbeiten.",
+     "answers": [
+      "um"
+     ],
+     "explain": "gleiches Subjekt."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "wäre",
+      "Mein größter Wunsch",
+      "eine Reise nach Irland."
+     ],
+     "answer": "Mein größter Wunsch wäre eine Reise nach Irland.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mir",
+      "Ich",
+      "eine Kamera.",
+      "wünsche"
+     ],
+     "answer": "Ich wünsche mir eine Kamera.",
+     "alt": []
+    },
+    {
+     "words": [
+      "seit Jahren",
+      "Ich",
+      "von einer Ausrüstung.",
+      "träume"
+     ],
+     "answer": "Ich träume seit Jahren von einer Ausrüstung.",
+     "alt": [
+      "Seit Jahren träume ich von einer Ausrüstung."
+     ]
+    },
+    {
+     "words": [
+      "Was",
+      "dir",
+      "du",
+      "wünschen?",
+      "würdest"
+     ],
+     "answer": "Was würdest du dir wünschen?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„schweinekalt“",
+     "options": [
+      "sehr kalt",
+      "ein bisschen kalt",
+      "warm"
+     ],
+     "answer": 0,
+     "explain": "schweine- = sehr (ugs.).",
+     "t": 0
+    },
+    {
+     "q": "„Ich weiß nicht, was ich mit dem Wetter anfangen soll.“",
+     "options": [
+      "Ich weiß nicht, was ich damit machen soll.",
+      "Ich weiß nicht, wann es anfängt.",
+      "Ich mag das Wetter sehr."
+     ],
+     "answer": 0,
+     "explain": "anfangen mit = etwas damit tun.",
+     "t": 100
+    },
+    {
+     "q": "„Okay, abgefahren.“",
+     "options": [
+      "verrückt, krass",
+      "weggefahren",
+      "langweilig"
+     ],
+     "answer": 0,
+     "explain": "abgefahren (ugs.) = verrückt, toll.",
+     "t": 374
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein größter Wunsch",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was ist Ihr größter Wunsch oder Traum? Seit wann träumen Sie davon? Was tun Sie, um ihn zu erfüllen?",
+   "instruction_en": "Write 80–100 words about your biggest wish or dream.",
+   "items": [
+    {
+     "q": "Wunsch – seit wann – warum – was ich dafür tue"
+    }
+   ],
+   "model": "Mein größter Traum wäre ein Jahr in Kanada. Ich träume davon, seit ich als Kind einen Film über die Rocky Mountains gesehen habe. Ich wünsche mir Natur, Seen, Wälder und vielleicht sogar Bären – aus sicherer Entfernung natürlich! Im Winter würde ich gern Schlittschuh laufen und im Sommer wandern. Um mir den Traum zu erfüllen, spare ich jeden Monat ein bisschen Geld, und ich lerne Französisch, damit ich auch in Québec arbeiten kann. Spätestens in drei Jahren möchte ich fahren."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spiel: „Ein Wunsch frei“. Fragen Sie drei Personen nach ihrem größten Wunsch und erzählen Sie der Gruppe davon. / Ask three people about their wish.",
+  "prep": [
+   "Wenn du einen Wunsch frei hättest …?",
+   "Wovon träumst du?",
+   "Was wünschst du dir zum Geburtstag?"
+  ],
+  "starters": [
+   "Mein größter Wunsch wäre …",
+   "Ich träume von …",
+   "Ich wünsche mir …",
+   "Stell dir vor, du hättest …",
+   "Damit kann ich nichts anfangen."
+  ],
+  "checklist": [
+   "I used Konjunktiv II.",
+   "I used sich wünschen with mir/dir.",
+   "I used träumen von.",
+   "I reported others' wishes."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Ich wünsche ___ einen Hund.",
+    "a": "mir"
+   },
+   {
+    "q": "Ich träume ___ einer Reise.",
+    "a": "von"
+   },
+   {
+    "q": "Mein größter Wunsch ___ … (Konj. II)",
+    "a": "wäre"
+   },
+   {
+    "q": "Was bedeutet „zufrieren“?",
+    "a": "zu Eis werden"
+   },
+   {
+    "q": "Gegenteil von „spätestens“?",
+    "a": "frühestens"
+   },
+   {
+    "q": "um … zu oder damit: Es muss kalt sein, ___ der See zufriert.",
+    "a": "damit"
+   },
+   {
+    "q": "Was ist ein Stativ?",
+    "a": "ein Ständer für die Kamera"
+   }
+  ],
+  "can_do": [
+   "I can talk about dreams and wishes.",
+   "I can use sich wünschen / träumen von.",
+   "I can express unreal wishes.",
+   "I can talk about cold weather."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was ist Ihr größter Wunsch?",
+   "Wenn Sie einen Wunsch frei hätten, was würden Sie sich wünschen?",
+   "Wovon haben Sie als Kind geträumt?",
+   "Wie finden Sie den Winter?"
+  ]
+ },
+ "culture_note": {
+  "title": "Kiel und die Kieler Förde",
+  "text": "Kiel is the capital of Schleswig-Holstein, Germany's northernmost federal state. The city lies at the end of the Kieler Förde, a long, narrow inlet of the Baltic Sea (Ostsee). Because the Baltic is brackish – less salty than the ocean – parts of the Förde can freeze in very cold winters, but this is rare. Kiel is known for the Kieler Woche, one of the largest sailing events in the world, held every June, and for the Kiel Canal (Nord-Ostsee-Kanal), one of the busiest artificial waterways in the world. Swimming in the Baltic usually starts in late May or June – the end of March would be very brave."
+ }
+}
