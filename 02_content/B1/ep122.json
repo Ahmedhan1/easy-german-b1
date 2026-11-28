@@ -1,0 +1,1518 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 122,
+ "video_id": "7Q85m9aMFbk",
+ "video_title": "German Computer Vocabulary | Super Easy German (137)",
+ "duration_s": 319,
+ "title_de": "Wortschatz: Computer und Laptop",
+ "title_en": "German computer vocabulary",
+ "hook": "Laptop, charging cable, keyboard, space bar, folder, attachment, save as PDF: Janusch takes you to his home office and shows the German words you need for everyday computer work – from opening the laptop to sending holiday photos.",
+ "study_time_min": 75,
+ "outcomes": [
+  {
+   "de": "Ich kenne wichtige Wörter rund um den Computer.",
+   "en": "I know key computer words."
+  },
+  {
+   "de": "Ich kann Arbeitsschritte am Laptop beschreiben.",
+   "en": "I can describe steps on a laptop."
+  },
+  {
+   "de": "Ich verwende trennbare Verben wie anmelden und anhängen.",
+   "en": "I use separable verbs like anmelden and anhängen."
+  },
+  {
+   "de": "Ich kann einfache Anleitungen geben.",
+   "en": "I can give simple instructions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Arbeitsschritte erklären",
+   "technische Probleme beschreiben"
+  ],
+  "wortschatz": [
+   "Hardware",
+   "Dateien und Ordner",
+   "Internet und E-Mail"
+  ],
+  "grammatik": [
+   "anmelden, anhängen, ablegen",
+   "zuerst, dann, zum Schluss",
+   "kann, möchte, könnte"
+  ],
+  "aussprache": [
+   "Anglizismen: Laptop, Desktop, PDF"
+  ],
+  "landeskunde": "Homeoffice in Deutschland",
+  "film": "German Computer Vocabulary"
+ },
+ "meet_episode": {
+  "intro": "Janusch shows his home office desk and walks through everyday tasks on his laptop, naming the German words for each step.",
+  "speakers": [
+   {
+    "name": "Janusch",
+    "role": "presenter"
+   }
+  ],
+  "format": "Vocabulary video.",
+  "before_watch": [
+   "What is on your desk?",
+   "Which computer words do you already know in German?",
+   "Do you work from home?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is Janusch?",
+     "options": [
+      "In his home office",
+      "In a café",
+      "In a shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he send by e-mail?",
+     "options": [
+      "Photos",
+      "A bill",
+      "A song"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why can't he print?",
+     "options": [
+      "He has no printer",
+      "No paper",
+      "No internet"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why is the charging cable important?",
+     "options": [
+      "Otherwise he can't work",
+      "It is new",
+      "It is long"
+     ],
+     "answer": 0,
+     "t": 12
+    },
+    {
+     "q": "What can't he show you?",
+     "options": [
+      "His password",
+      "His desk",
+      "His keyboard"
+     ],
+     "answer": 0,
+     "t": 46
+    },
+    {
+     "q": "Which keys does he name?",
+     "options": [
+      "Enter and space bar",
+      "Shift and Ctrl",
+      "F1 and Esc"
+     ],
+     "answer": 0,
+     "t": 58
+    },
+    {
+     "q": "What must he do before sending the e-mail?",
+     "options": [
+      "Activate Wi-Fi",
+      "Buy a printer",
+      "Call Cari"
+     ],
+     "answer": 0,
+     "t": 192
+    },
+    {
+     "q": "In which format does he save the document?",
+     "options": [
+      "As a PDF",
+      "As a photo",
+      "As a video"
+     ],
+     "answer": 0,
+     "t": 232
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Janusch",
+   "text": "Hallo, Leute! Ich bin hier in meinem Homeoffice, wo ich euch heute einige Vokabeln rund ums Arbeiten am Laptop vorstellen möchte. Los geht's!",
+   "flag": "unclear",
+   "note": "Speaker identified from the video; partly unclear"
+  },
+  {
+   "id": "s002",
+   "t": 12,
+   "speaker": "Janusch",
+   "text": "Also, mein Schreibtisch ist immer relativ leer. Ich habe eigentlich hier nur einen Laptop, das Wichtigste. Das Wasser und den Kaffee, auch sehr wichtig. Das Ladekabel vom Laptop, sonst kann ich natürlich nicht mehr arbeiten.",
+   "flag": "unclear",
+   "note": "ASR: 'flade wert'"
+  },
+  {
+   "id": "s003",
+   "t": 33,
+   "speaker": "Janusch",
+   "text": "Dann brauche ich manchmal auch Kopfhörer, wenn ich in Videokonferenzen bin. Ich nutze auch manchmal eine externe Maus. Und auch sehr wichtig: eine externe Festplatte.",
+   "flag": "unclear",
+   "note": "ASR: 'auf höherer … keine fünf konferenzen'"
+  },
+  {
+   "id": "s004",
+   "t": 46,
+   "speaker": "Janusch",
+   "text": "So, ich muss den Laptop aufklappen und starten. Passwort, das kann ich euch leider nicht zeigen. Und los geht's!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 58,
+   "speaker": "Janusch",
+   "text": "Am Laptop haben wir die Tastatur mit den verschiedenen einzelnen Tasten, hier zum Beispiel die Enter-Taste, die Leertaste und noch viele mehr, ein Trackpad, die Lautsprecher und einen Bildschirm."
+  },
+  {
+   "id": "s006",
+   "t": 75,
+   "speaker": "Janusch",
+   "text": "Akku leer. Gerade okay. Zurück an die Arbeit!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 174,
+   "speaker": "Janusch",
+   "text": "Jetzt zeigen wir euch mal, wie man seine Daten auf dem Desktop sortiert. Schauen wir mal: Wir haben hier verschiedene Ordner. Nun kann ich meine Dokumente und Fotos in die richtigen Ordner verschieben.",
+   "flag": "unclear",
+   "note": "ASR: 'partner … momente'; a phone call with Cari before this part is unclear and omitted"
+  },
+  {
+   "id": "s008",
+   "t": 192,
+   "speaker": "Janusch",
+   "text": "Genau, die Fotos von Cari schicke ich ihr gleich mal. Ich bin noch gar nicht mit dem Internet verbunden. Also erst mal WLAN aktivieren, das richtige Netzwerk aussuchen, anmelden. So, nun öffnen wir eine neue E-Mail, schreiben den Text: „Partyfotos“.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 222,
+   "speaker": "Janusch",
+   "text": "Die Fotos kann ich als Anhang … also, ich muss die Fotos anhängen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s010",
+   "t": 232,
+   "speaker": "Janusch",
+   "text": "So, jetzt öffnen wir ein neues Dokument. Das benennen wir, dann schreiben wir. Jetzt können wir das Dokument sichern. Das liegt jetzt auf dem Desktop. Und wir können auch schon mal gleich gucken, ob wir das als PDF ablegen: als PDF sichern. Und schon ist es auch als PDF gesichert. Ganz wichtig, wenn man Sachen verschickt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 273,
+   "speaker": "Janusch",
+   "text": "Jetzt können wir die PDF öffnen. Hier drückt man auf Drucken, wenn man einen Drucker hat. Leider keinen Drucker, aber man könnte es theoretisch machen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 286,
+   "speaker": "Janusch",
+   "text": "Das war unsere Episode rund ums Arbeiten am Laptop. Ich hoffe, ihr habt einiges gelernt. Einen schönen Arbeitstag und bis bald!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 290,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:50–05:05) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Janusch shows his home office and works on the laptop; the captions are often garbled. A phone call with Cari (about 1:45–2:50) is largely unintelligible and omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "wo möchte ich",
+   "edited": "wo ich … möchte",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 22,
+   "asr": "hier in rom an laptop … das wasser am café",
+   "edited": "hier nur einen Laptop … das Wasser und den Kaffee",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 29,
+   "asr": "flade wert von laptops",
+   "edited": "das Ladekabel vom Laptop",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 37,
+   "asr": "auf höherer wenn ich keine fünf konferenzen bin",
+   "edited": "Kopfhörer, wenn ich in Videokonferenzen bin",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 46,
+   "asr": "so er für den laptop aufklappen und starrte",
+   "edited": "So, ich muss den Laptop aufklappen und starten",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 105,
+   "asr": "lässt das layout von kari … rein gefunkt … sympathie zinsmeister … wenn du gewinnst die minimal über schickste",
+   "edited": "(omitted)",
+   "reason": "Phone call, unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 183,
+   "asr": "partner nun kann ich meine momente",
+   "edited": "Ordner. Nun kann ich meine Dokumente",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 191,
+   "asr": "kahric die schick hier",
+   "edited": "Cari schicke ich ihr",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 213,
+   "asr": "partyfotos andersherum es geht",
+   "edited": "„Partyfotos“",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 222,
+   "asr": "als anderen städten haben also anfangs während die fotos anhängen",
+   "edited": "als Anhang … die Fotos anhängen",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 237,
+   "asr": "das nenne wäre dann",
+   "edited": "Das benennen wir, dann",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 273,
+   "asr": "hier drückt man die datei … leider keinen druck",
+   "edited": "Hier drückt man auf Drucken … Leider keinen Drucker",
+   "reason": "ASR",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Homeoffice",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Homeoffices",
+   "en": "home office, working from home",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich bin hier in meinem Homeoffice",
+    "t": 0
+   },
+   "example_new": "Heute arbeite ich im Homeoffice."
+  },
+  {
+   "id": "v02",
+   "de": "Schreibtisch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schreibtische",
+   "en": "desk",
+   "level": "core",
+   "group": "Büro",
+   "example_video": {
+    "text": "Also, mein Schreibtisch ist immer relativ leer.",
+    "t": 12
+   },
+   "example_new": "Auf meinem Schreibtisch liegen viele Papiere."
+  },
+  {
+   "id": "v03",
+   "de": "Ladekabel",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ladekabel",
+   "en": "charging cable",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Das Ladekabel vom Laptop",
+    "t": 12
+   },
+   "example_new": "Hast du ein Ladekabel für mein Handy?",
+   "note": "laden = to charge"
+  },
+  {
+   "id": "v04",
+   "de": "Kopfhörer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kopfhörer",
+   "en": "headphones",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Dann brauche ich manchmal auch Kopfhörer",
+    "t": 33
+   },
+   "example_new": "Ich höre Musik mit Kopfhörern."
+  },
+  {
+   "id": "v05",
+   "de": "Videokonferenz",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Videokonferenzen",
+   "en": "video conference",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "wenn ich in Videokonferenzen bin",
+    "t": 33
+   },
+   "example_new": "Die Videokonferenz beginnt um zehn."
+  },
+  {
+   "id": "v06",
+   "de": "Maus",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mäuse",
+   "en": "mouse",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Ich nutze auch manchmal eine externe Maus.",
+    "t": 33
+   },
+   "example_new": "Klick mit der linken Maustaste!"
+  },
+  {
+   "id": "v07",
+   "de": "Festplatte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Festplatten",
+   "en": "hard drive",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Und auch sehr wichtig: eine externe Festplatte.",
+    "t": 33
+   },
+   "example_new": "Ich speichere meine Fotos auf der Festplatte."
+  },
+  {
+   "id": "v08",
+   "de": "aufklappen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to open (a laptop, lid)",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "ich muss den Laptop aufklappen und starten",
+    "t": 46
+   },
+   "example_new": "Klapp den Laptop auf!",
+   "forms": "klappt auf – hat aufgeklappt",
+   "note": "Gegenteil: zuklappen"
+  },
+  {
+   "id": "v09",
+   "de": "Passwort",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Passwörter",
+   "en": "password",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "Passwort, das kann ich euch leider nicht zeigen.",
+    "t": 46
+   },
+   "example_new": "Ich habe mein Passwort vergessen."
+  },
+  {
+   "id": "v10",
+   "de": "Tastatur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tastaturen",
+   "en": "keyboard",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Am Laptop haben wir die Tastatur",
+    "t": 58
+   },
+   "example_new": "Die Tastatur hat deutsche Umlaute."
+  },
+  {
+   "id": "v11",
+   "de": "Taste",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tasten",
+   "en": "key (on a keyboard)",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "mit den verschiedenen einzelnen Tasten",
+    "t": 58
+   },
+   "example_new": "Drück die Enter-Taste!",
+   "note": "die Leertaste = space bar"
+  },
+  {
+   "id": "v12",
+   "de": "Lautsprecher",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Lautsprecher",
+   "en": "loudspeaker",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "die Lautsprecher und einen Bildschirm",
+    "t": 58
+   },
+   "example_new": "Die Lautsprecher sind zu leise."
+  },
+  {
+   "id": "v13",
+   "de": "Bildschirm",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bildschirme",
+   "en": "screen",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "die Lautsprecher und einen Bildschirm",
+    "t": 58
+   },
+   "example_new": "Der Bildschirm ist sehr hell."
+  },
+  {
+   "id": "v14",
+   "de": "Akku",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Akkus",
+   "en": "battery (rechargeable)",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Akku leer.",
+    "t": 75
+   },
+   "example_new": "Mein Akku ist fast leer."
+  },
+  {
+   "id": "v15",
+   "de": "Daten",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Daten",
+   "en": "data",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "wie man seine Daten auf dem Desktop sortiert",
+    "t": 174
+   },
+   "example_new": "Die Daten sind gesichert."
+  },
+  {
+   "id": "v16",
+   "de": "Ordner",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ordner",
+   "en": "folder",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "Wir haben hier verschiedene Ordner.",
+    "t": 174
+   },
+   "example_new": "Leg einen neuen Ordner an."
+  },
+  {
+   "id": "v17",
+   "de": "verschieben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to move (files); to postpone",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "in die richtigen Ordner verschieben",
+    "t": 174
+   },
+   "example_new": "Ich verschiebe die Datei in den Papierkorb.",
+   "forms": "verschiebt – verschob – hat verschoben"
+  },
+  {
+   "id": "v18",
+   "de": "verbunden sein mit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be connected to",
+   "level": "expression",
+   "group": "Internet",
+   "example_video": {
+    "text": "Ich bin noch gar nicht mit dem Internet verbunden.",
+    "t": 192
+   },
+   "example_new": "Bist du mit dem WLAN verbunden?"
+  },
+  {
+   "id": "v19",
+   "de": "WLAN",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "Wi-Fi",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "Also erst mal WLAN aktivieren",
+    "t": 192
+   },
+   "example_new": "Wie ist das WLAN-Passwort?"
+  },
+  {
+   "id": "v20",
+   "de": "sich anmelden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to log in, to sign in",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "das richtige Netzwerk aussuchen, anmelden",
+    "t": 192
+   },
+   "example_new": "Melde dich mit deinem Passwort an.",
+   "forms": "meldet sich an – hat sich angemeldet",
+   "note": "Gegenteil: sich abmelden"
+  },
+  {
+   "id": "v21",
+   "de": "anhängen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to attach",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "ich muss die Fotos anhängen",
+    "t": 222
+   },
+   "example_new": "Ich hänge die Rechnung an die E-Mail an.",
+   "forms": "hängt an – hat angehängt",
+   "note": "der Anhang"
+  },
+  {
+   "id": "v22",
+   "de": "Dokument",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Dokumente",
+   "en": "document",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "jetzt öffnen wir ein neues Dokument",
+    "t": 232
+   },
+   "example_new": "Bitte schicken Sie mir das Dokument."
+  },
+  {
+   "id": "v23",
+   "de": "sichern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to save, to back up",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "Jetzt können wir das Dokument sichern.",
+    "t": 232
+   },
+   "example_new": "Vergiss nicht, die Datei zu sichern!",
+   "forms": "sichert – hat gesichert",
+   "note": "also: speichern"
+  },
+  {
+   "id": "v24",
+   "de": "ablegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to file, to store",
+   "level": "core",
+   "group": "Computer",
+   "example_video": {
+    "text": "ob wir das als PDF ablegen",
+    "t": 232
+   },
+   "example_new": "Leg die Datei im Ordner „Rechnungen“ ab.",
+   "forms": "legt ab – hat abgelegt"
+  },
+  {
+   "id": "v25",
+   "de": "Drucker",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Drucker",
+   "en": "printer",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "wenn man einen Drucker hat",
+    "t": 273
+   },
+   "example_new": "Der Drucker hat kein Papier mehr.",
+   "note": "drucken"
+  },
+  {
+   "id": "v26",
+   "de": "theoretisch",
+   "pos": "Adj./Adv.",
+   "article": null,
+   "plural": null,
+   "en": "theoretically",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "aber man könnte es theoretisch machen",
+    "t": 273
+   },
+   "example_new": "Theoretisch ist das möglich."
+  }
+ ],
+ "vocab_map": {
+  "title": "Am Laptop",
+  "groups": [
+   {
+    "label": "Hardware",
+    "items": [
+     "der Schreibtisch",
+     "das Ladekabel",
+     "der Kopfhörer",
+     "die Maus",
+     "die Festplatte",
+     "die Tastatur",
+     "die Taste",
+     "der Lautsprecher",
+     "der Bildschirm",
+     "der Akku",
+     "der Drucker"
+    ]
+   },
+   {
+    "label": "Dateien und Ordner",
+    "items": [
+     "die Daten",
+     "der Ordner",
+     "verschieben",
+     "das Dokument",
+     "sichern",
+     "ablegen"
+    ]
+   },
+   {
+    "label": "Internet und E-Mail",
+    "items": [
+     "das WLAN",
+     "verbunden sein mit",
+     "sich anmelden",
+     "das Passwort",
+     "anhängen",
+     "die Videokonferenz"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "das Homeoffice",
+     "aufklappen",
+     "theoretisch"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Trennbare Verben mit ab-",
+   "title_en": "Separable computer verbs: anmelden, anhängen, ablegen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 44)",
+   "explanation": "ab- is a separable prefix. In the main clause, the conjugated verb stem is in position 2 and ab goes to the end: Ich mache den Aufkleber ab. In the Perfekt, ge- goes between: abgemacht, abgewaschen. With zu-infinitives, zu goes in the middle: abzuwaschen. In subordinate clauses, everything is together at the end: …, weil er die Tassen abwäscht. Basic meaning: away from, off, separation, ending. Many computer verbs are separable: aufklappen, anmelden, abmelden, anhängen, ablegen, herunterladen, hochladen. With modal verbs, the infinitive goes to the end in one piece.",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Janusch lehnt ab. Er biegt nach rechts ab."
+     ],
+     [
+      "Perfekt",
+      "Er hat den Abwasch gemacht / hat abgewaschen."
+     ],
+     [
+      "Modalverb",
+      "Er muss die Tassen abwaschen."
+     ],
+     [
+      "zu-Infinitiv",
+      "Er hat keine Lust, abzuwaschen."
+     ],
+     [
+      "Nebensatz",
+      "…, weil der Timer abläuft."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich klappe den Laptop auf.",
+    "Ich hänge die Datei an.",
+    "Melde dich zuerst an!"
+   ],
+   "pitfall": "Don't forget the particle at the end! *Janusch lehnt.* is incomplete – Janusch lehnt ab. And: ver-, be-, ent- are NOT separable (sich verabschieden → ich verabschiede mich).",
+   "quick_check": [
+    {
+     "q": "Er biegt an der Ecke ___.",
+     "a": "ab"
+    },
+    {
+     "q": "Perfekt: Ich habe abge___. (abwaschen)",
+     "a": "waschen"
+    },
+    {
+     "q": "Ich habe keine Lust, ab___waschen.",
+     "a": "zu"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "ich muss den Laptop aufklappen und starten",
+     "t": 46
+    },
+    {
+     "text": "ob wir das als PDF ablegen",
+     "t": 232
+    },
+    {
+     "text": "ich muss die Fotos anhängen",
+     "t": 222
+    }
+   ]
+  },
+  {
+   "title_de": "Reihenfolge: erst, dann, danach, anschließend, zum Schluss",
+   "title_en": "Step-by-step instructions",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 43)",
+   "explanation": "To tell events in order, German uses time adverbs: erst / zuerst / erst mal (first), dann (then), danach (after that), anschließend (afterwards, slightly more formal), später (later), zum Schluss / am Ende (finally). When they stand in position 1, the verb follows immediately: Dann bin ich in den Park gegangen. Danach haben wir gegessen. Instructions for steps: erst mal / zuerst, dann, danach, jetzt, zum Schluss. In short instructions, Germans often use the infinitive: WLAN aktivieren, anmelden.",
+   "table": {
+    "head": [
+     "Wort",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "zuerst / erst (mal)",
+      "first",
+      "Erst mal habe ich geschlafen."
+     ],
+     [
+      "dann",
+      "then",
+      "Dann bin ich spazieren gegangen."
+     ],
+     [
+      "danach",
+      "after that",
+      "Danach haben wir gekocht."
+     ],
+     [
+      "anschließend",
+      "afterwards",
+      "Anschließend gehen wir in einen Club."
+     ],
+     [
+      "zum Schluss",
+      "finally",
+      "Zum Schluss haben wir einen Film geschaut."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Zuerst klappe ich den Laptop auf, dann gebe ich das Passwort ein.",
+    "Danach öffne ich das Dokument.",
+    "Zum Schluss sichere ich die Datei."
+   ],
+   "pitfall": "Inversion! After dann / danach in position 1, the verb comes next: Dann bin ich gegangen – NOT *Dann ich bin gegangen*. danach is an adverb; nachdem is a conjunction (verb at the end).",
+   "quick_check": [
+    {
+     "q": "Zuerst habe ich gegessen, dann ___ ich spazieren gegangen.",
+     "a": "bin"
+    },
+    {
+     "q": "Wir essen und gehen ___ ins Kino. (afterwards)",
+     "a": "anschließend"
+    },
+    {
+     "q": "___ mal habe ich geschlafen. (first)",
+     "a": "Erst"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Also erst mal WLAN aktivieren, das richtige Netzwerk aussuchen, anmelden.",
+     "t": 192
+    },
+    {
+     "text": "So, jetzt öffnen wir ein neues Dokument. Das benennen wir, dann schreiben wir.",
+     "t": 232
+    }
+   ]
+  },
+  {
+   "title_de": "können, wollen und ihre Verneinung",
+   "title_en": "können, möchten, könnte",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 25)",
+   "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations. kann (ability), möchte (wish), könnte (theoretical possibility) + infinitive at the end.",
+   "table": {
+    "head": [
+     "Person",
+     "können",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "kann",
+      "will"
+     ],
+     [
+      "du",
+      "kannst",
+      "willst"
+     ],
+     [
+      "er/sie/es",
+      "kann",
+      "will"
+     ],
+     [
+      "wir",
+      "können",
+      "wollen"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "wollt"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "wollen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich kann die Datei nicht öffnen.",
+    "Ich möchte das Dokument drucken.",
+    "Man könnte die Fotos auch in die Cloud laden."
+   ],
+   "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+   "quick_check": [
+    {
+     "q": "Er ___ gut malen. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "___ du mit ins Kino kommen? (wollen)",
+     "a": "Willst"
+    },
+    {
+     "q": "Ich will nicht, ___ es regnet.",
+     "a": "dass"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Passwort, das kann ich euch leider nicht zeigen.",
+     "t": 46
+    },
+    {
+     "text": "aber man könnte es theoretisch machen",
+     "t": 273
+    },
+    {
+     "text": "Ich bin hier in meinem Homeoffice, wo ich euch heute einige Vokabeln rund ums Arbeiten am Laptop vorstellen möchte.",
+     "t": 0
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Anglizismen: Laptop, Desktop, PDF",
+  "explanation": "Many computer words come from English but are pronounced a bit German: der Laptop [ˈlɛptɔp], der Desktop, das Trackpad. Letters in abbreviations are said in German: PDF = 'Pe-De-Ef', WLAN = 'We-Lan', USB = 'U-Es-Be'. The article must be learned: der Laptop, das Display, die App.",
+  "items": [
+   {
+    "de": "die PDF / das PDF",
+    "note": "Pe-De-Ef"
+   },
+   {
+    "de": "das WLAN",
+    "note": "WE-lan"
+   },
+   {
+    "de": "der USB-Stick",
+    "note": "U-Es-Be"
+   },
+   {
+    "de": "der Laptop",
+    "note": "LÄP-top"
+   }
+  ],
+  "task": "Sagen Sie laut: „Ich verbinde den Laptop mit dem WLAN und sichere die Datei als PDF auf dem USB-Stick.“"
+ },
+ "real_life": [
+  {
+   "title": "IT-Hilfe",
+   "context": "Eine Kollegin hilft. / A colleague helps.",
+   "lines": [
+    {
+     "speaker": "Lukas",
+     "text": "Mein Laptop ist nicht mit dem Internet verbunden."
+    },
+    {
+     "speaker": "Hanna",
+     "text": "Hast du das WLAN aktiviert?"
+    },
+    {
+     "speaker": "Lukas",
+     "text": "Ja, aber ich finde das richtige Netzwerk nicht."
+    },
+    {
+     "speaker": "Hanna",
+     "text": "Hier, „Büro-Gast“. Jetzt meldest du dich mit dem Passwort an."
+    },
+    {
+     "speaker": "Lukas",
+     "text": "Super, es geht! Danke!"
+    }
+   ]
+  },
+  {
+   "title": "Eine Datei schicken",
+   "context": "Am Telefon mit dem Chef. / On the phone with the boss.",
+   "lines": [
+    {
+     "speaker": "Chef",
+     "text": "Können Sie mir den Bericht als PDF schicken?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Klar. Ich sichere ihn zuerst als PDF und hänge ihn dann an die E-Mail an."
+    },
+    {
+     "speaker": "Chef",
+     "text": "Danke. Und legen Sie ihn bitte auch im Ordner „Projekte“ ab."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Mache ich."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Tastatur",
+     "keyboard"
+    ],
+    [
+     "der Bildschirm",
+     "screen"
+    ],
+    [
+     "die Festplatte",
+     "hard drive"
+    ],
+    [
+     "der Ordner",
+     "folder"
+    ],
+    [
+     "der Akku",
+     "battery"
+    ],
+    [
+     "das Ladekabel",
+     "charging cable"
+    ],
+    [
+     "anhängen",
+     "to attach"
+    ],
+    [
+     "sichern",
+     "to save"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Janusch' Schreibtisch",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie ist Janusch' Schreibtisch?",
+     "options": [
+      "relativ leer",
+      "sehr voll",
+      "unordentlich"
+     ],
+     "answer": 0,
+     "explain": "„… immer relativ leer.“",
+     "t": 12
+    },
+    {
+     "q": "Was benutzt er manchmal zusätzlich?",
+     "options": [
+      "eine externe Maus",
+      "einen zweiten Laptop",
+      "ein Tablet"
+     ],
+     "answer": 0,
+     "explain": "„… eine externe Maus.“",
+     "t": 33
+    },
+    {
+     "q": "Was passiert mit dem Akku?",
+     "options": [
+      "Er ist leer.",
+      "Er ist neu.",
+      "Er ist voll."
+     ],
+     "answer": 0,
+     "explain": "„Akku leer.“",
+     "t": 75
+    },
+    {
+     "q": "Wohin verschiebt er die Fotos?",
+     "options": [
+      "in die richtigen Ordner",
+      "in den Papierkorb",
+      "auf die Festplatte"
+     ],
+     "answer": 0,
+     "explain": "„… in die richtigen Ordner verschieben.“",
+     "t": 174
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janusch zeigt sein Passwort.",
+     "answer": false,
+     "explain": "„… kann ich euch leider nicht zeigen.“",
+     "t": 46
+    },
+    {
+     "q": "Er war am Anfang nicht mit dem Internet verbunden.",
+     "answer": true,
+     "explain": "„Ich bin noch gar nicht mit dem Internet verbunden.“",
+     "t": 192
+    },
+    {
+     "q": "Das Dokument liegt nach dem Speichern auf dem Desktop.",
+     "answer": true,
+     "explain": "„Das liegt jetzt auf dem Desktop.“",
+     "t": 174
+    },
+    {
+     "q": "Janusch druckt das PDF aus.",
+     "answer": false,
+     "explain": "„Leider keinen Drucker …“",
+     "t": 273
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Trennbare Verben",
+   "instruction_de": "Ergänzen Sie das Präfix am Satzende.",
+   "instruction_en": "Separable prefix.",
+   "items": [
+    {
+     "q": "Ich klappe den Laptop ___. (aufklappen)",
+     "answers": [
+      "auf"
+     ],
+     "explain": "auf- am Ende."
+    },
+    {
+     "q": "Ich melde mich mit dem Passwort ___. (anmelden)",
+     "answers": [
+      "an"
+     ],
+     "explain": "an- am Ende."
+    },
+    {
+     "q": "Er hängt die Fotos an die E-Mail ___. (anhängen)",
+     "answers": [
+      "an"
+     ],
+     "explain": "an- am Ende."
+    },
+    {
+     "q": "Wir legen das Dokument im Ordner ___. (ablegen)",
+     "answers": [
+      "ab"
+     ],
+     "explain": "ab- am Ende."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Am Laptop",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Für Leerzeichen drückt man die ___.",
+     "answers": [
+      "Leertaste"
+     ],
+     "explain": "space bar."
+    },
+    {
+     "q": "Ohne ___ kann man nicht ins Internet. (Wi-Fi)",
+     "answers": [
+      "WLAN"
+     ],
+     "explain": "das WLAN."
+    },
+    {
+     "q": "Zum Drucken braucht man einen ___.",
+     "answers": [
+      "Drucker"
+     ],
+     "explain": "der Drucker."
+    },
+    {
+     "q": "In Videokonferenzen trage ich ___.",
+     "answers": [
+      "Kopfhörer"
+     ],
+     "explain": "headphones."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Modalverben",
+   "instruction_de": "Ergänzen Sie kann, möchte oder könnte.",
+   "instruction_en": "Modal verbs.",
+   "items": [
+    {
+     "q": "Das Passwort ___ ich euch leider nicht zeigen.",
+     "answers": [
+      "kann"
+     ],
+     "explain": "Fähigkeit/Möglichkeit."
+    },
+    {
+     "q": "Ich ___ euch heute Vokabeln vorstellen.",
+     "answers": [
+      "möchte"
+     ],
+     "explain": "Wunsch."
+    },
+    {
+     "q": "Theoretisch ___ man es drucken.",
+     "answers": [
+      "könnte"
+     ],
+     "explain": "hypothetisch."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "mit dem Internet",
+      "Ich bin",
+      "verbunden.",
+      "nicht"
+     ],
+     "answer": "Ich bin nicht mit dem Internet verbunden.",
+     "alt": []
+    },
+    {
+     "words": [
+      "als PDF.",
+      "das Dokument",
+      "Wir sichern"
+     ],
+     "answer": "Wir sichern das Dokument als PDF.",
+     "alt": []
+    },
+    {
+     "words": [
+      "die Fotos",
+      "Ich muss",
+      "anhängen."
+     ],
+     "answer": "Ich muss die Fotos anhängen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "leer.",
+      "Der Akku",
+      "ist"
+     ],
+     "answer": "Der Akku ist leer.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was macht man?",
+   "instruction_de": "Wählen Sie das passende Verb.",
+   "instruction_en": "Choose the verb.",
+   "items": [
+    {
+     "q": "Eine Datei in einen anderen Ordner bringen:",
+     "options": [
+      "verschieben",
+      "drucken",
+      "anmelden"
+     ],
+     "answer": 0,
+     "explain": "verschieben.",
+     "t": 174
+    },
+    {
+     "q": "Ein Foto zu einer E-Mail hinzufügen:",
+     "options": [
+      "anhängen",
+      "aufklappen",
+      "sichern"
+     ],
+     "answer": 0,
+     "explain": "anhängen.",
+     "t": 222
+    },
+    {
+     "q": "Mit Passwort ins Netzwerk gehen:",
+     "options": [
+      "sich anmelden",
+      "ablegen",
+      "verbinden"
+     ],
+     "answer": 0,
+     "explain": "anmelden.",
+     "t": 192
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Eine Anleitung",
+   "instruction_de": "Ein Freund möchte Fotos per E-Mail schicken, weiß aber nicht wie. Schreiben Sie eine kurze Anleitung (60–80 Wörter) mit zuerst, dann, danach, zum Schluss und mindestens vier Wörtern aus dem Kapitel.",
+   "instruction_en": "Write instructions for sending photos.",
+   "items": [
+    {
+     "q": "So schickst du Fotos per E-Mail"
+    }
+   ],
+   "model": "Hallo Ben, das ist ganz einfach! Zuerst klappst du den Laptop auf und meldest dich mit deinem Passwort an. Dann aktivierst du das WLAN und verbindest dich mit deinem Netzwerk. Danach öffnest du dein E-Mail-Programm und schreibst eine neue E-Mail. Mit dem Büroklammer-Symbol kannst du die Fotos anhängen – sie liegen bestimmt im Ordner „Bilder“. Zum Schluss klickst du auf „Senden“. Und vergiss nicht, das Ladekabel einzustecken, dein Akku ist fast leer! Grüße, Mia"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Technik-Hotline: Eine Person hat ein Problem (kein Internet, Datei weg, Drucker geht nicht), die andere hilft Schritt für Schritt. / Tech support role play.",
+  "prep": [
+   "ein Problem wählen",
+   "Schritte überlegen"
+  ],
+  "starters": [
+   "Mein Laptop …",
+   "Hast du schon …?",
+   "Zuerst musst du …",
+   "Dann …",
+   "Klappt es jetzt?"
+  ],
+  "checklist": [
+   "I used five computer words.",
+   "I used separable verbs correctly.",
+   "I gave steps in order.",
+   "I asked if it worked."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was ist „die Tastatur“?",
+    "a": "keyboard"
+   },
+   {
+    "q": "Artikel: ___ Laptop",
+    "a": "der"
+   },
+   {
+    "q": "Wie sagt man „to attach a file“?",
+    "a": "eine Datei anhängen"
+   },
+   {
+    "q": "Wie spricht man „PDF“?",
+    "a": "Pe-De-Ef"
+   },
+   {
+    "q": "Gegenteil von „sich anmelden“?",
+    "a": "sich abmelden"
+   },
+   {
+    "q": "Was braucht man, wenn der Akku leer ist?",
+    "a": "das Ladekabel"
+   }
+  ],
+  "can_do": [
+   "I know key computer words.",
+   "I can describe steps on a laptop.",
+   "I can use separable computer verbs.",
+   "I can give instructions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was liegt auf Ihrem Schreibtisch?",
+   "Wie schicken Sie Dokumente: als PDF, per Messenger oder per Post?",
+   "Arbeiten Sie gern im Homeoffice?",
+   "Was machen Sie, wenn Ihr Laptop nicht funktioniert?"
+  ]
+ },
+ "culture_note": {
+  "title": "Homeoffice in Deutschland",
+  "text": "Since the COVID-19 pandemic, working from home has become normal in many German jobs: about a quarter of employees work at least partly from home. Germans call it 'Homeoffice' (an English-looking word that doesn't mean the same in English) or more officially 'mobiles Arbeiten'. Employers and works councils agree on rules such as core hours and equipment; costs can be partly deducted from tax (Homeoffice-Pauschale). Data protection is taken seriously: passwords are not shared, and company data must be stored on approved drives."
+ }
+}
