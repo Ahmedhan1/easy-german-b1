@@ -6375,5 +6375,66 @@
    }
   ],
   "first_ep": 91
+ },
+ "machen_wendungen": {
+  "title_de": "machen in festen Wendungen",
+  "title_en": "machen in fixed expressions",
+  "level_note": null,
+  "explanation": "machen is one of the most frequent German verbs. Besides 'do/make' (Was machst du? Ich mache einen Kuchen), it appears in many fixed expressions: Nomen + machen: Spaß machen, Fehler machen, Fortschritte machen, Sorgen machen (sich), Platz machen, Witze machen, Schluss machen. Adjektiv + machen (= make someone/something …): fertig machen, verrückt machen, möglich machen, lächerlich machen, klar machen. Reflexive: sich Sorgen machen, sich lustig machen über, sich aus dem Staub machen. Separable verbs: mitmachen, wiedergutmachen, blaumachen, vormachen.",
+  "table": {
+   "head": [
+    "Typ",
+    "Beispiel",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "Nomen + machen",
+     "Ich mache Fehler.",
+     "make mistakes"
+    ],
+    [
+     "etw. + Adjektiv + machen",
+     "Das macht mich verrückt.",
+     "drive me crazy"
+    ],
+    [
+     "sich + Nomen + machen",
+     "Ich mache mir Sorgen.",
+     "I worry"
+    ],
+    [
+     "trennbar",
+     "Machst du mit?",
+     "join in"
+    ],
+    [
+     "Redewendung",
+     "Er macht keinen Finger krumm.",
+     "doesn't lift a finger"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mach dir keine Sorgen!",
+   "Der Kurs macht mir Spaß.",
+   "Die Musik macht mich glücklich."
+  ],
+  "pitfall": "In English you 'take' a photo or 'have' a break – in German you 'machen': ein Foto machen, eine Pause machen.",
+  "quick_check": [
+   {
+    "q": "Mach dir keine ___! (worry)",
+    "a": "Sorgen"
+   },
+   {
+    "q": "Deutsch lernen macht ___. (fun)",
+    "a": "Spaß"
+   },
+   {
+    "q": "Machst du ___? (join in)",
+    "a": "mit"
+   }
+  ],
+  "first_ep": 92
  }
 }
