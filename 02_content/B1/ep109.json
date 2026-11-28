@@ -819,8 +819,8 @@
     "t": 0
    },
    "example_new": "Sie ist eine waschechte Kölnerin.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v03",
@@ -837,8 +837,8 @@
    },
    "example_new": "Er ist der Kinder wegen aufs Land gezogen.",
    "note": "= wegen der Arbeit (Genitiv)",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v04",
@@ -854,8 +854,8 @@
     "t": 38
    },
    "example_new": "Am Wochenende ist in der Stadt viel los.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v05",
@@ -871,8 +871,8 @@
     "t": 47
    },
    "example_new": "Ursprünglich wollte ich nur ein Jahr bleiben.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v06",
@@ -888,8 +888,8 @@
     "t": 47
    },
    "example_new": "Inzwischen wohne ich seit zehn Jahren hier.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v07",
@@ -906,8 +906,8 @@
    },
    "example_new": "Ich bin 1995 in Köln geboren.",
    "note": "Ich bin … geboren. / Ich wurde … geboren.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v08",
@@ -940,8 +940,8 @@
    },
    "example_new": "Ich habe mich entschlossen, hierzubleiben.",
    "forms": "entschließt sich – hat sich entschlossen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v10",
@@ -957,8 +957,8 @@
     "t": 119
    },
    "example_new": "Ich kann mir gut vorstellen, im Ausland zu leben.",
-   "icon": "barbell",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "barbell"
   },
   {
    "id": "v11",
@@ -975,8 +975,8 @@
    },
    "example_new": "Unser Viertel ist sehr multikulti.",
    "note": "also adj.: multikulti",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v12",
@@ -993,8 +993,8 @@
    },
    "example_new": "Die Freiheit ist mir wichtig.",
    "note": "frei",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v13",
@@ -1011,8 +1011,8 @@
    },
    "example_new": "Es ist unwahrscheinlich, dass es heute regnet.",
    "note": "Gegenteil: wahrscheinlich",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -1028,8 +1028,8 @@
     "t": 175
    },
    "example_new": "Ich kann nicht umziehen, ich bin beruflich gebunden.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v15",
@@ -1045,8 +1045,8 @@
     "t": 188
    },
    "example_new": "Auf Dauer ist das zu teuer.",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v16",
@@ -1079,8 +1079,8 @@
    },
    "example_new": "Das Stipendium ermöglicht mir das Studium.",
    "forms": "ermöglicht – hat ermöglicht",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v18",
@@ -1096,8 +1096,8 @@
     "t": 213
    },
    "example_new": "Unsere Meinungen lassen sich nicht auf einen Nenner bringen.",
-   "icon": "sum",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sum"
   },
   {
    "id": "v19",
@@ -1113,8 +1113,8 @@
     "t": 235
    },
    "example_new": "Die Ausstellung im Museum ist toll.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v20",
@@ -1132,8 +1132,8 @@
    "example_new": "In Berlin habe ich viel erlebt.",
    "forms": "erlebt – hat erlebt",
    "note": "das Erlebnis",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v21",
@@ -1149,8 +1149,8 @@
     "t": 298
    },
    "example_new": "Am Anfang war ich total überfordert.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -1167,8 +1167,8 @@
    },
    "example_new": "Ich habe mich an das Wetter gewöhnt.",
    "forms": "gewöhnt sich – hat sich gewöhnt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -1184,8 +1184,8 @@
     "t": 298
    },
    "example_new": "Ich weiß deine Hilfe sehr zu schätzen.",
-   "icon": "brain",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "brain"
   },
   {
    "id": "v24",
@@ -1202,8 +1202,8 @@
    },
    "example_new": "Ich vermisse meine Familie.",
    "forms": "vermisst – hat vermisst",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -1219,8 +1219,8 @@
     "t": 338
    },
    "example_new": "In einer neuen Stadt braucht man Zeit, um einen Freundeskreis aufzubauen.",
-   "icon": "circle",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "circle"
   },
   {
    "id": "v26",
@@ -1252,8 +1252,8 @@
    },
    "example_new": "Neue Menschen bereichern unser Leben.",
    "forms": "bereichert – hat bereichert",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v28",

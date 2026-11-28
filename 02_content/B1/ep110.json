@@ -797,7 +797,9 @@
     "text": "Wir stehen hier gerade vor unserem Lieblingsrestaurant in Berlin.",
     "t": 0
    },
-   "example_new": "Mein Lieblingsrestaurant ist ein kleiner Vietnamese."
+   "example_new": "Mein Lieblingsrestaurant ist ein kleiner Vietnamese.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -828,7 +830,9 @@
     "text": "Hier gibt es natürlich eine riesige Auswahl an verschiedenen Möglichkeiten",
     "t": 25
    },
-   "example_new": "Der Laden hat eine große Auswahl an Käse."
+   "example_new": "Der Laden hat eine große Auswahl an Käse.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -843,7 +847,9 @@
     "text": "Vergiss nicht: Man ist, was man isst.",
     "t": 48
    },
-   "example_new": "Iss mehr Gemüse – man ist, was man isst!"
+   "example_new": "Iss mehr Gemüse – man ist, was man isst!",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -858,7 +864,9 @@
     "text": "Currywurst. Nur Currywurst.",
     "t": 65
    },
-   "example_new": "Eine Currywurst mit Pommes, bitte!"
+   "example_new": "Eine Currywurst mit Pommes, bitte!",
+   "icon": "sausage",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -874,7 +882,9 @@
     "t": 83
    },
    "example_new": "Sie betreibt ein kleines Café.",
-   "forms": "betreibt – betrieb – hat betrieben"
+   "forms": "betreibt – betrieb – hat betrieben",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -889,7 +899,9 @@
     "text": "in der zweiten und dritten Generation",
     "t": 83
    },
-   "example_new": "Die Firma ist in der dritten Generation."
+   "example_new": "Die Firma ist in der dritten Generation.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -904,7 +916,9 @@
     "text": "seit 1960 hier an dem festen Standort",
     "t": 83
    },
-   "example_new": "Die Firma hat einen neuen Standort."
+   "example_new": "Die Firma hat einen neuen Standort.",
+   "icon": "location",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -920,7 +934,9 @@
     "t": 106
    },
    "example_new": "Abends habe ich oft Heißhunger auf Schokolade.",
-   "note": "Heißhunger auf + Akk."
+   "note": "Heißhunger auf + Akk.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -950,7 +966,9 @@
     "text": "Hm, Frischkäse auf jeden Fall.",
     "t": 130
    },
-   "example_new": "Ich esse Frischkäse aufs Brötchen."
+   "example_new": "Ich esse Frischkäse aufs Brötchen.",
+   "icon": "cheese",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -965,7 +983,9 @@
     "text": "die Männer essen gerne, glaube ich, Rührei mit Speck",
     "t": 173
    },
-   "example_new": "Zum Frühstück gibt es Rührei."
+   "example_new": "Zum Frühstück gibt es Rührei.",
+   "icon": "eggs",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -995,7 +1015,9 @@
     "text": "dass die deutschen Frauen so ein bisschen sehr gesundheitsbewusst sind",
     "t": 173
    },
-   "example_new": "Er lebt sehr gesundheitsbewusst."
+   "example_new": "Er lebt sehr gesundheitsbewusst.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1010,7 +1032,9 @@
     "text": "Joghurt und Quark und Milch.",
     "t": 197
    },
-   "example_new": "Quark mit Obst ist ein gesunder Snack."
+   "example_new": "Quark mit Obst ist ein gesunder Snack.",
+   "icon": "cheese",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1025,7 +1049,9 @@
     "text": "Aber draußen so eine Käseplatte, ganz lecker.",
     "t": 221
    },
-   "example_new": "Als Vorspeise nehmen wir eine Käseplatte."
+   "example_new": "Als Vorspeise nehmen wir eine Käseplatte.",
+   "icon": "cheese",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1041,7 +1067,9 @@
     "t": 239
    },
    "example_new": "Heute Abend gehen wir zum Italiener.",
-   "note": "also: zum Griechen, zum Chinesen"
+   "note": "also: zum Griechen, zum Chinesen",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1071,7 +1099,9 @@
     "text": "Eher Brote schmiere ich mir manchmal",
     "t": 257
    },
-   "example_new": "Morgens schmiere ich mir zwei Brote für die Arbeit."
+   "example_new": "Morgens schmiere ich mir zwei Brote für die Arbeit.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1164,7 +1194,9 @@
     "t": 381
    },
    "example_new": "Das Frühstück ist die wichtigste Mahlzeit.",
-   "note": "„Mahlzeit!“ = Gruß zur Mittagszeit"
+   "note": "„Mahlzeit!“ = Gruß zur Mittagszeit",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1179,7 +1211,9 @@
     "text": "Zum Beispiel Frühstück, Mittag, Nachmittagskaffee und ein Abendbrot.",
     "t": 411
    },
-   "example_new": "Zum Abendbrot gibt es Brot mit Käse."
+   "example_new": "Zum Abendbrot gibt es Brot mit Käse.",
+   "icon": "bread",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1210,7 +1244,9 @@
     "t": 535
    },
    "example_new": "Das Mittagsmenü ist sehr günstig.",
-   "note": "= preiswert"
+   "note": "= preiswert",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1227,7 +1263,8 @@
      "der Speck",
      "das Rührei",
      "der Teig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Frühstück und Mahlzeiten",
@@ -1240,7 +1277,8 @@
      "der Heißhunger",
      "gesundheitsbewusst",
      "Man ist, was man isst."
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Restaurant und Laden",
@@ -1252,7 +1290,8 @@
      "der Standort",
      "die Generation",
      "günstig"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Kultur und Sonstiges",
@@ -1262,7 +1301,8 @@
      "sich einschleichen",
      "ausgeprägt",
      "die Erkenntnis"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

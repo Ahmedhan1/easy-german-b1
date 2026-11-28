@@ -362,7 +362,9 @@
     "text": "Wir haben heute Besuch von unserem Freund Yasu aus Japan.",
     "t": 0
    },
-   "example_new": "Am Wochenende haben wir Besuch."
+   "example_new": "Am Wochenende haben wir Besuch.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -377,7 +379,9 @@
     "text": "dass wir heute einen Spaziergang an der Berliner Mauer machen",
     "t": 11
    },
-   "example_new": "Nach dem Essen machen wir einen Spaziergang."
+   "example_new": "Nach dem Essen machen wir einen Spaziergang.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -393,7 +397,9 @@
     "t": 11
    },
    "example_new": "Die Mauer stand von 1961 bis 1989.",
-   "note": "der Mauerbau, der Mauerfall"
+   "note": "der Mauerbau, der Mauerfall",
+   "icon": "wall",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -425,7 +431,9 @@
    },
    "example_new": "Der Fluss teilt die Stadt.",
    "forms": "teilt – hat geteilt",
-   "note": "die Teilung"
+   "note": "die Teilung",
+   "icon": "divide",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -440,7 +448,9 @@
     "text": "Nach dem Zweiten Weltkrieg wurde Deutschland in zwei Länder geteilt",
     "t": 42
    },
-   "example_new": "Der Zweite Weltkrieg endete 1945."
+   "example_new": "Der Zweite Weltkrieg endete 1945.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -455,7 +465,9 @@
     "text": "aber die Besatzungsmächte haben damals entschieden",
     "t": 42
    },
-   "example_new": "Die vier Besatzungsmächte teilten Berlin."
+   "example_new": "Die vier Besatzungsmächte teilten Berlin.",
+   "icon": "power",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -486,7 +498,9 @@
     "t": 66
    },
    "example_new": "An der Grenze wurden alle kontrolliert.",
-   "forms": "kontrolliert – hat kontrolliert"
+   "forms": "kontrolliert – hat kontrolliert",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -630,7 +644,9 @@
     "text": "der mitten im Dienst",
     "t": 181
    },
-   "example_new": "Der Polizist ist heute im Dienst."
+   "example_new": "Der Polizist ist heute im Dienst.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -645,7 +661,9 @@
     "text": "Ich finde die ganze Geschichte der Teilung Berlins und auch Deutschlands irgendwie faszinierend.",
     "t": 208
    },
-   "example_new": "Das Museum ist faszinierend."
+   "example_new": "Das Museum ist faszinierend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -660,7 +678,9 @@
     "text": "heutzutage wohne ich ganz in der Nähe von der Mauer",
     "t": 208
    },
-   "example_new": "Ich wohne in der Nähe vom Bahnhof."
+   "example_new": "Ich wohne in der Nähe vom Bahnhof.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -677,7 +697,9 @@
    },
    "example_new": "Die Mauer fiel am 9. November 1989.",
    "forms": "fällt – fiel – ist gefallen",
-   "note": "der Mauerfall"
+   "note": "der Mauerfall",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -709,7 +731,9 @@
     "t": 225
    },
    "example_new": "Weck mich bitte um sieben auf!",
-   "forms": "weckt auf – hat aufgeweckt"
+   "forms": "weckt auf – hat aufgeweckt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -724,7 +748,9 @@
     "text": "und mir unter Tränen erzählt hat",
     "t": 225
    },
-   "example_new": "Sie hat unter Tränen gelacht."
+   "example_new": "Sie hat unter Tränen gelacht.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -740,7 +766,9 @@
     "t": 267
    },
    "example_new": "Wir haben noch Hoffnung.",
-   "note": "hoffen"
+   "note": "hoffen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -756,7 +784,9 @@
     "t": 267
    },
    "example_new": "Die Situation wirkt bedrohlich.",
-   "note": "die Bedrohung"
+   "note": "die Bedrohung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -772,7 +802,9 @@
     "t": 267
    },
    "example_new": "Er wirkt müde.",
-   "forms": "wirkt – hat gewirkt"
+   "forms": "wirkt – hat gewirkt",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -793,7 +825,8 @@
      "erschießen",
      "überwinden",
      "fallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gedenken",
@@ -803,7 +836,8 @@
      "der Originalzustand",
      "leiden unter",
      "sich erinnern an"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -813,7 +847,8 @@
      "bedrohlich",
      "wirken",
      "faszinierend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Alltag",
@@ -823,7 +858,8 @@
      "in der Nähe von",
      "aufwecken",
      "im Dienst"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

@@ -357,8 +357,8 @@
     "t": 0
    },
    "example_new": "Ich lerne Deutsch an einer Sprachschule.",
-   "icon": "language",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "language"
   },
   {
    "id": "v02",
@@ -375,8 +375,8 @@
    },
    "example_new": "Sie drehen einen Film in Berlin.",
    "forms": "dreht – hat gedreht",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v03",
@@ -407,8 +407,8 @@
     "t": 26
    },
    "example_new": "Im Sommer verdiene ich Geld als Kellner.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v05",
@@ -425,8 +425,8 @@
    },
    "example_new": "Ich putze mir die Zähne.",
    "forms": "putzt – hat geputzt",
-   "icon": "wash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wash"
   },
   {
    "id": "v06",
@@ -472,8 +472,8 @@
     "t": 72
    },
    "example_new": "Wir hatten viel Spaß auf der Party.",
-   "icon": "confetti",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "confetti"
   },
   {
    "id": "v09",
@@ -490,8 +490,8 @@
    },
    "example_new": "Zieh dich warm an!",
    "forms": "zieht sich an – hat sich angezogen",
-   "icon": "hanger",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hanger"
   },
   {
    "id": "v10",
@@ -508,8 +508,8 @@
    },
    "example_new": "Ich friere, mach bitte das Fenster zu.",
    "forms": "friert – fror – hat gefroren",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v11",
@@ -526,8 +526,8 @@
    },
    "example_new": "Die Katze steigt auf den Tisch.",
    "forms": "steigt – ist gestiegen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v12",
@@ -544,8 +544,8 @@
    },
    "example_new": "Der Beamer funktioniert nicht.",
    "note": "false friend: English 'beamer' = BMW",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -563,8 +563,8 @@
    "example_new": "Mach bitte das Licht an!",
    "forms": "macht an – hat angemacht",
    "note": "Gegenteil: ausmachen",
-   "icon": "switch",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "switch"
   },
   {
    "id": "v14",
@@ -581,8 +581,8 @@
    },
    "example_new": "Ich lerne jeden Tag zehn Vokabeln.",
    "note": "Singular: die Vokabel",
-   "icon": "vocabulary",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "vocabulary"
   },
   {
    "id": "v15",
@@ -614,8 +614,8 @@
     "t": 103
    },
    "example_new": "Das Weihnachtsfest feiern wir mit der Familie.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v17",
@@ -631,8 +631,8 @@
     "t": 116
    },
    "example_new": "An der Wand hängt ein Plakat.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v18",
@@ -650,8 +650,8 @@
    "example_new": "Ich hänge die Wäsche auf.",
    "forms": "hängt auf – hat aufgehängt",
    "note": "ugs. Partizip oft: aufgehangen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v19",
@@ -667,8 +667,8 @@
     "t": 116
    },
    "example_new": "Wir machen Werbung für unser Café.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v20",
@@ -685,8 +685,8 @@
    },
    "example_new": "Ich muss rennen, sonst verpasse ich den Bus.",
    "forms": "rennt – rannte – ist gerannt",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v21",
@@ -718,8 +718,8 @@
    },
    "example_new": "Ich verhungere gleich! (ugs. = Ich habe großen Hunger.)",
    "forms": "verhungert – ist verhungert",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -765,8 +765,8 @@
     "t": 146
    },
    "example_new": "Sie macht einen Master in Informatik.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v26",
@@ -783,8 +783,8 @@
    },
    "example_new": "Viele Zuschauer haben sich live zugeschaltet.",
    "forms": "schaltet zu – hat zugeschaltet",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   }
  ],
  "vocab_map": {

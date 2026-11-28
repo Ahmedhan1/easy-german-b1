@@ -453,8 +453,8 @@
     "t": 13
    },
    "example_new": "Die Kinder laufen im Kreis.",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v03",
@@ -471,8 +471,8 @@
    },
    "example_new": "Mir ist schwindelig.",
    "note": "Mir ist schwindelig. (Dativ)",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -505,8 +505,8 @@
    },
    "example_new": "Ich trainiere dreimal pro Woche.",
    "forms": "trainiert – hat trainiert",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v06",
@@ -553,8 +553,8 @@
     "t": 43
    },
    "example_new": "Sie sieht unglücklich aus.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v09",
@@ -616,8 +616,8 @@
    },
    "example_new": "Sei nicht so ungeduldig!",
    "note": "Gegenteil: geduldig",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -633,8 +633,8 @@
     "t": 104
    },
    "example_new": "Kannst du einen Spagat?",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v14",
@@ -651,8 +651,8 @@
    },
    "example_new": "Sie schminkt sich vor der Party.",
    "forms": "schminkt sich – hat sich geschminkt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -713,8 +713,8 @@
     "t": 160
    },
    "example_new": "Ich habe einen Sonnenbrand.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v19",
@@ -746,8 +746,8 @@
    },
    "example_new": "Vor Prüfungen bin ich oft gestresst.",
    "note": "der Stress",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v21",
@@ -763,8 +763,8 @@
     "t": 214
    },
    "example_new": "„Kohle“ ist Umgangssprache für Geld.",
-   "icon": "language",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "language"
   },
   {
    "id": "v22",
@@ -796,8 +796,8 @@
     "t": 240
    },
    "example_new": "Hinter dem Haus ist ein kleiner Hügel.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v24",
@@ -830,8 +830,8 @@
    },
    "example_new": "Die Kinder springen ins Wasser.",
    "forms": "springt – sprang – ist gesprungen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {

@@ -6993,5 +6993,60 @@
    }
   ],
   "first_ep": 107
+ },
+ "telefon_redemittel": {
+  "title_de": "Am Telefon: Redemittel",
+  "title_en": "Phone phrases",
+  "level_note": null,
+  "explanation": "Typical phone structure: 1) answer with your name (or 'Ja, hallo?'); 2) the caller greets and checks: Bin ich da richtig bei …? / Hier spricht …; 3) the request: Ich würde gern … / Ich rufe an, weil …; 4) details: Auf welchen Namen? Wie schreibt man das? 5) goodbye: Auf Wiederhören! (formal) / Tschüss, bis dann! (informal). With friends: Hey, wie geht's? Was machst du gerade? Hast du Zeit? Ich melde mich noch mal.",
+  "table": {
+   "head": [
+    "formell",
+    "informell"
+   ],
+   "rows": [
+    [
+     "Bin ich da richtig bei …?",
+     "Hey, wie geht's?"
+    ],
+    [
+     "Ich würde gern einen Termin machen.",
+     "Hast du spontan Zeit?"
+    ],
+    [
+     "Auf welchen Namen?",
+     "Was hältst du davon?"
+    ],
+    [
+     "Wie schreibt man das?",
+     "Ich melde mich noch mal."
+    ],
+    [
+     "Auf Wiederhören!",
+     "Bis gleich! / Tschüss!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Guten Tag, hier spricht Anna Weber.",
+   "Ich rufe an, weil ich einen Termin verschieben möchte.",
+   "Können Sie mich bitte zurückrufen?"
+  ],
+  "pitfall": "Auf Wiedersehen is for face-to-face goodbyes – on the phone, say Auf Wiederhören.",
+  "quick_check": [
+   {
+    "q": "Abschied am Telefon (formell)?",
+    "a": "Auf Wiederhören!"
+   },
+   {
+    "q": "Wie fragt man nach dem Namen für eine Reservierung?",
+    "a": "Auf welchen Namen?"
+   },
+   {
+    "q": "Wie prüft man, ob man die richtige Nummer hat?",
+    "a": "Bin ich da richtig bei …?"
+   }
+  ],
+  "first_ep": 113
  }
 }

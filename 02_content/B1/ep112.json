@@ -414,7 +414,9 @@
     "t": 0
    },
    "example_new": "Am Sonntag machen wir einen Familienausflug an den See.",
-   "note": "der Ausflug"
+   "note": "der Ausflug",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -430,7 +432,9 @@
     "t": 7
    },
    "example_new": "Wir wohnen außerhalb der Stadt.",
-   "note": "Gegenteil: innerhalb"
+   "note": "Gegenteil: innerhalb",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -461,7 +465,9 @@
     "t": 7
    },
    "example_new": "Ich sehe mich nur ein bisschen um.",
-   "forms": "sieht sich um – hat sich umgesehen"
+   "forms": "sieht sich um – hat sich umgesehen",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -476,7 +482,9 @@
     "text": "Die Fahrt hat eine Stunde gedauert, von Berlin aus.",
     "t": 42
    },
-   "example_new": "Die Fahrt nach Hamburg dauert zwei Stunden."
+   "example_new": "Die Fahrt nach Hamburg dauert zwei Stunden.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -507,7 +515,9 @@
     "t": 67
    },
    "example_new": "Ich esse gern saure Gurken.",
-   "note": "saure Gurke = pickled gherkin"
+   "note": "saure Gurke = pickled gherkin",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -522,7 +532,9 @@
     "text": "sondern auch Gurkenaufkleber, Gurkenmagnete, Gurkentassen",
     "t": 67
    },
-   "example_new": "Auf meinem Laptop sind viele Aufkleber."
+   "example_new": "Auf meinem Laptop sind viele Aufkleber.",
+   "icon": "sticker",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -537,7 +549,9 @@
     "text": "wir fangen mal unser Abenteuer im Spreewald mit einem Gurkenschnaps an",
     "t": 80
    },
-   "example_new": "Die Reise war ein echtes Abenteuer."
+   "example_new": "Die Reise war ein echtes Abenteuer.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -552,7 +566,9 @@
     "text": "Eine besonders beliebte Aktivität hier im Spreewald sind Bootstouren.",
     "t": 142
    },
-   "example_new": "Das Café ist bei Studenten sehr beliebt."
+   "example_new": "Das Café ist bei Studenten sehr beliebt.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -583,7 +599,9 @@
     "t": 142
    },
    "example_new": "Wir mieten ein Fahrrad für den Tag.",
-   "forms": "mietet – hat gemietet"
+   "forms": "mietet – hat gemietet",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -598,7 +616,9 @@
     "text": "oder sich fahren lassen",
     "t": 142
    },
-   "example_new": "Nach der Party lasse ich mich mit dem Taxi fahren."
+   "example_new": "Nach der Party lasse ich mich mit dem Taxi fahren.",
+   "icon": "car",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -659,7 +679,9 @@
     "t": 167
    },
    "example_new": "Wir haben den Zug gerade noch erreicht.",
-   "forms": "erreicht – hat erreicht"
+   "forms": "erreicht – hat erreicht",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -691,7 +713,9 @@
     "t": 253
    },
    "example_new": "Die Augen brennen vom Rauch.",
-   "forms": "brennt – brannte – hat gebrannt"
+   "forms": "brennt – brannte – hat gebrannt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -706,7 +730,9 @@
     "text": "geht Janusch zur Fischräucherei",
     "t": 253
    },
-   "example_new": "In der Fischräucherei gibt es frischen Räucherfisch."
+   "example_new": "In der Fischräucherei gibt es frischen Räucherfisch.",
+   "icon": "fish",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -721,7 +747,9 @@
     "text": "Janusch hat sich nicht nur ein Fischbrötchen gekauft",
     "t": 264
    },
-   "example_new": "An der Nordsee esse ich immer ein Fischbrötchen."
+   "example_new": "An der Nordsee esse ich immer ein Fischbrötchen.",
+   "icon": "fish",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -737,7 +765,9 @@
     "t": 290
    },
    "example_new": "Die Altstadt ist sehr touristisch.",
-   "note": "der Tourist, der Tourismus"
+   "note": "der Tourist, der Tourismus",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -752,7 +782,9 @@
     "text": "Aber die Bootstour war genauso beschaulich wie heute.",
     "t": 290
    },
-   "example_new": "Das Dorf ist klein und beschaulich."
+   "example_new": "Das Dorf ist klein und beschaulich.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -785,7 +817,9 @@
    },
    "example_new": "Am Wochenende entkommen wir dem Alltag.",
    "forms": "entkommt – ist entkommen",
-   "note": "der Stadtlärm = city noise"
+   "note": "der Stadtlärm = city noise",
+   "icon": "palette",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -799,7 +833,8 @@
      "das Fließ",
      "die Bootstour",
      "das Grundstück"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen und Freizeit",
@@ -816,7 +851,8 @@
      "touristisch",
      "beschaulich",
      "entkommen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Essen und Souvenirs",
@@ -826,7 +862,8 @@
      "die Fischräucherei",
      "das Fischbrötchen",
      "brennen"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Sonstiges",
@@ -834,7 +871,8 @@
      "bekannt für",
      "ausliefern",
      "erneuern"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
