@@ -627,7 +627,9 @@
    },
    "example_new": "Wie viel verdienst du?",
    "forms": "verdient – hat verdient",
-   "note": "der Verdienst"
+   "note": "der Verdienst",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -658,7 +660,9 @@
     "t": 39
    },
    "example_new": "Die Preise schwanken stark.",
-   "forms": "schwankt – hat geschwankt"
+   "forms": "schwankt – hat geschwankt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -688,7 +692,9 @@
     "text": "aber auch Wertschätzung",
     "t": 57
    },
-   "example_new": "Ich wünsche mir mehr Wertschätzung."
+   "example_new": "Ich wünsche mir mehr Wertschätzung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -703,7 +709,9 @@
     "text": "Und wenn man von netto redet",
     "t": 65
    },
-   "example_new": "Mein Gehalt ist 3000 Euro brutto."
+   "example_new": "Mein Gehalt ist 3000 Euro brutto.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -719,7 +727,9 @@
     "t": 81
    },
    "example_new": "Die Preise variieren je nach Saison.",
-   "forms": "variiert – hat variiert"
+   "forms": "variiert – hat variiert",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -734,7 +744,9 @@
     "text": "und da gibt es Tarifverträge",
     "t": 95
    },
-   "example_new": "Die Gewerkschaft verhandelt den Tarifvertrag."
+   "example_new": "Die Gewerkschaft verhandelt den Tarifvertrag.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -751,7 +763,9 @@
    },
    "example_new": "Sie hat die Wohnung gekündigt.",
    "forms": "kündigt – hat gekündigt",
-   "note": "die Kündigung"
+   "note": "die Kündigung",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -767,7 +781,9 @@
     "t": 126
    },
    "example_new": "Ich lebe von meinem Ersparten.",
-   "note": "sparen"
+   "note": "sparen",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -782,7 +798,9 @@
     "text": "weil ich selbstständig bin",
     "t": 154
    },
-   "example_new": "Er ist als Fotograf selbstständig."
+   "example_new": "Er ist als Fotograf selbstständig.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -797,7 +815,9 @@
     "text": "die Spanne von 17 bis fast 1800",
     "t": 181
    },
-   "example_new": "Die Preisspanne ist groß."
+   "example_new": "Die Preisspanne ist groß.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -812,7 +832,9 @@
     "text": "Was ist denn eigentlich ein gutes Gehalt in Deutschland",
     "t": 208
    },
-   "example_new": "Mein Gehalt kommt am Monatsende."
+   "example_new": "Mein Gehalt kommt am Monatsende.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -843,7 +865,9 @@
     "text": "Man zieht dann noch Steuern und Versicherungen ab",
     "t": 228
    },
-   "example_new": "In Deutschland zahlt man viele Steuern."
+   "example_new": "In Deutschland zahlt man viele Steuern.",
+   "icon": "tax",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -858,7 +882,9 @@
     "text": "Und der Mindestlohn in Deutschland",
     "t": 228
    },
-   "example_new": "Der Mindestlohn wurde erhöht."
+   "example_new": "Der Mindestlohn wurde erhöht.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -873,7 +899,9 @@
     "text": "je nachdem, in welcher Branche man arbeitet",
     "t": 261
    },
-   "example_new": "Sie arbeitet in der IT-Branche."
+   "example_new": "Sie arbeitet in der IT-Branche.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -920,7 +948,9 @@
     "text": "Also ich bin auch ein bisschen hin- und hergerissen.",
     "t": 330
    },
-   "example_new": "Ich bin hin- und hergerissen."
+   "example_new": "Ich bin hin- und hergerissen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -952,7 +982,9 @@
     "t": 411
    },
    "example_new": "Erfolg bringt Neider.",
-   "note": "der Neid, neidisch"
+   "note": "der Neid, neidisch",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -967,7 +999,9 @@
     "text": "quasi jedem auf die Nase zu binden, was man verdient",
     "t": 441
    },
-   "example_new": "Das muss ich nicht jedem auf die Nase binden."
+   "example_new": "Das muss ich nicht jedem auf die Nase binden.",
+   "icon": "mood-neutral",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1028,7 +1062,9 @@
     "t": 560
    },
    "example_new": "Ich bin mit meiner Arbeit zufrieden.",
-   "note": "die Zufriedenheit"
+   "note": "die Zufriedenheit",
+   "icon": "mood-smile-beam",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1038,7 +1074,8 @@
     "label": "Gesellschaft",
     "items": [
      "das Tabuthema"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1051,7 +1088,8 @@
      "die Spanne",
      "das Gehalt",
      "die Steuern"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Kommunikation",
@@ -1059,7 +1097,8 @@
      "provokant",
      "sich rechtfertigen",
      "jemandem etwas auf die Nase binden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
@@ -1067,7 +1106,8 @@
      "ausreichend",
      "angemessen",
      "Luft nach oben"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Arbeit",
@@ -1078,20 +1118,23 @@
      "selbstständig",
      "der Mindestlohn",
      "die Branche"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Statistik",
     "items": [
      "der Durchschnitt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
     "items": [
      "angeben",
      "sich vergleichen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1099,13 +1142,15 @@
      "hin- und hergerissen",
      "der Neider",
      "zufrieden"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Charakter",
     "items": [
      "genügsam"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

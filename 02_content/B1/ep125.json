@@ -739,7 +739,9 @@
     "text": "mir gibt es auch eine gewisse Sicherheit, Dinge zu planen",
     "t": 57
    },
-   "example_new": "Ein fester Job gibt Sicherheit."
+   "example_new": "Ein fester Job gibt Sicherheit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -771,7 +773,9 @@
     "t": 87
    },
    "example_new": "Sie hat ein schönes Lächeln.",
-   "note": "lächeln"
+   "note": "lächeln",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -818,7 +822,9 @@
     "text": "Ist das nicht sogar auch ein Zitat?",
     "t": 116
    },
-   "example_new": "Das ist ein Zitat von Goethe."
+   "example_new": "Das ist ein Zitat von Goethe.",
+   "icon": "quote",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -880,7 +886,9 @@
     "t": 151
    },
    "example_new": "Sie geht sehr freundlich mit Kindern um.",
-   "forms": "geht um – ist umgegangen"
+   "forms": "geht um – ist umgegangen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1050,7 +1058,9 @@
     "text": "Mach dir keinen Kopf über deine Probleme.",
     "t": 388
    },
-   "example_new": "Mach dir keinen Kopf, das wird schon!"
+   "example_new": "Mach dir keinen Kopf, das wird schon!",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1066,7 +1076,9 @@
     "t": 474
    },
    "example_new": "Wir setzen uns mit dem Thema auseinander.",
-   "forms": "setzt sich auseinander – hat sich auseinandergesetzt"
+   "forms": "setzt sich auseinander – hat sich auseinandergesetzt",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1082,7 +1094,9 @@
     "t": 474
    },
    "example_new": "Ich schätze deine Hilfe.",
-   "forms": "schätzt – hat geschätzt"
+   "forms": "schätzt – hat geschätzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v29",
@@ -1109,7 +1123,8 @@
      "der Ratschlag",
      "die Weisheit",
      "raten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handeln",
@@ -1119,7 +1134,8 @@
      "planen",
      "behalten",
      "umsetzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1127,7 +1143,8 @@
      "die Sicherheit",
      "das Lächeln",
      "schätzen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Leben",
@@ -1138,13 +1155,15 @@
      "die Grundlage",
      "der Wandel",
      "die Gemeinschaft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "das Zitat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -1153,19 +1172,22 @@
      "fürsorglich",
      "ehrlich",
      "höflich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "umgehen mit"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Lernen",
     "items": [
      "die Übungssache"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einstellung",
@@ -1174,13 +1196,15 @@
      "tolerant",
      "gelassen bleiben",
      "sich keinen Kopf machen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "sich auseinandersetzen mit"
-    ]
+    ],
+    "icon": "link"
    }
   ]
  },

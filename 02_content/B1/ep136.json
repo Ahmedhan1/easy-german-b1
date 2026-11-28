@@ -684,7 +684,9 @@
     "t": 2
    },
    "example_new": "Heute bin ich richtig gut drauf.",
-   "note": "Wie bist du drauf?"
+   "note": "Wie bist du drauf?",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -699,7 +701,9 @@
     "text": "Weil deine Eltern bei uns zu Besuch sind",
     "t": 6
    },
-   "example_new": "Meine Schwester ist zu Besuch."
+   "example_new": "Meine Schwester ist zu Besuch.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -745,7 +749,9 @@
     "text": "Für mich produktiv und wunderbar.",
     "t": 38
    },
-   "example_new": "Heute war ein produktiver Tag."
+   "example_new": "Heute war ein produktiver Tag.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -760,7 +766,9 @@
     "text": "Ich liebe Wärme.",
     "t": 59
    },
-   "example_new": "Ich brauche Wärme und Sonne."
+   "example_new": "Ich brauche Wärme und Sonne.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -775,7 +783,9 @@
     "text": "ich bin heute ganz emotional, aber auch energetisch",
     "t": 69
    },
-   "example_new": "Nach dem Kaffee bin ich energetisch."
+   "example_new": "Nach dem Kaffee bin ich energetisch.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -790,7 +800,9 @@
     "text": "Ich bin ganz erschöpft.",
     "t": 86
    },
-   "example_new": "Nach der Arbeit bin ich erschöpft."
+   "example_new": "Nach der Arbeit bin ich erschöpft.",
+   "icon": "battery-1",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -805,7 +817,9 @@
     "text": "ich muss jetzt erst mal zu mir kommen",
     "t": 86
    },
-   "example_new": "Lass mich erst mal zu mir kommen."
+   "example_new": "Lass mich erst mal zu mir kommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -821,7 +835,9 @@
     "t": 124
    },
    "example_new": "Sie hat heute schlechte Laune.",
-   "note": "gute/schlechte Laune haben"
+   "note": "gute/schlechte Laune haben",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -837,7 +853,9 @@
     "t": 124
    },
    "example_new": "Sport steigert die Energie.",
-   "forms": "steigert – hat gesteigert"
+   "forms": "steigert – hat gesteigert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -899,7 +917,9 @@
     "t": 242
    },
    "example_new": "Musik trägt zu meiner guten Laune bei.",
-   "forms": "trägt bei – hat beigetragen"
+   "forms": "trägt bei – hat beigetragen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -915,7 +935,9 @@
     "t": 244
    },
    "example_new": "Sie verbreitet gute Stimmung.",
-   "forms": "verbreitet – hat verbreitet"
+   "forms": "verbreitet – hat verbreitet",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -931,7 +953,9 @@
     "t": 342
    },
    "example_new": "Nach dem Essen bin ich gesättigt.",
-   "note": "satt"
+   "note": "satt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -946,7 +970,9 @@
     "text": "Wenn ich genügend Zeit für mich selbst habe",
     "t": 361
    },
-   "example_new": "Hast du genügend Geld dabei?"
+   "example_new": "Hast du genügend Geld dabei?",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -961,7 +987,9 @@
     "text": "Wenn ich einfach nicht gestresst bin.",
     "t": 368
    },
-   "example_new": "Vor Prüfungen bin ich gestresst."
+   "example_new": "Vor Prüfungen bin ich gestresst.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -992,7 +1020,9 @@
     "text": "gut gelaunt aufzustehen",
     "t": 414
    },
-   "example_new": "Sie kommt immer gut gelaunt ins Büro."
+   "example_new": "Sie kommt immer gut gelaunt ins Büro.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1007,7 +1037,9 @@
     "text": "Nicht einfach nur so vor sich hin vegetieren",
     "t": 432
    },
-   "example_new": "Am Sonntag vegetiere ich nur vor mich hin."
+   "example_new": "Am Sonntag vegetiere ich nur vor mich hin.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1023,7 +1055,9 @@
     "t": 449
    },
    "example_new": "Ein Tee päppelt mich auf.",
-   "forms": "päppelt auf – hat aufgepäppelt"
+   "forms": "päppelt auf – hat aufgepäppelt",
+   "icon": "nurse",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1038,7 +1072,9 @@
     "text": "um meinen Kopf frei zu kriegen",
     "t": 457
    },
-   "example_new": "Beim Joggen kriege ich den Kopf frei."
+   "example_new": "Beim Joggen kriege ich den Kopf frei.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1101,7 +1137,9 @@
     "t": 591
    },
    "example_new": "Komm, lass dich umarmen!",
-   "forms": "umarmt – hat umarmt"
+   "forms": "umarmt – hat umarmt",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1123,87 +1161,101 @@
      "gut gelaunt",
      "aufpäppeln",
      "den Kopf frei kriegen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Familie",
     "items": [
      "zu Besuch sein",
      "die Schwiegertochter"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Erlebnisse",
     "items": [
      "das Abenteuer"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wetter",
     "items": [
      "die Wärme"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Denken",
     "items": [
      "die Bedingung",
      "vorherrschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "umgangssprachlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Essen",
     "items": [
      "gesättigt"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Zeit",
     "items": [
      "genügend"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich anschließen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "vor sich hin vegetieren"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Bewertung",
     "items": [
      "sich lohnen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Natur",
     "items": [
      "frische Luft schnappen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tiere",
     "items": [
      "streicheln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "umarmen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

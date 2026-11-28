@@ -738,7 +738,9 @@
     "text": "Ware in die Regale bei Rewe einzuräumen",
     "t": 8
    },
-   "example_new": "Die Bücher stehen im Regal."
+   "example_new": "Die Bücher stehen im Regal.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -754,7 +756,9 @@
     "t": 8
    },
    "example_new": "Ich räume die Spülmaschine ein.",
-   "forms": "räumt ein – hat eingeräumt"
+   "forms": "räumt ein – hat eingeräumt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -771,7 +775,9 @@
    },
    "example_new": "Der Chef hat ihn rausgeschmissen.",
    "forms": "schmeißt raus – hat rausgeschmissen",
-   "note": "neutral: entlassen, kündigen"
+   "note": "neutral: entlassen, kündigen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -787,7 +793,9 @@
     "t": 24
    },
    "example_new": "Wer fehlt heute?",
-   "forms": "fehlt – hat gefehlt"
+   "forms": "fehlt – hat gefehlt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -833,7 +841,9 @@
     "text": "bei einem Verband, einer Behörde",
     "t": 66
    },
-   "example_new": "Ich arbeite bei einer Behörde."
+   "example_new": "Ich arbeite bei einer Behörde.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -863,7 +873,9 @@
     "text": "Er war nicht körperlich anstrengend",
     "t": 135
    },
-   "example_new": "Die Arbeit ist körperlich schwer."
+   "example_new": "Die Arbeit ist körperlich schwer.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -924,7 +936,9 @@
     "t": 210
    },
    "example_new": "Tragen Sie Ihren Namen hier ein.",
-   "forms": "trägt ein – hat eingetragen"
+   "forms": "trägt ein – hat eingetragen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -956,7 +970,9 @@
     "t": 240
    },
    "example_new": "Kannst du meine Schicht übernehmen?",
-   "forms": "übernimmt – übernahm – hat übernommen"
+   "forms": "übernimmt – übernahm – hat übernommen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -971,7 +987,9 @@
     "text": "Als Ferienjob, als Schülerin",
     "t": 246
    },
-   "example_new": "Im Sommer habe ich einen Ferienjob."
+   "example_new": "Im Sommer habe ich einen Ferienjob.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -986,7 +1004,9 @@
     "text": "aber es ist unglaublich anstrengend und schlecht bezahlt",
     "t": 277
    },
-   "example_new": "Viele Pflegejobs sind schlecht bezahlt."
+   "example_new": "Viele Pflegejobs sind schlecht bezahlt.",
+   "icon": "thumb-down",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1031,7 +1051,9 @@
     "text": "und musst halt den Mund halten",
     "t": 369
    },
-   "example_new": "Halt den Mund!"
+   "example_new": "Halt den Mund!",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1046,7 +1068,9 @@
     "text": "Wir haben nämlich genau genommen einen Traumberuf",
     "t": 447
    },
-   "example_new": "Mein Traumberuf ist Pilotin."
+   "example_new": "Mein Traumberuf ist Pilotin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1063,7 +1087,9 @@
    },
    "example_new": "Vergeude keine Zeit!",
    "forms": "vergeudet – hat vergeudet",
-   "note": "= verschwenden"
+   "note": "= verschwenden",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1078,7 +1104,9 @@
     "text": "bei mir war das ein Praktikum",
     "t": 523
    },
-   "example_new": "Ich mache ein Praktikum bei einer Zeitung."
+   "example_new": "Ich mache ein Praktikum bei einer Zeitung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1139,7 +1167,9 @@
     "text": "es sind interessante Herausforderungen",
     "t": 694
    },
-   "example_new": "Der neue Job ist eine Herausforderung."
+   "example_new": "Der neue Job ist eine Herausforderung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1175,13 +1205,15 @@
      "der Traumberuf",
      "das Praktikum",
      "die Herausforderung"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Regeln",
     "items": [
      "tolerieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
@@ -1193,56 +1225,65 @@
      "sinnlos",
      "überflüssig",
      "bereichernd"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Fähigkeiten",
     "items": [
      "handwerklich unbegabt",
      "das Talent"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Büro",
     "items": [
      "eintragen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Geld",
     "items": [
      "schlecht bezahlt"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Charakter",
     "items": [
      "der Choleriker"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "den Mund halten"
-    ]
+    ],
+    "icon": "mood-smile"
    },
    {
     "label": "Zeit",
     "items": [
      "vergeuden"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Werte",
     "items": [
      "ehrenwert"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "bekräftigen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

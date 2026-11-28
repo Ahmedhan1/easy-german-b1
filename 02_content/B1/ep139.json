@@ -721,7 +721,9 @@
     "t": 2
    },
    "example_new": "Ich bin stolz auf meine Kinder.",
-   "note": "der Stolz"
+   "note": "der Stolz",
+   "icon": "trophy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -736,7 +738,9 @@
     "text": "Auf die Beziehungen, die ich um mich herum zu Menschen aufgebaut habe.",
     "t": 13
    },
-   "example_new": "Wir haben eine gute Beziehung."
+   "example_new": "Wir haben eine gute Beziehung.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -767,7 +771,9 @@
     "text": "dass ich sehr, sehr gesegnet bin",
     "t": 17
    },
-   "example_new": "Wir sind mit gesunden Kindern gesegnet."
+   "example_new": "Wir sind mit gesunden Kindern gesegnet.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -908,7 +914,9 @@
     "t": 151
    },
    "example_new": "Auf ihn kann man sich verlassen.",
-   "forms": "verlässt sich – hat sich verlassen"
+   "forms": "verlässt sich – hat sich verlassen",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -923,7 +931,9 @@
     "text": "von einer Familie, die überfordert war",
     "t": 179
    },
-   "example_new": "Am Anfang war ich total überfordert."
+   "example_new": "Am Anfang war ich total überfordert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -985,7 +995,9 @@
     "t": 199
    },
    "example_new": "Sie widmet sich ihrer Familie.",
-   "forms": "widmet sich – hat sich gewidmet"
+   "forms": "widmet sich – hat sich gewidmet",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1030,7 +1042,9 @@
     "text": "trotzdem versucht, Kontakt zu halten",
     "t": 286
    },
-   "example_new": "Wir halten Kontakt per WhatsApp."
+   "example_new": "Wir halten Kontakt per WhatsApp.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1045,7 +1059,9 @@
     "text": "das ist alles eigentlich ganz gut gelaufen",
     "t": 332
    },
-   "example_new": "Die Prüfung ist gut gelaufen."
+   "example_new": "Die Prüfung ist gut gelaufen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1061,7 +1077,9 @@
     "t": 358
    },
    "example_new": "Die zwei Schuhe gehören zusammen.",
-   "forms": "gehört zusammen – hat zusammengehört"
+   "forms": "gehört zusammen – hat zusammengehört",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1091,7 +1109,9 @@
     "text": "nicht auf andere angewiesen bin",
     "t": 431
    },
-   "example_new": "Ich bin auf deine Hilfe angewiesen."
+   "example_new": "Ich bin auf deine Hilfe angewiesen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1107,7 +1127,9 @@
     "t": 449
    },
    "example_new": "Wir verreisen im August.",
-   "forms": "verreist – ist verreist"
+   "forms": "verreist – ist verreist",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1123,7 +1145,9 @@
     "t": 449
    },
    "example_new": "Dafür braucht man Mut.",
-   "note": "mutig"
+   "note": "mutig",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1138,7 +1162,9 @@
     "text": "in der Schule hat man so Erfolgserlebnisse",
     "t": 466
    },
-   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis."
+   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v29",
@@ -1155,7 +1181,9 @@
    },
    "example_new": "Sie hat viel geleistet.",
    "forms": "leistet – hat geleistet",
-   "note": "die Leistung"
+   "note": "die Leistung",
+   "icon": "thumb-up",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1168,7 +1196,8 @@
      "gesegnet",
      "überfordert",
      "der Mut"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Beziehungen",
@@ -1177,7 +1206,8 @@
      "sich verlassen auf",
      "Kontakt halten",
      "zusammengehören"
-    ]
+    ],
+    "icon": "heart"
    },
    {
     "label": "Leben",
@@ -1186,7 +1216,8 @@
      "sich entwickeln",
      "auf eigenen Füßen stehen",
      "angewiesen sein auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
@@ -1194,13 +1225,15 @@
      "der Druck",
      "die Stiftung",
      "das Engagement"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "äußern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ziele",
@@ -1208,33 +1241,38 @@
      "der Traum",
      "verwirklichen",
      "kämpfen für"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "die Unabhängigkeit",
      "die Großzügigkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bildung",
     "items": [
      "der Abschluss",
      "die Bildung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geschichte",
     "items": [
      "die Vergangenheitsbewältigung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "sich widmen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Erfolg",
@@ -1242,13 +1280,15 @@
      "gut laufen",
      "das Erfolgserlebnis",
      "leisten"
-    ]
+    ],
+    "icon": "thumb-up"
    },
    {
     "label": "Reisen",
     "items": [
      "verreisen"
-    ]
+    ],
+    "icon": "train"
    }
   ]
  },

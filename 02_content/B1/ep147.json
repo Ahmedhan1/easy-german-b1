@@ -387,7 +387,9 @@
     "text": "Okay, fangen wir mal an mit der Aussprache.",
     "t": 30
    },
-   "example_new": "Die Aussprache ist schwierig."
+   "example_new": "Die Aussprache ist schwierig.",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -525,7 +527,9 @@
     "text": "beziehungsweise ein Gebiet",
     "t": 158
    },
-   "example_new": "Das Gebiet ist ein Naturschutzgebiet."
+   "example_new": "Das Gebiet ist ein Naturschutzgebiet.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -540,7 +544,9 @@
     "text": "Das ist der Grüngürtel",
     "t": 158
    },
-   "example_new": "Der Grüngürtel ist ideal zum Joggen."
+   "example_new": "Der Grüngürtel ist ideal zum Joggen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -556,7 +562,9 @@
     "t": 211
    },
    "example_new": "Man kann „bzw.“ durch „oder“ ersetzen.",
-   "forms": "ersetzt – hat ersetzt"
+   "forms": "ersetzt – hat ersetzt",
+   "icon": "replace",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -601,7 +609,9 @@
     "text": "Hamburg ist gleichzeitig eine Stadt und ein Bundesland",
     "t": 239
    },
-   "example_new": "Ich kann nicht gleichzeitig kochen und telefonieren."
+   "example_new": "Ich kann nicht gleichzeitig kochen und telefonieren.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -646,7 +656,9 @@
     "text": "sondern man nennt eigentlich zwei verschiedene Sachen nacheinander",
     "t": 333
    },
-   "example_new": "Wir gehen nacheinander rein."
+   "example_new": "Wir gehen nacheinander rein.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -662,7 +674,9 @@
     "t": 359
    },
    "example_new": "Bitte listen Sie alle Kosten auf.",
-   "forms": "listet auf – hat aufgelistet"
+   "forms": "listet auf – hat aufgelistet",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -718,7 +732,8 @@
     "label": "Konnektoren",
     "items": [
      "beziehungsweise (bzw.)"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -730,26 +745,30 @@
      "wörtlich",
      "ersetzen",
      "die Verwendung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Musik",
     "items": [
      "der Takt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "das Verhältnis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "das Verständnis",
      "einfallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -757,46 +776,53 @@
      "präzisieren",
      "korrigieren",
      "auflisten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Orte",
     "items": [
      "das Gebiet",
      "der Grüngürtel"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Statistik",
     "items": [
      "die Umfrage"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Deutschland",
     "items": [
      "das Bundesland"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "gleichzeitig",
      "nacheinander"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Bewertung",
     "items": [
      "beliebt",
      "am ehesten"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "die Alternative"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

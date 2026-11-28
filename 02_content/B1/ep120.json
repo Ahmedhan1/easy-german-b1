@@ -542,7 +542,9 @@
     "t": 41
    },
    "example_new": "Hast du Bock auf ein Eis?",
-   "note": "= Lust haben auf; null Bock = überhaupt keine Lust"
+   "note": "= Lust haben auf; null Bock = überhaupt keine Lust",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -558,7 +560,9 @@
     "t": 15
    },
    "example_new": "Die Bedeutung hat sich auf andere Wörter übertragen.",
-   "forms": "überträgt sich – hat sich übertragen"
+   "forms": "überträgt sich – hat sich übertragen",
+   "icon": "transfer",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -620,7 +624,9 @@
     "text": "Die Deutschen sind doch meist sehr reserviert.",
     "t": 98
    },
-   "example_new": "Er ist am Anfang immer ein bisschen reserviert."
+   "example_new": "Er ist am Anfang immer ein bisschen reserviert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -635,7 +641,9 @@
     "text": "dann sagt man einfach „na ja“",
     "t": 132
    },
-   "example_new": "Wie war der Film? – Na ja …"
+   "example_new": "Wie war der Film? – Na ja …",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -651,7 +659,9 @@
     "t": 132
    },
    "example_new": "Ich will mich noch nicht festlegen.",
-   "forms": "legt sich fest – hat sich festgelegt"
+   "forms": "legt sich fest – hat sich festgelegt",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -667,7 +677,9 @@
     "t": 132
    },
    "example_new": "Er relativiert seine Kritik.",
-   "forms": "relativiert – hat relativiert"
+   "forms": "relativiert – hat relativiert",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -683,7 +695,9 @@
     "t": 178
    },
    "example_new": "Bis morgen! – Ich freue mich!",
-   "note": "sich freuen auf + Akk."
+   "note": "sich freuen auf + Akk.",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -698,7 +712,9 @@
     "text": "Was geht ab ist umgangssprachlich",
     "t": 211
    },
-   "example_new": "Hey, was geht ab?"
+   "example_new": "Hey, was geht ab?",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -713,7 +729,9 @@
     "text": "dass dieser Ausdruck nicht von allen Altersgruppen benutzt wird",
     "t": 211
    },
-   "example_new": "Die App ist für alle Altersgruppen."
+   "example_new": "Die App ist für alle Altersgruppen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -743,7 +761,9 @@
     "text": "Na klar ist allerdings vielleicht noch ein bisschen geläufiger",
     "t": 247
    },
-   "example_new": "Dieses Wort ist nicht sehr geläufig."
+   "example_new": "Dieses Wort ist nicht sehr geläufig.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -758,7 +778,9 @@
     "text": "ist „geht so“ oder „es geht“",
     "t": 297
    },
-   "example_new": "Wie war die Prüfung? – Geht so."
+   "example_new": "Wie war die Prüfung? – Geht so.",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -773,7 +795,9 @@
     "text": "benutzt man im Deutschen gerne den Ausdruck „keine Ahnung“",
     "t": 401
    },
-   "example_new": "Wo ist mein Schlüssel? – Keine Ahnung."
+   "example_new": "Wo ist mein Schlüssel? – Keine Ahnung.",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -789,7 +813,9 @@
     "t": 449
    },
    "example_new": "Fragen werden oft nach oben intoniert.",
-   "forms": "intoniert – hat intoniert"
+   "forms": "intoniert – hat intoniert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -804,7 +830,9 @@
     "text": "Wenn man im Deutschen Missverständnisse oder Probleme vermeiden möchte",
     "t": 497
    },
-   "example_new": "Das war ein Missverständnis."
+   "example_new": "Das war ein Missverständnis.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -820,7 +848,9 @@
     "t": 497
    },
    "example_new": "Jemand hat mich in der U-Bahn angerempelt.",
-   "forms": "rempelt an – hat angerempelt"
+   "forms": "rempelt an – hat angerempelt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -835,7 +865,9 @@
     "text": "Ein anderer Ausdruck wäre „alles gut“.",
     "t": 497
    },
-   "example_new": "Entschuldigung! – Alles gut."
+   "example_new": "Entschuldigung! – Alles gut.",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -850,7 +882,9 @@
     "text": "Passt schon wird verwendet, wenn man sagen möchte: Das ist schon okay",
     "t": 533
    },
-   "example_new": "Du schuldest mir noch 50 Cent. – Passt schon."
+   "example_new": "Du schuldest mir noch 50 Cent. – Passt schon.",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -865,7 +899,9 @@
     "text": "Mach dir keine Umstände.",
     "t": 552
    },
-   "example_new": "Machen Sie sich keine Umstände!"
+   "example_new": "Machen Sie sich keine Umstände!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -881,7 +917,9 @@
     "t": 574
    },
    "example_new": "Kannst du mir dein Fahrrad leihen?",
-   "forms": "leiht – lieh – hat geliehen"
+   "forms": "leiht – lieh – hat geliehen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -896,7 +934,9 @@
     "text": "Ein sehr typisch deutscher Ausdruck der Verwunderung ist „ach“.",
     "t": 593
    },
-   "example_new": "Zu meiner Verwunderung war niemand da."
+   "example_new": "Zu meiner Verwunderung war niemand da.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -911,7 +951,9 @@
     "text": "wenn man erstaunt ist",
     "t": 593
    },
-   "example_new": "Ich war erstaunt, wie gut er Deutsch spricht."
+   "example_new": "Ich war erstaunt, wie gut er Deutsch spricht.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -942,7 +984,9 @@
     "text": "wird auch das Wort laufen oft im übertragenen Sinne verwendet",
     "t": 668
    },
-   "example_new": "Das ist im übertragenen Sinne gemeint."
+   "example_new": "Das ist im übertragenen Sinne gemeint.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -957,7 +1001,9 @@
     "text": "antworten mit „Läuft“",
     "t": 695
    },
-   "example_new": "Wie läuft's im neuen Job? – Läuft!"
+   "example_new": "Wie läuft's im neuen Job? – Läuft!",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v29",
@@ -972,7 +1018,9 @@
     "text": "sagt man im Deutschen „Mach's gut“",
     "t": 723
    },
-   "example_new": "Mach's gut und bis bald!"
+   "example_new": "Mach's gut und bis bald!",
+   "icon": "hand-stop",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -987,7 +1035,8 @@
      "Bock haben auf",
      "die Ablehnung",
      "doch: widersprechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Unsicher und höflich",
@@ -1000,7 +1049,8 @@
      "Alles gut.",
      "Passt schon.",
      "sich Umstände machen"
-    ]
+    ],
+    "icon": "check"
    },
    {
     "label": "Begrüßen und Verabschieden",
@@ -1009,7 +1059,8 @@
      "Wie läuft's? – Läuft.",
      "Ich freue mich.",
      "Mach's gut!"
-    ]
+    ],
+    "icon": "hand-stop"
    },
    {
     "label": "Sprache und Gefühle",
@@ -1025,7 +1076,8 @@
      "reserviert",
      "anrempeln",
      "leihen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

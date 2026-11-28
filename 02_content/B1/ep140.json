@@ -901,7 +901,9 @@
     "text": "es ist eine Altbauwohnung",
     "t": 96
    },
-   "example_new": "Altbauwohnungen haben hohe Decken."
+   "example_new": "Altbauwohnungen haben hohe Decken.",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1070,7 +1072,9 @@
     "text": "viele Fenster, viele Pflanzen",
     "t": 229
    },
-   "example_new": "Ich habe viele Pflanzen auf dem Balkon."
+   "example_new": "Ich habe viele Pflanzen auf dem Balkon.",
+   "icon": "plant",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1163,7 +1167,9 @@
     "text": "So ein typischer Berliner Schnitt",
     "t": 373
    },
-   "example_new": "Die Wohnung hat einen guten Schnitt."
+   "example_new": "Die Wohnung hat einen guten Schnitt.",
+   "icon": "layout",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1236,7 +1242,8 @@
      "die Dreiraumwohnung",
      "der Schnitt",
      "der Stuck"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einrichtung",
@@ -1246,31 +1253,36 @@
      "die Pflanze",
      "puristisch",
      "einrichten"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Bewertung",
     "items": [
      "der Charme"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Denken",
     "items": [
      "sich festlegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "zustimmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Natur",
     "items": [
      "ins Grüne"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

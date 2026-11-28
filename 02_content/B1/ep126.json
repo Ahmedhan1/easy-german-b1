@@ -631,7 +631,9 @@
     "text": "weil ich die Decke dann immer so kuschelig finde",
     "t": 56
    },
-   "example_new": "Das Sofa ist sehr kuschelig."
+   "example_new": "Das Sofa ist sehr kuschelig.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -646,7 +648,9 @@
     "text": "Das Kissen ist so weich",
     "t": 56
    },
-   "example_new": "Ich brauche ein zweites Kissen."
+   "example_new": "Ich brauche ein zweites Kissen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -662,7 +666,9 @@
     "t": 75
    },
    "example_new": "Ich fühle mich schuldig, wenn ich nicht trainiere.",
-   "note": "die Schuld, das Schuldgefühl"
+   "note": "die Schuld, das Schuldgefühl",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -677,7 +683,9 @@
     "text": "Aber es ist entspannt.",
     "t": 95
    },
-   "example_new": "Der Abend war sehr entspannt."
+   "example_new": "Der Abend war sehr entspannt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -724,7 +732,9 @@
     "text": "weil man immer so hört, dass andere so produktiv sind",
     "t": 105
    },
-   "example_new": "Morgens bin ich am produktivsten."
+   "example_new": "Morgens bin ich am produktivsten.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -786,7 +796,9 @@
     "t": 160
    },
    "example_new": "Vor Prüfungen bin ich unruhig.",
-   "note": "hibbelig (ugs.) = nervös, zappelig"
+   "note": "hibbelig (ugs.) = nervös, zappelig",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -801,7 +813,9 @@
     "text": "Ich gebe zu viel Geld aus.",
     "t": 187
    },
-   "example_new": "Wie viel Geld gibst du für Essen aus?"
+   "example_new": "Wie viel Geld gibst du für Essen aus?",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -817,7 +831,9 @@
     "t": 206
    },
    "example_new": "Ich schreibe alle Ausgaben auf.",
-   "note": "Gegenteil: die Einnahmen"
+   "note": "Gegenteil: die Einnahmen",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -847,7 +863,9 @@
     "text": "wie viel Geld gibst du dann im Monat für Klamotten aus, so im Schnitt?",
     "t": 219
    },
-   "example_new": "Im Schnitt schlafe ich sieben Stunden."
+   "example_new": "Im Schnitt schlafe ich sieben Stunden.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -863,7 +881,9 @@
     "t": 227
    },
    "example_new": "Ich muss meinen Kaffeekonsum runterschrauben.",
-   "forms": "schraubt runter – hat runtergeschraubt"
+   "forms": "schraubt runter – hat runtergeschraubt",
+   "icon": "cut",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -895,7 +915,9 @@
     "t": 304
    },
    "example_new": "Was für ein Zufall!",
-   "note": "zufällig"
+   "note": "zufällig",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -911,7 +933,9 @@
     "t": 304
    },
    "example_new": "Ich bereue nichts.",
-   "forms": "bereut – hat bereut"
+   "forms": "bereut – hat bereut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -926,7 +950,9 @@
     "text": "Die Klassiker sind Süßigkeiten",
     "t": 321
    },
-   "example_new": "Kinder lieben Süßigkeiten."
+   "example_new": "Kinder lieben Süßigkeiten.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -942,7 +968,9 @@
     "t": 345
    },
    "example_new": "Vor dem Auftritt spüre ich Nervosität.",
-   "note": "nervös"
+   "note": "nervös",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -972,7 +1000,9 @@
     "text": "Es fällt mir schwer, davon Abstand zu nehmen.",
     "t": 400
    },
-   "example_new": "Ich nehme Abstand von diesem Plan."
+   "example_new": "Ich nehme Abstand von diesem Plan.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1004,7 +1034,9 @@
     "t": 449
    },
    "example_new": "Du musst dich nicht schämen.",
-   "forms": "schämt sich – hat sich geschämt"
+   "forms": "schämt sich – hat sich geschämt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1035,7 +1067,8 @@
      "die Prokrastination",
      "Abstand nehmen von",
      "aufhören"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -1043,7 +1076,8 @@
      "kuschelig",
      "das Kissen",
      "der Zufall"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gefühle",
@@ -1054,32 +1088,37 @@
      "bereuen",
      "die Nervosität",
      "sich schämen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Ziele",
     "items": [
      "erreichen",
      "mithalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "produktiv"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Charakter",
     "items": [
      "faul"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "guttun"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1087,26 +1126,30 @@
      "Geld ausgeben",
      "die Ausgaben",
      "im Schnitt"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Bewertung",
     "items": [
      "nötig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Umwelt",
     "items": [
      "achten auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Essen",
     "items": [
      "die Süßigkeiten",
      "das/der Lakritz"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    }
   ]
  },

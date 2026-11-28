@@ -554,7 +554,9 @@
     "text": "Wir haben eine Nachricht bekommen",
     "t": 0
    },
-   "example_new": "Ich schicke dir eine Nachricht."
+   "example_new": "Ich schicke dir eine Nachricht.",
+   "icon": "message",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -707,7 +709,9 @@
     "t": 139
    },
    "example_new": "Kannst du kurz meine Tasche halten?",
-   "forms": "hält – hielt – hat gehalten"
+   "forms": "hält – hielt – hat gehalten",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -798,7 +802,9 @@
     "text": "hier sieht es schon wieder aus wie Kraut und Rüben",
     "t": 464
    },
-   "example_new": "In seinem Zimmer sieht es aus wie Kraut und Rüben."
+   "example_new": "In seinem Zimmer sieht es aus wie Kraut und Rüben.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -814,7 +820,9 @@
     "t": 470
    },
    "example_new": "Räum bitte dein Zimmer auf!",
-   "forms": "räumt auf – hat aufgeräumt"
+   "forms": "räumt auf – hat aufgeräumt",
+   "icon": "box",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -859,7 +867,9 @@
     "text": "Es regnet in Strömen.",
     "t": 546
    },
-   "example_new": "Draußen regnet es in Strömen."
+   "example_new": "Draußen regnet es in Strömen.",
+   "icon": "cloud-rain",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -890,7 +900,9 @@
     "t": 562
    },
    "example_new": "Kannst du die Batterie austauschen?",
-   "forms": "tauscht aus – hat ausgetauscht"
+   "forms": "tauscht aus – hat ausgetauscht",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -932,7 +944,8 @@
      "die Nachricht",
      "ankündigen",
      "das Missverständnis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -941,13 +954,15 @@
      "verwechseln",
      "der Muttersprachler",
      "austauschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "auffallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Grammatik",
@@ -956,65 +971,75 @@
      "das Pronomen",
      "der Vergleich",
      "die Konsequenz"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Kochen",
     "items": [
      "das Rezept",
      "ziehen lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "minimalistisch",
      "genial"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Alltag",
     "items": [
      "halten"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Medien",
     "items": [
      "der Ton"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Vergleiche",
     "items": [
      "genauso",
      "identisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "gemeinsam"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Haushalt",
     "items": [
      "Kraut und Rüben",
      "aufräumen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Wetter",
     "items": [
      "in Strömen regnen"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Lernen",
     "items": [
      "die Zusammenfassung"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

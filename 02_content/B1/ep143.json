@@ -503,7 +503,9 @@
     "t": 48
    },
    "example_new": "Keine Sorge, das kriegen wir hin.",
-   "forms": "kriegt hin – hat hingekriegt"
+   "forms": "kriegt hin – hat hingekriegt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -551,7 +553,9 @@
     "text": "sondern auch mit ihm Gassi gehen",
     "t": 53
    },
-   "example_new": "Ich gehe dreimal am Tag Gassi."
+   "example_new": "Ich gehe dreimal am Tag Gassi.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -566,7 +570,9 @@
     "text": "Das schaffen wir zeitlich nicht.",
     "t": 53
    },
-   "example_new": "Zeitlich passt es mir nicht."
+   "example_new": "Zeitlich passt es mir nicht.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -597,7 +603,9 @@
     "text": "sondern auch regelmäßig mit ihm Gassi gehen",
     "t": 63
    },
-   "example_new": "Ich gehe regelmäßig schwimmen."
+   "example_new": "Ich gehe regelmäßig schwimmen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -704,7 +712,9 @@
     "text": "bilden wir einen Gegensatz",
     "t": 213
    },
-   "example_new": "Im Gegensatz zu dir mag ich Katzen."
+   "example_new": "Im Gegensatz zu dir mag ich Katzen.",
+   "icon": "contrast",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -871,13 +881,15 @@
      "die Einschränkung",
      "die Handlung",
      "die Steigerung"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Alltag",
     "items": [
      "hinkriegen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Denken",
@@ -889,7 +901,8 @@
      "der Einfluss",
      "parallel",
      "abhängig von"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tiere",
@@ -898,50 +911,58 @@
      "Gassi gehen",
      "adoptieren",
      "das Futter"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "zeitlich",
      "regelmäßig"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "widersprechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Leben",
     "items": [
      "die Verantwortung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "die Aufmerksamkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "verrückt"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Technik",
     "items": [
      "virtuell"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "einbauen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -783,7 +783,9 @@
     "text": "Und eine Respektsperson.",
     "t": 52
    },
-   "example_new": "Für Kinder ist der Lehrer eine Respektsperson."
+   "example_new": "Für Kinder ist der Lehrer eine Respektsperson.",
+   "icon": "command",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -954,7 +956,9 @@
     "text": "das mache ich total nach dem Gefühl",
     "t": 303
    },
-   "example_new": "Ich koche nach Gefühl."
+   "example_new": "Ich koche nach Gefühl.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -985,7 +989,9 @@
     "text": "Hattet ihr schon mal eine unangenehme Situation",
     "t": 310
    },
-   "example_new": "Die Frage war mir unangenehm."
+   "example_new": "Die Frage war mir unangenehm.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1015,7 +1021,9 @@
     "text": "Also ganz allmählich.",
     "t": 418
    },
-   "example_new": "Es wird allmählich dunkel."
+   "example_new": "Es wird allmählich dunkel.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1047,7 +1055,9 @@
     "t": 491
    },
    "example_new": "Sie hat viel Sympathie für ihn.",
-   "note": "sympathisch = likeable"
+   "note": "sympathisch = likeable",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1062,7 +1072,9 @@
     "text": "Und da hat die Oma aber explizit Sie gesagt",
     "t": 541
    },
-   "example_new": "Sie hat es explizit verboten."
+   "example_new": "Sie hat es explizit verboten.",
+   "icon": "explicit",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1077,7 +1089,9 @@
     "text": "Da ist man immer auf der sicheren Seite.",
     "t": 604
    },
-   "example_new": "Mit einem Schirm bist du auf der sicheren Seite."
+   "example_new": "Mit einem Schirm bist du auf der sicheren Seite.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1092,7 +1106,9 @@
     "text": "im Deutschen ist es einfach so eine Gefühlssache",
     "t": 656
    },
-   "example_new": "Das ist reine Gefühlssache."
+   "example_new": "Das ist reine Gefühlssache.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1139,51 +1155,59 @@
      "respektlos",
      "anbieten",
      "auf der sicheren Seite sein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konflikt",
     "items": [
      "die Beleidigung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "gelten als",
      "selbstverständlich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kommunikation",
     "items": [
      "aushandeln",
      "explizit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "sparsam"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Eindruck",
     "items": [
      "das Auftreten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "der/die Vorgesetzte"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Studium",
     "items": [
      "der Kommilitone"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
@@ -1191,13 +1215,15 @@
      "sich anpassen",
      "nach Gefühl",
      "neigen zu"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reaktion",
     "items": [
      "egal / wurscht"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gefühle",
@@ -1205,37 +1231,43 @@
      "unangenehm",
      "die Sympathie",
      "die Gefühlssache"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Sprache",
     "items": [
      "kontextabhängig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "allmählich"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Lernen",
     "items": [
      "vermitteln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Redewendungen",
     "items": [
      "Pi mal Daumen"
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Leben",
     "items": [
      "aufwachsen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

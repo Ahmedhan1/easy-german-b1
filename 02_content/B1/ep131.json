@@ -781,7 +781,9 @@
     "text": "und ich bin verärgert",
     "t": 38
    },
-   "example_new": "Der Kunde war sehr verärgert."
+   "example_new": "Der Kunde war sehr verärgert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -827,7 +829,9 @@
     "text": "weil eine Frau mit Kinderwagen vor mir war",
     "t": 84
    },
-   "example_new": "Mit dem Kinderwagen ist die Treppe schwierig."
+   "example_new": "Mit dem Kinderwagen ist die Treppe schwierig.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -858,7 +862,9 @@
     "text": "da sind gerade Bauarbeiten",
     "t": 96
    },
-   "example_new": "Wegen Bauarbeiten fährt die S-Bahn nicht."
+   "example_new": "Wegen Bauarbeiten fährt die S-Bahn nicht.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -873,7 +879,9 @@
     "text": "Ich konnte da gar nichts dafür",
     "t": 96
    },
-   "example_new": "Ich kann nichts dafür, dass es regnet!"
+   "example_new": "Ich kann nichts dafür, dass es regnet!",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -889,7 +897,9 @@
     "t": 113
    },
    "example_new": "Der Unterricht fällt heute aus.",
-   "forms": "fällt aus – ist ausgefallen"
+   "forms": "fällt aus – ist ausgefallen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -904,7 +914,9 @@
     "text": "Wir brauchten die ganz dringend.",
     "t": 129
    },
-   "example_new": "Ich muss dringend telefonieren."
+   "example_new": "Ich muss dringend telefonieren.",
+   "icon": "urgent",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -935,7 +947,9 @@
     "text": "Nächstes Mal sind wir gründlicher.",
     "t": 141
    },
-   "example_new": "Sie putzt sehr gründlich."
+   "example_new": "Sie putzt sehr gründlich.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -950,7 +964,9 @@
     "text": "Wir geben uns ganz viel Mühe",
     "t": 141
    },
-   "example_new": "Gib dir mehr Mühe!"
+   "example_new": "Gib dir mehr Mühe!",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -965,7 +981,9 @@
     "text": "das wäre ein möglicher neuer Auftraggeber für uns",
     "t": 145
    },
-   "example_new": "Der Auftraggeber ist zufrieden."
+   "example_new": "Der Auftraggeber ist zufrieden.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -980,7 +998,9 @@
     "text": "nicht mehr rückgängig machen",
     "t": 176
    },
-   "example_new": "Das kann man nicht rückgängig machen."
+   "example_new": "Das kann man nicht rückgängig machen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -996,7 +1016,9 @@
     "t": 198
    },
    "example_new": "Bleib stehen!",
-   "forms": "bleibt stehen – ist stehen geblieben"
+   "forms": "bleibt stehen – ist stehen geblieben",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1028,7 +1050,9 @@
     "text": "dass du das nicht mal ernst nimmst",
     "t": 219
    },
-   "example_new": "Nimm das bitte ernst!"
+   "example_new": "Nimm das bitte ernst!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1059,7 +1083,9 @@
     "t": 367
    },
    "example_new": "Sie pflegt ihre kranke Mutter.",
-   "forms": "pflegt – hat gepflegt"
+   "forms": "pflegt – hat gepflegt",
+   "icon": "nurse",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1075,7 +1101,9 @@
     "t": 367
    },
    "example_new": "Bis Freitag müsst ihr die Arbeit abgeben.",
-   "forms": "gibt ab – hat abgegeben"
+   "forms": "gibt ab – hat abgegeben",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1090,7 +1118,9 @@
     "text": "Ich bin schon verabredet, leider.",
     "t": 427
    },
-   "example_new": "Heute Abend bin ich verabredet."
+   "example_new": "Heute Abend bin ich verabredet.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1106,7 +1136,9 @@
     "t": 480
    },
    "example_new": "Man sollte Arbeit und Privates nicht vermischen.",
-   "forms": "vermischt – hat vermischt"
+   "forms": "vermischt – hat vermischt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1121,7 +1153,9 @@
     "text": "ich war auch ein bisschen beschämt",
     "t": 559
    },
-   "example_new": "Sie sah beschämt zu Boden."
+   "example_new": "Sie sah beschämt zu Boden.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1136,7 +1170,9 @@
     "text": "die beste Ausrede, die ihr parat habt",
     "t": 579
    },
-   "example_new": "Er hat immer eine Antwort parat."
+   "example_new": "Er hat immer eine Antwort parat.",
+   "icon": "hand-grab",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1146,19 +1182,22 @@
     "label": "Theater",
     "items": [
      "improvisieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "ungewohnt"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Charakter",
     "items": [
      "fies"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausreden",
@@ -1167,60 +1206,69 @@
      "verpennen",
      "verabredet sein",
      "parat haben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "verärgert",
      "beschämt"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Tiere",
     "items": [
      "fressen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "erreichbar",
      "ernst nehmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "der Kinderwagen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Entschuldigung",
     "items": [
      "wiedergutmachen",
      "nichts dafür können"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "die Bauarbeiten",
      "ausfallen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Zeit",
     "items": [
      "dringend",
      "stehen bleiben"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Konflikt",
     "items": [
      "ausbaden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1230,25 +1278,29 @@
      "der Auftraggeber",
      "abgeben",
      "vermischen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Handeln",
     "items": [
      "rückgängig machen"
-    ]
+    ],
+    "icon": "hammer"
    },
    {
     "label": "Technik",
     "items": [
      "der Ausfall"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "pflegen"
-    ]
+    ],
+    "icon": "users"
    }
   ]
  },

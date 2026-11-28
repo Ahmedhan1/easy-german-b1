@@ -984,7 +984,9 @@
     "text": "und du hast heute die Ehre, mit Janusch ein neues philosophisches Thema anzugehen",
     "t": 8
    },
-   "example_new": "Ich habe die Ehre, Sie zu begrüßen."
+   "example_new": "Ich habe die Ehre, Sie zu begrüßen.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -999,7 +1001,9 @@
     "text": "ein neues philosophisches Thema anzugehen",
     "t": 8
    },
-   "example_new": "Lass uns das Problem gemeinsam angehen."
+   "example_new": "Lass uns das Problem gemeinsam angehen.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -1014,7 +1018,9 @@
     "text": "Da bin ich sehr gespannt auf die Antworten",
     "t": 29
    },
-   "example_new": "Ich bin gespannt auf den Film."
+   "example_new": "Ich bin gespannt auf den Film.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -1045,7 +1051,9 @@
     "text": "Ich koche gerne, aber ich bin nicht so geduldig.",
     "t": 54
    },
-   "example_new": "Sei geduldig, das Essen ist gleich fertig."
+   "example_new": "Sei geduldig, das Essen ist gleich fertig.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1076,7 +1084,9 @@
     "t": 63
    },
    "example_new": "Auf die Nudeln kommt geriebener Käse.",
-   "note": "reiben – rieb – gerieben"
+   "note": "reiben – rieb – gerieben",
+   "icon": "cheese",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1091,7 +1101,9 @@
     "text": "ich koche gerne Eintöpfe oder verschiedene Suppen",
     "t": 76
    },
-   "example_new": "Im Winter koche ich gern Eintopf."
+   "example_new": "Im Winter koche ich gern Eintopf.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1121,7 +1133,9 @@
     "text": "Ich koche mir so einen Früchte-Getreidebrei.",
     "t": 104
    },
-   "example_new": "Babys essen viel Brei."
+   "example_new": "Babys essen viel Brei.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1136,7 +1150,9 @@
     "text": "aber dann ist doch auch hier und da mit Tiefkühlware dabei",
     "t": 134
    },
-   "example_new": "Tiefkühlware muss kalt bleiben."
+   "example_new": "Tiefkühlware muss kalt bleiben.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1183,7 +1199,9 @@
     "text": "Also, ich esse auch gerne Rohkost.",
     "t": 183
    },
-   "example_new": "Als Snack gibt es Rohkost mit Dip."
+   "example_new": "Als Snack gibt es Rohkost mit Dip.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1198,7 +1216,9 @@
     "text": "gehe ich halt sehr viel auswärts essen",
     "t": 198
    },
-   "example_new": "Am Freitag essen wir oft auswärts."
+   "example_new": "Am Freitag essen wir oft auswärts.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1214,7 +1234,9 @@
     "t": 232
    },
    "example_new": "Das Menü hat vier Gänge.",
-   "note": "Vorspeise – Hauptgericht – Nachtisch"
+   "note": "Vorspeise – Hauptgericht – Nachtisch",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1245,7 +1267,9 @@
     "text": "also einfach Pellkartoffeln mit Quark",
     "t": 275
    },
-   "example_new": "Pellkartoffeln mit Quark sind ein Klassiker."
+   "example_new": "Pellkartoffeln mit Quark sind ein Klassiker.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1341,7 +1365,9 @@
     "t": 438
    },
    "example_new": "Das Schnitzel wird paniert.",
-   "forms": "paniert – hat paniert"
+   "forms": "paniert – hat paniert",
+   "icon": "bread",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1403,7 +1429,9 @@
     "t": 580
    },
    "example_new": "Das Ergebnis ist ermutigend.",
-   "note": "ermutigen"
+   "note": "ermutigen",
+   "icon": "hand-grab",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1422,7 +1450,8 @@
      "panieren",
      "braten",
      "der Ofen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gerichte und Mahlzeiten",
@@ -1434,7 +1463,8 @@
      "die Tiefkühlware",
      "die Rohkost",
      "auswärts essen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Ernährung und Kultur",
@@ -1445,7 +1475,8 @@
      "die Prägung",
      "das Ritual",
      "die Muße"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1455,7 +1486,8 @@
      "gespannt sein auf",
      "geduldig",
      "ermutigend"
-    ]
+    ],
+    "icon": "hand-grab"
    }
   ]
  },

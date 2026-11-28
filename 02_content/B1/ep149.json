@@ -522,7 +522,9 @@
     "text": "Ich bin gespannt, was die Studenten sagen.",
     "t": 0
    },
-   "example_new": "Ich bin gespannt auf den Film."
+   "example_new": "Ich bin gespannt auf den Film.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -537,7 +539,9 @@
     "text": "Gemütlichkeit.",
     "t": 20
    },
-   "example_new": "Im Winter mag ich die Gemütlichkeit."
+   "example_new": "Im Winter mag ich die Gemütlichkeit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -568,7 +572,9 @@
     "text": "dann ist eine Umgebung besonders freundlich",
     "t": 24
    },
-   "example_new": "Die Umgebung ist sehr ruhig."
+   "example_new": "Die Umgebung ist sehr ruhig.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -599,7 +605,9 @@
     "text": "aber meistens ist es auch die soziale Atmosphäre",
     "t": 24
    },
-   "example_new": "Die Atmosphäre im Team ist super."
+   "example_new": "Die Atmosphäre im Team ist super.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -614,7 +622,9 @@
     "text": "Hundemüde.",
     "t": 68
    },
-   "example_new": "Nach der Arbeit bin ich hundemüde."
+   "example_new": "Nach der Arbeit bin ich hundemüde.",
+   "icon": "dog",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -644,7 +654,9 @@
     "text": "Ich würde sagen „Schmetterling“",
     "t": 92
    },
-   "example_new": "Im Garten fliegt ein Schmetterling."
+   "example_new": "Im Garten fliegt ein Schmetterling.",
+   "icon": "butterfly",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -675,7 +687,9 @@
     "text": "Es gibt so viele Witze im Internet",
     "t": 115
    },
-   "example_new": "Erzähl mal einen Witz!"
+   "example_new": "Erzähl mal einen Witz!",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -722,7 +736,9 @@
     "text": "Mein Lieblingswort ist „verblüfft“.",
     "t": 151
    },
-   "example_new": "Ich war total verblüfft."
+   "example_new": "Ich war total verblüfft.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -844,7 +860,9 @@
     "text": "aus jeder Situation das Beste machen",
     "t": 262
    },
-   "example_new": "Wir machen das Beste daraus."
+   "example_new": "Wir machen das Beste daraus.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -876,7 +894,9 @@
     "t": 287
    },
    "example_new": "Hat alles geklappt?",
-   "forms": "klappt – hat geklappt"
+   "forms": "klappt – hat geklappt",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -893,7 +913,8 @@
      "aussprechen",
      "das Kompositum",
      "der Muttersprachler"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -903,38 +924,44 @@
      "die Atmosphäre",
      "hundemüde",
      "verblüfft"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Orte",
     "items": [
      "die Umgebung"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Handlungen",
     "items": [
      "beitragen zu"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Natur",
     "items": [
      "der Schmetterling",
      "das Eichhörnchen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Witz"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Kommunikation",
     "items": [
      "beantworten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -943,19 +970,22 @@
      "pessimistisch",
      "das Beste aus etwas machen",
      "sich arrangieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
     "items": [
      "schiefgehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "klappen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

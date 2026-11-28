@@ -490,7 +490,9 @@
     "text": "Ich bin überhaupt nicht motiviert.",
     "t": 45
    },
-   "example_new": "Das gefällt mir überhaupt nicht."
+   "example_new": "Das gefällt mir überhaupt nicht.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -505,7 +507,9 @@
     "text": "Eine Alternative zu „überhaupt nicht“ ist „gar nicht“.",
     "t": 57
    },
-   "example_new": "Ich bin gar nicht müde."
+   "example_new": "Ich bin gar nicht müde.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -520,7 +524,9 @@
     "text": "Ich bin überhaupt nicht motiviert.",
     "t": 45
    },
-   "example_new": "Heute bin ich sehr motiviert."
+   "example_new": "Heute bin ich sehr motiviert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -566,7 +572,9 @@
     "text": "auf einer Skala von sehr negativ bis sehr positiv",
     "t": 83
    },
-   "example_new": "Auf einer Skala von 1 bis 10 …"
+   "example_new": "Auf einer Skala von 1 bis 10 …",
+   "icon": "scale",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -581,7 +589,9 @@
     "text": "ich fahre jetzt in ein Einrichtungsgeschäft",
     "t": 100
    },
-   "example_new": "Im Einrichtungsgeschäft gibt es schöne Lampen."
+   "example_new": "Im Einrichtungsgeschäft gibt es schöne Lampen.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -627,7 +637,9 @@
     "text": "Das passt mir gerade nicht so gut.",
     "t": 108
    },
-   "example_new": "Der Film war nicht so gut."
+   "example_new": "Der Film war nicht so gut.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -642,7 +654,9 @@
     "text": "Eine Alternative dazu ist „nicht besonders“.",
     "t": 123
    },
-   "example_new": "Das Essen war nicht besonders gut."
+   "example_new": "Das Essen war nicht besonders gut.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -763,7 +777,9 @@
     "text": "Ich bin begeistert",
     "t": 297
    },
-   "example_new": "Die Kinder sind begeistert."
+   "example_new": "Die Kinder sind begeistert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -825,7 +841,8 @@
      "verneinend",
      "der Bereich",
      "die Stufe"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Kommunikation",
@@ -833,7 +850,8 @@
      "ausdrücken",
      "die Aussage",
      "die Zustimmung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gradadverbien",
@@ -845,50 +863,58 @@
      "ziemlich",
      "total",
      "wahnsinnig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gefühle",
     "items": [
      "motiviert",
      "begeistert"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Einkaufen",
     "items": [
      "das Einrichtungsgeschäft"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Einrichtung",
     "items": [
      "das Kissen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Termine",
     "items": [
      "passen + Dat."
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "formell"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "genial"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Lernen",
     "items": [
      "zusammenfassen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

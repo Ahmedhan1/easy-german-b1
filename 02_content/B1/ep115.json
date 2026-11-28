@@ -858,7 +858,9 @@
     "text": "Janusch, du warst diese Woche unterwegs.",
     "t": 1
    },
-   "example_new": "Ich bin viel beruflich unterwegs."
+   "example_new": "Ich bin viel beruflich unterwegs.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -888,7 +890,9 @@
     "text": "Gefühlt 28.",
     "t": 42
    },
-   "example_new": "Ich habe gefühlt zehn Stunden gewartet."
+   "example_new": "Ich habe gefühlt zehn Stunden gewartet.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -936,7 +940,9 @@
     "text": "Man kann tun und lassen, was man will, im Prinzip.",
     "t": 135
    },
-   "example_new": "Im Urlaub kann ich tun und lassen, was ich will."
+   "example_new": "Im Urlaub kann ich tun und lassen, was ich will.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -966,7 +972,9 @@
     "text": "Dass man manche inneren Konflikte, innere Kämpfe, oder auch mit der Außenwelt",
     "t": 169
    },
-   "example_new": "Wir lösen den Konflikt zusammen."
+   "example_new": "Wir lösen den Konflikt zusammen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1013,7 +1021,9 @@
     "text": "Ich bin schon eine Weile 25 jetzt",
     "t": 226
    },
-   "example_new": "Das dauert noch eine Weile."
+   "example_new": "Das dauert noch eine Weile.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1029,7 +1039,9 @@
     "t": 226
    },
    "example_new": "Ich habe nichts gemerkt.",
-   "forms": "merkt – hat gemerkt"
+   "forms": "merkt – hat gemerkt",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1045,7 +1057,9 @@
     "t": 236
    },
    "example_new": "Was unternehmen wir am Wochenende?",
-   "forms": "unternimmt – unternahm – hat unternommen"
+   "forms": "unternimmt – unternahm – hat unternommen",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1060,7 +1074,9 @@
     "text": "Ist der Körper wichtiger oder der Geist?",
     "t": 236
    },
-   "example_new": "Ein gesunder Geist in einem gesunden Körper."
+   "example_new": "Ein gesunder Geist in einem gesunden Körper.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1092,7 +1108,9 @@
     "t": 275
    },
    "example_new": "Das Leben hält viele Überraschungen bereit.",
-   "forms": "hält bereit – hat bereitgehalten"
+   "forms": "hält bereit – hat bereitgehalten",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1107,7 +1125,9 @@
     "text": "es wird immer nur besser, habe ich den Eindruck",
     "t": 289
    },
-   "example_new": "Ich habe den Eindruck, dass du müde bist."
+   "example_new": "Ich habe den Eindruck, dass du müde bist.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1123,7 +1143,9 @@
     "t": 297
    },
    "example_new": "Lehn dich zurück und entspann dich!",
-   "forms": "lehnt sich zurück – hat sich zurückgelehnt"
+   "forms": "lehnt sich zurück – hat sich zurückgelehnt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1171,7 +1193,9 @@
    },
    "example_new": "Viele fürchten das Alter.",
    "forms": "fürchtet – hat gefürchtet",
-   "note": "die Furcht; sich fürchten vor"
+   "note": "die Furcht; sich fürchten vor",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1186,7 +1210,9 @@
     "text": "Du siehst das gelassen?",
     "t": 333
    },
-   "example_new": "Ich sehe das ganz gelassen."
+   "example_new": "Ich sehe das ganz gelassen.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1216,7 +1242,9 @@
     "text": "wenn das etwas ist, was mich lebendig macht",
     "t": 378
    },
-   "example_new": "Die Stadt ist sehr lebendig."
+   "example_new": "Die Stadt ist sehr lebendig.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1232,7 +1260,9 @@
     "t": 424
    },
    "example_new": "In meiner Wohnung fühle ich mich wohl.",
-   "forms": "fühlt sich wohl – hat sich wohlgefühlt"
+   "forms": "fühlt sich wohl – hat sich wohlgefühlt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1263,7 +1293,9 @@
     "text": "Und auch das Umfeld ist nicht so seriös",
     "t": 444
    },
-   "example_new": "In meinem Umfeld haben alle Kinder."
+   "example_new": "In meinem Umfeld haben alle Kinder.",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1294,7 +1326,8 @@
      "berufstätig",
      "sorgen für",
      "ewig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle und Einstellungen",
@@ -1307,7 +1340,8 @@
      "sich wohlfühlen",
      "den Eindruck haben",
      "sich zurücklehnen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kommunikation und Verhalten",
@@ -1319,7 +1353,8 @@
      "raten",
      "sich benehmen",
      "das Umfeld"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1331,7 +1366,8 @@
      "unternehmen",
      "der Geist",
      "bereithalten"
-    ]
+    ],
+    "icon": "equal"
    }
   ]
  },

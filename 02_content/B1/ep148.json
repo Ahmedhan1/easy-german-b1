@@ -354,7 +354,9 @@
     "text": "zum Beispiel: die Ausfahrt",
     "t": 0
    },
-   "example_new": "Die Ausfahrt bitte freihalten!"
+   "example_new": "Die Ausfahrt bitte freihalten!",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -399,7 +401,9 @@
     "text": "nach einem anstrengenden Tag",
     "t": 29
    },
-   "example_new": "Die Woche war anstrengend."
+   "example_new": "Die Woche war anstrengend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -446,7 +450,9 @@
     "text": "der Austausch",
     "t": 112
    },
-   "example_new": "Der Austausch mit anderen Lernenden hilft."
+   "example_new": "Der Austausch mit anderen Lernenden hilft.",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -461,7 +467,9 @@
     "text": "der Ausgang",
     "t": 112
    },
-   "example_new": "Wo ist der Ausgang?"
+   "example_new": "Wo ist der Ausgang?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -493,7 +501,9 @@
     "t": 140
    },
    "example_new": "Wir steigen an der nächsten Haltestelle aus.",
-   "forms": "steigt aus – ist ausgestiegen"
+   "forms": "steigt aus – ist ausgestiegen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -509,7 +519,9 @@
     "t": 140
    },
    "example_new": "Ich habe mich schon wieder ausgesperrt.",
-   "forms": "sperrt sich aus – hat sich ausgesperrt"
+   "forms": "sperrt sich aus – hat sich ausgesperrt",
+   "icon": "lock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -542,7 +554,9 @@
     "t": 29
    },
    "example_new": "Mach bitte den Fernseher aus!",
-   "forms": "macht aus – hat ausgemacht"
+   "forms": "macht aus – hat ausgemacht",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -558,7 +572,9 @@
     "t": 166
    },
    "example_new": "Wie viel gibst du für Essen aus?",
-   "forms": "gibt aus – hat ausgegeben"
+   "forms": "gibt aus – hat ausgegeben",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -574,7 +590,9 @@
     "t": 296
    },
    "example_new": "Mir ist das Papier ausgegangen.",
-   "forms": "geht aus – ist ausgegangen"
+   "forms": "geht aus – ist ausgegangen",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -622,7 +640,9 @@
    },
    "example_new": "Die Firma bildet zehn Lehrlinge aus.",
    "forms": "bildet aus – hat ausgebildet",
-   "note": "die Ausbildung"
+   "note": "die Ausbildung",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -669,7 +689,9 @@
     "text": "wie mehrere Vokabeln auswendig lernen",
     "t": 296
    },
-   "example_new": "Ich lerne das Gedicht auswendig."
+   "example_new": "Ich lerne das Gedicht auswendig.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -685,7 +707,9 @@
     "t": 323
    },
    "example_new": "Kann ich mir dein Fahrrad ausleihen?",
-   "forms": "leiht aus – hat ausgeliehen"
+   "forms": "leiht aus – hat ausgeliehen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -701,7 +725,9 @@
     "t": 353
    },
    "example_new": "Wir tauschen uns regelmäßig aus.",
-   "forms": "tauscht sich aus – hat sich ausgetauscht"
+   "forms": "tauscht sich aus – hat sich ausgetauscht",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -717,7 +743,9 @@
     "t": 373
    },
    "example_new": "Ich verwechsle immer die beiden Wörter.",
-   "forms": "verwechselt – hat verwechselt"
+   "forms": "verwechselt – hat verwechselt",
+   "icon": "school",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -729,20 +757,23 @@
      "das Präfix",
      "trennbar",
      "der Wortstamm"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "die Ausfahrt",
      "aussteigen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Gefühle",
     "items": [
      "anstrengend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Handlungen",
@@ -750,88 +781,102 @@
      "herausnehmen",
      "ausschließen",
      "ausprobieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewegung",
     "items": [
      "verlassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "der Austausch",
      "sich austauschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Orte",
     "items": [
      "der Ausgang"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Wohnen",
     "items": [
      "sich aussperren",
      "ausziehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Haushalt",
     "items": [
      "ausmachen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Geld",
     "items": [
      "ausgeben"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Freizeit",
     "items": [
      "ausgehen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Termine",
     "items": [
      "ausfallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konnektoren",
     "items": [
      "aufgrund"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "ausbilden"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Aussehen",
     "items": [
      "aussehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "auswendig lernen",
      "verwechseln"
-    ]
+    ],
+    "icon": "school"
    },
    {
     "label": "Alltag",
     "items": [
      "ausleihen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

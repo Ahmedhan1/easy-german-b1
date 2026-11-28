@@ -587,7 +587,9 @@
     "text": "Ich bin gar nicht schnell genervt.",
     "t": 22
    },
-   "example_new": "Sie war total genervt."
+   "example_new": "Sie war total genervt.",
+   "icon": "mood-annoyed",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -603,7 +605,9 @@
     "t": 40
    },
    "example_new": "Das Kind läuft der Mutter entgegen.",
-   "forms": "läuft entgegen – ist entgegengelaufen"
+   "forms": "läuft entgegen – ist entgegengelaufen",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -618,7 +622,9 @@
     "text": "Dann hätte man einen Fluss und keinen Stau.",
     "t": 40
    },
-   "example_new": "Auf der Autobahn ist Stau."
+   "example_new": "Auf der Autobahn ist Stau.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -667,7 +673,9 @@
     "t": 68
    },
    "example_new": "Das ist ein gesellschaftliches Problem.",
-   "note": "die Gesellschaft"
+   "note": "die Gesellschaft",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -682,7 +690,9 @@
     "text": "mich nervt nach wie vor",
     "t": 68
    },
-   "example_new": "Er wohnt nach wie vor in Berlin."
+   "example_new": "Er wohnt nach wie vor in Berlin.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -697,7 +707,9 @@
     "text": "wenn zu viel Trubel ist im Kindergarten",
     "t": 128
    },
-   "example_new": "Auf dem Markt ist viel Trubel."
+   "example_new": "Auf dem Markt ist viel Trubel.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -712,7 +724,9 @@
     "text": "keinen Mannschaftssport machen zu können",
     "t": 159
    },
-   "example_new": "Fußball ist ein Mannschaftssport."
+   "example_new": "Fußball ist ein Mannschaftssport.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -789,7 +803,9 @@
     "text": "wenn man einfach nicht zu Ergebnissen kommt",
     "t": 191
    },
-   "example_new": "Das Ergebnis ist gut."
+   "example_new": "Das Ergebnis ist gut.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -805,7 +821,9 @@
     "t": 191
    },
    "example_new": "Das Projekt geht gut voran.",
-   "forms": "geht voran – ist vorangegangen"
+   "forms": "geht voran – ist vorangegangen",
+   "icon": "progress",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -820,7 +838,9 @@
     "text": "trotzdem nicht am Existenzminimum leben wollen",
     "t": 217
    },
-   "example_new": "Viele Studenten leben am Existenzminimum."
+   "example_new": "Viele Studenten leben am Existenzminimum.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -896,7 +916,9 @@
     "t": 371
    },
    "example_new": "Wir wohnen in einem schönen Altbau.",
-   "note": "Gegenteil: der Neubau"
+   "note": "Gegenteil: der Neubau",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -912,7 +934,9 @@
     "t": 381
    },
    "example_new": "Wir streichen das Zimmer gelb.",
-   "forms": "streicht – strich – hat gestrichen"
+   "forms": "streicht – strich – hat gestrichen",
+   "icon": "paint",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -927,7 +951,9 @@
     "text": "Augenmaß hilft mehr als Technik",
     "t": 381
    },
-   "example_new": "Beim Aufhängen braucht man Augenmaß."
+   "example_new": "Beim Aufhängen braucht man Augenmaß.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -973,7 +999,9 @@
     "text": "Dass die Milch links statt rechts im Regal im Supermarkt steht",
     "t": 438
    },
-   "example_new": "Die Bücher stehen im Regal."
+   "example_new": "Die Bücher stehen im Regal.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v29",
@@ -1000,7 +1028,8 @@
      "nerven",
      "sich aufregen über",
      "genervt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -1008,7 +1037,8 @@
      "entgegenlaufen",
      "der Stau",
      "der Trubel"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gesellschaft",
@@ -1017,26 +1047,30 @@
      "anerkennen",
      "gesellschaftlich",
      "die Intoleranz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "nach wie vor"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Mannschaftssport"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Bewertung",
     "items": [
      "im Großen und Ganzen",
      "unnötig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Charakter",
@@ -1044,32 +1078,37 @@
      "die Unentschlossenheit",
      "die Dummheit",
      "der Pessimist"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "die Entscheidung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "das Ergebnis",
      "vorangehen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Geld",
     "items": [
      "das Existenzminimum"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Kommunikation",
     "items": [
      "letzten Endes"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
@@ -1078,25 +1117,29 @@
      "der Altbau",
      "streichen",
      "das Augenmaß"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konnektoren",
     "items": [
      "anstelle von"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
     "items": [
      "das Regal"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Planung",
     "items": [
      "im Voraus"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

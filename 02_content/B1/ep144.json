@@ -484,7 +484,9 @@
     "text": "verschiedene Satzteile nacheinander in einen Satz stellt",
     "t": 0
    },
-   "example_new": "Bitte kommt nacheinander rein."
+   "example_new": "Bitte kommt nacheinander rein.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -514,7 +516,9 @@
     "text": "Manuel kommt gleich zum Kartenspielen vorbei.",
     "t": 55
    },
-   "example_new": "Am Abend gehen wir zum Kartenspielen."
+   "example_new": "Am Abend gehen wir zum Kartenspielen.",
+   "icon": "cards",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -545,7 +549,9 @@
     "text": "aufgrund seiner neu entdeckten TikTok-Leidenschaft",
     "t": 68
    },
-   "example_new": "Kochen ist ihre Leidenschaft."
+   "example_new": "Kochen ist ihre Leidenschaft.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -560,7 +566,9 @@
     "text": "mit ziemlich komischen Tanzbewegungen",
     "t": 68
    },
-   "example_new": "Das ist eine lustige Tanzbewegung."
+   "example_new": "Das ist eine lustige Tanzbewegung.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -683,7 +691,9 @@
     "text": "Aufgrund eines Unfalls kam es zu einem Stau.",
     "t": 298
    },
-   "example_new": "Wir standen eine Stunde im Stau."
+   "example_new": "Wir standen eine Stunde im Stau.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -699,7 +709,9 @@
     "t": 400
    },
    "example_new": "Ich lade die Fotos hoch.",
-   "forms": "lädt hoch – hat hochgeladen"
+   "forms": "lädt hoch – hat hochgeladen",
+   "icon": "upload",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -746,7 +758,9 @@
     "t": 596
    },
    "example_new": "Nach der Anstrengung brauche ich Ruhe.",
-   "note": "anstrengend"
+   "note": "anstrengend",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -761,7 +775,9 @@
     "text": "unbedingt ein entspannteres Hobby suchen",
     "t": 596
    },
-   "example_new": "Yoga ist ein entspanntes Hobby."
+   "example_new": "Yoga ist ein entspanntes Hobby.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -842,13 +858,15 @@
      "die Begründung",
      "der Bestandteil",
      "platzieren"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Zeit",
     "items": [
      "nacheinander"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit",
@@ -857,13 +875,15 @@
      "die Leidenschaft",
      "die Tanzbewegung",
      "entspannt"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Bewertung",
     "items": [
      "absurd"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kommunikation",
@@ -871,32 +891,37 @@
      "beantworten",
      "betonen",
      "abschließend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "der Stau"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Medien",
     "items": [
      "hochladen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Anstrengung"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Regeln",
     "items": [
      "gelten für",
      "die Ausnahme"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

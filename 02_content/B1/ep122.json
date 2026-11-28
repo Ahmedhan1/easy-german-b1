@@ -368,7 +368,9 @@
     "text": "Ich bin hier in meinem Homeoffice",
     "t": 0
    },
-   "example_new": "Heute arbeite ich im Homeoffice."
+   "example_new": "Heute arbeite ich im Homeoffice.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -383,7 +385,9 @@
     "text": "Also, mein Schreibtisch ist immer relativ leer.",
     "t": 12
    },
-   "example_new": "Auf meinem Schreibtisch liegen viele Papiere."
+   "example_new": "Auf meinem Schreibtisch liegen viele Papiere.",
+   "icon": "desk",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -414,7 +418,9 @@
     "text": "Dann brauche ich manchmal auch Kopfhörer",
     "t": 33
    },
-   "example_new": "Ich höre Musik mit Kopfhörern."
+   "example_new": "Ich höre Musik mit Kopfhörern.",
+   "icon": "headphones",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -429,7 +435,9 @@
     "text": "wenn ich in Videokonferenzen bin",
     "t": 33
    },
-   "example_new": "Die Videokonferenz beginnt um zehn."
+   "example_new": "Die Videokonferenz beginnt um zehn.",
+   "icon": "video",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -444,7 +452,9 @@
     "text": "Ich nutze auch manchmal eine externe Maus.",
     "t": 33
    },
-   "example_new": "Klick mit der linken Maustaste!"
+   "example_new": "Klick mit der linken Maustaste!",
+   "icon": "mouse",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -491,7 +501,9 @@
     "text": "Passwort, das kann ich euch leider nicht zeigen.",
     "t": 46
    },
-   "example_new": "Ich habe mein Passwort vergessen."
+   "example_new": "Ich habe mein Passwort vergessen.",
+   "icon": "password",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -506,7 +518,9 @@
     "text": "Am Laptop haben wir die Tastatur",
     "t": 58
    },
-   "example_new": "Die Tastatur hat deutsche Umlaute."
+   "example_new": "Die Tastatur hat deutsche Umlaute.",
+   "icon": "keyboard",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -522,7 +536,9 @@
     "t": 58
    },
    "example_new": "Drück die Enter-Taste!",
-   "note": "die Leertaste = space bar"
+   "note": "die Leertaste = space bar",
+   "icon": "key",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -567,7 +583,9 @@
     "text": "Akku leer.",
     "t": 75
    },
-   "example_new": "Mein Akku ist fast leer."
+   "example_new": "Mein Akku ist fast leer.",
+   "icon": "battery",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -597,7 +615,9 @@
     "text": "Wir haben hier verschiedene Ordner.",
     "t": 174
    },
-   "example_new": "Leg einen neuen Ordner an."
+   "example_new": "Leg einen neuen Ordner an.",
+   "icon": "folder",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -613,7 +633,9 @@
     "t": 174
    },
    "example_new": "Ich verschiebe die Datei in den Papierkorb.",
-   "forms": "verschiebt – verschob – hat verschoben"
+   "forms": "verschiebt – verschob – hat verschoben",
+   "icon": "files",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -628,7 +650,9 @@
     "text": "Ich bin noch gar nicht mit dem Internet verbunden.",
     "t": 192
    },
-   "example_new": "Bist du mit dem WLAN verbunden?"
+   "example_new": "Bist du mit dem WLAN verbunden?",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -725,7 +749,9 @@
     "t": 232
    },
    "example_new": "Leg die Datei im Ordner „Rechnungen“ ab.",
-   "forms": "legt ab – hat abgelegt"
+   "forms": "legt ab – hat abgelegt",
+   "icon": "file",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -741,7 +767,9 @@
     "t": 273
    },
    "example_new": "Der Drucker hat kein Papier mehr.",
-   "note": "drucken"
+   "note": "drucken",
+   "icon": "printer",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -776,7 +804,8 @@
      "der Bildschirm",
      "der Akku",
      "der Drucker"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Dateien und Ordner",
@@ -787,7 +816,8 @@
      "das Dokument",
      "sichern",
      "ablegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Internet und E-Mail",
@@ -798,7 +828,8 @@
      "das Passwort",
      "anhängen",
      "die Videokonferenz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -806,7 +837,8 @@
      "das Homeoffice",
      "aufklappen",
      "theoretisch"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

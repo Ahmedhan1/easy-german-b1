@@ -418,7 +418,9 @@
     "text": "dann seid ihr auf jeden Fall in einer der größeren Städte gut aufgehoben",
     "t": 46
    },
-   "example_new": "Bei dieser Ärztin bist du gut aufgehoben."
+   "example_new": "Bei dieser Ärztin bist du gut aufgehoben.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -449,7 +451,9 @@
     "t": 67
    },
    "example_new": "Mit Regen habe ich nicht gerechnet.",
-   "forms": "rechnet – hat gerechnet"
+   "forms": "rechnet – hat gerechnet",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -465,7 +469,9 @@
     "t": 91
    },
    "example_new": "Hast du Bargeld dabei?",
-   "note": "bar zahlen"
+   "note": "bar zahlen",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -481,7 +487,9 @@
     "t": 91
    },
    "example_new": "Ich bevorzuge Tee.",
-   "forms": "bevorzugt – hat bevorzugt"
+   "forms": "bevorzugt – hat bevorzugt",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -497,7 +505,9 @@
     "t": 91
    },
    "example_new": "Die Quelle ist vertrauenswürdig.",
-   "note": "das Vertrauen"
+   "note": "das Vertrauen",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -513,7 +523,9 @@
     "t": 118
    },
    "example_new": "Der Geldautomat ist kaputt.",
-   "note": "n-Deklination: zum Geldautomaten"
+   "note": "n-Deklination: zum Geldautomaten",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -544,7 +556,9 @@
     "t": 158
    },
    "example_new": "Die Bank hat heute geschlossen.",
-   "note": "Gegenteil: geöffnet haben / aufhaben (ugs.)"
+   "note": "Gegenteil: geöffnet haben / aufhaben (ugs.)",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -575,7 +589,9 @@
     "text": "Es sollen nämlich alle Menschen am Sonntag einen Ruhetag haben",
     "t": 174
    },
-   "example_new": "Das Restaurant hat montags Ruhetag."
+   "example_new": "Das Restaurant hat montags Ruhetag.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -590,7 +606,9 @@
     "text": "Geschäfte finden, die aufhaben, oder Tankstellen",
     "t": 174
    },
-   "example_new": "An der Tankstelle gibt es auch Brötchen."
+   "example_new": "An der Tankstelle gibt es auch Brötchen.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -638,7 +656,9 @@
     "t": 231
    },
    "example_new": "Ich bin ihm im Supermarkt begegnet.",
-   "forms": "begegnet – ist begegnet"
+   "forms": "begegnet – ist begegnet",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -668,7 +688,9 @@
     "text": "damit das in die Steckdose passt",
     "t": 286
    },
-   "example_new": "Der Stecker passt nicht in die Steckdose."
+   "example_new": "Der Stecker passt nicht in die Steckdose.",
+   "icon": "plug",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -683,7 +705,9 @@
     "text": "Also, jetzt wisst ihr Bescheid.",
     "t": 302
    },
-   "example_new": "Weißt du schon Bescheid?"
+   "example_new": "Weißt du schon Bescheid?",
+   "icon": "brain",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -729,7 +753,9 @@
     "text": "dass Touristen auf einem Radweg stehen",
     "t": 371
    },
-   "example_new": "Auf dem Radweg darf man nicht laufen."
+   "example_new": "Auf dem Radweg darf man nicht laufen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -744,7 +770,9 @@
     "text": "Warum steht der Fußgänger auf meinem Fahrradweg",
     "t": 371
    },
-   "example_new": "Fußgänger haben hier Vorrang."
+   "example_new": "Fußgänger haben hier Vorrang.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -759,7 +787,9 @@
     "text": "kommen sofort die Fahrradfahrer und sind wütend",
     "t": 371
    },
-   "example_new": "Er war wütend auf mich."
+   "example_new": "Er war wütend auf mich.",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -774,7 +804,9 @@
     "text": "mögen es Deutsche, sehr weit im Voraus zu planen",
     "t": 405
    },
-   "example_new": "Bitte bezahlen Sie im Voraus."
+   "example_new": "Bitte bezahlen Sie im Voraus.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -791,7 +823,9 @@
    },
    "example_new": "Ich habe ein Hotel gebucht.",
    "forms": "bucht – hat gebucht",
-   "note": "die Buchung"
+   "note": "die Buchung",
+   "icon": "book",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -809,7 +843,8 @@
      "der Ruhetag",
      "buchen",
      "im Voraus"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Gesellschaft und Regeln",
@@ -822,7 +857,8 @@
      "beitragen zu",
      "die Nähe",
      "begegnen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr und Technik",
@@ -830,7 +866,8 @@
      "der Radweg",
      "der Fußgänger",
      "Stecker / Steckdose"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Sonstiges",
@@ -843,7 +880,8 @@
      "übertreiben",
      "Bescheid wissen",
      "wütend"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

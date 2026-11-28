@@ -443,7 +443,9 @@
     "text": "und für viele ist das erst mal verwirrend",
     "t": 18
    },
-   "example_new": "Die Regeln sind verwirrend."
+   "example_new": "Die Regeln sind verwirrend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -565,7 +567,9 @@
     "t": 69
    },
    "example_new": "Altpapier wird wiederverwertet.",
-   "forms": "verwertet – hat verwertet"
+   "forms": "verwertet – hat verwertet",
+   "icon": "recycle",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -597,7 +601,9 @@
     "text": "die Unternehmen in die Pflicht zu nehmen",
     "t": 91
    },
-   "example_new": "Die Regierung nimmt die Firmen in die Pflicht."
+   "example_new": "Die Regierung nimmt die Firmen in die Pflicht.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -629,7 +635,9 @@
     "t": 149
    },
    "example_new": "Die Zeitung hat den Skandal aufgedeckt.",
-   "forms": "deckt auf – hat aufgedeckt"
+   "forms": "deckt auf – hat aufgedeckt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -660,7 +668,9 @@
     "t": 149
    },
    "example_new": "Ich habe keinen Bock auf Hausaufgaben.",
-   "note": "neutral: keine Lust haben"
+   "note": "neutral: keine Lust haben",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -721,7 +731,9 @@
     "text": "stehen die Glastonnen auch in den Höfen von den Häusern",
     "t": 244
    },
-   "example_new": "Die Kinder spielen im Hof."
+   "example_new": "Die Kinder spielen im Hof.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -751,7 +763,9 @@
     "text": "dass Kassenbons, die man in einem Geschäft erhält",
     "t": 364
    },
-   "example_new": "Brauchen Sie den Kassenbon?"
+   "example_new": "Brauchen Sie den Kassenbon?",
+   "icon": "receipt",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -767,7 +781,9 @@
     "t": 364
    },
    "example_new": "Ich möchte Sie auf einen Fehler hinweisen.",
-   "forms": "weist hin – hat hingewiesen"
+   "forms": "weist hin – hat hingewiesen",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -783,7 +799,9 @@
     "t": 396
    },
    "example_new": "Der Müll wird jeden Montag abgeholt.",
-   "forms": "holt ab – hat abgeholt"
+   "forms": "holt ab – hat abgeholt",
+   "icon": "pick",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -799,7 +817,9 @@
     "t": 396
    },
    "example_new": "Der Müll stinkt.",
-   "forms": "stinkt – stank – hat gestunken"
+   "forms": "stinkt – stank – hat gestunken",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -815,7 +835,9 @@
     "t": 396
    },
    "example_new": "Ich ärgere mich über den Lärm.",
-   "forms": "ärgert sich – hat sich geärgert"
+   "forms": "ärgert sich – hat sich geärgert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -846,7 +868,9 @@
     "t": 449
    },
    "example_new": "Ich bemühe mich, pünktlich zu sein.",
-   "forms": "bemüht sich – hat sich bemüht"
+   "forms": "bemüht sich – hat sich bemüht",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -866,7 +890,8 @@
      "entsorgen",
      "verwerten / wiederverwerten",
      "abholen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Material",
@@ -874,7 +899,8 @@
      "die Pappe",
      "der Kunststoff",
      "die Beschichtung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Regeln und Organisation",
@@ -886,7 +912,8 @@
      "hinweisen auf",
      "sich an die Ordnung halten",
      "zurückgeben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle und Sonstiges",
@@ -898,7 +925,8 @@
      "stinken",
      "sich ärgern über",
      "sich bemühen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

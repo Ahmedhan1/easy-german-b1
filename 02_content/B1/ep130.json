@@ -730,7 +730,9 @@
     "text": "weil ich auch Migrationshintergrund habe",
     "t": 104
    },
-   "example_new": "Viele Berliner haben Migrationshintergrund."
+   "example_new": "Viele Berliner haben Migrationshintergrund.",
+   "icon": "background",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -746,7 +748,9 @@
     "t": 104
    },
    "example_new": "Sie beherrscht drei Sprachen.",
-   "forms": "beherrscht – hat beherrscht"
+   "forms": "beherrscht – hat beherrscht",
+   "icon": "command",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -932,7 +936,9 @@
     "text": "das habe ich dann wieder schätzen gelernt",
     "t": 418
    },
-   "example_new": "Im Ausland habe ich deutsches Brot schätzen gelernt."
+   "example_new": "Im Ausland habe ich deutsches Brot schätzen gelernt.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1010,7 +1016,9 @@
     "t": 514
    },
    "example_new": "Schwarzfahren kostet 60 Euro Strafe.",
-   "forms": "fährt schwarz – ist schwarzgefahren"
+   "forms": "fährt schwarz – ist schwarzgefahren",
+   "icon": "ticket",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1072,7 +1080,8 @@
      "die Sachlichkeit",
      "bürokratisch",
      "verwöhnt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
@@ -1081,13 +1090,15 @@
      "sich herausheben",
      "verfolgen",
      "auffallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "sich entschließen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
@@ -1096,26 +1107,30 @@
      "voreingenommen",
      "das Vorurteil",
      "das Stereotyp"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "beherrschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "in vieler Hinsicht",
      "zugutekommen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Wandel",
     "items": [
      "sich verändern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -1124,32 +1139,37 @@
      "perfektionistisch",
      "verschlossen",
      "sorgfältig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "schätzen lernen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Werte",
     "items": [
      "Wert legen auf",
      "die Hilfsbereitschaft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "schwarzfahren"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Behörden",
     "items": [
      "die Aufenthaltsgenehmigung"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

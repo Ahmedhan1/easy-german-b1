@@ -668,7 +668,9 @@
     "text": "Ja, bist du selber schuld dran.",
     "t": 197
    },
-   "example_new": "Du hast nicht gelernt? Selber schuld!"
+   "example_new": "Du hast nicht gelernt? Selber schuld!",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -914,7 +916,9 @@
     "text": "Dann sage ich: „Kein Ding.“",
     "t": 477
    },
-   "example_new": "Danke für deine Hilfe! – Kein Ding!"
+   "example_new": "Danke für deine Hilfe! – Kein Ding!",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -978,14 +982,16 @@
      "Kein Ding.",
      "genau",
      "selber schuld sein"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Redewendungen",
     "items": [
      "Sicher ist sicher.",
      "Aller guten Dinge sind drei."
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Gesprächsführung",
@@ -997,7 +1003,8 @@
      "der Vorschlag",
      "bestehen auf",
      "der Lückenfüller"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1012,7 +1019,8 @@
      "verbrennen",
      "locker",
      "formell"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

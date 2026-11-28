@@ -663,7 +663,9 @@
     "t": 100
    },
    "example_new": "Ich hätte beinahe den Zug verpasst.",
-   "note": "= fast"
+   "note": "= fast",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -679,7 +681,9 @@
     "t": 118
    },
    "example_new": "Pass auf, das Glas ist heiß!",
-   "forms": "passt auf – hat aufgepasst"
+   "forms": "passt auf – hat aufgepasst",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -694,7 +698,9 @@
     "text": "die Augen aufmachen im Straßenverkehr",
     "t": 143
    },
-   "example_new": "Im Straßenverkehr muss man aufpassen."
+   "example_new": "Im Straßenverkehr muss man aufpassen.",
+   "icon": "road",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -739,7 +745,9 @@
     "text": "Das ist ein Gehweg und kein Radweg!",
     "t": 175
    },
-   "example_new": "Auf dem Gehweg darf man nicht Rad fahren."
+   "example_new": "Auf dem Gehweg darf man nicht Rad fahren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -770,7 +778,9 @@
     "text": "an der Stimmung und am Gesichtsausdruck",
     "t": 250
    },
-   "example_new": "Ihr Gesichtsausdruck war ernst."
+   "example_new": "Ihr Gesichtsausdruck war ernst.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -785,7 +795,9 @@
     "text": "vielleicht noch so eine Geste mache",
     "t": 250
    },
-   "example_new": "Das war eine nette Geste."
+   "example_new": "Das war eine nette Geste.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -831,7 +843,9 @@
     "text": "Man kann jemandem zu verstehen geben",
     "t": 306
    },
-   "example_new": "Sie gab mir zu verstehen, dass sie keine Zeit hat."
+   "example_new": "Sie gab mir zu verstehen, dass sie keine Zeit hat.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -940,7 +954,9 @@
     "text": "wenn ich im Nachhinein darauf schaue",
     "t": 400
    },
-   "example_new": "Im Nachhinein war das ein Fehler."
+   "example_new": "Im Nachhinein war das ein Fehler.",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -956,14 +972,16 @@
      "fluchen",
      "der Dummkopf",
      "der Trottel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "mild",
      "die Grenze"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kommunikation",
@@ -973,21 +991,24 @@
      "falsch verstehen",
      "der Tonfall",
      "zu verstehen geben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Humor",
     "items": [
      "der Scherz",
      "ironisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "beinahe",
      "im Nachhinein"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Verkehr",
@@ -995,28 +1016,32 @@
      "aufpassen",
      "der Straßenverkehr",
      "der Gehweg"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Körpersprache",
     "items": [
      "der Gesichtsausdruck",
      "die Geste"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Konflikt",
     "items": [
      "der Vorwurf",
      "beleidigen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "die Arroganz",
      "naiv"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

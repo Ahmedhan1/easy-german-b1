@@ -703,7 +703,9 @@
     "t": 55
    },
    "example_new": "Räum bitte dein Zimmer auf!",
-   "forms": "räumt auf – hat aufgeräumt"
+   "forms": "räumt auf – hat aufgeräumt",
+   "icon": "box",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -751,7 +753,9 @@
     "t": 85
    },
    "example_new": "Ich traue mich nicht, ihn zu fragen.",
-   "forms": "traut sich – hat sich getraut"
+   "forms": "traut sich – hat sich getraut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -781,7 +785,9 @@
     "text": "Ich war, glaube ich, ein kleiner Streber.",
     "t": 127
    },
-   "example_new": "Er ist ein richtiger Streber."
+   "example_new": "Er ist ein richtiger Streber.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -796,7 +802,9 @@
     "text": "über meine Anziehsachen",
     "t": 137
    },
-   "example_new": "Pack deine Anziehsachen ein!"
+   "example_new": "Pack deine Anziehsachen ein!",
+   "icon": "shirt",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -828,7 +836,9 @@
     "t": 137
    },
    "example_new": "Das Baby weint.",
-   "forms": "weint – hat geweint"
+   "forms": "weint – hat geweint",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -933,7 +943,9 @@
     "text": "Ich habe schon ab und zu meinen Kopf durchgesetzt",
     "t": 281
    },
-   "example_new": "Sie setzt immer ihren Kopf durch."
+   "example_new": "Sie setzt immer ihren Kopf durch.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -965,7 +977,9 @@
    },
    "example_new": "Rauchen ist hier verboten.",
    "forms": "verbietet – verbot – hat verboten",
-   "note": "das Verbot"
+   "note": "das Verbot",
+   "icon": "forbid",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1107,13 +1121,15 @@
      "seinen Kopf durchsetzen",
      "Hin und Her",
      "vermeiden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Haushalt",
     "items": [
      "aufräumen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Regeln",
@@ -1122,39 +1138,45 @@
      "verbieten",
      "vorschreiben",
      "in Maßen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "sich vertragen",
      "aufeinander zugehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "sich trauen",
      "weinen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Lebensphasen",
     "items": [
      "die Pubertät"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schule",
     "items": [
      "der Streber"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kleidung",
     "items": [
      "die Anziehsachen"
-    ]
+    ],
+    "icon": "shirt"
    },
    {
     "label": "Geheimnisse",
@@ -1164,26 +1186,30 @@
      "rausfliegen",
      "verheimlichen",
      "verraten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "eigenständig",
      "der Dickkopf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "im Kern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "das Taschengeld"
-    ]
+    ],
+    "icon": "users"
    }
   ]
  },

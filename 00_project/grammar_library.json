@@ -7826,5 +7826,61 @@
    }
   ],
   "first_ep": 148
+ },
+ "smalltalk_redemittel": {
+  "title_de": "Smalltalk: Themen und Redemittel",
+  "title_en": "Small talk: topics and phrases",
+  "level_note": null,
+  "explanation": "Safe small-talk topics in Germany are the weather, the city, travel, hobbies and compliments. Money and salary are usually avoided, and many people dislike the question 'Was arbeitest du?' as an opener. Note: 'Wie geht's?' is often a real question in Germany – people may give an honest answer.",
+  "table": {
+   "head": [
+    "Thema",
+    "Einstieg",
+    "Reaktion"
+   ],
+   "rows": [
+    [
+     "Wetter",
+     "Schönes Wetter heute!",
+     "Finde ich auch – herrlich!"
+    ],
+    [
+     "Stadt",
+     "Wie gefällt dir Berlin?",
+     "Bis jetzt sehr gut."
+    ],
+    [
+     "Kompliment",
+     "Schöne Jacke! Wo hast du die gekauft?",
+     "Danke! In einem kleinen Laden."
+    ],
+    [
+     "Freizeit",
+     "Was machst du sonst so?",
+     "Ich genieße die Sonne."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wie lange wohnst du schon hier?",
+   "Kennst du hier ein gutes Café?",
+   "Ist das hier immer so voll?"
+  ],
+  "pitfall": "Avoid asking about salary or rent amounts with strangers – it can feel too personal.",
+  "quick_check": [
+   {
+    "q": "Ein sicheres Smalltalk-Thema?",
+    "a": "das Wetter"
+   },
+   {
+    "q": "Reaktion auf „Schönes Wetter heute!“",
+    "a": "Finde ich auch!"
+   },
+   {
+    "q": "Ein Thema, das man eher vermeidet?",
+    "a": "Gehalt / Geld"
+   }
+  ],
+  "first_ep": 150
  }
 }

@@ -403,7 +403,9 @@
     "t": 47
    },
    "example_new": "Das alte Haus zerfällt langsam.",
-   "forms": "zerfällt – ist zerfallen"
+   "forms": "zerfällt – ist zerfallen",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -418,7 +420,9 @@
     "text": "oder etwas kaputt gemacht wird",
     "t": 47
    },
-   "example_new": "Wer hat das Fenster kaputt gemacht?"
+   "example_new": "Wer hat das Fenster kaputt gemacht?",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -483,7 +487,9 @@
     "text": "Janusch reißt den Karton.",
     "t": 95
    },
-   "example_new": "Die Bücher sind im Karton."
+   "example_new": "Die Bücher sind im Karton.",
+   "icon": "box",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -530,7 +536,9 @@
     "text": "damit er schön in die Mülltonne passt",
     "t": 116
    },
-   "example_new": "Die Mülltonne ist voll."
+   "example_new": "Die Mülltonne ist voll.",
+   "icon": "trash",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -545,7 +553,9 @@
     "text": "und man Platz gespart hat",
     "t": 116
    },
-   "example_new": "Ein Klappbett spart Platz."
+   "example_new": "Ein Klappbett spart Platz.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -754,7 +764,9 @@
     "t": 292
    },
    "example_new": "Kannst du den Stift aufheben?",
-   "forms": "hebt auf – hob auf – hat aufgehoben"
+   "forms": "hebt auf – hob auf – hat aufgehoben",
+   "icon": "pick",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -789,7 +801,8 @@
      "zerdrücken",
      "zerbröseln",
      "zerbrechen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Andere Verben",
@@ -803,7 +816,8 @@
      "übersetzen",
      "veranschaulichen",
      "thematisieren"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Dinge und Eigenschaften",
@@ -815,7 +829,8 @@
      "ursprünglich",
      "untrennbar",
      "Platz sparen"
-    ]
+    ],
+    "icon": "box"
    }
   ]
  },

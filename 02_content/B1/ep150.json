@@ -1,0 +1,1606 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 150,
+ "video_id": "vLtRQO80Ofk",
+ "video_title": "How to make small talk in Germany | Easy German 320",
+ "duration_s": 479,
+ "title_de": "Smalltalk in Deutschland",
+ "title_en": "How to make small talk in Germany",
+ "hook": "Germans say they don't like small talk – so Manuel tries it on the streets of Berlin: the weather, the Berlin winter, honest answers to 'Wie geht's?', compliments and what not to ask.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich beginne ein Gespräch mit einem Smalltalk-Thema.",
+   "en": "I can start a conversation with a small-talk topic."
+  },
+  {
+   "de": "Ich reagiere mit kurzen Ausdrücken.",
+   "en": "I react with short phrases."
+  },
+  {
+   "de": "Ich mache ein Kompliment und reagiere darauf.",
+   "en": "I give and react to a compliment."
+  },
+  {
+   "de": "Ich kenne Themen, die man eher vermeidet.",
+   "en": "I know topics that are usually avoided."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Gespräch beginnen",
+   "Komplimente machen",
+   "reagieren"
+  ],
+  "wortschatz": [
+   "Kommunikation",
+   "Bewertung",
+   "Handlungen"
+  ],
+  "grammatik": [
+   "Reagieren im Gespräch",
+   "Smalltalk: Themen und Redemittel"
+  ],
+  "aussprache": [
+   "Satzmelodie"
+  ],
+  "landeskunde": "„Wie geht's?“ in Deutschland",
+  "film": "How to make small talk in Germany"
+ },
+ "meet_episode": {
+  "intro": "Manuel tests whether Germans really can't do small talk and chats with people in Berlin.",
+  "speakers": [
+   {
+    "name": "Manuel",
+    "role": "Easy German"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews / small-talk experiment.",
+  "before_watch": [
+   "Do people in your country like small talk?",
+   "What do you say to start a conversation with a stranger?",
+   "Which topics are taboo for you?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What are Germans known for, according to Manuel?",
+     "options": [
+      "Not liking small talk",
+      "Talking a lot",
+      "Being very loud"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which topic comes first?",
+     "options": [
+      "The weather",
+      "Money",
+      "Politics"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the overall result?",
+     "options": [
+      "Germans are better at small talk than they say",
+      "Germans never talk",
+      "Nobody answered"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Which month is it?",
+     "options": [
+      "October",
+      "August",
+      "December"
+     ],
+     "answer": 0,
+     "t": 43
+    },
+    {
+     "q": "What does Manuel say about the Berlin winter?",
+     "options": [
+      "It is hard",
+      "It is short",
+      "It is warm"
+     ],
+     "answer": 0,
+     "t": 67
+    },
+    {
+     "q": "What happens when you ask Germans 'Wie geht's?'",
+     "options": [
+      "They give an honest answer",
+      "They don't answer",
+      "They always say 'gut'"
+     ],
+     "answer": 0,
+     "t": 99
+    },
+    {
+     "q": "How do Americans start small talk, according to one person?",
+     "options": [
+      "With a compliment",
+      "With a question about work",
+      "With the weather"
+     ],
+     "answer": 0,
+     "t": 316
+    },
+    {
+     "q": "Where did the person buy the sunglasses?",
+     "options": [
+      "At Rossmann",
+      "Online",
+      "In a market"
+     ],
+     "answer": 0,
+     "t": 388
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Manuel",
+   "text": "Die Deutschen sind bekannt dafür, dass sie nicht gerne Smalltalk machen. Ich werde heute mal hier in Berlin versuchen, ob ich nicht doch ein bisschen Smalltalk mit den Menschen hier machen kann. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 17,
+   "speaker": "Passant/in",
+   "text": "Wie kommt es, dass wir Deutschen da so schlecht drin sind? Das ist die Frage.",
+   "flag": "unclear",
+   "note": "ASR very unclear; reconstructed"
+  },
+  {
+   "id": "s003",
+   "t": 36,
+   "speaker": "Manuel",
+   "text": "Schönes Wetter heute!"
+  },
+  {
+   "id": "s004",
+   "t": 37,
+   "speaker": "Passant/in",
+   "text": "Finde ich auch. Und das für die Jahreszeit – Wahnsinn!"
+  },
+  {
+   "id": "s005",
+   "t": 43,
+   "speaker": "Passant/in",
+   "text": "Das Wetter ist wirklich schön im Moment, dafür, dass wir schon Oktober haben. Herrlich! Mir ist auch ein bisschen zu warm, ich habe mich anders angezogen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 56,
+   "speaker": "Manuel",
+   "text": "Wie findest du das Wetter in Berlin?"
+  },
+  {
+   "id": "s007",
+   "t": 60,
+   "speaker": "Passant/in",
+   "text": "Bis jetzt sehr gut."
+  },
+  {
+   "id": "s008",
+   "t": 62,
+   "speaker": "Manuel",
+   "text": "Was heißt „bis jetzt“? Seit wann bist du hier?"
+  },
+  {
+   "id": "s009",
+   "t": 62,
+   "speaker": "Passant/in",
+   "text": "Seit August."
+  },
+  {
+   "id": "s010",
+   "t": 67,
+   "speaker": "Manuel",
+   "text": "Dann würde ich sagen: Stell dich mal auf ein paar sehr kalte und harte Monate ein, denn der Winter in Berlin ist hart."
+  },
+  {
+   "id": "s011",
+   "t": 79,
+   "speaker": "Manuel",
+   "text": "Aber wenn du jetzt manchmal gezwungen bist, Smalltalk zu machen, also zum Beispiel, wenn du auf eine Party kommst – was machst du denn da?",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s012",
+   "t": 89,
+   "speaker": "Passant/in",
+   "text": "Ich versuche, mich treiben zu lassen, und suche halt einen Gesprächspartner, mit dem ich keinen Smalltalk betreiben muss.",
+   "flag": "unclear",
+   "note": "ASR very unclear; reconstructed"
+  },
+  {
+   "id": "s013",
+   "t": 99,
+   "speaker": "Passant/in",
+   "text": "Auf die Frage „Wie geht's?“ wird eine ehrliche Antwort gegeben, auch wenn es einem nicht so besonders gut geht, und das möchte dann meistens keiner hören. „Wie geht's?“ – „Richtig schlecht. Meine Oma ist gestern gestorben, mein Hund hat sich die Pfote gebrochen …“ Das gehört nicht unbedingt rein. Da muss man dann mit leben. In Deutschland: Wenn man eine Frage stellt, dann kriegt man auch die harte Antwort zu hören.",
+   "flag": "unclear",
+   "note": "Vulgar word softened; partly unclear"
+  },
+  {
+   "id": "s014",
+   "t": 202,
+   "speaker": "Manuel",
+   "text": "Und was machst du sonst so?"
+  },
+  {
+   "id": "s015",
+   "t": 206,
+   "speaker": "Passant/in",
+   "text": "Die Sonne genießen. Ich habe zu Hause eine Sonnenlampe, mit Vitamin D, gegen die Winterdepression.",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s016",
+   "t": 217,
+   "speaker": "Passant/in",
+   "text": "Wohnungspreise in Berlin – furchtbar!"
+  },
+  {
+   "id": "s017",
+   "t": 221,
+   "speaker": "Passant/in",
+   "text": "Das Wichtigste ist, dass man gesund ist."
+  },
+  {
+   "id": "s018",
+   "t": 227,
+   "speaker": "Manuel",
+   "text": "Das ist richtig."
+  },
+  {
+   "id": "s019",
+   "t": 227,
+   "speaker": "Manuel",
+   "text": "Also, ich habe gerade noch mal ein bisschen recherchiert und habe in einem anderen YouTube-Video gesehen, dass man angeblich für Smalltalk unter Deutschen immer wissen sollte, wie viel Quadratmeter man hat und was man dafür bezahlt."
+  },
+  {
+   "id": "s020",
+   "t": 241,
+   "speaker": "Passant/in",
+   "text": "Man redet lieber über Geld? Das macht man in den USA. Aber in Deutschland redet man eigentlich nicht viel über Geld, jedenfalls nicht beim locker-flockigen Smalltalk.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 257,
+   "speaker": "Manuel",
+   "text": "Was machst du so im Leben? Was arbeitest du?"
+  },
+  {
+   "id": "s022",
+   "t": 265,
+   "speaker": "Passant/in",
+   "text": "Ich mag die Frage eigentlich gar nicht."
+  },
+  {
+   "id": "s023",
+   "t": 269,
+   "speaker": "Manuel",
+   "text": "Wie macht man das in der Türkei?"
+  },
+  {
+   "id": "s024",
+   "t": 273,
+   "speaker": "Passant/in",
+   "text": "Vom Wetter und vom Wasser reden. Oder: Was hast du gestern gemacht, zum Beispiel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 297,
+   "speaker": "Manuel",
+   "text": "Macht man in Russland eigentlich auch Smalltalk?"
+  },
+  {
+   "id": "s026",
+   "t": 300,
+   "speaker": "Passant/in",
+   "text": "Nicht so oft wie in Deutschland oder den USA."
+  },
+  {
+   "id": "s027",
+   "t": 305,
+   "speaker": "Manuel",
+   "text": "Aber in Deutschland macht man ja auch sehr wenig Smalltalk eigentlich."
+  },
+  {
+   "id": "s028",
+   "t": 309,
+   "speaker": "Passant/in",
+   "text": "In Berlin aber mehr als anderswo, scheint's, weil hier so viele Amerikaner sind, wahrscheinlich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s029",
+   "t": 316,
+   "speaker": "Passant/in",
+   "text": "Die fangen halt nicht irgendwie mit einer Frage direkt an, außer diesem üblichen „Hey, how are you?“, worauf sie tatsächlich keine Antwort haben wollen. Und dann gibt es erst mal ein Kompliment, so eine gute Basis. Und das ist ja das, glaube ich, was die Deutschen nicht können, weil sie sofort fragen: „Was machst du so?“ Und die Amis sagen: „Du siehst toll aus heute, diese Jacke ist unglaublich!“",
+   "flag": "unclear",
+   "note": "Vulgar word softened; partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 347,
+   "speaker": "Manuel",
+   "text": "Ich wollte dir auch ein Kompliment machen. Ich finde deinen Style toll. Du bist auf jeden Fall „dressed to impress“."
+  },
+  {
+   "id": "s031",
+   "t": 356,
+   "speaker": "Passant/in",
+   "text": "Ja, danke, danke!"
+  },
+  {
+   "id": "s032",
+   "t": 358,
+   "speaker": "Manuel",
+   "text": "Wo kaufst du denn deine Kleidung immer ein?"
+  },
+  {
+   "id": "s033",
+   "t": 362,
+   "speaker": "Passant/in",
+   "text": "Unterschiedlich. Die habe ich jetzt aus einem normalen Store, also keine Kette, sondern lokal produziertes Zeug.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 371,
+   "speaker": "Manuel",
+   "text": "Das ist auch besser. Man soll die großen Ketten nicht so unterstützen."
+  },
+  {
+   "id": "s035",
+   "t": 375,
+   "speaker": "Passant/in",
+   "text": "Genau. Zu viel Kapitalismus tut unserer Welt auch nicht gut."
+  },
+  {
+   "id": "s036",
+   "t": 385,
+   "speaker": "Manuel",
+   "text": "Schön, deine Sonnenbrille! Wo hast du die gekauft? Die ist wirklich toll."
+  },
+  {
+   "id": "s037",
+   "t": 388,
+   "speaker": "Passant/in",
+   "text": "Bei Rossmann."
+  },
+  {
+   "id": "s038",
+   "t": 389,
+   "speaker": "Manuel",
+   "text": "Na ja, da muss ich auch mal hin. Da gehe ich ja auch tatsächlich ganz gerne hin, ist bei mir um die Ecke.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 422,
+   "speaker": "Manuel",
+   "text": "Also, mein Fazit des Tages ist, dass die Deutschen zwar tatsächlich fast alle sagen, sie mögen keinen Smalltalk, aber wenn man es einfach mal probiert, sind sie am Ende gar nicht so schlecht darin, wie sie sagen. Ihr könnt ja mal in den Kommentaren schreiben, was eure Erfahrungen sind mit Smalltalk, entweder in euren Ländern oder in Deutschland oder mit Deutschen. Vielen Dank und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 126,
+   "asr": "Podcast/membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (02:06–02:45) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 436,
+   "asr": "Podcast/membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:16–07:59) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about small talk. The auto captions are very poor; many lines are reconstructed and marked as unclear. Two short sections about beer (alcohol) are omitted (content policy). Passers-by are not named.",
+   "confidence": "high"
+  },
+  {
+   "t": 111,
+   "asr": "richtig richtig scheiße",
+   "edited": "Richtig schlecht",
+   "reason": "Vulgar word softened (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 111,
+   "asr": "die foto gebrochen",
+   "edited": "die Pfote gebrochen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 165,
+   "asr": "(beer conversation 165–200)",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 210,
+   "asr": "sonne lampe kraft mit vitamin widerwillen gegen die depression",
+   "edited": "eine Sonnenlampe, mit Vitamin D, gegen die Winterdepression",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 330,
+   "asr": "so eine geile basis",
+   "edited": "so eine gute Basis",
+   "reason": "Slang softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 347,
+   "asr": "die geile rose",
+   "edited": "(omitted)",
+   "reason": "Unclear / slang",
+   "confidence": "low"
+  },
+  {
+   "t": 401,
+   "asr": "(beer / filming permission 401–419)",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Smalltalk",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "small talk",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dass sie nicht gerne Smalltalk machen",
+    "t": 0
+   },
+   "example_new": "Smalltalk fällt mir schwer."
+  },
+  {
+   "id": "v02",
+   "de": "bekannt sein für",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be known for",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Die Deutschen sind bekannt dafür",
+    "t": 0
+   },
+   "example_new": "Köln ist bekannt für den Karneval."
+  },
+  {
+   "id": "v03",
+   "de": "Jahreszeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Jahreszeiten",
+   "en": "season",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Und das für die Jahreszeit",
+    "t": 37
+   },
+   "example_new": "Meine Lieblingsjahreszeit ist der Herbst."
+  },
+  {
+   "id": "v04",
+   "de": "herrlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wonderful, glorious",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Herrlich!",
+    "t": 43
+   },
+   "example_new": "Das Wetter ist herrlich."
+  },
+  {
+   "id": "v05",
+   "de": "sich einstellen auf",
+   "pos": "Verb, trennbar, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to prepare for",
+   "level": "core",
+   "group": "Planung",
+   "example_video": {
+    "text": "Stell dich mal auf ein paar sehr kalte und harte Monate ein",
+    "t": 67
+   },
+   "example_new": "Stell dich auf Regen ein!",
+   "forms": "stellt sich ein – hat sich eingestellt"
+  },
+  {
+   "id": "v06",
+   "de": "gezwungen sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be forced",
+   "level": "expression",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "wenn du jetzt manchmal gezwungen bist, Smalltalk zu machen",
+    "t": 79
+   },
+   "example_new": "Ich war gezwungen zu warten."
+  },
+  {
+   "id": "v07",
+   "de": "sich treiben lassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go with the flow",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ich versuche, mich treiben zu lassen",
+    "t": 89
+   },
+   "example_new": "Im Urlaub lasse ich mich gern treiben."
+  },
+  {
+   "id": "v08",
+   "de": "Gesprächspartner",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gesprächspartner",
+   "en": "conversation partner",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und suche halt einen Gesprächspartner",
+    "t": 89
+   },
+   "example_new": "Sie ist eine tolle Gesprächspartnerin."
+  },
+  {
+   "id": "v09",
+   "de": "ehrlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "honest",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "wird eine ehrliche Antwort gegeben",
+    "t": 99
+   },
+   "example_new": "Sei bitte ehrlich!"
+  },
+  {
+   "id": "v10",
+   "de": "Pfote",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Pfoten",
+   "en": "paw",
+   "level": "extra",
+   "group": "Tiere",
+   "example_video": {
+    "text": "mein Hund hat sich die Pfote gebrochen",
+    "t": 99
+   },
+   "example_new": "Der Hund gibt Pfote."
+  },
+  {
+   "id": "v11",
+   "de": "genießen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to enjoy",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Die Sonne genießen.",
+    "t": 206
+   },
+   "example_new": "Ich genieße den Urlaub.",
+   "forms": "genießt – hat genossen"
+  },
+  {
+   "id": "v12",
+   "de": "Wohnungspreis",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Wohnungspreise",
+   "en": "housing price",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Wohnungspreise in Berlin – furchtbar!",
+    "t": 217
+   },
+   "example_new": "Die Wohnungspreise steigen."
+  },
+  {
+   "id": "v13",
+   "de": "furchtbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "terrible",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Wohnungspreise in Berlin – furchtbar!",
+    "t": 217
+   },
+   "example_new": "Das Essen war furchtbar."
+  },
+  {
+   "id": "v14",
+   "de": "recherchieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to research",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "ich habe gerade noch mal ein bisschen recherchiert",
+    "t": 227
+   },
+   "example_new": "Ich recherchiere im Internet.",
+   "forms": "recherchiert – hat recherchiert"
+  },
+  {
+   "id": "v15",
+   "de": "angeblich",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "supposedly, allegedly",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dass man angeblich für Smalltalk unter Deutschen immer wissen sollte",
+    "t": 227
+   },
+   "example_new": "Er ist angeblich krank."
+  },
+  {
+   "id": "v16",
+   "de": "Quadratmeter",
+   "pos": "Nomen",
+   "article": "der/das",
+   "plural": "die Quadratmeter",
+   "en": "square metre",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "wie viel Quadratmeter man hat",
+    "t": 227
+   },
+   "example_new": "Die Wohnung hat 60 Quadratmeter."
+  },
+  {
+   "id": "v17",
+   "de": "locker",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relaxed, casual",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "beim locker-flockigen Smalltalk",
+    "t": 241
+   },
+   "example_new": "Die Atmosphäre ist locker."
+  },
+  {
+   "id": "v18",
+   "de": "üblich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "usual, customary",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "außer diesem üblichen „Hey, how are you?“",
+    "t": 316
+   },
+   "example_new": "Das ist hier so üblich."
+  },
+  {
+   "id": "v19",
+   "de": "Kompliment",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Komplimente",
+   "en": "compliment",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Und dann gibt es erst mal ein Kompliment",
+    "t": 316
+   },
+   "example_new": "Danke für das Kompliment!"
+  },
+  {
+   "id": "v20",
+   "de": "unglaublich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unbelievable, incredible",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "diese Jacke ist unglaublich",
+    "t": 316
+   },
+   "example_new": "Das ist unglaublich teuer."
+  },
+  {
+   "id": "v21",
+   "de": "Kette",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ketten",
+   "en": "chain (of shops)",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "also keine Kette",
+    "t": 362
+   },
+   "example_new": "Das Café gehört zu einer Kette."
+  },
+  {
+   "id": "v22",
+   "de": "lokal",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "local",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "sondern lokal produziertes Zeug",
+    "t": 362
+   },
+   "example_new": "Ich kaufe gern lokale Produkte."
+  },
+  {
+   "id": "v23",
+   "de": "unterstützen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to support",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "Man soll die großen Ketten nicht so unterstützen.",
+    "t": 371
+   },
+   "example_new": "Ich unterstütze kleine Läden.",
+   "forms": "unterstützt – hat unterstützt"
+  },
+  {
+   "id": "v24",
+   "de": "um die Ecke",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "around the corner",
+   "level": "expression",
+   "group": "Orte",
+   "example_video": {
+    "text": "ist bei mir um die Ecke",
+    "t": 389
+   },
+   "example_new": "Der Supermarkt ist gleich um die Ecke."
+  },
+  {
+   "id": "v25",
+   "de": "Fazit",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fazits",
+   "en": "conclusion",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "mein Fazit des Tages ist",
+    "t": 422
+   },
+   "example_new": "Mein Fazit: Es hat sich gelohnt."
+  }
+ ],
+ "vocab_map": {
+  "title": "Smalltalk in Deutschland",
+  "groups": [
+   {
+    "label": "Kommunikation",
+    "items": [
+     "der Smalltalk",
+     "der Gesprächspartner",
+     "angeblich",
+     "das Kompliment",
+     "das Fazit"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "bekannt sein für",
+     "herrlich",
+     "furchtbar",
+     "unglaublich"
+    ]
+   },
+   {
+    "label": "Wetter",
+    "items": [
+     "die Jahreszeit"
+    ]
+   },
+   {
+    "label": "Planung",
+    "items": [
+     "sich einstellen auf"
+    ]
+   },
+   {
+    "label": "Handlungen",
+    "items": [
+     "gezwungen sein",
+     "unterstützen"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "sich treiben lassen",
+     "genießen"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "ehrlich",
+     "locker"
+    ]
+   },
+   {
+    "label": "Tiere",
+    "items": [
+     "die Pfote"
+    ]
+   },
+   {
+    "label": "Wohnen",
+    "items": [
+     "der Wohnungspreis",
+     "der/das Quadratmeter"
+    ]
+   },
+   {
+    "label": "Medien",
+    "items": [
+     "recherchieren"
+    ]
+   },
+   {
+    "label": "Kultur",
+    "items": [
+     "üblich"
+    ]
+   },
+   {
+    "label": "Einkaufen",
+    "items": [
+     "die Kette",
+     "lokal"
+    ]
+   },
+   {
+    "label": "Orte",
+    "items": [
+     "um die Ecke"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Reagieren im Gespräch",
+   "title_en": "Reacting in small talk",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 120)",
+   "explanation": "Short reactions make your German sound natural. Agree strongly: auf jeden Fall, na klar, definitiv. Refuse: auf keinen Fall, kein Bock (ugs.). Undecided or polite criticism: na ja, geht so, es geht. Don't know: keine Ahnung. Calm down a situation: kein Problem, alles gut, passt schon. Surprise: ach so, ach ja, ach wirklich? Contradict a negative: doch! Look forward: Ich freue mich! Say goodbye warmly: Mach's gut! Small talk lives on short reactions: Finde ich auch. / Stimmt. / Echt? / Wahnsinn!",
+   "table": {
+    "head": [
+     "Funktion",
+     "Ausdruck"
+    ],
+    "rows": [
+     [
+      "starke Zustimmung",
+      "auf jeden Fall / na klar"
+     ],
+     [
+      "starke Ablehnung",
+      "auf keinen Fall"
+     ],
+     [
+      "unentschieden / höfliche Kritik",
+      "na ja / geht so"
+     ],
+     [
+      "nicht wissen",
+      "keine Ahnung"
+     ],
+     [
+      "beruhigen",
+      "kein Problem / alles gut / passt schon"
+     ],
+     [
+      "Überraschung",
+      "ach so / ach wirklich?"
+     ],
+     [
+      "Widerspruch",
+      "doch!"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ja, total!",
+    "Stimmt, das finde ich auch.",
+    "Echt? Erzähl mal!"
+   ],
+   "pitfall": "'Geht so' sounds polite but usually means 'not good'. And never answer a negative question with 'ja' if you disagree – say 'doch'.",
+   "quick_check": [
+    {
+     "q": "Du hast keine Zeit, oder? (Widerspruch)",
+     "a": "Doch!"
+    },
+    {
+     "q": "höfliche Kritik: Wie findest du die Idee?",
+     "a": "Geht so. / Na ja."
+    },
+    {
+     "q": "warmer Abschied?",
+     "a": "Mach's gut!"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Finde ich auch.",
+     "t": 37
+    },
+    {
+     "text": "Das ist richtig.",
+     "t": 227
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Smalltalk: Themen und Redemittel",
+   "title_en": "Small talk: topics and phrases",
+   "level_note": null,
+   "explanation": "Safe small-talk topics in Germany are the weather, the city, travel, hobbies and compliments. Money and salary are usually avoided, and many people dislike the question 'Was arbeitest du?' as an opener. Note: 'Wie geht's?' is often a real question in Germany – people may give an honest answer.",
+   "table": {
+    "head": [
+     "Thema",
+     "Einstieg",
+     "Reaktion"
+    ],
+    "rows": [
+     [
+      "Wetter",
+      "Schönes Wetter heute!",
+      "Finde ich auch – herrlich!"
+     ],
+     [
+      "Stadt",
+      "Wie gefällt dir Berlin?",
+      "Bis jetzt sehr gut."
+     ],
+     [
+      "Kompliment",
+      "Schöne Jacke! Wo hast du die gekauft?",
+      "Danke! In einem kleinen Laden."
+     ],
+     [
+      "Freizeit",
+      "Was machst du sonst so?",
+      "Ich genieße die Sonne."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Schönes Wetter heute!",
+     "t": 36
+    },
+    {
+     "text": "Was machst du so im Leben?",
+     "t": 257
+    }
+   ],
+   "examples_new": [
+    "Wie lange wohnst du schon hier?",
+    "Kennst du hier ein gutes Café?",
+    "Ist das hier immer so voll?"
+   ],
+   "pitfall": "Avoid asking about salary or rent amounts with strangers – it can feel too personal.",
+   "quick_check": [
+    {
+     "q": "Ein sicheres Smalltalk-Thema?",
+     "a": "das Wetter"
+    },
+    {
+     "q": "Reaktion auf „Schönes Wetter heute!“",
+     "a": "Finde ich auch!"
+    },
+    {
+     "q": "Ein Thema, das man eher vermeidet?",
+     "a": "Gehalt / Geld"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Satzmelodie",
+  "explanation": "Statements and W-questions fall at the end ↘; yes/no questions rise ↗. Lists rise before each comma and fall at the end.",
+  "items": [
+   {
+    "de": "Schönes Wetter heute!",
+    "note": "falling – a statement"
+   },
+   {
+    "de": "Wie geht's?",
+    "note": "W-question: falling"
+   },
+   {
+    "de": "Echt?",
+    "note": "rising – surprise"
+   },
+   {
+    "de": "Finde ich auch.",
+    "note": "falling, friendly"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "An der Bushaltestelle",
+   "context": "Zwei Fremde. / Two strangers.",
+   "lines": [
+    {
+     "speaker": "Frau Berger",
+     "text": "Schönes Wetter heute, oder?"
+    },
+    {
+     "speaker": "Herr Diallo",
+     "text": "Finde ich auch! Dafür, dass wir schon Oktober haben …"
+    },
+    {
+     "speaker": "Frau Berger",
+     "text": "Genießen Sie es – der Winter hier ist hart."
+    },
+    {
+     "speaker": "Herr Diallo",
+     "text": "Das habe ich schon gehört. Ich stelle mich darauf ein."
+    }
+   ]
+  },
+  {
+   "title": "Auf einer Party",
+   "context": "Neue Bekannte. / New acquaintances.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Schöne Jacke! Wo hast du die gekauft?"
+    },
+    {
+     "speaker": "Omar",
+     "text": "Danke! In einem kleinen Laden bei mir um die Ecke."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Cool, ich unterstütze auch lieber lokale Läden."
+    },
+    {
+     "speaker": "Omar",
+     "text": "Und woher kennst du die Gastgeberin?"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Smalltalk",
+     "small talk"
+    ],
+    [
+     "bekannt sein für",
+     "to be known for"
+    ],
+    [
+     "Jahreszeit",
+     "season"
+    ],
+    [
+     "herrlich",
+     "wonderful"
+    ],
+    [
+     "sich einstellen auf",
+     "to prepare for"
+    ],
+    [
+     "gezwungen sein",
+     "to be forced"
+    ],
+    [
+     "sich treiben lassen",
+     "to go with the flow"
+    ],
+    [
+     "Gesprächspartner",
+     "conversation partner"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „ehrlich“ in diesem Satz? „wird eine ehrliche Antwort gegeben“",
+     "options": [
+      "honest",
+      "season",
+      "paw"
+     ],
+     "answer": 0,
+     "explain": "honest",
+     "t": 99
+    },
+    {
+     "q": "Was bedeutet „genießen“ in diesem Satz? „Die Sonne genießen.“",
+     "options": [
+      "to enjoy",
+      "season",
+      "compliment"
+     ],
+     "answer": 0,
+     "explain": "to enjoy",
+     "t": 206
+    },
+    {
+     "q": "Was bedeutet „Wohnungspreis“ in diesem Satz? „Wohnungspreise in Berlin – furchtbar!“",
+     "options": [
+      "to enjoy",
+      "to be forced",
+      "housing price"
+     ],
+     "answer": 2,
+     "explain": "housing price",
+     "t": 217
+    },
+    {
+     "q": "Was bedeutet „furchtbar“ in diesem Satz? „Wohnungspreise in Berlin – furchtbar!“",
+     "options": [
+      "supposedly, allegedly",
+      "square metre",
+      "terrible"
+     ],
+     "answer": 2,
+     "explain": "terrible",
+     "t": 217
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Eine Person ist seit August in Berlin.",
+     "answer": true,
+     "explain": "„Seit August.“",
+     "t": 62
+    },
+    {
+     "q": "In Deutschland redet man beim Smalltalk gern über das Gehalt.",
+     "answer": false,
+     "explain": "„… redet man eigentlich nicht viel über Geld …“",
+     "t": 241
+    },
+    {
+     "q": "Eine Person mag die Frage „Was arbeitest du?“ nicht.",
+     "answer": true,
+     "explain": "„Ich mag die Frage eigentlich gar nicht.“",
+     "t": 265
+    },
+    {
+     "q": "Die Kleidung kommt aus einer großen Kette.",
+     "answer": false,
+     "explain": "„… keine Kette, sondern lokal produziertes Zeug.“",
+     "t": 362
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "dass sie nicht gerne ___ machen",
+     "answers": [
+      "Smalltalk"
+     ],
+     "explain": "Smalltalk – small talk",
+     "t": 0
+    },
+    {
+     "q": "Und das für die ___",
+     "answers": [
+      "Jahreszeit"
+     ],
+     "explain": "Jahreszeit – season",
+     "t": 37
+    },
+    {
+     "q": "___!",
+     "answers": [
+      "Herrlich"
+     ],
+     "explain": "herrlich – wonderful, glorious",
+     "t": 43
+    },
+    {
+     "q": "und suche halt einen ___",
+     "answers": [
+      "Gesprächspartner"
+     ],
+     "explain": "Gesprächspartner – conversation partner",
+     "t": 89
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "wird eine ___ Antwort gegeben",
+     "answers": [
+      "ehrliche"
+     ],
+     "explain": "ehrlich – honest",
+     "t": 99
+    },
+    {
+     "q": "mein Hund hat sich die ___ gebrochen",
+     "answers": [
+      "Pfote"
+     ],
+     "explain": "Pfote – paw",
+     "t": 99
+    },
+    {
+     "q": "Die Sonne ___.",
+     "answers": [
+      "genießen"
+     ],
+     "explain": "genießen – to enjoy",
+     "t": 206
+    },
+    {
+     "q": "___ in Berlin – furchtbar!",
+     "answers": [
+      "Wohnungspreise"
+     ],
+     "explain": "Wohnungspreis – housing price",
+     "t": 217
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Das Essen war ___. (furchtbar)",
+     "answers": [
+      "furchtbar"
+     ],
+     "explain": "furchtbar – terrible"
+    },
+    {
+     "q": "Ich ___ im Internet. (recherchieren)",
+     "answers": [
+      "recherchiere"
+     ],
+     "explain": "recherchieren – to research"
+    },
+    {
+     "q": "Er ist ___ krank. (angeblich)",
+     "answers": [
+      "angeblich"
+     ],
+     "explain": "angeblich – supposedly, allegedly"
+    },
+    {
+     "q": "Die Wohnung hat 60 ___. (Quadratmeter)",
+     "answers": [
+      "Quadratmeter"
+     ],
+     "explain": "Quadratmeter – square metre"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Kapitalismus tut",
+      "nicht gut.",
+      "Zu viel",
+      "unserer Welt auch"
+     ],
+     "answer": "Zu viel Kapitalismus tut unserer Welt auch nicht gut.",
+     "alt": []
+    },
+    {
+     "words": [
+      "und",
+      "bis bald!",
+      "Vielen Dank"
+     ],
+     "answer": "Vielen Dank und bis bald!",
+     "alt": []
+    },
+    {
+     "words": [
+      "ist, dass",
+      "Das Wichtigste",
+      "gesund ist.",
+      "man"
+     ],
+     "answer": "Das Wichtigste ist, dass man gesund ist.",
+     "alt": []
+    },
+    {
+     "words": [
+      "den USA.",
+      "Das macht",
+      "man in"
+     ],
+     "answer": "Das macht man in den USA.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Mein ___: Es hat sich gelohnt.",
+     "options": [
+      "Fazit",
+      "treiben",
+      "Quadratmeter"
+     ],
+     "answer": 0,
+     "explain": "Fazit – conclusion"
+    },
+    {
+     "q": "Ich ___ kleine Läden.",
+     "options": [
+      "Smalltalk",
+      "einstellen",
+      "unterstütze"
+     ],
+     "answer": 2,
+     "explain": "unterstützen – to support"
+    },
+    {
+     "q": "Ich kaufe gern ___ Produkte.",
+     "options": [
+      "Wohnungspreis",
+      "Pfote",
+      "lokale"
+     ],
+     "answer": 2,
+     "explain": "lokal – local"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Schreiben Sie einen kurzen Smalltalk (8–10 Zeilen) zwischen zwei Personen, die sich auf einer Party kennenlernen. Benutzen Sie mindestens ein Kompliment und zwei kurze Reaktionen.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Smalltalk in Deutschland"
+    }
+   ],
+   "model": "A: Hallo! Ganz schön voll hier, oder?\nB: Ja, total! Kennst du die Gastgeberin?\nA: Ja, wir arbeiten zusammen. Und du?\nB: Wir wohnen im selben Haus. Übrigens: Schöne Brille!\nA: Oh, danke! Die habe ich in einem kleinen Laden gekauft.\nB: Echt? Wo denn?\nA: Gleich um die Ecke vom Bahnhof.\nB: Super, da schaue ich mal vorbei."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie diese Woche dreimal Smalltalk auf Deutsch – mit Nachbarn, an der Kasse oder im Kurs. Beginnen Sie mit dem Wetter oder einem Kompliment.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Schönes Wetter heute!",
+   "Wie gefällt Ihnen …?",
+   "Schöne …! Wo haben Sie die gekauft?",
+   "Finde ich auch.",
+   "Was machen Sie sonst so?"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „small talk“ auf Deutsch?",
+    "a": "Smalltalk"
+   },
+   {
+    "q": "Wie sagt man „to be known for“ auf Deutsch?",
+    "a": "bekannt sein für"
+   },
+   {
+    "q": "Wie sagt man „season“ auf Deutsch?",
+    "a": "Jahreszeit"
+   },
+   {
+    "q": "Wie sagt man „wonderful, glorious“ auf Deutsch?",
+    "a": "herrlich"
+   },
+   {
+    "q": "Wie sagt man „to prepare for“ auf Deutsch?",
+    "a": "sich einstellen auf"
+   },
+   {
+    "q": "Wie sagt man „to be forced“ auf Deutsch?",
+    "a": "gezwungen sein"
+   }
+  ],
+  "can_do": [
+   "I can start a conversation with a small-talk topic.",
+   "I react with short phrases.",
+   "I give and react to a compliment.",
+   "I know topics that are usually avoided."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Mögen Sie Smalltalk? Warum (nicht)?",
+   "Über welche Themen reden Sie gern?",
+   "Welche Fragen finden Sie zu persönlich?",
+   "Wie ist Smalltalk in Ihrem Land?"
+  ]
+ },
+ "culture_note": {
+  "title": "„Wie geht's?“ in Deutschland",
+  "text": "In many English-speaking countries 'How are you?' is just a greeting. In Germany, 'Wie geht's?' is usually asked by people who know each other – and it is often meant as a real question. Don't be surprised if someone tells you honestly that they had a bad week. With strangers, Germans usually skip it and just say 'Hallo' or 'Guten Tag'. Salary and rent are private topics, while the weather, the city and holidays are safe."
+ }
+}

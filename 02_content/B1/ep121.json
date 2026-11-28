@@ -459,7 +459,9 @@
     "text": "Bist du bereit, unseren Zuschauern heute alles zu erklären?",
     "t": 23
    },
-   "example_new": "Ich bin bereit für die Prüfung."
+   "example_new": "Ich bin bereit für die Prüfung.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -567,7 +569,9 @@
     "text": "und die könnt ihr im Prinzip ganz easy auswendig lernen",
     "t": 126
    },
-   "example_new": "Ich lerne das Gedicht auswendig."
+   "example_new": "Ich lerne das Gedicht auswendig.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -599,7 +603,9 @@
     "text": "der eigentliche Unterschied zwischen zu und um zu ist die Funktion",
     "t": 149
    },
-   "example_new": "Welche Funktion hat dieser Knopf?"
+   "example_new": "Welche Funktion hat dieser Knopf?",
+   "icon": "function",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -629,7 +635,9 @@
     "text": "und der Schlüssel zu seiner Rolle sind oft Fragen",
     "t": 149
    },
-   "example_new": "Übung ist der Schlüssel zum Erfolg."
+   "example_new": "Übung ist der Schlüssel zum Erfolg.",
+   "icon": "key",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -675,7 +683,9 @@
     "text": "Ich habe heute keine Lust darauf, Deutsch zu lernen.",
     "t": 197
    },
-   "example_new": "Ich habe keine Lust auf Regen."
+   "example_new": "Ich habe keine Lust auf Regen.",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -860,7 +870,8 @@
      "das Objekt",
      "die Ausnahme",
      "feste Regel"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Lernen",
@@ -872,7 +883,8 @@
      "der Klärungsbedarf",
      "grundsätzlich",
      "eindeutig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ziele und Pläne",
@@ -883,7 +895,8 @@
      "versuchen",
      "keine Lust haben auf",
      "bereit sein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -895,7 +908,8 @@
      "vergessen",
      "streng genommen",
      "der Einfachheit halber"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

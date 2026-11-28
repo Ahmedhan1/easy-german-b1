@@ -332,7 +332,9 @@
     "text": "In diesem Behälter hier ist das Scheibenwischwasser.",
     "t": 49
    },
-   "example_new": "Der Behälter ist fast leer."
+   "example_new": "Der Behälter ist fast leer.",
+   "icon": "container",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -393,7 +395,9 @@
     "text": "und das sind die Scheibenwischer",
     "t": 75
    },
-   "example_new": "Bei Regen braucht man die Scheibenwischer."
+   "example_new": "Bei Regen braucht man die Scheibenwischer.",
+   "icon": "wiper",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -409,7 +413,9 @@
     "t": 75
    },
    "example_new": "Schau in den Spiegel, bevor du abbiegst.",
-   "note": "der Seitenspiegel, der Rückspiegel"
+   "note": "der Seitenspiegel, der Rückspiegel",
+   "icon": "square-rounded",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -599,7 +605,9 @@
     "text": "Wir haben hier das Lenkrad, die Hupe",
     "t": 213
    },
-   "example_new": "Halt das Lenkrad mit beiden Händen!"
+   "example_new": "Halt das Lenkrad mit beiden Händen!",
+   "icon": "wheel",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -630,7 +638,9 @@
     "text": "die verschiedenen Anzeigen",
     "t": 213
    },
-   "example_new": "Die Tankanzeige steht auf null."
+   "example_new": "Die Tankanzeige steht auf null.",
+   "icon": "gauge",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -708,7 +718,9 @@
     "text": "So, wir haben ein paar Besorgungen gemacht.",
     "t": 273
    },
-   "example_new": "Ich muss noch Besorgungen machen."
+   "example_new": "Ich muss noch Besorgungen machen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -744,7 +756,8 @@
      "die Stoßstange",
      "der Scheinwerfer",
      "der Blinker"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Innenraum",
@@ -756,7 +769,8 @@
      "das Gaspedal",
      "die Bremse",
      "der Beifahrersitz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Fahren",
@@ -769,13 +783,15 @@
      "einparken",
      "rückwärts",
      "die Geschwindigkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
     "items": [
      "Besorgungen machen"
-    ]
+    ],
+    "icon": "hammer"
    }
   ]
  },

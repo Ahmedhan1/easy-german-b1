@@ -567,7 +567,9 @@
     "text": "Was ist denn aus deiner Leidenschaft geworden?",
     "t": 51
    },
-   "example_new": "Musik ist meine Leidenschaft."
+   "example_new": "Musik ist meine Leidenschaft.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -582,7 +584,9 @@
     "text": "wie Janusch mir ein selbstgemachtes Meme zeigt",
     "t": 62
    },
-   "example_new": "Der Kuchen ist selbstgemacht."
+   "example_new": "Der Kuchen ist selbstgemacht.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -598,7 +602,9 @@
     "t": 62
    },
    "example_new": "Die Aufzählung ist sehr lang.",
-   "note": "aufzählen"
+   "note": "aufzählen",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -613,7 +619,9 @@
     "text": "Würdest du heute mal den Müll rausbringen",
     "t": 106
    },
-   "example_new": "Wer bringt heute den Müll raus?"
+   "example_new": "Wer bringt heute den Müll raus?",
+   "icon": "trash",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -644,7 +652,9 @@
     "t": 121
    },
    "example_new": "Wir verknüpfen die zwei Ideen.",
-   "forms": "verknüpft – hat verknüpft"
+   "forms": "verknüpft – hat verknüpft",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -737,7 +747,9 @@
     "text": "oder ins Museum gehen",
     "t": 216
    },
-   "example_new": "Wir gehen am Sonntag ins Museum."
+   "example_new": "Wir gehen am Sonntag ins Museum.",
+   "icon": "building-arch",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -768,7 +780,9 @@
     "t": 349
    },
    "example_new": "Die Kinder basteln Laternen.",
-   "forms": "bastelt – hat gebastelt"
+   "forms": "bastelt – hat gebastelt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -848,21 +862,24 @@
      "verknüpfen",
      "verneinend",
      "doppelt"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Kommunikation",
     "items": [
      "vorstellen",
      "betonen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "amüsant",
      "elegant"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Freizeit",
@@ -871,19 +888,22 @@
      "selbstgemacht",
      "das Museum",
      "basteln"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Haushalt",
     "items": [
      "den Müll rausbringen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Medien",
     "items": [
      "posten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
@@ -891,19 +911,22 @@
      "die Option",
      "die Auswahl",
      "wählen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reaktionen",
     "items": [
      "Mist"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Technik",
     "items": [
      "hochfahren"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

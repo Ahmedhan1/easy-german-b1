@@ -722,7 +722,9 @@
     "t": 228
    },
    "example_new": "Unser Hund ist entlaufen.",
-   "forms": "entläuft – ist entlaufen"
+   "forms": "entläuft – ist entlaufen",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -770,7 +772,8 @@
      "entwaffnen",
      "entdecken",
      "entlaufen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Grundwörter und Gegenteile",
@@ -784,7 +787,8 @@
      "bedecken",
      "sich trennen von",
      "das Tuch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -797,7 +801,8 @@
      "wortwörtlich",
      "der Normalzustand",
      "sich erinnern"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -687,7 +687,9 @@
     "text": "an die Verkehrsregeln in Deutschland",
     "t": 1
    },
-   "example_new": "Kinder lernen die Verkehrsregeln in der Schule."
+   "example_new": "Kinder lernen die Verkehrsregeln in der Schule.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -733,7 +735,9 @@
     "t": 19
    },
    "example_new": "Das regt mich auf!",
-   "forms": "regt auf – hat aufgeregt"
+   "forms": "regt auf – hat aufgeregt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1072,7 +1076,9 @@
     "text": "Ich habe kein schlechtes Gewissen",
     "t": 556
    },
-   "example_new": "Ich habe ein schlechtes Gewissen."
+   "example_new": "Ich habe ein schlechtes Gewissen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1087,7 +1093,9 @@
     "text": "Parken im Halteverbot",
     "t": 561
    },
-   "example_new": "Im Halteverbot darf man nicht parken."
+   "example_new": "Im Halteverbot darf man nicht parken.",
+   "icon": "train",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1105,21 +1113,24 @@
      "der Spielraum",
      "sich erwischen lassen",
      "befolgen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "die Verkehrsregeln",
      "das Halteverbot"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewertung",
     "items": [
      "vernünftig",
      "sinnvoll"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Denken",
@@ -1129,52 +1140,60 @@
      "Sinn ergeben",
      "pauschal",
      "einsehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "aufregen",
      "schlechtes Gewissen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Klischees",
     "items": [
      "nachsagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "die Bürokratie",
      "die Allgemeinheit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Vertrauen",
     "items": [
      "sich verlassen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freiheit",
     "items": [
      "einschränken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "belehren",
      "ermahnen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kultur",
     "items": [
      "die Streitkultur"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

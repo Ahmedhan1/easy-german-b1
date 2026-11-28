@@ -630,7 +630,9 @@
     "text": "„Ey“ kann sowohl eine positive Überraschung sein",
     "t": 106
    },
-   "example_new": "Was für eine Überraschung!"
+   "example_new": "Was für eine Überraschung!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -646,7 +648,9 @@
     "t": 106
    },
    "example_new": "Die Empörung war groß.",
-   "note": "empört"
+   "note": "empört",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -708,7 +712,9 @@
     "t": 195
    },
    "example_new": "Lasst uns auf das neue Jahr anstoßen!",
-   "forms": "stößt an – hat angestoßen"
+   "forms": "stößt an – hat angestoßen",
+   "icon": "glass",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -799,7 +805,9 @@
     "t": 256
    },
    "example_new": "Beeil dich, der Bus kommt!",
-   "forms": "beeilt sich – hat sich beeilt"
+   "forms": "beeilt sich – hat sich beeilt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -815,7 +823,9 @@
     "t": 307
    },
    "example_new": "Er flucht im Stau.",
-   "forms": "flucht – hat geflucht"
+   "forms": "flucht – hat geflucht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -876,7 +886,9 @@
     "text": "Das heißt, ich drücke eigentlich Zweifel aus.",
     "t": 390
    },
-   "example_new": "Ich habe Zweifel."
+   "example_new": "Ich habe Zweifel.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -937,14 +949,16 @@
      "die Kurzform",
      "die Lautmalerei",
      "die Intensität"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "verwirrend",
      "nützlich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kommunikation",
@@ -954,7 +968,8 @@
      "relativieren",
      "ablehnen",
      "die Bestätigung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -963,51 +978,59 @@
      "die Empörung",
      "fluchen",
      "der Zweifel"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gesundheit",
     "items": [
      "niesen",
      "das Anzeichen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Höflichkeit",
     "items": [
      "Gesundheit!",
      "unhöflich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Feiern",
     "items": [
      "anstoßen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kultur",
     "items": [
      "das Ritual"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "das Geräusch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "sich beeilen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Denken",
     "items": [
      "überzeugt"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

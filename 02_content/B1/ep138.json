@@ -645,7 +645,9 @@
     "text": "Was hast du direkt nach der Schulzeit gemacht?",
     "t": 27
    },
-   "example_new": "In meiner Schulzeit hatte ich viele Freunde."
+   "example_new": "In meiner Schulzeit hatte ich viele Freunde.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -661,7 +663,9 @@
     "t": 30
    },
    "example_new": "Nach dem Abi mache ich ein Auslandsjahr.",
-   "note": "das Ausland"
+   "note": "das Ausland",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -691,7 +695,9 @@
     "text": "also eine Versicherung verkauft",
     "t": 57
    },
-   "example_new": "Hast du eine Krankenversicherung?"
+   "example_new": "Hast du eine Krankenversicherung?",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -722,7 +728,9 @@
     "t": 67
    },
    "example_new": "Die Firma stellt neue Mitarbeiter ein.",
-   "forms": "stellt ein – hat eingestellt"
+   "forms": "stellt ein – hat eingestellt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -754,7 +762,9 @@
     "t": 144
    },
    "example_new": "Die Reise hat mich stark geprägt.",
-   "forms": "prägt – hat geprägt"
+   "forms": "prägt – hat geprägt",
+   "icon": "shape",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -784,7 +794,9 @@
     "text": "als auch Freundschaften schließen",
     "t": 147
    },
-   "example_new": "Im Ausland schließt man schnell Freundschaften."
+   "example_new": "Im Ausland schließt man schnell Freundschaften.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -799,7 +811,9 @@
     "text": "Ja, keine Zeitverschwendung.",
     "t": 147
    },
-   "example_new": "Das Meeting war Zeitverschwendung."
+   "example_new": "Das Meeting war Zeitverschwendung.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -814,7 +828,9 @@
     "text": "weil ich mich halt schlagartig um meine eigenen Sachen kümmern musste",
     "t": 160
    },
-   "example_new": "Schlagartig wurde es dunkel."
+   "example_new": "Schlagartig wurde es dunkel.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -830,7 +846,9 @@
     "t": 160
    },
    "example_new": "Ich komme gut allein klar.",
-   "forms": "kommt klar – ist klargekommen"
+   "forms": "kommt klar – ist klargekommen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -936,7 +954,9 @@
     "text": "Also vielleicht würde ich mir mehr Zeit lassen",
     "t": 394
    },
-   "example_new": "Lass dir Zeit!"
+   "example_new": "Lass dir Zeit!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -996,7 +1016,9 @@
     "text": "eigentlich hätte ich damals so was Handwerkliches machen sollen",
     "t": 445
    },
-   "example_new": "Er hat handwerkliches Talent."
+   "example_new": "Er hat handwerkliches Talent.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1041,7 +1063,9 @@
     "text": "die man nicht in den Lebenslauf schreibt",
     "t": 601
    },
-   "example_new": "Schick mir bitte deinen Lebenslauf."
+   "example_new": "Schick mir bitte deinen Lebenslauf.",
+   "icon": "sum",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1051,13 +1075,15 @@
     "label": "Schule",
     "items": [
      "die Schulzeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "das Auslandsjahr"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Arbeit",
@@ -1066,20 +1092,23 @@
      "einstellen",
      "handwerklich",
      "der Lebenslauf"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Geld",
     "items": [
      "die Versicherung"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Bildung",
     "items": [
      "die Ausbildung",
      "abbrechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Erfahrungen",
@@ -1088,20 +1117,23 @@
      "die Erinnerung",
      "sich ausprobieren",
      "die Komfortzone"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "eigenständig",
      "selbstbewusst"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "Freundschaften schließen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
@@ -1109,13 +1141,15 @@
      "die Zeitverschwendung",
      "schlagartig",
      "sich Zeit lassen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Alltag",
     "items": [
      "klarkommen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Leben",
@@ -1124,20 +1158,23 @@
      "Verantwortung übernehmen",
      "die Abwechslung",
      "der Umstand"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Studium",
     "items": [
      "der Studiengang",
      "das Auslandssemester"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planung",
     "items": [
      "hinten anstellen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
