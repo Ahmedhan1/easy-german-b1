@@ -741,8 +741,8 @@
     "t": 149
    },
    "example_new": "Heute bin ich gut gelaunt.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v12",
@@ -896,8 +896,8 @@
    },
    "example_new": "Das hat mich verletzt.",
    "forms": "verletzt – hat verletzt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -959,8 +959,8 @@
     "t": 478
    },
    "example_new": "Sie zeigt viel Mitgefühl.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

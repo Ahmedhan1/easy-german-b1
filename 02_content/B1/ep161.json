@@ -555,8 +555,8 @@
     "t": 37
    },
    "example_new": "Ich wohne in einem ruhigen Viertel.",
-   "icon": "clock-hour-3",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock-hour-3"
   },
   {
    "id": "v02",
@@ -572,8 +572,8 @@
     "t": 37
    },
    "example_new": "Der Dom prägt das Stadtbild.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v03",
@@ -589,8 +589,8 @@
     "t": 37
    },
    "example_new": "Die Altstadt hat viel Flair.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v04",
@@ -606,8 +606,8 @@
     "t": 56
    },
    "example_new": "Das Büro ist gut mit der Bahn erreichbar.",
-   "icon": "accessible",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "accessible"
   },
   {
    "id": "v05",
@@ -732,8 +732,8 @@
    },
    "example_new": "Sie hat viel durchgemacht.",
    "forms": "macht durch – hat durchgemacht",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -764,8 +764,8 @@
     "t": 233
    },
    "example_new": "Er hat es mir durch die Blume gesagt.",
-   "icon": "flower",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "flower"
   },
   {
    "id": "v15",
@@ -796,8 +796,8 @@
     "t": 379
    },
    "example_new": "Vor meinem Haus ist eine Baustelle.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v17",
@@ -921,8 +921,8 @@
     "t": 561
    },
    "example_new": "Das Café ist ein Geheimtipp.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -938,8 +938,8 @@
     "t": 674
    },
    "example_new": "Das ist meine ehemalige Schule.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

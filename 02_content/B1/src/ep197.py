@@ -72,10 +72,10 @@ ausfallen | Verb, trennbar | to be cancelled | häufig aus | Der Zug fällt heut
 Aufgeschlossenheit | Nomen | open-mindedness | ganz viel Aufgeschlossenheit | Ich schätze ihre Aufgeschlossenheit. | a=die | p=(kein Plural) | l=extra | g=Charakter
 überbieten | Verb | to top, to beat | Wie kann man das überbieten? | Diesen Abend kann man nicht überbieten. | l=extra | g=Bewertung | f=überbietet – hat überboten
 """)
-c.grammar_lib("konjunktiv1_redewiedergabe", ["Mir wurde gesagt, dass in Deutschland alles so pünktlich sei"],
+c.grammar_lib("konj1_redewiedergabe", ["Mir wurde gesagt, dass in Deutschland alles so pünktlich sei"],
  new=["Man hat mir gesagt, Istanbul sei sehr laut.", "Er meint, er habe keine Zeit.", "Sie sagt, das Essen sei lecker."],
  note="In reported speech, formal or careful speakers use Konjunktiv I: sei, habe, komme … In everyday speech, indicative or Konjunktiv II is also common.", title_en="Er sagt, es sei …")
-c.grammar_lib("relativsatz_wo_dessen", ["die Fähre", "Es gibt kein Wochenende, an dem es langweilig wird."],
+c.grammar_lib("relativ_praep", ["deren Namen ich gerade vergessen habe", "Es gibt kein Wochenende, an dem es langweilig wird."],
  new=["Das ist das Café, in dem wir uns treffen.", "Das ist die Stadt, deren Namen ich vergessen habe.", "Der Tag, an dem wir ankamen, war sonnig."],
  note="Preposition + relative pronoun (an dem, in dem); genitive relative pronoun dessen/deren for possession.", title_en="an dem / deren")
 finish(c, title_de="Istanbul mit Easy Turkish", title_en="Istanbul with Easy Turkish",
@@ -106,4 +106,4 @@ Emre: Man hatte mir gesagt, die Deutschen seien kühl, aber die Leute waren sehr
  mission="Recherchieren Sie eine Stadt auf zwei Kontinenten oder an einer Grenze. Stellen Sie drei Orte vor, die man dort besuchen sollte.", starters=["Die Stadt ist bekannt für …", "Es ist so anders als …", "Man hatte mir gesagt, … sei …", "Mein größter Kulturschock war …", "Was will man mehr?"],
  memo=["Haben Sie schon einmal auf einem Markt gehandelt?", "Was war Ihr größter Kulturschock?", "Welche Stadt möchten Sie besuchen?", "Was bringen Sie gern als Mitbringsel mit?"],
  culture=("Deutsch-türkische Verbindungen", "Turkey and the German-speaking countries are closely connected. Around three million people with Turkish roots live in Germany, and many Germans and Austrians live in Istanbul or along the Turkish coast. Istanbul has German schools, a German consulate general, German bookshops and cultural institutes. Turkish dishes such as Döner, Börek and Baklava are part of everyday food culture in Germany – and Germany is one of the most important trading partners of Turkey."),
- pron="lange_kurze_vokale", pron_items=[("die Fähre", "lang: FÄÄ-re"), ("der Basar", "lang: Ba-SAAR"), ("handeln", "kurz: HAN-deln"), ("die Möwe", "lang: MÖÖ-we")])
+ pron="vokallaenge", pron_items=[("die Fähre", "lang: FÄÄ-re"), ("der Basar", "lang: Ba-SAAR"), ("handeln", "kurz: HAN-deln"), ("die Möwe", "lang: MÖÖ-we")])

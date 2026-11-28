@@ -695,7 +695,9 @@
     "t": 1
    },
    "example_new": "Wir mieten ein Auto für den Urlaub.",
-   "forms": "mietet – hat gemietet"
+   "forms": "mietet – hat gemietet",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -710,7 +712,9 @@
     "text": "Einen Zwischenstopp machen wir in Münster.",
     "t": 31
    },
-   "example_new": "Wir machen einen Zwischenstopp in Paris."
+   "example_new": "Wir machen einen Zwischenstopp in Paris.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -741,7 +745,9 @@
     "t": 172
    },
    "example_new": "Er verrichtet seine Arbeit gut.",
-   "forms": "verrichtet – hat verrichtet"
+   "forms": "verrichtet – hat verrichtet",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -772,7 +778,9 @@
     "text": "auf andere Verkehrsteilnehmer achten",
     "t": 208
    },
-   "example_new": "Alle Verkehrsteilnehmer müssen aufpassen."
+   "example_new": "Alle Verkehrsteilnehmer müssen aufpassen.",
+   "icon": "road",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -819,7 +827,9 @@
     "text": "von Speditionen angerufen",
     "t": 260
    },
-   "example_new": "Er arbeitet bei einer Spedition."
+   "example_new": "Er arbeitet bei einer Spedition.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -850,7 +860,9 @@
     "text": "Wir machen jetzt eine Pause auf einem Rastplatz.",
     "t": 411
    },
-   "example_new": "Am Rastplatz gibt es Toiletten."
+   "example_new": "Am Rastplatz gibt es Toiletten.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -865,7 +877,9 @@
     "text": "gibt es normalerweise eine Tankstelle",
     "t": 411
    },
-   "example_new": "Wir müssen zur Tankstelle."
+   "example_new": "Wir müssen zur Tankstelle.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -895,7 +909,9 @@
     "text": "Weil ich Diät mache.",
     "t": 492
    },
-   "example_new": "Ich mache seit einer Woche Diät."
+   "example_new": "Ich mache seit einer Woche Diät.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -910,7 +926,9 @@
     "text": "Es gibt keine Maut",
     "t": 668
    },
-   "example_new": "In Frankreich zahlt man Maut."
+   "example_new": "In Frankreich zahlt man Maut.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -925,7 +943,9 @@
     "text": "Es gibt oft kein Tempolimit",
     "t": 691
    },
-   "example_new": "Auf der Landstraße gilt ein Tempolimit."
+   "example_new": "Auf der Landstraße gilt ein Tempolimit.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -941,7 +961,9 @@
     "t": 691
    },
    "example_new": "Man darf nicht rechts überholen.",
-   "forms": "überholt – hat überholt"
+   "forms": "überholt – hat überholt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -956,7 +978,9 @@
     "text": "wenn man ein besonderes Anliegen hat",
     "t": 736
    },
-   "example_new": "Haben Sie ein Anliegen?"
+   "example_new": "Haben Sie ein Anliegen?",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -987,7 +1011,9 @@
     "text": "diesen Drang durchzukommen",
     "t": 771
    },
-   "example_new": "Ich habe den Drang, zu reisen."
+   "example_new": "Ich habe den Drang, zu reisen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1027,33 +1053,38 @@
     "label": "Besitz",
     "items": [
      "besitzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "mieten",
      "der Zwischenstopp"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Umwelt",
     "items": [
      "umweltschädlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "verrichten",
      "die Spedition"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Denken",
     "items": [
      "abdriften"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
@@ -1064,57 +1095,66 @@
      "die Maut",
      "das Tempolimit",
      "überholen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewegung",
     "items": [
      "anrempeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich verständigen",
      "ein Anliegen haben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "vorkommen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "eintönig",
      "gespenstisch"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gesundheit",
     "items": [
      "Diät machen"
-    ]
+    ],
+    "icon": "hammer"
    },
    {
     "label": "Handlungen",
     "items": [
      "durchpowern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "der Drang"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Geografie",
     "items": [
      "der Ärmelkanal"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

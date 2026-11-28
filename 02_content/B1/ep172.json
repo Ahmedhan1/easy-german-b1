@@ -726,8 +726,8 @@
     "t": 42
    },
    "example_new": "Mein Vater ist seit Mai im Ruhestand.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v03",
@@ -774,8 +774,8 @@
     "t": 91
    },
    "example_new": "Er macht jetzt den Meister.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v06",
@@ -821,8 +821,8 @@
     "t": 148
    },
    "example_new": "Sie verdient ihren Lebensunterhalt als Lehrerin.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v09",
@@ -868,8 +868,8 @@
     "t": 189
    },
    "example_new": "Er arbeitet bei einem Großkonzern.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v12",
@@ -885,8 +885,8 @@
     "t": 189
    },
    "example_new": "Sie ist in der Führungsebene.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v13",
@@ -932,8 +932,8 @@
     "t": 391
    },
    "example_new": "Ich habe geregelte Arbeitszeiten.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v16",
@@ -979,8 +979,8 @@
     "t": 480
    },
    "example_new": "Nach dem Jobwechsel bin ich glücklicher.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v19",
@@ -1027,8 +1027,8 @@
    },
    "example_new": "Verschwende keine Zeit!",
    "forms": "verschwendet – hat verschwendet",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v22",
@@ -1075,8 +1075,8 @@
     "t": 721
    },
    "example_new": "Sie brennt für ihren Beruf.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -1092,8 +1092,8 @@
     "t": 748
    },
    "example_new": "Ich drücke dir die Daumen für die Prüfung!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

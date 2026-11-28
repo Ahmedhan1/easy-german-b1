@@ -685,8 +685,8 @@
     "t": 3
    },
    "example_new": "Übergewicht kann krank machen.",
-   "icon": "weight",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "weight"
   },
   {
    "id": "v02",
@@ -702,8 +702,8 @@
     "t": 30
    },
    "example_new": "Er ist seit drei Monaten arbeitslos.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v03",
@@ -798,8 +798,8 @@
    },
    "example_new": "Ich bewerbe mich als Lehrerin.",
    "forms": "bewirbt sich – hat sich beworben",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v09",
@@ -848,8 +848,8 @@
    },
    "example_new": "Hat das hingehauen?",
    "forms": "haut hin – hat hingehauen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v12",
@@ -880,8 +880,8 @@
     "t": 235
    },
    "example_new": "Der Aufwand lohnt sich.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v14",
@@ -898,8 +898,8 @@
    },
    "example_new": "Wir teilen die Kosten auf.",
    "forms": "teilt auf – hat aufgeteilt",
-   "icon": "divide",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "divide"
   },
   {
    "id": "v15",
@@ -930,8 +930,8 @@
     "t": 364
    },
    "example_new": "Ein gutes Umfeld ist wichtig.",
-   "icon": "social",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "social"
   },
   {
    "id": "v17",
@@ -947,8 +947,8 @@
     "t": 546
    },
    "example_new": "Lass dir Zeit!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v18",
@@ -980,8 +980,8 @@
    },
    "example_new": "Lauf nicht weg!",
    "forms": "läuft weg – ist weggelaufen",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v20",
@@ -997,8 +997,8 @@
     "t": 634
    },
    "example_new": "Es ist nicht leicht, Hilfe anzunehmen.",
-   "icon": "help",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "help"
   },
   {
    "id": "v21",
@@ -1014,8 +1014,8 @@
     "t": 666
    },
    "example_new": "Schlaf erst mal eine Nacht drüber!",
-   "icon": "moon",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "moon"
   },
   {
    "id": "v22",
@@ -1078,8 +1078,8 @@
     "t": 777
    },
    "example_new": "Sie schreibt seit Jahren Tagebuch.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   }
  ],
  "vocab_map": {

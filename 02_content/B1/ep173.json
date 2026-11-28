@@ -599,8 +599,8 @@
     "t": 23
    },
    "example_new": "Zu meiner Erleichterung war alles gut.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -631,8 +631,8 @@
     "t": 47
    },
    "example_new": "Die Gebärmutter ist ein Organ.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v06",
@@ -648,8 +648,8 @@
     "t": 65
    },
    "example_new": "Nimm bitte Rücksicht auf die anderen!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v07",
@@ -680,8 +680,8 @@
     "t": 98
    },
    "example_new": "Ich mache mich im Internet schlau.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v09",
@@ -728,8 +728,8 @@
     "t": 168
    },
    "example_new": "Wer ist dafür zuständig?",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v12",
@@ -760,8 +760,8 @@
     "t": 204
    },
    "example_new": "Er war peinlich berührt.",
-   "icon": "mood-wink-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-wink-2"
   },
   {
    "id": "v14",
@@ -808,8 +808,8 @@
     "t": 317
    },
    "example_new": "Probleme darf man nicht unter den Tisch kehren.",
-   "icon": "table",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "table"
   },
   {
    "id": "v17",
@@ -826,8 +826,8 @@
    },
    "example_new": "Sie hat es nur angedeutet.",
    "forms": "deutet an – hat angedeutet",
-   "icon": "table",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "table"
   },
   {
    "id": "v18",
@@ -859,8 +859,8 @@
    },
    "example_new": "Aus Scham hat sie nichts gesagt.",
    "note": "sich schämen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -877,8 +877,8 @@
    },
    "example_new": "Die Krankheit schränkt ihn stark ein.",
    "forms": "schränkt ein – hat eingeschränkt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -939,8 +939,8 @@
     "t": 666
    },
    "example_new": "Die Reparatur geht ins Geld.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v25",
@@ -957,8 +957,8 @@
    },
    "example_new": "Ich melde mich heute krank.",
    "forms": "meldet sich krank – hat sich krankgemeldet",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v26",
@@ -975,8 +975,8 @@
    },
    "example_new": "Du musst dich nicht dafür schämen.",
    "forms": "schämt sich – hat sich geschämt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

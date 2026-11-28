@@ -689,8 +689,8 @@
     "t": 0
    },
    "example_new": "Wir machen schon Urlaubspläne für den Sommer.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v02",
@@ -706,8 +706,8 @@
     "t": 27
    },
    "example_new": "Ich habe noch fünf Urlaubstage.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v03",
@@ -723,8 +723,8 @@
     "t": 30
    },
    "example_new": "Sie ist in einem festen Angestelltenverhältnis.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v04",
@@ -755,8 +755,8 @@
     "t": 70
    },
    "example_new": "Der Pfarrer hält die Predigt.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v06",
@@ -772,8 +772,8 @@
     "t": 94
    },
    "example_new": "Bei Innovationen hat die Firma die Nase vorn.",
-   "icon": "mood-neutral",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-neutral"
   },
   {
    "id": "v07",
@@ -789,8 +789,8 @@
     "t": 94
    },
    "example_new": "Sie ist im Mutterschutz.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v08",
@@ -806,8 +806,8 @@
     "t": 110
    },
    "example_new": "Er arbeitet selbstständig als Fotograf.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v09",
@@ -823,8 +823,8 @@
     "t": 133
    },
    "example_new": "Mein Arbeitgeber ist sehr flexibel.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -840,8 +840,8 @@
     "t": 621
    },
    "example_new": "Ich habe zehn Stunden am Stück gearbeitet.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v11",
@@ -873,8 +873,8 @@
    },
    "example_new": "Im Urlaub kann ich gut abschalten.",
    "forms": "schaltet ab – hat abgeschaltet",
-   "icon": "switch",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "switch"
   },
   {
    "id": "v13",
@@ -890,8 +890,8 @@
     "t": 214
    },
    "example_new": "Thomas Mann war ein berühmter Schriftsteller.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v14",
@@ -922,8 +922,8 @@
     "t": 359
    },
    "example_new": "Das Team ist voll ausgelastet.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v16",
@@ -954,8 +954,8 @@
     "t": 435
    },
    "example_new": "Musik ist meine Leidenschaft.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -1002,8 +1002,8 @@
     "t": 555
    },
    "example_new": "Am Feiertag sind die Geschäfte zu.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -1049,8 +1049,8 @@
     "t": 714
    },
    "example_new": "Die Fahrt war ziemlich abenteuerlich.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v24",
@@ -1082,8 +1082,8 @@
    },
    "example_new": "Er kapselt sich von allen ab.",
    "forms": "kapselt sich ab – hat sich abgekapselt",
-   "icon": "cut",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cut"
   }
  ],
  "vocab_map": {

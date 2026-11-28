@@ -754,7 +754,9 @@
     "text": "Die Rente ist ein interessantes Konzept.",
     "t": 0
    },
-   "example_new": "Meine Oma bekommt eine kleine Rente."
+   "example_new": "Meine Oma bekommt eine kleine Rente.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -769,7 +771,9 @@
     "text": "In etwas mehr als einem Jahr gehst du offiziell in Rente.",
     "t": 20
    },
-   "example_new": "Mit 67 geht man in Rente."
+   "example_new": "Mit 67 geht man in Rente.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -784,7 +788,9 @@
     "text": "wann dein offizielles Renteneintrittsalter ist",
     "t": 0
    },
-   "example_new": "Das Renteneintrittsalter steigt."
+   "example_new": "Das Renteneintrittsalter steigt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -800,7 +806,9 @@
     "t": 0
    },
    "example_new": "Sie hat viel geleistet.",
-   "forms": "leistet – hat geleistet"
+   "forms": "leistet – hat geleistet",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -815,7 +823,9 @@
     "text": "Machst du dir Gedanken über deine Rente?",
     "t": 45
    },
-   "example_new": "Ich mache mir Gedanken über die Zukunft."
+   "example_new": "Ich mache mir Gedanken über die Zukunft.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -845,7 +855,9 @@
     "text": "Also ich decke die Rentenlücke selber ab.",
     "t": 129
    },
-   "example_new": "Viele haben eine Rentenlücke."
+   "example_new": "Viele haben eine Rentenlücke.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -861,7 +873,9 @@
     "t": 129
    },
    "example_new": "Ich lege mein Geld in Aktien an.",
-   "forms": "legt an – hat angelegt"
+   "forms": "legt an – hat angelegt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -876,7 +890,9 @@
     "text": "Sind Sie noch berufstätig",
     "t": 145
    },
-   "example_new": "Beide Eltern sind berufstätig."
+   "example_new": "Beide Eltern sind berufstätig.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -906,7 +922,9 @@
     "text": "als Übersetzer und Dolmetscher tätig",
     "t": 167
    },
-   "example_new": "Sie arbeitet als Dolmetscherin."
+   "example_new": "Sie arbeitet als Dolmetscherin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -921,7 +939,9 @@
     "text": "Ah, Sie sind pensioniert.",
     "t": 193
    },
-   "example_new": "Mein Vater ist pensionierter Lehrer."
+   "example_new": "Mein Vater ist pensionierter Lehrer.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -937,7 +957,9 @@
     "t": 227
    },
    "example_new": "Wie gestaltest du deine Freizeit?",
-   "forms": "gestaltet – hat gestaltet"
+   "forms": "gestaltet – hat gestaltet",
+   "icon": "shape",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -952,7 +974,9 @@
     "text": "so ein kleines Hochbeet anlegen",
     "t": 249
    },
-   "example_new": "Im Hochbeet wachsen Tomaten."
+   "example_new": "Im Hochbeet wachsen Tomaten.",
+   "icon": "bed",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -982,7 +1006,9 @@
     "text": "und dann hat man ja auch Verpflichtungen",
     "t": 365
    },
-   "example_new": "Ich habe viele Verpflichtungen."
+   "example_new": "Ich habe viele Verpflichtungen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -997,7 +1023,9 @@
     "text": "als rüstiger Rentner",
     "t": 420
    },
-   "example_new": "Opa ist mit 90 noch sehr rüstig."
+   "example_new": "Opa ist mit 90 noch sehr rüstig.",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1013,7 +1041,9 @@
     "t": 521
    },
    "example_new": "Ich sichere mich gegen Risiken ab.",
-   "forms": "sichert ab – hat abgesichert"
+   "forms": "sichert ab – hat abgesichert",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1029,7 +1059,9 @@
     "t": 527
    },
    "example_new": "Ich lege jeden Monat 100 Euro zurück.",
-   "forms": "legt zurück – hat zurückgelegt"
+   "forms": "legt zurück – hat zurückgelegt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1044,7 +1076,9 @@
     "text": "Nicht auf die faule Haut legen",
     "t": 574
    },
-   "example_new": "Im Urlaub lege ich mich auf die faule Haut."
+   "example_new": "Im Urlaub lege ich mich auf die faule Haut.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1059,7 +1093,9 @@
     "text": "man muss früh genug selber Rücklagen bilden",
     "t": 586
    },
-   "example_new": "Die Firma bildet Rücklagen."
+   "example_new": "Die Firma bildet Rücklagen.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1074,7 +1110,9 @@
     "text": "mehr zur Seite legen",
     "t": 586
    },
-   "example_new": "Leg etwas Geld zur Seite!"
+   "example_new": "Leg etwas Geld zur Seite!",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1089,7 +1127,9 @@
     "text": "dass man selber etwas auf die hohe Kante legt",
     "t": 646
    },
-   "example_new": "Sie legt jeden Monat etwas auf die hohe Kante."
+   "example_new": "Sie legt jeden Monat etwas auf die hohe Kante.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1104,7 +1144,9 @@
     "text": "um im Alter gut versorgt zu sein",
     "t": 639
    },
-   "example_new": "Im Alter möchte ich gut versorgt sein."
+   "example_new": "Im Alter möchte ich gut versorgt sein.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1120,19 +1162,22 @@
      "berufstätig",
      "pensioniert",
      "sich auf die faule Haut legen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Denken",
     "items": [
      "sich Gedanken machen über"
-    ]
+    ],
+    "icon": "hammer"
    },
    {
     "label": "Zahlen",
     "items": [
      "gering"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1144,50 +1189,58 @@
      "Rücklagen bilden",
      "zur Seite legen",
      "etwas auf die hohe Kante legen"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Gesundheit",
     "items": [
      "das Zipperlein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "der Dolmetscher"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Planung",
     "items": [
      "gestalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Garten",
     "items": [
      "das Hochbeet"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "der Sinn"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "die Verpflichtung"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Alter",
     "items": [
      "rüstig",
      "versorgt sein"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

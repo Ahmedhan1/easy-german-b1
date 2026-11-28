@@ -943,7 +943,9 @@
     "text": "so eine Art Flatrate fürs Bahnfahren",
     "t": 8
    },
-   "example_new": "Ich habe eine Flatrate fürs Handy."
+   "example_new": "Ich habe eine Flatrate fürs Handy.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -990,7 +992,9 @@
     "t": 79
    },
    "example_new": "Das Kind mampft einen Apfel.",
-   "forms": "mampft – hat gemampft"
+   "forms": "mampft – hat gemampft",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -1005,7 +1009,9 @@
     "text": "mit Bewunderung",
     "t": 203
    },
-   "example_new": "Ich habe große Bewunderung für sie."
+   "example_new": "Ich habe große Bewunderung für sie.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -1036,7 +1042,9 @@
     "text": "nachdem er in Vergessenheit geraten ist",
     "t": 236
    },
-   "example_new": "Das Lied ist in Vergessenheit geraten."
+   "example_new": "Das Lied ist in Vergessenheit geraten.",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1066,7 +1074,9 @@
     "text": "Hinter uns ist eine Konditorei.",
     "t": 310
    },
-   "example_new": "In der Konditorei gibt es tolle Torten."
+   "example_new": "In der Konditorei gibt es tolle Torten.",
+   "icon": "cake",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1081,7 +1091,9 @@
     "text": "einen Ersatz",
     "t": 405
    },
-   "example_new": "Ich brauche einen Ersatz für das Ei."
+   "example_new": "Ich brauche einen Ersatz für das Ei.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1096,7 +1108,9 @@
     "text": "Ja, ich gehe dem auf den Leim.",
     "t": 429
    },
-   "example_new": "Ich bin ihm auf den Leim gegangen."
+   "example_new": "Ich bin ihm auf den Leim gegangen.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1111,7 +1125,9 @@
     "text": "Er ist immer sehr schlecht gelaunt",
     "t": 620
    },
-   "example_new": "Morgens bin ich oft schlecht gelaunt."
+   "example_new": "Morgens bin ich oft schlecht gelaunt.",
+   "icon": "thumb-down",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1126,7 +1142,9 @@
     "text": "Genau, ein Händler.",
     "t": 727
    },
-   "example_new": "Der Händler verkauft Obst."
+   "example_new": "Der Händler verkauft Obst.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1141,7 +1159,9 @@
     "text": "ihren Kram verkauft",
     "t": 727
    },
-   "example_new": "Räum deinen Kram auf!"
+   "example_new": "Räum deinen Kram auf!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1186,7 +1206,9 @@
     "text": "Senf.",
     "t": 830
    },
-   "example_new": "Bratwurst mit Senf, bitte!"
+   "example_new": "Bratwurst mit Senf, bitte!",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1246,7 +1268,9 @@
     "text": "vor einem Wahrzeichen der Stadt",
     "t": 1075
    },
-   "example_new": "Der Dom ist das Wahrzeichen von Köln."
+   "example_new": "Der Dom ist das Wahrzeichen von Köln.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1261,7 +1285,9 @@
     "text": "Also hat er ihnen keinen Baugrund gegeben.",
     "t": 1075
    },
-   "example_new": "Der Baugrund ist teuer."
+   "example_new": "Der Baugrund ist teuer.",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1291,7 +1317,9 @@
     "text": "einen Pinguin in der Schneekugel",
     "t": 1163
    },
-   "example_new": "Ich sammle Schneekugeln."
+   "example_new": "Ich sammle Schneekugeln.",
+   "icon": "globe",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1301,19 +1329,22 @@
     "label": "Verkehr",
     "items": [
      "die Flatrate"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Handlungen",
     "items": [
      "gezwungenermaßen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Mut",
     "items": [
      "sich wagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Essen",
@@ -1321,20 +1352,23 @@
      "mampfen",
      "die Konditorei",
      "der Senf"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Bewunderung",
      "schlecht gelaunt"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kultur",
     "items": [
      "komponieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geschichte",
@@ -1343,58 +1377,67 @@
      "begraben",
      "das Mittelalter",
      "der Reformator"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "der Ersatz",
      "der Kram"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "auf den Leim gehen"
-    ]
+    ],
+    "icon": "walk"
    },
    {
     "label": "Berufe",
     "items": [
      "der Händler"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Wohnen",
     "items": [
      "bewohnt",
      "der Baugrund"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Religion",
     "items": [
      "das Kloster",
      "der Mönch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Stadt",
     "items": [
      "das Wahrzeichen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Bewertung",
     "items": [
      "kitschig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Souvenirs",
     "items": [
      "die Schneekugel"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

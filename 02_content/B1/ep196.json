@@ -696,7 +696,9 @@
     "text": "einen Autoreisezug",
     "t": 2
    },
-   "example_new": "Mit dem Autoreisezug fährt man mit dem Auto in den Süden."
+   "example_new": "Mit dem Autoreisezug fährt man mit dem Auto in den Süden.",
+   "icon": "car",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -712,7 +714,9 @@
     "t": 53
    },
    "example_new": "Wir brechen früh am Morgen auf.",
-   "forms": "bricht auf – ist aufgebrochen"
+   "forms": "bricht auf – ist aufgebrochen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -757,7 +761,9 @@
     "text": "35 Stunden auf engstem Raum",
     "t": 108
    },
-   "example_new": "Wir leben auf engstem Raum."
+   "example_new": "Wir leben auf engstem Raum.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -772,7 +778,9 @@
     "text": "der ist ein bisschen in die Jahre gekommen",
     "t": 121
    },
-   "example_new": "Mein Auto ist in die Jahre gekommen."
+   "example_new": "Mein Auto ist in die Jahre gekommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -787,7 +795,9 @@
     "text": "Auf diesem Bahnhof gibt es keine Durchsagen",
     "t": 143
    },
-   "example_new": "Achtung, eine Durchsage!"
+   "example_new": "Achtung, eine Durchsage!",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -802,7 +812,9 @@
     "text": "im ganzen Abteil keine Steckdose",
     "t": 241
    },
-   "example_new": "Unser Abteil ist ganz hinten."
+   "example_new": "Unser Abteil ist ganz hinten.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -848,7 +860,9 @@
     "t": 368
    },
    "example_new": "Ich beziehe das Bett frisch.",
-   "forms": "bezieht – hat bezogen"
+   "forms": "bezieht – hat bezogen",
+   "icon": "bed",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -863,7 +877,9 @@
     "text": "die Stimmung ist im Keller",
     "t": 453
    },
-   "example_new": "Nach der Niederlage war die Stimmung im Keller."
+   "example_new": "Nach der Niederlage war die Stimmung im Keller.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -893,7 +909,9 @@
     "text": "nur in Schrittgeschwindigkeit",
     "t": 510
    },
-   "example_new": "Hier darf man nur Schrittgeschwindigkeit fahren."
+   "example_new": "Hier darf man nur Schrittgeschwindigkeit fahren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -908,7 +926,9 @@
     "text": "wir standen auf irgendeinem Abstellgleis",
     "t": 563
    },
-   "example_new": "Der Zug steht auf dem Abstellgleis."
+   "example_new": "Der Zug steht auf dem Abstellgleis.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -923,7 +943,9 @@
     "text": "eine Mitfahrgelegenheit nach Istanbul zu suchen",
     "t": 692
    },
-   "example_new": "Ich suche eine Mitfahrgelegenheit nach München."
+   "example_new": "Ich suche eine Mitfahrgelegenheit nach München.",
+   "icon": "share",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -968,7 +990,9 @@
     "text": "es ist total entschleunigend",
     "t": 916
    },
-   "example_new": "Wandern wirkt entschleunigend."
+   "example_new": "Wandern wirkt entschleunigend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -984,7 +1008,9 @@
     "t": 967
    },
    "example_new": "Lass das Haus nicht auskühlen!",
-   "forms": "kühlt aus – ist ausgekühlt"
+   "forms": "kühlt aus – ist ausgekühlt",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -999,7 +1025,9 @@
     "text": "Diese Ungewissheit stört uns jedoch auf einmal gar nicht mehr.",
     "t": 1196
    },
-   "example_new": "Die Ungewissheit ist schwer zu ertragen."
+   "example_new": "Die Ungewissheit ist schwer zu ertragen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1014,7 +1042,9 @@
     "text": "Wir fühlen uns in diesem Zug mittlerweile richtig heimisch",
     "t": 1196
    },
-   "example_new": "Ich fühle mich hier heimisch."
+   "example_new": "Ich fühle mich hier heimisch.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1029,7 +1059,9 @@
     "text": "Willkommen im Speisewagen!",
     "t": 1281
    },
-   "example_new": "Im Speisewagen gibt es Kaffee."
+   "example_new": "Im Speisewagen gibt es Kaffee.",
+   "icon": "car",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1039,13 +1071,15 @@
     "label": "Medien",
     "items": [
      "die Recherche"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entdecken",
     "items": [
      "stoßen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
@@ -1057,57 +1091,66 @@
      "das Abstellgleis",
      "die Mitfahrgelegenheit",
      "der Speisewagen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Reisen",
     "items": [
      "aufbrechen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewertung",
     "items": [
      "außergewöhnlich",
      "wackelig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "sich bereit erklären"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Orte",
     "items": [
      "auf engstem Raum"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Alter",
     "items": [
      "in die Jahre kommen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Technik",
     "items": [
      "die Steckdose"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "das Plumpsklo",
      "der Hausrat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Haushalt",
     "items": [
      "beziehen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Gefühle",
@@ -1116,19 +1159,22 @@
      "entschleunigend",
      "die Ungewissheit",
      "heimisch"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Geschichte",
     "items": [
      "der Gastarbeiter"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wetter",
     "items": [
      "auskühlen"
-    ]
+    ],
+    "icon": "cloud"
    }
   ]
  },

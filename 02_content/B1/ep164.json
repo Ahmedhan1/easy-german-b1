@@ -630,8 +630,8 @@
     "t": 79
    },
    "example_new": "Hast du ein gutes Rezept?",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v08",
@@ -647,8 +647,8 @@
     "t": 91
    },
    "example_new": "Das ist eine schöne Überraschung!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v09",
@@ -664,8 +664,8 @@
     "t": 140
    },
    "example_new": "Der Drehtermin ist um neun.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -681,8 +681,8 @@
     "t": 160
    },
    "example_new": "Das weiß ich längst.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v11",
@@ -698,8 +698,8 @@
     "t": 160
    },
    "example_new": "Er war wütend auf mich.",
-   "icon": "mood-angry",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-angry"
   },
   {
    "id": "v12",
@@ -732,8 +732,8 @@
    },
    "example_new": "Aus Neugier habe ich gefragt.",
    "note": "neugierig",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -765,8 +765,8 @@
     "t": 370
    },
    "example_new": "Räum bitte die Spülmaschine aus!",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v16",
@@ -782,8 +782,8 @@
     "t": 373
    },
    "example_new": "Eine Karaffe Wasser, bitte.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v17",
@@ -800,8 +800,8 @@
    },
    "example_new": "Stört es dich, wenn ich das Fenster öffne?",
    "forms": "stört – hat gestört",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -908,8 +908,8 @@
     "t": 607
    },
    "example_new": "Ich bin gespannt auf den Film.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   }
  ],
  "vocab_map": {

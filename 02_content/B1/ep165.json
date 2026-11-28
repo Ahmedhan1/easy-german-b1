@@ -713,8 +713,8 @@
     "t": 139
    },
    "example_new": "Ich bin im Sportverein.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v07",
@@ -776,8 +776,8 @@
    },
    "example_new": "Meine Oma ist Rentnerin.",
    "note": "der Rentner",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v11",
@@ -793,8 +793,8 @@
     "t": 211
    },
    "example_new": "Der Eintritt ist umsonst.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v12",
@@ -810,8 +810,8 @@
     "t": 258
    },
    "example_new": "Sie arbeitet ehrenamtlich.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v13",
@@ -842,8 +842,8 @@
     "t": 424
    },
    "example_new": "Jeder hat andere Bedürfnisse.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -860,8 +860,8 @@
    },
    "example_new": "Versetz dich mal in meine Lage!",
    "forms": "versetzt sich hinein – hat sich hineinversetzt",
-   "icon": "shoe",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shoe"
   },
   {
    "id": "v16",
@@ -954,8 +954,8 @@
     "t": 554
    },
    "example_new": "Viele Menschen haben kein Dach über dem Kopf.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v22",
@@ -1001,8 +1001,8 @@
     "t": 639
    },
    "example_new": "Der Bahnhof ist barrierefrei.",
-   "icon": "accessible",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "accessible"
   },
   {
    "id": "v25",
@@ -1034,8 +1034,8 @@
    },
    "example_new": "Die Arbeit erfüllt mich.",
    "forms": "erfüllt – hat erfüllt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

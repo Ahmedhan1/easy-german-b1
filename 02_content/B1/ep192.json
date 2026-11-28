@@ -820,7 +820,9 @@
     "t": 0
    },
    "example_new": "Kannst du meine Schicht übernehmen?",
-   "forms": "übernimmt – hat übernommen"
+   "forms": "übernimmt – hat übernommen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -835,7 +837,9 @@
     "text": "Tee, Musik und Umarmungen.",
     "t": 26
    },
-   "example_new": "Eine Umarmung tut gut."
+   "example_new": "Eine Umarmung tut gut.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -897,7 +901,9 @@
     "text": "Das ist schon eine Erfüllung im Leben",
     "t": 93
    },
-   "example_new": "Die Arbeit gibt mir Erfüllung."
+   "example_new": "Die Arbeit gibt mir Erfüllung.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -927,7 +933,9 @@
     "text": "mit dem Fernglas",
     "t": 125
    },
-   "example_new": "Mit dem Fernglas sieht man die Vögel."
+   "example_new": "Mit dem Fernglas sieht man die Vögel.",
+   "icon": "binoculars",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -942,7 +950,9 @@
     "text": "man hat bei ihnen etwas gut",
     "t": 130
    },
-   "example_new": "Du hast bei mir was gut!"
+   "example_new": "Du hast bei mir was gut!",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -957,7 +967,9 @@
     "text": "mich künstlerisch betätigen",
     "t": 165
    },
-   "example_new": "In der Freizeit betätige ich mich künstlerisch."
+   "example_new": "In der Freizeit betätige ich mich künstlerisch.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -972,7 +984,9 @@
     "text": "mache Räucherstäbchen an",
     "t": 194
    },
-   "example_new": "Das Räucherstäbchen riecht nach Sandelholz."
+   "example_new": "Das Räucherstäbchen riecht nach Sandelholz.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1002,7 +1016,9 @@
     "text": "mit dem Hund Gassi gehen",
     "t": 287
    },
-   "example_new": "Ich gehe dreimal am Tag Gassi."
+   "example_new": "Ich gehe dreimal am Tag Gassi.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1047,7 +1063,9 @@
     "text": "Tischler.",
     "t": 501
    },
-   "example_new": "Der Tischler baut einen Schrank."
+   "example_new": "Der Tischler baut einen Schrank.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1063,7 +1081,9 @@
     "t": 544
    },
    "example_new": "Reisen bereichert mein Leben.",
-   "forms": "bereichert – hat bereichert"
+   "forms": "bereichert – hat bereichert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1078,7 +1098,9 @@
     "text": "Ich arbeite als Erzieher",
     "t": 573
    },
-   "example_new": "Die Erzieherin spielt mit den Kindern."
+   "example_new": "Die Erzieherin spielt mit den Kindern.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1093,7 +1115,9 @@
     "text": "die jetzt eingeschult worden ist",
     "t": 573
    },
-   "example_new": "Mein Sohn wird im August eingeschult."
+   "example_new": "Mein Sohn wird im August eingeschult.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1123,7 +1147,9 @@
     "text": "das ist fast nicht zu toppen",
     "t": 652
    },
-   "example_new": "Dieser Urlaub ist nicht zu toppen."
+   "example_new": "Dieser Urlaub ist nicht zu toppen.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1139,7 +1165,9 @@
     "t": 816
    },
    "example_new": "Vergleich dich nicht mit anderen!",
-   "forms": "vergleicht sich – hat sich verglichen"
+   "forms": "vergleicht sich – hat sich verglichen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1154,7 +1182,9 @@
     "text": "verletzlich zu bleiben",
     "t": 862
    },
-   "example_new": "Er zeigt sich verletzlich."
+   "example_new": "Er zeigt sich verletzlich.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1169,7 +1199,9 @@
     "text": "und präsent zu sein",
     "t": 862
    },
-   "example_new": "Ich will im Moment präsent sein."
+   "example_new": "Ich will im Moment präsent sein.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1179,7 +1211,8 @@
     "label": "Arbeit",
     "items": [
      "übernehmen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Gefühle",
@@ -1190,27 +1223,31 @@
      "sich vergleichen mit",
      "verletzlich",
      "präsent"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Aussehen",
     "items": [
      "flechten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ziele",
     "items": [
      "Ziele verfolgen",
      "streben nach"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tiere",
     "items": [
      "die Krähe",
      "Gassi gehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
@@ -1218,51 +1255,59 @@
      "das Fernglas",
      "sich künstlerisch betätigen",
      "das Räucherstäbchen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Beziehungen",
     "items": [
      "bei jemandem etwas gut haben"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Medien",
     "items": [
      "das Hörbuch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "neugierig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "die Vielfalt",
      "die Umbenennung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "der Tischler",
      "der Erzieher"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Schule",
     "items": [
      "eingeschult werden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "nicht zu toppen"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

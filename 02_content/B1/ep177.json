@@ -761,7 +761,9 @@
     "text": "das war echt schon ein Erlebnis",
     "t": 299
    },
-   "example_new": "Das Konzert war ein Erlebnis."
+   "example_new": "Das Konzert war ein Erlebnis.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -791,7 +793,9 @@
     "text": "Weil ich mich für den Weltraum interessiere",
     "t": 328
    },
-   "example_new": "Ich möchte in den Weltraum fliegen."
+   "example_new": "Ich möchte in den Weltraum fliegen.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -836,7 +840,9 @@
     "text": "im Laufe des Films",
     "t": 405
    },
-   "example_new": "Im Laufe des Tages wird es wärmer."
+   "example_new": "Im Laufe des Tages wird es wärmer.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -851,7 +857,9 @@
     "text": "dass es da eine Parallelwelt gibt",
     "t": 443
    },
-   "example_new": "Der Roman spielt in einer Parallelwelt."
+   "example_new": "Der Roman spielt in einer Parallelwelt.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -882,7 +890,9 @@
     "t": 494
    },
    "example_new": "Sie begeistert sich für Musik.",
-   "forms": "begeistert sich – hat sich begeistert"
+   "forms": "begeistert sich – hat sich begeistert",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -928,7 +938,9 @@
     "t": 598
    },
    "example_new": "Die Kindheit prägt uns.",
-   "forms": "prägt – hat geprägt"
+   "forms": "prägt – hat geprägt",
+   "icon": "shape",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -989,7 +1001,9 @@
     "text": "wozu ist der Mensch fähig gewesen?",
     "t": 720
    },
-   "example_new": "Er ist zu allem fähig."
+   "example_new": "Er ist zu allem fähig.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1023,13 +1037,15 @@
      "die Parallelwelt",
      "auf einer wahren Begebenheit basieren",
      "thematisieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Glauben",
     "items": [
      "gläubig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
@@ -1037,68 +1053,79 @@
      "die Wirtschaftskriminalität",
      "das Opfer",
      "der Aussteiger"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "das Erlebnis"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Bewertung",
     "items": [
      "hervorragend",
      "abwechslungsreich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Wissenschaft",
     "items": [
      "der Weltraum"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "im Laufe"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Interessen",
     "items": [
      "sich begeistern für"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Persönlichkeit",
     "items": [
      "prägen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "das Gewinnstreben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Einschränkung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "fähig sein zu"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Ziele",
     "items": [
      "seiner Leidenschaft folgen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

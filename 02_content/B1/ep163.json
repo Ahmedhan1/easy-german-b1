@@ -755,8 +755,8 @@
     "t": 50
    },
    "example_new": "Im Berufsverkehr ist die Bahn voll.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v03",
@@ -772,8 +772,8 @@
     "t": 50
    },
    "example_new": "Die Straßen sind verstopft.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v04",
@@ -805,8 +805,8 @@
     "t": 111
    },
    "example_new": "Wegen einer Störung fällt der Zug aus.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v06",
@@ -823,8 +823,8 @@
    },
    "example_new": "Der Zug ist 20 Minuten verspätet.",
    "note": "die Verspätung",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v07",
@@ -856,8 +856,8 @@
     "t": 200
    },
    "example_new": "Auf vielen Autobahnen gibt es kein Geschwindigkeitslimit.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -873,8 +873,8 @@
     "t": 229
    },
    "example_new": "Das Meer ist mein Sehnsuchtsort.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v10",
@@ -890,8 +890,8 @@
     "t": 318
    },
    "example_new": "Bist du sauer auf mich?",
-   "icon": "mood-angry",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-angry"
   },
   {
    "id": "v11",
@@ -907,8 +907,8 @@
     "t": 329
    },
    "example_new": "Ich reise mit wenig Gepäck.",
-   "icon": "luggage",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "luggage"
   },
   {
    "id": "v12",
@@ -924,8 +924,8 @@
     "t": 373
    },
    "example_new": "Der Bus kommt immer pünktlich.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -1003,8 +1003,8 @@
     "t": 470
    },
    "example_new": "Lass uns eine Pause einlegen.",
-   "icon": "player-pause",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "player-pause"
   },
   {
    "id": "v18",
@@ -1020,8 +1020,8 @@
     "t": 517
    },
    "example_new": "Wir halten an der nächsten Raststätte.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v19",
@@ -1053,8 +1053,8 @@
    },
    "example_new": "Beeil dich, der Zug fährt gleich!",
    "forms": "beeilt sich – hat sich beeilt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -1071,8 +1071,8 @@
    },
    "example_new": "Im Zug bin ich kurz eingenickt.",
    "forms": "nickt ein – ist eingenickt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v22",
@@ -1088,8 +1088,8 @@
     "t": 579
    },
    "example_new": "Die nächste Ladestation ist 5 km entfernt.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v23",
@@ -1106,8 +1106,8 @@
    },
    "example_new": "Ich krieg das nicht hin!",
    "forms": "kriegt hin – hat hingekriegt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v24",
@@ -1124,8 +1124,8 @@
    },
    "example_new": "Früher sind viele Studenten als Tramper gereist.",
    "note": "trampen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -1142,8 +1142,8 @@
    },
    "example_new": "Kannst du mich mitnehmen?",
    "forms": "nimmt mit – hat mitgenommen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v26",

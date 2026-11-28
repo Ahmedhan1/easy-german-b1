@@ -550,7 +550,9 @@
     "text": "Deutschland braucht Fachkräfte aus dem Ausland",
     "t": 0
    },
-   "example_new": "Es fehlen Fachkräfte in der Pflege."
+   "example_new": "Es fehlen Fachkräfte in der Pflege.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -580,7 +582,9 @@
     "text": "plane, eine Weiterbildung zu machen",
     "t": 57
    },
-   "example_new": "Die Firma bezahlt die Weiterbildung."
+   "example_new": "Die Firma bezahlt die Weiterbildung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -595,7 +599,9 @@
     "text": "ich bin Projektleiter bei einem deutschen Unternehmen",
     "t": 79
    },
-   "example_new": "Sie ist Projektleiterin."
+   "example_new": "Sie ist Projektleiterin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -610,7 +616,9 @@
     "text": "Ich mache ein Austauschjahr.",
     "t": 92
    },
-   "example_new": "Mein Austauschjahr war in Spanien."
+   "example_new": "Mein Austauschjahr war in Spanien.",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -625,7 +633,9 @@
     "text": "arbeite hier als Softwareentwicklerin",
     "t": 137
    },
-   "example_new": "Er arbeitet als Softwareentwickler."
+   "example_new": "Er arbeitet als Softwareentwickler.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -640,7 +650,9 @@
     "text": "Könntest du dir vorstellen, langfristig in Deutschland zu leben?",
     "t": 149
    },
-   "example_new": "Wir planen langfristig."
+   "example_new": "Wir planen langfristig.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -655,7 +667,9 @@
     "text": "Es gibt aber keine Gelegenheit",
     "t": 154
    },
-   "example_new": "Bei der nächsten Gelegenheit rufe ich an."
+   "example_new": "Bei der nächsten Gelegenheit rufe ich an.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -716,7 +730,9 @@
     "text": "die öffentlichen Verkehrsmittel sind sehr gut ausgebaut",
     "t": 282
    },
-   "example_new": "Das Netz ist gut ausgebaut."
+   "example_new": "Das Netz ist gut ausgebaut.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -777,7 +793,9 @@
     "text": "die Rechte der Arbeitnehmer zu schützen",
     "t": 358
    },
-   "example_new": "Arbeitnehmer haben Rechte."
+   "example_new": "Arbeitnehmer haben Rechte.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -911,7 +929,8 @@
      "die Fachkraft",
      "die Weiterbildung",
      "der Arbeitnehmer"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Migration",
@@ -921,32 +940,37 @@
      "die Einbürgerung",
      "einwandern",
      "abschrecken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "der Projektleiter",
      "die Softwareentwicklerin"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Bildung",
     "items": [
      "das Austauschjahr"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "langfristig"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Alltag",
     "items": [
      "die Gelegenheit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Behörden",
@@ -954,50 +978,58 @@
      "beantragen",
      "die Behörde",
      "die Unterlagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "ausgebaut"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Versorgung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Recht",
     "items": [
      "gesetzlich verpflichtet"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "verbesserungswürdig",
      "im Großen und Ganzen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Technik",
     "items": [
      "die Digitalisierung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "zurückhaltend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "gründen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

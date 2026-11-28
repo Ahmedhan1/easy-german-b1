@@ -799,7 +799,9 @@
     "t": 56
    },
    "example_new": "Wir besichtigen das Schloss.",
-   "forms": "besichtigt – hat besichtigt"
+   "forms": "besichtigt – hat besichtigt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -829,7 +831,9 @@
     "text": "Frühjahrsputz.",
     "t": 103
    },
-   "example_new": "Am Samstag mache ich Frühjahrsputz."
+   "example_new": "Am Samstag mache ich Frühjahrsputz.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -844,7 +848,9 @@
     "text": "nach Feierabend bin ich mit dem Motorrad hergefahren",
     "t": 169
    },
-   "example_new": "Nach Feierabend gehe ich joggen."
+   "example_new": "Nach Feierabend gehe ich joggen.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -859,7 +865,9 @@
     "text": "da habe ich meine Dauerkarte für die nächste Saison verlängert",
     "t": 169
    },
-   "example_new": "Er hat eine Dauerkarte für den Verein."
+   "example_new": "Er hat eine Dauerkarte für den Verein.",
+   "icon": "ticket",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -874,7 +882,9 @@
     "text": "schaffen wir vielleicht den Aufstieg",
     "t": 215
    },
-   "example_new": "Der Verein feiert den Aufstieg."
+   "example_new": "Der Verein feiert den Aufstieg.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -889,7 +899,9 @@
     "text": "Ich hatte hier ein Vorstellungsgespräch.",
     "t": 231
    },
-   "example_new": "Wie war dein Vorstellungsgespräch?"
+   "example_new": "Wie war dein Vorstellungsgespräch?",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -904,7 +916,9 @@
     "text": "Es ist ein Job im Einzelhandel.",
     "t": 238
    },
-   "example_new": "Sie arbeitet im Einzelhandel."
+   "example_new": "Sie arbeitet im Einzelhandel.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -920,7 +934,9 @@
     "t": 285
    },
    "example_new": "Kann ich die Hose umtauschen?",
-   "forms": "tauscht um – hat umgetauscht"
+   "forms": "tauscht um – hat umgetauscht",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -950,7 +966,9 @@
     "text": "Das war ein bisschen Zufall.",
     "t": 285
    },
-   "example_new": "Was für ein Zufall!"
+   "example_new": "Was für ein Zufall!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1012,7 +1030,9 @@
     "t": 385
    },
    "example_new": "Ich kann deine Freude nachempfinden.",
-   "forms": "empfindet nach – hat nachempfunden"
+   "forms": "empfindet nach – hat nachempfunden",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1027,7 +1047,9 @@
     "text": "Ich würde Ihnen eine Rheinfahrt empfehlen.",
     "t": 501
    },
-   "example_new": "Wir machen eine Rheinfahrt nach Köln."
+   "example_new": "Wir machen eine Rheinfahrt nach Köln.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1072,7 +1094,9 @@
     "text": "hier an der Rheinpromenade",
     "t": 550
    },
-   "example_new": "Wir spazieren auf der Promenade."
+   "example_new": "Wir spazieren auf der Promenade.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1088,7 +1112,9 @@
     "t": 599
    },
    "example_new": "Bitte bedienen Sie sich!",
-   "forms": "bedient sich – hat sich bedient"
+   "forms": "bedient sich – hat sich bedient",
+   "icon": "help",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1103,7 +1129,9 @@
     "text": "Wir sind selbst Gastronomen",
     "t": 729
    },
-   "example_new": "Mein Onkel ist Gastronom."
+   "example_new": "Mein Onkel ist Gastronom.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1134,7 +1162,9 @@
     "text": "Das ist ein Ereignis!",
     "t": 787
    },
-   "example_new": "Die Hochzeit war ein großes Ereignis."
+   "example_new": "Die Hochzeit war ein großes Ereignis.",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1144,32 +1174,37 @@
     "label": "Planung",
     "items": [
      "vorhaben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Studium",
     "items": [
      "die Semesterferien"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "besichtigen",
      "die Rheinfahrt"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewertung",
     "items": [
      "ordentlich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Haushalt",
     "items": [
      "der Frühjahrsputz"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Arbeit",
@@ -1177,88 +1212,102 @@
      "nach Feierabend",
      "das Vorstellungsgespräch",
      "der Einzelhandel"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Sport",
     "items": [
      "die Dauerkarte",
      "der Aufstieg"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Einkaufen",
     "items": [
      "umtauschen",
      "sich bedienen"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Behörden",
     "items": [
      "das Standesamt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "der Zufall",
      "das Ereignis"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Sprache",
     "items": [
      "muttersprachlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissenschaft",
     "items": [
      "der Farbstoff"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "herstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "nachempfinden"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kultur",
     "items": [
      "kunstaffin"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gastronomie",
     "items": [
      "die Theke"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Stadt",
     "items": [
      "die Promenade"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Berufe",
     "items": [
      "der Gastronom"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Familie",
     "items": [
      "betreuen"
-    ]
+    ],
+    "icon": "users"
    }
   ]
  },

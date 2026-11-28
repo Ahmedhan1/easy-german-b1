@@ -886,7 +886,9 @@
     "t": 0
    },
    "example_new": "Die Gäste reisen am Freitag an.",
-   "forms": "reist an – ist angereist"
+   "forms": "reist an – ist angereist",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -901,7 +903,9 @@
     "text": "Der Magen knurrt.",
     "t": 30
    },
-   "example_new": "Mein Magen knurrt, ich habe Hunger!"
+   "example_new": "Mein Magen knurrt, ich habe Hunger!",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -916,7 +920,9 @@
     "text": "Unsere erste Station heute ist die Markthalle Neun.",
     "t": 46
    },
-   "example_new": "In der Markthalle gibt es frisches Gemüse."
+   "example_new": "In der Markthalle gibt es frisches Gemüse.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -931,7 +937,9 @@
     "text": "Es gibt dort ganz viele tolle Stände",
     "t": 46
    },
-   "example_new": "Am Stand gibt es Brezeln."
+   "example_new": "Am Stand gibt es Brezeln.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -947,7 +955,9 @@
     "t": 115
    },
    "example_new": "Ich kaufe eine Brezel zum Frühstück.",
-   "note": "Bayern/Österreich: die Breze"
+   "note": "Bayern/Österreich: die Breze",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -962,7 +972,9 @@
     "text": "Der zweite Name dafür ist Kalorienbombe.",
     "t": 191
    },
-   "example_new": "Sahnetorte ist eine Kalorienbombe."
+   "example_new": "Sahnetorte ist eine Kalorienbombe.",
+   "icon": "bomb",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -977,7 +989,9 @@
     "text": "du warst, glaube ich, unsere erste Praktikantin",
     "t": 202
    },
-   "example_new": "Sie ist Praktikantin bei einer Zeitung."
+   "example_new": "Sie ist Praktikantin bei einer Zeitung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -992,7 +1006,9 @@
     "text": "Gestern habe ich schon den Teig gemacht",
     "t": 261
    },
-   "example_new": "Der Teig muss eine Stunde ruhen."
+   "example_new": "Der Teig muss eine Stunde ruhen.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1007,7 +1023,9 @@
     "text": "mit Sauerteig",
     "t": 261
    },
-   "example_new": "Brot mit Sauerteig schmeckt gut."
+   "example_new": "Brot mit Sauerteig schmeckt gut.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1022,7 +1040,9 @@
     "text": "Da ist überhaupt keine Hefe drin.",
     "t": 261
    },
-   "example_new": "Für Pizza braucht man Hefe."
+   "example_new": "Für Pizza braucht man Hefe.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1038,7 +1058,9 @@
     "t": 261
    },
    "example_new": "Knete den Teig zehn Minuten.",
-   "forms": "knetet – hat geknetet"
+   "forms": "knetet – hat geknetet",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1068,7 +1090,9 @@
     "text": "vor einem der bekanntesten Currywurst-Imbisse",
     "t": 429
    },
-   "example_new": "Am Bahnhof gibt es einen Imbiss."
+   "example_new": "Am Bahnhof gibt es einen Imbiss.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1083,7 +1107,9 @@
     "text": "Und hier gibt's jetzt auch mega lange Schlangen.",
     "t": 450
    },
-   "example_new": "Vor dem Kino ist eine lange Schlange."
+   "example_new": "Vor dem Kino ist eine lange Schlange.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1099,7 +1125,9 @@
     "t": 450
    },
    "example_new": "Wir müssen uns hinten anstellen.",
-   "forms": "stellt sich an – hat sich angestellt"
+   "forms": "stellt sich an – hat sich angestellt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1144,7 +1172,9 @@
     "text": "wenn man solche Schlangen vor einer Imbissbude sieht",
     "t": 574
    },
-   "example_new": "An der Imbissbude gibt es Pommes."
+   "example_new": "An der Imbissbude gibt es Pommes.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1159,7 +1189,9 @@
     "text": "auch weil es glutenfrei ist",
     "t": 692
    },
-   "example_new": "Haben Sie glutenfreies Brot?"
+   "example_new": "Haben Sie glutenfreies Brot?",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1174,7 +1206,9 @@
     "text": "In der Bäckerei gibt es herzhafte Dinge und süße Dinge.",
     "t": 909
    },
-   "example_new": "Ich frühstücke lieber herzhaft."
+   "example_new": "Ich frühstücke lieber herzhaft.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1189,7 +1223,9 @@
     "text": "Belegte Brötchen sind richtig typisch in Deutschland.",
     "t": 909
    },
-   "example_new": "Ich nehme ein belegtes Brötchen mit Käse."
+   "example_new": "Ich nehme ein belegtes Brötchen mit Käse.",
+   "icon": "bread",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1204,7 +1240,9 @@
     "text": "Dann natürlich Laugengebäck.",
     "t": 944
    },
-   "example_new": "Laugengebäck ist typisch für Süddeutschland."
+   "example_new": "Laugengebäck ist typisch für Süddeutschland.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1219,7 +1257,9 @@
     "text": "Das ist ein Mohnkuchen.",
     "t": 1060
    },
-   "example_new": "Oma backt den besten Mohnkuchen."
+   "example_new": "Oma backt den besten Mohnkuchen.",
+   "icon": "cake",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1234,7 +1274,9 @@
     "text": "um dir den Bauch mit Döner und Kuchen vollzuschlagen",
     "t": 1102
    },
-   "example_new": "An Weihnachten schlagen wir uns den Bauch voll."
+   "example_new": "An Weihnachten schlagen wir uns den Bauch voll.",
+   "icon": "body-scan",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1244,7 +1286,8 @@
     "label": "Reisen",
     "items": [
      "anreisen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Essen",
@@ -1260,20 +1303,23 @@
      "das Laugengebäck",
      "der Mohnkuchen",
      "sich den Bauch vollschlagen"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Einkaufen",
     "items": [
      "die Markthalle",
      "der Stand"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Arbeit",
     "items": [
      "die Praktikantin"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Küche",
@@ -1282,32 +1328,37 @@
      "der Sauerteig",
      "die Hefe",
      "kneten"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Bewertung",
     "items": [
      "der Anspruch"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Alltag",
     "items": [
      "die Schlange",
      "sich anstellen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Medien",
     "items": [
      "die Bewertung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handlungen",
     "items": [
      "absichtlich"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

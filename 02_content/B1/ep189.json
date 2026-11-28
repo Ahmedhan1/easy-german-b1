@@ -851,7 +851,9 @@
     "text": "Der, die, das – das sind die deutschen Artikel.",
     "t": 0
    },
-   "example_new": "Lerne jedes Nomen mit Artikel!"
+   "example_new": "Lerne jedes Nomen mit Artikel!",
+   "icon": "article",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -912,7 +914,9 @@
     "text": "dann der Numerus",
     "t": 92
    },
-   "example_new": "Singular und Plural sind Numerus-Formen."
+   "example_new": "Singular und Plural sind Numerus-Formen.",
+   "icon": "number",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -928,7 +932,9 @@
     "t": 129
    },
    "example_new": "Wir stellen auf Winterzeit um.",
-   "forms": "stellt um – hat umgestellt"
+   "forms": "stellt um – hat umgestellt",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -943,7 +949,9 @@
     "text": "es ist nicht so schnell und einfach auf den Punkt zu bringen",
     "t": 175
    },
-   "example_new": "Kannst du es auf den Punkt bringen?"
+   "example_new": "Kannst du es auf den Punkt bringen?",
+   "icon": "sum",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -989,7 +997,9 @@
     "text": "Standardsprachlich benutzt man keinen Artikel",
     "t": 235
    },
-   "example_new": "Standardsprachlich sagt man „nicht“."
+   "example_new": "Standardsprachlich sagt man „nicht“.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1005,7 +1015,9 @@
     "t": 310
    },
    "example_new": "Die Firma hat Mitarbeiter entlassen.",
-   "forms": "entlässt – hat entlassen"
+   "forms": "entlässt – hat entlassen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1050,7 +1062,9 @@
     "text": "Das finde ich wirklich entlastend.",
     "t": 541
    },
-   "example_new": "Die Nachricht war entlastend."
+   "example_new": "Die Nachricht war entlastend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1127,7 +1141,9 @@
     "text": "Ich mache Feierabend.",
     "t": 1190
    },
-   "example_new": "Um fünf mache ich Feierabend."
+   "example_new": "Um fünf mache ich Feierabend.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1142,7 +1158,9 @@
     "text": "Wenn ich eine Beziehung beende, dann mache ich mit einer anderen Person Schluss.",
     "t": 1207
    },
-   "example_new": "Sie hat mit ihm Schluss gemacht."
+   "example_new": "Sie hat mit ihm Schluss gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1157,7 +1175,9 @@
     "text": "dann aktiviert man das Sprachgefühl",
     "t": 1387
    },
-   "example_new": "Sie hat ein gutes Sprachgefühl."
+   "example_new": "Sie hat ein gutes Sprachgefühl.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1192,7 +1212,8 @@
      "das Zahlwort",
      "fester Ausdruck",
      "das Sprachgefühl"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
@@ -1201,45 +1222,52 @@
      "abstrakt",
      "einleuchten",
      "abgrenzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
     "items": [
      "umstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "auf den Punkt bringen",
      "veranschaulichen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "entlassen",
      "Feierabend machen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Charakter",
     "items": [
      "konsequent"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "entlastend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Beziehungen",
     "items": [
      "Schluss machen"
-    ]
+    ],
+    "icon": "hammer"
    }
   ]
  },

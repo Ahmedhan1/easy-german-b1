@@ -564,7 +564,9 @@
     "text": "welche Rasse in Frage kommen könnte",
     "t": 131
    },
-   "example_new": "Das kommt nicht in Frage!"
+   "example_new": "Das kommt nicht in Frage!",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -594,7 +596,9 @@
     "text": "ob man sie dann in Anspruch nimmt",
     "t": 226
    },
-   "example_new": "Ich nehme den Service in Anspruch."
+   "example_new": "Ich nehme den Service in Anspruch.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -624,7 +628,9 @@
     "text": "weil man sich nicht so viele Sorgen machen muss",
     "t": 326
    },
-   "example_new": "Mach dir keine Sorgen!"
+   "example_new": "Mach dir keine Sorgen!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -639,7 +645,9 @@
     "text": "Das weiß ich zu schätzen.",
     "t": 326
    },
-   "example_new": "Ich weiß deine Hilfe zu schätzen."
+   "example_new": "Ich weiß deine Hilfe zu schätzen.",
+   "icon": "brain",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -654,7 +662,9 @@
     "text": "Ich bin nicht in der Lage, mein Zimmer ordentlich zu halten.",
     "t": 383
    },
-   "example_new": "Er ist nicht in der Lage zu arbeiten."
+   "example_new": "Er ist nicht in der Lage zu arbeiten.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -700,7 +710,9 @@
     "text": "dann geht dieser Wunsch in Erfüllung",
     "t": 473
    },
-   "example_new": "Mein Traum ist in Erfüllung gegangen."
+   "example_new": "Mein Traum ist in Erfüllung gegangen.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -715,7 +727,9 @@
     "text": "dann bittet sie, euch Bescheid zu geben",
     "t": 511
    },
-   "example_new": "Gib mir Bescheid, wenn du ankommst!"
+   "example_new": "Gib mir Bescheid, wenn du ankommst!",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -730,7 +744,9 @@
     "text": "weil sie sich so viel Mühe gegeben hat",
     "t": 556
    },
-   "example_new": "Gib dir mehr Mühe!"
+   "example_new": "Gib dir mehr Mühe!",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -760,7 +776,9 @@
     "text": "Man sollte lieber selber Rücksicht nehmen",
     "t": 599
    },
-   "example_new": "Nimm Rücksicht auf die Nachbarn!"
+   "example_new": "Nimm Rücksicht auf die Nachbarn!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -805,7 +823,9 @@
     "text": "lässt sich die Bedeutung oft nicht auf Anhieb erkennen",
     "t": 685
    },
-   "example_new": "Das hat auf Anhieb geklappt."
+   "example_new": "Das hat auf Anhieb geklappt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -835,7 +855,9 @@
     "text": "Also die Bezahlung würde ich hauptsächlich erst mal in Angriff nehmen.",
     "t": 778
    },
-   "example_new": "Wir nehmen das Projekt in Angriff."
+   "example_new": "Wir nehmen das Projekt in Angriff.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -874,57 +896,66 @@
      "zur Verfügung stehen",
      "zur Debatte stehen",
      "in Angriff nehmen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Sprache",
     "items": [
      "die Nomen-Verb-Verbindung",
      "ursprünglich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "gesellig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zukunft",
     "items": [
      "in den Sternen stehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "etwas zu schätzen wissen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Lernen",
     "items": [
      "vervollständigen",
      "beherrschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schule",
     "items": [
      "die Nachhilfe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "bezahlbar"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "auf Anhieb"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

@@ -942,8 +942,8 @@
     "t": 19
    },
    "example_new": "Derzeit arbeite ich von zu Hause.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v05",
@@ -959,8 +959,8 @@
     "t": 48
    },
    "example_new": "Im Urlaub lasse ich mich treiben.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v06",
@@ -977,8 +977,8 @@
    },
    "example_new": "Die Blumen erfreuen mich.",
    "forms": "erfreut – hat erfreut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v07",
@@ -994,8 +994,8 @@
     "t": 76
    },
    "example_new": "Ich brauche neue Klamotten.",
-   "icon": "shirt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shirt"
   },
   {
    "id": "v08",
@@ -1074,8 +1074,8 @@
     "t": 163
    },
    "example_new": "Meine Friseurin ist super.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v13",
@@ -1092,8 +1092,8 @@
    },
    "example_new": "Wir erkunden die Stadt mit dem Rad.",
    "forms": "erkundet – hat erkundet",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v14",
@@ -1124,8 +1124,8 @@
     "t": 189
    },
    "example_new": "Die Veranstaltung beginnt um acht.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v16",
@@ -1141,8 +1141,8 @@
     "t": 189
    },
    "example_new": "Auf dem Jahrmarkt gibt es Karussells.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v17",
@@ -1158,8 +1158,8 @@
     "t": 244
    },
    "example_new": "Von der Aussichtsplattform sieht man den Hafen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -1175,8 +1175,8 @@
     "t": 283
    },
    "example_new": "Ich gehe zweimal pro Woche in die Berufsschule.",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v19",
@@ -1238,8 +1238,8 @@
     "t": 563
    },
    "example_new": "Ich brauche mehr Freiraum.",
-   "icon": "space",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "space"
   },
   {
    "id": "v23",
@@ -1255,8 +1255,8 @@
     "t": 582
    },
    "example_new": "Am Freitag ist Mädelsrunde.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v24",
@@ -1272,8 +1272,8 @@
     "t": 714
    },
    "example_new": "Ich bringe das bis morgen in Ordnung.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v25",
@@ -1290,8 +1290,8 @@
    },
    "example_new": "Am Wochenende erhole ich mich.",
    "forms": "erholt sich – hat sich erholt",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v26",
@@ -1308,8 +1308,8 @@
    },
    "example_new": "Ich habe heute verschlafen.",
    "forms": "verschläft – hat verschlafen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

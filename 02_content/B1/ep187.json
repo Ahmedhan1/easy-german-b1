@@ -783,7 +783,9 @@
     "text": "Oder sind sie schnell überfordert",
     "t": 7
    },
-   "example_new": "Ich bin mit der Situation überfordert."
+   "example_new": "Ich bin mit der Situation überfordert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -813,7 +815,9 @@
     "text": "Auf einer Skala von 1 bis 10",
     "t": 23
    },
-   "example_new": "Auf einer Skala von 1 bis 10 gebe ich 8."
+   "example_new": "Auf einer Skala von 1 bis 10 gebe ich 8.",
+   "icon": "scale",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -906,7 +910,9 @@
     "text": "von jetzt auf gleich",
     "t": 144
    },
-   "example_new": "Er hat von jetzt auf gleich gekündigt."
+   "example_new": "Er hat von jetzt auf gleich gekündigt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -953,7 +959,9 @@
     "t": 180
    },
    "example_new": "Ich bereue nichts.",
-   "forms": "bereut – hat bereut"
+   "forms": "bereut – hat bereut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -983,7 +991,9 @@
     "text": "Normalerweise steht man ja Schlange.",
     "t": 204
    },
-   "example_new": "Vor dem Museum stehen alle Schlange."
+   "example_new": "Vor dem Museum stehen alle Schlange.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -999,7 +1009,9 @@
     "t": 224
    },
    "example_new": "Wir haben uns kaputtgelacht!",
-   "forms": "lacht sich kaputt – hat sich kaputtgelacht"
+   "forms": "lacht sich kaputt – hat sich kaputtgelacht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1030,7 +1042,9 @@
     "text": "Ich habe mir mal spontan Meerschweinchen gekauft.",
     "t": 322
    },
-   "example_new": "Mein Sohn hat zwei Meerschweinchen."
+   "example_new": "Mein Sohn hat zwei Meerschweinchen.",
+   "icon": "pig",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1045,7 +1059,9 @@
     "text": "Stell dir vor, du hast Geld wie Heu",
     "t": 505
    },
-   "example_new": "Wenn ich Geld wie Heu hätte, würde ich reisen."
+   "example_new": "Wenn ich Geld wie Heu hätte, würde ich reisen.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1091,7 +1107,9 @@
     "text": "Ich will mich bald selbstständig machen.",
     "t": 580
    },
-   "example_new": "Er hat sich als Fotograf selbstständig gemacht."
+   "example_new": "Er hat sich als Fotograf selbstständig gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1106,7 +1124,9 @@
     "text": "Ich würde gern einen Tauchschein machen.",
     "t": 590
    },
-   "example_new": "Im Urlaub mache ich den Tauchschein."
+   "example_new": "Im Urlaub mache ich den Tauchschein.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1137,7 +1157,9 @@
     "t": 725
    },
    "example_new": "Wir verabreden uns für Freitag.",
-   "forms": "verabredet sich – hat sich verabredet"
+   "forms": "verabredet sich – hat sich verabredet",
+   "icon": "palette",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1147,7 +1169,8 @@
     "label": "Charakter",
     "items": [
      "spontan"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1155,7 +1178,8 @@
      "überfordert",
      "bereuen",
      "sich kaputtlachen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Planung",
@@ -1164,99 +1188,115 @@
      "zusagen",
      "abweichen von",
      "unangekündigt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zahlen",
     "items": [
      "die Skala"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "überlegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "ausgesprochen",
      "umwerfend"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Handlungen",
     "items": [
      "handeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "von jetzt auf gleich"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Aussehen",
     "items": [
      "sich tätowieren lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "sich entschließen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Mietvertrag"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "Schlange stehen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Tiere",
     "items": [
      "das Meerschweinchen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
     "items": [
      "Geld wie Heu haben"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Herkunft",
     "items": [
      "die Wurzeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissenschaft",
     "items": [
      "erforschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "sich selbstständig machen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Tauchschein",
      "sich verabreden"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

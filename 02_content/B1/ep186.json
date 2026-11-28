@@ -582,7 +582,9 @@
     "text": "was hilft ihnen gegen ihre Einsamkeit?",
     "t": 0
    },
-   "example_new": "Viele alte Menschen leiden unter Einsamkeit."
+   "example_new": "Viele alte Menschen leiden unter Einsamkeit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -597,7 +599,9 @@
     "text": "in denen ich mich einsam fühle",
     "t": 0
    },
-   "example_new": "Nach dem Umzug war ich oft einsam."
+   "example_new": "Nach dem Umzug war ich oft einsam.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -629,7 +633,9 @@
     "t": 68
    },
    "example_new": "Kinder müssen sich mitteilen können.",
-   "forms": "teilt sich mit – hat sich mitgeteilt"
+   "forms": "teilt sich mit – hat sich mitgeteilt",
+   "icon": "share",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -644,7 +650,9 @@
     "text": "Wir haben eine sehr schöne Hausgemeinschaft.",
     "t": 95
    },
-   "example_new": "Unsere Hausgemeinschaft feiert jedes Jahr ein Fest."
+   "example_new": "Unsere Hausgemeinschaft feiert jedes Jahr ein Fest.",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -689,7 +697,9 @@
     "text": "kommt man ins Nachdenken",
     "t": 209
    },
-   "example_new": "Nach dem Gespräch bin ich ins Nachdenken gekommen."
+   "example_new": "Nach dem Gespräch bin ich ins Nachdenken gekommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -719,7 +729,9 @@
     "text": "so eine Enge",
     "t": 290
    },
-   "example_new": "Ich spüre eine Enge in der Brust."
+   "example_new": "Ich spüre eine Enge in der Brust.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -734,7 +746,9 @@
     "text": "Man fühlt sich in dem Moment ein bisschen hilflos",
     "t": 328
    },
-   "example_new": "Ohne Handy fühle ich mich hilflos."
+   "example_new": "Ohne Handy fühle ich mich hilflos.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -765,7 +779,9 @@
     "text": "ist das unfreiwillige Alleinsein",
     "t": 470
    },
-   "example_new": "Das war eine unfreiwillige Pause."
+   "example_new": "Das war eine unfreiwillige Pause.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -780,7 +796,9 @@
     "text": "in meiner Wahrnehmung",
     "t": 482
    },
-   "example_new": "Die Wahrnehmung ist bei jedem anders."
+   "example_new": "Die Wahrnehmung ist bei jedem anders.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -796,7 +814,9 @@
     "t": 503
    },
    "example_new": "Ich vermisse meine Familie.",
-   "forms": "vermisst – hat vermisst"
+   "forms": "vermisst – hat vermisst",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -826,7 +846,9 @@
     "text": "einen Ausgleich, ein Hobby",
     "t": 574
    },
-   "example_new": "Sport ist ein guter Ausgleich zur Arbeit."
+   "example_new": "Sport ist ein guter Ausgleich zur Arbeit.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -841,7 +863,9 @@
     "text": "So ist es auch mit Trauer",
     "t": 574
    },
-   "example_new": "Die Trauer war groß."
+   "example_new": "Die Trauer war groß.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -857,7 +881,9 @@
     "t": 574
    },
    "example_new": "Lass deine Gefühle zu!",
-   "forms": "lässt zu – hat zugelassen"
+   "forms": "lässt zu – hat zugelassen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -872,7 +898,9 @@
     "text": "Sport ist immer so ein Ventil für mich",
     "t": 604
    },
-   "example_new": "Musik ist mein Ventil."
+   "example_new": "Musik ist mein Ventil.",
+   "icon": "outlet",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -887,7 +915,9 @@
     "text": "dass es eine Momentaufnahme ist",
     "t": 656
    },
-   "example_new": "Die Umfrage ist nur eine Momentaufnahme."
+   "example_new": "Die Umfrage ist nur eine Momentaufnahme.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -903,7 +933,9 @@
     "t": 692
    },
    "example_new": "Ich lenke mich mit Musik ab.",
-   "forms": "lenkt sich ab – hat sich abgelenkt"
+   "forms": "lenkt sich ab – hat sich abgelenkt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -918,7 +950,9 @@
     "text": "weil es manchmal auch unerträglich ist",
     "t": 692
    },
-   "example_new": "Die Hitze ist unerträglich."
+   "example_new": "Die Hitze ist unerträglich.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -952,27 +986,31 @@
      "zulassen",
      "sich ablenken",
      "unerträglich"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kommunikation",
     "items": [
      "äußern",
      "sich mitteilen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "die Hausgemeinschaft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "sich scheiden lassen",
      "verstorben"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Denken",
@@ -980,38 +1018,44 @@
      "ins Nachdenken kommen",
      "die Wahrnehmung",
      "die Momentaufnahme"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Sprache",
     "items": [
      "der Vergleich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
     "items": [
      "loswerden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "der Zustand"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Ausgleich",
      "das Ventil"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Charakter",
     "items": [
      "lebensbejahend"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -790,7 +790,9 @@
     "text": "Wir gehen heute in eine Apotheke.",
     "t": 0
    },
-   "example_new": "Die Apotheke ist um die Ecke."
+   "example_new": "Die Apotheke ist um die Ecke.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -805,7 +807,9 @@
     "text": "Gucken wir uns die Öffnungszeiten an.",
     "t": 43
    },
-   "example_new": "Wie sind die Öffnungszeiten?"
+   "example_new": "Wie sind die Öffnungszeiten?",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -820,7 +824,9 @@
     "text": "welche Apotheke gerade Dienst hat",
     "t": 65
    },
-   "example_new": "Welcher Arzt hat am Wochenende Dienst?"
+   "example_new": "Welcher Arzt hat am Wochenende Dienst?",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -835,7 +841,9 @@
     "text": "Es gibt aber immer Notdienste.",
     "t": 77
    },
-   "example_new": "Am Sonntag hat eine Apotheke Notdienst."
+   "example_new": "Am Sonntag hat eine Apotheke Notdienst.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -850,7 +858,9 @@
     "text": "Es gibt den Tresen.",
     "t": 112
    },
-   "example_new": "Das Medikament liegt hinter dem Tresen."
+   "example_new": "Das Medikament liegt hinter dem Tresen.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -865,7 +875,9 @@
     "text": "für mich ist immer die Feuchtigkeitscreme wichtig",
     "t": 139
    },
-   "example_new": "Im Winter brauche ich Feuchtigkeitscreme."
+   "example_new": "Im Winter brauche ich Feuchtigkeitscreme.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -880,7 +892,9 @@
     "text": "Wenn man zum Beispiel Husten hat",
     "t": 163
    },
-   "example_new": "Ich habe seit Tagen Husten."
+   "example_new": "Ich habe seit Tagen Husten.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -895,7 +909,9 @@
     "text": "Ich benutze gerade eine Salbe dagegen",
     "t": 230
    },
-   "example_new": "Trag die Salbe zweimal täglich auf."
+   "example_new": "Trag die Salbe zweimal täglich auf.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -910,7 +926,9 @@
     "text": "ein Wärmepflaster",
     "t": 206
    },
-   "example_new": "Hast du ein Pflaster?"
+   "example_new": "Hast du ein Pflaster?",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -925,7 +943,9 @@
     "text": "gegen Kopfschmerzen und Fieber",
     "t": 312
    },
-   "example_new": "Das Kind hat hohes Fieber."
+   "example_new": "Das Kind hat hohes Fieber.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -941,7 +961,9 @@
     "t": 332
    },
    "example_new": "Bitte beachten Sie die Dosierung.",
-   "forms": "beachtet – hat beachtet"
+   "forms": "beachtet – hat beachtet",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -956,7 +978,9 @@
     "text": "Gute Besserung!",
     "t": 354
    },
-   "example_new": "Gute Besserung, ich hoffe, es geht dir bald besser!"
+   "example_new": "Gute Besserung, ich hoffe, es geht dir bald besser!",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -971,7 +995,9 @@
     "text": "Ich brauche ein Rezept.",
     "t": 407
    },
-   "example_new": "Der Arzt stellt ein Rezept aus."
+   "example_new": "Der Arzt stellt ein Rezept aus.",
+   "icon": "prescription",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -986,7 +1012,9 @@
     "text": "Das Antibiotikum ist in Deutschland rezeptpflichtig.",
     "t": 437
    },
-   "example_new": "Dieses Medikament ist rezeptpflichtig."
+   "example_new": "Dieses Medikament ist rezeptpflichtig.",
+   "icon": "prescription",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1001,7 +1029,9 @@
     "text": "Ich habe eine entzündete Stelle",
     "t": 431
    },
-   "example_new": "Mein Hals ist entzündet."
+   "example_new": "Mein Hals ist entzündet.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1016,7 +1046,9 @@
     "text": "Ich möchte gerne ein Rezept einlösen.",
     "t": 490
    },
-   "example_new": "Ich löse das Rezept in der Apotheke ein."
+   "example_new": "Ich löse das Rezept in der Apotheke ein.",
+   "icon": "prescription",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1031,7 +1063,9 @@
     "text": "Haben Sie Ihre Gesundheitskarte dabei?",
     "t": 493
    },
-   "example_new": "Vergessen Sie Ihre Gesundheitskarte nicht!"
+   "example_new": "Vergessen Sie Ihre Gesundheitskarte nicht!",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1046,7 +1080,9 @@
     "text": "Kennen Sie die Dosierung und die Anwendung?",
     "t": 497
    },
-   "example_new": "Die Dosierung steht auf der Packung."
+   "example_new": "Die Dosierung steht auf der Packung.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1061,7 +1097,9 @@
     "text": "Dann sind das 5 Euro Zuzahlung.",
     "t": 522
    },
-   "example_new": "Für Medikamente gibt es eine Zuzahlung."
+   "example_new": "Für Medikamente gibt es eine Zuzahlung.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1076,7 +1114,9 @@
     "text": "Brauchen Sie den Beleg?",
     "t": 522
    },
-   "example_new": "Ich brauche einen Beleg für die Steuer."
+   "example_new": "Ich brauche einen Beleg für die Steuer.",
+   "icon": "receipt",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1092,7 +1132,9 @@
     "t": 568
    },
    "example_new": "Nach dem Essen muss ich aufstoßen.",
-   "forms": "stößt auf – hat aufgestoßen"
+   "forms": "stößt auf – hat aufgestoßen",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1108,7 +1150,9 @@
     "t": 582
    },
    "example_new": "Tee beruhigt den Magen.",
-   "forms": "beruhigt – hat beruhigt"
+   "forms": "beruhigt – hat beruhigt",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1123,7 +1167,9 @@
     "text": "Es gibt nicht so viel Freiverkäufliches wie woanders.",
     "t": 641
    },
-   "example_new": "Dieses Mittel ist freiverkäuflich."
+   "example_new": "Dieses Mittel ist freiverkäuflich.",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1138,7 +1184,9 @@
     "text": "Nur nach einer guten Beratung bekommt man ein Medikament.",
     "t": 687
    },
-   "example_new": "Danke für die Beratung!"
+   "example_new": "Danke für die Beratung!",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1154,7 +1202,9 @@
     "t": 687
    },
    "example_new": "Stress kann Kopfschmerzen hervorrufen.",
-   "forms": "ruft hervor – hat hervorgerufen"
+   "forms": "ruft hervor – hat hervorgerufen",
+   "icon": "first-aid-kit",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1183,32 +1233,37 @@
      "freiverkäuflich",
      "die Beratung",
      "hervorrufen"
-    ]
+    ],
+    "icon": "first-aid-kit"
    },
    {
     "label": "Alltag",
     "items": [
      "die Öffnungszeiten"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Arbeit",
     "items": [
      "Dienst haben"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Einkaufen",
     "items": [
      "der Tresen",
      "der Beleg"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Körperpflege",
     "items": [
      "die Feuchtigkeitscreme"
-    ]
+    ],
+    "icon": "body-scan"
    }
   ]
  },

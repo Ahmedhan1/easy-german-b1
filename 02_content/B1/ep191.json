@@ -823,7 +823,9 @@
     "text": "im Seitenflügel im vierten Stock",
     "t": 83
    },
-   "example_new": "Unser Zimmer liegt im Seitenflügel."
+   "example_new": "Unser Zimmer liegt im Seitenflügel.",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -884,7 +886,9 @@
     "t": 222
    },
    "example_new": "Wir haben den Kredit abbezahlt.",
-   "forms": "zahlt ab – hat abbezahlt"
+   "forms": "zahlt ab – hat abbezahlt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -945,7 +949,9 @@
     "text": "Dann wurde uns eine unsanierte Altbauwohnung angeboten",
     "t": 283
    },
-   "example_new": "Altbauwohnungen haben hohe Decken."
+   "example_new": "Altbauwohnungen haben hohe Decken.",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1051,7 +1057,9 @@
     "text": "Ich habe jetzt ein Durchgangszimmer",
     "t": 595
    },
-   "example_new": "Das Wohnzimmer ist ein Durchgangszimmer."
+   "example_new": "Das Wohnzimmer ist ein Durchgangszimmer.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1067,7 +1075,9 @@
     "t": 607
    },
    "example_new": "Das kann ich mir nicht leisten.",
-   "forms": "leistet sich – hat sich geleistet"
+   "forms": "leistet sich – hat sich geleistet",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1112,7 +1122,9 @@
     "text": "zu Fuß erreichbar ist",
     "t": 692
    },
-   "example_new": "Der Bahnhof ist zu Fuß erreichbar."
+   "example_new": "Der Bahnhof ist zu Fuß erreichbar.",
+   "icon": "shoe",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1127,7 +1139,9 @@
     "text": "kann man auf dem Land noch preiswert wohnen",
     "t": 704
    },
-   "example_new": "Das Restaurant ist preiswert."
+   "example_new": "Das Restaurant ist preiswert.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1142,7 +1156,9 @@
     "text": "Rüstet euch mit Geduld",
     "t": 704
    },
-   "example_new": "Rüste dich mit Geduld, das dauert!"
+   "example_new": "Rüste dich mit Geduld, das dauert!",
+   "icon": "link",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1163,14 +1179,16 @@
      "die Untermiete",
      "der Wohnungsmarkt",
      "das Durchgangszimmer"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "gegen seinen Willen",
      "zuschlagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1178,7 +1196,8 @@
      "abbezahlen",
      "sich leisten",
      "preiswert"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Bewertung",
@@ -1186,31 +1205,36 @@
      "üppig",
      "das Manko",
      "uniform"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Konflikte",
     "items": [
      "sich beschweren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Medien",
     "items": [
      "die Annonce"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Orte",
     "items": [
      "zu Fuß erreichbar"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Ratschläge",
     "items": [
      "sich mit Geduld rüsten"
-    ]
+    ],
+    "icon": "link"
    }
   ]
  },

@@ -778,7 +778,9 @@
     "text": "dass Frühlingsgefühle aufkommen",
     "t": 0
    },
-   "example_new": "Im April bekomme ich Frühlingsgefühle."
+   "example_new": "Im April bekomme ich Frühlingsgefühle.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -824,7 +826,9 @@
     "text": "Das ist so ein Zwischending zwischen Mofa und Motorrad",
     "t": 85
    },
-   "example_new": "Das ist ein Zwischending zwischen Sofa und Bett."
+   "example_new": "Das ist ein Zwischending zwischen Sofa und Bett.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -839,7 +843,9 @@
     "text": "hat er natürlich sofort mein Herz erobert",
     "t": 85
    },
-   "example_new": "Mit seinem Humor hat er ihr Herz erobert."
+   "example_new": "Mit seinem Humor hat er ihr Herz erobert.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -854,7 +860,9 @@
     "text": "dachten Sie damals, das hält für immer?",
     "t": 96
    },
-   "example_new": "Unsere Freundschaft hält für immer."
+   "example_new": "Unsere Freundschaft hält für immer.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -869,7 +877,9 @@
     "text": "Das kommt ja schon nah an die Ewigkeit dran.",
     "t": 105
    },
-   "example_new": "Ich warte schon eine Ewigkeit!"
+   "example_new": "Ich warte schon eine Ewigkeit!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -884,7 +894,9 @@
     "text": "sein Geständnis, dass er mich doch ganz interessant findet",
     "t": 152
    },
-   "example_new": "Er machte ihr ein Liebesgeständnis."
+   "example_new": "Er machte ihr ein Liebesgeständnis.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -914,7 +926,9 @@
     "text": "Der erste Kuss.",
     "t": 163
    },
-   "example_new": "Sie gab ihm einen Kuss."
+   "example_new": "Sie gab ihm einen Kuss.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -930,7 +944,9 @@
     "t": 387
    },
    "example_new": "Er hat ihre Liebe nicht erwidert.",
-   "forms": "erwidert – hat erwidert"
+   "forms": "erwidert – hat erwidert",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -945,7 +961,9 @@
     "text": "Ein Kribbeln von den Füßen bis zum Kopf",
     "t": 444
    },
-   "example_new": "Ich spüre ein Kribbeln im Bauch."
+   "example_new": "Ich spüre ein Kribbeln im Bauch.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -960,7 +978,9 @@
     "text": "So eine gewisse Leichtigkeit.",
     "t": 466
    },
-   "example_new": "Sie tanzt mit großer Leichtigkeit."
+   "example_new": "Sie tanzt mit großer Leichtigkeit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -991,7 +1011,9 @@
     "text": "die berühmten Schmetterlinge im Bauch",
     "t": 537
    },
-   "example_new": "Wenn ich ihn sehe, habe ich Schmetterlinge im Bauch."
+   "example_new": "Wenn ich ihn sehe, habe ich Schmetterlinge im Bauch.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1006,7 +1028,9 @@
     "text": "als verliebt zu sein",
     "t": 511
    },
-   "example_new": "Sie ist total verliebt."
+   "example_new": "Sie ist total verliebt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1021,7 +1045,9 @@
     "text": "Verwirrend, fällt mir dazu ein.",
     "t": 537
    },
-   "example_new": "Die Regeln sind verwirrend."
+   "example_new": "Die Regeln sind verwirrend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1037,7 +1063,9 @@
     "t": 537
    },
    "example_new": "Ich bin ihr zufällig begegnet.",
-   "forms": "begegnet – ist begegnet"
+   "forms": "begegnet – ist begegnet",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1067,7 +1095,9 @@
     "text": "mich nicht mehr so Hals über Kopf in jemanden verlieben",
     "t": 566
    },
-   "example_new": "Sie hat sich Hals über Kopf verliebt."
+   "example_new": "Sie hat sich Hals über Kopf verliebt.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1114,7 +1144,9 @@
     "text": "Das ist nicht in Stein gemeißelt.",
     "t": 718
    },
-   "example_new": "Der Plan ist nicht in Stein gemeißelt."
+   "example_new": "Der Plan ist nicht in Stein gemeißelt.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1129,7 +1161,9 @@
     "text": "aufgrund der Entfernung",
     "t": 745
    },
-   "example_new": "Die Entfernung war zu groß."
+   "example_new": "Die Entfernung war zu groß.",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1142,13 +1176,15 @@
      "das Kribbeln",
      "die Leichtigkeit",
      "verwirrend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gedächtnis",
     "items": [
      "sich erinnern an"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
@@ -1158,13 +1194,15 @@
      "begegnen",
      "betrügen",
      "vertrauen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "das Zwischending"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Liebe",
@@ -1177,37 +1215,43 @@
      "Schmetterlinge im Bauch",
      "verliebt sein",
      "Hals über Kopf"
-    ]
+    ],
+    "icon": "heart"
    },
    {
     "label": "Zeit",
     "items": [
      "die Ewigkeit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Schule",
     "items": [
      "der Schulkamerad"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "naiv"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
     "items": [
      "nicht in Stein gemeißelt"
-    ]
+    ],
+    "icon": "ban"
    },
    {
     "label": "Orte",
     "items": [
      "die Entfernung"
-    ]
+    ],
+    "icon": "map-pin"
    }
   ]
  },

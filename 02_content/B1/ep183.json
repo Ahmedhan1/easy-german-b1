@@ -841,7 +841,9 @@
     "t": 5
    },
    "example_new": "Wir überschreiten die Grenze.",
-   "forms": "überschreitet – hat überschritten"
+   "forms": "überschreitet – hat überschritten",
+   "icon": "cross",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -856,7 +858,9 @@
     "text": "dass einige Vororte der Stadt bereits in Deutschland und Frankreich liegen",
     "t": 5
    },
-   "example_new": "Wir wohnen in einem Vorort."
+   "example_new": "Wir wohnen in einem Vorort.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -871,7 +875,9 @@
     "text": "die im Dreiländereck liegt",
     "t": 44
    },
-   "example_new": "Am Dreiländereck steht ein Denkmal."
+   "example_new": "Am Dreiländereck steht ein Denkmal.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -902,7 +908,9 @@
     "t": 103
    },
    "example_new": "Die Polizei kontrolliert die Pässe.",
-   "forms": "kontrolliert – hat kontrolliert"
+   "forms": "kontrolliert – hat kontrolliert",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -980,7 +988,9 @@
     "text": "und die Menschen, die hier leben, sind das auch total gewöhnt",
     "t": 270
    },
-   "example_new": "Ich bin an das Wetter gewöhnt."
+   "example_new": "Ich bin an das Wetter gewöhnt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1010,7 +1020,9 @@
     "text": "Da war wirklich Feierlaune",
     "t": 306
    },
-   "example_new": "Alle sind in Feierlaune."
+   "example_new": "Alle sind in Feierlaune.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1026,7 +1038,9 @@
     "t": 355
    },
    "example_new": "Die Kinder staunen über die Tiere.",
-   "forms": "staunt – hat gestaunt"
+   "forms": "staunt – hat gestaunt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1071,7 +1085,9 @@
     "text": "wo die Gehälter höher sind",
     "t": 767
    },
-   "example_new": "Die Gehälter sind in der Schweiz hoch."
+   "example_new": "Die Gehälter sind in der Schweiz hoch.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1117,7 +1133,9 @@
     "text": "Wir können auch unsere Mehrwertsteuer zurückbekommen.",
     "t": 1228
    },
-   "example_new": "Die Mehrwertsteuer beträgt 19 Prozent."
+   "example_new": "Die Mehrwertsteuer beträgt 19 Prozent.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1133,7 +1151,9 @@
     "t": 1286
    },
    "example_new": "Die Kosten werden erstattet.",
-   "forms": "erstattet – hat erstattet"
+   "forms": "erstattet – hat erstattet",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1174,19 +1194,22 @@
     "items": [
      "die Ländergrenze",
      "das Dreiländereck"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "überschreiten"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Stadt",
     "items": [
      "der Vorort"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Bewertung",
@@ -1195,51 +1218,59 @@
      "ausgezeichnet",
      "bereichernd",
      "lobenswert"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Behörden",
     "items": [
      "kontrollieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Politik",
     "items": [
      "das Abkommen",
      "beitreten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "vereinbaren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
     "items": [
      "abbauen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "gewöhnt sein an"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Feierlaune",
      "staunen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Recht",
     "items": [
      "der Schmuggel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1247,25 +1278,29 @@
      "das Gehalt",
      "die Mehrwertsteuer",
      "erstatten"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Kultur",
     "items": [
      "zusammenprallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konflikte",
     "items": [
      "die Reiberei"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "vertretbar"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

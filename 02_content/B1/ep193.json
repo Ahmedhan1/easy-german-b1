@@ -713,7 +713,9 @@
     "text": "Janusch, hast du Lust auf Arbeiten?",
     "t": 0
    },
-   "example_new": "Ich habe Lust auf Pizza."
+   "example_new": "Ich habe Lust auf Pizza.",
+   "icon": "mood-smile",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -743,7 +745,9 @@
     "text": "in der Kommunikationsabteilung",
     "t": 51
    },
-   "example_new": "Sie arbeitet in der Kommunikationsabteilung."
+   "example_new": "Sie arbeitet in der Kommunikationsabteilung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -758,7 +762,9 @@
     "text": "Ich bin Rechtsberater bei der Rentenversicherung.",
     "t": 71
    },
-   "example_new": "Die Rentenversicherung schickt jedes Jahr einen Brief."
+   "example_new": "Die Rentenversicherung schickt jedes Jahr einen Brief.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -773,7 +779,9 @@
     "text": "Ich habe Kundenkontakt",
     "t": 90
    },
-   "example_new": "Im Job habe ich viel Kundenkontakt."
+   "example_new": "Im Job habe ich viel Kundenkontakt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -850,7 +858,9 @@
     "text": "Ich mache eine Ausbildung zur Veranstaltungskauffrau",
     "t": 229
    },
-   "example_new": "Sie arbeitet als Veranstaltungskauffrau."
+   "example_new": "Sie arbeitet als Veranstaltungskauffrau.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -865,7 +875,9 @@
     "text": "Ich habe jahrelang als Krankenschwester gearbeitet",
     "t": 251
    },
-   "example_new": "Die Krankenschwester misst Fieber."
+   "example_new": "Die Krankenschwester misst Fieber.",
+   "icon": "nurse",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -880,7 +892,9 @@
     "text": "in der Kundenbetreuung",
     "t": 251
    },
-   "example_new": "Rufen Sie unsere Kundenbetreuung an."
+   "example_new": "Rufen Sie unsere Kundenbetreuung an.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -895,7 +909,9 @@
     "text": "Ich bin Architektin",
     "t": 313
    },
-   "example_new": "Der Architekt plant das Haus."
+   "example_new": "Der Architekt plant das Haus.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -910,7 +926,9 @@
     "text": "weil es nur eine Zwischenphase ist",
     "t": 476
    },
-   "example_new": "Das ist nur eine Zwischenphase."
+   "example_new": "Das ist nur eine Zwischenphase.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -940,7 +958,9 @@
     "text": "Ich habe nicht mehr ganz so viel Verantwortung",
     "t": 543
    },
-   "example_new": "Sie trägt viel Verantwortung."
+   "example_new": "Sie trägt viel Verantwortung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1001,7 +1021,9 @@
     "text": "weil das gerade sehr zu kurz kommt",
     "t": 657
    },
-   "example_new": "Der Sport kommt bei mir zu kurz."
+   "example_new": "Der Sport kommt bei mir zu kurz.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1016,7 +1038,9 @@
     "text": "muss man sich sehr gezielt selbst eine Routine aufbauen",
     "t": 677
    },
-   "example_new": "Im Homeoffice baue ich mir eine Routine auf."
+   "example_new": "Im Homeoffice baue ich mir eine Routine auf.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1032,7 +1056,9 @@
     "t": 677
    },
    "example_new": "Ich befasse mich mit Geschichte.",
-   "forms": "befasst sich – hat sich befasst"
+   "forms": "befasst sich – hat sich befasst",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1048,7 +1074,9 @@
     "t": 677
    },
    "example_new": "Oma kocht Marmelade ein.",
-   "forms": "kocht ein – hat eingekocht"
+   "forms": "kocht ein – hat eingekocht",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1063,7 +1091,9 @@
     "text": "Ich kann nicht meckern.",
     "t": 781
    },
-   "example_new": "Wie geht's? – Kann nicht meckern!"
+   "example_new": "Wie geht's? – Kann nicht meckern!",
+   "icon": "ban",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1074,14 +1104,16 @@
     "items": [
      "Lust haben auf",
      "nicht meckern können"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewertung",
     "items": [
      "mühsam",
      "bedeutend"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Arbeit",
@@ -1092,20 +1124,23 @@
      "der/die Zivilbeschäftigte",
      "die Kundenbetreuung",
      "die Verantwortung"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Lernen",
     "items": [
      "vermitteln",
      "beibringen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alter",
     "items": [
      "der Rentner"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
@@ -1113,50 +1148,58 @@
      "die Veranstaltungskauffrau",
      "die Krankenschwester",
      "die Architektin"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Zeit",
     "items": [
      "die Zwischenphase",
      "zu kurz kommen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Hypothesen",
     "items": [
      "angenommen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "eine Firma gründen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planung",
     "items": [
      "umsetzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "eine Routine aufbauen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Interessen",
     "items": [
      "sich befassen mit"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Küche",
     "items": [
      "einkochen"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    }
   ]
  },

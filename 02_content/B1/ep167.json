@@ -756,8 +756,8 @@
     "t": 54
    },
    "example_new": "Ich packe nur das Nötigste ein.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v06",
@@ -804,8 +804,8 @@
     "t": 252
    },
    "example_new": "Das nächtliche Bellen nervt.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v09",
@@ -821,8 +821,8 @@
     "t": 266
    },
    "example_new": "Hast du Werkzeug da?",
-   "icon": "tool",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tool"
   },
   {
    "id": "v10",
@@ -886,8 +886,8 @@
    },
    "example_new": "Gießt du bitte die Blumen?",
    "forms": "gießt – hat gegossen",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v14",
@@ -919,8 +919,8 @@
     "t": 401
    },
    "example_new": "Im Winter brauche ich eine Wärmflasche.",
-   "icon": "bottle",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bottle"
   },
   {
    "id": "v16",
@@ -952,8 +952,8 @@
     "t": 489
    },
    "example_new": "Mach dir keine Sorgen um mich!",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v18",
@@ -1064,8 +1064,8 @@
    },
    "example_new": "Die Kinder vertragen sich wieder.",
    "forms": "verträgt sich – hat sich vertragen",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   }
  ],
  "vocab_map": {
