@@ -1,0 +1,1816 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 79,
+ "video_id": "VcKz6Os6Dvg",
+ "video_title": "In a German Pub | Easy German 123",
+ "duration_s": 540,
+ "title_de": "In einer deutschen Kneipe",
+ "title_en": "In a German pub",
+ "hook": "Cari and Janusz visit the 'Himmel und Hölle', a well-known student pub in Münster, where Simon finances his studies behind the bar. They learn about glass sizes in different regions, tipping, the house schnapps, a 'metre of beer', graffiti on toilet walls and the drinking age.",
+ "study_time_min": 140,
+ "outcomes": [
+  {
+   "de": "Ich kann in einer Kneipe bestellen und bezahlen.",
+   "en": "I can order and pay in a pub."
+  },
+  {
+   "de": "Ich weiß, wie man in Deutschland Trinkgeld gibt.",
+   "en": "I know how to tip in Germany."
+  },
+  {
+   "de": "Ich kann Preise und Mengen sagen.",
+   "en": "I can say prices and quantities."
+  },
+  {
+   "de": "Ich kann über Regeln sprechen (erlaubt ist …).",
+   "en": "I can talk about rules."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "bestellen",
+   "bezahlen und Trinkgeld",
+   "nach Regeln fragen"
+  ],
+  "wortschatz": [
+   "Kneipe",
+   "Geld",
+   "Meinung"
+  ],
+  "grammatik": [
+   "bestellen und bezahlen",
+   "immer, oft, selten",
+   "erlaubt ist … / darf … werden"
+  ],
+  "aussprache": [
+   "Preise und Kommazahlen"
+  ],
+  "landeskunde": "Kneipenkultur und Jugendschutz",
+  "film": "In a German Pub"
+ },
+ "meet_episode": {
+  "intro": "Viewers asked for an episode in a typical German pub. Cari and Janusz go behind the bar with Simon, a student who works in a pub in Münster's Kreuzviertel.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusz",
+    "role": "presenter"
+   },
+   {
+    "name": "Simon",
+    "role": "barman and student"
+   }
+  ],
+  "format": "Reportage in a pub.",
+  "before_watch": [
+   "Are there pubs in your country? What are they like?",
+   "How much do you tip?",
+   "From what age can you drink alcohol in your country?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the pub?",
+     "options": [
+      "In Münster",
+      "In Berlin",
+      "In Munich"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does Simon work in the pub?",
+     "options": [
+      "To finance his studies",
+      "It's his own pub",
+      "For fun"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How is the pub at the end?",
+     "options": [
+      "Full",
+      "Empty",
+      "Closed"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What is the smallest beer in Bavaria?",
+     "options": [
+      "0.5 litres",
+      "0.3 litres",
+      "0.4 litres"
+     ],
+     "answer": 0,
+     "t": 114
+    },
+    {
+     "q": "How much tip does Simon recommend?",
+     "options": [
+      "7 to 10 percent",
+      "20 percent",
+      "Nothing"
+     ],
+     "answer": 0,
+     "t": 160
+    },
+    {
+     "q": "What is the 'Höllenbrand'?",
+     "options": [
+      "The house schnapps",
+      "A cocktail",
+      "A beer"
+     ],
+     "answer": 0,
+     "t": 216
+    },
+    {
+     "q": "Why is it called 'Meter Bier'?",
+     "options": [
+      "The holder is one metre long",
+      "It's very strong",
+      "It costs one euro"
+     ],
+     "answer": 0,
+     "t": 303
+    },
+    {
+     "q": "What is a 'Diesel'?",
+     "options": [
+      "Pils mixed with cola",
+      "Beer with lemonade",
+      "A schnapps"
+     ],
+     "answer": 0,
+     "t": 373
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, liebe Zuschauer, und herzlich willkommen zurück bei Easy German! Wir sind heute in Münster, und zwar in der Kreuzstraße, einer der bekanntesten Kneipenstraßen von Münster. Nachts ist hier immer sehr viel los, und es ist vor allem unter Studenten sehr beliebt. Hier haben wir eine Kneipe nach der anderen."
+  },
+  {
+   "id": "s002",
+   "t": 17,
+   "speaker": "Cari",
+   "text": "Und ihr habt uns ja schon mal gefragt: Könnt ihr denn nicht mal eine Episode machen in einer typisch deutschen Kneipe? Genau das machen wir heute für euch. Wir stehen hier vor dem „Himmel und Hölle“, einer stadtbekannten Studentenkneipe. Wir treffen gleich einen besonderen Gast."
+  },
+  {
+   "id": "s003",
+   "t": 35,
+   "speaker": "Cari",
+   "text": "Oh, da kommt ja auch schon unser Gastgeber des heutigen Tages!"
+  },
+  {
+   "id": "s004",
+   "t": 41,
+   "speaker": "Simon",
+   "text": "Hallo! Was macht ihr denn hier?"
+  },
+  {
+   "id": "s005",
+   "t": 43,
+   "speaker": "Cari",
+   "text": "Das ist ja der Simon! Überraschung! Simon, wir haben uns mit dir verabredet, beziehungsweise: Du hast uns eingeladen."
+  },
+  {
+   "id": "s006",
+   "t": 51,
+   "speaker": "Simon",
+   "text": "Das ist richtig."
+  },
+  {
+   "id": "s007",
+   "t": 52,
+   "speaker": "Cari",
+   "text": "Warum sind wir denn heute hier mit dir?"
+  },
+  {
+   "id": "s008",
+   "t": 55,
+   "speaker": "Simon",
+   "text": "Heute, habe ich gehört, gibt es einen super Sprachkurs über einen fundamentalen Aspekt der deutschen Sprache, nämlich das Biertrinken."
+  },
+  {
+   "id": "s009",
+   "t": 64,
+   "speaker": "Cari",
+   "text": "Richtig. Und wieso bist du dafür qualifiziert?"
+  },
+  {
+   "id": "s010",
+   "t": 67,
+   "speaker": "Simon",
+   "text": "Ihr habt es bestimmt schon angekündigt: In der „Himmel und Hölle“-Bar sind wir heute, und da arbeite ich."
+  },
+  {
+   "id": "s011",
+   "t": 76,
+   "speaker": "Cari",
+   "text": "Du arbeitest hier? Du machst das quasi neben dem Studium?"
+  },
+  {
+   "id": "s012",
+   "t": 79,
+   "speaker": "Simon",
+   "text": "Ja, genau. Damit finanziere ich mein Studium."
+  },
+  {
+   "id": "s013",
+   "t": 81,
+   "speaker": "Cari",
+   "text": "Nimmst du uns mit rein?"
+  },
+  {
+   "id": "s014",
+   "t": 84,
+   "speaker": "Simon",
+   "text": "Aber gern. Auf geht's!"
+  },
+  {
+   "id": "s015",
+   "t": 90,
+   "speaker": "Janusz",
+   "text": "Ich muss ja sagen: Ich habe in meinem Leben schon viel Zeit in der Kneipe verbracht, sehr viel Zeit, und ich war noch nie hinter der Theke. Und ich habe auch noch nie mit jemandem über so Kneipen-Insider-Sachen gesprochen. Deswegen werde ich heute alle Fragen, die ich jemals zur Kneipe hatte, an Simon stellen."
+  },
+  {
+   "id": "s016",
+   "t": 112,
+   "speaker": "Simon",
+   "text": "Wir haben nur eine Größe."
+  },
+  {
+   "id": "s017",
+   "t": 113,
+   "speaker": "Janusz",
+   "text": "Echt? Praktisch."
+  },
+  {
+   "id": "s018",
+   "t": 114,
+   "speaker": "Cari",
+   "text": "Man muss ja dazu sagen, das ist vielleicht auch ein Insider, wenn ihr noch nie in Deutschland wart: In unterschiedlichen Regionen Deutschlands sind die Biere unterschiedlich groß. Das zum Beispiel ist 0,4. 0,4 ist hier das größte. In Bayern ist 0,4 nicht mal existent, da ist das kleinste Bier nämlich 0,5."
+  },
+  {
+   "id": "s019",
+   "t": 133,
+   "speaker": "Janusz",
+   "text": "Simon, ich hätte gern für Cari und für mich zwei Bier."
+  },
+  {
+   "id": "s020",
+   "t": 137,
+   "speaker": "Simon",
+   "text": "Zwei Bier. Eins ist schon fertig. Auf den wunderschönen Deckel. Eins kostet 2,80 Euro, folglich zwei: 5,60 Euro, bitte."
+  },
+  {
+   "id": "s021",
+   "t": 147,
+   "speaker": "Janusz",
+   "text": "Bitte schön. Mach doch sechs."
+  },
+  {
+   "id": "s022",
+   "t": 149,
+   "speaker": "Simon",
+   "text": "Danke schön!"
+  },
+  {
+   "id": "s023",
+   "t": 150,
+   "speaker": "Cari",
+   "text": "Trinkgeld: wichtig. Das muss man natürlich auch erklären. In deutschen Kneipen gibt man Trinkgeld. Das ist ja von Land zu Land unterschiedlich. In Deutschland, was gibt man so an Trinkgeld, Simon?"
+  },
+  {
+   "id": "s024",
+   "t": 160,
+   "speaker": "Simon",
+   "text": "Ich würde sagen, so 7 Prozent ist immer ganz gut. 7 bis 10, hängt davon ab, wo man hingeht. Wenn's gehobener ist, gibt man natürlich ein bisschen mehr."
+  },
+  {
+   "id": "s025",
+   "t": 169,
+   "speaker": "Janusz",
+   "text": "Und wenn ich jetzt 5,60 Euro zahlen muss und 6 Euro gebe, ist das gut?"
+  },
+  {
+   "id": "s026",
+   "t": 176,
+   "speaker": "Simon",
+   "text": "Ja, das ist so Standard."
+  },
+  {
+   "id": "s027",
+   "t": 179,
+   "speaker": "Cari",
+   "text": "Simon nimmt jetzt eine Bestellung entgegen."
+  },
+  {
+   "id": "s028",
+   "t": 183,
+   "speaker": "Simon",
+   "text": "Schönen guten Abend! Braucht ihr noch was?"
+  },
+  {
+   "id": "s029",
+   "t": 185,
+   "speaker": "Person 1",
+   "text": "Ja, ich hätte gerne noch ein großes, bitte."
+  },
+  {
+   "id": "s030",
+   "t": 192,
+   "speaker": "Simon",
+   "text": "Alles klar, bringe ich euch."
+  },
+  {
+   "id": "s031",
+   "t": 214,
+   "speaker": "Janusz",
+   "text": "Simon, was haben wir denn da?"
+  },
+  {
+   "id": "s032",
+   "t": 216,
+   "speaker": "Simon",
+   "text": "Den Höllenbrand. Das ist unser Hausschnaps. Den mixen wir selber."
+  },
+  {
+   "id": "s033",
+   "t": 220,
+   "speaker": "Janusz",
+   "text": "Verrätst du uns, was da drin ist?"
+  },
+  {
+   "id": "s034",
+   "t": 223,
+   "speaker": "Simon",
+   "text": "Nein."
+  },
+  {
+   "id": "s035",
+   "t": 235,
+   "speaker": "Cari",
+   "text": "Auch das ist Kneipenkultur: Die Toiletten in der Kneipe sind ja traditionell immer sehr vollgeschrieben, mit Sprüchen. Auf der Männertoilette mögen vielleicht manchmal ein paar derbe Sprüche dabei sein. Auf der Frauentoilette ist das relativ harmlos."
+  },
+  {
+   "id": "s036",
+   "t": 252,
+   "speaker": "Cari",
+   "text": "Hier schreiben Leute zum Beispiel so was wie „Auf allerbeste Freunde“, oder sie kündigen ihre Hochzeit an. Sehr populär auf der Toilette in der Kneipe: „Hochzeit 31.10., S plus R gleich Love“."
+  },
+  {
+   "id": "s037",
+   "t": 285,
+   "speaker": "Janusz",
+   "text": "Simon, was ist das denn?"
+  },
+  {
+   "id": "s038",
+   "t": 288,
+   "speaker": "Simon",
+   "text": "Das ist ein Meter Bier."
+  },
+  {
+   "id": "s039",
+   "t": 295,
+   "speaker": "Janusz",
+   "text": "Dürfen wir das mitfilmen? Was habt ihr gerade bestellt?"
+  },
+  {
+   "id": "s040",
+   "t": 301,
+   "speaker": "Person 2",
+   "text": "Das ist ein Meter Bier."
+  },
+  {
+   "id": "s041",
+   "t": 302,
+   "speaker": "Janusz",
+   "text": "Und was ist das?"
+  },
+  {
+   "id": "s042",
+   "t": 303,
+   "speaker": "Simon",
+   "text": "Also, das Meter Bier ist einfach nur, weil die Tragehilfe einen Meter lang ist."
+  },
+  {
+   "id": "s043",
+   "t": 308,
+   "speaker": "Janusz",
+   "text": "Aber ihr seid nur zu zweit!"
+  },
+  {
+   "id": "s044",
+   "t": 316,
+   "speaker": "Simon",
+   "text": "Das macht es halt einfacher. Sonst muss ich immer hin und her rennen."
+  },
+  {
+   "id": "s045",
+   "t": 318,
+   "speaker": "Janusz",
+   "text": "Das ist schlau."
+  },
+  {
+   "id": "s046",
+   "t": 322,
+   "speaker": "Simon",
+   "text": "Es ist übrigens günstiger: Eins ist geschenkt."
+  },
+  {
+   "id": "s047",
+   "t": 330,
+   "speaker": "Janusz",
+   "text": "Die Sparfüchse! Einen Meter Bier bestellen. Simon, das ist aber lecker, das Bier hier. Ich habe selten so ein leckeres Bier getrunken."
+  },
+  {
+   "id": "s048",
+   "t": 341,
+   "speaker": "Cari",
+   "text": "Wenn ihr aus dem Ausland kommt, fragt ihr euch sicher: Wie sind eigentlich so die Preise in Deutschland, in einer Kneipe? Hier habt ihr mal ein Beispiel: Schnäpse ab 1 Euro, Longdrinks ab 2,50 Euro, Flaschenbier, Pils vom Fass 2,80, Cocktails ab 3,90. Das ist auch für Deutschland relativ günstig. Das ist eine typische Studentenkneipe. In anderen Kneipen kann es auch leicht teurer sein."
+  },
+  {
+   "id": "s049",
+   "t": 366,
+   "speaker": "Cari",
+   "text": "Was habt ihr gerade bestellt?"
+  },
+  {
+   "id": "s050",
+   "t": 367,
+   "speaker": "Person 3",
+   "text": "Ich habe gerade Pils bestellt."
+  },
+  {
+   "id": "s051",
+   "t": 370,
+   "speaker": "Person 4",
+   "text": "Und ich habe ein Diesel bestellt."
+  },
+  {
+   "id": "s052",
+   "t": 371,
+   "speaker": "Cari",
+   "text": "Was ist denn ein Diesel?"
+  },
+  {
+   "id": "s053",
+   "t": 373,
+   "speaker": "Person 4",
+   "text": "Ein Diesel ist Pils mit Cola gemischt."
+  },
+  {
+   "id": "s054",
+   "t": 375,
+   "speaker": "Cari",
+   "text": "Trinkst du das öfter?"
+  },
+  {
+   "id": "s055",
+   "t": 376,
+   "speaker": "Person 4",
+   "text": "Das trinke ich immer, ja. Also, wenn ich Alkohol trinke, trinke ich immer Mischgetränke, weil ich Pils nicht so gut vertrage."
+  },
+  {
+   "id": "s056",
+   "t": 390,
+   "speaker": "Cari",
+   "text": "Wann fängt man eigentlich in Deutschland an zu trinken?"
+  },
+  {
+   "id": "s057",
+   "t": 393,
+   "speaker": "Person 5",
+   "text": "Ich habe gehört, es fängt so zwischen 14, 15 an. Illegalerweise. Erlaubt ist Bier ab 16, harte Drinks ab 18."
+  },
+  {
+   "id": "s058",
+   "t": 403,
+   "speaker": "Cari",
+   "text": "Denkst du, das ist gut, dass man so früh anfängt, oder schlecht?"
+  },
+  {
+   "id": "s059",
+   "t": 408,
+   "speaker": "Person 5",
+   "text": "Hängt vom Standpunkt ab. Also für die Teenager ist das ja gut, in Anführungsstrichen, weil sie ihren Spaß damit haben. Von der physiologischen Seite muss man sagen: Alkohol ist ein Nervengift."
+  },
+  {
+   "id": "s060",
+   "t": 428,
+   "speaker": "Cari",
+   "text": "So, liebe Leute, das war's mit unserer heutigen Episode. Ihr seht, mittlerweile ist die Kneipe voll. Als wir angefangen haben, war Simon noch ganz alleine, er hat hier die Kneipe aufgemacht. Wir haben mit ein paar Leuten gesprochen, wir hoffen, es hat euch gefallen."
+  },
+  {
+   "id": "s061",
+   "t": 446,
+   "speaker": "Cari",
+   "text": "Mittlerweile hast du gut zu tun, oder?"
+  },
+  {
+   "id": "s062",
+   "t": 448,
+   "speaker": "Simon",
+   "text": "Ja, es ist doch ein bisschen was los hier. Es wird noch voller heute."
+  },
+  {
+   "id": "s063",
+   "t": 452,
+   "speaker": "Cari",
+   "text": "Cool. Dann wünschen wir dir noch eine gute Schicht!"
+  },
+  {
+   "id": "s064",
+   "t": 455,
+   "speaker": "Simon",
+   "text": "Danke!"
+  },
+  {
+   "id": "s065",
+   "t": 455,
+   "speaker": "Cari",
+   "text": "Und wir verabschieden uns von euch. Danke fürs Zuschauen, danke für eure Unterstützung! Schreibt uns mal bitte eure Kommentare und eure Fragen, dann beantworten wir die nächste Woche bei „Cari antwortet“. Was gibt's noch für Fragen zur deutschen Kneipe, die wir heute nicht beantwortet haben? Danke fürs Zuschauen und bis zur nächsten Woche! Ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Münster pub episode with Cari, Janusz and barman Simon; auto-generated captions of fair quality. Alcohol is the topic; the chapter keeps the cultural information and adds a note on drinking age and health.",
+   "confidence": "high"
+  },
+  {
+   "t": 9,
+   "asr": "kneifenstraßen",
+   "edited": "Kneipenstraßen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 113,
+   "asr": "nur eine Größe … das z.B ist 05 04 04",
+   "edited": "0,4 … 0,5",
+   "reason": "Numbers written as decimal amounts",
+   "confidence": "medium"
+  },
+  {
+   "t": 269,
+   "asr": "katrin ist die geilste Sau der Welt … Jasmin und Kara sind die schönsten Scheiße",
+   "edited": "(omitted)",
+   "reason": "Toilet graffiti with names and vulgar words omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 301,
+   "asr": "trageilfe",
+   "edited": "Tragehilfe",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 323,
+   "asr": "K ausrechnen guck mal tatsächlich ger ja dann guten dur ne",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 348,
+   "asr": "Flaschenbier 23 Pilz vom fast 280 Cocktails ab 390",
+   "edited": "Flaschenbier, Pils vom Fass 2,80, Cocktails ab 3,90",
+   "reason": "ASR; prices",
+   "confidence": "medium"
+  },
+  {
+   "t": 380,
+   "asr": "mischp … ist zu stark oder gen und trinkst Bild ja",
+   "edited": "Mischgetränke",
+   "reason": "ASR; fragment omitted",
+   "confidence": "medium"
+  },
+  {
+   "t": 443,
+   "asr": "Bild gelaufen s du bist ins Bild gelaufen",
+   "edited": "(omitted)",
+   "reason": "Side remark",
+   "confidence": "low"
+  },
+  {
+   "t": 492,
+   "asr": "welc ger that … S+ R equ love … quick German language tip",
+   "edited": "(omitted)",
+   "reason": "English language tip at the end (about 'S + R = love')",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Kneipe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Kneipen",
+   "en": "pub, bar",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Hier haben wir eine Kneipe nach der anderen.",
+    "t": 0
+   },
+   "example_new": "Wir treffen uns in der Kneipe.",
+   "note": "Recycled from chapter 64"
+  },
+  {
+   "id": "v02",
+   "de": "beliebt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "popular",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "es ist vor allem unter Studenten sehr beliebt",
+    "t": 0
+   },
+   "example_new": "Das Café ist bei Studenten sehr beliebt."
+  },
+  {
+   "id": "v03",
+   "de": "stadtbekannt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "well known in town",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "einer stadtbekannten Studentenkneipe",
+    "t": 17
+   },
+   "example_new": "Er ist ein stadtbekannter Musiker."
+  },
+  {
+   "id": "v04",
+   "de": "Gastgeber",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gastgeber",
+   "en": "host",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "da kommt ja auch schon unser Gastgeber des heutigen Tages",
+    "t": 35
+   },
+   "example_new": "Der Gastgeber begrüßt die Gäste.",
+   "note": "die Gastgeberin"
+  },
+  {
+   "id": "v05",
+   "de": "einladen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to invite; to treat",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Du hast uns eingeladen.",
+    "t": 43
+   },
+   "example_new": "Ich lade dich zum Essen ein.",
+   "forms": "lädt ein – hat eingeladen",
+   "note": "die Einladung"
+  },
+  {
+   "id": "v06",
+   "de": "qualifiziert",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "qualified",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Und wieso bist du dafür qualifiziert?",
+    "t": 64
+   },
+   "example_new": "Sie ist sehr gut qualifiziert."
+  },
+  {
+   "id": "v07",
+   "de": "ankündigen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to announce",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ihr habt es bestimmt schon angekündigt",
+    "t": 67
+   },
+   "example_new": "Sie kündigen ihre Hochzeit an.",
+   "forms": "kündigt an – hat angekündigt"
+  },
+  {
+   "id": "v08",
+   "de": "finanzieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to finance",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Damit finanziere ich mein Studium.",
+    "t": 79
+   },
+   "example_new": "Wie finanzierst du dein Studium?",
+   "forms": "finanziert – hat finanziert"
+  },
+  {
+   "id": "v09",
+   "de": "Theke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Theken",
+   "en": "bar counter",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "ich war noch nie hinter der Theke",
+    "t": 90
+   },
+   "example_new": "Er steht hinter der Theke.",
+   "note": "Recycled from chapter 78"
+  },
+  {
+   "id": "v10",
+   "de": "existent",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "existent",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "In Bayern ist 0,4 nicht mal existent",
+    "t": 114
+   },
+   "example_new": "Das Problem ist nicht existent."
+  },
+  {
+   "id": "v11",
+   "de": "Deckel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Deckel",
+   "en": "lid; beer mat (tab)",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Auf den wunderschönen Deckel.",
+    "t": 137
+   },
+   "example_new": "Schreib es bitte auf meinen Deckel.",
+   "note": "auf den Deckel = auf die Rechnung (in Kneipen)"
+  },
+  {
+   "id": "v12",
+   "de": "folglich",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "consequently",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "folglich zwei: 5,60 Euro",
+    "t": 137
+   },
+   "example_new": "Es regnet, folglich bleiben wir drinnen."
+  },
+  {
+   "id": "v13",
+   "de": "Trinkgeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Trinkgelder",
+   "en": "tip",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "In deutschen Kneipen gibt man Trinkgeld.",
+    "t": 150
+   },
+   "example_new": "Wie viel Trinkgeld gibt man in Deutschland?"
+  },
+  {
+   "id": "v14",
+   "de": "Mach doch sechs.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Make it six (keep the change).",
+   "level": "expression",
+   "group": "Geld",
+   "example_video": {
+    "text": "Mach doch sechs.",
+    "t": 147
+   },
+   "example_new": "Das macht 18,50. – Machen Sie 20.",
+   "note": "So rundet man beim Bezahlen auf."
+  },
+  {
+   "id": "v15",
+   "de": "gehoben",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "upmarket, upscale",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Wenn's gehobener ist, gibt man natürlich ein bisschen mehr.",
+    "t": 160
+   },
+   "example_new": "Das ist ein gehobenes Restaurant."
+  },
+  {
+   "id": "v16",
+   "de": "Bestellung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bestellungen",
+   "en": "order",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Simon nimmt jetzt eine Bestellung entgegen.",
+    "t": 179
+   },
+   "example_new": "Ihre Bestellung kommt sofort.",
+   "note": "bestellen"
+  },
+  {
+   "id": "v17",
+   "de": "entgegennehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to take, to accept",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Simon nimmt jetzt eine Bestellung entgegen.",
+    "t": 179
+   },
+   "example_new": "Die Kellnerin nimmt die Bestellung entgegen.",
+   "forms": "nimmt entgegen – hat entgegengenommen"
+  },
+  {
+   "id": "v18",
+   "de": "Hausschnaps",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hausschnäpse",
+   "en": "house schnapps",
+   "level": "extra",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Das ist unser Hausschnaps.",
+    "t": 216
+   },
+   "example_new": "Probieren Sie unseren Hausschnaps!"
+  },
+  {
+   "id": "v19",
+   "de": "Spruch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sprüche",
+   "en": "saying, slogan",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "mit Sprüchen",
+    "t": 235
+   },
+   "example_new": "An der Wand stehen lustige Sprüche."
+  },
+  {
+   "id": "v20",
+   "de": "derb",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "crude, coarse",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "ein paar derbe Sprüche",
+    "t": 235
+   },
+   "example_new": "Er hat einen derben Humor."
+  },
+  {
+   "id": "v21",
+   "de": "harmlos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "harmless",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Auf der Frauentoilette ist das relativ harmlos.",
+    "t": 235
+   },
+   "example_new": "Der Hund ist harmlos."
+  },
+  {
+   "id": "v22",
+   "de": "Sparfuchs",
+   "pos": "Nomen (ugs.)",
+   "article": "der",
+   "plural": "die Sparfüchse",
+   "en": "bargain hunter, someone careful with money",
+   "level": "extra",
+   "group": "Geld",
+   "example_video": {
+    "text": "Die Sparfüchse!",
+    "t": 330
+   },
+   "example_new": "Als Sparfuchs kaufe ich nur im Angebot."
+  },
+  {
+   "id": "v23",
+   "de": "vom Fass",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "on tap, draught",
+   "level": "expression",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "Pils vom Fass 2,80",
+    "t": 341
+   },
+   "example_new": "Ein Bier vom Fass, bitte!"
+  },
+  {
+   "id": "v24",
+   "de": "Mischgetränk",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Mischgetränke",
+   "en": "mixed drink",
+   "level": "core",
+   "group": "Kneipe",
+   "example_video": {
+    "text": "trinke ich immer Mischgetränke",
+    "t": 376
+   },
+   "example_new": "Radler ist ein Mischgetränk."
+  },
+  {
+   "id": "v25",
+   "de": "vertragen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to tolerate (food, drink)",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "weil ich Pils nicht so gut vertrage",
+    "t": 376
+   },
+   "example_new": "Ich vertrage keine Milch.",
+   "forms": "verträgt – hat vertragen"
+  },
+  {
+   "id": "v26",
+   "de": "Standpunkt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Standpunkte",
+   "en": "point of view",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Hängt vom Standpunkt ab.",
+    "t": 408
+   },
+   "example_new": "Von meinem Standpunkt aus ist das richtig."
+  },
+  {
+   "id": "v27",
+   "de": "in Anführungsstrichen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in inverted commas, so-called",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "ist das ja gut, in Anführungsstrichen",
+    "t": 408
+   },
+   "example_new": "Er ist ein „Experte“ in Anführungsstrichen."
+  },
+  {
+   "id": "v28",
+   "de": "Schicht",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schichten",
+   "en": "shift (work)",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Dann wünschen wir dir noch eine gute Schicht!",
+    "t": 452
+   },
+   "example_new": "Ich habe heute die Nachtschicht."
+  }
+ ],
+ "vocab_map": {
+  "title": "Kneipe",
+  "groups": [
+   {
+    "label": "Kneipe",
+    "items": [
+     "die Kneipe",
+     "stadtbekannt",
+     "der Gastgeber",
+     "die Theke",
+     "der Deckel",
+     "die Bestellung",
+     "entgegennehmen",
+     "der Hausschnaps",
+     "vom Fass",
+     "das Mischgetränk",
+     "der Spruch"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "finanzieren",
+     "das Trinkgeld",
+     "Mach doch sechs.",
+     "gehoben",
+     "folglich",
+     "der Sparfuchs"
+    ]
+   },
+   {
+    "label": "Meinung und Sprache",
+    "items": [
+     "beliebt",
+     "harmlos",
+     "derb",
+     "der Standpunkt",
+     "in Anführungsstrichen",
+     "existent",
+     "ankündigen"
+    ]
+   },
+   {
+    "label": "Arbeit und Gesundheit",
+    "items": [
+     "einladen",
+     "qualifiziert",
+     "vertragen",
+     "die Schicht"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "In der Kneipe bestellen und bezahlen",
+   "title_en": "Ordering and paying in a pub",
+   "level_note": null,
+   "explanation": "Ordering: Ich hätte gern … / Ich hätte gerne noch ein großes (Bier), bitte. / Zwei Bier, bitte. / Was kann ich euch bringen? – Braucht ihr noch was? Paying: Zahlen, bitte! / Zusammen oder getrennt? / Das macht 5,60. – Mach doch / Machen Sie sechs. (= the rest is a tip) / Stimmt so. (= keep the change). Prices are spoken: 2,80 € = zwei Euro achtzig; 0,4 = null Komma vier (Liter).",
+   "table": {
+    "head": [
+     "Situation",
+     "Ausdruck"
+    ],
+    "rows": [
+     [
+      "bestellen",
+      "Ich hätte gern zwei Bier, bitte."
+     ],
+     [
+      "noch eins",
+      "Noch ein großes, bitte."
+     ],
+     [
+      "bezahlen",
+      "Zahlen, bitte! – Zusammen oder getrennt?"
+     ],
+     [
+      "Trinkgeld",
+      "Machen Sie sechs. / Stimmt so."
+     ],
+     [
+      "Preis sagen",
+      "2,80 € = zwei Euro achtzig"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Simon, ich hätte gern für Cari und für mich zwei Bier.",
+     "t": 133
+    },
+    {
+     "text": "Bitte schön. Mach doch sechs.",
+     "t": 147
+    },
+    {
+     "text": "Ja, ich hätte gerne noch ein großes, bitte.",
+     "t": 185
+    }
+   ],
+   "examples_new": [
+    "Ich hätte gern ein Radler, bitte.",
+    "Zahlen, bitte! – Das macht 8,40. – Machen Sie neun.",
+    "Getrennt, bitte. Ich zahle das Bier."
+   ],
+   "pitfall": "In Germany you tell the waiter the total including the tip when you pay ('Machen Sie neun'), instead of leaving coins on the table.",
+   "quick_check": [
+    {
+     "q": "Ich ___ gern ein Bier. (Konj. II)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das macht 5,60. – ___ doch sechs.",
+     "a": "Mach"
+    },
+    {
+     "q": "Keep the change = ___ so.",
+     "a": "Stimmt"
+    }
+   ]
+  },
+  {
+   "title_de": "Wie oft? Häufigkeitsangaben",
+   "title_en": "Review: immer, oft, selten",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 29)",
+   "explanation": "To say how often you do something, German has adverbs (immer, meistens, oft, manchmal, selten, nie), adjectives in -lich (täglich, wöchentlich, monatlich) and phrases with Mal: einmal, zweimal + die Woche / pro Woche / im Monat. jeden Tag / jede Woche (Akkusativ, no preposition). These time expressions usually come early in the middle field: Ich fahre jeden Tag zweimal 13 Kilometer. Frequency adverbs: immer, meistens, oft, öfter, manchmal, selten, nie.",
+   "table": {
+    "head": [
+     "Typ",
+     "Beispiele"
+    ],
+    "rows": [
+     [
+      "Adverbien",
+      "immer – meistens – oft – manchmal – selten – nie"
+     ],
+     [
+      "-lich",
+      "täglich, wöchentlich, monatlich, jährlich"
+     ],
+     [
+      "… Mal",
+      "einmal / zweimal die Woche, dreimal pro Monat"
+     ],
+     [
+      "jede/r/s + Akk.",
+      "jeden Tag, jede Woche, jedes Jahr"
+     ],
+     [
+      "andere",
+      "regelmäßig, ab und zu, hier und da, ständig"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir gehen oft in diese Kneipe.",
+    "Ich trinke selten Alkohol.",
+    "Am Freitag ist es immer voll."
+   ],
+   "pitfall": "jeden Tag (Akkusativ) – not *an jedem Tag* in everyday speech. And: einmal is one word (einmal, zweimal), but: ein paar Mal, jedes Mal (two words).",
+   "quick_check": [
+    {
+     "q": "Ich gehe ___ Tag joggen. (every)",
+     "a": "jeden"
+    },
+    {
+     "q": "Er trainiert zwei___ die Woche.",
+     "a": "mal"
+    },
+    {
+     "q": "Jeden Tag = ___",
+     "a": "täglich"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Trinkst du das öfter?",
+     "t": 375
+    },
+    {
+     "text": "Das trinke ich immer, ja.",
+     "t": 376
+    },
+    {
+     "text": "Ich habe selten so ein leckeres Bier getrunken.",
+     "t": 330
+    }
+   ]
+  },
+  {
+   "title_de": "Passiv mit Modalverb: soll geredet werden, muss bezahlt werden",
+   "title_en": "Rules: erlaubt ist …, darf … werden",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 37)",
+   "explanation": "The passive can combine with modal verbs: modal verb (conjugated) + Partizip II + werden (infinitive at the end). Präsens: Das muss bezahlt werden. Viele Jobs sollten besser bezahlt werden. In a subordinate clause, the modal goes to the very end: …, dass nicht so viel geredet werden soll. Without a subject (impersonal), es may be left out: Hier darf nicht geraucht werden. Rules are often expressed with man or the passive with modal verbs: Bier darf ab 16 gekauft werden. Erlaubt ist … / Verboten ist …",
+   "table": {
+    "head": [
+     "Modalverb",
+     "Passiv-Infinitiv",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "muss",
+      "bezahlt werden",
+      "Die Miete muss bezahlt werden."
+     ],
+     [
+      "sollte",
+      "besser bezahlt werden",
+      "Viele Jobs sollten besser bezahlt werden."
+     ],
+     [
+      "soll (Nebensatz)",
+      "geredet werden soll",
+      "…, dass nicht so viel geredet werden soll."
+     ],
+     [
+      "kann",
+      "gelöst werden",
+      "Das Problem kann gelöst werden."
+     ],
+     [
+      "darf",
+      "verraten werden",
+      "Das Gehalt darf nicht verraten werden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Bier darf ab 16 getrunken werden.",
+    "Das Trinkgeld wird direkt beim Bezahlen gegeben.",
+    "Hier darf nicht geraucht werden."
+   ],
+   "pitfall": "Order at the end: Partizip + werden + (modal in subordinate clauses): bezahlt werden muss – not *werden bezahlt muss*. In the main clause, the modal is in position 2.",
+   "quick_check": [
+    {
+     "q": "Die Miete muss pünktlich bezahlt ___.",
+     "a": "werden"
+    },
+    {
+     "q": "Viele Jobs ___ besser bezahlt werden. (sollen, Konj. II)",
+     "a": "sollten"
+    },
+    {
+     "q": "…, dass das Gehalt nicht verraten werden ___. (dürfen)",
+     "a": "darf"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Erlaubt ist Bier ab 16, harte Drinks ab 18.",
+     "t": 393
+    },
+    {
+     "text": "Das muss man natürlich auch erklären.",
+     "t": 150
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Preise und Kommazahlen",
+  "explanation": "Prices: 2,80 € = zwei Euro achtzig (not 'zwei Komma achtzig Euro'). 5,60 € = fünf Euro sechzig. 1 € = ein Euro. Quantities with a comma: 0,4 l = null Komma vier (Liter); 0,5 = null Komma fünf, often just 'ein Halber'. Percentages: 7 % = sieben Prozent.",
+  "items": [
+   {
+    "de": "2,80 €",
+    "note": "zwei Euro achtzig"
+   },
+   {
+    "de": "0,4 l",
+    "note": "null Komma vier"
+   },
+   {
+    "de": "3,90 €",
+    "note": "drei Euro neunzig"
+   },
+   {
+    "de": "10 %",
+    "note": "zehn Prozent"
+   }
+  ],
+  "task": "Sagen Sie: „Ein Pils vom Fass, null Komma vier, kostet zwei Euro achtzig.“"
+ },
+ "real_life": [
+  {
+   "title": "Am Tresen",
+   "context": "Zwei Freunde bestellen. / Two friends order.",
+   "lines": [
+    {
+     "speaker": "Gast",
+     "text": "Hallo! Ich hätte gern zwei Pils, bitte."
+    },
+    {
+     "speaker": "Barkeeper",
+     "text": "Kommt sofort. Groß oder klein?"
+    },
+    {
+     "speaker": "Gast",
+     "text": "Groß, bitte. Und ein Wasser."
+    },
+    {
+     "speaker": "Barkeeper",
+     "text": "Das macht 8,40 Euro."
+    },
+    {
+     "speaker": "Gast",
+     "text": "Machen Sie neun. Stimmt so."
+    },
+    {
+     "speaker": "Barkeeper",
+     "text": "Danke schön! Schönen Abend noch."
+    }
+   ]
+  },
+  {
+   "title": "Am Tisch",
+   "context": "Die Kellnerin kommt. / The waitress comes.",
+   "lines": [
+    {
+     "speaker": "Kellnerin",
+     "text": "Braucht ihr noch was?"
+    },
+    {
+     "speaker": "Lea",
+     "text": "Ja, ich hätte gern noch ein Radler. Pils vertrage ich nicht so gut."
+    },
+    {
+     "speaker": "Kellnerin",
+     "text": "Alles klar. Und zahlen? Zusammen oder getrennt?"
+    },
+    {
+     "speaker": "Lea",
+     "text": "Getrennt, bitte. Schreiben Sie es auf meinen Deckel."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Kneipe",
+     "pub"
+    ],
+    [
+     "das Trinkgeld",
+     "tip"
+    ],
+    [
+     "die Theke",
+     "bar counter"
+    ],
+    [
+     "die Bestellung",
+     "order"
+    ],
+    [
+     "vom Fass",
+     "on tap"
+    ],
+    [
+     "die Schicht",
+     "shift"
+    ],
+    [
+     "beliebt",
+     "popular"
+    ],
+    [
+     "vertragen",
+     "to tolerate"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "In der Kneipe",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was ist die Kreuzstraße?",
+     "options": [
+      "eine bekannte Kneipenstraße",
+      "eine Einkaufsstraße",
+      "eine Autobahn"
+     ],
+     "answer": 0,
+     "explain": "„… einer der bekanntesten Kneipenstraßen …“",
+     "t": 0
+    },
+    {
+     "q": "Wie viel kostet ein Bier?",
+     "options": [
+      "2,80 Euro",
+      "4 Euro",
+      "1 Euro"
+     ],
+     "answer": 0,
+     "explain": "„Eins kostet 2,80 Euro …“",
+     "t": 137
+    },
+    {
+     "q": "Was schreiben Leute auf der Frauentoilette?",
+     "options": [
+      "harmlose Sprüche, z. B. Hochzeiten",
+      "Preise",
+      "nichts"
+     ],
+     "answer": 0,
+     "explain": "„… kündigen ihre Hochzeit an.“",
+     "t": 252
+    },
+    {
+     "q": "Ab wann ist Bier in Deutschland erlaubt?",
+     "options": [
+      "ab 16",
+      "ab 14",
+      "ab 21"
+     ],
+     "answer": 0,
+     "explain": "„Erlaubt ist Bier ab 16 …“",
+     "t": 393
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janusz war schon oft hinter der Theke.",
+     "answer": false,
+     "explain": "„… ich war noch nie hinter der Theke …“",
+     "t": 90
+    },
+    {
+     "q": "Simon verrät, was im Hausschnaps ist.",
+     "answer": false,
+     "explain": "„Nein.“",
+     "t": 220
+    },
+    {
+     "q": "Beim Meter Bier ist eins geschenkt.",
+     "answer": true,
+     "explain": "„Eins ist geschenkt.“",
+     "t": 322
+    },
+    {
+     "q": "Die Preise sind für Deutschland relativ günstig.",
+     "answer": true,
+     "explain": "„… relativ günstig.“",
+     "t": 341
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Bestellen und bezahlen",
+   "instruction_de": "Ergänzen Sie hätte, macht, Mach oder Stimmt.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich ___ gern zwei Bier.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "höflich: hätte gern."
+    },
+    {
+     "q": "Das ___ 5,60 Euro.",
+     "answers": [
+      "macht"
+     ],
+     "explain": "Das macht …"
+    },
+    {
+     "q": "___ doch sechs.",
+     "answers": [
+      "Mach"
+     ],
+     "explain": "Imperativ du."
+    },
+    {
+     "q": "___ so! (keep the change)",
+     "answers": [
+      "Stimmt"
+     ],
+     "explain": "Stimmt so."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Häufigkeit",
+   "instruction_de": "Ergänzen Sie immer, öfter oder selten.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Trinkst du das ___? (more often)",
+     "answers": [
+      "öfter"
+     ],
+     "explain": "öfter = oft (Komparativ)."
+    },
+    {
+     "q": "Das trinke ich ___. (always)",
+     "answers": [
+      "immer"
+     ],
+     "explain": "immer."
+    },
+    {
+     "q": "Ich habe ___ so ein leckeres Bier getrunken. (rarely)",
+     "answers": [
+      "selten"
+     ],
+     "explain": "selten."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Regeln",
+   "instruction_de": "Ergänzen Sie erlaubt, darf oder werden.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ ist Bier ab 16.",
+     "answers": [
+      "Erlaubt"
+     ],
+     "explain": "Erlaubt ist …"
+    },
+    {
+     "q": "Hier ___ nicht geraucht werden.",
+     "answers": [
+      "darf"
+     ],
+     "explain": "darf + Passiv."
+    },
+    {
+     "q": "Schnaps darf erst ab 18 getrunken ___.",
+     "answers": [
+      "werden"
+     ],
+     "explain": "Passiv-Infinitiv."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "zwei Bier.",
+      "Ich",
+      "gern",
+      "hätte"
+     ],
+     "answer": "Ich hätte gern zwei Bier.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Trinkgeld.",
+      "In deutschen Kneipen",
+      "man",
+      "gibt"
+     ],
+     "answer": "In deutschen Kneipen gibt man Trinkgeld.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mein Studium.",
+      "Damit",
+      "ich",
+      "finanziere"
+     ],
+     "answer": "Damit finanziere ich mein Studium.",
+     "alt": []
+    },
+    {
+     "words": [
+      "vom Standpunkt",
+      "Das",
+      "ab.",
+      "hängt"
+     ],
+     "answer": "Das hängt vom Standpunkt ab.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Auf den Deckel.“",
+     "options": [
+      "auf die Rechnung (später bezahlen)",
+      "auf den Topf",
+      "auf den Tisch"
+     ],
+     "answer": 0,
+     "explain": "Deckel = Bierdeckel mit Strichen.",
+     "t": 137
+    },
+    {
+     "q": "„Die Sparfüchse!“",
+     "options": [
+      "Leute, die Geld sparen",
+      "Füchse im Wald",
+      "reiche Leute"
+     ],
+     "answer": 0,
+     "explain": "Sparfuchs = sparsamer Mensch.",
+     "t": 330
+    },
+    {
+     "q": "„in Anführungsstrichen gut“",
+     "options": [
+      "nicht wirklich gut",
+      "sehr gut",
+      "schriftlich gut"
+     ],
+     "answer": 0,
+     "explain": "= sogenannt, ironisch.",
+     "t": 408
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Kneipen und Cafés bei mir",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie sind Kneipen, Bars oder Cafés in Ihrem Land? Was bestellt man? Wie bezahlt man? Gibt man Trinkgeld?",
+   "instruction_en": "Write 80–100 words about pubs or cafés in your country.",
+   "items": [
+    {
+     "q": "Ort – bestellen – bezahlen – Trinkgeld"
+    }
+   ],
+   "model": "In meiner Heimatstadt in Ägypten gibt es keine Kneipen wie in Deutschland, aber sehr viele Cafés, die bis spät in die Nacht geöffnet sind. Dort trinkt man Tee oder Kaffee, spielt Backgammon und sieht Fußball. Man bestellt direkt beim Kellner, und meistens bezahlt man erst am Ende. Trinkgeld gibt man auch, aber man lässt es oft einfach auf dem Tisch liegen. In Deutschland war ich überrascht, dass man dem Kellner sagt: „Machen Sie zehn.“ Inzwischen finde ich das praktisch. In der Kneipe bestelle ich meistens ein Radler, weil ich Bier nicht so gut vertrage."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Rollenspiel in der Kneipe: Bestellen Sie, fragen Sie nach Getränken und bezahlen Sie mit Trinkgeld. / Pub role-play.",
+  "prep": [
+   "Was möchtest du trinken?",
+   "Wie viel kostet das?",
+   "Zusammen oder getrennt?"
+  ],
+  "starters": [
+   "Ich hätte gern …",
+   "Was ist denn ein …?",
+   "Zahlen, bitte!",
+   "Das macht …",
+   "Machen Sie … / Stimmt so."
+  ],
+  "checklist": [
+   "I ordered politely.",
+   "I asked about a drink.",
+   "I said a price correctly.",
+   "I gave a tip the German way."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Ich ___ gern ein Wasser.",
+    "a": "hätte"
+   },
+   {
+    "q": "2,80 € sagt man: …",
+    "a": "zwei Euro achtzig"
+   },
+   {
+    "q": "Was ist ein Diesel?",
+    "a": "Bier mit Cola"
+   },
+   {
+    "q": "Wie viel Trinkgeld in Deutschland?",
+    "a": "etwa 5–10 %"
+   },
+   {
+    "q": "Was bedeutet „vom Fass“?",
+    "a": "frisch gezapft"
+   },
+   {
+    "q": "Ab wann ist Bier erlaubt?",
+    "a": "ab 16"
+   }
+  ],
+  "can_do": [
+   "I can order and pay.",
+   "I know how to tip.",
+   "I can say prices.",
+   "I can talk about rules."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie bestellen Sie in einem Café oder einer Kneipe?",
+   "Wie viel Trinkgeld geben Sie?",
+   "Gibt es in Ihrem Land typische Mischgetränke?",
+   "Was halten Sie von Alkohol ab 16?"
+  ]
+ },
+ "culture_note": {
+  "title": "Kneipenkultur und Jugendschutz",
+  "text": "The Kneipe is a traditional meeting place in Germany, especially in student towns. Many pubs keep a tab on a beer mat (Deckel), marking each drink with a line. Glass sizes vary by region: 0.2 l or 0.3 l in Cologne (Kölsch), 0.4 l in many northern pubs, and 0.5 l or even 1 l (Maß) in Bavaria. Tipping is usually about 5–10 % and is added when paying. Under the Youth Protection Act (Jugendschutzgesetz), beer and wine may be bought from 16, spirits only from 18. Health experts warn that alcohol is a nerve poison, and many young Germans now drink less than previous generations or choose alcohol-free beer."
+ }
+}

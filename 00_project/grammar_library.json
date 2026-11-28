@@ -5632,5 +5632,60 @@
    }
   ],
   "first_ep": 78
+ },
+ "bestellen_bezahlen": {
+  "title_de": "In der Kneipe bestellen und bezahlen",
+  "title_en": "Ordering and paying in a pub",
+  "level_note": null,
+  "explanation": "Ordering: Ich hätte gern … / Ich hätte gerne noch ein großes (Bier), bitte. / Zwei Bier, bitte. / Was kann ich euch bringen? – Braucht ihr noch was? Paying: Zahlen, bitte! / Zusammen oder getrennt? / Das macht 5,60. – Mach doch / Machen Sie sechs. (= the rest is a tip) / Stimmt so. (= keep the change). Prices are spoken: 2,80 € = zwei Euro achtzig; 0,4 = null Komma vier (Liter).",
+  "table": {
+   "head": [
+    "Situation",
+    "Ausdruck"
+   ],
+   "rows": [
+    [
+     "bestellen",
+     "Ich hätte gern zwei Bier, bitte."
+    ],
+    [
+     "noch eins",
+     "Noch ein großes, bitte."
+    ],
+    [
+     "bezahlen",
+     "Zahlen, bitte! – Zusammen oder getrennt?"
+    ],
+    [
+     "Trinkgeld",
+     "Machen Sie sechs. / Stimmt so."
+    ],
+    [
+     "Preis sagen",
+     "2,80 € = zwei Euro achtzig"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich hätte gern ein Radler, bitte.",
+   "Zahlen, bitte! – Das macht 8,40. – Machen Sie neun.",
+   "Getrennt, bitte. Ich zahle das Bier."
+  ],
+  "pitfall": "In Germany you tell the waiter the total including the tip when you pay ('Machen Sie neun'), instead of leaving coins on the table.",
+  "quick_check": [
+   {
+    "q": "Ich ___ gern ein Bier. (Konj. II)",
+    "a": "hätte"
+   },
+   {
+    "q": "Das macht 5,60. – ___ doch sechs.",
+    "a": "Mach"
+   },
+   {
+    "q": "Keep the change = ___ so.",
+    "a": "Stimmt"
+   }
+  ],
+  "first_ep": 79
  }
 }
