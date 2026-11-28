@@ -5195,5 +5195,66 @@
    }
   ],
   "first_ep": 70
+ },
+ "sich_aergern_aufregen": {
+  "title_de": "Ärger ausdrücken: sich ärgern, sich aufregen, durchdrehen",
+  "title_en": "Expressing annoyance",
+  "level_note": null,
+  "explanation": "Reflexive verbs for anger: sich ärgern über + Akk. (Ich ärgere mich über den Chef), sich aufregen über + Akk. (Reg dich nicht auf!), sauer sein auf + Akk. Colloquial: durchdrehen (Ich drehe durch!), die Nerven verlieren. When something doesn't work: Das klappt nicht. Das haut nicht hin. Das läuft schief. Calming someone: Reg dich ab! Bleib ruhig! Ganz ruhig!",
+  "table": {
+   "head": [
+    "Ausdruck",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich ärgern",
+     "über + Akk.",
+     "Ich habe mich über die Absage geärgert."
+    ],
+    [
+     "sich aufregen",
+     "über + Akk.",
+     "Er regt sich über alles auf."
+    ],
+    [
+     "durchdrehen",
+     "(ugs.)",
+     "Wenn nichts klappt, drehe ich durch."
+    ],
+    [
+     "Das klappt nicht.",
+     "(ugs.)",
+     "= Das haut nicht hin."
+    ],
+    [
+     "Reg dich ab!",
+     "Imperativ",
+     "Ganz ruhig!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich ärgere mich über den Stau.",
+   "Warum regst du dich so auf?",
+   "Bleib ruhig, das klappt schon!"
+  ],
+  "pitfall": "sich ärgern = inner annoyance; sich aufregen = visibly getting worked up. Both are reflexive: ich ärgere mich, du regst dich auf.",
+  "quick_check": [
+   {
+    "q": "Ich ärgere ___ über den Stau.",
+    "a": "mich"
+   },
+   {
+    "q": "Reg ___ nicht so auf! (du)",
+    "a": "dich"
+   },
+   {
+    "q": "Er regt sich ___ alles auf.",
+    "a": "über"
+   }
+  ],
+  "first_ep": 71
  }
 }
