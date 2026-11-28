@@ -6542,5 +6542,66 @@
    }
   ],
   "first_ep": 94
+ },
+ "ver_verben": {
+  "title_de": "Verben mit ver-: drei Bedeutungsgruppen",
+  "title_en": "Verbs with ver-: three groups of meaning",
+  "level_note": null,
+  "explanation": "ver- is always inseparable and unstressed (no ge- in the participle: verkauft, verloren). It has no single meaning, but three groups help: 1) Something goes wrong (often reflexive): sich verlaufen, sich verschreiben, sich verwählen, sich verschlucken, verlegen. 2) Something goes away, disappears or ends: verkaufen, verwetten, verschwinden, verlieren, verpassen, versetzen, vergessen. 3) A lasting change: versuchen, verändern, verschieben, verhandeln, vertrauen, verstehen. In the end, many ver- verbs must simply be learned.",
+  "table": {
+   "head": [
+    "Gruppe",
+    "ohne ver-",
+    "mit ver-"
+   ],
+   "rows": [
+    [
+     "1 – falsch",
+     "laufen, schreiben, wählen",
+     "sich verlaufen, sich verschreiben, sich verwählen"
+    ],
+    [
+     "1 – falsch",
+     "legen, schlucken",
+     "verlegen, sich verschlucken"
+    ],
+    [
+     "2 – weg",
+     "kaufen, wetten",
+     "verkaufen, verwetten"
+    ],
+    [
+     "2 – weg",
+     "–",
+     "verlieren, verpassen, vergessen"
+    ],
+    [
+     "3 – Veränderung",
+     "ändern, schieben",
+     "verändern, verschieben"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe mich in der Altstadt verlaufen.",
+   "Er hat seinen Zug verpasst.",
+   "Kannst du den Termin verschieben?"
+  ],
+  "pitfall": "ver- verbs never separate: Ich verstehe (not: Ich stehe … ver). Participle without ge-: verstanden, vergessen, verkauft.",
+  "quick_check": [
+   {
+    "q": "Partizip von „verkaufen“?",
+    "a": "verkauft"
+   },
+   {
+    "q": "Falsche Nummer gewählt: Ich habe mich ___.",
+    "a": "verwählt"
+   },
+   {
+    "q": "Den Bus nicht erreicht: Ich habe ihn ___.",
+    "a": "verpasst"
+   }
+  ],
+  "first_ep": 95
  }
 }
