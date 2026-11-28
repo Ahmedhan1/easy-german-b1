@@ -1,0 +1,1847 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 105,
+ "video_id": "0BPZXUon3Qw",
+ "video_title": "How to tip in Germany | Easy German 268",
+ "duration_s": 512,
+ "title_de": "Trinkgeld in Deutschland",
+ "title_en": "How to tip in Germany",
+ "hook": "Ten percent? Round up? Nothing at all? On an autumn day in Berlin, people explain when and how much they tip – and how you actually do it: you don't leave coins on the table, you tell the waiter the new total. Plus: is tipping fair at all?",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann im Restaurant bezahlen und Trinkgeld geben.",
+   "en": "I can pay and tip in a restaurant."
+  },
+  {
+   "de": "Ich kenne die Trinkgeldregeln in Deutschland.",
+   "en": "I know German tipping customs."
+  },
+  {
+   "de": "Ich verwende je … desto.",
+   "en": "I use je … desto."
+  },
+  {
+   "de": "Ich verbinde Gegensätze mit obwohl und trotzdem.",
+   "en": "I express contrast with obwohl and trotzdem."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "bezahlen und Trinkgeld geben",
+   "Service bewerten",
+   "Regeln erklären"
+  ],
+  "wortschatz": [
+   "Restaurant und Service",
+   "Geld und Beträge",
+   "Regeln und Anstand"
+  ],
+  "grammatik": [
+   "je … desto",
+   "wenn – real und irreal",
+   "obwohl / trotzdem"
+  ],
+  "aussprache": [
+   "Zahlen und Beträge: 12,20 €"
+  ],
+  "landeskunde": "Trinkgeld – wie viel und wem?",
+  "film": "How to tip in Germany"
+ },
+ "meet_episode": {
+  "intro": "On a beautiful autumn day in Berlin, Cari asks people when, how much and how they tip – a topic viewers had often requested.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews with an explanation.",
+  "before_watch": [
+   "Do people tip in your country?",
+   "How much do you give?",
+   "Would you tip after bad service?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How much do many people tip?",
+     "options": [
+      "About ten percent",
+      "Twenty-five percent",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do you usually tip in Germany?",
+     "options": [
+      "Tell the waiter the new total",
+      "Leave coins on the table",
+      "Add it to the card later"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When do some people not tip?",
+     "options": [
+      "After bad service",
+      "On Sundays",
+      "In big cities"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Who said he always gives ten percent?",
+     "options": [
+      "One of the Aldi founders",
+      "A politician",
+      "A waiter"
+     ],
+     "answer": 0,
+     "t": 97
+    },
+    {
+     "q": "How much would someone tip on a 45-euro bill?",
+     "options": [
+      "Five euros",
+      "One euro",
+      "Ten euros"
+     ],
+     "answer": 0,
+     "t": 145
+    },
+    {
+     "q": "In Cari's example, the bill is 12.20 euros. What do you say?",
+     "options": [
+      "14",
+      "12",
+      "20"
+     ],
+     "answer": 0,
+     "t": 295
+    },
+    {
+     "q": "Where else do people sometimes round up?",
+     "options": [
+      "In a taxi",
+      "At the doctor's",
+      "At school"
+     ],
+     "answer": 0,
+     "t": 318
+    },
+    {
+     "q": "What does one woman do when she doesn't want to tip?",
+     "options": [
+      "She tips anyway and is annoyed afterwards",
+      "She complains",
+      "She leaves quickly"
+     ],
+     "answer": 0,
+     "t": 368
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Es ist ein wunderschöner Herbsttag in Berlin, und wir sprechen heute über ein Thema, das ihr schon häufiger angefragt habt, nämlich das Thema Trinkgeld. In diesem Video werden wir Leute fragen, wie viel Trinkgeld man gibt, wann man Trinkgeld gibt in Deutschland und was es dabei zu beachten gibt. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 25,
+   "speaker": "Cari",
+   "text": "Wann gibt man in Deutschland Trinkgeld?"
+  },
+  {
+   "id": "s003",
+   "t": 27,
+   "speaker": "Person 1",
+   "text": "Sobald mich jemand bedient und mir Serviceleistungen gibt, dann gebe ich Trinkgeld.",
+   "flag": "unclear",
+   "note": "ASR: 'dann gebe ich trinke'"
+  },
+  {
+   "id": "s004",
+   "t": 32,
+   "speaker": "Cari",
+   "text": "Wann gibt man in Deutschland Trinkgeld?"
+  },
+  {
+   "id": "s005",
+   "t": 35,
+   "speaker": "Person 2",
+   "text": "Immer, wenn man bedient wird. Das gibt man eigentlich immer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 40,
+   "speaker": "Cari",
+   "text": "Und an welchem Punkt?"
+  },
+  {
+   "id": "s007",
+   "t": 45,
+   "speaker": "Person 3",
+   "text": "Im Zweifelsfall immer, in der Gastronomie.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s008",
+   "t": 53,
+   "speaker": "Person 4",
+   "text": "Ganz häufig, manchmal zu Unrecht. Ja, wobei ich glaube, diese Regel „zehn Prozent“ ist nicht wirklich in Ordnung, wenn man diese als Standardregel betrachtet. Ich denke, man sollte wirklich überlegen: Wenn einer eine gute Leistung erbracht hat, egal, ob das beim Friseur ist oder ob das im Restaurant ist, dann soll man ein Trinkgeld gerne geben, mit Freude, weil man einen schönen Abend hatte oder weil die Haare gut liegen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 84,
+   "speaker": "Person 4",
+   "text": "Und wenn man denkt, also, der Ober war unangenehm, unfreundlich, es hat lange gedauert, dann, muss ich sagen, sollte man kein Trinkgeld geben."
+  },
+  {
+   "id": "s010",
+   "t": 94,
+   "speaker": "Cari",
+   "text": "Und wie viel Trinkgeld gibt man?"
+  },
+  {
+   "id": "s011",
+   "t": 97,
+   "speaker": "Person 5",
+   "text": "Ich habe mal gehört, dass einer der Aldi-Gründer gesagt hat, dass er immer zehn Prozent gibt, egal bei was. Natürlich: Je höher der Preis, desto schwieriger. Aber ja, zehn Prozent, also beim Essen auf jeden Fall zehn Prozent.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 108,
+   "speaker": "Cari",
+   "text": "Wie viel gibt man in Deutschland Trinkgeld?"
+  },
+  {
+   "id": "s013",
+   "t": 110,
+   "speaker": "Person 6",
+   "text": "10 bis 15 Prozent."
+  },
+  {
+   "id": "s014",
+   "t": 112,
+   "speaker": "Cari",
+   "text": "Und wie viel Trinkgeld gibt man normalerweise?"
+  },
+  {
+   "id": "s015",
+   "t": 116,
+   "speaker": "Person 7",
+   "text": "Zehn Prozent."
+  },
+  {
+   "id": "s016",
+   "t": 117,
+   "speaker": "Cari",
+   "text": "Geben Sie immer zehn Prozent?"
+  },
+  {
+   "id": "s017",
+   "t": 119,
+   "speaker": "Person 7",
+   "text": "Ungefähr, je nachdem, wie es mir gefällt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 124,
+   "speaker": "Cari",
+   "text": "Geben Sie immer zehn Prozent?"
+  },
+  {
+   "id": "s019",
+   "t": 127,
+   "speaker": "Person 8",
+   "text": "In der Regel, ja. Ich bin ja schon älter und bin noch an die alten Regeln gewöhnt."
+  },
+  {
+   "id": "s020",
+   "t": 133,
+   "speaker": "Cari",
+   "text": "War das früher anders? Hat sich das geändert?"
+  },
+  {
+   "id": "s021",
+   "t": 139,
+   "speaker": "Person 8",
+   "text": "Eigentlich nicht."
+  },
+  {
+   "id": "s022",
+   "t": 139,
+   "speaker": "Person 9",
+   "text": "Aufrunden."
+  },
+  {
+   "id": "s023",
+   "t": 143,
+   "speaker": "Cari",
+   "text": "Und um wie viel aufrunden?"
+  },
+  {
+   "id": "s024",
+   "t": 145,
+   "speaker": "Person 9",
+   "text": "50 Cent, 1,50. Hängt auch von der Rechnung ab. Wenn Sie eine große Rechnung haben, 45 Euro, dann gibt man auch mal fünf Euro Trinkgeld. Aber nicht so viel wie in den USA.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 160,
+   "speaker": "Cari",
+   "text": "Was ist der Unterschied? Wie gibt man in den USA Trinkgeld und in Deutschland?"
+  },
+  {
+   "id": "s026",
+   "t": 165,
+   "speaker": "Person 9",
+   "text": "In den USA würde man immer ein Trinkgeld geben, und in Deutschland nicht immer, manchmal."
+  },
+  {
+   "id": "s027",
+   "t": 172,
+   "speaker": "Person 10",
+   "text": "Die Höhe des Trinkgeldes beträgt in der Gastronomie üblicherweise fünf bis zehn Prozent der Rechnungssumme, ist aber von der Zufriedenheit des Gastes abhängig. Ist der Gast nicht zufrieden, kann er weniger oder gar kein Trinkgeld zahlen, ohne dass er hierüber Rechenschaft ablegen muss."
+  },
+  {
+   "id": "s028",
+   "t": 193,
+   "speaker": "Cari",
+   "text": "Zu welchem Zeitpunkt gibt man das Trinkgeld?"
+  },
+  {
+   "id": "s029",
+   "t": 196,
+   "speaker": "Person 11",
+   "text": "Wenn die Rechnung auf dem Tisch liegt und man bezahlt."
+  },
+  {
+   "id": "s030",
+   "t": 200,
+   "speaker": "Cari",
+   "text": "Und wie gibt man das Trinkgeld? Also wie sagt man das in Deutschland, oder wie macht man das in Deutschland?"
+  },
+  {
+   "id": "s031",
+   "t": 207,
+   "speaker": "Person 12",
+   "text": "Schwierig. Sonst würde ich einfach sagen: Ich würde aufrunden und sagen: „Auf 2,50“, zum Beispiel. Man sagt nicht die Summe der Rechnung, sondern … Ich rechne es zusammen und sage den Betrag.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 225,
+   "speaker": "Cari",
+   "text": "Wie signalisiert man, wie viel Trinkgeld man gibt?"
+  },
+  {
+   "id": "s033",
+   "t": 230,
+   "speaker": "Person 13",
+   "text": "Na ja, in Deutschland ist es eigentlich meistens so, dass man das Geld gibt und dann den Preis sagt, den man endlich zahlen will.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 243,
+   "speaker": "Cari",
+   "text": "Und können Sie vielleicht noch diesen Prozess beschreiben? Wie gibt man Trinkgeld, oder wie signalisiert man, wie viel Trinkgeld man gibt?"
+  },
+  {
+   "id": "s035",
+   "t": 252,
+   "speaker": "Person 14",
+   "text": "Na ja, eigentlich rundet man auf. Also, der Normalbürger gibt nicht zehn Prozent, sondern rundet auf. Wenn man also 6,20 zu bezahlen hat, zahlt man eben, wer wenig hat, 6,50, wer mehr hat, sieben. Also so läuft das.",
+   "flag": "unclear",
+   "note": "ASR: 'rundet ab' corrected by the speaker himself"
+  },
+  {
+   "id": "s036",
+   "t": 268,
+   "speaker": "Cari",
+   "text": "Wie gibt man in Deutschland Trinkgeld? Erstens: Man bekommt eine Rechnung. Diese Rechnung hat einen Rechnungsbetrag. Zweitens: Ihr überlegt euch, wie viel Trinkgeld ihr geben wollt, basierend auf diesem Betrag. Ihr errechnet Trinkgeld und Betrag zusammen, und dann gebt ihr der Kellnerin oder dem Kellner einen neuen Betrag. Die meisten Menschen haben gesagt, sie runden auf, und diesen Betrag zahlt ihr."
+  },
+  {
+   "id": "s037",
+   "t": 295,
+   "speaker": "Cari",
+   "text": "Zum Beispiel: Ihr bekommt eine Rechnung über 12 Euro 20. Ihr denkt kurz nach, ihr möchtet zehn Prozent geben, und ihr rundet auf auf 14. Dann sagt ihr dem Kellner „14“, und der Kellner nimmt das Geld, inklusive Trinkgeld.",
+   "flag": "unclear",
+   "note": "ASR: 'so lieblich trinkgeld'"
+  },
+  {
+   "id": "s038",
+   "t": 311,
+   "speaker": "Cari",
+   "text": "Sie hatten gerade Restaurant und Friseur genannt. Gibt es noch einen Ort, wo man Trinkgeld gibt?"
+  },
+  {
+   "id": "s039",
+   "t": 318,
+   "speaker": "Person 4",
+   "text": "Da muss ich jetzt ganz doll nachdenken. Nein, eigentlich nicht wirklich. Man rundet gelegentlich auf, wenn man beim Taxifahrer seine Rechnung bezahlt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 328,
+   "speaker": "Cari",
+   "text": "Haben Sie schon mal gar kein Trinkgeld gegeben?"
+  },
+  {
+   "id": "s041",
+   "t": 332,
+   "speaker": "Person 2",
+   "text": "Ja, macht man, wenn der Service schlecht war, das Essen schlecht war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 337,
+   "speaker": "Cari",
+   "text": "Ist es schon mal vorgekommen, dass Sie kein Trinkgeld gegeben haben?"
+  },
+  {
+   "id": "s043",
+   "t": 341,
+   "speaker": "Person 8",
+   "text": "Da muss ich lange nachdenken. Das wäre ja so eine Strafe, sozusagen. Das würde man nur machen, wenn man schlecht behandelt wird. Ich kann mich nicht erinnern.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 351,
+   "speaker": "Cari",
+   "text": "Hast du auch schon mal kein Trinkgeld gegeben?"
+  },
+  {
+   "id": "s045",
+   "t": 356,
+   "speaker": "Person 15",
+   "text": "Auch wenn es nicht so gut war, habe ich trotzdem Trinkgeld gegeben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 360,
+   "speaker": "Person 16",
+   "text": "Ich ja, aber eher aus Versehen, weil ich es vergessen habe. Aber ich habe noch nie so absichtlich nichts gegeben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s047",
+   "t": 365,
+   "speaker": "Cari",
+   "text": "Und geben Sie auch manchmal gar kein Trinkgeld?"
+  },
+  {
+   "id": "s048",
+   "t": 368,
+   "speaker": "Person 17",
+   "text": "Also, manchmal würde ich gerne kein Trinkgeld geben, mache es dann meistens aber doch und ärgere mich danach."
+  },
+  {
+   "id": "s049",
+   "t": 375,
+   "speaker": "Cari",
+   "text": "Ja, weil es Ihnen der Anstand verbietet, keins zu geben?"
+  },
+  {
+   "id": "s050",
+   "t": 379,
+   "speaker": "Person 17",
+   "text": "Ja, weil es sich so gehört, denkt man immer."
+  },
+  {
+   "id": "s051",
+   "t": 381,
+   "speaker": "Cari",
+   "text": "Kommt es auch mal vor, dass Sie kein Trinkgeld geben?"
+  },
+  {
+   "id": "s052",
+   "t": 385,
+   "speaker": "Person 18",
+   "text": "Wenn es mir absolut nicht geschmeckt hat und ich etwas zu monieren habe, dann gebe ich natürlich kein Trinkgeld. Obwohl die ja auch nichts dafür kann, die Bedienung. Also, es kommt drauf an: Wenn sie sehr sympathisch ist, dann würde ich ihr trotzdem was geben, aber nicht so viel, ein bisschen weniger.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 403,
+   "speaker": "Person 4",
+   "text": "Es gibt natürlich eine Debatte darüber: Trinkgeld soll nicht Teil des Lohns sein. Und es gibt natürlich ernst zu nehmende Argumente. Es gab ja auch historisch diese Bewegung in der Gewerkschaft, dass man gar kein Trinkgeld gibt, weil es eine Degradierung ist. Das hat sich ja nicht durchgesetzt. Und es ist ja auch bekannt, das Finanzamt weiß das ja auch: Trinkgeld soll irgendwie versteuert werden. Es ist für mich schon ein Sich-Einstellen auf eine Situation, die anders sein könnte, aber unter den Bedingungen …",
+   "flag": "unclear",
+   "note": "Reconstructed from heavily garbled captions; low confidence"
+  },
+  {
+   "id": "s054",
+   "t": 441,
+   "speaker": "Cari",
+   "text": "Jetzt wollen wir von euch wissen, wie das in eurem Land aussieht. Wie wird das mit dem Trinkgeld gemacht? Wie viel Trinkgeld gibt man? Gibt man überhaupt Trinkgeld in eurem Land, und wenn ja, wie bezahlt man das? Schreibt uns einen Kommentar. Wir freuen uns sehr, zu lernen, wie das bei euch funktioniert."
+  },
+  {
+   "id": "s055",
+   "t": 496,
+   "speaker": "Cari",
+   "text": "Wir gehen jetzt vielleicht einen Kaffee trinken, würde ich sagen, es ist kalt geworden. Tschüss und bis nächste Woche!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 460,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:40–08:16) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews; captions partly garbled. Unclear passages reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 8,
+   "asr": "wie viel trinken gibt",
+   "edited": "wie viel Trinkgeld man gibt",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 25,
+   "asr": "dann gebe ich trinke",
+   "edited": "dann gebe ich Trinkgeld",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 39,
+   "asr": "das trinkgeld absichert",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 48,
+   "asr": "man ist nicht über tresen oder unterbunden",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 96,
+   "asr": "gibt zu ich hab so leid",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 96,
+   "asr": "das ja immer zehn prozent gibt",
+   "edited": "dass er immer zehn Prozent gibt",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 141,
+   "asr": "auf runden auf unten",
+   "edited": "Aufrunden.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 150,
+   "asr": "wie sich auch mal fünf euro … nicht so viel als in den usa",
+   "edited": "dann gibt man auch mal fünf Euro … nicht so viel wie in den USA",
+   "reason": "ASR; grammar of speech normalised",
+   "confidence": "medium"
+  },
+  {
+   "t": 216,
+   "asr": "wo man sagt dann die summer die rechnung sondern bloß das trinkgeld … das altern ich glaube dann 15 euro abgeben",
+   "edited": "(partly omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 240,
+   "asr": "der termin bei dem preis dass man endlich zahlen muss",
+   "edited": "den Preis …, den man endlich zahlen will",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 248,
+   "asr": "eigentlich rundet man ab also der der normalbürger rundet ab",
+   "edited": "eigentlich rundet man auf",
+   "reason": "Speaker corrects himself ('sondern rundet auf'); examples show rounding up",
+   "confidence": "medium"
+  },
+  {
+   "t": 257,
+   "asr": "620 zu behalten … 650 … sieben",
+   "edited": "6,20 zu bezahlen … 6,50 … sieben",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 304,
+   "asr": "so lieblich trinkgeld",
+   "edited": "inklusive Trinkgeld",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 321,
+   "asr": "seine rechnung bild leicht",
+   "edited": "seine Rechnung bezahlt",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 351,
+   "asr": "ich bin dafür herzlich bewusst",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 360,
+   "asr": "es sei nicht erst mal vergessen",
+   "edited": "eher aus Versehen, weil ich es vergessen habe",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 384,
+   "asr": "was sie monieren habe",
+   "edited": "etwas zu monieren habe",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 400,
+   "asr": "in not regelungen … das monstrum gelte … lohnverzicht wenn man kein krieg … die steuer … die streit",
+   "edited": "(reconstructed, low confidence)",
+   "reason": "Heavily garbled; only the main points (debate, union movement, taxation) are kept",
+   "confidence": "low"
+  },
+  {
+   "t": 460,
+   "asr": "als mitglied … wie ein trinkgeld für uns … umsonst",
+   "edited": "(ads)",
+   "reason": "Membership plug",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Trinkgeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Trinkgelder",
+   "en": "tip",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "nämlich das Thema Trinkgeld",
+    "t": 0
+   },
+   "example_new": "Wie viel Trinkgeld gibst du?"
+  },
+  {
+   "id": "v02",
+   "de": "anfragen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to request, to ask for",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "ein Thema, das ihr schon häufiger angefragt habt",
+    "t": 0
+   },
+   "example_new": "Viele Zuschauer haben das Thema angefragt.",
+   "forms": "fragt an – hat angefragt"
+  },
+  {
+   "id": "v03",
+   "de": "beachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to observe, to pay attention to",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "was es dabei zu beachten gibt",
+    "t": 0
+   },
+   "example_new": "Bitte beachten Sie die Regeln!",
+   "forms": "beachtet – hat beachtet"
+  },
+  {
+   "id": "v04",
+   "de": "bedienen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to serve (customers)",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Sobald mich jemand bedient",
+    "t": 27
+   },
+   "example_new": "Wer bedient hier?",
+   "forms": "bedient – hat bedient",
+   "note": "die Bedienung = waiter/waitress, service"
+  },
+  {
+   "id": "v05",
+   "de": "Bedienung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bedienungen",
+   "en": "service; waiter/waitress",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Obwohl die ja auch nichts dafür kann, die Bedienung.",
+    "t": 385
+   },
+   "example_new": "Die Bedienung war sehr freundlich."
+  },
+  {
+   "id": "v06",
+   "de": "im Zweifelsfall",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "if in doubt",
+   "level": "expression",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Im Zweifelsfall immer, in der Gastronomie.",
+    "t": 45
+   },
+   "example_new": "Im Zweifelsfall frag lieber nach."
+  },
+  {
+   "id": "v07",
+   "de": "Gastronomie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "restaurant and catering trade",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Im Zweifelsfall immer, in der Gastronomie.",
+    "t": 45
+   },
+   "example_new": "Sie arbeitet in der Gastronomie."
+  },
+  {
+   "id": "v08",
+   "de": "zu Unrecht",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "wrongly, unjustly",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Ganz häufig, manchmal zu Unrecht.",
+    "t": 53
+   },
+   "example_new": "Er wurde zu Unrecht kritisiert."
+  },
+  {
+   "id": "v09",
+   "de": "eine Leistung erbringen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to perform, to provide a service",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Wenn einer eine gute Leistung erbracht hat",
+    "t": 53
+   },
+   "example_new": "Das Team hat eine tolle Leistung erbracht."
+  },
+  {
+   "id": "v10",
+   "de": "Ober",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ober",
+   "en": "waiter (old-fashioned)",
+   "level": "extra",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "der Ober war unangenehm, unfreundlich",
+    "t": 84
+   },
+   "example_new": "Herr Ober, die Rechnung bitte!",
+   "note": "today: der Kellner"
+  },
+  {
+   "id": "v11",
+   "de": "unangenehm",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unpleasant",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "der Ober war unangenehm, unfreundlich",
+    "t": 84
+   },
+   "example_new": "Die Situation war mir unangenehm."
+  },
+  {
+   "id": "v12",
+   "de": "Gründer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gründer",
+   "en": "founder",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "dass einer der Aldi-Gründer gesagt hat",
+    "t": 97
+   },
+   "example_new": "Die Gründer der Firma sind Brüder.",
+   "note": "gründen"
+  },
+  {
+   "id": "v13",
+   "de": "je nachdem",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "depending on",
+   "level": "expression",
+   "group": "Bedingungen",
+   "example_video": {
+    "text": "Ungefähr, je nachdem, wie es mir gefällt.",
+    "t": 119
+   },
+   "example_new": "Je nachdem, wie das Wetter ist, gehen wir raus."
+  },
+  {
+   "id": "v14",
+   "de": "aufrunden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to round up",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Aufrunden.",
+    "t": 139
+   },
+   "example_new": "Ich runde auf zehn Euro auf.",
+   "forms": "rundet auf – hat aufgerundet",
+   "note": "Gegenteil: abrunden"
+  },
+  {
+   "id": "v15",
+   "de": "abhängen von",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to depend on",
+   "level": "core",
+   "group": "Bedingungen",
+   "example_video": {
+    "text": "Hängt auch von der Rechnung ab.",
+    "t": 145
+   },
+   "example_new": "Das hängt vom Wetter ab.",
+   "forms": "hängt ab – hat abgehangen"
+  },
+  {
+   "id": "v16",
+   "de": "betragen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to amount to",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Die Höhe des Trinkgeldes beträgt in der Gastronomie üblicherweise fünf bis zehn Prozent",
+    "t": 172
+   },
+   "example_new": "Die Miete beträgt 800 Euro.",
+   "forms": "beträgt – hat betragen"
+  },
+  {
+   "id": "v17",
+   "de": "üblicherweise",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "usually, customarily",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "beträgt in der Gastronomie üblicherweise fünf bis zehn Prozent",
+    "t": 172
+   },
+   "example_new": "Üblicherweise essen wir um sieben.",
+   "note": "üblich"
+  },
+  {
+   "id": "v18",
+   "de": "Zufriedenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "satisfaction",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "ist aber von der Zufriedenheit des Gastes abhängig",
+    "t": 172
+   },
+   "example_new": "Die Zufriedenheit der Kunden ist wichtig.",
+   "note": "zufrieden"
+  },
+  {
+   "id": "v19",
+   "de": "Rechenschaft ablegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to justify oneself, to account for",
+   "level": "extra",
+   "group": "Regeln",
+   "example_video": {
+    "text": "ohne dass er hierüber Rechenschaft ablegen muss",
+    "t": 172
+   },
+   "example_new": "Ich muss niemandem Rechenschaft ablegen."
+  },
+  {
+   "id": "v20",
+   "de": "Betrag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Beträge",
+   "en": "amount",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Ich rechne es zusammen und sage den Betrag.",
+    "t": 207
+   },
+   "example_new": "Bitte überweisen Sie den Betrag bis Freitag.",
+   "note": "der Rechnungsbetrag"
+  },
+  {
+   "id": "v21",
+   "de": "signalisieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to signal, to indicate",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Wie signalisiert man, wie viel Trinkgeld man gibt?",
+    "t": 225
+   },
+   "example_new": "Mit einem Nicken signalisiert er Zustimmung.",
+   "forms": "signalisiert – hat signalisiert"
+  },
+  {
+   "id": "v22",
+   "de": "inklusive",
+   "pos": "Präp. + Gen.",
+   "article": null,
+   "plural": null,
+   "en": "including",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "und der Kellner nimmt das Geld, inklusive Trinkgeld",
+    "t": 295
+   },
+   "example_new": "Der Preis ist inklusive Frühstück.",
+   "note": "Gegenteil: exklusive"
+  },
+  {
+   "id": "v23",
+   "de": "aus Versehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "by mistake, accidentally",
+   "level": "expression",
+   "group": "Handeln",
+   "example_video": {
+    "text": "aber eher aus Versehen, weil ich es vergessen habe",
+    "t": 360
+   },
+   "example_new": "Ich habe die Mail aus Versehen gelöscht."
+  },
+  {
+   "id": "v24",
+   "de": "absichtlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "deliberately",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "Aber ich habe noch nie so absichtlich nichts gegeben.",
+    "t": 360
+   },
+   "example_new": "Das hat er absichtlich gemacht.",
+   "note": "Gegenteil: aus Versehen"
+  },
+  {
+   "id": "v25",
+   "de": "Anstand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "decency, good manners",
+   "level": "extra",
+   "group": "Regeln",
+   "example_video": {
+    "text": "weil es Ihnen der Anstand verbietet, keins zu geben",
+    "t": 375
+   },
+   "example_new": "Das ist eine Frage des Anstands.",
+   "note": "anständig"
+  },
+  {
+   "id": "v26",
+   "de": "sich gehören",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to be proper",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "weil es sich so gehört, denkt man immer",
+    "t": 379
+   },
+   "example_new": "Das gehört sich nicht!",
+   "forms": "gehört sich – hat sich gehört"
+  },
+  {
+   "id": "v27",
+   "de": "monieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to complain about, to criticise",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "und ich etwas zu monieren habe",
+    "t": 385
+   },
+   "example_new": "Der Gast moniert das kalte Essen.",
+   "forms": "moniert – hat moniert",
+   "note": "= reklamieren, beanstanden"
+  },
+  {
+   "id": "v28",
+   "de": "Lohn",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Löhne",
+   "en": "wage",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Trinkgeld soll nicht Teil des Lohns sein.",
+    "t": 403
+   },
+   "example_new": "Der Lohn wird am Monatsende gezahlt."
+  }
+ ],
+ "vocab_map": {
+  "title": "Trinkgeld",
+  "groups": [
+   {
+    "label": "Restaurant und Service",
+    "items": [
+     "bedienen",
+     "die Bedienung",
+     "der Ober",
+     "die Gastronomie",
+     "eine Leistung erbringen",
+     "die Zufriedenheit",
+     "unangenehm",
+     "monieren"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "das Trinkgeld",
+     "aufrunden",
+     "der Betrag",
+     "betragen",
+     "inklusive",
+     "der Lohn",
+     "der Gründer"
+    ]
+   },
+   {
+    "label": "Regeln und Anstand",
+    "items": [
+     "beachten",
+     "im Zweifelsfall",
+     "üblicherweise",
+     "der Anstand",
+     "sich gehören",
+     "Rechenschaft ablegen",
+     "zu Unrecht"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "anfragen",
+     "je nachdem",
+     "abhängen von",
+     "signalisieren",
+     "aus Versehen",
+     "absichtlich"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "je … desto / umso",
+   "title_en": "je … desto: the more …, the more …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 33)",
+   "explanation": "To link two developments, German uses je + comparative (subordinate clause, verb at the end), followed by desto or umso + comparative (main clause, verb right after the comparative phrase). In short spoken versions the verb is often left out: Je höher die Mieten, desto weniger die Coolheit. je + comparative + verb at the end, desto + comparative + verb second. In short forms the verbs are often left out.",
+   "table": {
+    "head": [
+     "Teil 1: je …",
+     "Teil 2: desto / umso …"
+    ],
+    "rows": [
+     [
+      "Je höher die Mieten sind,",
+      "desto weniger cool ist die Stadt."
+     ],
+     [
+      "Je mehr Spaß du selbst hast,",
+      "desto mehr Spaß haben die anderen mit dir."
+     ],
+     [
+      "Je älter ich werde,",
+      "umso cooler finde ich mich."
+     ],
+     [
+      "Je früher, ",
+      "desto besser. (kurz)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Je besser der Service, desto mehr Trinkgeld gebe ich.",
+    "Je größer die Rechnung, desto höher das Trinkgeld.",
+    "Je länger ich warte, desto ungeduldiger werde ich."
+   ],
+   "pitfall": "Word order: je-part = verb at the END (Je mehr ich übe,); desto-part = comparative phrase, then the VERB (desto besser spreche ich) – not *desto ich spreche besser*.",
+   "quick_check": [
+    {
+     "q": "Je mehr ich lese, ___ mehr lerne ich.",
+     "a": "desto"
+    },
+    {
+     "q": "Je älter er wird, desto ruhiger ___ er. (werden)",
+     "a": "wird"
+    },
+    {
+     "q": "___ früher, desto besser.",
+     "a": "Je"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Natürlich: Je höher der Preis, desto schwieriger.",
+     "t": 97
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "wenn: real and unreal conditions",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …? Real condition: wenn + indicative. Hypothetical: wenn + Konjunktiv II, then würde …",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn der Service gut ist, gebe ich zehn Prozent.",
+    "Wenn das Essen kalt wäre, würde ich es reklamieren.",
+    "Wenn ich mehr Geld hätte, würde ich mehr geben."
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Wenn Sie eine große Rechnung haben, 45 Euro, dann gibt man auch mal fünf Euro Trinkgeld.",
+     "t": 145
+    },
+    {
+     "text": "Wenn sie sehr sympathisch ist, dann würde ich ihr trotzdem was geben",
+     "t": 385
+    }
+   ]
+  },
+  {
+   "title_de": "Gegensätze: obwohl, trotzdem, aber",
+   "title_en": "obwohl / trotzdem / auch wenn",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 32)",
+   "explanation": "obwohl introduces a subordinate clause (verb at the end) with an unexpected contrast: Obwohl ich kein Bier trinke, schmeckt mir das Kölner Bier besser. trotzdem is an adverb in the main clause (verb in position 2 right after it): Ich trinke kein Bier. Trotzdem schmeckt mir das Kölner Bier besser. aber connects two main clauses without changing the word order. obwohl = subordinate clause (verb at the end); trotzdem = adverb in a main clause (verb second).",
+   "table": {
+    "head": [
+     "Konnektor",
+     "Wortstellung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "obwohl",
+      "Nebensatz – Verb am Ende",
+      "Obwohl ich Düsseldorfer bin, liebe ich Köln."
+     ],
+     [
+      "trotzdem",
+      "Hauptsatz – Verb direkt danach",
+      "Ich bin Düsseldorfer. Trotzdem liebe ich Köln."
+     ],
+     [
+      "aber",
+      "Hauptsatz – normale Stellung",
+      "Ich bin Düsseldorfer, aber ich liebe Köln."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Obwohl der Service langsam war, habe ich Trinkgeld gegeben.",
+    "Der Service war langsam. Trotzdem habe ich Trinkgeld gegeben.",
+    "Auch wenn es teuer ist, komme ich wieder."
+   ],
+   "pitfall": "If the obwohl-clause comes first, the main clause starts with the verb: Obwohl ich müde bin, gehe ich aus. Don't mix: *Obwohl ich müde bin, trotzdem gehe ich aus* is wrong.",
+   "quick_check": [
+    {
+     "q": "___ er aus Köln kommt, mag er Alt.",
+     "a": "Obwohl"
+    },
+    {
+     "q": "Es ist teuer. ___ wohne ich gern hier.",
+     "a": "Trotzdem"
+    },
+    {
+     "q": "Obwohl es spät ist, ___ wir noch ein Kölsch. (trinken)",
+     "a": "trinken"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Obwohl die ja auch nichts dafür kann, die Bedienung.",
+     "t": 385
+    },
+    {
+     "text": "dann würde ich ihr trotzdem was geben",
+     "t": 385
+    },
+    {
+     "text": "Auch wenn es nicht so gut war, habe ich trotzdem Trinkgeld gegeben.",
+     "t": 356
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Zahlen und Beträge: 12,20 €",
+  "explanation": "Prices are read with 'Euro' in the middle: 12,20 € = 'zwölf Euro zwanzig'. Round sums: 'vierzehn Euro' or just 'vierzehn'. For tips, people say the new total: 'Machen Sie vierzehn' or 'Stimmt so'. 1,50 € = 'eins fünfzig'.",
+  "items": [
+   {
+    "de": "12,20 €",
+    "note": "zwölf Euro zwanzig"
+   },
+   {
+    "de": "6,50 €",
+    "note": "sechs Euro fünfzig / sechs fünfzig"
+   },
+   {
+    "de": "Machen Sie vierzehn!",
+    "note": "new total with tip"
+   },
+   {
+    "de": "Stimmt so.",
+    "note": "keep the change"
+   }
+  ],
+  "task": "Die Rechnung ist 23,40 €. Sie möchten etwa zehn Prozent geben. Was sagen Sie? (z. B. „Machen Sie 26, bitte.“)"
+ },
+ "real_life": [
+  {
+   "title": "Im Restaurant bezahlen",
+   "context": "Sie bezahlen bar. / Paying cash.",
+   "lines": [
+    {
+     "speaker": "Sie",
+     "text": "Wir würden gern bezahlen, bitte."
+    },
+    {
+     "speaker": "Kellner",
+     "text": "Zusammen oder getrennt?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Zusammen, bitte."
+    },
+    {
+     "speaker": "Kellner",
+     "text": "Das macht 37 Euro 60."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Machen Sie 41."
+    },
+    {
+     "speaker": "Kellner",
+     "text": "Vielen Dank! Einen schönen Abend noch."
+    }
+   ]
+  },
+  {
+   "title": "Mit Karte zahlen",
+   "context": "Sie zahlen mit Karte. / Paying by card.",
+   "lines": [
+    {
+     "speaker": "Kellnerin",
+     "text": "Das sind 18 Euro 30. Bar oder mit Karte?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Mit Karte, bitte. Und machen Sie bitte 20."
+    },
+    {
+     "speaker": "Kellnerin",
+     "text": "Gerne. Dann tippe ich 20 ein."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Danke, es war sehr lecker."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "aufrunden",
+     "zu einer runden Zahl erhöhen"
+    ],
+    [
+     "die Bedienung",
+     "Kellnerin oder Kellner"
+    ],
+    [
+     "der Betrag",
+     "die Summe"
+    ],
+    [
+     "üblicherweise",
+     "normalerweise"
+    ],
+    [
+     "monieren",
+     "kritisieren, reklamieren"
+    ],
+    [
+     "aus Versehen",
+     "nicht absichtlich"
+    ],
+    [
+     "Stimmt so.",
+     "Sie können den Rest behalten."
+    ],
+    [
+     "inklusive",
+     "mit, eingeschlossen"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Meinungen",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was findet Person 4 nicht in Ordnung?",
+     "options": [
+      "die Zehn-Prozent-Regel als Standard",
+      "Trinkgeld beim Friseur",
+      "aufrunden"
+     ],
+     "answer": 0,
+     "explain": "„… diese Regel „zehn Prozent“ ist nicht wirklich in Ordnung …“",
+     "t": 53
+    },
+    {
+     "q": "Wie viel Prozent sind laut Person 10 üblich?",
+     "options": [
+      "fünf bis zehn Prozent",
+      "20 Prozent",
+      "ein Prozent"
+     ],
+     "answer": 0,
+     "explain": "„… üblicherweise fünf bis zehn Prozent …“",
+     "t": 172
+    },
+    {
+     "q": "Wann gibt man das Trinkgeld?",
+     "options": [
+      "beim Bezahlen",
+      "beim Bestellen",
+      "am nächsten Tag"
+     ],
+     "answer": 0,
+     "explain": "„Wenn die Rechnung auf dem Tisch liegt und man bezahlt.“",
+     "t": 196
+    },
+    {
+     "q": "Was ist laut Person 8 kein Trinkgeld?",
+     "options": [
+      "eine Art Strafe",
+      "eine Belohnung",
+      "normal"
+     ],
+     "answer": 0,
+     "explain": "„Das wäre ja so eine Strafe …“",
+     "t": 341
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Der ältere Mann sagt, die Regeln haben sich stark geändert.",
+     "answer": false,
+     "explain": "„Eigentlich nicht.“",
+     "t": 139
+    },
+    {
+     "q": "In den USA gibt man laut Person 9 immer Trinkgeld.",
+     "answer": true,
+     "explain": "„In den USA würde man immer ein Trinkgeld geben …“",
+     "t": 165
+    },
+    {
+     "q": "Der Gast muss erklären, warum er kein Trinkgeld gibt.",
+     "answer": false,
+     "explain": "„… ohne dass er hierüber Rechenschaft ablegen muss.“",
+     "t": 172
+    },
+    {
+     "q": "Am Ende gehen Cari und ihr Team ein Eis essen.",
+     "answer": false,
+     "explain": "„Wir gehen jetzt vielleicht einen Kaffee trinken …“",
+     "t": 496
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "je … desto",
+   "instruction_de": "Ergänzen Sie den Komparativ.",
+   "instruction_en": "Comparative.",
+   "items": [
+    {
+     "q": "Je höher der Preis, desto ___. (schwierig)",
+     "answers": [
+      "schwieriger"
+     ],
+     "explain": "Komparativ."
+    },
+    {
+     "q": "Je ___ der Service, desto mehr Trinkgeld. (gut)",
+     "answers": [
+      "besser"
+     ],
+     "explain": "gut → besser."
+    },
+    {
+     "q": "Je größer die Rechnung, desto ___ das Trinkgeld. (hoch)",
+     "answers": [
+      "höher"
+     ],
+     "explain": "hoch → höher."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "obwohl oder trotzdem?",
+   "instruction_de": "Ergänzen Sie obwohl oder trotzdem.",
+   "instruction_en": "obwohl or trotzdem.",
+   "items": [
+    {
+     "q": "___ der Kellner unfreundlich war, habe ich Trinkgeld gegeben.",
+     "answers": [
+      "Obwohl"
+     ],
+     "explain": "Nebensatz, Verb am Ende."
+    },
+    {
+     "q": "Das Essen war kalt. ___ habe ich bezahlt.",
+     "answers": [
+      "Trotzdem"
+     ],
+     "explain": "Hauptsatz, Verb an Position 2."
+    },
+    {
+     "q": "Sie war sehr sympathisch. Ich habe ihr ___ etwas gegeben.",
+     "answers": [
+      "trotzdem"
+     ],
+     "explain": "Adverb."
+    },
+    {
+     "q": "Ich gebe Trinkgeld, ___ ich nicht viel Geld habe.",
+     "answers": [
+      "obwohl"
+     ],
+     "explain": "Nebensatz."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Rechnen mit Trinkgeld",
+   "instruction_de": "Runden Sie auf, wie im Video (etwa zehn Prozent).",
+   "instruction_en": "Round up (about 10 %).",
+   "items": [
+    {
+     "q": "Rechnung 12,20 € → Sie sagen: „___“",
+     "answers": [
+      "14",
+      "13,50"
+     ],
+     "explain": "Cari: 14."
+    },
+    {
+     "q": "Rechnung 6,20 € → wenig Geld: „___“",
+     "answers": [
+      "6,50"
+     ],
+     "explain": "Aufrunden auf 6,50."
+    },
+    {
+     "q": "Rechnung 45 € → Trinkgeld etwa ___ Euro",
+     "answers": [
+      "5",
+      "fünf"
+     ],
+     "explain": "„… auch mal fünf Euro …“"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "vierzehn,",
+      "Machen Sie",
+      "bitte."
+     ],
+     "answer": "Machen Sie vierzehn, bitte.",
+     "alt": []
+    },
+    {
+     "words": [
+      "von der Rechnung",
+      "Das",
+      "ab.",
+      "hängt"
+     ],
+     "answer": "Das hängt von der Rechnung ab.",
+     "alt": []
+    },
+    {
+     "words": [
+      "so.",
+      "gehört sich",
+      "Das"
+     ],
+     "answer": "Das gehört sich so.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gern",
+      "Wir",
+      "bezahlen.",
+      "würden"
+     ],
+     "answer": "Wir würden gern bezahlen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„im Zweifelsfall“",
+     "options": [
+      "wenn man nicht sicher ist",
+      "immer",
+      "nie"
+     ],
+     "answer": 0,
+     "explain": "= wenn man zweifelt.",
+     "t": 45
+    },
+    {
+     "q": "„weil die Haare gut liegen“",
+     "options": [
+      "weil die Frisur schön ist",
+      "weil man müde ist",
+      "weil die Haare kurz sind"
+     ],
+     "answer": 0,
+     "explain": "beim Friseur.",
+     "t": 53
+    },
+    {
+     "q": "„Der Anstand verbietet es.“",
+     "options": [
+      "Man macht es nicht, weil es unhöflich wäre.",
+      "Es ist gesetzlich verboten.",
+      "Es ist zu teuer."
+     ],
+     "answer": 0,
+     "explain": "Anstand = gutes Benehmen.",
+     "t": 375
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Trinkgeld in meinem Land",
+   "instruction_de": "Beantworten Sie die Frage aus dem Video (60–80 Wörter): Gibt man in Ihrem Land Trinkgeld? Wem, wie viel und wie? Vergleichen Sie mit Deutschland.",
+   "instruction_en": "Tipping in your country.",
+   "items": [
+    {
+     "q": "Trinkgeld bei uns"
+    }
+   ],
+   "model": "In Japan gibt man normalerweise gar kein Trinkgeld. Viele Menschen finden es sogar unhöflich, weil der Service schon im Preis inklusive ist. Wenn man im Restaurant Geld auf dem Tisch lässt, läuft der Kellner einem manchmal hinterher, um es zurückzugeben. In Deutschland ist das ganz anders: Hier rundet man auf oder gibt etwa zehn Prozent. Je besser der Service ist, desto mehr gibt man. Am Anfang war das für mich ungewohnt, aber jetzt sage ich einfach den neuen Betrag."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Rollenspiel: Bezahlen Sie im Restaurant und geben Sie Trinkgeld – einmal bar, einmal mit Karte. / Pay and tip.",
+  "prep": [
+   "Rechnungsbetrag",
+   "zehn Prozent ausrechnen",
+   "neuer Betrag"
+  ],
+  "starters": [
+   "Wir würden gern bezahlen.",
+   "Zusammen, bitte.",
+   "Machen Sie …, bitte.",
+   "Stimmt so.",
+   "Es war sehr lecker."
+  ],
+  "checklist": [
+   "I asked for the bill politely.",
+   "I said the new total.",
+   "I said prices correctly.",
+   "I thanked the waiter."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie viel Trinkgeld gibt man in Deutschland meistens?",
+    "a": "etwa fünf bis zehn Prozent oder man rundet auf"
+   },
+   {
+    "q": "Was sagt man, wenn der Kellner den Rest behalten soll?",
+    "a": "Stimmt so."
+   },
+   {
+    "q": "Je höher der Preis, desto …",
+    "a": "schwieriger"
+   },
+   {
+    "q": "Gegenteil von „absichtlich“?",
+    "a": "aus Versehen"
+   },
+   {
+    "q": "Altes Wort für „Kellner“?",
+    "a": "der Ober"
+   },
+   {
+    "q": "„Das hängt ___ der Rechnung ab.“",
+    "a": "von"
+   }
+  ],
+  "can_do": [
+   "I can pay and tip.",
+   "I know German tipping customs.",
+   "I can use je … desto.",
+   "I can use obwohl and trotzdem."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Gibt man in Ihrem Land Trinkgeld?",
+   "Wie viel geben Sie normalerweise?",
+   "Haben Sie schon einmal kein Trinkgeld gegeben? Warum?",
+   "Finden Sie Trinkgeld fair?"
+  ]
+ },
+ "culture_note": {
+  "title": "Trinkgeld – wie viel und wem?",
+  "text": "In Germany, service is included in restaurant prices and waiters earn at least the minimum wage, so tips are a voluntary thank-you, not part of the bill. In restaurants and cafés people usually give 5–10 % or round up; in a taxi, at the hairdresser's and for delivery drivers they round up by one or two euros. You don't leave money on the table: you say the total you want to pay ('Machen Sie 20') or 'Stimmt so' when handing over a note. Tips are also possible by card – just say the amount before the waiter enters it. Tips paid directly to employees are tax-free in Germany."
+ }
+}
