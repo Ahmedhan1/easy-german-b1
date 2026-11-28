@@ -1,0 +1,75 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "have a visitor"
+  },
+  {
+   "id": "v02",
+   "query": "in between"
+  },
+  {
+   "id": "v03",
+   "query": "exclamation word"
+  },
+  {
+   "id": "v04",
+   "query": "mood"
+  },
+  {
+   "id": "v05",
+   "query": "doubt"
+  },
+  {
+   "id": "v06",
+   "query": "agree"
+  },
+  {
+   "id": "v07",
+   "query": "reject"
+  },
+  {
+   "id": "v08",
+   "query": "statement"
+  },
+  {
+   "id": "v09",
+   "query": "vague"
+  },
+  {
+   "id": "v10",
+   "query": "put into perspective"
+  },
+  {
+   "id": "v11",
+   "query": "counter-argument"
+  },
+  {
+   "id": "v12",
+   "query": "weigh up"
+  },
+  {
+   "id": "v13",
+   "query": "gesture"
+  },
+  {
+   "id": "v14",
+   "query": "shrug"
+  },
+  {
+   "id": "v15",
+   "query": "neither … nor"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "Outside the cinema"
+  }
+ ],
+ "culture": "shrug gesture"
+}

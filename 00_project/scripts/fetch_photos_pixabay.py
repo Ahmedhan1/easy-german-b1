@@ -19,6 +19,7 @@ for f in sorted(PLAN.glob("ep*.json")):
     jobs += [(f"{ep}_{v['id']}", v["query"]) for v in p.get("vocab", [])]
     jobs += [(f"{ep}_dlg{d['index']}", d["query"]) for d in p.get("dialogues", [])]
     if p.get("culture"): jobs.append((f"{ep}_culture", p["culture"]))
+if os.environ.get("ONLY_CULTURE"): jobs = [j for j in jobs if j[0].endswith("_culture")]
 last = 0.0
 import threading as _th
 _pl = _th.Lock()

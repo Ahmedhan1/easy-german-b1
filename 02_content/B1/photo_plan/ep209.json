@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "verb form"
+  },
+  {
+   "id": "v02",
+   "query": "fundamental"
+  },
+  {
+   "id": "v03",
+   "query": "imagine"
+  },
+  {
+   "id": "v04",
+   "query": "unreal"
+  },
+  {
+   "id": "v05",
+   "query": "patient"
+  },
+  {
+   "id": "v06",
+   "query": "conditional clause"
+  },
+  {
+   "id": "v07",
+   "query": "polite"
+  },
+  {
+   "id": "v08",
+   "query": "derive"
+  },
+  {
+   "id": "v09",
+   "query": "add an umlaut"
+  },
+  {
+   "id": "v10",
+   "query": "ending"
+  },
+  {
+   "id": "v11",
+   "query": "substitute form"
+  },
+  {
+   "id": "v12",
+   "query": "confuse"
+  },
+  {
+   "id": "v13",
+   "query": "idiomatic"
+  },
+  {
+   "id": "v14",
+   "query": "elevated"
+  },
+  {
+   "id": "v15",
+   "query": "impolite"
+  },
+  {
+   "id": "v16",
+   "query": "borrow"
+  },
+  {
+   "id": "v17",
+   "query": "disciplined"
+  },
+  {
+   "id": "v18",
+   "query": "piece of advice"
+  },
+  {
+   "id": "v19",
+   "query": "assumption"
+  },
+  {
+   "id": "v20",
+   "query": "change money"
+  },
+  {
+   "id": "v21",
+   "query": "thought experiment"
+  },
+  {
+   "id": "v22",
+   "query": "regret"
+  },
+  {
+   "id": "v23",
+   "query": "miss"
+  },
+  {
+   "id": "v24",
+   "query": "infinitive"
+  },
+  {
+   "id": "v25",
+   "query": "save sth"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Ordering"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "grammar notebook writing"
+}

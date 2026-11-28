@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "grow up"
+  },
+  {
+   "id": "v02",
+   "query": "corner"
+  },
+  {
+   "id": "v03",
+   "query": "picture-postcard view"
+  },
+  {
+   "id": "v04",
+   "query": "studio"
+  },
+  {
+   "id": "v05",
+   "query": "choir rehearsal"
+  },
+  {
+   "id": "v06",
+   "query": "contemporary"
+  },
+  {
+   "id": "v07",
+   "query": "theme party"
+  },
+  {
+   "id": "v08",
+   "query": "dress up evening"
+  },
+  {
+   "id": "v09",
+   "query": "get rusty"
+  },
+  {
+   "id": "v10",
+   "query": "formalities"
+  },
+  {
+   "id": "v11",
+   "query": "clarify work"
+  },
+  {
+   "id": "v12",
+   "query": "parents-in-law"
+  },
+  {
+   "id": "v13",
+   "query": "go for a walk/spin"
+  },
+  {
+   "id": "v14",
+   "query": "all over the place"
+  },
+  {
+   "id": "v15",
+   "query": "weekly market"
+  },
+  {
+   "id": "v16",
+   "query": "monument"
+  },
+  {
+   "id": "v17",
+   "query": "landmark"
+  },
+  {
+   "id": "v18",
+   "query": "stroll evening"
+  },
+  {
+   "id": "v19",
+   "query": "asparagus"
+  },
+  {
+   "id": "v20",
+   "query": "weather-related"
+  },
+  {
+   "id": "v21",
+   "query": "lecture"
+  },
+  {
+   "id": "v22",
+   "query": "job interview"
+  },
+  {
+   "id": "v23",
+   "query": "worn out"
+  },
+  {
+   "id": "v24",
+   "query": "willow"
+  },
+  {
+   "id": "v25",
+   "query": "be worth it"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "On the market square"
+  }
+ ],
+ "culture": "halle market square"
+}

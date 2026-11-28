@@ -278,6 +278,7 @@ main{{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;grid-templat
 .bk:hover{{transform:translateY(-4px)}}.bk img{{width:100%;aspect-ratio:210/297;object-fit:cover;display:block;background:#E6EEE4}}
 .bk b{{display:block;padding:10px 12px 0;font-size:16px}}.bk span{{display:block;padding:0 12px 12px;color:#555;font-size:14px}}.off{{opacity:.45;pointer-events:none}}
 footer{{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:#666;font-size:13px}}
+@media (max-width:560px){{main{{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}}.bk b{{font-size:14px;padding:8px 8px 0}}.bk span{{font-size:12px;padding:0 8px 10px}}header{{padding:20px 16px}}}}
 @media (prefers-color-scheme:dark){{body{{background:#0F140E;color:#eee}}.bk{{background:#161D15}}.bk span{{color:#aaa}}}}
 </style></head><body><header><h1>EASY GERMAN {LEVEL}</h1><p>Interaktive Ausgabe · {len(cfg["books"])} Bände · {sum(len(b['episodes']) for b in cfg['books'])} Videos</p></header>
 <main>{''.join(cards)}</main><footer>Progress is stored only in your browser. Videos play from YouTube.</footer></body></html>""")
@@ -319,6 +320,13 @@ BLURBS = {
  3: "Food, home and people: compare things, order drinks, take a lunch break, have breakfast and dinner the German way, do the shopping and the chores, give instructions, make small talk, walk through the neighbourhood, describe your body and your clothes – and meet the nominative case.",
  4: "On the move: the accusative, verbs you need every day, holidays, wissen, mögen, wollen and möchten, at the train station, können, verbs with prepositions, the perfect tense, a day at the office, wie vs. als and the prepositions mit, ohne and bei.",
  5: "Complete A1: kein vs. nicht, Berlin in December, clothing, the mall, a 10-minute conversation, case drills, accusative and dative, dative verbs and prepositions – and why Germans love coffee and cake. The last step before A2.",
+ 6: "Real Germans, real opinions: street interviews and stories about mistakes, school and studying, childhood, money, dating, neighbours, punctuality, authorities and free time. Each chapter turns one Easy German video into a complete B1 lesson with transcript, vocabulary, grammar, exercises and speaking tasks.",
+ 7: "From Berlin to Cologne, Dresden, Frankfurt and Münster: where people come from, weather, rent, recycling, friendship, politeness, living abroad and what is 'typically German' – plus relative clauses, prefix verbs, the genitive and two-way prepositions.",
+ 8: "Opinions and habits: dreams, happiness, Christmas, tipping, gifts and how Germans see other countries – plus the language behind it: slang, du and Sie, hin and her, typical learner mistakes and the differences between spoken and written German.",
+ 9: "Everyday language in action: getting around, eating and cooking, phone calls, excuses, rules and moods – plus um … zu, je … desto, two-part conjunctions, TeKaMoLo and the many meanings of 'so'. Real conversations, explained step by step.",
+ 10: "Relationships and values: family, character, small talk, rent, holidays, names and plans for the future – plus obwohl and trotzdem, temporal conjunctions, verbs with prepositions and a travel vlog from Namibia.",
+ 11: "On the road in Germany: by bike from Berlin to Münster, the Autobahn, Düsseldorf, Basel's three-country corner and the pharmacy – plus first love, retirement, work and happiness, noun–verb combinations and when to leave out the article.",
+ 12: "German as it really is: Europe's longest train to Istanbul, plans and dreams, saying no, money, music and friendship, the Konjunktiv II explained, learning methods, apprenticeships and the German driving licence. The final step of B1.",
 }
 def rough_path(w, h, seed, mode):
     r = random.Random(seed); pts = []
@@ -370,6 +378,7 @@ def build_package(book, chapters):
     icons = {v.get("icon") for ch in chapters for v in ch["vocabulary"]} | {g.get("icon") for ch in chapters for g in ch["vocab_map"]["groups"]}
     files = []
     for ch in chapters:
+        files += [CONTENT / "src" / f"ep{ch['episode']:03d}.py"] + list((ASSETS / "photos").glob(f"ep{ch['episode']:03d}_*.jpg"))
         files += [CONTENT / f"ep{ch['episode']:03d}.json", ASSETS / "authentic_stills" / f"{ch['video_id']}.jpg", ASSETS / "qr" / f"{ch['video_id']}.svg"]
         files += [ASSETS / f[k] for f in ch.get("frames", []) for k in ("file", "clean")]
         files += [ASSETS / s["frame"]["file"] for s in ch["transcript"] if s.get("frame")]
@@ -378,7 +387,7 @@ def build_package(book, chapters):
     files += [f for f in (ASSETS / "icons").glob("*.svg")] + list((ASSETS / "original_illustrations").glob("*.svg")) + [ASSETS / "qr" / "playlist.svg", ASSETS / "icons" / "tabler" / "LICENSE.txt"]
     for d in ["04_design/templates", "04_design/fonts", "00_project/scripts", "05_digital/source", "05_digital/tests"]:
         files += [f for f in (ROOT / d).rglob("*") if f.is_file() and "variable" not in f.parts and "__pycache__" not in f.parts and f.name != "book-data.js"]
-    files += [ASSETS / "video_frames" / "frames.json"]
+    files += [ASSETS / "video_frames" / "frames.json"] + [ROOT / "00_project" / "grammar_library.json"]
     files += [ROOT / "00_project" / n for n in ("books.json", "CONTENT_SCHEMA.md", "icon_names.txt", "AGENT_BRIEF.md")]
     files += [ROOT / "08_documentation" / "README_EDITABLE.md"]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -399,7 +408,7 @@ def build_server_bundle(cfg):
     out = EXPORT / "server_bundle"
     if out.exists(): shutil.rmtree(out)
     srv = ROOT / "05_digital" / "server"
-    shutil.copytree(srv, out, ignore=shutil.ignore_patterns("data", "books", "node_modules"))
+    shutil.copytree(srv, out, ignore=shutil.ignore_patterns("data", "books", "node_modules", "kv"))
     cf = ROOT / "05_digital" / "cloudflare" / "public"
     if cf.exists(): shutil.rmtree(cf)
     for b in cfg["books"]:

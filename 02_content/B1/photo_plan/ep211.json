@@ -1,0 +1,75 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "decipher"
+  },
+  {
+   "id": "v02",
+   "query": "expression"
+  },
+  {
+   "id": "v03",
+   "query": "astonished"
+  },
+  {
+   "id": "v04",
+   "query": "sigh"
+  },
+  {
+   "id": "v05",
+   "query": "relief"
+  },
+  {
+   "id": "v06",
+   "query": "feel sorry for"
+  },
+  {
+   "id": "v07",
+   "query": "be surprised"
+  },
+  {
+   "id": "v08",
+   "query": "interjection"
+  },
+  {
+   "id": "v09",
+   "query": "astonishment"
+  },
+  {
+   "id": "v10",
+   "query": "go wrong"
+  },
+  {
+   "id": "v11",
+   "query": "disappointed"
+  },
+  {
+   "id": "v12",
+   "query": "depreciation"
+  },
+  {
+   "id": "v13",
+   "query": "resigned"
+  },
+  {
+   "id": "v14",
+   "query": "annoying"
+  },
+  {
+   "id": "v15",
+   "query": "stunned"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In German class"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "surprised face"
+}

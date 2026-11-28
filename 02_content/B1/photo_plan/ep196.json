@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "research"
+  },
+  {
+   "id": "v02",
+   "query": "come across"
+  },
+  {
+   "id": "v03",
+   "query": "car-carrying train"
+  },
+  {
+   "id": "v04",
+   "query": "set off travel"
+  },
+  {
+   "id": "v05",
+   "query": "extraordinary"
+  },
+  {
+   "id": "v06",
+   "query": "agree"
+  },
+  {
+   "id": "v07",
+   "query": "in a very confined space"
+  },
+  {
+   "id": "v08",
+   "query": "get on in years"
+  },
+  {
+   "id": "v09",
+   "query": "announcement"
+  },
+  {
+   "id": "v10",
+   "query": "compartment"
+  },
+  {
+   "id": "v11",
+   "query": "socket"
+  },
+  {
+   "id": "v12",
+   "query": "earth closet"
+  },
+  {
+   "id": "v13",
+   "query": "put sheets on"
+  },
+  {
+   "id": "v14",
+   "query": "be at rock bottom"
+  },
+  {
+   "id": "v15",
+   "query": "wobbly"
+  },
+  {
+   "id": "v16",
+   "query": "walking pace"
+  },
+  {
+   "id": "v17",
+   "query": "siding"
+  },
+  {
+   "id": "v18",
+   "query": "lift"
+  },
+  {
+   "id": "v19",
+   "query": "guest worker"
+  },
+  {
+   "id": "v20",
+   "query": "household goods"
+  },
+  {
+   "id": "v21",
+   "query": "slowing down"
+  },
+  {
+   "id": "v22",
+   "query": "cool down"
+  },
+  {
+   "id": "v23",
+   "query": "uncertainty"
+  },
+  {
+   "id": "v24",
+   "query": "at home"
+  },
+  {
+   "id": "v25",
+   "query": "dining car"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the train"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "night train europe"
+}

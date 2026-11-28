@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "vocational training"
+  },
+  {
+   "id": "v02",
+   "query": "company"
+  },
+  {
+   "id": "v03",
+   "query": "apprentice"
+  },
+  {
+   "id": "v04",
+   "query": "vocational school"
+  },
+  {
+   "id": "v05",
+   "query": "represent"
+  },
+  {
+   "id": "v06",
+   "query": "advise"
+  },
+  {
+   "id": "v07",
+   "query": "training contract"
+  },
+  {
+   "id": "v08",
+   "query": "impart"
+  },
+  {
+   "id": "v09",
+   "query": "age limit"
+  },
+  {
+   "id": "v10",
+   "query": "educational path"
+  },
+  {
+   "id": "v11",
+   "query": "be promoted"
+  },
+  {
+   "id": "v12",
+   "query": "misunderstanding"
+  },
+  {
+   "id": "v13",
+   "query": "industry"
+  },
+  {
+   "id": "v14",
+   "query": "shortage"
+  },
+  {
+   "id": "v15",
+   "query": "vacant work"
+  },
+  {
+   "id": "v16",
+   "query": "operate"
+  },
+  {
+   "id": "v17",
+   "query": "maintain"
+  },
+  {
+   "id": "v18",
+   "query": "head of HR"
+  },
+  {
+   "id": "v19",
+   "query": "join"
+  },
+  {
+   "id": "v20",
+   "query": "hotel specialist"
+  },
+  {
+   "id": "v21",
+   "query": "prepare for"
+  },
+  {
+   "id": "v22",
+   "query": "final exam"
+  },
+  {
+   "id": "v23",
+   "query": "hurdle"
+  },
+  {
+   "id": "v24",
+   "query": "technical term"
+  },
+  {
+   "id": "v25",
+   "query": "apprenticeship job board"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Job centre"
+  },
+  {
+   "index": 1,
+   "query": "At the company"
+  }
+ ],
+ "culture": "apprentice workshop machine"
+}

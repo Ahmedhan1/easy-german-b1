@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "phase"
+  },
+  {
+   "id": "v02",
+   "query": "bill"
+  },
+  {
+   "id": "v03",
+   "query": "pensioner"
+  },
+  {
+   "id": "v04",
+   "query": "basis"
+  },
+  {
+   "id": "v05",
+   "query": "cover money"
+  },
+  {
+   "id": "v06",
+   "query": "prosperity"
+  },
+  {
+   "id": "v07",
+   "query": "afford money"
+  },
+  {
+   "id": "v08",
+   "query": "means to an end"
+  },
+  {
+   "id": "v09",
+   "query": "bare essentials"
+  },
+  {
+   "id": "v10",
+   "query": "fulfil"
+  },
+  {
+   "id": "v11",
+   "query": "get by with"
+  },
+  {
+   "id": "v12",
+   "query": "salary"
+  },
+  {
+   "id": "v13",
+   "query": "transfer money"
+  },
+  {
+   "id": "v14",
+   "query": "tight money"
+  },
+  {
+   "id": "v15",
+   "query": "live modestly"
+  },
+  {
+   "id": "v16",
+   "query": "dependent"
+  },
+  {
+   "id": "v17",
+   "query": "funeral"
+  },
+  {
+   "id": "v18",
+   "query": "full-time work"
+  },
+  {
+   "id": "v19",
+   "query": "owner-occupied flat"
+  },
+  {
+   "id": "v20",
+   "query": "privilege"
+  },
+  {
+   "id": "v21",
+   "query": "health insurance company"
+  },
+  {
+   "id": "v22",
+   "query": "contentment"
+  },
+  {
+   "id": "v23",
+   "query": "a limited extent"
+  },
+  {
+   "id": "v24",
+   "query": "priceless"
+  },
+  {
+   "id": "v25",
+   "query": "unconditional"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "Discussion"
+  }
+ ],
+ "culture": "euro coins wallet"
+}

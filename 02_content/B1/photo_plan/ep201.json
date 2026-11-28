@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "case"
+  },
+  {
+   "id": "v02",
+   "query": "be connected"
+  },
+  {
+   "id": "v03",
+   "query": "crime novel"
+  },
+  {
+   "id": "v04",
+   "query": "non-fiction book"
+  },
+  {
+   "id": "v05",
+   "query": "anthology"
+  },
+  {
+   "id": "v06",
+   "query": "resist"
+  },
+  {
+   "id": "v07",
+   "query": "voucher"
+  },
+  {
+   "id": "v08",
+   "query": "impressive"
+  },
+  {
+   "id": "v09",
+   "query": "sheet music"
+  },
+  {
+   "id": "v10",
+   "query": "simultaneously"
+  },
+  {
+   "id": "v11",
+   "query": "burst"
+  },
+  {
+   "id": "v12",
+   "query": "bedside table"
+  },
+  {
+   "id": "v13",
+   "query": "dip into"
+  },
+  {
+   "id": "v14",
+   "query": "calm down"
+  },
+  {
+   "id": "v15",
+   "query": "rush"
+  },
+  {
+   "id": "v16",
+   "query": "clear one's head"
+  },
+  {
+   "id": "v17",
+   "query": "open"
+  },
+  {
+   "id": "v18",
+   "query": "block out"
+  },
+  {
+   "id": "v19",
+   "query": "confess"
+  },
+  {
+   "id": "v20",
+   "query": "enriching"
+  },
+  {
+   "id": "v21",
+   "query": "stimulate the imagination"
+  },
+  {
+   "id": "v22",
+   "query": "crawl"
+  },
+  {
+   "id": "v23",
+   "query": "gripping"
+  },
+  {
+   "id": "v24",
+   "query": "leaf through"
+  },
+  {
+   "id": "v25",
+   "query": "shape"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Advice"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "bookshop reading"
+}

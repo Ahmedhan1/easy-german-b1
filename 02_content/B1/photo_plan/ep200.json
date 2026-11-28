@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "lively"
+  },
+  {
+   "id": "v02",
+   "query": "depressing"
+  },
+  {
+   "id": "v03",
+   "query": "snowflake"
+  },
+  {
+   "id": "v04",
+   "query": "slippery"
+  },
+  {
+   "id": "v05",
+   "query": "all the same"
+  },
+  {
+   "id": "v06",
+   "query": "minority"
+  },
+  {
+   "id": "v07",
+   "query": "equipped"
+  },
+  {
+   "id": "v08",
+   "query": "wrapped up"
+  },
+  {
+   "id": "v09",
+   "query": "be used to"
+  },
+  {
+   "id": "v10",
+   "query": "tend to"
+  },
+  {
+   "id": "v11",
+   "query": "high fog"
+  },
+  {
+   "id": "v12",
+   "query": "dampen the mood"
+  },
+  {
+   "id": "v13",
+   "query": "go sledging evening"
+  },
+  {
+   "id": "v14",
+   "query": "board game"
+  },
+  {
+   "id": "v15",
+   "query": "ice skating"
+  },
+  {
+   "id": "v16",
+   "query": "icy"
+  },
+  {
+   "id": "v17",
+   "query": "melt"
+  },
+  {
+   "id": "v18",
+   "query": "exhausted"
+  },
+  {
+   "id": "v19",
+   "query": "slush"
+  },
+  {
+   "id": "v20",
+   "query": "cold and damp"
+  },
+  {
+   "id": "v21",
+   "query": "sensitive to the weather"
+  },
+  {
+   "id": "v22",
+   "query": "skip"
+  },
+  {
+   "id": "v23",
+   "query": "hustle and bustle"
+  },
+  {
+   "id": "v24",
+   "query": "escape travel"
+  },
+  {
+   "id": "v25",
+   "query": "varied"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the office"
+  },
+  {
+   "index": 1,
+   "query": "On the phone"
+  }
+ ],
+ "culture": "snowy berlin winter"
+}

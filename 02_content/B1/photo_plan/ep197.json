@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "wonderful"
+  },
+  {
+   "id": "v02",
+   "query": "in a muddle"
+  },
+  {
+   "id": "v03",
+   "query": "tidy"
+  },
+  {
+   "id": "v04",
+   "query": "be running late"
+  },
+  {
+   "id": "v05",
+   "query": "ferry"
+  },
+  {
+   "id": "v06",
+   "query": "commute work"
+  },
+  {
+   "id": "v07",
+   "query": "other way round"
+  },
+  {
+   "id": "v08",
+   "query": "seagull"
+  },
+  {
+   "id": "v09",
+   "query": "negotiate"
+  },
+  {
+   "id": "v10",
+   "query": "haggle"
+  },
+  {
+   "id": "v11",
+   "query": "chestnut"
+  },
+  {
+   "id": "v12",
+   "query": "peel"
+  },
+  {
+   "id": "v13",
+   "query": "spice"
+  },
+  {
+   "id": "v14",
+   "query": "in stock"
+  },
+  {
+   "id": "v15",
+   "query": "small gift"
+  },
+  {
+   "id": "v16",
+   "query": "palate"
+  },
+  {
+   "id": "v17",
+   "query": "hospitality"
+  },
+  {
+   "id": "v18",
+   "query": "host"
+  },
+  {
+   "id": "v19",
+   "query": "operator"
+  },
+  {
+   "id": "v20",
+   "query": "end up staying"
+  },
+  {
+   "id": "v21",
+   "query": "focus"
+  },
+  {
+   "id": "v22",
+   "query": "culture shock"
+  },
+  {
+   "id": "v23",
+   "query": "be cancelled"
+  },
+  {
+   "id": "v24",
+   "query": "open-mindedness"
+  },
+  {
+   "id": "v25",
+   "query": "top"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Haggling"
+  },
+  {
+   "index": 1,
+   "query": "At the meetup"
+  }
+ ],
+ "culture": "istanbul bosphorus ferry"
+}

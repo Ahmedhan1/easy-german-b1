@@ -1,0 +1,107 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "approach"
+  },
+  {
+   "id": "v02",
+   "query": "compile"
+  },
+  {
+   "id": "v03",
+   "query": "chat up"
+  },
+  {
+   "id": "v04",
+   "query": "get talking"
+  },
+  {
+   "id": "v05",
+   "query": "taciturn"
+  },
+  {
+   "id": "v06",
+   "query": "feed"
+  },
+  {
+   "id": "v07",
+   "query": "chat"
+  },
+  {
+   "id": "v08",
+   "query": "introduce"
+  },
+  {
+   "id": "v09",
+   "query": "counter"
+  },
+  {
+   "id": "v10",
+   "query": "exchange words"
+  },
+  {
+   "id": "v11",
+   "query": "holiday souvenir"
+  },
+  {
+   "id": "v12",
+   "query": "mind"
+  },
+  {
+   "id": "v13",
+   "query": "catch sb's eye"
+  },
+  {
+   "id": "v14",
+   "query": "useless"
+  },
+  {
+   "id": "v15",
+   "query": "likeable"
+  },
+  {
+   "id": "v16",
+   "query": "seem"
+  },
+  {
+   "id": "v17",
+   "query": "starting point"
+  },
+  {
+   "id": "v18",
+   "query": "disturb"
+  },
+  {
+   "id": "v19",
+   "query": "have a date/appointment"
+  },
+  {
+   "id": "v20",
+   "query": "stroll evening"
+  },
+  {
+   "id": "v21",
+   "query": "sort out home"
+  },
+  {
+   "id": "v22",
+   "query": "commuter belt"
+  },
+  {
+   "id": "v23",
+   "query": "outskirts"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Approaching"
+  },
+  {
+   "index": 1,
+   "query": "In a café"
+  }
+ ],
+ "culture": "strangers talking park"
+}

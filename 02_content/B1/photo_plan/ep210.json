@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "connect"
+  },
+  {
+   "id": "v02",
+   "query": "knitting"
+  },
+  {
+   "id": "v03",
+   "query": "interpret"
+  },
+  {
+   "id": "v04",
+   "query": "take up again"
+  },
+  {
+   "id": "v05",
+   "query": "do crafts"
+  },
+  {
+   "id": "v06",
+   "query": "force oneself"
+  },
+  {
+   "id": "v07",
+   "query": "live out evening"
+  },
+  {
+   "id": "v08",
+   "query": "pursue evening"
+  },
+  {
+   "id": "v09",
+   "query": "noodle"
+  },
+  {
+   "id": "v10",
+   "query": "mosquito"
+  },
+  {
+   "id": "v11",
+   "query": "silly"
+  },
+  {
+   "id": "v12",
+   "query": "passion"
+  },
+  {
+   "id": "v13",
+   "query": "harm health"
+  },
+  {
+   "id": "v14",
+   "query": "harmful to the climate"
+  },
+  {
+   "id": "v15",
+   "query": "balance"
+  },
+  {
+   "id": "v16",
+   "query": "equipped"
+  },
+  {
+   "id": "v17",
+   "query": "matter"
+  },
+  {
+   "id": "v18",
+   "query": "cuddle"
+  },
+  {
+   "id": "v19",
+   "query": "do pottery"
+  },
+  {
+   "id": "v20",
+   "query": "handicraft"
+  },
+  {
+   "id": "v21",
+   "query": "row"
+  },
+  {
+   "id": "v22",
+   "query": "intensive care unit"
+  },
+  {
+   "id": "v23",
+   "query": "develop"
+  },
+  {
+   "id": "v24",
+   "query": "meaningful work"
+  },
+  {
+   "id": "v25",
+   "query": "turn into a career"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "During the break"
+  }
+ ],
+ "culture": "knitting hobby"
+}

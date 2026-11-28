@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "look around travel"
+  },
+  {
+   "id": "v02",
+   "query": "regularly"
+  },
+  {
+   "id": "v03",
+   "query": "pick up"
+  },
+  {
+   "id": "v04",
+   "query": "event"
+  },
+  {
+   "id": "v05",
+   "query": "have one's hair dyed"
+  },
+  {
+   "id": "v06",
+   "query": "vinyl record"
+  },
+  {
+   "id": "v07",
+   "query": "city walk"
+  },
+  {
+   "id": "v08",
+   "query": "congress"
+  },
+  {
+   "id": "v09",
+   "query": "final report"
+  },
+  {
+   "id": "v10",
+   "query": "pastoral care"
+  },
+  {
+   "id": "v11",
+   "query": "pastor"
+  },
+  {
+   "id": "v12",
+   "query": "set up"
+  },
+  {
+   "id": "v13",
+   "query": "demanding"
+  },
+  {
+   "id": "v14",
+   "query": "exam"
+  },
+  {
+   "id": "v15",
+   "query": "major subject"
+  },
+  {
+   "id": "v16",
+   "query": "clear one's head"
+  },
+  {
+   "id": "v17",
+   "query": "HR department"
+  },
+  {
+   "id": "v18",
+   "query": "façade"
+  },
+  {
+   "id": "v19",
+   "query": "restore"
+  },
+  {
+   "id": "v20",
+   "query": "speciality"
+  },
+  {
+   "id": "v21",
+   "query": "colonial period"
+  },
+  {
+   "id": "v22",
+   "query": "steeped in history"
+  },
+  {
+   "id": "v23",
+   "query": "glass dome"
+  },
+  {
+   "id": "v24",
+   "query": "at close quarters"
+  },
+  {
+   "id": "v25",
+   "query": "be blown away"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the hotel"
+  },
+  {
+   "index": 1,
+   "query": "On the phone"
+  }
+ ],
+ "culture": "leipzig city square"
+}

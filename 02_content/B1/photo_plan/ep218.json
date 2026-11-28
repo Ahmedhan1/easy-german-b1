@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "driving licence"
+  },
+  {
+   "id": "v02",
+   "query": "driving school"
+  },
+  {
+   "id": "v03",
+   "query": "fail"
+  },
+  {
+   "id": "v04",
+   "query": "pass"
+  },
+  {
+   "id": "v05",
+   "query": "suitable"
+  },
+  {
+   "id": "v06",
+   "query": "something in between"
+  },
+  {
+   "id": "v07",
+   "query": "traffic sign"
+  },
+  {
+   "id": "v08",
+   "query": "right of way"
+  },
+  {
+   "id": "v09",
+   "query": "rumour"
+  },
+  {
+   "id": "v10",
+   "query": "facility"
+  },
+  {
+   "id": "v11",
+   "query": "be used"
+  },
+  {
+   "id": "v12",
+   "query": "requirement"
+  },
+  {
+   "id": "v13",
+   "query": "obliged"
+  },
+  {
+   "id": "v14",
+   "query": "eye test"
+  },
+  {
+   "id": "v15",
+   "query": "give way"
+  },
+  {
+   "id": "v16",
+   "query": "one-way street"
+  },
+  {
+   "id": "v17",
+   "query": "valid"
+  },
+  {
+   "id": "v18",
+   "query": "have  converted"
+  },
+  {
+   "id": "v19",
+   "query": "testing centre"
+  },
+  {
+   "id": "v20",
+   "query": "apply for"
+  },
+  {
+   "id": "v21",
+   "query": "complete"
+  },
+  {
+   "id": "v22",
+   "query": "forward"
+  },
+  {
+   "id": "v23",
+   "query": "take"
+  },
+  {
+   "id": "v24",
+   "query": "penalty point"
+  },
+  {
+   "id": "v25",
+   "query": "acquire"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Registration"
+  },
+  {
+   "index": 1,
+   "query": "At the citizens office"
+  }
+ ],
+ "culture": "driving school car"
+}

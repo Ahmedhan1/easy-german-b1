@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "self"
+  },
+  {
+   "id": "v02",
+   "query": "piece of advice"
+  },
+  {
+   "id": "v03",
+   "query": "intuition"
+  },
+  {
+   "id": "v04",
+   "query": "realise"
+  },
+  {
+   "id": "v05",
+   "query": "seem"
+  },
+  {
+   "id": "v06",
+   "query": "admire"
+  },
+  {
+   "id": "v07",
+   "query": "brave"
+  },
+  {
+   "id": "v08",
+   "query": "carry out"
+  },
+  {
+   "id": "v09",
+   "query": "grow"
+  },
+  {
+   "id": "v10",
+   "query": "be difficult"
+  },
+  {
+   "id": "v11",
+   "query": "do one's own thing"
+  },
+  {
+   "id": "v12",
+   "query": "captivate"
+  },
+  {
+   "id": "v13",
+   "query": "in hindsight"
+  },
+  {
+   "id": "v14",
+   "query": "wise"
+  },
+  {
+   "id": "v15",
+   "query": "succeed"
+  },
+  {
+   "id": "v16",
+   "query": "question"
+  },
+  {
+   "id": "v17",
+   "query": "take a risk"
+  },
+  {
+   "id": "v18",
+   "query": "cope"
+  },
+  {
+   "id": "v19",
+   "query": "understand"
+  },
+  {
+   "id": "v20",
+   "query": "blinkers"
+  },
+  {
+   "id": "v21",
+   "query": "calmness"
+  },
+  {
+   "id": "v22",
+   "query": "patient"
+  },
+  {
+   "id": "v23",
+   "query": "judgement"
+  },
+  {
+   "id": "v24",
+   "query": "take a path"
+  },
+  {
+   "id": "v25",
+   "query": "be close to one's heart"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "Over coffee"
+  }
+ ],
+ "culture": "old photo childhood"
+}

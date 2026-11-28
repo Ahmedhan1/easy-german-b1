@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "appointment"
+  },
+  {
+   "id": "v02",
+   "query": "accept"
+  },
+  {
+   "id": "v03",
+   "query": "work instruction"
+  },
+  {
+   "id": "v04",
+   "query": "keep work"
+  },
+  {
+   "id": "v05",
+   "query": "do without"
+  },
+  {
+   "id": "v06",
+   "query": "set boundaries"
+  },
+  {
+   "id": "v07",
+   "query": "bring up family"
+  },
+  {
+   "id": "v08",
+   "query": "supposedly"
+  },
+  {
+   "id": "v09",
+   "query": "view"
+  },
+  {
+   "id": "v10",
+   "query": "hurt"
+  },
+  {
+   "id": "v11",
+   "query": "excuse"
+  },
+  {
+   "id": "v12",
+   "query": "stand by oneself"
+  },
+  {
+   "id": "v13",
+   "query": "postpone"
+  },
+  {
+   "id": "v14",
+   "query": "instantly"
+  },
+  {
+   "id": "v15",
+   "query": "pet project"
+  },
+  {
+   "id": "v16",
+   "query": "step in work"
+  },
+  {
+   "id": "v17",
+   "query": "cancel"
+  },
+  {
+   "id": "v18",
+   "query": "be because of sb"
+  },
+  {
+   "id": "v19",
+   "query": "credible"
+  },
+  {
+   "id": "v20",
+   "query": "capacity"
+  },
+  {
+   "id": "v21",
+   "query": "please everybody"
+  },
+  {
+   "id": "v22",
+   "query": "weigh up"
+  },
+  {
+   "id": "v23",
+   "query": "yes and no"
+  },
+  {
+   "id": "v24",
+   "query": "dishonest"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among colleagues"
+  },
+  {
+   "index": 1,
+   "query": "At the office"
+  }
+ ],
+ "culture": "stop hand no gesture"
+}
