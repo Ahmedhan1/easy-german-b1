@@ -3368,5 +3368,66 @@
    }
   ],
   "first_ep": 42
+ },
+ "reihenfolge": {
+  "title_de": "Reihenfolge: erst, dann, danach, anschließend, zum Schluss",
+  "title_en": "Sequencing words: erst (mal), dann, danach, anschließend",
+  "level_note": null,
+  "explanation": "To tell events in order, German uses time adverbs: erst / zuerst / erst mal (first), dann (then), danach (after that), anschließend (afterwards, slightly more formal), später (later), zum Schluss / am Ende (finally). When they stand in position 1, the verb follows immediately: Dann bin ich in den Park gegangen. Danach haben wir gegessen.",
+  "table": {
+   "head": [
+    "Wort",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "zuerst / erst (mal)",
+     "first",
+     "Erst mal habe ich geschlafen."
+    ],
+    [
+     "dann",
+     "then",
+     "Dann bin ich spazieren gegangen."
+    ],
+    [
+     "danach",
+     "after that",
+     "Danach haben wir gekocht."
+    ],
+    [
+     "anschließend",
+     "afterwards",
+     "Anschließend gehen wir in einen Club."
+    ],
+    [
+     "zum Schluss",
+     "finally",
+     "Zum Schluss haben wir einen Film geschaut."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Zuerst habe ich gefrühstückt, dann habe ich gearbeitet.",
+   "Danach sind wir ins Kino gegangen.",
+   "Zum Schluss haben wir noch Eis gegessen."
+  ],
+  "pitfall": "Inversion! After dann / danach in position 1, the verb comes next: Dann bin ich gegangen – NOT *Dann ich bin gegangen*. danach is an adverb; nachdem is a conjunction (verb at the end).",
+  "quick_check": [
+   {
+    "q": "Zuerst habe ich gegessen, dann ___ ich spazieren gegangen.",
+    "a": "bin"
+   },
+   {
+    "q": "Wir essen und gehen ___ ins Kino. (afterwards)",
+    "a": "anschließend"
+   },
+   {
+    "q": "___ mal habe ich geschlafen. (first)",
+    "a": "Erst"
+   }
+  ],
+  "first_ep": 43
  }
 }

@@ -1,0 +1,1877 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 43,
+ "video_id": "Md0LHGVgFIY",
+ "video_title": "Berlin, What Are You Doing Today? | Easy German 390",
+ "duration_s": 698,
+ "title_de": "Was machst du heute?",
+ "title_en": "Plans, routines and wishes",
+ "hook": "On a sunny weekend during the Corona period, Janusch asks Berliners what they have done today, what they plan for the evening – and what they would do if there were no pandemic: hugging people, dancing, a huge dinner with all their friends.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann erzählen, was ich heute gemacht habe.",
+   "en": "I can tell what I did today."
+  },
+  {
+   "de": "Ich kann Ereignisse mit erst, dann, danach ordnen.",
+   "en": "I can order events with erst, dann, danach."
+  },
+  {
+   "de": "Ich kann über meine Pläne für heute Abend sprechen.",
+   "en": "I can talk about my plans for tonight."
+  },
+  {
+   "de": "Ich kann Wünsche mit Konjunktiv II ausdrücken.",
+   "en": "I can express wishes with Konjunktiv II."
+  },
+  {
+   "de": "Ich kann sagen, was mir fehlt.",
+   "en": "I can say what I miss."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "den Tag erzählen",
+   "Pläne nennen",
+   "Wünsche äußern"
+  ],
+  "wortschatz": [
+   "Alltag und Freizeit",
+   "Zeit",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Perfekt: Ich bin aufgestanden, habe gefrühstückt …",
+   "erst, dann, danach, anschließend",
+   "Was würdest du machen, wenn …?"
+  ],
+  "aussprache": [
+   "Das Perfekt verbinden: ich hab' gefrühstückt"
+  ],
+  "landeskunde": "Berlin in der Pandemie",
+  "film": "Berlin, What Are You Doing Today?"
+ },
+ "meet_episode": {
+  "intro": "Janusch walks through Berlin on a sunny day during the Corona period and asks people three questions: What have you done today? What are you doing tonight? And what would you do if there were no Corona?",
+  "speakers": [
+   "Janusch"
+  ],
+  "format": "Street interviews; older episode with weak captions, many short answers.",
+  "before_watch": [
+   "What did you do today?",
+   "What are your plans for tonight?",
+   "What do you miss when you can't go out?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "When was the video filmed?",
+     "options": [
+      "During the Corona pandemic",
+      "At Christmas",
+      "During a heatwave"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people do today?",
+     "options": [
+      "Go for walks and cook",
+      "Go to clubs",
+      "Travel abroad"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do people wish for without Corona?",
+     "options": [
+      "Meeting friends, dancing, going out",
+      "Working more",
+      "Staying at home"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What did Person 5 bake?",
+     "options": [
+      "Bread",
+      "Pizza",
+      "Cookies"
+     ],
+     "answer": 0,
+     "t": 109
+    },
+    {
+     "q": "Where did Person 10 go with a friend?",
+     "options": [
+      "To the Mauerpark",
+      "To a museum",
+      "To a club"
+     ],
+     "answer": 0,
+     "t": 192
+    },
+    {
+     "q": "What did Person 12 study all day?",
+     "options": [
+      "Innovation and technology",
+      "Medicine",
+      "German"
+     ],
+     "answer": 0,
+     "t": 225
+    },
+    {
+     "q": "Which series do Person 19 and friends watch?",
+     "options": [
+      "Modern Family",
+      "Friends",
+      "Dark"
+     ],
+     "answer": 0,
+     "t": 391
+    },
+    {
+     "q": "What is cancelled for Person 27's class?",
+     "options": [
+      "The Abi trip",
+      "Their exams",
+      "Their holidays"
+     ],
+     "answer": 0,
+     "t": 520
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Janusch",
+   "text": "Ich bin Janusch, und ich frage jetzt die Leute in Berlin, was sie heute machen wollen. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'ich bin ja noch'"
+  },
+  {
+   "id": "s002",
+   "t": 11,
+   "speaker": "Interview",
+   "text": "Was haben Sie heute vor?"
+  },
+  {
+   "id": "s003",
+   "t": 12,
+   "speaker": "Person 1",
+   "text": "Jetzt im Moment? Ja, einen guten Wein kaufen, etwas zum Kochen, und dann einen schönen Nachmittag verbringen."
+  },
+  {
+   "id": "s004",
+   "t": 19,
+   "speaker": "Interview",
+   "text": "Was ist das?"
+  },
+  {
+   "id": "s005",
+   "t": 22,
+   "speaker": "Person 2",
+   "text": "Das hat meine Freundin im Keller gefunden.",
+   "flag": "unclear",
+   "note": "Conversation about an unusual bike; partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 39,
+   "speaker": "Interview",
+   "text": "Was für ein Fahrgefühl ist das?"
+  },
+  {
+   "id": "s007",
+   "t": 43,
+   "speaker": "Person 2",
+   "text": "Ein sehr unsicheres. Gewöhnungsbedürftig."
+  },
+  {
+   "id": "s008",
+   "t": 75,
+   "speaker": "Interview",
+   "text": "Was habt ihr geplant?"
+  },
+  {
+   "id": "s009",
+   "t": 77,
+   "speaker": "Person 3",
+   "text": "Was haben wir geplant? Zusammen kochen. Ja, zusammen kochen, dann schauen wir zusammen einen Film, und dann spielen wir etwas zusammen, ein Spiel.",
+   "flag": "unclear",
+   "note": "ASR: 'schauen wir zusammen eine viel'"
+  },
+  {
+   "id": "s010",
+   "t": 90,
+   "speaker": "Person 4",
+   "text": "Ich möchte gerne das Wochenende genießen. Ich habe frei und habe bis gestern fleißig gearbeitet, und jetzt gehe ich spazieren. Heute werde ich noch kochen, schön essen und die Zeit genießen."
+  },
+  {
+   "id": "s011",
+   "t": 107,
+   "speaker": "Interview",
+   "text": "Was hast du heute gemacht?"
+  },
+  {
+   "id": "s012",
+   "t": 109,
+   "speaker": "Person 5",
+   "text": "Ich habe heute Morgen erst an meiner Bachelorarbeit gearbeitet, und dann habe ich selber Brot gebacken, und dann sind wir rausgegangen und haben Pizza gegessen und Kuchen gegessen und Kaffee getrunken.",
+   "flag": "unclear",
+   "note": "ASR: 'und kuchen backt welchen gegessen'"
+  },
+  {
+   "id": "s013",
+   "t": 126,
+   "speaker": "Interview",
+   "text": "Ihr habt uns heute den Tee rausgebracht. Also zuerst vielen Dank, war super lecker, genau zur richtigen Zeit. Und was habt ihr heute gemacht?"
+  },
+  {
+   "id": "s014",
+   "t": 139,
+   "speaker": "Person 6",
+   "text": "Ich kann natürlich hier die ganze Zeit backen und Leute begrüßen. Das ist es meistens von meiner Seite her.",
+   "flag": "unclear",
+   "note": "ASR: 'ich kann natürlich hier so ganz zeit backen'"
+  },
+  {
+   "id": "s015",
+   "t": 154,
+   "speaker": "Person 7",
+   "text": "Ich bin aufgestanden und habe gefrühstückt, und dann bin ich mit meinem Freund raus in die Natur, an die schöne Luft.",
+   "flag": "unclear",
+   "note": "ASR: 'raus an die natur nach die schöne luft gelassen'"
+  },
+  {
+   "id": "s016",
+   "t": 167,
+   "speaker": "Person 8",
+   "text": "Ja, ich bin auch aufgestanden, dann haben wir gefrühstückt, dann waren wir noch kurz in meinem Zimmer, und jetzt haben wir einen langen Spaziergang durch die Stadt gemacht.",
+   "flag": "unclear",
+   "note": "Part of this answer is unclear in the captions"
+  },
+  {
+   "id": "s017",
+   "t": 184,
+   "speaker": "Person 9",
+   "text": "Erst mal geschlafen, dann so alles Mögliche in der Wohnung, und jetzt machen wir noch einen Spaziergang."
+  },
+  {
+   "id": "s018",
+   "t": 192,
+   "speaker": "Person 10",
+   "text": "Ich bin heute Morgen aufgestanden, habe gefrühstückt, habe dann eine Stunde Workout gemacht und habe mich dann an meinen PC gesetzt. Dann hat mich ein Freund angerufen, und ich bin in den Mauerpark gegangen. Wir haben Bier getrunken, und jetzt bin ich auf dem Heimweg."
+  },
+  {
+   "id": "s019",
+   "t": 210,
+   "speaker": "Person 11",
+   "text": "Ich war heute spazieren."
+  },
+  {
+   "id": "s020",
+   "t": 212,
+   "speaker": "Interview",
+   "text": "Und ihr habt einfach die Sonne genossen."
+  },
+  {
+   "id": "s021",
+   "t": 216,
+   "speaker": "Interview",
+   "text": "Was hast du heute gemacht?"
+  },
+  {
+   "id": "s022",
+   "t": 219,
+   "speaker": "Person 12",
+   "text": "Gelernt. Den ganzen Tag gelernt."
+  },
+  {
+   "id": "s023",
+   "t": 223,
+   "speaker": "Interview",
+   "text": "Was?"
+  },
+  {
+   "id": "s024",
+   "t": 225,
+   "speaker": "Person 12",
+   "text": "Innovation und Technologie. Innovation and Technology, also auf Englisch."
+  },
+  {
+   "id": "s025",
+   "t": 243,
+   "speaker": "Person 13",
+   "text": "Ich habe heute Sport gemacht, ich war einkaufen, und dann war ich auch spazieren und habe Kaffee getrunken."
+  },
+  {
+   "id": "s026",
+   "t": 249,
+   "speaker": "Interview",
+   "text": "Welche Art von Sport?"
+  },
+  {
+   "id": "s027",
+   "t": 252,
+   "speaker": "Person 13",
+   "text": "Home-Workouts, genau. Mehr kann man zurzeit wegen Corona leider nicht machen."
+  },
+  {
+   "id": "s028",
+   "t": 257,
+   "speaker": "Interview",
+   "text": "Was hast du heute gemacht?"
+  },
+  {
+   "id": "s029",
+   "t": 260,
+   "speaker": "Person 14",
+   "text": "Nix."
+  },
+  {
+   "id": "s030",
+   "t": 260,
+   "speaker": "Interview",
+   "text": "Das ist eine tolle Antwort."
+  },
+  {
+   "id": "s031",
+   "t": 263,
+   "speaker": "Person 14",
+   "text": "Nein, ich war halt nur zu Hause und habe ein bisschen eingekauft, aber ansonsten nichts. Ich warte auf morgen. Morgen soll es ganz schön sein."
+  },
+  {
+   "id": "s032",
+   "t": 263,
+   "speaker": "Interview",
+   "text": "Und was wollen Sie heute Abend machen?"
+  },
+  {
+   "id": "s033",
+   "t": 310,
+   "speaker": "Person 15",
+   "text": "Da sind wir im Moment etwas eingeschränkt. Wir müssen uns also mit uns selbst befassen, und wir werden es uns etwas gemütlich machen: kochen und essen, mit meinem Partner erzählen. Wir haben uns die Woche nicht gesehen und erzählen uns, was wir in den vergangenen Tagen erlebt haben. Wein trinken."
+  },
+  {
+   "id": "s034",
+   "t": 335,
+   "speaker": "Person 16",
+   "text": "Wir wollten eigentlich noch ein bisschen malen oder so, Collagen basteln, weil wir Zeug dafür gesammelt haben. Aber heute Abend sind wir ganz coronakonform mit einer anderen Person verabredet und essen Sushi.",
+   "flag": "unclear",
+   "note": "ASR: 'mal oder so collagen rasseln'"
+  },
+  {
+   "id": "s035",
+   "t": 352,
+   "speaker": "Person 17",
+   "text": "Wir haben absolut nichts vor. Wir geben unser Bestes. Aber kein Wein, tatsächlich, weil sie bald eine Operation hat, und deshalb darf sie keinen Wein trinken.",
+   "flag": "unclear",
+   "note": "Answer partly unclear; shortened"
+  },
+  {
+   "id": "s036",
+   "t": 377,
+   "speaker": "Person 18",
+   "text": "Ich habe mich mit meinem Freund verabredet. Wir machen viel zusammen, zum Beispiel Yoga.",
+   "flag": "unclear",
+   "note": "ASR: 'müssen yoga zeit zusammen'"
+  },
+  {
+   "id": "s037",
+   "t": 386,
+   "speaker": "Interview",
+   "text": "Und was habt ihr heute Abend vor?"
+  },
+  {
+   "id": "s038",
+   "t": 391,
+   "speaker": "Person 19",
+   "text": "Wir schauen die Serie „Modern Family“. Das ist so eine Sitcom, Comedy und lustige Familiengeschichten."
+  },
+  {
+   "id": "s039",
+   "t": 400,
+   "speaker": "Interview",
+   "text": "Und was hast du heute Abend vor?"
+  },
+  {
+   "id": "s040",
+   "t": 404,
+   "speaker": "Person 20",
+   "text": "Zusammen essen. Vielleicht helfe ich Papa noch beim Kochen, und ja, dann gucken wir noch einen Film oder vielleicht etwas anderes."
+  },
+  {
+   "id": "s041",
+   "t": 418,
+   "speaker": "Interview",
+   "text": "Was habt ihr heute Abend vor?"
+  },
+  {
+   "id": "s042",
+   "t": 421,
+   "speaker": "Person 21",
+   "text": "Noch nichts Großartiges. Kochen. Ich wollte noch einkaufen gehen, und wir wollten auch noch mal an den PC, also PC-Spiele spielen."
+  },
+  {
+   "id": "s043",
+   "t": 448,
+   "speaker": "Person 22",
+   "text": "Ich gehe jetzt nach Hause, dann koche ich mir was Schönes."
+  },
+  {
+   "id": "s044",
+   "t": 453,
+   "speaker": "Person 23",
+   "text": "Ich gehe jetzt auch nach Hause, und dann besucht mich noch eine Freundin."
+  },
+  {
+   "id": "s045",
+   "t": 457,
+   "speaker": "Interview",
+   "text": "Und was würden Sie am liebsten machen, wenn es jetzt Corona nicht gäbe? Was wäre Ihr Wunsch?"
+  },
+  {
+   "id": "s046",
+   "t": 477,
+   "speaker": "Person 24",
+   "text": "Ich würde gerne Menschen lächeln sehen. Ich würde gerne mit Menschen zusammen tanzen, sie umarmen, zusammen schwitzen, feiern, alles, was das Menschsein ausmacht."
+  },
+  {
+   "id": "s047",
+   "t": 489,
+   "speaker": "Person 25",
+   "text": "Das Gleiche, mit mehr Menschen. Ja, was will man mehr?"
+  },
+  {
+   "id": "s048",
+   "t": 501,
+   "speaker": "Person 26",
+   "text": "Ich würde tatsächlich einfach alle meine Freunde zusammen zu einem riesengroßen Essen, zum gemeinsamen Trinken und Tanzen bei uns zu Hause einladen, auf dem Balkon und in der Wohnung."
+  },
+  {
+   "id": "s049",
+   "t": 514,
+   "speaker": "Interview",
+   "text": "Und wenn es Corona gar nicht gäbe, welchen Wunsch würdet ihr euch erfüllen?"
+  },
+  {
+   "id": "s050",
+   "t": 520,
+   "speaker": "Person 27",
+   "text": "Die Abizeit genießen. Wir können als Klasse nicht sehr viel machen. Keine Abifahrt, das fällt leider alles aus. Das ist traurig.",
+   "flag": "unclear",
+   "note": "ASR: 'denn die abi zeit zu genießen gemacht genau wie sein genau zuhört klasse'"
+  },
+  {
+   "id": "s051",
+   "t": 533,
+   "speaker": "Interview",
+   "text": "Das ist sehr traurig."
+  },
+  {
+   "id": "s052",
+   "t": 535,
+   "speaker": "Interview",
+   "text": "Und gäbe es Corona nicht, was würdet ihr dann machen?"
+  },
+  {
+   "id": "s053",
+   "t": 540,
+   "speaker": "Person 28",
+   "text": "Samstagabend? Wahrscheinlich irgendwo in einen Club gehen oder so was. Aber das ist jetzt nicht möglich."
+  },
+  {
+   "id": "s054",
+   "t": 559,
+   "speaker": "Person 29",
+   "text": "Ich glaube, dann würden wir ausgehen. Dann würden wir wahrscheinlich irgendwo essen gehen, ein Glas Wein trinken gehen, vielleicht tanzen gehen. Ja, aber jetzt machen wir alles zu Hause."
+  },
+  {
+   "id": "s055",
+   "t": 578,
+   "speaker": "Person 30",
+   "text": "Ausgehen und trinken und lecker essen gehen, ins Restaurant. Das ist ein schöner Traum."
+  },
+  {
+   "id": "s056",
+   "t": 588,
+   "speaker": "Person 31",
+   "text": "Wahrscheinlich das Gleiche. Oder vielleicht würden wir in eine Bar gehen, trinken gehen, oder eben in einen Club, genau. Vielleicht dann auch anschließend noch in einen Club oder ein Konzert."
+  },
+  {
+   "id": "s057",
+   "t": 599,
+   "speaker": "Interview",
+   "text": "Wie lange warst du schon nicht mehr auf einem Konzert?"
+  },
+  {
+   "id": "s058",
+   "t": 605,
+   "speaker": "Person 31",
+   "text": "Seit zwei Jahren.",
+   "flag": "unclear",
+   "note": "ASR: 'hätte ich ja zwei jahren'"
+  },
+  {
+   "id": "s059",
+   "t": 606,
+   "speaker": "Interview",
+   "text": "Und wenn es Corona nicht gäbe, was würdest du dann machen?"
+  },
+  {
+   "id": "s060",
+   "t": 612,
+   "speaker": "Person 32",
+   "text": "Also mit Freunden treffen, ein bisschen feiern. Also es fehlt mir schon ein bisschen. Aber ich meine, man hat sich schon ganz schön daran gewöhnt, und deshalb ist es halt jetzt die Routine. Ich treffe mich auch schon ein bisschen mit Freunden, also nur in einer kleineren Gruppe, und dann eher draußen spazieren gehen. Und dann halt nur arbeiten."
+  },
+  {
+   "id": "s061",
+   "t": 640,
+   "speaker": "Janusch",
+   "text": "Jetzt seid ihr dran! Jetzt wollen wir von euch wissen: Was macht ihr heute noch? Was sind eure Pläne, und was wären eure Pläne, wenn es Corona nicht gäbe? Damit könnt ihr auch noch den Konjunktiv II üben. Schreibt uns mal auf Deutsch, das ist eine gute Übung für euch!"
+  },
+  {
+   "id": "s062",
+   "t": 658,
+   "speaker": "Janusch",
+   "text": "Wenn ihr mehr üben möchtet mit dem Vokabular von heute, dann werdet unbedingt Mitglied von Easy German. Dann bekommt ihr zu diesem Video und zu allen anderen Videos Transkripte, Vokabeln und interaktive Übungen. Danke fürs Zusehen und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 284,
+   "asr": "übrigens wenn ihr mit dem material von heute … mitglied … easy german",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:44–05:04) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Caption quality: older episode (Corona period) with weak lower-case ASR captions; many answers are shortened or flagged, nothing is invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 25,
+   "asr": "der genau so toll weil gerade das wollte ich euch fragen",
+   "edited": "(omitted)",
+   "reason": "Unclear exchange about a bicycle shortened",
+   "confidence": "low"
+  },
+  {
+   "t": 58,
+   "asr": "ja ich mit acht ja was hast du heute wo einkaufen gehen und dann spaß mit mir haben also ich wie tiere",
+   "edited": "(omitted)",
+   "reason": "Unclear exchange with a child omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 201,
+   "asr": "ich bin mauerpark gegangen",
+   "edited": "ich bin in den Mauerpark gegangen",
+   "reason": "Grammar (preposition added)",
+   "confidence": "high"
+  },
+  {
+   "t": 227,
+   "asr": "wadern der wohnungen finden aus spazierten",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 249,
+   "asr": "von kona",
+   "edited": "wegen Corona",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 395,
+   "asr": "die serie alisa ist modern family",
+   "edited": "die Serie „Modern Family“",
+   "reason": "Series title",
+   "confidence": "high"
+  },
+  {
+   "t": 427,
+   "asr": "eine klausur mir ist zu werden … ingenieur für die wirtschaft",
+   "edited": "(omitted)",
+   "reason": "Unclear exchange about studies omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 461,
+   "asr": "wir haben jetzt ein abend also war ja nix",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 544,
+   "asr": "seit wir 18 hat mich wirklich was gemacht",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 666,
+   "asr": "the german",
+   "edited": "Easy German",
+   "reason": "Name",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "vorhaben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to have planned",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "Was haben Sie heute vor?",
+    "t": 11
+   },
+   "example_new": "Was hast du am Wochenende vor?",
+   "forms": "hat vor – hat vorgehabt",
+   "note": "Recycled from chapters 22, 26 and 42"
+  },
+  {
+   "id": "v02",
+   "de": "verbringen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to spend (time)",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "und dann einen schönen Nachmittag verbringen",
+    "t": 12
+   },
+   "example_new": "Wir verbringen den Abend zu Hause.",
+   "forms": "verbringt – hat verbracht",
+   "note": "Recycled from chapter 24"
+  },
+  {
+   "id": "v03",
+   "de": "gewöhnungsbedürftig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "takes some getting used to",
+   "level": "extra",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ein sehr unsicheres. Gewöhnungsbedürftig.",
+    "t": 43
+   },
+   "example_new": "Der neue Chef ist etwas gewöhnungsbedürftig.",
+   "note": "sich gewöhnen an + Akk."
+  },
+  {
+   "id": "v04",
+   "de": "genießen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to enjoy",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ich möchte gerne das Wochenende genießen.",
+    "t": 90
+   },
+   "example_new": "Genieß die Sonne!",
+   "forms": "genießt – hat genossen",
+   "note": "Recycled from chapter 25"
+  },
+  {
+   "id": "v05",
+   "de": "fleißig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "hard-working, diligent",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "habe bis gestern fleißig gearbeitet",
+    "t": 90
+   },
+   "example_new": "Sie ist eine fleißige Studentin.",
+   "note": "Gegenteil: faul"
+  },
+  {
+   "id": "v06",
+   "de": "Bachelorarbeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bachelorarbeiten",
+   "en": "bachelor's thesis",
+   "level": "core",
+   "group": "Bildung",
+   "example_video": {
+    "text": "erst an meiner Bachelorarbeit gearbeitet",
+    "t": 109
+   },
+   "example_new": "Ich schreibe meine Bachelorarbeit über Bienen."
+  },
+  {
+   "id": "v07",
+   "de": "backen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to bake",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "und dann habe ich selber Brot gebacken",
+    "t": 109
+   },
+   "example_new": "Am Sonntag backe ich einen Kuchen.",
+   "forms": "backt / bäckt – hat gebacken"
+  },
+  {
+   "id": "v08",
+   "de": "begrüßen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to greet, to welcome",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "backen und Leute begrüßen",
+    "t": 139
+   },
+   "example_new": "Der Gastgeber begrüßt die Gäste.",
+   "forms": "begrüßt – hat begrüßt",
+   "note": "die Begrüßung"
+  },
+  {
+   "id": "v09",
+   "de": "frühstücken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to have breakfast",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Ich bin aufgestanden und habe gefrühstückt",
+    "t": 154
+   },
+   "example_new": "Wir frühstücken um acht.",
+   "forms": "frühstückt – hat gefrühstückt"
+  },
+  {
+   "id": "v10",
+   "de": "Spaziergang",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Spaziergänge",
+   "en": "walk, stroll",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "einen langen Spaziergang durch die Stadt gemacht",
+    "t": 167
+   },
+   "example_new": "Lass uns einen Spaziergang machen.",
+   "note": "spazieren gehen"
+  },
+  {
+   "id": "v11",
+   "de": "Heimweg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Heimwege",
+   "en": "way home",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "und jetzt bin ich auf dem Heimweg",
+    "t": 192
+   },
+   "example_new": "Auf dem Heimweg habe ich Brot gekauft."
+  },
+  {
+   "id": "v12",
+   "de": "einkaufen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to shop, to go shopping",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "ich war einkaufen",
+    "t": 243
+   },
+   "example_new": "Ich muss noch einkaufen.",
+   "forms": "kauft ein – hat eingekauft",
+   "note": "einkaufen gehen"
+  },
+  {
+   "id": "v13",
+   "de": "zurzeit",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "at the moment, currently",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Mehr kann man zurzeit wegen Corona leider nicht machen.",
+    "t": 252
+   },
+   "example_new": "Zurzeit arbeite ich von zu Hause.",
+   "note": "= im Moment, momentan"
+  },
+  {
+   "id": "v14",
+   "de": "eingeschränkt",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "restricted",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Da sind wir im Moment etwas eingeschränkt.",
+    "t": 310
+   },
+   "example_new": "Der Verkehr ist eingeschränkt.",
+   "note": "Recycled from chapter 24"
+  },
+  {
+   "id": "v15",
+   "de": "es sich gemütlich machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make oneself comfortable",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "wir werden es uns etwas gemütlich machen",
+    "t": 310
+   },
+   "example_new": "Heute machen wir es uns auf dem Sofa gemütlich.",
+   "note": "Recycled from chapter 24"
+  },
+  {
+   "id": "v16",
+   "de": "erleben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to experience",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "was wir in den vergangenen Tagen erlebt haben",
+    "t": 310
+   },
+   "example_new": "Im Urlaub haben wir viel erlebt.",
+   "forms": "erlebt – hat erlebt",
+   "note": "das Erlebnis"
+  },
+  {
+   "id": "v17",
+   "de": "vergangen",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "past, last",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "in den vergangenen Tagen",
+    "t": 310
+   },
+   "example_new": "In der vergangenen Woche war ich krank.",
+   "note": "die Vergangenheit"
+  },
+  {
+   "id": "v18",
+   "de": "basteln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to make (crafts), to tinker",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Collagen basteln",
+    "t": 335
+   },
+   "example_new": "Die Kinder basteln Weihnachtssterne.",
+   "forms": "bastelt – hat gebastelt"
+  },
+  {
+   "id": "v19",
+   "de": "sich verabreden",
+   "pos": "Verb, refl.",
+   "article": null,
+   "plural": null,
+   "en": "to arrange to meet",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "mit einer anderen Person verabredet",
+    "t": 335
+   },
+   "example_new": "Ich habe mich mit Anna zum Kino verabredet.",
+   "forms": "verabredet sich – hat sich verabredet",
+   "note": "die Verabredung; verabredet sein"
+  },
+  {
+   "id": "v20",
+   "de": "sein Bestes geben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to do one's best",
+   "level": "expression",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "Wir geben unser Bestes.",
+    "t": 352
+   },
+   "example_new": "Ich gebe mein Bestes!"
+  },
+  {
+   "id": "v21",
+   "de": "großartig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "great, special",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Noch nichts Großartiges.",
+    "t": 421
+   },
+   "example_new": "Das war ein großartiger Abend."
+  },
+  {
+   "id": "v22",
+   "de": "umarmen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to hug",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "sie umarmen, zusammen schwitzen, feiern",
+    "t": 477
+   },
+   "example_new": "Sie umarmt ihre Mutter.",
+   "forms": "umarmt – hat umarmt",
+   "note": "die Umarmung"
+  },
+  {
+   "id": "v23",
+   "de": "ausmachen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to make up, to constitute; to switch off",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "alles, was das Menschsein ausmacht",
+    "t": 477
+   },
+   "example_new": "Was macht eine gute Freundschaft aus?",
+   "forms": "macht aus – hat ausgemacht",
+   "note": "also: Mach das Licht aus!"
+  },
+  {
+   "id": "v24",
+   "de": "ausfallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be cancelled",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "das fällt leider alles aus",
+    "t": 520
+   },
+   "example_new": "Der Unterricht fällt heute aus.",
+   "forms": "fällt aus – ist ausgefallen"
+  },
+  {
+   "id": "v25",
+   "de": "ausgehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to go out",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ich glaube, dann würden wir ausgehen.",
+    "t": 559
+   },
+   "example_new": "Am Samstag gehen wir aus.",
+   "forms": "geht aus – ist ausgegangen"
+  },
+  {
+   "id": "v26",
+   "de": "anschließend",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "afterwards",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Vielleicht dann auch anschließend noch in einen Club",
+    "t": 588
+   },
+   "example_new": "Wir essen und gehen anschließend ins Kino.",
+   "note": "= danach"
+  },
+  {
+   "id": "v27",
+   "de": "fehlen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to be missing; to miss",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Also es fehlt mir schon ein bisschen.",
+    "t": 612
+   },
+   "example_new": "Du fehlst mir!",
+   "forms": "fehlt – hat gefehlt",
+   "note": "Mir fehlt … = I miss …"
+  },
+  {
+   "id": "v28",
+   "de": "sich gewöhnen an",
+   "pos": "Verb, refl. + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to get used to",
+   "level": "core",
+   "group": "Gewohnheiten",
+   "example_video": {
+    "text": "man hat sich schon ganz schön daran gewöhnt",
+    "t": 612
+   },
+   "example_new": "Ich habe mich an das Wetter gewöhnt.",
+   "forms": "gewöhnt sich – hat sich gewöhnt"
+  }
+ ],
+ "vocab_map": {
+  "title": "Mein Tag",
+  "groups": [
+   {
+    "label": "Was ich gemacht habe",
+    "items": [
+     "frühstücken",
+     "backen",
+     "einkaufen",
+     "der Spaziergang",
+     "der Heimweg",
+     "begrüßen",
+     "die Bachelorarbeit",
+     "fleißig",
+     "erleben"
+    ]
+   },
+   {
+    "label": "Pläne",
+    "items": [
+     "vorhaben",
+     "verbringen",
+     "sich verabreden",
+     "basteln",
+     "es sich gemütlich machen",
+     "ausgehen",
+     "anschließend",
+     "großartig"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "zurzeit",
+     "vergangen",
+     "eingeschränkt",
+     "ausfallen"
+    ]
+   },
+   {
+    "label": "Wünsche und Gefühle",
+    "items": [
+     "genießen",
+     "umarmen",
+     "ausmachen",
+     "fehlen",
+     "sich gewöhnen an",
+     "gewöhnungsbedürftig",
+     "sein Bestes geben"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "Review: telling your day in the Perfekt",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. Telling your day in order: Perfekt with haben for most verbs, sein for movement and change (aufstehen, gehen, rausgehen). With sein and haben, the Präteritum is normal even in speech: Ich war einkaufen / spazieren.",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich bin um sieben aufgestanden und habe Kaffee getrunken.",
+    "Dann bin ich in den Park gegangen.",
+    "Am Nachmittag war ich einkaufen."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich bin heute Morgen aufgestanden, habe gefrühstückt, habe dann eine Stunde Workout gemacht",
+     "t": 192
+    },
+    {
+     "text": "und dann habe ich selber Brot gebacken",
+     "t": 109
+    },
+    {
+     "text": "Ich habe heute Sport gemacht, ich war einkaufen",
+     "t": 243
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Reihenfolge: erst, dann, danach, anschließend, zum Schluss",
+   "title_en": "Sequencing words: erst (mal), dann, danach, anschließend",
+   "level_note": null,
+   "explanation": "To tell events in order, German uses time adverbs: erst / zuerst / erst mal (first), dann (then), danach (after that), anschließend (afterwards, slightly more formal), später (later), zum Schluss / am Ende (finally). When they stand in position 1, the verb follows immediately: Dann bin ich in den Park gegangen. Danach haben wir gegessen.",
+   "table": {
+    "head": [
+     "Wort",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "zuerst / erst (mal)",
+      "first",
+      "Erst mal habe ich geschlafen."
+     ],
+     [
+      "dann",
+      "then",
+      "Dann bin ich spazieren gegangen."
+     ],
+     [
+      "danach",
+      "after that",
+      "Danach haben wir gekocht."
+     ],
+     [
+      "anschließend",
+      "afterwards",
+      "Anschließend gehen wir in einen Club."
+     ],
+     [
+      "zum Schluss",
+      "finally",
+      "Zum Schluss haben wir einen Film geschaut."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Erst mal geschlafen, dann so alles Mögliche in der Wohnung",
+     "t": 184
+    },
+    {
+     "text": "Dann hat mich ein Freund angerufen, und ich bin in den Mauerpark gegangen.",
+     "t": 192
+    },
+    {
+     "text": "Vielleicht dann auch anschließend noch in einen Club oder ein Konzert.",
+     "t": 588
+    }
+   ],
+   "examples_new": [
+    "Zuerst habe ich gefrühstückt, dann habe ich gearbeitet.",
+    "Danach sind wir ins Kino gegangen.",
+    "Zum Schluss haben wir noch Eis gegessen."
+   ],
+   "pitfall": "Inversion! After dann / danach in position 1, the verb comes next: Dann bin ich gegangen – NOT *Dann ich bin gegangen*. danach is an adverb; nachdem is a conjunction (verb at the end).",
+   "quick_check": [
+    {
+     "q": "Zuerst habe ich gegessen, dann ___ ich spazieren gegangen.",
+     "a": "bin"
+    },
+    {
+     "q": "Wir essen und gehen ___ ins Kino. (afterwards)",
+     "a": "anschließend"
+    },
+    {
+     "q": "___ mal habe ich geschlafen. (first)",
+     "a": "Erst"
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "Review: Was würdest du machen, wenn es … nicht gäbe?",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …? The video's question pattern: Was würdest du machen, wenn es … nicht gäbe? gäbe = Konjunktiv II of es gibt. Without wenn, the verb comes first: Gäbe es Corona nicht, …",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich Zeit hätte, würde ich ein Konzert besuchen.",
+    "Gäbe es keine Regeln, würden wir alle tanzen.",
+    "Wenn das Wetter schön wäre, würde ich im See baden."
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "was würden Sie am liebsten machen, wenn es jetzt Corona nicht gäbe?",
+     "t": 457
+    },
+    {
+     "text": "Ich würde gerne mit Menschen zusammen tanzen",
+     "t": 477
+    },
+    {
+     "text": "Ich glaube, dann würden wir ausgehen.",
+     "t": 559
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Perfekt im gesprochenen Deutsch",
+  "explanation": "In fast spoken German, habe is often shortened to hab' and ich habe becomes ich hab': Ich hab' gefrühstückt. The ge- of the participle is unstressed [ɡə]; the stress is on the stem: geFRÜHstückt, geBAcken, geGANgen. Many Germans also drop the final -t in ist before consonants in fast speech.",
+  "items": [
+   {
+    "de": "Ich hab' gefrühstückt.",
+    "note": "ge-FRÜH-stückt"
+   },
+   {
+    "de": "Ich bin aufgestanden.",
+    "note": "AUF-ge-stan-den"
+   },
+   {
+    "de": "Wir haben Brot gebacken.",
+    "note": "ge-BA-cken"
+   }
+  ],
+  "task": "Erzählen Sie in vier Sätzen Ihren Vormittag im Perfekt – schnell und natürlich."
+ },
+ "real_life": [
+  {
+   "title": "Am Telefon",
+   "context": "Zwei Freundinnen am Samstagnachmittag. / Two friends on Saturday afternoon.",
+   "lines": [
+    {
+     "speaker": "Eva",
+     "text": "Na, was hast du heute schon gemacht?"
+    },
+    {
+     "speaker": "Rana",
+     "text": "Erst mal lange geschlafen, dann habe ich gefrühstückt und danach Brot gebacken."
+    },
+    {
+     "speaker": "Eva",
+     "text": "Lecker! Und was hast du heute Abend vor?"
+    },
+    {
+     "speaker": "Rana",
+     "text": "Noch nichts Großartiges. Hast du Lust, vorbeizukommen? Wir könnten kochen und anschließend einen Film schauen."
+    },
+    {
+     "speaker": "Eva",
+     "text": "Super Idee! Ich bringe Wein mit."
+    }
+   ]
+  },
+  {
+   "title": "Ein Wunsch",
+   "context": "Zwei Kollegen in der Pause. / Two colleagues on a break.",
+   "lines": [
+    {
+     "speaker": "Paul",
+     "text": "Wenn ich heute frei hätte, würde ich an den See fahren."
+    },
+    {
+     "speaker": "Ali",
+     "text": "Und ich würde den ganzen Tag im Park liegen und die Sonne genießen."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Mir fehlt der Urlaub so sehr."
+    },
+    {
+     "speaker": "Ali",
+     "text": "Nur noch zwei Wochen. Dann geben wir hier unser Bestes und fahren weg!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Alltag",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "vorhaben",
+     "to have planned"
+    ],
+    [
+     "genießen",
+     "to enjoy"
+    ],
+    [
+     "frühstücken",
+     "to have breakfast"
+    ],
+    [
+     "der Heimweg",
+     "way home"
+    ],
+    [
+     "sich verabreden",
+     "to arrange to meet"
+    ],
+    [
+     "ausfallen",
+     "to be cancelled"
+    ],
+    [
+     "umarmen",
+     "to hug"
+    ],
+    [
+     "anschließend",
+     "afterwards"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was haben sie gemacht?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was möchte Person 1 kaufen?",
+     "options": [
+      "einen guten Wein",
+      "ein Fahrrad",
+      "Blumen"
+     ],
+     "answer": 0,
+     "explain": "„… einen guten Wein kaufen …“",
+     "t": 12
+    },
+    {
+     "q": "Was macht Person 4 heute?",
+     "options": [
+      "Sie genießt ihr freies Wochenende.",
+      "Sie arbeitet.",
+      "Sie zieht um."
+     ],
+     "answer": 0,
+     "explain": "„Ich habe frei … jetzt gehe ich spazieren.“",
+     "t": 90
+    },
+    {
+     "q": "Welchen Sport macht Person 13?",
+     "options": [
+      "Home-Workouts",
+      "Fußball",
+      "Schwimmen"
+     ],
+     "answer": 0,
+     "explain": "„Home-Workouts, genau.“",
+     "t": 252
+    },
+    {
+     "q": "Was würde Person 26 ohne Corona machen?",
+     "options": [
+      "alle Freunde zu einem großen Essen einladen",
+      "eine Weltreise machen",
+      "mehr arbeiten"
+     ],
+     "answer": 0,
+     "explain": "„… alle meine Freunde zusammen zu einem riesengroßen Essen …“",
+     "t": 501
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 14 hat heute viel gemacht.",
+     "answer": false,
+     "explain": "„Nix.“",
+     "t": 260
+    },
+    {
+     "q": "Person 15 hat den Partner die Woche nicht gesehen.",
+     "answer": true,
+     "explain": "„Wir haben uns die Woche nicht gesehen …“",
+     "t": 310
+    },
+    {
+     "q": "Person 16 isst heute Abend Pizza.",
+     "answer": false,
+     "explain": "Sie essen Sushi.",
+     "t": 335
+    },
+    {
+     "q": "Person 32 hat sich an die Situation gewöhnt.",
+     "answer": true,
+     "explain": "„… man hat sich schon ganz schön daran gewöhnt …“",
+     "t": 612
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Perfekt",
+   "instruction_de": "Ergänzen Sie habe oder bin.",
+   "instruction_en": "Fill in habe or bin.",
+   "items": [
+    {
+     "q": "Ich ___ heute Morgen aufgestanden.",
+     "answers": [
+      "bin"
+     ],
+     "explain": "aufstehen → sein."
+    },
+    {
+     "q": "Dann ___ ich gefrühstückt.",
+     "answers": [
+      "habe"
+     ],
+     "explain": "frühstücken → haben."
+    },
+    {
+     "q": "Danach ___ ich in den Park gegangen.",
+     "answers": [
+      "bin"
+     ],
+     "explain": "gehen → sein."
+    },
+    {
+     "q": "Am Abend ___ ich Brot gebacken.",
+     "answers": [
+      "habe"
+     ],
+     "explain": "backen → haben."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reihenfolge",
+   "instruction_de": "Ergänzen Sie Erst, dann, danach oder anschließend.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ mal habe ich geschlafen.",
+     "answers": [
+      "Erst"
+     ],
+     "explain": "first."
+    },
+    {
+     "q": "Ich habe gefrühstückt, ___ habe ich gearbeitet.",
+     "answers": [
+      "dann",
+      "danach"
+     ],
+     "explain": "then / after that."
+    },
+    {
+     "q": "Wir essen und gehen ___ in einen Club.",
+     "answers": [
+      "anschließend",
+      "danach",
+      "dann"
+     ],
+     "explain": "afterwards."
+    },
+    {
+     "q": "Dann ___ mich ein Freund angerufen. (haben)",
+     "answers": [
+      "hat"
+     ],
+     "explain": "Inversion: Verb nach dann."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wünsche",
+   "instruction_de": "Ergänzen Sie würde, würden, gäbe oder hätte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Was würden Sie machen, wenn es Corona nicht ___?",
+     "answers": [
+      "gäbe"
+     ],
+     "explain": "es gibt → es gäbe."
+    },
+    {
+     "q": "Ich ___ gerne mit Menschen tanzen.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "ich würde."
+    },
+    {
+     "q": "Dann ___ wir ausgehen.",
+     "answers": [
+      "würden"
+     ],
+     "explain": "wir würden."
+    },
+    {
+     "q": "Wenn ich frei ___, würde ich an den See fahren.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "haben → hätte."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "Was",
+      "heute",
+      "Sie",
+      "haben",
+      "vor?"
+     ],
+     "answer": "Was haben Sie heute vor?",
+     "alt": []
+    },
+    {
+     "words": [
+      "bin",
+      "Dann",
+      "in den Park",
+      "ich",
+      "gegangen."
+     ],
+     "answer": "Dann bin ich in den Park gegangen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gemütlich.",
+      "Wir",
+      "es uns",
+      "machen"
+     ],
+     "answer": "Wir machen es uns gemütlich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mir",
+      "Das",
+      "ein bisschen.",
+      "fehlt"
+     ],
+     "answer": "Das fehlt mir ein bisschen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Gewöhnungsbedürftig“",
+     "options": [
+      "Man muss sich erst daran gewöhnen.",
+      "Es ist sehr bequem.",
+      "Es ist gefährlich."
+     ],
+     "answer": 0,
+     "explain": "= ungewohnt am Anfang.",
+     "t": 43
+    },
+    {
+     "q": "„Noch nichts Großartiges.“",
+     "options": [
+      "Nichts Besonderes.",
+      "Etwas sehr Tolles.",
+      "Etwas Großes."
+     ],
+     "answer": 0,
+     "explain": "= nichts Spezielles.",
+     "t": 421
+    },
+    {
+     "q": "„Das fällt leider alles aus.“",
+     "options": [
+      "Es findet nicht statt.",
+      "Es geht kaputt.",
+      "Es wird teurer."
+     ],
+     "answer": 0,
+     "explain": "ausfallen = nicht stattfinden.",
+     "t": 520
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Tag und mein Traum",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was haben Sie heute gemacht (Perfekt, mit erst/dann/danach)? Was haben Sie heute Abend vor? Was würden Sie am liebsten machen, wenn Sie frei hätten?",
+   "instruction_en": "Write 80–100 words about your day, your plans and a wish.",
+   "items": [
+    {
+     "q": "heute – heute Abend – Wunsch"
+    }
+   ],
+   "model": "Heute bin ich erst um neun aufgestanden, weil Samstag ist. Zuerst habe ich in Ruhe gefrühstückt, dann bin ich mit meiner Schwester einkaufen gegangen. Danach haben wir zusammen Brot gebacken – es war ein bisschen gewöhnungsbedürftig, aber lecker! Heute Abend habe ich mich mit zwei Freunden verabredet. Wir kochen zusammen und schauen anschließend einen Film. Wenn ich eine Woche frei hätte, würde ich ans Meer fahren und jeden Tag am Strand liegen. Das Meer fehlt mir sehr, weil ich in einer großen Stadt wohne."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie Janusch' Umfrage: Drei Fragen an drei Personen. / Do Janusch's survey.",
+  "prep": [
+   "Frage 1: Was hast du heute gemacht?",
+   "Frage 2: Was hast du heute Abend vor?",
+   "Frage 3: Was würdest du machen, wenn du einen Tag ganz frei hättest?"
+  ],
+  "starters": [
+   "Was hast du heute schon gemacht?",
+   "Erst mal …, dann …, danach …",
+   "Was hast du heute Abend vor?",
+   "Was würdest du machen, wenn …?",
+   "Ich würde gerne …"
+  ],
+  "checklist": [
+   "I used the Perfekt with haben and sein.",
+   "I used erst/dann/danach.",
+   "I used Konjunktiv II for a wish.",
+   "I asked follow-up questions."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Perfekt von „aufstehen“?",
+    "a": "ich bin aufgestanden"
+   },
+   {
+    "q": "Dann ___ ich gegangen. (sein)",
+    "a": "bin"
+   },
+   {
+    "q": "Konjunktiv II von „es gibt“?",
+    "a": "es gäbe"
+   },
+   {
+    "q": "Was bedeutet „anschließend“?",
+    "a": "danach"
+   },
+   {
+    "q": "Was hast du heute Abend ___?",
+    "a": "vor"
+   },
+   {
+    "q": "Was bedeutet „ausfallen“?",
+    "a": "nicht stattfinden"
+   },
+   {
+    "q": "„Du fehlst mir“ bedeutet …",
+    "a": "I miss you"
+   }
+  ],
+  "can_do": [
+   "I can tell my day in the Perfekt.",
+   "I can order events with erst, dann, danach.",
+   "I can talk about my plans.",
+   "I can express wishes with Konjunktiv II."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Erzählen Sie: Was haben Sie heute gemacht?",
+   "Was haben Sie heute Abend vor?",
+   "Was würden Sie machen, wenn Sie einen Tag ganz frei hätten?",
+   "Was hat Ihnen in der Corona-Zeit am meisten gefehlt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Berlin in der Pandemie",
+  "text": "During the Corona pandemic (2020–2022), Berlin's famous nightlife came to a standstill: clubs were closed for many months, restaurants and bars repeatedly shut down, and there were contact restrictions on how many people could meet. Berliners moved their social life outdoors – into parks like the Mauerpark or Tempelhofer Feld, onto balconies and along the canals. School leavers lost their traditional 'Abifahrt' (graduation trip) and Abi balls. Many people discovered new hobbies like baking bread, home workouts and long walks – activities you hear about in this video."
+ }
+}
