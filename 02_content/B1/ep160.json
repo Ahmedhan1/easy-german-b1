@@ -1,0 +1,1813 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 160,
+ "video_id": "Xc0l4MaBTEY",
+ "video_title": "We Asked Berliners What They Pay for Rent | Easy German 513",
+ "duration_s": 793,
+ "title_de": "Was zahlen Berliner für Miete?",
+ "title_en": "We asked Berliners what they pay for rent",
+ "hook": "560 warm, 900 kalt, 1300 with parking – Manuel asks Berliners about their rent, how they found their flats, landlords and what politics should do. Plus: Warmmiete vs. Kaltmiete explained.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich sage, wie viel Miete ich zahle und wie groß meine Wohnung ist.",
+   "en": "I say how much rent I pay and how big my flat is."
+  },
+  {
+   "de": "Ich verstehe Warmmiete, Kaltmiete und Nebenkosten.",
+   "en": "I understand Warmmiete, Kaltmiete and Nebenkosten."
+  },
+  {
+   "de": "Ich beschreibe die Wohnungssuche.",
+   "en": "I describe looking for a flat."
+  },
+  {
+   "de": "Ich spreche über unreale Situationen in der Vergangenheit.",
+   "en": "I talk about unreal past situations."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Wohnen sprechen",
+   "Preise vergleichen",
+   "Lösungen vorschlagen"
+  ],
+  "wortschatz": [
+   "Wohnen",
+   "Geld",
+   "Verträge"
+  ],
+  "grammatik": [
+   "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "Über Miete und Wohnung sprechen"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Wohnungssuche in Deutschland",
+  "film": "We Asked Berliners What They Pay for Rent"
+ },
+ "meet_episode": {
+  "intro": "Manuel asks people in Berlin how high their rent is, how they found their flats and how they see the housing situation.",
+  "speakers": [
+   {
+    "name": "Manuel",
+    "role": "Easy German"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "How much is rent in your city?",
+   "How did you find your flat?",
+   "How much of your income goes on rent?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What does Manuel want to know?",
+     "options": [
+      "Rent and how people found their flats",
+      "Favourite districts",
+      "Furniture"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do most people describe the housing situation?",
+     "options": [
+      "Terrible",
+      "Easy",
+      "Getting better"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What two terms must you know when flat hunting?",
+     "options": [
+      "Warmmiete and Kaltmiete",
+      "Kaution and Makler",
+      "WG and Zimmer"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does the 1300-euro rent include?",
+     "options": [
+      "A parking space",
+      "Furniture",
+      "Internet"
+     ],
+     "answer": 0,
+     "t": 63
+    },
+    {
+     "q": "What does the owner of a flat pay?",
+     "options": [
+      "Hausgeld",
+      "Kaltmiete",
+      "Nothing"
+     ],
+     "answer": 0,
+     "t": 93
+    },
+    {
+     "q": "How long did one woman search on a property website?",
+     "options": [
+      "One and a half years",
+      "Two weeks",
+      "Five years"
+     ],
+     "answer": 0,
+     "t": 265
+    },
+    {
+     "q": "How much of the salary should rent be, according to the old rule?",
+     "options": [
+      "Maximum one third",
+      "Half",
+      "A quarter"
+     ],
+     "answer": 0,
+     "t": 443
+    },
+    {
+     "q": "Which city is given as a model?",
+     "options": [
+      "Vienna",
+      "Paris",
+      "London"
+     ],
+     "answer": 0,
+     "t": 654
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Manuel",
+   "text": "Solche schönen Wohnungen gibt es in Berlin. Aber wie teuer sind sie? Ich werde heute mal hier in Berlin die Leute fragen, wie hoch ihre Miete ist und wie sie ihre Wohnung gefunden haben. Los geht's! Wie hoch ist eure Miete?"
+  },
+  {
+   "id": "s002",
+   "t": 18,
+   "speaker": "Passant/in",
+   "text": "560 Euro."
+  },
+  {
+   "id": "s003",
+   "t": 19,
+   "speaker": "Manuel",
+   "text": "Warm oder kalt?"
+  },
+  {
+   "id": "s004",
+   "t": 21,
+   "speaker": "Passant/in",
+   "text": "Warm, für ein Zimmer."
+  },
+  {
+   "id": "s005",
+   "t": 25,
+   "speaker": "Manuel",
+   "text": "Wie groß ist das?"
+  },
+  {
+   "id": "s006",
+   "t": 27,
+   "speaker": "Passant/in",
+   "text": "Weiß ich nicht, 20 Quadratmeter.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 35,
+   "speaker": "Passant/in",
+   "text": "900 Euro kalt."
+  },
+  {
+   "id": "s008",
+   "t": 39,
+   "speaker": "Passant/in",
+   "text": "760 Euro."
+  },
+  {
+   "id": "s009",
+   "t": 39,
+   "speaker": "Manuel",
+   "text": "Für was für eine Wohnung? Wie groß, und wo liegt sie?"
+  },
+  {
+   "id": "s010",
+   "t": 43,
+   "speaker": "Passant/in",
+   "text": "50 Quadratmeter, an der Kreuzberger Straße.",
+   "flag": "unclear",
+   "note": "Street name unclear"
+  },
+  {
+   "id": "s011",
+   "t": 46,
+   "speaker": "Passant/in",
+   "text": "500."
+  },
+  {
+   "id": "s012",
+   "t": 46,
+   "speaker": "Manuel",
+   "text": "Für was für eine Wohnung oder was für ein Zimmer?"
+  },
+  {
+   "id": "s013",
+   "t": 50,
+   "speaker": "Passant/in",
+   "text": "Für ein ziemlich großes Zimmer, aber ich habe zwei Mitbewohnerinnen. In Kreuzberg."
+  },
+  {
+   "id": "s014",
+   "t": 55,
+   "speaker": "Passant/in",
+   "text": "1300 Euro."
+  },
+  {
+   "id": "s015",
+   "t": 56,
+   "speaker": "Manuel",
+   "text": "Ulala! Wie groß ist die Wohnung, und wo ist die?"
+  },
+  {
+   "id": "s016",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "85 Quadratmeter in Lichtenrade."
+  },
+  {
+   "id": "s017",
+   "t": 61,
+   "speaker": "Manuel",
+   "text": "Und ist das Warm- oder Kaltmiete?"
+  },
+  {
+   "id": "s018",
+   "t": 63,
+   "speaker": "Passant/in",
+   "text": "Das ist komplett, mit Parkplatz."
+  },
+  {
+   "id": "s019",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Über 1000 Euro."
+  },
+  {
+   "id": "s020",
+   "t": 67,
+   "speaker": "Manuel",
+   "text": "Für was für eine Wohnung? Wie groß, und wo ist sie?"
+  },
+  {
+   "id": "s021",
+   "t": 72,
+   "speaker": "Passant/in",
+   "text": "Hier im Viertel, für fast 120 Quadratmeter."
+  },
+  {
+   "id": "s022",
+   "t": 76,
+   "speaker": "Manuel",
+   "text": "Das geht ja noch."
+  },
+  {
+   "id": "s023",
+   "t": 79,
+   "speaker": "Passant/in",
+   "text": "Ich wohne schon lange hier. Ich bin hier geboren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 82,
+   "speaker": "Passant/in",
+   "text": "340 Euro für eine Einzimmerwohnung, 20 Quadratmeter."
+  },
+  {
+   "id": "s025",
+   "t": 85,
+   "speaker": "Manuel",
+   "text": "Oh, es gibt Wohnungen, die sind nur 20 Quadratmeter! Und beschreib mir die Wohnung: Wo ist die?"
+  },
+  {
+   "id": "s026",
+   "t": 93,
+   "speaker": "Passant/in",
+   "text": "Im Wedding."
+  },
+  {
+   "id": "s027",
+   "t": 93,
+   "speaker": "Passant/in",
+   "text": "Meine Miete ist denkbar gering, weil ich nur Hausgeld bezahle. Das bedeutet, ich wohne in einer Eigentumswohnung. Und das ist dann 150 Euro."
+  },
+  {
+   "id": "s028",
+   "t": 102,
+   "speaker": "Manuel",
+   "text": "Das ist sozusagen der Kredit, den du abbezahlst?"
+  },
+  {
+   "id": "s029",
+   "t": 104,
+   "speaker": "Passant/in",
+   "text": "Nein, das ist eben für die gesamten Kosten, die anfallen, wenn man eine Wohnung besitzt."
+  },
+  {
+   "id": "s030",
+   "t": 114,
+   "speaker": "Passant/in",
+   "text": "Also ich zahle anteilig 750, und insgesamt ist die über 1500 Euro warm."
+  },
+  {
+   "id": "s031",
+   "t": 119,
+   "speaker": "Manuel",
+   "text": "Für was für eine Wohnung? Wie groß und wo?"
+  },
+  {
+   "id": "s032",
+   "t": 123,
+   "speaker": "Passant/in",
+   "text": "Drei Zimmer in Spandau und knapp 70 Quadratmeter."
+  },
+  {
+   "id": "s033",
+   "t": 127,
+   "speaker": "Passant/in",
+   "text": "Manuel, du hier! Wie hoch ist deine Miete?",
+   "flag": "unclear",
+   "note": "A colleague asks Manuel"
+  },
+  {
+   "id": "s034",
+   "t": 133,
+   "speaker": "Manuel",
+   "text": "Meine Miete: 560 warm, für eine Einraumwohnung in Friedrichshain, am Boxhagener Platz, 36 Quadratmeter. Relativ runtergekommen, also da müsste man mal neuen Boden reinmachen, eine neue Küche.",
+   "flag": "unclear",
+   "note": "Speaker attribution uncertain"
+  },
+  {
+   "id": "s035",
+   "t": 159,
+   "speaker": "Passant/in",
+   "text": "Ich habe knapp 35 Quadratmeter, ein Zimmer, ohne Balkon, nicht isoliert, mit Ofenheizung noch und Elektroheizung, und zahle 480 Euro kalt."
+  },
+  {
+   "id": "s036",
+   "t": 166,
+   "speaker": "Manuel",
+   "text": "Wenn ihr in Deutschland eine Wohnung sucht, dann kommt ihr um zwei Begriffe nicht herum, und das sind die Warmmiete und die Kaltmiete. Die Kaltmiete, das ist der reine Preis für die Wohnung, und dazu kommen noch die Nebenkosten. Nebenkosten sind zum Beispiel so Sachen wie Heizung, Aufzug, Gebäudeversicherung, Müllabfuhr und einiges mehr. Und diese beiden Dinge zusammen, Kaltmiete plus Nebenkosten, das ist dann die Warmmiete."
+  },
+  {
+   "id": "s037",
+   "t": 196,
+   "speaker": "Manuel",
+   "text": "Aber Vorsicht: In der Warmmiete ist auch nicht alles enthalten. Zum Beispiel müsst ihr euch dann noch selbst um Internet und Strom kümmern, und in manchen Fällen, wie zum Beispiel in meiner Wohnung, müsst ihr auch selbst noch einen Gasvertrag abschließen. Bei mir ist tatsächlich in der Warmmiete das warme Wasser und die Heizung nämlich noch nicht mit drin. Ihr müsst also genau nachfragen und genau in den Vertrag schauen, was in den Nebenkosten enthalten ist."
+  },
+  {
+   "id": "s038",
+   "t": 222,
+   "speaker": "Manuel",
+   "text": "Wie habt ihr eure Wohnung beziehungsweise euer WG-Zimmer gefunden?"
+  },
+  {
+   "id": "s039",
+   "t": 227,
+   "speaker": "Passant/in",
+   "text": "Durch einen Arbeitskollegen, durch Connection. Der Kollege hat für die Person, mit der ich zusammenwohne, einen Mitbewohner gesucht, und dann war ich da.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 237,
+   "speaker": "Passant/in",
+   "text": "Wenn man es anders probiert, geht das hier gar nicht. Also Wartelisten von, weiß nicht, 30 Leuten vor dir.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 246,
+   "speaker": "Passant/in",
+   "text": "Ich habe diese Wohnung gefunden, indem ich mich bei der Hausverwaltung damals gemeldet habe. Und damals waren die großen Immobilienportale noch nicht so groß, also da gab es noch Hausverwaltungen, die die Wohnungen auf ihrer Internetseite hatten."
+  },
+  {
+   "id": "s042",
+   "t": 261,
+   "speaker": "Manuel",
+   "text": "Und wie hast du diese Wohnung gefunden?"
+  },
+  {
+   "id": "s043",
+   "t": 265,
+   "speaker": "Passant/in",
+   "text": "Über Kleinanzeigen, tatsächlich. Ich habe anderthalb Jahre auf einem Immobilienportal gesucht und jeden Monat 30 Euro bezahlt. Dann habe ich schon aufgegeben, und dann habe ich die Wohnung über Kleinanzeigen gefunden.",
+   "flag": "unclear",
+   "note": "Platform names generalised"
+  },
+  {
+   "id": "s044",
+   "t": 282,
+   "speaker": "Passant/in",
+   "text": "Ach, überall habe ich geguckt. Aber eben, wenn du alleinstehend bist, ist es schwierig, eine Wohnung zu finden, wenn du nicht vielleicht zwei Drittel oder 50 Prozent deines Gehalts ausgeben willst."
+  },
+  {
+   "id": "s045",
+   "t": 293,
+   "speaker": "Passant/in",
+   "text": "Durch Freunde."
+  },
+  {
+   "id": "s046",
+   "t": 380,
+   "speaker": "Manuel",
+   "text": "Wie würdest du die Wohnungslage in Berlin generell beschreiben?"
+  },
+  {
+   "id": "s047",
+   "t": 383,
+   "speaker": "Passant/in",
+   "text": "Schrecklich."
+  },
+  {
+   "id": "s048",
+   "t": 384,
+   "speaker": "Passant/in",
+   "text": "Furchtbar."
+  },
+  {
+   "id": "s049",
+   "t": 384,
+   "speaker": "Passant/in",
+   "text": "Es ist furchtbar. Also du kriegst nicht mal einen Besichtigungstermin, teilweise über Monate. Und ich habe auch von Leuten gehört, die wirklich gutes Geld verdienen, die seit zwei, drei Jahren von Übergangswohnung zu Übergangswohnung ziehen, weil einfach nichts klappt."
+  },
+  {
+   "id": "s050",
+   "t": 407,
+   "speaker": "Passant/in",
+   "text": "Ich habe schon in München gewohnt und in Stuttgart, und die Wohnungslage ist da auch immer schwierig, aber Berlin ist noch mal krasser."
+  },
+  {
+   "id": "s051",
+   "t": 413,
+   "speaker": "Passant/in",
+   "text": "Berlin hat aufgeschlossen zu den großen Metropolen, zu Hamburg und so weiter. Also die Preise sind jetzt vergleichbar hoch in Berlin wie in Hamburg, sowohl Immobilienpreise als auch Mietpreise."
+  },
+  {
+   "id": "s052",
+   "t": 425,
+   "speaker": "Manuel",
+   "text": "Ihr kommt aus Hamburg, seid jetzt in Berlin. Könnt ihr das ein bisschen vergleichen? Wie ist die Wohnungslage in Hamburg versus Berlin?"
+  },
+  {
+   "id": "s053",
+   "t": 432,
+   "speaker": "Passant/in",
+   "text": "Ich habe jetzt gelesen, dass in Hamburg die Preise gerade sinken. Ich glaube, Berlin ist teurer."
+  },
+  {
+   "id": "s054",
+   "t": 439,
+   "speaker": "Manuel",
+   "text": "Wie hoch ist die Miete im Verhältnis zu deinem Gehalt?"
+  },
+  {
+   "id": "s055",
+   "t": 443,
+   "speaker": "Passant/in",
+   "text": "Ziemlich genau die Hälfte. Früher hat man mal gesagt, maximal ein Drittel sollte man für die Miete bezahlen."
+  },
+  {
+   "id": "s056",
+   "t": 452,
+   "speaker": "Passant/in",
+   "text": "Ich habe auch noch meine Verlobte und unser Kind, und sie hat auch ein Einkommen. Das heißt, die Hälfte von meinem Einkommen ungefähr, also ein Drittel von unserem gemeinsamen."
+  },
+  {
+   "id": "s057",
+   "t": 467,
+   "speaker": "Passant/in",
+   "text": "Knapp unter einem Drittel. Ich muss ja beweisen, dass ich ein Drittel praktisch meines Nettoeinkommens ausgeben kann. Ich musste allerdings bei meinem Einkommen ein bisschen kreativ sein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s058",
+   "t": 492,
+   "speaker": "Passant/in",
+   "text": "Also ich arbeite Teilzeit und mache so 1200 bis 1400 im Monat, und wenn ich 500 Euro Miete zahle, dann ist das schon ein bisschen hart.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s059",
+   "t": 506,
+   "speaker": "Manuel",
+   "text": "Findest du den Preis fair, angemessen für deine Wohnung?"
+  },
+  {
+   "id": "s060",
+   "t": 510,
+   "speaker": "Passant/in",
+   "text": "Wenn du mich vor zehn Jahren gefragt hättest, hätte ich Nein gesagt, da hätte ich die Hälfte bezahlt. Jetzt würde ich sagen: Ich würde nicht annähernd etwas Besseres finden. Also keine Chance.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s061",
+   "t": 527,
+   "speaker": "Passant/in",
+   "text": "Das ist ein fairer Preis. Ich wohne allerdings schon zehn Jahre dort. Also wenn ich da jetzt nicht so lange gewohnt hätte, wäre der Preis höher."
+  },
+  {
+   "id": "s062",
+   "t": 537,
+   "speaker": "Manuel",
+   "text": "Wie ist der Kontakt zu eurem Vermieter oder der Hausverwaltung?"
+  },
+  {
+   "id": "s063",
+   "t": 542,
+   "speaker": "Passant/in",
+   "text": "Das ist eine riesige Firma. Ewig in der Warteschlange, und dir wird überhaupt nicht geholfen. Der Wasserhahn tropft seit drei Tagen.",
+   "flag": "unclear",
+   "note": "Company name omitted; partly unclear"
+  },
+  {
+   "id": "s064",
+   "t": 561,
+   "speaker": "Passant/in",
+   "text": "Ich habe gerade solche Löcher in der Wand, weil der Handwerker versprochen hat, er schickt jemanden vorbei, der die zumacht und malert. Ich habe bis heute nichts gehört. Wenn die was wollen, müssen wir schnell gehen. Wenn du was willst, dann erreichst du die wochenlang nicht oder monatelang.",
+   "flag": "unclear",
+   "note": "Company name omitted"
+  },
+  {
+   "id": "s065",
+   "t": 578,
+   "speaker": "Manuel",
+   "text": "Wie ist der Kontakt zu deinem Vermieter oder der Verwaltung?"
+  },
+  {
+   "id": "s066",
+   "t": 581,
+   "speaker": "Passant/in",
+   "text": "Eigentlich ganz entspannt. Die ist cool drauf, und bei irgendeinem Problem ist sie eigentlich schnell da und kümmert sich gut um einen."
+  },
+  {
+   "id": "s067",
+   "t": 589,
+   "speaker": "Manuel",
+   "text": "Ist das eine private Vermietung?"
+  },
+  {
+   "id": "s068",
+   "t": 591,
+   "speaker": "Passant/in",
+   "text": "Genau, das ganze Gebäude gehört einer Familie, und die kümmert sich darum, schon seit Generationen."
+  },
+  {
+   "id": "s069",
+   "t": 599,
+   "speaker": "Manuel",
+   "text": "Was sollte die Berliner Politik tun, um die Lage zu entspannen?"
+  },
+  {
+   "id": "s070",
+   "t": 608,
+   "speaker": "Passant/in",
+   "text": "Boah, wenn ich das wüsste, dann würde ich zum König von Berlin gewählt werden."
+  },
+  {
+   "id": "s071",
+   "t": 614,
+   "speaker": "Passant/in",
+   "text": "Alles vollbauen. Also, einfach gestrickt: Wenn jemand nicht baut oder renoviert, einfach wegnehmen und selber bauen. Und dann bitte nicht so drei Geschosse, sondern gleich irgendwie zehn. Eigentlich könnte man ja ein paar Häuser noch aufstocken in Berlin und noch oben drauf bauen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s072",
+   "t": 634,
+   "speaker": "Passant/in",
+   "text": "Ich bin eher für kleinere Genossenschaften oder dass man sich mit Freunden oder Leuten zusammentut. Da gibt es ja einige Musterprojekte, wo man dann sagt: Okay, ich tue mich mit 30 Leuten zusammen, und wir können jetzt hier das Haus kaufen, und jeder bekommt seine Wohnung, und man verwaltet das alles wieder ein bisschen selber."
+  },
+  {
+   "id": "s073",
+   "t": 654,
+   "speaker": "Passant/in",
+   "text": "Viele Wohnungen nicht privat und nicht den großen Gesellschaften geben, sondern wirklich wie in Wien. Ich glaube, in Wien ist es so, dass viele Wohnungen von der Stadt gehalten werden. Dann sind die Preise auf jeden Fall deutlich geringer."
+  },
+  {
+   "id": "s074",
+   "t": 670,
+   "speaker": "Passant/in",
+   "text": "Gegen Leute vorgehen, die ihre Wohnung schwarz weitervermieten."
+  },
+  {
+   "id": "s075",
+   "t": 674,
+   "speaker": "Manuel",
+   "text": "Was bedeutet das?"
+  },
+  {
+   "id": "s076",
+   "t": 675,
+   "speaker": "Passant/in",
+   "text": "Leute, die ins Ausland gehen oder selber eine andere Wohnung finden, geben ihre Wohnung einfach nicht frei, sondern vermieten sie unter der Hand weiter, über Kleinanzeigen oder irgendwas anderes. Und das ist verboten, man darf das nicht. Aber das ist hier in Berlin schon sehr, sehr verbreitet.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s077",
+   "t": 695,
+   "speaker": "Passant/in",
+   "text": "Was ich gerne noch sagen würde: Insgesamt ist der Mieterschutz in Deutschland und in Berlin relativ hoch im Vergleich zu anderen Ländern und anderen Städten. Und das könnte alles noch viel, viel schlimmer sein, wenn es diese städtischen Wohnungsbaugesellschaften und die Genossenschaften nicht gäbe, und insgesamt diesen Anspruch der Politik, eine Bevölkerungsdurchmischung in den Quartieren sicherzustellen, also dass der Arzt neben dem Arbeiter wohnt. Ohne diese ganzen Sachen wäre das hier tausendmal schlimmer."
+  },
+  {
+   "id": "s078",
+   "t": 736,
+   "speaker": "Manuel",
+   "text": "Ja, Leute, ihr habt es gehört: Es ist nicht ganz einfach, in Berlin eine Wohnung zu finden. Wenn ihr einen Tipp habt – ich kenne mehrere Leute, die eine Wohnung suchen – schreibt mir. Und ansonsten schreibt uns doch mal einen Kommentar: Wie ist denn die Lage in euren Heimatstädten und Heimatländern? Ist es da genauso schwer und so teuer wie in Berlin, eine Wohnung zu finden? Welche Tipps habt ihr vielleicht? Und wenn ihr in Berlin eine Wohnung sucht, dann gebt den Mut nicht auf! Vielen Dank fürs Zuschauen und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 304,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:04–06:20) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 760,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (12:40–13:13) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about rent. Passers-by are not named. Names of specific housing companies and online platforms are generalised. App and membership plugs omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 39,
+   "asr": "kreißsader straße",
+   "edited": "Kreuzberger Straße",
+   "reason": "ASR (uncertain)",
+   "confidence": "low"
+  },
+  {
+   "t": 106,
+   "asr": "die anfahren",
+   "edited": "die anfallen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 149,
+   "asr": "runtergerockt",
+   "edited": "runtergekommen",
+   "reason": "Slang replaced",
+   "confidence": "medium"
+  },
+  {
+   "t": 253,
+   "asr": "immobilienscout / ebay kleinanzeigen",
+   "edited": "die großen Immobilienportale / Kleinanzeigen",
+   "reason": "Platform names generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 550,
+   "asr": "deutsche wohnen / vonovia",
+   "edited": "eine riesige Firma",
+   "reason": "Company names omitted (complaint about a real company)",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Miete",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mieten",
+   "en": "rent",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "wie hoch ihre Miete ist",
+    "t": 0
+   },
+   "example_new": "Die Miete ist am Ersten fällig."
+  },
+  {
+   "id": "v02",
+   "de": "Warmmiete",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Warmmieten",
+   "en": "rent including utilities",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "und das sind die Warmmiete und die Kaltmiete",
+    "t": 166
+   },
+   "example_new": "Die Warmmiete beträgt 900 Euro."
+  },
+  {
+   "id": "v03",
+   "de": "Kaltmiete",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Kaltmieten",
+   "en": "basic rent (without utilities)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Die Kaltmiete, das ist der reine Preis für die Wohnung",
+    "t": 166
+   },
+   "example_new": "Die Kaltmiete ist 700 Euro."
+  },
+  {
+   "id": "v04",
+   "de": "Nebenkosten",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(nur Plural)",
+   "en": "additional costs, utilities",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "und dazu kommen noch die Nebenkosten",
+    "t": 166
+   },
+   "example_new": "Die Nebenkosten sind gestiegen."
+  },
+  {
+   "id": "v05",
+   "de": "Mitbewohnerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mitbewohnerinnen",
+   "en": "flatmate (f.)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "aber ich habe zwei Mitbewohnerinnen",
+    "t": 50
+   },
+   "example_new": "Meine Mitbewohnerin kocht gern."
+  },
+  {
+   "id": "v06",
+   "de": "Eigentumswohnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Eigentumswohnungen",
+   "en": "owner-occupied flat",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "ich wohne in einer Eigentumswohnung",
+    "t": 93
+   },
+   "example_new": "Sie haben eine Eigentumswohnung gekauft."
+  },
+  {
+   "id": "v07",
+   "de": "anfallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to arise, to be incurred (costs)",
+   "level": "extra",
+   "group": "Geld",
+   "example_video": {
+    "text": "die gesamten Kosten, die anfallen",
+    "t": 104
+   },
+   "example_new": "Es fallen keine Gebühren an.",
+   "forms": "fällt an – ist angefallen"
+  },
+  {
+   "id": "v08",
+   "de": "runtergekommen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "run-down",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Relativ runtergekommen",
+    "t": 133
+   },
+   "example_new": "Das Haus ist ziemlich runtergekommen."
+  },
+  {
+   "id": "v09",
+   "de": "Heizung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Heizungen",
+   "en": "heating",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Nebenkosten sind zum Beispiel so Sachen wie Heizung",
+    "t": 166
+   },
+   "example_new": "Die Heizung ist kaputt."
+  },
+  {
+   "id": "v10",
+   "de": "Müllabfuhr",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "rubbish collection",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Gebäudeversicherung, Müllabfuhr und einiges mehr",
+    "t": 166
+   },
+   "example_new": "Die Müllabfuhr kommt am Montag."
+  },
+  {
+   "id": "v11",
+   "de": "enthalten sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be included",
+   "level": "expression",
+   "group": "Geld",
+   "example_video": {
+    "text": "In der Warmmiete ist auch nicht alles enthalten.",
+    "t": 196
+   },
+   "example_new": "Das Frühstück ist im Preis enthalten."
+  },
+  {
+   "id": "v12",
+   "de": "einen Vertrag abschließen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to sign a contract",
+   "level": "expression",
+   "group": "Verträge",
+   "example_video": {
+    "text": "einen Gasvertrag abschließen",
+    "t": 196
+   },
+   "example_new": "Ich habe einen Handyvertrag abgeschlossen."
+  },
+  {
+   "id": "v13",
+   "de": "Warteliste",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wartelisten",
+   "en": "waiting list",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Also Wartelisten von, weiß nicht, 30 Leuten vor dir.",
+    "t": 237
+   },
+   "example_new": "Ich stehe auf der Warteliste."
+  },
+  {
+   "id": "v14",
+   "de": "Hausverwaltung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hausverwaltungen",
+   "en": "property management",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "bei der Hausverwaltung damals gemeldet habe",
+    "t": 246
+   },
+   "example_new": "Rufen Sie die Hausverwaltung an!"
+  },
+  {
+   "id": "v15",
+   "de": "aufgeben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to give up",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "Dann habe ich schon aufgegeben",
+    "t": 265
+   },
+   "example_new": "Gib nicht auf!",
+   "forms": "gibt auf – hat aufgegeben"
+  },
+  {
+   "id": "v16",
+   "de": "alleinstehend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "single, living alone",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "wenn du alleinstehend bist",
+    "t": 282
+   },
+   "example_new": "Viele Alleinstehende leben in Berlin."
+  },
+  {
+   "id": "v17",
+   "de": "Gehalt",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gehälter",
+   "en": "salary",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "50 Prozent deines Gehalts",
+    "t": 282
+   },
+   "example_new": "Mein Gehalt kommt am Monatsende."
+  },
+  {
+   "id": "v18",
+   "de": "Besichtigungstermin",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Besichtigungstermine",
+   "en": "viewing appointment",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "du kriegst nicht mal einen Besichtigungstermin",
+    "t": 384
+   },
+   "example_new": "Der Besichtigungstermin ist um 18 Uhr."
+  },
+  {
+   "id": "v19",
+   "de": "Übergangswohnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Übergangswohnungen",
+   "en": "temporary flat",
+   "level": "extra",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "von Übergangswohnung zu Übergangswohnung ziehen",
+    "t": 384
+   },
+   "example_new": "Wir wohnen in einer Übergangswohnung."
+  },
+  {
+   "id": "v20",
+   "de": "im Verhältnis zu",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in relation to",
+   "level": "expression",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "im Verhältnis zu deinem Gehalt",
+    "t": 439
+   },
+   "example_new": "Im Verhältnis zur Größe ist es billig."
+  },
+  {
+   "id": "v21",
+   "de": "Einkommen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Einkommen",
+   "en": "income",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "und sie hat auch ein Einkommen",
+    "t": 452
+   },
+   "example_new": "Ihr Einkommen ist gestiegen."
+  },
+  {
+   "id": "v22",
+   "de": "angemessen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "appropriate, reasonable",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Findest du den Preis fair, angemessen für deine Wohnung?",
+    "t": 506
+   },
+   "example_new": "Der Preis ist angemessen."
+  },
+  {
+   "id": "v23",
+   "de": "Vermieter",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vermieter",
+   "en": "landlord",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Wie ist der Kontakt zu eurem Vermieter",
+    "t": 537
+   },
+   "example_new": "Der Vermieter will die Miete erhöhen."
+  },
+  {
+   "id": "v24",
+   "de": "tropfen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to drip",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Der Wasserhahn tropft seit drei Tagen.",
+    "t": 542
+   },
+   "example_new": "Es tropft von der Decke.",
+   "forms": "tropft – hat getropft"
+  },
+  {
+   "id": "v25",
+   "de": "Genossenschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Genossenschaften",
+   "en": "cooperative",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Ich bin eher für kleinere Genossenschaften",
+    "t": 634
+   },
+   "example_new": "Wir wohnen in einer Genossenschaft."
+  },
+  {
+   "id": "v26",
+   "de": "Mieterschutz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "tenant protection",
+   "level": "extra",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Insgesamt ist der Mieterschutz in Deutschland",
+    "t": 695
+   },
+   "example_new": "Der Mieterschutz ist in Deutschland stark."
+  }
+ ],
+ "vocab_map": {
+  "title": "Was zahlen Berliner für Miete?",
+  "groups": [
+   {
+    "label": "Wohnen",
+    "items": [
+     "die Miete",
+     "die Warmmiete",
+     "die Kaltmiete",
+     "die Nebenkosten",
+     "die Mitbewohnerin",
+     "die Eigentumswohnung",
+     "runtergekommen",
+     "die Heizung",
+     "die Müllabfuhr",
+     "die Hausverwaltung",
+     "der Besichtigungstermin",
+     "die Übergangswohnung",
+     "der Vermieter",
+     "tropfen",
+     "die Genossenschaft",
+     "der Mieterschutz"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "anfallen",
+     "enthalten sein",
+     "das Einkommen"
+    ]
+   },
+   {
+    "label": "Verträge",
+    "items": [
+     "einen Vertrag abschließen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "die Warteliste"
+    ]
+   },
+   {
+    "label": "Handlungen",
+    "items": [
+     "aufgeben"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "alleinstehend"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "das Gehalt"
+    ]
+   },
+   {
+    "label": "Vergleich",
+    "items": [
+     "im Verhältnis zu"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "angemessen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Unreal past: wenn … gefragt hättest, hätte ich …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). Konjunktiv II past: hätte/wäre + participle in both parts for unreal past situations.",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich früher gesucht hätte, hätte ich eine billigere Wohnung gefunden.",
+    "Wenn wir nicht umgezogen wären, hätten wir mehr Geld.",
+    "Ohne die Genossenschaft wäre es schlimmer."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Wenn du mich vor zehn Jahren gefragt hättest, hätte ich Nein gesagt",
+     "t": 510
+    },
+    {
+     "text": "wenn ich da jetzt nicht so lange gewohnt hätte, wäre der Preis höher",
+     "t": 527
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Über Miete und Wohnung sprechen",
+   "title_en": "Talking about rent and flats",
+   "level_note": null,
+   "explanation": "Useful patterns: Wie hoch ist deine Miete? – Ich zahle 560 Euro warm/kalt. – Die Wohnung hat 50 Quadratmeter / drei Zimmer. – Die Nebenkosten betragen … – Die Miete ist ein Drittel / die Hälfte meines Gehalts. Fractions: die Hälfte (1/2), ein Drittel (1/3), zwei Drittel (2/3), ein Viertel (1/4).",
+   "table": {
+    "head": [
+     "Frage",
+     "Antwort"
+    ],
+    "rows": [
+     [
+      "Wie hoch ist deine Miete?",
+      "Ich zahle 900 Euro kalt."
+     ],
+     [
+      "Wie groß ist die Wohnung?",
+      "Sie hat 70 Quadratmeter, drei Zimmer."
+     ],
+     [
+      "Wo liegt sie?",
+      "In Spandau / im Wedding."
+     ],
+     [
+      "Ist das warm oder kalt?",
+      "Warm, mit Nebenkosten."
+     ],
+     [
+      "Wie viel vom Gehalt?",
+      "Ungefähr ein Drittel / die Hälfte."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "900 Euro kalt.",
+     "t": 35
+    },
+    {
+     "text": "Drei Zimmer in Spandau und knapp 70 Quadratmeter.",
+     "t": 123
+    }
+   ],
+   "examples_new": [
+    "Die Nebenkosten betragen 200 Euro im Monat.",
+    "Ich zahle ein Viertel meines Einkommens für die Miete.",
+    "Die Wohnung liegt zentral, aber sie ist laut."
+   ],
+   "pitfall": "Note 'im Wedding' (district with article) but 'in Spandau'.",
+   "quick_check": [
+    {
+     "q": "Miete ohne Nebenkosten?",
+     "a": "die Kaltmiete"
+    },
+    {
+     "q": "1/3 auf Deutsch?",
+     "a": "ein Drittel"
+    },
+    {
+     "q": "Kaltmiete + Nebenkosten = ?",
+     "a": "die Warmmiete"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Warmmiete",
+    "note": "WARM-mie-te"
+   },
+   {
+    "de": "die Nebenkosten",
+    "note": "NE-ben-kos-ten"
+   },
+   {
+    "de": "die Hausverwaltung",
+    "note": "HAUS-ver-wal-tung"
+   },
+   {
+    "de": "der Besichtigungstermin",
+    "note": "be-SICH-ti-gungs-ter-min"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wohnungsbesichtigung",
+   "context": "Mit dem Vermieter. / With the landlord.",
+   "lines": [
+    {
+     "speaker": "Frau Roth",
+     "text": "Wie hoch ist die Miete?"
+    },
+    {
+     "speaker": "Vermieter",
+     "text": "750 Euro kalt, die Nebenkosten sind 180 Euro."
+    },
+    {
+     "speaker": "Frau Roth",
+     "text": "Sind Heizung und Wasser in den Nebenkosten enthalten?"
+    },
+    {
+     "speaker": "Vermieter",
+     "text": "Die Heizung ja, Strom und Internet müssen Sie selbst organisieren."
+    }
+   ]
+  },
+  {
+   "title": "WG-Zimmer",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Timo",
+     "text": "Ich suche seit Monaten ein WG-Zimmer."
+    },
+    {
+     "speaker": "Aylin",
+     "text": "Bei uns wird bald eins frei, 480 warm."
+    },
+    {
+     "speaker": "Timo",
+     "text": "Echt? Wie groß ist es?"
+    },
+    {
+     "speaker": "Aylin",
+     "text": "18 Quadratmeter, mit Balkon. Komm am Samstag vorbei!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Miete",
+     "rent"
+    ],
+    [
+     "Warmmiete",
+     "rent including utilities"
+    ],
+    [
+     "Kaltmiete",
+     "basic rent (without utilities)"
+    ],
+    [
+     "Nebenkosten",
+     "additional costs"
+    ],
+    [
+     "Mitbewohnerin",
+     "flatmate (f.)"
+    ],
+    [
+     "Eigentumswohnung",
+     "owner-occupied flat"
+    ],
+    [
+     "anfallen",
+     "to arise"
+    ],
+    [
+     "runtergekommen",
+     "run-down"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Müllabfuhr“ in diesem Satz? „Gebäudeversicherung, Müllabfuhr und einiges mehr“",
+     "options": [
+      "rubbish collection",
+      "to give up",
+      "heating"
+     ],
+     "answer": 0,
+     "explain": "rubbish collection",
+     "t": 166
+    },
+    {
+     "q": "Was bedeutet „enthalten sein“ in diesem Satz? „In der Warmmiete ist auch nicht alles enthalten.“",
+     "options": [
+      "rent including utilities",
+      "to be included",
+      "viewing appointment"
+     ],
+     "answer": 1,
+     "explain": "to be included",
+     "t": 196
+    },
+    {
+     "q": "Was bedeutet „einen Vertrag abschließen“ in diesem Satz? „einen Gasvertrag abschließen“",
+     "options": [
+      "in relation to",
+      "salary",
+      "to sign a contract"
+     ],
+     "answer": 2,
+     "explain": "to sign a contract",
+     "t": 196
+    },
+    {
+     "q": "Was bedeutet „Warteliste“ in diesem Satz? „Also Wartelisten von, weiß nicht, 30 Leuten vor dir.“",
+     "options": [
+      "waiting list",
+      "rubbish collection",
+      "to give up"
+     ],
+     "answer": 0,
+     "explain": "waiting list",
+     "t": 237
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Bei Manuel sind Heizung und warmes Wasser in der Warmmiete enthalten.",
+     "answer": false,
+     "explain": "„… noch nicht mit drin.“",
+     "t": 196
+    },
+    {
+     "q": "Eine Frau hat ihre Wohnung über Kleinanzeigen gefunden.",
+     "answer": true,
+     "explain": "„… über Kleinanzeigen gefunden.“",
+     "t": 265
+    },
+    {
+     "q": "Laut einem Mann sinken die Preise in Hamburg gerade.",
+     "answer": true,
+     "explain": "„… in Hamburg die Preise gerade sinken.“",
+     "t": 432
+    },
+    {
+     "q": "Eine Wohnung schwarz weiterzuvermieten ist erlaubt.",
+     "answer": false,
+     "explain": "„… das ist verboten …“",
+     "t": 675
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "wie hoch ihre ___ ist",
+     "answers": [
+      "Miete"
+     ],
+     "explain": "Miete – rent",
+     "t": 0
+    },
+    {
+     "q": "und das sind die ___ und die Kaltmiete",
+     "answers": [
+      "Warmmiete"
+     ],
+     "explain": "Warmmiete – rent including utilities",
+     "t": 166
+    },
+    {
+     "q": "Die ___, das ist der reine Preis für die Wohnung",
+     "answers": [
+      "Kaltmiete"
+     ],
+     "explain": "Kaltmiete – basic rent (without utilities)",
+     "t": 166
+    },
+    {
+     "q": "und dazu kommen noch die ___",
+     "answers": [
+      "Nebenkosten"
+     ],
+     "explain": "Nebenkosten – additional costs, utilities",
+     "t": 166
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "aber ich habe zwei ___",
+     "answers": [
+      "Mitbewohnerinnen"
+     ],
+     "explain": "Mitbewohnerin – flatmate (f.)",
+     "t": 50
+    },
+    {
+     "q": "ich wohne in einer ___",
+     "answers": [
+      "Eigentumswohnung"
+     ],
+     "explain": "Eigentumswohnung – owner-occupied flat",
+     "t": 93
+    },
+    {
+     "q": "die gesamten Kosten, die ___",
+     "answers": [
+      "anfallen"
+     ],
+     "explain": "anfallen – to arise, to be incurred (costs)",
+     "t": 104
+    },
+    {
+     "q": "Relativ ___",
+     "answers": [
+      "runtergekommen"
+     ],
+     "explain": "runtergekommen – run-down",
+     "t": 133
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Die ___ ist kaputt. (Heizung)",
+     "answers": [
+      "Heizung"
+     ],
+     "explain": "Heizung – heating"
+    },
+    {
+     "q": "Die ___ kommt am Montag. (Müllabfuhr)",
+     "answers": [
+      "Müllabfuhr"
+     ],
+     "explain": "Müllabfuhr – rubbish collection"
+    },
+    {
+     "q": "Ich stehe auf der ___. (Warteliste)",
+     "answers": [
+      "Warteliste"
+     ],
+     "explain": "Warteliste – waiting list"
+    },
+    {
+     "q": "Rufen Sie die ___ an! (Hausverwaltung)",
+     "answers": [
+      "Hausverwaltung"
+     ],
+     "explain": "Hausverwaltung – property management"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "an der",
+      "50 Quadratmeter,",
+      "Kreuzberger Straße."
+     ],
+     "answer": "50 Quadratmeter, an der Kreuzberger Straße.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ist die?",
+      "Wohnung: Wo",
+      "mir die",
+      "Und beschreib"
+     ],
+     "answer": "Und beschreib mir die Wohnung: Wo ist die?",
+     "alt": []
+    },
+    {
+     "words": [
+      "bis heute",
+      "nichts gehört.",
+      "Ich habe"
+     ],
+     "answer": "Ich habe bis heute nichts gehört.",
+     "alt": []
+    },
+    {
+     "words": [
+      "durch Connection.",
+      "Arbeitskollegen,",
+      "Durch einen"
+     ],
+     "answer": "Durch einen Arbeitskollegen, durch Connection.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Der ___ ist in Deutschland stark.",
+     "options": [
+      "Mieterschutz",
+      "Besichtigungstermin",
+      "Genossenschaft"
+     ],
+     "answer": 0,
+     "explain": "Mieterschutz – tenant protection"
+    },
+    {
+     "q": "Wir wohnen in einer ___.",
+     "options": [
+      "Genossenschaft",
+      "Besichtigungstermin",
+      "Hausverwaltung"
+     ],
+     "answer": 0,
+     "explain": "Genossenschaft – cooperative"
+    },
+    {
+     "q": "Es ___ von der Decke.",
+     "options": [
+      "tropft",
+      "anfallen",
+      "Miete"
+     ],
+     "answer": 0,
+     "explain": "tropfen – to drip"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie Ihre Wohnung (oder Ihre Traumwohnung): Größe, Lage, Miete (warm/kalt), was enthalten ist und wie Sie sie gefunden haben. Wie ist die Wohnungslage in Ihrer Stadt?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was zahlen Berliner für Miete?"
+    }
+   ],
+   "model": "Ich wohne in einer Zweizimmerwohnung in Leipzig. Sie hat 55 Quadratmeter und einen kleinen Balkon. Die Kaltmiete beträgt 480 Euro, mit Nebenkosten zahle ich 620 Euro warm. Strom und Internet bezahle ich extra. Ich habe die Wohnung über eine Freundin gefunden, die ausgezogen ist. In Leipzig ist es noch einfacher als in Berlin, aber die Mieten steigen auch hier."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spielen Sie eine Wohnungsbesichtigung: Eine Person ist Vermieter/in, die andere sucht eine Wohnung und stellt mindestens fünf Fragen.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Wie hoch ist die Miete?",
+   "Ist das warm oder kalt?",
+   "Was ist in den Nebenkosten enthalten?",
+   "Wie groß ist die Wohnung?",
+   "Ab wann ist sie frei?"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „rent“ auf Deutsch?",
+    "a": "Miete"
+   },
+   {
+    "q": "Wie sagt man „rent including utilities“ auf Deutsch?",
+    "a": "Warmmiete"
+   },
+   {
+    "q": "Wie sagt man „basic rent (without utilities)“ auf Deutsch?",
+    "a": "Kaltmiete"
+   },
+   {
+    "q": "Wie sagt man „additional costs, utilities“ auf Deutsch?",
+    "a": "Nebenkosten"
+   },
+   {
+    "q": "Wie sagt man „flatmate (f.)“ auf Deutsch?",
+    "a": "Mitbewohnerin"
+   },
+   {
+    "q": "Wie sagt man „owner-occupied flat“ auf Deutsch?",
+    "a": "Eigentumswohnung"
+   }
+  ],
+  "can_do": [
+   "I say how much rent I pay and how big my flat is.",
+   "I understand Warmmiete, Kaltmiete and Nebenkosten.",
+   "I describe looking for a flat.",
+   "I talk about unreal past situations."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie hoch ist Ihre Miete?",
+   "Wie haben Sie Ihre Wohnung gefunden?",
+   "Wie ist der Kontakt zum Vermieter?",
+   "Was sollte die Politik tun?"
+  ]
+ },
+ "culture_note": {
+  "title": "Wohnungssuche in Deutschland",
+  "text": "More than half of Germans rent rather than own their home – a much higher share than in most European countries. When you look for a flat, you usually need a 'Schufa-Auskunft' (credit report), proof of income (often the last three payslips) and sometimes a 'Mietschuldenfreiheitsbescheinigung' from your previous landlord. A deposit ('Kaution') of up to three months' basic rent is normal. Tenant protection is strong: landlords can't simply raise the rent or end a contract. Many cities have rent controls ('Mietpreisbremse')."
+ }
+}

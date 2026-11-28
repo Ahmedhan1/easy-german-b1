@@ -8227,5 +8227,60 @@
    }
   ],
   "first_ep": 159
+ },
+ "miete_redemittel": {
+  "title_de": "Über Miete und Wohnung sprechen",
+  "title_en": "Talking about rent and flats",
+  "level_note": null,
+  "explanation": "Useful patterns: Wie hoch ist deine Miete? – Ich zahle 560 Euro warm/kalt. – Die Wohnung hat 50 Quadratmeter / drei Zimmer. – Die Nebenkosten betragen … – Die Miete ist ein Drittel / die Hälfte meines Gehalts. Fractions: die Hälfte (1/2), ein Drittel (1/3), zwei Drittel (2/3), ein Viertel (1/4).",
+  "table": {
+   "head": [
+    "Frage",
+    "Antwort"
+   ],
+   "rows": [
+    [
+     "Wie hoch ist deine Miete?",
+     "Ich zahle 900 Euro kalt."
+    ],
+    [
+     "Wie groß ist die Wohnung?",
+     "Sie hat 70 Quadratmeter, drei Zimmer."
+    ],
+    [
+     "Wo liegt sie?",
+     "In Spandau / im Wedding."
+    ],
+    [
+     "Ist das warm oder kalt?",
+     "Warm, mit Nebenkosten."
+    ],
+    [
+     "Wie viel vom Gehalt?",
+     "Ungefähr ein Drittel / die Hälfte."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Die Nebenkosten betragen 200 Euro im Monat.",
+   "Ich zahle ein Viertel meines Einkommens für die Miete.",
+   "Die Wohnung liegt zentral, aber sie ist laut."
+  ],
+  "pitfall": "Note 'im Wedding' (district with article) but 'in Spandau'.",
+  "quick_check": [
+   {
+    "q": "Miete ohne Nebenkosten?",
+    "a": "die Kaltmiete"
+   },
+   {
+    "q": "1/3 auf Deutsch?",
+    "a": "ein Drittel"
+   },
+   {
+    "q": "Kaltmiete + Nebenkosten = ?",
+    "a": "die Warmmiete"
+   }
+  ],
+  "first_ep": 160
  }
 }
