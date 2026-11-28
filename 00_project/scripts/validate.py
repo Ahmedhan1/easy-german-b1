@@ -12,6 +12,8 @@ for fn in sys.argv[1:]:
     except Exception as e: print(f"{fn}: INVALID JSON {e}"); bad += 1; continue
     for k in REQ:
         if k not in d: errs.append(f"missing {k}")
+    emo = re.findall("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]", json.dumps(d, ensure_ascii=False))
+    if emo: errs.append(f"emoji in content (not allowed in the books): {''.join(sorted(set(emo)))}")
     tr = d.get("transcript", [])
     if len(tr) < 10: errs.append("transcript too short")
     ts = [s.get("t", -1) for s in tr]
