@@ -1,0 +1,1672 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 85,
+ "video_id": "gm2-ptH3SpI",
+ "video_title": "Easy German - Basic Phrases: Was geht ab?",
+ "duration_s": 292,
+ "title_de": "Was geht ab? – Umgangssprache",
+ "title_en": "Basic phrases: Was geht ab?",
+ "hook": "From 'Was geht ab?' and 'Alles fit?' to 'Halt die Ohren steif!', 'Keine Panik auf der Titanic!' and 'Aus die Maus!' – a quick tour of colloquial greetings, answers, goodbyes, mild criticism and funny rhymes, with a guide to when you can (and can't) use them.",
+ "study_time_min": 100,
+ "outcomes": [
+  {
+   "de": "Ich verstehe umgangssprachliche Begrüßungen und Verabschiedungen.",
+   "en": "I understand colloquial greetings and goodbyes."
+  },
+  {
+   "de": "Ich kann auf Dank und gute Wünsche reagieren.",
+   "en": "I can respond to thanks and good wishes."
+  },
+  {
+   "de": "Ich kenne das passende Register.",
+   "en": "I know the right register."
+  },
+  {
+   "de": "Ich verstehe lustige Reime und Redewendungen.",
+   "en": "I understand funny rhymes and idioms."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "begrüßen und verabschieden",
+   "auf Dank reagieren",
+   "beruhigen"
+  ],
+  "wortschatz": [
+   "Umgangssprache",
+   "Redewendungen",
+   "Reime"
+  ],
+  "grammatik": [
+   "Register",
+   "Imperativ: Bleib mal locker!",
+   "mal, doch, och"
+  ],
+  "aussprache": [
+   "Verkürzungen: Mach's gut, geht's"
+  ],
+  "landeskunde": "Jugendsprache in Deutschland",
+  "film": "Basic Phrases: Was geht ab?"
+ },
+ "meet_episode": {
+  "intro": "A phrase video with colloquial German – every expression is spoken twice. Some insults from the video are not printed in this book.",
+  "speakers": [],
+  "format": "Phrase list, each phrase repeated.",
+  "before_watch": [
+   "How do you greet friends in your language?",
+   "Which German slang do you know?",
+   "When is slang rude?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What kind of language is it?",
+     "options": [
+      "Colloquial and slang",
+      "Formal business German",
+      "Legal language"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which groups of phrases are there?",
+     "options": [
+      "Greetings, thanks, goodbyes, criticism, rhymes, endings",
+      "Only greetings",
+      "Only insults"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How is each phrase spoken?",
+     "options": [
+      "Twice",
+      "Once",
+      "Sung"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Which phrase means 'nothing's changed'?",
+     "options": [
+      "Alles beim Alten.",
+      "Alles fit?",
+      "Alles bestens."
+     ],
+     "answer": 0,
+     "t": 30
+    },
+    {
+     "q": "Which answer means 'same to you'?",
+     "options": [
+      "Gleichfalls!",
+      "Keine Ursache!",
+      "Genau!"
+     ],
+     "answer": 0,
+     "t": 141
+    },
+    {
+     "q": "Which phrase means 'keep your chin up'?",
+     "options": [
+      "Halt die Ohren steif!",
+      "Hau rein!",
+      "Chill mal!"
+     ],
+     "answer": 0,
+     "t": 122
+    },
+    {
+     "q": "Which rhyme uses a city in Turkey?",
+     "options": [
+      "Alles cool in Istanbul?",
+      "Alles fresh in Marrakesch?",
+      "Alles Roger in Kambodscha!"
+     ],
+     "answer": 0,
+     "t": 219
+    },
+    {
+     "q": "Which phrase is about a famous ship?",
+     "options": [
+      "Keine Panik auf der Titanic!",
+      "Aus die Maus!",
+      "Ende im Gelände!"
+     ],
+     "answer": 0,
+     "t": 276
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 3,
+   "speaker": "Sprecher",
+   "text": "Was geht ab?"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Sprecher",
+   "text": "Alles fit?"
+  },
+  {
+   "id": "s003",
+   "t": 9,
+   "speaker": "Sprecher",
+   "text": "Alles bestens."
+  },
+  {
+   "id": "s004",
+   "t": 19,
+   "speaker": "Sprecher",
+   "text": "Och, es geht so."
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Sprecher",
+   "text": "Alles beim Alten."
+  },
+  {
+   "id": "s006",
+   "t": 33,
+   "speaker": "Sprecher",
+   "text": "Schönes Wetter heute!"
+  },
+  {
+   "id": "s007",
+   "t": 40,
+   "speaker": "Sprecher",
+   "text": "Danke!"
+  },
+  {
+   "id": "s008",
+   "t": 41,
+   "speaker": "Sprecher",
+   "text": "Vielen Dank!"
+  },
+  {
+   "id": "s009",
+   "t": 47,
+   "speaker": "Sprecher",
+   "text": "Bitte!"
+  },
+  {
+   "id": "s010",
+   "t": 52,
+   "speaker": "Sprecher",
+   "text": "Keine Ursache!"
+  },
+  {
+   "id": "s011",
+   "t": 54,
+   "speaker": "Sprecher",
+   "text": "Gern geschehen."
+  },
+  {
+   "id": "s012",
+   "t": 62,
+   "speaker": "Sprecher",
+   "text": "Genau."
+  },
+  {
+   "id": "s013",
+   "t": 64,
+   "speaker": "Sprecher",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s014",
+   "t": 67,
+   "speaker": "Sprecher",
+   "text": "Hi!"
+  },
+  {
+   "id": "s015",
+   "t": 71,
+   "speaker": "Sprecher",
+   "text": "Guten Morgen!"
+  },
+  {
+   "id": "s016",
+   "t": 73,
+   "speaker": "Sprecher",
+   "text": "Guten Abend!"
+  },
+  {
+   "id": "s017",
+   "t": 76,
+   "speaker": "Sprecher",
+   "text": "Guten Tag!"
+  },
+  {
+   "id": "s018",
+   "t": 85,
+   "speaker": "Sprecher",
+   "text": "Tag!"
+  },
+  {
+   "id": "s019",
+   "t": 86,
+   "speaker": "Sprecher",
+   "text": "Auf Wiedersehen!"
+  },
+  {
+   "id": "s020",
+   "t": 96,
+   "speaker": "Sprecher",
+   "text": "Tschüss!"
+  },
+  {
+   "id": "s021",
+   "t": 97,
+   "speaker": "Sprecher",
+   "text": "Ciao!"
+  },
+  {
+   "id": "s022",
+   "t": 105,
+   "speaker": "Sprecher",
+   "text": "Schönen Tag noch!"
+  },
+  {
+   "id": "s023",
+   "t": 108,
+   "speaker": "Sprecher",
+   "text": "Mach's gut!"
+  },
+  {
+   "id": "s024",
+   "t": 112,
+   "speaker": "Sprecher",
+   "text": "Hau rein!"
+  },
+  {
+   "id": "s025",
+   "t": 122,
+   "speaker": "Sprecher",
+   "text": "Halt die Ohren steif!"
+  },
+  {
+   "id": "s026",
+   "t": 125,
+   "speaker": "Sprecher",
+   "text": "Dann noch viel Spaß!"
+  },
+  {
+   "id": "s027",
+   "t": 136,
+   "speaker": "Sprecher",
+   "text": "Ebenso!"
+  },
+  {
+   "id": "s028",
+   "t": 138,
+   "speaker": "Sprecher",
+   "text": "Ebenfalls!"
+  },
+  {
+   "id": "s029",
+   "t": 141,
+   "speaker": "Sprecher",
+   "text": "Gleichfalls!"
+  },
+  {
+   "id": "s030",
+   "t": 142,
+   "speaker": "Sprecher",
+   "text": "Du auch!"
+  },
+  {
+   "id": "s031",
+   "t": 153,
+   "speaker": "Sprecher",
+   "text": "Du hast doch nicht mehr alle Tassen im Schrank!"
+  },
+  {
+   "id": "s032",
+   "t": 158,
+   "speaker": "Sprecher",
+   "text": "Du spinnst!"
+  },
+  {
+   "id": "s033",
+   "t": 160,
+   "speaker": "Sprecher",
+   "text": "Du bist bescheuert!"
+  },
+  {
+   "id": "s034",
+   "t": 168,
+   "speaker": "Sprecher",
+   "text": "Alter!"
+  },
+  {
+   "id": "s035",
+   "t": 194,
+   "speaker": "Sprecher",
+   "text": "Idiot!"
+  },
+  {
+   "id": "s036",
+   "t": 196,
+   "speaker": "Sprecher",
+   "text": "Trottel!"
+  },
+  {
+   "id": "s037",
+   "t": 201,
+   "speaker": "Sprecher",
+   "text": "Dufter Typ!"
+  },
+  {
+   "id": "s038",
+   "t": 207,
+   "speaker": "Sprecher",
+   "text": "Alles Roger in Kambodscha!"
+  },
+  {
+   "id": "s039",
+   "t": 214,
+   "speaker": "Sprecher",
+   "text": "Alles fit im Schritt?"
+  },
+  {
+   "id": "s040",
+   "t": 219,
+   "speaker": "Sprecher",
+   "text": "Alles cool in Istanbul?"
+  },
+  {
+   "id": "s041",
+   "t": 222,
+   "speaker": "Sprecher",
+   "text": "Alles fresh in Marrakesch?"
+  },
+  {
+   "id": "s042",
+   "t": 233,
+   "speaker": "Sprecher",
+   "text": "Feierabend!"
+  },
+  {
+   "id": "s043",
+   "t": 235,
+   "speaker": "Sprecher",
+   "text": "Entspann dich mal!"
+  },
+  {
+   "id": "s044",
+   "t": 244,
+   "speaker": "Sprecher",
+   "text": "Chill mal!"
+  },
+  {
+   "id": "s045",
+   "t": 245,
+   "speaker": "Sprecher",
+   "text": "Bleib mal locker!"
+  },
+  {
+   "id": "s046",
+   "t": 252,
+   "speaker": "Sprecher",
+   "text": "Schluss mit lustig!"
+  },
+  {
+   "id": "s047",
+   "t": 254,
+   "speaker": "Sprecher",
+   "text": "Ende im Gelände!"
+  },
+  {
+   "id": "s048",
+   "t": 258,
+   "speaker": "Sprecher",
+   "text": "Aus die Maus!"
+  },
+  {
+   "id": "s049",
+   "t": 264,
+   "speaker": "Sprecher",
+   "text": "Ende aus, Nikolaus!"
+  },
+  {
+   "id": "s050",
+   "t": 266,
+   "speaker": "Sprecher",
+   "text": "Die Party ist vorbei!"
+  },
+  {
+   "id": "s051",
+   "t": 274,
+   "speaker": "Sprecher",
+   "text": "Immer geschmeidig bleiben!"
+  },
+  {
+   "id": "s052",
+   "t": 276,
+   "speaker": "Sprecher",
+   "text": "Keine Panik auf der Titanic!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Phrase video of colloquial German: every expression is spoken twice. The transcript lists each phrase once. Insults that are sexist, ableist or vulgar are not printed; they are listed here only as omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 147,
+   "asr": "ey du spastst",
+   "edited": "(omitted)",
+   "reason": "Ableist slur – not printed",
+   "confidence": "high"
+  },
+  {
+   "t": 164,
+   "asr": "Tussi … Tante … Trulla … Uschi … Schnitte",
+   "edited": "(omitted)",
+   "reason": "Derogatory terms for women – not printed",
+   "confidence": "high"
+  },
+  {
+   "t": 180,
+   "asr": "spasemak … DEP",
+   "edited": "(omitted)",
+   "reason": "Unclear / derogatory",
+   "confidence": "high"
+  },
+  {
+   "t": 196,
+   "asr": "Arschloch … Drecksack",
+   "edited": "(omitted)",
+   "reason": "Vulgar insults – not printed",
+   "confidence": "high"
+  },
+  {
+   "t": 206,
+   "asr": "kambodchja",
+   "edited": "Kambodscha",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 223,
+   "asr": "makaresh",
+   "edited": "Marrakesch",
+   "reason": "Spelling",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Was geht ab?",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "What's up?",
+   "level": "expression",
+   "group": "Begrüßung",
+   "example_video": {
+    "text": "Was geht ab?",
+    "t": 3
+   },
+   "example_new": "Hey Leute, was geht ab?",
+   "note": "sehr informell, jugendlich"
+  },
+  {
+   "id": "v02",
+   "de": "Alles bestens.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "All good, everything's fine.",
+   "level": "expression",
+   "group": "Befinden",
+   "example_video": {
+    "text": "Alles bestens.",
+    "t": 9
+   },
+   "example_new": "Wie läuft's? – Alles bestens!"
+  },
+  {
+   "id": "v03",
+   "de": "Es geht so.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "So-so.",
+   "level": "expression",
+   "group": "Befinden",
+   "example_video": {
+    "text": "Och, es geht so.",
+    "t": 19
+   },
+   "example_new": "Wie war der Film? – Es geht so."
+  },
+  {
+   "id": "v04",
+   "de": "Alles beim Alten.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Nothing's changed.",
+   "level": "expression",
+   "group": "Befinden",
+   "example_video": {
+    "text": "Alles beim Alten.",
+    "t": 30
+   },
+   "example_new": "Und bei dir? – Alles beim Alten."
+  },
+  {
+   "id": "v05",
+   "de": "Keine Ursache!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Don't mention it!",
+   "level": "expression",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Keine Ursache!",
+    "t": 52
+   },
+   "example_new": "Danke für die Hilfe! – Keine Ursache!",
+   "note": "= Gern geschehen / Bitte"
+  },
+  {
+   "id": "v06",
+   "de": "Gern geschehen.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "You're welcome.",
+   "level": "expression",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Gern geschehen.",
+    "t": 54
+   },
+   "example_new": "Vielen Dank! – Gern geschehen.",
+   "note": "Recycled from chapter 82"
+  },
+  {
+   "id": "v07",
+   "de": "Mach's gut!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Take care!",
+   "level": "expression",
+   "group": "Abschied",
+   "example_video": {
+    "text": "Mach's gut!",
+    "t": 108
+   },
+   "example_new": "Tschüss, mach's gut!"
+  },
+  {
+   "id": "v08",
+   "de": "Hau rein!",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "Take it easy! / See ya! (slang)",
+   "level": "expression",
+   "group": "Abschied",
+   "example_video": {
+    "text": "Hau rein!",
+    "t": 112
+   },
+   "example_new": "Bis morgen, hau rein!",
+   "note": "sehr salopp"
+  },
+  {
+   "id": "v09",
+   "de": "Halt die Ohren steif!",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "Keep your chin up!",
+   "level": "expression",
+   "group": "Abschied",
+   "example_video": {
+    "text": "Halt die Ohren steif!",
+    "t": 122
+   },
+   "example_new": "Viel Glück bei der Prüfung – halt die Ohren steif!"
+  },
+  {
+   "id": "v10",
+   "de": "Ebenso! / Ebenfalls! / Gleichfalls!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Same to you!",
+   "level": "expression",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Gleichfalls!",
+    "t": 141
+   },
+   "example_new": "Schönes Wochenende! – Danke, gleichfalls!",
+   "note": "Antwort auf gute Wünsche"
+  },
+  {
+   "id": "v11",
+   "de": "nicht alle Tassen im Schrank haben",
+   "pos": "Redewendung (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to be crazy",
+   "level": "expression",
+   "group": "Kritik",
+   "example_video": {
+    "text": "Du hast doch nicht mehr alle Tassen im Schrank!",
+    "t": 153
+   },
+   "example_new": "Der hat doch nicht alle Tassen im Schrank!",
+   "note": "unhöflich"
+  },
+  {
+   "id": "v12",
+   "de": "spinnen",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to be crazy, to talk nonsense",
+   "level": "core",
+   "group": "Kritik",
+   "example_video": {
+    "text": "Du spinnst!",
+    "t": 158
+   },
+   "example_new": "Du spinnst wohl! Das mache ich nicht.",
+   "forms": "spinnt – hat gesponnen"
+  },
+  {
+   "id": "v13",
+   "de": "bescheuert",
+   "pos": "Adj. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "stupid, daft",
+   "level": "core",
+   "group": "Kritik",
+   "example_video": {
+    "text": "Du bist bescheuert!",
+    "t": 160
+   },
+   "example_new": "Das ist eine bescheuerte Idee.",
+   "note": "unhöflich"
+  },
+  {
+   "id": "v14",
+   "de": "Alter!",
+   "pos": "Interjektion (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "Dude! / Man!",
+   "level": "expression",
+   "group": "Jugendsprache",
+   "example_video": {
+    "text": "Alter!",
+    "t": 168
+   },
+   "example_new": "Alter, hast du das gesehen?"
+  },
+  {
+   "id": "v15",
+   "de": "dufter Typ",
+   "pos": "Ausdruck (ugs., etwas veraltet)",
+   "article": null,
+   "plural": null,
+   "en": "great guy",
+   "level": "expression",
+   "group": "Lob",
+   "example_video": {
+    "text": "Dufter Typ!",
+    "t": 201
+   },
+   "example_new": "Dein Bruder ist ein dufter Typ.",
+   "note": "dufte = toll (berlinerisch, alt)"
+  },
+  {
+   "id": "v16",
+   "de": "Alles Roger in Kambodscha!",
+   "pos": "Ausdruck (Spaß)",
+   "article": null,
+   "plural": null,
+   "en": "Everything's fine! (rhyme)",
+   "level": "expression",
+   "group": "Reime",
+   "example_video": {
+    "text": "Alles Roger in Kambodscha!",
+    "t": 207
+   },
+   "example_new": "Wie geht's? – Alles Roger in Kambodscha!",
+   "note": "Roger = verstanden (Funk)"
+  },
+  {
+   "id": "v17",
+   "de": "Feierabend",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Feierabende",
+   "en": "end of work, time off",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Feierabend!",
+    "t": 233
+   },
+   "example_new": "Endlich Feierabend!",
+   "note": "Recycled from chapter 76"
+  },
+  {
+   "id": "v18",
+   "de": "sich entspannen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to relax",
+   "level": "core",
+   "group": "Ruhe",
+   "example_video": {
+    "text": "Entspann dich mal!",
+    "t": 235
+   },
+   "example_new": "Am Wochenende entspanne ich mich.",
+   "forms": "entspannt sich – hat sich entspannt"
+  },
+  {
+   "id": "v19",
+   "de": "chillen",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to chill, to relax",
+   "level": "core",
+   "group": "Ruhe",
+   "example_video": {
+    "text": "Chill mal!",
+    "t": 244
+   },
+   "example_new": "Wir chillen im Park.",
+   "forms": "chillt – hat gechillt"
+  },
+  {
+   "id": "v20",
+   "de": "locker bleiben",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to stay relaxed",
+   "level": "expression",
+   "group": "Ruhe",
+   "example_video": {
+    "text": "Bleib mal locker!",
+    "t": 245
+   },
+   "example_new": "Bleib locker, das wird schon."
+  },
+  {
+   "id": "v21",
+   "de": "Schluss mit lustig!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Enough fun! / Now it's serious!",
+   "level": "expression",
+   "group": "Ende",
+   "example_video": {
+    "text": "Schluss mit lustig!",
+    "t": 252
+   },
+   "example_new": "Jetzt ist Schluss mit lustig, wir müssen arbeiten."
+  },
+  {
+   "id": "v22",
+   "de": "Ende im Gelände!",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "That's it! / Game over!",
+   "level": "expression",
+   "group": "Ende",
+   "example_video": {
+    "text": "Ende im Gelände!",
+    "t": 254
+   },
+   "example_new": "Kein Geld mehr – Ende im Gelände!"
+  },
+  {
+   "id": "v23",
+   "de": "Aus die Maus!",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "That's it, it's over!",
+   "level": "expression",
+   "group": "Ende",
+   "example_video": {
+    "text": "Aus die Maus!",
+    "t": 258
+   },
+   "example_new": "Fernseher aus – aus die Maus!"
+  },
+  {
+   "id": "v24",
+   "de": "geschmeidig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "smooth, supple; (ugs.) relaxed",
+   "level": "core",
+   "group": "Ruhe",
+   "example_video": {
+    "text": "Immer geschmeidig bleiben!",
+    "t": 274
+   },
+   "example_new": "Die Creme macht die Haut geschmeidig."
+  },
+  {
+   "id": "v25",
+   "de": "Keine Panik auf der Titanic!",
+   "pos": "Ausdruck (Spaß)",
+   "article": null,
+   "plural": null,
+   "en": "Don't panic! (humorous rhyme)",
+   "level": "expression",
+   "group": "Reime",
+   "example_video": {
+    "text": "Keine Panik auf der Titanic!",
+    "t": 276
+   },
+   "example_new": "Wir schaffen das – keine Panik auf der Titanic!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Umgangssprache",
+  "groups": [
+   {
+    "label": "Begrüßung und Befinden",
+    "items": [
+     "Was geht ab?",
+     "Alles bestens.",
+     "Es geht so.",
+     "Alles beim Alten.",
+     "Alter!"
+    ]
+   },
+   {
+    "label": "Höflichkeit und Abschied",
+    "items": [
+     "Keine Ursache!",
+     "Gern geschehen.",
+     "Ebenso! / Ebenfalls! / Gleichfalls!",
+     "Mach's gut!",
+     "Hau rein!",
+     "Halt die Ohren steif!"
+    ]
+   },
+   {
+    "label": "Kritik und Lob",
+    "items": [
+     "nicht alle Tassen im Schrank haben",
+     "spinnen",
+     "bescheuert",
+     "dufter Typ"
+    ]
+   },
+   {
+    "label": "Ruhe und Ende",
+    "items": [
+     "der Feierabend",
+     "sich entspannen",
+     "chillen",
+     "locker bleiben",
+     "geschmeidig",
+     "Schluss mit lustig!",
+     "Ende im Gelände!",
+     "Aus die Maus!",
+     "Alles Roger in Kambodscha!",
+     "Keine Panik auf der Titanic!"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Register: neutral, umgangssprachlich, Jugendsprache",
+   "title_en": "Register: neutral, colloquial, youth slang",
+   "level_note": null,
+   "explanation": "The same function can be expressed in different registers. Neutral: Wie geht es Ihnen/dir? – Auf Wiedersehen. – Danke, gleichfalls. Colloquial: Alles fit? – Mach's gut! – Keine Ursache. Youth slang / very informal: Was geht ab? – Hau rein! – Alter! – Chill mal! Humorous rhymes (Alles Roger in Kambodscha, Keine Panik auf der Titanic) are only used among friends. Criticism (Du spinnst!, Du bist bescheuert!) is rude and only possible between close friends – with strangers it is an insult.",
+   "table": {
+    "head": [
+     "Funktion",
+     "neutral",
+     "umgangssprachlich / Jugendsprache"
+    ],
+    "rows": [
+     [
+      "fragen",
+      "Wie geht es dir?",
+      "Alles fit? / Was geht ab?"
+     ],
+     [
+      "antworten",
+      "Gut, danke.",
+      "Alles bestens. / Alles Roger!"
+     ],
+     [
+      "sich verabschieden",
+      "Auf Wiedersehen.",
+      "Mach's gut! / Hau rein!"
+     ],
+     [
+      "beruhigen",
+      "Bitte bleiben Sie ruhig.",
+      "Chill mal! / Bleib locker!"
+     ],
+     [
+      "beenden",
+      "Wir sind fertig.",
+      "Aus die Maus! / Ende im Gelände!"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Was geht ab?",
+     "t": 3
+    },
+    {
+     "text": "Mach's gut!",
+     "t": 108
+    },
+    {
+     "text": "Bleib mal locker!",
+     "t": 245
+    }
+   ],
+   "examples_new": [
+    "Wie geht es Ihnen, Frau Weber? – Gut, danke.",
+    "Na, alles fit? – Alles bestens!",
+    "Schönes Wochenende! – Danke, gleichfalls!"
+   ],
+   "pitfall": "With your boss or strangers: neutral forms. With friends: colloquial. 'Hau rein!' or 'Alter!' to a teacher would sound strange or rude.",
+   "quick_check": [
+    {
+     "q": "Neutral für „Mach's gut!“?",
+     "a": "Auf Wiedersehen."
+    },
+    {
+     "q": "Antwort auf „Schönen Tag noch!“",
+     "a": "Gleichfalls! / Ebenfalls!"
+    },
+    {
+     "q": "Antwort auf „Danke!“ (informell)",
+     "a": "Keine Ursache!"
+    }
+   ]
+  },
+  {
+   "title_de": "Der Imperativ für Tipps: Schreibe! Bedenke! Sende nie …!",
+   "title_en": "Imperative: Bleib mal locker!",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 48)",
+   "explanation": "Tips and instructions often use the du-imperative: verb stem (+ -e in written or formal style) at the beginning, no subject: Schreib(e) ein Profil! Bedenke, dass … Verbs with e → i change: geben → gib, sehen → sieh, nehmen → nimm. Separable verbs put the prefix at the end: Füll den Fragebogen aus! Negation: Sende niemals …! Unterschreibe keinen Vertrag! Imperative with du: verb stem without -st (entspann dich, bleib, halt). 'mal' makes it softer and more casual: Chill mal!",
+   "table": {
+    "head": [
+     "Infinitiv",
+     "du-Imperativ",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "schreiben",
+      "schreib(e)!",
+      "Schreibe ein Profil über dich."
+     ],
+     [
+      "bedenken",
+      "bedenke!",
+      "Bedenke, dass manche Viertel teurer sind."
+     ],
+     [
+      "senden",
+      "sende!",
+      "Sende niemals Geld an Fremde."
+     ],
+     [
+      "ausfüllen",
+      "füll(e) … aus!",
+      "Füll die Selbstauskunft aus."
+     ],
+     [
+      "geben",
+      "gib!",
+      "Gib nicht zu viel Geld aus."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mach's gut!",
+    "Chill mal!",
+    "Hab einen schönen Tag!"
+   ],
+   "pitfall": "The du-imperative has no -st and no du: Schreib! (not *Schreibst!*). With the polite Sie: Schreiben Sie! – the verb stays the infinitive form + Sie.",
+   "quick_check": [
+    {
+     "q": "___ ein Profil über dich! (schreiben)",
+     "a": "Schreib"
+    },
+    {
+     "q": "___ nicht zu viel Geld aus! (geben)",
+     "a": "Gib"
+    },
+    {
+     "q": "Füll den Fragebogen ___!",
+     "a": "aus"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Entspann dich mal!",
+     "t": 235
+    },
+    {
+     "text": "Bleib mal locker!",
+     "t": 245
+    },
+    {
+     "text": "Halt die Ohren steif!",
+     "t": 122
+    }
+   ]
+  },
+  {
+   "title_de": "Höflichkeitswörter: bitte, vielleicht, zufällig, mal",
+   "title_en": "Particles: mal, doch, och",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 41)",
+   "explanation": "Small words change the tone of a request. bitte: polite in orders and instructions (Ein Brot, bitte. Bitte schließen Sie die Tür.). vielleicht / zufällig / wohl: soften a question and leave room for a no (Hast du vielleicht …?). mal: makes a request casual (Kannst du mal kurz kommen?). The combination Kannst du bitte …? often sounds impatient between friends – especially with a loud voice. Modal particles colour the tone: mal (casual, softer), doch (emphasis, reproach or encouragement), och (hesitation).",
+   "table": {
+    "head": [
+     "Wort",
+     "Wirkung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "bitte",
+      "höflich bei Bestellungen / Anweisungen",
+      "Ein Bier, bitte."
+     ],
+     [
+      "vielleicht",
+      "macht die Frage offen",
+      "Könntest du mir vielleicht helfen?"
+     ],
+     [
+      "zufällig",
+      "keine Erwartung",
+      "Hast du zufällig mein Paket?"
+     ],
+     [
+      "wohl",
+      "vorsichtig, höflich (eher formell)",
+      "Könnten Sie mir wohl sagen …?"
+     ],
+     [
+      "mal",
+      "locker, alltäglich",
+      "Kannst du mal das Fenster aufmachen?"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Komm doch mal vorbei!",
+    "Das ist doch klar!",
+    "Hör mal zu!"
+   ],
+   "pitfall": "In a WhatsApp group, a question + bitte (*Hat jemand ein Paket für mich, bitte?*) can sound like an order. Better: Hat vielleicht jemand ein Paket für mich angenommen?",
+   "quick_check": [
+    {
+     "q": "Im Café: Einen Tee, ___.",
+     "a": "bitte"
+    },
+    {
+     "q": "Hast du ___ ein Paket für mich angenommen? (by chance)",
+     "a": "zufällig"
+    },
+    {
+     "q": "Könntest du mir ___ helfen? (softening adverb)",
+     "a": "vielleicht"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Entspann dich mal!",
+     "t": 235
+    },
+    {
+     "text": "Du hast doch nicht mehr alle Tassen im Schrank!",
+     "t": 153
+    },
+    {
+     "text": "Och, es geht so.",
+     "t": 19
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Verkürzungen: Mach's gut, geht's",
+  "explanation": "In colloquial speech, 'es' is shortened to 's: Mach's gut! (Mach es gut), Wie geht's? (Wie geht es?), Gibt's was Neues? The e in -e endings is often dropped: Ich hab (habe), Tschüss. 'Ciao' is pronounced [tʃaʊ̯].",
+  "items": [
+   {
+    "de": "Mach's gut!",
+    "note": "= Mach es gut!"
+   },
+   {
+    "de": "Wie geht's?",
+    "note": "= Wie geht es?"
+   },
+   {
+    "de": "Tschüss!",
+    "note": "short ü"
+   },
+   {
+    "de": "Ciao!",
+    "note": "[tʃaʊ̯]"
+   }
+  ],
+  "task": "Spielen Sie: „Na, wie geht's? – Alles bestens! – Mach's gut! – Du auch!“"
+ },
+ "real_life": [
+  {
+   "title": "Unter Freunden",
+   "context": "Zwei Freunde treffen sich zufällig. / Two friends meet by chance.",
+   "lines": [
+    {
+     "speaker": "Kai",
+     "text": "Ey, Alter, was geht ab?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Alles fit! Und bei dir?"
+    },
+    {
+     "speaker": "Kai",
+     "text": "Alles beim Alten. Morgen habe ich eine Prüfung."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Keine Panik auf der Titanic! Du schaffst das. Halt die Ohren steif!"
+    },
+    {
+     "speaker": "Kai",
+     "text": "Danke! Hau rein!"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Du auch!"
+    }
+   ]
+  },
+  {
+   "title": "Im Büro",
+   "context": "Neutral mit einer Kollegin. / Neutral with a colleague.",
+   "lines": [
+    {
+     "speaker": "Frau Kurz",
+     "text": "Danke für Ihre Hilfe, Herr Albers."
+    },
+    {
+     "speaker": "Herr Albers",
+     "text": "Gern geschehen."
+    },
+    {
+     "speaker": "Frau Kurz",
+     "text": "Schönes Wochenende!"
+    },
+    {
+     "speaker": "Herr Albers",
+     "text": "Danke, gleichfalls! Auf Wiedersehen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Was passt?",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "Was geht ab?",
+     "What's up?"
+    ],
+    [
+     "Keine Ursache!",
+     "Don't mention it!"
+    ],
+    [
+     "Gleichfalls!",
+     "Same to you!"
+    ],
+    [
+     "Mach's gut!",
+     "Take care!"
+    ],
+    [
+     "Chill mal!",
+     "Relax!"
+    ],
+    [
+     "Aus die Maus!",
+     "That's it!"
+    ],
+    [
+     "Du spinnst!",
+     "You're crazy!"
+    ],
+    [
+     "Alles beim Alten.",
+     "Nothing's changed."
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Richtig reagieren",
+   "instruction_de": "Wählen Sie die passende Reaktion.",
+   "instruction_en": "Choose the right response.",
+   "items": [
+    {
+     "q": "„Vielen Dank!“",
+     "options": [
+      "Keine Ursache!",
+      "Gleichfalls!",
+      "Hau rein!"
+     ],
+     "answer": 0,
+     "explain": "Antwort auf Dank.",
+     "t": 52
+    },
+    {
+     "q": "„Schönen Tag noch!“",
+     "options": [
+      "Ebenfalls!",
+      "Bitte!",
+      "Genau!"
+     ],
+     "answer": 0,
+     "explain": "Antwort auf Wünsche.",
+     "t": 138
+    },
+    {
+     "q": "„Alles fit?“",
+     "options": [
+      "Alles bestens.",
+      "Gern geschehen.",
+      "Tschüss!"
+     ],
+     "answer": 0,
+     "explain": "Antwort auf Befinden.",
+     "t": 9
+    },
+    {
+     "q": "Jemand ist sehr nervös.",
+     "options": [
+      "Bleib mal locker!",
+      "Ende im Gelände!",
+      "Dufter Typ!"
+     ],
+     "answer": 0,
+     "explain": "beruhigen.",
+     "t": 245
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Wortschatz",
+   "title_de": "Register",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "„Hau rein!“ kann man gut zum Chef sagen.",
+     "answer": false,
+     "explain": "sehr salopp.",
+     "t": 112
+    },
+    {
+     "q": "„Gleichfalls!“ ist überall höflich.",
+     "answer": true,
+     "explain": "neutral.",
+     "t": 141
+    },
+    {
+     "q": "„Du bist bescheuert!“ ist eine Beleidigung.",
+     "answer": true,
+     "explain": "unhöflich.",
+     "t": 160
+    },
+    {
+     "q": "„Feierabend“ ist das Ende des Arbeitstages.",
+     "answer": true,
+     "explain": "Feierabend = Arbeitsende.",
+     "t": 233
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Imperativ du",
+   "instruction_de": "Ergänzen Sie den Imperativ.",
+   "instruction_en": "Fill in the imperative.",
+   "items": [
+    {
+     "q": "___ dich mal! (sich entspannen)",
+     "answers": [
+      "Entspann",
+      "Entspanne"
+     ],
+     "explain": "du entspannst → Entspann!"
+    },
+    {
+     "q": "___ mal locker! (bleiben)",
+     "answers": [
+      "Bleib",
+      "Bleibe"
+     ],
+     "explain": "Bleib!"
+    },
+    {
+     "q": "___ die Ohren steif! (halten)",
+     "answers": [
+      "Halt",
+      "Halte"
+     ],
+     "explain": "Halt!"
+    },
+    {
+     "q": "___ mal! (chillen)",
+     "answers": [
+      "Chill"
+     ],
+     "explain": "Chill!"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Neutral sagen",
+   "instruction_de": "Ergänzen Sie die neutrale Form.",
+   "instruction_en": "Fill in the neutral form.",
+   "items": [
+    {
+     "q": "„Mach's gut!“ → Auf ___!",
+     "answers": [
+      "Wiedersehen"
+     ],
+     "explain": "neutral."
+    },
+    {
+     "q": "„Was geht ab?“ → Wie ___ es Ihnen?",
+     "answers": [
+      "geht"
+     ],
+     "explain": "neutral."
+    },
+    {
+     "q": "„Keine Ursache!“ → Gern ___.",
+     "answers": [
+      "geschehen"
+     ],
+     "explain": "neutral."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Partikeln",
+   "instruction_de": "Ergänzen Sie mal oder doch.",
+   "instruction_en": "Fill in mal or doch.",
+   "items": [
+    {
+     "q": "Entspann dich ___!",
+     "answers": [
+      "mal"
+     ],
+     "explain": "mal = locker."
+    },
+    {
+     "q": "Du hast ___ nicht mehr alle Tassen im Schrank!",
+     "answers": [
+      "doch"
+     ],
+     "explain": "doch = Betonung, Vorwurf."
+    },
+    {
+     "q": "Chill ___!",
+     "answers": [
+      "mal"
+     ],
+     "explain": "mal."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "steif!",
+      "Halt",
+      "die Ohren"
+     ],
+     "answer": "Halt die Ohren steif!",
+     "alt": []
+    },
+    {
+     "words": [
+      "mal locker!",
+      "Bleib"
+     ],
+     "answer": "Bleib mal locker!",
+     "alt": []
+    },
+    {
+     "words": [
+      "alle Tassen",
+      "Du hast",
+      "nicht mehr",
+      "im Schrank!",
+      "doch"
+     ],
+     "answer": "Du hast doch nicht mehr alle Tassen im Schrank!",
+     "alt": []
+    },
+    {
+     "words": [
+      "auf der Titanic!",
+      "Keine Panik"
+     ],
+     "answer": "Keine Panik auf der Titanic!",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Alles Roger in Kambodscha!“",
+     "options": [
+      "Alles in Ordnung!",
+      "Ich fahre nach Kambodscha.",
+      "Roger ist mein Freund."
+     ],
+     "answer": 0,
+     "explain": "Spaßreim = alles okay.",
+     "t": 207
+    },
+    {
+     "q": "„Schluss mit lustig!“",
+     "options": [
+      "Jetzt wird es ernst.",
+      "Das war lustig.",
+      "Lass uns lachen."
+     ],
+     "answer": 0,
+     "explain": "= kein Spaß mehr.",
+     "t": 252
+    },
+    {
+     "q": "„Immer geschmeidig bleiben!“",
+     "options": [
+      "Bleib entspannt!",
+      "Mach Sport!",
+      "Sei vorsichtig!"
+     ],
+     "answer": 0,
+     "explain": "geschmeidig (ugs.) = locker.",
+     "t": 274
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Chat unter Freunden",
+   "instruction_de": "Schreiben Sie einen kurzen Chat (8–10 Nachrichten) zwischen zwei Freunden. Benutzen Sie mindestens sechs Ausdrücke aus dem Video. Schreiben Sie danach dieselbe Situation neutral (3–4 Sätze).",
+   "instruction_en": "Write an informal chat and a neutral version.",
+   "items": [
+    {
+     "q": "informell – neutral"
+    }
+   ],
+   "model": "Lena: Hey, was geht ab? – Mo: Alles fit! Und bei dir? – Lena: Alles beim Alten. Ich hab morgen mein Vorstellungsgespräch. – Mo: Keine Panik auf der Titanic! Du schaffst das. – Lena: Danke! Bin trotzdem nervös. – Mo: Chill mal, bleib locker. Danach gehen wir feiern! – Lena: Super, dann Schluss mit lustig, ich muss jetzt lernen. – Mo: Halt die Ohren steif! Hau rein! – Lena: Du auch! Neutral: Guten Tag, wie geht es Ihnen? – Danke, gut. Ich habe morgen ein Vorstellungsgespräch. – Viel Erfolg! – Vielen Dank, Ihnen auch einen schönen Tag."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Registerwechsel: Spielen Sie dieselbe Szene zweimal – einmal unter Freunden, einmal mit einer Chefin. / Same scene, two registers.",
+  "prep": [
+   "Begrüßung",
+   "Wie geht's?",
+   "Verabschiedung mit guten Wünschen"
+  ],
+  "starters": [
+   "Was geht ab? / Guten Tag!",
+   "Alles fit? / Wie geht es Ihnen?",
+   "Mach's gut! / Auf Wiedersehen!",
+   "Gleichfalls!",
+   "Keine Ursache! / Gern geschehen."
+  ],
+  "checklist": [
+   "I used informal phrases with friends.",
+   "I used neutral phrases with the boss.",
+   "I responded to wishes (gleichfalls).",
+   "I avoided rude words."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Antwort auf „Danke!“ (informell)?",
+    "a": "Keine Ursache!"
+   },
+   {
+    "q": "Was bedeutet „Halt die Ohren steif!“?",
+    "a": "Gib nicht auf! / Viel Kraft!"
+   },
+   {
+    "q": "Neutral für „Hau rein!“?",
+    "a": "Auf Wiedersehen / Tschüss"
+   },
+   {
+    "q": "Was ist Feierabend?",
+    "a": "das Ende des Arbeitstages"
+   },
+   {
+    "q": "Imperativ: ___ dich mal! (entspannen)",
+    "a": "Entspann"
+   },
+   {
+    "q": "Ist „Du bist bescheuert!“ höflich?",
+    "a": "Nein, unhöflich."
+   }
+  ],
+  "can_do": [
+   "I understand colloquial phrases.",
+   "I can respond to thanks and wishes.",
+   "I choose the right register.",
+   "I understand rhymes and idioms."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie begrüßen Sie Freunde, wie Ihre Chefin?",
+   "Welchen umgangssprachlichen Ausdruck finden Sie am lustigsten?",
+   "Gibt es in Ihrer Sprache lustige Reime wie „Keine Panik auf der Titanic“?",
+   "Was sagen Sie, wenn jemand sehr nervös ist?"
+  ]
+ },
+ "culture_note": {
+  "title": "Jugendsprache in Deutschland",
+  "text": "German youth slang changes quickly and mixes in English, Turkish and Arabic words – 'Alter', 'chillen', 'cringe', 'wallah' or 'lost' are examples. Every year the publisher Langenscheidt chooses a 'Jugendwort des Jahres' (youth word of the year). Rhyming phrases such as 'Alles Roger in Kambodscha' or 'Keine Panik auf der Titanic' are older and used jokingly by people of all ages. Learners should understand slang, but use it carefully: what sounds cool among friends can sound strange or rude at work or with older people."
+ }
+}

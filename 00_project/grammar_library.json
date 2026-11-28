@@ -5968,5 +5968,66 @@
    }
   ],
   "first_ep": 84
+ },
+ "register_umgangssprache": {
+  "title_de": "Register: neutral, umgangssprachlich, Jugendsprache",
+  "title_en": "Register: neutral, colloquial, youth slang",
+  "level_note": null,
+  "explanation": "The same function can be expressed in different registers. Neutral: Wie geht es Ihnen/dir? – Auf Wiedersehen. – Danke, gleichfalls. Colloquial: Alles fit? – Mach's gut! – Keine Ursache. Youth slang / very informal: Was geht ab? – Hau rein! – Alter! – Chill mal! Humorous rhymes (Alles Roger in Kambodscha, Keine Panik auf der Titanic) are only used among friends. Criticism (Du spinnst!, Du bist bescheuert!) is rude and only possible between close friends – with strangers it is an insult.",
+  "table": {
+   "head": [
+    "Funktion",
+    "neutral",
+    "umgangssprachlich / Jugendsprache"
+   ],
+   "rows": [
+    [
+     "fragen",
+     "Wie geht es dir?",
+     "Alles fit? / Was geht ab?"
+    ],
+    [
+     "antworten",
+     "Gut, danke.",
+     "Alles bestens. / Alles Roger!"
+    ],
+    [
+     "sich verabschieden",
+     "Auf Wiedersehen.",
+     "Mach's gut! / Hau rein!"
+    ],
+    [
+     "beruhigen",
+     "Bitte bleiben Sie ruhig.",
+     "Chill mal! / Bleib locker!"
+    ],
+    [
+     "beenden",
+     "Wir sind fertig.",
+     "Aus die Maus! / Ende im Gelände!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wie geht es Ihnen, Frau Weber? – Gut, danke.",
+   "Na, alles fit? – Alles bestens!",
+   "Schönes Wochenende! – Danke, gleichfalls!"
+  ],
+  "pitfall": "With your boss or strangers: neutral forms. With friends: colloquial. 'Hau rein!' or 'Alter!' to a teacher would sound strange or rude.",
+  "quick_check": [
+   {
+    "q": "Neutral für „Mach's gut!“?",
+    "a": "Auf Wiedersehen."
+   },
+   {
+    "q": "Antwort auf „Schönen Tag noch!“",
+    "a": "Gleichfalls! / Ebenfalls!"
+   },
+   {
+    "q": "Antwort auf „Danke!“ (informell)",
+    "a": "Keine Ursache!"
+   }
+  ],
+  "first_ep": 85
  }
 }
