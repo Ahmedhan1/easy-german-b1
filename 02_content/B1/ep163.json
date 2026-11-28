@@ -1,0 +1,1852 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 163,
+ "video_id": "d_EsGY79Tv0",
+ "video_title": "What's Faster in Germany? Train or Car? | Easy German 532",
+ "duration_s": 1242,
+ "title_de": "Zug oder Auto?",
+ "title_en": "What's faster in Germany? Train or car?",
+ "hook": "550 km from Berlin to Frankfurt: Manuel takes an electric car, Cari and Janusch take the train. Traffic jams, delays, wrong carriages, charging trouble and a hitchhiker – who arrives first?",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich vergleiche Verkehrsmittel.",
+   "en": "I compare means of transport."
+  },
+  {
+   "de": "Ich beschreibe Probleme auf Reisen.",
+   "en": "I describe problems when travelling."
+  },
+  {
+   "de": "Ich drücke Bedauern über die Vergangenheit aus.",
+   "en": "I express regret about the past."
+  },
+  {
+   "de": "Ich erzähle eine Reise chronologisch.",
+   "en": "I tell a journey in chronological order."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "vergleichen",
+   "über Probleme sprechen",
+   "ein Fazit ziehen"
+  ],
+  "wortschatz": [
+   "Verkehr",
+   "Reisen",
+   "Zeit"
+  ],
+  "grammatik": [
+   "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "Irreale Vergangenheit: Fast wäre ich gestolpert."
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Bahn und Autobahn",
+  "film": "What's Faster in Germany? Train or Car?"
+ },
+ "meet_episode": {
+  "intro": "A race across Germany: Manuel drives an electric car from Berlin to Frankfurt, Cari and Janusch take public transport.",
+  "speakers": [
+   {
+    "name": "Manuel",
+    "role": "car"
+   },
+   {
+    "name": "Cari",
+    "role": "train"
+   },
+   {
+    "name": "Janusch",
+    "role": "train"
+   },
+   {
+    "name": "Chris",
+    "role": "camera, car"
+   },
+   {
+    "name": "Tramper",
+    "role": "hitchhiker"
+   }
+  ],
+  "format": "Travel vlog / experiment.",
+  "before_watch": [
+   "Do you prefer travelling by car or by train?",
+   "Have you ever travelled with Deutsche Bahn?",
+   "What can go wrong on a long journey?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How far is it from Berlin to Frankfurt?",
+     "options": [
+      "550 km",
+      "250 km",
+      "850 km"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What kind of car does Manuel drive?",
+     "options": [
+      "An electric car",
+      "A diesel",
+      "A camper van"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who wins the race?",
+     "options": [
+      "The train",
+      "The car",
+      "Nobody"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What is the first problem for Cari and Janusch?",
+     "options": [
+      "The tram is delayed",
+      "They lose a ticket",
+      "They miss the train"
+     ],
+     "answer": 0,
+     "t": 111
+    },
+    {
+     "q": "Why is Janusch annoyed with Cari?",
+     "options": [
+      "An argument about luggage",
+      "She ate his food",
+      "She was late"
+     ],
+     "answer": 0,
+     "t": 329
+    },
+    {
+     "q": "What does Manuel learn from Janusch?",
+     "options": [
+      "To take a short nap when tired",
+      "To drive fast",
+      "To charge the car"
+     ],
+     "answer": 0,
+     "t": 549
+    },
+    {
+     "q": "What is the problem with charging?",
+     "options": [
+      "Manuel doesn't know how it works",
+      "There is no electricity",
+      "The card is lost"
+     ],
+     "answer": 0,
+     "t": 625
+    },
+    {
+     "q": "Where does the hitchhiker want to go?",
+     "options": [
+      "Mannheim",
+      "Munich",
+      "Cologne"
+     ],
+     "answer": 0,
+     "t": 866
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Manuel",
+   "text": "Deutsche lieben Autofahren, aber auch Züge sind in Deutschland populär, und wir wollen heute mal ein ganz einfaches Experiment machen. Wir wollen wissen: Was ist eigentlich besser, und was ist schneller, Autofahren oder Zugfahren? Um das herauszufinden, werden Cari und Janusch jetzt gleich mit dem Zug nach Frankfurt am Main fahren, und ich werde mit dem Auto die gleiche Strecke fahren."
+  },
+  {
+   "id": "s002",
+   "t": 25,
+   "speaker": "Cari",
+   "text": "Es ist 10 Uhr morgens, Manuel. Bis Frankfurt sind es 550 Kilometer. Was glaubst du denn, wer gewinnt?"
+  },
+  {
+   "id": "s003",
+   "t": 32,
+   "speaker": "Manuel",
+   "text": "Icke!"
+  },
+  {
+   "id": "s004",
+   "t": 32,
+   "speaker": "Cari",
+   "text": "Das bezweifle ich. Wir sehen uns heute Abend in Frankfurt, Manuel. Los geht's!"
+  },
+  {
+   "id": "s005",
+   "t": 50,
+   "speaker": "Manuel",
+   "text": "So, erst mal aus Berlin rauskommen. Das ist immer das Schwierigste, wenn man mit dem Auto fährt, denn es ist Montagmorgen, Berufsverkehr, und die Stadt ist völlig verstopft mit Autos."
+  },
+  {
+   "id": "s006",
+   "t": 77,
+   "speaker": "Cari",
+   "text": "Janusch, wir wollen heute mal wirklich beweisen, dass wir mit öffentlichen Verkehrsmitteln schneller sind als Manuel mit seinem Elektroauto. Deswegen fahren wir mit der Tram. Freust du dich schon?"
+  },
+  {
+   "id": "s007",
+   "t": 88,
+   "speaker": "Janusch",
+   "text": "Ich freue mich, aber es ist illusorisch. Wir brauchen viel mehr Zeit, um nach Frankfurt zu kommen."
+  },
+  {
+   "id": "s008",
+   "t": 96,
+   "speaker": "Cari",
+   "text": "Das denkst du? Ich glaube, dass Manuel viel länger brauchen wird. Schauen wir mal."
+  },
+  {
+   "id": "s009",
+   "t": 111,
+   "speaker": "Cari",
+   "text": "Da haben wir schon das erste Problem: Unregelmäßigkeiten wegen technischer Störung. Die M8, die hier zum Hauptbahnhof fährt, ist verspätet."
+  },
+  {
+   "id": "s010",
+   "t": 125,
+   "speaker": "Manuel",
+   "text": "Als wir hier entschieden haben, dieses Rennen zu machen, habe ich gesagt: Okay, dann will ich aber wenigstens mit einem Elektroauto fahren, damit wir nicht noch hier die Umwelt verpesten.",
+   "flag": "unclear",
+   "note": "A remark about the car brand is omitted"
+  },
+  {
+   "id": "s011",
+   "t": 144,
+   "speaker": "Manuel",
+   "text": "Da ist der Hauptbahnhof. Da fahren die anderen jetzt mit dem Zug, und wir werden hier durchs Regierungsviertel geleitet und versuchen, zur Autobahn zu finden. Hier wohnt der Bundespräsident, im Schloss Bellevue. Eine schöne Stadtrundfahrt kriegen wir hier noch, Chris, auf dem Weg zur Autobahn. Und guck mal, da ist die Siegessäule."
+  },
+  {
+   "id": "s012",
+   "t": 177,
+   "speaker": "Cari",
+   "text": "Schauen wir mal, wo Manuel ist. Aha, Manuel ist im Tiergarten. Er ist jetzt für den Moment schneller. Wir haben die Standortfreigabe aktiviert, dass wir uns gegenseitig sehen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s013",
+   "t": 200,
+   "speaker": "Manuel",
+   "text": "So, Chris, wir haben es geschafft, wir sind auf der Autobahn. Also bis jetzt nur die Stadtautobahn, hier ist immer noch 80 Geschwindigkeitslimit, aber immerhin schon mal raus aus der Stadt."
+  },
+  {
+   "id": "s014",
+   "t": 229,
+   "speaker": "Cari",
+   "text": "Für manche Leute sind Bahnhöfe ja laut und stressig. Für mich ist das einfach nur ein Sehnsuchtsort. Es ist so schön hier. Ich sollte eigentlich mal öfter hierherkommen, einfach hier die Leute beobachten. Da ist Janusch wieder. Er hat lecker eingekauft."
+  },
+  {
+   "id": "s015",
+   "t": 281,
+   "speaker": "Cari",
+   "text": "Hier schon das erste Problem: Die Wagen wurden falsch angezeigt in der App. Jetzt müssen wir ans andere Ende des Zuges.",
+   "flag": "unclear",
+   "note": "Swear word omitted"
+  },
+  {
+   "id": "s016",
+   "t": 301,
+   "speaker": "Cari",
+   "text": "Das ist echt immer so, immer ist irgendwas."
+  },
+  {
+   "id": "s017",
+   "t": 317,
+   "speaker": "Cari",
+   "text": "Janusch, wie geht's dir?"
+  },
+  {
+   "id": "s018",
+   "t": 318,
+   "speaker": "Janusch",
+   "text": "Ich bin jetzt gerade ein bisschen sauer."
+  },
+  {
+   "id": "s019",
+   "t": 321,
+   "speaker": "Cari",
+   "text": "Du bist sauer? Warum? Auf mich oder auf die Bahn?"
+  },
+  {
+   "id": "s020",
+   "t": 325,
+   "speaker": "Janusch",
+   "text": "Auf dich!"
+  },
+  {
+   "id": "s021",
+   "t": 329,
+   "speaker": "Janusch",
+   "text": "Weil du mir zuerst einen Koffer abnimmst und sagst: „Nee, du fährst mit einem Koffer“, und dann meckerst du mich an, dass ich viel Gepäck habe. Dabei habe ich nicht viel Gepäck.",
+   "flag": "unclear",
+   "note": "Vulgar word replaced; partly unclear"
+  },
+  {
+   "id": "s022",
+   "t": 344,
+   "speaker": "Cari",
+   "text": "Streit in der Bahn! Du musst das jetzt im Internet vor unseren Millionen Zuschauern austragen, Janusch. Das ist immer ein Problem bei Janusch und mir: Ich bin Minimalistin, er ist Maximalist. Mit Humor, immer.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 373,
+   "speaker": "Cari",
+   "text": "Zug fährt natürlich nicht pünktlich ab."
+  },
+  {
+   "id": "s024",
+   "t": 387,
+   "speaker": "Cari",
+   "text": "Wir sind jetzt gerade losgefahren mit der Bahn. Wir sind jetzt südlich von Berlin. Manuel ist natürlich schon eine Stunde vor uns losgefahren, der ist jetzt schon in Sachsen-Anhalt. Aber ich sag's euch: Den werden wir jetzt einholen."
+  },
+  {
+   "id": "s025",
+   "t": 405,
+   "speaker": "Manuel",
+   "text": "Ich meine, wir schimpfen immer, wie schlecht die Bahn ist und die Infrastruktur der Bahn. Aber ganz ehrlich: Die Autobahn bis jetzt, erste zwei Stunden, habe ich das Gefühl, sind wir auch hauptsächlich durch Baustellen gefahren. Also Infrastruktur ist ein großes Thema. In Deutschland muss viel getan werden."
+  },
+  {
+   "id": "s026",
+   "t": 431,
+   "speaker": "Manuel",
+   "text": "Okay, Chris, bist du bereit? Keine Geschwindigkeitsbegrenzung. Das macht natürlich Spaß, aber mittlerweile bin ich alt und vernünftig und würde nicht mein Leben aufs Spiel setzen, und schon gar nicht deins, nur für so ein bisschen Adrenalin. Man merkt diese Geschwindigkeit gar nicht. Das ist das Krasse bei diesem Auto. Wenn ich früher mal mit einem Auto schnell gefahren bin, dann merkst du das ja sofort, wie es rumpelt und pocht und irgendwie klappert."
+  },
+  {
+   "id": "s027",
+   "t": 470,
+   "speaker": "Manuel",
+   "text": "Ich habe viel Kaffee getrunken. Wir müssen eine erste Pinkelpause einlegen."
+  },
+  {
+   "id": "s028",
+   "t": 491,
+   "speaker": "Cari",
+   "text": "So, Leute, auch das wird gefilmt: Ich gehe jetzt zur Toilette. Das Gute ist: Wenn ich im Zug zur Toilette muss, dann kann ich einfach gehen, während der Zug fährt, anders als Manuel."
+  },
+  {
+   "id": "s029",
+   "t": 517,
+   "speaker": "Manuel",
+   "text": "Okay, auf Toilette gehen ist im Zug definitiv netter als auf der Autobahnraststätte. Bevor wir weiterfahren, Chris, einmal kurz schauen: Hier sind wir, da sind die anderen. Wir haben einen kleinen Vorsprung. Also wenn wir uns beeilen, schaffen wir es."
+  },
+  {
+   "id": "s030",
+   "t": 543,
+   "speaker": "Cari",
+   "text": "Janusch ist jetzt schon eingeschlafen. Er hat heute Nacht nicht so viel geschlafen, deswegen ist er jetzt schon müde."
+  },
+  {
+   "id": "s031",
+   "t": 549,
+   "speaker": "Manuel",
+   "text": "Wenn ich müde werde beim Autofahren, dann fahre ich tatsächlich öfters mal auf einen Parkplatz und versuche, so für zehn Minuten kurz einzunicken, und dann hat man wieder Energie. Hat mir Janusch beigebracht, der war ja früher Lkw-Fahrer."
+  },
+  {
+   "id": "s032",
+   "t": 565,
+   "speaker": "Cari",
+   "text": "Das Gute in der Bahn ist natürlich: Wir können jederzeit schlafen. Schläfst du wirklich?"
+  },
+  {
+   "id": "s033",
+   "t": 579,
+   "speaker": "Manuel",
+   "text": "Okay, das Auto meldet, es möchte geladen werden, und navigiert uns zu einer Ladestation. Ich weiß gar nicht, wie man das nennt, und ich habe das auch noch nie gemacht. Also ich bin sehr gespannt, ob wir das hinkriegen."
+  },
+  {
+   "id": "s034",
+   "t": 604,
+   "speaker": "Manuel",
+   "text": "Ich bin mir nicht sicher, ob wir richtig sind. Wir probieren es. „Verwende deine Ladekarte, scanne deine Bankkarte.“ Okay."
+  },
+  {
+   "id": "s035",
+   "t": 622,
+   "speaker": "Cari",
+   "text": "Na, ladet ihr gerade?",
+   "flag": "unclear",
+   "note": "On the phone"
+  },
+  {
+   "id": "s036",
+   "t": 625,
+   "speaker": "Manuel",
+   "text": "Wir versuchen's. Ich check nicht, wie man das Ding lädt. Ich drücke hier mal auf „Start charging“, aber es klappt nicht."
+  },
+  {
+   "id": "s037",
+   "t": 646,
+   "speaker": "Cari",
+   "text": "Hast du gesehen, dass wir an euch vorbeigezogen sind? Guck mal auf die Karte!"
+  },
+  {
+   "id": "s038",
+   "t": 654,
+   "speaker": "Manuel",
+   "text": "Ich freue mich für euch, aber das kann nicht so schwer sein. Ich rufe dich zurück. Mach mich nicht fertig! Ich krieg das nicht hin."
+  },
+  {
+   "id": "s039",
+   "t": 682,
+   "speaker": "Manuel",
+   "text": "Endlich lädt das Auto. Die Batterie wird voller."
+  },
+  {
+   "id": "s040",
+   "t": 777,
+   "speaker": "Manuel",
+   "text": "Zeit für eine Mittagspause. Chris, siehst du das Auto da? Wir sind an der falschen Station. Da hinten ist die richtige Ladesäule für uns. Ich meine, das Auto lädt, aber wahrscheinlich hätten wir das da machen sollen, weil es wahrscheinlich billiger gewesen wäre. Wieso haben wir die nicht gesehen?",
+   "flag": "unclear",
+   "note": "Brand name omitted"
+  },
+  {
+   "id": "s041",
+   "t": 806,
+   "speaker": "Cari",
+   "text": "Guck mal: In diesen Minuten überqueren wir die Grenze zu Hessen. Hessen ist das Bundesland, in dem auch Frankfurt liegt. Wir bewegen uns mit riesigen Schritten in Richtung Frankfurt, während Manuel immer noch auf dem Parkplatz steht und sein Auto lädt. Der Arme!"
+  },
+  {
+   "id": "s042",
+   "t": 827,
+   "speaker": "Manuel",
+   "text": "Wo musst du hin?"
+  },
+  {
+   "id": "s043",
+   "t": 832,
+   "speaker": "Tramper",
+   "text": "Frankfurt."
+  },
+  {
+   "id": "s044",
+   "t": 832,
+   "speaker": "Manuel",
+   "text": "Aber wir drehen ein YouTube-Video, du müsstest dann mit im Video sein."
+  },
+  {
+   "id": "s045",
+   "t": 838,
+   "speaker": "Tramper",
+   "text": "Okay."
+  },
+  {
+   "id": "s046",
+   "t": 838,
+   "speaker": "Manuel",
+   "text": "Okay, spring rein!"
+  },
+  {
+   "id": "s047",
+   "t": 839,
+   "speaker": "Manuel",
+   "text": "So, ich hatte fast ein bisschen gehofft, dass das passiert, weil das finde ich eine der schönsten Sachen am Autofahren: wenn man einen Tramper, einen Hitchhiker mitnehmen kann. Das passiert ja selten heutzutage. Erzähl uns kurz: Wo bist du losgefahren, und wo geht die Reise hin?"
+  },
+  {
+   "id": "s048",
+   "t": 866,
+   "speaker": "Tramper",
+   "text": "Ich bin in Brandenburg gestartet, und mein Ziel ist heute Mannheim, also noch ein Stück hinter Frankfurt."
+  },
+  {
+   "id": "s049",
+   "t": 872,
+   "speaker": "Manuel",
+   "text": "Okay, dann nehmen wir dich jetzt bis nach Frankfurt mit."
+  },
+  {
+   "id": "s050",
+   "t": 875,
+   "speaker": "Tramper",
+   "text": "Ja, ist halt doch billiger als ICE."
+  },
+  {
+   "id": "s051",
+   "t": 897,
+   "speaker": "Cari",
+   "text": "Pünktlich auf die Minute! Das habe ich ja noch nie erlebt. Also habe ich schon mal erlebt, aber schon sehr lange nicht mehr, dass die Bahn so pünktlich ist. Muss sagen, da haben wir wirklich Glück gehabt heute. Pech für Manuel!"
+  },
+  {
+   "id": "s052",
+   "t": 919,
+   "speaker": "Cari",
+   "text": "So, während Manuel noch auf der Autobahn düst, steige ich ganz gemütlich zur besten Sommerzeit aus dem Zug in Frankfurt. Sehr schöner Bahnhof, oder?"
+  },
+  {
+   "id": "s053",
+   "t": 937,
+   "speaker": "Janusch",
+   "text": "Ja, total."
+  },
+  {
+   "id": "s054",
+   "t": 938,
+   "speaker": "Cari",
+   "text": "Das ist der Vorteil, wenn man Zug fährt, dass man einfach mehr sieht. Wir fahren jetzt weiter mit der S-Bahn. In vielen Bahntickets ist das sogar mit drin, man kann dann noch in der Stadt bis zum Ziel mitfahren."
+  },
+  {
+   "id": "s055",
+   "t": 962,
+   "speaker": "Cari",
+   "text": "Hallo, Manuel, wie geht's dir? Wir stehen mitten in Frankfurt. Wir stehen gerade vor der Frankfurter Börse, weißt du, da ist so ein Bulle auf der Straße. Wie lange fährst du noch?"
+  },
+  {
+   "id": "s056",
+   "t": 979,
+   "speaker": "Manuel",
+   "text": "Also 45 Minuten, dann müssen wir wieder das Auto aufladen. Wir haben nämlich nur noch 23 Prozent."
+  },
+  {
+   "id": "s057",
+   "t": 979,
+   "speaker": "Cari",
+   "text": "Katastrophe!"
+  },
+  {
+   "id": "s058",
+   "t": 1000,
+   "speaker": "Cari",
+   "text": "So, Leute, es ist 16:42 Uhr. Wir haben es geschafft, wir sind als Erste am Hotel. Und jetzt frage ich mich natürlich, Janusch: Was machen wir mit unserer gewonnenen Zeit?"
+  },
+  {
+   "id": "s059",
+   "t": 1012,
+   "speaker": "Janusch",
+   "text": "In meinem Fall: ein Nickerchen, dann alles gemütlich auspacken, vielleicht Gitarre spielen, etwas essen gehen."
+  },
+  {
+   "id": "s060",
+   "t": 1019,
+   "speaker": "Cari",
+   "text": "Schlafen und essen, das sind Janusch' Ziele für heute. Du gehst schlafen, und ich suche schon mal ein Restaurant raus für heute Abend."
+  },
+  {
+   "id": "s061",
+   "t": 1079,
+   "speaker": "Manuel",
+   "text": "Da ist sie, die Skyline von Frankfurt am Main. 18:12 Uhr. Hat ja gar nicht lange gedauert, nur gut acht Stunden. Und wir sehen sie schon: die fünftgrößte Stadt Deutschlands.",
+   "flag": "unclear",
+   "note": "ASR: 'viertgrößte'; Frankfurt is the fifth-largest city"
+  },
+  {
+   "id": "s062",
+   "t": 1099,
+   "speaker": "Manuel",
+   "text": "Schön, dich kennenzulernen! Gute Weiterreise!"
+  },
+  {
+   "id": "s063",
+   "t": 1105,
+   "speaker": "Tramper",
+   "text": "Ein Highlight meiner Tramp-Erfahrungen. Ciao, ciao!"
+  },
+  {
+   "id": "s064",
+   "t": 1115,
+   "speaker": "Cari",
+   "text": "Hallo? Zehn Minuten, sind wir da? Okay, ich muss noch mein Spiel zu Ende spielen. Okay, ich rufe an, tschüss!",
+   "flag": "unclear",
+   "note": "Swear word omitted"
+  },
+  {
+   "id": "s065",
+   "t": 1135,
+   "speaker": "Manuel",
+   "text": "Schweres Leben! Sie müssen erst zu Ende zocken, bevor sie uns begrüßen."
+  },
+  {
+   "id": "s066",
+   "t": 1159,
+   "speaker": "Manuel",
+   "text": "Da ist er ja!"
+  },
+  {
+   "id": "s067",
+   "t": 1164,
+   "speaker": "Cari",
+   "text": "Ihr habt gewonnen! Zug schlägt Auto, wir haben es rausgefunden.",
+   "flag": "unclear",
+   "note": "Speaker attribution uncertain"
+  },
+  {
+   "id": "s068",
+   "t": 1173,
+   "speaker": "Janusch",
+   "text": "Manuel, du hast es gerade noch geschafft, im Hellen anzukommen."
+  },
+  {
+   "id": "s069",
+   "t": 1178,
+   "speaker": "Manuel",
+   "text": "Was ist unser Fazit? Was war denn schneller?"
+  },
+  {
+   "id": "s070",
+   "t": 1182,
+   "speaker": "Cari",
+   "text": "Zug."
+  },
+  {
+   "id": "s071",
+   "t": 1183,
+   "speaker": "Manuel",
+   "text": "Was war bequemer?"
+  },
+  {
+   "id": "s072",
+   "t": 1184,
+   "speaker": "Cari",
+   "text": "Auch Zug."
+  },
+  {
+   "id": "s073",
+   "t": 1186,
+   "speaker": "Manuel",
+   "text": "Was hatte mehr Adrenalin?"
+  },
+  {
+   "id": "s074",
+   "t": 1188,
+   "speaker": "Cari",
+   "text": "Der Zug!"
+  },
+  {
+   "id": "s075",
+   "t": 1188,
+   "speaker": "Manuel",
+   "text": "Auto."
+  },
+  {
+   "id": "s076",
+   "t": 1188,
+   "speaker": "Manuel",
+   "text": "Jetzt freuen wir uns auf eure Erfahrungen. Seid ihr schon mal auf der deutschen Autobahn gefahren? Seid ihr schon mal mit Zügen in Deutschland gefahren? Was findet ihr denn besser und komfortabler? Schreibt uns eure Meinung! Danke, dass ihr heute den ganzen Tag durch Deutschland gefahren seid. Bis bald, ciao, ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 689,
+   "asr": "Sponsor: VPN",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (11:29–12:40) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 1190,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (19:50–20:42) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Vlog: Manuel drives an electric car from Berlin to Frankfurt while Cari and Janusch take the train. Swear words are omitted or softened, a remark about the car brand and the hitchhiker's name are omitted (content policy). Sponsor and membership plugs omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 134,
+   "asr": "von einer marke die ich privat definitiv auch nicht kaufen würde",
+   "edited": "(omitted)",
+   "reason": "Brand remark omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 276,
+   "asr": "so eine scheiße",
+   "edited": "(omitted)",
+   "reason": "Swear word omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 333,
+   "asr": "kagst du auf mich rum",
+   "edited": "meckerst du mich an",
+   "reason": "Vulgar word replaced (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 326,
+   "asr": "ein koffer klaust",
+   "edited": "einen Koffer abnimmst",
+   "reason": "Word softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 854,
+   "asr": "den kasen / klasen",
+   "edited": "(omitted)",
+   "reason": "Hitchhiker's name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 1085,
+   "asr": "viertgrößte",
+   "edited": "fünftgrößte",
+   "reason": "Factual correction (Frankfurt is Germany's fifth-largest city)",
+   "confidence": "medium"
+  },
+  {
+   "t": 1122,
+   "asr": "shit",
+   "edited": "(omitted)",
+   "reason": "Swear word omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "bezweifeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to doubt",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Das bezweifle ich.",
+    "t": 32
+   },
+   "example_new": "Ich bezweifle, dass er kommt.",
+   "forms": "bezweifelt – hat bezweifelt"
+  },
+  {
+   "id": "v02",
+   "de": "Berufsverkehr",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "rush-hour traffic",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "denn es ist Montagmorgen, Berufsverkehr",
+    "t": 50
+   },
+   "example_new": "Im Berufsverkehr ist die Bahn voll."
+  },
+  {
+   "id": "v03",
+   "de": "verstopft",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "congested; blocked",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "die Stadt ist völlig verstopft mit Autos",
+    "t": 50
+   },
+   "example_new": "Die Straßen sind verstopft."
+  },
+  {
+   "id": "v04",
+   "de": "beweisen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to prove",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "wir wollen heute mal wirklich beweisen",
+    "t": 77
+   },
+   "example_new": "Kannst du das beweisen?",
+   "forms": "beweist – hat bewiesen"
+  },
+  {
+   "id": "v05",
+   "de": "Störung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Störungen",
+   "en": "disruption, fault",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Unregelmäßigkeiten wegen technischer Störung",
+    "t": 111
+   },
+   "example_new": "Wegen einer Störung fällt der Zug aus."
+  },
+  {
+   "id": "v06",
+   "de": "verspätet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "delayed",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "ist verspätet",
+    "t": 111
+   },
+   "example_new": "Der Zug ist 20 Minuten verspätet.",
+   "note": "die Verspätung"
+  },
+  {
+   "id": "v07",
+   "de": "verpesten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to pollute",
+   "level": "extra",
+   "group": "Umwelt",
+   "example_video": {
+    "text": "damit wir nicht noch hier die Umwelt verpesten",
+    "t": 125
+   },
+   "example_new": "Abgase verpesten die Luft.",
+   "forms": "verpestet – hat verpestet"
+  },
+  {
+   "id": "v08",
+   "de": "Geschwindigkeitslimit",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Geschwindigkeitslimits",
+   "en": "speed limit",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "hier ist immer noch 80 Geschwindigkeitslimit",
+    "t": 200
+   },
+   "example_new": "Auf vielen Autobahnen gibt es kein Geschwindigkeitslimit."
+  },
+  {
+   "id": "v09",
+   "de": "Sehnsuchtsort",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sehnsuchtsorte",
+   "en": "place one longs for",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Für mich ist das einfach nur ein Sehnsuchtsort.",
+    "t": 229
+   },
+   "example_new": "Das Meer ist mein Sehnsuchtsort."
+  },
+  {
+   "id": "v10",
+   "de": "sauer",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "annoyed, cross",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich bin jetzt gerade ein bisschen sauer.",
+    "t": 318
+   },
+   "example_new": "Bist du sauer auf mich?"
+  },
+  {
+   "id": "v11",
+   "de": "Gepäck",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "luggage",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "dass ich viel Gepäck habe",
+    "t": 329
+   },
+   "example_new": "Ich reise mit wenig Gepäck."
+  },
+  {
+   "id": "v12",
+   "de": "pünktlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "punctual, on time",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Zug fährt natürlich nicht pünktlich ab.",
+    "t": 373
+   },
+   "example_new": "Der Bus kommt immer pünktlich."
+  },
+  {
+   "id": "v13",
+   "de": "einholen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to catch up with",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Den werden wir jetzt einholen.",
+    "t": 387
+   },
+   "example_new": "Wir holen die anderen bald ein.",
+   "forms": "holt ein – hat eingeholt"
+  },
+  {
+   "id": "v14",
+   "de": "schimpfen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to grumble, to complain",
+   "level": "core",
+   "group": "Konflikte",
+   "example_video": {
+    "text": "wir schimpfen immer, wie schlecht die Bahn ist",
+    "t": 405
+   },
+   "example_new": "Er schimpft über das Wetter.",
+   "forms": "schimpft – hat geschimpft"
+  },
+  {
+   "id": "v15",
+   "de": "vernünftig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sensible, reasonable",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "mittlerweile bin ich alt und vernünftig",
+    "t": 431
+   },
+   "example_new": "Das ist eine vernünftige Entscheidung."
+  },
+  {
+   "id": "v16",
+   "de": "aufs Spiel setzen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to put at risk",
+   "level": "expression",
+   "group": "Risiko",
+   "example_video": {
+    "text": "würde nicht mein Leben aufs Spiel setzen",
+    "t": 431
+   },
+   "example_new": "Setz nicht deine Gesundheit aufs Spiel!"
+  },
+  {
+   "id": "v17",
+   "de": "eine Pause einlegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take a break",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Wir müssen eine erste Pinkelpause einlegen.",
+    "t": 470
+   },
+   "example_new": "Lass uns eine Pause einlegen."
+  },
+  {
+   "id": "v18",
+   "de": "Raststätte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Raststätten",
+   "en": "motorway service station",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "als auf der Autobahnraststätte",
+    "t": 517
+   },
+   "example_new": "Wir halten an der nächsten Raststätte."
+  },
+  {
+   "id": "v19",
+   "de": "Vorsprung",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vorsprünge",
+   "en": "lead, head start",
+   "level": "core",
+   "group": "Wettbewerb",
+   "example_video": {
+    "text": "Wir haben einen kleinen Vorsprung.",
+    "t": 517
+   },
+   "example_new": "Sie hat zehn Minuten Vorsprung."
+  },
+  {
+   "id": "v20",
+   "de": "sich beeilen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to hurry",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "wenn wir uns beeilen",
+    "t": 517
+   },
+   "example_new": "Beeil dich, der Zug fährt gleich!",
+   "forms": "beeilt sich – hat sich beeilt"
+  },
+  {
+   "id": "v21",
+   "de": "einnicken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to nod off",
+   "level": "extra",
+   "group": "Alltag",
+   "example_video": {
+    "text": "für zehn Minuten kurz einzunicken",
+    "t": 549
+   },
+   "example_new": "Im Zug bin ich kurz eingenickt.",
+   "forms": "nickt ein – ist eingenickt"
+  },
+  {
+   "id": "v22",
+   "de": "Ladestation",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ladestationen",
+   "en": "charging station",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "navigiert uns zu einer Ladestation",
+    "t": 579
+   },
+   "example_new": "Die nächste Ladestation ist 5 km entfernt."
+  },
+  {
+   "id": "v23",
+   "de": "hinkriegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to manage, to get sth done",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "ob wir das hinkriegen",
+    "t": 579
+   },
+   "example_new": "Ich krieg das nicht hin!",
+   "forms": "kriegt hin – hat hingekriegt"
+  },
+  {
+   "id": "v24",
+   "de": "Tramper",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Tramper",
+   "en": "hitchhiker",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "wenn man einen Tramper, einen Hitchhiker mitnehmen kann",
+    "t": 839
+   },
+   "example_new": "Früher sind viele Studenten als Tramper gereist.",
+   "note": "trampen"
+  },
+  {
+   "id": "v25",
+   "de": "mitnehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to take along, to give a lift",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "dann nehmen wir dich jetzt bis nach Frankfurt mit",
+    "t": 872
+   },
+   "example_new": "Kannst du mich mitnehmen?",
+   "forms": "nimmt mit – hat mitgenommen"
+  },
+  {
+   "id": "v26",
+   "de": "Fazit",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fazits",
+   "en": "conclusion",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Was ist unser Fazit?",
+    "t": 1178
+   },
+   "example_new": "Unser Fazit: Der Zug war schneller."
+  }
+ ],
+ "vocab_map": {
+  "title": "Zug oder Auto?",
+  "groups": [
+   {
+    "label": "Meinung",
+    "items": [
+     "bezweifeln"
+    ]
+   },
+   {
+    "label": "Verkehr",
+    "items": [
+     "der Berufsverkehr",
+     "verstopft",
+     "die Störung",
+     "verspätet",
+     "das Geschwindigkeitslimit",
+     "die Raststätte",
+     "die Ladestation"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "beweisen"
+    ]
+   },
+   {
+    "label": "Umwelt",
+    "items": [
+     "verpesten"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "der Sehnsuchtsort",
+     "sauer"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "das Gepäck",
+     "der Tramper",
+     "mitnehmen"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "pünktlich",
+     "eine Pause einlegen",
+     "sich beeilen"
+    ]
+   },
+   {
+    "label": "Bewegung",
+    "items": [
+     "einholen"
+    ]
+   },
+   {
+    "label": "Konflikte",
+    "items": [
+     "schimpfen"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "vernünftig"
+    ]
+   },
+   {
+    "label": "Risiko",
+    "items": [
+     "aufs Spiel setzen"
+    ]
+   },
+   {
+    "label": "Wettbewerb",
+    "items": [
+     "der Vorsprung"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "einnicken",
+     "hinkriegen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "das Fazit"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparing: schneller als, so … wie",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. Comparative + als; (nicht) so + adjective + wie.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Der Zug ist schneller als das Auto.",
+    "Zugfahren ist bequemer als Autofahren.",
+    "Das Auto war nicht so schnell wie der Zug."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "dass wir mit öffentlichen Verkehrsmitteln schneller sind als Manuel mit seinem Elektroauto",
+     "t": 77
+    },
+    {
+     "text": "ist halt doch billiger als ICE",
+     "t": 875
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Regret: hätten … machen sollen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). hätte … sollen + infinitive for regret about the past (double infinitive at the end).",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir hätten den Zug nehmen sollen.",
+    "Mit dem Zug wäre es schneller gegangen.",
+    "Hätten wir die Ladesäule gesehen, wären wir früher angekommen."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "wahrscheinlich hätten wir das da machen sollen",
+     "t": 777
+    },
+    {
+     "text": "weil es wahrscheinlich billiger gewesen wäre",
+     "t": 777
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "der Berufsverkehr",
+    "note": "be-RUFS-ver-kehr"
+   },
+   {
+    "de": "die Ladestation",
+    "note": "LA-de-sta-tion"
+   },
+   {
+    "de": "das Geschwindigkeitslimit",
+    "note": "ge-SCHWIN-dig-keits-li-mit"
+   },
+   {
+    "de": "die Autobahnraststätte",
+    "note": "AU-to-bahn-rast-stät-te"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Am Bahnhof",
+   "context": "Am Gleis. / On the platform.",
+   "lines": [
+    {
+     "speaker": "Reisende",
+     "text": "Entschuldigung, wo hält Wagen 11?"
+    },
+    {
+     "speaker": "Bahnmitarbeiter",
+     "text": "Die Wagenreihung ist heute umgekehrt. Ganz hinten."
+    },
+    {
+     "speaker": "Reisende",
+     "text": "Oh nein, und der Zug kommt gleich!"
+    },
+    {
+     "speaker": "Bahnmitarbeiter",
+     "text": "Keine Sorge, er hat fünf Minuten Verspätung."
+    }
+   ]
+  },
+  {
+   "title": "Nach der Reise",
+   "context": "Im Hotel. / At the hotel.",
+   "lines": [
+    {
+     "speaker": "Jan",
+     "text": "Wie war die Fahrt mit dem Auto?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Anstrengend! Stau, Baustellen und Probleme beim Laden."
+    },
+    {
+     "speaker": "Jan",
+     "text": "Wir hätten zusammen den Zug nehmen sollen."
+    },
+    {
+     "speaker": "Mia",
+     "text": "Stimmt, das wäre bequemer gewesen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "bezweifeln",
+     "to doubt"
+    ],
+    [
+     "Berufsverkehr",
+     "rush-hour traffic"
+    ],
+    [
+     "verstopft",
+     "congested"
+    ],
+    [
+     "beweisen",
+     "to prove"
+    ],
+    [
+     "Störung",
+     "disruption"
+    ],
+    [
+     "verspätet",
+     "delayed"
+    ],
+    [
+     "verpesten",
+     "to pollute"
+    ],
+    [
+     "Geschwindigkeitslimit",
+     "speed limit"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Gepäck“ in diesem Satz? „dass ich viel Gepäck habe“",
+     "options": [
+      "luggage",
+      "to take along, to give a lift",
+      "to prove"
+     ],
+     "answer": 0,
+     "explain": "luggage",
+     "t": 329
+    },
+    {
+     "q": "Was bedeutet „pünktlich“ in diesem Satz? „Zug fährt natürlich nicht pünktlich ab.“",
+     "options": [
+      "rush-hour traffic",
+      "to grumble, to complain",
+      "punctual, on time"
+     ],
+     "answer": 2,
+     "explain": "punctual, on time",
+     "t": 373
+    },
+    {
+     "q": "Was bedeutet „einholen“ in diesem Satz? „Den werden wir jetzt einholen.“",
+     "options": [
+      "to pollute",
+      "to hurry",
+      "to catch up with"
+     ],
+     "answer": 2,
+     "explain": "to catch up with",
+     "t": 387
+    },
+    {
+     "q": "Was bedeutet „schimpfen“ in diesem Satz? „wir schimpfen immer, wie schlecht die Bahn ist“",
+     "options": [
+      "disruption, fault",
+      "to grumble, to complain",
+      "to manage, to get sth done"
+     ],
+     "answer": 1,
+     "explain": "to grumble, to complain",
+     "t": 405
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Manuel fährt zur Hauptverkehrszeit aus Berlin los.",
+     "answer": true,
+     "explain": "„… Montagmorgen, Berufsverkehr …“",
+     "t": 50
+    },
+    {
+     "q": "Auf der Autobahn gab es kaum Baustellen.",
+     "answer": false,
+     "explain": "„… hauptsächlich durch Baustellen gefahren …“",
+     "t": 405
+    },
+    {
+     "q": "Der Regionalzug kam pünktlich auf die Minute an.",
+     "answer": true,
+     "explain": "„Pünktlich auf die Minute!“",
+     "t": 897
+    },
+    {
+     "q": "Cari und Janusch kommen um 18:12 Uhr am Hotel an.",
+     "answer": false,
+     "explain": "„… es ist 16:42 Uhr …“",
+     "t": 1000
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Das ___ ich.",
+     "answers": [
+      "bezweifle"
+     ],
+     "explain": "bezweifeln – to doubt",
+     "t": 32
+    },
+    {
+     "q": "denn es ist Montagmorgen, ___",
+     "answers": [
+      "Berufsverkehr"
+     ],
+     "explain": "Berufsverkehr – rush-hour traffic",
+     "t": 50
+    },
+    {
+     "q": "die Stadt ist völlig ___ mit Autos",
+     "answers": [
+      "verstopft"
+     ],
+     "explain": "verstopft – congested; blocked",
+     "t": 50
+    },
+    {
+     "q": "wir wollen heute mal wirklich ___",
+     "answers": [
+      "beweisen"
+     ],
+     "explain": "beweisen – to prove",
+     "t": 77
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Unregelmäßigkeiten wegen technischer ___",
+     "answers": [
+      "Störung"
+     ],
+     "explain": "Störung – disruption, fault",
+     "t": 111
+    },
+    {
+     "q": "ist ___",
+     "answers": [
+      "verspätet"
+     ],
+     "explain": "verspätet – delayed",
+     "t": 111
+    },
+    {
+     "q": "damit wir nicht noch hier die Umwelt ___",
+     "answers": [
+      "verpesten"
+     ],
+     "explain": "verpesten – to pollute",
+     "t": 125
+    },
+    {
+     "q": "hier ist immer noch 80 ___",
+     "answers": [
+      "Geschwindigkeitslimit"
+     ],
+     "explain": "Geschwindigkeitslimit – speed limit",
+     "t": 200
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Das Meer ist mein ___. (Sehnsuchtsort)",
+     "answers": [
+      "Sehnsuchtsort"
+     ],
+     "explain": "Sehnsuchtsort – place one longs for"
+    },
+    {
+     "q": "Bist du ___ auf mich? (sauer)",
+     "answers": [
+      "sauer"
+     ],
+     "explain": "sauer – annoyed, cross"
+    },
+    {
+     "q": "Ich reise mit wenig ___. (Gepäck)",
+     "answers": [
+      "Gepäck"
+     ],
+     "explain": "Gepäck – luggage"
+    },
+    {
+     "q": "Der Bus kommt immer ___. (pünktlich)",
+     "answers": [
+      "pünktlich"
+     ],
+     "explain": "pünktlich – punctual, on time"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "morgens, Manuel.",
+      "10 Uhr",
+      "Es ist"
+     ],
+     "answer": "Es ist 10 Uhr morgens, Manuel.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Wir fahren",
+      "der S-Bahn.",
+      "mit",
+      "jetzt weiter"
+     ],
+     "answer": "Wir fahren jetzt weiter mit der S-Bahn.",
+     "alt": []
+    },
+    {
+     "words": [
+      "uns heute",
+      "Abend in",
+      "Frankfurt, Manuel.",
+      "Wir sehen"
+     ],
+     "answer": "Wir sehen uns heute Abend in Frankfurt, Manuel.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Und wir",
+      "Stadt Deutschlands.",
+      "sehen sie",
+      "schon: die fünftgrößte"
+     ],
+     "answer": "Und wir sehen sie schon: die fünftgrößte Stadt Deutschlands.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Unser ___: Der Zug war schneller.",
+     "options": [
+      "Tramper",
+      "Fazit",
+      "Ladestation"
+     ],
+     "answer": 1,
+     "explain": "Fazit – conclusion"
+    },
+    {
+     "q": "Kannst du mich ___?",
+     "options": [
+      "einholen",
+      "bezweifeln",
+      "mitnehmen"
+     ],
+     "answer": 2,
+     "explain": "mitnehmen – to take along, to give a lift"
+    },
+    {
+     "q": "Früher sind viele Studenten als ___ gereist.",
+     "options": [
+      "vernünftig",
+      "sauer",
+      "Tramper"
+     ],
+     "answer": 2,
+     "explain": "Tramper – hitchhiker"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie eine lange Reise, die Sie gemacht haben: Welches Verkehrsmittel? Was ist passiert? Was hätten Sie anders machen sollen? Ziehen Sie ein Fazit.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Zug oder Auto?"
+    }
+   ],
+   "model": "Letzten Sommer bin ich mit dem Auto von München nach Hamburg gefahren. Am Anfang lief alles gut, aber dann standen wir zwei Stunden im Stau, weil es eine Baustelle gab. Wir mussten oft Pausen an Raststätten einlegen. Insgesamt hat die Fahrt neun Stunden gedauert. Wir hätten lieber den ICE nehmen sollen, das wäre schneller und bequemer gewesen. Mein Fazit: Für lange Strecken nehme ich in Zukunft den Zug."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Diskutieren Sie: Zug oder Auto – was ist besser für eine Reise durch Deutschland? Nennen Sie je drei Vor- und Nachteile.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Der Zug ist … als das Auto.",
+   "Ein Vorteil vom Auto ist, dass …",
+   "Wir hätten … sollen.",
+   "Das wäre … gewesen.",
+   "Mein Fazit ist …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to doubt“ auf Deutsch?",
+    "a": "bezweifeln"
+   },
+   {
+    "q": "Wie sagt man „rush-hour traffic“ auf Deutsch?",
+    "a": "Berufsverkehr"
+   },
+   {
+    "q": "Wie sagt man „congested“ auf Deutsch?",
+    "a": "verstopft"
+   },
+   {
+    "q": "Wie sagt man „to prove“ auf Deutsch?",
+    "a": "beweisen"
+   },
+   {
+    "q": "Wie sagt man „disruption, fault“ auf Deutsch?",
+    "a": "Störung"
+   },
+   {
+    "q": "Wie sagt man „delayed“ auf Deutsch?",
+    "a": "verspätet"
+   }
+  ],
+  "can_do": [
+   "I compare means of transport.",
+   "I describe problems when travelling.",
+   "I express regret about the past.",
+   "I tell a journey in chronological order."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Fahren Sie lieber Zug oder Auto?",
+   "Was ist auf Reisen schon schiefgegangen?",
+   "Haben Sie schon einmal getrampt?",
+   "Was hätten Sie bei einer Reise anders machen sollen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Bahn und Autobahn",
+  "text": "Germany has one of the densest rail networks in Europe. Long-distance trains are run by Deutsche Bahn (ICE, IC), but punctuality is a frequent topic of complaint: in recent years only around two thirds of long-distance trains arrived on time. The 'Deutschlandticket' allows unlimited travel on local and regional transport throughout Germany for a monthly price. The Autobahn is famous for sections without a general speed limit, although a recommended speed of 130 km/h applies, and many sections have limits due to construction or traffic. Hitchhiking ('Trampen') is legal but has become rare."
+ }
+}
