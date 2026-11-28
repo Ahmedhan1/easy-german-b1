@@ -759,8 +759,8 @@
     "t": 320
    },
    "example_new": "Sie ist mein Herzensmensch.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v13",
@@ -777,8 +777,8 @@
    },
    "example_new": "Als er die Nachricht hörte, ist er ausgeflippt.",
    "forms": "flippt aus – ist ausgeflippt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -794,8 +794,8 @@
     "t": 320
    },
    "example_new": "Wir sind mit tollen Nachbarn gesegnet.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -962,8 +962,8 @@
     "t": 799
    },
    "example_new": "Beim neuen Job bin ich ins kalte Wasser gesprungen.",
-   "icon": "glass-full",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "glass-full"
   }
  ],
  "vocab_map": {

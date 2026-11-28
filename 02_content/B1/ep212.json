@@ -360,7 +360,9 @@
     "text": "wir haben heute Besuch von einer Zuschauerin",
     "t": 0
    },
-   "example_new": "Am Wochenende haben wir Besuch."
+   "example_new": "Am Wochenende haben wir Besuch.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -375,7 +377,9 @@
     "text": "so etwas dazwischen",
     "t": 35
    },
-   "example_new": "Die Wahrheit liegt irgendwo dazwischen."
+   "example_new": "Die Wahrheit liegt irgendwo dazwischen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -405,7 +409,9 @@
     "text": "kann man eine Stimmung ausdrücken",
     "t": 77
    },
-   "example_new": "Die Stimmung war super."
+   "example_new": "Die Stimmung war super.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -559,7 +565,9 @@
     "text": "mit den Schultern zucken",
     "t": 193
    },
-   "example_new": "Er zuckte nur mit den Schultern."
+   "example_new": "Er zuckte nur mit den Schultern.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -584,39 +592,45 @@
     "label": "Alltag",
     "items": [
      "Besuch haben"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Ort",
     "items": [
      "dazwischen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Grammatik",
     "items": [
      "das Ausrufewort",
      "weder … noch"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Stimmung"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Denken",
     "items": [
      "der Zweifel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
     "items": [
      "zustimmen",
      "ablehnen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -625,25 +639,29 @@
      "vage",
      "relativieren",
      "die Geste"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Diskussion",
     "items": [
      "das Gegenargument"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "abwägen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Körpersprache",
     "items": [
      "mit den Schultern zucken"
-    ]
+    ],
+    "icon": "body-scan"
    }
   ]
  },

@@ -805,8 +805,8 @@
     "t": 240
    },
    "example_new": "Er studiert und arbeitet nebenher.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -839,8 +839,8 @@
    },
    "example_new": "Du musst lernen loszulassen.",
    "forms": "lässt los – hat losgelassen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -872,8 +872,8 @@
     "t": 496
    },
    "example_new": "Mit 40 hat sie sich neu erfunden.",
-   "icon": "sparkles",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sparkles"
   },
   {
    "id": "v14",
@@ -951,8 +951,8 @@
     "t": 635
    },
    "example_new": "Linkshänder schreiben mit links.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v19",
@@ -968,8 +968,8 @@
     "t": 635
    },
    "example_new": "Beim Marathon bin ich an meine Grenzen gekommen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v20",
@@ -1046,8 +1046,8 @@
     "t": 760
    },
    "example_new": "Das Gespräch war befreiend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -1064,8 +1064,8 @@
    },
    "example_new": "Beim Sport kann ich mich auspowern.",
    "forms": "powert sich aus – hat sich ausgepowert",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {

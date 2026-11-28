@@ -673,7 +673,9 @@
     "text": "um hier eine Ausbildung zu machen",
     "t": 2
    },
-   "example_new": "Sie macht eine Ausbildung zur Köchin."
+   "example_new": "Sie macht eine Ausbildung zur Köchin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -688,7 +690,9 @@
     "text": "arbeitet aber gleichzeitig in einem Betrieb",
     "t": 36
    },
-   "example_new": "Der Betrieb hat 50 Mitarbeiter."
+   "example_new": "Der Betrieb hat 50 Mitarbeiter.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -718,7 +722,9 @@
     "text": "in ihrer Berufsschule",
     "t": 36
    },
-   "example_new": "Einmal pro Woche gehe ich in die Berufsschule."
+   "example_new": "Einmal pro Woche gehe ich in die Berufsschule.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -765,7 +771,9 @@
     "text": "einen Ausbildungsvertrag ab",
     "t": 129
    },
-   "example_new": "Ich habe meinen Ausbildungsvertrag unterschrieben."
+   "example_new": "Ich habe meinen Ausbildungsvertrag unterschrieben.",
+   "icon": "contract",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -887,7 +895,9 @@
     "text": "viele unbesetzte Ausbildungsplätze",
     "t": 235
    },
-   "example_new": "Die Stelle ist noch unbesetzt."
+   "example_new": "Die Stelle ist noch unbesetzt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -919,7 +929,9 @@
     "t": 365
    },
    "example_new": "Der Techniker wartet die Heizung.",
-   "forms": "wartet – hat gewartet"
+   "forms": "wartet – hat gewartet",
+   "icon": "hourglass",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -934,7 +946,9 @@
     "text": "mit der Personalleiterin",
     "t": 365
    },
-   "example_new": "Die Personalleiterin führt die Gespräche."
+   "example_new": "Die Personalleiterin führt die Gespräche.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -965,7 +979,9 @@
     "text": "eine Ausbildung zur Hotelfachfrau",
     "t": 495
    },
-   "example_new": "Als Hotelfachfrau arbeitet sie an der Rezeption."
+   "example_new": "Als Hotelfachfrau arbeitet sie an der Rezeption.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1041,7 +1057,9 @@
     "text": "Lehrstellenbörsen der Bundesagentur",
     "t": 1169
    },
-   "example_new": "Auf der Lehrstellenbörse findest du freie Plätze."
+   "example_new": "Auf der Lehrstellenbörse findest du freie Plätze.",
+   "icon": "briefcase",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1057,7 +1075,8 @@
      "unbesetzt",
      "die Personalleiterin",
      "die Lehrstellenbörse"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Ausbildung",
@@ -1065,77 +1084,89 @@
      "die Berufsschule",
      "der Bildungsweg",
      "die Abschlussprüfung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Organisation",
     "items": [
      "vertreten",
      "beraten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "vermitteln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Regeln",
     "items": [
      "die Altersbeschränkung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Karriere",
     "items": [
      "aufsteigen",
      "einsteigen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "das Missverständnis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "die Branche",
      "der Mangel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Technik",
     "items": [
      "bedienen",
      "warten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "die Hotelfachfrau"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Planen",
     "items": [
      "sich einstellen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Herausforderungen",
     "items": [
      "die Hürde"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "der Fachbegriff"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -603,8 +603,8 @@
     "t": 90
    },
    "example_new": "Das Haus ist von Bäumen umgeben.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v05",
@@ -636,8 +636,8 @@
     "t": 90
    },
    "example_new": "Wir haben ausgiebig gefrühstückt.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v07",
@@ -654,8 +654,8 @@
    },
    "example_new": "Mein Computer ist abgestürzt.",
    "forms": "stürzt ab – ist abgestürzt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v08",
@@ -686,8 +686,8 @@
     "t": 168
    },
    "example_new": "Aus der Vogelperspektive sieht die Stadt klein aus.",
-   "icon": "eye",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "eye"
   },
   {
    "id": "v10",
@@ -749,8 +749,8 @@
     "t": 235
    },
    "example_new": "Ich war erstaunt über seine Antwort.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -797,8 +797,8 @@
     "t": 298
    },
    "example_new": "Der Film war ganz schön gruselig.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -844,8 +844,8 @@
     "t": 350
    },
    "example_new": "Die Nachricht war erleichternd.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -861,8 +861,8 @@
     "t": 512
    },
    "example_new": "Ich habe wiederkehrende Kopfschmerzen.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",

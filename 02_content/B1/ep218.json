@@ -655,7 +655,9 @@
     "text": "einen Führerschein in Deutschland",
     "t": 1
    },
-   "example_new": "Ich habe meinen Führerschein mit 18 gemacht."
+   "example_new": "Ich habe meinen Führerschein mit 18 gemacht.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -670,7 +672,9 @@
     "text": "in einer echten Fahrschule",
     "t": 1
    },
-   "example_new": "Die Fahrschule ist gleich um die Ecke."
+   "example_new": "Die Fahrschule ist gleich um die Ecke.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -747,7 +751,9 @@
     "text": "verschiedene Verkehrszeichen",
     "t": 170
    },
-   "example_new": "Dieses Verkehrszeichen kenne ich nicht."
+   "example_new": "Dieses Verkehrszeichen kenne ich nicht.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -762,7 +768,9 @@
     "text": "Vorfahrt heißt, ich darf als Erstes fahren.",
     "t": 201
    },
-   "example_new": "Wer hat hier Vorfahrt?"
+   "example_new": "Wer hat hier Vorfahrt?",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -807,7 +815,9 @@
     "text": "wo das Motorische zum Einsatz kommt",
     "t": 243
    },
-   "example_new": "Hier kommt die neue Technik zum Einsatz."
+   "example_new": "Hier kommt die neue Technik zum Einsatz.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -852,7 +862,9 @@
     "text": "einen Sehtest zu machen",
     "t": 339
    },
-   "example_new": "Den Sehtest kann man beim Optiker machen."
+   "example_new": "Den Sehtest kann man beim Optiker machen.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -867,7 +879,9 @@
     "text": "Halt! Vorfahrt gewähren.",
     "t": 417
    },
-   "example_new": "Hier musst du Vorfahrt gewähren."
+   "example_new": "Hier musst du Vorfahrt gewähren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -882,7 +896,9 @@
     "text": "Das ist eine Einbahnstraße",
     "t": 429
    },
-   "example_new": "In die Einbahnstraße darf man nicht reinfahren."
+   "example_new": "In die Einbahnstraße darf man nicht reinfahren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -897,7 +913,9 @@
     "text": "Danach ist er nicht mehr gültig",
     "t": 502
    },
-   "example_new": "Mein Pass ist noch drei Jahre gültig."
+   "example_new": "Mein Pass ist noch drei Jahre gültig.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -912,7 +930,9 @@
     "text": "auf einen deutschen Führerschein umschreiben lassen",
     "t": 502
    },
-   "example_new": "Ich lasse meinen Führerschein umschreiben."
+   "example_new": "Ich lasse meinen Führerschein umschreiben.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -943,7 +963,9 @@
     "t": 640
    },
    "example_new": "Ich muss einen neuen Pass beantragen.",
-   "forms": "beantragt – hat beantragt"
+   "forms": "beantragt – hat beantragt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -975,7 +997,9 @@
     "t": 671
    },
    "example_new": "Kannst du mir die E-Mail weiterleiten?",
-   "forms": "leitet weiter – hat weitergeleitet"
+   "forms": "leitet weiter – hat weitergeleitet",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1006,7 +1030,9 @@
     "text": "Du hast 45 Fehlerpunkte.",
     "t": 824
    },
-   "example_new": "Mit zehn Fehlerpunkten ist man durchgefallen."
+   "example_new": "Mit zehn Fehlerpunkten ist man durchgefallen.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1037,7 +1063,8 @@
      "die Vorfahrt",
      "Vorfahrt gewähren",
      "die Einbahnstraße"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Prüfung",
@@ -1047,50 +1074,58 @@
      "die Prüfstelle",
      "ablegen",
      "der Fehlerpunkt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "geeignet"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Vergleich",
     "items": [
      "das Zwischending"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "das Gerücht"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Organisation",
     "items": [
      "die Einrichtung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Technik",
     "items": [
      "zum Einsatz kommen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Regeln",
     "items": [
      "die Voraussetzung",
      "verpflichtet"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "der Sehtest"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bürokratie",
@@ -1099,19 +1134,22 @@
      "umschreiben lassen",
      "beantragen",
      "weiterleiten"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Ausbildung",
     "items": [
      "absolvieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "sich aneignen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

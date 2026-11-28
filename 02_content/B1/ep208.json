@@ -594,7 +594,9 @@
     "text": "Was bringt dich zum Lachen?",
     "t": 17
    },
-   "example_new": "Er bringt mich immer zum Lachen."
+   "example_new": "Er bringt mich immer zum Lachen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -655,7 +657,9 @@
     "t": 115
    },
    "example_new": "Sie schmunzelt über den Witz.",
-   "forms": "schmunzelt – hat geschmunzelt"
+   "forms": "schmunzelt – hat geschmunzelt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -671,7 +675,9 @@
     "t": 115
    },
    "example_new": "Wir haben uns gut amüsiert.",
-   "forms": "amüsiert sich – hat sich amüsiert"
+   "forms": "amüsiert sich – hat sich amüsiert",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -747,7 +753,9 @@
     "text": "Du hast eine Station verpasst.",
     "t": 249
    },
-   "example_new": "Ich habe meine Station verpasst."
+   "example_new": "Ich habe meine Station verpasst.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -762,7 +770,9 @@
     "text": "die Rutsche runtergerutscht",
     "t": 269
    },
-   "example_new": "Die Kinder spielen auf der Rutsche."
+   "example_new": "Die Kinder spielen auf der Rutsche.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -778,7 +788,9 @@
     "t": 357
    },
    "example_new": "Sie erfreut sich an den Blumen.",
-   "forms": "erfreut sich – hat sich erfreut"
+   "forms": "erfreut sich – hat sich erfreut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -794,7 +806,9 @@
     "t": 373
    },
    "example_new": "Der Clown unterhält die Kinder.",
-   "forms": "unterhält – hat unterhalten"
+   "forms": "unterhält – hat unterhalten",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -810,7 +824,9 @@
     "t": 462
    },
    "example_new": "Ich traue mich nicht, ihn zu fragen.",
-   "forms": "traut sich – hat sich getraut"
+   "forms": "traut sich – hat sich getraut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -920,7 +936,9 @@
     "t": 567
    },
    "example_new": "Schmier dich mit Sonnencreme ein!",
-   "forms": "schmiert ein – hat eingeschmiert"
+   "forms": "schmiert ein – hat eingeschmiert",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -935,7 +953,9 @@
     "text": "nicht den besten Orientierungssinn",
     "t": 605
    },
-   "example_new": "Sie hat einen guten Orientierungssinn."
+   "example_new": "Sie hat einen guten Orientierungssinn.",
+   "icon": "direction",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -948,13 +968,15 @@
      "witzig",
      "humorvoll",
      "tollpatschig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "das Vorurteil"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -963,7 +985,8 @@
      "schmunzeln",
      "sich erfreuen an",
      "sich trauen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Humor",
@@ -971,7 +994,8 @@
      "die Situationskomik",
      "trocken",
      "schwarzer Humor"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
@@ -979,57 +1003,66 @@
      "sich amüsieren",
      "die Rutsche",
      "unterhalten"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Sprache",
     "items": [
      "vertauschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "eine Station verpassen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Fantasie",
     "items": [
      "sich etwas ausdenken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Krimi",
     "items": [
      "entführen",
      "das Phantombild"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Recht",
     "items": [
      "die Straftat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "zugeben",
      "sich herausstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Körper",
     "items": [
      "einschmieren"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Reisen",
     "items": [
      "der Orientierungssinn"
-    ]
+    ],
+    "icon": "train"
    }
   ]
  },

@@ -571,8 +571,8 @@
    },
    "example_new": "Im Urlaub habe ich mich mit einer Spanierin angefreundet.",
    "forms": "freundet sich an – hat sich angefreundet",
-   "icon": "friends",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "friends"
   },
   {
    "id": "v02",
@@ -604,8 +604,8 @@
    },
    "example_new": "Ihre Geschichte hat mich inspiriert.",
    "forms": "inspiriert – hat inspiriert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -637,8 +637,8 @@
    },
    "example_new": "Sie haben die Fabrik in Wohnungen umgewandelt.",
    "forms": "wandelt um – hat umgewandelt",
-   "icon": "transform",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "transform"
   },
   {
    "id": "v06",
@@ -654,8 +654,8 @@
     "t": 152
    },
    "example_new": "Als Kind war ich bei den Pfadfindern.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v07",
@@ -672,8 +672,8 @@
    },
    "example_new": "Im Sommer zelten wir am See.",
    "forms": "zeltet – hat gezeltet",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v08",
@@ -765,8 +765,8 @@
     "t": 407
    },
    "example_new": "Ich habe große Bewunderung für sie.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -859,8 +859,8 @@
     "t": 513
    },
    "example_new": "Wenn du in Not bist, helfe ich dir.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v20",
@@ -909,8 +909,8 @@
    },
    "example_new": "Sie kramt in ihrer Handtasche.",
    "forms": "kramt – hat gekramt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -926,8 +926,8 @@
     "t": 653
    },
    "example_new": "Ich habe mein Portemonnaie vergessen.",
-   "icon": "wallet",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wallet"
   },
   {
    "id": "v24",
@@ -943,8 +943,8 @@
     "t": 676
    },
    "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -960,8 +960,8 @@
     "t": 714
    },
    "example_new": "Sie arbeitet in der Entwicklungshilfe.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   }
  ],
  "vocab_map": {

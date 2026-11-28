@@ -737,7 +737,9 @@
     "text": "nämlich Stricken",
     "t": 66
    },
-   "example_new": "Stricken ist wieder modern."
+   "example_new": "Stricken ist wieder modern.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -768,7 +770,9 @@
     "text": "ich versuche, es wieder aufzunehmen",
     "t": 106
    },
-   "example_new": "Ich nehme das Klavierspielen wieder auf."
+   "example_new": "Ich nehme das Klavierspielen wieder auf.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -784,7 +788,9 @@
     "t": 117
    },
    "example_new": "Die Kinder basteln Sterne.",
-   "forms": "bastelt – hat gebastelt"
+   "forms": "bastelt – hat gebastelt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -816,7 +822,9 @@
     "t": 203
    },
    "example_new": "Im Urlaub lebe ich meine Kreativität aus.",
-   "forms": "lebt aus – hat ausgelebt"
+   "forms": "lebt aus – hat ausgelebt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -832,7 +840,9 @@
     "t": 207
    },
    "example_new": "Er betreibt viel Sport.",
-   "forms": "betreibt – hat betrieben"
+   "forms": "betreibt – hat betrieben",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -893,7 +903,9 @@
     "text": "Wenn man eine Leidenschaft dafür hat",
     "t": 400
    },
-   "example_new": "Fotografie ist meine Leidenschaft."
+   "example_new": "Fotografie ist meine Leidenschaft.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -940,7 +952,9 @@
     "t": 471
    },
    "example_new": "Das Kind balanciert auf der Mauer.",
-   "forms": "balanciert – hat balanciert"
+   "forms": "balanciert – hat balanciert",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -955,7 +969,9 @@
     "text": "ist man ausgestattet",
     "t": 482
    },
-   "example_new": "Die Küche ist gut ausgestattet."
+   "example_new": "Die Küche ist gut ausgestattet.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1002,7 +1018,9 @@
     "t": 588
    },
    "example_new": "Im Kurs töpfern wir Tassen.",
-   "forms": "töpfert – hat getöpfert"
+   "forms": "töpfert – hat getöpfert",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1017,7 +1035,9 @@
     "text": "viele Handarbeitssachen",
     "t": 588
    },
-   "example_new": "Das ist echte Handarbeit."
+   "example_new": "Das ist echte Handarbeit.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1033,7 +1053,9 @@
     "t": 641
    },
    "example_new": "Wir rudern über den See.",
-   "forms": "rudert – ist/hat gerudert"
+   "forms": "rudert – ist/hat gerudert",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1079,7 +1101,9 @@
     "text": "etwas Sinnstiftendes",
     "t": 718
    },
-   "example_new": "Meine Arbeit ist sinnstiftend."
+   "example_new": "Meine Arbeit ist sinnstiftend.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1094,7 +1118,9 @@
     "text": "ich habe mein Hobby schon zum Teil zum Beruf gemacht",
     "t": 745
    },
-   "example_new": "Sie hat ihr Hobby zum Beruf gemacht."
+   "example_new": "Sie hat ihr Hobby zum Beruf gemacht.",
+   "icon": "briefcase",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1104,7 +1130,8 @@
     "label": "Beziehungen",
     "items": [
      "verbinden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handarbeit",
@@ -1113,13 +1140,15 @@
      "basteln",
      "töpfern",
      "die Handarbeit"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Denken",
     "items": [
      "auslegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
@@ -1127,83 +1156,96 @@
      "wieder aufnehmen",
      "ausleben",
      "betreiben"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Gewohnheiten",
     "items": [
      "sich zwingen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Musik",
     "items": [
      "dudeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Natur",
     "items": [
      "die Mücke"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "albern",
      "eine Rolle spielen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Leidenschaft"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gesundheit",
     "items": [
      "schaden",
      "die Intensivstation"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "klimaschädlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sport",
     "items": [
      "balancieren",
      "rudern"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Alltag",
     "items": [
      "ausgestattet"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Tiere",
     "items": [
      "schmusen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entwicklung",
     "items": [
      "sich entfalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "sinnstiftend",
      "zum Beruf machen"
-    ]
+    ],
+    "icon": "briefcase"
    }
   ]
  },

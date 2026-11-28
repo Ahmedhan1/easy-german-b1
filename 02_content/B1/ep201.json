@@ -788,8 +788,8 @@
     "t": 54
    },
    "example_new": "Ich lese lieber Sachbücher als Romane.",
-   "icon": "book",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "book"
   },
   {
    "id": "v05",
@@ -821,8 +821,8 @@
    },
    "example_new": "Ich kann Schokolade nicht widerstehen.",
    "forms": "widersteht – hat widerstanden",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v07",
@@ -838,8 +838,8 @@
     "t": 153
    },
    "example_new": "Ich schenke ihr einen Gutschein.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v08",
@@ -870,8 +870,8 @@
     "t": 222
    },
    "example_new": "Kannst du Noten lesen?",
-   "icon": "music",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "music"
   },
   {
    "id": "v10",
@@ -887,8 +887,8 @@
     "t": 247
    },
    "example_new": "Ich mache zwei Kurse parallel.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v11",
@@ -920,8 +920,8 @@
     "t": 247
    },
    "example_new": "Das Buch liegt auf dem Nachttisch.",
-   "icon": "table",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "table"
   },
   {
    "id": "v13",
@@ -938,8 +938,8 @@
    },
    "example_new": "Ich habe kurz in das Buch reingelesen.",
    "forms": "liest rein – hat reingelesen",
-   "icon": "book",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "book"
   },
   {
    "id": "v14",
@@ -956,8 +956,8 @@
    },
    "example_new": "Nach der Arbeit muss ich erst mal runterkommen.",
    "forms": "kommt runter – ist runtergekommen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -973,8 +973,8 @@
     "t": 457
    },
    "example_new": "Ich mag keine Hektik am Morgen.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -990,8 +990,8 @@
     "t": 467
    },
    "example_new": "Beim Joggen bekomme ich den Kopf frei.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v17",
@@ -1008,8 +1008,8 @@
    },
    "example_new": "Schlagt bitte Seite 20 auf!",
    "forms": "schlägt auf – hat aufgeschlagen",
-   "icon": "book",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "book"
   },
   {
    "id": "v18",
@@ -1119,8 +1119,8 @@
    },
    "example_new": "Sie blättert in einer Zeitschrift.",
    "forms": "blättert – hat geblättert",
-   "icon": "leaf",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "leaf"
   },
   {
    "id": "v25",
@@ -1137,8 +1137,8 @@
    },
    "example_new": "Die Zeit in Spanien hat mich geprägt.",
    "forms": "prägt – hat geprägt",
-   "icon": "shape",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shape"
   }
  ],
  "vocab_map": {

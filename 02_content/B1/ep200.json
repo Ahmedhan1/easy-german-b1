@@ -611,7 +611,9 @@
     "text": "nicht so munter wie im Sommer",
     "t": 29
    },
-   "example_new": "Am Morgen bin ich nicht sehr munter."
+   "example_new": "Am Morgen bin ich nicht sehr munter.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -626,7 +628,9 @@
     "text": "finde ich es sehr deprimierend",
     "t": 43
    },
-   "example_new": "Das Wetter ist deprimierend."
+   "example_new": "Das Wetter ist deprimierend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -641,7 +645,9 @@
     "text": "Schneeflocken auf den Haaren",
     "t": 59
    },
-   "example_new": "Die ersten Schneeflocken fallen."
+   "example_new": "Die ersten Schneeflocken fallen.",
+   "icon": "snowflake",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -656,7 +662,9 @@
     "text": "Wenn es rutschig ist",
     "t": 71
    },
-   "example_new": "Vorsicht, die Straße ist rutschig!"
+   "example_new": "Vorsicht, die Straße ist rutschig!",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -701,7 +709,9 @@
     "text": "Man muss ausgerüstet sein.",
     "t": 110
    },
-   "example_new": "Wir sind gut ausgerüstet."
+   "example_new": "Wir sind gut ausgerüstet.",
+   "icon": "shirt",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -716,7 +726,9 @@
     "text": "richtig gut eingepackt",
     "t": 124
    },
-   "example_new": "Das Kind ist warm eingepackt."
+   "example_new": "Das Kind ist warm eingepackt.",
+   "icon": "shirt",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -731,7 +743,9 @@
     "text": "Ich bin die Kälte nicht gewohnt.",
     "t": 145
    },
-   "example_new": "Ich bin frühes Aufstehen gewohnt."
+   "example_new": "Ich bin frühes Aufstehen gewohnt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -747,7 +761,9 @@
     "t": 170
    },
    "example_new": "Er neigt zu Übertreibungen.",
-   "forms": "neigt – hat geneigt"
+   "forms": "neigt – hat geneigt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -762,7 +778,9 @@
     "text": "nur Hochnebel",
     "t": 217
    },
-   "example_new": "Heute gibt es viel Hochnebel."
+   "example_new": "Heute gibt es viel Hochnebel.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -777,7 +795,9 @@
     "text": "drückt das wirklich auf die Stimmung",
     "t": 217
    },
-   "example_new": "Das graue Wetter drückt auf die Stimmung."
+   "example_new": "Das graue Wetter drückt auf die Stimmung.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -793,7 +813,9 @@
     "t": 234
    },
    "example_new": "Die Kinder rodeln den Berg hinunter.",
-   "forms": "rodelt – ist gerodelt"
+   "forms": "rodelt – ist gerodelt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -808,7 +830,9 @@
     "text": "Gesellschaftsspiele",
     "t": 274
    },
-   "example_new": "Am Wochenende spielen wir Gesellschaftsspiele."
+   "example_new": "Am Wochenende spielen wir Gesellschaftsspiele.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -823,7 +847,9 @@
     "text": "beim Schlittschuhlaufen zugucken",
     "t": 320
    },
-   "example_new": "Schlittschuhlaufen macht Spaß."
+   "example_new": "Schlittschuhlaufen macht Spaß.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -838,7 +864,9 @@
     "text": "es ist vielleicht sogar glatt",
     "t": 338
    },
-   "example_new": "Die Straßen sind heute glatt."
+   "example_new": "Die Straßen sind heute glatt.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -854,7 +882,9 @@
     "t": 338
    },
    "example_new": "Das Eis schmilzt in der Sonne.",
-   "forms": "schmilzt – ist geschmolzen"
+   "forms": "schmilzt – ist geschmolzen",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -869,7 +899,9 @@
     "text": "erschöpfter",
     "t": 464
    },
-   "example_new": "Nach der Arbeit bin ich erschöpft."
+   "example_new": "Nach der Arbeit bin ich erschöpft.",
+   "icon": "battery-1",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -884,7 +916,9 @@
     "text": "Was nervt, sind der Matsch und das Salz",
     "t": 484
    },
-   "example_new": "Nach dem Regen ist überall Matsch."
+   "example_new": "Nach dem Regen ist überall Matsch.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -899,7 +933,9 @@
     "text": "so regnerisch und nasskalt",
     "t": 511
    },
-   "example_new": "Im November ist es oft nasskalt."
+   "example_new": "Im November ist es oft nasskalt.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -930,7 +966,9 @@
     "t": 655
    },
    "example_new": "Ich überspringe das Frühstück.",
-   "forms": "überspringt – hat übersprungen"
+   "forms": "überspringt – hat übersprungen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -945,7 +983,9 @@
     "text": "diesen ganzen Trubel hier vermissen",
     "t": 668
    },
-   "example_new": "Ich mag den Trubel der Großstadt."
+   "example_new": "Ich mag den Trubel der Großstadt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -961,7 +1001,9 @@
     "t": 739
    },
    "example_new": "Der Dieb ist entkommen.",
-   "forms": "entkommt – ist entkommen"
+   "forms": "entkommt – ist entkommen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -990,7 +1032,8 @@
      "neigen zu",
      "auf die Stimmung drücken",
      "erschöpft"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wetter",
@@ -1002,75 +1045,87 @@
      "schmelzen",
      "der Matsch",
      "nasskalt"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Meinung",
     "items": [
      "wurscht"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "die Minderheit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kleidung",
     "items": [
      "ausgerüstet",
      "eingepackt"
-    ]
+    ],
+    "icon": "shirt"
    },
    {
     "label": "Alltag",
     "items": [
      "gewohnt sein"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit",
     "items": [
      "rodeln",
      "das Gesellschaftsspiel"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Sport",
     "items": [
      "das Schlittschuhlaufen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gesundheit",
     "items": [
      "wetterfühlig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "überspringen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Stadt",
     "items": [
      "der Trubel"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Reisen",
     "items": [
      "entkommen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewertung",
     "items": [
      "abwechslungsreich"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

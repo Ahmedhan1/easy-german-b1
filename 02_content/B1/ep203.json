@@ -662,7 +662,9 @@
     "text": "zu einer Verabredung",
     "t": 19
    },
-   "example_new": "Ich habe heute Abend eine Verabredung."
+   "example_new": "Ich habe heute Abend eine Verabredung.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -693,7 +695,9 @@
     "text": "War das keine Arbeitsanweisung?",
     "t": 82
    },
-   "example_new": "Der Chef gibt eine klare Arbeitsanweisung."
+   "example_new": "Der Chef gibt eine klare Arbeitsanweisung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -709,7 +713,9 @@
     "t": 99
    },
    "example_new": "Wir behalten die alte Methode bei.",
-   "forms": "behält bei – hat beibehalten"
+   "forms": "behält bei – hat beibehalten",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -802,7 +808,9 @@
     "t": 334
    },
    "example_new": "Ich wollte dich nicht verletzen.",
-   "forms": "verletzt – hat verletzt"
+   "forms": "verletzt – hat verletzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -878,7 +886,9 @@
     "text": "Ich habe so ein Herzensprojekt",
     "t": 529
    },
-   "example_new": "Das Buch ist mein Herzensprojekt."
+   "example_new": "Das Buch ist mein Herzensprojekt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -894,7 +904,9 @@
     "t": 571
    },
    "example_new": "Kannst du morgen für mich einspringen?",
-   "forms": "springt ein – ist eingesprungen"
+   "forms": "springt ein – ist eingesprungen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -910,7 +922,9 @@
     "t": 620
    },
    "example_new": "Ich muss den Termin leider absagen.",
-   "forms": "sagt ab – hat abgesagt"
+   "forms": "sagt ab – hat abgesagt",
+   "icon": "cancel",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -955,7 +969,9 @@
     "text": "ob ich Kapazitäten dafür habe",
     "t": 681
    },
-   "example_new": "Ich habe gerade keine Kapazitäten."
+   "example_new": "Ich habe gerade keine Kapazitäten.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -970,7 +986,9 @@
     "text": "Jemand, der es allen recht machen will.",
     "t": 703
    },
-   "example_new": "Man kann es nicht allen recht machen."
+   "example_new": "Man kann es nicht allen recht machen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1026,7 +1044,8 @@
     "label": "Freizeit",
     "items": [
      "die Verabredung"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Beziehungen",
@@ -1034,7 +1053,8 @@
      "hinnehmen",
      "Grenzen setzen",
      "an jemandem liegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1044,20 +1064,23 @@
      "das Herzensprojekt",
      "einspringen",
      "die Kapazitäten"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "verzichten auf",
      "abwägen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "erziehen"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Kommunikation",
@@ -1067,39 +1090,45 @@
      "wie aus der Pistole geschossen",
      "glaubwürdig",
      "Jein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
     "items": [
      "die Auffassung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "verletzen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Persönlichkeit",
     "items": [
      "zu sich stehen",
      "es allen recht machen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planen",
     "items": [
      "verschieben",
      "absagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "verlogen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
