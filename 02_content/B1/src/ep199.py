@@ -55,7 +55,7 @@ for a in [(0, "(whole video)", "(edited)", "Street interviews in Berlin. Passers
 vocab(c, """
 Ich | Nomen | self, ego | deinem jüngeren Ich begegnen würdest | Mein jüngeres Ich war sehr schüchtern. | a=das | p=die Ichs | g=Persönlichkeit
 Ratschlag | Nomen | piece of advice | welchen Ratschlag würdest du ihm geben | Danke für den Ratschlag! | a=der | p=die Ratschläge | g=Kommunikation
-Intuition | Nomen | intuition | dass ich auf meine Intuition hören soll | Ich vertraue meiner Intuition. | a=die | p=die Intuitionen | g=Gefühle
+Intuition | Nomen | intuition | auf meine Intuition hören soll | Ich vertraue meiner Intuition. | a=die | p=die Intuitionen | g=Gefühle
 mitkriegen | Verb, trennbar | to realise, to notice (coll.) | Ich habe mittlerweile mitgekriegt | Hast du das mitgekriegt? | g=Wahrnehmung | f=kriegt mit – hat mitgekriegt
 vorkommen | Verb, trennbar | to seem | Mit 15 kommt einem 30 wahnsinnig weit weg vor | Das kommt mir komisch vor. | g=Wahrnehmung | f=kommt vor – ist vorgekommen
 bewundern | Verb | to admire | mich auf eine Art bewundern | Ich bewundere deinen Mut. | g=Gefühle | f=bewundert – hat bewundert
