@@ -3991,5 +3991,60 @@
    }
   ],
   "first_ep": 51
+ },
+ "befinden": {
+  "title_de": "Wie geht's? – Antworten von super bis nicht so gut",
+  "title_en": "Asking and answering 'How are you?'",
+  "level_note": null,
+  "explanation": "Wie geht es dir/Ihnen? uses the dative: es geht mir/dir/Ihnen gut. Short forms: Wie geht's? – Gut, danke. Und dir/Ihnen? Answers range from very positive (bestens, super, sehr gut, ich kann nicht klagen) to neutral (es geht, ganz gut, ganz okay) and negative (nicht so gut, ich bin übermüdet, mir geht's schlecht). Germans often answer honestly – 'Wie geht's?' is a real question, not only a greeting.",
+  "table": {
+   "head": [
+    "😀 → 😐 → 😞",
+    "Antwort"
+   ],
+   "rows": [
+    [
+     "sehr positiv",
+     "Bestens! / Super! / Sehr gut, danke!"
+    ],
+    [
+     "positiv",
+     "Gut, danke. / Ich kann nicht klagen."
+    ],
+    [
+     "neutral",
+     "Ganz gut. / Es geht. / Geht so."
+    ],
+    [
+     "negativ",
+     "Nicht so gut. / Ich bin übermüdet. / Mir geht's schlecht."
+    ],
+    [
+     "Gegenfrage",
+     "Und dir? / Und Ihnen? / Und selber?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wie geht es Ihnen? – Sehr gut, danke. Und Ihnen?",
+   "Na, wie geht's? – Geht so, ich bin ein bisschen müde.",
+   "Mir geht's heute bestens!"
+  ],
+  "pitfall": "Not *Wie geht es du?* – it is dative: Wie geht es dir / Ihnen / euch? And not *Ich bin gut* for 'I'm fine' – say: Mir geht es gut.",
+  "quick_check": [
+   {
+    "q": "Wie geht es ___? (du)",
+    "a": "dir"
+   },
+   {
+    "q": "___ geht es gut. (ich)",
+    "a": "Mir"
+   },
+   {
+    "q": "Danke, gut. Und ___? (Sie)",
+    "a": "Ihnen"
+   }
+  ],
+  "first_ep": 52
  }
 }
