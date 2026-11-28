@@ -3930,5 +3930,66 @@
    }
   ],
   "first_ep": 50
+ },
+ "diminutiv": {
+  "title_de": "Verkleinerung: -chen und -lein",
+  "title_en": "Diminutives: Brot → Brötchen",
+  "level_note": null,
+  "explanation": "German makes things small or cute with -chen (and -lein in the south or in fairy tales). Diminutives are ALWAYS neuter (das), and the stem vowel usually gets an umlaut: das Brot → das Brötchen, die Katze → das Kätzchen, die Hand → das Händchen, der Bär → das Bärchen. The plural does not change: die Brötchen. Some words exist only as diminutives: das Mädchen, das Märchen, das Eichhörnchen.",
+  "table": {
+   "head": [
+    "Grundwort",
+    "Diminutiv",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "das Brot",
+     "das Brötchen",
+     "bread roll"
+    ],
+    [
+     "die Katze",
+     "das Kätzchen",
+     "kitten"
+    ],
+    [
+     "der Korb",
+     "das Körbchen",
+     "small basket"
+    ],
+    [
+     "die Stadt",
+     "das Städtchen",
+     "small town"
+    ],
+    [
+     "(die Magd)",
+     "das Mädchen",
+     "girl"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich kaufe sechs Brötchen.",
+   "Das Kätzchen schläft im Körbchen.",
+   "Wir wohnen in einem kleinen Städtchen."
+  ],
+  "pitfall": "The article always changes to das: der Bär → das Bärchen, die Katze → das Kätzchen. Words ending in -g/-ch often take -lein: das Büchlein (not *Büchchen*).",
+  "quick_check": [
+   {
+    "q": "das Brot → das Br___chen",
+    "a": "öt"
+   },
+   {
+    "q": "Artikel von „Kätzchen“?",
+    "a": "das"
+   },
+   {
+    "q": "die Hand → das ___",
+    "a": "Händchen"
+   }
+  ],
+  "first_ep": 51
  }
 }
