@@ -1,0 +1,1848 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 201,
+ "video_id": "fqjkVG4Ffas",
+ "video_title": "What Are Germans Reading? | Easy German",
+ "duration_s": 829,
+ "title_de": "Was liest du gerade?",
+ "title_en": "What are Germans reading?",
+ "hook": "Crime novels, comics, Goethe, Momo and Aristotle: outside a library and a bookshop in Berlin, people tell Janusch what they are reading, what reading means to them – and which book changed their life.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über Bücher und Genres.",
+   "en": "I talk about books and genres."
+  },
+  {
+   "de": "Ich fasse den Inhalt eines Buches kurz zusammen.",
+   "en": "I briefly summarise a book."
+  },
+  {
+   "de": "Ich erkläre, was Lesen für mich bedeutet.",
+   "en": "I explain what reading means to me."
+  },
+  {
+   "de": "Ich benutze Relativsätze mit das/die/der.",
+   "en": "I use relative clauses."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "zusammenfassen",
+   "empfehlen",
+   "begründen"
+  ],
+  "wortschatz": [
+   "Literatur",
+   "Gefühle",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Die Tabelle der Relativpronomen (mit Genitiv)",
+   "je … desto / umso"
+  ],
+  "aussprache": [
+   "Fremdwörter betonen"
+  ],
+  "landeskunde": "Lesen in Deutschland",
+  "film": "What Are Germans Reading?"
+ },
+ "meet_episode": {
+  "intro": "Cari and Janusch ask people outside a library and a bookshop what they are reading and which book shaped them.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What are you reading right now?",
+   "Do you prefer novels or non-fiction?",
+   "Is there a book that changed your life?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is 'Leo Berlin' about?",
+     "options": [
+      "A police inspector in the 1920s",
+      "A love story",
+      "A journey to Tibet"
+     ],
+     "answer": 0,
+     "t": 29
+    },
+    {
+     "q": "What did one woman buy?",
+     "options": [
+      "A voucher as a gift",
+      "A cookbook",
+      "A map"
+     ],
+     "answer": 0,
+     "t": 153
+    },
+    {
+     "q": "What was Alexandra David-Néel the first woman to do?",
+     "options": [
+      "Walk through Tibet to Lhasa",
+      "Sail around the world",
+      "Fly a plane"
+     ],
+     "answer": 0,
+     "t": 160
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does one man read 'currently'?",
+     "options": [
+      "Sheet music for guitar",
+      "A newspaper",
+      "Poems"
+     ],
+     "answer": 0,
+     "t": 232
+    },
+    {
+     "q": "How many books does one woman read in parallel?",
+     "options": [
+      "Three or four",
+      "One",
+      "Ten"
+     ],
+     "answer": 0,
+     "t": 247
+    },
+    {
+     "q": "Where can the nursery teacher read?",
+     "options": [
+      "Anywhere, even in a loud café",
+      "Only at home",
+      "Only in the library"
+     ],
+     "answer": 0,
+     "t": 487
+    },
+    {
+     "q": "Where did one woman learn to read?",
+     "options": [
+      "In hospital",
+      "At school",
+      "From her grandmother"
+     ],
+     "answer": 0,
+     "t": 583
+    },
+    {
+     "q": "Which book shaped Janusch?",
+     "options": [
+      "The Master and Margarita",
+      "Momo",
+      "Faust"
+     ],
+     "answer": 0,
+     "t": 792
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hi Leute, wir sind heute vor einer Bibliothek, und wir gehen gleich auch noch zu einem Buchladen und fragen die Leute, was sie gerade lesen. Janusch, bist du bereit?"
+  },
+  {
+   "id": "s002",
+   "t": 10,
+   "speaker": "Janusch",
+   "text": "Ich bin bereit, und ich freue mich drauf. Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 15,
+   "speaker": "Janusch",
+   "text": "Welches Buch lesen Sie gerade?"
+  },
+  {
+   "id": "s004",
+   "t": 19,
+   "speaker": "Passant/in",
+   "text": "Ich lese gerade „Am Ende der Einsamkeit“ von Benedict Wells."
+  },
+  {
+   "id": "s005",
+   "t": 27,
+   "speaker": "Janusch",
+   "text": "Was liest du gerade?"
+  },
+  {
+   "id": "s006",
+   "t": 29,
+   "speaker": "Passant/in",
+   "text": "Gerade lese ich „Leo Berlin“. Es geht um einen Polizeikommissar in den 20er-Jahren in Berlin. Er versucht, Fälle zu lösen, und es gibt verschiedene Fälle, die vielleicht zusammenhängen, aber das weiß man nicht genau."
+  },
+  {
+   "id": "s007",
+   "t": 50,
+   "speaker": "Janusch",
+   "text": "Es ist ein Krimi?"
+  },
+  {
+   "id": "s008",
+   "t": 51,
+   "speaker": "Passant/in",
+   "text": "Ja, es ist ein Kriminalroman."
+  },
+  {
+   "id": "s009",
+   "t": 54,
+   "speaker": "Passant/in",
+   "text": "Ich lese gerade viele Comics und Graphic Novels, und ein Sachbuch über Aktivismus in Verbindung mit der Klimakrise. Sehr interessant.",
+   "flag": "unclear",
+   "note": "Title omitted"
+  },
+  {
+   "id": "s010",
+   "t": 71,
+   "speaker": "Janusch",
+   "text": "Liest du gerne Comics?"
+  },
+  {
+   "id": "s011",
+   "t": 74,
+   "speaker": "Passant/in",
+   "text": "Absolut. Mein ganzes Leben lang schon."
+  },
+  {
+   "id": "s012",
+   "t": 77,
+   "speaker": "Passant/in",
+   "text": "Ich versuche gerade, ein Buch zu lesen, was nicht so ganz erfolgreich ist: ein Buch auf Englisch über mehrere Generationen, über Kolonialismus und Reichtum in England.",
+   "flag": "unclear",
+   "note": "Title omitted"
+  },
+  {
+   "id": "s013",
+   "t": 93,
+   "speaker": "Janusch",
+   "text": "Wow. Ein dickes Buch, oder?"
+  },
+  {
+   "id": "s014",
+   "t": 100,
+   "speaker": "Passant/in",
+   "text": "Ich lese gerade einen großen Sammelband von zwei Karikaturisten, die immer aktuelle Themen zeichnerisch umsetzen und das über die Jahre in einer großen Zeitung veröffentlicht haben. Der war so toll, da konnte ich nicht widerstehen.",
+   "flag": "unclear",
+   "note": "Names unclear; omitted"
+  },
+  {
+   "id": "s015",
+   "t": 127,
+   "speaker": "Passant/in",
+   "text": "Ich lese eine Biografie über Dschingis Khan und auch ein Buch über Qigong."
+  },
+  {
+   "id": "s016",
+   "t": 135,
+   "speaker": "Janusch",
+   "text": "Das ist interessant. Machen Sie selbst Qigong oder wollen Sie anfangen?"
+  },
+  {
+   "id": "s017",
+   "t": 140,
+   "speaker": "Passant/in",
+   "text": "Ich mache auch Qigong, seit etwa einem Jahr."
+  },
+  {
+   "id": "s018",
+   "t": 151,
+   "speaker": "Janusch",
+   "text": "Haben Sie gerade was gekauft? Ein Buch?"
+  },
+  {
+   "id": "s019",
+   "t": 153,
+   "speaker": "Passant/in",
+   "text": "Einen Gutschein zum Verschenken."
+  },
+  {
+   "id": "s020",
+   "t": 156,
+   "speaker": "Janusch",
+   "text": "Was lesen Sie denn gerade?"
+  },
+  {
+   "id": "s021",
+   "t": 160,
+   "speaker": "Passant/in",
+   "text": "Die Reiseerzählungen von Alexandra David-Néel. Sie war die erste Frau, die Anfang des 20. Jahrhunderts nach Lhasa durch Tibet gelaufen ist. Die erste Frau, eine Französin."
+  },
+  {
+   "id": "s022",
+   "t": 179,
+   "speaker": "Janusch",
+   "text": "Das hört sich sehr beeindruckend an."
+  },
+  {
+   "id": "s023",
+   "t": 181,
+   "speaker": "Janusch",
+   "text": "Welches Buch lesen Sie aktuell?"
+  },
+  {
+   "id": "s024",
+   "t": 190,
+   "speaker": "Passant/in",
+   "text": "Gerade einen Krimi von der Schlei. Es geht da um Mord und Detektive."
+  },
+  {
+   "id": "s025",
+   "t": 199,
+   "speaker": "Janusch",
+   "text": "Also ein Krimi. Lesen Sie gerne Krimis?"
+  },
+  {
+   "id": "s026",
+   "t": 204,
+   "speaker": "Passant/in",
+   "text": "Ja, sehr gerne."
+  },
+  {
+   "id": "s027",
+   "t": 205,
+   "speaker": "Janusch",
+   "text": "Haben Sie gerade ein Buch gekauft?"
+  },
+  {
+   "id": "s028",
+   "t": 209,
+   "speaker": "Passant/in",
+   "text": "Ja. Ein Deutschkurs-Buch, A2, für eine Dame, die seit einem halben Jahr in Deutschland ist."
+  },
+  {
+   "id": "s029",
+   "t": 216,
+   "speaker": "Janusch",
+   "text": "Sehr gut. Und was ist das letzte Buch, das Sie gelesen haben?"
+  },
+  {
+   "id": "s030",
+   "t": 222,
+   "speaker": "Passant/in",
+   "text": "Ich persönlich lese zurzeit Noten."
+  },
+  {
+   "id": "s031",
+   "t": 231,
+   "speaker": "Janusch",
+   "text": "Noten? Für welches Instrument?"
+  },
+  {
+   "id": "s032",
+   "t": 232,
+   "speaker": "Passant/in",
+   "text": "Für Gitarre."
+  },
+  {
+   "id": "s033",
+   "t": 232,
+   "speaker": "Janusch",
+   "text": "Haben Sie gerade ein Buch gekauft?"
+  },
+  {
+   "id": "s034",
+   "t": 234,
+   "speaker": "Passant/in",
+   "text": "Ja, Thomas Mann, „Königliche Hoheit“."
+  },
+  {
+   "id": "s035",
+   "t": 238,
+   "speaker": "Janusch",
+   "text": "Ist das für Sie oder als Geschenk?"
+  },
+  {
+   "id": "s036",
+   "t": 241,
+   "speaker": "Passant/in",
+   "text": "Das ist für mich."
+  },
+  {
+   "id": "s037",
+   "t": 247,
+   "speaker": "Passant/in",
+   "text": "Ich lese nicht nur ein Buch, sondern immer drei, vier Bücher parallel. Insofern ist es ein bisschen schwierig, und es würde vielleicht die Aufzählung sprengen. Es sind immer mal Romane, Sachbücher und auch mal etwas ganz anderes, zum Beispiel in einer anderen Sprache. Also wirklich ganz bunt. Im Moment liegen tatsächlich vier bis fünf Titel auf meinem Nachttisch."
+  },
+  {
+   "id": "s038",
+   "t": 269,
+   "speaker": "Passant/in",
+   "text": "Witzigerweise habe ich gerade eben im Buchladen in ein Sachbuch reingelesen. Privat lese ich gerade zwei Bücher von Aristoteles, aber das ist für die Uni. Also nicht unbedingt das, was ich privat wirklich lesen würde.",
+   "flag": "unclear",
+   "note": "Shop and title omitted"
+  },
+  {
+   "id": "s039",
+   "t": 290,
+   "speaker": "Janusch",
+   "text": "Was studierst du?"
+  },
+  {
+   "id": "s040",
+   "t": 291,
+   "speaker": "Passant/in",
+   "text": "Philosophie und Geschichte."
+  },
+  {
+   "id": "s041",
+   "t": 292,
+   "speaker": "Janusch",
+   "text": "Dann macht das natürlich Sinn."
+  },
+  {
+   "id": "s042",
+   "t": 299,
+   "speaker": "Janusch",
+   "text": "Was ist das letzte Buch, das Sie gelesen haben?"
+  },
+  {
+   "id": "s043",
+   "t": 303,
+   "speaker": "Passant/in",
+   "text": "Ein Buch über Kontemplation."
+  },
+  {
+   "id": "s044",
+   "t": 304,
+   "speaker": "Janusch",
+   "text": "Ah, ich lese auch gerade so eins!",
+   "flag": "unclear",
+   "note": "Titles omitted"
+  },
+  {
+   "id": "s045",
+   "t": 307,
+   "speaker": "Janusch",
+   "text": "Haben Sie gerade ein Buch gekauft?"
+  },
+  {
+   "id": "s046",
+   "t": 309,
+   "speaker": "Passant/in",
+   "text": "Ja, von Paulo Coelho „Veronika beschließt zu sterben“. Klingt ein bisschen depressiv, aber ich habe „Der Alchimist“ gelesen, und ich mag seinen Schreibstil. Ich bin in einem Buchclub. Das Buch ist auch sehr dünn, deshalb schafft man es hoffentlich in einem Monat. Aber es geht sehr tief ins Thema rein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s047",
+   "t": 442,
+   "speaker": "Janusch",
+   "text": "Was bedeutet Lesen für Sie im Alltag?"
+  },
+  {
+   "id": "s048",
+   "t": 445,
+   "speaker": "Passant/in",
+   "text": "Alles! Also viel. Ich lese sehr viel und sehr gern."
+  },
+  {
+   "id": "s049",
+   "t": 457,
+   "speaker": "Passant/in",
+   "text": "Einfach runterkommen: dass man von der Hektik wieder ruhig wird und seinen Kopf nicht um die tausend Probleme kreisen lässt."
+  },
+  {
+   "id": "s050",
+   "t": 467,
+   "speaker": "Passant/in",
+   "text": "Lesen bedeutet für mich, den Kopf frei zu bekommen. Und auch selbst das Tempo zu bestimmen, wie schnell man Informationen aufnimmt. Und es ist für mich einfach die Möglichkeit, zu entspannen und mir für etwas Zeit zu nehmen."
+  },
+  {
+   "id": "s051",
+   "t": 487,
+   "speaker": "Passant/in",
+   "text": "Wenn ich mein Buch aufschlage, dann bin ich absolut drin in der Geschichte. Ich schaffe es irgendwie, alles auszublenden. Ich bin Erzieherin, dementsprechend ist mein Alltag super laut. Meine Freunde fragen: „Wie kannst du lesen, wenn neben dir jemand telefoniert oder wenn du in einem lauten Café bist?“ Aber ich schlage das Buch auf und bin sofort drin.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s052",
+   "t": 512,
+   "speaker": "Janusch",
+   "text": "Wie wichtig ist Ihnen das Lesen?"
+  },
+  {
+   "id": "s053",
+   "t": 516,
+   "speaker": "Passant/in",
+   "text": "Sehr wichtig. Ich bin keine Deutsch-Muttersprachlerin, aber ich versuche auch, in dieser Sprache zu lesen, weil mir das hilft. Ich muss auch gestehen: Seit es Handys gibt, lese ich nicht mehr so oft. Aber ich nutze gerne die Zeit in der Bahn, wenn ich unterwegs bin, um zu lesen. Ich finde es eigentlich sehr bereichernd.",
+   "flag": "unclear",
+   "note": "Grammar smoothed"
+  },
+  {
+   "id": "s054",
+   "t": 541,
+   "speaker": "Passant/in",
+   "text": "Lesen eröffnet auf jeden Fall neue Welten und regt die Fantasie an. Man erschließt sich Dinge und kann sie anders erleben, als wenn man sich etwas im Bild anschaut."
+  },
+  {
+   "id": "s055",
+   "t": 557,
+   "speaker": "Passant/in",
+   "text": "Eigentlich schon sehr wichtig. Deswegen frustriert es mich auch gerade, dass ich so wenig lese. Ich habe Literatur studiert."
+  },
+  {
+   "id": "s056",
+   "t": 567,
+   "speaker": "Passant/in",
+   "text": "Ich lese viel, drei bis vier Stunden am Tag. Für Welterfahrung muss ich nirgendwohin reisen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s057",
+   "t": 577,
+   "speaker": "Janusch",
+   "text": "Das stimmt. Das ist praktisch, und manchmal ein bisschen günstiger als fliegen."
+  },
+  {
+   "id": "s058",
+   "t": 583,
+   "speaker": "Passant/in",
+   "text": "Für mich ist Lesen ganz, ganz wichtig. Ich habe Lesen im Krankenhaus gelernt. Ich konnte damals schon die Buchstaben zusammenziehen, aber nur zu kleinen Wörtern. Ich war damals wegen einer Blinddarmoperation im Krankenhaus, in einem Sechsbettzimmer."
+  },
+  {
+   "id": "s059",
+   "t": 607,
+   "speaker": "Passant/in",
+   "text": "Da war eine Mitpatientin, die war zehn Jahre alt. Ich fragte: „Was liest du denn da?“ – „Heidi.“ Und sie sagte: „Du brauchst gar nicht zu gucken, da sind keine Bilder drin.“ Dann ist sie zu einer Untersuchung gefahren worden, und ich bin ganz schnell auf ihr Bett gekrabbelt und habe mir das Buch geholt. Und so habe ich angefangen, lesen zu lernen."
+  },
+  {
+   "id": "s060",
+   "t": 630,
+   "speaker": "Janusch",
+   "text": "Wow, was für eine schöne Geschichte!"
+  },
+  {
+   "id": "s061",
+   "t": 633,
+   "speaker": "Janusch",
+   "text": "Gibt es ein Buch, das Ihr Leben verändert hat oder einen bestimmten Einfluss auf Ihr Leben genommen hat?"
+  },
+  {
+   "id": "s062",
+   "t": 639,
+   "speaker": "Passant/in",
+   "text": "Nicht wirklich. Ich merke aber: Je älter man wird, desto mehr erinnert man sich an die alten Kinderbücher. Das kommt jetzt hoch. Die hatten ja auch immer ein bisschen mit Moral und Tipps zu tun.",
+   "flag": "unclear",
+   "note": "Titles omitted"
+  },
+  {
+   "id": "s063",
+   "t": 666,
+   "speaker": "Janusch",
+   "text": "Welches ist Ihr absolutes Lieblingsbuch?"
+  },
+  {
+   "id": "s064",
+   "t": 673,
+   "speaker": "Passant/in",
+   "text": "Es ist vielleicht ein bisschen Klischee, aber „Der kleine Prinz“. Das hat eine besondere Bedeutung für mich."
+  },
+  {
+   "id": "s065",
+   "t": 685,
+   "speaker": "Janusch",
+   "text": "Gibt es ein Buch, das dein Leben beeinflusst hat?"
+  },
+  {
+   "id": "s066",
+   "t": 690,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, „Die Leiden des jungen Werthers“ von Goethe. Dafür, dass das Buch so alt und manchmal auch ein bisschen schwer zu lesen ist, ist es doch sehr emotional und mitreißend, und in vielen Aspekten habe ich mich da auch wiedergefunden."
+  },
+  {
+   "id": "s067",
+   "t": 710,
+   "speaker": "Janusch",
+   "text": "Das finde ich immer super spannend: Bücher, die schon so unfassbar alt sind, in denen man sich trotzdem wiederfindet."
+  },
+  {
+   "id": "s068",
+   "t": 719,
+   "speaker": "Passant/in",
+   "text": "Das ist eine schwere Frage. Es gibt ein Kunstbuch, das mir einen ganz leichten, pragmatischen Zugang zur Kunst ermöglicht hat. Dann waren historische Romane wichtig für mich, von Lion Feuchtwanger zum Beispiel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s069",
+   "t": 749,
+   "speaker": "Passant/in",
+   "text": "„Momo“ von Michael Ende ist, glaube ich, so ein Buch, das ich wirklich jedes Jahr immer mal wieder raushole. Ich lese es nicht komplett durch, aber ich blättere immer mal wieder drin. „Momo“ hat mich als Kind und jetzt auch als Erwachsene geprägt.",
+   "flag": "unclear",
+   "note": "Further titles omitted"
+  },
+  {
+   "id": "s070",
+   "t": 788,
+   "speaker": "Cari",
+   "text": "Janusch, welches Buch hat denn dein Leben beeinflusst?"
+  },
+  {
+   "id": "s071",
+   "t": 792,
+   "speaker": "Janusch",
+   "text": "Ganz viele, aber wenn ich das auf ein Buch reduzieren soll, dann ist es „Der Meister und Margarita“ von Bulgakow. Ein absolut wunderbares Buch."
+  },
+  {
+   "id": "s072",
+   "t": 792,
+   "speaker": "Cari",
+   "text": "Welches Buch hat Einfluss auf euer Leben genommen? Schreibt es uns mal unten in die Kommentare."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 342,
+   "asr": "Book club offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:42–07:22) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 804,
+   "asr": "Book club plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:24–13:49) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews outside a library and a bookshop. Passers-by are not named. Some book titles are omitted (unclear in the recording, or political); the book club plug is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 19,
+   "asr": "venedik welst",
+   "edited": "Benedict Wells",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 59,
+   "asr": "how to blow up a pipeline",
+   "edited": "ein Sachbuch über Aktivismus",
+   "reason": "Title generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 126,
+   "asr": "gengis k / chigong",
+   "edited": "Dschingis Khan / Qigong",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 159,
+   "asr": "alexandra david neil … lazar",
+   "edited": "Alexandra David-Néel … Lhasa",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 237,
+   "asr": "königliche hohalt",
+   "edited": "Königliche Hoheit",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 269,
+   "asr": "dussmann",
+   "edited": "im Buchladen",
+   "reason": "Shop name generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 312,
+   "asr": "paelio coelio",
+   "edited": "Paulo Coelho",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 500,
+   "asr": "bo lissy, alter",
+   "edited": "(omitted)",
+   "reason": "Name/slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 591,
+   "asr": "blindernoperation",
+   "edited": "Blinddarmoperation",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 689,
+   "asr": "gte",
+   "edited": "Goethe",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 792,
+   "asr": "bulhakow",
+   "edited": "Bulgakow",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Fall",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Fälle",
+   "en": "case (crime)",
+   "level": "core",
+   "group": "Krimi",
+   "example_video": {
+    "text": "Er versucht, Fälle zu lösen",
+    "t": 29
+   },
+   "example_new": "Die Polizei hat den Fall gelöst."
+  },
+  {
+   "id": "v02",
+   "de": "zusammenhängen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be connected",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "die vielleicht zusammenhängen",
+    "t": 29
+   },
+   "example_new": "Die beiden Probleme hängen zusammen.",
+   "forms": "hängt zusammen – hat zusammengehangen"
+  },
+  {
+   "id": "v03",
+   "de": "Kriminalroman",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kriminalromane",
+   "en": "crime novel",
+   "level": "core",
+   "group": "Literatur",
+   "example_video": {
+    "text": "Ja, es ist ein Kriminalroman.",
+    "t": 51
+   },
+   "example_new": "Im Urlaub lese ich gern Kriminalromane."
+  },
+  {
+   "id": "v04",
+   "de": "Sachbuch",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Sachbücher",
+   "en": "non-fiction book",
+   "level": "core",
+   "group": "Literatur",
+   "example_video": {
+    "text": "ein Sachbuch über Aktivismus",
+    "t": 54
+   },
+   "example_new": "Ich lese lieber Sachbücher als Romane."
+  },
+  {
+   "id": "v05",
+   "de": "Sammelband",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sammelbände",
+   "en": "anthology, collection",
+   "level": "extra",
+   "group": "Literatur",
+   "example_video": {
+    "text": "einen großen Sammelband",
+    "t": 100
+   },
+   "example_new": "Der Sammelband enthält zwanzig Geschichten."
+  },
+  {
+   "id": "v06",
+   "de": "widerstehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to resist",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "da konnte ich nicht widerstehen",
+    "t": 100
+   },
+   "example_new": "Ich kann Schokolade nicht widerstehen.",
+   "forms": "widersteht – hat widerstanden"
+  },
+  {
+   "id": "v07",
+   "de": "Gutschein",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gutscheine",
+   "en": "voucher",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Einen Gutschein zum Verschenken.",
+    "t": 153
+   },
+   "example_new": "Ich schenke ihr einen Gutschein."
+  },
+  {
+   "id": "v08",
+   "de": "beeindruckend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "impressive",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Das hört sich sehr beeindruckend an.",
+    "t": 179
+   },
+   "example_new": "Die Aussicht ist beeindruckend."
+  },
+  {
+   "id": "v09",
+   "de": "Noten",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Noten (Pl.)",
+   "en": "sheet music",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "zurzeit Noten",
+    "t": 222
+   },
+   "example_new": "Kannst du Noten lesen?"
+  },
+  {
+   "id": "v10",
+   "de": "parallel",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "simultaneously",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "immer drei, vier Bücher parallel",
+    "t": 247
+   },
+   "example_new": "Ich mache zwei Kurse parallel."
+  },
+  {
+   "id": "v11",
+   "de": "sprengen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to burst, to go beyond",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "es würde vielleicht die Aufzählung sprengen",
+    "t": 247
+   },
+   "example_new": "Das sprengt den Rahmen.",
+   "forms": "sprengt – hat gesprengt"
+  },
+  {
+   "id": "v12",
+   "de": "Nachttisch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Nachttische",
+   "en": "bedside table",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "auf meinem Nachttisch",
+    "t": 247
+   },
+   "example_new": "Das Buch liegt auf dem Nachttisch."
+  },
+  {
+   "id": "v13",
+   "de": "reinlesen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to dip into (a book)",
+   "level": "extra",
+   "group": "Literatur",
+   "example_video": {
+    "text": "in ein Sachbuch reingelesen",
+    "t": 269
+   },
+   "example_new": "Ich habe kurz in das Buch reingelesen.",
+   "forms": "liest rein – hat reingelesen"
+  },
+  {
+   "id": "v14",
+   "de": "runterkommen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to calm down, to unwind",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Einfach runterkommen",
+    "t": 457
+   },
+   "example_new": "Nach der Arbeit muss ich erst mal runterkommen.",
+   "forms": "kommt runter – ist runtergekommen"
+  },
+  {
+   "id": "v15",
+   "de": "Hektik",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "rush, hectic pace",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "von der Hektik wieder ruhig wird",
+    "t": 457
+   },
+   "example_new": "Ich mag keine Hektik am Morgen."
+  },
+  {
+   "id": "v16",
+   "de": "den Kopf frei bekommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to clear one's head",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "den Kopf frei zu bekommen",
+    "t": 467
+   },
+   "example_new": "Beim Joggen bekomme ich den Kopf frei."
+  },
+  {
+   "id": "v17",
+   "de": "aufschlagen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to open (a book)",
+   "level": "core",
+   "group": "Literatur",
+   "example_video": {
+    "text": "Wenn ich mein Buch aufschlage",
+    "t": 487
+   },
+   "example_new": "Schlagt bitte Seite 20 auf!",
+   "forms": "schlägt auf – hat aufgeschlagen"
+  },
+  {
+   "id": "v18",
+   "de": "ausblenden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to block out",
+   "level": "core",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "alles auszublenden",
+    "t": 487
+   },
+   "example_new": "Ich kann den Lärm ausblenden.",
+   "forms": "blendet aus – hat ausgeblendet"
+  },
+  {
+   "id": "v19",
+   "de": "gestehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to confess, to admit",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich muss auch gestehen",
+    "t": 516
+   },
+   "example_new": "Ich muss gestehen, ich habe das Buch nicht gelesen.",
+   "forms": "gesteht – hat gestanden"
+  },
+  {
+   "id": "v20",
+   "de": "bereichernd",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "enriching",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Ich finde es eigentlich sehr bereichernd.",
+    "t": 516
+   },
+   "example_new": "Die Reise war sehr bereichernd."
+  },
+  {
+   "id": "v21",
+   "de": "die Fantasie anregen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to stimulate the imagination",
+   "level": "expression",
+   "group": "Literatur",
+   "example_video": {
+    "text": "regt die Fantasie an",
+    "t": 541
+   },
+   "example_new": "Märchen regen die Fantasie an."
+  },
+  {
+   "id": "v22",
+   "de": "krabbeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to crawl",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "ich bin ganz schnell auf ihr Bett gekrabbelt",
+    "t": 607
+   },
+   "example_new": "Das Baby krabbelt durch die Wohnung.",
+   "forms": "krabbelt – ist gekrabbelt"
+  },
+  {
+   "id": "v23",
+   "de": "mitreißend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "gripping, rousing",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "sehr emotional und mitreißend",
+    "t": 690
+   },
+   "example_new": "Der Film war mitreißend."
+  },
+  {
+   "id": "v24",
+   "de": "blättern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to leaf through",
+   "level": "core",
+   "group": "Literatur",
+   "example_video": {
+    "text": "ich blättere immer mal wieder drin",
+    "t": 749
+   },
+   "example_new": "Sie blättert in einer Zeitschrift.",
+   "forms": "blättert – hat geblättert"
+  },
+  {
+   "id": "v25",
+   "de": "prägen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to shape, to influence",
+   "level": "core",
+   "group": "Entwicklung",
+   "example_video": {
+    "text": "hat mich als Kind und jetzt auch als Erwachsene geprägt",
+    "t": 749
+   },
+   "example_new": "Die Zeit in Spanien hat mich geprägt.",
+   "forms": "prägt – hat geprägt"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was liest du gerade?",
+  "groups": [
+   {
+    "label": "Krimi",
+    "items": [
+     "der Fall"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "zusammenhängen"
+    ]
+   },
+   {
+    "label": "Literatur",
+    "items": [
+     "der Kriminalroman",
+     "das Sachbuch",
+     "der Sammelband",
+     "reinlesen",
+     "aufschlagen",
+     "die Fantasie anregen",
+     "blättern"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "widerstehen",
+     "runterkommen",
+     "den Kopf frei bekommen"
+    ]
+   },
+   {
+    "label": "Einkaufen",
+    "items": [
+     "der Gutschein"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "beeindruckend",
+     "bereichernd",
+     "mitreißend"
+    ]
+   },
+   {
+    "label": "Musik",
+    "items": [
+     "die Noten"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "parallel"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "sprengen",
+     "gestehen"
+    ]
+   },
+   {
+    "label": "Wohnen",
+    "items": [
+     "der Nachttisch"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "die Hektik"
+    ]
+   },
+   {
+    "label": "Wahrnehmung",
+    "items": [
+     "ausblenden"
+    ]
+   },
+   {
+    "label": "Bewegung",
+    "items": [
+     "krabbeln"
+    ]
+   },
+   {
+    "label": "Entwicklung",
+    "items": [
+     "prägen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Die Tabelle der Relativpronomen (mit Genitiv)",
+   "title_en": "das Buch, das …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 36)",
+   "explanation": "Relative pronouns look like the definite article, with four exceptions that you must learn by heart: dative plural denen, and the genitive forms dessen (m./n.) and deren (f./pl.). The genitive pronoun expresses possession and is followed directly by a noun without an article: der Mann, dessen Hund lacht (the man whose dog …); die Frau, deren Katze gewonnen hat.",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "feminin",
+     "neutral",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akkusativ",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Dativ",
+      "dem",
+      "der",
+      "dem",
+      "denen"
+     ],
+     [
+      "Genitiv",
+      "dessen",
+      "deren",
+      "dessen",
+      "deren"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist der Roman, den ich gerade lese.",
+    "Die Autorin, deren Bücher ich liebe, kommt aus Wien.",
+    "Das ist ein Buch, in dem es um Freundschaft geht."
+   ],
+   "pitfall": "The forms that differ from the article are exactly the ones learners forget: denen (not *den* for dative plural), dessen and deren. After dessen/deren, the following noun has no article: dessen Hund (not *dessen der Hund*).",
+   "quick_check": [
+    {
+     "q": "Das sind die Leute, mit ___ ich spreche. (Dat. Pl.)",
+     "a": "denen"
+    },
+    {
+     "q": "Der Mann, ___ Auto rot ist, wohnt hier. (Gen.)",
+     "a": "dessen"
+    },
+    {
+     "q": "Die Frau, ___ Katze süß ist, heißt Ana. (Gen.)",
+     "a": "deren"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Was ist das letzte Buch, das Sie gelesen haben?",
+     "t": 299
+    },
+    {
+     "text": "Gibt es ein Buch, das Ihr Leben verändert hat",
+     "t": 633
+    },
+    {
+     "text": "die vielleicht zusammenhängen",
+     "t": 29
+    }
+   ]
+  },
+  {
+   "title_de": "je … desto / umso",
+   "title_en": "Je älter …, desto mehr …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 33)",
+   "explanation": "To link two developments, German uses je + comparative (subordinate clause, verb at the end), followed by desto or umso + comparative (main clause, verb right after the comparative phrase). In short spoken versions the verb is often left out: Je höher die Mieten, desto weniger die Coolheit.",
+   "table": {
+    "head": [
+     "Teil 1: je …",
+     "Teil 2: desto / umso …"
+    ],
+    "rows": [
+     [
+      "Je höher die Mieten sind,",
+      "desto weniger cool ist die Stadt."
+     ],
+     [
+      "Je mehr Spaß du selbst hast,",
+      "desto mehr Spaß haben die anderen mit dir."
+     ],
+     [
+      "Je älter ich werde,",
+      "umso cooler finde ich mich."
+     ],
+     [
+      "Je früher, ",
+      "desto besser. (kurz)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Je mehr ich lese, desto besser wird mein Deutsch.",
+    "Je spannender das Buch ist, desto später gehe ich ins Bett."
+   ],
+   "pitfall": "Word order: je-part = verb at the END (Je mehr ich übe,); desto-part = comparative phrase, then the VERB (desto besser spreche ich) – not *desto ich spreche besser*.",
+   "quick_check": [
+    {
+     "q": "Je mehr ich lese, ___ mehr lerne ich.",
+     "a": "desto"
+    },
+    {
+     "q": "Je älter er wird, desto ruhiger ___ er. (werden)",
+     "a": "wird"
+    },
+    {
+     "q": "___ früher, desto besser.",
+     "a": "Je"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Je älter man wird, desto mehr erinnert man sich an die alten Kinderbücher.",
+     "t": 639
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Fremdwörter betonen",
+  "explanation": "Many foreign words are stressed at the end: -tion (Situation), -ität (Qualität), -ieren (studieren), -ur (Kultur), -ie (Energie).",
+  "items": [
+   {
+    "de": "die Biografie",
+    "note": "Bi-o-gra-FIE"
+   },
+   {
+    "de": "der Krimi",
+    "note": "KRI-mi"
+   },
+   {
+    "de": "die Graphic Novel",
+    "note": "englisch"
+   },
+   {
+    "de": "die Fantasie",
+    "note": "Fan-ta-SIE"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "In der Buchhandlung",
+   "context": "Beratung. / Advice.",
+   "lines": [
+    {
+     "speaker": "Kundin",
+     "text": "Ich suche ein Buch für meinen Vater. Er liest gern Krimis."
+    },
+    {
+     "speaker": "Buchhändler",
+     "text": "Da kann ich „Leo Berlin“ empfehlen. Es spielt in den 20er-Jahren."
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Klingt gut. Haben Sie es auch als Geschenk verpackt?"
+    },
+    {
+     "speaker": "Buchhändler",
+     "text": "Natürlich. Oder möchten Sie lieber einen Gutschein?"
+    }
+   ]
+  },
+  {
+   "title": "Lieblingsbuch",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Welches Buch hat dich geprägt?"
+    },
+    {
+     "speaker": "Paul",
+     "text": "„Momo“ von Michael Ende. Das ist ein Buch, das ich immer wieder lese."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Worum geht es da?"
+    },
+    {
+     "speaker": "Paul",
+     "text": "Um ein Mädchen, das gegen Zeitdiebe kämpft. Es regt total die Fantasie an."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Fall",
+     "case (crime)"
+    ],
+    [
+     "zusammenhängen",
+     "to be connected"
+    ],
+    [
+     "Kriminalroman",
+     "crime novel"
+    ],
+    [
+     "Sachbuch",
+     "non-fiction book"
+    ],
+    [
+     "Sammelband",
+     "anthology"
+    ],
+    [
+     "widerstehen",
+     "to resist"
+    ],
+    [
+     "Gutschein",
+     "voucher"
+    ],
+    [
+     "beeindruckend",
+     "impressive"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „parallel“ in diesem Satz? „immer drei, vier Bücher parallel“",
+     "options": [
+      "to dip into (a book)",
+      "non-fiction book",
+      "simultaneously"
+     ],
+     "answer": 2,
+     "explain": "simultaneously",
+     "t": 247
+    },
+    {
+     "q": "Was bedeutet „Nachttisch“ in diesem Satz? „auf meinem Nachttisch“",
+     "options": [
+      "bedside table",
+      "to dip into (a book)",
+      "to clear one's head"
+     ],
+     "answer": 0,
+     "explain": "bedside table",
+     "t": 247
+    },
+    {
+     "q": "Was bedeutet „runterkommen“ in diesem Satz? „Einfach runterkommen“",
+     "options": [
+      "enriching",
+      "to clear one's head",
+      "to calm down, to unwind"
+     ],
+     "answer": 2,
+     "explain": "to calm down, to unwind",
+     "t": 457
+    },
+    {
+     "q": "Was bedeutet „Hektik“ in diesem Satz? „von der Hektik wieder ruhig wird“",
+     "options": [
+      "to stimulate the imagination",
+      "anthology, collection",
+      "rush, hectic pace"
+     ],
+     "answer": 2,
+     "explain": "rush, hectic pace",
+     "t": 457
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Eine Frau liest jeden Tag drei bis vier Stunden.",
+     "answer": true,
+     "explain": "„… drei bis vier Stunden am Tag.“",
+     "t": 567
+    },
+    {
+     "q": "Seit es Handys gibt, liest eine Frau mehr.",
+     "answer": false,
+     "explain": "„Seit es Handys gibt, lese ich nicht mehr so oft.“",
+     "t": 516
+    },
+    {
+     "q": "Im Buch „Heidi“ waren viele Bilder.",
+     "answer": false,
+     "explain": "„… da sind keine Bilder drin.“",
+     "t": 607
+    },
+    {
+     "q": "„Momo“ holt eine Frau jedes Jahr wieder raus.",
+     "answer": true,
+     "explain": "„… das ich wirklich jedes Jahr immer mal wieder raushole.“",
+     "t": 749
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "die vielleicht ___",
+     "answers": [
+      "zusammenhängen"
+     ],
+     "explain": "zusammenhängen – to be connected",
+     "t": 29
+    },
+    {
+     "q": "Ja, es ist ein ___.",
+     "answers": [
+      "Kriminalroman"
+     ],
+     "explain": "Kriminalroman – crime novel",
+     "t": 51
+    },
+    {
+     "q": "ein ___ über Aktivismus",
+     "answers": [
+      "Sachbuch"
+     ],
+     "explain": "Sachbuch – non-fiction book",
+     "t": 54
+    },
+    {
+     "q": "einen großen ___",
+     "answers": [
+      "Sammelband"
+     ],
+     "explain": "Sammelband – anthology, collection",
+     "t": 100
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "da konnte ich nicht ___",
+     "answers": [
+      "widerstehen"
+     ],
+     "explain": "widerstehen – to resist",
+     "t": 100
+    },
+    {
+     "q": "Einen ___ zum Verschenken.",
+     "answers": [
+      "Gutschein"
+     ],
+     "explain": "Gutschein – voucher",
+     "t": 153
+    },
+    {
+     "q": "Das hört sich sehr ___ an.",
+     "answers": [
+      "beeindruckend"
+     ],
+     "explain": "beeindruckend – impressive",
+     "t": 179
+    },
+    {
+     "q": "zurzeit ___",
+     "answers": [
+      "Noten"
+     ],
+     "explain": "Noten – sheet music",
+     "t": 222
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Kannst du ___ lesen? (Noten)",
+     "answers": [
+      "Noten"
+     ],
+     "explain": "Noten – sheet music"
+    },
+    {
+     "q": "Ich mache zwei Kurse ___. (parallel)",
+     "answers": [
+      "parallel"
+     ],
+     "explain": "parallel – simultaneously"
+    },
+    {
+     "q": "Das ___ den Rahmen. (sprengen)",
+     "answers": [
+      "sprengt"
+     ],
+     "explain": "sprengen – to burst, to go beyond"
+    },
+    {
+     "q": "Das Buch liegt auf dem ___. (Nachttisch)",
+     "answers": [
+      "Nachttisch"
+     ],
+     "explain": "Nachttisch – bedside table"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "eine Französin.",
+      "Frau,",
+      "Die erste"
+     ],
+     "answer": "Die erste Frau, eine Französin.",
+     "alt": []
+    },
+    {
+     "words": [
+      "nirgendwohin reisen.",
+      "muss ich",
+      "Für Welterfahrung"
+     ],
+     "answer": "Für Welterfahrung muss ich nirgendwohin reisen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ganz,",
+      "ist Lesen",
+      "Für mich",
+      "ganz wichtig."
+     ],
+     "answer": "Für mich ist Lesen ganz, ganz wichtig.",
+     "alt": []
+    },
+    {
+     "words": [
+      "bis vier Stunden",
+      "viel, drei",
+      "am Tag.",
+      "Ich lese"
+     ],
+     "answer": "Ich lese viel, drei bis vier Stunden am Tag.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Sie ___ in einer Zeitschrift.",
+     "options": [
+      "Fantasie",
+      "blättert",
+      "Nachttisch"
+     ],
+     "answer": 1,
+     "explain": "blättern – to leaf through"
+    },
+    {
+     "q": "Der Film war ___.",
+     "options": [
+      "beeindruckend",
+      "Kriminalroman",
+      "mitreißend"
+     ],
+     "answer": 2,
+     "explain": "mitreißend – gripping, rousing"
+    },
+    {
+     "q": "Das Baby ___ durch die Wohnung.",
+     "options": [
+      "krabbelt",
+      "Noten",
+      "Nachttisch"
+     ],
+     "answer": 0,
+     "explain": "krabbeln – to crawl"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Stellen Sie ein Buch vor, das Sie geprägt hat. Worum geht es? Warum ist es wichtig für Sie? Wem würden Sie es empfehlen?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was liest du gerade?"
+    }
+   ],
+   "model": "Ein Buch, das mich sehr geprägt hat, ist „Der kleine Prinz“. Es geht um einen kleinen Jungen, der von seinem Planeten aus durch das Universum reist und verschiedene Erwachsene trifft. Ich habe es zum ersten Mal mit zwölf gelesen und dann noch einmal mit dreißig – und es war jedes Mal ein anderes Buch. Je älter ich werde, desto mehr verstehe ich es. Ich würde es allen empfehlen, die gern über das Leben nachdenken."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Lesen Sie zehn Minuten in einem deutschen Buch oder Text. Notieren Sie fünf neue Wörter und fassen Sie den Inhalt in drei Sätzen zusammen.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich lese gerade …",
+   "Es geht um …",
+   "Das ist ein Buch, das …",
+   "Lesen bedeutet für mich …",
+   "Ich würde es … empfehlen, weil …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „case (crime)“ auf Deutsch?",
+    "a": "Fall"
+   },
+   {
+    "q": "Wie sagt man „to be connected“ auf Deutsch?",
+    "a": "zusammenhängen"
+   },
+   {
+    "q": "Wie sagt man „crime novel“ auf Deutsch?",
+    "a": "Kriminalroman"
+   },
+   {
+    "q": "Wie sagt man „non-fiction book“ auf Deutsch?",
+    "a": "Sachbuch"
+   },
+   {
+    "q": "Wie sagt man „to resist“ auf Deutsch?",
+    "a": "widerstehen"
+   },
+   {
+    "q": "Wie sagt man „voucher“ auf Deutsch?",
+    "a": "Gutschein"
+   }
+  ],
+  "can_do": [
+   "I talk about books and genres.",
+   "I briefly summarise a book.",
+   "I explain what reading means to me.",
+   "I use relative clauses."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was lesen Sie gerade?",
+   "Was bedeutet Lesen für Sie?",
+   "Welches Buch hat Sie geprägt?",
+   "Lesen Sie lieber auf Papier oder digital?"
+  ]
+ },
+ "culture_note": {
+  "title": "Lesen in Deutschland",
+  "text": "Germany has a strong book culture: there are around 3,000 bookshops, and the Frankfurt Book Fair (Frankfurter Buchmesse) is the largest book fair in the world. Thanks to the 'Buchpreisbindung' (fixed book prices), a new book costs the same everywhere, which protects small bookshops. Classics often read at school include Goethe's 'Die Leiden des jungen Werthers', and Michael Ende's 'Momo' and 'Die unendliche Geschichte' are beloved children's books. Crime novels set in specific regions ('Regionalkrimis') are especially popular."
+ }
+}
