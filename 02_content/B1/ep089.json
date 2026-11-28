@@ -510,8 +510,8 @@
    },
    "example_new": "Umweltschutz ist mein Herzensthema.",
    "note": "Herzens- = sehr persönlich",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v03",
@@ -609,8 +609,8 @@
    },
    "example_new": "Ich bin heute in guter Verfassung.",
    "note": "auch: das Grundgesetz = Verfassung",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v09",
@@ -642,8 +642,8 @@
    },
    "example_new": "Ich erfreue mich an den Blumen.",
    "forms": "erfreut sich – hat sich erfreut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -769,8 +769,8 @@
    },
    "example_new": "Sie heiraten kirchlich.",
    "note": "die Kirche",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v19",
@@ -786,8 +786,8 @@
     "t": 178
    },
    "example_new": "Jazz ist nicht mein Ding.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v20",
@@ -803,8 +803,8 @@
     "t": 210
    },
    "example_new": "Er ist in Geschichte sehr bewandert.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v21",
@@ -821,8 +821,8 @@
    },
    "example_new": "Der Roman ist ein dicker Schinken.",
    "note": "eigentlich: der Schinken = ham",
-   "icon": "book",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "book"
   },
   {
    "id": "v22",
@@ -854,8 +854,8 @@
    },
    "example_new": "Mein Job ist abwechslungsreich.",
    "note": "die Abwechslung",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v24",
@@ -887,8 +887,8 @@
     "t": 279
    },
    "example_new": "Der Film war sehr anrührend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v26",
@@ -904,8 +904,8 @@
     "t": 263
    },
    "example_new": "Die Bibliothek ist mein Lieblingsaufenthaltsort.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v27",
@@ -921,8 +921,8 @@
     "t": 303
    },
    "example_new": "Die Stadt hat viel zu bieten.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v28",
@@ -938,8 +938,8 @@
     "t": 303
    },
    "example_new": "Das ist eine staatliche Schule.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {

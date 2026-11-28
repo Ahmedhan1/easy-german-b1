@@ -420,8 +420,8 @@
    },
    "example_new": "Lern die Verkehrszeichen für den Führerschein!",
    "note": "auch: das Straßenschild",
-   "icon": "road",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "road"
   },
   {
    "id": "v02",
@@ -437,8 +437,8 @@
     "t": 15
    },
    "example_new": "Die Ampel ist rot.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v03",
@@ -455,8 +455,8 @@
    },
    "example_new": "Wer hat hier Vorfahrt?",
    "note": "Vorfahrt achten / gewähren",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v04",
@@ -472,8 +472,8 @@
     "t": 43
    },
    "example_new": "Folgen Sie dem Pfeil.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v05",
@@ -520,8 +520,8 @@
     "t": 77
    },
    "example_new": "Hier ist Einfahrt verboten.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v08",
@@ -538,8 +538,8 @@
    },
    "example_new": "Im Halteverbot darf man nicht einmal kurz halten.",
    "note": "das Parkverbot = no parking",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -572,8 +572,8 @@
    },
    "example_new": "Fahrräder gehören nicht auf den Bürgersteig.",
    "note": "auch: der Gehweg",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v11",
@@ -620,8 +620,8 @@
     "t": 173
    },
    "example_new": "Hast du einen Parkschein gezogen?",
-   "icon": "parking",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "parking"
   },
   {
    "id": "v14",
@@ -638,8 +638,8 @@
    },
    "example_new": "Mit dem Bewohnerausweis darf ich vor dem Haus parken.",
    "note": "auch: der Anwohnerparkausweis",
-   "icon": "parking",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "parking"
   },
   {
    "id": "v15",
@@ -656,8 +656,8 @@
    },
    "example_new": "Ich hole schnell was im Späti.",
    "note": "= der Spätkauf",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v16",
@@ -673,8 +673,8 @@
     "t": 232
    },
    "example_new": "Das ist eine Einbahnstraße!",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v17",
@@ -690,8 +690,8 @@
     "t": 259
    },
    "example_new": "Am Ende steht ein Ausrufezeichen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -739,8 +739,8 @@
     "t": 303
    },
    "example_new": "Auf Kopfsteinpflaster fährt man schlecht Fahrrad.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v21",
@@ -757,8 +757,8 @@
    },
    "example_new": "Wo kann ich alte Batterien entsorgen?",
    "forms": "entsorgt – hat entsorgt",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v22",
@@ -774,8 +774,8 @@
     "t": 345
    },
    "example_new": "Wir wohnen in einer ruhigen Wohngegend.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v23",
@@ -792,8 +792,8 @@
    },
    "example_new": "Die Nachbarn machen viel Krach.",
    "note": "der Krach = der Lärm",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v24",
@@ -809,8 +809,8 @@
     "t": 367
    },
    "example_new": "Das ist ein Anwohnerparkplatz.",
-   "icon": "parking",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "parking"
   },
   {
    "id": "v25",
@@ -858,8 +858,8 @@
     "t": 422
    },
    "example_new": "Er hat die Prüfung mit Ach und Krach bestanden.",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v28",

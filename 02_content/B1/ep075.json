@@ -758,8 +758,8 @@
    },
    "example_new": "Das ist unheimlich wichtig.",
    "note": "auch: unheimlich = gruselig",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v02",
@@ -776,8 +776,8 @@
    },
    "example_new": "Meine Mitbewohnerin kommt aus Spanien.",
    "note": "der Mitbewohner",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v03",
@@ -794,8 +794,8 @@
    },
    "example_new": "Ich bin beruflich oft in Paris.",
    "note": "der Beruf",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v04",
@@ -842,8 +842,8 @@
    },
    "example_new": "Mein damaliger Chef war sehr streng.",
    "note": "damals",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v07",
@@ -890,8 +890,8 @@
     "t": 76
    },
    "example_new": "Wir nehmen das Projekt nächste Woche in Angriff.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v10",
@@ -924,8 +924,8 @@
    },
    "example_new": "Ich muss mein Englisch auffrischen.",
    "forms": "frischt auf – hat aufgefrischt",
-   "icon": "brush",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "brush"
   },
   {
    "id": "v12",
@@ -941,8 +941,8 @@
     "t": 121
    },
    "example_new": "Im Regelfall antworten wir innerhalb eines Tages.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -958,8 +958,8 @@
     "t": 121
    },
    "example_new": "Mit Englisch kommt man überall weit.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v14",
@@ -991,8 +991,8 @@
     "t": 139
    },
    "example_new": "Die Rechnung, bitte!",
-   "icon": "receipt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "receipt"
   },
   {
    "id": "v16",
@@ -1009,8 +1009,8 @@
    },
    "example_new": "Mit ein paar Wörtern kann man überleben.",
    "forms": "überlebt – hat überlebt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v17",
@@ -1026,8 +1026,8 @@
     "t": 151
    },
    "example_new": "Bisweilen ist er etwas ungeduldig.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v18",
@@ -1091,8 +1091,8 @@
     "t": 301
    },
    "example_new": "Ich mache einen Schüleraustausch nach Frankreich.",
-   "icon": "exchange",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "exchange"
   },
   {
    "id": "v22",
@@ -1108,8 +1108,8 @@
     "t": 319
    },
    "example_new": "Köln ist eine Karnevalshochburg.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -1170,8 +1170,8 @@
     "t": 409
    },
    "example_new": "Die Szene ist im Kasten!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v27",
@@ -1187,8 +1187,8 @@
     "t": 420
    },
    "example_new": "Programmierer sind sehr gefragt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v28",
@@ -1206,8 +1206,8 @@
    "example_new": "Ich schlage vor, wir gehen ins Kino.",
    "forms": "schlägt vor – hat vorgeschlagen",
    "note": "der Vorschlag",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   }
  ],
  "vocab_map": {

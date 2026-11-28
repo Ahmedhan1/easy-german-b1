@@ -772,8 +772,8 @@
    },
    "example_new": "Der Park ist mein Lieblingsort.",
    "note": "Recycled from chapter 67",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v02",
@@ -789,8 +789,8 @@
     "t": 0
    },
    "example_new": "Auf einmal fing es an zu regnen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -824,8 +824,8 @@
    "example_new": "Bitte beantworten Sie die Fragen.",
    "forms": "beantwortet – hat beantwortet",
    "note": "+ Akk.; antworten auf + Akk.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v05",
@@ -872,8 +872,8 @@
     "t": 61
    },
    "example_new": "Die Altstadt von Prag ist wunderschön.",
-   "icon": "old",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "old"
   },
   {
    "id": "v08",
@@ -889,8 +889,8 @@
     "t": 65
    },
    "example_new": "Italien ist ein beliebtes Urlaubsziel.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -906,8 +906,8 @@
     "t": 87
    },
    "example_new": "Ich kann mir vorstellen, im Ausland zu arbeiten.",
-   "icon": "barbell",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "barbell"
   },
   {
    "id": "v10",
@@ -923,8 +923,8 @@
     "t": 95
    },
    "example_new": "Ich muss nicht unbedingt ans Meer.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v11",
@@ -956,8 +956,8 @@
    },
    "example_new": "Bei ihr ist alles geordnet.",
    "note": "die Ordnung",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v13",
@@ -973,8 +973,8 @@
     "t": 106
    },
    "example_new": "Die Infrastruktur auf dem Land ist schlecht.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v14",
@@ -990,8 +990,8 @@
     "t": 106
    },
    "example_new": "Wohnst du in einer ruhigen Gegend?",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v15",
@@ -1008,8 +1008,8 @@
    },
    "example_new": "Die Kultur Japans fasziniert mich.",
    "forms": "fasziniert – hat fasziniert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v16",
@@ -1026,8 +1026,8 @@
    },
    "example_new": "Sie fährt total auf Mangas ab.",
    "forms": "fährt ab – ist abgefahren",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -1059,8 +1059,8 @@
    },
    "example_new": "Sie ist in Münster aufgewachsen.",
    "forms": "wächst auf – ist aufgewachsen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v19",
@@ -1076,8 +1076,8 @@
     "t": 178
    },
    "example_new": "Wir fahren an die Küste.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v20",
@@ -1093,8 +1093,8 @@
     "t": 194
    },
    "example_new": "Die Landschaft in Namibia ist beeindruckend.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v21",
@@ -1158,8 +1158,8 @@
    },
    "example_new": "Heute bin ich gut gelaunt.",
    "note": "die Laune",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v25",
@@ -1175,8 +1175,8 @@
     "t": 305
    },
    "example_new": "Er ist durch und durch Berliner.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v26",
@@ -1192,8 +1192,8 @@
     "t": 333
    },
    "example_new": "Ich bin mit der Stadt eng verbandelt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v27",
@@ -1211,8 +1211,8 @@
    "example_new": "Als Pilot kommt man viel herum.",
    "forms": "kommt herum – ist herumgekommen",
    "note": "ugs.: rumkommen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v28",
@@ -1228,8 +1228,8 @@
     "t": 348
    },
    "example_new": "Wir machen Urlaub am Mittelmeer.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {

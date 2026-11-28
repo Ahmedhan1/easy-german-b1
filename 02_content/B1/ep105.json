@@ -695,8 +695,8 @@
     "t": 0
    },
    "example_new": "Wie viel Trinkgeld gibst du?",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v02",
@@ -746,8 +746,8 @@
    "example_new": "Wer bedient hier?",
    "forms": "bedient – hat bedient",
    "note": "die Bedienung = waiter/waitress, service",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v05",
@@ -763,8 +763,8 @@
     "t": 385
    },
    "example_new": "Die Bedienung war sehr freundlich.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v06",
@@ -795,8 +795,8 @@
     "t": 45
    },
    "example_new": "Sie arbeitet in der Gastronomie.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v08",
@@ -827,8 +827,8 @@
     "t": 53
    },
    "example_new": "Das Team hat eine tolle Leistung erbracht.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v10",
@@ -845,8 +845,8 @@
    },
    "example_new": "Herr Ober, die Rechnung bitte!",
    "note": "today: der Kellner",
-   "icon": "old",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "old"
   },
   {
    "id": "v11",
@@ -862,8 +862,8 @@
     "t": 84
    },
    "example_new": "Die Situation war mir unangenehm.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v12",
@@ -880,8 +880,8 @@
    },
    "example_new": "Die Gründer der Firma sind Brüder.",
    "note": "gründen",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v13",
@@ -914,8 +914,8 @@
    "example_new": "Ich runde auf zehn Euro auf.",
    "forms": "rundet auf – hat aufgerundet",
    "note": "Gegenteil: abrunden",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v15",
@@ -948,8 +948,8 @@
    },
    "example_new": "Die Miete beträgt 800 Euro.",
    "forms": "beträgt – hat betragen",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v17",
@@ -982,8 +982,8 @@
    },
    "example_new": "Die Zufriedenheit der Kunden ist wichtig.",
    "note": "zufrieden",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v19",
@@ -1015,8 +1015,8 @@
    },
    "example_new": "Bitte überweisen Sie den Betrag bis Freitag.",
    "note": "der Rechnungsbetrag",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v21",
@@ -1049,8 +1049,8 @@
    },
    "example_new": "Der Preis ist inklusive Frühstück.",
    "note": "Gegenteil: exklusive",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v23",
@@ -1131,8 +1131,8 @@
    "example_new": "Der Gast moniert das kalte Essen.",
    "forms": "moniert – hat moniert",
    "note": "= reklamieren, beanstanden",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v28",
@@ -1148,8 +1148,8 @@
     "t": 403
    },
    "example_new": "Der Lohn wird am Monatsende gezahlt.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   }
  ],
  "vocab_map": {

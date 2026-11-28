@@ -513,8 +513,8 @@
    },
    "example_new": "Ich spiele seit klein auf Klavier.",
    "note": "auch: von klein auf",
-   "icon": "arrows-minimize",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "arrows-minimize"
   },
   {
    "id": "v06",
@@ -684,8 +684,8 @@
     "t": 276
    },
    "example_new": "Glaubst du an ein Jenseits?",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -701,8 +701,8 @@
     "t": 276
    },
    "example_new": "Musik kann eine transzendente Erfahrung sein.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -720,8 +720,8 @@
    "example_new": "Ich sehne mich nach Sonne.",
    "forms": "sehnt sich – hat sich gesehnt",
    "note": "die Sehnsucht",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v19",
@@ -832,8 +832,8 @@
     "t": 408
    },
    "example_new": "Kannst du es kurz auf den Punkt bringen?",
-   "icon": "point",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "point"
   },
   {
    "id": "v26",
@@ -850,8 +850,8 @@
    },
    "example_new": "Deine Aussprache ist sehr gut.",
    "note": "aussprechen",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v27",
@@ -884,8 +884,8 @@
    "example_new": "Ich lade die App herunter.",
    "forms": "lädt herunter – hat heruntergeladen",
    "note": "ugs.: runterladen",
-   "icon": "download",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "download"
   }
  ],
  "vocab_map": {

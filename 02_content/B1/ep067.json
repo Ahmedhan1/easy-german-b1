@@ -757,8 +757,8 @@
     "t": 0
    },
    "example_new": "Ich bin in der Theater-AG.",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v03",
@@ -793,8 +793,8 @@
    "example_new": "Heute Nacht hat es geschneit.",
    "forms": "es schneit – hat geschneit",
    "note": "der Schnee",
-   "icon": "snowflake",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "snowflake"
   },
   {
    "id": "v05",
@@ -810,8 +810,8 @@
     "t": 42
    },
    "example_new": "Nimm einen Schal mit, es ist kalt!",
-   "icon": "ribbon-health",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ribbon-health"
   },
   {
    "id": "v06",
@@ -828,8 +828,8 @@
    },
    "example_new": "Die Jacke hält mich warm.",
    "forms": "hält warm – hat warm gehalten",
-   "icon": "temperature-plus",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "temperature-plus"
   },
   {
    "id": "v07",
@@ -908,8 +908,8 @@
     "t": 72
    },
    "example_new": "Ich bin viel mit dem Zug unterwegs.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v12",
@@ -926,8 +926,8 @@
    },
    "example_new": "Sie lästern immer über die Kollegen.",
    "forms": "lästert – hat gelästert",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -943,8 +943,8 @@
     "t": 86
    },
    "example_new": "Lass uns kurz Pause machen.",
-   "icon": "player-pause",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "player-pause"
   },
   {
    "id": "v14",
@@ -990,8 +990,8 @@
     "t": 98
    },
    "example_new": "Endlich ist Wochenende!",
-   "icon": "shirt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shirt"
   },
   {
    "id": "v17",
@@ -1008,8 +1008,8 @@
    },
    "example_new": "Das Café ist mein Lieblingsort.",
    "note": "Lieblings- + Nomen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v18",
@@ -1025,8 +1025,8 @@
     "t": 119
    },
    "example_new": "Ich wohne mit drei Leuten in einer WG.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v19",
@@ -1043,8 +1043,8 @@
    },
    "example_new": "Meine Schwester ist Krankenpflegerin.",
    "note": "der Krankenpfleger; ugs.: die Krankenschwester",
-   "icon": "nurse",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "nurse"
   },
   {
    "id": "v20",
@@ -1091,8 +1091,8 @@
     "t": 152
    },
    "example_new": "Ich brauche eine neue Brille.",
-   "icon": "eyeglass",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "eyeglass"
   },
   {
    "id": "v23",
@@ -1126,8 +1126,8 @@
    },
    "example_new": "In der Fußgängerzone gibt es oft Straßenmusik.",
    "note": "der Straßenmusiker",
-   "icon": "music",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "music"
   },
   {
    "id": "v25",
@@ -1160,8 +1160,8 @@
    },
    "example_new": "Such dir einen Platz aus!",
    "forms": "sucht sich aus – hat sich ausgesucht",
-   "icon": "pick",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pick"
   },
   {
    "id": "v27",
@@ -1193,8 +1193,8 @@
    },
    "example_new": "Das Jahr neigt sich dem Ende zu.",
    "note": "fest: sich dem Ende zuneigen / entgegenneigen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

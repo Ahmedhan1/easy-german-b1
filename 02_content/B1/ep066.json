@@ -799,8 +799,8 @@
    },
    "example_new": "Münster liegt in Nordrhein-Westfalen.",
    "forms": "liegt – hat gelegen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v04",
@@ -817,8 +817,8 @@
    },
    "example_new": "Morgen mache ich frei.",
    "note": "frei haben, freinehmen",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v05",
@@ -834,8 +834,8 @@
     "t": 54
    },
    "example_new": "Viele Kunden kommen von außerhalb.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v06",
@@ -882,8 +882,8 @@
     "t": 78
    },
    "example_new": "Das Einkaufszentrum hat 100 Geschäfte.",
-   "icon": "building-store",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "building-store"
   },
   {
    "id": "v09",
@@ -915,8 +915,8 @@
     "t": 90
    },
    "example_new": "Dein Anruf kommt mir gerade gelegen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v11",
@@ -948,8 +948,8 @@
     "t": 132
    },
    "example_new": "Ich warte schon eine Dreiviertelstunde.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v13",
@@ -966,8 +966,8 @@
    },
    "example_new": "Das Dorf ist 20 Kilometer entfernt.",
    "note": "die Entfernung",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v14",
@@ -1028,8 +1028,8 @@
     "t": 160
    },
    "example_new": "Ich bin auf der Suche nach einer Wohnung.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v18",
@@ -1061,8 +1061,8 @@
    },
    "example_new": "Das Café ist richtig gemütlich.",
    "note": "die Gemütlichkeit (chapter 62)",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v20",
@@ -1079,8 +1079,8 @@
    },
    "example_new": "Ich habe meinen Schirm im Bus liegen lassen.",
    "forms": "lässt liegen – hat liegen lassen",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v21",
@@ -1097,8 +1097,8 @@
    },
    "example_new": "Ich hole dich um acht am Bahnhof ab.",
    "forms": "holt ab – hat abgeholt",
-   "icon": "pick",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pick"
   },
   {
    "id": "v22",
@@ -1116,8 +1116,8 @@
    "example_new": "Wir übernachten in einer Jugendherberge.",
    "forms": "übernachtet – hat übernachtet",
    "note": "die Übernachtung",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v23",
@@ -1134,8 +1134,8 @@
    },
    "example_new": "Wir treffen uns am Glühweinstand.",
    "note": "der Glühwein",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v24",
@@ -1200,8 +1200,8 @@
    "example_new": "Ohne Karte verlaufe ich mich immer.",
    "forms": "verläuft sich – hat sich verlaufen",
    "note": "mit dem Auto: sich verfahren",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v28",
@@ -1217,8 +1217,8 @@
     "t": 353
    },
    "example_new": "Wir haben es geschafft – wir sind da!",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {

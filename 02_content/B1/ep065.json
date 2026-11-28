@@ -753,8 +753,8 @@
    "example_new": "Ich bedanke mich bei Ihnen für die Hilfe.",
    "forms": "bedankt sich – hat sich bedankt",
    "note": "für + Akk.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v02",
@@ -771,8 +771,8 @@
    },
    "example_new": "Darf ich Sie um Hilfe bitten?",
    "forms": "bittet – hat gebeten",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v03",
@@ -790,8 +790,8 @@
    "example_new": "Wir stimmen über den Plan ab.",
    "forms": "stimmt ab – hat abgestimmt",
    "note": "die Abstimmung",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v04",
@@ -807,8 +807,8 @@
     "t": 9
    },
    "example_new": "Sie hat den Wettbewerb gewonnen.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v05",
@@ -825,8 +825,8 @@
    },
    "example_new": "Was hast du am Wochenende vor?",
    "forms": "hat vor – hat vorgehabt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v06",
@@ -843,8 +843,8 @@
    },
    "example_new": "Wir bauen das Zelt auf.",
    "forms": "baut auf – hat aufgebaut",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v07",
@@ -861,8 +861,8 @@
    },
    "example_new": "Er ist handwerklich sehr geschickt.",
    "note": "das Handwerk",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v08",
@@ -879,8 +879,8 @@
    },
    "example_new": "Ich bin völlig unbegabt im Zeichnen.",
    "note": "Gegenteil: begabt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -898,8 +898,8 @@
    "example_new": "Wir ziehen nächsten Monat um.",
    "forms": "zieht um – ist umgezogen",
    "note": "der Umzug",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v10",
@@ -916,8 +916,8 @@
    },
    "example_new": "Nach der Trennung war sie traurig.",
    "note": "sich trennen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -934,8 +934,8 @@
    },
    "example_new": "Aufgrund des Wetters fällt das Spiel aus.",
    "note": "formell; = wegen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v12",
@@ -951,8 +951,8 @@
     "t": 68
    },
    "example_new": "Im Schaufenster liegen schöne Schuhe.",
-   "icon": "window",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "window"
   },
   {
    "id": "v13",
@@ -970,8 +970,8 @@
    "example_new": "Wir dekorieren den Tisch mit Blumen.",
    "forms": "dekoriert – hat dekoriert",
    "note": "die Dekoration",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v14",
@@ -987,8 +987,8 @@
     "t": 84
    },
    "example_new": "Die Firma feiert ihr 50-jähriges Jubiläum.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v15",
@@ -1005,8 +1005,8 @@
    },
    "example_new": "Die Filialleitung ist heute nicht da.",
    "note": "die Filiale",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v16",
@@ -1024,8 +1024,8 @@
    "example_new": "Sie wurde zur Chefin befördert.",
    "forms": "befördert – hat befördert",
    "note": "die Beförderung",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v17",
@@ -1041,8 +1041,8 @@
     "t": 120
    },
    "example_new": "Das Wetter ist heute herrlich!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v18",
@@ -1058,8 +1058,8 @@
     "t": 127
    },
    "example_new": "Im Urlaub lassen wir es uns gut gehen.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v19",
@@ -1076,8 +1076,8 @@
    },
    "example_new": "Er ist hauptberuflich Lehrer.",
    "note": "Gegenteil: nebenberuflich",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v20",
@@ -1108,8 +1108,8 @@
     "t": 164
    },
    "example_new": "In der freien Wirtschaft verdient man mehr.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v22",
@@ -1156,8 +1156,8 @@
     "t": 272
    },
    "example_new": "Die Wohnungen hier sind noch erschwinglich.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -1174,8 +1174,8 @@
    },
    "example_new": "Das alte Buch fällt auseinander.",
    "forms": "fällt auseinander – ist auseinandergefallen",
-   "icon": "fall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fall"
   },
   {
    "id": "v26",
@@ -1192,8 +1192,8 @@
    },
    "example_new": "Kannst du mir helfen, das Regal zusammenzubauen?",
    "forms": "baut zusammen – hat zusammengebaut",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v27",
@@ -1209,8 +1209,8 @@
     "t": 293
    },
    "example_new": "Für die Reise fehlen mir die finanziellen Mittel.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v28",

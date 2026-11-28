@@ -356,7 +356,9 @@
     "text": "weil wir an einer Sprachschule sind",
     "t": 0
    },
-   "example_new": "Ich lerne Deutsch an einer Sprachschule."
+   "example_new": "Ich lerne Deutsch an einer Sprachschule.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -372,7 +374,9 @@
     "t": 0
    },
    "example_new": "Sie drehen einen Film in Berlin.",
-   "forms": "dreht – hat gedreht"
+   "forms": "dreht – hat gedreht",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -402,7 +406,9 @@
     "text": "Er spielt Gitarre, um Geld zu verdienen.",
     "t": 26
    },
-   "example_new": "Im Sommer verdiene ich Geld als Kellner."
+   "example_new": "Im Sommer verdiene ich Geld als Kellner.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -418,7 +424,9 @@
     "t": 47
    },
    "example_new": "Ich putze mir die Zähne.",
-   "forms": "putzt – hat geputzt"
+   "forms": "putzt – hat geputzt",
+   "icon": "wash",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -463,7 +471,9 @@
     "text": "Sie tanzen, um Spaß zu haben.",
     "t": 72
    },
-   "example_new": "Wir hatten viel Spaß auf der Party."
+   "example_new": "Wir hatten viel Spaß auf der Party.",
+   "icon": "confetti",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -479,7 +489,9 @@
     "t": 78
    },
    "example_new": "Zieh dich warm an!",
-   "forms": "zieht sich an – hat sich angezogen"
+   "forms": "zieht sich an – hat sich angezogen",
+   "icon": "hanger",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -495,7 +507,9 @@
     "t": 78
    },
    "example_new": "Ich friere, mach bitte das Fenster zu.",
-   "forms": "friert – fror – hat gefroren"
+   "forms": "friert – fror – hat gefroren",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -511,7 +525,9 @@
     "t": 85
    },
    "example_new": "Die Katze steigt auf den Tisch.",
-   "forms": "steigt – ist gestiegen"
+   "forms": "steigt – ist gestiegen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -527,7 +543,9 @@
     "t": 85
    },
    "example_new": "Der Beamer funktioniert nicht.",
-   "note": "false friend: English 'beamer' = BMW"
+   "note": "false friend: English 'beamer' = BMW",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -544,7 +562,9 @@
    },
    "example_new": "Mach bitte das Licht an!",
    "forms": "macht an – hat angemacht",
-   "note": "Gegenteil: ausmachen"
+   "note": "Gegenteil: ausmachen",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -560,7 +580,9 @@
     "t": 96
    },
    "example_new": "Ich lerne jeden Tag zehn Vokabeln.",
-   "note": "Singular: die Vokabel"
+   "note": "Singular: die Vokabel",
+   "icon": "vocabulary",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -591,7 +613,9 @@
     "text": "um nächste Woche beim Weihnachtsfest zu singen",
     "t": 103
    },
-   "example_new": "Das Weihnachtsfest feiern wir mit der Familie."
+   "example_new": "Das Weihnachtsfest feiern wir mit der Familie.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -606,7 +630,9 @@
     "text": "Sie haben ein Plakat aufgehängt",
     "t": 116
    },
-   "example_new": "An der Wand hängt ein Plakat."
+   "example_new": "An der Wand hängt ein Plakat.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -623,7 +649,9 @@
    },
    "example_new": "Ich hänge die Wäsche auf.",
    "forms": "hängt auf – hat aufgehängt",
-   "note": "ugs. Partizip oft: aufgehangen"
+   "note": "ugs. Partizip oft: aufgehangen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -638,7 +666,9 @@
     "text": "um Werbung für ihre Workshops zu machen",
     "t": 116
    },
-   "example_new": "Wir machen Werbung für unser Café."
+   "example_new": "Wir machen Werbung für unser Café.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -654,7 +684,9 @@
     "t": 125
    },
    "example_new": "Ich muss rennen, sonst verpasse ich den Bus.",
-   "forms": "rennt – rannte – ist gerannt"
+   "forms": "rennt – rannte – ist gerannt",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -685,7 +717,9 @@
     "t": 130
    },
    "example_new": "Ich verhungere gleich! (ugs. = Ich habe großen Hunger.)",
-   "forms": "verhungert – ist verhungert"
+   "forms": "verhungert – ist verhungert",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -730,7 +764,9 @@
     "text": "um einen Master in Deutschland zu machen",
     "t": 146
    },
-   "example_new": "Sie macht einen Master in Informatik."
+   "example_new": "Sie macht einen Master in Informatik.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -746,7 +782,9 @@
     "t": 187
    },
    "example_new": "Viele Zuschauer haben sich live zugeschaltet.",
-   "forms": "schaltet zu – hat zugeschaltet"
+   "forms": "schaltet zu – hat zugeschaltet",
+   "icon": "palette",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -765,7 +803,8 @@
      "der Stempel",
      "einen Master machen",
      "Sätze bilden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -779,7 +818,8 @@
      "aufhängen",
      "anmachen",
      "der Beamer"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit und Medien",
@@ -791,7 +831,8 @@
      "Werbung machen für",
      "drehen",
      "zuschalten"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

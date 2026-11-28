@@ -787,8 +787,8 @@
     "t": 0
    },
    "example_new": "Die Idee ist bei allen gut angekommen.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v02",
@@ -805,8 +805,8 @@
    },
    "example_new": "Wir schicken den Praktikanten los.",
    "forms": "schickt los – hat losgeschickt",
-   "icon": "send",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "send"
   },
   {
    "id": "v03",
@@ -1074,8 +1074,8 @@
     "t": 269
    },
    "example_new": "Ich würde liebend gern mitkommen.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v20",
@@ -1091,8 +1091,8 @@
     "t": 317
    },
    "example_new": "Nimm das nicht so ernst!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v21",
@@ -1154,8 +1154,8 @@
     "t": 382
    },
    "example_new": "Ich verstehe mich gut mit meiner Schwester.",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v25",
@@ -1219,8 +1219,8 @@
    },
    "example_new": "Die Reise hat mich stark geprägt.",
    "forms": "prägt – hat geprägt",
-   "icon": "shape",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shape"
   }
  ],
  "vocab_map": {

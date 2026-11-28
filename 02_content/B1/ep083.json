@@ -405,8 +405,8 @@
    },
    "example_new": "Die Begegnung mit ihr war wichtig für mich.",
    "note": "begegnen + Dat.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v03",
@@ -438,8 +438,8 @@
     "t": 31
    },
    "example_new": "Lernen Sie jedes Nomen mit Artikel.",
-   "icon": "article",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "article"
   },
   {
    "id": "v05",
@@ -456,8 +456,8 @@
    },
    "example_new": "Das Deutsche hat vier Fälle.",
    "note": "= der Kasus",
-   "icon": "fall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fall"
   },
   {
    "id": "v06",
@@ -569,8 +569,8 @@
    },
    "example_new": "Ich setze Wasser für Tee auf.",
    "forms": "setzt auf – hat aufgesetzt",
-   "icon": "coffee",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coffee"
   },
   {
    "id": "v13",
@@ -587,8 +587,8 @@
    },
    "example_new": "Du siehst müde aus.",
    "forms": "sieht aus – hat ausgesehen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v14",
@@ -619,8 +619,8 @@
     "t": 193
    },
    "example_new": "Das funktioniert folgendermaßen: …",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -652,8 +652,8 @@
    },
    "example_new": "Ich komme mit der Grammatik nicht weiter.",
    "forms": "kommt weiter – ist weitergekommen",
-   "icon": "progress",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "progress"
   },
   {
    "id": "v18",
@@ -669,8 +669,8 @@
     "t": 267
    },
    "example_new": "Du machst große Fortschritte!",
-   "icon": "progress",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "progress"
   },
   {
    "id": "v19",
@@ -827,8 +827,8 @@
     "t": 458
    },
    "example_new": "Ich bin gespannt, wie der Film endet.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   }
  ],
  "vocab_map": {

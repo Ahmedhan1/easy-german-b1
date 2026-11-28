@@ -606,8 +606,8 @@
     "t": 0
    },
    "example_new": "Was macht dich glücklich?",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -639,8 +639,8 @@
    },
    "example_new": "Wir verschicken die Einladungen morgen.",
    "forms": "verschickt – hat verschickt",
-   "icon": "send",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "send"
   },
   {
    "id": "v04",
@@ -686,8 +686,8 @@
     "t": 65
    },
    "example_new": "Sie hat eine gute Beziehung zu ihren Eltern.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v07",
@@ -719,8 +719,8 @@
     "t": 88
    },
    "example_new": "Lauf ihm hinterher!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v09",
@@ -753,8 +753,8 @@
    },
    "example_new": "Meine Oma ist sehr lebenslustig.",
    "note": "die Lebenslust",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -772,8 +772,8 @@
    "example_new": "Ich genieße die Sonne.",
    "forms": "genießt – hat genossen",
    "note": "der Genuss",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -789,8 +789,8 @@
     "t": 129
    },
    "example_new": "Mach dir keinen Kopf, das wird schon!",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v13",
@@ -807,8 +807,8 @@
    },
    "example_new": "Wer sorgt für die Getränke?",
    "forms": "sorgt – hat gesorgt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -825,8 +825,8 @@
    },
    "example_new": "Er ist unglücklich in seinem Job.",
    "note": "Gegenteil: glücklich",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -842,8 +842,8 @@
     "t": 161
    },
    "example_new": "Ich verbringe gern Zeit in der Natur.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -859,8 +859,8 @@
     "t": 184
    },
    "example_new": "Ich bin rundum zufrieden.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -998,8 +998,8 @@
     "t": 254
    },
    "example_new": "Kannst du ein konkretes Beispiel geben?",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v26",
@@ -1016,8 +1016,8 @@
    },
    "example_new": "Fast Food ist ungesund.",
    "note": "Gegenteil: gesund",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v27",
@@ -1033,8 +1033,8 @@
     "t": 261
    },
    "example_new": "Am Wochenende hauen wir richtig auf die Pauke.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v28",
@@ -1051,8 +1051,8 @@
    },
    "example_new": "Teilst du das Foto mit mir?",
    "forms": "teilt – hat geteilt",
-   "icon": "share",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "share"
   }
  ],
  "vocab_map": {

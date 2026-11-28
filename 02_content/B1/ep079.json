@@ -710,8 +710,8 @@
    "example_new": "Ich lade dich zum Essen ein.",
    "forms": "lädt ein – hat eingeladen",
    "note": "die Einladung",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v06",
@@ -727,8 +727,8 @@
     "t": 64
    },
    "example_new": "Sie ist sehr gut qualifiziert.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v07",
@@ -761,8 +761,8 @@
    },
    "example_new": "Wie finanzierst du dein Studium?",
    "forms": "finanziert – hat finanziert",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v09",
@@ -810,8 +810,8 @@
    },
    "example_new": "Schreib es bitte auf meinen Deckel.",
    "note": "auf den Deckel = auf die Rechnung (in Kneipen)",
-   "icon": "beer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "beer"
   },
   {
    "id": "v12",
@@ -827,8 +827,8 @@
     "t": 137
    },
    "example_new": "Es regnet, folglich bleiben wir drinnen.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v13",
@@ -844,8 +844,8 @@
     "t": 150
    },
    "example_new": "Wie viel Trinkgeld gibt man in Deutschland?",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v14",
@@ -862,8 +862,8 @@
    },
    "example_new": "Das macht 18,50. – Machen Sie 20.",
    "note": "So rundet man beim Bezahlen auf.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v15",
@@ -879,8 +879,8 @@
     "t": 160
    },
    "example_new": "Das ist ein gehobenes Restaurant.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v16",
@@ -988,8 +988,8 @@
     "t": 330
    },
    "example_new": "Als Sparfuchs kaufe ich nur im Angebot.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v23",
@@ -1036,8 +1036,8 @@
    },
    "example_new": "Ich vertrage keine Milch.",
    "forms": "verträgt – hat vertragen",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v26",
@@ -1053,8 +1053,8 @@
     "t": 408
    },
    "example_new": "Von meinem Standpunkt aus ist das richtig.",
-   "icon": "point",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "point"
   },
   {
    "id": "v27",
@@ -1085,8 +1085,8 @@
     "t": 452
    },
    "example_new": "Ich habe heute die Nachtschicht.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   }
  ],
  "vocab_map": {

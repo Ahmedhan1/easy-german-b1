@@ -650,8 +650,8 @@
    },
    "example_new": "Mein Portemonnaie ist in der Jackentasche.",
    "note": "also: der Geldbeutel, die Geldbörse",
-   "icon": "wallet",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wallet"
   },
   {
    "id": "v02",
@@ -667,8 +667,8 @@
     "t": 91
    },
    "example_new": "Er steckt die Brieftasche ein.",
-   "icon": "wallet",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wallet"
   },
   {
    "id": "v03",
@@ -716,8 +716,8 @@
    },
    "example_new": "Die Polizei sucht den Park ab.",
    "forms": "sucht ab – hat abgesucht",
-   "icon": "search",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "search"
   },
   {
    "id": "v06",
@@ -733,8 +733,8 @@
     "t": 75
    },
    "example_new": "Ruf sofort an und lass die Karte sperren!",
-   "icon": "credit-card",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "credit-card"
   },
   {
    "id": "v07",
@@ -750,8 +750,8 @@
     "t": 68
    },
    "example_new": "Die Stadt ergreift Maßnahmen gegen Diebstahl.",
-   "icon": "credit-card",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "credit-card"
   },
   {
    "id": "v08",
@@ -767,8 +767,8 @@
     "t": 91
    },
    "example_new": "Ich spreche ein paar Brocken Italienisch.",
-   "icon": "language",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "language"
   },
   {
    "id": "v09",
@@ -818,8 +818,8 @@
    },
    "example_new": "Viele Menschen beten vor dem Essen.",
    "forms": "betet – hat gebetet",
-   "icon": "pray",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pray"
   },
   {
    "id": "v12",
@@ -836,8 +836,8 @@
    },
    "example_new": "Ich kümmere mich um die Kinder.",
    "forms": "kümmert sich – hat sich gekümmert",
-   "icon": "credit-card",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "credit-card"
   },
   {
    "id": "v13",
@@ -887,8 +887,8 @@
    },
    "example_new": "Melden Sie den Diebstahl bei der Polizei.",
    "forms": "meldet – hat gemeldet",
-   "icon": "report",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "report"
   },
   {
    "id": "v16",
@@ -904,8 +904,8 @@
     "t": 201
    },
    "example_new": "Ich möchte Anzeige erstatten.",
-   "icon": "file",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "file"
   },
   {
    "id": "v17",
@@ -952,8 +952,8 @@
     "t": 201
    },
    "example_new": "Ich habe keine Kohle mehr.",
-   "icon": "cash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cash"
   },
   {
    "id": "v20",
@@ -1001,8 +1001,8 @@
    },
    "example_new": "Schmeiß das nicht weg!",
    "forms": "schmeißt weg – hat weggeschmissen",
-   "icon": "credit-card",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "credit-card"
   },
   {
    "id": "v23",
@@ -1035,8 +1035,8 @@
    },
    "example_new": "Ich schließe das Geld im Schrank ein.",
    "forms": "schließt ein – hat eingeschlossen",
-   "icon": "lock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "lock"
   },
   {
    "id": "v25",
@@ -1068,8 +1068,8 @@
     "t": 257
    },
    "example_new": "Da hast du aber Glück gehabt!",
-   "icon": "clover",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clover"
   },
   {
    "id": "v27",
@@ -1100,8 +1100,8 @@
     "t": 446
    },
    "example_new": "Ich habe den Schlüssel stecken lassen.",
-   "icon": "key",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "key"
   }
  ],
  "vocab_map": {

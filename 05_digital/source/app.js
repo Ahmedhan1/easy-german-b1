@@ -137,7 +137,7 @@
         <button class="btn" id="goVideo">▶ Video & Transkript</button></div></div>
       ${ch.frames && ch.frames.length ? `${sec("▶", "Szenen aus dem Video")}<div class="scenes">${ch.frames.map(f => `<button class="scene" data-t="${f.t}"><img src="img/${f.file}" alt="Szene bei ${mmss(f.t)}" loading="lazy"><span>${mmss(f.t)}${f.approx ? " ca." : ""} · ${esc(f.caption)}</span></button>`).join("")}</div>` : ""}
       ${sec("A", "Das Video")}
-      <div class="card"><span class="tag">Editorial introduction</span><p>${esc(m.intro)}</p><p class="notice"><b>Format:</b> ${esc(m.format)}${m.speakers && m.speakers.length ? ` · <b>Im Video:</b> ${esc(m.speakers.join(", "))}` : ""}</p></div>
+      <div class="card"><span class="tag">Editorial introduction</span><p>${esc(m.intro)}</p><p class="notice"><b>Format:</b> ${esc(m.format)}${m.speakers && m.speakers.length ? ` · <b>Im Video:</b> ${esc(m.speakers.map(s => typeof s === "string" ? s : (s.role ? `${s.name} (${s.role})` : s.name)).join(", "))}` : ""}</p></div>
       <div class="card"><b>Vor dem Sehen · Before you watch</b><ol>${m.before_watch.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
         <label for="pred">Your predictions / Ihre Notizen:</label><textarea id="pred">${esc(S.notes[ch.kap + ":pred"] || "")}</textarea></div>
       ${ch.culture_note && ch.culture_note.text ? `<div class="card" style="background:var(--tint)"><b>🌍 Landeskunde · ${esc(ch.culture_note.title)}</b><p>${esc(ch.culture_note.text)}</p></div>` : ""}`;

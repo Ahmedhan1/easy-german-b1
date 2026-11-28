@@ -1,0 +1,1958 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 110,
+ "video_id": "imzzBUZgQKE",
+ "video_title": "What do Germans eat? | Easy German 281",
+ "duration_s": 588,
+ "title_de": "Was essen die Deutschen?",
+ "title_en": "What do Germans eat?",
+ "hook": "Currywurst, potatoes, Brussels sprouts – or rather pizza and döner? Cari and Janusch ask Berliners what Germans really eat. The owner of a famous currywurst stand tells his family story, a Turkish Berliner describes how butter and jam crept into her breakfast, and one man eats four meals a day.",
+ "study_time_min": 130,
+ "outcomes": [
+  {
+   "de": "Ich kann über Essgewohnheiten sprechen.",
+   "en": "I can talk about eating habits."
+  },
+  {
+   "de": "Ich kenne typische deutsche Gerichte.",
+   "en": "I know typical German dishes."
+  },
+  {
+   "de": "Ich verwende was als Relativpronomen.",
+   "en": "I use 'was' as a relative pronoun."
+  },
+  {
+   "de": "Ich sage, wie oft ich etwas esse.",
+   "en": "I say how often I eat something."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Essen sprechen",
+   "Gewohnheiten beschreiben",
+   "Gerichte empfehlen"
+  ],
+  "wortschatz": [
+   "Gerichte",
+   "Frühstück",
+   "Mahlzeiten"
+  ],
+  "grammatik": [
+   "was als Relativpronomen",
+   "Superlativ",
+   "Häufigkeit"
+  ],
+  "aussprache": [
+   "Komposita betonen: KÄSEplatte"
+  ],
+  "landeskunde": "Currywurst, Döner und Abendbrot",
+  "film": "What do Germans eat?"
+ },
+ "meet_episode": {
+  "intro": "Cari and Janusch – who eats Chinese food every day – ask Berliners what, when and where they eat, and what is typically German on their plates.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Janusch",
+    "role": "host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What do you think Germans eat?",
+   "How many meals do you eat a day?",
+   "Do you cook or eat out?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where does Janusch eat every day?",
+     "options": [
+      "At a Chinese restaurant",
+      "At home",
+      "At a currywurst stand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which food is mentioned most as 'German'?",
+     "options": [
+      "Potatoes and currywurst",
+      "Sushi",
+      "Tacos"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do many Berliners eat out?",
+     "options": [
+      "It's good and cheap",
+      "They are rich",
+      "They can't cook"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Since when has the currywurst family business existed?",
+     "options": [
+      "1930",
+      "1960",
+      "1990"
+     ],
+     "answer": 0,
+     "t": 83
+    },
+    {
+     "q": "What do men eat for breakfast, according to Person 11?",
+     "options": [
+      "Scrambled eggs with bacon",
+      "Muesli",
+      "Fruit"
+     ],
+     "answer": 0,
+     "t": 173
+    },
+    {
+     "q": "How long has Person 17 lived in Germany?",
+     "options": [
+      "42 years",
+      "12 years",
+      "4 years"
+     ],
+     "answer": 0,
+     "t": 278
+    },
+    {
+     "q": "What did she get to know in Germany?",
+     "options": [
+      "Butter and jam for breakfast",
+      "Coffee",
+      "Bread"
+     ],
+     "answer": 0,
+     "t": 289
+    },
+    {
+     "q": "How much is a good meal in Berlin, says Cari?",
+     "options": [
+      "5 to 10 euros",
+      "20 to 30 euros",
+      "1 euro"
+     ],
+     "answer": 0,
+     "t": 535
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, Leute! Wir stehen hier gerade vor unserem Lieblingsrestaurant in Berlin. Janusch, wie oft bist du hier?",
+   "flag": "unclear",
+   "note": "ASR: 'janisch'"
+  },
+  {
+   "id": "s002",
+   "t": 7,
+   "speaker": "Janusch",
+   "text": "Ich esse hier tatsächlich jeden Tag, und jeden Tag ist es super lecker. Es ist das beste chinesische Restaurant in Berlin."
+  },
+  {
+   "id": "s003",
+   "t": 16,
+   "speaker": "Cari",
+   "text": "Und kochst du auch manchmal selber?"
+  },
+  {
+   "id": "s004",
+   "t": 20,
+   "speaker": "Janusch",
+   "text": "Mache ich auch, aber eher Mikrowelle: Sachen aufwärmen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 25,
+   "speaker": "Cari",
+   "text": "Okay. Wir wollen heute wissen: Leben alle Menschen in Berlin so wie Janusch, oder kochen die Leute viel zu Hause? Gehen sie raus? Hier gibt es natürlich eine riesige Auswahl an verschiedenen Möglichkeiten, und wir fragen deshalb heute die Menschen in Berlin: Was isst du, wie isst du, wann isst du, wo isst du? Janusch, los geht's!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 48,
+   "speaker": "Janusch",
+   "text": "Ja. Vergiss nicht: Man ist, was man isst."
+  },
+  {
+   "id": "s007",
+   "t": 62,
+   "speaker": "Cari",
+   "text": "Was isst man in Deutschland?"
+  },
+  {
+   "id": "s008",
+   "t": 65,
+   "speaker": "Person 1",
+   "text": "In Deutschland? Currywurst. Nur Currywurst.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 70,
+   "speaker": "Cari",
+   "text": "Und die gute von Konnopke. Das ist wohl einer der ersten Stände, die überhaupt Currywurst verkauft haben. Stimmt das? Erzählen Sie uns etwas davon.",
+   "flag": "unclear",
+   "note": "ASR: 'conoco'; the well-known Konnopke's Imbiss"
+  },
+  {
+   "id": "s010",
+   "t": 83,
+   "speaker": "Person 2",
+   "text": "Also, meiner Familie gehört der Laden, und wir betreiben den Laden derzeit in der zweiten und dritten Generation. Ich bin der Nachfolger der vierten Generation. Uns gibt es seit 1930 mit der Familie und seit 1960 hier an dem festen Standort.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 102,
+   "speaker": "Person 2",
+   "text": "Ab und an, wenn mich dann der Heißhunger überkommt, dann esse ich auch eine Currywurst.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 106,
+   "speaker": "Cari",
+   "text": "Ja, das kenne ich. Ich habe auch manchmal so richtig Heißhunger auf Currywurst, und dann holen wir uns hier was zu essen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s013",
+   "t": 120,
+   "speaker": "Person 3",
+   "text": "Deutsche? Kartoffeln."
+  },
+  {
+   "id": "s014",
+   "t": 122,
+   "speaker": "Person 4",
+   "text": "Spinat."
+  },
+  {
+   "id": "s015",
+   "t": 123,
+   "speaker": "Person 5",
+   "text": "Pizza, Pasta."
+  },
+  {
+   "id": "s016",
+   "t": 124,
+   "speaker": "Person 6",
+   "text": "Rosenkohl."
+  },
+  {
+   "id": "s017",
+   "t": 124,
+   "speaker": "Person 7",
+   "text": "Das ist eine gute Frage. In Deutschland ist eigentlich italienisch: Pizza, Pasta."
+  },
+  {
+   "id": "s018",
+   "t": 130,
+   "speaker": "Person 8",
+   "text": "Brot, Käse, Salami. Hm, Frischkäse auf jeden Fall."
+  },
+  {
+   "id": "s019",
+   "t": 140,
+   "speaker": "Person 9",
+   "text": "Wenig Deutsches mehr. Ich glaube, das Hauptessen ist mit Döner, Pizza, Spaghetti. Also, wenn ich jetzt an ein deutsches Essen in Berlin denke, fallen mir wenig Restaurants ein, in denen ich tatsächlich noch wirklich gutes deutsches Essen bekomme. Von daher: Wir sind ja Multikulti-Stadt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 160,
+   "speaker": "Person 10",
+   "text": "Jetzt stehe ich in einer Bäckerei und esse mein Frühstück, eine Rolle, und es schmeckt sehr lecker.",
+   "flag": "unclear",
+   "note": "Learner German; partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 170,
+   "speaker": "Cari",
+   "text": "Was essen Deutsche?"
+  },
+  {
+   "id": "s022",
+   "t": 173,
+   "speaker": "Person 11",
+   "text": "Das ist eine schwierige Frage. Man muss, glaube ich, erst mal unterscheiden zwischen Männern und Frauen. Also, die Männer essen gerne, glaube ich, Rührei mit Speck oder mit Schinken und so. Die Frauen, glaube ich, so im letzten Trend eher so ein bisschen mit Müsli und Joghurt und Obst. Also, ich habe das Gefühl, dass die deutschen Frauen so ein bisschen sehr gesundheitsbewusst sind.",
+   "flag": "unclear",
+   "note": "ASR: 'räume ein mit speck'"
+  },
+  {
+   "id": "s023",
+   "t": 197,
+   "speaker": "Person 12",
+   "text": "Joghurt und Quark und Milch.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 205,
+   "speaker": "Person 13",
+   "text": "Äpfel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 210,
+   "speaker": "Cari",
+   "text": "Was magst du zum Frühstück?"
+  },
+  {
+   "id": "s026",
+   "t": 213,
+   "speaker": "Person 14",
+   "text": "Ich mag einfach nur Käse."
+  },
+  {
+   "id": "s027",
+   "t": 216,
+   "speaker": "Cari",
+   "text": "Ist das immer noch türkisch oder deutsch oder gemischt?"
+  },
+  {
+   "id": "s028",
+   "t": 221,
+   "speaker": "Person 14",
+   "text": "Ja, ich glaube, das ist schon gemischt. Zu Hause ist es ja so, das Türkische. Aber draußen so eine Käseplatte, ganz lecker.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s029",
+   "t": 232,
+   "speaker": "Cari",
+   "text": "Was essen die Deutschen?"
+  },
+  {
+   "id": "s030",
+   "t": 239,
+   "speaker": "Person 15",
+   "text": "Ich glaube, sie gehen am liebsten zum Italiener. Aber wenn ich jetzt zu meinen Eltern fahre, aufs Dorf, dann würde es sehr viel Fleisch geben, mit Brot. So kalte Platten, ja, mit viel Butter.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s031",
+   "t": 252,
+   "speaker": "Cari",
+   "text": "Und führen Sie die Tradition noch fort? Kochen Sie selber zu Hause?"
+  },
+  {
+   "id": "s032",
+   "t": 257,
+   "speaker": "Person 15",
+   "text": "Nein, gar nicht. Ich koche gar nicht selber zu Hause. Eher Brote schmiere ich mir manchmal, aber dann eher mit wenig Wurst."
+  },
+  {
+   "id": "s033",
+   "t": 266,
+   "speaker": "Cari",
+   "text": "Und was kochst du? Kochst du alleine?"
+  },
+  {
+   "id": "s034",
+   "t": 269,
+   "speaker": "Person 16",
+   "text": "Ich habe gestern gerade erst ein Hühnerfrikassee gemacht. Ich freue mich mega darauf, jetzt hochzugehen und das zu essen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s035",
+   "t": 276,
+   "speaker": "Cari",
+   "text": "Wie lange lebst du in Deutschland?"
+  },
+  {
+   "id": "s036",
+   "t": 278,
+   "speaker": "Person 17",
+   "text": "42 Jahre."
+  },
+  {
+   "id": "s037",
+   "t": 279,
+   "speaker": "Cari",
+   "text": "Das ist eine ganze Menge. Und wie viel von der deutschen Küche hat sich quasi bei dir eingeschlichen?"
+  },
+  {
+   "id": "s038",
+   "t": 289,
+   "speaker": "Person 17",
+   "text": "Beim Frühstück ist es so, dass ich auch gerne Bauernfrühstück esse. Es hat sich schon doch einiges eingeschlichen: Butter und Marmelade, seit meiner Kindheit. Das haben wir damals in der türkischen Frühstückskultur nicht so ausgeprägt gehabt. Zumindest haben wir auch Marmelade gehabt, aber hier in Deutschland habe ich das kennengelernt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 319,
+   "speaker": "Cari",
+   "text": "Und wenn es jetzt keine Grillwurst ist, was ist das Typische, was Sie mit Ihrer Familie in Ihrem Haus kochen?"
+  },
+  {
+   "id": "s040",
+   "t": 327,
+   "speaker": "Person 18",
+   "text": "Das Typische, was es bei uns auf den Tisch gibt, das sind eigentlich eher auch so deutsche Gerichte. Also Kartoffeln, also Bratkartoffeln zum Beispiel, mit Spinat, oder gekochte Eier mit Senfsoße und Kartoffeln. Also schon so Sachen, die meine Oma früher schon gerne gekocht hat.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 350,
+   "speaker": "Cari",
+   "text": "Was kochen Sie denn zum Beispiel?"
+  },
+  {
+   "id": "s042",
+   "t": 352,
+   "speaker": "Person 19",
+   "text": "Kartoffeln mit Blumenkohl und Senfsoße. Und Spaghetti bolognese kochen wir, oder wir kochen Fischstäbchen mit Kartoffelsalat und Gurkensalat. Und wir kochen Suppe, und wir kochen Milchreis, und wir machen auch Pizza selber, machen den Teig selber.",
+   "flag": "unclear",
+   "note": "ASR: 'bogen salat'"
+  },
+  {
+   "id": "s043",
+   "t": 373,
+   "speaker": "Person 20",
+   "text": "Grünkohl, ja. Kasseler."
+  },
+  {
+   "id": "s044",
+   "t": 381,
+   "speaker": "Person 21",
+   "text": "Kartoffelpuffer."
+  },
+  {
+   "id": "s045",
+   "t": 381,
+   "speaker": "Cari",
+   "text": "Wie viele Mahlzeiten essen Sie am Tag?"
+  },
+  {
+   "id": "s046",
+   "t": 386,
+   "speaker": "Person 22",
+   "text": "Zwischen einer und drei, unterschiedlich. Oft nur eine. Keine Zeit oder keine Lust dazu, durch die Arbeit.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s047",
+   "t": 411,
+   "speaker": "Person 23",
+   "text": "Zum Beispiel Frühstück, Mittag, Nachmittagskaffee und ein Abendbrot. Also, ich bin eine Fressmaschine. Ich esse viermal am Tag.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s048",
+   "t": 421,
+   "speaker": "Cari",
+   "text": "Ich möchte das auch gerne können."
+  },
+  {
+   "id": "s049",
+   "t": 428,
+   "speaker": "Cari",
+   "text": "Treffen Sie sich mit der Familie am Tisch zum Essen?"
+  },
+  {
+   "id": "s050",
+   "t": 431,
+   "speaker": "Person 24",
+   "text": "Leider nur am Wochenende. Unter der Woche bleibt leider gar keine Zeit dafür. Also zum Frühstück und zum Abendessen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s051",
+   "t": 439,
+   "speaker": "Person 25",
+   "text": "Ja, nur wenn ich meine Eltern besuche."
+  },
+  {
+   "id": "s052",
+   "t": 444,
+   "speaker": "Person 26",
+   "text": "Käsespätzle."
+  },
+  {
+   "id": "s053",
+   "t": 444,
+   "speaker": "Cari",
+   "text": "Und was bleibt bei dir noch aus der türkischen Küche? Was machst du aus der türkischen Küche?"
+  },
+  {
+   "id": "s054",
+   "t": 453,
+   "speaker": "Person 14",
+   "text": "Mein Lieblingseintopf.",
+   "flag": "unclear",
+   "note": "Partly unclear; dish name not clear"
+  },
+  {
+   "id": "s055",
+   "t": 481,
+   "speaker": "Cari",
+   "text": "Wir haben gerade einen Laden besucht. Der Mann wollte mit uns nicht vor der Kamera sprechen, hat uns aber ein sehr leckeres Essen geschenkt. Und ich glaube, wir werden dieses Thema öfter bearbeiten.",
+   "flag": "unclear",
+   "note": "ASR: 'schalast'"
+  },
+  {
+   "id": "s056",
+   "t": 499,
+   "speaker": "Cari",
+   "text": "Wir haben jetzt auf der Straße rausgefunden, wie der typische Deutsche oder der typische Berliner isst. Würdest du sagen, nach deinen neuen Erkenntnissen bist du auch ein Durchschnittsdeutscher? Ja oder nein?"
+  },
+  {
+   "id": "s057",
+   "t": 512,
+   "speaker": "Janusch",
+   "text": "Nein, ganz entschieden nein. Aber vielleicht so ein bisschen Durchschnittsberliner. Ich esse nämlich meistens draußen. Es gibt nämlich ganz viele leckere und billige Restaurants. Ich esse ein gutes Frühstück. Meistens hole ich mir das Frühstück vom Bäcker, und den Rest stecke ich in die Mikrowelle."
+  },
+  {
+   "id": "s058",
+   "t": 535,
+   "speaker": "Cari",
+   "text": "Ja. Also, das muss man noch dazu sagen: In Berlin ist es wirklich günstiger als in vielen anderen großen Städten in der Welt, zu essen. Hier kann man tatsächlich rausgehen und für fünf bis zehn Euro eine sehr gute Mahlzeit haben. Also, das solltet ihr noch wissen: Wenn ihr hört, dass viele Leute im Restaurant essen, ist das nicht unbedingt so, dass alle hier superreich sind, aber es ist wirklich gut und günstig."
+  },
+  {
+   "id": "s059",
+   "t": 576,
+   "speaker": "Cari",
+   "text": "Tschüss und bis bald! Und nicht vergessen: Man ist, was man isst."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 555,
+   "asr": "Membership plug and subscribe",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (09:15–09:36) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews; the auto-captions are often very garbled (food names, speaker changes). Only passages with a clear meaning are printed; the rest is omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "janisch",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 16,
+   "asr": "er soll mikrowellen lässig sachen aufwärmen ist deutlich wir",
+   "edited": "aber eher Mikrowelle: Sachen aufwärmen",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 40,
+   "asr": "was ist so beziehungsweise",
+   "edited": "Was isst du",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 62,
+   "asr": "karl wurst nur currywurst",
+   "edited": "Currywurst. Nur Currywurst.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 70,
+   "asr": "conoco",
+   "edited": "Konnopke",
+   "reason": "ASR; name of the snack stand shown in the video",
+   "confidence": "medium"
+  },
+  {
+   "t": 93,
+   "asr": "und des musicals auch zu hause",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 149,
+   "asr": "ich gucke auch gerade zur geschwister jung",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 164,
+   "asr": "rolle und er schmeckt",
+   "edited": "eine Rolle, und es schmeckt",
+   "reason": "Learner German",
+   "confidence": "low"
+  },
+  {
+   "t": 180,
+   "asr": "räume ein mit speck",
+   "edited": "Rührei mit Speck",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 195,
+   "asr": "ein joghurt 4 und kwak auch und milch",
+   "edited": "Joghurt und Quark und Milch",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 204,
+   "asr": "verlaufe gegessen äpfel gemein die fällt so viel ein",
+   "edited": "Äpfel.",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 213,
+   "asr": "frisch ich mag einfach nur käse desto ist so",
+   "edited": "Frühstück? Ich mag einfach nur Käse.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 228,
+   "asr": "kaffeebohnen oder so",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 236,
+   "asr": "die deutschen effenberg ein italienisch",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 269,
+   "asr": "und wenn du in afrika hat sich auch zu essen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 278,
+   "asr": "40 eine 42 jahre",
+   "edited": "42 Jahre",
+   "reason": "Self-correction",
+   "confidence": "medium"
+  },
+  {
+   "t": 286,
+   "asr": "ein geschlecht eingeschlichen",
+   "edited": "eingeschlichen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 293,
+   "asr": "und royal gibt es da zwar überall und so",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 310,
+   "asr": "so wird er hat mir am arsch aprikosen am rad und muttern es ist also ein klassiker sicherheit dazu",
+   "edited": "(omitted)",
+   "reason": "Unclear (garbled; possibly fruit names and a vulgar-sounding ASR error)",
+   "confidence": "low"
+  },
+  {
+   "t": 356,
+   "asr": "bogen salat",
+   "edited": "Gurkensalat",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 373,
+   "asr": "abstauber",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 398,
+   "asr": "so gegen 34 … plane jetzt frühstück haben so macht zu hause und das sei ja das ist ja interessant das ist eine gute idee abzunehmen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 412,
+   "asr": "nachmittagsstunde … fräsmaschine ich als vier mal",
+   "edited": "Nachmittagskaffee … Fressmaschine. Ich esse viermal",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 421,
+   "asr": "im winter ein paar mehr und mal weniger",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 428,
+   "asr": "zum rissen",
+   "edited": "zum Essen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 453,
+   "asr": "das kenne ich nicht wusste hier irgendwann ja ja da wollen wir klar also ist mein highlight ja noch was drüben alles an oben ein töpfer frischfisch ja leute ich komme vom aussehen sprüchen vor allen dingen in hamburg gerne werke",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 484,
+   "asr": "eine base die verlassen laden besucht … schalast",
+   "edited": "einen Laden besucht … Essen",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 499,
+   "asr": "wir haben uns straße jetzt rausgefunden",
+   "edited": "Wir haben jetzt auf der Straße rausgefunden",
+   "reason": "ASR",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Lieblingsrestaurant",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lieblingsrestaurants",
+   "en": "favourite restaurant",
+   "level": "core",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Wir stehen hier gerade vor unserem Lieblingsrestaurant in Berlin.",
+    "t": 0
+   },
+   "example_new": "Mein Lieblingsrestaurant ist ein kleiner Vietnamese."
+  },
+  {
+   "id": "v02",
+   "de": "aufwärmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to heat up",
+   "level": "core",
+   "group": "Kochen",
+   "example_video": {
+    "text": "aber eher Mikrowelle: Sachen aufwärmen",
+    "t": 20
+   },
+   "example_new": "Ich wärme die Suppe von gestern auf.",
+   "forms": "wärmt auf – hat aufgewärmt"
+  },
+  {
+   "id": "v03",
+   "de": "Auswahl",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Auswahlen",
+   "en": "choice, selection",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Hier gibt es natürlich eine riesige Auswahl an verschiedenen Möglichkeiten",
+    "t": 25
+   },
+   "example_new": "Der Laden hat eine große Auswahl an Käse."
+  },
+  {
+   "id": "v04",
+   "de": "Man ist, was man isst.",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "You are what you eat.",
+   "level": "expression",
+   "group": "Ernährung",
+   "example_video": {
+    "text": "Vergiss nicht: Man ist, was man isst.",
+    "t": 48
+   },
+   "example_new": "Iss mehr Gemüse – man ist, was man isst!"
+  },
+  {
+   "id": "v05",
+   "de": "Currywurst",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Currywürste",
+   "en": "curry sausage",
+   "level": "core",
+   "group": "Gerichte",
+   "example_video": {
+    "text": "Currywurst. Nur Currywurst.",
+    "t": 65
+   },
+   "example_new": "Eine Currywurst mit Pommes, bitte!"
+  },
+  {
+   "id": "v06",
+   "de": "betreiben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to run (a business)",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "wir betreiben den Laden derzeit in der zweiten und dritten Generation",
+    "t": 83
+   },
+   "example_new": "Sie betreibt ein kleines Café.",
+   "forms": "betreibt – betrieb – hat betrieben"
+  },
+  {
+   "id": "v07",
+   "de": "Generation",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Generationen",
+   "en": "generation",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "in der zweiten und dritten Generation",
+    "t": 83
+   },
+   "example_new": "Die Firma ist in der dritten Generation."
+  },
+  {
+   "id": "v08",
+   "de": "Standort",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Standorte",
+   "en": "location, site",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "seit 1960 hier an dem festen Standort",
+    "t": 83
+   },
+   "example_new": "Die Firma hat einen neuen Standort."
+  },
+  {
+   "id": "v09",
+   "de": "Heißhunger",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "craving",
+   "level": "core",
+   "group": "Ernährung",
+   "example_video": {
+    "text": "Ich habe auch manchmal so richtig Heißhunger auf Currywurst",
+    "t": 106
+   },
+   "example_new": "Abends habe ich oft Heißhunger auf Schokolade.",
+   "note": "Heißhunger auf + Akk."
+  },
+  {
+   "id": "v10",
+   "de": "Rosenkohl",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "Brussels sprouts",
+   "level": "core",
+   "group": "Gemüse",
+   "example_video": {
+    "text": "Rosenkohl.",
+    "t": 124
+   },
+   "example_new": "Rosenkohl mögen viele Kinder nicht."
+  },
+  {
+   "id": "v11",
+   "de": "Frischkäse",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "cream cheese",
+   "level": "core",
+   "group": "Frühstück",
+   "example_video": {
+    "text": "Hm, Frischkäse auf jeden Fall.",
+    "t": 130
+   },
+   "example_new": "Ich esse Frischkäse aufs Brötchen."
+  },
+  {
+   "id": "v12",
+   "de": "Rührei",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Rühreier",
+   "en": "scrambled eggs",
+   "level": "core",
+   "group": "Frühstück",
+   "example_video": {
+    "text": "die Männer essen gerne, glaube ich, Rührei mit Speck",
+    "t": 173
+   },
+   "example_new": "Zum Frühstück gibt es Rührei."
+  },
+  {
+   "id": "v13",
+   "de": "Speck",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "bacon",
+   "level": "core",
+   "group": "Fleisch",
+   "example_video": {
+    "text": "Rührei mit Speck oder mit Schinken",
+    "t": 173
+   },
+   "example_new": "Die Suppe ist mit Speck."
+  },
+  {
+   "id": "v14",
+   "de": "gesundheitsbewusst",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "health-conscious",
+   "level": "core",
+   "group": "Ernährung",
+   "example_video": {
+    "text": "dass die deutschen Frauen so ein bisschen sehr gesundheitsbewusst sind",
+    "t": 173
+   },
+   "example_new": "Er lebt sehr gesundheitsbewusst."
+  },
+  {
+   "id": "v15",
+   "de": "Quark",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "quark (fresh curd cheese)",
+   "level": "core",
+   "group": "Frühstück",
+   "example_video": {
+    "text": "Joghurt und Quark und Milch.",
+    "t": 197
+   },
+   "example_new": "Quark mit Obst ist ein gesunder Snack."
+  },
+  {
+   "id": "v16",
+   "de": "Käseplatte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Käseplatten",
+   "en": "cheese platter",
+   "level": "core",
+   "group": "Gerichte",
+   "example_video": {
+    "text": "Aber draußen so eine Käseplatte, ganz lecker.",
+    "t": 221
+   },
+   "example_new": "Als Vorspeise nehmen wir eine Käseplatte."
+  },
+  {
+   "id": "v17",
+   "de": "zum Italiener gehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go to an Italian restaurant",
+   "level": "expression",
+   "group": "Restaurant",
+   "example_video": {
+    "text": "Ich glaube, sie gehen am liebsten zum Italiener.",
+    "t": 239
+   },
+   "example_new": "Heute Abend gehen wir zum Italiener.",
+   "note": "also: zum Griechen, zum Chinesen"
+  },
+  {
+   "id": "v18",
+   "de": "eine Tradition fortführen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to continue a tradition",
+   "level": "expression",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Und führen Sie die Tradition noch fort?",
+    "t": 252
+   },
+   "example_new": "Wir führen die Tradition unserer Großeltern fort."
+  },
+  {
+   "id": "v19",
+   "de": "Brote schmieren",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make sandwiches",
+   "level": "expression",
+   "group": "Essen",
+   "example_video": {
+    "text": "Eher Brote schmiere ich mir manchmal",
+    "t": 257
+   },
+   "example_new": "Morgens schmiere ich mir zwei Brote für die Arbeit."
+  },
+  {
+   "id": "v20",
+   "de": "sich einschleichen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to creep in",
+   "level": "extra",
+   "group": "Kultur",
+   "example_video": {
+    "text": "wie viel von der deutschen Küche hat sich quasi bei dir eingeschlichen?",
+    "t": 279
+   },
+   "example_new": "Da hat sich ein Fehler eingeschlichen.",
+   "forms": "schleicht sich ein – hat sich eingeschlichen"
+  },
+  {
+   "id": "v21",
+   "de": "ausgeprägt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "pronounced, marked",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Das haben wir damals in der türkischen Frühstückskultur nicht so ausgeprägt gehabt.",
+    "t": 289
+   },
+   "example_new": "Sie hat einen ausgeprägten Sinn für Humor."
+  },
+  {
+   "id": "v22",
+   "de": "Gericht",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gerichte",
+   "en": "dish (meal)",
+   "level": "core",
+   "group": "Gerichte",
+   "example_video": {
+    "text": "das sind eigentlich eher auch so deutsche Gerichte",
+    "t": 327
+   },
+   "example_new": "Mein Lieblingsgericht ist Lasagne.",
+   "note": "also: das Gericht = court"
+  },
+  {
+   "id": "v23",
+   "de": "Bratkartoffeln",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Bratkartoffeln",
+   "en": "fried potatoes",
+   "level": "core",
+   "group": "Gerichte",
+   "example_video": {
+    "text": "Also Kartoffeln, also Bratkartoffeln zum Beispiel, mit Spinat",
+    "t": 327
+   },
+   "example_new": "Zu den Bratkartoffeln gibt es Spiegelei."
+  },
+  {
+   "id": "v24",
+   "de": "Teig",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Teige",
+   "en": "dough",
+   "level": "core",
+   "group": "Kochen",
+   "example_video": {
+    "text": "machen den Teig selber",
+    "t": 352
+   },
+   "example_new": "Der Teig muss eine Stunde ruhen."
+  },
+  {
+   "id": "v25",
+   "de": "Mahlzeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mahlzeiten",
+   "en": "meal",
+   "level": "core",
+   "group": "Ernährung",
+   "example_video": {
+    "text": "Wie viele Mahlzeiten essen Sie am Tag?",
+    "t": 381
+   },
+   "example_new": "Das Frühstück ist die wichtigste Mahlzeit.",
+   "note": "„Mahlzeit!“ = Gruß zur Mittagszeit"
+  },
+  {
+   "id": "v26",
+   "de": "Abendbrot",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "supper (bread-based evening meal)",
+   "level": "core",
+   "group": "Ernährung",
+   "example_video": {
+    "text": "Zum Beispiel Frühstück, Mittag, Nachmittagskaffee und ein Abendbrot.",
+    "t": 411
+   },
+   "example_new": "Zum Abendbrot gibt es Brot mit Käse."
+  },
+  {
+   "id": "v27",
+   "de": "Erkenntnis",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Erkenntnisse",
+   "en": "insight, finding",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "nach deinen neuen Erkenntnissen",
+    "t": 499
+   },
+   "example_new": "Das ist eine wichtige Erkenntnis."
+  },
+  {
+   "id": "v28",
+   "de": "günstig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "inexpensive, good value",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "In Berlin ist es wirklich günstiger als in vielen anderen großen Städten in der Welt, zu essen.",
+    "t": 535
+   },
+   "example_new": "Das Mittagsmenü ist sehr günstig.",
+   "note": "= preiswert"
+  }
+ ],
+ "vocab_map": {
+  "title": "Essen in Deutschland",
+  "groups": [
+   {
+    "label": "Gerichte",
+    "items": [
+     "die Currywurst",
+     "das Gericht",
+     "die Bratkartoffeln",
+     "die Käseplatte",
+     "der Rosenkohl",
+     "der Speck",
+     "das Rührei",
+     "der Teig"
+    ]
+   },
+   {
+    "label": "Frühstück und Mahlzeiten",
+    "items": [
+     "der Frischkäse",
+     "der Quark",
+     "Brote schmieren",
+     "die Mahlzeit",
+     "das Abendbrot",
+     "der Heißhunger",
+     "gesundheitsbewusst",
+     "Man ist, was man isst."
+    ]
+   },
+   {
+    "label": "Restaurant und Laden",
+    "items": [
+     "das Lieblingsrestaurant",
+     "zum Italiener gehen",
+     "die Auswahl",
+     "betreiben",
+     "der Standort",
+     "die Generation",
+     "günstig"
+    ]
+   },
+   {
+    "label": "Kultur und Sonstiges",
+    "items": [
+     "aufwärmen",
+     "eine Tradition fortführen",
+     "sich einschleichen",
+     "ausgeprägt",
+     "die Erkenntnis"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Relativsätze mit „was“",
+   "title_en": "Relative clauses with was: das Typische, was …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "After a superlative used as a noun (das Dümmste, das Peinlichste, das Beste), after alles, etwas, nichts, vieles and after das, German uses the relative pronoun 'was' – not 'das'. The conjugated verb goes to the end of the relative clause. The question of the whole video is built like this: Was ist das Dümmste, was du je gemacht hast? After das Typische, das Beste, alles, etwas, nichts the relative pronoun is was.",
+   "table": {
+    "head": [
+     "Bezugswort",
+     "Relativsatz mit „was“",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "das Dümmste",
+      "…, was du je gemacht hast",
+      "the most stupid thing (that) you have ever done"
+     ],
+     [
+      "das Peinlichste",
+      "…, was dir je passiert ist",
+      "the most embarrassing thing that ever happened to you"
+     ],
+     [
+      "das",
+      "…, was mir auf jeden Fall einfällt",
+      "what I can definitely think of"
+     ],
+     [
+      "alles / etwas / nichts",
+      "…, was ich weiß",
+      "everything / something / nothing (that) I know"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich esse, was mir schmeckt.",
+    "Das ist alles, was ich koche.",
+    "Das Beste, was ich je gegessen habe, war Omas Kuchen."
+   ],
+   "pitfall": "Not: *das Dümmste, das du gemacht hast* (after a superlative noun, 'was' is the standard choice). And keep the verb at the end: … was du je gemacht hast (not: *was hast du je gemacht*).",
+   "quick_check": [
+    {
+     "q": "Das ist das Beste, ___ ich je gegessen habe.",
+     "a": "was"
+    },
+    {
+     "q": "Es gibt nichts, ___ mich mehr nervt.",
+     "a": "was"
+    },
+    {
+     "q": "Der Film, ___ ich gestern gesehen habe, war super.",
+     "a": "den"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Man ist, was man isst.",
+     "t": 48
+    },
+    {
+     "text": "Also schon so Sachen, die meine Oma früher schon gerne gekocht hat.",
+     "t": 327
+    },
+    {
+     "text": "das Typische, was es bei uns auf den Tisch gibt",
+     "t": 327
+    }
+   ]
+  },
+  {
+   "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+   "title_en": "Superlative: das beste Restaurant, am liebsten",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten. gut – besser – am besten / der, die, das beste; gern – lieber – am liebsten.",
+   "table": {
+    "head": [
+     "Artikel",
+     "maskulin (der Wunsch)",
+     "feminin (die Zeit)",
+     "neutral (das Video)"
+    ],
+    "rows": [
+     [
+      "der/die/das",
+      "der größte Wunsch",
+      "die schönste Zeit",
+      "das beste Video"
+     ],
+     [
+      "mein/meine/mein",
+      "mein größter Wunsch",
+      "meine schönste Zeit",
+      "mein bestes Video"
+     ],
+     [
+      "prädikativ",
+      "am größten",
+      "am schönsten",
+      "am besten"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist die beste Currywurst der Stadt.",
+    "Am liebsten esse ich Pizza.",
+    "Das Frühstück ist die wichtigste Mahlzeit."
+   ],
+   "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+   "quick_check": [
+    {
+     "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+     "a": "größter"
+    },
+    {
+     "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ trinke ich Tee. (gern)",
+     "a": "liebsten"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Es ist das beste chinesische Restaurant in Berlin.",
+     "t": 7
+    },
+    {
+     "text": "Ich glaube, sie gehen am liebsten zum Italiener.",
+     "t": 239
+    }
+   ]
+  },
+  {
+   "title_de": "Wie oft? Häufigkeitsangaben",
+   "title_en": "How often? jeden Tag, ab und zu, unter der Woche",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 29)",
+   "explanation": "To say how often you do something, German has adverbs (immer, meistens, oft, manchmal, selten, nie), adjectives in -lich (täglich, wöchentlich, monatlich) and phrases with Mal: einmal, zweimal + die Woche / pro Woche / im Monat. jeden Tag / jede Woche (Akkusativ, no preposition). These time expressions usually come early in the middle field: Ich fahre jeden Tag zweimal 13 Kilometer. Frequency: jeden Tag, viermal am Tag, oft, manchmal, ab und an / ab und zu, nur am Wochenende, unter der Woche.",
+   "table": {
+    "head": [
+     "Typ",
+     "Beispiele"
+    ],
+    "rows": [
+     [
+      "Adverbien",
+      "immer – meistens – oft – manchmal – selten – nie"
+     ],
+     [
+      "-lich",
+      "täglich, wöchentlich, monatlich, jährlich"
+     ],
+     [
+      "… Mal",
+      "einmal / zweimal die Woche, dreimal pro Monat"
+     ],
+     [
+      "jede/r/s + Akk.",
+      "jeden Tag, jede Woche, jedes Jahr"
+     ],
+     [
+      "andere",
+      "regelmäßig, ab und zu, hier und da, ständig"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich koche dreimal pro Woche.",
+    "Am Wochenende frühstücken wir zusammen.",
+    "Ab und zu esse ich eine Currywurst."
+   ],
+   "pitfall": "jeden Tag (Akkusativ) – not *an jedem Tag* in everyday speech. And: einmal is one word (einmal, zweimal), but: ein paar Mal, jedes Mal (two words).",
+   "quick_check": [
+    {
+     "q": "Ich gehe ___ Tag joggen. (every)",
+     "a": "jeden"
+    },
+    {
+     "q": "Er trainiert zwei___ die Woche.",
+     "a": "mal"
+    },
+    {
+     "q": "Jeden Tag = ___",
+     "a": "täglich"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Ich esse hier tatsächlich jeden Tag",
+     "t": 7
+    },
+    {
+     "text": "Oft nur eine.",
+     "t": 386
+    },
+    {
+     "text": "Leider nur am Wochenende. Unter der Woche bleibt leider gar keine Zeit dafür.",
+     "t": 431
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komposita betonen: KÄSEplatte",
+  "explanation": "In German compound nouns the first part carries the main stress: KÄSEplatte, BRATkartoffeln, ROSENkohl, FRISCHkäse, LIEBLINGSrestaurant. The article comes from the last part: die Platte → die Käseplatte.",
+  "items": [
+   {
+    "de": "die Käseplatte",
+    "note": "KÄ-se-plat-te"
+   },
+   {
+    "de": "die Bratkartoffeln",
+    "note": "BRAT-kar-tof-feln"
+   },
+   {
+    "de": "der Rosenkohl",
+    "note": "RO-sen-kohl"
+   },
+   {
+    "de": "das Lieblingsrestaurant",
+    "note": "LIEB-lings-…"
+   }
+  ],
+  "task": "Sagen Sie laut: „Zum Abendbrot gibt es Bratkartoffeln mit Rührei und eine Käseplatte.“"
+ },
+ "real_life": [
+  {
+   "title": "An der Imbissbude",
+   "context": "Sie bestellen Currywurst. / Ordering at a snack stand.",
+   "lines": [
+    {
+     "speaker": "Verkäufer",
+     "text": "Was darf's sein?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Eine Currywurst mit Pommes, bitte."
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Mit oder ohne Darm?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Mit, bitte. Und welche Soße ist am beliebtesten?"
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Die scharfe. Die ist unser Klassiker."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Dann nehme ich die. Was macht das?"
+    }
+   ]
+  },
+  {
+   "title": "Was gibt's heute?",
+   "context": "Familie am Wochenende. / Family at the weekend.",
+   "lines": [
+    {
+     "speaker": "Tochter",
+     "text": "Mama, was kochen wir heute?"
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Was Oma immer gekocht hat: Kartoffeln mit Spinat und Spiegelei."
+    },
+    {
+     "speaker": "Tochter",
+     "text": "Schon wieder? Können wir nicht Pizza selber machen?"
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Gut, aber dann machst du den Teig."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Heißhunger",
+     "plötzlicher starker Appetit"
+    ],
+    [
+     "das Abendbrot",
+     "Abendessen mit Brot"
+    ],
+    [
+     "Brote schmieren",
+     "Butter und Belag aufs Brot tun"
+    ],
+    [
+     "aufwärmen",
+     "wieder warm machen"
+    ],
+    [
+     "die Mahlzeit",
+     "Frühstück, Mittag- oder Abendessen"
+    ],
+    [
+     "gesundheitsbewusst",
+     "achtet auf gesundes Essen"
+    ],
+    [
+     "günstig",
+     "nicht teuer"
+    ],
+    [
+     "zum Italiener gehen",
+     "in ein italienisches Restaurant gehen"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer isst was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie macht Janusch sein Essen zu Hause?",
+     "options": [
+      "in der Mikrowelle",
+      "auf dem Grill",
+      "im Ofen"
+     ],
+     "answer": 0,
+     "explain": "„… eher Mikrowelle …“",
+     "t": 20
+    },
+    {
+     "q": "Seit wann steht der Currywurst-Stand am festen Standort?",
+     "options": [
+      "seit 1960",
+      "seit 1930",
+      "seit 2000"
+     ],
+     "answer": 0,
+     "explain": "„… seit 1960 hier …“",
+     "t": 83
+    },
+    {
+     "q": "Was hat Person 16 gestern gekocht?",
+     "options": [
+      "Hühnerfrikassee",
+      "Suppe",
+      "Pizza"
+     ],
+     "answer": 0,
+     "explain": "„… ein Hühnerfrikassee …“",
+     "t": 269
+    },
+    {
+     "q": "Wann isst Person 24 mit der Familie?",
+     "options": [
+      "nur am Wochenende",
+      "jeden Abend",
+      "nie"
+     ],
+     "answer": 0,
+     "explain": "„Leider nur am Wochenende.“",
+     "t": 431
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 9 findet in Berlin viele gute deutsche Restaurants.",
+     "answer": false,
+     "explain": "„… fallen mir wenig Restaurants ein …“",
+     "t": 140
+    },
+    {
+     "q": "Bei den Eltern auf dem Dorf gibt es viel Fleisch und Brot.",
+     "answer": true,
+     "explain": "„… sehr viel Fleisch geben, mit Brot.“",
+     "t": 239
+    },
+    {
+     "q": "Person 23 isst nur einmal am Tag.",
+     "answer": false,
+     "explain": "„Ich esse viermal am Tag.“",
+     "t": 411
+    },
+    {
+     "q": "Janusch meint, er ist ein Durchschnittsdeutscher.",
+     "answer": false,
+     "explain": "„Nein, ganz entschieden nein.“",
+     "t": 512
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "was oder das/die?",
+   "instruction_de": "Ergänzen Sie das Relativpronomen.",
+   "instruction_en": "Relative pronoun.",
+   "items": [
+    {
+     "q": "Man ist, ___ man isst.",
+     "answers": [
+      "was"
+     ],
+     "explain": "was."
+    },
+    {
+     "q": "Das Typische, ___ es bei uns gibt, sind Kartoffeln.",
+     "answers": [
+      "was"
+     ],
+     "explain": "nach das Typische → was."
+    },
+    {
+     "q": "Das sind Sachen, ___ meine Oma gekocht hat.",
+     "answers": [
+      "die"
+     ],
+     "explain": "Plural Nomen → die."
+    },
+    {
+     "q": "Das ist alles, ___ ich kochen kann.",
+     "answers": [
+      "was"
+     ],
+     "explain": "nach alles → was."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Superlativ",
+   "instruction_de": "Ergänzen Sie den Superlativ.",
+   "instruction_en": "Superlative.",
+   "items": [
+    {
+     "q": "Es ist das ___ chinesische Restaurant in Berlin. (gut)",
+     "answers": [
+      "beste"
+     ],
+     "explain": "das beste."
+    },
+    {
+     "q": "Sie gehen am ___ zum Italiener. (gern)",
+     "answers": [
+      "liebsten"
+     ],
+     "explain": "am liebsten."
+    },
+    {
+     "q": "Das Frühstück ist die ___ Mahlzeit. (wichtig)",
+     "answers": [
+      "wichtigste"
+     ],
+     "explain": "die wichtigste."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wie oft?",
+   "instruction_de": "Ergänzen Sie.",
+   "instruction_en": "How often?",
+   "items": [
+    {
+     "q": "Janusch isst ___ Tag im Restaurant.",
+     "answers": [
+      "jeden"
+     ],
+     "explain": "jeden Tag."
+    },
+    {
+     "q": "Ich esse vier___ am Tag.",
+     "answers": [
+      "mal"
+     ],
+     "explain": "viermal."
+    },
+    {
+     "q": "Unter der ___ habe ich keine Zeit.",
+     "answers": [
+      "Woche"
+     ],
+     "explain": "unter der Woche = Montag bis Freitag."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "Heißhunger",
+      "Ich habe",
+      "auf Currywurst.",
+      "manchmal"
+     ],
+     "answer": "Ich habe manchmal Heißhunger auf Currywurst.",
+     "alt": []
+    },
+    {
+     "words": [
+      "am Tag?",
+      "Wie viele",
+      "essen Sie",
+      "Mahlzeiten"
+     ],
+     "answer": "Wie viele Mahlzeiten essen Sie am Tag?",
+     "alt": []
+    },
+    {
+     "words": [
+      "selber.",
+      "den Teig",
+      "Wir machen"
+     ],
+     "answer": "Wir machen den Teig selber.",
+     "alt": []
+    },
+    {
+     "words": [
+      "was",
+      "Man ist,",
+      "man isst."
+     ],
+     "answer": "Man ist, was man isst.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Es hat sich einiges eingeschlichen.“",
+     "options": [
+      "Langsam ist etwas Neues dazugekommen.",
+      "Etwas wurde gestohlen.",
+      "Etwas ist verschwunden."
+     ],
+     "answer": 0,
+     "explain": "sich einschleichen = langsam hineinkommen.",
+     "t": 279
+    },
+    {
+     "q": "„Ich bin eine Fressmaschine.“ (ugs., Spaß)",
+     "options": [
+      "Ich esse sehr viel.",
+      "Ich koche gern.",
+      "Ich esse wenig."
+     ],
+     "answer": 0,
+     "explain": "fressen = (Tiere) essen; scherzhaft.",
+     "t": 411
+    },
+    {
+     "q": "„Wir betreiben den Laden in der dritten Generation.“",
+     "options": [
+      "Schon die Großeltern hatten den Laden.",
+      "Der Laden ist neu.",
+      "Der Laden ist geschlossen."
+     ],
+     "answer": 0,
+     "explain": "Familienbetrieb.",
+     "t": 83
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Was ich esse",
+   "instruction_de": "Schreiben Sie 60–80 Wörter: Wie viele Mahlzeiten essen Sie am Tag? Was essen Sie zum Frühstück? Kochen Sie selbst oder essen Sie draußen? Was ist ein typisches Gericht aus Ihrem Land?",
+   "instruction_en": "Write about your eating habits.",
+   "items": [
+    {
+     "q": "Meine Essgewohnheiten"
+    }
+   ],
+   "model": "Ich esse meistens drei Mahlzeiten am Tag. Zum Frühstück gibt es bei mir Müsli mit Joghurt und Obst, am Wochenende auch mal Rührei. Unter der Woche esse ich mittags in der Kantine, und abends koche ich selbst, meistens etwas Schnelles wie Nudeln mit Gemüse. Ab und zu gehe ich mit Freunden zum Italiener. Das Typische, was es in meinem Land gibt, ist Pho, eine vietnamesische Nudelsuppe. Die beste Pho kocht meine Mutter!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Umfrage wie im Video: Fragen Sie drei Personen, was, wann und wo sie essen. / Survey like in the video.",
+  "prep": [
+   "Was isst du?",
+   "Wann isst du?",
+   "Wo isst du?",
+   "Lieblingsgericht?"
+  ],
+  "starters": [
+   "Was isst du zum Frühstück?",
+   "Wie viele Mahlzeiten …?",
+   "Kochst du selbst?",
+   "Am liebsten esse ich …",
+   "Das Typische, was es bei uns gibt, ist …"
+  ],
+  "checklist": [
+   "I asked about times and places.",
+   "I used a frequency expression.",
+   "I used a superlative.",
+   "I used was as a relative pronoun."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Man ist, ___ man isst.",
+    "a": "was"
+   },
+   {
+    "q": "Was ist „Abendbrot“?",
+    "a": "ein (kaltes) Abendessen mit Brot"
+   },
+   {
+    "q": "Heißhunger ___ Currywurst (Präposition?)",
+    "a": "auf"
+   },
+   {
+    "q": "Superlativ von „gut“ vor einem Nomen?",
+    "a": "der/die/das beste"
+   },
+   {
+    "q": "Was ist Quark?",
+    "a": "ein weicher Frischkäse aus Milch"
+   },
+   {
+    "q": "Was kostet eine gute Mahlzeit in Berlin laut Cari?",
+    "a": "fünf bis zehn Euro"
+   }
+  ],
+  "can_do": [
+   "I can talk about eating habits.",
+   "I know typical German dishes.",
+   "I can use was in relative clauses.",
+   "I can say how often I eat something."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was essen Sie zum Frühstück?",
+   "Kochen Sie lieber selbst oder essen Sie draußen?",
+   "Welches deutsche Gericht kennen Sie?",
+   "Was ist das Typische, was es in Ihrem Land gibt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Currywurst, Döner und Abendbrot",
+  "text": "German cuisine is very regional – Swabian Spätzle, Bavarian roast pork, North German kale (Grünkohl) – but everyday eating has become very international. The currywurst was invented in Berlin in 1949 by Herta Heuwer, and Berlin snack stands like Konnopke's have sold it for decades. The döner kebab, developed by Turkish immigrants in Berlin in the 1970s, is now one of Germany's most popular fast foods. A typical German tradition is the Abendbrot: a cold evening meal of bread, cheese, cold meats and vegetables, while the warm main meal is traditionally eaten at lunchtime."
+ }
+}

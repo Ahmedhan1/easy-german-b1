@@ -573,8 +573,8 @@
     "t": 64
    },
    "example_new": "Ich kaufe ein Souvenir für meine Mutter.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v06",
@@ -607,8 +607,8 @@
    },
    "example_new": "Ich finde ihn sehr sympathisch.",
    "note": "Achtung: ≠ sympathetic (mitfühlend)",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -624,8 +624,8 @@
     "t": 155
    },
    "example_new": "Das Personal war sehr zuvorkommend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v09",
@@ -641,8 +641,8 @@
     "t": 172
    },
    "example_new": "Sie ist eine aufstrebende Künstlerin.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v10",
@@ -659,8 +659,8 @@
    },
    "example_new": "Ich bin beeindruckt von deinem Deutsch.",
    "note": "beeindruckend",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -677,8 +677,8 @@
    },
    "example_new": "Die Stadt hat sich sehr entwickelt.",
    "forms": "entwickelt sich – hat sich entwickelt",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v12",
@@ -695,8 +695,8 @@
    },
    "example_new": "Die vielen Informationen erschlagen mich.",
    "forms": "erschlägt – hat erschlagen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -728,8 +728,8 @@
     "t": 227
    },
    "example_new": "Ich möchte mir selbst ein Bild machen.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v15",
@@ -745,8 +745,8 @@
     "t": 238
    },
    "example_new": "Er sieht sich als Weltbürger.",
-   "icon": "world",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "world"
   },
   {
    "id": "v16",
@@ -777,8 +777,8 @@
     "t": 271
    },
    "example_new": "Meine Großmutter ist sehr warmherzig.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -794,8 +794,8 @@
     "t": 282
    },
    "example_new": "Vom Turm hat man einen tollen Blick.",
-   "icon": "tower",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tower"
   },
   {
    "id": "v19",
@@ -811,8 +811,8 @@
     "t": 298
    },
    "example_new": "In der Bäckerei gibt es leckeres Gebäck.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v20",
@@ -862,8 +862,8 @@
    "example_new": "Das Ergebnis hat mich überrascht.",
    "forms": "überrascht – hat überrascht",
    "note": "Recycled from chapter 64",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -880,8 +880,8 @@
    },
    "example_new": "Ich habe mich in Krakau verliebt.",
    "forms": "verliebt sich – hat sich verliebt",
-   "icon": "fall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fall"
   },
   {
    "id": "v24",
@@ -897,8 +897,8 @@
     "t": 410
    },
    "example_new": "Es gibt viele Verknüpfungen zwischen den Ländern.",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v25",
@@ -929,8 +929,8 @@
     "t": 448
    },
    "example_new": "Im Gebirge liegt viel Schnee.",
-   "icon": "mountain",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mountain"
   },
   {
    "id": "v27",
@@ -946,8 +946,8 @@
     "t": 448
    },
    "example_new": "Omas Kuchen ist nicht zu toppen.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v28",
@@ -963,8 +963,8 @@
     "t": 460
    },
    "example_new": "In welchem Viertel wohnst du?",
-   "icon": "clock-hour-3",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock-hour-3"
   }
  ],
  "vocab_map": {

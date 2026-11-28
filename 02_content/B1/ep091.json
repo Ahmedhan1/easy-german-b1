@@ -429,8 +429,8 @@
     "t": 15
    },
    "example_new": "In welche Richtung musst du?",
-   "icon": "direction",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "direction"
   },
   {
    "id": "v02",
@@ -462,8 +462,8 @@
     "t": 57
    },
    "example_new": "Aus meiner Perspektive ist das anders.",
-   "icon": "perspective",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "perspective"
   },
   {
    "id": "v04",
@@ -592,8 +592,8 @@
    },
    "example_new": "Die Hinfahrt dauert drei Stunden.",
    "note": "Gegenteil: die Rückfahrt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v12",
@@ -609,8 +609,8 @@
     "t": 331
    },
    "example_new": "Auf der Rückfahrt habe ich geschlafen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v13",
@@ -721,8 +721,8 @@
     "t": 450
    },
    "example_new": "Seine Herkunft spielt keine Rolle.",
-   "icon": "world",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "world"
   },
   {
    "id": "v20",
@@ -740,8 +740,8 @@
    "example_new": "Die Firma stellt Möbel her.",
    "forms": "stellt her – hat hergestellt",
    "note": "der Hersteller",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v21",
@@ -759,8 +759,8 @@
    "example_new": "Ich lade die Datei herunter.",
    "forms": "lädt herunter – hat heruntergeladen",
    "note": "Recycled from chapter 81",
-   "icon": "download",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "download"
   },
   {
    "id": "v22",
@@ -806,8 +806,8 @@
     "t": 550
    },
    "example_new": "Danke für den Hinweis!",
-   "icon": "note",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "note"
   },
   {
    "id": "v25",
@@ -823,8 +823,8 @@
     "t": 550
    },
    "example_new": "Wie lange ist das her?",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v26",

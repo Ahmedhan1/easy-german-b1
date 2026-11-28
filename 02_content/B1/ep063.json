@@ -735,8 +735,8 @@
    },
    "example_new": "Heute ist es schweinekalt draußen.",
    "note": "schweine- = sehr (ugs.): schweineteuer",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v02",
@@ -800,8 +800,8 @@
    },
    "example_new": "Danke, ich bin satt.",
    "note": "satte Sonne = viel Sonne (ugs.)",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v06",
@@ -818,8 +818,8 @@
    },
    "example_new": "Komm rein und wärm dich auf!",
    "forms": "wärmt sich auf – hat sich aufgewärmt",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v07",
@@ -851,8 +851,8 @@
     "t": 56
    },
    "example_new": "Im Sommer tummeln sich viele Kinder am Strand.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -869,8 +869,8 @@
    },
    "example_new": "Die Hitze bringt mich noch um!",
    "forms": "bringt um – hat umgebracht",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v10",
@@ -886,8 +886,8 @@
     "t": 100
    },
    "example_new": "Norddeutschland ist Flachland.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -905,8 +905,8 @@
    "example_new": "Mit dem Geschenk kann ich nichts anfangen.",
    "forms": "fängt an – hat angefangen",
    "note": "nichts anfangen können mit = nicht brauchen / nicht verstehen",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v12",
@@ -952,8 +952,8 @@
     "t": 154
    },
    "example_new": "Die Feder im Kugelschreiber ist kaputt.",
-   "icon": "feather",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "feather"
   },
   {
    "id": "v15",
@@ -1014,8 +1014,8 @@
     "t": 240
    },
    "example_new": "Der Wald hat etwas Mystisches.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v19",
@@ -1031,8 +1031,8 @@
     "t": 254
    },
    "example_new": "Auf dem Deich stehen Schafe.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v20",
@@ -1083,8 +1083,8 @@
    },
    "example_new": "Im Januar ist der See zugefroren.",
    "forms": "friert zu – ist zugefroren",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v23",
@@ -1101,8 +1101,8 @@
    },
    "example_new": "Im Winter laufen wir auf dem See Schlittschuh.",
    "note": "der Schlittschuh",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v24",
@@ -1118,8 +1118,8 @@
     "t": 326
    },
    "example_new": "Die Prognose für morgen ist gut.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v25",
@@ -1135,8 +1135,8 @@
     "t": 330
    },
    "example_new": "Heute Nacht gibt es Minusgrade.",
-   "icon": "temperature",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "temperature"
   },
   {
    "id": "v26",
@@ -1183,8 +1183,8 @@
    },
    "example_new": "Die Kinder fahren am Hügel Schlitten.",
    "note": "der Schlitten",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   }
  ],
  "vocab_map": {

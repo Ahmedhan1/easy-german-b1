@@ -541,8 +541,8 @@
     "t": 0
    },
    "example_new": "Die Reise war ein großes Abenteuer.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v02",
@@ -559,8 +559,8 @@
    },
    "example_new": "Wir haben den Winter gut überstanden.",
    "forms": "übersteht – hat überstanden",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v03",
@@ -577,8 +577,8 @@
    },
    "example_new": "Auf so ein Risiko lasse ich mich nicht ein.",
    "forms": "lässt sich ein – hat sich eingelassen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v04",
@@ -594,8 +594,8 @@
     "t": 80
    },
    "example_new": "Mein erster Eindruck von Berlin war sehr gut.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v05",
@@ -611,8 +611,8 @@
     "t": 99
    },
    "example_new": "Mittlerweile spreche ich gut Deutsch.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -629,8 +629,8 @@
    },
    "example_new": "Die Küche ist aufgeräumt.",
    "note": "aufräumen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v07",
@@ -647,8 +647,8 @@
    },
    "example_new": "Da habe ich mich wohl vertan.",
    "forms": "vertut sich – hat sich vertan",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -664,8 +664,8 @@
     "t": 271
    },
    "example_new": "Bitte gehen Sie zügig weiter.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -682,8 +682,8 @@
    },
    "example_new": "Die Leiter steht im Keller.",
    "note": "der Leiter = leader",
-   "icon": "ladder",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ladder"
   },
   {
    "id": "v10",
@@ -699,8 +699,8 @@
     "t": 322
    },
    "example_new": "Die Situation war beängstigend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -716,8 +716,8 @@
     "t": 339
    },
    "example_new": "Im Büro läuft die Klimaanlage.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v12",
@@ -734,8 +734,8 @@
    },
    "example_new": "Der Tisch wackelt.",
    "forms": "wackelt – hat gewackelt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v13",
@@ -752,8 +752,8 @@
    },
    "example_new": "Der Stuhl ist unbequem.",
    "note": "Gegenteil: bequem",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v14",
@@ -769,8 +769,8 @@
     "t": 339
    },
    "example_new": "Für die Aussicht nehme ich den langen Weg in Kauf.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v15",
@@ -786,8 +786,8 @@
     "t": 443
    },
    "example_new": "Die Wohnung hat 60 Quadratmeter.",
-   "icon": "square",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "square"
   },
   {
    "id": "v16",
@@ -804,8 +804,8 @@
    },
    "example_new": "Die Wolken ziehen vorbei.",
    "forms": "zieht vorbei – ist vorbeigezogen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v17",
@@ -822,8 +822,8 @@
    },
    "example_new": "Wir erkunden die Altstadt.",
    "forms": "erkundet – hat erkundet",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -856,8 +856,8 @@
    },
    "example_new": "Ich muss das erst mal verarbeiten.",
    "forms": "verarbeitet – hat verarbeitet",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -923,8 +923,8 @@
    },
    "example_new": "Der Wind rüttelt am Fenster.",
    "forms": "rüttelt – hat gerüttelt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v24",
@@ -940,8 +940,8 @@
     "t": 1072
    },
    "example_new": "Der Zug hat zehn Minuten Aufenthalt.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -957,8 +957,8 @@
     "t": 1126
    },
    "example_new": "Der Eintritt ist kostenlos.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v26",
@@ -974,8 +974,8 @@
     "t": 1389
    },
    "example_new": "Die erste Etappe geht bis Leipzig.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v27",
@@ -992,8 +992,8 @@
    },
    "example_new": "Wir haben die Wüste durchquert.",
    "forms": "durchquert – hat durchquert",
-   "icon": "cross",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cross"
   },
   {
    "id": "v28",

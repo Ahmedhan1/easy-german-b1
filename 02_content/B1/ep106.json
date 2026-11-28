@@ -861,8 +861,8 @@
     "t": 17
    },
    "example_new": "Wir machen eine Fahrradtour an der Elbe.",
-   "icon": "bike",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bike"
   },
   {
    "id": "v02",
@@ -879,8 +879,8 @@
    },
    "example_new": "Wir übernachten in einer Jugendherberge.",
    "forms": "übernachtet – hat übernachtet",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v03",
@@ -898,8 +898,8 @@
    "example_new": "Im Sommer zelten wir am See.",
    "forms": "zeltet – hat gezeltet",
    "note": "das Zelt",
-   "icon": "tent",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tent"
   },
   {
    "id": "v04",
@@ -917,8 +917,8 @@
    "example_new": "In der Stadt bewege ich mich mit dem Rad fort.",
    "forms": "bewegt sich fort – hat sich fortbewegt",
    "note": "das Fortbewegungsmittel",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v05",
@@ -935,8 +935,8 @@
    },
    "example_new": "Das Fahrrad ist mein liebstes Transportmittel.",
    "note": "also: das Verkehrsmittel",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v06",
@@ -953,8 +953,8 @@
    },
    "example_new": "In Berlin fahre ich nur mit öffentlichen Verkehrsmitteln.",
    "note": "die Öffis (ugs.)",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v07",
@@ -971,8 +971,8 @@
    },
    "example_new": "Die Straßenbahn kommt alle zehn Minuten.",
    "note": "also: die Tram",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v08",
@@ -989,8 +989,8 @@
    },
    "example_new": "Der Bus holpert über die Straße.",
    "forms": "holpert – hat/ist geholpert",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -1007,8 +1007,8 @@
    },
    "example_new": "Das Flugzeug ist abgestürzt.",
    "forms": "stürzt ab – ist abgestürzt",
-   "icon": "fall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fall"
   },
   {
    "id": "v10",
@@ -1024,8 +1024,8 @@
     "t": 106
    },
    "example_new": "Meine liebste Jahreszeit ist der Herbst.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -1057,8 +1057,8 @@
     "t": 166
    },
    "example_new": "Ich gehe zu Fuß zur Arbeit.",
-   "icon": "shoe",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shoe"
   },
   {
    "id": "v13",
@@ -1074,8 +1074,8 @@
     "t": 194
    },
    "example_new": "Das Verkehrsnetz in Wien ist sehr dicht.",
-   "icon": "network",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "network"
   },
   {
    "id": "v14",
@@ -1092,8 +1092,8 @@
    },
    "example_new": "Der Zug hat 20 Minuten Verspätung.",
    "note": "sich verspäten",
-   "icon": "clock-exclamation",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock-exclamation"
   },
   {
    "id": "v15",
@@ -1110,8 +1110,8 @@
    },
    "example_new": "Früher sind viele Studenten per Anhalter gefahren.",
    "note": "trampen (ugs.)",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   },
   {
    "id": "v16",
@@ -1127,8 +1127,8 @@
     "t": 212
    },
    "example_new": "Die Reise war ein großes Abenteuer.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v17",
@@ -1144,8 +1144,8 @@
     "t": 238
    },
    "example_new": "Das Auto parkt am Straßenrand.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -1161,8 +1161,8 @@
     "t": 514
    },
    "example_new": "Ich suche eine Mitfahrgelegenheit nach Hamburg.",
-   "icon": "share",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "share"
   },
   {
    "id": "v19",
@@ -1179,8 +1179,8 @@
    },
    "example_new": "Kannst du mich zum Bahnhof mitnehmen?",
    "forms": "nimmt mit – hat mitgenommen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v20",
@@ -1196,8 +1196,8 @@
     "t": 328
    },
    "example_new": "Die Strecke ist 650 Kilometer lang.",
-   "icon": "route",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "route"
   },
   {
    "id": "v21",
@@ -1229,8 +1229,8 @@
     "t": 401
    },
    "example_new": "Ursprünglich komme ich aus Italien.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v23",
@@ -1247,8 +1247,8 @@
    },
    "example_new": "Der Nahverkehr auf dem Land ist schlecht.",
    "note": "Gegenteil: der Fernverkehr",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v24",
@@ -1264,8 +1264,8 @@
     "t": 481
    },
    "example_new": "Mit dem Rennrad fährt sie 100 Kilometer.",
-   "icon": "bike",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bike"
   },
   {
    "id": "v25",
@@ -1316,8 +1316,8 @@
    "example_new": "Wir teilen uns eine Wohnung.",
    "forms": "teilt – hat geteilt",
    "note": "das Carsharing",
-   "icon": "share",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "share"
   },
   {
    "id": "v28",

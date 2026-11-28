@@ -695,8 +695,8 @@
    },
    "example_new": "Keinen Plan, wo er ist.",
    "note": "= keine Ahnung",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v07",
@@ -729,8 +729,8 @@
    "example_new": "Er hat den Schiedsrichter beschimpft.",
    "forms": "beschimpft – hat beschimpft",
    "note": "+ Akk.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v09",
@@ -747,8 +747,8 @@
    },
    "example_new": "Seine Worte waren sehr verletzend.",
    "note": "verletzen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v10",
@@ -764,8 +764,8 @@
     "t": 173
    },
    "example_new": "Pass auf, da liegen Scherben!",
-   "icon": "glass",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "glass"
   },
   {
    "id": "v11",
@@ -781,8 +781,8 @@
     "t": 173
    },
    "example_new": "Mein Fahrrad hat einen platten Reifen.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v12",
@@ -799,8 +799,8 @@
    },
    "example_new": "Der Reifen ist platt.",
    "note": "ugs. auch: müde (Ich bin platt.)",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -816,8 +816,8 @@
     "t": 173
    },
    "example_new": "Ich muss dringend telefonieren.",
-   "icon": "urgent",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "urgent"
   },
   {
    "id": "v14",
@@ -835,8 +835,8 @@
    "example_new": "Reg dich nicht so auf!",
    "forms": "regt sich auf – hat sich aufgeregt",
    "note": "sich aufregen über + Akk.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -852,8 +852,8 @@
     "t": 203
    },
    "example_new": "Nächste Woche habe ich eine Dienstreise nach Wien.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -871,8 +871,8 @@
    "example_new": "Der Chef hat meinen Urlaub genehmigt.",
    "forms": "genehmigt – hat genehmigt",
    "note": "die Genehmigung",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v17",
@@ -890,8 +890,8 @@
    "example_new": "Ich ärgere mich über den Stau.",
    "forms": "ärgert sich – hat sich geärgert",
    "note": "sich ärgern über + Akk.; der Ärger",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -907,8 +907,8 @@
     "t": 203
    },
    "example_new": "Er summt vor sich hin.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v19",
@@ -924,8 +924,8 @@
     "t": 225
    },
    "example_new": "Im heutigen Sprachgebrauch ist das Wort selten.",
-   "icon": "language",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "language"
   },
   {
    "id": "v20",
@@ -942,8 +942,8 @@
    },
    "example_new": "Die Milch ist ausgelaufen.",
    "forms": "läuft aus – ist ausgelaufen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -960,8 +960,8 @@
    },
    "example_new": "Das Messer ist stumpf.",
    "note": "Gegenteil: scharf",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v22",
@@ -978,8 +978,8 @@
    },
    "example_new": "Im Zoo gibt es viele Affen.",
    "note": "n-Deklination; als Schimpfwort mild",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v23",
@@ -997,8 +997,8 @@
    "example_new": "Hoffentlich haut das mit dem Termin hin.",
    "forms": "haut hin – hat hingehauen",
    "note": "= klappen",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v24",
@@ -1015,8 +1015,8 @@
    },
    "example_new": "Sei nicht so ungeduldig!",
    "note": "die Geduld",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -1033,8 +1033,8 @@
    },
    "example_new": "Hat es mit der Wohnung geklappt?",
    "forms": "klappt – hat geklappt",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v26",
@@ -1051,8 +1051,8 @@
    },
    "example_new": "Bei dem Lärm drehe ich durch!",
    "forms": "dreht durch – ist durchgedreht",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v27",
@@ -1068,8 +1068,8 @@
     "t": 347
    },
    "example_new": "Der Türsteher lässt uns nicht rein.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v28",
@@ -1085,8 +1085,8 @@
     "t": 347
    },
    "example_new": "Er hat Hausverbot im Club.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   }
  ],
  "vocab_map": {

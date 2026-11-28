@@ -467,8 +467,8 @@
    "example_new": "Das Museum stellt moderne Kunst aus.",
    "forms": "stellt aus – hat ausgestellt",
    "note": "die Ausstellung",
-   "icon": "switch",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "switch"
   },
   {
    "id": "v06",
@@ -501,8 +501,8 @@
     "t": 98
    },
    "example_new": "Auf der Fensterbank stehen Pflanzen.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v08",
@@ -518,8 +518,8 @@
     "t": 93
    },
    "example_new": "Der Kühlschrank ist leer.",
-   "icon": "fridge",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "fridge"
   },
   {
    "id": "v09",
@@ -584,8 +584,8 @@
    },
    "example_new": "Er hat mir im Fußball ein Bein gestellt.",
    "note": "auch übertragen: jemandem schaden",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   },
   {
    "id": "v13",
@@ -667,8 +667,8 @@
    "example_new": "Stell bitte die Heizung an.",
    "forms": "stellt an – hat angestellt",
    "note": "angestellt sein = employed",
-   "icon": "switch",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "switch"
   },
   {
    "id": "v18",
@@ -686,8 +686,8 @@
    "example_new": "Ich bestelle eine Pizza.",
    "forms": "bestellt – hat bestellt",
    "note": "untrennbar: be-",
-   "icon": "clipboard-list",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clipboard-list"
   },
   {
    "id": "v19",
@@ -704,8 +704,8 @@
    },
    "example_new": "Können Sie mich zur Buchhaltung durchstellen?",
    "forms": "stellt durch – hat durchgestellt",
-   "icon": "phone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "phone"
   },
   {
    "id": "v20",
@@ -755,8 +755,8 @@
    "example_new": "Ich lege das Buch auf den Tisch.",
    "forms": "legt – hat gelegt",
    "note": "liegen (wo?) – legen (wohin?)",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -774,8 +774,8 @@
    "example_new": "Die Flasche ist ausgelaufen.",
    "forms": "läuft aus – ist ausgelaufen",
    "note": "Recycled from chapter 71",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v24",
@@ -807,8 +807,8 @@
     "t": 187
    },
    "example_new": "Unter dem Strandschirm ist es kühl.",
-   "icon": "beach",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "beach"
   }
  ],
  "vocab_map": {

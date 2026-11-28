@@ -95,7 +95,7 @@
         <div><span class="k">Video</span><span class="v">„{{ ch.video_title }}“</span></div>
         <div><span class="k">Dauer</span><span class="v">{{ ch.duration_s|mmss }} min</span></div>
         <div><span class="k">Format</span><span class="v">{{ ch.meet_episode.format }}</span></div>
-        {% if ch.meet_episode.speakers %}<div><span class="k">Im Video</span><span class="v">{{ ch.meet_episode.speakers|join(', ') }}</span></div>{% endif %}
+        {% if ch.meet_episode.speakers %}<div><span class="k">Im Video</span><span class="v">{% for s in ch.meet_episode.speakers %}{% if s is mapping %}{{ s.name }}{% if s.role %} ({{ s.role }}){% endif %}{% else %}{{ s }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</span></div>{% endif %}
         <div><span class="k">Niveau</span><span class="v">B1 (GER/CEFR)</span></div>
         <div><span class="k">Link</span><span class="v"><a href="https://www.youtube.com/watch?v={{ ch.video_id }}" style="color:var(--c-primary);font-weight:600">youtube.com/watch?v={{ ch.video_id }}</a></span></div>
       </div>

@@ -436,8 +436,8 @@
    },
    "example_new": "Was magst du an deinem Job?",
    "forms": "mag – hat gemocht",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v02",
@@ -455,8 +455,8 @@
    "example_new": "Das Ergebnis hat mich überrascht.",
    "forms": "überrascht – hat überrascht",
    "note": "die Überraschung",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v03",
@@ -488,8 +488,8 @@
    },
    "example_new": "Er kann Tierstimmen nachmachen.",
    "forms": "macht nach – hat nachgemacht",
-   "icon": "copy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "copy"
   },
   {
    "id": "v05",
@@ -617,8 +617,8 @@
    },
    "example_new": "Sag mir ehrlich deine Meinung!",
    "note": "die Ehrlichkeit",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v13",
@@ -635,8 +635,8 @@
    },
    "example_new": "Es ist unhöflich, nicht zu grüßen.",
    "note": "Gegenteil: höflich",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v14",
@@ -684,8 +684,8 @@
    },
    "example_new": "London ist eine teure Stadt.",
    "note": "Gegenteil: billig, günstig",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v17",
@@ -718,8 +718,8 @@
     "t": 107
    },
    "example_new": "Ich bin mir des Problems bewusst.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v19",
@@ -751,8 +751,8 @@
     "t": 122
    },
    "example_new": "Das stimmt nur teilweise.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v21",
@@ -768,8 +768,8 @@
     "t": 122
    },
    "example_new": "Vom Preis her ist das okay.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v22",
@@ -816,8 +816,8 @@
     "t": 136
    },
    "example_new": "Das stimmt, du hast recht.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v25",
@@ -833,8 +833,8 @@
     "t": 66
    },
    "example_new": "Am Samstag schauen wir Fußball.",
-   "icon": "ball-football",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ball-football"
   }
  ],
  "vocab_map": {

@@ -556,8 +556,8 @@
     "t": 79
    },
    "example_new": "Ich bin mit dem Thema vertraut.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v06",
@@ -667,8 +667,8 @@
    },
    "example_new": "Nimm es mir nicht übel!",
    "forms": "nimmt übel – hat übel genommen",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v13",
@@ -748,8 +748,8 @@
     "t": 282
    },
    "example_new": "Mit „Sie“ baut man eine Wand auf.",
-   "icon": "wall",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wall"
   },
   {
    "id": "v18",
@@ -780,8 +780,8 @@
     "t": 445
    },
    "example_new": "Das ist mir total peinlich!",
-   "icon": "mood-wink-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-wink-2"
   },
   {
    "id": "v20",
@@ -814,8 +814,8 @@
    },
    "example_new": "Sie ist auf meinen Vorschlag eingegangen.",
    "forms": "geht ein – ist eingegangen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -846,8 +846,8 @@
     "t": 406
    },
    "example_new": "Als Kind war ich sehr schüchtern.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v24",
@@ -863,8 +863,8 @@
     "t": 406
    },
    "example_new": "Die Situation war mir unangenehm.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -896,8 +896,8 @@
     "t": 463
    },
    "example_new": "In der Oberstufe wählt man Leistungskurse.",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v27",
@@ -930,8 +930,8 @@
    },
    "example_new": "Alle sozialen Schichten sind betroffen.",
    "note": "Recycled from chapter 79 (shift)",
-   "icon": "social",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "social"
   }
  ],
  "vocab_map": {

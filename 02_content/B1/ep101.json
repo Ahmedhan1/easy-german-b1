@@ -635,8 +635,8 @@
     "t": 148
    },
    "example_new": "Kannst du bitte den Müll rausbringen?",
-   "icon": "trash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "trash"
   },
   {
    "id": "v09",
@@ -652,8 +652,8 @@
     "t": 235
    },
    "example_new": "„Ein“ und „eine“ sind unbestimmte Artikel.",
-   "icon": "article",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "article"
   },
   {
    "id": "v10",
@@ -670,8 +670,8 @@
    },
    "example_new": "„Zu dem“ wird zu „zum“ zusammengezogen.",
    "forms": "zieht zusammen – hat zusammengezogen",
-   "icon": "contract",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "contract"
   },
   {
    "id": "v11",
@@ -906,8 +906,8 @@
     "t": 867
    },
    "example_new": "Ich bin an das Wetter gewöhnt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v26",

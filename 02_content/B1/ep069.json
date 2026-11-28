@@ -654,8 +654,8 @@
    },
    "example_new": "Ich bin sehr glücklich mit meiner Arbeit.",
    "note": "das Glück",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -671,8 +671,8 @@
     "t": 21
    },
    "example_new": "Mit dem Roller fahren wir zum Strand.",
-   "icon": "scooter",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "scooter"
   },
   {
    "id": "v04",
@@ -705,8 +705,8 @@
    },
    "example_new": "Auf Reisen spüre ich Freiheit.",
    "note": "frei",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -755,8 +755,8 @@
     "t": 55
    },
    "example_new": "Kurz vor der Ziellinie war ich sehr müde.",
-   "icon": "line",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "line"
   },
   {
    "id": "v09",
@@ -772,8 +772,8 @@
     "t": 55
    },
    "example_new": "Ein Hubschrauber fliegt über die Stadt.",
-   "icon": "helicopter",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "helicopter"
   },
   {
    "id": "v10",
@@ -789,8 +789,8 @@
     "t": 55
    },
    "example_new": "Sie hatte Tränen in den Augen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -807,8 +807,8 @@
    },
    "example_new": "Die Aufnahmeprüfung war schwer.",
    "note": "aufnehmen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v12",
@@ -825,8 +825,8 @@
    },
    "example_new": "Der Bewerbungsprozess dauert drei Monate.",
    "note": "sich bewerben",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v13",
@@ -843,8 +843,8 @@
    },
    "example_new": "Danke für Ihr Engagement!",
    "note": "französische Aussprache: [ɑ̃ɡaʒəˈmɑ̃ː]",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v14",
@@ -861,8 +861,8 @@
    },
    "example_new": "Der Besuch im Museum lohnt sich.",
    "forms": "lohnt sich – hat sich gelohnt",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v15",
@@ -878,8 +878,8 @@
     "t": 106
    },
    "example_new": "Ein Umzug kommt für mich nicht infrage.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v16",
@@ -895,8 +895,8 @@
     "t": 130
    },
    "example_new": "Mit der Reise habe ich mir einen Wunsch erfüllt.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v17",
@@ -928,8 +928,8 @@
     "t": 164
    },
    "example_new": "Sorry, ich bin schon vergeben.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v19",
@@ -946,8 +946,8 @@
    },
    "example_new": "Die Behandlung war schmerzhaft.",
    "note": "der Schmerz",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -979,8 +979,8 @@
     "t": 214
    },
    "example_new": "Unser Sohn kam im Mai zur Welt.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v22",
@@ -997,8 +997,8 @@
    },
    "example_new": "Ich bin erleichtert, dass alles gut gegangen ist.",
    "note": "die Erleichterung",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -1030,8 +1030,8 @@
     "t": 256
    },
    "example_new": "Der Tag war sehr anstrengend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -1063,8 +1063,8 @@
     "t": 280
    },
    "example_new": "Es ist ein Wunder, dass du pünktlich bist!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v27",
@@ -1097,8 +1097,8 @@
    "example_new": "Sie hat ein Café eröffnet.",
    "forms": "eröffnet – hat eröffnet",
    "note": "die Eröffnung",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {
