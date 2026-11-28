@@ -7770,5 +7770,61 @@
    }
   ],
   "first_ep": 147
+ },
+ "praefix_aus": {
+  "title_de": "Verben mit „aus-“",
+  "title_en": "Verbs with the prefix aus-",
+  "level_note": null,
+  "explanation": "Verbs with aus- are always separable: the stem is conjugated in position 2, aus goes to the end (Janusch macht das Licht aus). Two main meanings: 1) 'out (of)' – leaving a place or group (aussteigen, ausziehen, der Ausgang, ausschließen); 2) 'off / no longer there' (ausmachen, ausgehen, ausfallen, ausgeben). Other verbs have idiomatic meanings (aussehen, ausprobieren, ausbilden). Watch reflexive pairs: ausziehen (move out) vs. sich ausziehen (undress); austauschen (replace) vs. sich austauschen (talk).",
+  "table": {
+   "head": [
+    "Bedeutung",
+    "Verben",
+    "Englisch"
+   ],
+   "rows": [
+    [
+     "heraus",
+     "aussteigen, ausziehen, ausschließen",
+     "out (of), ex-"
+    ],
+    [
+     "nicht mehr da / an",
+     "ausmachen, ausgehen, ausfallen, ausgeben",
+     "off, out"
+    ],
+    [
+     "andere",
+     "aussehen, ausprobieren, ausbilden",
+     "–"
+    ],
+    [
+     "reflexiv ≠",
+     "ausziehen / sich ausziehen",
+     "move out / undress"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Zug fällt heute aus.",
+   "Wann ziehst du aus?",
+   "Wir tauschen uns jede Woche aus."
+  ],
+  "pitfall": "In the perfect, ge- goes between aus and the stem: ausgegangen, ausgezogen, ausprobiert (no ge- for -ieren).",
+  "quick_check": [
+   {
+    "q": "Perfekt: Ich steige aus.",
+    "a": "Ich bin ausgestiegen."
+   },
+   {
+    "q": "„Das Konzert fällt aus“ bedeutet …",
+    "a": "Es findet nicht statt."
+   },
+   {
+    "q": "ausziehen ≠ sich ausziehen?",
+    "a": "move out ≠ undress"
+   }
+  ],
+  "first_ep": 148
  }
 }
