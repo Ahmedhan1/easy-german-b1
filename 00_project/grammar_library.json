@@ -4498,5 +4498,127 @@
    }
   ],
   "first_ep": 59
+ },
+ "berufe_feminin": {
+  "title_de": "Berufe: ohne Artikel und mit -in",
+  "title_en": "Jobs: no article, and the -in ending",
+  "level_note": null,
+  "explanation": "After sein and werden, a job is used without an article: Ich bin Ärztin. Er ist Maler. (With an adjective, the article returns: Sie ist eine gute Ärztin.) Most job titles form the feminine with -in, sometimes with an umlaut: der Arzt – die Ärztin, der Architekt – die Architektin, der Koch – die Köchin. Words that end in -e drop it: der Kollege – die Kollegin. Nouns from adjectives change their ending: ein Polizeibeamter, der Polizeibeamte, eine Beamtin.",
+  "table": {
+   "head": [
+    "maskulin",
+    "feminin",
+    "Hinweis"
+   ],
+   "rows": [
+    [
+     "der Arzt",
+     "die Ärztin",
+     "Umlaut"
+    ],
+    [
+     "der Architekt",
+     "die Architektin",
+     "-in"
+    ],
+    [
+     "der Koch",
+     "die Köchin",
+     "Umlaut"
+    ],
+    [
+     "der Verkäufer",
+     "die Verkäuferin",
+     "-in"
+    ],
+    [
+     "der Konditor",
+     "die Konditorin",
+     "-in"
+    ],
+    [
+     "der Beamte",
+     "die Beamtin",
+     "-e fällt weg"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Meine Schwester ist Köchin.",
+   "Er möchte Lehrer werden.",
+   "Sie ist eine sehr gute Anwältin."
+  ],
+  "pitfall": "No article after sein/werden: Ich bin Lehrer (not: ich bin ein Lehrer). The article only comes with an adjective: Ich bin ein guter Lehrer.",
+  "quick_check": [
+   {
+    "q": "der Arzt → die ___",
+    "a": "Ärztin"
+   },
+   {
+    "q": "der Koch → die ___",
+    "a": "Köchin"
+   },
+   {
+    "q": "Ich bin ___ Maler. (article or nothing?)",
+    "a": "(nothing)"
+   }
+  ],
+  "first_ep": 60
+ },
+ "um_zu": {
+  "title_de": "Ziele: um … zu",
+  "title_en": "Goals: um … zu",
+  "level_note": null,
+  "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden?",
+  "table": {
+   "head": [
+    "Hauptsatz",
+    "um … zu",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "Ich studiere Musiktherapie,",
+     "um Menschen zu helfen.",
+     "Ziel"
+    ],
+    [
+     "Sie macht ein Praktikum,",
+     "um den Beruf kennenzulernen.",
+     "Ziel, trennbares Verb"
+    ],
+    [
+     "Was machst du,",
+     "um zu dem Ziel zu kommen?",
+     "Frage nach dem Weg"
+    ],
+    [
+     "Wie kommst du dazu,",
+     "Maler zu werden?",
+     "dazu kommen + zu"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich mache ein Praktikum, um Erfahrung zu sammeln.",
+   "Sie studiert Medizin, um Ärztin zu werden.",
+   "Er spart Geld, um ein Café zu eröffnen."
+  ],
+  "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+  "quick_check": [
+   {
+    "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+    "a": "um"
+   },
+   {
+    "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+    "a": "zu"
+   },
+   {
+    "q": "um früh … (aufstehen)",
+    "a": "aufzustehen"
+   }
+  ],
+  "first_ep": 60
  }
 }
