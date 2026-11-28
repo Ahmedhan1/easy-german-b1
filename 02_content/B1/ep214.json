@@ -1,0 +1,1653 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 214,
+ "video_id": "zI8IEutHHD4",
+ "video_title": "Who Is Your Best Friend? | Easy German",
+ "duration_s": 856,
+ "title_de": "Wer ist dein bester Freund?",
+ "title_en": "Who is your best friend?",
+ "hook": "Friends since school, since the scouts, for 40 years – or exes who became best friends: people in Berlin tell Cari about their best friends, the secret of their friendship and their favourite shared memories, from a night on an island to a friend who always drops banknotes.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich beschreibe meinen besten Freund.",
+   "en": "I describe my best friend."
+  },
+  {
+   "de": "Ich erzähle, wie wir uns kennengelernt haben.",
+   "en": "I say how we met."
+  },
+  {
+   "de": "Ich erkläre das Geheimnis einer Freundschaft.",
+   "en": "I explain the secret of a friendship."
+  },
+  {
+   "de": "Ich erzähle eine gemeinsame Erinnerung.",
+   "en": "I tell a shared memory."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "beschreiben",
+   "erzählen",
+   "begründen"
+  ],
+  "wortschatz": [
+   "Beziehungen",
+   "Charakter",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "„Als wäre das nicht genug“ und weitere Erzählmittel",
+   "Folgen ausdrücken: sodass"
+  ],
+  "aussprache": [
+   "eu, äu und ei"
+  ],
+  "landeskunde": "Freundschaft auf Deutsch",
+  "film": "Who Is Your Best Friend?"
+ },
+ "meet_episode": {
+  "intro": "Cari asks people in Berlin who their best friend is and what makes the friendship special.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Who is your best friend?",
+   "How long have you known each other?",
+   "What makes a friendship last?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How long have the two school friends known each other?",
+     "options": [
+      "Ten years",
+      "Two years",
+      "Forty years"
+     ],
+     "answer": 0,
+     "t": 16
+    },
+    {
+     "q": "What is the 'Freigeist' like?",
+     "options": [
+      "He does what he likes and travels a lot",
+      "He's very strict",
+      "He works all the time"
+     ],
+     "answer": 0,
+     "t": 34
+    },
+    {
+     "q": "Who are one woman's best friends?",
+     "options": [
+      "Her ex-boyfriends",
+      "Her sisters",
+      "Her colleagues"
+     ],
+     "answer": 0,
+     "t": 120
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does one man's friend do as a hobby?",
+     "options": [
+      "Cycles around the world",
+      "Paints",
+      "Sings"
+     ],
+     "answer": 0,
+     "t": 169
+    },
+    {
+     "q": "How did the two women who met 40 years ago meet?",
+     "options": [
+      "Their boyfriends were brothers",
+      "At university",
+      "At work"
+     ],
+     "answer": 0,
+     "t": 263
+    },
+    {
+     "q": "What do the two single mothers do every day?",
+     "options": [
+      "Phone each other",
+      "Go jogging",
+      "Cook together"
+     ],
+     "answer": 0,
+     "t": 270
+    },
+    {
+     "q": "Where does one man's best friend live?",
+     "options": [
+      "In Stuttgart",
+      "In Hamburg",
+      "In Munich"
+     ],
+     "answer": 0,
+     "t": 473
+    },
+    {
+     "q": "What is the woman's life highlight?",
+     "options": [
+      "A bike tour",
+      "A wedding",
+      "A concert"
+     ],
+     "answer": 0,
+     "t": 676
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo Leute, ich möchte heute von den Menschen wissen, wer ihr bester Freund ist und was ihre Freundschaft so besonders macht. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 14,
+   "speaker": "Cari",
+   "text": "Wer ist dein bester Freund?"
+  },
+  {
+   "id": "s003",
+   "t": 16,
+   "speaker": "Passant/in",
+   "text": "Meine beste Freundin. Wir haben uns in der Schule kennengelernt. Wir kommen beide aus Berlin und sind auf die gleiche Schule gegangen. Dann haben wir uns angefreundet, und jetzt kennen wir uns seit zehn Jahren.",
+   "flag": "unclear",
+   "note": "Friends' names omitted throughout"
+  },
+  {
+   "id": "s004",
+   "t": 34,
+   "speaker": "Passant/in",
+   "text": "Ich habe mehrere, aber ich würde mal sagen, ein Freund aus dem Studium. Er ist ein Freigeist. Er macht das, worauf er Lust hat, reist viel und geht einfach mit dem Flow. Er ist für mich die Definition von „mit dem Flow gehen“. Das inspiriert mich immer sehr, auch für mein eigenes Leben.",
+   "flag": "unclear",
+   "note": "Slang softened"
+  },
+  {
+   "id": "s005",
+   "t": 53,
+   "speaker": "Cari",
+   "text": "Voll schön. Mir ist es auch immer super wichtig, dass meine Freunde mich inspirieren. Wie lange seid ihr schon befreundet?"
+  },
+  {
+   "id": "s006",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "Vier Jahre, noch nicht so lang."
+  },
+  {
+   "id": "s007",
+   "t": 61,
+   "speaker": "Passant/in",
+   "text": "Ich habe mehrere, tatsächlich."
+  },
+  {
+   "id": "s008",
+   "t": 63,
+   "speaker": "Cari",
+   "text": "Dann suchen Sie sich mal eine aus."
+  },
+  {
+   "id": "s009",
+   "t": 68,
+   "speaker": "Passant/in",
+   "text": "Meine Freundin hier in Berlin, die ich vor langer Zeit im Studium kennengelernt habe. Seit 1984 oder 1985, also schon 40 Jahre."
+  },
+  {
+   "id": "s010",
+   "t": 89,
+   "speaker": "Passant/in",
+   "text": "Mein bester Freund lebt gar nicht mehr. Man hat vielleicht zu positive Erinnerungen, aber das war schon sehr tief, und es war natürlich auch in der Jugend."
+  },
+  {
+   "id": "s011",
+   "t": 104,
+   "speaker": "Cari",
+   "text": "Können Sie mir ein bisschen von ihm erzählen, wie er so war?"
+  },
+  {
+   "id": "s012",
+   "t": 108,
+   "speaker": "Passant/in",
+   "text": "Er war so ein James-Dean-Typ, ein kleines Vorbild, etwas älter, ein Lebemann, der das Leben genießen konnte.",
+   "flag": "unclear",
+   "note": "Word softened"
+  },
+  {
+   "id": "s013",
+   "t": 120,
+   "speaker": "Passant/in",
+   "text": "Meine besten Freunde sind eigentlich meine Exfreunde. Davon habe ich, glaube ich, drei oder vier. Wir kennen uns gut."
+  },
+  {
+   "id": "s014",
+   "t": 130,
+   "speaker": "Cari",
+   "text": "Und Sie haben es geschafft, die Beziehung in eine Freundschaft umzuwandeln?"
+  },
+  {
+   "id": "s015",
+   "t": 135,
+   "speaker": "Passant/in",
+   "text": "Total. Es hat immer ein bisschen gedauert, aber dann war es eine Freundschaft."
+  },
+  {
+   "id": "s016",
+   "t": 141,
+   "speaker": "Passant/in",
+   "text": "Meinen besten Freund kenne ich, seitdem ich elf bin. Das ist jetzt 50 Jahre her."
+  },
+  {
+   "id": "s017",
+   "t": 148,
+   "speaker": "Cari",
+   "text": "Und wie haben Sie ihn damals kennengelernt?"
+  },
+  {
+   "id": "s018",
+   "t": 152,
+   "speaker": "Passant/in",
+   "text": "Ich war in so etwas Ähnlichem wie bei den Pfadfindern, und er auch."
+  },
+  {
+   "id": "s019",
+   "t": 166,
+   "speaker": "Cari",
+   "text": "Erzählen Sie mir ein bisschen von ihm. Wie ist er so?"
+  },
+  {
+   "id": "s020",
+   "t": 169,
+   "speaker": "Passant/in",
+   "text": "Er ist dünn und fährt mit dem Fahrrad durch die ganze Welt. Das ist sein Hobby. Er fährt von hier nach Marokko, zeltet und verbringt so seine Zeit."
+  },
+  {
+   "id": "s021",
+   "t": 185,
+   "speaker": "Passant/in",
+   "text": "Meine beste Freundin ist ein sehr nüchterner, sehr deutscher Mensch, mit ganz blonden Haaren und sehr blauen Augen, der Prototyp einer Deutschen, mit einem ganz tollen Herzen und ganz viel Liebe neben all den Regeln, die sie befolgt."
+  },
+  {
+   "id": "s022",
+   "t": 208,
+   "speaker": "Cari",
+   "text": "Und wie lange seid ihr schon befreundet?"
+  },
+  {
+   "id": "s023",
+   "t": 210,
+   "speaker": "Passant/in",
+   "text": "Seit der Schulzeit, also schon über 20 Jahre."
+  },
+  {
+   "id": "s024",
+   "t": 216,
+   "speaker": "Passant/in",
+   "text": "Mein bester Freund ist ganz anders als ich. Er ist ultra entspannt, er nimmt kaum etwas ernst, aber auf eine gute Art und Weise, und er ist sehr locker. Es ist super leicht, mit ihm Spaß zu haben, und das verbindet uns, weil wir in gewisser Weise sehr unterschiedlich sind."
+  },
+  {
+   "id": "s025",
+   "t": 239,
+   "speaker": "Passant/in",
+   "text": "Ich habe auch mehrere beste Freundinnen. Eine ist Soziologin, und wir kennen uns seit über 40 Jahren. Wir können uns ein Jahr nicht sehen, setzen uns zusammen, und es ist, als hätten wir uns gestern das letzte Mal gesehen."
+  },
+  {
+   "id": "s026",
+   "t": 256,
+   "speaker": "Cari",
+   "text": "Wie schön. Und wie habt ihr euch kennengelernt?"
+  },
+  {
+   "id": "s027",
+   "t": 263,
+   "speaker": "Passant/in",
+   "text": "Unsere Freunde waren damals Brüder. Die Männer sind weg, und die Freundschaft ist geblieben."
+  },
+  {
+   "id": "s028",
+   "t": 270,
+   "speaker": "Passant/in",
+   "text": "Die Tochter meiner besten Freundin ist die beste Freundin meiner Tochter. Die zwei Kleinen kennen sich von Geburt an. Aber wir zwei haben uns auch um die Zeit befreundet, ganz unabhängig davon. Wir sind beide alleinerziehend. Wir fahren zusammen mit vier Kindern in den Urlaub und telefonieren jeden Tag. Wir fragen alles ab, was gerade passiert: beruflich, privat, mit den Kindern, mit der Liebe. Richtig schön."
+  },
+  {
+   "id": "s029",
+   "t": 321,
+   "speaker": "Cari",
+   "text": "Und wie lange sind Sie schon befreundet?"
+  },
+  {
+   "id": "s030",
+   "t": 332,
+   "speaker": "Passant/in",
+   "text": "Zwölf Jahre."
+  },
+  {
+   "id": "s031",
+   "t": 403,
+   "speaker": "Cari",
+   "text": "Was war das Geheimnis Ihrer Freundschaft?"
+  },
+  {
+   "id": "s032",
+   "t": 407,
+   "speaker": "Passant/in",
+   "text": "Eigentlich gegenseitige Akzeptanz und von meiner Seite aus ein bisschen Bewunderung. Er war schon so mein kleines Vorbild."
+  },
+  {
+   "id": "s033",
+   "t": 417,
+   "speaker": "Cari",
+   "text": "Was würdet ihr sagen, ist das Geheimnis eurer Freundschaft?"
+  },
+  {
+   "id": "s034",
+   "t": 422,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, dass wir keine Erwartungshaltungen haben. Wir wissen: Wenn was ist, meldet sich der andere, und wir müssen da nicht viel interpretieren. Aber der andere ist auch immer da, wenn wir mal schreiben."
+  },
+  {
+   "id": "s035",
+   "t": 435,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, wir haben sehr viele Gemeinsamkeiten, aber wir unterscheiden uns auch in genug Sachen, sodass wir uns gut ergänzen. Wir haben gemeinsame Interessen, die gleichen Werte und Moralvorstellungen, und wir haben immer Spaß zusammen."
+  },
+  {
+   "id": "s036",
+   "t": 452,
+   "speaker": "Passant/in",
+   "text": "Das Geheimnis ist, dass wir über alles reden können. Und so eine Verbindung, die auch bleibt, wenn man sich lange Zeit nicht gesehen hat. Gemeinsame Erlebnisse: Wir waren zusammen in Spanien."
+  },
+  {
+   "id": "s037",
+   "t": 473,
+   "speaker": "Passant/in",
+   "text": "Wahrscheinlich, weil wir uns sehr ähnlich sind und uns gegenseitig inspirieren. Ein Gespräch mit ihm fühlt sich unfassbar natürlich an. Es ist das Gegenteil davon, dass die soziale Batterie leer wird, sie füllt sich eher. Deswegen hält es auch, obwohl er in Stuttgart wohnt und nicht hier in Berlin. Auch über die Distanz hinweg läuft es eigentlich super."
+  },
+  {
+   "id": "s038",
+   "t": 513,
+   "speaker": "Passant/in",
+   "text": "Wir haben uns eine Zeit lang fast jeden Tag angerufen, und man kennt dann alles. Man fragt sich: Zu wem würde man immer sofort kommen, wenn er in Not ist? Das ist so jemand, der mir total geholfen hat, und ich ihm. Wenn man älter ist, kommen ja solche Sachen: Die Eltern sterben, und dann fährt man hin, hilft und ist einfach da."
+  },
+  {
+   "id": "s039",
+   "t": 541,
+   "speaker": "Passant/in",
+   "text": "Akzeptanz. Und dass wir uns schon so gut kennen, dass sich alles ganz natürlich anfühlt. Dass man sich vor allen Dingen vertraut."
+  },
+  {
+   "id": "s040",
+   "t": 555,
+   "speaker": "Passant/in",
+   "text": "Viele gemeinsame Erlebnisse, Reisen, und das Leben des anderen mitzubegleiten, auch wenn es nicht das eigene ist. Ich bin zum Beispiel die ganze Zeit verheiratet und habe zwei Kinder, sie lebt alleine und hat das beste Singleleben, das man sich vorstellen kann, und wir finden trotzdem immer wieder zueinander."
+  },
+  {
+   "id": "s041",
+   "t": 575,
+   "speaker": "Cari",
+   "text": "Kannst du mir noch eine schöne Geschichte oder ein schönes Erlebnis erzählen?"
+  },
+  {
+   "id": "s042",
+   "t": 582,
+   "speaker": "Passant/in",
+   "text": "Es gibt so viel. Eine meiner Lieblingserinnerungen ist, dass wir im Sommer mit unserer ganzen Freundesgruppe an den Liepnitzsee fahren. Man kann da auf eine Insel schwimmen, und dann übernachten wir auf der Insel und zelten, unter den Sternen."
+  },
+  {
+   "id": "s043",
+   "t": 605,
+   "speaker": "Cari",
+   "text": "Wie toll. Das hört sich richtig schön an."
+  },
+  {
+   "id": "s044",
+   "t": 648,
+   "speaker": "Cari",
+   "text": "Können Sie mir noch eine schöne Geschichte mit Ihrem Freund erzählen?"
+  },
+  {
+   "id": "s045",
+   "t": 653,
+   "speaker": "Passant/in",
+   "text": "Eine der lustigsten Geschichten: Er hat immer Bargeld in der Tasche, irgendwelche zerknüllten Scheine, weil er aus komischen Gründen kein Portemonnaie hat. Wenn man mit ihm einkaufen geht, muss man sich hinter ihn stellen, weil er in der Tasche kramt, und es fallen immer irgendwie zehn Euro raus. Ich weiß auch nicht, warum er sich kein Portemonnaie zulegt."
+  },
+  {
+   "id": "s046",
+   "t": 676,
+   "speaker": "Passant/in",
+   "text": "Wir haben vor vier Jahren zusammen eine Fahrradtour gemacht, und das ist immer noch mein Lebenshighlight. Sie sagt immer zu mir: „Du brauchst unbedingt mehr Erfolgserlebnisse, weil du immer noch von dieser Fahrradtour redest.“ Aber es war für mich einfach toll: Ich fahre Fahrrad nur in der Stadt, und auf einmal dachte ich: Wow, ich kann Berge hochfahren!",
+   "flag": "unclear",
+   "note": "Slang softened"
+  },
+  {
+   "id": "s047",
+   "t": 714,
+   "speaker": "Passant/in",
+   "text": "Ich habe eine ganze Weile im Ausland gelebt und gearbeitet. Als ich in der Entwicklungshilfe in Afrika war, hat sie uns besucht und beim Umzug geholfen. Da wurde die Freundschaft wieder neu aufgewärmt. Wir haben eine ganz tolle Reise gemacht und sind ab diesem Moment quasi wie Schwestern gewesen."
+  },
+  {
+   "id": "s048",
+   "t": 741,
+   "speaker": "Cari",
+   "text": "Das verbindet auch, oder?"
+  },
+  {
+   "id": "s049",
+   "t": 823,
+   "speaker": "Cari",
+   "text": "Und jetzt seid ihr dran: Welche schöne Erinnerung habt ihr mit eurem besten Freund oder eurer besten Freundin? Schreibt es uns mal unten in die Kommentare."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 325,
+   "asr": "Membership offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:25–06:43) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 830,
+   "asr": "Outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:50–14:16) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews about best friends. Passers-by and their friends are not named. Stories about founding a beer brand, a night with gin and tonic, and a politically framed anecdote are omitted; slang softened; the membership segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 38,
+   "asr": "bock",
+   "edited": "Lust",
+   "reason": "Slang softened",
+   "confidence": "high"
+  },
+  {
+   "t": 112,
+   "asr": "playboy",
+   "edited": "Lebemann",
+   "reason": "Word softened",
+   "confidence": "high"
+  },
+  {
+   "t": 152,
+   "asr": "fahfindern",
+   "edited": "Pfadfindern",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 590,
+   "asr": "liebnitsee",
+   "edited": "Liepnitzsee",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 607,
+   "asr": "(beer brand story)",
+   "edited": "(omitted)",
+   "reason": "Alcohol theme omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 654,
+   "asr": "verkruttelten",
+   "edited": "zerknüllten",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 694,
+   "asr": "richtig geil",
+   "edited": "toll",
+   "reason": "Slang softened",
+   "confidence": "high"
+  },
+  {
+   "t": 743,
+   "asr": "(Croatia anecdote)",
+   "edited": "(omitted)",
+   "reason": "Political framing omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 773,
+   "asr": "(gin and tonic story)",
+   "edited": "(omitted)",
+   "reason": "Alcohol theme omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich anfreunden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to make friends",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Dann haben wir uns angefreundet",
+    "t": 16
+   },
+   "example_new": "Im Urlaub habe ich mich mit einer Spanierin angefreundet.",
+   "forms": "freundet sich an – hat sich angefreundet"
+  },
+  {
+   "id": "v02",
+   "de": "Freigeist",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Freigeister",
+   "en": "free spirit",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Er ist ein Freigeist.",
+    "t": 34
+   },
+   "example_new": "Meine Tante ist ein echter Freigeist."
+  },
+  {
+   "id": "v03",
+   "de": "inspirieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to inspire",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Das inspiriert mich immer sehr",
+    "t": 34
+   },
+   "example_new": "Ihre Geschichte hat mich inspiriert.",
+   "forms": "inspiriert – hat inspiriert"
+  },
+  {
+   "id": "v04",
+   "de": "Vorbild",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Vorbilder",
+   "en": "role model",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "ein kleines Vorbild",
+    "t": 108
+   },
+   "example_new": "Meine Mutter ist mein Vorbild."
+  },
+  {
+   "id": "v05",
+   "de": "umwandeln",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to transform",
+   "level": "core",
+   "group": "Veränderung",
+   "example_video": {
+    "text": "die Beziehung in eine Freundschaft umzuwandeln",
+    "t": 130
+   },
+   "example_new": "Sie haben die Fabrik in Wohnungen umgewandelt.",
+   "forms": "wandelt um – hat umgewandelt"
+  },
+  {
+   "id": "v06",
+   "de": "Pfadfinder",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Pfadfinder",
+   "en": "scout",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "bei den Pfadfindern",
+    "t": 152
+   },
+   "example_new": "Als Kind war ich bei den Pfadfindern."
+  },
+  {
+   "id": "v07",
+   "de": "zelten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to camp",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "zeltet und verbringt so seine Zeit",
+    "t": 169
+   },
+   "example_new": "Im Sommer zelten wir am See.",
+   "forms": "zeltet – hat gezeltet"
+  },
+  {
+   "id": "v08",
+   "de": "nüchtern",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sober, matter-of-fact",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ein sehr nüchterner, sehr deutscher Mensch",
+    "t": 185
+   },
+   "example_new": "Sie sieht das sehr nüchtern."
+  },
+  {
+   "id": "v09",
+   "de": "befolgen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to follow, to obey",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "all den Regeln, die sie befolgt",
+    "t": 185
+   },
+   "example_new": "Bitte befolgen Sie die Anweisungen.",
+   "forms": "befolgt – hat befolgt"
+  },
+  {
+   "id": "v10",
+   "de": "locker",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relaxed, easy-going",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "er ist sehr locker",
+    "t": 216
+   },
+   "example_new": "Mein Chef ist ganz locker."
+  },
+  {
+   "id": "v11",
+   "de": "alleinerziehend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "single (parent)",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Wir sind beide alleinerziehend.",
+    "t": 270
+   },
+   "example_new": "Sie ist alleinerziehende Mutter."
+  },
+  {
+   "id": "v12",
+   "de": "gegenseitig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "mutual",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "gegenseitige Akzeptanz",
+    "t": 407
+   },
+   "example_new": "Wir helfen uns gegenseitig."
+  },
+  {
+   "id": "v13",
+   "de": "Bewunderung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "admiration",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ein bisschen Bewunderung",
+    "t": 407
+   },
+   "example_new": "Ich habe große Bewunderung für sie."
+  },
+  {
+   "id": "v14",
+   "de": "Erwartungshaltung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Erwartungshaltungen",
+   "en": "expectation",
+   "level": "extra",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "dass wir keine Erwartungshaltungen haben",
+    "t": 422
+   },
+   "example_new": "Seine Erwartungshaltung ist zu hoch."
+  },
+  {
+   "id": "v15",
+   "de": "sich melden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to get in touch",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "meldet sich der andere",
+    "t": 422
+   },
+   "example_new": "Melde dich, wenn du da bist!",
+   "forms": "meldet sich – hat sich gemeldet"
+  },
+  {
+   "id": "v16",
+   "de": "Gemeinsamkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gemeinsamkeiten",
+   "en": "thing in common",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "sehr viele Gemeinsamkeiten",
+    "t": 435
+   },
+   "example_new": "Wir haben viele Gemeinsamkeiten."
+  },
+  {
+   "id": "v17",
+   "de": "sich ergänzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to complement each other",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "sodass wir uns gut ergänzen",
+    "t": 435
+   },
+   "example_new": "Die beiden ergänzen sich perfekt.",
+   "forms": "ergänzt sich – hat sich ergänzt"
+  },
+  {
+   "id": "v18",
+   "de": "Werte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Werte (Pl.)",
+   "en": "values",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "die gleichen Werte und Moralvorstellungen",
+    "t": 435
+   },
+   "example_new": "Welche Werte sind dir wichtig?"
+  },
+  {
+   "id": "v19",
+   "de": "in Not sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be in need/trouble",
+   "level": "expression",
+   "group": "Hilfe",
+   "example_video": {
+    "text": "wenn er in Not ist",
+    "t": 513
+   },
+   "example_new": "Wenn du in Not bist, helfe ich dir."
+  },
+  {
+   "id": "v20",
+   "de": "mitbegleiten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to accompany",
+   "level": "extra",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "das Leben des anderen mitzubegleiten",
+    "t": 555
+   },
+   "example_new": "Ich begleite das Projekt mit.",
+   "forms": "begleitet mit – hat mitbegleitet"
+  },
+  {
+   "id": "v21",
+   "de": "zueinanderfinden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to find each other",
+   "level": "extra",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "wir finden trotzdem immer wieder zueinander",
+    "t": 555
+   },
+   "example_new": "Nach dem Streit haben sie wieder zueinandergefunden.",
+   "forms": "findet zueinander – hat zueinandergefunden"
+  },
+  {
+   "id": "v22",
+   "de": "kramen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to rummage",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "weil er in der Tasche kramt",
+    "t": 653
+   },
+   "example_new": "Sie kramt in ihrer Handtasche.",
+   "forms": "kramt – hat gekramt"
+  },
+  {
+   "id": "v23",
+   "de": "Portemonnaie",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Portemonnaies",
+   "en": "wallet, purse",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "kein Portemonnaie",
+    "t": 653
+   },
+   "example_new": "Ich habe mein Portemonnaie vergessen."
+  },
+  {
+   "id": "v24",
+   "de": "Erfolgserlebnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Erfolgserlebnisse",
+   "en": "sense of achievement",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "mehr Erfolgserlebnisse",
+    "t": 676
+   },
+   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis."
+  },
+  {
+   "id": "v25",
+   "de": "Entwicklungshilfe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "development aid",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "in der Entwicklungshilfe in Afrika",
+    "t": 714
+   },
+   "example_new": "Sie arbeitet in der Entwicklungshilfe."
+  }
+ ],
+ "vocab_map": {
+  "title": "Wer ist dein bester Freund?",
+  "groups": [
+   {
+    "label": "Beziehungen",
+    "items": [
+     "sich anfreunden",
+     "das Vorbild",
+     "gegenseitig",
+     "die Erwartungshaltung",
+     "die Gemeinsamkeit",
+     "sich ergänzen",
+     "mitbegleiten",
+     "zueinanderfinden"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "der Freigeist",
+     "nüchtern",
+     "locker"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "inspirieren",
+     "die Bewunderung",
+     "das Erfolgserlebnis"
+    ]
+   },
+   {
+    "label": "Veränderung",
+    "items": [
+     "umwandeln"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "der Pfadfinder",
+     "zelten"
+    ]
+   },
+   {
+    "label": "Regeln",
+    "items": [
+     "befolgen"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "alleinerziehend"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "sich melden"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Werte"
+    ]
+   },
+   {
+    "label": "Hilfe",
+    "items": [
+     "in Not sein"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "kramen",
+     "das Portemonnaie"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "die Entwicklungshilfe"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "„Als wäre das nicht genug“ und weitere Erzählmittel",
+   "title_en": "als hätten wir uns gestern gesehen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 174)",
+   "explanation": "Useful storytelling phrases: Doch auf einmal läuft alles schief. – Und als wäre das alles nicht genug, … (verb first after 'als': als wäre …) – Erst …, dann … – Schritt für Schritt … – Plötzlich … – Am nächsten Tag … – Zum Schluss / Abschließend … Present tense can be used for vivid narration (historic present), as in the voice-over.",
+   "table": {
+    "head": [
+     "Funktion",
+     "Redemittel"
+    ],
+    "rows": [
+     [
+      "Wendepunkt",
+      "Doch auf einmal läuft alles schief."
+     ],
+     [
+      "Steigerung",
+      "Und als wäre das alles nicht genug, …"
+     ],
+     [
+      "Reihenfolge",
+      "Erst …, dann …, am nächsten Tag …"
+     ],
+     [
+      "Veränderung",
+      "Schritt für Schritt wandelt sich …"
+     ],
+     [
+      "Fazit",
+      "Das Erste / Zweite / Dritte, was ich mitnehme, ist …"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Es ist, als wären wir nie getrennt gewesen.",
+    "Er tut so, als hätte er keine Zeit.",
+    "Es fühlt sich an, als würden wir uns schon ewig kennen."
+   ],
+   "pitfall": "After 'als' meaning 'as if', the verb comes directly: als wäre …, als hätte …",
+   "quick_check": [
+    {
+     "q": "Steigerung: Es regnete. Das Auto war auch kaputt.",
+     "a": "Als wäre der Regen nicht genug, war auch das Auto kaputt."
+    },
+    {
+     "q": "Wendepunkt?",
+     "a": "Doch auf einmal …"
+    },
+    {
+     "q": "Fazit beginnen?",
+     "a": "Das Erste, was ich mitnehme, ist …"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "es ist, als hätten wir uns gestern das letzte Mal gesehen",
+     "t": 239
+    }
+   ]
+  },
+  {
+   "title_de": "Folgen ausdrücken: sodass",
+   "title_en": "sodass",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 158)",
+   "explanation": "sodass (also: so dass) introduces a subordinate clause with an expected result or consequence; the verb goes to the end. Compare: sodass = expected consequence; trotzdem / obwohl = unexpected consequence. Another variant: so + adjective + dass (Die Gitarre war so teuer, dass ich kein Geld mehr habe).",
+   "table": {
+    "head": [
+     "Wort",
+     "Art",
+     "Folge"
+    ],
+    "rows": [
+     [
+      "sodass",
+      "Konjunktion (Verb am Ende)",
+      "erwartet"
+     ],
+     [
+      "so … dass",
+      "Konjunktion (Verb am Ende)",
+      "erwartet, Intensität"
+     ],
+     [
+      "trotzdem",
+      "Adverb (Verb Pos. 2)",
+      "unerwartet"
+     ],
+     [
+      "obwohl",
+      "Konjunktion (Verb am Ende)",
+      "unerwartet (Ausgangslage)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir telefonieren oft, sodass wir alles voneinander wissen.",
+    "Er wohnt weit weg, sodass wir uns selten sehen.",
+    "Sie ist sehr locker, sodass man mit ihr viel Spaß hat."
+   ],
+   "pitfall": "Don't confuse sodass (result) with damit (purpose: so that someone can …).",
+   "quick_check": [
+    {
+     "q": "Ich habe verschlafen, … ich zu spät komme.",
+     "a": "sodass"
+    },
+    {
+     "q": "Ich bin krank. … gehe ich zur Arbeit.",
+     "a": "Trotzdem"
+    },
+    {
+     "q": "… ich krank bin, gehe ich zur Arbeit.",
+     "a": "Obwohl"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "sodass wir uns gut ergänzen",
+     "t": 435
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "eu, äu und ei",
+  "explanation": "eu and äu sound like 'oi' [ɔʏ] (heute, Häuser); ei and ai like 'eye' [aɪ] (Zeit, Mai); ie is a long i (Liebe).",
+  "items": [
+   {
+    "de": "der Freund",
+    "note": "eu = oi"
+   },
+   {
+    "de": "die Freundschaft",
+    "note": "FROINT-schaft"
+   },
+   {
+    "de": "sich freuen",
+    "note": "FROI-en"
+   },
+   {
+    "de": "neu",
+    "note": "noi"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Beste Freundin",
+   "context": "Unter Kolleginnen. / Among colleagues.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Wer ist eigentlich deine beste Freundin?"
+    },
+    {
+     "speaker": "Aylin",
+     "text": "Meine Freundin Jule. Wir kennen uns seit der Grundschule."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Wow! Was ist euer Geheimnis?"
+    },
+    {
+     "speaker": "Aylin",
+     "text": "Wir können über alles reden – und wir ergänzen uns gut."
+    }
+   ]
+  },
+  {
+   "title": "Lange nicht gesehen",
+   "context": "Am Bahnhof. / At the station.",
+   "lines": [
+    {
+     "speaker": "Tom",
+     "text": "Hey! Wie lange haben wir uns nicht gesehen?"
+    },
+    {
+     "speaker": "Paul",
+     "text": "Bestimmt ein Jahr!"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Und trotzdem ist es, als hätten wir uns gestern gesehen."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Genau. Das ist echte Freundschaft."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "sich anfreunden",
+     "to make friends"
+    ],
+    [
+     "Freigeist",
+     "free spirit"
+    ],
+    [
+     "inspirieren",
+     "to inspire"
+    ],
+    [
+     "Vorbild",
+     "role model"
+    ],
+    [
+     "umwandeln",
+     "to transform"
+    ],
+    [
+     "Pfadfinder",
+     "scout"
+    ],
+    [
+     "zelten",
+     "to camp"
+    ],
+    [
+     "nüchtern",
+     "sober"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „locker“ in diesem Satz? „er ist sehr locker“",
+     "options": [
+      "relaxed, easy-going",
+      "to rummage",
+      "scout"
+     ],
+     "answer": 0,
+     "explain": "relaxed, easy-going",
+     "t": 216
+    },
+    {
+     "q": "Was bedeutet „alleinerziehend“ in diesem Satz? „Wir sind beide alleinerziehend.“",
+     "options": [
+      "single (parent)",
+      "role model",
+      "scout"
+     ],
+     "answer": 0,
+     "explain": "single (parent)",
+     "t": 270
+    },
+    {
+     "q": "Was bedeutet „gegenseitig“ in diesem Satz? „gegenseitige Akzeptanz“",
+     "options": [
+      "to be in need/trouble",
+      "mutual",
+      "relaxed, easy-going"
+     ],
+     "answer": 1,
+     "explain": "mutual",
+     "t": 407
+    },
+    {
+     "q": "Was bedeutet „Bewunderung“ in diesem Satz? „ein bisschen Bewunderung“",
+     "options": [
+      "admiration",
+      "to find each other",
+      "to complement each other"
+     ],
+     "answer": 0,
+     "explain": "admiration",
+     "t": 407
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Ein Mann lernte seinen besten Freund mit elf Jahren kennen.",
+     "answer": true,
+     "explain": "„… seitdem ich elf bin.“",
+     "t": 141
+    },
+    {
+     "q": "Die Soziologin und ihre Freundin müssen sich jede Woche sehen.",
+     "answer": false,
+     "explain": "„Wir können uns ein Jahr nicht sehen …“",
+     "t": 239
+    },
+    {
+     "q": "Ein Freund hat immer ein Portemonnaie dabei.",
+     "answer": false,
+     "explain": "„… weil er aus komischen Gründen kein Portemonnaie hat.“",
+     "t": 653
+    },
+    {
+     "q": "Eine Frau hat in der Entwicklungshilfe in Afrika gearbeitet.",
+     "answer": true,
+     "explain": "„… in der Entwicklungshilfe in Afrika …“",
+     "t": 714
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Er ist ein ___.",
+     "answers": [
+      "Freigeist"
+     ],
+     "explain": "Freigeist – free spirit",
+     "t": 34
+    },
+    {
+     "q": "Das ___ mich immer sehr",
+     "answers": [
+      "inspiriert"
+     ],
+     "explain": "inspirieren – to inspire",
+     "t": 34
+    },
+    {
+     "q": "ein kleines ___",
+     "answers": [
+      "Vorbild"
+     ],
+     "explain": "Vorbild – role model",
+     "t": 108
+    },
+    {
+     "q": "bei den ___",
+     "answers": [
+      "Pfadfindern"
+     ],
+     "explain": "Pfadfinder – scout",
+     "t": 152
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "___ und verbringt so seine Zeit",
+     "answers": [
+      "zeltet"
+     ],
+     "explain": "zelten – to camp",
+     "t": 169
+    },
+    {
+     "q": "ein sehr ___, sehr deutscher Mensch",
+     "answers": [
+      "nüchterner"
+     ],
+     "explain": "nüchtern – sober, matter-of-fact",
+     "t": 185
+    },
+    {
+     "q": "all den Regeln, die sie ___",
+     "answers": [
+      "befolgt"
+     ],
+     "explain": "befolgen – to follow, to obey",
+     "t": 185
+    },
+    {
+     "q": "er ist sehr ___",
+     "answers": [
+      "locker"
+     ],
+     "explain": "locker – relaxed, easy-going",
+     "t": 216
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Bitte ___ Sie die Anweisungen. (befolgen)",
+     "answers": [
+      "befolgen"
+     ],
+     "explain": "befolgen – to follow, to obey"
+    },
+    {
+     "q": "Mein Chef ist ganz ___. (locker)",
+     "answers": [
+      "locker"
+     ],
+     "explain": "locker – relaxed, easy-going"
+    },
+    {
+     "q": "Sie ist ___ Mutter. (alleinerziehend)",
+     "answers": [
+      "alleinerziehende"
+     ],
+     "explain": "alleinerziehend – single (parent)"
+    },
+    {
+     "q": "Wir helfen uns ___. (gegenseitig)",
+     "answers": [
+      "gegenseitig"
+     ],
+     "explain": "gegenseitig – mutual"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Dingen vertraut.",
+      "Dass man",
+      "allen",
+      "sich vor"
+     ],
+     "answer": "Dass man sich vor allen Dingen vertraut.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Meinen besten",
+      "elf bin.",
+      "Freund kenne",
+      "ich, seitdem ich"
+     ],
+     "answer": "Meinen besten Freund kenne ich, seitdem ich elf bin.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Erwartungshaltungen haben.",
+      "Ich glaube,",
+      "dass wir",
+      "keine"
+     ],
+     "answer": "Ich glaube, dass wir keine Erwartungshaltungen haben.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ihrer Freundschaft?",
+      "das Geheimnis",
+      "Was war"
+     ],
+     "answer": "Was war das Geheimnis Ihrer Freundschaft?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Sie arbeitet in der ___.",
+     "options": [
+      "Entwicklungshilfe",
+      "Pfadfinder",
+      "Vorbild"
+     ],
+     "answer": 0,
+     "explain": "Entwicklungshilfe – development aid"
+    },
+    {
+     "q": "Die bestandene Prüfung war ein ___.",
+     "options": [
+      "nüchtern",
+      "Erfolgserlebnis",
+      "alleinerziehend"
+     ],
+     "answer": 1,
+     "explain": "Erfolgserlebnis – sense of achievement"
+    },
+    {
+     "q": "Ich habe mein ___ vergessen.",
+     "options": [
+      "Portemonnaie",
+      "anfreunden",
+      "mitbegleiten"
+     ],
+     "answer": 0,
+     "explain": "Portemonnaie – wallet, purse"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Stellen Sie Ihren besten Freund oder Ihre beste Freundin vor. Wie und wann haben Sie sich kennengelernt? Wie ist diese Person? Was ist das Geheimnis Ihrer Freundschaft? Erzählen Sie eine schöne Erinnerung.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Wer ist dein bester Freund?"
+    }
+   ],
+   "model": "Meine beste Freundin heißt Sophie. Wir haben uns vor fünfzehn Jahren bei einem Sprachkurs in Frankreich kennengelernt. Sophie ist ganz anders als ich: Sie ist sehr locker und spontan, ich plane gern alles. Vielleicht ergänzen wir uns deshalb so gut. Das Geheimnis unserer Freundschaft ist, dass wir uns gegenseitig akzeptieren. Eine meiner schönsten Erinnerungen ist ein Wochenende am Meer, als wir die ganze Nacht am Strand geredet haben. Auch wenn wir uns monatelang nicht sehen, ist es immer, als hätten wir uns gestern gesehen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Schicken Sie Ihrem besten Freund oder Ihrer besten Freundin eine Nachricht mit einer schönen gemeinsamen Erinnerung.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Mein bester Freund / Meine beste Freundin ist …",
+   "Wir haben uns … kennengelernt.",
+   "Wir kennen uns seit …",
+   "Das Geheimnis unserer Freundschaft ist …",
+   "Eine schöne Erinnerung ist, als …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to make friends“ auf Deutsch?",
+    "a": "sich anfreunden"
+   },
+   {
+    "q": "Wie sagt man „to inspire“ auf Deutsch?",
+    "a": "inspirieren"
+   },
+   {
+    "q": "Wie sagt man „role model“ auf Deutsch?",
+    "a": "Vorbild"
+   },
+   {
+    "q": "Wie sagt man „to transform“ auf Deutsch?",
+    "a": "umwandeln"
+   },
+   {
+    "q": "Wie sagt man „scout“ auf Deutsch?",
+    "a": "Pfadfinder"
+   },
+   {
+    "q": "Wie sagt man „to camp“ auf Deutsch?",
+    "a": "zelten"
+   }
+  ],
+  "can_do": [
+   "I describe my best friend.",
+   "I say how we met.",
+   "I explain the secret of a friendship.",
+   "I tell a shared memory."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wer ist Ihr bester Freund?",
+   "Wie haben Sie sich kennengelernt?",
+   "Was ist das Geheimnis Ihrer Freundschaft?",
+   "Welche Erinnerung teilen Sie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Freundschaft auf Deutsch",
+  "text": "In German, 'mein Freund' / 'meine Freundin' can mean either 'my friend' or 'my boyfriend/girlfriend' – context decides. To be clear, people say 'ein Freund von mir' (a friend of mine) or 'mein fester Freund' (my steady boyfriend). Many Germans have a small circle of very close, long-lasting friendships, often dating back to school, university or the scouts ('Pfadfinder'). The Liepnitzsee near Berlin, mentioned in the video, is a popular lake for swimming in summer."
+ }
+}
