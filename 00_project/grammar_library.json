@@ -5256,5 +5256,56 @@
    }
   ],
   "first_ep": 71
+ },
+ "sich_vorstellen": {
+  "title_de": "sich etwas vorstellen (können)",
+  "title_en": "Imagining: sich etwas vorstellen (können)",
+  "level_note": null,
+  "explanation": "sich (Dativ) etwas vorstellen = to imagine something. The reflexive pronoun is in the dative: Ich stelle mir vor … Stell dir vor! Kannst du dir vorstellen, … zu …? With zu-infinitive: Ich könnte mir vorstellen, da zu leben. Compare: sich (Akk.) vorstellen = to introduce oneself (Darf ich mich vorstellen?).",
+  "table": {
+   "head": [
+    "Form",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich (Dat.) etw. vorstellen",
+     "imagine",
+     "Stell dir vor, du gewinnst eine Million!"
+    ],
+    [
+     "sich vorstellen können, … zu …",
+     "can imagine doing",
+     "Ich kann mir vorstellen, in Japan zu leben."
+    ],
+    [
+     "sich (Akk.) vorstellen",
+     "introduce oneself",
+     "Darf ich mich vorstellen?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Kannst du dir vorstellen, ohne Auto zu leben?",
+   "Ich stelle mir das sehr schön vor.",
+   "Stell dir vor, wir wohnen am Meer!"
+  ],
+  "pitfall": "mir/dir = imagine (dative); mich/dich = introduce (accusative). Ich stelle mir vor … vs. Ich stelle mich vor.",
+  "quick_check": [
+   {
+    "q": "Kannst du ___ vorstellen, in London zu leben?",
+    "a": "dir"
+   },
+   {
+    "q": "Darf ich ___ vorstellen? Ich heiße Anna.",
+    "a": "mich"
+   },
+   {
+    "q": "Stellt ___ vor, ihr gewinnt! (ihr)",
+    "a": "euch"
+   }
+  ],
+  "first_ep": 72
  }
 }
