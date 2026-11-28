@@ -7542,5 +7542,56 @@
    }
   ],
   "first_ep": 142
+ },
+ "zweiteilige_konjunktionen_2": {
+  "title_de": "Zweiteilige Konjunktionen: nicht nur … sondern auch, zwar … aber, je … desto",
+  "title_en": "Two-part conjunctions (part 2)",
+  "level_note": null,
+  "explanation": "nicht nur … sondern auch = not only … but also (like 'und', but stresses the second part). zwar … aber = admittedly … but (the second part limits or contrasts the first). je … desto = the more … the more (two developments depend on each other; always with comparatives; je-clause: verb at the end, desto + comparative + verb). All three can connect single words or whole clauses.",
+  "table": {
+   "head": [
+    "Konjunktion",
+    "Funktion",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "nicht nur … sondern auch",
+     "Aufzählung mit Betonung",
+     "Ein Hund braucht nicht nur Futter, sondern auch Liebe."
+    ],
+    [
+     "zwar … aber",
+     "Einschränkung, Gegensatz",
+     "Ich habe zwar Lust, aber keine Zeit."
+    ],
+    [
+     "je … desto",
+     "zwei Entwicklungen",
+     "Je länger ich nachdenke, desto dümmer finde ich die Idee."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sie spricht nicht nur Deutsch, sondern auch Japanisch.",
+   "Die Wohnung ist zwar klein, aber gemütlich.",
+   "Je mehr ich übe, desto besser werde ich."
+  ],
+  "pitfall": "zwar is never alone – it always needs aber. After desto: comparative + verb (desto besser werde ich).",
+  "quick_check": [
+   {
+    "q": "Ich habe Lust, aber keine Zeit. → zwar …",
+    "a": "Ich habe zwar Lust, aber keine Zeit."
+   },
+   {
+    "q": "Futter und Liebe → nicht nur …",
+    "a": "nicht nur Futter, sondern auch Liebe"
+   },
+   {
+    "q": "Je länger …, desto … (dumm)",
+    "a": "dümmer"
+   }
+  ],
+  "first_ep": 143
  }
 }
