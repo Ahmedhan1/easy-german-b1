@@ -3080,5 +3080,61 @@
    }
   ],
   "first_ep": 38
+ },
+ "hoefliche_bitten_konj2": {
+  "title_de": "Höfliche Bitten am Telefon: Könnten Sie …? Ich möchte gerne …",
+  "title_en": "Polite requests on the phone: Konjunktiv II and möchte",
+  "level_note": null,
+  "explanation": "On the phone, polite forms are essential. Requests: Können Sie …? (polite) → Könnten Sie …? (more polite) → Würden Sie bitte …? Wishes: Ich möchte gerne … / Ich hätte gern … / Könnte ich …? Offers by the other side: Darf ich Ihnen …? Wenn Sie …, können Sie … The verb at the end in könnten-questions: Könnten Sie das bitte noch einmal wiederholen?",
+  "table": {
+   "head": [
+    "Funktion",
+    "höflich",
+    "sehr höflich"
+   ],
+   "rows": [
+    [
+     "Bitte",
+     "Können Sie langsam sprechen?",
+     "Könnten Sie bitte langsamer sprechen?"
+    ],
+    [
+     "Wunsch",
+     "Ich möchte einen Termin.",
+     "Ich möchte gerne einen Termin vereinbaren."
+    ],
+    [
+     "Erlaubnis",
+     "Kann ich …?",
+     "Könnte ich auch noch …?"
+    ],
+    [
+     "Angebot",
+     "Soll ich …?",
+     "Darf ich Ihnen …?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Könnten Sie mich bitte zurückrufen?",
+   "Ich hätte gern einen Termin am Montag.",
+   "Würden Sie mir bitte Ihre Nummer geben?"
+  ],
+  "pitfall": "On the phone, polite phrases are more important than face to face. Avoid the imperative alone (*Wiederholen Sie!*) – add bitte and use the Konjunktiv II: Könnten Sie das bitte wiederholen?",
+  "quick_check": [
+   {
+    "q": "___ Sie das bitte wiederholen? (können, Konj. II)",
+    "a": "Könnten"
+   },
+   {
+    "q": "Ich ___ gerne einen Termin vereinbaren. (mögen)",
+    "a": "möchte"
+   },
+   {
+    "q": "___ ich Ihnen die Kosten zurückerstatten?",
+    "a": "Darf"
+   }
+  ],
+  "first_ep": 39
  }
 }
