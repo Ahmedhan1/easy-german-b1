@@ -5902,5 +5902,71 @@
    }
   ],
   "first_ep": 83
+ },
+ "stellen_praefixe": {
+  "title_de": "stellen mit Präfixen",
+  "title_en": "stellen with prefixes",
+  "level_note": null,
+  "explanation": "The verb stellen combines with many prefixes. Separable (stressed prefix): hinstellen, abstellen, wegstellen, aufstellen, anstellen, ausstellen, vorstellen, zusammenstellen, darstellen, nachstellen, durchstellen, sich unterstellen, sich anstellen. Inseparable: bestellen (no ge- in the participle: bestellt), verstellen, herstellen (separable: hergestellt). Reflexive meanings change: sich vorstellen (introduce oneself), sich anstellen (queue / make a fuss), sich unterstellen (take shelter).",
+  "table": {
+   "head": [
+    "Verb",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "vorstellen",
+     "introduce / imagine",
+     "Ich stelle mich vor."
+    ],
+    [
+     "anstellen",
+     "switch on / employ",
+     "Ich stelle das Radio an."
+    ],
+    [
+     "sich anstellen",
+     "queue / make a fuss",
+     "Stell dich nicht so an!"
+    ],
+    [
+     "abstellen",
+     "put down / park",
+     "Stell das Fahrrad hier ab."
+    ],
+    [
+     "bestellen",
+     "order",
+     "Ich bestelle eine Pizza."
+    ],
+    [
+     "durchstellen",
+     "put through (phone)",
+     "Ich stelle Sie durch."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Kannst du den Fernseher ausstellen?",
+   "Ich stelle mich an der Kasse an.",
+   "Einen Moment, ich stelle Sie durch."
+  ],
+  "pitfall": "Separable: Ich stelle das Radio an. – Ich habe das Radio angestellt. Inseparable: Ich bestelle. – Ich habe bestellt.",
+  "quick_check": [
+   {
+    "q": "Ich ___ das Radio an. (stellen)",
+    "a": "stelle"
+   },
+   {
+    "q": "Ich habe zwei Pizzen ___. (bestellen)",
+    "a": "bestellt"
+   },
+   {
+    "q": "Er soll sich nicht so ___! (anstellen)",
+    "a": "anstellen"
+   }
+  ],
+  "first_ep": 84
  }
 }
