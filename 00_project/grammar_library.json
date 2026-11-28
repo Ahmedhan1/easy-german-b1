@@ -5134,5 +5134,66 @@
    }
   ],
   "first_ep": 69
+ },
+ "schimpfen_verben": {
+  "title_de": "Verben rund ums Schimpfen",
+  "title_en": "Verbs about swearing and complaining",
+  "level_note": null,
+  "explanation": "fluchen = to use swear words (Er flucht oft). schimpfen = to swear or scold: schimpfen über + Akk. (über das Wetter), schimpfen mit + Dat. (mit den Kindern = to tell off), schimpfen auf + Akk. (on someone, behind their back). sich beschweren über + Akk. = to complain officially. sich streiten mit + Dat. = to argue. sauer sein auf + Akk. = to be angry with. Question words: Worüber? Mit wem? Auf wen?",
+  "table": {
+   "head": [
+    "Verb",
+    "Präposition",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "schimpfen",
+     "über + Akk.",
+     "Sie schimpft über den Zug."
+    ],
+    [
+     "schimpfen",
+     "mit + Dat.",
+     "Der Vater schimpft mit dem Kind."
+    ],
+    [
+     "sich beschweren",
+     "über + Akk.",
+     "Wir beschweren uns über den Lärm."
+    ],
+    [
+     "sich streiten",
+     "mit + Dat.",
+     "Ich streite mich mit meinem Bruder."
+    ],
+    [
+     "sauer sein",
+     "auf + Akk.",
+     "Bist du sauer auf mich?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Die Kunden beschweren sich über die Wartezeit.",
+   "Meine Mutter hat mit mir geschimpft.",
+   "Worüber streitet ihr euch?"
+  ],
+  "pitfall": "schimpfen auf Ukrainisch = to swear in Ukrainian (language: auf + Sprache). schimpfen auf jemanden = to badmouth someone.",
+  "quick_check": [
+   {
+    "q": "Wir beschweren uns ___ den Lärm.",
+    "a": "über"
+   },
+   {
+    "q": "Der Lehrer schimpft ___ den Schülern.",
+    "a": "mit"
+   },
+   {
+    "q": "Bist du sauer ___ mich?",
+    "a": "auf"
+   }
+  ],
+  "first_ep": 70
  }
 }
