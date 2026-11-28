@@ -7993,5 +7993,56 @@
    }
   ],
   "first_ep": 153
+ },
+ "meinung_skepsis": {
+  "title_de": "Meinung und Skepsis ausdrücken",
+  "title_en": "Expressing opinion and scepticism",
+  "level_note": null,
+  "explanation": "Strong no: Nee, auf gar keinen Fall. / Ich halte das für Quatsch. Sceptical: Ich bin da (recht) skeptisch. / Ich glaube eigentlich nicht so dran. Open: Jeder darf glauben, was er möchte. / Da könnte was dran sein. Positive: Ja, auf jeden Fall. / Ich glaube schon daran.",
+  "table": {
+   "head": [
+    "Haltung",
+    "Redemittel"
+   ],
+   "rows": [
+    [
+     "dagegen",
+     "Auf gar keinen Fall. / Das halte ich für Quatsch."
+    ],
+    [
+     "skeptisch",
+     "Ich bin da skeptisch. / Ich glaube nicht so dran."
+    ],
+    [
+     "neutral",
+     "Jeder darf glauben, was er möchte."
+    ],
+    [
+     "dafür",
+     "Da ist bestimmt was dran. / Ja, auf jeden Fall."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich halte Horoskope für Unterhaltung.",
+   "Vielleicht ist da etwas dran.",
+   "Ich glaube schon daran, aber nicht zu hundert Prozent."
+  ],
+  "pitfall": "Use 'daran' (dran) for things: Ich glaube daran. For people: Ich glaube an dich.",
+  "quick_check": [
+   {
+    "q": "Stark dagegen?",
+    "a": "Auf gar keinen Fall!"
+   },
+   {
+    "q": "„Ich glaube nicht an Horoskope“ – kürzer?",
+    "a": "Ich glaube nicht daran / dran."
+   },
+   {
+    "q": "Neutrale Meinung?",
+    "a": "Jeder darf glauben, was er möchte."
+   }
+  ],
+  "first_ep": 156
  }
 }
