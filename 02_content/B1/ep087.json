@@ -1,0 +1,1803 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 87,
+ "video_id": "ZqObBG-NYPI",
+ "video_title": "How to learn a new language? (with Luca Lampariello) | Easy German 138",
+ "duration_s": 527,
+ "title_de": "Wie lernt man eine Sprache?",
+ "title_en": "How to learn a new language",
+ "hook": "Polyglot Luca Lampariello, who speaks 13 languages, asks Berliners how they learn foreign languages: living abroad, sticky notes on the window, conjugating verbs 'like at school', chatting with people, a private teacher – and Luca reveals his own method: translating texts back and forth.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über Lernmethoden sprechen.",
+   "en": "I can talk about learning methods."
+  },
+  {
+   "de": "Ich kann sagen, wie man etwas am besten lernt.",
+   "en": "I can say how best to learn something."
+  },
+  {
+   "de": "Ich kann meine Sprachlernpläne beschreiben.",
+   "en": "I can describe my language plans."
+  },
+  {
+   "de": "Ich kann Schule und Selbststudium vergleichen.",
+   "en": "I can compare school and self-study."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Lernmethoden vergleichen",
+   "Pläne äußern",
+   "Tipps geben"
+  ],
+  "wortschatz": [
+   "Sprachen",
+   "Lernen",
+   "Kommunikation"
+  ],
+  "grammatik": [
+   "um … zu lernen",
+   "am besten, das Wichtigste",
+   "Ich habe vor, … zu …"
+  ],
+  "aussprache": [
+   "Sprachnamen und Nationalitäten"
+  ],
+  "landeskunde": "Sprachenlernen nach der Schule: Volkshochschule",
+  "film": "How to learn a new language? (with Luca Lampariello)"
+ },
+ "meet_episode": {
+  "intro": "The Italian polyglot Luca Lampariello, who has developed his own methods for learning languages, visits Easy German in Berlin and asks people how they learn foreign languages.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Luca",
+    "role": "guest, polyglot"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "How do you learn new words?",
+   "Is school or self-study better?",
+   "Which language would you like to learn next?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How many languages does Luca speak?",
+     "options": [
+      "13",
+      "5",
+      "20"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is Luca's mother tongue?",
+     "options": [
+      "Italian",
+      "German",
+      "Spanish"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which method do many people recommend?",
+     "options": [
+      "Speaking with people / living abroad",
+      "Only reading grammar",
+      "Watching TV only"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Which language would Person 2 like to learn?",
+     "options": [
+      "BKS (Bosnian/Croatian/Serbian)",
+      "Chinese",
+      "Swedish"
+     ],
+     "answer": 0,
+     "t": 107
+    },
+    {
+     "q": "What does Person 3 suggest?",
+     "options": [
+      "Sticky notes on things at home",
+      "Watching films",
+      "A language app"
+     ],
+     "answer": 0,
+     "t": 119
+    },
+    {
+     "q": "What does Person 8 think about school lessons?",
+     "options": [
+      "They are a bit badly structured",
+      "They are perfect",
+      "They are too short"
+     ],
+     "answer": 0,
+     "t": 273
+    },
+    {
+     "q": "What was Luca's first method for German?",
+     "options": [
+      "Translating texts back and forth",
+      "Watching TV",
+      "Singing songs"
+     ],
+     "answer": 0,
+     "t": 333
+    },
+    {
+     "q": "Why is Person 10 learning Arabic?",
+     "options": [
+      "She wants to study Arabic studies",
+      "For holidays",
+      "Her family is Arab"
+     ],
+     "answer": 0,
+     "t": 421
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, liebe Leute, und herzlich willkommen zurück bei Easy German! Diese Woche sind wir frisch, ganz frisch wieder hier in Berlin auf der Straße, und bei uns ist Luca. Hallo, Luca!"
+  },
+  {
+   "id": "s002",
+   "t": 10,
+   "speaker": "Luca",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 10,
+   "speaker": "Cari",
+   "text": "Luca ist ein sehr bekannter Polyglott, das kann man sagen, und sein Blog heißt „The Polyglot Dream“. Luca, wie viele Sprachen sprichst du?"
+  },
+  {
+   "id": "s004",
+   "t": 21,
+   "speaker": "Luca",
+   "text": "13."
+  },
+  {
+   "id": "s005",
+   "t": 22,
+   "speaker": "Cari",
+   "text": "Verrückte Sache! Wir haben heute schon einige Sprachen gehört von ihm, und er spricht wirklich alle Sprachen fließend, das ist das Krasse dabei. Welche Sprachen sprichst du? Kannst du die ganz schnell aufzählen?"
+  },
+  {
+   "id": "s006",
+   "t": 32,
+   "speaker": "Luca",
+   "text": "Ja. Meine Muttersprache ist Italienisch. Dann spreche ich Englisch, Französisch, Deutsch, Spanisch, Holländisch, Schwedisch, Russisch, Portugiesisch, Chinesisch – oder „Chinesisch“, sagt man in Deutschland –, Japanisch, Polnisch, und ich lerne auch Ungarisch. Ich würde überhaupt nicht sagen, dass ich die Sprache fließend kann, aber ich kann die Sprache schon benutzen."
+  },
+  {
+   "id": "s007",
+   "t": 56,
+   "speaker": "Cari",
+   "text": "Dein Deutsch ist auf jeden Fall ziemlich gut. Und Luca hat einige Methoden. Also seine Spezialität ist wirklich, Methoden zu entwickeln und Methoden auch zu testen, um Sprachen zu lernen. Und das werden wir jetzt hier auf der Straße heute mal fragen: Wie lernen Menschen eine Fremdsprache? Welche Methoden benutzen sie? Wir gehen mal los. Los geht's!"
+  },
+  {
+   "id": "s008",
+   "t": 79,
+   "speaker": "Luca",
+   "text": "Sprechen Sie andere Sprachen?"
+  },
+  {
+   "id": "s009",
+   "t": 81,
+   "speaker": "Person 1",
+   "text": "Ja, Französisch und Englisch."
+  },
+  {
+   "id": "s010",
+   "t": 83,
+   "speaker": "Luca",
+   "text": "Mit welchen Methoden haben Sie das gelernt?"
+  },
+  {
+   "id": "s011",
+   "t": 88,
+   "speaker": "Person 1",
+   "text": "Meine Frau ist Französin.",
+   "flag": "unclear",
+   "note": "A joke before the answer omitted"
+  },
+  {
+   "id": "s012",
+   "t": 90,
+   "speaker": "Luca",
+   "text": "Ach so!"
+  },
+  {
+   "id": "s013",
+   "t": 93,
+   "speaker": "Luca",
+   "text": "Sprichst du auch andere Fremdsprachen?"
+  },
+  {
+   "id": "s014",
+   "t": 95,
+   "speaker": "Person 2",
+   "text": "Ja, halt die klassischen, die man in der Schule lernt: Englisch, Französisch habe ich gelernt, und Spanisch."
+  },
+  {
+   "id": "s015",
+   "t": 102,
+   "speaker": "Luca",
+   "text": "Hast du vor, auch andere Fremdsprachen zu lernen, oder ist es schon genug?"
+  },
+  {
+   "id": "s016",
+   "t": 107,
+   "speaker": "Person 2",
+   "text": "Ich würde total gerne BKS lernen, aber ich habe noch nie die Zeit gefunden."
+  },
+  {
+   "id": "s017",
+   "t": 112,
+   "speaker": "Luca",
+   "text": "Wie lernt man am besten eine Fremdsprache?"
+  },
+  {
+   "id": "s018",
+   "t": 119,
+   "speaker": "Person 3",
+   "text": "Im Ausland zu leben. Also hier will ich mein Deutsch verbessern, deswegen bin ich hier. Dann kann man die Umgangssprache lernen. Und eigentlich immer so viele Wörter auswendig lernen, wie man kann. Und vielleicht irgendwelche Post-its zum Beispiel ans Fenster kleben, was „Fenster“ auf der Sprache bedeutet, die du lernen möchtest.",
+   "flag": "unclear",
+   "note": "Non-native speaker; lightly smoothed"
+  },
+  {
+   "id": "s019",
+   "t": 143,
+   "speaker": "Luca",
+   "text": "Hast du das schon gemacht? Deine ganze Wohnung ist mit gelben Post-its?"
+  },
+  {
+   "id": "s020",
+   "t": 147,
+   "speaker": "Luca",
+   "text": "Und falls du die Zeit findest: Würdest du in eine Schule gehen, oder würdest du dir die Sprache ganz selbst beibringen?"
+  },
+  {
+   "id": "s021",
+   "t": 154,
+   "speaker": "Person 4",
+   "text": "Am liebsten würde ich in ein Land gehen, wo diese Sprache gesprochen wird, weil ich glaube, dass es am allereinfachsten ist, im direkten Kontakt mit Menschen im Alltag Sprachen zu lernen."
+  },
+  {
+   "id": "s022",
+   "t": 165,
+   "speaker": "Person 5",
+   "text": "Ich glaube, die Hauptsache ist, dass man motiviert ist. Das ist das Wichtigste."
+  },
+  {
+   "id": "s023",
+   "t": 171,
+   "speaker": "Person 6",
+   "text": "Ich glaube, das Allerwichtigste ist, dass man einfach spricht. Also ich glaube, es könnte sogar schneller gehen, wenn man einfach jetzt in irgendein Land reist, wo man überhaupt keine Ahnung hat, wie die Sprache funktioniert, und einfach dort mit den Leuten in Kontakt tritt. Es geht wahrscheinlich schneller, als wenn man sich zu Hause mit dem Vokabelheft hinsetzt, würde ich mal vermuten."
+  },
+  {
+   "id": "s024",
+   "t": 195,
+   "speaker": "Cari",
+   "text": "Wir haben gerade zwei Easy-German-Zuschauer getroffen, und Luca hat sofort losgeredet, auf Chinesisch. Und Koreanisch sprichst du auch?"
+  },
+  {
+   "id": "s025",
+   "t": 201,
+   "speaker": "Luca",
+   "text": "Nein, Japanisch, aber Koreanisch nein, leider nicht."
+  },
+  {
+   "id": "s026",
+   "t": 204,
+   "speaker": "Cari",
+   "text": "Kannst ja nicht alles, ne?"
+  },
+  {
+   "id": "s027",
+   "t": 207,
+   "speaker": "Luca",
+   "text": "Und hast du eine bestimmte Methode, die du noch benutzt, oder einfach nur zuhören und sprechen?"
+  },
+  {
+   "id": "s028",
+   "t": 216,
+   "speaker": "Person 7",
+   "text": "Zuhören und sprechen, aber auch die Verben konjugieren."
+  },
+  {
+   "id": "s029",
+   "t": 221,
+   "speaker": "Luca",
+   "text": "Verben konjugieren?"
+  },
+  {
+   "id": "s030",
+   "t": 221,
+   "speaker": "Person 7",
+   "text": "Ja, so richtig wie in der Schule: Ich bin, du bist, er ist. Und dann alles, was man lernt, im Alltag benutzen."
+  },
+  {
+   "id": "s031",
+   "t": 232,
+   "speaker": "Cari",
+   "text": "Luca, du hast ja eben die Leute gefragt, ob sie in eine Schule gehen würden oder ob sie daran glauben, dass sie selber Sprachen lernen. Woran glaubst du denn?"
+  },
+  {
+   "id": "s032",
+   "t": 245,
+   "speaker": "Luca",
+   "text": "Weil ich glaube, dass die beste Weise, eine Sprache zu lernen, ist, sich selbst die Sprache beizubringen, deswegen frage ich die ganze Zeit. Du kannst auf jeden Fall in eine Schule gehen, aber ich glaube, es kann auch schneller gehen, wenn du dir selbst die Sprache beibringst."
+  },
+  {
+   "id": "s033",
+   "t": 263,
+   "speaker": "Cari",
+   "text": "Du warst nie in einer Schule?"
+  },
+  {
+   "id": "s034",
+   "t": 268,
+   "speaker": "Luca",
+   "text": "Um eine Fremdsprache zu lernen? Nein."
+  },
+  {
+   "id": "s035",
+   "t": 273,
+   "speaker": "Person 8",
+   "text": "Ich habe in der Schule Englisch und Latein gelernt, und es war nicht so, dass es mich so begeistert hat. Ich glaube, dass der Sprachunterricht in der Schule schon einfach ein bisschen falsch aufgebaut ist, oder schwierig zu machen ist. Weil, glaube ich, das Wichtigste ist, die Sprache zu sprechen und vielleicht auch einfach Erfahrungen zu sammeln in dem Land, wo die Sprache die Muttersprache ist. Die Sprache in Kommunikation zu sprechen und nicht aus dem Lehrbuch."
+  },
+  {
+   "id": "s036",
+   "t": 312,
+   "speaker": "Cari",
+   "text": "Du hast ja 13 Sprachen erfolgreich selber gelernt. Da frage ich mich natürlich: Wie hast du das gemacht? Und du hast ja auch selber Methoden entwickelt. Kannst du mal so ein Beispiel sagen, so einen Insider-Tipp von Luca?"
+  },
+  {
+   "id": "s037",
+   "t": 333,
+   "speaker": "Luca",
+   "text": "Also, das erste Mal, dass ich mir eine Fremdsprache selbst beigebracht habe, das war mit Deutsch. Und ich wusste nicht, wie ich die Grammatik lernen sollte, und dann habe ich einfach gedacht: Okay, es muss eine Methode geben. Und dann habe ich diese Methode gefunden: Das ist eine Übersetzung."
+  },
+  {
+   "id": "s038",
+   "t": 351,
+   "speaker": "Luca",
+   "text": "Also, ich übersetze zum Beispiel, um Deutsch zu lernen, Texte aus dem Deutschen ins Italienische und danach aus dem Italienischen ins Deutsche. Und das hat mir dabei geholfen, die Sprache zu entwickeln. Das heißt, nicht mit den Leuten zu reden, sondern die Strukturen der Sprache zu lernen, zu erwerben. Und danach habe ich natürlich auch im Laufe der Zeit die Sprache benutzt, um mit den Leuten zu reden."
+  },
+  {
+   "id": "s039",
+   "t": 374,
+   "speaker": "Person 9",
+   "text": "Ich glaube, die beste Methode, um eine Sprache zu lernen, ist, mit Leuten zu quatschen."
+  },
+  {
+   "id": "s040",
+   "t": 379,
+   "speaker": "Cari",
+   "text": "Mit Leuten zu reden. Aber das klingt ganz einfach."
+  },
+  {
+   "id": "s041",
+   "t": 382,
+   "speaker": "Person 9",
+   "text": "Ja, es ist einfach, wenn man eine Sprache schon ein bisschen spricht."
+  },
+  {
+   "id": "s042",
+   "t": 388,
+   "speaker": "Person 10",
+   "text": "Also, ich habe eine Freundin, die lernt selbstständig Koreanisch und Chinesisch. Chinesisch in der Schule, glaube ich, und Koreanisch bringt sie sich noch selber bei. Und ich mache jetzt meinen Arabisch-Sprachkurs bei einer Privatlehrerin, und das ist natürlich super."
+  },
+  {
+   "id": "s043",
+   "t": 399,
+   "speaker": "Person 10",
+   "text": "Also ich finde, es ist schon wichtig, wenn man jemanden hat, der Muttersprachler ist, der einem das genauso beibringen kann, wie man das auch wirklich nutzt."
+  },
+  {
+   "id": "s044",
+   "t": 408,
+   "speaker": "Luca",
+   "text": "Und Arabisch lernst du seit …?"
+  },
+  {
+   "id": "s045",
+   "t": 418,
+   "speaker": "Person 10",
+   "text": "Seit Oktober."
+  },
+  {
+   "id": "s046",
+   "t": 419,
+   "speaker": "Luca",
+   "text": "Warum?"
+  },
+  {
+   "id": "s047",
+   "t": 421,
+   "speaker": "Person 10",
+   "text": "Na ja, ich möchte halt ganz gerne Arabistik studieren, und deswegen mache ich das."
+  },
+  {
+   "id": "s048",
+   "t": 427,
+   "speaker": "Luca",
+   "text": "Hast du vor, andere Fremdsprachen zu lernen? Vielleicht Italienisch?"
+  },
+  {
+   "id": "s049",
+   "t": 429,
+   "speaker": "Person 11",
+   "text": "Mein Papa ist Italiener, aber ich kann es leider nicht."
+  },
+  {
+   "id": "s050",
+   "t": 434,
+   "speaker": "Luca",
+   "text": "Du bist schon in Italien gewesen?"
+  },
+  {
+   "id": "s051",
+   "t": 436,
+   "speaker": "Person 11",
+   "text": "Ja, ja, klar."
+  },
+  {
+   "id": "s052",
+   "t": 437,
+   "speaker": "Luca",
+   "text": "Und du glaubst, um Italienisch zu lernen, solltest du in eine Schule gehen, oder kannst du dir einfach die Sprache beibringen?"
+  },
+  {
+   "id": "s053",
+   "t": 447,
+   "speaker": "Person 11",
+   "text": "Ich glaube, wenn man dort lebt, ist es leichter. Einfach in Italien zu wohnen."
+  },
+  {
+   "id": "s054",
+   "t": 454,
+   "speaker": "Luca",
+   "text": "Und wo würdest du in Italien wohnen?"
+  },
+  {
+   "id": "s055",
+   "t": 458,
+   "speaker": "Person 11",
+   "text": "Venedig. Da wohnt meine Oma."
+  },
+  {
+   "id": "s056",
+   "t": 459,
+   "speaker": "Luca",
+   "text": "Wow, eine tolle Stadt!"
+  },
+  {
+   "id": "s057",
+   "t": 462,
+   "speaker": "Cari",
+   "text": "So, das war's, liebe Leute, mit unserer Episode heute mit Luca hier auf der Straße in Berlin. Luca, wir haben uns total gefreut, dass du dabei warst. Das war super cool. Wann kommst du denn wieder nach Berlin?"
+  },
+  {
+   "id": "s058",
+   "t": 473,
+   "speaker": "Luca",
+   "text": "In drei Wochen."
+  },
+  {
+   "id": "s059",
+   "t": 474,
+   "speaker": "Cari",
+   "text": "Cool, dann müssen wir uns noch mal treffen."
+  },
+  {
+   "id": "s060",
+   "t": 476,
+   "speaker": "Luca",
+   "text": "Natürlich."
+  },
+  {
+   "id": "s061",
+   "t": 480,
+   "speaker": "Cari",
+   "text": "Wenn ihr mal gucken wollt, wie Luca wirklich lernt, dann guckt ihr einfach mal auf seinem Blog vorbei, und dort könnt ihr vielleicht noch ein paar Tipps lernen, wie man zumindest eine Sprache lernen kann. Kann ja nicht jeder 13 Sprachen lernen."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 500,
+   "asr": "Patreon support plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:20–08:47) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Berlin episode with polyglot Luca Lampariello as guest. Auto-generated captions of fair quality; non-native passages lightly smoothed.",
+   "confidence": "medium"
+  },
+  {
+   "t": 86,
+   "asr": "horizontal Entschuldigung einfach",
+   "edited": "(omitted)",
+   "reason": "Suggestive joke omitted",
+   "confidence": "medium"
+  },
+  {
+   "t": 186,
+   "asr": "mitm bokabelheft hinsetzt würde ich mal vermn",
+   "edited": "mit dem Vokabelheft hinsetzt, würde ich mal vermuten",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 219,
+   "asr": "werben konjugieren",
+   "edited": "Verben konjugieren",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 312,
+   "asr": "und jetzt reicht 12 12 ja viel weniger",
+   "edited": "(omitted)",
+   "reason": "Unclear joke",
+   "confidence": "low"
+  },
+  {
+   "t": 369,
+   "asr": "um mit den Leuten zu rinnen",
+   "edited": "um mit den Leuten zu reden",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 453,
+   "asr": "wenedig",
+   "edited": "Venedig",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 476,
+   "asr": "in D Wochen",
+   "edited": "In drei Wochen",
+   "reason": "ASR; number unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 482,
+   "asr": "the polyglotdream.com",
+   "edited": "(omitted)",
+   "reason": "Website address omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Polyglott",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Polyglotten",
+   "en": "polyglot",
+   "level": "extra",
+   "group": "Sprachen",
+   "example_video": {
+    "text": "Luca ist ein sehr bekannter Polyglott",
+    "t": 10
+   },
+   "example_new": "Ein Polyglott spricht viele Sprachen.",
+   "note": "n-Deklination"
+  },
+  {
+   "id": "v02",
+   "de": "aufzählen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to list, to enumerate",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Kannst du die ganz schnell aufzählen?",
+    "t": 22
+   },
+   "example_new": "Zählen Sie drei Beispiele auf.",
+   "forms": "zählt auf – hat aufgezählt"
+  },
+  {
+   "id": "v03",
+   "de": "entwickeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to develop",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Methoden zu entwickeln",
+    "t": 56
+   },
+   "example_new": "Sie hat eine neue App entwickelt.",
+   "forms": "entwickelt – hat entwickelt",
+   "note": "die Entwicklung"
+  },
+  {
+   "id": "v04",
+   "de": "Methode",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Methoden",
+   "en": "method",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Mit welchen Methoden haben Sie das gelernt?",
+    "t": 83
+   },
+   "example_new": "Welche Methode funktioniert für dich?"
+  },
+  {
+   "id": "v05",
+   "de": "Fremdsprache",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Fremdsprachen",
+   "en": "foreign language",
+   "level": "core",
+   "group": "Sprachen",
+   "example_video": {
+    "text": "Wie lernen Menschen eine Fremdsprache?",
+    "t": 56
+   },
+   "example_new": "Englisch ist meine erste Fremdsprache."
+  },
+  {
+   "id": "v06",
+   "de": "vorhaben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to plan, to intend",
+   "level": "core",
+   "group": "Pläne",
+   "example_video": {
+    "text": "Hast du vor, auch andere Fremdsprachen zu lernen",
+    "t": 102
+   },
+   "example_new": "Ich habe vor, Spanisch zu lernen.",
+   "forms": "hat vor – hat vorgehabt",
+   "note": "Recycled from chapter 65"
+  },
+  {
+   "id": "v07",
+   "de": "Umgangssprache",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "colloquial language",
+   "level": "core",
+   "group": "Sprachen",
+   "example_video": {
+    "text": "Dann kann man die Umgangssprache lernen.",
+    "t": 119
+   },
+   "example_new": "Im Kurs lernen wir keine Umgangssprache."
+  },
+  {
+   "id": "v08",
+   "de": "auswendig lernen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to learn by heart",
+   "level": "expression",
+   "group": "Lernen",
+   "example_video": {
+    "text": "so viele Wörter auswendig lernen, wie man kann",
+    "t": 119
+   },
+   "example_new": "Ich lerne das Gedicht auswendig."
+  },
+  {
+   "id": "v09",
+   "de": "kleben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to stick, to glue",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "irgendwelche Post-its zum Beispiel ans Fenster kleben",
+    "t": 119
+   },
+   "example_new": "Klebe den Zettel an die Tür.",
+   "forms": "klebt – hat geklebt"
+  },
+  {
+   "id": "v10",
+   "de": "sich etwas beibringen",
+   "pos": "Verb, reflexiv, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to teach oneself something",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "oder würdest du dir die Sprache ganz selbst beibringen?",
+    "t": 147
+   },
+   "example_new": "Ich habe mir Gitarre selbst beigebracht.",
+   "forms": "bringt sich bei – hat sich beigebracht"
+  },
+  {
+   "id": "v11",
+   "de": "Hauptsache",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hauptsachen",
+   "en": "the main thing",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ich glaube, die Hauptsache ist, dass man motiviert ist.",
+    "t": 165
+   },
+   "example_new": "Hauptsache, du bist glücklich.",
+   "note": "Recycled from chapter 72"
+  },
+  {
+   "id": "v12",
+   "de": "in Kontakt treten mit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get in touch with",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und einfach dort mit den Leuten in Kontakt tritt",
+    "t": 171
+   },
+   "example_new": "Bitte treten Sie mit uns in Kontakt."
+  },
+  {
+   "id": "v13",
+   "de": "Vokabelheft",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Vokabelhefte",
+   "en": "vocabulary notebook",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "als wenn man sich zu Hause mit dem Vokabelheft hinsetzt",
+    "t": 171
+   },
+   "example_new": "Ich schreibe neue Wörter in mein Vokabelheft."
+  },
+  {
+   "id": "v14",
+   "de": "vermuten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to suppose, to guess",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "würde ich mal vermuten",
+    "t": 171
+   },
+   "example_new": "Ich vermute, er kommt später.",
+   "forms": "vermutet – hat vermutet",
+   "note": "die Vermutung"
+  },
+  {
+   "id": "v15",
+   "de": "losreden",
+   "pos": "Verb, trennbar (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to start talking",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und Luca hat sofort losgeredet, auf Chinesisch",
+    "t": 195
+   },
+   "example_new": "Sie hat sofort losgeredet.",
+   "forms": "redet los – hat losgeredet"
+  },
+  {
+   "id": "v16",
+   "de": "begeistern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to inspire, to fill with enthusiasm",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "es war nicht so, dass es mich so begeistert hat",
+    "t": 273
+   },
+   "example_new": "Das Buch hat mich begeistert.",
+   "forms": "begeistert – hat begeistert",
+   "note": "begeistert sein von"
+  },
+  {
+   "id": "v17",
+   "de": "aufbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to structure, to build",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "schon einfach ein bisschen falsch aufgebaut ist",
+    "t": 273
+   },
+   "example_new": "Der Kurs ist gut aufgebaut.",
+   "forms": "baut auf – hat aufgebaut"
+  },
+  {
+   "id": "v18",
+   "de": "Erfahrungen sammeln",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to gain experience",
+   "level": "expression",
+   "group": "Lernen",
+   "example_video": {
+    "text": "und vielleicht auch einfach Erfahrungen zu sammeln in dem Land",
+    "t": 273
+   },
+   "example_new": "Im Praktikum sammle ich Erfahrungen."
+  },
+  {
+   "id": "v19",
+   "de": "Lehrbuch",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lehrbücher",
+   "en": "textbook",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "und nicht aus dem Lehrbuch",
+    "t": 273
+   },
+   "example_new": "Im Lehrbuch gibt es viele Übungen."
+  },
+  {
+   "id": "v20",
+   "de": "übersetzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to translate",
+   "level": "core",
+   "group": "Sprachen",
+   "example_video": {
+    "text": "Texte aus dem Deutschen ins Italienische",
+    "t": 351
+   },
+   "example_new": "Kannst du mir das übersetzen?",
+   "forms": "übersetzt – hat übersetzt",
+   "note": "die Übersetzung"
+  },
+  {
+   "id": "v21",
+   "de": "Struktur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Strukturen",
+   "en": "structure",
+   "level": "core",
+   "group": "Grammatik",
+   "example_video": {
+    "text": "die Strukturen der Sprache zu lernen",
+    "t": 351
+   },
+   "example_new": "Die Struktur des Satzes ist kompliziert."
+  },
+  {
+   "id": "v22",
+   "de": "erwerben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to acquire",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "die Strukturen der Sprache zu lernen, zu erwerben",
+    "t": 351
+   },
+   "example_new": "Kinder erwerben Sprachen schnell.",
+   "forms": "erwirbt – hat erworben",
+   "note": "der Spracherwerb"
+  },
+  {
+   "id": "v23",
+   "de": "im Laufe der Zeit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "over time",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "im Laufe der Zeit die Sprache benutzt",
+    "t": 351
+   },
+   "example_new": "Im Laufe der Zeit wird es leichter."
+  },
+  {
+   "id": "v24",
+   "de": "quatschen",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to chat, to natter",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "mit Leuten zu quatschen",
+    "t": 374
+   },
+   "example_new": "Wir haben stundenlang gequatscht.",
+   "forms": "quatscht – hat gequatscht"
+  },
+  {
+   "id": "v25",
+   "de": "selbstständig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "independent(ly)",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "die lernt selbstständig Koreanisch",
+    "t": 388
+   },
+   "example_new": "Sie arbeitet sehr selbstständig."
+  },
+  {
+   "id": "v26",
+   "de": "Privatlehrerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Privatlehrerinnen",
+   "en": "private tutor (f)",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "bei einer Privatlehrerin",
+    "t": 388
+   },
+   "example_new": "Meine Privatlehrerin kommt zweimal pro Woche."
+  },
+  {
+   "id": "v27",
+   "de": "Muttersprachler",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Muttersprachler",
+   "en": "native speaker",
+   "level": "core",
+   "group": "Sprachen",
+   "example_video": {
+    "text": "der Muttersprachler ist",
+    "t": 399
+   },
+   "example_new": "Ich übe mit einem Muttersprachler.",
+   "note": "die Muttersprachlerin"
+  },
+  {
+   "id": "v28",
+   "de": "Arabistik",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "Arabic studies",
+   "level": "extra",
+   "group": "Studium",
+   "example_video": {
+    "text": "ich möchte halt ganz gerne Arabistik studieren",
+    "t": 421
+   },
+   "example_new": "Sie studiert Arabistik in Leipzig."
+  }
+ ],
+ "vocab_map": {
+  "title": "Sprachen lernen",
+  "groups": [
+   {
+    "label": "Sprachen",
+    "items": [
+     "der Polyglott",
+     "die Fremdsprache",
+     "die Umgangssprache",
+     "der Muttersprachler",
+     "übersetzen",
+     "die Struktur",
+     "die Arabistik"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "die Methode",
+     "entwickeln",
+     "auswendig lernen",
+     "kleben",
+     "sich etwas beibringen",
+     "das Vokabelheft",
+     "aufbauen",
+     "Erfahrungen sammeln",
+     "das Lehrbuch",
+     "erwerben",
+     "selbstständig",
+     "die Privatlehrerin"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "aufzählen",
+     "in Kontakt treten mit",
+     "losreden",
+     "quatschen"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "vorhaben",
+     "die Hauptsache",
+     "vermuten",
+     "begeistern",
+     "im Laufe der Zeit"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Review: um die Sprache zu lernen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? Learning strategies are often described with um … zu: Ich mache X, um Y zu lernen.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich übersetze Texte, um die Grammatik zu verstehen.",
+    "Er lebt im Ausland, um die Sprache zu lernen.",
+    "Ich klebe Zettel an die Möbel, um Wörter zu lernen."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "um Sprachen zu lernen",
+     "t": 56
+    },
+    {
+     "text": "um Deutsch zu lernen",
+     "t": 351
+    },
+    {
+     "text": "um mit den Leuten zu reden",
+     "t": 351
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "am besten, am einfachsten – Superlativ als Prädikat",
+   "title_en": "Superlative after the verb: am besten",
+   "level_note": null,
+   "explanation": "After sein, gehen, lernen etc. the superlative takes the form am …sten: Wie lernt man am besten? Es ist am allereinfachsten, im Ausland zu lernen. Before a noun: der/die/das …ste: die beste Methode, das Wichtigste (noun). Intensify with aller-: am allereinfachsten, das Allerwichtigste. Irregular: gut – besser – am besten, viel – mehr – am meisten, gern – lieber – am liebsten.",
+   "table": {
+    "head": [
+     "Grundform",
+     "am …sten",
+     "der/die/das …ste"
+    ],
+    "rows": [
+     [
+      "gut",
+      "am besten",
+      "die beste Methode"
+     ],
+     [
+      "einfach",
+      "am einfachsten",
+      "der einfachste Weg"
+     ],
+     [
+      "wichtig",
+      "am wichtigsten",
+      "das Wichtigste"
+     ],
+     [
+      "gern",
+      "am liebsten",
+      "–"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wie lernt man am besten eine Fremdsprache?",
+     "t": 112
+    },
+    {
+     "text": "dass es am allereinfachsten ist, im direkten Kontakt mit Menschen im Alltag Sprachen zu lernen",
+     "t": 154
+    },
+    {
+     "text": "Das ist das Wichtigste.",
+     "t": 165
+    }
+   ],
+   "examples_new": [
+    "Am besten lernt man mit Muttersprachlern.",
+    "Die beste Methode ist für mich das Übersetzen.",
+    "Am liebsten würde ich in Italien wohnen."
+   ],
+   "pitfall": "am + -sten after the verb; der/die/das + -ste before a noun or as a noun (das Wichtigste).",
+   "quick_check": [
+    {
+     "q": "Wie lernt man am ___? (gut)",
+     "a": "besten"
+    },
+    {
+     "q": "Das ist die ___ Methode. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ würde ich in Venedig wohnen. (gern)",
+     "a": "liebsten"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "Review: Ich habe vor, … zu lernen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. vorhaben, … zu; Das Wichtigste ist, … zu; separable: beizubringen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe vor, Arabisch zu lernen.",
+    "Es ist wichtig, viel zu sprechen.",
+    "Ich versuche, mir Japanisch beizubringen."
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Hast du vor, auch andere Fremdsprachen zu lernen",
+     "t": 102
+    },
+    {
+     "text": "das Wichtigste ist, die Sprache zu sprechen",
+     "t": 273
+    },
+    {
+     "text": "sich selbst die Sprache beizubringen",
+     "t": 245
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Sprachnamen und Nationalitäten",
+  "explanation": "Language names: Italienisch, Holländisch, Schwedisch, Russisch, Portugiesisch, Chinesisch, Japanisch, Polnisch, Ungarisch. In southern Germany and Austria, 'Chinesisch' is often pronounced with [k]: [kiˈneːzɪʃ]; in the north with the ich-sound [çiˈneːzɪʃ] – that is the joke Luca makes. Stress is usually before -isch.",
+  "items": [
+   {
+    "de": "Chinesisch",
+    "note": "[çiˈneːzɪʃ] / [kiˈneːzɪʃ]"
+   },
+   {
+    "de": "Portugiesisch",
+    "note": "por-tu-GIE-sisch"
+   },
+   {
+    "de": "Holländisch",
+    "note": "HOL-län-disch"
+   },
+   {
+    "de": "Ungarisch",
+    "note": "UN-ga-risch"
+   }
+  ],
+  "task": "Zählen Sie auf: „Ich spreche Deutsch, Englisch und ein bisschen Chinesisch, und ich habe vor, Ungarisch zu lernen.“"
+ },
+ "real_life": [
+  {
+   "title": "Im Sprachcafé",
+   "context": "Zwei Lernende tauschen Methoden. / Two learners swap methods.",
+   "lines": [
+    {
+     "speaker": "Mina",
+     "text": "Wie lernst du eigentlich am besten neue Wörter?"
+    },
+    {
+     "speaker": "Erik",
+     "text": "Ich klebe Post-its an alle Möbel. Und du?"
+    },
+    {
+     "speaker": "Mina",
+     "text": "Ich übersetze kurze Texte hin und her – so lerne ich die Strukturen."
+    },
+    {
+     "speaker": "Erik",
+     "text": "Interessant! Aber das Wichtigste ist, glaube ich, mit Leuten zu quatschen."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Stimmt. Deshalb sind wir ja hier!"
+    }
+   ]
+  },
+  {
+   "title": "Pläne",
+   "context": "Zwei Freundinnen. / Two friends.",
+   "lines": [
+    {
+     "speaker": "Ella",
+     "text": "Hast du vor, noch eine Sprache zu lernen?"
+    },
+    {
+     "speaker": "Rosa",
+     "text": "Ja, Italienisch. Mein Vater ist Italiener, aber ich kann es leider nicht."
+    },
+    {
+     "speaker": "Ella",
+     "text": "Willst du in eine Schule gehen oder dir die Sprache selbst beibringen?"
+    },
+    {
+     "speaker": "Rosa",
+     "text": "Am liebsten würde ich ein halbes Jahr in Italien leben. Das ist am einfachsten."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Fremdsprache",
+     "foreign language"
+    ],
+    [
+     "auswendig lernen",
+     "to learn by heart"
+    ],
+    [
+     "übersetzen",
+     "to translate"
+    ],
+    [
+     "sich beibringen",
+     "to teach oneself"
+    ],
+    [
+     "das Lehrbuch",
+     "textbook"
+    ],
+    [
+     "quatschen",
+     "to chat"
+    ],
+    [
+     "erwerben",
+     "to acquire"
+    ],
+    [
+     "der Muttersprachler",
+     "native speaker"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Methoden",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie hat Person 1 Französisch gelernt?",
+     "options": [
+      "Seine Frau ist Französin.",
+      "In der Schule.",
+      "Mit einer App."
+     ],
+     "answer": 0,
+     "explain": "„Meine Frau ist Französin.“",
+     "t": 88
+    },
+    {
+     "q": "Was ist laut Person 5 die Hauptsache?",
+     "options": [
+      "motiviert sein",
+      "viel Geld",
+      "ein gutes Buch"
+     ],
+     "answer": 0,
+     "explain": "„… dass man motiviert ist.“",
+     "t": 165
+    },
+    {
+     "q": "Was ist für Person 6 das Allerwichtigste?",
+     "options": [
+      "einfach sprechen",
+      "Grammatik",
+      "Vokabeln"
+     ],
+     "answer": 0,
+     "explain": "„… dass man einfach spricht.“",
+     "t": 171
+    },
+    {
+     "q": "Wo würde Person 11 in Italien wohnen?",
+     "options": [
+      "in Venedig",
+      "in Rom",
+      "in Mailand"
+     ],
+     "answer": 0,
+     "explain": "„Venedig. Da wohnt meine Oma.“",
+     "t": 458
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Luca spricht auch Koreanisch.",
+     "answer": false,
+     "explain": "„… Koreanisch nein, leider nicht.“",
+     "t": 201
+    },
+    {
+     "q": "Person 7 konjugiert Verben wie in der Schule.",
+     "answer": true,
+     "explain": "„Ich bin, du bist, er ist.“",
+     "t": 221
+    },
+    {
+     "q": "Luca war für Fremdsprachen oft in einer Sprachschule.",
+     "answer": false,
+     "explain": "„Nein.“",
+     "t": 268
+    },
+    {
+     "q": "Person 10 lernt Arabisch seit Oktober.",
+     "answer": true,
+     "explain": "„Seit Oktober.“",
+     "t": 418
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Superlativ",
+   "instruction_de": "Ergänzen Sie am besten, am liebsten, beste oder Wichtigste.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wie lernt man am ___ eine Fremdsprache? (gut)",
+     "answers": [
+      "besten"
+     ],
+     "explain": "am + -sten."
+    },
+    {
+     "q": "Das ist das ___. (wichtig)",
+     "answers": [
+      "Wichtigste"
+     ],
+     "explain": "das + -ste (Nomen)."
+    },
+    {
+     "q": "Die ___ Methode ist das Übersetzen. (gut)",
+     "answers": [
+      "beste"
+     ],
+     "explain": "die beste."
+    },
+    {
+     "q": "Am ___ würde ich in ein Land gehen. (gern)",
+     "answers": [
+      "liebsten"
+     ],
+     "explain": "gern – lieber – am liebsten."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie um oder zu.",
+   "instruction_en": "Fill in um or zu.",
+   "items": [
+    {
+     "q": "Ich übersetze Texte, ___ Deutsch zu lernen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "Zweck."
+    },
+    {
+     "q": "… um mit den Leuten ___ reden.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Ich lebe hier, ___ mein Deutsch zu verbessern.",
+     "answers": [
+      "um"
+     ],
+     "explain": "Zweck."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Pläne",
+   "instruction_de": "Ergänzen Sie vor, zu oder beizubringen.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Hast du ___, andere Sprachen zu lernen?",
+     "answers": [
+      "vor"
+     ],
+     "explain": "vorhaben."
+    },
+    {
+     "q": "Ich habe vor, Ungarisch ___ lernen.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Ich versuche, mir Koreanisch ___. (beibringen)",
+     "answers": [
+      "beizubringen"
+     ],
+     "explain": "bei-zu-bringen."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "am besten",
+      "Wie",
+      "eine Fremdsprache?",
+      "lernt man"
+     ],
+     "answer": "Wie lernt man am besten eine Fremdsprache?",
+     "alt": []
+    },
+    {
+     "words": [
+      "selbst beigebracht.",
+      "Ich",
+      "mir",
+      "Deutsch",
+      "habe"
+     ],
+     "answer": "Ich habe mir Deutsch selbst beigebracht.",
+     "alt": []
+    },
+    {
+     "words": [
+      "motiviert ist.",
+      "Die Hauptsache ist,",
+      "dass man"
+     ],
+     "answer": "Die Hauptsache ist, dass man motiviert ist.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ins Italienische.",
+      "Ich",
+      "Texte",
+      "übersetze"
+     ],
+     "answer": "Ich übersetze Texte ins Italienische.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Luca hat sofort losgeredet.“",
+     "options": [
+      "Er hat sofort angefangen zu sprechen.",
+      "Er ist weggegangen.",
+      "Er hat geschwiegen."
+     ],
+     "answer": 0,
+     "explain": "losreden = anfangen zu sprechen.",
+     "t": 195
+    },
+    {
+     "q": "„mit Leuten in Kontakt treten“",
+     "options": [
+      "Kontakt aufnehmen",
+      "auf Leute treten",
+      "Leute vermeiden"
+     ],
+     "answer": 0,
+     "explain": "= Kontakt aufnehmen.",
+     "t": 171
+    },
+    {
+     "q": "„Strukturen erwerben“",
+     "options": [
+      "Strukturen lernen und beherrschen",
+      "Strukturen kaufen",
+      "Strukturen vergessen"
+     ],
+     "answer": 0,
+     "explain": "erwerben = sich aneignen.",
+     "t": 351
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Lernmethode",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie lernen Sie Deutsch am besten? Welche Methoden funktionieren für Sie, welche nicht? Was haben Sie als Nächstes vor?",
+   "instruction_en": "Write 80–100 words about your learning method.",
+   "items": [
+    {
+     "q": "Methoden – was funktioniert – Pläne"
+    }
+   ],
+   "model": "Ich lerne Deutsch seit zwei Jahren, und inzwischen weiß ich, wie ich am besten lerne. Wörter auswendig lernen funktioniert für mich nicht so gut, aber ich klebe Post-its an Möbel und Türen – so sehe ich die Wörter jeden Tag. Am wichtigsten ist für mich aber, mit Muttersprachlern zu quatschen. Deshalb gehe ich einmal pro Woche in ein Sprachcafé. Die Grammatik lerne ich mit einem Lehrbuch, und manchmal übersetze ich kurze Texte hin und her, wie Luca. Als Nächstes habe ich vor, ein Praktikum in Deutschland zu machen, um mehr Erfahrungen zu sammeln."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Methoden-Ranking: Sammeln Sie in der Gruppe Lernmethoden und bringen Sie sie in eine Reihenfolge – von „am besten“ bis „am wenigsten hilfreich“. / Rank methods.",
+  "prep": [
+   "Welche Methoden kennst du?",
+   "Was funktioniert für dich am besten?",
+   "Schule oder selbst?"
+  ],
+  "starters": [
+   "Am besten lernt man …",
+   "Die Hauptsache ist, dass …",
+   "Ich habe mir … selbst beigebracht.",
+   "Ich habe vor, … zu lernen.",
+   "Das Wichtigste ist, … zu …"
+  ],
+  "checklist": [
+   "I used am besten / das Wichtigste.",
+   "I used um … zu.",
+   "I compared school and self-study.",
+   "I named my plans."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "gut – besser – ?",
+    "a": "am besten"
+   },
+   {
+    "q": "Ich habe ___, Arabisch zu lernen.",
+    "a": "vor"
+   },
+   {
+    "q": "Was ist ein Polyglott?",
+    "a": "jemand, der viele Sprachen spricht"
+   },
+   {
+    "q": "Was bedeutet „auswendig lernen“?",
+    "a": "so lernen, dass man es ohne Text weiß"
+   },
+   {
+    "q": "Infinitiv mit zu von „beibringen“?",
+    "a": "beizubringen"
+   },
+   {
+    "q": "Lucas Methode?",
+    "a": "Texte hin und her übersetzen"
+   }
+  ],
+  "can_do": [
+   "I can talk about methods.",
+   "I can use am besten.",
+   "I can describe language plans.",
+   "I can compare school and self-study."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie lernen Sie am besten neue Wörter?",
+   "Würden Sie lieber in eine Schule gehen oder selbst lernen? Warum?",
+   "Welche Sprache haben Sie als Nächstes vor zu lernen?",
+   "Was ist für Sie das Wichtigste beim Sprachenlernen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Sprachenlernen nach der Schule: Volkshochschule",
+  "text": "Germany has around 850 Volkshochschulen (VHS) – adult education centres run by towns and districts. They offer affordable courses in dozens of languages, from English and Spanish to Arabic, Chinese and Bosnian/Croatian/Serbian (BKS), as well as German as a foreign language and integration courses. Many universities have language centres for students, and in big cities you can find language cafés and tandem programmes where native speakers and learners meet for free. Self-taught learners – like the polyglot Luca – combine such conversation practice with their own methods."
+ }
+}
