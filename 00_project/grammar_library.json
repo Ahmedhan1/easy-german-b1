@@ -8914,5 +8914,50 @@
    }
   ],
   "first_ep": 189
+ },
+ "absagen_redemittel": {
+  "title_de": "Höflich Nein sagen",
+  "title_en": "Saying no politely",
+  "level_note": null,
+  "explanation": "A polite 'no' usually has three parts: (1) thanks or appreciation, (2) a short reason or 'leider', (3) an alternative. Konjunktiv II (würde, könnte, wäre) makes it softer. Very direct forms ('Nein.', 'Geht nicht.') are acceptable among friends or colleagues, but can sound rude to strangers.",
+  "table": [
+   [
+    "Teil",
+    "Redemittel"
+   ],
+   [
+    "Dank",
+    "Danke für die Einladung! / Sehr gerne, aber …"
+   ],
+   [
+    "Grund",
+    "Leider kann ich nicht. / Gerade passt es mir nicht. / Ich habe schon einen Termin."
+   ],
+   [
+    "Alternative",
+    "Wie wäre es nächste Woche? / Lass uns das verschieben. / Vielleicht ein andermal."
+   ],
+   [
+    "direkt",
+    "Nein. / Geht nicht. / Ich habe keine Lust."
+   ]
+  ],
+  "examples_new": [
+   "Danke, aber heute schaffe ich es leider nicht.",
+   "Das klingt toll, aber ich habe schon etwas vor. Wie wäre es am Samstag?",
+   "Ich würde gern helfen, aber ich habe gerade keine Kapazitäten."
+  ],
+  "pitfall": "'Ich kann nicht' is not always enough – in German, a brief honest reason is appreciated more than a long excuse.",
+  "quick_check": [
+   [
+    "Make it polite: 'Nein, ich komme nicht.'",
+    "Danke für die Einladung, aber ich kann leider nicht."
+   ],
+   [
+    "Add an alternative: 'Heute passt es nicht.'",
+    "Wie wäre es nächste Woche?"
+   ]
+  ],
+  "first_ep": 203
  }
 }
