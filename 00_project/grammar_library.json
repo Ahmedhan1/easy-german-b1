@@ -8797,5 +8797,61 @@
    }
   ],
   "first_ep": 184
+ },
+ "regionale_woerter_essen": {
+  "title_de": "Regionale Wörter beim Essen",
+  "title_en": "Regional food words",
+  "level_note": null,
+  "explanation": "German food words differ by region and country: Berlin 'Pfannkuchen' = rest of Germany 'Berliner' = Austria/Bavaria 'Krapfen' (a jam doughnut). 'Brezel' in the north, 'Breze' in Bavaria/Austria. 'Brötchen' (north) = 'Semmel' (Bavaria/Austria) = 'Schrippe' (Berlin) = 'Weckle' (Swabia). Austria: 'Powidl' = 'Pflaumenmus' (plum jam), 'Kasnocken' ≈ 'Käsespätzle'. Being aware of these differences helps you order correctly in different regions.",
+  "table": {
+   "head": [
+    "Berlin",
+    "Rest Deutschland",
+    "Bayern/Österreich"
+   ],
+   "rows": [
+    [
+     "Pfannkuchen",
+     "Berliner",
+     "Krapfen"
+    ],
+    [
+     "Schrippe",
+     "Brötchen",
+     "Semmel"
+    ],
+    [
+     "Brezel",
+     "Brezel",
+     "Breze"
+    ],
+    [
+     "Pflaumenmus",
+     "Pflaumenmus",
+     "Powidl"
+    ]
+   ]
+  },
+  "examples_new": [
+   "In München bestelle ich eine Semmel.",
+   "In Wien heißt das Krapfen.",
+   "In Berlin sagt man Schrippe."
+  ],
+  "pitfall": "In other regions 'Pfannkuchen' means pancake – so order carefully!",
+  "quick_check": [
+   {
+    "q": "Berliner Pfannkuchen in Wien?",
+    "a": "Krapfen"
+   },
+   {
+    "q": "Brötchen in Bayern?",
+    "a": "Semmel"
+   },
+   {
+    "q": "Powidl auf Hochdeutsch?",
+    "a": "Pflaumenmus"
+   }
+  ],
+  "first_ep": 185
  }
 }
