@@ -4199,5 +4199,127 @@
    }
   ],
   "first_ep": 53
+ },
+ "wechselpraep_dativ": {
+  "title_de": "Wechselpräpositionen: Wo? → Dativ",
+  "title_en": "Two-way prepositions: Wo? → dative",
+  "level_note": null,
+  "explanation": "Nine prepositions can take the dative or the accusative: in, an, auf, unter, über, vor, hinter, neben, zwischen. When they describe a LOCATION (Wo?), they take the dative: Justina ist in der Kirche / sitzt auf dem Tisch / steht zwischen den Fahrrädern. Contractions: in dem → im, an dem → am. Dative plural nouns get -n: zwischen den Büschen, den Fahrrädern.",
+  "table": {
+   "head": [
+    "Präposition",
+    "Beispiel (Wo? + Dativ)"
+   ],
+   "rows": [
+    [
+     "in",
+     "in der Kirche, im Geschäft"
+    ],
+    [
+     "an",
+     "an der Säule, am Telefon"
+    ],
+    [
+     "auf",
+     "auf dem Tisch, auf der Bank"
+    ],
+    [
+     "unter",
+     "unter dem Tisch, unter der Treppe"
+    ],
+    [
+     "über",
+     "über dem Mülleimer"
+    ],
+    [
+     "vor",
+     "vor dem Motorrad, vor der Tür"
+    ],
+    [
+     "hinter",
+     "hinter dem Schild, hinter der Pflanze"
+    ],
+    [
+     "neben",
+     "neben dem Brunnen, neben dem Bus"
+    ],
+    [
+     "zwischen",
+     "zwischen den Fahrrädern"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das Handy liegt neben dem Laptop.",
+   "Die Katze schläft unter dem Sofa.",
+   "Wir warten vor dem Kino."
+  ],
+  "pitfall": "Wo? (location) → Dativ: Ich bin in der Küche. Wohin? (direction) → Akkusativ: Ich gehe in die Küche. Don't forget the dative plural -n: zwischen den Büschen.",
+  "quick_check": [
+   {
+    "q": "Justina ist in ___ Kirche. (die)",
+    "a": "der"
+   },
+   {
+    "q": "Er sitzt ___ Tisch. (an + dem)",
+    "a": "am"
+   },
+   {
+    "q": "zwischen den Fahrräd___",
+    "a": "ern"
+   }
+  ],
+  "first_ep": 54
+ },
+ "positionsverben": {
+  "title_de": "Liegen/legen, stehen/stellen, sitzen/setzen, hängen",
+  "title_en": "Position verbs: state (Wo? + Dativ) vs. action (Wohin? + Akkusativ)",
+  "level_note": null,
+  "explanation": "German distinguishes position (state, Wo? + Dativ) and putting something somewhere (action, Wohin? + Akkusativ): liegen – legen, stehen – stellen, sitzen – setzen, hängen – hängen. State verbs are strong (liegen, lag, gelegen), action verbs are weak (legen, legte, gelegt). As the video says: it depends whether something stands ON a table (dative) or is put ONTO the table (accusative).",
+  "table": {
+   "head": [
+    "Wo? (Zustand + Dativ)",
+    "Wohin? (Handlung + Akkusativ)"
+   ],
+   "rows": [
+    [
+     "Das Buch liegt auf dem Tisch.",
+     "Ich lege das Buch auf den Tisch."
+    ],
+    [
+     "Die Flasche steht im Schrank.",
+     "Ich stelle die Flasche in den Schrank."
+    ],
+    [
+     "Sie sitzt auf der Bank.",
+     "Sie setzt sich auf die Bank."
+    ],
+    [
+     "Das Bild hängt an der Wand.",
+     "Ich hänge das Bild an die Wand."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Schlüssel liegt auf dem Regal.",
+   "Leg den Schlüssel bitte auf das Regal!",
+   "Wir setzen uns neben den Brunnen."
+  ],
+  "pitfall": "legen, stellen, setzen, hängen (action) always have an object (or a reflexive pronoun: sich setzen). liegen, stehen, sitzen, hängen (state) have no object.",
+  "quick_check": [
+   {
+    "q": "Das Buch ___ auf dem Tisch. (state)",
+    "a": "liegt"
+   },
+   {
+    "q": "Ich ___ das Buch auf den Tisch. (action)",
+    "a": "lege"
+   },
+   {
+    "q": "Sie setzt sich auf ___ Bank. (die, Wohin?)",
+    "a": "die"
+   }
+  ],
+  "first_ep": 54
  }
 }
