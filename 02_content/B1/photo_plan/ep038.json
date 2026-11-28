@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "overwhelmed"
+  },
+  {
+   "id": "v02",
+   "query": "waste separation"
+  },
+  {
+   "id": "v03",
+   "query": "angry"
+  },
+  {
+   "id": "v04",
+   "query": "bin"
+  },
+  {
+   "id": "v05",
+   "query": "recyclable material"
+  },
+  {
+   "id": "v06",
+   "query": "introduce"
+  },
+  {
+   "id": "v07",
+   "query": "cause"
+  },
+  {
+   "id": "v08",
+   "query": "packaging"
+  },
+  {
+   "id": "v09",
+   "query": "can"
+  },
+  {
+   "id": "v10",
+   "query": "dispose of"
+  },
+  {
+   "id": "v11",
+   "query": "lid"
+  },
+  {
+   "id": "v12",
+   "query": "take off home"
+  },
+  {
+   "id": "v13",
+   "query": "make room home"
+  },
+  {
+   "id": "v14",
+   "query": "cardboard"
+  },
+  {
+   "id": "v15",
+   "query": "environmentally friendly"
+  },
+  {
+   "id": "v16",
+   "query": "throw away"
+  },
+  {
+   "id": "v17",
+   "query": "cut / break into small pieces"
+  },
+  {
+   "id": "v18",
+   "query": "peel"
+  },
+  {
+   "id": "v19",
+   "query": "disgusting"
+  },
+  {
+   "id": "v20",
+   "query": "food scraps"
+  },
+  {
+   "id": "v21",
+   "query": "general waste"
+  },
+  {
+   "id": "v22",
+   "query": "collection"
+  },
+  {
+   "id": "v23",
+   "query": "impertinence"
+  },
+  {
+   "id": "v24",
+   "query": "bulky waste"
+  },
+  {
+   "id": "v25",
+   "query": "put down home"
+  },
+  {
+   "id": "v26",
+   "query": "sort"
+  },
+  {
+   "id": "v27",
+   "query": "deposit"
+  },
+  {
+   "id": "v28",
+   "query": "coated"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the courtyard"
+  },
+  {
+   "index": 1,
+   "query": "A customer with lots of bottles"
+  }
+ ],
+ "culture": "recycling bins waste sorting"
+}

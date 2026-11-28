@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "practise"
+  },
+  {
+   "id": "v02",
+   "query": "by profession"
+  },
+  {
+   "id": "v03",
+   "query": "be interested in"
+  },
+  {
+   "id": "v04",
+   "query": "one and a half"
+  },
+  {
+   "id": "v05",
+   "query": "surgeon"
+  },
+  {
+   "id": "v06",
+   "query": "cut open"
+  },
+  {
+   "id": "v07",
+   "query": "pensioner"
+  },
+  {
+   "id": "v08",
+   "query": "repair"
+  },
+  {
+   "id": "v09",
+   "query": "taste"
+  },
+  {
+   "id": "v10",
+   "query": "industry"
+  },
+  {
+   "id": "v11",
+   "query": "creative"
+  },
+  {
+   "id": "v12",
+   "query": "building"
+  },
+  {
+   "id": "v13",
+   "query": "chance"
+  },
+  {
+   "id": "v14",
+   "query": "connections"
+  },
+  {
+   "id": "v15",
+   "query": "temporary helper"
+  },
+  {
+   "id": "v16",
+   "query": "context"
+  },
+  {
+   "id": "v17",
+   "query": "food"
+  },
+  {
+   "id": "v18",
+   "query": "boiling point"
+  },
+  {
+   "id": "v19",
+   "query": "stage"
+  },
+  {
+   "id": "v20",
+   "query": "work towards"
+  },
+  {
+   "id": "v21",
+   "query": "freelance"
+  },
+  {
+   "id": "v22",
+   "query": "overwhelmed"
+  },
+  {
+   "id": "v23",
+   "query": "style of dress"
+  },
+  {
+   "id": "v24",
+   "query": "sloppy"
+  },
+  {
+   "id": "v25",
+   "query": "police officer"
+  },
+  {
+   "id": "v26",
+   "query": "be on patrol"
+  },
+  {
+   "id": "v27",
+   "query": "internship"
+  },
+  {
+   "id": "v28",
+   "query": "work oneself to death"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At a party"
+  },
+  {
+   "index": 1,
+   "query": "A student and a careers adviser"
+  }
+ ],
+ "culture": "craftsman painter work"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "phone call"
+  },
+  {
+   "id": "v02",
+   "query": "let  know"
+  },
+  {
+   "id": "v03",
+   "query": "other person"
+  },
+  {
+   "id": "v04",
+   "query": "adjust to"
+  },
+  {
+   "id": "v05",
+   "query": "repeat"
+  },
+  {
+   "id": "v06",
+   "query": "come across"
+  },
+  {
+   "id": "v07",
+   "query": "make an appointment"
+  },
+  {
+   "id": "v08",
+   "query": "practice"
+  },
+  {
+   "id": "v09",
+   "query": "date of birth"
+  },
+  {
+   "id": "v10",
+   "query": "symptoms"
+  },
+  {
+   "id": "v11",
+   "query": "acute health"
+  },
+  {
+   "id": "v12",
+   "query": "consulting hours"
+  },
+  {
+   "id": "v13",
+   "query": "waiting time"
+  },
+  {
+   "id": "v14",
+   "query": "suit"
+  },
+  {
+   "id": "v15",
+   "query": "flexible"
+  },
+  {
+   "id": "v16",
+   "query": "enter"
+  },
+  {
+   "id": "v17",
+   "query": "complain"
+  },
+  {
+   "id": "v18",
+   "query": "concern"
+  },
+  {
+   "id": "v19",
+   "query": "button"
+  },
+  {
+   "id": "v20",
+   "query": "line"
+  },
+  {
+   "id": "v21",
+   "query": "busy"
+  },
+  {
+   "id": "v22",
+   "query": "connect"
+  },
+  {
+   "id": "v23",
+   "query": "order"
+  },
+  {
+   "id": "v24",
+   "query": "dissatisfied"
+  },
+  {
+   "id": "v25",
+   "query": "inconvenience"
+  },
+  {
+   "id": "v26",
+   "query": "refund"
+  },
+  {
+   "id": "v27",
+   "query": "immediately"
+  },
+  {
+   "id": "v28",
+   "query": "voucher"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A patient calls the doctors practice"
+  },
+  {
+   "index": 1,
+   "query": "A customer calls customer service"
+  }
+ ],
+ "culture": "phone call office smartphone"
+}

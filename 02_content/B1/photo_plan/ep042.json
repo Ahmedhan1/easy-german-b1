@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "confusing"
+  },
+  {
+   "id": "v02",
+   "query": "translate"
+  },
+  {
+   "id": "v03",
+   "query": "difference"
+  },
+  {
+   "id": "v04",
+   "query": "have in common"
+  },
+  {
+   "id": "v05",
+   "query": "conjunction"
+  },
+  {
+   "id": "v06",
+   "query": "part of a sentence"
+  },
+  {
+   "id": "v07",
+   "query": "kind"
+  },
+  {
+   "id": "v08",
+   "query": "equal"
+  },
+  {
+   "id": "v09",
+   "query": "main clause"
+  },
+  {
+   "id": "v10",
+   "query": "sentence structure"
+  },
+  {
+   "id": "v11",
+   "query": "headache"
+  },
+  {
+   "id": "v12",
+   "query": "take out the rubbish"
+  },
+  {
+   "id": "v13",
+   "query": "busy"
+  },
+  {
+   "id": "v14",
+   "query": "introduce"
+  },
+  {
+   "id": "v15",
+   "query": "conjugate"
+  },
+  {
+   "id": "v16",
+   "query": "vacuum home"
+  },
+  {
+   "id": "v17",
+   "query": "work through work"
+  },
+  {
+   "id": "v18",
+   "query": "have planned"
+  },
+  {
+   "id": "v19",
+   "query": "frequent"
+  },
+  {
+   "id": "v20",
+   "query": "spoken / written"
+  },
+  {
+   "id": "v21",
+   "query": "basically"
+  },
+  {
+   "id": "v22",
+   "query": "formal"
+  },
+  {
+   "id": "v23",
+   "query": "scientific"
+  },
+  {
+   "id": "v24",
+   "query": "extremely"
+  },
+  {
+   "id": "v25",
+   "query": "choice"
+  },
+  {
+   "id": "v26",
+   "query": "learn by heart"
+  },
+  {
+   "id": "v27",
+   "query": "suggestion"
+  },
+  {
+   "id": "v28",
+   "query": "certainly"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two flatmates"
+  },
+  {
+   "index": 1,
+   "query": "Declining an invitation"
+  }
+ ],
+ "culture": "conversation people talking"
+}

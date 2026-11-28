@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "extensive"
+  },
+  {
+   "id": "v02",
+   "query": "put together"
+  },
+  {
+   "id": "v03",
+   "query": "explore travel"
+  },
+  {
+   "id": "v04",
+   "query": "connect"
+  },
+  {
+   "id": "v05",
+   "query": "bank"
+  },
+  {
+   "id": "v06",
+   "query": "view"
+  },
+  {
+   "id": "v07",
+   "query": "destroy"
+  },
+  {
+   "id": "v08",
+   "query": "rebuild"
+  },
+  {
+   "id": "v09",
+   "query": "guided tour"
+  },
+  {
+   "id": "v10",
+   "query": "mix-up"
+  },
+  {
+   "id": "v11",
+   "query": "splendour"
+  },
+  {
+   "id": "v12",
+   "query": "important"
+  },
+  {
+   "id": "v13",
+   "query": "collection"
+  },
+  {
+   "id": "v14",
+   "query": "rule"
+  },
+  {
+   "id": "v15",
+   "query": "discover travel"
+  },
+  {
+   "id": "v16",
+   "query": "fire"
+  },
+  {
+   "id": "v17",
+   "query": "popular"
+  },
+  {
+   "id": "v18",
+   "query": "supposedly"
+  },
+  {
+   "id": "v19",
+   "query": "behave"
+  },
+  {
+   "id": "v20",
+   "query": "late-night shop"
+  },
+  {
+   "id": "v21",
+   "query": "imagine something"
+  },
+  {
+   "id": "v22",
+   "query": "frozen to the bone"
+  },
+  {
+   "id": "v23",
+   "query": "warm  up"
+  },
+  {
+   "id": "v24",
+   "query": "landmark"
+  },
+  {
+   "id": "v25",
+   "query": "use"
+  },
+  {
+   "id": "v26",
+   "query": "take place"
+  },
+  {
+   "id": "v27",
+   "query": "ingredient"
+  },
+  {
+   "id": "v28",
+   "query": "end"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tourist asks for tips"
+  },
+  {
+   "index": 1,
+   "query": "Two friends at a mulled wine stand"
+  }
+ ],
+ "culture": "dresden frauenkirche winter"
+}

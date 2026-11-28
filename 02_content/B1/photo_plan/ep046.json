@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "culture shock"
+  },
+  {
+   "id": "v02",
+   "query": "abroad"
+  },
+  {
+   "id": "v03",
+   "query": "context"
+  },
+  {
+   "id": "v04",
+   "query": "icicle"
+  },
+  {
+   "id": "v05",
+   "query": "decide"
+  },
+  {
+   "id": "v06",
+   "query": "speed"
+  },
+  {
+   "id": "v07",
+   "query": "danger"
+  },
+  {
+   "id": "v08",
+   "query": "helpless"
+  },
+  {
+   "id": "v09",
+   "query": "foreign"
+  },
+  {
+   "id": "v10",
+   "query": "expose oneself to something"
+  },
+  {
+   "id": "v11",
+   "query": "violence"
+  },
+  {
+   "id": "v12",
+   "query": "poverty"
+  },
+  {
+   "id": "v13",
+   "query": "surprising"
+  },
+  {
+   "id": "v14",
+   "query": "adapt travel"
+  },
+  {
+   "id": "v15",
+   "query": "customs"
+  },
+  {
+   "id": "v16",
+   "query": "au pair"
+  },
+  {
+   "id": "v17",
+   "query": "in one go"
+  },
+  {
+   "id": "v18",
+   "query": "gruff"
+  },
+  {
+   "id": "v19",
+   "query": "power cut"
+  },
+  {
+   "id": "v20",
+   "query": "inventive"
+  },
+  {
+   "id": "v21",
+   "query": "warm"
+  },
+  {
+   "id": "v22",
+   "query": "reserved"
+  },
+  {
+   "id": "v23",
+   "query": "turn out"
+  },
+  {
+   "id": "v24",
+   "query": "exciting"
+  },
+  {
+   "id": "v25",
+   "query": "enriching"
+  },
+  {
+   "id": "v26",
+   "query": "be able to afford"
+  },
+  {
+   "id": "v27",
+   "query": "be ruined"
+  },
+  {
+   "id": "v28",
+   "query": "admirable"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends meet again"
+  },
+  {
+   "index": 1,
+   "query": "An international student"
+  }
+ ],
+ "culture": "exchange students travel backpack"
+}

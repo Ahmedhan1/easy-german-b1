@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "crazy"
+  },
+  {
+   "id": "v02",
+   "query": "feel"
+  },
+  {
+   "id": "v03",
+   "query": "sunny"
+  },
+  {
+   "id": "v04",
+   "query": "cloud"
+  },
+  {
+   "id": "v05",
+   "query": "snow"
+  },
+  {
+   "id": "v06",
+   "query": "pleasant"
+  },
+  {
+   "id": "v07",
+   "query": "settle"
+  },
+  {
+   "id": "v08",
+   "query": "temperature"
+  },
+  {
+   "id": "v09",
+   "query": "cold"
+  },
+  {
+   "id": "v10",
+   "query": "fresh"
+  },
+  {
+   "id": "v11",
+   "query": "biting"
+  },
+  {
+   "id": "v12",
+   "query": "perfect weather"
+  },
+  {
+   "id": "v13",
+   "query": "sweat"
+  },
+  {
+   "id": "v14",
+   "query": "beach"
+  },
+  {
+   "id": "v15",
+   "query": "light"
+  },
+  {
+   "id": "v16",
+   "query": "different"
+  },
+  {
+   "id": "v17",
+   "query": "climate"
+  },
+  {
+   "id": "v18",
+   "query": "rain"
+  },
+  {
+   "id": "v19",
+   "query": "wind"
+  },
+  {
+   "id": "v20",
+   "query": "autumn"
+  },
+  {
+   "id": "v21",
+   "query": "middle"
+  },
+  {
+   "id": "v22",
+   "query": "be in the way"
+  },
+  {
+   "id": "v23",
+   "query": "it depends"
+  },
+  {
+   "id": "v24",
+   "query": "season"
+  },
+  {
+   "id": "v25",
+   "query": "light"
+  },
+  {
+   "id": "v26",
+   "query": "mixed"
+  },
+  {
+   "id": "v27",
+   "query": "surprised"
+  },
+  {
+   "id": "v28",
+   "query": "expect"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two neighbours at the bus stop"
+  },
+  {
+   "index": 1,
+   "query": "A couple plans a holiday"
+  }
+ ],
+ "culture": "rain umbrella autumn street"
+}

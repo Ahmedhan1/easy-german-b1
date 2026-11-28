@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "genitive"
+  },
+  {
+   "id": "v02",
+   "query": "rare"
+  },
+  {
+   "id": "v03",
+   "query": "whose"
+  },
+  {
+   "id": "v04",
+   "query": "shadow"
+  },
+  {
+   "id": "v05",
+   "query": "gym room"
+  },
+  {
+   "id": "v06",
+   "query": "device"
+  },
+  {
+   "id": "v07",
+   "query": "punchbag"
+  },
+  {
+   "id": "v08",
+   "query": "hit"
+  },
+  {
+   "id": "v09",
+   "query": "side"
+  },
+  {
+   "id": "v10",
+   "query": "weight"
+  },
+  {
+   "id": "v11",
+   "query": "force"
+  },
+  {
+   "id": "v12",
+   "query": "knock over"
+  },
+  {
+   "id": "v13",
+   "query": "common room"
+  },
+  {
+   "id": "v14",
+   "query": "score"
+  },
+  {
+   "id": "v15",
+   "query": "goalkeeper"
+  },
+  {
+   "id": "v16",
+   "query": "goal"
+  },
+  {
+   "id": "v17",
+   "query": "discuss"
+  },
+  {
+   "id": "v18",
+   "query": "tactics"
+  },
+  {
+   "id": "v19",
+   "query": "net"
+  },
+  {
+   "id": "v20",
+   "query": "bunch of keys"
+  },
+  {
+   "id": "v21",
+   "query": "canteen"
+  },
+  {
+   "id": "v22",
+   "query": "team"
+  },
+  {
+   "id": "v23",
+   "query": "training"
+  },
+  {
+   "id": "v24",
+   "query": "entrance"
+  },
+  {
+   "id": "v25",
+   "query": "flag"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At school after PE"
+  },
+  {
+   "index": 1,
+   "query": "Two fans talk"
+  }
+ ],
+ "culture": "old books library"
+}

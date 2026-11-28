@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "bicycle"
+  },
+  {
+   "id": "v02",
+   "query": "repair"
+  },
+  {
+   "id": "v03",
+   "query": "tool"
+  },
+  {
+   "id": "v04",
+   "query": "carry out"
+  },
+  {
+   "id": "v05",
+   "query": "tyre"
+  },
+  {
+   "id": "v06",
+   "query": "light"
+  },
+  {
+   "id": "v07",
+   "query": "bell"
+  },
+  {
+   "id": "v08",
+   "query": "brake"
+  },
+  {
+   "id": "v09",
+   "query": "gears"
+  },
+  {
+   "id": "v10",
+   "query": "frame"
+  },
+  {
+   "id": "v11",
+   "query": "saddle"
+  },
+  {
+   "id": "v12",
+   "query": "luggage rack"
+  },
+  {
+   "id": "v13",
+   "query": "check"
+  },
+  {
+   "id": "v14",
+   "query": "pliers"
+  },
+  {
+   "id": "v15",
+   "query": "adjust"
+  },
+  {
+   "id": "v16",
+   "query": "spanner"
+  },
+  {
+   "id": "v17",
+   "query": "tighten"
+  },
+  {
+   "id": "v18",
+   "query": "fall off"
+  },
+  {
+   "id": "v19",
+   "query": "loosen"
+  },
+  {
+   "id": "v20",
+   "query": "chain"
+  },
+  {
+   "id": "v21",
+   "query": "adjust"
+  },
+  {
+   "id": "v22",
+   "query": "pump up"
+  },
+  {
+   "id": "v23",
+   "query": "be careful"
+  },
+  {
+   "id": "v24",
+   "query": "dangerous"
+  },
+  {
+   "id": "v25",
+   "query": "wobbly"
+  },
+  {
+   "id": "v26",
+   "query": "screw"
+  },
+  {
+   "id": "v27",
+   "query": "air pressure"
+  },
+  {
+   "id": "v28",
+   "query": "flat"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A customer brings his bike"
+  },
+  {
+   "index": 1,
+   "query": "A bike tour"
+  }
+ ],
+ "culture": "bicycle repair workshop"
+}

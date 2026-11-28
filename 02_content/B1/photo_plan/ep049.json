@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "verb stem"
+  },
+  {
+   "id": "v02",
+   "query": "combine"
+  },
+  {
+   "id": "v03",
+   "query": "go back"
+  },
+  {
+   "id": "v04",
+   "query": "go away"
+  },
+  {
+   "id": "v05",
+   "query": "go past"
+  },
+  {
+   "id": "v06",
+   "query": "stairs"
+  },
+  {
+   "id": "v07",
+   "query": "happen"
+  },
+  {
+   "id": "v08",
+   "query": "set"
+  },
+  {
+   "id": "v09",
+   "query": "deal with"
+  },
+  {
+   "id": "v10",
+   "query": "stressed"
+  },
+  {
+   "id": "v11",
+   "query": "rise"
+  },
+  {
+   "id": "v12",
+   "query": "go out"
+  },
+  {
+   "id": "v13",
+   "query": "come on"
+  },
+  {
+   "id": "v14",
+   "query": "go out / in"
+  },
+  {
+   "id": "v15",
+   "query": "usage"
+  },
+  {
+   "id": "v16",
+   "query": "chic evening"
+  },
+  {
+   "id": "v17",
+   "query": "pub"
+  },
+  {
+   "id": "v18",
+   "query": "cheat"
+  },
+  {
+   "id": "v19",
+   "query": "get divorced"
+  },
+  {
+   "id": "v20",
+   "query": "expect"
+  },
+  {
+   "id": "v21",
+   "query": "go along"
+  },
+  {
+   "id": "v22",
+   "query": "set off"
+  },
+  {
+   "id": "v23",
+   "query": "die"
+  },
+  {
+   "id": "v24",
+   "query": "water home"
+  },
+  {
+   "id": "v25",
+   "query": "proceed"
+  },
+  {
+   "id": "v26",
+   "query": "break"
+  },
+  {
+   "id": "v27",
+   "query": "continue"
+  },
+  {
+   "id": "v28",
+   "query": "boredom"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends plan the evening"
+  },
+  {
+   "index": 1,
+   "query": "Flatmates on the phone"
+  }
+ ],
+ "culture": "night out bar friends"
+}

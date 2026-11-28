@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "examine"
+  },
+  {
+   "id": "v02",
+   "query": "get around travel"
+  },
+  {
+   "id": "v03",
+   "query": "confirm"
+  },
+  {
+   "id": "v04",
+   "query": "acquaintance"
+  },
+  {
+   "id": "v05",
+   "query": "stay out of"
+  },
+  {
+   "id": "v06",
+   "query": "tolerant"
+  },
+  {
+   "id": "v07",
+   "query": "refugee"
+  },
+  {
+   "id": "v08",
+   "query": "judge"
+  },
+  {
+   "id": "v09",
+   "query": "grow up"
+  },
+  {
+   "id": "v10",
+   "query": "open-minded"
+  },
+  {
+   "id": "v11",
+   "query": "make friends"
+  },
+  {
+   "id": "v12",
+   "query": "warm-hearted"
+  },
+  {
+   "id": "v13",
+   "query": "raise family"
+  },
+  {
+   "id": "v14",
+   "query": "cause offence"
+  },
+  {
+   "id": "v15",
+   "query": "hit a brick wall"
+  },
+  {
+   "id": "v16",
+   "query": "get talking"
+  },
+  {
+   "id": "v17",
+   "query": "widespread"
+  },
+  {
+   "id": "v18",
+   "query": "find one's way"
+  },
+  {
+   "id": "v19",
+   "query": "astonished"
+  },
+  {
+   "id": "v20",
+   "query": "approach someone"
+  },
+  {
+   "id": "v21",
+   "query": "interfere"
+  },
+  {
+   "id": "v22",
+   "query": "be on first-name terms"
+  },
+  {
+   "id": "v23",
+   "query": "move closer together"
+  },
+  {
+   "id": "v24",
+   "query": "link arms"
+  },
+  {
+   "id": "v25",
+   "query": "disadvantage"
+  },
+  {
+   "id": "v26",
+   "query": "unreliable"
+  },
+  {
+   "id": "v27",
+   "query": "show up"
+  },
+  {
+   "id": "v28",
+   "query": "lively"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A couple looks for a seat"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues at lunch"
+  }
+ ],
+ "culture": "cologne cathedral rhine"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "adopt"
+  },
+  {
+   "id": "v02",
+   "query": "die"
+  },
+  {
+   "id": "v03",
+   "query": "kick the bucket"
+  },
+  {
+   "id": "v04",
+   "query": "experience"
+  },
+  {
+   "id": "v05",
+   "query": "think about"
+  },
+  {
+   "id": "v06",
+   "query": "goal"
+  },
+  {
+   "id": "v07",
+   "query": "skydiving"
+  },
+  {
+   "id": "v08",
+   "query": "driving licence"
+  },
+  {
+   "id": "v09",
+   "query": "self-evident"
+  },
+  {
+   "id": "v10",
+   "query": "trip around the world"
+  },
+  {
+   "id": "v11",
+   "query": "direct"
+  },
+  {
+   "id": "v12",
+   "query": "level"
+  },
+  {
+   "id": "v13",
+   "query": "vocational training"
+  },
+  {
+   "id": "v14",
+   "query": "come true"
+  },
+  {
+   "id": "v15",
+   "query": "occur to"
+  },
+  {
+   "id": "v16",
+   "query": "plan"
+  },
+  {
+   "id": "v17",
+   "query": "admire"
+  },
+  {
+   "id": "v18",
+   "query": "achieve"
+  },
+  {
+   "id": "v19",
+   "query": "location-independent work"
+  },
+  {
+   "id": "v20",
+   "query": "perform"
+  },
+  {
+   "id": "v21",
+   "query": "impairment"
+  },
+  {
+   "id": "v22",
+   "query": "independence"
+  },
+  {
+   "id": "v23",
+   "query": "stand still"
+  },
+  {
+   "id": "v24",
+   "query": "footprint"
+  },
+  {
+   "id": "v25",
+   "query": "arise"
+  },
+  {
+   "id": "v26",
+   "query": "income"
+  },
+  {
+   "id": "v27",
+   "query": "grandchild"
+  },
+  {
+   "id": "v28",
+   "query": "audience"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends on New Years Eve"
+  },
+  {
+   "index": 1,
+   "query": "A father and his son"
+  }
+ ],
+ "culture": "bucket list notebook dreams"
+}

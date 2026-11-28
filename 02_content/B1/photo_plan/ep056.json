@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "make friends"
+  },
+  {
+   "id": "v02",
+   "query": "claim"
+  },
+  {
+   "id": "v03",
+   "query": "staff"
+  },
+  {
+   "id": "v04",
+   "query": "consist of"
+  },
+  {
+   "id": "v05",
+   "query": "accompany"
+  },
+  {
+   "id": "v06",
+   "query": "friends for life"
+  },
+  {
+   "id": "v07",
+   "query": "cultivate a friendship"
+  },
+  {
+   "id": "v08",
+   "query": "term"
+  },
+  {
+   "id": "v09",
+   "query": "devote"
+  },
+  {
+   "id": "v10",
+   "query": "close"
+  },
+  {
+   "id": "v11",
+   "query": "existing"
+  },
+  {
+   "id": "v12",
+   "query": "expectation"
+  },
+  {
+   "id": "v13",
+   "query": "local"
+  },
+  {
+   "id": "v14",
+   "query": "make friends"
+  },
+  {
+   "id": "v15",
+   "query": "usual"
+  },
+  {
+   "id": "v16",
+   "query": "proverb"
+  },
+  {
+   "id": "v17",
+   "query": "distant"
+  },
+  {
+   "id": "v18",
+   "query": "put oneself in someone's position"
+  },
+  {
+   "id": "v19",
+   "query": "public"
+  },
+  {
+   "id": "v20",
+   "query": "make contacts"
+  },
+  {
+   "id": "v21",
+   "query": "hurdle"
+  },
+  {
+   "id": "v22",
+   "query": "desperate"
+  },
+  {
+   "id": "v23",
+   "query": "work out"
+  },
+  {
+   "id": "v24",
+   "query": "connect"
+  },
+  {
+   "id": "v25",
+   "query": "arise"
+  },
+  {
+   "id": "v26",
+   "query": "club"
+  },
+  {
+   "id": "v27",
+   "query": "join evening"
+  },
+  {
+   "id": "v28",
+   "query": "get involved"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A new colleague asks for advice"
+  },
+  {
+   "index": 1,
+   "query": "Two old school friends"
+  }
+ ],
+ "culture": "club members community event"
+}

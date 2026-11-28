@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "stock exchange"
+  },
+  {
+   "id": "v02",
+   "query": "high-rise"
+  },
+  {
+   "id": "v03",
+   "query": "earn money"
+  },
+  {
+   "id": "v04",
+   "query": "gross / net"
+  },
+  {
+   "id": "v05",
+   "query": "salary"
+  },
+  {
+   "id": "v06",
+   "query": "self-employed work"
+  },
+  {
+   "id": "v07",
+   "query": "contract"
+  },
+  {
+   "id": "v08",
+   "query": "six-figure money"
+  },
+  {
+   "id": "v09",
+   "query": "sales"
+  },
+  {
+   "id": "v10",
+   "query": "manage money"
+  },
+  {
+   "id": "v11",
+   "query": "estimate"
+  },
+  {
+   "id": "v12",
+   "query": "on average money"
+  },
+  {
+   "id": "v13",
+   "query": "reveal"
+  },
+  {
+   "id": "v14",
+   "query": "taboo"
+  },
+  {
+   "id": "v15",
+   "query": "freelancer"
+  },
+  {
+   "id": "v16",
+   "query": "employ work"
+  },
+  {
+   "id": "v17",
+   "query": "envy"
+  },
+  {
+   "id": "v18",
+   "query": "recognise"
+  },
+  {
+   "id": "v19",
+   "query": "pay rise"
+  },
+  {
+   "id": "v20",
+   "query": "keep to oneself"
+  },
+  {
+   "id": "v21",
+   "query": "be ashamed"
+  },
+  {
+   "id": "v22",
+   "query": "justified"
+  },
+  {
+   "id": "v23",
+   "query": "average income"
+  },
+  {
+   "id": "v24",
+   "query": "demand"
+  },
+  {
+   "id": "v25",
+   "query": "surrounding area"
+  },
+  {
+   "id": "v26",
+   "query": "care for the elderly"
+  },
+  {
+   "id": "v27",
+   "query": "advise against"
+  },
+  {
+   "id": "v28",
+   "query": "not to begrudge"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "An employee talks to her boss"
+  },
+  {
+   "index": 1,
+   "query": "Two friends after a job change"
+  }
+ ],
+ "culture": "frankfurt skyline business"
+}

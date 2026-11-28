@@ -8,7 +8,14 @@ CULT = {2: "apprentice workshop vocational training", 3: "kindergarten children 
  7: "therapy session psychologist talking", 8: "germany village market people", 9: "singer guitar stage concert", 10: "youth hostel backpackers", 11: "volunteers helping community",
  12: "fairy tale book castle", 13: "university clock lecture", 14: "office team meeting desk", 15: "berlin apartment building courtyard", 18: "apartment building quiet night windows",
  19: "berlin street kiosk", 20: "high school students exam", 21: "town hall office registration", 22: "ice train germany station", 23: "data privacy laptop lock",
- 24: "evening relaxing sofa reading", 25: "graduation students celebration"}
+ 24: "evening relaxing sofa reading", 25: "graduation students celebration",
+ 26: "berlin moving boxes new apartment", 27: "cologne cathedral rhine", 28: "rain umbrella autumn street", 29: "sports club running group park", 30: "dresden frauenkirche winter",
+ 31: "apartment keys landlord", 32: "rhine river promenade city", 33: "berlin street art graffiti", 35: "cash coins wallet payment", 36: "students writing notebook",
+ 37: "frankfurt skyline business", 38: "recycling bins waste sorting", 39: "phone call office smartphone", 40: "friends laughing cafe", 41: "handshake polite greeting",
+ 42: "conversation people talking", 43: "home office laptop window", 44: "supermarket shelf food packages", 45: "bicycle repair workshop", 46: "exchange students travel backpack",
+ 48: "shared flat kitchen roommates", 49: "night out bar friends", 50: "old books library", 51: "bratwurst grill", 52: "farmers market vegetables stall",
+ 53: "dictionary learning language", 54: "city map directions street", 55: "bucket list notebook dreams", 56: "club members community event", 57: "minimalist room simple",
+ 58: "bread bakery loaves", 59: "travel suitcase holiday", 60: "craftsman painter work", 61: "german flag crowd", 62: "doner kebab shop"}
 GH = {"Bahn": "train", "Reisen": "travel", "Daten": "internet", "Geld": "money", "Freizeit": "evening", "Familie": "family", "Arbeit": "work", "Haushalt": "home", "Gesundheit": "health", "Natur": "nature"}
 def gloss(en):
     g = re.sub(r"\(.*?\)", "", en).split(";")[0].split(",")[0].strip()

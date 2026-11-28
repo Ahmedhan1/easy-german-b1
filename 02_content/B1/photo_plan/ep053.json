@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "irregular"
+  },
+  {
+   "id": "v02",
+   "query": "divide into"
+  },
+  {
+   "id": "v03",
+   "query": "offer"
+  },
+  {
+   "id": "v04",
+   "query": "chewing gum"
+  },
+  {
+   "id": "v05",
+   "query": "bend"
+  },
+  {
+   "id": "v06",
+   "query": "chain"
+  },
+  {
+   "id": "v07",
+   "query": "fly"
+  },
+  {
+   "id": "v08",
+   "query": "flow"
+  },
+  {
+   "id": "v09",
+   "query": "be cold"
+  },
+  {
+   "id": "v10",
+   "query": "crawl"
+  },
+  {
+   "id": "v11",
+   "query": "shoot"
+  },
+  {
+   "id": "v12",
+   "query": "smell"
+  },
+  {
+   "id": "v13",
+   "query": "flower"
+  },
+  {
+   "id": "v14",
+   "query": "push"
+  },
+  {
+   "id": "v15",
+   "query": "pull"
+  },
+  {
+   "id": "v16",
+   "query": "close"
+  },
+  {
+   "id": "v17",
+   "query": "weigh"
+  },
+  {
+   "id": "v18",
+   "query": "rubbish bag"
+  },
+  {
+   "id": "v19",
+   "query": "lose"
+  },
+  {
+   "id": "v20",
+   "query": "water"
+  },
+  {
+   "id": "v21",
+   "query": "enjoy"
+  },
+  {
+   "id": "v22",
+   "query": "problem"
+  },
+  {
+   "id": "v23",
+   "query": "group"
+  },
+  {
+   "id": "v24",
+   "query": "door"
+  },
+  {
+   "id": "v25",
+   "query": "key"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues on Monday"
+  },
+  {
+   "index": 1,
+   "query": "A couple after the weekend"
+  }
+ ],
+ "culture": "dictionary learning language"
+}

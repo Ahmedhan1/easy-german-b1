@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "reasonably"
+  },
+  {
+   "id": "v02",
+   "query": "material"
+  },
+  {
+   "id": "v03",
+   "query": "component"
+  },
+  {
+   "id": "v04",
+   "query": "essential"
+  },
+  {
+   "id": "v05",
+   "query": "health"
+  },
+  {
+   "id": "v06",
+   "query": "balanced"
+  },
+  {
+   "id": "v07",
+   "query": "self-confidence"
+  },
+  {
+   "id": "v08",
+   "query": "surround oneself with"
+  },
+  {
+   "id": "v09",
+   "query": "rub off on"
+  },
+  {
+   "id": "v10",
+   "query": "infect"
+  },
+  {
+   "id": "v11",
+   "query": "object"
+  },
+  {
+   "id": "v12",
+   "query": "survive"
+  },
+  {
+   "id": "v13",
+   "query": "deliberate"
+  },
+  {
+   "id": "v14",
+   "query": "coincidence"
+  },
+  {
+   "id": "v15",
+   "query": "do without"
+  },
+  {
+   "id": "v16",
+   "query": "stove"
+  },
+  {
+   "id": "v17",
+   "query": "cutlery"
+  },
+  {
+   "id": "v18",
+   "query": "spice"
+  },
+  {
+   "id": "v19",
+   "query": "fridge"
+  },
+  {
+   "id": "v20",
+   "query": "food"
+  },
+  {
+   "id": "v21",
+   "query": "bowl"
+  },
+  {
+   "id": "v22",
+   "query": "electric razor"
+  },
+  {
+   "id": "v23",
+   "query": "washbasin"
+  },
+  {
+   "id": "v24",
+   "query": "towel"
+  },
+  {
+   "id": "v25",
+   "query": "comfortable"
+  },
+  {
+   "id": "v26",
+   "query": "bed linen"
+  },
+  {
+   "id": "v27",
+   "query": "requirement"
+  },
+  {
+   "id": "v28",
+   "query": "meaning"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A mother and her son plan"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues on a break"
+  }
+ ],
+ "culture": "minimalist room simple"
+}

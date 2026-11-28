@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "host"
+  },
+  {
+   "id": "v02",
+   "query": "decide on"
+  },
+  {
+   "id": "v03",
+   "query": "formulate"
+  },
+  {
+   "id": "v04",
+   "query": "reason"
+  },
+  {
+   "id": "v05",
+   "query": "tasty"
+  },
+  {
+   "id": "v06",
+   "query": "be difficult"
+  },
+  {
+   "id": "v07",
+   "query": "varied"
+  },
+  {
+   "id": "v08",
+   "query": "healthy health"
+  },
+  {
+   "id": "v09",
+   "query": "in the long run"
+  },
+  {
+   "id": "v10",
+   "query": "alternative"
+  },
+  {
+   "id": "v11",
+   "query": "leave travel"
+  },
+  {
+   "id": "v12",
+   "query": "advantage"
+  },
+  {
+   "id": "v13",
+   "query": "come to appreciate"
+  },
+  {
+   "id": "v14",
+   "query": "change"
+  },
+  {
+   "id": "v15",
+   "query": "breathtaking travel"
+  },
+  {
+   "id": "v16",
+   "query": "body"
+  },
+  {
+   "id": "v17",
+   "query": "trapped"
+  },
+  {
+   "id": "v18",
+   "query": "confine"
+  },
+  {
+   "id": "v19",
+   "query": "freedom"
+  },
+  {
+   "id": "v20",
+   "query": "break"
+  },
+  {
+   "id": "v21",
+   "query": "dive evening"
+  },
+  {
+   "id": "v22",
+   "query": "breathe"
+  },
+  {
+   "id": "v23",
+   "query": "beauty"
+  },
+  {
+   "id": "v24",
+   "query": "ugly"
+  },
+  {
+   "id": "v25",
+   "query": "harm"
+  },
+  {
+   "id": "v26",
+   "query": "put very bluntly"
+  },
+  {
+   "id": "v27",
+   "query": "chance"
+  },
+  {
+   "id": "v28",
+   "query": "society"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Friends at a game night"
+  },
+  {
+   "index": 1,
+   "query": "A couple talks about the future"
+  }
+ ],
+ "culture": "bread bakery loaves"
+}

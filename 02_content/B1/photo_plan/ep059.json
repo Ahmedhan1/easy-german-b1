@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "rainy"
+  },
+  {
+   "id": "v02",
+   "query": "motivated"
+  },
+  {
+   "id": "v03",
+   "query": "dream trip"
+  },
+  {
+   "id": "v04",
+   "query": "painting"
+  },
+  {
+   "id": "v05",
+   "query": "architecture"
+  },
+  {
+   "id": "v06",
+   "query": "widespread"
+  },
+  {
+   "id": "v07",
+   "query": "solitude"
+  },
+  {
+   "id": "v08",
+   "query": "long-distance hiking trail"
+  },
+  {
+   "id": "v09",
+   "query": "hut"
+  },
+  {
+   "id": "v10",
+   "query": "have in mind"
+  },
+  {
+   "id": "v11",
+   "query": "off the cuff"
+  },
+  {
+   "id": "v12",
+   "query": "relaxed"
+  },
+  {
+   "id": "v13",
+   "query": "state"
+  },
+  {
+   "id": "v14",
+   "query": "unique"
+  },
+  {
+   "id": "v15",
+   "query": "go on holiday"
+  },
+  {
+   "id": "v16",
+   "query": "Interrail"
+  },
+  {
+   "id": "v17",
+   "query": "mate"
+  },
+  {
+   "id": "v18",
+   "query": "be coming up"
+  },
+  {
+   "id": "v19",
+   "query": "realise"
+  },
+  {
+   "id": "v20",
+   "query": "make a dream come true"
+  },
+  {
+   "id": "v21",
+   "query": "partly"
+  },
+  {
+   "id": "v22",
+   "query": "backpack"
+  },
+  {
+   "id": "v23",
+   "query": "motorhome"
+  },
+  {
+   "id": "v24",
+   "query": "round trip"
+  },
+  {
+   "id": "v25",
+   "query": "quit work"
+  },
+  {
+   "id": "v26",
+   "query": "go away travel"
+  },
+  {
+   "id": "v27",
+   "query": "day of holiday"
+  },
+  {
+   "id": "v28",
+   "query": "cosy"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A couple plans a holiday"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues"
+  }
+ ],
+ "culture": "travel suitcase holiday"
+}

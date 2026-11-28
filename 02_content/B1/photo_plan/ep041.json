@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "request"
+  },
+  {
+   "id": "v02",
+   "query": "formulate"
+  },
+  {
+   "id": "v03",
+   "query": "recently"
+  },
+  {
+   "id": "v04",
+   "query": "neighbourhood"
+  },
+  {
+   "id": "v05",
+   "query": "presumably"
+  },
+  {
+   "id": "v06",
+   "query": "native speaker"
+  },
+  {
+   "id": "v07",
+   "query": "sound"
+  },
+  {
+   "id": "v08",
+   "query": "polite"
+  },
+  {
+   "id": "v09",
+   "query": "apply"
+  },
+  {
+   "id": "v10",
+   "query": "leave out"
+  },
+  {
+   "id": "v11",
+   "query": "necessarily"
+  },
+  {
+   "id": "v12",
+   "query": "stop"
+  },
+  {
+   "id": "v13",
+   "query": "annoy"
+  },
+  {
+   "id": "v14",
+   "query": "ask for something"
+  },
+  {
+   "id": "v15",
+   "query": "person you are talking to"
+  },
+  {
+   "id": "v16",
+   "query": "role"
+  },
+  {
+   "id": "v17",
+   "query": "distribute"
+  },
+  {
+   "id": "v18",
+   "query": "request"
+  },
+  {
+   "id": "v19",
+   "query": "expectation"
+  },
+  {
+   "id": "v20",
+   "query": "by chance"
+  },
+  {
+   "id": "v21",
+   "query": "move"
+  },
+  {
+   "id": "v22",
+   "query": "use"
+  },
+  {
+   "id": "v23",
+   "query": "unreal"
+  },
+  {
+   "id": "v24",
+   "query": "signal"
+  },
+  {
+   "id": "v25",
+   "query": "think up"
+  },
+  {
+   "id": "v26",
+   "query": "accept"
+  },
+  {
+   "id": "v27",
+   "query": "add"
+  },
+  {
+   "id": "v28",
+   "query": "other way round"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Messages in a neighbourhood group"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues"
+  }
+ ],
+ "culture": "handshake polite greeting"
+}

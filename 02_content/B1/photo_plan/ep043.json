@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "have planned"
+  },
+  {
+   "id": "v02",
+   "query": "spend evening"
+  },
+  {
+   "id": "v03",
+   "query": "takes some getting used to"
+  },
+  {
+   "id": "v04",
+   "query": "enjoy evening"
+  },
+  {
+   "id": "v05",
+   "query": "hard-working work"
+  },
+  {
+   "id": "v06",
+   "query": "bachelor's thesis"
+  },
+  {
+   "id": "v07",
+   "query": "bake"
+  },
+  {
+   "id": "v08",
+   "query": "greet"
+  },
+  {
+   "id": "v09",
+   "query": "have breakfast"
+  },
+  {
+   "id": "v10",
+   "query": "walk"
+  },
+  {
+   "id": "v11",
+   "query": "way home"
+  },
+  {
+   "id": "v12",
+   "query": "shop"
+  },
+  {
+   "id": "v13",
+   "query": "at the moment"
+  },
+  {
+   "id": "v14",
+   "query": "restricted"
+  },
+  {
+   "id": "v15",
+   "query": "make oneself comfortable"
+  },
+  {
+   "id": "v16",
+   "query": "experience"
+  },
+  {
+   "id": "v17",
+   "query": "past"
+  },
+  {
+   "id": "v18",
+   "query": "make evening"
+  },
+  {
+   "id": "v19",
+   "query": "arrange to meet"
+  },
+  {
+   "id": "v20",
+   "query": "do one's best"
+  },
+  {
+   "id": "v21",
+   "query": "great"
+  },
+  {
+   "id": "v22",
+   "query": "hug"
+  },
+  {
+   "id": "v23",
+   "query": "make up"
+  },
+  {
+   "id": "v24",
+   "query": "be cancelled"
+  },
+  {
+   "id": "v25",
+   "query": "go out evening"
+  },
+  {
+   "id": "v26",
+   "query": "afterwards"
+  },
+  {
+   "id": "v27",
+   "query": "be missing"
+  },
+  {
+   "id": "v28",
+   "query": "get used to"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends on Saturday afternoon"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues on a break"
+  }
+ ],
+ "culture": "home office laptop window"
+}

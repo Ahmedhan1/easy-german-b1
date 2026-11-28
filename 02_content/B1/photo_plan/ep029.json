@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "keep fit"
+  },
+  {
+   "id": "v02",
+   "query": "ride around evening"
+  },
+  {
+   "id": "v03",
+   "query": "exercise"
+  },
+  {
+   "id": "v04",
+   "query": "nutrition"
+  },
+  {
+   "id": "v05",
+   "query": "regular"
+  },
+  {
+   "id": "v06",
+   "query": "gym"
+  },
+  {
+   "id": "v07",
+   "query": "mainly"
+  },
+  {
+   "id": "v08",
+   "query": "means of transport"
+  },
+  {
+   "id": "v09",
+   "query": "on foot"
+  },
+  {
+   "id": "v10",
+   "query": "club"
+  },
+  {
+   "id": "v11",
+   "query": "road bike"
+  },
+  {
+   "id": "v12",
+   "query": "hike"
+  },
+  {
+   "id": "v13",
+   "query": "spontaneous evening"
+  },
+  {
+   "id": "v14",
+   "query": "be part of"
+  },
+  {
+   "id": "v15",
+   "query": "physical health"
+  },
+  {
+   "id": "v16",
+   "query": "opposite"
+  },
+  {
+   "id": "v17",
+   "query": "healthy health"
+  },
+  {
+   "id": "v18",
+   "query": "pillar"
+  },
+  {
+   "id": "v19",
+   "query": "meditate health"
+  },
+  {
+   "id": "v20",
+   "query": "strength training"
+  },
+  {
+   "id": "v21",
+   "query": "eat health"
+  },
+  {
+   "id": "v22",
+   "query": "mental health"
+  },
+  {
+   "id": "v23",
+   "query": "demanding work"
+  },
+  {
+   "id": "v24",
+   "query": "consider work"
+  },
+  {
+   "id": "v25",
+   "query": "pleasure"
+  },
+  {
+   "id": "v26",
+   "query": "deal with"
+  },
+  {
+   "id": "v27",
+   "query": "further training"
+  },
+  {
+   "id": "v28",
+   "query": "overcome limits / borders"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends in January"
+  },
+  {
+   "index": 1,
+   "query": "At the office after an illness"
+  }
+ ],
+ "culture": "sports club running group park"
+}

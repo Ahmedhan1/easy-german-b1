@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "cash"
+  },
+  {
+   "id": "v02",
+   "query": "pay cash money"
+  },
+  {
+   "id": "v03",
+   "query": "spend money money"
+  },
+  {
+   "id": "v04",
+   "query": "distrust"
+  },
+  {
+   "id": "v05",
+   "query": "tax office"
+  },
+  {
+   "id": "v06",
+   "query": "small change"
+  },
+  {
+   "id": "v07",
+   "query": "suspicious"
+  },
+  {
+   "id": "v08",
+   "query": "innovation"
+  },
+  {
+   "id": "v09",
+   "query": "be used to"
+  },
+  {
+   "id": "v10",
+   "query": "overview"
+  },
+  {
+   "id": "v11",
+   "query": "hurt"
+  },
+  {
+   "id": "v12",
+   "query": "exception"
+  },
+  {
+   "id": "v13",
+   "query": "monitor internet"
+  },
+  {
+   "id": "v14",
+   "query": "anchored"
+  },
+  {
+   "id": "v15",
+   "query": "fee"
+  },
+  {
+   "id": "v16",
+   "query": "accept money"
+  },
+  {
+   "id": "v17",
+   "query": "in case"
+  },
+  {
+   "id": "v18",
+   "query": "put in one's pocket"
+  },
+  {
+   "id": "v19",
+   "query": "tip"
+  },
+  {
+   "id": "v20",
+   "query": "account"
+  },
+  {
+   "id": "v21",
+   "query": "mainly"
+  },
+  {
+   "id": "v22",
+   "query": "resist"
+  },
+  {
+   "id": "v23",
+   "query": "homeless person"
+  },
+  {
+   "id": "v24",
+   "query": "lend money"
+  },
+  {
+   "id": "v25",
+   "query": "annoying"
+  },
+  {
+   "id": "v26",
+   "query": "complain"
+  },
+  {
+   "id": "v27",
+   "query": "wallet"
+  },
+  {
+   "id": "v28",
+   "query": "flea market"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A customer wants to pay by card"
+  },
+  {
+   "index": 1,
+   "query": "Two friends after dinner"
+  }
+ ],
+ "culture": "cash coins wallet payment"
+}

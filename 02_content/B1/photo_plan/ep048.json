@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "shared flat"
+  },
+  {
+   "id": "v02",
+   "query": "miss"
+  },
+  {
+   "id": "v03",
+   "query": "above all"
+  },
+  {
+   "id": "v04",
+   "query": "search"
+  },
+  {
+   "id": "v05",
+   "query": "spend money"
+  },
+  {
+   "id": "v06",
+   "query": "modified"
+  },
+  {
+   "id": "v07",
+   "query": "district"
+  },
+  {
+   "id": "v08",
+   "query": "consider"
+  },
+  {
+   "id": "v09",
+   "query": "inside / outside"
+  },
+  {
+   "id": "v10",
+   "query": "vary"
+  },
+  {
+   "id": "v11",
+   "query": "need"
+  },
+  {
+   "id": "v12",
+   "query": "identity card"
+  },
+  {
+   "id": "v13",
+   "query": "questionnaire"
+  },
+  {
+   "id": "v14",
+   "query": "fill in"
+  },
+  {
+   "id": "v15",
+   "query": "detail"
+  },
+  {
+   "id": "v16",
+   "query": "debts"
+  },
+  {
+   "id": "v17",
+   "query": "guarantee"
+  },
+  {
+   "id": "v18",
+   "query": "take over money"
+  },
+  {
+   "id": "v19",
+   "query": "proof of income"
+  },
+  {
+   "id": "v20",
+   "query": "classified ad"
+  },
+  {
+   "id": "v21",
+   "query": "invite"
+  },
+  {
+   "id": "v22",
+   "query": "flatmate"
+  },
+  {
+   "id": "v23",
+   "query": "suit"
+  },
+  {
+   "id": "v24",
+   "query": "viewing"
+  },
+  {
+   "id": "v25",
+   "query": "somewhere else"
+  },
+  {
+   "id": "v26",
+   "query": "tenancy agreement"
+  },
+  {
+   "id": "v27",
+   "query": "sign"
+  },
+  {
+   "id": "v28",
+   "query": "frustrating"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A candidate introduces herself"
+  },
+  {
+   "index": 1,
+   "query": "Two friends read an ad"
+  }
+ ],
+ "culture": "shared flat kitchen roommates"
+}

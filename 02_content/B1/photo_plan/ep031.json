@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "rent"
+  },
+  {
+   "id": "v02",
+   "query": "landlord / landlady"
+  },
+  {
+   "id": "v03",
+   "query": "caretaker"
+  },
+  {
+   "id": "v04",
+   "query": "property management company"
+  },
+  {
+   "id": "v05",
+   "query": "notice"
+  },
+  {
+   "id": "v06",
+   "query": "owner"
+  },
+  {
+   "id": "v07",
+   "query": "take care of"
+  },
+  {
+   "id": "v08",
+   "query": "service charges"
+  },
+  {
+   "id": "v09",
+   "query": "be due"
+  },
+  {
+   "id": "v10",
+   "query": "forward"
+  },
+  {
+   "id": "v11",
+   "query": "contact person"
+  },
+  {
+   "id": "v12",
+   "query": "report"
+  },
+  {
+   "id": "v13",
+   "query": "noise"
+  },
+  {
+   "id": "v14",
+   "query": "unacceptable"
+  },
+  {
+   "id": "v15",
+   "query": "rent reduction"
+  },
+  {
+   "id": "v16",
+   "query": "apply for"
+  },
+  {
+   "id": "v17",
+   "query": "be cold"
+  },
+  {
+   "id": "v18",
+   "query": "doorbell name plate"
+  },
+  {
+   "id": "v19",
+   "query": "regarding"
+  },
+  {
+   "id": "v20",
+   "query": "turn to"
+  },
+  {
+   "id": "v21",
+   "query": "catch up on"
+  },
+  {
+   "id": "v22",
+   "query": "radiator"
+  },
+  {
+   "id": "v23",
+   "query": "drive up money"
+  },
+  {
+   "id": "v24",
+   "query": "moving in / moving out"
+  },
+  {
+   "id": "v25",
+   "query": "inquire"
+  },
+  {
+   "id": "v26",
+   "query": "demand"
+  },
+  {
+   "id": "v27",
+   "query": "meet halfway"
+  },
+  {
+   "id": "v28",
+   "query": "involve"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tenant calls the property management"
+  },
+  {
+   "index": 1,
+   "query": "Two neighbours talk about the building site"
+  }
+ ],
+ "culture": "apartment keys landlord"
+}

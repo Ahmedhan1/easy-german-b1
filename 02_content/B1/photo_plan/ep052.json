@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "can't complain"
+  },
+  {
+   "id": "v02",
+   "query": "excellent"
+  },
+  {
+   "id": "v03",
+   "query": "hello there"
+  },
+  {
+   "id": "v04",
+   "query": "something in particular"
+  },
+  {
+   "id": "v05",
+   "query": "be visiting evening"
+  },
+  {
+   "id": "v06",
+   "query": "taste"
+  },
+  {
+   "id": "v07",
+   "query": "usual"
+  },
+  {
+   "id": "v08",
+   "query": "exam"
+  },
+  {
+   "id": "v09",
+   "query": "walking holiday"
+  },
+  {
+   "id": "v10",
+   "query": "national park"
+  },
+  {
+   "id": "v11",
+   "query": "baptism"
+  },
+  {
+   "id": "v12",
+   "query": "mother-in-law"
+  },
+  {
+   "id": "v13",
+   "query": "stroll evening"
+  },
+  {
+   "id": "v14",
+   "query": "carry out work"
+  },
+  {
+   "id": "v15",
+   "query": "weekly shopping"
+  },
+  {
+   "id": "v16",
+   "query": "Congratulations!"
+  },
+  {
+   "id": "v17",
+   "query": "treat oneself evening"
+  },
+  {
+   "id": "v18",
+   "query": "age group"
+  },
+  {
+   "id": "v19",
+   "query": "entertain"
+  },
+  {
+   "id": "v20",
+   "query": "spicy"
+  },
+  {
+   "id": "v21",
+   "query": "registration"
+  },
+  {
+   "id": "v22",
+   "query": "selection"
+  },
+  {
+   "id": "v23",
+   "query": "stroll evening"
+  },
+  {
+   "id": "v24",
+   "query": "overtired"
+  },
+  {
+   "id": "v25",
+   "query": "jet lag"
+  },
+  {
+   "id": "v26",
+   "query": "be given something as a present"
+  },
+  {
+   "id": "v27",
+   "query": "find what one is looking for"
+  },
+  {
+   "id": "v28",
+   "query": "form an opinion"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A customer meets her neighbour"
+  },
+  {
+   "index": 1,
+   "query": "Two students meet"
+  }
+ ],
+ "culture": "farmers market vegetables stall"
+}

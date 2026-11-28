@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "viewer"
+  },
+  {
+   "id": "v02",
+   "query": "comment"
+  },
+  {
+   "id": "v03",
+   "query": "nasty"
+  },
+  {
+   "id": "v04",
+   "query": "pronunciation"
+  },
+  {
+   "id": "v05",
+   "query": "accent"
+  },
+  {
+   "id": "v06",
+   "query": "not to let oneself be beaten / discouraged"
+  },
+  {
+   "id": "v07",
+   "query": "react to"
+  },
+  {
+   "id": "v08",
+   "query": "improve"
+  },
+  {
+   "id": "v09",
+   "query": "successful"
+  },
+  {
+   "id": "v10",
+   "query": "pronounce"
+  },
+  {
+   "id": "v11",
+   "query": "be curious / excited about"
+  },
+  {
+   "id": "v12",
+   "query": "noise"
+  },
+  {
+   "id": "v13",
+   "query": "lion"
+  },
+  {
+   "id": "v14",
+   "query": "crazy"
+  },
+  {
+   "id": "v15",
+   "query": "stress"
+  },
+  {
+   "id": "v16",
+   "query": "obvious"
+  },
+  {
+   "id": "v17",
+   "query": "related"
+  },
+  {
+   "id": "v18",
+   "query": "syllable"
+  },
+  {
+   "id": "v19",
+   "query": "sound"
+  },
+  {
+   "id": "v20",
+   "query": "feel"
+  },
+  {
+   "id": "v21",
+   "query": "mustard"
+  },
+  {
+   "id": "v22",
+   "query": "practise"
+  },
+  {
+   "id": "v23",
+   "query": "certain"
+  },
+  {
+   "id": "v24",
+   "query": "junk"
+  },
+  {
+   "id": "v25",
+   "query": "difficulty"
+  },
+  {
+   "id": "v26",
+   "query": "exercise"
+  },
+  {
+   "id": "v27",
+   "query": "special episode"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tourist orders"
+  },
+  {
+   "index": 1,
+   "query": "Two course participants"
+  }
+ ],
+ "culture": "bratwurst grill"
+}

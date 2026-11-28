@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "unnecessary"
+  },
+  {
+   "id": "v02",
+   "query": "sentence"
+  },
+  {
+   "id": "v03",
+   "query": "form"
+  },
+  {
+   "id": "v04",
+   "query": "subordinate clause"
+  },
+  {
+   "id": "v05",
+   "query": "step by step"
+  },
+  {
+   "id": "v06",
+   "query": "connect"
+  },
+  {
+   "id": "v07",
+   "query": "refer to"
+  },
+  {
+   "id": "v08",
+   "query": "different"
+  },
+  {
+   "id": "v09",
+   "query": "remember"
+  },
+  {
+   "id": "v10",
+   "query": "rule"
+  },
+  {
+   "id": "v11",
+   "query": "gender"
+  },
+  {
+   "id": "v12",
+   "query": "identical"
+  },
+  {
+   "id": "v13",
+   "query": "suddenly"
+  },
+  {
+   "id": "v14",
+   "query": "pay attention to"
+  },
+  {
+   "id": "v15",
+   "query": "case"
+  },
+  {
+   "id": "v16",
+   "query": "reason"
+  },
+  {
+   "id": "v17",
+   "query": "adapt"
+  },
+  {
+   "id": "v18",
+   "query": "depending on"
+  },
+  {
+   "id": "v19",
+   "query": "rate"
+  },
+  {
+   "id": "v20",
+   "query": "trend"
+  },
+  {
+   "id": "v21",
+   "query": "belong"
+  },
+  {
+   "id": "v22",
+   "query": "similar"
+  },
+  {
+   "id": "v23",
+   "query": "confusing"
+  },
+  {
+   "id": "v24",
+   "query": "special feature"
+  },
+  {
+   "id": "v25",
+   "query": "costume"
+  },
+  {
+   "id": "v26",
+   "query": "summarise"
+  },
+  {
+   "id": "v27",
+   "query": "find out"
+  },
+  {
+   "id": "v28",
+   "query": "learn by heart"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A customer is looking for a jacket"
+  },
+  {
+   "index": 1,
+   "query": "Two friends look at holiday photos"
+  }
+ ],
+ "culture": "students writing notebook"
+}

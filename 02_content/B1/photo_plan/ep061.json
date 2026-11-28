@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "typical"
+  },
+  {
+   "id": "v02",
+   "query": "punctuality"
+  },
+  {
+   "id": "v03",
+   "query": "reliability"
+  },
+  {
+   "id": "v04",
+   "query": "stubbornness"
+  },
+  {
+   "id": "v05",
+   "query": "diligence"
+  },
+  {
+   "id": "v06",
+   "query": "cleanliness"
+  },
+  {
+   "id": "v07",
+   "query": "bureaucracy"
+  },
+  {
+   "id": "v08",
+   "query": "regulation"
+  },
+  {
+   "id": "v09",
+   "query": "regulated"
+  },
+  {
+   "id": "v10",
+   "query": "advantage"
+  },
+  {
+   "id": "v11",
+   "query": "petty-bourgeois"
+  },
+  {
+   "id": "v12",
+   "query": "hospitality"
+  },
+  {
+   "id": "v13",
+   "query": "push through"
+  },
+  {
+   "id": "v14",
+   "query": "reason"
+  },
+  {
+   "id": "v15",
+   "query": "calm"
+  },
+  {
+   "id": "v16",
+   "query": "energy transition"
+  },
+  {
+   "id": "v17",
+   "query": "virtue"
+  },
+  {
+   "id": "v18",
+   "query": "say of someone"
+  },
+  {
+   "id": "v19",
+   "query": "ambitious"
+  },
+  {
+   "id": "v20",
+   "query": "disciplined"
+  },
+  {
+   "id": "v21",
+   "query": "always wanting to be right"
+  },
+  {
+   "id": "v22",
+   "query": "moan"
+  },
+  {
+   "id": "v23",
+   "query": "cosmopolitan"
+  },
+  {
+   "id": "v24",
+   "query": "be proud of"
+  },
+  {
+   "id": "v25",
+   "query": "give reasons for"
+  },
+  {
+   "id": "v26",
+   "query": "security"
+  },
+  {
+   "id": "v27",
+   "query": "home"
+  },
+  {
+   "id": "v28",
+   "query": "achievement"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Discussion about clichés"
+  },
+  {
+   "index": 1,
+   "query": "After the World Cup"
+  }
+ ],
+ "culture": "german flag crowd"
+}

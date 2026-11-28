@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "preposition"
+  },
+  {
+   "id": "v02",
+   "query": "matching"
+  },
+  {
+   "id": "v03",
+   "query": "object"
+  },
+  {
+   "id": "v04",
+   "query": "put down"
+  },
+  {
+   "id": "v05",
+   "query": "church"
+  },
+  {
+   "id": "v06",
+   "query": "shop"
+  },
+  {
+   "id": "v07",
+   "query": "lean against"
+  },
+  {
+   "id": "v08",
+   "query": "pillar"
+  },
+  {
+   "id": "v09",
+   "query": "cupboard"
+  },
+  {
+   "id": "v10",
+   "query": "stairs"
+  },
+  {
+   "id": "v11",
+   "query": "bench"
+  },
+  {
+   "id": "v12",
+   "query": "float"
+  },
+  {
+   "id": "v13",
+   "query": "basket"
+  },
+  {
+   "id": "v14",
+   "query": "bin"
+  },
+  {
+   "id": "v15",
+   "query": "hang"
+  },
+  {
+   "id": "v16",
+   "query": "floor"
+  },
+  {
+   "id": "v17",
+   "query": "shop window"
+  },
+  {
+   "id": "v18",
+   "query": "sign"
+  },
+  {
+   "id": "v19",
+   "query": "hide"
+  },
+  {
+   "id": "v20",
+   "query": "plant"
+  },
+  {
+   "id": "v21",
+   "query": "bush"
+  },
+  {
+   "id": "v22",
+   "query": "police car"
+  },
+  {
+   "id": "v23",
+   "query": "fountain"
+  },
+  {
+   "id": "v24",
+   "query": "make a phone call"
+  },
+  {
+   "id": "v25",
+   "query": "relation"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A couple looks for something"
+  },
+  {
+   "index": 1,
+   "query": "Two friends on the phone"
+  }
+ ],
+ "culture": "city map directions street"
+}

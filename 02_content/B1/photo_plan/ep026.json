@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "move"
+  },
+  {
+   "id": "v02",
+   "query": "immigrant"
+  },
+  {
+   "id": "v03",
+   "query": "occasion"
+  },
+  {
+   "id": "v04",
+   "query": "be born"
+  },
+  {
+   "id": "v05",
+   "query": "northerner"
+  },
+  {
+   "id": "v06",
+   "query": "away"
+  },
+  {
+   "id": "v07",
+   "query": "former"
+  },
+  {
+   "id": "v08",
+   "query": "commuter belt"
+  },
+  {
+   "id": "v09",
+   "query": "federal state"
+  },
+  {
+   "id": "v10",
+   "query": "pensioner"
+  },
+  {
+   "id": "v11",
+   "query": "be confirmed"
+  },
+  {
+   "id": "v12",
+   "query": "depend on"
+  },
+  {
+   "id": "v13",
+   "query": "newcomer"
+  },
+  {
+   "id": "v14",
+   "query": "in total"
+  },
+  {
+   "id": "v15",
+   "query": "mix"
+  },
+  {
+   "id": "v16",
+   "query": "cosmopolitan city"
+  },
+  {
+   "id": "v17",
+   "query": "change"
+  },
+  {
+   "id": "v18",
+   "query": "try things out"
+  },
+  {
+   "id": "v19",
+   "query": "home"
+  },
+  {
+   "id": "v20",
+   "query": "nostalgic"
+  },
+  {
+   "id": "v21",
+   "query": "differ from"
+  },
+  {
+   "id": "v22",
+   "query": "stay the same"
+  },
+  {
+   "id": "v23",
+   "query": "rural"
+  },
+  {
+   "id": "v24",
+   "query": "culture shock"
+  },
+  {
+   "id": "v25",
+   "query": "affordable"
+  },
+  {
+   "id": "v26",
+   "query": "housing"
+  },
+  {
+   "id": "v27",
+   "query": "balanced"
+  },
+  {
+   "id": "v28",
+   "query": "plan"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two guests get to know each other"
+  },
+  {
+   "index": 1,
+   "query": "A phone call with his mother"
+  }
+ ],
+ "culture": "berlin moving boxes new apartment"
+}
