@@ -4976,5 +4976,61 @@
    }
   ],
   "first_ep": 66
+ },
+ "wie_gehts": {
+  "title_de": "Wie geht's? – Befinden erfragen und beschreiben",
+  "title_en": "How are you? Asking about wellbeing",
+  "level_note": null,
+  "explanation": "Asking: Wie geht es Ihnen? / Wie geht's dir? / Wie geht's euch? / Geht es Ihnen gut? Colloquial: Na, alles fit? Alles klar? Answers: Mir geht's (ganz) gut / super / nicht so gut. In German, the person is in the dative: Mir geht es gut, ihm geht es schlecht. Feeling cold: Mir ist kalt. Ist euch nicht kalt? (also dative, not 'Ich bin kalt').",
+  "table": {
+   "head": [
+    "Frage",
+    "Antwort",
+    "Kasus"
+   ],
+   "rows": [
+    [
+     "Wie geht es Ihnen?",
+     "Mir geht es gut, danke.",
+     "Dativ"
+    ],
+    [
+     "Wie geht's euch?",
+     "Uns geht's ganz gut.",
+     "Dativ"
+    ],
+    [
+     "Ist dir kalt?",
+     "Ja, mir ist sehr kalt.",
+     "Dativ"
+    ],
+    [
+     "Na, alles fit?",
+     "Alles fit! / Alles klar!",
+     "ugs."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wie geht es Ihnen heute?",
+   "Mir ist zu warm hier drin.",
+   "Uns geht's prima, danke!"
+  ],
+  "pitfall": "Never say 'Ich bin kalt' for 'I am cold' – it means your personality is cold. Say: Mir ist kalt.",
+  "quick_check": [
+   {
+    "q": "Wie geht es ___? (Sie)",
+    "a": "Ihnen"
+   },
+   {
+    "q": "___ ist kalt. (ich)",
+    "a": "Mir"
+   },
+   {
+    "q": "Wie geht's ___? (ihr)",
+    "a": "euch"
+   }
+  ],
+  "first_ep": 67
  }
 }

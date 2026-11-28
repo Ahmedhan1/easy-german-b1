@@ -1,0 +1,1914 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 67,
+ "video_id": "9SfHFwbVI5A",
+ "video_title": "How are you? | Easy German 31",
+ "duration_s": 289,
+ "title_de": "Wie geht's?",
+ "title_en": "How are you?",
+ "hook": "A school media club from Tecklenburg goes out into snowy Münster: dentistry students who just passed an exam, a nursing trainee, a student who prefers summer in Spain, a busker who tests his songs on the street – and everyone would rather be somewhere warm.",
+ "study_time_min": 130,
+ "outcomes": [
+  {
+   "de": "Ich kann fragen, wie es jemandem geht, und antworten.",
+   "en": "I can ask how someone is and answer."
+  },
+  {
+   "de": "Ich kann sagen, dass mir kalt oder warm ist.",
+   "en": "I can say I am cold or warm."
+  },
+  {
+   "de": "Ich kann über Studium und Ausbildung sprechen.",
+   "en": "I can talk about studies and training."
+  },
+  {
+   "de": "Ich kann sagen, wo ich gern wäre.",
+   "en": "I can say where I would like to be."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "nach dem Befinden fragen",
+   "Smalltalk über das Wetter",
+   "Wünsche äußern"
+  ],
+  "wortschatz": [
+   "Winter und Kleidung",
+   "Studium und Ausbildung",
+   "Begrüßung"
+  ],
+  "grammatik": [
+   "Wie geht's? – Mir ist kalt",
+   "Wenn ich es mir aussuchen könnte …",
+   "ab Mai, im fünften Semester"
+  ],
+  "aussprache": [
+   "Moin und andere Grüße"
+  ],
+  "landeskunde": "Schule, Ausbildung und Studium – drei Wege",
+  "film": "How are you?"
+ },
+ "meet_episode": {
+  "intro": "Another episode made by pupils during a media workshop at a Münster school. On a snowy day, Nina asks people how they are and what they are doing.",
+  "speakers": [],
+  "format": "Street interviews by pupils; snow, short answers.",
+  "before_watch": [
+   "How are you today?",
+   "Do you like snow?",
+   "If you could choose, where would you be now?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Who makes this video?",
+     "options": [
+      "A school group from Tecklenburg",
+      "The Easy German team",
+      "University students"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the weather like?",
+     "options": [
+      "Snowy and cold",
+      "Sunny and hot",
+      "Foggy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where would most people like to be?",
+     "options": [
+      "Somewhere warm",
+      "In the mountains",
+      "At home"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What do the two students (Person 3) study?",
+     "options": [
+      "Dentistry",
+      "Medicine",
+      "English"
+     ],
+     "answer": 0,
+     "t": 59
+    },
+    {
+     "q": "How does Person 4 travel?",
+     "options": [
+      "By bike, like everyone here",
+      "By bus",
+      "On foot"
+     ],
+     "answer": 0,
+     "t": 73
+    },
+    {
+     "q": "What training will Person 6 start in May?",
+     "options": [
+      "Nursing",
+      "Banking",
+      "Cooking"
+     ],
+     "answer": 0,
+     "t": 119
+    },
+    {
+     "q": "Where do Persons 8 and 9 come from?",
+     "options": [
+      "Bulgaria and China",
+      "Spain and Italy",
+      "Poland and Russia"
+     ],
+     "answer": 0,
+     "t": 168
+    },
+    {
+     "q": "Why does the busker like street music?",
+     "options": [
+      "He can see if his songs work",
+      "He earns a lot",
+      "He meets friends"
+     ],
+     "answer": 0,
+     "t": 209
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Hi, ich bin Nina. Hinter der Kamera stehen Julia und Patrick. Wir sind eine Schülergruppe aus Tecklenburg und nehmen an der Medien-AG am Schillergymnasium teil, und heute drehen wir in Münster eine weitere Folge für das Easy-German-Projekt. Ja, los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 24,
+   "speaker": "Interview",
+   "text": "Findest du es schön, dass es schneit, oder ist es dir zu kalt?"
+  },
+  {
+   "id": "s003",
+   "t": 28,
+   "speaker": "Person 1",
+   "text": "Ich mag's gerne."
+  },
+  {
+   "id": "s004",
+   "t": 28,
+   "speaker": "Interview",
+   "text": "Du magst es gerne. Bist du aus Münster?"
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Person 1",
+   "text": "Nee, also ich studiere hier."
+  },
+  {
+   "id": "s006",
+   "t": 33,
+   "speaker": "Interview",
+   "text": "Und hast du jetzt gerade frei oder Pause?"
+  },
+  {
+   "id": "s007",
+   "t": 36,
+   "speaker": "Person 1",
+   "text": "Ja."
+  },
+  {
+   "id": "s008",
+   "t": 36,
+   "speaker": "Interview",
+   "text": "Schön, gut, danke! Ciao!"
+  },
+  {
+   "id": "s009",
+   "t": 37,
+   "speaker": "Interview",
+   "text": "Wie findest du den Schnee?"
+  },
+  {
+   "id": "s010",
+   "t": 39,
+   "speaker": "Person 2",
+   "text": "Nicht so gut."
+  },
+  {
+   "id": "s011",
+   "t": 42,
+   "speaker": "Interview",
+   "text": "Dein Schal hält dich warm, oder was?"
+  },
+  {
+   "id": "s012",
+   "t": 44,
+   "speaker": "Person 2",
+   "text": "Hält mich auch nicht warm.",
+   "flag": "unclear",
+   "note": "ASR: 'dann W der Brem Schal hält Dich warm oder was HT mich auch nicht warm'"
+  },
+  {
+   "id": "s013",
+   "t": 47,
+   "speaker": "Interview",
+   "text": "Wie geht's euch?"
+  },
+  {
+   "id": "s014",
+   "t": 48,
+   "speaker": "Person 3",
+   "text": "Ja, ganz gut gerade."
+  },
+  {
+   "id": "s015",
+   "t": 49,
+   "speaker": "Interview",
+   "text": "Ist euch nicht ein bisschen kalt bei dem Wetter?"
+  },
+  {
+   "id": "s016",
+   "t": 51,
+   "speaker": "Person 3",
+   "text": "Eigentlich nicht, bis jetzt."
+  },
+  {
+   "id": "s017",
+   "t": 53,
+   "speaker": "Interview",
+   "text": "Habt ihr gerade auch Pause vom Studium?"
+  },
+  {
+   "id": "s018",
+   "t": 55,
+   "speaker": "Person 3",
+   "text": "Wir haben jetzt gerade eine Klausur bestanden.",
+   "flag": "unclear",
+   "note": "ASR: 'wir haben jetzt gerade klausurenase bestanden'"
+  },
+  {
+   "id": "s019",
+   "t": 57,
+   "speaker": "Interview",
+   "text": "Ach so, ja, schön! Und studiert ihr beide?"
+  },
+  {
+   "id": "s020",
+   "t": 59,
+   "speaker": "Person 3",
+   "text": "Zahnmedizin. Beide."
+  },
+  {
+   "id": "s021",
+   "t": 60,
+   "speaker": "Interview",
+   "text": "Oh, das ist ja cool! In welchem Semester seid ihr denn schon?"
+  },
+  {
+   "id": "s022",
+   "t": 63,
+   "speaker": "Person 3",
+   "text": "Im fünften jetzt."
+  },
+  {
+   "id": "s023",
+   "t": 64,
+   "speaker": "Interview",
+   "text": "Bald fertig?"
+  },
+  {
+   "id": "s024",
+   "t": 65,
+   "speaker": "Person 3",
+   "text": "Ja, sechs Semester noch."
+  },
+  {
+   "id": "s025",
+   "t": 67,
+   "speaker": "Interview",
+   "text": "Gut, danke euch! Das war's auch schon."
+  },
+  {
+   "id": "s026",
+   "t": 70,
+   "speaker": "Interview",
+   "text": "Geht es Ihnen gut?"
+  },
+  {
+   "id": "s027",
+   "t": 71,
+   "speaker": "Person 4",
+   "text": "Gut."
+  },
+  {
+   "id": "s028",
+   "t": 72,
+   "speaker": "Interview",
+   "text": "Sind Sie mit dem Fahrrad unterwegs?"
+  },
+  {
+   "id": "s029",
+   "t": 73,
+   "speaker": "Person 4",
+   "text": "Mit dem Fahrrad, ja. Wie jeder hier."
+  },
+  {
+   "id": "s030",
+   "t": 76,
+   "speaker": "Interview",
+   "text": "Was machen Sie denn hier gerade?"
+  },
+  {
+   "id": "s031",
+   "t": 78,
+   "speaker": "Person 4",
+   "text": "Essen gehen."
+  },
+  {
+   "id": "s032",
+   "t": 79,
+   "speaker": "Interview",
+   "text": "Essen gehen? Mit wem denn?"
+  },
+  {
+   "id": "s033",
+   "t": 81,
+   "speaker": "Person 4",
+   "text": "Mit einer Freundin."
+  },
+  {
+   "id": "s034",
+   "t": 82,
+   "speaker": "Interview",
+   "text": "Mit einer Freundin. Also ein bisschen lästern über heiße Typen und so?"
+  },
+  {
+   "id": "s035",
+   "t": 86,
+   "speaker": "Person 4",
+   "text": "Pause machen vom Lernen."
+  },
+  {
+   "id": "s036",
+   "t": 87,
+   "speaker": "Interview",
+   "text": "Pause machen vom Lernen. Was gibt's denn zu lernen?"
+  },
+  {
+   "id": "s037",
+   "t": 91,
+   "speaker": "Person 4",
+   "text": "Semesterarbeiten, Abschlussarbeiten."
+  },
+  {
+   "id": "s038",
+   "t": 92,
+   "speaker": "Interview",
+   "text": "Für was denn?"
+  },
+  {
+   "id": "s039",
+   "t": 92,
+   "speaker": "Person 4",
+   "text": "Anglistik."
+  },
+  {
+   "id": "s040",
+   "t": 94,
+   "speaker": "Interview",
+   "text": "Okay, sehr interessant. Danke schön!"
+  },
+  {
+   "id": "s041",
+   "t": 98,
+   "speaker": "Interview",
+   "text": "Endlich Schnee?"
+  },
+  {
+   "id": "s042",
+   "t": 100,
+   "speaker": "Person 5",
+   "text": "Nein, nein. Lieber Sommer."
+  },
+  {
+   "id": "s043",
+   "t": 103,
+   "speaker": "Interview",
+   "text": "Ja? Was ist denn dein Lieblingsurlaubsort?"
+  },
+  {
+   "id": "s044",
+   "t": 105,
+   "speaker": "Person 5",
+   "text": "Spanien, eigentlich."
+  },
+  {
+   "id": "s045",
+   "t": 106,
+   "speaker": "Interview",
+   "text": "Spanien! Das finde ich gut, ist nämlich auch mein Lieblingsort."
+  },
+  {
+   "id": "s046",
+   "t": 111,
+   "speaker": "Interview",
+   "text": "Wir machen ein Medienprojekt, und zwar sind wir aus Tecklenburg, und wir sind hier in Münster. Kommst du auch aus Münster?"
+  },
+  {
+   "id": "s047",
+   "t": 119,
+   "speaker": "Person 6",
+   "text": "Nein, ich wohne hier in einer WG. Ich mache ab Mai eine Ausbildung zur Gesundheits- und Krankenpflegerin bei der Uniklinik.",
+   "flag": "unclear",
+   "note": "ASR: 'ich n hier WG also ich ma Ausbildung ab Mai'"
+  },
+  {
+   "id": "s048",
+   "t": 125,
+   "speaker": "Interview",
+   "text": "Krankenschwester!"
+  },
+  {
+   "id": "s049",
+   "t": 126,
+   "speaker": "Person 6",
+   "text": "Nichts Besonderes."
+  },
+  {
+   "id": "s050",
+   "t": 127,
+   "speaker": "Interview",
+   "text": "Ja, dann mal viel Spaß!"
+  },
+  {
+   "id": "s051",
+   "t": 131,
+   "speaker": "Person 6",
+   "text": "Danke."
+  },
+  {
+   "id": "s052",
+   "t": 132,
+   "speaker": "Interview",
+   "text": "Moin! Guten Hunger! Na, alles fit?"
+  },
+  {
+   "id": "s053",
+   "t": 137,
+   "speaker": "Person 7",
+   "text": "Alles fit."
+  },
+  {
+   "id": "s054",
+   "t": 139,
+   "speaker": "Interview",
+   "text": "Kommst du aus Münster?"
+  },
+  {
+   "id": "s055",
+   "t": 141,
+   "speaker": "Person 7",
+   "text": "Nein, nein. Aus einem kleinen Ort.",
+   "flag": "unclear",
+   "note": "Place name unclear ('aus gesen')"
+  },
+  {
+   "id": "s056",
+   "t": 143,
+   "speaker": "Interview",
+   "text": "Das kenne ich leider nicht. Aber ist cool da?"
+  },
+  {
+   "id": "s057",
+   "t": 152,
+   "speaker": "Interview",
+   "text": "Coole Brille, wie ich sehe!"
+  },
+  {
+   "id": "s058",
+   "t": 154,
+   "speaker": "Person 7",
+   "text": "Ja, ich weiß."
+  },
+  {
+   "id": "s059",
+   "t": 155,
+   "speaker": "Interview",
+   "text": "Wie geht es euch denn?"
+  },
+  {
+   "id": "s060",
+   "t": 157,
+   "speaker": "Person 8",
+   "text": "Gut, gut."
+  },
+  {
+   "id": "s061",
+   "t": 158,
+   "speaker": "Interview",
+   "text": "Und was macht ihr hier in Münster?"
+  },
+  {
+   "id": "s062",
+   "t": 162,
+   "speaker": "Person 8",
+   "text": "Wir studieren jetzt Deutsch, aber wir möchten hier unsere Ausbildung machen."
+  },
+  {
+   "id": "s063",
+   "t": 167,
+   "speaker": "Interview",
+   "text": "Und woher kommen Sie?"
+  },
+  {
+   "id": "s064",
+   "t": 168,
+   "speaker": "Person 8",
+   "text": "Ich komme aus Bulgarien, und sie kommt aus China."
+  },
+  {
+   "id": "s065",
+   "t": 173,
+   "speaker": "Interview",
+   "text": "Okay. Und dir gefällt es gut hier? Nicht zu kalt?"
+  },
+  {
+   "id": "s066",
+   "t": 177,
+   "speaker": "Person 8",
+   "text": "Nee, in Bulgarien ist es kälter als hier.",
+   "flag": "unclear",
+   "note": "ASR: 'in Bulgarien ist kaltus hier'"
+  },
+  {
+   "id": "s067",
+   "t": 180,
+   "speaker": "Interview",
+   "text": "Okay. Und in China?"
+  },
+  {
+   "id": "s068",
+   "t": 182,
+   "speaker": "Person 9",
+   "text": "Ja, in China ist es auch kalt."
+  },
+  {
+   "id": "s069",
+   "t": 185,
+   "speaker": "Interview",
+   "text": "Okay, danke! Das war's schon mit all den Fragen."
+  },
+  {
+   "id": "s070",
+   "t": 207,
+   "speaker": "Interview",
+   "text": "Wer bist du? Der Dreckspatz, oder wie?"
+  },
+  {
+   "id": "s071",
+   "t": 209,
+   "speaker": "Person 10",
+   "text": "Ja, also wenn ich so live auftrete, nur Gitarre und Gesang, bin ich der Dreckspatz. Das Schöne an der Straßenmusik ist, dass man da wunderbar sehen kann, ob die Songs funktionieren, die man geschrieben hat. So eine Liveprobe, quasi."
+  },
+  {
+   "id": "s072",
+   "t": 220,
+   "speaker": "Interview",
+   "text": "Dann wünschen wir noch viel Erfolg dabei!"
+  },
+  {
+   "id": "s073",
+   "t": 223,
+   "speaker": "Person 10",
+   "text": "Ja, herzlichen Dank!"
+  },
+  {
+   "id": "s074",
+   "t": 224,
+   "speaker": "Interview",
+   "text": "Gut, mach weiter. Ciao!"
+  },
+  {
+   "id": "s075",
+   "t": 225,
+   "speaker": "Interview",
+   "text": "Finden Sie es nicht ein bisschen kalt hier?"
+  },
+  {
+   "id": "s076",
+   "t": 228,
+   "speaker": "Person 11",
+   "text": "Doch, sehr kalt. Sehr kalt."
+  },
+  {
+   "id": "s077",
+   "t": 230,
+   "speaker": "Interview",
+   "text": "Wenn Sie sich jetzt aussuchen könnten, wo Sie gerne wären: Wo wären Sie dann?"
+  },
+  {
+   "id": "s078",
+   "t": 237,
+   "speaker": "Person 11",
+   "text": "Auf den Malediven, natürlich."
+  },
+  {
+   "id": "s079",
+   "t": 238,
+   "speaker": "Interview",
+   "text": "Gute Antwort! Danke, das war's schon."
+  },
+  {
+   "id": "s080",
+   "t": 240,
+   "speaker": "Interview",
+   "text": "Wie geht's dir so?"
+  },
+  {
+   "id": "s081",
+   "t": 242,
+   "speaker": "Person 12",
+   "text": "Ja, mir geht's ganz gut."
+  },
+  {
+   "id": "s082",
+   "t": 243,
+   "speaker": "Interview",
+   "text": "Du gehst auf welche Schule?"
+  },
+  {
+   "id": "s083",
+   "t": 245,
+   "speaker": "Person 12",
+   "text": "Ich bin am Hans-Böckler-Berufskolleg. Ich mache gerade eine Ausbildung."
+  },
+  {
+   "id": "s084",
+   "t": 249,
+   "speaker": "Interview",
+   "text": "Und wenn du dir einen Ort aussuchen könntest, wo du jetzt gern wärst: Welcher wäre das?"
+  },
+  {
+   "id": "s085",
+   "t": 254,
+   "speaker": "Person 12",
+   "text": "Irgendwo, wo es wärmer wäre. Am besten irgendwie so Australien oder so."
+  },
+  {
+   "id": "s086",
+   "t": 258,
+   "speaker": "Interview",
+   "text": "Okay, perfekt, danke schön!"
+  },
+  {
+   "id": "s087",
+   "t": 259,
+   "speaker": "Interview",
+   "text": "Der Tag neigt sich nun dem Ende entgegen, und wir haben viele nette Leute kennengelernt in Münster und hoffen, dass euch unser Video gefällt."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Episode filmed by a school group from Tecklenburg (media club) in snowy Münster; auto-generated captions of mixed quality.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "nehmen der medienag am schülergymnasium teil",
+   "edited": "nehmen an der Medien-AG am Schillergymnasium teil",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 143,
+   "asr": "nein keine heißen Chicks kein Kommentar",
+   "edited": "(omitted)",
+   "reason": "Unclear joking fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 187,
+   "asr": "mir Stein schwer im Magen lag sie waren vielleicht geht und nicht hinterher Schein Mirer mehr nicht",
+   "edited": "(omitted)",
+   "reason": "Song lyrics of the street musician – not intelligible from captions",
+   "confidence": "high"
+  },
+  {
+   "t": 255,
+   "asr": "der Tag neigt sich nun im Ende entgegen",
+   "edited": "Der Tag neigt sich nun dem Ende entgegen",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "teilnehmen an",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to take part in",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "und nehmen an der Medien-AG am Schillergymnasium teil",
+    "t": 0
+   },
+   "example_new": "Ich nehme an einem Deutschkurs teil.",
+   "forms": "nimmt teil – hat teilgenommen",
+   "note": "der Teilnehmer"
+  },
+  {
+   "id": "v02",
+   "de": "AG",
+   "pos": "Nomen (Abk.)",
+   "article": "die",
+   "plural": "die AGs",
+   "en": "after-school club (Arbeitsgemeinschaft)",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "an der Medien-AG am Schillergymnasium",
+    "t": 0
+   },
+   "example_new": "Ich bin in der Theater-AG."
+  },
+  {
+   "id": "v03",
+   "de": "drehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to film, to shoot",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "heute drehen wir in Münster eine weitere Folge",
+    "t": 0
+   },
+   "example_new": "Wir drehen einen kurzen Film.",
+   "forms": "dreht – hat gedreht",
+   "note": "der Dreh"
+  },
+  {
+   "id": "v04",
+   "de": "schneien",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to snow",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Findest du es schön, dass es schneit",
+    "t": 24
+   },
+   "example_new": "Heute Nacht hat es geschneit.",
+   "forms": "es schneit – hat geschneit",
+   "note": "der Schnee"
+  },
+  {
+   "id": "v05",
+   "de": "Schal",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schals",
+   "en": "scarf",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "Dein Schal hält dich warm, oder was?",
+    "t": 42
+   },
+   "example_new": "Nimm einen Schal mit, es ist kalt!"
+  },
+  {
+   "id": "v06",
+   "de": "warm halten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to keep warm",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "Hält mich auch nicht warm.",
+    "t": 44
+   },
+   "example_new": "Die Jacke hält mich warm.",
+   "forms": "hält warm – hat warm gehalten"
+  },
+  {
+   "id": "v07",
+   "de": "Klausur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Klausuren",
+   "en": "exam (written)",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Wir haben jetzt gerade eine Klausur bestanden.",
+    "t": 55
+   },
+   "example_new": "Morgen schreibe ich eine Klausur in Mathe."
+  },
+  {
+   "id": "v08",
+   "de": "bestehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to pass (an exam)",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Wir haben jetzt gerade eine Klausur bestanden.",
+    "t": 55
+   },
+   "example_new": "Hast du die Prüfung bestanden?",
+   "forms": "besteht – hat bestanden",
+   "note": "Gegenteil: durchfallen"
+  },
+  {
+   "id": "v09",
+   "de": "Zahnmedizin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "dentistry",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Zahnmedizin. Beide.",
+    "t": 59
+   },
+   "example_new": "Sie studiert Zahnmedizin.",
+   "note": "der Zahnarzt"
+  },
+  {
+   "id": "v10",
+   "de": "Semester",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Semester",
+   "en": "semester, term",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "In welchem Semester seid ihr denn schon?",
+    "t": 60
+   },
+   "example_new": "Ich bin im dritten Semester."
+  },
+  {
+   "id": "v11",
+   "de": "unterwegs sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be out and about, to travel",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Sind Sie mit dem Fahrrad unterwegs?",
+    "t": 72
+   },
+   "example_new": "Ich bin viel mit dem Zug unterwegs."
+  },
+  {
+   "id": "v12",
+   "de": "lästern über",
+   "pos": "Verb + Akk. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to gossip about, to bitch about",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Also ein bisschen lästern über heiße Typen und so?",
+    "t": 82
+   },
+   "example_new": "Sie lästern immer über die Kollegen.",
+   "forms": "lästert – hat gelästert"
+  },
+  {
+   "id": "v13",
+   "de": "Pause machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take a break",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Pause machen vom Lernen.",
+    "t": 86
+   },
+   "example_new": "Lass uns kurz Pause machen."
+  },
+  {
+   "id": "v14",
+   "de": "Abschlussarbeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Abschlussarbeiten",
+   "en": "thesis, final paper",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Semesterarbeiten, Abschlussarbeiten.",
+    "t": 91
+   },
+   "example_new": "Er schreibt gerade seine Abschlussarbeit."
+  },
+  {
+   "id": "v15",
+   "de": "Anglistik",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "English studies",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Anglistik.",
+    "t": 92
+   },
+   "example_new": "Anglistik ist ein beliebtes Studienfach."
+  },
+  {
+   "id": "v16",
+   "de": "endlich",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "finally, at last",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Endlich Schnee?",
+    "t": 98
+   },
+   "example_new": "Endlich ist Wochenende!"
+  },
+  {
+   "id": "v17",
+   "de": "Lieblingsort",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Lieblingsorte",
+   "en": "favourite place",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "ist nämlich auch mein Lieblingsort",
+    "t": 106
+   },
+   "example_new": "Das Café ist mein Lieblingsort.",
+   "note": "Lieblings- + Nomen"
+  },
+  {
+   "id": "v18",
+   "de": "WG",
+   "pos": "Nomen (Abk.)",
+   "article": "die",
+   "plural": "die WGs",
+   "en": "shared flat (Wohngemeinschaft)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Nein, ich wohne hier in einer WG.",
+    "t": 119
+   },
+   "example_new": "Ich wohne mit drei Leuten in einer WG."
+  },
+  {
+   "id": "v19",
+   "de": "Krankenpflegerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Krankenpflegerinnen",
+   "en": "nurse (f)",
+   "level": "core",
+   "group": "Beruf",
+   "example_video": {
+    "text": "eine Ausbildung zur Gesundheits- und Krankenpflegerin",
+    "t": 119
+   },
+   "example_new": "Meine Schwester ist Krankenpflegerin.",
+   "note": "der Krankenpfleger; ugs.: die Krankenschwester"
+  },
+  {
+   "id": "v20",
+   "de": "Moin!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Hi! (northern German greeting)",
+   "level": "expression",
+   "group": "Begrüßung",
+   "example_video": {
+    "text": "Moin! Guten Hunger!",
+    "t": 132
+   },
+   "example_new": "Moin, wie geht's?",
+   "note": "in Norddeutschland zu jeder Tageszeit"
+  },
+  {
+   "id": "v21",
+   "de": "alles fit?",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "all good?",
+   "level": "expression",
+   "group": "Begrüßung",
+   "example_video": {
+    "text": "Na, alles fit?",
+    "t": 132
+   },
+   "example_new": "Na, alles fit bei dir?"
+  },
+  {
+   "id": "v22",
+   "de": "Brille",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Brillen",
+   "en": "glasses",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "Coole Brille, wie ich sehe!",
+    "t": 152
+   },
+   "example_new": "Ich brauche eine neue Brille."
+  },
+  {
+   "id": "v23",
+   "de": "auftreten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to perform",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "also wenn ich so live auftrete",
+    "t": 209
+   },
+   "example_new": "Die Band tritt heute Abend auf.",
+   "forms": "tritt auf – ist aufgetreten",
+   "note": "der Auftritt"
+  },
+  {
+   "id": "v24",
+   "de": "Straßenmusik",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "busking, street music",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Das Schöne an der Straßenmusik ist",
+    "t": 209
+   },
+   "example_new": "In der Fußgängerzone gibt es oft Straßenmusik.",
+   "note": "der Straßenmusiker"
+  },
+  {
+   "id": "v25",
+   "de": "Erfolg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Erfolge",
+   "en": "success",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Dann wünschen wir noch viel Erfolg dabei!",
+    "t": 220
+   },
+   "example_new": "Viel Erfolg bei der Prüfung!",
+   "note": "erfolgreich"
+  },
+  {
+   "id": "v26",
+   "de": "sich aussuchen",
+   "pos": "Verb, reflexiv, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to choose, to pick",
+   "level": "core",
+   "group": "Wünsche",
+   "example_video": {
+    "text": "Wenn Sie sich jetzt aussuchen könnten, wo Sie gerne wären",
+    "t": 230
+   },
+   "example_new": "Such dir einen Platz aus!",
+   "forms": "sucht sich aus – hat sich ausgesucht"
+  },
+  {
+   "id": "v27",
+   "de": "Berufskolleg",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Berufskollegs",
+   "en": "vocational college",
+   "level": "extra",
+   "group": "Schule",
+   "example_video": {
+    "text": "Ich bin am Hans-Böckler-Berufskolleg.",
+    "t": 245
+   },
+   "example_new": "Er macht sein Fachabitur am Berufskolleg."
+  },
+  {
+   "id": "v28",
+   "de": "sich dem Ende neigen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to draw to a close",
+   "level": "extra",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Der Tag neigt sich nun dem Ende entgegen",
+    "t": 259
+   },
+   "example_new": "Das Jahr neigt sich dem Ende zu.",
+   "note": "fest: sich dem Ende zuneigen / entgegenneigen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Wie geht's?",
+  "groups": [
+   {
+    "label": "Winter und Kleidung",
+    "items": [
+     "schneien",
+     "der Schal",
+     "warm halten",
+     "die Brille",
+     "endlich"
+    ]
+   },
+   {
+    "label": "Studium und Ausbildung",
+    "items": [
+     "die Klausur",
+     "bestehen",
+     "die Zahnmedizin",
+     "das Semester",
+     "die Abschlussarbeit",
+     "die Anglistik",
+     "die Krankenpflegerin",
+     "das Berufskolleg"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "unterwegs sein",
+     "lästern über",
+     "Pause machen",
+     "die WG",
+     "der Lieblingsort",
+     "sich aussuchen",
+     "sich dem Ende neigen"
+    ]
+   },
+   {
+    "label": "Schule, Medien, Musik",
+    "items": [
+     "teilnehmen an",
+     "die AG",
+     "drehen",
+     "auftreten",
+     "die Straßenmusik",
+     "der Erfolg",
+     "Moin!",
+     "alles fit?"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Wie geht's? – Befinden erfragen und beschreiben",
+   "title_en": "How are you? Asking about wellbeing",
+   "level_note": null,
+   "explanation": "Asking: Wie geht es Ihnen? / Wie geht's dir? / Wie geht's euch? / Geht es Ihnen gut? Colloquial: Na, alles fit? Alles klar? Answers: Mir geht's (ganz) gut / super / nicht so gut. In German, the person is in the dative: Mir geht es gut, ihm geht es schlecht. Feeling cold: Mir ist kalt. Ist euch nicht kalt? (also dative, not 'Ich bin kalt').",
+   "table": {
+    "head": [
+     "Frage",
+     "Antwort",
+     "Kasus"
+    ],
+    "rows": [
+     [
+      "Wie geht es Ihnen?",
+      "Mir geht es gut, danke.",
+      "Dativ"
+     ],
+     [
+      "Wie geht's euch?",
+      "Uns geht's ganz gut.",
+      "Dativ"
+     ],
+     [
+      "Ist dir kalt?",
+      "Ja, mir ist sehr kalt.",
+      "Dativ"
+     ],
+     [
+      "Na, alles fit?",
+      "Alles fit! / Alles klar!",
+      "ugs."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wie geht's euch?",
+     "t": 47
+    },
+    {
+     "text": "Ja, mir geht's ganz gut.",
+     "t": 242
+    },
+    {
+     "text": "Ist euch nicht ein bisschen kalt bei dem Wetter?",
+     "t": 49
+    }
+   ],
+   "examples_new": [
+    "Wie geht es Ihnen heute?",
+    "Mir ist zu warm hier drin.",
+    "Uns geht's prima, danke!"
+   ],
+   "pitfall": "Never say 'Ich bin kalt' for 'I am cold' – it means your personality is cold. Say: Mir ist kalt.",
+   "quick_check": [
+    {
+     "q": "Wie geht es ___? (Sie)",
+     "a": "Ihnen"
+    },
+    {
+     "q": "___ ist kalt. (ich)",
+     "a": "Mir"
+    },
+    {
+     "q": "Wie geht's ___? (ihr)",
+     "a": "euch"
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "Wenn ich es mir aussuchen könnte …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …? könnte, wäre and hätte are used directly (not with würde): Wenn ich könnte, wäre ich auf den Malediven.",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich es mir aussuchen könnte, wäre ich jetzt am Strand.",
+    "Wenn es wärmer wäre, würden wir draußen sitzen.",
+    "Ich wäre gern irgendwo, wo die Sonne scheint."
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Wenn Sie sich jetzt aussuchen könnten, wo Sie gerne wären: Wo wären Sie dann?",
+     "t": 230
+    },
+    {
+     "text": "Und wenn du dir einen Ort aussuchen könntest, wo du jetzt gern wärst: Welcher wäre das?",
+     "t": 249
+    },
+    {
+     "text": "Irgendwo, wo es wärmer wäre.",
+     "t": 254
+    }
+   ]
+  },
+  {
+   "title_de": "Zeitangaben: vorher, danach, seit, um, halb",
+   "title_en": "Review: ab Mai, im fünften Semester",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 13)",
+   "explanation": "Useful time expressions: um 18:30 Uhr (exact time), eine Viertelstunde vorher (before) / danach (after), seit + Dativ (since, for – still ongoing: seit einer Ewigkeit, seit zwei Jahren), vor + Dativ (ago: vor zwei Jahren). Informal clock times: halb sieben = 6:30; zwanzig nach vier = 4:20; Viertel vor acht = 7:45. ab + time = from … on: ab Mai, ab nächster Woche. Ordinal numbers: im fünften Semester, im dritten Jahr.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "um + Uhrzeit",
+      "at",
+      "Wir sind um 18:30 Uhr verabredet."
+     ],
+     [
+      "vorher / danach",
+      "before / after",
+      "Ich bin fünf Minuten vorher da."
+     ],
+     [
+      "seit + Dativ",
+      "for (still now)",
+      "Ich warte seit einer Ewigkeit."
+     ],
+     [
+      "vor + Dativ",
+      "ago",
+      "Ich habe ihn vor zwei Jahren gesehen."
+     ],
+     [
+      "halb / Viertel nach / vor",
+      "clock times",
+      "halb fünf = 4:30; zwanzig nach vier = 4:20"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ab Montag arbeite ich in Münster.",
+    "Ich bin im dritten Semester.",
+    "Noch zwei Wochen bis zu den Ferien."
+   ],
+   "pitfall": "halb acht = 7:30, not 8:30! German counts towards the next hour.",
+   "quick_check": [
+    {
+     "q": "Ich wohne ___ fünf Jahren in Berlin. (still now)",
+     "a": "seit"
+    },
+    {
+     "q": "halb neun = ___ Uhr",
+     "a": "8:30"
+    },
+    {
+     "q": "Ich war ___ zwei Wochen in Wien. (ago)",
+     "a": "vor"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Im fünften jetzt.",
+     "t": 63
+    },
+    {
+     "text": "Ich mache ab Mai eine Ausbildung",
+     "t": 119
+    },
+    {
+     "text": "Ja, sechs Semester noch.",
+     "t": 65
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Grüße in Deutschland",
+  "explanation": "Greetings differ by region: Moin (north, all day), Servus (south, Austria), Grüß Gott (Bavaria, Austria), Grüezi (Switzerland), Hallo and Guten Tag (everywhere). Moin has a long o and a short in: [mɔɪ̯n]. Ciao [tʃaʊ] is used informally for goodbye all over Germany.",
+  "items": [
+   {
+    "de": "Moin!",
+    "note": "Norden"
+   },
+   {
+    "de": "Servus!",
+    "note": "Süden"
+   },
+   {
+    "de": "Grüß Gott!",
+    "note": "Bayern, Österreich"
+   },
+   {
+    "de": "Tschüss!",
+    "note": "überall, informell"
+   }
+  ],
+  "task": "Sagen Sie: „Moin! Na, alles fit? – Ja, mir geht's gut, nur ist mir ein bisschen kalt.“"
+ },
+ "real_life": [
+  {
+   "title": "Vor der Uni",
+   "context": "Zwei Kommilitoninnen treffen sich. / Two fellow students meet.",
+   "lines": [
+    {
+     "speaker": "Lea",
+     "text": "Moin! Na, wie geht's?"
+    },
+    {
+     "speaker": "Emma",
+     "text": "Super! Ich habe gerade meine Klausur bestanden."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Glückwunsch! In welchem Semester bist du jetzt?"
+    },
+    {
+     "speaker": "Emma",
+     "text": "Im fünften. Und dir? Ist dir nicht kalt ohne Schal?"
+    },
+    {
+     "speaker": "Lea",
+     "text": "Doch, total! Wenn ich es mir aussuchen könnte, wäre ich jetzt in Spanien."
+    }
+   ]
+  },
+  {
+   "title": "Beim Arzt",
+   "context": "Eine Krankenpflegerin und ein Patient. / A nurse and a patient.",
+   "lines": [
+    {
+     "speaker": "Pflegerin",
+     "text": "Guten Morgen, Herr Weber. Wie geht es Ihnen heute?"
+    },
+    {
+     "speaker": "Herr Weber",
+     "text": "Schon besser, danke. Nur ist mir ein bisschen kalt."
+    },
+    {
+     "speaker": "Pflegerin",
+     "text": "Ich bringe Ihnen eine zweite Decke."
+    },
+    {
+     "speaker": "Herr Weber",
+     "text": "Das ist nett. Vielen Dank!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Klausur",
+     "written exam"
+    ],
+    [
+     "bestehen",
+     "to pass"
+    ],
+    [
+     "der Schal",
+     "scarf"
+    ],
+    [
+     "die WG",
+     "shared flat"
+    ],
+    [
+     "auftreten",
+     "to perform"
+    ],
+    [
+     "lästern",
+     "to gossip"
+    ],
+    [
+     "unterwegs",
+     "out and about"
+    ],
+    [
+     "sich aussuchen",
+     "to choose"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer sagt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie findet Person 2 den Schnee?",
+     "options": [
+      "nicht so gut",
+      "super",
+      "romantisch"
+     ],
+     "answer": 0,
+     "explain": "„Nicht so gut.“",
+     "t": 39
+    },
+    {
+     "q": "Wie viele Semester haben die Zahnmedizin-Studentinnen noch?",
+     "options": [
+      "sechs",
+      "zwei",
+      "zehn"
+     ],
+     "answer": 0,
+     "explain": "„… sechs Semester noch.“",
+     "t": 65
+    },
+    {
+     "q": "Was ist der Lieblingsurlaubsort von Person 5?",
+     "options": [
+      "Spanien",
+      "Italien",
+      "die Malediven"
+     ],
+     "answer": 0,
+     "explain": "„Spanien, eigentlich.“",
+     "t": 105
+    },
+    {
+     "q": "Wo wäre Person 12 gern?",
+     "options": [
+      "in Australien",
+      "in Bulgarien",
+      "in China"
+     ],
+     "answer": 0,
+     "explain": "„… so Australien oder so.“",
+     "t": 254
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 1 kommt aus Münster.",
+     "answer": false,
+     "explain": "„Nee, also ich studiere hier.“",
+     "t": 30
+    },
+    {
+     "q": "Person 4 macht Pause vom Lernen.",
+     "answer": true,
+     "explain": "„Pause machen vom Lernen.“",
+     "t": 86
+    },
+    {
+     "q": "In Bulgarien ist es wärmer als in Münster.",
+     "answer": false,
+     "explain": "„… in Bulgarien ist es kälter als hier.“",
+     "t": 177
+    },
+    {
+     "q": "Person 11 findet es sehr kalt.",
+     "answer": true,
+     "explain": "„Doch, sehr kalt.“",
+     "t": 228
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wie geht's?",
+   "instruction_de": "Ergänzen Sie mir, dir, Ihnen oder euch.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wie geht es ___? (Sie)",
+     "answers": [
+      "Ihnen"
+     ],
+     "explain": "Sie → Ihnen."
+    },
+    {
+     "q": "Wie geht's ___? (ihr)",
+     "answers": [
+      "euch"
+     ],
+     "explain": "ihr → euch."
+    },
+    {
+     "q": "___ geht's ganz gut. (ich)",
+     "answers": [
+      "Mir"
+     ],
+     "explain": "ich → mir."
+    },
+    {
+     "q": "Ist ___ nicht kalt? (du)",
+     "answers": [
+      "dir"
+     ],
+     "explain": "du → dir."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wünsche",
+   "instruction_de": "Ergänzen Sie könnte, könntest, wäre oder wären.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wenn Sie es sich aussuchen könnten, wo ___ Sie dann?",
+     "answers": [
+      "wären"
+     ],
+     "explain": "Sie wären."
+    },
+    {
+     "q": "Wenn du dir einen Ort aussuchen ___ …",
+     "answers": [
+      "könntest"
+     ],
+     "explain": "du könntest."
+    },
+    {
+     "q": "Irgendwo, wo es wärmer ___.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "es wäre."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Zeit",
+   "instruction_de": "Ergänzen Sie ab, im oder noch.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich mache ___ Mai eine Ausbildung.",
+     "answers": [
+      "ab"
+     ],
+     "explain": "ab = von … an."
+    },
+    {
+     "q": "Wir sind ___ fünften Semester.",
+     "answers": [
+      "im"
+     ],
+     "explain": "im + Ordinalzahl."
+    },
+    {
+     "q": "Sechs Semester ___.",
+     "answers": [
+      "noch"
+     ],
+     "explain": "noch = bleibt übrig."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "ganz gut.",
+      "Mir",
+      "geht's"
+     ],
+     "answer": "Mir geht's ganz gut.",
+     "alt": []
+    },
+    {
+     "words": [
+      "kalt?",
+      "Ist",
+      "nicht",
+      "euch"
+     ],
+     "answer": "Ist euch nicht kalt?",
+     "alt": []
+    },
+    {
+     "words": [
+      "bestanden.",
+      "Wir",
+      "eine Klausur",
+      "haben"
+     ],
+     "answer": "Wir haben eine Klausur bestanden.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mit dem Fahrrad",
+      "Ich",
+      "unterwegs.",
+      "bin"
+     ],
+     "answer": "Ich bin mit dem Fahrrad unterwegs.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Na, alles fit?“",
+     "options": [
+      "Geht's dir gut?",
+      "Machst du Sport?",
+      "Bist du fertig?"
+     ],
+     "answer": 0,
+     "explain": "= Wie geht's? (ugs.)",
+     "t": 132
+    },
+    {
+     "q": "„So eine Liveprobe, quasi.“",
+     "options": [
+      "ein Test vor Publikum",
+      "eine Musikschule",
+      "eine CD-Aufnahme"
+     ],
+     "answer": 0,
+     "explain": "Probe = Test.",
+     "t": 209
+    },
+    {
+     "q": "„Nichts Besonderes.“",
+     "options": [
+      "nichts Spezielles",
+      "etwas sehr Wichtiges",
+      "etwas Neues"
+     ],
+     "answer": 0,
+     "explain": "= normal.",
+     "t": 126
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Ein kalter Tag",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wie geht es Ihnen heute? Wie ist das Wetter? Was machen Sie gerade (Schule, Studium, Arbeit)? Wo wären Sie jetzt gern?",
+   "instruction_en": "Write 80–100 words about your day.",
+   "items": [
+    {
+     "q": "Befinden – Wetter – Aktivität – Wunschort"
+    }
+   ],
+   "model": "Mir geht es heute ganz gut, obwohl es draußen schneit und sehr kalt ist. Zum Glück hält mich mein dicker Schal warm. Ich bin im dritten Semester und studiere Anglistik. Heute Morgen hatte ich eine Klausur, und ich glaube, ich habe sie bestanden! Jetzt mache ich Pause vom Lernen und gehe mit einer Freundin essen. Danach muss ich noch an meiner Semesterarbeit schreiben. Wenn ich es mir aussuchen könnte, wäre ich jetzt in Spanien am Strand. Aber ab Juli habe ich Semesterferien – dann fliege ich hin!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Smalltalk: Begrüßen Sie drei Personen, fragen Sie, wie es ihnen geht, und wo sie jetzt gern wären. / Greet people and make small talk.",
+  "prep": [
+   "Wie geht's dir?",
+   "Ist dir kalt / warm?",
+   "Wo wärst du jetzt gern?"
+  ],
+  "starters": [
+   "Moin! Na, alles fit?",
+   "Wie geht es Ihnen?",
+   "Mir geht's …",
+   "Mir ist kalt.",
+   "Wenn ich es mir aussuchen könnte, wäre ich …"
+  ],
+  "checklist": [
+   "I used the dative (mir, dir, Ihnen).",
+   "I said mir ist kalt correctly.",
+   "I used könnte / wäre.",
+   "I said goodbye."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie geht es ___? (Sie)",
+    "a": "Ihnen"
+   },
+   {
+    "q": "I am cold = ?",
+    "a": "Mir ist kalt."
+   },
+   {
+    "q": "Was ist eine WG?",
+    "a": "eine Wohngemeinschaft"
+   },
+   {
+    "q": "Partizip von „bestehen“?",
+    "a": "bestanden"
+   },
+   {
+    "q": "Wo sagt man „Moin“?",
+    "a": "in Norddeutschland"
+   },
+   {
+    "q": "Wenn ich es mir aussuchen ___, wäre ich am Meer.",
+    "a": "könnte"
+   }
+  ],
+  "can_do": [
+   "I can ask how someone is.",
+   "I can say I'm cold.",
+   "I can talk about studies.",
+   "I can say where I'd like to be."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie geht es Ihnen heute?",
+   "Mögen Sie Schnee? Warum (nicht)?",
+   "Wo wären Sie jetzt gern?",
+   "Was machen Sie gerade: Schule, Ausbildung, Studium oder Arbeit?"
+  ]
+ },
+ "culture_note": {
+  "title": "Schule, Ausbildung und Studium – drei Wege",
+  "text": "In this short episode, you meet people on all three typical paths of German education: pupils in a school media club (AG), trainees at a vocational college (Berufskolleg) who combine classroom learning with work in a company or hospital, and university students who count their progress in semesters. A bachelor's degree usually takes six semesters, dentistry about eleven. Many students live in shared flats (WGs). Münster, with around 60,000 students, is one of Germany's biggest university towns – and almost everyone gets around by bike."
+ }
+}
