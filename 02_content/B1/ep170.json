@@ -1,0 +1,2017 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 170,
+ "video_id": "JX7ckCSBD1k",
+ "video_title": "Germans Explain Their Names | Easy German 598",
+ "duration_s": 832,
+ "title_de": "Was bedeutet dein Name?",
+ "title_en": "Germans explain their names",
+ "hook": "Juli, Pina, Mimi, Deniz, Nika, Ben – people in Berlin explain where their names come from, why their parents chose them, which nicknames they have and what funny stories their names caused.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erkläre Herkunft und Bedeutung meines Namens.",
+   "en": "I explain the origin and meaning of my name."
+  },
+  {
+   "de": "Ich erzähle, warum meine Eltern den Namen gewählt haben.",
+   "en": "I tell why my parents chose my name."
+  },
+  {
+   "de": "Ich spreche über Spitznamen.",
+   "en": "I talk about nicknames."
+  },
+  {
+   "de": "Ich benutze „Ich werde … genannt“.",
+   "en": "I use 'Ich werde … genannt'."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "sich vorstellen",
+   "erklären",
+   "Geschichten erzählen"
+  ],
+  "wortschatz": [
+   "Familie",
+   "Sprache",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Passiv (Vorgangspassiv)",
+   "Irreale Vergangenheit: Fast wäre ich gestolpert."
+  ],
+  "aussprache": [
+   "ö und ä"
+  ],
+  "landeskunde": "Namen in Deutschland",
+  "film": "Germans Explain Their Names"
+ },
+ "meet_episode": {
+  "intro": "Cari and Janusch ask people in Berlin about their names, their meaning and their nicknames.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What does your name mean?",
+   "Why did your parents choose your name?",
+   "Do you have a nickname?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Names and their origins",
+      "Birthdays",
+      "Families"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people say about the meaning?",
+     "options": [
+      "They are not sure",
+      "They know exactly",
+      "Their name has no meaning"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What else do they talk about?",
+     "options": [
+      "Nicknames and funny stories",
+      "Their jobs",
+      "Their pets"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where does Mimi's name come from?",
+     "options": [
+      "Two Vietnamese names",
+      "A French film",
+      "Her grandmother"
+     ],
+     "answer": 0,
+     "t": 102
+    },
+    {
+     "q": "What does 'Deniz' mean?",
+     "options": [
+      "Ocean / sea",
+      "Sun",
+      "Star"
+     ],
+     "answer": 0,
+     "t": 167
+    },
+    {
+     "q": "Why is Sophie called Sophie?",
+     "options": [
+      "Her father read 'Sophie's World'",
+      "Her grandmother's name",
+      "A film star"
+     ],
+     "answer": 0,
+     "t": 241
+    },
+    {
+     "q": "Why wasn't one woman called Vanessa?",
+     "options": [
+      "The cat in the building was called Vanessa",
+      "Her mother didn't like it",
+      "It was too long"
+     ],
+     "answer": 0,
+     "t": 512
+    },
+    {
+     "q": "What does 'ben' mean in Turkish?",
+     "options": [
+      "I",
+      "you",
+      "good"
+     ],
+     "answer": 0,
+     "t": 759
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Wie heißt du?"
+  },
+  {
+   "id": "s002",
+   "t": 1,
+   "speaker": "Janusch",
+   "text": "Ich heiße Janusch. Und wie heißt du?"
+  },
+  {
+   "id": "s003",
+   "t": 5,
+   "speaker": "Cari",
+   "text": "Ich heiße Cari. Und wie heißt ihr? Schreibt uns in die Kommentare! Wir fragen jetzt Menschen, wie sie heißen. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 16,
+   "speaker": "Janusch",
+   "text": "Wie heißt du?"
+  },
+  {
+   "id": "s005",
+   "t": 17,
+   "speaker": "Passant/in",
+   "text": "Juli."
+  },
+  {
+   "id": "s006",
+   "t": 18,
+   "speaker": "Janusch",
+   "text": "Juli? Und was ist das für ein Name? Woher kommt das? Kommt das von einem Monatsnamen?"
+  },
+  {
+   "id": "s007",
+   "t": 27,
+   "speaker": "Passant/in",
+   "text": "Nein, es ist eine Abkürzung.",
+   "flag": "unclear",
+   "note": "Rest unclear"
+  },
+  {
+   "id": "s008",
+   "t": 32,
+   "speaker": "Passant/in",
+   "text": "Alina heiß ich, und ich glaube, der Name kommt aus dem Französischen."
+  },
+  {
+   "id": "s009",
+   "t": 40,
+   "speaker": "Passant/in",
+   "text": "Ich bin Sophie."
+  },
+  {
+   "id": "s010",
+   "t": 41,
+   "speaker": "Passant/in",
+   "text": "Mona."
+  },
+  {
+   "id": "s011",
+   "t": 41,
+   "speaker": "Passant/in",
+   "text": "Deniz."
+  },
+  {
+   "id": "s012",
+   "t": 43,
+   "speaker": "Passant/in",
+   "text": "Ich bin Tristan."
+  },
+  {
+   "id": "s013",
+   "t": 44,
+   "speaker": "Passant/in",
+   "text": "Ich bin Lilli."
+  },
+  {
+   "id": "s014",
+   "t": 47,
+   "speaker": "Passant/in",
+   "text": "Karsten."
+  },
+  {
+   "id": "s015",
+   "t": 47,
+   "speaker": "Janusch",
+   "text": "Karsten ist ein gestandener deutscher Name, oder?"
+  },
+  {
+   "id": "s016",
+   "t": 50,
+   "speaker": "Passant/in",
+   "text": "Ja, ein nordischer Name auf jeden Fall."
+  },
+  {
+   "id": "s017",
+   "t": 53,
+   "speaker": "Passant/in",
+   "text": "Ich heiße Annika."
+  },
+  {
+   "id": "s018",
+   "t": 55,
+   "speaker": "Janusch",
+   "text": "Ist Annika ein populärer Name in Deutschland?"
+  },
+  {
+   "id": "s019",
+   "t": 58,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, schon, so aus den 90ern relativ populär. Aktuell nicht mehr so."
+  },
+  {
+   "id": "s020",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Pina."
+  },
+  {
+   "id": "s021",
+   "t": 67,
+   "speaker": "Janusch",
+   "text": "Wie schön! Wo kommt dieser Name her?"
+  },
+  {
+   "id": "s022",
+   "t": 71,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, aus Italien, aber ich bin mir nicht sicher. Das ist eine Verkleinerung von Josephina.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 79,
+   "speaker": "Passant/in",
+   "text": "Ich bin Josefina."
+  },
+  {
+   "id": "s024",
+   "t": 82,
+   "speaker": "Passant/in",
+   "text": "Ich bin Katharina."
+  },
+  {
+   "id": "s025",
+   "t": 84,
+   "speaker": "Passant/in",
+   "text": "Mein Name ist Chris."
+  },
+  {
+   "id": "s026",
+   "t": 86,
+   "speaker": "Janusch",
+   "text": "Und was bedeutet Chris?"
+  },
+  {
+   "id": "s027",
+   "t": 88,
+   "speaker": "Passant/in",
+   "text": "Das ist der Schutzengel der Autofahrer.",
+   "flag": "unclear",
+   "note": "He means St. Christopher"
+  },
+  {
+   "id": "s028",
+   "t": 92,
+   "speaker": "Passant/in",
+   "text": "Ich heiße Mimi."
+  },
+  {
+   "id": "s029",
+   "t": 94,
+   "speaker": "Janusch",
+   "text": "Erzähl mir etwas von deinem Namen."
+  },
+  {
+   "id": "s030",
+   "t": 102,
+   "speaker": "Passant/in",
+   "text": "Mein Vater ist Vietnamese, meine Mama ist Deutsche, und das sind eigentlich zwei vietnamesische Namen, und meine Eltern haben die quasi zusammengestellt: Mimi."
+  },
+  {
+   "id": "s031",
+   "t": 112,
+   "speaker": "Janusch",
+   "text": "Ist doch wunderschön!"
+  },
+  {
+   "id": "s032",
+   "t": 116,
+   "speaker": "Passant/in",
+   "text": "Ben."
+  },
+  {
+   "id": "s033",
+   "t": 116,
+   "speaker": "Janusch",
+   "text": "Ben hört sich ein bisschen amerikanisch an. Du bist aber Deutscher, oder?"
+  },
+  {
+   "id": "s034",
+   "t": 122,
+   "speaker": "Passant/in",
+   "text": "Fast."
+  },
+  {
+   "id": "s035",
+   "t": 123,
+   "speaker": "Janusch",
+   "text": "Was heißt „fast“?"
+  },
+  {
+   "id": "s036",
+   "t": 124,
+   "speaker": "Passant/in",
+   "text": "Ich bin auch noch Franzose."
+  },
+  {
+   "id": "s037",
+   "t": 127,
+   "speaker": "Passant/in",
+   "text": "Ich heiße Nika."
+  },
+  {
+   "id": "s038",
+   "t": 130,
+   "speaker": "Janusch",
+   "text": "Und du kommst aus Russland, habe ich schon erfahren. Ist Nika ein russischer Name?"
+  },
+  {
+   "id": "s039",
+   "t": 137,
+   "speaker": "Passant/in",
+   "text": "Nika ist ursprünglich ein griechischer Name, und in Russland trifft man ihn nicht so häufig."
+  },
+  {
+   "id": "s040",
+   "t": 144,
+   "speaker": "Passant/in",
+   "text": "Melina."
+  },
+  {
+   "id": "s041",
+   "t": 145,
+   "speaker": "Passant/in",
+   "text": "Und ich heiße Sandra."
+  },
+  {
+   "id": "s042",
+   "t": 149,
+   "speaker": "Janusch",
+   "text": "Was bedeutet Melina? Wo kommt dieser Name her?"
+  },
+  {
+   "id": "s043",
+   "t": 152,
+   "speaker": "Passant/in",
+   "text": "Ich habe es ehrlich gesagt nie so richtig nachgeschaut, aber ich glaube, irgendwas Griechisches. Bin mir nicht ganz sicher."
+  },
+  {
+   "id": "s044",
+   "t": 159,
+   "speaker": "Janusch",
+   "text": "Und Deniz, wo kommt dieser Name her?"
+  },
+  {
+   "id": "s045",
+   "t": 162,
+   "speaker": "Passant/in",
+   "text": "Der kommt aus dem Türkischen, tatsächlich."
+  },
+  {
+   "id": "s046",
+   "t": 165,
+   "speaker": "Janusch",
+   "text": "Und was bedeutet er?"
+  },
+  {
+   "id": "s047",
+   "t": 167,
+   "speaker": "Passant/in",
+   "text": "Ozean, also Meer."
+  },
+  {
+   "id": "s048",
+   "t": 170,
+   "speaker": "Janusch",
+   "text": "Und hat der Name Annika irgendeine Bedeutung? Was ist die Etymologie von dem Namen?"
+  },
+  {
+   "id": "s049",
+   "t": 178,
+   "speaker": "Passant/in",
+   "text": "Also ich glaube, der Name kommt aus dem Schwedischen und bedeutet so was wie „Gottes Gnade“. Aber ich bin auch nicht hundertprozentig sicher."
+  },
+  {
+   "id": "s050",
+   "t": 189,
+   "speaker": "Janusch",
+   "text": "Etwas, was wir alle brauchen: Gottes Gnade."
+  },
+  {
+   "id": "s051",
+   "t": 191,
+   "speaker": "Passant/in",
+   "text": "Katharina heißt, glaube ich, „die Reine“ oder so, aber ich bin mir nicht sicher."
+  },
+  {
+   "id": "s052",
+   "t": 204,
+   "speaker": "Passant/in",
+   "text": "Josefina – die von Gott Gegebene.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 208,
+   "speaker": "Janusch",
+   "text": "Und was haben sich deine Eltern gedacht, als sie dir diesen Namen gegeben haben?"
+  },
+  {
+   "id": "s054",
+   "t": 213,
+   "speaker": "Passant/in",
+   "text": "Ich sollte eigentlich ein Junge sein und Julian heißen."
+  },
+  {
+   "id": "s055",
+   "t": 217,
+   "speaker": "Janusch",
+   "text": "Ah! Und woher weißt du das? Haben dir die Eltern das erzählt?"
+  },
+  {
+   "id": "s056",
+   "t": 223,
+   "speaker": "Passant/in",
+   "text": "Genau."
+  },
+  {
+   "id": "s057",
+   "t": 223,
+   "speaker": "Janusch",
+   "text": "Und warst du nicht sauer, ein bisschen?"
+  },
+  {
+   "id": "s058",
+   "t": 226,
+   "speaker": "Passant/in",
+   "text": "Nö."
+  },
+  {
+   "id": "s059",
+   "t": 232,
+   "speaker": "Janusch",
+   "text": "Warum haben dich deine Eltern Sophie genannt?"
+  },
+  {
+   "id": "s060",
+   "t": 236,
+   "speaker": "Passant/in",
+   "text": "Eigentlich sollte ich Lea heißen."
+  },
+  {
+   "id": "s061",
+   "t": 240,
+   "speaker": "Janusch",
+   "text": "Auch ein schöner Name."
+  },
+  {
+   "id": "s062",
+   "t": 241,
+   "speaker": "Passant/in",
+   "text": "Auch ein schöner Name. Aber mein Papa hat dann kurz vor der Geburt das Buch „Sofies Welt“ gelesen, und darauf sind sie dann doch auf Sophie gekommen."
+  },
+  {
+   "id": "s063",
+   "t": 250,
+   "speaker": "Passant/in",
+   "text": "Die haben mich nach einer Tänzerin benannt. Die heißt Pina Bausch. Ich weiß nicht, ob Sie die kennen."
+  },
+  {
+   "id": "s064",
+   "t": 258,
+   "speaker": "Janusch",
+   "text": "Warum haben dich deine Eltern Chris genannt?"
+  },
+  {
+   "id": "s065",
+   "t": 260,
+   "speaker": "Passant/in",
+   "text": "Die fanden den Namen schön, und es ist ein kurzer Name, weil ich noch einen Zweitnamen habe, und dann muss das so kurz wie möglich sein."
+  },
+  {
+   "id": "s066",
+   "t": 268,
+   "speaker": "Janusch",
+   "text": "Was ist dein zweiter Name?"
+  },
+  {
+   "id": "s067",
+   "t": 270,
+   "speaker": "Passant/in",
+   "text": "Matthias."
+  },
+  {
+   "id": "s068",
+   "t": 271,
+   "speaker": "Passant/in",
+   "text": "Meine Mutter ist Britin, mein Vater ist Spanier."
+  },
+  {
+   "id": "s069",
+   "t": 274,
+   "speaker": "Janusch",
+   "text": "Wow! Warum sprichst du so toll Deutsch?"
+  },
+  {
+   "id": "s070",
+   "t": 277,
+   "speaker": "Passant/in",
+   "text": "In Deutschland geboren und aufgewachsen. Lilli ist in England ganz gewöhnlich eigentlich, und ich glaube, die Lilie ist eine der ältesten Blumen, die es gab. Rosen und Lilien sind, glaube ich, die ersten Blumen, wenn ich mich nicht täusche. Wurde mir jedenfalls so erzählt, dass das die Inspiration meiner Eltern war."
+  },
+  {
+   "id": "s071",
+   "t": 297,
+   "speaker": "Janusch",
+   "text": "Was haben sich deine Eltern gedacht, als sie dich Ben genannt haben?"
+  },
+  {
+   "id": "s072",
+   "t": 301,
+   "speaker": "Passant/in",
+   "text": "Dadurch, dass meine Familie aus Frankreich und Deutschland kommt und auch aus Amerika, brauchten wir einen Namen, der überall passt, den jeder aussprechen kann."
+  },
+  {
+   "id": "s073",
+   "t": 309,
+   "speaker": "Passant/in",
+   "text": "Also meine Mutter fand den Namen „Mai“ immer schon ganz schön. Deswegen wollte sie, dass es irgendwas mit „Mai“ ist. Und mein Vater wollte, dass „Mi“ mit drin ist, weil meine große Schwester Mina heißt, dass es dann auch zusammenpasst.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s074",
+   "t": 321,
+   "speaker": "Passant/in",
+   "text": "Die wollten einen Namen, der sowohl auf Deutsch als auch auf Türkisch geht."
+  },
+  {
+   "id": "s075",
+   "t": 326,
+   "speaker": "Janusch",
+   "text": "Sind deine Eltern türkisch?"
+  },
+  {
+   "id": "s076",
+   "t": 328,
+   "speaker": "Passant/in",
+   "text": "Mein Vater ja, meine Mutter nicht."
+  },
+  {
+   "id": "s077",
+   "t": 330,
+   "speaker": "Janusch",
+   "text": "Ah, wie schön! Und sprichst du Türkisch?"
+  },
+  {
+   "id": "s078",
+   "t": 332,
+   "speaker": "Passant/in",
+   "text": "Ein bisschen, ja."
+  },
+  {
+   "id": "s079",
+   "t": 410,
+   "speaker": "Janusch",
+   "text": "Hättest du gerne einen anderen Namen?"
+  },
+  {
+   "id": "s080",
+   "t": 414,
+   "speaker": "Passant/in",
+   "text": "Nein, eigentlich nicht. Und wenn ja, dann – meine Patentante ist Kiki, und das ist mein Zweitname, und den finde ich eigentlich auch ganz schön. Also dann Kiki."
+  },
+  {
+   "id": "s081",
+   "t": 426,
+   "speaker": "Janusch",
+   "text": "Aber ist Kiki dann eine Abkürzung von einem Namen?"
+  },
+  {
+   "id": "s082",
+   "t": 430,
+   "speaker": "Passant/in",
+   "text": "Kirsten."
+  },
+  {
+   "id": "s083",
+   "t": 430,
+   "speaker": "Janusch",
+   "text": "Ach, Kirsten, voll schön!"
+  },
+  {
+   "id": "s084",
+   "t": 432,
+   "speaker": "Passant/in",
+   "text": "Nicht so schön wie Kiki."
+  },
+  {
+   "id": "s085",
+   "t": 436,
+   "speaker": "Passant/in",
+   "text": "Ich finde zum Beispiel den alten deutschen Namen Fanny irgendwie schön. Das ist auch ein relativ alter weiblicher Name, aber ich find den irgendwie schön."
+  },
+  {
+   "id": "s086",
+   "t": 451,
+   "speaker": "Passant/in",
+   "text": "Das ist eine gute Frage. Johanna oder so."
+  },
+  {
+   "id": "s087",
+   "t": 457,
+   "speaker": "Passant/in",
+   "text": "James. James ist schön."
+  },
+  {
+   "id": "s088",
+   "t": 461,
+   "speaker": "Janusch",
+   "text": "Ist sehr englisch, oder?"
+  },
+  {
+   "id": "s089",
+   "t": 464,
+   "speaker": "Passant/in",
+   "text": "Also als Kind wollte ich immer Kimberly heißen, tatsächlich. Ich hatte dann später eine Freundin, die Kimberly hieß, und das fand ich total cool."
+  },
+  {
+   "id": "s090",
+   "t": 478,
+   "speaker": "Passant/in",
+   "text": "Ich finde tatsächlich Emilia schön, aber ich bin ganz zufrieden mit meinem Namen. Es könnte schlimmer sein."
+  },
+  {
+   "id": "s091",
+   "t": 486,
+   "speaker": "Passant/in",
+   "text": "Ich weiß eigentlich überhaupt nicht, was für einen anderen Vornamen ich wählen würde. Aber wenn ich ihn ändern müsste, vielleicht irgendwas, was nicht so häufig ist, oder einen Unisex-Namen. Ich find es immer schade, wenn man zusammen zur Schule geht, und dann heißen in der Klasse drei Leute gleich. Was ja auch in Ordnung ist, aber ich finde es auch schön, wenn man da so ein bisschen seine eigene Sache hat."
+  },
+  {
+   "id": "s092",
+   "t": 512,
+   "speaker": "Passant/in",
+   "text": "Ich weiß, dass ich eigentlich Vanessa geheißen hätte. Aber die Katze aus dem Wohnhaus hieß Vanessa, und dann hat mein Papa gesagt: Meine Tochter heißt nicht wie die Katze aus dem Wohnhaus!"
+  },
+  {
+   "id": "s093",
+   "t": 528,
+   "speaker": "Passant/in",
+   "text": "Mein Sohn heißt Manuel. Aber ich wollte, dass er Emmanuel heißt, wie Immanuel Kant. Aber seine Mama hat gesagt: So einen Namen kann er nicht tragen. Und dann hat sie ihn Manuel genannt. Aber man gewöhnt sich an die Namen. Ich kann mir gar nicht vorstellen, wie er anders heißen könnte.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s094",
+   "t": 549,
+   "speaker": "Janusch",
+   "text": "Hattest du einen Spitznamen, als du jung warst?"
+  },
+  {
+   "id": "s095",
+   "t": 553,
+   "speaker": "Passant/in",
+   "text": "Ja, also am liebsten habe ich natürlich immer „Tristi“ gehört, von meinen Eltern und von meinem Onkel. Bei meinen Freunden heiße ich jetzt „Trissi“. Und ich hatte mal eine in der Kita, die hat mich immer „Trischi“ genannt, so berlinerisch halt."
+  },
+  {
+   "id": "s096",
+   "t": 574,
+   "speaker": "Passant/in",
+   "text": "Ich hatte Mitschüler früher, in der achten Klasse, die haben mich immer „Sunny Baby“ genannt. Das hat mir nicht so gefallen, aber rückblickend ist das auch lustig."
+  },
+  {
+   "id": "s097",
+   "t": 584,
+   "speaker": "Passant/in",
+   "text": "Bei mir „Melinski“ oder „Meli“. Das ist, glaube ich, von meinem polnischen Exfreund, tatsächlich. Da wird viel mit „-ski“ gearbeitet.",
+   "flag": "unclear",
+   "note": "Surname omitted"
+  },
+  {
+   "id": "s098",
+   "t": 605,
+   "speaker": "Passant/in",
+   "text": "Nee, Lilli ist schon so kurz und knapp. Das ist eigentlich immer bei Lilli geblieben. Manchmal „Lils“, wenn meine Freunde witzig sein wollen."
+  },
+  {
+   "id": "s099",
+   "t": 617,
+   "speaker": "Passant/in",
+   "text": "Kam so ein bisschen drauf an. Also ich bin bei München groß geworden, da hieß ich Jule. Dann habe ich in England ganz lange gewohnt, da hieß ich Julie. Und hier in Berlin habe ich mich dann irgendwann als Juli vorgestellt, weil es einfach war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s100",
+   "t": 647,
+   "speaker": "Passant/in",
+   "text": "Mich hat meine Nichte, als sie klein war, „Kaken“ genannt, weil sie das nicht richtig aussprechen konnte.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s101",
+   "t": 656,
+   "speaker": "Passant/in",
+   "text": "Also ich habe einen Spitznamen, „Mimo“, aber ich werde von den meisten Leuten mit meinem ganzen Namen genannt. Ich habe eine Freundin, die mich gerne „Mimi“ nennt, aber das mag ich nicht so. Deswegen bleiben die meisten schon bei meinem Namen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s102",
+   "t": 675,
+   "speaker": "Passant/in",
+   "text": "Meine Mama nennt mich „Nikuschka“. Das finde ich auch richtig schön. Und was ich auch mag: Ich mag es, mit meinem Vatersnamen genannt zu werden. Im Russischen gibt es auch einen Vatersnamen, also mein voller Name wäre dann Nika Viktorowna. Ich habe in Russland als Lehrerin gearbeitet, und da nennt man die Lehrerin dann mit dem Vatersnamen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s103",
+   "t": 703,
+   "speaker": "Janusch",
+   "text": "Ich mag das mit dem Vatersnamen. Ich würde dann heißen: Janusch Konradowitsch. Konrad ist mein Vater."
+  },
+  {
+   "id": "s104",
+   "t": 713,
+   "speaker": "Janusch",
+   "text": "Versucht, euch an irgendeine Geschichte zu erinnern, die mit eurem Namen zu tun hat, wo ihr vielleicht Probleme hattet oder Vorteile hattet, oder es gab ein Missverständnis."
+  },
+  {
+   "id": "s105",
+   "t": 728,
+   "speaker": "Passant/in",
+   "text": "Also man kann ja sehen, ich bin Schwarz, und wenn ich meinen vollen Namen ausspreche – meinen Nachnamen möchte ich nicht sagen –, dann denken viele Leute, dass ich eine klassische deutsche weiße Person bin, und sind dann oft überrascht, wenn sie mich sehen. Bei Sandra. Da hatte eine Nachbarin bei mir geklingelt, sie kannte mich noch nicht und hatte nur meinen Nachnamen auf dem Klingelschild gesehen. Sie hat mir dann gesagt, sie hätte jetzt keine „exotische“ Person erwartet."
+  },
+  {
+   "id": "s106",
+   "t": 759,
+   "speaker": "Passant/in",
+   "text": "Ich habe einen großen Familienkreis und Freundeskreis, die Türken sind, und „ben“ heißt ja auf Türkisch „ich“. Dann habe ich mich halt immer angesprochen gefühlt, aber ich war halt nie gemeint."
+  },
+  {
+   "id": "s107",
+   "t": 776,
+   "speaker": "Cari",
+   "text": "Jetzt seid ihr dran. Wir freuen uns auf eure Kommentare. Schreibt mal: Wie ist euer Name, und woher kommt dieser Name? Ich freue mich auf all die Geschichten. Danke fürs Zusehen, ciao, tschüss!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 336,
+   "asr": "Sponsor: tutoring platform",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:36–06:50) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 788,
+   "asr": "Outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:08–13:52) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about first names. First names are kept because they are the topic of the video; surnames are omitted. The sponsor segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 39,
+   "asr": "dennis",
+   "edited": "Deniz",
+   "reason": "Spelling (Turkish name meaning 'sea')",
+   "confidence": "high"
+  },
+  {
+   "t": 87,
+   "asr": "der schutzengel der autofahrer",
+   "edited": "(kept)",
+   "reason": "Refers to St. Christopher, patron saint of travellers",
+   "confidence": "medium"
+  },
+  {
+   "t": 419,
+   "asr": "partnentante",
+   "edited": "Patentante",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 436,
+   "asr": "funny",
+   "edited": "Fanny",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 597,
+   "asr": "hamerskii",
+   "edited": "(omitted)",
+   "reason": "Surname omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 685,
+   "asr": "n wiktor",
+   "edited": "Nika Viktorowna",
+   "reason": "Patronymic reconstructed",
+   "confidence": "low"
+  },
+  {
+   "t": 703,
+   "asr": "konradovit",
+   "edited": "Konradowitsch",
+   "reason": "Spelling",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Abkürzung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Abkürzungen",
+   "en": "abbreviation, short form",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Nein, es ist eine Abkürzung.",
+    "t": 27
+   },
+   "example_new": "„Juli“ ist eine Abkürzung von „Julia“."
+  },
+  {
+   "id": "v02",
+   "de": "gestanden",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "established, seasoned",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Karsten ist ein gestandener deutscher Name",
+    "t": 47
+   },
+   "example_new": "Er ist ein gestandener Mann."
+  },
+  {
+   "id": "v03",
+   "de": "Verkleinerung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Verkleinerungen",
+   "en": "diminutive",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Das ist eine Verkleinerung von Josephina.",
+    "t": 71
+   },
+   "example_new": "„Häuschen“ ist eine Verkleinerung von „Haus“."
+  },
+  {
+   "id": "v04",
+   "de": "Schutzengel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schutzengel",
+   "en": "guardian angel",
+   "level": "core",
+   "group": "Glauben",
+   "example_video": {
+    "text": "Das ist der Schutzengel der Autofahrer.",
+    "t": 88
+   },
+   "example_new": "Du hattest einen Schutzengel!"
+  },
+  {
+   "id": "v05",
+   "de": "zusammenstellen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to put together",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "und meine Eltern haben die quasi zusammengestellt",
+    "t": 102
+   },
+   "example_new": "Ich stelle ein Menü zusammen.",
+   "forms": "stellt zusammen – hat zusammengestellt"
+  },
+  {
+   "id": "v06",
+   "de": "ursprünglich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "originally",
+   "level": "core",
+   "group": "Herkunft",
+   "example_video": {
+    "text": "Nika ist ursprünglich ein griechischer Name",
+    "t": 137
+   },
+   "example_new": "Ursprünglich komme ich aus Polen."
+  },
+  {
+   "id": "v07",
+   "de": "nachschauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to look up",
+   "level": "core",
+   "group": "Wissen",
+   "example_video": {
+    "text": "Ich habe es ehrlich gesagt nie so richtig nachgeschaut",
+    "t": 152
+   },
+   "example_new": "Ich schaue im Wörterbuch nach.",
+   "forms": "schaut nach – hat nachgeschaut"
+  },
+  {
+   "id": "v08",
+   "de": "Bedeutung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bedeutungen",
+   "en": "meaning",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Und hat der Name Annika irgendeine Bedeutung?",
+    "t": 170
+   },
+   "example_new": "Was ist die Bedeutung von diesem Wort?"
+  },
+  {
+   "id": "v09",
+   "de": "Gnade",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "grace, mercy",
+   "level": "extra",
+   "group": "Glauben",
+   "example_video": {
+    "text": "bedeutet so was wie „Gottes Gnade“",
+    "t": 178
+   },
+   "example_new": "Er bat um Gnade."
+  },
+  {
+   "id": "v10",
+   "de": "sauer sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be annoyed",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und warst du nicht sauer, ein bisschen?",
+    "t": 223
+   },
+   "example_new": "Bist du sauer auf mich?"
+  },
+  {
+   "id": "v11",
+   "de": "Geburt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Geburten",
+   "en": "birth",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "kurz vor der Geburt",
+    "t": 241
+   },
+   "example_new": "Die Geburt war im Krankenhaus."
+  },
+  {
+   "id": "v12",
+   "de": "benennen nach",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to name after",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Die haben mich nach einer Tänzerin benannt.",
+    "t": 250
+   },
+   "example_new": "Die Straße ist nach Goethe benannt.",
+   "forms": "benennt – hat benannt"
+  },
+  {
+   "id": "v13",
+   "de": "Zweitname",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Zweitnamen",
+   "en": "middle name",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "weil ich noch einen Zweitnamen habe",
+    "t": 260
+   },
+   "example_new": "Mein Zweitname ist Maria."
+  },
+  {
+   "id": "v14",
+   "de": "gewöhnlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "common, ordinary",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Lilli ist in England ganz gewöhnlich",
+    "t": 277
+   },
+   "example_new": "Das ist ein ganz gewöhnlicher Tag."
+  },
+  {
+   "id": "v15",
+   "de": "sich täuschen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to be mistaken",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "wenn ich mich nicht täusche",
+    "t": 277
+   },
+   "example_new": "Da täuschst du dich!",
+   "forms": "täuscht sich – hat sich getäuscht"
+  },
+  {
+   "id": "v16",
+   "de": "aussprechen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to pronounce",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "den jeder aussprechen kann",
+    "t": 301
+   },
+   "example_new": "Wie spricht man deinen Namen aus?",
+   "forms": "spricht aus – hat ausgesprochen"
+  },
+  {
+   "id": "v17",
+   "de": "Patentante",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Patentanten",
+   "en": "godmother",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "meine Patentante ist Kiki",
+    "t": 414
+   },
+   "example_new": "Meine Patentante schenkt mir immer Bücher."
+  },
+  {
+   "id": "v18",
+   "de": "zufrieden sein mit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be satisfied with",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "aber ich bin ganz zufrieden mit meinem Namen",
+    "t": 478
+   },
+   "example_new": "Ich bin zufrieden mit meiner Arbeit."
+  },
+  {
+   "id": "v19",
+   "de": "sich gewöhnen an",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to get used to",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Aber man gewöhnt sich an die Namen.",
+    "t": 528
+   },
+   "example_new": "Ich habe mich an das Wetter gewöhnt.",
+   "forms": "gewöhnt sich – hat sich gewöhnt"
+  },
+  {
+   "id": "v20",
+   "de": "Spitzname",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Spitznamen",
+   "en": "nickname",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Hattest du einen Spitznamen, als du jung warst?",
+    "t": 549
+   },
+   "example_new": "Mein Spitzname ist Mo."
+  },
+  {
+   "id": "v21",
+   "de": "rückblickend",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "looking back",
+   "level": "extra",
+   "group": "Zeit",
+   "example_video": {
+    "text": "aber rückblickend ist das auch lustig",
+    "t": 574
+   },
+   "example_new": "Rückblickend war es eine gute Zeit."
+  },
+  {
+   "id": "v22",
+   "de": "Nichte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Nichten",
+   "en": "niece",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Mich hat meine Nichte, als sie klein war, „Kaken“ genannt",
+    "t": 647
+   },
+   "example_new": "Meine Nichte ist fünf Jahre alt."
+  },
+  {
+   "id": "v23",
+   "de": "Vatersname",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vatersnamen",
+   "en": "patronymic",
+   "level": "extra",
+   "group": "Familie",
+   "example_video": {
+    "text": "Im Russischen gibt es auch einen Vatersnamen",
+    "t": 675
+   },
+   "example_new": "Im Isländischen gibt es Vatersnamen."
+  },
+  {
+   "id": "v24",
+   "de": "Missverständnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Missverständnisse",
+   "en": "misunderstanding",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "oder es gab ein Missverständnis",
+    "t": 713
+   },
+   "example_new": "Das war ein Missverständnis."
+  },
+  {
+   "id": "v25",
+   "de": "Klingelschild",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Klingelschilder",
+   "en": "doorbell nameplate",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "auf dem Klingelschild gesehen",
+    "t": 728
+   },
+   "example_new": "Mein Name steht auf dem Klingelschild."
+  },
+  {
+   "id": "v26",
+   "de": "sich angesprochen fühlen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to feel addressed",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dann habe ich mich halt immer angesprochen gefühlt",
+    "t": 759
+   },
+   "example_new": "Fühl dich nicht angesprochen!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was bedeutet dein Name?",
+  "groups": [
+   {
+    "label": "Sprache",
+    "items": [
+     "die Abkürzung",
+     "die Verkleinerung",
+     "die Bedeutung",
+     "aussprechen"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "gestanden",
+     "gewöhnlich"
+    ]
+   },
+   {
+    "label": "Glauben",
+    "items": [
+     "der Schutzengel",
+     "die Gnade"
+    ]
+   },
+   {
+    "label": "Handlungen",
+    "items": [
+     "zusammenstellen"
+    ]
+   },
+   {
+    "label": "Herkunft",
+    "items": [
+     "ursprünglich"
+    ]
+   },
+   {
+    "label": "Wissen",
+    "items": [
+     "nachschauen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "sauer sein",
+     "zufrieden sein mit"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "die Geburt",
+     "benennen nach",
+     "der Zweitname",
+     "die Patentante",
+     "der Spitzname",
+     "die Nichte",
+     "der Vatersname"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "sich täuschen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "sich gewöhnen an"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "rückblickend"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "das Missverständnis",
+     "sich angesprochen fühlen"
+    ]
+   },
+   {
+    "label": "Wohnen",
+    "items": [
+     "das Klingelschild"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Ich werde … genannt / Ich wurde nach … benannt",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Passive with nennen/benennen: Ich werde … genannt / Ich wurde nach … benannt.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich wurde nach meiner Oma benannt.",
+    "Sie wird von allen „Lili“ genannt.",
+    "Der Name wird anders ausgesprochen."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wurde mir jedenfalls so erzählt",
+     "t": 277
+    },
+    {
+     "text": "ich werde von den meisten Leuten mit meinem ganzen Namen genannt",
+     "t": 656
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Ich hätte … geheißen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). hätte + participle for something that almost happened in the past.",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Als Junge hätte ich Julian geheißen.",
+    "Wenn mein Vater das Buch nicht gelesen hätte, hätte ich Lea geheißen.",
+    "Ich hätte gern einen anderen Namen gehabt."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Ich weiß, dass ich eigentlich Vanessa geheißen hätte.",
+     "t": 512
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ö und ä",
+  "explanation": "ö: say e with rounded lips (schön, hören); ä is an open e (Käse, Männer). Long ä [ɛː] and short ä [ɛ] (Äpfel).",
+  "items": [
+   {
+    "de": "ursprünglich",
+    "note": "short ü"
+   },
+   {
+    "de": "die Verkleinerung",
+    "note": "ver-KLEI-ne-rung"
+   },
+   {
+    "de": "der Spitzname",
+    "note": "SPITZ-na-me"
+   },
+   {
+    "de": "gewöhnlich",
+    "note": "long ö"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Vorstellung",
+   "context": "Im neuen Job. / At a new job.",
+   "lines": [
+    {
+     "speaker": "Frau Okafor",
+     "text": "Hallo, ich bin Adaeze. Aber alle nennen mich Ada."
+    },
+    {
+     "speaker": "Herr Brandt",
+     "text": "Schöner Name! Woher kommt er?"
+    },
+    {
+     "speaker": "Frau Okafor",
+     "text": "Aus Nigeria. Er bedeutet „Tochter des Königs“."
+    },
+    {
+     "speaker": "Herr Brandt",
+     "text": "Toll! Ich heiße Florian – und werde meistens Flo genannt."
+    }
+   ]
+  },
+  {
+   "title": "Der Babyname",
+   "context": "Ein Paar. / A couple.",
+   "lines": [
+    {
+     "speaker": "Tina",
+     "text": "Wie wollen wir das Baby nennen?"
+    },
+    {
+     "speaker": "Paul",
+     "text": "Wie wäre es mit Emil? Nach meinem Opa."
+    },
+    {
+     "speaker": "Tina",
+     "text": "Schön! Und wenn es ein Mädchen wird?"
+    },
+    {
+     "speaker": "Paul",
+     "text": "Dann vielleicht Lea. Kurz und überall aussprechbar."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Abkürzung",
+     "abbreviation"
+    ],
+    [
+     "gestanden",
+     "established"
+    ],
+    [
+     "Verkleinerung",
+     "diminutive"
+    ],
+    [
+     "Schutzengel",
+     "guardian angel"
+    ],
+    [
+     "zusammenstellen",
+     "to put together"
+    ],
+    [
+     "ursprünglich",
+     "originally"
+    ],
+    [
+     "nachschauen",
+     "to look up"
+    ],
+    [
+     "Bedeutung",
+     "meaning"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Geburt“ in diesem Satz? „kurz vor der Geburt“",
+     "options": [
+      "birth",
+      "originally",
+      "to be satisfied with"
+     ],
+     "answer": 0,
+     "explain": "birth",
+     "t": 241
+    },
+    {
+     "q": "Was bedeutet „benennen nach“ in diesem Satz? „Die haben mich nach einer Tänzerin benannt.“",
+     "options": [
+      "to name after",
+      "to look up",
+      "looking back"
+     ],
+     "answer": 0,
+     "explain": "to name after",
+     "t": 250
+    },
+    {
+     "q": "Was bedeutet „Zweitname“ in diesem Satz? „weil ich noch einen Zweitnamen habe“",
+     "options": [
+      "to be annoyed",
+      "middle name",
+      "doorbell nameplate"
+     ],
+     "answer": 1,
+     "explain": "middle name",
+     "t": 260
+    },
+    {
+     "q": "Was bedeutet „gewöhnlich“ in diesem Satz? „Lilli ist in England ganz gewöhnlich“",
+     "options": [
+      "common, ordinary",
+      "to be mistaken",
+      "established, seasoned"
+     ],
+     "answer": 0,
+     "explain": "common, ordinary",
+     "t": 277
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Annika war in den 90ern ein populärer Name.",
+     "answer": true,
+     "explain": "„… aus den 90ern relativ populär …“",
+     "t": 58
+    },
+    {
+     "q": "Pina wurde nach einer Sängerin benannt.",
+     "answer": false,
+     "explain": "„… nach einer Tänzerin benannt.“",
+     "t": 250
+    },
+    {
+     "q": "Juli sollte eigentlich ein Junge sein und Julian heißen.",
+     "answer": true,
+     "explain": "„… Julian heißen.“",
+     "t": 213
+    },
+    {
+     "q": "Im Russischen gibt es keinen Vatersnamen.",
+     "answer": false,
+     "explain": "„Im Russischen gibt es auch einen Vatersnamen …“",
+     "t": 675
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Nein, es ist eine ___.",
+     "answers": [
+      "Abkürzung"
+     ],
+     "explain": "Abkürzung – abbreviation, short form",
+     "t": 27
+    },
+    {
+     "q": "Karsten ist ein ___ deutscher Name",
+     "answers": [
+      "gestandener"
+     ],
+     "explain": "gestanden – established, seasoned",
+     "t": 47
+    },
+    {
+     "q": "Das ist eine ___ von Josephina.",
+     "answers": [
+      "Verkleinerung"
+     ],
+     "explain": "Verkleinerung – diminutive",
+     "t": 71
+    },
+    {
+     "q": "Das ist der ___ der Autofahrer.",
+     "answers": [
+      "Schutzengel"
+     ],
+     "explain": "Schutzengel – guardian angel",
+     "t": 88
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Nika ist ___ ein griechischer Name",
+     "answers": [
+      "ursprünglich"
+     ],
+     "explain": "ursprünglich – originally",
+     "t": 137
+    },
+    {
+     "q": "Und hat der Name Annika irgendeine ___?",
+     "answers": [
+      "Bedeutung"
+     ],
+     "explain": "Bedeutung – meaning",
+     "t": 170
+    },
+    {
+     "q": "bedeutet so was wie „Gottes ___“",
+     "answers": [
+      "Gnade"
+     ],
+     "explain": "Gnade – grace, mercy",
+     "t": 178
+    },
+    {
+     "q": "kurz vor der ___",
+     "answers": [
+      "Geburt"
+     ],
+     "explain": "Geburt – birth",
+     "t": 241
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Er bat um ___. (Gnade)",
+     "answers": [
+      "Gnade"
+     ],
+     "explain": "Gnade – grace, mercy"
+    },
+    {
+     "q": "Die ___ war im Krankenhaus. (Geburt)",
+     "answers": [
+      "Geburt"
+     ],
+     "explain": "Geburt – birth"
+    },
+    {
+     "q": "Mein ___ ist Maria. (Zweitname)",
+     "answers": [
+      "Zweitname"
+     ],
+     "explain": "Zweitname – middle name"
+    },
+    {
+     "q": "Das ist ein ganz ___ Tag. (gewöhnlich)",
+     "answers": [
+      "gewöhnlicher"
+     ],
+     "explain": "gewöhnlich – common, ordinary"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "wie",
+      "Wir fragen",
+      "sie heißen.",
+      "jetzt Menschen,"
+     ],
+     "answer": "Wir fragen jetzt Menschen, wie sie heißen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "die Eltern",
+      "das erzählt?",
+      "Haben dir"
+     ],
+     "answer": "Haben dir die Eltern das erzählt?",
+     "alt": []
+    },
+    {
+     "words": [
+      "ciao, tschüss!",
+      "Zusehen,",
+      "Danke fürs"
+     ],
+     "answer": "Danke fürs Zusehen, ciao, tschüss!",
+     "alt": []
+    },
+    {
+     "words": [
+      "gerne einen",
+      "Hättest du",
+      "anderen Namen?"
+     ],
+     "answer": "Hättest du gerne einen anderen Namen?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Mein Name steht auf dem ___.",
+     "options": [
+      "Spitzname",
+      "Klingelschild",
+      "Missverständnis"
+     ],
+     "answer": 1,
+     "explain": "Klingelschild – doorbell nameplate"
+    },
+    {
+     "q": "Das war ein ___.",
+     "options": [
+      "sauer",
+      "Missverständnis",
+      "Gnade"
+     ],
+     "answer": 1,
+     "explain": "Missverständnis – misunderstanding"
+    },
+    {
+     "q": "Im Isländischen gibt es ___.",
+     "options": [
+      "Bedeutung",
+      "Vatersnamen",
+      "gestanden"
+     ],
+     "answer": 1,
+     "explain": "Vatersname – patronymic"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Schreiben Sie über Ihren Namen: Woher kommt er? Was bedeutet er? Warum haben Ihre Eltern ihn gewählt? Haben Sie einen Spitznamen? Gibt es eine lustige Geschichte?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was bedeutet dein Name?"
+    }
+   ],
+   "model": "Ich heiße Leonie. Der Name kommt aus dem Lateinischen und bedeutet „Löwin“. Meine Eltern haben ihn gewählt, weil meine Oma Leonore hieß. Eigentlich hätte ich Marie heißen sollen, aber meine Schwester hatte eine Puppe mit diesem Namen. Meine Freunde nennen mich „Leo“. Einmal hat ein Lehrer gedacht, dass ich ein Junge bin, weil auf der Liste nur „Leo“ stand."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Stellen Sie sich in der Gruppe mit Ihrem Namen vor und erzählen Sie eine kurze Geschichte dazu.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich heiße …, aber alle nennen mich …",
+   "Mein Name kommt aus dem …",
+   "Er bedeutet …",
+   "Ich wurde nach … benannt.",
+   "Eigentlich hätte ich … geheißen."
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „abbreviation, short form“ auf Deutsch?",
+    "a": "Abkürzung"
+   },
+   {
+    "q": "Wie sagt man „diminutive“ auf Deutsch?",
+    "a": "Verkleinerung"
+   },
+   {
+    "q": "Wie sagt man „guardian angel“ auf Deutsch?",
+    "a": "Schutzengel"
+   },
+   {
+    "q": "Wie sagt man „to put together“ auf Deutsch?",
+    "a": "zusammenstellen"
+   },
+   {
+    "q": "Wie sagt man „originally“ auf Deutsch?",
+    "a": "ursprünglich"
+   },
+   {
+    "q": "Wie sagt man „to look up“ auf Deutsch?",
+    "a": "nachschauen"
+   }
+  ],
+  "can_do": [
+   "I explain the origin and meaning of my name.",
+   "I tell why my parents chose my name.",
+   "I talk about nicknames.",
+   "I use 'Ich werde … genannt'."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was bedeutet Ihr Name?",
+   "Warum haben Ihre Eltern ihn gewählt?",
+   "Haben Sie einen Spitznamen?",
+   "Hätten Sie gern einen anderen Namen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Namen in Deutschland",
+  "text": "In Germany parents must choose a name that clearly identifies the child and does not harm it; registry offices ('Standesamt') can refuse unusual names. Popular names change over time: in recent years names like Emilia, Sophia, Mia, Noah, Matteo and Leon have been at the top. Many Germans have one or two middle names, often from grandparents or godparents ('Paten'). Nicknames are frequently formed by shortening a name and adding -i (Tristan → Tristi, Katharina → Kathi), which sounds affectionate."
+ }
+}
