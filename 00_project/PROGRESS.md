@@ -65,3 +65,9 @@ Open: page budget (see owner question) before books.json is final.
 - Photo plans auto-generated (make_photo_plans.py); Pixabay fetch running (relay ~12 s per search; 3 threads, resumable).
 - Band 7: ep026–033 done (validated). Next: ep035 (34 has no captions).
 - Rule: no "…" inside vocab/grammar example quotes – examples must be verbatim substrings.
+
+## Owner-supplied subtitles (B1.rar)
+- Imported 210 json3 files into 01_sources/captions_json3/: 208 auto-generated (de-orig) and 2 human-made (manual) subtitle tracks: Rj2_eX1bFcM (video 144, TeKaMoLo) and R8G_AZuQ9XI (video 155, cycling).
+- The auto tracks have the same text as the transcript-panel captions already used, so chapters written so far stay unchanged.
+- No new coverage: videos 5, 16, 17, 34, 47, 152, 162 and 188 have no captions in either source (99 is covered by the panel only).
+- New scripts/caption_source.py: chapter_kit and align_transcript now prefer the human-made subtitles when they exist, and the source note in the editorial log says so.

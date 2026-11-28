@@ -1,0 +1,6216 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 569290,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 3720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo",
+      "acAsrConf": 247
+    }, {
+      "utf8": " liebe",
+      "tOffsetMs": 269,
+      "acAsrConf": 247
+    }, {
+      "utf8": " zuschauer",
+      "tOffsetMs": 450,
+      "acAsrConf": 237
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 930,
+      "acAsrConf": 245
+    }, {
+      "utf8": " herzlich",
+      "tOffsetMs": 1110,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 1459,
+    "dDurationMs": 2261,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 1469,
+    "dDurationMs": 4171,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "willkommen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " zurück",
+      "tOffsetMs": 421,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bei",
+      "tOffsetMs": 841,
+      "acAsrConf": 245
+    }, {
+      "utf8": " easyjet",
+      "tOffsetMs": 1200,
+      "acAsrConf": 180
+    } ]
+  }, {
+    "tStartMs": 3710,
+    "dDurationMs": 1930,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 3720,
+    "dDurationMs": 3990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir",
+      "acAsrConf": 247
+    }, {
+      "utf8": " haben",
+      "tOffsetMs": 450,
+      "acAsrConf": 247
+    }, {
+      "utf8": " diese",
+      "tOffsetMs": 660,
+      "acAsrConf": 247
+    }, {
+      "utf8": " woche",
+      "tOffsetMs": 809,
+      "acAsrConf": 237
+    }, {
+      "utf8": " wieder",
+      "tOffsetMs": 930,
+      "acAsrConf": 239
+    }, {
+      "utf8": " einen",
+      "tOffsetMs": 1320,
+      "acAsrConf": 247
+    }, {
+      "utf8": " neuen",
+      "tOffsetMs": 1680,
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 5630,
+    "dDurationMs": 2080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 5640,
+    "dDurationMs": 3270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gast",
+      "acAsrConf": 161
+    }, {
+      "utf8": " moderater",
+      "tOffsetMs": 389,
+      "acAsrConf": 135
+    }, {
+      "utf8": " nämlich",
+      "tOffsetMs": 840,
+      "acAsrConf": 202
+    }, {
+      "utf8": " etr",
+      "tOffsetMs": 1259,
+      "acAsrConf": 81
+    }, {
+      "utf8": " hause",
+      "tOffsetMs": 1469,
+      "acAsrConf": 184
+    }, {
+      "utf8": " hey",
+      "tOffsetMs": 1800,
+      "acAsrConf": 196
+    } ]
+  }, {
+    "tStartMs": 7700,
+    "dDurationMs": 1210,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 7710,
+    "dDurationMs": 4950,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo",
+      "acAsrConf": 247
+    }, {
+      "utf8": " hallo",
+      "tOffsetMs": 570,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 8900,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 8910,
+    "dDurationMs": 6179,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "woher",
+      "acAsrConf": 236
+    }, {
+      "utf8": " kommst",
+      "tOffsetMs": 630,
+      "acAsrConf": 246
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 990,
+      "acAsrConf": 235
+    }, {
+      "utf8": " aus",
+      "tOffsetMs": 1109,
+      "acAsrConf": 187
+    }, {
+      "utf8": " amerika",
+      "tOffsetMs": 1769,
+      "acAsrConf": 247
+    }, {
+      "utf8": " aus",
+      "tOffsetMs": 2510,
+      "acAsrConf": 211
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 3510,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 12650,
+    "dDurationMs": 2439,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 12660,
+    "dDurationMs": 3990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vereinigten",
+      "acAsrConf": 247
+    }, {
+      "utf8": " staaten",
+      "tOffsetMs": 720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 840,
+      "acAsrConf": 247
+    }, {
+      "utf8": " amerika",
+      "tOffsetMs": 1260,
+      "acAsrConf": 247
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 1800,
+      "acAsrConf": 216
+    } ]
+  }, {
+    "tStartMs": 15079,
+    "dDurationMs": 1571,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 15089,
+    "dDurationMs": 2641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fragst",
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 420,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 571,
+      "acAsrConf": 247
+    }, {
+      "utf8": " menschen",
+      "tOffsetMs": 661,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hier",
+      "tOffsetMs": 781,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1261,
+      "acAsrConf": 247
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 1440,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 16640,
+    "dDurationMs": 1090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 16650,
+    "dDurationMs": 3330,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "straße",
+      "acAsrConf": 247
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 209,
+      "acAsrConf": 247
+    }, {
+      "utf8": " berlin",
+      "tOffsetMs": 570,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 17720,
+    "dDurationMs": 2260,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 17730,
+    "dDurationMs": 6270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also",
+      "acAsrConf": 240
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 420,
+      "acAsrConf": 247
+    }, {
+      "utf8": " freue",
+      "tOffsetMs": 510,
+      "acAsrConf": 191
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 660,
+      "acAsrConf": 204
+    }, {
+      "utf8": " leute",
+      "tOffsetMs": 780,
+      "acAsrConf": 223
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1110,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1889,
+      "acAsrConf": 243
+    }, {
+      "utf8": " straße",
+      "tOffsetMs": 1950,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 19970,
+    "dDurationMs": 4030,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 19980,
+    "dDurationMs": 8549,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in",
+      "acAsrConf": 247
+    }, {
+      "utf8": " berlin",
+      "tOffsetMs": 59,
+      "acAsrConf": 247
+    }, {
+      "utf8": " nach",
+      "tOffsetMs": 389,
+      "acAsrConf": 247
+    }, {
+      "utf8": " gute",
+      "tOffsetMs": 719,
+      "acAsrConf": 233
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 1709,
+      "acAsrConf": 246
+    }, {
+      "utf8": " gute",
+      "tOffsetMs": 2629,
+      "acAsrConf": 212
+    }, {
+      "utf8": " deutsche",
+      "tOffsetMs": 3629,
+      "acAsrConf": 217
+    } ]
+  }, {
+    "tStartMs": 23990,
+    "dDurationMs": 4539,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 24000,
+    "dDurationMs": 6900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "musik",
+      "acAsrConf": 244
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 150,
+      "acAsrConf": 245
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 840,
+      "acAsrConf": 247
+    }, {
+      "utf8": " welchen",
+      "tOffsetMs": 1490,
+      "acAsrConf": 244
+    }, {
+      "utf8": " leder",
+      "tOffsetMs": 2490,
+      "acAsrConf": 208
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 3390,
+      "acAsrConf": 242
+    }, {
+      "utf8": " gut",
+      "tOffsetMs": 4140,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 28519,
+    "dDurationMs": 2381,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 28529,
+    "dDurationMs": 3901,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 239
+    }, {
+      "utf8": " deutschen",
+      "tOffsetMs": 240,
+      "acAsrConf": 166
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 541,
+      "acAsrConf": 186
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 861,
+      "acAsrConf": 224
+    }, {
+      "utf8": " interessant",
+      "tOffsetMs": 1861,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 30890,
+    "dDurationMs": 1540,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 30900,
+    "dDurationMs": 3749,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das",
+      "acAsrConf": 203
+    }, {
+      "utf8": " werdet",
+      "tOffsetMs": 119,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 449,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 539,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sicherheit",
+      "tOffsetMs": 719,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 32420,
+    "dDurationMs": 2229,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 32430,
+    "dDurationMs": 3629,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "spannend",
+      "acAsrConf": 247
+    }, {
+      "utf8": " finden",
+      "tOffsetMs": 870,
+      "acAsrConf": 247
+    }, {
+      "utf8": " welche",
+      "tOffsetMs": 1200,
+      "acAsrConf": 239
+    }, {
+      "utf8": " deutsche",
+      "tOffsetMs": 1559,
+      "acAsrConf": 188
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 1860,
+      "acAsrConf": 224
+    } ]
+  }, {
+    "tStartMs": 34639,
+    "dDurationMs": 1420,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 34649,
+    "dDurationMs": 3601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gibt",
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 180,
+      "acAsrConf": 245
+    }, {
+      "utf8": " überhaupt",
+      "tOffsetMs": 211,
+      "acAsrConf": 246
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 511,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 901,
+      "acAsrConf": 247
+    }, {
+      "utf8": " kann",
+      "tOffsetMs": 961,
+      "acAsrConf": 247
+    }, {
+      "utf8": " man",
+      "tOffsetMs": 1171,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dann",
+      "tOffsetMs": 1201,
+      "acAsrConf": 239
+    } ]
+  }, {
+    "tStartMs": 36049,
+    "dDurationMs": 2201,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 36059,
+    "dDurationMs": 7551,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit",
+      "acAsrConf": 247
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 31,
+      "acAsrConf": 239
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 241,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 811,
+      "acAsrConf": 247
+    }, {
+      "utf8": " freuen",
+      "tOffsetMs": 1500,
+      "acAsrConf": 247
+    }, {
+      "utf8": " uns",
+      "tOffsetMs": 1741,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1921,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 38240,
+    "dDurationMs": 5370,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 38250,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deine",
+      "acAsrConf": 231
+    }, {
+      "utf8": " antworten",
+      "tOffsetMs": 90,
+      "acAsrConf": 241
+    }, {
+      "utf8": " danke",
+      "tOffsetMs": 1129,
+      "acAsrConf": 213
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2329,
+      "acAsrConf": 198
+    }, {
+      "utf8": " geht",
+      "tOffsetMs": 3329,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 45900,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 45910,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also",
+      "acAsrConf": 242
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 390,
+      "acAsrConf": 247
+    }, {
+      "utf8": " lerne",
+      "tOffsetMs": 780,
+      "acAsrConf": 224
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1320,
+      "acAsrConf": 247
+    }, {
+      "utf8": " deutschland's",
+      "tOffsetMs": 1410,
+      "acAsrConf": 132
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 2100,
+      "acAsrConf": 239
+    } ]
+  }, {
+    "tStartMs": 48120,
+    "dDurationMs": 3030,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 48130,
+    "dDurationMs": 5100,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 960,
+      "acAsrConf": 208
+    }, {
+      "utf8": " suche",
+      "tOffsetMs": 1050,
+      "acAsrConf": 206
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 1260,
+      "acAsrConf": 236
+    }, {
+      "utf8": " neues",
+      "tOffsetMs": 1380,
+      "acAsrConf": 235
+    }, {
+      "utf8": " lied",
+      "tOffsetMs": 2010,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 2430,
+      "acAsrConf": 246
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 2910,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 51140,
+    "dDurationMs": 2090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 51150,
+    "dDurationMs": 4060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mein",
+      "acAsrConf": 190
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 1000,
+      "acAsrConf": 238
+    }, {
+      "utf8": " verbessern",
+      "tOffsetMs": 1150,
+      "acAsrConf": 245
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 1270,
+      "acAsrConf": 242
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 1720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 1900,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 53220,
+    "dDurationMs": 1990,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 53230,
+    "dDurationMs": 3300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kennst",
+      "acAsrConf": 208
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 630,
+      "acAsrConf": 202
+    }, {
+      "utf8": " einen",
+      "tOffsetMs": 690,
+      "acAsrConf": 140
+    }, {
+      "utf8": " deutschen",
+      "tOffsetMs": 750,
+      "acAsrConf": 179
+    }, {
+      "utf8": " künstler",
+      "tOffsetMs": 1140,
+      "acAsrConf": 247
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 1530,
+      "acAsrConf": 240
+    } ]
+  }, {
+    "tStartMs": 55200,
+    "dDurationMs": 1330,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 55210,
+    "dDurationMs": 2240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deutschen",
+      "acAsrConf": 244
+    }, {
+      "utf8": " lied",
+      "tOffsetMs": 330,
+      "acAsrConf": 245
+    }, {
+      "utf8": " dazu",
+      "tOffsetMs": 630,
+      "acAsrConf": 190
+    }, {
+      "utf8": " kannst",
+      "tOffsetMs": 930,
+      "acAsrConf": 197
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1140,
+      "acAsrConf": 196
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 1230,
+      "acAsrConf": 120
+    } ]
+  }, {
+    "tStartMs": 56520,
+    "dDurationMs": 930,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 56530,
+    "dDurationMs": 6110,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "empfehlen",
+      "acAsrConf": 224
+    } ]
+  }, {
+    "tStartMs": 57440,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 57450,
+    "dDurationMs": 7929,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von",
+      "acAsrConf": 242
+    }, {
+      "utf8": " achim",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " reichels",
+      "tOffsetMs": 1210,
+      "acAsrConf": 241
+    }, {
+      "utf8": " aloha",
+      "tOffsetMs": 1420,
+      "acAsrConf": 244
+    }, {
+      "utf8": " heya",
+      "tOffsetMs": 2220,
+      "acAsrConf": 168
+    }, {
+      "utf8": " he",
+      "tOffsetMs": 3220,
+      "acAsrConf": 210
+    }, {
+      "utf8": " warum",
+      "tOffsetMs": 4170,
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 62630,
+    "dDurationMs": 2749,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62640,
+    "dDurationMs": 4390,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "empfiehlst",
+      "acAsrConf": 236
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 1059,
+      "acAsrConf": 237
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 1360,
+      "acAsrConf": 229
+    }, {
+      "utf8": " eines",
+      "tOffsetMs": 1559,
+      "acAsrConf": 229
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 2559,
+      "acAsrConf": 229
+    }, {
+      "utf8": " wenigen",
+      "tOffsetMs": 2589,
+      "acAsrConf": 229
+    } ]
+  }, {
+    "tStartMs": 65369,
+    "dDurationMs": 1661,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 65379,
+    "dDurationMs": 3751,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deutschen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " lieder",
+      "tOffsetMs": 240,
+      "acAsrConf": 142
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 600,
+      "acAsrConf": 180
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 691,
+      "acAsrConf": 179
+    }, {
+      "utf8": " seit",
+      "tOffsetMs": 871,
+      "acAsrConf": 233
+    }, {
+      "utf8": " klein",
+      "tOffsetMs": 1141,
+      "acAsrConf": 206
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1561,
+      "acAsrConf": 206
+    } ]
+  }, {
+    "tStartMs": 67020,
+    "dDurationMs": 2110,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 67030,
+    "dDurationMs": 4380,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kennen",
+      "acAsrConf": 181
+    }, {
+      "utf8": " kaum",
+      "tOffsetMs": 330,
+      "acAsrConf": 83
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 420,
+      "acAsrConf": 76
+    }, {
+      "utf8": " fahrer",
+      "tOffsetMs": 570,
+      "acAsrConf": 91
+    }, {
+      "utf8": " noch",
+      "tOffsetMs": 839,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 990,
+      "acAsrConf": 242
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1890,
+      "acAsrConf": 212
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 2010,
+      "acAsrConf": 206
+    } ]
+  }, {
+    "tStartMs": 69120,
+    "dDurationMs": 2290,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 69130,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr",
+      "acAsrConf": 238
+    }, {
+      "utf8": " schöner",
+      "tOffsetMs": 420,
+      "acAsrConf": 207
+    }, {
+      "utf8": " refrain",
+      "tOffsetMs": 690,
+      "acAsrConf": 180
+    }, {
+      "utf8": " schöner",
+      "tOffsetMs": 1020,
+      "acAsrConf": 130
+    }, {
+      "utf8": " text",
+      "tOffsetMs": 1710,
+      "acAsrConf": 234
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 1920,
+      "acAsrConf": 199
+    } ]
+  }, {
+    "tStartMs": 71400,
+    "dDurationMs": 3969,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 71410,
+    "dDurationMs": 5970,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht",
+      "acAsrConf": 203
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 360,
+      "acAsrConf": 214
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 599,
+      "acAsrConf": 224
+    }, {
+      "utf8": " fa",
+      "tOffsetMs": 840,
+      "acAsrConf": 127
+    }, {
+      "utf8": " hallo",
+      "tOffsetMs": 1700,
+      "acAsrConf": 201
+    }, {
+      "utf8": " herr",
+      "tOffsetMs": 2700,
+      "acAsrConf": 210
+    }, {
+      "utf8": " ganze",
+      "tOffsetMs": 2970,
+      "acAsrConf": 190
+    }, {
+      "utf8": " zeit",
+      "tOffsetMs": 3780,
+      "acAsrConf": 231
+    } ]
+  }, {
+    "tStartMs": 75359,
+    "dDurationMs": 2021,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 75369,
+    "dDurationMs": 4411,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "durch",
+      "acAsrConf": 203
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 121,
+      "acAsrConf": 206
+    }, {
+      "utf8": " klo",
+      "tOffsetMs": 601,
+      "acAsrConf": 194
+    }, {
+      "utf8": " her",
+      "tOffsetMs": 781,
+      "acAsrConf": 202
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1291,
+      "acAsrConf": 200
+    }, {
+      "utf8": " kein",
+      "tOffsetMs": 1441,
+      "acAsrConf": 181
+    }, {
+      "utf8": " deutsches",
+      "tOffsetMs": 1621,
+      "acAsrConf": 54
+    } ]
+  }, {
+    "tStartMs": 77370,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 77380,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wort",
+      "acAsrConf": 152
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 60,
+      "acAsrConf": 179
+    }, {
+      "utf8": " doch",
+      "tOffsetMs": 360,
+      "acAsrConf": 214
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 750,
+      "acAsrConf": 245
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1050,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 1110,
+      "acAsrConf": 240
+    }, {
+      "utf8": " deutscher",
+      "tOffsetMs": 1320,
+      "acAsrConf": 247
+    }, {
+      "utf8": " text",
+      "tOffsetMs": 2070,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 79770,
+    "dDurationMs": 3450,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 79780,
+    "dDurationMs": 7170,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber",
+      "acAsrConf": 247
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 500,
+      "acAsrConf": 223
+    }, {
+      "utf8": " reformer",
+      "tOffsetMs": 1500,
+      "acAsrConf": 0
+    }, {
+      "utf8": " aloha",
+      "tOffsetMs": 2070,
+      "acAsrConf": 191
+    }, {
+      "utf8": " he",
+      "tOffsetMs": 2520,
+      "acAsrConf": 175
+    }, {
+      "utf8": " wird",
+      "tOffsetMs": 2970,
+      "acAsrConf": 214
+    }, {
+      "utf8": " dann",
+      "tOffsetMs": 3330,
+      "acAsrConf": 211
+    } ]
+  }, {
+    "tStartMs": 83210,
+    "dDurationMs": 3740,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 83220,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ganz",
+      "acAsrConf": 187
+    }, {
+      "utf8": " vielen",
+      "tOffsetMs": 1000,
+      "acAsrConf": 209
+    }, {
+      "utf8": " leuten",
+      "tOffsetMs": 1300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " seefahrer",
+      "tOffsetMs": 1360,
+      "acAsrConf": 179
+    }, {
+      "utf8": " song",
+      "tOffsetMs": 2080,
+      "acAsrConf": 171
+    }, {
+      "utf8": " lena",
+      "tOffsetMs": 2730,
+      "acAsrConf": 143
+    } ]
+  }, {
+    "tStartMs": 86940,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 86950,
+    "dDurationMs": 5699,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klassiker",
+      "acAsrConf": 215
+    }, {
+      "utf8": " haben",
+      "tOffsetMs": 839,
+      "acAsrConf": 185
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 1350,
+      "acAsrConf": 226
+    }, {
+      "utf8": " klassikern",
+      "tOffsetMs": 1589,
+      "acAsrConf": 240
+    }, {
+      "utf8": " an",
+      "tOffsetMs": 1919,
+      "acAsrConf": 203
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 3230,
+      "acAsrConf": 184
+    } ]
+  }, {
+    "tStartMs": 91170,
+    "dDurationMs": 1479,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 91180,
+    "dDurationMs": 5250,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen",
+      "acAsrConf": 199
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 210,
+      "acAsrConf": 206
+    }, {
+      "utf8": " beispiel",
+      "tOffsetMs": 299,
+      "acAsrConf": 229
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " lied",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 960,
+      "acAsrConf": 246
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 1170,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 92639,
+    "dDurationMs": 3791,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 92649,
+    "dDurationMs": 5941,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihren",
+      "acAsrConf": 247
+    }, {
+      "utf8": " 99",
+      "tOffsetMs": 211,
+      "acAsrConf": 247
+    }, {
+      "utf8": " luftballons",
+      "tOffsetMs": 871,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bmwg.de",
+      "tOffsetMs": 2151,
+      "acAsrConf": 0
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 3151,
+      "acAsrConf": 207
+    }, {
+      "utf8": " texte",
+      "tOffsetMs": 3481,
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 96420,
+    "dDurationMs": 2170,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 96430,
+    "dDurationMs": 4460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für",
+      "acAsrConf": 236
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 90,
+      "acAsrConf": 224
+    }, {
+      "utf8": " 99",
+      "tOffsetMs": 560,
+      "acAsrConf": 95
+    }, {
+      "utf8": " luftballons",
+      "tOffsetMs": 1560,
+      "acAsrConf": 76
+    } ]
+  }, {
+    "tStartMs": 98580,
+    "dDurationMs": 2310,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 98590,
+    "dDurationMs": 4710,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich",
+      "acAsrConf": 246
+    }, {
+      "utf8": " tu",
+      "tOffsetMs": 570,
+      "acAsrConf": 237
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 660,
+      "acAsrConf": 240
+    }, {
+      "utf8": " einfach",
+      "tOffsetMs": 750,
+      "acAsrConf": 244
+    }, {
+      "utf8": " mal",
+      "tOffsetMs": 930,
+      "acAsrConf": 238
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 1020,
+      "acAsrConf": 201
+    }, {
+      "utf8": " gefallen",
+      "tOffsetMs": 1169,
+      "acAsrConf": 240
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 1410,
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 100880,
+    "dDurationMs": 2420,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 100890,
+    "dDurationMs": 3729,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kleine",
+      "acAsrConf": 198
+    }, {
+      "utf8": " kinder",
+      "tOffsetMs": 1000,
+      "acAsrConf": 199
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 1240,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihren",
+      "tOffsetMs": 1450,
+      "acAsrConf": 192
+    }, {
+      "utf8": " laternen",
+      "tOffsetMs": 1630,
+      "acAsrConf": 192
+    }, {
+      "utf8": " durch",
+      "tOffsetMs": 1690,
+      "acAsrConf": 186
+    } ]
+  }, {
+    "tStartMs": 103290,
+    "dDurationMs": 1329,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 103300,
+    "dDurationMs": 1970,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " straßen",
+      "tOffsetMs": 30,
+      "acAsrConf": 192
+    }, {
+      "utf8": " dann",
+      "tOffsetMs": 150,
+      "acAsrConf": 185
+    }, {
+      "utf8": " singen",
+      "tOffsetMs": 599,
+      "acAsrConf": 203
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " zusammen",
+      "tOffsetMs": 840,
+      "acAsrConf": 206
+    }, {
+      "utf8": " im",
+      "tOffsetMs": 1260,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 104609,
+    "dDurationMs": 661,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 104619,
+    "dDurationMs": 3721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "chor",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 105260,
+    "dDurationMs": 3080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 105270,
+    "dDurationMs": 6340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich",
+      "acAsrConf": 247
+    }, {
+      "utf8": " gehe",
+      "tOffsetMs": 1000,
+      "acAsrConf": 242
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 1180,
+      "acAsrConf": 247
+    }, {
+      "utf8": " meiner",
+      "tOffsetMs": 1480,
+      "acAsrConf": 244
+    }, {
+      "utf8": " laterne",
+      "tOffsetMs": 1810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " meine",
+      "tOffsetMs": 2070,
+      "acAsrConf": 228
+    } ]
+  }, {
+    "tStartMs": 108330,
+    "dDurationMs": 3280,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 108340,
+    "dDurationMs": 4259,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "laterne",
+      "acAsrConf": 205
+    }, {
+      "utf8": " geht",
+      "tOffsetMs": 210,
+      "acAsrConf": 207
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 690,
+      "acAsrConf": 214
+    }, {
+      "utf8": " mir",
+      "tOffsetMs": 1199,
+      "acAsrConf": 235
+    }, {
+      "utf8": " oben",
+      "tOffsetMs": 1699,
+      "acAsrConf": 234
+    }, {
+      "utf8": " leuchten",
+      "tOffsetMs": 2699,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 3180,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 111600,
+    "dDurationMs": 999,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 111610,
+    "dDurationMs": 3780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sterne",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 112589,
+    "dDurationMs": 2801,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 112599,
+    "dDurationMs": 7291,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier",
+      "acAsrConf": 246
+    }, {
+      "utf8": " unten",
+      "tOffsetMs": 151,
+      "acAsrConf": 247
+    }, {
+      "utf8": " leuchten",
+      "tOffsetMs": 601,
+      "acAsrConf": 202
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1110,
+      "acAsrConf": 215
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1470,
+      "acAsrConf": 239
+    }, {
+      "utf8": " licht",
+      "tOffsetMs": 2311,
+      "acAsrConf": 231
+    }, {
+      "utf8": " geht",
+      "tOffsetMs": 2580,
+      "acAsrConf": 206
+    } ]
+  }, {
+    "tStartMs": 115380,
+    "dDurationMs": 4510,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 115390,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aus",
+      "acAsrConf": 211
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 209,
+      "acAsrConf": 213
+    }, {
+      "utf8": " gehen",
+      "tOffsetMs": 660,
+      "acAsrConf": 247
+    }, {
+      "utf8": " nach",
+      "tOffsetMs": 720,
+      "acAsrConf": 221
+    }, {
+      "utf8": " haus",
+      "tOffsetMs": 1080,
+      "acAsrConf": 213
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 1440,
+      "acAsrConf": 223
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 1619,
+      "acAsrConf": 239
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 3500,
+      "acAsrConf": 208
+    } ]
+  }, {
+    "tStartMs": 119880,
+    "dDurationMs": 1110,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 119890,
+    "dDurationMs": 3660,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kämpfen",
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 120980,
+    "dDurationMs": 2570,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 120990,
+    "dDurationMs": 5129,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was",
+      "acAsrConf": 240
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1210,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1299,
+      "acAsrConf": 225
+    }, {
+      "utf8": " kinder",
+      "tOffsetMs": 1900,
+      "acAsrConf": 209
+    }, {
+      "utf8": " wieder",
+      "tOffsetMs": 2260,
+      "acAsrConf": 185
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 2469,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 123540,
+    "dDurationMs": 2579,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 123550,
+    "dDurationMs": 2569,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deutschland",
+      "acAsrConf": 243
+    }, {
+      "utf8": " hier",
+      "tOffsetMs": 420,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 127570,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 127580,
+    "dDurationMs": 8850,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alle",
+      "acAsrConf": 247
+    }, {
+      "utf8": " meine",
+      "tOffsetMs": 360,
+      "acAsrConf": 247
+    }, {
+      "utf8": " entchen",
+      "tOffsetMs": 750,
+      "acAsrConf": 247
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 2480,
+      "acAsrConf": 197
+    }, {
+      "utf8": " meine",
+      "tOffsetMs": 3480,
+      "acAsrConf": 199
+    }, {
+      "utf8": " entchen",
+      "tOffsetMs": 3750,
+      "acAsrConf": 186
+    } ]
+  }, {
+    "tStartMs": 133440,
+    "dDurationMs": 2990,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 133450,
+    "dDurationMs": 6270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 230
+    }, {
+      "utf8": " geht",
+      "tOffsetMs": 1000,
+      "acAsrConf": 245
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1210,
+      "acAsrConf": 247
+    }, {
+      "utf8": " tags",
+      "tOffsetMs": 1360,
+      "acAsrConf": 200
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 1570,
+      "acAsrConf": 243
+    }, {
+      "utf8": " wieder",
+      "tOffsetMs": 1630,
+      "acAsrConf": 201
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 1840,
+      "acAsrConf": 212
+    }, {
+      "utf8": " meine",
+      "tOffsetMs": 2710,
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 136420,
+    "dDurationMs": 3300,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 136430,
+    "dDurationMs": 3290,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "entchen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " schwimmen",
+      "tOffsetMs": 300,
+      "acAsrConf": 237
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 690,
+      "acAsrConf": 203
+    }, {
+      "utf8": " dem",
+      "tOffsetMs": 1080,
+      "acAsrConf": 190
+    }, {
+      "utf8": " see",
+      "tOffsetMs": 1170,
+      "acAsrConf": 205
+    } ]
+  }, {
+    "tStartMs": 141900,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 141910,
+    "dDurationMs": 8700,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was",
+      "acAsrConf": 213
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1000,
+      "acAsrConf": 237
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1120,
+      "acAsrConf": 131
+    }, {
+      "utf8": " melodie",
+      "tOffsetMs": 1180,
+      "acAsrConf": 185
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1390,
+      "acAsrConf": 181
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1600,
+      "acAsrConf": 182
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 2520,
+      "acAsrConf": 200
+    }, {
+      "utf8": " meine",
+      "tOffsetMs": 3520,
+      "acAsrConf": 209
+    } ]
+  }, {
+    "tStartMs": 145870,
+    "dDurationMs": 4740,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 145880,
+    "dDurationMs": 4730,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "entchen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " schwimmen",
+      "tOffsetMs": 480,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 930,
+      "acAsrConf": 241
+    }, {
+      "utf8": " dem",
+      "tOffsetMs": 1500,
+      "acAsrConf": 225
+    }, {
+      "utf8": " see",
+      "tOffsetMs": 1650,
+      "acAsrConf": 226
+    }, {
+      "utf8": " schwimmen",
+      "tOffsetMs": 1830,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 154110,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 154120,
+    "dDurationMs": 3589,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mein",
+      "acAsrConf": 90
+    }, {
+      "utf8": " lieblingslied",
+      "tOffsetMs": 750,
+      "acAsrConf": 226
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1170,
+      "acAsrConf": 199
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 1350,
+      "acAsrConf": 144
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 1500,
+      "acAsrConf": 195
+    } ]
+  }, {
+    "tStartMs": 159080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 159090,
+    "dDurationMs": 3850,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schön",
+      "acAsrConf": 226
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1240,
+      "acAsrConf": 247
+    }, {
+      "utf8": " geboren",
+      "tOffsetMs": 1330,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bist",
+      "tOffsetMs": 1569,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1899,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hätten",
+      "tOffsetMs": 2289,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 161399,
+    "dDurationMs": 1541,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 161409,
+    "dDurationMs": 3991,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dich",
+      "acAsrConf": 247
+    }, {
+      "utf8": " sonst",
+      "tOffsetMs": 271,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 451,
+      "acAsrConf": 247
+    }, {
+      "utf8": " vermisst",
+      "tOffsetMs": 871,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 162930,
+    "dDurationMs": 2470,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 162940,
+    "dDurationMs": 4650,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 236
+    }, {
+      "utf8": " schön",
+      "tOffsetMs": 570,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 780,
+      "acAsrConf": 200
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 930,
+      "acAsrConf": 209
+    }, {
+      "utf8": " beisammen",
+      "tOffsetMs": 1230,
+      "acAsrConf": 241
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 1530,
+      "acAsrConf": 240
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1980,
+      "acAsrConf": 212
+    } ]
+  }, {
+    "tStartMs": 165390,
+    "dDurationMs": 2200,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 165400,
+    "dDurationMs": 6830,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gratulieren",
+      "acAsrConf": 208
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 270,
+      "acAsrConf": 244
+    }, {
+      "utf8": " geburtstagskind",
+      "tOffsetMs": 830,
+      "acAsrConf": 245
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 1830,
+      "acAsrConf": 213
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 2040,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 167580,
+    "dDurationMs": 4650,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 167590,
+    "dDurationMs": 7770,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist",
+      "acAsrConf": 235
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 179,
+      "acAsrConf": 238
+    }, {
+      "utf8": " schön",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 1140,
+      "acAsrConf": 220
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1979,
+      "acAsrConf": 247
+    }, {
+      "utf8": " geboren",
+      "tOffsetMs": 2270,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bist",
+      "tOffsetMs": 3270,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 172220,
+    "dDurationMs": 3140,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 172230,
+    "dDurationMs": 6250,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hätten",
+      "acAsrConf": 226
+    }, {
+      "utf8": " dich",
+      "tOffsetMs": 1000,
+      "acAsrConf": 246
+    }, {
+      "utf8": " sonst",
+      "tOffsetMs": 1479,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 1509,
+      "acAsrConf": 247
+    }, {
+      "utf8": " vermisst",
+      "tOffsetMs": 2050,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2259,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 3009,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 175350,
+    "dDurationMs": 3130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 175360,
+    "dDurationMs": 5610,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hätten",
+      "acAsrConf": 247
+    }, {
+      "utf8": " dich",
+      "tOffsetMs": 689,
+      "acAsrConf": 243
+    }, {
+      "utf8": " sonst",
+      "tOffsetMs": 1049,
+      "acAsrConf": 243
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 1549,
+      "acAsrConf": 243
+    }, {
+      "utf8": " fernseher",
+      "tOffsetMs": 2549,
+      "acAsrConf": 185
+    } ]
+  }, {
+    "tStartMs": 178470,
+    "dDurationMs": 2500,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 178480,
+    "dDurationMs": 4140,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vermischt",
+      "acAsrConf": 235
+    }, {
+      "utf8": " wird",
+      "tOffsetMs": 690,
+      "acAsrConf": 212
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1110,
+      "acAsrConf": 216
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1349,
+      "acAsrConf": 204
+    }, {
+      "utf8": " mist",
+      "tOffsetMs": 1440,
+      "acAsrConf": 190
+    }, {
+      "utf8": " fortis-m",
+      "tOffsetMs": 1830,
+      "acAsrConf": 169
+    } ]
+  }, {
+    "tStartMs": 180960,
+    "dDurationMs": 1660,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 180970,
+    "dDurationMs": 4769,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vermisst",
+      "acAsrConf": 246
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 450,
+      "acAsrConf": 244
+    }, {
+      "utf8": " ändern",
+      "tOffsetMs": 870,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 182610,
+    "dDurationMs": 3129,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 182620,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 243
+    }, {
+      "utf8": " schön",
+      "tOffsetMs": 959,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 1199,
+      "acAsrConf": 198
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1380,
+      "acAsrConf": 205
+    }, {
+      "utf8": " beisammen",
+      "tOffsetMs": 1770,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 2130,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 2759,
+      "acAsrConf": 220
+    } ]
+  }, {
+    "tStartMs": 185729,
+    "dDurationMs": 2531,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 185739,
+    "dDurationMs": 4911,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schön",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 271,
+      "acAsrConf": 201
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 481,
+      "acAsrConf": 206
+    }, {
+      "utf8": " beisammen",
+      "tOffsetMs": 901,
+      "acAsrConf": 201
+    }, {
+      "utf8": " sind",
+      "tOffsetMs": 1441,
+      "acAsrConf": 221
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 2101,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 188250,
+    "dDurationMs": 2400,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 188260,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gratulieren",
+      "acAsrConf": 239
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 330,
+      "acAsrConf": 213
+    }, {
+      "utf8": " geburtstagskind",
+      "tOffsetMs": 1039,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 190640,
+    "dDurationMs": 4900,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 190650,
+    "dDurationMs": 4890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gratulieren",
+      "acAsrConf": 183
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 1000,
+      "acAsrConf": 242
+    }, {
+      "utf8": " geburtstagskind",
+      "tOffsetMs": 1199,
+      "acAsrConf": 204
+    }, {
+      "utf8": " ag",
+      "tOffsetMs": 2199,
+      "acAsrConf": 188
+    }, {
+      "utf8": " co",
+      "tOffsetMs": 2679,
+      "acAsrConf": 186
+    } ]
+  }, {
+    "tStartMs": 210020,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 210030,
+    "dDurationMs": 27700,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gut",
+      "acAsrConf": 183
+    }, {
+      "utf8": " dass",
+      "tOffsetMs": 1000,
+      "acAsrConf": 238
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1480,
+      "acAsrConf": 207
+    }, {
+      "utf8": " gute",
+      "tOffsetMs": 1510,
+      "acAsrConf": 219
+    }, {
+      "utf8": " stimme",
+      "tOffsetMs": 1720,
+      "acAsrConf": 234
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 3630,
+      "acAsrConf": 236
+    }, {
+      "utf8": " gehe",
+      "tOffsetMs": 4630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 4840,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 215190,
+    "dDurationMs": 22540,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 215200,
+    "dDurationMs": 34130,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meiner",
+      "acAsrConf": 247
+    }, {
+      "utf8": " laterne",
+      "tOffsetMs": 540,
+      "acAsrConf": 247
+    }, {
+      "utf8": " keine",
+      "tOffsetMs": 13759,
+      "acAsrConf": 197
+    }, {
+      "utf8": " ahnung",
+      "tOffsetMs": 14759,
+      "acAsrConf": 247
+    }, {
+      "utf8": " singen",
+      "tOffsetMs": 15240,
+      "acAsrConf": 242
+    }, {
+      "utf8": " dank",
+      "tOffsetMs": 21530,
+      "acAsrConf": 200
+    } ]
+  }, {
+    "tStartMs": 237720,
+    "dDurationMs": 11610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 237730,
+    "dDurationMs": 11600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "perfekt",
+      "acAsrConf": 232
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 6530,
+      "acAsrConf": 244
+    }, {
+      "utf8": " welchen",
+      "tOffsetMs": 7530,
+      "acAsrConf": 202
+    }, {
+      "utf8": " lied",
+      "tOffsetMs": 7830,
+      "acAsrConf": 237
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 8790,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihm",
+      "tOffsetMs": 8940,
+      "acAsrConf": 245
+    }, {
+      "utf8": " passen",
+      "tOffsetMs": 9150,
+      "acAsrConf": 195
+    } ]
+  }, {
+    "tStartMs": 250220,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 250230,
+    "dDurationMs": 13930,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sophie",
+      "acAsrConf": 214
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1000,
+      "acAsrConf": 130
+    }, {
+      "utf8": " okay",
+      "tOffsetMs": 2220,
+      "acAsrConf": 184
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 3220,
+      "acAsrConf": 234
+    }, {
+      "utf8": " warum",
+      "tOffsetMs": 3400,
+      "acAsrConf": 207
+    }, {
+      "utf8": " warum",
+      "tOffsetMs": 4300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " machst",
+      "tOffsetMs": 4720,
+      "acAsrConf": 225
+    } ]
+  }, {
+    "tStartMs": 255180,
+    "dDurationMs": 8980,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 255190,
+    "dDurationMs": 12230,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du",
+      "acAsrConf": 239
+    }, {
+      "utf8": " diese",
+      "tOffsetMs": 90,
+      "acAsrConf": 249
+    }, {
+      "utf8": " sätze",
+      "tOffsetMs": 6560,
+      "acAsrConf": 214
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 7560,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sie",
+      "tOffsetMs": 7740,
+      "acAsrConf": 245
+    }, {
+      "utf8": " vom",
+      "tOffsetMs": 7860,
+      "acAsrConf": 243
+    }, {
+      "utf8": " inhalt",
+      "tOffsetMs": 8160,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 264150,
+    "dDurationMs": 3270,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 264160,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "herüberkommen",
+      "acAsrConf": 179
+    }, {
+      "utf8": " besser",
+      "tOffsetMs": 630,
+      "acAsrConf": 220
+    }, {
+      "utf8": " verstehen",
+      "tOffsetMs": 900,
+      "acAsrConf": 245
+    }, {
+      "utf8": " kann",
+      "tOffsetMs": 1350,
+      "acAsrConf": 131
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1440,
+      "acAsrConf": 139
+    } ]
+  }, {
+    "tStartMs": 267410,
+    "dDurationMs": 2990,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 267420,
+    "dDurationMs": 6940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine",
+      "acAsrConf": 241
+    }, {
+      "utf8": " frage",
+      "tOffsetMs": 1000,
+      "acAsrConf": 246
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1090,
+      "acAsrConf": 179
+    }, {
+      "utf8": " dich",
+      "tOffsetMs": 1330,
+      "acAsrConf": 240
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 1540,
+      "acAsrConf": 247
+    }, {
+      "utf8": " warum",
+      "tOffsetMs": 1720,
+      "acAsrConf": 245
+    }, {
+      "utf8": " denkst",
+      "tOffsetMs": 2290,
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 2890,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 270390,
+    "dDurationMs": 3970,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 270400,
+    "dDurationMs": 6230,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dass",
+      "acAsrConf": 221
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 120,
+      "acAsrConf": 125
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 210,
+      "acAsrConf": 209
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 750,
+      "acAsrConf": 213
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 1500,
+      "acAsrConf": 245
+    }, {
+      "utf8": " wichtig",
+      "tOffsetMs": 1620,
+      "acAsrConf": 202
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 2610,
+      "acAsrConf": 244
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 2960,
+      "acAsrConf": 56
+    } ]
+  }, {
+    "tStartMs": 274350,
+    "dDurationMs": 2280,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 274360,
+    "dDurationMs": 6780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " wälder",
+      "tOffsetMs": 60,
+      "acAsrConf": 91
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 330,
+      "acAsrConf": 206
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 510,
+      "acAsrConf": 247
+    }, {
+      "utf8": " kultur",
+      "tOffsetMs": 570,
+      "acAsrConf": 239
+    } ]
+  }, {
+    "tStartMs": 276620,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 276630,
+    "dDurationMs": 6750,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bald",
+      "acAsrConf": 185
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 1000,
+      "acAsrConf": 213
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 1270,
+      "acAsrConf": 231
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 2100,
+      "acAsrConf": 235
+    }, {
+      "utf8": " sehe",
+      "tOffsetMs": 3100,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 3430,
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 3490,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 3580,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 4420,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 281130,
+    "dDurationMs": 2250,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 281140,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 210,
+      "acAsrConf": 246
+    }, {
+      "utf8": " gateway",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 720,
+      "acAsrConf": 116
+    }, {
+      "utf8": " ne",
+      "tOffsetMs": 1050,
+      "acAsrConf": 92
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 1230,
+      "acAsrConf": 237
+    }, {
+      "utf8": " eine",
+      "tOffsetMs": 1590,
+      "acAsrConf": 247
+    }, {
+      "utf8": " tür",
+      "tOffsetMs": 1740,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 283370,
+    "dDurationMs": 4970,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 283380,
+    "dDurationMs": 6940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zwischen",
+      "acAsrConf": 235
+    }, {
+      "utf8": " unserem",
+      "tOffsetMs": 1000,
+      "acAsrConf": 238
+    }, {
+      "utf8": " leben",
+      "tOffsetMs": 1960,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hier",
+      "tOffsetMs": 2290,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2530,
+      "acAsrConf": 236
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 3100,
+      "acAsrConf": 247
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 3960,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 288330,
+    "dDurationMs": 1990,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 288340,
+    "dDurationMs": 4830,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geistigen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " welt",
+      "tOffsetMs": 540,
+      "acAsrConf": 247
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 600,
+      "acAsrConf": 240
+    }, {
+      "utf8": " geisterwelt",
+      "tOffsetMs": 900,
+      "acAsrConf": 191
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 1470,
+      "acAsrConf": 197
+    } ]
+  }, {
+    "tStartMs": 290310,
+    "dDurationMs": 2860,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 290320,
+    "dDurationMs": 4710,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jenseits",
+      "acAsrConf": 247
+    }, {
+      "utf8": " oder",
+      "tOffsetMs": 840,
+      "acAsrConf": 247
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 1080,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1440,
+      "acAsrConf": 247
+    }, {
+      "utf8": " leute",
+      "tOffsetMs": 1530,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sich",
+      "tOffsetMs": 1850,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 293160,
+    "dDurationMs": 1870,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 293170,
+    "dDurationMs": 5220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vorstellen",
+      "acAsrConf": 245
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 990,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1080,
+      "acAsrConf": 247
+    }, {
+      "utf8": " einfach",
+      "tOffsetMs": 1260,
+      "acAsrConf": 241
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1500,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 295020,
+    "dDurationMs": 3370,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 295030,
+    "dDurationMs": 7410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "transzendent",
+      "acAsrConf": 233
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 360,
+      "acAsrConf": 215
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 930,
+      "acAsrConf": 247
+    }, {
+      "utf8": " einfach",
+      "tOffsetMs": 1080,
+      "acAsrConf": 243
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2000,
+      "acAsrConf": 236
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 3000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mehr",
+      "tOffsetMs": 3030,
+      "acAsrConf": 211
+    } ]
+  }, {
+    "tStartMs": 298380,
+    "dDurationMs": 4060,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 298390,
+    "dDurationMs": 6060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als",
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " normale",
+      "tOffsetMs": 480,
+      "acAsrConf": 247
+    }, {
+      "utf8": " jetzt",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hier",
+      "tOffsetMs": 1650,
+      "acAsrConf": 245
+    }, {
+      "utf8": " alltag",
+      "tOffsetMs": 2180,
+      "acAsrConf": 197
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 3180,
+      "acAsrConf": 182
+    } ]
+  }, {
+    "tStartMs": 302430,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 302440,
+    "dDurationMs": 2580,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deswegen",
+      "acAsrConf": 210
+    }, {
+      "utf8": " menschen",
+      "tOffsetMs": 270,
+      "acAsrConf": 241
+    }, {
+      "utf8": " sehen",
+      "tOffsetMs": 1050,
+      "acAsrConf": 187
+    }, {
+      "utf8": " sich",
+      "tOffsetMs": 1380,
+      "acAsrConf": 245
+    }, {
+      "utf8": " immer",
+      "tOffsetMs": 1500,
+      "acAsrConf": 207
+    }, {
+      "utf8": " schon",
+      "tOffsetMs": 1860,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 304440,
+    "dDurationMs": 580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 304450,
+    "dDurationMs": 3420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "danach",
+      "acAsrConf": 244
+    } ]
+  }, {
+    "tStartMs": 305010,
+    "dDurationMs": 2860,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 305020,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 236
+    }, {
+      "utf8": " deswegen",
+      "tOffsetMs": 750,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 930,
+      "acAsrConf": 207
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 1140,
+      "acAsrConf": 204
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 1260,
+      "acAsrConf": 247
+    }, {
+      "utf8": " besonders",
+      "tOffsetMs": 1380,
+      "acAsrConf": 247
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1560,
+      "acAsrConf": 210
+    }, {
+      "utf8": " uns",
+      "tOffsetMs": 2100,
+      "acAsrConf": 213
+    } ]
+  }, {
+    "tStartMs": 307860,
+    "dDurationMs": 1960,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 307870,
+    "dDurationMs": 7380,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klar",
+      "acAsrConf": 247
+    }, {
+      "utf8": " wovon",
+      "tOffsetMs": 260,
+      "acAsrConf": 247
+    }, {
+      "utf8": " handelt",
+      "tOffsetMs": 1260,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 309810,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 309820,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was",
+      "acAsrConf": 240
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 750,
+      "acAsrConf": 243
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 870,
+      "acAsrConf": 240
+    }, {
+      "utf8": " länder",
+      "tOffsetMs": 960,
+      "acAsrConf": 0
+    }, {
+      "utf8": " zugesagt",
+      "tOffsetMs": 1440,
+      "acAsrConf": 244
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 1770,
+      "acAsrConf": 192
+    }, {
+      "utf8": " viel",
+      "tOffsetMs": 4430,
+      "acAsrConf": 201
+    } ]
+  }, {
+    "tStartMs": 315240,
+    "dDurationMs": 2580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 315250,
+    "dDurationMs": 2570,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "über",
+      "acAsrConf": 214
+    }, {
+      "utf8": " liebe",
+      "tOffsetMs": 180,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 317879,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 317889,
+    "dDurationMs": 6231,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also",
+      "acAsrConf": 241
+    }, {
+      "utf8": " finde",
+      "tOffsetMs": 360,
+      "acAsrConf": 245
+    }, {
+      "utf8": " ich",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " kenne",
+      "tOffsetMs": 900,
+      "acAsrConf": 241
+    }, {
+      "utf8": " viele",
+      "tOffsetMs": 1231,
+      "acAsrConf": 246
+    }, {
+      "utf8": " lieder",
+      "tOffsetMs": 1351,
+      "acAsrConf": 245
+    }, {
+      "utf8": " über",
+      "tOffsetMs": 1680,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 319770,
+    "dDurationMs": 4350,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 319780,
+    "dDurationMs": 4340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "liebe",
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 150,
+      "acAsrConf": 247
+    }, {
+      "utf8": " viel",
+      "tOffsetMs": 419,
+      "acAsrConf": 223
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 689,
+      "acAsrConf": 0
+    }, {
+      "utf8": " kehrt",
+      "tOffsetMs": 930,
+      "acAsrConf": 0
+    }, {
+      "utf8": " schweren",
+      "tOffsetMs": 1740,
+      "acAsrConf": 115
+    } ]
+  }, {
+    "tStartMs": 325969,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 325979,
+    "dDurationMs": 12791,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "herzens",
+      "acAsrConf": 0
+    }, {
+      "utf8": " hast",
+      "tOffsetMs": 1000,
+      "acAsrConf": 182
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1810,
+      "acAsrConf": 205
+    }, {
+      "utf8": " jetzt",
+      "tOffsetMs": 1870,
+      "acAsrConf": 238
+    }, {
+      "utf8": " herrscht",
+      "tOffsetMs": 1960,
+      "acAsrConf": 193
+    }, {
+      "utf8": " herzberg",
+      "tOffsetMs": 2821,
+      "acAsrConf": 212
+    } ]
+  }, {
+    "tStartMs": 329790,
+    "dDurationMs": 8980,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 329800,
+    "dDurationMs": 19760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat",
+      "acAsrConf": 233
+    }, {
+      "utf8": " matratzen",
+      "tOffsetMs": 479,
+      "acAsrConf": 222
+    }, {
+      "utf8": " herzschmerz",
+      "tOffsetMs": 2000,
+      "acAsrConf": 206
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 5810,
+      "acAsrConf": 241
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 6810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " vorbei",
+      "tOffsetMs": 7970,
+      "acAsrConf": 175
+    } ]
+  }, {
+    "tStartMs": 338760,
+    "dDurationMs": 10800,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 338770,
+    "dDurationMs": 10790,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 175
+    }, {
+      "utf8": " junimond",
+      "tOffsetMs": 720,
+      "acAsrConf": 212
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2090,
+      "acAsrConf": 198
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 3090,
+      "acAsrConf": 211
+    }, {
+      "utf8": " bei",
+      "tOffsetMs": 3479,
+      "acAsrConf": 137
+    }, {
+      "utf8": " 22",
+      "tOffsetMs": 7100,
+      "acAsrConf": 134
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 8100,
+      "acAsrConf": 208
+    } ]
+  }, {
+    "tStartMs": 350570,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 350580,
+    "dDurationMs": 6429,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr",
+      "acAsrConf": 246
+    }, {
+      "utf8": " gute",
+      "tOffsetMs": 1000,
+      "acAsrConf": 245
+    }, {
+      "utf8": " stimme",
+      "tOffsetMs": 1209,
+      "acAsrConf": 234
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 1799,
+      "acAsrConf": 212
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2799,
+      "acAsrConf": 244
+    }, {
+      "utf8": " gibt",
+      "tOffsetMs": 3039,
+      "acAsrConf": 243
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 3160,
+      "acAsrConf": 212
+    }, {
+      "utf8": " gibt",
+      "tOffsetMs": 3940,
+      "acAsrConf": 213
+    } ]
+  }, {
+    "tStartMs": 354719,
+    "dDurationMs": 2290,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 354729,
+    "dDurationMs": 4740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " relativ",
+      "tOffsetMs": 120,
+      "acAsrConf": 247
+    }, {
+      "utf8": " lustiges",
+      "tOffsetMs": 270,
+      "acAsrConf": 247
+    }, {
+      "utf8": " lied",
+      "tOffsetMs": 1050,
+      "acAsrConf": 247
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 1171,
+      "acAsrConf": 240
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 1530,
+      "acAsrConf": 196
+    }, {
+      "utf8": " udo",
+      "tOffsetMs": 1981,
+      "acAsrConf": 213
+    } ]
+  }, {
+    "tStartMs": 356999,
+    "dDurationMs": 2470,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 357009,
+    "dDurationMs": 5791,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lindenberg",
+      "acAsrConf": 212
+    }, {
+      "utf8": " des",
+      "tOffsetMs": 840,
+      "acAsrConf": 190
+    }, {
+      "utf8": " hieß",
+      "tOffsetMs": 1050,
+      "acAsrConf": 181
+    }, {
+      "utf8": " bunte",
+      "tOffsetMs": 1380,
+      "acAsrConf": 243
+    }, {
+      "utf8": " republik",
+      "tOffsetMs": 1981,
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 359459,
+    "dDurationMs": 3341,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 359469,
+    "dDurationMs": 5910,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deutschland",
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 90,
+      "acAsrConf": 230
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 1051,
+      "acAsrConf": 231
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1400,
+      "acAsrConf": 204
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 2400,
+      "acAsrConf": 247
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 2521,
+      "acAsrConf": 209
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 2611,
+      "acAsrConf": 209
+    }, {
+      "utf8": " 90er",
+      "tOffsetMs": 2730,
+      "acAsrConf": 189
+    } ]
+  }, {
+    "tStartMs": 362790,
+    "dDurationMs": 2589,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 362800,
+    "dDurationMs": 6419,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zum",
+      "tOffsetMs": 269,
+      "acAsrConf": 247
+    }, {
+      "utf8": " total",
+      "tOffsetMs": 539,
+      "acAsrConf": 192
+    }, {
+      "utf8": " lange",
+      "tOffsetMs": 989,
+      "acAsrConf": 247
+    }, {
+      "utf8": " her",
+      "tOffsetMs": 1410,
+      "acAsrConf": 247
+    }, {
+      "utf8": " da",
+      "tOffsetMs": 1649,
+      "acAsrConf": 247
+    }, {
+      "utf8": " gab",
+      "tOffsetMs": 2069,
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2250,
+      "acAsrConf": 247
+    }, {
+      "utf8": " schon",
+      "tOffsetMs": 2489,
+      "acAsrConf": 202
+    } ]
+  }, {
+    "tStartMs": 365369,
+    "dDurationMs": 3850,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 365379,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal",
+      "acAsrConf": 181
+    }, {
+      "utf8": " fremdenfeindlichkeit",
+      "tOffsetMs": 1520,
+      "acAsrConf": 224
+    }, {
+      "utf8": " diese",
+      "tOffsetMs": 2600,
+      "acAsrConf": 0
+    }, {
+      "utf8": " mehr",
+      "tOffsetMs": 3600,
+      "acAsrConf": 108
+    } ]
+  }, {
+    "tStartMs": 369209,
+    "dDurationMs": 2050,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 369219,
+    "dDurationMs": 4650,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ausgebrochen",
+      "acAsrConf": 219
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 750,
+      "acAsrConf": 247
+    }, {
+      "utf8": " als",
+      "tOffsetMs": 900,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sonst",
+      "tOffsetMs": 1141,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sagen",
+      "tOffsetMs": 1530,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1801,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mal",
+      "tOffsetMs": 1920,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 371249,
+    "dDurationMs": 2620,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 371259,
+    "dDurationMs": 4110,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in",
+      "acAsrConf": 247
+    }, {
+      "utf8": " deutschland",
+      "tOffsetMs": 210,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 870,
+      "acAsrConf": 244
+    }, {
+      "utf8": " lindenberg",
+      "tOffsetMs": 1560,
+      "acAsrConf": 241
+    }, {
+      "utf8": " hatten",
+      "tOffsetMs": 2190,
+      "acAsrConf": 174
+    } ]
+  }, {
+    "tStartMs": 373859,
+    "dDurationMs": 1510,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 373869,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lied",
+      "acAsrConf": 243
+    }, {
+      "utf8": " gemacht",
+      "tOffsetMs": 181,
+      "acAsrConf": 231
+    }, {
+      "utf8": " bunte",
+      "tOffsetMs": 420,
+      "acAsrConf": 217
+    }, {
+      "utf8": " republik",
+      "tOffsetMs": 1020,
+      "acAsrConf": 238
+    }, {
+      "utf8": " deutschland",
+      "tOffsetMs": 1410,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 375359,
+    "dDurationMs": 3430,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 375369,
+    "dDurationMs": 5910,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wo",
+      "acAsrConf": 246
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " aber",
+      "tOffsetMs": 750,
+      "acAsrConf": 247
+    }, {
+      "utf8": " darum",
+      "tOffsetMs": 961,
+      "acAsrConf": 247
+    }, {
+      "utf8": " geht",
+      "tOffsetMs": 1320,
+      "acAsrConf": 223
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1561,
+      "acAsrConf": 209
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1980,
+      "acAsrConf": 239
+    }, {
+      "utf8": " vielfalt",
+      "tOffsetMs": 2420,
+      "acAsrConf": 240
+    } ]
+  }, {
+    "tStartMs": 378779,
+    "dDurationMs": 2500,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 378789,
+    "dDurationMs": 5090,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " weiter",
+      "tOffsetMs": 360,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 660,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 750,
+      "acAsrConf": 239
+    }, {
+      "utf8": " seine",
+      "tOffsetMs": 960,
+      "acAsrConf": 241
+    }, {
+      "utf8": " art",
+      "tOffsetMs": 1291,
+      "acAsrConf": 244
+    }, {
+      "utf8": " lustig",
+      "tOffsetMs": 1490,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 381269,
+    "dDurationMs": 2610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 381279,
+    "dDurationMs": 5910,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zu",
+      "acAsrConf": 199
+    }, {
+      "utf8": " texten",
+      "tOffsetMs": 120,
+      "acAsrConf": 199
+    }, {
+      "utf8": " hatte",
+      "tOffsetMs": 660,
+      "acAsrConf": 218
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1320,
+      "acAsrConf": 219
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 1591,
+      "acAsrConf": 239
+    }, {
+      "utf8": " witzig",
+      "tOffsetMs": 1831,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 383869,
+    "dDurationMs": 3320,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 383879,
+    "dDurationMs": 5460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rübergebracht",
+      "acAsrConf": 212
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1000,
+      "acAsrConf": 238
+    }, {
+      "utf8": " krasse",
+      "tOffsetMs": 1690,
+      "acAsrConf": 237
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 2380,
+      "acAsrConf": 241
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 2801,
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 387179,
+    "dDurationMs": 2160,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 387189,
+    "dDurationMs": 4771,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wahnsinnige",
+      "acAsrConf": 209
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 690,
+      "acAsrConf": 243
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 931,
+      "acAsrConf": 246
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1111,
+      "acAsrConf": 218
+    }, {
+      "utf8": " alles",
+      "tOffsetMs": 1230,
+      "acAsrConf": 239
+    }, {
+      "utf8": " immer",
+      "tOffsetMs": 1771,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 389329,
+    "dDurationMs": 2631,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 389339,
+    "dDurationMs": 4410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wieder",
+      "acAsrConf": 247
+    }, {
+      "utf8": " aktuell",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wird",
+      "tOffsetMs": 1510,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 1810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 2140,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 2260,
+      "acAsrConf": 247
+    }, {
+      "utf8": " gar",
+      "tOffsetMs": 2380,
+      "acAsrConf": 247
+    }, {
+      "utf8": " nicht",
+      "tOffsetMs": 2531,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 391950,
+    "dDurationMs": 1799,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 391960,
+    "dDurationMs": 3470,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lange",
+      "acAsrConf": 247
+    }, {
+      "utf8": " her",
+      "tOffsetMs": 150,
+      "acAsrConf": 245
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 419,
+      "acAsrConf": 247
+    }, {
+      "utf8": " jetzt",
+      "tOffsetMs": 689,
+      "acAsrConf": 247
+    }, {
+      "utf8": " haben",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 1079,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wieder",
+      "tOffsetMs": 1109,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 393739,
+    "dDurationMs": 1691,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 393749,
+    "dDurationMs": 7590,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "solche",
+      "acAsrConf": 247
+    }, {
+      "utf8": " probleme",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 395420,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 395430,
+    "dDurationMs": 5909,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also",
+      "acAsrConf": 225
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " magst",
+      "tOffsetMs": 1090,
+      "acAsrConf": 234
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1359,
+      "acAsrConf": 243
+    }, {
+      "utf8": " lieder",
+      "tOffsetMs": 1479,
+      "acAsrConf": 143
+    }, {
+      "utf8": " über",
+      "tOffsetMs": 1690,
+      "acAsrConf": 247
+    }, {
+      "utf8": " herzschmerz",
+      "tOffsetMs": 2909,
+      "acAsrConf": 217
+    } ]
+  }, {
+    "tStartMs": 405379,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 405389,
+    "dDurationMs": 9391,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach",
+      "acAsrConf": 241
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " stimme",
+      "tOffsetMs": 1090,
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 408470,
+    "dDurationMs": 6310,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 408480,
+    "dDurationMs": 8670,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja",
+      "acAsrConf": 208
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 270,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 510,
+      "acAsrConf": 241
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 630,
+      "acAsrConf": 219
+    }, {
+      "utf8": " texte",
+      "tOffsetMs": 840,
+      "acAsrConf": 242
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1140,
+      "acAsrConf": 242
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 1260,
+      "acAsrConf": 239
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 5300,
+      "acAsrConf": 223
+    } ]
+  }, {
+    "tStartMs": 414770,
+    "dDurationMs": 2380,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 414780,
+    "dDurationMs": 5990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "radikal",
+      "acAsrConf": 247
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 600,
+      "acAsrConf": 211
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1020,
+      "acAsrConf": 239
+    }, {
+      "utf8": " sagt",
+      "tOffsetMs": 1140,
+      "acAsrConf": 242
+    }, {
+      "utf8": " wer",
+      "tOffsetMs": 1470,
+      "acAsrConf": 140
+    }, {
+      "utf8": " bringt",
+      "tOffsetMs": 1650,
+      "acAsrConf": 203
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 2070,
+      "acAsrConf": 202
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 2280,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 417140,
+    "dDurationMs": 3630,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 417150,
+    "dDurationMs": 3620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "punkt",
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 90,
+      "acAsrConf": 243
+    }, {
+      "utf8": " politische",
+      "tOffsetMs": 720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sache",
+      "tOffsetMs": 1320,
+      "acAsrConf": 244
+    } ]
+  }, {
+    "tStartMs": 425590,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 425600,
+    "dDurationMs": 12460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "singapur",
+      "acAsrConf": 211
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 1000,
+      "acAsrConf": 202
+    }, {
+      "utf8": " serbien",
+      "tOffsetMs": 1600,
+      "acAsrConf": 215
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2260,
+      "acAsrConf": 241
+    }, {
+      "utf8": " deutschland",
+      "tOffsetMs": 8490,
+      "acAsrConf": 204
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 9490,
+      "acAsrConf": 237
+    } ]
+  }, {
+    "tStartMs": 435590,
+    "dDurationMs": 2470,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 435600,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist",
+      "acAsrConf": 219
+    }, {
+      "utf8": " lustig",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 870,
+      "acAsrConf": 243
+    }, {
+      "utf8": " udo",
+      "tOffsetMs": 990,
+      "acAsrConf": 230
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 1740,
+      "acAsrConf": 226
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1920,
+      "acAsrConf": 220
+    }, {
+      "utf8": " diese",
+      "tOffsetMs": 2010,
+      "acAsrConf": 231
+    }, {
+      "utf8": " art",
+      "tOffsetMs": 2190,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 438050,
+    "dDurationMs": 3430,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 438060,
+    "dDurationMs": 6270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "immer",
+      "acAsrConf": 187
+    }, {
+      "utf8": " zu",
+      "tOffsetMs": 210,
+      "acAsrConf": 132
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 420,
+      "acAsrConf": 136
+    }, {
+      "utf8": " textdichter",
+      "tOffsetMs": 870,
+      "acAsrConf": 62
+    }, {
+      "utf8": " textete",
+      "tOffsetMs": 1500,
+      "acAsrConf": 206
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2330,
+      "acAsrConf": 244
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 3330,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 441470,
+    "dDurationMs": 2860,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 441480,
+    "dDurationMs": 5700,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seiner",
+      "acAsrConf": 247
+    }, {
+      "utf8": " bodenlosen",
+      "tOffsetMs": 330,
+      "acAsrConf": 245
+    }, {
+      "utf8": " loden",
+      "tOffsetMs": 1230,
+      "acAsrConf": 117
+    }, {
+      "utf8": " hose",
+      "tOffsetMs": 1680,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hing",
+      "tOffsetMs": 2130,
+      "acAsrConf": 245
+    }, {
+      "utf8": " seine",
+      "tOffsetMs": 2340,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 444320,
+    "dDurationMs": 2860,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 444330,
+    "dDurationMs": 5250,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hoden",
+      "acAsrConf": 184
+    }, {
+      "utf8": " lose",
+      "tOffsetMs": 210,
+      "acAsrConf": 118
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 750,
+      "acAsrConf": 239
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1110,
+      "acAsrConf": 205
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 1290,
+      "acAsrConf": 207
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1710,
+      "acAsrConf": 121
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 2340,
+      "acAsrConf": 205
+    }, {
+      "utf8": " der",
+      "tOffsetMs": 2550,
+      "acAsrConf": 226
+    }, {
+      "utf8": " hat",
+      "tOffsetMs": 2730,
+      "acAsrConf": 226
+    } ]
+  }, {
+    "tStartMs": 447170,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 447180,
+    "dDurationMs": 6650,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon",
+      "acAsrConf": 241
+    }, {
+      "utf8": " drauf",
+      "tOffsetMs": 120,
+      "acAsrConf": 244
+    }, {
+      "utf8": " aber",
+      "tOffsetMs": 540,
+      "acAsrConf": 247
+    }, {
+      "utf8": " gut",
+      "tOffsetMs": 690,
+      "acAsrConf": 236
+    }, {
+      "utf8": " man",
+      "tOffsetMs": 990,
+      "acAsrConf": 0
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 1590,
+      "acAsrConf": 205
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1740,
+      "acAsrConf": 141
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 2040,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 449570,
+    "dDurationMs": 4260,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 449580,
+    "dDurationMs": 9060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seiner",
+      "acAsrConf": 247
+    }, {
+      "utf8": " bodenlosen",
+      "tOffsetMs": 1100,
+      "acAsrConf": 245
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 2100,
+      "acAsrConf": 247
+    }, {
+      "utf8": " seiner",
+      "tOffsetMs": 2460,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bodenlosen",
+      "tOffsetMs": 3080,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 453820,
+    "dDurationMs": 4820,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 453830,
+    "dDurationMs": 11410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "loden",
+      "acAsrConf": 186
+    }, {
+      "utf8": " hose",
+      "tOffsetMs": 1000,
+      "acAsrConf": 226
+    }, {
+      "utf8": " low",
+      "tOffsetMs": 1630,
+      "acAsrConf": 0
+    }, {
+      "utf8": " den",
+      "tOffsetMs": 2320,
+      "acAsrConf": 179
+    }, {
+      "utf8": " hose",
+      "tOffsetMs": 2680,
+      "acAsrConf": 243
+    }, {
+      "utf8": " hängen",
+      "tOffsetMs": 3270,
+      "acAsrConf": 227
+    }, {
+      "utf8": " seine",
+      "tOffsetMs": 4270,
+      "acAsrConf": 242
+    } ]
+  }, {
+    "tStartMs": 458630,
+    "dDurationMs": 6610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 458640,
+    "dDurationMs": 8100,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hinken",
+      "acAsrConf": 179
+    }, {
+      "utf8": " seine",
+      "tOffsetMs": 930,
+      "acAsrConf": 236
+    }, {
+      "utf8": " bodenlose",
+      "tOffsetMs": 2150,
+      "acAsrConf": 235
+    }, {
+      "utf8": " bodenlose",
+      "tOffsetMs": 3710,
+      "acAsrConf": 234
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 5600,
+      "acAsrConf": 190
+    } ]
+  }, {
+    "tStartMs": 465230,
+    "dDurationMs": 1510,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 465240,
+    "dDurationMs": 3810,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "liebe",
+      "acAsrConf": 210
+    }, {
+      "utf8": " zuschauer",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 660,
+      "acAsrConf": 247
+    }, {
+      "utf8": " war",
+      "tOffsetMs": 1050,
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 1080,
+      "acAsrConf": 245
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 1290,
+      "acAsrConf": 247
+    }, {
+      "utf8": " schon",
+      "tOffsetMs": 1320,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 466730,
+    "dDurationMs": 2320,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 466740,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit",
+      "acAsrConf": 247
+    }, {
+      "utf8": " unserer",
+      "tOffsetMs": 300,
+      "acAsrConf": 247
+    }, {
+      "utf8": " heutigen",
+      "tOffsetMs": 630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " episode",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hauser",
+      "tOffsetMs": 1230,
+      "acAsrConf": 127
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 2130,
+      "acAsrConf": 244
+    } ]
+  }, {
+    "tStartMs": 469040,
+    "dDurationMs": 2140,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 469050,
+    "dDurationMs": 3780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zurück",
+      "acAsrConf": 238
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 390,
+      "acAsrConf": 247
+    }, {
+      "utf8": " seiner",
+      "tOffsetMs": 630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mission",
+      "tOffsetMs": 1170,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 471170,
+    "dDurationMs": 1660,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 471180,
+    "dDurationMs": 3570,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " jetzt",
+      "tOffsetMs": 330,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wollen",
+      "tOffsetMs": 540,
+      "acAsrConf": 240
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 690,
+      "acAsrConf": 242
+    }, {
+      "utf8": " natürlich",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 870,
+      "acAsrConf": 243
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 1410,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 472820,
+    "dDurationMs": 1930,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 472830,
+    "dDurationMs": 4500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wissen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 270,
+      "acAsrConf": 219
+    }, {
+      "utf8": " bist",
+      "tOffsetMs": 510,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " experte",
+      "tOffsetMs": 930,
+      "acAsrConf": 247
+    }, {
+      "utf8": " spricht",
+      "tOffsetMs": 1560,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 474740,
+    "dDurationMs": 2590,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 474750,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sechs",
+      "acAsrConf": 239
+    }, {
+      "utf8": " sprachen",
+      "tOffsetMs": 330,
+      "acAsrConf": 246
+    }, {
+      "utf8": " richtig",
+      "tOffsetMs": 420,
+      "acAsrConf": 244
+    }, {
+      "utf8": " richtig",
+      "tOffsetMs": 870,
+      "acAsrConf": 240
+    }, {
+      "utf8": " genau",
+      "tOffsetMs": 1500,
+      "acAsrConf": 240
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 1920,
+      "acAsrConf": 237
+    } ]
+  }, {
+    "tStartMs": 477320,
+    "dDurationMs": 1870,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 477330,
+    "dDurationMs": 4350,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " meisten",
+      "tOffsetMs": 60,
+      "acAsrConf": 247
+    }, {
+      "utf8": " davon",
+      "tOffsetMs": 540,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hast",
+      "tOffsetMs": 720,
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 990,
+      "acAsrConf": 247
+    }, {
+      "utf8": " über",
+      "tOffsetMs": 1140,
+      "acAsrConf": 247
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 1500,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 479180,
+    "dDurationMs": 2500,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 479190,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gelernt",
+      "acAsrConf": 247
+    }, {
+      "utf8": " gerade",
+      "tOffsetMs": 150,
+      "acAsrConf": 225
+    }, {
+      "utf8": " genau",
+      "tOffsetMs": 1080,
+      "acAsrConf": 211
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 1350,
+      "acAsrConf": 189
+    }, {
+      "utf8": " kannst",
+      "tOffsetMs": 1560,
+      "acAsrConf": 242
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 2340,
+      "acAsrConf": 247
+    }, {
+      "utf8": " uns",
+      "tOffsetMs": 2400,
+      "acAsrConf": 199
+    } ]
+  }, {
+    "tStartMs": 481670,
+    "dDurationMs": 2560,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 481680,
+    "dDurationMs": 4890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denn",
+      "acAsrConf": 186
+    }, {
+      "utf8": " kannst",
+      "tOffsetMs": 300,
+      "acAsrConf": 241
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 900,
+      "acAsrConf": 231
+    }, {
+      "utf8": " unseren",
+      "tOffsetMs": 960,
+      "acAsrConf": 241
+    }, {
+      "utf8": " zuschauern",
+      "tOffsetMs": 1230,
+      "acAsrConf": 210
+    }, {
+      "utf8": " so",
+      "tOffsetMs": 1650,
+      "acAsrConf": 230
+    }, {
+      "utf8": " zum",
+      "tOffsetMs": 1890,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 484220,
+    "dDurationMs": 2350,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 484230,
+    "dDurationMs": 4590,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beispiel",
+      "acAsrConf": 247
+    }, {
+      "utf8": " einen",
+      "tOffsetMs": 60,
+      "acAsrConf": 245
+    }, {
+      "utf8": " tipp",
+      "tOffsetMs": 600,
+      "acAsrConf": 236
+    }, {
+      "utf8": " geben",
+      "tOffsetMs": 870,
+      "acAsrConf": 242
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 1230,
+      "acAsrConf": 223
+    }, {
+      "utf8": " man",
+      "tOffsetMs": 1980,
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 2130,
+      "acAsrConf": 207
+    } ]
+  }, {
+    "tStartMs": 486560,
+    "dDurationMs": 2260,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 486570,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "macht",
+      "acAsrConf": 207
+    }, {
+      "utf8": " klar",
+      "tOffsetMs": 270,
+      "acAsrConf": 244
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 810,
+      "acAsrConf": 210
+    }, {
+      "utf8": " einen",
+      "tOffsetMs": 1290,
+      "acAsrConf": 212
+    }, {
+      "utf8": " tipp",
+      "tOffsetMs": 1530,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wie",
+      "tOffsetMs": 1770,
+      "acAsrConf": 247
+    }, {
+      "utf8": " man",
+      "tOffsetMs": 1980,
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 2070,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 488810,
+    "dDurationMs": 2160,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 488820,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "macht",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 270,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 490960,
+    "dDurationMs": 3140,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 490970,
+    "dDurationMs": 5770,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du",
+      "acAsrConf": 247
+    }, {
+      "utf8": " kannst",
+      "tOffsetMs": 1000,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 1180,
+      "acAsrConf": 231
+    }, {
+      "utf8": " 1",
+      "tOffsetMs": 1390,
+      "acAsrConf": 229
+    }, {
+      "utf8": " kostenlos",
+      "tOffsetMs": 1540,
+      "acAsrConf": 243
+    }, {
+      "utf8": " technologie",
+      "tOffsetMs": 2470,
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 494090,
+    "dDurationMs": 2650,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 494100,
+    "dDurationMs": 5660,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 230
+    }, {
+      "utf8": " heißt",
+      "tOffsetMs": 330,
+      "acAsrConf": 204
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 690,
+      "acAsrConf": 182
+    }, {
+      "utf8": " erste",
+      "tOffsetMs": 1230,
+      "acAsrConf": 179
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1470,
+      "acAsrConf": 213
+    }, {
+      "utf8": " download-",
+      "tOffsetMs": 1610,
+      "acAsrConf": 136
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2610,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 496730,
+    "dDurationMs": 3030,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 496740,
+    "dDurationMs": 6620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit",
+      "acAsrConf": 185
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 540,
+      "acAsrConf": 206
+    }, {
+      "utf8": " kannst",
+      "tOffsetMs": 780,
+      "acAsrConf": 237
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 1020,
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1080,
+      "acAsrConf": 205
+    }, {
+      "utf8": " musik",
+      "tOffsetMs": 1290,
+      "acAsrConf": 244
+    } ]
+  }, {
+    "tStartMs": 499750,
+    "dDurationMs": 3610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 499760,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "langsam",
+      "acAsrConf": 201
+    }, {
+      "utf8": " langsam",
+      "tOffsetMs": 1000,
+      "acAsrConf": 226
+    } ]
+  }, {
+    "tStartMs": 504020,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 504030,
+    "dDurationMs": 6590,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "land",
+      "acAsrConf": 188
+    } ]
+  }, {
+    "tStartMs": 506280,
+    "dDurationMs": 4340,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 506290,
+    "dDurationMs": 7150,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "langsam",
+      "acAsrConf": 237
+    }, {
+      "utf8": " hören",
+      "tOffsetMs": 1000,
+      "acAsrConf": 244
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 1420,
+      "acAsrConf": 246
+    }, {
+      "utf8": " dann",
+      "tOffsetMs": 2850,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wird",
+      "tOffsetMs": 3850,
+      "acAsrConf": 247
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 4090,
+      "acAsrConf": 238
+    }, {
+      "utf8": " ein",
+      "tOffsetMs": 4240,
+      "acAsrConf": 221
+    } ]
+  }, {
+    "tStartMs": 510610,
+    "dDurationMs": 2830,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 510620,
+    "dDurationMs": 4799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfacher",
+      "acAsrConf": 125
+    }, {
+      "utf8": " um",
+      "tOffsetMs": 630,
+      "acAsrConf": 215
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 930,
+      "acAsrConf": 216
+    }, {
+      "utf8": " texte",
+      "tOffsetMs": 1200,
+      "acAsrConf": 239
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 1799,
+      "acAsrConf": 221
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 2070,
+      "acAsrConf": 247
+    }, {
+      "utf8": " werte",
+      "tOffsetMs": 2160,
+      "acAsrConf": 199
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 2609,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 513430,
+    "dDurationMs": 1989,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 513440,
+    "dDurationMs": 4890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alles",
+      "acAsrConf": 233
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 270,
+      "acAsrConf": 233
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 360,
+      "acAsrConf": 225
+    }, {
+      "utf8": " aussprache",
+      "tOffsetMs": 420,
+      "acAsrConf": 181
+    }, {
+      "utf8": " besser",
+      "tOffsetMs": 960,
+      "acAsrConf": 228
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 1650,
+      "acAsrConf": 190
+    } ]
+  }, {
+    "tStartMs": 515409,
+    "dDurationMs": 2921,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 515419,
+    "dDurationMs": 5401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " besser",
+      "tOffsetMs": 241,
+      "acAsrConf": 247
+    }, {
+      "utf8": " üben",
+      "tOffsetMs": 391,
+      "acAsrConf": 204
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 1021,
+      "acAsrConf": 240
+    }, {
+      "utf8": " trainieren",
+      "tOffsetMs": 1441,
+      "acAsrConf": 247
+    }, {
+      "utf8": " sehr",
+      "tOffsetMs": 1911,
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 518320,
+    "dDurationMs": 2500,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 518330,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "spannende",
+      "acAsrConf": 240
+    }, {
+      "utf8": " herangehensweise",
+      "tOffsetMs": 600,
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 1530,
+      "acAsrConf": 241
+    }, {
+      "utf8": " finden",
+      "tOffsetMs": 1920,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 520810,
+    "dDurationMs": 1720,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 520820,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir",
+      "acAsrConf": 234
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 60,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wo",
+      "tOffsetMs": 150,
+      "acAsrConf": 208
+    }, {
+      "utf8": " können",
+      "tOffsetMs": 750,
+      "acAsrConf": 245
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1080,
+      "acAsrConf": 243
+    }, {
+      "utf8": " leute",
+      "tOffsetMs": 1110,
+      "acAsrConf": 203
+    }, {
+      "utf8": " wenn",
+      "tOffsetMs": 1349,
+      "acAsrConf": 245
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 1650,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 522520,
+    "dDurationMs": 2380,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 522530,
+    "dDurationMs": 4770,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mehr",
+      "acAsrConf": 242
+    }, {
+      "utf8": " davon",
+      "tOffsetMs": 210,
+      "acAsrConf": 236
+    }, {
+      "utf8": " erfahren",
+      "tOffsetMs": 509,
+      "acAsrConf": 243
+    }, {
+      "utf8": " wollt",
+      "tOffsetMs": 1139,
+      "acAsrConf": 244
+    }, {
+      "utf8": " dann",
+      "tOffsetMs": 1530,
+      "acAsrConf": 247
+    }, {
+      "utf8": " hast",
+      "tOffsetMs": 1770,
+      "acAsrConf": 243
+    }, {
+      "utf8": " du",
+      "tOffsetMs": 2310,
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 524890,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 524900,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "natürlich",
+      "acAsrConf": 229
+    }, {
+      "utf8": " noch",
+      "tOffsetMs": 180,
+      "acAsrConf": 235
+    }, {
+      "utf8": " weitere",
+      "tOffsetMs": 570,
+      "acAsrConf": 247
+    }, {
+      "utf8": " tipps",
+      "tOffsetMs": 840,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wo",
+      "tOffsetMs": 1050,
+      "acAsrConf": 209
+    }, {
+      "utf8": " können",
+      "tOffsetMs": 2040,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 527290,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 527300,
+    "dDurationMs": 4650,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " leute",
+      "tOffsetMs": 30,
+      "acAsrConf": 228
+    }, {
+      "utf8": " gucken",
+      "tOffsetMs": 240,
+      "acAsrConf": 239
+    }, {
+      "utf8": " um",
+      "tOffsetMs": 720,
+      "acAsrConf": 218
+    }, {
+      "utf8": " mehr",
+      "tOffsetMs": 1410,
+      "acAsrConf": 240
+    }, {
+      "utf8": " von",
+      "tOffsetMs": 2010,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 2190,
+      "acAsrConf": 245
+    }, {
+      "utf8": " zu",
+      "tOffsetMs": 2340,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 529690,
+    "dDurationMs": 2260,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 529700,
+    "dDurationMs": 6270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lernen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " also",
+      "tOffsetMs": 390,
+      "acAsrConf": 216
+    }, {
+      "utf8": " besser",
+      "tOffsetMs": 990,
+      "acAsrConf": 216
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1290,
+      "acAsrConf": 184
+    }, {
+      "utf8": " unsere",
+      "tOffsetMs": 1560,
+      "acAsrConf": 204
+    }, {
+      "utf8": " website",
+      "tOffsetMs": 1800,
+      "acAsrConf": 237
+    } ]
+  }, {
+    "tStartMs": 531940,
+    "dDurationMs": 4030,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 531950,
+    "dDurationMs": 6300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mimik",
+      "acAsrConf": 188
+    }, {
+      "utf8": " method",
+      "tOffsetMs": 690,
+      "acAsrConf": 214
+    }, {
+      "utf8": " kam",
+      "tOffsetMs": 1200,
+      "acAsrConf": 199
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1500,
+      "acAsrConf": 124
+    }, {
+      "utf8": " majestät",
+      "tOffsetMs": 2000,
+      "acAsrConf": 180
+    }, {
+      "utf8": " kam",
+      "tOffsetMs": 3000,
+      "acAsrConf": 196
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 3270,
+      "acAsrConf": 226
+    } ]
+  }, {
+    "tStartMs": 535960,
+    "dDurationMs": 2290,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 535970,
+    "dDurationMs": 4020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dort",
+      "acAsrConf": 247
+    }, {
+      "utf8": " haben",
+      "tOffsetMs": 60,
+      "acAsrConf": 199
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 420,
+      "acAsrConf": 247
+    }, {
+      "utf8": " viele",
+      "tOffsetMs": 480,
+      "acAsrConf": 245
+    }, {
+      "utf8": " kurses",
+      "tOffsetMs": 840,
+      "acAsrConf": 63
+    }, {
+      "utf8": " kurse",
+      "tOffsetMs": 1560,
+      "acAsrConf": 207
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 2070,
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 538240,
+    "dDurationMs": 1750,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 538250,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ausbrachen",
+      "acAsrConf": 215
+    }, {
+      "utf8": " zu",
+      "tOffsetMs": 390,
+      "acAsrConf": 226
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 540,
+      "acAsrConf": 240
+    }, {
+      "utf8": " mit",
+      "tOffsetMs": 870,
+      "acAsrConf": 247
+    }, {
+      "utf8": " vielen",
+      "tOffsetMs": 1110,
+      "acAsrConf": 185
+    }, {
+      "utf8": " musikern",
+      "tOffsetMs": 1320,
+      "acAsrConf": 188
+    } ]
+  }, {
+    "tStartMs": 539980,
+    "dDurationMs": 3310,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 539990,
+    "dDurationMs": 5010,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alles",
+      "acAsrConf": 205
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 300,
+      "acAsrConf": 195
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 870,
+      "acAsrConf": 224
+    }, {
+      "utf8": " wohnt",
+      "tOffsetMs": 1310,
+      "acAsrConf": 180
+    }, {
+      "utf8": " ja",
+      "tOffsetMs": 2310,
+      "acAsrConf": 214
+    }, {
+      "utf8": " das",
+      "tOffsetMs": 2400,
+      "acAsrConf": 229
+    } ]
+  }, {
+    "tStartMs": 543280,
+    "dDurationMs": 1720,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 543290,
+    "dDurationMs": 2340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klingt",
+      "acAsrConf": 247
+    }, {
+      "utf8": " super",
+      "tOffsetMs": 120,
+      "acAsrConf": 198
+    }, {
+      "utf8": " schaut",
+      "tOffsetMs": 420,
+      "acAsrConf": 247
+    }, {
+      "utf8": " mal",
+      "tOffsetMs": 750,
+      "acAsrConf": 247
+    }, {
+      "utf8": " rein",
+      "tOffsetMs": 1020,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "tOffsetMs": 1110,
+      "acAsrConf": 247
+    }, {
+      "utf8": " seiner",
+      "tOffsetMs": 1470,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 544990,
+    "dDurationMs": 640,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 545000,
+    "dDurationMs": 3630,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "website",
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 545620,
+    "dDurationMs": 3010,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 545630,
+    "dDurationMs": 4470,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "tOffsetMs": 630,
+      "acAsrConf": 247
+    }, {
+      "utf8": " bedanken",
+      "tOffsetMs": 810,
+      "acAsrConf": 247
+    }, {
+      "utf8": " uns",
+      "tOffsetMs": 1200,
+      "acAsrConf": 247
+    }, {
+      "utf8": " fürs",
+      "tOffsetMs": 1550,
+      "acAsrConf": 247
+    }, {
+      "utf8": " zuschauen",
+      "tOffsetMs": 2550,
+      "acAsrConf": 237
+    }, {
+      "utf8": " bei",
+      "tOffsetMs": 2760,
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 548620,
+    "dDurationMs": 1480,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 548630,
+    "dDurationMs": 3420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euch",
+      "acAsrConf": 231
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 240,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wollen",
+      "tOffsetMs": 270,
+      "acAsrConf": 245
+    }, {
+      "utf8": " natürlich",
+      "tOffsetMs": 540,
+      "acAsrConf": 245
+    }, {
+      "utf8": " am",
+      "tOffsetMs": 630,
+      "acAsrConf": 245
+    }, {
+      "utf8": " ende",
+      "tOffsetMs": 1050,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 1140,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 550090,
+    "dDurationMs": 1960,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 550100,
+    "dDurationMs": 4950,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von",
+      "acAsrConf": 247
+    }, {
+      "utf8": " euch",
+      "tOffsetMs": 120,
+      "acAsrConf": 247
+    }, {
+      "utf8": " wissen",
+      "tOffsetMs": 270,
+      "acAsrConf": 247
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 630,
+      "acAsrConf": 242
+    }, {
+      "utf8": " ist",
+      "tOffsetMs": 1200,
+      "acAsrConf": 242
+    }, {
+      "utf8": " denn",
+      "tOffsetMs": 1470,
+      "acAsrConf": 240
+    }, {
+      "utf8": " deutsche",
+      "tOffsetMs": 1620,
+      "acAsrConf": 216
+    } ]
+  }, {
+    "tStartMs": 552040,
+    "dDurationMs": 3010,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 552050,
+    "dDurationMs": 6090,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "musik",
+      "acAsrConf": 241
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 360,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 450,
+      "acAsrConf": 245
+    }, {
+      "utf8": " gerne",
+      "tOffsetMs": 660,
+      "acAsrConf": 245
+    }, {
+      "utf8": " hört",
+      "tOffsetMs": 990,
+      "acAsrConf": 245
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 1620,
+      "acAsrConf": 200
+    }, {
+      "utf8": " findet",
+      "tOffsetMs": 2550,
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 2910,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 555040,
+    "dDurationMs": 3100,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 555050,
+    "dDurationMs": 4890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gut",
+      "acAsrConf": 247
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 600,
+      "acAsrConf": 245
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 900,
+      "acAsrConf": 245
+    }, {
+      "utf8": " findet",
+      "tOffsetMs": 1230,
+      "acAsrConf": 246
+    }, {
+      "utf8": " ihr",
+      "tOffsetMs": 1710,
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "tOffsetMs": 1800,
+      "acAsrConf": 245
+    }, {
+      "utf8": " einen",
+      "tOffsetMs": 2220,
+      "acAsrConf": 247
+    }, {
+      "utf8": " guten",
+      "tOffsetMs": 2850,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 558130,
+    "dDurationMs": 1810,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 558140,
+    "dDurationMs": 3870,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tipp",
+      "acAsrConf": 247
+    }, {
+      "utf8": " um",
+      "tOffsetMs": 240,
+      "acAsrConf": 247
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 570,
+      "acAsrConf": 247
+    }, {
+      "utf8": " zu",
+      "tOffsetMs": 780,
+      "acAsrConf": 247
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 930,
+      "acAsrConf": 247
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1110,
+      "acAsrConf": 135
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1620,
+      "acAsrConf": 196
+    } ]
+  }, {
+    "tStartMs": 559930,
+    "dDurationMs": 2080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 559940,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anderen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 420,
+      "acAsrConf": 244
+    }, {
+      "utf8": " deutsch",
+      "tOffsetMs": 510,
+      "acAsrConf": 245
+    }, {
+      "utf8": " lernen",
+      "tOffsetMs": 690,
+      "acAsrConf": 247
+    }, {
+      "utf8": " schreibt",
+      "tOffsetMs": 860,
+      "acAsrConf": 211
+    }, {
+      "utf8": " es",
+      "tOffsetMs": 1860,
+      "acAsrConf": 194
+    } ]
+  }, {
+    "tStartMs": 562000,
+    "dDurationMs": 1060,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 562010,
+    "dDurationMs": 3360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uns",
+      "acAsrConf": 200
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 180,
+      "acAsrConf": 203
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 360,
+      "acAsrConf": 247
+    }, {
+      "utf8": " kommentare",
+      "tOffsetMs": 450,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 563050,
+    "dDurationMs": 2320,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 563060,
+    "dDurationMs": 6230,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "danke",
+      "acAsrConf": 245
+    }, {
+      "utf8": " fürs",
+      "tOffsetMs": 240,
+      "acAsrConf": 246
+    }, {
+      "utf8": " zuschauen",
+      "tOffsetMs": 480,
+      "acAsrConf": 245
+    }, {
+      "utf8": " danke",
+      "tOffsetMs": 1020,
+      "acAsrConf": 247
+    }, {
+      "utf8": " dir",
+      "tOffsetMs": 1440,
+      "acAsrConf": 247
+    }, {
+      "utf8": " für",
+      "tOffsetMs": 1650,
+      "acAsrConf": 245
+    }, {
+      "utf8": " die",
+      "tOffsetMs": 1950,
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 565360,
+    "dDurationMs": 3930,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 565370,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gastmoderation",
+      "acAsrConf": 224
+    }, {
+      "utf8": " und",
+      "tOffsetMs": 630,
+      "acAsrConf": 219
+    }, {
+      "utf8": " bis",
+      "tOffsetMs": 1620,
+      "acAsrConf": 232
+    }, {
+      "utf8": " bald",
+      "tOffsetMs": 1890,
+      "acAsrConf": 243
+    } ]
+  } ]
+}

@@ -19,6 +19,9 @@ class Chapter:
             self._log.append({"t": a, "asr": what, "edited": "(omitted)", "reason": f"Sponsor/advertising segment ({a//60:02d}:{a%60:02d}–{b//60:02d}:{b%60:02d}) is not printed.", "confidence": "high"})
             self.skip.append((a, b))
         self._tr = None
+        from caption_source import load_segments
+        if load_segments(vid)[1] == "manual":
+            self._log[0]["reason"] = "Source: human-made German YouTube subtitles (supplied by the publisher as json3). Line breaks merged into sentences; speakers named only when the name is said in the video, otherwise neutral labels. Timestamps from the subtitle events."
     def transcript(self):
         if self._tr is None:
             utt = [{"speaker": s, "text": t, **(x[0] if x else {})} for s, t, *x in self.U]
@@ -73,5 +76,6 @@ class Chapter:
             print(r.stdout); sys.exit(1)
         print(f"ep{self.ep:03d}: {len(ch['transcript'])} segs, ratio {self.ratio}, last t {ch['transcript'][-1]['t']}/{self.duration} | {r.stdout.strip()}")
 def raw(vid, frm=0, to=99999):
-    d = json.loads((ROOT / "01_sources/captions_raw" / f"{vid}.panel.json").read_text())
-    return " ".join(f"[{s['start']}] {s['text']}" for s in d["segments"] if frm <= s["start"] < to)
+    from caption_source import load_segments
+    segs, kind = load_segments(vid)
+    return f"({kind}) " + " ".join(f"[{s['start']}] {s['text']}" for s in segs if frm <= s["start"] < to)

@@ -10,8 +10,8 @@ def _norm(w):
     return re.sub(r"[^a-zäöüß0-9]", "", w.lower())
 
 def asr_words(video_id, skip=()):
-    d = json.loads((ROOT / "01_sources/captions_raw" / f"{video_id}.panel.json").read_text())
-    segs = d["segments"]; out = []
+    from caption_source import load_segments
+    segs, _ = load_segments(video_id); out = []
     for i, s in enumerate(segs):
         if any(a <= s["start"] < b for a, b in skip): continue
         end = segs[i + 1]["start"] if i + 1 < len(segs) else s["start"] + 6
