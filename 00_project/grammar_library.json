@@ -6832,5 +6832,52 @@
    }
   ],
   "first_ep": 99
+ },
+ "geschenkt_bekommen": {
+  "title_de": "geschenkt bekommen – das bekommen-Passiv",
+  "title_en": "geschenkt bekommen – the 'get' passive",
+  "level_note": null,
+  "explanation": "German often uses bekommen + participle to say that you receive something: Ich habe ein Buch geschenkt bekommen (= Mir wurde ein Buch geschenkt). This 'bekommen-Passiv' works with verbs of giving: geschenkt, geschickt, erklärt, gezeigt bekommen. The person who receives is the subject. Compare with schenken (active): Mein Vater hat mir ein Buch geschenkt.",
+  "table": {
+   "head": [
+    "Aktiv",
+    "bekommen-Passiv"
+   ],
+   "rows": [
+    [
+     "Mein Opa schenkt mir eine Uhr.",
+     "Ich bekomme eine Uhr geschenkt."
+    ],
+    [
+     "Sie haben ihm Geld geschenkt.",
+     "Er hat Geld geschenkt bekommen."
+    ],
+    [
+     "Die Lehrerin erklärt uns die Regel.",
+     "Wir bekommen die Regel erklärt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Zum Geburtstag habe ich ein Fahrrad geschenkt bekommen.",
+   "Was hast du zu Weihnachten geschenkt bekommen?",
+   "Ich bekomme die Regeln immer gut erklärt."
+  ],
+  "pitfall": "Perfekt: Ich habe … geschenkt bekommen (two participles side by side).",
+  "quick_check": [
+   {
+    "q": "Ich habe einen Laptop geschenkt ___.",
+    "a": "bekommen"
+   },
+   {
+    "q": "Er ___ einen Flug geschenkt bekommen.",
+    "a": "hat"
+   },
+   {
+    "q": "Aktiv: Mein Vater hat ___ eine Leine geschenkt.",
+    "a": "mir"
+   }
+  ],
+  "first_ep": 100
  }
 }
