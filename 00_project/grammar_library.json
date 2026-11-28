@@ -8282,5 +8282,66 @@
    }
   ],
   "first_ep": 160
+ },
+ "denn_etwa": {
+  "title_de": "Modalpartikeln in Fragen: denn und etwa",
+  "title_en": "Modal particles in questions: denn and etwa",
+  "level_note": null,
+  "explanation": "denn and etwa as modal particles appear only in questions and add an emotion rather than a meaning. denn (all questions, W- and yes/no): makes a question more friendly, interested or curious (Was arbeiten Sie denn?) – or, with a sharp tone, shows negative surprise (Was machst du denn da?!). etwa (only yes/no questions): shows surprise, often negative; the speaker expects or fears the answer 'yes' (Liegst du etwa noch im Bett?). Don't confuse with denn = because (conjunction) or etwa = approximately; and etwa ≠ etwas.",
+  "table": {
+   "head": [
+    "Partikel",
+    "Fragetyp",
+    "Wirkung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "denn",
+     "W-Frage & Ja/Nein",
+     "Neugier, freundlich",
+     "Was arbeiten Sie denn?"
+    ],
+    [
+     "denn",
+     "W-Frage & Ja/Nein",
+     "negative Überraschung",
+     "Was machst du denn da?!"
+    ],
+    [
+     "etwa",
+     "nur Ja/Nein",
+     "Überraschung",
+     "Kochst du etwa?"
+    ],
+    [
+     "etwa",
+     "nur Ja/Nein",
+     "Vorwurf",
+     "Hast du etwa das Meeting vergessen?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wie heißt du denn?",
+   "Bist du etwa schon fertig?",
+   "Hast du etwa mein Handy genommen?"
+  ],
+  "pitfall": "The particle comes after the verb and the subject pronoun: Was machst du denn …? / Kochst du etwa …?",
+  "quick_check": [
+   {
+    "q": "Mehr Neugier: Wo wohnst du?",
+    "a": "Wo wohnst du denn?"
+   },
+   {
+    "q": "Überraschung: Bist du schon da?",
+    "a": "Bist du etwa schon da?"
+   },
+   {
+    "q": "Geht „etwa“ in W-Fragen?",
+    "a": "Nein, nur in Ja-Nein-Fragen."
+   }
+  ],
+  "first_ep": 164
  }
 }
