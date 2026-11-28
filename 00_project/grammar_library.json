@@ -3136,5 +3136,125 @@
    }
   ],
   "first_ep": 39
+ },
+ "reziprok": {
+  "title_de": "Sich gegenseitig: einander, miteinander, untereinander",
+  "title_en": "Reciprocal: sich (gegenseitig), miteinander, untereinander",
+  "level_note": null,
+  "explanation": "For actions that people do to each other, German uses the reflexive pronoun in the plural (uns, euch, sich), often with gegenseitig for clarity: Wir helfen uns (gegenseitig). With prepositions, use mit/unter/über/von + einander as one word: miteinander, untereinander, übereinander, voneinander. Typical verbs: sich kennen, sich verstehen, sich treffen, sich streiten, befreundet sein mit.",
+  "table": {
+   "head": [
+    "Form",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sich / uns / euch",
+     "each other",
+     "Wir kennen uns seit der Schule."
+    ],
+    [
+     "sich gegenseitig",
+     "each other (clear)",
+     "Sie helfen sich gegenseitig."
+    ],
+    [
+     "miteinander",
+     "with each other",
+     "Sie kommen gut miteinander klar."
+    ],
+    [
+     "untereinander",
+     "among each other",
+     "Die kennen sich nicht untereinander."
+    ],
+    [
+     "übereinander",
+     "about each other",
+     "Sie reden schlecht übereinander."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wir treffen uns jeden Freitag.",
+   "Meine Freunde verstehen sich gut untereinander.",
+   "Wir haben viel voneinander gelernt."
+  ],
+  "pitfall": "Write einander-forms as one word: miteinander (not *mit einander*). And: Sie lieben sich can mean 'each other' or 'themselves' – add gegenseitig if it is unclear.",
+  "quick_check": [
+   {
+    "q": "Wir kennen ___ seit zehn Jahren.",
+    "a": "uns"
+   },
+   {
+    "q": "Die beiden reden oft schlecht über___.",
+    "a": "einander"
+   },
+   {
+    "q": "Kommt ihr gut mit___ klar?",
+    "a": "einander"
+   }
+  ],
+  "first_ep": 40
+ },
+ "adj_unbest_artikel": {
+  "title_de": "Adjektivendungen nach ein / kein / mein",
+  "title_en": "Adjective endings after ein, kein, mein …",
+  "level_note": null,
+  "explanation": "After ein-words (ein, kein, mein, dein, unser …), the adjective shows the gender when the article does not: ein großer Freundeskreis (m.), ein buntes Leben (n.), eine große Gruppe (f.). In the dative and genitive and in the plural after kein/mein, the ending is -en: mit einem guten Freund, meine engsten Freunde, keine neuen Leute.",
+  "table": {
+   "head": [
+    "",
+    "maskulin",
+    "neutral",
+    "feminin",
+    "Plural"
+   ],
+   "rows": [
+    [
+     "Nominativ",
+     "ein großer Kreis",
+     "ein buntes Leben",
+     "eine große Gruppe",
+     "meine guten Freunde"
+    ],
+    [
+     "Akkusativ",
+     "einen großen Kreis",
+     "ein buntes Leben",
+     "eine große Gruppe",
+     "meine guten Freunde"
+    ],
+    [
+     "Dativ",
+     "einem großen Kreis",
+     "einem bunten Leben",
+     "einer großen Gruppe",
+     "meinen guten Freunden"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich habe einen kleinen, aber engen Freundeskreis.",
+   "Sie ist eine sehr humorvolle Person.",
+   "Ich treffe mich mit einem alten Schulfreund."
+  ],
+  "pitfall": "Masculine accusative: einen großen Freundeskreis (not *einen großer*). Neuter nominative/accusative: ein buntes Leben (the -es shows it is neuter).",
+  "quick_check": [
+   {
+    "q": "Er ist ein ehrlich___ Mensch.",
+    "a": "ehrlicher"
+   },
+   {
+    "q": "Ich habe einen groß___ Freundeskreis.",
+    "a": "großen"
+   },
+   {
+    "q": "Sie hat ein bunt___ Leben.",
+    "a": "buntes"
+   }
+  ],
+  "first_ep": 40
  }
 }
