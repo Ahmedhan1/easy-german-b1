@@ -3429,5 +3429,121 @@
    }
   ],
   "first_ep": 43
+ },
+ "trennbare_verben_ab": {
+  "title_de": "Trennbare Verben mit ab-",
+  "title_en": "Separable verbs with ab- (meaning: away, off, separation)",
+  "level_note": null,
+  "explanation": "ab- is a separable prefix. In the main clause, the conjugated verb stem is in position 2 and ab goes to the end: Ich mache den Aufkleber ab. In the Perfekt, ge- goes between: abgemacht, abgewaschen. With zu-infinitives, zu goes in the middle: abzuwaschen. In subordinate clauses, everything is together at the end: …, weil er die Tassen abwäscht. Basic meaning: away from, off, separation, ending.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Präsens",
+     "Janusch lehnt ab. Er biegt nach rechts ab."
+    ],
+    [
+     "Perfekt",
+     "Er hat den Abwasch gemacht / hat abgewaschen."
+    ],
+    [
+     "Modalverb",
+     "Er muss die Tassen abwaschen."
+    ],
+    [
+     "zu-Infinitiv",
+     "Er hat keine Lust, abzuwaschen."
+    ],
+    [
+     "Nebensatz",
+     "…, weil der Timer abläuft."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich trockne das Geschirr ab.",
+   "Wir haben einen Termin abgemacht.",
+   "Bitte vergiss nicht, den Brief abzugeben."
+  ],
+  "pitfall": "Don't forget the particle at the end! *Janusch lehnt.* is incomplete – Janusch lehnt ab. And: ver-, be-, ent- are NOT separable (sich verabschieden → ich verabschiede mich).",
+  "quick_check": [
+   {
+    "q": "Er biegt an der Ecke ___.",
+    "a": "ab"
+   },
+   {
+    "q": "Perfekt: Ich habe abge___. (abwaschen)",
+    "a": "waschen"
+   },
+   {
+    "q": "Ich habe keine Lust, ab___waschen.",
+    "a": "zu"
+   }
+  ],
+  "first_ep": 44
+ },
+ "mehrdeutige_verben": {
+  "title_de": "Ein Verb – mehrere Bedeutungen",
+  "title_en": "Verbs with several meanings: ablaufen, abmachen, abhängen",
+  "level_note": null,
+  "explanation": "Many ab-verbs have a literal meaning (physically away) and one or more figurative meanings. The context – and often the preposition or the object – shows which meaning is used: abhängen (ein Bild) = take down; abhängen von = depend on; abhängen (ugs., without object) = hang out. ablaufen (einen Park) = walk along, search; ablaufen (Zeit, Milch) = expire.",
+  "table": {
+   "head": [
+    "Verb",
+    "wörtlich",
+    "übertragen"
+   ],
+   "rows": [
+    [
+     "ablaufen",
+     "den Park ablaufen (absuchen)",
+     "Die Milch läuft ab (Datum)."
+    ],
+    [
+     "abmachen",
+     "den Aufkleber abmachen",
+     "einen Termin abmachen (vereinbaren)"
+    ],
+    [
+     "abbrechen",
+     "ein Stück Keks abbrechen",
+     "den Dreh abbrechen (beenden)"
+    ],
+    [
+     "abhängen",
+     "das Bild abhängen",
+     "Das hängt davon ab. / auf dem Sofa abhängen"
+    ],
+    [
+     "abgeben",
+     "die Hälfte abgeben (teilen)",
+     "die Masterarbeit abgeben (einreichen)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mein Visum läuft im Mai ab.",
+   "Wir haben abgemacht, dass jeder etwas mitbringt.",
+   "Ob wir grillen, hängt vom Wetter ab."
+  ],
+  "pitfall": "Perfekt auxiliary can change with the meaning: Der Timer ist abgelaufen (sein, change of state) – but: Er hat den ganzen Park abgelaufen (haben, with object).",
+  "quick_check": [
+   {
+    "q": "Mein Pass ___ nächsten Monat ab. (expires)",
+    "a": "läuft"
+   },
+   {
+    "q": "Das ___ davon ab, wie viel Zeit ich habe.",
+    "a": "hängt"
+   },
+   {
+    "q": "Wir haben einen Termin ___. (agreed)",
+    "a": "abgemacht"
+   }
+  ],
+  "first_ep": 44
  }
 }
