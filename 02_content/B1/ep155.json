@@ -1,0 +1,1762 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 155,
+ "video_id": "R8G_AZuQ9XI",
+ "video_title": "Why Germans Love Cycling | Easy German 444",
+ "duration_s": 851,
+ "title_de": "Fahrradfahren in Berlin",
+ "title_en": "Why Germans love cycling",
+ "hook": "What role does cycling play in your life? Berliners talk about cargo bikes, dangerous streets, helmets, the 'rechts vor links' rule, an accident – and give tips for newcomers.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über Verkehrsmittel in meinem Alltag.",
+   "en": "I talk about transport in my daily life."
+  },
+  {
+   "de": "Ich beschreibe Vor- und Nachteile des Radfahrens.",
+   "en": "I describe pros and cons of cycling."
+  },
+  {
+   "de": "Ich gebe Sicherheitstipps.",
+   "en": "I give safety tips."
+  },
+  {
+   "de": "Ich erzähle von einem Unfall.",
+   "en": "I tell a story about an accident."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Verkehr beschreiben",
+   "Tipps geben",
+   "von Erlebnissen erzählen"
+  ],
+  "wortschatz": [
+   "Verkehr",
+   "Bewertung",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Ratschläge geben",
+   "Passiv (Vorgangspassiv)"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Fahrradland Deutschland",
+  "film": "Why Germans Love Cycling"
+ },
+ "meet_episode": {
+  "intro": "Cari asks cyclists in Berlin about the role of the bike in their lives, safety and tips for newcomers.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "interviewer"
+   },
+   {
+    "name": "Radfahrerinnen und Radfahrer",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "How do you get around in your city?",
+   "Is your city bike-friendly?",
+   "Do you wear a helmet?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What topic is close to Cari's heart?",
+     "options": [
+      "Cycling in Germany",
+      "Cars",
+      "Trains"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do some people not answer?",
+     "options": [
+      "They have no time",
+      "They don't speak German",
+      "They are shy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do many people describe cycling in Berlin?",
+     "options": [
+      "Fun but sometimes dangerous",
+      "Boring",
+      "Very relaxing"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does one woman cycle more in the last two years?",
+     "options": [
+      "Corona and flexibility",
+      "Her car broke",
+      "She moved"
+     ],
+     "answer": 0,
+     "t": 85
+    },
+    {
+     "q": "How much did the cargo bike cost in total?",
+     "options": [
+      "About 7000 euros",
+      "500 euros",
+      "2000 euros"
+     ],
+     "answer": 0,
+     "t": 191
+    },
+    {
+     "q": "What does Paragraph 1 of the traffic code say?",
+     "options": [
+      "Mutual consideration",
+      "Speed limits",
+      "Wear a helmet"
+     ],
+     "answer": 0,
+     "t": 258
+    },
+    {
+     "q": "Why does one father wear a helmet?",
+     "options": [
+      "To set an example for his son",
+      "It is the law",
+      "It is cool"
+     ],
+     "answer": 0,
+     "t": 371
+    },
+    {
+     "q": "What happened in the accident?",
+     "options": [
+      "A car didn't give way and he flew over the bonnet",
+      "He fell into a canal",
+      "He hit a tram"
+     ],
+     "answer": 0,
+     "t": 693
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 8,
+   "speaker": "Cari",
+   "text": "Heute geht es bei Easy German um ein Thema, das mir sehr am Herzen liegt, nämlich das Fahrradfahren in Deutschland und in Berlin. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 33,
+   "speaker": "Cari",
+   "text": "Hallo! Dürfen wir Ihnen eine kurze Frage stellen? Haben Sie zwei Minuten?"
+  },
+  {
+   "id": "s003",
+   "t": 36,
+   "speaker": "Passant/in",
+   "text": "Leider nein."
+  },
+  {
+   "id": "s004",
+   "t": 41,
+   "speaker": "Passant/in",
+   "text": "Nein, ich bin on tour. Keine Zeit, keine Zeit. Ich hab' keine Zeit."
+  },
+  {
+   "id": "s005",
+   "t": 46,
+   "speaker": "Cari",
+   "text": "Hallo! Dürfen wir dir 'ne kurze Frage stellen? Hast du zwei Minuten für mich?"
+  },
+  {
+   "id": "s006",
+   "t": 49,
+   "speaker": "Passant/in",
+   "text": "Okay."
+  },
+  {
+   "id": "s007",
+   "t": 50,
+   "speaker": "Cari",
+   "text": "Das ist super lieb. Und zwar geht es heute ums Thema Fahrradfahren. Welche Rolle spielt das Fahrradfahren in deinem Leben?"
+  },
+  {
+   "id": "s008",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "Es ist, um von A nach B zu kommen, ja. Ein Transportmittel."
+  },
+  {
+   "id": "s009",
+   "t": 66,
+   "speaker": "Passant/in",
+   "text": "Oh, 'ne große Rolle. Also ich fahr' jeden Tag und sehr gerne und sehr viel und hab' keinen Führerschein, und für mich ist das so das Hauptverkehrsmittel in Berlin."
+  },
+  {
+   "id": "s010",
+   "t": 80,
+   "speaker": "Passant/in",
+   "text": "Eine ganz, ganz große, seit den letzten zwei Jahren noch mehr."
+  },
+  {
+   "id": "s011",
+   "t": 84,
+   "speaker": "Cari",
+   "text": "Warum?"
+  },
+  {
+   "id": "s012",
+   "t": 85,
+   "speaker": "Passant/in",
+   "text": "Weil ich alle Touren damit mache und auf alle öffentlichen Verkehrsmittel derzeit verzichte. Unter anderem auch wegen Corona. Und weil ich einfach viel flexibler bin mit dem Fahrrad."
+  },
+  {
+   "id": "s013",
+   "t": 98,
+   "speaker": "Passant/in",
+   "text": "Ich kombiniere das Fahrradfahren in der Stadt mit dem öffentlichen Nahverkehr, und das ist für mich die effektivste Methode."
+  },
+  {
+   "id": "s014",
+   "t": 106,
+   "speaker": "Passant/in",
+   "text": "Das Fahrradfahren spielt 'ne große Rolle in unserem Leben. Wir haben kein Auto und machen alle Wege mit dem Fahrrad, transportieren auch, wie ihr seht, alles mit dem Fahrrad."
+  },
+  {
+   "id": "s015",
+   "t": 119,
+   "speaker": "Passant/in",
+   "text": "Fahrradfahren spielt 'ne große Rolle für mich. Ich hab' auch zwei Fahrräder, mit denen ich abwechselnd unterwegs bin, damit das nicht ganz so langweilig wird."
+  },
+  {
+   "id": "s016",
+   "t": 127,
+   "speaker": "Passant/in",
+   "text": "Eine sehr wesentliche, weil ich quasi alle Wege mit dem Fahrrad zurücklege. Das heißt, zum Einkaufen schnell zu fahren oder auch innerhalb Berlins größere Strecken, also auch mal 'ne halbe Stunde oder 'ne Dreiviertelstunde oder auch 'ne Stunde Weg."
+  },
+  {
+   "id": "s017",
+   "t": 149,
+   "speaker": "Passant/in",
+   "text": "Na, als so'n richtiger Prenzlauer-Berg-Daddy muss ich halt meine Kleine aus der Kita abholen.",
+   "flag": "unclear",
+   "note": "A remark about transporting beer is omitted"
+  },
+  {
+   "id": "s018",
+   "t": 162,
+   "speaker": "Passant/in",
+   "text": "Ich fahr' damit jeden Tag zur Arbeit und zurück."
+  },
+  {
+   "id": "s019",
+   "t": 167,
+   "speaker": "Cari",
+   "text": "Was arbeiten Sie?"
+  },
+  {
+   "id": "s020",
+   "t": 168,
+   "speaker": "Passant/in",
+   "text": "Ich arbeite als Hausmeister."
+  },
+  {
+   "id": "s021",
+   "t": 170,
+   "speaker": "Cari",
+   "text": "Da muss man mobil sein."
+  },
+  {
+   "id": "s022",
+   "t": 171,
+   "speaker": "Passant/in",
+   "text": "So sieht's aus, ja."
+  },
+  {
+   "id": "s023",
+   "t": 173,
+   "speaker": "Passant/in",
+   "text": "Mein Fahrrad und ich: Jeden Tag fährt es mich durch die sonnige Stadt, wo Menschen mich anlächeln und ich mit meiner Klingel für Erheiterung sorge."
+  },
+  {
+   "id": "s024",
+   "t": 183,
+   "speaker": "Cari",
+   "text": "Bist du Poet, beruflich?"
+  },
+  {
+   "id": "s025",
+   "t": 186,
+   "speaker": "Passant/in",
+   "text": "Ja, ich schreibe auch, unter anderem."
+  },
+  {
+   "id": "s026",
+   "t": 189,
+   "speaker": "Cari",
+   "text": "Und was kostet so'n Lastenrad?"
+  },
+  {
+   "id": "s027",
+   "t": 191,
+   "speaker": "Passant/in",
+   "text": "Wir hatten jetzt Glück, es gab die Lastenrad-Förderung für Selbstständige. Dementsprechend hat's uns 2000 weniger gekostet, und wir haben noch immerhin 5000 bezahlt."
+  },
+  {
+   "id": "s028",
+   "t": 201,
+   "speaker": "Cari",
+   "text": "Also sieben. Der Staat hat was dazugetan?"
+  },
+  {
+   "id": "s029",
+   "t": 203,
+   "speaker": "Passant/in",
+   "text": "Genau. Sonst muss man sich das schon gut überlegen, aber in Berlin, wo du kein Auto hast, macht das schon Sinn."
+  },
+  {
+   "id": "s030",
+   "t": 213,
+   "speaker": "Cari",
+   "text": "Und wie würden Sie das Fahrradfahren in Berlin beschreiben?"
+  },
+  {
+   "id": "s031",
+   "t": 217,
+   "speaker": "Passant/in",
+   "text": "Sehr gefährlich, oft."
+  },
+  {
+   "id": "s032",
+   "t": 219,
+   "speaker": "Cari",
+   "text": "Warum?"
+  },
+  {
+   "id": "s033",
+   "t": 219,
+   "speaker": "Passant/in",
+   "text": "Weil immer irgendwelche Autos im Weg rumstehen. Ja, so ist es."
+  },
+  {
+   "id": "s034",
+   "t": 224,
+   "speaker": "Passant/in",
+   "text": "In Berlin ist es manchmal 'n bisschen schwierig, Fahrradliebhaber zu sein, weil manche Wege nicht unbedingt so super fahrradfreundlich sind und ich mich über jeden Fahrradweg freue, den es hier in dieser Stadt gibt."
+  },
+  {
+   "id": "s035",
+   "t": 236,
+   "speaker": "Passant/in",
+   "text": "Also ich fahr' schon sehr lange in Berlin, schon seit über 20 Jahren, und früher war's entspannter. Es ist schon sehr voll mit Autos, das macht's 'n bisschen anstrengend. Aber ich find', es macht immer noch Spaß und ist für mich ein Gefühl von Freiheit und Spaß."
+  },
+  {
+   "id": "s036",
+   "t": 251,
+   "speaker": "Cari",
+   "text": "Und wie ist das Fahrradfahren in Berlin?"
+  },
+  {
+   "id": "s037",
+   "t": 254,
+   "speaker": "Passant/in",
+   "text": "Das ist Kampf, ist dit."
+  },
+  {
+   "id": "s038",
+   "t": 256,
+   "speaker": "Cari",
+   "text": "Ein Kampf? Warum?"
+  },
+  {
+   "id": "s039",
+   "t": 258,
+   "speaker": "Passant/in",
+   "text": "Es gibt ja für die Autofahrer den Paragrafen 1 der Straßenverkehrsordnung: gegenseitige Rücksichtnahme. Die ist aber nicht überall gegeben. Jeder, der die Fahrschule besucht hat, der müsste das wissen."
+  },
+  {
+   "id": "s040",
+   "t": 273,
+   "speaker": "Passant/in",
+   "text": "Jeden Tag durchquere ich hier die durchaus gefährlichen Straßen dieser Stadt."
+  },
+  {
+   "id": "s041",
+   "t": 279,
+   "speaker": "Cari",
+   "text": "Warum sind die gefährlich?"
+  },
+  {
+   "id": "s042",
+   "t": 280,
+   "speaker": "Passant/in",
+   "text": "Sie sind gefährlich, weil hier verschiedenste metallische Objekte sich in unterschiedlichen Geschwindigkeiten bewegen, durchaus einige Autos, die einem gefährlich nahe kommen können. Man muss gut aufpassen, dass man nicht hier und da anstößt, und man sollte unbedingt einen Helm tragen."
+  },
+  {
+   "id": "s043",
+   "t": 302,
+   "speaker": "Cari",
+   "text": "Hast du denn einen Helm?"
+  },
+  {
+   "id": "s044",
+   "t": 304,
+   "speaker": "Passant/in",
+   "text": "Mea culpa. Im Moment nicht. Ich brauche einen neuen und war noch nicht einkaufen."
+  },
+  {
+   "id": "s045",
+   "t": 310,
+   "speaker": "Cari",
+   "text": "Welche Unterschiede gibt es zwischen der Fahrradkultur in Deutschland und in Frankreich?"
+  },
+  {
+   "id": "s046",
+   "t": 316,
+   "speaker": "Passant/in",
+   "text": "In Frankreich gibt es keine Fahrradstraßen, und das ist alles für Autos. Leute nehmen kein Fahrrad, und auch in der Stadt gibt es keine Infrastruktur für Fahrräder. Nur in Paris fangen sie ein bisschen an, Fahrradstraßen zu bauen, aber es ist noch nicht wie in Deutschland. Es ist nicht so einfach wie in Berlin, wo man überall mit dem Fahrrad fahren kann.",
+   "flag": "unclear",
+   "note": "Learner German, lightly corrected as in the captions"
+  },
+  {
+   "id": "s047",
+   "t": 343,
+   "speaker": "Cari",
+   "text": "Du kommst aus Dänemark. Wie ist das Fahrradfahren in Deutschland versus Dänemark?"
+  },
+  {
+   "id": "s048",
+   "t": 348,
+   "speaker": "Passant/in",
+   "text": "Also, es gibt dieses Stereotyp, weißt du, dass die Dänen immer mit dem Fahrrad fahren. Und ich glaube auch, dass die Infrastruktur für das Fahrrad viel besser ist in Dänemark."
+  },
+  {
+   "id": "s049",
+   "t": 363,
+   "speaker": "Passant/in",
+   "text": "Sehr chaotisch, anstrengend auf jeden Fall, gefährlich mitunter. Man sollte eigentlich 'n Helm tragen."
+  },
+  {
+   "id": "s050",
+   "t": 371,
+   "speaker": "Passant/in",
+   "text": "Mein Sohn muss natürlich immer mit Helm fahren, und wenn ich mit ihm zusammen unterwegs bin, trag' ich auch meistens 'n Helm, weil es sonst schlecht ankommt, wenn ich sage: „Du musst 'n Helm tragen“, und ich mach' es selber nicht. Es ist einfach sicherer. Vielleicht sollte ich ihn öfter tragen, aber so bequem ist das dann doch nicht."
+  },
+  {
+   "id": "s051",
+   "t": 388,
+   "speaker": "Cari",
+   "text": "Und wie passt du auf deine Sicherheit auf?"
+  },
+  {
+   "id": "s052",
+   "t": 391,
+   "speaker": "Passant/in",
+   "text": "Nicht besonders, ich trag' keinen Helm. Gut, ich hab' Licht. Das hatte ich früher auch nie, aber jetzt hab' ich 'n gutes Fahrrad mit Licht. Das ist schon wichtig, glaub' ich."
+  },
+  {
+   "id": "s053",
+   "t": 531,
+   "speaker": "Cari",
+   "text": "Und wie sieht's mit dem Helm aus, eigene Sicherheit?"
+  },
+  {
+   "id": "s054",
+   "t": 534,
+   "speaker": "Passant/in",
+   "text": "Ich habe keinen Helm, das ist aber meine eigene Angelegenheit. Aber ich fahr' auch so, dass ich ankomme. Ich hab' ja ein Ziel vor Augen, wo ich hinmöchte, und ich muss auch nicht wie verrückt durch die Stadt fahren. Das Tempo, das ich habe, reicht mir aus. Ich bin nicht der Schnellste, aber auch nicht der Langsamste. Darauf kommt's auch gar nicht an.",
+   "flag": "unclear",
+   "note": "Insult softened"
+  },
+  {
+   "id": "s055",
+   "t": 551,
+   "speaker": "Cari",
+   "text": "Welche Tipps hast du noch für Leute, die vielleicht neu sind in Deutschland oder in Berlin und zum ersten Mal hier Fahrrad fahren?"
+  },
+  {
+   "id": "s056",
+   "t": 558,
+   "speaker": "Passant/in",
+   "text": "Rechts vor links ist wichtig zu beachten. Und lächeln ist wichtig, in jedem Fall."
+  },
+  {
+   "id": "s057",
+   "t": 569,
+   "speaker": "Passant/in",
+   "text": "Also der erste Tipp ist: Radfahren. Traut euch das, fahrt in der Stadt Fahrrad. Das spart viel Zeit und eigentlich am Ende auch Geld und Nerven. Aber es gibt 'n paar Strecken, die man einfach auch meiden sollte, also 'n bisschen die Augen offen halten, wo der Verkehr wirklich nicht drauf eingestellt ist. Aber in Summe ist Berlin eigentlich fahrradfreundlich, finde ich, und man soll's einfach tun: einfach aufs Rad und nicht Auto fahren."
+  },
+  {
+   "id": "s058",
+   "t": 592,
+   "speaker": "Passant/in",
+   "text": "Man muss immer aufpassen, das ist klar, man muss immer wach bleiben. Aber wenn man so'n bisschen die kritischen Ecken auch kennt, dann kommt man, glaub' ich, ganz gut durch. Mir ist noch nie was passiert."
+  },
+  {
+   "id": "s059",
+   "t": 604,
+   "speaker": "Passant/in",
+   "text": "Leute, sucht euch erst mal 'ne ruhige Ecke zum Üben, gerne auch wie beim Autofahren erst mal 'n Parkplatz, dreht mal 'n paar Runden und fahrt nicht gleich die Schönhauser Allee in Berlin."
+  },
+  {
+   "id": "s060",
+   "t": 614,
+   "speaker": "Passant/in",
+   "text": "Man muss eben ein bisschen versuchen, der Stärkere zu sein, auch gegen die Autos. Aber auch aufpassen vor den Polizisten. Es gibt jetzt gerade noch viel mehr Fahrradpolizei, die auch anhalten, wenn du etwas nicht ganz korrekt machst, zum Beispiel wenn das Licht nicht funktioniert."
+  },
+  {
+   "id": "s061",
+   "t": 640,
+   "speaker": "Passant/in",
+   "text": "Nicht zu viel Angst haben. Also der Verkehr kann einen sicherlich erst mal einschüchtern. Dann vielleicht sich erst mal Straßen suchen, die gute Fahrradwege haben. Und es aber auf jeden Fall probieren."
+  },
+  {
+   "id": "s062",
+   "t": 679,
+   "speaker": "Cari",
+   "text": "Hast du denn eine bestimmte Story, einen gefährlichen Moment, der dir schon mal passiert ist?"
+  },
+  {
+   "id": "s063",
+   "t": 689,
+   "speaker": "Passant/in",
+   "text": "Na ja, ich hatte schon mal 'n Fahrradunfall, ja."
+  },
+  {
+   "id": "s064",
+   "t": 692,
+   "speaker": "Cari",
+   "text": "Erzähl."
+  },
+  {
+   "id": "s065",
+   "t": 693,
+   "speaker": "Passant/in",
+   "text": "Also ich fuhr auf einer belebten Straße wie dieser entlang, und von rechts, aus einer kleinen Seitengasse, begab es sich, dass ein Autofahrer dort stand und allerdings nicht meine Vorfahrt beachtete, sondern einfach in die Straße einbiegen wollte, auf der ich fuhr. Und der hat mich dann richtig schön umgefahren. Er fuhr zum Glück nicht so schnell. Ich bin dann sehr geschickt, wie ein Stuntman, über die Motorhaube geflogen und unsanft gelandet.",
+   "flag": "unclear",
+   "note": "'weggesenst' = colloquial for 'knocked over'"
+  },
+  {
+   "id": "s066",
+   "t": 729,
+   "speaker": "Passant/in",
+   "text": "Man sollte lieber selber Rücksicht nehmen, auch wenn man Vorfahrt hat, weil es viele gibt, die da nicht drauf achten."
+  },
+  {
+   "id": "s067",
+   "t": 736,
+   "speaker": "Cari",
+   "text": "Das mach' ich auch. Ich rechne nie damit, dass ich mein Recht bekomme. Ich schaue immer: Bremst der wirklich? Sieht der mich?"
+  },
+  {
+   "id": "s068",
+   "t": 742,
+   "speaker": "Passant/in",
+   "text": "Blickkontakt auf jeden Fall, auch wenn man Vorfahrt hat. Und ein Rennrad kaufen, weil du sonst zu lange brauchst. Und mit Licht fahren."
+  },
+  {
+   "id": "s069",
+   "t": 756,
+   "speaker": "Passant/in",
+   "text": "Aufpassen, vorsichtig fahren, umsichtig sein, Helm tragen."
+  },
+  {
+   "id": "s070",
+   "t": 787,
+   "speaker": "Cari",
+   "text": "Das war eine besondere Episode. Es hat mir sehr viel Spaß gemacht, ein paar Leuten heute hier eine Freude zu machen. Und was mir jetzt noch eine Freude machen würde, ist, von euch zu hören. Schreibt uns einen Kommentar: Welche Rolle spielt das Fahrradfahren in eurem Leben und in eurem Land? Vielen Dank fürs Zuschauen, fahrt sicher Fahrrad, und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: human-made German YouTube subtitles (supplied by the publisher as json3). Line breaks merged into sentences; speakers named only when the name is said in the video, otherwise neutral labels. Timestamps from the subtitle events."
+  },
+  {
+   "t": 16,
+   "asr": "Sponsor intro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (00:16–00:33) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 402,
+   "asr": "Sponsor: helmet giveaway and ad",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:42–08:50) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 653,
+   "asr": "Helmet giveaway",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (10:53–11:18) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 762,
+   "asr": "Helmet giveaway",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (12:42–13:07) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 805,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:25–14:11) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about cycling (manual captions). The sponsor intro, the helmet giveaways and the sponsor ad are omitted. Passers-by are not named.",
+   "confidence": "high"
+  },
+  {
+   "t": 153,
+   "asr": "'n Kasten Bier passt auch noch rein",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 543,
+   "asr": "wie 'n Vollidiot",
+   "edited": "wie verrückt",
+   "reason": "Insult softened (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 715,
+   "asr": "weggesenst",
+   "edited": "umgefahren",
+   "reason": "Colloquial word replaced",
+   "confidence": "medium"
+  },
+  {
+   "t": 747,
+   "asr": "Rennrad ist geil",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "am Herzen liegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be close to one's heart",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ein Thema, das mir sehr am Herzen liegt",
+    "t": 8
+   },
+   "example_new": "Die Umwelt liegt mir am Herzen."
+  },
+  {
+   "id": "v02",
+   "de": "eine Rolle spielen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to play a role",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Welche Rolle spielt das Fahrradfahren in deinem Leben?",
+    "t": 50
+   },
+   "example_new": "Geld spielt keine Rolle."
+  },
+  {
+   "id": "v03",
+   "de": "Führerschein",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Führerscheine",
+   "en": "driving licence",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "und hab' keinen Führerschein",
+    "t": 66
+   },
+   "example_new": "Ich mache gerade den Führerschein."
+  },
+  {
+   "id": "v04",
+   "de": "Verkehrsmittel",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Verkehrsmittel",
+   "en": "means of transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "das Hauptverkehrsmittel in Berlin",
+    "t": 66
+   },
+   "example_new": "Öffentliche Verkehrsmittel sind praktisch."
+  },
+  {
+   "id": "v05",
+   "de": "verzichten auf",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to do without",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "auf alle öffentlichen Verkehrsmittel derzeit verzichte",
+    "t": 85
+   },
+   "example_new": "Ich verzichte auf Zucker.",
+   "forms": "verzichtet – hat verzichtet"
+  },
+  {
+   "id": "v06",
+   "de": "Nahverkehr",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "local public transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "mit dem öffentlichen Nahverkehr",
+    "t": 98
+   },
+   "example_new": "Der Nahverkehr in Berlin ist gut."
+  },
+  {
+   "id": "v07",
+   "de": "abwechselnd",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "alternately, taking turns",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "mit denen ich abwechselnd unterwegs bin",
+    "t": 119
+   },
+   "example_new": "Wir kochen abwechselnd."
+  },
+  {
+   "id": "v08",
+   "de": "zurücklegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to cover (a distance)",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "weil ich quasi alle Wege mit dem Fahrrad zurücklege",
+    "t": 127
+   },
+   "example_new": "Wir haben 50 Kilometer zurückgelegt.",
+   "forms": "legt zurück – hat zurückgelegt"
+  },
+  {
+   "id": "v09",
+   "de": "Strecke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Strecken",
+   "en": "route, distance",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "auch innerhalb Berlins größere Strecken",
+    "t": 127
+   },
+   "example_new": "Die Strecke ist sehr schön."
+  },
+  {
+   "id": "v10",
+   "de": "Lastenrad",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lastenräder",
+   "en": "cargo bike",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Und was kostet so'n Lastenrad?",
+    "t": 189
+   },
+   "example_new": "Mit dem Lastenrad transportiere ich die Kinder."
+  },
+  {
+   "id": "v11",
+   "de": "Förderung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Förderungen",
+   "en": "subsidy, funding",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "es gab die Lastenrad-Förderung für Selbstständige",
+    "t": 191
+   },
+   "example_new": "Es gibt eine Förderung für E-Autos."
+  },
+  {
+   "id": "v12",
+   "de": "gefährlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dangerous",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Sehr gefährlich, oft.",
+    "t": 217
+   },
+   "example_new": "Die Kreuzung ist gefährlich."
+  },
+  {
+   "id": "v13",
+   "de": "fahrradfreundlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "bike-friendly",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "nicht unbedingt so super fahrradfreundlich sind",
+    "t": 224
+   },
+   "example_new": "Amsterdam ist sehr fahrradfreundlich."
+  },
+  {
+   "id": "v14",
+   "de": "Rücksichtnahme",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "consideration",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "gegenseitige Rücksichtnahme",
+    "t": 258
+   },
+   "example_new": "Im Verkehr ist Rücksichtnahme wichtig.",
+   "note": "Rücksicht nehmen"
+  },
+  {
+   "id": "v15",
+   "de": "Straßenverkehrsordnung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "road traffic regulations",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "den Paragrafen 1 der Straßenverkehrsordnung",
+    "t": 258
+   },
+   "example_new": "Die Straßenverkehrsordnung gilt für alle.",
+   "note": "StVO"
+  },
+  {
+   "id": "v16",
+   "de": "Helm",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Helme",
+   "en": "helmet",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "man sollte unbedingt einen Helm tragen",
+    "t": 280
+   },
+   "example_new": "Trägst du einen Helm?"
+  },
+  {
+   "id": "v17",
+   "de": "Infrastruktur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Infrastrukturen",
+   "en": "infrastructure",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "gibt es keine Infrastruktur für Fahrräder",
+    "t": 316
+   },
+   "example_new": "Die Infrastruktur muss besser werden."
+  },
+  {
+   "id": "v18",
+   "de": "bequem",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "comfortable",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "so bequem ist das dann doch nicht",
+    "t": 371
+   },
+   "example_new": "Die Schuhe sind bequem."
+  },
+  {
+   "id": "v19",
+   "de": "Angelegenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Angelegenheiten",
+   "en": "matter, affair",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "das ist aber meine eigene Angelegenheit",
+    "t": 534
+   },
+   "example_new": "Das ist meine Angelegenheit."
+  },
+  {
+   "id": "v20",
+   "de": "rechts vor links",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "priority to the right",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Rechts vor links ist wichtig zu beachten.",
+    "t": 558
+   },
+   "example_new": "Hier gilt rechts vor links."
+  },
+  {
+   "id": "v21",
+   "de": "meiden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to avoid",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "die man einfach auch meiden sollte",
+    "t": 569
+   },
+   "example_new": "Ich meide die Autobahn.",
+   "forms": "meidet – hat gemieden"
+  },
+  {
+   "id": "v22",
+   "de": "einschüchtern",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to intimidate",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "der Verkehr kann einen sicherlich erst mal einschüchtern",
+    "t": 640
+   },
+   "example_new": "Lass dich nicht einschüchtern!",
+   "forms": "schüchtert ein – hat eingeschüchtert"
+  },
+  {
+   "id": "v23",
+   "de": "Vorfahrt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "right of way",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "nicht meine Vorfahrt beachtete",
+    "t": 693
+   },
+   "example_new": "Wer hat hier Vorfahrt?"
+  },
+  {
+   "id": "v24",
+   "de": "einbiegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to turn (into a street)",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "sondern einfach in die Straße einbiegen wollte",
+    "t": 693
+   },
+   "example_new": "Biegen Sie links ab und dann rechts ein.",
+   "forms": "biegt ein – ist eingebogen"
+  },
+  {
+   "id": "v25",
+   "de": "Rücksicht nehmen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be considerate",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Man sollte lieber selber Rücksicht nehmen",
+    "t": 729
+   },
+   "example_new": "Nimm bitte Rücksicht auf die Nachbarn!"
+  },
+  {
+   "id": "v26",
+   "de": "umsichtig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "careful, prudent",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "umsichtig sein, Helm tragen",
+    "t": 756
+   },
+   "example_new": "Fahr bitte umsichtig!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Fahrradfahren in Berlin",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "am Herzen liegen",
+     "einschüchtern"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "eine Rolle spielen",
+     "gefährlich",
+     "bequem"
+    ]
+   },
+   {
+    "label": "Verkehr",
+    "items": [
+     "der Führerschein",
+     "das Verkehrsmittel",
+     "der Nahverkehr",
+     "zurücklegen",
+     "die Strecke",
+     "das Lastenrad",
+     "fahrradfreundlich",
+     "die Rücksichtnahme",
+     "die Straßenverkehrsordnung",
+     "der Helm",
+     "rechts vor links",
+     "die Vorfahrt",
+     "einbiegen",
+     "Rücksicht nehmen"
+    ]
+   },
+   {
+    "label": "Handlungen",
+    "items": [
+     "verzichten auf",
+     "meiden"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "abwechselnd"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "die Förderung"
+    ]
+   },
+   {
+    "label": "Stadt",
+    "items": [
+     "die Infrastruktur"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "die Angelegenheit"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "umsichtig"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ratschläge geben",
+   "title_en": "Giving advice: sollte / imperative",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 78)",
+   "explanation": "Ways to give advice: Ich würde dir empfehlen, … zu … / Ich würde sagen: einfach … / Am besten (geht man) … / Man muss / sollte … / Du könntest … / Imperativ: Geh einfach auf die Leute zu! / Gebt nicht auf! Asking for advice: Was würdest du mir empfehlen / raten? Was habt ihr für Tipps? Note: raten + Dativ (Ich rate dir …), empfehlen + Dativ + Akkusativ (Ich empfehle dir einen Verein). sollte + infinitive for advice; imperatives (Traut euch! Fahrt mit Licht!) are more direct.",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Ich würde … empfehlen.",
+      "Ich würde dir einen Sportverein empfehlen."
+     ],
+     [
+      "Am besten …",
+      "Am besten gehst du offen auf die Leute zu."
+     ],
+     [
+      "Du solltest / könntest …",
+      "Du könntest dich einer Sportgruppe anschließen."
+     ],
+     [
+      "Imperativ",
+      "Gebt nicht auf!"
+     ],
+     [
+      "raten + Dat.",
+      "Ich rate dir, am Freizeitprogramm teilzunehmen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Du solltest immer mit Licht fahren.",
+    "Man sollte die Schönhauser Allee meiden.",
+    "Ihr solltet erst auf einem Parkplatz üben."
+   ],
+   "pitfall": "Advice with würde or könnte sounds friendlier than with müssen: Du könntest … instead of Du musst …",
+   "quick_check": [
+    {
+     "q": "Was ___ du mir empfehlen? (würde)",
+     "a": "würdest"
+    },
+    {
+     "q": "Ich rate ___, offen zu sein. (du)",
+     "a": "dir"
+    },
+    {
+     "q": "___ nicht auf! (ihr, aufgeben)",
+     "a": "Gebt"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "man sollte unbedingt einen Helm tragen",
+     "t": 280
+    },
+    {
+     "text": "Man sollte lieber selber Rücksicht nehmen",
+     "t": 729
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive: werden / sein + participle",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. werden + participle (process); sein + participle (state): Die Rücksichtnahme ist nicht überall gegeben.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mit Licht wird man besser gesehen.",
+    "Hier wird viel Fahrrad gefahren.",
+    "Der Radweg wird gerade gebaut."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Die ist aber nicht überall gegeben.",
+     "t": 258
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "das Lastenrad",
+    "note": "LAS-ten-rad"
+   },
+   {
+    "de": "die Straßenverkehrsordnung",
+    "note": "STRA-ßen-ver-kehrs-ord-nung"
+   },
+   {
+    "de": "fahrradfreundlich",
+    "note": "FAHR-rad-freund-lich"
+   },
+   {
+    "de": "der Führerschein",
+    "note": "FÜH-rer-schein"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Neues Fahrrad",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Pia",
+     "text": "Ich habe mir endlich ein Fahrrad gekauft!"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Super! Hast du auch einen Helm?"
+    },
+    {
+     "speaker": "Pia",
+     "text": "Noch nicht. Ist das wirklich nötig?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Du solltest unbedingt einen tragen – und immer mit Licht fahren."
+    }
+   ]
+  },
+  {
+   "title": "Fast ein Unfall",
+   "context": "Nach der Arbeit. / After work.",
+   "lines": [
+    {
+     "speaker": "Emre",
+     "text": "Heute hätte mich fast ein Auto umgefahren."
+    },
+    {
+     "speaker": "Sofia",
+     "text": "Oh nein! Was ist passiert?"
+    },
+    {
+     "speaker": "Emre",
+     "text": "Der Fahrer hat meine Vorfahrt nicht beachtet."
+    },
+    {
+     "speaker": "Sofia",
+     "text": "Deshalb suche ich immer Blickkontakt, auch wenn ich Vorfahrt habe."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "am Herzen liegen",
+     "to be close to one's heart"
+    ],
+    [
+     "eine Rolle spielen",
+     "to play a role"
+    ],
+    [
+     "Führerschein",
+     "driving licence"
+    ],
+    [
+     "Verkehrsmittel",
+     "means of transport"
+    ],
+    [
+     "verzichten auf",
+     "to do without"
+    ],
+    [
+     "Nahverkehr",
+     "local public transport"
+    ],
+    [
+     "abwechselnd",
+     "alternately"
+    ],
+    [
+     "zurücklegen",
+     "to cover (a distance)"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Lastenrad“ in diesem Satz? „Und was kostet so'n Lastenrad?“",
+     "options": [
+      "local public transport",
+      "cargo bike",
+      "means of transport"
+     ],
+     "answer": 1,
+     "explain": "cargo bike",
+     "t": 189
+    },
+    {
+     "q": "Was bedeutet „Förderung“ in diesem Satz? „es gab die Lastenrad-Förderung für Selbstständige“",
+     "options": [
+      "to be considerate",
+      "careful, prudent",
+      "subsidy, funding"
+     ],
+     "answer": 2,
+     "explain": "subsidy, funding",
+     "t": 191
+    },
+    {
+     "q": "Was bedeutet „gefährlich“ in diesem Satz? „Sehr gefährlich, oft.“",
+     "options": [
+      "to turn (into a street)",
+      "driving licence",
+      "dangerous"
+     ],
+     "answer": 2,
+     "explain": "dangerous",
+     "t": 217
+    },
+    {
+     "q": "Was bedeutet „fahrradfreundlich“ in diesem Satz? „nicht unbedingt so super fahrradfreundlich sind“",
+     "options": [
+      "to intimidate",
+      "bike-friendly",
+      "alternately, taking turns"
+     ],
+     "answer": 1,
+     "explain": "bike-friendly",
+     "t": 224
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Eine Frau hat keinen Führerschein.",
+     "answer": true,
+     "explain": "„… hab' keinen Führerschein …“",
+     "t": 66
+    },
+    {
+     "q": "Laut einem Mann war Radfahren in Berlin früher stressiger.",
+     "answer": false,
+     "explain": "„… früher war's entspannter.“",
+     "t": 236
+    },
+    {
+     "q": "In Frankreich gibt es laut einem Mann mehr Fahrradstraßen als in Deutschland.",
+     "answer": false,
+     "explain": "„… noch nicht wie in Deutschland.“",
+     "t": 316
+    },
+    {
+     "q": "Ein Tipp: erst auf einem Parkplatz üben.",
+     "answer": true,
+     "explain": "„… erst mal 'n Parkplatz …“",
+     "t": 604
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "und hab' keinen ___",
+     "answers": [
+      "Führerschein"
+     ],
+     "explain": "Führerschein – driving licence",
+     "t": 66
+    },
+    {
+     "q": "auf alle öffentlichen Verkehrsmittel derzeit ___",
+     "answers": [
+      "verzichte"
+     ],
+     "explain": "verzichten auf – to do without",
+     "t": 85
+    },
+    {
+     "q": "mit dem öffentlichen ___",
+     "answers": [
+      "Nahverkehr"
+     ],
+     "explain": "Nahverkehr – local public transport",
+     "t": 98
+    },
+    {
+     "q": "mit denen ich ___ unterwegs bin",
+     "answers": [
+      "abwechselnd"
+     ],
+     "explain": "abwechselnd – alternately, taking turns",
+     "t": 119
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "weil ich quasi alle Wege mit dem Fahrrad ___",
+     "answers": [
+      "zurücklege"
+     ],
+     "explain": "zurücklegen – to cover (a distance)",
+     "t": 127
+    },
+    {
+     "q": "auch innerhalb Berlins größere ___",
+     "answers": [
+      "Strecken"
+     ],
+     "explain": "Strecke – route, distance",
+     "t": 127
+    },
+    {
+     "q": "Und was kostet so'n ___?",
+     "answers": [
+      "Lastenrad"
+     ],
+     "explain": "Lastenrad – cargo bike",
+     "t": 189
+    },
+    {
+     "q": "es gab die Lastenrad-___ für Selbstständige",
+     "answers": [
+      "Förderung"
+     ],
+     "explain": "Förderung – subsidy, funding",
+     "t": 191
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Es gibt eine ___ für E-Autos. (Förderung)",
+     "answers": [
+      "Förderung"
+     ],
+     "explain": "Förderung – subsidy, funding"
+    },
+    {
+     "q": "Die Kreuzung ist ___. (gefährlich)",
+     "answers": [
+      "gefährlich"
+     ],
+     "explain": "gefährlich – dangerous"
+    },
+    {
+     "q": "Amsterdam ist sehr ___. (fahrradfreundlich)",
+     "answers": [
+      "fahrradfreundlich"
+     ],
+     "explain": "fahrradfreundlich – bike-friendly"
+    },
+    {
+     "q": "Im Verkehr ist ___ wichtig. (Rücksichtnahme)",
+     "answers": [
+      "Rücksichtnahme"
+     ],
+     "explain": "Rücksichtnahme – consideration"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Ich fahr'",
+      "und zurück.",
+      "Tag zur Arbeit",
+      "damit jeden"
+     ],
+     "answer": "Ich fahr' damit jeden Tag zur Arbeit und zurück.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Mir ist",
+      "was passiert.",
+      "noch nie"
+     ],
+     "answer": "Mir ist noch nie was passiert.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Das ist",
+      "ist dit.",
+      "Kampf,"
+     ],
+     "answer": "Das ist Kampf, ist dit.",
+     "alt": []
+    },
+    {
+     "words": [
+      "on tour.",
+      "Nein, ich",
+      "bin"
+     ],
+     "answer": "Nein, ich bin on tour.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Fahr bitte ___!",
+     "options": [
+      "Strecke",
+      "umsichtig",
+      "bequem"
+     ],
+     "answer": 1,
+     "explain": "umsichtig – careful, prudent"
+    },
+    {
+     "q": "Wer hat hier ___?",
+     "options": [
+      "Strecke",
+      "Vorfahrt",
+      "meiden"
+     ],
+     "answer": 1,
+     "explain": "Vorfahrt – right of way"
+    },
+    {
+     "q": "Lass dich nicht ___!",
+     "options": [
+      "einschüchtern",
+      "Führerschein",
+      "abwechselnd"
+     ],
+     "answer": 0,
+     "explain": "einschüchtern – to intimidate"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Wie kommen Sie in Ihrer Stadt von A nach B? Beschreiben Sie Ihr wichtigstes Verkehrsmittel, nennen Sie Vor- und Nachteile und geben Sie zwei Tipps für Neue.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Fahrradfahren in Berlin"
+    }
+   ],
+   "model": "Ich fahre fast jeden Tag mit dem Fahrrad zur Arbeit. Das spart Geld und ist gut für die Gesundheit. Ein Nachteil ist, dass es in meiner Stadt nicht genug Radwege gibt und die Autos oft sehr schnell fahren. Bei Regen nehme ich die Straßenbahn. Mein Tipp: Fahrt immer mit Licht und sucht euch ruhige Straßen, wenn ihr neu seid."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Planen Sie mit einer Partnerin / einem Partner eine Radtour in Ihrer Stadt: Welche Strecke? Was muss man beachten?",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich fahre meistens mit …",
+   "Ein Vorteil ist, dass …",
+   "Man sollte …",
+   "Traut euch …!",
+   "Mir ist einmal passiert, dass …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to be close to one's heart“ auf Deutsch?",
+    "a": "am Herzen liegen"
+   },
+   {
+    "q": "Wie sagt man „to play a role“ auf Deutsch?",
+    "a": "eine Rolle spielen"
+   },
+   {
+    "q": "Wie sagt man „driving licence“ auf Deutsch?",
+    "a": "Führerschein"
+   },
+   {
+    "q": "Wie sagt man „means of transport“ auf Deutsch?",
+    "a": "Verkehrsmittel"
+   },
+   {
+    "q": "Wie sagt man „to do without“ auf Deutsch?",
+    "a": "verzichten auf"
+   },
+   {
+    "q": "Wie sagt man „local public transport“ auf Deutsch?",
+    "a": "Nahverkehr"
+   }
+  ],
+  "can_do": [
+   "I talk about transport in my daily life.",
+   "I describe pros and cons of cycling.",
+   "I give safety tips.",
+   "I tell a story about an accident."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welche Rolle spielt das Fahrrad in Ihrem Leben?",
+   "Ist Ihre Stadt fahrradfreundlich?",
+   "Tragen Sie einen Helm? Warum (nicht)?",
+   "Welche Verkehrsregeln sind in Ihrem Land wichtig?"
+  ]
+ },
+ "culture_note": {
+  "title": "Fahrradland Deutschland",
+  "text": "Germany has around 80 million bicycles – roughly one per person. Cities like Münster, Freiburg and Karlsruhe are known as cycling cities, and Berlin has built many new bike lanes in recent years. Important rules: bikes need working lights and a bell, you must use a bike lane if it is marked with a blue sign, and 'rechts vor links' applies at junctions without signs. Wearing a helmet is not compulsory for adults, but recommended. Cargo bikes ('Lastenräder') are becoming popular with families, and some cities and states subsidise them."
+ }
+}
