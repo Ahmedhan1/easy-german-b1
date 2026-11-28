@@ -7240,5 +7240,68 @@
    }
   ],
   "first_ep": 118
+ },
+ "reaktionen_redemittel": {
+  "title_de": "Reagieren im Gespräch",
+  "title_en": "Reacting in conversation",
+  "level_note": null,
+  "explanation": "Short reactions make your German sound natural. Agree strongly: auf jeden Fall, na klar, definitiv. Refuse: auf keinen Fall, kein Bock (ugs.). Undecided or polite criticism: na ja, geht so, es geht. Don't know: keine Ahnung. Calm down a situation: kein Problem, alles gut, passt schon. Surprise: ach so, ach ja, ach wirklich? Contradict a negative: doch! Look forward: Ich freue mich! Say goodbye warmly: Mach's gut!",
+  "table": {
+   "head": [
+    "Funktion",
+    "Ausdruck"
+   ],
+   "rows": [
+    [
+     "starke Zustimmung",
+     "auf jeden Fall / na klar"
+    ],
+    [
+     "starke Ablehnung",
+     "auf keinen Fall"
+    ],
+    [
+     "unentschieden / höfliche Kritik",
+     "na ja / geht so"
+    ],
+    [
+     "nicht wissen",
+     "keine Ahnung"
+    ],
+    [
+     "beruhigen",
+     "kein Problem / alles gut / passt schon"
+    ],
+    [
+     "Überraschung",
+     "ach so / ach wirklich?"
+    ],
+    [
+     "Widerspruch",
+     "doch!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Kommst du zur Party? – Auf jeden Fall!",
+   "Wie war der Urlaub? – Na ja, geht so.",
+   "Sorry, ich bin spät! – Alles gut."
+  ],
+  "pitfall": "'Geht so' sounds polite but usually means 'not good'. And never answer a negative question with 'ja' if you disagree – say 'doch'.",
+  "quick_check": [
+   {
+    "q": "Du hast keine Zeit, oder? (Widerspruch)",
+    "a": "Doch!"
+   },
+   {
+    "q": "höfliche Kritik: Wie findest du die Idee?",
+    "a": "Geht so. / Na ja."
+   },
+   {
+    "q": "warmer Abschied?",
+    "a": "Mach's gut!"
+   }
+  ],
+  "first_ep": 120
  }
 }
