@@ -1,0 +1,1707 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 80,
+ "video_id": "VOv9nzPLFGo",
+ "video_title": "We Crossed the US by Train | Easy German 491",
+ "duration_s": 1623,
+ "title_de": "Mit dem Zug durch die USA",
+ "title_en": "We crossed the US by train",
+ "hook": "In two weeks from Los Angeles to New York – by train. Cari and Janusz sleep in a tiny cabin, watch the landscape of New Mexico and Texas pass by, celebrate Mardi Gras in New Orleans, visit the home of the blues in Mississippi and Memphis, survive a 'horror night' on the way to Chicago and meet Easy German viewers all along the way.",
+ "study_time_min": 180,
+ "outcomes": [
+  {
+   "de": "Ich kann von einer Reise erzählen.",
+   "en": "I can tell about a journey."
+  },
+  {
+   "de": "Ich kann Eindrücke und Gefühle beschreiben.",
+   "en": "I can describe impressions and feelings."
+  },
+  {
+   "de": "Ich kann irreale Vergleiche mit „als würde“ bilden.",
+   "en": "I can make unreal comparisons with 'als würde'."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile einer Reiseart abwägen.",
+   "en": "I can weigh pros and cons of a way of travelling."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "von einer Reise erzählen",
+   "eine Unterkunft beschreiben",
+   "Eindrücke teilen"
+  ],
+  "wortschatz": [
+   "Zugreise",
+   "Gefühle",
+   "Kultur"
+  ],
+  "grammatik": [
+   "als würde man …",
+   "Reisebericht: Perfekt und Präteritum",
+   "um … zu"
+  ],
+  "aussprache": [
+   "Amerikanische Ortsnamen auf Deutsch"
+  ],
+  "landeskunde": "Karneval in Deutschland und Mardi Gras",
+  "film": "We Crossed the US by Train"
+ },
+ "meet_episode": {
+  "intro": "A recent travel documentary: in 2023, Cari and Janusz travelled across the USA by train – Los Angeles, New Orleans, Mississippi, Memphis, Chicago and New York – and met viewers on the way.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusz",
+    "role": "presenter"
+   }
+  ],
+  "format": "Travel vlog; long video with music.",
+  "before_watch": [
+   "Have you ever travelled a long way by train?",
+   "What would you take on a two-week trip?",
+   "Which US cities would you like to see?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where does the journey start and end?",
+     "options": [
+      "Los Angeles – New York",
+      "New York – Chicago",
+      "Miami – Seattle"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is difficult on the train?",
+     "options": [
+      "Sleeping – the cabin is small and it shakes",
+      "The food",
+      "The internet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who do they meet along the way?",
+     "options": [
+      "Easy German viewers",
+      "Famous actors",
+      "Their family"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "How long is the first train ride?",
+     "options": [
+      "About 48 hours",
+      "8 hours",
+      "One week"
+     ],
+     "answer": 0,
+     "t": 51
+    },
+    {
+     "q": "Why does Janusz like the train more than a beach holiday?",
+     "options": [
+      "The landscape changes all the time",
+      "It is cheaper",
+      "He can sleep well"
+     ],
+     "answer": 0,
+     "t": 470
+    },
+    {
+     "q": "What is Mardi Gras similar to?",
+     "options": [
+      "German carnival",
+      "Christmas",
+      "Oktoberfest"
+     ],
+     "answer": 0,
+     "t": 564
+    },
+    {
+     "q": "How long was the stopover in Chicago?",
+     "options": [
+      "12 hours",
+      "2 hours",
+      "2 days"
+     ],
+     "answer": 0,
+     "t": 1072
+    },
+    {
+     "q": "How long is the last leg to New York?",
+     "options": [
+      "16 hours",
+      "6 hours",
+      "30 hours"
+     ],
+     "answer": 0,
+     "t": 1389
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Leute, es ist der 29. Januar 2023, und heute beginnt für uns eine total besondere Reise. So etwas haben wir noch nie gemacht: Wir werden zwei Wochen lang mit dem Zug einmal komplett durch die USA reisen. Wir beginnen jetzt hier in Los Angeles, heute Abend geht der Zug, und wir werden in New York enden. Und auf dieses Abenteuer nehmen wir euch jetzt mit. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 50,
+   "speaker": "Cari",
+   "text": "Wie lange dauert das?"
+  },
+  {
+   "id": "s003",
+   "t": 51,
+   "speaker": "Janusz",
+   "text": "48 Stunden, glaube ich. Also zwei Tage im Zug."
+  },
+  {
+   "id": "s004",
+   "t": 80,
+   "speaker": "Cari",
+   "text": "Wir haben die erste Nacht gut überstanden. Und als wir gestern Abend hier ankamen, haben wir tatsächlich noch gedacht: Auweia, da haben wir uns aber auch auf was eingelassen. Unser erster Eindruck war: Was haben wir nur getan? Es ist sehr, sehr eng.",
+   "flag": "unclear",
+   "note": "ASR: 'als wir gestern Abend die ankam … wir haben euch erste Eindruck'"
+  },
+  {
+   "id": "s005",
+   "t": 99,
+   "speaker": "Cari",
+   "text": "Heute Abend zeigen wir euch mal, wie wir hier eigentlich schlafen. Aber der Tag heute – es ist jetzt schon Mittag – ist so schön, so unglaublich schön gewesen. Und wir sind jetzt mittlerweile in New Mexico. Wir sind schon von Kalifornien durch Arizona bis nach New Mexico gefahren."
+  },
+  {
+   "id": "s006",
+   "t": 118,
+   "speaker": "Cari",
+   "text": "Gerade steht der Zug. Das macht er öfters, tatsächlich. Und für uns hat jetzt so richtig dieses Abenteuer begonnen, das wir haben wollten. Und unser erster Schritt ist jetzt, dass wir euch erst mal zeigen, wie dieser Zug aussieht und wo wir hier wohnen."
+  },
+  {
+   "id": "s007",
+   "t": 148,
+   "speaker": "Cari",
+   "text": "So, Leute, jetzt machen wir mal eine kleine Roomtour. Hier sehen wir Janusz. Hier seht ihr unser Zimmer. Unser Zimmer ist schön aufgeräumt und klein. Hier gibt es quasi unser Badezimmer, mit dem Spiegel. Hier ist unser Badezimmerschrank, da gibt's noch irgendwie Sachen. Und dann haben wir hier eine ganz kleine Gitarrenecke.",
+   "flag": "unclear",
+   "note": "Room-tour commentary partly unclear"
+  },
+  {
+   "id": "s008",
+   "t": 201,
+   "speaker": "Cari",
+   "text": "Wir sind gerade in der Stadt El Paso, wenn ich mich nicht vertue. Kannst du das glauben, dass wir jetzt schon in Texas sind? Wir waren gestern noch in Kalifornien.",
+   "flag": "unclear",
+   "note": "ASR: 'wir waren gestern noch in Krefeld'"
+  },
+  {
+   "id": "s009",
+   "t": 271,
+   "speaker": "Janusz",
+   "text": "Ja, der Zug fährt manchmal gar nicht, manchmal langsam, aber manchmal auch sehr zügig."
+  },
+  {
+   "id": "s010",
+   "t": 282,
+   "speaker": "Cari",
+   "text": "Die Sonne geht fast unter, und Janusz hat noch nicht geduscht. Was ist da los?"
+  },
+  {
+   "id": "s011",
+   "t": 297,
+   "speaker": "Janusz",
+   "text": "Ich lebe wie ein wilder Mann.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 322,
+   "speaker": "Cari",
+   "text": "So, jetzt zeige ich euch mal, wie es aussieht, wenn wir hier ins Bett gehen. Also, ich muss immer die Leiter hoch, und zack, bin ich in meinem Bett. Und wie ihr seht: Es ist wirklich klein und ein bisschen beängstigend, muss ich sagen."
+  },
+  {
+   "id": "s013",
+   "t": 339,
+   "speaker": "Cari",
+   "text": "Dazu kommt, dass hier noch die Klimaanlage ist, und es wackelt. Es ist so ein bisschen so, als würde man in einem viel zu engen Bett liegen, und jemand pustet einen die ganze Zeit an und rüttelt an deinem Bett. Also, um es anders zu sagen: Es ist sehr unbequem. Aber für den Ausblick am Tag nehmen wir es gerne in Kauf. Gute Nacht!"
+  },
+  {
+   "id": "s014",
+   "t": 393,
+   "speaker": "Cari",
+   "text": "Leute, wir sind hier gerade auf Houston zugefahren. Wir machen hier einen kurzen Stopp, und da habe ich mich daran erinnert: Wir kennen doch jemanden, und zwar einen Easy-German-Fan, den wir schon seit vielen Jahren kennen. Ich schreibe manchmal mit ihm, das ist Jace."
+  },
+  {
+   "id": "s015",
+   "t": 410,
+   "speaker": "Cari",
+   "text": "Ich habe geschrieben: Hey, rate mal, wo wir gerade sind! Wir sind jetzt in Houston. Und der meinte: Ja, ich komme zum Bahnhof! Und ich meinte: Ja, wir sind nur zehn Minuten dort. Und er: Egal, ich treffe euch. Und jetzt ist er hier!"
+  },
+  {
+   "id": "s016",
+   "t": 426,
+   "speaker": "Cari",
+   "text": "Wie lange guckst du schon Easy German?"
+  },
+  {
+   "id": "s017",
+   "t": 432,
+   "speaker": "Person 1",
+   "text": "Vielleicht fast zehn Jahre.",
+   "flag": "unclear",
+   "note": "Guest's answer partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 443,
+   "speaker": "Cari",
+   "text": "Wir sitzen hier auf wenigen Quadratmetern, es ist eigentlich ein bisschen unbequem. Warum findest du das romantisch und schön? Warum machst du das?"
+  },
+  {
+   "id": "s019",
+   "t": 452,
+   "speaker": "Janusz",
+   "text": "Weil es so total anders ist als alles andere. Weil das einfach eine andere Welt ist, und wir sind in dieser anderen Welt, und gleichzeitig aber sehr bequem. Also uns fehlt es an gar nichts."
+  },
+  {
+   "id": "s020",
+   "t": 470,
+   "speaker": "Janusz",
+   "text": "Wir könnten ja auch zwei Wochen am Strand liegen. Aber am Strand ist es langweilig, und hier haben wir die Landschaft, die sich ständig verändert und die so ganz langsam an uns vorbeizieht. Es ist fantastisch. Es ist wirklich ein riesiges Erlebnis.",
+   "flag": "unclear",
+   "note": "ASR: 'die sich zuständig verändert und die so ganz meistert ist an uns vorbei sich bewegt'"
+  },
+  {
+   "id": "s021",
+   "t": 502,
+   "speaker": "Cari",
+   "text": "Leute, wir haben es geschafft: Wir sind den ganzen Weg bis nach New Orleans gefahren, von Los Angeles. Gestern Nacht sind wir ja angekommen, und jetzt erkunden wir mal alles."
+  },
+  {
+   "id": "s022",
+   "t": 564,
+   "speaker": "Cari",
+   "text": "Wir haben jetzt gerade Andrew getroffen. Andrew und seine Frau hören auch unseren Podcast, und sie sind hier in New Orleans in einem Karnevalsverein und zeigen jetzt mal, wie sie sich für die Mardi-Gras-Parade vorbereiten."
+  },
+  {
+   "id": "s023",
+   "t": 601,
+   "speaker": "Cari",
+   "text": "Falls ihr euch auch schon immer gefragt habt, was Mardi Gras eigentlich ist: Mardi Gras ist eigentlich super, super ähnlich zu dem Karneval, wie wir ihn in Deutschland feiern. Es ist eine katholische Tradition. Die Katholiken haben diese Fastenzeit, wo sie keinen Alkohol trinken, weniger essen, und vor der Fastenzeit feiert man noch mal so richtig. Und das ist die Karnevalszeit."
+  },
+  {
+   "id": "s024",
+   "t": 623,
+   "speaker": "Cari",
+   "text": "Und hier in New Orleans hat man ja diese französische Geschichte, und deswegen ist die Stadt sehr katholisch gewesen, und deswegen feiert man hier auch Karneval wie sonst fast nirgendwo in den USA. Ziemlich interessant: In Deutschland ist das ja auch so, dass man Karneval nur in bestimmten Städten feiert, mit der katholischen Geschichte, und in den anderen Städten überhaupt nicht."
+  },
+  {
+   "id": "s025",
+   "t": 662,
+   "speaker": "Cari",
+   "text": "Leute, heute ist unser letzter Abend in New Orleans, und Jennifer und Andrew haben uns eingeladen zu einer Parade. Heute findet schon eine der vielen Mardi-Gras-Paraden statt, und die gucken wir uns jetzt mal an."
+  },
+  {
+   "id": "s026",
+   "t": 696,
+   "speaker": "Cari",
+   "text": "Einfach unglaublich!"
+  },
+  {
+   "id": "s027",
+   "t": 754,
+   "speaker": "Cari",
+   "text": "Ja, Leute, wir sind jetzt gerade in Jackson, Mississippi, und machen einen Stopp. Und es ist irgendwie krass, wenn man sich überlegt, wie viele Orte wir hier besuchen, wie viele Menschen wir treffen. Manchmal habe ich das Gefühl, dass ich gar nicht genug Zeit habe, um all diese Eindrücke zu verarbeiten, die wir hier gewinnen."
+  },
+  {
+   "id": "s028",
+   "t": 773,
+   "speaker": "Cari",
+   "text": "Und umso mehr freut es mich aber, dass ich dieses Video für euch mache. Ich mache es auch ein bisschen für mich und für uns, weil es wäre irgendwie schade, wenn all diese Eindrücke, all das, was wir hier erleben, nur in unserem Kopf bleibt und wir das mit niemandem teilen."
+  },
+  {
+   "id": "s029",
+   "t": 790,
+   "speaker": "Cari",
+   "text": "Wenn ich im Zug sitze, schneide ich dieses Video schon, und das artet irgendwie immer mehr zu einer langen Dokumentation aus. Aber es macht mir auch selber Spaß, das noch mal anzugucken, und ich freue mich einfach, dass wir all diese Eindrücke und all diese Sachen hier mit euch teilen können."
+  },
+  {
+   "id": "s030",
+   "t": 824,
+   "speaker": "Cari",
+   "text": "Hallo! Guck mal, Leute, hier ist noch unser Zug, und hier sind Irina und Russ, die uns vom Bahnhof abholen."
+  },
+  {
+   "id": "s031",
+   "t": 882,
+   "speaker": "Cari",
+   "text": "Leute, wir sind jetzt im Blues-Museum in Tunica, Mississippi. Hier sind wir noch mal schnell hingefahren. Janusz, ist das ein guter Moment zu überlegen: Warum machen wir eigentlich diese Tour? Ich habe dich geködert mit dem Thema Blues."
+  },
+  {
+   "id": "s032",
+   "t": 898,
+   "speaker": "Janusz",
+   "text": "Ja, ich habe mich ködern lassen. Wir hätten diese Tour sowieso gemacht, aber natürlich: diese Vorstellung, dass ich diese Orte besuchen darf, wo der Blues entstanden ist, wo die Geschichte vom Blues ist. Das war ein sehr wichtiger Zusatz zu dem ganzen Spiel.",
+   "flag": "unclear",
+   "note": "ASR: 'wir hätten diese toursorde so gemacht'"
+  },
+  {
+   "id": "s033",
+   "t": 938,
+   "speaker": "Cari",
+   "text": "Was machen wir jetzt?"
+  },
+  {
+   "id": "s034",
+   "t": 939,
+   "speaker": "Janusz",
+   "text": "Wir fahren jetzt zurück nach Memphis, und dort gehen wir in die Beale Street. Das ist eine sehr, sehr berühmte Straße für Bluesmusik und gutes Essen.",
+   "flag": "unclear",
+   "note": "ASR: 'Bild Street … plusmusik'"
+  },
+  {
+   "id": "s035",
+   "t": 1002,
+   "speaker": "Cari",
+   "text": "Leute, es ist der 9. Februar 2023. Wir sind jetzt seit fast zwei Wochen unterwegs. Es ist 10 Uhr abends, an einem Freitagabend, und wir steigen jetzt gleich in den Zug nach Chicago. Das ist irgendwie eine verrückte Idee, dass wir jetzt schon wieder unterwegs sind."
+  },
+  {
+   "id": "s036",
+   "t": 1046,
+   "speaker": "Cari",
+   "text": "Wir kommen gleich in Chicago an. Zeig mal dein Gesicht! Wie hast du denn heute geschlafen?"
+  },
+  {
+   "id": "s037",
+   "t": 1053,
+   "speaker": "Janusz",
+   "text": "Ich auch nicht. Der Zug rüttelte und schüttelte so sehr, dass er mich ständig geweckt hat.",
+   "flag": "unclear",
+   "note": "Vulgar interjection omitted"
+  },
+  {
+   "id": "s038",
+   "t": 1072,
+   "speaker": "Cari",
+   "text": "Leute, ihr habt es gerade schon gehört: Wir hatten eine absolute Horrornacht. Wir haben fast gar nicht geschlafen, und wir haben jetzt 12 Stunden Aufenthalt in Chicago, bevor es weitergeht nach New York. Aber zum Glück treffen wir hier jemanden, nämlich Ken. Ken ist ein Mitglied von Easy German, und wir kennen ihn schon aus unseren Conversation Calls, und er ist heute extra nach Chicago gekommen, um uns zu treffen."
+  },
+  {
+   "id": "s039",
+   "t": 1126,
+   "speaker": "Cari",
+   "text": "Leute, wir waren total fertig, und jetzt hat uns Ken eingeladen in sein Hotel. Er hat gestern ein kostenloses Upgrade bekommen, für eine wunderbare Suite, und wir haben geduscht, kurz geschlafen, und jetzt fühlen wir uns wieder wie neu und können rausgehen."
+  },
+  {
+   "id": "s040",
+   "t": 1148,
+   "speaker": "Cari",
+   "text": "Ken, hast du dir so deinen Tag mit uns vorgestellt? Wir schlafen in deinem Hotel, und du guckst Fernsehen."
+  },
+  {
+   "id": "s041",
+   "t": 1148,
+   "speaker": "Cari",
+   "text": "Übrigens, falls ihr euch fragt: Woher kennen wir denn überhaupt Ken und all die anderen Leute aus diesem Video? Das sind tatsächlich alles Zuschauerinnen und Zuschauer, genau wie ihr, und die haben uns eine E-Mail geschrieben oder eine Nachricht auf Discord."
+  },
+  {
+   "id": "s042",
+   "t": 1337,
+   "speaker": "Cari",
+   "text": "Zum Abschluss dieses perfekten Tages in Chicago hat uns Ken jetzt auch noch ins House of Blues gebracht. Hier hören wir Bluesmusik und essen zusammen, und dann geht es gleich weiter, wieder in den Zug. Heute Abend fahren wir schon nach New York. Wir hatten nur 12 Stunden hier, und es war super schön."
+  },
+  {
+   "id": "s043",
+   "t": 1389,
+   "speaker": "Cari",
+   "text": "Die letzte Etappe unserer Reise hat begonnen. Wir fahren jetzt von Chicago nach New York. Nur noch 16 Stunden, und dann haben wir die gesamten USA einmal mit dem Zug durchquert."
+  },
+  {
+   "id": "s044",
+   "t": 1426,
+   "speaker": "Cari",
+   "text": "Wir sind auf den letzten Metern unserer Reise. Wir fahren jetzt gerade hier im Sonnenuntergang am Hudson River entlang. Noch ungefähr zwei Stunden, dann sind wir da."
+  },
+  {
+   "id": "s045",
+   "t": 1488,
+   "speaker": "Cari",
+   "text": "Wir haben es geschafft! Wir sind angekommen in New York, und die letzten drei Wochen waren einfach unglaublich. Wir haben uns nicht nur einen privaten Traum erfüllt, sondern ihr wart auch Teil von dieser Reise, ihr wart Teil von unserem Traum. Und ich kann euch gar nicht sagen, wie stolz uns das macht, dass wir durch unsere Arbeit auf der ganzen Welt Freunde haben und dass wir sogar unseren Urlaub mit euch teilen. Prost!"
+  },
+  {
+   "id": "s046",
+   "t": 1525,
+   "speaker": "Cari",
+   "text": "Die letzte Person, die wir hier in New York treffen, ist eine ganz besondere Person im Easy-German-Universum. Du bist wahrscheinlich, sagen wir, das aktivste Mitglied von Easy German. Du schreibst jeden Tag in unserer Discord-Gruppe und bist so bekannt, dass wir sogar im Podcast öfters über dich sprechen. Und jetzt hast du uns hier zu deiner Lieblingsbar in New York gebracht, zum Abschluss unserer Reise.",
+   "flag": "unclear",
+   "note": "Member's name unclear in the captions"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 1176,
+   "asr": "Easy German podcast, website and membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (19:36–20:40) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Long travel documentary (27 min) with much music. Captions are auto-generated but mostly well punctuated; music breaks removed, unclear passages flagged.",
+   "confidence": "medium"
+  },
+  {
+   "t": 262,
+   "asr": "wir waren gestern noch in Krefeld",
+   "edited": "Wir waren gestern noch in Kalifornien.",
+   "reason": "ASR; Krefeld (Germany) makes no sense here – the train came from California",
+   "confidence": "medium"
+  },
+  {
+   "t": 279,
+   "asr": "du hast das auch nicht vor warum nicht",
+   "edited": "(omitted)",
+   "reason": "Fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 322,
+   "asr": "die Leitung",
+   "edited": "die Leiter",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 601,
+   "asr": "Marty GRA … mardi Grass",
+   "edited": "Mardi Gras",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 938,
+   "asr": "Bild Street … plusmusik",
+   "edited": "Beale Street … Bluesmusik",
+   "reason": "ASR; Memphis street name",
+   "confidence": "high"
+  },
+  {
+   "t": 1053,
+   "asr": "geschlafen ich auch nicht scheiße der Zug rüttelte und schüttete",
+   "edited": "Ich auch nicht. Der Zug rüttelte und schüttelte",
+   "reason": "Vulgar interjection omitted; ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 1554,
+   "asr": "ihr seid jetzt im Moment in meinem Profil … wir saufen uns die ganze Bulle leer … das ist unsere Reise jetzt aber wir haben das Bier",
+   "edited": "(omitted)",
+   "reason": "Unclear closing scene in a noisy bar",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Abenteuer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Abenteuer",
+   "en": "adventure",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Und auf dieses Abenteuer nehmen wir euch jetzt mit.",
+    "t": 0
+   },
+   "example_new": "Die Reise war ein großes Abenteuer."
+  },
+  {
+   "id": "v02",
+   "de": "überstehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to get through, to survive",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Wir haben die erste Nacht gut überstanden.",
+    "t": 80
+   },
+   "example_new": "Wir haben den Winter gut überstanden.",
+   "forms": "übersteht – hat überstanden"
+  },
+  {
+   "id": "v03",
+   "de": "sich einlassen auf",
+   "pos": "Verb, reflexiv, trennbar + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to get involved in",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "da haben wir uns aber auch auf was eingelassen",
+    "t": 80
+   },
+   "example_new": "Auf so ein Risiko lasse ich mich nicht ein.",
+   "forms": "lässt sich ein – hat sich eingelassen"
+  },
+  {
+   "id": "v04",
+   "de": "Eindruck",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Eindrücke",
+   "en": "impression",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Unser erster Eindruck war",
+    "t": 80
+   },
+   "example_new": "Mein erster Eindruck von Berlin war sehr gut."
+  },
+  {
+   "id": "v05",
+   "de": "mittlerweile",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "meanwhile, by now",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Und wir sind jetzt mittlerweile in New Mexico.",
+    "t": 99
+   },
+   "example_new": "Mittlerweile spreche ich gut Deutsch."
+  },
+  {
+   "id": "v06",
+   "de": "aufgeräumt",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "tidy",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Unser Zimmer ist schön aufgeräumt und klein.",
+    "t": 148
+   },
+   "example_new": "Die Küche ist aufgeräumt.",
+   "note": "aufräumen"
+  },
+  {
+   "id": "v07",
+   "de": "sich vertun",
+   "pos": "Verb, reflexiv (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to make a mistake",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "wenn ich mich nicht vertue",
+    "t": 201
+   },
+   "example_new": "Da habe ich mich wohl vertan.",
+   "forms": "vertut sich – hat sich vertan"
+  },
+  {
+   "id": "v08",
+   "de": "zügig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "quick, brisk",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "aber manchmal auch sehr zügig",
+    "t": 271
+   },
+   "example_new": "Bitte gehen Sie zügig weiter."
+  },
+  {
+   "id": "v09",
+   "de": "Leiter",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Leitern",
+   "en": "ladder",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "ich muss immer die Leiter hoch",
+    "t": 322
+   },
+   "example_new": "Die Leiter steht im Keller.",
+   "note": "der Leiter = leader"
+  },
+  {
+   "id": "v10",
+   "de": "beängstigend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "frightening",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Es ist wirklich klein und ein bisschen beängstigend",
+    "t": 322
+   },
+   "example_new": "Die Situation war beängstigend."
+  },
+  {
+   "id": "v11",
+   "de": "Klimaanlage",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Klimaanlagen",
+   "en": "air conditioning",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "dass hier noch die Klimaanlage ist",
+    "t": 339
+   },
+   "example_new": "Im Büro läuft die Klimaanlage."
+  },
+  {
+   "id": "v12",
+   "de": "wackeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to wobble, to shake",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "und es wackelt",
+    "t": 339
+   },
+   "example_new": "Der Tisch wackelt.",
+   "forms": "wackelt – hat gewackelt"
+  },
+  {
+   "id": "v13",
+   "de": "unbequem",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "uncomfortable",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Es ist sehr unbequem.",
+    "t": 339
+   },
+   "example_new": "Der Stuhl ist unbequem.",
+   "note": "Gegenteil: bequem"
+  },
+  {
+   "id": "v14",
+   "de": "in Kauf nehmen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to accept (a disadvantage)",
+   "level": "expression",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Aber für den Ausblick am Tag nehmen wir es gerne in Kauf.",
+    "t": 339
+   },
+   "example_new": "Für die Aussicht nehme ich den langen Weg in Kauf."
+  },
+  {
+   "id": "v15",
+   "de": "Quadratmeter",
+   "pos": "Nomen",
+   "article": "der/das",
+   "plural": "die Quadratmeter",
+   "en": "square metre",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Wir sitzen hier auf wenigen Quadratmetern",
+    "t": 443
+   },
+   "example_new": "Die Wohnung hat 60 Quadratmeter."
+  },
+  {
+   "id": "v16",
+   "de": "vorbeiziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to pass by, to drift past",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "die so ganz langsam an uns vorbeizieht",
+    "t": 470
+   },
+   "example_new": "Die Wolken ziehen vorbei.",
+   "forms": "zieht vorbei – ist vorbeigezogen"
+  },
+  {
+   "id": "v17",
+   "de": "erkunden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to explore",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "und jetzt erkunden wir mal alles",
+    "t": 502
+   },
+   "example_new": "Wir erkunden die Altstadt.",
+   "forms": "erkundet – hat erkundet"
+  },
+  {
+   "id": "v18",
+   "de": "Fastenzeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Fastenzeiten",
+   "en": "Lent, period of fasting",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Die Katholiken haben diese Fastenzeit",
+    "t": 601
+   },
+   "example_new": "In der Fastenzeit essen manche kein Fleisch.",
+   "note": "fasten"
+  },
+  {
+   "id": "v19",
+   "de": "verarbeiten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to process, to digest",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "um all diese Eindrücke zu verarbeiten",
+    "t": 754
+   },
+   "example_new": "Ich muss das erst mal verarbeiten.",
+   "forms": "verarbeitet – hat verarbeitet"
+  },
+  {
+   "id": "v20",
+   "de": "ausarten in / zu",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to turn into, to escalate into",
+   "level": "extra",
+   "group": "Medien",
+   "example_video": {
+    "text": "das artet irgendwie immer mehr zu einer langen Dokumentation aus",
+    "t": 790
+   },
+   "example_new": "Die Party artete in Chaos aus.",
+   "forms": "artet aus – ist ausgeartet"
+  },
+  {
+   "id": "v21",
+   "de": "ködern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to lure, to tempt",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Ich habe dich geködert mit dem Thema Blues.",
+    "t": 882
+   },
+   "example_new": "Mit Kuchen kann man mich immer ködern.",
+   "forms": "ködert – hat geködert",
+   "note": "der Köder = bait"
+  },
+  {
+   "id": "v22",
+   "de": "entstehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to come into being, to originate",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "wo der Blues entstanden ist",
+    "t": 898
+   },
+   "example_new": "Hier ist die Idee entstanden.",
+   "forms": "entsteht – ist entstanden"
+  },
+  {
+   "id": "v23",
+   "de": "rütteln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to shake, to jolt",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Der Zug rüttelte und schüttelte so sehr",
+    "t": 1053
+   },
+   "example_new": "Der Wind rüttelt am Fenster.",
+   "forms": "rüttelt – hat gerüttelt"
+  },
+  {
+   "id": "v24",
+   "de": "Aufenthalt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aufenthalte",
+   "en": "stay, stopover",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "wir haben jetzt 12 Stunden Aufenthalt in Chicago",
+    "t": 1072
+   },
+   "example_new": "Der Zug hat zehn Minuten Aufenthalt."
+  },
+  {
+   "id": "v25",
+   "de": "kostenlos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "free of charge",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Er hat gestern ein kostenloses Upgrade bekommen",
+    "t": 1126
+   },
+   "example_new": "Der Eintritt ist kostenlos."
+  },
+  {
+   "id": "v26",
+   "de": "Etappe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Etappen",
+   "en": "stage, leg (of a journey)",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Die letzte Etappe unserer Reise hat begonnen.",
+    "t": 1389
+   },
+   "example_new": "Die erste Etappe geht bis Leipzig."
+  },
+  {
+   "id": "v27",
+   "de": "durchqueren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cross",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "dann haben wir die gesamten USA einmal mit dem Zug durchquert",
+    "t": 1389
+   },
+   "example_new": "Wir haben die Wüste durchquert.",
+   "forms": "durchquert – hat durchquert"
+  },
+  {
+   "id": "v28",
+   "de": "Prost!",
+   "pos": "Interjektion",
+   "article": null,
+   "plural": null,
+   "en": "Cheers!",
+   "level": "expression",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Prost!",
+    "t": 1488
+   },
+   "example_new": "Prost! Auf die Reise!",
+   "note": "auch: Zum Wohl!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Zugreise",
+  "groups": [
+   {
+    "label": "Reisen",
+    "items": [
+     "das Abenteuer",
+     "überstehen",
+     "sich einlassen auf",
+     "der Eindruck",
+     "zügig",
+     "erkunden",
+     "der Aufenthalt",
+     "die Etappe",
+     "durchqueren",
+     "vorbeiziehen",
+     "in Kauf nehmen"
+    ]
+   },
+   {
+    "label": "Im Zug",
+    "items": [
+     "aufgeräumt",
+     "die Leiter",
+     "die Klimaanlage",
+     "wackeln",
+     "rütteln",
+     "unbequem",
+     "der Quadratmeter",
+     "kostenlos"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "beängstigend",
+     "verarbeiten",
+     "mittlerweile",
+     "sich vertun"
+    ]
+   },
+   {
+    "label": "Kultur und Medien",
+    "items": [
+     "die Fastenzeit",
+     "entstehen",
+     "ködern",
+     "ausarten in",
+     "Prost!"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "als würde … – irreale Vergleiche",
+   "title_en": "as if: als würde, als ob",
+   "level_note": null,
+   "explanation": "To describe how something feels with an unreal comparison, German uses 'als' + Konjunktiv II with the verb directly after als: Es ist so, als würde man in einem viel zu engen Bett liegen. Or 'als ob' with the verb at the end: Es ist so, als ob man in einem engen Bett liegen würde. Common introductions: Es ist so, als … / Es fühlt sich an, als … / Er tut so, als …",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "als + Verb + …",
+      "Es ist, als würde jemand an deinem Bett rütteln."
+     ],
+     [
+      "als ob + … + Verb",
+      "Es ist, als ob jemand an deinem Bett rütteln würde."
+     ],
+     [
+      "es fühlt sich an, als …",
+      "Es fühlt sich an, als wären wir in einer anderen Welt."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Es ist so ein bisschen so, als würde man in einem viel zu engen Bett liegen",
+     "t": 339
+    },
+    {
+     "text": "und jemand pustet einen die ganze Zeit an und rüttelt an deinem Bett",
+     "t": 339
+    }
+   ],
+   "examples_new": [
+    "Es fühlt sich an, als wären wir schon ewig unterwegs.",
+    "Er tut so, als hätte er gut geschlafen.",
+    "Es ist, als ob die Landschaft an uns vorbeifließen würde."
+   ],
+   "pitfall": "After 'als' alone, the verb comes immediately: als würde man … / als wären wir … After 'als ob', the verb goes to the end.",
+   "quick_check": [
+    {
+     "q": "Es ist, als ___ man im Schiff liegen. (Konj. II)",
+     "a": "würde"
+    },
+    {
+     "q": "Es fühlt sich an, als ___ wir zu Hause. (sein)",
+     "a": "wären"
+    },
+    {
+     "q": "als ob er müde ___ (sein)",
+     "a": "wäre"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "Review: telling a travel story",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. Travel diaries mix tenses: Perfekt in speech (wir sind angekommen), Präteritum in narration (der Zug rüttelte). Movement verbs use sein: sind gefahren, angekommen.",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir sind von Los Angeles nach New Orleans gefahren.",
+    "In der Nacht wackelte der Zug sehr.",
+    "Wir haben fast gar nicht geschlafen."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wir haben die erste Nacht gut überstanden.",
+     "t": 80
+    },
+    {
+     "text": "Der Zug rüttelte und schüttelte so sehr, dass er mich ständig geweckt hat.",
+     "t": 1053
+    },
+    {
+     "text": "Gestern Nacht sind wir ja angekommen",
+     "t": 502
+    }
+   ]
+  },
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Review: um … zu – purpose",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? um … zu for purpose with the same subject; damit for a different subject.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir fahren mit dem Zug, um das Land zu sehen.",
+    "Ken kam extra nach Chicago, um uns zu treffen.",
+    "Ich schneide das Video im Zug, damit ihr es bald sehen könnt."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "um all diese Eindrücke zu verarbeiten",
+     "t": 754
+    },
+    {
+     "text": "und er ist heute extra nach Chicago gekommen, um uns zu treffen",
+     "t": 1072
+    },
+    {
+     "text": "Warum machen wir eigentlich diese Tour?",
+     "t": 882
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Amerikanische Ortsnamen auf Deutsch",
+  "explanation": "Germans usually pronounce US place names in an English way but with German sounds: Los Angeles [lɔs ˈɛndʒələs], New York [njuː ˈjɔrk], Chicago [ʃiˈkaːɡo], Texas [ˈtɛksas], Kalifornien (German spelling!), New Mexico. Some have German names: Kalifornien, (die) USA [uː ɛs ˈaː].",
+  "items": [
+   {
+    "de": "die USA",
+    "note": "u-es-A (Plural: in den USA)"
+   },
+   {
+    "de": "Kalifornien",
+    "note": "ka-li-FOR-ni-en"
+   },
+   {
+    "de": "Chicago",
+    "note": "[ʃiˈkaːɡo]"
+   },
+   {
+    "de": "New Orleans",
+    "note": "[njuː ˈɔrliːns]"
+   }
+  ],
+  "task": "Sagen Sie: „Wir sind mit dem Zug durch die USA gefahren: von Kalifornien über New Orleans und Chicago bis nach New York.“"
+ },
+ "real_life": [
+  {
+   "title": "Im Reisebüro",
+   "context": "Eine Kundin plant eine Zugreise. / A customer plans a train trip.",
+   "lines": [
+    {
+     "speaker": "Kundin",
+     "text": "Ich möchte gern mit dem Zug von Berlin nach Lissabon fahren."
+    },
+    {
+     "speaker": "Berater",
+     "text": "Das ist ein Abenteuer! Sie haben mehrere Etappen und in Paris einen Aufenthalt von vier Stunden."
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Und schläft man gut im Nachtzug?"
+    },
+    {
+     "speaker": "Berater",
+     "text": "Es wackelt ein bisschen, und die Kabinen sind eng. Aber für die Landschaft nehmen viele das gern in Kauf."
+    }
+   ]
+  },
+  {
+   "title": "Nach der Reise",
+   "context": "Zwei Freundinnen. / Two friends.",
+   "lines": [
+    {
+     "speaker": "Sara",
+     "text": "Wie war die Zugreise durch Kanada?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Unglaublich! Es war, als würden wir durch einen Film fahren."
+    },
+    {
+     "speaker": "Sara",
+     "text": "Und das Schlafen?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Die erste Nacht war schlimm, aber wir haben sie überstanden. Ich muss die vielen Eindrücke noch verarbeiten."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Abenteuer",
+     "adventure"
+    ],
+    [
+     "der Eindruck",
+     "impression"
+    ],
+    [
+     "unbequem",
+     "uncomfortable"
+    ],
+    [
+     "der Aufenthalt",
+     "stopover"
+    ],
+    [
+     "die Etappe",
+     "stage"
+    ],
+    [
+     "erkunden",
+     "to explore"
+    ],
+    [
+     "wackeln",
+     "to wobble"
+    ],
+    [
+     "kostenlos",
+     "free"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Die Reise",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wann beginnt die Reise?",
+     "options": [
+      "am 29. Januar 2023",
+      "am 9. Februar 2023",
+      "im Sommer 2022"
+     ],
+     "answer": 0,
+     "explain": "„… es ist der 29. Januar 2023 …“",
+     "t": 0
+    },
+    {
+     "q": "Wie war der erste Eindruck vom Zimmer?",
+     "options": [
+      "sehr, sehr eng",
+      "riesig",
+      "luxuriös"
+     ],
+     "answer": 0,
+     "explain": "„Es ist sehr, sehr eng.“",
+     "t": 80
+    },
+    {
+     "q": "Wie lange war Jace' Treffen in Houston?",
+     "options": [
+      "nur zehn Minuten",
+      "einen Tag",
+      "eine Stunde"
+     ],
+     "answer": 0,
+     "explain": "„… wir sind nur zehn Minuten dort …“",
+     "t": 410
+    },
+    {
+     "q": "Was hat Ken für Cari und Janusz gemacht?",
+     "options": [
+      "Er hat sie in seine Hotel-Suite eingeladen.",
+      "Er hat sie zum Flughafen gefahren.",
+      "Er hat ihnen Tickets gekauft."
+     ],
+     "answer": 0,
+     "explain": "„… hat uns Ken eingeladen in sein Hotel …“",
+     "t": 1126
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Der Zug hält manchmal einfach an.",
+     "answer": true,
+     "explain": "„Gerade steht der Zug. Das macht er öfters …“",
+     "t": 118
+    },
+    {
+     "q": "In ganz Deutschland feiert man Karneval gleich stark.",
+     "answer": false,
+     "explain": "„… nur in bestimmten Städten …“",
+     "t": 623
+    },
+    {
+     "q": "Cari schneidet das Video schon im Zug.",
+     "answer": true,
+     "explain": "„Wenn ich im Zug sitze, schneide ich dieses Video schon …“",
+     "t": 790
+    },
+    {
+     "q": "Auf dem Weg nach Chicago haben sie sehr gut geschlafen.",
+     "answer": false,
+     "explain": "„… eine absolute Horrornacht.“",
+     "t": 1072
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "als würde",
+   "instruction_de": "Ergänzen Sie würde, wären oder hätte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Es ist so, als ___ man in einem engen Bett liegen.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "als + würde + Infinitiv."
+    },
+    {
+     "q": "Es fühlt sich an, als ___ wir in einer anderen Welt.",
+     "answers": [
+      "wären"
+     ],
+     "explain": "sein → wären."
+    },
+    {
+     "q": "Er tut so, als ___ er gut geschlafen.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "Konj. II Vergangenheit."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reisebericht",
+   "instruction_de": "Ergänzen Sie haben oder sind.",
+   "instruction_en": "Fill in haben or sind.",
+   "items": [
+    {
+     "q": "Wir ___ die erste Nacht gut überstanden.",
+     "answers": [
+      "haben"
+     ],
+     "explain": "überstehen + haben."
+    },
+    {
+     "q": "Gestern Nacht ___ wir angekommen.",
+     "answers": [
+      "sind"
+     ],
+     "explain": "ankommen + sein."
+    },
+    {
+     "q": "Wir ___ bis nach New Orleans gefahren.",
+     "answers": [
+      "sind"
+     ],
+     "explain": "fahren + sein."
+    },
+    {
+     "q": "Wir ___ fast gar nicht geschlafen.",
+     "answers": [
+      "haben"
+     ],
+     "explain": "schlafen + haben."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie um oder zu.",
+   "instruction_en": "Fill in um or zu.",
+   "items": [
+    {
+     "q": "Ken kam nach Chicago, ___ uns zu treffen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "Zweck: um … zu."
+    },
+    {
+     "q": "… um all diese Eindrücke ___ verarbeiten.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Wir fahren Zug, ___ die Landschaft zu sehen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "um … zu."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "gerne in Kauf.",
+      "Wir",
+      "es",
+      "nehmen"
+     ],
+     "answer": "Wir nehmen es gerne in Kauf.",
+     "alt": []
+    },
+    {
+     "words": [
+      "einmal mit dem Zug",
+      "Wir",
+      "die USA",
+      "durchquert.",
+      "haben"
+     ],
+     "answer": "Wir haben die USA einmal mit dem Zug durchquert.",
+     "alt": []
+    },
+    {
+     "words": [
+      "hat begonnen.",
+      "Die letzte Etappe",
+      "unserer Reise"
+     ],
+     "answer": "Die letzte Etappe unserer Reise hat begonnen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "in Chicago.",
+      "Wir",
+      "12 Stunden Aufenthalt",
+      "haben"
+     ],
+     "answer": "Wir haben 12 Stunden Aufenthalt in Chicago.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Da haben wir uns auf was eingelassen.“",
+     "options": [
+      "Wir haben etwas Schwieriges angefangen.",
+      "Wir haben die Tür geöffnet.",
+      "Wir haben etwas gekauft."
+     ],
+     "answer": 0,
+     "explain": "sich einlassen auf = sich auf etwas Riskantes einlassen.",
+     "t": 80
+    },
+    {
+     "q": "„Das artet zu einer Dokumentation aus.“",
+     "options": [
+      "Es wird viel länger als geplant.",
+      "Es wird kürzer.",
+      "Es wird gelöscht."
+     ],
+     "answer": 0,
+     "explain": "ausarten = sich unkontrolliert entwickeln.",
+     "t": 790
+    },
+    {
+     "q": "„Ich habe dich mit dem Thema Blues geködert.“",
+     "options": [
+      "Ich habe dich mit dem Blues gelockt.",
+      "Ich habe dir Blues vorgespielt.",
+      "Ich habe dich gestört."
+     ],
+     "answer": 0,
+     "explain": "ködern = anlocken.",
+     "t": 882
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Eine besondere Reise",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Erzählen Sie von einer besonderen Reise (echt oder geträumt). Wie sind Sie gereist? Was war schön, was war unbequem? Benutzen Sie einmal „als würde …“.",
+   "instruction_en": "Write 80–100 words about a special journey.",
+   "items": [
+    {
+     "q": "Route – Verkehrsmittel – Eindrücke – Probleme"
+    }
+   ],
+   "model": "Letzten Sommer bin ich mit dem Nachtzug von München nach Rom gefahren. Das war ein richtiges Abenteuer! Unser Abteil war sehr eng, und in der Nacht hat der Zug ständig gewackelt. Es war, als würde man in einem kleinen Boot schlafen. Die erste Nacht haben wir trotzdem gut überstanden. Am Morgen sind wir durch die Toskana gefahren, und die Landschaft ist ganz langsam an uns vorbeigezogen. Das war unglaublich schön. In Florenz hatten wir drei Stunden Aufenthalt und haben die Altstadt erkundet. Für diese Eindrücke nehme ich ein unbequemes Bett gern in Kauf."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Reisebericht: Erzählen Sie in zwei Minuten von einer langen Reise. Die anderen stellen Fragen. / Travel report.",
+  "prep": [
+   "Wohin bist du gereist?",
+   "Womit bist du gefahren?",
+   "Was war schön, was war schwierig?"
+  ],
+  "starters": [
+   "Die Reise begann in …",
+   "Unser erster Eindruck war …",
+   "Es war, als würde …",
+   "Die letzte Etappe …",
+   "Wir haben es geschafft!"
+  ],
+  "checklist": [
+   "I used Perfekt with sein for movement.",
+   "I used 'als würde'.",
+   "I described impressions and problems.",
+   "I answered questions."
+  ],
+  "duration": "2–3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Es ist, als ___ man im Boot liegen.",
+    "a": "würde"
+   },
+   {
+    "q": "Perfekt von „ankommen“?",
+    "a": "ist angekommen"
+   },
+   {
+    "q": "Was ist eine Etappe?",
+    "a": "ein Teil einer Reise"
+   },
+   {
+    "q": "Gegenteil von „bequem“?",
+    "a": "unbequem"
+   },
+   {
+    "q": "Was ist ein Aufenthalt (Zug)?",
+    "a": "die Zeit, in der man an einem Ort wartet"
+   },
+   {
+    "q": "Was ist Mardi Gras ähnlich?",
+    "a": "dem Karneval"
+   }
+  ],
+  "can_do": [
+   "I can tell about a journey.",
+   "I can describe impressions.",
+   "I can use 'als würde'.",
+   "I can weigh pros and cons."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Erzählen Sie von Ihrer längsten Reise.",
+   "Reisen Sie lieber mit dem Zug, dem Auto oder dem Flugzeug? Warum?",
+   "Was nehmen Sie für eine schöne Aussicht in Kauf?",
+   "Welche Stadt in den USA würden Sie gern besuchen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Karneval in Deutschland und Mardi Gras",
+  "text": "Like Mardi Gras in New Orleans, German carnival (Karneval, Fasching or Fastnacht) is rooted in the Catholic calendar: people celebrate before the 40 days of Lent (Fastenzeit), which begin on Ash Wednesday. The big carnival cities are in the traditionally Catholic regions – Cologne, Düsseldorf and Mainz on the Rhine, and the Swabian-Alemannic Fastnacht in the south-west. The highlight is Rosenmontag, with huge parades. In the Protestant north and east, including Berlin, carnival plays only a small role – exactly as Cari explains when comparing it with New Orleans."
+ }
+}

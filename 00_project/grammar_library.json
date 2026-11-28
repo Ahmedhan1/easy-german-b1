@@ -5687,5 +5687,52 @@
    }
   ],
   "first_ep": 79
+ },
+ "als_wuerde": {
+  "title_de": "als würde … – irreale Vergleiche",
+  "title_en": "as if: als würde, als ob",
+  "level_note": null,
+  "explanation": "To describe how something feels with an unreal comparison, German uses 'als' + Konjunktiv II with the verb directly after als: Es ist so, als würde man in einem viel zu engen Bett liegen. Or 'als ob' with the verb at the end: Es ist so, als ob man in einem engen Bett liegen würde. Common introductions: Es ist so, als … / Es fühlt sich an, als … / Er tut so, als …",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "als + Verb + …",
+     "Es ist, als würde jemand an deinem Bett rütteln."
+    ],
+    [
+     "als ob + … + Verb",
+     "Es ist, als ob jemand an deinem Bett rütteln würde."
+    ],
+    [
+     "es fühlt sich an, als …",
+     "Es fühlt sich an, als wären wir in einer anderen Welt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Es fühlt sich an, als wären wir schon ewig unterwegs.",
+   "Er tut so, als hätte er gut geschlafen.",
+   "Es ist, als ob die Landschaft an uns vorbeifließen würde."
+  ],
+  "pitfall": "After 'als' alone, the verb comes immediately: als würde man … / als wären wir … After 'als ob', the verb goes to the end.",
+  "quick_check": [
+   {
+    "q": "Es ist, als ___ man im Schiff liegen. (Konj. II)",
+    "a": "würde"
+   },
+   {
+    "q": "Es fühlt sich an, als ___ wir zu Hause. (sein)",
+    "a": "wären"
+   },
+   {
+    "q": "als ob er müde ___ (sein)",
+    "a": "wäre"
+   }
+  ],
+  "first_ep": 80
  }
 }
