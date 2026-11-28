@@ -5841,5 +5841,66 @@
    }
   ],
   "first_ep": 82
+ },
+ "artikel_lernen": {
+  "title_de": "Nomen immer mit Artikel lernen",
+  "title_en": "Always learn nouns with their article",
+  "level_note": null,
+  "explanation": "German nouns have three genders: der (masculine), die (feminine), das (neuter). The noun itself rarely changes with the case – the article does: der Baum (Nom.) → an dem / am Baum (Dat.) → den Baum (Akk.) → des Baumes (Gen.). Tips: Learn every noun as a unit with its article and plural (der Baum, die Bäume); use colours (blue = der, red = die, green = das); learn endings that tell the gender: -ung, -heit, -keit, -schaft → die; -chen, -lein → das; -er (people), -ling → der.",
+  "table": {
+   "head": [
+    "Kasus",
+    "maskulin",
+    "feminin",
+    "neutral"
+   ],
+   "rows": [
+    [
+     "Nominativ",
+     "der Baum",
+     "die Kamera",
+     "das Foto"
+    ],
+    [
+     "Akkusativ",
+     "den Baum",
+     "die Kamera",
+     "das Foto"
+    ],
+    [
+     "Dativ",
+     "dem Baum",
+     "der Kamera",
+     "dem Foto"
+    ],
+    [
+     "Genitiv",
+     "des Baumes",
+     "der Kamera",
+     "des Fotos"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lerne: die Kamera, die Kameras.",
+   "Ich sitze unter dem Baum.",
+   "Hast du das Foto gesehen?"
+  ],
+  "pitfall": "The article carries the case. Without it you can be understood – but every sentence will contain a mistake.",
+  "quick_check": [
+   {
+    "q": "Das ist ___ Baum. (Nom.)",
+    "a": "der"
+   },
+   {
+    "q": "Ich stehe an ___ Baum. (Dat.)",
+    "a": "dem"
+   },
+   {
+    "q": "-ung, -heit, -keit → Artikel?",
+    "a": "die"
+   }
+  ],
+  "first_ep": 83
  }
 }
