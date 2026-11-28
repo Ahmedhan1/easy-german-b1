@@ -418,9 +418,7 @@
     "text": "wenn man erstaunt ist",
     "t": 19
    },
-   "example_new": "Sie war erstaunt über die Nachricht.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Sie war erstaunt über die Nachricht."
   },
   {
    "id": "v04",
@@ -436,9 +434,7 @@
     "t": 35
    },
    "example_new": "Er seufzt tief.",
-   "forms": "seufzt – hat geseufzt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "forms": "seufzt – hat geseufzt"
   },
   {
    "id": "v05",
@@ -453,9 +449,7 @@
     "text": "zur Erleichterung",
     "t": 35
    },
-   "example_new": "Zu meiner Erleichterung war alles gut.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Zu meiner Erleichterung war alles gut."
   },
   {
    "id": "v06",
@@ -471,9 +465,7 @@
     "t": 35
    },
    "example_new": "Ich bedauere das sehr.",
-   "forms": "bedauert – hat bedauert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "forms": "bedauert – hat bedauert"
   },
   {
    "id": "v07",
@@ -489,9 +481,7 @@
     "t": 45
    },
    "example_new": "Ich wundere mich über sein Verhalten.",
-   "forms": "wundert sich – hat sich gewundert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "forms": "wundert sich – hat sich gewundert"
   },
   {
    "id": "v08",
@@ -521,9 +511,7 @@
     "text": "Verwunderung oder Überraschung",
     "t": 85
    },
-   "example_new": "Zu meiner Verwunderung kam er pünktlich.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Zu meiner Verwunderung kam er pünktlich."
   },
   {
    "id": "v10",
@@ -554,9 +542,7 @@
     "text": "wenn Sie enttäuscht sind",
     "t": 157
    },
-   "example_new": "Ich bin enttäuscht von dir.",
-   "icon": "mood-sad-2",
-   "icon_auto": true
+   "example_new": "Ich bin enttäuscht von dir."
   },
   {
    "id": "v12",
@@ -586,9 +572,7 @@
     "text": "„ach“ kann auch resigniert sein",
     "t": 207
    },
-   "example_new": "Sie zuckte resigniert mit den Schultern.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Sie zuckte resigniert mit den Schultern."
   },
   {
    "id": "v14",
@@ -603,9 +587,7 @@
     "text": "das ist aber ärgerlich",
     "t": 225
    },
-   "example_new": "Das ist wirklich ärgerlich!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Das ist wirklich ärgerlich!"
   },
   {
    "id": "v15",
@@ -620,9 +602,7 @@
     "text": "wenn man fassungslos ist",
     "t": 239
    },
-   "example_new": "Wir waren fassungslos.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Wir waren fassungslos."
   }
  ],
  "vocab_map": {
@@ -632,15 +612,13 @@
     "label": "Denken",
     "items": [
      "enträtseln"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Sprache",
     "items": [
      "der Ausdruck"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Gefühle",
@@ -655,29 +633,25 @@
      "resigniert",
      "ärgerlich",
      "fassungslos"
-    ],
-    "icon": "mood-happy"
+    ]
    },
    {
     "label": "Grammatik",
     "items": [
      "die Interjektion"
-    ],
-    "icon": "bulb"
+    ]
    },
    {
     "label": "Probleme",
     "items": [
      "schiefgehen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Kommunikation",
     "items": [
      "die Abwertung"
-    ],
-    "icon": "point"
+    ]
    }
   ]
  },
@@ -688,40 +662,42 @@
    "title_en": "The interjection 'ach'",
    "level_note": null,
    "explanation": "'Ach' is a short exclamation (Interjektion) that shows a feeling. Its meaning depends on the combination and the intonation. It stands outside the sentence and does not change the word order.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Ausdruck",
      "Bedeutung"
     ],
-    [
-     "Ach so!",
-     "Now I understand."
-    ],
-    [
-     "Ach ja?",
-     "Really? (surprise, often ironic)"
-    ],
-    [
-     "Ach, ist das schön!",
-     "joy, admiration"
-    ],
-    [
-     "Ach, schade.",
-     "disappointment"
-    ],
-    [
-     "Ach herrje! / Ach je!",
-     "something went wrong, pity"
-    ],
-    [
-     "Ach, Quatsch!",
-     "dismissal: that's not important / nonsense"
-    ],
-    [
-     "Ach Mist!",
-     "annoyance"
+    "rows": [
+     [
+      "Ach so!",
+      "Now I understand."
+     ],
+     [
+      "Ach ja?",
+      "Really? (surprise, often ironic)"
+     ],
+     [
+      "Ach, ist das schön!",
+      "joy, admiration"
+     ],
+     [
+      "Ach, schade.",
+      "disappointment"
+     ],
+     [
+      "Ach herrje! / Ach je!",
+      "something went wrong, pity"
+     ],
+     [
+      "Ach, Quatsch!",
+      "dismissal: that's not important / nonsense"
+     ],
+     [
+      "Ach Mist!",
+      "annoyance"
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "„Ach, ist das schön!“",
@@ -739,14 +715,14 @@
    ],
    "pitfall": "'Ach so' (understanding) is pronounced short and falling; 'Ach so?' with rising intonation is a surprised question.",
    "quick_check": [
-    [
-     "Your friend explains a word you didn't understand. You say: …",
-     "Ach so!"
-    ],
-    [
-     "Your friend tells you he lost his wallet. You say: …",
-     "Ach je! / Ach herrje!"
-    ]
+    {
+     "q": "Your friend explains a word you didn't understand. You say: …",
+     "a": "Ach so!"
+    },
+    {
+     "q": "Your friend tells you he lost his wallet. You say: …",
+     "a": "Ach je! / Ach herrje!"
+    }
    ]
   }
  ],
