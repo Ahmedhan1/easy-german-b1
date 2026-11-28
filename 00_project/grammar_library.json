@@ -8454,5 +8454,60 @@
    }
   ],
   "first_ep": 167
+ },
+ "zeitdauer_akkusativ": {
+  "title_de": "Zeitdauer: am Stück, pro Woche, im Jahr",
+  "title_en": "Expressing duration and frequency",
+  "level_note": null,
+  "explanation": "Duration without a preposition uses the accusative: drei Wochen, einen Monat, ein halbes Jahr. Useful phrases: am Stück (in a row), im Jahr / pro Jahr (per year), die Woche / pro Woche, eineinhalb bis zwei Wochen, von einem Tag auf den anderen (overnight, spontaneously).",
+  "table": {
+   "head": [
+    "Muster",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Akkusativ (Dauer)",
+     "Ich war einen Monat in Italien."
+    ],
+    [
+     "am Stück",
+     "drei Wochen am Stück"
+    ],
+    [
+     "im / pro Jahr",
+     "30 Urlaubstage im Jahr"
+    ],
+    [
+     "… Stunden pro Tag",
+     "sechs Stunden pro Tag"
+    ],
+    [
+     "von einem Tag auf den anderen",
+     "Ich fahre spontan hin."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wir waren zwei Wochen am Stück am Meer.",
+   "Ich arbeite vier Tage pro Woche.",
+   "Er ist einen Monat durch Europa gereist."
+  ],
+  "pitfall": "Duration in the past is often expressed with lang: Ich habe drei Jahre lang keinen Urlaub gemacht.",
+  "quick_check": [
+   {
+    "q": "three weeks in a row",
+    "a": "drei Wochen am Stück"
+   },
+   {
+    "q": "30 days a year",
+    "a": "30 Tage im Jahr / pro Jahr"
+   },
+   {
+    "q": "Ich war … (a month) in Spanien.",
+    "a": "einen Monat"
+   }
+  ],
+  "first_ep": 168
  }
 }
