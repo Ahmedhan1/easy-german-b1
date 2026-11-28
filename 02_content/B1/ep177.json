@@ -1,0 +1,1733 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 177,
+ "video_id": "T451mrJR0Sk",
+ "video_title": "Berliners Discuss Their All-Time Favourite Movies | Easy German 608",
+ "duration_s": 813,
+ "title_de": "Filme, die unser Leben geprägt haben",
+ "title_en": "Berliners discuss their all-time favourite movies",
+ "hook": "Together with a viewer who studies film in Germany, Cari and Janusch ask Berliners about the last film they saw, films they can watch again and again – and the film that changed their life.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erzähle, worum es in einem Film geht.",
+   "en": "I say what a film is about."
+  },
+  {
+   "de": "Ich bewerte einen Film.",
+   "en": "I review a film."
+  },
+  {
+   "de": "Ich beschreibe den Einfluss eines Films auf mich.",
+   "en": "I describe a film's influence on me."
+  },
+  {
+   "de": "Ich benutze Relativsätze zur Beschreibung.",
+   "en": "I use relative clauses to describe."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Inhalte zusammenfassen",
+   "bewerten",
+   "begründen"
+  ],
+  "wortschatz": [
+   "Medien",
+   "Gesellschaft",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Relativsätze: der, den, dem, die, denen",
+   "Über Filme sprechen"
+  ],
+  "aussprache": [
+   "Das R am Wortende"
+  ],
+  "landeskunde": "Kino in Deutschland",
+  "film": "Berliners Discuss Their All-Time Favourite Movies"
+ },
+ "meet_episode": {
+  "intro": "A viewer who studies film in Germany joins Cari and Janusch to ask Berliners about their favourite films.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Zuschauerin",
+    "role": "film student, co-host"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What was the last film you saw?",
+   "Which film can you watch again and again?",
+   "Has a film ever changed your life?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What does the guest study in Germany?",
+     "options": [
+      "Film",
+      "Medicine",
+      "Law"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the main question?",
+     "options": [
+      "Which film has influenced your life?",
+      "What is your favourite actor?",
+      "How often do you go to the cinema?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which film helped the guest follow her passion?",
+     "options": [
+      "'3 Idiots'",
+      "'Titanic'",
+      "'Matrix'"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "How long was 'The Brutalist'?",
+     "options": [
+      "Three and a half hours",
+      "Two hours",
+      "Ninety minutes"
+     ],
+     "answer": 0,
+     "t": 48
+    },
+    {
+     "q": "What is 'Konklave' about?",
+     "options": [
+      "The election of a pope",
+      "A bank robbery",
+      "Space travel"
+     ],
+     "answer": 0,
+     "t": 121
+    },
+    {
+     "q": "Why does one man like 'Interstellar'?",
+     "options": [
+      "He is interested in space",
+      "He likes the music",
+      "He knows the director"
+     ],
+     "answer": 0,
+     "t": 328
+    },
+    {
+     "q": "What fascinates one man about 'Star Trek'?",
+     "options": [
+      "A better society without profit as the main aim",
+      "The costumes",
+      "The ships"
+     ],
+     "answer": 0,
+     "t": 635
+    },
+    {
+     "q": "Which film shows 'the dark side of German history'?",
+     "options": [
+      "'Schindler's List'",
+      "'Forrest Gump'",
+      "'Rocky'"
+     ],
+     "answer": 0,
+     "t": 720
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, Leute! Wir sind heute hier mit einer Easy-German-Zuschauerin. Was machst du in Deutschland, und woher kommst du?",
+   "flag": "unclear",
+   "note": "Viewer's name omitted"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Zuschauerin",
+   "text": "Hallo! Ich komme eigentlich aus Indien, aber ich bin in Australien aufgewachsen, und jetzt bin ich in Deutschland, um hier Film zu studieren. Dafür habe ich seit zwei Jahren Deutsch gelernt, mit Easy German."
+  },
+  {
+   "id": "s003",
+   "t": 22,
+   "speaker": "Cari",
+   "text": "Du bist also ein absoluter Filmfan, und jetzt möchtest du deine Liebe zum Film auch mit Easy German teilen. Deshalb gehen wir heute raus auf die Straße und fragen Leute, ob sie einen Film haben, der ihr Leben beeinflusst hat. Janusch, bist du bereit? Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 39,
+   "speaker": "Zuschauerin",
+   "text": "Können Sie sagen, welchen Film Sie als Letztes gesehen haben?"
+  },
+  {
+   "id": "s005",
+   "t": 44,
+   "speaker": "Passant/in",
+   "text": "Ich war tatsächlich mal wieder im Kino und habe „Der Brutalist“ gesehen."
+  },
+  {
+   "id": "s006",
+   "t": 47,
+   "speaker": "Zuschauerin",
+   "text": "Und hat er Ihnen gefallen?"
+  },
+  {
+   "id": "s007",
+   "t": 48,
+   "speaker": "Passant/in",
+   "text": "Ja, der hat mir sehr gut gefallen. Der war sehr, sehr lang, dreieinhalb Stunden, aber man hatte gar nicht das Gefühl, dass er so wahnsinnig lang ist, weil er sehr unterhaltsam war."
+  },
+  {
+   "id": "s008",
+   "t": 58,
+   "speaker": "Passant/in",
+   "text": "Was war der letzte Film, den ich gesehen habe? Stimmt, da waren wir zusammen im Kino: „Vaiana 2“. Das ist ein Disney-Film. Der spielt in Ozeanien, glaube ich, mit einem kleinen Mädchen, und es geht um irgendwelche Meereskräfte oder was auch immer."
+  },
+  {
+   "id": "s009",
+   "t": 82,
+   "speaker": "Janusch",
+   "text": "Mit deinen Kindern?"
+  },
+  {
+   "id": "s010",
+   "t": 83,
+   "speaker": "Passant/in",
+   "text": "Ja, genau. Richtig."
+  },
+  {
+   "id": "s011",
+   "t": 88,
+   "speaker": "Passant/in",
+   "text": "Ich schaue gerade eine Serie, und zwar „The Big Bang Theory“."
+  },
+  {
+   "id": "s012",
+   "t": 95,
+   "speaker": "Janusch",
+   "text": "Klassiker!"
+  },
+  {
+   "id": "s013",
+   "t": 96,
+   "speaker": "Passant/in",
+   "text": "Und ich glaube, der letzte Film war tatsächlich „Harry Potter“, mit meinen Kindern. „Der Stein der Weisen“."
+  },
+  {
+   "id": "s014",
+   "t": 110,
+   "speaker": "Passant/in",
+   "text": "Oh Gott, das ist schon lange her. Ich weiß es nicht mehr."
+  },
+  {
+   "id": "s015",
+   "t": 118,
+   "speaker": "Passant/in",
+   "text": "Ich habe „Konklave“ gesehen."
+  },
+  {
+   "id": "s016",
+   "t": 120,
+   "speaker": "Zuschauerin",
+   "text": "Worum geht es da?"
+  },
+  {
+   "id": "s017",
+   "t": 121,
+   "speaker": "Passant/in",
+   "text": "Um die Papstwahl."
+  },
+  {
+   "id": "s018",
+   "t": 122,
+   "speaker": "Zuschauerin",
+   "text": "Und hat Ihnen der Film gefallen?"
+  },
+  {
+   "id": "s019",
+   "t": 124,
+   "speaker": "Passant/in",
+   "text": "Ja, war gut. Ich fand es halt ein bisschen krass, dass man mal hinter die Mauern der katholischen Kirche gucken kann. Ich bin jetzt nicht gläubig, aber es war für mich trotzdem interessant."
+  },
+  {
+   "id": "s020",
+   "t": 137,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, das war eine Serie, „Cum-Ex“. Es geht um Wirtschaftskriminalität. Ein schwieriges deutsches Wort. Es geht um Kriminalität von Leuten, die bei Banken arbeiten.",
+   "flag": "unclear",
+   "note": "Title as heard"
+  },
+  {
+   "id": "s021",
+   "t": 159,
+   "speaker": "Passant/in",
+   "text": "Der letzte Film, den ich gesehen habe, war „Star Wars Episode 2“, weil heute mit meiner Freundin „Star Wars Episode 3“ im Kino geschaut wird. Ich bin ein kleiner Nerd. Ich mag Star Wars sehr, seitdem ich ein Kind bin, und ich musste den mit ihr schauen, damit sie die Geschichte versteht. Und es hat mir umso mehr gefallen, ihn noch mal anschauen zu dürfen."
+  },
+  {
+   "id": "s022",
+   "t": 183,
+   "speaker": "Passant/in",
+   "text": "Der letzte Film, den ich gesehen habe, war „The Substance“, mit Demi Moore in der Hauptrolle. Den fand ich ganz gut, aber das Ende hat mich leider nicht so abgeholt. Aber an sich war es ein guter Film.",
+   "flag": "unclear",
+   "note": "Actress name reconstructed"
+  },
+  {
+   "id": "s023",
+   "t": 200,
+   "speaker": "Passant/in",
+   "text": "Wir haben „Paddington“ geguckt, und wir beide haben zusammen „Wunderschöner“ geguckt. Den können wir auch richtig empfehlen. „Wunderschöner“ hat uns richtig gut gefallen, weil es um ganz verschieden alte Frauen und junge Mädchen geht und sehr auch um das Thema Emanzipation. Das war wirklich ein ganz warmer Film. Und „Paddington“ war vor allem lustig."
+  },
+  {
+   "id": "s024",
+   "t": 293,
+   "speaker": "Zuschauerin",
+   "text": "Und gibt es einen Film in deinem Leben, den du immer wieder gerne anschaust?"
+  },
+  {
+   "id": "s025",
+   "t": 299,
+   "speaker": "Passant/in",
+   "text": "Ja: „Pulp Fiction“, von Tarantino. Als der damals rauskam, das war echt schon ein Erlebnis."
+  },
+  {
+   "id": "s026",
+   "t": 309,
+   "speaker": "Zuschauerin",
+   "text": "Kannst du einen anderen Film nennen, den du vielleicht immer wieder anschaust?"
+  },
+  {
+   "id": "s027",
+   "t": 315,
+   "speaker": "Passant/in",
+   "text": "Ja, „Interstellar“ finde ich ganz toll, mit Matthew McConaughey. Den finde ich hervorragend."
+  },
+  {
+   "id": "s028",
+   "t": 327,
+   "speaker": "Zuschauerin",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s029",
+   "t": 328,
+   "speaker": "Passant/in",
+   "text": "Weil ich mich für den Weltraum interessiere. Ich habe nicht genau das studiert, aber ich bin Wissenschaftler, und mich interessieren der Weltraum und Wurmlöcher. Das ist sehr interessant für mich."
+  },
+  {
+   "id": "s030",
+   "t": 340,
+   "speaker": "Passant/in",
+   "text": "Es gibt viele Filme, die ich immer wieder anschauen kann, aber einer der Filme, die ich am häufigsten gesehen habe, ist „Forrest Gump“. Wenn ich den Fernseher anmache und der läuft, dann schaue ich ihn immer."
+  },
+  {
+   "id": "s031",
+   "t": 353,
+   "speaker": "Zuschauerin",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s032",
+   "t": 354,
+   "speaker": "Passant/in",
+   "text": "Eine schöne Geschichte. Abwechslungsreich, schön erzählt, guter Humor, so ein gutes Gefühl. Es ist auch ein bisschen Zeitgeschichte, spielt ja so in den 60ern, 70ern, also auch die amerikanische, die westliche Kultur."
+  },
+  {
+   "id": "s033",
+   "t": 369,
+   "speaker": "Passant/in",
+   "text": "Ich bin kein großer Filmschauer, aber einer, der immer geht, wäre „The Wolf of Wall Street“, zum Beispiel. Der ist immer wieder witzig, auch wenn man die Story kennt, und hat gute Schauspieler."
+  },
+  {
+   "id": "s034",
+   "t": 381,
+   "speaker": "Zuschauerin",
+   "text": "Gibt es einen Film, den Sie immer wieder gucken können?"
+  },
+  {
+   "id": "s035",
+   "t": 384,
+   "speaker": "Passant/in",
+   "text": "Ja, haben wir heute noch drüber gesprochen: „Besser geht's nicht“."
+  },
+  {
+   "id": "s036",
+   "t": 388,
+   "speaker": "Zuschauerin",
+   "text": "Worum geht es in dem Film? Können Sie ein bisschen die Handlung beschreiben?"
+  },
+  {
+   "id": "s037",
+   "t": 405,
+   "speaker": "Passant/in",
+   "text": "Es geht um einen Mann, der das Herz einer Frau gewinnen will. Aber er ist am Anfang super grumpy und hat so viele Neurosen und lebt damit in New York. Und sie gewinnt sein Herz, und er wird dann im Laufe des Films auch weniger grumpy. Also sehr schön fürs Herz, einfach."
+  },
+  {
+   "id": "s038",
+   "t": 426,
+   "speaker": "Zuschauerin",
+   "text": "Gibt es eine Serie oder einen Film, den Sie immer wieder anschauen können?"
+  },
+  {
+   "id": "s039",
+   "t": 432,
+   "speaker": "Passant/in",
+   "text": "Also Film: Ich liebe „Matrix“. Den habe ich bestimmt schon 20-mal gesehen."
+  },
+  {
+   "id": "s040",
+   "t": 440,
+   "speaker": "Zuschauerin",
+   "text": "Und was mögen Sie an diesem Film?"
+  },
+  {
+   "id": "s041",
+   "t": 443,
+   "speaker": "Passant/in",
+   "text": "Als ich ihn das erste Mal geschaut habe – ich glaube, das war, als er rauskam, 1999 –, hat mir vor allen Dingen natürlich die Geschichte gefallen, dass es da eine Parallelwelt gibt, von der man gar nicht weiß, dass es sie gibt. Und was der Film irgendwo ausdrückt, ist, dass man irgendwie Opfer in einem System ist, und das hat, wenn man mal über Politik nachdenkt, eine gewisse Relevanz für die Welt, in der wir uns befinden. Und dann fand ich den Look ziemlich cool. Die Leute sind sehr cool angezogen, alles grün. Und die Kampfszenen sind der Hammer."
+  },
+  {
+   "id": "s042",
+   "t": 486,
+   "speaker": "Zuschauerin",
+   "text": "Kannst du sagen, dass Star Wars oder „The Wolf of Wall Street“ einen Einfluss auf dein Leben gehabt hat?"
+  },
+  {
+   "id": "s043",
+   "t": 494,
+   "speaker": "Passant/in",
+   "text": "Star Wars hatte insofern Einfluss auf mein Leben, als ich mich nach dem Film als Kind für Bücher begeistert habe und schon sehr früh angefangen habe, Fantasy- oder Science-Fiction-Bücher zu lesen. Und „The Wolf of Wall Street“ ist ein Klischee, weil ich BWL studiere, und dann fand ich den Film umso besser, weil er an der Wall Street spielt."
+  },
+  {
+   "id": "s044",
+   "t": 515,
+   "speaker": "Zuschauerin",
+   "text": "Und welchen Einfluss hat dieser Film auf dein Leben?"
+  },
+  {
+   "id": "s045",
+   "t": 521,
+   "speaker": "Passant/in",
+   "text": "Dass ich mir mehr Gedanken über den Weltraum mache. Jetzt wurde zum Beispiel ein neuer Planet entdeckt, auf dem vielleicht Leben sein könnte. Das interessiert mich: Das Universum ist ja riesig, und was könnte da sein?",
+   "flag": "unclear",
+   "note": "Planet name unclear"
+  },
+  {
+   "id": "s046",
+   "t": 542,
+   "speaker": "Zuschauerin",
+   "text": "Gibt es vielleicht einen Film, der Ihr Leben beeinflusst hat?"
+  },
+  {
+   "id": "s047",
+   "t": 547,
+   "speaker": "Passant/in",
+   "text": "Boah, beeinflusst – kurz überlegen. „Into the Wild“ fand ich richtig gut. Das ist ein Drama, das auf einer wahren Begebenheit basiert. Es geht um einen Aussteiger, und das fand ich interessant und einfach mutig, auch weil es ein Ende hatte, das ich nicht kommen sehen habe. Ich mag immer Filme, die am Ende eine Überraschung bringen."
+  },
+  {
+   "id": "s048",
+   "t": 598,
+   "speaker": "Passant/in",
+   "text": "Ein Film, der mich beeinflusst hat? Also ich bin ja ein Kind der 80er. Star Wars hat mich natürlich stark geprägt, also die alten Filme, dann wahrscheinlich so was wie die „Indiana Jones“-Reihe, in den 90ern so „Lethal Weapon“, „Stirb langsam“. Ich glaube, das hat mich auch vom Humor her stark geprägt."
+  },
+  {
+   "id": "s049",
+   "t": 635,
+   "speaker": "Passant/in",
+   "text": "„Star Trek“. Von vorne bis hinten. Ich habe alle Filme gesehen, alle Serien gesehen, und mich hat sehr fasziniert, dass es eine Gesellschaft geben kann, die besser ist, die nicht mehr das Gewinnstreben als Hauptziel hat, sondern wo es darum geht, sich weiterzuentwickeln."
+  },
+  {
+   "id": "s050",
+   "t": 659,
+   "speaker": "Passant/in",
+   "text": "Mir fällt „Sommer in Orange“ ein."
+  },
+  {
+   "id": "s051",
+   "t": 662,
+   "speaker": "Zuschauerin",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s052",
+   "t": 663,
+   "speaker": "Passant/in",
+   "text": "Ich habe zum Thema Glauben und Spiritualität eine sehr lange Reise gemacht, viele Stationen. Und da werden viele Sachen thematisiert: Glauben und Community, auch Liebe, die Art, wie man liebt, wie man zusammenlebt, wie man Kinder großzieht. Das finde ich da auf lustige Weise dargestellt."
+  },
+  {
+   "id": "s053",
+   "t": 687,
+   "speaker": "Zuschauerin",
+   "text": "Was haben Sie von Forrest Gump am meisten gelernt?"
+  },
+  {
+   "id": "s054",
+   "t": 692,
+   "speaker": "Passant/in",
+   "text": "Na ja, wenn man sich die Figur anschaut, jemand mit so vielen Einschränkungen, wie viel er aus seinem Leben macht. Das ist natürlich eine Fantasiefigur, aber sie steht für: Wenn man sich für etwas interessiert und sich einsetzt, dann kann man tolle Dinge erreichen. Es ist schön erzählt."
+  },
+  {
+   "id": "s055",
+   "t": 712,
+   "speaker": "Zuschauerin",
+   "text": "Gab es einen Film, der dich negativ gestimmt hat, wo du später zum Beispiel nachts Ängste hattest?"
+  },
+  {
+   "id": "s056",
+   "t": 720,
+   "speaker": "Passant/in",
+   "text": "Ängste nicht, aber was mich immer wieder – „fasziniert“ ist ein schwieriges Wort in dem Zusammenhang – beeindruckt, ist „Schindlers Liste“. Das ist einfach ein Film über die dunkle Seite der deutschen Geschichte, und ich denke immer: Mein Gott, wozu ist der Mensch fähig gewesen?"
+  },
+  {
+   "id": "s057",
+   "t": 742,
+   "speaker": "Cari",
+   "text": "Wir haben heute viele verschiedene Filme gehört. Jetzt möchte ich aber von dir wissen: Welcher Film hat dein Leben beeinflusst?"
+  },
+  {
+   "id": "s058",
+   "t": 750,
+   "speaker": "Zuschauerin",
+   "text": "Es gab diesen Film aus Indien, der heißt „3 Idiots“, von 2009. Dieser Film ist mir besonders wichtig, weil ich wegen dieses Films meiner Leidenschaft folge."
+  },
+  {
+   "id": "s059",
+   "t": 762,
+   "speaker": "Cari",
+   "text": "Wow, das ist wirklich besonders! Und Janusch, gibt es bei dir einen Film?"
+  },
+  {
+   "id": "s060",
+   "t": 768,
+   "speaker": "Janusch",
+   "text": "Es gibt ganz viele Filme, die mich beeinflusst haben, zum Beispiel „Rocky“, „Karate Kid“ und so weiter und so fort. Viele."
+  },
+  {
+   "id": "s061",
+   "t": 768,
+   "speaker": "Cari",
+   "text": "Und jetzt möchten wir es von euch wissen: Gibt es einen Film, der Einfluss auf euer Leben genommen hat? Schreibt es uns mal in die Kommentare. Bis zum nächsten Mal, tschüss, ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 236,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (03:56–04:53) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 781,
+   "asr": "Membership plug / outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:01–13:33) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about films, co-hosted by an Easy German viewer whose name is omitted. Passers-by are not named. One unclear answer (578–596) is omitted. Membership plugs omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "cj",
+   "edited": "(omitted)",
+   "reason": "Viewer's name omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 60,
+   "asr": "vajana 2",
+   "edited": "Vaiana 2",
+   "reason": "Spelling (German film title)",
+   "confidence": "high"
+  },
+  {
+   "t": 141,
+   "asr": "comex",
+   "edited": "Cum-Ex",
+   "reason": "ASR (title)",
+   "confidence": "low"
+  },
+  {
+   "t": 187,
+   "asr": "mimy mofang",
+   "edited": "Demi Moore",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 320,
+   "asr": "matthew mcconnery",
+   "edited": "Matthew McConaughey",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 578,
+   "asr": "(unclear answer 578–596)",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "high"
+  },
+  {
+   "t": 612,
+   "asr": "leal weapon stirbt langsam",
+   "edited": "„Lethal Weapon“, „Stirb langsam“",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 733,
+   "asr": "schintlass liste",
+   "edited": "Schindlers Liste",
+   "reason": "Spelling",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "beeinflussen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to influence",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "ob sie einen Film haben, der ihr Leben beeinflusst hat",
+    "t": 22
+   },
+   "example_new": "Dieser Film hat mich stark beeinflusst.",
+   "forms": "beeinflusst – hat beeinflusst"
+  },
+  {
+   "id": "v02",
+   "de": "unterhaltsam",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "entertaining",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "weil er sehr unterhaltsam war",
+    "t": 48
+   },
+   "example_new": "Die Serie ist sehr unterhaltsam."
+  },
+  {
+   "id": "v03",
+   "de": "spielen in",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to be set in",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "Der spielt in Ozeanien",
+    "t": 58
+   },
+   "example_new": "Der Film spielt in New York.",
+   "forms": "spielt – hat gespielt"
+  },
+  {
+   "id": "v04",
+   "de": "Klassiker",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Klassiker",
+   "en": "classic",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "Klassiker!",
+    "t": 95
+   },
+   "example_new": "„Casablanca“ ist ein Klassiker."
+  },
+  {
+   "id": "v05",
+   "de": "gläubig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "religious, believing",
+   "level": "core",
+   "group": "Glauben",
+   "example_video": {
+    "text": "Ich bin jetzt nicht gläubig",
+    "t": 124
+   },
+   "example_new": "Meine Oma ist sehr gläubig."
+  },
+  {
+   "id": "v06",
+   "de": "Wirtschaftskriminalität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "white-collar crime",
+   "level": "extra",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Es geht um Wirtschaftskriminalität.",
+    "t": 137
+   },
+   "example_new": "Wirtschaftskriminalität ist schwer zu beweisen."
+  },
+  {
+   "id": "v07",
+   "de": "Hauptrolle",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hauptrollen",
+   "en": "leading role",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "mit Demi Moore in der Hauptrolle",
+    "t": 183
+   },
+   "example_new": "Wer spielt die Hauptrolle?"
+  },
+  {
+   "id": "v08",
+   "de": "jemanden abholen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to engage sb (colloquial: to win sb over)",
+   "level": "expression",
+   "group": "Medien",
+   "example_video": {
+    "text": "aber das Ende hat mich leider nicht so abgeholt",
+    "t": 183
+   },
+   "example_new": "Der Vortrag hat mich nicht abgeholt."
+  },
+  {
+   "id": "v09",
+   "de": "Erlebnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Erlebnisse",
+   "en": "experience",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "das war echt schon ein Erlebnis",
+    "t": 299
+   },
+   "example_new": "Das Konzert war ein Erlebnis."
+  },
+  {
+   "id": "v10",
+   "de": "hervorragend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "excellent",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Den finde ich hervorragend.",
+    "t": 315
+   },
+   "example_new": "Das Essen war hervorragend."
+  },
+  {
+   "id": "v11",
+   "de": "Weltraum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "(outer) space",
+   "level": "core",
+   "group": "Wissenschaft",
+   "example_video": {
+    "text": "Weil ich mich für den Weltraum interessiere",
+    "t": 328
+   },
+   "example_new": "Ich möchte in den Weltraum fliegen."
+  },
+  {
+   "id": "v12",
+   "de": "abwechslungsreich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "varied",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Abwechslungsreich, schön erzählt",
+    "t": 354
+   },
+   "example_new": "Der Job ist abwechslungsreich."
+  },
+  {
+   "id": "v13",
+   "de": "Handlung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Handlungen",
+   "en": "plot",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "Können Sie ein bisschen die Handlung beschreiben?",
+    "t": 388
+   },
+   "example_new": "Die Handlung ist spannend."
+  },
+  {
+   "id": "v14",
+   "de": "im Laufe",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in the course of",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "im Laufe des Films",
+    "t": 405
+   },
+   "example_new": "Im Laufe des Tages wird es wärmer."
+  },
+  {
+   "id": "v15",
+   "de": "Parallelwelt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Parallelwelten",
+   "en": "parallel world",
+   "level": "extra",
+   "group": "Medien",
+   "example_video": {
+    "text": "dass es da eine Parallelwelt gibt",
+    "t": 443
+   },
+   "example_new": "Der Roman spielt in einer Parallelwelt."
+  },
+  {
+   "id": "v16",
+   "de": "Opfer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Opfer",
+   "en": "victim",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass man irgendwie Opfer in einem System ist",
+    "t": 443
+   },
+   "example_new": "Er war Opfer eines Betrugs."
+  },
+  {
+   "id": "v17",
+   "de": "sich begeistern für",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to be enthusiastic about",
+   "level": "core",
+   "group": "Interessen",
+   "example_video": {
+    "text": "als ich mich nach dem Film als Kind für Bücher begeistert habe",
+    "t": 494
+   },
+   "example_new": "Sie begeistert sich für Musik.",
+   "forms": "begeistert sich – hat sich begeistert"
+  },
+  {
+   "id": "v18",
+   "de": "auf einer wahren Begebenheit basieren",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be based on a true story",
+   "level": "expression",
+   "group": "Medien",
+   "example_video": {
+    "text": "das auf einer wahren Begebenheit basiert",
+    "t": 547
+   },
+   "example_new": "Der Film basiert auf einer wahren Begebenheit."
+  },
+  {
+   "id": "v19",
+   "de": "Aussteiger",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aussteiger",
+   "en": "dropout (from society)",
+   "level": "extra",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Es geht um einen Aussteiger",
+    "t": 547
+   },
+   "example_new": "Er lebt als Aussteiger im Wald."
+  },
+  {
+   "id": "v20",
+   "de": "prägen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to shape",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Star Wars hat mich natürlich stark geprägt",
+    "t": 598
+   },
+   "example_new": "Die Kindheit prägt uns.",
+   "forms": "prägt – hat geprägt"
+  },
+  {
+   "id": "v21",
+   "de": "Gewinnstreben",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "pursuit of profit",
+   "level": "extra",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "die nicht mehr das Gewinnstreben als Hauptziel hat",
+    "t": 635
+   },
+   "example_new": "Gewinnstreben allein macht nicht glücklich."
+  },
+  {
+   "id": "v22",
+   "de": "thematisieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to address (a topic)",
+   "level": "extra",
+   "group": "Medien",
+   "example_video": {
+    "text": "Und da werden viele Sachen thematisiert",
+    "t": 663
+   },
+   "example_new": "Der Film thematisiert Rassismus.",
+   "forms": "thematisiert – hat thematisiert"
+  },
+  {
+   "id": "v23",
+   "de": "Einschränkung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Einschränkungen",
+   "en": "limitation",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "jemand mit so vielen Einschränkungen",
+    "t": 692
+   },
+   "example_new": "Er lebt mit körperlichen Einschränkungen."
+  },
+  {
+   "id": "v24",
+   "de": "fähig sein zu",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be capable of",
+   "level": "expression",
+   "group": "Charakter",
+   "example_video": {
+    "text": "wozu ist der Mensch fähig gewesen?",
+    "t": 720
+   },
+   "example_new": "Er ist zu allem fähig."
+  },
+  {
+   "id": "v25",
+   "de": "seiner Leidenschaft folgen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to follow one's passion",
+   "level": "expression",
+   "group": "Ziele",
+   "example_video": {
+    "text": "weil ich wegen dieses Films meiner Leidenschaft folge",
+    "t": 750
+   },
+   "example_new": "Folge deiner Leidenschaft!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Filme, die unser Leben geprägt haben",
+  "groups": [
+   {
+    "label": "Medien",
+    "items": [
+     "beeinflussen",
+     "unterhaltsam",
+     "spielen in",
+     "der Klassiker",
+     "die Hauptrolle",
+     "jemanden abholen",
+     "die Handlung",
+     "die Parallelwelt",
+     "auf einer wahren Begebenheit basieren",
+     "thematisieren"
+    ]
+   },
+   {
+    "label": "Glauben",
+    "items": [
+     "gläubig"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Wirtschaftskriminalität",
+     "das Opfer",
+     "der Aussteiger"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "das Erlebnis"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "hervorragend",
+     "abwechslungsreich"
+    ]
+   },
+   {
+    "label": "Wissenschaft",
+    "items": [
+     "der Weltraum"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "im Laufe"
+    ]
+   },
+   {
+    "label": "Interessen",
+    "items": [
+     "sich begeistern für"
+    ]
+   },
+   {
+    "label": "Persönlichkeit",
+    "items": [
+     "prägen"
+    ]
+   },
+   {
+    "label": "Wirtschaft",
+    "items": [
+     "das Gewinnstreben"
+    ]
+   },
+   {
+    "label": "Gesundheit",
+    "items": [
+     "die Einschränkung"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "fähig sein zu"
+    ]
+   },
+   {
+    "label": "Ziele",
+    "items": [
+     "seiner Leidenschaft folgen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Relativsätze: der, den, dem, die, denen",
+   "title_en": "Relative clauses for describing films",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 22)",
+   "explanation": "The relative pronoun takes its gender and number from the noun it refers to, but its CASE from its role in the relative clause. Accusative masculine: den; dative: dem (m./n.), der (f.), denen (plural). The verb goes to the end of the relative clause. Relative pronoun = gender/number of the noun, case = function in the relative clause (den = Akk., der = Nom., dem = Dat.).",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "feminin",
+     "neutral",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akkusativ",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Dativ",
+      "dem",
+      "der",
+      "dem",
+      "denen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist ein Film, den ich immer wieder schaue.",
+    "Es ist eine Serie, die in Berlin spielt.",
+    "Der Schauspieler, dem ich auf Instagram folge, spielt mit."
+   ],
+   "pitfall": "Don't use the nominative by default: der Mann, den ich kenne (Akkusativ – I know him), not *der ich kenne*. Dative plural is denen, not *den*: die Leute, mit denen ich spreche.",
+   "quick_check": [
+    {
+     "q": "Das ist der Zug, ___ ich jeden Tag nehme.",
+     "a": "den"
+    },
+    {
+     "q": "Die Kollegen, mit ___ ich pendle, sind nett.",
+     "a": "denen"
+    },
+    {
+     "q": "Die Reise, ___ wir gemacht haben, war toll.",
+     "a": "die"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Was war der letzte Film, den ich gesehen habe?",
+     "t": 58
+    },
+    {
+     "text": "Es geht um einen Mann, der das Herz einer Frau gewinnen will.",
+     "t": 405
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Über Filme sprechen",
+   "title_en": "Talking about films",
+   "level_note": null,
+   "explanation": "Useful phrases: Der Film spielt in … (is set in) / Es geht um … (it's about) / Der Film basiert auf einer wahren Begebenheit / In der Hauptrolle: … / Der Film hat mir (nicht) gefallen, weil … / Das Ende hat mich (nicht) abgeholt / Der Film hat mich geprägt / beeinflusst / Ich kann ihn immer wieder schauen.",
+   "table": {
+    "head": [
+     "Funktion",
+     "Redemittel"
+    ],
+    "rows": [
+     [
+      "Ort/Zeit",
+      "Der Film spielt in New York in den 60ern."
+     ],
+     [
+      "Inhalt",
+      "Es geht um einen Mann, der …"
+     ],
+     [
+      "Grundlage",
+      "Er basiert auf einer wahren Begebenheit."
+     ],
+     [
+      "Bewertung",
+      "Er war sehr unterhaltsam / hervorragend."
+     ],
+     [
+      "Wirkung",
+      "Der Film hat mich stark geprägt."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Der spielt in Ozeanien",
+     "t": 58
+    },
+    {
+     "text": "Es geht um einen Aussteiger",
+     "t": 547
+    }
+   ],
+   "examples_new": [
+    "Der Film spielt im Zweiten Weltkrieg.",
+    "Es geht um eine Familie, die auswandert.",
+    "Das Ende hat mich überrascht."
+   ],
+   "pitfall": "Note: 'Worum geht es?' (What is it about?) – answer with 'Es geht um + Akk.'",
+   "quick_check": [
+    {
+     "q": "What is it about?",
+     "a": "Worum geht es?"
+    },
+    {
+     "q": "It's set in Berlin.",
+     "a": "Der Film spielt in Berlin."
+    },
+    {
+     "q": "based on a true story",
+     "a": "basiert auf einer wahren Begebenheit"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Das R am Wortende",
+  "explanation": "At the end of a word and in -er the r is vocalised to a short [ɐ]: Lehrer [ˈleːrɐ], besser, mehr. A consonantal r is in the throat: Reise, Straße.",
+  "items": [
+   {
+    "de": "unterhaltsam",
+    "note": "UN-ter-halt-sam"
+   },
+   {
+    "de": "hervorragend",
+    "note": "her-VOR-ra-gend"
+   },
+   {
+    "de": "der Weltraum",
+    "note": "WELT-raum"
+   },
+   {
+    "de": "abwechslungsreich",
+    "note": "AB-wechs-lungs-reich"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Filmabend",
+   "context": "In der WG. / In a flat share.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Was schauen wir heute?"
+    },
+    {
+     "speaker": "Ole",
+     "text": "Wie wäre es mit „Forrest Gump“? Den kann ich immer wieder sehen."
+    },
+    {
+     "speaker": "Nina",
+     "text": "Worum geht es da noch mal?"
+    },
+    {
+     "speaker": "Ole",
+     "text": "Um einen Mann, der trotz vieler Einschränkungen Unglaubliches erlebt."
+    }
+   ]
+  },
+  {
+   "title": "Nach dem Kino",
+   "context": "Vor dem Kino. / Outside the cinema.",
+   "lines": [
+    {
+     "speaker": "Lea",
+     "text": "Wie fandest du den Film?"
+    },
+    {
+     "speaker": "Tim",
+     "text": "Unterhaltsam, aber das Ende hat mich nicht abgeholt."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Mich schon! Ich mag Filme mit einer Überraschung am Ende."
+    },
+    {
+     "speaker": "Tim",
+     "text": "Na ja, Geschmackssache."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "beeinflussen",
+     "to influence"
+    ],
+    [
+     "unterhaltsam",
+     "entertaining"
+    ],
+    [
+     "spielen in",
+     "to be set in"
+    ],
+    [
+     "Klassiker",
+     "classic"
+    ],
+    [
+     "gläubig",
+     "religious"
+    ],
+    [
+     "Wirtschaftskriminalität",
+     "white-collar crime"
+    ],
+    [
+     "Hauptrolle",
+     "leading role"
+    ],
+    [
+     "jemanden abholen",
+     "to engage sb (colloquial: to win sb over)"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „hervorragend“ in diesem Satz? „Den finde ich hervorragend.“",
+     "options": [
+      "to address (a topic)",
+      "to influence",
+      "excellent"
+     ],
+     "answer": 2,
+     "explain": "excellent",
+     "t": 315
+    },
+    {
+     "q": "Was bedeutet „Weltraum“ in diesem Satz? „Weil ich mich für den Weltraum interessiere“",
+     "options": [
+      "(outer) space",
+      "entertaining",
+      "experience"
+     ],
+     "answer": 0,
+     "explain": "(outer) space",
+     "t": 328
+    },
+    {
+     "q": "Was bedeutet „abwechslungsreich“ in diesem Satz? „Abwechslungsreich, schön erzählt“",
+     "options": [
+      "varied",
+      "in the course of",
+      "victim"
+     ],
+     "answer": 0,
+     "explain": "varied",
+     "t": 354
+    },
+    {
+     "q": "Was bedeutet „Handlung“ in diesem Satz? „Können Sie ein bisschen die Handlung beschreiben?“",
+     "options": [
+      "dropout (from society)",
+      "plot",
+      "to be capable of"
+     ],
+     "answer": 1,
+     "explain": "plot",
+     "t": 388
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Zuschauerin ist in Australien aufgewachsen.",
+     "answer": true,
+     "explain": "„… in Australien aufgewachsen …“",
+     "t": 6
+    },
+    {
+     "q": "Der Mann mit Star Wars hat den Film allein geschaut.",
+     "answer": false,
+     "explain": "„… mit ihr schauen …“",
+     "t": 159
+    },
+    {
+     "q": "Eine Frau hat „Matrix“ bestimmt schon 20-mal gesehen.",
+     "answer": true,
+     "explain": "„… schon 20-mal gesehen.“",
+     "t": 432
+    },
+    {
+     "q": "Der BWL-Student fand „The Wolf of Wall Street“ langweilig.",
+     "answer": false,
+     "explain": "„… den Film umso besser …“",
+     "t": 494
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "ob sie einen Film haben, der ihr Leben ___ hat",
+     "answers": [
+      "beeinflusst"
+     ],
+     "explain": "beeinflussen – to influence",
+     "t": 22
+    },
+    {
+     "q": "weil er sehr ___ war",
+     "answers": [
+      "unterhaltsam"
+     ],
+     "explain": "unterhaltsam – entertaining",
+     "t": 48
+    },
+    {
+     "q": "Der ___ in Ozeanien",
+     "answers": [
+      "spielt"
+     ],
+     "explain": "spielen in – to be set in",
+     "t": 58
+    },
+    {
+     "q": "___!",
+     "answers": [
+      "Klassiker"
+     ],
+     "explain": "Klassiker – classic",
+     "t": 95
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich bin jetzt nicht ___",
+     "answers": [
+      "gläubig"
+     ],
+     "explain": "gläubig – religious, believing",
+     "t": 124
+    },
+    {
+     "q": "Es geht um ___.",
+     "answers": [
+      "Wirtschaftskriminalität"
+     ],
+     "explain": "Wirtschaftskriminalität – white-collar crime",
+     "t": 137
+    },
+    {
+     "q": "mit Demi Moore in der ___",
+     "answers": [
+      "Hauptrolle"
+     ],
+     "explain": "Hauptrolle – leading role",
+     "t": 183
+    },
+    {
+     "q": "das war echt schon ein ___",
+     "answers": [
+      "Erlebnis"
+     ],
+     "explain": "Erlebnis – experience",
+     "t": 299
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Das Essen war ___. (hervorragend)",
+     "answers": [
+      "hervorragend"
+     ],
+     "explain": "hervorragend – excellent"
+    },
+    {
+     "q": "Ich möchte in den ___ fliegen. (Weltraum)",
+     "answers": [
+      "Weltraum"
+     ],
+     "explain": "Weltraum – (outer) space"
+    },
+    {
+     "q": "Der Job ist ___. (abwechslungsreich)",
+     "answers": [
+      "abwechslungsreich"
+     ],
+     "explain": "abwechslungsreich – varied"
+    },
+    {
+     "q": "Die ___ ist spannend. (Handlung)",
+     "answers": [
+      "Handlung"
+     ],
+     "explain": "Handlung – plot"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Kampfszenen sind",
+      "Und die",
+      "der Hammer."
+     ],
+     "answer": "Und die Kampfszenen sind der Hammer.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mir mehr",
+      "Weltraum mache.",
+      "Dass ich",
+      "Gedanken über den"
+     ],
+     "answer": "Dass ich mir mehr Gedanken über den Weltraum mache.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ich da",
+      "Das finde",
+      "auf lustige",
+      "Weise dargestellt."
+     ],
+     "answer": "Das finde ich da auf lustige Weise dargestellt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "kurz überlegen.",
+      "–",
+      "Boah, beeinflusst"
+     ],
+     "answer": "Boah, beeinflusst – kurz überlegen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Er lebt mit körperlichen ___.",
+     "options": [
+      "seiner",
+      "Einschränkungen",
+      "auf"
+     ],
+     "answer": 1,
+     "explain": "Einschränkung – limitation"
+    },
+    {
+     "q": "Der Film ___ Rassismus.",
+     "options": [
+      "prägen",
+      "Hauptrolle",
+      "thematisiert"
+     ],
+     "answer": 2,
+     "explain": "thematisieren – to address (a topic)"
+    },
+    {
+     "q": "___ allein macht nicht glücklich.",
+     "options": [
+      "Gewinnstreben",
+      "unterhaltsam",
+      "Wirtschaftskriminalität"
+     ],
+     "answer": 0,
+     "explain": "Gewinnstreben – pursuit of profit"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Stellen Sie einen Film vor, der Sie geprägt hat: Wo und wann spielt er? Worum geht es? Warum ist er für Sie wichtig?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Filme, die unser Leben geprägt haben"
+    }
+   ],
+   "model": "Ein Film, der mich stark geprägt hat, ist „Good Bye, Lenin!“. Er spielt 1989/90 in Ost-Berlin, kurz nach dem Fall der Mauer. Es geht um einen jungen Mann, dessen Mutter nach einem Herzinfarkt nichts von der Wende erfahren darf. Deshalb spielt er ihr vor, dass die DDR noch existiert. Der Film ist lustig und traurig zugleich. Er hat mein Interesse an deutscher Geschichte geweckt, und ich habe danach angefangen, Deutsch zu lernen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie eine Filmempfehlung im Kurs (1 Minute): Titel, Handlung ohne Spoiler, warum man ihn sehen sollte.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Der Film spielt in …",
+   "Es geht um …",
+   "Mir hat besonders gefallen, dass …",
+   "Der Film hat mich geprägt, weil …",
+   "Ich kann ihn immer wieder schauen."
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to influence“ auf Deutsch?",
+    "a": "beeinflussen"
+   },
+   {
+    "q": "Wie sagt man „entertaining“ auf Deutsch?",
+    "a": "unterhaltsam"
+   },
+   {
+    "q": "Wie sagt man „to be set in“ auf Deutsch?",
+    "a": "spielen in"
+   },
+   {
+    "q": "Wie sagt man „classic“ auf Deutsch?",
+    "a": "Klassiker"
+   },
+   {
+    "q": "Wie sagt man „religious, believing“ auf Deutsch?",
+    "a": "gläubig"
+   },
+   {
+    "q": "Wie sagt man „leading role“ auf Deutsch?",
+    "a": "Hauptrolle"
+   }
+  ],
+  "can_do": [
+   "I say what a film is about.",
+   "I review a film.",
+   "I describe a film's influence on me.",
+   "I use relative clauses to describe."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welchen Film haben Sie zuletzt gesehen?",
+   "Welchen Film schauen Sie immer wieder?",
+   "Welcher Film hat Sie geprägt?",
+   "Lieber Kino oder Streaming?"
+  ]
+ },
+ "culture_note": {
+  "title": "Kino in Deutschland",
+  "text": "Germany has a long film history – from silent classics like 'Metropolis' (1927) to international successes such as 'Das Leben der Anderen' (Oscar 2007) and 'Im Westen nichts Neues' (Oscar 2023). The Berlinale in February is one of the world's most important film festivals. Most foreign films in German cinemas are dubbed ('synchronisiert'); if you want the original version, look for 'OV' (Originalversion) or 'OmU' (original with German subtitles) – both are great for language learners too."
+ }
+}

@@ -8620,5 +8620,60 @@
    }
   ],
   "first_ep": 174
+ },
+ "filme_beschreiben": {
+  "title_de": "Über Filme sprechen",
+  "title_en": "Talking about films",
+  "level_note": null,
+  "explanation": "Useful phrases: Der Film spielt in … (is set in) / Es geht um … (it's about) / Der Film basiert auf einer wahren Begebenheit / In der Hauptrolle: … / Der Film hat mir (nicht) gefallen, weil … / Das Ende hat mich (nicht) abgeholt / Der Film hat mich geprägt / beeinflusst / Ich kann ihn immer wieder schauen.",
+  "table": {
+   "head": [
+    "Funktion",
+    "Redemittel"
+   ],
+   "rows": [
+    [
+     "Ort/Zeit",
+     "Der Film spielt in New York in den 60ern."
+    ],
+    [
+     "Inhalt",
+     "Es geht um einen Mann, der …"
+    ],
+    [
+     "Grundlage",
+     "Er basiert auf einer wahren Begebenheit."
+    ],
+    [
+     "Bewertung",
+     "Er war sehr unterhaltsam / hervorragend."
+    ],
+    [
+     "Wirkung",
+     "Der Film hat mich stark geprägt."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Film spielt im Zweiten Weltkrieg.",
+   "Es geht um eine Familie, die auswandert.",
+   "Das Ende hat mich überrascht."
+  ],
+  "pitfall": "Note: 'Worum geht es?' (What is it about?) – answer with 'Es geht um + Akk.'",
+  "quick_check": [
+   {
+    "q": "What is it about?",
+    "a": "Worum geht es?"
+   },
+   {
+    "q": "It's set in Berlin.",
+    "a": "Der Film spielt in Berlin."
+   },
+   {
+    "q": "based on a true story",
+    "a": "basiert auf einer wahren Begebenheit"
+   }
+  ],
+  "first_ep": 177
  }
 }
