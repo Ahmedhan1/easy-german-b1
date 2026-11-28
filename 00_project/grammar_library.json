@@ -7593,5 +7593,60 @@
    }
   ],
   "first_ep": 143
+ },
+ "tekamolo": {
+  "title_de": "Die Te-ka-mo-lo-Regel",
+  "title_en": "The TeKaMoLo rule: word order of adverbials",
+  "level_note": null,
+  "explanation": "In the middle of a German sentence, adverbial information usually comes in this order: temporal (wann? – gerade, seit gestern, jetzt) – kausal (warum? – aufgrund …, wegen …) – modal (wie? – schnell, mit komischen Tanzbewegungen) – lokal (wo? wohin? – in der Küche). The information starts directly after the conjugated verb; if there is a second verb part (infinitive, participle, separable prefix), it stays at the end. To emphasise something, one adverbial can move to position 1 – then the verb follows directly (Zu Hause bin ich.).",
+  "table": {
+   "head": [
+    "Te",
+    "Ka",
+    "Mo",
+    "Lo"
+   ],
+   "rows": [
+    [
+     "temporal: wann?",
+     "kausal: warum?",
+     "modal: wie?",
+     "lokal: wo?"
+    ],
+    [
+     "gerade",
+     "aufgrund seiner TikTok-Leidenschaft",
+     "mit komischen Tanzbewegungen",
+     "bei uns in der Küche"
+    ],
+    [
+     "jetzt",
+     "wegen der vielen Klicks",
+     "schnell",
+     "am Laptop"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich fahre morgen wegen der Arbeit mit dem Zug nach Hamburg.",
+   "Sie hat gestern aus Neugier heimlich in der Küche probiert.",
+   "Wegen des Regens bleiben wir heute zu Hause."
+  ],
+  "pitfall": "TeKaMoLo is a guideline, not a law: pronouns and emphasis can change the order. But Zeit before Ort is almost always right.",
+  "quick_check": [
+   {
+    "q": "Ordne: in der Küche / heute / schnell → Ich koche …",
+    "a": "Ich koche heute schnell in der Küche."
+   },
+   {
+    "q": "Wofür steht „ka“?",
+    "a": "kausal – warum?"
+   },
+   {
+    "q": "Was steht ganz am Ende?",
+    "a": "das lokale Element (vor dem 2. Verbteil)"
+   }
+  ],
+  "first_ep": 144
  }
 }
