@@ -1,0 +1,1777 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 217,
+ "video_id": "-4o4S6M6QcE",
+ "video_title": "An Apprenticeship in Germany | Easy German",
+ "duration_s": 1255,
+ "title_de": "Eine Ausbildung in Deutschland",
+ "title_en": "An apprenticeship in Germany",
+ "hook": "Every year, thousands of young people come to Germany to do an apprenticeship. In Nuremberg, Cari visits three of them – from Kosovo, Kyrgyzstan and Ukraine – at their companies and vocational school, and talks to the Chamber of Commerce (IHK) about how the dual training system works and how to find a place.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erkläre das duale Ausbildungssystem.",
+   "en": "I explain the dual training system."
+  },
+  {
+   "de": "Ich spreche über Berufswünsche und Karrierewege.",
+   "en": "I talk about career wishes and paths."
+  },
+  {
+   "de": "Ich verstehe Wörter rund um Ausbildung und Beruf.",
+   "en": "I understand vocabulary about training and jobs."
+  },
+  {
+   "de": "Ich benutze das Passiv in Beschreibungen.",
+   "en": "I use the passive in descriptions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "erklären",
+   "über Pläne sprechen",
+   "Informationen erfragen"
+  ],
+  "wortschatz": [
+   "Arbeit",
+   "Ausbildung",
+   "Organisation"
+  ],
+  "grammatik": [
+   "Nomen-Verb-Verbindungen",
+   "Passiv mit Präposition „von“"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Das duale System",
+  "film": "An Apprenticeship in Germany"
+ },
+ "meet_episode": {
+  "intro": "A documentary episode: Cari visits three international apprentices in Nuremberg and talks to the IHK, an HR manager and a school principal.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "IHK-Ausbildungsleiter",
+    "role": "Chamber of Commerce"
+   },
+   {
+    "name": "Bewerberin (Kosovo)",
+    "role": "future apprentice"
+   },
+   {
+    "name": "Personalleiterin",
+    "role": "HR manager"
+   },
+   {
+    "name": "Azubi (Kirgisistan)",
+    "role": "hotel apprentice"
+   },
+   {
+    "name": "Schulleiterin",
+    "role": "vocational school"
+   },
+   {
+    "name": "Elektroniker (Ukraine)",
+    "role": "just qualified"
+   }
+  ],
+  "format": "Documentary with interviews.",
+  "before_watch": [
+   "Do you know what an apprenticeship is?",
+   "Is vocational training popular in your country?",
+   "Would you like to work in Germany?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What does 'dual' mean in 'duale Ausbildung'?",
+     "options": [
+      "Two places of learning: company and school",
+      "Two languages",
+      "Two jobs"
+     ],
+     "answer": 0,
+     "t": 129
+    },
+    {
+     "q": "Is there an age limit?",
+     "options": [
+      "No, there have even been apprentices over 40",
+      "Yes, 25",
+      "Yes, 18"
+     ],
+     "answer": 0,
+     "t": 155
+    },
+    {
+     "q": "How long does an apprenticeship take?",
+     "options": [
+      "Two to three and a half years",
+      "Five years",
+      "Six months"
+     ],
+     "answer": 0,
+     "t": 215
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Which sector is especially interested in foreign apprentices?",
+     "options": [
+      "Hotels and gastronomy",
+      "Banks",
+      "Schools"
+     ],
+     "answer": 0,
+     "t": 235
+    },
+    {
+     "q": "How did the young woman from Kosovo find the company?",
+     "options": [
+      "Through her brother",
+      "Online",
+      "At a job fair"
+     ],
+     "answer": 0,
+     "t": 324
+    },
+    {
+     "q": "What matters most to the HR manager?",
+     "options": [
+      "Motivation",
+      "Perfect German",
+      "Experience"
+     ],
+     "answer": 0,
+     "t": 442
+    },
+    {
+     "q": "With which German level did the hotel apprentice start?",
+     "options": [
+      "B1",
+      "A1",
+      "C1"
+     ],
+     "answer": 0,
+     "t": 875
+    },
+    {
+     "q": "How many apprenticeship professions are there?",
+     "options": [
+      "About 300",
+      "About 20,000",
+      "About 50"
+     ],
+     "answer": 0,
+     "t": 1135
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 2,
+   "speaker": "Cari",
+   "text": "Eine neue Sprache, ein neuer Beruf und ein neues Land. Jedes Jahr kommen Tausende junge Menschen aus aller Welt nach Deutschland, um hier eine Ausbildung zu machen. Wir begleiten heute drei von ihnen. Alle drei machen gerade in Nürnberg eine duale Berufsausbildung. Sie lernen ganz unterschiedliche Berufe, aber sie vereint ein Ziel: die Hoffnung auf ein neues Leben mit einem neuen Beruf in Deutschland.",
+   "flag": "unclear",
+   "note": "Apprentices' names omitted throughout"
+  },
+  {
+   "id": "s002",
+   "t": 36,
+   "speaker": "Cari",
+   "text": "In Deutschland gibt es die sogenannte duale Berufsausbildung. Das heißt, man geht in eine Schule, arbeitet aber gleichzeitig in einem Betrieb und erlernt so einen Beruf. Wir besuchen die Azubis, also Auszubildenden, in ihren Betrieben und in ihrer Berufsschule, und wir sprechen mit der IHK, die in diesem Ausbildungssystem eine zentrale Rolle spielt. Gemeinsam wollen wir herausfinden, warum diese duale Berufsausbildung auch für Menschen aus dem Ausland eine tolle Chance ist, eine Karriere in Deutschland zu starten. Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 88,
+   "speaker": "Cari",
+   "text": "Die erste Station ist die IHK Nürnberg für Mittelfranken. IHK steht für Industrie- und Handelskammer. Es gibt diese Institutionen überall in Deutschland. Die IHK vertritt die Unternehmen einer Region und ist eine wichtige Institution für die duale Berufsausbildung. Sie berät und unterstützt Ausbildungsbetriebe, achtet auf die Qualität der Ausbildung und organisiert die Prüfungen der Auszubildenden."
+  },
+  {
+   "id": "s004",
+   "t": 126,
+   "speaker": "Cari",
+   "text": "Was ist eigentlich eine duale Berufsausbildung?"
+  },
+  {
+   "id": "s005",
+   "t": 129,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "Das „dual“ steht für zwei Lernorte: einmal den Betrieb und die Berufsschule. Die Jugendlichen schließen mit einem Ausbildungsbetrieb einen Ausbildungsvertrag ab, arbeiten dann praktisch im Betrieb mit, gehen aber parallel in die Berufsschule, wo die Theorie vermittelt wird, die sie dann gleich in der Praxis im Betrieb anwenden können.",
+   "flag": "unclear",
+   "note": "Name of the official omitted; role given"
+  },
+  {
+   "id": "s006",
+   "t": 149,
+   "speaker": "Cari",
+   "text": "Du hast jetzt „Jugendliche“ gesagt. Wie alt muss man denn sein?"
+  },
+  {
+   "id": "s007",
+   "t": 155,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "In der Regel fängt man in Deutschland nach der Mittelschule an, nach der neunten Klasse, da ist man 15 Jahre alt. Aber es gibt auch Abiturienten oder Ältere. Im Prinzip gibt es keine Altersbeschränkung. Wir hatten auch schon Azubis, die 40 Jahre und älter waren."
+  },
+  {
+   "id": "s008",
+   "t": 170,
+   "speaker": "Cari",
+   "text": "Und wie ist das mit der gesellschaftlichen Akzeptanz dieser dualen Ausbildung, zum Beispiel im Vergleich zu einem Studium?"
+  },
+  {
+   "id": "s009",
+   "t": 178,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "In der Theorie sind beide Bildungswege vergleichbar. Ich kann nach der dualen Ausbildung mit dem Bachelor Professional und dem Master Professional weitermachen. Dann habe ich das gleiche Qualifikationsniveau, wie wenn ich an der Hochschule studiert hätte. In der Praxis meinen viele, der Königsweg sei das Studium. Aber Untersuchungen zeigen, dass ich mit einer dualen Ausbildung, wenn ich mich danach entsprechend weiterqualifiziere, genauso viel verdienen und genauso aufsteigen kann wie mit einem Studium."
+  },
+  {
+   "id": "s010",
+   "t": 207,
+   "speaker": "Cari",
+   "text": "Das ist also vielleicht manchmal ein Missverständnis, dass man denkt: Wenn ich viel verdienen und Karriere machen will, brauche ich ein Studium."
+  },
+  {
+   "id": "s011",
+   "t": 215,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "Genau. Ich darf halt nach der Ausbildung, die zwei bis dreieinhalb Jahre dauert, nicht aufhören, sondern muss mich weiterqualifizieren. Ein Studium dauert ja auch länger als drei Jahre."
+  },
+  {
+   "id": "s012",
+   "t": 227,
+   "speaker": "Cari",
+   "text": "Wie groß ist denn das Interesse von deutschen Unternehmen an Menschen aus dem Ausland, die hier eine Ausbildung machen?"
+  },
+  {
+   "id": "s013",
+   "t": 235,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "Es ist je nach Branche unterschiedlich, aber zum Beispiel in der Hotellerie und Gastronomie besonders groß. Dazu kommt, dass es einen Mangel an Auszubildenden gibt. Wir haben jedes Jahr viele unbesetzte Ausbildungsplätze, und da sind die Betriebe dankbar, wenn Jugendliche aus dem Ausland hierherkommen, die Ausbildung machen und danach auch bleiben."
+  },
+  {
+   "id": "s014",
+   "t": 263,
+   "speaker": "Cari",
+   "text": "Einer dieser Betriebe, die Interesse an mehr Auszubildenden haben, stellt unter anderem Stifte und Kosmetik her. Eine junge Frau aus dem Kosovo möchte hier im nächsten Jahr eine Ausbildung zur Maschinen- und Anlagenführerin beginnen. Warum interessierst du dich für eine Ausbildung in Deutschland?",
+   "flag": "unclear",
+   "note": "Company name generalised"
+  },
+  {
+   "id": "s015",
+   "t": 288,
+   "speaker": "Bewerberin (Kosovo)",
+   "text": "In Deutschland gibt es ganz, ganz viele Möglichkeiten, eine Ausbildung abzuschließen. Man kann während der Ausbildungszeit ganz viel lernen und später auch ganz viel verdienen."
+  },
+  {
+   "id": "s016",
+   "t": 319,
+   "speaker": "Cari",
+   "text": "Wie bist du darauf gekommen, hier zu arbeiten und diesen Beruf zu wählen?"
+  },
+  {
+   "id": "s017",
+   "t": 324,
+   "speaker": "Bewerberin (Kosovo)",
+   "text": "Als Allererstes hat es mit meinem Bruder angefangen. Er hat vor ein paar Monaten angefangen, hier zu arbeiten, und hat dann über die Firma geredet und erzählt, wie es mit den Maschinen und mit den Leuten läuft. Ich fand das wirklich ganz gut und wollte das erst mal ausprobieren, weil so etwas auch neu für mich war. Jetzt habe ich mir überlegt, dass ich in Zukunft eine Ausbildung mache.",
+   "flag": "unclear",
+   "note": "Learner German, lightly smoothed"
+  },
+  {
+   "id": "s018",
+   "t": 365,
+   "speaker": "Cari",
+   "text": "Die Ausbildung zur Maschinen- und Anlagenführerin dauert zwei Jahre und hat einen technischen Fokus. In der Ausbildung lernt man, wie man große Maschinen in Industriebetrieben bedient, wartet und kontrolliert. Mit der Personalleiterin möchte ich darüber sprechen, warum die Firma ein großes Interesse an Auszubildenden aus dem Ausland hat."
+  },
+  {
+   "id": "s019",
+   "t": 405,
+   "speaker": "Personalleiterin",
+   "text": "Wir haben sehr großes Interesse daran, Auszubildende oder Mitarbeiter aus dem Ausland zu finden, einfach auch, weil wir ihnen den Start in Deutschland erleichtern und ihnen die Möglichkeit geben wollen, die Ausbildung bei uns zu machen. Wir haben sehr viele Mitarbeiter, die ihre Familienmitglieder oder Freunde mit ins Unternehmen bringen, und da herrscht dann eine gute Atmosphäre und ein schönes Miteinander, wovon wir natürlich auch profitieren."
+  },
+  {
+   "id": "s020",
+   "t": 430,
+   "speaker": "Cari",
+   "text": "Was sind denn die Erwartungen, die Sie an Auszubildende haben, die aus dem Ausland zu Ihnen kommen?"
+  },
+  {
+   "id": "s021",
+   "t": 442,
+   "speaker": "Personalleiterin",
+   "text": "Unsere Erwartung ist eigentlich, dass die Leute motiviert sind. Das ist das höchste Ziel für uns: dass sie den Willen haben, bei uns einzusteigen und etwas zu lernen. Ich sage immer: Die Motivation muss da sein, den Rest kann man lernen."
+  },
+  {
+   "id": "s022",
+   "t": 495,
+   "speaker": "Cari",
+   "text": "Die nächste Station ist ein Hotel im Norden von Nürnberg. Hier macht eine junge Frau aus Kirgisistan seit über einem Jahr eine Ausbildung zur Hotelfachfrau. Vier Tage in der Woche arbeitet sie im Hotel mit, an einem Tag pro Woche geht sie in die Berufsschule. Woher kommst du, und warum hast du dich entschieden, eine Ausbildung in Deutschland zu machen?",
+   "flag": "unclear",
+   "note": "Hotel name omitted"
+  },
+  {
+   "id": "s023",
+   "t": 519,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Ich komme aus Kirgisistan, und seit einem Jahr wohne ich in Deutschland. Ich wollte nicht nur Deutsch lernen, sondern etwas für meine Zukunft machen. Ich finde, eine Ausbildung war die beste Möglichkeit, gleichzeitig praktische Erfahrung zu sammeln und etwas Neues zu lernen."
+  },
+  {
+   "id": "s024",
+   "t": 542,
+   "speaker": "Cari",
+   "text": "Und wieso hast du dich für den Ausbildungsberuf Hotelfachfrau entschieden?"
+  },
+  {
+   "id": "s025",
+   "t": 548,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Ich arbeite sehr gern praktisch, und ich finde diese Arbeit sehr abwechslungsreich. Man kann etwas Neues lernen, zum Beispiel an der Rezeption, man kommuniziert mit den Gästen und natürlich mit den Kollegen. Das macht mir eigentlich Spaß."
+  },
+  {
+   "id": "s026",
+   "t": 563,
+   "speaker": "Cari",
+   "text": "Was war für dich neu oder überraschend an diesem dualen System?"
+  },
+  {
+   "id": "s027",
+   "t": 572,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Ich fand es interessant, wie Schule und Betrieb zusammenpassen. In der Schule lernt man die Theorie und im Betrieb gleichzeitig die Praxis."
+  },
+  {
+   "id": "s028",
+   "t": 589,
+   "speaker": "Cari",
+   "text": "Das ist das Besondere an der dualen Berufsausbildung in Deutschland: Man lernt Theorie und Praxis gleichzeitig. Während man im Studium oft jahrelang nur Theorie lernt, können sich in der dualen Ausbildung Theorie und Praxis direkt aufeinander beziehen. Im Hotel sammelt sie praktische Erfahrung, vom Empfang der Gäste bis zum Service. In der Berufsschule lernt sie die Theorie dahinter, zum Beispiel Buchhaltung, Einkauf und die Organisation eines Hotels."
+  },
+  {
+   "id": "s029",
+   "t": 624,
+   "speaker": "Cari",
+   "text": "Von der Schulleiterin der Berufsschule möchte ich wissen, worauf sich Azubis aus dem Ausland einstellen müssen. Wie funktioniert die duale Berufsausbildung im Alltag?"
+  },
+  {
+   "id": "s030",
+   "t": 656,
+   "speaker": "Schulleiterin",
+   "text": "Es gibt zwei Organisationsformen der Berufsschule. Wir machen Einzeltagesunterricht. Das heißt, die Schülerin kommt einmal in der Woche für neun Unterrichtsstunden an die Schule, ansonsten ist sie im Betrieb. Die andere Organisationsform ist der Blockunterricht. Da sind die Schüler zwei oder drei Wochen komplett an der Schule und die restlichen Wochen im Betrieb."
+  },
+  {
+   "id": "s031",
+   "t": 682,
+   "speaker": "Schulleiterin",
+   "text": "Natürlich lernt man auch im Betrieb theoretische Inhalte und an der Berufsschule praktische Inhalte. Wir haben eine praktische Abschlussprüfung. Das heißt, man muss in der Abschlussprüfung wirklich eine betriebliche Handlungssituation lösen, zum Beispiel eine Aufgabe an der Rezeption. Da ist es natürlich gut, wenn sich beides ergänzt."
+  },
+  {
+   "id": "s032",
+   "t": 719,
+   "speaker": "Cari",
+   "text": "Welche Rolle spielt die Sprache im Unterricht? Man muss ja schon ein bisschen Deutsch können, um überhaupt mit einer Berufsausbildung anzufangen. Was ist, wenn man merkt: Ich komme nicht ganz mit?"
+  },
+  {
+   "id": "s033",
+   "t": 739,
+   "speaker": "Schulleiterin",
+   "text": "Das ist tatsächlich immer wieder ein Thema, dass junge Leute aus dem Ausland merken, dass ihre sprachlichen Möglichkeiten doch eingeschränkt sind. Wir bieten seit einiger Zeit sogenannte Berufssprachkurse an, die nach dem Unterricht stattfinden. Es gibt aber auch vielfältige andere Möglichkeiten, zusätzlich zur betrieblichen Praxis Deutschkurse zu besuchen. Das raten wir immer, damit die Deutschkenntnisse so gut werden, dass man die Abschlussprüfung bestehen kann.",
+   "flag": "unclear",
+   "note": "Ministry name omitted"
+  },
+  {
+   "id": "s034",
+   "t": 785,
+   "speaker": "Gast",
+   "text": "Guten Morgen. Ich hätte bei Ihnen ein Zimmer reserviert."
+  },
+  {
+   "id": "s035",
+   "t": 789,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Können Sie bitte das hier ausfüllen? Danke schön. So, Ihr Zimmer ist die 120. Bitte schön. Einfach geradeaus und mit dem Aufzug hoch, in den zweiten Stock.",
+   "flag": "unclear",
+   "note": "Guest's name omitted"
+  },
+  {
+   "id": "s036",
+   "t": 806,
+   "speaker": "Cari",
+   "text": "Wie hast du Deutsch gelernt?"
+  },
+  {
+   "id": "s037",
+   "t": 811,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "In Kirgisistan habe ich vier Monate gelernt, und als ich nach Deutschland gekommen bin, habe ich zuerst auch einen Sprachkurs besucht. Danach habe ich meine Ausbildung angefangen."
+  },
+  {
+   "id": "s038",
+   "t": 823,
+   "speaker": "Cari",
+   "text": "Und wie lange lernst du schon Deutsch?"
+  },
+  {
+   "id": "s039",
+   "t": 826,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Schon seit fast zwei Jahren."
+  },
+  {
+   "id": "s040",
+   "t": 828,
+   "speaker": "Cari",
+   "text": "Wow. Dein Deutsch ist super."
+  },
+  {
+   "id": "s041",
+   "t": 831,
+   "speaker": "Cari",
+   "text": "Welche Rolle spielt Deutsch in der Ausbildung? Ist es manchmal eine Hürde, dass du nicht muttersprachlich sprichst, oder ist die Ausbildung sogar hilfreich zum Deutschlernen?"
+  },
+  {
+   "id": "s042",
+   "t": 845,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Ich finde, Deutsch ist sehr wichtig, besonders weil man im Betrieb und in der Schule mit den Kollegen sprechen muss. Am Anfang habe ich nicht alles verstanden oder wusste einfach nicht, wie ich etwas erklären soll. Aber mit der Zeit ist alles leichter geworden, und ich fühle mich schon viel sicherer."
+  },
+  {
+   "id": "s043",
+   "t": 869,
+   "speaker": "Cari",
+   "text": "Welches Sprachniveau hattest du, als du angefangen hast?"
+  },
+  {
+   "id": "s044",
+   "t": 875,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Ich habe die Ausbildung mit B1 angefangen."
+  },
+  {
+   "id": "s045",
+   "t": 878,
+   "speaker": "Cari",
+   "text": "Lernst du jetzt noch Deutsch während der Ausbildung, oder vor allem durch die Arbeit?"
+  },
+  {
+   "id": "s046",
+   "t": 885,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "Meistens durch die Arbeit und in der Schule. Ich benutze im Alltag jeden Tag neue Wörter und lerne einfach jeden Tag.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s047",
+   "t": 897,
+   "speaker": "Cari",
+   "text": "Was ist passiert, wenn du etwas nicht verstanden hast? Haben die Leute dir geholfen?"
+  },
+  {
+   "id": "s048",
+   "t": 907,
+   "speaker": "Azubi (Kirgisistan)",
+   "text": "In der Schule habe ich eine Freundin, die mir wirklich sehr geholfen hat, wenn ich nicht wusste, wie ich etwas erklären soll. Sie erklärt wirklich sehr gut und versucht immer, es mir ein bisschen langsamer zu erklären. Die Fachbegriffe in der Schule waren zum Beispiel neu für mich. Im Unterricht übersetzen wir leider nicht, sondern ich übersetze zu Hause.",
+   "flag": "unclear",
+   "note": "Friend's name omitted"
+  },
+  {
+   "id": "s049",
+   "t": 938,
+   "speaker": "Cari",
+   "text": "Die letzte Station unserer Reise führt uns zu einem großen Industrieunternehmen. Hier hat ein junger Mann aus der Ukraine gerade seine Ausbildung zum Elektroniker für Geräte und Systeme abgeschlossen. Er lebt seit vier Jahren in Deutschland. Deutsch ist nicht deine Muttersprache. Wie war es für dich, auf Deutsch eine Ausbildung zu machen?",
+   "flag": "unclear",
+   "note": "Company name generalised"
+  },
+  {
+   "id": "s050",
+   "t": 1038,
+   "speaker": "Elektroniker (Ukraine)",
+   "text": "Manchmal ist es kompliziert, aber es ist lernbar. Für Leute, die eine neue Sprache lernen, ist das ganz normal. Was man in der Schule lernt, ist das eine, und der Umgang mit den Menschen ist etwas anderes.",
+   "flag": "unclear",
+   "note": "Learner German, smoothed"
+  },
+  {
+   "id": "s051",
+   "t": 1059,
+   "speaker": "Cari",
+   "text": "Du hast jetzt gerade deine Prüfung bestanden und deine Ausbildung abgeschlossen. Was ist für dich der nächste Schritt? Was ist dein Traum für die Zukunft?"
+  },
+  {
+   "id": "s052",
+   "t": 1073,
+   "speaker": "Elektroniker (Ukraine)",
+   "text": "Ich bin sehr froh, dass ich meine Ausbildung abgeschlossen habe. Ich träume davon, Techniker zu werden, weil ich ein bisschen aufsteigen möchte. Ich möchte gerne im Bereich Labor arbeiten, also etwas entwickeln, testen, programmieren und so weiter, zusammen mit den Ingenieuren.",
+   "flag": "unclear",
+   "note": "Learner German, smoothed"
+  },
+  {
+   "id": "s053",
+   "t": 1099,
+   "speaker": "Cari",
+   "text": "Das heißt, du wirst dich nach der Ausbildung weiterbilden."
+  },
+  {
+   "id": "s054",
+   "t": 1103,
+   "speaker": "Elektroniker (Ukraine)",
+   "text": "Genau."
+  },
+  {
+   "id": "s055",
+   "t": 1105,
+   "speaker": "Cari",
+   "text": "Alle drei haben ganz unterschiedliche Ausbildungsberufe gewählt, und jeder verbindet mit seinem Berufswunsch eigene Träume. Doch den richtigen Weg für sich selbst zu finden, ist am Anfang vielleicht gar nicht so einfach. Wenn ich im Ausland bin und denke: Wow, ich möchte auch gerne eine Berufsausbildung in Deutschland machen, wie fange ich an? Woher weiß ich, welche Ausbildungsberufe es gibt?"
+  },
+  {
+   "id": "s056",
+   "t": 1135,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "Es gibt ungefähr 300 Ausbildungsberufe in Deutschland. Das klingt erst einmal viel, aber wenn man bedenkt, dass es über 20.000 Studiengänge gibt, relativiert sich das schon ein bisschen. Über die Bundesagentur für Arbeit und die IHKs gibt es Tests, bei denen man sich selbst testen kann, teilweise in vereinfachter Sprache. Auch wenn ich noch keine so guten Deutschkenntnisse habe, kann ich mich herantasten, wo meine Fähigkeiten und Interessen liegen, und den passenden Beruf finden."
+  },
+  {
+   "id": "s057",
+   "t": 1169,
+   "speaker": "IHK-Ausbildungsleiter",
+   "text": "Dabei gibt es auch immer ähnliche Berufe, zum Beispiel im Einzelhandel den Kaufmann und den Verkäufer. Man sollte sich also nicht auf einen Beruf fixieren. Und dann gibt es Lehrstellenbörsen der Bundesagentur und der IHK, auf denen ich schauen kann, welche Betriebe momentan Auszubildende suchen. Ich gebe eine Postleitzahl ein, zum Beispiel von Nürnberg, einen Umkreis von 50 oder 100 Kilometern und den Beruf, und dann werden mir alle freien Ausbildungsplätze angezeigt. Das wäre der erste Schritt."
+  },
+  {
+   "id": "s058",
+   "t": 1169,
+   "speaker": "Cari",
+   "text": "Wenn ihr Fragen zur Ausbildung in Deutschland habt, stellt sie uns gerne hier in den Kommentaren. Wir versuchen, sie zu beantworten. Vielen Dank fürs Zusehen und bis zum nächsten Mal!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 456,
+   "asr": "Download offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:36–08:12) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 950,
+   "asr": "Membership offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (15:50–16:45) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 1225,
+   "asr": "Download plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (20:25–20:55) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Documentary about the dual vocational training system in Nuremberg. Apprentices, officials and companies are not named; roles and countries of origin are given instead. Learner German is lightly smoothed (marked); plugs are omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 10,
+   "asr": "amina, wladeslav und agnes",
+   "edited": "drei von ihnen",
+   "reason": "Private names omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 118,
+   "asr": "stefan kastner",
+   "edited": "IHK-Ausbildungsleiter",
+   "reason": "Name omitted; role given",
+   "confidence": "high"
+  },
+  {
+   "t": 126,
+   "asr": "landarte",
+   "edited": "Lernorte",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 263,
+   "asr": "ratioplast",
+   "edited": "(company)",
+   "reason": "Company name generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 380,
+   "asr": "corina kurzius",
+   "edited": "Personalleiterin",
+   "reason": "Name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 410,
+   "asr": "den staat",
+   "edited": "den Start",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 484,
+   "asr": "hotel avena",
+   "edited": "ein Hotel",
+   "reason": "Name generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 623,
+   "asr": "andrea rot",
+   "edited": "Schulleiterin",
+   "reason": "Name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 667,
+   "asr": "blogunterricht",
+   "edited": "Blockunterricht",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 1012,
+   "asr": "chefler",
+   "edited": "(company)",
+   "reason": "Company name generalised",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Ausbildung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausbildungen",
+   "en": "vocational training, apprenticeship",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "um hier eine Ausbildung zu machen",
+    "t": 2
+   },
+   "example_new": "Sie macht eine Ausbildung zur Köchin."
+  },
+  {
+   "id": "v02",
+   "de": "Betrieb",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Betriebe",
+   "en": "company, workplace",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "arbeitet aber gleichzeitig in einem Betrieb",
+    "t": 36
+   },
+   "example_new": "Der Betrieb hat 50 Mitarbeiter."
+  },
+  {
+   "id": "v03",
+   "de": "Azubi",
+   "pos": "Nomen",
+   "article": "der/die",
+   "plural": "die Azubis",
+   "en": "apprentice (short for Auszubildende/r)",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Die Azubis, also Auszubildenden",
+    "t": 36
+   },
+   "example_new": "Unsere Azubis sind sehr motiviert."
+  },
+  {
+   "id": "v04",
+   "de": "Berufsschule",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Berufsschulen",
+   "en": "vocational school",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "in ihrer Berufsschule",
+    "t": 36
+   },
+   "example_new": "Einmal pro Woche gehe ich in die Berufsschule."
+  },
+  {
+   "id": "v05",
+   "de": "vertreten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to represent",
+   "level": "core",
+   "group": "Organisation",
+   "example_video": {
+    "text": "Die IHK vertritt die Unternehmen einer Region",
+    "t": 88
+   },
+   "example_new": "Der Anwalt vertritt seinen Mandanten.",
+   "forms": "vertritt – hat vertreten"
+  },
+  {
+   "id": "v06",
+   "de": "beraten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to advise",
+   "level": "core",
+   "group": "Organisation",
+   "example_video": {
+    "text": "Sie berät und unterstützt Ausbildungsbetriebe",
+    "t": 88
+   },
+   "example_new": "Die Ärztin berät mich gut.",
+   "forms": "berät – hat beraten"
+  },
+  {
+   "id": "v07",
+   "de": "Ausbildungsvertrag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ausbildungsverträge",
+   "en": "training contract",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "einen Ausbildungsvertrag ab",
+    "t": 129
+   },
+   "example_new": "Ich habe meinen Ausbildungsvertrag unterschrieben."
+  },
+  {
+   "id": "v08",
+   "de": "vermitteln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to impart, to convey",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "wo die Theorie vermittelt wird",
+    "t": 129
+   },
+   "example_new": "Die Lehrerin vermittelt viel Wissen.",
+   "forms": "vermittelt – hat vermittelt"
+  },
+  {
+   "id": "v09",
+   "de": "Altersbeschränkung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Altersbeschränkungen",
+   "en": "age limit",
+   "level": "extra",
+   "group": "Regeln",
+   "example_video": {
+    "text": "gibt es keine Altersbeschränkung",
+    "t": 155
+   },
+   "example_new": "Für den Kurs gibt es keine Altersbeschränkung."
+  },
+  {
+   "id": "v10",
+   "de": "Bildungsweg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bildungswege",
+   "en": "educational path",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "beide Bildungswege vergleichbar",
+    "t": 178
+   },
+   "example_new": "Es gibt viele Bildungswege."
+  },
+  {
+   "id": "v11",
+   "de": "aufsteigen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be promoted, to rise",
+   "level": "core",
+   "group": "Karriere",
+   "example_video": {
+    "text": "genauso aufsteigen kann",
+    "t": 178
+   },
+   "example_new": "Sie ist zur Chefin aufgestiegen.",
+   "forms": "steigt auf – ist aufgestiegen"
+  },
+  {
+   "id": "v12",
+   "de": "Missverständnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Missverständnisse",
+   "en": "misunderstanding",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "ein Missverständnis",
+    "t": 207
+   },
+   "example_new": "Das war ein Missverständnis."
+  },
+  {
+   "id": "v13",
+   "de": "Branche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Branchen",
+   "en": "industry, sector",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "je nach Branche unterschiedlich",
+    "t": 235
+   },
+   "example_new": "In welcher Branche arbeitest du?"
+  },
+  {
+   "id": "v14",
+   "de": "Mangel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Mängel",
+   "en": "shortage",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "einen Mangel an Auszubildenden",
+    "t": 235
+   },
+   "example_new": "Es gibt einen Mangel an Pflegekräften."
+  },
+  {
+   "id": "v15",
+   "de": "unbesetzt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "vacant",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "viele unbesetzte Ausbildungsplätze",
+    "t": 235
+   },
+   "example_new": "Die Stelle ist noch unbesetzt."
+  },
+  {
+   "id": "v16",
+   "de": "bedienen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to operate",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "wie man große Maschinen in Industriebetrieben bedient",
+    "t": 365
+   },
+   "example_new": "Kannst du diese Maschine bedienen?",
+   "forms": "bedient – hat bedient"
+  },
+  {
+   "id": "v17",
+   "de": "warten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to maintain, to service",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "bedient, wartet und kontrolliert",
+    "t": 365
+   },
+   "example_new": "Der Techniker wartet die Heizung.",
+   "forms": "wartet – hat gewartet"
+  },
+  {
+   "id": "v18",
+   "de": "Personalleiterin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Personalleiterinnen",
+   "en": "(female) head of HR",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "mit der Personalleiterin",
+    "t": 365
+   },
+   "example_new": "Die Personalleiterin führt die Gespräche."
+  },
+  {
+   "id": "v19",
+   "de": "einsteigen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to join (a company)",
+   "level": "core",
+   "group": "Karriere",
+   "example_video": {
+    "text": "bei uns einzusteigen",
+    "t": 442
+   },
+   "example_new": "Sie ist bei einer Bank eingestiegen.",
+   "forms": "steigt ein – ist eingestiegen"
+  },
+  {
+   "id": "v20",
+   "de": "Hotelfachfrau",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hotelfachfrauen",
+   "en": "(female) hotel specialist",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "eine Ausbildung zur Hotelfachfrau",
+    "t": 495
+   },
+   "example_new": "Als Hotelfachfrau arbeitet sie an der Rezeption."
+  },
+  {
+   "id": "v21",
+   "de": "sich einstellen auf",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to prepare for",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "worauf sich Azubis aus dem Ausland einstellen müssen",
+    "t": 624
+   },
+   "example_new": "Stell dich auf viel Arbeit ein!",
+   "forms": "stellt sich ein – hat sich eingestellt"
+  },
+  {
+   "id": "v22",
+   "de": "Abschlussprüfung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Abschlussprüfungen",
+   "en": "final exam",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "eine praktische Abschlussprüfung",
+    "t": 682
+   },
+   "example_new": "Die Abschlussprüfung ist im Juni."
+  },
+  {
+   "id": "v23",
+   "de": "Hürde",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hürden",
+   "en": "hurdle, obstacle",
+   "level": "core",
+   "group": "Herausforderungen",
+   "example_video": {
+    "text": "eine Hürde",
+    "t": 831
+   },
+   "example_new": "Die Sprache war die größte Hürde."
+  },
+  {
+   "id": "v24",
+   "de": "Fachbegriff",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Fachbegriffe",
+   "en": "technical term",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Die Fachbegriffe in der Schule",
+    "t": 907
+   },
+   "example_new": "Er erklärt die Fachbegriffe."
+  },
+  {
+   "id": "v25",
+   "de": "Lehrstellenbörse",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Lehrstellenbörsen",
+   "en": "apprenticeship job board",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Lehrstellenbörsen der Bundesagentur",
+    "t": 1169
+   },
+   "example_new": "Auf der Lehrstellenbörse findest du freie Plätze."
+  }
+ ],
+ "vocab_map": {
+  "title": "Eine Ausbildung in Deutschland",
+  "groups": [
+   {
+    "label": "Arbeit",
+    "items": [
+     "die Ausbildung",
+     "der Betrieb",
+     "der/die Azubi",
+     "der Ausbildungsvertrag",
+     "unbesetzt",
+     "die Personalleiterin",
+     "die Lehrstellenbörse"
+    ]
+   },
+   {
+    "label": "Ausbildung",
+    "items": [
+     "die Berufsschule",
+     "der Bildungsweg",
+     "die Abschlussprüfung"
+    ]
+   },
+   {
+    "label": "Organisation",
+    "items": [
+     "vertreten",
+     "beraten"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "vermitteln"
+    ]
+   },
+   {
+    "label": "Regeln",
+    "items": [
+     "die Altersbeschränkung"
+    ]
+   },
+   {
+    "label": "Karriere",
+    "items": [
+     "aufsteigen",
+     "einsteigen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "das Missverständnis"
+    ]
+   },
+   {
+    "label": "Wirtschaft",
+    "items": [
+     "die Branche",
+     "der Mangel"
+    ]
+   },
+   {
+    "label": "Technik",
+    "items": [
+     "bedienen",
+     "warten"
+    ]
+   },
+   {
+    "label": "Berufe",
+    "items": [
+     "die Hotelfachfrau"
+    ]
+   },
+   {
+    "label": "Planen",
+    "items": [
+     "sich einstellen auf"
+    ]
+   },
+   {
+    "label": "Herausforderungen",
+    "items": [
+     "die Hürde"
+    ]
+   },
+   {
+    "label": "Sprache",
+    "items": [
+     "der Fachbegriff"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Nomen-Verb-Verbindungen",
+   "title_en": "eine Ausbildung machen / eine Rolle spielen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 184)",
+   "explanation": "In a noun–verb combination (Funktionsverbgefüge) the verb loses its own meaning; the noun carries the meaning. Many have a simple verb as an alternative and sound more formal: eine Entscheidung treffen = entscheiden, in Anspruch nehmen = nutzen, zum Ausdruck bringen = ausdrücken, in der Lage sein = können, zur Verfügung stehen = es gibt. Others are very common in everyday speech: Bescheid geben/sagen, sich Mühe geben, sich Sorgen machen, Rücksicht nehmen, in Frage kommen, in Erfüllung gehen. Learn them as whole phrases – don't translate word for word (not *eine Entscheidung machen).",
+   "table": {
+    "head": [
+     "Nomen-Verb-Verbindung",
+     "einfaches Verb",
+     "Register"
+    ],
+    "rows": [
+     [
+      "eine Entscheidung treffen",
+      "entscheiden",
+      "neutral"
+     ],
+     [
+      "in Anspruch nehmen",
+      "nutzen",
+      "formell"
+     ],
+     [
+      "zum Ausdruck bringen",
+      "ausdrücken",
+      "formell"
+     ],
+     [
+      "in der Lage sein",
+      "können",
+      "formell"
+     ],
+     [
+      "zur Verfügung stehen",
+      "es gibt",
+      "formell"
+     ],
+     [
+      "Bescheid sagen/geben",
+      "informieren",
+      "alltäglich"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Sie hat ihre Ausbildung erfolgreich abgeschlossen.",
+    "Er stellt einen Antrag bei der Agentur für Arbeit.",
+    "Die IHK nimmt die Prüfungen ab."
+   ],
+   "pitfall": "Negation often uses 'kein' with the noun (keine Rücksicht nehmen) or 'nicht' before the prepositional phrase (nicht in Frage kommen).",
+   "quick_check": [
+    {
+     "q": "to make a decision",
+     "a": "eine Entscheidung treffen"
+    },
+    {
+     "q": "einfaches Verb für „in Anspruch nehmen“?",
+     "a": "nutzen"
+    },
+    {
+     "q": "Ein Wunsch wird wahr = Er geht in …",
+     "a": "in Erfüllung"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "um hier eine Ausbildung zu machen",
+     "t": 2
+    },
+    {
+     "text": "einen Ausbildungsvertrag ab",
+     "t": 129
+    },
+    {
+     "text": "eine zentrale Rolle spielt",
+     "t": 36
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv mit Präposition „von“",
+   "title_en": "Passive with 'von' (agent)",
+   "level_note": null,
+   "explanation": "The passive focuses on the process. If you want to mention who does the action, use 'von' + dative. In descriptions of systems and institutions (like the dual training system), the passive is very common.",
+   "table": [
+    [
+     "Aktiv",
+     "Passiv"
+    ],
+    [
+     "Die IHK organisiert die Prüfungen.",
+     "Die Prüfungen werden von der IHK organisiert."
+    ],
+    [
+     "Die Berufsschule vermittelt die Theorie.",
+     "Die Theorie wird in der Berufsschule vermittelt."
+    ],
+    [
+     "Das System zeigt die Plätze an.",
+     "Die Plätze werden angezeigt."
+    ]
+   ],
+   "examples_video": [
+    {
+     "text": "wo die Theorie vermittelt wird",
+     "t": 129
+    },
+    {
+     "text": "dann werden mir alle freien Ausbildungsplätze angezeigt",
+     "t": 1169
+    }
+   ],
+   "examples_new": [
+    "Die Azubis werden vom Betrieb bezahlt.",
+    "In der Ausbildung werden Theorie und Praxis verbunden.",
+    "Die Maschinen werden regelmäßig gewartet."
+   ],
+   "pitfall": "Don't confuse 'werden' + Partizip II (passive) with 'werden' + Infinitiv (future): Sie wird geprüft (passive) vs. Sie wird prüfen (future).",
+   "quick_check": [
+    [
+     "Die IHK berät die Betriebe. → Die Betriebe ___ von der IHK ___.",
+     "werden … beraten"
+    ],
+    [
+     "Man bezahlt die Azubis. → Die Azubis ___ ___.",
+     "werden bezahlt"
+    ]
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Berufsausbildung",
+    "note": "be-RUFS-aus-bil-dung"
+   },
+   {
+    "de": "der Ausbildungsplatz",
+    "note": "AUS-bil-dungs-platz"
+   },
+   {
+    "de": "die Abschlussprüfung",
+    "note": "AB-schluss-prü-fung"
+   },
+   {
+    "de": "die Industrie- und Handelskammer",
+    "note": "In-dus-TRIE und HAN-dels-kam-mer"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Bei der Berufsberatung",
+   "context": "Agentur für Arbeit. / Job centre.",
+   "lines": [
+    {
+     "speaker": "Berater",
+     "text": "Was interessiert Sie denn beruflich?"
+    },
+    {
+     "speaker": "Lina",
+     "text": "Ich arbeite gern mit Menschen und spreche drei Sprachen."
+    },
+    {
+     "speaker": "Berater",
+     "text": "Dann wäre vielleicht eine Ausbildung zur Hotelfachfrau etwas für Sie."
+    },
+    {
+     "speaker": "Lina",
+     "text": "Wie lange dauert die Ausbildung?"
+    },
+    {
+     "speaker": "Berater",
+     "text": "Drei Jahre. Sie werden vom Betrieb bezahlt und gehen parallel in die Berufsschule."
+    }
+   ]
+  },
+  {
+   "title": "Erster Tag",
+   "context": "Im Betrieb. / At the company.",
+   "lines": [
+    {
+     "speaker": "Meisterin",
+     "text": "Willkommen! Heute zeige ich Ihnen die Maschinen."
+    },
+    {
+     "speaker": "Azubi",
+     "text": "Danke! Ich bin ein bisschen nervös."
+    },
+    {
+     "speaker": "Meisterin",
+     "text": "Das ist normal. Wenn Sie etwas nicht verstehen, fragen Sie einfach."
+    },
+    {
+     "speaker": "Azubi",
+     "text": "Was bedeutet „warten“ hier?"
+    },
+    {
+     "speaker": "Meisterin",
+     "text": "Die Maschine pflegen und kontrollieren – nicht auf etwas warten!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Ausbildung",
+     "vocational training"
+    ],
+    [
+     "Betrieb",
+     "company"
+    ],
+    [
+     "Azubi",
+     "apprentice (short for Auszubildende/r)"
+    ],
+    [
+     "Berufsschule",
+     "vocational school"
+    ],
+    [
+     "vertreten",
+     "to represent"
+    ],
+    [
+     "beraten",
+     "to advise"
+    ],
+    [
+     "Ausbildungsvertrag",
+     "training contract"
+    ],
+    [
+     "vermitteln",
+     "to impart"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „aufsteigen“ in diesem Satz? „genauso aufsteigen kann“",
+     "options": [
+      "company, workplace",
+      "(female) head of HR",
+      "to be promoted, to rise"
+     ],
+     "answer": 2,
+     "explain": "to be promoted, to rise",
+     "t": 178
+    },
+    {
+     "q": "Was bedeutet „Missverständnis“ in diesem Satz? „ein Missverständnis“",
+     "options": [
+      "vocational school",
+      "misunderstanding",
+      "to prepare for"
+     ],
+     "answer": 1,
+     "explain": "misunderstanding",
+     "t": 207
+    },
+    {
+     "q": "Was bedeutet „Branche“ in diesem Satz? „je nach Branche unterschiedlich“",
+     "options": [
+      "training contract",
+      "industry, sector",
+      "age limit"
+     ],
+     "answer": 1,
+     "explain": "industry, sector",
+     "t": 235
+    },
+    {
+     "q": "Was bedeutet „Mangel“ in diesem Satz? „einen Mangel an Auszubildenden“",
+     "options": [
+      "shortage",
+      "company, workplace",
+      "apprenticeship job board"
+     ],
+     "answer": 0,
+     "explain": "shortage",
+     "t": 235
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Mit einer dualen Ausbildung kann man nicht Karriere machen.",
+     "answer": false,
+     "explain": "„… genauso viel verdienen und genauso aufsteigen kann …“",
+     "t": 178
+    },
+    {
+     "q": "Die Hotel-Azubi geht vier Tage pro Woche in die Berufsschule.",
+     "answer": false,
+     "explain": "„Vier Tage in der Woche arbeitet sie im Hotel mit …“",
+     "t": 495
+    },
+    {
+     "q": "Die Abschlussprüfung hat auch einen praktischen Teil.",
+     "answer": true,
+     "explain": "„Wir haben eine praktische Abschlussprüfung.“",
+     "t": 682
+    },
+    {
+     "q": "Der Elektroniker möchte Techniker werden.",
+     "answer": true,
+     "explain": "„Ich träume davon, Techniker zu werden …“",
+     "t": 1073
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "um hier eine ___ zu machen",
+     "answers": [
+      "Ausbildung"
+     ],
+     "explain": "Ausbildung – vocational training, apprenticeship",
+     "t": 2
+    },
+    {
+     "q": "arbeitet aber gleichzeitig in einem ___",
+     "answers": [
+      "Betrieb"
+     ],
+     "explain": "Betrieb – company, workplace",
+     "t": 36
+    },
+    {
+     "q": "Die ___, also Auszubildenden",
+     "answers": [
+      "Azubis"
+     ],
+     "explain": "Azubi – apprentice (short for Auszubildende/r)",
+     "t": 36
+    },
+    {
+     "q": "in ihrer ___",
+     "answers": [
+      "Berufsschule"
+     ],
+     "explain": "Berufsschule – vocational school",
+     "t": 36
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "einen ___ ab",
+     "answers": [
+      "Ausbildungsvertrag"
+     ],
+     "explain": "Ausbildungsvertrag – training contract",
+     "t": 129
+    },
+    {
+     "q": "wo die Theorie ___ wird",
+     "answers": [
+      "vermittelt"
+     ],
+     "explain": "vermitteln – to impart, to convey",
+     "t": 129
+    },
+    {
+     "q": "gibt es keine ___",
+     "answers": [
+      "Altersbeschränkung"
+     ],
+     "explain": "Altersbeschränkung – age limit",
+     "t": 155
+    },
+    {
+     "q": "beide ___ vergleichbar",
+     "answers": [
+      "Bildungswege"
+     ],
+     "explain": "Bildungsweg – educational path",
+     "t": 178
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Für den Kurs gibt es keine ___. (Altersbeschränkung)",
+     "answers": [
+      "Altersbeschränkung"
+     ],
+     "explain": "Altersbeschränkung – age limit"
+    },
+    {
+     "q": "Es gibt viele ___. (Bildungsweg)",
+     "answers": [
+      "Bildungswege"
+     ],
+     "explain": "Bildungsweg – educational path"
+    },
+    {
+     "q": "Das war ein ___. (Missverständnis)",
+     "answers": [
+      "Missverständnis"
+     ],
+     "explain": "Missverständnis – misunderstanding"
+    },
+    {
+     "q": "In welcher ___ arbeitest du? (Branche)",
+     "answers": [
+      "Branche"
+     ],
+     "explain": "Branche – industry, sector"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "der",
+      "für dich",
+      "Was ist",
+      "nächste Schritt?"
+     ],
+     "answer": "Was ist für dich der nächste Schritt?",
+     "alt": []
+    },
+    {
+     "words": [
+      "spielt Deutsch",
+      "in",
+      "der Ausbildung?",
+      "Welche Rolle"
+     ],
+     "answer": "Welche Rolle spielt Deutsch in der Ausbildung?",
+     "alt": []
+    },
+    {
+     "words": [
+      "duale Berufsausbildung.",
+      "In Deutschland",
+      "gibt es",
+      "die sogenannte"
+     ],
+     "answer": "In Deutschland gibt es die sogenannte duale Berufsausbildung.",
+     "alt": []
+    },
+    {
+     "words": [
+      "und bis zum",
+      "Vielen Dank",
+      "fürs Zusehen",
+      "nächsten Mal!"
+     ],
+     "answer": "Vielen Dank fürs Zusehen und bis zum nächsten Mal!",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Auf der ___ findest du freie Plätze.",
+     "options": [
+      "warten",
+      "Lehrstellenbörse",
+      "Mangel"
+     ],
+     "answer": 1,
+     "explain": "Lehrstellenbörse – apprenticeship job board"
+    },
+    {
+     "q": "Er erklärt die ___.",
+     "options": [
+      "Missverständnis",
+      "Altersbeschränkung",
+      "Fachbegriffe"
+     ],
+     "answer": 2,
+     "explain": "Fachbegriff – technical term"
+    },
+    {
+     "q": "Die Sprache war die größte ___.",
+     "options": [
+      "einsteigen",
+      "Hürde",
+      "warten"
+     ],
+     "answer": 1,
+     "explain": "Hürde – hurdle, obstacle"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Wie funktioniert die Berufsausbildung in Ihrem Land? Vergleichen Sie sie mit dem dualen System in Deutschland. Welchen Beruf würden Sie gern lernen und warum?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Eine Ausbildung in Deutschland"
+    }
+   ],
+   "model": "In meinem Land lernen die meisten jungen Leute einen Beruf an einer Berufsschule, aber ohne Praxis in einem Betrieb. Deshalb haben sie nach der Ausbildung oft wenig Erfahrung. In Deutschland finde ich das duale System sehr praktisch, weil Theorie und Praxis gleichzeitig gelernt werden und die Azubis schon Geld verdienen. Ich würde gern eine Ausbildung zur Mediengestalterin machen, weil ich kreativ bin und gern am Computer arbeite. Danach möchte ich mich weiterbilden."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Suchen Sie auf einer deutschen Lehrstellenbörse (z. B. der Bundesagentur für Arbeit) einen Ausbildungsplatz, der Sie interessiert. Notieren Sie: Beruf, Ort, Dauer, Voraussetzungen.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "In meinem Land …",
+   "Das duale System ist …, weil …",
+   "Ich würde gern eine Ausbildung zum/zur … machen.",
+   "Die Theorie wird … vermittelt.",
+   "Mein Traum für die Zukunft ist …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „vocational training, apprenticeship“ auf Deutsch?",
+    "a": "Ausbildung"
+   },
+   {
+    "q": "Wie sagt man „company, workplace“ auf Deutsch?",
+    "a": "Betrieb"
+   },
+   {
+    "q": "Wie sagt man „apprentice (short for Auszubildende/r)“ auf Deutsch?",
+    "a": "Azubi"
+   },
+   {
+    "q": "Wie sagt man „vocational school“ auf Deutsch?",
+    "a": "Berufsschule"
+   },
+   {
+    "q": "Wie sagt man „to represent“ auf Deutsch?",
+    "a": "vertreten"
+   },
+   {
+    "q": "Wie sagt man „to advise“ auf Deutsch?",
+    "a": "beraten"
+   }
+  ],
+  "can_do": [
+   "I explain the dual training system.",
+   "I talk about career wishes and paths.",
+   "I understand vocabulary about training and jobs.",
+   "I use the passive in descriptions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was ist eine duale Ausbildung?",
+   "Welchen Beruf würden Sie gern lernen?",
+   "Ausbildung oder Studium – was ist besser für Sie?",
+   "Was ist für Sie im Beruf wichtig?"
+  ]
+ },
+ "culture_note": {
+  "title": "Das duale System",
+  "text": "About half of all young people in Germany do a vocational apprenticeship ('Ausbildung') instead of going to university. In the dual system, apprentices sign a contract with a company, receive a monthly training allowance ('Ausbildungsvergütung') and attend a vocational school ('Berufsschule') one or two days a week or in blocks. The Chambers of Commerce and Industry (IHK) and the Chambers of Crafts (Handwerkskammer) organise the final exams. Germany actively recruits young people from abroad because many training places remain unfilled; a B1 level of German is often expected."
+ }
+}

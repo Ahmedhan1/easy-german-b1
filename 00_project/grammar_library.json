@@ -9299,5 +9299,46 @@
    ]
   ],
   "first_ep": 216
+ },
+ "passiv_vorgang_b1": {
+  "title_de": "Passiv mit Präposition „von“",
+  "title_en": "Passive with 'von' (agent)",
+  "level_note": null,
+  "explanation": "The passive focuses on the process. If you want to mention who does the action, use 'von' + dative. In descriptions of systems and institutions (like the dual training system), the passive is very common.",
+  "table": [
+   [
+    "Aktiv",
+    "Passiv"
+   ],
+   [
+    "Die IHK organisiert die Prüfungen.",
+    "Die Prüfungen werden von der IHK organisiert."
+   ],
+   [
+    "Die Berufsschule vermittelt die Theorie.",
+    "Die Theorie wird in der Berufsschule vermittelt."
+   ],
+   [
+    "Das System zeigt die Plätze an.",
+    "Die Plätze werden angezeigt."
+   ]
+  ],
+  "examples_new": [
+   "Die Azubis werden vom Betrieb bezahlt.",
+   "In der Ausbildung werden Theorie und Praxis verbunden.",
+   "Die Maschinen werden regelmäßig gewartet."
+  ],
+  "pitfall": "Don't confuse 'werden' + Partizip II (passive) with 'werden' + Infinitiv (future): Sie wird geprüft (passive) vs. Sie wird prüfen (future).",
+  "quick_check": [
+   [
+    "Die IHK berät die Betriebe. → Die Betriebe ___ von der IHK ___.",
+    "werden … beraten"
+   ],
+   [
+    "Man bezahlt die Azubis. → Die Azubis ___ ___.",
+    "werden bezahlt"
+   ]
+  ],
+  "first_ep": 217
  }
 }
