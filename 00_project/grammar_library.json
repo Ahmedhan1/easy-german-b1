@@ -6761,5 +6761,76 @@
    }
   ],
   "first_ep": 98
+ },
+ "verwechslungen": {
+  "title_de": "Häufige Verwechslungen: kennen/wissen, viel/sehr, nach/zu …",
+  "title_en": "Common confusions",
+  "level_note": null,
+  "explanation": "kennen + noun (Ich kenne Berlin) – wissen + clause or das/es (Ich weiß, dass …). viel + noun (viel Zeit) – sehr + adjective/verb (sehr gut, Ich freue mich sehr). nehmen = take physically – 'take time' = brauchen/dauern, 'take a photo/course' = machen. bedeuten/heißen = word meaning – meinen = intention/opinion; heißen also = to be called. besuchen = visit in general – besichtigen = sightseeing. bringen = take something you have – holen = fetch something first. nach + countries/cities/directions – zu + people/specific places. also = so (therefore) – not 'also' (= auch). Spaß haben (people) – Spaß machen (things).",
+  "table": {
+   "head": [
+    "Paar",
+    "Regel",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "kennen / wissen",
+     "Nomen / Nebensatz",
+     "Ich kenne ihn. – Ich weiß, wo er wohnt."
+    ],
+    [
+     "viel / sehr",
+     "Nomen / Adjektiv, Verb",
+     "viel Geld – sehr reich"
+    ],
+    [
+     "bedeuten / meinen",
+     "Wort / Absicht",
+     "Was bedeutet …? – Wie meinst du das?"
+    ],
+    [
+     "besuchen / besichtigen",
+     "allgemein / Sehenswürdigkeiten",
+     "Freunde besuchen – das Schloss besichtigen"
+    ],
+    [
+     "bringen / holen",
+     "hinbringen / zuerst abholen",
+     "Ich bringe es dir. – Ich hole es."
+    ],
+    [
+     "nach / zu",
+     "Länder, Städte / Personen, Orte",
+     "nach Rom – zum Bäcker"
+    ],
+    [
+     "Spaß haben / machen",
+     "Person / Sache",
+     "Ich habe Spaß. – Das macht Spaß."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Kennst du dieses Lied? – Ja, aber ich weiß nicht, wer es singt.",
+   "Ich habe viel Zeit und bin sehr glücklich.",
+   "Ich fahre nach Wien und gehe dort zu einem Freund."
+  ],
+  "pitfall": "These are supplementary example sentences written for this book; the video's own German examples could not be transcribed reliably.",
+  "quick_check": [
+   {
+    "q": "Ich ___, wo du wohnst. (kennen/wissen)",
+    "a": "weiß"
+   },
+   {
+    "q": "Das ist ___ schön. (viel/sehr)",
+    "a": "sehr"
+   },
+   {
+    "q": "Ich fahre ___ Italien. (nach/zu)",
+    "a": "nach"
+   }
+  ],
+  "first_ep": 99
  }
 }
