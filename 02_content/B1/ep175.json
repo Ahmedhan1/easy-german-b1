@@ -684,7 +684,9 @@
     "text": "Mein größtes Problem aktuell ist mein Übergewicht.",
     "t": 3
    },
-   "example_new": "Übergewicht kann krank machen."
+   "example_new": "Übergewicht kann krank machen.",
+   "icon": "weight",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -699,7 +701,9 @@
     "text": "Ich bin gerade arbeitslos.",
     "t": 30
    },
-   "example_new": "Er ist seit drei Monaten arbeitslos."
+   "example_new": "Er ist seit drei Monaten arbeitslos.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -793,7 +797,9 @@
     "t": 118
    },
    "example_new": "Ich bewerbe mich als Lehrerin.",
-   "forms": "bewirbt sich – hat sich beworben"
+   "forms": "bewirbt sich – hat sich beworben",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -841,7 +847,9 @@
     "t": 191
    },
    "example_new": "Hat das hingehauen?",
-   "forms": "haut hin – hat hingehauen"
+   "forms": "haut hin – hat hingehauen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -871,7 +879,9 @@
     "text": "ist es viel Aufwand",
     "t": 235
    },
-   "example_new": "Der Aufwand lohnt sich."
+   "example_new": "Der Aufwand lohnt sich.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -887,7 +897,9 @@
     "t": 260
    },
    "example_new": "Wir teilen die Kosten auf.",
-   "forms": "teilt auf – hat aufgeteilt"
+   "forms": "teilt auf – hat aufgeteilt",
+   "icon": "divide",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -917,7 +929,9 @@
     "text": "ich habe ein sehr schönes, sehr gutes Umfeld",
     "t": 364
    },
-   "example_new": "Ein gutes Umfeld ist wichtig."
+   "example_new": "Ein gutes Umfeld ist wichtig.",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -932,7 +946,9 @@
     "text": "und ich habe mir einfach ein bisschen Zeit gelassen",
     "t": 546
    },
-   "example_new": "Lass dir Zeit!"
+   "example_new": "Lass dir Zeit!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -963,7 +979,9 @@
     "t": 611
    },
    "example_new": "Lauf nicht weg!",
-   "forms": "läuft weg – ist weggelaufen"
+   "forms": "läuft weg – ist weggelaufen",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -978,7 +996,9 @@
     "text": "Hilfe annehmen, das ist auch wichtig",
     "t": 634
    },
-   "example_new": "Es ist nicht leicht, Hilfe anzunehmen."
+   "example_new": "Es ist nicht leicht, Hilfe anzunehmen.",
+   "icon": "help",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -993,7 +1013,9 @@
     "text": "einmal eine Nacht drüber zu schlafen",
     "t": 666
    },
-   "example_new": "Schlaf erst mal eine Nacht drüber!"
+   "example_new": "Schlaf erst mal eine Nacht drüber!",
+   "icon": "moon",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1055,7 +1077,9 @@
     "text": "Schreibst du jeden Tag ein Tagebuch?",
     "t": 777
    },
-   "example_new": "Sie schreibt seit Jahren Tagebuch."
+   "example_new": "Sie schreibt seit Jahren Tagebuch.",
+   "icon": "palette",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1068,7 +1092,8 @@
      "der Heuschnupfen",
      "wirken",
      "schmerzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1076,14 +1101,16 @@
      "arbeitslos",
      "sich bewerben",
      "der Aufwand"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "sich entscheiden",
      "eine Nacht drüber schlafen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
@@ -1093,68 +1120,79 @@
      "Hilfe annehmen",
      "vermeiden",
      "sich ansammeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "der Klimawandel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "nachvollziehen",
      "differenziert"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "hinhauen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Ausbildung",
     "items": [
      "das Referendariat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "aufteilen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "schusselig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "das Umfeld"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "sich Zeit lassen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Bewegung",
     "items": [
      "weglaufen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "das Tagebuch"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

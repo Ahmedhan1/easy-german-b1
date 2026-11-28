@@ -678,7 +678,9 @@
     "text": "ein Thema, das mir sehr am Herzen liegt",
     "t": 8
    },
-   "example_new": "Die Umwelt liegt mir am Herzen."
+   "example_new": "Die Umwelt liegt mir am Herzen.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -708,7 +710,9 @@
     "text": "und hab' keinen Führerschein",
     "t": 66
    },
-   "example_new": "Ich mache gerade den Führerschein."
+   "example_new": "Ich mache gerade den Führerschein.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -723,7 +727,9 @@
     "text": "das Hauptverkehrsmittel in Berlin",
     "t": 66
    },
-   "example_new": "Öffentliche Verkehrsmittel sind praktisch."
+   "example_new": "Öffentliche Verkehrsmittel sind praktisch.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -754,7 +760,9 @@
     "text": "mit dem öffentlichen Nahverkehr",
     "t": 98
    },
-   "example_new": "Der Nahverkehr in Berlin ist gut."
+   "example_new": "Der Nahverkehr in Berlin ist gut.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -769,7 +777,9 @@
     "text": "mit denen ich abwechselnd unterwegs bin",
     "t": 119
    },
-   "example_new": "Wir kochen abwechselnd."
+   "example_new": "Wir kochen abwechselnd.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -785,7 +795,9 @@
     "t": 127
    },
    "example_new": "Wir haben 50 Kilometer zurückgelegt.",
-   "forms": "legt zurück – hat zurückgelegt"
+   "forms": "legt zurück – hat zurückgelegt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -800,7 +812,9 @@
     "text": "auch innerhalb Berlins größere Strecken",
     "t": 127
    },
-   "example_new": "Die Strecke ist sehr schön."
+   "example_new": "Die Strecke ist sehr schön.",
+   "icon": "route",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -815,7 +829,9 @@
     "text": "Und was kostet so'n Lastenrad?",
     "t": 189
    },
-   "example_new": "Mit dem Lastenrad transportiere ich die Kinder."
+   "example_new": "Mit dem Lastenrad transportiere ich die Kinder.",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -830,7 +846,9 @@
     "text": "es gab die Lastenrad-Förderung für Selbstständige",
     "t": 191
    },
-   "example_new": "Es gibt eine Förderung für E-Autos."
+   "example_new": "Es gibt eine Förderung für E-Autos.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -860,7 +878,9 @@
     "text": "nicht unbedingt so super fahrradfreundlich sind",
     "t": 224
    },
-   "example_new": "Amsterdam ist sehr fahrradfreundlich."
+   "example_new": "Amsterdam ist sehr fahrradfreundlich.",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -876,7 +896,9 @@
     "t": 258
    },
    "example_new": "Im Verkehr ist Rücksichtnahme wichtig.",
-   "note": "Rücksicht nehmen"
+   "note": "Rücksicht nehmen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -892,7 +914,9 @@
     "t": 258
    },
    "example_new": "Die Straßenverkehrsordnung gilt für alle.",
-   "note": "StVO"
+   "note": "StVO",
+   "icon": "road",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -907,7 +931,9 @@
     "text": "man sollte unbedingt einen Helm tragen",
     "t": 280
    },
-   "example_new": "Trägst du einen Helm?"
+   "example_new": "Trägst du einen Helm?",
+   "icon": "helmet",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -922,7 +948,9 @@
     "text": "gibt es keine Infrastruktur für Fahrräder",
     "t": 316
    },
-   "example_new": "Die Infrastruktur muss besser werden."
+   "example_new": "Die Infrastruktur muss besser werden.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -952,7 +980,9 @@
     "text": "das ist aber meine eigene Angelegenheit",
     "t": 534
    },
-   "example_new": "Das ist meine Angelegenheit."
+   "example_new": "Das ist meine Angelegenheit.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -967,7 +997,9 @@
     "text": "Rechts vor links ist wichtig zu beachten.",
     "t": 558
    },
-   "example_new": "Hier gilt rechts vor links."
+   "example_new": "Hier gilt rechts vor links.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -999,7 +1031,9 @@
     "t": 640
    },
    "example_new": "Lass dich nicht einschüchtern!",
-   "forms": "schüchtert ein – hat eingeschüchtert"
+   "forms": "schüchtert ein – hat eingeschüchtert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1014,7 +1048,9 @@
     "text": "nicht meine Vorfahrt beachtete",
     "t": 693
    },
-   "example_new": "Wer hat hier Vorfahrt?"
+   "example_new": "Wer hat hier Vorfahrt?",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1030,7 +1066,9 @@
     "t": 693
    },
    "example_new": "Biegen Sie links ab und dann rechts ein.",
-   "forms": "biegt ein – ist eingebogen"
+   "forms": "biegt ein – ist eingebogen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1045,7 +1083,9 @@
     "text": "Man sollte lieber selber Rücksicht nehmen",
     "t": 729
    },
-   "example_new": "Nimm bitte Rücksicht auf die Nachbarn!"
+   "example_new": "Nimm bitte Rücksicht auf die Nachbarn!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1071,7 +1111,8 @@
     "items": [
      "am Herzen liegen",
      "einschüchtern"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewertung",
@@ -1079,7 +1120,8 @@
      "eine Rolle spielen",
      "gefährlich",
      "bequem"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Verkehr",
@@ -1098,44 +1140,51 @@
      "die Vorfahrt",
      "einbiegen",
      "Rücksicht nehmen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Handlungen",
     "items": [
      "verzichten auf",
      "meiden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "abwechselnd"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Geld",
     "items": [
      "die Förderung"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Stadt",
     "items": [
      "die Infrastruktur"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Alltag",
     "items": [
      "die Angelegenheit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Charakter",
     "items": [
      "umsichtig"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

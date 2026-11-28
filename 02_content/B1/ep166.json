@@ -606,7 +606,9 @@
     "text": "dass wir auch wirklich alle an einem Strang ziehen",
     "t": 45
    },
-   "example_new": "Im Team müssen alle an einem Strang ziehen."
+   "example_new": "Im Team müssen alle an einem Strang ziehen.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -651,7 +653,9 @@
     "text": "Absolut unzufrieden, aktuell.",
     "t": 92
    },
-   "example_new": "Viele sind mit der Politik unzufrieden."
+   "example_new": "Viele sind mit der Politik unzufrieden.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -683,7 +687,9 @@
     "t": 129
    },
    "example_new": "Ich brauche meinen Personalausweis.",
-   "note": "Perso (umgangssprachlich)"
+   "note": "Perso (umgangssprachlich)",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -728,7 +734,9 @@
     "text": "um meine Arbeitserlaubnis zu bekommen",
     "t": 230
    },
-   "example_new": "Ich habe eine Arbeitserlaubnis."
+   "example_new": "Ich habe eine Arbeitserlaubnis.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -773,7 +781,9 @@
     "text": "ohne Zoll, ohne Grenze",
     "t": 292
    },
-   "example_new": "Am Flughafen muss man durch den Zoll."
+   "example_new": "Am Flughafen muss man durch den Zoll.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -835,7 +845,9 @@
     "text": "weil nicht alle Länder mit der Politik der EU einverstanden sind",
     "t": 503
    },
-   "example_new": "Bist du damit einverstanden?"
+   "example_new": "Bist du damit einverstanden?",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -913,7 +925,9 @@
     "t": 793
    },
    "example_new": "Die Zeitung berichtet über die Wahl.",
-   "forms": "berichtet – hat berichtet"
+   "forms": "berichtet – hat berichtet",
+   "icon": "report",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -928,7 +942,9 @@
     "text": "Einfach gleiche Rechte für alle in allen Ländern",
     "t": 822
    },
-   "example_new": "Alle Menschen haben gleiche Rechte."
+   "example_new": "Alle Menschen haben gleiche Rechte.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -944,19 +960,22 @@
      "sich verteidigen",
      "die Überregulierung",
      "der Konsens"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wirtschaft",
     "items": [
      "wirtschaftlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zusammenarbeit",
     "items": [
      "an einem Strang ziehen"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Meinung",
@@ -965,75 +984,87 @@
      "einverstanden sein",
      "zustimmen",
      "umstimmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "unzufrieden"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Beziehungen",
     "items": [
      "zusammenhalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "der Personalausweis",
      "der Zoll"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Denken",
     "items": [
      "der Grundgedanke"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Organisation",
     "items": [
      "unter einen Hut kriegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "die Arbeitserlaubnis"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Risiko",
     "items": [
      "gefährdet"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "der Umweltschutz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "sich lohnen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "die Vielfalt",
      "gleiche Rechte"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Medien",
     "items": [
      "berichten über"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

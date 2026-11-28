@@ -712,7 +712,9 @@
     "text": "ich engagiere mich im Verein",
     "t": 139
    },
-   "example_new": "Ich bin im Sportverein."
+   "example_new": "Ich bin im Sportverein.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -773,7 +775,9 @@
     "t": 211
    },
    "example_new": "Meine Oma ist Rentnerin.",
-   "note": "der Rentner"
+   "note": "der Rentner",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -788,7 +792,9 @@
     "text": "und mache das umsonst",
     "t": 211
    },
-   "example_new": "Der Eintritt ist umsonst."
+   "example_new": "Der Eintritt ist umsonst.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -803,7 +809,9 @@
     "text": "ich engagiere mich zum Beispiel ehrenamtlich",
     "t": 258
    },
-   "example_new": "Sie arbeitet ehrenamtlich."
+   "example_new": "Sie arbeitet ehrenamtlich.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -833,7 +841,9 @@
     "text": "der auch seine Bedürfnisse mal hintenanstellen kann",
     "t": 424
    },
-   "example_new": "Jeder hat andere Bedürfnisse."
+   "example_new": "Jeder hat andere Bedürfnisse.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -849,7 +859,9 @@
     "t": 424
    },
    "example_new": "Versetz dich mal in meine Lage!",
-   "forms": "versetzt sich hinein – hat sich hineinversetzt"
+   "forms": "versetzt sich hinein – hat sich hineinversetzt",
+   "icon": "shoe",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -941,7 +953,9 @@
     "text": "ein Dach über dem Kopf haben",
     "t": 554
    },
-   "example_new": "Viele Menschen haben kein Dach über dem Kopf."
+   "example_new": "Viele Menschen haben kein Dach über dem Kopf.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -986,7 +1000,9 @@
     "text": "in das barrierefreie Wohnen",
     "t": 639
    },
-   "example_new": "Der Bahnhof ist barrierefrei."
+   "example_new": "Der Bahnhof ist barrierefrei.",
+   "icon": "accessible",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1017,7 +1033,9 @@
     "t": 673
    },
    "example_new": "Die Arbeit erfüllt mich.",
-   "forms": "erfüllt – hat erfüllt"
+   "forms": "erfüllt – hat erfüllt",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1029,7 +1047,8 @@
      "sich bemühen",
      "zuvorkommend",
      "sich anpassen an"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -1037,13 +1056,15 @@
      "sich halten für",
      "es kommt darauf an",
      "gutheißen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Häufigkeit",
     "items": [
      "überwiegend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
@@ -1052,13 +1073,15 @@
      "der Mitmensch",
      "barrierefrei",
      "der/die Geflüchtete"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Verein"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Werte",
@@ -1066,32 +1089,37 @@
      "die gute Tat",
      "die Verantwortung",
      "zu etwas stehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "nachhaltig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "die Rentnerin",
      "ehrenamtlich"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Geld",
     "items": [
      "umsonst"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Erfolg",
     "items": [
      "die Errungenschaft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1099,25 +1127,29 @@
      "das Bedürfnis",
      "sich hineinversetzen in",
      "erfüllen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Sprache",
     "items": [
      "das Schimpfwort"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "ein Dach über dem Kopf"
-    ]
+    ],
+    "icon": "mood-empty"
    },
    {
     "label": "Handlungen",
     "items": [
      "über die Bühne bringen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

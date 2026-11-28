@@ -755,7 +755,9 @@
     "text": "Er beschränkt sich auf das Nötigste.",
     "t": 54
    },
-   "example_new": "Ich packe nur das Nötigste ein."
+   "example_new": "Ich packe nur das Nötigste ein.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -801,7 +803,9 @@
     "text": "Vielleicht auf dein nächtliches Musizieren",
     "t": 252
    },
-   "example_new": "Das nächtliche Bellen nervt."
+   "example_new": "Das nächtliche Bellen nervt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -816,7 +820,9 @@
     "text": "aber er ist nicht auf Werkzeug spezialisiert",
     "t": 266
    },
-   "example_new": "Hast du Werkzeug da?"
+   "example_new": "Hast du Werkzeug da?",
+   "icon": "tool",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -879,7 +885,9 @@
     "t": 310
    },
    "example_new": "Gießt du bitte die Blumen?",
-   "forms": "gießt – hat gegossen"
+   "forms": "gießt – hat gegossen",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -910,7 +918,9 @@
     "text": "Erik friert im Büro mit sechs Wärmflaschen.",
     "t": 401
    },
-   "example_new": "Im Winter brauche ich eine Wärmflasche."
+   "example_new": "Im Winter brauche ich eine Wärmflasche.",
+   "icon": "bottle",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -941,7 +951,9 @@
     "text": "Erik macht sich Sorgen um die Welt.",
     "t": 489
    },
-   "example_new": "Mach dir keine Sorgen um mich!"
+   "example_new": "Mach dir keine Sorgen um mich!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1051,7 +1063,9 @@
     "t": 806
    },
    "example_new": "Die Kinder vertragen sich wieder.",
-   "forms": "verträgt sich – hat sich vertragen"
+   "forms": "verträgt sich – hat sich vertragen",
+   "icon": "link",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1074,25 +1088,29 @@
      "leiden an / unter",
      "sich distanzieren von",
      "sich vertragen mit"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Alltag",
     "items": [
      "das Nötigste"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Konflikte",
     "items": [
      "die Beschwerde"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "nächtlich"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Haushalt",
@@ -1100,31 +1118,36 @@
      "das Werkzeug",
      "gießen",
      "die Wärmflasche"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Charakter",
     "items": [
      "zuverlässig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "die Gedächtnishilfe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "sich ausdenken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "die Aussage"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

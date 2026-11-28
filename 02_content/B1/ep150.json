@@ -523,7 +523,9 @@
     "text": "Die Deutschen sind bekannt dafür",
     "t": 0
    },
-   "example_new": "Köln ist bekannt für den Karneval."
+   "example_new": "Köln ist bekannt für den Karneval.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -538,7 +540,9 @@
     "text": "Und das für die Jahreszeit",
     "t": 37
    },
-   "example_new": "Meine Lieblingsjahreszeit ist der Herbst."
+   "example_new": "Meine Lieblingsjahreszeit ist der Herbst.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -584,7 +588,9 @@
     "text": "wenn du jetzt manchmal gezwungen bist, Smalltalk zu machen",
     "t": 79
    },
-   "example_new": "Ich war gezwungen zu warten."
+   "example_new": "Ich war gezwungen zu warten.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -599,7 +605,9 @@
     "text": "Ich versuche, mich treiben zu lassen",
     "t": 89
    },
-   "example_new": "Im Urlaub lasse ich mich gern treiben."
+   "example_new": "Im Urlaub lasse ich mich gern treiben.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -644,7 +652,9 @@
     "text": "mein Hund hat sich die Pfote gebrochen",
     "t": 99
    },
-   "example_new": "Der Hund gibt Pfote."
+   "example_new": "Der Hund gibt Pfote.",
+   "icon": "paw",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -660,7 +670,9 @@
     "t": 206
    },
    "example_new": "Ich genieße den Urlaub.",
-   "forms": "genießt – hat genossen"
+   "forms": "genießt – hat genossen",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -736,7 +748,9 @@
     "text": "wie viel Quadratmeter man hat",
     "t": 227
    },
-   "example_new": "Die Wohnung hat 60 Quadratmeter."
+   "example_new": "Die Wohnung hat 60 Quadratmeter.",
+   "icon": "square",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -811,7 +825,9 @@
     "text": "also keine Kette",
     "t": 362
    },
-   "example_new": "Das Café gehört zu einer Kette."
+   "example_new": "Das Café gehört zu einer Kette.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -826,7 +842,9 @@
     "text": "sondern lokal produziertes Zeug",
     "t": 362
    },
-   "example_new": "Ich kaufe gern lokale Produkte."
+   "example_new": "Ich kaufe gern lokale Produkte.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -842,7 +860,9 @@
     "t": 371
    },
    "example_new": "Ich unterstütze kleine Läden.",
-   "forms": "unterstützt – hat unterstützt"
+   "forms": "unterstützt – hat unterstützt",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -857,7 +877,9 @@
     "text": "ist bei mir um die Ecke",
     "t": 389
    },
-   "example_new": "Der Supermarkt ist gleich um die Ecke."
+   "example_new": "Der Supermarkt ist gleich um die Ecke.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -886,7 +908,8 @@
      "angeblich",
      "das Kompliment",
      "das Fazit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
@@ -895,78 +918,90 @@
      "herrlich",
      "furchtbar",
      "unglaublich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Wetter",
     "items": [
      "die Jahreszeit"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Planung",
     "items": [
      "sich einstellen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handlungen",
     "items": [
      "gezwungen sein",
      "unterstützen"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Freizeit",
     "items": [
      "sich treiben lassen",
      "genießen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Charakter",
     "items": [
      "ehrlich",
      "locker"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tiere",
     "items": [
      "die Pfote"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Wohnungspreis",
      "der/das Quadratmeter"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Medien",
     "items": [
      "recherchieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kultur",
     "items": [
      "üblich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
     "items": [
      "die Kette",
      "lokal"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Orte",
     "items": [
      "um die Ecke"
-    ]
+    ],
+    "icon": "map-pin"
    }
   ]
  },

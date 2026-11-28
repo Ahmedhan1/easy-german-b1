@@ -754,7 +754,9 @@
     "text": "denn es ist Montagmorgen, Berufsverkehr",
     "t": 50
    },
-   "example_new": "Im Berufsverkehr ist die Bahn voll."
+   "example_new": "Im Berufsverkehr ist die Bahn voll.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -769,7 +771,9 @@
     "text": "die Stadt ist völlig verstopft mit Autos",
     "t": 50
    },
-   "example_new": "Die Straßen sind verstopft."
+   "example_new": "Die Straßen sind verstopft.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -800,7 +804,9 @@
     "text": "Unregelmäßigkeiten wegen technischer Störung",
     "t": 111
    },
-   "example_new": "Wegen einer Störung fällt der Zug aus."
+   "example_new": "Wegen einer Störung fällt der Zug aus.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -816,7 +822,9 @@
     "t": 111
    },
    "example_new": "Der Zug ist 20 Minuten verspätet.",
-   "note": "die Verspätung"
+   "note": "die Verspätung",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -847,7 +855,9 @@
     "text": "hier ist immer noch 80 Geschwindigkeitslimit",
     "t": 200
    },
-   "example_new": "Auf vielen Autobahnen gibt es kein Geschwindigkeitslimit."
+   "example_new": "Auf vielen Autobahnen gibt es kein Geschwindigkeitslimit.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -862,7 +872,9 @@
     "text": "Für mich ist das einfach nur ein Sehnsuchtsort.",
     "t": 229
    },
-   "example_new": "Das Meer ist mein Sehnsuchtsort."
+   "example_new": "Das Meer ist mein Sehnsuchtsort.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -877,7 +889,9 @@
     "text": "Ich bin jetzt gerade ein bisschen sauer.",
     "t": 318
    },
-   "example_new": "Bist du sauer auf mich?"
+   "example_new": "Bist du sauer auf mich?",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -892,7 +906,9 @@
     "text": "dass ich viel Gepäck habe",
     "t": 329
    },
-   "example_new": "Ich reise mit wenig Gepäck."
+   "example_new": "Ich reise mit wenig Gepäck.",
+   "icon": "luggage",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -907,7 +923,9 @@
     "text": "Zug fährt natürlich nicht pünktlich ab.",
     "t": 373
    },
-   "example_new": "Der Bus kommt immer pünktlich."
+   "example_new": "Der Bus kommt immer pünktlich.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -984,7 +1002,9 @@
     "text": "Wir müssen eine erste Pinkelpause einlegen.",
     "t": 470
    },
-   "example_new": "Lass uns eine Pause einlegen."
+   "example_new": "Lass uns eine Pause einlegen.",
+   "icon": "player-pause",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -999,7 +1019,9 @@
     "text": "als auf der Autobahnraststätte",
     "t": 517
    },
-   "example_new": "Wir halten an der nächsten Raststätte."
+   "example_new": "Wir halten an der nächsten Raststätte.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1030,7 +1052,9 @@
     "t": 517
    },
    "example_new": "Beeil dich, der Zug fährt gleich!",
-   "forms": "beeilt sich – hat sich beeilt"
+   "forms": "beeilt sich – hat sich beeilt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1046,7 +1070,9 @@
     "t": 549
    },
    "example_new": "Im Zug bin ich kurz eingenickt.",
-   "forms": "nickt ein – ist eingenickt"
+   "forms": "nickt ein – ist eingenickt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1061,7 +1087,9 @@
     "text": "navigiert uns zu einer Ladestation",
     "t": 579
    },
-   "example_new": "Die nächste Ladestation ist 5 km entfernt."
+   "example_new": "Die nächste Ladestation ist 5 km entfernt.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1077,7 +1105,9 @@
     "t": 579
    },
    "example_new": "Ich krieg das nicht hin!",
-   "forms": "kriegt hin – hat hingekriegt"
+   "forms": "kriegt hin – hat hingekriegt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1093,7 +1123,9 @@
     "t": 839
    },
    "example_new": "Früher sind viele Studenten als Tramper gereist.",
-   "note": "trampen"
+   "note": "trampen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1109,7 +1141,9 @@
     "t": 872
    },
    "example_new": "Kannst du mich mitnehmen?",
-   "forms": "nimmt mit – hat mitgenommen"
+   "forms": "nimmt mit – hat mitgenommen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1134,7 +1168,8 @@
     "label": "Meinung",
     "items": [
      "bezweifeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
@@ -1146,26 +1181,30 @@
      "das Geschwindigkeitslimit",
      "die Raststätte",
      "die Ladestation"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Denken",
     "items": [
      "beweisen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "verpesten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "der Sehnsuchtsort",
      "sauer"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Reisen",
@@ -1173,7 +1212,8 @@
      "das Gepäck",
      "der Tramper",
      "mitnehmen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Zeit",
@@ -1181,50 +1221,58 @@
      "pünktlich",
      "eine Pause einlegen",
      "sich beeilen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Bewegung",
     "items": [
      "einholen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konflikte",
     "items": [
      "schimpfen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "vernünftig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Risiko",
     "items": [
      "aufs Spiel setzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wettbewerb",
     "items": [
      "der Vorsprung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "einnicken",
      "hinkriegen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "das Fazit"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

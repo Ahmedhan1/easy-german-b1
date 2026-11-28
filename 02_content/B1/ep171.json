@@ -784,7 +784,9 @@
     "t": 0
    },
    "example_new": "Wir haben ein tolles Café entdeckt.",
-   "forms": "entdeckt – hat entdeckt"
+   "forms": "entdeckt – hat entdeckt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -799,7 +801,9 @@
     "text": "Man sagt, es ist ein Künstlerviertel",
     "t": 0
    },
-   "example_new": "Montmartre ist ein Künstlerviertel."
+   "example_new": "Montmartre ist ein Künstlerviertel.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -815,7 +819,9 @@
     "t": 0
    },
    "example_new": "Was unternehmen wir am Wochenende?",
-   "forms": "unternimmt – hat unternommen"
+   "forms": "unternimmt – hat unternommen",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -875,7 +881,9 @@
     "text": "mit dem Kiez warm zu werden",
     "t": 93
    },
-   "example_new": "Ich liebe meinen Kiez."
+   "example_new": "Ich liebe meinen Kiez.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -890,7 +898,9 @@
     "text": "Ich habe sehr lange gebraucht, mit dem Kiez warm zu werden.",
     "t": 93
    },
-   "example_new": "Mit ihm bin ich nie richtig warm geworden."
+   "example_new": "Mit ihm bin ich nie richtig warm geworden.",
+   "icon": "temperature-plus",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -935,7 +945,9 @@
     "text": "Das ist sehr lebendig, sehr bunt.",
     "t": 127
    },
-   "example_new": "Die Altstadt ist sehr lebendig."
+   "example_new": "Die Altstadt ist sehr lebendig.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -950,7 +962,9 @@
     "text": "sondern jeder ist gleichwertig",
     "t": 182
    },
-   "example_new": "Alle Menschen sind gleichwertig."
+   "example_new": "Alle Menschen sind gleichwertig.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -966,7 +980,9 @@
     "t": 182
    },
    "example_new": "Hier können sich Kinder ausleben.",
-   "forms": "lebt sich aus – hat sich ausgelebt"
+   "forms": "lebt sich aus – hat sich ausgelebt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -981,7 +997,9 @@
     "text": "Der Wochenmarkt, der dort ist",
     "t": 224
    },
-   "example_new": "Samstags gehe ich auf den Wochenmarkt."
+   "example_new": "Samstags gehe ich auf den Wochenmarkt.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -996,7 +1014,9 @@
     "text": "und morgen auch der Flohmarkt",
     "t": 224
    },
-   "example_new": "Auf dem Flohmarkt habe ich eine Lampe gekauft."
+   "example_new": "Auf dem Flohmarkt habe ich eine Lampe gekauft.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1027,7 +1047,9 @@
     "text": "Friedrichshain ist mein Lieblingsbezirk.",
     "t": 158
    },
-   "example_new": "Berlin hat zwölf Bezirke."
+   "example_new": "Berlin hat zwölf Bezirke.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1042,7 +1064,9 @@
     "text": "die günstige Wohnungen gebraucht haben",
     "t": 409
    },
-   "example_new": "Hier kann man günstig essen."
+   "example_new": "Hier kann man günstig essen.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1057,7 +1081,9 @@
     "text": "Also hier ist so unser Mittelpunkt, quasi.",
     "t": 441
    },
-   "example_new": "Die Familie ist der Mittelpunkt meines Lebens."
+   "example_new": "Die Familie ist der Mittelpunkt meines Lebens.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1088,7 +1114,9 @@
     "t": 483
    },
    "example_new": "Fühlst du dich in Berlin wohl?",
-   "forms": "fühlt sich wohl – hat sich wohlgefühlt"
+   "forms": "fühlt sich wohl – hat sich wohlgefühlt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1103,7 +1131,9 @@
     "text": "Das ist immer einen Besuch wert",
     "t": 581
    },
-   "example_new": "Das Museum ist einen Besuch wert."
+   "example_new": "Das Museum ist einen Besuch wert.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1118,7 +1148,9 @@
     "text": "Hier kann man Plunder kaufen",
     "t": 597
    },
-   "example_new": "Auf dem Dachboden liegt viel Plunder."
+   "example_new": "Auf dem Dachboden liegt viel Plunder.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1133,7 +1165,9 @@
     "text": "Da ist am Ende auch ein Märchenbrunnen.",
     "t": 608
    },
-   "example_new": "Der Märchenbrunnen ist über 100 Jahre alt."
+   "example_new": "Der Märchenbrunnen ist über 100 Jahre alt.",
+   "icon": "fountain",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1159,7 +1193,8 @@
     "items": [
      "entdecken",
      "einen Besuch wert"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Stadt",
@@ -1169,14 +1204,16 @@
      "lebendig",
      "der Bezirk",
      "der Märchenbrunnen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Freizeit",
     "items": [
      "unternehmen",
      "sich ausleben"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Gesellschaft",
@@ -1186,20 +1223,23 @@
      "durchmischt",
      "gleichwertig",
      "heterogen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Logik",
     "items": [
      "dementsprechend",
      "paradoxerweise"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "warm werden mit"
-    ]
+    ],
+    "icon": "temperature-plus"
    },
    {
     "label": "Einkaufen",
@@ -1207,32 +1247,37 @@
      "der Wochenmarkt",
      "der Flohmarkt",
      "der Plunder"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Wohnen",
     "items": [
      "sich niederlassen",
      "die Wohngegend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
     "items": [
      "günstig"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Orte",
     "items": [
      "der Mittelpunkt"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gefühle",
     "items": [
      "sich wohlfühlen"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

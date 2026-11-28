@@ -535,7 +535,9 @@
     "text": "Dort hatte ich allerdings so viel Heimweh",
     "t": 0
    },
-   "example_new": "Im ersten Monat hatte ich Heimweh."
+   "example_new": "Im ersten Monat hatte ich Heimweh.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -566,7 +568,9 @@
     "t": 0
    },
    "example_new": "Wir haben die Wüste durchquert.",
-   "forms": "durchquert – hat durchquert"
+   "forms": "durchquert – hat durchquert",
+   "icon": "cross",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -581,7 +585,9 @@
     "text": "Ich freue mich auf das Abenteuer.",
     "t": 33
    },
-   "example_new": "Die Reise war ein echtes Abenteuer."
+   "example_new": "Die Reise war ein echtes Abenteuer.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -596,7 +602,9 @@
     "text": "Abschied nehmen fällt mir schwer",
     "t": 65
    },
-   "example_new": "Wir nahmen Abschied am Bahnhof."
+   "example_new": "Wir nahmen Abschied am Bahnhof.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -612,7 +620,9 @@
     "t": 65
    },
    "example_new": "Wir verreisen im August.",
-   "forms": "verreist – ist verreist"
+   "forms": "verreist – ist verreist",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -627,7 +637,9 @@
     "text": "und diese Zweifel gehen einfach nicht weg",
     "t": 237
    },
-   "example_new": "Ich habe keine Zweifel."
+   "example_new": "Ich habe keine Zweifel.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -642,7 +654,9 @@
     "text": "dann können sie mir vielleicht gut zureden",
     "t": 256
    },
-   "example_new": "Meine Freundin hat mir gut zugeredet."
+   "example_new": "Meine Freundin hat mir gut zugeredet.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -657,7 +671,9 @@
     "text": "und mir Mut zusprechen lassen",
     "t": 330
    },
-   "example_new": "Er hat mir Mut zugesprochen."
+   "example_new": "Er hat mir Mut zugesprochen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -703,7 +719,9 @@
     "t": 512
    },
    "example_new": "Mich plagen Kopfschmerzen.",
-   "forms": "plagt – hat geplagt"
+   "forms": "plagt – hat geplagt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -719,7 +737,9 @@
     "t": 540
    },
    "example_new": "Die Situation überfordert mich.",
-   "forms": "überfordert – hat überfordert"
+   "forms": "überfordert – hat überfordert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -812,7 +832,9 @@
     "text": "fühle mich ausgeglichener und glücklicher",
     "t": 954
    },
-   "example_new": "Nach dem Yoga bin ich ausgeglichen."
+   "example_new": "Nach dem Yoga bin ich ausgeglichen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -827,7 +849,9 @@
     "text": "die längste Etappe",
     "t": 954
    },
-   "example_new": "Die erste Etappe war 60 km lang."
+   "example_new": "Die erste Etappe war 60 km lang.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -858,7 +882,9 @@
     "text": "liegen Euphorie und Verzweiflung auf dem Fahrrad nah beieinander",
     "t": 1218
    },
-   "example_new": "Aus Verzweiflung hat er geweint."
+   "example_new": "Aus Verzweiflung hat er geweint.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -874,7 +900,9 @@
     "t": 1313
    },
    "example_new": "Mit Training steigert man sich.",
-   "forms": "steigert sich – hat sich gesteigert"
+   "forms": "steigert sich – hat sich gesteigert",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -889,7 +917,9 @@
     "text": "dann hält aber der Akku nicht so lange",
     "t": 1313
    },
-   "example_new": "Mein Akku ist leer."
+   "example_new": "Mein Akku ist leer.",
+   "icon": "battery",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -905,7 +935,9 @@
     "t": 1741
    },
    "example_new": "Vor dem Laufen dehne ich mich.",
-   "forms": "dehnt sich – hat sich gedehnt"
+   "forms": "dehnt sich – hat sich gedehnt",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -952,14 +984,16 @@
      "überfordern",
      "ausgeglichen",
      "die Verzweiflung"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Ziele",
     "items": [
      "sich einen Traum erfüllen",
      "durchhalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
@@ -968,71 +1002,82 @@
      "das Abenteuer",
      "verreisen",
      "die Etappe"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Kommunikation",
     "items": [
      "gut zureden",
      "Mut zusprechen"
-    ]
+    ],
+    "icon": "thumb-up"
    },
    {
     "label": "Natur",
     "items": [
      "der Deich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geschichte",
     "items": [
      "mittelalterlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "selbstsicher"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Persönlichkeit",
     "items": [
      "die Komfortzone",
      "wachsen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "anerkennen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planung",
     "items": [
      "sich vornehmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sport",
     "items": [
      "sich steigern",
      "sich dehnen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Technik",
     "items": [
      "der Akku"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
     "items": [
      "die Hürde",
      "überwinden"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

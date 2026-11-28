@@ -554,7 +554,9 @@
     "text": "Mein Viertel, Nippes.",
     "t": 37
    },
-   "example_new": "Ich wohne in einem ruhigen Viertel."
+   "example_new": "Ich wohne in einem ruhigen Viertel.",
+   "icon": "clock-hour-3",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -569,7 +571,9 @@
     "text": "Also das schöne Stadtbild ist es nicht",
     "t": 37
    },
-   "example_new": "Der Dom prägt das Stadtbild."
+   "example_new": "Der Dom prägt das Stadtbild.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -584,7 +588,9 @@
     "text": "und gutes Flair in der Stadt",
     "t": 37
    },
-   "example_new": "Die Altstadt hat viel Flair."
+   "example_new": "Die Altstadt hat viel Flair.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -599,7 +605,9 @@
     "text": "dass alles so direkt erreichbar ist",
     "t": 56
    },
-   "example_new": "Das Büro ist gut mit der Bahn erreichbar."
+   "example_new": "Das Büro ist gut mit der Bahn erreichbar.",
+   "icon": "accessible",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -723,7 +731,9 @@
     "t": 182
    },
    "example_new": "Sie hat viel durchgemacht.",
-   "forms": "macht durch – hat durchgemacht"
+   "forms": "macht durch – hat durchgemacht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -753,7 +763,9 @@
     "text": "aber immer noch durch die Blume freundlich",
     "t": 233
    },
-   "example_new": "Er hat es mir durch die Blume gesagt."
+   "example_new": "Er hat es mir durch die Blume gesagt.",
+   "icon": "flower",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -783,7 +795,9 @@
     "text": "Die Baustellen.",
     "t": 379
    },
-   "example_new": "Vor meinem Haus ist eine Baustelle."
+   "example_new": "Vor meinem Haus ist eine Baustelle.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -906,7 +920,9 @@
     "text": "Was ist dein Geheimtipp?",
     "t": 561
    },
-   "example_new": "Das Café ist ein Geheimtipp."
+   "example_new": "Das Café ist ein Geheimtipp.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -921,7 +937,9 @@
     "text": "Das ehemalige Fort",
     "t": 674
    },
-   "example_new": "Das ist meine ehemalige Schule."
+   "example_new": "Das ist meine ehemalige Schule.",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -934,20 +952,23 @@
      "das Stadtbild",
      "das Flair",
      "die Baustelle"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Verkehr",
     "items": [
      "erreichbar"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "queer",
      "lähmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -957,70 +978,81 @@
      "herzlich",
      "die Überheblichkeit",
      "neigen zu"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "ansprechen",
      "durch die Blume"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "das A und O",
      "ausgeprägt"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Meinung",
     "items": [
      "sich anschließen",
      "die Meinungssache"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewegung",
     "items": [
      "entgegenkommen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "durchmachen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kultur",
     "items": [
      "die Mentalität"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Heimat",
     "items": [
      "verwurzelt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "sich verlassen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "der Geheimtipp"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Zeit",
     "items": [
      "ehemalig"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

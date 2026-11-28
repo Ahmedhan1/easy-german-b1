@@ -1055,7 +1055,9 @@
     "text": "Und warst du nicht sauer, ein bisschen?",
     "t": 223
    },
-   "example_new": "Bist du sauer auf mich?"
+   "example_new": "Bist du sauer auf mich?",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1178,7 +1180,9 @@
     "text": "aber ich bin ganz zufrieden mit meinem Namen",
     "t": 478
    },
-   "example_new": "Ich bin zufrieden mit meiner Arbeit."
+   "example_new": "Ich bin zufrieden mit meiner Arbeit.",
+   "icon": "mood-smile-beam",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1194,7 +1198,9 @@
     "t": 528
    },
    "example_new": "Ich habe mich an das Wetter gewöhnt.",
-   "forms": "gewöhnt sich – hat sich gewöhnt"
+   "forms": "gewöhnt sich – hat sich gewöhnt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1224,7 +1230,9 @@
     "text": "aber rückblickend ist das auch lustig",
     "t": 574
    },
-   "example_new": "Rückblickend war es eine gute Zeit."
+   "example_new": "Rückblickend war es eine gute Zeit.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1312,46 +1320,53 @@
      "die Verkleinerung",
      "die Bedeutung",
      "aussprechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "gestanden",
      "gewöhnlich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Glauben",
     "items": [
      "der Schutzengel",
      "die Gnade"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handlungen",
     "items": [
      "zusammenstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Herkunft",
     "items": [
      "ursprünglich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissen",
     "items": [
      "nachschauen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "sauer sein",
      "zufrieden sein mit"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Familie",
@@ -1363,38 +1378,44 @@
      "der Spitzname",
      "die Nichte",
      "der Vatersname"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Denken",
     "items": [
      "sich täuschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "sich gewöhnen an"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Zeit",
     "items": [
      "rückblickend"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "das Missverständnis",
      "sich angesprochen fühlen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "das Klingelschild"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

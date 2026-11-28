@@ -646,8 +646,8 @@
     "t": 27
    },
    "example_new": "In meiner Schulzeit hatte ich viele Freunde.",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v02",
@@ -664,8 +664,8 @@
    },
    "example_new": "Nach dem Abi mache ich ein Auslandsjahr.",
    "note": "das Ausland",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v03",
@@ -696,8 +696,8 @@
     "t": 57
    },
    "example_new": "Hast du eine Krankenversicherung?",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v05",
@@ -729,8 +729,8 @@
    },
    "example_new": "Die Firma stellt neue Mitarbeiter ein.",
    "forms": "stellt ein – hat eingestellt",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v07",
@@ -763,8 +763,8 @@
    },
    "example_new": "Die Reise hat mich stark geprägt.",
    "forms": "prägt – hat geprägt",
-   "icon": "shape",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shape"
   },
   {
    "id": "v09",
@@ -795,8 +795,8 @@
     "t": 147
    },
    "example_new": "Im Ausland schließt man schnell Freundschaften.",
-   "icon": "friends",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "friends"
   },
   {
    "id": "v11",
@@ -812,8 +812,8 @@
     "t": 147
    },
    "example_new": "Das Meeting war Zeitverschwendung.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v12",
@@ -829,8 +829,8 @@
     "t": 160
    },
    "example_new": "Schlagartig wurde es dunkel.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v13",
@@ -847,8 +847,8 @@
    },
    "example_new": "Ich komme gut allein klar.",
    "forms": "kommt klar – ist klargekommen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v14",
@@ -955,8 +955,8 @@
     "t": 394
    },
    "example_new": "Lass dir Zeit!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v21",
@@ -1017,8 +1017,8 @@
     "t": 445
    },
    "example_new": "Er hat handwerkliches Talent.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v25",
@@ -1064,8 +1064,8 @@
     "t": 601
    },
    "example_new": "Schick mir bitte deinen Lebenslauf.",
-   "icon": "sum",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sum"
   }
  ],
  "vocab_map": {

@@ -664,8 +664,8 @@
    },
    "example_new": "Ich hätte beinahe den Zug verpasst.",
    "note": "= fast",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v10",
@@ -682,8 +682,8 @@
    },
    "example_new": "Pass auf, das Glas ist heiß!",
    "forms": "passt auf – hat aufgepasst",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -699,8 +699,8 @@
     "t": 143
    },
    "example_new": "Im Straßenverkehr muss man aufpassen.",
-   "icon": "road",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "road"
   },
   {
    "id": "v12",
@@ -746,8 +746,8 @@
     "t": 175
    },
    "example_new": "Auf dem Gehweg darf man nicht Rad fahren.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v15",
@@ -779,8 +779,8 @@
     "t": 250
    },
    "example_new": "Ihr Gesichtsausdruck war ernst.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v17",
@@ -796,8 +796,8 @@
     "t": 250
    },
    "example_new": "Das war eine nette Geste.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v18",
@@ -844,8 +844,8 @@
     "t": 306
    },
    "example_new": "Sie gab mir zu verstehen, dass sie keine Zeit hat.",
-   "icon": "gift",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "gift"
   },
   {
    "id": "v21",
@@ -955,8 +955,8 @@
     "t": 400
    },
    "example_new": "Im Nachhinein war das ein Fehler.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

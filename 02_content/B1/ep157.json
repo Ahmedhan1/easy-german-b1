@@ -969,7 +969,9 @@
     "text": "Den hatte Janusch nur als Scherz in das Video geschmuggelt.",
     "t": 500
    },
-   "example_new": "Das war nur ein Scherz!"
+   "example_new": "Das war nur ein Scherz!",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1000,7 +1002,9 @@
     "text": "Du hast echt eine Begabung!",
     "t": 543
    },
-   "example_new": "Sie hat eine Begabung für Musik."
+   "example_new": "Sie hat eine Begabung für Musik.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1080,7 +1084,9 @@
     "t": 741
    },
    "example_new": "Unser Hund ist entlaufen.",
-   "forms": "entläuft – ist entlaufen"
+   "forms": "entläuft – ist entlaufen",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1149,69 +1155,80 @@
      "gackern",
      "grunzen",
      "entlaufen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "die Lautmalerei"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissen",
     "items": [
      "herausfinden",
      "sich herausstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Aussehen",
     "items": [
      "niedlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handlungen",
     "items": [
      "nachmachen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Vergleich",
     "items": [
      "sich unterscheiden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "nervig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Scherz"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Charakter",
     "items": [
      "die Begabung",
      "lebensfroh"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "begegnen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Interessen",
     "items": [
      "nichts am Hut haben mit"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    }
   ]
  },

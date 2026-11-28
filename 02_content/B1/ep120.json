@@ -543,8 +543,8 @@
    },
    "example_new": "Hast du Bock auf ein Eis?",
    "note": "= Lust haben auf; null Bock = überhaupt keine Lust",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v02",
@@ -561,8 +561,8 @@
    },
    "example_new": "Die Bedeutung hat sich auf andere Wörter übertragen.",
    "forms": "überträgt sich – hat sich übertragen",
-   "icon": "transfer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "transfer"
   },
   {
    "id": "v03",
@@ -625,8 +625,8 @@
     "t": 98
    },
    "example_new": "Er ist am Anfang immer ein bisschen reserviert.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v07",
@@ -642,8 +642,8 @@
     "t": 132
    },
    "example_new": "Wie war der Film? – Na ja …",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v08",
@@ -660,8 +660,8 @@
    },
    "example_new": "Ich will mich noch nicht festlegen.",
    "forms": "legt sich fest – hat sich festgelegt",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v09",
@@ -678,8 +678,8 @@
    },
    "example_new": "Er relativiert seine Kritik.",
    "forms": "relativiert – hat relativiert",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v10",
@@ -696,8 +696,8 @@
    },
    "example_new": "Bis morgen! – Ich freue mich!",
    "note": "sich freuen auf + Akk.",
-   "icon": "hand-stop",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-stop"
   },
   {
    "id": "v11",
@@ -713,8 +713,8 @@
     "t": 211
    },
    "example_new": "Hey, was geht ab?",
-   "icon": "hand-stop",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-stop"
   },
   {
    "id": "v12",
@@ -730,8 +730,8 @@
     "t": 211
    },
    "example_new": "Die App ist für alle Altersgruppen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -762,8 +762,8 @@
     "t": 247
    },
    "example_new": "Dieses Wort ist nicht sehr geläufig.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -779,8 +779,8 @@
     "t": 297
    },
    "example_new": "Wie war die Prüfung? – Geht so.",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v16",
@@ -796,8 +796,8 @@
     "t": 401
    },
    "example_new": "Wo ist mein Schlüssel? – Keine Ahnung.",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v17",
@@ -814,8 +814,8 @@
    },
    "example_new": "Fragen werden oft nach oben intoniert.",
    "forms": "intoniert – hat intoniert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -831,8 +831,8 @@
     "t": 497
    },
    "example_new": "Das war ein Missverständnis.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v19",
@@ -849,8 +849,8 @@
    },
    "example_new": "Jemand hat mich in der U-Bahn angerempelt.",
    "forms": "rempelt an – hat angerempelt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -866,8 +866,8 @@
     "t": 497
    },
    "example_new": "Entschuldigung! – Alles gut.",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v21",
@@ -883,8 +883,8 @@
     "t": 533
    },
    "example_new": "Du schuldest mir noch 50 Cent. – Passt schon.",
-   "icon": "check",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "check"
   },
   {
    "id": "v22",
@@ -900,8 +900,8 @@
     "t": 552
    },
    "example_new": "Machen Sie sich keine Umstände!",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v23",
@@ -918,8 +918,8 @@
    },
    "example_new": "Kannst du mir dein Fahrrad leihen?",
    "forms": "leiht – lieh – hat geliehen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v24",
@@ -935,8 +935,8 @@
     "t": 593
    },
    "example_new": "Zu meiner Verwunderung war niemand da.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v25",
@@ -952,8 +952,8 @@
     "t": 593
    },
    "example_new": "Ich war erstaunt, wie gut er Deutsch spricht.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v26",
@@ -985,8 +985,8 @@
     "t": 668
    },
    "example_new": "Das ist im übertragenen Sinne gemeint.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v28",
@@ -1002,8 +1002,8 @@
     "t": 695
    },
    "example_new": "Wie läuft's im neuen Job? – Läuft!",
-   "icon": "hand-stop",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-stop"
   },
   {
    "id": "v29",
@@ -1019,8 +1019,8 @@
     "t": 723
    },
    "example_new": "Mach's gut und bis bald!",
-   "icon": "hand-stop",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-stop"
   }
  ],
  "vocab_map": {

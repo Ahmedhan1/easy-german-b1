@@ -740,7 +740,9 @@
     "text": "dass ich meistens auch so gut gelaunt",
     "t": 149
    },
-   "example_new": "Heute bin ich gut gelaunt."
+   "example_new": "Heute bin ich gut gelaunt.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -893,7 +895,9 @@
     "t": 396
    },
    "example_new": "Das hat mich verletzt.",
-   "forms": "verletzt – hat verletzt"
+   "forms": "verletzt – hat verletzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -954,7 +958,9 @@
     "text": "Kooperation, Empathie, Mitgefühl",
     "t": 478
    },
-   "example_new": "Sie zeigt viel Mitgefühl."
+   "example_new": "Sie zeigt viel Mitgefühl.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -981,13 +987,15 @@
      "perfektionistisch",
      "unbeherrscht",
      "die Ehrlichkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "überraschenderweise"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Gefühle",
@@ -995,25 +1003,29 @@
      "gut gelaunt",
      "verletzen",
      "das Mitgefühl"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "auf den ersten Blick"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "den Dreh raushaben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "vertrauen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

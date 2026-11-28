@@ -704,8 +704,8 @@
    },
    "example_new": "Räum bitte dein Zimmer auf!",
    "forms": "räumt auf – hat aufgeräumt",
-   "icon": "box",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "box"
   },
   {
    "id": "v04",
@@ -754,8 +754,8 @@
    },
    "example_new": "Ich traue mich nicht, ihn zu fragen.",
    "forms": "traut sich – hat sich getraut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v07",
@@ -786,8 +786,8 @@
     "t": 127
    },
    "example_new": "Er ist ein richtiger Streber.",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v09",
@@ -803,8 +803,8 @@
     "t": 137
    },
    "example_new": "Pack deine Anziehsachen ein!",
-   "icon": "shirt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shirt"
   },
   {
    "id": "v10",
@@ -837,8 +837,8 @@
    },
    "example_new": "Das Baby weint.",
    "forms": "weint – hat geweint",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -944,8 +944,8 @@
     "t": 281
    },
    "example_new": "Sie setzt immer ihren Kopf durch.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v19",
@@ -978,8 +978,8 @@
    "example_new": "Rauchen ist hier verboten.",
    "forms": "verbietet – verbot – hat verboten",
    "note": "das Verbot",
-   "icon": "forbid",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "forbid"
   },
   {
    "id": "v21",

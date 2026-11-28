@@ -444,8 +444,8 @@
     "t": 18
    },
    "example_new": "Die Regeln sind verwirrend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -568,8 +568,8 @@
    },
    "example_new": "Altpapier wird wiederverwertet.",
    "forms": "verwertet – hat verwertet",
-   "icon": "recycle",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "recycle"
   },
   {
    "id": "v11",
@@ -602,8 +602,8 @@
     "t": 91
    },
    "example_new": "Die Regierung nimmt die Firmen in die Pflicht.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v13",
@@ -636,8 +636,8 @@
    },
    "example_new": "Die Zeitung hat den Skandal aufgedeckt.",
    "forms": "deckt auf – hat aufgedeckt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -669,8 +669,8 @@
    },
    "example_new": "Ich habe keinen Bock auf Hausaufgaben.",
    "note": "neutral: keine Lust haben",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v17",
@@ -732,8 +732,8 @@
     "t": 244
    },
    "example_new": "Die Kinder spielen im Hof.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v21",
@@ -764,8 +764,8 @@
     "t": 364
    },
    "example_new": "Brauchen Sie den Kassenbon?",
-   "icon": "receipt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "receipt"
   },
   {
    "id": "v23",
@@ -782,8 +782,8 @@
    },
    "example_new": "Ich möchte Sie auf einen Fehler hinweisen.",
    "forms": "weist hin – hat hingewiesen",
-   "icon": "point",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "point"
   },
   {
    "id": "v24",
@@ -800,8 +800,8 @@
    },
    "example_new": "Der Müll wird jeden Montag abgeholt.",
    "forms": "holt ab – hat abgeholt",
-   "icon": "pick",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pick"
   },
   {
    "id": "v25",
@@ -818,8 +818,8 @@
    },
    "example_new": "Der Müll stinkt.",
    "forms": "stinkt – stank – hat gestunken",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v26",
@@ -836,8 +836,8 @@
    },
    "example_new": "Ich ärgere mich über den Lärm.",
    "forms": "ärgert sich – hat sich geärgert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v27",
@@ -869,8 +869,8 @@
    },
    "example_new": "Ich bemühe mich, pünktlich zu sein.",
    "forms": "bemüht sich – hat sich bemüht",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

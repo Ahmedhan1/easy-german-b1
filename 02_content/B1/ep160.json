@@ -825,7 +825,9 @@
     "t": 104
    },
    "example_new": "Es fallen keine Gebühren an.",
-   "forms": "fällt an – ist angefallen"
+   "forms": "fällt an – ist angefallen",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -840,7 +842,9 @@
     "text": "Relativ runtergekommen",
     "t": 133
    },
-   "example_new": "Das Haus ist ziemlich runtergekommen."
+   "example_new": "Das Haus ist ziemlich runtergekommen.",
+   "icon": "run",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -885,7 +889,9 @@
     "text": "In der Warmmiete ist auch nicht alles enthalten.",
     "t": 196
    },
-   "example_new": "Das Frühstück ist im Preis enthalten."
+   "example_new": "Das Frühstück ist im Preis enthalten.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -900,7 +906,9 @@
     "text": "einen Gasvertrag abschließen",
     "t": 196
    },
-   "example_new": "Ich habe einen Handyvertrag abgeschlossen."
+   "example_new": "Ich habe einen Handyvertrag abgeschlossen.",
+   "icon": "contract",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -915,7 +923,9 @@
     "text": "Also Wartelisten von, weiß nicht, 30 Leuten vor dir.",
     "t": 237
    },
-   "example_new": "Ich stehe auf der Warteliste."
+   "example_new": "Ich stehe auf der Warteliste.",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -976,7 +986,9 @@
     "text": "50 Prozent deines Gehalts",
     "t": 282
    },
-   "example_new": "Mein Gehalt kommt am Monatsende."
+   "example_new": "Mein Gehalt kommt am Monatsende.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1036,7 +1048,9 @@
     "text": "und sie hat auch ein Einkommen",
     "t": 452
    },
-   "example_new": "Ihr Einkommen ist gestiegen."
+   "example_new": "Ihr Einkommen ist gestiegen.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1137,7 +1151,8 @@
      "tropfen",
      "die Genossenschaft",
      "der Mieterschutz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
@@ -1145,49 +1160,57 @@
      "anfallen",
      "enthalten sein",
      "das Einkommen"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Verträge",
     "items": [
      "einen Vertrag abschließen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "die Warteliste"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Handlungen",
     "items": [
      "aufgeben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "alleinstehend"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Arbeit",
     "items": [
      "das Gehalt"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Vergleich",
     "items": [
      "im Verhältnis zu"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "angemessen"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

@@ -628,8 +628,8 @@
    "example_new": "Wie viel verdienst du?",
    "forms": "verdient – hat verdient",
    "note": "der Verdienst",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v03",
@@ -661,8 +661,8 @@
    },
    "example_new": "Die Preise schwanken stark.",
    "forms": "schwankt – hat geschwankt",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v05",
@@ -693,8 +693,8 @@
     "t": 57
    },
    "example_new": "Ich wünsche mir mehr Wertschätzung.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v07",
@@ -710,8 +710,8 @@
     "t": 65
    },
    "example_new": "Mein Gehalt ist 3000 Euro brutto.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v08",
@@ -728,8 +728,8 @@
    },
    "example_new": "Die Preise variieren je nach Saison.",
    "forms": "variiert – hat variiert",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v09",
@@ -745,8 +745,8 @@
     "t": 95
    },
    "example_new": "Die Gewerkschaft verhandelt den Tarifvertrag.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -764,8 +764,8 @@
    "example_new": "Sie hat die Wohnung gekündigt.",
    "forms": "kündigt – hat gekündigt",
    "note": "die Kündigung",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v11",
@@ -782,8 +782,8 @@
    },
    "example_new": "Ich lebe von meinem Ersparten.",
    "note": "sparen",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v12",
@@ -799,8 +799,8 @@
     "t": 154
    },
    "example_new": "Er ist als Fotograf selbstständig.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v13",
@@ -816,8 +816,8 @@
     "t": 181
    },
    "example_new": "Die Preisspanne ist groß.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v14",
@@ -833,8 +833,8 @@
     "t": 208
    },
    "example_new": "Mein Gehalt kommt am Monatsende.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v15",
@@ -866,8 +866,8 @@
     "t": 228
    },
    "example_new": "In Deutschland zahlt man viele Steuern.",
-   "icon": "tax",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tax"
   },
   {
    "id": "v17",
@@ -883,8 +883,8 @@
     "t": 228
    },
    "example_new": "Der Mindestlohn wurde erhöht.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v18",
@@ -900,8 +900,8 @@
     "t": 261
    },
    "example_new": "Sie arbeitet in der IT-Branche.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v19",
@@ -949,8 +949,8 @@
     "t": 330
    },
    "example_new": "Ich bin hin- und hergerissen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -983,8 +983,8 @@
    },
    "example_new": "Erfolg bringt Neider.",
    "note": "der Neid, neidisch",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v24",
@@ -1000,8 +1000,8 @@
     "t": 441
    },
    "example_new": "Das muss ich nicht jedem auf die Nase binden.",
-   "icon": "mood-neutral",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-neutral"
   },
   {
    "id": "v25",
@@ -1063,8 +1063,8 @@
    },
    "example_new": "Ich bin mit meiner Arbeit zufrieden.",
    "note": "die Zufriedenheit",
-   "icon": "mood-smile-beam",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-smile-beam"
   }
  ],
  "vocab_map": {

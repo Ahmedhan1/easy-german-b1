@@ -1,0 +1,1839 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 178,
+ "video_id": "CtxKpeYfKvw",
+ "video_title": "At the Pharmacy in Slow German | Super Easy German 280",
+ "duration_s": 862,
+ "title_de": "In der Apotheke",
+ "title_en": "At the pharmacy in slow German",
+ "hook": "The red A, opening hours, emergency service, the counter, prescriptions and the co-payment: Cari and Janusch visit a Berlin pharmacy, act out typical scenes and ask a real pharmacist what is different in Germany.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich frage in der Apotheke nach einem Medikament.",
+   "en": "I ask for medicine at the pharmacy."
+  },
+  {
+   "de": "Ich verstehe Dosierung und Anwendung.",
+   "en": "I understand dosage and use."
+  },
+  {
+   "de": "Ich löse ein Rezept ein.",
+   "en": "I fill a prescription."
+  },
+  {
+   "de": "Ich kenne Unterschiede zu Apotheken in anderen Ländern.",
+   "en": "I know differences from pharmacies in other countries."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Symptome beschreiben",
+   "um Rat fragen",
+   "bezahlen"
+  ],
+  "wortschatz": [
+   "Gesundheit",
+   "Einkaufen",
+   "Alltag"
+  ],
+  "grammatik": [
+   "Höfliche Bitten am Telefon: Könnten Sie …? Ich möchte gerne …",
+   "In der Apotheke"
+  ],
+  "aussprache": [
+   "z und tz = [ts]"
+  ],
+  "landeskunde": "Apotheken in Deutschland",
+  "film": "At the Pharmacy in Slow German"
+ },
+ "meet_episode": {
+  "intro": "A Super Easy German episode in slow German: Cari and Janusch show what a German pharmacy looks like and act out real conversations at the counter with a pharmacist.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "customer"
+   },
+   {
+    "name": "Apothekerin",
+    "role": "pharmacist"
+   }
+  ],
+  "format": "Explainer with role plays (slow German).",
+  "before_watch": [
+   "What do you buy at a pharmacy?",
+   "Do you need a prescription for antibiotics in your country?",
+   "What do you say when you have a headache?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How do you recognise a German pharmacy?",
+     "options": [
+      "The red A",
+      "A green leaf",
+      "A blue cross"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is special about this pharmacy?",
+     "options": [
+      "It is open every day from 8 to 24",
+      "It is free",
+      "It has no counter"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is different in Germany, according to the pharmacist?",
+     "options": [
+      "Fewer medicines without prescription",
+      "Medicines are in supermarkets",
+      "No advice is given"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What helps against a cough, according to Janusch?",
+     "options": [
+      "A sage sweet",
+      "Sun cream",
+      "A plaster"
+     ],
+     "answer": 0,
+     "t": 163
+    },
+    {
+     "q": "How many tablets a day maximum?",
+     "options": [
+      "Three",
+      "Six",
+      "One"
+     ],
+     "answer": 0,
+     "t": 327
+    },
+    {
+     "q": "Where can Janusch get a prescription quickly?",
+     "options": [
+      "At the Charité emergency clinic",
+      "At the pharmacy",
+      "Online"
+     ],
+     "answer": 0,
+     "t": 460
+    },
+    {
+     "q": "What does Janusch think caused his stomach ache?",
+     "options": [
+      "An old yoghurt",
+      "Coffee",
+      "Stress"
+     ],
+     "answer": 0,
+     "t": 560
+    },
+    {
+     "q": "What is a common misunderstanding?",
+     "options": [
+      "That you can buy just one tablet",
+      "That pharmacies are closed",
+      "That cards aren't accepted"
+     ],
+     "answer": 0,
+     "t": 738
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Wir gehen heute in eine Apotheke. Janusch, wo sind wir?"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Janusch",
+   "text": "Wir sind in Berlin, in einer Apotheke. Wir zeigen euch jetzt, wie eine typisch deutsche Apotheke aussieht. Los geht's!",
+   "flag": "unclear",
+   "note": "Pharmacy name omitted"
+  },
+  {
+   "id": "s003",
+   "t": 21,
+   "speaker": "Cari",
+   "text": "Janusch, alle Apotheken in Deutschland erkennt man an diesem Zeichen: das rote A. Immer wenn ihr dieses Zeichen seht, wisst ihr: Da ist eine Apotheke. Und was ist das andere Zeichen?"
+  },
+  {
+   "id": "s004",
+   "t": 36,
+   "speaker": "Janusch",
+   "text": "Das grüne Kreuz. Das ist ein internationales Zeichen, und das gilt quasi überall."
+  },
+  {
+   "id": "s005",
+   "t": 43,
+   "speaker": "Cari",
+   "text": "Gucken wir uns die Öffnungszeiten an. Diese Apotheke hat jeden Tag von 8 bis 24 Uhr auf. Janusch, ist das normal?"
+  },
+  {
+   "id": "s006",
+   "t": 54,
+   "speaker": "Janusch",
+   "text": "Nein, das ist überhaupt nicht normal. Das ist sehr speziell, und ich wusste es selber nicht. Ich freue mich sehr, dass ich das entdeckt habe."
+  },
+  {
+   "id": "s007",
+   "t": 62,
+   "speaker": "Cari",
+   "text": "Jetzt kannst du jeden Tag zur Apotheke gehen."
+  },
+  {
+   "id": "s008",
+   "t": 65,
+   "speaker": "Janusch",
+   "text": "Ja, es ist schon oft genug bei uns passiert, dass wir sonntags gesucht haben, welche Apotheke gerade Dienst hat. Jetzt komme ich einfach hierher."
+  },
+  {
+   "id": "s009",
+   "t": 77,
+   "speaker": "Cari",
+   "text": "Normalerweise haben Apotheken am Sonntag und am Feiertag geschlossen. Es gibt aber immer Notdienste. Janusch, wir gehen rein."
+  },
+  {
+   "id": "s010",
+   "t": 93,
+   "speaker": "Cari",
+   "text": "Guck mal, Janusch, das ist eine große Apotheke."
+  },
+  {
+   "id": "s011",
+   "t": 100,
+   "speaker": "Janusch",
+   "text": "Wow, guck dir das an! Das habe ich noch nicht gesehen. Hier hat man durch die Decke einen Blick in das Labor."
+  },
+  {
+   "id": "s012",
+   "t": 112,
+   "speaker": "Cari",
+   "text": "Janusch, in der Apotheke gibt es zwei Bereiche. Es gibt den Tresen. Und alles, was hinter dem Tresen ist, sind typische Medikamente aus einer Apotheke. Alles, was davor ist, sind andere nette Produkte. Schauen wir uns mal um. Was kannst du hier kaufen, Janusch?"
+  },
+  {
+   "id": "s013",
+   "t": 139,
+   "speaker": "Janusch",
+   "text": "Ich weiß es nicht ganz genau, aber für mich ist immer die Feuchtigkeitscreme wichtig."
+  },
+  {
+   "id": "s014",
+   "t": 145,
+   "speaker": "Cari",
+   "text": "Janusch liebt Feuchtigkeitscremes. Hier sehen wir vor allem Sonnencremes. Hast du eine gute Sonnencreme?"
+  },
+  {
+   "id": "s015",
+   "t": 153,
+   "speaker": "Janusch",
+   "text": "Ja, 50 plus hört sich schon sehr gut an."
+  },
+  {
+   "id": "s016",
+   "t": 158,
+   "speaker": "Cari",
+   "text": "Janusch, erzähl uns: Was gibt es noch in der Apotheke?"
+  },
+  {
+   "id": "s017",
+   "t": 163,
+   "speaker": "Janusch",
+   "text": "In der Apotheke gibt es sehr viele nützliche Sachen. Wenn man zum Beispiel Husten hat, kann man ein Salbeibonbon kaufen."
+  },
+  {
+   "id": "s018",
+   "t": 174,
+   "speaker": "Cari",
+   "text": "Ja, das hilft tatsächlich. Was siehst du hinter dir?"
+  },
+  {
+   "id": "s019",
+   "t": 180,
+   "speaker": "Janusch",
+   "text": "Hier sehe ich Zahnbürsten, Zahnseide und Kondome. Das Wort, das ich sonst benutze, ist „Präservative“."
+  },
+  {
+   "id": "s020",
+   "t": 201,
+   "speaker": "Cari",
+   "text": "Das kann man auch sagen."
+  },
+  {
+   "id": "s021",
+   "t": 206,
+   "speaker": "Cari",
+   "text": "Guck mal, Janusch, das wäre gut für dich: ein Wärmepflaster. Das kann man zum Beispiel auf den Rücken tun, wenn man Rückenschmerzen hat. Janusch, hast du Rückenschmerzen?"
+  },
+  {
+   "id": "s022",
+   "t": 222,
+   "speaker": "Janusch",
+   "text": "Ja, immer noch. Aber es wird von Tag zu Tag besser."
+  },
+  {
+   "id": "s023",
+   "t": 227,
+   "speaker": "Cari",
+   "text": "Vielleicht ja mit einem Wärmepflaster."
+  },
+  {
+   "id": "s024",
+   "t": 230,
+   "speaker": "Janusch",
+   "text": "Ich benutze gerade eine Salbe dagegen, aber deine Mama hat mir auch so ein Pflaster geschenkt."
+  },
+  {
+   "id": "s025",
+   "t": 247,
+   "speaker": "Cari",
+   "text": "Janusch, jetzt wollen wir mal ein richtiges Medikament bestellen. Dafür gehen wir an den Tresen. Hier treffen wir eine echte Apothekerin."
+  },
+  {
+   "id": "s026",
+   "t": 272,
+   "speaker": "Apothekerin",
+   "text": "Hallo, herzlich willkommen!"
+  },
+  {
+   "id": "s027",
+   "t": 273,
+   "speaker": "Cari",
+   "text": "Wir zeigen euch jetzt einige echte Szenen, in denen wir Medikamente bestellen, damit sie für euch hilfreich sind."
+  },
+  {
+   "id": "s028",
+   "t": 285,
+   "speaker": "Cari",
+   "text": "Ein Medikament kaufen. Das Medikament. Die Schmerzen. Haben Sie etwas gegen Kopfschmerzen?"
+  },
+  {
+   "id": "s029",
+   "t": 301,
+   "speaker": "Janusch",
+   "text": "Hallo, ich habe Schmerzen. Haben Sie etwas dagegen?"
+  },
+  {
+   "id": "s030",
+   "t": 305,
+   "speaker": "Apothekerin",
+   "text": "Ja, wir haben etwas gegen Schmerzen. Welche Art von Schmerzen haben Sie?"
+  },
+  {
+   "id": "s031",
+   "t": 311,
+   "speaker": "Janusch",
+   "text": "Ich habe Kopfschmerzen."
+  },
+  {
+   "id": "s032",
+   "t": 312,
+   "speaker": "Apothekerin",
+   "text": "Okay. Da haben wir zwei verschiedene Sachen: Ibuprofen gegen alle Arten von Schmerzen oder Paracetamol gegen Kopfschmerzen und Fieber."
+  },
+  {
+   "id": "s033",
+   "t": 325,
+   "speaker": "Janusch",
+   "text": "Das habe ich schon mal genommen."
+  },
+  {
+   "id": "s034",
+   "t": 327,
+   "speaker": "Apothekerin",
+   "text": "Dann bleiben wir dabei. Davon nehmen Sie maximal drei Tabletten am Tag."
+  },
+  {
+   "id": "s035",
+   "t": 332,
+   "speaker": "Janusch",
+   "text": "Muss ich sonst noch etwas beachten?"
+  },
+  {
+   "id": "s036",
+   "t": 335,
+   "speaker": "Apothekerin",
+   "text": "Zwei bis drei Liter trinken, damit es durch die Nieren wieder ausgeschleust wird."
+  },
+  {
+   "id": "s037",
+   "t": 340,
+   "speaker": "Janusch",
+   "text": "Okay, dann nehme ich das."
+  },
+  {
+   "id": "s038",
+   "t": 344,
+   "speaker": "Apothekerin",
+   "text": "Das sind 4,70 Euro. Mit Karte oder bar?"
+  },
+  {
+   "id": "s039",
+   "t": 352,
+   "speaker": "Janusch",
+   "text": "Mit Karte, bitte."
+  },
+  {
+   "id": "s040",
+   "t": 354,
+   "speaker": "Apothekerin",
+   "text": "Dann dürfen Sie einmal auflegen. Gute Besserung!"
+  },
+  {
+   "id": "s041",
+   "t": 360,
+   "speaker": "Janusch",
+   "text": "Danke schön, tschüss!"
+  },
+  {
+   "id": "s042",
+   "t": 407,
+   "speaker": "Cari",
+   "text": "Ich brauche ein Rezept. Ich brauche, oder: Ich bräuchte. Ich brauche ein Antibiotikum. Das Rezept. Das Antibiotikum ist rezeptpflichtig."
+  },
+  {
+   "id": "s043",
+   "t": 428,
+   "speaker": "Apothekerin",
+   "text": "Guten Tag! Wie kann ich Ihnen helfen?"
+  },
+  {
+   "id": "s044",
+   "t": 431,
+   "speaker": "Janusch",
+   "text": "Ich habe eine entzündete Stelle, und ich glaube, ich brauche ein Antibiotikum."
+  },
+  {
+   "id": "s045",
+   "t": 437,
+   "speaker": "Apothekerin",
+   "text": "Okay. Das Antibiotikum ist in Deutschland rezeptpflichtig."
+  },
+  {
+   "id": "s046",
+   "t": 440,
+   "speaker": "Janusch",
+   "text": "Was bedeutet rezeptpflichtig?"
+  },
+  {
+   "id": "s047",
+   "t": 441,
+   "speaker": "Apothekerin",
+   "text": "Das bedeutet, Sie brauchen ein Rezept von einem Arzt oder einer Ärztin aus einer Praxis, und dann bekommen Sie es von mir."
+  },
+  {
+   "id": "s048",
+   "t": 449,
+   "speaker": "Janusch",
+   "text": "Und wo kann ich das machen?"
+  },
+  {
+   "id": "s049",
+   "t": 452,
+   "speaker": "Apothekerin",
+   "text": "Sie sollten also zu einer Praxis gehen oder in die Notfallklinik und sich ein Rezept ausstellen lassen."
+  },
+  {
+   "id": "s050",
+   "t": 458,
+   "speaker": "Janusch",
+   "text": "Und ist das weit von hier?"
+  },
+  {
+   "id": "s051",
+   "t": 460,
+   "speaker": "Apothekerin",
+   "text": "Hier ist es einfach um die Ecke, in der Charité. Dann setzt man sich hin und wartet meistens so ein bis drei Stunden."
+  },
+  {
+   "id": "s052",
+   "t": 469,
+   "speaker": "Janusch",
+   "text": "Ah ja, okay. Prima, danke sehr!"
+  },
+  {
+   "id": "s053",
+   "t": 480,
+   "speaker": "Cari",
+   "text": "Ein Rezept einlösen. Die Krankenkasse. Die Krankenkassenkarte."
+  },
+  {
+   "id": "s054",
+   "t": 490,
+   "speaker": "Janusch",
+   "text": "Hallo! Ich möchte gerne ein Rezept einlösen."
+  },
+  {
+   "id": "s055",
+   "t": 493,
+   "speaker": "Apothekerin",
+   "text": "Sehr gerne. Haben Sie Ihre Gesundheitskarte dabei?"
+  },
+  {
+   "id": "s056",
+   "t": 497,
+   "speaker": "Janusch",
+   "text": "Ja."
+  },
+  {
+   "id": "s057",
+   "t": 497,
+   "speaker": "Apothekerin",
+   "text": "Dann gucken wir mal, was da drauf ist. So, das ist ein Schmerzsaft. Kennen Sie die Dosierung und die Anwendung?"
+  },
+  {
+   "id": "s058",
+   "t": 505,
+   "speaker": "Janusch",
+   "text": "Nee."
+  },
+  {
+   "id": "s059",
+   "t": 509,
+   "speaker": "Apothekerin",
+   "text": "Der wird je nach Gewicht dosiert. Man guckt, wie viel die Person wiegt, und dann, wie viel die Person davon trinken muss. Brauchen Sie sonst noch etwas?"
+  },
+  {
+   "id": "s060",
+   "t": 520,
+   "speaker": "Janusch",
+   "text": "Nein, das wär's."
+  },
+  {
+   "id": "s061",
+   "t": 522,
+   "speaker": "Apothekerin",
+   "text": "Dann sind das 5 Euro Zuzahlung. Mit Karte, bitte. Brauchen Sie den Beleg?"
+  },
+  {
+   "id": "s062",
+   "t": 530,
+   "speaker": "Janusch",
+   "text": "Den brauche ich nicht. Danke schön!"
+  },
+  {
+   "id": "s063",
+   "t": 534,
+   "speaker": "Apothekerin",
+   "text": "Gute Besserung!"
+  },
+  {
+   "id": "s064",
+   "t": 537,
+   "speaker": "Cari",
+   "text": "Ich habe Bauchschmerzen. Das Symptom, die Symptome. Die Bauchschmerzen. Das Rumoren. Aufstoßen."
+  },
+  {
+   "id": "s065",
+   "t": 551,
+   "speaker": "Janusch",
+   "text": "Guten Tag! Ich habe ein kleines Problem, und zwar habe ich Bauchschmerzen."
+  },
+  {
+   "id": "s066",
+   "t": 557,
+   "speaker": "Apothekerin",
+   "text": "Okay. Wissen Sie, wo die Bauchschmerzen herkommen?"
+  },
+  {
+   "id": "s067",
+   "t": 560,
+   "speaker": "Janusch",
+   "text": "Ich vermute, ich habe einen Joghurt gegessen, der schon schlecht war. Er schmeckte auch leicht säuerlich."
+  },
+  {
+   "id": "s068",
+   "t": 568,
+   "speaker": "Apothekerin",
+   "text": "Okay. Und müssen Sie eher säuerlich aufstoßen, oder rumort es im Bauch, und Sie wollen gerne auf die Toilette gehen?"
+  },
+  {
+   "id": "s069",
+   "t": 577,
+   "speaker": "Janusch",
+   "text": "Ich glaube, Aufstoßen ja, und Rumoren auch."
+  },
+  {
+   "id": "s070",
+   "t": 582,
+   "speaker": "Apothekerin",
+   "text": "Okay, dann habe ich einen Tipp. Einen Moment. Dann nehmen wir Magentropfen. Die beruhigen den Magen, egal, was es ist. Sie nehmen immer eine Kappe voll, 30 Tropfen, dreimal am Tag, und dann beruhigt sich der Magen."
+  },
+  {
+   "id": "s071",
+   "t": 599,
+   "speaker": "Janusch",
+   "text": "Oh, gut. Das wird mir wahrscheinlich helfen."
+  },
+  {
+   "id": "s072",
+   "t": 604,
+   "speaker": "Apothekerin",
+   "text": "Dann sind das 14,80 Euro. Mit Karte oder bar?"
+  },
+  {
+   "id": "s073",
+   "t": 609,
+   "speaker": "Janusch",
+   "text": "Ich zahle mit Karte."
+  },
+  {
+   "id": "s074",
+   "t": 613,
+   "speaker": "Apothekerin",
+   "text": "Wollen Sie den Beleg haben?"
+  },
+  {
+   "id": "s075",
+   "t": 616,
+   "speaker": "Janusch",
+   "text": "Brauche ich nicht. Vielen Dank, schönen Tag noch!"
+  },
+  {
+   "id": "s076",
+   "t": 622,
+   "speaker": "Cari",
+   "text": "Du hast die Szene nicht nur gespielt, du bist echte Apothekerin."
+  },
+  {
+   "id": "s077",
+   "t": 626,
+   "speaker": "Apothekerin",
+   "text": "Ja, das bin ich."
+  },
+  {
+   "id": "s078",
+   "t": 627,
+   "speaker": "Cari",
+   "text": "Und jetzt habe ich noch ein paar Fragen für dich, die für unsere Zuschauerinnen interessant sind. Zum Beispiel: Was ist in einer deutschen Apotheke anders als im Ausland?"
+  },
+  {
+   "id": "s079",
+   "t": 641,
+   "speaker": "Apothekerin",
+   "text": "Ich denke, zwei wichtige Sachen. Es gibt nicht so viel Freiverkäufliches wie woanders. Freiverkäuflich heißt, dass es das ohne Rezept gibt, sozusagen wirklich einfach so über den Tresen, „over the counter“. Das sind in anderen Ländern Antibiotika, hochdosierte Schmerzmittel und manchmal auch Augentropfen mit einem antibiotischen Wirkstoff. Die gibt es bei uns nur mit Rezept. Das heißt, man muss erst zum Arzt gehen und eine Diagnose haben."
+  },
+  {
+   "id": "s080",
+   "t": 677,
+   "speaker": "Apothekerin",
+   "text": "Was auch anders ist: Es gibt in anderen Ländern zum Beispiel Schmerzmittel im Supermarkt oder in der Drogerie. Bei uns nicht."
+  },
+  {
+   "id": "s081",
+   "t": 686,
+   "speaker": "Cari",
+   "text": "Warum?"
+  },
+  {
+   "id": "s082",
+   "t": 687,
+   "speaker": "Apothekerin",
+   "text": "Weil wir in Deutschland ein sehr strenges Arzneimittelrecht haben und der Qualitätsstandard so hoch ist, dass man sagt: Nur nach einer guten Beratung bekommt man ein Medikament. Denn ein Medikament soll im Körper eine Wirkung erzielen, und die kann natürlich auch negativ sein, wenn man nicht gut beraten wird. Zu viel von dem Schmerzmittel kann Leberschäden und Nierenschäden hervorrufen. Wenn ich es im Supermarkt kaufe und nicht weiß, wie ich es anwenden soll, kann ich am Ende mehr Nachteile als Vorteile haben."
+  },
+  {
+   "id": "s083",
+   "t": 728,
+   "speaker": "Cari",
+   "text": "Ihr habt hier viele internationale Kunden. Was sind häufige Missverständnisse, die ihr im Alltag erlebt?"
+  },
+  {
+   "id": "s084",
+   "t": 738,
+   "speaker": "Apothekerin",
+   "text": "Viele Menschen denken, dass sie die Sachen einfach so bekommen, ohne Beratung, ohne Rezept, oder dass sie nur eine Tablette bekommen und nicht die ganze Packung bezahlen müssen. Das gibt es wohl in anderen Ländern, dass man nur eine oder zwei Tabletten bezahlt. In Deutschland kriegt man mindestens drei Tabletten in einer Packung, meistens fängt es aber ab zehn an."
+  },
+  {
+   "id": "s085",
+   "t": 772,
+   "speaker": "Cari",
+   "text": "Was sollten unsere Zuschauerinnen noch wissen, wenn sie in die Apotheke kommen?"
+  },
+  {
+   "id": "s086",
+   "t": 777,
+   "speaker": "Apothekerin",
+   "text": "Bitte gerne freundlich sein und klar kommunizieren, was man hat und was man braucht. Ein Bitte ist immer schön, ein Danke ist schön. Wir geben unser Bestes. Wir können aber auch nicht alles heilen, und wir können auch nicht die Politik oder die Gesetze von jetzt auf gleich verändern."
+  },
+  {
+   "id": "s087",
+   "t": 818,
+   "speaker": "Cari",
+   "text": "Habt ihr noch Fragen zur Apotheke in Deutschland? Dann schreibt uns einen Kommentar, und ich werde eure Fragen an die Apothekerin weiterleiten. Janusch, du gehst sowieso gerne in die Apotheke, oder?"
+  },
+  {
+   "id": "s088",
+   "t": 836,
+   "speaker": "Janusch",
+   "text": "Total. Es ist ein Ort, der verspricht, dir zu helfen."
+  },
+  {
+   "id": "s089",
+   "t": 836,
+   "speaker": "Cari",
+   "text": "Tschüss, liebe Leute, und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 363,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:03–06:47) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 838,
+   "asr": "Outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:58–14:22) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Super Easy German episode in slow German: a visit to a Berlin pharmacy with role plays. The pharmacist (an Easy German team member) is not named; the pharmacy name is omitted. The membership plug is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 4,
+   "asr": "medius apotheke",
+   "edited": "einer Apotheke",
+   "reason": "Business name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 172,
+   "asr": "seilbeibonbon",
+   "edited": "Salbeibonbon",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 316,
+   "asr": "iboprophen",
+   "edited": "Ibuprofen",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 436,
+   "asr": "in deutend",
+   "edited": "in Deutschland",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 498,
+   "asr": "ein schmerzhaft",
+   "edited": "ein Schmerzsaft",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 687,
+   "asr": "erzeimittelrecht",
+   "edited": "Arzneimittelrecht",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 704,
+   "asr": "eine wirkung erziehen",
+   "edited": "eine Wirkung erzielen",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Apotheke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Apotheken",
+   "en": "pharmacy",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Wir gehen heute in eine Apotheke.",
+    "t": 0
+   },
+   "example_new": "Die Apotheke ist um die Ecke."
+  },
+  {
+   "id": "v02",
+   "de": "Öffnungszeiten",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "opening hours",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Gucken wir uns die Öffnungszeiten an.",
+    "t": 43
+   },
+   "example_new": "Wie sind die Öffnungszeiten?"
+  },
+  {
+   "id": "v03",
+   "de": "Dienst haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be on duty",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "welche Apotheke gerade Dienst hat",
+    "t": 65
+   },
+   "example_new": "Welcher Arzt hat am Wochenende Dienst?"
+  },
+  {
+   "id": "v04",
+   "de": "Notdienst",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Notdienste",
+   "en": "emergency service",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Es gibt aber immer Notdienste.",
+    "t": 77
+   },
+   "example_new": "Am Sonntag hat eine Apotheke Notdienst."
+  },
+  {
+   "id": "v05",
+   "de": "Tresen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Tresen",
+   "en": "counter",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Es gibt den Tresen.",
+    "t": 112
+   },
+   "example_new": "Das Medikament liegt hinter dem Tresen."
+  },
+  {
+   "id": "v06",
+   "de": "Feuchtigkeitscreme",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Feuchtigkeitscremes",
+   "en": "moisturiser",
+   "level": "core",
+   "group": "Körperpflege",
+   "example_video": {
+    "text": "für mich ist immer die Feuchtigkeitscreme wichtig",
+    "t": 139
+   },
+   "example_new": "Im Winter brauche ich Feuchtigkeitscreme."
+  },
+  {
+   "id": "v07",
+   "de": "Husten",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "cough",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Wenn man zum Beispiel Husten hat",
+    "t": 163
+   },
+   "example_new": "Ich habe seit Tagen Husten."
+  },
+  {
+   "id": "v08",
+   "de": "Salbe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Salben",
+   "en": "ointment",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Ich benutze gerade eine Salbe dagegen",
+    "t": 230
+   },
+   "example_new": "Trag die Salbe zweimal täglich auf."
+  },
+  {
+   "id": "v09",
+   "de": "Pflaster",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Pflaster",
+   "en": "plaster",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "ein Wärmepflaster",
+    "t": 206
+   },
+   "example_new": "Hast du ein Pflaster?"
+  },
+  {
+   "id": "v10",
+   "de": "Fieber",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "fever",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "gegen Kopfschmerzen und Fieber",
+    "t": 312
+   },
+   "example_new": "Das Kind hat hohes Fieber."
+  },
+  {
+   "id": "v11",
+   "de": "beachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to observe, to pay attention to",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Muss ich sonst noch etwas beachten?",
+    "t": 332
+   },
+   "example_new": "Bitte beachten Sie die Dosierung.",
+   "forms": "beachtet – hat beachtet"
+  },
+  {
+   "id": "v12",
+   "de": "Gute Besserung!",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "Get well soon!",
+   "level": "expression",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Gute Besserung!",
+    "t": 354
+   },
+   "example_new": "Gute Besserung, ich hoffe, es geht dir bald besser!"
+  },
+  {
+   "id": "v13",
+   "de": "Rezept",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Rezepte",
+   "en": "prescription",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Ich brauche ein Rezept.",
+    "t": 407
+   },
+   "example_new": "Der Arzt stellt ein Rezept aus."
+  },
+  {
+   "id": "v14",
+   "de": "rezeptpflichtig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "prescription-only",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Das Antibiotikum ist in Deutschland rezeptpflichtig.",
+    "t": 437
+   },
+   "example_new": "Dieses Medikament ist rezeptpflichtig."
+  },
+  {
+   "id": "v15",
+   "de": "entzündet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "inflamed",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Ich habe eine entzündete Stelle",
+    "t": 431
+   },
+   "example_new": "Mein Hals ist entzündet."
+  },
+  {
+   "id": "v16",
+   "de": "ein Rezept einlösen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to fill a prescription",
+   "level": "expression",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Ich möchte gerne ein Rezept einlösen.",
+    "t": 490
+   },
+   "example_new": "Ich löse das Rezept in der Apotheke ein."
+  },
+  {
+   "id": "v17",
+   "de": "Gesundheitskarte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gesundheitskarten",
+   "en": "health insurance card",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Haben Sie Ihre Gesundheitskarte dabei?",
+    "t": 493
+   },
+   "example_new": "Vergessen Sie Ihre Gesundheitskarte nicht!"
+  },
+  {
+   "id": "v18",
+   "de": "Dosierung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Dosierungen",
+   "en": "dosage",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Kennen Sie die Dosierung und die Anwendung?",
+    "t": 497
+   },
+   "example_new": "Die Dosierung steht auf der Packung."
+  },
+  {
+   "id": "v19",
+   "de": "Zuzahlung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Zuzahlungen",
+   "en": "co-payment",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Dann sind das 5 Euro Zuzahlung.",
+    "t": 522
+   },
+   "example_new": "Für Medikamente gibt es eine Zuzahlung."
+  },
+  {
+   "id": "v20",
+   "de": "Beleg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Belege",
+   "en": "receipt",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Brauchen Sie den Beleg?",
+    "t": 522
+   },
+   "example_new": "Ich brauche einen Beleg für die Steuer."
+  },
+  {
+   "id": "v21",
+   "de": "aufstoßen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to burp",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Und müssen Sie eher säuerlich aufstoßen",
+    "t": 568
+   },
+   "example_new": "Nach dem Essen muss ich aufstoßen.",
+   "forms": "stößt auf – hat aufgestoßen"
+  },
+  {
+   "id": "v22",
+   "de": "beruhigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to calm, to soothe",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Die beruhigen den Magen",
+    "t": 582
+   },
+   "example_new": "Tee beruhigt den Magen.",
+   "forms": "beruhigt – hat beruhigt"
+  },
+  {
+   "id": "v23",
+   "de": "freiverkäuflich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "over-the-counter",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Es gibt nicht so viel Freiverkäufliches wie woanders.",
+    "t": 641
+   },
+   "example_new": "Dieses Mittel ist freiverkäuflich."
+  },
+  {
+   "id": "v24",
+   "de": "Beratung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Beratungen",
+   "en": "advice, consultation",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Nur nach einer guten Beratung bekommt man ein Medikament.",
+    "t": 687
+   },
+   "example_new": "Danke für die Beratung!"
+  },
+  {
+   "id": "v25",
+   "de": "hervorrufen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to cause",
+   "level": "extra",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "kann Leberschäden und Nierenschäden hervorrufen",
+    "t": 687
+   },
+   "example_new": "Stress kann Kopfschmerzen hervorrufen.",
+   "forms": "ruft hervor – hat hervorgerufen"
+  }
+ ],
+ "vocab_map": {
+  "title": "In der Apotheke",
+  "groups": [
+   {
+    "label": "Gesundheit",
+    "items": [
+     "die Apotheke",
+     "der Notdienst",
+     "der Husten",
+     "die Salbe",
+     "das Pflaster",
+     "das Fieber",
+     "beachten",
+     "Gute Besserung!",
+     "das Rezept",
+     "rezeptpflichtig",
+     "entzündet",
+     "ein Rezept einlösen",
+     "die Gesundheitskarte",
+     "die Dosierung",
+     "die Zuzahlung",
+     "aufstoßen",
+     "beruhigen",
+     "freiverkäuflich",
+     "die Beratung",
+     "hervorrufen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "die Öffnungszeiten"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "Dienst haben"
+    ]
+   },
+   {
+    "label": "Einkaufen",
+    "items": [
+     "der Tresen",
+     "der Beleg"
+    ]
+   },
+   {
+    "label": "Körperpflege",
+    "items": [
+     "die Feuchtigkeitscreme"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Höfliche Bitten am Telefon: Könnten Sie …? Ich möchte gerne …",
+   "title_en": "Polite requests at the pharmacy",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 39)",
+   "explanation": "On the phone, polite forms are essential. Requests: Können Sie …? (polite) → Könnten Sie …? (more polite) → Würden Sie bitte …? Wishes: Ich möchte gerne … / Ich hätte gern … / Könnte ich …? Offers by the other side: Darf ich Ihnen …? Wenn Sie …, können Sie … The verb at the end in könnten-questions: Könnten Sie das bitte noch einmal wiederholen? In shops and at the pharmacy, Konjunktiv II (bräuchte, hätten, könnten) sounds more polite.",
+   "table": {
+    "head": [
+     "Funktion",
+     "höflich",
+     "sehr höflich"
+    ],
+    "rows": [
+     [
+      "Bitte",
+      "Können Sie langsam sprechen?",
+      "Könnten Sie bitte langsamer sprechen?"
+     ],
+     [
+      "Wunsch",
+      "Ich möchte einen Termin.",
+      "Ich möchte gerne einen Termin vereinbaren."
+     ],
+     [
+      "Erlaubnis",
+      "Kann ich …?",
+      "Könnte ich auch noch …?"
+     ],
+     [
+      "Angebot",
+      "Soll ich …?",
+      "Darf ich Ihnen …?"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich bräuchte etwas gegen Husten.",
+    "Hätten Sie etwas gegen Bauchschmerzen?",
+    "Könnten Sie mir die Dosierung erklären?"
+   ],
+   "pitfall": "On the phone, polite phrases are more important than face to face. Avoid the imperative alone (*Wiederholen Sie!*) – add bitte and use the Konjunktiv II: Könnten Sie das bitte wiederholen?",
+   "quick_check": [
+    {
+     "q": "___ Sie das bitte wiederholen? (können, Konj. II)",
+     "a": "Könnten"
+    },
+    {
+     "q": "Ich ___ gerne einen Termin vereinbaren. (mögen)",
+     "a": "möchte"
+    },
+    {
+     "q": "___ ich Ihnen die Kosten zurückerstatten?",
+     "a": "Darf"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Ich brauche ein Rezept. Ich brauche, oder: Ich bräuchte.",
+     "t": 407
+    },
+    {
+     "text": "Haben Sie etwas gegen Kopfschmerzen?",
+     "t": 285
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "In der Apotheke",
+   "title_en": "At the pharmacy",
+   "level_note": null,
+   "explanation": "Customer: Haben Sie etwas gegen …? / Ich habe Kopf-/Bauch-/Halsschmerzen. / Ich möchte ein Rezept einlösen. / Muss ich noch etwas beachten? / Wie oft muss ich das nehmen? Pharmacist: Welche Art von Schmerzen haben Sie? / Das ist rezeptpflichtig. / Nehmen Sie dreimal täglich … / Haben Sie Ihre Gesundheitskarte dabei? / Mit Karte oder bar? / Gute Besserung!",
+   "table": {
+    "head": [
+     "Situation",
+     "Kunde",
+     "Apothekerin"
+    ],
+    "rows": [
+     [
+      "Medikament",
+      "Haben Sie etwas gegen Fieber?",
+      "Ich empfehle Ihnen …"
+     ],
+     [
+      "Rezept",
+      "Ich möchte ein Rezept einlösen.",
+      "Haben Sie Ihre Gesundheitskarte dabei?"
+     ],
+     [
+      "Anwendung",
+      "Wie oft muss ich das nehmen?",
+      "Dreimal täglich nach dem Essen."
+     ],
+     [
+      "Bezahlen",
+      "Mit Karte, bitte.",
+      "Brauchen Sie den Beleg?"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Haben Sie etwas dagegen?",
+     "t": 301
+    },
+    {
+     "text": "Muss ich sonst noch etwas beachten?",
+     "t": 332
+    }
+   ],
+   "examples_new": [
+    "Ich hätte gern etwas gegen Halsschmerzen.",
+    "Ist das rezeptpflichtig?",
+    "Wie viele Tabletten darf ich am Tag nehmen?"
+   ],
+   "pitfall": "gegen + Akk.: etwas gegen Kopfschmerzen / gegen den Husten.",
+   "quick_check": [
+    {
+     "q": "Ask for something for a cough",
+     "a": "Haben Sie etwas gegen Husten?"
+    },
+    {
+     "q": "Fill a prescription",
+     "a": "Ich möchte ein Rezept einlösen."
+    },
+    {
+     "q": "Get well soon!",
+     "a": "Gute Besserung!"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "z und tz = [ts]",
+  "explanation": "German z is always [ts]: Zeit, Zug, zehn, tz in Platz, Katze. Practise: zwanzig Zitronen.",
+  "items": [
+   {
+    "de": "die Zuzahlung",
+    "note": "ZU-zah-lung"
+   },
+   {
+    "de": "rezeptpflichtig",
+    "note": "re-ZEPT-pflich-tig"
+   },
+   {
+    "de": "die Dosierung",
+    "note": "do-SIE-rung"
+   },
+   {
+    "de": "die Apotheke",
+    "note": "a-po-THE-ke"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Halsschmerzen",
+   "context": "In der Apotheke. / At the pharmacy.",
+   "lines": [
+    {
+     "speaker": "Kundin",
+     "text": "Guten Tag, hätten Sie etwas gegen Halsschmerzen?"
+    },
+    {
+     "speaker": "Apotheker",
+     "text": "Haben Sie auch Fieber?"
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Nein, nur Halsschmerzen."
+    },
+    {
+     "speaker": "Apotheker",
+     "text": "Dann empfehle ich Lutschtabletten. Alle zwei Stunden eine. Gute Besserung!"
+    }
+   ]
+  },
+  {
+   "title": "Rezept einlösen",
+   "context": "In der Apotheke. / At the pharmacy.",
+   "lines": [
+    {
+     "speaker": "Kunde",
+     "text": "Ich möchte dieses Rezept einlösen."
+    },
+    {
+     "speaker": "Apothekerin",
+     "text": "Gern. Haben Sie Ihre Gesundheitskarte dabei?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Ja, hier. Wie oft muss ich das nehmen?"
+    },
+    {
+     "speaker": "Apothekerin",
+     "text": "Zweimal täglich nach dem Essen. Das macht 5 Euro Zuzahlung."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Apotheke",
+     "pharmacy"
+    ],
+    [
+     "Öffnungszeiten",
+     "opening hours"
+    ],
+    [
+     "Dienst haben",
+     "to be on duty"
+    ],
+    [
+     "Notdienst",
+     "emergency service"
+    ],
+    [
+     "Tresen",
+     "counter"
+    ],
+    [
+     "Feuchtigkeitscreme",
+     "moisturiser"
+    ],
+    [
+     "Husten",
+     "cough"
+    ],
+    [
+     "Salbe",
+     "ointment"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Pflaster“ in diesem Satz? „ein Wärmepflaster“",
+     "options": [
+      "to be on duty",
+      "pharmacy",
+      "plaster"
+     ],
+     "answer": 2,
+     "explain": "plaster",
+     "t": 206
+    },
+    {
+     "q": "Was bedeutet „Fieber“ in diesem Satz? „gegen Kopfschmerzen und Fieber“",
+     "options": [
+      "Get well soon!",
+      "ointment",
+      "fever"
+     ],
+     "answer": 2,
+     "explain": "fever",
+     "t": 312
+    },
+    {
+     "q": "Was bedeutet „beachten“ in diesem Satz? „Muss ich sonst noch etwas beachten?“",
+     "options": [
+      "to observe, to pay attention to",
+      "to calm, to soothe",
+      "ointment"
+     ],
+     "answer": 0,
+     "explain": "to observe, to pay attention to",
+     "t": 332
+    },
+    {
+     "q": "Was bedeutet „Gute Besserung!“ in diesem Satz? „Gute Besserung!“",
+     "options": [
+      "prescription",
+      "over-the-counter",
+      "Get well soon!"
+     ],
+     "answer": 2,
+     "explain": "Get well soon!",
+     "t": 354
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Normalerweise haben Apotheken sonntags geschlossen.",
+     "answer": true,
+     "explain": "„… am Sonntag und am Feiertag geschlossen.“",
+     "t": 77
+    },
+    {
+     "q": "Antibiotika bekommt man in Deutschland ohne Rezept.",
+     "answer": false,
+     "explain": "„… rezeptpflichtig.“",
+     "t": 407
+    },
+    {
+     "q": "Für das Rezept zahlt Janusch 5 Euro Zuzahlung.",
+     "answer": true,
+     "explain": "„… 5 Euro Zuzahlung.“",
+     "t": 522
+    },
+    {
+     "q": "In Deutschland gibt es Schmerzmittel im Supermarkt.",
+     "answer": false,
+     "explain": "„Bei uns nicht.“",
+     "t": 677
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Wir gehen heute in eine ___.",
+     "answers": [
+      "Apotheke"
+     ],
+     "explain": "Apotheke – pharmacy",
+     "t": 0
+    },
+    {
+     "q": "Gucken wir uns die ___ an.",
+     "answers": [
+      "Öffnungszeiten"
+     ],
+     "explain": "Öffnungszeiten – opening hours",
+     "t": 43
+    },
+    {
+     "q": "Es gibt aber immer ___.",
+     "answers": [
+      "Notdienste"
+     ],
+     "explain": "Notdienst – emergency service",
+     "t": 77
+    },
+    {
+     "q": "Es gibt den ___.",
+     "answers": [
+      "Tresen"
+     ],
+     "explain": "Tresen – counter",
+     "t": 112
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "für mich ist immer die ___ wichtig",
+     "answers": [
+      "Feuchtigkeitscreme"
+     ],
+     "explain": "Feuchtigkeitscreme – moisturiser",
+     "t": 139
+    },
+    {
+     "q": "Wenn man zum Beispiel ___ hat",
+     "answers": [
+      "Husten"
+     ],
+     "explain": "Husten – cough",
+     "t": 163
+    },
+    {
+     "q": "Ich benutze gerade eine ___ dagegen",
+     "answers": [
+      "Salbe"
+     ],
+     "explain": "Salbe – ointment",
+     "t": 230
+    },
+    {
+     "q": "gegen Kopfschmerzen und ___",
+     "answers": [
+      "Fieber"
+     ],
+     "explain": "Fieber – fever",
+     "t": 312
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Das Kind hat hohes ___. (Fieber)",
+     "answers": [
+      "Fieber"
+     ],
+     "explain": "Fieber – fever"
+    },
+    {
+     "q": "Bitte ___ Sie die Dosierung. (beachten)",
+     "answers": [
+      "beachten"
+     ],
+     "explain": "beachten – to observe, to pay attention to"
+    },
+    {
+     "q": "Der Arzt stellt ein ___ aus. (Rezept)",
+     "answers": [
+      "Rezept"
+     ],
+     "explain": "Rezept – prescription"
+    },
+    {
+     "q": "Dieses Medikament ist ___. (rezeptpflichtig)",
+     "answers": [
+      "rezeptpflichtig"
+     ],
+     "explain": "rezeptpflichtig – prescription-only"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "wichtige Sachen.",
+      "zwei",
+      "Ich denke,"
+     ],
+     "answer": "Ich denke, zwei wichtige Sachen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ich bräuchte.",
+      "oder:",
+      "Ich brauche,"
+     ],
+     "answer": "Ich brauche, oder: Ich bräuchte.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Beleg haben?",
+      "den",
+      "Wollen Sie"
+     ],
+     "answer": "Wollen Sie den Beleg haben?",
+     "alt": []
+    },
+    {
+     "words": [
+      "das 5",
+      "Euro Zuzahlung.",
+      "Dann sind"
+     ],
+     "answer": "Dann sind das 5 Euro Zuzahlung.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Stress kann Kopfschmerzen ___.",
+     "options": [
+      "hervorrufen",
+      "Notdienst",
+      "Husten"
+     ],
+     "answer": 0,
+     "explain": "hervorrufen – to cause"
+    },
+    {
+     "q": "Danke für die ___!",
+     "options": [
+      "Pflaster",
+      "Salbe",
+      "Beratung"
+     ],
+     "answer": 2,
+     "explain": "Beratung – advice, consultation"
+    },
+    {
+     "q": "Dieses Mittel ist ___.",
+     "options": [
+      "rezeptpflichtig",
+      "freiverkäuflich",
+      "aufstoßen"
+     ],
+     "answer": 1,
+     "explain": "freiverkäuflich – over-the-counter"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Schreiben Sie einen Dialog in der Apotheke: Sie haben ein Symptom, fragen nach einem Medikament, nach der Dosierung und bezahlen.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "In der Apotheke"
+    }
+   ],
+   "model": "Kunde: Guten Tag, ich habe seit gestern starke Kopfschmerzen. Hätten Sie etwas dagegen?\nApothekerin: Haben Sie auch Fieber?\nKunde: Nein, nur Kopfschmerzen.\nApothekerin: Dann empfehle ich Paracetamol. Nehmen Sie maximal drei Tabletten am Tag und trinken Sie viel Wasser.\nKunde: Muss ich sonst noch etwas beachten?\nApothekerin: Wenn es nach drei Tagen nicht besser ist, gehen Sie bitte zum Arzt.\nKunde: Vielen Dank! Ich zahle mit Karte.\nApothekerin: Gerne. Gute Besserung!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spielen Sie zu zweit drei Apotheken-Szenen: Kopfschmerzen, Rezept einlösen, Bauchschmerzen.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Haben Sie etwas gegen …?",
+   "Ich habe seit … Schmerzen.",
+   "Muss ich noch etwas beachten?",
+   "Ich möchte ein Rezept einlösen.",
+   "Gute Besserung!"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „pharmacy“ auf Deutsch?",
+    "a": "Apotheke"
+   },
+   {
+    "q": "Wie sagt man „opening hours“ auf Deutsch?",
+    "a": "Öffnungszeiten"
+   },
+   {
+    "q": "Wie sagt man „to be on duty“ auf Deutsch?",
+    "a": "Dienst haben"
+   },
+   {
+    "q": "Wie sagt man „emergency service“ auf Deutsch?",
+    "a": "Notdienst"
+   },
+   {
+    "q": "Wie sagt man „counter“ auf Deutsch?",
+    "a": "Tresen"
+   },
+   {
+    "q": "Wie sagt man „moisturiser“ auf Deutsch?",
+    "a": "Feuchtigkeitscreme"
+   }
+  ],
+  "can_do": [
+   "I ask for medicine at the pharmacy.",
+   "I understand dosage and use.",
+   "I fill a prescription.",
+   "I know differences from pharmacies in other countries."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wann waren Sie zuletzt in einer Apotheke?",
+   "Was ist in Ihrem Land anders?",
+   "Was hilft Ihnen gegen Kopfschmerzen?",
+   "Wie erklären Sie Ihre Symptome?"
+  ]
+ },
+ "culture_note": {
+  "title": "Apotheken in Deutschland",
+  "text": "German pharmacies ('Apotheken') are always run by trained pharmacists and are recognisable by the red Gothic A. Many medicines that are sold in supermarkets elsewhere are only available in pharmacies, and antibiotics always require a prescription. Outside opening hours, one pharmacy in each area provides an emergency service ('Notdienst'); a list is posted on every pharmacy door and online. For prescription medicines, people with statutory health insurance pay a co-payment ('Zuzahlung') of 5 to 10 euros; children are exempt. Since 2024, most prescriptions are electronic ('E-Rezept') and stored on the health insurance card."
+ }
+}

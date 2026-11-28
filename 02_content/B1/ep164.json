@@ -629,7 +629,9 @@
     "text": "nach meinem eigenen Rezept",
     "t": 79
    },
-   "example_new": "Hast du ein gutes Rezept?"
+   "example_new": "Hast du ein gutes Rezept?",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -644,7 +646,9 @@
     "text": "dieses Gefühl der Überraschung",
     "t": 91
    },
-   "example_new": "Das ist eine schöne Überraschung!"
+   "example_new": "Das ist eine schöne Überraschung!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -659,7 +663,9 @@
     "text": "Wir haben jetzt einen Drehtermin.",
     "t": 140
    },
-   "example_new": "Der Drehtermin ist um neun."
+   "example_new": "Der Drehtermin ist um neun.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -674,7 +680,9 @@
     "text": "Ich dachte, Janusch wäre schon längst aufgestanden.",
     "t": 160
    },
-   "example_new": "Das weiß ich längst."
+   "example_new": "Das weiß ich längst.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -689,7 +697,9 @@
     "text": "vielleicht auch ein bisschen wütend",
     "t": 160
    },
-   "example_new": "Er war wütend auf mich."
+   "example_new": "Er war wütend auf mich.",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -721,7 +731,9 @@
     "t": 218
    },
    "example_new": "Aus Neugier habe ich gefragt.",
-   "note": "neugierig"
+   "note": "neugierig",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -752,7 +764,9 @@
     "text": "Die sind alle in der Spülmaschine.",
     "t": 370
    },
-   "example_new": "Räum bitte die Spülmaschine aus!"
+   "example_new": "Räum bitte die Spülmaschine aus!",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -767,7 +781,9 @@
     "text": "direkt aus der Karaffe",
     "t": 373
    },
-   "example_new": "Eine Karaffe Wasser, bitte."
+   "example_new": "Eine Karaffe Wasser, bitte.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -783,7 +799,9 @@
     "t": 373
    },
    "example_new": "Stört es dich, wenn ich das Fenster öffne?",
-   "forms": "stört – hat gestört"
+   "forms": "stört – hat gestört",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -889,7 +907,9 @@
     "text": "Ich bin gespannt auf eure Antworten.",
     "t": 607
    },
-   "example_new": "Ich bin gespannt auf den Film."
+   "example_new": "Ich bin gespannt auf den Film.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -900,7 +920,8 @@
     "items": [
      "sich verstecken",
      "hinzufügen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -909,7 +930,8 @@
      "die Wortart",
      "betonen",
      "der Fragesatz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -918,26 +940,30 @@
      "ausweichen",
      "der Tonfall",
      "zum Ausdruck bringen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "Schritt für Schritt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zahlen",
     "items": [
      "ungefähr"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Küche",
     "items": [
      "das Rezept",
      "die Karaffe"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Gefühle",
@@ -947,32 +973,37 @@
      "die Neugier",
      "stören",
      "gespannt sein auf"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Arbeit",
     "items": [
      "der Drehtermin"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Zeit",
     "items": [
      "längst"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Haushalt",
     "items": [
      "die Spülmaschine"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Gesundheit",
     "items": [
      "unhygienisch",
      "der Arzttermin"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

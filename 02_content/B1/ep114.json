@@ -419,8 +419,8 @@
     "t": 46
    },
    "example_new": "Bei dieser Ärztin bist du gut aufgehoben.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v05",
@@ -452,8 +452,8 @@
    },
    "example_new": "Mit Regen habe ich nicht gerechnet.",
    "forms": "rechnet – hat gerechnet",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v07",
@@ -470,8 +470,8 @@
    },
    "example_new": "Hast du Bargeld dabei?",
    "note": "bar zahlen",
-   "icon": "cash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cash"
   },
   {
    "id": "v08",
@@ -488,8 +488,8 @@
    },
    "example_new": "Ich bevorzuge Tee.",
    "forms": "bevorzugt – hat bevorzugt",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v09",
@@ -506,8 +506,8 @@
    },
    "example_new": "Die Quelle ist vertrauenswürdig.",
    "note": "das Vertrauen",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v10",
@@ -524,8 +524,8 @@
    },
    "example_new": "Der Geldautomat ist kaputt.",
    "note": "n-Deklination: zum Geldautomaten",
-   "icon": "cash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cash"
   },
   {
    "id": "v11",
@@ -557,8 +557,8 @@
    },
    "example_new": "Die Bank hat heute geschlossen.",
    "note": "Gegenteil: geöffnet haben / aufhaben (ugs.)",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v13",
@@ -590,8 +590,8 @@
     "t": 174
    },
    "example_new": "Das Restaurant hat montags Ruhetag.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v15",
@@ -607,8 +607,8 @@
     "t": 174
    },
    "example_new": "An der Tankstelle gibt es auch Brötchen.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v16",
@@ -657,8 +657,8 @@
    },
    "example_new": "Ich bin ihm im Supermarkt begegnet.",
    "forms": "begegnet – ist begegnet",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v19",
@@ -689,8 +689,8 @@
     "t": 286
    },
    "example_new": "Der Stecker passt nicht in die Steckdose.",
-   "icon": "plug",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "plug"
   },
   {
    "id": "v21",
@@ -706,8 +706,8 @@
     "t": 302
    },
    "example_new": "Weißt du schon Bescheid?",
-   "icon": "brain",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "brain"
   },
   {
    "id": "v22",
@@ -754,8 +754,8 @@
     "t": 371
    },
    "example_new": "Auf dem Radweg darf man nicht laufen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -771,8 +771,8 @@
     "t": 371
    },
    "example_new": "Fußgänger haben hier Vorrang.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v26",
@@ -788,8 +788,8 @@
     "t": 371
    },
    "example_new": "Er war wütend auf mich.",
-   "icon": "mood-angry",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-angry"
   },
   {
    "id": "v27",
@@ -805,8 +805,8 @@
     "t": 405
    },
    "example_new": "Bitte bezahlen Sie im Voraus.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v28",
@@ -824,8 +824,8 @@
    "example_new": "Ich habe ein Hotel gebucht.",
    "forms": "bucht – hat gebucht",
    "note": "die Buchung",
-   "icon": "book",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "book"
   }
  ],
  "vocab_map": {

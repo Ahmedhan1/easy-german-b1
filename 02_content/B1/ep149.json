@@ -523,8 +523,8 @@
     "t": 0
    },
    "example_new": "Ich bin gespannt auf den Film.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v03",
@@ -540,8 +540,8 @@
     "t": 20
    },
    "example_new": "Im Winter mag ich die Gemütlichkeit.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -573,8 +573,8 @@
     "t": 24
    },
    "example_new": "Die Umgebung ist sehr ruhig.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v06",
@@ -606,8 +606,8 @@
     "t": 24
    },
    "example_new": "Die Atmosphäre im Team ist super.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -623,8 +623,8 @@
     "t": 68
    },
    "example_new": "Nach der Arbeit bin ich hundemüde.",
-   "icon": "dog",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "dog"
   },
   {
    "id": "v09",
@@ -655,8 +655,8 @@
     "t": 92
    },
    "example_new": "Im Garten fliegt ein Schmetterling.",
-   "icon": "butterfly",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "butterfly"
   },
   {
    "id": "v11",
@@ -688,8 +688,8 @@
     "t": 115
    },
    "example_new": "Erzähl mal einen Witz!",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v13",
@@ -737,8 +737,8 @@
     "t": 151
    },
    "example_new": "Ich war total verblüfft.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v16",
@@ -861,8 +861,8 @@
     "t": 262
    },
    "example_new": "Wir machen das Beste daraus.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v24",
@@ -895,8 +895,8 @@
    },
    "example_new": "Hat alles geklappt?",
    "forms": "klappt – hat geklappt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

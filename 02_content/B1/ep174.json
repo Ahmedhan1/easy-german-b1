@@ -811,7 +811,9 @@
     "text": "wir alle waren begeistert von einem Land",
     "t": 101
    },
-   "example_new": "Ich bin begeistert von der Landschaft."
+   "example_new": "Ich bin begeistert von der Landschaft.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -826,7 +828,9 @@
     "text": "Aus dem ersten Besuch wurde später ein regelmäßiger Schüleraustausch",
     "t": 141
    },
-   "example_new": "Ich habe einen Schüleraustausch in Frankreich gemacht."
+   "example_new": "Ich habe einen Schüleraustausch in Frankreich gemacht.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -842,7 +846,9 @@
     "t": 141
    },
    "example_new": "Die Reise hat mich sehr geprägt.",
-   "forms": "prägt – hat geprägt"
+   "forms": "prägt – hat geprägt",
+   "icon": "shape",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -888,7 +894,9 @@
     "text": "ganz rührend verabschiedet wird",
     "t": 284
    },
-   "example_new": "Das war eine rührende Geste."
+   "example_new": "Das war eine rührende Geste.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -918,7 +926,9 @@
     "text": "gibt es ein ganzes Internat",
     "t": 408
    },
-   "example_new": "Er war fünf Jahre im Internat."
+   "example_new": "Er war fünf Jahre im Internat.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -933,7 +943,9 @@
     "text": "Janusch ist heute nah am Wasser gebaut.",
     "t": 451
    },
-   "example_new": "Meine Oma ist nah am Wasser gebaut."
+   "example_new": "Meine Oma ist nah am Wasser gebaut.",
+   "icon": "glass-full",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -948,7 +960,9 @@
     "text": "Mit der Hilfe von Spendengeldern",
     "t": 475
    },
-   "example_new": "Die Schule lebt von Spendengeldern."
+   "example_new": "Die Schule lebt von Spendengeldern.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -993,7 +1007,9 @@
     "text": "ziemlich beeindruckend, aber auch bedrückend",
     "t": 771
    },
-   "example_new": "Die Stimmung war bedrückend."
+   "example_new": "Die Stimmung war bedrückend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1023,7 +1039,9 @@
     "text": "auch unsere Reise eine unerwartete Wende nimmt",
     "t": 813
    },
-   "example_new": "Die Geschichte nahm eine überraschende Wende."
+   "example_new": "Die Geschichte nahm eine überraschende Wende.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1068,7 +1086,9 @@
     "text": "ich bin überhaupt nicht zur Ruhe gekommen",
     "t": 961
    },
-   "example_new": "Im Urlaub komme ich endlich zur Ruhe."
+   "example_new": "Im Urlaub komme ich endlich zur Ruhe.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1083,7 +1103,9 @@
     "text": "heute doch spontan die Zelte hier abzubrechen",
     "t": 1111
    },
-   "example_new": "Wir brechen in Berlin die Zelte ab."
+   "example_new": "Wir brechen in Berlin die Zelte ab.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1129,7 +1151,9 @@
     "text": "In diesen Tagen fühle ich mich so unbeschwert wie lange nicht mehr.",
     "t": 1760
    },
-   "example_new": "Wir hatten eine unbeschwerte Kindheit."
+   "example_new": "Wir hatten eine unbeschwerte Kindheit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1189,7 +1213,9 @@
     "text": "dass ich mir wieder meiner Privilegien bewusst geworden bin",
     "t": 2220
    },
-   "example_new": "Ich bin mir des Risikos bewusst."
+   "example_new": "Ich bin mir des Risikos bewusst.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1200,19 +1226,22 @@
     "items": [
      "einzigartig",
      "atemberaubend"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Wahrscheinlichkeit",
     "items": [
      "womöglich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "der Zivildienst"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1223,45 +1252,52 @@
      "bedrückend",
      "zur Ruhe kommen",
      "unbeschwert"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bildung",
     "items": [
      "der Schüleraustausch",
      "das Internat"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
     "items": [
      "prägen",
      "eine Wende nehmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geografie",
     "items": [
      "die Bevölkerungsdichte"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "wiederbeleben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "aufgeschlossen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
     "items": [
      "das Spendengeld"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Geschichte",
@@ -1269,31 +1305,36 @@
      "die Kolonialherrschaft",
      "die Unabhängigkeit",
      "die Unterdrückung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Atemnot"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "unbewohnbar"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "die Zelte abbrechen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Feste",
     "items": [
      "nachfeiern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
@@ -1301,13 +1342,15 @@
      "Revue passieren lassen",
      "die Erkenntnis",
      "sich bewusst sein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "die Tugend"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

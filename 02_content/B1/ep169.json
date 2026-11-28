@@ -941,7 +941,9 @@
     "text": "aber derzeit ist es sehr schwierig",
     "t": 19
    },
-   "example_new": "Derzeit arbeite ich von zu Hause."
+   "example_new": "Derzeit arbeite ich von zu Hause.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -956,7 +958,9 @@
     "text": "das ist einfach mich treiben lassen",
     "t": 48
    },
-   "example_new": "Im Urlaub lasse ich mich treiben."
+   "example_new": "Im Urlaub lasse ich mich treiben.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -972,7 +976,9 @@
     "t": 48
    },
    "example_new": "Die Blumen erfreuen mich.",
-   "forms": "erfreut – hat erfreut"
+   "forms": "erfreut – hat erfreut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -987,7 +993,9 @@
     "text": "und vielleicht noch ein paar Klamotten",
     "t": 76
    },
-   "example_new": "Ich brauche neue Klamotten."
+   "example_new": "Ich brauche neue Klamotten.",
+   "icon": "shirt",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1065,7 +1073,9 @@
     "text": "Ich bin Friseurin.",
     "t": 163
    },
-   "example_new": "Meine Friseurin ist super."
+   "example_new": "Meine Friseurin ist super.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1081,7 +1091,9 @@
     "t": 168
    },
    "example_new": "Wir erkunden die Stadt mit dem Rad.",
-   "forms": "erkundet – hat erkundet"
+   "forms": "erkundet – hat erkundet",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1111,7 +1123,9 @@
     "text": "das ist eine Veranstaltung, die ist einmal jährlich in Kiel",
     "t": 189
    },
-   "example_new": "Die Veranstaltung beginnt um acht."
+   "example_new": "Die Veranstaltung beginnt um acht.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1126,7 +1140,9 @@
     "text": "wie ein Jahrmarkt",
     "t": 189
    },
-   "example_new": "Auf dem Jahrmarkt gibt es Karussells."
+   "example_new": "Auf dem Jahrmarkt gibt es Karussells.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1141,7 +1157,9 @@
     "text": "Wir waren nur oben auf der Aussichtsplattform",
     "t": 244
    },
-   "example_new": "Von der Aussichtsplattform sieht man den Hafen."
+   "example_new": "Von der Aussichtsplattform sieht man den Hafen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1156,7 +1174,9 @@
     "text": "Berufsschule.",
     "t": 283
    },
-   "example_new": "Ich gehe zweimal pro Woche in die Berufsschule."
+   "example_new": "Ich gehe zweimal pro Woche in die Berufsschule.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1217,7 +1237,9 @@
     "text": "aber heute ist noch Freiraum",
     "t": 563
    },
-   "example_new": "Ich brauche mehr Freiraum."
+   "example_new": "Ich brauche mehr Freiraum.",
+   "icon": "space",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1232,7 +1254,9 @@
     "text": "Mädelsrunde.",
     "t": 582
    },
-   "example_new": "Am Freitag ist Mädelsrunde."
+   "example_new": "Am Freitag ist Mädelsrunde.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1247,7 +1271,9 @@
     "text": "Ich versuche, mein Zimmer in Ordnung zu bringen",
     "t": 714
    },
-   "example_new": "Ich bringe das bis morgen in Ordnung."
+   "example_new": "Ich bringe das bis morgen in Ordnung.",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1263,7 +1289,9 @@
     "t": 721
    },
    "example_new": "Am Wochenende erhole ich mich.",
-   "forms": "erholt sich – hat sich erholt"
+   "forms": "erholt sich – hat sich erholt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1279,7 +1307,9 @@
     "t": 740
    },
    "example_new": "Ich habe heute verschlafen.",
-   "forms": "verschläft – hat verschlafen"
+   "forms": "verschläft – hat verschlafen",
+   "icon": "clock",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1289,7 +1319,8 @@
     "label": "Kommunikation",
     "items": [
      "plaudern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planung",
@@ -1298,19 +1329,22 @@
      "einplanen",
      "umsetzen",
      "auf sich zukommen lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "die Besichtigung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "derzeit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit",
@@ -1321,70 +1355,81 @@
      "der Freiraum",
      "die Mädelsrunde",
      "sich erholen"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Gefühle",
     "items": [
      "erfreuen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kleidung",
     "items": [
      "die Klamotten"
-    ]
+    ],
+    "icon": "shirt"
    },
    {
     "label": "Medien",
     "items": [
      "promoten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "tapfer"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "die Friseurin"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Reisen",
     "items": [
      "erkunden",
      "die Aussichtsplattform"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Kultur",
     "items": [
      "die Ausstellung",
      "proben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausbildung",
     "items": [
      "die Berufsschule",
      "die Ausbildung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Haushalt",
     "items": [
      "in Ordnung bringen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Alltag",
     "items": [
      "verschlafen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

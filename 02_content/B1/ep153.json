@@ -703,7 +703,9 @@
     "text": "Und wie kommt dieser Rhythmus zustande?",
     "t": 107
    },
-   "example_new": "Ich habe einen festen Rhythmus."
+   "example_new": "Ich habe einen festen Rhythmus.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -718,7 +720,9 @@
     "text": "Und wie kommt dieser Rhythmus zustande?",
     "t": 107
    },
-   "example_new": "Wie ist der Kontakt zustande gekommen?"
+   "example_new": "Wie ist der Kontakt zustande gekommen?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -733,7 +737,9 @@
     "text": "Das ist ein Bedürfnis, sich gegenseitig zu melden",
     "t": 110
    },
-   "example_new": "Das ist ein menschliches Bedürfnis."
+   "example_new": "Das ist ein menschliches Bedürfnis.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -764,7 +770,9 @@
     "text": "als ich das bislang getan habe",
     "t": 131
    },
-   "example_new": "Bislang hat alles geklappt."
+   "example_new": "Bislang hat alles geklappt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -840,7 +848,9 @@
     "text": "dass sie sich oft einsam fühlt",
     "t": 226
    },
-   "example_new": "Im Winter fühle ich mich manchmal einsam."
+   "example_new": "Im Winter fühle ich mich manchmal einsam.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -856,7 +866,9 @@
     "t": 245
    },
    "example_new": "Kommst du mit dem neuen Handy zurecht?",
-   "forms": "kommt zurecht – ist zurechtgekommen"
+   "forms": "kommt zurecht – ist zurechtgekommen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -871,7 +883,9 @@
     "text": "Über Gott und die Welt.",
     "t": 282
    },
-   "example_new": "Wir haben über Gott und die Welt geredet."
+   "example_new": "Wir haben über Gott und die Welt geredet.",
+   "icon": "sun",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -965,7 +979,9 @@
     "text": "Es gab sehr, sehr viele Streitpunkte",
     "t": 580
    },
-   "example_new": "Geld war immer ein Streitpunkt."
+   "example_new": "Geld war immer ein Streitpunkt.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -980,7 +996,9 @@
     "text": "so sehr davon geprägt war",
     "t": 580
    },
-   "example_new": "Meine Kindheit war von Musik geprägt."
+   "example_new": "Meine Kindheit war von Musik geprägt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1058,34 +1076,39 @@
      "auf eigenen Füßen stehen",
      "geprägt sein von",
      "die Kernfamilie"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Planung",
     "items": [
      "sich ergeben",
      "anstehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "der Rhythmus",
      "bislang"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Handlungen",
     "items": [
      "zustande kommen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gefühle",
     "items": [
      "das Bedürfnis",
      "einsam"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kommunikation",
@@ -1093,40 +1116,46 @@
      "sich melden",
      "Klatsch und Tratsch",
      "über Gott und die Welt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "eng",
      "pflegen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "zurechtkommen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Wohnen",
     "items": [
      "ausziehen",
      "der/die Zugezogene"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konflikte",
     "items": [
      "der Streitpunkt",
      "sich einmischen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "der Stellenwert"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

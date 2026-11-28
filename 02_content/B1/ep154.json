@@ -540,7 +540,9 @@
     "t": 41
    },
    "example_new": "Er geht gut mit Kindern um.",
-   "forms": "geht um – ist umgegangen"
+   "forms": "geht um – ist umgegangen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -587,7 +589,9 @@
     "t": 109
    },
    "example_new": "Das macht keinen Sinn.",
-   "note": "also: Das ergibt keinen Sinn."
+   "note": "also: Das ergibt keinen Sinn.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -634,7 +638,9 @@
     "t": 173
    },
    "example_new": "Ich komme mit der Situation klar.",
-   "forms": "kommt klar – ist klargekommen"
+   "forms": "kommt klar – ist klargekommen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -650,7 +656,9 @@
     "t": 199
    },
    "example_new": "Manche Leute schotten sich ab.",
-   "forms": "schottet sich ab – hat sich abgeschottet"
+   "forms": "schottet sich ab – hat sich abgeschottet",
+   "icon": "cut",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -681,7 +689,9 @@
     "text": "ich kann den Groll auch tatsächlich manchmal verstehen",
     "t": 222
    },
-   "example_new": "Er hegt einen Groll gegen sie."
+   "example_new": "Er hegt einen Groll gegen sie.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -726,7 +736,9 @@
     "text": "man muss quasi ihre Gunst gewinnen",
     "t": 311
    },
-   "example_new": "Er versucht, ihre Gunst zu gewinnen."
+   "example_new": "Er versucht, ihre Gunst zu gewinnen.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -789,7 +801,9 @@
     "t": 556
    },
    "example_new": "Bitte nicht vordrängen!",
-   "forms": "drängt sich vor – hat sich vorgedrängt"
+   "forms": "drängt sich vor – hat sich vorgedrängt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -805,7 +819,9 @@
     "t": 569
    },
    "example_new": "Wir müssen uns hinten anstellen.",
-   "forms": "stellt sich an – hat sich angestellt"
+   "forms": "stellt sich an – hat sich angestellt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -820,7 +836,9 @@
     "text": "Sich nicht von dem ersten Eindruck abschrecken lassen.",
     "t": 593
    },
-   "example_new": "Lass dich nicht abschrecken!"
+   "example_new": "Lass dich nicht abschrecken!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -835,7 +853,9 @@
     "text": "steht einem immer jemand zur Seite",
     "t": 593
    },
-   "example_new": "Meine Freunde stehen mir zur Seite."
+   "example_new": "Meine Freunde stehen mir zur Seite.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -875,7 +895,8 @@
     "label": "Wahrnehmung",
     "items": [
      "auffallen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -888,7 +909,8 @@
      "frech",
      "sich unterkriegen lassen",
      "die Schale"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -896,7 +918,8 @@
      "der Tonfall",
      "bestätigen",
      "pauschal"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
@@ -904,25 +927,29 @@
      "umgehen mit",
      "die Gunst",
      "zur Seite stehen"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Kultur",
     "items": [
      "der Kulturschock"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "Sinn machen"
-    ]
+    ],
+    "icon": "hammer"
    },
    {
     "label": "Konflikte",
     "items": [
      "anpöbeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -930,27 +957,31 @@
      "klarkommen mit",
      "sich vordrängen",
      "sich anstellen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "sich abschotten",
      "verdrängen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "der Groll",
      "sich abschrecken lassen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewegung",
     "items": [
      "sich umdrehen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

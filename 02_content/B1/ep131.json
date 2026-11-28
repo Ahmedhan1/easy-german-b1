@@ -782,8 +782,8 @@
     "t": 38
    },
    "example_new": "Der Kunde war sehr verärgert.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -830,8 +830,8 @@
     "t": 84
    },
    "example_new": "Mit dem Kinderwagen ist die Treppe schwierig.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v09",
@@ -863,8 +863,8 @@
     "t": 96
    },
    "example_new": "Wegen Bauarbeiten fährt die S-Bahn nicht.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -880,8 +880,8 @@
     "t": 96
    },
    "example_new": "Ich kann nichts dafür, dass es regnet!",
-   "icon": "barbell",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "barbell"
   },
   {
    "id": "v12",
@@ -898,8 +898,8 @@
    },
    "example_new": "Der Unterricht fällt heute aus.",
    "forms": "fällt aus – ist ausgefallen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v13",
@@ -915,8 +915,8 @@
     "t": 129
    },
    "example_new": "Ich muss dringend telefonieren.",
-   "icon": "urgent",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "urgent"
   },
   {
    "id": "v14",
@@ -948,8 +948,8 @@
     "t": 141
    },
    "example_new": "Sie putzt sehr gründlich.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v16",
@@ -965,8 +965,8 @@
     "t": 141
    },
    "example_new": "Gib dir mehr Mühe!",
-   "icon": "gift",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "gift"
   },
   {
    "id": "v17",
@@ -982,8 +982,8 @@
     "t": 145
    },
    "example_new": "Der Auftraggeber ist zufrieden.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v18",
@@ -999,8 +999,8 @@
     "t": 176
    },
    "example_new": "Das kann man nicht rückgängig machen.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v19",
@@ -1017,8 +1017,8 @@
    },
    "example_new": "Bleib stehen!",
    "forms": "bleibt stehen – ist stehen geblieben",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v20",
@@ -1051,8 +1051,8 @@
     "t": 219
    },
    "example_new": "Nimm das bitte ernst!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v22",
@@ -1084,8 +1084,8 @@
    },
    "example_new": "Sie pflegt ihre kranke Mutter.",
    "forms": "pflegt – hat gepflegt",
-   "icon": "nurse",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "nurse"
   },
   {
    "id": "v24",
@@ -1102,8 +1102,8 @@
    },
    "example_new": "Bis Freitag müsst ihr die Arbeit abgeben.",
    "forms": "gibt ab – hat abgegeben",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v25",
@@ -1119,8 +1119,8 @@
     "t": 427
    },
    "example_new": "Heute Abend bin ich verabredet.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v26",
@@ -1137,8 +1137,8 @@
    },
    "example_new": "Man sollte Arbeit und Privates nicht vermischen.",
    "forms": "vermischt – hat vermischt",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v27",
@@ -1154,8 +1154,8 @@
     "t": 559
    },
    "example_new": "Sie sah beschämt zu Boden.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v28",
@@ -1171,8 +1171,8 @@
     "t": 579
    },
    "example_new": "Er hat immer eine Antwort parat.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   }
  ],
  "vocab_map": {

@@ -598,7 +598,9 @@
     "text": "ich habe mit ein bisschen Erleichterung reagiert",
     "t": 23
    },
-   "example_new": "Zu meiner Erleichterung war alles gut."
+   "example_new": "Zu meiner Erleichterung war alles gut.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -628,7 +630,9 @@
     "text": "die innere Schleimhaut der Gebärmutter",
     "t": 47
    },
-   "example_new": "Die Gebärmutter ist ein Organ."
+   "example_new": "Die Gebärmutter ist ein Organ.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -643,7 +647,9 @@
     "text": "auf die Frau ein bisschen Rücksicht nehmen",
     "t": 65
    },
-   "example_new": "Nimm bitte Rücksicht auf die anderen!"
+   "example_new": "Nimm bitte Rücksicht auf die anderen!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -673,7 +679,9 @@
     "text": "Ich habe mich natürlich schlau gemacht",
     "t": 98
    },
-   "example_new": "Ich mache mich im Internet schlau."
+   "example_new": "Ich mache mich im Internet schlau.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -719,7 +727,9 @@
     "text": "Das ist eigentlich dafür zuständig",
     "t": 168
    },
-   "example_new": "Wer ist dafür zuständig?"
+   "example_new": "Wer ist dafür zuständig?",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -749,7 +759,9 @@
     "text": "Ich bin ja auch leicht peinlich berührt gewesen",
     "t": 204
    },
-   "example_new": "Er war peinlich berührt."
+   "example_new": "Er war peinlich berührt.",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -795,7 +807,9 @@
     "text": "dass das irgendwie immer unter den Tisch gekehrt wird",
     "t": 317
    },
-   "example_new": "Probleme darf man nicht unter den Tisch kehren."
+   "example_new": "Probleme darf man nicht unter den Tisch kehren.",
+   "icon": "table",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -811,7 +825,9 @@
     "t": 317
    },
    "example_new": "Sie hat es nur angedeutet.",
-   "forms": "deutet an – hat angedeutet"
+   "forms": "deutet an – hat angedeutet",
+   "icon": "table",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -842,7 +858,9 @@
     "t": 364
    },
    "example_new": "Aus Scham hat sie nichts gesagt.",
-   "note": "sich schämen"
+   "note": "sich schämen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -858,7 +876,9 @@
     "t": 456
    },
    "example_new": "Die Krankheit schränkt ihn stark ein.",
-   "forms": "schränkt ein – hat eingeschränkt"
+   "forms": "schränkt ein – hat eingeschränkt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -918,7 +938,9 @@
     "text": "ins Geld gehen kann",
     "t": 666
    },
-   "example_new": "Die Reparatur geht ins Geld."
+   "example_new": "Die Reparatur geht ins Geld.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -934,7 +956,9 @@
     "t": 689
    },
    "example_new": "Ich melde mich heute krank.",
-   "forms": "meldet sich krank – hat sich krankgemeldet"
+   "forms": "meldet sich krank – hat sich krankgemeldet",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -950,7 +974,9 @@
     "t": 720
    },
    "example_new": "Du musst dich nicht dafür schämen.",
-   "forms": "schämt sich – hat sich geschämt"
+   "forms": "schämt sich – hat sich geschämt",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -962,7 +988,8 @@
      "das Tabu",
      "allgegenwärtig",
      "verpönt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
@@ -973,7 +1000,8 @@
      "wehtun",
      "die Hormonschwankung",
      "der Krampf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -982,75 +1010,87 @@
      "peinlich berührt",
      "die Scham",
      "sich schämen für"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Körper",
     "items": [
      "die Gebärmutter"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Beziehungen",
     "items": [
      "Rücksicht nehmen auf"
-    ]
+    ],
+    "icon": "hand-grab"
    },
    {
     "label": "Wissen",
     "items": [
      "sich schlau machen"
-    ]
+    ],
+    "icon": "hammer"
    },
    {
     "label": "Verantwortung",
     "items": [
      "zuständig sein für"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Veränderung",
     "items": [
      "sich auflockern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "unter den Tisch kehren",
      "andeuten"
-    ]
+    ],
+    "icon": "table"
    },
    {
     "label": "Alltag",
     "items": [
      "einschränken"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Charakter",
     "items": [
      "vergesslich",
      "verklemmt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bildung",
     "items": [
      "die Aufklärung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
     "items": [
      "ins Geld gehen"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Arbeit",
     "items": [
      "sich krankmelden"
-    ]
+    ],
+    "icon": "briefcase"
    }
   ]
  },

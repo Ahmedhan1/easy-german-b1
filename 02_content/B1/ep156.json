@@ -733,7 +733,9 @@
     "text": "welche Sternzeichen die Leute haben",
     "t": 0
    },
-   "example_new": "Mein Sternzeichen ist Löwe."
+   "example_new": "Mein Sternzeichen ist Löwe.",
+   "icon": "star",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -749,7 +751,9 @@
     "t": 0
    },
    "example_new": "Kennst du dich mit Computern aus?",
-   "forms": "kennt sich aus – hat sich ausgekannt"
+   "forms": "kennt sich aus – hat sich ausgekannt",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -825,7 +829,9 @@
     "text": "Aber ich habe keine Ahnung.",
     "t": 110
    },
-   "example_new": "Keine Ahnung, wo er ist."
+   "example_new": "Keine Ahnung, wo er ist.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -871,7 +877,9 @@
     "t": 188
    },
    "example_new": "Er hilft ehrenamtlich im Verein.",
-   "note": "das Ehrenamt"
+   "note": "das Ehrenamt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -917,7 +925,9 @@
     "text": "dass sie sehr, sehr ambivalent sein können",
     "t": 231
    },
-   "example_new": "Meine Gefühle sind ambivalent."
+   "example_new": "Meine Gefühle sind ambivalent.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1083,7 +1093,8 @@
     "items": [
      "der Vorschlag",
      "aussagen über"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -1094,33 +1105,38 @@
      "zielstrebig",
      "herrschsüchtig",
      "die Verhaltensweise"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissen",
     "items": [
      "sich auskennen mit",
      "keine Ahnung haben"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Meinung",
     "items": [
      "skeptisch",
      "etwas für Quatsch halten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Glauben",
     "items": [
      "esoterisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "ehrenamtlich"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Denken",
@@ -1130,37 +1146,43 @@
      "zutreffen auf",
      "reininterpretieren",
      "schließen von … auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "ambivalent"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Handlungen",
     "items": [
      "sich verstecken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "allgemein gehalten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Arztpraxis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "kompatibel"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

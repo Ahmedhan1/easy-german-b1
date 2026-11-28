@@ -685,8 +685,8 @@
    },
    "example_new": "Heute bin ich richtig gut drauf.",
    "note": "Wie bist du drauf?",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v02",
@@ -702,8 +702,8 @@
     "t": 6
    },
    "example_new": "Meine Schwester ist zu Besuch.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v03",
@@ -750,8 +750,8 @@
     "t": 38
    },
    "example_new": "Heute war ein produktiver Tag.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -767,8 +767,8 @@
     "t": 59
    },
    "example_new": "Ich brauche Wärme und Sonne.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v07",
@@ -784,8 +784,8 @@
     "t": 69
    },
    "example_new": "Nach dem Kaffee bin ich energetisch.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -801,8 +801,8 @@
     "t": 86
    },
    "example_new": "Nach der Arbeit bin ich erschöpft.",
-   "icon": "battery-1",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "battery-1"
   },
   {
    "id": "v09",
@@ -818,8 +818,8 @@
     "t": 86
    },
    "example_new": "Lass mich erst mal zu mir kommen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v10",
@@ -836,8 +836,8 @@
    },
    "example_new": "Sie hat heute schlechte Laune.",
    "note": "gute/schlechte Laune haben",
-   "icon": "mood-smile",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-smile"
   },
   {
    "id": "v11",
@@ -854,8 +854,8 @@
    },
    "example_new": "Sport steigert die Energie.",
    "forms": "steigert – hat gesteigert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -918,8 +918,8 @@
    },
    "example_new": "Musik trägt zu meiner guten Laune bei.",
    "forms": "trägt bei – hat beigetragen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v16",
@@ -936,8 +936,8 @@
    },
    "example_new": "Sie verbreitet gute Stimmung.",
    "forms": "verbreitet – hat verbreitet",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -954,8 +954,8 @@
    },
    "example_new": "Nach dem Essen bin ich gesättigt.",
    "note": "satt",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v18",
@@ -971,8 +971,8 @@
     "t": 361
    },
    "example_new": "Hast du genügend Geld dabei?",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v19",
@@ -988,8 +988,8 @@
     "t": 368
    },
    "example_new": "Vor Prüfungen bin ich gestresst.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v20",
@@ -1021,8 +1021,8 @@
     "t": 414
    },
    "example_new": "Sie kommt immer gut gelaunt ins Büro.",
-   "icon": "thumb-up",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "thumb-up"
   },
   {
    "id": "v22",
@@ -1038,8 +1038,8 @@
     "t": 432
    },
    "example_new": "Am Sonntag vegetiere ich nur vor mich hin.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -1056,8 +1056,8 @@
    },
    "example_new": "Ein Tee päppelt mich auf.",
    "forms": "päppelt auf – hat aufgepäppelt",
-   "icon": "nurse",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "nurse"
   },
   {
    "id": "v24",
@@ -1073,8 +1073,8 @@
     "t": 457
    },
    "example_new": "Beim Joggen kriege ich den Kopf frei.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v25",
@@ -1138,8 +1138,8 @@
    },
    "example_new": "Komm, lass dich umarmen!",
    "forms": "umarmt – hat umarmt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

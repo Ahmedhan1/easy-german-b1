@@ -369,8 +369,8 @@
     "t": 0
    },
    "example_new": "Heute arbeite ich im Homeoffice.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v02",
@@ -386,8 +386,8 @@
     "t": 12
    },
    "example_new": "Auf meinem Schreibtisch liegen viele Papiere.",
-   "icon": "desk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "desk"
   },
   {
    "id": "v03",
@@ -419,8 +419,8 @@
     "t": 33
    },
    "example_new": "Ich höre Musik mit Kopfhörern.",
-   "icon": "headphones",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "headphones"
   },
   {
    "id": "v05",
@@ -436,8 +436,8 @@
     "t": 33
    },
    "example_new": "Die Videokonferenz beginnt um zehn.",
-   "icon": "video",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "video"
   },
   {
    "id": "v06",
@@ -453,8 +453,8 @@
     "t": 33
    },
    "example_new": "Klick mit der linken Maustaste!",
-   "icon": "mouse",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mouse"
   },
   {
    "id": "v07",
@@ -502,8 +502,8 @@
     "t": 46
    },
    "example_new": "Ich habe mein Passwort vergessen.",
-   "icon": "password",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "password"
   },
   {
    "id": "v10",
@@ -519,8 +519,8 @@
     "t": 58
    },
    "example_new": "Die Tastatur hat deutsche Umlaute.",
-   "icon": "keyboard",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "keyboard"
   },
   {
    "id": "v11",
@@ -537,8 +537,8 @@
    },
    "example_new": "Drück die Enter-Taste!",
    "note": "die Leertaste = space bar",
-   "icon": "key",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "key"
   },
   {
    "id": "v12",
@@ -584,8 +584,8 @@
     "t": 75
    },
    "example_new": "Mein Akku ist fast leer.",
-   "icon": "battery",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "battery"
   },
   {
    "id": "v15",
@@ -616,8 +616,8 @@
     "t": 174
    },
    "example_new": "Leg einen neuen Ordner an.",
-   "icon": "folder",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "folder"
   },
   {
    "id": "v17",
@@ -634,8 +634,8 @@
    },
    "example_new": "Ich verschiebe die Datei in den Papierkorb.",
    "forms": "verschiebt – verschob – hat verschoben",
-   "icon": "files",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "files"
   },
   {
    "id": "v18",
@@ -651,8 +651,8 @@
     "t": 192
    },
    "example_new": "Bist du mit dem WLAN verbunden?",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v19",
@@ -750,8 +750,8 @@
    },
    "example_new": "Leg die Datei im Ordner „Rechnungen“ ab.",
    "forms": "legt ab – hat abgelegt",
-   "icon": "file",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "file"
   },
   {
    "id": "v25",
@@ -768,8 +768,8 @@
    },
    "example_new": "Der Drucker hat kein Papier mehr.",
    "note": "drucken",
-   "icon": "printer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "printer"
   },
   {
    "id": "v26",

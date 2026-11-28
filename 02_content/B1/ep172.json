@@ -725,7 +725,9 @@
     "text": "kurz vorm Ruhestand",
     "t": 42
    },
-   "example_new": "Mein Vater ist seit Mai im Ruhestand."
+   "example_new": "Mein Vater ist seit Mai im Ruhestand.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -771,7 +773,9 @@
     "text": "und dann eventuell noch den Meister hinterher",
     "t": 91
    },
-   "example_new": "Er macht jetzt den Meister."
+   "example_new": "Er macht jetzt den Meister.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -816,7 +820,9 @@
     "text": "dass ich meinen Lebensunterhalt finanzieren kann",
     "t": 148
    },
-   "example_new": "Sie verdient ihren Lebensunterhalt als Lehrerin."
+   "example_new": "Sie verdient ihren Lebensunterhalt als Lehrerin.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -861,7 +867,9 @@
     "text": "und arbeite für einen Großkonzern",
     "t": 189
    },
-   "example_new": "Er arbeitet bei einem Großkonzern."
+   "example_new": "Er arbeitet bei einem Großkonzern.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -876,7 +884,9 @@
     "text": "weiter oben in der Führungsebene",
     "t": 189
    },
-   "example_new": "Sie ist in der Führungsebene."
+   "example_new": "Sie ist in der Führungsebene.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -921,7 +931,9 @@
     "text": "ist mein Beruf einfach doch sehr geregelt",
     "t": 391
    },
-   "example_new": "Ich habe geregelte Arbeitszeiten."
+   "example_new": "Ich habe geregelte Arbeitszeiten.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -966,7 +978,9 @@
     "text": "Also ich hatte ja gerade einen Jobwechsel",
     "t": 480
    },
-   "example_new": "Nach dem Jobwechsel bin ich glücklicher."
+   "example_new": "Nach dem Jobwechsel bin ich glücklicher.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1012,7 +1026,9 @@
     "t": 543
    },
    "example_new": "Verschwende keine Zeit!",
-   "forms": "verschwendet – hat verschwendet"
+   "forms": "verschwendet – hat verschwendet",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1058,7 +1074,9 @@
     "text": "was finden, wofür ich wirklich brenne",
     "t": 721
    },
-   "example_new": "Sie brennt für ihren Beruf."
+   "example_new": "Sie brennt für ihren Beruf.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1073,7 +1091,9 @@
     "text": "dir drücke ich die Daumen",
     "t": 748
    },
-   "example_new": "Ich drücke dir die Daumen für die Prüfung!"
+   "example_new": "Ich drücke dir die Daumen für die Prüfung!",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1084,7 +1104,8 @@
     "items": [
      "beeindruckend",
      "der Vorzug"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Arbeit",
@@ -1094,95 +1115,110 @@
      "die Führungsebene",
      "geregelt",
      "der Jobwechsel"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Meinung",
     "items": [
      "zustimmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausbildung",
     "items": [
      "ausgelernt",
      "den Meister machen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "der Spruch",
      "das Sprichwort"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "Erfahrungen sammeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geld",
     "items": [
      "der Lebensunterhalt"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Herkunft",
     "items": [
      "gebürtig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planung",
     "items": [
      "im Voraus"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "die Spontanität"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
     "items": [
      "die Maxime"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Veränderung",
     "items": [
      "der Umbruch",
      "die Findungsphase"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Studium",
     "items": [
      "die Vorlesung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "verschwenden"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Politik",
     "items": [
      "vorantreiben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "für etwas brennen",
      "die Daumen drücken"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

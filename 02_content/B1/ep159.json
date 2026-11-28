@@ -364,7 +364,9 @@
     "text": "Ich schreibe eine Einkaufsliste",
     "t": 44
    },
-   "example_new": "Hast du die Einkaufsliste?"
+   "example_new": "Hast du die Einkaufsliste?",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -380,7 +382,9 @@
     "t": 44
    },
    "example_new": "Ich putze am Samstag.",
-   "forms": "putzt – hat geputzt"
+   "forms": "putzt – hat geputzt",
+   "icon": "wash",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -395,7 +399,9 @@
     "text": "Nachdem das Konzert vorbei war",
     "t": 86
    },
-   "example_new": "Der Sommer ist vorbei."
+   "example_new": "Der Sommer ist vorbei.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -410,7 +416,9 @@
     "text": "Ich habe eine Weltreise gemacht",
     "t": 86
    },
-   "example_new": "Nach dem Studium mache ich eine Weltreise."
+   "example_new": "Nach dem Studium mache ich eine Weltreise.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -425,7 +433,9 @@
     "text": "nachdem ich im Lotto gewonnen habe",
     "t": 86
    },
-   "example_new": "Wenn ich im Lotto gewinne, kaufe ich ein Haus."
+   "example_new": "Wenn ich im Lotto gewinne, kaufe ich ein Haus.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -440,7 +450,9 @@
     "text": "habe ich mir die Zähne geputzt",
     "t": 86
    },
-   "example_new": "Putz dir die Zähne!"
+   "example_new": "Putz dir die Zähne!",
+   "icon": "wash",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -455,7 +467,9 @@
     "text": "wenn zwei Dinge gleichzeitig passieren",
     "t": 126
    },
-   "example_new": "Ich kann nicht alles gleichzeitig machen."
+   "example_new": "Ich kann nicht alles gleichzeitig machen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -531,7 +545,9 @@
     "text": "zwischen diesem Punkt und der Gegenwart",
     "t": 254
    },
-   "example_new": "Wir leben in der Gegenwart."
+   "example_new": "Wir leben in der Gegenwart.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -547,7 +563,9 @@
     "t": 282
    },
    "example_new": "Ich interessiere mich für Kunst.",
-   "forms": "interessiert sich – hat sich interessiert"
+   "forms": "interessiert sich – hat sich interessiert",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -562,7 +580,9 @@
     "text": "Seitdem wir einen neuen Pürierstab haben",
     "t": 282
    },
-   "example_new": "Mit dem Pürierstab mache ich Suppe."
+   "example_new": "Mit dem Pürierstab mache ich Suppe.",
+   "icon": "blender",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -593,7 +613,9 @@
     "t": 334
    },
    "example_new": "Wann kommt der Zug an?",
-   "forms": "kommt an – ist angekommen"
+   "forms": "kommt an – ist angekommen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -609,7 +631,9 @@
     "t": 334
    },
    "example_new": "Ich melde mich morgen bei Ihnen.",
-   "forms": "meldet sich – hat sich gemeldet"
+   "forms": "meldet sich – hat sich gemeldet",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -624,7 +648,9 @@
     "text": "ab einem ganz bestimmten Zeitpunkt",
     "t": 359
    },
-   "example_new": "Der Zeitpunkt ist perfekt."
+   "example_new": "Der Zeitpunkt ist perfekt.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -654,19 +680,22 @@
      "auf die gleiche Art und Weise",
      "die Handlung",
      "die Reihenfolge"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
     "items": [
      "die Einkaufsliste"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Haushalt",
     "items": [
      "putzen"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Zeit",
@@ -675,74 +704,86 @@
      "gleichzeitig",
      "die Gegenwart",
      "der Zeitpunkt"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Reisen",
     "items": [
      "die Weltreise",
      "ankommen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Geld",
     "items": [
      "im Lotto gewinnen"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Alltag",
     "items": [
      "sich die Zähne putzen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Planung",
     "items": [
      "vorbereiten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Medien",
     "items": [
      "virtuell"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "frei bestimmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Interessen",
     "items": [
      "sich interessieren für"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Küche",
     "items": [
      "der Pürierstab"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Lärm"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich melden bei"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Lernen",
     "items": [
      "einsetzen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

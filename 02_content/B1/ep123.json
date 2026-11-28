@@ -333,8 +333,8 @@
     "t": 49
    },
    "example_new": "Der Behälter ist fast leer.",
-   "icon": "container",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "container"
   },
   {
    "id": "v03",
@@ -396,8 +396,8 @@
     "t": 75
    },
    "example_new": "Bei Regen braucht man die Scheibenwischer.",
-   "icon": "wiper",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wiper"
   },
   {
    "id": "v07",
@@ -414,8 +414,8 @@
    },
    "example_new": "Schau in den Spiegel, bevor du abbiegst.",
    "note": "der Seitenspiegel, der Rückspiegel",
-   "icon": "square-rounded",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "square-rounded"
   },
   {
    "id": "v08",
@@ -606,8 +606,8 @@
     "t": 213
    },
    "example_new": "Halt das Lenkrad mit beiden Händen!",
-   "icon": "wheel",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wheel"
   },
   {
    "id": "v20",
@@ -639,8 +639,8 @@
     "t": 213
    },
    "example_new": "Die Tankanzeige steht auf null.",
-   "icon": "gauge",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "gauge"
   },
   {
    "id": "v22",
@@ -719,8 +719,8 @@
     "t": 273
    },
    "example_new": "Ich muss noch Besorgungen machen.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v27",

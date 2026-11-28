@@ -8675,5 +8675,61 @@
    }
   ],
   "first_ep": 177
+ },
+ "apotheke_redemittel": {
+  "title_de": "In der Apotheke",
+  "title_en": "At the pharmacy",
+  "level_note": null,
+  "explanation": "Customer: Haben Sie etwas gegen …? / Ich habe Kopf-/Bauch-/Halsschmerzen. / Ich möchte ein Rezept einlösen. / Muss ich noch etwas beachten? / Wie oft muss ich das nehmen? Pharmacist: Welche Art von Schmerzen haben Sie? / Das ist rezeptpflichtig. / Nehmen Sie dreimal täglich … / Haben Sie Ihre Gesundheitskarte dabei? / Mit Karte oder bar? / Gute Besserung!",
+  "table": {
+   "head": [
+    "Situation",
+    "Kunde",
+    "Apothekerin"
+   ],
+   "rows": [
+    [
+     "Medikament",
+     "Haben Sie etwas gegen Fieber?",
+     "Ich empfehle Ihnen …"
+    ],
+    [
+     "Rezept",
+     "Ich möchte ein Rezept einlösen.",
+     "Haben Sie Ihre Gesundheitskarte dabei?"
+    ],
+    [
+     "Anwendung",
+     "Wie oft muss ich das nehmen?",
+     "Dreimal täglich nach dem Essen."
+    ],
+    [
+     "Bezahlen",
+     "Mit Karte, bitte.",
+     "Brauchen Sie den Beleg?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich hätte gern etwas gegen Halsschmerzen.",
+   "Ist das rezeptpflichtig?",
+   "Wie viele Tabletten darf ich am Tag nehmen?"
+  ],
+  "pitfall": "gegen + Akk.: etwas gegen Kopfschmerzen / gegen den Husten.",
+  "quick_check": [
+   {
+    "q": "Ask for something for a cough",
+    "a": "Haben Sie etwas gegen Husten?"
+   },
+   {
+    "q": "Fill a prescription",
+    "a": "Ich möchte ein Rezept einlösen."
+   },
+   {
+    "q": "Get well soon!",
+    "a": "Gute Besserung!"
+   }
+  ],
+  "first_ep": 178
  }
 }

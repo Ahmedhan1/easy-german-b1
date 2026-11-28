@@ -474,7 +474,9 @@
     "text": "sodass ich bald wie ein echter Profi klinge",
     "t": 52
    },
-   "example_new": "Er spielt wie ein Profi."
+   "example_new": "Er spielt wie ein Profi.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -520,7 +522,9 @@
     "text": "wie Janusch ein bisschen entmutigt ist",
     "t": 117
    },
-   "example_new": "Sei nicht entmutigt!"
+   "example_new": "Sei nicht entmutigt!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -536,7 +540,9 @@
     "t": 117
    },
    "example_new": "Ich investiere Zeit in mein Hobby.",
-   "forms": "investiert – hat investiert"
+   "forms": "investiert – hat investiert",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -582,7 +588,9 @@
     "text": "Doch zu seiner Überraschung war das nicht so.",
     "t": 191
    },
-   "example_new": "Was für eine Überraschung!"
+   "example_new": "Was für eine Überraschung!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -673,7 +681,9 @@
     "text": "Es ist zum Verzweifeln!",
     "t": 338
    },
-   "example_new": "Das Wetter ist zum Verzweifeln."
+   "example_new": "Das Wetter ist zum Verzweifeln.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -734,7 +744,9 @@
     "text": "ich war wirklich frustriert",
     "t": 461
    },
-   "example_new": "Er ist frustriert, weil nichts klappt."
+   "example_new": "Er ist frustriert, weil nichts klappt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -762,7 +774,8 @@
      "unterrichten",
      "verwechseln",
      "üben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -770,7 +783,8 @@
      "die Einleitung",
      "ausdrücken",
      "zusammenfassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Logik",
@@ -783,13 +797,15 @@
      "der Widerspruch",
      "umgekehrt",
      "die Ausgangssituation"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "der Profi"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Gefühle",
@@ -798,13 +814,15 @@
      "die Überraschung",
      "zum Verzweifeln",
      "frustriert"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Geld",
     "items": [
      "investieren"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Sprache",
@@ -812,13 +830,15 @@
      "einleiten",
      "der Nebensatz",
      "der Hauptsatz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Konnektoren",
     "items": [
      "hingegen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

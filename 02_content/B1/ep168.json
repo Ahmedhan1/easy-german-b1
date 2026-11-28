@@ -688,7 +688,9 @@
     "text": "und die Menschen machen Urlaubspläne",
     "t": 0
    },
-   "example_new": "Wir machen schon Urlaubspläne für den Sommer."
+   "example_new": "Wir machen schon Urlaubspläne für den Sommer.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -703,7 +705,9 @@
     "text": "Wie viele Urlaubstage im Jahr haben Sie?",
     "t": 27
    },
-   "example_new": "Ich habe noch fünf Urlaubstage."
+   "example_new": "Ich habe noch fünf Urlaubstage.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -718,7 +722,9 @@
     "text": "in einem festen Angestelltenverhältnis",
     "t": 30
    },
-   "example_new": "Sie ist in einem festen Angestelltenverhältnis."
+   "example_new": "Sie ist in einem festen Angestelltenverhältnis.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -748,7 +754,9 @@
     "text": "dass ich Pfarrer in der Landeskirche hier bin",
     "t": 70
    },
-   "example_new": "Der Pfarrer hält die Predigt."
+   "example_new": "Der Pfarrer hält die Predigt.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -763,7 +771,9 @@
     "text": "hat die Schweiz immer die Nase vorn",
     "t": 94
    },
-   "example_new": "Bei Innovationen hat die Firma die Nase vorn."
+   "example_new": "Bei Innovationen hat die Firma die Nase vorn.",
+   "icon": "mood-neutral",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -778,7 +788,9 @@
     "text": "beim Mutterschutz zum Beispiel",
     "t": 94
    },
-   "example_new": "Sie ist im Mutterschutz."
+   "example_new": "Sie ist im Mutterschutz.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -793,7 +805,9 @@
     "text": "weil ich selbstständig bin",
     "t": 110
    },
-   "example_new": "Er arbeitet selbstständig als Fotograf."
+   "example_new": "Er arbeitet selbstständig als Fotograf.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -808,7 +822,9 @@
     "text": "weil ich mein eigener Arbeitgeber bin",
     "t": 133
    },
-   "example_new": "Mein Arbeitgeber ist sehr flexibel."
+   "example_new": "Mein Arbeitgeber ist sehr flexibel.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -823,7 +839,9 @@
     "text": "drei Wochen einmal im Jahr am Stück",
     "t": 621
    },
-   "example_new": "Ich habe zehn Stunden am Stück gearbeitet."
+   "example_new": "Ich habe zehn Stunden am Stück gearbeitet.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -854,7 +872,9 @@
     "t": 190
    },
    "example_new": "Im Urlaub kann ich gut abschalten.",
-   "forms": "schaltet ab – hat abgeschaltet"
+   "forms": "schaltet ab – hat abgeschaltet",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -869,7 +889,9 @@
     "text": "Sie arbeiten als Schriftsteller.",
     "t": 214
    },
-   "example_new": "Thomas Mann war ein berühmter Schriftsteller."
+   "example_new": "Thomas Mann war ein berühmter Schriftsteller.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -899,7 +921,9 @@
     "text": "Ich bin aktuell super ausgelastet",
     "t": 359
    },
-   "example_new": "Das Team ist voll ausgelastet."
+   "example_new": "Das Team ist voll ausgelastet.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -929,7 +953,9 @@
     "text": "dass du einen Job hast, bei dem du Leidenschaft hast",
     "t": 435
    },
-   "example_new": "Musik ist meine Leidenschaft."
+   "example_new": "Musik ist meine Leidenschaft.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -975,7 +1001,9 @@
     "text": "immer um die Feiertage drum",
     "t": 555
    },
-   "example_new": "Am Feiertag sind die Geschäfte zu."
+   "example_new": "Am Feiertag sind die Geschäfte zu.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1020,7 +1048,9 @@
     "text": "Was ist deine abenteuerlichste Reise gewesen bis jetzt?",
     "t": 714
    },
-   "example_new": "Die Fahrt war ziemlich abenteuerlich."
+   "example_new": "Die Fahrt war ziemlich abenteuerlich.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1051,7 +1081,9 @@
     "t": 816
    },
    "example_new": "Er kapselt sich von allen ab.",
-   "forms": "kapselt sich ab – hat sich abgekapselt"
+   "forms": "kapselt sich ab – hat sich abgekapselt",
+   "icon": "cut",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1062,7 +1094,8 @@
     "items": [
      "Urlaubspläne machen",
      "abenteuerlich"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Arbeit",
@@ -1073,59 +1106,68 @@
      "selbstständig",
      "der Arbeitgeber",
      "ausgelastet"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Zahlen",
     "items": [
      "der Durchschnitt",
      "wenn es hochkommt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Berufe",
     "items": [
      "der Pfarrer",
      "der Schriftsteller"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Wettbewerb",
     "items": [
      "die Nase vorn haben"
-    ]
+    ],
+    "icon": "mood-neutral"
    },
    {
     "label": "Zeit",
     "items": [
      "am Stück",
      "der Feiertag"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Recht",
     "items": [
      "gesetzlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "abschalten",
      "sich abkapseln"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Erholungszeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Leidenschaft"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Planung",
@@ -1133,19 +1175,22 @@
      "sich Ziele setzen",
      "verteilen",
      "sich einrichten lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "schwanger"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Kommunikation",
     "items": [
      "erreichbar"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
