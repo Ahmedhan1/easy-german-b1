@@ -280,7 +280,7 @@ main{{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;grid-templat
 footer{{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:#666;font-size:13px}}
 @media (max-width:560px){{main{{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}}.bk b{{font-size:14px;padding:8px 8px 0}}.bk span{{font-size:12px;padding:0 8px 10px}}header{{padding:20px 16px}}}}
 @media (prefers-color-scheme:dark){{body{{background:#0F140E;color:#eee}}.bk{{background:#161D15}}.bk span{{color:#aaa}}}}
-</style></head><body><header><h1>EASY GERMAN {LEVEL}</h1><p>Interaktive Ausgabe · {len(cfg["books"])} Bände · {sum(len(b['episodes']) for b in cfg['books'])} Videos</p></header>
+</style></head><body><header><h1>EASY GERMAN {LEVEL}</h1><p>Interaktive Ausgabe · {len(cfg["books"])} Bände · {sum(1 for b in cfg['books'] for e in b['episodes'] if (CONTENT / f'ep{e:03d}.json').exists())} Kapitel</p></header>
 <main>{''.join(cards)}</main><footer>Progress is stored only in your browser. Videos play from YouTube.</footer></body></html>""")
 
 def main():
