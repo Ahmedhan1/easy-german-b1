@@ -673,9 +673,7 @@
     "text": "um hier eine Ausbildung zu machen",
     "t": 2
    },
-   "example_new": "Sie macht eine Ausbildung zur Köchin.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Sie macht eine Ausbildung zur Köchin."
   },
   {
    "id": "v02",
@@ -690,9 +688,7 @@
     "text": "arbeitet aber gleichzeitig in einem Betrieb",
     "t": 36
    },
-   "example_new": "Der Betrieb hat 50 Mitarbeiter.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Der Betrieb hat 50 Mitarbeiter."
   },
   {
    "id": "v03",
@@ -722,9 +718,7 @@
     "text": "in ihrer Berufsschule",
     "t": 36
    },
-   "example_new": "Einmal pro Woche gehe ich in die Berufsschule.",
-   "icon": "school",
-   "icon_auto": true
+   "example_new": "Einmal pro Woche gehe ich in die Berufsschule."
   },
   {
    "id": "v05",
@@ -771,9 +765,7 @@
     "text": "einen Ausbildungsvertrag ab",
     "t": 129
    },
-   "example_new": "Ich habe meinen Ausbildungsvertrag unterschrieben.",
-   "icon": "contract",
-   "icon_auto": true
+   "example_new": "Ich habe meinen Ausbildungsvertrag unterschrieben."
   },
   {
    "id": "v08",
@@ -895,9 +887,7 @@
     "text": "viele unbesetzte Ausbildungsplätze",
     "t": 235
    },
-   "example_new": "Die Stelle ist noch unbesetzt.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Die Stelle ist noch unbesetzt."
   },
   {
    "id": "v16",
@@ -929,9 +919,7 @@
     "t": 365
    },
    "example_new": "Der Techniker wartet die Heizung.",
-   "forms": "wartet – hat gewartet",
-   "icon": "hourglass",
-   "icon_auto": true
+   "forms": "wartet – hat gewartet"
   },
   {
    "id": "v18",
@@ -946,9 +934,7 @@
     "text": "mit der Personalleiterin",
     "t": 365
    },
-   "example_new": "Die Personalleiterin führt die Gespräche.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Die Personalleiterin führt die Gespräche."
   },
   {
    "id": "v19",
@@ -979,9 +965,7 @@
     "text": "eine Ausbildung zur Hotelfachfrau",
     "t": 495
    },
-   "example_new": "Als Hotelfachfrau arbeitet sie an der Rezeption.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Als Hotelfachfrau arbeitet sie an der Rezeption."
   },
   {
    "id": "v21",
@@ -1057,9 +1041,7 @@
     "text": "Lehrstellenbörsen der Bundesagentur",
     "t": 1169
    },
-   "example_new": "Auf der Lehrstellenbörse findest du freie Plätze.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Auf der Lehrstellenbörse findest du freie Plätze."
   }
  ],
  "vocab_map": {
@@ -1075,8 +1057,7 @@
      "unbesetzt",
      "die Personalleiterin",
      "die Lehrstellenbörse"
-    ],
-    "icon": "briefcase"
+    ]
    },
    {
     "label": "Ausbildung",
@@ -1084,89 +1065,77 @@
      "die Berufsschule",
      "der Bildungsweg",
      "die Abschlussprüfung"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Organisation",
     "items": [
      "vertreten",
      "beraten"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Lernen",
     "items": [
      "vermitteln"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Regeln",
     "items": [
      "die Altersbeschränkung"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Karriere",
     "items": [
      "aufsteigen",
      "einsteigen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Kommunikation",
     "items": [
      "das Missverständnis"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Wirtschaft",
     "items": [
      "die Branche",
      "der Mangel"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Technik",
     "items": [
      "bedienen",
      "warten"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Berufe",
     "items": [
      "die Hotelfachfrau"
-    ],
-    "icon": "briefcase"
+    ]
    },
    {
     "label": "Planen",
     "items": [
      "sich einstellen auf"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Herausforderungen",
     "items": [
      "die Hürde"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Sprache",
     "items": [
      "der Fachbegriff"
-    ],
-    "icon": "point"
+    ]
    }
   ]
  },
@@ -1257,24 +1226,26 @@
    "title_en": "Passive with 'von' (agent)",
    "level_note": null,
    "explanation": "The passive focuses on the process. If you want to mention who does the action, use 'von' + dative. In descriptions of systems and institutions (like the dual training system), the passive is very common.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Aktiv",
      "Passiv"
     ],
-    [
-     "Die IHK organisiert die Prüfungen.",
-     "Die Prüfungen werden von der IHK organisiert."
-    ],
-    [
-     "Die Berufsschule vermittelt die Theorie.",
-     "Die Theorie wird in der Berufsschule vermittelt."
-    ],
-    [
-     "Das System zeigt die Plätze an.",
-     "Die Plätze werden angezeigt."
+    "rows": [
+     [
+      "Die IHK organisiert die Prüfungen.",
+      "Die Prüfungen werden von der IHK organisiert."
+     ],
+     [
+      "Die Berufsschule vermittelt die Theorie.",
+      "Die Theorie wird in der Berufsschule vermittelt."
+     ],
+     [
+      "Das System zeigt die Plätze an.",
+      "Die Plätze werden angezeigt."
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "wo die Theorie vermittelt wird",
@@ -1292,14 +1263,14 @@
    ],
    "pitfall": "Don't confuse 'werden' + Partizip II (passive) with 'werden' + Infinitiv (future): Sie wird geprüft (passive) vs. Sie wird prüfen (future).",
    "quick_check": [
-    [
-     "Die IHK berät die Betriebe. → Die Betriebe ___ von der IHK ___.",
-     "werden … beraten"
-    ],
-    [
-     "Man bezahlt die Azubis. → Die Azubis ___ ___.",
-     "werden bezahlt"
-    ]
+    {
+     "q": "Die IHK berät die Betriebe. → Die Betriebe ___ von der IHK ___.",
+     "a": "werden … beraten"
+    },
+    {
+     "q": "Man bezahlt die Azubis. → Die Azubis ___ ___.",
+     "a": "werden bezahlt"
+    }
    ]
   }
  ],
