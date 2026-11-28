@@ -3708,5 +3708,117 @@
    }
   ],
   "first_ep": 48
+ },
+ "gehen_praefixe_perfekt": {
+  "title_de": "gehen + Präfix: trennbar, Perfekt mit sein",
+  "title_en": "Prefix verbs with gehen: separable, Perfekt with sein",
+  "level_note": null,
+  "explanation": "Almost all prefix verbs with gehen are separable: the prefix goes to the end (Die Sonne geht unter.) and ge- goes in the middle in the Perfekt (untergegangen). Because gehen expresses movement or change, they form the Perfekt with sein: Das Licht ist ausgegangen. Der Staubsauger ist kaputtgegangen. Exception: umgehen in the sense of 'avoid' (Er hat das Problem umgangen) is inseparable.",
+  "table": {
+   "head": [
+    "Verb",
+    "Präsens",
+    "Perfekt (sein!)"
+   ],
+   "rows": [
+    [
+     "untergehen",
+     "Die Sonne geht unter.",
+     "Die Sonne ist untergegangen."
+    ],
+    [
+     "ausgehen",
+     "Das Licht geht aus.",
+     "Das Licht ist ausgegangen."
+    ],
+    [
+     "kaputtgehen",
+     "Das Handy geht kaputt.",
+     "Das Handy ist kaputtgegangen."
+    ],
+    [
+     "fremdgehen",
+     "Er geht fremd.",
+     "Er ist fremdgegangen."
+    ],
+    [
+     "losgehen",
+     "Das Spiel geht los.",
+     "Das Spiel ist losgegangen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Wir sind gestern Abend ausgegangen.",
+   "Die Pflanze ist leider eingegangen.",
+   "Der Film ist gleich weitergegangen."
+  ],
+  "pitfall": "Not *hat ausgegangen* – it must be ist ausgegangen. Also: the light goes off by itself (Das Licht geht aus) vs. someone switches it off (Ich mache das Licht aus).",
+  "quick_check": [
+   {
+    "q": "Die Sonne ___ jeden Morgen auf.",
+    "a": "geht"
+   },
+   {
+    "q": "Der Staubsauger ___ kaputtgegangen.",
+    "a": "ist"
+   },
+   {
+    "q": "Wir sind gestern aus___. (ausgehen)",
+    "a": "gegangen"
+   }
+  ],
+  "first_ep": 49
+ },
+ "ausgehen_rausgehen": {
+  "title_de": "Ähnliche Verben unterscheiden: ausgehen / rausgehen, angehen / anmachen",
+  "title_en": "Similar verbs: ausgehen vs. rausgehen, angehen vs. anmachen",
+  "level_note": null,
+  "explanation": "ausgehen (go out in the evening) sounds a bit more formal and 'fancy' (Oper, schick essen); rausgehen is everyday language (Kneipe um die Ecke) and also means simply leaving a building. For lights and machines: angehen / ausgehen describe what happens by itself (intransitive, sein), anmachen / ausmachen describe what a person does (transitive, haben).",
+  "table": {
+   "head": [
+    "ohne Objekt (sein)",
+    "mit Objekt (haben)"
+   ],
+   "rows": [
+    [
+     "Das Licht geht an.",
+     "Ich mache das Licht an."
+    ],
+    [
+     "Das Licht ist ausgegangen.",
+     "Ich habe das Licht ausgemacht."
+    ],
+    [
+     "Wir gehen heute aus. (fein)",
+     "–"
+    ],
+    [
+     "Wir gehen raus. (Alltag)",
+     "–"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Die Heizung geht automatisch an.",
+   "Mach bitte den Fernseher aus!",
+   "Lass uns rausgehen, die Sonne scheint!"
+  ],
+  "pitfall": "Don't say *Ich gehe das Licht an* – a person 'macht' the light on: Ich mache das Licht an.",
+  "quick_check": [
+   {
+    "q": "Das Licht ___ automatisch an. (by itself)",
+    "a": "geht"
+   },
+   {
+    "q": "Ich ___ das Licht aus. (person does it)",
+    "a": "mache"
+   },
+   {
+    "q": "Im Alltag: Wollen wir ___gehen? (Kneipe)",
+    "a": "raus"
+   }
+  ],
+  "first_ep": 49
  }
 }
