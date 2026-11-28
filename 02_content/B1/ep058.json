@@ -1,0 +1,2018 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 58,
+ "video_id": "5WKBGi5Lqmo",
+ "video_title": "Would you rather...? | Easy German 270",
+ "duration_s": 566,
+ "title_de": "Würdest du lieber …?",
+ "title_en": "Would you rather …?",
+ "hook": "Never eat bread again or never drink beer again? Stay in Germany forever or leave for good? Be trapped in the body of a rat or a fish? Beautiful and poor or ugly and rich? Richard plays 'Würdest du lieber …?' with people in Berlin – perfect Konjunktiv II practice.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann mit „Würdest du lieber …?“ Fragen stellen und antworten.",
+   "en": "I can ask and answer 'Würdest du lieber …?'"
+  },
+  {
+   "de": "Ich kann meine Wahl begründen.",
+   "en": "I can justify my choice."
+  },
+  {
+   "de": "Ich kann gern – lieber – am liebsten benutzen.",
+   "en": "I can use gern – lieber – am liebsten."
+  },
+  {
+   "de": "Ich kann irreale Bedingungen formulieren.",
+   "en": "I can express unreal conditions."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile abwägen.",
+   "en": "I can weigh pros and cons."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Entscheidungen begründen",
+   "Vorlieben ausdrücken",
+   "Hypothesen"
+  ],
+  "wortschatz": [
+   "Meinung und Begründung",
+   "Körper und Natur",
+   "Gesellschaft"
+  ],
+  "grammatik": [
+   "Würdest du lieber …?",
+   "Wenn ich … hätte, …",
+   "gern – lieber – am liebsten"
+  ],
+  "aussprache": [
+   "Konjunktiv-Formen: wärst, hättest, würdest"
+  ],
+  "landeskunde": "Brot und Bier in Deutschland",
+  "film": "Would you rather...?"
+ },
+ "meet_episode": {
+  "intro": "Richard, who had already presented an episode before, comes back for a more difficult topic: 'Würdest du lieber …?'. He asks people in Berlin four dilemma questions and wants to hear their reasons.",
+  "speakers": [
+   "Cari",
+   "Richard"
+  ],
+  "format": "Street interviews with dilemma questions; older episode with weak captions.",
+  "before_watch": [
+   "Bread or beer – what could you give up?",
+   "Would you rather stay in your country forever or leave it?",
+   "Beautiful and poor or ugly and rich?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How many dilemma questions does Richard ask?",
+     "options": [
+      "Four",
+      "Two",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do most people give up: bread or beer?",
+     "options": [
+      "Beer",
+      "Bread",
+      "Neither"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which grammar can you practise with this video?",
+     "options": [
+      "The Konjunktiv II",
+      "The passive",
+      "The genitive"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 2 keep bread?",
+     "options": [
+      "German bread is incredibly good.",
+      "Beer is too expensive.",
+      "Bread is cheaper."
+     ],
+     "answer": 0,
+     "t": 57
+    },
+    {
+     "q": "Where would Person 13 go?",
+     "options": [
+      "New Zealand",
+      "Austria",
+      "Canada"
+     ],
+     "answer": 0,
+     "t": 216
+    },
+    {
+     "q": "Why would Person 18 rather be a fish?",
+     "options": [
+      "More freedom and he likes water",
+      "Fish live longer",
+      "Rats are dirty"
+     ],
+     "answer": 0,
+     "t": 294
+    },
+    {
+     "q": "What does Person 25 say about beauty?",
+     "options": [
+      "It costs a lot of money and brings money.",
+      "It is not important.",
+      "It makes you poor."
+     ],
+     "answer": 0,
+     "t": 384
+    },
+    {
+     "q": "Why does Person 29 choose 'beautiful and poor'?",
+     "options": [
+      "Beautiful people get more help in our society.",
+      "Money is bad.",
+      "She is already rich."
+     ],
+     "answer": 0,
+     "t": 458
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, Richard!"
+  },
+  {
+   "id": "s002",
+   "t": 0,
+   "speaker": "Richard",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 1,
+   "speaker": "Cari",
+   "text": "Vor ein paar Wochen warst du bei uns, bei Easy German, und hast ein Thema moderiert, und das gab viele positive Kommentare. Hast du die gelesen?"
+  },
+  {
+   "id": "s004",
+   "t": 9,
+   "speaker": "Richard",
+   "text": "Nicht alle, aber schon einige, und ich habe mich sehr gefreut."
+  },
+  {
+   "id": "s005",
+   "t": 12,
+   "speaker": "Cari",
+   "text": "Und viele Leute von euch haben gesagt: Richard soll noch einmal wiederkommen, diesmal mit einem schwierigeren Thema. Und das haben wir jetzt. Was ist das Thema heute?",
+   "flag": "unclear",
+   "note": "ASR: 'war es bei uns friseurin' – probably 'bei uns, bei Easy German'"
+  },
+  {
+   "id": "s006",
+   "t": 22,
+   "speaker": "Richard",
+   "text": "Das Thema heute ist: Würdest du lieber …? Also wir haben viele interessante Fragen gestellt und dann geguckt, wofür die Leute sich entschieden haben."
+  },
+  {
+   "id": "s007",
+   "t": 29,
+   "speaker": "Cari",
+   "text": "Ich bin sehr gespannt, denn ich habe die Fragen mitformuliert, aber die Antworten noch nicht gehört. Richard war heute unterwegs hier in Berlin, und die Antworten seht ihr jetzt."
+  },
+  {
+   "id": "s008",
+   "t": 39,
+   "speaker": "Interview",
+   "text": "Würdest du lieber nie wieder Brot essen oder nie wieder Bier trinken?"
+  },
+  {
+   "id": "s009",
+   "t": 44,
+   "speaker": "Person 1",
+   "text": "Ich trinke keinen Alkohol. Also: nie wieder Bier trinken. Perfekt."
+  },
+  {
+   "id": "s010",
+   "t": 48,
+   "speaker": "Interview",
+   "text": "Würden Sie lieber nie wieder Brot essen oder nie wieder Bier trinken?"
+  },
+  {
+   "id": "s011",
+   "t": 52,
+   "speaker": "Person 2",
+   "text": "Ich würde lieber nie wieder Bier trinken."
+  },
+  {
+   "id": "s012",
+   "t": 55,
+   "speaker": "Interview",
+   "text": "Und was ist die Begründung dafür?"
+  },
+  {
+   "id": "s013",
+   "t": 57,
+   "speaker": "Person 2",
+   "text": "Weil das Brot einfach so unglaublich lecker ist, und gerade in Deutschland können wir unglaublich gutes Brot backen. Und da kommt kein Bier ran."
+  },
+  {
+   "id": "s014",
+   "t": 67,
+   "speaker": "Person 3",
+   "text": "Ich glaube, nie wieder Bier trinken, auch wenn es wirklich schwerfiele.",
+   "flag": "unclear",
+   "note": "Following exchange unclear and omitted"
+  },
+  {
+   "id": "s015",
+   "t": 87,
+   "speaker": "Person 4",
+   "text": "Nie wieder Bier."
+  },
+  {
+   "id": "s016",
+   "t": 89,
+   "speaker": "Interview",
+   "text": "Warum nicht Brot?"
+  },
+  {
+   "id": "s017",
+   "t": 90,
+   "speaker": "Person 4",
+   "text": "Weil Brot einfach lecker ist. Und es gibt so viel Brot. Brot ist etwas vielfältiger als Bier. Bier kann man nicht zum Frühstück trinken.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 109,
+   "speaker": "Person 5",
+   "text": "Warum? Ich mag kein Bier. Das ist wirklich schwierig zu beantworten."
+  },
+  {
+   "id": "s019",
+   "t": 117,
+   "speaker": "Person 6",
+   "text": "Ich glaube, ich würde mich doch für Brot entscheiden."
+  },
+  {
+   "id": "s020",
+   "t": 120,
+   "speaker": "Interview",
+   "text": "Wieso?"
+  },
+  {
+   "id": "s021",
+   "t": 120,
+   "speaker": "Person 6",
+   "text": "Ich glaube, es ist ein bisschen gesünder als Alkohol."
+  },
+  {
+   "id": "s022",
+   "t": 124,
+   "speaker": "Interview",
+   "text": "Nur ein bisschen gesünder?"
+  },
+  {
+   "id": "s023",
+   "t": 125,
+   "speaker": "Person 7",
+   "text": "Nie wieder Bier trinken."
+  },
+  {
+   "id": "s024",
+   "t": 127,
+   "speaker": "Interview",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s025",
+   "t": 129,
+   "speaker": "Person 7",
+   "text": "Brot ist gesünder, das sagen viele heute. Und auch leckerer. Und Bier kann man nicht zum Frühstück trinken."
+  },
+  {
+   "id": "s026",
+   "t": 138,
+   "speaker": "Interview",
+   "text": "Doch, kann man!"
+  },
+  {
+   "id": "s027",
+   "t": 139,
+   "speaker": "Person 7",
+   "text": "Aber auf Dauer ist es nicht gut."
+  },
+  {
+   "id": "s028",
+   "t": 145,
+   "speaker": "Person 8",
+   "text": "Ich würde lieber nie wieder Brot essen."
+  },
+  {
+   "id": "s029",
+   "t": 149,
+   "speaker": "Interview",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s030",
+   "t": 151,
+   "speaker": "Person 8",
+   "text": "Weil ich gern Bier trinke.",
+   "flag": "unclear",
+   "note": "ASR: 'weil sich die bier trinkt'"
+  },
+  {
+   "id": "s031",
+   "t": 154,
+   "speaker": "Person 9",
+   "text": "Nie wieder Bier trinken, denke ich mal. Ich trinke auch ganz gerne Wein. Also es gibt Alternativen, aber keine Alternative zum Brot.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 171,
+   "speaker": "Interview",
+   "text": "Würdest du lieber nie wieder Brot essen oder nie wieder Bier trinken?"
+  },
+  {
+   "id": "s033",
+   "t": 176,
+   "speaker": "Person 10",
+   "text": "Nie wieder Bier trinken."
+  },
+  {
+   "id": "s034",
+   "t": 177,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s035",
+   "t": 178,
+   "speaker": "Person 10",
+   "text": "Ich mag Brot extrem gerne."
+  },
+  {
+   "id": "s036",
+   "t": 180,
+   "speaker": "Interview",
+   "text": "Würden Sie lieber für immer in Deutschland bleiben oder Deutschland für immer verlassen?"
+  },
+  {
+   "id": "s037",
+   "t": 184,
+   "speaker": "Person 11",
+   "text": "In Deutschland bleiben."
+  },
+  {
+   "id": "s038",
+   "t": 185,
+   "speaker": "Interview",
+   "text": "Das war sehr schnell beantwortet!"
+  },
+  {
+   "id": "s039",
+   "t": 188,
+   "speaker": "Person 11",
+   "text": "Ich war nicht in Deutschland und habe die Vorteile von Deutschland dann schätzen gelernt.",
+   "flag": "unclear",
+   "note": "Probably: 'Ich war (lange) nicht in Deutschland' – shortened"
+  },
+  {
+   "id": "s040",
+   "t": 194,
+   "speaker": "Person 12",
+   "text": "Das ist auch schwierig. Ich glaube, ich würde dann eher in Deutschland bleiben, für immer."
+  },
+  {
+   "id": "s041",
+   "t": 202,
+   "speaker": "Interview",
+   "text": "Okay, warum?"
+  },
+  {
+   "id": "s042",
+   "t": 202,
+   "speaker": "Person 12",
+   "text": "Weil ich meine Heimat mag. Ich finde sie sehr gut."
+  },
+  {
+   "id": "s043",
+   "t": 206,
+   "speaker": "Interview",
+   "text": "Würden Sie lieber für immer in Deutschland bleiben oder Deutschland für immer verlassen?"
+  },
+  {
+   "id": "s044",
+   "t": 211,
+   "speaker": "Person 13",
+   "text": "Verlassen, wenn ich das nötige Kleingeld hätte."
+  },
+  {
+   "id": "s045",
+   "t": 214,
+   "speaker": "Interview",
+   "text": "Und wo wollen Sie hin?"
+  },
+  {
+   "id": "s046",
+   "t": 216,
+   "speaker": "Person 13",
+   "text": "Neuseeland."
+  },
+  {
+   "id": "s047",
+   "t": 217,
+   "speaker": "Interview",
+   "text": "Neuseeland, okay. Und wieso?"
+  },
+  {
+   "id": "s048",
+   "t": 219,
+   "speaker": "Person 13",
+   "text": "Weil ich dort schon war, und weil es da einfach atemberaubend schön ist."
+  },
+  {
+   "id": "s049",
+   "t": 226,
+   "speaker": "Person 14",
+   "text": "Ich weiß nicht, keine Ahnung, kann ich nicht so einfach sagen. Das ist schwer. Ich könnte nach Österreich ziehen, aber das ist so schön wie Deutschland."
+  },
+  {
+   "id": "s050",
+   "t": 238,
+   "speaker": "Person 15",
+   "text": "Also ich würde dann Deutschland verlassen. Ich würde dann wirklich mal was anderes sehen wollen."
+  },
+  {
+   "id": "s051",
+   "t": 246,
+   "speaker": "Interview",
+   "text": "Okay, und wohin?"
+  },
+  {
+   "id": "s052",
+   "t": 247,
+   "speaker": "Person 15",
+   "text": "Irgendwohin, weiß ich nicht. Wo es noch nicht so westlich ist, vielleicht.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 253,
+   "speaker": "Person 16",
+   "text": "Für immer ist schwierig. Irgendwann würde ich gern Deutschland verlassen, dann mal wiederkommen."
+  },
+  {
+   "id": "s054",
+   "t": 262,
+   "speaker": "Interview",
+   "text": "Aber wenn du dich entscheiden müsstest?"
+  },
+  {
+   "id": "s055",
+   "t": 264,
+   "speaker": "Person 16",
+   "text": "Dann würde ich bleiben."
+  },
+  {
+   "id": "s056",
+   "t": 266,
+   "speaker": "Interview",
+   "text": "Wärst du lieber im Körper einer Ratte oder im Körper eines Fisches gefangen?"
+  },
+  {
+   "id": "s057",
+   "t": 278,
+   "speaker": "Person 17",
+   "text": "Fische werden so wie Ratten in einem Bereich eingegrenzt. Ich glaube, lieber Fisch.",
+   "flag": "unclear",
+   "note": "ASR: 'fische werden so wurde und ein bereich eingegrenzt'"
+  },
+  {
+   "id": "s058",
+   "t": 290,
+   "speaker": "Person 18",
+   "text": "Im Körper eines Fisches."
+  },
+  {
+   "id": "s059",
+   "t": 293,
+   "speaker": "Interview",
+   "text": "Wieso?"
+  },
+  {
+   "id": "s060",
+   "t": 294,
+   "speaker": "Person 18",
+   "text": "Tja, gefühlt würde ich sagen: mehr Freiheit. Und weil ich Wasser mag."
+  },
+  {
+   "id": "s061",
+   "t": 305,
+   "speaker": "Interview",
+   "text": "Ja, jetzt, wo du das sagst, fängt es an zu regnen. Perfekt."
+  },
+  {
+   "id": "s062",
+   "t": 311,
+   "speaker": "Person 19",
+   "text": "Ein Fisch."
+  },
+  {
+   "id": "s063",
+   "t": 311,
+   "speaker": "Interview",
+   "text": "Wieso?"
+  },
+  {
+   "id": "s064",
+   "t": 312,
+   "speaker": "Person 19",
+   "text": "Weil es so schön ist, da rumzuschwimmen. Ich finde es einfach schön: eine kleine Auszeit."
+  },
+  {
+   "id": "s065",
+   "t": 323,
+   "speaker": "Person 20",
+   "text": "Also nicht im Körper eines Fisches. Das Wasser ist so schmutzig."
+  },
+  {
+   "id": "s066",
+   "t": 329,
+   "speaker": "Person 21",
+   "text": "Fisch."
+  },
+  {
+   "id": "s067",
+   "t": 330,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s068",
+   "t": 330,
+   "speaker": "Person 21",
+   "text": "Weil ich dann tauchen könnte und unter Wasser atmen."
+  },
+  {
+   "id": "s069",
+   "t": 335,
+   "speaker": "Person 22",
+   "text": "Im Körper eines großen Fisches."
+  },
+  {
+   "id": "s070",
+   "t": 338,
+   "speaker": "Interview",
+   "text": "Eines großen Fisches. Und warum?"
+  },
+  {
+   "id": "s071",
+   "t": 341,
+   "speaker": "Person 22",
+   "text": "Da ist dort mehr Platz im Fisch.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s072",
+   "t": 346,
+   "speaker": "Person 23",
+   "text": "Die Ratte, würde ich auch sagen. Aber viele entscheiden sich für den Fisch. Das ist total langweilig! Die Ratte lebt viel mehr. Die Ratte, ganz klar.",
+   "flag": "unclear",
+   "note": "Exchange partly unclear"
+  },
+  {
+   "id": "s073",
+   "t": 364,
+   "speaker": "Person 24",
+   "text": "Ich glaube, lieber im Körper eines Fisches."
+  },
+  {
+   "id": "s074",
+   "t": 378,
+   "speaker": "Interview",
+   "text": "Wärst du lieber schön und arm oder hässlich und reich?"
+  },
+  {
+   "id": "s075",
+   "t": 384,
+   "speaker": "Person 25",
+   "text": "Gute Frage. Aber Schönheit kostet viel Geld."
+  },
+  {
+   "id": "s076",
+   "t": 388,
+   "speaker": "Interview",
+   "text": "Das stimmt."
+  },
+  {
+   "id": "s077",
+   "t": 390,
+   "speaker": "Person 25",
+   "text": "Und Schönheit bringt auch Geld."
+  },
+  {
+   "id": "s078",
+   "t": 399,
+   "speaker": "Person 26",
+   "text": "Ich nehme reich und hässlich."
+  },
+  {
+   "id": "s079",
+   "t": 402,
+   "speaker": "Interview",
+   "text": "Aus welchem Grund?"
+  },
+  {
+   "id": "s080",
+   "t": 407,
+   "speaker": "Person 26",
+   "text": "Also reich: Es ist immer gut, Geld zu haben. Kann nicht schaden."
+  },
+  {
+   "id": "s081",
+   "t": 411,
+   "speaker": "Interview",
+   "text": "Geld macht nicht glücklich, oder?"
+  },
+  {
+   "id": "s082",
+   "t": 413,
+   "speaker": "Person 26",
+   "text": "Und wir haben auch nicht nach glücklich gefragt. Wir haben nach reich und hässlich gefragt.",
+   "flag": "unclear",
+   "note": "Speaker roles in this exchange uncertain"
+  },
+  {
+   "id": "s083",
+   "t": 425,
+   "speaker": "Person 27",
+   "text": "Man kann alles sein. So geht das nicht im Leben. Man kann alles sein.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s084",
+   "t": 432,
+   "speaker": "Person 28",
+   "text": "Hässlich und reich."
+  },
+  {
+   "id": "s085",
+   "t": 440,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s086",
+   "t": 441,
+   "speaker": "Person 28",
+   "text": "Ich könnte mich schöner machen. Keine Ahnung. Ich muss nicht schön sein."
+  },
+  {
+   "id": "s087",
+   "t": 453,
+   "speaker": "Person 29",
+   "text": "Schön und arm, glaube ich."
+  },
+  {
+   "id": "s088",
+   "t": 456,
+   "speaker": "Interview",
+   "text": "Wieso?"
+  },
+  {
+   "id": "s089",
+   "t": 458,
+   "speaker": "Person 29",
+   "text": "Na ja, also ganz trocken ausgedrückt: Wenn man schön und arm ist, hat man bessere Chancen, trotzdem was von anderen Leuten gegeben zu kriegen. So ist unsere Gesellschaft leider. Und ich würde mich wahrscheinlich auch selber lieber mögen."
+  },
+  {
+   "id": "s090",
+   "t": 489,
+   "speaker": "Person 30",
+   "text": "Das Gleiche: schön. Man fühlt sich einfach besser. Vor allem in Berlin muss man nicht reich sein."
+  },
+  {
+   "id": "s091",
+   "t": 500,
+   "speaker": "Person 31",
+   "text": "Hässlich und reich."
+  },
+  {
+   "id": "s092",
+   "t": 501,
+   "speaker": "Interview",
+   "text": "Sind die auch glücklich?"
+  },
+  {
+   "id": "s093",
+   "t": 503,
+   "speaker": "Person 31",
+   "text": "Glücklich und hässlich würde gehen. Ich könnte hässlich sein, wenn ich dann auch glücklich wäre. Aber vielleicht macht Geld glücklich. Also dann lieber schön.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s094",
+   "t": 521,
+   "speaker": "Cari",
+   "text": "Das war unsere Episode für diese Woche. Danke, dass du dabei warst!"
+  },
+  {
+   "id": "s095",
+   "t": 526,
+   "speaker": "Richard",
+   "text": "Gerne!"
+  },
+  {
+   "id": "s096",
+   "t": 526,
+   "speaker": "Cari",
+   "text": "Wir haben uns sehr darüber gefreut, und wir freuen uns auf eure Antworten. Wir würden gerne wissen: Was hättet ihr gewählt bei all den Fragen? Schreibt es uns, es ist auch eine gute Übung für euch, um den Konjunktiv im Deutschen zu üben. Bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 535,
+   "asr": "patreon … übungen zu dieser episode … abonnieren",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:55–09:12) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Older episode with very weak lower-case captions. Many short answers were unclear; they are omitted or flagged. Nothing has been invented.",
+   "confidence": "medium"
+  },
+  {
+   "t": 31,
+   "asr": "richard heute mit dänische unterwegs",
+   "edited": "Richard war heute unterwegs",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 64,
+   "asr": "da kommt kein bier an recht nicht echt nicht",
+   "edited": "da kommt kein Bier ran",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 72,
+   "asr": "das kann sie es verantworten … stellvertreter frank man nie wieder protesten",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 209,
+   "asr": "auch für immer belasten",
+   "edited": "Deutschland für immer verlassen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 278,
+   "asr": "gefallen",
+   "edited": "gefangen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 345,
+   "asr": "gefangenen selbst erstellen sich die rate",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 431,
+   "asr": "aber da könnte es mich schildert poliert herzlich bereich",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage omitted",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "moderieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to host, to present",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "und hast ein Thema moderiert",
+    "t": 1
+   },
+   "example_new": "Sie moderiert eine Talkshow.",
+   "forms": "moderiert – hat moderiert",
+   "note": "der Moderator / die Moderatorin"
+  },
+  {
+   "id": "v02",
+   "de": "sich entscheiden für",
+   "pos": "Verb, refl. + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to decide on, to choose",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "wofür die Leute sich entschieden haben",
+    "t": 22
+   },
+   "example_new": "Ich entscheide mich für das Brot.",
+   "forms": "entscheidet sich – hat sich entschieden",
+   "note": "Recycled from chapter 46"
+  },
+  {
+   "id": "v03",
+   "de": "formulieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to formulate, to phrase",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "denn ich habe die Fragen mitformuliert",
+    "t": 29
+   },
+   "example_new": "Formuliere deine Frage klar.",
+   "forms": "formuliert – hat formuliert",
+   "note": "Recycled from chapter 41"
+  },
+  {
+   "id": "v04",
+   "de": "Begründung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Begründungen",
+   "en": "reason, justification",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Und was ist die Begründung dafür?",
+    "t": 55
+   },
+   "example_new": "Ohne Begründung sage ich nicht Ja.",
+   "note": "begründen"
+  },
+  {
+   "id": "v05",
+   "de": "lecker",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "tasty, delicious",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Weil das Brot einfach so unglaublich lecker ist",
+    "t": 57
+   },
+   "example_new": "Der Kuchen ist sehr lecker."
+  },
+  {
+   "id": "v06",
+   "de": "schwerfallen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to be difficult (for someone)",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "auch wenn es wirklich schwerfiele",
+    "t": 67
+   },
+   "example_new": "Mathe fällt mir schwer.",
+   "forms": "fällt schwer – fiel schwer – ist schwergefallen",
+   "note": "schwerfiele = Konjunktiv II"
+  },
+  {
+   "id": "v07",
+   "de": "vielfältig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "varied, diverse",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Brot ist etwas vielfältiger als Bier.",
+    "t": 90
+   },
+   "example_new": "Das Angebot ist sehr vielfältig.",
+   "note": "die Vielfalt"
+  },
+  {
+   "id": "v08",
+   "de": "gesund",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "healthy",
+   "level": "core",
+   "group": "Gesundheit",
+   "example_video": {
+    "text": "Ich glaube, es ist ein bisschen gesünder als Alkohol.",
+    "t": 120
+   },
+   "example_new": "Gemüse ist gesund.",
+   "note": "Komparativ: gesünder / gesunder"
+  },
+  {
+   "id": "v09",
+   "de": "auf Dauer",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in the long run",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Aber auf Dauer ist es nicht gut.",
+    "t": 139
+   },
+   "example_new": "Auf Dauer ist das zu teuer."
+  },
+  {
+   "id": "v10",
+   "de": "Alternative",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Alternativen",
+   "en": "alternative",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Also es gibt Alternativen, aber keine Alternative zum Brot.",
+    "t": 154
+   },
+   "example_new": "Gibt es eine Alternative?"
+  },
+  {
+   "id": "v11",
+   "de": "verlassen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to leave",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "oder Deutschland für immer verlassen",
+    "t": 180
+   },
+   "example_new": "Sie hat das Haus um acht verlassen.",
+   "forms": "verlässt – verließ – hat verlassen"
+  },
+  {
+   "id": "v12",
+   "de": "Vorteil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Vorteile",
+   "en": "advantage",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "die Vorteile von Deutschland",
+    "t": 188
+   },
+   "example_new": "Ein Vorteil ist der gute Nahverkehr.",
+   "note": "Gegenteil: der Nachteil"
+  },
+  {
+   "id": "v13",
+   "de": "schätzen lernen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to come to appreciate",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und habe die Vorteile von Deutschland dann schätzen gelernt",
+    "t": 188
+   },
+   "example_new": "Im Ausland habe ich mein Land schätzen gelernt."
+  },
+  {
+   "id": "v14",
+   "de": "Kleingeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "change; (ugs.) money",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "wenn ich das nötige Kleingeld hätte",
+    "t": 211
+   },
+   "example_new": "Für die Reise fehlt mir das nötige Kleingeld.",
+   "note": "das nötige Kleingeld (ugs.) = enough money"
+  },
+  {
+   "id": "v15",
+   "de": "atemberaubend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "breathtaking",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "weil es da einfach atemberaubend schön ist",
+    "t": 219
+   },
+   "example_new": "Die Aussicht war atemberaubend."
+  },
+  {
+   "id": "v16",
+   "de": "Körper",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Körper",
+   "en": "body",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "im Körper einer Ratte oder im Körper eines Fisches",
+    "t": 266
+   },
+   "example_new": "Sport ist gut für Körper und Geist."
+  },
+  {
+   "id": "v17",
+   "de": "gefangen",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "trapped, caught",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "im Körper eines Fisches gefangen",
+    "t": 266
+   },
+   "example_new": "Der Vogel ist im Käfig gefangen.",
+   "note": "fangen = to catch"
+  },
+  {
+   "id": "v18",
+   "de": "eingrenzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to confine, to limit",
+   "level": "extra",
+   "group": "Ort",
+   "example_video": {
+    "text": "in einem Bereich eingegrenzt",
+    "t": 278
+   },
+   "example_new": "Wir müssen das Thema eingrenzen.",
+   "forms": "grenzt ein – hat eingegrenzt"
+  },
+  {
+   "id": "v19",
+   "de": "Freiheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Freiheiten",
+   "en": "freedom",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "mehr Freiheit",
+    "t": 294
+   },
+   "example_new": "Freiheit ist mir sehr wichtig.",
+   "note": "frei"
+  },
+  {
+   "id": "v20",
+   "de": "Auszeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Auszeiten",
+   "en": "break, time out",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "eine kleine Auszeit",
+    "t": 312
+   },
+   "example_new": "Ich brauche eine Auszeit vom Job."
+  },
+  {
+   "id": "v21",
+   "de": "tauchen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to dive",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Weil ich dann tauchen könnte und unter Wasser atmen.",
+    "t": 330
+   },
+   "example_new": "Im Urlaub gehen wir tauchen.",
+   "forms": "taucht – ist / hat getaucht"
+  },
+  {
+   "id": "v22",
+   "de": "atmen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to breathe",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "und unter Wasser atmen",
+    "t": 330
+   },
+   "example_new": "Atme tief ein!",
+   "forms": "atmet – hat geatmet"
+  },
+  {
+   "id": "v23",
+   "de": "Schönheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "beauty",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Aber Schönheit kostet viel Geld.",
+    "t": 384
+   },
+   "example_new": "Die Schönheit der Natur ist beeindruckend."
+  },
+  {
+   "id": "v24",
+   "de": "hässlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "ugly",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ich nehme reich und hässlich.",
+    "t": 399
+   },
+   "example_new": "Das Gebäude ist ziemlich hässlich.",
+   "note": "Gegenteil: schön, hübsch"
+  },
+  {
+   "id": "v25",
+   "de": "schaden",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to harm",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Kann nicht schaden.",
+    "t": 407
+   },
+   "example_new": "Ein bisschen Sport schadet nie.",
+   "forms": "schadet – hat geschadet",
+   "note": "Recycled from chapter 33"
+  },
+  {
+   "id": "v26",
+   "de": "ganz trocken ausgedrückt",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "put very bluntly",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Na ja, also ganz trocken ausgedrückt",
+    "t": 458
+   },
+   "example_new": "Ganz trocken ausgedrückt: Das Projekt ist gescheitert."
+  },
+  {
+   "id": "v27",
+   "de": "Chance",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Chancen",
+   "en": "chance, opportunity",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "hat man bessere Chancen",
+    "t": 458
+   },
+   "example_new": "Das ist deine Chance!"
+  },
+  {
+   "id": "v28",
+   "de": "Gesellschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gesellschaften",
+   "en": "society; company",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "So ist unsere Gesellschaft leider.",
+    "t": 458
+   },
+   "example_new": "Wir leben in einer offenen Gesellschaft."
+  }
+ ],
+ "vocab_map": {
+  "title": "Entscheidungen",
+  "groups": [
+   {
+    "label": "Meinung",
+    "items": [
+     "sich entscheiden für",
+     "die Begründung",
+     "der Vorteil",
+     "die Alternative",
+     "schätzen lernen",
+     "auf Dauer",
+     "schaden",
+     "ganz trocken ausgedrückt"
+    ]
+   },
+   {
+    "label": "Essen und Reisen",
+    "items": [
+     "lecker",
+     "vielfältig",
+     "gesund",
+     "verlassen",
+     "atemberaubend",
+     "das Kleingeld"
+    ]
+   },
+   {
+    "label": "Körper und Natur",
+    "items": [
+     "der Körper",
+     "gefangen",
+     "eingrenzen",
+     "die Freiheit",
+     "die Auszeit",
+     "tauchen",
+     "atmen"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Schönheit",
+     "hässlich",
+     "die Chance",
+     "die Gesellschaft",
+     "moderieren",
+     "formulieren",
+     "schwerfallen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Würdest du lieber …? – Konjunktiv II for choices",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. The game 'Würdest du lieber …?' is the perfect Konjunktiv II practice: Würdest du lieber …? – Ich würde lieber … With sein and haben use the short forms: Wärst du lieber …? Hättest du lieber …?",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Würdest du lieber ans Meer oder in die Berge fahren?",
+    "Wärst du lieber reich oder berühmt?",
+    "Ich würde lieber zu Hause bleiben."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Würdest du lieber nie wieder Brot essen oder nie wieder Bier trinken?",
+     "t": 39
+    },
+    {
+     "text": "Wärst du lieber im Körper einer Ratte oder im Körper eines Fisches gefangen?",
+     "t": 266
+    },
+    {
+     "text": "Weil ich dann tauchen könnte und unter Wasser atmen.",
+     "t": 330
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "Review: Wenn ich das nötige Kleingeld hätte, …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …? Unreal conditions with müsste, hätte, wäre, könnte in the wenn-clause: Wenn du dich entscheiden müsstest, …",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich mehr Geld hätte, würde ich nach Neuseeland ziehen.",
+    "Wenn ich ein Fisch wäre, könnte ich tauchen.",
+    "Wenn du dich entscheiden müsstest, was würdest du nehmen?"
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Verlassen, wenn ich das nötige Kleingeld hätte.",
+     "t": 211
+    },
+    {
+     "text": "Ich könnte hässlich sein, wenn ich dann auch glücklich wäre.",
+     "t": 503
+    },
+    {
+     "text": "Aber wenn du dich entscheiden müsstest?",
+     "t": 262
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "gern – lieber – am liebsten",
+   "title_en": "Preferences: gern, lieber, am liebsten",
+   "level_note": null,
+   "explanation": "gern (gladly, like to) has the irregular comparative lieber and superlative am liebsten. It is an adverb and usually follows the verb: Ich trinke gern Wein. Ich esse lieber Brot (als Bier zu trinken). Am liebsten bleibe ich in Deutschland. In questions about choices, lieber is often combined with Konjunktiv II: Würdest du lieber …? With nouns, use mögen / lieber mögen: Ich mag Brot lieber als Bier.",
+   "table": {
+    "head": [
+     "",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "gern",
+      "Ich trinke gern Bier."
+     ],
+     [
+      "lieber (als)",
+      "Ich esse lieber Brot, als Bier zu trinken."
+     ],
+     [
+      "am liebsten",
+      "Am liebsten würde ich in Deutschland bleiben."
+     ],
+     [
+      "Frage",
+      "Was machst du lieber: tauchen oder wandern?"
+     ],
+     [
+      "mit Nomen",
+      "Ich mag Fische lieber als Ratten."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich würde lieber nie wieder Bier trinken.",
+     "t": 52
+    },
+    {
+     "text": "Ich trinke auch ganz gerne Wein.",
+     "t": 154
+    },
+    {
+     "text": "Ich mag Brot extrem gerne.",
+     "t": 178
+    }
+   ],
+   "examples_new": [
+    "Ich lese gern, aber ich schwimme lieber.",
+    "Am liebsten esse ich frisches Brot.",
+    "Was trinkst du lieber, Tee oder Kaffee?"
+   ],
+   "pitfall": "Not *gerner* or *am gernsten* – the forms are irregular: gern – lieber – am liebsten. And: lieber + als for comparisons: lieber Brot als Bier.",
+   "quick_check": [
+    {
+     "q": "Ich trinke ___ Tee als Kaffee.",
+     "a": "lieber"
+    },
+    {
+     "q": "Am ___ esse ich Pizza.",
+     "a": "liebsten"
+    },
+    {
+     "q": "Komparativ von „gern“?",
+     "a": "lieber"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Konjunktiv-Formen: wärst, hättest, würdest",
+  "explanation": "The Konjunktiv II forms of sein, haben and werden have an umlaut: wäre [ɛː], hätte [ɛ], würde [ʏ]. Don't confuse würde (Konj. II) with wurde (Präteritum), and hätte with hatte – the umlaut changes the meaning. In fast speech, würdest du often sounds like 'würdste'.",
+  "items": [
+   {
+    "de": "Würdest du lieber …?",
+    "note": "ü – not u (wurdest = past!)"
+   },
+   {
+    "de": "Wärst du lieber …?",
+    "note": "ä – not a (warst = past!)"
+   },
+   {
+    "de": "Hättest du lieber …?",
+    "note": "ä – not a (hattest = past!)"
+   },
+   {
+    "de": "Ich würde lieber …",
+    "note": "WÜR-de"
+   }
+  ],
+  "task": "Stellen Sie drei Fragen: „Würdest du lieber …? Wärst du lieber …? Hättest du lieber …?“"
+ },
+ "real_life": [
+  {
+   "title": "Das Würdest-du-lieber-Spiel",
+   "context": "Freunde beim Spieleabend. / Friends at a game night.",
+   "lines": [
+    {
+     "speaker": "Ole",
+     "text": "Würdest du lieber nie wieder Schokolade essen oder nie wieder Kaffee trinken?"
+    },
+    {
+     "speaker": "Asli",
+     "text": "Puh! Ich würde lieber nie wieder Kaffee trinken. Auf Schokolade kann ich nicht verzichten."
+    },
+    {
+     "speaker": "Ole",
+     "text": "Und warum?"
+    },
+    {
+     "speaker": "Asli",
+     "text": "Weil Tee eine gute Alternative ist. Aber zu Schokolade gibt es keine Alternative!"
+    },
+    {
+     "speaker": "Ole",
+     "text": "Okay, jetzt du: Wärst du lieber unsichtbar oder könntest du lieber fliegen?"
+    }
+   ]
+  },
+  {
+   "title": "Auswandern?",
+   "context": "Ein Paar spricht über die Zukunft. / A couple talks about the future.",
+   "lines": [
+    {
+     "speaker": "Lena",
+     "text": "Würdest du lieber in Deutschland bleiben oder auswandern?"
+    },
+    {
+     "speaker": "Tarik",
+     "text": "Wenn ich das nötige Kleingeld hätte, würde ich ein Jahr nach Neuseeland gehen."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Und dann?"
+    },
+    {
+     "speaker": "Tarik",
+     "text": "Dann würde ich zurückkommen. Am liebsten lebe ich doch hier."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Begründung",
+     "reason"
+    ],
+    [
+     "vielfältig",
+     "varied"
+    ],
+    [
+     "der Vorteil",
+     "advantage"
+    ],
+    [
+     "atemberaubend",
+     "breathtaking"
+    ],
+    [
+     "gefangen",
+     "trapped"
+    ],
+    [
+     "die Freiheit",
+     "freedom"
+    ],
+    [
+     "hässlich",
+     "ugly"
+    ],
+    [
+     "die Gesellschaft",
+     "society"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wofür haben sie sich entschieden?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Warum ist die Wahl für Person 1 einfach?",
+     "options": [
+      "Sie trinkt keinen Alkohol.",
+      "Sie isst kein Brot.",
+      "Sie mag beides nicht."
+     ],
+     "answer": 0,
+     "explain": "„Ich trinke keinen Alkohol.“",
+     "t": 44
+    },
+    {
+     "q": "Warum würde Person 12 in Deutschland bleiben?",
+     "options": [
+      "Sie mag ihre Heimat.",
+      "Sie hat kein Geld.",
+      "Sie spricht keine andere Sprache."
+     ],
+     "answer": 0,
+     "explain": "„Weil ich meine Heimat mag.“",
+     "t": 202
+    },
+    {
+     "q": "Warum möchte Person 20 kein Fisch sein?",
+     "options": [
+      "Das Wasser ist so schmutzig.",
+      "Fische sind dumm.",
+      "Fische leben kurz."
+     ],
+     "answer": 0,
+     "explain": "„Das Wasser ist so schmutzig.“",
+     "t": 323
+    },
+    {
+     "q": "Warum wählt Person 26 „reich und hässlich“?",
+     "options": [
+      "Geld zu haben kann nicht schaden.",
+      "Schönheit ist langweilig.",
+      "Er ist schon hässlich."
+     ],
+     "answer": 0,
+     "explain": "„Es ist immer gut, Geld zu haben.“",
+     "t": 407
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Richard hat schon einmal eine Episode moderiert.",
+     "answer": true,
+     "explain": "„Vor ein paar Wochen warst du bei uns …“",
+     "t": 1
+    },
+    {
+     "q": "Cari kennt die Antworten schon.",
+     "answer": false,
+     "explain": "„… aber die Antworten noch nicht gehört.“",
+     "t": 29
+    },
+    {
+     "q": "Person 23 findet den Fisch langweilig.",
+     "answer": true,
+     "explain": "„Das ist total langweilig!“",
+     "t": 346
+    },
+    {
+     "q": "Person 30 meint, in Berlin muss man reich sein.",
+     "answer": false,
+     "explain": "„Vor allem in Berlin muss man nicht reich sein.“",
+     "t": 489
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II",
+   "instruction_de": "Ergänzen Sie würdest, wärst oder hättest.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ du lieber nie wieder Brot essen?",
+     "answers": [
+      "Würdest"
+     ],
+     "explain": "würde + Infinitiv."
+    },
+    {
+     "q": "___ du lieber ein Fisch oder eine Ratte?",
+     "answers": [
+      "Wärst"
+     ],
+     "explain": "sein → wärst."
+    },
+    {
+     "q": "___ du lieber viel Geld oder viel Zeit?",
+     "answers": [
+      "Hättest"
+     ],
+     "explain": "haben → hättest."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wenn …",
+   "instruction_de": "Ergänzen Sie hätte, wäre, müsstest oder könnte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wenn ich das nötige Kleingeld ___, würde ich auswandern.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "haben → hätte."
+    },
+    {
+     "q": "Wenn ich ein Fisch ___, könnte ich tauchen.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Wenn du dich entscheiden ___, was würdest du nehmen?",
+     "answers": [
+      "müsstest"
+     ],
+     "explain": "müssen → müsstest."
+    },
+    {
+     "q": "Als Fisch ___ ich unter Wasser atmen.",
+     "answers": [
+      "könnte"
+     ],
+     "explain": "können → könnte."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "gern – lieber – am liebsten",
+   "instruction_de": "Ergänzen Sie gern, lieber oder liebsten.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich trinke ___ Wein.",
+     "answers": [
+      "gern",
+      "gerne"
+     ],
+     "explain": "Grundform."
+    },
+    {
+     "q": "Ich esse ___ Brot, als Bier zu trinken.",
+     "answers": [
+      "lieber"
+     ],
+     "explain": "Komparativ + als."
+    },
+    {
+     "q": "Am ___ bleibe ich in Deutschland.",
+     "answers": [
+      "liebsten"
+     ],
+     "explain": "Superlativ."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "lieber",
+      "Würdest du",
+      "in Deutschland bleiben?"
+     ],
+     "answer": "Würdest du lieber in Deutschland bleiben?",
+     "alt": []
+    },
+    {
+     "words": [
+      "nie wieder",
+      "Ich würde",
+      "Bier trinken.",
+      "lieber"
+     ],
+     "answer": "Ich würde lieber nie wieder Bier trinken.",
+     "alt": []
+    },
+    {
+     "words": [
+      "würde ich",
+      "Wenn ich Geld hätte,",
+      "auswandern."
+     ],
+     "answer": "Wenn ich Geld hätte, würde ich auswandern.",
+     "alt": []
+    },
+    {
+     "words": [
+      "dafür?",
+      "die Begründung",
+      "Was ist"
+     ],
+     "answer": "Was ist die Begründung dafür?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„das nötige Kleingeld“",
+     "options": [
+      "genug Geld",
+      "Münzen",
+      "Trinkgeld"
+     ],
+     "answer": 0,
+     "explain": "(ugs.) = genug Geld.",
+     "t": 211
+    },
+    {
+     "q": "„Da kommt kein Bier ran.“",
+     "options": [
+      "Kein Bier ist so gut.",
+      "Das Bier ist leer.",
+      "Das Bier kommt später."
+     ],
+     "answer": 0,
+     "explain": "rankommen an = so gut sein wie.",
+     "t": 57
+    },
+    {
+     "q": "„auf Dauer“",
+     "options": [
+      "langfristig",
+      "sofort",
+      "nie"
+     ],
+     "answer": 0,
+     "explain": "= über lange Zeit.",
+     "t": 139
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Antworten",
+   "instruction_de": "Beantworten Sie alle vier Fragen aus dem Video (80–100 Wörter) und begründen Sie jede Antwort. Benutzen Sie würde, wäre, hätte und lieber.",
+   "instruction_en": "Answer the four questions from the video and justify your answers.",
+   "items": [
+    {
+     "q": "Brot/Bier – Deutschland – Ratte/Fisch – schön/reich"
+    }
+   ],
+   "model": "Ich würde lieber nie wieder Bier trinken, weil ich Brot zum Frühstück einfach liebe. Bei der zweiten Frage würde ich Deutschland nicht für immer verlassen – ich wäre aber gern ein paar Jahre im Ausland, am liebsten in Kanada. Im Körper eines Fisches wäre ich lieber gefangen als im Körper einer Ratte, denn dann könnte ich tauchen und das Meer sehen. Die letzte Frage ist schwer: Wenn ich mich entscheiden müsste, wäre ich lieber hässlich und reich. Mit Geld hätte ich mehr Freiheit, und Schönheit ist sowieso relativ."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spielen Sie „Würdest du lieber …?“ mit eigenen Fragen. / Play 'Would you rather …?'",
+  "prep": [
+   "Jede Person schreibt drei eigene Dilemma-Fragen.",
+   "Fragen Sie sich gegenseitig.",
+   "Jede Antwort braucht eine Begründung."
+  ],
+  "starters": [
+   "Würdest du lieber … oder …?",
+   "Wärst du lieber … oder …?",
+   "Ich würde lieber …, weil …",
+   "Wenn ich mich entscheiden müsste, …",
+   "Was ist deine Begründung?"
+  ],
+  "checklist": [
+   "I used würde, wäre, hätte.",
+   "I gave reasons.",
+   "I used lieber / am liebsten.",
+   "I asked a follow-up question."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "___ du lieber Tee oder Kaffee trinken?",
+    "a": "Würdest"
+   },
+   {
+    "q": "gern – lieber – ___",
+    "a": "am liebsten"
+   },
+   {
+    "q": "Wenn ich Geld ___, … (haben)",
+    "a": "hätte"
+   },
+   {
+    "q": "Was ist der Unterschied zwischen „wurde“ und „würde“?",
+    "a": "wurde = Präteritum, würde = Konjunktiv II"
+   },
+   {
+    "q": "Gegenteil von „hässlich“?",
+    "a": "schön"
+   },
+   {
+    "q": "Was bedeutet „das nötige Kleingeld“?",
+    "a": "genug Geld"
+   },
+   {
+    "q": "Gegenteil von „Vorteil“?",
+    "a": "Nachteil"
+   }
+  ],
+  "can_do": [
+   "I can ask and answer 'Würdest du lieber …?'",
+   "I can justify my choices.",
+   "I can use gern – lieber – am liebsten.",
+   "I can express unreal conditions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Würden Sie lieber nie wieder Brot essen oder nie wieder Kaffee trinken? Warum?",
+   "Würden Sie lieber für immer in Ihrem Land bleiben oder es verlassen?",
+   "Wären Sie lieber ein Fisch oder ein Vogel?",
+   "Erfinden Sie eine eigene Würdest-du-lieber-Frage und beantworten Sie sie."
+  ]
+ },
+ "culture_note": {
+  "title": "Brot und Bier in Deutschland",
+  "text": "It's no surprise that so many people in the video give up beer rather than bread: Germany has a huge bread culture with more than 3,000 registered kinds of bread, and 'Deutsche Brotkultur' was added to the UNESCO list of intangible cultural heritage in 2014. Many Germans miss their dark, crusty bread when they live abroad. Beer is also an important part of German culture – the 'Reinheitsgebot' (purity law) of 1516 is one of the oldest food laws in the world – but beer consumption has been falling for years. And yes: in Bavaria, a 'Weißwurstfrühstück' with sausages, pretzels and wheat beer is a traditional breakfast."
+ }
+}

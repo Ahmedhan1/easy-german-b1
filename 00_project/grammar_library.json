@@ -4382,5 +4382,60 @@
    }
   ],
   "first_ep": 57
+ },
+ "gern_lieber": {
+  "title_de": "gern – lieber – am liebsten",
+  "title_en": "Preferences: gern, lieber, am liebsten",
+  "level_note": null,
+  "explanation": "gern (gladly, like to) has the irregular comparative lieber and superlative am liebsten. It is an adverb and usually follows the verb: Ich trinke gern Wein. Ich esse lieber Brot (als Bier zu trinken). Am liebsten bleibe ich in Deutschland. In questions about choices, lieber is often combined with Konjunktiv II: Würdest du lieber …? With nouns, use mögen / lieber mögen: Ich mag Brot lieber als Bier.",
+  "table": {
+   "head": [
+    "",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "gern",
+     "Ich trinke gern Bier."
+    ],
+    [
+     "lieber (als)",
+     "Ich esse lieber Brot, als Bier zu trinken."
+    ],
+    [
+     "am liebsten",
+     "Am liebsten würde ich in Deutschland bleiben."
+    ],
+    [
+     "Frage",
+     "Was machst du lieber: tauchen oder wandern?"
+    ],
+    [
+     "mit Nomen",
+     "Ich mag Fische lieber als Ratten."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lese gern, aber ich schwimme lieber.",
+   "Am liebsten esse ich frisches Brot.",
+   "Was trinkst du lieber, Tee oder Kaffee?"
+  ],
+  "pitfall": "Not *gerner* or *am gernsten* – the forms are irregular: gern – lieber – am liebsten. And: lieber + als for comparisons: lieber Brot als Bier.",
+  "quick_check": [
+   {
+    "q": "Ich trinke ___ Tee als Kaffee.",
+    "a": "lieber"
+   },
+   {
+    "q": "Am ___ esse ich Pizza.",
+    "a": "liebsten"
+   },
+   {
+    "q": "Komparativ von „gern“?",
+    "a": "lieber"
+   }
+  ],
+  "first_ep": 58
  }
 }
