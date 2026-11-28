@@ -4808,5 +4808,61 @@
    }
   ],
   "first_ep": 63
+ },
+ "moegen_an": {
+  "title_de": "Was magst du an …? – mögen, gefallen, finden",
+  "title_en": "Talking about likes: mögen an, gefallen, finden",
+  "level_note": null,
+  "explanation": "To say what you like about a place or person, use mögen an + Dativ: Was magst du an England? – Ich mag das Essen. Alternatives: gefallen + Dativ (Mir gefällt die Sprache. Die Pubs gefallen mir.) and finden + Adjektiv (Ich fand das sehr teuer.). For things you don't like: Was magst du nicht an …? Mich stört der Regen.",
+  "table": {
+   "head": [
+    "Verb",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "mögen an",
+     "Ich mag (Akk.) an (Dat.)",
+     "Ich mag den Humor an England."
+    ],
+    [
+     "gefallen",
+     "(Dat.) gefällt (Nom.)",
+     "Mir gefällt der Akzent."
+    ],
+    [
+     "finden",
+     "Ich finde (Akk.) + Adj.",
+     "Ich fand das Essen teuer."
+    ],
+    [
+     "stören",
+     "(Akk.) stört (Nom.)",
+     "Mich stört das Wetter."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Was gefällt dir an Berlin?",
+   "Mich stört der Lärm.",
+   "Ich mag an ihr, dass sie so ehrlich ist."
+  ],
+  "pitfall": "With gefallen and stören, the thing you like is the subject: Die Pubs gefallen mir (plural verb!).",
+  "quick_check": [
+   {
+    "q": "Was magst du ___ England?",
+    "a": "an"
+   },
+   {
+    "q": "Die Pubs gefallen ___. (ich)",
+    "a": "mir"
+   },
+   {
+    "q": "___ stört der Regen. (ich)",
+    "a": "Mich"
+   }
+  ],
+  "first_ep": 64
  }
 }
