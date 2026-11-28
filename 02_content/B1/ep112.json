@@ -1,0 +1,1527 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 112,
+ "video_id": "DPAwIfF0lp0",
+ "video_title": "Things to do around Berlin: Spreewald | Super Easy German (102)",
+ "duration_s": 364,
+ "title_de": "Ausflug in den Spreewald",
+ "title_en": "A day trip to the Spreewald",
+ "hook": "One hour by train from Berlin there is a forest full of rivers – and pickled gherkins everywhere: on stickers, mugs and electricity boxes. Cari, Janusch and Cari's parents take a boat trip through the Spreewald, meet fans from Indonesia and find out how the post is delivered by boat.",
+ "study_time_min": 90,
+ "outcomes": [
+  {
+   "de": "Ich kann einen Ausflug beschreiben.",
+   "en": "I can describe a day trip."
+  },
+  {
+   "de": "Ich kann Ausflugstipps geben.",
+   "en": "I can give suggestions for trips."
+  },
+  {
+   "de": "Ich verstehe sein … zu + Infinitiv.",
+   "en": "I understand sein … zu + infinitive."
+  },
+  {
+   "de": "Ich verwende sich … lassen.",
+   "en": "I use sich … lassen."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "einen Ausflug vorschlagen",
+   "Veränderungen beschreiben"
+  ],
+  "wortschatz": [
+   "Natur und Wasser",
+   "Reisen und Freizeit",
+   "Essen und Souvenirs"
+  ],
+  "grammatik": [
+   "könntet: Vorschläge",
+   "zu erreichen sein, ist erneuert worden",
+   "sich fahren lassen"
+  ],
+  "aussprache": [
+   "ie und ei: Fließ, Spreewald"
+  ],
+  "landeskunde": "Der Spreewald und die Sorben",
+  "film": "Things to do around Berlin: Spreewald"
+ },
+ "meet_episode": {
+  "intro": "Cari, Janusch and Cari's parents take the train to Lübbenau in the Spreewald, a nature reserve one hour from Berlin.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "co-host"
+   },
+   {
+    "name": "Cari's parents",
+    "role": "guests"
+   }
+  ],
+  "format": "Travel video.",
+  "before_watch": [
+   "Do you like day trips into nature?",
+   "Have you ever been on a boat tour?",
+   "What souvenirs do you buy?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where do they go?",
+     "options": [
+      "To the Spreewald",
+      "To the Baltic Sea",
+      "To the Alps"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the Spreewald famous for?",
+     "options": [
+      "Gherkins",
+      "Beer",
+      "Mountains"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What activity is especially popular?",
+     "options": [
+      "Boat trips",
+      "Skiing",
+      "Climbing"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "How long was the train journey?",
+     "options": [
+      "One hour",
+      "Three hours",
+      "Twenty minutes"
+     ],
+     "answer": 0,
+     "t": 42
+    },
+    {
+     "q": "What are 'Fließe'?",
+     "options": [
+      "Natural rivers and branches",
+      "Small boats",
+      "Gherkin shops"
+     ],
+     "answer": 0,
+     "t": 142
+    },
+    {
+     "q": "How does the post reach the houses on the island?",
+     "options": [
+      "By boat",
+      "By bike",
+      "By drone"
+     ],
+     "answer": 0,
+     "t": 167
+    },
+    {
+     "q": "What did Janusch buy at the smokehouse?",
+     "options": [
+      "A whole fish",
+      "Only a roll",
+      "A gherkin"
+     ],
+     "answer": 0,
+     "t": 264
+    },
+    {
+     "q": "How has the Spreewald changed in 18 years?",
+     "options": [
+      "It has become more touristy",
+      "It is emptier",
+      "Nothing changed"
+     ],
+     "answer": 0,
+     "t": 290
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo! Wir machen heute einen Familienausflug. Wo sind wir? Ich glaube, wir sind in Lübbenau im Spreewald.",
+   "flag": "unclear",
+   "note": "ASR: 'papiere sind wir'"
+  },
+  {
+   "id": "s002",
+   "t": 7,
+   "speaker": "Cari",
+   "text": "Wenn ihr mal nach Berlin kommt und ihr möchtet gern etwas Natur sehen außerhalb der Stadt, dann könntet ihr zum Beispiel einen Ausflug in den Spreewald machen. Das ist ein bekanntes Naturschutzgebiet, und wir sehen uns jetzt heute hier um. Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 42,
+   "speaker": "Cari",
+   "text": "Wir sind heute in Lübbenau. Das ist eine Stadt im Spreewald, und wir sind hierhergefahren mit dem Zug. Die Fahrt hat eine Stunde gedauert, von Berlin aus."
+  },
+  {
+   "id": "s004",
+   "t": 67,
+   "speaker": "Cari",
+   "text": "Der Spreewald ist bekannt für seine Spreewaldgurken. Deshalb gibt es im Spreewald nicht nur Gurken zum Essen, sondern auch Gurkenaufkleber, Gurkenmagnete, Gurkentassen und Stromkästen mit Gurken.",
+   "flag": "unclear",
+   "note": "ASR: 'guten aufkleber'"
+  },
+  {
+   "id": "s005",
+   "t": 80,
+   "speaker": "Janusch",
+   "text": "So, Leute, ich habe gedacht, wir fangen mal unser Abenteuer im Spreewald mit einem Gurkenschnaps an.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 115,
+   "speaker": "Janusch",
+   "text": "Ist ja jetzt noch eine Gurke dabei. Sehr perfekt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 142,
+   "speaker": "Cari",
+   "text": "Eine besonders beliebte Aktivität hier im Spreewald sind Bootstouren. Man kann selber Boote mieten oder sich fahren lassen, denn es gibt hier ganz viele Wasserstraßen, und man nennt die, wie ich gerade gelernt habe, Fließe. Das heißt, das sind natürliche Flüsse und Flussverzweigungen, und darauf kann man fahren wie auf einer Wasserstraße."
+  },
+  {
+   "id": "s008",
+   "t": 167,
+   "speaker": "Cari",
+   "text": "Der Fährmann erzählt uns gerade, dass es hier eine Insel gibt zwischen den Fließen, und da drauf stehen Grundstücke. Also da sind Häuser, die nur per Wasser zu erreichen sind, und es gibt sogar einen Postkahn, der jeden Tag Post und Pakete ausliefert, per Wasser.",
+   "flag": "unclear",
+   "note": "ASR: 'post kann der'"
+  },
+  {
+   "id": "s009",
+   "t": 217,
+   "speaker": "Cari",
+   "text": "Wir haben Easy-German-Fans aus Indonesien getroffen, mitten im Wald!",
+   "flag": "unclear",
+   "note": "ASR: 'easyjet fans'"
+  },
+  {
+   "id": "s010",
+   "t": 238,
+   "speaker": "Cari",
+   "text": "Das ist die Gurke, und das ist Salz. Willst du es auch probieren?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 243,
+   "speaker": "Janusch",
+   "text": "Ja … Das ist ein bisschen scharf, ja, ziemlich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 253,
+   "speaker": "Cari",
+   "text": "Während mein Mund noch von den Chilis brennt, geht Janusch zur Fischräucherei. Er will sich ein Brötchen kaufen.",
+   "flag": "unclear",
+   "note": "ASR: 'chilligen'"
+  },
+  {
+   "id": "s013",
+   "t": 264,
+   "speaker": "Cari",
+   "text": "Janusch hat sich nicht nur ein Fischbrötchen gekauft, sondern einen ganzen Fisch, und er macht sich jetzt mit seinem Brötchen und dem Fisch so selber ein Fischbrötchen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s014",
+   "t": 280,
+   "speaker": "Cari",
+   "text": "Mama und Papa, ihr wart vor 18 Jahren schon mal hier im Spreewald. Wie hat sich der Spreewald seitdem verändert?"
+  },
+  {
+   "id": "s015",
+   "t": 290,
+   "speaker": "Caris Eltern",
+   "text": "Der Spreewald ist wesentlich touristischer geworden als vor 18 Jahren. Damals lag noch Schnee, es war auch ein Karsamstag. Aber die Bootstour war genauso beschaulich wie heute. Ja, der Ort hat sich völlig verändert. Die Häuser sind alle erneuert worden. Der Ort ist modernisiert worden. Das war völlig anders.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 312,
+   "speaker": "Cari",
+   "text": "Ja, das war unsere Episode aus dem Spreewald. Wenn ihr mal in Berlin seid und für einen Tag dem Stadtlärm entkommen möchtet, dann empfehlen wir euch, einen Ausflug hierhin zu machen."
+  },
+  {
+   "id": "s017",
+   "t": 342,
+   "speaker": "Cari",
+   "text": "Tschüss und bis zur nächsten Woche!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 325,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:25–05:38) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Travel video with Cari, Janusch and Cari's parents; long passages are music only. Captions partly garbled; unclear passages reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "papiere sind wir",
+   "edited": "Wo sind wir?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 74,
+   "asr": "guten aufkleber",
+   "edited": "Gurkenaufkleber",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 79,
+   "asr": "gurken schnaps an er wird probieren doch jetzt ist doch was",
+   "edited": "Gurkenschnaps an. (rest omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 174,
+   "asr": "post kann der",
+   "edited": "Postkahn, der",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 216,
+   "asr": "easyjet fans",
+   "edited": "Easy-German-Fans",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 236,
+   "asr": "welche ist die liga kommt das ist die gurke und das ist salz bild wenn es auch probieren ja von dir sind klein ist in hessen ist gar nicht da hat auch ein bisschen",
+   "edited": "Das ist die Gurke, und das ist Salz. Willst du es auch probieren? … ein bisschen scharf",
+   "reason": "Very garbled; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 253,
+   "asr": "chilligen",
+   "edited": "Chilis",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 253,
+   "asr": "janisch",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 258,
+   "asr": "online ja nur spanisch",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 273,
+   "asr": "wir mal mama und papa",
+   "edited": "Mama und Papa",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 290,
+   "asr": "hier wollen nach schnee es war auch ein karsamstags",
+   "edited": "Damals lag noch Schnee, es war auch ein Karsamstag.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 307,
+   "asr": "nach zehn jahren sei das war völlig anders jahres",
+   "edited": "Das war völlig anders.",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 322,
+   "asr": "mit dem quatsch den janisch so macht",
+   "edited": "(ads)",
+   "reason": "App plug",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Familienausflug",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Familienausflüge",
+   "en": "family outing",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Wir machen heute einen Familienausflug.",
+    "t": 0
+   },
+   "example_new": "Am Sonntag machen wir einen Familienausflug an den See.",
+   "note": "der Ausflug"
+  },
+  {
+   "id": "v02",
+   "de": "außerhalb",
+   "pos": "Präp. + Gen.",
+   "article": null,
+   "plural": null,
+   "en": "outside of",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "etwas Natur sehen außerhalb der Stadt",
+    "t": 7
+   },
+   "example_new": "Wir wohnen außerhalb der Stadt.",
+   "note": "Gegenteil: innerhalb"
+  },
+  {
+   "id": "v03",
+   "de": "Naturschutzgebiet",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Naturschutzgebiete",
+   "en": "nature reserve",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Das ist ein bekanntes Naturschutzgebiet",
+    "t": 7
+   },
+   "example_new": "Im Naturschutzgebiet darf man keine Blumen pflücken."
+  },
+  {
+   "id": "v04",
+   "de": "sich umsehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to look around",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "und wir sehen uns jetzt heute hier um",
+    "t": 7
+   },
+   "example_new": "Ich sehe mich nur ein bisschen um.",
+   "forms": "sieht sich um – hat sich umgesehen"
+  },
+  {
+   "id": "v05",
+   "de": "die Fahrt dauert",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "the journey takes",
+   "level": "expression",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Die Fahrt hat eine Stunde gedauert, von Berlin aus.",
+    "t": 42
+   },
+   "example_new": "Die Fahrt nach Hamburg dauert zwei Stunden."
+  },
+  {
+   "id": "v06",
+   "de": "bekannt für",
+   "pos": "Adj. + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "known for",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "Der Spreewald ist bekannt für seine Spreewaldgurken.",
+    "t": 67
+   },
+   "example_new": "München ist bekannt für das Oktoberfest."
+  },
+  {
+   "id": "v07",
+   "de": "Gurke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gurken",
+   "en": "cucumber; gherkin",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Deshalb gibt es im Spreewald nicht nur Gurken zum Essen",
+    "t": 67
+   },
+   "example_new": "Ich esse gern saure Gurken.",
+   "note": "saure Gurke = pickled gherkin"
+  },
+  {
+   "id": "v08",
+   "de": "Aufkleber",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aufkleber",
+   "en": "sticker",
+   "level": "core",
+   "group": "Souvenirs",
+   "example_video": {
+    "text": "sondern auch Gurkenaufkleber, Gurkenmagnete, Gurkentassen",
+    "t": 67
+   },
+   "example_new": "Auf meinem Laptop sind viele Aufkleber."
+  },
+  {
+   "id": "v09",
+   "de": "Abenteuer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Abenteuer",
+   "en": "adventure",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "wir fangen mal unser Abenteuer im Spreewald mit einem Gurkenschnaps an",
+    "t": 80
+   },
+   "example_new": "Die Reise war ein echtes Abenteuer."
+  },
+  {
+   "id": "v10",
+   "de": "beliebt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "popular",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Eine besonders beliebte Aktivität hier im Spreewald sind Bootstouren.",
+    "t": 142
+   },
+   "example_new": "Das Café ist bei Studenten sehr beliebt."
+  },
+  {
+   "id": "v11",
+   "de": "Bootstour",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bootstouren",
+   "en": "boat trip",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Eine besonders beliebte Aktivität hier im Spreewald sind Bootstouren.",
+    "t": 142
+   },
+   "example_new": "Wir machen eine Bootstour auf der Spree."
+  },
+  {
+   "id": "v12",
+   "de": "mieten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to rent, to hire",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Man kann selber Boote mieten",
+    "t": 142
+   },
+   "example_new": "Wir mieten ein Fahrrad für den Tag.",
+   "forms": "mietet – hat gemietet"
+  },
+  {
+   "id": "v13",
+   "de": "sich fahren lassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be driven, to be taken",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "oder sich fahren lassen",
+    "t": 142
+   },
+   "example_new": "Nach der Party lasse ich mich mit dem Taxi fahren."
+  },
+  {
+   "id": "v14",
+   "de": "Wasserstraße",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wasserstraßen",
+   "en": "waterway",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "denn es gibt hier ganz viele Wasserstraßen",
+    "t": 142
+   },
+   "example_new": "Der Kanal ist eine wichtige Wasserstraße."
+  },
+  {
+   "id": "v15",
+   "de": "Fließ",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fließe",
+   "en": "stream, small river (Spreewald)",
+   "level": "extra",
+   "group": "Natur",
+   "example_video": {
+    "text": "und man nennt die, wie ich gerade gelernt habe, Fließe",
+    "t": 142
+   },
+   "example_new": "Das Boot fährt durch ein schmales Fließ."
+  },
+  {
+   "id": "v16",
+   "de": "Grundstück",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Grundstücke",
+   "en": "plot of land, property",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "und da drauf stehen Grundstücke",
+    "t": 167
+   },
+   "example_new": "Sie haben ein Grundstück am See gekauft."
+  },
+  {
+   "id": "v17",
+   "de": "erreichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to reach",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Häuser, die nur per Wasser zu erreichen sind",
+    "t": 167
+   },
+   "example_new": "Wir haben den Zug gerade noch erreicht.",
+   "forms": "erreicht – hat erreicht"
+  },
+  {
+   "id": "v18",
+   "de": "ausliefern",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to deliver",
+   "level": "core",
+   "group": "Post",
+   "example_video": {
+    "text": "der jeden Tag Post und Pakete ausliefert, per Wasser",
+    "t": 167
+   },
+   "example_new": "Das Paket wird morgen ausgeliefert.",
+   "forms": "liefert aus – hat ausgeliefert"
+  },
+  {
+   "id": "v19",
+   "de": "brennen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to burn",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "Während mein Mund noch von den Chilis brennt",
+    "t": 253
+   },
+   "example_new": "Die Augen brennen vom Rauch.",
+   "forms": "brennt – brannte – hat gebrannt"
+  },
+  {
+   "id": "v20",
+   "de": "Fischräucherei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Fischräuchereien",
+   "en": "fish smokehouse",
+   "level": "extra",
+   "group": "Essen",
+   "example_video": {
+    "text": "geht Janusch zur Fischräucherei",
+    "t": 253
+   },
+   "example_new": "In der Fischräucherei gibt es frischen Räucherfisch."
+  },
+  {
+   "id": "v21",
+   "de": "Fischbrötchen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fischbrötchen",
+   "en": "fish roll/sandwich",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Janusch hat sich nicht nur ein Fischbrötchen gekauft",
+    "t": 264
+   },
+   "example_new": "An der Nordsee esse ich immer ein Fischbrötchen."
+  },
+  {
+   "id": "v22",
+   "de": "touristisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "touristy",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Der Spreewald ist wesentlich touristischer geworden",
+    "t": 290
+   },
+   "example_new": "Die Altstadt ist sehr touristisch.",
+   "note": "der Tourist, der Tourismus"
+  },
+  {
+   "id": "v23",
+   "de": "beschaulich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "tranquil, peaceful",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Aber die Bootstour war genauso beschaulich wie heute.",
+    "t": 290
+   },
+   "example_new": "Das Dorf ist klein und beschaulich."
+  },
+  {
+   "id": "v24",
+   "de": "erneuern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to renew, to renovate",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Die Häuser sind alle erneuert worden.",
+    "t": 290
+   },
+   "example_new": "Die Straße wird erneuert.",
+   "forms": "erneuert – hat erneuert"
+  },
+  {
+   "id": "v25",
+   "de": "entkommen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to escape",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "und für einen Tag dem Stadtlärm entkommen möchtet",
+    "t": 312
+   },
+   "example_new": "Am Wochenende entkommen wir dem Alltag.",
+   "forms": "entkommt – ist entkommen",
+   "note": "der Stadtlärm = city noise"
+  }
+ ],
+ "vocab_map": {
+  "title": "Ausflug in den Spreewald",
+  "groups": [
+   {
+    "label": "Natur und Wasser",
+    "items": [
+     "das Naturschutzgebiet",
+     "die Wasserstraße",
+     "das Fließ",
+     "die Bootstour",
+     "das Grundstück"
+    ]
+   },
+   {
+    "label": "Reisen und Freizeit",
+    "items": [
+     "der Familienausflug",
+     "außerhalb",
+     "sich umsehen",
+     "die Fahrt dauert",
+     "das Abenteuer",
+     "beliebt",
+     "mieten",
+     "sich fahren lassen",
+     "erreichen",
+     "touristisch",
+     "beschaulich",
+     "entkommen"
+    ]
+   },
+   {
+    "label": "Essen und Souvenirs",
+    "items": [
+     "die Gurke",
+     "der Aufkleber",
+     "die Fischräucherei",
+     "das Fischbrötchen",
+     "brennen"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "bekannt für",
+     "ausliefern",
+     "erneuern"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Selbstkritik und Rat: müsste, sollte, könnte",
+   "title_en": "Suggestions with könntet",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 7)",
+   "explanation": "The Konjunktiv II of modal verbs softens obligations and gives advice: ich müsste (I really ought to), man sollte (one should), du könntest (you could). Ich müsste mehr Sport machen sounds like self-criticism – I know I should, but I don't. Man sollte … is a polite general recommendation. könnte(st/n/t) + infinitive makes a polite suggestion: Ihr könntet …",
+   "table": {
+    "head": [
+     "Modalverb",
+     "Konjunktiv II",
+     "Funktion",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "müssen",
+      "müsste",
+      "Selbstkritik / starke Empfehlung",
+      "Ich müsste weniger Alkohol trinken."
+     ],
+     [
+      "sollen",
+      "sollte",
+      "Rat, Empfehlung",
+      "Man sollte Zeit einplanen."
+     ],
+     [
+      "können",
+      "könnte",
+      "Vorschlag, Möglichkeit",
+      "Du könntest meditieren."
+     ],
+     [
+      "dürfen",
+      "dürfte",
+      "Vermutung (höflich)",
+      "Das dürfte gehen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ihr könntet eine Bootstour machen.",
+    "Du könntest mit dem Zug fahren.",
+    "Wir könnten im Spreewald übernachten."
+   ],
+   "pitfall": "No umlaut in sollte and wollte: man sollte (not: *söllte*). müsste, könnte, dürfte have an umlaut.",
+   "quick_check": [
+    {
+     "q": "Ich ___ mehr Wasser trinken. (müssen, Selbstkritik)",
+     "a": "müsste"
+    },
+    {
+     "q": "Du ___ dich ausruhen. (sollen, Rat)",
+     "a": "solltest"
+    },
+    {
+     "q": "Wir ___ ins Kino gehen. (können, Vorschlag)",
+     "a": "könnten"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "dann könntet ihr zum Beispiel einen Ausflug in den Spreewald machen",
+     "t": 7
+    }
+   ]
+  },
+  {
+   "title_de": "Passiv mit Modalverb: soll geredet werden, muss bezahlt werden",
+   "title_en": "sein … zu + infinitive; Perfekt passive: ist … worden",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 37)",
+   "explanation": "The passive can combine with modal verbs: modal verb (conjugated) + Partizip II + werden (infinitive at the end). Präsens: Das muss bezahlt werden. Viele Jobs sollten besser bezahlt werden. In a subordinate clause, the modal goes to the very end: …, dass nicht so viel geredet werden soll. Without a subject (impersonal), es may be left out: Hier darf nicht geraucht werden. sein + zu + infinitive = can/must be done (nur per Wasser zu erreichen = can only be reached by water). Perfect passive: ist + Partizip II + worden.",
+   "table": {
+    "head": [
+     "Modalverb",
+     "Passiv-Infinitiv",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "muss",
+      "bezahlt werden",
+      "Die Miete muss bezahlt werden."
+     ],
+     [
+      "sollte",
+      "besser bezahlt werden",
+      "Viele Jobs sollten besser bezahlt werden."
+     ],
+     [
+      "soll (Nebensatz)",
+      "geredet werden soll",
+      "…, dass nicht so viel geredet werden soll."
+     ],
+     [
+      "kann",
+      "gelöst werden",
+      "Das Problem kann gelöst werden."
+     ],
+     [
+      "darf",
+      "verraten werden",
+      "Das Gehalt darf nicht verraten werden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das Dorf ist nur mit dem Boot zu erreichen.",
+    "Die Kirche ist renoviert worden.",
+    "Der Bahnhof ist modernisiert worden."
+   ],
+   "pitfall": "Order at the end: Partizip + werden + (modal in subordinate clauses): bezahlt werden muss – not *werden bezahlt muss*. In the main clause, the modal is in position 2.",
+   "quick_check": [
+    {
+     "q": "Die Miete muss pünktlich bezahlt ___.",
+     "a": "werden"
+    },
+    {
+     "q": "Viele Jobs ___ besser bezahlt werden. (sollen, Konj. II)",
+     "a": "sollten"
+    },
+    {
+     "q": "…, dass das Gehalt nicht verraten werden ___. (dürfen)",
+     "a": "darf"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Häuser, die nur per Wasser zu erreichen sind",
+     "t": 167
+    },
+    {
+     "text": "Die Häuser sind alle erneuert worden.",
+     "t": 290
+    },
+    {
+     "text": "Der Ort ist modernisiert worden.",
+     "t": 290
+    }
+   ]
+  },
+  {
+   "title_de": "etwas machen lassen",
+   "title_en": "sich fahren lassen: having something done",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 23)",
+   "explanation": "lassen + infinitive means that you do not do something yourself but arrange for someone else to do it: Ich lasse mein Haus verpixeln (Google does it, I ask for it). lassen is conjugated in position 2, the infinitive goes to the end. In the Perfekt, lassen uses the infinitive form, not *gelassen*: Ich habe mein Haus verpixeln lassen. sich + lassen + infinitive: someone else does it for you.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Ich lasse mein Haus verpixeln."
+     ],
+     [
+      "Präteritum",
+      "Er ließ seine Daten löschen."
+     ],
+     [
+      "Perfekt",
+      "Viele haben ihr Haus verpixeln lassen."
+     ],
+     [
+      "Modalverb",
+      "Ich möchte meine Daten löschen lassen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich lasse mich zum Bahnhof fahren.",
+    "Sie lässt ihre Haare schneiden.",
+    "Wir lassen uns die Stadt zeigen."
+   ],
+   "pitfall": "Perfekt: Ich habe das Auto reparieren lassen (double infinitive) – NOT *Ich habe das Auto reparieren gelassen*. Also: lassen alone (without another verb) = to leave: Ich lasse mein Handy zu Hause.",
+   "quick_check": [
+    {
+     "q": "Ich ___ mein Handy reparieren. (Präsens)",
+     "a": "lasse"
+    },
+    {
+     "q": "Sie hat ihre Daten löschen ___.",
+     "a": "lassen"
+    },
+    {
+     "q": "Er ___ sich die Haare schneiden. (Präsens)",
+     "a": "lässt"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Man kann selber Boote mieten oder sich fahren lassen",
+     "t": 142
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ie und ei: Fließ, Spreewald",
+  "explanation": "ie is a long i [iː]: Fließ, liefern, wie. ei is pronounced like English 'eye' [aɪ]: Spreewald has ee [eː], but Fischräucherei, beliebt (ie!), Reise. Tip: say the second letter – ie sounds like i, ei sounds like 'eye'.",
+  "items": [
+   {
+    "de": "das Fließ",
+    "note": "[iː]"
+   },
+   {
+    "de": "die Fischräucherei",
+    "note": "[aɪ] at the end"
+   },
+   {
+    "de": "beliebt",
+    "note": "be-LIEBT [iː]"
+   },
+   {
+    "de": "der Spreewald",
+    "note": "ee [eː]"
+   }
+  ],
+  "task": "Sagen Sie laut: „Die Bootstour durch die Fließe ist bei allen sehr beliebt.“"
+ },
+ "real_life": [
+  {
+   "title": "Einen Ausflug planen",
+   "context": "Zwei Freunde in Berlin. / Two friends in Berlin.",
+   "lines": [
+    {
+     "speaker": "Nora",
+     "text": "Ich will am Samstag mal raus aus der Stadt. Hast du eine Idee?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Ihr könntet in den Spreewald fahren. Die Fahrt dauert nur eine Stunde."
+    },
+    {
+     "speaker": "Nora",
+     "text": "Was kann man da machen?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Eine Bootstour! Man kann ein Boot mieten oder sich fahren lassen."
+    },
+    {
+     "speaker": "Nora",
+     "text": "Klingt beschaulich. Und das Essen?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Probier unbedingt die Spreewaldgurken!"
+    }
+   ]
+  },
+  {
+   "title": "Am Bootsverleih",
+   "context": "Ein Boot mieten. / Hiring a boat.",
+   "lines": [
+    {
+     "speaker": "Sie",
+     "text": "Guten Tag, kann man hier ein Kanu mieten?"
+    },
+    {
+     "speaker": "Mitarbeiter",
+     "text": "Ja, für zwei Stunden oder den ganzen Tag?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Zwei Stunden, bitte. Ist der Weg leicht zu finden?"
+    },
+    {
+     "speaker": "Mitarbeiter",
+     "text": "Ja, hier ist eine Karte. Die Fließe sind gut ausgeschildert."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Naturschutzgebiet",
+     "geschützte Natur"
+    ],
+    [
+     "das Fließ",
+     "kleiner Fluss im Spreewald"
+    ],
+    [
+     "mieten",
+     "gegen Geld leihen"
+    ],
+    [
+     "beschaulich",
+     "ruhig und friedlich"
+    ],
+    [
+     "entkommen",
+     "weggehen, fliehen"
+    ],
+    [
+     "ausliefern",
+     "zum Empfänger bringen"
+    ],
+    [
+     "die Fischräucherei",
+     "dort wird Fisch geräuchert"
+    ],
+    [
+     "außerhalb",
+     "nicht in der Stadt"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Der Ausflug",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie sind sie in den Spreewald gefahren?",
+     "options": [
+      "mit dem Zug",
+      "mit dem Auto",
+      "mit dem Fahrrad"
+     ],
+     "answer": 0,
+     "explain": "„… mit dem Zug.“",
+     "t": 42
+    },
+    {
+     "q": "Womit beginnt Janusch das Abenteuer?",
+     "options": [
+      "mit einem Gurkenschnaps",
+      "mit einem Kaffee",
+      "mit einer Bootstour"
+     ],
+     "answer": 0,
+     "explain": "„… mit einem Gurkenschnaps an.“",
+     "t": 80
+    },
+    {
+     "q": "Wen haben sie im Wald getroffen?",
+     "options": [
+      "Fans aus Indonesien",
+      "Freunde aus Berlin",
+      "einen Förster"
+     ],
+     "answer": 0,
+     "explain": "„… Easy-German-Fans aus Indonesien …“",
+     "t": 217
+    },
+    {
+     "q": "Wann waren Caris Eltern zuletzt im Spreewald?",
+     "options": [
+      "vor 18 Jahren",
+      "letztes Jahr",
+      "nie"
+     ],
+     "answer": 0,
+     "explain": "„… vor 18 Jahren …“",
+     "t": 280
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Im Spreewald gibt es Stromkästen mit Gurken.",
+     "answer": true,
+     "explain": "„… Stromkästen mit Gurken.“",
+     "t": 67
+    },
+    {
+     "q": "Man kann im Spreewald nur mit einem Fährmann fahren.",
+     "answer": false,
+     "explain": "„Man kann selber Boote mieten …“",
+     "t": 142
+    },
+    {
+     "q": "Manche Häuser sind nur per Wasser zu erreichen.",
+     "answer": true,
+     "explain": "„… nur per Wasser zu erreichen …“",
+     "t": 167
+    },
+    {
+     "q": "Die Bootstour war früher viel hektischer.",
+     "answer": false,
+     "explain": "„… genauso beschaulich wie heute.“",
+     "t": 290
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Vorschläge mit könnte",
+   "instruction_de": "Ergänzen Sie die richtige Form von könnte.",
+   "instruction_en": "könnte forms.",
+   "items": [
+    {
+     "q": "Ihr ___ einen Ausflug in den Spreewald machen.",
+     "answers": [
+      "könntet"
+     ],
+     "explain": "ihr könntet."
+    },
+    {
+     "q": "Du ___ ein Boot mieten.",
+     "answers": [
+      "könntest"
+     ],
+     "explain": "du könntest."
+    },
+    {
+     "q": "Wir ___ dort übernachten.",
+     "answers": [
+      "könnten"
+     ],
+     "explain": "wir könnten."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "sein … zu / ist … worden",
+   "instruction_de": "Ergänzen Sie.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Die Häuser sind nur per Wasser ___ erreichen.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "sein + zu + Infinitiv."
+    },
+    {
+     "q": "Die Häuser sind alle erneuert ___.",
+     "answers": [
+      "worden"
+     ],
+     "explain": "Perfekt Passiv: worden."
+    },
+    {
+     "q": "Der Ort ___ modernisiert worden.",
+     "answers": [
+      "ist"
+     ],
+     "explain": "ist … worden."
+    },
+    {
+     "q": "Die Insel ist nur mit dem Boot zu ___. (erreichen)",
+     "answers": [
+      "erreichen"
+     ],
+     "explain": "zu + Infinitiv."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "sich … lassen",
+   "instruction_de": "Ergänzen Sie lassen in der richtigen Form.",
+   "instruction_en": "lassen.",
+   "items": [
+    {
+     "q": "Man kann sich im Boot fahren ___.",
+     "answers": [
+      "lassen"
+     ],
+     "explain": "Infinitiv nach kann."
+    },
+    {
+     "q": "Ich ___ mich zum Bahnhof fahren.",
+     "answers": [
+      "lasse"
+     ],
+     "explain": "ich lasse."
+    },
+    {
+     "q": "Sie ___ sich die Stadt zeigen.",
+     "answers": [
+      "lässt"
+     ],
+     "explain": "sie lässt."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "für seine Gurken.",
+      "Der Spreewald",
+      "bekannt",
+      "ist"
+     ],
+     "answer": "Der Spreewald ist bekannt für seine Gurken.",
+     "alt": []
+    },
+    {
+     "words": [
+      "eine Stunde",
+      "Die Fahrt",
+      "gedauert.",
+      "hat"
+     ],
+     "answer": "Die Fahrt hat eine Stunde gedauert.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ein Boot",
+      "Man kann",
+      "mieten.",
+      "selber"
+     ],
+     "answer": "Man kann selber ein Boot mieten.",
+     "alt": []
+    },
+    {
+     "words": [
+      "worden.",
+      "Die Häuser",
+      "sind",
+      "erneuert"
+     ],
+     "answer": "Die Häuser sind erneuert worden.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„dem Stadtlärm entkommen“",
+     "options": [
+      "Ruhe außerhalb der lauten Stadt finden",
+      "in die Stadt fahren",
+      "Musik hören"
+     ],
+     "answer": 0,
+     "explain": "Lärm = laute Geräusche.",
+     "t": 312
+    },
+    {
+     "q": "„Der Ort ist touristischer geworden.“",
+     "options": [
+      "Es kommen mehr Touristen.",
+      "Es kommen weniger Touristen.",
+      "Der Ort ist kleiner."
+     ],
+     "answer": 0,
+     "explain": "touristisch = für Touristen.",
+     "t": 290
+    },
+    {
+     "q": "„Wir sehen uns hier um.“",
+     "options": [
+      "Wir schauen uns den Ort an.",
+      "Wir treffen uns wieder.",
+      "Wir drehen uns um."
+     ],
+     "answer": 0,
+     "explain": "sich umsehen = sich umschauen.",
+     "t": 7
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Ausflugstipp",
+   "instruction_de": "Empfehlen Sie einem Freund in einer kurzen Nachricht (60–80 Wörter) einen Ausflug in der Nähe Ihrer Stadt: Wie kommt man hin? Wie lange dauert die Fahrt? Was kann man dort machen und essen?",
+   "instruction_en": "Recommend a day trip.",
+   "items": [
+    {
+     "q": "Nachricht mit Ausflugstipp"
+    }
+   ],
+   "model": "Hallo Tom, wenn du am Wochenende dem Stadtlärm entkommen möchtest, könntest du nach Potsdam fahren. Mit der S-Bahn dauert die Fahrt von Berlin nur etwa 40 Minuten. Dort kannst du dir den Park Sanssouci ansehen, der für seine Schlösser bekannt ist. Man kann auch eine Bootstour auf der Havel machen oder sich mit einer Kutsche fahren lassen. Danach solltest du unbedingt ein Stück Kuchen im Holländischen Viertel essen. Viel Spaß! Lena"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Ausflugsberatung: Ihre Partnerin oder Ihr Partner besucht Ihre Stadt. Schlagen Sie zwei Ausflüge vor und vergleichen Sie. / Suggest two day trips.",
+  "prep": [
+   "zwei Ziele",
+   "Anreise und Dauer",
+   "Aktivitäten",
+   "Essen"
+  ],
+  "starters": [
+   "Du könntest …",
+   "Die Fahrt dauert …",
+   "… ist bekannt für …",
+   "Man kann sich … lassen.",
+   "… ist nur mit … zu erreichen."
+  ],
+  "checklist": [
+   "I used könntest/könntet.",
+   "I said how long the journey takes.",
+   "I used bekannt für.",
+   "I used sein … zu or sich … lassen."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wofür ist der Spreewald bekannt?",
+    "a": "für seine Gurken"
+   },
+   {
+    "q": "Was ist ein Fließ?",
+    "a": "ein kleiner natürlicher Fluss im Spreewald"
+   },
+   {
+    "q": "„nur per Wasser zu erreichen“ bedeutet …?",
+    "a": "Man kann nur mit dem Boot hinkommen."
+   },
+   {
+    "q": "Perfekt Passiv: Die Häuser ___ erneuert ___.",
+    "a": "sind … worden"
+   },
+   {
+    "q": "Vorschlag: Ihr ___ eine Bootstour machen.",
+    "a": "könntet"
+   },
+   {
+    "q": "Wie lange dauert die Fahrt von Berlin?",
+    "a": "eine Stunde"
+   }
+  ],
+  "can_do": [
+   "I can describe a day trip.",
+   "I can make suggestions.",
+   "I can understand sein … zu.",
+   "I can use sich … lassen."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welchen Ausflug können Sie in Ihrer Region empfehlen?",
+   "Machen Sie gern Bootstouren?",
+   "Welche Souvenirs kaufen Sie auf Reisen?",
+   "Wie hat sich ein Ort, den Sie kennen, verändert?"
+  ]
+ },
+ "culture_note": {
+  "title": "Der Spreewald und die Sorben",
+  "text": "The Spreewald, about 100 km south-east of Berlin, is a UNESCO biosphere reserve with more than 1,000 km of waterways (Fließe). For centuries many villages could only be reached by boat; traditional flat-bottomed boats (Kähne) are still punted with a pole, and in some places the post is still delivered by boat. The region is famous for Spreewaldgurken, gherkins pickled with dill and spices, which have protected geographical status in the EU. The Spreewald is also home to the Sorbs (Wends), a Slavic minority whose language you can see on bilingual signs: Lübbenau is Lubnjow in Lower Sorbian."
+ }
+}
