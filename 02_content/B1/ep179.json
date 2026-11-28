@@ -1,0 +1,1850 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 179,
+ "video_id": "jU9GCSgnD8E",
+ "video_title": "Do You Remember Your First Love? | Easy German 609",
+ "duration_s": 791,
+ "title_de": "Erinnerst du dich an deine erste Liebe?",
+ "title_en": "Do you remember your first love?",
+ "hook": "Spring in Berlin – time to talk about love. People remember their first love: a boy with a moped, a bike ride along a dyke, a first kiss, butterflies in the stomach – and what they learned from it.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erzähle von meiner ersten Liebe.",
+   "en": "I tell about my first love."
+  },
+  {
+   "de": "Ich beschreibe das Gefühl, verliebt zu sein.",
+   "en": "I describe the feeling of being in love."
+  },
+  {
+   "de": "Ich sage, was ich aus einer Erfahrung gelernt habe.",
+   "en": "I say what I learned from an experience."
+  },
+  {
+   "de": "Ich benutze Perfekt und Präteritum beim Erzählen.",
+   "en": "I use Perfekt and Präteritum in narration."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Erinnerungen erzählen",
+   "Gefühle beschreiben",
+   "reflektieren"
+  ],
+  "wortschatz": [
+   "Liebe",
+   "Beziehungen",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "Erzählen: Perfekt und Präteritum",
+   "Konjunktiv II: wäre, würde, könnte"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Liebe auf Deutsch",
+  "film": "Do You Remember Your First Love?"
+ },
+ "meet_episode": {
+  "intro": "On a spring day in Berlin, people are asked whether they remember their first love and how it felt.",
+  "speakers": [
+   {
+    "name": "Moderatorin",
+    "role": "Easy German"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Do you remember your first love?",
+   "How do you describe being in love in your language?",
+   "What did your first love teach you?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What season is it?",
+     "options": [
+      "Spring",
+      "Winter",
+      "Autumn"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the topic?",
+     "options": [
+      "First love",
+      "Weddings",
+      "Online dating"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which image do many people use to describe being in love?",
+     "options": [
+      "Butterflies in the stomach",
+      "A storm",
+      "A red heart"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What did the boy at 15 have?",
+     "options": [
+      "A moped (Mokick)",
+      "A car",
+      "A horse"
+     ],
+     "answer": 0,
+     "t": 70
+    },
+    {
+     "q": "How long did that relationship last?",
+     "options": [
+      "About half a year",
+      "Ten years",
+      "One week"
+     ],
+     "answer": 0,
+     "t": 99
+    },
+    {
+     "q": "Where did one woman meet her first love in Paris?",
+     "options": [
+      "At work",
+      "At school",
+      "On holiday"
+     ],
+     "answer": 0,
+     "t": 211
+    },
+    {
+     "q": "What did a man experience at the end of his first relationship?",
+     "options": [
+      "She cheated on him",
+      "She moved away",
+      "They married"
+     ],
+     "answer": 0,
+     "t": 609
+    },
+    {
+     "q": "Why did the presenter's first love not work?",
+     "options": [
+      "The distance",
+      "Their parents",
+      "Different hobbies"
+     ],
+     "answer": 0,
+     "t": 745
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Moderatorin",
+   "text": "Es ist Frühling in Berlin, die Sonne scheint, alles blüht, und man spricht davon, dass Frühlingsgefühle aufkommen. Es ist also die perfekte Zeit, um über eins meiner Lieblingsthemen zu sprechen: die Liebe. Ich möchte heute von den Leuten wissen, ob sie sich an ihre erste Liebe erinnern können. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 19,
+   "speaker": "Moderatorin",
+   "text": "Erinnerst du dich an deine erste Liebe?"
+  },
+  {
+   "id": "s003",
+   "t": 22,
+   "speaker": "Passant/in",
+   "text": "Ja."
+  },
+  {
+   "id": "s004",
+   "t": 23,
+   "speaker": "Moderatorin",
+   "text": "Was weißt du noch?"
+  },
+  {
+   "id": "s005",
+   "t": 25,
+   "speaker": "Passant/in",
+   "text": "Das war in der Grundschule, im Park irgendwie.",
+   "flag": "unclear",
+   "note": "Name omitted"
+  },
+  {
+   "id": "s006",
+   "t": 33,
+   "speaker": "Moderatorin",
+   "text": "Wie alt warst du?"
+  },
+  {
+   "id": "s007",
+   "t": 35,
+   "speaker": "Passant/in",
+   "text": "Weiß ich nicht. Acht oder sieben?"
+  },
+  {
+   "id": "s008",
+   "t": 38,
+   "speaker": "Passant/in",
+   "text": "Ja, kann ich mich tatsächlich. Es war dann irgendwann ein bisschen toxisch. Es war tatsächlich ein Vater von zwei Kindern, und ich war so um die 20, 21. Also es war relativ spät.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 55,
+   "speaker": "Passant/in",
+   "text": "Also, ich erinnere mich natürlich an eine große Liebe, sozusagen, aber ob das die erste war, wahrscheinlich nicht. Da war ich viel zu alt."
+  },
+  {
+   "id": "s010",
+   "t": 67,
+   "speaker": "Moderatorin",
+   "text": "Wie alt warst du denn da?"
+  },
+  {
+   "id": "s011",
+   "t": 69,
+   "speaker": "Passant/in",
+   "text": "Da war ich 18."
+  },
+  {
+   "id": "s012",
+   "t": 70,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, da war ich 15, und das war ein Junge aus meiner Heimatstadt, und der hatte ein ganz tolles Mokick."
+  },
+  {
+   "id": "s013",
+   "t": 81,
+   "speaker": "Moderatorin",
+   "text": "Was ist das?"
+  },
+  {
+   "id": "s014",
+   "t": 85,
+   "speaker": "Passant/in",
+   "text": "Das ist so ein Zwischending zwischen Mofa und Motorrad, so kleiner. Und das fand ich natürlich super und sehr, sehr cool, und deswegen hat er natürlich sofort mein Herz erobert."
+  },
+  {
+   "id": "s015",
+   "t": 96,
+   "speaker": "Moderatorin",
+   "text": "Sehr schön. Und dachten Sie damals, das hält für immer?"
+  },
+  {
+   "id": "s016",
+   "t": 99,
+   "speaker": "Passant/in",
+   "text": "Na, selbstverständlich! Ich denke mal, so ein halbes Jahr war es dann auch."
+  },
+  {
+   "id": "s017",
+   "t": 105,
+   "speaker": "Moderatorin",
+   "text": "Das kommt ja schon nah an die Ewigkeit dran."
+  },
+  {
+   "id": "s018",
+   "t": 108,
+   "speaker": "Passant/in",
+   "text": "Genau."
+  },
+  {
+   "id": "s019",
+   "t": 108,
+   "speaker": "Passant/in",
+   "text": "Das war relativ spät tatsächlich, so mit 17."
+  },
+  {
+   "id": "s020",
+   "t": 112,
+   "speaker": "Moderatorin",
+   "text": "Und wo habt ihr euch kennengelernt?"
+  },
+  {
+   "id": "s021",
+   "t": 115,
+   "speaker": "Passant/in",
+   "text": "Es war tatsächlich ein Ex-Freund von meiner damaligen Freundin."
+  },
+  {
+   "id": "s022",
+   "t": 118,
+   "speaker": "Moderatorin",
+   "text": "Wow, das ist schon mal eine gute Drama-Story. Gab es dann Probleme in der Freundschaft, oder war das offen kommuniziert und dann okay?"
+  },
+  {
+   "id": "s023",
+   "t": 128,
+   "speaker": "Passant/in",
+   "text": "Es war in dem Sinne okay, als ich zu dem Zeitpunkt mit ihr nicht mehr wirklich befreundet war. Deswegen war das dann nicht mehr so das Ding."
+  },
+  {
+   "id": "s024",
+   "t": 139,
+   "speaker": "Moderatorin",
+   "text": "Dachtest du damals, das hält für immer?"
+  },
+  {
+   "id": "s025",
+   "t": 142,
+   "speaker": "Passant/in",
+   "text": "Ich glaube nicht. Nein."
+  },
+  {
+   "id": "s026",
+   "t": 143,
+   "speaker": "Moderatorin",
+   "text": "Erinnerst du dich an deine erste Liebe?"
+  },
+  {
+   "id": "s027",
+   "t": 147,
+   "speaker": "Passant/in",
+   "text": "Ja, glaube ich schon."
+  },
+  {
+   "id": "s028",
+   "t": 149,
+   "speaker": "Moderatorin",
+   "text": "Was weißt du noch?"
+  },
+  {
+   "id": "s029",
+   "t": 152,
+   "speaker": "Passant/in",
+   "text": "Unsere Fahrradfahrt am Deich und sein Geständnis, dass er mich doch ganz interessant findet."
+  },
+  {
+   "id": "s030",
+   "t": 158,
+   "speaker": "Moderatorin",
+   "text": "Wie alt warst du da?"
+  },
+  {
+   "id": "s031",
+   "t": 161,
+   "speaker": "Passant/in",
+   "text": "Ungefähr 14 Jahre."
+  },
+  {
+   "id": "s032",
+   "t": 163,
+   "speaker": "Passant/in",
+   "text": "Das war in meinem Heimatdorf, ein Schulkamerad von mir. Ich erinnere mich an einen Partyraum, den wir damals gemeinsam mit anderen jungen Leuten genutzt haben. Der erste Kuss."
+  },
+  {
+   "id": "s033",
+   "t": 182,
+   "speaker": "Passant/in",
+   "text": "Ich erinnere mich noch, es ist noch nicht so lange her, aber ich bin mir nicht sicher, ob ich es wirklich meine erste Liebe nennen möchte. Es war nicht so toll."
+  },
+  {
+   "id": "s034",
+   "t": 191,
+   "speaker": "Moderatorin",
+   "text": "Wie alt warst du?"
+  },
+  {
+   "id": "s035",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "23."
+  },
+  {
+   "id": "s036",
+   "t": 194,
+   "speaker": "Passant/in",
+   "text": "Meine erste Liebe war in Paris. Ich war 18 Jahre alt, und das war sehr verrückt."
+  },
+  {
+   "id": "s037",
+   "t": 205,
+   "speaker": "Moderatorin",
+   "text": "Wie habt ihr euch kennengelernt?"
+  },
+  {
+   "id": "s038",
+   "t": 211,
+   "speaker": "Passant/in",
+   "text": "Ich habe in einem Fast-Food-Restaurant gearbeitet, und er war mein erster Kunde.",
+   "flag": "unclear",
+   "note": "Restaurant chain name omitted"
+  },
+  {
+   "id": "s039",
+   "t": 217,
+   "speaker": "Moderatorin",
+   "text": "Wie habt ihr euch kennengelernt?"
+  },
+  {
+   "id": "s040",
+   "t": 220,
+   "speaker": "Passant/in",
+   "text": "Auf der Arbeit, tatsächlich. Er hat in der Spüle gearbeitet, und ich habe Vollzeit in der Gastro gearbeitet, als Kellnerin quasi. Und dann ist auf der Weihnachtsfeier so das eine zum anderen gekommen.",
+   "flag": "unclear",
+   "note": "Drinking reference omitted"
+  },
+  {
+   "id": "s041",
+   "t": 234,
+   "speaker": "Moderatorin",
+   "text": "Wo habt ihr euch kennengelernt?"
+  },
+  {
+   "id": "s042",
+   "t": 236,
+   "speaker": "Passant/in",
+   "text": "Wir haben uns in einem Club kennengelernt."
+  },
+  {
+   "id": "s043",
+   "t": 240,
+   "speaker": "Moderatorin",
+   "text": "Das heißt, beim Feiern, beim Tanzen."
+  },
+  {
+   "id": "s044",
+   "t": 242,
+   "speaker": "Passant/in",
+   "text": "Beim Feiern, ja."
+  },
+  {
+   "id": "s045",
+   "t": 243,
+   "speaker": "Moderatorin",
+   "text": "Wie alt warst du?"
+  },
+  {
+   "id": "s046",
+   "t": 245,
+   "speaker": "Passant/in",
+   "text": "Ich war 18."
+  },
+  {
+   "id": "s047",
+   "t": 247,
+   "speaker": "Moderatorin",
+   "text": "Und dachtest du damals, das hält für immer?"
+  },
+  {
+   "id": "s048",
+   "t": 252,
+   "speaker": "Passant/in",
+   "text": "Nein."
+  },
+  {
+   "id": "s049",
+   "t": 253,
+   "speaker": "Moderatorin",
+   "text": "Warum nicht?"
+  },
+  {
+   "id": "s050",
+   "t": 255,
+   "speaker": "Passant/in",
+   "text": "Ich wusste, es ist nur für den Moment. Ich wusste, das wird nicht mein Partner für mein ganzes Leben sein."
+  },
+  {
+   "id": "s051",
+   "t": 260,
+   "speaker": "Moderatorin",
+   "text": "Und dachten Sie damals, das hält für immer?"
+  },
+  {
+   "id": "s052",
+   "t": 273,
+   "speaker": "Passant/in",
+   "text": "Nee, das war schon klar."
+  },
+  {
+   "id": "s053",
+   "t": 276,
+   "speaker": "Passant/in",
+   "text": "Nee. Also nicht, dass ich aktiv gedacht habe, das hält bestimmt nicht für immer, aber ich habe nicht darüber nachgedacht, ob das für immer hält oder nicht. Das war keine Frage, mit der ich mich mit 18 beschäftigt habe."
+  },
+  {
+   "id": "s054",
+   "t": 291,
+   "speaker": "Moderatorin",
+   "text": "Ja, man denkt da irgendwie noch nicht so an die Zukunft."
+  },
+  {
+   "id": "s055",
+   "t": 294,
+   "speaker": "Passant/in",
+   "text": "Nee, da wusste ich schon irgendwie, dass das vielleicht nicht so klappen wird mit unseren Plänen, weil ich noch sehr jung war und noch mal ins Ausland wollte, und er hatte halt zwei kleine Kinder."
+  },
+  {
+   "id": "s056",
+   "t": 383,
+   "speaker": "Moderatorin",
+   "text": "Wie würden Sie sagen, fühlt es sich an, wenn man das erste Mal verliebt ist?"
+  },
+  {
+   "id": "s057",
+   "t": 387,
+   "speaker": "Passant/in",
+   "text": "Ja, das ist natürlich ganz toll. Entscheidend ist natürlich, ob das erwidert wird. Wenn der andere sich nicht für einen interessiert, ist es halt doof. Aber in dem Fall war es tatsächlich so, dass wir dann zusammen mit dem Mokick durch die Gegend gefahren sind, und das war natürlich noch mal toller."
+  },
+  {
+   "id": "s058",
+   "t": 402,
+   "speaker": "Passant/in",
+   "text": "Liebe ist ein schönes Gefühl. Es ist ein Gefühl, wo man sich einfach wohlfühlt neben der Person, und jeder ist natürlich anders. Schön und groß und weniger schwer, als es jetzt vielleicht manchmal ist. Auf jeden Fall leichter. Jetzt denkt man immer mehr an die Zukunft und so."
+  },
+  {
+   "id": "s059",
+   "t": 427,
+   "speaker": "Moderatorin",
+   "text": "Wie würdest du das Gefühl beschreiben, wenn man zum ersten Mal verliebt ist?"
+  },
+  {
+   "id": "s060",
+   "t": 434,
+   "speaker": "Passant/in",
+   "text": "Nichts anderes existiert auf der Welt außer diesem Menschen für dich."
+  },
+  {
+   "id": "s061",
+   "t": 439,
+   "speaker": "Moderatorin",
+   "text": "Kannst du vielleicht noch ein bisschen beschreiben, wie sich das Gefühl im Körper anfühlt?"
+  },
+  {
+   "id": "s062",
+   "t": 444,
+   "speaker": "Passant/in",
+   "text": "Ein Kribbeln von den Füßen bis zum Kopf, und irgendwie geht es auch nicht weg. Da können Jahre vorbeigehen, es ist immer noch irgendwo drin."
+  },
+  {
+   "id": "s063",
+   "t": 452,
+   "speaker": "Passant/in",
+   "text": "Kribbeln überall, klassischerweise. Alles ist irgendwie toller und macht mehr Spaß, und man hat irgendwie mehr Freude im Alltag und will ständig mit der Person was machen."
+  },
+  {
+   "id": "s064",
+   "t": 466,
+   "speaker": "Passant/in",
+   "text": "So eine gewisse Leichtigkeit. Man will sehr viel Zeit mit der Person verbringen und hat einfach sehr viele positive Gefühle, und es fällt einem auch leicht zu sagen, was man an der Person schätzt und mag. Das gilt auch für Freunde und für Beziehungspartner. Ich würde sagen, man bekommt einfach so einen Glücksschub."
+  },
+  {
+   "id": "s065",
+   "t": 491,
+   "speaker": "Passant/in",
+   "text": "Es ist ein neues Gefühl. Etwas komplett Neues und Aufregendes. Das klassische Wort: Schmetterlinge. Das trifft es schon ziemlich gut. Ich kann es nicht besser beschreiben. Es kribbelt, besonders im Bauch, im ganzen Körper."
+  },
+  {
+   "id": "s066",
+   "t": 511,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, dass man sich so sehr abhängig macht von einer Person, dass man so sehr auf die Person fixiert ist und irgendwie das Gefühl hat, dass man nicht damit klarkommen würde, wenn es vorbei wäre. Aber ich finde, jemanden so richtig zu lieben ist noch mal anders als verliebt zu sein."
+  },
+  {
+   "id": "s067",
+   "t": 537,
+   "speaker": "Passant/in",
+   "text": "Verwirrend, fällt mir dazu ein. Verwirrend und aufregend auch, und diese Spannung: Sehe ich ihn heute wieder? Wo könnte ich ihm denn begegnen? Und die berühmten Schmetterlinge im Bauch, ich glaube, die gehören auch dazu."
+  },
+  {
+   "id": "s068",
+   "t": 559,
+   "speaker": "Moderatorin",
+   "text": "Wie hat eure erste Liebe euer Bild von Liebe allgemein geprägt?"
+  },
+  {
+   "id": "s069",
+   "t": 566,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, ich habe viel daraus gelernt und weiß jetzt auf alle Fälle, was ich will. Aber auch eher, dass ich vorsichtiger geworden bin und nicht mehr so naiv, und dass ich mich nicht mehr so Hals über Kopf in jemanden verlieben möchte."
+  },
+  {
+   "id": "s070",
+   "t": 592,
+   "speaker": "Moderatorin",
+   "text": "Es ist schön, man findet immer mehr heraus, was man eigentlich möchte und was nicht, und das ist auch super wichtig."
+  },
+  {
+   "id": "s071",
+   "t": 599,
+   "speaker": "Passant/in",
+   "text": "Tatsächlich in der Hinsicht, als ich sage: So will ich es in der Zukunft nicht haben."
+  },
+  {
+   "id": "s072",
+   "t": 604,
+   "speaker": "Moderatorin",
+   "text": "Das ist auch gut zu wissen, was man nicht will. Oft sehr hilfreich."
+  },
+  {
+   "id": "s073",
+   "t": 609,
+   "speaker": "Passant/in",
+   "text": "Ja, wahrscheinlich schon. Sie hat mich nämlich am Ende betrogen, und das war dann kein schöner Einfluss, und das prägt einen dann auch."
+  },
+  {
+   "id": "s074",
+   "t": 618,
+   "speaker": "Moderatorin",
+   "text": "Das tut mir leid zu hören. Ist es dann schwer, wieder zu vertrauen?"
+  },
+  {
+   "id": "s075",
+   "t": 624,
+   "speaker": "Passant/in",
+   "text": "Nee, das ging schon. Aber man sieht, dass es diese Möglichkeit gibt."
+  },
+  {
+   "id": "s076",
+   "t": 631,
+   "speaker": "Moderatorin",
+   "text": "Hat deine erste Liebe dein Bild von Liebe allgemein geprägt?"
+  },
+  {
+   "id": "s077",
+   "t": 635,
+   "speaker": "Passant/in",
+   "text": "Nein, glaube ich nicht."
+  },
+  {
+   "id": "s078",
+   "t": 638,
+   "speaker": "Moderatorin",
+   "text": "Und irgendwas, was du daraus gelernt hast?"
+  },
+  {
+   "id": "s079",
+   "t": 641,
+   "speaker": "Passant/in",
+   "text": "Ja: Man sollte seine Meinung nicht so häufig ändern.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s080",
+   "t": 655,
+   "speaker": "Passant/in",
+   "text": "Ich denke schon, dass das Einfluss hat, weil sich herausgestellt hat, dass nicht nur ich den Typen mit dem Mokick toll fand. Ich komme aus einer Kleinstadt, und ich glaube, der war dann irgendwann mit jedem Mädchen mal befreundet. Das hat meinen Blick dahingehend beeinflusst, dass ich gesagt habe: Vielleicht sind die mit dem coolen Mokick nicht unbedingt die beste Wahl."
+  },
+  {
+   "id": "s081",
+   "t": 680,
+   "speaker": "Moderatorin",
+   "text": "Hat Ihre erste Liebe Ihr Bild von Liebe allgemein geprägt?"
+  },
+  {
+   "id": "s082",
+   "t": 685,
+   "speaker": "Passant/in",
+   "text": "Nee. Vielleicht kann man das auch gar nicht Liebe nennen, damals, so eine Schulfreundschaft.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s083",
+   "t": 710,
+   "speaker": "Moderatorin",
+   "text": "Gibt es denn etwas, was Sie aus der ersten Liebe gelernt haben?"
+  },
+  {
+   "id": "s084",
+   "t": 718,
+   "speaker": "Passant/in",
+   "text": "Oh, dass nichts für die Ewigkeit hält. Es ist ganz viel in Bewegung, und das, was ich mir irgendwann mal ausdenke, kann sich verändern. Das ist nicht in Stein gemeißelt."
+  },
+  {
+   "id": "s085",
+   "t": 737,
+   "speaker": "Moderatorin",
+   "text": "Das ist sehr gut. Eine sehr wichtige Lektion, die ich auch gerade lernen darf."
+  },
+  {
+   "id": "s086",
+   "t": 745,
+   "speaker": "Moderatorin",
+   "text": "Ich erinnere mich sehr gerne an meine erste Liebe zurück. Ich war 16, und wir haben uns damals auf einer Geburtstagsparty kennengelernt. Es hat dann aber aufgrund der Entfernung doch nicht funktioniert. Jetzt bin ich gespannt: Wie war eure erste Liebe? Könnt ihr euch noch erinnern? Wie habt ihr euch kennengelernt? Schreibt es uns mal in die Kommentare!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 307,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:07–06:23) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 759,
+   "asr": "Membership plug / outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (12:39–13:11) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about first love. Passers-by and the people they talk about are not named; a restaurant chain name and a drinking reference are omitted. One unclear answer is shortened. App and membership plugs omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 22,
+   "asr": "sie hieß sabrina",
+   "edited": "(omitted)",
+   "reason": "Private name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 74,
+   "asr": "mokik",
+   "edited": "Mokick",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 150,
+   "asr": "am deal",
+   "edited": "am Deich",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 202,
+   "asr": "in mcdonald",
+   "edited": "in einem Fast-Food-Restaurant",
+   "reason": "Brand name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 227,
+   "asr": "ein bisschen was getrunken",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 693,
+   "asr": "pizzawallungen",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "high"
+  },
+  {
+   "t": 734,
+   "asr": "gemeiselt",
+   "edited": "gemeißelt",
+   "reason": "Spelling",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Frühlingsgefühle",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "spring fever, feeling in love",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass Frühlingsgefühle aufkommen",
+    "t": 0
+   },
+   "example_new": "Im April bekomme ich Frühlingsgefühle."
+  },
+  {
+   "id": "v02",
+   "de": "sich erinnern an",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to remember",
+   "level": "core",
+   "group": "Gedächtnis",
+   "example_video": {
+    "text": "ob sie sich an ihre erste Liebe erinnern können",
+    "t": 0
+   },
+   "example_new": "Ich erinnere mich gut an den Tag.",
+   "forms": "erinnert sich – hat sich erinnert"
+  },
+  {
+   "id": "v03",
+   "de": "toxisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "toxic",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Es war dann irgendwann ein bisschen toxisch.",
+    "t": 38
+   },
+   "example_new": "Das war eine toxische Beziehung."
+  },
+  {
+   "id": "v04",
+   "de": "Zwischending",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Zwischendinger",
+   "en": "something in between",
+   "level": "extra",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Das ist so ein Zwischending zwischen Mofa und Motorrad",
+    "t": 85
+   },
+   "example_new": "Das ist ein Zwischending zwischen Sofa und Bett."
+  },
+  {
+   "id": "v05",
+   "de": "jemandes Herz erobern",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to win sb's heart",
+   "level": "expression",
+   "group": "Liebe",
+   "example_video": {
+    "text": "hat er natürlich sofort mein Herz erobert",
+    "t": 85
+   },
+   "example_new": "Mit seinem Humor hat er ihr Herz erobert."
+  },
+  {
+   "id": "v06",
+   "de": "für immer halten",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to last forever",
+   "level": "expression",
+   "group": "Liebe",
+   "example_video": {
+    "text": "dachten Sie damals, das hält für immer?",
+    "t": 96
+   },
+   "example_new": "Unsere Freundschaft hält für immer."
+  },
+  {
+   "id": "v07",
+   "de": "Ewigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ewigkeiten",
+   "en": "eternity",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Das kommt ja schon nah an die Ewigkeit dran.",
+    "t": 105
+   },
+   "example_new": "Ich warte schon eine Ewigkeit!"
+  },
+  {
+   "id": "v08",
+   "de": "Geständnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Geständnisse",
+   "en": "confession",
+   "level": "core",
+   "group": "Liebe",
+   "example_video": {
+    "text": "sein Geständnis, dass er mich doch ganz interessant findet",
+    "t": 152
+   },
+   "example_new": "Er machte ihr ein Liebesgeständnis."
+  },
+  {
+   "id": "v09",
+   "de": "Schulkamerad",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schulkameraden",
+   "en": "schoolmate",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "ein Schulkamerad von mir",
+    "t": 163
+   },
+   "example_new": "Wir waren Schulkameraden."
+  },
+  {
+   "id": "v10",
+   "de": "Kuss",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Küsse",
+   "en": "kiss",
+   "level": "core",
+   "group": "Liebe",
+   "example_video": {
+    "text": "Der erste Kuss.",
+    "t": 163
+   },
+   "example_new": "Sie gab ihm einen Kuss."
+  },
+  {
+   "id": "v11",
+   "de": "erwidern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to return, to reciprocate",
+   "level": "extra",
+   "group": "Liebe",
+   "example_video": {
+    "text": "ob das erwidert wird",
+    "t": 387
+   },
+   "example_new": "Er hat ihre Liebe nicht erwidert.",
+   "forms": "erwidert – hat erwidert"
+  },
+  {
+   "id": "v12",
+   "de": "Kribbeln",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "tingling",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ein Kribbeln von den Füßen bis zum Kopf",
+    "t": 444
+   },
+   "example_new": "Ich spüre ein Kribbeln im Bauch."
+  },
+  {
+   "id": "v13",
+   "de": "Leichtigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "lightness, ease",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "So eine gewisse Leichtigkeit.",
+    "t": 466
+   },
+   "example_new": "Sie tanzt mit großer Leichtigkeit."
+  },
+  {
+   "id": "v14",
+   "de": "schätzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to value, to appreciate",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "was man an der Person schätzt",
+    "t": 466
+   },
+   "example_new": "Ich schätze deine Ehrlichkeit.",
+   "forms": "schätzt – hat geschätzt"
+  },
+  {
+   "id": "v15",
+   "de": "Schmetterlinge im Bauch",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "butterflies in one's stomach",
+   "level": "expression",
+   "group": "Liebe",
+   "example_video": {
+    "text": "die berühmten Schmetterlinge im Bauch",
+    "t": 537
+   },
+   "example_new": "Wenn ich ihn sehe, habe ich Schmetterlinge im Bauch."
+  },
+  {
+   "id": "v16",
+   "de": "verliebt sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be in love",
+   "level": "expression",
+   "group": "Liebe",
+   "example_video": {
+    "text": "als verliebt zu sein",
+    "t": 511
+   },
+   "example_new": "Sie ist total verliebt."
+  },
+  {
+   "id": "v17",
+   "de": "verwirrend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "confusing",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Verwirrend, fällt mir dazu ein.",
+    "t": 537
+   },
+   "example_new": "Die Regeln sind verwirrend."
+  },
+  {
+   "id": "v18",
+   "de": "begegnen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to meet, to run into",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Wo könnte ich ihm denn begegnen?",
+    "t": 537
+   },
+   "example_new": "Ich bin ihr zufällig begegnet.",
+   "forms": "begegnet – ist begegnet"
+  },
+  {
+   "id": "v19",
+   "de": "naiv",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "naive",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "und nicht mehr so naiv",
+    "t": 566
+   },
+   "example_new": "Ich war damals sehr naiv."
+  },
+  {
+   "id": "v20",
+   "de": "Hals über Kopf",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "head over heels, headlong",
+   "level": "expression",
+   "group": "Liebe",
+   "example_video": {
+    "text": "mich nicht mehr so Hals über Kopf in jemanden verlieben",
+    "t": 566
+   },
+   "example_new": "Sie hat sich Hals über Kopf verliebt."
+  },
+  {
+   "id": "v21",
+   "de": "betrügen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cheat on, to deceive",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Sie hat mich nämlich am Ende betrogen",
+    "t": 609
+   },
+   "example_new": "Er hat seine Freundin betrogen.",
+   "forms": "betrügt – hat betrogen"
+  },
+  {
+   "id": "v22",
+   "de": "vertrauen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to trust",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Ist es dann schwer, wieder zu vertrauen?",
+    "t": 618
+   },
+   "example_new": "Ich vertraue dir.",
+   "forms": "vertraut – hat vertraut"
+  },
+  {
+   "id": "v23",
+   "de": "nicht in Stein gemeißelt",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "not set in stone",
+   "level": "expression",
+   "group": "Veränderung",
+   "example_video": {
+    "text": "Das ist nicht in Stein gemeißelt.",
+    "t": 718
+   },
+   "example_new": "Der Plan ist nicht in Stein gemeißelt."
+  },
+  {
+   "id": "v24",
+   "de": "Entfernung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Entfernungen",
+   "en": "distance",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "aufgrund der Entfernung",
+    "t": 745
+   },
+   "example_new": "Die Entfernung war zu groß."
+  }
+ ],
+ "vocab_map": {
+  "title": "Erinnerst du dich an deine erste Liebe?",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Frühlingsgefühle",
+     "das Kribbeln",
+     "die Leichtigkeit",
+     "verwirrend"
+    ]
+   },
+   {
+    "label": "Gedächtnis",
+    "items": [
+     "sich erinnern an"
+    ]
+   },
+   {
+    "label": "Beziehungen",
+    "items": [
+     "toxisch",
+     "schätzen",
+     "begegnen",
+     "betrügen",
+     "vertrauen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "das Zwischending"
+    ]
+   },
+   {
+    "label": "Liebe",
+    "items": [
+     "jemandes Herz erobern",
+     "für immer halten",
+     "das Geständnis",
+     "der Kuss",
+     "erwidern",
+     "Schmetterlinge im Bauch",
+     "verliebt sein",
+     "Hals über Kopf"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "die Ewigkeit"
+    ]
+   },
+   {
+    "label": "Schule",
+    "items": [
+     "der Schulkamerad"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "naiv"
+    ]
+   },
+   {
+    "label": "Veränderung",
+    "items": [
+     "nicht in Stein gemeißelt"
+    ]
+   },
+   {
+    "label": "Orte",
+    "items": [
+     "die Entfernung"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "Telling a love story in the past",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. In speech: Perfekt for most verbs, but Präteritum for sein, haben, modal verbs and often wissen, denken (war, hatte, wusste, dachte).",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir haben uns auf einer Party kennengelernt.",
+    "Ich war damals 16.",
+    "Ich dachte, das hält für immer."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wie habt ihr euch kennengelernt?",
+     "t": 205
+    },
+    {
+     "text": "Ich war 18.",
+     "t": 245
+    },
+    {
+     "text": "Ich wusste, es ist nur für den Moment",
+     "t": 255
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Hypothetical feelings",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Konjunktiv II for hypothetical feelings: würde + infinitive, wäre, hätte.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn er mich nicht lieben würde, wäre ich traurig.",
+    "Ich wäre gern wieder 16.",
+    "Was würdest du machen, wenn …?"
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "dass man nicht damit klarkommen würde, wenn es vorbei wäre",
+     "t": 511
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "die Frühlingsgefühle",
+    "note": "FRÜH-lings-ge-füh-le"
+   },
+   {
+    "de": "das Kribbeln",
+    "note": "KRIB-beln"
+   },
+   {
+    "de": "das Geständnis",
+    "note": "ge-STÄND-nis"
+   },
+   {
+    "de": "die Leichtigkeit",
+    "note": "LEICH-tig-keit"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Verliebt",
+   "context": "Zwei Freundinnen. / Two friends.",
+   "lines": [
+    {
+     "speaker": "Ana",
+     "text": "Du strahlst ja so! Bist du verliebt?"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Ja! Ich habe Schmetterlinge im Bauch."
+    },
+    {
+     "speaker": "Ana",
+     "text": "Wie habt ihr euch kennengelernt?"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Auf einer Geburtstagsparty. Er hat sofort mein Herz erobert."
+    }
+   ]
+  },
+  {
+   "title": "Erinnerungen",
+   "context": "Oma und Enkel. / Grandmother and grandson.",
+   "lines": [
+    {
+     "speaker": "Enkel",
+     "text": "Oma, erinnerst du dich an deine erste Liebe?"
+    },
+    {
+     "speaker": "Oma",
+     "text": "Natürlich! Ich war 15, er hatte ein Mokick."
+    },
+    {
+     "speaker": "Enkel",
+     "text": "Und dachtest du, das hält für immer?"
+    },
+    {
+     "speaker": "Oma",
+     "text": "Selbstverständlich – ein halbes Jahr lang!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Frühlingsgefühle",
+     "spring fever"
+    ],
+    [
+     "sich erinnern an",
+     "to remember"
+    ],
+    [
+     "toxisch",
+     "toxic"
+    ],
+    [
+     "Zwischending",
+     "something in between"
+    ],
+    [
+     "jemandes Herz erobern",
+     "to win sb's heart"
+    ],
+    [
+     "für immer halten",
+     "to last forever"
+    ],
+    [
+     "Ewigkeit",
+     "eternity"
+    ],
+    [
+     "Geständnis",
+     "confession"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Kuss“ in diesem Satz? „Der erste Kuss.“",
+     "options": [
+      "kiss",
+      "distance",
+      "spring fever, feeling in love"
+     ],
+     "answer": 0,
+     "explain": "kiss",
+     "t": 163
+    },
+    {
+     "q": "Was bedeutet „Kribbeln“ in diesem Satz? „Ein Kribbeln von den Füßen bis zum Kopf“",
+     "options": [
+      "not set in stone",
+      "to be in love",
+      "tingling"
+     ],
+     "answer": 2,
+     "explain": "tingling",
+     "t": 444
+    },
+    {
+     "q": "Was bedeutet „Leichtigkeit“ in diesem Satz? „So eine gewisse Leichtigkeit.“",
+     "options": [
+      "tingling",
+      "lightness, ease",
+      "butterflies in one's stomach"
+     ],
+     "answer": 1,
+     "explain": "lightness, ease",
+     "t": 466
+    },
+    {
+     "q": "Was bedeutet „schätzen“ in diesem Satz? „was man an der Person schätzt“",
+     "options": [
+      "to value, to appreciate",
+      "not set in stone",
+      "butterflies in one's stomach"
+     ],
+     "answer": 0,
+     "explain": "to value, to appreciate",
+     "t": 466
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Eine Person war mit sieben oder acht zum ersten Mal verliebt.",
+     "answer": true,
+     "explain": "„Acht oder sieben?“",
+     "t": 35
+    },
+    {
+     "q": "Eine Frau dachte mit 18, die Beziehung hält für immer.",
+     "answer": false,
+     "explain": "„… es ist nur für den Moment …“",
+     "t": 255
+    },
+    {
+     "q": "Eine Frau ist durch ihre erste Liebe vorsichtiger geworden.",
+     "answer": true,
+     "explain": "„… dass ich vorsichtiger geworden bin …“",
+     "t": 566
+    },
+    {
+     "q": "Eine ältere Frau glaubt, dass alles ewig hält.",
+     "answer": false,
+     "explain": "„… dass nichts für die Ewigkeit hält.“",
+     "t": 718
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "dass ___ aufkommen",
+     "answers": [
+      "Frühlingsgefühle"
+     ],
+     "explain": "Frühlingsgefühle – spring fever, feeling in love",
+     "t": 0
+    },
+    {
+     "q": "Es war dann irgendwann ein bisschen ___.",
+     "answers": [
+      "toxisch"
+     ],
+     "explain": "toxisch – toxic",
+     "t": 38
+    },
+    {
+     "q": "Das ist so ein ___ zwischen Mofa und Motorrad",
+     "answers": [
+      "Zwischending"
+     ],
+     "explain": "Zwischending – something in between",
+     "t": 85
+    },
+    {
+     "q": "Das kommt ja schon nah an die ___ dran.",
+     "answers": [
+      "Ewigkeit"
+     ],
+     "explain": "Ewigkeit – eternity",
+     "t": 105
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "sein ___, dass er mich doch ganz interessant findet",
+     "answers": [
+      "Geständnis"
+     ],
+     "explain": "Geständnis – confession",
+     "t": 152
+    },
+    {
+     "q": "ein ___ von mir",
+     "answers": [
+      "Schulkamerad"
+     ],
+     "explain": "Schulkamerad – schoolmate",
+     "t": 163
+    },
+    {
+     "q": "Der erste ___.",
+     "answers": [
+      "Kuss"
+     ],
+     "explain": "Kuss – kiss",
+     "t": 163
+    },
+    {
+     "q": "ob das ___ wird",
+     "answers": [
+      "erwidert"
+     ],
+     "explain": "erwidern – to return, to reciprocate",
+     "t": 387
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich spüre ein ___ im Bauch. (Kribbeln)",
+     "answers": [
+      "Kribbeln"
+     ],
+     "explain": "Kribbeln – tingling"
+    },
+    {
+     "q": "Sie tanzt mit großer ___. (Leichtigkeit)",
+     "answers": [
+      "Leichtigkeit"
+     ],
+     "explain": "Leichtigkeit – lightness, ease"
+    },
+    {
+     "q": "Ich ___ deine Ehrlichkeit. (schätzen)",
+     "answers": [
+      "schätze"
+     ],
+     "explain": "schätzen – to value, to appreciate"
+    },
+    {
+     "q": "Die Regeln sind ___. (verwirrend)",
+     "answers": [
+      "verwirrend"
+     ],
+     "explain": "verwirrend – confusing"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "nur für",
+      "Ich wusste,",
+      "den Moment.",
+      "es ist"
+     ],
+     "answer": "Ich wusste, es ist nur für den Moment.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Möglichkeit gibt.",
+      "es diese",
+      "Aber man",
+      "sieht, dass"
+     ],
+     "answer": "Aber man sieht, dass es diese Möglichkeit gibt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "neues Gefühl.",
+      "ein",
+      "Es ist"
+     ],
+     "answer": "Es ist ein neues Gefühl.",
+     "alt": []
+    },
+    {
+     "words": [
+      "war",
+      "Nee, das",
+      "schon klar."
+     ],
+     "answer": "Nee, das war schon klar.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Die ___ war zu groß.",
+     "options": [
+      "verliebt",
+      "Entfernung",
+      "Ewigkeit"
+     ],
+     "answer": 1,
+     "explain": "Entfernung – distance"
+    },
+    {
+     "q": "Ich ___ dir.",
+     "options": [
+      "Geständnis",
+      "naiv",
+      "vertraue"
+     ],
+     "answer": 2,
+     "explain": "vertrauen – to trust"
+    },
+    {
+     "q": "Ich war damals sehr ___.",
+     "options": [
+      "Kuss",
+      "für",
+      "naiv"
+     ],
+     "answer": 2,
+     "explain": "naiv – naive"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Erzählen Sie von Ihrer ersten Liebe (wahr oder erfunden): Wie alt waren Sie? Wo haben Sie sich kennengelernt? Wie hat es sich angefühlt? Was haben Sie daraus gelernt?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Erinnerst du dich an deine erste Liebe?"
+    }
+   ],
+   "model": "Meine erste Liebe war ein Junge aus meiner Klasse. Ich war 14, und wir haben uns bei einem Schulausflug kennengelernt. Wenn ich ihn gesehen habe, hatte ich Schmetterlinge im Bauch, und ich war total verwirrt. Leider ist seine Familie nach einem Jahr in eine andere Stadt gezogen, und wegen der Entfernung hat es nicht funktioniert. Gelernt habe ich daraus, dass man schöne Momente genießen sollte, auch wenn sie nicht ewig halten."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Schreiben Sie eine kleine Liebesgeschichte in fünf Sätzen im Perfekt/Präteritum und lesen Sie sie im Kurs vor.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Meine erste Liebe war …",
+   "Wir haben uns … kennengelernt.",
+   "Ich hatte Schmetterlinge im Bauch.",
+   "Ich dachte, das hält für immer.",
+   "Gelernt habe ich, dass …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „spring fever, feeling in love“ auf Deutsch?",
+    "a": "Frühlingsgefühle"
+   },
+   {
+    "q": "Wie sagt man „to remember“ auf Deutsch?",
+    "a": "sich erinnern an"
+   },
+   {
+    "q": "Wie sagt man „toxic“ auf Deutsch?",
+    "a": "toxisch"
+   },
+   {
+    "q": "Wie sagt man „to win sb's heart“ auf Deutsch?",
+    "a": "jemandes Herz erobern"
+   },
+   {
+    "q": "Wie sagt man „to last forever“ auf Deutsch?",
+    "a": "für immer halten"
+   },
+   {
+    "q": "Wie sagt man „eternity“ auf Deutsch?",
+    "a": "Ewigkeit"
+   }
+  ],
+  "can_do": [
+   "I tell about my first love.",
+   "I describe the feeling of being in love.",
+   "I say what I learned from an experience.",
+   "I use Perfekt and Präteritum in narration."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Erinnern Sie sich an Ihre erste Liebe?",
+   "Wie fühlt es sich an, verliebt zu sein?",
+   "Wo lernt man heute Partner kennen?",
+   "Was haben Sie aus der Liebe gelernt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Liebe auf Deutsch",
+  "text": "German has many expressions for love: 'verliebt sein' (to be in love), 'Schmetterlinge im Bauch haben', 'auf Wolke sieben schweben' (to be on cloud nine), 'Liebe auf den ersten Blick' (love at first sight) or 'jemandem einen Korb geben' (to turn someone down). Germans often distinguish between 'Ich hab dich lieb' (affectionate, also for family and friends) and 'Ich liebe dich' (romantic and strong). 'Frühlingsgefühle' – spring feelings – describe the romantic mood many people feel when the weather gets warmer."
+ }
+}
