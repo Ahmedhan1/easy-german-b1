@@ -5577,5 +5577,60 @@
    }
   ],
   "first_ep": 77
+ },
+ "ratschlaege": {
+  "title_de": "Ratschläge geben",
+  "title_en": "Giving advice",
+  "level_note": null,
+  "explanation": "Ways to give advice: Ich würde dir empfehlen, … zu … / Ich würde sagen: einfach … / Am besten (geht man) … / Man muss / sollte … / Du könntest … / Imperativ: Geh einfach auf die Leute zu! / Gebt nicht auf! Asking for advice: Was würdest du mir empfehlen / raten? Was habt ihr für Tipps? Note: raten + Dativ (Ich rate dir …), empfehlen + Dativ + Akkusativ (Ich empfehle dir einen Verein).",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Ich würde … empfehlen.",
+     "Ich würde dir einen Sportverein empfehlen."
+    ],
+    [
+     "Am besten …",
+     "Am besten gehst du offen auf die Leute zu."
+    ],
+    [
+     "Du solltest / könntest …",
+     "Du könntest dich einer Sportgruppe anschließen."
+    ],
+    [
+     "Imperativ",
+     "Gebt nicht auf!"
+    ],
+    [
+     "raten + Dat.",
+     "Ich rate dir, am Freizeitprogramm teilzunehmen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Am besten meldest du dich in einem Verein an.",
+   "Ich rate dir, ins Sprachcafé zu gehen.",
+   "Du solltest nicht nur zu Hause sitzen."
+  ],
+  "pitfall": "Advice with würde or könnte sounds friendlier than with müssen: Du könntest … instead of Du musst …",
+  "quick_check": [
+   {
+    "q": "Was ___ du mir empfehlen? (würde)",
+    "a": "würdest"
+   },
+   {
+    "q": "Ich rate ___, offen zu sein. (du)",
+    "a": "dir"
+   },
+   {
+    "q": "___ nicht auf! (ihr, aufgeben)",
+    "a": "Gebt"
+   }
+  ],
+  "first_ep": 78
  }
 }
