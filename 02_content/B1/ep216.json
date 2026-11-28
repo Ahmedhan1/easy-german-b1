@@ -603,9 +603,7 @@
     "text": "wenn Leute Rücksicht auf mich nehmen",
     "t": 31
    },
-   "example_new": "Bitte nimm Rücksicht auf die Nachbarn!",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "example_new": "Bitte nimm Rücksicht auf die Nachbarn!"
   },
   {
    "id": "v02",
@@ -651,9 +649,7 @@
     "text": "dieses Selbstbewusstsein aufzubauen",
     "t": 92
    },
-   "example_new": "Sie hat viel Selbstbewusstsein.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Sie hat viel Selbstbewusstsein."
   },
   {
    "id": "v05",
@@ -668,9 +664,7 @@
     "text": "Ich fühle mich manchmal frustriert",
     "t": 114
    },
-   "example_new": "Er ist frustriert, weil es nicht klappt.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Er ist frustriert, weil es nicht klappt."
   },
   {
    "id": "v06",
@@ -685,9 +679,7 @@
     "text": "Ich fühle mich unwohl",
     "t": 138
    },
-   "example_new": "In großen Gruppen fühle ich mich unwohl.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "In großen Gruppen fühle ich mich unwohl."
   },
   {
    "id": "v07",
@@ -779,9 +771,7 @@
     "text": "Häufig die Betonung.",
     "t": 240
    },
-   "example_new": "Die Betonung liegt auf der ersten Silbe.",
-   "icon": "alphabet-latin",
-   "icon_auto": true
+   "example_new": "Die Betonung liegt auf der ersten Silbe."
   },
   {
    "id": "v13",
@@ -812,9 +802,7 @@
     "text": "wunderbar mit Händen und Füßen unterhalten",
     "t": 263
    },
-   "example_new": "Wir haben uns mit Händen und Füßen verständigt.",
-   "icon": "link",
-   "icon_auto": true
+   "example_new": "Wir haben uns mit Händen und Füßen verständigt."
   },
   {
    "id": "v15",
@@ -861,9 +849,7 @@
     "t": 367
    },
    "example_new": "Stell bitte den Fernseher ab!",
-   "forms": "stellt ab – hat abgestellt",
-   "icon": "switch",
-   "icon_auto": true
+   "forms": "stellt ab – hat abgestellt"
   },
   {
    "id": "v18",
@@ -878,9 +864,7 @@
     "text": "Ich denke, sie sind begeistert davon.",
     "t": 417
    },
-   "example_new": "Wir waren begeistert vom Konzert.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Wir waren begeistert vom Konzert."
   },
   {
    "id": "v19",
@@ -911,9 +895,7 @@
     "text": "sich Mühe geben",
     "t": 467
    },
-   "example_new": "Er gibt sich viel Mühe.",
-   "icon": "gift",
-   "icon_auto": true
+   "example_new": "Er gibt sich viel Mühe."
   },
   {
    "id": "v21",
@@ -929,9 +911,7 @@
     "t": 621
    },
    "example_new": "Meine Lehrerin hat mich immer ermutigt.",
-   "forms": "ermutigt – hat ermutigt",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "forms": "ermutigt – hat ermutigt"
   },
   {
    "id": "v22",
@@ -946,9 +926,7 @@
     "text": "keine Hemmungen haben",
     "t": 736
    },
-   "example_new": "Er hat keine Hemmungen, Fremde anzusprechen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Er hat keine Hemmungen, Fremde anzusprechen."
   },
   {
    "id": "v23",
@@ -979,9 +957,7 @@
     "t": 841
    },
    "example_new": "Ich schätze deine Hilfe sehr wert.",
-   "forms": "schätzt wert – hat wertgeschätzt",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "forms": "schätzt wert – hat wertgeschätzt"
   },
   {
    "id": "v25",
@@ -1008,8 +984,7 @@
      "Rücksicht nehmen",
      "ermutigen",
      "wertschätzen"
-    ],
-    "icon": "hand-grab"
+    ]
    },
    {
     "label": "Verhalten",
@@ -1017,8 +992,7 @@
      "sich anpassen",
      "entsprechend",
      "gewillt"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Lernen",
@@ -1028,8 +1002,7 @@
      "flüssig",
      "sich einschleichen",
      "sich Mühe geben"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Gefühle",
@@ -1040,22 +1013,19 @@
      "abstellen",
      "begeistert",
      "die Hemmung"
-    ],
-    "icon": "mood-happy"
+    ]
    },
    {
     "label": "Charakter",
     "items": [
      "verschlossen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Aussprache",
     "items": [
      "die Betonung"
-    ],
-    "icon": "alphabet-latin"
+    ]
    },
    {
     "label": "Kommunikation",
@@ -1064,22 +1034,19 @@
      "mit Händen und Füßen",
      "ringen um",
      "diesbezüglich"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Bewertung",
     "items": [
      "niedlich"
-    ],
-    "icon": "run"
+    ]
    },
    {
     "label": "Entwicklung",
     "items": [
      "aufblühen"
-    ],
-    "icon": "point"
+    ]
    }
   ]
  },
@@ -1156,32 +1123,34 @@
    "title_en": "Present passive",
    "level_note": null,
    "explanation": "The passive focuses on the action, not on who does it. Form: werden (conjugated) + Partizip II at the end. In subordinate clauses, 'werden' moves to the end: dass ich korrigiert werde.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Person",
      "Passiv Präsens"
     ],
-    [
-     "ich",
-     "werde korrigiert"
-    ],
-    [
-     "du",
-     "wirst korrigiert"
-    ],
-    [
-     "er/sie/es",
-     "wird korrigiert"
-    ],
-    [
-     "wir/sie/Sie",
-     "werden korrigiert"
-    ],
-    [
-     "ihr",
-     "werdet korrigiert"
+    "rows": [
+     [
+      "ich",
+      "werde korrigiert"
+     ],
+     [
+      "du",
+      "wirst korrigiert"
+     ],
+     [
+      "er/sie/es",
+      "wird korrigiert"
+     ],
+     [
+      "wir/sie/Sie",
+      "werden korrigiert"
+     ],
+     [
+      "ihr",
+      "werdet korrigiert"
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "dass ich korrigiert werde",
@@ -1199,14 +1168,14 @@
    ],
    "pitfall": "With a modal verb: Ich möchte korrigiert werden (modal + Partizip II + werden).",
    "quick_check": [
-    [
-     "Man korrigiert mich oft. → Ich ___ oft ___.",
-     "werde … korrigiert"
-    ],
-    [
-     "Man schätzt Deutschlernende. → Deutschlernende ___ ___.",
-     "werden geschätzt"
-    ]
+    {
+     "q": "Man korrigiert mich oft. → Ich ___ oft ___.",
+     "a": "werde … korrigiert"
+    },
+    {
+     "q": "Man schätzt Deutschlernende. → Deutschlernende ___ ___.",
+     "a": "werden geschätzt"
+    }
    ]
   }
  ],
