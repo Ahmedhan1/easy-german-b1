@@ -4864,5 +4864,61 @@
    }
   ],
   "first_ep": 64
+ },
+ "lassen_passiv": {
+  "title_de": "etwas machen lassen und Vorgangspassiv",
+  "title_en": "Having something done: lassen and the passive",
+  "level_note": null,
+  "explanation": "If you don't do something yourself but someone else does it for you, use lassen + infinitive: Ich lasse meine Küche aufbauen. Du lässt zusammenbauen. The same idea in the passive (werden + Partizip II) focuses on the action, not on the person: Heute wird meine Küche aufgebaut. The person who does it is often unknown or unimportant.",
+  "table": {
+   "head": [
+    "Form",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "selbst machen",
+     "Subjekt + Verb",
+     "Ich baue die Küche auf."
+    ],
+    [
+     "machen lassen",
+     "lassen + Infinitiv",
+     "Ich lasse die Küche aufbauen."
+    ],
+    [
+     "Passiv",
+     "werden + Partizip II",
+     "Die Küche wird aufgebaut."
+    ],
+    [
+     "Perfekt (lassen)",
+     "haben + lassen + Inf.",
+     "Ich habe die Küche aufbauen lassen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lasse mir die Haare schneiden.",
+   "Das Auto wird morgen repariert.",
+   "Wir haben die Wohnung streichen lassen."
+  ],
+  "pitfall": "In the Perfekt, lassen stays in the infinitive: Ich habe die Küche aufbauen lassen (not: gelassen).",
+  "quick_check": [
+   {
+    "q": "Ich mache es nicht selbst: Ich ___ die Küche aufbauen.",
+    "a": "lasse"
+   },
+   {
+    "q": "Die Küche ___ heute aufgebaut. (Passiv)",
+    "a": "wird"
+   },
+   {
+    "q": "Ich habe den Schrank aufbauen ___.",
+    "a": "lassen"
+   }
+  ],
+  "first_ep": 65
  }
 }

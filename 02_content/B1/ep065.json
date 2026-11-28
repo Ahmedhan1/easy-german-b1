@@ -1,0 +1,1941 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 65,
+ "video_id": "pax3jiBaO-Q",
+ "video_title": "What are you doing today? | Easy German 26",
+ "duration_s": 409,
+ "title_de": "Was hast du heute vor?",
+ "title_en": "What are you doing today?",
+ "hook": "On a grey day in Münster, Easy German asks people about their plans: a man is having his new kitchen assembled after a break-up, a shop assistant decorates the window, a law student wants to be a judge 'for the golf', and two young women play the harp in the street.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über meine Pläne für den Tag sprechen.",
+   "en": "I can talk about my plans for the day."
+  },
+  {
+   "de": "Ich kann sagen, was ich selbst mache und was ich machen lasse.",
+   "en": "I can say what I do myself and what I have done."
+  },
+  {
+   "de": "Ich kann trennbare Verben wie vorhaben und umziehen verwenden.",
+   "en": "I can use separable verbs like vorhaben and umziehen."
+  },
+  {
+   "de": "Ich kann Gründe mit aufgrund und wegen angeben.",
+   "en": "I can give reasons with aufgrund and wegen."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "nach Plänen fragen",
+   "sich bedanken",
+   "über Arbeit und Studium sprechen"
+  ],
+  "wortschatz": [
+   "Pläne und Alltag",
+   "Wohnen und Umzug",
+   "Arbeit und Studium"
+  ],
+  "grammatik": [
+   "machen lassen und Passiv",
+   "trennbare Verben",
+   "aufgrund / wegen + Genitiv"
+  ],
+  "aussprache": [
+   "Der Wortakzent bei trennbaren Verben"
+  ],
+  "landeskunde": "Loriot – ein deutscher Humorist",
+  "film": "What are you doing today?"
+ },
+ "meet_episode": {
+  "intro": "An early episode in Münster: after thanking viewers for voting in a film competition (she won new camera equipment), the host asks people what they are doing today.",
+  "speakers": [],
+  "format": "Street interviews and a little street music.",
+  "before_watch": [
+   "What are you doing today?",
+   "Do you assemble furniture yourself?",
+   "What would you do on a day with no plans?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What does the host thank the viewers for?",
+     "options": [
+      "For voting – she won a competition",
+      "For buying a book",
+      "For watching 100 videos"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which subjects do many people study?",
+     "options": [
+      "Law and Dutch studies",
+      "Medicine and art",
+      "Physics only"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which instrument is played at the end?",
+     "options": [
+      "The harp",
+      "The violin",
+      "The piano"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 1 not build the kitchen himself?",
+     "options": [
+      "He is not good with his hands",
+      "He has no time",
+      "He has a broken arm"
+     ],
+     "answer": 0,
+     "t": 49
+    },
+    {
+     "q": "Why did Person 1 move?",
+     "options": [
+      "Because of a break-up",
+      "Because of a new job",
+      "Because of the rent"
+     ],
+     "answer": 0,
+     "t": 59
+    },
+    {
+     "q": "What did Jana do today?",
+     "options": [
+      "She decorated the shop window",
+      "She went shopping",
+      "She studied"
+     ],
+     "answer": 0,
+     "t": 76
+    },
+    {
+     "q": "Why do Dutch people speak good German, according to Person 6?",
+     "options": [
+      "Good teaching at school",
+      "German TV",
+      "Family"
+     ],
+     "answer": 0,
+     "t": 212
+    },
+    {
+     "q": "How long has Person 8 played the harp?",
+     "options": [
+      "About 13 years",
+      "Two years",
+      "Since last summer"
+     ],
+     "answer": 0,
+     "t": 344
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Guten Tag, herzlich willkommen zu einer neuen Folge von Easy German! Ich bin mal wieder in Münster, meiner Heimatstadt, wo es viele Fahrräder gibt und leider nicht so tolles Wetter heute."
+  },
+  {
+   "id": "s002",
+   "t": 9,
+   "speaker": "Interview",
+   "text": "Erst mal muss ich mich bei euch bedanken. Ich habe in der letzten Folge darum gebeten, dass ihr für mich abstimmt, weil ich so einen Wettbewerb gewinnen wollte. Und ich habe diesen Wettbewerb tatsächlich gewonnen, weil über 600 Leute von euch abgestimmt haben, und ich habe jetzt ein total tolles Kameraequipment. Also, vielen, vielen Dank!"
+  },
+  {
+   "id": "s003",
+   "t": 27,
+   "speaker": "Interview",
+   "text": "Ja, wie gesagt, heute Münster, und ich werde jetzt einfach mal losgehen und die Münsteraner fragen, was sie heute so vorhaben."
+  },
+  {
+   "id": "s004",
+   "t": 46,
+   "speaker": "Person 1",
+   "text": "Was ich heute mache? Heute wird meine Küche aufgebaut."
+  },
+  {
+   "id": "s005",
+   "t": 48,
+   "speaker": "Interview",
+   "text": "Wird aufgebaut? Du lässt aufbauen?"
+  },
+  {
+   "id": "s006",
+   "t": 49,
+   "speaker": "Person 1",
+   "text": "Ja. Ja, weil ich handwerklich völlig unbegabt bin."
+  },
+  {
+   "id": "s007",
+   "t": 51,
+   "speaker": "Interview",
+   "text": "Da geht's mir ähnlich. Und wieso neue Küche?"
+  },
+  {
+   "id": "s008",
+   "t": 56,
+   "speaker": "Person 1",
+   "text": "Weil ich umgezogen bin."
+  },
+  {
+   "id": "s009",
+   "t": 57,
+   "speaker": "Interview",
+   "text": "Und warum bist du umgezogen?"
+  },
+  {
+   "id": "s010",
+   "t": 59,
+   "speaker": "Person 1",
+   "text": "Aufgrund einer Trennung."
+  },
+  {
+   "id": "s011",
+   "t": 60,
+   "speaker": "Interview",
+   "text": "Oh nein. Erzähl uns mehr!"
+  },
+  {
+   "id": "s012",
+   "t": 61,
+   "speaker": "Person 1",
+   "text": "Nein, auf keinen Fall."
+  },
+  {
+   "id": "s013",
+   "t": 63,
+   "speaker": "Interview",
+   "text": "Na gut. Also ihr seid jetzt nicht mehr zusammen. Du bist also available?"
+  },
+  {
+   "id": "s014",
+   "t": 68,
+   "speaker": "Person 1",
+   "text": "Yes. Yes. Ich stehe im Schaufenster."
+  },
+  {
+   "id": "s015",
+   "t": 71,
+   "speaker": "Interview",
+   "text": "Hallo! Wie heißt du?"
+  },
+  {
+   "id": "s016",
+   "t": 73,
+   "speaker": "Person 2",
+   "text": "Jana."
+  },
+  {
+   "id": "s017",
+   "t": 73,
+   "speaker": "Interview",
+   "text": "Hallo, Jana. Was hast du heute vor?"
+  },
+  {
+   "id": "s018",
+   "t": 76,
+   "speaker": "Person 2",
+   "text": "Ich habe heute das Fenster dekoriert und bin jetzt gleich fertig."
+  },
+  {
+   "id": "s019",
+   "t": 81,
+   "speaker": "Interview",
+   "text": "Zeig mal ein bisschen. Was hast du denn hier so gemacht?"
+  },
+  {
+   "id": "s020",
+   "t": 84,
+   "speaker": "Person 2",
+   "text": "Ja, ich habe halt die Figuren neu angezogen, Hosen angezogen. Die Ballons waren jetzt schon drin, die hatten wir beim Jubiläum drin. Deswegen war heute nur Warenwechsel.",
+   "flag": "unclear",
+   "note": "ASR: 'den Charls angezogen … Warnwechsel'"
+  },
+  {
+   "id": "s021",
+   "t": 95,
+   "speaker": "Interview",
+   "text": "Und arbeitest du, oder was machst du?"
+  },
+  {
+   "id": "s022",
+   "t": 97,
+   "speaker": "Person 2",
+   "text": "Ich arbeite, genau, als Filialleitung."
+  },
+  {
+   "id": "s023",
+   "t": 100,
+   "speaker": "Interview",
+   "text": "Ach, Filialleitung!"
+  },
+  {
+   "id": "s024",
+   "t": 102,
+   "speaker": "Person 2",
+   "text": "Du machst mich ganz nervös. Abteilungsleitung."
+  },
+  {
+   "id": "s025",
+   "t": 105,
+   "speaker": "Interview",
+   "text": "Ah, hast dich also schon mal befördert."
+  },
+  {
+   "id": "s026",
+   "t": 108,
+   "speaker": "Person 2",
+   "text": "Ja, genau. Mal eben kurz befördert.",
+   "flag": "unclear",
+   "note": "Shop name omitted"
+  },
+  {
+   "id": "s027",
+   "t": 110,
+   "speaker": "Interview",
+   "text": "Was hast du heute vor?"
+  },
+  {
+   "id": "s028",
+   "t": 112,
+   "speaker": "Person 3",
+   "text": "Ich habe heute gar nichts vor."
+  },
+  {
+   "id": "s029",
+   "t": 114,
+   "speaker": "Interview",
+   "text": "Echt? Das ist ja toll! So ein bisschen wie Loriot, der einfach im Sessel sitzt und sagt: Ich mache nichts."
+  },
+  {
+   "id": "s030",
+   "t": 120,
+   "speaker": "Person 3",
+   "text": "Ist herrlich."
+  },
+  {
+   "id": "s031",
+   "t": 121,
+   "speaker": "Person 3",
+   "text": "Ich habe heute das erste Mal seit, glaube ich, einem halben Jahr gar nichts vor."
+  },
+  {
+   "id": "s032",
+   "t": 125,
+   "speaker": "Interview",
+   "text": "Und was hast du bis jetzt gemacht? Warst ein bisschen shoppen?"
+  },
+  {
+   "id": "s033",
+   "t": 127,
+   "speaker": "Person 3",
+   "text": "Genau, ich war ein bisschen einkaufen. Und jetzt was essen. Und ich lasse es mir einfach gut gehen, ne?"
+  },
+  {
+   "id": "s034",
+   "t": 132,
+   "speaker": "Interview",
+   "text": "Wie lange arbeitest du hier schon?"
+  },
+  {
+   "id": "s035",
+   "t": 134,
+   "speaker": "Person 4",
+   "text": "Bisschen länger als ein Jahr."
+  },
+  {
+   "id": "s036",
+   "t": 135,
+   "speaker": "Interview",
+   "text": "Und machst du das hauptberuflich?"
+  },
+  {
+   "id": "s037",
+   "t": 137,
+   "speaker": "Person 4",
+   "text": "Nein, ich bin Studentin."
+  },
+  {
+   "id": "s038",
+   "t": 139,
+   "speaker": "Interview",
+   "text": "Was studierst du denn?"
+  },
+  {
+   "id": "s039",
+   "t": 140,
+   "speaker": "Person 4",
+   "text": "Jura."
+  },
+  {
+   "id": "s040",
+   "t": 140,
+   "speaker": "Interview",
+   "text": "Oh, möchtest du mal Richterin werden?"
+  },
+  {
+   "id": "s041",
+   "t": 143,
+   "speaker": "Person 4",
+   "text": "Richtig, da hat man viel Zeit zum Golfspielen nebenbei."
+  },
+  {
+   "id": "s042",
+   "t": 146,
+   "speaker": "Interview",
+   "text": "Ja, oder für andere Dinge. Es scheint der einzige Grund zu sein, warum irgendjemand in Münster Richter werden will oder Jura studiert. Ich habe nämlich schon so einige von deiner Sorte getroffen, die Richter werden wollen, damit sie Golf spielen können."
+  },
+  {
+   "id": "s043",
+   "t": 164,
+   "speaker": "Person 4",
+   "text": "Meistens wollen das ja die Frauen werden, nicht die Männer. Die Männer wollen meistens in die freie Wirtschaft, wegen des Geldes.",
+   "flag": "unclear",
+   "note": "ASR: 'wegen die Geld'"
+  },
+  {
+   "id": "s044",
+   "t": 170,
+   "speaker": "Interview",
+   "text": "Und du willst natürlich nur Gutes tun."
+  },
+  {
+   "id": "s045",
+   "t": 173,
+   "speaker": "Person 4",
+   "text": "Nein, ich möchte kein Geld. Ich möchte nur richten."
+  },
+  {
+   "id": "s046",
+   "t": 177,
+   "speaker": "Interview",
+   "text": "Was studierst du denn?"
+  },
+  {
+   "id": "s047",
+   "t": 179,
+   "speaker": "Person 5",
+   "text": "Geschichte und Niederlandistik."
+  },
+  {
+   "id": "s048",
+   "t": 180,
+   "speaker": "Interview",
+   "text": "Niederlandistik! Das ist ja krass. Sprich doch mal ein bisschen Niederländisch für uns!"
+  },
+  {
+   "id": "s049",
+   "t": 184,
+   "speaker": "Person 5",
+   "text": "Nee."
+  },
+  {
+   "id": "s050",
+   "t": 184,
+   "speaker": "Interview",
+   "text": "Wo kommt ihr denn her? Bestimmt aus den Niederlanden."
+  },
+  {
+   "id": "s051",
+   "t": 187,
+   "speaker": "Person 6",
+   "text": "Ja, ja. Ich habe gerade Ferien."
+  },
+  {
+   "id": "s052",
+   "t": 190,
+   "speaker": "Interview",
+   "text": "Ah, cool. Ich habe gerade eine angehende Niederländischlehrerin getroffen. Die möchte den Deutschen Niederländisch beibringen. Was ja Sinn macht, weil die Niederländer alle Deutsch sprechen."
+  },
+  {
+   "id": "s053",
+   "t": 203,
+   "speaker": "Person 6",
+   "text": "Na ja, nicht alle."
+  },
+  {
+   "id": "s054",
+   "t": 208,
+   "speaker": "Interview",
+   "text": "Wie kommt das, dass dort alle Deutsch lernen?"
+  },
+  {
+   "id": "s055",
+   "t": 212,
+   "speaker": "Person 6",
+   "text": "Der Unterricht ist gut in den Niederlanden.",
+   "flag": "unclear",
+   "note": "Non-native speaker; ASR: 'Das Unterricht Deutsch lernen. Das Unterricht ist gut in Niederlanden.'"
+  },
+  {
+   "id": "s056",
+   "t": 215,
+   "speaker": "Interview",
+   "text": "Wie lange lernst du denn schon Deutsch?"
+  },
+  {
+   "id": "s057",
+   "t": 217,
+   "speaker": "Person 6",
+   "text": "Etwa zwei oder drei Jahre jetzt."
+  },
+  {
+   "id": "s058",
+   "t": 219,
+   "speaker": "Interview",
+   "text": "Zwei, drei Jahre erst? Dafür sprichst du aber sehr gut."
+  },
+  {
+   "id": "s059",
+   "t": 223,
+   "speaker": "Person 6",
+   "text": "Ah, danke."
+  },
+  {
+   "id": "s060",
+   "t": 224,
+   "speaker": "Interview",
+   "text": "Studierst du auch hier? Was studierst du denn?"
+  },
+  {
+   "id": "s061",
+   "t": 229,
+   "speaker": "Person 7",
+   "text": "Physik und Niederländisch."
+  },
+  {
+   "id": "s062",
+   "t": 231,
+   "speaker": "Interview",
+   "text": "Was ist hier eigentlich los? Ich treffe nur Jurastudierende und Niederlandistikstudierende, und Niederländer habe ich auch schon getroffen."
+  },
+  {
+   "id": "s063",
+   "t": 251,
+   "speaker": "Interview",
+   "text": "Na gut, dann grüßt einfach alle auf Holländisch!"
+  },
+  {
+   "id": "s064",
+   "t": 251,
+   "speaker": "Person 6",
+   "text": "Groetjes allemaal!",
+   "flag": "unclear",
+   "note": "Dutch: 'greetings to everyone'; ASR: 'Groute allemal'"
+  },
+  {
+   "id": "s065",
+   "t": 263,
+   "speaker": "Interview",
+   "text": "Was kochst du als Erstes in der neuen Küche?"
+  },
+  {
+   "id": "s066",
+   "t": 267,
+   "speaker": "Person 1",
+   "text": "Wahrscheinlich Spaghetti."
+  },
+  {
+   "id": "s067",
+   "t": 269,
+   "speaker": "Interview",
+   "text": "Wo kommt die Küche denn her? War die teuer?"
+  },
+  {
+   "id": "s068",
+   "t": 272,
+   "speaker": "Person 1",
+   "text": "Es geht. Sie war erschwinglich.",
+   "flag": "unclear",
+   "note": "Shop name omitted"
+  },
+  {
+   "id": "s069",
+   "t": 277,
+   "speaker": "Interview",
+   "text": "Ich habe einen Schrank von da. Der ist so schlecht, dass ich beim letzten Umzug kurz davor war, ihn wirklich auf die Straße zu stellen und einfach einmal dagegenzutreten, weil der immer auseinanderfällt."
+  },
+  {
+   "id": "s070",
+   "t": 287,
+   "speaker": "Person 1",
+   "text": "Vielleicht liegt's an der Montage."
+  },
+  {
+   "id": "s071",
+   "t": 288,
+   "speaker": "Interview",
+   "text": "Ja, das kann wirklich sein, weil ich den Schrank natürlich auch selbst zusammengebaut habe. Und du lässt zusammenbauen."
+  },
+  {
+   "id": "s072",
+   "t": 293,
+   "speaker": "Person 1",
+   "text": "Da fehlen mir im Moment noch die finanziellen Mittel.",
+   "flag": "unclear",
+   "note": "Speaker attribution uncertain"
+  },
+  {
+   "id": "s073",
+   "t": 296,
+   "speaker": "Interview",
+   "text": "Ja, vielleicht kommt das noch. Und Glück in der Liebe, ne?"
+  },
+  {
+   "id": "s074",
+   "t": 304,
+   "speaker": "Interview",
+   "text": "Schönen Tag noch!"
+  },
+  {
+   "id": "s075",
+   "t": 306,
+   "speaker": "Person 1",
+   "text": "Euch auch."
+  },
+  {
+   "id": "s076",
+   "t": 320,
+   "speaker": "Interview",
+   "text": "Studiert ihr Musik, oder könnt ihr das einfach so?"
+  },
+  {
+   "id": "s077",
+   "t": 323,
+   "speaker": "Person 8",
+   "text": "Nee, wir können das einfach so. Wir machen das halt gern als Hobby und studieren aber quasi was anderes, das nichts damit zu tun hat."
+  },
+  {
+   "id": "s078",
+   "t": 333,
+   "speaker": "Person 8",
+   "text": "Ich mache eine Ausbildung zur Ergotherapeutin, und Vera studiert Biodiversität."
+  },
+  {
+   "id": "s079",
+   "t": 341,
+   "speaker": "Interview",
+   "text": "Cool. Und wie lange spielst du schon Harfe?"
+  },
+  {
+   "id": "s080",
+   "t": 344,
+   "speaker": "Person 8",
+   "text": "Ich spiele, seit ich acht bin, also jetzt seit 13 Jahren ungefähr.",
+   "flag": "unclear",
+   "note": "ASR: 'Hafe'"
+  },
+  {
+   "id": "s081",
+   "t": 400,
+   "speaker": "Interview",
+   "text": "Okay, dann sagt noch mal tschüss zu unserem Easy-German-Publikum!"
+  },
+  {
+   "id": "s082",
+   "t": 404,
+   "speaker": "Person 8",
+   "text": "Okay, tschüss! Bis bald! Ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Early episode in Münster; auto-generated captions of fair quality. Shop/brand names omitted; music breaks removed.",
+   "confidence": "medium"
+  },
+  {
+   "t": 60,
+   "asr": "Hallo. Was?",
+   "edited": "(omitted)",
+   "reason": "Fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 98,
+   "asr": "Massimouti",
+   "edited": "(omitted)",
+   "reason": "Shop name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 115,
+   "asr": "geil",
+   "edited": "toll",
+   "reason": "Colloquial word softened in host's line",
+   "confidence": "medium"
+  },
+  {
+   "t": 245,
+   "asr": "Mit welcher Motivationstudierst du niederländisch? Wie man halt studiert, ne? Und sprichst du auch schon Deutsch oder noch nicht? Nein. Jawohl. Nein. Nicht. Nicht.",
+   "edited": "(omitted)",
+   "reason": "Confused exchange omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 256,
+   "asr": "No deout in Nederlands.",
+   "edited": "(omitted)",
+   "reason": "Unclear Dutch fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 269,
+   "asr": "von Poco … Ist die Po aber eine sehr schöne hochwertige",
+   "edited": "(omitted)",
+   "reason": "Brand name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 277,
+   "asr": "Der ist so scheiße",
+   "edited": "Der ist so schlecht",
+   "reason": "Vulgar word softened",
+   "confidence": "medium"
+  },
+  {
+   "t": 301,
+   "asr": "nur eins. Genau. Siehst du? Me an.",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 348,
+   "asr": "Ich hatte 8 Jahre Gang Unterricht. … in Sardin Echt?",
+   "edited": "(omitted)",
+   "reason": "Unclear answer during music",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich bedanken bei",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to thank",
+   "level": "core",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Erst mal muss ich mich bei euch bedanken.",
+    "t": 9
+   },
+   "example_new": "Ich bedanke mich bei Ihnen für die Hilfe.",
+   "forms": "bedankt sich – hat sich bedankt",
+   "note": "für + Akk."
+  },
+  {
+   "id": "v02",
+   "de": "bitten um",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to ask for",
+   "level": "core",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Ich habe in der letzten Folge darum gebeten",
+    "t": 9
+   },
+   "example_new": "Darf ich Sie um Hilfe bitten?",
+   "forms": "bittet – hat gebeten"
+  },
+  {
+   "id": "v03",
+   "de": "abstimmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to vote",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "dass ihr für mich abstimmt",
+    "t": 9
+   },
+   "example_new": "Wir stimmen über den Plan ab.",
+   "forms": "stimmt ab – hat abgestimmt",
+   "note": "die Abstimmung"
+  },
+  {
+   "id": "v04",
+   "de": "Wettbewerb",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Wettbewerbe",
+   "en": "competition",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "weil ich so einen Wettbewerb gewinnen wollte",
+    "t": 9
+   },
+   "example_new": "Sie hat den Wettbewerb gewonnen."
+  },
+  {
+   "id": "v05",
+   "de": "vorhaben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to plan, to intend",
+   "level": "core",
+   "group": "Pläne",
+   "example_video": {
+    "text": "was sie heute so vorhaben",
+    "t": 27
+   },
+   "example_new": "Was hast du am Wochenende vor?",
+   "forms": "hat vor – hat vorgehabt"
+  },
+  {
+   "id": "v06",
+   "de": "aufbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to assemble, to set up",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Heute wird meine Küche aufgebaut.",
+    "t": 46
+   },
+   "example_new": "Wir bauen das Zelt auf.",
+   "forms": "baut auf – hat aufgebaut"
+  },
+  {
+   "id": "v07",
+   "de": "handwerklich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "manual, practical (crafts)",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "weil ich handwerklich völlig unbegabt bin",
+    "t": 49
+   },
+   "example_new": "Er ist handwerklich sehr geschickt.",
+   "note": "das Handwerk"
+  },
+  {
+   "id": "v08",
+   "de": "unbegabt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "untalented",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "weil ich handwerklich völlig unbegabt bin",
+    "t": 49
+   },
+   "example_new": "Ich bin völlig unbegabt im Zeichnen.",
+   "note": "Gegenteil: begabt"
+  },
+  {
+   "id": "v09",
+   "de": "umziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to move (house)",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Weil ich umgezogen bin.",
+    "t": 56
+   },
+   "example_new": "Wir ziehen nächsten Monat um.",
+   "forms": "zieht um – ist umgezogen",
+   "note": "der Umzug"
+  },
+  {
+   "id": "v10",
+   "de": "Trennung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Trennungen",
+   "en": "separation, break-up",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Aufgrund einer Trennung.",
+    "t": 59
+   },
+   "example_new": "Nach der Trennung war sie traurig.",
+   "note": "sich trennen"
+  },
+  {
+   "id": "v11",
+   "de": "aufgrund",
+   "pos": "Präp. + Gen.",
+   "article": null,
+   "plural": null,
+   "en": "due to, because of",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Aufgrund einer Trennung.",
+    "t": 59
+   },
+   "example_new": "Aufgrund des Wetters fällt das Spiel aus.",
+   "note": "formell; = wegen"
+  },
+  {
+   "id": "v12",
+   "de": "Schaufenster",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Schaufenster",
+   "en": "shop window",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich stehe im Schaufenster.",
+    "t": 68
+   },
+   "example_new": "Im Schaufenster liegen schöne Schuhe."
+  },
+  {
+   "id": "v13",
+   "de": "dekorieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to decorate",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe heute das Fenster dekoriert",
+    "t": 76
+   },
+   "example_new": "Wir dekorieren den Tisch mit Blumen.",
+   "forms": "dekoriert – hat dekoriert",
+   "note": "die Dekoration"
+  },
+  {
+   "id": "v14",
+   "de": "Jubiläum",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Jubiläen",
+   "en": "anniversary",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "die hatten wir beim Jubiläum drin",
+    "t": 84
+   },
+   "example_new": "Die Firma feiert ihr 50-jähriges Jubiläum."
+  },
+  {
+   "id": "v15",
+   "de": "Filialleitung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Filialleitungen",
+   "en": "branch management, store manager",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich arbeite, genau, als Filialleitung.",
+    "t": 97
+   },
+   "example_new": "Die Filialleitung ist heute nicht da.",
+   "note": "die Filiale"
+  },
+  {
+   "id": "v16",
+   "de": "befördern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to promote",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ah, hast dich also schon mal befördert.",
+    "t": 105
+   },
+   "example_new": "Sie wurde zur Chefin befördert.",
+   "forms": "befördert – hat befördert",
+   "note": "die Beförderung"
+  },
+  {
+   "id": "v17",
+   "de": "herrlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wonderful, glorious",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ist herrlich.",
+    "t": 120
+   },
+   "example_new": "Das Wetter ist heute herrlich!"
+  },
+  {
+   "id": "v18",
+   "de": "es sich gut gehen lassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to treat oneself, to enjoy oneself",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Und ich lasse es mir einfach gut gehen, ne?",
+    "t": 127
+   },
+   "example_new": "Im Urlaub lassen wir es uns gut gehen."
+  },
+  {
+   "id": "v19",
+   "de": "hauptberuflich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "as one's main job, full-time",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Und machst du das hauptberuflich?",
+    "t": 135
+   },
+   "example_new": "Er ist hauptberuflich Lehrer.",
+   "note": "Gegenteil: nebenberuflich"
+  },
+  {
+   "id": "v20",
+   "de": "Jura",
+   "pos": "Nomen",
+   "article": "(ohne Artikel)",
+   "plural": "(kein Plural)",
+   "en": "law (subject)",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Jura.",
+    "t": 140
+   },
+   "example_new": "Sie studiert Jura in Münster."
+  },
+  {
+   "id": "v21",
+   "de": "freie Wirtschaft",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "private sector",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Die Männer wollen meistens in die freie Wirtschaft",
+    "t": 164
+   },
+   "example_new": "In der freien Wirtschaft verdient man mehr."
+  },
+  {
+   "id": "v22",
+   "de": "angehend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "prospective, future",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "eine angehende Niederländischlehrerin",
+    "t": 190
+   },
+   "example_new": "Er ist angehender Arzt."
+  },
+  {
+   "id": "v23",
+   "de": "beibringen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to teach",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Die möchte den Deutschen Niederländisch beibringen.",
+    "t": 190
+   },
+   "example_new": "Mein Vater hat mir Schwimmen beigebracht.",
+   "forms": "bringt bei – hat beigebracht"
+  },
+  {
+   "id": "v24",
+   "de": "erschwinglich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "affordable",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Sie war erschwinglich.",
+    "t": 272
+   },
+   "example_new": "Die Wohnungen hier sind noch erschwinglich."
+  },
+  {
+   "id": "v25",
+   "de": "auseinanderfallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to fall apart",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "weil der immer auseinanderfällt",
+    "t": 277
+   },
+   "example_new": "Das alte Buch fällt auseinander.",
+   "forms": "fällt auseinander – ist auseinandergefallen"
+  },
+  {
+   "id": "v26",
+   "de": "zusammenbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to assemble",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "weil ich den Schrank natürlich auch selbst zusammengebaut habe",
+    "t": 288
+   },
+   "example_new": "Kannst du mir helfen, das Regal zusammenzubauen?",
+   "forms": "baut zusammen – hat zusammengebaut"
+  },
+  {
+   "id": "v27",
+   "de": "finanzielle Mittel",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "financial means",
+   "level": "expression",
+   "group": "Geld",
+   "example_video": {
+    "text": "Da fehlen mir im Moment noch die finanziellen Mittel.",
+    "t": 293
+   },
+   "example_new": "Für die Reise fehlen mir die finanziellen Mittel."
+  },
+  {
+   "id": "v28",
+   "de": "Ausbildung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausbildungen",
+   "en": "vocational training",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Ich mache eine Ausbildung zur Ergotherapeutin",
+    "t": 333
+   },
+   "example_new": "Nach der Schule macht er eine Ausbildung.",
+   "note": "eine Ausbildung zum / zur … machen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was hast du vor?",
+  "groups": [
+   {
+    "label": "Pläne und Alltag",
+    "items": [
+     "vorhaben",
+     "es sich gut gehen lassen",
+     "herrlich",
+     "sich bedanken bei",
+     "bitten um",
+     "abstimmen",
+     "der Wettbewerb"
+    ]
+   },
+   {
+    "label": "Wohnen und Umzug",
+    "items": [
+     "aufbauen",
+     "umziehen",
+     "die Trennung",
+     "aufgrund",
+     "erschwinglich",
+     "auseinanderfallen",
+     "zusammenbauen",
+     "finanzielle Mittel",
+     "handwerklich",
+     "unbegabt"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "das Schaufenster",
+     "dekorieren",
+     "das Jubiläum",
+     "die Filialleitung",
+     "befördern",
+     "hauptberuflich",
+     "freie Wirtschaft"
+    ]
+   },
+   {
+    "label": "Studium",
+    "items": [
+     "Jura",
+     "angehend",
+     "beibringen",
+     "die Ausbildung"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "etwas machen lassen und Vorgangspassiv",
+   "title_en": "Having something done: lassen and the passive",
+   "level_note": null,
+   "explanation": "If you don't do something yourself but someone else does it for you, use lassen + infinitive: Ich lasse meine Küche aufbauen. Du lässt zusammenbauen. The same idea in the passive (werden + Partizip II) focuses on the action, not on the person: Heute wird meine Küche aufgebaut. The person who does it is often unknown or unimportant.",
+   "table": {
+    "head": [
+     "Form",
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "selbst machen",
+      "Subjekt + Verb",
+      "Ich baue die Küche auf."
+     ],
+     [
+      "machen lassen",
+      "lassen + Infinitiv",
+      "Ich lasse die Küche aufbauen."
+     ],
+     [
+      "Passiv",
+      "werden + Partizip II",
+      "Die Küche wird aufgebaut."
+     ],
+     [
+      "Perfekt (lassen)",
+      "haben + lassen + Inf.",
+      "Ich habe die Küche aufbauen lassen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Heute wird meine Küche aufgebaut.",
+     "t": 46
+    },
+    {
+     "text": "Du lässt aufbauen?",
+     "t": 48
+    },
+    {
+     "text": "Und du lässt zusammenbauen.",
+     "t": 288
+    }
+   ],
+   "examples_new": [
+    "Ich lasse mir die Haare schneiden.",
+    "Das Auto wird morgen repariert.",
+    "Wir haben die Wohnung streichen lassen."
+   ],
+   "pitfall": "In the Perfekt, lassen stays in the infinitive: Ich habe die Küche aufbauen lassen (not: gelassen).",
+   "quick_check": [
+    {
+     "q": "Ich mache es nicht selbst: Ich ___ die Küche aufbauen.",
+     "a": "lasse"
+    },
+    {
+     "q": "Die Küche ___ heute aufgebaut. (Passiv)",
+     "a": "wird"
+    },
+    {
+     "q": "Ich habe den Schrank aufbauen ___.",
+     "a": "lassen"
+    }
+   ]
+  },
+  {
+   "title_de": "Trennbare Verben mit ab-",
+   "title_en": "Review: separable verbs (vorhaben, umziehen, aufbauen)",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 44)",
+   "explanation": "ab- is a separable prefix. In the main clause, the conjugated verb stem is in position 2 and ab goes to the end: Ich mache den Aufkleber ab. In the Perfekt, ge- goes between: abgemacht, abgewaschen. With zu-infinitives, zu goes in the middle: abzuwaschen. In subordinate clauses, everything is together at the end: …, weil er die Tassen abwäscht. Basic meaning: away from, off, separation, ending. Separable verbs in this chapter: vorhaben, aufbauen, umziehen, abstimmen, beibringen, zusammenbauen, auseinanderfallen. In the main clause, the prefix goes to the end.",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Janusch lehnt ab. Er biegt nach rechts ab."
+     ],
+     [
+      "Perfekt",
+      "Er hat den Abwasch gemacht / hat abgewaschen."
+     ],
+     [
+      "Modalverb",
+      "Er muss die Tassen abwaschen."
+     ],
+     [
+      "zu-Infinitiv",
+      "Er hat keine Lust, abzuwaschen."
+     ],
+     [
+      "Nebensatz",
+      "…, weil der Timer abläuft."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Was hast du morgen vor?",
+    "Wir ziehen im Mai um.",
+    "Er baut den Schrank selbst zusammen."
+   ],
+   "pitfall": "Don't forget the particle at the end! *Janusch lehnt.* is incomplete – Janusch lehnt ab. And: ver-, be-, ent- are NOT separable (sich verabschieden → ich verabschiede mich).",
+   "quick_check": [
+    {
+     "q": "Er biegt an der Ecke ___.",
+     "a": "ab"
+    },
+    {
+     "q": "Perfekt: Ich habe abge___. (abwaschen)",
+     "a": "waschen"
+    },
+    {
+     "q": "Ich habe keine Lust, ab___waschen.",
+     "a": "zu"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "was sie heute so vorhaben",
+     "t": 27
+    },
+    {
+     "text": "Was hast du heute vor?",
+     "t": 73
+    },
+    {
+     "text": "Ich habe heute gar nichts vor.",
+     "t": 112
+    }
+   ]
+  },
+  {
+   "title_de": "Der Genitiv: des Baumes, der Schule, Camillas Flasche",
+   "title_en": "Review: aufgrund / wegen + genitive",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 50)",
+   "explanation": "The genitive answers the question Wessen? (whose?) and shows possession or belonging. Articles: masculine and neuter des (+ -s or -es on the noun: des Baumes, des Hauses, des Spiels), feminine and plural der (no ending on the noun: der Schule, der Hantel, der Fitnessgeräte). ein-words: eines Baumes, einer Schule. Names and countries take -s without apostrophe: Camillas Flasche, die Flagge Dänemarks. The genitive usually comes AFTER the noun it describes. aufgrund and wegen take the genitive in standard German (aufgrund einer Trennung, wegen des Geldes). In spoken German, wegen + dative is common: wegen dem Geld.",
+   "table": {
+    "head": [
+     "",
+     "maskulin",
+     "neutral",
+     "feminin",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "bestimmt",
+      "des Ball(e)s",
+      "des Hauses",
+      "der Schule",
+      "der Geräte"
+     ],
+     [
+      "unbestimmt",
+      "eines Ball(e)s",
+      "eines Hauses",
+      "einer Schule",
+      "–"
+     ],
+     [
+      "Beispiel",
+      "die Wucht des Balles",
+      "der Schatten des Hauses",
+      "die Kantine der Schule",
+      "das Gewicht der Hanteln"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Aufgrund des Regens bleiben wir zu Hause.",
+    "Wegen des Umzugs habe ich keine Zeit.",
+    "Während des Studiums hat sie gejobbt."
+   ],
+   "pitfall": "Short masculine and neuter nouns (one syllable) often take -es: des Baumes, des Balles (both forms possible: des Balls). No apostrophe with names: Camillas Flasche (not *Camilla's*).",
+   "quick_check": [
+    {
+     "q": "der Schatten ___ Hauses",
+     "a": "des"
+    },
+    {
+     "q": "das Netz ___ Tischtennisplatte",
+     "a": "der"
+    },
+    {
+     "q": "Das ist Camilla___ Flasche.",
+     "a": "s"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Aufgrund einer Trennung.",
+     "t": 59
+    },
+    {
+     "text": "Die Männer wollen meistens in die freie Wirtschaft, wegen des Geldes.",
+     "t": 164
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent bei trennbaren und untrennbaren Verben",
+  "explanation": "Separable verbs are stressed on the prefix: VORhaben, AUFbauen, UMziehen, ABstimmen, BEIbringen. Inseparable prefixes (be-, ver-, er-, ent-, zer-, ge-) are never stressed: beFÖRdern, beDANken, erFÜLlen. This also tells you whether there is a ge- in the participle: AUFgebaut but beFÖRdert.",
+  "items": [
+   {
+    "de": "vorhaben",
+    "note": "VOR-ha-ben"
+   },
+   {
+    "de": "umziehen",
+    "note": "UM-zie-hen"
+   },
+   {
+    "de": "befördern",
+    "note": "be-FÖR-dern"
+   },
+   {
+    "de": "beibringen",
+    "note": "BEI-brin-gen"
+   }
+  ],
+  "task": "Sagen Sie: „Was hast du heute vor? – Ich ziehe um und baue meine Küche auf.“"
+ },
+ "real_life": [
+  {
+   "title": "Am Telefon",
+   "context": "Zwei Freundinnen planen den Tag. / Two friends plan the day.",
+   "lines": [
+    {
+     "speaker": "Mira",
+     "text": "Hey! Was hast du heute vor?"
+    },
+    {
+     "speaker": "Sanne",
+     "text": "Heute wird mein neues Bett geliefert. Ich lasse es auch gleich aufbauen."
+    },
+    {
+     "speaker": "Mira",
+     "text": "Du baust es nicht selbst zusammen?"
+    },
+    {
+     "speaker": "Sanne",
+     "text": "Nein, ich bin handwerklich völlig unbegabt! Und du?"
+    },
+    {
+     "speaker": "Mira",
+     "text": "Ich habe gar nichts vor. Ich lasse es mir einfach gut gehen."
+    }
+   ]
+  },
+  {
+   "title": "Im Laden",
+   "context": "Ein Kunde und eine Verkäuferin. / A customer and a sales assistant.",
+   "lines": [
+    {
+     "speaker": "Kunde",
+     "text": "Die Dekoration im Schaufenster ist toll! Haben Sie das gemacht?"
+    },
+    {
+     "speaker": "Verkäuferin",
+     "text": "Ja, danke! Wir feiern unser Jubiläum: zehn Jahre."
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Herzlichen Glückwunsch! Arbeiten Sie hauptberuflich hier?"
+    },
+    {
+     "speaker": "Verkäuferin",
+     "text": "Nein, nebenbei. Ich studiere Jura."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "vorhaben",
+     "to plan"
+    ],
+    [
+     "umziehen",
+     "to move house"
+    ],
+    [
+     "die Trennung",
+     "break-up"
+    ],
+    [
+     "das Schaufenster",
+     "shop window"
+    ],
+    [
+     "befördern",
+     "to promote"
+    ],
+    [
+     "erschwinglich",
+     "affordable"
+    ],
+    [
+     "beibringen",
+     "to teach"
+    ],
+    [
+     "der Wettbewerb",
+     "competition"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Pläne",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was gewinnt die Moderatorin?",
+     "options": [
+      "ein Kameraequipment",
+      "eine Reise",
+      "Geld"
+     ],
+     "answer": 0,
+     "explain": "„… ein total tolles Kameraequipment.“",
+     "t": 9
+    },
+    {
+     "q": "Was hat Person 3 heute vor?",
+     "options": [
+      "gar nichts",
+      "arbeiten",
+      "umziehen"
+     ],
+     "answer": 0,
+     "explain": "„Ich habe heute gar nichts vor.“",
+     "t": 112
+    },
+    {
+     "q": "Was studiert Person 5?",
+     "options": [
+      "Geschichte und Niederlandistik",
+      "Jura",
+      "Physik"
+     ],
+     "answer": 0,
+     "explain": "„Geschichte und Niederlandistik.“",
+     "t": 179
+    },
+    {
+     "q": "Was kocht Person 1 als Erstes in der neuen Küche?",
+     "options": [
+      "Spaghetti",
+      "Suppe",
+      "Pizza"
+     ],
+     "answer": 0,
+     "explain": "„Wahrscheinlich Spaghetti.“",
+     "t": 267
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Über 600 Leute haben für die Moderatorin abgestimmt.",
+     "answer": true,
+     "explain": "„… über 600 Leute …“",
+     "t": 9
+    },
+    {
+     "q": "Person 4 arbeitet hauptberuflich im Laden.",
+     "answer": false,
+     "explain": "„Nein, ich bin Studentin.“",
+     "t": 137
+    },
+    {
+     "q": "Person 6 lernt seit zehn Jahren Deutsch.",
+     "answer": false,
+     "explain": "„Etwa zwei oder drei Jahre …“",
+     "t": 217
+    },
+    {
+     "q": "Die beiden Musikerinnen studieren Musik.",
+     "answer": false,
+     "explain": "„… studieren aber quasi was anderes …“",
+     "t": 323
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "lassen oder Passiv",
+   "instruction_de": "Ergänzen Sie lasse, lässt, wird oder lassen.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Heute ___ meine Küche aufgebaut.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Passiv: werden + Partizip II."
+    },
+    {
+     "q": "Du ___ die Küche aufbauen?",
+     "answers": [
+      "lässt"
+     ],
+     "explain": "du lässt."
+    },
+    {
+     "q": "Ich ___ mir die Haare schneiden.",
+     "answers": [
+      "lasse"
+     ],
+     "explain": "ich lasse."
+    },
+    {
+     "q": "Wir haben die Wohnung streichen ___.",
+     "answers": [
+      "lassen"
+     ],
+     "explain": "Perfekt: haben + Inf. + lassen."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Trennbare Verben",
+   "instruction_de": "Ergänzen Sie das Präfix.",
+   "instruction_en": "Fill in the prefix.",
+   "items": [
+    {
+     "q": "Was hast du heute ___?",
+     "answers": [
+      "vor"
+     ],
+     "explain": "vorhaben."
+    },
+    {
+     "q": "Wir ziehen nächste Woche ___.",
+     "answers": [
+      "um"
+     ],
+     "explain": "umziehen."
+    },
+    {
+     "q": "Sie bringt den Kindern Schwimmen ___.",
+     "answers": [
+      "bei"
+     ],
+     "explain": "beibringen."
+    },
+    {
+     "q": "Der Schrank fällt immer ___.",
+     "answers": [
+      "auseinander"
+     ],
+     "explain": "auseinanderfallen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "aufgrund und wegen",
+   "instruction_de": "Ergänzen Sie den Artikel im Genitiv.",
+   "instruction_en": "Fill in the genitive article.",
+   "items": [
+    {
+     "q": "Aufgrund ___ Trennung ist er umgezogen. (eine)",
+     "answers": [
+      "einer"
+     ],
+     "explain": "feminin: einer."
+    },
+    {
+     "q": "Wegen ___ Geldes. (das)",
+     "answers": [
+      "des"
+     ],
+     "explain": "neutral: des + -es."
+    },
+    {
+     "q": "Aufgrund ___ Wetters bleiben wir zu Hause. (das)",
+     "answers": [
+      "des"
+     ],
+     "explain": "des Wetters."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "heute",
+      "Was",
+      "du",
+      "vor?",
+      "hast"
+     ],
+     "answer": "Was hast du heute vor?",
+     "alt": []
+    },
+    {
+     "words": [
+      "aufbauen.",
+      "Ich",
+      "meine Küche",
+      "lasse"
+     ],
+     "answer": "Ich lasse meine Küche aufbauen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "umgezogen.",
+      "Ich",
+      "bin",
+      "aufgrund einer Trennung"
+     ],
+     "answer": "Ich bin aufgrund einer Trennung umgezogen.",
+     "alt": [
+      "Aufgrund einer Trennung bin ich umgezogen."
+     ]
+    },
+    {
+     "words": [
+      "gut gehen.",
+      "Ich",
+      "es mir",
+      "lasse"
+     ],
+     "answer": "Ich lasse es mir gut gehen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Ich bin handwerklich völlig unbegabt.“",
+     "options": [
+      "Ich kann nichts reparieren oder bauen.",
+      "Ich arbeite nicht gern.",
+      "Ich habe keine Werkzeuge."
+     ],
+     "answer": 0,
+     "explain": "unbegabt = ohne Talent.",
+     "t": 49
+    },
+    {
+     "q": "„Ich lasse es mir gut gehen.“",
+     "options": [
+      "Ich genieße die Zeit.",
+      "Ich gehe gut zu Fuß.",
+      "Mir geht es schlecht."
+     ],
+     "answer": 0,
+     "explain": "= es sich schön machen.",
+     "t": 127
+    },
+    {
+     "q": "„Die Küche war erschwinglich.“",
+     "options": [
+      "Sie war nicht zu teuer.",
+      "Sie war sehr teuer.",
+      "Sie war kaputt."
+     ],
+     "answer": 0,
+     "explain": "erschwinglich = bezahlbar.",
+     "t": 272
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Tag",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was haben Sie heute oder am Wochenende vor? Was machen Sie selbst, was lassen Sie machen?",
+   "instruction_en": "Write 80–100 words about your plans.",
+   "items": [
+    {
+     "q": "Pläne – selbst machen / machen lassen – Freizeit"
+    }
+   ],
+   "model": "Am Samstag habe ich viel vor, denn ich bin letzten Monat umgezogen. Am Vormittag wird endlich mein neues Sofa geliefert. Ich lasse es aufbauen, weil ich handwerklich nicht sehr begabt bin. Das Regal für das Wohnzimmer baue ich aber selbst zusammen – hoffentlich fällt es nicht auseinander! Am Nachmittag gehe ich zum Friseur und lasse mir die Haare schneiden. Am Sonntag habe ich gar nichts vor. Dann lasse ich es mir einfach gut gehen: Ich schlafe lange, koche Spaghetti und lese ein Buch."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Umfrage: Was hast du heute / am Wochenende vor? Fragen Sie drei Personen. / Ask about plans.",
+  "prep": [
+   "Was hast du heute vor?",
+   "Machst du das selbst oder lässt du es machen?",
+   "Wann hast du mal gar nichts vor?"
+  ],
+  "starters": [
+   "Was hast du heute vor?",
+   "Ich lasse … machen.",
+   "Heute wird … geliefert / aufgebaut.",
+   "Ich habe gar nichts vor.",
+   "Ich lasse es mir gut gehen."
+  ],
+  "checklist": [
+   "I used vorhaben.",
+   "I used lassen + infinitive.",
+   "I used one passive sentence.",
+   "I asked follow-up questions."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was hast du heute ___?",
+    "a": "vor"
+   },
+   {
+    "q": "Ich ___ die Küche aufbauen. (nicht selbst)",
+    "a": "lasse"
+   },
+   {
+    "q": "Die Küche ___ aufgebaut. (Passiv)",
+    "a": "wird"
+   },
+   {
+    "q": "Perfekt von „umziehen“?",
+    "a": "ist umgezogen"
+   },
+   {
+    "q": "aufgrund + Kasus?",
+    "a": "Genitiv"
+   },
+   {
+    "q": "Was bedeutet „erschwinglich“?",
+    "a": "bezahlbar, nicht zu teuer"
+   },
+   {
+    "q": "Gegenteil von „hauptberuflich“?",
+    "a": "nebenberuflich"
+   }
+  ],
+  "can_do": [
+   "I can talk about my plans.",
+   "I can say what I have done for me.",
+   "I can use separable verbs.",
+   "I can give reasons with aufgrund / wegen."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was haben Sie heute vor?",
+   "Was lassen Sie machen, was machen Sie selbst?",
+   "Wann sind Sie zuletzt umgezogen? Wie war das?",
+   "Was machen Sie an einem Tag ohne Pläne?"
+  ]
+ },
+ "culture_note": {
+  "title": "Loriot – ein deutscher Humorist",
+  "text": "Loriot (Vicco von Bülow, 1923–2011) is one of Germany's most beloved humorists. His TV sketches from the 1970s, often about everyday misunderstandings, marriage and bourgeois life, are still quoted today. In the famous sketch 'Feierabend', a husband sits in his armchair and insists to his wife that he just wants to sit there and do nothing – 'Ich möchte nur hier sitzen.' That is why the host compares a person with no plans to Loriot. Many of his phrases, such as 'Ein Klavier, ein Klavier!' or 'Früher war mehr Lametta', have become part of the German language."
+ }
+}
