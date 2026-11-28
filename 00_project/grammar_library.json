@@ -3256,5 +3256,66 @@
    }
   ],
   "first_ep": 40
+ },
+ "modalpartikeln_bitte": {
+  "title_de": "Höflichkeitswörter: bitte, vielleicht, zufällig, mal",
+  "title_en": "Politeness words: when bitte helps and when it doesn't",
+  "level_note": null,
+  "explanation": "Small words change the tone of a request. bitte: polite in orders and instructions (Ein Brot, bitte. Bitte schließen Sie die Tür.). vielleicht / zufällig / wohl: soften a question and leave room for a no (Hast du vielleicht …?). mal: makes a request casual (Kannst du mal kurz kommen?). The combination Kannst du bitte …? often sounds impatient between friends – especially with a loud voice.",
+  "table": {
+   "head": [
+    "Wort",
+    "Wirkung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "bitte",
+     "höflich bei Bestellungen / Anweisungen",
+     "Ein Bier, bitte."
+    ],
+    [
+     "vielleicht",
+     "macht die Frage offen",
+     "Könntest du mir vielleicht helfen?"
+    ],
+    [
+     "zufällig",
+     "keine Erwartung",
+     "Hast du zufällig mein Paket?"
+    ],
+    [
+     "wohl",
+     "vorsichtig, höflich (eher formell)",
+     "Könnten Sie mir wohl sagen …?"
+    ],
+    [
+     "mal",
+     "locker, alltäglich",
+     "Kannst du mal das Fenster aufmachen?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Einen Kaffee, bitte.",
+   "Hast du zufällig ein Ladekabel dabei?",
+   "Kannst du mal kurz das Licht anmachen?"
+  ],
+  "pitfall": "In a WhatsApp group, a question + bitte (*Hat jemand ein Paket für mich, bitte?*) can sound like an order. Better: Hat vielleicht jemand ein Paket für mich angenommen?",
+  "quick_check": [
+   {
+    "q": "Im Café: Einen Tee, ___.",
+    "a": "bitte"
+   },
+   {
+    "q": "Hast du ___ ein Paket für mich angenommen? (by chance)",
+    "a": "zufällig"
+   },
+   {
+    "q": "Könntest du mir ___ helfen? (softening adverb)",
+    "a": "vielleicht"
+   }
+  ],
+  "first_ep": 41
  }
 }
