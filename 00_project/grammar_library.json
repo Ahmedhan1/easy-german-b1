@@ -6654,5 +6654,61 @@
    }
   ],
   "first_ep": 96
+ },
+ "an_meinem_beruf": {
+  "title_de": "Was magst du an …? – an + Dativ und Possessivartikel",
+  "title_en": "What do you like about …? – an + dative",
+  "level_note": null,
+  "explanation": "To ask what someone likes about something: Was magst du an deinem Beruf? Was mögen Sie an Ihrem Beruf? Was mögt ihr an eurem Beruf? an + dative, so the possessive article takes -em (masculine/neuter) or -er (feminine): an meinem Beruf, an meinem Studium, an meiner Arbeit. Answers: Ich mag an meinem Beruf, dass … / Am meisten gefällt mir … / Das Beste an meinem Beruf ist / war …",
+  "table": {
+   "head": [
+    "Person",
+    "Frage",
+    "Dativ"
+   ],
+   "rows": [
+    [
+     "du",
+     "Was magst du an deinem Beruf?",
+     "deinem"
+    ],
+    [
+     "Sie",
+     "Was mögen Sie an Ihrem Beruf?",
+     "Ihrem"
+    ],
+    [
+     "ihr",
+     "Was mögt ihr an eurem Beruf?",
+     "eurem"
+    ],
+    [
+     "ich",
+     "Ich mag an meiner Arbeit, dass …",
+     "meiner (f.)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Was gefällt dir an deiner Arbeit?",
+   "Am meisten mag ich an meinem Job die Kollegen.",
+   "Das Beste an meinem Studium ist die Freiheit."
+  ],
+  "pitfall": "eurem (not: euerem) – the e is dropped: euer → eurem, eurer.",
+  "quick_check": [
+   {
+    "q": "Was mögen Sie an ___ Beruf? (Ihr)",
+    "a": "Ihrem"
+   },
+   {
+    "q": "Was magst du an ___ Arbeit? (dein)",
+    "a": "deiner"
+   },
+   {
+    "q": "Was mögt ihr an ___ Job? (euer)",
+    "a": "eurem"
+   }
+  ],
+  "first_ep": 97
  }
 }
