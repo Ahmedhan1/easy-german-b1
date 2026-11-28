@@ -1,0 +1,1950 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 139,
+ "video_id": "e3-JgtjpyGg",
+ "video_title": "What are Germans proud of? | Easy German 297",
+ "duration_s": 539,
+ "title_de": "Worauf bist du stolz?",
+ "title_en": "What are Germans proud of?",
+ "hook": "Children, friendships, a degree, 45 years of work, a rescued Romanian street dog, travelling alone, being free to speak your mind as a woman – Maria asks Berliners what they are proud of in their lives.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, worauf ich stolz bin.",
+   "en": "I can say what I'm proud of."
+  },
+  {
+   "de": "Ich verwende darauf, dass … nach stolz sein auf.",
+   "en": "I use 'darauf, dass …' after 'stolz sein auf'."
+  },
+  {
+   "de": "Ich kann über Werte und Erfolge sprechen.",
+   "en": "I can talk about values and achievements."
+  },
+  {
+   "de": "Ich bilde Nomen für Werte.",
+   "en": "I form nouns for values."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Erfolge sprechen",
+   "Werte nennen",
+   "Stolz ausdrücken"
+  ],
+  "wortschatz": [
+   "Gefühle",
+   "Beziehungen",
+   "Leben"
+  ],
+  "grammatik": [
+   "Verben mit Präposition und da-Wörter",
+   "Nomen aus Adjektiven: -heit, -keit, -ung",
+   "Passiv (Vorgangspassiv)"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Stolz – ein schwieriges Wort in Deutschland",
+  "film": "What are Germans proud of?"
+ },
+ "meet_episode": {
+  "intro": "Maria asks people in Berlin what they are proud of in their lives.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Maria",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What are you proud of?",
+   "Is it easy for you to say what you're proud of?",
+   "Can you be proud of your family?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the question?",
+     "options": [
+      "What are you proud of in your life?",
+      "What makes you angry?",
+      "Where are you from?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people name?",
+     "options": [
+      "Children, family and friends",
+      "Money",
+      "Cars"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Do all people find the question easy?",
+     "options": [
+      "No, some find it difficult",
+      "Yes, everyone",
+      "Nobody answers"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 2 feel blessed?",
+     "options": [
+      "She can live freely as a woman in Germany",
+      "She won money",
+      "She is famous"
+     ],
+     "answer": 0,
+     "t": 17
+    },
+    {
+     "q": "What does Person 4 study?",
+     "options": [
+      "Veterinary medicine",
+      "Law",
+      "Music"
+     ],
+     "answer": 0,
+     "t": 58
+    },
+    {
+     "q": "What animal is Person 11 proud of?",
+     "options": [
+      "Her Romanian street dog",
+      "Her cat",
+      "Her horse"
+     ],
+     "answer": 0,
+     "t": 161
+    },
+    {
+     "q": "What does Person 13's foundation do?",
+     "options": [
+      "It remembers resistance fighters under National Socialism",
+      "It helps animals",
+      "It builds schools"
+     ],
+     "answer": 0,
+     "t": 199
+    },
+    {
+     "q": "Why is Person 25 proud of travelling alone?",
+     "options": [
+      "It takes a lot of courage each time",
+      "It's cheap",
+      "Her friends are busy"
+     ],
+     "answer": 0,
+     "t": 449
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Maria, was ist unsere Frage heute?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s002",
+   "t": 2,
+   "speaker": "Maria",
+   "text": "Worauf bist du stolz in deinem Leben?"
+  },
+  {
+   "id": "s003",
+   "t": 4,
+   "speaker": "Cari",
+   "text": "Das ist eine schöne Frage. Los geht's!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s004",
+   "t": 11,
+   "speaker": "Maria",
+   "text": "Worauf seid ihr im Leben stolz?"
+  },
+  {
+   "id": "s005",
+   "t": 13,
+   "speaker": "Person 1",
+   "text": "Auf die Beziehungen, die ich um mich herum zu Menschen aufgebaut habe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 17,
+   "speaker": "Person 2",
+   "text": "Ich glaube, dass ich weiß, dass ich sehr, sehr gesegnet bin."
+  },
+  {
+   "id": "s007",
+   "t": 22,
+   "speaker": "Maria",
+   "text": "Woran merken Sie das?"
+  },
+  {
+   "id": "s008",
+   "t": 24,
+   "speaker": "Person 2",
+   "text": "Ich merke das, weil ich hier geboren wurde. Ich darf frei wählen. Ich darf als Frau keine Kinder haben. Ich bin keinem Druck dahingehend ausgesetzt, und dafür bin ich gesegnet. Dass ich meine Meinung hier als Frau frei äußern darf.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 40,
+   "speaker": "Maria",
+   "text": "Worauf sind Sie stolz in Ihrem Leben?"
+  },
+  {
+   "id": "s010",
+   "t": 44,
+   "speaker": "Person 3",
+   "text": "Dass ich 45 Jahre gearbeitet habe. Und auf eine feste, lange Liebe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 53,
+   "speaker": "Maria",
+   "text": "Worauf seid ihr im Leben stolz?"
+  },
+  {
+   "id": "s012",
+   "t": 54,
+   "speaker": "Person 4",
+   "text": "Dass ich mir meine Träume verwirklichen kann."
+  },
+  {
+   "id": "s013",
+   "t": 57,
+   "speaker": "Maria",
+   "text": "Was sind das für Träume?"
+  },
+  {
+   "id": "s014",
+   "t": 58,
+   "speaker": "Person 4",
+   "text": "Ich kann Tiermedizin studieren, und dafür habe ich mein ganzes Leben gekämpft, und ich mache das jetzt auch. Das ist ziemlich cool.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s015",
+   "t": 67,
+   "speaker": "Person 5",
+   "text": "Worauf ich stolz bin? Ich bin gleich darauf stolz, Deutsche zu sein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 71,
+   "speaker": "Maria",
+   "text": "Warum finden Sie das so schön?"
+  },
+  {
+   "id": "s017",
+   "t": 74,
+   "speaker": "Person 5",
+   "text": "Na ja, weil es mir ein bisschen dabei hilft, besser zurechtzukommen oder die Welt zu erschließen, das Denken zu erweitern.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 83,
+   "speaker": "Person 6",
+   "text": "Worauf ich im Leben stolz bin: auf meine Unabhängigkeit und Selbstständigkeit als Frau."
+  },
+  {
+   "id": "s019",
+   "t": 93,
+   "speaker": "Person 7",
+   "text": "Das finde ich eine schwere Frage. Ich weiß gar nicht, was ich dazu sagen soll."
+  },
+  {
+   "id": "s020",
+   "t": 104,
+   "speaker": "Person 8",
+   "text": "Wirklich stolz bin ich auf nichts. Aber vor allen Dingen auf Dinge, die mir wirklich gefallen oder die man gut schafft. Oder vor allem schulische Dinge, wenn man sich wirklich auf etwas vorbereitet, wie zum Beispiel einen Abschluss, und dann auch wirklich sieht, dass es etwas gebracht hat, was man dafür getan hat.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 126,
+   "speaker": "Person 9",
+   "text": "Großzügigkeit von Menschen. Ich finde es schön, wenn Menschen großzügig sein können.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s022",
+   "t": 142,
+   "speaker": "Person 10",
+   "text": "Auf meine Freundschaften bin ich stolz."
+  },
+  {
+   "id": "s023",
+   "t": 146,
+   "speaker": "Maria",
+   "text": "Was ist das Besondere an den Freundschaften?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 151,
+   "speaker": "Person 10",
+   "text": "Ich denke, dass man sich aufeinander verlassen kann und dass ich von mir sagen kann, dass ich eigentlich immer da war, wenn ich gebraucht wurde."
+  },
+  {
+   "id": "s025",
+   "t": 161,
+   "speaker": "Person 11",
+   "text": "Auf meine Tochter bin ich stolz. Und, wenn ich jetzt sagen darf, auch auf meinen Hund, auf meinen rumänischen Straßenhund. Wie er sich entwickelt hat, darauf bin ich ziemlich stolz.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 174,
+   "speaker": "Maria",
+   "text": "Haben Sie den gekauft?"
+  },
+  {
+   "id": "s027",
+   "t": 179,
+   "speaker": "Person 11",
+   "text": "Ich habe ihn übernommen von einer Familie, die überfordert war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 185,
+   "speaker": "Person 12",
+   "text": "Ja, darauf, wie weit ich gekommen bin. Also, dass ich mein Studium ganz gut geschafft habe. Genau, das würde ich sagen. Und auf meine Familie natürlich auch, und meine Eltern."
+  },
+  {
+   "id": "s029",
+   "t": 199,
+   "speaker": "Person 13",
+   "text": "Ich glaube, ich bin stolz auf das, was ich beruflich tue, weil ich glaube, ich schaffe es damit sozusagen, die Arbeit mit einem ideellen Anspruch zu verbinden. Ich bin politisch tätig, in einer politischen Stiftung, also einer Stiftung, die sich der Vergangenheitsbewältigung und Aufarbeitung widmet und die versucht, an eine Gruppe Widerstandskämpfer im Nationalsozialismus zu erinnern. Und das ist für mich eine sehr schöne Verbindung von Arbeit und politischem Engagement. Darauf bin ich stolz.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 245,
+   "speaker": "Person 14",
+   "text": "Das ist nicht so einfach zu beantworten: auf meine Familie, meine Freunde, meine Abschlüsse."
+  },
+  {
+   "id": "s031",
+   "t": 253,
+   "speaker": "Maria",
+   "text": "Welche Abschlüsse hast du?"
+  },
+  {
+   "id": "s032",
+   "t": 255,
+   "speaker": "Person 14",
+   "text": "Das Abitur, meinen Bachelor, und ich hoffe bald meinen Master."
+  },
+  {
+   "id": "s033",
+   "t": 261,
+   "speaker": "Person 15",
+   "text": "Auf unsere Kinder und auf uns."
+  },
+  {
+   "id": "s034",
+   "t": 265,
+   "speaker": "Maria",
+   "text": "Wie lange seid ihr zusammen?"
+  },
+  {
+   "id": "s035",
+   "t": 267,
+   "speaker": "Person 15",
+   "text": "31 Jahre, nächste Woche.",
+   "flag": "unclear",
+   "note": "Question added from context"
+  },
+  {
+   "id": "s036",
+   "t": 273,
+   "speaker": "Person 16",
+   "text": "Dass wir bisher immer noch gut durchgekommen sind, immer noch auf eigenen Füßen stehen. Und Freundschaft, wahre Freundschaft.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s037",
+   "t": 284,
+   "speaker": "Maria",
+   "text": "Was bedeutet wahre Freundschaft?"
+  },
+  {
+   "id": "s038",
+   "t": 286,
+   "speaker": "Person 16",
+   "text": "Immer da zu sein für jemanden, den man von ganz früher noch kennt. Dass man, auch wenn man in verschiedenen Städten wohnt, trotzdem versucht, Kontakt zu halten, und weiß, was bei dem anderen im Leben so los ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 307,
+   "speaker": "Maria",
+   "text": "Worauf sind Sie im Leben stolz?"
+  },
+  {
+   "id": "s040",
+   "t": 309,
+   "speaker": "Person 17",
+   "text": "Auf meine Kinder."
+  },
+  {
+   "id": "s041",
+   "t": 310,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s042",
+   "t": 310,
+   "speaker": "Person 17",
+   "text": "Weil ich die toll finde. Also, ich bin stolz, dass ich überhaupt Kinder habe, und ich bin stolz, dass ich meine Arbeit gerne mag, und ich bin stolz auf meine Freunde.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 325,
+   "speaker": "Person 18",
+   "text": "Ich bin relativ stolz auf das Leben, das ich gerade habe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 330,
+   "speaker": "Maria",
+   "text": "Warst du schon mal richtig stolz?"
+  },
+  {
+   "id": "s045",
+   "t": 332,
+   "speaker": "Person 19",
+   "text": "Nein, nicht so richtig. Aber ich mache gerade meinen Schulabschluss der zehnten Klasse, und ich glaube, das ist alles eigentlich ganz gut gelaufen, und das ist schon mal ein gutes Gefühl.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 347,
+   "speaker": "Maria",
+   "text": "Ja, da kann man doch auch schon darauf stolz sein."
+  },
+  {
+   "id": "s047",
+   "t": 351,
+   "speaker": "Maria",
+   "text": "Worauf sind Sie stolz in Ihrem Leben?"
+  },
+  {
+   "id": "s048",
+   "t": 354,
+   "speaker": "Person 20",
+   "text": "Auf meine Kinder, auf meine Tochter und auf meinen Sohn."
+  },
+  {
+   "id": "s049",
+   "t": 358,
+   "speaker": "Maria",
+   "text": "Warum?"
+  },
+  {
+   "id": "s050",
+   "t": 358,
+   "speaker": "Person 20",
+   "text": "Weil sie so sind, wie sie sind, und weil sie zwei ganz tolle Menschen sind, und weil sie mir das Gefühl geben, dass sie mich lieben, und ich liebe sie. Wir gehören zusammen."
+  },
+  {
+   "id": "s051",
+   "t": 379,
+   "speaker": "Person 21",
+   "text": "Ich bin nach Chicago gezogen für drei Jahre und dann wieder zurück ins Schweizer Schulsystem, und dieser Wechsel war sehr schwierig. Darauf bin ich stolz, dass ich das geschafft habe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s052",
+   "t": 394,
+   "speaker": "Person 22",
+   "text": "Na ja, ich bin stolz, in einem Land leben zu dürfen, wo ich eigentlich machen kann, was ich möchte, und dass ich Bildung habe und gesund bin, vor allem.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 407,
+   "speaker": "Person 23",
+   "text": "Ich bin sehr stolz auf meine Kinder."
+  },
+  {
+   "id": "s054",
+   "t": 415,
+   "speaker": "Maria",
+   "text": "Warum sind Sie stolz auf die Kinder?"
+  },
+  {
+   "id": "s055",
+   "t": 417,
+   "speaker": "Person 23",
+   "text": "Weil die Kinder einfach so klasse sind. Die geben so viel Sinn im Leben. Das ist einfach eine andere Dimension, wenn man Kinder hat. Also, das ist einfach eine Erfahrung, die ich jedem wünsche.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s056",
+   "t": 431,
+   "speaker": "Person 24",
+   "text": "Ich bin stolz darauf, dass ich so eigenständig lebe, dass ich meine Ausbildung gemacht habe und jetzt noch einmal eine Ausbildung mache, dass ich unabhängig bin und auf eigenen Beinen stehe und nicht auf andere angewiesen bin.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s057",
+   "t": 449,
+   "speaker": "Person 25",
+   "text": "Ich bin ganz stolz darauf, dass ich schon des Öfteren alleine verreist bin und mich das auch immer wieder traue, weil es jedes Mal tatsächlich wieder ganz schön viel Mut von mir abverlangt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s058",
+   "t": 466,
+   "speaker": "Person 26",
+   "text": "Also, ich würde auch sagen, dass ich allgemein stolz bin, dass ich meine Schule schaffe. Und in der Schule hat man so Erfolgserlebnisse, und dann ist man stolz darauf.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s059",
+   "t": 484,
+   "speaker": "Person 27",
+   "text": "Stolz auf die Familie? Ich weiß nicht. Ich bin sehr stolz darauf, wenn man irgendwas gelernt hat oder so. Bei der Familie habe ich ja nichts geleistet.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s060",
+   "t": 500,
+   "speaker": "Maria",
+   "text": "Und jetzt wollen wir wissen: Worauf seid ihr stolz in eurem Leben? Schreibt uns einen Kommentar.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 500,
+   "asr": "Membership plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:20–08:59) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Maria; captions partly garbled. Unclear passages reconstructed only where clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "war ja was zu unserer frage heute",
+   "edited": "Maria, was ist unsere Frage heute?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 29,
+   "asr": "ich da frei wählen",
+   "edited": "Ich darf frei wählen.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 37,
+   "asr": "frei äußern laufwerk",
+   "edited": "frei äußern darf",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 37,
+   "asr": "meinen lügen durch 45 jahre gearbeitet habe und nur bin schon zwei jahre durch feste lange liebe",
+   "edited": "Dass ich 45 Jahre gearbeitet habe. Und auf eine feste, lange Liebe.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 53,
+   "asr": "vertreiben",
+   "edited": "für Träume",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 70,
+   "asr": "darauf deutschland zu sein",
+   "edited": "darauf stolz, Deutsche zu sein",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 145,
+   "asr": "das war so ein quatsch was in den freundschaften",
+   "edited": "Was ist das Besondere an den Freundschaften?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 169,
+   "asr": "ist offen auf meine rumänischen straßenhund",
+   "edited": "auf meinen rumänischen Straßenhund",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 176,
+   "asr": "übernahmen von jemandem überfordert war wurde familie",
+   "edited": "übernommen von einer Familie, die überfordert war",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 270,
+   "asr": "woran seitdem leben stolz bisher immer noch gut durchgekommen",
+   "edited": "Dass wir bisher immer noch gut durchgekommen sind",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 300,
+   "asr": "dass man immer von einer dass so was haltet ihr das beide ja ich höre ich dann gemerkt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 369,
+   "asr": "fast bin ich meinen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 379,
+   "asr": "nach chicago gezwungen für drei jahren",
+   "edited": "nach Chicago gezogen für drei Jahre",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 470,
+   "asr": "sogar den wert geschrieben haben",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 525,
+   "asr": "danke maria … vista",
+   "edited": "(ads)",
+   "reason": "Outro",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "stolz sein auf",
+   "pos": "Ausdruck + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to be proud of",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Worauf bist du stolz in deinem Leben?",
+    "t": 2
+   },
+   "example_new": "Ich bin stolz auf meine Kinder.",
+   "note": "der Stolz"
+  },
+  {
+   "id": "v02",
+   "de": "Beziehung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Beziehungen",
+   "en": "relationship",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Auf die Beziehungen, die ich um mich herum zu Menschen aufgebaut habe.",
+    "t": 13
+   },
+   "example_new": "Wir haben eine gute Beziehung."
+  },
+  {
+   "id": "v03",
+   "de": "aufbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to build up",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "die ich um mich herum zu Menschen aufgebaut habe",
+    "t": 13
+   },
+   "example_new": "Sie hat eine Firma aufgebaut.",
+   "forms": "baut auf – hat aufgebaut"
+  },
+  {
+   "id": "v04",
+   "de": "gesegnet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "blessed",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass ich sehr, sehr gesegnet bin",
+    "t": 17
+   },
+   "example_new": "Wir sind mit gesunden Kindern gesegnet."
+  },
+  {
+   "id": "v05",
+   "de": "Druck",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "pressure",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Ich bin keinem Druck dahingehend ausgesetzt",
+    "t": 24
+   },
+   "example_new": "Ich stehe unter Druck."
+  },
+  {
+   "id": "v06",
+   "de": "äußern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to express",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dass ich meine Meinung hier als Frau frei äußern darf.",
+    "t": 24
+   },
+   "example_new": "Er äußert seine Kritik offen.",
+   "forms": "äußert – hat geäußert"
+  },
+  {
+   "id": "v07",
+   "de": "Traum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Träume",
+   "en": "dream",
+   "level": "core",
+   "group": "Ziele",
+   "example_video": {
+    "text": "Dass ich mir meine Träume verwirklichen kann.",
+    "t": 54
+   },
+   "example_new": "Mein Traum ist eine Weltreise."
+  },
+  {
+   "id": "v08",
+   "de": "verwirklichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to realise, to make come true",
+   "level": "core",
+   "group": "Ziele",
+   "example_video": {
+    "text": "Dass ich mir meine Träume verwirklichen kann.",
+    "t": 54
+   },
+   "example_new": "Sie hat ihren Plan verwirklicht.",
+   "forms": "verwirklicht – hat verwirklicht"
+  },
+  {
+   "id": "v09",
+   "de": "kämpfen für",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to fight for",
+   "level": "core",
+   "group": "Ziele",
+   "example_video": {
+    "text": "dafür habe ich mein ganzes Leben gekämpft",
+    "t": 58
+   },
+   "example_new": "Wir kämpfen für unsere Rechte.",
+   "forms": "kämpft – hat gekämpft"
+  },
+  {
+   "id": "v10",
+   "de": "Unabhängigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "independence",
+   "level": "core",
+   "group": "Werte",
+   "example_video": {
+    "text": "auf meine Unabhängigkeit und Selbstständigkeit als Frau",
+    "t": 83
+   },
+   "example_new": "Unabhängigkeit ist mir wichtig.",
+   "note": "unabhängig"
+  },
+  {
+   "id": "v11",
+   "de": "Abschluss",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Abschlüsse",
+   "en": "qualification, degree, diploma",
+   "level": "core",
+   "group": "Bildung",
+   "example_video": {
+    "text": "wie zum Beispiel einen Abschluss",
+    "t": 104
+   },
+   "example_new": "Sie hat einen Abschluss in Biologie."
+  },
+  {
+   "id": "v12",
+   "de": "Großzügigkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "generosity",
+   "level": "core",
+   "group": "Werte",
+   "example_video": {
+    "text": "Großzügigkeit von Menschen.",
+    "t": 126
+   },
+   "example_new": "Danke für deine Großzügigkeit!",
+   "note": "großzügig"
+  },
+  {
+   "id": "v13",
+   "de": "sich verlassen auf",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to rely on",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "dass man sich aufeinander verlassen kann",
+    "t": 151
+   },
+   "example_new": "Auf ihn kann man sich verlassen.",
+   "forms": "verlässt sich – hat sich verlassen"
+  },
+  {
+   "id": "v14",
+   "de": "überfordert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "overwhelmed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "von einer Familie, die überfordert war",
+    "t": 179
+   },
+   "example_new": "Am Anfang war ich total überfordert."
+  },
+  {
+   "id": "v15",
+   "de": "sich entwickeln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to develop",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Wie er sich entwickelt hat",
+    "t": 161
+   },
+   "example_new": "Das Kind entwickelt sich gut.",
+   "forms": "entwickelt sich – hat sich entwickelt"
+  },
+  {
+   "id": "v16",
+   "de": "Stiftung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Stiftungen",
+   "en": "foundation",
+   "level": "extra",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "in einer politischen Stiftung",
+    "t": 199
+   },
+   "example_new": "Die Stiftung fördert junge Künstler."
+  },
+  {
+   "id": "v17",
+   "de": "Vergangenheitsbewältigung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "coming to terms with the past",
+   "level": "extra",
+   "group": "Geschichte",
+   "example_video": {
+    "text": "die sich der Vergangenheitsbewältigung und Aufarbeitung widmet",
+    "t": 199
+   },
+   "example_new": "Vergangenheitsbewältigung ist in Deutschland wichtig."
+  },
+  {
+   "id": "v18",
+   "de": "sich widmen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to dedicate oneself to",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "die sich der Vergangenheitsbewältigung und Aufarbeitung widmet",
+    "t": 199
+   },
+   "example_new": "Sie widmet sich ihrer Familie.",
+   "forms": "widmet sich – hat sich gewidmet"
+  },
+  {
+   "id": "v19",
+   "de": "Engagement",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "commitment, involvement",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "eine sehr schöne Verbindung von Arbeit und politischem Engagement",
+    "t": 199
+   },
+   "example_new": "Sein Engagement für die Umwelt ist groß."
+  },
+  {
+   "id": "v20",
+   "de": "auf eigenen Füßen stehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to stand on one's own two feet",
+   "level": "expression",
+   "group": "Leben",
+   "example_video": {
+    "text": "immer noch auf eigenen Füßen stehen",
+    "t": 273
+   },
+   "example_new": "Mit 20 wollte ich auf eigenen Füßen stehen."
+  },
+  {
+   "id": "v21",
+   "de": "Kontakt halten",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to keep in touch",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "trotzdem versucht, Kontakt zu halten",
+    "t": 286
+   },
+   "example_new": "Wir halten Kontakt per WhatsApp."
+  },
+  {
+   "id": "v22",
+   "de": "gut laufen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go well",
+   "level": "expression",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "das ist alles eigentlich ganz gut gelaufen",
+    "t": 332
+   },
+   "example_new": "Die Prüfung ist gut gelaufen."
+  },
+  {
+   "id": "v23",
+   "de": "zusammengehören",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to belong together",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Wir gehören zusammen.",
+    "t": 358
+   },
+   "example_new": "Die zwei Schuhe gehören zusammen.",
+   "forms": "gehört zusammen – hat zusammengehört"
+  },
+  {
+   "id": "v24",
+   "de": "Bildung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "education",
+   "level": "core",
+   "group": "Bildung",
+   "example_video": {
+    "text": "dass ich Bildung habe und gesund bin",
+    "t": 394
+   },
+   "example_new": "Bildung ist der Schlüssel zum Erfolg."
+  },
+  {
+   "id": "v25",
+   "de": "angewiesen sein auf",
+   "pos": "Ausdruck + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to depend on",
+   "level": "expression",
+   "group": "Leben",
+   "example_video": {
+    "text": "nicht auf andere angewiesen bin",
+    "t": 431
+   },
+   "example_new": "Ich bin auf deine Hilfe angewiesen."
+  },
+  {
+   "id": "v26",
+   "de": "verreisen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to go on a trip",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "dass ich schon des Öfteren alleine verreist bin",
+    "t": 449
+   },
+   "example_new": "Wir verreisen im August.",
+   "forms": "verreist – ist verreist"
+  },
+  {
+   "id": "v27",
+   "de": "Mut",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "courage",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "viel Mut von mir abverlangt",
+    "t": 449
+   },
+   "example_new": "Dafür braucht man Mut.",
+   "note": "mutig"
+  },
+  {
+   "id": "v28",
+   "de": "Erfolgserlebnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Erfolgserlebnisse",
+   "en": "sense of achievement",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "in der Schule hat man so Erfolgserlebnisse",
+    "t": 466
+   },
+   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis."
+  },
+  {
+   "id": "v29",
+   "de": "leisten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to achieve, to accomplish",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "Bei der Familie habe ich ja nichts geleistet.",
+    "t": 484
+   },
+   "example_new": "Sie hat viel geleistet.",
+   "forms": "leistet – hat geleistet",
+   "note": "die Leistung"
+  }
+ ],
+ "vocab_map": {
+  "title": "Worauf bist du stolz?",
+  "groups": [
+   {
+    "label": "Gefühle",
+    "items": [
+     "stolz sein auf",
+     "gesegnet",
+     "überfordert",
+     "der Mut"
+    ]
+   },
+   {
+    "label": "Beziehungen",
+    "items": [
+     "die Beziehung",
+     "sich verlassen auf",
+     "Kontakt halten",
+     "zusammengehören"
+    ]
+   },
+   {
+    "label": "Leben",
+    "items": [
+     "aufbauen",
+     "sich entwickeln",
+     "auf eigenen Füßen stehen",
+     "angewiesen sein auf"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "der Druck",
+     "die Stiftung",
+     "das Engagement"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "äußern"
+    ]
+   },
+   {
+    "label": "Ziele",
+    "items": [
+     "der Traum",
+     "verwirklichen",
+     "kämpfen für"
+    ]
+   },
+   {
+    "label": "Werte",
+    "items": [
+     "die Unabhängigkeit",
+     "die Großzügigkeit"
+    ]
+   },
+   {
+    "label": "Bildung",
+    "items": [
+     "der Abschluss",
+     "die Bildung"
+    ]
+   },
+   {
+    "label": "Geschichte",
+    "items": [
+     "die Vergangenheitsbewältigung"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "sich widmen"
+    ]
+   },
+   {
+    "label": "Erfolg",
+    "items": [
+     "gut laufen",
+     "das Erfolgserlebnis",
+     "leisten"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "verreisen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Verben mit Präposition und da-Wörter",
+   "title_en": "Worauf? – Darauf, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "Many verbs need a fixed preposition: nachdenken über + Akk., denken an + Akk., sich entscheiden für + Akk., helfen bei + Dat. When you refer to a thing or an idea (not a person), replace the preposition + it with da(r)- + preposition: darüber, daran, dafür, dabei. In speech, daran is often shortened to dran. stolz sein auf → Worauf? / darauf + dass-Satz or zu-Infinitiv.",
+   "table": {
+    "head": [
+     "Verb + Präposition",
+     "da-Wort",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "nachdenken über",
+      "darüber",
+      "Hast du schon mal darüber nachgedacht?"
+     ],
+     [
+      "denken an",
+      "daran / dran",
+      "Da habe ich nicht dran gedacht."
+     ],
+     [
+      "filmen bei",
+      "dabei",
+      "Er filmt mich dabei."
+     ],
+     [
+      "Geld ausgeben für",
+      "dafür / wofür",
+      "Wofür geben wir das Geld aus?"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Worauf bist du stolz? – Darauf, dass ich Deutsch spreche.",
+    "Ich bin stolz darauf, meinen Abschluss geschafft zu haben.",
+    "Ich freue mich darauf, dich zu sehen."
+   ],
+   "pitfall": "For people, keep the preposition + pronoun: Ich denke an dich (not: *daran*). Before a vowel use dar-: darüber, daran, darauf.",
+   "quick_check": [
+    {
+     "q": "Hast du ___ nachgedacht? (über das Angebot)",
+     "a": "darüber"
+    },
+    {
+     "q": "___ gibst du so viel Geld aus? (Frage)",
+     "a": "Wofür"
+    },
+    {
+     "q": "Ich denke oft an meine Oma. → Ich denke oft an ___.",
+     "a": "sie"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Darauf bin ich stolz.",
+     "t": 199
+    },
+    {
+     "text": "Ich bin ganz stolz darauf, dass ich schon des Öfteren alleine verreist bin",
+     "t": 449
+    },
+    {
+     "text": "Ich bin stolz darauf, dass ich so eigenständig lebe",
+     "t": 431
+    }
+   ]
+  },
+  {
+   "title_de": "Nomen aus Adjektiven: -heit, -keit, -ung",
+   "title_en": "Values: Unabhängigkeit, Großzügigkeit",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 7)",
+   "explanation": "Many abstract nouns are formed from adjectives with -heit or -keit, and from verbs with -ung. All these nouns are feminine (die). -keit is used after -ig, -lich, -bar, -sam: dankbar → die Dankbarkeit. Some nouns change their form: geduldig → die Geduld; nervös → die Nervosität. Values and qualities as nouns with -keit/-heit.",
+   "table": {
+    "head": [
+     "Basis",
+     "Endung",
+     "Nomen (immer die)"
+    ],
+    "rows": [
+     [
+      "faul, frei",
+      "-heit",
+      "die Faulheit, die Freiheit"
+     ],
+     [
+      "dankbar, pünktlich",
+      "-keit",
+      "die Dankbarkeit, die Pünktlichkeit"
+     ],
+     [
+      "entscheiden, bessern",
+      "-ung",
+      "die Entscheidung, die Besserung"
+     ],
+     [
+      "nervös, geduldig (Sonderform)",
+      "–",
+      "die Nervosität, die Geduld"
+     ]
+    ]
+   },
+   "examples_new": [
+    "unabhängig → die Unabhängigkeit",
+    "großzügig → die Großzügigkeit",
+    "frei → die Freiheit"
+   ],
+   "pitfall": "All nouns ending in -heit, -keit, -ung are feminine: die Freiheit (not: *das Freiheit*).",
+   "quick_check": [
+    {
+     "q": "ehrlich → die ___",
+     "a": "Ehrlichkeit"
+    },
+    {
+     "q": "krank → die ___",
+     "a": "Krankheit"
+    },
+    {
+     "q": "üben → die ___",
+     "a": "Übung"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "auf meine Unabhängigkeit und Selbstständigkeit als Frau",
+     "t": 83
+    },
+    {
+     "text": "Großzügigkeit von Menschen.",
+     "t": 126
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive: Ich wurde geboren / gebraucht",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Ich wurde geboren (also: Ich bin geboren). wenn ich gebraucht wurde = when someone needed me.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich wurde in Polen geboren.",
+    "Ich werde gebraucht.",
+    "Unsere Arbeit wird geschätzt."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "weil ich hier geboren wurde",
+     "t": 24
+    },
+    {
+     "text": "dass ich eigentlich immer da war, wenn ich gebraucht wurde",
+     "t": 151
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "die Großzügigkeit",
+    "note": "ü"
+   },
+   {
+    "de": "die Unabhängigkeit",
+    "note": "ä"
+   },
+   {
+    "de": "auf eigenen Füßen",
+    "note": "long ü"
+   },
+   {
+    "de": "stolz",
+    "note": "short o"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Nach der Prüfung",
+   "context": "Eine Mutter und ihr Sohn. / A mother and her son.",
+   "lines": [
+    {
+     "speaker": "Mutter",
+     "text": "Und? Wie ist die Prüfung gelaufen?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Bestanden! Mit einer Zwei!"
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Ich bin so stolz auf dich!"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Ich bin auch stolz darauf, dass ich so viel gelernt habe."
+    }
+   ]
+  },
+  {
+   "title": "Beim Abendessen",
+   "context": "Freunde sprechen über das Jahr. / Friends looking back.",
+   "lines": [
+    {
+     "speaker": "Selin",
+     "text": "Worauf bist du dieses Jahr am meisten stolz?"
+    },
+    {
+     "speaker": "Max",
+     "text": "Darauf, dass ich alleine nach Japan gereist bin. Das hat viel Mut gekostet."
+    },
+    {
+     "speaker": "Selin",
+     "text": "Ich bin stolz darauf, dass ich endlich auf eigenen Füßen stehe."
+    },
+    {
+     "speaker": "Max",
+     "text": "Darauf können wir anstoßen!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "stolz sein auf",
+     "to be proud of"
+    ],
+    [
+     "Beziehung",
+     "relationship"
+    ],
+    [
+     "aufbauen",
+     "to build up"
+    ],
+    [
+     "gesegnet",
+     "blessed"
+    ],
+    [
+     "Druck",
+     "pressure"
+    ],
+    [
+     "äußern",
+     "to express"
+    ],
+    [
+     "Traum",
+     "dream"
+    ],
+    [
+     "verwirklichen",
+     "to realise"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Unabhängigkeit“ in diesem Satz? „auf meine Unabhängigkeit und Selbstständigkeit als Frau“",
+     "options": [
+      "independence",
+      "coming to terms with the past",
+      "dream"
+     ],
+     "answer": 0,
+     "explain": "independence",
+     "t": 83
+    },
+    {
+     "q": "Was bedeutet „Abschluss“ in diesem Satz? „wie zum Beispiel einen Abschluss“",
+     "options": [
+      "qualification, degree, diploma",
+      "pressure",
+      "to achieve, to accomplish"
+     ],
+     "answer": 0,
+     "explain": "qualification, degree, diploma",
+     "t": 104
+    },
+    {
+     "q": "Was bedeutet „Großzügigkeit“ in diesem Satz? „Großzügigkeit von Menschen.“",
+     "options": [
+      "dream",
+      "generosity",
+      "pressure"
+     ],
+     "answer": 1,
+     "explain": "generosity",
+     "t": 126
+    },
+    {
+     "q": "Was bedeutet „sich verlassen auf“ in diesem Satz? „dass man sich aufeinander verlassen kann“",
+     "options": [
+      "to develop",
+      "to rely on",
+      "overwhelmed"
+     ],
+     "answer": 1,
+     "explain": "to rely on",
+     "t": 151
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 3 hat 45 Jahre gearbeitet.",
+     "answer": true,
+     "explain": "„Dass ich 45 Jahre gearbeitet habe.“",
+     "t": 44
+    },
+    {
+     "q": "Person 8 ist auf ganz viele Dinge sehr stolz.",
+     "answer": false,
+     "explain": "„Wirklich stolz bin ich auf nichts.“",
+     "t": 104
+    },
+    {
+     "q": "Person 15 und ihr Partner sind seit 31 Jahren zusammen.",
+     "answer": true,
+     "explain": "„31 Jahre, nächste Woche.“",
+     "t": 267
+    },
+    {
+     "q": "Person 27 findet, man kann auf die Familie stolz sein, weil man viel geleistet hat.",
+     "answer": false,
+     "explain": "„Bei der Familie habe ich ja nichts geleistet.“",
+     "t": 484
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Auf die ___, die ich um mich herum zu Menschen aufgebaut habe.",
+     "answers": [
+      "Beziehungen"
+     ],
+     "explain": "Beziehung – relationship",
+     "t": 13
+    },
+    {
+     "q": "dass ich sehr, sehr ___ bin",
+     "answers": [
+      "gesegnet"
+     ],
+     "explain": "gesegnet – blessed",
+     "t": 17
+    },
+    {
+     "q": "Ich bin keinem ___ dahingehend ausgesetzt",
+     "answers": [
+      "Druck"
+     ],
+     "explain": "Druck – pressure",
+     "t": 24
+    },
+    {
+     "q": "Dass ich meine Meinung hier als Frau frei ___ darf.",
+     "answers": [
+      "äußern"
+     ],
+     "explain": "äußern – to express",
+     "t": 24
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Dass ich mir meine Träume ___ kann.",
+     "answers": [
+      "verwirklichen"
+     ],
+     "explain": "verwirklichen – to realise, to make come true",
+     "t": 54
+    },
+    {
+     "q": "auf meine ___ und Selbstständigkeit als Frau",
+     "answers": [
+      "Unabhängigkeit"
+     ],
+     "explain": "Unabhängigkeit – independence",
+     "t": 83
+    },
+    {
+     "q": "wie zum Beispiel einen ___",
+     "answers": [
+      "Abschluss"
+     ],
+     "explain": "Abschluss – qualification, degree, diploma",
+     "t": 104
+    },
+    {
+     "q": "___ von Menschen.",
+     "answers": [
+      "Großzügigkeit"
+     ],
+     "explain": "Großzügigkeit – generosity",
+     "t": 126
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "___ ist mir wichtig. (Unabhängigkeit)",
+     "answers": [
+      "Unabhängigkeit"
+     ],
+     "explain": "Unabhängigkeit – independence"
+    },
+    {
+     "q": "Sie hat einen ___ in Biologie. (Abschluss)",
+     "answers": [
+      "Abschluss"
+     ],
+     "explain": "Abschluss – qualification, degree, diploma"
+    },
+    {
+     "q": "Danke für deine ___! (Großzügigkeit)",
+     "answers": [
+      "Großzügigkeit"
+     ],
+     "explain": "Großzügigkeit – generosity"
+    },
+    {
+     "q": "Am Anfang war ich total ___. (überfordert)",
+     "answers": [
+      "überfordert"
+     ],
+     "explain": "überfordert – overwhelmed"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Worauf seid",
+      "Leben stolz?",
+      "ihr im"
+     ],
+     "answer": "Worauf seid ihr im Leben stolz?",
+     "alt": []
+    },
+    {
+     "words": [
+      "eine feste,",
+      "Und auf",
+      "lange Liebe."
+     ],
+     "answer": "Und auf eine feste, lange Liebe.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Träume",
+      "Dass ich",
+      "verwirklichen kann.",
+      "mir meine"
+     ],
+     "answer": "Dass ich mir meine Träume verwirklichen kann.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Wirklich stolz",
+      "auf nichts.",
+      "bin ich"
+     ],
+     "answer": "Wirklich stolz bin ich auf nichts.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Die bestandene Prüfung war ein ___.",
+     "options": [
+      "leisten",
+      "Großzügigkeit",
+      "Erfolgserlebnis"
+     ],
+     "answer": 2,
+     "explain": "Erfolgserlebnis – sense of achievement"
+    },
+    {
+     "q": "Dafür braucht man ___.",
+     "options": [
+      "Unabhängigkeit",
+      "gut",
+      "Mut"
+     ],
+     "answer": 2,
+     "explain": "Mut – courage"
+    },
+    {
+     "q": "Wir ___ im August.",
+     "options": [
+      "Unabhängigkeit",
+      "verreisen",
+      "Kontakt"
+     ],
+     "answer": 1,
+     "explain": "verreisen – to go on a trip"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Worauf sind Sie in Ihrem Leben stolz? Nennen Sie zwei oder drei Dinge und begründen Sie sie (60–80 Wörter). Verwenden Sie „Ich bin stolz darauf, dass …“.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Worauf bist du stolz?"
+    }
+   ],
+   "model": "Ich bin stolz darauf, dass ich mit 30 noch einmal angefangen habe zu studieren. Das war nicht leicht, weil ich nebenbei arbeiten musste, aber ich habe meinen Abschluss geschafft. Außerdem bin ich stolz auf meine Freundschaften: Meine beste Freundin wohnt seit zehn Jahren in Kanada, und trotzdem halten wir Kontakt. Und ein bisschen stolz bin ich auch darauf, dass ich jetzt Deutsch spreche und dieses Video verstehe!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Stolz-Runde: Erzählen Sie von einem Erfolgserlebnis. Die anderen fragen nach: Warum? Was war schwierig?",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich bin stolz darauf, dass …",
+   "Das hat viel Mut gekostet.",
+   "Am Anfang war ich überfordert, aber …",
+   "Worauf bist du stolz?",
+   "Darauf kannst du stolz sein!"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to be proud of“ auf Deutsch?",
+    "a": "stolz sein auf"
+   },
+   {
+    "q": "Wie sagt man „relationship“ auf Deutsch?",
+    "a": "Beziehung"
+   },
+   {
+    "q": "Wie sagt man „to build up“ auf Deutsch?",
+    "a": "aufbauen"
+   },
+   {
+    "q": "Wie sagt man „pressure“ auf Deutsch?",
+    "a": "Druck"
+   },
+   {
+    "q": "Wie sagt man „to express“ auf Deutsch?",
+    "a": "äußern"
+   },
+   {
+    "q": "Wie sagt man „dream“ auf Deutsch?",
+    "a": "Traum"
+   }
+  ],
+  "can_do": [
+   "I can say what I'm proud of.",
+   "I use 'darauf, dass …' after 'stolz sein auf'.",
+   "I can talk about values and achievements.",
+   "I form nouns for values."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Worauf sind Sie stolz?",
+   "Was war Ihr letztes Erfolgserlebnis?",
+   "Kann man auf sein Land stolz sein?",
+   "Wer ist stolz auf Sie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Stolz – ein schwieriges Wort in Deutschland",
+  "text": "Because of the Nazi past, many Germans are careful with the phrase 'stolz, Deutscher zu sein' – national pride is often associated with the far right, and many people prefer to say they are proud of personal achievements, their family or of democratic values. The culture of remembrance (Erinnerungskultur), such as foundations that commemorate resistance fighters like the one in the video, is an important part of German identity. During football tournaments, however, many Germans happily wave flags."
+ }
+}
