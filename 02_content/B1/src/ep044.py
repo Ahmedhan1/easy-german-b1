@@ -132,8 +132,8 @@ c.write(
    {"q": "Janusch gibt Cari immer die Hälfte ab.", "answer": True, "explain": "„Janusch gibt mir immer die Hälfte von allem ab.“", "t": t("die Hälfte von allem")},
    {"q": "„Abhängen“ hat nur eine Bedeutung.", "answer": False, "explain": "Es hat mehrere Bedeutungen.", "t": t("auch ein Slang")}]},
   {"id": "4", "type": "gap", "skill": "Grammatik", "title_de": "Trennbare Verben", "instruction_de": "Ergänzen Sie das Verb in der richtigen Form.", "instruction_en": "Fill in the verb.", "items": [
-   {"q": "Janusch ___ nach rechts ___. (abbiegen)", "answers": ["biegt ab", "biegt … ab"], "explain": "biegt … ab."},
-   {"q": "Ich ___ den Aufkleber ___. (abmachen)", "answers": ["mache ab", "mache … ab"], "explain": "mache … ab."},
+   {"q": "Janusch biegt nach rechts ___. (abbiegen)", "answers": ["ab"], "explain": "Das Präfix steht am Ende."},
+   {"q": "Ich ___ den Aufkleber ab. (abmachen)", "answers": ["mache"], "explain": "Verbstamm an Position 2."},
    {"q": "Er hat das Geschirr ___. (abtrocknen)", "answers": ["abgetrocknet"], "explain": "Perfekt: abgetrocknet."},
    {"q": "Er muss die Tassen ___. (abwaschen)", "answers": ["abwaschen"], "explain": "Modalverb + Infinitiv."}]},
   {"id": "5", "type": "gap", "skill": "Grammatik", "title_de": "Mehrere Bedeutungen", "instruction_de": "Ergänzen Sie läuft, hängt, machen oder gebe.", "instruction_en": "Fill in.", "items": [

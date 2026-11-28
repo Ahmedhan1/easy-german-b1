@@ -1332,20 +1332,18 @@
    "instruction_en": "Fill in the verb.",
    "items": [
     {
-     "q": "Janusch ___ nach rechts ___. (abbiegen)",
+     "q": "Janusch biegt nach rechts ___. (abbiegen)",
      "answers": [
-      "biegt ab",
-      "biegt … ab"
+      "ab"
      ],
-     "explain": "biegt … ab."
+     "explain": "Das Präfix steht am Ende."
     },
     {
-     "q": "Ich ___ den Aufkleber ___. (abmachen)",
+     "q": "Ich ___ den Aufkleber ab. (abmachen)",
      "answers": [
-      "mache ab",
-      "mache … ab"
+      "mache"
      ],
-     "explain": "mache … ab."
+     "explain": "Verbstamm an Position 2."
     },
     {
      "q": "Er hat das Geschirr ___. (abtrocknen)",
