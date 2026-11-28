@@ -419,8 +419,8 @@
     "t": 19
    },
    "example_new": "Sie war erstaunt über die Nachricht.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -437,8 +437,8 @@
    },
    "example_new": "Er seufzt tief.",
    "forms": "seufzt – hat geseufzt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v05",
@@ -454,8 +454,8 @@
     "t": 35
    },
    "example_new": "Zu meiner Erleichterung war alles gut.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v06",
@@ -472,8 +472,8 @@
    },
    "example_new": "Ich bedauere das sehr.",
    "forms": "bedauert – hat bedauert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v07",
@@ -490,8 +490,8 @@
    },
    "example_new": "Ich wundere mich über sein Verhalten.",
    "forms": "wundert sich – hat sich gewundert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -522,8 +522,8 @@
     "t": 85
    },
    "example_new": "Zu meiner Verwunderung kam er pünktlich.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v10",
@@ -555,8 +555,8 @@
     "t": 157
    },
    "example_new": "Ich bin enttäuscht von dir.",
-   "icon": "mood-sad-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-sad-2"
   },
   {
    "id": "v12",
@@ -587,8 +587,8 @@
     "t": 207
    },
    "example_new": "Sie zuckte resigniert mit den Schultern.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -604,8 +604,8 @@
     "t": 225
    },
    "example_new": "Das ist wirklich ärgerlich!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -621,8 +621,8 @@
     "t": 239
    },
    "example_new": "Wir waren fassungslos.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

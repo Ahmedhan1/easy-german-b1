@@ -612,8 +612,8 @@
     "t": 29
    },
    "example_new": "Am Morgen bin ich nicht sehr munter.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -629,8 +629,8 @@
     "t": 43
    },
    "example_new": "Das Wetter ist deprimierend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -646,8 +646,8 @@
     "t": 59
    },
    "example_new": "Die ersten Schneeflocken fallen.",
-   "icon": "snowflake",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "snowflake"
   },
   {
    "id": "v04",
@@ -663,8 +663,8 @@
     "t": 71
    },
    "example_new": "Vorsicht, die Straße ist rutschig!",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v05",
@@ -710,8 +710,8 @@
     "t": 110
    },
    "example_new": "Wir sind gut ausgerüstet.",
-   "icon": "shirt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shirt"
   },
   {
    "id": "v08",
@@ -727,8 +727,8 @@
     "t": 124
    },
    "example_new": "Das Kind ist warm eingepackt.",
-   "icon": "shirt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shirt"
   },
   {
    "id": "v09",
@@ -744,8 +744,8 @@
     "t": 145
    },
    "example_new": "Ich bin frühes Aufstehen gewohnt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v10",
@@ -762,8 +762,8 @@
    },
    "example_new": "Er neigt zu Übertreibungen.",
    "forms": "neigt – hat geneigt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -779,8 +779,8 @@
     "t": 217
    },
    "example_new": "Heute gibt es viel Hochnebel.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v12",
@@ -796,8 +796,8 @@
     "t": 217
    },
    "example_new": "Das graue Wetter drückt auf die Stimmung.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -814,8 +814,8 @@
    },
    "example_new": "Die Kinder rodeln den Berg hinunter.",
    "forms": "rodelt – ist gerodelt",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v14",
@@ -831,8 +831,8 @@
     "t": 274
    },
    "example_new": "Am Wochenende spielen wir Gesellschaftsspiele.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v15",
@@ -848,8 +848,8 @@
     "t": 320
    },
    "example_new": "Schlittschuhlaufen macht Spaß.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v16",
@@ -865,8 +865,8 @@
     "t": 338
    },
    "example_new": "Die Straßen sind heute glatt.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v17",
@@ -883,8 +883,8 @@
    },
    "example_new": "Das Eis schmilzt in der Sonne.",
    "forms": "schmilzt – ist geschmolzen",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v18",
@@ -900,8 +900,8 @@
     "t": 464
    },
    "example_new": "Nach der Arbeit bin ich erschöpft.",
-   "icon": "battery-1",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "battery-1"
   },
   {
    "id": "v19",
@@ -917,8 +917,8 @@
     "t": 484
    },
    "example_new": "Nach dem Regen ist überall Matsch.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v20",
@@ -934,8 +934,8 @@
     "t": 511
    },
    "example_new": "Im November ist es oft nasskalt.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v21",
@@ -967,8 +967,8 @@
    },
    "example_new": "Ich überspringe das Frühstück.",
    "forms": "überspringt – hat übersprungen",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v23",
@@ -984,8 +984,8 @@
     "t": 668
    },
    "example_new": "Ich mag den Trubel der Großstadt.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v24",
@@ -1002,8 +1002,8 @@
    },
    "example_new": "Der Dieb ist entkommen.",
    "forms": "entkommt – ist entkommen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",

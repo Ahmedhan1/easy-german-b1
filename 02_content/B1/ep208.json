@@ -595,8 +595,8 @@
     "t": 17
    },
    "example_new": "Er bringt mich immer zum Lachen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -658,8 +658,8 @@
    },
    "example_new": "Sie schmunzelt über den Witz.",
    "forms": "schmunzelt – hat geschmunzelt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -676,8 +676,8 @@
    },
    "example_new": "Wir haben uns gut amüsiert.",
    "forms": "amüsiert sich – hat sich amüsiert",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v09",
@@ -754,8 +754,8 @@
     "t": 249
    },
    "example_new": "Ich habe meine Station verpasst.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v14",
@@ -771,8 +771,8 @@
     "t": 269
    },
    "example_new": "Die Kinder spielen auf der Rutsche.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v15",
@@ -789,8 +789,8 @@
    },
    "example_new": "Sie erfreut sich an den Blumen.",
    "forms": "erfreut sich – hat sich erfreut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v16",
@@ -807,8 +807,8 @@
    },
    "example_new": "Der Clown unterhält die Kinder.",
    "forms": "unterhält – hat unterhalten",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v17",
@@ -825,8 +825,8 @@
    },
    "example_new": "Ich traue mich nicht, ihn zu fragen.",
    "forms": "traut sich – hat sich getraut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -937,8 +937,8 @@
    },
    "example_new": "Schmier dich mit Sonnencreme ein!",
    "forms": "schmiert ein – hat eingeschmiert",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v25",
@@ -954,8 +954,8 @@
     "t": 605
    },
    "example_new": "Sie hat einen guten Orientierungssinn.",
-   "icon": "direction",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "direction"
   }
  ],
  "vocab_map": {
