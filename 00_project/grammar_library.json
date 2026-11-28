@@ -7430,5 +7430,66 @@
    }
   ],
   "first_ep": 123
+ },
+ "gradadverbien": {
+  "title_de": "Gradadverbien: von „überhaupt nicht“ bis „total“",
+  "title_en": "Degree adverbs: from 'not at all' to 'totally'",
+  "level_note": null,
+  "explanation": "Degree adverbs (Gradadverbien) make an adjective weaker or stronger. They usually stand directly before the adjective. From negative to positive: überhaupt nicht / gar nicht (not at all) – nicht so / nicht besonders (not very; nicht besonders is a bit more formal) – ziemlich (quite) – sehr – richtig / wirklich / besonders / absolut / total / wahnsinnig (very, really; total and wahnsinnig are informal). Example: Ich bin überhaupt nicht motiviert. Die Idee ist ziemlich gut. Das ist richtig genial.",
+  "table": {
+   "head": [
+    "Stärke",
+    "Adverb",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sehr negativ",
+     "überhaupt nicht / gar nicht",
+     "Ich bin gar nicht müde."
+    ],
+    [
+     "negativ",
+     "nicht so / nicht besonders",
+     "Das passt mir nicht so gut."
+    ],
+    [
+     "positiv",
+     "ziemlich",
+     "Die Idee ist ziemlich gut."
+    ],
+    [
+     "sehr positiv",
+     "sehr / wirklich / richtig",
+     "Das war wirklich gut."
+    ],
+    [
+     "extrem (ugs.)",
+     "total / wahnsinnig",
+     "Ich bin wahnsinnig müde."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Film war gar nicht schlecht.",
+   "Das Wetter ist nicht besonders schön.",
+   "Ich bin total begeistert!"
+  ],
+  "pitfall": "ziemlich is positive in German (quite good), not 'pretty bad'. Don't combine two degree adverbs (not: sehr total gut).",
+  "quick_check": [
+   {
+    "q": "Stärker als „nicht“: …",
+    "a": "überhaupt nicht / gar nicht"
+   },
+   {
+    "q": "„Die Idee ist ___ gut.“ (quite)",
+    "a": "ziemlich"
+   },
+   {
+    "q": "Informell sehr stark: …",
+    "a": "total / wahnsinnig"
+   }
+  ],
+  "first_ep": 141
  }
 }
