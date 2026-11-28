@@ -1,0 +1,1873 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 135,
+ "video_id": "AKGat5S3a-4",
+ "video_title": "Why Germans Love Rules | Easy German 409",
+ "duration_s": 718,
+ "title_de": "Warum Deutsche Regeln lieben",
+ "title_en": "Why Germans love rules",
+ "hook": "Janusch cycles on the wrong side and crosses on red – and Cari, as a German, gets annoyed. So they ask Berliners: Do Germans really love rules? You'll hear about red lights at night, waste separation police, people who correct strangers – and which rules Berliners have broken themselves.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann über Regeln und Gesetze sprechen.",
+   "en": "I can talk about rules and laws."
+  },
+  {
+   "de": "Ich gebe Ratschläge mit sollte und müsste.",
+   "en": "I give advice with sollte and müsste."
+  },
+  {
+   "de": "Ich verwende sich halten an, sich kümmern um mit da-Wörtern.",
+   "en": "I use prepositional verbs with da-words."
+  },
+  {
+   "de": "Ich verstehe, warum Deutsche andere auf Regeln hinweisen.",
+   "en": "I understand why Germans point out rules to others."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Regeln diskutieren",
+   "jemanden auf einen Fehler hinweisen",
+   "zugeben, was man falsch gemacht hat"
+  ],
+  "wortschatz": [
+   "Regeln",
+   "Denken",
+   "Verkehr"
+  ],
+  "grammatik": [
+   "Selbstkritik und Rat: müsste, sollte, könnte",
+   "Verben mit Präposition und da-Wörter",
+   "Meinungen relativieren und Vorurteile vermeiden"
+  ],
+  "aussprache": [
+   "Das R am Wortende"
+  ],
+  "landeskunde": "Ordnung muss sein – und Zivilcourage",
+  "film": "Why Germans Love Rules"
+ },
+ "meet_episode": {
+  "intro": "Cari and Janusch disagree about traffic rules, so they ask Berliners whether Germans really love rules – and which rules they break.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Janusch",
+    "role": "co-host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Conversation and street interviews.",
+  "before_watch": [
+   "Do you always follow rules?",
+   "Do you cross on red when no car is coming?",
+   "Has a stranger ever corrected you?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What does Janusch do on the bike?",
+     "options": [
+      "He rides on the wrong side and crosses on red",
+      "He always wears a helmet",
+      "He rides very slowly"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the question?",
+     "options": [
+      "Do Germans love rules?",
+      "Do Germans love bikes?",
+      "Are rules expensive?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Do most people say they never break rules?",
+     "options": [
+      "No, many admit small rule-breaking",
+      "Yes",
+      "Nobody answers"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "How do Germans like rules, according to Person 2?",
+     "options": [
+      "As a recommendation",
+      "As laws for others only",
+      "Not at all"
+     ],
+     "answer": 0,
+     "t": 59
+    },
+    {
+     "q": "Why does Person 3 like rules?",
+     "options": [
+      "You can rely on them and feel safe",
+      "They are fun",
+      "They are old"
+     ],
+     "answer": 0,
+     "t": 83
+    },
+    {
+     "q": "What did Person 8's father say?",
+     "options": [
+      "You can do anything, just don't get caught",
+      "Always obey",
+      "Never lie"
+     ],
+     "answer": 0,
+     "t": 160
+    },
+    {
+     "q": "What does Person 19 say about Israel?",
+     "options": [
+      "Time and punctuality are more relaxed",
+      "There are no rules",
+      "People are always early"
+     ],
+     "answer": 0,
+     "t": 493
+    },
+    {
+     "q": "Which rule do many Berliners break?",
+     "options": [
+      "Crossing on red",
+      "Paying taxes",
+      "Separating waste"
+     ],
+     "answer": 0,
+     "t": 423
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch?"
+  },
+  {
+   "id": "s002",
+   "t": 0,
+   "speaker": "Janusch",
+   "text": "Ja, bitte?"
+  },
+  {
+   "id": "s003",
+   "t": 1,
+   "speaker": "Cari",
+   "text": "Warum hältst du dich eigentlich nie an die Verkehrsregeln in Deutschland?"
+  },
+  {
+   "id": "s004",
+   "t": 6,
+   "speaker": "Janusch",
+   "text": "Weil es nicht immer notwendig ist, nicht immer vernünftig ist. Und ich lasse mich dann von meinem gesunden Menschenverstand leiten, und dann setze ich die Regel kurzweilig aus.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 19,
+   "speaker": "Cari",
+   "text": "Als Deutsche regt mich das ja total auf. Wenn ich mit Janusch Fahrrad fahre, dann fährt er immer auf der falschen Straßenseite und über Rot, und ich denke: Aber diese Regeln! Und genau darüber werden wir heute sprechen. Wir fragen mal die Deutschen, warum sie die Regeln so sehr lieben, ob sie die Regeln überhaupt lieben, und dann schauen wir, was die Leute antworten. Los geht's!"
+  },
+  {
+   "id": "s006",
+   "t": 49,
+   "speaker": "Cari",
+   "text": "Man sagt den Deutschen nach, dass sie Regeln mögen. Stimmt das?"
+  },
+  {
+   "id": "s007",
+   "t": 54,
+   "speaker": "Person 1",
+   "text": "Ja, ich glaube, wir haben schon viele Regeln. Bürokratie ist hier schon wichtig."
+  },
+  {
+   "id": "s008",
+   "t": 59,
+   "speaker": "Person 2",
+   "text": "Die Deutschen mögen Regeln, sagen wir so. Die Deutschen mögen Regeln gerne als Empfehlung. Heißt aber nicht, dass es ohne Folgen ist. Aber ja, die Deutschen sind sehr strikt in Genauigkeiten. Aber man muss generalisieren können, weil die Deutschen zwar strikte Regeln mögen, aber trotzdem gerne 20 Kilometer schneller fahren, als auf den Straßenschildern steht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 80,
+   "speaker": "Cari",
+   "text": "Wie ist deine Einstellung zu den Regeln im Alltag?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s010",
+   "t": 83,
+   "speaker": "Person 3",
+   "text": "Ich liebe Regeln. Ich finde Regeln toll. Also ich zum Beispiel studiere jetzt auch in den Niederlanden, und die Niederländer finden Regeln auch toll. Und ich finde es toll, dass man auf der Straße Regeln hat und weiß, dass man, wenn man Fahrrad fährt, sicher ist. Und allgemein finde ich es super, dass man sich auf Regeln in Deutschland ziemlich gut verlassen kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 108,
+   "speaker": "Person 4",
+   "text": "Im Straßenverkehr versuche ich schon irgendwie, die einzuhalten, einfach weil ich das sehr sinnvoll finde. Ich finde es so gefährlich, in Berlin Fahrrad zu fahren. Also ich fahre mit Helm und versuche, mich daran zu halten, auf jeden Fall.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 125,
+   "speaker": "Person 5",
+   "text": "Ich glaube, dass Regeln einen gewissen Rahmen geben und eine Orientierung geben können. Das denke ich schon, und das ist auch in meinem Leben so. Und in dem Sinne können Regeln durchaus, sofern sie genug Spielraum lassen, auch ihren Nutzen haben, denke ich. Solange sie die Freiheit der Menschen oder des Einzelnen oder auch der Gruppe nicht einschränken.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s013",
+   "t": 146,
+   "speaker": "Person 6",
+   "text": "Ja, ich halte mich auch meistens an Regeln.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s014",
+   "t": 149,
+   "speaker": "Cari",
+   "text": "Und du als neue Generation?"
+  },
+  {
+   "id": "s015",
+   "t": 156,
+   "speaker": "Person 7",
+   "text": "Die heutige Generation eher weniger. Ich glaube, jeder macht das, was er möchte.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 160,
+   "speaker": "Person 8",
+   "text": "Mein Vater hat immer zu mir gesagt: Man darf alles machen, man darf sich nur nicht dabei erwischen lassen. Aber ich glaube schon, dass gewisse Regeln, gerade so ein Knigge und ein gutes Miteinander, dass es nicht zulasten von Außenstehenden geht, schon wichtig sind.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 178,
+   "speaker": "Cari",
+   "text": "Man sagt, dass die Deutschen unheimlich gern Regeln mögen. Sie brauchen Regeln in ihrem Leben. Was hältst du davon als Kolumbianer?"
+  },
+  {
+   "id": "s018",
+   "t": 191,
+   "speaker": "Person 9",
+   "text": "Ich finde, wenn man so viele Regeln hat, muss man nicht so viele Entscheidungen treffen. Man muss nur den Regeln folgen. Das ist toll.",
+   "flag": "unclear",
+   "note": "Learner German; partly unclear"
+  },
+  {
+   "id": "s019",
+   "t": 202,
+   "speaker": "Cari",
+   "text": "Und wo kommst du her? Auch aus Kolumbien?"
+  },
+  {
+   "id": "s020",
+   "t": 207,
+   "speaker": "Person 10",
+   "text": "Italien."
+  },
+  {
+   "id": "s021",
+   "t": 207,
+   "speaker": "Cari",
+   "text": "Italiener sind auch bekannt dafür, dass sie die Regeln nicht so ganz ernst nehmen."
+  },
+  {
+   "id": "s022",
+   "t": 214,
+   "speaker": "Person 10",
+   "text": "Regeln nehmen irgendwo die Freiheit, und das ist irgendwo schade.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 218,
+   "speaker": "Person 11",
+   "text": "Na ja, das kommt natürlich immer darauf an, was für Regeln. Ich meine, es gibt Regeln in Form von Gesetzen, die irgendwo Sinn ergeben. Dann gibt es auch Regeln in Form von Gesetzen, die nicht so viel Sinn ergeben, wo man sich dran halten sollte, es aber vielleicht auch nicht immer unbedingt tut. Und dann gibt es halt irgendwelche Regeln, die kompletter Quatsch sind. Ich meine, dass es in manchen Ländern Regeln gibt, dass Männer keine Männer lieben dürfen. So ein Quatsch! Es gibt ja komplett verschiedene Formen von Regeln. Da kann man nicht pauschal sagen, ob sie gut oder schlecht sind.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 268,
+   "speaker": "Person 12",
+   "text": "Man sollte sie kennen, man muss sie aber auch nicht immer befolgen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 274,
+   "speaker": "Cari",
+   "text": "Meiner Erfahrung nach haben die Deutschen gar nicht so viel mehr Regeln als Menschen in anderen Ländern. Aber ich habe das Gefühl, die Deutschen nehmen die Regeln ernster, und irgendwie hat jeder so ein bisschen dieses Gefühl, er müsste sich auch darum kümmern, dass die Allgemeinheit auch den Regeln folgt."
+  },
+  {
+   "id": "s026",
+   "t": 293,
+   "speaker": "Cari",
+   "text": "Und wenn ihr zum ersten Mal nach Deutschland kommt, dann könnte das vielleicht ein Kulturschock sein, dass Leute euch manchmal ganz öffentlich darauf hinweisen, dass ihr etwas falsch macht. Wenn ihr zum Beispiel auf dem Radweg steht oder in die falsche Richtung fahrt auf dem Fahrradweg oder über Rot geht, dann kann es durchaus passieren, dass euch jemand zuruft: „Es ist aber Rot!“"
+  },
+  {
+   "id": "s027",
+   "t": 317,
+   "speaker": "Cari",
+   "text": "Ist es dir passiert, dass du irgendwas falsch gemacht hast und irgendjemand versucht hat, dich zu berichtigen, zu belehren?"
+  },
+  {
+   "id": "s028",
+   "t": 328,
+   "speaker": "Person 13",
+   "text": "Also, ich würde sagen, so fühle ich mich jeden Tag. Ich steige in die U-Bahn und habe das Gefühl, dass mich alle mit einem Blick so angucken.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s029",
+   "t": 337,
+   "speaker": "Person 14",
+   "text": "Ich würde auch behaupten, typisch deutsch ist: Jeder weiß es besser als der andere. Das ist typisch deutsch. Insofern, würde ich sagen, das Gefühl hat man grundsätzlich wahrscheinlich schon, im Alltag, durch die Firma, durch den Beruf, vielleicht auch in der Familie oder im Freundeskreis, weil unsere Diskussionskultur gerne eine Streitkultur ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 364,
+   "speaker": "Cari",
+   "text": "Und hast du schon mal etwas falsch gemacht, zum Beispiel bist du bei Rot gelaufen, und jemand hat dich dann angeschrien oder versucht, dich zu belehren?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s031",
+   "t": 377,
+   "speaker": "Person 15",
+   "text": "Ich glaube, ich bin schon so oft bei Rot gegangen, das kann ich gar nicht mehr zählen. Aber ja, mich hat dann auch schon mal jemand darauf angesprochen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 393,
+   "speaker": "Person 16",
+   "text": "Die Mülltrennung, ja. Wenn man ab und zu mal falsch trennt, dann lassen sie dich das wissen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s033",
+   "t": 403,
+   "speaker": "Person 17",
+   "text": "Also, ich war neulich mal in einem Café, und jemand hat das Auto einfach so mit laufendem Motor stehen lassen. Und ein Fußgänger hat ihn ermahnt, dass das nicht gut ist für die Umwelt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 423,
+   "speaker": "Person 18",
+   "text": "Also, mir ist das auch unangenehm, wenn ich über eine rote Ampel laufe und ich sehe, auf der anderen Seite steht vielleicht eine Mutter mit ihrem Kind. Da ist das der falsche erzieherische Effekt. Und dann sehe ich das auch ein, und dann schäme ich mich auch dafür, dass ich einen Fehler gemacht habe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s035",
+   "t": 492,
+   "speaker": "Cari",
+   "text": "Wie sieht es aus in Israel?"
+  },
+  {
+   "id": "s036",
+   "t": 493,
+   "speaker": "Person 19",
+   "text": "Ja, es gibt auch Regeln in Israel, aber es ist nicht so anstrengend. Ich glaube, das beste Beispiel ist Zeit, also Pünktlichkeit. Es gibt keine Idee von Pünktlichkeit. Wenn du dich mit deinen Freunden um acht triffst, bedeutet das vielleicht neun. Und hier bedeutet acht: acht.",
+   "flag": "unclear",
+   "note": "Learner German; partly unclear"
+  },
+  {
+   "id": "s037",
+   "t": 536,
+   "speaker": "Cari",
+   "text": "Und welche Regeln hast du schon in deinem Leben gebrochen?"
+  },
+  {
+   "id": "s038",
+   "t": 540,
+   "speaker": "Person 20",
+   "text": "Bei Rot über die Straße gehen."
+  },
+  {
+   "id": "s039",
+   "t": 543,
+   "speaker": "Person 21",
+   "text": "Ich bin schon einmal nach der Sperrstunde mit dem Fahrrad gefahren. Also, als man zum Beispiel nach neun nicht raus durfte, bin ich schon mal aus dem Haus gegangen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 554,
+   "speaker": "Cari",
+   "text": "Und wie fühlst du dich jetzt?"
+  },
+  {
+   "id": "s041",
+   "t": 556,
+   "speaker": "Person 21",
+   "text": "Ich habe kein schlechtes Gewissen, weil das ein Notfall war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 561,
+   "speaker": "Person 22",
+   "text": "Regeln, die ich gebrochen habe: auf jeden Fall Parken im Halteverbot. Und dann so Sachen wie, gar nicht absichtlich, aber mal einfach Schwarzfahren in der Bahn, so: vergessen, ein Ticket zu kaufen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 587,
+   "speaker": "Person 23",
+   "text": "Zum Beispiel eine rote Ampel in der Nähe von mir zu Hause, wo nachts kein Auto fährt. Jedes Mal, wenn ich um 23 Uhr nach Hause gehe, gehe ich über die rote Ampel, weil da kein Auto mehr fährt. Da ist auch seit zwei Stunden kein Auto mehr gefahren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 609,
+   "speaker": "Person 24",
+   "text": "Ich gehe zum Beispiel gerne über rote Ampeln. Aber ich glaube, zwei Drittel der Berliner machen das hier. Das ist ein klassischer Fall von: Gesetze als Empfehlung. Das ist typisch Berliner.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s045",
+   "t": 627,
+   "speaker": "Person 25",
+   "text": "Ja, entgegen der Fahrtrichtung bin ich gefahren, natürlich. Und bei Rot über die Ampel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 648,
+   "speaker": "Person 26",
+   "text": "Ich bin schon mal mit dem Fahrrad auf dem Fußgängerweg gefahren, zum Beispiel. Aber das war's, glaube ich, schon mit den Regeln.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 453,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:33–08:10) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 660,
+   "asr": "Comment request and membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (11:00–11:58) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Conversation between Cari and Janusch and street interviews in Berlin; captions partly garbled. Unclear passages reconstructed only where clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "jannes",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 82,
+   "asr": "im alter",
+   "edited": "im Alltag",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 82,
+   "asr": "in den niederländer irland",
+   "edited": "in den Niederlanden",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 124,
+   "asr": "riegelein",
+   "edited": "Regeln einen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 166,
+   "asr": "seiner knigge … dass es zu keinen lasten von außenständen geht",
+   "edited": "so ein Knigge … dass es nicht zulasten von Außenstehenden geht",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 191,
+   "asr": "ich finde es bekomme niemand so viele regen hat muss auch die soviel entscheidung treffe aber das ist nur die region folgen",
+   "edited": "Ich finde, wenn man so viele Regeln hat, muss man nicht so viele Entscheidungen treffen. Man muss nur den Regeln folgen.",
+   "reason": "ASR; learner German",
+   "confidence": "low"
+  },
+  {
+   "t": 238,
+   "asr": "was ich im training oder ich meine",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 246,
+   "asr": "dass männer kann der männer lieben dürfen",
+   "edited": "dass Männer keine Männer lieben dürfen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 253,
+   "asr": "ich denke über die regeln nach wie vor ist die folge auf jeden fall das muss ich selbst entscheiden",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 269,
+   "asr": "man darf sie aber auch nicht befolgen",
+   "edited": "man muss sie aber auch nicht immer befolgen",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 330,
+   "asr": "als ob ein ungelernter wollten was",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 369,
+   "asr": "angeschrieben schrien jemand besuchten ich dann zu belehren",
+   "edited": "angeschrien oder versucht, dich zu belehren",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 386,
+   "asr": "jeder ist für ein beispiel gut auch wenn es ein schlechtes ist",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 400,
+   "asr": "das glas ist grund komme aus grundlast",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 410,
+   "asr": "ja einfach so gestanden das auto war und ein fußgänger hattinger mahnt er",
+   "edited": "mit laufendem Motor stehen lassen. Und ein Fußgänger hat ihn ermahnt",
+   "reason": "ASR; context 'Umwelt'",
+   "confidence": "low"
+  },
+  {
+   "t": 440,
+   "asr": "ja einfach ein kulturschock und ich denke wenn alle leute ruhig sehen …",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 515,
+   "asr": "wie sieht es aus mit den kräutern ich denke die sind noch extreme … kollektive gedanke",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 572,
+   "asr": "sagen wir jetzt polizei offiziell alle haben aber inzwischen uns 95 tag in folge gibt es ein paar heiraten",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 635,
+   "asr": "im supermarkt gerne geklaut … mundraub",
+   "edited": "(omitted)",
+   "reason": "Theft reference omitted (content policy)",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich halten an",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to stick to, to obey",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Warum hältst du dich eigentlich nie an die Verkehrsregeln in Deutschland?",
+    "t": 1
+   },
+   "example_new": "Bitte halten Sie sich an die Regeln.",
+   "forms": "hält sich – hat sich gehalten"
+  },
+  {
+   "id": "v02",
+   "de": "Verkehrsregeln",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Verkehrsregeln",
+   "en": "traffic rules",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "an die Verkehrsregeln in Deutschland",
+    "t": 1
+   },
+   "example_new": "Kinder lernen die Verkehrsregeln in der Schule."
+  },
+  {
+   "id": "v03",
+   "de": "vernünftig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sensible, reasonable",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "nicht immer vernünftig ist",
+    "t": 6
+   },
+   "example_new": "Das ist eine vernünftige Idee."
+  },
+  {
+   "id": "v04",
+   "de": "der gesunde Menschenverstand",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "common sense",
+   "level": "expression",
+   "group": "Denken",
+   "example_video": {
+    "text": "von meinem gesunden Menschenverstand leiten",
+    "t": 6
+   },
+   "example_new": "Nutz deinen gesunden Menschenverstand!"
+  },
+  {
+   "id": "v05",
+   "de": "aufregen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to annoy, to upset",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Als Deutsche regt mich das ja total auf.",
+    "t": 19
+   },
+   "example_new": "Das regt mich auf!",
+   "forms": "regt auf – hat aufgeregt"
+  },
+  {
+   "id": "v06",
+   "de": "nachsagen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to say of sb., to attribute",
+   "level": "extra",
+   "group": "Klischees",
+   "example_video": {
+    "text": "Man sagt den Deutschen nach, dass sie Regeln mögen.",
+    "t": 49
+   },
+   "example_new": "Man sagt ihm nach, dass er geizig ist.",
+   "forms": "sagt nach – hat nachgesagt"
+  },
+  {
+   "id": "v07",
+   "de": "Bürokratie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "bureaucracy",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Bürokratie ist hier schon wichtig.",
+    "t": 54
+   },
+   "example_new": "Die Bürokratie in Deutschland ist kompliziert."
+  },
+  {
+   "id": "v08",
+   "de": "Empfehlung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Empfehlungen",
+   "en": "recommendation",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Die Deutschen mögen Regeln gerne als Empfehlung.",
+    "t": 59
+   },
+   "example_new": "Das ist nur eine Empfehlung.",
+   "note": "empfehlen"
+  },
+  {
+   "id": "v09",
+   "de": "Folge",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Folgen",
+   "en": "consequence",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Heißt aber nicht, dass es ohne Folgen ist.",
+    "t": 59
+   },
+   "example_new": "Das hat Folgen."
+  },
+  {
+   "id": "v10",
+   "de": "strikt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "strict",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "die Deutschen sind sehr strikt in Genauigkeiten",
+    "t": 59
+   },
+   "example_new": "Die Regeln sind sehr strikt."
+  },
+  {
+   "id": "v11",
+   "de": "Einstellung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Einstellungen",
+   "en": "attitude",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Wie ist deine Einstellung zu den Regeln im Alltag?",
+    "t": 80
+   },
+   "example_new": "Sie hat eine positive Einstellung."
+  },
+  {
+   "id": "v12",
+   "de": "sich verlassen auf",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to rely on",
+   "level": "core",
+   "group": "Vertrauen",
+   "example_video": {
+    "text": "dass man sich auf Regeln in Deutschland ziemlich gut verlassen kann",
+    "t": 83
+   },
+   "example_new": "Du kannst dich auf mich verlassen.",
+   "forms": "verlässt sich – hat sich verlassen"
+  },
+  {
+   "id": "v13",
+   "de": "einhalten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to keep, to observe",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "versuche ich schon irgendwie, die einzuhalten",
+    "t": 108
+   },
+   "example_new": "Wir halten die Frist ein.",
+   "forms": "hält ein – hat eingehalten"
+  },
+  {
+   "id": "v14",
+   "de": "sinnvoll",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sensible, meaningful",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "einfach weil ich das sehr sinnvoll finde",
+    "t": 108
+   },
+   "example_new": "Das ist eine sinnvolle Regel."
+  },
+  {
+   "id": "v15",
+   "de": "Rahmen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Rahmen",
+   "en": "framework",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "dass Regeln einen gewissen Rahmen geben",
+    "t": 125
+   },
+   "example_new": "Im Rahmen des Projekts reisen wir viel."
+  },
+  {
+   "id": "v16",
+   "de": "Spielraum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Spielräume",
+   "en": "leeway, scope",
+   "level": "extra",
+   "group": "Regeln",
+   "example_video": {
+    "text": "sofern sie genug Spielraum lassen",
+    "t": 125
+   },
+   "example_new": "Wir haben keinen Spielraum mehr."
+  },
+  {
+   "id": "v17",
+   "de": "einschränken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to restrict",
+   "level": "core",
+   "group": "Freiheit",
+   "example_video": {
+    "text": "Solange sie die Freiheit der Menschen oder des Einzelnen oder auch der Gruppe nicht einschränken",
+    "t": 125
+   },
+   "example_new": "Corona hat unser Leben eingeschränkt.",
+   "forms": "schränkt ein – hat eingeschränkt"
+  },
+  {
+   "id": "v18",
+   "de": "sich erwischen lassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get caught",
+   "level": "expression",
+   "group": "Regeln",
+   "example_video": {
+    "text": "man darf sich nur nicht dabei erwischen lassen",
+    "t": 160
+   },
+   "example_new": "Lass dich nicht erwischen!"
+  },
+  {
+   "id": "v19",
+   "de": "Sinn ergeben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make sense",
+   "level": "expression",
+   "group": "Denken",
+   "example_video": {
+    "text": "Regeln in Form von Gesetzen, die irgendwo Sinn ergeben",
+    "t": 218
+   },
+   "example_new": "Das ergibt keinen Sinn."
+  },
+  {
+   "id": "v20",
+   "de": "pauschal",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sweeping, across the board",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "Da kann man nicht pauschal sagen",
+    "t": 218
+   },
+   "example_new": "Das kann man nicht pauschal beantworten."
+  },
+  {
+   "id": "v21",
+   "de": "befolgen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to follow, to obey",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "man muss sie aber auch nicht immer befolgen",
+    "t": 268
+   },
+   "example_new": "Er befolgt alle Anweisungen.",
+   "forms": "befolgt – hat befolgt"
+  },
+  {
+   "id": "v22",
+   "de": "Allgemeinheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "general public",
+   "level": "extra",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass die Allgemeinheit auch den Regeln folgt",
+    "t": 274
+   },
+   "example_new": "Das dient der Allgemeinheit."
+  },
+  {
+   "id": "v23",
+   "de": "belehren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to lecture, to instruct",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dich zu berichtigen, zu belehren",
+    "t": 317
+   },
+   "example_new": "Ich lasse mich nicht belehren!",
+   "forms": "belehrt – hat belehrt"
+  },
+  {
+   "id": "v24",
+   "de": "Streitkultur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "culture of debate",
+   "level": "extra",
+   "group": "Kultur",
+   "example_video": {
+    "text": "weil unsere Diskussionskultur gerne eine Streitkultur ist",
+    "t": 337
+   },
+   "example_new": "Deutschland hat eine Streitkultur."
+  },
+  {
+   "id": "v25",
+   "de": "ermahnen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to admonish, to remind",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Und ein Fußgänger hat ihn ermahnt",
+    "t": 403
+   },
+   "example_new": "Die Lehrerin ermahnt die Kinder.",
+   "forms": "ermahnt – hat ermahnt"
+  },
+  {
+   "id": "v26",
+   "de": "einsehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to accept, to see (that one is wrong)",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Und dann sehe ich das auch ein",
+    "t": 423
+   },
+   "example_new": "Er sieht seinen Fehler ein.",
+   "forms": "sieht ein – hat eingesehen"
+  },
+  {
+   "id": "v27",
+   "de": "schlechtes Gewissen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "guilty conscience",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich habe kein schlechtes Gewissen",
+    "t": 556
+   },
+   "example_new": "Ich habe ein schlechtes Gewissen."
+  },
+  {
+   "id": "v28",
+   "de": "Halteverbot",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Halteverbote",
+   "en": "no-stopping zone",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Parken im Halteverbot",
+    "t": 561
+   },
+   "example_new": "Im Halteverbot darf man nicht parken."
+  }
+ ],
+ "vocab_map": {
+  "title": "Warum Deutsche Regeln lieben",
+  "groups": [
+   {
+    "label": "Regeln",
+    "items": [
+     "sich halten an",
+     "die Empfehlung",
+     "die Folge",
+     "strikt",
+     "einhalten",
+     "der Rahmen",
+     "der Spielraum",
+     "sich erwischen lassen",
+     "befolgen"
+    ]
+   },
+   {
+    "label": "Verkehr",
+    "items": [
+     "die Verkehrsregeln",
+     "das Halteverbot"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "vernünftig",
+     "sinnvoll"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "der gesunde Menschenverstand",
+     "die Einstellung",
+     "Sinn ergeben",
+     "pauschal",
+     "einsehen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "aufregen",
+     "schlechtes Gewissen"
+    ]
+   },
+   {
+    "label": "Klischees",
+    "items": [
+     "nachsagen"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Bürokratie",
+     "die Allgemeinheit"
+    ]
+   },
+   {
+    "label": "Vertrauen",
+    "items": [
+     "sich verlassen auf"
+    ]
+   },
+   {
+    "label": "Freiheit",
+    "items": [
+     "einschränken"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "belehren",
+     "ermahnen"
+    ]
+   },
+   {
+    "label": "Kultur",
+    "items": [
+     "die Streitkultur"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Selbstkritik und Rat: müsste, sollte, könnte",
+   "title_en": "sollte, müsste",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 7)",
+   "explanation": "The Konjunktiv II of modal verbs softens obligations and gives advice: ich müsste (I really ought to), man sollte (one should), du könntest (you could). Ich müsste mehr Sport machen sounds like self-criticism – I know I should, but I don't. Man sollte … is a polite general recommendation. sollte = recommendation; müsste = feeling of obligation (hypothetical).",
+   "table": {
+    "head": [
+     "Modalverb",
+     "Konjunktiv II",
+     "Funktion",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "müssen",
+      "müsste",
+      "Selbstkritik / starke Empfehlung",
+      "Ich müsste weniger Alkohol trinken."
+     ],
+     [
+      "sollen",
+      "sollte",
+      "Rat, Empfehlung",
+      "Man sollte Zeit einplanen."
+     ],
+     [
+      "können",
+      "könnte",
+      "Vorschlag, Möglichkeit",
+      "Du könntest meditieren."
+     ],
+     [
+      "dürfen",
+      "dürfte",
+      "Vermutung (höflich)",
+      "Das dürfte gehen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Man sollte sich an die Regeln halten.",
+    "Du solltest nicht bei Rot gehen.",
+    "Man müsste mehr Radwege bauen."
+   ],
+   "pitfall": "No umlaut in sollte and wollte: man sollte (not: *söllte*). müsste, könnte, dürfte have an umlaut.",
+   "quick_check": [
+    {
+     "q": "Ich ___ mehr Wasser trinken. (müssen, Selbstkritik)",
+     "a": "müsste"
+    },
+    {
+     "q": "Du ___ dich ausruhen. (sollen, Rat)",
+     "a": "solltest"
+    },
+    {
+     "q": "Wir ___ ins Kino gehen. (können, Vorschlag)",
+     "a": "könnten"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "wo man sich dran halten sollte, es aber vielleicht auch nicht immer unbedingt tut",
+     "t": 218
+    },
+    {
+     "text": "er müsste sich auch darum kümmern, dass die Allgemeinheit auch den Regeln folgt",
+     "t": 274
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Verben mit Präposition und da-Wörter",
+   "title_en": "daran, darum, darauf + dass",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "Many verbs need a fixed preposition: nachdenken über + Akk., denken an + Akk., sich entscheiden für + Akk., helfen bei + Dat. When you refer to a thing or an idea (not a person), replace the preposition + it with da(r)- + preposition: darüber, daran, dafür, dabei. In speech, daran is often shortened to dran. sich halten an → daran; sich kümmern um → darum; hinweisen auf → darauf + dass-Satz.",
+   "table": {
+    "head": [
+     "Verb + Präposition",
+     "da-Wort",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "nachdenken über",
+      "darüber",
+      "Hast du schon mal darüber nachgedacht?"
+     ],
+     [
+      "denken an",
+      "daran / dran",
+      "Da habe ich nicht dran gedacht."
+     ],
+     [
+      "filmen bei",
+      "dabei",
+      "Er filmt mich dabei."
+     ],
+     [
+      "Geld ausgeben für",
+      "dafür / wofür",
+      "Wofür geben wir das Geld aus?"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich halte mich daran.",
+    "Kümmer dich darum!",
+    "Er hat mich darauf hingewiesen, dass es rot ist."
+   ],
+   "pitfall": "For people, keep the preposition + pronoun: Ich denke an dich (not: *daran*). Before a vowel use dar-: darüber, daran, darauf.",
+   "quick_check": [
+    {
+     "q": "Hast du ___ nachgedacht? (über das Angebot)",
+     "a": "darüber"
+    },
+    {
+     "q": "___ gibst du so viel Geld aus? (Frage)",
+     "a": "Wofür"
+    },
+    {
+     "q": "Ich denke oft an meine Oma. → Ich denke oft an ___.",
+     "a": "sie"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "und versuche, mich daran zu halten",
+     "t": 108
+    },
+    {
+     "text": "er müsste sich auch darum kümmern, dass die Allgemeinheit auch den Regeln folgt",
+     "t": 274
+    },
+    {
+     "text": "dass Leute euch manchmal ganz öffentlich darauf hinweisen, dass ihr etwas falsch macht",
+     "t": 293
+    }
+   ]
+  },
+  {
+   "title_de": "Meinungen relativieren und Vorurteile vermeiden",
+   "title_en": "Man sagt den Deutschen nach, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 77)",
+   "explanation": "Generalisations ('Die Deutschen sind …', 'Die Amerikaner sind …') easily become stereotypes. German has many ways to soften or qualify: Ich habe das Gefühl, dass … / Habe ich das Gefühl. – Vielleicht, eher, oft, meistens. – Nicht alle … / Es gibt solche und solche. – Das ist schwierig zu sagen. – Ich achte eher auf die Gemeinsamkeiten. – Ich würde (dann doch) sagen, dass … Reporting what people say: Man sagt (jemandem) nach, dass …; Es heißt, …",
+   "table": {
+    "head": [
+     "pauschal",
+     "relativiert"
+    ],
+    "rows": [
+     [
+      "Die Deutschen sind verbissen.",
+      "Deutsche sind oft ein bisschen verbissen, habe ich das Gefühl."
+     ],
+     [
+      "Amerikaner essen schlecht.",
+      "In den USA gibt es vielleicht mehr Fast Food."
+     ],
+     [
+      "Alle Deutschen haben Vorurteile.",
+      "Nicht alle Deutschen haben Vorurteile."
+     ],
+     [
+      "Das ist so.",
+      "Das ist schwierig zu sagen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Man sagt, die Deutschen seien pünktlich.",
+    "Man sagt den Italienern nach, dass sie gut kochen.",
+    "Es heißt, Berliner gehen gern bei Rot."
+   ],
+   "pitfall": "Words like oft, eher, vielleicht, meistens and 'habe ich das Gefühl' make a generalisation sound fairer.",
+   "quick_check": [
+    {
+     "q": "Deutsche sind ___ pünktlich. (often)",
+     "a": "oft"
+    },
+    {
+     "q": "___ alle Amerikaner essen Fast Food.",
+     "a": "Nicht"
+    },
+    {
+     "q": "Das ist schwierig zu ___.",
+     "a": "sagen"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Man sagt den Deutschen nach, dass sie Regeln mögen.",
+     "t": 49
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Das R am Wortende",
+  "explanation": "At the end of a word and in -er the r is vocalised to a short [ɐ]: Lehrer [ˈleːrɐ], besser, mehr. A consonantal r is in the throat: Reise, Straße.",
+  "items": [
+   {
+    "de": "die Regel",
+    "note": "consonantal R"
+   },
+   {
+    "de": "der Fahrer",
+    "note": "FAH-ra"
+   },
+   {
+    "de": "über Rot",
+    "note": "R at the start"
+   },
+   {
+    "de": "vernünftig",
+    "note": "vocalised r"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "An der Ampel",
+   "context": "Ein Tourist und eine Berlinerin. / A tourist and a Berliner.",
+   "lines": [
+    {
+     "speaker": "Frau Schulz",
+     "text": "Entschuldigung, es ist rot!"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Oh, sorry. Aber es kommt doch gar kein Auto."
+    },
+    {
+     "speaker": "Frau Schulz",
+     "text": "Ja, aber da drüben steht ein Kind. Man sollte ein gutes Beispiel sein."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Stimmt, das sehe ich ein. Ich warte."
+    }
+   ]
+  },
+  {
+   "title": "Regeln im Wohnheim",
+   "context": "Neue Mitbewohner. / New flatmates in a dorm.",
+   "lines": [
+    {
+     "speaker": "Emma",
+     "text": "Hier gibt es viele Regeln: Ruhe ab 22 Uhr, Müll trennen, Küche sauber machen."
+    },
+    {
+     "speaker": "Kenji",
+     "text": "Puh! Muss man sich wirklich an alle halten?"
+    },
+    {
+     "speaker": "Emma",
+     "text": "Die meisten sind sinnvoll. Und der Hausmeister kümmert sich darum, dass alle sie einhalten."
+    },
+    {
+     "speaker": "Kenji",
+     "text": "Okay, dann halte ich mich lieber daran."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "sich halten an",
+     "to stick to"
+    ],
+    [
+     "Verkehrsregeln",
+     "traffic rules"
+    ],
+    [
+     "vernünftig",
+     "sensible"
+    ],
+    [
+     "der gesunde Menschenverstand",
+     "common sense"
+    ],
+    [
+     "aufregen",
+     "to annoy"
+    ],
+    [
+     "nachsagen",
+     "to say of sb."
+    ],
+    [
+     "Bürokratie",
+     "bureaucracy"
+    ],
+    [
+     "Empfehlung",
+     "recommendation"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „strikt“ in diesem Satz? „die Deutschen sind sehr strikt in Genauigkeiten“",
+     "options": [
+      "to admonish, to remind",
+      "culture of debate",
+      "strict"
+     ],
+     "answer": 2,
+     "explain": "strict",
+     "t": 59
+    },
+    {
+     "q": "Was bedeutet „Einstellung“ in diesem Satz? „Wie ist deine Einstellung zu den Regeln im Alltag?“",
+     "options": [
+      "to annoy, to upset",
+      "general public",
+      "attitude"
+     ],
+     "answer": 2,
+     "explain": "attitude",
+     "t": 80
+    },
+    {
+     "q": "Was bedeutet „sich verlassen auf“ in diesem Satz? „dass man sich auf Regeln in Deutschland ziemlich gut verlassen kann“",
+     "options": [
+      "to rely on",
+      "common sense",
+      "culture of debate"
+     ],
+     "answer": 0,
+     "explain": "to rely on",
+     "t": 83
+    },
+    {
+     "q": "Was bedeutet „einhalten“ in diesem Satz? „versuche ich schon irgendwie, die einzuhalten“",
+     "options": [
+      "to keep, to observe",
+      "to say of sb., to attribute",
+      "to follow, to obey"
+     ],
+     "answer": 0,
+     "explain": "to keep, to observe",
+     "t": 108
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Cari regt sich auf, wenn Janusch über Rot fährt.",
+     "answer": true,
+     "explain": "„Als Deutsche regt mich das ja total auf.“",
+     "t": 19
+    },
+    {
+     "q": "Laut Cari haben Deutsche viel mehr Regeln als andere Länder.",
+     "answer": false,
+     "explain": "„… gar nicht so viel mehr Regeln …“",
+     "t": 274
+    },
+    {
+     "q": "Person 18 schämt sich, wenn ein Kind sieht, dass sie bei Rot geht.",
+     "answer": true,
+     "explain": "„… dann schäme ich mich …“",
+     "t": 423
+    },
+    {
+     "q": "Person 22 ist absichtlich schwarzgefahren.",
+     "answer": false,
+     "explain": "„… gar nicht absichtlich …“",
+     "t": 561
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "an die ___ in Deutschland",
+     "answers": [
+      "Verkehrsregeln"
+     ],
+     "explain": "Verkehrsregeln – traffic rules",
+     "t": 1
+    },
+    {
+     "q": "nicht immer ___ ist",
+     "answers": [
+      "vernünftig"
+     ],
+     "explain": "vernünftig – sensible, reasonable",
+     "t": 6
+    },
+    {
+     "q": "___ ist hier schon wichtig.",
+     "answers": [
+      "Bürokratie"
+     ],
+     "explain": "Bürokratie – bureaucracy",
+     "t": 54
+    },
+    {
+     "q": "Die Deutschen mögen Regeln gerne als ___.",
+     "answers": [
+      "Empfehlung"
+     ],
+     "explain": "Empfehlung – recommendation",
+     "t": 59
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Heißt aber nicht, dass es ohne ___ ist.",
+     "answers": [
+      "Folgen"
+     ],
+     "explain": "Folge – consequence",
+     "t": 59
+    },
+    {
+     "q": "die Deutschen sind sehr ___ in Genauigkeiten",
+     "answers": [
+      "strikt"
+     ],
+     "explain": "strikt – strict",
+     "t": 59
+    },
+    {
+     "q": "Wie ist deine ___ zu den Regeln im Alltag?",
+     "answers": [
+      "Einstellung"
+     ],
+     "explain": "Einstellung – attitude",
+     "t": 80
+    },
+    {
+     "q": "einfach weil ich das sehr ___ finde",
+     "answers": [
+      "sinnvoll"
+     ],
+     "explain": "sinnvoll – sensible, meaningful",
+     "t": 108
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Sie hat eine positive ___. (Einstellung)",
+     "answers": [
+      "Einstellung"
+     ],
+     "explain": "Einstellung – attitude"
+    },
+    {
+     "q": "Das ist eine ___ Regel. (sinnvoll)",
+     "answers": [
+      "sinnvolle"
+     ],
+     "explain": "sinnvoll – sensible, meaningful"
+    },
+    {
+     "q": "Im ___ des Projekts reisen wir viel. (Rahmen)",
+     "answers": [
+      "Rahmen"
+     ],
+     "explain": "Rahmen – framework"
+    },
+    {
+     "q": "Wir haben keinen ___ mehr. (Spielraum)",
+     "answers": [
+      "Spielraum"
+     ],
+     "explain": "Spielraum – leeway, scope"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Man muss",
+      "Regeln folgen.",
+      "nur den"
+     ],
+     "answer": "Man muss nur den Regeln folgen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "in Israel?",
+      "Wie sieht",
+      "es aus"
+     ],
+     "answer": "Wie sieht es aus in Israel?",
+     "alt": []
+    },
+    {
+     "words": [
+      "Als Deutsche",
+      "das ja",
+      "total auf.",
+      "regt mich"
+     ],
+     "answer": "Als Deutsche regt mich das ja total auf.",
+     "alt": []
+    },
+    {
+     "words": [
+      "darüber werden",
+      "heute sprechen.",
+      "Und genau",
+      "wir"
+     ],
+     "answer": "Und genau darüber werden wir heute sprechen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Im ___ darf man nicht parken.",
+     "options": [
+      "gesunde",
+      "Bürokratie",
+      "Halteverbot"
+     ],
+     "answer": 2,
+     "explain": "Halteverbot – no-stopping zone"
+    },
+    {
+     "q": "Die Lehrerin ___ die Kinder.",
+     "options": [
+      "ermahnt",
+      "Allgemeinheit",
+      "befolgen"
+     ],
+     "answer": 0,
+     "explain": "ermahnen – to admonish, to remind"
+    },
+    {
+     "q": "Deutschland hat eine ___.",
+     "options": [
+      "Streitkultur",
+      "Spielraum",
+      "Einstellung"
+     ],
+     "answer": 0,
+     "explain": "Streitkultur – culture of debate"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Mögen Sie Regeln? Welche Regeln finden Sie sinnvoll, welche nicht? Welche Regel haben Sie schon gebrochen? Schreiben Sie einen Kommentar (60–80 Wörter).",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Warum Deutsche Regeln lieben"
+    }
+   ],
+   "model": "Ich finde Regeln grundsätzlich sinnvoll, weil sie Sicherheit und Orientierung geben. Besonders im Straßenverkehr halte ich mich daran, denn in meiner Stadt fahren viele Autos sehr schnell. Manche Regeln finde ich aber übertrieben, zum Beispiel, dass man nachts um drei an einer leeren Kreuzung warten soll. Ehrlich gesagt bin ich schon oft bei Rot über die Straße gegangen. Wenn Kinder in der Nähe sind, warte ich aber immer und bin ein gutes Beispiel."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Diskussion: Welche Regeln sind wichtig, welche überflüssig? Jede Person bringt zwei Beispiele aus Deutschland oder dem eigenen Land mit.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich halte mich daran, weil …",
+   "Man sollte …",
+   "Diese Regel ergibt keinen Sinn, weil …",
+   "Man sagt den Deutschen nach, dass …",
+   "Ich habe schon mal … und hatte (k)ein schlechtes Gewissen."
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to stick to, to obey“ auf Deutsch?",
+    "a": "sich halten an"
+   },
+   {
+    "q": "Wie sagt man „traffic rules“ auf Deutsch?",
+    "a": "Verkehrsregeln"
+   },
+   {
+    "q": "Wie sagt man „sensible, reasonable“ auf Deutsch?",
+    "a": "vernünftig"
+   },
+   {
+    "q": "Wie sagt man „common sense“ auf Deutsch?",
+    "a": "der gesunde Menschenverstand"
+   },
+   {
+    "q": "Wie sagt man „to annoy, to upset“ auf Deutsch?",
+    "a": "aufregen"
+   },
+   {
+    "q": "Wie sagt man „bureaucracy“ auf Deutsch?",
+    "a": "Bürokratie"
+   }
+  ],
+  "can_do": [
+   "I can talk about rules and laws.",
+   "I give advice with sollte and müsste.",
+   "I use prepositional verbs with da-words.",
+   "I understand why Germans point out rules to others."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Halten Sie sich immer an Regeln?",
+   "Welche Regel ergibt für Sie keinen Sinn?",
+   "Hat Sie schon mal jemand auf einen Fehler hingewiesen?",
+   "Wie ist das in Ihrem Land?"
+  ]
+ },
+ "culture_note": {
+  "title": "Ordnung muss sein – und Zivilcourage",
+  "text": "'Ordnung muss sein' is a well-known German saying, and many Germans feel responsible for the community following the rules – which is why strangers may tell you to stop on red, separate your rubbish correctly or stay off the cycle path. For many foreigners this feels rude, but it is usually meant as social responsibility. Crossing on red is an administrative offence that can cost 5–10 euros for pedestrians; many people wait anyway, especially when children are watching, to set a good example. At the same time, Berliners are known for treating some rules 'as recommendations'."
+ }
+}
