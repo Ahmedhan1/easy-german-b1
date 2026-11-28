@@ -8343,5 +8343,60 @@
    }
   ],
   "first_ep": 164
+ },
+ "vor_nachteile_meinung": {
+  "title_de": "Vor- und Nachteile nennen",
+  "title_en": "Naming advantages and disadvantages",
+  "level_note": null,
+  "explanation": "To discuss pros and cons: Ein großer Vorteil ist, dass … / Der größte Vorteil für mich ist … / Ein Nachteil ist, dass … / Auf der einen Seite …, auf der anderen Seite … / Man kann sich über … streiten, aber im Grunde genommen … / Ich sehe … positiv / kritisch.",
+  "table": {
+   "head": [
+    "Funktion",
+    "Redemittel"
+   ],
+   "rows": [
+    [
+     "Vorteil",
+     "Ein großer Vorteil ist, dass man frei reisen kann."
+    ],
+    [
+     "Nachteil",
+     "Ein Nachteil ist die Bürokratie."
+    ],
+    [
+     "abwägen",
+     "Auf der einen Seite …, auf der anderen Seite …"
+    ],
+    [
+     "einschränken",
+     "Über … kann man sich streiten, aber im Grunde genommen …"
+    ],
+    [
+     "Bewertung",
+     "Ich sehe die EU (total) positiv / eher kritisch."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ein großer Vorteil ist, dass man ohne Pass reisen kann.",
+   "Auf der anderen Seite ist die EU sehr bürokratisch.",
+   "Im Grunde genommen finde ich die Idee gut."
+  ],
+  "pitfall": "Use 'dass' after 'Vorteil/Nachteil ist' + verb at the end, or a noun: Der Vorteil ist die Freiheit.",
+  "quick_check": [
+   {
+    "q": "Einen Vorteil nennen?",
+    "a": "Ein großer Vorteil ist, dass …"
+   },
+   {
+    "q": "Zwei Seiten zeigen?",
+    "a": "Auf der einen Seite …, auf der anderen Seite …"
+   },
+   {
+    "q": "„basically“ auf Deutsch?",
+    "a": "im Grunde genommen"
+   }
+  ],
+  "first_ep": 166
  }
 }
