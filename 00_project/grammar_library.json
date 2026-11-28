@@ -8110,5 +8110,61 @@
    }
   ],
   "first_ep": 157
+ },
+ "sodass_folge": {
+  "title_de": "Folgen ausdrücken: sodass",
+  "title_en": "Expressing results: sodass",
+  "level_note": null,
+  "explanation": "sodass (also: so dass) introduces a subordinate clause with an expected result or consequence; the verb goes to the end. Compare: sodass = expected consequence; trotzdem / obwohl = unexpected consequence. Another variant: so + adjective + dass (Die Gitarre war so teuer, dass ich kein Geld mehr habe).",
+  "table": {
+   "head": [
+    "Wort",
+    "Art",
+    "Folge"
+   ],
+   "rows": [
+    [
+     "sodass",
+     "Konjunktion (Verb am Ende)",
+     "erwartet"
+    ],
+    [
+     "so … dass",
+     "Konjunktion (Verb am Ende)",
+     "erwartet, Intensität"
+    ],
+    [
+     "trotzdem",
+     "Adverb (Verb Pos. 2)",
+     "unerwartet"
+    ],
+    [
+     "obwohl",
+     "Konjunktion (Verb am Ende)",
+     "unerwartet (Ausgangslage)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Es hat geregnet, sodass das Spiel ausgefallen ist.",
+   "Ich übe jeden Tag, sodass ich schnell besser werde.",
+   "Er war so müde, dass er sofort eingeschlafen ist."
+  ],
+  "pitfall": "Don't confuse sodass (result) with damit (purpose: so that someone can …).",
+  "quick_check": [
+   {
+    "q": "Ich habe verschlafen, … ich zu spät komme.",
+    "a": "sodass"
+   },
+   {
+    "q": "Ich bin krank. … gehe ich zur Arbeit.",
+    "a": "Trotzdem"
+   },
+   {
+    "q": "… ich krank bin, gehe ich zur Arbeit.",
+    "a": "Obwohl"
+   }
+  ],
+  "first_ep": 158
  }
 }
