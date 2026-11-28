@@ -5414,5 +5414,61 @@
    }
   ],
   "first_ep": 74
+ },
+ "sprachen_beschreiben": {
+  "title_de": "Über Sprachkenntnisse sprechen",
+  "title_en": "Talking about language skills",
+  "level_note": null,
+  "explanation": "Levels: fließend / perfekt sprechen, gut / einigermaßen können, ein paar Brocken können, ein bisschen verstehen, nichts mehr können. Verbs: eine Sprache lernen, sprechen, können (Ich kann Englisch), verstehen, auffrischen, verlernen (es ist verloren gegangen). Languages are written with a capital letter as nouns: Ich lerne Schwedisch. Auf Englisch. – but lower case as adjectives: französisches Radio.",
+  "table": {
+   "head": [
+    "Niveau",
+    "Ausdruck",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sehr gut",
+     "fließend sprechen",
+     "Sie spricht fließend Spanisch."
+    ],
+    [
+     "gut / mittel",
+     "einigermaßen können",
+     "Ich kann einigermaßen Englisch."
+    ],
+    [
+     "wenig",
+     "ein paar Brocken",
+     "Ich kann ein paar Brocken Kiswahili."
+    ],
+    [
+     "vergessen",
+     "verloren gegangen / verlernt",
+     "Mein Spanisch ist verloren gegangen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich spreche fließend Arabisch und ein bisschen Deutsch.",
+   "Mein Französisch muss ich auffrischen.",
+   "Auf Italienisch kann ich nur Essen bestellen."
+  ],
+  "pitfall": "Ich kann Deutsch (= I know German) – no article, no verb 'sprechen' needed. Ich spreche gut Deutsch / Ich spreche Deutsch gut.",
+  "quick_check": [
+   {
+    "q": "Sie spricht ___ Französisch. (sehr gut)",
+    "a": "fließend"
+   },
+   {
+    "q": "Ich kann ein paar ___ Russisch.",
+    "a": "Brocken"
+   },
+   {
+    "q": "Mein Englisch muss ich ___. (refresh)",
+    "a": "auffrischen"
+   }
+  ],
+  "first_ep": 75
  }
 }
