@@ -1,0 +1,1800 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 205,
+ "video_id": "tjHVSxXGfbU",
+ "video_title": "Do Germans Make Music? | Easy German",
+ "duration_s": 849,
+ "title_de": "Spielst du ein Instrument?",
+ "title_en": "Do Germans make music?",
+ "hook": "Piano at six, guitar at fifty, drums with grandpa, singing in the shower and in church: Janusch looks for musicians in Berlin and asks how they started, how they write songs and what music means to them.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über Instrumente und Musikstile.",
+   "en": "I talk about instruments and music styles."
+  },
+  {
+   "de": "Ich erzähle, wie und wann ich angefangen habe.",
+   "en": "I tell how and when I started."
+  },
+  {
+   "de": "Ich beschreibe, was Musik für mich bedeutet.",
+   "en": "I describe what music means to me."
+  },
+  {
+   "de": "Ich benutze als, seitdem und wenn.",
+   "en": "I use als, seitdem and wenn."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "erzählen",
+   "beschreiben",
+   "Gefühle ausdrücken"
+  ],
+  "wortschatz": [
+   "Musik",
+   "Gefühle",
+   "Lernen"
+  ],
+  "grammatik": [
+   "Relativsätze mit Präposition",
+   "Temporale Konjunktionen: bevor, nachdem, während, seitdem, sobald"
+  ],
+  "aussprache": [
+   "z und tz = [ts]"
+  ],
+  "landeskunde": "Musikland Deutschland",
+  "film": "Do Germans Make Music?"
+ },
+ "meet_episode": {
+  "intro": "Janusch, a guitarist himself, asks people in Berlin whether they play an instrument or sing.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Do you play an instrument?",
+   "When did you start making music?",
+   "What does music mean to you?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "When did one woman start the guitar?",
+     "options": [
+      "At 50",
+      "At 6",
+      "At 12"
+     ],
+     "answer": 0,
+     "t": 76
+    },
+    {
+     "q": "Who teaches the young drummer?",
+     "options": [
+      "His grandpa",
+      "His mother",
+      "A school teacher"
+     ],
+     "answer": 0,
+     "t": 155
+    },
+    {
+     "q": "How did one mother start the piano?",
+     "options": [
+      "Through her daughter",
+      "At school",
+      "From YouTube"
+     ],
+     "answer": 0,
+     "t": 179
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why don't one woman's song lyrics use English?",
+     "options": [
+      "She expresses herself best in German",
+      "She can't speak English",
+      "Her fans want German"
+     ],
+     "answer": 0,
+     "t": 240
+    },
+    {
+     "q": "Why doesn't one woman play piano in Berlin?",
+     "options": [
+      "Her room is too small",
+      "No time",
+      "She sold it"
+     ],
+     "answer": 0,
+     "t": 263
+    },
+    {
+     "q": "Where does the singing teacher sing mainly?",
+     "options": [
+      "In church",
+      "In bars",
+      "In the opera"
+     ],
+     "answer": 0,
+     "t": 617
+    },
+    {
+     "q": "Why can't the left-hander improvise much?",
+     "options": [
+      "He plays a right-handed guitar",
+      "He has no time",
+      "He hates jazz"
+     ],
+     "answer": 0,
+     "t": 635
+    },
+    {
+     "q": "Why is drumming important for one boy?",
+     "options": [
+      "To work off stress",
+      "To get famous",
+      "For school"
+     ],
+     "answer": 0,
+     "t": 787
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 4,
+   "speaker": "Cari",
+   "text": "Janusch, wie lange spielst du schon Gitarre?"
+  },
+  {
+   "id": "s002",
+   "t": 7,
+   "speaker": "Janusch",
+   "text": "Jahrzehnte."
+  },
+  {
+   "id": "s003",
+   "t": 8,
+   "speaker": "Cari",
+   "text": "Mal schauen, ob es hier in Berlin noch andere Musikerinnen und Musiker gibt, mit denen du vielleicht eine Band gründen kannst. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 18,
+   "speaker": "Janusch",
+   "text": "Spielst du ein Instrument?"
+  },
+  {
+   "id": "s005",
+   "t": 19,
+   "speaker": "Passant/in",
+   "text": "Ja. Ich spiele Klavier."
+  },
+  {
+   "id": "s006",
+   "t": 24,
+   "speaker": "Janusch",
+   "text": "Und wann hast du angefangen?"
+  },
+  {
+   "id": "s007",
+   "t": 26,
+   "speaker": "Passant/in",
+   "text": "Mit sechs Jahren."
+  },
+  {
+   "id": "s008",
+   "t": 32,
+   "speaker": "Passant/in",
+   "text": "Ich spiele Flöte und Klavier."
+  },
+  {
+   "id": "s009",
+   "t": 36,
+   "speaker": "Passant/in",
+   "text": "Leider keins."
+  },
+  {
+   "id": "s010",
+   "t": 46,
+   "speaker": "Passant/in",
+   "text": "Ich habe Fußball gespielt und Tischtennis."
+  },
+  {
+   "id": "s011",
+   "t": 50,
+   "speaker": "Passant/in",
+   "text": "Ursprünglich Bass, und dann habe ich mir Gitarre, Klavier und ein bisschen Schlagzeug selbst beigebracht."
+  },
+  {
+   "id": "s012",
+   "t": 56,
+   "speaker": "Janusch",
+   "text": "Das heißt, du produzierst jetzt Musik."
+  },
+  {
+   "id": "s013",
+   "t": 61,
+   "speaker": "Passant/in",
+   "text": "Mittlerweile produziere ich ein bisschen, noch nicht so lange."
+  },
+  {
+   "id": "s014",
+   "t": 64,
+   "speaker": "Passant/in",
+   "text": "Ich habe vor knapp zwei Jahren mit dem Klavierspielen angefangen, und ich bin immer noch dabei. Es ist für mich ein bisschen schwer, das in meinem Alter zu lernen, aber ich finde es wunderbar."
+  },
+  {
+   "id": "s015",
+   "t": 76,
+   "speaker": "Passant/in",
+   "text": "Ich habe mit 50 angefangen, Gitarre zu spielen. Und ich bin jetzt ziemlich gut. Ich schreibe meine eigenen Songs."
+  },
+  {
+   "id": "s016",
+   "t": 88,
+   "speaker": "Passant/in",
+   "text": "Ich spiele seit zehn Jahren Gitarre, aber nicht mehr im Unterricht, sondern mittlerweile nur noch, wenn ich Spaß daran habe. Singen tue ich nicht so gut, aber trotzdem gerne, zum Beispiel mit Leuten auf einem Geburtstag. Als Kind habe ich mal Schlagzeug gespielt, nicht so lange. Ich bin eher auf der sportlichen Seite als auf der musikalischen."
+  },
+  {
+   "id": "s017",
+   "t": 122,
+   "speaker": "Passant/in",
+   "text": "Ich mache leider nicht mehr Musik. Bis vor etwa fünf Jahren habe ich sogar Musik im Nebenfach studiert, klassisch und ein bisschen Jazz. Ich habe Geige gelernt."
+  },
+  {
+   "id": "s018",
+   "t": 141,
+   "speaker": "Passant/in",
+   "text": "Ich spiele Schlagzeug. Ich fand es schon immer ein ganz tolles Instrument. Ich habe schon mit 16 angefangen, Schlagzeug zu spielen."
+  },
+  {
+   "id": "s019",
+   "t": 150,
+   "speaker": "Janusch",
+   "text": "Oh, toll. Ich liebe Schlagzeug."
+  },
+  {
+   "id": "s020",
+   "t": 155,
+   "speaker": "Passant/in",
+   "text": "Mein Opa ist Schlagzeuglehrer. Und durch einen Film über eine Rockband bin ich da reingekommen. Mein Opa wohnt nur eine halbe Stunde von uns entfernt, dann fahren wir immer hin, und ich übe mit ihm."
+  },
+  {
+   "id": "s021",
+   "t": 179,
+   "speaker": "Passant/in",
+   "text": "Ich spiele Klavier. Es hat über meine Tochter angefangen. Sie hat vor zwei Jahren gesagt, sie möchte Klavier lernen. Und dann habe ich gesagt: Das wollte ich doch eigentlich auch schon immer mal machen."
+  },
+  {
+   "id": "s022",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "Ich spiele kein Instrument, aber ich singe schon immer. Ich schreibe selbst Lieder und habe einen Kumpel, der DJ ist. Wir machen manchmal zusammen Musik. Ich singe auch zu Hause unter der Dusche, und ich hatte auch schon Auftritte.",
+   "flag": "unclear",
+   "note": "Place omitted"
+  },
+  {
+   "id": "s023",
+   "t": 213,
+   "speaker": "Passant/in",
+   "text": "Ich spiele mehrere Instrumente: Gitarre, Schlagzeug und ein bisschen Keyboard. Als ich zwölf war, habe ich eine Gitarre geschenkt bekommen, und seitdem spiele ich Gitarre."
+  },
+  {
+   "id": "s024",
+   "t": 231,
+   "speaker": "Passant/in",
+   "text": "Ich spiele Gitarre und Mundharmonika, und ich singe."
+  },
+  {
+   "id": "s025",
+   "t": 236,
+   "speaker": "Janusch",
+   "text": "Das heißt, du bist ein ausgewachsener Musiker."
+  },
+  {
+   "id": "s026",
+   "t": 240,
+   "speaker": "Passant/in",
+   "text": "Würde ich nicht sagen. Ich mache das so nebenher. Es macht mir unheimlich Spaß, vor allem Texte zu schreiben. Die Texte, die ich schreibe, sind auf Deutsch, weil ich mich damit am besten ausdrücken kann. Und es ist auch so ein bisschen Loslassen."
+  },
+  {
+   "id": "s027",
+   "t": 263,
+   "speaker": "Passant/in",
+   "text": "Ich habe mit fünf, sechs angefangen und hatte Unterricht bis 19, also bis zum Ende des Gymnasiums. Und seitdem ich in Berlin wohne, habe ich kein Klavier mehr. Mein Zimmer ist zu klein für ein Klavier.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 284,
+   "speaker": "Janusch",
+   "text": "Ich habe gehört, du spielst Saxofon. Wie lange schon?"
+  },
+  {
+   "id": "s029",
+   "t": 290,
+   "speaker": "Passant/in",
+   "text": "Ein Jahr."
+  },
+  {
+   "id": "s030",
+   "t": 292,
+   "speaker": "Janusch",
+   "text": "Und welche Musik spielst du mit deinem Saxofon?"
+  },
+  {
+   "id": "s031",
+   "t": 296,
+   "speaker": "Passant/in",
+   "text": "Unterschiedliche, zum Beispiel Lieder mit viel Rhythmus.",
+   "flag": "unclear",
+   "note": "Song titles unclear; omitted"
+  },
+  {
+   "id": "s032",
+   "t": 307,
+   "speaker": "Janusch",
+   "text": "Und macht es dir Spaß, Saxofon zu spielen?"
+  },
+  {
+   "id": "s033",
+   "t": 310,
+   "speaker": "Passant/in",
+   "text": "Ja!"
+  },
+  {
+   "id": "s034",
+   "t": 414,
+   "speaker": "Janusch",
+   "text": "Welche Art von Musik hast du gespielt, und welche spielst du jetzt?"
+  },
+  {
+   "id": "s035",
+   "t": 419,
+   "speaker": "Passant/in",
+   "text": "Vorher klassische Sachen oder Popsongs, die auf Gitarre umgeschrieben waren, und jetzt nur noch Punk und Emo-Rock, aber auf der Akustikgitarre.",
+   "flag": "unclear",
+   "note": "Slang omitted"
+  },
+  {
+   "id": "s036",
+   "t": 449,
+   "speaker": "Passant/in",
+   "text": "Popmusik, Rockmusik, aber ich singe auch im Chor, manchmal klassisch. Also alles."
+  },
+  {
+   "id": "s037",
+   "t": 456,
+   "speaker": "Janusch",
+   "text": "Fantastisch. Und hattest du deine eigene Band?"
+  },
+  {
+   "id": "s038",
+   "t": 460,
+   "speaker": "Passant/in",
+   "text": "Ja, früher, als ich jung war und zur Schule gegangen bin. Und jetzt mache ich immer noch alleine Musik."
+  },
+  {
+   "id": "s039",
+   "t": 466,
+   "speaker": "Janusch",
+   "text": "Wie bist du zu deiner Musik gekommen?"
+  },
+  {
+   "id": "s040",
+   "t": 470,
+   "speaker": "Passant/in",
+   "text": "Mit ungefähr 18. Ein Freund von mir hat ein Lied von Nirvana auf der Akustikgitarre gespielt, und ich fand das so toll. Dann habe ich angefangen, das zu üben, und habe immer weitergemacht. Irgendwann habe ich angefangen, selbst Texte zu schreiben. Ich schreibe erst den Text, und die Melodie kommt später dazu."
+  },
+  {
+   "id": "s041",
+   "t": 496,
+   "speaker": "Passant/in",
+   "text": "Ich habe gerade erst angefangen. Ich finde, Klavier ist ein ganz schönes Instrument, und ich höre es gerne. Ich möchte etwas, wobei ich mich neu erfinden, etwas Neues lernen und im Flow sein kann."
+  },
+  {
+   "id": "s042",
+   "t": 518,
+   "speaker": "Passant/in",
+   "text": "Ich spiele gerne Flöte, weil meine Oma auch gerne Flöte spielt, und es macht auch Spaß, wenn man das lernt."
+  },
+  {
+   "id": "s043",
+   "t": 532,
+   "speaker": "Passant/in",
+   "text": "Ich schreibe ein Lied, ich nehme es auf, und dann spiele ich die Instrumente dazu. Und dann kommt es später auf eine Musikplattform.",
+   "flag": "unclear",
+   "note": "Platform and artist name omitted"
+  },
+  {
+   "id": "s044",
+   "t": 548,
+   "speaker": "Passant/in",
+   "text": "Ich habe als Kind einfach angefangen. Ich habe zu Hause immer rauf und runter gesungen, alle Alben auf Englisch, und habe dann einfach nicht mehr aufgehört. Dann habe ich bei Musicals mitgespielt und nette Leute kennengelernt."
+  },
+  {
+   "id": "s045",
+   "t": 567,
+   "speaker": "Janusch",
+   "text": "Und du hattest keine Eltern so wie ich, die dir gesagt haben: Du hast kein Talent, hör auf damit?"
+  },
+  {
+   "id": "s046",
+   "t": 575,
+   "speaker": "Passant/in",
+   "text": "Nein. Aber ich hatte auch niemanden, der gesagt hat: Du machst das super toll. Ich habe es einfach gemacht, weil es Spaß gemacht hat.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s047",
+   "t": 583,
+   "speaker": "Janusch",
+   "text": "Und singen Sie mit Ihrer Tochter auch?"
+  },
+  {
+   "id": "s048",
+   "t": 585,
+   "speaker": "Passant/in",
+   "text": "Tatsächlich, ja. Wir sind im Chor."
+  },
+  {
+   "id": "s049",
+   "t": 593,
+   "speaker": "Passant/in",
+   "text": "Ich habe acht Jahre lang im Chor gesungen. Aber dann habe ich aufgehört, weil mir der Chor ein bisschen langweilig geworden war. Jetzt suche ich immer mal wieder, wo ich wieder anfangen kann zu singen."
+  },
+  {
+   "id": "s050",
+   "t": 605,
+   "speaker": "Janusch",
+   "text": "Und singst du alleine zu deinem Klavierspiel?"
+  },
+  {
+   "id": "s051",
+   "t": 608,
+   "speaker": "Passant/in",
+   "text": "Dafür kann ich noch nicht gut genug Klavier spielen, ehrlich gesagt. Ich muss mich so auf die Finger konzentrieren, dass das mit dem Gesang leider noch nicht klappt."
+  },
+  {
+   "id": "s052",
+   "t": 617,
+   "speaker": "Passant/in",
+   "text": "Ich habe eine Gesangsausbildung. Ich unterrichte Musik, ich habe Musik auch studiert, und Gesang mache ich hauptsächlich in der Kirche. Ich bin die Vorsängerin."
+  },
+  {
+   "id": "s053",
+   "t": 631,
+   "speaker": "Janusch",
+   "text": "Wie ist es mit Solospielen, mit Improvisieren?"
+  },
+  {
+   "id": "s054",
+   "t": 635,
+   "speaker": "Passant/in",
+   "text": "Eigentlich bin ich nicht der Musiker, der viel improvisieren kann. Ich bin Linkshänder und spiele eine Rechtshändergitarre. Also komme ich sowieso irgendwann an meine Grenzen. Ich kann die Basics, und das reicht für das, was ich mache. Ich habe nicht den Anspruch, ein zweiter Jimi Hendrix zu werden. Dafür bin ich nicht ambitioniert genug."
+  },
+  {
+   "id": "s055",
+   "t": 658,
+   "speaker": "Passant/in",
+   "text": "Ich mache es so, wie ich Lust habe. Es gibt Jahre, in denen ich gar nichts schreibe, und dann gibt es Tage, an denen ich zwei Lieder schreibe. Aber die Pausen dazwischen werden länger."
+  },
+  {
+   "id": "s056",
+   "t": 673,
+   "speaker": "Passant/in",
+   "text": "Ich habe bis jetzt einen Song geschrieben, aber das war ein riesiges Abenteuer. Und mittlerweile schreibe ich mir immer, wenn ich irgendwo Gedankenfetzen erwische, sie auf und versuche, sie auszubauen."
+  },
+  {
+   "id": "s057",
+   "t": 688,
+   "speaker": "Janusch",
+   "text": "Wie schreibst du deine Lieder?"
+  },
+  {
+   "id": "s058",
+   "t": 690,
+   "speaker": "Passant/in",
+   "text": "Manchmal kommt mir etwas, wenn ich in der Bahn sitze, und dann schreibe ich es einfach auf dem Handy auf. Zu Hause habe ich A-cappella-Versionen von Sängern, die ich mag. Ich nehme mir den Rhythmus heraus und versuche, darauf etwas zu schreiben. Meistens, wenn ich mich vom Leben inspiriert fühle. Manchmal träume ich auch davon."
+  },
+  {
+   "id": "s059",
+   "t": 730,
+   "speaker": "Passant/in",
+   "text": "Es ist sehr viel Arbeit. Man fängt an zu schreiben, man fängt an zu produzieren, verbringt Stunden damit zu mixen, dann klappen Dinge nicht, dann hat man 50 Versionen. Und irgendwann ist man an dem Punkt, an dem man sagt: Okay, das ist wirklich ein Produkt, hinter dem ich stehen kann."
+  },
+  {
+   "id": "s060",
+   "t": 753,
+   "speaker": "Janusch",
+   "text": "Wie fühlt es sich an, wenn man Musik macht und es gelingt?"
+  },
+  {
+   "id": "s061",
+   "t": 760,
+   "speaker": "Passant/in",
+   "text": "Sehr gut und sehr befreiend. Es macht Spaß, und dann ist man in so einem Flow, dass man gar nicht aufhören kann."
+  },
+  {
+   "id": "s062",
+   "t": 767,
+   "speaker": "Janusch",
+   "text": "Was bedeutet Musik für dich? Warum machst du das?"
+  },
+  {
+   "id": "s063",
+   "t": 772,
+   "speaker": "Passant/in",
+   "text": "Musik ist eine ganz tolle Sache, um sich mit sich selbst zu beschäftigen und Gefühle auszudrücken, aber auch einfach, um etwas Schönes, Kreatives zu machen. Ich finde es ganz, ganz wichtig."
+  },
+  {
+   "id": "s064",
+   "t": 784,
+   "speaker": "Janusch",
+   "text": "Wieso ist Schlagzeugspielen so wichtig?"
+  },
+  {
+   "id": "s065",
+   "t": 787,
+   "speaker": "Passant/in",
+   "text": "Wenn man zum Beispiel einen anstrengenden Tag hatte, kann man sich so richtig auspowern und auf das Schlagzeug hauen. Das macht einfach Spaß."
+  },
+  {
+   "id": "s066",
+   "t": 794,
+   "speaker": "Janusch",
+   "text": "Was ist das für ein Gefühl, wenn du einen Song singst und denkst: Das passt?"
+  },
+  {
+   "id": "s067",
+   "t": 802,
+   "speaker": "Passant/in",
+   "text": "Freiheit, irgendwie. Du verbindest dich damit, du denkst an Dinge, die dir passiert sind, oder an Dinge, die du liebst. Du gehst richtig mit der Musik mit, dein Herz geht auf, du bist glücklich und frei und hast Spaß."
+  },
+  {
+   "id": "s068",
+   "t": 814,
+   "speaker": "Cari",
+   "text": "Janusch, was möchtest du jetzt noch von unseren Zuschauerinnen und Zuschauern wissen?"
+  },
+  {
+   "id": "s069",
+   "t": 818,
+   "speaker": "Janusch",
+   "text": "Welches Instrument ihr spielt und ob ihr singt. Schreibt uns einen Kommentar!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 316,
+   "asr": "Sponsor segment (VPN)",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:16–06:54) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 822,
+   "asr": "Membership plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:42–14:09) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews about making music. Passers-by are not named. Slang, a joke about heavy drinking in blues lyrics, an artist name, a shop brand and song titles that are unclear are omitted; the sponsor segment is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 231,
+   "asr": "munter monika",
+   "edited": "Mundharmonika",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 270,
+   "asr": "yamaha kibo",
+   "edited": "(omitted)",
+   "reason": "Brand omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 429,
+   "asr": "ja, geil",
+   "edited": "(omitted)",
+   "reason": "Slang omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 477,
+   "asr": "smelts like teen spirit von der wana",
+   "edited": "ein Lied von Nirvana",
+   "reason": "ASR; title generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 544,
+   "asr": "spotify / lars dasso",
+   "edited": "eine Musikplattform",
+   "reason": "Brand and private name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 718,
+   "asr": "saufen",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 648,
+   "asr": "jimmy hendricks",
+   "edited": "Jimi Hendrix",
+   "reason": "Spelling",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "eine Band gründen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to start a band",
+   "level": "expression",
+   "group": "Musik",
+   "example_video": {
+    "text": "mit denen du vielleicht eine Band gründen kannst",
+    "t": 8
+   },
+   "example_new": "Mit 15 haben wir eine Band gegründet."
+  },
+  {
+   "id": "v02",
+   "de": "sich etwas beibringen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to teach oneself sth",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "habe ich mir Gitarre, Klavier und ein bisschen Schlagzeug selbst beigebracht",
+    "t": 50
+   },
+   "example_new": "Ich habe mir Spanisch selbst beigebracht.",
+   "forms": "bringt bei – hat beigebracht"
+  },
+  {
+   "id": "v03",
+   "de": "Schlagzeug",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Schlagzeuge",
+   "en": "drums",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Ich spiele Schlagzeug.",
+    "t": 141
+   },
+   "example_new": "Mein Bruder spielt Schlagzeug."
+  },
+  {
+   "id": "v04",
+   "de": "Nebenfach",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Nebenfächer",
+   "en": "minor subject",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Musik im Nebenfach studiert",
+    "t": 122
+   },
+   "example_new": "Mein Nebenfach ist Geschichte."
+  },
+  {
+   "id": "v05",
+   "de": "Geige",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Geigen",
+   "en": "violin",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Ich habe Geige gelernt.",
+    "t": 122
+   },
+   "example_new": "Sie spielt Geige im Orchester."
+  },
+  {
+   "id": "v06",
+   "de": "Auftritt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Auftritte",
+   "en": "performance, gig",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "ich hatte auch schon Auftritte",
+    "t": 193
+   },
+   "example_new": "Unser erster Auftritt war in einer Bar."
+  },
+  {
+   "id": "v07",
+   "de": "Mundharmonika",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mundharmonikas",
+   "en": "harmonica",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Ich spiele Gitarre und Mundharmonika",
+    "t": 231
+   },
+   "example_new": "Er spielt Mundharmonika am Lagerfeuer."
+  },
+  {
+   "id": "v08",
+   "de": "ausgewachsen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "fully-fledged",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "ein ausgewachsener Musiker",
+    "t": 236
+   },
+   "example_new": "Das ist ein ausgewachsenes Problem."
+  },
+  {
+   "id": "v09",
+   "de": "nebenher",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "on the side",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich mache das so nebenher.",
+    "t": 240
+   },
+   "example_new": "Er studiert und arbeitet nebenher."
+  },
+  {
+   "id": "v10",
+   "de": "sich ausdrücken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to express oneself",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "weil ich mich damit am besten ausdrücken kann",
+    "t": 240
+   },
+   "example_new": "Auf Deutsch kann ich mich noch nicht gut ausdrücken.",
+   "forms": "drückt sich aus – hat sich ausgedrückt"
+  },
+  {
+   "id": "v11",
+   "de": "loslassen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to let go",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "so ein bisschen Loslassen",
+    "t": 240
+   },
+   "example_new": "Du musst lernen loszulassen.",
+   "forms": "lässt los – hat losgelassen"
+  },
+  {
+   "id": "v12",
+   "de": "umschreiben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to rewrite, to arrange",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "die auf Gitarre umgeschrieben waren",
+    "t": 419
+   },
+   "example_new": "Ich schreibe den Text um.",
+   "forms": "schreibt um – hat umgeschrieben"
+  },
+  {
+   "id": "v13",
+   "de": "sich neu erfinden",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to reinvent oneself",
+   "level": "expression",
+   "group": "Entwicklung",
+   "example_video": {
+    "text": "wobei ich mich neu erfinden",
+    "t": 496
+   },
+   "example_new": "Mit 40 hat sie sich neu erfunden."
+  },
+  {
+   "id": "v14",
+   "de": "aufnehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to record",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "ich nehme es auf",
+    "t": 532
+   },
+   "example_new": "Wir nehmen ein Album auf.",
+   "forms": "nimmt auf – hat aufgenommen"
+  },
+  {
+   "id": "v15",
+   "de": "Chor",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Chöre",
+   "en": "choir",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Wir sind im Chor.",
+    "t": 585
+   },
+   "example_new": "Ich singe in einem Chor."
+  },
+  {
+   "id": "v16",
+   "de": "Gesang",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gesänge",
+   "en": "singing, vocals",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "dass das mit dem Gesang leider noch nicht klappt",
+    "t": 608
+   },
+   "example_new": "Sie nimmt Gesangsunterricht."
+  },
+  {
+   "id": "v17",
+   "de": "improvisieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to improvise",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "der viel improvisieren kann",
+    "t": 635
+   },
+   "example_new": "Im Jazz improvisiert man viel.",
+   "forms": "improvisiert – hat improvisiert"
+  },
+  {
+   "id": "v18",
+   "de": "Linkshänder",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Linkshänder",
+   "en": "left-hander",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "Ich bin Linkshänder",
+    "t": 635
+   },
+   "example_new": "Linkshänder schreiben mit links."
+  },
+  {
+   "id": "v19",
+   "de": "an seine Grenzen kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to reach one's limits",
+   "level": "expression",
+   "group": "Herausforderungen",
+   "example_video": {
+    "text": "komme ich sowieso irgendwann an meine Grenzen",
+    "t": 635
+   },
+   "example_new": "Beim Marathon bin ich an meine Grenzen gekommen."
+  },
+  {
+   "id": "v20",
+   "de": "Anspruch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ansprüche",
+   "en": "aspiration, standard",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "Ich habe nicht den Anspruch",
+    "t": 635
+   },
+   "example_new": "Sie hat hohe Ansprüche an sich."
+  },
+  {
+   "id": "v21",
+   "de": "ambitioniert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "ambitious",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "nicht ambitioniert genug",
+    "t": 635
+   },
+   "example_new": "Sie ist sehr ambitioniert."
+  },
+  {
+   "id": "v22",
+   "de": "ausbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to develop, to expand",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "versuche, sie auszubauen",
+    "t": 673
+   },
+   "example_new": "Wir bauen das Projekt aus.",
+   "forms": "baut aus – hat ausgebaut"
+  },
+  {
+   "id": "v23",
+   "de": "hinter etwas stehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to stand behind sth",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "ein Produkt, hinter dem ich stehen kann",
+    "t": 730
+   },
+   "example_new": "Ich stehe hinter dieser Entscheidung."
+  },
+  {
+   "id": "v24",
+   "de": "befreiend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "liberating",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "sehr befreiend",
+    "t": 760
+   },
+   "example_new": "Das Gespräch war befreiend."
+  },
+  {
+   "id": "v25",
+   "de": "sich auspowern",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to work off energy",
+   "level": "extra",
+   "group": "Sport",
+   "example_video": {
+    "text": "kann man sich so richtig auspowern",
+    "t": 787
+   },
+   "example_new": "Beim Sport kann ich mich auspowern.",
+   "forms": "powert sich aus – hat sich ausgepowert"
+  }
+ ],
+ "vocab_map": {
+  "title": "Spielst du ein Instrument?",
+  "groups": [
+   {
+    "label": "Musik",
+    "items": [
+     "eine Band gründen",
+     "das Schlagzeug",
+     "die Geige",
+     "der Auftritt",
+     "die Mundharmonika",
+     "umschreiben",
+     "aufnehmen",
+     "der Chor",
+     "der Gesang",
+     "improvisieren"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "sich etwas beibringen"
+    ]
+   },
+   {
+    "label": "Studium",
+    "items": [
+     "das Nebenfach"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "ausgewachsen"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "nebenher"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "sich ausdrücken"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "loslassen",
+     "befreiend"
+    ]
+   },
+   {
+    "label": "Entwicklung",
+    "items": [
+     "sich neu erfinden"
+    ]
+   },
+   {
+    "label": "Körper",
+    "items": [
+     "der Linkshänder"
+    ]
+   },
+   {
+    "label": "Herausforderungen",
+    "items": [
+     "an seine Grenzen kommen"
+    ]
+   },
+   {
+    "label": "Persönlichkeit",
+    "items": [
+     "der Anspruch"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "ambitioniert"
+    ]
+   },
+   {
+    "label": "Planen",
+    "items": [
+     "ausbauen"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "hinter etwas stehen"
+    ]
+   },
+   {
+    "label": "Sport",
+    "items": [
+     "sich auspowern"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Relativsätze mit Präposition",
+   "title_en": "mit denen / hinter dem",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "When the verb in the relative clause needs a preposition, the preposition comes first, then the relative pronoun in the case the preposition requires: eine Welt, in der es allen gut geht (in + Dativ, feminine → der). In spoken German, people often use wo instead (eine Welt, wo …) – this is common in speech but less formal.",
+   "table": {
+    "head": [
+     "Bezugswort",
+     "Präposition + Relativpronomen",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "die Welt (f)",
+      "in der (Dat.)",
+      "eine Welt, in der es allen gut geht"
+     ],
+     [
+      "der Planet (m)",
+      "auf dem (Dat.)",
+      "der Planet, auf dem wir leben"
+     ],
+     [
+      "das Ziel (n)",
+      "an das (Akk.)",
+      "das Ziel, an das ich denke"
+     ],
+     [
+      "die Menschen (Pl.)",
+      "mit denen (Dat.)",
+      "die Menschen, mit denen ich arbeite"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das ist die Gitarre, auf der ich gelernt habe.",
+    "Die Band, in der ich spiele, heißt „Nachtzug“.",
+    "Das ist ein Lied, bei dem ich immer weinen muss."
+   ],
+   "pitfall": "The case comes from the preposition, the gender/number from the noun: der Freund, mit dem (not: *mit der*) ich spiele.",
+   "quick_check": [
+    {
+     "q": "Das ist die Wohnung, in ___ ich wohne.",
+     "a": "der"
+    },
+    {
+     "q": "Der Freund, mit ___ ich Basketball spiele, heißt Tom.",
+     "a": "dem"
+    },
+    {
+     "q": "Das Projekt, an ___ ich arbeite, ist neu.",
+     "a": "dem"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "mit denen du vielleicht eine Band gründen kannst",
+     "t": 8
+    },
+    {
+     "text": "ein Produkt, hinter dem ich stehen kann",
+     "t": 730
+    },
+    {
+     "text": "an dem man sagt",
+     "t": 730
+    }
+   ]
+  },
+  {
+   "title_de": "Temporale Konjunktionen: bevor, nachdem, während, seitdem, sobald",
+   "title_en": "als / seitdem / wenn",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 159)",
+   "explanation": "All five introduce a subordinate clause (verb at the end); the clause can come before or after the main clause. bevor: A happens before B (the bevor-clause contains the later action). nachdem: the nachdem-clause contains the earlier action – often with a tense shift (Perfekt → Präsens, Plusquamperfekt → Präteritum/Perfekt). während: two actions at the same time. seitdem (also: seit): from a point in the past until now – main clause usually in the present. sobald: as soon as – usually future.",
+   "table": {
+    "head": [
+     "Konjunktion",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "bevor",
+      "vorher",
+      "Bevor ich ins Bett gehe, lese ich."
+     ],
+     [
+      "nachdem",
+      "danach",
+      "Nachdem das Konzert vorbei war, sind wir essen gegangen."
+     ],
+     [
+      "während",
+      "gleichzeitig",
+      "Während er Musik hört, arbeite ich."
+     ],
+     [
+      "seitdem",
+      "seit einem Zeitpunkt bis jetzt",
+      "Seitdem wir Nola haben, haben wir mehr Spaß."
+     ],
+     [
+      "sobald",
+      "direkt wenn (Zukunft)",
+      "Sobald ich ankomme, melde ich mich."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Seitdem ich Klavier spiele, bin ich ruhiger.",
+    "Als ich klein war, wollte ich Sängerin werden.",
+    "Wenn ich traurig bin, höre ich Musik."
+   ],
+   "pitfall": "Don't confuse the conjunction 'bevor' with the preposition 'vor' (vor dem Essen) or 'nachdem' with 'nach' (nach dem Essen).",
+   "quick_check": [
+    {
+     "q": "… ich esse, wasche ich mir die Hände.",
+     "a": "Bevor"
+    },
+    {
+     "q": "… ich gegessen habe, spüle ich.",
+     "a": "Nachdem"
+    },
+    {
+     "q": "… ich Deutsch lerne, verstehe ich mehr.",
+     "a": "Seitdem"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Als ich zwölf war, habe ich eine Gitarre geschenkt bekommen",
+     "t": 213
+    },
+    {
+     "text": "seitdem ich in Berlin wohne, habe ich kein Klavier mehr",
+     "t": 263
+    },
+    {
+     "text": "wenn ich in der Bahn sitze",
+     "t": 690
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "z und tz = [ts]",
+  "explanation": "German z is always [ts]: Zeit, Zug, zehn, tz in Platz, Katze. Practise: zwanzig Zitronen.",
+  "items": [
+   {
+    "de": "das Schlagzeug",
+    "note": "SCHLAG-zeug"
+   },
+   {
+    "de": "improvisieren",
+    "note": "im-pro-vi-SIE-ren"
+   },
+   {
+    "de": "das Saxofon",
+    "note": "Sa-xo-FON"
+   },
+   {
+    "de": "der Gesang",
+    "note": "Ge-SANG"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Musik als Hobby",
+   "context": "Unter Kollegen. / Among colleagues.",
+   "lines": [
+    {
+     "speaker": "Lena",
+     "text": "Spielst du eigentlich ein Instrument?"
+    },
+    {
+     "speaker": "Omar",
+     "text": "Ja, Gitarre. Seitdem ich 15 bin."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Toll! Spielst du in einer Band?"
+    },
+    {
+     "speaker": "Omar",
+     "text": "Nein, nur so nebenher. Aber ich schreibe eigene Songs."
+    }
+   ]
+  },
+  {
+   "title": "Anfangen",
+   "context": "Im Musikladen. / In a music shop.",
+   "lines": [
+    {
+     "speaker": "Kundin",
+     "text": "Ich möchte Klavier lernen, aber ich bin schon 45."
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Dafür ist es nie zu spät!"
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Brauche ich gleich ein Klavier?"
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Für den Anfang reicht ein Keyboard."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "eine Band gründen",
+     "to start a band"
+    ],
+    [
+     "sich etwas beibringen",
+     "to teach oneself sth"
+    ],
+    [
+     "Schlagzeug",
+     "drums"
+    ],
+    [
+     "Nebenfach",
+     "minor subject"
+    ],
+    [
+     "Geige",
+     "violin"
+    ],
+    [
+     "Auftritt",
+     "performance"
+    ],
+    [
+     "Mundharmonika",
+     "harmonica"
+    ],
+    [
+     "ausgewachsen",
+     "fully-fledged"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „sich ausdrücken“ in diesem Satz? „weil ich mich damit am besten ausdrücken kann“",
+     "options": [
+      "to let go",
+      "to develop, to expand",
+      "to express oneself"
+     ],
+     "answer": 2,
+     "explain": "to express oneself",
+     "t": 240
+    },
+    {
+     "q": "Was bedeutet „loslassen“ in diesem Satz? „so ein bisschen Loslassen“",
+     "options": [
+      "to let go",
+      "choir",
+      "harmonica"
+     ],
+     "answer": 0,
+     "explain": "to let go",
+     "t": 240
+    },
+    {
+     "q": "Was bedeutet „umschreiben“ in diesem Satz? „die auf Gitarre umgeschrieben waren“",
+     "options": [
+      "to rewrite, to arrange",
+      "aspiration, standard",
+      "violin"
+     ],
+     "answer": 0,
+     "explain": "to rewrite, to arrange",
+     "t": 419
+    },
+    {
+     "q": "Was bedeutet „sich neu erfinden“ in diesem Satz? „wobei ich mich neu erfinden“",
+     "options": [
+      "to reinvent oneself",
+      "to stand behind sth",
+      "singing, vocals"
+     ],
+     "answer": 0,
+     "explain": "to reinvent oneself",
+     "t": 496
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janusch spielt seit Jahrzehnten Gitarre.",
+     "answer": true,
+     "explain": "„Jahrzehnte.“",
+     "t": 7
+    },
+    {
+     "q": "Eine Frau hat acht Jahre im Chor gesungen und dann aufgehört.",
+     "answer": true,
+     "explain": "„Ich habe acht Jahre lang im Chor gesungen.“",
+     "t": 593
+    },
+    {
+     "q": "Ein Musiker schreibt erst die Melodie und dann den Text.",
+     "answer": false,
+     "explain": "„Ich schreibe erst den Text, und die Melodie kommt später dazu.“",
+     "t": 470
+    },
+    {
+     "q": "Ein Musiker will ein zweiter Jimi Hendrix werden.",
+     "answer": false,
+     "explain": "„Ich habe nicht den Anspruch …“",
+     "t": 635
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich spiele ___.",
+     "answers": [
+      "Schlagzeug"
+     ],
+     "explain": "Schlagzeug – drums",
+     "t": 141
+    },
+    {
+     "q": "Musik im ___ studiert",
+     "answers": [
+      "Nebenfach"
+     ],
+     "explain": "Nebenfach – minor subject",
+     "t": 122
+    },
+    {
+     "q": "Ich habe ___ gelernt.",
+     "answers": [
+      "Geige"
+     ],
+     "explain": "Geige – violin",
+     "t": 122
+    },
+    {
+     "q": "ich hatte auch schon ___",
+     "answers": [
+      "Auftritte"
+     ],
+     "explain": "Auftritt – performance, gig",
+     "t": 193
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich spiele Gitarre und ___",
+     "answers": [
+      "Mundharmonika"
+     ],
+     "explain": "Mundharmonika – harmonica",
+     "t": 231
+    },
+    {
+     "q": "ein ___ Musiker",
+     "answers": [
+      "ausgewachsener"
+     ],
+     "explain": "ausgewachsen – fully-fledged",
+     "t": 236
+    },
+    {
+     "q": "Ich mache das so ___.",
+     "answers": [
+      "nebenher"
+     ],
+     "explain": "nebenher – on the side",
+     "t": 240
+    },
+    {
+     "q": "weil ich mich damit am besten ___ kann",
+     "answers": [
+      "ausdrücken"
+     ],
+     "explain": "sich ausdrücken – to express oneself",
+     "t": 240
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich singe in einem ___. (Chor)",
+     "answers": [
+      "Chor"
+     ],
+     "explain": "Chor – choir"
+    },
+    {
+     "q": "Im Jazz ___ man viel. (improvisieren)",
+     "answers": [
+      "improvisiert"
+     ],
+     "explain": "improvisieren – to improvise"
+    },
+    {
+     "q": "___ schreiben mit links. (Linkshänder)",
+     "answers": [
+      "Linkshänder"
+     ],
+     "explain": "Linkshänder – left-hander"
+    },
+    {
+     "q": "Sie hat hohe ___ an sich. (Anspruch)",
+     "answers": [
+      "Ansprüche"
+     ],
+     "explain": "Anspruch – aspiration, standard"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "eigenen Songs.",
+      "meine",
+      "Ich schreibe"
+     ],
+     "answer": "Ich schreibe meine eigenen Songs.",
+     "alt": []
+    },
+    {
+     "words": [
+      "leider nicht",
+      "mehr Musik.",
+      "Ich mache"
+     ],
+     "answer": "Ich mache leider nicht mehr Musik.",
+     "alt": []
+    },
+    {
+     "words": [
+      "aber ich singe",
+      "schon immer.",
+      "kein Instrument,",
+      "Ich spiele"
+     ],
+     "answer": "Ich spiele kein Instrument, aber ich singe schon immer.",
+     "alt": []
+    },
+    {
+     "words": [
+      "zusammen Musik.",
+      "manchmal",
+      "Wir machen"
+     ],
+     "answer": "Wir machen manchmal zusammen Musik.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Beim Sport kann ich mich ___.",
+     "options": [
+      "Band",
+      "etwas",
+      "auspowern"
+     ],
+     "answer": 2,
+     "explain": "sich auspowern – to work off energy"
+    },
+    {
+     "q": "Das Gespräch war ___.",
+     "options": [
+      "Band",
+      "improvisieren",
+      "befreiend"
+     ],
+     "answer": 2,
+     "explain": "befreiend – liberating"
+    },
+    {
+     "q": "Sie ist sehr ___.",
+     "options": [
+      "Auftritt",
+      "Chor",
+      "ambitioniert"
+     ],
+     "answer": 2,
+     "explain": "ambitioniert – ambitious"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Erzählen Sie von Ihrer Beziehung zur Musik. Spielen Sie ein Instrument oder singen Sie? Wann und wie haben Sie angefangen? Wenn nicht: Welches Instrument würden Sie gern lernen und warum?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Spielst du ein Instrument?"
+    }
+   ],
+   "model": "Ich spiele seit drei Jahren Ukulele. Ich habe angefangen, als ich in Corona-Zeiten viel zu Hause war. Am Anfang habe ich mir alles mit Videos selbst beigebracht, später hatte ich ein paar Stunden Unterricht. Ich spiele vor allem Popsongs und singe manchmal dazu, aber nur, wenn niemand zuhört! Musik ist für mich eine Möglichkeit, nach der Arbeit loszulassen. Später würde ich gern Klavier lernen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Hören Sie ein deutschsprachiges Lied, das Sie noch nicht kennen. Notieren Sie fünf Wörter aus dem Text und beschreiben Sie, wie das Lied auf Sie wirkt.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich spiele seit …",
+   "Als ich … war, …",
+   "Ich habe mir … selbst beigebracht.",
+   "Musik bedeutet für mich …",
+   "Ich würde gern … lernen, weil …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to start a band“ auf Deutsch?",
+    "a": "eine Band gründen"
+   },
+   {
+    "q": "Wie sagt man „to teach oneself sth“ auf Deutsch?",
+    "a": "sich etwas beibringen"
+   },
+   {
+    "q": "Wie sagt man „drums“ auf Deutsch?",
+    "a": "Schlagzeug"
+   },
+   {
+    "q": "Wie sagt man „minor subject“ auf Deutsch?",
+    "a": "Nebenfach"
+   },
+   {
+    "q": "Wie sagt man „violin“ auf Deutsch?",
+    "a": "Geige"
+   },
+   {
+    "q": "Wie sagt man „performance, gig“ auf Deutsch?",
+    "a": "Auftritt"
+   }
+  ],
+  "can_do": [
+   "I talk about instruments and music styles.",
+   "I tell how and when I started.",
+   "I describe what music means to me.",
+   "I use als, seitdem and wenn."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Spielen Sie ein Instrument?",
+   "Wann haben Sie angefangen?",
+   "Singen Sie gern?",
+   "Welche Musik hören Sie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Musikland Deutschland",
+  "text": "Germany has a strong amateur music culture: millions of people sing in choirs ('Chöre') or play in local brass bands ('Blaskapellen') and orchestras. Public music schools ('Musikschulen') offer affordable lessons for children. Germany and Austria are home to composers such as Bach, Beethoven, Brahms, Mozart and Schubert. Today, German-language pop, rap and indie music are also very popular, and many young musicians publish their songs on streaming platforms."
+ }
+}
