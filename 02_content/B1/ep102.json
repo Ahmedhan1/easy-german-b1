@@ -1,0 +1,1826 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 102,
+ "video_id": "StEVGj7WthM",
+ "video_title": "Losing your wallet in Germany | Easy German 249",
+ "duration_s": 518,
+ "title_de": "Portemonnaie verloren!",
+ "title_en": "Losing your wallet",
+ "hook": "Wallet gone – what now? Maria asks people in Berlin what they would do: retrace their steps, block their cards, go to the police or the lost-property office. And many have a story: stolen bikes, a rucksack taken at the lake – and honest strangers who brought everything back.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, was ich bei einem Verlust tun würde.",
+   "en": "I can say what I would do after losing something."
+  },
+  {
+   "de": "Ich kann einen Diebstahl melden.",
+   "en": "I can report a theft."
+  },
+  {
+   "de": "Ich verwende das Passiv im Präteritum (wurde gestohlen).",
+   "en": "I use the past passive."
+  },
+  {
+   "de": "Ich verwende den Konjunktiv II der Vergangenheit.",
+   "en": "I use the past subjunctive."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "hypothetisch sprechen",
+   "von einem Verlust erzählen",
+   "einen Diebstahl melden"
+  ],
+  "wortschatz": [
+   "Verlieren und Finden",
+   "Kriminalität und Polizei",
+   "Bank und Dokumente"
+  ],
+  "grammatik": [
+   "Konjunktiv II: würde",
+   "hätte getan",
+   "Passiv: wurde gestohlen"
+  ],
+  "aussprache": [
+   "Wortakzent: Portemonnaie"
+  ],
+  "landeskunde": "Fundbüro und Ehrlichkeit",
+  "film": "Losing your wallet in Germany"
+ },
+ "meet_episode": {
+  "intro": "Cari and Maria are back in Berlin. Maria asks passers-by what they would do if they lost their wallet – and hears about many real losses and thefts.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Maria",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Have you ever lost your wallet?",
+   "What would you do first?",
+   "What is in your wallet?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is Maria's question?",
+     "options": [
+      "What would you do if you lost your wallet?",
+      "How much money do you carry?",
+      "Where do you buy wallets?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do most people say they would do?",
+     "options": [
+      "Block their cards",
+      "Buy a new phone",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where are the interviews?",
+     "options": [
+      "Berlin",
+      "Munich",
+      "Münster"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where did the man lose his wallet at 16?",
+     "options": [
+      "In Spain",
+      "In Berlin",
+      "On a plane"
+     ],
+     "answer": 0,
+     "t": 91
+    },
+    {
+     "q": "What was more important to the friend than the money?",
+     "options": [
+      "IDs and cards",
+      "His phone",
+      "The wallet itself"
+     ],
+     "answer": 0,
+     "t": 201
+    },
+    {
+     "q": "Where did one woman get her wallet back?",
+     "options": [
+      "At the lost-property office",
+      "At a bakery",
+      "At the bank"
+     ],
+     "answer": 0,
+     "t": 220
+    },
+    {
+     "q": "What was stolen at the lake?",
+     "options": [
+      "A rucksack",
+      "A bike",
+      "A car"
+     ],
+     "answer": 0,
+     "t": 330
+    },
+    {
+     "q": "Where did Cari leave her bank card?",
+     "options": [
+      "In a ticket machine",
+      "In a café",
+      "On the bus"
+     ],
+     "answer": 0,
+     "t": 446
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, liebe Leute! Wir sind zurück in Berlin, und bei uns ist wieder Maria. Hallo, Maria!"
+  },
+  {
+   "id": "s002",
+   "t": 4,
+   "speaker": "Maria",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 5,
+   "speaker": "Cari",
+   "text": "Maria, was fragst du heute die Menschen auf der Straße in Berlin?"
+  },
+  {
+   "id": "s004",
+   "t": 9,
+   "speaker": "Maria",
+   "text": "Was würdest du tun, wenn du dein Portemonnaie verlieren würdest?",
+   "flag": "unclear",
+   "note": "ASR: 'was hast du heute die'"
+  },
+  {
+   "id": "s005",
+   "t": 12,
+   "speaker": "Cari",
+   "text": "Sehr gute Frage. Das ist mir auch schon mal passiert. Da warte ich auf ein paar Tipps. Hier ist ein Mikrofon."
+  },
+  {
+   "id": "s006",
+   "t": 21,
+   "speaker": "Maria",
+   "text": "Danke schön. Und los geht's!"
+  },
+  {
+   "id": "s007",
+   "t": 27,
+   "speaker": "Maria",
+   "text": "Was würden Sie tun, wenn Sie Ihr Portemonnaie verlieren würden?"
+  },
+  {
+   "id": "s008",
+   "t": 38,
+   "speaker": "Person 1",
+   "text": "Wo würde ich suchen? Ich würde nachdenken, wo ich zuletzt war, und gewisse Verstecke absuchen. Und sonst: Pech.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 51,
+   "speaker": "Person 2",
+   "text": "Ich würde erst mal suchen und irgendwann zur Polizei gehen und die Karten sperren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s010",
+   "t": 58,
+   "speaker": "Person 3",
+   "text": "Einfach weitergehen? Weiß ich nicht, kann ich gar nicht sagen. Es ist mir noch nie passiert, tatsächlich nicht. Also maximal zu Hause vergessen oder so."
+  },
+  {
+   "id": "s011",
+   "t": 68,
+   "speaker": "Maria",
+   "text": "Wenn Sie es nicht wiederfinden würden, was würden Sie dann machen? Würden Sie noch andere Maßnahmen ergreifen?"
+  },
+  {
+   "id": "s012",
+   "t": 75,
+   "speaker": "Person 3",
+   "text": "Wenn Scheckkarten drin sind, würde ich die sperren lassen. Aber das ist mir bisher noch nicht passiert. In dem Bereich habe ich keine Erfahrung."
+  },
+  {
+   "id": "s013",
+   "t": 82,
+   "speaker": "Maria",
+   "text": "Ist Ihnen das schon mal passiert?"
+  },
+  {
+   "id": "s014",
+   "t": 84,
+   "speaker": "Person 4",
+   "text": "Ja, aber ich glaube, das habe ich immer wieder gefunden. Ich glaube, es war nie ganz weg."
+  },
+  {
+   "id": "s015",
+   "t": 91,
+   "speaker": "Person 4",
+   "text": "Einmal, da war ich 16, da bin ich in Spanien gewesen und habe meine Brieftasche liegen lassen, mit meinem gesamten Geld. Ich konnte so ein paar Brocken Spanisch und habe am nächsten Bahnhof mit dem Bahnwärter gesprochen, und die haben sie mir wieder zurückgeschickt.",
+   "flag": "unclear",
+   "note": "Reconstructed from partly garbled captions"
+  },
+  {
+   "id": "s016",
+   "t": 108,
+   "speaker": "Person 5",
+   "text": "Ich hatte es auch schon mal verloren, aber irgendwann wieder gekriegt. Ich würde alle Stationen abklappern, an denen ich bisher an dem Tag war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 125,
+   "speaker": "Person 6",
+   "text": "Ich hatte es schon mal verloren. Dann habe ich gebetet, dass ich es wieder bekomme."
+  },
+  {
+   "id": "s018",
+   "t": 131,
+   "speaker": "Maria",
+   "text": "In Deutschland?"
+  },
+  {
+   "id": "s019",
+   "t": 132,
+   "speaker": "Person 6",
+   "text": "Ja, das war hier in Deutschland."
+  },
+  {
+   "id": "s020",
+   "t": 134,
+   "speaker": "Maria",
+   "text": "Was haben Sie da gemacht?"
+  },
+  {
+   "id": "s021",
+   "t": 135,
+   "speaker": "Person 6",
+   "text": "Genau, ich habe meine Mama angerufen, wir haben gemeinsam gebetet, dass es zurückkommt, und dann habe ich es auch wieder bekommen. Also, ich bin Christ, ich glaube an Jesus, und ich glaube auch, dass er Wunder tut und sich auch um solche Kleinigkeiten kümmert. Und genau das war so meine Erfahrung."
+  },
+  {
+   "id": "s022",
+   "t": 150,
+   "speaker": "Maria",
+   "text": "Was würdest du tun, wenn du dein Portemonnaie verlieren würdest?"
+  },
+  {
+   "id": "s023",
+   "t": 154,
+   "speaker": "Person 7",
+   "text": "Erst mal würde ich mir denken: Mist! Und dann würde ich denken: Wo habe ich es gelassen? Und dann wäre ich traurig, und das war's.",
+   "flag": "unclear",
+   "note": "A vulgar word has been softened to 'Mist'"
+  },
+  {
+   "id": "s024",
+   "t": 162,
+   "speaker": "Person 7",
+   "text": "Aber meinem Freund ist das zweimal passiert. Er ist einmal nach einer Party in die U-Bahn gestiegen, und kurz bevor die Tür geschlossen wurde, hat ihm irgendein Typ, der ausgestiegen ist, einfach das Handy geklaut. Und beim zweiten Mal war es das Portemonnaie aus der Tasche, als er geschlafen hat. Da wurde er komplett ausgeraubt.",
+   "flag": "unclear",
+   "note": "Reconstructed from garbled captions"
+  },
+  {
+   "id": "s025",
+   "t": 193,
+   "speaker": "Maria",
+   "text": "Und was hat er danach gemacht? Hat er das noch gesucht?"
+  },
+  {
+   "id": "s026",
+   "t": 201,
+   "speaker": "Person 7",
+   "text": "Er hat es dann gemeldet. Bei dem Handy zum Beispiel ist er hinterhergerannt, hat die Polizei informiert und Anzeige erstattet, aber es kam gar nichts. Bei dem einen Mal war das Portemonnaie doch noch da, irgendwo, aber das Geld wurde entwendet. Aber die Ausweise, Karten und so waren noch da. Das war natürlich für ihn wichtiger als die Kohle.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 220,
+   "speaker": "Person 8",
+   "text": "Dann würde ich erst mal lange überlegen und auf die Suche gehen. Ich wäre sehr nervös. Und ich habe es schon mal im Fundbüro wiederbekommen, hier in Deutschland, in Berlin. Es wurde aber gestohlen und weggeschmissen, und da habe ich es wiedergefunden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 242,
+   "speaker": "Maria",
+   "text": "Und was hätten Sie getan, wenn Sie es nicht wiedergefunden hätten?"
+  },
+  {
+   "id": "s029",
+   "t": 246,
+   "speaker": "Person 8",
+   "text": "Dann hätte ich mir wahrscheinlich alles neu machen lassen müssen, mit all dem, was drin ist, also die ganzen Geldkarten sperren und dies und das."
+  },
+  {
+   "id": "s030",
+   "t": 257,
+   "speaker": "Person 9",
+   "text": "Ist mir einmal passiert, aber ich hatte Glück. Ich habe meinen Ausweis zurückgekriegt, der Rest war weg. Es war aber nicht so viel. Das kam eher zufällig: Es war in meinen Briefkasten geworfen worden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s031",
+   "t": 270,
+   "speaker": "Person 9",
+   "text": "Aber ich habe selber auch schon mal ein Portemonnaie gefunden und es zur Polizei gebracht. Da war derjenige auch ganz zufrieden, denke ich."
+  },
+  {
+   "id": "s032",
+   "t": 289,
+   "speaker": "Person 10",
+   "text": "Ich würde die Kreditkarte sperren lassen und meine Mutter anrufen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s033",
+   "t": 298,
+   "speaker": "Person 11",
+   "text": "Mir ist das noch nicht passiert, zum Glück. Aber ich würde die Kreditkarte sperren und erst mal alles neu machen lassen."
+  },
+  {
+   "id": "s034",
+   "t": 307,
+   "speaker": "Person 12",
+   "text": "Ich würde als Erstes überlegen, was ich da drin habe, und die Karten sperren. Und dann würde ich irgendwann zur Polizei gehen und hoffen, dass irgendjemand es abgegeben hat. Aber das kommt ja meistens nicht vor."
+  },
+  {
+   "id": "s035",
+   "t": 324,
+   "speaker": "Maria",
+   "text": "Ist dir das denn schon mal passiert?"
+  },
+  {
+   "id": "s036",
+   "t": 326,
+   "speaker": "Person 12",
+   "text": "Nein, aber meiner Freundin gerade."
+  },
+  {
+   "id": "s037",
+   "t": 328,
+   "speaker": "Maria",
+   "text": "Was ist da passiert?"
+  },
+  {
+   "id": "s038",
+   "t": 330,
+   "speaker": "Person 12",
+   "text": "Sie ist zum See gefahren, hat ihr Auto geparkt und wollte schwimmen gehen. Sie hat ihre Sachen ins Auto eingeschlossen, ist schwimmen gegangen und wiedergekommen, und das Auto war offen, ihr Rucksack war weg und die ganzen Sachen, die sie eingeschlossen hatte.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 352,
+   "speaker": "Maria",
+   "text": "Und hat sie es wiederbekommen?"
+  },
+  {
+   "id": "s040",
+   "t": 355,
+   "speaker": "Person 12",
+   "text": "Nein. Also, die Polizei wollte dann noch alles Mögliche von ihr wissen, aber das kommt dreimal am Tag vor, hat man gesagt."
+  },
+  {
+   "id": "s041",
+   "t": 369,
+   "speaker": "Person 13",
+   "text": "Ich habe meins schon mal verloren, und da war eine Nummer von einer Freundin drin. Da hat jemand angerufen, und dann hat sie mich angerufen, und dann haben wir uns getroffen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 402,
+   "speaker": "Person 14",
+   "text": "Zwei Wochen später hat man meinen Vater angerufen, dass es abgegeben wurde, in Lichtenberg, in der Polizeistation.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 409,
+   "speaker": "Cari",
+   "text": "Und Maria, wurde dir schon mal was geklaut?"
+  },
+  {
+   "id": "s044",
+   "t": 414,
+   "speaker": "Maria",
+   "text": "Nur mein Fahrrad wurde mir geklaut, und zwar schon viermal, in Münster auch. Aber mir ist gerade aufgefallen, seit wir in Berlin sind, habe ich ganz oft mit Diebstählen zu tun. Vielleicht liegt das an dieser Stadt, ich weiß nicht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s045",
+   "t": 434,
+   "speaker": "Cari",
+   "text": "Ich habe schon dreimal meine Sparkassenkarte verloren. Einmal wurde mir ein Rucksack geklaut, einmal mein Schlüssel."
+  },
+  {
+   "id": "s046",
+   "t": 443,
+   "speaker": "Maria",
+   "text": "Das ist ja ganz schön viel. Du Arme!"
+  },
+  {
+   "id": "s047",
+   "t": 446,
+   "speaker": "Cari",
+   "text": "Aber das Beste war: Einmal habe ich meine Sparkassenkarte in einem BVG-Automaten stecken lassen, und das ist sogar zweimal passiert. Und dann wurde ich angerufen, weil jemand meinen Namen gegoogelt, meine Telefonnummer herausgefunden und gesagt hat: „Hey, ich habe deine Karte gefunden, ich will sie dir wiederbringen.“"
+  },
+  {
+   "id": "s048",
+   "t": 463,
+   "speaker": "Maria",
+   "text": "Das ist super nett. Dass das in Berlin passiert, hätte ich nicht gedacht."
+  },
+  {
+   "id": "s049",
+   "t": 467,
+   "speaker": "Cari",
+   "text": "Einmal waren wir sogar noch an der gleichen Haltestelle, und der Typ hat gesagt: „Ja, ich bin noch hier.“ Und dann haben wir uns getroffen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s050",
+   "t": 478,
+   "speaker": "Cari",
+   "text": "Ja, das war es dann für diese Woche."
+  },
+  {
+   "id": "s051",
+   "t": 478,
+   "speaker": "Maria",
+   "text": "Danke, Cari."
+  },
+  {
+   "id": "s052",
+   "t": 509,
+   "speaker": "Cari",
+   "text": "Danke auch, Maria. Wir freuen uns, dich bald wiederzusehen. Wir gehen jetzt nach Hause Fußball gucken. Die WM hat angefangen. Tschüss!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 478,
+   "asr": "Patreon exercises and subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:58–08:27) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews; the auto-captions are often garbled. Unclear passages are reconstructed only where the meaning is clear and marked; the rest is omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "bei jungs ist wieder maria",
+   "edited": "bei uns ist wieder Maria",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 7,
+   "asr": "was hast du heute die",
+   "edited": "was fragst du heute die",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 86,
+   "asr": "wo haben sie das darlehen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 108,
+   "asr": "gab es wieder geküsst",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 154,
+   "asr": "scheiße",
+   "edited": "Mist",
+   "reason": "Vulgar word softened (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 179,
+   "asr": "in bad laer hat sich irgendwie zurecht gemacht … wurde geglaubt",
+   "edited": "als er geschlafen hat",
+   "reason": "Garbled; meaning from 'hat da geschlafen und wohl auch ausgeraubt'",
+   "confidence": "low"
+  },
+  {
+   "t": 188,
+   "asr": "woanders war das mal von letzten haben die partner",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 227,
+   "asr": "schwer körperlich",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 277,
+   "asr": "da war das geld weg kam schon vor aber ich weiß gar nicht was ich da gemacht habe",
+   "edited": "(omitted)",
+   "reason": "Unclear speaker change",
+   "confidence": "low"
+  },
+  {
+   "t": 364,
+   "asr": "es wird einfach mal versuchen finden muss es also",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 388,
+   "asr": "da muss man dann einfach alles mal waren aber es relativ entspannt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 394,
+   "asr": "also wenn man nicht so hast du schon mal monika",
+   "edited": "(omitted)",
+   "reason": "Unclear; possible name",
+   "confidence": "low"
+  },
+  {
+   "t": 410,
+   "asr": "übers herz … kandidiert mirjam",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 467,
+   "asr": "wir haben uns dann so unverständlich zu",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 475,
+   "asr": "das ist ein feuer noch nicht passiert",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Portemonnaie",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Portemonnaies",
+   "en": "wallet, purse",
+   "level": "core",
+   "group": "Gegenstände",
+   "example_video": {
+    "text": "Was würdest du tun, wenn du dein Portemonnaie verlieren würdest?",
+    "t": 9
+   },
+   "example_new": "Mein Portemonnaie ist in der Jackentasche.",
+   "note": "also: der Geldbeutel, die Geldbörse"
+  },
+  {
+   "id": "v02",
+   "de": "Brieftasche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Brieftaschen",
+   "en": "wallet (for notes and cards)",
+   "level": "core",
+   "group": "Gegenstände",
+   "example_video": {
+    "text": "habe meine Brieftasche liegen lassen",
+    "t": 91
+   },
+   "example_new": "Er steckt die Brieftasche ein."
+  },
+  {
+   "id": "v03",
+   "de": "liegen lassen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to leave behind (forget)",
+   "level": "core",
+   "group": "Verlieren",
+   "example_video": {
+    "text": "habe meine Brieftasche liegen lassen",
+    "t": 91
+   },
+   "example_new": "Ich habe meinen Schirm im Zug liegen lassen.",
+   "forms": "lässt liegen – hat liegen lassen"
+  },
+  {
+   "id": "v04",
+   "de": "zuletzt",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "last (time)",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "wo ich zuletzt war",
+    "t": 38
+   },
+   "example_new": "Wann hast du ihn zuletzt gesehen?"
+  },
+  {
+   "id": "v05",
+   "de": "absuchen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to search (a place)",
+   "level": "core",
+   "group": "Suchen",
+   "example_video": {
+    "text": "gewisse Verstecke absuchen",
+    "t": 38
+   },
+   "example_new": "Die Polizei sucht den Park ab.",
+   "forms": "sucht ab – hat abgesucht"
+  },
+  {
+   "id": "v06",
+   "de": "die Karte sperren (lassen)",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to (have) block(ed) a card",
+   "level": "expression",
+   "group": "Bank",
+   "example_video": {
+    "text": "Wenn Scheckkarten drin sind, würde ich die sperren lassen.",
+    "t": 75
+   },
+   "example_new": "Ruf sofort an und lass die Karte sperren!"
+  },
+  {
+   "id": "v07",
+   "de": "Maßnahmen ergreifen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take measures",
+   "level": "expression",
+   "group": "Handeln",
+   "example_video": {
+    "text": "Würden Sie noch andere Maßnahmen ergreifen?",
+    "t": 68
+   },
+   "example_new": "Die Stadt ergreift Maßnahmen gegen Diebstahl."
+  },
+  {
+   "id": "v08",
+   "de": "ein paar Brocken",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "a few words (of a language)",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Ich konnte so ein paar Brocken Spanisch",
+    "t": 91
+   },
+   "example_new": "Ich spreche ein paar Brocken Italienisch."
+  },
+  {
+   "id": "v09",
+   "de": "wiederkriegen",
+   "pos": "Verb, trennbar, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to get back",
+   "level": "core",
+   "group": "Verlieren",
+   "example_video": {
+    "text": "aber irgendwann wieder gekriegt",
+    "t": 108
+   },
+   "example_new": "Hast du dein Geld wiedergekriegt?",
+   "forms": "kriegt wieder – hat wiedergekriegt",
+   "note": "= wiederbekommen"
+  },
+  {
+   "id": "v10",
+   "de": "abklappern",
+   "pos": "Verb, trennbar, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to go round (all places)",
+   "level": "extra",
+   "group": "Suchen",
+   "example_video": {
+    "text": "Ich würde alle Stationen abklappern",
+    "t": 108
+   },
+   "example_new": "Wir haben alle Läden abgeklappert.",
+   "forms": "klappert ab – hat abgeklappert"
+  },
+  {
+   "id": "v11",
+   "de": "beten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to pray",
+   "level": "core",
+   "group": "Religion",
+   "example_video": {
+    "text": "Dann habe ich gebetet, dass ich es wieder bekomme.",
+    "t": 125
+   },
+   "example_new": "Viele Menschen beten vor dem Essen.",
+   "forms": "betet – hat gebetet"
+  },
+  {
+   "id": "v12",
+   "de": "sich kümmern um",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to take care of",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "und sich auch um solche Kleinigkeiten kümmert",
+    "t": 135
+   },
+   "example_new": "Ich kümmere mich um die Kinder.",
+   "forms": "kümmert sich – hat sich gekümmert"
+  },
+  {
+   "id": "v13",
+   "de": "klauen",
+   "pos": "Verb, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to steal, to nick",
+   "level": "core",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "hat ihm irgendein Typ, der ausgestiegen ist, einfach das Handy geklaut",
+    "t": 162
+   },
+   "example_new": "Mir wurde das Fahrrad geklaut.",
+   "forms": "klaut – hat geklaut",
+   "note": "neutral: stehlen"
+  },
+  {
+   "id": "v14",
+   "de": "ausrauben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to rob",
+   "level": "core",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "Da wurde er komplett ausgeraubt.",
+    "t": 162
+   },
+   "example_new": "Die Bank wurde ausgeraubt.",
+   "forms": "raubt aus – hat ausgeraubt"
+  },
+  {
+   "id": "v15",
+   "de": "melden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to report",
+   "level": "core",
+   "group": "Polizei",
+   "example_video": {
+    "text": "Er hat es dann gemeldet.",
+    "t": 201
+   },
+   "example_new": "Melden Sie den Diebstahl bei der Polizei.",
+   "forms": "meldet – hat gemeldet"
+  },
+  {
+   "id": "v16",
+   "de": "Anzeige erstatten",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to file a police report",
+   "level": "expression",
+   "group": "Polizei",
+   "example_video": {
+    "text": "hat die Polizei informiert und Anzeige erstattet",
+    "t": 201
+   },
+   "example_new": "Ich möchte Anzeige erstatten."
+  },
+  {
+   "id": "v17",
+   "de": "entwenden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to steal (formal)",
+   "level": "extra",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "aber das Geld wurde entwendet",
+    "t": 201
+   },
+   "example_new": "Aus dem Auto wurde eine Tasche entwendet.",
+   "forms": "entwendet – hat entwendet"
+  },
+  {
+   "id": "v18",
+   "de": "Ausweis",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ausweise",
+   "en": "ID card",
+   "level": "core",
+   "group": "Dokumente",
+   "example_video": {
+    "text": "Aber die Ausweise, Karten und so waren noch da.",
+    "t": 201
+   },
+   "example_new": "Haben Sie Ihren Ausweis dabei?"
+  },
+  {
+   "id": "v19",
+   "de": "Kohle",
+   "pos": "Nomen, ugs.",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "money, cash (lit. coal)",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Das war natürlich für ihn wichtiger als die Kohle.",
+    "t": 201
+   },
+   "example_new": "Ich habe keine Kohle mehr."
+  },
+  {
+   "id": "v20",
+   "de": "Fundbüro",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Fundbüros",
+   "en": "lost-property office",
+   "level": "core",
+   "group": "Polizei",
+   "example_video": {
+    "text": "ich habe es schon mal im Fundbüro wiederbekommen",
+    "t": 220
+   },
+   "example_new": "Frag doch mal im Fundbüro nach!"
+  },
+  {
+   "id": "v21",
+   "de": "stehlen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to steal",
+   "level": "core",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "Es wurde aber gestohlen und weggeschmissen",
+    "t": 220
+   },
+   "example_new": "Wer hat mein Rad gestohlen?",
+   "forms": "stiehlt – stahl – hat gestohlen"
+  },
+  {
+   "id": "v22",
+   "de": "wegschmeißen",
+   "pos": "Verb, trennbar, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to throw away",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Es wurde aber gestohlen und weggeschmissen",
+    "t": 220
+   },
+   "example_new": "Schmeiß das nicht weg!",
+   "forms": "schmeißt weg – hat weggeschmissen"
+  },
+  {
+   "id": "v23",
+   "de": "abgeben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to hand in",
+   "level": "core",
+   "group": "Polizei",
+   "example_video": {
+    "text": "und hoffen, dass irgendjemand es abgegeben hat",
+    "t": 307
+   },
+   "example_new": "Ich habe die Tasche bei der Polizei abgegeben.",
+   "forms": "gibt ab – hat abgegeben"
+  },
+  {
+   "id": "v24",
+   "de": "einschließen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to lock in",
+   "level": "core",
+   "group": "Sicherheit",
+   "example_video": {
+    "text": "Sie hat ihre Sachen ins Auto eingeschlossen",
+    "t": 330
+   },
+   "example_new": "Ich schließe das Geld im Schrank ein.",
+   "forms": "schließt ein – hat eingeschlossen"
+  },
+  {
+   "id": "v25",
+   "de": "Diebstahl",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Diebstähle",
+   "en": "theft",
+   "level": "core",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "habe ich ganz oft mit Diebstählen zu tun",
+    "t": 414
+   },
+   "example_new": "Der Diebstahl passierte nachts.",
+   "note": "der Dieb"
+  },
+  {
+   "id": "v26",
+   "de": "Glück haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be lucky",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "aber ich hatte Glück",
+    "t": 257
+   },
+   "example_new": "Da hast du aber Glück gehabt!"
+  },
+  {
+   "id": "v27",
+   "de": "zufällig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "by chance",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Das kam eher zufällig",
+    "t": 257
+   },
+   "example_new": "Ich habe sie zufällig getroffen."
+  },
+  {
+   "id": "v28",
+   "de": "stecken lassen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to leave (a card/key) in",
+   "level": "core",
+   "group": "Verlieren",
+   "example_video": {
+    "text": "habe ich meine Sparkassenkarte in einem BVG-Automaten stecken lassen",
+    "t": 446
+   },
+   "example_new": "Ich habe den Schlüssel stecken lassen."
+  }
+ ],
+ "vocab_map": {
+  "title": "Verloren und gestohlen",
+  "groups": [
+   {
+    "label": "Gegenstände und Dokumente",
+    "items": [
+     "das Portemonnaie",
+     "die Brieftasche",
+     "der Ausweis",
+     "die Kohle"
+    ]
+   },
+   {
+    "label": "Verlieren und Finden",
+    "items": [
+     "liegen lassen",
+     "stecken lassen",
+     "zuletzt",
+     "absuchen",
+     "abklappern",
+     "wiederkriegen",
+     "abgeben",
+     "zufällig",
+     "Glück haben"
+    ]
+   },
+   {
+    "label": "Kriminalität und Polizei",
+    "items": [
+     "klauen",
+     "stehlen",
+     "entwenden",
+     "ausrauben",
+     "der Diebstahl",
+     "melden",
+     "Anzeige erstatten",
+     "das Fundbüro"
+    ]
+   },
+   {
+    "label": "Handeln",
+    "items": [
+     "die Karte sperren lassen",
+     "Maßnahmen ergreifen",
+     "einschließen",
+     "sich kümmern um",
+     "beten",
+     "wegschmeißen",
+     "ein paar Brocken"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Konjunktiv II: what would you do?",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Hypothetical: würde + infinitive; with sein/haben usually wäre/hätte.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich würde sofort die Bank anrufen.",
+    "Wenn ich mein Handy verlieren würde, wäre ich traurig.",
+    "Was würden Sie an meiner Stelle tun?"
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Was würdest du tun, wenn du dein Portemonnaie verlieren würdest?",
+     "t": 9
+    },
+    {
+     "text": "Ich würde erst mal suchen",
+     "t": 51
+    },
+    {
+     "text": "Ich wäre sehr nervös.",
+     "t": 220
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Konjunktiv II in the past",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). Past unreal: hätte/wäre + Partizip II.",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich es nicht gefunden hätte, wäre ich zur Polizei gegangen.",
+    "Hätte ich doch besser aufgepasst!",
+    "Das hätte ich nie gedacht."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Und was hätten Sie getan, wenn Sie es nicht wiedergefunden hätten?",
+     "t": 242
+    },
+    {
+     "text": "Dass das in Berlin passiert, hätte ich nicht gedacht.",
+     "t": 463
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive (Präteritum): wurde gestohlen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Vorgangspassiv in the past: wurde + Partizip II. With a person: wurde mir geklaut (dative).",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Mein Portemonnaie wurde gestohlen.",
+    "Die Karte wurde gesperrt.",
+    "Die Tasche wurde im Fundbüro abgegeben."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "aber das Geld wurde entwendet",
+     "t": 201
+    },
+    {
+     "text": "Es wurde aber gestohlen und weggeschmissen",
+     "t": 220
+    },
+    {
+     "text": "Nur mein Fahrrad wurde mir geklaut",
+     "t": 414
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent: Portemonnaie",
+  "explanation": "Portemonnaie comes from French. Germans say [pɔrtmɔˈneː] – stress on the last syllable, and the first e is silent: 'Port-mo-NEE'. Other French loanwords also stress the end: Büro, Café (often), Restaurant [rɛstoˈrãː].",
+  "items": [
+   {
+    "de": "das Portemonnaie",
+    "note": "Port-mo-NEE"
+   },
+   {
+    "de": "das Fundbüro",
+    "note": "Fund-bü-RO"
+   },
+   {
+    "de": "der Diebstahl",
+    "note": "DIEB-stahl"
+   },
+   {
+    "de": "Anzeige erstatten",
+    "note": "AN-zei-ge er-STAT-ten"
+   }
+  ],
+  "task": "Sagen Sie laut: „Mein Portemonnaie wurde gestohlen. Ich möchte Anzeige erstatten.“"
+ },
+ "real_life": [
+  {
+   "title": "Auf der Polizeiwache",
+   "context": "Sie melden einen Diebstahl. / You report a theft.",
+   "lines": [
+    {
+     "speaker": "Polizist",
+     "text": "Guten Tag, was kann ich für Sie tun?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Mein Portemonnaie wurde gestohlen. Ich möchte Anzeige erstatten."
+    },
+    {
+     "speaker": "Polizist",
+     "text": "Wann und wo ist das passiert?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Heute Vormittag in der U-Bahn. Ich habe es erst zu Hause gemerkt."
+    },
+    {
+     "speaker": "Polizist",
+     "text": "Was war drin?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Mein Ausweis, zwei Karten und ungefähr 50 Euro. Die Karten habe ich schon sperren lassen."
+    }
+   ]
+  },
+  {
+   "title": "Im Fundbüro",
+   "context": "Sie fragen nach einer Tasche. / You ask about a bag.",
+   "lines": [
+    {
+     "speaker": "Sie",
+     "text": "Guten Tag, ich habe gestern im Bus meine Tasche liegen lassen. Wurde sie vielleicht abgegeben?"
+    },
+    {
+     "speaker": "Mitarbeiterin",
+     "text": "Wie sieht sie denn aus?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Schwarz, aus Leder, mit einem Portemonnaie drin."
+    },
+    {
+     "speaker": "Mitarbeiterin",
+     "text": "Moment … Ja, die ist hier. Ich brauche bitte Ihren Ausweis."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Da habe ich aber Glück gehabt!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Fundbüro",
+     "Ort für gefundene Sachen"
+    ],
+    [
+     "Anzeige erstatten",
+     "der Polizei eine Straftat melden"
+    ],
+    [
+     "klauen",
+     "stehlen (ugs.)"
+    ],
+    [
+     "die Kohle",
+     "das Geld (ugs.)"
+    ],
+    [
+     "abklappern",
+     "nacheinander alle Orte besuchen"
+    ],
+    [
+     "liegen lassen",
+     "etwas vergessen und nicht mitnehmen"
+    ],
+    [
+     "die Karte sperren",
+     "eine Karte blockieren"
+    ],
+    [
+     "entwenden",
+     "stehlen (formell)"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Geschichten",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wer hat dem Mann in Spanien geholfen?",
+     "options": [
+      "der Bahnwärter",
+      "die Polizei",
+      "seine Mutter"
+     ],
+     "answer": 0,
+     "explain": "„… mit dem Bahnwärter gesprochen …“",
+     "t": 91
+    },
+    {
+     "q": "Was hat die Frau mit ihrer Mama gemacht?",
+     "options": [
+      "gebetet",
+      "die Polizei angerufen",
+      "gesucht"
+     ],
+     "answer": 0,
+     "explain": "„… wir haben gemeinsam gebetet …“",
+     "t": 135
+    },
+    {
+     "q": "Wie kam der Ausweis zurück?",
+     "options": [
+      "Er lag im Briefkasten.",
+      "Per Post vom Fundbüro.",
+      "Die Polizei brachte ihn."
+     ],
+     "answer": 0,
+     "explain": "„… in meinen Briefkasten geworfen …“",
+     "t": 257
+    },
+    {
+     "q": "Wie oft wurde Marias Fahrrad geklaut?",
+     "options": [
+      "viermal",
+      "einmal",
+      "dreimal"
+     ],
+     "answer": 0,
+     "explain": "„… schon viermal …“",
+     "t": 414
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 3 hat ihr Portemonnaie schon oft verloren.",
+     "answer": false,
+     "explain": "„Es ist mir noch nie passiert …“",
+     "t": 58
+    },
+    {
+     "q": "Bei dem Freund wurde das Geld entwendet, aber die Ausweise waren noch da.",
+     "answer": true,
+     "explain": "„… das Geld wurde entwendet …“",
+     "t": 201
+    },
+    {
+     "q": "Die Polizei sagt, Diebstahl am See kommt selten vor.",
+     "answer": false,
+     "explain": "„… das kommt dreimal am Tag vor …“",
+     "t": 355
+    },
+    {
+     "q": "Ein Fremder hat Caris Namen gegoogelt, um ihr die Karte zurückzugeben.",
+     "answer": true,
+     "explain": "„… jemand meinen Namen gegoogelt …“",
+     "t": 446
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Was würden Sie tun?",
+   "instruction_de": "Ergänzen Sie würde, wäre oder hätte.",
+   "instruction_en": "würde, wäre or hätte.",
+   "items": [
+    {
+     "q": "Ich ___ erst mal suchen.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "würde + Infinitiv."
+    },
+    {
+     "q": "Ich ___ sehr nervös.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Wenn ich kein Geld ___, würde ich meine Eltern anrufen.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "haben → hätte."
+    },
+    {
+     "q": "Was ___ du tun, wenn du dein Handy verlierst?",
+     "answers": [
+      "würdest"
+     ],
+     "explain": "du würdest."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv im Präteritum",
+   "instruction_de": "Ergänzen Sie wurde/wurden + Partizip.",
+   "instruction_en": "Past passive.",
+   "items": [
+    {
+     "q": "Mein Fahrrad ___ geklaut.",
+     "answers": [
+      "wurde"
+     ],
+     "explain": "Singular: wurde."
+    },
+    {
+     "q": "Die Karten ___ gesperrt.",
+     "answers": [
+      "wurden"
+     ],
+     "explain": "Plural: wurden."
+    },
+    {
+     "q": "Das Geld wurde ___. (entwenden)",
+     "answers": [
+      "entwendet"
+     ],
+     "explain": "Partizip ohne ge-."
+    },
+    {
+     "q": "Die Tasche wurde im Fundbüro ___. (abgeben)",
+     "answers": [
+      "abgegeben"
+     ],
+     "explain": "trennbar: ab-ge-geben."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "instruction_de": "Ergänzen Sie hätte oder wäre.",
+   "instruction_en": "hätte or wäre.",
+   "items": [
+    {
+     "q": "Was ___ Sie getan, wenn Sie es nicht gefunden hätten?",
+     "answers": [
+      "hätten"
+     ],
+     "explain": "tun → haben."
+    },
+    {
+     "q": "Ich ___ zur Polizei gegangen.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "gehen → sein."
+    },
+    {
+     "q": "Das ___ ich nicht gedacht.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "denken → haben."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "sperren lassen.",
+      "Ich",
+      "würde",
+      "die Karten"
+     ],
+     "answer": "Ich würde die Karten sperren lassen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gestohlen.",
+      "wurde",
+      "Mein Portemonnaie"
+     ],
+     "answer": "Mein Portemonnaie wurde gestohlen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Anzeige",
+      "Ich",
+      "erstatten.",
+      "möchte"
+     ],
+     "answer": "Ich möchte Anzeige erstatten.",
+     "alt": []
+    },
+    {
+     "words": [
+      "dass es jemand",
+      "abgegeben hat.",
+      "Ich hoffe,"
+     ],
+     "answer": "Ich hoffe, dass es jemand abgegeben hat.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„ein paar Brocken Spanisch“",
+     "options": [
+      "ein bisschen Spanisch",
+      "sehr gutes Spanisch",
+      "spanisches Essen"
+     ],
+     "answer": 0,
+     "explain": "= wenige Wörter.",
+     "t": 91
+    },
+    {
+     "q": "„Maßnahmen ergreifen“",
+     "options": [
+      "etwas tun, um ein Problem zu lösen",
+      "etwas messen",
+      "etwas verlieren"
+     ],
+     "answer": 0,
+     "explain": "= handeln.",
+     "t": 68
+    },
+    {
+     "q": "„Du Arme!“",
+     "options": [
+      "Das tut mir leid für dich.",
+      "Du hast kein Geld.",
+      "Du bist schwach."
+     ],
+     "answer": 0,
+     "explain": "Mitleid ausdrücken.",
+     "t": 443
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Verlustmeldung",
+   "instruction_de": "Sie haben Ihr Portemonnaie verloren. Schreiben Sie eine E-Mail an das Fundbüro (60–80 Wörter): wann, wo, wie es aussieht, was drin ist und wie man Sie erreicht.",
+   "instruction_en": "Write to the lost-property office.",
+   "items": [
+    {
+     "q": "E-Mail an das Fundbüro"
+    }
+   ],
+   "model": "Sehr geehrte Damen und Herren, am Dienstag, dem 12. März, habe ich gegen 18 Uhr in der U-Bahn-Linie U2 mein Portemonnaie liegen lassen. Es ist braun, aus Leder und ziemlich klein. Darin sind mein Personalausweis, meine Bankkarte, mein Führerschein und etwa 30 Euro. Die Bankkarte habe ich schon sperren lassen. Wurde das Portemonnaie vielleicht bei Ihnen abgegeben? Sie erreichen mich unter der Telefonnummer 0151 1234567. Vielen Dank im Voraus! Mit freundlichen Grüßen, Lena Fischer"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Rollenspiel: Melden Sie auf der Polizeiwache einen Diebstahl. / Report a theft.",
+  "prep": [
+   "Was wurde gestohlen?",
+   "Wann und wo?",
+   "Was war drin?"
+  ],
+  "starters": [
+   "Mein … wurde gestohlen.",
+   "Ich möchte Anzeige erstatten.",
+   "Das ist heute … passiert.",
+   "Darin waren …",
+   "Ich habe schon …"
+  ],
+  "checklist": [
+   "I used the past passive (wurde …).",
+   "I said when and where.",
+   "I described the contents.",
+   "I asked what to do next."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wohin bringt man gefundene Sachen?",
+    "a": "ins Fundbüro (oder zur Polizei)"
+   },
+   {
+    "q": "Was macht man als Erstes mit den Bankkarten?",
+    "a": "Man lässt sie sperren."
+   },
+   {
+    "q": "Passiv: Jemand hat mein Rad gestohlen. →",
+    "a": "Mein Rad wurde gestohlen."
+   },
+   {
+    "q": "Umgangssprachlich für „stehlen“?",
+    "a": "klauen"
+   },
+   {
+    "q": "Was hätten Sie getan? – Ich ___ zur Polizei gegangen.",
+    "a": "wäre"
+   },
+   {
+    "q": "„die Kohle“ bedeutet …?",
+    "a": "das Geld (ugs.)"
+   }
+  ],
+  "can_do": [
+   "I can talk about what I would do.",
+   "I can report a theft.",
+   "I can use the past passive.",
+   "I can use hätte/wäre + Partizip."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Haben Sie schon einmal etwas Wichtiges verloren?",
+   "Was würden Sie tun, wenn Sie Ihr Handy verlieren würden?",
+   "Wurde Ihnen schon einmal etwas gestohlen?",
+   "Was tragen Sie immer in Ihrem Portemonnaie?"
+  ]
+ },
+ "culture_note": {
+  "title": "Fundbüro und Ehrlichkeit",
+  "text": "Every German town has a Fundbüro (lost-property office), usually run by the city; Deutsche Bahn and transport companies like Berlin's BVG have their own. By law, a finder must hand in or report anything worth more than 10 euros, and the owner then owes a Finderlohn (finder's reward) of 5 % of the value up to 500 euros and 3 % above that. If you lose your bank card, call the central blocking number 116 116 at once. A lost ID card (Personalausweis) must be reported to the Bürgeramt or the police."
+ }
+}
