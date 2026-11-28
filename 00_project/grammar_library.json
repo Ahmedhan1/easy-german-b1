@@ -7174,5 +7174,71 @@
    }
   ],
   "first_ep": 117
+ },
+ "praefix_zer": {
+  "title_de": "Verben mit „zer-“",
+  "title_en": "Verbs with the prefix zer-",
+  "level_note": null,
+  "explanation": "zer- is an inseparable, unstressed prefix. Its image: something whole breaks into many small pieces or is destroyed. Base verb + zer-: reißen → zerreißen (tear to pieces), treten → zertreten (stamp flat), drücken → zerdrücken, brechen → zerbrechen, kauen → zerkauen, fallen → zerfallen. From adjectives: klein → zerkleinern. Compare ver-: verkleinern = make smaller (it still exists); zerkleinern = into tiny pieces (the original form is gone). Partizip II without ge-: zerrissen, zertreten, zerbrochen.",
+  "table": {
+   "head": [
+    "Basis",
+    "zer-Verb",
+    "Ergebnis"
+   ],
+   "rows": [
+    [
+     "reißen",
+     "zerreißen",
+     "in viele Stücke"
+    ],
+    [
+     "treten",
+     "zertreten",
+     "flach, kaputt"
+    ],
+    [
+     "klein",
+     "zerkleinern",
+     "ganz klein"
+    ],
+    [
+     "quetschen",
+     "zerquetschen",
+     "Saft kommt raus"
+    ],
+    [
+     "brechen",
+     "zerbrechen",
+     "in Scherben"
+    ],
+    [
+     "kauen",
+     "zerkauen",
+     "nichts mehr übrig"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Er zerreißt das Foto.",
+   "Bitte zertreten Sie die Kartons vor dem Wegwerfen.",
+   "Das Glas ist beim Umzug zerbrochen."
+  ],
+  "pitfall": "zer- is never separated and never stressed. Don't mix up verkleinern (smaller) and zerkleinern (into pieces).",
+  "quick_check": [
+   {
+    "q": "Partizip II von „zerreißen“?",
+    "a": "zerrissen"
+   },
+   {
+    "q": "Bild von „zer-“?",
+    "a": "etwas geht in viele Teile kaputt"
+   },
+   {
+    "q": "verkleinern oder zerkleinern: Foto kleiner machen?",
+    "a": "verkleinern"
+   }
+  ],
+  "first_ep": 118
  }
 }
