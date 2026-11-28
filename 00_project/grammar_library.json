@@ -7103,5 +7103,76 @@
    }
   ],
   "first_ep": 115
+ },
+ "praefix_ent": {
+  "title_de": "Verben mit „ent-“",
+  "title_en": "Verbs with the prefix ent-",
+  "level_note": null,
+  "explanation": "ent- is an inseparable prefix: it always stays on the verb and is unstressed (entDEcken, entSPANnen). Its basic meaning is 'away from, stopping or removing something': spannen → entspannen (stop tension), fern → sich entfernen (move away), die Hülle → enthüllen (take the cover off), die Decke → entdecken (uncover = discover), die Waffe → entwaffnen (take the weapon away), laufen → entlaufen (run away). The Partizip II has no ge-: entdeckt, entspannt, entlaufen.",
+  "table": {
+   "head": [
+    "Basis",
+    "ent-Verb",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "spannen",
+     "entspannen",
+     "Spannung weg → relaxen"
+    ],
+    [
+     "fern",
+     "sich entfernen",
+     "weggehen"
+    ],
+    [
+     "die Hülle",
+     "enthüllen",
+     "Hülle wegnehmen"
+    ],
+    [
+     "die Decke",
+     "entdecken",
+     "finden"
+    ],
+    [
+     "die Waffe",
+     "entwaffnen",
+     "Waffe wegnehmen"
+    ],
+    [
+     "laufen",
+     "entlaufen",
+     "weglaufen"
+    ],
+    [
+     "fallen",
+     "entfallen",
+     "vergessen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich entspanne mich in der Badewanne.",
+   "Kolumbus hat Amerika nicht als Erster entdeckt.",
+   "Unsere Katze ist gestern entlaufen."
+  ],
+  "pitfall": "ent- is never separated: Ich entdecke … (not: Ich decke … ent). Partizip without ge-: hat entdeckt.",
+  "quick_check": [
+   {
+    "q": "Partizip II von „entdecken“?",
+    "a": "entdeckt"
+   },
+   {
+    "q": "Was bedeutet „entfallen“?",
+    "a": "vergessen / nicht mehr einfallen"
+   },
+   {
+    "q": "Gegenteil von „verhüllen“?",
+    "a": "enthüllen"
+   }
+  ],
+  "first_ep": 117
  }
 }
