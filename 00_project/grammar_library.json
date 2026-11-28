@@ -6029,5 +6029,72 @@
    }
   ],
   "first_ep": 85
+ },
+ "du_sie_regeln": {
+  "title_de": "Duzen oder siezen? Regeln und Formen",
+  "title_en": "du or Sie? Rules and forms",
+  "level_note": null,
+  "explanation": "Sie (formal): strangers, adults you don't know, officials (police, bank, authorities), doctors, teachers (from Oberstufe, teachers also say Sie to pupils), older people, most business contacts. du (informal): family, friends, children, young people among themselves, many start-ups and some companies, online. The switch: the older or higher-ranking person offers the du (das Du anbieten): 'Wollen wir uns duzen?' / 'Sie können mich gern duzen.' Forms: Sie + 3rd person plural verb (Sie kommen), possessive Ihr, dative Ihnen; du + -st (du kommst), dein, dir/dich; plural informal: ihr (ihr kommt), euer, euch.",
+  "table": {
+   "head": [
+    "",
+    "formell",
+    "informell (Sg.)",
+    "informell (Pl.)"
+   ],
+   "rows": [
+    [
+     "Nominativ",
+     "Sie kommen",
+     "du kommst",
+     "ihr kommt"
+    ],
+    [
+     "Akkusativ",
+     "Ich sehe Sie.",
+     "Ich sehe dich.",
+     "Ich sehe euch."
+    ],
+    [
+     "Dativ",
+     "Ich helfe Ihnen.",
+     "Ich helfe dir.",
+     "Ich helfe euch."
+    ],
+    [
+     "Possessiv",
+     "Ihr Auto",
+     "dein Auto",
+     "euer Auto"
+    ],
+    [
+     "Imperativ",
+     "Kommen Sie!",
+     "Komm!",
+     "Kommt!"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Darf ich Ihnen das Du anbieten?",
+   "Wollen wir uns duzen?",
+   "Entschuldigung, können Sie mir helfen?"
+  ],
+  "pitfall": "When in doubt, start with Sie. It is easy to switch to du – but switching back is awkward.",
+  "quick_check": [
+   {
+    "q": "Ich helfe ___. (Sie)",
+    "a": "Ihnen"
+   },
+   {
+    "q": "Wer bietet das Du an?",
+    "a": "die ältere oder höhere Person"
+   },
+   {
+    "q": "Beim Arzt: du oder Sie?",
+    "a": "Sie"
+   }
+  ],
+  "first_ep": 86
  }
 }

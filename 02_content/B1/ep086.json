@@ -1,0 +1,1670 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 86,
+ "video_id": "R7DKffk25_g",
+ "video_title": "Duzen und Siezen | Easy German 133",
+ "duration_s": 595,
+ "title_de": "Duzen und Siezen",
+ "title_en": "du or Sie?",
+ "hook": "American guest presenter Matt asks Berliners the question every learner struggles with: when do you say 'du' and when 'Sie'? The answers are surprisingly different – from 'always start with Sie' to 'I say du to everyone' – and even Germans aren't sure. Plus: the strange moment when your teacher suddenly says 'Sie' to you at 18.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich weiß, wann man duzt und wann man siezt.",
+   "en": "I know when to use du and when Sie."
+  },
+  {
+   "de": "Ich kann das Du anbieten oder fragen, ob man sich duzt.",
+   "en": "I can offer or ask about using du."
+  },
+  {
+   "de": "Ich kann die Formen von Sie, du und ihr richtig verwenden.",
+   "en": "I can use the forms of Sie, du and ihr."
+  },
+  {
+   "de": "Ich kann über Höflichkeit und Abstand sprechen.",
+   "en": "I can talk about politeness and distance."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "die richtige Anrede wählen",
+   "das Du anbieten",
+   "peinliche Situationen lösen"
+  ],
+  "wortschatz": [
+   "Anrede",
+   "Höflichkeit",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "du oder Sie? Formen und Regeln",
+   "Hier wird geduzt.",
+   "als ob …"
+  ],
+  "aussprache": [
+   "Sie, sie und Sie – Betonung"
+  ],
+  "landeskunde": "Das Du anbieten",
+  "film": "Duzen und Siezen"
+ },
+ "meet_episode": {
+  "intro": "Matt, a former Easy German viewer from the USA who now works with the team, asks people in Berlin to explain the difference between duzen and siezen.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Matt",
+    "role": "guest presenter from the USA"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Is there a polite form in your language?",
+   "Do you say du or Sie to your teacher?",
+   "Have you ever used the wrong form?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is Matt from?",
+     "options": [
+      "The USA",
+      "England",
+      "Canada"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Is there one clear rule, according to the answers?",
+     "options": [
+      "No, people answer very differently",
+      "Yes, everyone agrees",
+      "Only for children"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Matt think at the end?",
+     "options": [
+      "The Germans themselves aren't sure",
+      "It's very easy",
+      "Only du is used today"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "When may you say du to someone you don't know well, according to Person 1?",
+     "options": [
+      "When they offer it",
+      "Always",
+      "Never"
+     ],
+     "answer": 0,
+     "t": 79
+    },
+    {
+     "q": "Why does Person 10 say du to almost everyone?",
+     "options": [
+      "Sie builds a wall; she prefers informal",
+      "She doesn't know Sie",
+      "She is very young"
+     ],
+     "answer": 0,
+     "t": 282
+    },
+    {
+     "q": "Who should you always say Sie to, according to Person 6?",
+     "options": [
+      "The police – they are officials",
+      "Friends",
+      "Children"
+     ],
+     "answer": 0,
+     "t": 212
+    },
+    {
+     "q": "What happened to Person 15's father?",
+     "options": [
+      "People told him to say Sie",
+      "He got a fine",
+      "Nothing"
+     ],
+     "answer": 0,
+     "t": 445
+    },
+    {
+     "q": "When do teachers start saying Sie to pupils?",
+     "options": [
+      "In the upper school, at about 18",
+      "In year 5",
+      "Never"
+     ],
+     "answer": 0,
+     "t": 463
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, liebe Leute! Wir sind heute in unserem Büro hier in Berlin, und bei uns ist Matt. Hi, Matt!"
+  },
+  {
+   "id": "s002",
+   "t": 6,
+   "speaker": "Matt",
+   "text": "Hallo!"
+  },
+  {
+   "id": "s003",
+   "t": 6,
+   "speaker": "Cari",
+   "text": "Matt ist selber mal ein Easy-German-Zuschauer gewesen, so wie ihr. Mittlerweile ist Matt ja Teil von unserem Team geworden, kann man sagen. Matt hat schon die ersten Videos in Amerika produziert, Easy English, vielleicht habt ihr das gesehen. Und er hat sich überlegt, diese Woche mal eine Easy-German-Episode zu drehen. Matt, was fragst du denn die Leute in Berlin?"
+  },
+  {
+   "id": "s004",
+   "t": 31,
+   "speaker": "Matt",
+   "text": "Unser Thema heute ist Duzen und Siezen. Als Amerikaner und Anfänger ist es ein schwieriges Thema für mich. Also habe ich die Frage den Leuten gestellt.",
+   "flag": "unclear",
+   "note": "Non-native speaker; lightly smoothed"
+  },
+  {
+   "id": "s005",
+   "t": 41,
+   "speaker": "Cari",
+   "text": "Ja, super schwieriges Thema, sogar für Deutsche. Wir sind gespannt. In vielen Sprachen gibt's das ja gar nicht, diesen Unterschied mit der Anrede. Und wir freuen uns jetzt auf deine Antworten. Hier ist ein Mikrofon. Los geht's, viel Spaß!"
+  },
+  {
+   "id": "s006",
+   "t": 67,
+   "speaker": "Matt",
+   "text": "Wir drehen einen Sprachkurs, und wir haben eine Frage. Für Anfänger ist es ein bisschen schwierig, Duzen und Siezen zu verstehen. Können Sie mir das erklären?"
+  },
+  {
+   "id": "s007",
+   "t": 79,
+   "speaker": "Person 1",
+   "text": "Also, siezen würde ich jemanden, wenn du Respekt bewahren möchtest. Du kennst denjenigen ja noch gar nicht, dann musst du siezen. Duzen, wenn du schon mit jemandem vertraut bist, wenn du den schon kennst, wie deine Freunde oder so, dann darfst du duzen. Außer: Derjenige bietet es dir an, ihn zu duzen. Dann darfst du.",
+   "flag": "unclear",
+   "note": "ASR: 'wenn du P mit jemanden bist'"
+  },
+  {
+   "id": "s008",
+   "t": 99,
+   "speaker": "Person 2",
+   "text": "Das ist eben nicht wie in England. Unter jungen Leuten ist es üblich, dass man sich duzt, aber zu älteren Leuten sagt man „Sie“. Wenn er dir anbietet oder selber „du“ sagt, dann kann man „du“ sagen. Aber es ist immer eine Frage von Achtung des älteren, des würdigeren Menschen. Insoweit kann man da keine feste Regelung treffen. Dieses Duzen wird immer üblicher, aber es ist auch immer ein bisschen plump."
+  },
+  {
+   "id": "s009",
+   "t": 136,
+   "speaker": "Person 3",
+   "text": "Also „Sie“ sagt man normalerweise zu etwas älteren Menschen. „Du“ kann man zu diesen Menschen auch sagen, wenn es dir angeboten wird. Also wenn diese Menschen sagen: Kannst mich duzen, dann ist es okay. Und bei jüngeren Menschen sagt man „du“. Wir sind Berlin, da darfst du alles."
+  },
+  {
+   "id": "s010",
+   "t": 159,
+   "speaker": "Person 4",
+   "text": "Also im Deutschen ist „Sie“ die Höflichkeitsform, wenn man Leute nicht kennt zum Beispiel und respektvoll ist. Dann siezt man. Bei Freunden duzt man, und Fremde siezt man."
+  },
+  {
+   "id": "s011",
+   "t": 183,
+   "speaker": "Person 5",
+   "text": "Ältere Leute nehmen das manchmal ganz übel. Also ältere Leute würde ich erst mal siezen, und jüngere Leute kann man ruhig duzen.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 199,
+   "speaker": "Person 6",
+   "text": "Personen, die man gut kennt, Bekannte, Freunde, die duzt man. Und fremde Leute, die siezt man in der Regel. Förmlicher."
+  },
+  {
+   "id": "s013",
+   "t": 208,
+   "speaker": "Matt",
+   "text": "Zum Beispiel die Polizei: Muss man duzen oder siezen?"
+  },
+  {
+   "id": "s014",
+   "t": 212,
+   "speaker": "Person 6",
+   "text": "Die siezt man. Das sind Beamte. Wenn man die duzt, ist das schlecht."
+  },
+  {
+   "id": "s015",
+   "t": 223,
+   "speaker": "Person 7",
+   "text": "Siezen ist normalerweise für eine Respektperson. Lehrer oder Eltern oder so, die werden gesiezt, vor allem ältere Leute. Und duzen: Sie können Freunde duzen, Leute, mit denen Sie schon vertraut sind.",
+   "flag": "unclear",
+   "note": "Partly unclear; in some families parents are addressed with 'Sie'"
+  },
+  {
+   "id": "s016",
+   "t": 240,
+   "speaker": "Person 8",
+   "text": "Meistens ist es dann okay: Wenn Sie fragen „Kann ich dich duzen?“, dann sagen die meisten Ja."
+  },
+  {
+   "id": "s017",
+   "t": 248,
+   "speaker": "Person 9",
+   "text": "Na ja, Siezen ist ja so eine Respektform. Das macht man bei Leuten, die man nicht kennt. Und Leute, mit denen man ziemlich, sage ich mal, eng ist, die könnte man duzen. Also oft sagt jemand von selbst heraus: Du darfst mich duzen."
+  },
+  {
+   "id": "s018",
+   "t": 265,
+   "speaker": "Person 10",
+   "text": "Interessante Frage. Normalerweise, also ich wurde so erzogen, dass ich Menschen, die älter sind, Autoritätspersonen zum Beispiel, wenn du bei einem Termin bist, beim Arzt oder wo auch immer, da wird gesiezt. Vor allem Leute, die älter sind als du, die siezt du."
+  },
+  {
+   "id": "s019",
+   "t": 282,
+   "speaker": "Person 10",
+   "text": "Ich bin jetzt zum Beispiel eine Person, ich bin sehr offen, sehr kommunikativ, und ich habe immer das Gefühl: Wenn man siezt, baut man automatisch irgendwie eine Wand auf. Also es ist sehr viel formeller, und ich mag es lieber informeller. Darum duze ich meistens alle Leute, egal ob das Menschen sind in meinem Alter oder ob das ältere Menschen sind."
+  },
+  {
+   "id": "s020",
+   "t": 307,
+   "speaker": "Person 11",
+   "text": "Also als ich jung war, wurde nur geduzt, wer mein Freund, meine Freundin war, Klassenkameraden. Die anderen, auch von meinem Alter oder etwas älter, die mir aber nicht näher dran waren, die wurden gesiezt. Die Großen auch. Als mein Sohn studierte – der ist jetzt 42 –, da wurde alles geduzt."
+  },
+  {
+   "id": "s021",
+   "t": 329,
+   "speaker": "Matt",
+   "text": "Ist es eine gute Idee zu fragen, oder nur zu duzen?"
+  },
+  {
+   "id": "s022",
+   "t": 334,
+   "speaker": "Person 11",
+   "text": "Nein, du fängst immer an, wenn du denjenigen nicht kennst, zu siezen. Immer."
+  },
+  {
+   "id": "s023",
+   "t": 340,
+   "speaker": "Matt",
+   "text": "Gibt es eine peinliche Situation, wenn man Duzen oder Siezen benutzt?"
+  },
+  {
+   "id": "s024",
+   "t": 346,
+   "speaker": "Person 11",
+   "text": "Es kann dazu kommen, wenn du anfängst zu duzen, dass du doch schon angeranzt wirst: Seit wann kennen wir uns? Beispielsweise: Ich gehe zum Arzt, der duzt mich. Da bin ich sehr vorsichtig, dass ich ihn auch duze. Oder ich bin in Behandlung bei einem alten Professor. Der duzt mich, aber das wäre so eine Gleichstellung, als ob ich mich ihm anbiedere, und das macht man nicht. Wenn er dann sagt: Na gut, ich heiße Fritz oder Mohamed, dann kann man natürlich darauf eingehen.",
+   "flag": "unclear",
+   "note": "ASR: 'dass du doch schon angerempelt wirst'; partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 385,
+   "speaker": "Person 12",
+   "text": "Mich würde es jetzt nicht sauer machen, vor allem nicht, wenn ich einen ausländischen Akzent hören würde dabei. Aber vielleicht so offizielle Termine, an der Bank oder irgendwie so was, oder Polizisten: Das ist so ein Zeichen von einem gewissen Abstand voneinander, ne?"
+  },
+  {
+   "id": "s026",
+   "t": 406,
+   "speaker": "Person 13",
+   "text": "Wenn man da jetzt schüchtern ist, dann denkt man so: Das ist jetzt aber unangenehm. Oder man sagt: Hey, okay, fangen wir noch mal von vorne an, dann halt mit „Sie“.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s027",
+   "t": 434,
+   "speaker": "Person 14",
+   "text": "Wenn ich jetzt auf der Straße jemanden anspreche, dann sieze ich den auch in der Regel. Es sei denn, das sind ganz junge Leute."
+  },
+  {
+   "id": "s028",
+   "t": 445,
+   "speaker": "Person 15",
+   "text": "Also mein Vater zum Beispiel duzt jeden. Und da kam es öfter vor, dass Leute gesagt haben: Sie müssen mich mit „Sie“ ansprechen. Und ja, das war peinlich."
+  },
+  {
+   "id": "s029",
+   "t": 455,
+   "speaker": "Person 16",
+   "text": "Wenn ich zum Beispiel meinen Lehrer duze, das ist peinlich. Oder wenn ich einen Polizisten duze, macht man auch nicht."
+  },
+  {
+   "id": "s030",
+   "t": 463,
+   "speaker": "Person 17",
+   "text": "Zum Beispiel in der Schule früher. Das ist eine ganz witzige Sache, weil in der Oberstufe – das ist die 11., 12., 13. Klasse im Gymnasium –, da wird man auf einmal gesiezt, weil dann bist du 18. Und wie gesagt, ab 18 siezt man meistens die Jugendlichen, die Halberwachsenen."
+  },
+  {
+   "id": "s031",
+   "t": 483,
+   "speaker": "Person 17",
+   "text": "Und auch Lehrer, die ich seit der fünften Klasse zum Beispiel hatte und die mich immer mit Vornamen und „du“ angesprochen haben, die mussten mich dann siezen und „Frau …“ sagen. Und das war dann doch irgendwie nicht unangenehm, aber ein sehr, sehr komisches Gefühl. Zum Beispiel, wenn man im Unterricht sitzt, und dann plötzlich: „Kannst du mir mal kurz erklären …“ – und dann: „Ah, können Sie mir kurz erklären …“"
+  },
+  {
+   "id": "s032",
+   "t": 512,
+   "speaker": "Cari",
+   "text": "Ja, Matt, das war deine Episode für heute. Was mich jetzt interessiert: Bist du denn jetzt schlauer geworden?"
+  },
+  {
+   "id": "s033",
+   "t": 519,
+   "speaker": "Matt",
+   "text": "Nicht wirklich. Ich habe so viele verschiedene Antworten bekommen, und ich denke, die Deutschen sind sich selbst nicht so sicher."
+  },
+  {
+   "id": "s034",
+   "t": 530,
+   "speaker": "Cari",
+   "text": "Das ist nämlich leider der Fall beim Duzen und Siezen. Dieses Thema ist, na ja, ein Thema, das auch sehr unterschiedlich ist in Deutschland. Verschiedene Generationen behandeln das anders, in verschiedenen Städten wird das anders gehandhabt, in verschiedenen sozialen Schichten auch. In Firmen kann das anders sein: In manchen Firmen duzt sich jeder, jeder duzt den Chef, in manchen anderen Firmen ist das unmöglich."
+  },
+  {
+   "id": "s035",
+   "t": 553,
+   "speaker": "Cari",
+   "text": "Also, wir hoffen, dass ihr vielleicht einen kleinen Einblick bekommen habt. Danke, Matt, dass du dabei warst!"
+  },
+  {
+   "id": "s036",
+   "t": 558,
+   "speaker": "Matt",
+   "text": "Ja, danke!"
+  },
+  {
+   "id": "s037",
+   "t": 559,
+   "speaker": "Cari",
+   "text": "Danke fürs Zuschauen und bis zur nächsten Woche bei Easy German! Tschüss!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 560,
+   "asr": "Contact address and Patreon support plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (09:20–09:52) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Berlin episode with guest presenter Matt (USA). Auto-generated captions of fair quality with many spelling variants of duzen/siezen ('dutzen', 'sizen', 'sieen') – normalised.",
+   "confidence": "medium"
+  },
+  {
+   "t": 67,
+   "asr": "dutzen und sizen",
+   "edited": "Duzen und Siezen",
+   "reason": "ASR (systematic)",
+   "confidence": "high"
+  },
+  {
+   "t": 133,
+   "asr": "sagen sie immer du nein im cooler nein",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 175,
+   "asr": "das ist so eine Frage nutze ich manche Leute und ich sag kannst mir auch nutzen",
+   "edited": "(omitted)",
+   "reason": "Garbled ('nutzen' for 'duzen')",
+   "confidence": "low"
+  },
+  {
+   "t": 207,
+   "asr": "förmlicher so z. die Polizei",
+   "edited": "Förmlicher. – Zum Beispiel die Polizei",
+   "reason": "ASR segmentation",
+   "confidence": "medium"
+  },
+  {
+   "t": 236,
+   "asr": "ja so soll man siez immer benutzen und dann wenn man bet dann ist es okay vol dzen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 343,
+   "asr": "angerempelt … ind dem kennen wir uns",
+   "edited": "angeranzt … Seit wann kennen wir uns?",
+   "reason": "ASR; meaning from context",
+   "confidence": "low"
+  },
+  {
+   "t": 368,
+   "asr": "als ob ich ihm ich mich ihm anbietere",
+   "edited": "als ob ich mich ihm anbiedere",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 409,
+   "asr": "hey kannst du mir eine Zigarette geben sage ich das ist meine letzte Schl",
+   "edited": "(omitted)",
+   "reason": "Unclear anecdote",
+   "confidence": "low"
+  },
+  {
+   "t": 423,
+   "asr": "wenn man jetzt z.B vorgicht ist oder irgendwo anders die Leute sollte man in der Regel sizen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "duzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to address with 'du'",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "dann darfst du duzen",
+    "t": 79
+   },
+   "example_new": "Wir duzen uns.",
+   "forms": "duzt – hat geduzt"
+  },
+  {
+   "id": "v02",
+   "de": "siezen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to address with 'Sie'",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "dann musst du siezen",
+    "t": 79
+   },
+   "example_new": "Ich sieze meine Chefin.",
+   "forms": "siezt – hat gesiezt"
+  },
+  {
+   "id": "v03",
+   "de": "Anrede",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Anreden",
+   "en": "form of address",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "diesen Unterschied mit der Anrede",
+    "t": 41
+   },
+   "example_new": "Welche Anrede ist hier richtig?",
+   "note": "ansprechen"
+  },
+  {
+   "id": "v04",
+   "de": "Respekt bewahren",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to maintain respect",
+   "level": "expression",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "wenn du Respekt bewahren möchtest",
+    "t": 79
+   },
+   "example_new": "Auch im Streit sollte man Respekt bewahren."
+  },
+  {
+   "id": "v05",
+   "de": "vertraut sein mit",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be familiar/close with",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "wenn du schon mit jemandem vertraut bist",
+    "t": 79
+   },
+   "example_new": "Ich bin mit dem Thema vertraut."
+  },
+  {
+   "id": "v06",
+   "de": "anbieten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to offer",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "Derjenige bietet es dir an, ihn zu duzen.",
+    "t": 79
+   },
+   "example_new": "Darf ich Ihnen das Du anbieten?",
+   "forms": "bietet an – hat angeboten",
+   "note": "das Du anbieten"
+  },
+  {
+   "id": "v07",
+   "de": "üblich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "usual, customary",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Unter jungen Leuten ist es üblich, dass man sich duzt",
+    "t": 99
+   },
+   "example_new": "Das ist in Deutschland so üblich."
+  },
+  {
+   "id": "v08",
+   "de": "Achtung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "respect; attention",
+   "level": "core",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "Aber es ist immer eine Frage von Achtung",
+    "t": 99
+   },
+   "example_new": "Achtung vor älteren Menschen ist wichtig.",
+   "note": "auch: Achtung! = Attention!"
+  },
+  {
+   "id": "v09",
+   "de": "plump",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "clumsy, crude, too familiar",
+   "level": "extra",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "aber es ist auch immer ein bisschen plump",
+    "t": 99
+   },
+   "example_new": "Das war ein plumper Versuch."
+  },
+  {
+   "id": "v10",
+   "de": "Höflichkeitsform",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Höflichkeitsformen",
+   "en": "polite form",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "Also im Deutschen ist „Sie“ die Höflichkeitsform",
+    "t": 159
+   },
+   "example_new": "„Sie“ ist die Höflichkeitsform im Deutschen."
+  },
+  {
+   "id": "v11",
+   "de": "respektvoll",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "respectful",
+   "level": "core",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "wenn man Leute nicht kennt zum Beispiel und respektvoll ist",
+    "t": 159
+   },
+   "example_new": "Sie spricht immer respektvoll mit Kunden."
+  },
+  {
+   "id": "v12",
+   "de": "übel nehmen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to take offence",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ältere Leute nehmen das manchmal ganz übel.",
+    "t": 183
+   },
+   "example_new": "Nimm es mir nicht übel!",
+   "forms": "nimmt übel – hat übel genommen"
+  },
+  {
+   "id": "v13",
+   "de": "förmlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "formal",
+   "level": "core",
+   "group": "Anrede",
+   "example_video": {
+    "text": "Förmlicher.",
+    "t": 199
+   },
+   "example_new": "Der Brief ist sehr förmlich.",
+   "note": "Gegenteil: locker, informell"
+  },
+  {
+   "id": "v14",
+   "de": "Beamte",
+   "pos": "Nomen (Adj.)",
+   "article": "der",
+   "plural": "die Beamten",
+   "en": "civil servant, official",
+   "level": "core",
+   "group": "Staat",
+   "example_video": {
+    "text": "Das sind Beamte.",
+    "t": 212
+   },
+   "example_new": "Ein Beamter hat mir geholfen.",
+   "note": "ein Beamter, der Beamte; die Beamtin"
+  },
+  {
+   "id": "v15",
+   "de": "erziehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to bring up, to educate",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Also ich wurde so erzogen",
+    "t": 265
+   },
+   "example_new": "Sie hat ihre Kinder streng erzogen.",
+   "forms": "erzieht – hat erzogen",
+   "note": "die Erziehung"
+  },
+  {
+   "id": "v16",
+   "de": "Autoritätsperson",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Autoritätspersonen",
+   "en": "authority figure",
+   "level": "extra",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Autoritätspersonen zum Beispiel",
+    "t": 265
+   },
+   "example_new": "Lehrer sind für Kinder Autoritätspersonen."
+  },
+  {
+   "id": "v17",
+   "de": "eine Wand aufbauen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to put up a wall (distance)",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "baut man automatisch irgendwie eine Wand auf",
+    "t": 282
+   },
+   "example_new": "Mit „Sie“ baut man eine Wand auf."
+  },
+  {
+   "id": "v18",
+   "de": "Klassenkamerad",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Klassenkameraden",
+   "en": "classmate",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Klassenkameraden",
+    "t": 307
+   },
+   "example_new": "Mein Klassenkamerad wohnt neben mir."
+  },
+  {
+   "id": "v19",
+   "de": "peinlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "embarrassing",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und ja, das war peinlich.",
+    "t": 445
+   },
+   "example_new": "Das ist mir total peinlich!"
+  },
+  {
+   "id": "v20",
+   "de": "sich anbiedern",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to curry favour, to be overly familiar",
+   "level": "extra",
+   "group": "Höflichkeit",
+   "example_video": {
+    "text": "als ob ich mich ihm anbiedere",
+    "t": 346
+   },
+   "example_new": "Er biedert sich beim Chef an.",
+   "forms": "biedert sich an – hat sich angebiedert"
+  },
+  {
+   "id": "v21",
+   "de": "eingehen auf",
+   "pos": "Verb, trennbar + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to respond to, to go along with",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "dann kann man natürlich darauf eingehen",
+    "t": 346
+   },
+   "example_new": "Sie ist auf meinen Vorschlag eingegangen.",
+   "forms": "geht ein – ist eingegangen"
+  },
+  {
+   "id": "v22",
+   "de": "Abstand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Abstände",
+   "en": "distance",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "ein Zeichen von einem gewissen Abstand voneinander",
+    "t": 385
+   },
+   "example_new": "Bitte halten Sie Abstand."
+  },
+  {
+   "id": "v23",
+   "de": "schüchtern",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "shy",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Wenn man da jetzt schüchtern ist",
+    "t": 406
+   },
+   "example_new": "Als Kind war ich sehr schüchtern."
+  },
+  {
+   "id": "v24",
+   "de": "unangenehm",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unpleasant, awkward",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Das ist jetzt aber unangenehm.",
+    "t": 406
+   },
+   "example_new": "Die Situation war mir unangenehm."
+  },
+  {
+   "id": "v25",
+   "de": "ansprechen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to address, to speak to",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Wenn ich jetzt auf der Straße jemanden anspreche",
+    "t": 434
+   },
+   "example_new": "Darf ich Sie kurz ansprechen?",
+   "forms": "spricht an – hat angesprochen"
+  },
+  {
+   "id": "v26",
+   "de": "Oberstufe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Oberstufen",
+   "en": "upper school (years 11–13)",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "da wird man auf einmal gesiezt, weil dann bist du 18",
+    "t": 463
+   },
+   "example_new": "In der Oberstufe wählt man Leistungskurse."
+  },
+  {
+   "id": "v27",
+   "de": "handhaben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to handle, to deal with",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "in verschiedenen Städten wird das anders gehandhabt",
+    "t": 530
+   },
+   "example_new": "Wie handhabt ihr das in eurer Firma?",
+   "forms": "handhabt – hat gehandhabt"
+  },
+  {
+   "id": "v28",
+   "de": "Schicht",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schichten",
+   "en": "class (social); layer; shift",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "in verschiedenen sozialen Schichten auch",
+    "t": 530
+   },
+   "example_new": "Alle sozialen Schichten sind betroffen.",
+   "note": "Recycled from chapter 79 (shift)"
+  }
+ ],
+ "vocab_map": {
+  "title": "du oder Sie",
+  "groups": [
+   {
+    "label": "Anrede",
+    "items": [
+     "duzen",
+     "siezen",
+     "die Anrede",
+     "anbieten",
+     "die Höflichkeitsform",
+     "förmlich",
+     "ansprechen"
+    ]
+   },
+   {
+    "label": "Höflichkeit und Abstand",
+    "items": [
+     "Respekt bewahren",
+     "die Achtung",
+     "respektvoll",
+     "plump",
+     "sich anbiedern",
+     "der Abstand",
+     "eine Wand aufbauen",
+     "vertraut sein mit"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "übel nehmen",
+     "peinlich",
+     "schüchtern",
+     "unangenehm",
+     "eingehen auf"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "üblich",
+     "der Beamte",
+     "erziehen",
+     "die Autoritätsperson",
+     "der Klassenkamerad",
+     "die Oberstufe",
+     "handhaben",
+     "die Schicht"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Duzen oder siezen? Regeln und Formen",
+   "title_en": "du or Sie? Rules and forms",
+   "level_note": null,
+   "explanation": "Sie (formal): strangers, adults you don't know, officials (police, bank, authorities), doctors, teachers (from Oberstufe, teachers also say Sie to pupils), older people, most business contacts. du (informal): family, friends, children, young people among themselves, many start-ups and some companies, online. The switch: the older or higher-ranking person offers the du (das Du anbieten): 'Wollen wir uns duzen?' / 'Sie können mich gern duzen.' Forms: Sie + 3rd person plural verb (Sie kommen), possessive Ihr, dative Ihnen; du + -st (du kommst), dein, dir/dich; plural informal: ihr (ihr kommt), euer, euch.",
+   "table": {
+    "head": [
+     "",
+     "formell",
+     "informell (Sg.)",
+     "informell (Pl.)"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "Sie kommen",
+      "du kommst",
+      "ihr kommt"
+     ],
+     [
+      "Akkusativ",
+      "Ich sehe Sie.",
+      "Ich sehe dich.",
+      "Ich sehe euch."
+     ],
+     [
+      "Dativ",
+      "Ich helfe Ihnen.",
+      "Ich helfe dir.",
+      "Ich helfe euch."
+     ],
+     [
+      "Possessiv",
+      "Ihr Auto",
+      "dein Auto",
+      "euer Auto"
+     ],
+     [
+      "Imperativ",
+      "Kommen Sie!",
+      "Komm!",
+      "Kommt!"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Also im Deutschen ist „Sie“ die Höflichkeitsform",
+     "t": 159
+    },
+    {
+     "text": "Kann ich dich duzen?",
+     "t": 240
+    },
+    {
+     "text": "Derjenige bietet es dir an, ihn zu duzen.",
+     "t": 79
+    }
+   ],
+   "examples_new": [
+    "Darf ich Ihnen das Du anbieten?",
+    "Wollen wir uns duzen?",
+    "Entschuldigung, können Sie mir helfen?"
+   ],
+   "pitfall": "When in doubt, start with Sie. It is easy to switch to du – but switching back is awkward.",
+   "quick_check": [
+    {
+     "q": "Ich helfe ___. (Sie)",
+     "a": "Ihnen"
+    },
+    {
+     "q": "Wer bietet das Du an?",
+     "a": "die ältere oder höhere Person"
+    },
+    {
+     "q": "Beim Arzt: du oder Sie?",
+     "a": "Sie"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: Hier wird geduzt.",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Impersonal passive without subject describes customs: Hier wird geduzt. Da wird gesiezt. Past: wurde geduzt.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "In unserer Firma wird geduzt.",
+    "Lehrer werden in der Schule gesiezt.",
+    "Früher wurde viel mehr gesiezt."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "da wird gesiezt",
+     "t": 265
+    },
+    {
+     "text": "in verschiedenen Städten wird das anders gehandhabt",
+     "t": 530
+    },
+    {
+     "text": "die wurden gesiezt",
+     "t": 307
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Vergleiche: als ob, als + Konjunktiv II",
+   "title_en": "Review: als ob …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 8)",
+   "explanation": "To say that something only seems to be true, German uses als ob (+ verb at the end) or als (+ verb directly after als), usually with the Konjunktiv II. Typical verbs: so tun, aussehen, sich fühlen, wirken. In spoken German you will also hear als ob with the indicative. als ob + Konjunktiv (or indicative in speech): it would seem as if …",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "so tun, als ob … + Konj. II (Verb am Ende)",
+      "Er tut so, als ob er nichts wüsste.",
+      "as if he didn't know"
+     ],
+     [
+      "so tun, als + Konj. II (Verb direkt nach als)",
+      "… so tu, als gäbe es sie nicht.",
+      "as if they didn't exist"
+     ],
+     [
+      "aussehen, als ob …",
+      "Du siehst aus, als ob du müde wärst.",
+      "you look as if"
+     ],
+     [
+      "sich geben, als ob …",
+      "Sie geben sich, als ob sie nicht emotional wären.",
+      "they act as if"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Er tut so, als ob wir alte Freunde wären.",
+    "Es wirkt, als ob du keinen Respekt hättest.",
+    "Sie spricht mit mir, als wäre ich ihr Kind."
+   ],
+   "pitfall": "Word order: als ob → verb at the end (als ob er müde wäre); als alone → verb directly after als (als wäre er müde).",
+   "quick_check": [
+    {
+     "q": "Er tut so, als ob er krank ___. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Sie tut so, als ___ sie alles. (wissen)",
+     "a": "wüsste"
+    },
+    {
+     "q": "Du siehst aus, als ob du nicht geschlafen ___.",
+     "a": "hättest"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "als ob ich mich ihm anbiedere",
+     "t": 346
+    },
+    {
+     "text": "Das ist eben nicht wie in England.",
+     "t": 99
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Sie, sie und Sie",
+  "explanation": "In speech, formal Sie (you) and sie (she/they) sound the same [ziː]. Context and the verb ending help: Sie kommen (you/they), sie kommt (she). In writing, formal Sie and Ihr/Ihnen are always capitalised. When offering du, the stress is on DU: Wollen wir uns DUzen?",
+  "items": [
+   {
+    "de": "Kommen Sie?",
+    "note": "formal you"
+   },
+   {
+    "de": "Kommt sie?",
+    "note": "she"
+   },
+   {
+    "de": "Wollen wir uns duzen?",
+    "note": "DU-zen"
+   },
+   {
+    "de": "siezen",
+    "note": "SIE-zen"
+   }
+  ],
+  "task": "Sagen Sie höflich: „Frau Berger, wollen wir uns nicht duzen? Ich heiße Tom.“"
+ },
+ "real_life": [
+  {
+   "title": "Neue Kollegin",
+   "context": "Im Büro. / In the office.",
+   "lines": [
+    {
+     "speaker": "Herr Lang",
+     "text": "Guten Morgen, Frau Novak. Wie war Ihr erster Tag?"
+    },
+    {
+     "speaker": "Frau Novak",
+     "text": "Sehr gut, danke! Alle sind so nett."
+    },
+    {
+     "speaker": "Herr Lang",
+     "text": "Bei uns im Team duzen sich eigentlich alle. Ich bin Michael. Darf ich Ihnen das Du anbieten?"
+    },
+    {
+     "speaker": "Frau Novak",
+     "text": "Gern! Ich bin Ivana."
+    },
+    {
+     "speaker": "Herr Lang",
+     "text": "Schön, Ivana. Dann sag Bescheid, wenn du Hilfe brauchst."
+    }
+   ]
+  },
+  {
+   "title": "Peinlicher Moment",
+   "context": "Ein Student beim Arzt. / A student at the doctor's.",
+   "lines": [
+    {
+     "speaker": "Student",
+     "text": "Hallo! Kannst du mir was gegen Halsschmerzen geben?"
+    },
+    {
+     "speaker": "Ärztin",
+     "text": "Guten Tag. Hier sagt man eigentlich „Sie“."
+    },
+    {
+     "speaker": "Student",
+     "text": "Oh, Entschuldigung, das ist mir peinlich. Können Sie mir bitte etwas geben?"
+    },
+    {
+     "speaker": "Ärztin",
+     "text": "Kein Problem. Fangen wir noch mal von vorne an."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "duzen",
+     "to say du"
+    ],
+    [
+     "siezen",
+     "to say Sie"
+    ],
+    [
+     "die Anrede",
+     "form of address"
+    ],
+    [
+     "peinlich",
+     "embarrassing"
+    ],
+    [
+     "förmlich",
+     "formal"
+    ],
+    [
+     "übel nehmen",
+     "to take offence"
+    ],
+    [
+     "der Abstand",
+     "distance"
+    ],
+    [
+     "schüchtern",
+     "shy"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer sagt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was ist laut Person 2 der Unterschied zu England?",
+     "options": [
+      "Junge Leute duzen sich, Ältere werden gesiezt.",
+      "Alle sagen du.",
+      "Alle sagen Sie."
+     ],
+     "answer": 0,
+     "explain": "„Unter jungen Leuten ist es üblich …“",
+     "t": 99
+    },
+    {
+     "q": "Was sagt Person 3 über Berlin?",
+     "options": [
+      "Da darfst du alles.",
+      "Da siezt man alle.",
+      "Da spricht man Englisch."
+     ],
+     "answer": 0,
+     "explain": "„Wir sind Berlin, da darfst du alles.“",
+     "t": 136
+    },
+    {
+     "q": "Was rät Person 11?",
+     "options": [
+      "Immer mit „Sie“ anfangen, wenn man jemanden nicht kennt.",
+      "Immer duzen.",
+      "Nie fragen."
+     ],
+     "answer": 0,
+     "explain": "„… zu siezen. Immer.“",
+     "t": 334
+    },
+    {
+     "q": "Wie war es für Person 17, plötzlich gesiezt zu werden?",
+     "options": [
+      "ein sehr komisches Gefühl",
+      "sehr schön",
+      "egal"
+     ],
+     "answer": 0,
+     "explain": "„… ein sehr, sehr komisches Gefühl.“",
+     "t": 483
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Matt war früher Easy-German-Zuschauer.",
+     "answer": true,
+     "explain": "„… selber mal ein Easy-German-Zuschauer …“",
+     "t": 6
+    },
+    {
+     "q": "Person 8 sagt, die meisten sagen Nein, wenn man fragt.",
+     "answer": false,
+     "explain": "„… dann sagen die meisten Ja.“",
+     "t": 240
+    },
+    {
+     "q": "Person 12 wäre bei einem ausländischen Akzent nicht sauer.",
+     "answer": true,
+     "explain": "„… nicht sauer machen …“",
+     "t": 385
+    },
+    {
+     "q": "In allen Firmen duzt man den Chef.",
+     "answer": false,
+     "explain": "„… in manchen anderen Firmen ist das unmöglich.“",
+     "t": 530
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Sie, du, ihr",
+   "instruction_de": "Ergänzen Sie Ihnen, dir, euch oder Ihr.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Kann ich ___ helfen, Frau Weber?",
+     "answers": [
+      "Ihnen"
+     ],
+     "explain": "formell, Dativ."
+    },
+    {
+     "q": "Kann ich ___ helfen, Tom?",
+     "answers": [
+      "dir"
+     ],
+     "explain": "informell, Dativ."
+    },
+    {
+     "q": "Kann ich ___ helfen, Kinder?",
+     "answers": [
+      "euch"
+     ],
+     "explain": "ihr → euch."
+    },
+    {
+     "q": "Ist das ___ Auto, Herr Kaya?",
+     "answers": [
+      "Ihr"
+     ],
+     "explain": "formell, Possessiv."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Unpersönliches Passiv",
+   "instruction_de": "Ergänzen Sie wird oder wurde.",
+   "instruction_en": "Fill in wird or wurde.",
+   "items": [
+    {
+     "q": "Beim Arzt ___ gesiezt. (heute)",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Präsens."
+    },
+    {
+     "q": "Als ich jung war, ___ nur unter Freunden geduzt.",
+     "answers": [
+      "wurde"
+     ],
+     "explain": "Präteritum."
+    },
+    {
+     "q": "In unserer Firma ___ geduzt.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Präsens."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Imperativ",
+   "instruction_de": "Ergänzen Sie den Imperativ von kommen.",
+   "instruction_en": "Fill in the imperative of kommen.",
+   "items": [
+    {
+     "q": "Frau Kim, ___ Sie bitte herein!",
+     "answers": [
+      "kommen"
+     ],
+     "explain": "formell: Kommen Sie!"
+    },
+    {
+     "q": "Lisa, ___ bitte herein!",
+     "answers": [
+      "komm",
+      "komme"
+     ],
+     "explain": "du: Komm!"
+    },
+    {
+     "q": "Kinder, ___ bitte herein!",
+     "answers": [
+      "kommt"
+     ],
+     "explain": "ihr: Kommt!"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "uns duzen?",
+      "Wollen",
+      "wir"
+     ],
+     "answer": "Wollen wir uns duzen?",
+     "alt": []
+    },
+    {
+     "words": [
+      "das Du",
+      "Darf ich",
+      "anbieten?",
+      "Ihnen"
+     ],
+     "answer": "Darf ich Ihnen das Du anbieten?",
+     "alt": []
+    },
+    {
+     "words": [
+      "peinlich.",
+      "Das",
+      "mir",
+      "ist"
+     ],
+     "answer": "Das ist mir peinlich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gesiezt.",
+      "Beim Arzt",
+      "wird"
+     ],
+     "answer": "Beim Arzt wird gesiezt.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Das Duzen ist ein bisschen plump.“",
+     "options": [
+      "zu direkt, zu vertraut",
+      "sehr höflich",
+      "sehr schwierig"
+     ],
+     "answer": 0,
+     "explain": "plump = ungeschickt, zu direkt.",
+     "t": 99
+    },
+    {
+     "q": "„Mit „Sie“ baut man eine Wand auf.“",
+     "options": [
+      "„Sie“ schafft Distanz.",
+      "Man baut ein Haus.",
+      "„Sie“ ist falsch."
+     ],
+     "answer": 0,
+     "explain": "= Abstand schaffen.",
+     "t": 282
+    },
+    {
+     "q": "„Ältere Leute nehmen das übel.“",
+     "options": [
+      "Sie sind beleidigt.",
+      "Sie finden es gut.",
+      "Sie verstehen es nicht."
+     ],
+     "answer": 0,
+     "explain": "übel nehmen = beleidigt sein.",
+     "t": 183
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Anrede in meiner Kultur",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Gibt es in Ihrer Sprache eine Höflichkeitsform? Wann benutzt man sie? Hatten Sie schon eine peinliche Situation mit du/Sie?",
+   "instruction_en": "Write 80–100 words about forms of address.",
+   "items": [
+    {
+     "q": "meine Sprache – Regeln – peinliche Situation"
+    }
+   ],
+   "model": "In meiner Muttersprache Türkisch gibt es auch eine Höflichkeitsform: „siz“. Man benutzt sie bei Fremden, älteren Menschen und im Beruf – ziemlich ähnlich wie im Deutschen. Trotzdem finde ich Duzen und Siezen schwierig. Am Anfang habe ich in Deutschland meine Nachbarin geduzt, weil sie jung aussah. Sie hat es mir nicht übel genommen, aber es war mir sehr peinlich. Heute fange ich immer mit „Sie“ an und warte, bis mir jemand das Du anbietet. In meiner Firma duzen sich alle, sogar mit dem Chef. Das finde ich angenehm, weil es keinen so großen Abstand gibt."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Rollenspiele: Wählen Sie die richtige Anrede (Bank, WG-Party, neue Kollegin, Polizist). Üben Sie auch, das Du anzubieten. / Role-plays.",
+  "prep": [
+   "Wer ist die Person?",
+   "du oder Sie?",
+   "Wer bietet das Du an?"
+  ],
+  "starters": [
+   "Entschuldigen Sie, …",
+   "Darf ich Ihnen das Du anbieten?",
+   "Wollen wir uns duzen?",
+   "Sie können mich gern duzen.",
+   "Oh, Entschuldigung – fangen wir noch mal an."
+  ],
+  "checklist": [
+   "I chose the right form.",
+   "I used Ihnen/Ihr correctly.",
+   "I offered the du politely.",
+   "I repaired a mistake politely."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Polizist: du oder Sie?",
+    "a": "Sie"
+   },
+   {
+    "q": "Wer bietet das Du an?",
+    "a": "die ältere / höhere Person"
+   },
+   {
+    "q": "Ich helfe ___. (Sie)",
+    "a": "Ihnen"
+   },
+   {
+    "q": "Imperativ formell von „kommen“?",
+    "a": "Kommen Sie!"
+   },
+   {
+    "q": "Was bedeutet „peinlich“?",
+    "a": "unangenehm, man schämt sich"
+   },
+   {
+    "q": "In der Oberstufe sagen Lehrer zu Schülern oft …?",
+    "a": "Sie"
+   }
+  ],
+  "can_do": [
+   "I know when to use du or Sie.",
+   "I can offer the du.",
+   "I can use the forms.",
+   "I can talk about politeness."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wann sagen Sie „du“, wann „Sie“?",
+   "Gibt es in Ihrer Sprache eine Höflichkeitsform?",
+   "Erzählen Sie von einer peinlichen Situation mit der Anrede.",
+   "Wie ist es in Ihrer Firma oder Schule?"
+  ]
+ },
+ "culture_note": {
+  "title": "Das Du anbieten",
+  "text": "The switch from Sie to du is a small ritual in German. Traditionally, the older or higher-ranking person, or the woman, offers the du ('Wollen wir uns duzen?'). In the past, people sometimes marked it with a drink ('Brüderschaft trinken'). Today, the rules vary: young people, students, sports clubs, start-ups, IKEA shops and most online communities use du almost automatically, while banks, authorities, doctors and many traditional companies stay with Sie. If you are unsure, start with Sie – no one will be offended, and the other person can still offer the du."
+ }
+}
