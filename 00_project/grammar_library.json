@@ -7364,5 +7364,71 @@
    }
   ],
   "first_ep": 121
+ },
+ "komposita_auto": {
+  "title_de": "Komposita: Kofferraum, Scheibenwischer",
+  "title_en": "Compound nouns: car vocabulary",
+  "level_note": null,
+  "explanation": "Car vocabulary is full of compound nouns. The last part is the main word and gives the article; the first part describes it: der Koffer + der Raum → der Kofferraum (room for suitcases); die Scheibe + der Wischer → der Scheibenwischer. Sometimes a linking -n-, -s- or -en- appears: Scheibe-n-wischer, Geschwindigkeit-s-anzeige. Many parts repeat: -anzeige (Tankanzeige, Geschwindigkeitsanzeige, Temperaturanzeige), Scheibe (Windschutzscheibe, Heckscheibe), Sitz (Beifahrersitz, Rücksitz).",
+  "table": {
+   "head": [
+    "Teile",
+    "Kompositum",
+    "Artikel"
+   ],
+   "rows": [
+    [
+     "der Koffer + der Raum",
+     "der Kofferraum",
+     "der"
+    ],
+    [
+     "die Scheibe + der Wischer",
+     "der Scheibenwischer",
+     "der"
+    ],
+    [
+     "der Tank + die Anzeige",
+     "die Tankanzeige",
+     "die"
+    ],
+    [
+     "die Geschwindigkeit + die Anzeige",
+     "die Geschwindigkeitsanzeige",
+     "die"
+    ],
+    [
+     "der Beifahrer + der Sitz",
+     "der Beifahrersitz",
+     "der"
+    ],
+    [
+     "das Gas + das Pedal",
+     "das Gaspedal",
+     "das"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Rückspiegel ist kaputt.",
+   "Die Heckscheibenheizung funktioniert nicht.",
+   "Im Kofferraum ist ein Ersatzreifen."
+  ],
+  "pitfall": "The article always comes from the LAST word: das Glas + die Scheibe = die Glasscheibe.",
+  "quick_check": [
+   {
+    "q": "Artikel: Kofferraum?",
+    "a": "der (der Raum)"
+   },
+   {
+    "q": "Artikel: Tankanzeige?",
+    "a": "die (die Anzeige)"
+   },
+   {
+    "q": "Was ist ein Beifahrersitz?",
+    "a": "der Sitz neben dem Fahrer"
+   }
+  ],
+  "first_ep": 123
  }
 }
