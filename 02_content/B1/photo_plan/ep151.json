@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "quality"
+  },
+  {
+   "id": "v02",
+   "query": "surprisingly"
+  },
+  {
+   "id": "v03",
+   "query": "friendliness"
+  },
+  {
+   "id": "v04",
+   "query": "politeness"
+  },
+  {
+   "id": "v05",
+   "query": "punctuality"
+  },
+  {
+   "id": "v06",
+   "query": "spontaneous"
+  },
+  {
+   "id": "v07",
+   "query": "organised"
+  },
+  {
+   "id": "v08",
+   "query": "adventurous"
+  },
+  {
+   "id": "v09",
+   "query": "show off"
+  },
+  {
+   "id": "v10",
+   "query": "engage in"
+  },
+  {
+   "id": "v11",
+   "query": "in a good mood"
+  },
+  {
+   "id": "v12",
+   "query": "keep"
+  },
+  {
+   "id": "v13",
+   "query": "at first sight"
+  },
+  {
+   "id": "v14",
+   "query": "chaotic"
+  },
+  {
+   "id": "v15",
+   "query": "reserved"
+  },
+  {
+   "id": "v16",
+   "query": "sociable"
+  },
+  {
+   "id": "v17",
+   "query": "stubborn"
+  },
+  {
+   "id": "v18",
+   "query": "helpfulness"
+  },
+  {
+   "id": "v19",
+   "query": "perfectionist"
+  },
+  {
+   "id": "v20",
+   "query": "lacking self-control"
+  },
+  {
+   "id": "v21",
+   "query": "hurt"
+  },
+  {
+   "id": "v22",
+   "query": "have got the knack"
+  },
+  {
+   "id": "v23",
+   "query": "honesty"
+  },
+  {
+   "id": "v24",
+   "query": "trust"
+  },
+  {
+   "id": "v25",
+   "query": "compassion"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the office"
+  },
+  {
+   "index": 1,
+   "query": "In a flat share"
+  }
+ ],
+ "culture": "diverse friends smiling"
+}

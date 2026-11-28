@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "hide"
+  },
+  {
+   "id": "v02",
+   "query": "modal particle"
+  },
+  {
+   "id": "v03",
+   "query": "convey"
+  },
+  {
+   "id": "v04",
+   "query": "step by step"
+  },
+  {
+   "id": "v05",
+   "query": "part of speech"
+  },
+  {
+   "id": "v06",
+   "query": "approximately"
+  },
+  {
+   "id": "v07",
+   "query": "recipe"
+  },
+  {
+   "id": "v08",
+   "query": "surprise"
+  },
+  {
+   "id": "v09",
+   "query": "filming appointment"
+  },
+  {
+   "id": "v10",
+   "query": "long since"
+  },
+  {
+   "id": "v11",
+   "query": "angry"
+  },
+  {
+   "id": "v12",
+   "query": "add"
+  },
+  {
+   "id": "v13",
+   "query": "curiosity"
+  },
+  {
+   "id": "v14",
+   "query": "evade"
+  },
+  {
+   "id": "v15",
+   "query": "dishwasher"
+  },
+  {
+   "id": "v16",
+   "query": "carafe"
+  },
+  {
+   "id": "v17",
+   "query": "bother"
+  },
+  {
+   "id": "v18",
+   "query": "unhygienic health"
+  },
+  {
+   "id": "v19",
+   "query": "tone of voice"
+  },
+  {
+   "id": "v20",
+   "query": "emphasize"
+  },
+  {
+   "id": "v21",
+   "query": "interrogative sentence"
+  },
+  {
+   "id": "v22",
+   "query": "doctor's appointment"
+  },
+  {
+   "id": "v23",
+   "query": "express"
+  },
+  {
+   "id": "v24",
+   "query": "look forward to"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the kitchen"
+  },
+  {
+   "index": 1,
+   "query": "Between colleagues"
+  }
+ ],
+ "culture": "cooking kitchen surprise"
+}

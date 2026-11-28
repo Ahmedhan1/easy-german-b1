@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "be noticeable"
+  },
+  {
+   "id": "v02",
+   "query": "effusive"
+  },
+  {
+   "id": "v03",
+   "query": "grumpy"
+  },
+  {
+   "id": "v04",
+   "query": "tone"
+  },
+  {
+   "id": "v05",
+   "query": "treat"
+  },
+  {
+   "id": "v06",
+   "query": "culture shock"
+  },
+  {
+   "id": "v07",
+   "query": "confirm"
+  },
+  {
+   "id": "v08",
+   "query": "make sense"
+  },
+  {
+   "id": "v09",
+   "query": "verbally harass"
+  },
+  {
+   "id": "v10",
+   "query": "direct"
+  },
+  {
+   "id": "v11",
+   "query": "cope with"
+  },
+  {
+   "id": "v12",
+   "query": "isolate oneself"
+  },
+  {
+   "id": "v13",
+   "query": "displace"
+  },
+  {
+   "id": "v14",
+   "query": "resentment"
+  },
+  {
+   "id": "v15",
+   "query": "patience"
+  },
+  {
+   "id": "v16",
+   "query": "sweeping"
+  },
+  {
+   "id": "v17",
+   "query": "favour"
+  },
+  {
+   "id": "v18",
+   "query": "turn around"
+  },
+  {
+   "id": "v19",
+   "query": "assert oneself"
+  },
+  {
+   "id": "v20",
+   "query": "cheeky"
+  },
+  {
+   "id": "v21",
+   "query": "push in"
+  },
+  {
+   "id": "v22",
+   "query": "queue up"
+  },
+  {
+   "id": "v23",
+   "query": "be put off"
+  },
+  {
+   "id": "v24",
+   "query": "support"
+  },
+  {
+   "id": "v25",
+   "query": "let oneself be beaten down"
+  },
+  {
+   "id": "v26",
+   "query": "shell"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A Berlin bus driver"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues"
+  }
+ ],
+ "culture": "berlin bus driver"
+}

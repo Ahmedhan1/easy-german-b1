@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "doubt"
+  },
+  {
+   "id": "v02",
+   "query": "rush-hour traffic"
+  },
+  {
+   "id": "v03",
+   "query": "congested"
+  },
+  {
+   "id": "v04",
+   "query": "prove"
+  },
+  {
+   "id": "v05",
+   "query": "disruption"
+  },
+  {
+   "id": "v06",
+   "query": "delayed"
+  },
+  {
+   "id": "v07",
+   "query": "pollute"
+  },
+  {
+   "id": "v08",
+   "query": "speed limit"
+  },
+  {
+   "id": "v09",
+   "query": "place one longs for"
+  },
+  {
+   "id": "v10",
+   "query": "annoyed"
+  },
+  {
+   "id": "v11",
+   "query": "luggage"
+  },
+  {
+   "id": "v12",
+   "query": "punctual"
+  },
+  {
+   "id": "v13",
+   "query": "catch up with"
+  },
+  {
+   "id": "v14",
+   "query": "grumble"
+  },
+  {
+   "id": "v15",
+   "query": "sensible"
+  },
+  {
+   "id": "v16",
+   "query": "put at risk"
+  },
+  {
+   "id": "v17",
+   "query": "take a break"
+  },
+  {
+   "id": "v18",
+   "query": "motorway service station"
+  },
+  {
+   "id": "v19",
+   "query": "lead"
+  },
+  {
+   "id": "v20",
+   "query": "hurry"
+  },
+  {
+   "id": "v21",
+   "query": "nod off"
+  },
+  {
+   "id": "v22",
+   "query": "charging station"
+  },
+  {
+   "id": "v23",
+   "query": "manage"
+  },
+  {
+   "id": "v24",
+   "query": "hitchhiker"
+  },
+  {
+   "id": "v25",
+   "query": "take along travel"
+  },
+  {
+   "id": "v26",
+   "query": "conclusion"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the platform"
+  },
+  {
+   "index": 1,
+   "query": "At the hotel"
+  }
+ ],
+ "culture": "ice train station"
+}

@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "expect from"
+  },
+  {
+   "id": "v02",
+   "query": "specialise in"
+  },
+  {
+   "id": "v03",
+   "query": "doubt"
+  },
+  {
+   "id": "v04",
+   "query": "limit oneself to"
+  },
+  {
+   "id": "v05",
+   "query": "bare essentials"
+  },
+  {
+   "id": "v06",
+   "query": "refer to"
+  },
+  {
+   "id": "v07",
+   "query": "complaint"
+  },
+  {
+   "id": "v08",
+   "query": "nocturnal"
+  },
+  {
+   "id": "v09",
+   "query": "tool"
+  },
+  {
+   "id": "v10",
+   "query": "rely on"
+  },
+  {
+   "id": "v11",
+   "query": "reliable"
+  },
+  {
+   "id": "v12",
+   "query": "depend on"
+  },
+  {
+   "id": "v13",
+   "query": "water home"
+  },
+  {
+   "id": "v14",
+   "query": "do without"
+  },
+  {
+   "id": "v15",
+   "query": "hot-water bottle"
+  },
+  {
+   "id": "v16",
+   "query": "be committed to"
+  },
+  {
+   "id": "v17",
+   "query": "worry about"
+  },
+  {
+   "id": "v18",
+   "query": "memory aid"
+  },
+  {
+   "id": "v19",
+   "query": "contribute to"
+  },
+  {
+   "id": "v20",
+   "query": "suffer from"
+  },
+  {
+   "id": "v21",
+   "query": "make up"
+  },
+  {
+   "id": "v22",
+   "query": "distance oneself from"
+  },
+  {
+   "id": "v23",
+   "query": "statement"
+  },
+  {
+   "id": "v24",
+   "query": "get on with"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the office"
+  },
+  {
+   "index": 1,
+   "query": "At home"
+  }
+ ],
+ "culture": "office team colleagues"
+}

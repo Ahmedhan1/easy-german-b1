@@ -1,0 +1,107 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "temporal"
+  },
+  {
+   "id": "v02",
+   "query": "conjunction"
+  },
+  {
+   "id": "v03",
+   "query": "in the same way"
+  },
+  {
+   "id": "v04",
+   "query": "action"
+  },
+  {
+   "id": "v05",
+   "query": "shopping list"
+  },
+  {
+   "id": "v06",
+   "query": "clean home"
+  },
+  {
+   "id": "v07",
+   "query": "be over"
+  },
+  {
+   "id": "v08",
+   "query": "trip around the world"
+  },
+  {
+   "id": "v09",
+   "query": "win the lottery"
+  },
+  {
+   "id": "v10",
+   "query": "brush one's teeth"
+  },
+  {
+   "id": "v11",
+   "query": "at the same time"
+  },
+  {
+   "id": "v12",
+   "query": "prepare"
+  },
+  {
+   "id": "v13",
+   "query": "virtual"
+  },
+  {
+   "id": "v14",
+   "query": "order"
+  },
+  {
+   "id": "v15",
+   "query": "choose freely"
+  },
+  {
+   "id": "v16",
+   "query": "present"
+  },
+  {
+   "id": "v17",
+   "query": "be interested in"
+  },
+  {
+   "id": "v18",
+   "query": "hand blender"
+  },
+  {
+   "id": "v19",
+   "query": "noise"
+  },
+  {
+   "id": "v20",
+   "query": "arrive travel"
+  },
+  {
+   "id": "v21",
+   "query": "get in touch with"
+  },
+  {
+   "id": "v22",
+   "query": "point in time"
+  },
+  {
+   "id": "v23",
+   "query": "use"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "Two colleagues"
+  }
+ ],
+ "culture": "alarm clock morning"
+}

@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "or rather"
+  },
+  {
+   "id": "v02",
+   "query": "use"
+  },
+  {
+   "id": "v03",
+   "query": "pronunciation"
+  },
+  {
+   "id": "v04",
+   "query": "use"
+  },
+  {
+   "id": "v05",
+   "query": "rhythm"
+  },
+  {
+   "id": "v06",
+   "query": "abbreviation"
+  },
+  {
+   "id": "v07",
+   "query": "literal"
+  },
+  {
+   "id": "v08",
+   "query": "relation"
+  },
+  {
+   "id": "v09",
+   "query": "understanding"
+  },
+  {
+   "id": "v10",
+   "query": "specify"
+  },
+  {
+   "id": "v11",
+   "query": "correct"
+  },
+  {
+   "id": "v12",
+   "query": "area"
+  },
+  {
+   "id": "v13",
+   "query": "green belt"
+  },
+  {
+   "id": "v14",
+   "query": "replace"
+  },
+  {
+   "id": "v15",
+   "query": "survey"
+  },
+  {
+   "id": "v16",
+   "query": "federal state"
+  },
+  {
+   "id": "v17",
+   "query": "at the same time"
+  },
+  {
+   "id": "v18",
+   "query": "popular"
+  },
+  {
+   "id": "v19",
+   "query": "alternative"
+  },
+  {
+   "id": "v20",
+   "query": "one after the other"
+  },
+  {
+   "id": "v21",
+   "query": "list"
+  },
+  {
+   "id": "v22",
+   "query": "most likely"
+  },
+  {
+   "id": "v23",
+   "query": "occur to"
+  },
+  {
+   "id": "v24",
+   "query": "use"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "New acquaintances"
+  }
+ ],
+ "culture": "dictionary reading"
+}

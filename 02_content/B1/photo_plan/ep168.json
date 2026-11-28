@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "make holiday plans"
+  },
+  {
+   "id": "v02",
+   "query": "day of holiday"
+  },
+  {
+   "id": "v03",
+   "query": "employment relationship"
+  },
+  {
+   "id": "v04",
+   "query": "average"
+  },
+  {
+   "id": "v05",
+   "query": "pastor"
+  },
+  {
+   "id": "v06",
+   "query": "be ahead"
+  },
+  {
+   "id": "v07",
+   "query": "maternity protection/leave"
+  },
+  {
+   "id": "v08",
+   "query": "self-employed work"
+  },
+  {
+   "id": "v09",
+   "query": "employer"
+  },
+  {
+   "id": "v10",
+   "query": "in one go"
+  },
+  {
+   "id": "v11",
+   "query": "legal"
+  },
+  {
+   "id": "v12",
+   "query": "switch off evening"
+  },
+  {
+   "id": "v13",
+   "query": "writer"
+  },
+  {
+   "id": "v14",
+   "query": "at most"
+  },
+  {
+   "id": "v15",
+   "query": "busy work"
+  },
+  {
+   "id": "v16",
+   "query": "recovery time"
+  },
+  {
+   "id": "v17",
+   "query": "passion"
+  },
+  {
+   "id": "v18",
+   "query": "set oneself goals"
+  },
+  {
+   "id": "v19",
+   "query": "distribute"
+  },
+  {
+   "id": "v20",
+   "query": "public holiday"
+  },
+  {
+   "id": "v21",
+   "query": "be possible to arrange"
+  },
+  {
+   "id": "v22",
+   "query": "pregnant family"
+  },
+  {
+   "id": "v23",
+   "query": "adventurous travel"
+  },
+  {
+   "id": "v24",
+   "query": "reachable"
+  },
+  {
+   "id": "v25",
+   "query": "cut oneself off"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the office"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "beach holiday suitcase"
+}

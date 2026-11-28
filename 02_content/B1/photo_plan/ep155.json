@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "be close to one's heart"
+  },
+  {
+   "id": "v02",
+   "query": "play a role"
+  },
+  {
+   "id": "v03",
+   "query": "driving licence"
+  },
+  {
+   "id": "v04",
+   "query": "means of transport"
+  },
+  {
+   "id": "v05",
+   "query": "do without"
+  },
+  {
+   "id": "v06",
+   "query": "local public transport"
+  },
+  {
+   "id": "v07",
+   "query": "alternately"
+  },
+  {
+   "id": "v08",
+   "query": "cover"
+  },
+  {
+   "id": "v09",
+   "query": "route"
+  },
+  {
+   "id": "v10",
+   "query": "cargo bike"
+  },
+  {
+   "id": "v11",
+   "query": "subsidy"
+  },
+  {
+   "id": "v12",
+   "query": "dangerous"
+  },
+  {
+   "id": "v13",
+   "query": "bike-friendly"
+  },
+  {
+   "id": "v14",
+   "query": "consideration"
+  },
+  {
+   "id": "v15",
+   "query": "road traffic regulations"
+  },
+  {
+   "id": "v16",
+   "query": "helmet"
+  },
+  {
+   "id": "v17",
+   "query": "infrastructure"
+  },
+  {
+   "id": "v18",
+   "query": "comfortable"
+  },
+  {
+   "id": "v19",
+   "query": "matter"
+  },
+  {
+   "id": "v20",
+   "query": "priority to the right"
+  },
+  {
+   "id": "v21",
+   "query": "avoid"
+  },
+  {
+   "id": "v22",
+   "query": "intimidate"
+  },
+  {
+   "id": "v23",
+   "query": "right of way"
+  },
+  {
+   "id": "v24",
+   "query": "turn"
+  },
+  {
+   "id": "v25",
+   "query": "be considerate"
+  },
+  {
+   "id": "v26",
+   "query": "careful"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "After work"
+  }
+ ],
+ "culture": "cargo bike city"
+}

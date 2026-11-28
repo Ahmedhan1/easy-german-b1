@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "chat"
+  },
+  {
+   "id": "v02",
+   "query": "plan"
+  },
+  {
+   "id": "v03",
+   "query": "viewing"
+  },
+  {
+   "id": "v04",
+   "query": "currently"
+  },
+  {
+   "id": "v05",
+   "query": "drift evening"
+  },
+  {
+   "id": "v06",
+   "query": "delight"
+  },
+  {
+   "id": "v07",
+   "query": "clothes"
+  },
+  {
+   "id": "v08",
+   "query": "plan in"
+  },
+  {
+   "id": "v09",
+   "query": "implement"
+  },
+  {
+   "id": "v10",
+   "query": "promote"
+  },
+  {
+   "id": "v11",
+   "query": "brave"
+  },
+  {
+   "id": "v12",
+   "query": "hairdresser"
+  },
+  {
+   "id": "v13",
+   "query": "explore travel"
+  },
+  {
+   "id": "v14",
+   "query": "exhibition"
+  },
+  {
+   "id": "v15",
+   "query": "event"
+  },
+  {
+   "id": "v16",
+   "query": "fair"
+  },
+  {
+   "id": "v17",
+   "query": "viewing platform"
+  },
+  {
+   "id": "v18",
+   "query": "vocational school"
+  },
+  {
+   "id": "v19",
+   "query": "rehearse"
+  },
+  {
+   "id": "v20",
+   "query": "vocational training"
+  },
+  {
+   "id": "v21",
+   "query": "wait and see"
+  },
+  {
+   "id": "v22",
+   "query": "free time"
+  },
+  {
+   "id": "v23",
+   "query": "girls' get-together"
+  },
+  {
+   "id": "v24",
+   "query": "tidy up home"
+  },
+  {
+   "id": "v25",
+   "query": "recover evening"
+  },
+  {
+   "id": "v26",
+   "query": "sleep through"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "In the evening"
+  }
+ ],
+ "culture": "hamburg elbphilharmonie harbour"
+}

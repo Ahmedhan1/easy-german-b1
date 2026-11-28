@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "animal sound"
+  },
+  {
+   "id": "v02",
+   "query": "onomatopoeia"
+  },
+  {
+   "id": "v03",
+   "query": "find out"
+  },
+  {
+   "id": "v04",
+   "query": "cute"
+  },
+  {
+   "id": "v05",
+   "query": "imitate"
+  },
+  {
+   "id": "v06",
+   "query": "differ"
+  },
+  {
+   "id": "v07",
+   "query": "bark"
+  },
+  {
+   "id": "v08",
+   "query": "mosquito"
+  },
+  {
+   "id": "v09",
+   "query": "annoying"
+  },
+  {
+   "id": "v10",
+   "query": "sting"
+  },
+  {
+   "id": "v11",
+   "query": "neigh"
+  },
+  {
+   "id": "v12",
+   "query": "goat"
+  },
+  {
+   "id": "v13",
+   "query": "bleat"
+  },
+  {
+   "id": "v14",
+   "query": "croak"
+  },
+  {
+   "id": "v15",
+   "query": "chirp"
+  },
+  {
+   "id": "v16",
+   "query": "joke"
+  },
+  {
+   "id": "v17",
+   "query": "roar"
+  },
+  {
+   "id": "v18",
+   "query": "talent"
+  },
+  {
+   "id": "v19",
+   "query": "meet"
+  },
+  {
+   "id": "v20",
+   "query": "hiss"
+  },
+  {
+   "id": "v21",
+   "query": "cluck"
+  },
+  {
+   "id": "v22",
+   "query": "grunt"
+  },
+  {
+   "id": "v23",
+   "query": "run away"
+  },
+  {
+   "id": "v24",
+   "query": "turn out"
+  },
+  {
+   "id": "v25",
+   "query": "have nothing to do with"
+  },
+  {
+   "id": "v26",
+   "query": "full of life"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Between neighbours"
+  },
+  {
+   "index": 1,
+   "query": "In a language café"
+  }
+ ],
+ "culture": "farm animals"
+}

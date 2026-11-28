@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "teach"
+  },
+  {
+   "id": "v02",
+   "query": "confuse"
+  },
+  {
+   "id": "v03",
+   "query": "introduction"
+  },
+  {
+   "id": "v04",
+   "query": "consequence"
+  },
+  {
+   "id": "v05",
+   "query": "express"
+  },
+  {
+   "id": "v06",
+   "query": "pro"
+  },
+  {
+   "id": "v07",
+   "query": "expected"
+  },
+  {
+   "id": "v08",
+   "query": "unexpected"
+  },
+  {
+   "id": "v09",
+   "query": "discouraged"
+  },
+  {
+   "id": "v10",
+   "query": "invest money"
+  },
+  {
+   "id": "v11",
+   "query": "expectation"
+  },
+  {
+   "id": "v12",
+   "query": "ensure"
+  },
+  {
+   "id": "v13",
+   "query": "surprise"
+  },
+  {
+   "id": "v14",
+   "query": "introduce"
+  },
+  {
+   "id": "v15",
+   "query": "contradiction"
+  },
+  {
+   "id": "v16",
+   "query": "on the other hand"
+  },
+  {
+   "id": "v17",
+   "query": "subordinate clause"
+  },
+  {
+   "id": "v18",
+   "query": "main clause"
+  },
+  {
+   "id": "v19",
+   "query": "enough to drive you to despair"
+  },
+  {
+   "id": "v20",
+   "query": "other way round"
+  },
+  {
+   "id": "v21",
+   "query": "summarise"
+  },
+  {
+   "id": "v22",
+   "query": "initial situation"
+  },
+  {
+   "id": "v23",
+   "query": "frustrated"
+  },
+  {
+   "id": "v24",
+   "query": "practise"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Among friends"
+  },
+  {
+   "index": 1,
+   "query": "At break"
+  }
+ ],
+ "culture": "guitar practice"
+}

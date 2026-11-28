@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "rent"
+  },
+  {
+   "id": "v02",
+   "query": "rent including utilities"
+  },
+  {
+   "id": "v03",
+   "query": "basic rent"
+  },
+  {
+   "id": "v04",
+   "query": "additional costs"
+  },
+  {
+   "id": "v05",
+   "query": "flatmate"
+  },
+  {
+   "id": "v06",
+   "query": "owner-occupied flat"
+  },
+  {
+   "id": "v07",
+   "query": "arise money"
+  },
+  {
+   "id": "v08",
+   "query": "run-down"
+  },
+  {
+   "id": "v09",
+   "query": "heating"
+  },
+  {
+   "id": "v10",
+   "query": "rubbish collection"
+  },
+  {
+   "id": "v11",
+   "query": "be included money"
+  },
+  {
+   "id": "v12",
+   "query": "sign a contract"
+  },
+  {
+   "id": "v13",
+   "query": "waiting list"
+  },
+  {
+   "id": "v14",
+   "query": "property management"
+  },
+  {
+   "id": "v15",
+   "query": "give up"
+  },
+  {
+   "id": "v16",
+   "query": "single family"
+  },
+  {
+   "id": "v17",
+   "query": "salary"
+  },
+  {
+   "id": "v18",
+   "query": "viewing appointment"
+  },
+  {
+   "id": "v19",
+   "query": "temporary flat"
+  },
+  {
+   "id": "v20",
+   "query": "in relation to"
+  },
+  {
+   "id": "v21",
+   "query": "income"
+  },
+  {
+   "id": "v22",
+   "query": "appropriate"
+  },
+  {
+   "id": "v23",
+   "query": "landlord"
+  },
+  {
+   "id": "v24",
+   "query": "drip"
+  },
+  {
+   "id": "v25",
+   "query": "cooperative"
+  },
+  {
+   "id": "v26",
+   "query": "tenant protection"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "With the landlord"
+  },
+  {
+   "index": 1,
+   "query": "Among friends"
+  }
+ ],
+ "culture": "apartment viewing keys"
+}

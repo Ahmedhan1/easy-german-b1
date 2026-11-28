@@ -1,0 +1,111 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "suggestion"
+  },
+  {
+   "id": "v02",
+   "query": "star sign"
+  },
+  {
+   "id": "v03",
+   "query": "know a lot about"
+  },
+  {
+   "id": "v04",
+   "query": "say about"
+  },
+  {
+   "id": "v05",
+   "query": "sceptical"
+  },
+  {
+   "id": "v06",
+   "query": "stubborn person"
+  },
+  {
+   "id": "v07",
+   "query": "headstrong"
+  },
+  {
+   "id": "v08",
+   "query": "have no idea"
+  },
+  {
+   "id": "v09",
+   "query": "determined"
+  },
+  {
+   "id": "v10",
+   "query": "esoteric"
+  },
+  {
+   "id": "v11",
+   "query": "voluntary work"
+  },
+  {
+   "id": "v12",
+   "query": "domineering"
+  },
+  {
+   "id": "v13",
+   "query": "assess"
+  },
+  {
+   "id": "v14",
+   "query": "ambivalent"
+  },
+  {
+   "id": "v15",
+   "query": "hide"
+  },
+  {
+   "id": "v16",
+   "query": "influence"
+  },
+  {
+   "id": "v17",
+   "query": "apply to"
+  },
+  {
+   "id": "v18",
+   "query": "read into"
+  },
+  {
+   "id": "v19",
+   "query": "infer from … about"
+  },
+  {
+   "id": "v20",
+   "query": "behaviour pattern"
+  },
+  {
+   "id": "v21",
+   "query": "kept general"
+  },
+  {
+   "id": "v22",
+   "query": "doctor's surgery"
+  },
+  {
+   "id": "v23",
+   "query": "compatible"
+  },
+  {
+   "id": "v24",
+   "query": "consider sth nonsense"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In a café"
+  },
+  {
+   "index": 1,
+   "query": "At breakfast"
+  }
+ ],
+ "culture": "starry night sky"
+}

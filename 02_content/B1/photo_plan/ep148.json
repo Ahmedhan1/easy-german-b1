@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "prefix"
+  },
+  {
+   "id": "v02",
+   "query": "exit"
+  },
+  {
+   "id": "v03",
+   "query": "separable"
+  },
+  {
+   "id": "v04",
+   "query": "word stem"
+  },
+  {
+   "id": "v05",
+   "query": "tiring"
+  },
+  {
+   "id": "v06",
+   "query": "take out"
+  },
+  {
+   "id": "v07",
+   "query": "leave"
+  },
+  {
+   "id": "v08",
+   "query": "exchange"
+  },
+  {
+   "id": "v09",
+   "query": "exit"
+  },
+  {
+   "id": "v10",
+   "query": "exclude"
+  },
+  {
+   "id": "v11",
+   "query": "get off/out"
+  },
+  {
+   "id": "v12",
+   "query": "lock oneself out"
+  },
+  {
+   "id": "v13",
+   "query": "move out"
+  },
+  {
+   "id": "v14",
+   "query": "switch off home"
+  },
+  {
+   "id": "v15",
+   "query": "spend money"
+  },
+  {
+   "id": "v16",
+   "query": "go out evening"
+  },
+  {
+   "id": "v17",
+   "query": "be cancelled"
+  },
+  {
+   "id": "v18",
+   "query": "due to"
+  },
+  {
+   "id": "v19",
+   "query": "train work"
+  },
+  {
+   "id": "v20",
+   "query": "try out"
+  },
+  {
+   "id": "v21",
+   "query": "look"
+  },
+  {
+   "id": "v22",
+   "query": "learn by heart"
+  },
+  {
+   "id": "v23",
+   "query": "borrow"
+  },
+  {
+   "id": "v24",
+   "query": "exchange ideas"
+  },
+  {
+   "id": "v25",
+   "query": "mix up"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the front door"
+  },
+  {
+   "index": 1,
+   "query": "Between colleagues"
+  }
+ ],
+ "culture": "train passengers exit"
+}

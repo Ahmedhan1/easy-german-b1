@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "district"
+  },
+  {
+   "id": "v02",
+   "query": "townscape"
+  },
+  {
+   "id": "v03",
+   "query": "flair"
+  },
+  {
+   "id": "v04",
+   "query": "reachable"
+  },
+  {
+   "id": "v05",
+   "query": "queer"
+  },
+  {
+   "id": "v06",
+   "query": "likeable"
+  },
+  {
+   "id": "v07",
+   "query": "approach"
+  },
+  {
+   "id": "v08",
+   "query": "superficial"
+  },
+  {
+   "id": "v09",
+   "query": "be-all and end-all"
+  },
+  {
+   "id": "v10",
+   "query": "agree with"
+  },
+  {
+   "id": "v11",
+   "query": "come towards"
+  },
+  {
+   "id": "v12",
+   "query": "go through"
+  },
+  {
+   "id": "v13",
+   "query": "warm"
+  },
+  {
+   "id": "v14",
+   "query": "in a roundabout way"
+  },
+  {
+   "id": "v15",
+   "query": "mentality"
+  },
+  {
+   "id": "v16",
+   "query": "construction site"
+  },
+  {
+   "id": "v17",
+   "query": "matter of opinion"
+  },
+  {
+   "id": "v18",
+   "query": "arrogance"
+  },
+  {
+   "id": "v19",
+   "query": "paralyse"
+  },
+  {
+   "id": "v20",
+   "query": "pronounced"
+  },
+  {
+   "id": "v21",
+   "query": "tend to"
+  },
+  {
+   "id": "v22",
+   "query": "rooted"
+  },
+  {
+   "id": "v23",
+   "query": "rely on"
+  },
+  {
+   "id": "v24",
+   "query": "insider tip"
+  },
+  {
+   "id": "v25",
+   "query": "former"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone"
+  },
+  {
+   "index": 1,
+   "query": "In German class"
+  }
+ ],
+ "culture": "cologne cathedral rhine"
+}
