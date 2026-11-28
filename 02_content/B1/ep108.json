@@ -1,0 +1,1525 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 108,
+ "video_id": "841N2loTCNw",
+ "video_title": "Je... desto | Super Easy German (94)",
+ "duration_s": 309,
+ "title_de": "Je … desto",
+ "title_en": "The more …, the more …: je … desto",
+ "hook": "The longer you run in circles, the dizzier you get; the more you practise, the better your splits. A German class at a high school in California acts out funny 'je … desto' sentences – including sunburn, cuddly toys and Big Bang Theory.",
+ "study_time_min": 80,
+ "outcomes": [
+  {
+   "de": "Ich kann zwei Entwicklungen mit je … desto verbinden.",
+   "en": "I can link two developments with je … desto."
+  },
+  {
+   "de": "Ich bilde regelmäßige und unregelmäßige Komparative.",
+   "en": "I form regular and irregular comparatives."
+  },
+  {
+   "de": "Ich kenne die Wortstellung im je- und desto-Satz.",
+   "en": "I know the word order in je and desto clauses."
+  },
+  {
+   "de": "Ich kenne je … umso.",
+   "en": "I know je … umso."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Zusammenhänge ausdrücken",
+   "Kurzformen: Je eher, desto besser"
+  ],
+  "wortschatz": [
+   "Gefühle und Körper",
+   "Schule und Freizeit",
+   "Bewegung"
+  ],
+  "grammatik": [
+   "je … desto / umso",
+   "Komparativ",
+   "Wortstellung"
+  ],
+  "aussprache": [
+   "Komparativ: -er am Wortende"
+  ],
+  "landeskunde": "Deutsch an Schulen in den USA",
+  "film": "Je … desto"
+ },
+ "meet_episode": {
+  "intro": "Super Easy German visits teacher Kathrin's German class at a high school in California. The students act out je … desto sentences.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Students",
+    "role": "example scenes"
+   }
+  ],
+  "format": "Grammar video with acted scenes.",
+  "before_watch": [
+   "Do you know the English 'the more …, the more …'?",
+   "What gets better the more you practise?",
+   "Do American schools teach German?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the video filmed?",
+     "options": [
+      "At a high school in California",
+      "In Berlin",
+      "In a university in Texas"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What kind of words come after je and desto?",
+     "options": [
+      "Comparatives",
+      "Superlatives",
+      "Verbs"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which word can replace desto?",
+     "options": [
+      "umso",
+      "dann",
+      "als"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What happens when you run in circles?",
+     "options": [
+      "You get dizzy",
+      "You get faster",
+      "You get tired"
+     ],
+     "answer": 0,
+     "t": 13
+    },
+    {
+     "q": "What gets better the more Lena practises?",
+     "options": [
+      "Her splits",
+      "Her singing",
+      "Her German"
+     ],
+     "answer": 0,
+     "t": 104
+    },
+    {
+     "q": "What does Tobi watch to get smarter?",
+     "options": [
+      "The Big Bang Theory",
+      "The news",
+      "Easy German"
+     ],
+     "answer": 0,
+     "t": 143
+    },
+    {
+     "q": "What makes students less stressed in a test?",
+     "options": [
+      "Cuddly toys",
+      "Music",
+      "Coffee"
+     ],
+     "answer": 0,
+     "t": 172
+    },
+    {
+     "q": "Which clause is the subordinate clause?",
+     "options": [
+      "The je-clause",
+      "The desto-clause",
+      "Both"
+     ],
+     "answer": 0,
+     "t": 43
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Wir sind heute an einer High School im Silicon Valley in Kalifornien. Kathrin hat uns in ihren Unterricht eingeladen, und wir erklären euch heute, wie man Sätze mit „je … desto“ bildet. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'an der suntrust seiner high school in ciney valley'; school name omitted"
+  },
+  {
+   "id": "s002",
+   "t": 13,
+   "speaker": "Sprecherin",
+   "text": "Je länger wir im Kreis laufen, desto schwindeliger werden wir.",
+   "flag": "unclear",
+   "note": "ASR: 'spindelegger'"
+  },
+  {
+   "id": "s003",
+   "t": 23,
+   "speaker": "Sprecherin",
+   "text": "Je mehr Leute Janosch beim Gitarrespielen zuhören, desto glücklicher wird er.",
+   "flag": "unclear",
+   "note": "ASR: 'zu hören'"
+  },
+  {
+   "id": "s004",
+   "t": 37,
+   "speaker": "Sprecherin",
+   "text": "Je mehr sie trainieren, desto stärker werden sie."
+  },
+  {
+   "id": "s005",
+   "t": 43,
+   "speaker": "Cari",
+   "text": "Die Konstruktion „je … desto“ benutzt man immer mit Komparativen, mit Adjektiven. Das heißt, man vergleicht zwei Dinge: Je lauter, desto besser. Je mehr Geld, desto besser. Man kann diese Sätze nur mit Adjektiven oder Nomen bilden, aber auch mit ganzen Sätzen: Je mehr Geld ich habe, desto unglücklicher bin ich. Der Je-Satz ist immer der Nebensatz, und der Desto-Satz ist der Hauptsatz."
+  },
+  {
+   "id": "s006",
+   "t": 75,
+   "speaker": "Sprecherin",
+   "text": "Je mehr Mineralwasser er trinkt, desto besser wird er.",
+   "flag": "unclear",
+   "note": "Name unclear in the captions; omitted"
+  },
+  {
+   "id": "s007",
+   "t": 82,
+   "speaker": "Sprecherin",
+   "text": "Je mehr deutschen Schlager wir hören, desto wilder tanzen wir."
+  },
+  {
+   "id": "s008",
+   "t": 90,
+   "speaker": "Sprecherin",
+   "text": "Je lauter die Klasse ist, desto ungeduldiger wird die Lehrerin.",
+   "flag": "unclear",
+   "note": "ASR: 'mit die lehrerin'"
+  },
+  {
+   "id": "s009",
+   "t": 104,
+   "speaker": "Sprecherin",
+   "text": "Je mehr Lena übt, desto besser wird ihr Spagat."
+  },
+  {
+   "id": "s010",
+   "t": 112,
+   "speaker": "Sprecherin",
+   "text": "Je öfter sie sich schminkt, desto schneller wird sie beim Schminken.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s011",
+   "t": 120,
+   "speaker": "Sprecherin",
+   "text": "Je besser Janoschs Witz ist, desto mehr lacht die Klasse.",
+   "flag": "unclear",
+   "note": "ASR: 'janisch'"
+  },
+  {
+   "id": "s012",
+   "t": 130,
+   "speaker": "Sprecherin",
+   "text": "Je schneller Andrew rennt, desto eher ist er beim Mittagessen."
+  },
+  {
+   "id": "s013",
+   "t": 143,
+   "speaker": "Sprecherin",
+   "text": "Je mehr „The Big Bang Theory“ Tobi guckt, desto schlauer wird er."
+  },
+  {
+   "id": "s014",
+   "t": 151,
+   "speaker": "Sprecherin",
+   "text": "Wie laut soll ich singen?"
+  },
+  {
+   "id": "s015",
+   "t": 154,
+   "speaker": "Sprecherin",
+   "text": "Je lauter, desto besser!",
+   "flag": "unclear",
+   "note": "ASR: 'die laut soll ich singen'"
+  },
+  {
+   "id": "s016",
+   "t": 160,
+   "speaker": "Sprecherin",
+   "text": "Je länger wir in der Sonne sitzen, desto schlimmer wird unser Sonnenbrand."
+  },
+  {
+   "id": "s017",
+   "t": 172,
+   "speaker": "Sprecherin",
+   "text": "Je mehr Stofftiere wir haben, desto weniger gestresst sind wir bei unserem Test."
+  },
+  {
+   "id": "s018",
+   "t": 214,
+   "speaker": "Cari",
+   "text": "„Je … desto“ ist die Standardkonstruktion, die man überall lernt. Man kann jedoch auch sagen: „je … umso“. Je lauter ich bin, umso mehr Leute hören mich. Und in der Umgangssprache hört man auch ganz oft „umso“ am Satzanfang: Umso lauter ich bin, desto mehr Leute hören mich.",
+   "flag": "unclear",
+   "note": "ASR: 'jedes tor ist'"
+  },
+  {
+   "id": "s019",
+   "t": 235,
+   "speaker": "Sprecherin",
+   "text": "Je mehr ich nachdenke, desto weniger weiß ich."
+  },
+  {
+   "id": "s020",
+   "t": 240,
+   "speaker": "Sprecherin",
+   "text": "Je länger wir den Hügel runterrollen, desto dreckiger werden wir.",
+   "flag": "unclear",
+   "note": "ASR: 'auf dem hügel rollen'"
+  },
+  {
+   "id": "s021",
+   "t": 249,
+   "speaker": "Sprecherin",
+   "text": "Je mehr Easy-German-Videos, desto besser!"
+  },
+  {
+   "id": "s022",
+   "t": 257,
+   "speaker": "Sprecherin",
+   "text": "Je höher wir springen, desto besser wird das Foto. Eins, zwei, drei!"
+  },
+  {
+   "id": "s023",
+   "t": 257,
+   "speaker": "Cari",
+   "text": "Tschüss und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 266,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (04:26–04:56) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Example sentences acted out by a German class at a high school in California. Unclear student names are omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "an der suntrust seiner high school in ciney valley",
+   "edited": "an einer High School im Silicon Valley",
+   "reason": "ASR; school name unclear, omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 8,
+   "asr": "wie man setze",
+   "edited": "wie man Sätze",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 17,
+   "asr": "spindelegger",
+   "edited": "schwindeliger",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 73,
+   "asr": "mineralwasser schauen trinkt",
+   "edited": "Mineralwasser er trinkt",
+   "reason": "Name unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 93,
+   "asr": "ungeduldiger mit die lehrerin hallo",
+   "edited": "ungeduldiger wird die Lehrerin",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 112,
+   "asr": "neuer sich schminkt",
+   "edited": "sie sich schminkt",
+   "reason": "Name unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 120,
+   "asr": "und der hase sagt plumps",
+   "edited": "(omitted)",
+   "reason": "Joke punchline, unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 148,
+   "asr": "die laut soll ich singen",
+   "edited": "Wie laut soll ich singen?",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 166,
+   "asr": "je schneller weg ist desto schlechter wird ihm das du emotional wird von apple",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 214,
+   "asr": "jedes tor ist",
+   "edited": "„Je … desto“ ist",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 221,
+   "asr": "je umso lauter",
+   "edited": "je … umso. Je lauter",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 301,
+   "asr": "das war mein erster konzert in meinem leben",
+   "edited": "(omitted)",
+   "reason": "Outtake after the credits",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "einladen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to invite",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Kathrin hat uns in ihren Unterricht eingeladen",
+    "t": 0
+   },
+   "example_new": "Ich lade dich zu meinem Geburtstag ein.",
+   "forms": "lädt ein – hat eingeladen"
+  },
+  {
+   "id": "v02",
+   "de": "im Kreis laufen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to walk/run in circles",
+   "level": "expression",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Je länger wir im Kreis laufen",
+    "t": 13
+   },
+   "example_new": "Die Kinder laufen im Kreis."
+  },
+  {
+   "id": "v03",
+   "de": "schwindelig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dizzy",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "desto schwindeliger werden wir",
+    "t": 13
+   },
+   "example_new": "Mir ist schwindelig.",
+   "note": "Mir ist schwindelig. (Dativ)"
+  },
+  {
+   "id": "v04",
+   "de": "zuhören",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to listen to",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Je mehr Leute Janosch beim Gitarrespielen zuhören",
+    "t": 23
+   },
+   "example_new": "Hör mir bitte zu!",
+   "forms": "hört zu – hat zugehört"
+  },
+  {
+   "id": "v05",
+   "de": "trainieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to train, to work out",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "Je mehr sie trainieren, desto stärker werden sie.",
+    "t": 37
+   },
+   "example_new": "Ich trainiere dreimal pro Woche.",
+   "forms": "trainiert – hat trainiert"
+  },
+  {
+   "id": "v06",
+   "de": "Komparativ",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Komparative",
+   "en": "comparative",
+   "level": "core",
+   "group": "Grammatik",
+   "example_video": {
+    "text": "benutzt man immer mit Komparativen",
+    "t": 43
+   },
+   "example_new": "Der Komparativ von „gut“ ist „besser“."
+  },
+  {
+   "id": "v07",
+   "de": "vergleichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to compare",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Das heißt, man vergleicht zwei Dinge",
+    "t": 43
+   },
+   "example_new": "Vergleich die Preise!",
+   "forms": "vergleicht – verglich – hat verglichen"
+  },
+  {
+   "id": "v08",
+   "de": "unglücklich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unhappy",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "desto unglücklicher bin ich",
+    "t": 43
+   },
+   "example_new": "Sie sieht unglücklich aus."
+  },
+  {
+   "id": "v09",
+   "de": "Nebensatz / Hauptsatz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Nebensätze / die Hauptsätze",
+   "en": "subordinate clause / main clause",
+   "level": "core",
+   "group": "Grammatik",
+   "example_video": {
+    "text": "Der Je-Satz ist immer der Nebensatz, und der Desto-Satz ist der Hauptsatz.",
+    "t": 43
+   },
+   "example_new": "Im Nebensatz steht das Verb am Ende."
+  },
+  {
+   "id": "v10",
+   "de": "Schlager",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schlager",
+   "en": "German pop song (schlager)",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Je mehr deutschen Schlager wir hören",
+    "t": 82
+   },
+   "example_new": "Auf der Party lief Schlager."
+  },
+  {
+   "id": "v11",
+   "de": "wild",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wild",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "desto wilder tanzen wir",
+    "t": 82
+   },
+   "example_new": "Die Party war ziemlich wild."
+  },
+  {
+   "id": "v12",
+   "de": "ungeduldig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "impatient",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "desto ungeduldiger wird die Lehrerin",
+    "t": 90
+   },
+   "example_new": "Sei nicht so ungeduldig!",
+   "note": "Gegenteil: geduldig"
+  },
+  {
+   "id": "v13",
+   "de": "Spagat",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Spagate",
+   "en": "the splits",
+   "level": "extra",
+   "group": "Sport",
+   "example_video": {
+    "text": "desto besser wird ihr Spagat",
+    "t": 104
+   },
+   "example_new": "Kannst du einen Spagat?"
+  },
+  {
+   "id": "v14",
+   "de": "sich schminken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to put on make-up",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "Je öfter sie sich schminkt",
+    "t": 112
+   },
+   "example_new": "Sie schminkt sich vor der Party.",
+   "forms": "schminkt sich – hat sich geschminkt"
+  },
+  {
+   "id": "v15",
+   "de": "Witz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Witze",
+   "en": "joke",
+   "level": "core",
+   "group": "Humor",
+   "example_video": {
+    "text": "Je besser Janoschs Witz ist, desto mehr lacht die Klasse.",
+    "t": 120
+   },
+   "example_new": "Erzähl mal einen Witz!"
+  },
+  {
+   "id": "v16",
+   "de": "eher",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "sooner, earlier",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "desto eher ist er beim Mittagessen",
+    "t": 130
+   },
+   "example_new": "Je eher, desto besser."
+  },
+  {
+   "id": "v17",
+   "de": "schlau",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "clever, smart",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "desto schlauer wird er",
+    "t": 143
+   },
+   "example_new": "Das war eine schlaue Idee."
+  },
+  {
+   "id": "v18",
+   "de": "Sonnenbrand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sonnenbrände",
+   "en": "sunburn",
+   "level": "core",
+   "group": "Körper",
+   "example_video": {
+    "text": "desto schlimmer wird unser Sonnenbrand",
+    "t": 160
+   },
+   "example_new": "Ich habe einen Sonnenbrand."
+  },
+  {
+   "id": "v19",
+   "de": "Stofftier",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Stofftiere",
+   "en": "cuddly toy",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Je mehr Stofftiere wir haben",
+    "t": 172
+   },
+   "example_new": "Das Kind schläft mit seinem Stofftier."
+  },
+  {
+   "id": "v20",
+   "de": "gestresst",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "stressed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "desto weniger gestresst sind wir bei unserem Test",
+    "t": 172
+   },
+   "example_new": "Vor Prüfungen bin ich oft gestresst.",
+   "note": "der Stress"
+  },
+  {
+   "id": "v21",
+   "de": "Umgangssprache",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "colloquial language",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "in der Umgangssprache hört man auch ganz oft „umso“",
+    "t": 214
+   },
+   "example_new": "„Kohle“ ist Umgangssprache für Geld."
+  },
+  {
+   "id": "v22",
+   "de": "nachdenken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to think (about), to reflect",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Je mehr ich nachdenke, desto weniger weiß ich.",
+    "t": 235
+   },
+   "example_new": "Ich muss darüber nachdenken.",
+   "forms": "denkt nach – hat nachgedacht"
+  },
+  {
+   "id": "v23",
+   "de": "Hügel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Hügel",
+   "en": "hill",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Je länger wir den Hügel runterrollen",
+    "t": 240
+   },
+   "example_new": "Hinter dem Haus ist ein kleiner Hügel."
+  },
+  {
+   "id": "v24",
+   "de": "dreckig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dirty",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "desto dreckiger werden wir",
+    "t": 240
+   },
+   "example_new": "Deine Schuhe sind ganz dreckig.",
+   "note": "= schmutzig"
+  },
+  {
+   "id": "v25",
+   "de": "springen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to jump",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Je höher wir springen",
+    "t": 257
+   },
+   "example_new": "Die Kinder springen ins Wasser.",
+   "forms": "springt – sprang – ist gesprungen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Je mehr, desto besser",
+  "groups": [
+   {
+    "label": "Gefühle und Körper",
+    "items": [
+     "schwindelig",
+     "unglücklich",
+     "ungeduldig",
+     "gestresst",
+     "der Sonnenbrand",
+     "sich schminken"
+    ]
+   },
+   {
+    "label": "Bewegung und Sport",
+    "items": [
+     "im Kreis laufen",
+     "trainieren",
+     "der Spagat",
+     "springen",
+     "der Hügel"
+    ]
+   },
+   {
+    "label": "Schule und Sprache",
+    "items": [
+     "einladen",
+     "der Komparativ",
+     "vergleichen",
+     "Nebensatz / Hauptsatz",
+     "die Umgangssprache",
+     "nachdenken",
+     "zuhören"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "der Schlager",
+     "wild",
+     "der Witz",
+     "eher",
+     "schlau",
+     "das Stofftier",
+     "dreckig"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "je … desto / umso",
+   "title_en": "je … desto: the more …, the more …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 33)",
+   "explanation": "To link two developments, German uses je + comparative (subordinate clause, verb at the end), followed by desto or umso + comparative (main clause, verb right after the comparative phrase). In short spoken versions the verb is often left out: Je höher die Mieten, desto weniger die Coolheit. Short forms without verbs are common: Je eher, desto besser. Je … umso is also correct; 'umso … desto' at the start is only colloquial.",
+   "table": {
+    "head": [
+     "Teil 1: je …",
+     "Teil 2: desto / umso …"
+    ],
+    "rows": [
+     [
+      "Je höher die Mieten sind,",
+      "desto weniger cool ist die Stadt."
+     ],
+     [
+      "Je mehr Spaß du selbst hast,",
+      "desto mehr Spaß haben die anderen mit dir."
+     ],
+     [
+      "Je älter ich werde,",
+      "umso cooler finde ich mich."
+     ],
+     [
+      "Je früher, ",
+      "desto besser. (kurz)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Je mehr ich übe, desto besser spreche ich.",
+    "Je früher wir losfahren, desto weniger Stau gibt es.",
+    "Je älter ich werde, desto ruhiger bin ich."
+   ],
+   "pitfall": "Word order: je-part = verb at the END (Je mehr ich übe,); desto-part = comparative phrase, then the VERB (desto besser spreche ich) – not *desto ich spreche besser*.",
+   "quick_check": [
+    {
+     "q": "Je mehr ich lese, ___ mehr lerne ich.",
+     "a": "desto"
+    },
+    {
+     "q": "Je älter er wird, desto ruhiger ___ er. (werden)",
+     "a": "wird"
+    },
+    {
+     "q": "___ früher, desto besser.",
+     "a": "Je"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Je länger wir im Kreis laufen, desto schwindeliger werden wir.",
+     "t": 13
+    },
+    {
+     "text": "Je mehr Geld ich habe, desto unglücklicher bin ich.",
+     "t": 43
+    },
+    {
+     "text": "Je lauter, desto besser!",
+     "t": 154
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparative forms (including irregular ones)",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. Irregular comparatives appear often in je … desto: gut – besser, viel – mehr, hoch – höher, bald – eher. Many one-syllable adjectives take an umlaut: stärker, länger, öfter.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "gut → besser, viel → mehr, gern → lieber, hoch → höher",
+    "alt → älter, lang → länger, stark → stärker",
+    "oft → öfter, bald → eher"
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Je mehr sie trainieren, desto stärker werden sie.",
+     "t": 37
+    },
+    {
+     "text": "Je höher wir springen, desto besser wird das Foto.",
+     "t": 257
+    }
+   ]
+  },
+  {
+   "title_de": "Wortstellung im Nebensatz: Verb am Ende",
+   "title_en": "Word order in je … desto sentences",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 21)",
+   "explanation": "In subordinate clauses (after als, wenn, weil, dass, ob, obwohl …) the conjugated verb goes to the END. A frequent learner mistake is main-clause word order: *als ich kam nach Deutschland* → als ich nach Deutschland kam. If the subordinate clause comes first, the main clause starts with its verb (verb, verb in the middle): Als ich nach Deutschland kam, war alles neu. In spoken German, weil is sometimes followed by main-clause order – but not als, dass or obwohl. je-clause: verb at the end. desto-clause: desto + comparative in position 1, then the verb (position 2), then the subject.",
+   "table": {
+    "head": [
+     "falsch (Lernerfehler)",
+     "richtig"
+    ],
+    "rows": [
+     [
+      "als ich kam nach Deutschland",
+      "als ich nach Deutschland kam"
+     ],
+     [
+      "obwohl die Leute sagen, dass die Berliner sind nicht nett",
+      "obwohl die Leute sagen, dass die Berliner nicht nett sind"
+     ],
+     [
+      "Als ich nach Berlin kam, ich war schockiert.",
+      "Als ich nach Berlin kam, war ich schockiert."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Je mehr Lena übt, desto besser wird ihr Spagat.",
+    "Je schneller Andrew rennt, desto eher ist er beim Mittagessen."
+   ],
+   "pitfall": "With modal verbs or Perfekt, the conjugated verb is last: …, weil ich es nicht verstanden habe / weil ich nicht kommen kann.",
+   "quick_check": [
+    {
+     "q": "Ordnen Sie: als / ich / kam / nach Berlin → als ich nach Berlin ___",
+     "a": "kam"
+    },
+    {
+     "q": "Ich glaube, dass Berlin sehr grün ___. (sein)",
+     "a": "ist"
+    },
+    {
+     "q": "Als ich ankam, ___ ich müde. (sein, Präteritum)",
+     "a": "war"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Je lauter die Klasse ist, desto ungeduldiger wird die Lehrerin.",
+     "t": 90
+    },
+    {
+     "text": "Je mehr ich nachdenke, desto weniger weiß ich.",
+     "t": 235
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komparativ: -er am Wortende",
+  "explanation": "The comparative ending -er is not pronounced as a full 'er' but as a short, open [ɐ] – almost like the 'u' in English 'but': besser [ˈbɛsɐ], länger [ˈlɛŋɐ], schneller [ˈʃnɛlɐ]. Don't roll an r here.",
+  "items": [
+   {
+    "de": "besser",
+    "note": "BES-sa"
+   },
+   {
+    "de": "länger",
+    "note": "LÄN-ga"
+   },
+   {
+    "de": "schwindeliger",
+    "note": "SCHWIN-de-li-ga"
+   },
+   {
+    "de": "Je lauter, desto besser.",
+    "note": "LAU-ta … BES-sa"
+   }
+  ],
+  "task": "Sagen Sie laut: „Je länger ich übe, desto schneller und besser spreche ich.“"
+ },
+ "real_life": [
+  {
+   "title": "Beim Sport",
+   "context": "Im Fitnessstudio. / At the gym.",
+   "lines": [
+    {
+     "speaker": "Trainerin",
+     "text": "Wie oft willst du trainieren?"
+    },
+    {
+     "speaker": "Max",
+     "text": "Am liebsten jeden Tag. Je mehr, desto besser, oder?"
+    },
+    {
+     "speaker": "Trainerin",
+     "text": "Nicht ganz. Je öfter du trainierst, desto wichtiger sind Pausen."
+    },
+    {
+     "speaker": "Max",
+     "text": "Also dreimal pro Woche?"
+    },
+    {
+     "speaker": "Trainerin",
+     "text": "Genau. Und je regelmäßiger du kommst, desto schneller siehst du Ergebnisse."
+    }
+   ]
+  },
+  {
+   "title": "Vor der Reise",
+   "context": "Zwei Freundinnen planen. / Two friends planning.",
+   "lines": [
+    {
+     "speaker": "Ana",
+     "text": "Wann sollen wir losfahren?"
+    },
+    {
+     "speaker": "Kim",
+     "text": "Je früher wir losfahren, desto weniger Stau gibt es."
+    },
+    {
+     "speaker": "Ana",
+     "text": "Um fünf Uhr? Je früher, desto müder bin ich!"
+    },
+    {
+     "speaker": "Kim",
+     "text": "Dann schläfst du im Auto. Je eher, desto besser!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Grammatik",
+   "title_de": "Je … desto",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the halves.",
+   "pairs": [
+    [
+     "Je länger wir im Kreis laufen,",
+     "desto schwindeliger werden wir."
+    ],
+    [
+     "Je mehr sie trainieren,",
+     "desto stärker werden sie."
+    ],
+    [
+     "Je lauter die Klasse ist,",
+     "desto ungeduldiger wird die Lehrerin."
+    ],
+    [
+     "Je mehr Lena übt,",
+     "desto besser wird ihr Spagat."
+    ],
+    [
+     "Je schneller Andrew rennt,",
+     "desto eher ist er beim Mittagessen."
+    ],
+    [
+     "Je länger wir in der Sonne sitzen,",
+     "desto schlimmer wird unser Sonnenbrand."
+    ],
+    [
+     "Je mehr ich nachdenke,",
+     "desto weniger weiß ich."
+    ],
+    [
+     "Je höher wir springen,",
+     "desto besser wird das Foto."
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Regeln aus dem Video",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Womit benutzt man je … desto?",
+     "options": [
+      "mit Komparativen",
+      "mit Superlativen",
+      "mit Imperativen"
+     ],
+     "answer": 0,
+     "explain": "„… immer mit Komparativen …“",
+     "t": 43
+    },
+    {
+     "q": "Welcher Satz ist der Hauptsatz?",
+     "options": [
+      "der Desto-Satz",
+      "der Je-Satz",
+      "keiner"
+     ],
+     "answer": 0,
+     "explain": "„… der Desto-Satz ist der Hauptsatz.“",
+     "t": 43
+    },
+    {
+     "q": "Was hört man oft in der Umgangssprache?",
+     "options": [
+      "umso am Satzanfang",
+      "desto am Satzanfang",
+      "als am Satzende"
+     ],
+     "answer": 0,
+     "explain": "„… ganz oft „umso“ am Satzanfang …“",
+     "t": 214
+    },
+    {
+     "q": "Wo sind die Leute?",
+     "options": [
+      "in Kalifornien",
+      "in Bayern",
+      "in Mexiko"
+     ],
+     "answer": 0,
+     "explain": "„… in Kalifornien.“",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Je mehr Schlager sie hören, desto wilder tanzen sie.",
+     "answer": true,
+     "explain": "„… desto wilder tanzen wir.“",
+     "t": 82
+    },
+    {
+     "q": "Je mehr Geld ich habe, desto glücklicher bin ich – sagt das Video.",
+     "answer": false,
+     "explain": "„… desto unglücklicher bin ich.“",
+     "t": 43
+    },
+    {
+     "q": "Je lauter, desto besser.",
+     "answer": true,
+     "explain": "„Je lauter, desto besser!“",
+     "t": 43
+    },
+    {
+     "q": "Man kann je … desto nur mit ganzen Sätzen bilden.",
+     "answer": false,
+     "explain": "auch mit Adjektiven oder Nomen",
+     "t": 43
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Komparativ",
+   "instruction_de": "Ergänzen Sie den Komparativ.",
+   "instruction_en": "Comparative.",
+   "items": [
+    {
+     "q": "Je ___ (lang) wir laufen, desto müder werden wir.",
+     "answers": [
+      "länger"
+     ],
+     "explain": "lang → länger."
+    },
+    {
+     "q": "Je mehr Lena übt, desto ___ (gut) wird ihr Spagat.",
+     "answers": [
+      "besser"
+     ],
+     "explain": "gut → besser."
+    },
+    {
+     "q": "Je ___ (hoch) wir springen, desto besser wird das Foto.",
+     "answers": [
+      "höher"
+     ],
+     "explain": "hoch → höher."
+    },
+    {
+     "q": "Je ___ (viel) ich nachdenke, desto weniger weiß ich.",
+     "answers": [
+      "mehr"
+     ],
+     "explain": "viel → mehr."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wortstellung",
+   "instruction_de": "Ergänzen Sie das Verb an der richtigen Stelle.",
+   "instruction_en": "Put the verb in.",
+   "items": [
+    {
+     "q": "Je mehr sie trainieren, desto stärker ___ sie. (werden)",
+     "answers": [
+      "werden"
+     ],
+     "explain": "desto + Komparativ + Verb."
+    },
+    {
+     "q": "Je lauter die Klasse ___, desto ungeduldiger wird die Lehrerin. (sein)",
+     "answers": [
+      "ist"
+     ],
+     "explain": "je-Satz: Verb am Ende."
+    },
+    {
+     "q": "Je schneller Andrew ___, desto eher ist er beim Mittagessen. (rennen)",
+     "answers": [
+      "rennt"
+     ],
+     "explain": "Verb am Ende."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "desto oder umso?",
+   "instruction_de": "Ergänzen Sie ein passendes Wort.",
+   "instruction_en": "Fill in desto/umso/je.",
+   "items": [
+    {
+     "q": "Je lauter ich bin, ___ mehr Leute hören mich.",
+     "answers": [
+      "desto",
+      "umso"
+     ],
+     "explain": "beides möglich."
+    },
+    {
+     "q": "___ eher, desto besser.",
+     "answers": [
+      "Je"
+     ],
+     "explain": "Je eher, desto besser."
+    },
+    {
+     "q": "Je älter ich werde, ___ ruhiger bin ich.",
+     "answers": [
+      "desto",
+      "umso"
+     ],
+     "explain": "beides möglich."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "desto stärker werden sie.",
+      "Je mehr sie trainieren,"
+     ],
+     "answer": "Je mehr sie trainieren, desto stärker werden sie.",
+     "alt": []
+    },
+    {
+     "words": [
+      "desto",
+      "Je lauter,",
+      "besser."
+     ],
+     "answer": "Je lauter, desto besser.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ich nachdenke,",
+      "Je mehr",
+      "desto weniger weiß ich."
+     ],
+     "answer": "Je mehr ich nachdenke, desto weniger weiß ich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "desto schlauer wird er.",
+      "Je mehr Tobi guckt,"
+     ],
+     "answer": "Je mehr Tobi guckt, desto schlauer wird er.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Grammatik",
+   "title_de": "Welcher Satz ist richtig?",
+   "instruction_de": "Wählen Sie den richtigen Satz.",
+   "instruction_en": "Choose the correct sentence.",
+   "items": [
+    {
+     "q": "Training",
+     "options": [
+      "Je mehr sie trainieren, desto stärker werden sie.",
+      "Je mehr sie trainieren, desto werden sie stärker.",
+      "Je mehr trainieren sie, desto stärker werden sie."
+     ],
+     "answer": 0,
+     "explain": "je … Verb am Ende; desto + Komparativ + Verb.",
+     "t": 37
+    },
+    {
+     "q": "Sonne",
+     "options": [
+      "Je länger wir in der Sonne sitzen, desto schlimmer wird unser Sonnenbrand.",
+      "Je länger wir sitzen in der Sonne, desto schlimmer unser Sonnenbrand wird.",
+      "Je lang wir in der Sonne sitzen, desto schlimm wird unser Sonnenbrand."
+     ],
+     "answer": 0,
+     "explain": "Komparativ + Wortstellung.",
+     "t": 160
+    },
+    {
+     "q": "Was bedeutet „schwindelig“?",
+     "options": [
+      "Alles dreht sich im Kopf.",
+      "sehr müde",
+      "sehr hungrig"
+     ],
+     "answer": 0,
+     "explain": "dizzy.",
+     "t": 13
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Je mehr …",
+   "instruction_de": "Schreiben Sie sechs eigene je … desto-Sätze über Ihr Leben (Deutsch lernen, Sport, Schlaf, Kaffee, Handy, Wetter). Ein Satz darf eine Kurzform sein (Je …, desto …).",
+   "instruction_en": "Write six je … desto sentences.",
+   "items": [
+    {
+     "q": "Sechs Sätze mit je … desto"
+    }
+   ],
+   "model": "Je mehr ich Deutsch spreche, desto weniger Angst habe ich vor Fehlern. Je länger ich am Handy bin, desto schlechter schlafe ich. Je mehr Kaffee ich trinke, desto nervöser werde ich. Je wärmer das Wetter ist, desto öfter gehe ich spazieren. Je früher ich ins Bett gehe, desto fitter bin ich am Morgen. Und beim Schokoladenkuchen gilt: Je mehr, desto besser!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Kettenspiel: Eine Person beginnt einen je-Satz, die nächste beendet ihn und beginnt einen neuen. / Chain game.",
+  "prep": [
+   "Komparative sammeln: mehr, länger, besser, schneller …"
+  ],
+  "starters": [
+   "Je mehr ich …,",
+   "desto …",
+   "Je länger …,",
+   "umso …",
+   "Je eher, desto besser!"
+  ],
+  "checklist": [
+   "I used comparatives correctly.",
+   "I put the verb at the end in the je-clause.",
+   "I put the verb after desto + comparative.",
+   "I used umso once."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Komparativ von „gut“?",
+    "a": "besser"
+   },
+   {
+    "q": "Komparativ von „hoch“?",
+    "a": "höher"
+   },
+   {
+    "q": "Je-Satz oder Desto-Satz: Wo steht das Verb am Ende?",
+    "a": "im Je-Satz"
+   },
+   {
+    "q": "Anderes Wort für „desto“?",
+    "a": "umso"
+   },
+   {
+    "q": "Je eher, …",
+    "a": "desto besser"
+   },
+   {
+    "q": "Was ist „schwindelig“ auf Englisch?",
+    "a": "dizzy"
+   }
+  ],
+  "can_do": [
+   "I can use je … desto.",
+   "I can form comparatives.",
+   "I know the word order.",
+   "I know je … umso."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Je mehr ich Deutsch lerne, desto …",
+   "Was wird besser, je mehr man übt?",
+   "Je älter man wird, desto …",
+   "Je … das Wetter, desto …"
+  ]
+ },
+ "culture_note": {
+  "title": "Deutsch an Schulen in den USA",
+  "text": "German is one of the most popular foreign languages at American high schools after Spanish and French – partly because millions of Americans have German ancestors; German-Americans are one of the largest heritage groups in the USA. Many schools run exchange programmes with partner schools in Germany, such as the German American Partnership Program (GAPP). In class, games and acted scenes like the ones in this video are a popular way to practise grammar such as je … desto."
+ }
+}
