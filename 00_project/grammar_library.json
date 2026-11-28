@@ -8959,5 +8959,55 @@
    ]
   ],
   "first_ep": 203
+ },
+ "plusquamperfekt": {
+  "title_de": "Plusquamperfekt",
+  "title_en": "Past perfect",
+  "level_note": null,
+  "explanation": "The Plusquamperfekt describes something that happened before another event in the past. Form: hatte/war (Präteritum) + Partizip II. It is typical in stories and after 'nachdem'.",
+  "table": [
+   [
+    "Person",
+    "haben",
+    "sein"
+   ],
+   [
+    "ich",
+    "hatte … verloren",
+    "war … gegangen"
+   ],
+   [
+    "du",
+    "hattest … verloren",
+    "warst … gegangen"
+   ],
+   [
+    "er/sie/es",
+    "hatte … verloren",
+    "war … gegangen"
+   ],
+   [
+    "wir/sie/Sie",
+    "hatten … verloren",
+    "waren … gegangen"
+   ]
+  ],
+  "examples_new": [
+   "Ich hatte meine Handschuhe verloren.",
+   "Als ich nach Hause kam, war meine Mutter schon gegangen.",
+   "Nachdem ich die Adresse gefunden hatte, war ich erleichtert."
+  ],
+  "pitfall": "Verbs that take 'sein' in the Perfekt also take 'sein' in the Plusquamperfekt: Ich war gefallen (not: ich hatte gefallen).",
+  "quick_check": [
+   [
+    "Nachdem sie den Witz ___ (hören), lachte sie.",
+    "gehört hatte"
+   ],
+   [
+    "Er war müde, weil er schlecht ___ (schlafen).",
+    "geschlafen hatte"
+   ]
+  ],
+  "first_ep": 208
  }
 }
