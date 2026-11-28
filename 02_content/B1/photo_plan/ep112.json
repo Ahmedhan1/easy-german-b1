@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "family outing"
+  },
+  {
+   "id": "v02",
+   "query": "outside of"
+  },
+  {
+   "id": "v03",
+   "query": "nature reserve"
+  },
+  {
+   "id": "v04",
+   "query": "look around travel"
+  },
+  {
+   "id": "v05",
+   "query": "journey takes travel"
+  },
+  {
+   "id": "v06",
+   "query": "known for"
+  },
+  {
+   "id": "v07",
+   "query": "cucumber"
+  },
+  {
+   "id": "v08",
+   "query": "sticker"
+  },
+  {
+   "id": "v09",
+   "query": "adventure"
+  },
+  {
+   "id": "v10",
+   "query": "popular"
+  },
+  {
+   "id": "v11",
+   "query": "boat trip"
+  },
+  {
+   "id": "v12",
+   "query": "rent evening"
+  },
+  {
+   "id": "v13",
+   "query": "be driven"
+  },
+  {
+   "id": "v14",
+   "query": "waterway"
+  },
+  {
+   "id": "v15",
+   "query": "stream"
+  },
+  {
+   "id": "v16",
+   "query": "plot of land"
+  },
+  {
+   "id": "v17",
+   "query": "reach"
+  },
+  {
+   "id": "v18",
+   "query": "deliver"
+  },
+  {
+   "id": "v19",
+   "query": "burn"
+  },
+  {
+   "id": "v20",
+   "query": "fish smokehouse"
+  },
+  {
+   "id": "v21",
+   "query": "fish roll/sandwich"
+  },
+  {
+   "id": "v22",
+   "query": "touristy travel"
+  },
+  {
+   "id": "v23",
+   "query": "tranquil"
+  },
+  {
+   "id": "v24",
+   "query": "renew"
+  },
+  {
+   "id": "v25",
+   "query": "escape evening"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends in Berlin"
+  },
+  {
+   "index": 1,
+   "query": "Hiring a boat"
+  }
+ ],
+ "culture": "spreewald boat canal"
+}

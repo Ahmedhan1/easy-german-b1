@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "be out and about"
+  },
+  {
+   "id": "v02",
+   "query": "complicated"
+  },
+  {
+   "id": "v03",
+   "query": "felt"
+  },
+  {
+   "id": "v04",
+   "query": "lie"
+  },
+  {
+   "id": "v05",
+   "query": "honest"
+  },
+  {
+   "id": "v06",
+   "query": "do as one pleases"
+  },
+  {
+   "id": "v07",
+   "query": "secret"
+  },
+  {
+   "id": "v08",
+   "query": "conflict"
+  },
+  {
+   "id": "v09",
+   "query": "adulthood"
+  },
+  {
+   "id": "v10",
+   "query": "of age"
+  },
+  {
+   "id": "v11",
+   "query": "while"
+  },
+  {
+   "id": "v12",
+   "query": "notice"
+  },
+  {
+   "id": "v13",
+   "query": "do"
+  },
+  {
+   "id": "v14",
+   "query": "mind"
+  },
+  {
+   "id": "v15",
+   "query": "pension"
+  },
+  {
+   "id": "v16",
+   "query": "have in store"
+  },
+  {
+   "id": "v17",
+   "query": "have the impression"
+  },
+  {
+   "id": "v18",
+   "query": "lean back"
+  },
+  {
+   "id": "v19",
+   "query": "working work"
+  },
+  {
+   "id": "v20",
+   "query": "take care of"
+  },
+  {
+   "id": "v21",
+   "query": "fear"
+  },
+  {
+   "id": "v22",
+   "query": "take calmly"
+  },
+  {
+   "id": "v23",
+   "query": "eternal"
+  },
+  {
+   "id": "v24",
+   "query": "alive"
+  },
+  {
+   "id": "v25",
+   "query": "feel comfortable"
+  },
+  {
+   "id": "v26",
+   "query": "behave"
+  },
+  {
+   "id": "v27",
+   "query": "environment"
+  },
+  {
+   "id": "v28",
+   "query": "guess"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two people at a language café"
+  },
+  {
+   "index": 1,
+   "query": "Birthday at work"
+  }
+ ],
+ "culture": "birthday cake candles"
+}

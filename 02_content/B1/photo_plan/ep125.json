@@ -1,0 +1,131 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "piece of advice"
+  },
+  {
+   "id": "v02",
+   "query": "wisdom"
+  },
+  {
+   "id": "v03",
+   "query": "begin"
+  },
+  {
+   "id": "v04",
+   "query": "failure"
+  },
+  {
+   "id": "v05",
+   "query": "plan"
+  },
+  {
+   "id": "v06",
+   "query": "security"
+  },
+  {
+   "id": "v07",
+   "query": "keep"
+  },
+  {
+   "id": "v08",
+   "query": "smile"
+  },
+  {
+   "id": "v09",
+   "query": "advise"
+  },
+  {
+   "id": "v10",
+   "query": "change"
+  },
+  {
+   "id": "v11",
+   "query": "quote"
+  },
+  {
+   "id": "v12",
+   "query": "self-determined"
+  },
+  {
+   "id": "v13",
+   "query": "put into practice"
+  },
+  {
+   "id": "v14",
+   "query": "attentive"
+  },
+  {
+   "id": "v15",
+   "query": "treat"
+  },
+  {
+   "id": "v16",
+   "query": "caring"
+  },
+  {
+   "id": "v17",
+   "query": "matter of practice"
+  },
+  {
+   "id": "v18",
+   "query": "enjoy"
+  },
+  {
+   "id": "v19",
+   "query": "basis"
+  },
+  {
+   "id": "v20",
+   "query": "accept"
+  },
+  {
+   "id": "v21",
+   "query": "tolerant"
+  },
+  {
+   "id": "v22",
+   "query": "change"
+  },
+  {
+   "id": "v23",
+   "query": "honest"
+  },
+  {
+   "id": "v24",
+   "query": "polite"
+  },
+  {
+   "id": "v25",
+   "query": "stay calm"
+  },
+  {
+   "id": "v26",
+   "query": "not to worry"
+  },
+  {
+   "id": "v27",
+   "query": "engage with"
+  },
+  {
+   "id": "v28",
+   "query": "appreciate"
+  },
+  {
+   "id": "v29",
+   "query": "community"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Advice about a new job"
+  },
+  {
+   "index": 1,
+   "query": "A colleague works too much"
+  }
+ ],
+ "culture": "advice conversation bridge"
+}

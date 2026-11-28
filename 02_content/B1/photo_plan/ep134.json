@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "taboo subject"
+  },
+  {
+   "id": "v02",
+   "query": "earn money"
+  },
+  {
+   "id": "v03",
+   "query": "provocative"
+  },
+  {
+   "id": "v04",
+   "query": "fluctuate money"
+  },
+  {
+   "id": "v05",
+   "query": "sufficient"
+  },
+  {
+   "id": "v06",
+   "query": "appreciation"
+  },
+  {
+   "id": "v07",
+   "query": "net / gross"
+  },
+  {
+   "id": "v08",
+   "query": "vary money"
+  },
+  {
+   "id": "v09",
+   "query": "collective wage agreement"
+  },
+  {
+   "id": "v10",
+   "query": "quit work"
+  },
+  {
+   "id": "v11",
+   "query": "savings"
+  },
+  {
+   "id": "v12",
+   "query": "self-employed work"
+  },
+  {
+   "id": "v13",
+   "query": "range"
+  },
+  {
+   "id": "v14",
+   "query": "salary"
+  },
+  {
+   "id": "v15",
+   "query": "average"
+  },
+  {
+   "id": "v16",
+   "query": "taxes"
+  },
+  {
+   "id": "v17",
+   "query": "minimum wage"
+  },
+  {
+   "id": "v18",
+   "query": "industry"
+  },
+  {
+   "id": "v19",
+   "query": "show off"
+  },
+  {
+   "id": "v20",
+   "query": "compare oneself"
+  },
+  {
+   "id": "v21",
+   "query": "torn"
+  },
+  {
+   "id": "v22",
+   "query": "justify oneself"
+  },
+  {
+   "id": "v23",
+   "query": "envious person"
+  },
+  {
+   "id": "v24",
+   "query": "tell sb. sth."
+  },
+  {
+   "id": "v25",
+   "query": "appropriate"
+  },
+  {
+   "id": "v26",
+   "query": "modest"
+  },
+  {
+   "id": "v27",
+   "query": "room for improvement"
+  },
+  {
+   "id": "v28",
+   "query": "satisfied"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A salary talk"
+  },
+  {
+   "index": 1,
+   "query": "At a party"
+  }
+ ],
+ "culture": "salary money wallet"
+}

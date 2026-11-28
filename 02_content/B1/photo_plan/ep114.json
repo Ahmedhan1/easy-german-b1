@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "useful information"
+  },
+  {
+   "id": "v02",
+   "query": "culture shock"
+  },
+  {
+   "id": "v03",
+   "query": "avoid"
+  },
+  {
+   "id": "v04",
+   "query": "be in good hands"
+  },
+  {
+   "id": "v05",
+   "query": "public authority"
+  },
+  {
+   "id": "v06",
+   "query": "expect"
+  },
+  {
+   "id": "v07",
+   "query": "cash"
+  },
+  {
+   "id": "v08",
+   "query": "prefer"
+  },
+  {
+   "id": "v09",
+   "query": "trustworthy"
+  },
+  {
+   "id": "v10",
+   "query": "cash machine"
+  },
+  {
+   "id": "v11",
+   "query": "unimaginable"
+  },
+  {
+   "id": "v12",
+   "query": "be closed"
+  },
+  {
+   "id": "v13",
+   "query": "employee"
+  },
+  {
+   "id": "v14",
+   "query": "day of rest"
+  },
+  {
+   "id": "v15",
+   "query": "petrol station"
+  },
+  {
+   "id": "v16",
+   "query": "public"
+  },
+  {
+   "id": "v17",
+   "query": "overdo it"
+  },
+  {
+   "id": "v18",
+   "query": "meet"
+  },
+  {
+   "id": "v19",
+   "query": "closeness"
+  },
+  {
+   "id": "v20",
+   "query": "plug / socket"
+  },
+  {
+   "id": "v21",
+   "query": "know"
+  },
+  {
+   "id": "v22",
+   "query": "follow/keep the rules"
+  },
+  {
+   "id": "v23",
+   "query": "contribute to"
+  },
+  {
+   "id": "v24",
+   "query": "cycle path"
+  },
+  {
+   "id": "v25",
+   "query": "pedestrian"
+  },
+  {
+   "id": "v26",
+   "query": "angry"
+  },
+  {
+   "id": "v27",
+   "query": "in advance"
+  },
+  {
+   "id": "v28",
+   "query": "book travel"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tourist asks a neighbour"
+  },
+  {
+   "index": 1,
+   "query": "At the ticket counter"
+  }
+ ],
+ "culture": "germany travel tourist"
+}

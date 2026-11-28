@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "call"
+  },
+  {
+   "id": "v02",
+   "query": "Have I reached …?"
+  },
+  {
+   "id": "v03",
+   "query": "specialist"
+  },
+  {
+   "id": "v04",
+   "query": "make an appointment"
+  },
+  {
+   "id": "v05",
+   "query": "early in the morning"
+  },
+  {
+   "id": "v06",
+   "query": "pain"
+  },
+  {
+   "id": "v07",
+   "query": "breathe in"
+  },
+  {
+   "id": "v08",
+   "query": "hurt health"
+  },
+  {
+   "id": "v09",
+   "query": "referral"
+  },
+  {
+   "id": "v10",
+   "query": "GP"
+  },
+  {
+   "id": "v11",
+   "query": "offer"
+  },
+  {
+   "id": "v12",
+   "query": "relieve"
+  },
+  {
+   "id": "v13",
+   "query": "Goodbye!"
+  },
+  {
+   "id": "v14",
+   "query": "plan"
+  },
+  {
+   "id": "v15",
+   "query": "do crafts evening"
+  },
+  {
+   "id": "v16",
+   "query": "be ideal"
+  },
+  {
+   "id": "v17",
+   "query": "another time"
+  },
+  {
+   "id": "v18",
+   "query": "get in touch"
+  },
+  {
+   "id": "v19",
+   "query": "spontaneous"
+  },
+  {
+   "id": "v20",
+   "query": "What do you think ?"
+  },
+  {
+   "id": "v21",
+   "query": "deliver"
+  },
+  {
+   "id": "v22",
+   "query": "lactose intolerant health"
+  },
+  {
+   "id": "v23",
+   "query": "leave out"
+  },
+  {
+   "id": "v24",
+   "query": "book a table"
+  },
+  {
+   "id": "v25",
+   "query": "be planned"
+  },
+  {
+   "id": "v26",
+   "query": "Under what name?"
+  },
+  {
+   "id": "v27",
+   "query": "spell"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Calling the doctors practice"
+  },
+  {
+   "index": 1,
+   "query": "Calling a friend"
+  }
+ ],
+ "culture": "phone call"
+}

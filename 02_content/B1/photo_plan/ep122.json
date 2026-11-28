@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "home office"
+  },
+  {
+   "id": "v02",
+   "query": "desk"
+  },
+  {
+   "id": "v03",
+   "query": "charging cable"
+  },
+  {
+   "id": "v04",
+   "query": "headphones"
+  },
+  {
+   "id": "v05",
+   "query": "video conference"
+  },
+  {
+   "id": "v06",
+   "query": "mouse"
+  },
+  {
+   "id": "v07",
+   "query": "hard drive"
+  },
+  {
+   "id": "v08",
+   "query": "open"
+  },
+  {
+   "id": "v09",
+   "query": "password"
+  },
+  {
+   "id": "v10",
+   "query": "keyboard"
+  },
+  {
+   "id": "v11",
+   "query": "key"
+  },
+  {
+   "id": "v12",
+   "query": "loudspeaker"
+  },
+  {
+   "id": "v13",
+   "query": "screen"
+  },
+  {
+   "id": "v14",
+   "query": "battery"
+  },
+  {
+   "id": "v15",
+   "query": "data"
+  },
+  {
+   "id": "v16",
+   "query": "folder"
+  },
+  {
+   "id": "v17",
+   "query": "move"
+  },
+  {
+   "id": "v18",
+   "query": "be connected to"
+  },
+  {
+   "id": "v19",
+   "query": "Wi-Fi"
+  },
+  {
+   "id": "v20",
+   "query": "log in"
+  },
+  {
+   "id": "v21",
+   "query": "attach"
+  },
+  {
+   "id": "v22",
+   "query": "document"
+  },
+  {
+   "id": "v23",
+   "query": "save"
+  },
+  {
+   "id": "v24",
+   "query": "file"
+  },
+  {
+   "id": "v25",
+   "query": "printer"
+  },
+  {
+   "id": "v26",
+   "query": "theoretically"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A colleague helps"
+  },
+  {
+   "index": 1,
+   "query": "On the phone with the boss"
+  }
+ ],
+ "culture": "laptop desk home office"
+}

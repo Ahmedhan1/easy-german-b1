@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "German learners"
+  },
+  {
+   "id": "v02",
+   "query": "expert"
+  },
+  {
+   "id": "v03",
+   "query": "be ready"
+  },
+  {
+   "id": "v04",
+   "query": "basically"
+  },
+  {
+   "id": "v05",
+   "query": "connect"
+  },
+  {
+   "id": "v06",
+   "query": "possibility"
+  },
+  {
+   "id": "v07",
+   "query": "modal verb"
+  },
+  {
+   "id": "v08",
+   "query": "auxiliary verb"
+  },
+  {
+   "id": "v09",
+   "query": "snore"
+  },
+  {
+   "id": "v10",
+   "query": "learn by heart"
+  },
+  {
+   "id": "v11",
+   "query": "depend on"
+  },
+  {
+   "id": "v12",
+   "query": "function"
+  },
+  {
+   "id": "v13",
+   "query": "role"
+  },
+  {
+   "id": "v14",
+   "query": "key"
+  },
+  {
+   "id": "v15",
+   "query": "object"
+  },
+  {
+   "id": "v16",
+   "query": "forget"
+  },
+  {
+   "id": "v17",
+   "query": "not feel like"
+  },
+  {
+   "id": "v18",
+   "query": "goal"
+  },
+  {
+   "id": "v19",
+   "query": "purpose"
+  },
+  {
+   "id": "v20",
+   "query": "strictly speaking"
+  },
+  {
+   "id": "v21",
+   "query": "for the sake of simplicity"
+  },
+  {
+   "id": "v22",
+   "query": "plan"
+  },
+  {
+   "id": "v23",
+   "query": "fixed rule"
+  },
+  {
+   "id": "v24",
+   "query": "orientation"
+  },
+  {
+   "id": "v25",
+   "query": "exception"
+  },
+  {
+   "id": "v26",
+   "query": "try"
+  },
+  {
+   "id": "v27",
+   "query": "clear"
+  },
+  {
+   "id": "v28",
+   "query": "need for clarification"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "New Years resolutions"
+  },
+  {
+   "index": 1,
+   "query": "A learner asks"
+  }
+ ],
+ "culture": "student studying notes"
+}

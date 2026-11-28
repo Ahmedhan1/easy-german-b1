@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "adverb"
+  },
+  {
+   "id": "v02",
+   "query": "intensity"
+  },
+  {
+   "id": "v03",
+   "query": "express"
+  },
+  {
+   "id": "v04",
+   "query": "not at all"
+  },
+  {
+   "id": "v05",
+   "query": "not at all"
+  },
+  {
+   "id": "v06",
+   "query": "motivated"
+  },
+  {
+   "id": "v07",
+   "query": "strengthen"
+  },
+  {
+   "id": "v08",
+   "query": "statement"
+  },
+  {
+   "id": "v09",
+   "query": "scale"
+  },
+  {
+   "id": "v10",
+   "query": "furniture/interior shop"
+  },
+  {
+   "id": "v11",
+   "query": "cushion"
+  },
+  {
+   "id": "v12",
+   "query": "suit"
+  },
+  {
+   "id": "v13",
+   "query": "not so"
+  },
+  {
+   "id": "v14",
+   "query": "not particularly"
+  },
+  {
+   "id": "v15",
+   "query": "negating"
+  },
+  {
+   "id": "v16",
+   "query": "formal"
+  },
+  {
+   "id": "v17",
+   "query": "area"
+  },
+  {
+   "id": "v18",
+   "query": "quite"
+  },
+  {
+   "id": "v19",
+   "query": "level"
+  },
+  {
+   "id": "v20",
+   "query": "brilliant"
+  },
+  {
+   "id": "v21",
+   "query": "totally"
+  },
+  {
+   "id": "v22",
+   "query": "enthusiastic"
+  },
+  {
+   "id": "v23",
+   "query": "incredibly"
+  },
+  {
+   "id": "v24",
+   "query": "summarise"
+  },
+  {
+   "id": "v25",
+   "query": "agreement"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "After the cinema"
+  },
+  {
+   "index": 1,
+   "query": "Colleagues making plans"
+  }
+ ],
+ "culture": "thumbs up"
+}

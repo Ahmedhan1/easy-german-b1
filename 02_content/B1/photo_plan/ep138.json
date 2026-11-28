@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "school days"
+  },
+  {
+   "id": "v02",
+   "query": "year abroad"
+  },
+  {
+   "id": "v03",
+   "query": "au pair"
+  },
+  {
+   "id": "v04",
+   "query": "insurance"
+  },
+  {
+   "id": "v05",
+   "query": "vocational training"
+  },
+  {
+   "id": "v06",
+   "query": "hire work"
+  },
+  {
+   "id": "v07",
+   "query": "drop out"
+  },
+  {
+   "id": "v08",
+   "query": "shape"
+  },
+  {
+   "id": "v09",
+   "query": "independent"
+  },
+  {
+   "id": "v10",
+   "query": "make friends"
+  },
+  {
+   "id": "v11",
+   "query": "waste of time"
+  },
+  {
+   "id": "v12",
+   "query": "suddenly"
+  },
+  {
+   "id": "v13",
+   "query": "cope"
+  },
+  {
+   "id": "v14",
+   "query": "self-confident"
+  },
+  {
+   "id": "v15",
+   "query": "memory"
+  },
+  {
+   "id": "v16",
+   "query": "change"
+  },
+  {
+   "id": "v17",
+   "query": "take responsibility"
+  },
+  {
+   "id": "v18",
+   "query": "change"
+  },
+  {
+   "id": "v19",
+   "query": "try things out"
+  },
+  {
+   "id": "v20",
+   "query": "take one's time"
+  },
+  {
+   "id": "v21",
+   "query": "degree programme"
+  },
+  {
+   "id": "v22",
+   "query": "semester abroad"
+  },
+  {
+   "id": "v23",
+   "query": "put on the back burner"
+  },
+  {
+   "id": "v24",
+   "query": "manual work"
+  },
+  {
+   "id": "v25",
+   "query": "circumstance"
+  },
+  {
+   "id": "v26",
+   "query": "comfort zone"
+  },
+  {
+   "id": "v27",
+   "query": "CV"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two pupils planning"
+  },
+  {
+   "index": 1,
+   "query": "A father looks back"
+  }
+ ],
+ "culture": "backpacker travel"
+}

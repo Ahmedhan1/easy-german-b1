@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "have visitors"
+  },
+  {
+   "id": "v02",
+   "query": "walk"
+  },
+  {
+   "id": "v03",
+   "query": "wall"
+  },
+  {
+   "id": "v04",
+   "query": "memorial"
+  },
+  {
+   "id": "v05",
+   "query": "divide"
+  },
+  {
+   "id": "v06",
+   "query": "world war"
+  },
+  {
+   "id": "v07",
+   "query": "occupying power"
+  },
+  {
+   "id": "v08",
+   "query": "zone"
+  },
+  {
+   "id": "v09",
+   "query": "control"
+  },
+  {
+   "id": "v10",
+   "query": "flee"
+  },
+  {
+   "id": "v11",
+   "query": "original condition"
+  },
+  {
+   "id": "v12",
+   "query": "commemorate"
+  },
+  {
+   "id": "v13",
+   "query": "suffer from/under"
+  },
+  {
+   "id": "v14",
+   "query": "shoot dead"
+  },
+  {
+   "id": "v15",
+   "query": "overcome"
+  },
+  {
+   "id": "v16",
+   "query": "soldier"
+  },
+  {
+   "id": "v17",
+   "query": "guard"
+  },
+  {
+   "id": "v18",
+   "query": "on duty work"
+  },
+  {
+   "id": "v19",
+   "query": "fascinating"
+  },
+  {
+   "id": "v20",
+   "query": "near"
+  },
+  {
+   "id": "v21",
+   "query": "fall"
+  },
+  {
+   "id": "v22",
+   "query": "remember"
+  },
+  {
+   "id": "v23",
+   "query": "wake  up"
+  },
+  {
+   "id": "v24",
+   "query": "in tears"
+  },
+  {
+   "id": "v25",
+   "query": "hope"
+  },
+  {
+   "id": "v26",
+   "query": "threatening"
+  },
+  {
+   "id": "v27",
+   "query": "seem"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A guided tour"
+  },
+  {
+   "index": 1,
+   "query": "A granddaughter asks her grandma"
+  }
+ ],
+ "culture": "berlin wall memorial"
+}

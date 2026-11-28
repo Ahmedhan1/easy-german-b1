@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "two-part"
+  },
+  {
+   "id": "v02",
+   "query": "manage"
+  },
+  {
+   "id": "v03",
+   "query": "underestimate"
+  },
+  {
+   "id": "v04",
+   "query": "feed"
+  },
+  {
+   "id": "v05",
+   "query": "walk the dog"
+  },
+  {
+   "id": "v06",
+   "query": "in terms of time"
+  },
+  {
+   "id": "v07",
+   "query": "contradict"
+  },
+  {
+   "id": "v08",
+   "query": "regular"
+  },
+  {
+   "id": "v09",
+   "query": "aspect"
+  },
+  {
+   "id": "v10",
+   "query": "take into account"
+  },
+  {
+   "id": "v11",
+   "query": "adopt"
+  },
+  {
+   "id": "v12",
+   "query": "responsibility"
+  },
+  {
+   "id": "v13",
+   "query": "food"
+  },
+  {
+   "id": "v14",
+   "query": "attention"
+  },
+  {
+   "id": "v15",
+   "query": "contrast"
+  },
+  {
+   "id": "v16",
+   "query": "restriction"
+  },
+  {
+   "id": "v17",
+   "query": "influence each other"
+  },
+  {
+   "id": "v18",
+   "query": "action"
+  },
+  {
+   "id": "v19",
+   "query": "influence"
+  },
+  {
+   "id": "v20",
+   "query": "comparison"
+  },
+  {
+   "id": "v21",
+   "query": "crazy"
+  },
+  {
+   "id": "v22",
+   "query": "virtual"
+  },
+  {
+   "id": "v23",
+   "query": "in parallel"
+  },
+  {
+   "id": "v24",
+   "query": "dependent on"
+  },
+  {
+   "id": "v25",
+   "query": "build in"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A couple discusses"
+  },
+  {
+   "index": 1,
+   "query": "Talking about a flat"
+  }
+ ],
+ "culture": "dog walking"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "waste separation"
+  },
+  {
+   "id": "v02",
+   "query": "confusing"
+  },
+  {
+   "id": "v03",
+   "query": "bin"
+  },
+  {
+   "id": "v04",
+   "query": "responsible for"
+  },
+  {
+   "id": "v05",
+   "query": "cardboard"
+  },
+  {
+   "id": "v06",
+   "query": "coating"
+  },
+  {
+   "id": "v07",
+   "query": "packaging"
+  },
+  {
+   "id": "v08",
+   "query": "recyclable material"
+  },
+  {
+   "id": "v09",
+   "query": "plastic"
+  },
+  {
+   "id": "v10",
+   "query": "recycle"
+  },
+  {
+   "id": "v11",
+   "query": "oblige"
+  },
+  {
+   "id": "v12",
+   "query": "hold responsible"
+  },
+  {
+   "id": "v13",
+   "query": "dispose of"
+  },
+  {
+   "id": "v14",
+   "query": "uncover"
+  },
+  {
+   "id": "v15",
+   "query": "bulky waste"
+  },
+  {
+   "id": "v16",
+   "query": "not feel like"
+  },
+  {
+   "id": "v17",
+   "query": "instruction"
+  },
+  {
+   "id": "v18",
+   "query": "recycling centre"
+  },
+  {
+   "id": "v19",
+   "query": "return"
+  },
+  {
+   "id": "v20",
+   "query": "courtyard"
+  },
+  {
+   "id": "v21",
+   "query": "compostable"
+  },
+  {
+   "id": "v22",
+   "query": "receipt"
+  },
+  {
+   "id": "v23",
+   "query": "point out"
+  },
+  {
+   "id": "v24",
+   "query": "collect"
+  },
+  {
+   "id": "v25",
+   "query": "stink"
+  },
+  {
+   "id": "v26",
+   "query": "be annoyed about"
+  },
+  {
+   "id": "v27",
+   "query": "stick to the rules"
+  },
+  {
+   "id": "v28",
+   "query": "make an effort"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the courtyard"
+  },
+  {
+   "index": 1,
+   "query": "Neighbours complain"
+  }
+ ],
+ "culture": "recycling bins"
+}

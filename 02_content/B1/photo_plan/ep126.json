@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "vice"
+  },
+  {
+   "id": "v02",
+   "query": "habit"
+  },
+  {
+   "id": "v03",
+   "query": "cosy"
+  },
+  {
+   "id": "v04",
+   "query": "pillow"
+  },
+  {
+   "id": "v05",
+   "query": "feel guilty"
+  },
+  {
+   "id": "v06",
+   "query": "relaxed"
+  },
+  {
+   "id": "v07",
+   "query": "achieve"
+  },
+  {
+   "id": "v08",
+   "query": "keep up"
+  },
+  {
+   "id": "v09",
+   "query": "productive work"
+  },
+  {
+   "id": "v10",
+   "query": "lazy"
+  },
+  {
+   "id": "v11",
+   "query": "one's weaker self"
+  },
+  {
+   "id": "v12",
+   "query": "be good for"
+  },
+  {
+   "id": "v13",
+   "query": "restless"
+  },
+  {
+   "id": "v14",
+   "query": "spend money money"
+  },
+  {
+   "id": "v15",
+   "query": "expenses"
+  },
+  {
+   "id": "v16",
+   "query": "necessary"
+  },
+  {
+   "id": "v17",
+   "query": "on average money"
+  },
+  {
+   "id": "v18",
+   "query": "cut down"
+  },
+  {
+   "id": "v19",
+   "query": "pay attention to"
+  },
+  {
+   "id": "v20",
+   "query": "coincidence"
+  },
+  {
+   "id": "v21",
+   "query": "regret"
+  },
+  {
+   "id": "v22",
+   "query": "sweets"
+  },
+  {
+   "id": "v23",
+   "query": "nervousness"
+  },
+  {
+   "id": "v24",
+   "query": "procrastination"
+  },
+  {
+   "id": "v25",
+   "query": "refrain from"
+  },
+  {
+   "id": "v26",
+   "query": "stop"
+  },
+  {
+   "id": "v27",
+   "query": "be ashamed"
+  },
+  {
+   "id": "v28",
+   "query": "liquorice"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "New Years resolutions"
+  },
+  {
+   "index": 1,
+   "query": "Colleagues on Monday"
+  }
+ ],
+ "culture": "chocolate sweets"
+}

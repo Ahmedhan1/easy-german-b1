@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "interjection"
+  },
+  {
+   "id": "v02",
+   "query": "exclamation word"
+  },
+  {
+   "id": "v03",
+   "query": "confusing"
+  },
+  {
+   "id": "v04",
+   "query": "greeting"
+  },
+  {
+   "id": "v05",
+   "query": "contain"
+  },
+  {
+   "id": "v06",
+   "query": "phrase"
+  },
+  {
+   "id": "v07",
+   "query": "surprise"
+  },
+  {
+   "id": "v08",
+   "query": "indignation"
+  },
+  {
+   "id": "v09",
+   "query": "sneeze health"
+  },
+  {
+   "id": "v10",
+   "query": "Bless you!"
+  },
+  {
+   "id": "v11",
+   "query": "sign"
+  },
+  {
+   "id": "v12",
+   "query": "clink glasses"
+  },
+  {
+   "id": "v13",
+   "query": "ritual"
+  },
+  {
+   "id": "v14",
+   "query": "short form"
+  },
+  {
+   "id": "v15",
+   "query": "useful"
+  },
+  {
+   "id": "v16",
+   "query": "onomatopoeia"
+  },
+  {
+   "id": "v17",
+   "query": "noise"
+  },
+  {
+   "id": "v18",
+   "query": "hurry"
+  },
+  {
+   "id": "v19",
+   "query": "swear"
+  },
+  {
+   "id": "v20",
+   "query": "intensity"
+  },
+  {
+   "id": "v21",
+   "query": "impolite"
+  },
+  {
+   "id": "v22",
+   "query": "qualify"
+  },
+  {
+   "id": "v23",
+   "query": "doubt"
+  },
+  {
+   "id": "v24",
+   "query": "convinced"
+  },
+  {
+   "id": "v25",
+   "query": "reject"
+  },
+  {
+   "id": "v26",
+   "query": "confirmation"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Meeting in the park"
+  },
+  {
+   "index": 1,
+   "query": "Rushing in the morning"
+  }
+ ],
+ "culture": "toast beer glasses"
+}

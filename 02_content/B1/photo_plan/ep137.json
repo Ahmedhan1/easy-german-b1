@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "shelf"
+  },
+  {
+   "id": "v02",
+   "query": "put away work"
+  },
+  {
+   "id": "v03",
+   "query": "fire work"
+  },
+  {
+   "id": "v04",
+   "query": "be absent work"
+  },
+  {
+   "id": "v05",
+   "query": "tolerate"
+  },
+  {
+   "id": "v06",
+   "query": "boring"
+  },
+  {
+   "id": "v07",
+   "query": "authority"
+  },
+  {
+   "id": "v08",
+   "query": "not good with one's hands"
+  },
+  {
+   "id": "v09",
+   "query": "physical work"
+  },
+  {
+   "id": "v10",
+   "query": "mindless"
+  },
+  {
+   "id": "v11",
+   "query": "monotonous"
+  },
+  {
+   "id": "v12",
+   "query": "disgusting"
+  },
+  {
+   "id": "v13",
+   "query": "enter"
+  },
+  {
+   "id": "v14",
+   "query": "pointless"
+  },
+  {
+   "id": "v15",
+   "query": "take over work"
+  },
+  {
+   "id": "v16",
+   "query": "holiday job"
+  },
+  {
+   "id": "v17",
+   "query": "badly paid money"
+  },
+  {
+   "id": "v18",
+   "query": "superfluous"
+  },
+  {
+   "id": "v19",
+   "query": "hot-tempered person"
+  },
+  {
+   "id": "v20",
+   "query": "keep one's mouth shut"
+  },
+  {
+   "id": "v21",
+   "query": "dream job"
+  },
+  {
+   "id": "v22",
+   "query": "waste"
+  },
+  {
+   "id": "v23",
+   "query": "internship"
+  },
+  {
+   "id": "v24",
+   "query": "honourable"
+  },
+  {
+   "id": "v25",
+   "query": "reinforce"
+  },
+  {
+   "id": "v26",
+   "query": "talent"
+  },
+  {
+   "id": "v27",
+   "query": "challenge"
+  },
+  {
+   "id": "v28",
+   "query": "enriching"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Job interview"
+  },
+  {
+   "index": 1,
+   "query": "Summer jobs"
+  }
+ ],
+ "culture": "supermarket shelves worker"
+}

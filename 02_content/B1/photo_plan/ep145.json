@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "message"
+  },
+  {
+   "id": "v02",
+   "query": "meaning"
+  },
+  {
+   "id": "v03",
+   "query": "notice"
+  },
+  {
+   "id": "v04",
+   "query": "confuse"
+  },
+  {
+   "id": "v05",
+   "query": "intensification"
+  },
+  {
+   "id": "v06",
+   "query": "pronoun"
+  },
+  {
+   "id": "v07",
+   "query": "recipe"
+  },
+  {
+   "id": "v08",
+   "query": "minimalist"
+  },
+  {
+   "id": "v09",
+   "query": "let steep/simmer"
+  },
+  {
+   "id": "v10",
+   "query": "brilliant"
+  },
+  {
+   "id": "v11",
+   "query": "hold"
+  },
+  {
+   "id": "v12",
+   "query": "sound"
+  },
+  {
+   "id": "v13",
+   "query": "exactly the same"
+  },
+  {
+   "id": "v14",
+   "query": "comparison"
+  },
+  {
+   "id": "v15",
+   "query": "announce"
+  },
+  {
+   "id": "v16",
+   "query": "together"
+  },
+  {
+   "id": "v17",
+   "query": "total mess home"
+  },
+  {
+   "id": "v18",
+   "query": "tidy up home"
+  },
+  {
+   "id": "v19",
+   "query": "misunderstanding"
+  },
+  {
+   "id": "v20",
+   "query": "native speaker"
+  },
+  {
+   "id": "v21",
+   "query": "pour with rain"
+  },
+  {
+   "id": "v22",
+   "query": "consequence"
+  },
+  {
+   "id": "v23",
+   "query": "exchange"
+  },
+  {
+   "id": "v24",
+   "query": "identical"
+  },
+  {
+   "id": "v25",
+   "query": "summary"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Friends after dinner"
+  },
+  {
+   "index": 1,
+   "query": "Mother and son"
+  }
+ ],
+ "culture": "conversation friends"
+}

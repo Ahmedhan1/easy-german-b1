@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "improvise"
+  },
+  {
+   "id": "v02",
+   "query": "unusual"
+  },
+  {
+   "id": "v03",
+   "query": "nasty"
+  },
+  {
+   "id": "v04",
+   "query": "excuse"
+  },
+  {
+   "id": "v05",
+   "query": "annoyed"
+  },
+  {
+   "id": "v06",
+   "query": "eat"
+  },
+  {
+   "id": "v07",
+   "query": "reachable"
+  },
+  {
+   "id": "v08",
+   "query": "pram"
+  },
+  {
+   "id": "v09",
+   "query": "make up for"
+  },
+  {
+   "id": "v10",
+   "query": "construction work"
+  },
+  {
+   "id": "v11",
+   "query": "not to be one's fault"
+  },
+  {
+   "id": "v12",
+   "query": "be cancelled"
+  },
+  {
+   "id": "v13",
+   "query": "urgent"
+  },
+  {
+   "id": "v14",
+   "query": "take the rap for"
+  },
+  {
+   "id": "v15",
+   "query": "thorough work"
+  },
+  {
+   "id": "v16",
+   "query": "make an effort"
+  },
+  {
+   "id": "v17",
+   "query": "client"
+  },
+  {
+   "id": "v18",
+   "query": "undo"
+  },
+  {
+   "id": "v19",
+   "query": "stop"
+  },
+  {
+   "id": "v20",
+   "query": "oversleep"
+  },
+  {
+   "id": "v21",
+   "query": "take seriously"
+  },
+  {
+   "id": "v22",
+   "query": "failure"
+  },
+  {
+   "id": "v23",
+   "query": "care for family"
+  },
+  {
+   "id": "v24",
+   "query": "hand in work"
+  },
+  {
+   "id": "v25",
+   "query": "have an appointment"
+  },
+  {
+   "id": "v26",
+   "query": "mix work"
+  },
+  {
+   "id": "v27",
+   "query": "ashamed"
+  },
+  {
+   "id": "v28",
+   "query": "have ready"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Apologising at work"
+  },
+  {
+   "index": 1,
+   "query": "Declining an invitation"
+  }
+ ],
+ "culture": "late office clock"
+}

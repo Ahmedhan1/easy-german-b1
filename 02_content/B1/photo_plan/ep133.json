@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "habit"
+  },
+  {
+   "id": "v02",
+   "query": "bear"
+  },
+  {
+   "id": "v03",
+   "query": "have had enough"
+  },
+  {
+   "id": "v04",
+   "query": "couple"
+  },
+  {
+   "id": "v05",
+   "query": "steady relationship"
+  },
+  {
+   "id": "v06",
+   "query": "basis"
+  },
+  {
+   "id": "v07",
+   "query": "complement each other"
+  },
+  {
+   "id": "v08",
+   "query": "unique"
+  },
+  {
+   "id": "v09",
+   "query": "charming"
+  },
+  {
+   "id": "v10",
+   "query": "brave"
+  },
+  {
+   "id": "v11",
+   "query": "lightness"
+  },
+  {
+   "id": "v12",
+   "query": "closeness"
+  },
+  {
+   "id": "v13",
+   "query": "raise family"
+  },
+  {
+   "id": "v14",
+   "query": "set in one's ways"
+  },
+  {
+   "id": "v15",
+   "query": "criticise"
+  },
+  {
+   "id": "v16",
+   "query": "spirited"
+  },
+  {
+   "id": "v17",
+   "query": "hit the roof"
+  },
+  {
+   "id": "v18",
+   "query": "spice"
+  },
+  {
+   "id": "v19",
+   "query": "loyalty"
+  },
+  {
+   "id": "v20",
+   "query": "be there for each other"
+  },
+  {
+   "id": "v21",
+   "query": "develop further"
+  },
+  {
+   "id": "v22",
+   "query": "expectation"
+  },
+  {
+   "id": "v23",
+   "query": "trust"
+  },
+  {
+   "id": "v24",
+   "query": "affection"
+  },
+  {
+   "id": "v25",
+   "query": "lie to"
+  },
+  {
+   "id": "v26",
+   "query": "manners"
+  },
+  {
+   "id": "v27",
+   "query": "talk someone's ear off"
+  },
+  {
+   "id": "v28",
+   "query": "unbearable"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A couple talks honestly"
+  },
+  {
+   "index": 1,
+   "query": "Two friends in a café"
+  }
+ ],
+ "culture": "couple park"
+}

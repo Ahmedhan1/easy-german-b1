@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "bonnet"
+  },
+  {
+   "id": "v02",
+   "query": "container"
+  },
+  {
+   "id": "v03",
+   "query": "coolant"
+  },
+  {
+   "id": "v04",
+   "query": "top up"
+  },
+  {
+   "id": "v05",
+   "query": "windscreen"
+  },
+  {
+   "id": "v06",
+   "query": "windscreen wiper"
+  },
+  {
+   "id": "v07",
+   "query": "mirror"
+  },
+  {
+   "id": "v08",
+   "query": "tyre"
+  },
+  {
+   "id": "v09",
+   "query": "fill up"
+  },
+  {
+   "id": "v10",
+   "query": "boot"
+  },
+  {
+   "id": "v11",
+   "query": "bumper"
+  },
+  {
+   "id": "v12",
+   "query": "headlight"
+  },
+  {
+   "id": "v13",
+   "query": "indicator"
+  },
+  {
+   "id": "v14",
+   "query": "fasten one's seatbelt"
+  },
+  {
+   "id": "v15",
+   "query": "start"
+  },
+  {
+   "id": "v16",
+   "query": "brake"
+  },
+  {
+   "id": "v17",
+   "query": "turn"
+  },
+  {
+   "id": "v18",
+   "query": "park"
+  },
+  {
+   "id": "v19",
+   "query": "steering wheel"
+  },
+  {
+   "id": "v20",
+   "query": "horn"
+  },
+  {
+   "id": "v21",
+   "query": "display"
+  },
+  {
+   "id": "v22",
+   "query": "speed"
+  },
+  {
+   "id": "v23",
+   "query": "gearshift"
+  },
+  {
+   "id": "v24",
+   "query": "accelerator"
+  },
+  {
+   "id": "v25",
+   "query": "passenger seat"
+  },
+  {
+   "id": "v26",
+   "query": "run errands"
+  },
+  {
+   "id": "v27",
+   "query": "backwards"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the garage"
+  },
+  {
+   "index": 1,
+   "query": "A driving lesson"
+  }
+ ],
+ "culture": "car dashboard driving"
+}

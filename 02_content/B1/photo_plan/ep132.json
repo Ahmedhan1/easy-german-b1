@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "argue"
+  },
+  {
+   "id": "v02",
+   "query": "squabble"
+  },
+  {
+   "id": "v03",
+   "query": "tidy up home"
+  },
+  {
+   "id": "v04",
+   "query": "stay away/out"
+  },
+  {
+   "id": "v05",
+   "query": "make up"
+  },
+  {
+   "id": "v06",
+   "query": "dare"
+  },
+  {
+   "id": "v07",
+   "query": "puberty"
+  },
+  {
+   "id": "v08",
+   "query": "swot"
+  },
+  {
+   "id": "v09",
+   "query": "clothes"
+  },
+  {
+   "id": "v10",
+   "query": "refuse"
+  },
+  {
+   "id": "v11",
+   "query": "cry"
+  },
+  {
+   "id": "v12",
+   "query": "secret"
+  },
+  {
+   "id": "v13",
+   "query": "independent"
+  },
+  {
+   "id": "v14",
+   "query": "main problem"
+  },
+  {
+   "id": "v15",
+   "query": "essentially"
+  },
+  {
+   "id": "v16",
+   "query": "meet halfway"
+  },
+  {
+   "id": "v17",
+   "query": "stubborn person"
+  },
+  {
+   "id": "v18",
+   "query": "get one's way"
+  },
+  {
+   "id": "v19",
+   "query": "back and forth"
+  },
+  {
+   "id": "v20",
+   "query": "forbid"
+  },
+  {
+   "id": "v21",
+   "query": "prescribe"
+  },
+  {
+   "id": "v22",
+   "query": "in moderation"
+  },
+  {
+   "id": "v23",
+   "query": "lie to"
+  },
+  {
+   "id": "v24",
+   "query": "pocket money"
+  },
+  {
+   "id": "v25",
+   "query": "come out"
+  },
+  {
+   "id": "v26",
+   "query": "avoid"
+  },
+  {
+   "id": "v27",
+   "query": "keep secret"
+  },
+  {
+   "id": "v28",
+   "query": "reveal"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Daughter and father"
+  },
+  {
+   "index": 1,
+   "query": "Siblings remember"
+  }
+ ],
+ "culture": "teenager parents argument"
+}

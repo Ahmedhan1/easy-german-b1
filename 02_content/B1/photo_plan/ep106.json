@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "bike tour"
+  },
+  {
+   "id": "v02",
+   "query": "stay the night"
+  },
+  {
+   "id": "v03",
+   "query": "camp travel"
+  },
+  {
+   "id": "v04",
+   "query": "get around"
+  },
+  {
+   "id": "v05",
+   "query": "means of transport"
+  },
+  {
+   "id": "v06",
+   "query": "public transport"
+  },
+  {
+   "id": "v07",
+   "query": "tram"
+  },
+  {
+   "id": "v08",
+   "query": "jolt"
+  },
+  {
+   "id": "v09",
+   "query": "crash"
+  },
+  {
+   "id": "v10",
+   "query": "season"
+  },
+  {
+   "id": "v11",
+   "query": "own"
+  },
+  {
+   "id": "v12",
+   "query": "on foot"
+  },
+  {
+   "id": "v13",
+   "query": "transport network"
+  },
+  {
+   "id": "v14",
+   "query": "delay"
+  },
+  {
+   "id": "v15",
+   "query": "hitchhike travel"
+  },
+  {
+   "id": "v16",
+   "query": "adventure"
+  },
+  {
+   "id": "v17",
+   "query": "roadside"
+  },
+  {
+   "id": "v18",
+   "query": "ride share"
+  },
+  {
+   "id": "v19",
+   "query": "give someone a lift"
+  },
+  {
+   "id": "v20",
+   "query": "distance"
+  },
+  {
+   "id": "v21",
+   "query": "burn down"
+  },
+  {
+   "id": "v22",
+   "query": "originally"
+  },
+  {
+   "id": "v23",
+   "query": "local  transport"
+  },
+  {
+   "id": "v24",
+   "query": "racing bike"
+  },
+  {
+   "id": "v25",
+   "query": "register"
+  },
+  {
+   "id": "v26",
+   "query": "rate"
+  },
+  {
+   "id": "v27",
+   "query": "share"
+  },
+  {
+   "id": "v28",
+   "query": "advise"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Calling the driver"
+  },
+  {
+   "index": 1,
+   "query": "Colleagues on a break"
+  }
+ ],
+ "culture": "bicycle touring berlin"
+}

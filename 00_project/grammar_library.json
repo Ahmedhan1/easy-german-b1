@@ -7719,5 +7719,56 @@
    }
   ],
   "first_ep": 145
+ },
+ "beziehungsweise": {
+  "title_de": "beziehungsweise (bzw.)",
+  "title_en": "beziehungsweise (bzw.): or rather / respectively",
+  "level_note": null,
+  "explanation": "beziehungsweise (abbreviated bzw., very common in writing) has two meanings. 1) 'or rather, more precisely' – to correct or specify something, or to name an alternative: ein Platz, bzw. ein Gebiet (= oder eigentlich). 2) 'respectively' – to list two things in the same order as something mentioned before: Meine Kinder sind vier bzw. sechs Jahre alt (= the first is four, the second six). Tip: if you want to use it yourself, use it when you correct yourself with a better word.",
+  "table": {
+   "head": [
+    "Bedeutung",
+    "Beispiel",
+    "Ersatz"
+   ],
+   "rows": [
+    [
+     "genauer gesagt / Korrektur",
+     "ein Platz, bzw. ein Gebiet",
+     "oder eigentlich"
+    ],
+    [
+     "Alternative",
+     "Ich komme mit dem Bus bzw. mit dem Rad.",
+     "oder"
+    ],
+    [
+     "und im anderen Fall",
+     "vier bzw. sechs Jahre alt",
+     "und (der Reihe nach)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das Meeting ist am Montag bzw. am Dienstag, wenn der Chef krank ist.",
+   "Ich wohne in Köln bzw. in einem Vorort von Köln.",
+   "Die Tickets kosten 10 bzw. 15 Euro (für Kinder bzw. Erwachsene)."
+  ],
+  "pitfall": "bzw. is common in formal texts and announcements; in casual speech Germans often say 'oder eigentlich' or 'besser gesagt' instead.",
+  "quick_check": [
+   {
+    "q": "Abkürzung von „beziehungsweise“?",
+    "a": "bzw."
+   },
+   {
+    "q": "„Er ist 20 bzw. 22.“ – Was ist gemeint (zwei Brüder)?",
+    "a": "Der eine ist 20, der andere 22."
+   },
+   {
+    "q": "Anderes Wort für bzw. (Korrektur)?",
+    "a": "oder eigentlich / besser gesagt"
+   }
+  ],
+  "first_ep": 147
  }
 }

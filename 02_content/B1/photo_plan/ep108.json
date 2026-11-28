@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "invite"
+  },
+  {
+   "id": "v02",
+   "query": "walk/run in circles"
+  },
+  {
+   "id": "v03",
+   "query": "dizzy"
+  },
+  {
+   "id": "v04",
+   "query": "listen to"
+  },
+  {
+   "id": "v05",
+   "query": "train"
+  },
+  {
+   "id": "v06",
+   "query": "comparative"
+  },
+  {
+   "id": "v07",
+   "query": "compare"
+  },
+  {
+   "id": "v08",
+   "query": "unhappy"
+  },
+  {
+   "id": "v09",
+   "query": "subordinate clause / main clause"
+  },
+  {
+   "id": "v10",
+   "query": "German pop song"
+  },
+  {
+   "id": "v11",
+   "query": "wild evening"
+  },
+  {
+   "id": "v12",
+   "query": "impatient"
+  },
+  {
+   "id": "v13",
+   "query": "splits"
+  },
+  {
+   "id": "v14",
+   "query": "put on make-up"
+  },
+  {
+   "id": "v15",
+   "query": "joke"
+  },
+  {
+   "id": "v16",
+   "query": "sooner"
+  },
+  {
+   "id": "v17",
+   "query": "clever"
+  },
+  {
+   "id": "v18",
+   "query": "sunburn"
+  },
+  {
+   "id": "v19",
+   "query": "cuddly toy"
+  },
+  {
+   "id": "v20",
+   "query": "stressed"
+  },
+  {
+   "id": "v21",
+   "query": "colloquial language"
+  },
+  {
+   "id": "v22",
+   "query": "think"
+  },
+  {
+   "id": "v23",
+   "query": "hill"
+  },
+  {
+   "id": "v24",
+   "query": "dirty"
+  },
+  {
+   "id": "v25",
+   "query": "jump"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "At the gym"
+  },
+  {
+   "index": 1,
+   "query": "Two friends planning"
+  }
+ ],
+ "culture": "high school students"
+}

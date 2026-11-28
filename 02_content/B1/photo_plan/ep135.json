@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "stick to"
+  },
+  {
+   "id": "v02",
+   "query": "traffic rules"
+  },
+  {
+   "id": "v03",
+   "query": "sensible"
+  },
+  {
+   "id": "v04",
+   "query": "common sense"
+  },
+  {
+   "id": "v05",
+   "query": "annoy"
+  },
+  {
+   "id": "v06",
+   "query": "say of sb."
+  },
+  {
+   "id": "v07",
+   "query": "bureaucracy"
+  },
+  {
+   "id": "v08",
+   "query": "recommendation"
+  },
+  {
+   "id": "v09",
+   "query": "consequence"
+  },
+  {
+   "id": "v10",
+   "query": "strict"
+  },
+  {
+   "id": "v11",
+   "query": "attitude"
+  },
+  {
+   "id": "v12",
+   "query": "rely on"
+  },
+  {
+   "id": "v13",
+   "query": "keep"
+  },
+  {
+   "id": "v14",
+   "query": "sensible"
+  },
+  {
+   "id": "v15",
+   "query": "framework"
+  },
+  {
+   "id": "v16",
+   "query": "leeway"
+  },
+  {
+   "id": "v17",
+   "query": "restrict"
+  },
+  {
+   "id": "v18",
+   "query": "get caught"
+  },
+  {
+   "id": "v19",
+   "query": "make sense"
+  },
+  {
+   "id": "v20",
+   "query": "sweeping"
+  },
+  {
+   "id": "v21",
+   "query": "follow"
+  },
+  {
+   "id": "v22",
+   "query": "general public"
+  },
+  {
+   "id": "v23",
+   "query": "lecture"
+  },
+  {
+   "id": "v24",
+   "query": "culture of debate"
+  },
+  {
+   "id": "v25",
+   "query": "admonish"
+  },
+  {
+   "id": "v26",
+   "query": "accept"
+  },
+  {
+   "id": "v27",
+   "query": "guilty conscience"
+  },
+  {
+   "id": "v28",
+   "query": "no-stopping zone"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A tourist and a Berliner"
+  },
+  {
+   "index": 1,
+   "query": "New flatmates in a dorm"
+  }
+ ],
+ "culture": "pedestrian traffic light"
+}

@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "stay"
+  },
+  {
+   "id": "v02",
+   "query": "dream flat"
+  },
+  {
+   "id": "v03",
+   "query": "creak"
+  },
+  {
+   "id": "v04",
+   "query": "floorboards"
+  },
+  {
+   "id": "v05",
+   "query": "across the corner"
+  },
+  {
+   "id": "v06",
+   "query": "cosy"
+  },
+  {
+   "id": "v07",
+   "query": "flat in an old building"
+  },
+  {
+   "id": "v08",
+   "query": "gap"
+  },
+  {
+   "id": "v09",
+   "query": "ceiling"
+  },
+  {
+   "id": "v10",
+   "query": "charm"
+  },
+  {
+   "id": "v11",
+   "query": "student hall of residence"
+  },
+  {
+   "id": "v12",
+   "query": "consist of"
+  },
+  {
+   "id": "v13",
+   "query": "wardrobe"
+  },
+  {
+   "id": "v14",
+   "query": "commit oneself"
+  },
+  {
+   "id": "v15",
+   "query": "bright"
+  },
+  {
+   "id": "v16",
+   "query": "high-rise"
+  },
+  {
+   "id": "v17",
+   "query": "comfortable"
+  },
+  {
+   "id": "v18",
+   "query": "plant"
+  },
+  {
+   "id": "v19",
+   "query": "kitchen-living room"
+  },
+  {
+   "id": "v20",
+   "query": "shared flat"
+  },
+  {
+   "id": "v21",
+   "query": "three-room flat"
+  },
+  {
+   "id": "v22",
+   "query": "minimalist"
+  },
+  {
+   "id": "v23",
+   "query": "furnish"
+  },
+  {
+   "id": "v24",
+   "query": "layout"
+  },
+  {
+   "id": "v25",
+   "query": "stucco"
+  },
+  {
+   "id": "v26",
+   "query": "agree"
+  },
+  {
+   "id": "v27",
+   "query": "the countryside nature"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Viewing a flat"
+  },
+  {
+   "index": 1,
+   "query": "Friends on the phone"
+  }
+ ],
+ "culture": "old apartment interior"
+}

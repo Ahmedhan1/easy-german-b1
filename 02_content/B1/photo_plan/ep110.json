@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "favourite restaurant"
+  },
+  {
+   "id": "v02",
+   "query": "heat up"
+  },
+  {
+   "id": "v03",
+   "query": "choice"
+  },
+  {
+   "id": "v04",
+   "query": "You are what you eat."
+  },
+  {
+   "id": "v05",
+   "query": "curry sausage"
+  },
+  {
+   "id": "v06",
+   "query": "run"
+  },
+  {
+   "id": "v07",
+   "query": "generation"
+  },
+  {
+   "id": "v08",
+   "query": "location"
+  },
+  {
+   "id": "v09",
+   "query": "craving"
+  },
+  {
+   "id": "v10",
+   "query": "Brussels sprouts"
+  },
+  {
+   "id": "v11",
+   "query": "cream cheese"
+  },
+  {
+   "id": "v12",
+   "query": "scrambled eggs"
+  },
+  {
+   "id": "v13",
+   "query": "bacon"
+  },
+  {
+   "id": "v14",
+   "query": "health-conscious"
+  },
+  {
+   "id": "v15",
+   "query": "quark"
+  },
+  {
+   "id": "v16",
+   "query": "cheese platter"
+  },
+  {
+   "id": "v17",
+   "query": "go to an Italian restaurant"
+  },
+  {
+   "id": "v18",
+   "query": "continue a tradition"
+  },
+  {
+   "id": "v19",
+   "query": "make sandwiches"
+  },
+  {
+   "id": "v20",
+   "query": "creep in"
+  },
+  {
+   "id": "v21",
+   "query": "pronounced"
+  },
+  {
+   "id": "v22",
+   "query": "dish"
+  },
+  {
+   "id": "v23",
+   "query": "fried potatoes"
+  },
+  {
+   "id": "v24",
+   "query": "dough"
+  },
+  {
+   "id": "v25",
+   "query": "meal"
+  },
+  {
+   "id": "v26",
+   "query": "supper"
+  },
+  {
+   "id": "v27",
+   "query": "insight"
+  },
+  {
+   "id": "v28",
+   "query": "inexpensive money"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Ordering at a snack stand"
+  },
+  {
+   "index": 1,
+   "query": "Family at the weekend"
+  }
+ ],
+ "culture": "currywurst snack stand"
+}

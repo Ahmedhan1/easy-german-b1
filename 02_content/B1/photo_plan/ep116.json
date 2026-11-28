@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "have the honour"
+  },
+  {
+   "id": "v02",
+   "query": "tackle a topic"
+  },
+  {
+   "id": "v03",
+   "query": "be curious about"
+  },
+  {
+   "id": "v04",
+   "query": "throw together"
+  },
+  {
+   "id": "v05",
+   "query": "patient"
+  },
+  {
+   "id": "v06",
+   "query": "ingredient"
+  },
+  {
+   "id": "v07",
+   "query": "grated cheese"
+  },
+  {
+   "id": "v08",
+   "query": "stew"
+  },
+  {
+   "id": "v09",
+   "query": "oven"
+  },
+  {
+   "id": "v10",
+   "query": "porridge"
+  },
+  {
+   "id": "v11",
+   "query": "frozen food"
+  },
+  {
+   "id": "v12",
+   "query": "prepare"
+  },
+  {
+   "id": "v13",
+   "query": "have someone cook for you"
+  },
+  {
+   "id": "v14",
+   "query": "raw vegetables/fruit"
+  },
+  {
+   "id": "v15",
+   "query": "eat out"
+  },
+  {
+   "id": "v16",
+   "query": "course"
+  },
+  {
+   "id": "v17",
+   "query": "influence"
+  },
+  {
+   "id": "v18",
+   "query": "potatoes boiled in their skins"
+  },
+  {
+   "id": "v19",
+   "query": "experiment"
+  },
+  {
+   "id": "v20",
+   "query": "vegan"
+  },
+  {
+   "id": "v21",
+   "query": "substitute"
+  },
+  {
+   "id": "v22",
+   "query": "eat"
+  },
+  {
+   "id": "v23",
+   "query": "elaborate"
+  },
+  {
+   "id": "v24",
+   "query": "bread"
+  },
+  {
+   "id": "v25",
+   "query": "fry"
+  },
+  {
+   "id": "v26",
+   "query": "ritual"
+  },
+  {
+   "id": "v27",
+   "query": "leisure"
+  },
+  {
+   "id": "v28",
+   "query": "encouraging"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A family with different habits"
+  },
+  {
+   "index": 1,
+   "query": "Explaining a recipe"
+  }
+ ],
+ "culture": "cooking kitchen family"
+}

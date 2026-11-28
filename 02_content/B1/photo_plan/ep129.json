@@ -1,0 +1,123 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "swear word"
+  },
+  {
+   "id": "v02",
+   "query": "mild"
+  },
+  {
+   "id": "v03",
+   "query": "insult"
+  },
+  {
+   "id": "v04",
+   "query": "meant seriously"
+  },
+  {
+   "id": "v05",
+   "query": "joke"
+  },
+  {
+   "id": "v06",
+   "query": "verbal"
+  },
+  {
+   "id": "v07",
+   "query": "Leave me alone!"
+  },
+  {
+   "id": "v08",
+   "query": "What's that supposed to mean?"
+  },
+  {
+   "id": "v09",
+   "query": "almost"
+  },
+  {
+   "id": "v10",
+   "query": "watch out"
+  },
+  {
+   "id": "v11",
+   "query": "road traffic"
+  },
+  {
+   "id": "v12",
+   "query": "limit"
+  },
+  {
+   "id": "v13",
+   "query": "misunderstand"
+  },
+  {
+   "id": "v14",
+   "query": "pavement"
+  },
+  {
+   "id": "v15",
+   "query": "curse"
+  },
+  {
+   "id": "v16",
+   "query": "facial expression"
+  },
+  {
+   "id": "v17",
+   "query": "gesture"
+  },
+  {
+   "id": "v18",
+   "query": "tone of voice"
+  },
+  {
+   "id": "v19",
+   "query": "reproach"
+  },
+  {
+   "id": "v20",
+   "query": "make it clear"
+  },
+  {
+   "id": "v21",
+   "query": "arrogance"
+  },
+  {
+   "id": "v22",
+   "query": "ironic"
+  },
+  {
+   "id": "v23",
+   "query": "fool"
+  },
+  {
+   "id": "v24",
+   "query": "twit"
+  },
+  {
+   "id": "v25",
+   "query": "insult"
+  },
+  {
+   "id": "v26",
+   "query": "naive"
+  },
+  {
+   "id": "v27",
+   "query": "in hindsight"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A pedestrian in the way"
+  },
+  {
+   "index": 1,
+   "query": "Friends outside the cinema"
+  }
+ ],
+ "culture": "cyclist street"
+}
