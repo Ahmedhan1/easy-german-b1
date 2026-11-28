@@ -8398,5 +8398,61 @@
    }
   ],
   "first_ep": 166
+ },
+ "verben_praep_b1": {
+  "title_de": "Verben mit Präpositionen (B1): Kasus lernen",
+  "title_en": "Verbs with prepositions (B1): learning the case",
+  "level_note": null,
+  "explanation": "Learn verb + preposition + case together. auf + Akk. in most cases: sich beziehen auf, sich spezialisieren auf, sich verlassen auf, ankommen auf, verzichten auf, sich beschränken auf, warten auf (exceptions: basieren auf + Dat., beharren auf + Dat.). Always Akk.: für, um (sich engagieren für, sich Sorgen machen um, sich kümmern um). Always Dat.: von, mit (erwarten von, sich distanzieren von, sich vertragen mit). an + Dat.: zweifeln an, sich beteiligen an, leiden an. Same verb, different preposition = different meaning: leiden an (illness), leiden unter (situation), leiden mit (sympathy).",
+  "table": {
+   "head": [
+    "Präposition",
+    "Kasus",
+    "Verben"
+   ],
+   "rows": [
+    [
+     "auf",
+     "Akk. (meist)",
+     "sich beziehen, sich verlassen, verzichten, ankommen"
+    ],
+    [
+     "für / um",
+     "Akk.",
+     "sich engagieren für, sich Sorgen machen um"
+    ],
+    [
+     "an",
+     "Dat.",
+     "zweifeln, sich beteiligen, leiden"
+    ],
+    [
+     "von / mit",
+     "Dat.",
+     "erwarten von, sich distanzieren von, sich vertragen mit"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich verzichte auf das Auto.",
+   "Sie zweifelt an der Idee.",
+   "Was erwartest du von der Reise?"
+  ],
+  "pitfall": "Questions: wo(r) + preposition for things (Worauf verzichtest du?), preposition + wen/wem for people (Auf wen verlässt du dich?).",
+  "quick_check": [
+   {
+    "q": "sich verlassen + ?",
+    "a": "auf + Akk."
+   },
+   {
+    "q": "zweifeln + ?",
+    "a": "an + Dat."
+   },
+   {
+    "q": "Frage: Ich verzichte auf Fleisch.",
+    "a": "Worauf verzichtest du?"
+   }
+  ],
+  "first_ep": 167
  }
 }
