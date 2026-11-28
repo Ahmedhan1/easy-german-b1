@@ -7882,5 +7882,61 @@
    }
   ],
   "first_ep": 150
+ },
+ "nomen_eigenschaften": {
+  "title_de": "Charaktereigenschaften: Adjektiv → Nomen",
+  "title_en": "Character traits: adjective → noun",
+  "level_note": null,
+  "explanation": "Many character nouns are formed from adjectives: -keit (freundlich → die Freundlichkeit, ehrlich → die Ehrlichkeit, pünktlich → die Pünktlichkeit), -heit (offen → die Offenheit, verträumt → die Verträumtheit), -ität from foreign words (loyal → die Loyalität, spontan → die Spontanität, kreativ → die Kreativität). All these nouns are feminine (die) and usually have no plural.",
+  "table": {
+   "head": [
+    "Endung",
+    "Adjektiv",
+    "Nomen"
+   ],
+   "rows": [
+    [
+     "-keit",
+     "freundlich, ehrlich, pünktlich",
+     "die Freundlichkeit, Ehrlichkeit, Pünktlichkeit"
+    ],
+    [
+     "-heit",
+     "offen, verträumt",
+     "die Offenheit, Verträumtheit"
+    ],
+    [
+     "-ität",
+     "loyal, spontan, kreativ",
+     "die Loyalität, Spontanität, Kreativität"
+    ],
+    [
+     "-schaft",
+     "hilfsbereit",
+     "die Hilfsbereitschaft"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich schätze deine Ehrlichkeit.",
+   "Seine Pünktlichkeit ist bekannt.",
+   "Kreativität ist in meinem Beruf wichtig."
+  ],
+  "pitfall": "-ig/-lich adjectives take -keit (fröhlich → Fröhlichkeit); most others take -heit.",
+  "quick_check": [
+   {
+    "q": "pünktlich → ?",
+    "a": "die Pünktlichkeit"
+   },
+   {
+    "q": "offen → ?",
+    "a": "die Offenheit"
+   },
+   {
+    "q": "kreativ → ?",
+    "a": "die Kreativität"
+   }
+  ],
+  "first_ep": 151
  }
 }

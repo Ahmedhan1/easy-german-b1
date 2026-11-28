@@ -1,0 +1,1633 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 151,
+ "video_id": "wccudohysKY",
+ "video_title": "Asking Germans what's their best character trait | Easy German 323",
+ "duration_s": 630,
+ "title_de": "Meine beste Eigenschaft",
+ "title_en": "Asking Germans about their best character trait",
+ "hook": "'Which trait do you like most about yourself?' – Janusch asks people in Berlin a surprisingly personal question. The answers: spontaneous, loyal, optimistic, stubborn, helpful – and what they would like to change.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich beschreibe meinen Charakter mit Adjektiven.",
+   "en": "I describe my character with adjectives."
+  },
+  {
+   "de": "Ich bilde Nomen aus Adjektiven (-heit, -keit, -ität).",
+   "en": "I form nouns from adjectives."
+  },
+  {
+   "de": "Ich spreche über Schwächen.",
+   "en": "I talk about weaknesses."
+  },
+  {
+   "de": "Ich sage, welche Eigenschaften ich an anderen mag.",
+   "en": "I say which traits I like in others."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "sich beschreiben",
+   "Stärken und Schwächen nennen",
+   "andere beschreiben"
+  ],
+  "wortschatz": [
+   "Charakter",
+   "Gefühle",
+   "Bewertung"
+  ],
+  "grammatik": [
+   "Charaktereigenschaften: Adjektiv → Nomen",
+   "als würde … – irreale Vergleiche"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Berliner Schnauze",
+  "film": "Asking Germans what's their best character trait"
+ },
+ "meet_episode": {
+  "intro": "Cari sends Janusch onto the streets of Berlin (the Schanze area) to ask people about their best and worst character traits.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Berlin"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What is your best character trait?",
+   "Is it easy for you to talk about your strengths?",
+   "What do you like in other people?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What season is it?",
+     "options": [
+      "Winter",
+      "Summer",
+      "Spring"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is Janusch's favourite trait about himself?",
+     "options": [
+      "Being dreamy",
+      "Being punctual",
+      "Being loyal"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is it hard to talk about your good qualities, according to one person?",
+     "options": [
+      "It feels like showing off",
+      "It's boring",
+      "It's private"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does the engineer say about his work?",
+     "options": [
+      "He is very accurate",
+      "He is chaotic",
+      "He is lazy"
+     ],
+     "answer": 0,
+     "t": 65
+    },
+    {
+     "q": "What has one woman kept despite the news?",
+     "options": [
+      "Her optimism",
+      "Her job",
+      "Her calm"
+     ],
+     "answer": 0,
+     "t": 149
+    },
+    {
+     "q": "What did one person learn approaching 40?",
+     "options": [
+      "To stay calm and stand still",
+      "To be wild",
+      "To travel"
+     ],
+     "answer": 0,
+     "t": 214
+    },
+    {
+     "q": "Why must the grandmother be strong?",
+     "options": [
+      "She looks after five grandchildren",
+      "She works a lot",
+      "She is ill"
+     ],
+     "answer": 0,
+     "t": 377
+    },
+    {
+     "q": "Which trait did many people value in others?",
+     "options": [
+      "Honesty",
+      "Wealth",
+      "Beauty"
+     ],
+     "answer": 0,
+     "t": 448
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Es ist Winter geworden in Berlin, und wir werden heute wieder Janusch auf die Menschen loslassen, hier auf der Straße. Wir haben eine Frage, und die Frage ist: Welche Eigenschaft magst du an dir am besten? Und es ist überraschenderweise eine sehr persönliche Frage. Welche Eigenschaft magst du an dir am besten?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s002",
+   "t": 25,
+   "speaker": "Janusch",
+   "text": "Meine Verträumtheit."
+  },
+  {
+   "id": "s003",
+   "t": 27,
+   "speaker": "Cari",
+   "text": "Sehr schön. Dann geh mal los! Ihr seht jetzt, was die Menschen in Berlin denken. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 41,
+   "speaker": "Janusch",
+   "text": "Welche Charaktereigenschaften mögt ihr an euch selbst?"
+  },
+  {
+   "id": "s005",
+   "t": 53,
+   "speaker": "Passant/in",
+   "text": "Nettigkeit, Freundlichkeit, Höflichkeit, dieses ganze „Danke“. Loyalität, Pünktlichkeit.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 65,
+   "speaker": "Passant/in",
+   "text": "Ich bin kreativ, ich bin spontan, und ich bin sehr akkurat in meiner Arbeit."
+  },
+  {
+   "id": "s007",
+   "t": 75,
+   "speaker": "Janusch",
+   "text": "Was arbeiten Sie?"
+  },
+  {
+   "id": "s008",
+   "t": 76,
+   "speaker": "Passant/in",
+   "text": "Ich bin Ingenieur für Physiktechnik.",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s009",
+   "t": 80,
+   "speaker": "Passant/in",
+   "text": "Dass ich sehr organisiert bin und loyal."
+  },
+  {
+   "id": "s010",
+   "t": 93,
+   "speaker": "Janusch",
+   "text": "Das hört sich sehr gut an."
+  },
+  {
+   "id": "s011",
+   "t": 95,
+   "speaker": "Passant/in",
+   "text": "Dass ich Lust aufs Leben habe und reisefreudig, unternehmungslustig bin und interessiert an vielen Dingen. Dass ich zum Beispiel spontan mich auf so ein Interview hier auf der Schanze ansprechen lasse.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 109,
+   "speaker": "Janusch",
+   "text": "Danke sehr! Wir bedanken uns sehr herzlich dafür."
+  },
+  {
+   "id": "s013",
+   "t": 119,
+   "speaker": "Passant/in",
+   "text": "Es ist total schwer, über sich selber die positiven Eigenschaften zu erzählen, weil das ist ein bisschen, als würde man angeben.",
+   "flag": "unclear",
+   "note": "ASR: 'erzielen'"
+  },
+  {
+   "id": "s014",
+   "t": 130,
+   "speaker": "Passant/in",
+   "text": "Ich bin ganz gerne mit mir zusammen. Ich weiß aber nicht, warum."
+  },
+  {
+   "id": "s015",
+   "t": 137,
+   "speaker": "Passant/in",
+   "text": "An guten Charaktereigenschaften, glaube ich, dass ich sehr offen gegenüber Neuem bin, mich gerne auf neue Sachen einlasse, mich inspirieren lasse. Genau: Offenheit, Freundlichkeit.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 149,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, dass ich meistens auch so gut gelaunt, fröhlich und optimistisch bin, obwohl es manchmal sehr schlimm aussieht, was man so hört in den Nachrichten und überhaupt. Insgesamt, dass ich mir meinen Optimismus bewahrt habe."
+  },
+  {
+   "id": "s017",
+   "t": 169,
+   "speaker": "Passant/in",
+   "text": "Freundlich bin ich leider nicht immer. Also ich versuch's total, aber wir Berliner sind manchmal anders freundlich, also nicht auf den ersten Blick. Aber offen würde ich auch sagen. Und ich glaube, wir sind schon ganz lustig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 188,
+   "speaker": "Passant/in",
+   "text": "Fröhlichkeit, Spontanität, Offenheit."
+  },
+  {
+   "id": "s019",
+   "t": 194,
+   "speaker": "Passant/in",
+   "text": "Ich kann relativ spontan sein und auch manchmal chaotisch. Das mag ich eigentlich ganz gern. Ich glaube auch, ich bin ein offener Mensch. Aber man hat ja auch mal das Gegenteil: Ich bin manchmal auch ein bisschen verschlossen, je nach Gegenüber, glaube ich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 214,
+   "speaker": "Passant/in",
+   "text": "Das ist eine gute Frage. Ich glaube, das verändert sich in seiner Lebenszeit. Ich gehe jetzt auf die 40 zu, und was ich heute sehr viel besser verstehe als früher, ist, dass ich gelernt habe, ruhig zu bleiben und stehen zu bleiben. In meinen Dreißigern war ich in einem sehr hohen Tempo, und jetzt, glaube ich, braucht es die Qualität, dass man auch stehen bleiben kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 242,
+   "speaker": "Passant/in",
+   "text": "Ich gehe auf die 70 zu und will jetzt endlich wieder mal wild werden!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s022",
+   "t": 247,
+   "speaker": "Passant/in",
+   "text": "Sie sehen hier zwei kleine Kinder. Die brauchen genau das Gegenteil, die brauchen eine Mutter, die sehr ruhig ist."
+  },
+  {
+   "id": "s023",
+   "t": 252,
+   "speaker": "Passant/in",
+   "text": "Dass ich mir viele Gedanken mache darüber, wie es anderen geht und wie ich anderen helfen kann, und generell über die Welt."
+  },
+  {
+   "id": "s024",
+   "t": 262,
+   "speaker": "Passant/in",
+   "text": "Dass ich immer probiere, so gut wie möglich für meine Freunde und Familie da zu sein."
+  },
+  {
+   "id": "s025",
+   "t": 268,
+   "speaker": "Passant/in",
+   "text": "Ich bin offen und kontaktfreudig und sehr kreativ."
+  },
+  {
+   "id": "s026",
+   "t": 272,
+   "speaker": "Passant/in",
+   "text": "Sicherlich so was wie Empathie, Kreativität und eine gewisse Klarheit.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 289,
+   "speaker": "Passant/in",
+   "text": "Das ist eine große Frage. Da muss ich mal kurz nachdenken. Also, ich bin sehr impulsiv, wenn ich wütend bin, und ich bin sehr fröhlich, wenn es was Lustiges gibt, und ich kann auch sehr stur sein, wenn ich mich über was ärgere.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 309,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, ich finde mich sehr lustig – und kein anderer!"
+  },
+  {
+   "id": "s029",
+   "t": 329,
+   "speaker": "Passant/in",
+   "text": "Hilfsbereitschaft."
+  },
+  {
+   "id": "s030",
+   "t": 329,
+   "speaker": "Janusch",
+   "text": "Da sehen wir's: Du hilfst uns aus."
+  },
+  {
+   "id": "s031",
+   "t": 357,
+   "speaker": "Janusch",
+   "text": "Und welche Eigenschaften magst du nicht so gerne an dir?"
+  },
+  {
+   "id": "s032",
+   "t": 361,
+   "speaker": "Passant/in",
+   "text": "Dass ich manchmal überorganisiert bin und perfektionistisch und Vorstellungen habe von Dingen, die dann nicht erfüllt werden, und damit nicht klarkomme. Aber ja, so was in der Art.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s033",
+   "t": 377,
+   "speaker": "Passant/in",
+   "text": "Diese Unsicherheit. Wenn ich mich so unsicher und schwach fühle, dann sage ich: Nein! Ich bin inzwischen für fünf Enkel als Omi im Einsatz, und da muss ich stark sein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 394,
+   "speaker": "Passant/in",
+   "text": "Dass ich manchmal zu unbeherrscht bin."
+  },
+  {
+   "id": "s035",
+   "t": 396,
+   "speaker": "Passant/in",
+   "text": "Ich habe die Tendenz, dass ich Menschen sehr schnell sehr nah heranlasse, und damit gebe ich ihnen auch die Chance, mich sehr zu verletzen. Und ich habe den Dreh noch nicht so richtig raus, wie ich damit umgehen soll, weil ich habe keine Lust, ein verschlossener Mensch zu werden. Aber so weitermachen wie in der Vergangenheit sehe ich auch keine Option. Also da muss ich noch den Kniff finden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 422,
+   "speaker": "Passant/in",
+   "text": "Ich bin manchmal zu grüblerisch, sagt meine Frau von mir. Ich interpretiere irgendwas in andere Menschen hinein. So was mache ich schon auch.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s037",
+   "t": 440,
+   "speaker": "Janusch",
+   "text": "Und welche Eigenschaften mögt ihr an anderen Menschen?"
+  },
+  {
+   "id": "s038",
+   "t": 448,
+   "speaker": "Passant/in",
+   "text": "Ehrlichkeit, Aufrichtigkeit. Das ist sehr wichtig."
+  },
+  {
+   "id": "s039",
+   "t": 453,
+   "speaker": "Passant/in",
+   "text": "Offenheit, Natürlichkeit, sodass man miteinander reden kann, man sich nicht verstecken muss, wenn man einander vertrauen kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 466,
+   "speaker": "Passant/in",
+   "text": "Die beste Eigenschaft eines Menschen ist eigentlich, wenn sie möglichst offen und liberal sind und auf fremde Menschen zugehen, keine Angst vor fremden Menschen haben."
+  },
+  {
+   "id": "s041",
+   "t": 478,
+   "speaker": "Passant/in",
+   "text": "Ich mag es gerne, wenn ich öfter mitbekomme, dass andere kleine Gefälligkeiten anderen gegenüber erweisen. Und ja, einfach Kooperation, Empathie, Mitgefühl.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 500,
+   "speaker": "Passant/in",
+   "text": "Wenn sie lieb zu anderen sind und immer ihr Bestes geben."
+  },
+  {
+   "id": "s043",
+   "t": 506,
+   "speaker": "Passant/in",
+   "text": "Aus dem Herzen zu leben. Die Ehrlichkeit, die Hilfsbereitschaft."
+  },
+  {
+   "id": "s044",
+   "t": 520,
+   "speaker": "Cari",
+   "text": "Da sind wir wieder. Das waren aber viele Vokabeln heute!"
+  },
+  {
+   "id": "s045",
+   "t": 527,
+   "speaker": "Janusch",
+   "text": "Ja, und viele interessante Vokabeln, die ihr bestimmt brauchen werdet."
+  },
+  {
+   "id": "s046",
+   "t": 531,
+   "speaker": "Cari",
+   "text": "Das glaube ich auch. Das sind alles nützliche Vokabeln, um sich und andere Menschen zu beschreiben."
+  },
+  {
+   "id": "s047",
+   "t": 562,
+   "speaker": "Cari",
+   "text": "Janusch, jetzt musst du uns auch sagen: Was war denn deine Lieblingseigenschaft, die du gehört hast?"
+  },
+  {
+   "id": "s048",
+   "t": 568,
+   "speaker": "Janusch",
+   "text": "In dem Kontext hat ein Mädchen gesagt: „Ich werde loyal.“ Also sie wird loyal, und es ist schon mal positiv, wenn jemand ein loyaler Mensch ist. Und viele Leute sagten auch „ehrlich“.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s049",
+   "t": 597,
+   "speaker": "Cari",
+   "text": "Ich freue mich auch über ehrliche Menschen. Ich glaube, es ist auch ein bisschen ein Stolz in Deutschland, immer ehrlich die Meinung zu sagen. Danke fürs Zuschauen und bis nächste Woche!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 537,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:57–09:21) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 604,
+   "asr": "Membership / subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (10:04–10:30) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin about character traits. Passers-by are not named. Membership plugs omitted. A remark about an acquaintance who is not honest (with slang) is shortened.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "janisch",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 115,
+   "asr": "zu erzielen",
+   "edited": "zu erzählen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 238,
+   "asr": "hier auf 69 zu",
+   "edited": "Ich gehe auf die 70 zu",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 336,
+   "asr": "sehe meine vollrads",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "high"
+  },
+  {
+   "t": 420,
+   "asr": "sich noch retten",
+   "edited": "noch den Kniff finden",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 433,
+   "asr": "der ist doch blöd oder und der ist doch nase",
+   "edited": "(omitted)",
+   "reason": "Unclear and mildly rude, omitted",
+   "confidence": "medium"
+  },
+  {
+   "t": 586,
+   "asr": "kein bock mehr auf das",
+   "edited": "(omitted)",
+   "reason": "Slang, private remark omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Eigenschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Eigenschaften",
+   "en": "quality, trait",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Welche Eigenschaft magst du an dir am besten?",
+    "t": 0
+   },
+   "example_new": "Geduld ist eine gute Eigenschaft."
+  },
+  {
+   "id": "v02",
+   "de": "überraschenderweise",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "surprisingly",
+   "level": "extra",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Und es ist überraschenderweise eine sehr persönliche Frage.",
+    "t": 0
+   },
+   "example_new": "Überraschenderweise war es billig."
+  },
+  {
+   "id": "v03",
+   "de": "Freundlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "friendliness",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Nettigkeit, Freundlichkeit, Höflichkeit",
+    "t": 53
+   },
+   "example_new": "Danke für Ihre Freundlichkeit."
+  },
+  {
+   "id": "v04",
+   "de": "Höflichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "politeness",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Höflichkeit",
+    "t": 53
+   },
+   "example_new": "Höflichkeit ist wichtig im Beruf."
+  },
+  {
+   "id": "v05",
+   "de": "Pünktlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "punctuality",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Loyalität, Pünktlichkeit.",
+    "t": 53
+   },
+   "example_new": "Pünktlichkeit ist typisch deutsch."
+  },
+  {
+   "id": "v06",
+   "de": "spontan",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "spontaneous",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ich bin spontan",
+    "t": 65
+   },
+   "example_new": "Wir fahren spontan ans Meer."
+  },
+  {
+   "id": "v07",
+   "de": "organisiert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "organised",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Dass ich sehr organisiert bin und loyal.",
+    "t": 80
+   },
+   "example_new": "Sie ist sehr organisiert."
+  },
+  {
+   "id": "v08",
+   "de": "unternehmungslustig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "adventurous, keen to do things",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "reisefreudig, unternehmungslustig",
+    "t": 95
+   },
+   "example_new": "Meine Oma ist sehr unternehmungslustig."
+  },
+  {
+   "id": "v09",
+   "de": "angeben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to show off",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "als würde man angeben",
+    "t": 119
+   },
+   "example_new": "Er gibt gern mit seinem Auto an.",
+   "forms": "gibt an – hat angegeben"
+  },
+  {
+   "id": "v10",
+   "de": "sich einlassen auf",
+   "pos": "Verb, trennbar, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to engage in, to get involved with",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "mich gerne auf neue Sachen einlasse",
+    "t": 137
+   },
+   "example_new": "Ich lasse mich auf das Abenteuer ein.",
+   "forms": "lässt sich ein – hat sich eingelassen"
+  },
+  {
+   "id": "v11",
+   "de": "gut gelaunt",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in a good mood",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass ich meistens auch so gut gelaunt",
+    "t": 149
+   },
+   "example_new": "Heute bin ich gut gelaunt."
+  },
+  {
+   "id": "v12",
+   "de": "bewahren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to keep, to preserve",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "dass ich mir meinen Optimismus bewahrt habe",
+    "t": 149
+   },
+   "example_new": "Bewahre die Ruhe!",
+   "forms": "bewahrt – hat bewahrt"
+  },
+  {
+   "id": "v13",
+   "de": "auf den ersten Blick",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "at first sight",
+   "level": "expression",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "also nicht auf den ersten Blick",
+    "t": 169
+   },
+   "example_new": "Liebe auf den ersten Blick"
+  },
+  {
+   "id": "v14",
+   "de": "chaotisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "chaotic",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "und auch manchmal chaotisch",
+    "t": 194
+   },
+   "example_new": "Mein Schreibtisch ist chaotisch."
+  },
+  {
+   "id": "v15",
+   "de": "verschlossen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "reserved, closed",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ein bisschen verschlossen",
+    "t": 194
+   },
+   "example_new": "Er ist eher verschlossen."
+  },
+  {
+   "id": "v16",
+   "de": "kontaktfreudig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sociable, outgoing",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ich bin offen und kontaktfreudig",
+    "t": 268
+   },
+   "example_new": "Kontaktfreudige Menschen finden schnell Freunde."
+  },
+  {
+   "id": "v17",
+   "de": "stur",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "stubborn",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ich kann auch sehr stur sein",
+    "t": 289
+   },
+   "example_new": "Sei nicht so stur!"
+  },
+  {
+   "id": "v18",
+   "de": "Hilfsbereitschaft",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "helpfulness",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Hilfsbereitschaft.",
+    "t": 329
+   },
+   "example_new": "Danke für deine Hilfsbereitschaft!",
+   "note": "hilfsbereit"
+  },
+  {
+   "id": "v19",
+   "de": "perfektionistisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "perfectionist",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "und perfektionistisch",
+    "t": 361
+   },
+   "example_new": "Sie ist sehr perfektionistisch."
+  },
+  {
+   "id": "v20",
+   "de": "unbeherrscht",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "lacking self-control",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Dass ich manchmal zu unbeherrscht bin.",
+    "t": 394
+   },
+   "example_new": "Er reagiert oft unbeherrscht."
+  },
+  {
+   "id": "v21",
+   "de": "verletzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to hurt",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "die Chance, mich sehr zu verletzen",
+    "t": 396
+   },
+   "example_new": "Das hat mich verletzt.",
+   "forms": "verletzt – hat verletzt"
+  },
+  {
+   "id": "v22",
+   "de": "den Dreh raushaben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to have got the knack",
+   "level": "expression",
+   "group": "Lernen",
+   "example_video": {
+    "text": "ich habe den Dreh noch nicht so richtig raus",
+    "t": 396
+   },
+   "example_new": "Jetzt habe ich den Dreh raus!"
+  },
+  {
+   "id": "v23",
+   "de": "Ehrlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "honesty",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ehrlichkeit, Aufrichtigkeit.",
+    "t": 448
+   },
+   "example_new": "Ehrlichkeit ist mir wichtig."
+  },
+  {
+   "id": "v24",
+   "de": "vertrauen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to trust",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "wenn man einander vertrauen kann",
+    "t": 453
+   },
+   "example_new": "Ich vertraue dir.",
+   "forms": "vertraut – hat vertraut"
+  },
+  {
+   "id": "v25",
+   "de": "Mitgefühl",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "compassion",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Kooperation, Empathie, Mitgefühl",
+    "t": 478
+   },
+   "example_new": "Sie zeigt viel Mitgefühl."
+  }
+ ],
+ "vocab_map": {
+  "title": "Meine beste Eigenschaft",
+  "groups": [
+   {
+    "label": "Charakter",
+    "items": [
+     "die Eigenschaft",
+     "die Freundlichkeit",
+     "die Höflichkeit",
+     "die Pünktlichkeit",
+     "spontan",
+     "organisiert",
+     "unternehmungslustig",
+     "angeben",
+     "sich einlassen auf",
+     "bewahren",
+     "chaotisch",
+     "verschlossen",
+     "kontaktfreudig",
+     "stur",
+     "die Hilfsbereitschaft",
+     "perfektionistisch",
+     "unbeherrscht",
+     "die Ehrlichkeit"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "überraschenderweise"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "gut gelaunt",
+     "verletzen",
+     "das Mitgefühl"
+    ]
+   },
+   {
+    "label": "Wahrnehmung",
+    "items": [
+     "auf den ersten Blick"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "den Dreh raushaben"
+    ]
+   },
+   {
+    "label": "Beziehungen",
+    "items": [
+     "vertrauen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Charaktereigenschaften: Adjektiv → Nomen",
+   "title_en": "Character traits: adjective → noun",
+   "level_note": null,
+   "explanation": "Many character nouns are formed from adjectives: -keit (freundlich → die Freundlichkeit, ehrlich → die Ehrlichkeit, pünktlich → die Pünktlichkeit), -heit (offen → die Offenheit, verträumt → die Verträumtheit), -ität from foreign words (loyal → die Loyalität, spontan → die Spontanität, kreativ → die Kreativität). All these nouns are feminine (die) and usually have no plural.",
+   "table": {
+    "head": [
+     "Endung",
+     "Adjektiv",
+     "Nomen"
+    ],
+    "rows": [
+     [
+      "-keit",
+      "freundlich, ehrlich, pünktlich",
+      "die Freundlichkeit, Ehrlichkeit, Pünktlichkeit"
+     ],
+     [
+      "-heit",
+      "offen, verträumt",
+      "die Offenheit, Verträumtheit"
+     ],
+     [
+      "-ität",
+      "loyal, spontan, kreativ",
+      "die Loyalität, Spontanität, Kreativität"
+     ],
+     [
+      "-schaft",
+      "hilfsbereit",
+      "die Hilfsbereitschaft"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Nettigkeit, Freundlichkeit, Höflichkeit",
+     "t": 53
+    },
+    {
+     "text": "Fröhlichkeit, Spontanität, Offenheit.",
+     "t": 188
+    }
+   ],
+   "examples_new": [
+    "Ich schätze deine Ehrlichkeit.",
+    "Seine Pünktlichkeit ist bekannt.",
+    "Kreativität ist in meinem Beruf wichtig."
+   ],
+   "pitfall": "-ig/-lich adjectives take -keit (fröhlich → Fröhlichkeit); most others take -heit.",
+   "quick_check": [
+    {
+     "q": "pünktlich → ?",
+     "a": "die Pünktlichkeit"
+    },
+    {
+     "q": "offen → ?",
+     "a": "die Offenheit"
+    },
+    {
+     "q": "kreativ → ?",
+     "a": "die Kreativität"
+    }
+   ]
+  },
+  {
+   "title_de": "als würde … – irreale Vergleiche",
+   "title_en": "als würde: as if",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 80)",
+   "explanation": "To describe how something feels with an unreal comparison, German uses 'als' + Konjunktiv II with the verb directly after als: Es ist so, als würde man in einem viel zu engen Bett liegen. Or 'als ob' with the verb at the end: Es ist so, als ob man in einem engen Bett liegen würde. Common introductions: Es ist so, als … / Es fühlt sich an, als … / Er tut so, als … als + würde + infinitive (verb in position 2 after als): as if.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "als + Verb + …",
+      "Es ist, als würde jemand an deinem Bett rütteln."
+     ],
+     [
+      "als ob + … + Verb",
+      "Es ist, als ob jemand an deinem Bett rütteln würde."
+     ],
+     [
+      "es fühlt sich an, als …",
+      "Es fühlt sich an, als wären wir in einer anderen Welt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Er tut so, als würde er alles wissen.",
+    "Es klingt, als würde sie angeben.",
+    "Das wirkt, als würde ich lügen."
+   ],
+   "pitfall": "After 'als' alone, the verb comes immediately: als würde man … / als wären wir … After 'als ob', the verb goes to the end.",
+   "quick_check": [
+    {
+     "q": "Es ist, als ___ man im Schiff liegen. (Konj. II)",
+     "a": "würde"
+    },
+    {
+     "q": "Es fühlt sich an, als ___ wir zu Hause. (sein)",
+     "a": "wären"
+    },
+    {
+     "q": "als ob er müde ___ (sein)",
+     "a": "wäre"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "als würde man angeben",
+     "t": 119
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Hilfsbereitschaft",
+    "note": "HILFS-be-reit-schaft"
+   },
+   {
+    "de": "kontaktfreudig",
+    "note": "kon-TAKT-freu-dig"
+   },
+   {
+    "de": "unternehmungslustig",
+    "note": "un-ter-NEH-mungs-lus-tig"
+   },
+   {
+    "de": "die Spontanität",
+    "note": "stress on -tät"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Vorstellungsgespräch",
+   "context": "Im Büro. / In the office.",
+   "lines": [
+    {
+     "speaker": "Frau Klein",
+     "text": "Was sind Ihre Stärken?"
+    },
+    {
+     "speaker": "Herr Popescu",
+     "text": "Ich bin sehr organisiert und zuverlässig."
+    },
+    {
+     "speaker": "Frau Klein",
+     "text": "Und Ihre Schwächen?"
+    },
+    {
+     "speaker": "Herr Popescu",
+     "text": "Ich bin manchmal zu perfektionistisch, aber ich arbeite daran."
+    }
+   ]
+  },
+  {
+   "title": "Neue Mitbewohnerin",
+   "context": "In der WG. / In a flat share.",
+   "lines": [
+    {
+     "speaker": "Jana",
+     "text": "Wie ist eure neue Mitbewohnerin?"
+    },
+    {
+     "speaker": "Luis",
+     "text": "Total kontaktfreudig und hilfsbereit."
+    },
+    {
+     "speaker": "Jana",
+     "text": "Klingt gut! Und gibt es auch Nachteile?"
+    },
+    {
+     "speaker": "Luis",
+     "text": "Na ja, sie ist ein bisschen chaotisch – aber auf eine sympathische Art."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Eigenschaft",
+     "quality"
+    ],
+    [
+     "überraschenderweise",
+     "surprisingly"
+    ],
+    [
+     "Freundlichkeit",
+     "friendliness"
+    ],
+    [
+     "Höflichkeit",
+     "politeness"
+    ],
+    [
+     "Pünktlichkeit",
+     "punctuality"
+    ],
+    [
+     "spontan",
+     "spontaneous"
+    ],
+    [
+     "organisiert",
+     "organised"
+    ],
+    [
+     "unternehmungslustig",
+     "adventurous"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „bewahren“ in diesem Satz? „dass ich mir meinen Optimismus bewahrt habe“",
+     "options": [
+      "spontaneous",
+      "to keep, to preserve",
+      "in a good mood"
+     ],
+     "answer": 1,
+     "explain": "to keep, to preserve",
+     "t": 149
+    },
+    {
+     "q": "Was bedeutet „auf den ersten Blick“ in diesem Satz? „also nicht auf den ersten Blick“",
+     "options": [
+      "perfectionist",
+      "at first sight",
+      "honesty"
+     ],
+     "answer": 1,
+     "explain": "at first sight",
+     "t": 169
+    },
+    {
+     "q": "Was bedeutet „chaotisch“ in diesem Satz? „und auch manchmal chaotisch“",
+     "options": [
+      "chaotic",
+      "friendliness",
+      "compassion"
+     ],
+     "answer": 0,
+     "explain": "chaotic",
+     "t": 194
+    },
+    {
+     "q": "Was bedeutet „verschlossen“ in diesem Satz? „ein bisschen verschlossen“",
+     "options": [
+      "reserved, closed",
+      "at first sight",
+      "surprisingly"
+     ],
+     "answer": 0,
+     "explain": "reserved, closed",
+     "t": 194
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Frage ist überraschend persönlich.",
+     "answer": true,
+     "explain": "„… überraschenderweise eine sehr persönliche Frage.“",
+     "t": 0
+    },
+    {
+     "q": "Eine Berlinerin sagt, Berliner sind auf den ersten Blick sehr freundlich.",
+     "answer": false,
+     "explain": "„… nicht auf den ersten Blick.“",
+     "t": 169
+    },
+    {
+     "q": "Ein Mann ist manchmal zu grüblerisch, sagt seine Frau.",
+     "answer": true,
+     "explain": "„… zu grüblerisch, sagt meine Frau …“",
+     "t": 422
+    },
+    {
+     "q": "Cari findet, ehrlich die Meinung zu sagen, ist in Deutschland unwichtig.",
+     "answer": false,
+     "explain": "„… ein bisschen ein Stolz in Deutschland …“",
+     "t": 597
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Welche ___ magst du an dir am besten?",
+     "answers": [
+      "Eigenschaft"
+     ],
+     "explain": "Eigenschaft – quality, trait",
+     "t": 0
+    },
+    {
+     "q": "Und es ist ___ eine sehr persönliche Frage.",
+     "answers": [
+      "überraschenderweise"
+     ],
+     "explain": "überraschenderweise – surprisingly",
+     "t": 0
+    },
+    {
+     "q": "Nettigkeit, ___, Höflichkeit",
+     "answers": [
+      "Freundlichkeit"
+     ],
+     "explain": "Freundlichkeit – friendliness",
+     "t": 53
+    },
+    {
+     "q": "___",
+     "answers": [
+      "Höflichkeit"
+     ],
+     "explain": "Höflichkeit – politeness",
+     "t": 53
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Loyalität, ___.",
+     "answers": [
+      "Pünktlichkeit"
+     ],
+     "explain": "Pünktlichkeit – punctuality",
+     "t": 53
+    },
+    {
+     "q": "ich bin ___",
+     "answers": [
+      "spontan"
+     ],
+     "explain": "spontan – spontaneous",
+     "t": 65
+    },
+    {
+     "q": "Dass ich sehr ___ bin und loyal.",
+     "answers": [
+      "organisiert"
+     ],
+     "explain": "organisiert – organised",
+     "t": 80
+    },
+    {
+     "q": "reisefreudig, ___",
+     "answers": [
+      "unternehmungslustig"
+     ],
+     "explain": "unternehmungslustig – adventurous, keen to do things",
+     "t": 95
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "___ die Ruhe! (bewahren)",
+     "answers": [
+      "Bewahre"
+     ],
+     "explain": "bewahren – to keep, to preserve"
+    },
+    {
+     "q": "Mein Schreibtisch ist ___. (chaotisch)",
+     "answers": [
+      "chaotisch"
+     ],
+     "explain": "chaotisch – chaotic"
+    },
+    {
+     "q": "Er ist eher ___. (verschlossen)",
+     "answers": [
+      "verschlossen"
+     ],
+     "explain": "verschlossen – reserved, closed"
+    },
+    {
+     "q": "___ Menschen finden schnell Freunde. (kontaktfreudig)",
+     "answers": [
+      "Kontaktfreudige"
+     ],
+     "explain": "kontaktfreudig – sociable, outgoing"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "andere",
+      "Menschen hinein.",
+      "Ich interpretiere",
+      "irgendwas in"
+     ],
+     "answer": "Ich interpretiere irgendwas in andere Menschen hinein.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Kniff finden.",
+      "muss ich",
+      "noch den",
+      "Also da"
+     ],
+     "answer": "Also da muss ich noch den Kniff finden.",
+     "alt": []
+    },
+    {
+     "words": [
+      "nicht, warum.",
+      "aber",
+      "Ich weiß"
+     ],
+     "answer": "Ich weiß aber nicht, warum.",
+     "alt": []
+    },
+    {
+     "words": [
+      "aber viele",
+      "Das waren",
+      "Vokabeln heute!"
+     ],
+     "answer": "Das waren aber viele Vokabeln heute!",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Sie zeigt viel ___.",
+     "options": [
+      "Mitgefühl",
+      "Ehrlichkeit",
+      "Hilfsbereitschaft"
+     ],
+     "answer": 0,
+     "explain": "Mitgefühl – compassion"
+    },
+    {
+     "q": "Ich ___ dir.",
+     "options": [
+      "vertraue",
+      "kontaktfreudig",
+      "stur"
+     ],
+     "answer": 0,
+     "explain": "vertrauen – to trust"
+    },
+    {
+     "q": "___ ist mir wichtig.",
+     "options": [
+      "angeben",
+      "unbeherrscht",
+      "Ehrlichkeit"
+     ],
+     "answer": 2,
+     "explain": "Ehrlichkeit – honesty"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie sich selbst: Nennen Sie drei Eigenschaften, die Sie an sich mögen, eine, die Sie nicht so mögen, und zwei, die Sie an anderen Menschen schätzen. Begründen Sie kurz.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Meine beste Eigenschaft"
+    }
+   ],
+   "model": "Ich mag an mir, dass ich hilfsbereit, neugierig und meistens gut gelaunt bin. Meine Freunde sagen, dass sie mir vertrauen können. Was ich nicht so mag: Ich bin manchmal zu ungeduldig, besonders im Straßenverkehr. An anderen Menschen schätze ich Ehrlichkeit und Humor, weil man dann offen miteinander reden kann und viel lacht."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Fragen Sie zwei Freunde: „Welche Eigenschaft magst du an dir am besten?“ und „Welche magst du an anderen?“ Notieren Sie die Antworten als Nomen (-heit, -keit, -ität).",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich mag an mir, dass ich … bin.",
+   "Ich bin manchmal zu …",
+   "An anderen schätze ich …",
+   "Das ist schwer zu sagen …",
+   "Meine Freunde sagen, ich bin …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „quality, trait“ auf Deutsch?",
+    "a": "Eigenschaft"
+   },
+   {
+    "q": "Wie sagt man „friendliness“ auf Deutsch?",
+    "a": "Freundlichkeit"
+   },
+   {
+    "q": "Wie sagt man „politeness“ auf Deutsch?",
+    "a": "Höflichkeit"
+   },
+   {
+    "q": "Wie sagt man „punctuality“ auf Deutsch?",
+    "a": "Pünktlichkeit"
+   },
+   {
+    "q": "Wie sagt man „spontaneous“ auf Deutsch?",
+    "a": "spontan"
+   },
+   {
+    "q": "Wie sagt man „organised“ auf Deutsch?",
+    "a": "organisiert"
+   }
+  ],
+  "can_do": [
+   "I describe my character with adjectives.",
+   "I form nouns from adjectives.",
+   "I talk about weaknesses.",
+   "I say which traits I like in others."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welche Eigenschaft mögen Sie an sich?",
+   "Welche Schwäche haben Sie?",
+   "Was schätzen Sie an Ihren Freunden?",
+   "Hat sich Ihr Charakter mit dem Alter verändert?"
+  ]
+ },
+ "culture_note": {
+  "title": "Berliner Schnauze",
+  "text": "Berliners are famous for the 'Berliner Schnauze' (Berlin snout): a direct, dry and sometimes rough way of speaking. A bus driver might comment on your slow payment, and a waiter might not smile – but it is rarely meant unkindly. As one woman in the video says, Berliners are 'anders freundlich' – friendly in a different way, just not at first sight. Many Germans also see directness and honesty as a form of respect: saying what you think saves time and avoids misunderstandings."
+ }
+}
