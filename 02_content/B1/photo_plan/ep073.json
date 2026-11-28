@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "make happy"
+  },
+  {
+   "id": "v02",
+   "query": "mutual"
+  },
+  {
+   "id": "v03",
+   "query": "send"
+  },
+  {
+   "id": "v04",
+   "query": "friendship"
+  },
+  {
+   "id": "v05",
+   "query": "conversation"
+  },
+  {
+   "id": "v06",
+   "query": "relationship"
+  },
+  {
+   "id": "v07",
+   "query": "complement each other"
+  },
+  {
+   "id": "v08",
+   "query": "after"
+  },
+  {
+   "id": "v09",
+   "query": "philosophical"
+  },
+  {
+   "id": "v10",
+   "query": "fun-loving"
+  },
+  {
+   "id": "v11",
+   "query": "enjoy"
+  },
+  {
+   "id": "v12",
+   "query": "not to worry"
+  },
+  {
+   "id": "v13",
+   "query": "make sure"
+  },
+  {
+   "id": "v14",
+   "query": "unhappy"
+  },
+  {
+   "id": "v15",
+   "query": "spend time evening"
+  },
+  {
+   "id": "v16",
+   "query": "completely"
+  },
+  {
+   "id": "v17",
+   "query": "among ourselves/themselves"
+  },
+  {
+   "id": "v18",
+   "query": "grandchild"
+  },
+  {
+   "id": "v19",
+   "query": "material"
+  },
+  {
+   "id": "v20",
+   "query": "person opposite"
+  },
+  {
+   "id": "v21",
+   "query": "fast-moving"
+  },
+  {
+   "id": "v22",
+   "query": "sober"
+  },
+  {
+   "id": "v23",
+   "query": "gap"
+  },
+  {
+   "id": "v24",
+   "query": "opportunity"
+  },
+  {
+   "id": "v25",
+   "query": "concrete"
+  },
+  {
+   "id": "v26",
+   "query": "unhealthy"
+  },
+  {
+   "id": "v27",
+   "query": "go all out"
+  },
+  {
+   "id": "v28",
+   "query": "share"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends"
+  },
+  {
+   "index": 1,
+   "query": "A grandfather on the phone"
+  }
+ ],
+ "culture": "christmas family dinner"
+}

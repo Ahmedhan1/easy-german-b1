@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "thank"
+  },
+  {
+   "id": "v02",
+   "query": "ask for"
+  },
+  {
+   "id": "v03",
+   "query": "vote"
+  },
+  {
+   "id": "v04",
+   "query": "competition"
+  },
+  {
+   "id": "v05",
+   "query": "plan"
+  },
+  {
+   "id": "v06",
+   "query": "assemble"
+  },
+  {
+   "id": "v07",
+   "query": "manual"
+  },
+  {
+   "id": "v08",
+   "query": "untalented"
+  },
+  {
+   "id": "v09",
+   "query": "move"
+  },
+  {
+   "id": "v10",
+   "query": "separation"
+  },
+  {
+   "id": "v11",
+   "query": "due to"
+  },
+  {
+   "id": "v12",
+   "query": "shop window"
+  },
+  {
+   "id": "v13",
+   "query": "decorate work"
+  },
+  {
+   "id": "v14",
+   "query": "anniversary"
+  },
+  {
+   "id": "v15",
+   "query": "branch management"
+  },
+  {
+   "id": "v16",
+   "query": "promote work"
+  },
+  {
+   "id": "v17",
+   "query": "wonderful"
+  },
+  {
+   "id": "v18",
+   "query": "treat oneself evening"
+  },
+  {
+   "id": "v19",
+   "query": "as one's main job"
+  },
+  {
+   "id": "v20",
+   "query": "law"
+  },
+  {
+   "id": "v21",
+   "query": "private sector work"
+  },
+  {
+   "id": "v22",
+   "query": "prospective"
+  },
+  {
+   "id": "v23",
+   "query": "teach"
+  },
+  {
+   "id": "v24",
+   "query": "affordable money"
+  },
+  {
+   "id": "v25",
+   "query": "fall apart"
+  },
+  {
+   "id": "v26",
+   "query": "assemble"
+  },
+  {
+   "id": "v27",
+   "query": "financial means money"
+  },
+  {
+   "id": "v28",
+   "query": "vocational training"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends plan the day"
+  },
+  {
+   "index": 1,
+   "query": "A customer and a sales assistant"
+  }
+ ],
+ "culture": "comedy theatre audience"
+}

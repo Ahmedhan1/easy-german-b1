@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "road sign"
+  },
+  {
+   "id": "v02",
+   "query": "traffic light"
+  },
+  {
+   "id": "v03",
+   "query": "right of way"
+  },
+  {
+   "id": "v04",
+   "query": "arrow"
+  },
+  {
+   "id": "v05",
+   "query": "turn"
+  },
+  {
+   "id": "v06",
+   "query": "straight ahead"
+  },
+  {
+   "id": "v07",
+   "query": "no entry"
+  },
+  {
+   "id": "v08",
+   "query": "no stopping"
+  },
+  {
+   "id": "v09",
+   "query": "apply"
+  },
+  {
+   "id": "v10",
+   "query": "pavement"
+  },
+  {
+   "id": "v11",
+   "query": "exception"
+  },
+  {
+   "id": "v12",
+   "query": "load / to unload"
+  },
+  {
+   "id": "v13",
+   "query": "parking ticket"
+  },
+  {
+   "id": "v14",
+   "query": "residents' parking permit"
+  },
+  {
+   "id": "v15",
+   "query": "late-night corner shop"
+  },
+  {
+   "id": "v16",
+   "query": "one-way street"
+  },
+  {
+   "id": "v17",
+   "query": "exclamation mark"
+  },
+  {
+   "id": "v18",
+   "query": "warn of"
+  },
+  {
+   "id": "v19",
+   "query": "trip"
+  },
+  {
+   "id": "v20",
+   "query": "cobblestones"
+  },
+  {
+   "id": "v21",
+   "query": "dispose of"
+  },
+  {
+   "id": "v22",
+   "query": "residential area"
+  },
+  {
+   "id": "v23",
+   "query": "make noise"
+  },
+  {
+   "id": "v24",
+   "query": "residents' parking space"
+  },
+  {
+   "id": "v25",
+   "query": "overlook"
+  },
+  {
+   "id": "v26",
+   "query": "get stuck"
+  },
+  {
+   "id": "v27",
+   "query": "by the skin of one's teeth"
+  },
+  {
+   "id": "v28",
+   "query": "laugh one's head off"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A driving instructor and a learner"
+  },
+  {
+   "index": 1,
+   "query": "Two friends in a car"
+  }
+ ],
+ "culture": "traffic signs road"
+}

@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "like about"
+  },
+  {
+   "id": "v02",
+   "query": "surprise"
+  },
+  {
+   "id": "v03",
+   "query": "accent"
+  },
+  {
+   "id": "v04",
+   "query": "imitate"
+  },
+  {
+   "id": "v05",
+   "query": "try"
+  },
+  {
+   "id": "v06",
+   "query": "brand"
+  },
+  {
+   "id": "v07",
+   "query": "cliff"
+  },
+  {
+   "id": "v08",
+   "query": "come to mind"
+  },
+  {
+   "id": "v09",
+   "query": "pub"
+  },
+  {
+   "id": "v10",
+   "query": "tradition"
+  },
+  {
+   "id": "v11",
+   "query": "royal family"
+  },
+  {
+   "id": "v12",
+   "query": "honest"
+  },
+  {
+   "id": "v13",
+   "query": "impolite"
+  },
+  {
+   "id": "v14",
+   "query": "Scot"
+  },
+  {
+   "id": "v15",
+   "query": "grey"
+  },
+  {
+   "id": "v16",
+   "query": "expensive"
+  },
+  {
+   "id": "v17",
+   "query": "influence"
+  },
+  {
+   "id": "v18",
+   "query": "be aware"
+  },
+  {
+   "id": "v19",
+   "query": "get to know"
+  },
+  {
+   "id": "v20",
+   "query": "partly"
+  },
+  {
+   "id": "v21",
+   "query": "in terms of"
+  },
+  {
+   "id": "v22",
+   "query": "culture"
+  },
+  {
+   "id": "v23",
+   "query": "anything special"
+  },
+  {
+   "id": "v24",
+   "query": "that's true"
+  },
+  {
+   "id": "v25",
+   "query": "football"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends"
+  },
+  {
+   "index": 1,
+   "query": "A teacher asks"
+  }
+ ],
+ "culture": "london big ben"
+}

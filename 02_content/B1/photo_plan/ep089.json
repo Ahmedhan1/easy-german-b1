@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "art"
+  },
+  {
+   "id": "v02",
+   "query": "topic close to one's heart"
+  },
+  {
+   "id": "v03",
+   "query": "interpretation"
+  },
+  {
+   "id": "v04",
+   "query": "freedom"
+  },
+  {
+   "id": "v05",
+   "query": "define"
+  },
+  {
+   "id": "v06",
+   "query": "useful"
+  },
+  {
+   "id": "v07",
+   "query": "expression"
+  },
+  {
+   "id": "v08",
+   "query": "state"
+  },
+  {
+   "id": "v09",
+   "query": "show to advantage"
+  },
+  {
+   "id": "v10",
+   "query": "take pleasure in"
+  },
+  {
+   "id": "v11",
+   "query": "memory"
+  },
+  {
+   "id": "v12",
+   "query": "leave a trace"
+  },
+  {
+   "id": "v13",
+   "query": "create"
+  },
+  {
+   "id": "v14",
+   "query": "work of art"
+  },
+  {
+   "id": "v15",
+   "query": "distinction"
+  },
+  {
+   "id": "v16",
+   "query": "reject"
+  },
+  {
+   "id": "v17",
+   "query": "enrichment"
+  },
+  {
+   "id": "v18",
+   "query": "church-related"
+  },
+  {
+   "id": "v19",
+   "query": "not to be one's thing"
+  },
+  {
+   "id": "v20",
+   "query": "be well-versed in"
+  },
+  {
+   "id": "v21",
+   "query": "tome"
+  },
+  {
+   "id": "v22",
+   "query": "significant"
+  },
+  {
+   "id": "v23",
+   "query": "varied"
+  },
+  {
+   "id": "v24",
+   "query": "writer"
+  },
+  {
+   "id": "v25",
+   "query": "touching"
+  },
+  {
+   "id": "v26",
+   "query": "place to stay/spend time"
+  },
+  {
+   "id": "v27",
+   "query": "have to offer"
+  },
+  {
+   "id": "v28",
+   "query": "state"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends in front of a painting"
+  },
+  {
+   "index": 1,
+   "query": "A Berliner and an exchange student"
+  }
+ ],
+ "culture": "museum art gallery"
+}

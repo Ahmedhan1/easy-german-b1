@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "profession"
+  },
+  {
+   "id": "v02",
+   "query": "varied work"
+  },
+  {
+   "id": "v03",
+   "query": "flexible work"
+  },
+  {
+   "id": "v04",
+   "query": "singing teacher"
+  },
+  {
+   "id": "v05",
+   "query": "foreign trade"
+  },
+  {
+   "id": "v06",
+   "query": "retirement age"
+  },
+  {
+   "id": "v07",
+   "query": "passion"
+  },
+  {
+   "id": "v08",
+   "query": "everyday working life"
+  },
+  {
+   "id": "v09",
+   "query": "parental leave"
+  },
+  {
+   "id": "v10",
+   "query": "editorial"
+  },
+  {
+   "id": "v11",
+   "query": "convert"
+  },
+  {
+   "id": "v12",
+   "query": "challenge"
+  },
+  {
+   "id": "v13",
+   "query": "enjoy"
+  },
+  {
+   "id": "v14",
+   "query": "drill"
+  },
+  {
+   "id": "v15",
+   "query": "monotonous work"
+  },
+  {
+   "id": "v16",
+   "query": "interpreter"
+  },
+  {
+   "id": "v17",
+   "query": "court"
+  },
+  {
+   "id": "v18",
+   "query": "invention"
+  },
+  {
+   "id": "v19",
+   "query": "customer behaviour"
+  },
+  {
+   "id": "v20",
+   "query": "aim for work"
+  },
+  {
+   "id": "v21",
+   "query": "air freight"
+  },
+  {
+   "id": "v22",
+   "query": "needlework"
+  },
+  {
+   "id": "v23",
+   "query": "crochet / to knit / to sew"
+  },
+  {
+   "id": "v24",
+   "query": "tech-savvy"
+  },
+  {
+   "id": "v25",
+   "query": "hurt health"
+  },
+  {
+   "id": "v26",
+   "query": "shift"
+  },
+  {
+   "id": "v27",
+   "query": "nursery teacher"
+  },
+  {
+   "id": "v28",
+   "query": "values"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two people at a networking event"
+  },
+  {
+   "index": 1,
+   "query": "A granddaughter asks her grandfather"
+  }
+ ],
+ "culture": "parent baby father"
+}

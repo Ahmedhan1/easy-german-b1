@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "favourite place"
+  },
+  {
+   "id": "v02",
+   "query": "suddenly"
+  },
+  {
+   "id": "v03",
+   "query": "wonderful"
+  },
+  {
+   "id": "v04",
+   "query": "answer"
+  },
+  {
+   "id": "v05",
+   "query": "pleasant"
+  },
+  {
+   "id": "v06",
+   "query": "just right"
+  },
+  {
+   "id": "v07",
+   "query": "old town"
+  },
+  {
+   "id": "v08",
+   "query": "holiday destination"
+  },
+  {
+   "id": "v09",
+   "query": "can imagine  something"
+  },
+  {
+   "id": "v10",
+   "query": "not necessarily"
+  },
+  {
+   "id": "v11",
+   "query": "relevant"
+  },
+  {
+   "id": "v12",
+   "query": "orderly"
+  },
+  {
+   "id": "v13",
+   "query": "infrastructure"
+  },
+  {
+   "id": "v14",
+   "query": "area"
+  },
+  {
+   "id": "v15",
+   "query": "fascinate"
+  },
+  {
+   "id": "v16",
+   "query": "be crazy about"
+  },
+  {
+   "id": "v17",
+   "query": "extensive"
+  },
+  {
+   "id": "v18",
+   "query": "grow up"
+  },
+  {
+   "id": "v19",
+   "query": "coast"
+  },
+  {
+   "id": "v20",
+   "query": "landscape"
+  },
+  {
+   "id": "v21",
+   "query": "flair"
+  },
+  {
+   "id": "v22",
+   "query": "commit oneself"
+  },
+  {
+   "id": "v23",
+   "query": "main thing"
+  },
+  {
+   "id": "v24",
+   "query": "in a good mood"
+  },
+  {
+   "id": "v25",
+   "query": "through and through"
+  },
+  {
+   "id": "v26",
+   "query": "have ties with"
+  },
+  {
+   "id": "v27",
+   "query": "get around travel"
+  },
+  {
+   "id": "v28",
+   "query": "Mediterranean Sea"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends daydream"
+  },
+  {
+   "index": 1,
+   "query": "A customer looks for a destination"
+  }
+ ],
+ "culture": "bicycles parked city"
+}

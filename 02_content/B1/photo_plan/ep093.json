@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "saying"
+  },
+  {
+   "id": "v02",
+   "query": "sticker"
+  },
+  {
+   "id": "v03",
+   "query": "graffiti"
+  },
+  {
+   "id": "v04",
+   "query": "smoke-free"
+  },
+  {
+   "id": "v05",
+   "query": "stop"
+  },
+  {
+   "id": "v06",
+   "query": "support"
+  },
+  {
+   "id": "v07",
+   "query": "stop"
+  },
+  {
+   "id": "v08",
+   "query": "federal election"
+  },
+  {
+   "id": "v09",
+   "query": "party"
+  },
+  {
+   "id": "v10",
+   "query": "election advertising"
+  },
+  {
+   "id": "v11",
+   "query": "research"
+  },
+  {
+   "id": "v12",
+   "query": "put in one's two cents"
+  },
+  {
+   "id": "v13",
+   "query": "low-emission zone"
+  },
+  {
+   "id": "v14",
+   "query": "high-emission"
+  },
+  {
+   "id": "v15",
+   "query": "be over"
+  },
+  {
+   "id": "v16",
+   "query": "wisdom"
+  },
+  {
+   "id": "v17",
+   "query": "hands-on"
+  },
+  {
+   "id": "v18",
+   "query": "make a fool of oneself"
+  },
+  {
+   "id": "v19",
+   "query": "candidate for chancellor"
+  },
+  {
+   "id": "v20",
+   "query": "rival"
+  },
+  {
+   "id": "v21",
+   "query": "poster"
+  },
+  {
+   "id": "v22",
+   "query": "draw attention to"
+  },
+  {
+   "id": "v23",
+   "query": "inconsiderate"
+  },
+  {
+   "id": "v24",
+   "query": "fellow human being"
+  },
+  {
+   "id": "v25",
+   "query": "shoe shop"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two people waiting"
+  },
+  {
+   "index": 1,
+   "query": "Two friends on the way to work"
+  }
+ ],
+ "culture": "election posters street"
+}

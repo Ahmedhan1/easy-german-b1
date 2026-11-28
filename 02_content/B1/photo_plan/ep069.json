@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "community"
+  },
+  {
+   "id": "v02",
+   "query": "happy"
+  },
+  {
+   "id": "v03",
+   "query": "scooter"
+  },
+  {
+   "id": "v04",
+   "query": "embellish"
+  },
+  {
+   "id": "v05",
+   "query": "freedom"
+  },
+  {
+   "id": "v06",
+   "query": "birth"
+  },
+  {
+   "id": "v07",
+   "query": "remember"
+  },
+  {
+   "id": "v08",
+   "query": "finish line"
+  },
+  {
+   "id": "v09",
+   "query": "helicopter"
+  },
+  {
+   "id": "v10",
+   "query": "tear"
+  },
+  {
+   "id": "v11",
+   "query": "admission"
+  },
+  {
+   "id": "v12",
+   "query": "application process"
+  },
+  {
+   "id": "v13",
+   "query": "commitment"
+  },
+  {
+   "id": "v14",
+   "query": "be worth it"
+  },
+  {
+   "id": "v15",
+   "query": "be an option"
+  },
+  {
+   "id": "v16",
+   "query": "fulfil a wish"
+  },
+  {
+   "id": "v17",
+   "query": "owner"
+  },
+  {
+   "id": "v18",
+   "query": "be taken"
+  },
+  {
+   "id": "v19",
+   "query": "painful health"
+  },
+  {
+   "id": "v20",
+   "query": "go through"
+  },
+  {
+   "id": "v21",
+   "query": "be born family"
+  },
+  {
+   "id": "v22",
+   "query": "relieved"
+  },
+  {
+   "id": "v23",
+   "query": "pregnancy"
+  },
+  {
+   "id": "v24",
+   "query": "exhausting"
+  },
+  {
+   "id": "v25",
+   "query": "experience"
+  },
+  {
+   "id": "v26",
+   "query": "miracle"
+  },
+  {
+   "id": "v27",
+   "query": "orphanage"
+  },
+  {
+   "id": "v28",
+   "query": "open"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two colleagues talk"
+  },
+  {
+   "index": 1,
+   "query": "At a practice opening"
+  }
+ ],
+ "culture": "marathon runners city"
+}

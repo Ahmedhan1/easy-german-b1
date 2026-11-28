@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "choose"
+  },
+  {
+   "id": "v02",
+   "query": "post"
+  },
+  {
+   "id": "v03",
+   "query": "friends list"
+  },
+  {
+   "id": "v04",
+   "query": "share"
+  },
+  {
+   "id": "v05",
+   "query": "sort out"
+  },
+  {
+   "id": "v06",
+   "query": "embarrassing"
+  },
+  {
+   "id": "v07",
+   "query": "costume competition"
+  },
+  {
+   "id": "v08",
+   "query": "dress up evening"
+  },
+  {
+   "id": "v09",
+   "query": "put up"
+  },
+  {
+   "id": "v10",
+   "query": "take down"
+  },
+  {
+   "id": "v11",
+   "query": "active"
+  },
+  {
+   "id": "v12",
+   "query": "stock up on"
+  },
+  {
+   "id": "v13",
+   "query": "mainstream"
+  },
+  {
+   "id": "v14",
+   "query": "delete"
+  },
+  {
+   "id": "v15",
+   "query": "social media"
+  },
+  {
+   "id": "v16",
+   "query": "be able to join in the conversation"
+  },
+  {
+   "id": "v17",
+   "query": "instead of"
+  },
+  {
+   "id": "v18",
+   "query": "tendency"
+  },
+  {
+   "id": "v19",
+   "query": "notice"
+  },
+  {
+   "id": "v20",
+   "query": "report on"
+  },
+  {
+   "id": "v21",
+   "query": "coincidence"
+  },
+  {
+   "id": "v22",
+   "query": "improve / to make worse"
+  },
+  {
+   "id": "v23",
+   "query": "like"
+  },
+  {
+   "id": "v24",
+   "query": "generally"
+  },
+  {
+   "id": "v25",
+   "query": "personal"
+  },
+  {
+   "id": "v26",
+   "query": "terrible"
+  },
+  {
+   "id": "v27",
+   "query": "suggest"
+  },
+  {
+   "id": "v28",
+   "query": "network"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two students"
+  },
+  {
+   "index": 1,
+   "query": "A family at dinner"
+  }
+ ],
+ "culture": "social media smartphone"
+}

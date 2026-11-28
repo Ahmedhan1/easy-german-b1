@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "campus"
+  },
+  {
+   "id": "v02",
+   "query": "student life"
+  },
+  {
+   "id": "v03",
+   "query": "in the end"
+  },
+  {
+   "id": "v04",
+   "query": "learn more"
+  },
+  {
+   "id": "v05",
+   "query": "No pain"
+  },
+  {
+   "id": "v06",
+   "query": "self-study"
+  },
+  {
+   "id": "v07",
+   "query": "stick to something"
+  },
+  {
+   "id": "v08",
+   "query": "be difficult for someone"
+  },
+  {
+   "id": "v09",
+   "query": "make someone believe"
+  },
+  {
+   "id": "v10",
+   "query": "be on one's own"
+  },
+  {
+   "id": "v11",
+   "query": "instruction"
+  },
+  {
+   "id": "v12",
+   "query": "semester break"
+  },
+  {
+   "id": "v13",
+   "query": "divide up"
+  },
+  {
+   "id": "v14",
+   "query": "leeway"
+  },
+  {
+   "id": "v15",
+   "query": "university canteen"
+  },
+  {
+   "id": "v16",
+   "query": "side dish"
+  },
+  {
+   "id": "v17",
+   "query": "shandy"
+  },
+  {
+   "id": "v18",
+   "query": "hammock"
+  },
+  {
+   "id": "v19",
+   "query": "meeting point"
+  },
+  {
+   "id": "v20",
+   "query": "institution"
+  },
+  {
+   "id": "v21",
+   "query": "recover evening"
+  },
+  {
+   "id": "v22",
+   "query": "semester abroad"
+  },
+  {
+   "id": "v23",
+   "query": "exam period"
+  },
+  {
+   "id": "v24",
+   "query": "knuckle down"
+  },
+  {
+   "id": "v25",
+   "query": "business administration"
+  },
+  {
+   "id": "v26",
+   "query": "equal"
+  },
+  {
+   "id": "v27",
+   "query": "event"
+  },
+  {
+   "id": "v28",
+   "query": "end of the working day"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A first-year and an older student"
+  },
+  {
+   "index": 1,
+   "query": "Two students in a seminar"
+  }
+ ],
+ "culture": "university campus students"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "find out"
+  },
+  {
+   "id": "v02",
+   "query": "contact person"
+  },
+  {
+   "id": "v03",
+   "query": "swimming pool"
+  },
+  {
+   "id": "v04",
+   "query": "unique"
+  },
+  {
+   "id": "v05",
+   "query": "elsewhere"
+  },
+  {
+   "id": "v06",
+   "query": "open-minded"
+  },
+  {
+   "id": "v07",
+   "query": "do as one pleases"
+  },
+  {
+   "id": "v08",
+   "query": "constraint"
+  },
+  {
+   "id": "v09",
+   "query": "honest"
+  },
+  {
+   "id": "v10",
+   "query": "get"
+  },
+  {
+   "id": "v11",
+   "query": "dry"
+  },
+  {
+   "id": "v12",
+   "query": "be insured"
+  },
+  {
+   "id": "v13",
+   "query": "health insurance"
+  },
+  {
+   "id": "v14",
+   "query": "state"
+  },
+  {
+   "id": "v15",
+   "query": "go hungry"
+  },
+  {
+   "id": "v16",
+   "query": "social welfare"
+  },
+  {
+   "id": "v17",
+   "query": "social security"
+  },
+  {
+   "id": "v18",
+   "query": "dismiss work"
+  },
+  {
+   "id": "v19",
+   "query": "Bundesliga"
+  },
+  {
+   "id": "v20",
+   "query": "social system"
+  },
+  {
+   "id": "v21",
+   "query": "in need of improvement"
+  },
+  {
+   "id": "v22",
+   "query": "basically"
+  },
+  {
+   "id": "v23",
+   "query": "democracy"
+  },
+  {
+   "id": "v24",
+   "query": "capital city"
+  },
+  {
+   "id": "v25",
+   "query": "safe"
+  },
+  {
+   "id": "v26",
+   "query": "legal system"
+  },
+  {
+   "id": "v27",
+   "query": "stable"
+  },
+  {
+   "id": "v28",
+   "query": "lead a life"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A newcomer and an adviser"
+  },
+  {
+   "index": 1,
+   "query": "Two students"
+  }
+ ],
+ "culture": "hospital doctor patient"
+}

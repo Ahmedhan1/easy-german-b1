@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "workshop"
+  },
+  {
+   "id": "v02",
+   "query": "it is raining"
+  },
+  {
+   "id": "v03",
+   "query": "be situated"
+  },
+  {
+   "id": "v04",
+   "query": "take time off"
+  },
+  {
+   "id": "v05",
+   "query": "from out of town"
+  },
+  {
+   "id": "v06",
+   "query": "represent"
+  },
+  {
+   "id": "v07",
+   "query": "reasonably"
+  },
+  {
+   "id": "v08",
+   "query": "shopping centre"
+  },
+  {
+   "id": "v09",
+   "query": "boring"
+  },
+  {
+   "id": "v10",
+   "query": "come at the right time"
+  },
+  {
+   "id": "v11",
+   "query": "quite often"
+  },
+  {
+   "id": "v12",
+   "query": "three quarters of an hour"
+  },
+  {
+   "id": "v13",
+   "query": "away"
+  },
+  {
+   "id": "v14",
+   "query": "field trip"
+  },
+  {
+   "id": "v15",
+   "query": "lecture"
+  },
+  {
+   "id": "v16",
+   "query": "spontaneous"
+  },
+  {
+   "id": "v17",
+   "query": "looking for"
+  },
+  {
+   "id": "v18",
+   "query": "teaching"
+  },
+  {
+   "id": "v19",
+   "query": "cosy"
+  },
+  {
+   "id": "v20",
+   "query": "leave"
+  },
+  {
+   "id": "v21",
+   "query": "pick up"
+  },
+  {
+   "id": "v22",
+   "query": "stay the night"
+  },
+  {
+   "id": "v23",
+   "query": "mulled-wine stall"
+  },
+  {
+   "id": "v24",
+   "query": "related family"
+  },
+  {
+   "id": "v25",
+   "query": "religious"
+  },
+  {
+   "id": "v26",
+   "query": "Catholic / Protestant"
+  },
+  {
+   "id": "v27",
+   "query": "get lost"
+  },
+  {
+   "id": "v28",
+   "query": "make it"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Small talk at a mulled-wine stall"
+  },
+  {
+   "index": 1,
+   "query": "A tourist asks the way"
+  }
+ ],
+ "culture": "christmas market lights"
+}

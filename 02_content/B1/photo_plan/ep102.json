@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "wallet"
+  },
+  {
+   "id": "v02",
+   "query": "wallet"
+  },
+  {
+   "id": "v03",
+   "query": "leave behind"
+  },
+  {
+   "id": "v04",
+   "query": "last"
+  },
+  {
+   "id": "v05",
+   "query": "search"
+  },
+  {
+   "id": "v06",
+   "query": " block a card"
+  },
+  {
+   "id": "v07",
+   "query": "take measures"
+  },
+  {
+   "id": "v08",
+   "query": "few words"
+  },
+  {
+   "id": "v09",
+   "query": "get back"
+  },
+  {
+   "id": "v10",
+   "query": "go round"
+  },
+  {
+   "id": "v11",
+   "query": "pray"
+  },
+  {
+   "id": "v12",
+   "query": "take care of"
+  },
+  {
+   "id": "v13",
+   "query": "steal"
+  },
+  {
+   "id": "v14",
+   "query": "rob"
+  },
+  {
+   "id": "v15",
+   "query": "report"
+  },
+  {
+   "id": "v16",
+   "query": "file a police report"
+  },
+  {
+   "id": "v17",
+   "query": "steal"
+  },
+  {
+   "id": "v18",
+   "query": "ID card"
+  },
+  {
+   "id": "v19",
+   "query": "money"
+  },
+  {
+   "id": "v20",
+   "query": "lost-property office"
+  },
+  {
+   "id": "v21",
+   "query": "steal"
+  },
+  {
+   "id": "v22",
+   "query": "throw away"
+  },
+  {
+   "id": "v23",
+   "query": "hand in"
+  },
+  {
+   "id": "v24",
+   "query": "lock in"
+  },
+  {
+   "id": "v25",
+   "query": "theft"
+  },
+  {
+   "id": "v26",
+   "query": "be lucky"
+  },
+  {
+   "id": "v27",
+   "query": "by chance"
+  },
+  {
+   "id": "v28",
+   "query": "leave  in"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "You report a theft"
+  },
+  {
+   "index": 1,
+   "query": "You ask about a bag"
+  }
+ ],
+ "culture": "lost wallet street"
+}

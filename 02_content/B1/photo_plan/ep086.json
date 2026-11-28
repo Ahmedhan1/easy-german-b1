@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "address with 'du'"
+  },
+  {
+   "id": "v02",
+   "query": "address with 'Sie'"
+  },
+  {
+   "id": "v03",
+   "query": "form of address"
+  },
+  {
+   "id": "v04",
+   "query": "maintain respect"
+  },
+  {
+   "id": "v05",
+   "query": "be familiar/close with"
+  },
+  {
+   "id": "v06",
+   "query": "offer"
+  },
+  {
+   "id": "v07",
+   "query": "usual"
+  },
+  {
+   "id": "v08",
+   "query": "respect"
+  },
+  {
+   "id": "v09",
+   "query": "clumsy"
+  },
+  {
+   "id": "v10",
+   "query": "polite form"
+  },
+  {
+   "id": "v11",
+   "query": "respectful"
+  },
+  {
+   "id": "v12",
+   "query": "take offence"
+  },
+  {
+   "id": "v13",
+   "query": "formal"
+  },
+  {
+   "id": "v14",
+   "query": "civil servant"
+  },
+  {
+   "id": "v15",
+   "query": "bring up family"
+  },
+  {
+   "id": "v16",
+   "query": "authority figure"
+  },
+  {
+   "id": "v17",
+   "query": "put up a wall"
+  },
+  {
+   "id": "v18",
+   "query": "classmate"
+  },
+  {
+   "id": "v19",
+   "query": "embarrassing"
+  },
+  {
+   "id": "v20",
+   "query": "curry favour"
+  },
+  {
+   "id": "v21",
+   "query": "respond to"
+  },
+  {
+   "id": "v22",
+   "query": "distance"
+  },
+  {
+   "id": "v23",
+   "query": "shy"
+  },
+  {
+   "id": "v24",
+   "query": "unpleasant"
+  },
+  {
+   "id": "v25",
+   "query": "address"
+  },
+  {
+   "id": "v26",
+   "query": "upper school"
+  },
+  {
+   "id": "v27",
+   "query": "handle"
+  },
+  {
+   "id": "v28",
+   "query": "class"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the office"
+  },
+  {
+   "index": 1,
+   "query": "A student at the doctors"
+  }
+ ],
+ "culture": "business handshake meeting"
+}

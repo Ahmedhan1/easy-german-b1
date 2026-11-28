@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "reservation"
+  },
+  {
+   "id": "v02",
+   "query": "stay"
+  },
+  {
+   "id": "v03",
+   "query": "need"
+  },
+  {
+   "id": "v04",
+   "query": "ground floor"
+  },
+  {
+   "id": "v05",
+   "query": "double room"
+  },
+  {
+   "id": "v06",
+   "query": "taste"
+  },
+  {
+   "id": "v07",
+   "query": "follow"
+  },
+  {
+   "id": "v08",
+   "query": "aperitif"
+  },
+  {
+   "id": "v09",
+   "query": "menu"
+  },
+  {
+   "id": "v10",
+   "query": "prefer"
+  },
+  {
+   "id": "v11",
+   "query": "dry / sweet"
+  },
+  {
+   "id": "v12",
+   "query": "accept"
+  },
+  {
+   "id": "v13",
+   "query": "split the bill"
+  },
+  {
+   "id": "v14",
+   "query": "cutlery"
+  },
+  {
+   "id": "v15",
+   "query": "knife / fork"
+  },
+  {
+   "id": "v16",
+   "query": "crockery"
+  },
+  {
+   "id": "v17",
+   "query": "napkin"
+  },
+  {
+   "id": "v18",
+   "query": "three-course meal"
+  },
+  {
+   "id": "v19",
+   "query": "change"
+  },
+  {
+   "id": "v20",
+   "query": "starter"
+  },
+  {
+   "id": "v21",
+   "query": "well done / medium"
+  },
+  {
+   "id": "v22",
+   "query": "main course"
+  },
+  {
+   "id": "v23",
+   "query": "sparkling wine"
+  },
+  {
+   "id": "v24",
+   "query": "carbonation"
+  },
+  {
+   "id": "v25",
+   "query": "vintage"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A guest checks in"
+  },
+  {
+   "index": 1,
+   "query": "A couple orders and pays"
+  }
+ ],
+ "culture": "hotel reception"
+}

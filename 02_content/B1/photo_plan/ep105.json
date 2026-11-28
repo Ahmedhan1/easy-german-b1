@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "tip"
+  },
+  {
+   "id": "v02",
+   "query": "request"
+  },
+  {
+   "id": "v03",
+   "query": "observe"
+  },
+  {
+   "id": "v04",
+   "query": "serve"
+  },
+  {
+   "id": "v05",
+   "query": "service"
+  },
+  {
+   "id": "v06",
+   "query": "if in doubt"
+  },
+  {
+   "id": "v07",
+   "query": "restaurant and catering trade"
+  },
+  {
+   "id": "v08",
+   "query": "wrongly"
+  },
+  {
+   "id": "v09",
+   "query": "perform work"
+  },
+  {
+   "id": "v10",
+   "query": "waiter"
+  },
+  {
+   "id": "v11",
+   "query": "unpleasant"
+  },
+  {
+   "id": "v12",
+   "query": "founder"
+  },
+  {
+   "id": "v13",
+   "query": "depending on"
+  },
+  {
+   "id": "v14",
+   "query": "round up money"
+  },
+  {
+   "id": "v15",
+   "query": "depend on"
+  },
+  {
+   "id": "v16",
+   "query": "amount to money"
+  },
+  {
+   "id": "v17",
+   "query": "usually"
+  },
+  {
+   "id": "v18",
+   "query": "satisfaction"
+  },
+  {
+   "id": "v19",
+   "query": "justify oneself"
+  },
+  {
+   "id": "v20",
+   "query": "amount"
+  },
+  {
+   "id": "v21",
+   "query": "signal"
+  },
+  {
+   "id": "v22",
+   "query": "including"
+  },
+  {
+   "id": "v23",
+   "query": "by mistake"
+  },
+  {
+   "id": "v24",
+   "query": "deliberately"
+  },
+  {
+   "id": "v25",
+   "query": "decency"
+  },
+  {
+   "id": "v26",
+   "query": "be proper"
+  },
+  {
+   "id": "v27",
+   "query": "complain about"
+  },
+  {
+   "id": "v28",
+   "query": "wage"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Paying cash"
+  },
+  {
+   "index": 1,
+   "query": "Paying by card"
+  }
+ ],
+ "culture": "waiter restaurant bill"
+}

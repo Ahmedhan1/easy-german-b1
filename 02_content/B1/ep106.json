@@ -1,0 +1,2044 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 106,
+ "video_id": "zXYnnXnqtQE",
+ "video_title": "How Germans get around | Easy German 269",
+ "duration_s": 596,
+ "title_de": "Wie bewegen sich Deutsche fort?",
+ "title_en": "How Germans get around",
+ "hook": "A viewer from the USA cycled 650 kilometres from Munich to Berlin and slept in the forest. That inspired today's question: how do people get around? Tram, U-Bahn, bike at minus ten degrees, hitchhiking in Poland and Namibia – and ride sharing to Munich.",
+ "study_time_min": 130,
+ "outcomes": [
+  {
+   "de": "Ich kann über Verkehrsmittel sprechen.",
+   "en": "I can talk about means of transport."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile von Verkehrsmitteln nennen.",
+   "en": "I can name pros and cons of transport."
+  },
+  {
+   "de": "Ich verwende mit, nach, zu richtig.",
+   "en": "I use mit, nach and zu correctly."
+  },
+  {
+   "de": "Ich drücke einen Zweck mit um … zu aus.",
+   "en": "I express purpose with um … zu."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "den Arbeitsweg beschreiben",
+   "Verkehrsmittel vergleichen",
+   "von einer Reise erzählen"
+  ],
+  "wortschatz": [
+   "Verkehr",
+   "Reisen",
+   "Fahrrad"
+  ],
+  "grammatik": [
+   "mit dem Bus, nach Berlin",
+   "um … zu",
+   "Superlativ"
+  ],
+  "aussprache": [
+   "ü und u: Straßenbahn, übernachten"
+  ],
+  "landeskunde": "Mitfahrgelegenheit, Fernbus und Deutschlandticket",
+  "film": "How Germans get around"
+ },
+ "meet_episode": {
+  "intro": "Cari welcomes Alex, a viewer from the USA who cycled from Munich to Berlin. Then she asks Berliners how they get around.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Alex",
+    "role": "guest"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Guest and street interviews.",
+  "before_watch": [
+   "How do you get to work or school?",
+   "What is your favourite means of transport?",
+   "Have you ever hitchhiked?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "How did Alex get to Berlin?",
+     "options": [
+      "By bike from Munich",
+      "By train",
+      "By plane"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the weather like?",
+     "options": [
+      "Cold – about five degrees",
+      "Hot",
+      "Rainy and warm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which transport is mentioned most?",
+     "options": [
+      "Bike and public transport",
+      "Horse",
+      "Boat"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where did Alex sleep?",
+     "options": [
+      "In the forest",
+      "In hotels",
+      "With friends"
+     ],
+     "answer": 0,
+     "t": 38
+    },
+    {
+     "q": "Why does one man prefer the car?",
+     "options": [
+      "You can go everywhere in every season",
+      "It's cheap",
+      "It's green"
+     ],
+     "answer": 0,
+     "t": 106
+    },
+    {
+     "q": "Where was hitchhiking supported by official bodies?",
+     "options": [
+      "In Poland",
+      "In Germany",
+      "In Italy"
+     ],
+     "answer": 0,
+     "t": 212
+    },
+    {
+     "q": "How fast did the driver go on the Autobahn?",
+     "options": [
+      "240 km/h",
+      "120 km/h",
+      "180 km/h"
+     ],
+     "answer": 0,
+     "t": 276
+    },
+    {
+     "q": "How long is the cyclist's ride to the Deutsche Oper?",
+     "options": [
+      "35 minutes",
+      "10 minutes",
+      "an hour"
+     ],
+     "answer": 0,
+     "t": 367
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, liebe Leute, willkommen zurück in Berlin! Wir haben heute einen besonderen Gast, nämlich unseren Zuschauer Alex aus den USA. Alex, wo kommst du her?"
+  },
+  {
+   "id": "s002",
+   "t": 11,
+   "speaker": "Alex",
+   "text": "Ich komme aus den USA."
+  },
+  {
+   "id": "s003",
+   "t": 13,
+   "speaker": "Cari",
+   "text": "Und wie bist du jetzt hierhergekommen, nach Berlin?"
+  },
+  {
+   "id": "s004",
+   "t": 17,
+   "speaker": "Alex",
+   "text": "Ich habe eine große Fahrradtour gemacht. Ich starte in München, und dann fahre ich nach Berlin.",
+   "flag": "unclear",
+   "note": "Learner German; ASR: 'ein großes fahrrad gemacht ich schaue in münchen'"
+  },
+  {
+   "id": "s005",
+   "t": 24,
+   "speaker": "Cari",
+   "text": "Und wie lange hat das gedauert?"
+  },
+  {
+   "id": "s006",
+   "t": 27,
+   "speaker": "Alex",
+   "text": "Zehn Tage, oder … ich habe vergessen."
+  },
+  {
+   "id": "s007",
+   "t": 30,
+   "speaker": "Cari",
+   "text": "Alex ist 650 Kilometer mit dem Fahrrad gefahren, von München nach Berlin. Und wo hast du übernachtet?"
+  },
+  {
+   "id": "s008",
+   "t": 38,
+   "speaker": "Alex",
+   "text": "Im Wald."
+  },
+  {
+   "id": "s009",
+   "t": 40,
+   "speaker": "Cari",
+   "text": "Gezeltet hat er dabei. Und das ist ganz schön krass, weil man muss wissen: Im Moment sind es in Berlin fünf Grad. Wir tragen schon Mützen und Handschuhe. Krasse Geschichte, Alex, danke schön!"
+  },
+  {
+   "id": "s010",
+   "t": 50,
+   "speaker": "Cari",
+   "text": "Und weil das so ein cooles Thema ist, haben wir gesagt: Heute fragen wir Menschen, wie sie sich in Deutschland fortbewegen. Fahren sie Fahrrad, fahren sie Bahn, fahren sie Bus, benutzen sie ein Auto? Das fragen wir jetzt die Menschen auf der Straße. Los geht's!"
+  },
+  {
+   "id": "s011",
+   "t": 72,
+   "speaker": "Cari",
+   "text": "Unser Thema ist Transportmittel. Wie kommst du zur Arbeit?"
+  },
+  {
+   "id": "s012",
+   "t": 75,
+   "speaker": "Person 1",
+   "text": "Zur Arbeit hier mit dem Bus oder mit der Straßenbahn."
+  },
+  {
+   "id": "s013",
+   "t": 79,
+   "speaker": "Cari",
+   "text": "Also du benutzt fast immer öffentliche Verkehrsmittel?"
+  },
+  {
+   "id": "s014",
+   "t": 84,
+   "speaker": "Person 1",
+   "text": "Ja."
+  },
+  {
+   "id": "s015",
+   "t": 92,
+   "speaker": "Cari",
+   "text": "Die Frage ist: Was ist dein Lieblingstransportmittel, und warum?"
+  },
+  {
+   "id": "s016",
+   "t": 98,
+   "speaker": "Person 2",
+   "text": "Die Bahn. Das geht schnell, holpert nicht, man kann nicht abstürzen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 106,
+   "speaker": "Person 3",
+   "text": "Ich würde sagen, das Auto. Weil man, wenn man es hat, eigentlich überall hinkommt, und zu jeder Jahreszeit. Fahrrad ist zum Beispiel im Winter schwierig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 132,
+   "speaker": "Cari",
+   "text": "Was für ein Fahrrad haben Sie?"
+  },
+  {
+   "id": "s019",
+   "t": 137,
+   "speaker": "Person 4",
+   "text": "Ich habe es auf eBay Kleinanzeigen gekauft, also ich weiß überhaupt nicht, woher das kommt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 145,
+   "speaker": "Person 5",
+   "text": "Gute Frage. Ich glaube, die Tram."
+  },
+  {
+   "id": "s021",
+   "t": 149,
+   "speaker": "Cari",
+   "text": "Und warum die Tram?"
+  },
+  {
+   "id": "s022",
+   "t": 154,
+   "speaker": "Person 5",
+   "text": "Weil sie mich schnell von A nach B bringt und ich kein Fahrrad besitze. Und die Tram ist trotzdem noch ein relativ grünes Fortbewegungsmittel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 166,
+   "speaker": "Person 6",
+   "text": "Also, mein Lieblingstransportmittel in der Stadt ist eigentlich zu Fuß laufen."
+  },
+  {
+   "id": "s024",
+   "t": 171,
+   "speaker": "Cari",
+   "text": "Zu Fuß?"
+  },
+  {
+   "id": "s025",
+   "t": 172,
+   "speaker": "Person 6",
+   "text": "Genau. Am liebsten laufe ich einfach, außer wenn ich schnell irgendwohin muss. Dann nehme ich die Bahn.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 183,
+   "speaker": "Cari",
+   "text": "Die Frage ist: Was ist dein Lieblingstransportmittel?"
+  },
+  {
+   "id": "s027",
+   "t": 187,
+   "speaker": "Person 7",
+   "text": "Ich würde sagen, die Berliner U-Bahn."
+  },
+  {
+   "id": "s028",
+   "t": 190,
+   "speaker": "Cari",
+   "text": "Und benutzt du ein Auto?"
+  },
+  {
+   "id": "s029",
+   "t": 192,
+   "speaker": "Person 7",
+   "text": "Ich habe auch kein Auto."
+  },
+  {
+   "id": "s030",
+   "t": 194,
+   "speaker": "Cari",
+   "text": "Und denkst du, das Verkehrsnetz in Berlin ist gut?"
+  },
+  {
+   "id": "s031",
+   "t": 198,
+   "speaker": "Person 7",
+   "text": "Ich finde es ziemlich gut. Aber manchmal gibt es einen Polizeieinsatz, und dann kommen natürlich Verspätungen. Aber sonst ist es im Allgemeinen sehr pünktlich und gut.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 208,
+   "speaker": "Cari",
+   "text": "Was ist das verrückteste Transportmittel, das du je benutzt hast?"
+  },
+  {
+   "id": "s033",
+   "t": 212,
+   "speaker": "Person 8",
+   "text": "Und zwar: In meiner Jugend in Polen war das Fahren per Anhalter sehr populär. Es wurde sogar von offiziellen Stellen unterstützt, und so sind ganz viele junge Leute in den Ferien per Anhalter gefahren. Und ich habe dann eine Tour auch mitgemacht, mit einem Rucksack und mit einem Schlafsack, und es war fantastisch. Es war ein richtiges Abenteuer."
+  },
+  {
+   "id": "s034",
+   "t": 238,
+   "speaker": "Person 8",
+   "text": "Weil in Deutschland ist das heutzutage einfach total ungewöhnlich, sich einfach an den Straßenrand zu stellen. Man fährt mit fremden Leuten, aber dann ist es vorher im Internet organisiert, als Mitfahrgelegenheit."
+  },
+  {
+   "id": "s035",
+   "t": 251,
+   "speaker": "Person 9",
+   "text": "Ich bin zum ersten Mal nach Namibia gekommen, und als wir dann ohne Auto waren, auf den Dörfern, macht man das auch. Und für mich war das total ungewöhnlich, und am Anfang fand ich das total krass, dass wir per Anhalter fahren, mit fremden Leuten. Aber nach einer Zeit habe ich das so oft gemacht und so viele nette Erfahrungen gemacht mit Leuten. Ich bin hinten mit 20 Leuten auf einem Pick-up gefahren. Eine wunderschöne Erfahrung für mich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 276,
+   "speaker": "Person 10",
+   "text": "Und ich bin auch einmal per Anhalter in Deutschland gefahren, und der junge Mann, der uns mitgenommen hat, ist dann 240 Kilometer pro Stunde gefahren. Und ich dachte: Nicht gut, nicht gut. Das sind die negativen Seiten der deutschen Autobahn.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s037",
+   "t": 296,
+   "speaker": "Cari",
+   "text": "Und wann benutzt ihr was?"
+  },
+  {
+   "id": "s038",
+   "t": 299,
+   "speaker": "Person 11",
+   "text": "Zur Schule zurzeit noch ein Motorrad, weil ich 16 bin. Und wenn es jetzt kalt wird, dann wieder mit der Straßenbahn.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 324,
+   "speaker": "Cari",
+   "text": "Was für ein Fahrzeug haben Sie?"
+  },
+  {
+   "id": "s040",
+   "t": 328,
+   "speaker": "Person 12",
+   "text": "Fahrrad. Ein Auto darf ich ja gar nicht. Kein eigenes. Ich benutze das von meiner Mama mit. Aber ich nutze das jetzt nicht so oft, nur wenn ich weitere Strecken habe.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 350,
+   "speaker": "Person 13",
+   "text": "Jeden Tag zur Arbeit mit meinem Fahrrad."
+  },
+  {
+   "id": "s042",
+   "t": 358,
+   "speaker": "Cari",
+   "text": "Wo arbeiten Sie?"
+  },
+  {
+   "id": "s043",
+   "t": 359,
+   "speaker": "Person 13",
+   "text": "An der Deutschen Oper."
+  },
+  {
+   "id": "s044",
+   "t": 363,
+   "speaker": "Cari",
+   "text": "Und wie weit ist der Weg?"
+  },
+  {
+   "id": "s045",
+   "t": 367,
+   "speaker": "Person 13",
+   "text": "Ich brauche 35 Minuten."
+  },
+  {
+   "id": "s046",
+   "t": 370,
+   "speaker": "Cari",
+   "text": "Und fahren Sie auch im Winter mit dem Fahrrad?"
+  },
+  {
+   "id": "s047",
+   "t": 373,
+   "speaker": "Person 13",
+   "text": "Ja, ja. Auch bei minus zehn Grad."
+  },
+  {
+   "id": "s048",
+   "t": 385,
+   "speaker": "Cari",
+   "text": "Oder hast du ein Fahrrad?"
+  },
+  {
+   "id": "s049",
+   "t": 387,
+   "speaker": "Person 14",
+   "text": "Nein, es ist leider abgefackelt. Also kein Fahrrad mehr für mich."
+  },
+  {
+   "id": "s050",
+   "t": 394,
+   "speaker": "Cari",
+   "text": "Hast du ein Lieblingsverkehrsmittel?"
+  },
+  {
+   "id": "s051",
+   "t": 398,
+   "speaker": "Person 15",
+   "text": "Mit der S-Bahn oder mit der Straßenbahn.",
+   "flag": "unclear",
+   "note": "ASR: 'eisbahn'"
+  },
+  {
+   "id": "s052",
+   "t": 401,
+   "speaker": "Cari",
+   "text": "Und wo kommst du ursprünglich her? Du sagst, aus Italien?"
+  },
+  {
+   "id": "s053",
+   "t": 405,
+   "speaker": "Person 15",
+   "text": "Genau."
+  },
+  {
+   "id": "s054",
+   "t": 409,
+   "speaker": "Cari",
+   "text": "Wie ist in Italien der öffentliche Nahverkehr anders als in Deutschland?"
+  },
+  {
+   "id": "s055",
+   "t": 413,
+   "speaker": "Person 15",
+   "text": "Na ja, da gibt es ganz kleine Dörfer, und die Busse kommen alle zwei Stunden oder jede Stunde."
+  },
+  {
+   "id": "s056",
+   "t": 420,
+   "speaker": "Cari",
+   "text": "Bei uns auf dem Dorf auch so."
+  },
+  {
+   "id": "s057",
+   "t": 423,
+   "speaker": "Person 15",
+   "text": "Genau. Und hier ist das anders, also alles sehr schnell."
+  },
+  {
+   "id": "s058",
+   "t": 430,
+   "speaker": "Person 16",
+   "text": "Also, ich fahre zur Arbeit mit dem Fahrrad und zum Sport mit dem Fahrrad. Wenn ich abends in der Bar arbeite, fahre ich mit dem Auto. Bei uns gibt's aber keine Bahn. Das muss man auch sagen: Wir haben keine Bahnen, und die Busse fahren nachts nicht. Also gibt es nur Auto oder Fahrrad oder Füße.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s059",
+   "t": 456,
+   "speaker": "Cari",
+   "text": "Und ist Fahrradfahren dein Hobby?"
+  },
+  {
+   "id": "s060",
+   "t": 459,
+   "speaker": "Person 16",
+   "text": "Ja, das ist mein Hobby. Also ich fahre sogar Downhill."
+  },
+  {
+   "id": "s061",
+   "t": 464,
+   "speaker": "Cari",
+   "text": "Fährst du auch lange Touren?"
+  },
+  {
+   "id": "s062",
+   "t": 466,
+   "speaker": "Person 16",
+   "text": "Manchmal. Aber wirklich eher abwärts orientiert.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s063",
+   "t": 470,
+   "speaker": "Cari",
+   "text": "Er kommt aus den USA und ist gerade von München nach Berlin gefahren. Würdest du das auch machen?"
+  },
+  {
+   "id": "s064",
+   "t": 481,
+   "speaker": "Person 16",
+   "text": "Ich kann es probieren, aber dann mit dem Rennrad.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s065",
+   "t": 485,
+   "speaker": "Cari",
+   "text": "Und wie ist das außerhalb von einer Stadt? Wie bewegt man sich? Zum Beispiel, wenn Sie jetzt von Berlin nach Hamburg fahren würden, was würden Sie dann nutzen?"
+  },
+  {
+   "id": "s066",
+   "t": 496,
+   "speaker": "Person 17",
+   "text": "Da bin ich mit einem Flixbus gefahren, oder mit dem Zug auch schon mal, oder mit BlaBlaCar. Genau, es gibt verschiedene Möglichkeiten.",
+   "flag": "unclear",
+   "note": "ASR: 'blah blah kam'"
+  },
+  {
+   "id": "s067",
+   "t": 514,
+   "speaker": "Person 18",
+   "text": "Wenn ich jetzt nach München muss, zum Studieren, fahre ich oft mit einer Mitfahrgelegenheit."
+  },
+  {
+   "id": "s068",
+   "t": 520,
+   "speaker": "Cari",
+   "text": "Was ist eine Mitfahrgelegenheit?"
+  },
+  {
+   "id": "s069",
+   "t": 521,
+   "speaker": "Person 18",
+   "text": "Da gibt es einen Fahrer, der sich auf einer Webseite registriert, und da können dann andere Leute mitfahren, die sich auch auf dieser Webseite registriert haben. Und man kann sich dann auch untereinander bewerten. Und genau, dann kann man sozusagen andere mitnehmen und ein Auto teilen, um ans selbe Ziel zu kommen.",
+   "flag": "unclear",
+   "note": "Question added from context"
+  },
+  {
+   "id": "s070",
+   "t": 540,
+   "speaker": "Cari",
+   "text": "Das war unser Video für diese Woche. Danke, Alex, dass du uns besucht hast!"
+  },
+  {
+   "id": "s071",
+   "t": 544,
+   "speaker": "Alex",
+   "text": "Ja, bitte schön."
+  },
+  {
+   "id": "s072",
+   "t": 551,
+   "speaker": "Cari",
+   "text": "Und wenn ihr auch mal eine Fahrradtour durch Deutschland machen möchtet, schreibt uns. Wir können euch mit Alex in Kontakt bringen, und er kann euch auf jeden Fall beraten."
+  },
+  {
+   "id": "s073",
+   "t": 582,
+   "speaker": "Cari",
+   "text": "Wir gehen jetzt rein, denn es ist sehr, sehr, sehr kalt geworden. Tschüss und bis nächste Woche!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 560,
+   "asr": "Membership exercises and subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (09:20–09:41) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews plus a guest (Alex, a learner who appears on camera). Captions partly garbled; unclear passages reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "unsere zuschauer alex … wer hier gerade einkommen",
+   "edited": "unseren Zuschauer Alex",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 17,
+   "asr": "ein großes fahrrad gemacht ich schaue in münchen",
+   "edited": "eine große Fahrradtour gemacht. Ich starte in München",
+   "reason": "Learner German; ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 47,
+   "asr": "alessia dankeschön bringen",
+   "edited": "Alex, danke schön",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 55,
+   "asr": "das fangen wir jetzt",
+   "edited": "Das fragen wir jetzt",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 80,
+   "asr": "jeden tag her benutzte auf dem fahrrad ja ich hab kein vater … eine rolle",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 123,
+   "asr": "otto",
+   "edited": "das Auto",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 129,
+   "asr": "fahrrad ist was war ein fahrer haben",
+   "edited": "Was für ein Fahrrad haben Sie?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 137,
+   "asr": "eigenen charakter",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 145,
+   "asr": "die trauben ist",
+   "edited": "die Tram",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 170,
+   "asr": "davon ab sb … monstern eigentlich nämlich die die bahn",
+   "edited": "außer wenn ich schnell irgendwohin muss. Dann nehme ich die Bahn.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 187,
+   "asr": "die berlin über",
+   "edited": "(omitted)",
+   "reason": "Repetition",
+   "confidence": "medium"
+  },
+  {
+   "t": 196,
+   "asr": "aber lässt polizeieinsatz gehen wir heute",
+   "edited": "Aber manchmal gibt es einen Polizeieinsatz",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 220,
+   "asr": "per anhalter gefallen",
+   "edited": "per Anhalter gefahren",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 236,
+   "asr": "das total teil weil",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 306,
+   "asr": "zog wieder … schon ist er nicht auch rolle nun da haben sie einfach ein nein warum einfach einfacher mit plattem reifen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 322,
+   "asr": "was für ein fahrer",
+   "edited": "Was für ein Fahrzeug",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 340,
+   "asr": "die jeweilige autor ich nutze ist auch in meine mama ereignet",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 357,
+   "asr": "nach ersatz um",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 370,
+   "asr": "mit dem verraten",
+   "edited": "mit dem Fahrrad",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 377,
+   "asr": "und haben sie einfach ob es nicht ein",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 393,
+   "asr": "lieblings transport & verkehr mit dem",
+   "edited": "Lieblingsverkehrsmittel",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 402,
+   "asr": "wusste also keine u-bahn und so hängen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 444,
+   "asr": "die busse höheren umsätze aus",
+   "edited": "die Busse fahren nachts nicht",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 474,
+   "asr": "fahrers ist das auch machen",
+   "edited": "Würdest du das auch machen?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 503,
+   "asr": "das nicht die option also ich hoffe dass es klappt lag also etwas total autos mehr wird finde ich ganz kurz",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 519,
+   "asr": "mit plakat",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 543,
+   "asr": "danke für ausgleich und eines tages wieder mal kennen zusammen und ein großer faktor das wäre auch mein traum",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Fahrradtour",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Fahrradtouren",
+   "en": "bike tour",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "Ich habe eine große Fahrradtour gemacht.",
+    "t": 17
+   },
+   "example_new": "Wir machen eine Fahrradtour an der Elbe."
+  },
+  {
+   "id": "v02",
+   "de": "übernachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to stay the night",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Und wo hast du übernachtet?",
+    "t": 30
+   },
+   "example_new": "Wir übernachten in einer Jugendherberge.",
+   "forms": "übernachtet – hat übernachtet"
+  },
+  {
+   "id": "v03",
+   "de": "zelten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to camp (in a tent)",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Gezeltet hat er dabei.",
+    "t": 40
+   },
+   "example_new": "Im Sommer zelten wir am See.",
+   "forms": "zeltet – hat gezeltet",
+   "note": "das Zelt"
+  },
+  {
+   "id": "v04",
+   "de": "sich fortbewegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to get around, to move",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "wie sie sich in Deutschland fortbewegen",
+    "t": 50
+   },
+   "example_new": "In der Stadt bewege ich mich mit dem Rad fort.",
+   "forms": "bewegt sich fort – hat sich fortbewegt",
+   "note": "das Fortbewegungsmittel"
+  },
+  {
+   "id": "v05",
+   "de": "Transportmittel",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Transportmittel",
+   "en": "means of transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Unser Thema ist Transportmittel.",
+    "t": 72
+   },
+   "example_new": "Das Fahrrad ist mein liebstes Transportmittel.",
+   "note": "also: das Verkehrsmittel"
+  },
+  {
+   "id": "v06",
+   "de": "öffentliche Verkehrsmittel",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "public transport",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Also du benutzt fast immer öffentliche Verkehrsmittel?",
+    "t": 79
+   },
+   "example_new": "In Berlin fahre ich nur mit öffentlichen Verkehrsmitteln.",
+   "note": "die Öffis (ugs.)"
+  },
+  {
+   "id": "v07",
+   "de": "Straßenbahn",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Straßenbahnen",
+   "en": "tram",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "mit dem Bus oder mit der Straßenbahn",
+    "t": 75
+   },
+   "example_new": "Die Straßenbahn kommt alle zehn Minuten.",
+   "note": "also: die Tram"
+  },
+  {
+   "id": "v08",
+   "de": "holpern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to jolt, to bump",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Das geht schnell, holpert nicht",
+    "t": 98
+   },
+   "example_new": "Der Bus holpert über die Straße.",
+   "forms": "holpert – hat/ist geholpert"
+  },
+  {
+   "id": "v09",
+   "de": "abstürzen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to crash (fall)",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "man kann nicht abstürzen",
+    "t": 98
+   },
+   "example_new": "Das Flugzeug ist abgestürzt.",
+   "forms": "stürzt ab – ist abgestürzt"
+  },
+  {
+   "id": "v10",
+   "de": "Jahreszeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Jahreszeiten",
+   "en": "season",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "und zu jeder Jahreszeit",
+    "t": 106
+   },
+   "example_new": "Meine liebste Jahreszeit ist der Herbst."
+  },
+  {
+   "id": "v11",
+   "de": "besitzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to own",
+   "level": "core",
+   "group": "Besitz",
+   "example_video": {
+    "text": "und ich kein Fahrrad besitze",
+    "t": 154
+   },
+   "example_new": "Wir besitzen kein Auto.",
+   "forms": "besitzt – besaß – hat besessen"
+  },
+  {
+   "id": "v12",
+   "de": "zu Fuß",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "on foot",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "ist eigentlich zu Fuß laufen",
+    "t": 166
+   },
+   "example_new": "Ich gehe zu Fuß zur Arbeit."
+  },
+  {
+   "id": "v13",
+   "de": "Verkehrsnetz",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Verkehrsnetze",
+   "en": "transport network",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "das Verkehrsnetz in Berlin ist gut",
+    "t": 194
+   },
+   "example_new": "Das Verkehrsnetz in Wien ist sehr dicht."
+  },
+  {
+   "id": "v14",
+   "de": "Verspätung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Verspätungen",
+   "en": "delay",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "und dann kommen natürlich Verspätungen",
+    "t": 198
+   },
+   "example_new": "Der Zug hat 20 Minuten Verspätung.",
+   "note": "sich verspäten"
+  },
+  {
+   "id": "v15",
+   "de": "per Anhalter fahren",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to hitchhike",
+   "level": "expression",
+   "group": "Reisen",
+   "example_video": {
+    "text": "In meiner Jugend in Polen war das Fahren per Anhalter sehr populär.",
+    "t": 212
+   },
+   "example_new": "Früher sind viele Studenten per Anhalter gefahren.",
+   "note": "trampen (ugs.)"
+  },
+  {
+   "id": "v16",
+   "de": "Abenteuer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Abenteuer",
+   "en": "adventure",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Es war ein richtiges Abenteuer.",
+    "t": 212
+   },
+   "example_new": "Die Reise war ein großes Abenteuer."
+  },
+  {
+   "id": "v17",
+   "de": "Straßenrand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Straßenränder",
+   "en": "roadside",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "sich einfach an den Straßenrand zu stellen",
+    "t": 238
+   },
+   "example_new": "Das Auto parkt am Straßenrand."
+  },
+  {
+   "id": "v18",
+   "de": "Mitfahrgelegenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mitfahrgelegenheiten",
+   "en": "ride share, lift",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "fahre ich oft mit einer Mitfahrgelegenheit",
+    "t": 514
+   },
+   "example_new": "Ich suche eine Mitfahrgelegenheit nach Hamburg."
+  },
+  {
+   "id": "v19",
+   "de": "jemanden mitnehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to give someone a lift",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "der junge Mann, der uns mitgenommen hat",
+    "t": 276
+   },
+   "example_new": "Kannst du mich zum Bahnhof mitnehmen?",
+   "forms": "nimmt mit – hat mitgenommen"
+  },
+  {
+   "id": "v20",
+   "de": "Strecke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Strecken",
+   "en": "distance, route",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "nur wenn ich weitere Strecken habe",
+    "t": 328
+   },
+   "example_new": "Die Strecke ist 650 Kilometer lang."
+  },
+  {
+   "id": "v21",
+   "de": "abfackeln",
+   "pos": "Verb, trennbar, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to burn down, to set fire to",
+   "level": "extra",
+   "group": "Kriminalität",
+   "example_video": {
+    "text": "Nein, es ist leider abgefackelt.",
+    "t": 387
+   },
+   "example_new": "Jemand hat das Auto abgefackelt.",
+   "forms": "fackelt ab – hat abgefackelt"
+  },
+  {
+   "id": "v22",
+   "de": "ursprünglich",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "originally",
+   "level": "core",
+   "group": "Herkunft",
+   "example_video": {
+    "text": "Und wo kommst du ursprünglich her?",
+    "t": 401
+   },
+   "example_new": "Ursprünglich komme ich aus Italien."
+  },
+  {
+   "id": "v23",
+   "de": "Nahverkehr",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "local (public) transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Wie ist in Italien der öffentliche Nahverkehr anders als in Deutschland?",
+    "t": 409
+   },
+   "example_new": "Der Nahverkehr auf dem Land ist schlecht.",
+   "note": "Gegenteil: der Fernverkehr"
+  },
+  {
+   "id": "v24",
+   "de": "Rennrad",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Rennräder",
+   "en": "racing bike, road bike",
+   "level": "core",
+   "group": "Fahrrad",
+   "example_video": {
+    "text": "aber dann mit dem Rennrad",
+    "t": 481
+   },
+   "example_new": "Mit dem Rennrad fährt sie 100 Kilometer."
+  },
+  {
+   "id": "v25",
+   "de": "sich registrieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to register",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "der sich auf einer Webseite registriert",
+    "t": 521
+   },
+   "example_new": "Registrieren Sie sich bitte online.",
+   "forms": "registriert sich – hat sich registriert"
+  },
+  {
+   "id": "v26",
+   "de": "bewerten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to rate, to review",
+   "level": "core",
+   "group": "Internet",
+   "example_video": {
+    "text": "Und man kann sich dann auch untereinander bewerten.",
+    "t": 521
+   },
+   "example_new": "Ich bewerte den Fahrer mit fünf Sternen.",
+   "forms": "bewertet – hat bewertet",
+   "note": "die Bewertung"
+  },
+  {
+   "id": "v27",
+   "de": "teilen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to share",
+   "level": "core",
+   "group": "Besitz",
+   "example_video": {
+    "text": "und ein Auto teilen, um ans selbe Ziel zu kommen",
+    "t": 521
+   },
+   "example_new": "Wir teilen uns eine Wohnung.",
+   "forms": "teilt – hat geteilt",
+   "note": "das Carsharing"
+  },
+  {
+   "id": "v28",
+   "de": "beraten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to advise",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "und er kann euch auf jeden Fall beraten",
+    "t": 551
+   },
+   "example_new": "Die Verkäuferin hat mich gut beraten.",
+   "forms": "berät – beriet – hat beraten"
+  }
+ ],
+ "vocab_map": {
+  "title": "Unterwegs",
+  "groups": [
+   {
+    "label": "Verkehrsmittel",
+    "items": [
+     "das Transportmittel",
+     "öffentliche Verkehrsmittel",
+     "die Straßenbahn",
+     "das Rennrad",
+     "die Fahrradtour",
+     "zu Fuß",
+     "die Mitfahrgelegenheit"
+    ]
+   },
+   {
+    "label": "Verkehr",
+    "items": [
+     "sich fortbewegen",
+     "das Verkehrsnetz",
+     "der Nahverkehr",
+     "die Verspätung",
+     "die Strecke",
+     "der Straßenrand",
+     "holpern",
+     "abstürzen",
+     "jemanden mitnehmen"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "übernachten",
+     "zelten",
+     "per Anhalter fahren",
+     "das Abenteuer",
+     "die Jahreszeit",
+     "ursprünglich"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "besitzen",
+     "teilen",
+     "abfackeln",
+     "sich registrieren",
+     "bewerten",
+     "beraten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Wohin? Wo? Woher? – nach, zu, in, aus, von",
+   "title_en": "Getting around: mit dem Bus, nach Berlin, zur Arbeit",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 22)",
+   "explanation": "For directions (wohin?) use nach + cities/countries without article (nach Köln, nach Polen, nach Hause), zu + people/places/buildings (zum Bahnhof, zum Hotel, zu Freunden) and in + Akk. for countries with an article and closed spaces (in die Schweiz, in einen Zug). For places (wo?) use in + Dat., bei + people, zu Hause. For origin (woher?) use aus (aus Freiburg, aus dem Studium) or von (von hier, von Paris nach …). Means of transport: mit + dative (mit dem Bus, mit der Bahn), but zu Fuß. Destinations: nach (cities, countries), zu (people, places), in (+ Akk.).",
+   "table": {
+    "head": [
+     "Frage",
+     "Präposition",
+     "Beispiele aus dem Video"
+    ],
+    "rows": [
+     [
+      "Wohin?",
+      "nach (Stadt/Land), nach Hause",
+      "nach Köln, nach Polen, nach Hause"
+     ],
+     [
+      "Wohin?",
+      "zu + Dat. (Person/Gebäude)",
+      "zum Bahnhof, zum Hotel"
+     ],
+     [
+      "Wohin?",
+      "in + Akk.",
+      "in einen Zug einsteigen, ins Lappland"
+     ],
+     [
+      "Wo?",
+      "in + Dat., bei, zu Hause",
+      "im Zug, im Restaurant, bei einem Bruder"
+     ],
+     [
+      "Woher?",
+      "aus / von",
+      "aus Freiburg, aus Bochum, von Paris"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich fahre mit dem Bus zur Arbeit.",
+    "Wir fahren nach Hamburg.",
+    "Ich gehe zu Fuß in die Stadt."
+   ],
+   "pitfall": "nach Hause = (going) home; zu Hause = (being) at home. And: in die Schweiz / in die Türkei (countries with article) – not *nach die Schweiz*.",
+   "quick_check": [
+    {
+     "q": "Ich fahre ___ Köln.",
+     "a": "nach"
+    },
+    {
+     "q": "Wir gehen jetzt ___ Hotel. (zu + dem)",
+     "a": "zum"
+    },
+    {
+     "q": "Er kommt gerade ___ Bochum.",
+     "a": "aus"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Und wie bist du jetzt hierhergekommen, nach Berlin?",
+     "t": 13
+    },
+    {
+     "text": "Wie kommst du zur Arbeit?",
+     "t": 72
+    },
+    {
+     "text": "Wenn ich jetzt nach München muss, zum Studieren",
+     "t": 514
+    }
+   ]
+  },
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Purpose: um … zu",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? um … zu + infinitive expresses a purpose when the subject is the same.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich fahre Rad, um fit zu bleiben.",
+    "Er nimmt die Bahn, um Geld zu sparen.",
+    "Wir stehen früh auf, um den Zug zu erreichen."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "und ein Auto teilen, um ans selbe Ziel zu kommen",
+     "t": 521
+    }
+   ]
+  },
+  {
+   "title_de": "Superlativ vor dem Nomen: mein größter Wunsch",
+   "title_en": "Superlative: das verrückteste, am liebsten",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "The superlative before a noun has the form -(e)st- + adjective ending: der größte Wunsch, die schönste Zeit, das beste Video. After mein/dein/kein (no ending on the article in the nominative masculine/neuter) the adjective shows the gender: mein größter Wunsch, mein liebstes Buch. On its own after sein, use am …-sten: Dieser Wunsch ist am größten. Attributive: der/die/das -ste (das verrückteste Transportmittel). Adverb: am -sten (am liebsten).",
+   "table": {
+    "head": [
+     "Artikel",
+     "maskulin (der Wunsch)",
+     "feminin (die Zeit)",
+     "neutral (das Video)"
+    ],
+    "rows": [
+     [
+      "der/die/das",
+      "der größte Wunsch",
+      "die schönste Zeit",
+      "das beste Video"
+     ],
+     [
+      "mein/meine/mein",
+      "mein größter Wunsch",
+      "meine schönste Zeit",
+      "mein bestes Video"
+     ],
+     [
+      "prädikativ",
+      "am größten",
+      "am schönsten",
+      "am besten"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das schnellste Verkehrsmittel ist das Flugzeug.",
+    "Am liebsten fahre ich Rad.",
+    "Das war die schönste Reise meines Lebens."
+   ],
+   "pitfall": "Irregular forms: gut → der/die/das beste, am besten; viel → am meisten; gern → am liebsten. And groß → größte (no -e- before -st).",
+   "quick_check": [
+    {
+     "q": "Was ist dein ___ Wunsch? (groß, Superlativ)",
+     "a": "größter"
+    },
+    {
+     "q": "Das ist das ___ Restaurant der Stadt. (gut)",
+     "a": "beste"
+    },
+    {
+     "q": "Am ___ trinke ich Tee. (gern)",
+     "a": "liebsten"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Was ist das verrückteste Transportmittel, das du je benutzt hast?",
+     "t": 208
+    },
+    {
+     "text": "Am liebsten laufe ich einfach",
+     "t": 172
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u: Straßenbahn, übernachten",
+  "explanation": "ü is an i with rounded lips: say 'i' and round your lips without moving your tongue. Long ü [yː] in 'über', 'Bühne'; short ü [ʏ] in 'München', 'Rückfahrt'. Compare u [uː] in 'Zug', 'Fuß' – the tongue is at the back.",
+  "items": [
+   {
+    "de": "übernachten",
+    "note": "long ü"
+   },
+   {
+    "de": "München",
+    "note": "short ü"
+   },
+   {
+    "de": "zu Fuß",
+    "note": "long u"
+   },
+   {
+    "de": "Rückfahrt – Ruckeln",
+    "note": "ü vs. u"
+   }
+  ],
+  "task": "Sagen Sie laut: „Ich fahre über München zurück und übernachte im Zelt.“"
+ },
+ "real_life": [
+  {
+   "title": "Eine Mitfahrgelegenheit buchen",
+   "context": "Am Telefon mit dem Fahrer. / Calling the driver.",
+   "lines": [
+    {
+     "speaker": "Sie",
+     "text": "Hallo, ich habe Ihr Angebot gesehen. Fahren Sie am Freitag nach Hamburg?"
+    },
+    {
+     "speaker": "Fahrer",
+     "text": "Ja, um neun Uhr ab Berlin Südkreuz. Ein Platz ist noch frei."
+    },
+    {
+     "speaker": "Sie",
+     "text": "Super. Was kostet die Fahrt?"
+    },
+    {
+     "speaker": "Fahrer",
+     "text": "15 Euro. Haben Sie viel Gepäck?"
+    },
+    {
+     "speaker": "Sie",
+     "text": "Nur einen Rucksack. Können Sie mich am Bahnhof mitnehmen?"
+    },
+    {
+     "speaker": "Fahrer",
+     "text": "Klar, bis Freitag!"
+    }
+   ]
+  },
+  {
+   "title": "Der Arbeitsweg",
+   "context": "Kolleginnen in der Pause. / Colleagues on a break.",
+   "lines": [
+    {
+     "speaker": "Jana",
+     "text": "Wie kommst du eigentlich zur Arbeit?"
+    },
+    {
+     "speaker": "Mehmet",
+     "text": "Mit dem Fahrrad, auch im Winter. Ich brauche 25 Minuten."
+    },
+    {
+     "speaker": "Jana",
+     "text": "Respekt! Ich nehme die U-Bahn, um nicht nass zu werden."
+    },
+    {
+     "speaker": "Mehmet",
+     "text": "Und wenn sie Verspätung hat?"
+    },
+    {
+     "speaker": "Jana",
+     "text": "Dann gehe ich zu Fuß. Das ist auch nicht viel langsamer."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Straßenbahn",
+     "die Tram"
+    ],
+    [
+     "per Anhalter fahren",
+     "trampen"
+    ],
+    [
+     "die Mitfahrgelegenheit",
+     "mit jemandem im Auto mitfahren"
+    ],
+    [
+     "zelten",
+     "im Zelt schlafen"
+    ],
+    [
+     "die Verspätung",
+     "zu spät kommen"
+    ],
+    [
+     "der Nahverkehr",
+     "Bus und Bahn in der Region"
+    ],
+    [
+     "besitzen",
+     "haben, gehören"
+    ],
+    [
+     "holpern",
+     "unruhig fahren"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer nimmt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie weit ist Alex gefahren?",
+     "options": [
+      "650 Kilometer",
+      "65 Kilometer",
+      "1650 Kilometer"
+     ],
+     "answer": 0,
+     "explain": "„Alex ist 650 Kilometer … gefahren“",
+     "t": 30
+    },
+    {
+     "q": "Wo hat Person 4 ihr Fahrrad gekauft?",
+     "options": [
+      "auf eBay Kleinanzeigen",
+      "im Fahrradladen",
+      "auf dem Flohmarkt"
+     ],
+     "answer": 0,
+     "explain": "„… auf eBay Kleinanzeigen gekauft …“",
+     "t": 137
+    },
+    {
+     "q": "Wo arbeitet die Radfahrerin?",
+     "options": [
+      "an der Deutschen Oper",
+      "in einer Bar",
+      "an der Uni"
+     ],
+     "answer": 0,
+     "explain": "„An der Deutschen Oper.“",
+     "t": 359
+    },
+    {
+     "q": "Was ist mit dem Fahrrad von Person 14 passiert?",
+     "options": [
+      "Es ist abgefackelt.",
+      "Es wurde geklaut.",
+      "Es ist kaputt."
+     ],
+     "answer": 0,
+     "explain": "„… leider abgefackelt.“",
+     "t": 387
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Tram ist laut Person 5 ein relativ grünes Verkehrsmittel.",
+     "answer": true,
+     "explain": "„… ein relativ grünes Fortbewegungsmittel.“",
+     "t": 154
+    },
+    {
+     "q": "Per Anhalter fahren ist in Deutschland heute sehr normal.",
+     "answer": false,
+     "explain": "„… heutzutage einfach total ungewöhnlich …“",
+     "t": 238
+    },
+    {
+     "q": "Die Radfahrerin fährt auch bei minus zehn Grad.",
+     "answer": true,
+     "explain": "„Auch bei minus zehn Grad.“",
+     "t": 373
+    },
+    {
+     "q": "Im Dorf von Person 16 gibt es eine Bahn.",
+     "answer": false,
+     "explain": "„Wir haben keine Bahnen …“",
+     "t": 430
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "mit, nach, zu, zu Fuß",
+   "instruction_de": "Ergänzen Sie.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich fahre ___ dem Bus zur Arbeit.",
+     "answers": [
+      "mit"
+     ],
+     "explain": "mit + Dativ."
+    },
+    {
+     "q": "Alex ist von München ___ Berlin gefahren.",
+     "answers": [
+      "nach"
+     ],
+     "explain": "Stadt → nach."
+    },
+    {
+     "q": "Wie kommst du ___ Arbeit?",
+     "answers": [
+      "zur"
+     ],
+     "explain": "zu der → zur."
+    },
+    {
+     "q": "Ich gehe zu ___ in die Stadt.",
+     "answers": [
+      "Fuß"
+     ],
+     "explain": "zu Fuß."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie den Infinitiv mit zu.",
+   "instruction_en": "um … zu.",
+   "items": [
+    {
+     "q": "Man teilt ein Auto, um ans selbe Ziel ___. (kommen)",
+     "answers": [
+      "zu kommen"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Ich fahre Rad, um fit ___. (bleiben)",
+     "answers": [
+      "zu bleiben"
+     ],
+     "explain": "zu bleiben."
+    },
+    {
+     "q": "Sie nimmt den Fernbus, um Geld ___. (sparen)",
+     "answers": [
+      "zu sparen"
+     ],
+     "explain": "zu sparen."
+    },
+    {
+     "q": "Er steht früh auf, um den Zug ___. (erreichen)",
+     "answers": [
+      "zu erreichen"
+     ],
+     "explain": "zu erreichen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Superlativ",
+   "instruction_de": "Ergänzen Sie den Superlativ.",
+   "instruction_en": "Superlative.",
+   "items": [
+    {
+     "q": "Das ist das ___ Transportmittel. (verrückt)",
+     "answers": [
+      "verrückteste"
+     ],
+     "explain": "das -ste."
+    },
+    {
+     "q": "Am ___ laufe ich zu Fuß. (gern)",
+     "answers": [
+      "liebsten"
+     ],
+     "explain": "gern → am liebsten."
+    },
+    {
+     "q": "Das Flugzeug ist am ___. (schnell)",
+     "answers": [
+      "schnellsten"
+     ],
+     "explain": "am -sten."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "mit dem Fahrrad",
+      "zur Arbeit.",
+      "Ich fahre",
+      "jeden Tag"
+     ],
+     "answer": "Ich fahre jeden Tag mit dem Fahrrad zur Arbeit.",
+     "alt": []
+    },
+    {
+     "words": [
+      "mitgenommen.",
+      "Ein junger Mann",
+      "uns",
+      "hat"
+     ],
+     "answer": "Ein junger Mann hat uns mitgenommen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "kein Fahrrad.",
+      "besitze",
+      "Ich"
+     ],
+     "answer": "Ich besitze kein Fahrrad.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Verspätung.",
+      "hat",
+      "Die Bahn",
+      "manchmal"
+     ],
+     "answer": "Die Bahn hat manchmal Verspätung.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Das ist ganz schön krass.“",
+     "options": [
+      "Das ist sehr extrem / beeindruckend.",
+      "Das ist schön.",
+      "Das ist langweilig."
+     ],
+     "answer": 0,
+     "explain": "krass (ugs.) = extrem.",
+     "t": 40
+    },
+    {
+     "q": "„eher abwärts orientiert“",
+     "options": [
+      "lieber bergab fahren",
+      "lieber bergauf fahren",
+      "nur in der Stadt"
+     ],
+     "answer": 0,
+     "explain": "Downhill.",
+     "t": 466
+    },
+    {
+     "q": "„von A nach B“",
+     "options": [
+      "von einem Ort zum anderen",
+      "von Anfang bis Ende",
+      "von Berlin nach Aachen"
+     ],
+     "answer": 0,
+     "explain": "Redewendung.",
+     "t": 154
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Lieblingsverkehrsmittel",
+   "instruction_de": "Schreiben Sie 60–80 Wörter: Wie kommen Sie zur Arbeit oder zur Schule? Was ist Ihr Lieblingsverkehrsmittel und warum? Was ist das verrückteste Verkehrsmittel, das Sie je benutzt haben?",
+   "instruction_en": "Write about how you get around.",
+   "items": [
+    {
+     "q": "So bewege ich mich fort"
+    }
+   ],
+   "model": "Zur Arbeit fahre ich meistens mit der Straßenbahn, weil die Haltestelle direkt vor meinem Haus ist. Im Sommer nehme ich aber lieber das Fahrrad, um fit zu bleiben. Mein Lieblingsverkehrsmittel ist trotzdem der Zug: Man kann lesen, aus dem Fenster schauen und kommt entspannt an. Das verrückteste Verkehrsmittel, das ich je benutzt habe, war ein Tuk-Tuk in Bangkok. Der Fahrer ist sehr schnell gefahren, und ich hatte ein bisschen Angst, aber es war ein richtiges Abenteuer."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Umfrage: Fragen Sie drei Personen, wie sie sich fortbewegen, und vergleichen Sie. / Survey three people.",
+  "prep": [
+   "Wie kommst du zur Arbeit?",
+   "Lieblingsverkehrsmittel?",
+   "Verrücktestes Verkehrsmittel?"
+  ],
+  "starters": [
+   "Wie kommst du zur Arbeit?",
+   "Ich fahre mit …",
+   "Am liebsten …",
+   "…, um … zu …",
+   "Das verrückteste Verkehrsmittel war …"
+  ],
+  "checklist": [
+   "I used mit + dative.",
+   "I gave reasons.",
+   "I used a superlative.",
+   "I used um … zu."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Ich fahre ___ Bus.",
+    "a": "mit dem"
+   },
+   {
+    "q": "Anderes Wort für „Straßenbahn“?",
+    "a": "die Tram"
+   },
+   {
+    "q": "Was ist eine Mitfahrgelegenheit?",
+    "a": "Man fährt bei jemandem im Auto mit und teilt die Kosten."
+   },
+   {
+    "q": "Superlativ von „gern“?",
+    "a": "am liebsten"
+   },
+   {
+    "q": "Gegenteil von „Nahverkehr“?",
+    "a": "Fernverkehr"
+   },
+   {
+    "q": "Wie lange ist Alex ungefähr gefahren?",
+    "a": "etwa zehn Tage"
+   }
+  ],
+  "can_do": [
+   "I can talk about transport.",
+   "I can compare means of transport.",
+   "I can use mit/nach/zu.",
+   "I can express purpose with um … zu."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie kommen Sie zur Arbeit oder zur Schule?",
+   "Was ist Ihr Lieblingsverkehrsmittel?",
+   "Sind Sie schon einmal per Anhalter gefahren?",
+   "Wie ist der Nahverkehr in Ihrer Stadt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Mitfahrgelegenheit, Fernbus und Deutschlandticket",
+  "text": "Germans have many ways to travel between cities. Besides Deutsche Bahn, there are long-distance buses (Fernbusse, mostly FlixBus) and ride-sharing platforms such as BlaBlaCar, where drivers offer empty seats and passengers share the fuel costs. Hitchhiking (per Anhalter fahren, trampen) is legal but rare today. In cities, public transport – U-Bahn, S-Bahn, Straßenbahn and buses – is dense, and since 2023 the monthly Deutschlandticket has allowed travel on all local and regional transport in the whole country. Many people also cycle to work all year round."
+ }
+}

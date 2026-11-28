@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "put"
+  },
+  {
+   "id": "v02",
+   "query": "add"
+  },
+  {
+   "id": "v03",
+   "query": "form"
+  },
+  {
+   "id": "v04",
+   "query": "put down"
+  },
+  {
+   "id": "v05",
+   "query": "exhibit"
+  },
+  {
+   "id": "v06",
+   "query": "introduce oneself"
+  },
+  {
+   "id": "v07",
+   "query": "windowsill"
+  },
+  {
+   "id": "v08",
+   "query": "fridge"
+  },
+  {
+   "id": "v09",
+   "query": "put down"
+  },
+  {
+   "id": "v10",
+   "query": "put away"
+  },
+  {
+   "id": "v11",
+   "query": "put together"
+  },
+  {
+   "id": "v12",
+   "query": "trip someone up"
+  },
+  {
+   "id": "v13",
+   "query": "set up"
+  },
+  {
+   "id": "v14",
+   "query": "take shelter"
+  },
+  {
+   "id": "v15",
+   "query": "obviously"
+  },
+  {
+   "id": "v16",
+   "query": "queue"
+  },
+  {
+   "id": "v17",
+   "query": "switch on"
+  },
+  {
+   "id": "v18",
+   "query": "order"
+  },
+  {
+   "id": "v19",
+   "query": "put through"
+  },
+  {
+   "id": "v20",
+   "query": "represent"
+  },
+  {
+   "id": "v21",
+   "query": "re-enact"
+  },
+  {
+   "id": "v22",
+   "query": "lay"
+  },
+  {
+   "id": "v23",
+   "query": "leak"
+  },
+  {
+   "id": "v24",
+   "query": "publish"
+  },
+  {
+   "id": "v25",
+   "query": "beach umbrella"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "In the stairwell"
+  },
+  {
+   "index": 1,
+   "query": "A customer calls a delivery service"
+  }
+ ],
+ "culture": "queue people waiting"
+}

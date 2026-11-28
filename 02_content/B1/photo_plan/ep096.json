@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "opportunity"
+  },
+  {
+   "id": "v02",
+   "query": "retrospectively"
+  },
+  {
+   "id": "v03",
+   "query": "most likely"
+  },
+  {
+   "id": "v04",
+   "query": "main motivation"
+  },
+  {
+   "id": "v05",
+   "query": "favourite"
+  },
+  {
+   "id": "v06",
+   "query": "attitude to life"
+  },
+  {
+   "id": "v07",
+   "query": "au pair"
+  },
+  {
+   "id": "v08",
+   "query": "learn a thing or two from"
+  },
+  {
+   "id": "v09",
+   "query": "import"
+  },
+  {
+   "id": "v10",
+   "query": "way of life"
+  },
+  {
+   "id": "v11",
+   "query": "deal with"
+  },
+  {
+   "id": "v12",
+   "query": "warm"
+  },
+  {
+   "id": "v13",
+   "query": "easygoingness"
+  },
+  {
+   "id": "v14",
+   "query": "keep a record of"
+  },
+  {
+   "id": "v15",
+   "query": "if in doubt"
+  },
+  {
+   "id": "v16",
+   "query": "buy  a drink"
+  },
+  {
+   "id": "v17",
+   "query": "infect health"
+  },
+  {
+   "id": "v18",
+   "query": "pressure"
+  },
+  {
+   "id": "v19",
+   "query": "deli counter"
+  },
+  {
+   "id": "v20",
+   "query": "hospitality"
+  },
+  {
+   "id": "v21",
+   "query": "origin"
+  },
+  {
+   "id": "v22",
+   "query": "break the ice"
+  },
+  {
+   "id": "v23",
+   "query": "courage"
+  },
+  {
+   "id": "v24",
+   "query": "mourn"
+  },
+  {
+   "id": "v25",
+   "query": "keep quiet about"
+  },
+  {
+   "id": "v26",
+   "query": "open-minded"
+  },
+  {
+   "id": "v27",
+   "query": "isolated"
+  },
+  {
+   "id": "v28",
+   "query": "pronounced"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends in a café"
+  },
+  {
+   "index": 1,
+   "query": "A colleague from the USA"
+  }
+ ],
+ "culture": "friends beer toast"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "take part in"
+  },
+  {
+   "id": "v02",
+   "query": "after-school club"
+  },
+  {
+   "id": "v03",
+   "query": "film"
+  },
+  {
+   "id": "v04",
+   "query": "snow"
+  },
+  {
+   "id": "v05",
+   "query": "scarf"
+  },
+  {
+   "id": "v06",
+   "query": "keep warm"
+  },
+  {
+   "id": "v07",
+   "query": "exam"
+  },
+  {
+   "id": "v08",
+   "query": "pass"
+  },
+  {
+   "id": "v09",
+   "query": "dentistry"
+  },
+  {
+   "id": "v10",
+   "query": "semester"
+  },
+  {
+   "id": "v11",
+   "query": "be out and about"
+  },
+  {
+   "id": "v12",
+   "query": "gossip about"
+  },
+  {
+   "id": "v13",
+   "query": "take a break"
+  },
+  {
+   "id": "v14",
+   "query": "thesis"
+  },
+  {
+   "id": "v15",
+   "query": "English studies"
+  },
+  {
+   "id": "v16",
+   "query": "finally"
+  },
+  {
+   "id": "v17",
+   "query": "favourite place"
+  },
+  {
+   "id": "v18",
+   "query": "shared flat"
+  },
+  {
+   "id": "v19",
+   "query": "nurse"
+  },
+  {
+   "id": "v20",
+   "query": "Hi!"
+  },
+  {
+   "id": "v21",
+   "query": "all good?"
+  },
+  {
+   "id": "v22",
+   "query": "glasses"
+  },
+  {
+   "id": "v23",
+   "query": "perform"
+  },
+  {
+   "id": "v24",
+   "query": "busking"
+  },
+  {
+   "id": "v25",
+   "query": "success"
+  },
+  {
+   "id": "v26",
+   "query": "choose"
+  },
+  {
+   "id": "v27",
+   "query": "vocational college"
+  },
+  {
+   "id": "v28",
+   "query": "draw to a close"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two fellow students meet"
+  },
+  {
+   "index": 1,
+   "query": "A nurse and a patient"
+  }
+ ],
+ "culture": "school classroom pupils"
+}

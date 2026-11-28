@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "mistake"
+  },
+  {
+   "id": "v02",
+   "query": "encounter"
+  },
+  {
+   "id": "v03",
+   "query": "avoid"
+  },
+  {
+   "id": "v04",
+   "query": "article"
+  },
+  {
+   "id": "v05",
+   "query": "case"
+  },
+  {
+   "id": "v06",
+   "query": "decline"
+  },
+  {
+   "id": "v07",
+   "query": "pay attention to"
+  },
+  {
+   "id": "v08",
+   "query": "express oneself"
+  },
+  {
+   "id": "v09",
+   "query": "from the start"
+  },
+  {
+   "id": "v10",
+   "query": "separable"
+  },
+  {
+   "id": "v11",
+   "query": "conjugate"
+  },
+  {
+   "id": "v12",
+   "query": "put on"
+  },
+  {
+   "id": "v13",
+   "query": "look"
+  },
+  {
+   "id": "v14",
+   "query": "complete"
+  },
+  {
+   "id": "v15",
+   "query": "as follows"
+  },
+  {
+   "id": "v16",
+   "query": "question"
+  },
+  {
+   "id": "v17",
+   "query": "make progress"
+  },
+  {
+   "id": "v18",
+   "query": "progress"
+  },
+  {
+   "id": "v19",
+   "query": "make headway"
+  },
+  {
+   "id": "v20",
+   "query": "assume that"
+  },
+  {
+   "id": "v21",
+   "query": "phase"
+  },
+  {
+   "id": "v22",
+   "query": "give up"
+  },
+  {
+   "id": "v23",
+   "query": "contribute to"
+  },
+  {
+   "id": "v24",
+   "query": "routine"
+  },
+  {
+   "id": "v25",
+   "query": "realistic"
+  },
+  {
+   "id": "v26",
+   "query": "save"
+  },
+  {
+   "id": "v27",
+   "query": "stick to"
+  },
+  {
+   "id": "v28",
+   "query": "be curious"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two learners swap tips"
+  },
+  {
+   "index": 1,
+   "query": "A couple in the kitchen"
+  }
+ ],
+ "culture": "teacher whiteboard lesson"
+}

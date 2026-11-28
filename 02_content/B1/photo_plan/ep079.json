@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "pub"
+  },
+  {
+   "id": "v02",
+   "query": "popular"
+  },
+  {
+   "id": "v03",
+   "query": "well known in town"
+  },
+  {
+   "id": "v04",
+   "query": "host"
+  },
+  {
+   "id": "v05",
+   "query": "invite"
+  },
+  {
+   "id": "v06",
+   "query": "qualified work"
+  },
+  {
+   "id": "v07",
+   "query": "announce"
+  },
+  {
+   "id": "v08",
+   "query": "finance money"
+  },
+  {
+   "id": "v09",
+   "query": "bar counter"
+  },
+  {
+   "id": "v10",
+   "query": "existent"
+  },
+  {
+   "id": "v11",
+   "query": "lid"
+  },
+  {
+   "id": "v12",
+   "query": "consequently"
+  },
+  {
+   "id": "v13",
+   "query": "tip"
+  },
+  {
+   "id": "v14",
+   "query": "Make it six ."
+  },
+  {
+   "id": "v15",
+   "query": "upmarket money"
+  },
+  {
+   "id": "v16",
+   "query": "order"
+  },
+  {
+   "id": "v17",
+   "query": "take"
+  },
+  {
+   "id": "v18",
+   "query": "house schnapps"
+  },
+  {
+   "id": "v19",
+   "query": "saying"
+  },
+  {
+   "id": "v20",
+   "query": "crude"
+  },
+  {
+   "id": "v21",
+   "query": "harmless"
+  },
+  {
+   "id": "v22",
+   "query": "bargain hunter"
+  },
+  {
+   "id": "v23",
+   "query": "on tap"
+  },
+  {
+   "id": "v24",
+   "query": "mixed drink"
+  },
+  {
+   "id": "v25",
+   "query": "tolerate health"
+  },
+  {
+   "id": "v26",
+   "query": "point of view"
+  },
+  {
+   "id": "v27",
+   "query": "in inverted commas"
+  },
+  {
+   "id": "v28",
+   "query": "shift"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends order"
+  },
+  {
+   "index": 1,
+   "query": "The waitress comes"
+  }
+ ],
+ "culture": "pub beer bar counter"
+}

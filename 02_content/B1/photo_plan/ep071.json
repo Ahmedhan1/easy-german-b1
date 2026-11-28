@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "form a team"
+  },
+  {
+   "id": "v02",
+   "query": "clever"
+  },
+  {
+   "id": "v03",
+   "query": "stupid"
+  },
+  {
+   "id": "v04",
+   "query": "break a habit"
+  },
+  {
+   "id": "v05",
+   "query": "meaning"
+  },
+  {
+   "id": "v06",
+   "query": "have no idea"
+  },
+  {
+   "id": "v07",
+   "query": "give birth to"
+  },
+  {
+   "id": "v08",
+   "query": "insult"
+  },
+  {
+   "id": "v09",
+   "query": "hurtful"
+  },
+  {
+   "id": "v10",
+   "query": "shard"
+  },
+  {
+   "id": "v11",
+   "query": "tyre"
+  },
+  {
+   "id": "v12",
+   "query": "flat"
+  },
+  {
+   "id": "v13",
+   "query": "urgent"
+  },
+  {
+   "id": "v14",
+   "query": "get upset"
+  },
+  {
+   "id": "v15",
+   "query": "business trip"
+  },
+  {
+   "id": "v16",
+   "query": "approve work"
+  },
+  {
+   "id": "v17",
+   "query": "be annoyed"
+  },
+  {
+   "id": "v18",
+   "query": "oneself"
+  },
+  {
+   "id": "v19",
+   "query": "usage"
+  },
+  {
+   "id": "v20",
+   "query": "leak"
+  },
+  {
+   "id": "v21",
+   "query": "blunt"
+  },
+  {
+   "id": "v22",
+   "query": "monkey"
+  },
+  {
+   "id": "v23",
+   "query": "work out"
+  },
+  {
+   "id": "v24",
+   "query": "impatient"
+  },
+  {
+   "id": "v25",
+   "query": "work"
+  },
+  {
+   "id": "v26",
+   "query": "lose it"
+  },
+  {
+   "id": "v27",
+   "query": "bouncer"
+  },
+  {
+   "id": "v28",
+   "query": "ban"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "On the phone with a colleague"
+  },
+  {
+   "index": 1,
+   "query": "A father and his daughter"
+  }
+ ],
+ "culture": "diverse people group"
+}

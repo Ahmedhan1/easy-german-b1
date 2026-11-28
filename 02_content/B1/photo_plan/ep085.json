@@ -1,0 +1,115 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "What's up?"
+  },
+  {
+   "id": "v02",
+   "query": "All good"
+  },
+  {
+   "id": "v03",
+   "query": "So-so."
+  },
+  {
+   "id": "v04",
+   "query": "Nothing's changed."
+  },
+  {
+   "id": "v05",
+   "query": "Don't mention it!"
+  },
+  {
+   "id": "v06",
+   "query": "You're welcome."
+  },
+  {
+   "id": "v07",
+   "query": "Take care!"
+  },
+  {
+   "id": "v08",
+   "query": "Take it easy! / See ya!"
+  },
+  {
+   "id": "v09",
+   "query": "Keep your chin up!"
+  },
+  {
+   "id": "v10",
+   "query": "Same to you!"
+  },
+  {
+   "id": "v11",
+   "query": "be crazy"
+  },
+  {
+   "id": "v12",
+   "query": "be crazy"
+  },
+  {
+   "id": "v13",
+   "query": "stupid"
+  },
+  {
+   "id": "v14",
+   "query": "Dude! / Man!"
+  },
+  {
+   "id": "v15",
+   "query": "great guy"
+  },
+  {
+   "id": "v16",
+   "query": "Everything's fine!"
+  },
+  {
+   "id": "v17",
+   "query": "end of work"
+  },
+  {
+   "id": "v18",
+   "query": "relax"
+  },
+  {
+   "id": "v19",
+   "query": "chill"
+  },
+  {
+   "id": "v20",
+   "query": "stay relaxed"
+  },
+  {
+   "id": "v21",
+   "query": "Enough fun! / Now it's serious!"
+  },
+  {
+   "id": "v22",
+   "query": "That's it! / Game over!"
+  },
+  {
+   "id": "v23",
+   "query": "That's it"
+  },
+  {
+   "id": "v24",
+   "query": "smooth"
+  },
+  {
+   "id": "v25",
+   "query": "Don't panic!"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends meet by chance"
+  },
+  {
+   "index": 1,
+   "query": "Neutral with a colleague"
+  }
+ ],
+ "culture": "teenagers smartphones"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "swear word"
+  },
+  {
+   "id": "v02",
+   "query": "swear"
+  },
+  {
+   "id": "v03",
+   "query": "rarely"
+  },
+  {
+   "id": "v04",
+   "query": "shit!"
+  },
+  {
+   "id": "v05",
+   "query": "damn!"
+  },
+  {
+   "id": "v06",
+   "query": "damn"
+  },
+  {
+   "id": "v07",
+   "query": "polite"
+  },
+  {
+   "id": "v08",
+   "query": "fashion"
+  },
+  {
+   "id": "v09",
+   "query": "nowadays"
+  },
+  {
+   "id": "v10",
+   "query": "spread"
+  },
+  {
+   "id": "v11",
+   "query": "carpet"
+  },
+  {
+   "id": "v12",
+   "query": "argue"
+  },
+  {
+   "id": "v13",
+   "query": "sibling love"
+  },
+  {
+   "id": "v14",
+   "query": "be angry"
+  },
+  {
+   "id": "v15",
+   "query": "idiot"
+  },
+  {
+   "id": "v16",
+   "query": "blockhead"
+  },
+  {
+   "id": "v17",
+   "query": "can't stand"
+  },
+  {
+   "id": "v18",
+   "query": "road traffic"
+  },
+  {
+   "id": "v19",
+   "query": "knock down"
+  },
+  {
+   "id": "v20",
+   "query": "leave right in front of you"
+  },
+  {
+   "id": "v21",
+   "query": "go wrong"
+  },
+  {
+   "id": "v22",
+   "query": "swear"
+  },
+  {
+   "id": "v23",
+   "query": "spell"
+  },
+  {
+   "id": "v24",
+   "query": "complain about"
+  },
+  {
+   "id": "v25",
+   "query": "adopt"
+  },
+  {
+   "id": "v26",
+   "query": "sound"
+  },
+  {
+   "id": "v27",
+   "query": "become established"
+  },
+  {
+   "id": "v28",
+   "query": "pronounced"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends miss the train"
+  },
+  {
+   "index": 1,
+   "query": "A colleague swears quietly"
+  }
+ ],
+ "culture": "angry man shouting"
+}

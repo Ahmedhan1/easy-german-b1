@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "profession"
+  },
+  {
+   "id": "v02",
+   "query": "sculptor"
+  },
+  {
+   "id": "v03",
+   "query": "nursery teacher"
+  },
+  {
+   "id": "v04",
+   "query": "PhD student"
+  },
+  {
+   "id": "v05",
+   "query": "complete one's studies"
+  },
+  {
+   "id": "v06",
+   "query": "publishing house"
+  },
+  {
+   "id": "v07",
+   "query": "press officer"
+  },
+  {
+   "id": "v08",
+   "query": "scientist"
+  },
+  {
+   "id": "v09",
+   "query": "come about"
+  },
+  {
+   "id": "v10",
+   "query": "advanced course"
+  },
+  {
+   "id": "v11",
+   "query": "compromise"
+  },
+  {
+   "id": "v12",
+   "query": "vocational training"
+  },
+  {
+   "id": "v13",
+   "query": "decide"
+  },
+  {
+   "id": "v14",
+   "query": "career changer"
+  },
+  {
+   "id": "v15",
+   "query": "think about"
+  },
+  {
+   "id": "v16",
+   "query": "variety"
+  },
+  {
+   "id": "v17",
+   "query": "be missing"
+  },
+  {
+   "id": "v18",
+   "query": "prepare for"
+  },
+  {
+   "id": "v19",
+   "query": "refugee"
+  },
+  {
+   "id": "v20",
+   "query": "become self-employed work"
+  },
+  {
+   "id": "v21",
+   "query": "doctoral thesis"
+  },
+  {
+   "id": "v22",
+   "query": "dream job"
+  },
+  {
+   "id": "v23",
+   "query": "aim for"
+  },
+  {
+   "id": "v24",
+   "query": "desired career"
+  },
+  {
+   "id": "v25",
+   "query": "teach"
+  },
+  {
+   "id": "v26",
+   "query": "vocation"
+  },
+  {
+   "id": "v27",
+   "query": "native speaker"
+  },
+  {
+   "id": "v28",
+   "query": "arrange to meet"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Meeting someone"
+  },
+  {
+   "index": 1,
+   "query": "Careers advice"
+  }
+ ],
+ "culture": "craftsman workshop apprentice"
+}

@@ -1,0 +1,127 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "make contacts"
+  },
+  {
+   "id": "v02",
+   "query": "culture of friendship"
+  },
+  {
+   "id": "v03",
+   "query": "difficulty"
+  },
+  {
+   "id": "v04",
+   "query": "reserve"
+  },
+  {
+   "id": "v05",
+   "query": "get talking"
+  },
+  {
+   "id": "v06",
+   "query": "close"
+  },
+  {
+   "id": "v07",
+   "query": "circle of friends"
+  },
+  {
+   "id": "v08",
+   "query": "still"
+  },
+  {
+   "id": "v09",
+   "query": "hang out with"
+  },
+  {
+   "id": "v10",
+   "query": "bar counter"
+  },
+  {
+   "id": "v11",
+   "query": "at first sight"
+  },
+  {
+   "id": "v12",
+   "query": "arrogant"
+  },
+  {
+   "id": "v13",
+   "query": "facade"
+  },
+  {
+   "id": "v14",
+   "query": "make contacts"
+  },
+  {
+   "id": "v15",
+   "query": "tense"
+  },
+  {
+   "id": "v16",
+   "query": "sober evening"
+  },
+  {
+   "id": "v17",
+   "query": "register"
+  },
+  {
+   "id": "v18",
+   "query": "arrange to meet"
+  },
+  {
+   "id": "v19",
+   "query": "circle of acquaintances"
+  },
+  {
+   "id": "v20",
+   "query": "be due to"
+  },
+  {
+   "id": "v21",
+   "query": "reserved"
+  },
+  {
+   "id": "v22",
+   "query": "recommend"
+  },
+  {
+   "id": "v23",
+   "query": "point of contact"
+  },
+  {
+   "id": "v24",
+   "query": "community centre"
+  },
+  {
+   "id": "v25",
+   "query": "approach"
+  },
+  {
+   "id": "v26",
+   "query": "join"
+  },
+  {
+   "id": "v27",
+   "query": "dare"
+  },
+  {
+   "id": "v28",
+   "query": "reserved"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "A new colleague asks for advice"
+  },
+  {
+   "index": 1,
+   "query": "Two participants"
+  }
+ ],
+ "culture": "friends hiking group"
+}

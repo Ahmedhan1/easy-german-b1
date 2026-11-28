@@ -1,0 +1,119 @@
+{
+ "vocab": [
+  {
+   "id": "v01",
+   "query": "direction"
+  },
+  {
+   "id": "v02",
+   "query": "indicate"
+  },
+  {
+   "id": "v03",
+   "query": "perspective"
+  },
+  {
+   "id": "v04",
+   "query": "depend on"
+  },
+  {
+   "id": "v05",
+   "query": "leave"
+  },
+  {
+   "id": "v06",
+   "query": "confuse"
+  },
+  {
+   "id": "v07",
+   "query": "Come here!"
+  },
+  {
+   "id": "v08",
+   "query": "come over"
+  },
+  {
+   "id": "v09",
+   "query": "where"
+  },
+  {
+   "id": "v10",
+   "query": "go/drive there"
+  },
+  {
+   "id": "v11",
+   "query": "outward journey"
+  },
+  {
+   "id": "v12",
+   "query": "return journey"
+  },
+  {
+   "id": "v13",
+   "query": "up"
+  },
+  {
+   "id": "v14",
+   "query": "out"
+  },
+  {
+   "id": "v15",
+   "query": "listen closely"
+  },
+  {
+   "id": "v16",
+   "query": "opposite"
+  },
+  {
+   "id": "v17",
+   "query": "come here"
+  },
+  {
+   "id": "v18",
+   "query": "out"
+  },
+  {
+   "id": "v19",
+   "query": "origin"
+  },
+  {
+   "id": "v20",
+   "query": "produce work"
+  },
+  {
+   "id": "v21",
+   "query": "download"
+  },
+  {
+   "id": "v22",
+   "query": "back and forth"
+  },
+  {
+   "id": "v23",
+   "query": "literal"
+  },
+  {
+   "id": "v24",
+   "query": "hint"
+  },
+  {
+   "id": "v25",
+   "query": "be ago"
+  },
+  {
+   "id": "v26",
+   "query": "mention"
+  }
+ ],
+ "dialogues": [
+  {
+   "index": 0,
+   "query": "Two friends arrange to meet"
+  },
+  {
+   "index": 1,
+   "query": "A tourist asks"
+  }
+ ],
+ "culture": "train ticket machine"
+}
