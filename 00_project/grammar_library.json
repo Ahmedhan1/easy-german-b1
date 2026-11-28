@@ -6710,5 +6710,56 @@
    }
   ],
   "first_ep": 97
+ },
+ "pro_contra": {
+  "title_de": "Positiv und negativ bewerten",
+  "title_en": "Evaluating positively and negatively",
+  "level_note": null,
+  "explanation": "Positive: Ich mag (an Deutschland), dass … / Was ich schön finde, ist … / Ein großer Vorteil ist … Negative: Was ich nicht mag, ist … / Das Problem ist, dass … / Das könnte besser geregelt sein. / Das ist die Kehrseite. Balanced: Es ist manchmal schlecht, aber meistens finde ich es gut. / Einerseits …, andererseits … / Es kommt darauf an, wo man ist. Avoiding generalisations: Man kann das nicht pauschal sagen. Man muss hinter die Kulissen schauen.",
+  "table": {
+   "head": [
+    "positiv",
+    "negativ",
+    "ausgewogen"
+   ],
+   "rows": [
+    [
+     "Ich mag, dass …",
+     "Was ich nicht mag, ist …",
+     "Es ist manchmal schlecht, aber meistens …"
+    ],
+    [
+     "Ein Vorteil ist …",
+     "Das könnte besser geregelt sein.",
+     "Einerseits …, andererseits …"
+    ],
+    [
+     "Was ich schön finde, ist …",
+     "Das ist die Kehrseite.",
+     "Es kommt darauf an, wo man ist."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich mag, dass man hier sicher leben kann.",
+   "Einerseits ist alles gut organisiert, andererseits ist es manchmal zu streng.",
+   "Die Bürokratie könnte einfacher sein."
+  ],
+  "pitfall": "Use 'könnte … sein' (Konjunktiv II) for polite criticism: Das könnte einfacher sein.",
+  "quick_check": [
+   {
+    "q": "Das ___ einfacher sein. (polite criticism)",
+    "a": "könnte"
+   },
+   {
+    "q": "___ ist es gut organisiert, andererseits streng.",
+    "a": "Einerseits"
+   },
+   {
+    "q": "Ich mag, ___ alles geregelt ist.",
+    "a": "dass"
+   }
+  ],
+  "first_ep": 98
  }
 }
