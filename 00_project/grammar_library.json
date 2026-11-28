@@ -6879,5 +6879,64 @@
    }
   ],
   "first_ep": 100
+ },
+ "gesprochen_geschrieben": {
+  "title_de": "Gesprochenes und geschriebenes Deutsch",
+  "title_en": "Spoken vs. written German",
+  "level_note": null,
+  "explanation": "Six features of spoken German: 1) Verb endings are dropped: ich hab (habe), ich sag, haste (hast du), er is (ist), wir gehn, wir ham, wir wolln. 2) Indefinite articles are shortened in all cases: 'n (ein), 'ne (eine), 'nen (einen), 'nem (einem), 'ner (einer). 3) Definite articles and es: fürs (für das), übers (über das), gibt's, geht's, gab's. 4) Modal particles: doch, halt, mal, ja. 5) Interjections: ne? / oder? at the end = 'isn't it?'. 6) Word order: weil + main-clause order (weil das ist ja keine Leistung); short answers with the verb first (Mache ich. Komme ich.). In writing, use the full standard forms.",
+  "table": {
+   "head": [
+    "gesprochen",
+    "geschrieben"
+   ],
+   "rows": [
+    [
+     "Ich hab gehört.",
+     "Ich habe gehört."
+    ],
+    [
+     "Da gibt's 'ne Bäckerei.",
+     "Da gibt es eine Bäckerei."
+    ],
+    [
+     "Ich war auf 'ner Insel.",
+     "Ich war auf einer Insel."
+    ],
+    [
+     "Du machst 'ne Weltreise, ne?",
+     "Du machst eine Weltreise, nicht wahr?"
+    ],
+    [
+     "…, weil das ist ja keine Leistung.",
+     "…, weil das keine Leistung ist."
+    ],
+    [
+     "Machst du das? – Mache ich.",
+     "Ja, das mache ich."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Haste Zeit? – Klar, hab ich.",
+   "Ich hab 'nen Termin beim Arzt.",
+   "Wir gehn jetzt, ne?"
+  ],
+  "pitfall": "Recognise these forms when listening – but in exams and formal writing always use the full forms.",
+  "quick_check": [
+   {
+    "q": "gesprochen: „Ich hab …“ – geschrieben?",
+    "a": "Ich habe …"
+   },
+   {
+    "q": "„'ne Bäckerei“ = ?",
+    "a": "eine Bäckerei"
+   },
+   {
+    "q": "„fürs iPhone“ = ?",
+    "a": "für das iPhone"
+   }
+  ],
+  "first_ep": 101
  }
 }
