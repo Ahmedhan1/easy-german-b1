@@ -784,8 +784,8 @@
     "t": 7
    },
    "example_new": "Ich bin mit der Situation überfordert.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -816,8 +816,8 @@
     "t": 23
    },
    "example_new": "Auf einer Skala von 1 bis 10 gebe ich 8.",
-   "icon": "scale",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "scale"
   },
   {
    "id": "v05",
@@ -911,8 +911,8 @@
     "t": 144
    },
    "example_new": "Er hat von jetzt auf gleich gekündigt.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v11",
@@ -960,8 +960,8 @@
    },
    "example_new": "Ich bereue nichts.",
    "forms": "bereut – hat bereut",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -992,8 +992,8 @@
     "t": 204
    },
    "example_new": "Vor dem Museum stehen alle Schlange.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -1010,8 +1010,8 @@
    },
    "example_new": "Wir haben uns kaputtgelacht!",
    "forms": "lacht sich kaputt – hat sich kaputtgelacht",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v17",
@@ -1043,8 +1043,8 @@
     "t": 322
    },
    "example_new": "Mein Sohn hat zwei Meerschweinchen.",
-   "icon": "pig",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pig"
   },
   {
    "id": "v19",
@@ -1060,8 +1060,8 @@
     "t": 505
    },
    "example_new": "Wenn ich Geld wie Heu hätte, würde ich reisen.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v20",
@@ -1108,8 +1108,8 @@
     "t": 580
    },
    "example_new": "Er hat sich als Fotograf selbstständig gemacht.",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   },
   {
    "id": "v23",
@@ -1125,8 +1125,8 @@
     "t": 590
    },
    "example_new": "Im Urlaub mache ich den Tauchschein.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v24",
@@ -1158,8 +1158,8 @@
    },
    "example_new": "Wir verabreden uns für Freitag.",
    "forms": "verabredet sich – hat sich verabredet",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   }
  ],
  "vocab_map": {

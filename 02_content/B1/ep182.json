@@ -800,8 +800,8 @@
    },
    "example_new": "Wir besichtigen das Schloss.",
    "forms": "besichtigt – hat besichtigt",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v04",
@@ -832,8 +832,8 @@
     "t": 103
    },
    "example_new": "Am Samstag mache ich Frühjahrsputz.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v06",
@@ -849,8 +849,8 @@
     "t": 169
    },
    "example_new": "Nach Feierabend gehe ich joggen.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v07",
@@ -866,8 +866,8 @@
     "t": 169
    },
    "example_new": "Er hat eine Dauerkarte für den Verein.",
-   "icon": "ticket",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ticket"
   },
   {
    "id": "v08",
@@ -883,8 +883,8 @@
     "t": 215
    },
    "example_new": "Der Verein feiert den Aufstieg.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v09",
@@ -900,8 +900,8 @@
     "t": 231
    },
    "example_new": "Wie war dein Vorstellungsgespräch?",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -917,8 +917,8 @@
     "t": 238
    },
    "example_new": "Sie arbeitet im Einzelhandel.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v11",
@@ -935,8 +935,8 @@
    },
    "example_new": "Kann ich die Hose umtauschen?",
    "forms": "tauscht um – hat umgetauscht",
-   "icon": "exchange",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "exchange"
   },
   {
    "id": "v12",
@@ -967,8 +967,8 @@
     "t": 285
    },
    "example_new": "Was für ein Zufall!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v14",
@@ -1031,8 +1031,8 @@
    },
    "example_new": "Ich kann deine Freude nachempfinden.",
    "forms": "empfindet nach – hat nachempfunden",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -1048,8 +1048,8 @@
     "t": 501
    },
    "example_new": "Wir machen eine Rheinfahrt nach Köln.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v19",
@@ -1095,8 +1095,8 @@
     "t": 550
    },
    "example_new": "Wir spazieren auf der Promenade.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v22",
@@ -1113,8 +1113,8 @@
    },
    "example_new": "Bitte bedienen Sie sich!",
    "forms": "bedient sich – hat sich bedient",
-   "icon": "help",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "help"
   },
   {
    "id": "v23",
@@ -1130,8 +1130,8 @@
     "t": 729
    },
    "example_new": "Mein Onkel ist Gastronom.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v24",
@@ -1163,8 +1163,8 @@
     "t": 787
    },
    "example_new": "Die Hochzeit war ein großes Ereignis.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   }
  ],
  "vocab_map": {

@@ -887,8 +887,8 @@
    },
    "example_new": "Die Gäste reisen am Freitag an.",
    "forms": "reist an – ist angereist",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v02",
@@ -904,8 +904,8 @@
     "t": 30
    },
    "example_new": "Mein Magen knurrt, ich habe Hunger!",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v03",
@@ -921,8 +921,8 @@
     "t": 46
    },
    "example_new": "In der Markthalle gibt es frisches Gemüse.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v04",
@@ -938,8 +938,8 @@
     "t": 46
    },
    "example_new": "Am Stand gibt es Brezeln.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v05",
@@ -956,8 +956,8 @@
    },
    "example_new": "Ich kaufe eine Brezel zum Frühstück.",
    "note": "Bayern/Österreich: die Breze",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v06",
@@ -973,8 +973,8 @@
     "t": 191
    },
    "example_new": "Sahnetorte ist eine Kalorienbombe.",
-   "icon": "bomb",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bomb"
   },
   {
    "id": "v07",
@@ -990,8 +990,8 @@
     "t": 202
    },
    "example_new": "Sie ist Praktikantin bei einer Zeitung.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v08",
@@ -1007,8 +1007,8 @@
     "t": 261
    },
    "example_new": "Der Teig muss eine Stunde ruhen.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v09",
@@ -1024,8 +1024,8 @@
     "t": 261
    },
    "example_new": "Brot mit Sauerteig schmeckt gut.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v10",
@@ -1041,8 +1041,8 @@
     "t": 261
    },
    "example_new": "Für Pizza braucht man Hefe.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v11",
@@ -1059,8 +1059,8 @@
    },
    "example_new": "Knete den Teig zehn Minuten.",
    "forms": "knetet – hat geknetet",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v12",
@@ -1091,8 +1091,8 @@
     "t": 429
    },
    "example_new": "Am Bahnhof gibt es einen Imbiss.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v14",
@@ -1108,8 +1108,8 @@
     "t": 450
    },
    "example_new": "Vor dem Kino ist eine lange Schlange.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v15",
@@ -1126,8 +1126,8 @@
    },
    "example_new": "Wir müssen uns hinten anstellen.",
    "forms": "stellt sich an – hat sich angestellt",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v16",
@@ -1173,8 +1173,8 @@
     "t": 574
    },
    "example_new": "An der Imbissbude gibt es Pommes.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v19",
@@ -1190,8 +1190,8 @@
     "t": 692
    },
    "example_new": "Haben Sie glutenfreies Brot?",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v20",
@@ -1207,8 +1207,8 @@
     "t": 909
    },
    "example_new": "Ich frühstücke lieber herzhaft.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v21",
@@ -1224,8 +1224,8 @@
     "t": 909
    },
    "example_new": "Ich nehme ein belegtes Brötchen mit Käse.",
-   "icon": "bread",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bread"
   },
   {
    "id": "v22",
@@ -1241,8 +1241,8 @@
     "t": 944
    },
    "example_new": "Laugengebäck ist typisch für Süddeutschland.",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v23",
@@ -1258,8 +1258,8 @@
     "t": 1060
    },
    "example_new": "Oma backt den besten Mohnkuchen.",
-   "icon": "cake",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cake"
   },
   {
    "id": "v24",
@@ -1275,8 +1275,8 @@
     "t": 1102
    },
    "example_new": "An Weihnachten schlagen wir uns den Bauch voll.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   }
  ],
  "vocab_map": {

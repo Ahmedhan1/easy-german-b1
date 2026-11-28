@@ -55,6 +55,8 @@ class Chapter:
         if LIB[key]["first_ep"] != self.ep: g["level_note"] = f"Wiederholung und Vertiefung (zuerst in Video {LIB[key]['first_ep']})"
         self._grammar.append(g)
     def grammar_new(self, key, title_de, title_en, explanation, table, examples, new, pitfall, quick):
+        if isinstance(table, list) and table and isinstance(table[0], list): table = {"head": table[0], "rows": table[1:]}
+        quick = [q if isinstance(q, dict) else {"q": q[0], "a": q[1]} for q in quick]
         g = {"id": f"g{len(self._grammar)+1}", "title_de": title_de, "title_en": title_en, "level_note": None, "explanation": explanation,
              "table": table, "examples_video": [{"text": e, "t": self.t(e)} for e in examples], "examples_new": new, "pitfall": pitfall, "quick_check": quick}
         self._grammar.append(g)

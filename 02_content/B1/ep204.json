@@ -620,7 +620,9 @@
     "text": "Phasen, in denen du fast gar kein Geld hattest",
     "t": 0
    },
-   "example_new": "Das ist nur eine Phase."
+   "example_new": "Das ist nur eine Phase.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -635,7 +637,9 @@
     "text": "dass ich meine Rechnungen bezahlen kann",
     "t": 47
    },
-   "example_new": "Die Rechnung kommt per Post."
+   "example_new": "Die Rechnung kommt per Post.",
+   "icon": "receipt",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -650,7 +654,9 @@
     "text": "da ich Rentnerin bin",
     "t": 58
    },
-   "example_new": "Mein Opa ist Rentner."
+   "example_new": "Mein Opa ist Rentner.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -681,7 +687,9 @@
     "t": 69
    },
    "example_new": "Die Versicherung deckt das ab.",
-   "forms": "deckt ab – hat abgedeckt"
+   "forms": "deckt ab – hat abgedeckt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -696,7 +704,9 @@
     "text": "weil Geld ja auch Wohlstand bedeutet",
     "t": 79
    },
-   "example_new": "Das Land lebt im Wohlstand."
+   "example_new": "Das Land lebt im Wohlstand.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -712,7 +722,9 @@
     "t": 79
    },
    "example_new": "Das kann ich mir nicht leisten.",
-   "forms": "leistet sich – hat sich geleistet"
+   "forms": "leistet sich – hat sich geleistet",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -727,7 +739,9 @@
     "text": "ein Mittel zum Zweck",
     "t": 104
    },
-   "example_new": "Arbeit ist für ihn nur ein Mittel zum Zweck."
+   "example_new": "Arbeit ist für ihn nur ein Mittel zum Zweck.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -758,7 +772,9 @@
     "t": 171
    },
    "example_new": "Meine Arbeit erfüllt mich.",
-   "forms": "erfüllt – hat erfüllt"
+   "forms": "erfüllt – hat erfüllt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -774,7 +790,9 @@
     "t": 212
    },
    "example_new": "Wir kommen mit 1000 Euro im Monat aus.",
-   "forms": "kommt aus – ist ausgekommen"
+   "forms": "kommt aus – ist ausgekommen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -789,7 +807,9 @@
     "text": "Dann hatte ich nur mein Gehalt",
     "t": 217
    },
-   "example_new": "Mein Gehalt kommt am Monatsende."
+   "example_new": "Mein Gehalt kommt am Monatsende.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -805,7 +825,9 @@
     "t": 242
    },
    "example_new": "Ich überweise dir das Geld morgen.",
-   "forms": "überweist – hat überwiesen"
+   "forms": "überweist – hat überwiesen",
+   "icon": "transfer",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -820,7 +842,9 @@
     "text": "wenn es finanziell knapp wird",
     "t": 259
    },
-   "example_new": "Die Zeit ist knapp."
+   "example_new": "Die Zeit ist knapp.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -835,7 +859,9 @@
     "text": "Ich lebe auf relativ bescheidenem Fuß",
     "t": 278
    },
-   "example_new": "Sie leben auf bescheidenem Fuß."
+   "example_new": "Sie leben auf bescheidenem Fuß.",
+   "icon": "shoe",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -880,7 +906,9 @@
     "text": "ob ich das nicht hauptberuflich machen sollte",
     "t": 375
    },
-   "example_new": "Sie ist hauptberuflich Fotografin."
+   "example_new": "Sie ist hauptberuflich Fotografin.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -940,7 +968,9 @@
     "text": "Und Zufriedenheit, ganz allgemein gesagt.",
     "t": 590
    },
-   "example_new": "Zufriedenheit ist wichtiger als Reichtum."
+   "example_new": "Zufriedenheit ist wichtiger als Reichtum.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -985,7 +1015,9 @@
     "text": "Bedingungslose Liebe.",
     "t": 729
    },
-   "example_new": "Ihre Liebe ist bedingungslos."
+   "example_new": "Ihre Liebe ist bedingungslos.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -995,7 +1027,8 @@
     "label": "Zeit",
     "items": [
      "die Phase"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Geld",
@@ -1008,7 +1041,8 @@
      "auskommen mit",
      "überweisen",
      "knapp"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Arbeit",
@@ -1016,7 +1050,8 @@
      "die Rentnerin",
      "das Gehalt",
      "hauptberuflich"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Leben",
@@ -1024,7 +1059,8 @@
      "die Grundlage",
      "das Nötigste",
      "die Beerdigung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1032,49 +1068,57 @@
      "erfüllen",
      "die Zufriedenheit",
      "bedingungslos"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Lebensstil",
     "items": [
      "auf bescheidenem Fuß leben"
-    ]
+    ],
+    "icon": "shoe"
    },
    {
     "label": "Beziehungen",
     "items": [
      "abhängig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "die Eigentumswohnung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "das Privileg"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesundheit",
     "items": [
      "die Krankenkasse"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
     "items": [
      "bedingt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "unbezahlbar"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

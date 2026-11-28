@@ -603,7 +603,9 @@
     "text": "wenn Leute Rücksicht auf mich nehmen",
     "t": 31
    },
-   "example_new": "Bitte nimm Rücksicht auf die Nachbarn!"
+   "example_new": "Bitte nimm Rücksicht auf die Nachbarn!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -649,7 +651,9 @@
     "text": "dieses Selbstbewusstsein aufzubauen",
     "t": 92
    },
-   "example_new": "Sie hat viel Selbstbewusstsein."
+   "example_new": "Sie hat viel Selbstbewusstsein.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -664,7 +668,9 @@
     "text": "Ich fühle mich manchmal frustriert",
     "t": 114
    },
-   "example_new": "Er ist frustriert, weil es nicht klappt."
+   "example_new": "Er ist frustriert, weil es nicht klappt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -679,7 +685,9 @@
     "text": "Ich fühle mich unwohl",
     "t": 138
    },
-   "example_new": "In großen Gruppen fühle ich mich unwohl."
+   "example_new": "In großen Gruppen fühle ich mich unwohl.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -771,7 +779,9 @@
     "text": "Häufig die Betonung.",
     "t": 240
    },
-   "example_new": "Die Betonung liegt auf der ersten Silbe."
+   "example_new": "Die Betonung liegt auf der ersten Silbe.",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -802,7 +812,9 @@
     "text": "wunderbar mit Händen und Füßen unterhalten",
     "t": 263
    },
-   "example_new": "Wir haben uns mit Händen und Füßen verständigt."
+   "example_new": "Wir haben uns mit Händen und Füßen verständigt.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -849,7 +861,9 @@
     "t": 367
    },
    "example_new": "Stell bitte den Fernseher ab!",
-   "forms": "stellt ab – hat abgestellt"
+   "forms": "stellt ab – hat abgestellt",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -864,7 +878,9 @@
     "text": "Ich denke, sie sind begeistert davon.",
     "t": 417
    },
-   "example_new": "Wir waren begeistert vom Konzert."
+   "example_new": "Wir waren begeistert vom Konzert.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -895,7 +911,9 @@
     "text": "sich Mühe geben",
     "t": 467
    },
-   "example_new": "Er gibt sich viel Mühe."
+   "example_new": "Er gibt sich viel Mühe.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -911,7 +929,9 @@
     "t": 621
    },
    "example_new": "Meine Lehrerin hat mich immer ermutigt.",
-   "forms": "ermutigt – hat ermutigt"
+   "forms": "ermutigt – hat ermutigt",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -926,7 +946,9 @@
     "text": "keine Hemmungen haben",
     "t": 736
    },
-   "example_new": "Er hat keine Hemmungen, Fremde anzusprechen."
+   "example_new": "Er hat keine Hemmungen, Fremde anzusprechen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -957,7 +979,9 @@
     "t": 841
    },
    "example_new": "Ich schätze deine Hilfe sehr wert.",
-   "forms": "schätzt wert – hat wertgeschätzt"
+   "forms": "schätzt wert – hat wertgeschätzt",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -984,7 +1008,8 @@
      "Rücksicht nehmen",
      "ermutigen",
      "wertschätzen"
-    ]
+    ],
+    "icon": "hand-grab"
    },
    {
     "label": "Verhalten",
@@ -992,7 +1017,8 @@
      "sich anpassen",
      "entsprechend",
      "gewillt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
@@ -1002,7 +1028,8 @@
      "flüssig",
      "sich einschleichen",
      "sich Mühe geben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1013,19 +1040,22 @@
      "abstellen",
      "begeistert",
      "die Hemmung"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Charakter",
     "items": [
      "verschlossen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Aussprache",
     "items": [
      "die Betonung"
-    ]
+    ],
+    "icon": "alphabet-latin"
    },
    {
     "label": "Kommunikation",
@@ -1034,19 +1064,22 @@
      "mit Händen und Füßen",
      "ringen um",
      "diesbezüglich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "niedlich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Entwicklung",
     "items": [
      "aufblühen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

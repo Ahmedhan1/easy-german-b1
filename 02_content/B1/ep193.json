@@ -714,8 +714,8 @@
     "t": 0
    },
    "example_new": "Ich habe Lust auf Pizza.",
-   "icon": "mood-smile",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-smile"
   },
   {
    "id": "v02",
@@ -746,8 +746,8 @@
     "t": 51
    },
    "example_new": "Sie arbeitet in der Kommunikationsabteilung.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v04",
@@ -763,8 +763,8 @@
     "t": 71
    },
    "example_new": "Die Rentenversicherung schickt jedes Jahr einen Brief.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v05",
@@ -780,8 +780,8 @@
     "t": 90
    },
    "example_new": "Im Job habe ich viel Kundenkontakt.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v06",
@@ -859,8 +859,8 @@
     "t": 229
    },
    "example_new": "Sie arbeitet als Veranstaltungskauffrau.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v11",
@@ -876,8 +876,8 @@
     "t": 251
    },
    "example_new": "Die Krankenschwester misst Fieber.",
-   "icon": "nurse",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "nurse"
   },
   {
    "id": "v12",
@@ -893,8 +893,8 @@
     "t": 251
    },
    "example_new": "Rufen Sie unsere Kundenbetreuung an.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v13",
@@ -910,8 +910,8 @@
     "t": 313
    },
    "example_new": "Der Architekt plant das Haus.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v14",
@@ -927,8 +927,8 @@
     "t": 476
    },
    "example_new": "Das ist nur eine Zwischenphase.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v15",
@@ -959,8 +959,8 @@
     "t": 543
    },
    "example_new": "Sie trägt viel Verantwortung.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v17",
@@ -1022,8 +1022,8 @@
     "t": 657
    },
    "example_new": "Der Sport kommt bei mir zu kurz.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v21",
@@ -1039,8 +1039,8 @@
     "t": 677
    },
    "example_new": "Im Homeoffice baue ich mir eine Routine auf.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v22",
@@ -1057,8 +1057,8 @@
    },
    "example_new": "Ich befasse mich mit Geschichte.",
    "forms": "befasst sich – hat sich befasst",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v23",
@@ -1075,8 +1075,8 @@
    },
    "example_new": "Oma kocht Marmelade ein.",
    "forms": "kocht ein – hat eingekocht",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v24",
@@ -1092,8 +1092,8 @@
     "t": 781
    },
    "example_new": "Wie geht's? – Kann nicht meckern!",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   }
  ],
  "vocab_map": {

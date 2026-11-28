@@ -860,7 +860,9 @@
     "t": 682
    },
    "example_new": "Kann ich mir dein Fahrrad ausleihen?",
-   "forms": "leiht aus – hat ausgeliehen"
+   "forms": "leiht aus – hat ausgeliehen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -921,7 +923,9 @@
     "t": 908
    },
    "example_new": "Können Sie mir 50 Euro wechseln?",
-   "forms": "wechselt – hat gewechselt"
+   "forms": "wechselt – hat gewechselt",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -951,7 +955,9 @@
     "text": "Reue, verpasste Chancen und Kritik",
     "t": 1137
    },
-   "example_new": "Er zeigt keine Reue."
+   "example_new": "Er zeigt keine Reue.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -967,7 +973,9 @@
     "t": 1137
    },
    "example_new": "Ich habe den Bus verpasst.",
-   "forms": "verpasst – hat verpasst"
+   "forms": "verpasst – hat verpasst",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1015,13 +1023,15 @@
      "die Endung",
      "die Ersatzform",
      "der Infinitiv"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Bewertung",
     "items": [
      "grundlegend"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Denken",
@@ -1029,14 +1039,16 @@
      "sich etwas vorstellen",
      "die Vermutung",
      "das Gedankenexperiment"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "geduldig",
      "diszipliniert"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -1044,45 +1056,52 @@
      "höflich",
      "unhöflich",
      "der Ratschlag"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "verwechseln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "idiomatisch",
      "gehoben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "ausleihen",
      "verpassen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Geld",
     "items": [
      "wechseln"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Reue"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Planen",
     "items": [
      "sich etwas aufheben"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -758,7 +758,9 @@
     "text": "Das sind alles meine Herzensmenschen.",
     "t": 320
    },
-   "example_new": "Sie ist mein Herzensmensch."
+   "example_new": "Sie ist mein Herzensmensch.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -774,7 +776,9 @@
     "t": 320
    },
    "example_new": "Als er die Nachricht hörte, ist er ausgeflippt.",
-   "forms": "flippt aus – ist ausgeflippt"
+   "forms": "flippt aus – ist ausgeflippt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -789,7 +793,9 @@
     "text": "Ich bin echt gesegnet",
     "t": 320
    },
-   "example_new": "Wir sind mit tollen Nachbarn gesegnet."
+   "example_new": "Wir sind mit tollen Nachbarn gesegnet.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -955,7 +961,9 @@
     "text": "ins kalte Wasser zu springen",
     "t": 799
    },
-   "example_new": "Beim neuen Job bin ich ins kalte Wasser gesprungen."
+   "example_new": "Beim neuen Job bin ich ins kalte Wasser gesprungen.",
+   "icon": "glass-full",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -974,7 +982,8 @@
      "der Herzensmensch",
      "die Bekannte",
      "die Vertrauensbasis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -982,7 +991,8 @@
      "das Stichwort",
      "tiefgründig",
      "oberflächlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -991,50 +1001,58 @@
      "reserviert",
      "eigenbrötlerisch",
      "verkopft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Herausforderungen",
     "items": [
      "überstehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Leben",
     "items": [
      "der Lebensabschnitt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "ausflippen",
      "gesegnet"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Lernen",
     "items": [
      "sich bemühen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Natur",
     "items": [
      "die Schale"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "die Wechselwirkung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "ins kalte Wasser springen"
-    ]
+    ],
+    "icon": "glass-full"
    }
   ]
  },

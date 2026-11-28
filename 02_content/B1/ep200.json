@@ -1138,28 +1138,30 @@
    "title_en": "Comparative clauses with als ob",
    "level_note": null,
    "explanation": "'als ob' introduces an unreal comparison ('as if'). The verb goes to the end, usually in Konjunktiv II: als ob ich krank wäre. In everyday speech, the indicative is also used: als ob man nicht so viel machen kann.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Hauptsatz",
      "als ob + …",
      "Verb am Ende"
     ],
-    [
-     "Es fühlt sich an,",
-     "als ob der Tag kurz",
-     "wäre."
-    ],
-    [
-     "Er tut so,",
-     "als ob er nichts",
-     "wüsste."
-    ],
-    [
-     "Es sieht aus,",
-     "als ob es gleich",
-     "schneien würde."
+    "rows": [
+     [
+      "Es fühlt sich an,",
+      "als ob der Tag kurz",
+      "wäre."
+     ],
+     [
+      "Er tut so,",
+      "als ob er nichts",
+      "wüsste."
+     ],
+     [
+      "Es sieht aus,",
+      "als ob es gleich",
+      "schneien würde."
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "als ob man nicht so viel machen kann",
@@ -1173,14 +1175,14 @@
    ],
    "pitfall": "With 'als' alone, the verb comes directly after 'als': als wäre der Tag kurz.",
    "quick_check": [
-    [
-     "Es fühlt sich an, als ob es schon dunkel ___ (sein).",
-     "wäre"
-    ],
-    [
-     "Er tut so, als ob er keine Zeit ___ (haben).",
-     "hätte"
-    ]
+    {
+     "q": "Es fühlt sich an, als ob es schon dunkel ___ (sein).",
+     "a": "wäre"
+    },
+    {
+     "q": "Er tut so, als ob er keine Zeit ___ (haben).",
+     "a": "hätte"
+    }
    ]
   }
  ],

@@ -787,7 +787,9 @@
     "text": "ein Sachbuch über Aktivismus",
     "t": 54
    },
-   "example_new": "Ich lese lieber Sachbücher als Romane."
+   "example_new": "Ich lese lieber Sachbücher als Romane.",
+   "icon": "book",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -818,7 +820,9 @@
     "t": 100
    },
    "example_new": "Ich kann Schokolade nicht widerstehen.",
-   "forms": "widersteht – hat widerstanden"
+   "forms": "widersteht – hat widerstanden",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -833,7 +837,9 @@
     "text": "Einen Gutschein zum Verschenken.",
     "t": 153
    },
-   "example_new": "Ich schenke ihr einen Gutschein."
+   "example_new": "Ich schenke ihr einen Gutschein.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -863,7 +869,9 @@
     "text": "zurzeit Noten",
     "t": 222
    },
-   "example_new": "Kannst du Noten lesen?"
+   "example_new": "Kannst du Noten lesen?",
+   "icon": "music",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -878,7 +886,9 @@
     "text": "immer drei, vier Bücher parallel",
     "t": 247
    },
-   "example_new": "Ich mache zwei Kurse parallel."
+   "example_new": "Ich mache zwei Kurse parallel.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -909,7 +919,9 @@
     "text": "auf meinem Nachttisch",
     "t": 247
    },
-   "example_new": "Das Buch liegt auf dem Nachttisch."
+   "example_new": "Das Buch liegt auf dem Nachttisch.",
+   "icon": "table",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -925,7 +937,9 @@
     "t": 269
    },
    "example_new": "Ich habe kurz in das Buch reingelesen.",
-   "forms": "liest rein – hat reingelesen"
+   "forms": "liest rein – hat reingelesen",
+   "icon": "book",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -941,7 +955,9 @@
     "t": 457
    },
    "example_new": "Nach der Arbeit muss ich erst mal runterkommen.",
-   "forms": "kommt runter – ist runtergekommen"
+   "forms": "kommt runter – ist runtergekommen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -956,7 +972,9 @@
     "text": "von der Hektik wieder ruhig wird",
     "t": 457
    },
-   "example_new": "Ich mag keine Hektik am Morgen."
+   "example_new": "Ich mag keine Hektik am Morgen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -971,7 +989,9 @@
     "text": "den Kopf frei zu bekommen",
     "t": 467
    },
-   "example_new": "Beim Joggen bekomme ich den Kopf frei."
+   "example_new": "Beim Joggen bekomme ich den Kopf frei.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -987,7 +1007,9 @@
     "t": 487
    },
    "example_new": "Schlagt bitte Seite 20 auf!",
-   "forms": "schlägt auf – hat aufgeschlagen"
+   "forms": "schlägt auf – hat aufgeschlagen",
+   "icon": "book",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1096,7 +1118,9 @@
     "t": 749
    },
    "example_new": "Sie blättert in einer Zeitschrift.",
-   "forms": "blättert – hat geblättert"
+   "forms": "blättert – hat geblättert",
+   "icon": "leaf",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1112,7 +1136,9 @@
     "t": 749
    },
    "example_new": "Die Zeit in Spanien hat mich geprägt.",
-   "forms": "prägt – hat geprägt"
+   "forms": "prägt – hat geprägt",
+   "icon": "shape",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1122,13 +1148,15 @@
     "label": "Krimi",
     "items": [
      "der Fall"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "zusammenhängen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Literatur",
@@ -1140,7 +1168,8 @@
      "aufschlagen",
      "die Fantasie anregen",
      "blättern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1148,13 +1177,15 @@
      "widerstehen",
      "runterkommen",
      "den Kopf frei bekommen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Einkaufen",
     "items": [
      "der Gutschein"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Bewertung",
@@ -1162,56 +1193,65 @@
      "beeindruckend",
      "bereichernd",
      "mitreißend"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Musik",
     "items": [
      "die Noten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "parallel"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sprengen",
      "gestehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Nachttisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "die Hektik"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "ausblenden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewegung",
     "items": [
      "krabbeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entwicklung",
     "items": [
      "prägen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

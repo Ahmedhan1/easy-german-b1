@@ -418,7 +418,9 @@
     "text": "wenn man erstaunt ist",
     "t": 19
    },
-   "example_new": "Sie war erstaunt über die Nachricht."
+   "example_new": "Sie war erstaunt über die Nachricht.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -434,7 +436,9 @@
     "t": 35
    },
    "example_new": "Er seufzt tief.",
-   "forms": "seufzt – hat geseufzt"
+   "forms": "seufzt – hat geseufzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -449,7 +453,9 @@
     "text": "zur Erleichterung",
     "t": 35
    },
-   "example_new": "Zu meiner Erleichterung war alles gut."
+   "example_new": "Zu meiner Erleichterung war alles gut.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -465,7 +471,9 @@
     "t": 35
    },
    "example_new": "Ich bedauere das sehr.",
-   "forms": "bedauert – hat bedauert"
+   "forms": "bedauert – hat bedauert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -481,7 +489,9 @@
     "t": 45
    },
    "example_new": "Ich wundere mich über sein Verhalten.",
-   "forms": "wundert sich – hat sich gewundert"
+   "forms": "wundert sich – hat sich gewundert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -511,7 +521,9 @@
     "text": "Verwunderung oder Überraschung",
     "t": 85
    },
-   "example_new": "Zu meiner Verwunderung kam er pünktlich."
+   "example_new": "Zu meiner Verwunderung kam er pünktlich.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -542,7 +554,9 @@
     "text": "wenn Sie enttäuscht sind",
     "t": 157
    },
-   "example_new": "Ich bin enttäuscht von dir."
+   "example_new": "Ich bin enttäuscht von dir.",
+   "icon": "mood-sad-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -572,7 +586,9 @@
     "text": "„ach“ kann auch resigniert sein",
     "t": 207
    },
-   "example_new": "Sie zuckte resigniert mit den Schultern."
+   "example_new": "Sie zuckte resigniert mit den Schultern.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -587,7 +603,9 @@
     "text": "das ist aber ärgerlich",
     "t": 225
    },
-   "example_new": "Das ist wirklich ärgerlich!"
+   "example_new": "Das ist wirklich ärgerlich!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -602,7 +620,9 @@
     "text": "wenn man fassungslos ist",
     "t": 239
    },
-   "example_new": "Wir waren fassungslos."
+   "example_new": "Wir waren fassungslos.",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -612,13 +632,15 @@
     "label": "Denken",
     "items": [
      "enträtseln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
     "items": [
      "der Ausdruck"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -633,25 +655,29 @@
      "resigniert",
      "ärgerlich",
      "fassungslos"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Grammatik",
     "items": [
      "die Interjektion"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Probleme",
     "items": [
      "schiefgehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "die Abwertung"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

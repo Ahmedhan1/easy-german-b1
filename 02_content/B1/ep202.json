@@ -602,7 +602,9 @@
     "text": "das von Mauern umgeben war",
     "t": 90
    },
-   "example_new": "Das Haus ist von Bäumen umgeben."
+   "example_new": "Das Haus ist von Bäumen umgeben.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -633,7 +635,9 @@
     "text": "ein sehr intensiver, ausgiebiger Traum",
     "t": 90
    },
-   "example_new": "Wir haben ausgiebig gefrühstückt."
+   "example_new": "Wir haben ausgiebig gefrühstückt.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -649,7 +653,9 @@
     "t": 119
    },
    "example_new": "Mein Computer ist abgestürzt.",
-   "forms": "stürzt ab – ist abgestürzt"
+   "forms": "stürzt ab – ist abgestürzt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -679,7 +685,9 @@
     "text": "aus der Vogelperspektive",
     "t": 168
    },
-   "example_new": "Aus der Vogelperspektive sieht die Stadt klein aus."
+   "example_new": "Aus der Vogelperspektive sieht die Stadt klein aus.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -740,7 +748,9 @@
     "text": "deshalb war ich umso erstaunter",
     "t": 235
    },
-   "example_new": "Ich war erstaunt über seine Antwort."
+   "example_new": "Ich war erstaunt über seine Antwort.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -786,7 +796,9 @@
     "text": "das ist gruselig",
     "t": 298
    },
-   "example_new": "Der Film war ganz schön gruselig."
+   "example_new": "Der Film war ganz schön gruselig.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -831,7 +843,9 @@
     "text": "so ein erleichterndes Gefühl",
     "t": 350
    },
-   "example_new": "Die Nachricht war erleichternd."
+   "example_new": "Die Nachricht war erleichternd.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -846,7 +860,9 @@
     "text": "Diesen Traum hatte ich wiederkehrend",
     "t": 512
    },
-   "example_new": "Ich habe wiederkehrende Kopfschmerzen."
+   "example_new": "Ich habe wiederkehrende Kopfschmerzen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -933,76 +949,88 @@
     "label": "Erinnerung",
     "items": [
      "der Fetzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schlaf",
     "items": [
      "der Albtraum",
      "schweißgebadet"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Geschichte",
     "items": [
      "mittelalterlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Orte",
     "items": [
      "umgeben"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Herausforderungen",
     "items": [
      "überwinden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "ausgiebig",
      "wiederkehrend"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Verkehr",
     "items": [
      "abstürzen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Bewertung",
     "items": [
      "unterhaltsam"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "die Vogelperspektive"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Film",
     "items": [
      "die Verfolgungsjagd"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kochen",
     "items": [
      "vermischen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "hochschwanger",
      "der Kinderwunsch"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Gefühle",
@@ -1010,39 +1038,45 @@
      "erstaunt",
      "gruselig",
      "erleichternd"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Sicherheit",
     "items": [
      "einbrechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Probleme",
     "items": [
      "verzwickt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "das Muster",
      "wahllos"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewegung",
     "items": [
      "schweben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Psychologie",
     "items": [
      "das Unterbewusstsein",
      "verarbeiten"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

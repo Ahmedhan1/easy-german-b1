@@ -791,8 +791,8 @@
     "t": 0
    },
    "example_new": "Die Apotheke ist um die Ecke.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v02",
@@ -808,8 +808,8 @@
     "t": 43
    },
    "example_new": "Wie sind die Öffnungszeiten?",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v03",
@@ -825,8 +825,8 @@
     "t": 65
    },
    "example_new": "Welcher Arzt hat am Wochenende Dienst?",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v04",
@@ -842,8 +842,8 @@
     "t": 77
    },
    "example_new": "Am Sonntag hat eine Apotheke Notdienst.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v05",
@@ -859,8 +859,8 @@
     "t": 112
    },
    "example_new": "Das Medikament liegt hinter dem Tresen.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v06",
@@ -876,8 +876,8 @@
     "t": 139
    },
    "example_new": "Im Winter brauche ich Feuchtigkeitscreme.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v07",
@@ -893,8 +893,8 @@
     "t": 163
    },
    "example_new": "Ich habe seit Tagen Husten.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v08",
@@ -910,8 +910,8 @@
     "t": 230
    },
    "example_new": "Trag die Salbe zweimal täglich auf.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v09",
@@ -927,8 +927,8 @@
     "t": 206
    },
    "example_new": "Hast du ein Pflaster?",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v10",
@@ -944,8 +944,8 @@
     "t": 312
    },
    "example_new": "Das Kind hat hohes Fieber.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v11",
@@ -962,8 +962,8 @@
    },
    "example_new": "Bitte beachten Sie die Dosierung.",
    "forms": "beachtet – hat beachtet",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v12",
@@ -979,8 +979,8 @@
     "t": 354
    },
    "example_new": "Gute Besserung, ich hoffe, es geht dir bald besser!",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v13",
@@ -996,8 +996,8 @@
     "t": 407
    },
    "example_new": "Der Arzt stellt ein Rezept aus.",
-   "icon": "prescription",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "prescription"
   },
   {
    "id": "v14",
@@ -1013,8 +1013,8 @@
     "t": 437
    },
    "example_new": "Dieses Medikament ist rezeptpflichtig.",
-   "icon": "prescription",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "prescription"
   },
   {
    "id": "v15",
@@ -1030,8 +1030,8 @@
     "t": 431
    },
    "example_new": "Mein Hals ist entzündet.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v16",
@@ -1047,8 +1047,8 @@
     "t": 490
    },
    "example_new": "Ich löse das Rezept in der Apotheke ein.",
-   "icon": "prescription",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "prescription"
   },
   {
    "id": "v17",
@@ -1064,8 +1064,8 @@
     "t": 493
    },
    "example_new": "Vergessen Sie Ihre Gesundheitskarte nicht!",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v18",
@@ -1081,8 +1081,8 @@
     "t": 497
    },
    "example_new": "Die Dosierung steht auf der Packung.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v19",
@@ -1098,8 +1098,8 @@
     "t": 522
    },
    "example_new": "Für Medikamente gibt es eine Zuzahlung.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v20",
@@ -1115,8 +1115,8 @@
     "t": 522
    },
    "example_new": "Ich brauche einen Beleg für die Steuer.",
-   "icon": "receipt",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "receipt"
   },
   {
    "id": "v21",
@@ -1133,8 +1133,8 @@
    },
    "example_new": "Nach dem Essen muss ich aufstoßen.",
    "forms": "stößt auf – hat aufgestoßen",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v22",
@@ -1151,8 +1151,8 @@
    },
    "example_new": "Tee beruhigt den Magen.",
    "forms": "beruhigt – hat beruhigt",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v23",
@@ -1168,8 +1168,8 @@
     "t": 641
    },
    "example_new": "Dieses Mittel ist freiverkäuflich.",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v24",
@@ -1185,8 +1185,8 @@
     "t": 687
    },
    "example_new": "Danke für die Beratung!",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   },
   {
    "id": "v25",
@@ -1203,8 +1203,8 @@
    },
    "example_new": "Stress kann Kopfschmerzen hervorrufen.",
    "forms": "ruft hervor – hat hervorgerufen",
-   "icon": "first-aid-kit",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "first-aid-kit"
   }
  ],
  "vocab_map": {

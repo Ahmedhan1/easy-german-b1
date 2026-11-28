@@ -780,7 +780,9 @@
     "text": "wir sind schon spät dran",
     "t": 149
    },
-   "example_new": "Beeil dich, wir sind spät dran!"
+   "example_new": "Beeil dich, wir sind spät dran!",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -795,7 +797,9 @@
     "text": "die Fähre zu bekommen",
     "t": 149
    },
-   "example_new": "Wir nehmen die Fähre nach Asien."
+   "example_new": "Wir nehmen die Fähre nach Asien.",
+   "icon": "ferry",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -811,7 +815,9 @@
     "t": 205
    },
    "example_new": "Ich pendle jeden Tag nach Hamburg.",
-   "forms": "pendelt – ist gependelt"
+   "forms": "pendelt – ist gependelt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -857,7 +863,9 @@
     "t": 335
    },
    "example_new": "Wir verhandeln über den Preis.",
-   "forms": "verhandelt – hat verhandelt"
+   "forms": "verhandelt – hat verhandelt",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -873,7 +881,9 @@
     "t": 346
    },
    "example_new": "Auf dem Flohmarkt kann man handeln.",
-   "forms": "handelt – hat gehandelt"
+   "forms": "handelt – hat gehandelt",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -888,7 +898,9 @@
     "text": "Magst du Kastanien?",
     "t": 468
    },
-   "example_new": "Im Winter essen wir heiße Kastanien."
+   "example_new": "Im Winter essen wir heiße Kastanien.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -934,7 +946,9 @@
     "text": "vorrätig haben",
     "t": 555
    },
-   "example_new": "Das Buch ist leider nicht vorrätig."
+   "example_new": "Das Buch ist leider nicht vorrätig.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -949,7 +963,9 @@
     "text": "Also ein perfektes Mitbringsel",
     "t": 606
    },
-   "example_new": "Ich bringe ein Mitbringsel aus dem Urlaub mit."
+   "example_new": "Ich bringe ein Mitbringsel aus dem Urlaub mit.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -964,7 +980,9 @@
     "text": "„Komfort für den Gaumen“",
     "t": 645
    },
-   "example_new": "Das ist ein Fest für den Gaumen."
+   "example_new": "Das ist ein Fest für den Gaumen.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1009,7 +1027,9 @@
     "text": "Du bist der Betreiber dieses wunderbaren Buchcafés",
     "t": 1041
    },
-   "example_new": "Der Betreiber des Hotels ist sehr nett."
+   "example_new": "Der Betreiber des Hotels ist sehr nett.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1040,7 +1060,9 @@
     "text": "einen Schwerpunkt auf allem, was Türkei-bezogen ist",
     "t": 1080
    },
-   "example_new": "Der Schwerpunkt des Kurses ist Grammatik."
+   "example_new": "Der Schwerpunkt des Kurses ist Grammatik.",
+   "icon": "focus",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1071,7 +1093,9 @@
     "t": 1143
    },
    "example_new": "Der Zug fällt heute aus.",
-   "forms": "fällt aus – ist ausgefallen"
+   "forms": "fällt aus – ist ausgefallen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1113,27 +1137,31 @@
     "items": [
      "herrlich",
      "überbieten"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Ordnung",
     "items": [
      "durcheinander",
      "ordentlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "spät dran sein"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Verkehr",
     "items": [
      "die Fähre",
      "ausfallen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Arbeit",
@@ -1141,19 +1169,22 @@
      "pendeln",
      "der Betreiber",
      "der Schwerpunkt"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Richtung",
     "items": [
      "umgekehrt"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Tiere",
     "items": [
      "die Möwe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
@@ -1161,32 +1192,37 @@
      "verhandeln",
      "handeln",
      "vorrätig"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Essen",
     "items": [
      "die Kastanie"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Kochen",
     "items": [
      "schälen",
      "das Gewürz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "das Mitbringsel"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Körper",
     "items": [
      "der Gaumen"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Kultur",
@@ -1194,19 +1230,22 @@
      "die Gastfreundschaft",
      "der Gastgeber",
      "der Kulturschock"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnen",
     "items": [
      "hängen bleiben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "die Aufgeschlossenheit"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

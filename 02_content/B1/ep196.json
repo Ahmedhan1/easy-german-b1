@@ -697,8 +697,8 @@
     "t": 2
    },
    "example_new": "Mit dem Autoreisezug fährt man mit dem Auto in den Süden.",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   },
   {
    "id": "v04",
@@ -715,8 +715,8 @@
    },
    "example_new": "Wir brechen früh am Morgen auf.",
    "forms": "bricht auf – ist aufgebrochen",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v05",
@@ -762,8 +762,8 @@
     "t": 108
    },
    "example_new": "Wir leben auf engstem Raum.",
-   "icon": "space",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "space"
   },
   {
    "id": "v08",
@@ -779,8 +779,8 @@
     "t": 121
    },
    "example_new": "Mein Auto ist in die Jahre gekommen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v09",
@@ -796,8 +796,8 @@
     "t": 143
    },
    "example_new": "Achtung, eine Durchsage!",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v10",
@@ -813,8 +813,8 @@
     "t": 241
    },
    "example_new": "Unser Abteil ist ganz hinten.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -861,8 +861,8 @@
    },
    "example_new": "Ich beziehe das Bett frisch.",
    "forms": "bezieht – hat bezogen",
-   "icon": "bed",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "bed"
   },
   {
    "id": "v14",
@@ -878,8 +878,8 @@
     "t": 453
    },
    "example_new": "Nach der Niederlage war die Stimmung im Keller.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v15",
@@ -910,8 +910,8 @@
     "t": 510
    },
    "example_new": "Hier darf man nur Schrittgeschwindigkeit fahren.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v17",
@@ -927,8 +927,8 @@
     "t": 563
    },
    "example_new": "Der Zug steht auf dem Abstellgleis.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v18",
@@ -944,8 +944,8 @@
     "t": 692
    },
    "example_new": "Ich suche eine Mitfahrgelegenheit nach München.",
-   "icon": "share",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "share"
   },
   {
    "id": "v19",
@@ -991,8 +991,8 @@
     "t": 916
    },
    "example_new": "Wandern wirkt entschleunigend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -1009,8 +1009,8 @@
    },
    "example_new": "Lass das Haus nicht auskühlen!",
    "forms": "kühlt aus – ist ausgekühlt",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v23",
@@ -1026,8 +1026,8 @@
     "t": 1196
    },
    "example_new": "Die Ungewissheit ist schwer zu ertragen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v24",
@@ -1043,8 +1043,8 @@
     "t": 1196
    },
    "example_new": "Ich fühle mich hier heimisch.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v25",
@@ -1060,8 +1060,8 @@
     "t": 1281
    },
    "example_new": "Im Speisewagen gibt es Kaffee.",
-   "icon": "car",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "car"
   }
  ],
  "vocab_map": {

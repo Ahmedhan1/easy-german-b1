@@ -859,8 +859,8 @@
    },
    "example_new": "Darf ich mich mal umschauen?",
    "forms": "schaut sich um – hat sich umgeschaut",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v02",
@@ -892,8 +892,8 @@
    },
    "example_new": "Kannst du mich vom Bahnhof abholen?",
    "forms": "holt ab – hat abgeholt",
-   "icon": "pick",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "pick"
   },
   {
    "id": "v04",
@@ -909,8 +909,8 @@
     "t": 75
    },
    "example_new": "Die Veranstaltung beginnt um acht.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v05",
@@ -941,8 +941,8 @@
     "t": 216
    },
    "example_new": "Mein Vater sammelt Schallplatten.",
-   "icon": "vinyl",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "vinyl"
   },
   {
    "id": "v07",
@@ -958,8 +958,8 @@
     "t": 232
    },
    "example_new": "Der Stadtrundgang dauert zwei Stunden.",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   },
   {
    "id": "v08",
@@ -975,8 +975,8 @@
     "t": 232
    },
    "example_new": "Der Kongress findet in Leipzig statt.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v09",
@@ -992,8 +992,8 @@
     "t": 244
    },
    "example_new": "Ich schreibe den Abschlussbericht.",
-   "icon": "report",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "report"
   },
   {
    "id": "v10",
@@ -1024,8 +1024,8 @@
     "t": 264
    },
    "example_new": "Die Pfarrerin hält den Gottesdienst.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v12",
@@ -1102,8 +1102,8 @@
     "t": 579
    },
    "example_new": "Beim Joggen bekomme ich den Kopf frei.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v17",
@@ -1119,8 +1119,8 @@
     "t": 579
    },
    "example_new": "Sie arbeitet im Personalbereich.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v18",
@@ -1136,8 +1136,8 @@
     "t": 595
    },
    "example_new": "Die Fassade wurde renoviert.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v19",
@@ -1153,8 +1153,8 @@
     "t": 643
    },
    "example_new": "Das Haus wurde instand gesetzt.",
-   "icon": "restore",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "restore"
   },
   {
    "id": "v20",
@@ -1170,8 +1170,8 @@
     "t": 661
    },
    "example_new": "Was ist die Spezialität des Hauses?",
-   "icon": "tools-kitchen-2",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tools-kitchen-2"
   },
   {
    "id": "v21",
@@ -1202,8 +1202,8 @@
     "t": 760
    },
    "example_new": "Rom ist sehr geschichtsreich.",
-   "icon": "history",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "history"
   },
   {
    "id": "v23",
@@ -1219,8 +1219,8 @@
     "t": 822
    },
    "example_new": "Auf dem Reichstag ist eine Glaskuppel.",
-   "icon": "glass",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "glass"
   },
   {
    "id": "v24",
@@ -1251,8 +1251,8 @@
     "t": 869
    },
    "example_new": "Ich war total geflasht vom Konzert.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   }
  ],
  "vocab_map": {

@@ -570,7 +570,9 @@
     "t": 16
    },
    "example_new": "Im Urlaub habe ich mich mit einer Spanierin angefreundet.",
-   "forms": "freundet sich an – hat sich angefreundet"
+   "forms": "freundet sich an – hat sich angefreundet",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -601,7 +603,9 @@
     "t": 34
    },
    "example_new": "Ihre Geschichte hat mich inspiriert.",
-   "forms": "inspiriert – hat inspiriert"
+   "forms": "inspiriert – hat inspiriert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -632,7 +636,9 @@
     "t": 130
    },
    "example_new": "Sie haben die Fabrik in Wohnungen umgewandelt.",
-   "forms": "wandelt um – hat umgewandelt"
+   "forms": "wandelt um – hat umgewandelt",
+   "icon": "transform",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -647,7 +653,9 @@
     "text": "bei den Pfadfindern",
     "t": 152
    },
-   "example_new": "Als Kind war ich bei den Pfadfindern."
+   "example_new": "Als Kind war ich bei den Pfadfindern.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -663,7 +671,9 @@
     "t": 169
    },
    "example_new": "Im Sommer zelten wir am See.",
-   "forms": "zeltet – hat gezeltet"
+   "forms": "zeltet – hat gezeltet",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -754,7 +764,9 @@
     "text": "ein bisschen Bewunderung",
     "t": 407
    },
-   "example_new": "Ich habe große Bewunderung für sie."
+   "example_new": "Ich habe große Bewunderung für sie.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -846,7 +858,9 @@
     "text": "wenn er in Not ist",
     "t": 513
    },
-   "example_new": "Wenn du in Not bist, helfe ich dir."
+   "example_new": "Wenn du in Not bist, helfe ich dir.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -894,7 +908,9 @@
     "t": 653
    },
    "example_new": "Sie kramt in ihrer Handtasche.",
-   "forms": "kramt – hat gekramt"
+   "forms": "kramt – hat gekramt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -909,7 +925,9 @@
     "text": "kein Portemonnaie",
     "t": 653
    },
-   "example_new": "Ich habe mein Portemonnaie vergessen."
+   "example_new": "Ich habe mein Portemonnaie vergessen.",
+   "icon": "wallet",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -924,7 +942,9 @@
     "text": "mehr Erfolgserlebnisse",
     "t": 676
    },
-   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis."
+   "example_new": "Die bestandene Prüfung war ein Erfolgserlebnis.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -939,7 +959,9 @@
     "text": "in der Entwicklungshilfe in Afrika",
     "t": 714
    },
-   "example_new": "Sie arbeitet in der Entwicklungshilfe."
+   "example_new": "Sie arbeitet in der Entwicklungshilfe.",
+   "icon": "briefcase",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -956,7 +978,8 @@
      "sich ergänzen",
      "mitbegleiten",
      "zueinanderfinden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -964,7 +987,8 @@
      "der Freigeist",
      "nüchtern",
      "locker"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -972,63 +996,73 @@
      "inspirieren",
      "die Bewunderung",
      "das Erfolgserlebnis"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Veränderung",
     "items": [
      "umwandeln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "der Pfadfinder",
      "zelten"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Regeln",
     "items": [
      "befolgen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "alleinerziehend"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich melden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "die Werte"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Hilfe",
     "items": [
      "in Not sein"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Alltag",
     "items": [
      "kramen",
      "das Portemonnaie"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Arbeit",
     "items": [
      "die Entwicklungshilfe"
-    ]
+    ],
+    "icon": "briefcase"
    }
   ]
  },

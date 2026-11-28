@@ -593,7 +593,9 @@
     "text": "auf meine Intuition hören soll",
     "t": 45
    },
-   "example_new": "Ich vertraue meiner Intuition."
+   "example_new": "Ich vertraue meiner Intuition.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -641,7 +643,9 @@
     "t": 114
    },
    "example_new": "Ich bewundere deinen Mut.",
-   "forms": "bewundert – hat bewundert"
+   "forms": "bewundert – hat bewundert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -656,7 +660,9 @@
     "text": "Sei genauso mutig",
     "t": 129
    },
-   "example_new": "Das war sehr mutig von dir."
+   "example_new": "Das war sehr mutig von dir.",
+   "icon": "shield",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -704,7 +710,9 @@
     "t": 240
    },
    "example_new": "Das Aufstehen fällt mir schwer.",
-   "forms": "fällt schwer – ist schwergefallen"
+   "forms": "fällt schwer – ist schwergefallen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -719,7 +727,9 @@
     "text": "einfach weiter mein Ding durchzuziehen",
     "t": 271
    },
-   "example_new": "Sie zieht ihr Ding durch."
+   "example_new": "Sie zieht ihr Ding durch.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -735,7 +745,9 @@
     "t": 294
    },
    "example_new": "Das Buch hat mich gefesselt.",
-   "forms": "fesselt – hat gefesselt"
+   "forms": "fesselt – hat gefesselt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -750,7 +762,9 @@
     "text": "bei denen ich im Nachhinein dachte",
     "t": 315
    },
-   "example_new": "Im Nachhinein war es eine gute Entscheidung."
+   "example_new": "Im Nachhinein war es eine gute Entscheidung.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -765,7 +779,9 @@
     "text": "das ist sehr weise",
     "t": 334
    },
-   "example_new": "Meine Oma ist eine weise Frau."
+   "example_new": "Meine Oma ist eine weise Frau.",
+   "icon": "shield",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -828,7 +844,9 @@
     "t": 501
    },
    "example_new": "Ich komme gut mit ihm klar.",
-   "forms": "kommt klar – ist klargekommen"
+   "forms": "kommt klar – ist klargekommen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -874,7 +892,9 @@
     "text": "ein bisschen mehr Gelassenheit",
     "t": 566
    },
-   "example_new": "Mit dem Alter kommt die Gelassenheit."
+   "example_new": "Mit dem Alter kommt die Gelassenheit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -889,7 +909,9 @@
     "text": "ich bin einfach geduldiger geworden",
     "t": 590
    },
-   "example_new": "Sei geduldig mit dir!"
+   "example_new": "Sei geduldig mit dir!",
+   "icon": "shield",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -934,7 +956,9 @@
     "text": "mit den Menschen, die mir am Herzen liegen",
     "t": 729
    },
-   "example_new": "Meine Familie liegt mir am Herzen."
+   "example_new": "Meine Familie liegt mir am Herzen.",
+   "icon": "heart",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -945,13 +969,15 @@
     "items": [
      "das Ich",
      "sein Ding durchziehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "der Ratschlag"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -962,14 +988,16 @@
      "fesseln",
      "die Gelassenheit",
      "am Herzen liegen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "mitkriegen",
      "vorkommen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
@@ -977,31 +1005,36 @@
      "mutig",
      "weise",
      "geduldig"
-    ]
+    ],
+    "icon": "shield"
    },
    {
     "label": "Planen",
     "items": [
      "durchführen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entwicklung",
     "items": [
      "wachsen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Zeit",
     "items": [
      "im Nachhinein"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Erfolg",
     "items": [
      "gelingen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
@@ -1010,20 +1043,23 @@
      "nachvollziehen",
      "die Scheuklappen",
      "das Urteil"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "ein Risiko eingehen",
      "einen Weg einschlagen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "klarkommen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

@@ -925,7 +925,9 @@
     "text": "ein paar schöne Ecken der Stadt",
     "t": 13
    },
-   "example_new": "Kennst du eine ruhige Ecke im Park?"
+   "example_new": "Kennst du eine ruhige Ecke im Park?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -940,7 +942,9 @@
     "text": "das typische Postkartenmotiv",
     "t": 50
    },
-   "example_new": "Die Brücke ist ein beliebtes Postkartenmotiv."
+   "example_new": "Die Brücke ist ein beliebtes Postkartenmotiv.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -1000,7 +1004,9 @@
     "text": "ein Outfit für eine Mottoparty",
     "t": 235
    },
-   "example_new": "Das Motto der Party ist „80er“."
+   "example_new": "Das Motto der Party ist „80er“.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -1016,7 +1022,9 @@
     "t": 260
    },
    "example_new": "Zu Fasching verkleide ich mich als Pirat.",
-   "forms": "verkleidet sich – hat sich verkleidet"
+   "forms": "verkleidet sich – hat sich verkleidet",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1047,7 +1055,9 @@
     "text": "um noch ein paar Formalitäten abzuklären",
     "t": 364
    },
-   "example_new": "Die Formalitäten dauern lange."
+   "example_new": "Die Formalitäten dauern lange.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1063,7 +1073,9 @@
     "t": 364
    },
    "example_new": "Das muss ich erst mit dem Chef abklären.",
-   "forms": "klärt ab – hat abgeklärt"
+   "forms": "klärt ab – hat abgeklärt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -1093,7 +1105,9 @@
     "text": "Ich drehe nur meine Runde.",
     "t": 413
    },
-   "example_new": "Ich drehe noch eine Runde mit dem Hund."
+   "example_new": "Ich drehe noch eine Runde mit dem Hund.",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1123,7 +1137,9 @@
     "text": "finden hier regelmäßig Wochenmärkte statt",
     "t": 525
    },
-   "example_new": "Samstags gehe ich auf den Wochenmarkt."
+   "example_new": "Samstags gehe ich auf den Wochenmarkt.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1138,7 +1154,9 @@
     "text": "dieses Denkmal ist auch ein Wahrzeichen der Stadt",
     "t": 553
    },
-   "example_new": "Vor dem Rathaus steht ein Denkmal."
+   "example_new": "Vor dem Rathaus steht ein Denkmal.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1153,7 +1171,9 @@
     "text": "ein Wahrzeichen der Stadt",
     "t": 553
    },
-   "example_new": "Das Brandenburger Tor ist das Wahrzeichen Berlins."
+   "example_new": "Das Brandenburger Tor ist das Wahrzeichen Berlins.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1169,7 +1189,9 @@
     "t": 578
    },
    "example_new": "Am Samstag bummeln wir durch die Altstadt.",
-   "forms": "bummelt – ist gebummelt"
+   "forms": "bummelt – ist gebummelt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1184,7 +1206,9 @@
     "text": "Ich habe Spargel und Erdbeeren aus der Region verkauft.",
     "t": 605
    },
-   "example_new": "Im Mai gibt es frischen Spargel."
+   "example_new": "Im Mai gibt es frischen Spargel.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1199,7 +1223,9 @@
     "text": "Wetterbedingt geht es noch.",
     "t": 612
    },
-   "example_new": "Das Spiel fällt wetterbedingt aus."
+   "example_new": "Das Spiel fällt wetterbedingt aus.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1229,7 +1255,9 @@
     "text": "Ich hatte heute ein Vorstellungsgespräch",
     "t": 723
    },
-   "example_new": "Morgen habe ich ein Vorstellungsgespräch."
+   "example_new": "Morgen habe ich ein Vorstellungsgespräch.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1244,7 +1272,9 @@
     "text": "Danach war ich ein bisschen platt.",
     "t": 759
    },
-   "example_new": "Nach dem Umzug war ich total platt."
+   "example_new": "Nach dem Umzug war ich total platt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1285,7 +1315,8 @@
     "label": "Leben",
     "items": [
      "aufwachsen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Stadt",
@@ -1294,20 +1325,23 @@
      "das Postkartenmotiv",
      "das Denkmal",
      "das Wahrzeichen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Kunst",
     "items": [
      "das Atelier",
      "zeitgenössisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Musik",
     "items": [
      "die Chorprobe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
@@ -1316,13 +1350,15 @@
      "sich verkleiden",
      "eine Runde drehen",
      "bummeln"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Lernen",
     "items": [
      "einrosten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
@@ -1330,61 +1366,71 @@
      "die Formalitäten",
      "abklären",
      "das Vorstellungsgespräch"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Familie",
     "items": [
      "die Schwiegereltern"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Bewegung",
     "items": [
      "kreuz und quer"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
     "items": [
      "der Wochenmarkt"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Essen",
     "items": [
      "der Spargel"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Wetter",
     "items": [
      "wetterbedingt"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Studium",
     "items": [
      "die Vorlesung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "platt"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Natur",
     "items": [
      "die Weide"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "sich lohnen"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

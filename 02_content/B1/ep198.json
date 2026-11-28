@@ -752,7 +752,9 @@
     "t": 47
    },
    "example_new": "Er meckert immer über das Wetter.",
-   "forms": "meckert – hat gemeckert"
+   "forms": "meckert – hat gemeckert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -782,7 +784,9 @@
     "text": "einige Verluste",
     "t": 96
    },
-   "example_new": "Der Verlust tut weh."
+   "example_new": "Der Verlust tut weh.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -798,7 +802,9 @@
     "t": 118
    },
    "example_new": "Sie hat die Trennung gut verkraftet.",
-   "forms": "verkraftet – hat verkraftet"
+   "forms": "verkraftet – hat verkraftet",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -858,7 +864,9 @@
     "text": "es gab sowohl Höhepunkte als auch Tiefpunkte",
     "t": 217
    },
-   "example_new": "Der Höhepunkt war das Konzert."
+   "example_new": "Der Höhepunkt war das Konzert.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -903,7 +911,9 @@
     "text": "Es stand auf der Kippe, dass ich meinen Job verliere.",
     "t": 277
    },
-   "example_new": "Das Projekt steht auf der Kippe."
+   "example_new": "Das Projekt steht auf der Kippe.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -918,7 +928,9 @@
     "text": "viele Erfolge und viele Misserfolge",
     "t": 299
    },
-   "example_new": "Aus Misserfolgen lernt man."
+   "example_new": "Aus Misserfolgen lernt man.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -948,7 +960,9 @@
     "text": "2026 steht vor der Tür.",
     "t": 384
    },
-   "example_new": "Weihnachten steht vor der Tür."
+   "example_new": "Weihnachten steht vor der Tür.",
+   "icon": "door",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1068,19 +1082,22 @@
     "label": "Zukunft",
     "items": [
      "sich überraschen lassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "verraten"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "zusammenwachsen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1088,7 +1105,8 @@
      "meckern",
      "der Verlust",
      "verkraften"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewertung",
@@ -1098,34 +1116,39 @@
      "durchwachsen",
      "herausfordernd",
      "die Wirkung"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Ausbildung",
     "items": [
      "der Abschluss",
      "das Auslandssemester"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Erlebnisse",
     "items": [
      "der Höhepunkt",
      "Aufs und Abs"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit",
     "items": [
      "auf der Kippe stehen",
      "der Misserfolg"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Zeit",
     "items": [
      "vor der Tür stehen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Planen",
@@ -1134,19 +1157,22 @@
      "sich vornehmen",
      "dazwischenkommen",
      "fortführen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lebensstil",
     "items": [
      "bewusst"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "sich engagieren"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

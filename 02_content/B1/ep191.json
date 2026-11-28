@@ -824,8 +824,8 @@
     "t": 83
    },
    "example_new": "Unser Zimmer liegt im Seitenflügel.",
-   "icon": "building",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "building"
   },
   {
    "id": "v04",
@@ -887,8 +887,8 @@
    },
    "example_new": "Wir haben den Kredit abbezahlt.",
    "forms": "zahlt ab – hat abbezahlt",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v08",
@@ -950,8 +950,8 @@
     "t": 283
    },
    "example_new": "Altbauwohnungen haben hohe Decken.",
-   "icon": "old",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "old"
   },
   {
    "id": "v12",
@@ -1058,8 +1058,8 @@
     "t": 595
    },
    "example_new": "Das Wohnzimmer ist ein Durchgangszimmer.",
-   "icon": "walk",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "walk"
   },
   {
    "id": "v19",
@@ -1076,8 +1076,8 @@
    },
    "example_new": "Das kann ich mir nicht leisten.",
    "forms": "leistet sich – hat sich geleistet",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v20",
@@ -1123,8 +1123,8 @@
     "t": 692
    },
    "example_new": "Der Bahnhof ist zu Fuß erreichbar.",
-   "icon": "shoe",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shoe"
   },
   {
    "id": "v23",
@@ -1140,8 +1140,8 @@
     "t": 704
    },
    "example_new": "Das Restaurant ist preiswert.",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v24",
@@ -1157,8 +1157,8 @@
     "t": 704
    },
    "example_new": "Rüste dich mit Geduld, das dauert!",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   }
  ],
  "vocab_map": {

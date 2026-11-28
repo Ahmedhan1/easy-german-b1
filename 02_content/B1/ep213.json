@@ -728,7 +728,9 @@
     "text": "Dann kommt man ins Gespräch.",
     "t": 39
    },
-   "example_new": "Im Kurs bin ich mit ihr ins Gespräch gekommen."
+   "example_new": "Im Kurs bin ich mit ihr ins Gespräch gekommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -821,7 +823,9 @@
     "text": "die man mit jemandem gewechselt hat",
     "t": 190
    },
-   "example_new": "Wir haben nur ein paar Worte gewechselt."
+   "example_new": "Wir haben nur ein paar Worte gewechselt.",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -836,7 +840,9 @@
     "text": "Als Urlaubserinnerung?",
     "t": 256
    },
-   "example_new": "Das Foto ist eine schöne Urlaubserinnerung."
+   "example_new": "Das Foto ist eine schöne Urlaubserinnerung.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -851,7 +857,9 @@
     "text": "Hättest du was dagegen",
     "t": 298
    },
-   "example_new": "Hast du was dagegen, wenn ich das Fenster öffne?"
+   "example_new": "Hast du was dagegen, wenn ich das Fenster öffne?",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -867,7 +875,9 @@
     "t": 332
    },
    "example_new": "Mir ist aufgefallen, dass du neue Schuhe hast.",
-   "forms": "fällt auf – ist aufgefallen"
+   "forms": "fällt auf – ist aufgefallen",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -928,7 +938,9 @@
     "text": "eine andere Ausgangslage",
     "t": 379
    },
-   "example_new": "Die Ausgangslage ist schwierig."
+   "example_new": "Die Ausgangslage ist schwierig.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -944,7 +956,9 @@
     "t": 444
    },
    "example_new": "Störe ich?",
-   "forms": "stört – hat gestört"
+   "forms": "stört – hat gestört",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -959,7 +973,9 @@
     "text": "bin später auch noch verabredet",
     "t": 503
    },
-   "example_new": "Heute Abend bin ich mit Lisa verabredet."
+   "example_new": "Heute Abend bin ich mit Lisa verabredet.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -975,7 +991,9 @@
     "t": 552
    },
    "example_new": "Wir bummeln durch die Altstadt.",
-   "forms": "bummelt – ist gebummelt"
+   "forms": "bummelt – ist gebummelt",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -991,7 +1009,9 @@
     "t": 569
    },
    "example_new": "Ich sortiere alte Kleidung aus.",
-   "forms": "sortiert aus – hat aussortiert"
+   "forms": "sortiert aus – hat aussortiert",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1036,84 +1056,97 @@
      "quatschen",
      "vorstellen",
      "Worte wechseln"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Organisation",
     "items": [
      "zusammenstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "wortkarg",
      "sympathisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tiere",
     "items": [
      "füttern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gastronomie",
     "items": [
      "der Tresen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "die Urlaubserinnerung"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Höflichkeit",
     "items": [
      "etwas dagegen haben",
      "stören"
-    ]
+    ],
+    "icon": "hand-grab"
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "auffallen",
      "wirken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "unbrauchbar"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Situation",
     "items": [
      "die Ausgangslage"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
     "items": [
      "verabredet sein",
      "bummeln"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Haushalt",
     "items": [
      "aussortieren"
-    ]
+    ],
+    "icon": "home"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Speckgürtel",
      "der Stadtrand"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

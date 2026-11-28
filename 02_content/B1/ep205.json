@@ -804,7 +804,9 @@
     "text": "Ich mache das so nebenher.",
     "t": 240
    },
-   "example_new": "Er studiert und arbeitet nebenher."
+   "example_new": "Er studiert und arbeitet nebenher.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -836,7 +838,9 @@
     "t": 240
    },
    "example_new": "Du musst lernen loszulassen.",
-   "forms": "lässt los – hat losgelassen"
+   "forms": "lässt los – hat losgelassen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -867,7 +871,9 @@
     "text": "wobei ich mich neu erfinden",
     "t": 496
    },
-   "example_new": "Mit 40 hat sie sich neu erfunden."
+   "example_new": "Mit 40 hat sie sich neu erfunden.",
+   "icon": "sparkles",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -944,7 +950,9 @@
     "text": "Ich bin Linkshänder",
     "t": 635
    },
-   "example_new": "Linkshänder schreiben mit links."
+   "example_new": "Linkshänder schreiben mit links.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -959,7 +967,9 @@
     "text": "komme ich sowieso irgendwann an meine Grenzen",
     "t": 635
    },
-   "example_new": "Beim Marathon bin ich an meine Grenzen gekommen."
+   "example_new": "Beim Marathon bin ich an meine Grenzen gekommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1035,7 +1045,9 @@
     "text": "sehr befreiend",
     "t": 760
    },
-   "example_new": "Das Gespräch war befreiend."
+   "example_new": "Das Gespräch war befreiend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1051,7 +1063,9 @@
     "t": 787
    },
    "example_new": "Beim Sport kann ich mich auspowern.",
-   "forms": "powert sich aus – hat sich ausgepowert"
+   "forms": "powert sich aus – hat sich ausgepowert",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1070,92 +1084,107 @@
      "der Chor",
      "der Gesang",
      "improvisieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "sich etwas beibringen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Studium",
     "items": [
      "das Nebenfach"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "ausgewachsen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Arbeit",
     "items": [
      "nebenher"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich ausdrücken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "loslassen",
      "befreiend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Entwicklung",
     "items": [
      "sich neu erfinden"
-    ]
+    ],
+    "icon": "sparkles"
    },
    {
     "label": "Körper",
     "items": [
      "der Linkshänder"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Herausforderungen",
     "items": [
      "an seine Grenzen kommen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Persönlichkeit",
     "items": [
      "der Anspruch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "ambitioniert"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Planen",
     "items": [
      "ausbauen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
     "items": [
      "hinter etwas stehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sport",
     "items": [
      "sich auspowern"
-    ]
+    ],
+    "icon": "map-pin"
    }
   ]
  },

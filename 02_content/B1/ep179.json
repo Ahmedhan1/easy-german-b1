@@ -779,8 +779,8 @@
     "t": 0
    },
    "example_new": "Im April bekomme ich Frühlingsgefühle.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -827,8 +827,8 @@
     "t": 85
    },
    "example_new": "Das ist ein Zwischending zwischen Sofa und Bett.",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v05",
@@ -844,8 +844,8 @@
     "t": 85
    },
    "example_new": "Mit seinem Humor hat er ihr Herz erobert.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v06",
@@ -861,8 +861,8 @@
     "t": 96
    },
    "example_new": "Unsere Freundschaft hält für immer.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v07",
@@ -878,8 +878,8 @@
     "t": 105
    },
    "example_new": "Ich warte schon eine Ewigkeit!",
-   "icon": "clock",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "clock"
   },
   {
    "id": "v08",
@@ -895,8 +895,8 @@
     "t": 152
    },
    "example_new": "Er machte ihr ein Liebesgeständnis.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v09",
@@ -927,8 +927,8 @@
     "t": 163
    },
    "example_new": "Sie gab ihm einen Kuss.",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v11",
@@ -945,8 +945,8 @@
    },
    "example_new": "Er hat ihre Liebe nicht erwidert.",
    "forms": "erwidert – hat erwidert",
-   "icon": "heart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "heart"
   },
   {
    "id": "v12",
@@ -962,8 +962,8 @@
     "t": 444
    },
    "example_new": "Ich spüre ein Kribbeln im Bauch.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -979,8 +979,8 @@
     "t": 466
    },
    "example_new": "Sie tanzt mit großer Leichtigkeit.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -1012,8 +1012,8 @@
     "t": 537
    },
    "example_new": "Wenn ich ihn sehe, habe ich Schmetterlinge im Bauch.",
-   "icon": "body-scan",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "body-scan"
   },
   {
    "id": "v16",
@@ -1029,8 +1029,8 @@
     "t": 511
    },
    "example_new": "Sie ist total verliebt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v17",
@@ -1046,8 +1046,8 @@
     "t": 537
    },
    "example_new": "Die Regeln sind verwirrend.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -1064,8 +1064,8 @@
    },
    "example_new": "Ich bin ihr zufällig begegnet.",
    "forms": "begegnet – ist begegnet",
-   "icon": "run",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "run"
   },
   {
    "id": "v19",
@@ -1096,8 +1096,8 @@
     "t": 566
    },
    "example_new": "Sie hat sich Hals über Kopf verliebt.",
-   "icon": "mood-empty",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-empty"
   },
   {
    "id": "v21",
@@ -1145,8 +1145,8 @@
     "t": 718
    },
    "example_new": "Der Plan ist nicht in Stein gemeißelt.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v24",
@@ -1162,8 +1162,8 @@
     "t": 745
    },
    "example_new": "Die Entfernung war zu groß.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   }
  ],
  "vocab_map": {
