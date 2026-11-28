@@ -8509,5 +8509,61 @@
    }
   ],
   "first_ep": 168
+ },
+ "futur2_zukunft": {
+  "title_de": "Über die Zukunft sprechen: Präsens, Futur I, Futur II",
+  "title_en": "Talking about the future: present, Futur I, Futur II",
+  "level_note": null,
+  "explanation": "German often uses the present tense with a time expression for the future: In fünf Jahren lebe ich in Hamburg. Futur I (werden + infinitive) for predictions and intentions: Ich werde als Architektin arbeiten. Futur II (werden + participle + haben/sein) for something completed by a point in the future: In fünf Jahren werde ich mein Studium beendet haben. In speech people often shorten this: In fünf Jahren habe ich hoffentlich mein Studium beendet.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel",
+    "Funktion"
+   ],
+   "rows": [
+    [
+     "Präsens + Zeitangabe",
+     "In fünf Jahren lebe ich auf dem Land.",
+     "Plan, sicher"
+    ],
+    [
+     "Futur I",
+     "Ich werde als Architektin arbeiten.",
+     "Absicht, Vermutung"
+    ],
+    [
+     "Futur II",
+     "Ich werde mein Studium beendet haben.",
+     "abgeschlossen in der Zukunft"
+    ],
+    [
+     "Perfekt + Zeitangabe",
+     "In fünf Jahren habe ich hoffentlich mein Studium beendet.",
+     "gesprochene Variante"
+    ]
+   ]
+  },
+  "examples_new": [
+   "In fünf Jahren werde ich die Ausbildung abgeschlossen haben.",
+   "Nächstes Jahr ziehe ich nach Wien.",
+   "Ich werde bestimmt viel reisen."
+  ],
+  "pitfall": "werden goes to position 2, the infinitive (and participle + haben/sein) to the end.",
+  "quick_check": [
+   {
+    "q": "Futur I: Ich lebe in Berlin.",
+    "a": "Ich werde in Berlin leben."
+   },
+   {
+    "q": "Futur II: Ich beende das Studium.",
+    "a": "Ich werde das Studium beendet haben."
+   },
+   {
+    "q": "Präsens + Zeit für die Zukunft?",
+    "a": "In fünf Jahren arbeite ich als …"
+   }
+  ],
+  "first_ep": 172
  }
 }
