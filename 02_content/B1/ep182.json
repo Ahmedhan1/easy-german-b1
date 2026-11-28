@@ -1,0 +1,1896 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 182,
+ "video_id": "UX4HnJue0fo",
+ "video_title": "Düsseldorf, What Are You Doing Today? | Easy German 613",
+ "duration_s": 875,
+ "title_de": "Düsseldorf, was machst du heute?",
+ "title_en": "Düsseldorf, what are you doing today?",
+ "hook": "A walk along the Rhine, a Chagall exhibition, a job interview, a neighbour's wedding, a chemistry lab: Cari and Janusch ask people in Düsseldorf about their day – and what you should see in the city.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich erzähle, was ich heute gemacht habe.",
+   "en": "I say what I did today."
+  },
+  {
+   "de": "Ich spreche über Pläne für den Tag und die Woche.",
+   "en": "I talk about plans for the day and week."
+  },
+  {
+   "de": "Ich empfehle Sehenswürdigkeiten.",
+   "en": "I recommend sights."
+  },
+  {
+   "de": "Ich unterscheide damit und um … zu.",
+   "en": "I distinguish damit and um … zu."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "vom Tag erzählen",
+   "Pläne beschreiben",
+   "empfehlen"
+  ],
+  "wortschatz": [
+   "Arbeit",
+   "Reisen",
+   "Sport"
+  ],
+  "grammatik": [
+   "Erzählen: Perfekt und Präteritum",
+   "Ziele: um … zu"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Düsseldorf",
+  "film": "Düsseldorf, What Are You Doing Today?"
+ },
+ "meet_episode": {
+  "intro": "The Easy German team spends two days in Düsseldorf, the capital of North Rhine-Westphalia, and asks people what they are doing today.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passantinnen und Passanten",
+    "role": "Düsseldorf"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What have you done today?",
+   "What do you plan this week?",
+   "What do you know about Düsseldorf?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "In which city are they?",
+     "options": [
+      "Düsseldorf",
+      "Cologne",
+      "Dortmund"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Janusch ask?",
+     "options": [
+      "What people are doing today",
+      "Where they work",
+      "How old they are"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which river is important in Düsseldorf?",
+     "options": [
+      "The Rhine",
+      "The Elbe",
+      "The Spree"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Which exhibition did a couple visit?",
+     "options": [
+      "Chagall",
+      "Picasso",
+      "Monet"
+     ],
+     "answer": 0,
+     "t": 116
+    },
+    {
+     "q": "Why did one man come from Dortmund?",
+     "options": [
+      "A job interview",
+      "A concert",
+      "A football match"
+     ],
+     "answer": 0,
+     "t": 231
+    },
+    {
+     "q": "What happened at the registry office?",
+     "options": [
+      "Her neighbour was getting married",
+      "She got married",
+      "She lost her bike"
+     ],
+     "answer": 0,
+     "t": 285
+    },
+    {
+     "q": "Why does the Belgian woman speak German?",
+     "options": [
+      "She is from the German-speaking part of Belgium",
+      "She studied in Germany",
+      "Her husband is German"
+     ],
+     "answer": 0,
+     "t": 341
+    },
+    {
+     "q": "What does the chemistry student make?",
+     "options": [
+      "New dyes",
+      "Medicine",
+      "Food"
+     ],
+     "answer": 0,
+     "t": 346
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, was hast du heute vor?"
+  },
+  {
+   "id": "s002",
+   "t": 2,
+   "speaker": "Janusch",
+   "text": "Heute sind wir in Düsseldorf, und ich freue mich darauf, mit den Menschen zu plaudern. Wir fragen heute die Menschen in Düsseldorf: Was machst du heute? Was hast du vor? Los geht's!"
+  },
+  {
+   "id": "s003",
+   "t": 19,
+   "speaker": "Janusch",
+   "text": "Was habt ihr heute schon gemacht?"
+  },
+  {
+   "id": "s004",
+   "t": 22,
+   "speaker": "Passant/in",
+   "text": "Wir waren am Rhein entlang spazieren, waren gerade eben im Café, haben Karten gespielt, und jetzt gehen wir wieder spazieren. Wir haben auch Früchte gekauft."
+  },
+  {
+   "id": "s005",
+   "t": 33,
+   "speaker": "Janusch",
+   "text": "Toll! Und habt ihr gerade Ferien?"
+  },
+  {
+   "id": "s006",
+   "t": 36,
+   "speaker": "Passant/in",
+   "text": "Ja, genau, Semesterferien."
+  },
+  {
+   "id": "s007",
+   "t": 39,
+   "speaker": "Janusch",
+   "text": "Was studierst du?"
+  },
+  {
+   "id": "s008",
+   "t": 40,
+   "speaker": "Passant/in",
+   "text": "Ich studiere Gesundheitsmanagement."
+  },
+  {
+   "id": "s009",
+   "t": 44,
+   "speaker": "Passant/in",
+   "text": "Und ich BWL."
+  },
+  {
+   "id": "s010",
+   "t": 56,
+   "speaker": "Passant/in",
+   "text": "Ich bin gerade erst in Düsseldorf angekommen. Davor waren wir Golf spielen bei Mettmann, und dann waren wir noch in Hattingen und haben die Altstadt besichtigt. Ich wohne in der Nähe von Frankfurt am Main.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 75,
+   "speaker": "Janusch",
+   "text": "Was habt ihr heute schon gemacht?"
+  },
+  {
+   "id": "s012",
+   "t": 78,
+   "speaker": "Passant/in",
+   "text": "Geschlafen."
+  },
+  {
+   "id": "s013",
+   "t": 81,
+   "speaker": "Janusch",
+   "text": "Bis wie viel Uhr?"
+  },
+  {
+   "id": "s014",
+   "t": 83,
+   "speaker": "Passant/in",
+   "text": "Bis 11 Uhr."
+  },
+  {
+   "id": "s015",
+   "t": 85,
+   "speaker": "Janusch",
+   "text": "Das ist schon ordentlich."
+  },
+  {
+   "id": "s016",
+   "t": 87,
+   "speaker": "Passant/in",
+   "text": "Ich war heute Morgen einkaufen, in Drogerien und so."
+  },
+  {
+   "id": "s017",
+   "t": 98,
+   "speaker": "Passant/in",
+   "text": "Ich habe heute meine Wohnung geputzt und ein bisschen aufgeräumt."
+  },
+  {
+   "id": "s018",
+   "t": 102,
+   "speaker": "Janusch",
+   "text": "Und warum?"
+  },
+  {
+   "id": "s019",
+   "t": 103,
+   "speaker": "Passant/in",
+   "text": "Damit es wieder sauber ist. Frühjahrsputz. Und ich habe mir was Leckeres gekocht: Kartoffeln mit Gemüse."
+  },
+  {
+   "id": "s020",
+   "t": 116,
+   "speaker": "Passant/in",
+   "text": "Wir waren im Museum und haben uns die Chagall-Ausstellung angeguckt. Das war sehr interessant. Dann haben wir uns den Medienhafen angeguckt, haben da einen Kaffee getrunken, und jetzt, bevor wir zurückfahren, wollten wir noch mal über die Kö laufen.",
+   "flag": "unclear",
+   "note": "A remark about bars is omitted"
+  },
+  {
+   "id": "s021",
+   "t": 147,
+   "speaker": "Passant/in",
+   "text": "Ich habe geschlafen, gefrühstückt, Mittag gegessen, und jetzt erledige ich eine Sache in der Stadt.",
+   "flag": "unclear",
+   "note": "Shop name omitted"
+  },
+  {
+   "id": "s022",
+   "t": 161,
+   "speaker": "Janusch",
+   "text": "Was hast du heute erlebt? Wie hast du den Tag verbracht?"
+  },
+  {
+   "id": "s023",
+   "t": 169,
+   "speaker": "Passant/in",
+   "text": "Ich habe heute gearbeitet, und nach Feierabend bin ich mit dem Motorrad hergefahren zum Fortuna-Shop, und da habe ich meine Dauerkarte für die nächste Saison verlängert. Und jetzt mache ich mich wieder auf den Heimweg.",
+   "flag": "unclear",
+   "note": "A drink is omitted"
+  },
+  {
+   "id": "s024",
+   "t": 187,
+   "speaker": "Janusch",
+   "text": "Ich dachte, du wärst auf dem Konzert von Guns N' Roses."
+  },
+  {
+   "id": "s025",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "Nee, da habe ich keine Karten mehr gekriegt."
+  },
+  {
+   "id": "s026",
+   "t": 197,
+   "speaker": "Janusch",
+   "text": "Wir haben gesehen, dass eine Menge Menschen vor einem Hotel warten, und ich habe nachgefragt, warum. „Guns N' Roses kommen gleich raus!“ Und wie steht Fortuna Düsseldorf? Dritte Liga? Vierte?"
+  },
+  {
+   "id": "s027",
+   "t": 215,
+   "speaker": "Passant/in",
+   "text": "Nee, zweite Liga, und in der nächsten Saison schaffen wir vielleicht den Aufstieg."
+  },
+  {
+   "id": "s028",
+   "t": 220,
+   "speaker": "Janusch",
+   "text": "Was habt ihr heute gemacht?"
+  },
+  {
+   "id": "s029",
+   "t": 223,
+   "speaker": "Passant/in",
+   "text": "Bis jetzt eigentlich noch gar nichts. Gefrühstückt und hierhergefahren. Wir kommen aus Dortmund."
+  },
+  {
+   "id": "s030",
+   "t": 230,
+   "speaker": "Janusch",
+   "text": "Und warum nach Düsseldorf?"
+  },
+  {
+   "id": "s031",
+   "t": 231,
+   "speaker": "Passant/in",
+   "text": "Ich hatte hier ein Vorstellungsgespräch."
+  },
+  {
+   "id": "s032",
+   "t": 234,
+   "speaker": "Janusch",
+   "text": "Erzähl ein bisschen, nur das, was du erzählen kannst."
+  },
+  {
+   "id": "s033",
+   "t": 238,
+   "speaker": "Passant/in",
+   "text": "Ich wurde über meine ehemalige Chefin eingeladen. Es ist ein Job im Einzelhandel."
+  },
+  {
+   "id": "s034",
+   "t": 247,
+   "speaker": "Janusch",
+   "text": "Und ist es gut gelaufen?"
+  },
+  {
+   "id": "s035",
+   "t": 248,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, ja."
+  },
+  {
+   "id": "s036",
+   "t": 261,
+   "speaker": "Passant/in",
+   "text": "Wir sind aus Holland mit dem Auto gekommen. Wir sind um eins angekommen, haben im Hotel gegessen, und jetzt mache ich einen Spaziergang zu den Geschäften.",
+   "flag": "unclear",
+   "note": "Mix of Dutch and German, reconstructed"
+  },
+  {
+   "id": "s037",
+   "t": 279,
+   "speaker": "Passant/in",
+   "text": "Ich habe zuerst ein Fahrrad zurückgebracht und dann ein anderes gekauft."
+  },
+  {
+   "id": "s038",
+   "t": 284,
+   "speaker": "Janusch",
+   "text": "Was bedeutet „zurückgebracht“?"
+  },
+  {
+   "id": "s039",
+   "t": 285,
+   "speaker": "Passant/in",
+   "text": "Ich habe es umgetauscht, denn es war nicht gut genug, es hat schon am Anfang ein bisschen Probleme gemacht. Dann habe ich es zurückgebracht, ein anderes ausgesucht, und dann bin ich nach Hause gefahren, am Standesamt vorbei, und da hat meine Nachbarin gerade geheiratet. Das war ein bisschen Zufall. Ich wusste, dass sie diese Woche heiraten würde, und dann habe ich sie dort getroffen, und wir haben noch ein bisschen gefeiert."
+  },
+  {
+   "id": "s040",
+   "t": 316,
+   "speaker": "Passant/in",
+   "text": "Ich war heute Morgen schwimmen, und danach bin ich ins Büro gefahren, habe den ganzen Tag gearbeitet, bis meine Freundin mich abgeholt hat, und jetzt gehen wir hier ein bisschen einkaufen und wahrscheinlich zum Stadtstrand."
+  },
+  {
+   "id": "s041",
+   "t": 331,
+   "speaker": "Passant/in",
+   "text": "Eigentlich nur Einkäufe, Essen und Trinken. Wir sind aus Belgien und sind heute einen Tag nach Düsseldorf gekommen."
+  },
+  {
+   "id": "s042",
+   "t": 338,
+   "speaker": "Janusch",
+   "text": "Und wie kommt es, dass Sie quasi muttersprachlich Deutsch sprechen?"
+  },
+  {
+   "id": "s043",
+   "t": 341,
+   "speaker": "Passant/in",
+   "text": "Ich komme aus dem deutschsprachigen Teil von Belgien, und da ist meine Muttersprache Deutsch."
+  },
+  {
+   "id": "s044",
+   "t": 346,
+   "speaker": "Passant/in",
+   "text": "Also ich war heute in der Uni im Labor. Ich studiere Chemie und mache gerade meinen Bachelor in der organischen Chemie. Ich stelle Farbstoffe her, also Chemikalien, die noch nie jemand vorher hergestellt hat, und das ist faszinierend. Das klingt irgendwie besonderer, als es ist, denke ich."
+  },
+  {
+   "id": "s045",
+   "t": 370,
+   "speaker": "Janusch",
+   "text": "Du findest das natürlich am aufregendsten, weil du sozusagen der Schöpfer bist."
+  },
+  {
+   "id": "s046",
+   "t": 374,
+   "speaker": "Passant/in",
+   "text": "Ja, eben. Niemand weiß, wie diese Chemikalie aussieht oder was sie macht, und es ist irgendwie toll, der Erste zu sein."
+  },
+  {
+   "id": "s047",
+   "t": 385,
+   "speaker": "Janusch",
+   "text": "Das kann ich dir voll nachempfinden. Es ist magisch."
+  },
+  {
+   "id": "s048",
+   "t": 465,
+   "speaker": "Janusch",
+   "text": "Und was gibt es hier in Düsseldorf? Was kann man hier erleben? Was kann man hier am besten machen?"
+  },
+  {
+   "id": "s049",
+   "t": 471,
+   "speaker": "Passant/in",
+   "text": "Düsseldorf ist eine lebendige Stadt. Man kann hier wirklich vieles unternehmen, besonders am Rhein, und gut essen. Außerdem haben wir hier einen schönen Turm, da kann man hochgehen.",
+   "flag": "unclear",
+   "note": "Beer recommendation omitted"
+  },
+  {
+   "id": "s050",
+   "t": 501,
+   "speaker": "Passant/in",
+   "text": "Ich würde Ihnen eine Rheinfahrt empfehlen. Nie falsch! Und dann sich die Museen anschauen. Da gibt es hier einige, die auch Qualität haben. Gerhard Richter war ja hier in Düsseldorf an der Kunstakademie, und noch andere gute Künstler. Das muss man gesehen haben, wenn man ein bisschen kunstaffin ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s051",
+   "t": 532,
+   "speaker": "Passant/in",
+   "text": "Die Altstadt auf jeden Fall besuchen. Man nennt sie ja „die längste Theke der Welt“, weil da auf einem Quadratkilometer ganz viele Restaurants und Bars sind."
+  },
+  {
+   "id": "s052",
+   "t": 550,
+   "speaker": "Passant/in",
+   "text": "Also ich finde es immer schön, hier an der Rheinpromenade entweder zu sitzen oder einfach langzulaufen und spazieren zu gehen, und generell den Rheinturm und den Hofgarten. Und einfach ein bisschen in der Innenstadt rumlaufen, da entdeckt man eigentlich immer was Neues. Man kann einfach die Atmosphäre der Stadt aufnehmen."
+  },
+  {
+   "id": "s053",
+   "t": 576,
+   "speaker": "Passant/in",
+   "text": "Typisch für Düsseldorf: eine sehr saubere, schöne Stadt, die Hauptstadt von Nordrhein-Westfalen. Sehr angenehme Leute hier, alle sehr freundlich, sogar ausländerfreundlich."
+  },
+  {
+   "id": "s054",
+   "t": 597,
+   "speaker": "Janusch",
+   "text": "Kann man in Düsseldorf gut shoppen?"
+  },
+  {
+   "id": "s055",
+   "t": 599,
+   "speaker": "Passant/in",
+   "text": "Ja, natürlich, schauen Sie selbst. Sehr elegant. Es kommt natürlich auf den eigenen Geschmack an. Es gibt Geschäfte mit Kundenberatung, und es gibt Geschäfte, wo Sie sich selbst bedienen können. Dann müssen Sie entscheiden, ob Sie sich, auch finanziell, bedienen lassen wollen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s056",
+   "t": 635,
+   "speaker": "Janusch",
+   "text": "Gibt es in Düsseldorf eine Clubkultur?"
+  },
+  {
+   "id": "s057",
+   "t": 639,
+   "speaker": "Passant/in",
+   "text": "Ja, mit Sicherheit. Nicht ganz so wie vielleicht in der Nachbarstadt Köln, aber mit Sicherheit auch in Düsseldorf."
+  },
+  {
+   "id": "s058",
+   "t": 648,
+   "speaker": "Janusch",
+   "text": "Wohin gehst du, wenn du entspannen und dich bewegen willst?"
+  },
+  {
+   "id": "s059",
+   "t": 655,
+   "speaker": "Passant/in",
+   "text": "Vielleicht in einen Jazzclub oder irgendwo in einen Technoclub. Also ich gehe eher nach Köln, die Düsseldorfer werden mich jetzt hassen. Ich finde, da ist die Party-Community ein bisschen geschützter und aufgeschlossener.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s060",
+   "t": 678,
+   "speaker": "Janusch",
+   "text": "Und was habt ihr heute noch vor? Es ist schon fast Abend."
+  },
+  {
+   "id": "s061",
+   "t": 690,
+   "speaker": "Passant/in",
+   "text": "Wir gehen noch shoppen."
+  },
+  {
+   "id": "s062",
+   "t": 691,
+   "speaker": "Janusch",
+   "text": "Und wer von euch shoppt wirklich?"
+  },
+  {
+   "id": "s063",
+   "t": 700,
+   "speaker": "Passant/in",
+   "text": "Ich. Ich habe mir gerade noch mal die gleichen Schuhe gekauft. Ich habe ungefähr 30 Paar Schuhe zu Hause, laufe aber nur in diesen.",
+   "flag": "unclear",
+   "note": "Drink and shop names omitted"
+  },
+  {
+   "id": "s064",
+   "t": 716,
+   "speaker": "Janusch",
+   "text": "Ich hoffe, du hast nicht 30-mal das gleiche Paar!"
+  },
+  {
+   "id": "s065",
+   "t": 721,
+   "speaker": "Janusch",
+   "text": "Die Woche hat angefangen. Wie sieht Ihre Woche aus? Was werden Sie diese Woche unternehmen?"
+  },
+  {
+   "id": "s066",
+   "t": 729,
+   "speaker": "Passant/in",
+   "text": "Wir sind selbst Gastronomen in Ostbelgien, also wir haben jetzt nur Arbeit in der Gastronomie. Das ist jede Menge Arbeit, zumal bei dem Wetter, und bei uns ist es auch sehr touristisch.",
+   "flag": "unclear",
+   "note": "Names of their businesses omitted"
+  },
+  {
+   "id": "s067",
+   "t": 753,
+   "speaker": "Passant/in",
+   "text": "Jetzt fahre ich mit zu meiner Freundin, dann fahre ich nach Hause, dann gehe ich noch in ein Konzert, dann habe ich meine Enkel zu betreuen. Also, es ist alles voll."
+  },
+  {
+   "id": "s068",
+   "t": 765,
+   "speaker": "Janusch",
+   "text": "Sie sind zwar Rentnerin, aber Sie langweilen sich nicht."
+  },
+  {
+   "id": "s069",
+   "t": 769,
+   "speaker": "Passant/in",
+   "text": "Nein."
+  },
+  {
+   "id": "s070",
+   "t": 770,
+   "speaker": "Passant/in",
+   "text": "Wir haben noch die ganze Woche Urlaub. Hier in Düsseldorf, dann fahren wir noch nach Neuss und dann Richtung Holland und besichtigen Sachen: Schlösser, Burgen, Klöster."
+  },
+  {
+   "id": "s071",
+   "t": 784,
+   "speaker": "Passant/in",
+   "text": "Ich ziehe diese Woche um."
+  },
+  {
+   "id": "s072",
+   "t": 787,
+   "speaker": "Janusch",
+   "text": "Das ist ein Ereignis! Hast du viele Freunde, die dir dabei helfen?"
+  },
+  {
+   "id": "s073",
+   "t": 801,
+   "speaker": "Passant/in",
+   "text": "Viele Onkel! Und sonst bin ich noch ein paar Tage im Urlaub und mache wahrscheinlich was mit Freunden, jeden Tag an den See fahren."
+  },
+  {
+   "id": "s074",
+   "t": 816,
+   "speaker": "Passant/in",
+   "text": "Übermorgen ist Feiertag, da ist die Woche schon quasi vorbei. Ich genieße die ganze Woche das Wetter mit Freunden und Familie. Wir fahren zum See."
+  },
+  {
+   "id": "s075",
+   "t": 826,
+   "speaker": "Janusch",
+   "text": "Voll schön!"
+  },
+  {
+   "id": "s076",
+   "t": 827,
+   "speaker": "Cari",
+   "text": "Zwei erfolgreiche Tage in Düsseldorf gehen zu Ende. Janusch, was nimmst du mit?"
+  },
+  {
+   "id": "s077",
+   "t": 834,
+   "speaker": "Janusch",
+   "text": "Ich nehme viele schöne Erinnerungen mit.",
+   "flag": "unclear",
+   "note": "Reference to local beer omitted"
+  },
+  {
+   "id": "s078",
+   "t": 839,
+   "speaker": "Cari",
+   "text": "Und jetzt wollen wir von euch wissen: Was habt ihr heute noch vor? Was sind eure Pläne? Schreibt uns einen Kommentar auf Deutsch, das ist gut zum Deutschüben. Tschüss und bis nächstes Mal, ciao!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 391,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (06:31–07:45) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 844,
+   "asr": "Membership plug / outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (14:04–14:35) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Düsseldorf about people's day. Passers-by are not named. References to beer (Altbier), cocktails and pubs and several shop names are omitted (content policy). The membership plug is omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 22,
+   "asr": "rein entlang",
+   "edited": "am Rhein entlang",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 114,
+   "asr": "schagalusstellung",
+   "edited": "Chagall-Ausstellung",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 132,
+   "asr": "über die köh",
+   "edited": "über die Kö",
+   "reason": "Spelling (Königsallee)",
+   "confidence": "high"
+  },
+  {
+   "t": 137,
+   "asr": "zu der längsten theke der welt",
+   "edited": "(omitted)",
+   "reason": "Bar reference omitted here",
+   "confidence": "medium"
+  },
+  {
+   "t": 156,
+   "asr": "zu saturn",
+   "edited": "(omitted)",
+   "reason": "Shop name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 181,
+   "asr": "im ürigen erfrischung genommen",
+   "edited": "(omitted)",
+   "reason": "Pub/drink reference omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 479,
+   "asr": "gutes bier ... berühmte alt",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 686,
+   "asr": "vielleicht ein cocktail trinken",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 702,
+   "asr": "beim foodlocker",
+   "edited": "(omitted)",
+   "reason": "Shop name omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 838,
+   "asr": "düsseldorfer altbier",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "vorhaben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to plan, to intend",
+   "level": "core",
+   "group": "Planung",
+   "example_video": {
+    "text": "Janusch, was hast du heute vor?",
+    "t": 0
+   },
+   "example_new": "Was hast du am Wochenende vor?",
+   "forms": "hat vor – hat vorgehabt"
+  },
+  {
+   "id": "v02",
+   "de": "Semesterferien",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "(Plural)",
+   "en": "university holidays",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Semesterferien.",
+    "t": 36
+   },
+   "example_new": "In den Semesterferien arbeite ich."
+  },
+  {
+   "id": "v03",
+   "de": "besichtigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to visit, to tour",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "und haben die Altstadt besichtigt",
+    "t": 56
+   },
+   "example_new": "Wir besichtigen das Schloss.",
+   "forms": "besichtigt – hat besichtigt"
+  },
+  {
+   "id": "v04",
+   "de": "ordentlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "proper, decent; tidy",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Das ist schon ordentlich.",
+    "t": 85
+   },
+   "example_new": "Sein Zimmer ist immer ordentlich."
+  },
+  {
+   "id": "v05",
+   "de": "Frühjahrsputz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "spring cleaning",
+   "level": "core",
+   "group": "Haushalt",
+   "example_video": {
+    "text": "Frühjahrsputz.",
+    "t": 103
+   },
+   "example_new": "Am Samstag mache ich Frühjahrsputz."
+  },
+  {
+   "id": "v06",
+   "de": "nach Feierabend",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "after work",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "nach Feierabend bin ich mit dem Motorrad hergefahren",
+    "t": 169
+   },
+   "example_new": "Nach Feierabend gehe ich joggen."
+  },
+  {
+   "id": "v07",
+   "de": "Dauerkarte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Dauerkarten",
+   "en": "season ticket",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "da habe ich meine Dauerkarte für die nächste Saison verlängert",
+    "t": 169
+   },
+   "example_new": "Er hat eine Dauerkarte für den Verein."
+  },
+  {
+   "id": "v08",
+   "de": "Aufstieg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aufstiege",
+   "en": "promotion (sport); rise",
+   "level": "core",
+   "group": "Sport",
+   "example_video": {
+    "text": "schaffen wir vielleicht den Aufstieg",
+    "t": 215
+   },
+   "example_new": "Der Verein feiert den Aufstieg."
+  },
+  {
+   "id": "v09",
+   "de": "Vorstellungsgespräch",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Vorstellungsgespräche",
+   "en": "job interview",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich hatte hier ein Vorstellungsgespräch.",
+    "t": 231
+   },
+   "example_new": "Wie war dein Vorstellungsgespräch?"
+  },
+  {
+   "id": "v10",
+   "de": "Einzelhandel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "retail",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Es ist ein Job im Einzelhandel.",
+    "t": 238
+   },
+   "example_new": "Sie arbeitet im Einzelhandel."
+  },
+  {
+   "id": "v11",
+   "de": "umtauschen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to exchange (goods)",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Ich habe es umgetauscht",
+    "t": 285
+   },
+   "example_new": "Kann ich die Hose umtauschen?",
+   "forms": "tauscht um – hat umgetauscht"
+  },
+  {
+   "id": "v12",
+   "de": "Standesamt",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Standesämter",
+   "en": "registry office",
+   "level": "core",
+   "group": "Behörden",
+   "example_video": {
+    "text": "am Standesamt vorbei",
+    "t": 285
+   },
+   "example_new": "Sie haben am Standesamt geheiratet."
+  },
+  {
+   "id": "v13",
+   "de": "Zufall",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Zufälle",
+   "en": "coincidence",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Das war ein bisschen Zufall.",
+    "t": 285
+   },
+   "example_new": "Was für ein Zufall!"
+  },
+  {
+   "id": "v14",
+   "de": "muttersprachlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "native-speaker",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "dass Sie quasi muttersprachlich Deutsch sprechen",
+    "t": 338
+   },
+   "example_new": "Sie spricht muttersprachlich Englisch."
+  },
+  {
+   "id": "v15",
+   "de": "Farbstoff",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Farbstoffe",
+   "en": "dye",
+   "level": "extra",
+   "group": "Wissenschaft",
+   "example_video": {
+    "text": "Ich stelle Farbstoffe her",
+    "t": 346
+   },
+   "example_new": "Das Essen enthält keine Farbstoffe."
+  },
+  {
+   "id": "v16",
+   "de": "herstellen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to produce, to manufacture",
+   "level": "core",
+   "group": "Wirtschaft",
+   "example_video": {
+    "text": "die noch nie jemand vorher hergestellt hat",
+    "t": 346
+   },
+   "example_new": "Die Firma stellt Autos her.",
+   "forms": "stellt her – hat hergestellt"
+  },
+  {
+   "id": "v17",
+   "de": "nachempfinden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to relate to, to empathise",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Das kann ich dir voll nachempfinden.",
+    "t": 385
+   },
+   "example_new": "Ich kann deine Freude nachempfinden.",
+   "forms": "empfindet nach – hat nachempfunden"
+  },
+  {
+   "id": "v18",
+   "de": "Rheinfahrt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Rheinfahrten",
+   "en": "boat trip on the Rhine",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Ich würde Ihnen eine Rheinfahrt empfehlen.",
+    "t": 501
+   },
+   "example_new": "Wir machen eine Rheinfahrt nach Köln."
+  },
+  {
+   "id": "v19",
+   "de": "kunstaffin",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "interested in art",
+   "level": "extra",
+   "group": "Kultur",
+   "example_video": {
+    "text": "wenn man ein bisschen kunstaffin ist",
+    "t": 501
+   },
+   "example_new": "Sie ist sehr kunstaffin."
+  },
+  {
+   "id": "v20",
+   "de": "Theke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Theken",
+   "en": "counter, bar",
+   "level": "core",
+   "group": "Gastronomie",
+   "example_video": {
+    "text": "„die längste Theke der Welt“",
+    "t": 532
+   },
+   "example_new": "Bestell an der Theke!"
+  },
+  {
+   "id": "v21",
+   "de": "Promenade",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Promenaden",
+   "en": "promenade",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "hier an der Rheinpromenade",
+    "t": 550
+   },
+   "example_new": "Wir spazieren auf der Promenade."
+  },
+  {
+   "id": "v22",
+   "de": "sich bedienen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to help oneself",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "wo Sie sich selbst bedienen können",
+    "t": 599
+   },
+   "example_new": "Bitte bedienen Sie sich!",
+   "forms": "bedient sich – hat sich bedient"
+  },
+  {
+   "id": "v23",
+   "de": "Gastronom",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gastronomen",
+   "en": "restaurateur",
+   "level": "extra",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Wir sind selbst Gastronomen",
+    "t": 729
+   },
+   "example_new": "Mein Onkel ist Gastronom."
+  },
+  {
+   "id": "v24",
+   "de": "betreuen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to look after",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "dann habe ich meine Enkel zu betreuen",
+    "t": 753
+   },
+   "example_new": "Sie betreut kleine Kinder.",
+   "forms": "betreut – hat betreut"
+  },
+  {
+   "id": "v25",
+   "de": "Ereignis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ereignisse",
+   "en": "event",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Das ist ein Ereignis!",
+    "t": 787
+   },
+   "example_new": "Die Hochzeit war ein großes Ereignis."
+  }
+ ],
+ "vocab_map": {
+  "title": "Düsseldorf, was machst du heute?",
+  "groups": [
+   {
+    "label": "Planung",
+    "items": [
+     "vorhaben"
+    ]
+   },
+   {
+    "label": "Studium",
+    "items": [
+     "die Semesterferien"
+    ]
+   },
+   {
+    "label": "Reisen",
+    "items": [
+     "besichtigen",
+     "die Rheinfahrt"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "ordentlich"
+    ]
+   },
+   {
+    "label": "Haushalt",
+    "items": [
+     "der Frühjahrsputz"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "nach Feierabend",
+     "das Vorstellungsgespräch",
+     "der Einzelhandel"
+    ]
+   },
+   {
+    "label": "Sport",
+    "items": [
+     "die Dauerkarte",
+     "der Aufstieg"
+    ]
+   },
+   {
+    "label": "Einkaufen",
+    "items": [
+     "umtauschen",
+     "sich bedienen"
+    ]
+   },
+   {
+    "label": "Behörden",
+    "items": [
+     "das Standesamt"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "der Zufall",
+     "das Ereignis"
+    ]
+   },
+   {
+    "label": "Sprache",
+    "items": [
+     "muttersprachlich"
+    ]
+   },
+   {
+    "label": "Wissenschaft",
+    "items": [
+     "der Farbstoff"
+    ]
+   },
+   {
+    "label": "Wirtschaft",
+    "items": [
+     "herstellen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "nachempfinden"
+    ]
+   },
+   {
+    "label": "Kultur",
+    "items": [
+     "kunstaffin"
+    ]
+   },
+   {
+    "label": "Gastronomie",
+    "items": [
+     "die Theke"
+    ]
+   },
+   {
+    "label": "Stadt",
+    "items": [
+     "die Promenade"
+    ]
+   },
+   {
+    "label": "Berufe",
+    "items": [
+     "der Gastronom"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "betreuen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Erzählen: Perfekt und Präteritum",
+   "title_en": "What I did today: Perfekt and war + infinitive",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "In spoken German most people tell stories in the Perfekt (ich bin gefahren, ich habe gespielt). With sein, haben and the modal verbs, the Präteritum is normal even in speech (ich war, ich hatte, ich wollte, ich musste). Some speakers – especially when they tell a story like a little narrative – also use the Präteritum of other verbs (wir machten, ich versuchte, die Sache endete). Both forms describe the same past; the Präteritum sounds more 'told', more like a written story. Perfekt with haben or sein (movement: gefahren, gegangen); war + infinitive for activities (schwimmen, einkaufen).",
+   "table": {
+    "head": [
+     "Verb",
+     "Perfekt (Gespräch)",
+     "Präteritum (Erzählung, sein/haben/Modalverben)"
+    ],
+    "rows": [
+     [
+      "sein",
+      "ich bin gewesen",
+      "ich war"
+     ],
+     [
+      "haben",
+      "ich habe gehabt",
+      "ich hatte"
+     ],
+     [
+      "wollen",
+      "ich habe gewollt",
+      "ich wollte"
+     ],
+     [
+      "fahren",
+      "wir sind gefahren",
+      "wir fuhren"
+     ],
+     [
+      "versuchen",
+      "ich habe versucht",
+      "ich versuchte"
+     ],
+     [
+      "enden",
+      "es ist geendet",
+      "es endete"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich war heute einkaufen.",
+    "Wir haben die Altstadt besichtigt.",
+    "Ich bin mit dem Motorrad hergefahren."
+   ],
+   "pitfall": "Movement and change of state take sein in the Perfekt: ich bin eingeschlafen, wir sind umgekippt, ich bin ausgezogen (not: *ich habe eingeschlafen*).",
+   "quick_check": [
+    {
+     "q": "Gestern ___ ich keine Zeit. (haben, Präteritum)",
+     "a": "hatte"
+    },
+    {
+     "q": "Ich ___ im Kino eingeschlafen. (Perfekt)",
+     "a": "bin"
+    },
+    {
+     "q": "Wir ___ den Bus verpasst. (Perfekt)",
+     "a": "haben"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich habe zuerst ein Fahrrad zurückgebracht und dann ein anderes gekauft.",
+     "t": 279
+    },
+    {
+     "text": "Ich war heute Morgen schwimmen",
+     "t": 316
+    }
+   ]
+  },
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "damit vs. um … zu",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? damit (different or same subject, verb at the end) vs. um … zu (same subject only).",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich putze, damit die Wohnung sauber ist.",
+    "Ich fahre nach Düsseldorf, um ein Vorstellungsgespräch zu haben.",
+    "Wir gehen früh, damit wir den Zug bekommen."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Damit es wieder sauber ist.",
+     "t": 103
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "Düsseldorf",
+    "note": "DÜS-sel-dorf, short ü"
+   },
+   {
+    "de": "das Vorstellungsgespräch",
+    "note": "VOR-stel-lungs-ge-spräch"
+   },
+   {
+    "de": "der Frühjahrsputz",
+    "note": "FRÜH-jahrs-putz"
+   },
+   {
+    "de": "muttersprachlich",
+    "note": "MUT-ter-sprach-lich"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Tagesplan",
+   "context": "Am Telefon. / On the phone.",
+   "lines": [
+    {
+     "speaker": "Mia",
+     "text": "Was hast du heute schon gemacht?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Ich war schwimmen und dann im Büro. Und du?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Ich habe Frühjahrsputz gemacht, damit die Wohnung wieder sauber ist."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Super! Hast du heute Abend schon was vor?"
+    }
+   ]
+  },
+  {
+   "title": "Tipps für Düsseldorf",
+   "context": "Im Hotel. / At the hotel.",
+   "lines": [
+    {
+     "speaker": "Gast",
+     "text": "Was kann man in Düsseldorf unternehmen?"
+    },
+    {
+     "speaker": "Rezeption",
+     "text": "Ich empfehle eine Rheinfahrt und einen Spaziergang an der Promenade."
+    },
+    {
+     "speaker": "Gast",
+     "text": "Und Museen?"
+    },
+    {
+     "speaker": "Rezeption",
+     "text": "Unbedingt! Wenn Sie kunstaffin sind, gibt es hier tolle Ausstellungen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "vorhaben",
+     "to plan"
+    ],
+    [
+     "Semesterferien",
+     "university holidays"
+    ],
+    [
+     "besichtigen",
+     "to visit"
+    ],
+    [
+     "ordentlich",
+     "proper"
+    ],
+    [
+     "Frühjahrsputz",
+     "spring cleaning"
+    ],
+    [
+     "nach Feierabend",
+     "after work"
+    ],
+    [
+     "Dauerkarte",
+     "season ticket"
+    ],
+    [
+     "Aufstieg",
+     "promotion (sport)"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Vorstellungsgespräch“ in diesem Satz? „Ich hatte hier ein Vorstellungsgespräch.“",
+     "options": [
+      "counter, bar",
+      "job interview",
+      "dye"
+     ],
+     "answer": 1,
+     "explain": "job interview",
+     "t": 231
+    },
+    {
+     "q": "Was bedeutet „Einzelhandel“ in diesem Satz? „Es ist ein Job im Einzelhandel.“",
+     "options": [
+      "retail",
+      "counter, bar",
+      "coincidence"
+     ],
+     "answer": 0,
+     "explain": "retail",
+     "t": 238
+    },
+    {
+     "q": "Was bedeutet „umtauschen“ in diesem Satz? „Ich habe es umgetauscht“",
+     "options": [
+      "after work",
+      "to exchange (goods)",
+      "spring cleaning"
+     ],
+     "answer": 1,
+     "explain": "to exchange (goods)",
+     "t": 285
+    },
+    {
+     "q": "Was bedeutet „Standesamt“ in diesem Satz? „am Standesamt vorbei“",
+     "options": [
+      "restaurateur",
+      "native-speaker",
+      "registry office"
+     ],
+     "answer": 2,
+     "explain": "registry office",
+     "t": 285
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die zwei Studentinnen haben gerade Semesterferien.",
+     "answer": true,
+     "explain": "„Ja, genau, Semesterferien.“",
+     "t": 36
+    },
+    {
+     "q": "Fortuna Düsseldorf spielt in der ersten Liga.",
+     "answer": false,
+     "explain": "„… zweite Liga …“",
+     "t": 215
+    },
+    {
+     "q": "Die Rentnerin langweilt sich, weil sie nichts zu tun hat.",
+     "answer": false,
+     "explain": "„Also, es ist alles voll.“",
+     "t": 753
+    },
+    {
+     "q": "Düsseldorf ist die Hauptstadt von Nordrhein-Westfalen.",
+     "answer": true,
+     "explain": "„… die Hauptstadt von Nordrhein-Westfalen.“",
+     "t": 576
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "___.",
+     "answers": [
+      "Semesterferien"
+     ],
+     "explain": "Semesterferien – university holidays",
+     "t": 36
+    },
+    {
+     "q": "und haben die Altstadt ___",
+     "answers": [
+      "besichtigt"
+     ],
+     "explain": "besichtigen – to visit, to tour",
+     "t": 56
+    },
+    {
+     "q": "Das ist schon ___.",
+     "answers": [
+      "ordentlich"
+     ],
+     "explain": "ordentlich – proper, decent; tidy",
+     "t": 85
+    },
+    {
+     "q": "___.",
+     "answers": [
+      "Frühjahrsputz"
+     ],
+     "explain": "Frühjahrsputz – spring cleaning",
+     "t": 103
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "da habe ich meine ___ für die nächste Saison verlängert",
+     "answers": [
+      "Dauerkarte"
+     ],
+     "explain": "Dauerkarte – season ticket",
+     "t": 169
+    },
+    {
+     "q": "schaffen wir vielleicht den ___",
+     "answers": [
+      "Aufstieg"
+     ],
+     "explain": "Aufstieg – promotion (sport); rise",
+     "t": 215
+    },
+    {
+     "q": "Ich hatte hier ein ___.",
+     "answers": [
+      "Vorstellungsgespräch"
+     ],
+     "explain": "Vorstellungsgespräch – job interview",
+     "t": 231
+    },
+    {
+     "q": "Es ist ein Job im ___.",
+     "answers": [
+      "Einzelhandel"
+     ],
+     "explain": "Einzelhandel – retail",
+     "t": 238
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Sie arbeitet im ___. (Einzelhandel)",
+     "answers": [
+      "Einzelhandel"
+     ],
+     "explain": "Einzelhandel – retail"
+    },
+    {
+     "q": "Kann ich die Hose ___? (umtauschen)",
+     "answers": [
+      "umtauschen"
+     ],
+     "explain": "umtauschen – to exchange (goods)"
+    },
+    {
+     "q": "Sie haben am ___ geheiratet. (Standesamt)",
+     "answers": [
+      "Standesamt"
+     ],
+     "explain": "Standesamt – registry office"
+    },
+    {
+     "q": "Was für ein ___! (Zufall)",
+     "answers": [
+      "Zufall"
+     ],
+     "explain": "Zufall – coincidence"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "shoppt wirklich?",
+      "Und wer",
+      "von euch"
+     ],
+     "answer": "Und wer von euch shoppt wirklich?",
+     "alt": []
+    },
+    {
+     "words": [
+      "mehr gekriegt.",
+      "keine Karten",
+      "Nee, da",
+      "habe ich"
+     ],
+     "answer": "Nee, da habe ich keine Karten mehr gekriegt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Früchte gekauft.",
+      "auch",
+      "Wir haben"
+     ],
+     "answer": "Wir haben auch Früchte gekauft.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Woche um.",
+      "diese",
+      "Ich ziehe"
+     ],
+     "answer": "Ich ziehe diese Woche um.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Die Hochzeit war ein großes ___.",
+     "options": [
+      "Ereignis",
+      "Semesterferien",
+      "herstellen"
+     ],
+     "answer": 0,
+     "explain": "Ereignis – event"
+    },
+    {
+     "q": "Sie ___ kleine Kinder.",
+     "options": [
+      "betreut",
+      "besichtigen",
+      "Aufstieg"
+     ],
+     "answer": 0,
+     "explain": "betreuen – to look after"
+    },
+    {
+     "q": "Mein Onkel ist ___.",
+     "options": [
+      "muttersprachlich",
+      "bedienen",
+      "Gastronom"
+     ],
+     "answer": 2,
+     "explain": "Gastronom – restaurateur"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Beschreiben Sie Ihren heutigen Tag (oder gestern) und Ihre Pläne für den Rest der Woche. Empfehlen Sie Besuchern drei Dinge in Ihrer Stadt.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Düsseldorf, was machst du heute?"
+    }
+   ],
+   "model": "Heute Morgen war ich joggen, und danach habe ich gefrühstückt. Dann bin ich ins Büro gefahren und habe bis fünf gearbeitet. Nach Feierabend war ich noch einkaufen. Morgen habe ich ein Vorstellungsgespräch, und am Wochenende fahre ich zu meinen Eltern. Wenn Sie meine Stadt besuchen, empfehle ich Ihnen die Altstadt, das Kunstmuseum und eine Bootsfahrt auf dem Fluss."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie eine Mini-Umfrage: Fragen Sie drei Personen „Was hast du heute schon gemacht?“ und „Was hast du heute noch vor?“",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Heute Morgen war ich …",
+   "Danach habe ich …",
+   "Nach Feierabend …",
+   "Diese Woche werde ich …",
+   "Ich empfehle Ihnen …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to plan, to intend“ auf Deutsch?",
+    "a": "vorhaben"
+   },
+   {
+    "q": "Wie sagt man „university holidays“ auf Deutsch?",
+    "a": "Semesterferien"
+   },
+   {
+    "q": "Wie sagt man „to visit, to tour“ auf Deutsch?",
+    "a": "besichtigen"
+   },
+   {
+    "q": "Wie sagt man „proper, decent“ auf Deutsch?",
+    "a": "ordentlich"
+   },
+   {
+    "q": "Wie sagt man „spring cleaning“ auf Deutsch?",
+    "a": "Frühjahrsputz"
+   },
+   {
+    "q": "Wie sagt man „after work“ auf Deutsch?",
+    "a": "nach Feierabend"
+   }
+  ],
+  "can_do": [
+   "I say what I did today.",
+   "I talk about plans for the day and week.",
+   "I recommend sights.",
+   "I distinguish damit and um … zu."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was haben Sie heute schon gemacht?",
+   "Was haben Sie heute noch vor?",
+   "Was planen Sie diese Woche?",
+   "Was empfehlen Sie in Ihrer Stadt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Düsseldorf",
+  "text": "Düsseldorf on the Rhine is the capital of North Rhine-Westphalia, Germany's most populous state. It is known for fashion and luxury shopping on the Königsallee ('Kö'), modern architecture in the MedienHafen, its famous art academy (Joseph Beuys and Gerhard Richter taught or studied there) and a large Japanese community. The old town is nicknamed 'die längste Theke der Welt' because of its many restaurants and bars. Like Cologne, Düsseldorf celebrates Carnival – and the two cities have a friendly rivalry."
+ }
+}
