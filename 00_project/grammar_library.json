@@ -7648,5 +7648,76 @@
    }
   ],
   "first_ep": 144
+ },
+ "bedeutungen_so": {
+  "title_de": "Die Bedeutungen von „so“",
+  "title_en": "The meanings of 'so'",
+  "level_note": null,
+  "explanation": "German 'so' has several functions: 1) intensifier (= very): Das ist so gut. 2) so ein/eine (= such a): Das ist so ein schönes Mikrofon. 3) manner (= like that): So sollte ich das nicht halten. 4) genauso (= exactly like that). 5) comparison so … wie (= as … as): Ich bin nicht so gut wie du. 6) discourse marker that starts or ends something: So, das war's jetzt. 7) so, so (= I see … I'm not sure I believe you). Warning: English 'so' meaning 'therefore' is NOT 'so' in German, but 'also': Es regnet, also bleiben wir zu Hause. (also = therefore; after 'also' at the start, the verb comes next.)",
+  "table": {
+   "head": [
+    "Funktion",
+    "Beispiel",
+    "Englisch"
+   ],
+   "rows": [
+    [
+     "Intensivierung",
+     "Das ist so gut.",
+     "so good"
+    ],
+    [
+     "so ein",
+     "so ein schönes Mikrofon",
+     "such a"
+    ],
+    [
+     "Art und Weise",
+     "So geht das nicht.",
+     "like that"
+    ],
+    [
+     "Vergleich",
+     "nicht so gut wie Janusch",
+     "as … as"
+    ],
+    [
+     "Neuer Abschnitt",
+     "So, das war's.",
+     "right / okay"
+    ],
+    [
+     "Zweifel",
+     "So, so.",
+     "I see …"
+    ],
+    [
+     "Folge = also!",
+     "Es regnet, also bleiben wir hier.",
+     "so (therefore)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Der Film war so spannend!",
+   "Mach es genauso wie ich.",
+   "Ich habe Hunger, also koche ich jetzt."
+  ],
+  "pitfall": "German 'also' is a false friend: it means 'so / therefore', not 'also' (= auch).",
+  "quick_check": [
+   {
+    "q": "It's raining, so we stay home. →",
+    "a": "Es regnet, also bleiben wir zu Hause."
+   },
+   {
+    "q": "Ich bin nicht ___ groß ___ mein Bruder.",
+    "a": "so … wie"
+   },
+   {
+    "q": "Was bedeutet „So, so.“?",
+    "a": "Ich habe verstanden, aber ich glaube es nicht ganz."
+   }
+  ],
+  "first_ep": 145
  }
 }
