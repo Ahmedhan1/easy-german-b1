@@ -7491,5 +7491,56 @@
    }
   ],
   "first_ep": 141
+ },
+ "zweiteilige_konjunktionen": {
+  "title_de": "Zweiteilige Konjunktionen: sowohl … als auch, entweder … oder, weder … noch",
+  "title_en": "Two-part conjunctions",
+  "level_note": null,
+  "explanation": "Two-part conjunctions connect two words, phrases or even clauses. sowohl … als auch = both … and (like 'und', a bit more formal, sounds like a list). entweder … oder = either … or (stresses that there are two options). weder … noch = neither … nor (negates both parts – no extra 'nicht' or 'kein'!). Word order: with phrases nothing changes (Ich habe weder Zeit noch Lust). When 'entweder' or 'weder' start a main clause, the verb can come right after them or in position 2: Entweder wir fahren Rad, oder wir gehen ins Museum. – Ich kann weder mein Handy finden, noch kann ich meinen Computer hochfahren (after noch: verb second).",
+  "table": {
+   "head": [
+    "Konjunktion",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "sowohl … als auch",
+     "das eine und das andere",
+     "Ich mache sowohl Memes als auch TikToks."
+    ],
+    [
+     "entweder … oder",
+     "nur eins von zwei",
+     "Entweder Facebook oder Instagram."
+    ],
+    [
+     "weder … noch",
+     "keins von beiden",
+     "Ich habe weder Lust aufs Rad noch aufs Museum."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Sie spricht sowohl Englisch als auch Spanisch.",
+   "Entweder du kommst mit, oder du bleibst hier.",
+   "Ich trinke weder Kaffee noch Tee."
+  ],
+  "pitfall": "weder … noch already contains the negation: not 'weder … noch nicht'.",
+  "quick_check": [
+   {
+    "q": "Ich mag Hunde und Katzen. → Ich mag sowohl … als auch …",
+    "a": "sowohl Hunde als auch Katzen"
+   },
+   {
+    "q": "Ich habe keine Zeit und keine Lust. → weder … noch",
+    "a": "Ich habe weder Zeit noch Lust."
+   },
+   {
+    "q": "Nur eins von zwei: …",
+    "a": "entweder … oder"
+   }
+  ],
+  "first_ep": 142
  }
 }
