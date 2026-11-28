@@ -5734,5 +5734,56 @@
    }
   ],
   "first_ep": 80
+ },
+ "handeln_von": {
+  "title_de": "Inhalte beschreiben: handeln von, es geht um",
+  "title_en": "Describing content: handeln von, es geht um",
+  "level_note": null,
+  "explanation": "To say what a song, film or book is about: Das Lied handelt von + Dativ (… handelt von der Liebe). Es geht um + Akkusativ (In dem Lied geht es um die Vielfalt). Questions: Wovon handelt das Lied? Worum geht es? Also: Das Lied ist über … (colloquial), Der Text beschreibt …",
+  "table": {
+   "head": [
+    "Frage",
+    "Antwort",
+    "Kasus"
+   ],
+   "rows": [
+    [
+     "Wovon handelt das Lied?",
+     "Es handelt von Herzschmerz.",
+     "von + Dativ"
+    ],
+    [
+     "Worum geht es?",
+     "Es geht um die Vielfalt.",
+     "um + Akkusativ"
+    ],
+    [
+     "Was beschreibt der Text?",
+     "Er beschreibt einen Laternenumzug.",
+     "Akkusativ"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das Lied handelt von einem Seefahrer.",
+   "In dem Film geht es um eine Familie.",
+   "Worum geht es in deinem Lieblingslied?"
+  ],
+  "pitfall": "handeln von (no 'es'): Das Lied handelt von … / es geht um (always with 'es'): Es geht um …",
+  "quick_check": [
+   {
+    "q": "Das Lied handelt ___ der Liebe.",
+    "a": "von"
+   },
+   {
+    "q": "Es geht ___ die Vielfalt.",
+    "a": "um"
+   },
+   {
+    "q": "___ handelt der Film?",
+    "a": "Wovon"
+   }
+  ],
+  "first_ep": 81
  }
 }

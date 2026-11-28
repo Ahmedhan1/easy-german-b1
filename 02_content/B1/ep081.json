@@ -1,0 +1,1600 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 81,
+ "video_id": "loJO4wLCZIQ",
+ "video_title": "Learning German with Music | Easy German 124",
+ "duration_s": 620,
+ "title_de": "Deutsch lernen mit Musik",
+ "title_en": "Learning German with music",
+ "hook": "An American guest presenter who speaks six languages asks Berliners for German songs to learn with: sea shanties, '99 Luftballons', lantern songs for St Martin's Day, 'Alle meine Entchen', a birthday song – and Udo Lindenberg's political songs. One man explains why music is a door to 'something more than everyday life'.",
+ "study_time_min": 140,
+ "outcomes": [
+  {
+   "de": "Ich kann über Musik und Lieder sprechen.",
+   "en": "I can talk about music and songs."
+  },
+  {
+   "de": "Ich kann sagen, wovon ein Lied handelt.",
+   "en": "I can say what a song is about."
+  },
+  {
+   "de": "Ich kenne einige deutsche Kinderlieder und Traditionen.",
+   "en": "I know some German children's songs and traditions."
+  },
+  {
+   "de": "Ich kann Lerntipps geben.",
+   "en": "I can give learning tips."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Lieder empfehlen",
+   "Inhalte beschreiben",
+   "Lerntipps geben"
+  ],
+  "wortschatz": [
+   "Musik",
+   "Tradition",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "um Deutsch zu lernen",
+   "handeln von / es geht um",
+   "hätten … vermisst"
+  ],
+  "aussprache": [
+   "Mit Liedern die Aussprache üben"
+  ],
+  "landeskunde": "Sankt Martin und Laternenumzüge",
+  "film": "Learning German with Music"
+ },
+ "meet_episode": {
+  "intro": "An American polyglot, who learned most of his six languages through music, asks people in Berlin which German songs are good for learners. Many people sing for him.",
+  "speakers": [],
+  "format": "Street interviews with singing.",
+  "before_watch": [
+   "Do you listen to German music?",
+   "Which children's songs do you know from your country?",
+   "Can music help to learn a language?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the guest from?",
+     "options": [
+      "The USA",
+      "England",
+      "Australia"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people do?",
+     "options": [
+      "They sing songs",
+      "They play guitar",
+      "They dance"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many languages does the guest speak?",
+     "options": [
+      "Six",
+      "Two",
+      "Ten"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 1 recommend 'Aloha heja he'?",
+     "options": [
+      "Known since childhood, nice chorus",
+      "It's new",
+      "It's very political"
+     ],
+     "answer": 0,
+     "t": 62
+    },
+    {
+     "q": "When do children sing the lantern song?",
+     "options": [
+      "When they walk through the streets with lanterns",
+      "At Christmas",
+      "On birthdays"
+     ],
+     "answer": 0,
+     "t": 97
+    },
+    {
+     "q": "What is music, according to Person 6?",
+     "options": [
+      "A door to a spiritual world",
+      "Just entertainment",
+      "A business"
+     ],
+     "answer": 0,
+     "t": 276
+    },
+    {
+     "q": "What is Lindenberg's 'Bunte Republik Deutschland' about?",
+     "options": [
+      "Diversity, against xenophobia",
+      "Love",
+      "Football"
+     ],
+     "answer": 0,
+     "t": 372
+    },
+    {
+     "q": "What is the guest's learning tip?",
+     "options": [
+      "Use software to play music slowly",
+      "Read grammar books",
+      "Watch films without subtitles"
+     ],
+     "answer": 0,
+     "t": 485
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Hallo, liebe Zuschauer, und herzlich willkommen zurück bei Easy German! Wir haben diese Woche wieder einen neuen Gastmoderator.",
+   "flag": "unclear",
+   "note": "Guest's name unclear in the captions"
+  },
+  {
+   "id": "s002",
+   "t": 8,
+   "speaker": "Host",
+   "text": "Woher kommst du?"
+  },
+  {
+   "id": "s003",
+   "t": 9,
+   "speaker": "Gast",
+   "text": "Aus Amerika. Aus den Vereinigten Staaten von Amerika."
+  },
+  {
+   "id": "s004",
+   "t": 14,
+   "speaker": "Host",
+   "text": "Was fragst du die Menschen hier auf der Straße in Berlin?"
+  },
+  {
+   "id": "s005",
+   "t": 18,
+   "speaker": "Gast",
+   "text": "Also, ich frage die Leute auf der Straße in Berlin nach guter Musik, guter deutscher Musik, und auch, welche Lieder gut sind, um Deutsch zu lernen.",
+   "flag": "unclear",
+   "note": "Non-native speaker; lightly smoothed"
+  },
+  {
+   "id": "s006",
+   "t": 28,
+   "speaker": "Host",
+   "text": "Sehr interessant. Das werdet ihr mit Sicherheit auch spannend finden: Welche deutsche Musik gibt es überhaupt, und wie kann man damit Deutsch lernen? Wir freuen uns auf deine Antworten."
+  },
+  {
+   "id": "s007",
+   "t": 42,
+   "speaker": "Gast",
+   "text": "Also, ich lerne Deutsch, und ich suche ein neues Lied auf Deutsch, um mein Deutsch zu verbessern. Kennst du einen deutschen Künstler oder ein deutsches Lied, das du empfehlen kannst?"
+  },
+  {
+   "id": "s008",
+   "t": 56,
+   "speaker": "Person 1",
+   "text": "Von Achim Reichel: „Aloha heja he“."
+  },
+  {
+   "id": "s009",
+   "t": 60,
+   "speaker": "Gast",
+   "text": "Warum empfiehlst du das?"
+  },
+  {
+   "id": "s010",
+   "t": 62,
+   "speaker": "Person 1",
+   "text": "Es ist eines der wenigen deutschen Lieder, die ich seit klein auf kenne. Und es hat einen sehr schönen Refrain, einen schönen Text."
+  },
+  {
+   "id": "s011",
+   "t": 75,
+   "speaker": "Person 1",
+   "text": "„Aloha heja he“ ist kein deutsches Wort. Also doch, es ist ein deutscher Text, aber der Refrain „Aloha heja he“, den kennen ganz viele Leute. Ein Seefahrersong.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 85,
+   "speaker": "Person 2",
+   "text": "Lena, oder die Klassiker. Ein Beispiel: ein Lied von Nena, „99 Luftballons“.",
+   "flag": "unclear",
+   "note": "ASR: 'lena klassiker … von von ihren 99 luftballons'"
+  },
+  {
+   "id": "s013",
+   "t": 97,
+   "speaker": "Person 3",
+   "text": "Ich tue dir einfach mal den Gefallen. Also, kleine Kinder gehen mit ihren Laternen durch die Straßen, und dann singen alle zusammen im Chor: „Ich geh mit meiner Laterne, und meine Laterne mit mir. Dort oben leuchten die Sterne, hier unten leuchten wir.“",
+   "flag": "unclear",
+   "note": "Traditional song; sung partly unclearly"
+  },
+  {
+   "id": "s014",
+   "t": 120,
+   "speaker": "Gast",
+   "text": "Was sind die Kinderlieder in Deutschland?"
+  },
+  {
+   "id": "s015",
+   "t": 128,
+   "speaker": "Person 4",
+   "text": "„Alle meine Entchen“."
+  },
+  {
+   "id": "s016",
+   "t": 130,
+   "speaker": "Gast",
+   "text": "Wie geht das?"
+  },
+  {
+   "id": "s017",
+   "t": 143,
+   "speaker": "Person 4",
+   "text": "„Alle meine Entchen schwimmen auf dem See, schwimmen auf dem See …“",
+   "flag": "unclear",
+   "note": "Traditional children's song"
+  },
+  {
+   "id": "s018",
+   "t": 154,
+   "speaker": "Person 5",
+   "text": "Mein Lieblingslied auf Deutsch: „Wie schön, dass du geboren bist, wir hätten dich sonst sehr vermisst. Wie schön, dass wir beisammen sind, wir gratulieren dir, Geburtstagskind.“",
+   "flag": "unclear",
+   "note": "Birthday song (Rolf Zuckowski); sung with mistakes in the video"
+  },
+  {
+   "id": "s019",
+   "t": 252,
+   "speaker": "Gast",
+   "text": "Und warum ist Musik so wichtig für die Welt, für die Kultur?",
+   "flag": "unclear",
+   "note": "ASR: 'für die wälder für die kultur'"
+  },
+  {
+   "id": "s020",
+   "t": 276,
+   "speaker": "Person 6",
+   "text": "Musik, so sehe ich das, ist wie ein Gateway, wie eine Tür zwischen unserem Leben hier und der geistigen Welt, der Geisterwelt, oder dem Jenseits, oder was die Leute sich vorstellen. Es ist einfach transzendent. Es ist mehr als das normale Jetzt, hier, der Alltag. Und deswegen sehnen sich Menschen immer schon danach, und deswegen ist es so besonders für uns."
+  },
+  {
+   "id": "s021",
+   "t": 310,
+   "speaker": "Gast",
+   "text": "Wovon handeln die Lieder?"
+  },
+  {
+   "id": "s022",
+   "t": 314,
+   "speaker": "Person 7",
+   "text": "Viel über Liebe. Also ich kenne viele Lieder über Liebe. Und viel über Herzschmerz.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 333,
+   "speaker": "Person 8",
+   "text": "„Junimond“: „Es ist vorbei …“",
+   "flag": "unclear",
+   "note": "Song quote unclear"
+  },
+  {
+   "id": "s024",
+   "t": 351,
+   "speaker": "Person 9",
+   "text": "Es gibt ein relativ lustiges Lied von Udo Lindenberg, das hieß „Bunte Republik Deutschland“. Das war in den 80ern, also total lange her. Da gab es schon mal Fremdenfeindlichkeit, die mehr ausgebrochen ist als sonst, sagen wir mal, in Deutschland.",
+   "flag": "unclear",
+   "note": "ASR: 'in den 90er' – the song is from 1989"
+  },
+  {
+   "id": "s025",
+   "t": 372,
+   "speaker": "Person 9",
+   "text": "Und Lindenberg hatte ein Lied gemacht, „Bunte Republik Deutschland“, wo es aber um die Vielfalt geht und so weiter, und er hat das auf seine Art, mit lustigen Texten, sehr witzig rübergebracht. Das Krasse ist, das Wahnsinnige ist, wie das alles immer wieder aktuell wird. Es ist gar nicht lange her, und jetzt haben wir wieder solche Probleme."
+  },
+  {
+   "id": "s026",
+   "t": 408,
+   "speaker": "Person 10",
+   "text": "Er hat auch Texte, die sehr, sehr radikal sind. Also er bringt es auf den Punkt, auch politische Sachen.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 460,
+   "speaker": "Host",
+   "text": "Ja, liebe Zuschauer, das war es auch schon mit unserer heutigen Episode. Unser Gast ist zurück von seiner Mission, und jetzt wollen wir natürlich von dir wissen: Du bist ja ein Experte, sprichst sechs Sprachen, richtig?"
+  },
+  {
+   "id": "s028",
+   "t": 475,
+   "speaker": "Gast",
+   "text": "Richtig, genau."
+  },
+  {
+   "id": "s029",
+   "t": 475,
+   "speaker": "Host",
+   "text": "Und die meisten davon hast du über Musik gelernt. Kannst du unseren Zuschauern zum Beispiel einen Tipp geben, wie man das macht?"
+  },
+  {
+   "id": "s030",
+   "t": 485,
+   "speaker": "Gast",
+   "text": "Klar. Also, ein Tipp, wie man das macht: Du kannst eine kostenlose Software herunterladen, und damit kannst du die Musik langsam, langsam hören. Und dann wird es einfacher, die Texte und die Wörter und die Aussprache besser zu lernen, besser zu üben und zu trainieren.",
+   "flag": "unclear",
+   "note": "Name of the software unclear; non-native speaker"
+  },
+  {
+   "id": "s031",
+   "t": 517,
+   "speaker": "Host",
+   "text": "Sehr spannende Herangehensweise. Und wir bedanken uns fürs Zuschauen bei euch und wollen natürlich am Ende auch von euch wissen: Was ist denn deutsche Musik, die ihr gerne hört? Und was findet ihr einen guten Tipp, um Deutsch zu lernen, für die anderen, die Deutsch lernen? Schreibt es uns in die Kommentare! Danke fürs Zuschauen, danke dir für die Gastmoderation, und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Berlin episode with an American guest presenter who learns languages through music. Lower-case auto captions are weak, and much of the video is singing; song lines are given only where clearly recognisable. Nothing invented.",
+   "confidence": "low"
+  },
+  {
+   "t": 0,
+   "asr": "easyjet",
+   "edited": "Easy German",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 86,
+   "asr": "bmwg.de die texte für das",
+   "edited": "(omitted)",
+   "reason": "ASR artefact",
+   "confidence": "low"
+  },
+  {
+   "t": 167,
+   "asr": "wir hätten dich sonst sehr fernseher vermischt wird ist für mist fortis-m vermisst und ändern … ag co",
+   "edited": "(omitted)",
+   "reason": "Garbled singing",
+   "confidence": "low"
+  },
+  {
+   "t": 210,
+   "asr": "gut dass er gute stimme … keine ahnung singen dank … perfekt und welchen lied von ihm passen sophie ist okay und warum warum machst du diese sätze",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 315,
+   "asr": "viel war kehrt schweren herzens hast du jetzt herrscht herzberg hat matratzen herzschmerz",
+   "edited": "Und viel über Herzschmerz.",
+   "reason": "ASR; garbled song titles omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 338,
+   "asr": "es ist bei 22 war sehr gute stimme",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 425,
+   "asr": "singapur wie serbien und deutschland ist ist lustig … in seiner bodenlosen loden hose …",
+   "edited": "(omitted)",
+   "reason": "Garbled quotation of song lyrics",
+   "confidence": "low"
+  },
+  {
+   "t": 527,
+   "asr": "mimik method kam … viele kurses kurse für ausbrachen zu lernen",
+   "edited": "(omitted)",
+   "reason": "Guest's commercial website plug omitted",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Gastmoderation",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Gastmoderationen",
+   "en": "guest presenting",
+   "level": "extra",
+   "group": "Medien",
+   "example_video": {
+    "text": "danke dir für die Gastmoderation",
+    "t": 517
+   },
+   "example_new": "Danke für die tolle Gastmoderation!",
+   "note": "der Gastmoderator (chapter 77)"
+  },
+  {
+   "id": "v02",
+   "de": "Lied",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lieder",
+   "en": "song",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "welche Lieder gut sind, um Deutsch zu lernen",
+    "t": 18
+   },
+   "example_new": "Kennst du ein deutsches Lied?"
+  },
+  {
+   "id": "v03",
+   "de": "verbessern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to improve",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "um mein Deutsch zu verbessern",
+    "t": 42
+   },
+   "example_new": "Ich möchte meine Aussprache verbessern.",
+   "forms": "verbessert – hat verbessert",
+   "note": "die Verbesserung"
+  },
+  {
+   "id": "v04",
+   "de": "Künstler",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Künstler",
+   "en": "artist",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Kennst du einen deutschen Künstler",
+    "t": 42
+   },
+   "example_new": "Er ist ein bekannter Künstler.",
+   "note": "die Künstlerin"
+  },
+  {
+   "id": "v05",
+   "de": "seit klein auf",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "since childhood",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "die ich seit klein auf kenne",
+    "t": 62
+   },
+   "example_new": "Ich spiele seit klein auf Klavier.",
+   "note": "auch: von klein auf"
+  },
+  {
+   "id": "v06",
+   "de": "Refrain",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Refrains",
+   "en": "chorus, refrain",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Und es hat einen sehr schönen Refrain",
+    "t": 62
+   },
+   "example_new": "Den Refrain kann jeder mitsingen."
+  },
+  {
+   "id": "v07",
+   "de": "jemandem einen Gefallen tun",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to do someone a favour",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ich tue dir einfach mal den Gefallen.",
+    "t": 97
+   },
+   "example_new": "Kannst du mir einen Gefallen tun?"
+  },
+  {
+   "id": "v08",
+   "de": "Laterne",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Laternen",
+   "en": "lantern",
+   "level": "core",
+   "group": "Tradition",
+   "example_video": {
+    "text": "kleine Kinder gehen mit ihren Laternen durch die Straßen",
+    "t": 97
+   },
+   "example_new": "Im November basteln Kinder Laternen."
+  },
+  {
+   "id": "v09",
+   "de": "Chor",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Chöre",
+   "en": "choir",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "und dann singen alle zusammen im Chor",
+    "t": 97
+   },
+   "example_new": "Sie singt in einem Chor."
+  },
+  {
+   "id": "v10",
+   "de": "leuchten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to shine, to glow",
+   "level": "core",
+   "group": "Tradition",
+   "example_video": {
+    "text": "Dort oben leuchten die Sterne",
+    "t": 97
+   },
+   "example_new": "Die Lichter leuchten in der Nacht.",
+   "forms": "leuchtet – hat geleuchtet"
+  },
+  {
+   "id": "v11",
+   "de": "Kinderlied",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Kinderlieder",
+   "en": "children's song",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Was sind die Kinderlieder in Deutschland?",
+    "t": 120
+   },
+   "example_new": "Dieses Kinderlied kennt jedes Kind."
+  },
+  {
+   "id": "v12",
+   "de": "Entchen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Entchen",
+   "en": "duckling",
+   "level": "core",
+   "group": "Tradition",
+   "example_video": {
+    "text": "„Alle meine Entchen“",
+    "t": 128
+   },
+   "example_new": "Auf dem Teich schwimmen Entchen.",
+   "note": "die Ente + -chen"
+  },
+  {
+   "id": "v13",
+   "de": "beisammen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "together",
+   "level": "extra",
+   "group": "Familie",
+   "example_video": {
+    "text": "Wie schön, dass wir beisammen sind",
+    "t": 154
+   },
+   "example_new": "Die ganze Familie ist beisammen."
+  },
+  {
+   "id": "v14",
+   "de": "gratulieren",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to congratulate",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "wir gratulieren dir, Geburtstagskind",
+    "t": 154
+   },
+   "example_new": "Ich gratuliere dir zum Geburtstag!",
+   "forms": "gratuliert – hat gratuliert"
+  },
+  {
+   "id": "v15",
+   "de": "vermissen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to miss",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "wir hätten dich sonst sehr vermisst",
+    "t": 154
+   },
+   "example_new": "Ich vermisse meine Familie.",
+   "forms": "vermisst – hat vermisst"
+  },
+  {
+   "id": "v16",
+   "de": "Jenseits",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "the afterlife, the beyond",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "oder dem Jenseits",
+    "t": 276
+   },
+   "example_new": "Glaubst du an ein Jenseits?"
+  },
+  {
+   "id": "v17",
+   "de": "transzendent",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "transcendent",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "Es ist einfach transzendent.",
+    "t": 276
+   },
+   "example_new": "Musik kann eine transzendente Erfahrung sein."
+  },
+  {
+   "id": "v18",
+   "de": "sich sehnen nach",
+   "pos": "Verb, reflexiv + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to long for",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und deswegen sehnen sich Menschen immer schon danach",
+    "t": 276
+   },
+   "example_new": "Ich sehne mich nach Sonne.",
+   "forms": "sehnt sich – hat sich gesehnt",
+   "note": "die Sehnsucht"
+  },
+  {
+   "id": "v19",
+   "de": "handeln von",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to be about",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Wovon handeln die Lieder?",
+    "t": 310
+   },
+   "example_new": "Der Film handelt von einer Familie.",
+   "forms": "handelt – hat gehandelt"
+  },
+  {
+   "id": "v20",
+   "de": "Herzschmerz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "heartache",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und viel über Herzschmerz.",
+    "t": 314
+   },
+   "example_new": "Das Lied ist voller Herzschmerz."
+  },
+  {
+   "id": "v21",
+   "de": "Fremdenfeindlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "xenophobia",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Da gab es schon mal Fremdenfeindlichkeit",
+    "t": 351
+   },
+   "example_new": "Wir müssen gegen Fremdenfeindlichkeit kämpfen.",
+   "note": "fremdenfeindlich"
+  },
+  {
+   "id": "v22",
+   "de": "ausbrechen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to break out",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "die mehr ausgebrochen ist als sonst",
+    "t": 351
+   },
+   "example_new": "Ein Feuer ist ausgebrochen.",
+   "forms": "bricht aus – ist ausgebrochen"
+  },
+  {
+   "id": "v23",
+   "de": "rüberbringen",
+   "pos": "Verb, trennbar (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to get across, to convey",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "mit lustigen Texten, sehr witzig rübergebracht",
+    "t": 372
+   },
+   "example_new": "Sie kann komplizierte Themen gut rüberbringen.",
+   "forms": "bringt rüber – hat rübergebracht"
+  },
+  {
+   "id": "v24",
+   "de": "aktuell",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "current, topical",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "wie das alles immer wieder aktuell wird",
+    "t": 372
+   },
+   "example_new": "Das Thema ist sehr aktuell.",
+   "note": "Achtung: aktuell ≠ actual"
+  },
+  {
+   "id": "v25",
+   "de": "auf den Punkt bringen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get to the point",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Also er bringt es auf den Punkt",
+    "t": 408
+   },
+   "example_new": "Kannst du es kurz auf den Punkt bringen?"
+  },
+  {
+   "id": "v26",
+   "de": "Aussprache",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "pronunciation",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "die Texte und die Wörter und die Aussprache besser zu lernen",
+    "t": 485
+   },
+   "example_new": "Deine Aussprache ist sehr gut.",
+   "note": "aussprechen"
+  },
+  {
+   "id": "v27",
+   "de": "Herangehensweise",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Herangehensweisen",
+   "en": "approach",
+   "level": "extra",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Sehr spannende Herangehensweise.",
+    "t": 517
+   },
+   "example_new": "Jeder hat eine andere Herangehensweise."
+  },
+  {
+   "id": "v28",
+   "de": "herunterladen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to download",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Du kannst eine kostenlose Software herunterladen",
+    "t": 485
+   },
+   "example_new": "Ich lade die App herunter.",
+   "forms": "lädt herunter – hat heruntergeladen",
+   "note": "ugs.: runterladen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Musik",
+  "groups": [
+   {
+    "label": "Musik",
+    "items": [
+     "das Lied",
+     "der Künstler",
+     "der Refrain",
+     "der Chor",
+     "das Kinderlied",
+     "handeln von",
+     "der Herzschmerz",
+     "die Gastmoderation"
+    ]
+   },
+   {
+    "label": "Tradition und Familie",
+    "items": [
+     "die Laterne",
+     "leuchten",
+     "das Entchen",
+     "beisammen",
+     "gratulieren",
+     "vermissen",
+     "seit klein auf"
+    ]
+   },
+   {
+    "label": "Gefühle und Denken",
+    "items": [
+     "sich sehnen nach",
+     "das Jenseits",
+     "transzendent"
+    ]
+   },
+   {
+    "label": "Gesellschaft und Lernen",
+    "items": [
+     "die Fremdenfeindlichkeit",
+     "ausbrechen",
+     "aktuell",
+     "rüberbringen",
+     "auf den Punkt bringen",
+     "verbessern",
+     "die Aussprache",
+     "die Herangehensweise",
+     "herunterladen",
+     "jemandem einen Gefallen tun"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Review: Lieder hören, um Deutsch zu lernen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? Learning goals with um … zu: Ich höre Lieder, um Deutsch zu lernen.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich höre deutsche Musik, um mein Hörverstehen zu verbessern.",
+    "Sie singt mit, um die Aussprache zu üben.",
+    "Ich lese die Texte, um die Wörter zu verstehen."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "um mein Deutsch zu verbessern",
+     "t": 42
+    },
+    {
+     "text": "welche Lieder gut sind, um Deutsch zu lernen",
+     "t": 18
+    },
+    {
+     "text": "um Deutsch zu lernen",
+     "t": 18
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Inhalte beschreiben: handeln von, es geht um",
+   "title_en": "Describing content: handeln von, es geht um",
+   "level_note": null,
+   "explanation": "To say what a song, film or book is about: Das Lied handelt von + Dativ (… handelt von der Liebe). Es geht um + Akkusativ (In dem Lied geht es um die Vielfalt). Questions: Wovon handelt das Lied? Worum geht es? Also: Das Lied ist über … (colloquial), Der Text beschreibt …",
+   "table": {
+    "head": [
+     "Frage",
+     "Antwort",
+     "Kasus"
+    ],
+    "rows": [
+     [
+      "Wovon handelt das Lied?",
+      "Es handelt von Herzschmerz.",
+      "von + Dativ"
+     ],
+     [
+      "Worum geht es?",
+      "Es geht um die Vielfalt.",
+      "um + Akkusativ"
+     ],
+     [
+      "Was beschreibt der Text?",
+      "Er beschreibt einen Laternenumzug.",
+      "Akkusativ"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wovon handeln die Lieder?",
+     "t": 310
+    },
+    {
+     "text": "wo es aber um die Vielfalt geht",
+     "t": 372
+    },
+    {
+     "text": "Und viel über Herzschmerz.",
+     "t": 314
+    }
+   ],
+   "examples_new": [
+    "Das Lied handelt von einem Seefahrer.",
+    "In dem Film geht es um eine Familie.",
+    "Worum geht es in deinem Lieblingslied?"
+   ],
+   "pitfall": "handeln von (no 'es'): Das Lied handelt von … / es geht um (always with 'es'): Es geht um …",
+   "quick_check": [
+    {
+     "q": "Das Lied handelt ___ der Liebe.",
+     "a": "von"
+    },
+    {
+     "q": "Es geht ___ die Vielfalt.",
+     "a": "um"
+    },
+    {
+     "q": "___ handelt der Film?",
+     "a": "Wovon"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "title_en": "Wir hätten dich sonst vermisst",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "To talk about something that did NOT happen in the past (regret, imagined alternatives), use the Konjunktiv II of the past: hätte or wäre + Partizip II. The choice between hätte and wäre follows the Perfekt (haben/sein). Very common: Wenn ich das gewusst hätte, … – Das hätte ich nicht gedacht. – Wie hättet ihr euren Tag verbracht? hätte + Partizip II for unreal past: wir hätten dich sonst vermisst = otherwise we would have missed you.",
+   "table": {
+    "head": [
+     "Perfekt (real)",
+     "Konjunktiv II Vergangenheit (unreal)",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich habe es gewusst.",
+      "Wenn ich es gewusst hätte, …",
+      "if I had known"
+     ],
+     [
+      "Ich habe das Ticket gekauft.",
+      "Dann hätte ich mir das Ticket gespart.",
+      "I would have saved"
+     ],
+     [
+      "Es ist teuer gewesen.",
+      "Privat wäre mir das zu teuer gewesen.",
+      "would have been"
+     ],
+     [
+      "Ihr habt den Tag verbracht.",
+      "Wie hättet ihr den Tag verbracht?",
+      "how would you have spent"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ohne dich hätten wir keinen Spaß gehabt.",
+    "Ich hätte das Lied gern früher gekannt.",
+    "Ohne Musik hätte ich nie Spanisch gelernt."
+   ],
+   "pitfall": "Movement verbs take wäre: Ich wäre gern mitgefahren (not: *hätte mitgefahren*). Don't use würde + Partizip in normal speech: Ich hätte es gemacht (not: *würde es gemacht haben*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich das gewusst ___, wäre ich gekommen.",
+     "a": "hätte"
+    },
+    {
+     "q": "Ich ___ gern länger geblieben. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Das ___ ich nicht gedacht!",
+     "a": "hätte"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "wir hätten dich sonst sehr vermisst",
+     "t": 154
+    },
+    {
+     "text": "Und die meisten davon hast du über Musik gelernt.",
+     "t": 475
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Mit Liedern die Aussprache üben",
+  "explanation": "Songs help with rhythm and vowel length because sung syllables are stretched. In 'Alle meine Entchen schwimmen auf dem See', listen to the long e in See [zeː] and the short e in Entchen [ˈɛntçən]. In 'Laterne' and 'Sterne' the e at the end is a weak schwa [ə]. Sing slowly, then faster.",
+  "items": [
+   {
+    "de": "See",
+    "note": "long e [eː]"
+   },
+   {
+    "de": "Entchen",
+    "note": "short e, ich-sound"
+   },
+   {
+    "de": "Laterne / Sterne",
+    "note": "final -e = [ə]"
+   },
+   {
+    "de": "leuchten",
+    "note": "eu = [ɔʏ̯]"
+   }
+  ],
+  "task": "Singen oder sprechen Sie langsam: „Ich geh mit meiner Laterne, und meine Laterne mit mir.“"
+ },
+ "real_life": [
+  {
+   "title": "Musiktipp",
+   "context": "Zwei Lernende im Sprachkurs. / Two learners.",
+   "lines": [
+    {
+     "speaker": "Paolo",
+     "text": "Kennst du ein deutsches Lied, das du empfehlen kannst?"
+    },
+    {
+     "speaker": "Yuki",
+     "text": "Ja, „99 Luftballons“ von Nena. Den Refrain kann jeder mitsingen."
+    },
+    {
+     "speaker": "Paolo",
+     "text": "Wovon handelt das Lied?"
+    },
+    {
+     "speaker": "Yuki",
+     "text": "Es geht um Luftballons, die einen Krieg auslösen. Es ist ein Lied gegen den Krieg."
+    },
+    {
+     "speaker": "Paolo",
+     "text": "Spannend! Ich höre es mir an, um meine Aussprache zu verbessern."
+    }
+   ]
+  },
+  {
+   "title": "Geburtstag",
+   "context": "In der Familie. / In the family.",
+   "lines": [
+    {
+     "speaker": "Oma",
+     "text": "Wie schön, dass wir alle beisammen sind!"
+    },
+    {
+     "speaker": "Kind",
+     "text": "Singen wir jetzt das Geburtstagslied?"
+    },
+    {
+     "speaker": "Oma",
+     "text": "Natürlich! Wir gratulieren dir! Ohne dich hätten wir heute keinen Grund zu feiern."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Lied",
+     "song"
+    ],
+    [
+     "der Refrain",
+     "chorus"
+    ],
+    [
+     "die Laterne",
+     "lantern"
+    ],
+    [
+     "vermissen",
+     "to miss"
+    ],
+    [
+     "gratulieren",
+     "to congratulate"
+    ],
+    [
+     "die Aussprache",
+     "pronunciation"
+    ],
+    [
+     "herunterladen",
+     "to download"
+    ],
+    [
+     "der Herzschmerz",
+     "heartache"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Lieder",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was sucht der Gast?",
+     "options": [
+      "deutsche Lieder zum Deutschlernen",
+      "ein Konzert",
+      "einen Gitarrenlehrer"
+     ],
+     "answer": 0,
+     "explain": "„… um mein Deutsch zu verbessern.“",
+     "t": 42
+    },
+    {
+     "q": "Welches Lied von Nena wird genannt?",
+     "options": [
+      "„99 Luftballons“",
+      "„Junimond“",
+      "„Aloha heja he“"
+     ],
+     "answer": 0,
+     "explain": "„… „99 Luftballons“.“",
+     "t": 85
+    },
+    {
+     "q": "Wovon handeln viele Lieder laut Person 7?",
+     "options": [
+      "von Liebe und Herzschmerz",
+      "vom Wetter",
+      "von Politik"
+     ],
+     "answer": 0,
+     "explain": "„Viel über Liebe …“",
+     "t": 314
+    },
+    {
+     "q": "Wie wurde der Gast mehrsprachig?",
+     "options": [
+      "vor allem über Musik",
+      "durch Kurse",
+      "durch Reisen"
+     ],
+     "answer": 0,
+     "explain": "„… die meisten davon hast du über Musik gelernt.“",
+     "t": 475
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "„Aloha heja he“ ist ein Seefahrersong.",
+     "answer": true,
+     "explain": "„Ein Seefahrersong.“",
+     "t": 75
+    },
+    {
+     "q": "Person 6 sagt, Musik ist nur Unterhaltung.",
+     "answer": false,
+     "explain": "„… mehr als das normale Jetzt …“",
+     "t": 276
+    },
+    {
+     "q": "Person 9 findet das Thema von Lindenberg heute wieder aktuell.",
+     "answer": true,
+     "explain": "„… wie das alles immer wieder aktuell wird.“",
+     "t": 372
+    },
+    {
+     "q": "Der Gast empfiehlt, Musik schneller zu hören.",
+     "answer": false,
+     "explain": "Er empfiehlt: langsam hören.",
+     "t": 485
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "handeln von / es geht um",
+   "instruction_de": "Ergänzen Sie von, um oder Wovon.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ handeln die Lieder?",
+     "answers": [
+      "Wovon"
+     ],
+     "explain": "wo(r) + von."
+    },
+    {
+     "q": "Das Lied handelt ___ einem Seefahrer.",
+     "answers": [
+      "von"
+     ],
+     "explain": "handeln von + Dativ."
+    },
+    {
+     "q": "In dem Lied geht es ___ die Vielfalt.",
+     "answers": [
+      "um"
+     ],
+     "explain": "es geht um + Akkusativ."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie die Infinitivgruppe.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich höre Musik, um mein Deutsch zu ___. (verbessern)",
+     "answers": [
+      "verbessern"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Ich lade die Software herunter, um die Musik langsam ___ hören.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Sie singt mit, ___ die Aussprache zu üben.",
+     "answers": [
+      "um"
+     ],
+     "explain": "um … zu."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II Vergangenheit",
+   "instruction_de": "Ergänzen Sie hätten oder hätte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wir ___ dich sonst sehr vermisst.",
+     "answers": [
+      "hätten"
+     ],
+     "explain": "wir hätten."
+    },
+    {
+     "q": "Ich ___ das Lied gern früher gekannt.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "ich hätte."
+    },
+    {
+     "q": "Ohne Musik ___ er nie sechs Sprachen gelernt.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "er hätte."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "empfehlen?",
+      "Kannst du",
+      "ein Lied"
+     ],
+     "answer": "Kannst du ein Lied empfehlen?",
+     "alt": []
+    },
+    {
+     "words": [
+      "von Herzschmerz.",
+      "Das Lied",
+      "handelt"
+     ],
+     "answer": "Das Lied handelt von Herzschmerz.",
+     "alt": []
+    },
+    {
+     "words": [
+      "seit klein auf.",
+      "Ich",
+      "das Lied",
+      "kenne"
+     ],
+     "answer": "Ich kenne das Lied seit klein auf.",
+     "alt": []
+    },
+    {
+     "words": [
+      "den Gefallen.",
+      "Ich",
+      "dir",
+      "tue"
+     ],
+     "answer": "Ich tue dir den Gefallen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Er bringt es auf den Punkt.“",
+     "options": [
+      "Er sagt es klar und direkt.",
+      "Er schreibt einen Punkt.",
+      "Er ist pünktlich."
+     ],
+     "answer": 0,
+     "explain": "= präzise sagen.",
+     "t": 408
+    },
+    {
+     "q": "„Er hat das witzig rübergebracht.“",
+     "options": [
+      "Er hat es lustig vermittelt.",
+      "Er hat es getragen.",
+      "Er hat es verkauft."
+     ],
+     "answer": 0,
+     "explain": "rüberbringen = vermitteln.",
+     "t": 372
+    },
+    {
+     "q": "„aktuell“",
+     "options": [
+      "im Moment wichtig",
+      "tatsächlich",
+      "alt"
+     ],
+     "answer": 0,
+     "explain": "aktuell ≠ actual.",
+     "t": 372
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Lied",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Stellen Sie ein Lied vor (deutsch oder aus Ihrem Land). Wovon handelt es? Warum mögen Sie es? Hilft Musik Ihnen beim Lernen?",
+   "instruction_en": "Write 80–100 words presenting a song.",
+   "items": [
+    {
+     "q": "Lied – Inhalt – Gefühl – Lernen"
+    }
+   ],
+   "model": "Mein Lieblingslied auf Deutsch ist „Junimond“ von Rio Reiser. Ich habe es vor zwei Jahren im Radio gehört und war sofort begeistert. Das Lied handelt von Herzschmerz: Eine Liebe ist vorbei, und der Sänger beschreibt, wie sich alles verändert hat. Der Refrain ist einfach und schön, deshalb kann man ihn gut mitsingen. Ich höre das Lied oft, um meine Aussprache zu verbessern. Zuerst lese ich den Text, dann singe ich langsam mit. Ich glaube, mit Musik lernt man Wörter leichter, weil man sie mit Gefühlen verbindet."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Musikrunde: Jede Person stellt ein Lied in einer Minute vor und erklärt, wovon es handelt. / Present a song.",
+  "prep": [
+   "Wie heißt das Lied? Wer singt es?",
+   "Wovon handelt es?",
+   "Warum magst du es?"
+  ],
+  "starters": [
+   "Ich möchte euch … vorstellen.",
+   "Das Lied handelt von …",
+   "Es geht um …",
+   "Ich kenne es seit klein auf.",
+   "Ich höre es, um … zu …"
+  ],
+  "checklist": [
+   "I used handeln von / es geht um.",
+   "I used um … zu.",
+   "I explained my feelings.",
+   "I spoke for one minute."
+  ],
+  "duration": "2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Das Lied handelt ___ Liebe.",
+    "a": "von"
+   },
+   {
+    "q": "Es geht ___ die Vielfalt.",
+    "a": "um"
+   },
+   {
+    "q": "Was ist ein Refrain?",
+    "a": "der Teil, der sich im Lied wiederholt"
+   },
+   {
+    "q": "Wann gehen Kinder mit Laternen?",
+    "a": "im November, an Sankt Martin"
+   },
+   {
+    "q": "Wir ___ dich sonst vermisst.",
+    "a": "hätten"
+   },
+   {
+    "q": "Was bedeutet „aktuell“?",
+    "a": "jetzt wichtig, gegenwärtig"
+   }
+  ],
+  "can_do": [
+   "I can talk about songs.",
+   "I can say what a song is about.",
+   "I know German children's songs.",
+   "I can give learning tips."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welches deutsche Lied kennen Sie?",
+   "Wovon handelt Ihr Lieblingslied?",
+   "Welche Kinderlieder gibt es in Ihrem Land?",
+   "Hilft Ihnen Musik beim Sprachenlernen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Sankt Martin und Laternenumzüge",
+  "text": "On or around 11 November, children all over Germany walk through the streets with home-made lanterns in the dark, singing songs such as 'Ich geh mit meiner Laterne' or 'Laterne, Laterne, Sonne, Mond und Sterne'. The tradition remembers Saint Martin, a Roman soldier who, according to legend, cut his cloak in half to share it with a freezing beggar. In many towns a rider on a horse dressed as Martin leads the procession, and afterwards there is a bonfire and sweet bread (Weckmann or Stutenkerl). Children's songs like these are a great way for learners to practise German rhythm and pronunciation."
+ }
+}
