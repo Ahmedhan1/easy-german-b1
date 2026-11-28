@@ -3820,5 +3820,115 @@
    }
   ],
   "first_ep": 49
+ },
+ "genitiv": {
+  "title_de": "Der Genitiv: des Baumes, der Schule, Camillas Flasche",
+  "title_en": "The genitive case: possession and relationships",
+  "level_note": null,
+  "explanation": "The genitive answers the question Wessen? (whose?) and shows possession or belonging. Articles: masculine and neuter des (+ -s or -es on the noun: des Baumes, des Hauses, des Spiels), feminine and plural der (no ending on the noun: der Schule, der Hantel, der Fitnessgeräte). ein-words: eines Baumes, einer Schule. Names and countries take -s without apostrophe: Camillas Flasche, die Flagge Dänemarks. The genitive usually comes AFTER the noun it describes.",
+  "table": {
+   "head": [
+    "",
+    "maskulin",
+    "neutral",
+    "feminin",
+    "Plural"
+   ],
+   "rows": [
+    [
+     "bestimmt",
+     "des Ball(e)s",
+     "des Hauses",
+     "der Schule",
+     "der Geräte"
+    ],
+    [
+     "unbestimmt",
+     "eines Ball(e)s",
+     "eines Hauses",
+     "einer Schule",
+     "–"
+    ],
+    [
+     "Beispiel",
+     "die Wucht des Balles",
+     "der Schatten des Hauses",
+     "die Kantine der Schule",
+     "das Gewicht der Hanteln"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das ist das Auto meines Vaters.",
+   "Das Ende des Films war traurig.",
+   "Das ist Annas Wohnung."
+  ],
+  "pitfall": "Short masculine and neuter nouns (one syllable) often take -es: des Baumes, des Balles (both forms possible: des Balls). No apostrophe with names: Camillas Flasche (not *Camilla's*).",
+  "quick_check": [
+   {
+    "q": "der Schatten ___ Hauses",
+    "a": "des"
+   },
+   {
+    "q": "das Netz ___ Tischtennisplatte",
+    "a": "der"
+   },
+   {
+    "q": "Das ist Camilla___ Flasche.",
+    "a": "s"
+   }
+  ],
+  "first_ep": 50
+ },
+ "genitiv_vs_von": {
+  "title_de": "Genitiv oder von + Dativ?",
+  "title_en": "Genitive or von + dative? Written vs. spoken German",
+  "level_note": null,
+  "explanation": "In spoken German, people often replace the genitive with von + dative: der Schlüsselbund von der Lehrerin instead of der Schlüsselbund der Lehrerin. Both are correct; the genitive sounds more written and elegant. With proper names, both are common: Camillas Flasche / die Flasche von Camilla. Questions: Wessen Flasche ist das? (formal) – Wem gehört die Flasche? (everyday).",
+  "table": {
+   "head": [
+    "Genitiv (geschrieben)",
+    "von + Dativ (gesprochen)"
+   ],
+   "rows": [
+    [
+     "der Schlüsselbund der Lehrerin",
+     "der Schlüsselbund von der Lehrerin"
+    ],
+    [
+     "das Training der Mannschaft",
+     "das Training von der Mannschaft"
+    ],
+    [
+     "Camillas Flasche",
+     "die Flasche von Camilla"
+    ],
+    [
+     "Wessen Flasche ist das?",
+     "Wem gehört die Flasche?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Das ist das Fahrrad von meinem Bruder.",
+   "Wem gehört der Schlüssel?",
+   "Das Ende des Films / das Ende vom Film"
+  ],
+  "pitfall": "Answer to Wessen?: Meine / Meiner – the possessive pronoun takes the ending of the thing: Wessen Flasche? – Meine (die Flasche). Wessen Schlüsselbund? – Meiner (der Schlüsselbund).",
+  "quick_check": [
+   {
+    "q": "Wessen Flasche ist das? – ___. (meine/meiner)",
+    "a": "Meine"
+   },
+   {
+    "q": "Wessen Schlüsselbund? – ___.",
+    "a": "Meiner"
+   },
+   {
+    "q": "gesprochen: das Auto ___ meinem Vater",
+    "a": "von"
+   }
+  ],
+  "first_ep": 50
  }
 }
