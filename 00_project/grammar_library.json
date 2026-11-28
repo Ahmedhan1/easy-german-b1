@@ -8166,5 +8166,66 @@
    }
   ],
   "first_ep": 158
+ },
+ "temporale_konjunktionen": {
+  "title_de": "Temporale Konjunktionen: bevor, nachdem, während, seitdem, sobald",
+  "title_en": "Temporal conjunctions: bevor, nachdem, während, seitdem, sobald",
+  "level_note": null,
+  "explanation": "All five introduce a subordinate clause (verb at the end); the clause can come before or after the main clause. bevor: A happens before B (the bevor-clause contains the later action). nachdem: the nachdem-clause contains the earlier action – often with a tense shift (Perfekt → Präsens, Plusquamperfekt → Präteritum/Perfekt). während: two actions at the same time. seitdem (also: seit): from a point in the past until now – main clause usually in the present. sobald: as soon as – usually future.",
+  "table": {
+   "head": [
+    "Konjunktion",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "bevor",
+     "vorher",
+     "Bevor ich ins Bett gehe, lese ich."
+    ],
+    [
+     "nachdem",
+     "danach",
+     "Nachdem das Konzert vorbei war, sind wir essen gegangen."
+    ],
+    [
+     "während",
+     "gleichzeitig",
+     "Während er Musik hört, arbeite ich."
+    ],
+    [
+     "seitdem",
+     "seit einem Zeitpunkt bis jetzt",
+     "Seitdem wir Nola haben, haben wir mehr Spaß."
+    ],
+    [
+     "sobald",
+     "direkt wenn (Zukunft)",
+     "Sobald ich ankomme, melde ich mich."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Während ich koche, höre ich Radio.",
+   "Seitdem ich in Berlin wohne, fahre ich Fahrrad.",
+   "Ich rufe dich an, sobald ich zu Hause bin."
+  ],
+  "pitfall": "Don't confuse the conjunction 'bevor' with the preposition 'vor' (vor dem Essen) or 'nachdem' with 'nach' (nach dem Essen).",
+  "quick_check": [
+   {
+    "q": "… ich esse, wasche ich mir die Hände.",
+    "a": "Bevor"
+   },
+   {
+    "q": "… ich gegessen habe, spüle ich.",
+    "a": "Nachdem"
+   },
+   {
+    "q": "… ich Deutsch lerne, verstehe ich mehr.",
+    "a": "Seitdem"
+   }
+  ],
+  "first_ep": 159
  }
 }
