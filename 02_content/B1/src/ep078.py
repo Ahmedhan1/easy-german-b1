@@ -77,7 +77,7 @@ c.grammar_new("ratschlaege", "Ratschläge geben", "Giving advice",
  ["Am besten meldest du dich in einem Verein an.", "Ich rate dir, ins Sprachcafé zu gehen.", "Du solltest nicht nur zu Hause sitzen."],
  "Advice with würde or könnte sounds friendlier than with müssen: Du könntest … instead of Du musst …",
  [{"q": "Was ___ du mir empfehlen? (würde)", "a": "würdest"}, {"q": "Ich rate ___, offen zu sein. (du)", "a": "dir"}, {"q": "___ nicht auf! (ihr, aufgeben)", "a": "Gebt"}])
-c.grammar_lib("relativ_akk_dat", ["Ich habe jetzt noch Freunde, die ich vor 15 Jahren … im Münster-Chat kennengelernt habe.", "Die Freunde, die du heute hast", "Die guten Freunde, die du hast"],
+c.grammar_lib("relativ_akk_dat", ["Meine engsten Freunde habe ich tatsächlich entweder über andere Freunde kennengelernt", "Die Freunde, die du heute hast", "Die guten Freunde, die du hast"],
  new=["Das ist die Freundin, die ich im Erasmus kennengelernt habe.", "Der Verein, dem ich mich angeschlossen habe, ist super.", "Die Leute, mit denen ich Musik mache, sind meine besten Freunde."],
  note="Relative pronoun in the accusative or dative: die Freunde, die ich kennengelernt habe (Akk.); der Verein, dem ich mich angeschlossen habe (Dat.); die Leute, mit denen … (Dat. Plural: denen).",
  title_en="Review: Freunde, die ich kennengelernt habe")
