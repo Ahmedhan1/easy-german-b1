@@ -1,0 +1,1858 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 76,
+ "video_id": "zlYKjYEFgU0",
+ "video_title": "Student life in Germany | Easy German 99",
+ "duration_s": 641,
+ "title_de": "Studentenleben in Deutschland",
+ "title_en": "Student life in Germany",
+ "hook": "Two student presenters show the Hochschule Fulda: what studying means (freedom, self-study, 'no pain, no gain'), how the Mensa works, where students like to relax – hammocks and the Café Chaos – and why some of them only slept three hours.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann über das Studium und den Alltag an der Hochschule sprechen.",
+   "en": "I can talk about university life."
+  },
+  {
+   "de": "Ich kann den Ablauf in einer Mensa beschreiben.",
+   "en": "I can describe how a canteen works."
+  },
+  {
+   "de": "Ich kann Infinitive als Nomen benutzen (das Lernen, beim Essen).",
+   "en": "I can use infinitives as nouns."
+  },
+  {
+   "de": "Ich kann sagen, was das Beste an etwas ist.",
+   "en": "I can say what is best about something."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "das Studium beschreiben",
+   "einen Ablauf erklären",
+   "Lieblingsorte nennen"
+  ],
+  "wortschatz": [
+   "Hochschule",
+   "Lernen",
+   "Freizeit"
+  ],
+  "grammatik": [
+   "das Lernen, beim Essen",
+   "sich erholen, sich halten an",
+   "Das Beste ist, dass …"
+  ],
+  "aussprache": [
+   "Abkürzungen aussprechen"
+  ],
+  "landeskunde": "Studieren an einer Hochschule",
+  "film": "Student life in Germany"
+ },
+ "meet_episode": {
+  "intro": "In this episode, two student presenters take Easy German to the campus of the Hochschule Fulda in Hesse: lectures, the Mensa, the Café Chaos and the Hochschultage festival.",
+  "speakers": [],
+  "format": "Campus tour and interviews; weak captions.",
+  "before_watch": [
+   "What does studying mean to you?",
+   "Where do you eat at university or work?",
+   "What is your favourite place to relax?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the video filmed?",
+     "options": [
+      "At the Hochschule Fulda",
+      "At a school in Berlin",
+      "In Münster"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the best thing about studying for many?",
+     "options": [
+      "Freedom and organising your own time",
+      "The food",
+      "The exams"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which café is mentioned several times?",
+     "options": [
+      "Café Chaos",
+      "Café Paprika",
+      "Café Central"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 8 study?",
+     "options": [
+      "Business informatics",
+      "Medicine",
+      "Law"
+     ],
+     "answer": 0,
+     "t": 97
+    },
+    {
+     "q": "How do you pay in the Mensa?",
+     "options": [
+      "By chip card",
+      "In cash",
+      "By phone"
+     ],
+     "answer": 0,
+     "t": 188
+    },
+    {
+     "q": "How long is the break for Person 15?",
+     "options": [
+      "Two hours",
+      "Half an hour",
+      "Ten minutes"
+     ],
+     "answer": 0,
+     "t": 244
+    },
+    {
+     "q": "Where did Person 25 spend a semester abroad?",
+     "options": [
+      "In Huelva, Spain",
+      "In Paris",
+      "In London"
+     ],
+     "answer": 0,
+     "t": 365
+    },
+    {
+     "q": "How long do the Hochschultage last?",
+     "options": [
+      "Three days",
+      "One week",
+      "One day"
+     ],
+     "answer": 0,
+     "t": 489
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Hallo, liebe Zuschauer von Easy German! Willkommen zu einer neuen Episode in Fulda. Wir sind das erste Mal dabei: Ich bin Anna, und ich bin Elena. Und wir laufen jetzt mal los und fragen die Leute hier: Was bedeutet Studentenleben? Was kann man hier auf dem Campus so machen? Okay, ich würde sagen: Let's go!",
+   "flag": "unclear",
+   "note": "Names partly unclear in the captions"
+  },
+  {
+   "id": "s002",
+   "t": 23,
+   "speaker": "Interview",
+   "text": "Studieren in einem Wort: Wie würdet ihr es beschreiben?"
+  },
+  {
+   "id": "s003",
+   "t": 33,
+   "speaker": "Person 1",
+   "text": "Na ja, nicht in einem Wort."
+  },
+  {
+   "id": "s004",
+   "t": 52,
+   "speaker": "Person 2",
+   "text": "Lernen. Im Endeffekt Sachen dazulernen, die ich noch nicht weiß.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s005",
+   "t": 56,
+   "speaker": "Person 3",
+   "text": "Mir gibt es die Zeit, mir über Dinge Gedanken zu machen, die mir wichtig sind.",
+   "flag": "unclear",
+   "note": "ASR: 'mir gibt die zeit haben wir über dinge gedanken zu machen'"
+  },
+  {
+   "id": "s006",
+   "t": 62,
+   "speaker": "Person 4",
+   "text": "Ohne Fleiß kein Preis."
+  },
+  {
+   "id": "s007",
+   "t": 69,
+   "speaker": "Person 5",
+   "text": "Wenn man studiert, muss man lernen. Das ist der Faktor."
+  },
+  {
+   "id": "s008",
+   "t": 73,
+   "speaker": "Person 6",
+   "text": "Studieren bedeutet für mich auf jeden Fall Selbststudium. Mich an bestimmte Termine zu halten und zu lernen. Weil es mir immer schon schwerfällt."
+  },
+  {
+   "id": "s009",
+   "t": 88,
+   "speaker": "Person 7",
+   "text": "Studium bedeutet, den anderen Leuten weiszumachen, wie schwer es ist.",
+   "flag": "unclear",
+   "note": "Joke; end of the sentence unclear"
+  },
+  {
+   "id": "s010",
+   "t": 95,
+   "speaker": "Interview",
+   "text": "Ich wollte fragen: Was studierst du?"
+  },
+  {
+   "id": "s011",
+   "t": 97,
+   "speaker": "Person 8",
+   "text": "Wirtschaftsinformatik."
+  },
+  {
+   "id": "s012",
+   "t": 98,
+   "speaker": "Interview",
+   "text": "Und was ist das Beste am Studium?"
+  },
+  {
+   "id": "s013",
+   "t": 101,
+   "speaker": "Person 8",
+   "text": "Ich finde das Beste ist, dass man eigentlich selbst entscheiden kann, was einem Spaß macht. Oder man ist einfach auf sich selbst gestellt. Nicht wie in der Schule, dass der Lehrer die Anweisungen gibt.",
+   "flag": "unclear",
+   "note": "ASR: 'der blindenschule dass der lehrer die die anweisungen gibt sondern internet max'"
+  },
+  {
+   "id": "s014",
+   "t": 120,
+   "speaker": "Person 9",
+   "text": "Semesterferien."
+  },
+  {
+   "id": "s015",
+   "t": 120,
+   "speaker": "Person 10",
+   "text": "Freiheit. Freiheit, einfach mal von zu Hause weg zu sein."
+  },
+  {
+   "id": "s016",
+   "t": 124,
+   "speaker": "Person 11",
+   "text": "Dass man sich die Zeit frei einteilen kann, dass man überlegen kann, was man jetzt macht: ob man in die Vorlesung geht oder ob man die Zeit lieber für irgendwas anderes nutzt. Dass man da ein bisschen Spielraum hat.",
+   "flag": "unclear",
+   "note": "Sentence partly reconstructed from weak captions"
+  },
+  {
+   "id": "s017",
+   "t": 136,
+   "speaker": "Person 12",
+   "text": "Sich selbst alles einteilen können. Also, ich kann selbst entscheiden, wann ich was mache. Ich muss mich nicht an irgendwelche Urlaubstage oder feste Arbeitszeiten halten."
+  },
+  {
+   "id": "s018",
+   "t": 148,
+   "speaker": "Interview",
+   "text": "Und jetzt wollen wir mal schauen, was es heute zu essen gibt. Auf geht's! Wir laufen jetzt einfach mal mit. So funktioniert es hier in der Mensa:"
+  },
+  {
+   "id": "s019",
+   "t": 159,
+   "speaker": "Person 13",
+   "text": "Also vorne gibt es wunderbare Monitore. Da wird angezeigt, was es zu essen gibt: die verschiedenen Menüs, für Vegetarier, unter anderem Fleischgerichte und so weiter und so fort."
+  },
+  {
+   "id": "s020",
+   "t": 174,
+   "speaker": "Person 13",
+   "text": "Und dann geht man rein, nimmt sich ein Tablett und Besteck, lässt sich was geben, nimmt sich noch eine Beilage, Salat oder irgendwas, und man geht zur Kasse.",
+   "flag": "unclear",
+   "note": "ASR: 'was die förderung und besteck unterweltboss'"
+  },
+  {
+   "id": "s021",
+   "t": 188,
+   "speaker": "Interview",
+   "text": "Okay. Und wir holen jetzt ein Radler. Übrigens: alles per Chipkarte."
+  },
+  {
+   "id": "s022",
+   "t": 216,
+   "speaker": "Interview",
+   "text": "Jetzt suchen wir uns ein sonniges Plätzchen und werden anfangen zu essen. Ich wollte euch mal fragen: Was esst ihr?"
+  },
+  {
+   "id": "s023",
+   "t": 227,
+   "speaker": "Person 14",
+   "text": "Schnitzel. Schmeckt super."
+  },
+  {
+   "id": "s024",
+   "t": 236,
+   "speaker": "Interview",
+   "text": "Was macht ihr denn gerade in eurer Pause? Wie lange habt ihr Pause?"
+  },
+  {
+   "id": "s025",
+   "t": 244,
+   "speaker": "Person 15",
+   "text": "Zwei Stunden."
+  },
+  {
+   "id": "s026",
+   "t": 246,
+   "speaker": "Interview",
+   "text": "Und euer Lieblingsplatz am Campus?"
+  },
+  {
+   "id": "s027",
+   "t": 250,
+   "speaker": "Person 16",
+   "text": "Im Freien, mit viel Luft. Im Winter geht's auch, aber ein bisschen kalt."
+  },
+  {
+   "id": "s028",
+   "t": 259,
+   "speaker": "Person 17",
+   "text": "Die Hängematten da drüben sind fantastisch."
+  },
+  {
+   "id": "s029",
+   "t": 262,
+   "speaker": "Person 18",
+   "text": "Das Café Chaos, wenn ich Zeit habe."
+  },
+  {
+   "id": "s030",
+   "t": 266,
+   "speaker": "Person 19",
+   "text": "Für mich ist halt die Mensa der Treffpunkt. Es gibt eine schöne Bibliothek, da kann man schon lernen.",
+   "flag": "unclear",
+   "note": "ASR: 'so der prinz vieles gibt eine schöne bild'"
+  },
+  {
+   "id": "s031",
+   "t": 273,
+   "speaker": "Person 20",
+   "text": "Es gibt eine Liegewiese. Ich finde es schön hier."
+  },
+  {
+   "id": "s032",
+   "t": 283,
+   "speaker": "Person 21",
+   "text": "Das ganze Gebäude hier, das ist das der Informatiker."
+  },
+  {
+   "id": "s033",
+   "t": 287,
+   "speaker": "Person 22",
+   "text": "Ich mag auch die Bänke hinten. Und am alten Campus, weil es da ganz ruhig ist."
+  },
+  {
+   "id": "s034",
+   "t": 308,
+   "speaker": "Interview",
+   "text": "Wir haben jetzt mehrmals von den Studenten gehört, dass sie gern ins Café Chaos gehen. Was ist denn das Café Chaos?"
+  },
+  {
+   "id": "s035",
+   "t": 315,
+   "speaker": "Person 23",
+   "text": "Das Café Chaos ist ein Treffpunkt, eine Begegnungsstätte, eine kulturelle Einrichtung. Ein Platz, an dem man sich wohlfühlen und erholen kann, vom Stress des Semesters."
+  },
+  {
+   "id": "s036",
+   "t": 328,
+   "speaker": "Interview",
+   "text": "Was macht ihr beiden hier auf dem Campus gerade?"
+  },
+  {
+   "id": "s037",
+   "t": 332,
+   "speaker": "Person 24",
+   "text": "Wir haben uns getroffen, um mit Freunden gleich einen Film zu gucken, im Café Chaos."
+  },
+  {
+   "id": "s038",
+   "t": 339,
+   "speaker": "Interview",
+   "text": "Was habt ihr heute schon gemacht?"
+  },
+  {
+   "id": "s039",
+   "t": 342,
+   "speaker": "Person 24",
+   "text": "Wir waren spazieren, genau. Dann waren wir noch an der Fulda und haben dann ungefähr eine Stunde lang gesessen und ein bisschen Zeit verbracht. Und danach haben wir uns auf den Weg zum Campus gemacht."
+  },
+  {
+   "id": "s040",
+   "t": 355,
+   "speaker": "Person 25",
+   "text": "Ich habe selbst gerade sehr viel Zeit, weil ich aus dem Auslandssemester wiedergekommen bin und sozusagen meine ganzen Prüfungen schon hinter mir habe."
+  },
+  {
+   "id": "s041",
+   "t": 363,
+   "speaker": "Interview",
+   "text": "Wo hast du das Auslandssemester gemacht?"
+  },
+  {
+   "id": "s042",
+   "t": 365,
+   "speaker": "Person 25",
+   "text": "In Huelva, in Spanien."
+  },
+  {
+   "id": "s043",
+   "t": 411,
+   "speaker": "Person 26",
+   "text": "Wenn die Prüfungsphase sich nähert, dann setzt man sich wirklich auf den Hosenboden und tut was dafür.",
+   "flag": "unclear",
+   "note": "Start of the answer unintelligible; omitted"
+  },
+  {
+   "id": "s044",
+   "t": 421,
+   "speaker": "Interview",
+   "text": "Und was studierst du?"
+  },
+  {
+   "id": "s045",
+   "t": 424,
+   "speaker": "Person 27",
+   "text": "BWL. Ich bin im sechsten Semester BWL."
+  },
+  {
+   "id": "s046",
+   "t": 428,
+   "speaker": "Interview",
+   "text": "Was bedeutet BWL?"
+  },
+  {
+   "id": "s047",
+   "t": 433,
+   "speaker": "Person 27",
+   "text": "Betriebswirtschaftslehre."
+  },
+  {
+   "id": "s048",
+   "t": 435,
+   "speaker": "Person 28",
+   "text": "Ich studiere Digitale Medien."
+  },
+  {
+   "id": "s049",
+   "t": 447,
+   "speaker": "Person 29",
+   "text": "Dass man hier die Leute kennenlernt, dass hier jeder gleichgestellt wird. Hier gibt es keinen, der anders ist: Wir sind alle Studenten.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s050",
+   "t": 456,
+   "speaker": "Person 30",
+   "text": "Auf jeden Fall die sozialen Kontakte."
+  },
+  {
+   "id": "s051",
+   "t": 476,
+   "speaker": "Person 31",
+   "text": "Ich habe tolle Freunde getroffen. Das ist sehr wichtig, Freundschaft, besonders wenn man allein ist, also im Ausland.",
+   "flag": "unclear",
+   "note": "Non-native speaker; partly unclear"
+  },
+  {
+   "id": "s052",
+   "t": 483,
+   "speaker": "Person 32",
+   "text": "Die Hochschultage waren ziemlich cool."
+  },
+  {
+   "id": "s053",
+   "t": 486,
+   "speaker": "Interview",
+   "text": "Hochschultage? Was ist das?"
+  },
+  {
+   "id": "s054",
+   "t": 489,
+   "speaker": "Person 32",
+   "text": "Das ist ein dreitägiges Festival auf dem Campus der Hochschule Fulda."
+  },
+  {
+   "id": "s055",
+   "t": 497,
+   "speaker": "Interview",
+   "text": "Und warst du dabei dieses Jahr?"
+  },
+  {
+   "id": "s056",
+   "t": 498,
+   "speaker": "Person 32",
+   "text": "Ja, klar. Alle drei Tage."
+  },
+  {
+   "id": "s057",
+   "t": 500,
+   "speaker": "Interview",
+   "text": "Was kann man da so machen?"
+  },
+  {
+   "id": "s058",
+   "t": 503,
+   "speaker": "Person 32",
+   "text": "Es spielen verschiedene Bands. Abends ist ja auch immer gute Stimmung. Es sind viele Stände da, wo man verschiedene Essensangebote und Kulturangebote hat. Wo man malen konnte, alte Konsolen ausprobieren, und viel Feierei. Sodass man viele Leute auf einem Fleck hat."
+  },
+  {
+   "id": "s059",
+   "t": 522,
+   "speaker": "Person 33",
+   "text": "Es gibt viele geniale Veranstaltungen: Partys, Café Chaos, alles Mögliche, was hier angeboten wird, Hochschulsport. Also es gibt so viele Sachen, die man hier machen kann, ich kann mich gar nicht für eins entscheiden."
+  },
+  {
+   "id": "s060",
+   "t": 534,
+   "speaker": "Interview",
+   "text": "Und jetzt noch eine abschließende Frage: Was habt ihr denn heute noch so vor? Wie geht der Tag weiter?"
+  },
+  {
+   "id": "s061",
+   "t": 540,
+   "speaker": "Person 34",
+   "text": "Ich habe nur drei Stunden geschlafen. Ich glaube, ich bin fertig. Ich habe noch einen weiten Weg nach Hause.",
+   "flag": "unclear",
+   "note": "Rest of the answer unclear"
+  },
+  {
+   "id": "s062",
+   "t": 546,
+   "speaker": "Person 35",
+   "text": "Ich habe gleich Feierabend, und dann geht's nach Hause, weil ich heute auch sehr wenig geschlafen habe und kaum auf den Füßen stehen kann. Und dann lege ich mich erst mal hin."
+  },
+  {
+   "id": "s063",
+   "t": 564,
+   "speaker": "Interview",
+   "text": "Also, so sieht es bei den Studenten aus heutzutage: nachts wach und am Tag schlafen."
+  },
+  {
+   "id": "s064",
+   "t": 581,
+   "speaker": "Interview",
+   "text": "Das war's wieder mit unserer Folge von Easy German. Wir hatten heute sehr viel Spaß. Wir haben den Campus gesehen und erfahren, was man hier alles so machen kann. Und wir haben noch eine Frage an euch: Wir würden nämlich gerne wissen, ob ihr studiert, und wenn ja, was das Beste am Studium ist. Und vielleicht habt ihr auch einen Lieblingsplatz an eurer Hochschule. Schreibt doch einfach eure Antworten in die Kommentare!",
+   "flag": "unclear",
+   "note": "Partly reconstructed from weak captions"
+  },
+  {
+   "id": "s065",
+   "t": 616,
+   "speaker": "Interview",
+   "text": "Wisst ihr, was ein Radler ist? Ein Radler ist ein Mixgetränk aus Bier und Limo."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Episode filmed by two student presenters at the Hochschule Fulda. The auto-generated captions are lower-case and very weak; many short answers are omitted or flagged. Nothing has been invented beyond restoring obvious word forms.",
+   "confidence": "low"
+  },
+  {
+   "t": 0,
+   "asr": "esi10",
+   "edited": "Easy German",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 41,
+   "asr": "das liebes kassen spült ja ich bin nicht so der kreativen führen keine aktuellen lernen und eigentlich noch mehr erzählen",
+   "edited": "(omitted)",
+   "reason": "Unintelligible answers",
+   "confidence": "low"
+  },
+  {
+   "t": 66,
+   "asr": "bedeutet das nicht zum lebens einfach sogar essen schwer",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 144,
+   "asr": "szene parlament",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 189,
+   "asr": "und schönheit rang … doch aber durch",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 223,
+   "asr": "was ihr so erst ein",
+   "edited": "Was esst ihr?",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 238,
+   "asr": "unten lernen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 249,
+   "asr": "am campus 2010",
+   "edited": "(omitted)",
+   "reason": "ASR artefact",
+   "confidence": "low"
+  },
+  {
+   "t": 272,
+   "asr": "studenten café paprika aus",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 359,
+   "asr": "wo hast du das als unsere meister gemacht",
+   "edited": "Wo hast du das Auslandssemester gemacht?",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 394,
+   "asr": "nett eigentlich bin ich eine bessere titel fertig sein … bis jetzt habe ich noch nicht alles kapiert",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 420,
+   "asr": "die ganzen vier fünf monate ist man wirklich nur um",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 437,
+   "asr": "im moment im studium was wird zu sagen schön lang quatsch",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 454,
+   "asr": "der schmerzen konkretes erlebnis … dass wir halt die besten sprüche sammeln … eine einige gute sachen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 547,
+   "asr": "und am geständnissen dass sie mit mir wirklich gut",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Campus",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Campus",
+   "en": "campus",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Was kann man hier auf dem Campus so machen?",
+    "t": 0
+   },
+   "example_new": "Die Bibliothek ist mitten auf dem Campus."
+  },
+  {
+   "id": "v02",
+   "de": "Studentenleben",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "student life",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Was bedeutet Studentenleben?",
+    "t": 0
+   },
+   "example_new": "Das Studentenleben in Fulda ist entspannt."
+  },
+  {
+   "id": "v03",
+   "de": "im Endeffekt",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in the end, ultimately",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Im Endeffekt Sachen dazulernen",
+    "t": 52
+   },
+   "example_new": "Im Endeffekt war alles gut."
+  },
+  {
+   "id": "v04",
+   "de": "dazulernen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to learn more, to learn something new",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Sachen dazulernen, die ich noch nicht weiß",
+    "t": 52
+   },
+   "example_new": "Man lernt jeden Tag dazu.",
+   "forms": "lernt dazu – hat dazugelernt"
+  },
+  {
+   "id": "v05",
+   "de": "Ohne Fleiß kein Preis.",
+   "pos": "Sprichwort",
+   "article": null,
+   "plural": null,
+   "en": "No pain, no gain.",
+   "level": "expression",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Ohne Fleiß kein Preis.",
+    "t": 62
+   },
+   "example_new": "Ohne Fleiß kein Preis – also lern!",
+   "note": "der Fleiß (chapter 61)"
+  },
+  {
+   "id": "v06",
+   "de": "Selbststudium",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "self-study",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Studieren bedeutet für mich auf jeden Fall Selbststudium.",
+    "t": 73
+   },
+   "example_new": "Ein großer Teil des Studiums ist Selbststudium."
+  },
+  {
+   "id": "v07",
+   "de": "sich an etwas halten",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to stick to something",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Mich an bestimmte Termine zu halten",
+    "t": 73
+   },
+   "example_new": "Bitte halten Sie sich an die Regeln.",
+   "forms": "hält sich – hat sich gehalten"
+  },
+  {
+   "id": "v08",
+   "de": "schwerfallen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to be difficult for someone",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Weil es mir immer schon schwerfällt.",
+    "t": 73
+   },
+   "example_new": "Mathe fällt mir schwer.",
+   "forms": "fällt schwer – ist schwergefallen"
+  },
+  {
+   "id": "v09",
+   "de": "weismachen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to make someone believe (something untrue)",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "den anderen Leuten weiszumachen, wie schwer es ist",
+    "t": 88
+   },
+   "example_new": "Das kannst du mir nicht weismachen!",
+   "forms": "macht weis – hat weisgemacht"
+  },
+  {
+   "id": "v10",
+   "de": "auf sich selbst gestellt sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be on one's own",
+   "level": "expression",
+   "group": "Freiheit",
+   "example_video": {
+    "text": "Oder man ist einfach auf sich selbst gestellt.",
+    "t": 101
+   },
+   "example_new": "Im Ausland war ich ganz auf mich selbst gestellt."
+  },
+  {
+   "id": "v11",
+   "de": "Anweisung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Anweisungen",
+   "en": "instruction",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "dass der Lehrer die Anweisungen gibt",
+    "t": 101
+   },
+   "example_new": "Folgen Sie den Anweisungen."
+  },
+  {
+   "id": "v12",
+   "de": "Semesterferien",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Semesterferien",
+   "en": "semester break",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Semesterferien.",
+    "t": 120
+   },
+   "example_new": "In den Semesterferien mache ich ein Praktikum."
+  },
+  {
+   "id": "v13",
+   "de": "einteilen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to divide up, to organise",
+   "level": "core",
+   "group": "Freiheit",
+   "example_video": {
+    "text": "Dass man sich die Zeit frei einteilen kann",
+    "t": 124
+   },
+   "example_new": "Ich teile mir die Arbeit gut ein.",
+   "forms": "teilt ein – hat eingeteilt"
+  },
+  {
+   "id": "v14",
+   "de": "Spielraum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Spielräume",
+   "en": "leeway, scope",
+   "level": "core",
+   "group": "Freiheit",
+   "example_video": {
+    "text": "Dass man da ein bisschen Spielraum hat.",
+    "t": 124
+   },
+   "example_new": "Beim Preis haben wir noch etwas Spielraum."
+  },
+  {
+   "id": "v15",
+   "de": "Mensa",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mensen",
+   "en": "university canteen",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "So funktioniert es hier in der Mensa",
+    "t": 148
+   },
+   "example_new": "Wir essen mittags in der Mensa."
+  },
+  {
+   "id": "v16",
+   "de": "Beilage",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Beilagen",
+   "en": "side dish",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "nimmt sich noch eine Beilage",
+    "t": 174
+   },
+   "example_new": "Als Beilage gibt es Reis oder Kartoffeln."
+  },
+  {
+   "id": "v17",
+   "de": "Radler",
+   "pos": "Nomen",
+   "article": "das/der",
+   "plural": "die Radler",
+   "en": "shandy (beer with lemonade)",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Ein Radler ist ein Mixgetränk aus Bier und Limo.",
+    "t": 616
+   },
+   "example_new": "Im Sommer trinke ich gern ein Radler.",
+   "note": "in Norddeutschland: das Alsterwasser"
+  },
+  {
+   "id": "v18",
+   "de": "Hängematte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hängematten",
+   "en": "hammock",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Die Hängematten da drüben sind fantastisch.",
+    "t": 259
+   },
+   "example_new": "Im Garten hängt eine Hängematte."
+  },
+  {
+   "id": "v19",
+   "de": "Treffpunkt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Treffpunkte",
+   "en": "meeting point",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Das Café Chaos ist ein Treffpunkt",
+    "t": 315
+   },
+   "example_new": "Der Bahnhof ist unser Treffpunkt."
+  },
+  {
+   "id": "v20",
+   "de": "Einrichtung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Einrichtungen",
+   "en": "institution, facility",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "eine kulturelle Einrichtung",
+    "t": 315
+   },
+   "example_new": "Die Bibliothek ist eine öffentliche Einrichtung."
+  },
+  {
+   "id": "v21",
+   "de": "sich erholen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to recover, to relax",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "an dem man sich wohlfühlen und erholen kann",
+    "t": 315
+   },
+   "example_new": "Im Urlaub habe ich mich gut erholt.",
+   "forms": "erholt sich – hat sich erholt",
+   "note": "die Erholung"
+  },
+  {
+   "id": "v22",
+   "de": "Auslandssemester",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Auslandssemester",
+   "en": "semester abroad",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "weil ich aus dem Auslandssemester wiedergekommen bin",
+    "t": 355
+   },
+   "example_new": "Ich mache ein Auslandssemester in Spanien."
+  },
+  {
+   "id": "v23",
+   "de": "Prüfungsphase",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Prüfungsphasen",
+   "en": "exam period",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "Wenn die Prüfungsphase sich nähert",
+    "t": 411
+   },
+   "example_new": "In der Prüfungsphase lerne ich jeden Tag."
+  },
+  {
+   "id": "v24",
+   "de": "sich auf den Hosenboden setzen",
+   "pos": "Ausdruck (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to knuckle down",
+   "level": "expression",
+   "group": "Lernen",
+   "example_video": {
+    "text": "dann setzt man sich wirklich auf den Hosenboden",
+    "t": 411
+   },
+   "example_new": "Jetzt musst du dich auf den Hosenboden setzen!"
+  },
+  {
+   "id": "v25",
+   "de": "BWL",
+   "pos": "Nomen (Abk.)",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "business administration",
+   "level": "core",
+   "group": "Hochschule",
+   "example_video": {
+    "text": "BWL. Ich bin im sechsten Semester BWL.",
+    "t": 424
+   },
+   "example_new": "Sie studiert BWL in Mannheim.",
+   "note": "Betriebswirtschaftslehre"
+  },
+  {
+   "id": "v26",
+   "de": "gleichgestellt",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "equal (in status)",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "dass hier jeder gleichgestellt wird",
+    "t": 447
+   },
+   "example_new": "Alle Mitarbeiter sind gleichgestellt."
+  },
+  {
+   "id": "v27",
+   "de": "Veranstaltung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Veranstaltungen",
+   "en": "event",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Es gibt viele geniale Veranstaltungen",
+    "t": 522
+   },
+   "example_new": "Die Veranstaltung beginnt um 19 Uhr."
+  },
+  {
+   "id": "v28",
+   "de": "Feierabend",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Feierabende",
+   "en": "end of the working day",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe gleich Feierabend",
+    "t": 546
+   },
+   "example_new": "Nach Feierabend gehe ich joggen."
+  }
+ ],
+ "vocab_map": {
+  "title": "Studium",
+  "groups": [
+   {
+    "label": "Hochschule",
+    "items": [
+     "der Campus",
+     "das Studentenleben",
+     "die Anweisung",
+     "die Semesterferien",
+     "die Mensa",
+     "die Hängematte",
+     "der Treffpunkt",
+     "die Einrichtung",
+     "das Auslandssemester",
+     "die Prüfungsphase",
+     "BWL"
+    ]
+   },
+   {
+    "label": "Lernen",
+    "items": [
+     "dazulernen",
+     "Ohne Fleiß kein Preis.",
+     "das Selbststudium",
+     "sich an etwas halten",
+     "schwerfallen",
+     "sich auf den Hosenboden setzen"
+    ]
+   },
+   {
+    "label": "Freiheit",
+    "items": [
+     "auf sich selbst gestellt sein",
+     "einteilen",
+     "der Spielraum",
+     "gleichgestellt"
+    ]
+   },
+   {
+    "label": "Freizeit und Alltag",
+    "items": [
+     "die Beilage",
+     "das Radler",
+     "sich erholen",
+     "die Veranstaltung",
+     "der Feierabend",
+     "im Endeffekt",
+     "weismachen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Infinitive als Nomen: das Lernen, beim Essen",
+   "title_en": "Infinitives as nouns: das Lernen, beim Essen",
+   "level_note": null,
+   "explanation": "Any infinitive can become a neuter noun with a capital letter: lernen → das Lernen, feiern → das Feiern (colloquial: die Feierei). With prepositions: beim Lernen (while learning), zum Lernen (for learning), vom Lernen. Compound nouns: das Selbststudium, das Studentenleben. This is very common in descriptions of activities: Was bedeutet Studieren für dich? – Lernen, Feiern, Freunde treffen.",
+   "table": {
+    "head": [
+     "Verb",
+     "Nomen",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "lernen",
+      "das Lernen",
+      "Das Lernen fällt mir schwer."
+     ],
+     [
+      "essen",
+      "beim Essen",
+      "Beim Essen reden wir viel."
+     ],
+     [
+      "schlafen",
+      "zum Schlafen",
+      "Ich habe keine Zeit zum Schlafen."
+     ],
+     [
+      "studieren",
+      "das Studieren",
+      "Studieren bedeutet Freiheit."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Studieren bedeutet für mich auf jeden Fall Selbststudium.",
+     "t": 73
+    },
+    {
+     "text": "Lernen. Im Endeffekt Sachen dazulernen",
+     "t": 52
+    },
+    {
+     "text": "und viel Feierei",
+     "t": 503
+    }
+   ],
+   "examples_new": [
+    "Beim Lernen höre ich Musik.",
+    "Das Reisen ist mein Hobby.",
+    "Wir haben keine Zeit zum Kochen."
+   ],
+   "pitfall": "beim + infinitive = while doing: beim Lernen, beim Essen, beim Autofahren.",
+   "quick_check": [
+    {
+     "q": "Ich höre Musik ___ Lernen. (while)",
+     "a": "beim"
+    },
+    {
+     "q": "lernen → ___ Lernen",
+     "a": "das"
+    },
+    {
+     "q": "Ich habe keine Zeit ___ Schlafen. (for)",
+     "a": "zum"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Reflexive Verben",
+   "title_en": "Review: sich erholen, sich halten an",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause. Reflexive verbs from university life: sich erholen, sich wohlfühlen, sich an etwas halten, sich nähern, sich (für etwas) entscheiden, sich treffen.",
+   "table": {
+    "head": [
+     "Person",
+     "sich blamieren (Präsens)",
+     "Perfekt"
+    ],
+    "rows": [
+     [
+      "ich",
+      "ich blamiere mich",
+      "ich habe mich blamiert"
+     ],
+     [
+      "du",
+      "du blamierst dich",
+      "du hast dich blamiert"
+     ],
+     [
+      "er/sie/es",
+      "sie blamiert sich",
+      "sie hat sich blamiert"
+     ],
+     [
+      "wir",
+      "wir blamieren uns",
+      "wir haben uns blamiert"
+     ],
+     [
+      "ihr",
+      "ihr blamiert euch",
+      "ihr habt euch blamiert"
+     ],
+     [
+      "sie/Sie",
+      "sie blamieren sich",
+      "sie haben sich blamiert"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Im Café Chaos kann man sich gut erholen.",
+    "Ich halte mich an meinen Lernplan.",
+    "Die Ferien nähern sich."
+   ],
+   "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+   "quick_check": [
+    {
+     "q": "Ich habe ___ total blamiert.",
+     "a": "mich"
+    },
+    {
+     "q": "Habt ihr ___ schon eingelebt?",
+     "a": "euch"
+    },
+    {
+     "q": "Er fühlt ___ hier nicht wohl.",
+     "a": "sich"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "an dem man sich wohlfühlen und erholen kann",
+     "t": 315
+    },
+    {
+     "text": "Ich muss mich nicht an irgendwelche Urlaubstage oder feste Arbeitszeiten halten.",
+     "t": 136
+    },
+    {
+     "text": "Wenn die Prüfungsphase sich nähert",
+     "t": 411
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "dass-Sätze nach Verben des Denkens und Lernens",
+   "title_en": "Review: Das Beste ist, dass …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 4)",
+   "explanation": "Verbs like lernen, merken, denken, glauben, wissen, verstehen are often followed by a dass-clause. The conjugated verb goes to the end; with modal verbs the modal comes last. In speech, people often drop dass and use main-clause word order after glauben/denken (Ich glaube, ich habe viel gelernt). Das Beste ist, dass … / Mir gefällt, dass … – the dass-clause explains what is best. In spoken answers, the dass-clause often stands alone: Dass man frei ist.",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "dass-Satz (Verb am Ende)"
+    ],
+    "rows": [
+     [
+      "Ich habe gelernt,",
+      "dass ich sparsam sein kann."
+     ],
+     [
+      "Ich habe gemerkt,",
+      "dass ich in einer Stadt wohnen möchte."
+     ],
+     [
+      "Ich denke,",
+      "dass es mir leichter fällt."
+     ],
+     [
+      "Ich glaube, (ohne dass)",
+      "ich bin toleranter geworden."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das Beste ist, dass man neue Leute kennenlernt.",
+    "Mir gefällt, dass der Campus so grün ist.",
+    "Wichtig ist, dass man sich die Zeit gut einteilt."
+   ],
+   "pitfall": "Two verbs at the end: the modal verb comes LAST: …, dass ich sparsam sein kann (not: *dass ich kann sparsam sein*).",
+   "quick_check": [
+    {
+     "q": "Ich habe gelernt, dass ich flexibel sein ___. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "Sie merkt, ___ sie mehr Zeit braucht.",
+     "a": "dass"
+    },
+    {
+     "q": "Ich glaube, dass er Austauschstudent ___. (sein)",
+     "a": "ist"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich finde das Beste ist, dass man eigentlich selbst entscheiden kann, was einem Spaß macht.",
+     "t": 101
+    },
+    {
+     "text": "Dass man sich die Zeit frei einteilen kann",
+     "t": 124
+    },
+    {
+     "text": "dass hier jeder gleichgestellt wird",
+     "t": 447
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Abkürzungen aussprechen",
+  "explanation": "Most German abbreviations are spelled letter by letter with German letter names: BWL [beː veː ɛl], WG [veː geː], AG [aː geː], ICE [iː tseː eː]. Some are read as words: die Uni, die Mensa (not abbreviations), der TÜV [tʏf]. The stress is on the last letter: B-W-L.",
+  "items": [
+   {
+    "de": "BWL",
+    "note": "be-we-EL"
+   },
+   {
+    "de": "WG",
+    "note": "we-GE"
+   },
+   {
+    "de": "AG",
+    "note": "a-GE"
+   },
+   {
+    "de": "ICE",
+    "note": "i-tse-E"
+   }
+  ],
+  "task": "Sagen Sie: „Ich studiere BWL und wohne in einer WG neben der Mensa.“"
+ },
+ "real_life": [
+  {
+   "title": "Erster Tag an der Uni",
+   "context": "Eine Erstsemesterin und ein älterer Student. / A first-year and an older student.",
+   "lines": [
+    {
+     "speaker": "Lina",
+     "text": "Wie funktioniert die Mensa?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Vorne auf den Monitoren siehst du die Menüs. Dann nimmst du ein Tablett, wählst eine Beilage und bezahlst an der Kasse mit der Chipkarte."
+    },
+    {
+     "speaker": "Lina",
+     "text": "Und wo kann man sich hier erholen?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Im Café Chaos oder in den Hängematten. Aber in der Prüfungsphase musst du dich auf den Hosenboden setzen!"
+    }
+   ]
+  },
+  {
+   "title": "Studium in einem Wort",
+   "context": "Zwei Studierende im Seminar. / Two students in a seminar.",
+   "lines": [
+    {
+     "speaker": "Dozentin",
+     "text": "Beschreiben Sie Ihr Studium in einem Wort."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Freiheit. Ich kann mir die Zeit selbst einteilen."
+    },
+    {
+     "speaker": "Aylin",
+     "text": "Für mich: Selbststudium. Es fällt mir schwer, mich an Termine zu halten."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Mensa",
+     "university canteen"
+    ],
+    [
+     "die Beilage",
+     "side dish"
+    ],
+    [
+     "einteilen",
+     "to organise"
+    ],
+    [
+     "der Spielraum",
+     "leeway"
+    ],
+    [
+     "sich erholen",
+     "to relax"
+    ],
+    [
+     "die Veranstaltung",
+     "event"
+    ],
+    [
+     "der Feierabend",
+     "end of work"
+    ],
+    [
+     "schwerfallen",
+     "to be difficult"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Studentenleben",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was bedeutet Studieren für Person 6?",
+     "options": [
+      "Selbststudium",
+      "Party",
+      "Geld"
+     ],
+     "answer": 0,
+     "explain": "„… auf jeden Fall Selbststudium.“",
+     "t": 73
+    },
+    {
+     "q": "Was ist für Person 10 das Beste?",
+     "options": [
+      "Freiheit, von zu Hause weg zu sein",
+      "die Mensa",
+      "die Professoren"
+     ],
+     "answer": 0,
+     "explain": "„Freiheit, einfach mal von zu Hause weg zu sein.“",
+     "t": 120
+    },
+    {
+     "q": "Was ist das Café Chaos?",
+     "options": [
+      "ein Treffpunkt und eine kulturelle Einrichtung",
+      "eine Bibliothek",
+      "eine Mensa"
+     ],
+     "answer": 0,
+     "explain": "„… ein Treffpunkt, eine Begegnungsstätte …“",
+     "t": 315
+    },
+    {
+     "q": "Was kann man auf den Hochschultagen machen?",
+     "options": [
+      "Bands hören, malen, Konsolen ausprobieren",
+      "nur lernen",
+      "Prüfungen schreiben"
+     ],
+     "answer": 0,
+     "explain": "„Es spielen verschiedene Bands …“",
+     "t": 503
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "In der Mensa gibt es auch vegetarische Menüs.",
+     "answer": true,
+     "explain": "„… für Vegetarier …“",
+     "t": 159
+    },
+    {
+     "q": "Person 14 isst Pizza.",
+     "answer": false,
+     "explain": "„Schnitzel.“",
+     "t": 227
+    },
+    {
+     "q": "Person 25 hat schon alle Prüfungen hinter sich.",
+     "answer": true,
+     "explain": "„… meine ganzen Prüfungen schon hinter mir habe.“",
+     "t": 355
+    },
+    {
+     "q": "Person 35 hat viel geschlafen.",
+     "answer": false,
+     "explain": "„… sehr wenig geschlafen …“",
+     "t": 546
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Infinitive als Nomen",
+   "instruction_de": "Ergänzen Sie beim, zum oder das.",
+   "instruction_en": "Fill in beim, zum or das.",
+   "items": [
+    {
+     "q": "___ Lernen fällt mir schwer.",
+     "answers": [
+      "Das"
+     ],
+     "explain": "das Lernen."
+    },
+    {
+     "q": "___ Essen reden wir über die Uni.",
+     "answers": [
+      "Beim"
+     ],
+     "explain": "beim = während."
+    },
+    {
+     "q": "Ich habe keine Zeit ___ Schlafen.",
+     "answers": [
+      "zum"
+     ],
+     "explain": "zum = für."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reflexive Verben",
+   "instruction_de": "Ergänzen Sie mich, sich oder uns.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Im Café Chaos kann man ___ erholen.",
+     "answers": [
+      "sich"
+     ],
+     "explain": "man – sich."
+    },
+    {
+     "q": "Ich muss ___ an Termine halten.",
+     "answers": [
+      "mich"
+     ],
+     "explain": "ich – mich."
+    },
+    {
+     "q": "Wir haben ___ mit Freunden getroffen.",
+     "answers": [
+      "uns"
+     ],
+     "explain": "wir – uns."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Das Beste ist, dass …",
+   "instruction_de": "Ergänzen Sie das Verb am Ende.",
+   "instruction_en": "Put the verb at the end.",
+   "items": [
+    {
+     "q": "Das Beste ist, dass man selbst entscheiden ___. (können)",
+     "answers": [
+      "kann"
+     ],
+     "explain": "Verb am Ende."
+    },
+    {
+     "q": "Mir gefällt, dass jeder gleichgestellt ___. (werden)",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Passiv: wird."
+    },
+    {
+     "q": "Wichtig ist, dass man sich die Zeit gut ___. (einteilen)",
+     "answers": [
+      "einteilt"
+     ],
+     "explain": "trennbar, im Nebensatz zusammen."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "schwer.",
+      "Das",
+      "mir",
+      "fällt"
+     ],
+     "answer": "Das fällt mir schwer.",
+     "alt": []
+    },
+    {
+     "words": [
+      "frei einteilen.",
+      "Ich",
+      "mir",
+      "die Zeit",
+      "kann"
+     ],
+     "answer": "Ich kann mir die Zeit frei einteilen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Feierabend.",
+      "Ich",
+      "gleich",
+      "habe"
+     ],
+     "answer": "Ich habe gleich Feierabend.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ein Auslandssemester",
+      "Sie",
+      "in Spanien",
+      "gemacht.",
+      "hat"
+     ],
+     "answer": "Sie hat ein Auslandssemester in Spanien gemacht.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Ohne Fleiß kein Preis.“",
+     "options": [
+      "Ohne Arbeit kein Erfolg.",
+      "Das Studium ist teuer.",
+      "Fleißige Leute verdienen wenig."
+     ],
+     "answer": 0,
+     "explain": "Sprichwort.",
+     "t": 62
+    },
+    {
+     "q": "„sich auf den Hosenboden setzen“",
+     "options": [
+      "intensiv lernen",
+      "sich ausruhen",
+      "auf dem Boden sitzen"
+     ],
+     "answer": 0,
+     "explain": "= fleißig arbeiten.",
+     "t": 411
+    },
+    {
+     "q": "„auf sich selbst gestellt sein“",
+     "options": [
+      "alles selbst organisieren müssen",
+      "allein wohnen",
+      "einen Stuhl stellen"
+     ],
+     "answer": 0,
+     "explain": "= ohne Hilfe.",
+     "t": 101
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Studium / meine Ausbildung",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was bedeutet Studium (oder Arbeit) für Sie? Was ist das Beste daran? Wo ist Ihr Lieblingsplatz?",
+   "instruction_en": "Write 80–100 words about your studies or work.",
+   "items": [
+    {
+     "q": "Bedeutung – das Beste – Lieblingsplatz – Alltag"
+    }
+   ],
+   "model": "Ich studiere im vierten Semester Soziale Arbeit in Köln. Für mich bedeutet Studieren vor allem Freiheit: Ich kann mir die Zeit frei einteilen und selbst entscheiden, welche Seminare ich besuche. Das Beste ist, dass man so viele neue Leute kennenlernt. Allerdings fällt es mir manchmal schwer, mich an meinen Lernplan zu halten. In der Prüfungsphase setze ich mich dann wirklich auf den Hosenboden. Mein Lieblingsplatz ist die Wiese hinter der Bibliothek. Beim Lernen in der Sonne kann ich mich gleichzeitig erholen. Mittags esse ich in der Mensa."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Campus-Tour: Stellen Sie Ihre Schule, Uni oder Firma einem neuen Mitglied vor. / Give a tour.",
+  "prep": [
+   "Was gibt es dort?",
+   "Wie funktioniert die Mensa / Kantine?",
+   "Wo kann man sich erholen?"
+  ],
+  "starters": [
+   "Das Beste hier ist, dass …",
+   "So funktioniert es in der Mensa: …",
+   "Mein Lieblingsplatz ist …",
+   "Hier kann man sich gut erholen.",
+   "In der Prüfungsphase …"
+  ],
+  "checklist": [
+   "I explained a process step by step.",
+   "I used beim / zum + infinitive.",
+   "I used a dass-clause.",
+   "I named a favourite place."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "___ Lernen höre ich Musik. (while)",
+    "a": "Beim"
+   },
+   {
+    "q": "Was ist eine Mensa?",
+    "a": "die Kantine an der Uni"
+   },
+   {
+    "q": "Was ist ein Radler?",
+    "a": "Bier mit Limonade"
+   },
+   {
+    "q": "BWL = ?",
+    "a": "Betriebswirtschaftslehre"
+   },
+   {
+    "q": "Das fällt ___ schwer. (ich)",
+    "a": "mir"
+   },
+   {
+    "q": "Was ist ein Auslandssemester?",
+    "a": "ein Semester an einer Uni im Ausland"
+   }
+  ],
+  "can_do": [
+   "I can talk about university life.",
+   "I can describe a canteen.",
+   "I can use infinitives as nouns.",
+   "I can say what is best about something."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was bedeutet Studieren oder Arbeiten für Sie in einem Wort?",
+   "Was ist das Beste an Ihrem Studium oder Job?",
+   "Wo erholen Sie sich am liebsten?",
+   "Haben Sie schon im Ausland studiert oder gearbeitet?"
+  ]
+ },
+ "culture_note": {
+  "title": "Studieren an einer Hochschule",
+  "text": "Germany has two main types of higher education: universities (Universitäten), which are more research-oriented, and universities of applied sciences (Hochschulen or Fachhochschulen) such as the Hochschule Fulda, which are more practical and often include internships. Tuition is free at public institutions in almost all federal states; students only pay a semester fee of a few hundred euros, which often includes a public-transport ticket. Most universities have a Mensa run by the Studierendenwerk, where a warm meal costs only a few euros. Many students go abroad for a semester with the EU's Erasmus programme."
+ }
+}

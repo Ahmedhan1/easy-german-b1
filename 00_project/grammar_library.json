@@ -5470,5 +5470,61 @@
    }
   ],
   "first_ep": 75
+ },
+ "nominalisierung_inf": {
+  "title_de": "Infinitive als Nomen: das Lernen, beim Essen",
+  "title_en": "Infinitives as nouns: das Lernen, beim Essen",
+  "level_note": null,
+  "explanation": "Any infinitive can become a neuter noun with a capital letter: lernen → das Lernen, feiern → das Feiern (colloquial: die Feierei). With prepositions: beim Lernen (while learning), zum Lernen (for learning), vom Lernen. Compound nouns: das Selbststudium, das Studentenleben. This is very common in descriptions of activities: Was bedeutet Studieren für dich? – Lernen, Feiern, Freunde treffen.",
+  "table": {
+   "head": [
+    "Verb",
+    "Nomen",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "lernen",
+     "das Lernen",
+     "Das Lernen fällt mir schwer."
+    ],
+    [
+     "essen",
+     "beim Essen",
+     "Beim Essen reden wir viel."
+    ],
+    [
+     "schlafen",
+     "zum Schlafen",
+     "Ich habe keine Zeit zum Schlafen."
+    ],
+    [
+     "studieren",
+     "das Studieren",
+     "Studieren bedeutet Freiheit."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Beim Lernen höre ich Musik.",
+   "Das Reisen ist mein Hobby.",
+   "Wir haben keine Zeit zum Kochen."
+  ],
+  "pitfall": "beim + infinitive = while doing: beim Lernen, beim Essen, beim Autofahren.",
+  "quick_check": [
+   {
+    "q": "Ich höre Musik ___ Lernen. (while)",
+    "a": "beim"
+   },
+   {
+    "q": "lernen → ___ Lernen",
+    "a": "das"
+   },
+   {
+    "q": "Ich habe keine Zeit ___ Schlafen. (for)",
+    "a": "zum"
+   }
+  ],
+  "first_ep": 76
  }
 }
