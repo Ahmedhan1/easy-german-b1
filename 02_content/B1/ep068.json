@@ -1,0 +1,1645 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 68,
+ "video_id": "7ZIem4SQdFU",
+ "video_title": "What do you like about Berlin? | Easy German 35",
+ "duration_s": 246,
+ "title_de": "Was magst du an Berlin?",
+ "title_en": "What do you like about Berlin?",
+ "hook": "Cafés with cakes, rivers and lakes, music and the diversity of Kreuzberg – but also dog dirt, an awful winter, rising rents and a city that has become 'too trendy'. A summer walk through Berlin.",
+ "study_time_min": 130,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, was ich an einer Stadt mag und nicht mag.",
+   "en": "I can say what I like and dislike about a city."
+  },
+  {
+   "de": "Ich kann über Probleme in Großstädten sprechen.",
+   "en": "I can talk about problems in big cities."
+  },
+  {
+   "de": "Ich kann Sätze mit „Was ich mag, ist …“ bilden.",
+   "en": "I can form sentences with 'Was ich mag, ist …'."
+  },
+  {
+   "de": "Ich kenne Verben mit mehreren Bedeutungen.",
+   "en": "I know verbs with several meanings."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "eine Stadt bewerten",
+   "über Veränderungen sprechen",
+   "Geschenke beschreiben"
+  ],
+  "wortschatz": [
+   "Stadt",
+   "Gesellschaft",
+   "Meinung"
+  ],
+  "grammatik": [
+   "ausmachen, abhängen",
+   "Passiv: Jede Lücke wird zugebaut",
+   "Was ich mag, ist …"
+  ],
+  "aussprache": [
+   "Fremdwörter auf -tät und -al"
+  ],
+  "landeskunde": "Gentrifizierung in Berlin",
+  "film": "What do you like about Berlin?"
+ },
+ "meet_episode": {
+  "intro": "A short episode on a summer day in Berlin: people say what they love – and hate – about the capital.",
+  "speakers": [],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What do you like about your city?",
+   "What do you dislike?",
+   "Has your city changed in recent years?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What season is it?",
+     "options": [
+      "Summer",
+      "Winter",
+      "Autumn"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many people love about Berlin?",
+     "options": [
+      "Diversity, culture, cafés",
+      "The mountains",
+      "The quiet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is criticised?",
+     "options": [
+      "Winter, dog dirt, rising rents",
+      "The food",
+      "The public transport"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 4 still like Berlin after many years?",
+     "options": [
+      "There is always something new to discover",
+      "The low rents",
+      "The weather"
+     ],
+     "answer": 0,
+     "t": 30
+    },
+    {
+     "q": "What does Person 11 miss in Berlin?",
+     "options": [
+      "Mountains and real snow",
+      "The sea",
+      "Good food"
+     ],
+     "answer": 0,
+     "t": 102
+    },
+    {
+     "q": "What present did Person 12 buy for her brother?",
+     "options": [
+      "A book about old-fashioned housekeeping",
+      "A plant",
+      "A cake"
+     ],
+     "answer": 0,
+     "t": 154
+    },
+    {
+     "q": "Why does Person 13 compare Berlin with Paris?",
+     "options": [
+      "In Paris buildings look the same; in Berlin everything is different",
+      "Paris is cheaper",
+      "Paris is bigger"
+     ],
+     "answer": 0,
+     "t": 185
+    },
+    {
+     "q": "Where is Person 14 from?",
+     "options": [
+      "Denmark",
+      "Sweden",
+      "Norway"
+     ],
+     "answer": 0,
+     "t": 207
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Hallo! Wir sind heute in Berlin für eine neue Folge Easy German, und wir werden jetzt durch das sommerliche Berlin spazieren und die Leute fragen, was sie an dieser Stadt lieben oder auch hassen."
+  },
+  {
+   "id": "s002",
+   "t": 17,
+   "speaker": "Person 1",
+   "text": "Was ich an Berlin liebe? Ja, die ganzen Cafés, das kann ich sagen. Mit den ganzen tollen Torten und Kuchen."
+  },
+  {
+   "id": "s003",
+   "t": 23,
+   "speaker": "Person 2",
+   "text": "Die Kultur, ganz einfach, und die Musik."
+  },
+  {
+   "id": "s004",
+   "t": 26,
+   "speaker": "Person 3",
+   "text": "Die Flüsse, die Ufer und die Seen. Die Radwege.",
+   "flag": "unclear",
+   "note": "ASR: 'und die sehen die Radwege'"
+  },
+  {
+   "id": "s005",
+   "t": 30,
+   "speaker": "Person 4",
+   "text": "Die Leute, die Menschen, die Stadt. Ja, und die ganzen kleinen Straßen und Cafés, und dass es in Berlin immer was zu entdecken gibt. Ich wohne jetzt schon so lange hier, und ich entdecke immer wieder neue Sachen."
+  },
+  {
+   "id": "s006",
+   "t": 41,
+   "speaker": "Person 5",
+   "text": "Alles. Einfach alles."
+  },
+  {
+   "id": "s007",
+   "t": 42,
+   "speaker": "Interview",
+   "text": "Und was hasst du denn an Berlin?"
+  },
+  {
+   "id": "s008",
+   "t": 45,
+   "speaker": "Person 5",
+   "text": "Nichts."
+  },
+  {
+   "id": "s009",
+   "t": 46,
+   "speaker": "Interview",
+   "text": "Und du, magst du Berlin?"
+  },
+  {
+   "id": "s010",
+   "t": 48,
+   "speaker": "Person 6",
+   "text": "Ja, ja."
+  },
+  {
+   "id": "s011",
+   "t": 49,
+   "speaker": "Interview",
+   "text": "Und was ist besonders schön an Berlin?"
+  },
+  {
+   "id": "s012",
+   "t": 52,
+   "speaker": "Person 6",
+   "text": "Der Sommer."
+  },
+  {
+   "id": "s013",
+   "t": 53,
+   "speaker": "Person 7",
+   "text": "Der Sommer jetzt, das Wetter ist auch schön. Dieser Winter war hässlich, aber ja. Spaß, ganz viele interessante Leute, und es ist alles neu für mich. Mir gefällt Berlin.",
+   "flag": "unclear",
+   "note": "Non-native speaker; lightly smoothed"
+  },
+  {
+   "id": "s014",
+   "t": 66,
+   "speaker": "Interview",
+   "text": "Was magst du an Berlin?"
+  },
+  {
+   "id": "s015",
+   "t": 69,
+   "speaker": "Person 8",
+   "text": "Na ja, das Potenzial der Stadt."
+  },
+  {
+   "id": "s016",
+   "t": 73,
+   "speaker": "Interview",
+   "text": "Was macht das aus?"
+  },
+  {
+   "id": "s017",
+   "t": 76,
+   "speaker": "Person 8",
+   "text": "Die Diversität der Kultur. Das ist eine Multikulti-Stadt.",
+   "flag": "unclear",
+   "note": "ASR: 'ein Multikulti statt ist Wissen'"
+  },
+  {
+   "id": "s018",
+   "t": 83,
+   "speaker": "Interview",
+   "text": "Und gibt es was, was du nicht magst an Berlin?"
+  },
+  {
+   "id": "s019",
+   "t": 88,
+   "speaker": "Person 8",
+   "text": "Eigentlich nicht. Vielleicht der Boden. Aber sonst nicht so.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 94,
+   "speaker": "Person 9",
+   "text": "Der Hundedreck ist unglaublich. Es gibt bestimmt tonnenweise davon in Berlin.",
+   "flag": "unclear",
+   "note": "ASR: 'die hundecheiße ist unglaublich GI bestimmt tonnenweise'; vulgar word replaced"
+  },
+  {
+   "id": "s021",
+   "t": 96,
+   "speaker": "Person 10",
+   "text": "Wenn ich weit, weit weg muss von Berlin, das finde ich nicht gut. Wenn ich zurückkomme, freue ich mich."
+  },
+  {
+   "id": "s022",
+   "t": 102,
+   "speaker": "Person 11",
+   "text": "Was ich nicht mag, natürlich: den Winter in Berlin. Der ist echt übel. Das ist im Süden besser, da gibt es dann die Berge und richtig Schnee. Berlin hat keine Berge."
+  },
+  {
+   "id": "s023",
+   "t": 114,
+   "speaker": "Person 11",
+   "text": "Und was ich auch nicht mag, ist, dass die Stadt aktuell sehr überlaufen ist, sehr trendy geworden ist, und alle wollen nach Berlin, und das nervt ein bisschen. Weil so ein bisschen Ausverkaufsstimmung ist: dass diese ganzen Refugien verloren gehen, jede Lücke zugebaut wird, das Geld immer mehr eine Rolle spielt, die Mieten steigen. Na ja, die Arbeitsverhältnisse, und so wenig Geld."
+  },
+  {
+   "id": "s024",
+   "t": 143,
+   "speaker": "Interview",
+   "text": "Und was macht ihr heute noch in Berlin?"
+  },
+  {
+   "id": "s025",
+   "t": 147,
+   "speaker": "Person 12",
+   "text": "Ich gehe heute zu meinem Bruder, und einfach nur abhängen. Ja, ich schenke ihm was. Guck mal!"
+  },
+  {
+   "id": "s026",
+   "t": 154,
+   "speaker": "Person 12",
+   "text": "Ich habe ihm gerade hier dieses Buch gekauft: „Wurzelbürste und Sodaseife – Haushaltspflege auf Großmutters Art“. Und da stehen Sachen drin wie: Pflanzen gehören nicht ins Schlafzimmer, denn viele Arten verschlechtern die Luft.",
+   "flag": "unclear",
+   "note": "Book title reconstructed from the captions"
+  },
+  {
+   "id": "s027",
+   "t": 172,
+   "speaker": "Interview",
+   "text": "Was mögen Sie an Berlin?"
+  },
+  {
+   "id": "s028",
+   "t": 174,
+   "speaker": "Person 13",
+   "text": "Alles."
+  },
+  {
+   "id": "s029",
+   "t": 174,
+   "speaker": "Interview",
+   "text": "Alles? Und was besonders?"
+  },
+  {
+   "id": "s030",
+   "t": 177,
+   "speaker": "Person 13",
+   "text": "Ja, diese Vielfalt hier, vor allen Dingen in Kreuzberg. Total toll, macht totalen Spaß."
+  },
+  {
+   "id": "s031",
+   "t": 183,
+   "speaker": "Interview",
+   "text": "Vielfältigkeit. Und was ist Vielfältigkeit?"
+  },
+  {
+   "id": "s032",
+   "t": 185,
+   "speaker": "Person 13",
+   "text": "Einfach die vielen, vielen Angebote, die man wahrnehmen kann. Wenn man durch Paris geht, sind 300 Meter lang die Gebäude alle gleich. Hier ist alles anders.",
+   "flag": "unclear",
+   "note": "ASR: 'die Gebäude schauen alle gleich aus'"
+  },
+  {
+   "id": "s033",
+   "t": 196,
+   "speaker": "Interview",
+   "text": "Was magst du an Berlin?"
+  },
+  {
+   "id": "s034",
+   "t": 198,
+   "speaker": "Person 14",
+   "text": "An Berlin? Die Musik."
+  },
+  {
+   "id": "s035",
+   "t": 200,
+   "speaker": "Interview",
+   "text": "Ja? Etwas, was du nicht magst?"
+  },
+  {
+   "id": "s036",
+   "t": 203,
+   "speaker": "Person 14",
+   "text": "Nein. Alles ja perfekt."
+  },
+  {
+   "id": "s037",
+   "t": 205,
+   "speaker": "Interview",
+   "text": "Wo kommst du her?"
+  },
+  {
+   "id": "s038",
+   "t": 207,
+   "speaker": "Person 14",
+   "text": "Dänemark."
+  },
+  {
+   "id": "s039",
+   "t": 207,
+   "speaker": "Interview",
+   "text": "Und welche Musik?"
+  },
+  {
+   "id": "s040",
+   "t": 208,
+   "speaker": "Person 14",
+   "text": "So hier Techno, Deep House. Beim Techno bin ich nicht so der Fan von so hartem Stuff, aber so alles andere. Hip-Hop finde ich auch cool.",
+   "flag": "unclear",
+   "note": "ASR: 'so harten bergin stuff'"
+  },
+  {
+   "id": "s041",
+   "t": 219,
+   "speaker": "Person 15",
+   "text": "Ich liebe eigentlich alles an Berlin."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Short summer episode in Berlin; auto-generated captions of mixed quality, unclear passages flagged.",
+   "confidence": "medium"
+  },
+  {
+   "t": 17,
+   "asr": "Kaffees",
+   "edited": "Cafés",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 90,
+   "asr": "die hundecheiße",
+   "edited": "Der Hundedreck",
+   "reason": "Vulgar word replaced by a neutral synonym",
+   "confidence": "high"
+  },
+  {
+   "t": 126,
+   "asr": "ausverkaufstimmung",
+   "edited": "Ausverkaufsstimmung",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 174,
+   "asr": "Merlin",
+   "edited": "Berlin",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 237,
+   "asr": "Berlin was geht sch guten Tag kriminalpizei alles klar",
+   "edited": "(omitted)",
+   "reason": "Unclear closing joke during music",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sommerlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "summery",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "durch das sommerliche Berlin spazieren",
+    "t": 0
+   },
+   "example_new": "Heute ist es richtig sommerlich.",
+   "note": "der Sommer"
+  },
+  {
+   "id": "v02",
+   "de": "hassen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to hate",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "was sie an dieser Stadt lieben oder auch hassen",
+    "t": 0
+   },
+   "example_new": "Ich hasse Montage.",
+   "forms": "hasst – hat gehasst",
+   "note": "der Hass"
+  },
+  {
+   "id": "v03",
+   "de": "Torte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Torten",
+   "en": "gateau, layered cake",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Mit den ganzen tollen Torten und Kuchen.",
+    "t": 17
+   },
+   "example_new": "Zum Geburtstag gibt es eine Schokoladentorte."
+  },
+  {
+   "id": "v04",
+   "de": "Ufer",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ufer",
+   "en": "bank, shore",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Die Flüsse, die Ufer und die Seen.",
+    "t": 26
+   },
+   "example_new": "Wir sitzen am Ufer der Spree."
+  },
+  {
+   "id": "v05",
+   "de": "Radweg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Radwege",
+   "en": "cycle path",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "Die Radwege.",
+    "t": 26
+   },
+   "example_new": "In Münster gibt es viele Radwege."
+  },
+  {
+   "id": "v06",
+   "de": "entdecken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to discover",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "und dass es in Berlin immer was zu entdecken gibt",
+    "t": 30
+   },
+   "example_new": "Ich habe ein neues Café entdeckt.",
+   "forms": "entdeckt – hat entdeckt",
+   "note": "die Entdeckung"
+  },
+  {
+   "id": "v07",
+   "de": "hässlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "ugly; (weather) horrible",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Dieser Winter war hässlich",
+    "t": 53
+   },
+   "example_new": "Das Gebäude ist ziemlich hässlich.",
+   "note": "Gegenteil: schön"
+  },
+  {
+   "id": "v08",
+   "de": "Potenzial",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Potenziale",
+   "en": "potential",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "Na ja, das Potenzial der Stadt.",
+    "t": 69
+   },
+   "example_new": "Die Idee hat großes Potenzial."
+  },
+  {
+   "id": "v09",
+   "de": "ausmachen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to make up, to characterise",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Was macht das aus?",
+    "t": 73
+   },
+   "example_new": "Was macht eine gute Stadt aus?",
+   "forms": "macht aus – hat ausgemacht"
+  },
+  {
+   "id": "v10",
+   "de": "Diversität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "diversity",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Die Diversität der Kultur.",
+    "t": 76
+   },
+   "example_new": "Die Diversität in der Stadt ist groß.",
+   "note": "= die Vielfalt"
+  },
+  {
+   "id": "v11",
+   "de": "Multikulti",
+   "pos": "Nomen (ugs.)",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "multiculturalism",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Das ist eine Multikulti-Stadt.",
+    "t": 76
+   },
+   "example_new": "Unser Viertel ist sehr multikulti.",
+   "note": "multikulturell (chapter 62)"
+  },
+  {
+   "id": "v12",
+   "de": "tonnenweise",
+   "pos": "Adv. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "tons of",
+   "level": "extra",
+   "group": "Mengen",
+   "example_video": {
+    "text": "Es gibt bestimmt tonnenweise davon in Berlin.",
+    "t": 94
+   },
+   "example_new": "Er hat tonnenweise Bücher."
+  },
+  {
+   "id": "v13",
+   "de": "übel",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "bad, nasty",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Der ist echt übel.",
+    "t": 102
+   },
+   "example_new": "Mir ist übel. – Das ist echt übel!",
+   "note": "mir ist übel = I feel sick"
+  },
+  {
+   "id": "v14",
+   "de": "überlaufen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "overcrowded",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "dass die Stadt aktuell sehr überlaufen ist",
+    "t": 114
+   },
+   "example_new": "Im Sommer ist der Strand völlig überlaufen."
+  },
+  {
+   "id": "v15",
+   "de": "nerven",
+   "pos": "Verb (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to annoy, to get on one's nerves",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "und das nervt ein bisschen",
+    "t": 114
+   },
+   "example_new": "Der Lärm nervt mich.",
+   "forms": "nervt – hat genervt"
+  },
+  {
+   "id": "v16",
+   "de": "Stimmung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Stimmungen",
+   "en": "mood, atmosphere",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Weil so ein bisschen Ausverkaufsstimmung ist",
+    "t": 114
+   },
+   "example_new": "Die Stimmung auf dem Konzert war super.",
+   "note": "der Ausverkauf = sell-out"
+  },
+  {
+   "id": "v17",
+   "de": "verloren gehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to get lost, to disappear",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "dass diese ganzen Refugien verloren gehen",
+    "t": 114
+   },
+   "example_new": "Mein Koffer ist verloren gegangen.",
+   "forms": "geht verloren – ist verloren gegangen"
+  },
+  {
+   "id": "v18",
+   "de": "Lücke",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Lücken",
+   "en": "gap",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "jede Lücke zugebaut wird",
+    "t": 114
+   },
+   "example_new": "Zwischen den Häusern ist eine Lücke."
+  },
+  {
+   "id": "v19",
+   "de": "eine Rolle spielen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to play a role, to matter",
+   "level": "expression",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "das Geld immer mehr eine Rolle spielt",
+    "t": 114
+   },
+   "example_new": "Das Alter spielt keine Rolle."
+  },
+  {
+   "id": "v20",
+   "de": "steigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to rise",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "die Mieten steigen",
+    "t": 114
+   },
+   "example_new": "Die Preise steigen jedes Jahr.",
+   "forms": "steigt – ist gestiegen",
+   "note": "Gegenteil: sinken"
+  },
+  {
+   "id": "v21",
+   "de": "abhängen",
+   "pos": "Verb, trennbar (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to hang out",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "und einfach nur abhängen",
+    "t": 147
+   },
+   "example_new": "Am Wochenende hängen wir im Park ab.",
+   "forms": "hängt ab – hat abgehangen"
+  },
+  {
+   "id": "v22",
+   "de": "schenken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to give (as a present)",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Ja, ich schenke ihm was.",
+    "t": 147
+   },
+   "example_new": "Was schenkst du deiner Mutter?",
+   "forms": "schenkt – hat geschenkt",
+   "note": "das Geschenk"
+  },
+  {
+   "id": "v23",
+   "de": "verschlechtern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to make worse",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "denn viele Arten verschlechtern die Luft",
+    "t": 154
+   },
+   "example_new": "Das Wetter hat sich verschlechtert.",
+   "forms": "verschlechtert – hat verschlechtert",
+   "note": "Gegenteil: verbessern"
+  },
+  {
+   "id": "v24",
+   "de": "Vielfalt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "variety, diversity",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Ja, diese Vielfalt hier, vor allen Dingen in Kreuzberg.",
+    "t": 177
+   },
+   "example_new": "Ich liebe die Vielfalt der Restaurants.",
+   "note": "vielfältig; die Vielfältigkeit"
+  },
+  {
+   "id": "v25",
+   "de": "Angebot",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Angebote",
+   "en": "offer; range of things on offer",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "Einfach die vielen, vielen Angebote",
+    "t": 185
+   },
+   "example_new": "Das kulturelle Angebot in Berlin ist riesig."
+  },
+  {
+   "id": "v26",
+   "de": "wahrnehmen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to take up (an offer); to perceive",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "die man wahrnehmen kann",
+    "t": 185
+   },
+   "example_new": "Ich nehme das Angebot gern wahr.",
+   "forms": "nimmt wahr – hat wahrgenommen"
+  },
+  {
+   "id": "v27",
+   "de": "Gebäude",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gebäude",
+   "en": "building",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "sind 300 Meter lang die Gebäude alle gleich",
+    "t": 185
+   },
+   "example_new": "Das Gebäude ist 100 Jahre alt."
+  },
+  {
+   "id": "v28",
+   "de": "Fan",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Fans",
+   "en": "fan",
+   "level": "core",
+   "group": "Musik",
+   "example_video": {
+    "text": "Beim Techno bin ich nicht so der Fan von so hartem Stuff",
+    "t": 208
+   },
+   "example_new": "Ich bin ein großer Fan von Hip-Hop.",
+   "note": "nicht so der Fan von … sein (ugs.) = nicht so mögen"
+  }
+ ],
+ "vocab_map": {
+  "title": "Berlin",
+  "groups": [
+   {
+    "label": "Stadt",
+    "items": [
+     "sommerlich",
+     "das Ufer",
+     "der Radweg",
+     "entdecken",
+     "das Potenzial",
+     "überlaufen",
+     "die Lücke",
+     "das Angebot",
+     "wahrnehmen",
+     "das Gebäude"
+    ]
+   },
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "die Diversität",
+     "das Multikulti",
+     "die Vielfalt",
+     "eine Rolle spielen",
+     "steigen",
+     "verloren gehen"
+    ]
+   },
+   {
+    "label": "Meinung",
+    "items": [
+     "hassen",
+     "hässlich",
+     "ausmachen",
+     "übel",
+     "nerven",
+     "die Stimmung",
+     "tonnenweise",
+     "der Fan"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "die Torte",
+     "abhängen",
+     "schenken",
+     "verschlechtern"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ein Verb – mehrere Bedeutungen",
+   "title_en": "Verbs with several meanings: ausmachen, abhängen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 44)",
+   "explanation": "Many ab-verbs have a literal meaning (physically away) and one or more figurative meanings. The context – and often the preposition or the object – shows which meaning is used: abhängen (ein Bild) = take down; abhängen von = depend on; abhängen (ugs., without object) = hang out. ablaufen (einen Park) = walk along, search; ablaufen (Zeit, Milch) = expire. ausmachen: 1) characterise (Was macht Berlin aus?) 2) switch off (das Licht ausmachen) 3) arrange (einen Termin ausmachen). abhängen: 1) hang out (ugs.) 2) depend on (abhängen von).",
+   "table": {
+    "head": [
+     "Verb",
+     "wörtlich",
+     "übertragen"
+    ],
+    "rows": [
+     [
+      "ablaufen",
+      "den Park ablaufen (absuchen)",
+      "Die Milch läuft ab (Datum)."
+     ],
+     [
+      "abmachen",
+      "den Aufkleber abmachen",
+      "einen Termin abmachen (vereinbaren)"
+     ],
+     [
+      "abbrechen",
+      "ein Stück Keks abbrechen",
+      "den Dreh abbrechen (beenden)"
+     ],
+     [
+      "abhängen",
+      "das Bild abhängen",
+      "Das hängt davon ab. / auf dem Sofa abhängen"
+     ],
+     [
+      "abgeben",
+      "die Hälfte abgeben (teilen)",
+      "die Masterarbeit abgeben (einreichen)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Was macht für dich einen guten Freund aus?",
+    "Mach bitte das Licht aus!",
+    "Das hängt vom Wetter ab."
+   ],
+   "pitfall": "Perfekt auxiliary can change with the meaning: Der Timer ist abgelaufen (sein, change of state) – but: Er hat den ganzen Park abgelaufen (haben, with object).",
+   "quick_check": [
+    {
+     "q": "Mein Pass ___ nächsten Monat ab. (expires)",
+     "a": "läuft"
+    },
+    {
+     "q": "Das ___ davon ab, wie viel Zeit ich habe.",
+     "a": "hängt"
+    },
+    {
+     "q": "Wir haben einen Termin ___. (agreed)",
+     "a": "abgemacht"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Was macht das aus?",
+     "t": 73
+    },
+    {
+     "text": "die man wahrnehmen kann",
+     "t": 185
+    },
+    {
+     "text": "und einfach nur abhängen",
+     "t": 147
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: the passive – Jede Lücke wird zugebaut",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Process passive (werden + Partizip II) describes what is happening to the city without naming who does it: Jede Lücke wird zugebaut.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Überall wird gebaut.",
+    "Alte Häuser werden renoviert.",
+    "Die Mieten werden erhöht."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "jede Lücke zugebaut wird",
+     "t": 114
+    },
+    {
+     "text": "dass diese ganzen Refugien verloren gehen",
+     "t": 114
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Positives und Negatives über einen Ort sagen",
+   "title_en": "Saying what you like and dislike about a place",
+   "level_note": null,
+   "explanation": "Positive: Was ich an Berlin liebe, ist / sind … Mir gefällt … Besonders schön ist … Es gibt immer was zu entdecken. Negative: Was ich nicht mag, ist … Das nervt (ein bisschen). Der Winter ist echt übel. Ein Nachteil ist, dass … Notice the structure 'Was ich (nicht) mag, ist …' – a was-clause as the subject, followed by ist.",
+   "table": {
+    "head": [
+     "positiv",
+     "negativ"
+    ],
+    "rows": [
+     [
+      "Was ich an Berlin liebe, ist die Vielfalt.",
+      "Was ich nicht mag, ist der Winter."
+     ],
+     [
+      "Mir gefällt Berlin.",
+      "Das nervt ein bisschen."
+     ],
+     [
+      "Besonders schön ist der Sommer.",
+      "Der Winter ist echt übel."
+     ],
+     [
+      "Es gibt immer was zu entdecken.",
+      "Die Stadt ist sehr überlaufen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Was ich an Berlin liebe? Ja, die ganzen Cafés, das kann ich sagen.",
+     "t": 17
+    },
+    {
+     "text": "Was ich nicht mag, natürlich: den Winter in Berlin.",
+     "t": 102
+    },
+    {
+     "text": "und das nervt ein bisschen",
+     "t": 114
+    }
+   ],
+   "examples_new": [
+    "Was ich an meiner Stadt liebe, sind die Parks.",
+    "Was mich stört, ist der Verkehr.",
+    "Besonders schön finde ich die Altstadt."
+   ],
+   "pitfall": "Was ich mag, ist … / sind … – the verb agrees with what follows: Was ich mag, sind die Cafés.",
+   "quick_check": [
+    {
+     "q": "Was ich an Berlin liebe, ___ die Vielfalt.",
+     "a": "ist"
+    },
+    {
+     "q": "Was ich mag, ___ die Cafés.",
+     "a": "sind"
+    },
+    {
+     "q": "Der Lärm ___ mich. (nerven)",
+     "a": "nervt"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Fremdwörter auf -tät, -al, -ial",
+  "explanation": "Words from Latin are stressed at the end: Diversi-TÄT, Universi-TÄT, Potenzi-AL, Kapi-TAL, Ide-AL. In -zial/-tial, t or z sounds like [ts]: Potenzial [potɛnˈtsi̯aːl].",
+  "items": [
+   {
+    "de": "Diversität",
+    "note": "di-ver-si-TÄT"
+   },
+   {
+    "de": "Potenzial",
+    "note": "po-ten-tsi-AL"
+   },
+   {
+    "de": "Multikulti",
+    "note": "MUL-ti-KUL-ti"
+   },
+   {
+    "de": "Vielfalt",
+    "note": "VIEL-falt"
+   }
+  ],
+  "task": "Sagen Sie: „Was Berlin ausmacht, ist die Diversität und das Potenzial der Stadt.“"
+ },
+ "real_life": [
+  {
+   "title": "Neu in Berlin",
+   "context": "Eine Austauschstudentin und ein Berliner. / An exchange student and a Berliner.",
+   "lines": [
+    {
+     "speaker": "Ana",
+     "text": "Was ich an Berlin liebe, sind die Seen und die vielen Cafés."
+    },
+    {
+     "speaker": "Jan",
+     "text": "Und was nervt dich?"
+    },
+    {
+     "speaker": "Ana",
+     "text": "Der Winter! Der war echt übel. Und die Wohnungssuche."
+    },
+    {
+     "speaker": "Jan",
+     "text": "Ja, die Mieten steigen jedes Jahr. Früher war das anders."
+    }
+   ]
+  },
+  {
+   "title": "Ein Geschenk",
+   "context": "Zwei Geschwister. / Two siblings.",
+   "lines": [
+    {
+     "speaker": "Lisa",
+     "text": "Guck mal, ich schenke dir was!"
+    },
+    {
+     "speaker": "Paul",
+     "text": "Ein Buch? „Haushaltspflege auf Großmutters Art“?"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Ja! Da steht drin, dass Pflanzen nicht ins Schlafzimmer gehören."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Ha, dann muss ich wohl umräumen. Danke!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "das Ufer",
+     "bank, shore"
+    ],
+    [
+     "entdecken",
+     "to discover"
+    ],
+    [
+     "überlaufen",
+     "overcrowded"
+    ],
+    [
+     "die Vielfalt",
+     "variety"
+    ],
+    [
+     "steigen",
+     "to rise"
+    ],
+    [
+     "abhängen",
+     "to hang out"
+    ],
+    [
+     "die Lücke",
+     "gap"
+    ],
+    [
+     "hässlich",
+     "ugly"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was mögen sie?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was liebt Person 1 an Berlin?",
+     "options": [
+      "die Cafés mit Torten und Kuchen",
+      "die Clubs",
+      "die Museen"
+     ],
+     "answer": 0,
+     "explain": "„… die ganzen Cafés …“",
+     "t": 17
+    },
+    {
+     "q": "Was findet Person 8 gut?",
+     "options": [
+      "das Potenzial und die Diversität",
+      "die Ruhe",
+      "den Winter"
+     ],
+     "answer": 0,
+     "explain": "„… das Potenzial der Stadt.“",
+     "t": 69
+    },
+    {
+     "q": "Wie fühlt sich Person 10, wenn sie nach Berlin zurückkommt?",
+     "options": [
+      "Sie freut sich.",
+      "Sie ist traurig.",
+      "Sie ist müde."
+     ],
+     "answer": 0,
+     "explain": "„Wenn ich zurückkomme, freue ich mich.“",
+     "t": 96
+    },
+    {
+     "q": "Welche Musik mag Person 14 nicht so?",
+     "options": [
+      "harten Techno",
+      "Hip-Hop",
+      "Deep House"
+     ],
+     "answer": 0,
+     "explain": "„… nicht so der Fan von so hartem Stuff …“",
+     "t": 208
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 7 fand den letzten Winter schön.",
+     "answer": false,
+     "explain": "„Dieser Winter war hässlich …“",
+     "t": 53
+    },
+    {
+     "q": "Person 11 sagt, die Mieten steigen.",
+     "answer": true,
+     "explain": "„… die Mieten steigen.“",
+     "t": 114
+    },
+    {
+     "q": "Person 12 besucht heute ihren Bruder.",
+     "answer": true,
+     "explain": "„Ich gehe heute zu meinem Bruder …“",
+     "t": 147
+    },
+    {
+     "q": "Person 14 mag nichts an Berlin.",
+     "answer": false,
+     "explain": "„Alles ja perfekt.“",
+     "t": 203
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Was ich mag, ist …",
+   "instruction_de": "Ergänzen Sie ist oder sind.",
+   "instruction_en": "Fill in ist or sind.",
+   "items": [
+    {
+     "q": "Was ich an Berlin liebe, ___ die Vielfalt.",
+     "answers": [
+      "ist"
+     ],
+     "explain": "Singular."
+    },
+    {
+     "q": "Was ich nicht mag, ___ die vielen Touristen.",
+     "answers": [
+      "sind"
+     ],
+     "explain": "Plural."
+    },
+    {
+     "q": "Was mich nervt, ___ der Hundedreck.",
+     "answers": [
+      "ist"
+     ],
+     "explain": "Singular."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv",
+   "instruction_de": "Ergänzen Sie wird oder werden.",
+   "instruction_en": "Fill in wird or werden.",
+   "items": [
+    {
+     "q": "Jede Lücke ___ zugebaut.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Singular."
+    },
+    {
+     "q": "Alte Häuser ___ renoviert.",
+     "answers": [
+      "werden"
+     ],
+     "explain": "Plural."
+    },
+    {
+     "q": "Überall ___ gebaut.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "unpersönlich: wird."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "ausmachen und abhängen",
+   "instruction_de": "Ergänzen Sie aus oder ab.",
+   "instruction_en": "Fill in aus or ab.",
+   "items": [
+    {
+     "q": "Was macht eine gute Stadt ___?",
+     "answers": [
+      "aus"
+     ],
+     "explain": "ausmachen = charakterisieren."
+    },
+    {
+     "q": "Wir hängen heute im Park ___.",
+     "answers": [
+      "ab"
+     ],
+     "explain": "abhängen (ugs.)."
+    },
+    {
+     "q": "Das hängt vom Wetter ___.",
+     "answers": [
+      "ab"
+     ],
+     "explain": "abhängen von."
+    },
+    {
+     "q": "Mach bitte das Licht ___!",
+     "answers": [
+      "aus"
+     ],
+     "explain": "ausmachen = ausschalten."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "immer was",
+      "In Berlin",
+      "zu entdecken.",
+      "gibt es"
+     ],
+     "answer": "In Berlin gibt es immer was zu entdecken.",
+     "alt": []
+    },
+    {
+     "words": [
+      "ein bisschen.",
+      "Das",
+      "nervt"
+     ],
+     "answer": "Das nervt ein bisschen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "eine Rolle.",
+      "Geld",
+      "immer mehr",
+      "spielt"
+     ],
+     "answer": "Geld spielt immer mehr eine Rolle.",
+     "alt": []
+    },
+    {
+     "words": [
+      "keine Berge.",
+      "Berlin",
+      "hat"
+     ],
+     "answer": "Berlin hat keine Berge.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Die Stadt ist sehr überlaufen.“",
+     "options": [
+      "Es sind zu viele Leute da.",
+      "Die Stadt ist überschwemmt.",
+      "Die Stadt ist leer."
+     ],
+     "answer": 0,
+     "explain": "überlaufen = zu voll.",
+     "t": 114
+    },
+    {
+     "q": "„Der Winter ist echt übel.“",
+     "options": [
+      "Der Winter ist sehr schlimm.",
+      "Der Winter ist mild.",
+      "Der Winter ist kurz."
+     ],
+     "answer": 0,
+     "explain": "übel = schlecht.",
+     "t": 102
+    },
+    {
+     "q": "„Ausverkaufsstimmung“",
+     "options": [
+      "Gefühl, dass alles verkauft wird",
+      "gute Laune beim Shoppen",
+      "Weihnachtsstimmung"
+     ],
+     "answer": 0,
+     "explain": "Ausverkauf = alles wird verkauft.",
+     "t": 114
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Stadt",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was lieben Sie an Ihrer Stadt? Was stört Sie? Hat sich die Stadt verändert?",
+   "instruction_en": "Write 80–100 words about your city.",
+   "items": [
+    {
+     "q": "lieben – stören – Veränderung"
+    }
+   ],
+   "model": "Ich wohne seit sechs Jahren in Leipzig. Was ich an Leipzig liebe, ist die Mischung aus Geschichte und jungem Leben: alte Gebäude, viele Cafés, Seen in der Umgebung und ein großes kulturelles Angebot. Es gibt immer was zu entdecken. Was mich stört, ist, dass die Stadt in den letzten Jahren sehr trendy geworden ist. Viele Leute ziehen her, jede Lücke wird zugebaut, und die Mieten steigen. Für Studenten ist das nicht leicht. Trotzdem möchte ich hier bleiben, denn die Stimmung ist offen und freundlich."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Stadtporträt: Stellen Sie Ihre Stadt in einer Minute vor – positiv und negativ. / Present your city.",
+  "prep": [
+   "Was liebst du an deiner Stadt?",
+   "Was nervt dich?",
+   "Was hat sich verändert?"
+  ],
+  "starters": [
+   "Was ich an … liebe, ist …",
+   "Was mich stört, ist …",
+   "Es gibt immer was zu entdecken.",
+   "Die Mieten steigen.",
+   "Das spielt eine große Rolle."
+  ],
+  "checklist": [
+   "I used 'Was ich mag, ist …'.",
+   "I used one passive sentence.",
+   "I gave positive and negative points.",
+   "I spoke for one minute."
+  ],
+  "duration": "1–2 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was ich mag, ___ die Cafés.",
+    "a": "sind"
+   },
+   {
+    "q": "Jede Lücke ___ zugebaut.",
+    "a": "wird"
+   },
+   {
+    "q": "Was macht Berlin ___?",
+    "a": "aus"
+   },
+   {
+    "q": "Gegenteil von „steigen“?",
+    "a": "sinken"
+   },
+   {
+    "q": "Was bedeutet „abhängen“ (ugs.)?",
+    "a": "Zeit locker verbringen"
+   },
+   {
+    "q": "Synonym für „Diversität“?",
+    "a": "Vielfalt"
+   }
+  ],
+  "can_do": [
+   "I can say what I like about a city.",
+   "I can talk about city problems.",
+   "I can use 'Was ich mag, ist …'.",
+   "I can use the passive to describe change."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was lieben Sie an Ihrer Stadt?",
+   "Was nervt Sie in Ihrer Stadt?",
+   "Wie hat sich Ihre Stadt verändert?",
+   "Waren Sie schon in Berlin? Was hat Ihnen gefallen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Gentrifizierung in Berlin",
+  "text": "After reunification in 1990, Berlin had many empty buildings and cheap flats, which attracted artists, students and clubs – the city was 'poor but sexy', as a former mayor famously said. Since the 2000s, more and more people have moved to Berlin, rents have risen sharply and empty lots (Baulücken) have been built on. Many long-time residents complain that free spaces ('Refugien') are disappearing and that money plays an ever bigger role. In 2021, a majority of Berliners even voted in a referendum to expropriate large housing companies – a sign of how important the topic of rent is."
+ }
+}

@@ -5032,5 +5032,56 @@
    }
   ],
   "first_ep": 67
+ },
+ "mag_nicht_stoert": {
+  "title_de": "Positives und Negatives über einen Ort sagen",
+  "title_en": "Saying what you like and dislike about a place",
+  "level_note": null,
+  "explanation": "Positive: Was ich an Berlin liebe, ist / sind … Mir gefällt … Besonders schön ist … Es gibt immer was zu entdecken. Negative: Was ich nicht mag, ist … Das nervt (ein bisschen). Der Winter ist echt übel. Ein Nachteil ist, dass … Notice the structure 'Was ich (nicht) mag, ist …' – a was-clause as the subject, followed by ist.",
+  "table": {
+   "head": [
+    "positiv",
+    "negativ"
+   ],
+   "rows": [
+    [
+     "Was ich an Berlin liebe, ist die Vielfalt.",
+     "Was ich nicht mag, ist der Winter."
+    ],
+    [
+     "Mir gefällt Berlin.",
+     "Das nervt ein bisschen."
+    ],
+    [
+     "Besonders schön ist der Sommer.",
+     "Der Winter ist echt übel."
+    ],
+    [
+     "Es gibt immer was zu entdecken.",
+     "Die Stadt ist sehr überlaufen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Was ich an meiner Stadt liebe, sind die Parks.",
+   "Was mich stört, ist der Verkehr.",
+   "Besonders schön finde ich die Altstadt."
+  ],
+  "pitfall": "Was ich mag, ist … / sind … – the verb agrees with what follows: Was ich mag, sind die Cafés.",
+  "quick_check": [
+   {
+    "q": "Was ich an Berlin liebe, ___ die Vielfalt.",
+    "a": "ist"
+   },
+   {
+    "q": "Was ich mag, ___ die Cafés.",
+    "a": "sind"
+   },
+   {
+    "q": "Der Lärm ___ mich. (nerven)",
+    "a": "nervt"
+   }
+  ],
+  "first_ep": 68
  }
 }
