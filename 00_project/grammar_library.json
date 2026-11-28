@@ -4437,5 +4437,66 @@
    }
   ],
   "first_ep": 58
+ },
+ "urlaub_ferien_reise": {
+  "title_de": "Urlaub, Ferien, Reise – und die Präpositionen",
+  "title_en": "Urlaub, Ferien, Reise and their prepositions",
+  "level_note": null,
+  "explanation": "Urlaub is the time off from work (Urlaub haben / machen / nehmen; in den Urlaub fahren; im Urlaub sein). Ferien are school or university holidays (die Sommerferien, in den Ferien). Eine Reise is the trip itself (eine Reise machen; auf Reisen sein). Directions: nach + countries/cities without article (nach Italien, nach Spanien), in + countries with article (in die USA, in die Schweiz), an + water (ans Meer, an die Küste), in + mountains (in die Berge).",
+  "table": {
+   "head": [
+    "Ausdruck",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Urlaub machen / haben",
+     "be on holiday (work)",
+     "Ich habe 30 Tage Urlaub."
+    ],
+    [
+     "in den Urlaub fahren",
+     "go on holiday",
+     "Wir fahren in den Urlaub."
+    ],
+    [
+     "die Ferien",
+     "school holidays",
+     "In den Sommerferien fahren wir weg."
+    ],
+    [
+     "eine Reise machen",
+     "go on a trip",
+     "Wir machen eine Rundreise."
+    ],
+    [
+     "nach / in / an + Ziel",
+     "to …",
+     "nach Mexiko, in die USA, ans Meer"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich nehme im Juli zwei Wochen Urlaub.",
+   "In den Ferien fahren die Kinder ans Meer.",
+   "Wir machen eine Reise in die USA."
+  ],
+  "pitfall": "Workers have Urlaub, schoolchildren have Ferien. And: nach Italien, but in die Türkei / in die USA (countries with article).",
+  "quick_check": [
+   {
+    "q": "Ich habe 30 Tage ___ im Jahr. (work)",
+    "a": "Urlaub"
+   },
+   {
+    "q": "Wir fahren ___ Spanien.",
+    "a": "nach"
+   },
+   {
+    "q": "Im Sommer fahren wir ___ Meer.",
+    "a": "ans"
+   }
+  ],
+  "first_ep": 59
  }
 }

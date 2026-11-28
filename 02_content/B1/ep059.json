@@ -1,0 +1,1775 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 59,
+ "video_id": "ffQ0THOm6ek",
+ "video_title": "What's your dream holiday? | Easy German 336",
+ "duration_s": 496,
+ "title_de": "Mein Traumurlaub",
+ "title_en": "Dream holidays",
+ "hook": "On a rainy Sunday in Berlin, Easy German collects 'warm thoughts': Italy for its Renaissance art, a boat trip around the world, the solitude of Alaska, hiking from hut to hut in Scotland, backpacking in Mexico – and people who would quit their job for the perfect trip.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann meinen Traumurlaub beschreiben.",
+   "en": "I can describe my dream holiday."
+  },
+  {
+   "de": "Ich kann sagen, wann ich zuletzt Urlaub gemacht habe.",
+   "en": "I can say when I last went on holiday."
+  },
+  {
+   "de": "Ich kann Urlaubsarten vergleichen.",
+   "en": "I can compare types of holiday."
+  },
+  {
+   "de": "Ich kenne den Unterschied zwischen Urlaub, Ferien und Reise.",
+   "en": "I know Urlaub, Ferien and Reise."
+  },
+  {
+   "de": "Ich kann Wünsche mit Konjunktiv II ausdrücken.",
+   "en": "I can express wishes with Konjunktiv II."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Reisewünsche äußern",
+   "über den letzten Urlaub sprechen",
+   "Pläne nennen"
+  ],
+  "wortschatz": [
+   "Reisen und Urlaub",
+   "Kultur und Natur",
+   "Arbeit und Zeit"
+  ],
+  "grammatik": [
+   "Was wäre deine Traumreise?",
+   "das letzte / nächste Mal",
+   "Urlaub, Ferien, Reise"
+  ],
+  "aussprache": [
+   "Länder und Regionen"
+  ],
+  "landeskunde": "Urlaubsanspruch in Deutschland",
+  "film": "What's your dream holiday?"
+ },
+ "meet_episode": {
+  "intro": "On a cold and rainy Sunday, Easy German asks people in Berlin about their dream trip, when they were last on holiday, what their next trip is and how much holiday they have.",
+  "speakers": [],
+  "format": "Street interviews; older episode with weak captions.",
+  "before_watch": [
+   "What is your dream trip?",
+   "When did you last go on holiday?",
+   "Do you prefer backpacking or relaxing?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Why did Easy German choose this topic?",
+     "options": [
+      "Because it is cold and rainy – they want 'warm thoughts'.",
+      "Because it is summer.",
+      "Because of a holiday fair."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which kind of trip is mentioned several times?",
+     "options": [
+      "Backpacking and round trips",
+      "Cruises",
+      "Ski holidays"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which countries or regions are dream destinations?",
+     "options": [
+      "Italy, Alaska, Scotland, Mexico, USA",
+      "Only Germany",
+      "Asia only"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Person 1 love Italy?",
+     "options": [
+      "Painting, architecture and the Renaissance",
+      "The beaches",
+      "The food only"
+     ],
+     "answer": 0,
+     "t": 52
+    },
+    {
+     "q": "What attracts Person 3 to Alaska?",
+     "options": [
+      "Solitude, nature and animals",
+      "The cities",
+      "The shopping"
+     ],
+     "answer": 0,
+     "t": 85
+    },
+    {
+     "q": "Where did Person 5 study for half a year?",
+     "options": [
+      "In Chile",
+      "In Mexico",
+      "In Spain"
+     ],
+     "answer": 0,
+     "t": 232
+    },
+    {
+     "q": "Where is Person 11 going kitesurfing?",
+     "options": [
+      "To Spain",
+      "To Portugal",
+      "To Denmark"
+     ],
+     "answer": 0,
+     "t": 288
+    },
+    {
+     "q": "How many holiday days does Person 16 have?",
+     "options": [
+      "27",
+      "30",
+      "20"
+     ],
+     "answer": 0,
+     "t": 436
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Host",
+   "text": "Hallo, liebe Leute! Heute ist mal wieder ein regnerischer Sonntag hier in Berlin, und wir sind trotzdem motiviert auf die Straße gegangen, um für euch ein Video zu drehen. Und da wir gerade in einer kalten Jahreszeit leben, haben wir gedacht, wir machen uns ein paar warme Gedanken, und haben das Thema ausgewählt: Was ist dein Traumurlaub oder deine Traumreise? Jetzt geht's auch schon los. Viel Spaß beim Video!"
+  },
+  {
+   "id": "s002",
+   "t": 35,
+   "speaker": "Interview",
+   "text": "Was wäre Ihre Traumreise?"
+  },
+  {
+   "id": "s003",
+   "t": 40,
+   "speaker": "Person 1",
+   "text": "Eine Traumreise? Das ist eine sehr gute Frage. Das ist eigentlich immer Italien."
+  },
+  {
+   "id": "s004",
+   "t": 52,
+   "speaker": "Interview",
+   "text": "Warum?"
+  },
+  {
+   "id": "s005",
+   "t": 52,
+   "speaker": "Person 1",
+   "text": "Weil ich die Malerei liebe, ich liebe die Architektur. Ich liebe die Renaissance sehr, und die ist dort sehr verbreitet.",
+   "flag": "unclear",
+   "note": "ASR: 'weil ich die malerei war sind ich liebe die architektur nicht jetzt dann zu'"
+  },
+  {
+   "id": "s006",
+   "t": 66,
+   "speaker": "Person 2",
+   "text": "Ich würde am liebsten einmal um die Welt. Das wäre die Traumreise, vielleicht mit einem Boot, allein oder mit anderen.",
+   "flag": "unclear",
+   "note": "ASR: 'dann geht es die traumreise vielleicht mit einem boot allein oder mit anderen seiten'"
+  },
+  {
+   "id": "s007",
+   "t": 76,
+   "speaker": "Person 3",
+   "text": "Später, mit der Familie, will ich sagen: einmal nach Alaska."
+  },
+  {
+   "id": "s008",
+   "t": 83,
+   "speaker": "Interview",
+   "text": "Warum denn nach Alaska?"
+  },
+  {
+   "id": "s009",
+   "t": 85,
+   "speaker": "Person 3",
+   "text": "Ja, es interessiert mich einfach: diese Einsamkeit, die Natur, die Tiere, einfach alles."
+  },
+  {
+   "id": "s010",
+   "t": 92,
+   "speaker": "Person 4",
+   "text": "Ich glaube, ich würde lieber so schöne Fernwanderwege machen, so von Hütte zu Hütte mit dem Hund. Und ein bisschen Regen, das wäre mir ganz egal."
+  },
+  {
+   "id": "s011",
+   "t": 104,
+   "speaker": "Interview",
+   "text": "Welches Land schwebt dir da so vor Augen?"
+  },
+  {
+   "id": "s012",
+   "t": 107,
+   "speaker": "Person 4",
+   "text": "So Nordengland, Schottland. Schwer zu sagen, aus dem Stegreif."
+  },
+  {
+   "id": "s013",
+   "t": 111,
+   "speaker": "Person 5",
+   "text": "Ich war viel in Südamerika. Ich glaube, ich würde gern nach Mexiko als Nächstes. Zentralamerika.",
+   "flag": "unclear",
+   "note": "Part of this answer unclear"
+  },
+  {
+   "id": "s014",
+   "t": 126,
+   "speaker": "Person 6",
+   "text": "Das wäre auf jeden Fall, Freunde zu besuchen im Ausland, und dann mit denen gemeinsam entspannt irgendwo sitzen, sich Geschichten erzählen. Nicht so ein großes, volles Programm, mehr entspannt. Es muss nicht unbedingt etwas historisch ganz Besonderes sein, einfach irgendwo, was nett ist, und auf jeden Fall wärmeres Wetter.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s015",
+   "t": 152,
+   "speaker": "Interview",
+   "text": "Welches Land könnte das sein, oder welche Region?"
+  },
+  {
+   "id": "s016",
+   "t": 155,
+   "speaker": "Person 6",
+   "text": "Irgendwas Südeuropäisches oder vielleicht Lateinamerika. Das ist schön warm."
+  },
+  {
+   "id": "s017",
+   "t": 164,
+   "speaker": "Interview",
+   "text": "Was wäre da eine Traumreise?"
+  },
+  {
+   "id": "s018",
+   "t": 167,
+   "speaker": "Person 7",
+   "text": "Einmal durch die USA. Jeden Bundesstaat einmal sehen."
+  },
+  {
+   "id": "s019",
+   "t": 172,
+   "speaker": "Interview",
+   "text": "Würdet ihr eure Traumreise lieber alleine machen oder lieber mit anderen?"
+  },
+  {
+   "id": "s020",
+   "t": 177,
+   "speaker": "Person 7",
+   "text": "Also ich würde sagen: zusammen. Zu dritt. Es ist ja einmalig, mit dem Hund.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 190,
+   "speaker": "Interview",
+   "text": "Wann haben Sie das letzte Mal Urlaub gemacht?"
+  },
+  {
+   "id": "s022",
+   "t": 193,
+   "speaker": "Person 8",
+   "text": "Also seit einem Jahr oder so. Das war im Juli, als wir mit dem Interrail gefahren sind.",
+   "flag": "unclear",
+   "note": "ASR: 'also rauf oder seit einem jahr oder so'"
+  },
+  {
+   "id": "s023",
+   "t": 200,
+   "speaker": "Interview",
+   "text": "Wann sind Sie das letzte Mal nach Italien gereist?"
+  },
+  {
+   "id": "s024",
+   "t": 202,
+   "speaker": "Person 1",
+   "text": "Letztlich jedes Jahr, ja."
+  },
+  {
+   "id": "s025",
+   "t": 206,
+   "speaker": "Interview",
+   "text": "Und wo da genau?"
+  },
+  {
+   "id": "s026",
+   "t": 208,
+   "speaker": "Person 1",
+   "text": "Rom ist mein Schönstes. Ja, aber auch wegen der Sprache. Ich habe die Sprache gelernt.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 212,
+   "speaker": "Interview",
+   "text": "Wann hatten Sie das letzte Mal Urlaub?"
+  },
+  {
+   "id": "s028",
+   "t": 215,
+   "speaker": "Person 9",
+   "text": "Ich hatte jetzt zwischen Weihnachten und Neujahr Urlaub, oder ein paar spannende Tage gemacht."
+  },
+  {
+   "id": "s029",
+   "t": 223,
+   "speaker": "Person 10",
+   "text": "Wir machen gerade Urlaub in Berlin, für drei Tage. Aber den letzten richtigen Urlaub haben wir letztes Jahr im August gemacht, da waren wir in Polen.",
+   "flag": "unclear",
+   "note": "ASR: 'immer wusste mai waren in polen'"
+  },
+  {
+   "id": "s030",
+   "t": 232,
+   "speaker": "Person 5",
+   "text": "Also Urlaub: Ich hatte ziemlich Glück. Ein halbes Jahr habe ich in Chile studiert und ein halbes Jahr bin ich gereist. Also ich hatte quasi die komplette Zeit Urlaub.",
+   "flag": "unclear",
+   "note": "ASR: 'und einreichen halbes jahr reisen'"
+  },
+  {
+   "id": "s031",
+   "t": 242,
+   "speaker": "Interview",
+   "text": "Wann machen Sie das nächste Mal Urlaub?"
+  },
+  {
+   "id": "s032",
+   "t": 244,
+   "speaker": "Person 5",
+   "text": "Das weiß ich noch nicht. Ich besuche meinen Freund in Madrid, am Mittwoch. Das ist ein bisschen wie Urlaub."
+  },
+  {
+   "id": "s033",
+   "t": 263,
+   "speaker": "Person 1",
+   "text": "Ich werde dieses Jahr wieder nach Italien fahren. Na ja, ich hoffe, im nächsten Monat.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 274,
+   "speaker": "Interview",
+   "text": "Steht schon was an für die nächsten Wochen?"
+  },
+  {
+   "id": "s035",
+   "t": 277,
+   "speaker": "Person 11",
+   "text": "Also in den nächsten Wochen nicht so Urlaub, aber ich gehe zum Kitesurfen mit einem guten Kumpel. Darauf freue ich mich schon."
+  },
+  {
+   "id": "s036",
+   "t": 286,
+   "speaker": "Interview",
+   "text": "Und wohin geht's da?"
+  },
+  {
+   "id": "s037",
+   "t": 288,
+   "speaker": "Person 11",
+   "text": "Nach Spanien."
+  },
+  {
+   "id": "s038",
+   "t": 289,
+   "speaker": "Interview",
+   "text": "Und denken Sie, dass Sie dieses Jahr Ihre Traumreise schon verwirklichen könnten?"
+  },
+  {
+   "id": "s039",
+   "t": 293,
+   "speaker": "Person 4",
+   "text": "Wir wollen uns dieses Jahr eine andere Traumreise erfüllen. Da fahren wir nach Schottland. Das ist auch ein Traum von uns."
+  },
+  {
+   "id": "s040",
+   "t": 301,
+   "speaker": "Person 6",
+   "text": "Eher nicht, weil ich erst vor einem halben Jahr zurückgezogen bin. Wenn, dann könnte es bisschen Südeuropa sein, vielleicht. Lateinamerika wahrscheinlich eher nicht dieses Jahr mehr.",
+   "flag": "unclear",
+   "note": "ASR: 'weil ich erst vor einem halben jahr zurückgezogen wenn das könnte'"
+  },
+  {
+   "id": "s041",
+   "t": 314,
+   "speaker": "Interview",
+   "text": "Und denken Sie: Wenn Sie Ihre Traumreise verwirklichen würden, würden Sie alleine fahren oder lieber mit anderen Leuten?"
+  },
+  {
+   "id": "s042",
+   "t": 320,
+   "speaker": "Person 12",
+   "text": "Schwer zu sagen. Teils, teils. Also ich reise eigentlich auch gerne alleine, aber auch gern mit meiner Freundin. Müssen wir sehen.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 332,
+   "speaker": "Interview",
+   "text": "Also würden Sie mit dem Rucksack reisen, oder was für eine Art von Urlaub wäre das?"
+  },
+  {
+   "id": "s044",
+   "t": 338,
+   "speaker": "Person 13",
+   "text": "Auto oder Wohnmobil."
+  },
+  {
+   "id": "s045",
+   "t": 340,
+   "speaker": "Person 14",
+   "text": "Es ist immer ein Mischmasch aus Kultur, Spaß, Tanzen, Essen, Unterhalten. Auch für mich ein großes Gemisch."
+  },
+  {
+   "id": "s046",
+   "t": 351,
+   "speaker": "Interview",
+   "text": "Und wenn Sie jetzt nach Mexiko reisen würden, und das wäre sozusagen Ihre Traumreise: Was wäre das für eine Art von Urlaub? Also Reisen, oder Wellness, oder Entspannung, oder Wandern?"
+  },
+  {
+   "id": "s047",
+   "t": 365,
+   "speaker": "Person 5",
+   "text": "Ich glaube, das wäre wieder ein Backpacking-Trip. Also alles, was man mitnehmen kann: viel Kultur, viel Natur. So was habe ich auch schon öfter gemacht. Einfach so eine Rundreise machen, und am besten auch ohne zeitliche Eingrenzung, also so viel Zeit nehmen, wie man halt braucht."
+  },
+  {
+   "id": "s048",
+   "t": 386,
+   "speaker": "Person 5",
+   "text": "Das ist halt schwierig mit dem Job. Aber ich würde meinen Job vielleicht sogar dafür kündigen und dann einfach los. Und ich brauche auch nicht so viel, also mit dem Rucksack."
+  },
+  {
+   "id": "s049",
+   "t": 413,
+   "speaker": "Interview",
+   "text": "Was ist denn Urlaub? Muss man da verreisen?"
+  },
+  {
+   "id": "s050",
+   "t": 422,
+   "speaker": "Person 15",
+   "text": "Laut Arbeitgeber 30 Tage im Jahr. Und ansonsten ja, so Ausflüge.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s051",
+   "t": 432,
+   "speaker": "Interview",
+   "text": "Und wie viel Urlaub haben Sie insgesamt im Jahr?"
+  },
+  {
+   "id": "s052",
+   "t": 436,
+   "speaker": "Person 16",
+   "text": "Ich habe gerade angefangen zu arbeiten. Deswegen ist das noch neu. Ich habe laut Plan 27 Urlaubstage. Mal schauen, wie ich diese verbringen werde."
+  },
+  {
+   "id": "s053",
+   "t": 448,
+   "speaker": "Host",
+   "text": "Das war unser Video zum Thema Traumreise oder Traumurlaub. Wenn ihr gerade an einem schöneren, wärmeren Ort seid und euch schon Gedanken gemacht habt, welche Reise ihr demnächst machen wollt, dann schreibt das auch gerne in die Kommentare."
+  },
+  {
+   "id": "s054",
+   "t": 463,
+   "speaker": "Host",
+   "text": "Wenn ihr noch mehr Übungen zu dieser Episode oder zu diesem Thema haben wollt, dann werdet gerne Mitglied von Easy German, denn dann bekommt ihr jede Woche interaktive Übungen, Vokabellisten und Transkripte. Und ja, das war's schon für heute, und wir wünschen euch noch ein schönes, warmes, wohliges Wochenende und bis zum nächsten Mal!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Older episode with weak lower-case captions on a rainy day in Berlin; unclear passages flagged or shortened.",
+   "confidence": "medium"
+  },
+  {
+   "t": 43,
+   "asr": "die tour zu fahren ich mir durch meine traumreise",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 101,
+   "asr": "das werde ich ganz egal welches land schwebt die da so vor augen",
+   "edited": "das wäre mir ganz egal. – Welches Land schwebt dir da so vor Augen?",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 121,
+   "asr": "und darum greifen meint ramona wäre",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 179,
+   "asr": "zusammen er hier zutritt",
+   "edited": "zusammen. Zu dritt.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 263,
+   "asr": "sind dieses jahr wieder nach italien fahren",
+   "edited": "Ich werde dieses Jahr wieder nach Italien fahren",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 398,
+   "asr": "und wie sieht urlaub hat diesem jahr nicht genug 12 vielleicht also einer von zweiter",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 424,
+   "asr": "für den jugendstil … zweimal 300 jahre keine ausflüge",
+   "edited": "(shortened)",
+   "reason": "ASR errors; answer shortened",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "regnerisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "rainy",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "Heute ist mal wieder ein regnerischer Sonntag hier in Berlin",
+    "t": 0
+   },
+   "example_new": "Der Herbst ist oft regnerisch.",
+   "note": "der Regen; regnen"
+  },
+  {
+   "id": "v02",
+   "de": "motiviert",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "motivated",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und wir sind trotzdem motiviert auf die Straße gegangen",
+    "t": 0
+   },
+   "example_new": "Ich bin heute sehr motiviert.",
+   "note": "die Motivation"
+  },
+  {
+   "id": "v03",
+   "de": "Traumreise",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Traumreisen",
+   "en": "dream trip",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Was ist dein Traumurlaub oder deine Traumreise?",
+    "t": 0
+   },
+   "example_new": "Meine Traumreise geht nach Japan."
+  },
+  {
+   "id": "v04",
+   "de": "Malerei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "painting (art)",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Weil ich die Malerei liebe",
+    "t": 52
+   },
+   "example_new": "Sie interessiert sich für moderne Malerei.",
+   "note": "der Maler; malen"
+  },
+  {
+   "id": "v05",
+   "de": "Architektur",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "architecture",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "ich liebe die Architektur",
+    "t": 52
+   },
+   "example_new": "Die Architektur in Rom ist beeindruckend."
+  },
+  {
+   "id": "v06",
+   "de": "verbreitet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "widespread",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "und die ist dort sehr verbreitet",
+    "t": 52
+   },
+   "example_new": "Diese Meinung ist weit verbreitet.",
+   "note": "Recycled from chapter 27"
+  },
+  {
+   "id": "v07",
+   "de": "Einsamkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "solitude, loneliness",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "diese Einsamkeit, die Natur, die Tiere",
+    "t": 85
+   },
+   "example_new": "Im Norden findet man Ruhe und Einsamkeit.",
+   "note": "einsam"
+  },
+  {
+   "id": "v08",
+   "de": "Fernwanderweg",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Fernwanderwege",
+   "en": "long-distance hiking trail",
+   "level": "extra",
+   "group": "Reisen",
+   "example_video": {
+    "text": "ich würde lieber so schöne Fernwanderwege machen",
+    "t": 92
+   },
+   "example_new": "Der Fernwanderweg führt durch drei Länder."
+  },
+  {
+   "id": "v09",
+   "de": "Hütte",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Hütten",
+   "en": "hut, cabin",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "so von Hütte zu Hütte mit dem Hund",
+    "t": 92
+   },
+   "example_new": "Wir übernachten in einer Hütte in den Bergen."
+  },
+  {
+   "id": "v10",
+   "de": "vorschweben",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to have in mind",
+   "level": "extra",
+   "group": "Planen",
+   "example_video": {
+    "text": "Welches Land schwebt dir da so vor Augen?",
+    "t": 104
+   },
+   "example_new": "Mir schwebt eine Reise nach Island vor.",
+   "forms": "schwebt vor – hat vorgeschwebt"
+  },
+  {
+   "id": "v11",
+   "de": "aus dem Stegreif",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "off the cuff, spontaneously",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "Schwer zu sagen, aus dem Stegreif.",
+    "t": 107
+   },
+   "example_new": "Aus dem Stegreif kann ich das nicht sagen."
+  },
+  {
+   "id": "v12",
+   "de": "entspannt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "relaxed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "mehr entspannt",
+    "t": 126
+   },
+   "example_new": "Im Urlaub bin ich immer entspannt.",
+   "note": "sich entspannen (chapter 24)"
+  },
+  {
+   "id": "v13",
+   "de": "Bundesstaat",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bundesstaaten",
+   "en": "(federal) state",
+   "level": "core",
+   "group": "Geografie",
+   "example_video": {
+    "text": "Jeden Bundesstaat einmal sehen.",
+    "t": 167
+   },
+   "example_new": "Die USA haben 50 Bundesstaaten.",
+   "note": "in Deutschland: das Bundesland"
+  },
+  {
+   "id": "v14",
+   "de": "einmalig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unique, one-off",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Es ist ja einmalig",
+    "t": 177
+   },
+   "example_new": "Das war ein einmaliges Erlebnis."
+  },
+  {
+   "id": "v15",
+   "de": "Urlaub machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to go on holiday",
+   "level": "expression",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Wann haben Sie das letzte Mal Urlaub gemacht?",
+    "t": 190
+   },
+   "example_new": "Wir machen im August Urlaub.",
+   "note": "in Urlaub fahren; Urlaub haben"
+  },
+  {
+   "id": "v16",
+   "de": "Interrail",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "Interrail (rail pass)",
+   "level": "extra",
+   "group": "Reisen",
+   "example_video": {
+    "text": "als wir mit dem Interrail gefahren sind",
+    "t": 193
+   },
+   "example_new": "Mit Interrail kann man durch ganz Europa fahren."
+  },
+  {
+   "id": "v17",
+   "de": "Kumpel",
+   "pos": "Nomen (ugs.)",
+   "article": "der",
+   "plural": "die Kumpel(s)",
+   "en": "mate, buddy",
+   "level": "core",
+   "group": "Freundschaft",
+   "example_video": {
+    "text": "mit einem guten Kumpel",
+    "t": 277
+   },
+   "example_new": "Ich gehe mit meinen Kumpels Fußball spielen."
+  },
+  {
+   "id": "v18",
+   "de": "anstehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be coming up, to be planned",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "Steht schon was an für die nächsten Wochen?",
+    "t": 274
+   },
+   "example_new": "Was steht diese Woche an?",
+   "forms": "steht an – hat angestanden",
+   "note": "Recycled from chapter 31"
+  },
+  {
+   "id": "v19",
+   "de": "verwirklichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to realise, to make come true",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "dass Sie dieses Jahr Ihre Traumreise schon verwirklichen könnten",
+    "t": 289
+   },
+   "example_new": "Sie hat ihren Traum verwirklicht.",
+   "forms": "verwirklicht – hat verwirklicht"
+  },
+  {
+   "id": "v20",
+   "de": "sich einen Traum erfüllen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make a dream come true",
+   "level": "expression",
+   "group": "Planen",
+   "example_video": {
+    "text": "Wir wollen uns dieses Jahr eine andere Traumreise erfüllen.",
+    "t": 293
+   },
+   "example_new": "Mit der Reise erfülle ich mir einen Traum."
+  },
+  {
+   "id": "v21",
+   "de": "teils, teils",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "partly, partly; yes and no",
+   "level": "expression",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Schwer zu sagen. Teils, teils.",
+    "t": 320
+   },
+   "example_new": "Wie war der Urlaub? – Teils, teils."
+  },
+  {
+   "id": "v22",
+   "de": "Rucksack",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Rucksäcke",
+   "en": "backpack, rucksack",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Also würden Sie mit dem Rucksack reisen",
+    "t": 332
+   },
+   "example_new": "Ich reise nur mit Rucksack."
+  },
+  {
+   "id": "v23",
+   "de": "Wohnmobil",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Wohnmobile",
+   "en": "motorhome, camper van",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Auto oder Wohnmobil.",
+    "t": 338
+   },
+   "example_new": "Mit dem Wohnmobil fahren wir nach Norwegen."
+  },
+  {
+   "id": "v24",
+   "de": "Rundreise",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Rundreisen",
+   "en": "round trip, tour",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Einfach so eine Rundreise machen",
+    "t": 365
+   },
+   "example_new": "Wir machen eine Rundreise durch Mexiko."
+  },
+  {
+   "id": "v25",
+   "de": "kündigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to quit (a job); to cancel",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Aber ich würde meinen Job vielleicht sogar dafür kündigen",
+    "t": 386
+   },
+   "example_new": "Sie hat ihren Job gekündigt.",
+   "forms": "kündigt – hat gekündigt",
+   "note": "die Kündigung"
+  },
+  {
+   "id": "v26",
+   "de": "verreisen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to go away (on a trip)",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Muss man da verreisen?",
+    "t": 413
+   },
+   "example_new": "Wir verreisen über Ostern.",
+   "forms": "verreist – ist verreist"
+  },
+  {
+   "id": "v27",
+   "de": "Urlaubstag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Urlaubstage",
+   "en": "day of holiday",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe laut Plan 27 Urlaubstage.",
+    "t": 436
+   },
+   "example_new": "Ich habe noch fünf Urlaubstage."
+  },
+  {
+   "id": "v28",
+   "de": "wohlig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "cosy, pleasant",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ein schönes, warmes, wohliges Wochenende",
+    "t": 463
+   },
+   "example_new": "Am Kamin ist es schön wohlig."
+  }
+ ],
+ "vocab_map": {
+  "title": "Traumurlaub",
+  "groups": [
+   {
+    "label": "Reisen",
+    "items": [
+     "die Traumreise",
+     "die Rundreise",
+     "der Fernwanderweg",
+     "die Hütte",
+     "der Rucksack",
+     "das Wohnmobil",
+     "das Interrail",
+     "verreisen",
+     "Urlaub machen"
+    ]
+   },
+   {
+    "label": "Kultur und Natur",
+    "items": [
+     "die Malerei",
+     "die Architektur",
+     "verbreitet",
+     "die Einsamkeit",
+     "der Bundesstaat"
+    ]
+   },
+   {
+    "label": "Planen",
+    "items": [
+     "vorschweben",
+     "aus dem Stegreif",
+     "anstehen",
+     "verwirklichen",
+     "sich einen Traum erfüllen",
+     "teils, teils",
+     "kündigen",
+     "der Urlaubstag"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "regnerisch",
+     "motiviert",
+     "entspannt",
+     "einmalig",
+     "wohlig",
+     "der Kumpel"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Dream trips: Was wäre deine Traumreise?",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Dream holidays: Was wäre deine Traumreise? – Das wäre … / Ich würde am liebsten … Note: in spoken German, the infinitive is sometimes dropped: Ich würde gern nach Mexiko (fahren).",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Meine Traumreise wäre eine Fahrt durch Kanada.",
+    "Ich würde am liebsten mit dem Zug reisen.",
+    "Wenn ich Zeit hätte, würde ich durch Südamerika reisen."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Was wäre Ihre Traumreise?",
+     "t": 35
+    },
+    {
+     "text": "Ich würde am liebsten einmal um die Welt.",
+     "t": 66
+    },
+    {
+     "text": "Wenn Sie Ihre Traumreise verwirklichen würden, würden Sie alleine fahren oder lieber mit anderen Leuten?",
+     "t": 314
+    }
+   ]
+  },
+  {
+   "title_de": "Zeitangaben: vorher, danach, seit, um, halb",
+   "title_en": "Review: das letzte Mal, das nächste Mal, vor einem Jahr",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 13)",
+   "explanation": "Useful time expressions: um 18:30 Uhr (exact time), eine Viertelstunde vorher (before) / danach (after), seit + Dativ (since, for – still ongoing: seit einer Ewigkeit, seit zwei Jahren), vor + Dativ (ago: vor zwei Jahren). Informal clock times: halb sieben = 6:30; zwanzig nach vier = 4:20; Viertel vor acht = 7:45. Holiday questions: Wann … das letzte Mal / das nächste Mal …? Answers: im Juli, letztes Jahr im August, zwischen Weihnachten und Neujahr, vor einem halben Jahr, im nächsten Monat.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "um + Uhrzeit",
+      "at",
+      "Wir sind um 18:30 Uhr verabredet."
+     ],
+     [
+      "vorher / danach",
+      "before / after",
+      "Ich bin fünf Minuten vorher da."
+     ],
+     [
+      "seit + Dativ",
+      "for (still now)",
+      "Ich warte seit einer Ewigkeit."
+     ],
+     [
+      "vor + Dativ",
+      "ago",
+      "Ich habe ihn vor zwei Jahren gesehen."
+     ],
+     [
+      "halb / Viertel nach / vor",
+      "clock times",
+      "halb fünf = 4:30; zwanzig nach vier = 4:20"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das letzte Mal war ich im Mai im Urlaub.",
+    "Das nächste Mal fahre ich im Herbst weg.",
+    "Vor zwei Jahren war ich in Italien."
+   ],
+   "pitfall": "halb acht = 7:30, not 8:30! German counts towards the next hour.",
+   "quick_check": [
+    {
+     "q": "Ich wohne ___ fünf Jahren in Berlin. (still now)",
+     "a": "seit"
+    },
+    {
+     "q": "halb neun = ___ Uhr",
+     "a": "8:30"
+    },
+    {
+     "q": "Ich war ___ zwei Wochen in Wien. (ago)",
+     "a": "vor"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Wann haben Sie das letzte Mal Urlaub gemacht?",
+     "t": 190
+    },
+    {
+     "text": "Das war im Juli, als wir mit dem Interrail gefahren sind.",
+     "t": 193
+    },
+    {
+     "text": "weil ich erst vor einem halben Jahr zurückgezogen bin",
+     "t": 301
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Urlaub, Ferien, Reise – und die Präpositionen",
+   "title_en": "Urlaub, Ferien, Reise and their prepositions",
+   "level_note": null,
+   "explanation": "Urlaub is the time off from work (Urlaub haben / machen / nehmen; in den Urlaub fahren; im Urlaub sein). Ferien are school or university holidays (die Sommerferien, in den Ferien). Eine Reise is the trip itself (eine Reise machen; auf Reisen sein). Directions: nach + countries/cities without article (nach Italien, nach Spanien), in + countries with article (in die USA, in die Schweiz), an + water (ans Meer, an die Küste), in + mountains (in die Berge).",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Urlaub machen / haben",
+      "be on holiday (work)",
+      "Ich habe 30 Tage Urlaub."
+     ],
+     [
+      "in den Urlaub fahren",
+      "go on holiday",
+      "Wir fahren in den Urlaub."
+     ],
+     [
+      "die Ferien",
+      "school holidays",
+      "In den Sommerferien fahren wir weg."
+     ],
+     [
+      "eine Reise machen",
+      "go on a trip",
+      "Wir machen eine Rundreise."
+     ],
+     [
+      "nach / in / an + Ziel",
+      "to …",
+      "nach Mexiko, in die USA, ans Meer"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wann haben Sie das letzte Mal Urlaub gemacht?",
+     "t": 190
+    },
+    {
+     "text": "Wir machen gerade Urlaub in Berlin, für drei Tage.",
+     "t": 223
+    },
+    {
+     "text": "Einfach so eine Rundreise machen",
+     "t": 365
+    }
+   ],
+   "examples_new": [
+    "Ich nehme im Juli zwei Wochen Urlaub.",
+    "In den Ferien fahren die Kinder ans Meer.",
+    "Wir machen eine Reise in die USA."
+   ],
+   "pitfall": "Workers have Urlaub, schoolchildren have Ferien. And: nach Italien, but in die Türkei / in die USA (countries with article).",
+   "quick_check": [
+    {
+     "q": "Ich habe 30 Tage ___ im Jahr. (work)",
+     "a": "Urlaub"
+    },
+    {
+     "q": "Wir fahren ___ Spanien.",
+     "a": "nach"
+    },
+    {
+     "q": "Im Sommer fahren wir ___ Meer.",
+     "a": "ans"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Länder und Regionen",
+  "explanation": "Many country names end in -ien and are stressed on the syllable before: I-TA-li-en, SPA-ni-en, a-ME-ri-ka (but: A-me-ri-ka is also common), SCHOTT-land, ME-xi-ko ['mɛksiko]. Regions: Süd-EU-ro-pa, La-tein-a-ME-ri-ka, Zen-tral-a-ME-ri-ka.",
+  "items": [
+   {
+    "de": "Italien",
+    "note": "i-TA-li-en"
+   },
+   {
+    "de": "Schottland",
+    "note": "SCHOTT-land"
+   },
+   {
+    "de": "Mexiko",
+    "note": "ME-xi-ko"
+   },
+   {
+    "de": "Lateinamerika",
+    "note": "la-TEIN-a-me-ri-ka"
+   }
+  ],
+  "task": "Sagen Sie: „Meine Traumreise wäre eine Rundreise durch Lateinamerika – von Mexiko bis Chile.“"
+ },
+ "real_life": [
+  {
+   "title": "Im Reisebüro",
+   "context": "Ein Paar plant den Urlaub. / A couple plans a holiday.",
+   "lines": [
+    {
+     "speaker": "Beraterin",
+     "text": "Was für eine Art von Urlaub schwebt Ihnen vor?"
+    },
+    {
+     "speaker": "Herr Koch",
+     "text": "Wir möchten keine Strandferien, sondern eine Rundreise mit viel Kultur."
+    },
+    {
+     "speaker": "Frau Koch",
+     "text": "Am liebsten nach Italien. Ich liebe die Architektur der Renaissance."
+    },
+    {
+     "speaker": "Beraterin",
+     "text": "Dann empfehle ich Ihnen Florenz, Siena und Rom. Wie viele Urlaubstage haben Sie?"
+    },
+    {
+     "speaker": "Herr Koch",
+     "text": "Zwei Wochen. Damit erfüllen wir uns einen Traum!"
+    }
+   ]
+  },
+  {
+   "title": "In der Mittagspause",
+   "context": "Zwei Kollegen. / Two colleagues.",
+   "lines": [
+    {
+     "speaker": "Ali",
+     "text": "Wann hast du das letzte Mal Urlaub gemacht?"
+    },
+    {
+     "speaker": "Jana",
+     "text": "Vor einem Jahr! Ich brauche dringend eine Auszeit."
+    },
+    {
+     "speaker": "Ali",
+     "text": "Was wäre denn deine Traumreise?"
+    },
+    {
+     "speaker": "Jana",
+     "text": "Mit dem Wohnmobil durch Norwegen. Aber dafür bräuchte ich mehr als 27 Urlaubstage."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Reisen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Rundreise",
+     "round trip"
+    ],
+    [
+     "die Hütte",
+     "hut"
+    ],
+    [
+     "der Rucksack",
+     "backpack"
+    ],
+    [
+     "das Wohnmobil",
+     "motorhome"
+    ],
+    [
+     "die Einsamkeit",
+     "solitude"
+    ],
+    [
+     "verwirklichen",
+     "to realise"
+    ],
+    [
+     "kündigen",
+     "to quit"
+    ],
+    [
+     "regnerisch",
+     "rainy"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Traumreisen",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie möchte Person 2 um die Welt reisen?",
+     "options": [
+      "vielleicht mit einem Boot",
+      "mit dem Flugzeug",
+      "mit dem Fahrrad"
+     ],
+     "answer": 0,
+     "explain": "„… vielleicht mit einem Boot …“",
+     "t": 66
+    },
+    {
+     "q": "Wie möchte Person 4 reisen?",
+     "options": [
+      "von Hütte zu Hütte mit dem Hund",
+      "mit dem Zug",
+      "im Luxushotel"
+     ],
+     "answer": 0,
+     "explain": "„… von Hütte zu Hütte mit dem Hund.“",
+     "t": 92
+    },
+    {
+     "q": "Was möchte Person 7 sehen?",
+     "options": [
+      "jeden Bundesstaat der USA",
+      "alle Länder Europas",
+      "alle Hauptstädte"
+     ],
+     "answer": 0,
+     "explain": "„Jeden Bundesstaat einmal sehen.“",
+     "t": 167
+    },
+    {
+     "q": "Wohin fahren Person 4 und ihre Familie dieses Jahr?",
+     "options": [
+      "nach Schottland",
+      "nach Alaska",
+      "nach Italien"
+     ],
+     "answer": 0,
+     "explain": "„Da fahren wir nach Schottland.“",
+     "t": 293
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 1 fährt fast jedes Jahr nach Italien.",
+     "answer": true,
+     "explain": "„Letztlich jedes Jahr, ja.“",
+     "t": 202
+    },
+    {
+     "q": "Person 10 macht gerade Urlaub in Berlin.",
+     "answer": true,
+     "explain": "„Wir machen gerade Urlaub in Berlin …“",
+     "t": 223
+    },
+    {
+     "q": "Person 5 würde nie für eine Reise kündigen.",
+     "answer": false,
+     "explain": "„… meinen Job vielleicht sogar dafür kündigen …“",
+     "t": 386
+    },
+    {
+     "q": "Person 6 möchte ein volles Programm mit viel Kultur.",
+     "answer": false,
+     "explain": "Sie möchte es entspannt.",
+     "t": 126
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II",
+   "instruction_de": "Ergänzen Sie wäre, würde oder würden.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Was ___ Ihre Traumreise?",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Ich ___ am liebsten um die Welt reisen.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "ich würde."
+    },
+    {
+     "q": "___ Sie alleine fahren oder mit anderen?",
+     "answers": [
+      "Würden"
+     ],
+     "explain": "Sie würden."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wann?",
+   "instruction_de": "Ergänzen Sie letzte, nächste, vor oder im.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wann haben Sie das ___ Mal Urlaub gemacht? (last)",
+     "answers": [
+      "letzte"
+     ],
+     "explain": "das letzte Mal."
+    },
+    {
+     "q": "Wann machen Sie das ___ Mal Urlaub? (next)",
+     "answers": [
+      "nächste"
+     ],
+     "explain": "das nächste Mal."
+    },
+    {
+     "q": "Ich bin ___ einem halben Jahr zurückgezogen.",
+     "answers": [
+      "vor"
+     ],
+     "explain": "vor + Dativ."
+    },
+    {
+     "q": "Das war ___ Juli.",
+     "answers": [
+      "im"
+     ],
+     "explain": "im + Monat."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Urlaub, Ferien, Reise",
+   "instruction_de": "Ergänzen Sie Urlaub, Ferien, Reise, nach oder ans.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Die Schüler haben im Sommer sechs Wochen ___.",
+     "answers": [
+      "Ferien"
+     ],
+     "explain": "Schule → Ferien."
+    },
+    {
+     "q": "Ich nehme zwei Wochen ___.",
+     "answers": [
+      "Urlaub"
+     ],
+     "explain": "Arbeit → Urlaub."
+    },
+    {
+     "q": "Wir fahren ___ Mexiko.",
+     "answers": [
+      "nach"
+     ],
+     "explain": "Land ohne Artikel → nach."
+    },
+    {
+     "q": "Im August fahren wir ___ Meer.",
+     "answers": [
+      "ans"
+     ],
+     "explain": "an + das = ans."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "Ihre Traumreise?",
+      "Was",
+      "wäre"
+     ],
+     "answer": "Was wäre Ihre Traumreise?",
+     "alt": []
+    },
+    {
+     "words": [
+      "einen Traum.",
+      "Wir",
+      "uns",
+      "erfüllen"
+     ],
+     "answer": "Wir erfüllen uns einen Traum.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Urlaub gemacht?",
+      "Wann",
+      "Sie das letzte Mal",
+      "haben"
+     ],
+     "answer": "Wann haben Sie das letzte Mal Urlaub gemacht?",
+     "alt": []
+    },
+    {
+     "words": [
+      "mit dem Rucksack.",
+      "Ich",
+      "am liebsten",
+      "reise"
+     ],
+     "answer": "Ich reise am liebsten mit dem Rucksack.",
+     "alt": [
+      "Am liebsten reise ich mit dem Rucksack."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„aus dem Stegreif“",
+     "options": [
+      "spontan, ohne Vorbereitung",
+      "mit Plan",
+      "aus Erfahrung"
+     ],
+     "answer": 0,
+     "explain": "= improvisiert.",
+     "t": 107
+    },
+    {
+     "q": "„Teils, teils.“",
+     "options": [
+      "halb ja, halb nein",
+      "auf keinen Fall",
+      "ganz sicher"
+     ],
+     "answer": 0,
+     "explain": "= sowohl als auch.",
+     "t": 320
+    },
+    {
+     "q": "„Steht schon was an?“",
+     "options": [
+      "Ist schon etwas geplant?",
+      "Wartest du schon?",
+      "Bist du müde?"
+     ],
+     "answer": 0,
+     "explain": "anstehen = bevorstehen.",
+     "t": 274
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Traumreise",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was wäre Ihre Traumreise? Mit wem und wie würden Sie reisen? Wann haben Sie das letzte Mal Urlaub gemacht?",
+   "instruction_en": "Write 80–100 words about your dream trip.",
+   "items": [
+    {
+     "q": "Ziel – Art – mit wem – letzter Urlaub"
+    }
+   ],
+   "model": "Meine Traumreise wäre eine Rundreise durch Kanada. Am liebsten würde ich mit einem Wohnmobil fahren, von Vancouver bis zu den Rocky Mountains. Mich interessiert vor allem die Natur: die Seen, die Wälder und die Einsamkeit. Ich würde mit meiner Schwester reisen, weil wir beide gern wandern. Am Abend würden wir in kleinen Hütten übernachten und am Feuer sitzen. Das letzte Mal habe ich vor einem Jahr Urlaub gemacht, da war ich eine Woche an der Ostsee. Ich hoffe, dass ich mir meinen Traum in zwei Jahren erfüllen kann."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Interview: Traumurlaub. Fragen Sie drei Personen. / Interview about dream holidays.",
+  "prep": [
+   "Was wäre deine Traumreise?",
+   "Wann hast du das letzte Mal Urlaub gemacht?",
+   "Würdest du lieber alleine oder mit anderen reisen?"
+  ],
+  "starters": [
+   "Was wäre deine Traumreise?",
+   "Ich würde am liebsten …",
+   "Wann hast du das letzte Mal Urlaub gemacht?",
+   "Mit dem Rucksack oder lieber im Hotel?",
+   "Das klingt einmalig!"
+  ],
+  "checklist": [
+   "I used wäre / würde.",
+   "I used das letzte Mal / vor …",
+   "I used Urlaub and Reise correctly.",
+   "I asked follow-up questions."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was ___ deine Traumreise?",
+    "a": "wäre"
+   },
+   {
+    "q": "Urlaub oder Ferien für Schüler?",
+    "a": "Ferien"
+   },
+   {
+    "q": "Wann hast du das ___ Mal Urlaub gemacht? (last)",
+    "a": "letzte"
+   },
+   {
+    "q": "Was ist eine Rundreise?",
+    "a": "eine Reise zu mehreren Orten"
+   },
+   {
+    "q": "Was bedeutet „kündigen“ (Job)?",
+    "a": "den Job beenden"
+   },
+   {
+    "q": "Wir fahren ___ Italien.",
+    "a": "nach"
+   },
+   {
+    "q": "Was bedeutet „teils, teils“?",
+    "a": "halb ja, halb nein"
+   }
+  ],
+  "can_do": [
+   "I can describe my dream holiday.",
+   "I can talk about my last and next holiday.",
+   "I know Urlaub, Ferien, Reise.",
+   "I can express wishes with Konjunktiv II."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was wäre Ihre Traumreise? Beschreiben Sie sie.",
+   "Wann haben Sie das letzte Mal Urlaub gemacht? Wo?",
+   "Reisen Sie lieber mit dem Rucksack oder lieber komfortabel?",
+   "Wie viele Urlaubstage haben Sie im Jahr?"
+  ]
+ },
+ "culture_note": {
+  "title": "Urlaubsanspruch in Deutschland",
+  "text": "By law, employees in Germany are entitled to at least 20 working days of paid holiday per year (based on a five-day week); most collective agreements and contracts give 25 to 30 days. Many Germans use their holiday for one big trip abroad – Spain, Italy, Turkey and Austria are classic destinations – and several shorter trips. School holidays (Ferien) are staggered by federal state so that not all families travel at the same time. Long-distance hiking (Fernwandern), camping and travelling with a motorhome (Wohnmobil) have become very popular, especially since the pandemic."
+ }
+}
