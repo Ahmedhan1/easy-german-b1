@@ -1,0 +1,1946 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 66,
+ "video_id": "mR_E_DKbX5Y",
+ "video_title": "What do you do here? | Easy German 30",
+ "duration_s": 380,
+ "title_de": "Was machen Sie hier?",
+ "title_en": "What do you do here?",
+ "hook": "Two pupils from Thuringia take over the microphone at the Christmas market in Münster: they meet shoppers from out of town, a maths class whose teacher spontaneously went to the market, Dutch visitors from a 'cheese town' – and they get lost on the way back.",
+ "study_time_min": 140,
+ "outcomes": [
+  {
+   "de": "Ich kann fragen und sagen, woher jemand kommt.",
+   "en": "I can ask and say where someone is from."
+  },
+  {
+   "de": "Ich kann Entfernungen in Kilometern und Zeit angeben.",
+   "en": "I can give distances in km and time."
+  },
+  {
+   "de": "Ich kann über einen Besuch auf dem Weihnachtsmarkt sprechen.",
+   "en": "I can talk about a visit to a Christmas market."
+  },
+  {
+   "de": "Ich kann sagen, dass ich mich verlaufen habe.",
+   "en": "I can say that I am lost."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Herkunft erfragen",
+   "Entfernungen angeben",
+   "Smalltalk auf dem Markt"
+  ],
+  "wortschatz": [
+   "Orte und Wege",
+   "Schule und Studium",
+   "Weihnachten und Religion"
+  ],
+  "grammatik": [
+   "Herkunft und Entfernung",
+   "sich verlaufen",
+   "bis, in, seit"
+  ],
+  "aussprache": [
+   "Ortsnamen in Westfalen"
+  ],
+  "landeskunde": "Weihnachtsmärkte in Deutschland",
+  "film": "What do you do here?"
+ },
+ "meet_episode": {
+  "intro": "An unusual episode: two school students from Thuringia, taking part in a media workshop in Münster, interview people at the Christmas market on a rainy day.",
+  "speakers": [],
+  "format": "Street interviews by pupils; very repetitive introductions.",
+  "before_watch": [
+   "Where are you from? How far is it from here?",
+   "Have you ever been to a Christmas market?",
+   "Have you ever got lost in a city?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Who does the interviews?",
+     "options": [
+      "Two pupils from Thuringia",
+      "A TV journalist",
+      "A teacher"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where are most people?",
+     "options": [
+      "At the Christmas market",
+      "At the university",
+      "At the station"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where do most people come from?",
+     "options": [
+      "From out of town",
+      "All from Münster",
+      "From Berlin"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why are the pupils from Recklinghausen in Münster?",
+     "options": [
+      "Their teacher spontaneously took them to the market",
+      "For a football match",
+      "To visit family"
+     ],
+     "answer": 0,
+     "t": 138
+    },
+    {
+     "q": "What does Person 7 study?",
+     "options": [
+      "Sport and religion",
+      "Maths",
+      "Law"
+     ],
+     "answer": 0,
+     "t": 202
+    },
+    {
+     "q": "What did the Dutch visitors do with their presents?",
+     "options": [
+      "Left them in the shop to collect tomorrow",
+      "Sent them home",
+      "Lost them"
+     ],
+     "answer": 0,
+     "t": 253
+    },
+    {
+     "q": "Is Person 10 Catholic or Protestant?",
+     "options": [
+      "Protestant",
+      "Catholic",
+      "Neither"
+     ],
+     "answer": 0,
+     "t": 334
+    },
+    {
+     "q": "Who showed the pupils the way back?",
+     "options": [
+      "A knight in armour",
+      "A police officer",
+      "A taxi driver"
+     ],
+     "answer": 0,
+     "t": 353
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Hallo, Leute! Kamerafrau Chantal und ich kommen aus Thüringen, und wir sind hier in Münster am Schillergymnasium und machen einen Medienworkshop. Und wir gehen jetzt auf die Straße und wollen Leute kennenlernen. Es regnet zwar, aber wir hoffen, wir treffen trotzdem ein paar Leute.",
+   "flag": "unclear",
+   "note": "ASR: 'Kameramann Chantal … mit the global experience'; workshop organiser name omitted"
+  },
+  {
+   "id": "s002",
+   "t": 19,
+   "speaker": "Interview",
+   "text": "Was machen Sie denn hier? Arbeiten Sie hier, wohnen Sie hier? Wo kommen Sie her?"
+  },
+  {
+   "id": "s003",
+   "t": 26,
+   "speaker": "Person 1",
+   "text": "Aus Warendorf.",
+   "flag": "unclear",
+   "note": "ASR: 'warnhof' – probably Warendorf, about 25 km from Münster"
+  },
+  {
+   "id": "s004",
+   "t": 27,
+   "speaker": "Interview",
+   "text": "Das liegt wo?"
+  },
+  {
+   "id": "s005",
+   "t": 27,
+   "speaker": "Person 1",
+   "text": "20 Kilometer von hier."
+  },
+  {
+   "id": "s006",
+   "t": 29,
+   "speaker": "Interview",
+   "text": "Ach so, dann ist es ja gar nicht so weit weg. Und haben Sie heute noch was vor?"
+  },
+  {
+   "id": "s007",
+   "t": 34,
+   "speaker": "Person 1",
+   "text": "Nichts Besonderes."
+  },
+  {
+   "id": "s008",
+   "t": 35,
+   "speaker": "Interview",
+   "text": "Also machen Sie frei. Schön! Dann viel Spaß noch und danke schön!"
+  },
+  {
+   "id": "s009",
+   "t": 39,
+   "speaker": "Interview",
+   "text": "Sie kommen auch nicht aus Münster? Wo kommen Sie denn her? Das liegt wo?"
+  },
+  {
+   "id": "s010",
+   "t": 45,
+   "speaker": "Person 2",
+   "text": "Zwischen Münster und Dortmund.",
+   "flag": "unclear",
+   "note": "Place name unclear"
+  },
+  {
+   "id": "s011",
+   "t": 46,
+   "speaker": "Interview",
+   "text": "Ach so. Und Sie sind hier zu Besuch oder zum Einkaufen? Das ist schön. Viel Spaß noch!"
+  },
+  {
+   "id": "s012",
+   "t": 54,
+   "speaker": "Interview",
+   "text": "Hallo! Wir sind von außerhalb, aber wir vertreten das Schillergymnasium und wollen die Leute ein bisschen kennenlernen. Kommst du aus Münster?"
+  },
+  {
+   "id": "s013",
+   "t": 61,
+   "speaker": "Person 3",
+   "text": "Nein, ich komme aus Dortmund."
+  },
+  {
+   "id": "s014",
+   "t": 62,
+   "speaker": "Interview",
+   "text": "Aus Dortmund! Was machst du dann hier?"
+  },
+  {
+   "id": "s015",
+   "t": 64,
+   "speaker": "Person 3",
+   "text": "Wir wollten einfach Weihnachten mal ein bisschen feiern, und deswegen sind wir mit Freunden hier.",
+   "flag": "unclear",
+   "note": "ASR: 'wir wollten einfach weihnachtsm mal ein bisschen feiern'"
+  },
+  {
+   "id": "s016",
+   "t": 69,
+   "speaker": "Interview",
+   "text": "Und wie lange bleibt ihr hier?"
+  },
+  {
+   "id": "s017",
+   "t": 71,
+   "speaker": "Person 3",
+   "text": "Bis halb fünf."
+  },
+  {
+   "id": "s018",
+   "t": 72,
+   "speaker": "Interview",
+   "text": "Und dann fahrt ihr wieder nach Hause?"
+  },
+  {
+   "id": "s019",
+   "t": 74,
+   "speaker": "Person 3",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s020",
+   "t": 75,
+   "speaker": "Interview",
+   "text": "Und gefällt euch Münster?"
+  },
+  {
+   "id": "s021",
+   "t": 78,
+   "speaker": "Person 3",
+   "text": "Ja, geht einigermaßen. Bei uns in Dortmund gibt es eine große Galerie, ein Einkaufszentrum, das hat einfach alles. Und hier suchen wir jetzt einfach, was wir machen sollen, weil uns langweilig ist.",
+   "flag": "unclear",
+   "note": "ASR: 'tiergalerie … das hat einfach alles Saturn alles Alf einfach reingeschmissen'; shop names omitted"
+  },
+  {
+   "id": "s022",
+   "t": 90,
+   "speaker": "Interview",
+   "text": "Ach so, dann kommen wir ja ganz gelegen."
+  },
+  {
+   "id": "s023",
+   "t": 92,
+   "speaker": "Person 3",
+   "text": "Ja, genau."
+  },
+  {
+   "id": "s024",
+   "t": 101,
+   "speaker": "Interview",
+   "text": "Kommen Sie aus Münster?"
+  },
+  {
+   "id": "s025",
+   "t": 102,
+   "speaker": "Person 4",
+   "text": "Nein, aber ich bin öfters hier."
+  },
+  {
+   "id": "s026",
+   "t": 104,
+   "speaker": "Interview",
+   "text": "Ach so, und Sie gehen hier shoppen?"
+  },
+  {
+   "id": "s027",
+   "t": 107,
+   "speaker": "Person 4",
+   "text": "Ja, weil da, wo ich jetzt herkomme, das ist jetzt nicht so groß wie Münster, und da kann man nicht so gut shoppen.",
+   "flag": "unclear",
+   "note": "Place name unclear ('alten Berge')"
+  },
+  {
+   "id": "s028",
+   "t": 114,
+   "speaker": "Interview",
+   "text": "Und es gefällt Ihnen hier in Münster?"
+  },
+  {
+   "id": "s029",
+   "t": 117,
+   "speaker": "Person 4",
+   "text": "Ja, ja, gefällt mir gut."
+  },
+  {
+   "id": "s030",
+   "t": 126,
+   "speaker": "Interview",
+   "text": "Du kommst nicht aus Münster?"
+  },
+  {
+   "id": "s031",
+   "t": 128,
+   "speaker": "Person 5",
+   "text": "Nein, aus Recklinghausen."
+  },
+  {
+   "id": "s032",
+   "t": 129,
+   "speaker": "Interview",
+   "text": "Das liegt wo?"
+  },
+  {
+   "id": "s033",
+   "t": 132,
+   "speaker": "Person 5",
+   "text": "Eine Dreiviertelstunde von hier mit dem Zug entfernt."
+  },
+  {
+   "id": "s034",
+   "t": 134,
+   "speaker": "Interview",
+   "text": "Ach so, was macht ihr dann hier?"
+  },
+  {
+   "id": "s035",
+   "t": 138,
+   "speaker": "Person 5",
+   "text": "Exkursion. Beziehungsweise: Eigentlich, offiziell sind wir auf einer Mathevorlesung mit dem Mathe-LK. Unser Lehrer hat einfach spontan gesagt: Kommt, wir gehen auf den Weihnachtsmarkt!"
+  },
+  {
+   "id": "s036",
+   "t": 151,
+   "speaker": "Interview",
+   "text": "Und euer Lehrer, der geht jetzt irgendwo trinken, oder?"
+  },
+  {
+   "id": "s037",
+   "t": 154,
+   "speaker": "Person 5",
+   "text": "Wahrscheinlich. Keine Ahnung, wo der ist."
+  },
+  {
+   "id": "s038",
+   "t": 156,
+   "speaker": "Interview",
+   "text": "Und was macht ihr dann heute noch so?"
+  },
+  {
+   "id": "s039",
+   "t": 160,
+   "speaker": "Person 5",
+   "text": "In einer Stunde geht's schon wieder zurück, und bis dahin sind wir jetzt noch auf der Suche nach diversen Läden und schauen uns die Stadt an."
+  },
+  {
+   "id": "s040",
+   "t": 166,
+   "speaker": "Interview",
+   "text": "Das ist schön. Dann viel Spaß noch und danke schön!"
+  },
+  {
+   "id": "s041",
+   "t": 181,
+   "speaker": "Interview",
+   "text": "Sie heißen wie?"
+  },
+  {
+   "id": "s042",
+   "t": 182,
+   "speaker": "Person 6",
+   "text": "Felix."
+  },
+  {
+   "id": "s043",
+   "t": 182,
+   "speaker": "Interview",
+   "text": "Felix. Und wohnen Sie in Münster?"
+  },
+  {
+   "id": "s044",
+   "t": 184,
+   "speaker": "Person 6",
+   "text": "Ja."
+  },
+  {
+   "id": "s045",
+   "t": 185,
+   "speaker": "Interview",
+   "text": "Und Sie sind hier auf dem Weihnachtsmarkt. Gefällt Ihnen das hier?"
+  },
+  {
+   "id": "s046",
+   "t": 188,
+   "speaker": "Person 6",
+   "text": "Das ist super."
+  },
+  {
+   "id": "s047",
+   "t": 190,
+   "speaker": "Person 6",
+   "text": "Das ist mein Bruder, der nicht weiß, wie alt ich bin.",
+   "flag": "unclear",
+   "note": "Exchange about age partly unclear"
+  },
+  {
+   "id": "s048",
+   "t": 195,
+   "speaker": "Interview",
+   "text": "Das ist aber schlecht. Arbeiten Sie hier, oder gehen Sie noch zur Schule?"
+  },
+  {
+   "id": "s049",
+   "t": 200,
+   "speaker": "Person 7",
+   "text": "Ich studiere hier."
+  },
+  {
+   "id": "s050",
+   "t": 201,
+   "speaker": "Interview",
+   "text": "Was studieren Sie denn?"
+  },
+  {
+   "id": "s051",
+   "t": 202,
+   "speaker": "Person 7",
+   "text": "Sport und Religion."
+  },
+  {
+   "id": "s052",
+   "t": 203,
+   "speaker": "Interview",
+   "text": "Und das wollen Sie dann auf Lehramt? Das ist schön. Okay, danke schön!",
+   "flag": "unclear",
+   "note": "ASR: 'und das wollen sie dann auf leer'"
+  },
+  {
+   "id": "s053",
+   "t": 207,
+   "speaker": "Interview",
+   "text": "Und Sie kommen aus Holland, haben Sie gesagt?"
+  },
+  {
+   "id": "s054",
+   "t": 216,
+   "speaker": "Person 8",
+   "text": "Ja, stimmt."
+  },
+  {
+   "id": "s055",
+   "t": 217,
+   "speaker": "Interview",
+   "text": "Wo genau aus Holland?"
+  },
+  {
+   "id": "s056",
+   "t": 219,
+   "speaker": "Person 8",
+   "text": "In der Mitte. Woerden. Das ist eine Käsestadt, zwischen Utrecht und Den Haag, im Zentrum von Holland.",
+   "flag": "unclear",
+   "note": "ASR: 'wurden wurden ist eine käestadt'"
+  },
+  {
+   "id": "s057",
+   "t": 228,
+   "speaker": "Interview",
+   "text": "Ach so. Und was machen Sie dann hier in Deutschland?"
+  },
+  {
+   "id": "s058",
+   "t": 235,
+   "speaker": "Person 8",
+   "text": "Wir besuchen den Weihnachtsmarkt hier in Münster. Es ist sehr gemütlich, es ist schön, und die Leute sind nett. Sehr nett."
+  },
+  {
+   "id": "s059",
+   "t": 249,
+   "speaker": "Interview",
+   "text": "Und haben Sie auch schon Weihnachtsgeschenke gekauft?"
+  },
+  {
+   "id": "s060",
+   "t": 253,
+   "speaker": "Person 8",
+   "text": "Ja, wir haben zwei Dinge gekauft, aber die haben wir im Laden liegen lassen. Sonst müssten wir mit all den Dingen herumlaufen."
+  },
+  {
+   "id": "s061",
+   "t": 261,
+   "speaker": "Interview",
+   "text": "Also, Sie holen sie noch ab?"
+  },
+  {
+   "id": "s062",
+   "t": 263,
+   "speaker": "Person 8",
+   "text": "Ja. Wir übernachten hier und holen die Dinge morgen ab."
+  },
+  {
+   "id": "s063",
+   "t": 268,
+   "speaker": "Interview",
+   "text": "Ah, okay. Wo übernachten Sie denn?"
+  },
+  {
+   "id": "s064",
+   "t": 271,
+   "speaker": "Person 8",
+   "text": "In einem Hotel in der Stadt."
+  },
+  {
+   "id": "s065",
+   "t": 273,
+   "speaker": "Interview",
+   "text": "Und fahren Sie dann wieder nach Hause zu Weihnachten?"
+  },
+  {
+   "id": "s066",
+   "t": 276,
+   "speaker": "Person 8",
+   "text": "Morgen fahren wir zurück."
+  },
+  {
+   "id": "s067",
+   "t": 278,
+   "speaker": "Interview",
+   "text": "Okay, schön. Dann wünsche ich noch viel Spaß und danke schön!"
+  },
+  {
+   "id": "s068",
+   "t": 284,
+   "speaker": "Interview",
+   "text": "Wir haben in der Zwischenzeit viele nette Leute getroffen und sind jetzt wieder zurückgegangen zu dem Glühweinstand von vorhin, um mit Felix und seinem netten Bruder zu reden. Allerdings sind die nicht mehr da. Jetzt stehen da drei Frauen, und jetzt wollen wir mit denen reden."
+  },
+  {
+   "id": "s069",
+   "t": 302,
+   "speaker": "Interview",
+   "text": "Ich wollte Sie fragen, wie Sie heißen, zu allererst."
+  },
+  {
+   "id": "s070",
+   "t": 305,
+   "speaker": "Person 9",
+   "text": "Ich bin Amelie.",
+   "flag": "unclear",
+   "note": "Surname unclear"
+  },
+  {
+   "id": "s071",
+   "t": 307,
+   "speaker": "Interview",
+   "text": "Okay. Also Sie haben diesen Glühweinstand, und das ist Ihrer?"
+  },
+  {
+   "id": "s072",
+   "t": 311,
+   "speaker": "Person 9",
+   "text": "Kaffee."
+  },
+  {
+   "id": "s073",
+   "t": 312,
+   "speaker": "Interview",
+   "text": "Ach so, und Sie arbeiten, und Sie bekommen da Geld. Das ist schön."
+  },
+  {
+   "id": "s074",
+   "t": 317,
+   "speaker": "Interview",
+   "text": "Feiern Sie Weihnachten mit der Familie zusammen?"
+  },
+  {
+   "id": "s075",
+   "t": 320,
+   "speaker": "Person 9",
+   "text": "Ja."
+  },
+  {
+   "id": "s076",
+   "t": 321,
+   "speaker": "Interview",
+   "text": "Sie sind aber nicht verwandt, oder?"
+  },
+  {
+   "id": "s077",
+   "t": 324,
+   "speaker": "Person 9",
+   "text": "Nein."
+  },
+  {
+   "id": "s078",
+   "t": 324,
+   "speaker": "Interview",
+   "text": "Und gehen Sie in die Kirche? Also, sind Sie gläubig?"
+  },
+  {
+   "id": "s079",
+   "t": 327,
+   "speaker": "Person 10",
+   "text": "Ja, an Weihnachten gehen wir meistens schon zur Kirche."
+  },
+  {
+   "id": "s080",
+   "t": 331,
+   "speaker": "Interview",
+   "text": "Also sind Sie katholisch, wie die meisten hier, oder evangelisch?"
+  },
+  {
+   "id": "s081",
+   "t": 334,
+   "speaker": "Person 10",
+   "text": "Evangelisch."
+  },
+  {
+   "id": "s082",
+   "t": 336,
+   "speaker": "Interview",
+   "text": "Kommen Sie aus Münster?"
+  },
+  {
+   "id": "s083",
+   "t": 338,
+   "speaker": "Person 10",
+   "text": "Also ich wohne in der Nähe von Münster, in Telgte, aber ich komme aus Berlin."
+  },
+  {
+   "id": "s084",
+   "t": 342,
+   "speaker": "Interview",
+   "text": "Aus Berlin! Das ist cool."
+  },
+  {
+   "id": "s085",
+   "t": 344,
+   "speaker": "Interview",
+   "text": "Wir haben uns jetzt verlaufen. Wir wissen nicht, wo wir hinmüssen, aber wir wissen, dass wir genau in die Richtung müssen. Also gehen wir da jetzt lang."
+  },
+  {
+   "id": "s086",
+   "t": 353,
+   "speaker": "Interview",
+   "text": "Da vorne ist ein Ritter in so einer Rüstung, der uns den Weg gezeigt hat, und wir sind wieder da. Denn da vorne ist der Spielplatz, und dann müssen wir noch um die Ecke, und dann sind wir wieder da. Also, wir haben es geschafft!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Episode made by two pupils from Thuringia during a school media workshop in Münster, at the Christmas market. Repeated introductions shortened; captions are auto-generated.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "medienworshop mit the global experience",
+   "edited": "Medienworkshop",
+   "reason": "ASR; organiser name omitted",
+   "confidence": "medium"
+  },
+  {
+   "t": 51,
+   "asr": "wir sind von außerhalb aber wir vertreten das schülergymnasium und wollen die Leute ein bisschen kennenlernen (repeated 6 times)",
+   "edited": "(kept once or twice)",
+   "reason": "Repetition shortened",
+   "confidence": "high"
+  },
+  {
+   "t": 84,
+   "asr": "Saturn alles Alf einfach reingeschmissen",
+   "edited": "(omitted)",
+   "reason": "Shop names and unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 129,
+   "asr": "dreivierel Stunde",
+   "edited": "Dreiviertelstunde",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 223,
+   "asr": "käestadt und ist schwizen",
+   "edited": "Käsestadt, zwischen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 253,
+   "asr": "wir habe zwei Dinger gekauft",
+   "edited": "wir haben zwei Dinge gekauft",
+   "reason": "Non-native speaker; lightly smoothed",
+   "confidence": "medium"
+  },
+  {
+   "t": 341,
+   "asr": "telchte",
+   "edited": "Telgte",
+   "reason": "ASR; town near Münster",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Workshop",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Workshops",
+   "en": "workshop",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "und machen einen Medienworkshop",
+    "t": 0
+   },
+   "example_new": "Am Wochenende gibt es einen Fotoworkshop."
+  },
+  {
+   "id": "v02",
+   "de": "es regnet zwar, aber …",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "it is raining, but …",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Es regnet zwar, aber wir hoffen, wir treffen trotzdem ein paar Leute.",
+    "t": 0
+   },
+   "example_new": "Das Hotel ist zwar teuer, aber sehr schön.",
+   "note": "zwar … aber = Einschränkung"
+  },
+  {
+   "id": "v03",
+   "de": "liegen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to be situated",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "Das liegt wo?",
+    "t": 27
+   },
+   "example_new": "Münster liegt in Nordrhein-Westfalen.",
+   "forms": "liegt – hat gelegen"
+  },
+  {
+   "id": "v04",
+   "de": "frei machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take time off",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Also machen Sie frei.",
+    "t": 35
+   },
+   "example_new": "Morgen mache ich frei.",
+   "note": "frei haben, freinehmen"
+  },
+  {
+   "id": "v05",
+   "de": "von außerhalb",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "from out of town",
+   "level": "expression",
+   "group": "Orte",
+   "example_video": {
+    "text": "Wir sind von außerhalb",
+    "t": 54
+   },
+   "example_new": "Viele Kunden kommen von außerhalb."
+  },
+  {
+   "id": "v06",
+   "de": "vertreten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to represent",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "aber wir vertreten das Schillergymnasium",
+    "t": 54
+   },
+   "example_new": "Sie vertritt die Firma auf der Messe.",
+   "forms": "vertritt – hat vertreten"
+  },
+  {
+   "id": "v07",
+   "de": "einigermaßen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "reasonably, more or less",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ja, geht einigermaßen.",
+    "t": 78
+   },
+   "example_new": "Mir geht's einigermaßen gut."
+  },
+  {
+   "id": "v08",
+   "de": "Einkaufszentrum",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Einkaufszentren",
+   "en": "shopping centre, mall",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "ein Einkaufszentrum, das hat einfach alles",
+    "t": 78
+   },
+   "example_new": "Das Einkaufszentrum hat 100 Geschäfte."
+  },
+  {
+   "id": "v09",
+   "de": "langweilig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "boring",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "weil uns langweilig ist",
+    "t": 78
+   },
+   "example_new": "Mir ist langweilig.",
+   "note": "mir ist langweilig = I'm bored"
+  },
+  {
+   "id": "v10",
+   "de": "gelegen kommen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to come at the right time",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "dann kommen wir ja ganz gelegen",
+    "t": 90
+   },
+   "example_new": "Dein Anruf kommt mir gerade gelegen."
+  },
+  {
+   "id": "v11",
+   "de": "öfters",
+   "pos": "Adv. (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "quite often",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Nein, aber ich bin öfters hier.",
+    "t": 102
+   },
+   "example_new": "Wir gehen öfters ins Kino.",
+   "note": "standard: öfter"
+  },
+  {
+   "id": "v12",
+   "de": "Dreiviertelstunde",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Dreiviertelstunden",
+   "en": "three quarters of an hour",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Eine Dreiviertelstunde von hier mit dem Zug entfernt.",
+    "t": 132
+   },
+   "example_new": "Ich warte schon eine Dreiviertelstunde."
+  },
+  {
+   "id": "v13",
+   "de": "entfernt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "away, distant",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "mit dem Zug entfernt",
+    "t": 132
+   },
+   "example_new": "Das Dorf ist 20 Kilometer entfernt.",
+   "note": "die Entfernung"
+  },
+  {
+   "id": "v14",
+   "de": "Exkursion",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Exkursionen",
+   "en": "field trip, excursion",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Exkursion.",
+    "t": 138
+   },
+   "example_new": "Die Klasse macht eine Exkursion ins Museum."
+  },
+  {
+   "id": "v15",
+   "de": "Vorlesung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Vorlesungen",
+   "en": "lecture",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Eigentlich, offiziell sind wir auf einer Mathevorlesung",
+    "t": 138
+   },
+   "example_new": "Die Vorlesung beginnt um zehn."
+  },
+  {
+   "id": "v16",
+   "de": "spontan",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "spontaneous(ly)",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Unser Lehrer hat einfach spontan gesagt",
+    "t": 138
+   },
+   "example_new": "Wir sind spontan ans Meer gefahren."
+  },
+  {
+   "id": "v17",
+   "de": "auf der Suche nach",
+   "pos": "Ausdruck + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "looking for",
+   "level": "expression",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "auf der Suche nach diversen Läden",
+    "t": 160
+   },
+   "example_new": "Ich bin auf der Suche nach einer Wohnung."
+  },
+  {
+   "id": "v18",
+   "de": "Lehramt",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "teaching (degree)",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Und das wollen Sie dann auf Lehramt?",
+    "t": 203
+   },
+   "example_new": "Sie studiert Lehramt für Grundschulen."
+  },
+  {
+   "id": "v19",
+   "de": "gemütlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "cosy",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Es ist sehr gemütlich",
+    "t": 235
+   },
+   "example_new": "Das Café ist richtig gemütlich.",
+   "note": "die Gemütlichkeit (chapter 62)"
+  },
+  {
+   "id": "v20",
+   "de": "liegen lassen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to leave (behind)",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "aber die haben wir im Laden liegen lassen",
+    "t": 253
+   },
+   "example_new": "Ich habe meinen Schirm im Bus liegen lassen.",
+   "forms": "lässt liegen – hat liegen lassen"
+  },
+  {
+   "id": "v21",
+   "de": "abholen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to pick up, to collect",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "Also, Sie holen sie noch ab?",
+    "t": 261
+   },
+   "example_new": "Ich hole dich um acht am Bahnhof ab.",
+   "forms": "holt ab – hat abgeholt"
+  },
+  {
+   "id": "v22",
+   "de": "übernachten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to stay the night",
+   "level": "core",
+   "group": "Reisen",
+   "example_video": {
+    "text": "Wir übernachten hier",
+    "t": 263
+   },
+   "example_new": "Wir übernachten in einer Jugendherberge.",
+   "forms": "übernachtet – hat übernachtet",
+   "note": "die Übernachtung"
+  },
+  {
+   "id": "v23",
+   "de": "Glühweinstand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Glühweinstände",
+   "en": "mulled-wine stall",
+   "level": "core",
+   "group": "Weihnachten",
+   "example_video": {
+    "text": "zu dem Glühweinstand von vorhin",
+    "t": 284
+   },
+   "example_new": "Wir treffen uns am Glühweinstand.",
+   "note": "der Glühwein"
+  },
+  {
+   "id": "v24",
+   "de": "verwandt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "related (family)",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "Sie sind aber nicht verwandt, oder?",
+    "t": 321
+   },
+   "example_new": "Wir sind nicht miteinander verwandt.",
+   "note": "die Verwandten"
+  },
+  {
+   "id": "v25",
+   "de": "gläubig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "religious, believing",
+   "level": "core",
+   "group": "Religion",
+   "example_video": {
+    "text": "Also, sind Sie gläubig?",
+    "t": 324
+   },
+   "example_new": "Meine Oma ist sehr gläubig.",
+   "note": "der Glaube"
+  },
+  {
+   "id": "v26",
+   "de": "katholisch / evangelisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "Catholic / Protestant",
+   "level": "core",
+   "group": "Religion",
+   "example_video": {
+    "text": "Also sind Sie katholisch, wie die meisten hier, oder evangelisch?",
+    "t": 331
+   },
+   "example_new": "Münster ist eher katholisch."
+  },
+  {
+   "id": "v27",
+   "de": "sich verlaufen",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to get lost (on foot)",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "Wir haben uns jetzt verlaufen.",
+    "t": 344
+   },
+   "example_new": "Ohne Karte verlaufe ich mich immer.",
+   "forms": "verläuft sich – hat sich verlaufen",
+   "note": "mit dem Auto: sich verfahren"
+  },
+  {
+   "id": "v28",
+   "de": "es schaffen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make it, to manage",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Also, wir haben es geschafft!",
+    "t": 353
+   },
+   "example_new": "Wir haben es geschafft – wir sind da!"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was machen Sie hier?",
+  "groups": [
+   {
+    "label": "Orte und Wege",
+    "items": [
+     "liegen",
+     "von außerhalb",
+     "entfernt",
+     "die Dreiviertelstunde",
+     "sich verlaufen",
+     "es schaffen",
+     "übernachten"
+    ]
+   },
+   {
+    "label": "Schule und Studium",
+    "items": [
+     "der Workshop",
+     "vertreten",
+     "die Exkursion",
+     "die Vorlesung",
+     "das Lehramt",
+     "spontan"
+    ]
+   },
+   {
+    "label": "Einkaufen und Weihnachten",
+    "items": [
+     "das Einkaufszentrum",
+     "auf der Suche nach",
+     "liegen lassen",
+     "abholen",
+     "der Glühweinstand",
+     "gemütlich"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "es regnet zwar, aber",
+     "frei machen",
+     "einigermaßen",
+     "langweilig",
+     "gelegen kommen",
+     "öfters",
+     "verwandt",
+     "gläubig",
+     "katholisch / evangelisch"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Herkunft und Entfernung angeben",
+   "title_en": "Saying where you are from and how far away it is",
+   "level_note": null,
+   "explanation": "Questions: Wo kommen Sie her? / Woher kommst du? – Ich komme aus Dortmund. Das liegt wo? / Wo liegt das? – Das liegt zwischen Münster und Dortmund / in der Nähe von Münster / 20 Kilometer von hier. Distance in time: eine Dreiviertelstunde mit dem Zug (entfernt). Being an outsider: Wir sind von außerhalb. Note the prepositions: aus (origin), in (city), in der Nähe von, zwischen + Dativ, von hier.",
+   "table": {
+    "head": [
+     "Frage",
+     "Antwort",
+     "Präposition"
+    ],
+    "rows": [
+     [
+      "Wo kommen Sie her?",
+      "Aus Recklinghausen.",
+      "aus + Dat."
+     ],
+     [
+      "Wo liegt das?",
+      "Zwischen Münster und Dortmund.",
+      "zwischen + Dat."
+     ],
+     [
+      "Wo wohnen Sie?",
+      "In der Nähe von Münster, in Telgte.",
+      "in der Nähe von"
+     ],
+     [
+      "Wie weit ist das?",
+      "20 Kilometer / eine Stunde von hier.",
+      "von hier (entfernt)"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Wo kommen Sie denn her?",
+     "t": 39
+    },
+    {
+     "text": "Zwischen Münster und Dortmund.",
+     "t": 45
+    },
+    {
+     "text": "Also ich wohne in der Nähe von Münster, in Telgte, aber ich komme aus Berlin.",
+     "t": 338
+    }
+   ],
+   "examples_new": [
+    "Ich komme aus einem kleinen Dorf in der Nähe von Köln.",
+    "Das liegt zwischen Hamburg und Bremen.",
+    "Mein Büro ist zehn Minuten zu Fuß entfernt."
+   ],
+   "pitfall": "wohnen in (where you live now) vs. kommen aus (where you are from): Ich wohne in Telgte, aber ich komme aus Berlin.",
+   "quick_check": [
+    {
+     "q": "Ich komme ___ Dortmund.",
+     "a": "aus"
+    },
+    {
+     "q": "Das liegt ___ Münster und Dortmund.",
+     "a": "zwischen"
+    },
+    {
+     "q": "Ich wohne in der Nähe ___ Münster.",
+     "a": "von"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Reflexive Verben",
+   "title_en": "Review: sich verlaufen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause. Reflexive verbs from this chapter: sich verlaufen (on foot), sich verfahren (by car), sich freuen, sich ansehen.",
+   "table": {
+    "head": [
+     "Person",
+     "sich blamieren (Präsens)",
+     "Perfekt"
+    ],
+    "rows": [
+     [
+      "ich",
+      "ich blamiere mich",
+      "ich habe mich blamiert"
+     ],
+     [
+      "du",
+      "du blamierst dich",
+      "du hast dich blamiert"
+     ],
+     [
+      "er/sie/es",
+      "sie blamiert sich",
+      "sie hat sich blamiert"
+     ],
+     [
+      "wir",
+      "wir blamieren uns",
+      "wir haben uns blamiert"
+     ],
+     [
+      "ihr",
+      "ihr blamiert euch",
+      "ihr habt euch blamiert"
+     ],
+     [
+      "sie/Sie",
+      "sie blamieren sich",
+      "sie haben sich blamiert"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe mich in Münster verlaufen.",
+    "Hast du dich gut erholt?",
+    "Wir freuen uns auf den Weihnachtsmarkt."
+   ],
+   "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+   "quick_check": [
+    {
+     "q": "Ich habe ___ total blamiert.",
+     "a": "mich"
+    },
+    {
+     "q": "Habt ihr ___ schon eingelebt?",
+     "a": "euch"
+    },
+    {
+     "q": "Er fühlt ___ hier nicht wohl.",
+     "a": "sich"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wir haben uns jetzt verlaufen.",
+     "t": 344
+    }
+   ]
+  },
+  {
+   "title_de": "Zeitangaben: vorher, danach, seit, um, halb",
+   "title_en": "Review: bis, in, seit + time",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 13)",
+   "explanation": "Useful time expressions: um 18:30 Uhr (exact time), eine Viertelstunde vorher (before) / danach (after), seit + Dativ (since, for – still ongoing: seit einer Ewigkeit, seit zwei Jahren), vor + Dativ (ago: vor zwei Jahren). Informal clock times: halb sieben = 6:30; zwanzig nach vier = 4:20; Viertel vor acht = 7:45. bis (until), in (in … time), seit (since/for). Clock times: halb fünf = 4:30, Viertel nach / vor, eine Dreiviertelstunde = 45 minutes.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "um + Uhrzeit",
+      "at",
+      "Wir sind um 18:30 Uhr verabredet."
+     ],
+     [
+      "vorher / danach",
+      "before / after",
+      "Ich bin fünf Minuten vorher da."
+     ],
+     [
+      "seit + Dativ",
+      "for (still now)",
+      "Ich warte seit einer Ewigkeit."
+     ],
+     [
+      "vor + Dativ",
+      "ago",
+      "Ich habe ihn vor zwei Jahren gesehen."
+     ],
+     [
+      "halb / Viertel nach / vor",
+      "clock times",
+      "halb fünf = 4:30; zwanzig nach vier = 4:20"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wir bleiben bis Sonntag.",
+    "In zehn Minuten fährt der Zug.",
+    "Seit einer Dreiviertelstunde warte ich."
+   ],
+   "pitfall": "halb acht = 7:30, not 8:30! German counts towards the next hour.",
+   "quick_check": [
+    {
+     "q": "Ich wohne ___ fünf Jahren in Berlin. (still now)",
+     "a": "seit"
+    },
+    {
+     "q": "halb neun = ___ Uhr",
+     "a": "8:30"
+    },
+    {
+     "q": "Ich war ___ zwei Wochen in Wien. (ago)",
+     "a": "vor"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Bis halb fünf.",
+     "t": 71
+    },
+    {
+     "text": "In einer Stunde geht's schon wieder zurück",
+     "t": 160
+    },
+    {
+     "text": "Morgen fahren wir zurück.",
+     "t": 276
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Ortsnamen in Westfalen",
+  "explanation": "Many place names in Westphalia have unusual spellings: the e after a vowel can make it long, as in the Dutch tradition: Coesfeld [ˈkoːsfɛlt], Soest [zoːst]. Some names end in -dorf, -hausen, -heim, -feld. The stress is usually on the first part: RECK-ling-hau-sen, WA-ren-dorf, TELG-te.",
+  "items": [
+   {
+    "de": "Recklinghausen",
+    "note": "RECK-ling-hau-sen"
+   },
+   {
+    "de": "Warendorf",
+    "note": "WA-ren-dorf"
+   },
+   {
+    "de": "Telgte",
+    "note": "TELG-te"
+   },
+   {
+    "de": "Soest",
+    "note": "[zoːst] – long o"
+   }
+  ],
+  "task": "Sagen Sie: „Ich komme aus Recklinghausen. Das liegt eine Dreiviertelstunde von Münster entfernt.“"
+ },
+ "real_life": [
+  {
+   "title": "Auf dem Weihnachtsmarkt",
+   "context": "Smalltalk am Glühweinstand. / Small talk at a mulled-wine stall.",
+   "lines": [
+    {
+     "speaker": "Tom",
+     "text": "Sind Sie aus Münster?"
+    },
+    {
+     "speaker": "Frau Berg",
+     "text": "Nein, wir sind von außerhalb. Wir kommen aus Warendorf."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Wo liegt das denn?"
+    },
+    {
+     "speaker": "Frau Berg",
+     "text": "Etwa 25 Kilometer von hier, eine halbe Stunde mit dem Bus."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Und wie gefällt Ihnen der Markt?"
+    },
+    {
+     "speaker": "Frau Berg",
+     "text": "Sehr gemütlich! Nur unsere Geschenke haben wir im Laden liegen lassen. Die holen wir gleich ab."
+    }
+   ]
+  },
+  {
+   "title": "Verlaufen",
+   "context": "Eine Touristin fragt nach dem Weg. / A tourist asks the way.",
+   "lines": [
+    {
+     "speaker": "Touristin",
+     "text": "Entschuldigung, ich habe mich verlaufen. Wo ist der Dom?"
+    },
+    {
+     "speaker": "Passant",
+     "text": "Gehen Sie hier geradeaus, dann um die Ecke. Das ist fünf Minuten entfernt."
+    },
+    {
+     "speaker": "Touristin",
+     "text": "Vielen Dank! Das kommt mir sehr gelegen – ich habe nicht viel Zeit."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Exkursion",
+     "field trip"
+    ],
+    [
+     "die Vorlesung",
+     "lecture"
+    ],
+    [
+     "übernachten",
+     "to stay overnight"
+    ],
+    [
+     "abholen",
+     "to pick up"
+    ],
+    [
+     "verwandt",
+     "related"
+    ],
+    [
+     "gläubig",
+     "religious"
+    ],
+    [
+     "sich verlaufen",
+     "to get lost"
+    ],
+    [
+     "einigermaßen",
+     "reasonably"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Woher? Was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie weit ist Person 1 von zu Hause entfernt?",
+     "options": [
+      "20 Kilometer",
+      "200 Kilometer",
+      "2 Kilometer"
+     ],
+     "answer": 0,
+     "explain": "„20 Kilometer von hier.“",
+     "t": 27
+    },
+    {
+     "q": "Bis wann bleibt Person 3 in Münster?",
+     "options": [
+      "bis halb fünf",
+      "bis morgen",
+      "bis acht Uhr"
+     ],
+     "answer": 0,
+     "explain": "„Bis halb fünf.“",
+     "t": 71
+    },
+    {
+     "q": "Warum kauft Person 4 in Münster ein?",
+     "options": [
+      "Ihr Ort ist zu klein zum Shoppen.",
+      "Es ist billiger.",
+      "Sie arbeitet hier."
+     ],
+     "answer": 0,
+     "explain": "„… nicht so groß wie Münster …“",
+     "t": 107
+    },
+    {
+     "q": "Wo übernachten die Niederländer?",
+     "options": [
+      "in einem Hotel",
+      "bei Freunden",
+      "im Zelt"
+     ],
+     "answer": 0,
+     "explain": "„In einem Hotel in der Stadt.“",
+     "t": 271
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Schülerinnen kommen aus Thüringen.",
+     "answer": true,
+     "explain": "„… kommen aus Thüringen …“",
+     "t": 0
+    },
+    {
+     "q": "Recklinghausen liegt drei Stunden von Münster entfernt.",
+     "answer": false,
+     "explain": "„Eine Dreiviertelstunde …“",
+     "t": 132
+    },
+    {
+     "q": "Den Niederländern gefällt der Weihnachtsmarkt.",
+     "answer": true,
+     "explain": "„Es ist sehr gemütlich …“",
+     "t": 235
+    },
+    {
+     "q": "Person 10 kommt ursprünglich aus Münster.",
+     "answer": false,
+     "explain": "„… aber ich komme aus Berlin.“",
+     "t": 338
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Herkunft und Lage",
+   "instruction_de": "Ergänzen Sie aus, in, zwischen oder von.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich komme ___ Dortmund.",
+     "answers": [
+      "aus"
+     ],
+     "explain": "Herkunft: aus."
+    },
+    {
+     "q": "Das liegt ___ Münster und Dortmund.",
+     "answers": [
+      "zwischen"
+     ],
+     "explain": "zwischen + Dativ."
+    },
+    {
+     "q": "Ich wohne ___ Telgte.",
+     "answers": [
+      "in"
+     ],
+     "explain": "Wohnort: in."
+    },
+    {
+     "q": "Das ist 20 Kilometer ___ hier.",
+     "answers": [
+      "von"
+     ],
+     "explain": "von hier."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reflexivpronomen",
+   "instruction_de": "Ergänzen Sie uns, mich oder dich.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wir haben ___ verlaufen.",
+     "answers": [
+      "uns"
+     ],
+     "explain": "wir – uns."
+    },
+    {
+     "q": "Ich habe ___ in der Altstadt verlaufen.",
+     "answers": [
+      "mich"
+     ],
+     "explain": "ich – mich."
+    },
+    {
+     "q": "Hast du ___ verlaufen?",
+     "answers": [
+      "dich"
+     ],
+     "explain": "du – dich."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Zeit",
+   "instruction_de": "Ergänzen Sie bis, in oder seit.",
+   "instruction_en": "Fill in bis, in or seit.",
+   "items": [
+    {
+     "q": "Wir bleiben ___ halb fünf.",
+     "answers": [
+      "bis"
+     ],
+     "explain": "Endpunkt: bis."
+    },
+    {
+     "q": "___ einer Stunde geht's zurück.",
+     "answers": [
+      "In"
+     ],
+     "explain": "Zukunft: in."
+    },
+    {
+     "q": "Ich warte schon ___ einer Dreiviertelstunde.",
+     "answers": [
+      "seit"
+     ],
+     "explain": "seit + Dativ."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "her?",
+      "Wo",
+      "Sie",
+      "kommen"
+     ],
+     "answer": "Wo kommen Sie her?",
+     "alt": []
+    },
+    {
+     "words": [
+      "von außerhalb.",
+      "Wir",
+      "sind"
+     ],
+     "answer": "Wir sind von außerhalb.",
+     "alt": []
+    },
+    {
+     "words": [
+      "im Laden",
+      "Wir",
+      "liegen lassen.",
+      "die Geschenke",
+      "haben"
+     ],
+     "answer": "Wir haben die Geschenke im Laden liegen lassen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "verlaufen.",
+      "Wir",
+      "uns",
+      "haben"
+     ],
+     "answer": "Wir haben uns verlaufen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Dann kommen wir ja ganz gelegen.“",
+     "options": [
+      "Wir kommen zur richtigen Zeit.",
+      "Wir kommen zu spät.",
+      "Wir liegen im Bett."
+     ],
+     "answer": 0,
+     "explain": "gelegen kommen = passend sein.",
+     "t": 90
+    },
+    {
+     "q": "„Wir sind von außerhalb.“",
+     "options": [
+      "Wir kommen nicht aus dieser Stadt.",
+      "Wir sind draußen.",
+      "Wir sind Ausländer."
+     ],
+     "answer": 0,
+     "explain": "= von einem anderen Ort.",
+     "t": 54
+    },
+    {
+     "q": "„Geht einigermaßen.“",
+     "options": [
+      "Es ist okay, nicht super.",
+      "Es ist fantastisch.",
+      "Es ist ganz schlecht."
+     ],
+     "answer": 0,
+     "explain": "einigermaßen = ziemlich, mittelmäßig.",
+     "t": 78
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Ein Ausflug in die Stadt",
+   "instruction_de": "Schreiben Sie 80–100 Wörter über einen Ausflug in eine andere Stadt: Woher kommen Sie? Wie weit ist das? Was haben Sie gemacht?",
+   "instruction_en": "Write 80–100 words about a trip to another town.",
+   "items": [
+    {
+     "q": "Herkunft – Entfernung – Aktivitäten – Rückweg"
+    }
+   ],
+   "model": "Letzten Samstag bin ich mit zwei Freundinnen nach Münster gefahren. Wir wohnen in Telgte, das liegt nur etwa 15 Kilometer von Münster entfernt, eine halbe Stunde mit dem Bus. Zuerst waren wir auf dem Weihnachtsmarkt und haben Glühwein getrunken. Danach waren wir auf der Suche nach Geschenken für unsere Familien. Ich habe ein Buch gekauft, aber im Café liegen lassen! Zum Glück konnte ich es eine Stunde später abholen. Auf dem Rückweg haben wir uns in der Altstadt verlaufen, aber wir haben den Bus gerade noch geschafft."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Interview-Spiel: Sie sind Reporter auf einem Markt. Fragen Sie drei Personen, woher sie kommen und was sie hier machen. / Be a reporter.",
+  "prep": [
+   "Woher kommen Sie?",
+   "Wo liegt das? Wie weit ist das?",
+   "Was machen Sie heute hier?"
+  ],
+  "starters": [
+   "Wir sind von außerhalb und …",
+   "Wo kommen Sie her?",
+   "Das liegt wo?",
+   "Wie lange bleiben Sie?",
+   "Viel Spaß noch und danke schön!"
+  ],
+  "checklist": [
+   "I asked about origin and distance.",
+   "I used aus / in / zwischen / von.",
+   "I used bis / in / seit with time.",
+   "I said thank you and goodbye."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Ich komme ___ Berlin.",
+    "a": "aus"
+   },
+   {
+    "q": "Wie viele Minuten sind eine Dreiviertelstunde?",
+    "a": "45"
+   },
+   {
+    "q": "Wir haben ___ verlaufen.",
+    "a": "uns"
+   },
+   {
+    "q": "Was ist eine Vorlesung?",
+    "a": "ein Vortrag an der Uni"
+   },
+   {
+    "q": "Was bedeutet „verwandt“?",
+    "a": "zur gleichen Familie gehörend"
+   },
+   {
+    "q": "Partizip von „liegen lassen“?",
+    "a": "liegen lassen"
+   }
+  ],
+  "can_do": [
+   "I can ask where people are from.",
+   "I can give distances.",
+   "I can talk about a Christmas market visit.",
+   "I can say I'm lost."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Woher kommen Sie und wo liegt das?",
+   "Wie weit ist Ihre Arbeit oder Schule entfernt?",
+   "Waren Sie schon einmal auf einem Weihnachtsmarkt?",
+   "Haben Sie sich schon einmal verlaufen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Weihnachtsmärkte in Deutschland",
+  "text": "From the end of November until shortly before Christmas, almost every German town has a Christmas market (Weihnachtsmarkt). The oldest ones, in Dresden, Nuremberg and Frankfurt, go back to the 14th and 15th centuries. People meet after work at a mulled-wine stall (Glühweinstand), eat bratwurst, roasted almonds or potato pancakes and buy small presents. Many visitors come from out of town or from neighbouring countries – Dutch tourists are very common in Münster and other cities near the border. Münster even has several Christmas markets at once in its old town."
+ }
+}

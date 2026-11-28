@@ -4920,5 +4920,61 @@
    }
   ],
   "first_ep": 65
+ },
+ "ortsangaben_herkunft": {
+  "title_de": "Herkunft und Entfernung angeben",
+  "title_en": "Saying where you are from and how far away it is",
+  "level_note": null,
+  "explanation": "Questions: Wo kommen Sie her? / Woher kommst du? – Ich komme aus Dortmund. Das liegt wo? / Wo liegt das? – Das liegt zwischen Münster und Dortmund / in der Nähe von Münster / 20 Kilometer von hier. Distance in time: eine Dreiviertelstunde mit dem Zug (entfernt). Being an outsider: Wir sind von außerhalb. Note the prepositions: aus (origin), in (city), in der Nähe von, zwischen + Dativ, von hier.",
+  "table": {
+   "head": [
+    "Frage",
+    "Antwort",
+    "Präposition"
+   ],
+   "rows": [
+    [
+     "Wo kommen Sie her?",
+     "Aus Recklinghausen.",
+     "aus + Dat."
+    ],
+    [
+     "Wo liegt das?",
+     "Zwischen Münster und Dortmund.",
+     "zwischen + Dat."
+    ],
+    [
+     "Wo wohnen Sie?",
+     "In der Nähe von Münster, in Telgte.",
+     "in der Nähe von"
+    ],
+    [
+     "Wie weit ist das?",
+     "20 Kilometer / eine Stunde von hier.",
+     "von hier (entfernt)"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich komme aus einem kleinen Dorf in der Nähe von Köln.",
+   "Das liegt zwischen Hamburg und Bremen.",
+   "Mein Büro ist zehn Minuten zu Fuß entfernt."
+  ],
+  "pitfall": "wohnen in (where you live now) vs. kommen aus (where you are from): Ich wohne in Telgte, aber ich komme aus Berlin.",
+  "quick_check": [
+   {
+    "q": "Ich komme ___ Dortmund.",
+    "a": "aus"
+   },
+   {
+    "q": "Das liegt ___ Münster und Dortmund.",
+    "a": "zwischen"
+   },
+   {
+    "q": "Ich wohne in der Nähe ___ Münster.",
+    "a": "von"
+   }
+  ],
+  "first_ep": 66
  }
 }
