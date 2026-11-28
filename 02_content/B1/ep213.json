@@ -728,9 +728,7 @@
     "text": "Dann kommt man ins Gespräch.",
     "t": 39
    },
-   "example_new": "Im Kurs bin ich mit ihr ins Gespräch gekommen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "example_new": "Im Kurs bin ich mit ihr ins Gespräch gekommen."
   },
   {
    "id": "v05",
@@ -823,9 +821,7 @@
     "text": "die man mit jemandem gewechselt hat",
     "t": 190
    },
-   "example_new": "Wir haben nur ein paar Worte gewechselt.",
-   "icon": "exchange",
-   "icon_auto": true
+   "example_new": "Wir haben nur ein paar Worte gewechselt."
   },
   {
    "id": "v11",
@@ -840,9 +836,7 @@
     "text": "Als Urlaubserinnerung?",
     "t": 256
    },
-   "example_new": "Das Foto ist eine schöne Urlaubserinnerung.",
-   "icon": "train",
-   "icon_auto": true
+   "example_new": "Das Foto ist eine schöne Urlaubserinnerung."
   },
   {
    "id": "v12",
@@ -857,9 +851,7 @@
     "text": "Hättest du was dagegen",
     "t": 298
    },
-   "example_new": "Hast du was dagegen, wenn ich das Fenster öffne?",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "example_new": "Hast du was dagegen, wenn ich das Fenster öffne?"
   },
   {
    "id": "v13",
@@ -875,9 +867,7 @@
     "t": 332
    },
    "example_new": "Mir ist aufgefallen, dass du neue Schuhe hast.",
-   "forms": "fällt auf – ist aufgefallen",
-   "icon": "eye",
-   "icon_auto": true
+   "forms": "fällt auf – ist aufgefallen"
   },
   {
    "id": "v14",
@@ -938,9 +928,7 @@
     "text": "eine andere Ausgangslage",
     "t": 379
    },
-   "example_new": "Die Ausgangslage ist schwierig.",
-   "icon": "point",
-   "icon_auto": true
+   "example_new": "Die Ausgangslage ist schwierig."
   },
   {
    "id": "v18",
@@ -956,9 +944,7 @@
     "t": 444
    },
    "example_new": "Störe ich?",
-   "forms": "stört – hat gestört",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "forms": "stört – hat gestört"
   },
   {
    "id": "v19",
@@ -973,9 +959,7 @@
     "text": "bin später auch noch verabredet",
     "t": 503
    },
-   "example_new": "Heute Abend bin ich mit Lisa verabredet.",
-   "icon": "equal",
-   "icon_auto": true
+   "example_new": "Heute Abend bin ich mit Lisa verabredet."
   },
   {
    "id": "v20",
@@ -991,9 +975,7 @@
     "t": 552
    },
    "example_new": "Wir bummeln durch die Altstadt.",
-   "forms": "bummelt – ist gebummelt",
-   "icon": "palette",
-   "icon_auto": true
+   "forms": "bummelt – ist gebummelt"
   },
   {
    "id": "v21",
@@ -1009,9 +991,7 @@
     "t": 569
    },
    "example_new": "Ich sortiere alte Kleidung aus.",
-   "forms": "sortiert aus – hat aussortiert",
-   "icon": "home",
-   "icon_auto": true
+   "forms": "sortiert aus – hat aussortiert"
   },
   {
    "id": "v22",
@@ -1056,97 +1036,84 @@
      "quatschen",
      "vorstellen",
      "Worte wechseln"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Organisation",
     "items": [
      "zusammenstellen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Charakter",
     "items": [
      "wortkarg",
      "sympathisch"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Tiere",
     "items": [
      "füttern"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Gastronomie",
     "items": [
      "der Tresen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Reisen",
     "items": [
      "die Urlaubserinnerung"
-    ],
-    "icon": "train"
+    ]
    },
    {
     "label": "Höflichkeit",
     "items": [
      "etwas dagegen haben",
      "stören"
-    ],
-    "icon": "hand-grab"
+    ]
    },
    {
     "label": "Wahrnehmung",
     "items": [
      "auffallen",
      "wirken"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Bewertung",
     "items": [
      "unbrauchbar"
-    ],
-    "icon": "run"
+    ]
    },
    {
     "label": "Situation",
     "items": [
      "die Ausgangslage"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Freizeit",
     "items": [
      "verabredet sein",
      "bummeln"
-    ],
-    "icon": "palette"
+    ]
    },
    {
     "label": "Haushalt",
     "items": [
      "aussortieren"
-    ],
-    "icon": "home"
+    ]
    },
    {
     "label": "Wohnen",
     "items": [
      "der Speckgürtel",
      "der Stadtrand"
-    ],
-    "icon": "point"
+    ]
    }
   ]
  },
@@ -1157,36 +1124,38 @@
    "title_en": "Starting a conversation",
    "level_note": null,
    "explanation": "To start a conversation with a stranger, Germans often (1) apologise for interrupting, (2) comment on the situation or pay a compliment, or (3) ask for help or a recommendation. A good follow-up is an open question. Politely declining is also part of it.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Funktion",
      "Redemittel"
     ],
-    [
-     "Einstieg",
-     "Entschuldige, ich will dich nicht stören, aber … / Sorry, wenn ich gerade störe …"
-    ],
-    [
-     "Kompliment",
-     "Du hast eine coole Tasche! / Du hast ein schönes Kleid."
-    ],
-    [
-     "Hilfe / Tipp",
-     "Kannst du mir helfen? / Können Sie mir etwas empfehlen?"
-    ],
-    [
-     "Weiterfragen",
-     "Wo kommst du her? / Was machst du heute noch?"
-    ],
-    [
-     "Vorschlag",
-     "Hättest du Lust auf einen Kaffee? / Hättest du was dagegen, wenn …?"
-    ],
-    [
-     "Ablehnen",
-     "Ich finde es toll, dass du mich ansprichst, aber ich habe kein Interesse."
+    "rows": [
+     [
+      "Einstieg",
+      "Entschuldige, ich will dich nicht stören, aber … / Sorry, wenn ich gerade störe …"
+     ],
+     [
+      "Kompliment",
+      "Du hast eine coole Tasche! / Du hast ein schönes Kleid."
+     ],
+     [
+      "Hilfe / Tipp",
+      "Kannst du mir helfen? / Können Sie mir etwas empfehlen?"
+     ],
+     [
+      "Weiterfragen",
+      "Wo kommst du her? / Was machst du heute noch?"
+     ],
+     [
+      "Vorschlag",
+      "Hättest du Lust auf einen Kaffee? / Hättest du was dagegen, wenn …?"
+     ],
+     [
+      "Ablehnen",
+      "Ich finde es toll, dass du mich ansprichst, aber ich habe kein Interesse."
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "ich will dich eigentlich gar nicht stören",
@@ -1204,14 +1173,14 @@
    ],
    "pitfall": "Use 'du' with people your age in informal places (parks, parties, gyms); with older people or in formal situations use 'Sie'.",
    "quick_check": [
-    [
-     "Start politely: you want to ask a stranger for a café tip.",
-     "Entschuldigung, können Sie mir ein Café empfehlen?"
-    ],
-    [
-     "Decline politely an invitation for coffee.",
-     "Danke, das ist nett, aber ich habe leider keine Zeit."
-    ]
+    {
+     "q": "Start politely: you want to ask a stranger for a café tip.",
+     "a": "Entschuldigung, können Sie mir ein Café empfehlen?"
+    },
+    {
+     "q": "Decline politely an invitation for coffee.",
+     "a": "Danke, das ist nett, aber ich habe leider keine Zeit."
+    }
    ]
   },
   {
