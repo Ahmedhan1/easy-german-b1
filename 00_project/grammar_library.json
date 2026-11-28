@@ -6314,5 +6314,66 @@
    }
   ],
   "first_ep": 90
+ },
+ "hin_her": {
+  "title_de": "hin und her: Richtung und Perspektive",
+  "title_en": "hin and her: direction and perspective",
+  "level_note": null,
+  "explanation": "hin = away from the speaker (to a place): Ich gehe hin. Wohin gehst du? her = towards the speaker: Komm her! Woher kommst du? Combined with prepositions: hinauf/herauf, hinunter/herunter, hinaus/heraus, hinein/herein, hinüber/herüber. In everyday speech, both are shortened to r-: rauf, runter, raus, rein, rüber – without the difference in perspective. Fixed words: die Hinfahrt (≠ Herfahrt!), die Rückfahrt, die Herkunft, herstellen, herunterladen. Time: Das ist zehn Jahre her (= ten years ago).",
+  "table": {
+   "head": [
+    "hin (weg von mir)",
+    "her (zu mir)",
+    "ugs."
+   ],
+   "rows": [
+    [
+     "Wohin gehst du?",
+     "Woher kommst du?",
+     "–"
+    ],
+    [
+     "Ich gehe hinaus.",
+     "Komm heraus!",
+     "raus"
+    ],
+    [
+     "Wir gehen hinauf.",
+     "Komm herauf!",
+     "rauf"
+    ],
+    [
+     "Geh hinein!",
+     "Komm herein!",
+     "rein"
+    ],
+    [
+     "Ich fahre hin.",
+     "Komm mal her!",
+     "–"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich bin drinnen: Komm herein! – Ich bin draußen: Geh hinein!",
+   "Woher kommst du? – Aus Kairo.",
+   "Wann fährst du hin?"
+  ],
+  "pitfall": "Tip from Cari: remember 'her' – it is always the movement towards me. Everything else is 'hin'.",
+  "quick_check": [
+   {
+    "q": "___ gehst du? (to where)",
+    "a": "Wohin"
+   },
+   {
+    "q": "Komm mal ___! (to me)",
+    "a": "her"
+   },
+   {
+    "q": "Ich bin im Haus und gehe ___. (out)",
+    "a": "hinaus"
+   }
+  ],
+  "first_ep": 91
  }
 }
