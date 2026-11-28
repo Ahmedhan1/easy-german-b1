@@ -67,12 +67,13 @@ def finish(c, *, title_de, title_en, hook, outcomes, komm, intro, speakers, fmt,
         mc.append({"q": f"Was bedeutet „{v['de']}“ in diesem Satz? „{v['example_video']['text']}“", "options": [opts[i] for i in order], "answer": order.index(0), "explain": v["en"], "t": v["example_video"]["t"]})
     ex.append({"id": "2", "type": "mc", "skill": "Hören / Wortschatz", "title_de": "Wörter im Video", "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.", "instruction_en": "Listen and choose the meaning.", "items": mc})
     ex.append({"id": "3", "type": "tf", "skill": "Hören", "title_de": "Richtig oder falsch?", "instruction_de": "Richtig oder falsch?", "instruction_en": "True or false?", "items": [{"q": q, "answer": a, "explain": e, "t": T(qt)} for q, a, e, qt in tf]})
+    W = [v for v in V if v.get("level") != "expression" and len(v["de"].split()) <= 2]
     gaps = []
-    for v in V:
+    for v in W:
         r = _blank(v["example_video"]["text"], v["de"])
         if r and len(r[0]) < 170: gaps.append({"q": r[0], "answers": [r[1]], "explain": f"{v['de']} – {v['en']}", "t": v["example_video"]["t"]})
     gaps2 = []
-    for v in V:
+    for v in W[8:] + W[:8]:
         r = _blank(v["example_new"], v["de"])
         if r: gaps2.append({"q": r[0] + f" ({_head(v['de'])})", "answers": [r[1]], "explain": f"{v['de']} – {v['en']}"})
     allg = gaps + gaps2
@@ -93,7 +94,7 @@ def finish(c, *, title_de, title_en, hook, outcomes, komm, intro, speakers, fmt,
         oi.append({"words": sh, "answer": sen, "alt": []})
     ex.append({"id": "7", "type": "order", "skill": "Satzbau", "title_de": "Sätze aus dem Video bauen", "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.", "instruction_en": "Put the parts in order.", "items": oi})
     ch8 = []
-    for v in V[::-1]:
+    for v in W[::-1]:
         r = _blank(v["example_new"], v["de"])
         if not r or len(ch8) == 3: continue
         others = [_head(o["de"]) for o in V if o is not v and _head(o["de"]).lower() != r[1].lower()]; rnd.shuffle(others)

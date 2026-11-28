@@ -1700,32 +1700,32 @@
    "instruction_en": "Fill the gap.",
    "items": [
     {
-     "q": "Kannst du mir einen ___ geben? (Ratschlag)",
+     "q": "Ich ___ dir, früh zu buchen. (raten)",
      "answers": [
-      "Ratschlag"
+      "rate"
      ],
-     "explain": "Ratschlag – piece of advice"
+     "explain": "raten – to advise"
     },
     {
-     "q": "Meine Oma kennt viele ___. (Weisheit)",
+     "q": "___ macht manchmal Angst. (Veränderung)",
      "answers": [
-      "Weisheiten"
+      "Veränderung"
      ],
-     "explain": "Weisheit – wisdom, saying"
+     "explain": "Veränderung – change"
     },
     {
-     "q": "___ gehört zum Lernen dazu. (Scheitern)",
+     "q": "Das ist ein ___ von Goethe. (Zitat)",
      "answers": [
-      "Scheitern"
+      "Zitat"
      ],
-     "explain": "Scheitern – failure"
+     "explain": "Zitat – quote"
     },
     {
-     "q": "Wir ___ unseren Urlaub. (planen)",
+     "q": "Sie lebt sehr ___. (selbstbestimmt)",
      "answers": [
-      "planen"
+      "selbstbestimmt"
      ],
-     "explain": "planen – to plan"
+     "explain": "selbstbestimmt – self-determined"
     }
    ]
   },
@@ -1807,14 +1807,14 @@
      "explain": "schätzen – to appreciate, to value"
     },
     {
-     "q": "Mach dir ___ Kopf, das wird schon!",
+     "q": "Sie ist immer sehr ___.",
      "options": [
       "ehrlich",
       "selbstbestimmt",
-      "keinen"
+      "höflich"
      ],
      "answer": 2,
-     "explain": "sich keinen Kopf machen – not to worry"
+     "explain": "höflich – polite"
     }
    ]
   },
