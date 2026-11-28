@@ -7303,5 +7303,66 @@
    }
   ],
   "first_ep": 120
+ },
+ "infinitiv_ohne_zu_zu_umzu": {
+  "title_de": "Infinitiv: ohne zu, mit zu oder um … zu?",
+  "title_en": "Infinitive: no zu, zu, or um … zu?",
+  "level_note": null,
+  "explanation": "Three ways to connect a verb and an infinitive. 1) Directly, without zu: modal verbs (können, wollen, müssen, dürfen, sollen, mögen), werden (future), and hören, sehen, gehen, lassen, bleiben, sein (am … sein): Ich will Deutsch lernen. Ich gehe einen Kaffee trinken. 2) zu: the infinitive is an object – it answers 'was?' (or 'worauf?', 'woran?' …): Ich versuche, Deutsch zu lernen. Ich habe keine Lust, zu kochen. 3) um … zu: the infinitive is a purpose – it answers 'warum? / wozu?': Ich gucke Easy German, um Deutsch zu lernen. Both can appear together: Ich habe vor, Patreon zu werden, um Cari froh zu machen. This 'was/warum' test is a reliable guide, but there are exceptions.",
+  "table": {
+   "head": [
+    "Typ",
+    "Beispiel",
+    "Frage"
+   ],
+   "rows": [
+    [
+     "direkt",
+     "Ich will Kaffee trinken.",
+     "– (Modalverb)"
+    ],
+    [
+     "direkt",
+     "Ich gehe Kaffee trinken.",
+     "– (gehen)"
+    ],
+    [
+     "zu",
+     "Ich vergesse, dich anzurufen.",
+     "Was vergisst du?"
+    ],
+    [
+     "zu",
+     "Ich habe keine Lust, Deutsch zu lernen.",
+     "Worauf hast du keine Lust?"
+    ],
+    [
+     "um … zu",
+     "Ich gucke Easy German, um Deutsch zu lernen.",
+     "Warum?"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich kann heute nicht kommen.",
+   "Ich hoffe, dich bald zu sehen.",
+   "Ich spare Geld, um nach Japan zu reisen."
+  ],
+  "pitfall": "Not: Ich will Deutsch zu lernen. / Ich versuche Deutsch lernen. Ask: Is it a modal verb? If not – was? → zu, warum? → um … zu.",
+  "quick_check": [
+   {
+    "q": "Ich muss ___ arbeiten. (zu?)",
+    "a": "kein zu: Ich muss arbeiten."
+   },
+   {
+    "q": "Ich vergesse oft, … (anrufen)",
+    "a": "anzurufen"
+   },
+   {
+    "q": "Ich lerne Deutsch, … in Berlin zu studieren.",
+    "a": "um"
+   }
+  ],
+  "first_ep": 121
  }
 }
