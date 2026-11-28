@@ -360,9 +360,7 @@
     "text": "wir haben heute Besuch von einer Zuschauerin",
     "t": 0
    },
-   "example_new": "Am Wochenende haben wir Besuch.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "example_new": "Am Wochenende haben wir Besuch."
   },
   {
    "id": "v02",
@@ -377,9 +375,7 @@
     "text": "so etwas dazwischen",
     "t": 35
    },
-   "example_new": "Die Wahrheit liegt irgendwo dazwischen.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "example_new": "Die Wahrheit liegt irgendwo dazwischen."
   },
   {
    "id": "v03",
@@ -409,9 +405,7 @@
     "text": "kann man eine Stimmung ausdrücken",
     "t": 77
    },
-   "example_new": "Die Stimmung war super.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Die Stimmung war super."
   },
   {
    "id": "v05",
@@ -565,9 +559,7 @@
     "text": "mit den Schultern zucken",
     "t": 193
    },
-   "example_new": "Er zuckte nur mit den Schultern.",
-   "icon": "link",
-   "icon_auto": true
+   "example_new": "Er zuckte nur mit den Schultern."
   },
   {
    "id": "v15",
@@ -592,45 +584,39 @@
     "label": "Alltag",
     "items": [
      "Besuch haben"
-    ],
-    "icon": "clock"
+    ]
    },
    {
     "label": "Ort",
     "items": [
      "dazwischen"
-    ],
-    "icon": "map-pin"
+    ]
    },
    {
     "label": "Grammatik",
     "items": [
      "das Ausrufewort",
      "weder … noch"
-    ],
-    "icon": "bulb"
+    ]
    },
    {
     "label": "Gefühle",
     "items": [
      "die Stimmung"
-    ],
-    "icon": "mood-happy"
+    ]
    },
    {
     "label": "Denken",
     "items": [
      "der Zweifel"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Meinung",
     "items": [
      "zustimmen",
      "ablehnen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Kommunikation",
@@ -639,29 +625,25 @@
      "vage",
      "relativieren",
      "die Geste"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Diskussion",
     "items": [
      "das Gegenargument"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Entscheidungen",
     "items": [
      "abwägen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Körpersprache",
     "items": [
      "mit den Schultern zucken"
-    ],
-    "icon": "body-scan"
+    ]
    }
   ]
  },
@@ -733,32 +715,34 @@
    "title_en": "Expressing doubt and qualification with 'na ja'",
    "level_note": null,
    "explanation": "'Na ja' signals doubt, mild disagreement or a compromise. It often introduces a qualifying sentence ('Na ja, aber …'). Typical related expressions are 'Geht so', 'Es geht', 'Nicht so ganz' and 'Jein'.",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Situation",
      "Reaktion"
     ],
-    [
-     "Doubt",
-     "Na ja … (I don't really agree.)"
-    ],
-    [
-     "Qualifying",
-     "Na ja, aber … / Na ja, eigentlich …"
-    ],
-    [
-     "Resignation",
-     "Na ja, was will man machen?"
-    ],
-    [
-     "Forgiving",
-     "Na ja, nicht so schlimm."
-    ],
-    [
-     "So-so",
-     "Na ja. / Geht so."
+    "rows": [
+     [
+      "Doubt",
+      "Na ja … (I don't really agree.)"
+     ],
+     [
+      "Qualifying",
+      "Na ja, aber … / Na ja, eigentlich …"
+     ],
+     [
+      "Resignation",
+      "Na ja, was will man machen?"
+     ],
+     [
+      "Forgiving",
+      "Na ja, nicht so schlimm."
+     ],
+     [
+      "So-so",
+      "Na ja. / Geht so."
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "Na ja, nicht so schlimm.",
@@ -776,14 +760,14 @@
    ],
    "pitfall": "'Na ja' with a long, falling tone sounds sceptical. Said too often to a person's question about their appearance or cooking, it can sound impolite!",
    "quick_check": [
-    [
-     "„Hat dir der Film gefallen?“ – (so-so) …",
-     "Na ja, geht so."
-    ],
-    [
-     "Your friend is 10 minutes late and apologises. You forgive him: …",
-     "Na ja, nicht so schlimm."
-    ]
+    {
+     "q": "„Hat dir der Film gefallen?“ – (so-so) …",
+     "a": "Na ja, geht so."
+    },
+    {
+     "q": "Your friend is 10 minutes late and apologises. You forgive him: …",
+     "a": "Na ja, nicht so schlimm."
+    }
    ]
   }
  ],
