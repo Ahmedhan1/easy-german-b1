@@ -1,0 +1,1872 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 57,
+ "video_id": "I0_3RJsiem4",
+ "video_title": "What do you need in life? | Easy German 340",
+ "duration_s": 575,
+ "title_de": "Was braucht man zum Glück?",
+ "title_en": "What you need in life",
+ "hook": "Friends, health, love, sunshine – or a good pillow? Janusch asks people what they need to be happy and which objects they couldn't live without in the kitchen, bathroom, living room, bedroom and study. One woman has just spent two weeks without any electronics.",
+ "study_time_min": 150,
+ "outcomes": [
+  {
+   "de": "Ich kann sagen, was mich glücklich macht.",
+   "en": "I can say what makes me happy."
+  },
+  {
+   "de": "Ich kenne Gegenstände in allen Zimmern einer Wohnung.",
+   "en": "I know objects in every room."
+  },
+  {
+   "de": "Ich kann mit „um … zu“ den Zweck nennen.",
+   "en": "I can express purpose with um … zu."
+  },
+  {
+   "de": "Ich kann mit „brauchen nicht … zu“ sagen, was nicht nötig ist.",
+   "en": "I can say what is not necessary."
+  },
+  {
+   "de": "Ich kann sagen, worauf ich (nicht) verzichten kann.",
+   "en": "I can say what I can or can't do without."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Glück sprechen",
+   "Dinge im Haushalt beschreiben",
+   "Prioritäten nennen"
+  ],
+  "wortschatz": [
+   "Glück und Leben",
+   "Küche und Bad",
+   "Wohnen"
+  ],
+  "grammatik": [
+   "brauchen nicht … zu",
+   "um … zu",
+   "verzichten auf, sich umgeben mit"
+  ],
+  "aussprache": [
+   "Komposita im Haushalt: Kühlschrank, Waschbecken, Bettwäsche"
+  ],
+  "landeskunde": "Digital Detox und Minimalismus",
+  "film": "What do you need in life?"
+ },
+ "meet_episode": {
+  "intro": "Janusch asks people in Berlin what they need to be happy – and then very practically: which objects they need in each room. The answers range from love and friends to stoves, pillows and smartphones.",
+  "speakers": [
+   "Cari",
+   "Janusch"
+  ],
+  "format": "Street interviews; older episode with weak captions; many short lists.",
+  "before_watch": [
+   "What do you need to be happy?",
+   "Which three objects could you never live without?",
+   "Could you live two weeks without electronics?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Which answers about happiness are most common?",
+     "options": [
+      "Love, friends, health",
+      "Money and cars",
+      "Work and power"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which rooms are asked about?",
+     "options": [
+      "Kitchen, bathroom, living room, bedroom, study",
+      "Only the kitchen",
+      "Garden and garage"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which device do many people find important?",
+     "options": [
+      "The smartphone",
+      "The TV",
+      "The radio"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 7 say about happiness?",
+     "options": [
+      "It depends on the people around you.",
+      "It comes only from inside.",
+      "It costs money."
+     ],
+     "answer": 0,
+     "t": 119
+    },
+    {
+     "q": "How long was Person 10 without electronics?",
+     "options": [
+      "Two weeks",
+      "Two days",
+      "Two months"
+     ],
+     "answer": 0,
+     "t": 177
+    },
+    {
+     "q": "What would Person 15 rather have?",
+     "options": [
+      "A stove",
+      "A smartphone",
+      "A TV"
+     ],
+     "answer": 0,
+     "t": 250
+    },
+    {
+     "q": "What is more important for Person 31?",
+     "options": [
+      "A good pillow",
+      "A good mattress",
+      "Nice bed linen"
+     ],
+     "answer": 0,
+     "t": 438
+    },
+    {
+     "q": "Where does Person 36 work?",
+     "options": [
+      "In bed",
+      "In the kitchen",
+      "At a desk"
+     ],
+     "answer": 0,
+     "t": 496
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, was ist heute unser Thema bei Easy German?"
+  },
+  {
+   "id": "s002",
+   "t": 4,
+   "speaker": "Janusch",
+   "text": "Unser Thema heute ist: Was braucht man im Leben, um einigermaßen glücklich zu sein?"
+  },
+  {
+   "id": "s003",
+   "t": 9,
+   "speaker": "Cari",
+   "text": "Und ist das eine ideelle Frage oder eine materielle Frage?"
+  },
+  {
+   "id": "s004",
+   "t": 13,
+   "speaker": "Janusch",
+   "text": "Es ist eine generelle Frage."
+  },
+  {
+   "id": "s005",
+   "t": 16,
+   "speaker": "Cari",
+   "text": "Ich bin gespannt. Hier ist ein Mikrofon."
+  },
+  {
+   "id": "s006",
+   "t": 19,
+   "speaker": "Janusch",
+   "text": "Danke sehr. Und los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'ist das eine ideale frage' – probably 'ideelle'"
+  },
+  {
+   "id": "s007",
+   "t": 28,
+   "speaker": "Interview",
+   "text": "Was braucht man im Leben, um glücklich zu sein?"
+  },
+  {
+   "id": "s008",
+   "t": 38,
+   "speaker": "Person 1",
+   "text": "Gute Freunde, Zeit, Familie, eine tolle Frau, Kinder, Arbeit. Ja, das war's schon.",
+   "flag": "unclear",
+   "note": "ASR: 'kinderarbeit' – a list: Kinder, Arbeit"
+  },
+  {
+   "id": "s009",
+   "t": 49,
+   "speaker": "Person 2",
+   "text": "Da sind, glaube ich, mehrere Bestandteile wesentlich. Ein wichtiger Faktor, um glücklich zu sein, ist nicht nur Gesundheit. Geld ist natürlich auch ein gewisser Faktor."
+  },
+  {
+   "id": "s010",
+   "t": 63,
+   "speaker": "Person 3",
+   "text": "Die Ausgeglichenheit. Dass man ausgeglichen ist. Keine Ahnung, was braucht man alles? Mehrere Kleinigkeiten, die das ganze Bild zum Glück machen.",
+   "flag": "unclear",
+   "note": "ASR: 'die ausgelassenheit dass man ausgeglichen ist'"
+  },
+  {
+   "id": "s011",
+   "t": 81,
+   "speaker": "Person 4",
+   "text": "Liebe. Ihre Freunde, andere Menschen und Liebe, und auch ein bisschen Glück, wahrscheinlich."
+  },
+  {
+   "id": "s012",
+   "t": 92,
+   "speaker": "Person 5",
+   "text": "Schwierige Frage. Freunde, Selbstvertrauen, Glück, Gesundheit und Liebe. Ja, viel Liebe."
+  },
+  {
+   "id": "s013",
+   "t": 105,
+   "speaker": "Person 6",
+   "text": "Sonnenschein und ein bisschen Glück."
+  },
+  {
+   "id": "s014",
+   "t": 119,
+   "speaker": "Person 7",
+   "text": "Damit man wirklich glücklich ist, muss man sich mit glücklichen Sachen umgeben, das heißt, mit glücklichen Menschen. Man ist nicht einfach glücklich von innen heraus. Es kommt darauf an, mit wem man sich umgibt, die Leute um einen herum. Wenn man sich mit Leuten umgibt, die nur unglücklich sind, dann färbt das am Ende auf einen ab. Deswegen: Liebe steckt an, Positives steckt an.",
+   "flag": "unclear",
+   "note": "Answer partly unclear; smoothed"
+  },
+  {
+   "id": "s015",
+   "t": 143,
+   "speaker": "Interview",
+   "text": "Und was braucht man an Gegenständen im Leben, um klarzukommen?"
+  },
+  {
+   "id": "s016",
+   "t": 150,
+   "speaker": "Person 8",
+   "text": "Essen, trinken und ein kleines bisschen Wärme.",
+   "flag": "unclear",
+   "note": "ASR: 'ein kleines bisschen wahr'"
+  },
+  {
+   "id": "s017",
+   "t": 153,
+   "speaker": "Interview",
+   "text": "Und was brauchst du an Elektronik, um zu überleben?"
+  },
+  {
+   "id": "s018",
+   "t": 158,
+   "speaker": "Person 9",
+   "text": "Um zu überleben? Ja, eigentlich … man kann auch ohne Handy überleben. Aber ich glaube, wenn man getrennt ist von den Menschen, die man liebt, dann braucht man schon ein Handy oder Internet, um sich zu verbinden und sich ab und zu zu sprechen."
+  },
+  {
+   "id": "s019",
+   "t": 177,
+   "speaker": "Person 10",
+   "text": "Ich habe gerade zwei Wochen ohne Elektronik hinter mir. Also gar nichts."
+  },
+  {
+   "id": "s020",
+   "t": 181,
+   "speaker": "Interview",
+   "text": "Und war das jetzt vorsätzlich oder ein Zufall?"
+  },
+  {
+   "id": "s021",
+   "t": 185,
+   "speaker": "Person 10",
+   "text": "Vorsätzlich."
+  },
+  {
+   "id": "s022",
+   "t": 185,
+   "speaker": "Interview",
+   "text": "Sie haben sich vorgenommen: zwei Wochen ohne iPhone und Apps?"
+  },
+  {
+   "id": "s023",
+   "t": 193,
+   "speaker": "Person 10",
+   "text": "Ja. Wir waren auf dem Wasser. Super!",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 206,
+   "speaker": "Person 11",
+   "text": "Ich möchte das auch manchmal, aber nur zehn Minuten lang."
+  },
+  {
+   "id": "s025",
+   "t": 213,
+   "speaker": "Person 12",
+   "text": "Das hängt davon ab. Also das kann man nicht generell sagen. Ich glaube, man kann ganz gut ohne jegliche elektronische Geräte, oder vielleicht mit einem Telefon, glücklich sein. Aber man braucht nicht unbedingt ein Smartphone. Ich brauche es aber."
+  },
+  {
+   "id": "s026",
+   "t": 228,
+   "speaker": "Person 13",
+   "text": "Na ja, eigentlich braucht man nicht viel, weil wir es früher auch ohne Elektronik geschafft haben. Das ging auch. Aber ein Smartphone ist schon wichtig. Telefon, Internet."
+  },
+  {
+   "id": "s027",
+   "t": 238,
+   "speaker": "Person 14",
+   "text": "Ich habe selbst einen Computer und möchte darauf nicht verzichten. Das reicht eigentlich. Einen Fernseher brauchen wir nicht mehr, das geht alles über den PC heute."
+  },
+  {
+   "id": "s028",
+   "t": 243,
+   "speaker": "Person 15",
+   "text": "Den Herd brauche ich auf jeden Fall."
+  },
+  {
+   "id": "s029",
+   "t": 250,
+   "speaker": "Interview",
+   "text": "Was hättest du lieber: einen Herd oder ein Smartphone?"
+  },
+  {
+   "id": "s030",
+   "t": 250,
+   "speaker": "Person 15",
+   "text": "Einen Herd."
+  },
+  {
+   "id": "s031",
+   "t": 258,
+   "speaker": "Interview",
+   "text": "Und welche elektronischen Geräte braucht man, um klarzukommen?"
+  },
+  {
+   "id": "s032",
+   "t": 264,
+   "speaker": "Person 16",
+   "text": "Ein Smartphone!"
+  },
+  {
+   "id": "s033",
+   "t": 270,
+   "speaker": "Interview",
+   "text": "Und was braucht man an Gegenständen in der Küche?"
+  },
+  {
+   "id": "s034",
+   "t": 276,
+   "speaker": "Person 17",
+   "text": "Da habe ich eine Menge: Töpfe, Pfannen, Besteck, Gewürze. Ist ja gar kein Gegenstand, aber die Küche …"
+  },
+  {
+   "id": "s035",
+   "t": 288,
+   "speaker": "Person 18",
+   "text": "Die wichtigsten Sachen in der Küche: Backofen, E-Herd, Wasser. Also in der Küche braucht man auf jeden Fall einen Herd oder Feuer, um zu kochen, und einen Kühlschrank eigentlich auch, um Sachen zu kühlen. Dann also doch wieder Elektronik. Und natürlich Lebensmittel."
+  },
+  {
+   "id": "s036",
+   "t": 313,
+   "speaker": "Person 19",
+   "text": "Messer, einen Topf und eine Pfanne, einen Kochlöffel."
+  },
+  {
+   "id": "s037",
+   "t": 320,
+   "speaker": "Person 20",
+   "text": "Töpfe, Pfannen, Löffel, also Kochlöffel, meine ich, Geschirrtücher. Alles, was man da hat."
+  },
+  {
+   "id": "s038",
+   "t": 332,
+   "speaker": "Person 21",
+   "text": "Essen, und Töpfe und Schüsseln und Tassen. Ja, ein Kühlschrank."
+  },
+  {
+   "id": "s039",
+   "t": 340,
+   "speaker": "Interview",
+   "text": "Eine Mikrowelle?"
+  },
+  {
+   "id": "s040",
+   "t": 341,
+   "speaker": "Person 21",
+   "text": "Nein, habe ich nicht."
+  },
+  {
+   "id": "s041",
+   "t": 343,
+   "speaker": "Interview",
+   "text": "Und im Badezimmer?"
+  },
+  {
+   "id": "s042",
+   "t": 345,
+   "speaker": "Person 22",
+   "text": "Im Badezimmer braucht man eine Zahnbürste und vielleicht noch Seife und den Rasierapparat, falls man sich rasieren möchte."
+  },
+  {
+   "id": "s043",
+   "t": 356,
+   "speaker": "Person 23",
+   "text": "Toilette, Waschbecken, Dusche."
+  },
+  {
+   "id": "s044",
+   "t": 358,
+   "speaker": "Person 24",
+   "text": "Eine Seife, die Dusche, laufendes Wasser, fließendes Wasser."
+  },
+  {
+   "id": "s045",
+   "t": 373,
+   "speaker": "Person 25",
+   "text": "Zahnbürste, Shampoo, Duschgel, Handtücher, Toilette, Klopapier, die Dusche. Sonst kann man sich nicht waschen, das wäre blöd.",
+   "flag": "unclear",
+   "note": "ASR: 'handlicher toilette'"
+  },
+  {
+   "id": "s046",
+   "t": 385,
+   "speaker": "Interview",
+   "text": "Und das Wohnzimmer?"
+  },
+  {
+   "id": "s047",
+   "t": 387,
+   "speaker": "Person 26",
+   "text": "Ein Sofa, auf jeden Fall. Ein Sofa zum Entspannen und zum Drauflegen. Und ein Bücherregal."
+  },
+  {
+   "id": "s048",
+   "t": 394,
+   "speaker": "Person 27",
+   "text": "Eine Couch, ein Teppich und ein Kamin."
+  },
+  {
+   "id": "s049",
+   "t": 397,
+   "speaker": "Interview",
+   "text": "Im Schlafzimmer?"
+  },
+  {
+   "id": "s050",
+   "t": 399,
+   "speaker": "Person 28",
+   "text": "Ein Bett und Bettzeug und schöne Bettwäsche. Ein bequemes Bett."
+  },
+  {
+   "id": "s051",
+   "t": 409,
+   "speaker": "Person 29",
+   "text": "Genau, eine schöne Matratze. Und das Wichtigste ist schöne Bettwäsche, aber auch ein bequemes Kissen."
+  },
+  {
+   "id": "s052",
+   "t": 417,
+   "speaker": "Person 30",
+   "text": "Ich glaube, da braucht man eine Matratze, eine warme Decke und ein Kopfkissen. Die Matratze ist schon echt der Hauptbestandteil des Schlafzimmers."
+  },
+  {
+   "id": "s053",
+   "t": 430,
+   "speaker": "Interview",
+   "text": "Und was ist wichtiger: eine bequeme Matratze oder ein bequemes Kissen?"
+  },
+  {
+   "id": "s054",
+   "t": 438,
+   "speaker": "Person 31",
+   "text": "Ich brauche ein Kissen. Ich stelle an ein Kissen ganz große Anforderungen. Die Matratze ist mir egal, aber ein gutes Kissen ist schon wichtig.",
+   "flag": "unclear",
+   "note": "ASR: 'ich brauche mitgerissen ich stelle lang ist ein ganz großer anforderungen'"
+  },
+  {
+   "id": "s055",
+   "t": 448,
+   "speaker": "Interview",
+   "text": "Und im Arbeitszimmer?"
+  },
+  {
+   "id": "s056",
+   "t": 449,
+   "speaker": "Person 32",
+   "text": "Schreibtisch und Stuhl. Wahrscheinlich ein gutes Licht, eine gute Schreibtischlampe. Ordnung muss sein."
+  },
+  {
+   "id": "s057",
+   "t": 461,
+   "speaker": "Person 33",
+   "text": "Ein Block und Stifte, ein Radiergummi."
+  },
+  {
+   "id": "s058",
+   "t": 465,
+   "speaker": "Person 34",
+   "text": "Im Arbeitszimmer braucht man wahrscheinlich einen Computer, vielleicht auch eine Schreibmaschine und einen Stift."
+  },
+  {
+   "id": "s059",
+   "t": 472,
+   "speaker": "Interview",
+   "text": "Habt ihr ein Arbeitszimmer, oder ist euer Schreibtisch in der Küche, wie bei mir zum Beispiel?"
+  },
+  {
+   "id": "s060",
+   "t": 481,
+   "speaker": "Person 35",
+   "text": "Ich habe derzeit kein eigenes Arbeitszimmer so richtig. Brauche ich jetzt aber auch nicht."
+  },
+  {
+   "id": "s061",
+   "t": 489,
+   "speaker": "Interview",
+   "text": "Arbeitest du im Bett?"
+  },
+  {
+   "id": "s062",
+   "t": 491,
+   "speaker": "Person 35",
+   "text": "Eigentlich arbeite ich gar nicht."
+  },
+  {
+   "id": "s063",
+   "t": 494,
+   "speaker": "Interview",
+   "text": "Wo arbeitest du?"
+  },
+  {
+   "id": "s064",
+   "t": 496,
+   "speaker": "Person 36",
+   "text": "In meinem Bett. Ich habe einen Schreibtisch, aber ich benutze ihn nicht. In meinem Bett wird meistens gearbeitet."
+  },
+  {
+   "id": "s065",
+   "t": 503,
+   "speaker": "Person 37",
+   "text": "Ein Arbeitszimmer habe ich nicht."
+  },
+  {
+   "id": "s066",
+   "t": 506,
+   "speaker": "Interview",
+   "text": "Wo steht Ihr Schreibtisch denn?"
+  },
+  {
+   "id": "s067",
+   "t": 511,
+   "speaker": "Person 37",
+   "text": "In der Küche."
+  },
+  {
+   "id": "s068",
+   "t": 513,
+   "speaker": "Cari",
+   "text": "Okay, Janusch, was brauchst du, um glücklich zu sein?"
+  },
+  {
+   "id": "s069",
+   "t": 520,
+   "speaker": "Janusch",
+   "text": "Mein Laptop, mein iPhone. Etwas Sinn im Leben, etwas Erfolg im Leben, etwas Ruhe im Leben. Meine Gitarre und meine Boombox im Badezimmer."
+  },
+  {
+   "id": "s070",
+   "t": 564,
+   "speaker": "Cari",
+   "text": "Wir hoffen, euch hat das Video gefallen, und jetzt schreibt uns mal bitte euren Kommentar: Was braucht ihr, um glücklich zu sein? Tschüss und bis nächste Woche!"
+  },
+  {
+   "id": "s071",
+   "t": 570,
+   "speaker": "Janusch",
+   "text": "Wichtige Frage!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 534,
+   "asr": "dabei könnt ihr uns helfen … mitglied … einen dollar pro woche",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:54–09:22) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Older episode with weak lower-case ASR captions. Many lists of objects; unclear words are omitted or flagged.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "bei esi thermen und systeme",
+   "edited": "bei Easy German",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 141,
+   "asr": "liebe steckt positives an",
+   "edited": "Liebe steckt an, Positives steckt an",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 243,
+   "asr": "den herd er brauche hier",
+   "edited": "Den Herd brauche ich",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 250,
+   "asr": "ein herz",
+   "edited": "einen Herd",
+   "reason": "ASR (Herz → Herd)",
+   "confidence": "high"
+  },
+  {
+   "t": 347,
+   "asr": "im badezuber",
+   "edited": "im Badezimmer",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 389,
+   "asr": "ein sofa kuchen zum entspannen",
+   "edited": "ein Sofa zum Entspannen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 417,
+   "asr": "und sollten wissen gesellschaft matratze",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 451,
+   "asr": "auch wieder gaal",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "einigermaßen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "reasonably, fairly",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Was braucht man im Leben, um einigermaßen glücklich zu sein?",
+    "t": 4
+   },
+   "example_new": "Ich spreche einigermaßen gut Deutsch."
+  },
+  {
+   "id": "v02",
+   "de": "materiell",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "material",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Und ist das eine ideelle Frage oder eine materielle Frage?",
+    "t": 9
+   },
+   "example_new": "Materielle Dinge machen nicht glücklich.",
+   "note": "Gegenteil: ideell"
+  },
+  {
+   "id": "v03",
+   "de": "Bestandteil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bestandteile",
+   "en": "component, part",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Da sind, glaube ich, mehrere Bestandteile wesentlich.",
+    "t": 49
+   },
+   "example_new": "Liebe ist ein wichtiger Bestandteil des Lebens.",
+   "note": "Hauptbestandteil = main component"
+  },
+  {
+   "id": "v04",
+   "de": "wesentlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "essential, significant",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Da sind, glaube ich, mehrere Bestandteile wesentlich.",
+    "t": 49
+   },
+   "example_new": "Das ist ein wesentlicher Punkt."
+  },
+  {
+   "id": "v05",
+   "de": "Gesundheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "health",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "ist nicht nur Gesundheit",
+    "t": 49
+   },
+   "example_new": "Gesundheit ist das Wichtigste.",
+   "note": "gesund"
+  },
+  {
+   "id": "v06",
+   "de": "ausgeglichen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "balanced, even-tempered",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Dass man ausgeglichen ist.",
+    "t": 63
+   },
+   "example_new": "Nach dem Yoga fühle ich mich ausgeglichen.",
+   "note": "die Ausgeglichenheit"
+  },
+  {
+   "id": "v07",
+   "de": "Selbstvertrauen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "self-confidence",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Freunde, Selbstvertrauen, Glück, Gesundheit und Liebe.",
+    "t": 92
+   },
+   "example_new": "Sport gibt mir Selbstvertrauen."
+  },
+  {
+   "id": "v08",
+   "de": "sich umgeben mit",
+   "pos": "Verb, refl. + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to surround oneself with",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "muss man sich mit glücklichen Sachen umgeben",
+    "t": 119
+   },
+   "example_new": "Umgib dich mit positiven Menschen.",
+   "forms": "umgibt sich – hat sich umgeben"
+  },
+  {
+   "id": "v09",
+   "de": "abfärben auf",
+   "pos": "Verb, trennbar + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to rub off on",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dann färbt das am Ende auf einen ab",
+    "t": 119
+   },
+   "example_new": "Ihre gute Laune färbt auf alle ab.",
+   "forms": "färbt ab – hat abgefärbt"
+  },
+  {
+   "id": "v10",
+   "de": "anstecken",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to infect; to be contagious",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Liebe steckt an, Positives steckt an.",
+    "t": 119
+   },
+   "example_new": "Lachen steckt an.",
+   "forms": "steckt an – hat angesteckt",
+   "note": "ansteckend = contagious"
+  },
+  {
+   "id": "v11",
+   "de": "Gegenstand",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Gegenstände",
+   "en": "object",
+   "level": "core",
+   "group": "Dinge",
+   "example_video": {
+    "text": "Und was braucht man an Gegenständen im Leben",
+    "t": 143
+   },
+   "example_new": "Das ist ein wertvoller Gegenstand.",
+   "note": "Recycled from chapter 54"
+  },
+  {
+   "id": "v12",
+   "de": "überleben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to survive",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Und was brauchst du an Elektronik, um zu überleben?",
+    "t": 153
+   },
+   "example_new": "Man kann ohne Handy überleben.",
+   "forms": "überlebt – hat überlebt",
+   "note": "inseparable"
+  },
+  {
+   "id": "v13",
+   "de": "vorsätzlich",
+   "pos": "Adj./Adv.",
+   "article": null,
+   "plural": null,
+   "en": "deliberate(ly), on purpose",
+   "level": "extra",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "Und war das jetzt vorsätzlich oder ein Zufall?",
+    "t": 181
+   },
+   "example_new": "Das hat er vorsätzlich gemacht.",
+   "note": "der Vorsatz = resolution"
+  },
+  {
+   "id": "v14",
+   "de": "Zufall",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Zufälle",
+   "en": "coincidence, chance",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "vorsätzlich oder ein Zufall",
+    "t": 181
+   },
+   "example_new": "Was für ein Zufall!",
+   "note": "zufällig (chapter 41)"
+  },
+  {
+   "id": "v15",
+   "de": "verzichten auf",
+   "pos": "Verb + Präp.",
+   "article": null,
+   "plural": null,
+   "en": "to do without, to give up",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "und möchte darauf nicht verzichten",
+    "t": 238
+   },
+   "example_new": "Ich verzichte auf Zucker.",
+   "forms": "verzichtet – hat verzichtet",
+   "note": "der Verzicht"
+  },
+  {
+   "id": "v16",
+   "de": "Herd",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Herde",
+   "en": "stove, cooker",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "Den Herd brauche ich auf jeden Fall.",
+    "t": 243
+   },
+   "example_new": "Das Essen steht auf dem Herd."
+  },
+  {
+   "id": "v17",
+   "de": "Besteck",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "cutlery",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "Töpfe, Pfannen, Besteck, Gewürze",
+    "t": 276
+   },
+   "example_new": "Das Besteck liegt in der Schublade."
+  },
+  {
+   "id": "v18",
+   "de": "Gewürz",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gewürze",
+   "en": "spice",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "Töpfe, Pfannen, Besteck, Gewürze",
+    "t": 276
+   },
+   "example_new": "Ohne Gewürze schmeckt das Essen langweilig."
+  },
+  {
+   "id": "v19",
+   "de": "Kühlschrank",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kühlschränke",
+   "en": "fridge",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "und einen Kühlschrank eigentlich auch, um Sachen zu kühlen",
+    "t": 288
+   },
+   "example_new": "Die Milch steht im Kühlschrank."
+  },
+  {
+   "id": "v20",
+   "de": "Lebensmittel",
+   "pos": "Nomen (Pl.)",
+   "article": "die",
+   "plural": "die Lebensmittel",
+   "en": "food, groceries",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "Und natürlich Lebensmittel.",
+    "t": 288
+   },
+   "example_new": "Lebensmittel sind teurer geworden."
+  },
+  {
+   "id": "v21",
+   "de": "Schüssel",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schüsseln",
+   "en": "bowl",
+   "level": "core",
+   "group": "Küche",
+   "example_video": {
+    "text": "Essen, und Töpfe und Schüsseln und Tassen.",
+    "t": 332
+   },
+   "example_new": "Gib mir bitte die große Schüssel."
+  },
+  {
+   "id": "v22",
+   "de": "Rasierapparat",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Rasierapparate",
+   "en": "electric razor",
+   "level": "core",
+   "group": "Bad",
+   "example_video": {
+    "text": "und den Rasierapparat, falls man sich rasieren möchte",
+    "t": 345
+   },
+   "example_new": "Mein Rasierapparat ist kaputt.",
+   "note": "sich rasieren"
+  },
+  {
+   "id": "v23",
+   "de": "Waschbecken",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Waschbecken",
+   "en": "washbasin, sink",
+   "level": "core",
+   "group": "Bad",
+   "example_video": {
+    "text": "Toilette, Waschbecken, Dusche.",
+    "t": 356
+   },
+   "example_new": "Das Waschbecken ist verstopft."
+  },
+  {
+   "id": "v24",
+   "de": "Handtuch",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Handtücher",
+   "en": "towel",
+   "level": "core",
+   "group": "Bad",
+   "example_video": {
+    "text": "Zahnbürste, Shampoo, Duschgel, Handtücher",
+    "t": 373
+   },
+   "example_new": "Ich brauche ein frisches Handtuch."
+  },
+  {
+   "id": "v25",
+   "de": "bequem",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "comfortable",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Ein bequemes Bett.",
+    "t": 399
+   },
+   "example_new": "Das Sofa ist sehr bequem.",
+   "note": "Gegenteil: unbequem"
+  },
+  {
+   "id": "v26",
+   "de": "Bettwäsche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "bed linen",
+   "level": "core",
+   "group": "Schlafzimmer",
+   "example_video": {
+    "text": "Ein Bett und Bettzeug und schöne Bettwäsche.",
+    "t": 399
+   },
+   "example_new": "Ich wechsle jede Woche die Bettwäsche."
+  },
+  {
+   "id": "v27",
+   "de": "Anforderung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Anforderungen",
+   "en": "requirement, demand",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Ich stelle an ein Kissen ganz große Anforderungen.",
+    "t": 438
+   },
+   "example_new": "Der Job hat hohe Anforderungen.",
+   "collocation": "Anforderungen stellen an + Akk."
+  },
+  {
+   "id": "v28",
+   "de": "Sinn",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sinne",
+   "en": "meaning, sense",
+   "level": "core",
+   "group": "Leben",
+   "example_video": {
+    "text": "Etwas Sinn im Leben",
+    "t": 520
+   },
+   "example_new": "Was ist der Sinn des Lebens?",
+   "note": "sinnvoll = meaningful"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was braucht man?",
+  "groups": [
+   {
+    "label": "Glück",
+    "items": [
+     "einigermaßen",
+     "der Bestandteil",
+     "wesentlich",
+     "die Gesundheit",
+     "ausgeglichen",
+     "das Selbstvertrauen",
+     "der Sinn",
+     "sich umgeben mit",
+     "abfärben auf",
+     "anstecken"
+    ]
+   },
+   {
+    "label": "Küche",
+    "items": [
+     "der Herd",
+     "das Besteck",
+     "das Gewürz",
+     "der Kühlschrank",
+     "die Lebensmittel",
+     "die Schüssel"
+    ]
+   },
+   {
+    "label": "Bad und Schlafzimmer",
+    "items": [
+     "der Rasierapparat",
+     "das Waschbecken",
+     "das Handtuch",
+     "bequem",
+     "die Bettwäsche"
+    ]
+   },
+   {
+    "label": "Leben und Dinge",
+    "items": [
+     "materiell",
+     "der Gegenstand",
+     "überleben",
+     "verzichten auf",
+     "vorsätzlich",
+     "der Zufall",
+     "die Anforderung"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "brauchen + nicht / kein … zu",
+   "title_en": "Not needing to: brauchen nicht … zu (= nicht müssen)",
+   "level_note": null,
+   "explanation": "brauchen has two uses: with an object (Man braucht ein Smartphone) and as a modal-like verb with nicht/kein/nur + zu-infinitive meaning 'not have to' (Du brauchst nicht zu kommen = Du musst nicht kommen). In everyday speech, people often leave out zu (Du brauchst nicht kommen). With objects, nicht unbedingt softens: Man braucht nicht unbedingt ein Smartphone. Note: The opposite of müssen is nicht müssen / nicht brauchen zu – NOT nicht dürfen (= must not).",
+   "table": {
+    "head": [
+     "Struktur",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "brauchen + Akk.",
+      "to need",
+      "Man braucht einen Herd."
+     ],
+     [
+      "nicht unbedingt brauchen",
+      "not necessarily need",
+      "Man braucht nicht unbedingt ein Smartphone."
+     ],
+     [
+      "nicht … zu + Inf.",
+      "don't have to",
+      "Du brauchst nicht zu kochen."
+     ],
+     [
+      "nur … zu + Inf.",
+      "only have to",
+      "Du brauchst nur zu fragen."
+     ],
+     [
+      "nicht dürfen",
+      "must not",
+      "Hier darf man nicht rauchen."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Aber man braucht nicht unbedingt ein Smartphone.",
+     "t": 213
+    },
+    {
+     "text": "eigentlich braucht man nicht viel",
+     "t": 228
+    },
+    {
+     "text": "Einen Fernseher brauchen wir nicht mehr",
+     "t": 238
+    }
+   ],
+   "examples_new": [
+    "Du brauchst heute nicht zu kochen, wir gehen essen.",
+    "Sie brauchen nur zu unterschreiben.",
+    "Wir brauchen keinen Fernseher."
+   ],
+   "pitfall": "Don't confuse: Du musst nicht kommen (no obligation) = Du brauchst nicht zu kommen. But: Du darfst nicht kommen = you are not allowed to come!",
+   "quick_check": [
+    {
+     "q": "Du ___ nicht zu kommen. (no need)",
+     "a": "brauchst"
+    },
+    {
+     "q": "Man braucht nicht ___ ein Smartphone. (necessarily)",
+     "a": "unbedingt"
+    },
+    {
+     "q": "Sie brauchen nur ___ unterschreiben.",
+     "a": "zu"
+    }
+   ]
+  },
+  {
+   "title_de": "indem, statt … zu, um … zu",
+   "title_en": "Review: um … zu – what you need something for",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 24)",
+   "explanation": "indem answers the question 'How? / By what means?' and is a subordinating conjunction (verb at the end): Ich gestalte meinen Feierabend, indem ich koche. statt … zu + infinitive = instead of doing: statt sich zu treffen. um … zu + infinitive = in order to: um früh aufstehen zu können. With all three, the infinitive with zu goes to the end; with separable verbs, zu goes in the middle (aufzustehen). The video's key question uses um … zu: Was braucht man, um glücklich zu sein? / um zu kochen / um klarzukommen. With reflexive verbs, the pronoun comes before zu: um sich zu verbinden.",
+   "table": {
+    "head": [
+     "Konnektor",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "indem + Verb am Ende",
+      "by (doing)",
+      "…, indem ich einkaufen gehe."
+     ],
+     [
+      "statt … zu + Inf.",
+      "instead of (doing)",
+      "statt sich zu treffen"
+     ],
+     [
+      "um … zu + Inf.",
+      "in order to",
+      "um mit Freunden abzuhängen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Man braucht einen Kühlschrank, um Lebensmittel zu kühlen.",
+    "Ich lese, um zu entspannen.",
+    "Man braucht Freunde, um glücklich zu sein."
+   ],
+   "pitfall": "indem is NOT the same as 'in dem' (= in which): Ich lerne, indem ich lese (by reading) vs. das Haus, in dem ich wohne. Separable verbs: um früh aufzustehen, statt fernzusehen.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ ich Videos schaue.",
+     "a": "indem"
+    },
+    {
+     "q": "___ zu kochen, bestellen wir Pizza.",
+     "a": "Statt"
+    },
+    {
+     "q": "Ich jogge, ___ fit zu bleiben.",
+     "a": "um"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Was braucht man im Leben, um einigermaßen glücklich zu sein?",
+     "t": 4
+    },
+    {
+     "text": "um sich zu verbinden und sich ab und zu zu sprechen",
+     "t": 158
+    },
+    {
+     "text": "einen Herd oder Feuer, um zu kochen",
+     "t": 288
+    }
+   ]
+  },
+  {
+   "title_de": "sich freuen auf / über; worauf? – darauf",
+   "title_en": "Verbs with prepositions: verzichten auf, sich umgeben mit",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 24)",
+   "explanation": "sich freuen auf + Akk. = to look forward to (something in the future). sich freuen über + Akk. = to be happy about (something that is here or has happened). Question word: worauf? / worüber? (things), auf wen? / über wen? (people). If a clause or infinitive follows, use darauf / darüber as a placeholder: Ich freue mich darauf, mit Freunden Zeit zu verbringen. More verbs with prepositions: verzichten auf + Akk. (do without), sich umgeben mit + Dat. (surround oneself with), Anforderungen stellen an + Akk., abfärben auf + Akk. Question: Worauf kannst du nicht verzichten? – Darauf …",
+   "table": {
+    "head": [
+     "Verb",
+     "Bedeutung",
+     "Frage",
+     "Platzhalter"
+    ],
+    "rows": [
+     [
+      "sich freuen auf + Akk.",
+      "Zukunft: look forward to",
+      "Worauf?",
+      "darauf, … zu / dass …"
+     ],
+     [
+      "sich freuen über + Akk.",
+      "Gegenwart/Vergangenheit: be glad about",
+      "Worüber?",
+      "darüber, dass …"
+     ],
+     [
+      "sich konzentrieren auf",
+      "concentrate on",
+      "Worauf?",
+      "darauf"
+     ],
+     [
+      "zu tun haben mit",
+      "be busy with",
+      "Womit?",
+      "damit"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich kann auf Fleisch verzichten.",
+    "Er umgibt sich mit netten Menschen.",
+    "Worauf kannst du nicht verzichten?"
+   ],
+   "pitfall": "auf = future, über = present/past: Ich freue mich auf deinen Besuch (it will happen) – Ich freue mich über deinen Besuch (you are here now). And: worauf (not *auf was* in written German).",
+   "quick_check": [
+    {
+     "q": "Ich freue mich ___ das Wochenende. (Zukunft)",
+     "a": "auf"
+    },
+    {
+     "q": "Sie freut sich ___ die Blumen. (hat sie bekommen)",
+     "a": "über"
+    },
+    {
+     "q": "___ freust du dich am meisten?",
+     "a": "Worauf"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "muss man sich mit glücklichen Sachen umgeben",
+     "t": 119
+    },
+    {
+     "text": "Ich habe selbst einen Computer und möchte darauf nicht verzichten.",
+     "t": 238
+    },
+    {
+     "text": "Ich stelle an ein Kissen ganz große Anforderungen.",
+     "t": 438
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komposita im Haushalt",
+  "explanation": "Household words are compounds with stress on the first part: der KÜHLschrank, das WASCHbecken, die BETTwäsche, das HANDtuch, der RAsierapparat. The article comes from the last part: der Schrank, das Becken, die Wäsche, das Tuch.",
+  "items": [
+   {
+    "de": "der Kühlschrank",
+    "note": "KÜHL-schrank"
+   },
+   {
+    "de": "das Waschbecken",
+    "note": "WASCH-be-cken"
+   },
+   {
+    "de": "die Bettwäsche",
+    "note": "BETT-wä-sche"
+   },
+   {
+    "de": "der Rasierapparat",
+    "note": "ra-SIER-ap-pa-rat"
+   }
+  ],
+  "task": "Nennen Sie fünf Dinge in Ihrer Küche und fünf in Ihrem Bad mit Artikel."
+ },
+ "real_life": [
+  {
+   "title": "Die erste eigene Wohnung",
+   "context": "Eine Mutter und ihr Sohn planen. / A mother and her son plan.",
+   "lines": [
+    {
+     "speaker": "Mutter",
+     "text": "Was brauchst du noch für die Küche?"
+    },
+    {
+     "speaker": "Felix",
+     "text": "Einen Topf, eine Pfanne, Besteck und ein paar Schüsseln. Eine Mikrowelle brauche ich nicht."
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Und fürs Bad? Handtücher hast du?"
+    },
+    {
+     "speaker": "Felix",
+     "text": "Ja. Du brauchst nicht alles zu kaufen, Mama! Ich habe schon viel."
+    },
+    {
+     "speaker": "Mutter",
+     "text": "Gut. Aber auf ein bequemes Bett solltest du nicht verzichten."
+    }
+   ]
+  },
+  {
+   "title": "Digital Detox",
+   "context": "Zwei Kolleginnen in der Pause. / Two colleagues on a break.",
+   "lines": [
+    {
+     "speaker": "Nina",
+     "text": "Ich war eine Woche ohne Handy im Urlaub."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Vorsätzlich? Wie hast du das überlebt?"
+    },
+    {
+     "speaker": "Nina",
+     "text": "Am Anfang war es schwer, aber danach war ich total ausgeglichen."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Das möchte ich auch mal machen – aber nur zehn Minuten lang!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Im Haushalt",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Herd",
+     "stove"
+    ],
+    [
+     "das Besteck",
+     "cutlery"
+    ],
+    [
+     "die Schüssel",
+     "bowl"
+    ],
+    [
+     "das Waschbecken",
+     "washbasin"
+    ],
+    [
+     "das Handtuch",
+     "towel"
+    ],
+    [
+     "die Bettwäsche",
+     "bed linen"
+    ],
+    [
+     "bequem",
+     "comfortable"
+    ],
+    [
+     "verzichten auf",
+     "to do without"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Was braucht man?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was braucht Person 1 zum Glück?",
+     "options": [
+      "Freunde, Zeit, Familie, Frau, Kinder, Arbeit",
+      "nur Geld",
+      "Ruhe"
+     ],
+     "answer": 0,
+     "explain": "Die Liste von Person 1.",
+     "t": 38
+    },
+    {
+     "q": "Warum braucht man laut Person 9 ein Handy?",
+     "options": [
+      "um mit geliebten Menschen in Kontakt zu bleiben",
+      "um Spiele zu spielen",
+      "für die Arbeit"
+     ],
+     "answer": 0,
+     "explain": "„… um sich zu verbinden …“",
+     "t": 158
+    },
+    {
+     "q": "Was braucht Person 14 nicht mehr?",
+     "options": [
+      "einen Fernseher",
+      "einen Computer",
+      "ein Telefon"
+     ],
+     "answer": 0,
+     "explain": "„Einen Fernseher brauchen wir nicht mehr …“",
+     "t": 238
+    },
+    {
+     "q": "Was ist der Hauptbestandteil des Schlafzimmers laut Person 30?",
+     "options": [
+      "die Matratze",
+      "der Schrank",
+      "die Lampe"
+     ],
+     "answer": 0,
+     "explain": "„Die Matratze ist schon echt der Hauptbestandteil …“",
+     "t": 417
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 10 war zufällig zwei Wochen ohne Elektronik.",
+     "answer": false,
+     "explain": "„Vorsätzlich.“",
+     "t": 185
+    },
+    {
+     "q": "Person 21 hat eine Mikrowelle.",
+     "answer": false,
+     "explain": "„Nein, habe ich nicht.“",
+     "t": 341
+    },
+    {
+     "q": "Cari hat ihren Schreibtisch in der Küche.",
+     "answer": true,
+     "explain": "„… wie bei mir zum Beispiel?“",
+     "t": 472
+    },
+    {
+     "q": "Janusch braucht seine Gitarre zum Glück.",
+     "answer": true,
+     "explain": "„Meine Gitarre …“",
+     "t": 520
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "brauchen nicht … zu",
+   "instruction_de": "Ergänzen Sie brauchst, brauchen, zu oder unbedingt.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Du ___ heute nicht zu kochen.",
+     "answers": [
+      "brauchst"
+     ],
+     "explain": "du brauchst."
+    },
+    {
+     "q": "Wir brauchen nicht ___ warten.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "nicht … zu + Infinitiv."
+    },
+    {
+     "q": "Man braucht nicht ___ ein Smartphone.",
+     "answers": [
+      "unbedingt"
+     ],
+     "explain": "nicht unbedingt = not necessarily."
+    },
+    {
+     "q": "Sie ___ nur zu unterschreiben. (Sie, formell)",
+     "answers": [
+      "brauchen"
+     ],
+     "explain": "Sie brauchen."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie um, zu oder sich.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Man braucht einen Herd, ___ zu kochen.",
+     "answers": [
+      "um"
+     ],
+     "explain": "um … zu."
+    },
+    {
+     "q": "Man braucht einen Kühlschrank, um Sachen ___ kühlen.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "um … zu."
+    },
+    {
+     "q": "Man braucht ein Handy, um ___ zu verbinden.",
+     "answers": [
+      "sich"
+     ],
+     "explain": "reflexiv vor zu."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Verben mit Präposition",
+   "instruction_de": "Ergänzen Sie auf, mit oder an.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Ich möchte nicht ___ meinen Computer verzichten.",
+     "answers": [
+      "auf"
+     ],
+     "explain": "verzichten auf."
+    },
+    {
+     "q": "Man muss sich ___ glücklichen Menschen umgeben.",
+     "answers": [
+      "mit"
+     ],
+     "explain": "sich umgeben mit."
+    },
+    {
+     "q": "Ich stelle hohe Anforderungen ___ ein Kissen.",
+     "answers": [
+      "an"
+     ],
+     "explain": "Anforderungen stellen an."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "um glücklich zu sein?",
+      "Was",
+      "man",
+      "braucht"
+     ],
+     "answer": "Was braucht man, um glücklich zu sein?",
+     "alt": []
+    },
+    {
+     "words": [
+      "nicht",
+      "Darauf",
+      "verzichten.",
+      "möchte ich"
+     ],
+     "answer": "Darauf möchte ich nicht verzichten.",
+     "alt": []
+    },
+    {
+     "words": [
+      "nicht zu kommen.",
+      "Du",
+      "brauchst"
+     ],
+     "answer": "Du brauchst nicht zu kommen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "steckt an.",
+      "Liebe"
+     ],
+     "answer": "Liebe steckt an.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Grammatik",
+   "title_de": "müssen, brauchen oder dürfen?",
+   "instruction_de": "Welcher Satz bedeutet „Es ist nicht nötig“?",
+   "instruction_en": "Which sentence means 'it is not necessary'?",
+   "items": [
+    {
+     "q": "Ein Smartphone ist nicht nötig.",
+     "options": [
+      "Man braucht nicht unbedingt ein Smartphone.",
+      "Man darf kein Smartphone haben.",
+      "Man muss ein Smartphone haben."
+     ],
+     "answer": 0,
+     "explain": "brauchen nicht = nicht nötig.",
+     "t": 213
+    },
+    {
+     "q": "Ein Fernseher ist nicht mehr nötig.",
+     "options": [
+      "Einen Fernseher brauchen wir nicht mehr.",
+      "Einen Fernseher dürfen wir nicht mehr.",
+      "Einen Fernseher müssen wir haben."
+     ],
+     "answer": 0,
+     "explain": "brauchen nicht mehr.",
+     "t": 238
+    },
+    {
+     "q": "Was man nicht braucht:",
+     "options": [
+      "Eigentlich braucht man nicht viel.",
+      "Man darf nicht viel.",
+      "Man muss viel haben."
+     ],
+     "answer": 0,
+     "explain": "brauchen nicht viel.",
+     "t": 228
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Was ich zum Glück brauche",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Was brauchen Sie, um glücklich zu sein? Auf welche drei Gegenstände können Sie nicht verzichten, und was brauchen Sie nicht? Benutzen Sie um … zu, verzichten auf und brauchen nicht.",
+   "instruction_en": "Write 80–100 words about what you need to be happy.",
+   "items": [
+    {
+     "q": "Menschen – Gegenstände – was nicht nötig ist"
+    }
+   ],
+   "model": "Um glücklich zu sein, brauche ich vor allem meine Familie und ein paar gute Freunde. Gesundheit ist natürlich auch ein wesentlicher Bestandteil. Bei den Gegenständen bin ich ziemlich einfach: Auf meinen Herd kann ich nicht verzichten, weil ich jeden Tag koche. Außerdem brauche ich ein bequemes Bett, um gut zu schlafen, und mein Fahrrad, um zur Arbeit zu fahren. Einen Fernseher brauche ich dagegen nicht, und eigentlich brauche ich auch nicht ständig mein Smartphone. Letztes Jahr habe ich vorsätzlich eine Woche ohne Handy gelebt – das war sehr entspannend!"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Spiel: Die einsame Insel. Sie dürfen nur fünf Gegenstände mitnehmen. Diskutieren Sie. / Desert island game.",
+  "prep": [
+   "Jede Person wählt fünf Gegenstände aus dem Video.",
+   "Begründen Sie mit um … zu.",
+   "Einigen Sie sich auf eine gemeinsame Liste von fünf Dingen."
+  ],
+  "starters": [
+   "Ich würde … mitnehmen, um … zu …",
+   "Auf … kann ich nicht verzichten.",
+   "Wir brauchen nicht unbedingt …",
+   "Was ist wichtiger: … oder …?",
+   "Einverstanden!"
+  ],
+  "checklist": [
+   "I used um … zu.",
+   "I used verzichten auf.",
+   "I used brauchen nicht.",
+   "We agreed on a list."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Du brauchst nicht ___ kommen.",
+    "a": "zu"
+   },
+   {
+    "q": "Gegenteil von „müssen“ (keine Pflicht)?",
+    "a": "nicht müssen / nicht brauchen zu"
+   },
+   {
+    "q": "verzichten ___ + Akk.",
+    "a": "auf"
+   },
+   {
+    "q": "Was braucht man, um zu kochen?",
+    "a": "einen Herd (und Töpfe)"
+   },
+   {
+    "q": "Was bedeutet „Liebe steckt an“?",
+    "a": "Liebe überträgt sich auf andere"
+   },
+   {
+    "q": "Artikel von „Besteck“?",
+    "a": "das"
+   },
+   {
+    "q": "Was ist ein Waschbecken?",
+    "a": "ein Becken zum Händewaschen"
+   }
+  ],
+  "can_do": [
+   "I can talk about what makes me happy.",
+   "I can name objects in every room.",
+   "I can use um … zu and brauchen nicht … zu.",
+   "I can say what I can't do without."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was brauchen Sie, um glücklich zu sein?",
+   "Auf welchen Gegenstand können Sie nicht verzichten?",
+   "Könnten Sie zwei Wochen ohne Handy leben?",
+   "Beschreiben Sie Ihre Küche: Was haben Sie, was brauchen Sie nicht?"
+  ]
+ },
+ "culture_note": {
+  "title": "Digital Detox und Minimalismus",
+  "text": "More and more Germans try a 'Digital Detox' – a few days or weeks without smartphone and internet. There are special offline holidays, hiking tours and monasteries that offer 'phone-free' stays. At the same time, minimalism is popular: people reduce their belongings, give things away on platforms like 'Kleinanzeigen' or at 'Tauschpartys' and only keep what they really need. Surveys regularly show that what Germans consider most important for happiness are not things, but health, family, partnership and friends – exactly as the people in the video say."
+ }
+}

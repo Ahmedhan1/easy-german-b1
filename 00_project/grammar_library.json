@@ -4321,5 +4321,66 @@
    }
   ],
   "first_ep": 54
+ },
+ "brauchen_nicht_zu": {
+  "title_de": "brauchen + nicht / kein … zu",
+  "title_en": "Not needing to: brauchen nicht … zu (= nicht müssen)",
+  "level_note": null,
+  "explanation": "brauchen has two uses: with an object (Man braucht ein Smartphone) and as a modal-like verb with nicht/kein/nur + zu-infinitive meaning 'not have to' (Du brauchst nicht zu kommen = Du musst nicht kommen). In everyday speech, people often leave out zu (Du brauchst nicht kommen). With objects, nicht unbedingt softens: Man braucht nicht unbedingt ein Smartphone. Note: The opposite of müssen is nicht müssen / nicht brauchen zu – NOT nicht dürfen (= must not).",
+  "table": {
+   "head": [
+    "Struktur",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "brauchen + Akk.",
+     "to need",
+     "Man braucht einen Herd."
+    ],
+    [
+     "nicht unbedingt brauchen",
+     "not necessarily need",
+     "Man braucht nicht unbedingt ein Smartphone."
+    ],
+    [
+     "nicht … zu + Inf.",
+     "don't have to",
+     "Du brauchst nicht zu kochen."
+    ],
+    [
+     "nur … zu + Inf.",
+     "only have to",
+     "Du brauchst nur zu fragen."
+    ],
+    [
+     "nicht dürfen",
+     "must not",
+     "Hier darf man nicht rauchen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Du brauchst heute nicht zu kochen, wir gehen essen.",
+   "Sie brauchen nur zu unterschreiben.",
+   "Wir brauchen keinen Fernseher."
+  ],
+  "pitfall": "Don't confuse: Du musst nicht kommen (no obligation) = Du brauchst nicht zu kommen. But: Du darfst nicht kommen = you are not allowed to come!",
+  "quick_check": [
+   {
+    "q": "Du ___ nicht zu kommen. (no need)",
+    "a": "brauchst"
+   },
+   {
+    "q": "Man braucht nicht ___ ein Smartphone. (necessarily)",
+    "a": "unbedingt"
+   },
+   {
+    "q": "Sie brauchen nur ___ unterschreiben.",
+    "a": "zu"
+   }
+  ],
+  "first_ep": 57
  }
 }
