@@ -1,0 +1,1594 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 94,
+ "video_id": "iU2aMi4bLNs",
+ "video_title": "German Road Signs | Super Easy German (61)",
+ "duration_s": 483,
+ "title_de": "Verkehrszeichen in Deutschland",
+ "title_en": "German road signs",
+ "hook": "On a freezing day in Berlin, Cari and Janusz explain the road signs they pass: right of way, no entry, the absolute no-stopping zone with '5000 special rules', one-way streets where bikes may go both ways, cobblestones, Tempo-30 zones – and Janusz confesses how he once got his lorry stuck in a medieval town gate.",
+ "study_time_min": 130,
+ "outcomes": [
+  {
+   "de": "Ich verstehe wichtige Verkehrszeichen.",
+   "en": "I understand important road signs."
+  },
+  {
+   "de": "Ich kann Verkehrsregeln mit dürfen und müssen erklären.",
+   "en": "I can explain traffic rules with dürfen and müssen."
+  },
+  {
+   "de": "Ich kann sagen, was fast passiert wäre.",
+   "en": "I can say what almost happened."
+  },
+  {
+   "de": "Ich kann über Parken in der Stadt sprechen.",
+   "en": "I can talk about parking in the city."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Regeln erklären",
+   "eine Panne erzählen",
+   "Wege beschreiben"
+  ],
+  "wortschatz": [
+   "Verkehr",
+   "Straße",
+   "Regeln"
+  ],
+  "grammatik": [
+   "man darf / man muss",
+   "Fast wäre ich gestolpert.",
+   "Hier wird gewarnt."
+  ],
+  "aussprache": [
+   "Komposita: Einbahnstraße, Halteverbot"
+  ],
+  "landeskunde": "Tempo 30, Umweltzone und Parken",
+  "film": "German Road Signs"
+ },
+ "meet_episode": {
+  "intro": "A Super Easy German walk through Berlin's Prenzlauer Berg: Cari explains the road signs, and Janusz, a former lorry driver, adds a funny story.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusz",
+    "role": "presenter"
+   }
+  ],
+  "format": "Walk with explanations.",
+  "before_watch": [
+   "Which road signs do you know?",
+   "Do you drive or cycle?",
+   "Is it easy to park in your city?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the weather like?",
+     "options": [
+      "Very cold",
+      "Hot",
+      "Rainy and warm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do Cari and Janusz explain?",
+     "options": [
+      "Road signs",
+      "Bus timetables",
+      "Shop signs"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was Janusz's job?",
+     "options": [
+      "Lorry driver",
+      "Bus driver",
+      "Police officer"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Who may drive into the 'no entry' street?",
+     "options": [
+      "Only the trams",
+      "Taxis",
+      "Everyone"
+     ],
+     "answer": 0,
+     "t": 77
+    },
+    {
+     "q": "What does the green H in a yellow circle mean?",
+     "options": [
+      "A bus or tram stop",
+      "A hospital",
+      "A hotel"
+     ],
+     "answer": 0,
+     "t": 101
+    },
+    {
+     "q": "When is the night-bus stop in use?",
+     "options": [
+      "Between 11 pm and 7 am",
+      "All day",
+      "Only on weekends"
+     ],
+     "answer": 0,
+     "t": 222
+    },
+    {
+     "q": "Why are there Tempo-30 zones?",
+     "options": [
+      "To protect children and reduce noise",
+      "To save petrol",
+      "For tourists"
+     ],
+     "answer": 0,
+     "t": 345
+    },
+    {
+     "q": "How did people react to Janusz's accident?",
+     "options": [
+      "They laughed",
+      "They called the police",
+      "They shouted at him"
+     ],
+     "answer": 0,
+     "t": 422
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Wir sind in Berlin, es ist eiskalt, und heute machen Janusz und ich einen Spaziergang. Wir zeigen euch unterwegs typische Verkehrszeichen, die ihr in Deutschland seht. Los geht's!",
+   "flag": "unclear",
+   "note": "Vulgar word for 'very cold' replaced"
+  },
+  {
+   "id": "s002",
+   "t": 15,
+   "speaker": "Cari",
+   "text": "Über dieser Ampel sehen wir zwei Schilder. Das obere Schild ist ein Vorfahrtszeichen. Es heißt „Vorfahrt achten“. Das heißt, dass die andere Straße Vorfahrt hat. Und wenn die Ampel aus ist, muss man die anderen zuerst fahren lassen. Diese Reihe darf nur dann fahren, wenn kein Auto auf der anderen Straße fährt.",
+   "flag": "unclear",
+   "note": "ASR: 'achtung vorfahrt'; the sign's name is 'Vorfahrt gewähren / achten'"
+  },
+  {
+   "id": "s003",
+   "t": 43,
+   "speaker": "Cari",
+   "text": "Darunter das Zeichen, das blaue Zeichen mit dem weißen Pfeil, heißt: Hier darf man nur geradeaus fahren und rechts abbiegen, nicht links."
+  },
+  {
+   "id": "s004",
+   "t": 54,
+   "speaker": "Cari",
+   "text": "Dieses Zeichen, das aussieht wie ein viereckiger Spiegel, heißt „Vorfahrtstraße“. Das Vorfahrtszeichen zeigt an, dass die Menschen, die auf dieser Straße fahren, Vorfahrt haben. Das heißt: Wenn die Ampel nicht funktioniert, dann können sie fahren, und die anderen müssen warten."
+  },
+  {
+   "id": "s005",
+   "t": 77,
+   "speaker": "Cari",
+   "text": "Dieses Zeichen mit dem roten Kreis und dem weißen Strich heißt „Einfahrt verboten“. Hier darfst du nicht reinfahren. Die Einzigen, die hier fahren dürfen, sind die Trams."
+  },
+  {
+   "id": "s006",
+   "t": 90,
+   "speaker": "Cari",
+   "text": "So sieht ein typisches Straßenschild in Berlin aus: Hier trifft die Danziger Straße auf die Pappelallee."
+  },
+  {
+   "id": "s007",
+   "t": 101,
+   "speaker": "Cari",
+   "text": "Das grüne H im gelben Kreis steht für Haltestelle. Hier ist eine Haltestelle. Wenn ihr dieses Zeichen seht, könnt ihr in einen Bus oder eine Tram einsteigen."
+  },
+  {
+   "id": "s008",
+   "t": 113,
+   "speaker": "Cari",
+   "text": "Dieses Schild, das Kreuz mit Rot und Blau, heißt „absolutes Halteverbot“. Das absolute Halteverbot heißt: Hier darf man nicht stehen bleiben, nicht einmal für eine Minute, und nicht mal, um eine Person rauszulassen oder reinzulassen. Der weiße Pfeil zeigt an, in welche Richtung das Halteverbot gilt. Hier, an diesem Bürgersteig, darf man nicht halten. Niemals und zu keiner Zeit."
+  },
+  {
+   "id": "s009",
+   "t": 146,
+   "speaker": "Cari",
+   "text": "Jetzt wird's kompliziert, denn wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe. Jetzt sehen wir ein absolutes Halteverbotsschild mit Ausnahmen. Dieses Schild zeigt an, dass es auf dem Seitenstreifen ein absolutes Halteverbot gibt, allerdings nur von Montag bis Freitag, von 9 bis 12 Uhr."
+  },
+  {
+   "id": "s010",
+   "t": 173,
+   "speaker": "Cari",
+   "text": "Allerdings gibt es Ausnahmen: Man darf beladen und entladen, einsteigen und aussteigen. Auf dem Seitenstreifen darf man auch parken, allerdings nur mit Parkschein oder Bewohnerausweis für Zone 43, montags bis freitags. Die Uhrzeiten können wir leider nicht lesen.",
+   "flag": "unclear",
+   "note": "ASR: 'meiendorf … dort darf man auch taten'"
+  },
+  {
+   "id": "s011",
+   "t": 197,
+   "speaker": "Cari",
+   "text": "Hier hat jemand keinen Bewohnerausweis und keinen Parkschein, sondern hat einen Zettel im Auto hinterlassen: „Bin im Späti, bin gleich wieder da.“",
+   "flag": "unclear",
+   "note": "ASR: 'vin im spätkauf'"
+  },
+  {
+   "id": "s012",
+   "t": 209,
+   "speaker": "Cari",
+   "text": "Dieses Schild heißt: Man muss rechts abbiegen. Außer Fahrräder, die sind frei und dürfen fahren, wohin sie wollen."
+  },
+  {
+   "id": "s013",
+   "t": 222,
+   "speaker": "Cari",
+   "text": "Diese Haltestelle gibt es nur zwischen 23 und 7 Uhr. Sie ist nur für Nachtbusse. Sonst, tagsüber, passiert hier nichts."
+  },
+  {
+   "id": "s014",
+   "t": 232,
+   "speaker": "Cari",
+   "text": "Endlich ein Schild, auf dem auch steht, was es heißt: Einbahnstraße. Einbahnstraße heißt, dass es auf dieser Straße nur eine Bahn gibt. Das heißt, man darf nur in eine Richtung fahren, nämlich in die Richtung des weißen Pfeils. Aber Fahrräder dürfen in beide Richtungen fahren."
+  },
+  {
+   "id": "s015",
+   "t": 259,
+   "speaker": "Cari",
+   "text": "Das Schild mit dem Ausrufezeichen ist vermutlich international bekannt als Achtungszeichen. Hier wird vor einer Gefahr gewarnt, nämlich vor Straßenschäden und Gehwegschäden. Das werden wir jetzt mal untersuchen.",
+   "flag": "unclear",
+   "note": "Part of the sign unreadable"
+  },
+  {
+   "id": "s016",
+   "t": 285,
+   "speaker": "Cari",
+   "text": "Wir suchen immer noch nach den Gehwegschäden. Da ist einer! Da ist noch einer! Fast wäre ich gestolpert. Gut, dass ich gewarnt wurde."
+  },
+  {
+   "id": "s017",
+   "t": 303,
+   "speaker": "Cari",
+   "text": "Straßenschäden haben wir jetzt hier noch nicht gefunden. Aber das ist eine typische alte Straße in Berlin und auch in anderen Städten in Deutschland. Das nennt sich Kopfsteinpflaster. Das ist schon sehr alt, und es wird einfach heute noch behalten, weil es so schön aussieht."
+  },
+  {
+   "id": "s018",
+   "t": 324,
+   "speaker": "Cari",
+   "text": "Hier haben wir nun einen echten Straßenschaden entdeckt: ein Loch im Kopfsteinpflaster. Nicht so angenehm, hier mit dem Fahrrad herzufahren."
+  },
+  {
+   "id": "s019",
+   "t": 335,
+   "speaker": "Cari",
+   "text": "Hier hat jemand auf kreative Weise nach Weihnachten seinen Tannenbaum entsorgt."
+  },
+  {
+   "id": "s020",
+   "t": 345,
+   "speaker": "Cari",
+   "text": "In Wohngegenden in Deutschland gibt es oft Tempo-30-Zonen. In Tempo-30-Zonen darf man nur 30 Kilometer pro Stunde fahren, damit man auf Kinder aufpasst und nicht so viel Krach macht. Dieses Zeichen zeigt an, dass die Tempo-30-Zone hier zu Ende ist."
+  },
+  {
+   "id": "s021",
+   "t": 367,
+   "speaker": "Cari",
+   "text": "Falls ihr mal nach Berlin zieht, dann überlegt euch gut, ob ihr hier ein Auto haben wollt. Denn es ist super schwierig, in Berlin einen Parkplatz zu finden. Es ist fast immer überall voll. Und wenn ein freier Parkplatz da ist, so wie da hinten, dann ist es meistens ein Anwohnerparkplatz."
+  },
+  {
+   "id": "s022",
+   "t": 387,
+   "speaker": "Cari",
+   "text": "Dieses Schild zeigt, dass die Brücke hier nur 3,90 Meter hoch ist. Janusz, du warst mal Lkw-Fahrer. Hast du schon mal so ein Zeichen übersehen?"
+  },
+  {
+   "id": "s023",
+   "t": 399,
+   "speaker": "Janusz",
+   "text": "Ja, das habe ich einmal. In Ingolstadt in Bayern stand ich plötzlich vor einem mittelalterlichen Stadttor, und meiner Einschätzung nach wäre es zu niedrig für mich. Aber dann dachte ich mir: Die hätten sich was dabei gedacht. Warum steht das plötzlich mitten auf der Straße?"
+  },
+  {
+   "id": "s024",
+   "t": 422,
+   "speaker": "Janusz",
+   "text": "Also habe ich versucht, da vorsichtig durchzufahren, und bin tatsächlich stecken geblieben. Ganz schrecklich, mittendrin stecken geblieben. Und dann habe ich mit Ach und Krach und mit Lärm zurückgesetzt und Teile von der Mauer abgebrochen und bin abgehauen. Und ich dachte, die Leute würden mit mir schimpfen und mich schlagen wollen, aber sie lachten sich nur kaputt."
+  },
+  {
+   "id": "s025",
+   "t": 447,
+   "speaker": "Cari",
+   "text": "Jetzt wissen wir, dass solche Schilder sehr nützlich sind. Das war unser Video über Verkehrszeichen in Berlin. Jetzt frieren unsere Finger und unsere Füße nicht mehr, und wir gehen rein. Liebe Grüße und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 458,
+   "asr": "Subscribe, like and Patreon plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:38–08:03) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Super Easy German walk through Berlin (Prenzlauer Berg) explaining road signs. Lower-case auto captions with many errors; corrected where the sign shown makes the meaning clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "es arschkalt",
+   "edited": "es ist eiskalt",
+   "reason": "Vulgar intensifier replaced",
+   "confidence": "high"
+  },
+  {
+   "t": 54,
+   "asr": "viereckiges spiegel … das vortrag solchen",
+   "edited": "viereckiger Spiegel … Das Vorfahrtszeichen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 101,
+   "asr": "das grüne haar im gelben kreis",
+   "edited": "Das grüne H im gelben Kreis",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 182,
+   "asr": "dort darf man auch taten",
+   "edited": "darf man auch parken",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 197,
+   "asr": "keinen tag schein",
+   "edited": "keinen Parkschein",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 248,
+   "asr": "des weißen files",
+   "edited": "des weißen Pfeils",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 319,
+   "asr": "oder sind löcher",
+   "edited": "(omitted)",
+   "reason": "Fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 447,
+   "asr": "gallianis",
+   "edited": "(omitted)",
+   "reason": "Fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 454,
+   "asr": "jetzt führen wir unsere finger",
+   "edited": "Jetzt frieren unsere Finger … nicht mehr",
+   "reason": "ASR",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Verkehrszeichen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Verkehrszeichen",
+   "en": "road sign",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Wir zeigen euch unterwegs typische Verkehrszeichen",
+    "t": 0
+   },
+   "example_new": "Lern die Verkehrszeichen für den Führerschein!",
+   "note": "auch: das Straßenschild"
+  },
+  {
+   "id": "v02",
+   "de": "Ampel",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ampeln",
+   "en": "traffic light",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Über dieser Ampel sehen wir zwei Schilder.",
+    "t": 15
+   },
+   "example_new": "Die Ampel ist rot."
+  },
+  {
+   "id": "v03",
+   "de": "Vorfahrt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "right of way",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Das heißt, dass die andere Straße Vorfahrt hat.",
+    "t": 15
+   },
+   "example_new": "Wer hat hier Vorfahrt?",
+   "note": "Vorfahrt achten / gewähren"
+  },
+  {
+   "id": "v04",
+   "de": "Pfeil",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Pfeile",
+   "en": "arrow",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "das blaue Zeichen mit dem weißen Pfeil",
+    "t": 43
+   },
+   "example_new": "Folgen Sie dem Pfeil."
+  },
+  {
+   "id": "v05",
+   "de": "abbiegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to turn (off)",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Hier darf man nur geradeaus fahren und rechts abbiegen",
+    "t": 43
+   },
+   "example_new": "An der Ampel links abbiegen.",
+   "forms": "biegt ab – ist abgebogen"
+  },
+  {
+   "id": "v06",
+   "de": "geradeaus",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "straight ahead",
+   "level": "core",
+   "group": "Richtung",
+   "example_video": {
+    "text": "Hier darf man nur geradeaus fahren",
+    "t": 43
+   },
+   "example_new": "Gehen Sie immer geradeaus."
+  },
+  {
+   "id": "v07",
+   "de": "Einfahrt verboten",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "no entry",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "heißt „Einfahrt verboten“",
+    "t": 77
+   },
+   "example_new": "Hier ist Einfahrt verboten."
+  },
+  {
+   "id": "v08",
+   "de": "Halteverbot",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Halteverbote",
+   "en": "no stopping",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "heißt „absolutes Halteverbot“",
+    "t": 113
+   },
+   "example_new": "Im Halteverbot darf man nicht einmal kurz halten.",
+   "note": "das Parkverbot = no parking"
+  },
+  {
+   "id": "v09",
+   "de": "gelten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to apply, to be valid",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "in welche Richtung das Halteverbot gilt",
+    "t": 113
+   },
+   "example_new": "Die Regel gilt für alle.",
+   "forms": "gilt – hat gegolten"
+  },
+  {
+   "id": "v10",
+   "de": "Bürgersteig",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bürgersteige",
+   "en": "pavement, sidewalk",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Hier, an diesem Bürgersteig, darf man nicht halten.",
+    "t": 113
+   },
+   "example_new": "Fahrräder gehören nicht auf den Bürgersteig.",
+   "note": "auch: der Gehweg"
+  },
+  {
+   "id": "v11",
+   "de": "Ausnahme",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausnahmen",
+   "en": "exception",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "ein absolutes Halteverbotsschild mit Ausnahmen",
+    "t": 146
+   },
+   "example_new": "Keine Regel ohne Ausnahme."
+  },
+  {
+   "id": "v12",
+   "de": "beladen / entladen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to load / to unload",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Man darf beladen und entladen",
+    "t": 173
+   },
+   "example_new": "Der Lkw wird gerade entladen.",
+   "forms": "belädt – hat beladen"
+  },
+  {
+   "id": "v13",
+   "de": "Parkschein",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Parkscheine",
+   "en": "parking ticket (pay-and-display)",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "allerdings nur mit Parkschein oder Bewohnerausweis",
+    "t": 173
+   },
+   "example_new": "Hast du einen Parkschein gezogen?"
+  },
+  {
+   "id": "v14",
+   "de": "Bewohnerausweis",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bewohnerausweise",
+   "en": "residents' parking permit",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "oder Bewohnerausweis für Zone 43",
+    "t": 173
+   },
+   "example_new": "Mit dem Bewohnerausweis darf ich vor dem Haus parken.",
+   "note": "auch: der Anwohnerparkausweis"
+  },
+  {
+   "id": "v15",
+   "de": "Späti",
+   "pos": "Nomen (ugs., Berlin)",
+   "article": "der",
+   "plural": "die Spätis",
+   "en": "late-night corner shop",
+   "level": "extra",
+   "group": "Stadt",
+   "example_video": {
+    "text": "„Bin im Späti, bin gleich wieder da.“",
+    "t": 197
+   },
+   "example_new": "Ich hole schnell was im Späti.",
+   "note": "= der Spätkauf"
+  },
+  {
+   "id": "v16",
+   "de": "Einbahnstraße",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Einbahnstraßen",
+   "en": "one-way street",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Endlich ein Schild, auf dem auch steht, was es heißt: Einbahnstraße.",
+    "t": 232
+   },
+   "example_new": "Das ist eine Einbahnstraße!"
+  },
+  {
+   "id": "v17",
+   "de": "Ausrufezeichen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ausrufezeichen",
+   "en": "exclamation mark",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Das Schild mit dem Ausrufezeichen",
+    "t": 259
+   },
+   "example_new": "Am Ende steht ein Ausrufezeichen."
+  },
+  {
+   "id": "v18",
+   "de": "warnen vor",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to warn of",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Hier wird vor einer Gefahr gewarnt",
+    "t": 259
+   },
+   "example_new": "Das Schild warnt vor Glatteis.",
+   "forms": "warnt – hat gewarnt"
+  },
+  {
+   "id": "v19",
+   "de": "stolpern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to trip, to stumble",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Fast wäre ich gestolpert.",
+    "t": 285
+   },
+   "example_new": "Ich bin über einen Stein gestolpert.",
+   "forms": "stolpert – ist gestolpert"
+  },
+  {
+   "id": "v20",
+   "de": "Kopfsteinpflaster",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "cobblestones",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Das nennt sich Kopfsteinpflaster.",
+    "t": 303
+   },
+   "example_new": "Auf Kopfsteinpflaster fährt man schlecht Fahrrad."
+  },
+  {
+   "id": "v21",
+   "de": "entsorgen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to dispose of",
+   "level": "core",
+   "group": "Umwelt",
+   "example_video": {
+    "text": "seinen Tannenbaum entsorgt",
+    "t": 335
+   },
+   "example_new": "Wo kann ich alte Batterien entsorgen?",
+   "forms": "entsorgt – hat entsorgt"
+  },
+  {
+   "id": "v22",
+   "de": "Wohngegend",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wohngegenden",
+   "en": "residential area",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "In Wohngegenden in Deutschland gibt es oft Tempo-30-Zonen.",
+    "t": 345
+   },
+   "example_new": "Wir wohnen in einer ruhigen Wohngegend."
+  },
+  {
+   "id": "v23",
+   "de": "Krach machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make noise",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "und nicht so viel Krach macht",
+    "t": 345
+   },
+   "example_new": "Die Nachbarn machen viel Krach.",
+   "note": "der Krach = der Lärm"
+  },
+  {
+   "id": "v24",
+   "de": "Anwohnerparkplatz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Anwohnerparkplätze",
+   "en": "residents' parking space",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "dann ist es meistens ein Anwohnerparkplatz",
+    "t": 367
+   },
+   "example_new": "Das ist ein Anwohnerparkplatz."
+  },
+  {
+   "id": "v25",
+   "de": "übersehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to overlook, to miss",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Hast du schon mal so ein Zeichen übersehen?",
+    "t": 387
+   },
+   "example_new": "Ich habe das Schild übersehen.",
+   "forms": "übersieht – hat übersehen"
+  },
+  {
+   "id": "v26",
+   "de": "stecken bleiben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to get stuck",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "und bin tatsächlich stecken geblieben",
+    "t": 422
+   },
+   "example_new": "Der Bus ist im Schnee stecken geblieben.",
+   "forms": "bleibt stecken – ist stecken geblieben"
+  },
+  {
+   "id": "v27",
+   "de": "mit Ach und Krach",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "by the skin of one's teeth",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "Und dann habe ich mit Ach und Krach und mit Lärm zurückgesetzt",
+    "t": 422
+   },
+   "example_new": "Er hat die Prüfung mit Ach und Krach bestanden."
+  },
+  {
+   "id": "v28",
+   "de": "sich kaputtlachen",
+   "pos": "Verb, reflexiv, trennbar (ugs.)",
+   "article": null,
+   "plural": null,
+   "en": "to laugh one's head off",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "aber sie lachten sich nur kaputt",
+    "t": 422
+   },
+   "example_new": "Wir haben uns kaputtgelacht.",
+   "forms": "lacht sich kaputt – hat sich kaputtgelacht"
+  }
+ ],
+ "vocab_map": {
+  "title": "Verkehr",
+  "groups": [
+   {
+    "label": "Verkehrszeichen",
+    "items": [
+     "das Verkehrszeichen",
+     "die Ampel",
+     "die Vorfahrt",
+     "der Pfeil",
+     "Einfahrt verboten",
+     "das Halteverbot",
+     "die Einbahnstraße",
+     "das Ausrufezeichen"
+    ]
+   },
+   {
+    "label": "Fahren und Parken",
+    "items": [
+     "abbiegen",
+     "geradeaus",
+     "beladen / entladen",
+     "der Parkschein",
+     "der Bewohnerausweis",
+     "der Anwohnerparkplatz",
+     "übersehen",
+     "stecken bleiben"
+    ]
+   },
+   {
+    "label": "Straße und Stadt",
+    "items": [
+     "der Bürgersteig",
+     "das Kopfsteinpflaster",
+     "die Wohngegend",
+     "der Späti",
+     "entsorgen",
+     "Krach machen"
+    ]
+   },
+   {
+    "label": "Regeln und Erlebnisse",
+    "items": [
+     "gelten",
+     "die Ausnahme",
+     "warnen vor",
+     "stolpern",
+     "mit Ach und Krach",
+     "sich kaputtlachen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "können, wollen und ihre Verneinung",
+   "title_en": "Rules: man darf / man muss / man darf nicht",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 25)",
+   "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations. Traffic rules: dürfen (allowed), nicht dürfen (forbidden), müssen (obligatory). man + modal verb for general rules.",
+   "table": {
+    "head": [
+     "Person",
+     "können",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "kann",
+      "will"
+     ],
+     [
+      "du",
+      "kannst",
+      "willst"
+     ],
+     [
+      "er/sie/es",
+      "kann",
+      "will"
+     ],
+     [
+      "wir",
+      "können",
+      "wollen"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "wollt"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "wollen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Hier darf man nicht parken.",
+    "An der roten Ampel muss man halten.",
+    "Fahrräder dürfen in beide Richtungen fahren."
+   ],
+   "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+   "quick_check": [
+    {
+     "q": "Er ___ gut malen. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "___ du mit ins Kino kommen? (wollen)",
+     "a": "Willst"
+    },
+    {
+     "q": "Ich will nicht, ___ es regnet.",
+     "a": "dass"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Hier darf man nur geradeaus fahren und rechts abbiegen, nicht links.",
+     "t": 43
+    },
+    {
+     "text": "Man muss rechts abbiegen.",
+     "t": 209
+    },
+    {
+     "text": "In Tempo-30-Zonen darf man nur 30 Kilometer pro Stunde fahren",
+     "t": 345
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Unreal past: I almost tripped",
+   "level_note": null,
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal).",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Fast wäre ich gestolpert.",
+     "t": 285
+    },
+    {
+     "text": "denn wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe",
+     "t": 146
+    },
+    {
+     "text": "und meiner Einschätzung nach wäre es zu niedrig für mich",
+     "t": 399
+    }
+   ],
+   "examples_new": [
+    "Fast hätte ich den Bus verpasst.",
+    "Ich wäre fast in das Loch gefahren.",
+    "Ohne das Schild wäre er stecken geblieben."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Review: Hier wird gewarnt.",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Passive in sign language: Hier wird gewarnt. Past: ich wurde gewarnt.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Hier wird vor Glatteis gewarnt.",
+    "Die Straße wird repariert.",
+    "Ich wurde von der Polizei angehalten."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Hier wird vor einer Gefahr gewarnt",
+     "t": 259
+    },
+    {
+     "text": "Gut, dass ich gewarnt wurde.",
+     "t": 285
+    },
+    {
+     "text": "und es wird einfach heute noch behalten",
+     "t": 303
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Komposita: Einbahnstraße, Halteverbot",
+  "explanation": "Traffic compounds are stressed on the first part: EINbahnstraße, HALteverbot, VORfahrtstraße, KOPFsteinpflaster, BÜRgersteig. Long compounds are easier if you split them: Ein-bahn-straße, An-woh-ner-park-platz.",
+  "items": [
+   {
+    "de": "Einbahnstraße",
+    "note": "EIN-bahn-stra-ße"
+   },
+   {
+    "de": "Halteverbot",
+    "note": "HAL-te-ver-bot"
+   },
+   {
+    "de": "Kopfsteinpflaster",
+    "note": "KOPF-stein-pflas-ter"
+   },
+   {
+    "de": "Anwohnerparkplatz",
+    "note": "AN-woh-ner-park-platz"
+   }
+  ],
+  "task": "Sagen Sie: „In der Einbahnstraße mit Kopfsteinpflaster gilt absolutes Halteverbot.“"
+ },
+ "real_life": [
+  {
+   "title": "Fahrstunde",
+   "context": "Ein Fahrlehrer und eine Schülerin. / A driving instructor and a learner.",
+   "lines": [
+    {
+     "speaker": "Fahrlehrer",
+     "text": "Was bedeutet das blaue Schild mit dem weißen Pfeil?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Hier darf man nur geradeaus fahren oder rechts abbiegen."
+    },
+    {
+     "speaker": "Fahrlehrer",
+     "text": "Richtig. Und hier ist eine Tempo-30-Zone. Wie schnell dürfen Sie fahren?"
+    },
+    {
+     "speaker": "Selin",
+     "text": "Nur 30. Oh – fast hätte ich das Stoppschild übersehen!"
+    },
+    {
+     "speaker": "Fahrlehrer",
+     "text": "Genau. Das kostet in der Prüfung Punkte."
+    }
+   ]
+  },
+  {
+   "title": "Parkplatzsuche",
+   "context": "Zwei Freunde im Auto. / Two friends in a car.",
+   "lines": [
+    {
+     "speaker": "Max",
+     "text": "Da ist ein freier Parkplatz!"
+    },
+    {
+     "speaker": "Tina",
+     "text": "Nein, das ist ein Anwohnerparkplatz. Ohne Bewohnerausweis dürfen wir da nicht parken."
+    },
+    {
+     "speaker": "Max",
+     "text": "Und dort?"
+    },
+    {
+     "speaker": "Tina",
+     "text": "Absolutes Halteverbot. Lass uns lieber mit dem Fahrrad fahren – das darf sogar in beide Richtungen durch die Einbahnstraße."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Ampel",
+     "traffic light"
+    ],
+    [
+     "die Vorfahrt",
+     "right of way"
+    ],
+    [
+     "abbiegen",
+     "to turn"
+    ],
+    [
+     "die Einbahnstraße",
+     "one-way street"
+    ],
+    [
+     "das Halteverbot",
+     "no stopping"
+    ],
+    [
+     "der Bürgersteig",
+     "pavement"
+    ],
+    [
+     "stolpern",
+     "to trip"
+    ],
+    [
+     "die Ausnahme",
+     "exception"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Schilder",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was bedeutet das blaue Schild mit dem weißen Pfeil?",
+     "options": [
+      "nur geradeaus oder rechts",
+      "nur links",
+      "parken erlaubt"
+     ],
+     "answer": 0,
+     "explain": "„… nur geradeaus fahren und rechts abbiegen …“",
+     "t": 43
+    },
+    {
+     "q": "Wann gilt das Halteverbot mit Ausnahmen?",
+     "options": [
+      "Montag bis Freitag, 9 bis 12 Uhr",
+      "immer",
+      "nur am Wochenende"
+     ],
+     "answer": 0,
+     "explain": "„… von 9 bis 12 Uhr.“",
+     "t": 146
+    },
+    {
+     "q": "Was steht auf dem Zettel im Auto?",
+     "options": [
+      "„Bin im Späti, bin gleich wieder da.“",
+      "„Bin zu Hause.“",
+      "„Bitte nicht parken.“"
+     ],
+     "answer": 0,
+     "explain": "„Bin im Späti …“",
+     "t": 197
+    },
+    {
+     "q": "Wie hoch ist die Brücke?",
+     "options": [
+      "3,90 Meter",
+      "4,50 Meter",
+      "2,80 Meter"
+     ],
+     "answer": 0,
+     "explain": "„… nur 3,90 Meter hoch …“",
+     "t": 387
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Im absoluten Halteverbot darf man kurz halten, um jemanden rauszulassen.",
+     "answer": false,
+     "explain": "„… nicht mal, um eine Person rauszulassen …“",
+     "t": 113
+    },
+    {
+     "q": "In der Einbahnstraße dürfen Fahrräder in beide Richtungen fahren.",
+     "answer": true,
+     "explain": "„… Fahrräder dürfen in beide Richtungen fahren.“",
+     "t": 232
+    },
+    {
+     "q": "Kopfsteinpflaster ist ganz neu.",
+     "answer": false,
+     "explain": "„Das ist schon sehr alt …“",
+     "t": 303
+    },
+    {
+     "q": "In Berlin findet man leicht einen Parkplatz.",
+     "answer": false,
+     "explain": "„… super schwierig …“",
+     "t": 367
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "dürfen oder müssen",
+   "instruction_de": "Ergänzen Sie darf, muss oder dürfen.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Hier ___ man nur geradeaus fahren.",
+     "answers": [
+      "darf"
+     ],
+     "explain": "erlaubt (nur)."
+    },
+    {
+     "q": "Man ___ rechts abbiegen. (Pflicht)",
+     "answers": [
+      "muss"
+     ],
+     "explain": "Pflicht."
+    },
+    {
+     "q": "Fahrräder ___ in beide Richtungen fahren.",
+     "answers": [
+      "dürfen"
+     ],
+     "explain": "Plural, erlaubt."
+    },
+    {
+     "q": "Im Halteverbot ___ man nicht halten.",
+     "answers": [
+      "darf"
+     ],
+     "explain": "verboten."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Fast …",
+   "instruction_de": "Ergänzen Sie wäre oder hätte.",
+   "instruction_en": "Fill in wäre or hätte.",
+   "items": [
+    {
+     "q": "Fast ___ ich gestolpert.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "stolpern + sein."
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "übersehen + haben."
+    },
+    {
+     "q": "Er ___ fast stecken geblieben.",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "bleiben + sein."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Passiv",
+   "instruction_de": "Ergänzen Sie wird oder wurde.",
+   "instruction_en": "Fill in wird or wurde.",
+   "items": [
+    {
+     "q": "Hier ___ vor einer Gefahr gewarnt. (jetzt)",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Präsens."
+    },
+    {
+     "q": "Gut, dass ich gewarnt ___. (vorhin)",
+     "answers": [
+      "wurde"
+     ],
+     "explain": "Präteritum."
+    },
+    {
+     "q": "Die Straße ___ morgen repariert.",
+     "answers": [
+      "wird"
+     ],
+     "explain": "Präsens/Zukunft."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "Vorfahrt.",
+      "Die andere Straße",
+      "hat"
+     ],
+     "answer": "Die andere Straße hat Vorfahrt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "gestolpert.",
+      "Fast",
+      "ich",
+      "wäre"
+     ],
+     "answer": "Fast wäre ich gestolpert.",
+     "alt": []
+    },
+    {
+     "words": [
+      "nicht reinfahren.",
+      "Hier",
+      "du",
+      "darfst"
+     ],
+     "answer": "Hier darfst du nicht reinfahren.",
+     "alt": []
+    },
+    {
+     "words": [
+      "stecken geblieben.",
+      "Ich",
+      "tatsächlich",
+      "bin"
+     ],
+     "answer": "Ich bin tatsächlich stecken geblieben.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„mit Ach und Krach“",
+     "options": [
+      "nur mit großer Mühe",
+      "sehr leise",
+      "sehr schnell"
+     ],
+     "answer": 0,
+     "explain": "= gerade so.",
+     "t": 422
+    },
+    {
+     "q": "„Sie lachten sich kaputt.“",
+     "options": [
+      "Sie lachten sehr viel.",
+      "Sie waren verletzt.",
+      "Sie waren böse."
+     ],
+     "answer": 0,
+     "explain": "= sehr lachen.",
+     "t": 422
+    },
+    {
+     "q": "„5000 Sonderregeln“",
+     "options": [
+      "sehr viele Ausnahmen",
+      "genau 5000 Gesetze",
+      "keine Regeln"
+     ],
+     "answer": 0,
+     "explain": "Übertreibung.",
+     "t": 146
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Verkehr in meiner Stadt",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Welche Verkehrszeichen sehen Sie oft? Welche Regeln gibt es? Ist Parken schwierig? Erzählen Sie auch von einer Situation, in der fast etwas passiert wäre.",
+   "instruction_en": "Write 80–100 words about traffic in your town.",
+   "items": [
+    {
+     "q": "Schilder – Regeln – Parken – Erlebnis"
+    }
+   ],
+   "model": "In meiner Straße gibt es viele Verkehrszeichen: eine Einbahnstraße, eine Tempo-30-Zone und an der Ecke ein absolutes Halteverbot. Fahrräder dürfen hier in beide Richtungen fahren, Autos aber nur in eine. Parken ist sehr schwierig, weil die meisten Plätze Anwohnerparkplätze sind. Ohne Bewohnerausweis muss man einen Parkschein ziehen. Letzte Woche wäre ich mit dem Fahrrad fast gestürzt: Im Kopfsteinpflaster war ein großes Loch, und ich habe es fast übersehen. Zum Glück stand dort ein Warnschild mit Ausrufezeichen. Seitdem fahre ich langsamer."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Schilder-Quiz: Zeigen Sie Bilder von Verkehrszeichen (Internet oder Lehrbuch). Die anderen erklären, was man dort darf und muss. / Road-sign quiz.",
+  "prep": [
+   "Was zeigt das Schild?",
+   "Was darf man / muss man?",
+   "Gibt es Ausnahmen?"
+  ],
+  "starters": [
+   "Dieses Schild heißt …",
+   "Hier darf man …",
+   "Hier muss man …",
+   "Außer Fahrräder …",
+   "Fast hätte ich … übersehen."
+  ],
+  "checklist": [
+   "I explained three signs.",
+   "I used dürfen and müssen.",
+   "I used one passive sentence.",
+   "I told what almost happened."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Was bedeutet „Einbahnstraße“?",
+    "a": "man darf nur in eine Richtung fahren"
+   },
+   {
+    "q": "Fast ___ ich gestolpert.",
+    "a": "wäre"
+   },
+   {
+    "q": "Hier ___ man nicht halten.",
+    "a": "darf"
+   },
+   {
+    "q": "Was ist ein Bürgersteig?",
+    "a": "der Weg für Fußgänger"
+   },
+   {
+    "q": "Partizip von „abbiegen“?",
+    "a": "ist abgebogen"
+   },
+   {
+    "q": "Wie schnell darf man in einer Tempo-30-Zone fahren?",
+    "a": "30 km/h"
+   }
+  ],
+  "can_do": [
+   "I understand road signs.",
+   "I can explain rules.",
+   "I can say what almost happened.",
+   "I can talk about parking."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welches Verkehrszeichen sehen Sie jeden Tag?",
+   "Fahren Sie lieber Auto, Fahrrad oder Bus? Warum?",
+   "Ist Parken in Ihrer Stadt schwierig?",
+   "Erzählen Sie von einer Situation, in der fast etwas passiert wäre."
+  ]
+ },
+ "culture_note": {
+  "title": "Tempo 30, Umweltzone und Parken",
+  "text": "German cities use many traffic signs – the joke about '5000 special rules' is not far from the truth. In residential areas, Tempo-30 zones protect children and reduce noise. In city centres, residents' parking zones (Anwohnerparken) mean that only people with a permit may park for long, while visitors pay at a machine or via an app. On many one-way streets, signs allow cyclists to ride in both directions. Old towns often have cobblestones (Kopfsteinpflaster), which look nice but are uncomfortable for bikes. Germany has no general speed limit on many motorways – but inside towns the limit is 50 km/h unless signs say otherwise."
+ }
+}

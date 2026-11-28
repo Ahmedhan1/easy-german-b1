@@ -6491,5 +6491,56 @@
    }
   ],
   "first_ep": 93
+ },
+ "konj2_irreal_vergangenheit": {
+  "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+  "title_en": "Unreal past: I almost tripped",
+  "level_note": null,
+  "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal).",
+  "table": {
+   "head": [
+    "Satz",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "Fast wäre ich gestolpert.",
+     "I almost tripped (but didn't)."
+    ],
+    [
+     "Ich hätte das Schild fast übersehen.",
+     "I almost missed the sign."
+    ],
+    [
+     "Wir wären nicht in Deutschland, wenn …",
+     "It wouldn't be Germany if …"
+    ],
+    [
+     "Das wäre zu niedrig für mich.",
+     "That would be too low for me."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Fast hätte ich den Bus verpasst.",
+   "Ich wäre fast in das Loch gefahren.",
+   "Ohne das Schild wäre er stecken geblieben."
+  ],
+  "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+  "quick_check": [
+   {
+    "q": "Fast ___ ich gestolpert. (sein)",
+    "a": "wäre"
+   },
+   {
+    "q": "Fast ___ ich das Schild übersehen. (haben)",
+    "a": "hätte"
+   },
+   {
+    "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+    "a": "wären"
+   }
+  ],
+  "first_ep": 94
  }
 }
