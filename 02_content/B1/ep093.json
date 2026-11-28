@@ -1,0 +1,1488 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 93,
+ "video_id": "NafRXUWieG0",
+ "video_title": "Things you read in the Streets | Super Easy German (44)",
+ "duration_s": 323,
+ "title_de": "Was man auf der Straße liest",
+ "title_en": "Things you read in the streets",
+ "hook": "Cari and Janusz walk through Berlin six weeks before the 2017 federal election and read what is written on the streets: stickers, graffiti, election posters, a low-emission-zone sign, a burger chain's pun on 'Senf' – and the 'shoe of the month' in a shop window.",
+ "study_time_min": 110,
+ "outcomes": [
+  {
+   "de": "Ich verstehe Schilder, Aufkleber und Plakate.",
+   "en": "I understand signs, stickers and posters."
+  },
+  {
+   "de": "Ich kann Regeln mit „dürfen“ erklären.",
+   "en": "I can explain rules with 'dürfen'."
+  },
+  {
+   "de": "Ich kenne Wörter rund um Wahlen.",
+   "en": "I know words about elections."
+  },
+  {
+   "de": "Ich verstehe Wortspiele und Redewendungen auf der Straße.",
+   "en": "I understand street puns and idioms."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Schilder verstehen",
+   "Regeln erklären",
+   "Werbung kommentieren"
+  ],
+  "wortschatz": [
+   "Straße und Verkehr",
+   "Politik",
+   "Redewendungen"
+  ],
+  "grammatik": [
+   "Sprache auf Schildern",
+   "aufhören zu …",
+   "darf man / darf man nicht"
+  ],
+  "aussprache": [
+   "Abkürzungen: BVG, SPD, CDU"
+  ],
+  "landeskunde": "Wahlen und Wahlplakate in Deutschland",
+  "film": "Things you read in the Streets"
+ },
+ "meet_episode": {
+  "intro": "A Super Easy German walk through Berlin in summer 2017: Cari and Janusz read stickers, graffiti and election posters and explain what they mean.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "presenter"
+   },
+   {
+    "name": "Janusz",
+    "role": "presenter"
+   }
+  ],
+  "format": "Walk with signs and posters; weak captions.",
+  "before_watch": [
+   "What kind of signs do you see in your street?",
+   "Are there election posters in your country?",
+   "Do you know a German idiom with food?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where are Cari and Janusz?",
+     "options": [
+      "In Berlin",
+      "In Munich",
+      "In Vienna"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is coming up soon?",
+     "options": [
+      "A federal election",
+      "Christmas",
+      "A football final"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do they read?",
+     "options": [
+      "Stickers, graffiti and posters",
+      "Books",
+      "Newspapers"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does Janusz support the no-smoking slogan?",
+     "options": [
+      "He has just stopped smoking",
+      "He never smoked",
+      "He works for the BVG"
+     ],
+     "answer": 0,
+     "t": 24
+    },
+    {
+     "q": "What does 'seinen Senf dazugeben' mean?",
+     "options": [
+      "To give one's opinion",
+      "To eat mustard",
+      "To cook"
+     ],
+     "answer": 0,
+     "t": 71
+    },
+    {
+     "q": "What is not allowed in a low-emission zone?",
+     "options": [
+      "Driving polluting cars",
+      "Cycling",
+      "Parking"
+     ],
+     "answer": 0,
+     "t": 87
+    },
+    {
+     "q": "Who was the SPD's candidate for chancellor?",
+     "options": [
+      "Martin Schulz",
+      "Angela Merkel",
+      "Olaf Scholz"
+     ],
+     "answer": 0,
+     "t": 207
+    },
+    {
+     "q": "How much does the 'shoe of the month' cost?",
+     "options": [
+      "74.95 euros",
+      "100 euros",
+      "47 euros"
+     ],
+     "answer": 0,
+     "t": 272
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusz und ich gehen heute in Berlin spazieren. Wir zeigen euch Sprüche, Aufkleber und Graffitis, die wir auf der Straße lesen.",
+   "flag": "unclear",
+   "note": "ASR: 'aufkleber und wcities die wir auf der straße rené lohs'"
+  },
+  {
+   "id": "s002",
+   "t": 13,
+   "speaker": "Cari",
+   "text": "„Eine rauchfreie Haltestelle ist eine saubere Sache“, dachte auch der Typ, der mit der Graffitidose ins Gewicht der BVG-Beamten sprühte.",
+   "flag": "unclear",
+   "note": "Joke about a graffiti on a no-smoking sign; partly unclear"
+  },
+  {
+   "id": "s003",
+   "t": 24,
+   "speaker": "Janusz",
+   "text": "Diesen Spruch unterstütze ich, denn ich habe gerade aufgehört zu rauchen."
+  },
+  {
+   "id": "s004",
+   "t": 32,
+   "speaker": "Cari",
+   "text": "„Helft einander, liebt einander!“",
+   "flag": "unclear",
+   "note": "Graffiti text partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 52,
+   "speaker": "Cari",
+   "text": "In sechs Wochen ist Bundestagswahl. Deshalb dürfen die Parteien Wahlwerbung auf der Straße machen. Diese mir unbekannte Partei sagt: „Krebs? Nein, danke.“ Die möchte Gesundheitsforschung betreiben."
+  },
+  {
+   "id": "s006",
+   "t": 71,
+   "speaker": "Janusz",
+   "text": "„Seinen Senf dazugeben“ ist im Deutschen eine Redewendung für: seine Meinung sagen. Burger King hätte gerne, dass wir unsere Meinung hier lassen."
+  },
+  {
+   "id": "s007",
+   "t": 87,
+   "speaker": "Cari",
+   "text": "Wie in fast allen großen Städten gibt es auch in Berlin eine Umweltzone. Die Umweltzone heißt, dass man mit schadstoffreichen Autos dort nicht fahren darf. Hier ist die Umweltzone vorbei. Deshalb darf man dort wieder mit allen Autos fahren."
+  },
+  {
+   "id": "s008",
+   "t": 142,
+   "speaker": "Cari",
+   "text": "Echte Weisheiten von der Straße.",
+   "flag": "unclear",
+   "note": "Following sticker texts unclear"
+  },
+  {
+   "id": "s009",
+   "t": 151,
+   "speaker": "Cari",
+   "text": "Das ist Politik zum Anfassen, von der Partei „Die PARTEI“.",
+   "flag": "unclear",
+   "note": "Slogan of the satirical party unclear"
+  },
+  {
+   "id": "s010",
+   "t": 162,
+   "speaker": "Janusz",
+   "text": "„Mehr als 800.000 Menschen feiern beim Bierfest in Berlin. Nur du warst nicht da.“",
+   "flag": "unclear",
+   "note": "Poster text reconstructed from weak captions"
+  },
+  {
+   "id": "s011",
+   "t": 185,
+   "speaker": "Cari",
+   "text": "Auch auf die Gefahr hin, dass ich mich jetzt lächerlich mache: Aber gibt es einen großen Unterschied zwischen verschiedenen Sorten?",
+   "flag": "unclear",
+   "note": "Context (a shop window) unclear"
+  },
+  {
+   "id": "s012",
+   "t": 207,
+   "speaker": "Cari",
+   "text": "Das ist Martin Schulz, der Kanzlerkandidat der SPD. Er ist der große Konkurrent von Angela Merkel.",
+   "flag": "unclear",
+   "note": "ASR: 'er ist der große moment von angela merkel'"
+  },
+  {
+   "id": "s013",
+   "t": 229,
+   "speaker": "Cari",
+   "text": "Dieses Plakat möchte darauf aufmerksam machen, dass rücksichtslose Fahrer unmöglich sind. Oder: Man fährt einfach ohne Rücksicht auf seine Mitmenschen.",
+   "flag": "unclear",
+   "note": "Poster text unclear"
+  },
+  {
+   "id": "s014",
+   "t": 260,
+   "speaker": "Cari",
+   "text": "Angela Merkel steht für ein Deutschland, in dem wir gut und gerne leben."
+  },
+  {
+   "id": "s015",
+   "t": 272,
+   "speaker": "Janusz",
+   "text": "Das hier ist der Schuh des Monats: jetzt nur 74,95 statt 100 Euro. Wenn ihr demnächst auch den Schuh des Monats sehen wollt, dann folgt dem Schuhgeschäft auf Facebook."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Walk through Berlin shortly before the 2017 federal election, reading stickers, posters and graffiti. The lower-case auto captions are very weak; only clearly identifiable texts and comments are printed. Party slogans are reproduced neutrally as examples of street language.",
+   "confidence": "low"
+  },
+  {
+   "t": 37,
+   "asr": "alles jedes platz jeden lichtstrahl vergibt die hanfparade am zwölften august wirbt mit tollen sprüchen wie breit da kommen wir weiter",
+   "edited": "(omitted)",
+   "reason": "Unclear text; cannabis advertising omitted",
+   "confidence": "medium"
+  },
+  {
+   "t": 80,
+   "asr": "wann bekommen für einen roboter gratis",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 110,
+   "asr": "treffe ist ein etwas ruhigeres wort für gesicht … halt die fresse … fresse janosch das würde ich niemals sagen ja mist tut mir leid",
+   "edited": "(omitted)",
+   "reason": "Explanation of a very rude expression ('Halt die Fresse' = shut up) omitted; see vocabulary note on register",
+   "confidence": "high"
+  },
+  {
+   "t": 143,
+   "asr": "ihr bier",
+   "edited": "(omitted)",
+   "reason": "Fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 171,
+   "asr": "warum linke lieber alleine der hannes trinkl überall ein hier gibt es eine große auswahl an 47",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 193,
+   "asr": "c7 jahres vermutlich als fehlen ich kenne ich mich für mich ist sie gleich",
+   "edited": "(omitted)",
+   "reason": "Unintelligible",
+   "confidence": "low"
+  },
+  {
+   "t": 224,
+   "asr": "sein wahlprogramm lautet martin schulz amtieren von vielen leuten spd wählen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 251,
+   "asr": "wie stets im vordergrund ich finde dieses verkannt nicht so gelungen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 266,
+   "asr": "neben ich auch welt mich",
+   "edited": "leben",
+   "reason": "ASR; CDU slogan 2017",
+   "confidence": "medium"
+  },
+  {
+   "t": 296,
+   "asr": "facebook.com flash rannersdorf 940883 …",
+   "edited": "(omitted)",
+   "reason": "Web address and numbers",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Spruch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Sprüche",
+   "en": "saying, slogan",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Wir zeigen euch Sprüche, Aufkleber und Graffitis",
+    "t": 0
+   },
+   "example_new": "Auf dem T-Shirt steht ein lustiger Spruch.",
+   "note": "Recycled from chapter 79"
+  },
+  {
+   "id": "v02",
+   "de": "Aufkleber",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Aufkleber",
+   "en": "sticker",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Wir zeigen euch Sprüche, Aufkleber und Graffitis",
+    "t": 0
+   },
+   "example_new": "Auf dem Laternenpfahl kleben viele Aufkleber.",
+   "note": "aufkleben"
+  },
+  {
+   "id": "v03",
+   "de": "Graffiti",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Graffitis",
+   "en": "graffiti",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Sprüche, Aufkleber und Graffitis",
+    "t": 0
+   },
+   "example_new": "An der Wand ist ein buntes Graffiti."
+  },
+  {
+   "id": "v04",
+   "de": "rauchfrei",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "smoke-free",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "„Eine rauchfreie Haltestelle ist eine saubere Sache“",
+    "t": 13
+   },
+   "example_new": "Das Restaurant ist rauchfrei."
+  },
+  {
+   "id": "v05",
+   "de": "Haltestelle",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Haltestellen",
+   "en": "(bus/tram) stop",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Eine rauchfreie Haltestelle",
+    "t": 13
+   },
+   "example_new": "An der Haltestelle warten viele Leute."
+  },
+  {
+   "id": "v06",
+   "de": "unterstützen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to support",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Diesen Spruch unterstütze ich",
+    "t": 24
+   },
+   "example_new": "Ich unterstütze die Idee.",
+   "forms": "unterstützt – hat unterstützt"
+  },
+  {
+   "id": "v07",
+   "de": "aufhören",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to stop",
+   "level": "core",
+   "group": "Gewohnheiten",
+   "example_video": {
+    "text": "denn ich habe gerade aufgehört zu rauchen",
+    "t": 24
+   },
+   "example_new": "Ich höre mit dem Rauchen auf.",
+   "forms": "hört auf – hat aufgehört",
+   "note": "aufhören zu + Inf. / mit + Dat."
+  },
+  {
+   "id": "v08",
+   "de": "Bundestagswahl",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bundestagswahlen",
+   "en": "federal election",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "In sechs Wochen ist Bundestagswahl.",
+    "t": 52
+   },
+   "example_new": "Die nächste Bundestagswahl ist in vier Jahren."
+  },
+  {
+   "id": "v09",
+   "de": "Partei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Parteien",
+   "en": "(political) party",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "Deshalb dürfen die Parteien Wahlwerbung auf der Straße machen.",
+    "t": 52
+   },
+   "example_new": "Welche Partei wählst du?"
+  },
+  {
+   "id": "v10",
+   "de": "Wahlwerbung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "election advertising",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "Wahlwerbung auf der Straße machen",
+    "t": 52
+   },
+   "example_new": "Vor der Wahl sieht man überall Wahlwerbung."
+  },
+  {
+   "id": "v11",
+   "de": "Forschung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Forschungen",
+   "en": "research",
+   "level": "core",
+   "group": "Wissenschaft",
+   "example_video": {
+    "text": "Die möchte Gesundheitsforschung betreiben.",
+    "t": 52
+   },
+   "example_new": "Sie arbeitet in der Forschung.",
+   "note": "forschen"
+  },
+  {
+   "id": "v12",
+   "de": "seinen Senf dazugeben",
+   "pos": "Redewendung",
+   "article": null,
+   "plural": null,
+   "en": "to put in one's two cents",
+   "level": "expression",
+   "group": "Redewendungen",
+   "example_video": {
+    "text": "„Seinen Senf dazugeben“ ist im Deutschen eine Redewendung",
+    "t": 71
+   },
+   "example_new": "Er muss immer seinen Senf dazugeben."
+  },
+  {
+   "id": "v13",
+   "de": "Umweltzone",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Umweltzonen",
+   "en": "low-emission zone",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Wie in fast allen großen Städten gibt es auch in Berlin eine Umweltzone.",
+    "t": 87
+   },
+   "example_new": "In der Umweltzone braucht man eine grüne Plakette."
+  },
+  {
+   "id": "v14",
+   "de": "schadstoffreich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "high-emission, polluting",
+   "level": "extra",
+   "group": "Umwelt",
+   "example_video": {
+    "text": "dass man mit schadstoffreichen Autos dort nicht fahren darf",
+    "t": 87
+   },
+   "example_new": "Schadstoffreiche Autos dürfen nicht in die Stadt.",
+   "note": "der Schadstoff"
+  },
+  {
+   "id": "v15",
+   "de": "vorbei sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be over",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Hier ist die Umweltzone vorbei.",
+    "t": 87
+   },
+   "example_new": "Der Sommer ist vorbei."
+  },
+  {
+   "id": "v16",
+   "de": "Weisheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Weisheiten",
+   "en": "wisdom",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Echte Weisheiten von der Straße.",
+    "t": 142
+   },
+   "example_new": "Das ist eine alte Weisheit.",
+   "note": "weise"
+  },
+  {
+   "id": "v17",
+   "de": "zum Anfassen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "hands-on, close to the people",
+   "level": "expression",
+   "group": "Politik",
+   "example_video": {
+    "text": "Das ist Politik zum Anfassen",
+    "t": 151
+   },
+   "example_new": "Ein Museum zum Anfassen."
+  },
+  {
+   "id": "v18",
+   "de": "sich lächerlich machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make a fool of oneself",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Auch auf die Gefahr hin, dass ich mich jetzt lächerlich mache",
+    "t": 185
+   },
+   "example_new": "Ich will mich nicht lächerlich machen.",
+   "note": "Recycled from chapter 92"
+  },
+  {
+   "id": "v19",
+   "de": "Kanzlerkandidat",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kanzlerkandidaten",
+   "en": "candidate for chancellor",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "der Kanzlerkandidat der SPD",
+    "t": 207
+   },
+   "example_new": "Jede große Partei hat einen Kanzlerkandidaten.",
+   "note": "n-Deklination"
+  },
+  {
+   "id": "v20",
+   "de": "Konkurrent",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Konkurrenten",
+   "en": "rival, competitor",
+   "level": "core",
+   "group": "Politik",
+   "example_video": {
+    "text": "Er ist der große Konkurrent von Angela Merkel.",
+    "t": 207
+   },
+   "example_new": "Die Firma hat viele Konkurrenten.",
+   "note": "die Konkurrenz"
+  },
+  {
+   "id": "v21",
+   "de": "Plakat",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Plakate",
+   "en": "poster",
+   "level": "core",
+   "group": "Straße",
+   "example_video": {
+    "text": "Dieses Plakat möchte darauf aufmerksam machen",
+    "t": 229
+   },
+   "example_new": "Überall hängen Wahlplakate."
+  },
+  {
+   "id": "v22",
+   "de": "aufmerksam machen auf",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to draw attention to",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dieses Plakat möchte darauf aufmerksam machen",
+    "t": 229
+   },
+   "example_new": "Ich möchte auf ein Problem aufmerksam machen."
+  },
+  {
+   "id": "v23",
+   "de": "rücksichtslos",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "inconsiderate, reckless",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "dass rücksichtslose Fahrer unmöglich sind",
+    "t": 229
+   },
+   "example_new": "Er fährt sehr rücksichtslos.",
+   "note": "die Rücksicht; Gegenteil: rücksichtsvoll"
+  },
+  {
+   "id": "v24",
+   "de": "Mitmensch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Mitmenschen",
+   "en": "fellow human being",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "ohne Rücksicht auf seine Mitmenschen",
+    "t": 229
+   },
+   "example_new": "Wir sollten auf unsere Mitmenschen achten."
+  },
+  {
+   "id": "v25",
+   "de": "Schuhgeschäft",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Schuhgeschäfte",
+   "en": "shoe shop",
+   "level": "core",
+   "group": "Einkaufen",
+   "example_video": {
+    "text": "dann folgt dem Schuhgeschäft auf Facebook",
+    "t": 272
+   },
+   "example_new": "Im Schuhgeschäft gibt es Rabatt."
+  }
+ ],
+ "vocab_map": {
+  "title": "Straße",
+  "groups": [
+   {
+    "label": "Straße und Verkehr",
+    "items": [
+     "der Spruch",
+     "der Aufkleber",
+     "das Graffiti",
+     "das Plakat",
+     "die Haltestelle",
+     "rauchfrei",
+     "die Umweltzone",
+     "schadstoffreich",
+     "rücksichtslos"
+    ]
+   },
+   {
+    "label": "Politik",
+    "items": [
+     "die Bundestagswahl",
+     "die Partei",
+     "die Wahlwerbung",
+     "der Kanzlerkandidat",
+     "der Konkurrent",
+     "zum Anfassen",
+     "die Forschung"
+    ]
+   },
+   {
+    "label": "Redewendungen und Kommunikation",
+    "items": [
+     "seinen Senf dazugeben",
+     "sich lächerlich machen",
+     "aufmerksam machen auf",
+     "die Weisheit",
+     "unterstützen"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "aufhören",
+     "vorbei sein",
+     "der Mitmensch",
+     "das Schuhgeschäft"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Sprache auf Schildern und Plakaten",
+   "title_en": "The language of signs and posters",
+   "level_note": null,
+   "explanation": "Signs, stickers and posters use short forms: Nomen without verb (Rauchfreie Haltestelle), imperatives with ihr or Sie (Helft einander! Folgen Sie uns!), infinitives as instructions (Bitte nicht rauchen. Nicht hinauslehnen.), questions and puns. Prices are written 74,95 € (vierundsiebzig Euro fünfundneunzig). 'statt' introduces the old price: jetzt nur 74,95 statt 100 Euro.",
+   "table": {
+    "head": [
+     "Form",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Nomen-Phrase",
+      "Rauchfreie Haltestelle"
+     ],
+     [
+      "Imperativ ihr",
+      "Helft einander, liebt einander!"
+     ],
+     [
+      "Infinitiv",
+      "Bitte nicht rauchen."
+     ],
+     [
+      "Frage",
+      "Krebs? Nein, danke."
+     ],
+     [
+      "Preis",
+      "Jetzt nur 74,95 statt 100 Euro"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "„Eine rauchfreie Haltestelle ist eine saubere Sache“",
+     "t": 13
+    },
+    {
+     "text": "„Helft einander, liebt einander!“",
+     "t": 32
+    },
+    {
+     "text": "Das hier ist der Schuh des Monats: jetzt nur 74,95 statt 100 Euro.",
+     "t": 272
+    }
+   ],
+   "examples_new": [
+    "Bitte Rücksicht nehmen!",
+    "Hunde bitte draußen lassen.",
+    "Heute: Kaffee nur 1,50 statt 2,50 Euro."
+   ],
+   "pitfall": "Imperative with ihr: helft (helfen), liebt (lieben), folgt (folgen) – same form as 'ihr helft'.",
+   "quick_check": [
+    {
+     "q": "___ einander! (helfen, ihr)",
+     "a": "Helft"
+    },
+    {
+     "q": "Jetzt nur 5 Euro ___ 10 Euro.",
+     "a": "statt"
+    },
+    {
+     "q": "Bitte nicht ___. (rauchen, Infinitiv)",
+     "a": "rauchen"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "Review: aufhören zu rauchen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. aufhören zu + infinitive; Es ist verboten/erlaubt, … zu …",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe aufgehört, Fleisch zu essen.",
+    "Er versucht, weniger zu rauchen.",
+    "Es ist verboten, hier zu parken."
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "denn ich habe gerade aufgehört zu rauchen",
+     "t": 24
+    },
+    {
+     "text": "Die möchte Gesundheitsforschung betreiben.",
+     "t": 52
+    },
+    {
+     "text": "Auch auf die Gefahr hin, dass ich mich jetzt lächerlich mache",
+     "t": 185
+    }
+   ]
+  },
+  {
+   "title_de": "können, wollen und ihre Verneinung",
+   "title_en": "Rules: darf man / darf man nicht",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 25)",
+   "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations. dürfen = to be allowed to; nicht dürfen = must not. Signs and rules: Hier darf man (nicht) …",
+   "table": {
+    "head": [
+     "Person",
+     "können",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "kann",
+      "will"
+     ],
+     [
+      "du",
+      "kannst",
+      "willst"
+     ],
+     [
+      "er/sie/es",
+      "kann",
+      "will"
+     ],
+     [
+      "wir",
+      "können",
+      "wollen"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "wollt"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "wollen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Hier darf man nicht rauchen.",
+    "In der Umweltzone darf man nur mit Plakette fahren.",
+    "Vor der Wahl dürfen Parteien Plakate aufhängen."
+   ],
+   "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+   "quick_check": [
+    {
+     "q": "Er ___ gut malen. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "___ du mit ins Kino kommen? (wollen)",
+     "a": "Willst"
+    },
+    {
+     "q": "Ich will nicht, ___ es regnet.",
+     "a": "dass"
+    }
+   ],
+   "id": "g3",
+   "examples_video": [
+    {
+     "text": "Deshalb dürfen die Parteien Wahlwerbung auf der Straße machen.",
+     "t": 52
+    },
+    {
+     "text": "dass man mit schadstoffreichen Autos dort nicht fahren darf",
+     "t": 87
+    },
+    {
+     "text": "Deshalb darf man dort wieder mit allen Autos fahren.",
+     "t": 87
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Abkürzungen: BVG, SPD, CDU",
+  "explanation": "Party and company abbreviations are spelled with German letter names and stressed on the last letter: SPD [ɛs peː ˈdeː], CDU [tseː deː ˈuː], BVG [beː faʊ̯ ˈɡeː] (Berlin public transport), FDP. Some are read as words: die PARTEI, die Grünen.",
+  "items": [
+   {
+    "de": "SPD",
+    "note": "es-pe-DE"
+   },
+   {
+    "de": "CDU",
+    "note": "tse-de-U"
+   },
+   {
+    "de": "BVG",
+    "note": "be-fau-GE"
+   },
+   {
+    "de": "Bundestagswahl",
+    "note": "BUN-des-tags-wahl"
+   }
+  ],
+  "task": "Sagen Sie: „Vor der Bundestagswahl hängen überall Plakate von SPD und CDU.“"
+ },
+ "real_life": [
+  {
+   "title": "An der Haltestelle",
+   "context": "Zwei Wartende. / Two people waiting.",
+   "lines": [
+    {
+     "speaker": "Frau",
+     "text": "Entschuldigung, Sie dürfen hier nicht rauchen. Das ist eine rauchfreie Haltestelle."
+    },
+    {
+     "speaker": "Mann",
+     "text": "Oh, das habe ich nicht gesehen. Tut mir leid."
+    },
+    {
+     "speaker": "Frau",
+     "text": "Kein Problem. Das Schild ist ja auch voller Aufkleber."
+    },
+    {
+     "speaker": "Mann",
+     "text": "Eigentlich will ich sowieso aufhören zu rauchen."
+    }
+   ]
+  },
+  {
+   "title": "Wahlplakate",
+   "context": "Zwei Freunde auf dem Weg zur Arbeit. / Two friends on the way to work.",
+   "lines": [
+    {
+     "speaker": "Ali",
+     "text": "Überall hängen Plakate. Wann ist denn die Wahl?"
+    },
+    {
+     "speaker": "Sven",
+     "text": "In sechs Wochen ist Bundestagswahl. Kannst du eigentlich wählen?"
+    },
+    {
+     "speaker": "Ali",
+     "text": "Ja, ich bin seit letztem Jahr Deutscher. Aber ich weiß noch nicht, welche Partei."
+    },
+    {
+     "speaker": "Sven",
+     "text": "Mach doch den Wahl-O-Mat. Der hilft beim Entscheiden."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "der Aufkleber",
+     "sticker"
+    ],
+    [
+     "das Plakat",
+     "poster"
+    ],
+    [
+     "die Haltestelle",
+     "stop"
+    ],
+    [
+     "die Partei",
+     "party"
+    ],
+    [
+     "die Umweltzone",
+     "low-emission zone"
+    ],
+    [
+     "rücksichtslos",
+     "inconsiderate"
+    ],
+    [
+     "unterstützen",
+     "to support"
+    ],
+    [
+     "aufhören",
+     "to stop"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Auf der Straße",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wann ist die Bundestagswahl?",
+     "options": [
+      "in sechs Wochen",
+      "morgen",
+      "in einem Jahr"
+     ],
+     "answer": 0,
+     "explain": "„In sechs Wochen …“",
+     "t": 52
+    },
+    {
+     "q": "Was möchte die unbekannte Partei?",
+     "options": [
+      "Gesundheitsforschung betreiben",
+      "Steuern senken",
+      "mehr Autos"
+     ],
+     "answer": 0,
+     "explain": "„… Gesundheitsforschung betreiben.“",
+     "t": 52
+    },
+    {
+     "q": "Was ist nach dem Schild erlaubt?",
+     "options": [
+      "mit allen Autos fahren",
+      "rauchen",
+      "parken"
+     ],
+     "answer": 0,
+     "explain": "„… darf man dort wieder mit allen Autos fahren.“",
+     "t": 87
+    },
+    {
+     "q": "Wie viele Menschen feiern laut Plakat beim Bierfest?",
+     "options": [
+      "mehr als 800.000",
+      "8.000",
+      "80"
+     ],
+     "answer": 0,
+     "explain": "„Mehr als 800.000 …“",
+     "t": 162
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janusz raucht noch.",
+     "answer": false,
+     "explain": "Er hat gerade aufgehört.",
+     "t": 24
+    },
+    {
+     "q": "Vor der Wahl dürfen Parteien auf der Straße werben.",
+     "answer": true,
+     "explain": "„… dürfen die Parteien Wahlwerbung … machen.“",
+     "t": 52
+    },
+    {
+     "q": "Nur Berlin hat eine Umweltzone.",
+     "answer": false,
+     "explain": "„Wie in fast allen großen Städten …“",
+     "t": 87
+    },
+    {
+     "q": "Der Schuh kostete vorher 100 Euro.",
+     "answer": true,
+     "explain": "„… statt 100 Euro.“",
+     "t": 272
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Imperativ ihr",
+   "instruction_de": "Ergänzen Sie den Imperativ (ihr).",
+   "instruction_en": "Fill in the imperative (ihr).",
+   "items": [
+    {
+     "q": "___ einander! (helfen)",
+     "answers": [
+      "Helft"
+     ],
+     "explain": "ihr helft → Helft!"
+    },
+    {
+     "q": "___ einander! (lieben)",
+     "answers": [
+      "Liebt"
+     ],
+     "explain": "Liebt!"
+    },
+    {
+     "q": "___ uns auf Facebook! (folgen)",
+     "answers": [
+      "Folgt"
+     ],
+     "explain": "Folgt!"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "dürfen",
+   "instruction_de": "Ergänzen Sie darf oder dürfen.",
+   "instruction_en": "Fill in darf or dürfen.",
+   "items": [
+    {
+     "q": "Hier ___ man nicht rauchen.",
+     "answers": [
+      "darf"
+     ],
+     "explain": "man darf."
+    },
+    {
+     "q": "Die Parteien ___ Wahlwerbung machen.",
+     "answers": [
+      "dürfen"
+     ],
+     "explain": "Plural."
+    },
+    {
+     "q": "In der Umweltzone ___ man nicht mit allen Autos fahren.",
+     "answers": [
+      "darf"
+     ],
+     "explain": "man darf."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "aufhören zu",
+   "instruction_de": "Ergänzen Sie zu oder mit.",
+   "instruction_en": "Fill in zu or mit.",
+   "items": [
+    {
+     "q": "Ich habe aufgehört ___ rauchen.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "aufhören zu + Infinitiv."
+    },
+    {
+     "q": "Ich höre ___ dem Rauchen auf.",
+     "answers": [
+      "mit"
+     ],
+     "explain": "aufhören mit + Dativ."
+    },
+    {
+     "q": "Es ist verboten, hier ___ parken.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "verboten, … zu."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "zu rauchen.",
+      "Ich",
+      "aufgehört",
+      "habe"
+     ],
+     "answer": "Ich habe aufgehört zu rauchen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Bundestagswahl.",
+      "In sechs Wochen",
+      "ist"
+     ],
+     "answer": "In sechs Wochen ist Bundestagswahl.",
+     "alt": []
+    },
+    {
+     "words": [
+      "seinen Senf dazu.",
+      "Er",
+      "immer",
+      "gibt"
+     ],
+     "answer": "Er gibt immer seinen Senf dazu.",
+     "alt": []
+    },
+    {
+     "words": [
+      "nicht rauchen.",
+      "Hier",
+      "man",
+      "darf"
+     ],
+     "answer": "Hier darf man nicht rauchen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Politik zum Anfassen“",
+     "options": [
+      "Politik nah an den Menschen",
+      "Politik mit den Händen",
+      "langweilige Politik"
+     ],
+     "answer": 0,
+     "explain": "= bürgernah.",
+     "t": 151
+    },
+    {
+     "q": "„auf etwas aufmerksam machen“",
+     "options": [
+      "auf etwas hinweisen",
+      "etwas verstecken",
+      "etwas kaufen"
+     ],
+     "answer": 0,
+     "explain": "= hinweisen.",
+     "t": 229
+    },
+    {
+     "q": "„rücksichtslos fahren“",
+     "options": [
+      "ohne an andere zu denken",
+      "sehr langsam",
+      "rückwärts"
+     ],
+     "answer": 0,
+     "explain": "Rücksicht = an andere denken.",
+     "t": 229
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Straße",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Welche Schilder, Aufkleber oder Plakate sehen Sie auf dem Weg zur Arbeit oder Schule? Was steht darauf? Was finden Sie lustig oder interessant?",
+   "instruction_en": "Write 80–100 words about signs in your street.",
+   "items": [
+    {
+     "q": "Schilder – Plakate – Meinung"
+    }
+   ],
+   "model": "Auf meinem Weg zur Arbeit sehe ich jeden Tag viele Schilder und Plakate. An der Haltestelle hängt ein Schild: „Rauchfreie Haltestelle“ – leider ist es voller Aufkleber. An einer Hauswand gibt es ein buntes Graffiti mit dem Spruch „Helft einander!“. Das gefällt mir. Vor dem Bäcker steht eine Tafel: „Heute: Brötchen nur 30 Cent statt 50 Cent“. Gerade hängen auch überall Wahlplakate, weil bald Bundestagswahl ist. Manche Sprüche finde ich lustig, andere verstehe ich noch nicht. Am Ende meiner Straße beginnt die Umweltzone. Dort darf man nur mit grüner Plakette fahren."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Fotospaziergang: Fotografieren Sie drei Schilder oder Plakate in Ihrer Umgebung und erklären Sie sie der Gruppe. / Photo walk.",
+  "prep": [
+   "Was steht auf dem Schild?",
+   "Was bedeutet es?",
+   "Ist es eine Regel, Werbung oder ein Witz?"
+  ],
+  "starters": [
+   "Auf diesem Schild steht …",
+   "Das bedeutet, dass man … darf / nicht darf.",
+   "Das ist Werbung für …",
+   "Ich finde den Spruch lustig, weil …",
+   "Hier ist die Umweltzone vorbei."
+  ],
+  "checklist": [
+   "I read the sign aloud.",
+   "I explained a rule with dürfen.",
+   "I gave my opinion.",
+   "I used one new word from the chapter."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "___ einander! (helfen, ihr)",
+    "a": "Helft"
+   },
+   {
+    "q": "Hier ___ man nicht rauchen.",
+    "a": "darf"
+   },
+   {
+    "q": "Was ist eine Umweltzone?",
+    "a": "ein Gebiet, in das nur saubere Autos fahren dürfen"
+   },
+   {
+    "q": "Was bedeutet „seinen Senf dazugeben“?",
+    "a": "seine Meinung sagen"
+   },
+   {
+    "q": "Ich habe aufgehört ___ rauchen.",
+    "a": "zu"
+   },
+   {
+    "q": "Was ist ein Plakat?",
+    "a": "ein großes Bild / eine Werbung an der Wand"
+   }
+  ],
+  "can_do": [
+   "I understand signs and posters.",
+   "I can explain rules.",
+   "I know election words.",
+   "I understand street idioms."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Welches Schild in Ihrer Stadt finden Sie lustig?",
+   "Wie funktionieren Wahlen in Ihrem Land?",
+   "Geben Sie oft Ihren Senf dazu?",
+   "Wann haben Sie mit etwas aufgehört?"
+  ]
+ },
+ "culture_note": {
+  "title": "Wahlen und Wahlplakate in Deutschland",
+  "text": "The Bundestag (federal parliament) is elected every four years. In the weeks before an election, towns allow parties to hang posters on lampposts – usually from about six weeks before election day, which is why the streets suddenly fill with faces and slogans. Every voter has two votes: one for a local candidate (Erststimme) and one for a party list (Zweitstimme). Besides the big parties such as CDU/CSU, SPD, the Greens and FDP, many small parties appear on the ballot, including the satirical 'Die PARTEI'. A popular online tool, the Wahl-O-Mat, helps voters compare their views with party programmes."
+ }
+}

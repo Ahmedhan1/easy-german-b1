@@ -6436,5 +6436,60 @@
    }
   ],
   "first_ep": 92
+ },
+ "schilder_sprache": {
+  "title_de": "Sprache auf Schildern und Plakaten",
+  "title_en": "The language of signs and posters",
+  "level_note": null,
+  "explanation": "Signs, stickers and posters use short forms: Nomen without verb (Rauchfreie Haltestelle), imperatives with ihr or Sie (Helft einander! Folgen Sie uns!), infinitives as instructions (Bitte nicht rauchen. Nicht hinauslehnen.), questions and puns. Prices are written 74,95 € (vierundsiebzig Euro fünfundneunzig). 'statt' introduces the old price: jetzt nur 74,95 statt 100 Euro.",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Nomen-Phrase",
+     "Rauchfreie Haltestelle"
+    ],
+    [
+     "Imperativ ihr",
+     "Helft einander, liebt einander!"
+    ],
+    [
+     "Infinitiv",
+     "Bitte nicht rauchen."
+    ],
+    [
+     "Frage",
+     "Krebs? Nein, danke."
+    ],
+    [
+     "Preis",
+     "Jetzt nur 74,95 statt 100 Euro"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Bitte Rücksicht nehmen!",
+   "Hunde bitte draußen lassen.",
+   "Heute: Kaffee nur 1,50 statt 2,50 Euro."
+  ],
+  "pitfall": "Imperative with ihr: helft (helfen), liebt (lieben), folgt (folgen) – same form as 'ihr helft'.",
+  "quick_check": [
+   {
+    "q": "___ einander! (helfen, ihr)",
+    "a": "Helft"
+   },
+   {
+    "q": "Jetzt nur 5 Euro ___ 10 Euro.",
+    "a": "statt"
+   },
+   {
+    "q": "Bitte nicht ___. (rauchen, Infinitiv)",
+    "a": "rauchen"
+   }
+  ],
+  "first_ep": 93
  }
 }
