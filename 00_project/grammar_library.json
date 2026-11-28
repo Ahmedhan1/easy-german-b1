@@ -3317,5 +3317,56 @@
    }
   ],
   "first_ep": 41
+ },
+ "konnektoren_typen": {
+  "title_de": "Nebenordnend oder unterordnend?",
+  "title_en": "Coordinating vs. subordinating conjunctions – the list to learn by heart",
+  "level_note": null,
+  "explanation": "Coordinating conjunctions (nebenordnend) join two main clauses and stand in 'position 0', so the word order does not change: und, aber, oder, denn, sondern (memory aid: ADUSO). Subordinating conjunctions (unterordnend) start a subordinate clause, and the conjugated verb goes to the end: weil, da, dass, ob, wenn, als, obwohl, damit, bevor, nachdem, während, falls … If the subordinate clause comes first, the main clause starts with the verb.",
+  "table": {
+   "head": [
+    "Typ",
+    "Konnektoren",
+    "Wortstellung"
+   ],
+   "rows": [
+    [
+     "nebenordnend (Position 0)",
+     "aber, denn, und, sondern, oder",
+     "Ich bleibe zu Hause, denn ich bin krank."
+    ],
+    [
+     "unterordnend (Verb am Ende)",
+     "weil, da, dass, ob, wenn, als, obwohl, damit, bevor, nachdem, falls",
+     "Ich bleibe zu Hause, weil ich krank bin."
+    ],
+    [
+     "Nebensatz zuerst",
+     "Da / Weil / Wenn …",
+     "Da ich krank bin, bleibe ich zu Hause."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lerne Deutsch, denn ich will in Berlin studieren.",
+   "Ich weiß nicht, ob er kommt.",
+   "Nachdem ich gegessen habe, gehe ich spazieren."
+  ],
+  "pitfall": "In spoken German you often hear weil with main-clause order (weil ich hab keine Zeit) – it is common in speech, but write: weil ich keine Zeit habe. After denn, NEVER put the verb at the end: *denn ich Kopfschmerzen habe* is wrong.",
+  "quick_check": [
+   {
+    "q": "Ich komme nicht, ___ ich habe keine Zeit. (Position 0)",
+    "a": "denn"
+   },
+   {
+    "q": "Ich komme nicht, weil ich keine Zeit ___.",
+    "a": "habe"
+   },
+   {
+    "q": "Da ich müde bin, ___ ich nach Hause. (gehen)",
+    "a": "gehe"
+   }
+  ],
+  "first_ep": 42
  }
 }
