@@ -6258,5 +6258,61 @@
    }
   ],
   "first_ep": 89
+ },
+ "anstatt_ohne_zu": {
+  "title_de": "anstatt … zu und ohne … zu",
+  "title_en": "anstatt … zu and ohne … zu",
+  "level_note": null,
+  "explanation": "anstatt … zu (also: statt … zu) = instead of doing: Er filmt sich, anstatt selber zu tanzen. ohne … zu = without doing: Er liest alles, ohne etwas zu posten. Both need the same subject in both parts. With different subjects: anstatt dass / ohne dass + verb at the end: Ich telefoniere lieber, anstatt dass wir nur chatten.",
+  "table": {
+   "head": [
+    "Konnektor",
+    "Bedeutung",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "anstatt … zu",
+     "instead of",
+     "Er filmt sich, anstatt zu tanzen."
+    ],
+    [
+     "ohne … zu",
+     "without",
+     "Er liest, ohne zu posten."
+    ],
+    [
+     "anstatt dass",
+     "instead of (other subject)",
+     "Wir chatten, anstatt dass wir uns treffen."
+    ],
+    [
+     "ohne dass",
+     "without (other subject)",
+     "Er postet Fotos, ohne dass wir es wissen."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich lese Posts, ohne selbst etwas zu schreiben.",
+   "Statt zu chatten, sollten wir uns treffen.",
+   "Er hat das Foto gepostet, ohne mich zu fragen."
+  ],
+  "pitfall": "Separable verbs: anstatt mitzureden, ohne aufzustehen.",
+  "quick_check": [
+   {
+    "q": "Er filmt sich, ___ zu tanzen. (instead)",
+    "a": "anstatt"
+   },
+   {
+    "q": "Sie liest alles, ___ etwas zu posten. (without)",
+    "a": "ohne"
+   },
+   {
+    "q": "ohne ___ fragen (mich)",
+    "a": "mich zu"
+   }
+  ],
+  "first_ep": 90
  }
 }
