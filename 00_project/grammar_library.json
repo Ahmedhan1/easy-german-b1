@@ -7048,5 +7048,60 @@
    }
   ],
   "first_ep": 113
+ },
+ "temporal_seit_mit": {
+  "title_de": "Alter und Zeit: mit, seit, um … herum",
+  "title_en": "Talking about age and time: mit, seit, um … herum",
+  "level_note": null,
+  "explanation": "Age: Ich bin 25 (Jahre alt). Mit 18 ist man volljährig (at the age of). Seit ich 40 bin, … (since I've been 40). Um 30 herum (around 30). Für Lebensphasen: in der Jugend, im Erwachsenenalter, in Rente. Fragen: Wie alt bist du? Wie fühlt sich 30 an? Note: 'Wie fühlt es sich an, 18 zu sein?' – zu-infinitive at the end.",
+  "table": {
+   "head": [
+    "Ausdruck",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "mit + Alter",
+     "Mit 18 ist man volljährig."
+    ],
+    [
+     "seit + Nebensatz",
+     "Seit ich 40 bin, fühle ich mich jünger."
+    ],
+    [
+     "um … herum",
+     "So um 30 herum hatte ich drei Kinder."
+    ],
+    [
+     "sich anfühlen",
+     "Wie fühlt sich 39 an?"
+    ],
+    [
+     "in Rente sein",
+     "Meine Eltern sind in Rente."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mit 16 habe ich meinen ersten Job gehabt.",
+   "Seit ich in Berlin wohne, gehe ich mehr aus.",
+   "Um 70 herum möchte ich in Rente gehen."
+  ],
+  "pitfall": "Not: 'Ich habe 25 Jahre' (that's French/Spanish style). Say: Ich bin 25.",
+  "quick_check": [
+   {
+    "q": "Wie sagt man das Alter?",
+    "a": "Ich bin … (Jahre alt)."
+   },
+   {
+    "q": "Mit ___ ist man in Deutschland volljährig.",
+    "a": "18"
+   },
+   {
+    "q": "„Seit ich 40 bin“ – wo steht das Verb?",
+    "a": "am Ende"
+   }
+  ],
+  "first_ep": 115
  }
 }

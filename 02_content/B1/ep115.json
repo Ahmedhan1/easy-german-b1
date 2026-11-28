@@ -1,0 +1,2025 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 115,
+ "video_id": "hpMgonSs_Zs",
+ "video_title": "How old are you? | Easy German 288",
+ "duration_s": 549,
+ "title_de": "Wie alt bist du?",
+ "title_en": "How old are you?",
+ "hook": "'You can't ask that!' – Janusch asks Berliners their age anyway, how it feels to be 18, 30 or 51, what the perfect age is and whether they still sometimes feel like teenagers. At the end, you have to guess how old Janusch is.",
+ "study_time_min": 110,
+ "outcomes": [
+  {
+   "de": "Ich kann über Alter und Lebensphasen sprechen.",
+   "en": "I can talk about age and stages of life."
+  },
+  {
+   "de": "Ich kann sagen, wie sich etwas anfühlt.",
+   "en": "I can say how something feels."
+  },
+  {
+   "de": "Ich verwende mit, seit und um … herum mit Alter.",
+   "en": "I use mit, seit and um … herum with ages."
+  },
+  {
+   "de": "Ich vergleiche mit jünger als, anders als.",
+   "en": "I compare with jünger als, anders als."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "nach dem Alter fragen",
+   "Gefühle beschreiben",
+   "über das perfekte Alter sprechen"
+  ],
+  "wortschatz": [
+   "Lebensphasen",
+   "Gefühle",
+   "Einstellungen"
+  ],
+  "grammatik": [
+   "mit 18, seit ich 40 bin",
+   "Vergleiche",
+   "Konjunktiv II"
+  ],
+  "aussprache": [
+   "Zahlen: einundzwanzig, neununddreißig"
+  ],
+  "landeskunde": "Volljährigkeit und Altersgrenzen",
+  "film": "How old are you?"
+ },
+ "meet_episode": {
+  "intro": "Janusch and a group of colleagues ask Berliners a question that many consider impolite: How old are you? – and how does it feel?",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Is it impolite to ask someone's age in your culture?",
+   "What is the perfect age?",
+   "When do you feel young?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is Janusch's question?",
+     "options": [
+      "How old are you?",
+      "Where are you from?",
+      "What is your job?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do most people feel about their age?",
+     "options": [
+      "Quite relaxed and positive",
+      "Very unhappy",
+      "Afraid"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the task at the end?",
+     "options": [
+      "Guess Janusch's age",
+      "Write your age",
+      "Answer a quiz"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What can you do at 18, says Person 8?",
+     "options": [
+      "Do as you please",
+      "Drink coffee",
+      "Drive a bus"
+     ],
+     "answer": 0,
+     "t": 135
+    },
+    {
+     "q": "When does Person 4 feel older?",
+     "options": [
+      "After sport",
+      "In the morning",
+      "At work"
+     ],
+     "answer": 0,
+     "t": 146
+    },
+    {
+     "q": "What is new at 21?",
+     "options": [
+      "You are of age everywhere in the world",
+      "You can vote",
+      "You can retire"
+     ],
+     "answer": 0,
+     "t": 209
+    },
+    {
+     "q": "When was the most intense time for Person 16?",
+     "options": [
+      "Around 30, with three children",
+      "At 18",
+      "At 60"
+     ],
+     "answer": 0,
+     "t": 305
+    },
+    {
+     "q": "What makes Person 19 feel young?",
+     "options": [
+      "Music and concerts",
+      "Sport",
+      "Work"
+     ],
+     "answer": 0,
+     "t": 378
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 1,
+   "speaker": "Cari",
+   "text": "Janusch, du warst diese Woche unterwegs. Was war deine Frage?",
+   "flag": "unclear",
+   "note": "ASR: 'januar stuft'"
+  },
+  {
+   "id": "s002",
+   "t": 5,
+   "speaker": "Janusch",
+   "text": "Meine Frage war: Wie alt bist du?"
+  },
+  {
+   "id": "s003",
+   "t": 8,
+   "speaker": "Cari",
+   "text": "Eine komplizierte Frage."
+  },
+  {
+   "id": "s004",
+   "t": 9,
+   "speaker": "Janusch",
+   "text": "Ja, total. Das war einmal ganz lustig: Eine Frau sagte: „Sie dürfen so was nicht fragen.“ Und ich wollte ja genau das. Deshalb frage ich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 22,
+   "speaker": "Cari",
+   "text": "Mit dir unterwegs waren drei Kolleginnen. Das heißt, ihr habt als Gruppe dieses Video gedreht, und wir sehen jetzt die Resultate.",
+   "flag": "unclear",
+   "note": "Names unclear in the captions; omitted"
+  },
+  {
+   "id": "s006",
+   "t": 39,
+   "speaker": "Janusch",
+   "text": "Wie alt sind Sie?"
+  },
+  {
+   "id": "s007",
+   "t": 41,
+   "speaker": "Person 1",
+   "text": "47."
+  },
+  {
+   "id": "s008",
+   "t": 42,
+   "speaker": "Person 2",
+   "text": "Ich bin 28 Jahre alt. Gefühlt 28.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 53,
+   "speaker": "Person 3",
+   "text": "Eine Frage, die man einer Dame nicht stellen darf. Dann lüge ich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s010",
+   "t": 59,
+   "speaker": "Person 3",
+   "text": "Okay, ich dachte, ich bin ehrlich, aber ich stelle eine Aufgabe: Ist das wichtig? Sie sind 34.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 71,
+   "speaker": "Person 4",
+   "text": "Ich bin 39 Jahre alt."
+  },
+  {
+   "id": "s012",
+   "t": 75,
+   "speaker": "Person 5",
+   "text": "Ich bin 34 Jahre alt."
+  },
+  {
+   "id": "s013",
+   "t": 88,
+   "speaker": "Janusch",
+   "text": "Wie alt sind Sie?"
+  },
+  {
+   "id": "s014",
+   "t": 91,
+   "speaker": "Person 6",
+   "text": "51."
+  },
+  {
+   "id": "s015",
+   "t": 92,
+   "speaker": "Person 7",
+   "text": "26."
+  },
+  {
+   "id": "s016",
+   "t": 93,
+   "speaker": "Person 6",
+   "text": "Das fragt man doch nicht! Na ja, 51."
+  },
+  {
+   "id": "s017",
+   "t": 100,
+   "speaker": "Janusch",
+   "text": "Das ist ein schönes Alter.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s018",
+   "t": 115,
+   "speaker": "Janusch",
+   "text": "Und wie fühlt sich 28 Jahre an?"
+  },
+  {
+   "id": "s019",
+   "t": 118,
+   "speaker": "Person 2",
+   "text": "Gut. Fühlt sich gut an."
+  },
+  {
+   "id": "s020",
+   "t": 119,
+   "speaker": "Janusch",
+   "text": "Und denkst du, das ist die beste Zeit in deinem Leben?"
+  },
+  {
+   "id": "s021",
+   "t": 124,
+   "speaker": "Person 2",
+   "text": "Keine Ahnung. Alles gut."
+  },
+  {
+   "id": "s022",
+   "t": 126,
+   "speaker": "Janusch",
+   "text": "Und wie fühlt es sich an, 18 zu sein?"
+  },
+  {
+   "id": "s023",
+   "t": 135,
+   "speaker": "Person 8",
+   "text": "Man kann tun und lassen, was man will, im Prinzip."
+  },
+  {
+   "id": "s024",
+   "t": 138,
+   "speaker": "Janusch",
+   "text": "Wie alt bist du?"
+  },
+  {
+   "id": "s025",
+   "t": 140,
+   "speaker": "Person 9",
+   "text": "32."
+  },
+  {
+   "id": "s026",
+   "t": 140,
+   "speaker": "Janusch",
+   "text": "Wie fühlt sich das an?"
+  },
+  {
+   "id": "s027",
+   "t": 142,
+   "speaker": "Person 9",
+   "text": "Gut."
+  },
+  {
+   "id": "s028",
+   "t": 142,
+   "speaker": "Janusch",
+   "text": "Wie fühlt sich 39 an?"
+  },
+  {
+   "id": "s029",
+   "t": 146,
+   "speaker": "Person 4",
+   "text": "39 fühlt sich eigentlich nicht anders an als 38. Nach dem Sport bin ich definitiv älter."
+  },
+  {
+   "id": "s030",
+   "t": 154,
+   "speaker": "Janusch",
+   "text": "Und wann fühlen Sie sich jünger?"
+  },
+  {
+   "id": "s031",
+   "t": 159,
+   "speaker": "Person 10",
+   "text": "Eigentlich bin ich, seit ich 40 bin, jünger als vorher. Also, ich mag meine 40.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 166,
+   "speaker": "Janusch",
+   "text": "Wie geht es einem in Ihrem Alter?"
+  },
+  {
+   "id": "s033",
+   "t": 169,
+   "speaker": "Person 6",
+   "text": "Ganz gut. Genau, das ist das Geheimnis. Dass man manche inneren Konflikte, innere Kämpfe, oder auch mit der Außenwelt, das hat sich ein bisschen zurechtsortiert, und man hat jetzt, sage ich mal, so einen Stand, von dem man aus gut weiterleben kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 188,
+   "speaker": "Janusch",
+   "text": "Wie fühlt man sich mit 30? Bist du schon angekommen im Erwachsenenalter?"
+  },
+  {
+   "id": "s035",
+   "t": 193,
+   "speaker": "Person 11",
+   "text": "Ja, aber ich vergesse es regelmäßig. Deswegen ist es ganz gut so.",
+   "flag": "unclear",
+   "note": "ASR: 'ich ihm pflichtet ihm regelmäßig'"
+  },
+  {
+   "id": "s036",
+   "t": 200,
+   "speaker": "Janusch",
+   "text": "Wie machst du das?"
+  },
+  {
+   "id": "s037",
+   "t": 203,
+   "speaker": "Person 11",
+   "text": "Freizeit. Einfach Spaß machen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s038",
+   "t": 206,
+   "speaker": "Person 12",
+   "text": "Ich bin 21."
+  },
+  {
+   "id": "s039",
+   "t": 207,
+   "speaker": "Janusch",
+   "text": "Wie fühlt sich 21 an?"
+  },
+  {
+   "id": "s040",
+   "t": 209,
+   "speaker": "Person 12",
+   "text": "Fühlt sich gut an. Jetzt bin ich auf der ganzen Welt volljährig. In Amerika darf ich Bier trinken und Autos mieten und Auto fahren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s041",
+   "t": 221,
+   "speaker": "Person 13",
+   "text": "Ich bin 25 Jahre alt."
+  },
+  {
+   "id": "s042",
+   "t": 223,
+   "speaker": "Janusch",
+   "text": "Und wie fühlt sich 25 Jahre alt an?"
+  },
+  {
+   "id": "s043",
+   "t": 226,
+   "speaker": "Person 13",
+   "text": "Ich bin schon eine Weile 25 jetzt, deswegen merke ich es nicht mehr ganz so stark."
+  },
+  {
+   "id": "s044",
+   "t": 231,
+   "speaker": "Janusch",
+   "text": "Hast du dich dran gewöhnt?"
+  },
+  {
+   "id": "s045",
+   "t": 233,
+   "speaker": "Person 13",
+   "text": "Ich habe mich schon daran gewöhnt, genau."
+  },
+  {
+   "id": "s046",
+   "t": 236,
+   "speaker": "Janusch",
+   "text": "Und was unternehmen Sie, um für ewig jung zu bleiben? Ist der Körper wichtiger oder der Geist?"
+  },
+  {
+   "id": "s047",
+   "t": 244,
+   "speaker": "Person 14",
+   "text": "Ja, das habe ich mich tatsächlich auch schon gefragt. Ich habe mir die Frage gestellt, aber bin da nicht so richtig auf eine Antwort gekommen. Eigentlich ist beides, glaube ich, relativ ähnlich wichtig. Und so speziell mache ich eigentlich nicht so richtig was dafür.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s048",
+   "t": 260,
+   "speaker": "Janusch",
+   "text": "Sind Sie in der Mitte des Lebens?"
+  },
+  {
+   "id": "s049",
+   "t": 266,
+   "speaker": "Person 6",
+   "text": "Ja. Mit jedem Tag komme ich der Rente ein Stück näher.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s050",
+   "t": 271,
+   "speaker": "Janusch",
+   "text": "Und welche Pläne hast du für die Zukunft?"
+  },
+  {
+   "id": "s051",
+   "t": 275,
+   "speaker": "Person 9",
+   "text": "Einfach mal gucken, was das Leben für mich bereithält, ehrlich gesagt."
+  },
+  {
+   "id": "s052",
+   "t": 280,
+   "speaker": "Janusch",
+   "text": "Und was ist Ihrer Meinung nach das schönste Alter?"
+  },
+  {
+   "id": "s053",
+   "t": 289,
+   "speaker": "Person 15",
+   "text": "Ich würde sagen, es wird immer nur besser, habe ich den Eindruck, von Jahr zu Jahr.",
+   "flag": "unclear",
+   "note": "ASR: 'immer nur wetter'"
+  },
+  {
+   "id": "s054",
+   "t": 297,
+   "speaker": "Janusch",
+   "text": "Wenn Sie sich zurücklehnen: Wann war die intensivste Zeit in Ihrem Leben?"
+  },
+  {
+   "id": "s055",
+   "t": 305,
+   "speaker": "Person 16",
+   "text": "Na, ich schätze, so um 30 herum. Ja, da hatte ich meine Kinder, drei Kinder, war berufstätig und musste für alles sorgen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s056",
+   "t": 320,
+   "speaker": "Janusch",
+   "text": "Und gibt es ein Alter, das du fürchtest? Du denkst: Oh, das wird nicht so lustig?"
+  },
+  {
+   "id": "s057",
+   "t": 331,
+   "speaker": "Person 17",
+   "text": "Eigentlich gar nicht."
+  },
+  {
+   "id": "s058",
+   "t": 333,
+   "speaker": "Janusch",
+   "text": "Du siehst das gelassen?"
+  },
+  {
+   "id": "s059",
+   "t": 335,
+   "speaker": "Person 17",
+   "text": "Ja, ziemlich gelassen."
+  },
+  {
+   "id": "s060",
+   "t": 337,
+   "speaker": "Janusch",
+   "text": "Und was wäre für dich das perfekte Alter?"
+  },
+  {
+   "id": "s061",
+   "t": 343,
+   "speaker": "Person 18",
+   "text": "Das perfekte Alter, ich glaube, das fängt gerade an. Und jetzt noch vielleicht so 10, 15, 20 Jahre.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s062",
+   "t": 356,
+   "speaker": "Janusch",
+   "text": "Welches Alter ist das schönste? Wenn du jetzt die Chance hättest, ewig zu leben, welches Alter würdest du wählen?",
+   "flag": "unclear",
+   "note": "ASR: 'ewig zu lernen'"
+  },
+  {
+   "id": "s063",
+   "t": 365,
+   "speaker": "Person 13",
+   "text": "Ich glaube, jetzt. Jetzt, 25."
+  },
+  {
+   "id": "s064",
+   "t": 368,
+   "speaker": "Janusch",
+   "text": "Gibt es noch Situationen, wo Sie zurückfallen in Ihre Jugend, wo Sie plötzlich das Gefühl haben: jetzt …?"
+  },
+  {
+   "id": "s065",
+   "t": 378,
+   "speaker": "Person 19",
+   "text": "Ja, zum Glück! Na ja, wenn das etwas ist, was mich lebendig macht, Musik zum Beispiel, dann klar: Konzert.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s066",
+   "t": 398,
+   "speaker": "Person 20",
+   "text": "Ich habe donnerstags immer schon Wochenende, und da fühle ich mich dann immer sehr jung, wenn das Wochenende gerade losgeht. Und sonntags fühle ich mich dann sehr, sehr alt.",
+   "flag": "unclear",
+   "note": "Partly omitted (alcohol reference)"
+  },
+  {
+   "id": "s067",
+   "t": 414,
+   "speaker": "Janusch",
+   "text": "Und gibt es Momente, wo du noch zurückfällst und dich plötzlich wie ein Teenager fühlst?"
+  },
+  {
+   "id": "s068",
+   "t": 424,
+   "speaker": "Person 21",
+   "text": "Doch, auf jeden Fall. Wenn man auf Menschen trifft, auf die man einfach positiv reagiert, wo man sich wohlfühlt oder einfach mal Kind sein kann, auch in älteren Jahren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s069",
+   "t": 436,
+   "speaker": "Janusch",
+   "text": "Und haben Sie noch Zeiten, wo Sie sich wesentlich jünger fühlen als 34 oder wesentlich jünger benehmen?"
+  },
+  {
+   "id": "s070",
+   "t": 444,
+   "speaker": "Person 5",
+   "text": "Ja, ja, ja, definitiv. In Berlin geht das sehr leicht, weil man hier einfach immer bis Ende 20 bleibt, habe ich den Eindruck. Und auch das Umfeld ist nicht so seriös, habe ich den Eindruck, wie in anderen Städten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s071",
+   "t": 463,
+   "speaker": "Cari",
+   "text": "Wie alt bist du eigentlich?"
+  },
+  {
+   "id": "s072",
+   "t": 466,
+   "speaker": "Janusch",
+   "text": "Ich bin schon 39."
+  },
+  {
+   "id": "s073",
+   "t": 472,
+   "speaker": "Cari",
+   "text": "Das stimmt nicht."
+  },
+  {
+   "id": "s074",
+   "t": 473,
+   "speaker": "Janusch",
+   "text": "Ich bin 63."
+  },
+  {
+   "id": "s075",
+   "t": 476,
+   "speaker": "Cari",
+   "text": "Stimmt auch nicht."
+  },
+  {
+   "id": "s076",
+   "t": 478,
+   "speaker": "Janusch",
+   "text": "Okay, mein letztes Wort: Ich bin 27.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s077",
+   "t": 482,
+   "speaker": "Cari",
+   "text": "Lügner! Das ist jetzt also eure Aufgabe: Ratet, wie alt Janusch ist. Schreibt uns einen Kommentar. Ich hoffe, ihr schafft das Richtige."
+  },
+  {
+   "id": "s078",
+   "t": 493,
+   "speaker": "Janusch",
+   "text": "Und was kriegt der Gewinner?"
+  },
+  {
+   "id": "s079",
+   "t": 496,
+   "speaker": "Cari",
+   "text": "Eine Gratulation von Janusch persönlich."
+  },
+  {
+   "id": "s080",
+   "t": 500,
+   "speaker": "Cari",
+   "text": "Tschüss und bis zur nächsten Woche!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 500,
+   "asr": "Membership plug and subscribe",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:20–09:08) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Janusch and a group of colleagues; many short answers. Captions partly garbled; unclear passages reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "januar stuft diese woche",
+   "edited": "Janusch, du warst diese Woche",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 22,
+   "asr": "die lang sofia und nehmer",
+   "edited": "drei Kolleginnen",
+   "reason": "Names unclear; omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 53,
+   "asr": "eine frage die wand einer da bin ich stellen darf dann lügen sie … - 6 sie sind 34 bingo",
+   "edited": "(shortened)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 76,
+   "asr": "um das b steht für also abc die so also dass das man dann halt abstufungen trifft aber 28 ist gleichbleibend",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 101,
+   "asr": "ich erinnere mich wahr gemacht und tritt wie fühlt sich das an ich kann ihnen versichern für mich sind sie jung",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 158,
+   "asr": "eigentlich immer hier … und 34 gleichzeitig",
+   "edited": "(shortened)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 189,
+   "asr": "ich ihm pflichtet ihm regelmäßig",
+   "edited": "ich vergesse es regelmäßig",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 213,
+   "asr": "volljährig system die schlüssel ja in amerika bier trinken und hass und etliche autos mieten",
+   "edited": "volljährig. In Amerika darf ich Bier trinken und Autos mieten",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 285,
+   "asr": "wo man sich so richtig gut 534 bestimmt das würde ich bestätigen aber es wird immer nur wetter",
+   "edited": "es wird immer nur besser",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 304,
+   "asr": "25 35 58",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 319,
+   "asr": "selten und gibt es ein altar",
+   "edited": "Gibt es ein Alter",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 356,
+   "asr": "ewig zu lernen",
+   "edited": "ewig zu leben",
+   "reason": "ASR; context",
+   "confidence": "medium"
+  },
+  {
+   "t": 381,
+   "asr": "wie soll ich nicht besorgnis auf jeden fall ist nicht mehr so schlimm wie früher die drogen ausprobieren",
+   "edited": "(omitted)",
+   "reason": "Drug reference omitted (content policy); unclear",
+   "confidence": "medium"
+  },
+  {
+   "t": 407,
+   "asr": "fahre ich dann das ganze wochenende durch … da habe ich kaum geschlafen und noch 1,8 promille",
+   "edited": "(omitted)",
+   "reason": "Alcohol reference omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 446,
+   "asr": "an dieser zeitung wie bleibt somit bis ende 20",
+   "edited": "weil man hier einfach immer bis Ende 20 bleibt",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 455,
+   "asr": "wie auf dem ladentisch",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 464,
+   "asr": "ich bin schon 00 39 tag gab es ja natürlich",
+   "edited": "Ich bin schon 39.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 480,
+   "asr": "gesunden lügner",
+   "edited": "Lügner!",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 487,
+   "asr": "janisch",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "unterwegs sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be out and about",
+   "level": "expression",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Janusch, du warst diese Woche unterwegs.",
+    "t": 1
+   },
+   "example_new": "Ich bin viel beruflich unterwegs."
+  },
+  {
+   "id": "v02",
+   "de": "kompliziert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "complicated",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Eine komplizierte Frage.",
+    "t": 8
+   },
+   "example_new": "Das Formular ist kompliziert."
+  },
+  {
+   "id": "v03",
+   "de": "gefühlt",
+   "pos": "Adj./Adv., ugs.",
+   "article": null,
+   "plural": null,
+   "en": "felt, subjectively",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Gefühlt 28.",
+    "t": 42
+   },
+   "example_new": "Ich habe gefühlt zehn Stunden gewartet."
+  },
+  {
+   "id": "v04",
+   "de": "lügen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to lie",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Dann lüge ich.",
+    "t": 53
+   },
+   "example_new": "Du lügst doch!",
+   "forms": "lügt – log – hat gelogen",
+   "note": "der Lügner, die Lüge"
+  },
+  {
+   "id": "v05",
+   "de": "ehrlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "honest",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ich dachte, ich bin ehrlich",
+    "t": 59
+   },
+   "example_new": "Sei bitte ehrlich zu mir.",
+   "note": "die Ehrlichkeit"
+  },
+  {
+   "id": "v06",
+   "de": "tun und lassen, was man will",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to do as one pleases",
+   "level": "expression",
+   "group": "Freiheit",
+   "example_video": {
+    "text": "Man kann tun und lassen, was man will, im Prinzip.",
+    "t": 135
+   },
+   "example_new": "Im Urlaub kann ich tun und lassen, was ich will."
+  },
+  {
+   "id": "v07",
+   "de": "Geheimnis",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Geheimnisse",
+   "en": "secret",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Genau, das ist das Geheimnis.",
+    "t": 169
+   },
+   "example_new": "Kannst du ein Geheimnis behalten?"
+  },
+  {
+   "id": "v08",
+   "de": "Konflikt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Konflikte",
+   "en": "conflict",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Dass man manche inneren Konflikte, innere Kämpfe, oder auch mit der Außenwelt",
+    "t": 169
+   },
+   "example_new": "Wir lösen den Konflikt zusammen."
+  },
+  {
+   "id": "v09",
+   "de": "Erwachsenenalter",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "adulthood",
+   "level": "core",
+   "group": "Lebensphasen",
+   "example_video": {
+    "text": "Bist du schon angekommen im Erwachsenenalter?",
+    "t": 188
+   },
+   "example_new": "Im Erwachsenenalter lernt man anders.",
+   "note": "der/die Erwachsene"
+  },
+  {
+   "id": "v10",
+   "de": "volljährig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "of age, adult (legally)",
+   "level": "core",
+   "group": "Lebensphasen",
+   "example_video": {
+    "text": "Jetzt bin ich auf der ganzen Welt volljährig.",
+    "t": 209
+   },
+   "example_new": "In Deutschland ist man mit 18 volljährig.",
+   "note": "minderjährig"
+  },
+  {
+   "id": "v11",
+   "de": "eine Weile",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "a while",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Ich bin schon eine Weile 25 jetzt",
+    "t": 226
+   },
+   "example_new": "Das dauert noch eine Weile."
+  },
+  {
+   "id": "v12",
+   "de": "merken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to notice",
+   "level": "core",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "deswegen merke ich es nicht mehr ganz so stark",
+    "t": 226
+   },
+   "example_new": "Ich habe nichts gemerkt.",
+   "forms": "merkt – hat gemerkt"
+  },
+  {
+   "id": "v13",
+   "de": "unternehmen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to do, to undertake",
+   "level": "core",
+   "group": "Handeln",
+   "example_video": {
+    "text": "Und was unternehmen Sie, um für ewig jung zu bleiben?",
+    "t": 236
+   },
+   "example_new": "Was unternehmen wir am Wochenende?",
+   "forms": "unternimmt – unternahm – hat unternommen"
+  },
+  {
+   "id": "v14",
+   "de": "Geist",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Geister",
+   "en": "mind, spirit",
+   "level": "core",
+   "group": "Körper und Seele",
+   "example_video": {
+    "text": "Ist der Körper wichtiger oder der Geist?",
+    "t": 236
+   },
+   "example_new": "Ein gesunder Geist in einem gesunden Körper."
+  },
+  {
+   "id": "v15",
+   "de": "Rente",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Renten",
+   "en": "pension, retirement",
+   "level": "core",
+   "group": "Lebensphasen",
+   "example_video": {
+    "text": "Mit jedem Tag komme ich der Rente ein Stück näher.",
+    "t": 266
+   },
+   "example_new": "Meine Oma ist seit fünf Jahren in Rente.",
+   "note": "der Rentner"
+  },
+  {
+   "id": "v16",
+   "de": "bereithalten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to have in store",
+   "level": "extra",
+   "group": "Zukunft",
+   "example_video": {
+    "text": "was das Leben für mich bereithält",
+    "t": 275
+   },
+   "example_new": "Das Leben hält viele Überraschungen bereit.",
+   "forms": "hält bereit – hat bereitgehalten"
+  },
+  {
+   "id": "v17",
+   "de": "den Eindruck haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to have the impression",
+   "level": "expression",
+   "group": "Denken",
+   "example_video": {
+    "text": "es wird immer nur besser, habe ich den Eindruck",
+    "t": 289
+   },
+   "example_new": "Ich habe den Eindruck, dass du müde bist."
+  },
+  {
+   "id": "v18",
+   "de": "sich zurücklehnen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to lean back; to look back",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Wenn Sie sich zurücklehnen",
+    "t": 297
+   },
+   "example_new": "Lehn dich zurück und entspann dich!",
+   "forms": "lehnt sich zurück – hat sich zurückgelehnt"
+  },
+  {
+   "id": "v19",
+   "de": "berufstätig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "working, employed",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "war berufstätig und musste für alles sorgen",
+    "t": 305
+   },
+   "example_new": "Beide Eltern sind berufstätig."
+  },
+  {
+   "id": "v20",
+   "de": "sorgen für",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to take care of, to provide for",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "und musste für alles sorgen",
+    "t": 305
+   },
+   "example_new": "Sie sorgt für ihre Kinder.",
+   "forms": "sorgt – hat gesorgt"
+  },
+  {
+   "id": "v21",
+   "de": "fürchten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to fear, to dread",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Und gibt es ein Alter, das du fürchtest?",
+    "t": 320
+   },
+   "example_new": "Viele fürchten das Alter.",
+   "forms": "fürchtet – hat gefürchtet",
+   "note": "die Furcht; sich fürchten vor"
+  },
+  {
+   "id": "v22",
+   "de": "gelassen sehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take calmly",
+   "level": "expression",
+   "group": "Einstellung",
+   "example_video": {
+    "text": "Du siehst das gelassen?",
+    "t": 333
+   },
+   "example_new": "Ich sehe das ganz gelassen."
+  },
+  {
+   "id": "v23",
+   "de": "ewig",
+   "pos": "Adj./Adv.",
+   "article": null,
+   "plural": null,
+   "en": "eternal(ly), forever",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Wenn du jetzt die Chance hättest, ewig zu leben",
+    "t": 356
+   },
+   "example_new": "Ich warte schon ewig auf den Bus."
+  },
+  {
+   "id": "v24",
+   "de": "lebendig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "alive, lively",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "wenn das etwas ist, was mich lebendig macht",
+    "t": 378
+   },
+   "example_new": "Die Stadt ist sehr lebendig."
+  },
+  {
+   "id": "v25",
+   "de": "sich wohlfühlen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to feel comfortable, to feel good",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "wo man sich wohlfühlt oder einfach mal Kind sein kann",
+    "t": 424
+   },
+   "example_new": "In meiner Wohnung fühle ich mich wohl.",
+   "forms": "fühlt sich wohl – hat sich wohlgefühlt"
+  },
+  {
+   "id": "v26",
+   "de": "sich benehmen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to behave",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "oder wesentlich jünger benehmen",
+    "t": 436
+   },
+   "example_new": "Benimm dich!",
+   "forms": "benimmt sich – benahm sich – hat sich benommen"
+  },
+  {
+   "id": "v27",
+   "de": "Umfeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Umfelder",
+   "en": "environment, (social) surroundings",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Und auch das Umfeld ist nicht so seriös",
+    "t": 444
+   },
+   "example_new": "In meinem Umfeld haben alle Kinder."
+  },
+  {
+   "id": "v28",
+   "de": "raten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to guess",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Ratet, wie alt Janusch ist.",
+    "t": 482
+   },
+   "example_new": "Rate mal, wer angerufen hat!",
+   "forms": "rät – riet – hat geraten"
+  }
+ ],
+ "vocab_map": {
+  "title": "Alter und Lebensphasen",
+  "groups": [
+   {
+    "label": "Lebensphasen",
+    "items": [
+     "das Erwachsenenalter",
+     "volljährig",
+     "die Rente",
+     "berufstätig",
+     "sorgen für",
+     "ewig"
+    ]
+   },
+   {
+    "label": "Gefühle und Einstellungen",
+    "items": [
+     "gefühlt",
+     "der Konflikt",
+     "fürchten",
+     "gelassen sehen",
+     "lebendig",
+     "sich wohlfühlen",
+     "den Eindruck haben",
+     "sich zurücklehnen"
+    ]
+   },
+   {
+    "label": "Kommunikation und Verhalten",
+    "items": [
+     "kompliziert",
+     "lügen",
+     "ehrlich",
+     "das Geheimnis",
+     "raten",
+     "sich benehmen",
+     "das Umfeld"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "unterwegs sein",
+     "tun und lassen, was man will",
+     "eine Weile",
+     "merken",
+     "unternehmen",
+     "der Geist",
+     "bereithalten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparing ages: jünger als, anders als",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. anders als, jünger als, wesentlich/viel + comparative + als.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich fühle mich jünger als früher.",
+    "Mit 30 ist man nicht anders als mit 29.",
+    "Sie sieht viel älter aus als ihr Bruder."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "39 fühlt sich eigentlich nicht anders an als 38.",
+     "t": 146
+    },
+    {
+     "text": "Eigentlich bin ich, seit ich 40 bin, jünger als vorher.",
+     "t": 159
+    },
+    {
+     "text": "wo Sie sich wesentlich jünger fühlen als 34",
+     "t": 436
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Konjunktiv II: if you could choose",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Hypothetical questions: Wenn du … hättest/wärst, würdest du …?",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich noch einmal 20 wäre, würde ich mehr reisen.",
+    "Welches Alter würdest du wählen?",
+    "Das wäre schön!"
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wenn du jetzt die Chance hättest, ewig zu leben, welches Alter würdest du wählen?",
+     "t": 356
+    },
+    {
+     "text": "Und was wäre für dich das perfekte Alter?",
+     "t": 337
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Alter und Zeit: mit, seit, um … herum",
+   "title_en": "Talking about age and time: mit, seit, um … herum",
+   "level_note": null,
+   "explanation": "Age: Ich bin 25 (Jahre alt). Mit 18 ist man volljährig (at the age of). Seit ich 40 bin, … (since I've been 40). Um 30 herum (around 30). Für Lebensphasen: in der Jugend, im Erwachsenenalter, in Rente. Fragen: Wie alt bist du? Wie fühlt sich 30 an? Note: 'Wie fühlt es sich an, 18 zu sein?' – zu-infinitive at the end.",
+   "table": {
+    "head": [
+     "Ausdruck",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "mit + Alter",
+      "Mit 18 ist man volljährig."
+     ],
+     [
+      "seit + Nebensatz",
+      "Seit ich 40 bin, fühle ich mich jünger."
+     ],
+     [
+      "um … herum",
+      "So um 30 herum hatte ich drei Kinder."
+     ],
+     [
+      "sich anfühlen",
+      "Wie fühlt sich 39 an?"
+     ],
+     [
+      "in Rente sein",
+      "Meine Eltern sind in Rente."
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Und wie fühlt es sich an, 18 zu sein?",
+     "t": 126
+    },
+    {
+     "text": "Eigentlich bin ich, seit ich 40 bin, jünger als vorher.",
+     "t": 159
+    },
+    {
+     "text": "Na, ich schätze, so um 30 herum.",
+     "t": 305
+    }
+   ],
+   "examples_new": [
+    "Mit 16 habe ich meinen ersten Job gehabt.",
+    "Seit ich in Berlin wohne, gehe ich mehr aus.",
+    "Um 70 herum möchte ich in Rente gehen."
+   ],
+   "pitfall": "Not: 'Ich habe 25 Jahre' (that's French/Spanish style). Say: Ich bin 25.",
+   "quick_check": [
+    {
+     "q": "Wie sagt man das Alter?",
+     "a": "Ich bin … (Jahre alt)."
+    },
+    {
+     "q": "Mit ___ ist man in Deutschland volljährig.",
+     "a": "18"
+    },
+    {
+     "q": "„Seit ich 40 bin“ – wo steht das Verb?",
+     "a": "am Ende"
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Zahlen: einundzwanzig, neununddreißig",
+  "explanation": "German says the units before the tens: 21 = ein-und-zwanzig, 39 = neun-und-dreißig. Stress is on the tens: einund-ZWAN-zig. Note: 30 = dreißig (with ß, not -zig), 16 = sechzehn (without s), 17 = siebzehn (without en).",
+  "items": [
+   {
+    "de": "21",
+    "note": "einundzwanzig"
+   },
+   {
+    "de": "39",
+    "note": "neununddreißig"
+   },
+   {
+    "de": "47",
+    "note": "siebenundvierzig"
+   },
+   {
+    "de": "16 / 17",
+    "note": "sechzehn / siebzehn"
+   }
+  ],
+  "task": "Sagen Sie laut die Alter aus dem Video: 18, 21, 25, 28, 32, 34, 39, 47, 51."
+ },
+ "real_life": [
+  {
+   "title": "Beim Kennenlernen",
+   "context": "Zwei Menschen in einem Sprachcafé. / Two people at a language café.",
+   "lines": [
+    {
+     "speaker": "Lea",
+     "text": "Darf ich fragen, wie alt du bist?"
+    },
+    {
+     "speaker": "Kenji",
+     "text": "Klar, ich bin 34. Und du?"
+    },
+    {
+     "speaker": "Lea",
+     "text": "Ich bin 28. Gefühlt aber 20!"
+    },
+    {
+     "speaker": "Kenji",
+     "text": "Ich fühle mich auch jünger, seit ich in Berlin wohne."
+    },
+    {
+     "speaker": "Lea",
+     "text": "Das sagen viele. In Berlin bleibt man irgendwie immer Ende 20."
+    }
+   ]
+  },
+  {
+   "title": "Am Geburtstag",
+   "context": "Gratulation unter Kollegen. / Birthday at work.",
+   "lines": [
+    {
+     "speaker": "Tom",
+     "text": "Alles Gute zum Geburtstag! Wie fühlt sich 40 an?"
+    },
+    {
+     "speaker": "Frau Bauer",
+     "text": "Ehrlich gesagt nicht anders als 39."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Und gibt es ein Alter, das Sie fürchten?"
+    },
+    {
+     "speaker": "Frau Bauer",
+     "text": "Nein, ich sehe das gelassen. Es wird von Jahr zu Jahr besser!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "volljährig",
+     "rechtlich erwachsen"
+    ],
+    [
+     "die Rente",
+     "Geld im Alter nach dem Beruf"
+    ],
+    [
+     "gelassen",
+     "ruhig, ohne Stress"
+    ],
+    [
+     "lügen",
+     "nicht die Wahrheit sagen"
+    ],
+    [
+     "sich benehmen",
+     "sich verhalten"
+    ],
+    [
+     "berufstätig",
+     "arbeitet in einem Beruf"
+    ],
+    [
+     "raten",
+     "eine Antwort vermuten"
+    ],
+    [
+     "eine Weile",
+     "eine gewisse Zeit"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Antworten",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was sagt eine Frau zu Janusch?",
+     "options": [
+      "„Sie dürfen so was nicht fragen.“",
+      "„Ich bin 100.“",
+      "„Keine Zeit!“"
+     ],
+     "answer": 0,
+     "explain": "„Sie dürfen so was nicht fragen.“",
+     "t": 9
+    },
+    {
+     "q": "Was ist laut Person 6 das Geheimnis ihres Alters?",
+     "options": [
+      "Innere Konflikte haben sich sortiert.",
+      "Viel Sport",
+      "Viel Schlaf"
+     ],
+     "answer": 0,
+     "explain": "„… das hat sich ein bisschen zurechtsortiert …“",
+     "t": 169
+    },
+    {
+     "q": "Was ist für Körper und Geist wichtig, sagt Person 14?",
+     "options": [
+      "beides ähnlich wichtig",
+      "nur der Körper",
+      "nur der Geist"
+     ],
+     "answer": 0,
+     "explain": "„… beides … relativ ähnlich wichtig.“",
+     "t": 244
+    },
+    {
+     "q": "Wann fühlt sich Person 20 sehr alt?",
+     "options": [
+      "sonntags",
+      "donnerstags",
+      "im Sommer"
+     ],
+     "answer": 0,
+     "explain": "„Und sonntags fühle ich mich dann sehr, sehr alt.“",
+     "t": 398
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "39 fühlt sich für Person 4 ganz anders an als 38.",
+     "answer": false,
+     "explain": "„… nicht anders als 38.“",
+     "t": 146
+    },
+    {
+     "q": "Person 10 fühlt sich seit 40 jünger als vorher.",
+     "answer": true,
+     "explain": "„… seit ich 40 bin, jünger als vorher.“",
+     "t": 159
+    },
+    {
+     "q": "Person 17 fürchtet ein bestimmtes Alter sehr.",
+     "answer": false,
+     "explain": "„Eigentlich gar nicht.“",
+     "t": 331
+    },
+    {
+     "q": "Janusch sagt am Ende, er ist 27.",
+     "answer": true,
+     "explain": "„Ich bin 27.“",
+     "t": 478
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "mit, seit, um … herum",
+   "instruction_de": "Ergänzen Sie.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "___ 18 ist man in Deutschland volljährig.",
+     "answers": [
+      "Mit"
+     ],
+     "explain": "mit + Alter."
+    },
+    {
+     "q": "___ ich 40 bin, fühle ich mich jünger.",
+     "answers": [
+      "Seit"
+     ],
+     "explain": "seit + Nebensatz."
+    },
+    {
+     "q": "So um 30 ___ hatte ich drei Kinder.",
+     "answers": [
+      "herum"
+     ],
+     "explain": "um … herum."
+    },
+    {
+     "q": "Wie fühlt sich 39 ___?",
+     "answers": [
+      "an"
+     ],
+     "explain": "sich anfühlen."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Vergleiche",
+   "instruction_de": "Ergänzen Sie als oder den Komparativ.",
+   "instruction_en": "Comparisons.",
+   "items": [
+    {
+     "q": "39 fühlt sich nicht anders an ___ 38.",
+     "answers": [
+      "als"
+     ],
+     "explain": "anders als."
+    },
+    {
+     "q": "Ich fühle mich ___ als früher. (jung)",
+     "answers": [
+      "jünger"
+     ],
+     "explain": "jung → jünger."
+    },
+    {
+     "q": "Nach dem Sport bin ich definitiv ___. (alt)",
+     "answers": [
+      "älter"
+     ],
+     "explain": "alt → älter."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Konjunktiv II",
+   "instruction_de": "Ergänzen Sie hättest, würdest oder wäre.",
+   "instruction_en": "Konjunktiv II.",
+   "items": [
+    {
+     "q": "Wenn du die Chance ___, ewig zu leben …",
+     "answers": [
+      "hättest"
+     ],
+     "explain": "du hättest."
+    },
+    {
+     "q": "… welches Alter ___ du wählen?",
+     "answers": [
+      "würdest"
+     ],
+     "explain": "du würdest."
+    },
+    {
+     "q": "Was ___ für dich das perfekte Alter?",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "es wäre."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "sich",
+      "Wie",
+      "an?",
+      "fühlt",
+      "28"
+     ],
+     "answer": "Wie fühlt sich 28 an?",
+     "alt": []
+    },
+    {
+     "words": [
+      "daran gewöhnt.",
+      "Ich habe",
+      "schon",
+      "mich"
+     ],
+     "answer": "Ich habe mich schon daran gewöhnt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "der Rente",
+      "Mit jedem Tag",
+      "näher.",
+      "komme ich"
+     ],
+     "answer": "Mit jedem Tag komme ich der Rente näher.",
+     "alt": []
+    },
+    {
+     "words": [
+      "das gelassen.",
+      "sehe",
+      "Ich"
+     ],
+     "answer": "Ich sehe das gelassen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Gefühlt 28.“",
+     "options": [
+      "Ich fühle mich wie 28.",
+      "Ich bin genau 28.",
+      "Ich weiß es nicht."
+     ],
+     "answer": 0,
+     "explain": "gefühlt = subjektiv.",
+     "t": 42
+    },
+    {
+     "q": "„was das Leben für mich bereithält“",
+     "options": [
+      "was in der Zukunft passiert",
+      "was ich gekauft habe",
+      "was ich gestern gemacht habe"
+     ],
+     "answer": 0,
+     "explain": "bereithalten = in der Zukunft geben.",
+     "t": 275
+    },
+    {
+     "q": "„Das Umfeld ist nicht so seriös.“",
+     "options": [
+      "Die Menschen um mich herum sind locker.",
+      "Die Stadt ist gefährlich.",
+      "Die Arbeit ist schwer."
+     ],
+     "answer": 0,
+     "explain": "Umfeld = Menschen und Umgebung.",
+     "t": 444
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Alter",
+   "instruction_de": "Beantworten Sie die Fragen aus dem Video (60–80 Wörter): Wie fühlt sich Ihr Alter an? Was ist für Sie das perfekte Alter? Wann fühlen Sie sich jünger? Gibt es ein Alter, das Sie fürchten?",
+   "instruction_en": "Write about your age.",
+   "items": [
+    {
+     "q": "Wie fühlt sich mein Alter an?"
+    }
+   ],
+   "model": "Ich bin 31 Jahre alt, und ehrlich gesagt fühlt sich 31 nicht anders an als 30. Seit ich in einer neuen Stadt wohne, fühle ich mich sogar jünger als vorher, weil ich so viel Neues erlebe. Jünger fühle ich mich auch, wenn ich mit Freunden auf Konzerte gehe. Das perfekte Alter? Vielleicht so um 40 herum, wenn man weiß, was man will. Ein Alter, das ich fürchte, gibt es nicht. Ich sehe das ganz gelassen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Interview: Stellen Sie die Fragen aus dem Video (höflich!) und berichten Sie. / Interview a partner.",
+  "prep": [
+   "Darf ich fragen …?",
+   "Wie fühlt sich … an?",
+   "perfektes Alter?",
+   "Wann fühlst du dich jung?"
+  ],
+  "starters": [
+   "Darf ich fragen, wie alt du bist?",
+   "Wie fühlt sich … an?",
+   "Wenn du … wählen könntest, …",
+   "Seit ich … bin, …",
+   "Mit … Jahren …"
+  ],
+  "checklist": [
+   "I asked politely.",
+   "I used sich anfühlen.",
+   "I used mit / seit with age.",
+   "I used a comparison."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man auf Deutsch sein Alter?",
+    "a": "Ich bin … (Jahre alt)."
+   },
+   {
+    "q": "Mit wie vielen Jahren ist man in Deutschland volljährig?",
+    "a": "mit 18"
+   },
+   {
+    "q": "Lies laut: 39",
+    "a": "neununddreißig"
+   },
+   {
+    "q": "Wie fühlt sich 30 ___?",
+    "a": "an"
+   },
+   {
+    "q": "Wie heißt das Geld im Alter nach dem Beruf?",
+    "a": "die Rente"
+   },
+   {
+    "q": "Was ist die Aufgabe am Ende?",
+    "a": "Janusch' Alter raten"
+   }
+  ],
+  "can_do": [
+   "I can talk about age.",
+   "I can say how something feels.",
+   "I can use mit, seit, um … herum.",
+   "I can compare ages."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Wie fühlt sich Ihr Alter an?",
+   "Was ist für Sie das perfekte Alter?",
+   "Wann fühlen Sie sich jünger, als Sie sind?",
+   "Ist es in Ihrer Kultur unhöflich, nach dem Alter zu fragen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Volljährigkeit und Altersgrenzen",
+  "text": "In Germany you come of age (volljährig) at 18: you can vote in federal elections, sign contracts and get a full driving licence (accompanied driving from 17). Some states let 16-year-olds vote in local and state elections, and since 2024 16-year-olds can vote in European elections. Beer and wine may be bought from 16, spirits only from 18. The statutory retirement age is gradually rising to 67. Asking someone's age is not taboo among friends, but in formal or professional situations many Germans – like the woman in the video – find it a bit too personal."
+ }
+}
