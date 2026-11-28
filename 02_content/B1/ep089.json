@@ -509,7 +509,9 @@
     "t": 19
    },
    "example_new": "Umweltschutz ist mein Herzensthema.",
-   "note": "Herzens- = sehr persönlich"
+   "note": "Herzens- = sehr persönlich",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -606,7 +608,9 @@
     "t": 86
    },
    "example_new": "Ich bin heute in guter Verfassung.",
-   "note": "auch: das Grundgesetz = Verfassung"
+   "note": "auch: das Grundgesetz = Verfassung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -637,7 +641,9 @@
     "t": 117
    },
    "example_new": "Ich erfreue mich an den Blumen.",
-   "forms": "erfreut sich – hat sich erfreut"
+   "forms": "erfreut sich – hat sich erfreut",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -762,7 +768,9 @@
     "t": 178
    },
    "example_new": "Sie heiraten kirchlich.",
-   "note": "die Kirche"
+   "note": "die Kirche",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -777,7 +785,9 @@
     "text": "Die ganze kirchliche Geschichte ist nicht mein Ding",
     "t": 178
    },
-   "example_new": "Jazz ist nicht mein Ding."
+   "example_new": "Jazz ist nicht mein Ding.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -792,7 +802,9 @@
     "text": "Also ich bin da leider nicht so bewandert.",
     "t": 210
    },
-   "example_new": "Er ist in Geschichte sehr bewandert."
+   "example_new": "Er ist in Geschichte sehr bewandert.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -808,7 +820,9 @@
     "t": 230
    },
    "example_new": "Der Roman ist ein dicker Schinken.",
-   "note": "eigentlich: der Schinken = ham"
+   "note": "eigentlich: der Schinken = ham",
+   "icon": "book",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -839,7 +853,9 @@
     "t": 251
    },
    "example_new": "Mein Job ist abwechslungsreich.",
-   "note": "die Abwechslung"
+   "note": "die Abwechslung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -870,7 +886,9 @@
     "text": "Und das ist sehr anrührend.",
     "t": 279
    },
-   "example_new": "Der Film war sehr anrührend."
+   "example_new": "Der Film war sehr anrührend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -885,7 +903,9 @@
     "text": "dass das ein toller Aufenthaltsort ist",
     "t": 263
    },
-   "example_new": "Die Bibliothek ist mein Lieblingsaufenthaltsort."
+   "example_new": "Die Bibliothek ist mein Lieblingsaufenthaltsort.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -900,7 +920,9 @@
     "text": "Berlin hat da ja ganz viel zu bieten an Museen.",
     "t": 303
    },
-   "example_new": "Die Stadt hat viel zu bieten."
+   "example_new": "Die Stadt hat viel zu bieten.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -915,7 +937,9 @@
     "text": "in jedes staatliche Museum",
     "t": 303
    },
-   "example_new": "Das ist eine staatliche Schule."
+   "example_new": "Das ist eine staatliche Schule.",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -933,7 +957,8 @@
      "das Kunstwerk",
      "der Schriftsteller",
      "der Schinken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken und Werte",
@@ -948,7 +973,8 @@
      "bedeutsam",
      "nicht mein Ding sein",
      "bewandert sein in"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -957,7 +983,8 @@
      "die Verfassung",
      "sich erfreuen an",
      "anrührend"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Stadt und Museen",
@@ -967,7 +994,8 @@
      "zu bieten haben",
      "staatlich",
      "kirchlich"
-    ]
+    ],
+    "icon": "map-pin"
    }
   ]
  },

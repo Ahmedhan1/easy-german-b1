@@ -645,8 +645,8 @@
    },
    "example_new": "Schreibt uns einen Kommentar!",
    "note": "kommentieren",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -662,8 +662,8 @@
     "t": 9
    },
    "example_new": "Das war echt fies von dir!",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v04",
@@ -680,8 +680,8 @@
    },
    "example_new": "Deine Aussprache ist sehr gut.",
    "note": "aussprechen",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v05",
@@ -697,8 +697,8 @@
     "t": 9
    },
    "example_new": "Sie spricht mit einem leichten Akzent.",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v06",
@@ -714,8 +714,8 @@
     "t": 36
    },
    "example_new": "Lass dich nicht unterkriegen!",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v07",
@@ -733,8 +733,8 @@
    "example_new": "Wie hat er auf die Nachricht reagiert?",
    "forms": "reagiert – hat reagiert",
    "note": "die Reaktion",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -783,8 +783,8 @@
    },
    "example_new": "Wie spricht man dieses Wort aus?",
    "forms": "spricht aus – hat ausgesprochen",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v11",
@@ -800,8 +800,8 @@
     "t": 79
    },
    "example_new": "Ich bin gespannt auf deine Antwort.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v12",
@@ -866,8 +866,8 @@
    },
    "example_new": "Die Betonung liegt auf der ersten Silbe.",
    "note": "betonen",
-   "icon": "emphasis",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "emphasis"
   },
   {
    "id": "v16",
@@ -899,8 +899,8 @@
    },
    "example_new": "Deutsch und Englisch sind verwandte Sprachen.",
    "note": "der/die Verwandte = relative",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v18",
@@ -916,8 +916,8 @@
     "t": 198
    },
    "example_new": "Das Wort hat drei Silben.",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v19",
@@ -999,8 +999,8 @@
    },
    "example_new": "Bis zu einem gewissen Grad hast du recht.",
    "note": "gewisse = certain (some)",
-   "icon": "speakerphone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "speakerphone"
   },
   {
    "id": "v24",
@@ -1064,8 +1064,8 @@
    },
    "example_new": "Zu Weihnachten gibt es eine Sonderepisode.",
    "note": "Sonder- = special",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

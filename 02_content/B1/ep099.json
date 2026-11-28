@@ -475,7 +475,9 @@
    },
    "example_new": "Ich weiß, wo sie wohnt. – Weißt du, wie spät es ist?",
    "forms": "weiß – hat gewusst",
-   "note": "+ Nebensatz (dass, wo, wie …) oder es/das/etwas"
+   "note": "+ Nebensatz (dass, wo, wie …) oder es/das/etwas",
+   "icon": "brain",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -523,7 +525,9 @@
     "t": 286
    },
    "example_new": "Ich nehme den Bus. – Nimm dir ein Stück Kuchen!",
-   "forms": "nimmt – hat genommen"
+   "forms": "nimmt – hat genommen",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -539,7 +543,9 @@
     "t": 355
    },
    "example_new": "Ich brauche zwei Stunden für die Hausaufgaben.",
-   "forms": "braucht – hat gebraucht"
+   "forms": "braucht – hat gebraucht",
+   "icon": "list-check",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -555,7 +561,9 @@
     "t": 355
    },
    "example_new": "Kannst du ein Foto von uns machen?",
-   "note": "nicht: ein Foto nehmen"
+   "note": "nicht: ein Foto nehmen",
+   "icon": "camera",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -605,7 +613,9 @@
     "t": 518
    },
    "example_new": "Was heißt das auf Deutsch?",
-   "forms": "heißt – hat geheißen"
+   "forms": "heißt – hat geheißen",
+   "icon": "id-badge-2",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -748,7 +758,9 @@
     "t": 817
    },
    "example_new": "Ich fahre nach Spanien. – Geh nach links!",
-   "note": "nach Hause = home"
+   "note": "nach Hause = home",
+   "icon": "directions",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -795,7 +807,9 @@
     "text": "is a typical false friend",
     "t": 909
    },
-   "example_new": "„Gift“ ist ein falscher Freund: es bedeutet poison."
+   "example_new": "„Gift“ ist ein falscher Freund: es bedeutet poison.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -810,7 +824,9 @@
     "text": "Spaß machen and Spaß haben",
     "t": 955
    },
-   "example_new": "Wir hatten viel Spaß auf der Party."
+   "example_new": "Wir hatten viel Spaß auf der Party.",
+   "icon": "confetti",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -826,7 +842,9 @@
     "t": 955
    },
    "example_new": "Deutsch lernen macht mir Spaß.",
-   "note": "Recycled from chapter 92"
+   "note": "Recycled from chapter 92",
+   "icon": "confetti",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -863,7 +881,8 @@
      "besichtigen",
      "bringen",
      "holen"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kleine Wörter",
@@ -873,7 +892,8 @@
      "nach",
      "zu",
      "also"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Ausdrücke",
@@ -882,7 +902,8 @@
      "Spaß haben",
      "Spaß machen",
      "falscher Freund"
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Sonstiges",
@@ -892,7 +913,8 @@
      "der Keller",
      "prädikativ / attributiv",
      "vermeiden"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

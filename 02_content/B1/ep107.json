@@ -1,0 +1,1488 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 107,
+ "video_id": "xttZMYQ4HFE",
+ "video_title": "How to form sentences with \"Um... zu\" | Super Easy German (93)",
+ "duration_s": 194,
+ "title_de": "Sätze mit „um … zu“",
+ "title_en": "Sentences with 'um … zu'",
+ "hook": "Why do people do things? At a language school in Mexico City, students act out short scenes: one plays guitar to earn money, one climbs on a chair to switch on the projector, one eats in class so as not to starve. Every scene is an 'um … zu' sentence.",
+ "study_time_min": 75,
+ "outcomes": [
+  {
+   "de": "Ich kann mit um … zu ein Ziel ausdrücken.",
+   "en": "I can express a goal with um … zu."
+  },
+  {
+   "de": "Ich bilde um … zu mit trennbaren Verben (anzumachen).",
+   "en": "I use um … zu with separable verbs."
+  },
+  {
+   "de": "Ich verneine mit um nicht zu.",
+   "en": "I use um nicht zu."
+  },
+  {
+   "de": "Ich kenne Wörter aus dem Unterricht.",
+   "en": "I know classroom words."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Ziele und Gründe nennen",
+   "Alltag in der Sprachschule beschreiben"
+  ],
+  "wortschatz": [
+   "Schule und Unterricht",
+   "Alltag",
+   "Freizeit"
+  ],
+  "grammatik": [
+   "um … zu",
+   "anzumachen, um nicht zu",
+   "sich anziehen"
+  ],
+  "aussprache": [
+   "Satzmelodie mit Komma"
+  ],
+  "landeskunde": "Deutsch lernen weltweit: Goethe-Institute und Sprachschulen",
+  "film": "How to form sentences with 'Um … zu'"
+ },
+ "meet_episode": {
+  "intro": "Super Easy German visits a language school in Mexico City. Students act out scenes, and each one is described with an um … zu sentence.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Narrator",
+    "role": "example sentences"
+   }
+  ],
+  "format": "Grammar video with acted scenes.",
+  "before_watch": [
+   "Why are you learning German?",
+   "Why do people go to a language school?",
+   "What do you do so as not to be late?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where is the video filmed?",
+     "options": [
+      "At a language school in Mexico City",
+      "In Berlin",
+      "At a university in Vienna"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the grammar topic?",
+     "options": [
+      "um … zu",
+      "weil",
+      "Perfekt"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who acts out the scenes?",
+     "options": [
+      "Students at the school",
+      "Actors",
+      "Children"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does she clean her glasses?",
+     "options": [
+      "To see the board better",
+      "Because they are new",
+      "To read a book"
+     ],
+     "answer": 0,
+     "t": 47
+    },
+    {
+     "q": "Why does Daniel climb on a chair?",
+     "options": [
+      "To switch on the projector",
+      "To hang a poster",
+      "To sing"
+     ],
+     "answer": 0,
+     "t": 85
+    },
+    {
+     "q": "Why are they practising 'O Tannenbaum'?",
+     "options": [
+      "For the Christmas party",
+      "For an exam",
+      "For a video"
+     ],
+     "answer": 0,
+     "t": 103
+    },
+    {
+     "q": "Why do the students hand in their homework?",
+     "options": [
+      "To get a stamp",
+      "To go home",
+      "To get money"
+     ],
+     "answer": 0,
+     "t": 136
+    },
+    {
+     "q": "Why does someone learn German?",
+     "options": [
+      "To do a master's in Germany",
+      "To travel",
+      "To work in Mexico"
+     ],
+     "answer": 0,
+     "t": 146
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Hallo, Leute! Wir begrüßen euch heute aus Mexiko-Stadt, und weil wir an einer Sprachschule sind, drehen wir ein neues Video für euch. Heute geht es um das Thema „um … zu“. Wir zeigen euch, wie man Sätze im Deutschen bildet mit „um … zu“. Los geht's!",
+   "flag": "unclear",
+   "note": "ASR: 'am central engpass extraklasse und tomaten elite doppel die technik kann das ja nicht'; this passage is omitted"
+  },
+  {
+   "id": "s002",
+   "t": 26,
+   "speaker": "Sprecherin",
+   "text": "Er spielt Gitarre, um Geld zu verdienen.",
+   "flag": "unclear",
+   "note": "Name unclear in the captions; omitted"
+  },
+  {
+   "id": "s003",
+   "t": 47,
+   "speaker": "Sprecherin",
+   "text": "Sie putzt ihre Brille, um die Tafel besser zu sehen.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s004",
+   "t": 57,
+   "speaker": "Sprecherin",
+   "text": "Er zeigt seinen Studentenausweis, um in die Schule zu kommen.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s005",
+   "t": 63,
+   "speaker": "Sprecherin",
+   "text": "Sie fährt jeden Morgen mit dem Fahrrad, um zur Schule zu kommen.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s006",
+   "t": 72,
+   "speaker": "Sprecherin",
+   "text": "Sie tanzen, um Spaß zu haben."
+  },
+  {
+   "id": "s007",
+   "t": 78,
+   "speaker": "Sprecherin",
+   "text": "Sie zieht sich eine Jacke an, um nicht zu frieren.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s008",
+   "t": 85,
+   "speaker": "Sprecherin",
+   "text": "Daniel steigt auf einen Stuhl, um den Beamer anzumachen."
+  },
+  {
+   "id": "s009",
+   "t": 96,
+   "speaker": "Sprecherin",
+   "text": "Christian liest ein Buch, um neue Vokabeln zu lernen."
+  },
+  {
+   "id": "s010",
+   "t": 103,
+   "speaker": "Sprecherin",
+   "text": "Sie üben „O Tannenbaum“, um nächste Woche beim Weihnachtsfest zu singen."
+  },
+  {
+   "id": "s011",
+   "t": 116,
+   "speaker": "Sprecherin",
+   "text": "Sie haben ein Plakat aufgehängt, um Werbung für ihre Workshops zu machen.",
+   "flag": "unclear",
+   "note": "Spoken: 'aufgehangen'; ASR: 'unseren workshops'"
+  },
+  {
+   "id": "s012",
+   "t": 125,
+   "speaker": "Sprecherin",
+   "text": "Sie rennen, um nicht zu spät zum Unterricht zu kommen."
+  },
+  {
+   "id": "s013",
+   "t": 130,
+   "speaker": "Sprecherin",
+   "text": "Oskar isst im Unterricht, um nicht zu verhungern.",
+   "flag": "unclear",
+   "note": "ASR: 'ist im unterricht'"
+  },
+  {
+   "id": "s014",
+   "t": 136,
+   "speaker": "Sprecherin",
+   "text": "Die Studenten geben ihre Hausaufgaben ab, um einen Stempel zu bekommen."
+  },
+  {
+   "id": "s015",
+   "t": 146,
+   "speaker": "Sprecherin",
+   "text": "Man lernt Deutsch, um einen Master in Deutschland zu machen."
+  },
+  {
+   "id": "s016",
+   "t": 154,
+   "speaker": "Sprecherin",
+   "text": "Er guckt auf sein Handy, um die Nachrichten zu lesen.",
+   "flag": "unclear",
+   "note": "Name unclear; omitted"
+  },
+  {
+   "id": "s017",
+   "t": 187,
+   "speaker": "Cari",
+   "text": "Danke schön, dass ihr heute zugeschaltet habt, und wir freuen uns auf bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 161,
+   "asr": "App plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (02:41–03:06) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Example sentences filmed at a language school in Mexico City. Names in the captions are often garbled (jahre, da lila, israel, die bahn, kenia, klavier); where unclear, the sentence is printed with a pronoun.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "am central engpass extraklasse und tomaten elite doppel die technik kann das ja nicht",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 17,
+   "asr": "wie man setze",
+   "edited": "wie man Sätze",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 85,
+   "asr": "an zu machen",
+   "edited": "anzumachen",
+   "reason": "Spelling",
+   "confidence": "high"
+  },
+  {
+   "t": 103,
+   "asr": "o tannebaum",
+   "edited": "„O Tannenbaum“",
+   "reason": "Song title",
+   "confidence": "high"
+  },
+  {
+   "t": 118,
+   "asr": "aufgehangen … unseren workshops",
+   "edited": "aufgehängt … ihre Workshops",
+   "reason": "Standard form; perspective of the narrator",
+   "confidence": "medium"
+  },
+  {
+   "t": 125,
+   "asr": "oskar ist im unterricht um nicht zu verhungern",
+   "edited": "Oskar isst im Unterricht",
+   "reason": "ASR; isst fits 'verhungern'",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Sprachschule",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Sprachschulen",
+   "en": "language school",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "weil wir an einer Sprachschule sind",
+    "t": 0
+   },
+   "example_new": "Ich lerne Deutsch an einer Sprachschule."
+  },
+  {
+   "id": "v02",
+   "de": "drehen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to film, to shoot",
+   "level": "core",
+   "group": "Medien",
+   "example_video": {
+    "text": "drehen wir ein neues Video für euch",
+    "t": 0
+   },
+   "example_new": "Sie drehen einen Film in Berlin.",
+   "forms": "dreht – hat gedreht"
+  },
+  {
+   "id": "v03",
+   "de": "Sätze bilden",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to form sentences",
+   "level": "expression",
+   "group": "Sprache",
+   "example_video": {
+    "text": "wie man Sätze im Deutschen bildet",
+    "t": 0
+   },
+   "example_new": "Bilden Sie Sätze mit „um … zu“."
+  },
+  {
+   "id": "v04",
+   "de": "Geld verdienen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to earn money",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Er spielt Gitarre, um Geld zu verdienen.",
+    "t": 26
+   },
+   "example_new": "Im Sommer verdiene ich Geld als Kellner."
+  },
+  {
+   "id": "v05",
+   "de": "putzen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to clean",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Sie putzt ihre Brille",
+    "t": 47
+   },
+   "example_new": "Ich putze mir die Zähne.",
+   "forms": "putzt – hat geputzt"
+  },
+  {
+   "id": "v06",
+   "de": "Tafel",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Tafeln",
+   "en": "board (classroom)",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "um die Tafel besser zu sehen",
+    "t": 47
+   },
+   "example_new": "Die Lehrerin schreibt an die Tafel."
+  },
+  {
+   "id": "v07",
+   "de": "Studentenausweis",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Studentenausweise",
+   "en": "student ID card",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Er zeigt seinen Studentenausweis",
+    "t": 57
+   },
+   "example_new": "Mit dem Studentenausweis bekommst du Rabatt."
+  },
+  {
+   "id": "v08",
+   "de": "Spaß haben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to have fun",
+   "level": "expression",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Sie tanzen, um Spaß zu haben.",
+    "t": 72
+   },
+   "example_new": "Wir hatten viel Spaß auf der Party."
+  },
+  {
+   "id": "v09",
+   "de": "sich anziehen",
+   "pos": "Verb, trennbar, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to put on (clothes), to get dressed",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "Sie zieht sich eine Jacke an",
+    "t": 78
+   },
+   "example_new": "Zieh dich warm an!",
+   "forms": "zieht sich an – hat sich angezogen"
+  },
+  {
+   "id": "v10",
+   "de": "frieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to be cold, to freeze",
+   "level": "core",
+   "group": "Wetter",
+   "example_video": {
+    "text": "um nicht zu frieren",
+    "t": 78
+   },
+   "example_new": "Ich friere, mach bitte das Fenster zu.",
+   "forms": "friert – fror – hat gefroren"
+  },
+  {
+   "id": "v11",
+   "de": "steigen auf",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to climb onto",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Daniel steigt auf einen Stuhl",
+    "t": 85
+   },
+   "example_new": "Die Katze steigt auf den Tisch.",
+   "forms": "steigt – ist gestiegen"
+  },
+  {
+   "id": "v12",
+   "de": "Beamer",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Beamer",
+   "en": "projector",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "um den Beamer anzumachen",
+    "t": 85
+   },
+   "example_new": "Der Beamer funktioniert nicht.",
+   "note": "false friend: English 'beamer' = BMW"
+  },
+  {
+   "id": "v13",
+   "de": "anmachen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to switch on",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "um den Beamer anzumachen",
+    "t": 85
+   },
+   "example_new": "Mach bitte das Licht an!",
+   "forms": "macht an – hat angemacht",
+   "note": "Gegenteil: ausmachen"
+  },
+  {
+   "id": "v14",
+   "de": "Vokabeln",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Vokabeln",
+   "en": "vocabulary (words)",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "um neue Vokabeln zu lernen",
+    "t": 96
+   },
+   "example_new": "Ich lerne jeden Tag zehn Vokabeln.",
+   "note": "Singular: die Vokabel"
+  },
+  {
+   "id": "v15",
+   "de": "üben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to practise",
+   "level": "core",
+   "group": "Lernen",
+   "example_video": {
+    "text": "Sie üben „O Tannenbaum“",
+    "t": 103
+   },
+   "example_new": "Ich übe jeden Tag Klavier.",
+   "forms": "übt – hat geübt"
+  },
+  {
+   "id": "v16",
+   "de": "Weihnachtsfest",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Weihnachtsfeste",
+   "en": "Christmas party/celebration",
+   "level": "core",
+   "group": "Feste",
+   "example_video": {
+    "text": "um nächste Woche beim Weihnachtsfest zu singen",
+    "t": 103
+   },
+   "example_new": "Das Weihnachtsfest feiern wir mit der Familie."
+  },
+  {
+   "id": "v17",
+   "de": "Plakat",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Plakate",
+   "en": "poster",
+   "level": "core",
+   "group": "Werbung",
+   "example_video": {
+    "text": "Sie haben ein Plakat aufgehängt",
+    "t": 116
+   },
+   "example_new": "An der Wand hängt ein Plakat."
+  },
+  {
+   "id": "v18",
+   "de": "aufhängen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to hang up",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "Sie haben ein Plakat aufgehängt",
+    "t": 116
+   },
+   "example_new": "Ich hänge die Wäsche auf.",
+   "forms": "hängt auf – hat aufgehängt",
+   "note": "ugs. Partizip oft: aufgehangen"
+  },
+  {
+   "id": "v19",
+   "de": "Werbung machen für",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to advertise, to promote",
+   "level": "expression",
+   "group": "Werbung",
+   "example_video": {
+    "text": "um Werbung für ihre Workshops zu machen",
+    "t": 116
+   },
+   "example_new": "Wir machen Werbung für unser Café."
+  },
+  {
+   "id": "v20",
+   "de": "rennen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to run",
+   "level": "core",
+   "group": "Bewegung",
+   "example_video": {
+    "text": "Sie rennen, um nicht zu spät zum Unterricht zu kommen.",
+    "t": 125
+   },
+   "example_new": "Ich muss rennen, sonst verpasse ich den Bus.",
+   "forms": "rennt – rannte – ist gerannt"
+  },
+  {
+   "id": "v21",
+   "de": "Unterricht",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "lessons, class",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "um nicht zu spät zum Unterricht zu kommen",
+    "t": 125
+   },
+   "example_new": "Der Unterricht beginnt um acht."
+  },
+  {
+   "id": "v22",
+   "de": "verhungern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to starve",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "um nicht zu verhungern",
+    "t": 130
+   },
+   "example_new": "Ich verhungere gleich! (ugs. = Ich habe großen Hunger.)",
+   "forms": "verhungert – ist verhungert"
+  },
+  {
+   "id": "v23",
+   "de": "Hausaufgaben abgeben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to hand in homework",
+   "level": "expression",
+   "group": "Schule",
+   "example_video": {
+    "text": "Die Studenten geben ihre Hausaufgaben ab",
+    "t": 136
+   },
+   "example_new": "Bitte gebt die Hausaufgaben bis Freitag ab."
+  },
+  {
+   "id": "v24",
+   "de": "Stempel",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Stempel",
+   "en": "stamp",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "um einen Stempel zu bekommen",
+    "t": 136
+   },
+   "example_new": "Im Pass ist ein Stempel."
+  },
+  {
+   "id": "v25",
+   "de": "einen Master machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to do a master's degree",
+   "level": "expression",
+   "group": "Studium",
+   "example_video": {
+    "text": "um einen Master in Deutschland zu machen",
+    "t": 146
+   },
+   "example_new": "Sie macht einen Master in Informatik."
+  },
+  {
+   "id": "v26",
+   "de": "zuschalten",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to tune in, to join (online)",
+   "level": "extra",
+   "group": "Medien",
+   "example_video": {
+    "text": "dass ihr heute zugeschaltet habt",
+    "t": 187
+   },
+   "example_new": "Viele Zuschauer haben sich live zugeschaltet.",
+   "forms": "schaltet zu – hat zugeschaltet"
+  }
+ ],
+ "vocab_map": {
+  "title": "In der Sprachschule",
+  "groups": [
+   {
+    "label": "Schule und Unterricht",
+    "items": [
+     "die Sprachschule",
+     "die Tafel",
+     "der Studentenausweis",
+     "der Unterricht",
+     "die Vokabeln",
+     "üben",
+     "Hausaufgaben abgeben",
+     "der Stempel",
+     "einen Master machen",
+     "Sätze bilden"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "putzen",
+     "sich anziehen",
+     "frieren",
+     "steigen auf",
+     "rennen",
+     "verhungern",
+     "aufhängen",
+     "anmachen",
+     "der Beamer"
+    ]
+   },
+   {
+    "label": "Freizeit und Medien",
+    "items": [
+     "Geld verdienen",
+     "Spaß haben",
+     "das Weihnachtsfest",
+     "das Plakat",
+     "Werbung machen für",
+     "drehen",
+     "zuschalten"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Ziele: um … zu",
+   "title_en": "Purpose: um … zu + infinitive",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "um … zu + infinitive says why someone does something (the goal). The infinitive with zu goes to the end: Ich mache ein Praktikum, um Erfahrung zu sammeln. With separable verbs, zu goes inside: um früh aufzustehen. Use um … zu only when the subject is the same in both parts; otherwise use damit: Ich erkläre es, damit du es verstehst. Related patterns with zu: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? The um-clause can come after or before the main clause: Um Geld zu verdienen, spielt er Gitarre. (Then the main-clause verb comes first.)",
+   "table": {
+    "head": [
+     "Hauptsatz",
+     "um … zu",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich studiere Musiktherapie,",
+      "um Menschen zu helfen.",
+      "Ziel"
+     ],
+     [
+      "Sie macht ein Praktikum,",
+      "um den Beruf kennenzulernen.",
+      "Ziel, trennbares Verb"
+     ],
+     [
+      "Was machst du,",
+      "um zu dem Ziel zu kommen?",
+      "Frage nach dem Weg"
+     ],
+     [
+      "Wie kommst du dazu,",
+      "Maler zu werden?",
+      "dazu kommen + zu"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich lerne Deutsch, um in Deutschland zu studieren.",
+    "Sie spart Geld, um eine Reise zu machen.",
+    "Wir stehen früh auf, um den Sonnenaufgang zu sehen."
+   ],
+   "pitfall": "Same subject → um … zu. Different subject → damit: Ich arbeite viel, damit meine Kinder studieren können.",
+   "quick_check": [
+    {
+     "q": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+     "a": "um"
+    },
+    {
+     "q": "Sie fährt nach Berlin, um ihre Freunde ___ besuchen.",
+     "a": "zu"
+    },
+    {
+     "q": "um früh … (aufstehen)",
+     "a": "aufzustehen"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Er spielt Gitarre, um Geld zu verdienen.",
+     "t": 26
+    },
+    {
+     "text": "Christian liest ein Buch, um neue Vokabeln zu lernen.",
+     "t": 96
+    },
+    {
+     "text": "Man lernt Deutsch, um einen Master in Deutschland zu machen.",
+     "t": 146
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "um … zu: trennbare Verben und Verneinung",
+   "title_en": "um … zu with separable verbs and negation",
+   "level_note": null,
+   "explanation": "With separable verbs, zu goes between prefix and verb and is written as one word: anmachen → um den Beamer anzumachen, aufstehen → um früh aufzustehen. To say what you want to avoid, put nicht before zu: um nicht zu frieren, um nicht zu spät zu kommen. Reflexive verbs keep sich: um sich anzuziehen.",
+   "table": {
+    "head": [
+     "Verb",
+     "um … zu"
+    ],
+    "rows": [
+     [
+      "verdienen",
+      "um Geld zu verdienen"
+     ],
+     [
+      "anmachen",
+      "um den Beamer anzumachen"
+     ],
+     [
+      "abgeben",
+      "um die Hausaufgaben abzugeben"
+     ],
+     [
+      "frieren (nicht)",
+      "um nicht zu frieren"
+     ],
+     [
+      "kommen (nicht zu spät)",
+      "um nicht zu spät zu kommen"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Daniel steigt auf einen Stuhl, um den Beamer anzumachen.",
+     "t": 85
+    },
+    {
+     "text": "Sie zieht sich eine Jacke an, um nicht zu frieren.",
+     "t": 78
+    },
+    {
+     "text": "Sie rennen, um nicht zu spät zum Unterricht zu kommen.",
+     "t": 125
+    }
+   ],
+   "examples_new": [
+    "Ich stelle den Wecker, um früh aufzustehen.",
+    "Er nimmt einen Schirm mit, um nicht nass zu werden.",
+    "Sie ruft an, um den Termin abzusagen."
+   ],
+   "pitfall": "Not: um an zu machen / um zu anmachen. Correct: um anzumachen.",
+   "quick_check": [
+    {
+     "q": "um … (aufräumen)",
+     "a": "um aufzuräumen"
+    },
+    {
+     "q": "Ich esse, um nicht … (verhungern)",
+     "a": "um nicht zu verhungern"
+    },
+    {
+     "q": "um … (einkaufen)",
+     "a": "um einzukaufen"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Reflexive Verben",
+   "title_en": "Reflexive verbs: sich anziehen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause. sich anziehen: with an object (eine Jacke) the reflexive pronoun is dative: Ich ziehe mir eine Jacke an. Without an object it is accusative: Ich ziehe mich an.",
+   "table": {
+    "head": [
+     "Person",
+     "sich blamieren (Präsens)",
+     "Perfekt"
+    ],
+    "rows": [
+     [
+      "ich",
+      "ich blamiere mich",
+      "ich habe mich blamiert"
+     ],
+     [
+      "du",
+      "du blamierst dich",
+      "du hast dich blamiert"
+     ],
+     [
+      "er/sie/es",
+      "sie blamiert sich",
+      "sie hat sich blamiert"
+     ],
+     [
+      "wir",
+      "wir blamieren uns",
+      "wir haben uns blamiert"
+     ],
+     [
+      "ihr",
+      "ihr blamiert euch",
+      "ihr habt euch blamiert"
+     ],
+     [
+      "sie/Sie",
+      "sie blamieren sich",
+      "sie haben sich blamiert"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich ziehe mich schnell an.",
+    "Zieh dir eine Jacke an!",
+    "Wir ziehen uns warm an."
+   ],
+   "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+   "quick_check": [
+    {
+     "q": "Ich habe ___ total blamiert.",
+     "a": "mich"
+    },
+    {
+     "q": "Habt ihr ___ schon eingelebt?",
+     "a": "euch"
+    },
+    {
+     "q": "Er fühlt ___ hier nicht wohl.",
+     "a": "sich"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Sie zieht sich eine Jacke an, um nicht zu frieren.",
+     "t": 78
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Satzmelodie mit Komma",
+  "explanation": "In a sentence with an um-clause, the voice goes slightly up at the comma (the sentence is not finished) and down at the end: Er spielt Gitarre ↗, um Geld zu verdienen ↘. Stress the important new word in each part: GiTARre … GELD.",
+  "items": [
+   {
+    "de": "Er spielt Gitarre, ↗ um Geld zu verdienen. ↘",
+    "note": "up – down"
+   },
+   {
+    "de": "Sie rennen, ↗ um nicht zu spät zu kommen. ↘",
+    "note": "up – down"
+   },
+   {
+    "de": "um den Beamer anzumachen",
+    "note": "AN-zu-ma-chen"
+   }
+  ],
+  "task": "Sagen Sie drei Sätze mit um … zu über Ihren Alltag und achten Sie auf die Melodie."
+ },
+ "real_life": [
+  {
+   "title": "In der Sprachschule",
+   "context": "Anmeldung für einen Kurs. / Signing up for a course.",
+   "lines": [
+    {
+     "speaker": "Sekretärin",
+     "text": "Warum möchten Sie Deutsch lernen?"
+    },
+    {
+     "speaker": "Diego",
+     "text": "Ich lerne Deutsch, um in Deutschland einen Master zu machen."
+    },
+    {
+     "speaker": "Sekretärin",
+     "text": "Dann empfehle ich den Intensivkurs. Er beginnt um acht Uhr."
+    },
+    {
+     "speaker": "Diego",
+     "text": "So früh? Dann muss ich um sechs aufstehen, um pünktlich zu sein."
+    },
+    {
+     "speaker": "Sekretärin",
+     "text": "Bringen Sie bitte Ihren Studentenausweis mit, um Rabatt zu bekommen."
+    }
+   ]
+  },
+  {
+   "title": "Morgens vor dem Unterricht",
+   "context": "Zwei Mitbewohner. / Two flatmates.",
+   "lines": [
+    {
+     "speaker": "Lea",
+     "text": "Warum rennst du denn so?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Um nicht zu spät zum Unterricht zu kommen!"
+    },
+    {
+     "speaker": "Lea",
+     "text": "Zieh dir eine Jacke an, um nicht zu frieren. Es ist kalt."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Keine Zeit! Ich nehme ein Brötchen mit, um nicht zu verhungern."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Grammatik",
+   "title_de": "Wer macht was – und warum?",
+   "instruction_de": "Ordnen Sie Handlung und Ziel zu.",
+   "instruction_en": "Match action and goal.",
+   "pairs": [
+    [
+     "Er spielt Gitarre,",
+     "um Geld zu verdienen."
+    ],
+    [
+     "Sie putzt ihre Brille,",
+     "um die Tafel besser zu sehen."
+    ],
+    [
+     "Sie tanzen,",
+     "um Spaß zu haben."
+    ],
+    [
+     "Sie zieht sich eine Jacke an,",
+     "um nicht zu frieren."
+    ],
+    [
+     "Daniel steigt auf einen Stuhl,",
+     "um den Beamer anzumachen."
+    ],
+    [
+     "Christian liest ein Buch,",
+     "um neue Vokabeln zu lernen."
+    ],
+    [
+     "Sie rennen,",
+     "um nicht zu spät zu kommen."
+    ],
+    [
+     "Oskar isst im Unterricht,",
+     "um nicht zu verhungern."
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Szenen",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie kommt eine Studentin jeden Morgen zur Schule?",
+     "options": [
+      "mit dem Fahrrad",
+      "mit dem Bus",
+      "zu Fuß"
+     ],
+     "answer": 0,
+     "explain": "„… mit dem Fahrrad, um zur Schule zu kommen.“",
+     "t": 63
+    },
+    {
+     "q": "Wofür machen sie Werbung?",
+     "options": [
+      "für Workshops",
+      "für ein Konzert",
+      "für ein Café"
+     ],
+     "answer": 0,
+     "explain": "„… Werbung für ihre Workshops …“",
+     "t": 116
+    },
+    {
+     "q": "Warum guckt jemand auf sein Handy?",
+     "options": [
+      "um die Nachrichten zu lesen",
+      "um zu telefonieren",
+      "um ein Foto zu machen"
+     ],
+     "answer": 0,
+     "explain": "„… um die Nachrichten zu lesen.“",
+     "t": 154
+    },
+    {
+     "q": "Was zeigt jemand, um in die Schule zu kommen?",
+     "options": [
+      "den Studentenausweis",
+      "den Pass",
+      "ein Ticket"
+     ],
+     "answer": 0,
+     "explain": "„… seinen Studentenausweis …“",
+     "t": 57
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Das Video wurde in Berlin gedreht.",
+     "answer": false,
+     "explain": "„… aus Mexiko-Stadt …“",
+     "t": 0
+    },
+    {
+     "q": "Sie üben ein Weihnachtslied.",
+     "answer": true,
+     "explain": "„O Tannenbaum“",
+     "t": 103
+    },
+    {
+     "q": "Die Studenten geben die Hausaufgaben ab, um nach Hause zu gehen.",
+     "answer": false,
+     "explain": "„… um einen Stempel zu bekommen.“",
+     "t": 136
+    },
+    {
+     "q": "Sie haben ein Plakat aufgehängt.",
+     "answer": true,
+     "explain": "„Sie haben ein Plakat aufgehängt …“",
+     "t": 116
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um … zu",
+   "instruction_de": "Ergänzen Sie den Infinitiv mit zu.",
+   "instruction_en": "Infinitive with zu.",
+   "items": [
+    {
+     "q": "Er spielt Gitarre, um Geld ___. (verdienen)",
+     "answers": [
+      "zu verdienen"
+     ],
+     "explain": "zu + Infinitiv."
+    },
+    {
+     "q": "Sie tanzen, um Spaß ___. (haben)",
+     "answers": [
+      "zu haben"
+     ],
+     "explain": "zu haben."
+    },
+    {
+     "q": "Ich lerne Deutsch, um in Wien ___. (studieren)",
+     "answers": [
+      "zu studieren"
+     ],
+     "explain": "zu studieren."
+    },
+    {
+     "q": "Er liest, um neue Vokabeln ___. (lernen)",
+     "answers": [
+      "zu lernen"
+     ],
+     "explain": "zu lernen."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Trennbare Verben",
+   "instruction_de": "Schreiben Sie das Verb mit zu in einem Wort.",
+   "instruction_en": "Separable verbs.",
+   "items": [
+    {
+     "q": "um den Beamer ___ (anmachen)",
+     "answers": [
+      "anzumachen"
+     ],
+     "explain": "an-zu-machen."
+    },
+    {
+     "q": "um die Hausaufgaben ___ (abgeben)",
+     "answers": [
+      "abzugeben"
+     ],
+     "explain": "ab-zu-geben."
+    },
+    {
+     "q": "um früh ___ (aufstehen)",
+     "answers": [
+      "aufzustehen"
+     ],
+     "explain": "auf-zu-stehen."
+    },
+    {
+     "q": "um im Supermarkt ___ (einkaufen)",
+     "answers": [
+      "einzukaufen"
+     ],
+     "explain": "ein-zu-kaufen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "um nicht zu",
+   "instruction_de": "Ergänzen Sie mit um nicht zu.",
+   "instruction_en": "um nicht zu.",
+   "items": [
+    {
+     "q": "Sie zieht eine Jacke an, um ___ ___ frieren.",
+     "answers": [
+      "nicht",
+      "zu"
+     ],
+     "explain": "um nicht zu frieren."
+    },
+    {
+     "q": "Oskar isst, um nicht ___ verhungern.",
+     "answers": [
+      "zu"
+     ],
+     "explain": "um nicht zu verhungern."
+    },
+    {
+     "q": "Ich nehme einen Schirm mit, um nicht nass ___ ___.",
+     "answers": [
+      "zu",
+      "werden"
+     ],
+     "explain": "um nicht nass zu werden."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "um Geld",
+      "Er spielt Gitarre,",
+      "zu verdienen."
+     ],
+     "answer": "Er spielt Gitarre, um Geld zu verdienen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "anzumachen.",
+      "Daniel steigt auf einen Stuhl,",
+      "um den Beamer"
+     ],
+     "answer": "Daniel steigt auf einen Stuhl, um den Beamer anzumachen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "zu frieren.",
+      "um nicht",
+      "Sie zieht sich eine Jacke an,"
+     ],
+     "answer": "Sie zieht sich eine Jacke an, um nicht zu frieren.",
+     "alt": []
+    },
+    {
+     "words": [
+      "lerne ich Deutsch.",
+      "Um in Deutschland zu studieren,"
+     ],
+     "answer": "Um in Deutschland zu studieren, lerne ich Deutsch.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Grammatik",
+   "title_de": "Richtig oder falsch gebaut?",
+   "instruction_de": "Welcher Satz ist richtig?",
+   "instruction_en": "Which sentence is correct?",
+   "items": [
+    {
+     "q": "Beamer anmachen",
+     "options": [
+      "um den Beamer anzumachen",
+      "um den Beamer zu anmachen",
+      "um zu den Beamer anmachen"
+     ],
+     "answer": 0,
+     "explain": "zu zwischen Präfix und Verb.",
+     "t": 85
+    },
+    {
+     "q": "nicht frieren",
+     "options": [
+      "um nicht zu frieren",
+      "um zu nicht frieren",
+      "um zu frieren nicht"
+     ],
+     "answer": 0,
+     "explain": "nicht vor zu.",
+     "t": 78
+    },
+    {
+     "q": "Satzanfang mit um",
+     "options": [
+      "Um Geld zu verdienen, spielt er Gitarre.",
+      "Um Geld zu verdienen, er spielt Gitarre.",
+      "Um zu Geld verdienen, spielt er Gitarre."
+     ],
+     "answer": 0,
+     "explain": "Nach dem um-Satz: Verb zuerst.",
+     "t": 26
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Ziele",
+   "instruction_de": "Warum machen Sie diese Dinge? Schreiben Sie sechs Sätze mit um … zu (mindestens einen mit um nicht zu und einen mit trennbarem Verb). Themen: Deutsch lernen, Sport, Arbeit, Wochenende, Morgenroutine.",
+   "instruction_en": "Write six um … zu sentences.",
+   "items": [
+    {
+     "q": "Sechs Sätze über meine Ziele"
+    }
+   ],
+   "model": "Ich lerne Deutsch, um in Deutschland zu arbeiten. Ich gehe dreimal pro Woche joggen, um fit zu bleiben. Ich stelle zwei Wecker, um nicht zu verschlafen. Am Sonntag koche ich viel, um unter der Woche Zeit zu sparen. Ich rufe meine Eltern jeden Freitag an, um ihnen von meiner Woche zu erzählen. Ich gehe abends früh ins Bett, um morgens früh aufzustehen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Pantomime: Spielen Sie eine Handlung vor. Die anderen raten mit einem um … zu-Satz, warum Sie das tun. / Act it out and guess.",
+  "prep": [
+   "eine Handlung wählen",
+   "das Ziel überlegen"
+  ],
+  "starters": [
+   "Du …, um … zu …",
+   "Du …, um nicht zu …",
+   "Um … zu …, …"
+  ],
+  "checklist": [
+   "I used um … zu correctly.",
+   "I used one separable verb.",
+   "I used um nicht zu.",
+   "I started one sentence with Um."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "anmachen + um … zu = ?",
+    "a": "um anzumachen"
+   },
+   {
+    "q": "Er isst, um nicht … (verhungern)",
+    "a": "zu verhungern"
+   },
+   {
+    "q": "Wo steht das Verb nach „Um … zu …,“?",
+    "a": "direkt danach (Position 1 im Hauptsatz)"
+   },
+   {
+    "q": "Was ist ein Beamer?",
+    "a": "ein Projektor"
+   },
+   {
+    "q": "Gegenteil von „anmachen“?",
+    "a": "ausmachen"
+   },
+   {
+    "q": "Wo wurde das Video gedreht?",
+    "a": "in Mexiko-Stadt"
+   }
+  ],
+  "can_do": [
+   "I can express goals with um … zu.",
+   "I can use separable verbs with zu.",
+   "I can say um nicht zu.",
+   "I know classroom words."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Warum lernen Sie Deutsch?",
+   "Was machen Sie, um nicht zu spät zu kommen?",
+   "Was tun Sie, um neue Vokabeln zu lernen?",
+   "Was machen Sie, um Spaß zu haben?"
+  ]
+ },
+ "culture_note": {
+  "title": "Deutsch lernen weltweit: Goethe-Institute und Sprachschulen",
+  "text": "About 15 million people around the world are learning German as a foreign language. The Goethe-Institut, Germany's cultural institute, has around 150 branches in more than 90 countries – including Mexico City – and offers courses and the internationally recognised exams from A1 to C2. Many learners study German to do a degree in Germany, where most public universities charge no tuition fees, or to work there; German is also widely taught in schools in Poland, Russia and France. Private language schools and online courses complement this offer."
+ }
+}

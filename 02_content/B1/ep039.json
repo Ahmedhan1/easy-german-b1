@@ -566,8 +566,8 @@
    },
    "example_new": "Ich habe gleich ein wichtiges Telefonat.",
    "note": "= das Telefongespräch, der Anruf",
-   "icon": "phone",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "phone"
   },
   {
    "id": "v02",
@@ -583,8 +583,8 @@
     "t": 8
    },
    "example_new": "Lass mich wissen, wann du ankommst.",
-   "icon": "brain",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "brain"
   },
   {
    "id": "v03",
@@ -633,8 +633,8 @@
    "example_new": "Wiederholen Sie bitte die Nummer.",
    "forms": "wiederholt – hat wiederholt",
    "note": "inseparable: ich wiederhole",
-   "icon": "repeat",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "repeat"
   },
   {
    "id": "v06",
@@ -667,8 +667,8 @@
    },
    "example_new": "Ich möchte einen Termin beim Arzt vereinbaren.",
    "note": "also: ausmachen (ugs.)",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v08",
@@ -684,8 +684,8 @@
     "t": 96
    },
    "example_new": "Die Praxis ist mittwochs geschlossen.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v09",
@@ -701,8 +701,8 @@
     "t": 109
    },
    "example_new": "Bitte geben Sie Ihr Geburtsdatum an.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v10",
@@ -719,8 +719,8 @@
    },
    "example_new": "Welche Beschwerden haben Sie?",
    "note": "die Beschwerde (Sg.) = complaint (shop)",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v11",
@@ -736,8 +736,8 @@
     "t": 140
    },
    "example_new": "Das ist ein akutes Problem.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v12",
@@ -753,8 +753,8 @@
     "t": 140
    },
    "example_new": "Die Sprechstunde ist von 8 bis 12 Uhr.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v13",
@@ -770,8 +770,8 @@
     "t": 140
    },
    "example_new": "Die Wartezeit beträgt etwa 30 Minuten.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v14",
@@ -788,8 +788,8 @@
    },
    "example_new": "Passt es dir am Freitag?",
    "forms": "passt – hat gepasst",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v15",
@@ -805,8 +805,8 @@
     "t": 180
    },
    "example_new": "Meine Arbeitszeiten sind flexibel.",
-   "icon": "calendar-event",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar-event"
   },
   {
    "id": "v16",
@@ -823,8 +823,8 @@
    },
    "example_new": "Trag dich bitte in die Liste ein.",
    "forms": "trägt ein – hat eingetragen",
-   "icon": "calendar",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "calendar"
   },
   {
    "id": "v17",
@@ -873,8 +873,8 @@
     "t": 243
    },
    "example_new": "Drücken Sie die Taste mit dem Stern.",
-   "icon": "key",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "key"
   },
   {
    "id": "v20",
@@ -891,8 +891,8 @@
    },
    "example_new": "Bitte bleiben Sie in der Leitung.",
    "note": "also: management (die Leitung einer Firma)",
-   "icon": "line",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "line"
   },
   {
    "id": "v21",

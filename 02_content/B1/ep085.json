@@ -534,7 +534,9 @@
     "t": 3
    },
    "example_new": "Hey Leute, was geht ab?",
-   "note": "sehr informell, jugendlich"
+   "note": "sehr informell, jugendlich",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -549,7 +551,9 @@
     "text": "Alles bestens.",
     "t": 9
    },
-   "example_new": "Wie läuft's? – Alles bestens!"
+   "example_new": "Wie läuft's? – Alles bestens!",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -564,7 +568,9 @@
     "text": "Och, es geht so.",
     "t": 19
    },
-   "example_new": "Wie war der Film? – Es geht so."
+   "example_new": "Wie war der Film? – Es geht so.",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -579,7 +585,9 @@
     "text": "Alles beim Alten.",
     "t": 30
    },
-   "example_new": "Und bei dir? – Alles beim Alten."
+   "example_new": "Und bei dir? – Alles beim Alten.",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -595,7 +603,9 @@
     "t": 52
    },
    "example_new": "Danke für die Hilfe! – Keine Ursache!",
-   "note": "= Gern geschehen / Bitte"
+   "note": "= Gern geschehen / Bitte",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -611,7 +621,9 @@
     "t": 54
    },
    "example_new": "Vielen Dank! – Gern geschehen.",
-   "note": "Recycled from chapter 82"
+   "note": "Recycled from chapter 82",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -626,7 +638,9 @@
     "text": "Mach's gut!",
     "t": 108
    },
-   "example_new": "Tschüss, mach's gut!"
+   "example_new": "Tschüss, mach's gut!",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -642,7 +656,9 @@
     "t": 112
    },
    "example_new": "Bis morgen, hau rein!",
-   "note": "sehr salopp"
+   "note": "sehr salopp",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -657,7 +673,9 @@
     "text": "Halt die Ohren steif!",
     "t": 122
    },
-   "example_new": "Viel Glück bei der Prüfung – halt die Ohren steif!"
+   "example_new": "Viel Glück bei der Prüfung – halt die Ohren steif!",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -673,7 +691,9 @@
     "t": 141
    },
    "example_new": "Schönes Wochenende! – Danke, gleichfalls!",
-   "note": "Antwort auf gute Wünsche"
+   "note": "Antwort auf gute Wünsche",
+   "icon": "hand-stop",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -689,7 +709,9 @@
     "t": 153
    },
    "example_new": "Der hat doch nicht alle Tassen im Schrank!",
-   "note": "unhöflich"
+   "note": "unhöflich",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -705,7 +727,9 @@
     "t": 158
    },
    "example_new": "Du spinnst wohl! Das mache ich nicht.",
-   "forms": "spinnt – hat gesponnen"
+   "forms": "spinnt – hat gesponnen",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -721,7 +745,9 @@
     "t": 160
    },
    "example_new": "Das ist eine bescheuerte Idee.",
-   "note": "unhöflich"
+   "note": "unhöflich",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -736,7 +762,9 @@
     "text": "Alter!",
     "t": 168
    },
-   "example_new": "Alter, hast du das gesehen?"
+   "example_new": "Alter, hast du das gesehen?",
+   "icon": "man",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -752,7 +780,9 @@
     "t": 201
    },
    "example_new": "Dein Bruder ist ein dufter Typ.",
-   "note": "dufte = toll (berlinerisch, alt)"
+   "note": "dufte = toll (berlinerisch, alt)",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -846,7 +876,9 @@
     "text": "Schluss mit lustig!",
     "t": 252
    },
-   "example_new": "Jetzt ist Schluss mit lustig, wir müssen arbeiten."
+   "example_new": "Jetzt ist Schluss mit lustig, wir müssen arbeiten.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -920,7 +952,8 @@
      "Es geht so.",
      "Alles beim Alten.",
      "Alter!"
-    ]
+    ],
+    "icon": "hand-stop"
    },
    {
     "label": "Höflichkeit und Abschied",
@@ -931,7 +964,8 @@
      "Mach's gut!",
      "Hau rein!",
      "Halt die Ohren steif!"
-    ]
+    ],
+    "icon": "hand-stop"
    },
    {
     "label": "Kritik und Lob",
@@ -940,7 +974,8 @@
      "spinnen",
      "bescheuert",
      "dufter Typ"
-    ]
+    ],
+    "icon": "ban"
    },
    {
     "label": "Ruhe und Ende",
@@ -955,7 +990,8 @@
      "Aus die Maus!",
      "Alles Roger in Kambodscha!",
      "Keine Panik auf der Titanic!"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

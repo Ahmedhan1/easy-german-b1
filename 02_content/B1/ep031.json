@@ -487,8 +487,8 @@
     "t": 0
    },
    "example_new": "Wir wohnen zur Miete, nicht im Eigentum.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v02",
@@ -600,8 +600,8 @@
    },
    "example_new": "Die Miete beträgt 800 Euro plus Nebenkosten.",
    "note": "die Nebenkostenabrechnung = annual statement",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v09",
@@ -665,8 +665,8 @@
    },
    "example_new": "Bitte melden Sie den Schaden sofort.",
    "forms": "meldet – hat gemeldet",
-   "icon": "report",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "report"
   },
   {
    "id": "v13",
@@ -682,8 +682,8 @@
     "t": 87
    },
    "example_new": "Der Lärm von der Baustelle stört mich.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v14",
@@ -763,8 +763,8 @@
     "t": 118
    },
    "example_new": "Dein Name steht nicht auf dem Klingelschild.",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v19",
@@ -829,8 +829,8 @@
    },
    "example_new": "Der Heizkörper im Bad ist kalt.",
    "note": "die Heizung = heating",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v23",
@@ -862,8 +862,8 @@
    },
    "example_new": "Beim Auszug muss die Wohnung sauber sein.",
    "note": "einziehen / ausziehen",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v25",
@@ -928,8 +928,8 @@
    },
    "example_new": "Wenn das so weitergeht, schalte ich die Polizei ein.",
    "forms": "schaltet ein – hat eingeschaltet",
-   "icon": "switch",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "switch"
   }
  ],
  "vocab_map": {

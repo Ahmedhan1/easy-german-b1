@@ -653,7 +653,9 @@
     "t": 19
    },
    "example_new": "Ich bin sehr glücklich mit meiner Arbeit.",
-   "note": "das Glück"
+   "note": "das Glück",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -668,7 +670,9 @@
     "text": "als ich in Sizilien auf so einem Roller saß",
     "t": 21
    },
-   "example_new": "Mit dem Roller fahren wir zum Strand."
+   "example_new": "Mit dem Roller fahren wir zum Strand.",
+   "icon": "scooter",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -700,7 +704,9 @@
     "t": 30
    },
    "example_new": "Auf Reisen spüre ich Freiheit.",
-   "note": "frei"
+   "note": "frei",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -748,7 +754,9 @@
     "text": "Als ich über die Ziellinie gelaufen bin",
     "t": 55
    },
-   "example_new": "Kurz vor der Ziellinie war ich sehr müde."
+   "example_new": "Kurz vor der Ziellinie war ich sehr müde.",
+   "icon": "line",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -763,7 +771,9 @@
     "text": "Über mir der Hubschrauber",
     "t": 55
    },
-   "example_new": "Ein Hubschrauber fliegt über die Stadt."
+   "example_new": "Ein Hubschrauber fliegt über die Stadt.",
+   "icon": "helicopter",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -778,7 +788,9 @@
     "text": "Und mir sind die Tränen übers Gesicht gelaufen.",
     "t": 55
    },
-   "example_new": "Sie hatte Tränen in den Augen."
+   "example_new": "Sie hatte Tränen in den Augen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -794,7 +806,9 @@
     "t": 93
    },
    "example_new": "Die Aufnahmeprüfung war schwer.",
-   "note": "aufnehmen"
+   "note": "aufnehmen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -810,7 +824,9 @@
     "t": 97
    },
    "example_new": "Der Bewerbungsprozess dauert drei Monate.",
-   "note": "sich bewerben"
+   "note": "sich bewerben",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -826,7 +842,9 @@
     "t": 106
    },
    "example_new": "Danke für Ihr Engagement!",
-   "note": "französische Aussprache: [ɑ̃ɡaʒəˈmɑ̃ː]"
+   "note": "französische Aussprache: [ɑ̃ɡaʒəˈmɑ̃ː]",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -842,7 +860,9 @@
     "t": 106
    },
    "example_new": "Der Besuch im Museum lohnt sich.",
-   "forms": "lohnt sich – hat sich gelohnt"
+   "forms": "lohnt sich – hat sich gelohnt",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -857,7 +877,9 @@
     "text": "und deswegen kam nur New York infrage",
     "t": 106
    },
-   "example_new": "Ein Umzug kommt für mich nicht infrage."
+   "example_new": "Ein Umzug kommt für mich nicht infrage.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -872,7 +894,9 @@
     "text": "als ich mir den Wunsch erfüllt habe, meinen ersten Hund zu holen",
     "t": 130
    },
-   "example_new": "Mit der Reise habe ich mir einen Wunsch erfüllt."
+   "example_new": "Mit der Reise habe ich mir einen Wunsch erfüllt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -903,7 +927,9 @@
     "text": "wenn der dann hoffentlich nicht schon vergeben ist",
     "t": 164
    },
-   "example_new": "Sorry, ich bin schon vergeben."
+   "example_new": "Sorry, ich bin schon vergeben.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -919,7 +945,9 @@
     "t": 188
    },
    "example_new": "Die Behandlung war schmerzhaft.",
-   "note": "der Schmerz"
+   "note": "der Schmerz",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -950,7 +978,9 @@
     "text": "als meine Tochter zur Welt kam",
     "t": 214
    },
-   "example_new": "Unser Sohn kam im Mai zur Welt."
+   "example_new": "Unser Sohn kam im Mai zur Welt.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -966,7 +996,9 @@
     "t": 236
    },
    "example_new": "Ich bin erleichtert, dass alles gut gegangen ist.",
-   "note": "die Erleichterung"
+   "note": "die Erleichterung",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -997,7 +1029,9 @@
     "text": "Oh, das war ziemlich anstrengend.",
     "t": 256
    },
-   "example_new": "Der Tag war sehr anstrengend."
+   "example_new": "Der Tag war sehr anstrengend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1028,7 +1062,9 @@
     "text": "dass es wie ein Wunder ist",
     "t": 280
    },
-   "example_new": "Es ist ein Wunder, dass du pünktlich bist!"
+   "example_new": "Es ist ein Wunder, dass du pünktlich bist!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1060,7 +1096,9 @@
    },
    "example_new": "Sie hat ein Café eröffnet.",
    "forms": "eröffnet – hat eröffnet",
-   "note": "die Eröffnung"
+   "note": "die Eröffnung",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1076,7 +1114,8 @@
      "erleichtert",
      "anstrengend",
      "das Wunder"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Familie und Beziehungen",
@@ -1087,7 +1126,8 @@
      "vergeben sein",
      "durchmachen",
      "der Besitzer"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Erfolg und Sport",
@@ -1100,7 +1140,8 @@
      "der Bewerbungsprozess",
      "eröffnen",
      "sich einen Wunsch erfüllen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Erzählen",
@@ -1112,7 +1153,8 @@
      "infrage kommen",
      "das Erlebnis",
      "das Waisenhaus"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

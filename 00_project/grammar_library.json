@@ -6938,5 +6938,60 @@
    }
   ],
   "first_ep": 101
+ },
+ "um_zu_trennbar_nicht": {
+  "title_de": "um … zu: trennbare Verben und Verneinung",
+  "title_en": "um … zu with separable verbs and negation",
+  "level_note": null,
+  "explanation": "With separable verbs, zu goes between prefix and verb and is written as one word: anmachen → um den Beamer anzumachen, aufstehen → um früh aufzustehen. To say what you want to avoid, put nicht before zu: um nicht zu frieren, um nicht zu spät zu kommen. Reflexive verbs keep sich: um sich anzuziehen.",
+  "table": {
+   "head": [
+    "Verb",
+    "um … zu"
+   ],
+   "rows": [
+    [
+     "verdienen",
+     "um Geld zu verdienen"
+    ],
+    [
+     "anmachen",
+     "um den Beamer anzumachen"
+    ],
+    [
+     "abgeben",
+     "um die Hausaufgaben abzugeben"
+    ],
+    [
+     "frieren (nicht)",
+     "um nicht zu frieren"
+    ],
+    [
+     "kommen (nicht zu spät)",
+     "um nicht zu spät zu kommen"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich stelle den Wecker, um früh aufzustehen.",
+   "Er nimmt einen Schirm mit, um nicht nass zu werden.",
+   "Sie ruft an, um den Termin abzusagen."
+  ],
+  "pitfall": "Not: um an zu machen / um zu anmachen. Correct: um anzumachen.",
+  "quick_check": [
+   {
+    "q": "um … (aufräumen)",
+    "a": "um aufzuräumen"
+   },
+   {
+    "q": "Ich esse, um nicht … (verhungern)",
+    "a": "um nicht zu verhungern"
+   },
+   {
+    "q": "um … (einkaufen)",
+    "a": "um einzukaufen"
+   }
+  ],
+  "first_ep": 107
  }
 }

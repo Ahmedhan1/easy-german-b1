@@ -477,7 +477,9 @@
     "t": 0
    },
    "example_new": "Heute ist es richtig sommerlich.",
-   "note": "der Sommer"
+   "note": "der Sommer",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -509,7 +511,9 @@
     "text": "Mit den ganzen tollen Torten und Kuchen.",
     "t": 17
    },
-   "example_new": "Zum Geburtstag gibt es eine Schokoladentorte."
+   "example_new": "Zum Geburtstag gibt es eine Schokoladentorte.",
+   "icon": "cake",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -524,7 +528,9 @@
     "text": "Die Flüsse, die Ufer und die Seen.",
     "t": 26
    },
-   "example_new": "Wir sitzen am Ufer der Spree."
+   "example_new": "Wir sitzen am Ufer der Spree.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -539,7 +545,9 @@
     "text": "Die Radwege.",
     "t": 26
    },
-   "example_new": "In Münster gibt es viele Radwege."
+   "example_new": "In Münster gibt es viele Radwege.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -556,7 +564,9 @@
    },
    "example_new": "Ich habe ein neues Café entdeckt.",
    "forms": "entdeckt – hat entdeckt",
-   "note": "die Entdeckung"
+   "note": "die Entdeckung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -587,7 +597,9 @@
     "text": "Na ja, das Potenzial der Stadt.",
     "t": 69
    },
-   "example_new": "Die Idee hat großes Potenzial."
+   "example_new": "Die Idee hat großes Potenzial.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -681,7 +693,9 @@
     "text": "dass die Stadt aktuell sehr überlaufen ist",
     "t": 114
    },
-   "example_new": "Im Sommer ist der Strand völlig überlaufen."
+   "example_new": "Im Sommer ist der Strand völlig überlaufen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -729,7 +743,9 @@
     "t": 114
    },
    "example_new": "Mein Koffer ist verloren gegangen.",
-   "forms": "geht verloren – ist verloren gegangen"
+   "forms": "geht verloren – ist verloren gegangen",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -744,7 +760,9 @@
     "text": "jede Lücke zugebaut wird",
     "t": 114
    },
-   "example_new": "Zwischen den Häusern ist eine Lücke."
+   "example_new": "Zwischen den Häusern ist eine Lücke.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -792,7 +810,9 @@
     "t": 147
    },
    "example_new": "Am Wochenende hängen wir im Park ab.",
-   "forms": "hängt ab – hat abgehangen"
+   "forms": "hängt ab – hat abgehangen",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -809,7 +829,9 @@
    },
    "example_new": "Was schenkst du deiner Mutter?",
    "forms": "schenkt – hat geschenkt",
-   "note": "das Geschenk"
+   "note": "das Geschenk",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -826,7 +848,9 @@
    },
    "example_new": "Das Wetter hat sich verschlechtert.",
    "forms": "verschlechtert – hat verschlechtert",
-   "note": "Gegenteil: verbessern"
+   "note": "Gegenteil: verbessern",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -857,7 +881,9 @@
     "text": "Einfach die vielen, vielen Angebote",
     "t": 185
    },
-   "example_new": "Das kulturelle Angebot in Berlin ist riesig."
+   "example_new": "Das kulturelle Angebot in Berlin ist riesig.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -873,7 +899,9 @@
     "t": 185
    },
    "example_new": "Ich nehme das Angebot gern wahr.",
-   "forms": "nimmt wahr – hat wahrgenommen"
+   "forms": "nimmt wahr – hat wahrgenommen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -888,7 +916,9 @@
     "text": "sind 300 Meter lang die Gebäude alle gleich",
     "t": 185
    },
-   "example_new": "Das Gebäude ist 100 Jahre alt."
+   "example_new": "Das Gebäude ist 100 Jahre alt.",
+   "icon": "building",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -923,7 +953,8 @@
      "das Angebot",
      "wahrnehmen",
      "das Gebäude"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gesellschaft",
@@ -934,7 +965,8 @@
      "eine Rolle spielen",
      "steigen",
      "verloren gehen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -947,7 +979,8 @@
      "die Stimmung",
      "tonnenweise",
      "der Fan"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freizeit",
@@ -956,7 +989,8 @@
      "abhängen",
      "schenken",
      "verschlechtern"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

@@ -918,8 +918,8 @@
     "t": 0
    },
    "example_new": "Die Frankfurter Börse ist die größte in Deutschland.",
-   "icon": "exchange",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "exchange"
   },
   {
    "id": "v02",
@@ -935,8 +935,8 @@
     "t": 0
    },
    "example_new": "Er arbeitet im 40. Stock eines Hochhauses.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v03",
@@ -1002,8 +1002,8 @@
    },
    "example_new": "Seit zwei Jahren bin ich selbstständig.",
    "note": "die Selbstständigkeit; Gegenteil: angestellt",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v07",
@@ -1019,8 +1019,8 @@
     "t": 58
    },
    "example_new": "Ich habe den Vertrag unterschrieben.",
-   "icon": "contract",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "contract"
   },
   {
    "id": "v08",
@@ -1051,8 +1051,8 @@
     "t": 81
    },
    "example_new": "Sie arbeitet im Vertrieb einer großen Firma.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v10",
@@ -1070,8 +1070,8 @@
    "example_new": "Mit 1500 Euro komme ich kaum zurecht.",
    "forms": "kommt zurecht – ist zurechtgekommen",
    "note": "also: klarkommen (ugs.)",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v11",
@@ -1088,8 +1088,8 @@
    },
    "example_new": "Wie schätzt du die Situation ein?",
    "forms": "schätzt ein – hat eingeschätzt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -1122,8 +1122,8 @@
    },
    "example_new": "Verrat mir dein Geheimnis!",
    "forms": "verrät – hat verraten",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v14",
@@ -1140,8 +1140,8 @@
    },
    "example_new": "Über Geld zu sprechen ist ein Tabu.",
    "note": "das Tabuthema",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -1174,8 +1174,8 @@
    "example_new": "Die Firma hat zehn neue Leute angestellt.",
    "forms": "stellt an – hat angestellt",
    "note": "fest angestellt = permanently employed",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v17",
@@ -1192,8 +1192,8 @@
    },
    "example_new": "Neid ist ein schlechtes Gefühl.",
    "note": "neidisch; jemandem etwas neiden; der Neider",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -1211,8 +1211,8 @@
    "example_new": "Ihre Arbeit wird nicht anerkannt.",
    "forms": "erkennt an – hat anerkannt",
    "note": "die Anerkennung",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v19",
@@ -1243,8 +1243,8 @@
     "t": 255
    },
    "example_new": "Kannst du das bitte für dich behalten?",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v21",
@@ -1262,8 +1262,8 @@
    "example_new": "Ich schäme mich für meinen Fehler.",
    "forms": "schämt sich – hat sich geschämt",
    "note": "sich schämen für + Akk.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v22",
@@ -1279,8 +1279,8 @@
     "t": 372
    },
    "example_new": "Die Kritik ist gerechtfertigt.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -1312,8 +1312,8 @@
    },
    "example_new": "Sie hat hohe Ansprüche an ihre Wohnung.",
    "note": "anspruchsvoll (chapter 29)",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v25",
@@ -1329,8 +1329,8 @@
     "t": 625
    },
    "example_new": "Viele Pendler wohnen im Umland.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v26",
@@ -1346,8 +1346,8 @@
     "t": 625
    },
    "example_new": "In der Altenpflege fehlen Fachkräfte.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "briefcase"
   },
   {
    "id": "v27",
@@ -1365,8 +1365,8 @@
    "example_new": "Ich rate dir davon ab.",
    "forms": "rät ab – hat abgeraten",
    "note": "Gegenteil: raten zu, empfehlen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v28",
@@ -1384,8 +1384,8 @@
    "example_new": "Ich gönne dir deinen Erfolg.",
    "forms": "gönnt – hat gegönnt",
    "note": "sich etwas gönnen = treat oneself (chapter 24)",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

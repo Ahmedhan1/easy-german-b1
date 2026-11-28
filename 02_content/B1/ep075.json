@@ -757,7 +757,9 @@
     "t": 0
    },
    "example_new": "Das ist unheimlich wichtig.",
-   "note": "auch: unheimlich = gruselig"
+   "note": "auch: unheimlich = gruselig",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -773,7 +775,9 @@
     "t": 39
    },
    "example_new": "Meine Mitbewohnerin kommt aus Spanien.",
-   "note": "der Mitbewohner"
+   "note": "der Mitbewohner",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -789,7 +793,9 @@
     "t": 57
    },
    "example_new": "Ich bin beruflich oft in Paris.",
-   "note": "der Beruf"
+   "note": "der Beruf",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -835,7 +841,9 @@
     "t": 61
    },
    "example_new": "Mein damaliger Chef war sehr streng.",
-   "note": "damals"
+   "note": "damals",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -881,7 +889,9 @@
     "text": "das irgendwie in Angriff zu nehmen",
     "t": 76
    },
-   "example_new": "Wir nehmen das Projekt nächste Woche in Angriff."
+   "example_new": "Wir nehmen das Projekt nächste Woche in Angriff.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -913,7 +923,9 @@
     "t": 119
    },
    "example_new": "Ich muss mein Englisch auffrischen.",
-   "forms": "frischt auf – hat aufgefrischt"
+   "forms": "frischt auf – hat aufgefrischt",
+   "icon": "brush",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -928,7 +940,9 @@
     "text": "Und im Urlaub kommt man mit Englisch auch im Regelfall ganz gut weit.",
     "t": 121
    },
-   "example_new": "Im Regelfall antworten wir innerhalb eines Tages."
+   "example_new": "Im Regelfall antworten wir innerhalb eines Tages.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -943,7 +957,9 @@
     "text": "kommt man mit Englisch auch im Regelfall ganz gut weit",
     "t": 121
    },
-   "example_new": "Mit Englisch kommt man überall weit."
+   "example_new": "Mit Englisch kommt man überall weit.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -974,7 +990,9 @@
     "text": "Die Rechnung stimmt nicht.",
     "t": 139
    },
-   "example_new": "Die Rechnung, bitte!"
+   "example_new": "Die Rechnung, bitte!",
+   "icon": "receipt",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -990,7 +1008,9 @@
     "t": 139
    },
    "example_new": "Mit ein paar Wörtern kann man überleben.",
-   "forms": "überlebt – hat überlebt"
+   "forms": "überlebt – hat überlebt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1005,7 +1025,9 @@
     "text": "Englisch bisweilen.",
     "t": 151
    },
-   "example_new": "Bisweilen ist er etwas ungeduldig."
+   "example_new": "Bisweilen ist er etwas ungeduldig.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1068,7 +1090,9 @@
     "text": "auf einem Austausch nach Sansibar",
     "t": 301
    },
-   "example_new": "Ich mache einen Schüleraustausch nach Frankreich."
+   "example_new": "Ich mache einen Schüleraustausch nach Frankreich.",
+   "icon": "exchange",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1083,7 +1107,9 @@
     "text": "Das ist ja eine Touristenhochburg hier.",
     "t": 319
    },
-   "example_new": "Köln ist eine Karnevalshochburg."
+   "example_new": "Köln ist eine Karnevalshochburg.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1143,7 +1169,9 @@
     "text": "aber wir haben alle Interviews im Kasten",
     "t": 409
    },
-   "example_new": "Die Szene ist im Kasten!"
+   "example_new": "Die Szene ist im Kasten!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1158,7 +1186,9 @@
     "text": "Weil man da ziemlich gefragt ist",
     "t": 420
    },
-   "example_new": "Programmierer sind sehr gefragt."
+   "example_new": "Programmierer sind sehr gefragt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1175,7 +1205,9 @@
    },
    "example_new": "Ich schlage vor, wir gehen ins Kino.",
    "forms": "schlägt vor – hat vorgeschlagen",
-   "note": "der Vorschlag"
+   "note": "der Vorschlag",
+   "icon": "briefcase",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1193,7 +1225,8 @@
      "konstruiert",
      "die Verbindung",
      "weit kommen mit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
@@ -1205,7 +1238,8 @@
      "sich im Sand verlaufen",
      "sich durchringen",
      "in Angriff nehmen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Arbeit und Medien",
@@ -1215,7 +1249,8 @@
      "vorschlagen",
      "im Kasten haben",
      "unheimlich"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Alltag",
@@ -1227,7 +1262,8 @@
      "überleben",
      "bisweilen",
      "die Hochburg"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

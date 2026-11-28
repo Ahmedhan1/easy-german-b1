@@ -730,7 +730,9 @@
     "text": "Im Endeffekt Sachen dazulernen",
     "t": 52
    },
-   "example_new": "Im Endeffekt war alles gut."
+   "example_new": "Im Endeffekt war alles gut.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -762,7 +764,9 @@
     "t": 62
    },
    "example_new": "Ohne Fleiß kein Preis – also lern!",
-   "note": "der Fleiß (chapter 61)"
+   "note": "der Fleiß (chapter 61)",
+   "icon": "unlink",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -825,7 +829,9 @@
     "t": 88
    },
    "example_new": "Das kannst du mir nicht weismachen!",
-   "forms": "macht weis – hat weisgemacht"
+   "forms": "macht weis – hat weisgemacht",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -840,7 +846,9 @@
     "text": "Oder man ist einfach auf sich selbst gestellt.",
     "t": 101
    },
-   "example_new": "Im Ausland war ich ganz auf mich selbst gestellt."
+   "example_new": "Im Ausland war ich ganz auf mich selbst gestellt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -886,7 +894,9 @@
     "t": 124
    },
    "example_new": "Ich teile mir die Arbeit gut ein.",
-   "forms": "teilt ein – hat eingeteilt"
+   "forms": "teilt ein – hat eingeteilt",
+   "icon": "divide",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -901,7 +911,9 @@
     "text": "Dass man da ein bisschen Spielraum hat.",
     "t": 124
    },
-   "example_new": "Beim Preis haben wir noch etwas Spielraum."
+   "example_new": "Beim Preis haben wir noch etwas Spielraum.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -931,7 +943,9 @@
     "text": "nimmt sich noch eine Beilage",
     "t": 174
    },
-   "example_new": "Als Beilage gibt es Reis oder Kartoffeln."
+   "example_new": "Als Beilage gibt es Reis oder Kartoffeln.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -947,7 +961,9 @@
     "t": 616
    },
    "example_new": "Im Sommer trinke ich gern ein Radler.",
-   "note": "in Norddeutschland: das Alsterwasser"
+   "note": "in Norddeutschland: das Alsterwasser",
+   "icon": "beer",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -977,7 +993,9 @@
     "text": "Das Café Chaos ist ein Treffpunkt",
     "t": 315
    },
-   "example_new": "Der Bahnhof ist unser Treffpunkt."
+   "example_new": "Der Bahnhof ist unser Treffpunkt.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1009,7 +1027,9 @@
    },
    "example_new": "Im Urlaub habe ich mich gut erholt.",
    "forms": "erholt sich – hat sich erholt",
-   "note": "die Erholung"
+   "note": "die Erholung",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1085,7 +1105,9 @@
     "text": "dass hier jeder gleichgestellt wird",
     "t": 447
    },
-   "example_new": "Alle Mitarbeiter sind gleichgestellt."
+   "example_new": "Alle Mitarbeiter sind gleichgestellt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1100,7 +1122,9 @@
     "text": "Es gibt viele geniale Veranstaltungen",
     "t": 522
    },
-   "example_new": "Die Veranstaltung beginnt um 19 Uhr."
+   "example_new": "Die Veranstaltung beginnt um 19 Uhr.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1115,7 +1139,9 @@
     "text": "Ich habe gleich Feierabend",
     "t": 546
    },
-   "example_new": "Nach Feierabend gehe ich joggen."
+   "example_new": "Nach Feierabend gehe ich joggen.",
+   "icon": "palette",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1135,7 +1161,8 @@
      "das Auslandssemester",
      "die Prüfungsphase",
      "BWL"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
@@ -1146,7 +1173,8 @@
      "sich an etwas halten",
      "schwerfallen",
      "sich auf den Hosenboden setzen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freiheit",
@@ -1155,7 +1183,8 @@
      "einteilen",
      "der Spielraum",
      "gleichgestellt"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Freizeit und Alltag",
@@ -1167,7 +1196,8 @@
      "der Feierabend",
      "im Endeffekt",
      "weismachen"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

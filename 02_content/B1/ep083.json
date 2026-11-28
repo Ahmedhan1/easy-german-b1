@@ -404,7 +404,9 @@
     "t": 0
    },
    "example_new": "Die Begegnung mit ihr war wichtig für mich.",
-   "note": "begegnen + Dat."
+   "note": "begegnen + Dat.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -435,7 +437,9 @@
     "text": "die Nomen ohne Artikel zu lernen",
     "t": 31
    },
-   "example_new": "Lernen Sie jedes Nomen mit Artikel."
+   "example_new": "Lernen Sie jedes Nomen mit Artikel.",
+   "icon": "article",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -451,7 +455,9 @@
     "t": 31
    },
    "example_new": "Das Deutsche hat vier Fälle.",
-   "note": "= der Kasus"
+   "note": "= der Kasus",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -562,7 +568,9 @@
     "t": 146
    },
    "example_new": "Ich setze Wasser für Tee auf.",
-   "forms": "setzt auf – hat aufgesetzt"
+   "forms": "setzt auf – hat aufgesetzt",
+   "icon": "coffee",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -578,7 +586,9 @@
     "t": 193
    },
    "example_new": "Du siehst müde aus.",
-   "forms": "sieht aus – hat ausgesehen"
+   "forms": "sieht aus – hat ausgesehen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -608,7 +618,9 @@
     "text": "Janusz hat dieses Foto folgendermaßen kommentiert",
     "t": 193
    },
-   "example_new": "Das funktioniert folgendermaßen: …"
+   "example_new": "Das funktioniert folgendermaßen: …",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -639,7 +651,9 @@
     "t": 267
    },
    "example_new": "Ich komme mit der Grammatik nicht weiter.",
-   "forms": "kommt weiter – ist weitergekommen"
+   "forms": "kommt weiter – ist weitergekommen",
+   "icon": "progress",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -654,7 +668,9 @@
     "text": "oder wo ihr nicht die Fortschritte macht",
     "t": 267
    },
-   "example_new": "Du machst große Fortschritte!"
+   "example_new": "Du machst große Fortschritte!",
+   "icon": "progress",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -810,7 +826,9 @@
     "text": "Jetzt bin ich super gespannt, von euch zu hören",
     "t": 458
    },
-   "example_new": "Ich bin gespannt, wie der Film endet."
+   "example_new": "Ich bin gespannt, wie der Film endet.",
+   "icon": "equal",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -825,7 +843,8 @@
      "trennbar",
      "konjugieren",
      "vollständig"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Lernen",
@@ -837,7 +856,8 @@
      "die Routine",
      "realistisch",
      "sich ausdrücken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Motivation",
@@ -852,7 +872,8 @@
      "retten",
      "festhalten an",
      "davon ausgehen, dass"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -862,7 +883,8 @@
      "aussehen",
      "folgendermaßen",
      "gespannt sein"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

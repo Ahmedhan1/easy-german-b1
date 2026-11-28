@@ -440,8 +440,8 @@
    "example_new": "Wir teilen die Klasse in zwei Gruppen.",
    "forms": "teilt – hat geteilt",
    "note": "also: to share",
-   "icon": "divide",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "divide"
   },
   {
    "id": "v03",
@@ -524,8 +524,8 @@
    },
    "example_new": "Wir fliegen im Sommer nach Spanien.",
    "forms": "fliegt – flog – ist geflogen",
-   "icon": "plane",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "plane"
   },
   {
    "id": "v08",
@@ -543,8 +543,8 @@
    "example_new": "Der Rhein fließt durch Köln.",
    "forms": "fließt – floss – ist geflossen",
    "note": "fließend Deutsch sprechen = fluently",
-   "icon": "plane",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "plane"
   },
   {
    "id": "v09",
@@ -562,8 +562,8 @@
    "example_new": "Ich friere an den Händen.",
    "forms": "friert – fror – hat gefroren",
    "note": "Recycled from chapter 31",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v10",
@@ -580,8 +580,8 @@
    },
    "example_new": "Das Baby kriecht durch die Wohnung.",
    "forms": "kriecht – kroch – ist gekrochen",
-   "icon": "plane",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "plane"
   },
   {
    "id": "v11",
@@ -616,8 +616,8 @@
    "example_new": "Hier riecht es nach Kaffee.",
    "forms": "riecht – roch – hat gerochen",
    "note": "riechen an + Dat. / riechen nach + Dat.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -633,8 +633,8 @@
     "t": 140
    },
    "example_new": "Ich kaufe dir einen Strauß Blumen.",
-   "icon": "flower",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "flower"
   },
   {
    "id": "v14",
@@ -781,8 +781,8 @@
    },
    "example_new": "Kein Problem!",
    "collocation": "Probleme haben mit + Dat.",
-   "icon": "alert-triangle",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "alert-triangle"
   },
   {
    "id": "v23",
@@ -813,8 +813,8 @@
     "t": 190
    },
    "example_new": "Mach bitte die Tür zu!",
-   "icon": "door",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "door"
   },
   {
    "id": "v25",
@@ -831,8 +831,8 @@
    },
    "example_new": "Wo ist mein Schlüssel?",
    "note": "Recycled from chapter 45",
-   "icon": "key",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "key"
   }
  ],
  "vocab_map": {

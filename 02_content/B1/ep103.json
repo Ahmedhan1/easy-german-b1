@@ -786,7 +786,9 @@
     "text": "das ist so gut angekommen",
     "t": 0
    },
-   "example_new": "Die Idee ist bei allen gut angekommen."
+   "example_new": "Die Idee ist bei allen gut angekommen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -802,7 +804,9 @@
     "t": 0
    },
    "example_new": "Wir schicken den Praktikanten los.",
-   "forms": "schickt los – hat losgeschickt"
+   "forms": "schickt los – hat losgeschickt",
+   "icon": "send",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -1069,7 +1073,9 @@
     "text": "Ansonsten surfe ich liebend gern.",
     "t": 269
    },
-   "example_new": "Ich würde liebend gern mitkommen."
+   "example_new": "Ich würde liebend gern mitkommen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1084,7 +1090,9 @@
     "text": "Wenn Leute das Leben zu ernst nehmen.",
     "t": 317
    },
-   "example_new": "Nimm das nicht so ernst!"
+   "example_new": "Nimm das nicht so ernst!",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1145,7 +1153,9 @@
     "text": "Ich verstehe mich mit jedem gut.",
     "t": 382
    },
-   "example_new": "Ich verstehe mich gut mit meiner Schwester."
+   "example_new": "Ich verstehe mich gut mit meiner Schwester.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1208,7 +1218,9 @@
     "t": 449
    },
    "example_new": "Die Reise hat mich stark geprägt.",
-   "forms": "prägt – hat geprägt"
+   "forms": "prägt – hat geprägt",
+   "icon": "shape",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1224,7 +1236,8 @@
      "gelassen",
      "gutmütig",
      "dankbar"
-    ]
+    ],
+    "icon": "adjustments"
    },
    {
     "label": "Eigenschaften (Nomen)",
@@ -1238,7 +1251,8 @@
      "die Zuverlässigkeit",
      "der Ehrgeiz",
      "die Leidenschaft"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Leben und Beziehungen",
@@ -1251,7 +1265,8 @@
      "prägen",
      "der Ausgleich",
      "der Schlafmangel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1260,7 +1275,8 @@
      "losschicken",
      "liebend gern",
      "ernst nehmen"
-    ]
+    ],
+    "icon": "thumb-up"
    }
   ]
  },

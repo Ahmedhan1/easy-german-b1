@@ -860,7 +860,9 @@
     "text": "Ich habe eine große Fahrradtour gemacht.",
     "t": 17
    },
-   "example_new": "Wir machen eine Fahrradtour an der Elbe."
+   "example_new": "Wir machen eine Fahrradtour an der Elbe.",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -876,7 +878,9 @@
     "t": 30
    },
    "example_new": "Wir übernachten in einer Jugendherberge.",
-   "forms": "übernachtet – hat übernachtet"
+   "forms": "übernachtet – hat übernachtet",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -893,7 +897,9 @@
    },
    "example_new": "Im Sommer zelten wir am See.",
    "forms": "zeltet – hat gezeltet",
-   "note": "das Zelt"
+   "note": "das Zelt",
+   "icon": "tent",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -910,7 +916,9 @@
    },
    "example_new": "In der Stadt bewege ich mich mit dem Rad fort.",
    "forms": "bewegt sich fort – hat sich fortbewegt",
-   "note": "das Fortbewegungsmittel"
+   "note": "das Fortbewegungsmittel",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -926,7 +934,9 @@
     "t": 72
    },
    "example_new": "Das Fahrrad ist mein liebstes Transportmittel.",
-   "note": "also: das Verkehrsmittel"
+   "note": "also: das Verkehrsmittel",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -942,7 +952,9 @@
     "t": 79
    },
    "example_new": "In Berlin fahre ich nur mit öffentlichen Verkehrsmitteln.",
-   "note": "die Öffis (ugs.)"
+   "note": "die Öffis (ugs.)",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -958,7 +970,9 @@
     "t": 75
    },
    "example_new": "Die Straßenbahn kommt alle zehn Minuten.",
-   "note": "also: die Tram"
+   "note": "also: die Tram",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -974,7 +988,9 @@
     "t": 98
    },
    "example_new": "Der Bus holpert über die Straße.",
-   "forms": "holpert – hat/ist geholpert"
+   "forms": "holpert – hat/ist geholpert",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -990,7 +1006,9 @@
     "t": 98
    },
    "example_new": "Das Flugzeug ist abgestürzt.",
-   "forms": "stürzt ab – ist abgestürzt"
+   "forms": "stürzt ab – ist abgestürzt",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -1005,7 +1023,9 @@
     "text": "und zu jeder Jahreszeit",
     "t": 106
    },
-   "example_new": "Meine liebste Jahreszeit ist der Herbst."
+   "example_new": "Meine liebste Jahreszeit ist der Herbst.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -1036,7 +1056,9 @@
     "text": "ist eigentlich zu Fuß laufen",
     "t": 166
    },
-   "example_new": "Ich gehe zu Fuß zur Arbeit."
+   "example_new": "Ich gehe zu Fuß zur Arbeit.",
+   "icon": "shoe",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1051,7 +1073,9 @@
     "text": "das Verkehrsnetz in Berlin ist gut",
     "t": 194
    },
-   "example_new": "Das Verkehrsnetz in Wien ist sehr dicht."
+   "example_new": "Das Verkehrsnetz in Wien ist sehr dicht.",
+   "icon": "network",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1067,7 +1091,9 @@
     "t": 198
    },
    "example_new": "Der Zug hat 20 Minuten Verspätung.",
-   "note": "sich verspäten"
+   "note": "sich verspäten",
+   "icon": "clock-exclamation",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1083,7 +1109,9 @@
     "t": 212
    },
    "example_new": "Früher sind viele Studenten per Anhalter gefahren.",
-   "note": "trampen (ugs.)"
+   "note": "trampen (ugs.)",
+   "icon": "car",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1098,7 +1126,9 @@
     "text": "Es war ein richtiges Abenteuer.",
     "t": 212
    },
-   "example_new": "Die Reise war ein großes Abenteuer."
+   "example_new": "Die Reise war ein großes Abenteuer.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1113,7 +1143,9 @@
     "text": "sich einfach an den Straßenrand zu stellen",
     "t": 238
    },
-   "example_new": "Das Auto parkt am Straßenrand."
+   "example_new": "Das Auto parkt am Straßenrand.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1128,7 +1160,9 @@
     "text": "fahre ich oft mit einer Mitfahrgelegenheit",
     "t": 514
    },
-   "example_new": "Ich suche eine Mitfahrgelegenheit nach Hamburg."
+   "example_new": "Ich suche eine Mitfahrgelegenheit nach Hamburg.",
+   "icon": "share",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1144,7 +1178,9 @@
     "t": 276
    },
    "example_new": "Kannst du mich zum Bahnhof mitnehmen?",
-   "forms": "nimmt mit – hat mitgenommen"
+   "forms": "nimmt mit – hat mitgenommen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1159,7 +1195,9 @@
     "text": "nur wenn ich weitere Strecken habe",
     "t": 328
    },
-   "example_new": "Die Strecke ist 650 Kilometer lang."
+   "example_new": "Die Strecke ist 650 Kilometer lang.",
+   "icon": "route",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1190,7 +1228,9 @@
     "text": "Und wo kommst du ursprünglich her?",
     "t": 401
    },
-   "example_new": "Ursprünglich komme ich aus Italien."
+   "example_new": "Ursprünglich komme ich aus Italien.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1206,7 +1246,9 @@
     "t": 409
    },
    "example_new": "Der Nahverkehr auf dem Land ist schlecht.",
-   "note": "Gegenteil: der Fernverkehr"
+   "note": "Gegenteil: der Fernverkehr",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1221,7 +1263,9 @@
     "text": "aber dann mit dem Rennrad",
     "t": 481
    },
-   "example_new": "Mit dem Rennrad fährt sie 100 Kilometer."
+   "example_new": "Mit dem Rennrad fährt sie 100 Kilometer.",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1271,7 +1315,9 @@
    },
    "example_new": "Wir teilen uns eine Wohnung.",
    "forms": "teilt – hat geteilt",
-   "note": "das Carsharing"
+   "note": "das Carsharing",
+   "icon": "share",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1303,7 +1349,8 @@
      "die Fahrradtour",
      "zu Fuß",
      "die Mitfahrgelegenheit"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Verkehr",
@@ -1317,7 +1364,8 @@
      "holpern",
      "abstürzen",
      "jemanden mitnehmen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Reisen",
@@ -1328,7 +1376,8 @@
      "das Abenteuer",
      "die Jahreszeit",
      "ursprünglich"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Sonstiges",
@@ -1339,7 +1388,8 @@
      "sich registrieren",
      "bewerten",
      "beraten"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

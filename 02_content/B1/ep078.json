@@ -503,7 +503,9 @@
     "text": "die neu nach Deutschland kommen und manchmal Probleme haben, Anschluss zu finden",
     "t": 0
    },
-   "example_new": "In der neuen Stadt habe ich schnell Anschluss gefunden."
+   "example_new": "In der neuen Stadt habe ich schnell Anschluss gefunden.",
+   "icon": "zoom-check",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -518,7 +520,9 @@
     "text": "da geht es um die deutsche Freundschaftskultur",
     "t": 0
    },
-   "example_new": "Jedes Land hat seine eigene Freundschaftskultur."
+   "example_new": "Jedes Land hat seine eigene Freundschaftskultur.",
+   "icon": "zoom-check",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -565,7 +569,9 @@
     "text": "mit Menschen in Deutschland ins Gespräch zu kommen",
     "t": 38
    },
-   "example_new": "Im Zug bin ich mit einer Frau ins Gespräch gekommen."
+   "example_new": "Im Zug bin ich mit einer Frau ins Gespräch gekommen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -581,7 +587,9 @@
     "t": 77
    },
    "example_new": "Sie ist meine engste Freundin.",
-   "note": "eng = narrow (eine enge Gasse), tight (enge Hose), close (enge Freunde)"
+   "note": "eng = narrow (eine enge Gasse), tight (enge Hose), close (enge Freunde)",
+   "icon": "zoom-check",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -597,7 +605,9 @@
     "t": 94
    },
    "example_new": "In meinem Freundeskreis kochen alle gern.",
-   "note": "der Bekanntenkreis"
+   "note": "der Bekanntenkreis",
+   "icon": "circle",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -628,7 +638,9 @@
     "t": 111
    },
    "example_new": "Am Wochenende hänge ich mit Freunden rum.",
-   "forms": "hängt rum – hat rumgehangen"
+   "forms": "hängt rum – hat rumgehangen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -703,7 +715,9 @@
     "text": "oder wo kann man Kontakte knüpfen?",
     "t": 169
    },
-   "example_new": "Auf der Messe knüpfe ich viele Kontakte."
+   "example_new": "Auf der Messe knüpfe ich viele Kontakte.",
+   "icon": "zoom-check",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -768,7 +782,9 @@
    },
    "example_new": "Wir haben uns für Freitag verabredet.",
    "forms": "verabredet sich – hat sich verabredet",
-   "note": "die Verabredung"
+   "note": "die Verabredung",
+   "icon": "zoom-check",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -784,7 +800,9 @@
     "t": 242
    },
    "example_new": "In meinem Bekanntenkreis gibt es viele Lehrer.",
-   "note": "der/die Bekannte"
+   "note": "der/die Bekannte",
+   "icon": "circle",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -847,7 +865,9 @@
     "text": "Aber es gibt ja hier in Münster schon einige Anlaufstellen",
     "t": 302
    },
-   "example_new": "Die Beratungsstelle ist eine gute Anlaufstelle."
+   "example_new": "Die Beratungsstelle ist eine gute Anlaufstelle.",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -945,7 +965,8 @@
      "Kontakte knüpfen",
      "sich verabreden",
      "rumhängen mit"
-    ]
+    ],
+    "icon": "zoom-check"
    },
    {
     "label": "Eigenschaften und Eindruck",
@@ -957,7 +978,8 @@
      "verspannt",
      "verschlossen",
      "zurückhaltend"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tipps",
@@ -969,7 +991,8 @@
      "sich anschließen",
      "wagen",
      "sich anmelden"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -979,7 +1002,8 @@
      "die Theke",
      "nüchtern",
      "liegen an"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

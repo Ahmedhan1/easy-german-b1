@@ -713,7 +713,9 @@
     "text": "Das macht es möglich.",
     "t": 17
    },
-   "example_new": "Das Internet macht vieles möglich."
+   "example_new": "Das Internet macht vieles möglich.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -728,7 +730,9 @@
     "text": "Er macht keinen Finger krumm.",
     "t": 32
    },
-   "example_new": "Zu Hause macht er keinen Finger krumm."
+   "example_new": "Zu Hause macht er keinen Finger krumm.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -743,7 +747,9 @@
     "text": "Es macht Spaß.",
     "t": 41
    },
-   "example_new": "Deutsch lernen macht Spaß!"
+   "example_new": "Deutsch lernen macht Spaß!",
+   "icon": "confetti",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -759,7 +765,9 @@
     "t": 46
    },
    "example_new": "Die Hitze macht mich fertig.",
-   "forms": "macht fertig – hat fertiggemacht"
+   "forms": "macht fertig – hat fertiggemacht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -774,7 +782,9 @@
     "text": "Es macht mich verrückt.",
     "t": 48
    },
-   "example_new": "Der Lärm macht mich verrückt."
+   "example_new": "Der Lärm macht mich verrückt.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -789,7 +799,9 @@
     "text": "Wir alle machen Fehler.",
     "t": 50
    },
-   "example_new": "Jeder macht mal Fehler."
+   "example_new": "Jeder macht mal Fehler.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -819,7 +831,9 @@
     "text": "Er macht aus allem und jedem gleich ein Drama.",
     "t": 67
    },
-   "example_new": "Mach doch kein Drama daraus!"
+   "example_new": "Mach doch kein Drama daraus!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -834,7 +848,9 @@
     "text": "Er macht sich immer zu viele Sorgen.",
     "t": 78
    },
-   "example_new": "Mach dir keine Sorgen!"
+   "example_new": "Mach dir keine Sorgen!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -849,7 +865,9 @@
     "text": "Du machst dir keine Vorstellung.",
     "t": 85
    },
-   "example_new": "Du machst dir keine Vorstellung, wie müde ich bin!"
+   "example_new": "Du machst dir keine Vorstellung, wie müde ich bin!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -879,7 +897,9 @@
     "text": "Mach Platz!",
     "t": 106
    },
-   "example_new": "Kannst du mir bitte Platz machen?"
+   "example_new": "Kannst du mir bitte Platz machen?",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -894,7 +914,9 @@
     "text": "Er macht erstaunlich schnell Fortschritte.",
     "t": 115
    },
-   "example_new": "Du machst große Fortschritte im Deutschen."
+   "example_new": "Du machst große Fortschritte im Deutschen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -909,7 +931,9 @@
     "text": "Sie macht große Augen.",
     "t": 125
    },
-   "example_new": "Die Kinder machten große Augen."
+   "example_new": "Die Kinder machten große Augen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -925,7 +949,9 @@
     "t": 130
    },
    "example_new": "Das ergibt keinen Sinn.",
-   "note": "standardsprachlich besser: Sinn ergeben"
+   "note": "standardsprachlich besser: Sinn ergeben",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -940,7 +966,9 @@
     "text": "Er macht gute Miene zum bösen Spiel.",
     "t": 132
    },
-   "example_new": "Sie hat gute Miene zum bösen Spiel gemacht."
+   "example_new": "Sie hat gute Miene zum bösen Spiel gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -955,7 +983,9 @@
     "text": "Sie macht sich nur über sie lustig.",
     "t": 135
    },
-   "example_new": "Mach dich nicht über ihn lustig!"
+   "example_new": "Mach dich nicht über ihn lustig!",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -985,7 +1015,9 @@
     "text": "Machst du Witze?",
     "t": 154
    },
-   "example_new": "Er macht immer Witze."
+   "example_new": "Er macht immer Witze.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1015,7 +1047,9 @@
     "text": "Wir machen keine halben Sachen.",
     "t": 199
    },
-   "example_new": "Wenn wir feiern, machen wir keine halben Sachen."
+   "example_new": "Wenn wir feiern, machen wir keine halben Sachen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1030,7 +1064,9 @@
     "text": "Er macht ihr einen Heiratsantrag.",
     "t": 206
    },
-   "example_new": "Er hat ihr am Strand einen Heiratsantrag gemacht."
+   "example_new": "Er hat ihr am Strand einen Heiratsantrag gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1045,7 +1081,9 @@
     "text": "Wir machten uns aus dem Staub.",
     "t": 210
    },
-   "example_new": "Der Dieb hat sich aus dem Staub gemacht."
+   "example_new": "Der Dieb hat sich aus dem Staub gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1076,7 +1114,9 @@
     "text": "Ich mache Schluss für heute.",
     "t": 231
    },
-   "example_new": "Sie hat mit ihrem Freund Schluss gemacht."
+   "example_new": "Sie hat mit ihrem Freund Schluss gemacht.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1092,7 +1132,9 @@
     "t": 235
    },
    "example_new": "Heute mache ich blau.",
-   "forms": "macht blau – hat blaugemacht"
+   "forms": "macht blau – hat blaugemacht",
+   "icon": "school",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1108,7 +1150,8 @@
      "Witze machen",
      "Schluss machen",
      "einen Heiratsantrag machen"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "machen + Adjektiv / Gefühle",
@@ -1119,7 +1162,8 @@
      "sich Sorgen machen",
      "sich lustig machen über",
      "ein Drama machen aus"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Redewendungen",
@@ -1131,7 +1175,8 @@
      "sich aus dem Staub machen",
      "jemandem etwas vormachen",
      "sich keine Vorstellung machen"
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Sonstiges",
@@ -1144,7 +1189,8 @@
      "Das macht nichts.",
      "wiedergutmachen",
      "blaumachen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

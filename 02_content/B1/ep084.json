@@ -466,7 +466,9 @@
    },
    "example_new": "Das Museum stellt moderne Kunst aus.",
    "forms": "stellt aus – hat ausgestellt",
-   "note": "die Ausstellung"
+   "note": "die Ausstellung",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -498,7 +500,9 @@
     "text": "Ich stelle den Kaktus auf die Fensterbank.",
     "t": 98
    },
-   "example_new": "Auf der Fensterbank stehen Pflanzen."
+   "example_new": "Auf der Fensterbank stehen Pflanzen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -513,7 +517,9 @@
     "text": "Stellst du die Milch bitte in den Kühlschrank?",
     "t": 93
    },
-   "example_new": "Der Kühlschrank ist leer."
+   "example_new": "Der Kühlschrank ist leer.",
+   "icon": "fridge",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -577,7 +583,9 @@
     "t": 169
    },
    "example_new": "Er hat mir im Fußball ein Bein gestellt.",
-   "note": "auch übertragen: jemandem schaden"
+   "note": "auch übertragen: jemandem schaden",
+   "icon": "walk",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -658,7 +666,9 @@
    },
    "example_new": "Stell bitte die Heizung an.",
    "forms": "stellt an – hat angestellt",
-   "note": "angestellt sein = employed"
+   "note": "angestellt sein = employed",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -675,7 +685,9 @@
    },
    "example_new": "Ich bestelle eine Pizza.",
    "forms": "bestellt – hat bestellt",
-   "note": "untrennbar: be-"
+   "note": "untrennbar: be-",
+   "icon": "clipboard-list",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -691,7 +703,9 @@
     "t": 272
    },
    "example_new": "Können Sie mich zur Buchhaltung durchstellen?",
-   "forms": "stellt durch – hat durchgestellt"
+   "forms": "stellt durch – hat durchgestellt",
+   "icon": "phone",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -740,7 +754,9 @@
    },
    "example_new": "Ich lege das Buch auf den Tisch.",
    "forms": "legt – hat gelegt",
-   "note": "liegen (wo?) – legen (wohin?)"
+   "note": "liegen (wo?) – legen (wohin?)",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -757,7 +773,9 @@
    },
    "example_new": "Die Flasche ist ausgelaufen.",
    "forms": "läuft aus – ist ausgelaufen",
-   "note": "Recycled from chapter 71"
+   "note": "Recycled from chapter 71",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -788,7 +806,9 @@
     "text": "Jetzt müssen wir erst mal den Strandschirm aufstellen.",
     "t": 187
    },
-   "example_new": "Unter dem Strandschirm ist es kühl."
+   "example_new": "Unter dem Strandschirm ist es kühl.",
+   "icon": "beach",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -813,7 +833,8 @@
      "darstellen",
      "nachstellen",
      "jemandem ein Bein stellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wohnung und Alltag",
@@ -823,7 +844,8 @@
      "der Strandschirm",
      "legen",
      "auslaufen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Sprache und Medien",
@@ -832,7 +854,8 @@
      "bilden",
      "offensichtlich",
      "veröffentlichen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

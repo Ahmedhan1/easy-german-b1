@@ -771,7 +771,9 @@
     "t": 25
    },
    "example_new": "Der Park ist mein Lieblingsort.",
-   "note": "Recycled from chapter 67"
+   "note": "Recycled from chapter 67",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -786,7 +788,9 @@
     "text": "wenn sie jetzt auf einmal eine Million Euro geschenkt bekommen würden",
     "t": 0
    },
-   "example_new": "Auf einmal fing es an zu regnen."
+   "example_new": "Auf einmal fing es an zu regnen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -819,7 +823,9 @@
    },
    "example_new": "Bitte beantworten Sie die Fragen.",
    "forms": "beantwortet – hat beantwortet",
-   "note": "+ Akk.; antworten auf + Akk."
+   "note": "+ Akk.; antworten auf + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -865,7 +871,9 @@
     "text": "Die Altstadt.",
     "t": 61
    },
-   "example_new": "Die Altstadt von Prag ist wunderschön."
+   "example_new": "Die Altstadt von Prag ist wunderschön.",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -880,7 +888,9 @@
     "text": "Und als Urlaubsziel?",
     "t": 65
    },
-   "example_new": "Italien ist ein beliebtes Urlaubsziel."
+   "example_new": "Italien ist ein beliebtes Urlaubsziel.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -895,7 +905,9 @@
     "text": "Könntest du dir auch vorstellen, da zu leben",
     "t": 87
    },
-   "example_new": "Ich kann mir vorstellen, im Ausland zu arbeiten."
+   "example_new": "Ich kann mir vorstellen, im Ausland zu arbeiten.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -910,7 +922,9 @@
     "text": "Nee, nicht unbedingt.",
     "t": 95
    },
-   "example_new": "Ich muss nicht unbedingt ans Meer."
+   "example_new": "Ich muss nicht unbedingt ans Meer.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -941,7 +955,9 @@
     "t": 106
    },
    "example_new": "Bei ihr ist alles geordnet.",
-   "note": "die Ordnung"
+   "note": "die Ordnung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -956,7 +972,9 @@
     "text": "wunderbare Infrastruktur",
     "t": 106
    },
-   "example_new": "Die Infrastruktur auf dem Land ist schlecht."
+   "example_new": "Die Infrastruktur auf dem Land ist schlecht.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -971,7 +989,9 @@
     "text": "schöne Gegend",
     "t": 106
    },
-   "example_new": "Wohnst du in einer ruhigen Gegend?"
+   "example_new": "Wohnst du in einer ruhigen Gegend?",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -987,7 +1007,9 @@
     "t": 117
    },
    "example_new": "Die Kultur Japans fasziniert mich.",
-   "forms": "fasziniert – hat fasziniert"
+   "forms": "fasziniert – hat fasziniert",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1003,7 +1025,9 @@
     "t": 120
    },
    "example_new": "Sie fährt total auf Mangas ab.",
-   "forms": "fährt ab – ist abgefahren"
+   "forms": "fährt ab – ist abgefahren",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1034,7 +1058,9 @@
     "t": 154
    },
    "example_new": "Sie ist in Münster aufgewachsen.",
-   "forms": "wächst auf – ist aufgewachsen"
+   "forms": "wächst auf – ist aufgewachsen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1049,7 +1075,9 @@
     "text": "Auf jeden Fall an der Küste, denke ich.",
     "t": 178
    },
-   "example_new": "Wir fahren an die Küste."
+   "example_new": "Wir fahren an die Küste.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1064,7 +1092,9 @@
     "text": "So die Landschaft",
     "t": 194
    },
-   "example_new": "Die Landschaft in Namibia ist beeindruckend."
+   "example_new": "Die Landschaft in Namibia ist beeindruckend.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1127,7 +1157,9 @@
     "t": 274
    },
    "example_new": "Heute bin ich gut gelaunt.",
-   "note": "die Laune"
+   "note": "die Laune",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1142,7 +1174,9 @@
     "text": "Durch und durch Münsteraner!",
     "t": 305
    },
-   "example_new": "Er ist durch und durch Berliner."
+   "example_new": "Er ist durch und durch Berliner.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1157,7 +1191,9 @@
     "text": "sind wir beide so ein bisschen mit Marburg und Münster verbandelt",
     "t": 333
    },
-   "example_new": "Ich bin mit der Stadt eng verbandelt."
+   "example_new": "Ich bin mit der Stadt eng verbandelt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1174,7 +1210,9 @@
    },
    "example_new": "Als Pilot kommt man viel herum.",
    "forms": "kommt herum – ist herumgekommen",
-   "note": "ugs.: rumkommen"
+   "note": "ugs.: rumkommen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1189,7 +1227,9 @@
     "text": "Mittelmeer.",
     "t": 348
    },
-   "example_new": "Wir machen Urlaub am Mittelmeer."
+   "example_new": "Wir machen Urlaub am Mittelmeer.",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1206,7 +1246,8 @@
      "das Mittelmeer",
      "die Infrastruktur",
      "geordnet"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Reisen und Herkunft",
@@ -1216,7 +1257,8 @@
      "herumkommen",
      "durch und durch",
      "verbandelt sein mit"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Meinung",
@@ -1230,7 +1272,8 @@
      "Hauptsache",
      "umfangreich",
      "das Flair"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle und Wünsche",
@@ -1241,7 +1284,8 @@
      "faszinieren",
      "abfahren auf",
      "gut gelaunt"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

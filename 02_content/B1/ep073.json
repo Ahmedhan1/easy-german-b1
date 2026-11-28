@@ -605,7 +605,9 @@
     "text": "Ich möchte wissen, was die Leute glücklich macht",
     "t": 0
    },
-   "example_new": "Was macht dich glücklich?"
+   "example_new": "Was macht dich glücklich?",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -636,7 +638,9 @@
     "t": 27
    },
    "example_new": "Wir verschicken die Einladungen morgen.",
-   "forms": "verschickt – hat verschickt"
+   "forms": "verschickt – hat verschickt",
+   "icon": "send",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -681,7 +685,9 @@
     "text": "Die Beziehung zu meinem Mann.",
     "t": 65
    },
-   "example_new": "Sie hat eine gute Beziehung zu ihren Eltern."
+   "example_new": "Sie hat eine gute Beziehung zu ihren Eltern.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -712,7 +718,9 @@
     "text": "Nichts wie schnell hinterher!",
     "t": 88
    },
-   "example_new": "Lauf ihm hinterher!"
+   "example_new": "Lauf ihm hinterher!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -744,7 +752,9 @@
     "t": 129
    },
    "example_new": "Meine Oma ist sehr lebenslustig.",
-   "note": "die Lebenslust"
+   "note": "die Lebenslust",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -761,7 +771,9 @@
    },
    "example_new": "Ich genieße die Sonne.",
    "forms": "genießt – hat genossen",
-   "note": "der Genuss"
+   "note": "der Genuss",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -776,7 +788,9 @@
     "text": "mache mir keinen Kopf",
     "t": 129
    },
-   "example_new": "Mach dir keinen Kopf, das wird schon!"
+   "example_new": "Mach dir keinen Kopf, das wird schon!",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -792,7 +806,9 @@
     "t": 140
    },
    "example_new": "Wer sorgt für die Getränke?",
-   "forms": "sorgt – hat gesorgt"
+   "forms": "sorgt – hat gesorgt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -808,7 +824,9 @@
     "t": 144
    },
    "example_new": "Er ist unglücklich in seinem Job.",
-   "note": "Gegenteil: glücklich"
+   "note": "Gegenteil: glücklich",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -823,7 +841,9 @@
     "text": "Zeit mit meiner Familie zu verbringen",
     "t": 161
    },
-   "example_new": "Ich verbringe gern Zeit in der Natur."
+   "example_new": "Ich verbringe gern Zeit in der Natur.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -838,7 +858,9 @@
     "text": "ihr seid rundum glücklich?",
     "t": 184
    },
-   "example_new": "Ich bin rundum zufrieden."
+   "example_new": "Ich bin rundum zufrieden.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -975,7 +997,9 @@
     "text": "Und ein bisschen konkreter: Welches Essen?",
     "t": 254
    },
-   "example_new": "Kannst du ein konkretes Beispiel geben?"
+   "example_new": "Kannst du ein konkretes Beispiel geben?",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -991,7 +1015,9 @@
     "t": 257
    },
    "example_new": "Fast Food ist ungesund.",
-   "note": "Gegenteil: gesund"
+   "note": "Gegenteil: gesund",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1006,7 +1032,9 @@
     "text": "Komm, hau auf die Pauke!",
     "t": 261
    },
-   "example_new": "Am Wochenende hauen wir richtig auf die Pauke."
+   "example_new": "Am Wochenende hauen wir richtig auf die Pauke.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1022,7 +1050,9 @@
     "t": 288
    },
    "example_new": "Teilst du das Foto mit mir?",
-   "forms": "teilt – hat geteilt"
+   "forms": "teilt – hat geteilt",
+   "icon": "share",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1038,7 +1068,8 @@
      "lebenslustig",
      "sich keinen Kopf machen",
      "sorgen für"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Beziehungen",
@@ -1051,7 +1082,8 @@
      "untereinander",
      "das Enkelkind",
      "das Gegenüber"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Werte",
@@ -1062,7 +1094,8 @@
      "der Spalt",
      "die Gelegenheit",
      "philosophisch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -1074,7 +1107,8 @@
      "ungesund",
      "auf die Pauke hauen",
      "teilen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

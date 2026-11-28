@@ -540,7 +540,9 @@
     "text": "Und auf dieses Abenteuer nehmen wir euch jetzt mit.",
     "t": 0
    },
-   "example_new": "Die Reise war ein großes Abenteuer."
+   "example_new": "Die Reise war ein großes Abenteuer.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -556,7 +558,9 @@
     "t": 80
    },
    "example_new": "Wir haben den Winter gut überstanden.",
-   "forms": "übersteht – hat überstanden"
+   "forms": "übersteht – hat überstanden",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -572,7 +576,9 @@
     "t": 80
    },
    "example_new": "Auf so ein Risiko lasse ich mich nicht ein.",
-   "forms": "lässt sich ein – hat sich eingelassen"
+   "forms": "lässt sich ein – hat sich eingelassen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -587,7 +593,9 @@
     "text": "Unser erster Eindruck war",
     "t": 80
    },
-   "example_new": "Mein erster Eindruck von Berlin war sehr gut."
+   "example_new": "Mein erster Eindruck von Berlin war sehr gut.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -602,7 +610,9 @@
     "text": "Und wir sind jetzt mittlerweile in New Mexico.",
     "t": 99
    },
-   "example_new": "Mittlerweile spreche ich gut Deutsch."
+   "example_new": "Mittlerweile spreche ich gut Deutsch.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -618,7 +628,9 @@
     "t": 148
    },
    "example_new": "Die Küche ist aufgeräumt.",
-   "note": "aufräumen"
+   "note": "aufräumen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -634,7 +646,9 @@
     "t": 201
    },
    "example_new": "Da habe ich mich wohl vertan.",
-   "forms": "vertut sich – hat sich vertan"
+   "forms": "vertut sich – hat sich vertan",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -649,7 +663,9 @@
     "text": "aber manchmal auch sehr zügig",
     "t": 271
    },
-   "example_new": "Bitte gehen Sie zügig weiter."
+   "example_new": "Bitte gehen Sie zügig weiter.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -665,7 +681,9 @@
     "t": 322
    },
    "example_new": "Die Leiter steht im Keller.",
-   "note": "der Leiter = leader"
+   "note": "der Leiter = leader",
+   "icon": "ladder",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -680,7 +698,9 @@
     "text": "Es ist wirklich klein und ein bisschen beängstigend",
     "t": 322
    },
-   "example_new": "Die Situation war beängstigend."
+   "example_new": "Die Situation war beängstigend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -695,7 +715,9 @@
     "text": "dass hier noch die Klimaanlage ist",
     "t": 339
    },
-   "example_new": "Im Büro läuft die Klimaanlage."
+   "example_new": "Im Büro läuft die Klimaanlage.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -711,7 +733,9 @@
     "t": 339
    },
    "example_new": "Der Tisch wackelt.",
-   "forms": "wackelt – hat gewackelt"
+   "forms": "wackelt – hat gewackelt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -727,7 +751,9 @@
     "t": 339
    },
    "example_new": "Der Stuhl ist unbequem.",
-   "note": "Gegenteil: bequem"
+   "note": "Gegenteil: bequem",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -742,7 +768,9 @@
     "text": "Aber für den Ausblick am Tag nehmen wir es gerne in Kauf.",
     "t": 339
    },
-   "example_new": "Für die Aussicht nehme ich den langen Weg in Kauf."
+   "example_new": "Für die Aussicht nehme ich den langen Weg in Kauf.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -757,7 +785,9 @@
     "text": "Wir sitzen hier auf wenigen Quadratmetern",
     "t": 443
    },
-   "example_new": "Die Wohnung hat 60 Quadratmeter."
+   "example_new": "Die Wohnung hat 60 Quadratmeter.",
+   "icon": "square",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -773,7 +803,9 @@
     "t": 470
    },
    "example_new": "Die Wolken ziehen vorbei.",
-   "forms": "zieht vorbei – ist vorbeigezogen"
+   "forms": "zieht vorbei – ist vorbeigezogen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -789,7 +821,9 @@
     "t": 502
    },
    "example_new": "Wir erkunden die Altstadt.",
-   "forms": "erkundet – hat erkundet"
+   "forms": "erkundet – hat erkundet",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -821,7 +855,9 @@
     "t": 754
    },
    "example_new": "Ich muss das erst mal verarbeiten.",
-   "forms": "verarbeitet – hat verarbeitet"
+   "forms": "verarbeitet – hat verarbeitet",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -886,7 +922,9 @@
     "t": 1053
    },
    "example_new": "Der Wind rüttelt am Fenster.",
-   "forms": "rüttelt – hat gerüttelt"
+   "forms": "rüttelt – hat gerüttelt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -901,7 +939,9 @@
     "text": "wir haben jetzt 12 Stunden Aufenthalt in Chicago",
     "t": 1072
    },
-   "example_new": "Der Zug hat zehn Minuten Aufenthalt."
+   "example_new": "Der Zug hat zehn Minuten Aufenthalt.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -916,7 +956,9 @@
     "text": "Er hat gestern ein kostenloses Upgrade bekommen",
     "t": 1126
    },
-   "example_new": "Der Eintritt ist kostenlos."
+   "example_new": "Der Eintritt ist kostenlos.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -931,7 +973,9 @@
     "text": "Die letzte Etappe unserer Reise hat begonnen.",
     "t": 1389
    },
-   "example_new": "Die erste Etappe geht bis Leipzig."
+   "example_new": "Die erste Etappe geht bis Leipzig.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -947,7 +991,9 @@
     "t": 1389
    },
    "example_new": "Wir haben die Wüste durchquert.",
-   "forms": "durchquert – hat durchquert"
+   "forms": "durchquert – hat durchquert",
+   "icon": "cross",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -983,7 +1029,8 @@
      "durchqueren",
      "vorbeiziehen",
      "in Kauf nehmen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Im Zug",
@@ -996,7 +1043,8 @@
      "unbequem",
      "der Quadratmeter",
      "kostenlos"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Gefühle",
@@ -1005,7 +1053,8 @@
      "verarbeiten",
      "mittlerweile",
      "sich vertun"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kultur und Medien",
@@ -1015,7 +1064,8 @@
      "ködern",
      "ausarten in",
      "Prost!"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

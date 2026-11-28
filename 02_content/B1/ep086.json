@@ -555,7 +555,9 @@
     "text": "wenn du schon mit jemandem vertraut bist",
     "t": 79
    },
-   "example_new": "Ich bin mit dem Thema vertraut."
+   "example_new": "Ich bin mit dem Thema vertraut.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -664,7 +666,9 @@
     "t": 183
    },
    "example_new": "Nimm es mir nicht übel!",
-   "forms": "nimmt übel – hat übel genommen"
+   "forms": "nimmt übel – hat übel genommen",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -743,7 +747,9 @@
     "text": "baut man automatisch irgendwie eine Wand auf",
     "t": 282
    },
-   "example_new": "Mit „Sie“ baut man eine Wand auf."
+   "example_new": "Mit „Sie“ baut man eine Wand auf.",
+   "icon": "wall",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -773,7 +779,9 @@
     "text": "Und ja, das war peinlich.",
     "t": 445
    },
-   "example_new": "Das ist mir total peinlich!"
+   "example_new": "Das ist mir total peinlich!",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -805,7 +813,9 @@
     "t": 346
    },
    "example_new": "Sie ist auf meinen Vorschlag eingegangen.",
-   "forms": "geht ein – ist eingegangen"
+   "forms": "geht ein – ist eingegangen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -835,7 +845,9 @@
     "text": "Wenn man da jetzt schüchtern ist",
     "t": 406
    },
-   "example_new": "Als Kind war ich sehr schüchtern."
+   "example_new": "Als Kind war ich sehr schüchtern.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -850,7 +862,9 @@
     "text": "Das ist jetzt aber unangenehm.",
     "t": 406
    },
-   "example_new": "Die Situation war mir unangenehm."
+   "example_new": "Die Situation war mir unangenehm.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -881,7 +895,9 @@
     "text": "da wird man auf einmal gesiezt, weil dann bist du 18",
     "t": 463
    },
-   "example_new": "In der Oberstufe wählt man Leistungskurse."
+   "example_new": "In der Oberstufe wählt man Leistungskurse.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -913,7 +929,9 @@
     "t": 530
    },
    "example_new": "Alle sozialen Schichten sind betroffen.",
-   "note": "Recycled from chapter 79 (shift)"
+   "note": "Recycled from chapter 79 (shift)",
+   "icon": "social",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -929,7 +947,8 @@
      "die Höflichkeitsform",
      "förmlich",
      "ansprechen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Höflichkeit und Abstand",
@@ -942,7 +961,8 @@
      "der Abstand",
      "eine Wand aufbauen",
      "vertraut sein mit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -952,7 +972,8 @@
      "schüchtern",
      "unangenehm",
      "eingehen auf"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gesellschaft",
@@ -965,7 +986,8 @@
      "die Oberstufe",
      "handhaben",
      "die Schicht"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

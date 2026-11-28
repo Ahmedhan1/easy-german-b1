@@ -798,7 +798,9 @@
     "t": 27
    },
    "example_new": "Münster liegt in Nordrhein-Westfalen.",
-   "forms": "liegt – hat gelegen"
+   "forms": "liegt – hat gelegen",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -814,7 +816,9 @@
     "t": 35
    },
    "example_new": "Morgen mache ich frei.",
-   "note": "frei haben, freinehmen"
+   "note": "frei haben, freinehmen",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -829,7 +833,9 @@
     "text": "Wir sind von außerhalb",
     "t": 54
    },
-   "example_new": "Viele Kunden kommen von außerhalb."
+   "example_new": "Viele Kunden kommen von außerhalb.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -875,7 +881,9 @@
     "text": "ein Einkaufszentrum, das hat einfach alles",
     "t": 78
    },
-   "example_new": "Das Einkaufszentrum hat 100 Geschäfte."
+   "example_new": "Das Einkaufszentrum hat 100 Geschäfte.",
+   "icon": "building-store",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -906,7 +914,9 @@
     "text": "dann kommen wir ja ganz gelegen",
     "t": 90
    },
-   "example_new": "Dein Anruf kommt mir gerade gelegen."
+   "example_new": "Dein Anruf kommt mir gerade gelegen.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -937,7 +947,9 @@
     "text": "Eine Dreiviertelstunde von hier mit dem Zug entfernt.",
     "t": 132
    },
-   "example_new": "Ich warte schon eine Dreiviertelstunde."
+   "example_new": "Ich warte schon eine Dreiviertelstunde.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -953,7 +965,9 @@
     "t": 132
    },
    "example_new": "Das Dorf ist 20 Kilometer entfernt.",
-   "note": "die Entfernung"
+   "note": "die Entfernung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1013,7 +1027,9 @@
     "text": "auf der Suche nach diversen Läden",
     "t": 160
    },
-   "example_new": "Ich bin auf der Suche nach einer Wohnung."
+   "example_new": "Ich bin auf der Suche nach einer Wohnung.",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1044,7 +1060,9 @@
     "t": 235
    },
    "example_new": "Das Café ist richtig gemütlich.",
-   "note": "die Gemütlichkeit (chapter 62)"
+   "note": "die Gemütlichkeit (chapter 62)",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1060,7 +1078,9 @@
     "t": 253
    },
    "example_new": "Ich habe meinen Schirm im Bus liegen lassen.",
-   "forms": "lässt liegen – hat liegen lassen"
+   "forms": "lässt liegen – hat liegen lassen",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1076,7 +1096,9 @@
     "t": 261
    },
    "example_new": "Ich hole dich um acht am Bahnhof ab.",
-   "forms": "holt ab – hat abgeholt"
+   "forms": "holt ab – hat abgeholt",
+   "icon": "pick",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1093,7 +1115,9 @@
    },
    "example_new": "Wir übernachten in einer Jugendherberge.",
    "forms": "übernachtet – hat übernachtet",
-   "note": "die Übernachtung"
+   "note": "die Übernachtung",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1109,7 +1133,9 @@
     "t": 284
    },
    "example_new": "Wir treffen uns am Glühweinstand.",
-   "note": "der Glühwein"
+   "note": "der Glühwein",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1173,7 +1199,9 @@
    },
    "example_new": "Ohne Karte verlaufe ich mich immer.",
    "forms": "verläuft sich – hat sich verlaufen",
-   "note": "mit dem Auto: sich verfahren"
+   "note": "mit dem Auto: sich verfahren",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1188,7 +1216,9 @@
     "text": "Also, wir haben es geschafft!",
     "t": 353
    },
-   "example_new": "Wir haben es geschafft – wir sind da!"
+   "example_new": "Wir haben es geschafft – wir sind da!",
+   "icon": "map-pin",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1204,7 +1234,8 @@
      "sich verlaufen",
      "es schaffen",
      "übernachten"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Schule und Studium",
@@ -1215,7 +1246,8 @@
      "die Vorlesung",
      "das Lehramt",
      "spontan"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen und Weihnachten",
@@ -1226,7 +1258,8 @@
      "abholen",
      "der Glühweinstand",
      "gemütlich"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Sonstiges",
@@ -1240,7 +1273,8 @@
      "verwandt",
      "gläubig",
      "katholisch / evangelisch"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

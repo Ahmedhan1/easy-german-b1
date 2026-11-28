@@ -626,8 +626,8 @@
    },
    "example_new": "Hast du Bargeld dabei?",
    "note": "Recycled from chapter 23; bargeldlos = cashless",
-   "icon": "cash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cash"
   },
   {
    "id": "v02",
@@ -644,8 +644,8 @@
    },
    "example_new": "Kann ich auch bar zahlen?",
    "note": "in bar / mit Karte zahlen",
-   "icon": "cash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cash"
   },
   {
    "id": "v03",
@@ -662,8 +662,8 @@
    },
    "example_new": "Ich gebe zu viel Geld für Kleidung aus.",
    "note": "ausgeben – hat ausgegeben; die Ausgaben = expenses",
-   "icon": "coin-euro",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coin-euro"
   },
   {
    "id": "v04",
@@ -680,8 +680,8 @@
    },
    "example_new": "Er hat großes Misstrauen gegenüber Banken.",
    "note": "misstrauisch (chapter 23)",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v05",
@@ -697,8 +697,8 @@
     "t": 73
    },
    "example_new": "Ich muss meine Steuererklärung ans Finanzamt schicken.",
-   "icon": "tax",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "tax"
   },
   {
    "id": "v06",
@@ -714,8 +714,8 @@
     "t": 82
    },
    "example_new": "Ich habe kein Kleingeld für den Automaten.",
-   "icon": "coins",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "coins"
   },
   {
    "id": "v07",
@@ -731,8 +731,8 @@
     "t": 103
    },
    "example_new": "Das Angebot ist mir suspekt.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v08",
@@ -748,8 +748,8 @@
     "t": 128
    },
    "example_new": "Die Firma führt viele Neuerungen ein.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v09",
@@ -766,8 +766,8 @@
    },
    "example_new": "Ich bin es gewöhnt, früh aufzustehen.",
    "note": "sich gewöhnen an + Akk.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v10",
@@ -800,8 +800,8 @@
    },
    "example_new": "Mein Kopf tut weh.",
    "forms": "tut weh – hat wehgetan",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v12",
@@ -817,8 +817,8 @@
     "t": 152
    },
    "example_new": "Keine Regel ohne Ausnahme.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v13",
@@ -898,8 +898,8 @@
     "t": 259
    },
    "example_new": "Nimm einen Schirm mit, falls es regnet.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v18",
@@ -963,8 +963,8 @@
     "t": 464
    },
    "example_new": "Die Gäste sind überwiegend Touristen.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v22",
@@ -981,8 +981,8 @@
    },
    "example_new": "Die Mieter wehren sich gegen die Erhöhung.",
    "forms": "wehrt sich – hat sich gewehrt",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v23",
@@ -1032,8 +1032,8 @@
    },
    "example_new": "Die Werbung ist total nervig.",
    "note": "nerven = to annoy",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v26",
@@ -1051,8 +1051,8 @@
    "example_new": "Die Gäste beschweren sich über das Essen.",
    "forms": "beschwert sich – hat sich beschwert",
    "note": "die Beschwerde",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v27",
@@ -1069,8 +1069,8 @@
    },
    "example_new": "Mein Portemonnaie ist leer.",
    "note": "also: der Geldbeutel, die Geldbörse",
-   "icon": "wallet",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wallet"
   },
   {
    "id": "v28",
@@ -1086,8 +1086,8 @@
     "t": 674
    },
    "example_new": "Am Sonntag gehe ich auf den Flohmarkt.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   }
  ],
  "vocab_map": {

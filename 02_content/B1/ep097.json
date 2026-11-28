@@ -813,7 +813,9 @@
     "text": "Was magst du an deinem Beruf?",
     "t": 18
    },
-   "example_new": "Was sind Sie von Beruf?"
+   "example_new": "Was sind Sie von Beruf?",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -829,7 +831,9 @@
     "t": 40
    },
    "example_new": "Mein Job ist sehr abwechslungsreich.",
-   "note": "Recycled from chapter 89"
+   "note": "Recycled from chapter 89",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -844,7 +848,9 @@
     "text": "weil er sehr flexibel ist",
     "t": 47
    },
-   "example_new": "Ich habe flexible Arbeitszeiten."
+   "example_new": "Ich habe flexible Arbeitszeiten.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -859,7 +865,9 @@
     "text": "Ich bin Gesangspädagogin.",
     "t": 73
    },
-   "example_new": "Die Gesangspädagogin übt mit dem Chor."
+   "example_new": "Die Gesangspädagogin übt mit dem Chor.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -874,7 +882,9 @@
     "text": "Wir waren im Außenhandel.",
     "t": 74
    },
-   "example_new": "Er hat 30 Jahre im Außenhandel gearbeitet."
+   "example_new": "Er hat 30 Jahre im Außenhandel gearbeitet.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -890,7 +900,9 @@
     "t": 87
    },
    "example_new": "Das Rentenalter liegt bei 67.",
-   "note": "die Rente, der Rentner"
+   "note": "die Rente, der Rentner",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -906,7 +918,9 @@
     "t": 105
    },
    "example_new": "Musik ist meine Leidenschaft.",
-   "note": "leidenschaftlich (chapter 62)"
+   "note": "leidenschaftlich (chapter 62)",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -921,7 +935,9 @@
     "text": "Und was machst du in deinem Berufsalltag?",
     "t": 118
    },
-   "example_new": "Mein Berufsalltag ist sehr stressig."
+   "example_new": "Mein Berufsalltag ist sehr stressig.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -936,7 +952,9 @@
     "text": "Also zurzeit bin ich in Elternzeit",
     "t": 122
    },
-   "example_new": "Er nimmt sechs Monate Elternzeit."
+   "example_new": "Er nimmt sechs Monate Elternzeit.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -952,7 +970,9 @@
     "t": 122
    },
    "example_new": "Sie hat redaktionelle Erfahrung.",
-   "note": "die Redaktion"
+   "note": "die Redaktion",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -968,7 +988,9 @@
     "t": 132
    },
    "example_new": "Sie wandelt Ideen in Bilder um.",
-   "forms": "wandelt um – hat umgewandelt"
+   "forms": "wandelt um – hat umgewandelt",
+   "icon": "transform",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -983,7 +1005,9 @@
     "text": "den richtigen Mix aus Herausforderung und entspanntem Arbeiten",
     "t": 174
    },
-   "example_new": "Der neue Job ist eine Herausforderung."
+   "example_new": "Der neue Job ist eine Herausforderung.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -1000,7 +1024,9 @@
    },
    "example_new": "Ich genieße meine Freizeit.",
    "forms": "genießt – hat genossen",
-   "note": "Recycled from chapter 73"
+   "note": "Recycled from chapter 73",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -1016,7 +1042,9 @@
     "t": 216
    },
    "example_new": "Der Zahnarzt muss bohren.",
-   "forms": "bohrt – hat gebohrt"
+   "forms": "bohrt – hat gebohrt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -1031,7 +1059,9 @@
     "text": "Obwohl man die ganze Zeit monotone Arbeit macht",
     "t": 235
    },
-   "example_new": "Die Arbeit am Fließband ist monoton."
+   "example_new": "Die Arbeit am Fließband ist monoton.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -1047,7 +1077,9 @@
     "t": 266
    },
    "example_new": "Die Dolmetscherin übersetzt im Gericht.",
-   "note": "der Dolmetscher; dolmetschen"
+   "note": "der Dolmetscher; dolmetschen",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1063,7 +1095,9 @@
     "t": 266
    },
    "example_new": "Der Fall kommt vor Gericht.",
-   "note": "zwei Bedeutungen!"
+   "note": "zwei Bedeutungen!",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1079,7 +1113,9 @@
     "t": 284
    },
    "example_new": "Das Internet ist eine tolle Erfindung.",
-   "note": "erfinden"
+   "note": "erfinden",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1094,7 +1130,9 @@
     "text": "dass man das Kundenverhalten untersuchen und verstehen kann",
     "t": 308
    },
-   "example_new": "Wir analysieren das Kundenverhalten."
+   "example_new": "Wir analysieren das Kundenverhalten.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1110,7 +1148,9 @@
     "t": 353
    },
    "example_new": "Sie strebt eine Karriere als Ärztin an.",
-   "forms": "strebt an – hat angestrebt"
+   "forms": "strebt an – hat angestrebt",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1125,7 +1165,9 @@
     "text": "Da verfrachtest du quasi die ganze Luftfracht an den Flughäfen.",
     "t": 360
    },
-   "example_new": "Die Luftfracht ist teuer."
+   "example_new": "Die Luftfracht ist teuer.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1140,7 +1182,9 @@
     "text": "und Kindern Handarbeit beibringe",
     "t": 403
    },
-   "example_new": "In der Schule hatten wir Handarbeit."
+   "example_new": "In der Schule hatten wir Handarbeit.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1155,7 +1199,9 @@
     "text": "Häkeln, stricken, nähen.",
     "t": 410
    },
-   "example_new": "Meine Oma strickt Socken."
+   "example_new": "Meine Oma strickt Socken.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1170,7 +1216,9 @@
     "text": "die dann eher technisch affin sind",
     "t": 418
    },
-   "example_new": "Die junge Generation ist technisch affin."
+   "example_new": "Die junge Generation ist technisch affin.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1186,7 +1234,9 @@
     "t": 457
    },
    "example_new": "Mein Zahn tut weh.",
-   "forms": "tut weh – hat wehgetan"
+   "forms": "tut weh – hat wehgetan",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1202,7 +1252,9 @@
     "t": 473
    },
    "example_new": "Ich arbeite heute die Spätschicht.",
-   "note": "Recycled from chapter 79"
+   "note": "Recycled from chapter 79",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1218,7 +1270,9 @@
     "t": 509
    },
    "example_new": "Er arbeitet als Erzieher im Kindergarten.",
-   "note": "die Erziehung"
+   "note": "die Erziehung",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1234,7 +1288,9 @@
     "t": 517
    },
    "example_new": "Welche Werte sind dir wichtig?",
-   "note": "Sg.: der Wert"
+   "note": "Sg.: der Wert",
+   "icon": "mood-happy",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1249,7 +1305,8 @@
      "der Erzieher",
      "bohren",
      "das Gericht"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Arbeit",
@@ -1267,7 +1324,8 @@
      "anstreben",
      "die Luftfracht",
      "die Schicht"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Gefühle und Werte",
@@ -1277,7 +1335,8 @@
      "die Werte",
      "technisch affin",
      "wehtun"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Kreativität und Freizeit",
@@ -1286,7 +1345,8 @@
      "die Erfindung",
      "die Handarbeit",
      "häkeln / stricken / nähen"
-    ]
+    ],
+    "icon": "palette"
    }
   ]
  },

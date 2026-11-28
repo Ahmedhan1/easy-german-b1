@@ -719,7 +719,9 @@
     "text": "Selten.",
     "t": 35
    },
-   "example_new": "Ich fahre selten mit dem Auto."
+   "example_new": "Ich fahre selten mit dem Auto.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -783,7 +785,9 @@
     "t": 46
    },
    "example_new": "Er ist immer sehr höflich.",
-   "note": "Gegenteil: unhöflich"
+   "note": "Gegenteil: unhöflich",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -798,7 +802,9 @@
     "text": "ich habe mich über die Mode unterhalten",
     "t": 102
    },
-   "example_new": "Sie interessiert sich für Mode."
+   "example_new": "Sie interessiert sich für Mode.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -813,7 +819,9 @@
     "text": "dass die Frauen heutzutage immer viel zu billig rumlaufen",
     "t": 108
    },
-   "example_new": "Heutzutage hat jeder ein Handy."
+   "example_new": "Heutzutage hat jeder ein Handy.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -830,7 +838,9 @@
    },
    "example_new": "Ich schmiere mir ein Brot.",
    "forms": "schmiert – hat geschmiert",
-   "note": "ein Brot schmieren"
+   "note": "ein Brot schmieren",
+   "icon": "bread",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -845,7 +855,9 @@
     "text": "auf den weißen Teppich",
     "t": 112
    },
-   "example_new": "Der Teppich ist ganz neu."
+   "example_new": "Der Teppich ist ganz neu.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -862,7 +874,9 @@
    },
    "example_new": "Meine Geschwister streiten sich oft.",
    "forms": "streitet sich – hat sich gestritten",
-   "note": "der Streit"
+   "note": "der Streit",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -878,7 +892,9 @@
     "t": 158
    },
    "example_new": "Geschwisterliebe ist nicht immer einfach.",
-   "note": "die Geschwister"
+   "note": "die Geschwister",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -894,7 +910,9 @@
     "t": 160
    },
    "example_new": "Bist du sauer auf mich?",
-   "note": "sauer auf + Akk."
+   "note": "sauer auf + Akk.",
+   "icon": "mood-angry",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -942,7 +960,9 @@
     "t": 196
    },
    "example_new": "Ich kann ihn nicht leiden.",
-   "note": "Standard: nicht leiden können"
+   "note": "Standard: nicht leiden können",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -957,7 +977,9 @@
     "text": "im Straßenverkehr",
     "t": 196
    },
-   "example_new": "Im Straßenverkehr muss man aufpassen."
+   "example_new": "Im Straßenverkehr muss man aufpassen.",
+   "icon": "road",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -973,7 +995,9 @@
     "t": 196
    },
    "example_new": "Fast hätte mich ein Auto umgefahren.",
-   "forms": "fährt um – hat umgefahren"
+   "forms": "fährt um – hat umgefahren",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -988,7 +1012,9 @@
     "text": "und dann fährt er doch genau vor der Nase weg",
     "t": 219
    },
-   "example_new": "Der Bus ist mir vor der Nase weggefahren."
+   "example_new": "Der Bus ist mir vor der Nase weggefahren.",
+   "icon": "mood-neutral",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1004,7 +1030,9 @@
     "t": 229
    },
    "example_new": "Heute läuft alles schief!",
-   "forms": "läuft schief – ist schiefgelaufen"
+   "forms": "läuft schief – ist schiefgelaufen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1133,7 +1161,8 @@
      "der Trottel",
      "der Dummkopf",
      "Scheiße!"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sprache",
@@ -1147,7 +1176,8 @@
      "sich anhören",
      "sich einbürgern",
      "ausgeprägt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle und Beziehungen",
@@ -1157,7 +1187,8 @@
      "die Geschwisterliebe",
      "sauer sein",
      "nicht leiden können"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Alltagssituationen",
@@ -1171,7 +1202,8 @@
      "umfahren",
      "vor der Nase wegfahren",
      "schieflaufen"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

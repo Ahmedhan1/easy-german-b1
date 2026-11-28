@@ -677,7 +677,9 @@
     "t": 0
    },
    "example_new": "Das ist eine gute Gelegenheit.",
-   "note": "Recycled from chapter 73"
+   "note": "Recycled from chapter 73",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -692,7 +694,9 @@
     "text": "Und rückwirkend: Was sagt uns das über die deutsche Kultur?",
     "t": 0
    },
-   "example_new": "Das Gesetz gilt rückwirkend."
+   "example_new": "Das Gesetz gilt rückwirkend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -722,7 +726,9 @@
     "text": "Ist das die Hauptmotivation?",
     "t": 49
    },
-   "example_new": "Meine Hauptmotivation ist meine Familie."
+   "example_new": "Meine Hauptmotivation ist meine Familie.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -737,7 +743,9 @@
     "text": "Aber Kanada ist bis jetzt so mein Favorit.",
     "t": 63
    },
-   "example_new": "Welches Land ist dein Favorit?"
+   "example_new": "Welches Land ist dein Favorit?",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -752,7 +760,9 @@
     "text": "die Lebenseinstellung der Menschen dort",
     "t": 101
    },
-   "example_new": "Sie hat eine positive Lebenseinstellung."
+   "example_new": "Sie hat eine positive Lebenseinstellung.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -767,7 +777,9 @@
     "text": "als Au-pair-Mädchen",
     "t": 117
    },
-   "example_new": "Sie war ein Jahr Au-pair in Irland."
+   "example_new": "Sie war ein Jahr Au-pair in Irland.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -798,7 +810,9 @@
     "t": 150
    },
    "example_new": "Deutschland importiert viel Obst.",
-   "forms": "importiert – hat importiert"
+   "forms": "importiert – hat importiert",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -813,7 +827,9 @@
     "text": "so von der Kultur, von der Lebensart",
     "t": 150
    },
-   "example_new": "Mir gefällt die italienische Lebensart."
+   "example_new": "Mir gefällt die italienische Lebensart.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -829,7 +845,9 @@
     "t": 160
    },
    "example_new": "Er kann gut mit Kindern umgehen.",
-   "forms": "geht um – ist umgegangen"
+   "forms": "geht um – ist umgegangen",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -875,7 +893,9 @@
     "text": "ohne dass jetzt irgendeiner Buch geführt hat, wer was bezahlt hat",
     "t": 186
    },
-   "example_new": "Sie führt Buch über ihre Ausgaben."
+   "example_new": "Sie führt Buch über ihre Ausgaben.",
+   "icon": "book",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -922,7 +942,9 @@
     "t": 235
    },
    "example_new": "Bleib zu Hause, sonst steckst du alle an.",
-   "forms": "steckt an – hat angesteckt"
+   "forms": "steckt an – hat angesteckt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -937,7 +959,9 @@
     "text": "weil man hier schon immer den Druck hat",
     "t": 268
    },
-   "example_new": "Bei der Arbeit habe ich viel Druck."
+   "example_new": "Bei der Arbeit habe ich viel Druck.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -952,7 +976,9 @@
     "text": "die Streiterei an der Wursttheke",
     "t": 330
    },
-   "example_new": "An der Wursttheke gibt es eine Schlange."
+   "example_new": "An der Wursttheke gibt es eine Schlange.",
+   "icon": "meat",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -983,7 +1009,9 @@
     "text": "Mein Ursprung kommt aus dem Iran",
     "t": 384
    },
-   "example_new": "Der Ursprung des Wortes ist Latein."
+   "example_new": "Der Ursprung des Wortes ist Latein.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -998,7 +1026,9 @@
     "text": "Das Eisbrechen, irgendwie.",
     "t": 411
    },
-   "example_new": "Ein Witz kann das Eis brechen."
+   "example_new": "Ein Witz kann das Eis brechen.",
+   "icon": "ice-cream",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1031,7 +1061,9 @@
    },
    "example_new": "Sie trauert um ihren Vater.",
    "forms": "trauert – hat getrauert",
-   "note": "die Trauer"
+   "note": "die Trauer",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1047,7 +1079,9 @@
     "t": 432
    },
    "example_new": "Er hat die Wahrheit verschwiegen.",
-   "forms": "verschweigt – hat verschwiegen"
+   "forms": "verschweigt – hat verschwiegen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1109,7 +1143,8 @@
      "aufgeschlossen",
      "abgeschottet",
      "ausgeprägt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kultur und Reisen",
@@ -1122,7 +1157,8 @@
      "importieren",
      "der Ursprung",
      "die Wursttheke"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Redewendungen und Ausdrücke",
@@ -1133,7 +1169,8 @@
      "einen ausgeben",
      "im Zweifel",
      "am ehesten"
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Beziehungen und Gefühle",
@@ -1145,7 +1182,8 @@
      "verschweigen",
      "die Gelegenheit",
      "rückwirkend"
-    ]
+    ],
+    "icon": "mood-happy"
    }
   ]
  },

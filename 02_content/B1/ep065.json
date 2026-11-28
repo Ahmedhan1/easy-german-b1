@@ -752,7 +752,9 @@
    },
    "example_new": "Ich bedanke mich bei Ihnen für die Hilfe.",
    "forms": "bedankt sich – hat sich bedankt",
-   "note": "für + Akk."
+   "note": "für + Akk.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -768,7 +770,9 @@
     "t": 9
    },
    "example_new": "Darf ich Sie um Hilfe bitten?",
-   "forms": "bittet – hat gebeten"
+   "forms": "bittet – hat gebeten",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -785,7 +789,9 @@
    },
    "example_new": "Wir stimmen über den Plan ab.",
    "forms": "stimmt ab – hat abgestimmt",
-   "note": "die Abstimmung"
+   "note": "die Abstimmung",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -800,7 +806,9 @@
     "text": "weil ich so einen Wettbewerb gewinnen wollte",
     "t": 9
    },
-   "example_new": "Sie hat den Wettbewerb gewonnen."
+   "example_new": "Sie hat den Wettbewerb gewonnen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -816,7 +824,9 @@
     "t": 27
    },
    "example_new": "Was hast du am Wochenende vor?",
-   "forms": "hat vor – hat vorgehabt"
+   "forms": "hat vor – hat vorgehabt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -832,7 +842,9 @@
     "t": 46
    },
    "example_new": "Wir bauen das Zelt auf.",
-   "forms": "baut auf – hat aufgebaut"
+   "forms": "baut auf – hat aufgebaut",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -848,7 +860,9 @@
     "t": 49
    },
    "example_new": "Er ist handwerklich sehr geschickt.",
-   "note": "das Handwerk"
+   "note": "das Handwerk",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -864,7 +878,9 @@
     "t": 49
    },
    "example_new": "Ich bin völlig unbegabt im Zeichnen.",
-   "note": "Gegenteil: begabt"
+   "note": "Gegenteil: begabt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -881,7 +897,9 @@
    },
    "example_new": "Wir ziehen nächsten Monat um.",
    "forms": "zieht um – ist umgezogen",
-   "note": "der Umzug"
+   "note": "der Umzug",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -897,7 +915,9 @@
     "t": 59
    },
    "example_new": "Nach der Trennung war sie traurig.",
-   "note": "sich trennen"
+   "note": "sich trennen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -913,7 +933,9 @@
     "t": 59
    },
    "example_new": "Aufgrund des Wetters fällt das Spiel aus.",
-   "note": "formell; = wegen"
+   "note": "formell; = wegen",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -928,7 +950,9 @@
     "text": "Ich stehe im Schaufenster.",
     "t": 68
    },
-   "example_new": "Im Schaufenster liegen schöne Schuhe."
+   "example_new": "Im Schaufenster liegen schöne Schuhe.",
+   "icon": "window",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -945,7 +969,9 @@
    },
    "example_new": "Wir dekorieren den Tisch mit Blumen.",
    "forms": "dekoriert – hat dekoriert",
-   "note": "die Dekoration"
+   "note": "die Dekoration",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -960,7 +986,9 @@
     "text": "die hatten wir beim Jubiläum drin",
     "t": 84
    },
-   "example_new": "Die Firma feiert ihr 50-jähriges Jubiläum."
+   "example_new": "Die Firma feiert ihr 50-jähriges Jubiläum.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -976,7 +1004,9 @@
     "t": 97
    },
    "example_new": "Die Filialleitung ist heute nicht da.",
-   "note": "die Filiale"
+   "note": "die Filiale",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -993,7 +1023,9 @@
    },
    "example_new": "Sie wurde zur Chefin befördert.",
    "forms": "befördert – hat befördert",
-   "note": "die Beförderung"
+   "note": "die Beförderung",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1008,7 +1040,9 @@
     "text": "Ist herrlich.",
     "t": 120
    },
-   "example_new": "Das Wetter ist heute herrlich!"
+   "example_new": "Das Wetter ist heute herrlich!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1023,7 +1057,9 @@
     "text": "Und ich lasse es mir einfach gut gehen, ne?",
     "t": 127
    },
-   "example_new": "Im Urlaub lassen wir es uns gut gehen."
+   "example_new": "Im Urlaub lassen wir es uns gut gehen.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1039,7 +1075,9 @@
     "t": 135
    },
    "example_new": "Er ist hauptberuflich Lehrer.",
-   "note": "Gegenteil: nebenberuflich"
+   "note": "Gegenteil: nebenberuflich",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1069,7 +1107,9 @@
     "text": "Die Männer wollen meistens in die freie Wirtschaft",
     "t": 164
    },
-   "example_new": "In der freien Wirtschaft verdient man mehr."
+   "example_new": "In der freien Wirtschaft verdient man mehr.",
+   "icon": "briefcase",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1115,7 +1155,9 @@
     "text": "Sie war erschwinglich.",
     "t": 272
    },
-   "example_new": "Die Wohnungen hier sind noch erschwinglich."
+   "example_new": "Die Wohnungen hier sind noch erschwinglich.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1131,7 +1173,9 @@
     "t": 277
    },
    "example_new": "Das alte Buch fällt auseinander.",
-   "forms": "fällt auseinander – ist auseinandergefallen"
+   "forms": "fällt auseinander – ist auseinandergefallen",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1147,7 +1191,9 @@
     "t": 288
    },
    "example_new": "Kannst du mir helfen, das Regal zusammenzubauen?",
-   "forms": "baut zusammen – hat zusammengebaut"
+   "forms": "baut zusammen – hat zusammengebaut",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1162,7 +1208,9 @@
     "text": "Da fehlen mir im Moment noch die finanziellen Mittel.",
     "t": 293
    },
-   "example_new": "Für die Reise fehlen mir die finanziellen Mittel."
+   "example_new": "Für die Reise fehlen mir die finanziellen Mittel.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1194,7 +1242,8 @@
      "bitten um",
      "abstimmen",
      "der Wettbewerb"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Wohnen und Umzug",
@@ -1209,7 +1258,8 @@
      "finanzielle Mittel",
      "handwerklich",
      "unbegabt"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Arbeit",
@@ -1221,7 +1271,8 @@
      "befördern",
      "hauptberuflich",
      "freie Wirtschaft"
-    ]
+    ],
+    "icon": "briefcase"
    },
    {
     "label": "Studium",
@@ -1230,7 +1281,8 @@
      "angehend",
      "beibringen",
      "die Ausbildung"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

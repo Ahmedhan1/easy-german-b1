@@ -559,7 +559,9 @@
     "t": 82
    },
    "example_new": "Die Suppe schmeckt mir sehr gut.",
-   "forms": "schmeckt – hat geschmeckt"
+   "forms": "schmeckt – hat geschmeckt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -575,7 +577,9 @@
     "t": 96
    },
    "example_new": "Folgen Sie den Schildern.",
-   "forms": "folgt – ist gefolgt"
+   "forms": "folgt – ist gefolgt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -590,7 +594,9 @@
     "text": "Möchten Sie einen Aperitif?",
     "t": 104
    },
-   "example_new": "Als Aperitif nehme ich einen Sekt."
+   "example_new": "Als Aperitif nehme ich einen Sekt.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -606,7 +612,9 @@
     "t": 112
    },
    "example_new": "Könnte ich bitte die Speisekarte haben?",
-   "note": "Achtung: das Menü = set meal"
+   "note": "Achtung: das Menü = set meal",
+   "icon": "menu-2",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -622,7 +630,9 @@
     "t": 115
    },
    "example_new": "Ich bevorzuge Tee.",
-   "forms": "bevorzugt – hat bevorzugt"
+   "forms": "bevorzugt – hat bevorzugt",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -637,7 +647,9 @@
     "text": "Bevorzugen Sie einen trockenen oder lieblichen Wein?",
     "t": 126
    },
-   "example_new": "Ich mag lieber trockenen Wein."
+   "example_new": "Ich mag lieber trockenen Wein.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -669,7 +681,9 @@
     "t": 140
    },
    "example_new": "Wir möchten die Rechnung teilen.",
-   "note": "auch: getrennt zahlen"
+   "note": "auch: getrennt zahlen",
+   "icon": "receipt",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -684,7 +698,9 @@
     "text": "Das Besteck fehlt.",
     "t": 152
    },
-   "example_new": "Das Besteck liegt neben dem Teller."
+   "example_new": "Das Besteck liegt neben dem Teller.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -700,7 +716,9 @@
     "t": 160
    },
    "example_new": "Kann ich bitte noch eine Gabel haben?",
-   "note": "der Löffel = spoon"
+   "note": "der Löffel = spoon",
+   "icon": "tools-kitchen",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -715,7 +733,9 @@
     "text": "Das Geschirr ist dreckig.",
     "t": 163
    },
-   "example_new": "Ich spüle das Geschirr."
+   "example_new": "Ich spüle das Geschirr.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -730,7 +750,9 @@
     "text": "Wir haben keine Stoffservietten.",
     "t": 169
    },
-   "example_new": "Könnten Sie mir eine Serviette bringen?"
+   "example_new": "Könnten Sie mir eine Serviette bringen?",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -746,7 +768,9 @@
     "t": 179
    },
    "example_new": "Das Dreigangmenü kostet 35 Euro.",
-   "note": "der Gang = course"
+   "note": "der Gang = course",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -777,7 +801,9 @@
     "t": 216
    },
    "example_new": "Als Vorspeise nehme ich eine Suppe.",
-   "note": "die Hauptspeise, die Nachspeise"
+   "note": "die Hauptspeise, die Nachspeise",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -793,7 +819,9 @@
     "t": 223
    },
    "example_new": "Das Steak bitte halb durch.",
-   "note": "auch: englisch = rare"
+   "note": "auch: englisch = rare",
+   "icon": "clock-hour-6",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -808,7 +836,9 @@
     "text": "Zum Hauptgang servieren wir Gemüse.",
     "t": 232
    },
-   "example_new": "Was gibt es zum Hauptgang?"
+   "example_new": "Was gibt es zum Hauptgang?",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -823,7 +853,9 @@
     "text": "Wie wär's mit einem Sekt?",
     "t": 243
    },
-   "example_new": "Zum Geburtstag trinken wir Sekt."
+   "example_new": "Zum Geburtstag trinken wir Sekt.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -839,7 +871,9 @@
     "t": 253
    },
    "example_new": "Ich trinke Wasser ohne Kohlensäure.",
-   "note": "still / sprudelnd"
+   "note": "still / sprudelnd",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -854,7 +888,9 @@
     "text": "Dieser Rotwein ist ein guter Jahrgang.",
     "t": 257
    },
-   "example_new": "Wir sind derselbe Jahrgang."
+   "example_new": "Wir sind derselbe Jahrgang.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -868,7 +904,8 @@
      "benötigen",
      "das Erdgeschoss",
      "das Doppelzimmer"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Restaurant",
@@ -890,7 +927,8 @@
      "der Sekt",
      "die Kohlensäure",
      "der Jahrgang"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Bezahlen",
@@ -898,7 +936,8 @@
      "akzeptieren",
      "Rechnung teilen",
      "das Wechselgeld"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

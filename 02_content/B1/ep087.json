@@ -638,7 +638,9 @@
     "t": 22
    },
    "example_new": "Zählen Sie drei Beispiele auf.",
-   "forms": "zählt auf – hat aufgezählt"
+   "forms": "zählt auf – hat aufgezählt",
+   "icon": "list",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -685,7 +687,9 @@
     "text": "Wie lernen Menschen eine Fremdsprache?",
     "t": 56
    },
-   "example_new": "Englisch ist meine erste Fremdsprache."
+   "example_new": "Englisch ist meine erste Fremdsprache.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -717,7 +721,9 @@
     "text": "Dann kann man die Umgangssprache lernen.",
     "t": 119
    },
-   "example_new": "Im Kurs lernen wir keine Umgangssprache."
+   "example_new": "Im Kurs lernen wir keine Umgangssprache.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -732,7 +738,9 @@
     "text": "so viele Wörter auswendig lernen, wie man kann",
     "t": 119
    },
-   "example_new": "Ich lerne das Gedicht auswendig."
+   "example_new": "Ich lerne das Gedicht auswendig.",
+   "icon": "school",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -795,7 +803,9 @@
     "text": "und einfach dort mit den Leuten in Kontakt tritt",
     "t": 171
    },
-   "example_new": "Bitte treten Sie mit uns in Kontakt."
+   "example_new": "Bitte treten Sie mit uns in Kontakt.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -810,7 +820,9 @@
     "text": "als wenn man sich zu Hause mit dem Vokabelheft hinsetzt",
     "t": 171
    },
-   "example_new": "Ich schreibe neue Wörter in mein Vokabelheft."
+   "example_new": "Ich schreibe neue Wörter in mein Vokabelheft.",
+   "icon": "vocabulary",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -970,7 +982,9 @@
     "text": "im Laufe der Zeit die Sprache benutzt",
     "t": 351
    },
-   "example_new": "Im Laufe der Zeit wird es leichter."
+   "example_new": "Im Laufe der Zeit wird es leichter.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1063,7 +1077,8 @@
      "übersetzen",
      "die Struktur",
      "die Arabistik"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
@@ -1080,7 +1095,8 @@
      "erwerben",
      "selbstständig",
      "die Privatlehrerin"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -1089,7 +1105,8 @@
      "in Kontakt treten mit",
      "losreden",
      "quatschen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1099,7 +1116,8 @@
      "vermuten",
      "begeistern",
      "im Laufe der Zeit"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

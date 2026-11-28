@@ -419,7 +419,9 @@
     "t": 0
    },
    "example_new": "Lern die Verkehrszeichen für den Führerschein!",
-   "note": "auch: das Straßenschild"
+   "note": "auch: das Straßenschild",
+   "icon": "road",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -434,7 +436,9 @@
     "text": "Über dieser Ampel sehen wir zwei Schilder.",
     "t": 15
    },
-   "example_new": "Die Ampel ist rot."
+   "example_new": "Die Ampel ist rot.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -450,7 +454,9 @@
     "t": 15
    },
    "example_new": "Wer hat hier Vorfahrt?",
-   "note": "Vorfahrt achten / gewähren"
+   "note": "Vorfahrt achten / gewähren",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -465,7 +471,9 @@
     "text": "das blaue Zeichen mit dem weißen Pfeil",
     "t": 43
    },
-   "example_new": "Folgen Sie dem Pfeil."
+   "example_new": "Folgen Sie dem Pfeil.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -511,7 +519,9 @@
     "text": "heißt „Einfahrt verboten“",
     "t": 77
    },
-   "example_new": "Hier ist Einfahrt verboten."
+   "example_new": "Hier ist Einfahrt verboten.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -527,7 +537,9 @@
     "t": 113
    },
    "example_new": "Im Halteverbot darf man nicht einmal kurz halten.",
-   "note": "das Parkverbot = no parking"
+   "note": "das Parkverbot = no parking",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -559,7 +571,9 @@
     "t": 113
    },
    "example_new": "Fahrräder gehören nicht auf den Bürgersteig.",
-   "note": "auch: der Gehweg"
+   "note": "auch: der Gehweg",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -605,7 +619,9 @@
     "text": "allerdings nur mit Parkschein oder Bewohnerausweis",
     "t": 173
    },
-   "example_new": "Hast du einen Parkschein gezogen?"
+   "example_new": "Hast du einen Parkschein gezogen?",
+   "icon": "parking",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -621,7 +637,9 @@
     "t": 173
    },
    "example_new": "Mit dem Bewohnerausweis darf ich vor dem Haus parken.",
-   "note": "auch: der Anwohnerparkausweis"
+   "note": "auch: der Anwohnerparkausweis",
+   "icon": "parking",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -637,7 +655,9 @@
     "t": 197
    },
    "example_new": "Ich hole schnell was im Späti.",
-   "note": "= der Spätkauf"
+   "note": "= der Spätkauf",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -652,7 +672,9 @@
     "text": "Endlich ein Schild, auf dem auch steht, was es heißt: Einbahnstraße.",
     "t": 232
    },
-   "example_new": "Das ist eine Einbahnstraße!"
+   "example_new": "Das ist eine Einbahnstraße!",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -667,7 +689,9 @@
     "text": "Das Schild mit dem Ausrufezeichen",
     "t": 259
    },
-   "example_new": "Am Ende steht ein Ausrufezeichen."
+   "example_new": "Am Ende steht ein Ausrufezeichen.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -714,7 +738,9 @@
     "text": "Das nennt sich Kopfsteinpflaster.",
     "t": 303
    },
-   "example_new": "Auf Kopfsteinpflaster fährt man schlecht Fahrrad."
+   "example_new": "Auf Kopfsteinpflaster fährt man schlecht Fahrrad.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -730,7 +756,9 @@
     "t": 335
    },
    "example_new": "Wo kann ich alte Batterien entsorgen?",
-   "forms": "entsorgt – hat entsorgt"
+   "forms": "entsorgt – hat entsorgt",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -745,7 +773,9 @@
     "text": "In Wohngegenden in Deutschland gibt es oft Tempo-30-Zonen.",
     "t": 345
    },
-   "example_new": "Wir wohnen in einer ruhigen Wohngegend."
+   "example_new": "Wir wohnen in einer ruhigen Wohngegend.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -761,7 +791,9 @@
     "t": 345
    },
    "example_new": "Die Nachbarn machen viel Krach.",
-   "note": "der Krach = der Lärm"
+   "note": "der Krach = der Lärm",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -776,7 +808,9 @@
     "text": "dann ist es meistens ein Anwohnerparkplatz",
     "t": 367
    },
-   "example_new": "Das ist ein Anwohnerparkplatz."
+   "example_new": "Das ist ein Anwohnerparkplatz.",
+   "icon": "parking",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -823,7 +857,9 @@
     "text": "Und dann habe ich mit Ach und Krach und mit Lärm zurückgesetzt",
     "t": 422
    },
-   "example_new": "Er hat die Prüfung mit Ach und Krach bestanden."
+   "example_new": "Er hat die Prüfung mit Ach und Krach bestanden.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -856,7 +892,8 @@
      "das Halteverbot",
      "die Einbahnstraße",
      "das Ausrufezeichen"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Fahren und Parken",
@@ -869,7 +906,8 @@
      "der Anwohnerparkplatz",
      "übersehen",
      "stecken bleiben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Straße und Stadt",
@@ -880,7 +918,8 @@
      "der Späti",
      "entsorgen",
      "Krach machen"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Regeln und Erlebnisse",
@@ -891,7 +930,8 @@
      "stolpern",
      "mit Ach und Krach",
      "sich kaputtlachen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

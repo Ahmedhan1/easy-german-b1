@@ -1150,8 +1150,8 @@
     "t": 8
    },
    "example_new": "Wie geht's? – Ich kann nicht klagen.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v02",
@@ -1167,8 +1167,8 @@
     "t": 10
    },
    "example_new": "Mir geht's bestens.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v03",
@@ -1184,8 +1184,8 @@
     "t": 35
    },
    "example_new": "Hallöchen, wie geht's?",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v04",
@@ -1201,8 +1201,8 @@
     "t": 43
    },
    "example_new": "Suchen Sie etwas Bestimmtes?",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v05",
@@ -1218,8 +1218,8 @@
     "t": 50
    },
    "example_new": "Meine Eltern sind zu Besuch.",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v06",
@@ -1236,8 +1236,8 @@
    },
    "example_new": "Die Suppe schmeckt sehr gut.",
    "forms": "schmeckt – hat geschmeckt",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v07",
@@ -1253,8 +1253,8 @@
     "t": 76
    },
    "example_new": "Was gibt's Neues? – Das Übliche.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v08",
@@ -1270,8 +1270,8 @@
     "t": 76
    },
    "example_new": "Sie schreibt im Juni ihr Examen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -1287,8 +1287,8 @@
     "t": 86
    },
    "example_new": "Wir machen eine Wanderreise in den Alpen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v10",
@@ -1304,8 +1304,8 @@
     "t": 108
    },
    "example_new": "Der Nationalpark Harz ist sehr schön.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v11",
@@ -1322,8 +1322,8 @@
    },
    "example_new": "Die Taufe ist am Sonntag in der Kirche.",
    "note": "taufen; getauft werden",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v12",
@@ -1339,8 +1339,8 @@
     "t": 138
    },
    "example_new": "Meine Schwiegermutter kocht sehr gut.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v13",
@@ -1358,8 +1358,8 @@
    "example_new": "Am Samstag bummeln wir durch die Stadt.",
    "forms": "bummelt – ist gebummelt",
    "note": "der Einkaufsbummel",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v14",
@@ -1377,8 +1377,8 @@
    "example_new": "Wer führt die Tour durch?",
    "forms": "führt durch – hat durchgeführt",
    "note": "Recycled from chapter 45",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v15",
@@ -1394,8 +1394,8 @@
     "t": 194
    },
    "example_new": "Den Wocheneinkauf mache ich samstags.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v16",
@@ -1411,8 +1411,8 @@
     "t": 204
    },
    "example_new": "Herzlichen Glückwunsch zum Geburtstag!",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v17",
@@ -1430,8 +1430,8 @@
    "example_new": "Heute gönne ich mir ein Eis.",
    "forms": "gönnt sich – hat sich gegönnt",
    "note": "Recycled from chapter 24",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v18",
@@ -1447,8 +1447,8 @@
     "t": 239
    },
    "example_new": "Das Buch ist für alle Altersgruppen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v19",
@@ -1465,8 +1465,8 @@
    },
    "example_new": "Wir bewirten heute zehn Gäste.",
    "forms": "bewirtet – hat bewirtet",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v20",
@@ -1482,8 +1482,8 @@
     "t": 313
    },
    "example_new": "Das Curry ist mir zu scharf.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v21",
@@ -1500,8 +1500,8 @@
    },
    "example_new": "Die Anmeldung ist bis Freitag möglich.",
    "note": "sich anmelden",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v22",
@@ -1518,8 +1518,8 @@
    },
    "example_new": "Der Markt hat eine große Auswahl.",
    "collocation": "eine Auswahl treffen",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v23",
@@ -1536,8 +1536,8 @@
    },
    "example_new": "Wir schlendern am Fluss entlang.",
    "forms": "schlendert – ist geschlendert",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v24",
@@ -1553,8 +1553,8 @@
     "t": 396
    },
    "example_new": "Nach der Nachtschicht war sie total übermüdet.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v25",
@@ -1570,8 +1570,8 @@
     "t": 404
    },
    "example_new": "Nach dem Flug hatte ich drei Tage Jetlag.",
-   "icon": "ban",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "ban"
   },
   {
    "id": "v26",
@@ -1587,8 +1587,8 @@
     "t": 426
    },
    "example_new": "Das Buch habe ich geschenkt bekommen.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v27",
@@ -1604,8 +1604,8 @@
     "t": 480
    },
    "example_new": "Auf dem Flohmarkt bin ich fündig geworden.",
-   "icon": "shopping-cart",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shopping-cart"
   },
   {
    "id": "v28",
@@ -1621,8 +1621,8 @@
     "t": 512
    },
    "example_new": "Mach dir selbst ein Bild!",
-   "icon": "hammer",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hammer"
   }
  ],
  "vocab_map": {

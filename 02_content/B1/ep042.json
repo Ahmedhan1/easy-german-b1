@@ -526,8 +526,8 @@
     "t": 20
    },
    "example_new": "Wir haben viel gemeinsam.",
-   "icon": "hand-grab",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "hand-grab"
   },
   {
    "id": "v05",
@@ -590,8 +590,8 @@
    },
    "example_new": "Männer und Frauen sind gleichberechtigt.",
    "note": "die Gleichberechtigung",
-   "icon": "equal",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "equal"
   },
   {
    "id": "v09",
@@ -638,8 +638,8 @@
    },
    "example_new": "Ich habe seit heute Morgen Kopfschmerzen.",
    "note": "usually plural; Bauchschmerzen, Zahnschmerzen",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v12",
@@ -655,8 +655,8 @@
     "t": 119
    },
    "example_new": "Wer bringt heute den Müll raus?",
-   "icon": "trash",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "trash"
   },
   {
    "id": "v13",
@@ -673,8 +673,8 @@
    },
    "example_new": "Ich bin heute sehr beschäftigt.",
    "note": "sich beschäftigen mit",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v14",
@@ -724,8 +724,8 @@
    "example_new": "Ich sauge jeden Samstag Staub.",
    "forms": "saugt Staub – hat Staub gesaugt",
    "note": "der Staubsauger",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v17",
@@ -742,8 +742,8 @@
    },
    "example_new": "Ich muss das Buch bis Montag durcharbeiten.",
    "forms": "arbeitet durch – hat durchgearbeitet",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v18",
@@ -761,8 +761,8 @@
    "example_new": "Was hast du heute Abend vor?",
    "forms": "hat vor – hat vorgehabt",
    "note": "Recycled from chapters 22 and 26",
-   "icon": "home",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "home"
   },
   {
    "id": "v19",
@@ -888,8 +888,8 @@
    },
    "example_new": "Ich lerne die Liste auswendig.",
    "note": "Recycled from chapter 36",
-   "icon": "school",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "school"
   },
   {
    "id": "v27",
@@ -921,8 +921,8 @@
     "t": 331
    },
    "example_new": "Er kommt mit Sicherheit zu spät.",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   }
  ],
  "vocab_map": {

@@ -528,8 +528,8 @@
     "t": 12
    },
    "example_new": "Der Verbstamm von „gehen“ ist „geh-“.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -546,8 +546,8 @@
    },
    "example_new": "Man kann viele Präfixe kombinieren.",
    "forms": "kombiniert – hat kombiniert",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -612,8 +612,8 @@
     "t": 61
    },
    "example_new": "Der Aufzug ist kaputt, wir nehmen die Treppe.",
-   "icon": "stairs",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "stairs"
   },
   {
    "id": "v07",
@@ -648,8 +648,8 @@
    "example_new": "Die Titanic ist 1912 untergegangen.",
    "forms": "geht unter – ist untergegangen",
    "note": "der Sonnenuntergang",
-   "icon": "sun",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sun"
   },
   {
    "id": "v09",
@@ -667,8 +667,8 @@
    "example_new": "Er kann gut mit Kindern umgehen.",
    "forms": "geht um – ist umgegangen",
    "note": "Recycled from chapters 23 and 25",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v10",
@@ -685,8 +685,8 @@
    },
    "example_new": "Vor Prüfungen bin ich immer gestresst.",
    "note": "der Stress",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v11",
@@ -704,8 +704,8 @@
    "example_new": "Die Tür geht nicht auf.",
    "forms": "geht auf – ist aufgegangen",
    "note": "der Sonnenaufgang",
-   "icon": "sun",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sun"
   },
   {
    "id": "v12",
@@ -771,8 +771,8 @@
     "t": 207
    },
    "example_new": "Im Sprachgebrauch sagt man das anders.",
-   "icon": "language",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "language"
   },
   {
    "id": "v16",
@@ -788,8 +788,8 @@
     "t": 229
    },
    "example_new": "Du siehst heute aber schick aus!",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v17",
@@ -805,8 +805,8 @@
     "t": 237
    },
    "example_new": "Wir treffen uns in der Kneipe.",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v18",
@@ -839,8 +839,8 @@
    },
    "example_new": "Meine Eltern haben sich scheiden lassen.",
    "note": "die Scheidung; geschieden",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v20",
@@ -857,8 +857,8 @@
    },
    "example_new": "Mit so viel Regen habe ich nicht gerechnet.",
    "forms": "rechnet – hat gerechnet",
-   "icon": "link",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "link"
   },
   {
    "id": "v21",
@@ -908,8 +908,8 @@
    },
    "example_new": "Ich gehe hier ein vor Langeweile! (ugs.)",
    "forms": "geht ein – ist eingegangen",
-   "icon": "plant",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "plant"
   },
   {
    "id": "v24",
@@ -926,8 +926,8 @@
    },
    "example_new": "Kannst du die Blumen gießen?",
    "forms": "gießt – hat gegossen",
-   "icon": "palette",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "palette"
   },
   {
    "id": "v25",
@@ -993,8 +993,8 @@
    },
    "example_new": "Aus Langeweile habe ich aufgeräumt.",
    "note": "langweilig",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

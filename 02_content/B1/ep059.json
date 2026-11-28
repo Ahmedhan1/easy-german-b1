@@ -584,8 +584,8 @@
    },
    "example_new": "Der Herbst ist oft regnerisch.",
    "note": "der Regen; regnen",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v02",
@@ -602,8 +602,8 @@
    },
    "example_new": "Ich bin heute sehr motiviert.",
    "note": "die Motivation",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v03",
@@ -619,8 +619,8 @@
     "t": 0
    },
    "example_new": "Meine Traumreise geht nach Japan.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v04",
@@ -699,8 +699,8 @@
     "t": 92
    },
    "example_new": "Der Fernwanderweg führt durch drei Länder.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v09",
@@ -716,8 +716,8 @@
     "t": 92
    },
    "example_new": "Wir übernachten in einer Hütte in den Bergen.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v10",
@@ -765,8 +765,8 @@
    },
    "example_new": "Im Urlaub bin ich immer entspannt.",
    "note": "sich entspannen (chapter 24)",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v13",
@@ -798,8 +798,8 @@
     "t": 177
    },
    "example_new": "Das war ein einmaliges Erlebnis.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v15",
@@ -816,8 +816,8 @@
    },
    "example_new": "Wir machen im August Urlaub.",
    "note": "in Urlaub fahren; Urlaub haben",
-   "icon": "beach",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "beach"
   },
   {
    "id": "v16",
@@ -833,8 +833,8 @@
     "t": 193
    },
    "example_new": "Mit Interrail kann man durch ganz Europa fahren.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v17",
@@ -850,8 +850,8 @@
     "t": 277
    },
    "example_new": "Ich gehe mit meinen Kumpels Fußball spielen.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   },
   {
    "id": "v18",
@@ -930,8 +930,8 @@
     "t": 332
    },
    "example_new": "Ich reise nur mit Rucksack.",
-   "icon": "backpack",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "backpack"
   },
   {
    "id": "v23",
@@ -947,8 +947,8 @@
     "t": 338
    },
    "example_new": "Mit dem Wohnmobil fahren wir nach Norwegen.",
-   "icon": "camper",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "camper"
   },
   {
    "id": "v24",
@@ -964,8 +964,8 @@
     "t": 365
    },
    "example_new": "Wir machen eine Rundreise durch Mexiko.",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v25",
@@ -983,8 +983,8 @@
    "example_new": "Sie hat ihren Job gekündigt.",
    "forms": "kündigt – hat gekündigt",
    "note": "die Kündigung",
-   "icon": "cancel",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cancel"
   },
   {
    "id": "v26",
@@ -1001,8 +1001,8 @@
    },
    "example_new": "Wir verreisen über Ostern.",
    "forms": "verreist – ist verreist",
-   "icon": "train",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "train"
   },
   {
    "id": "v27",
@@ -1033,8 +1033,8 @@
     "t": 463
    },
    "example_new": "Am Kamin ist es schön wohlig.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-happy"
   }
  ],
  "vocab_map": {

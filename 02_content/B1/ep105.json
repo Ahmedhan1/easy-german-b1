@@ -694,7 +694,9 @@
     "text": "nämlich das Thema Trinkgeld",
     "t": 0
    },
-   "example_new": "Wie viel Trinkgeld gibst du?"
+   "example_new": "Wie viel Trinkgeld gibst du?",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -743,7 +745,9 @@
    },
    "example_new": "Wer bedient hier?",
    "forms": "bedient – hat bedient",
-   "note": "die Bedienung = waiter/waitress, service"
+   "note": "die Bedienung = waiter/waitress, service",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -758,7 +762,9 @@
     "text": "Obwohl die ja auch nichts dafür kann, die Bedienung.",
     "t": 385
    },
-   "example_new": "Die Bedienung war sehr freundlich."
+   "example_new": "Die Bedienung war sehr freundlich.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -788,7 +794,9 @@
     "text": "Im Zweifelsfall immer, in der Gastronomie.",
     "t": 45
    },
-   "example_new": "Sie arbeitet in der Gastronomie."
+   "example_new": "Sie arbeitet in der Gastronomie.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -818,7 +826,9 @@
     "text": "Wenn einer eine gute Leistung erbracht hat",
     "t": 53
    },
-   "example_new": "Das Team hat eine tolle Leistung erbracht."
+   "example_new": "Das Team hat eine tolle Leistung erbracht.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -834,7 +844,9 @@
     "t": 84
    },
    "example_new": "Herr Ober, die Rechnung bitte!",
-   "note": "today: der Kellner"
+   "note": "today: der Kellner",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -849,7 +861,9 @@
     "text": "der Ober war unangenehm, unfreundlich",
     "t": 84
    },
-   "example_new": "Die Situation war mir unangenehm."
+   "example_new": "Die Situation war mir unangenehm.",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -865,7 +879,9 @@
     "t": 97
    },
    "example_new": "Die Gründer der Firma sind Brüder.",
-   "note": "gründen"
+   "note": "gründen",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -897,7 +913,9 @@
    },
    "example_new": "Ich runde auf zehn Euro auf.",
    "forms": "rundet auf – hat aufgerundet",
-   "note": "Gegenteil: abrunden"
+   "note": "Gegenteil: abrunden",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -929,7 +947,9 @@
     "t": 172
    },
    "example_new": "Die Miete beträgt 800 Euro.",
-   "forms": "beträgt – hat betragen"
+   "forms": "beträgt – hat betragen",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -961,7 +981,9 @@
     "t": 172
    },
    "example_new": "Die Zufriedenheit der Kunden ist wichtig.",
-   "note": "zufrieden"
+   "note": "zufrieden",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -992,7 +1014,9 @@
     "t": 207
    },
    "example_new": "Bitte überweisen Sie den Betrag bis Freitag.",
-   "note": "der Rechnungsbetrag"
+   "note": "der Rechnungsbetrag",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1024,7 +1048,9 @@
     "t": 295
    },
    "example_new": "Der Preis ist inklusive Frühstück.",
-   "note": "Gegenteil: exklusive"
+   "note": "Gegenteil: exklusive",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1104,7 +1130,9 @@
    },
    "example_new": "Der Gast moniert das kalte Essen.",
    "forms": "moniert – hat moniert",
-   "note": "= reklamieren, beanstanden"
+   "note": "= reklamieren, beanstanden",
+   "icon": "tools-kitchen-2",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1119,7 +1147,9 @@
     "text": "Trinkgeld soll nicht Teil des Lohns sein.",
     "t": 403
    },
-   "example_new": "Der Lohn wird am Monatsende gezahlt."
+   "example_new": "Der Lohn wird am Monatsende gezahlt.",
+   "icon": "coin-euro",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1136,7 +1166,8 @@
      "die Zufriedenheit",
      "unangenehm",
      "monieren"
-    ]
+    ],
+    "icon": "tools-kitchen-2"
    },
    {
     "label": "Geld",
@@ -1148,7 +1179,8 @@
      "inklusive",
      "der Lohn",
      "der Gründer"
-    ]
+    ],
+    "icon": "coin-euro"
    },
    {
     "label": "Regeln und Anstand",
@@ -1160,7 +1192,8 @@
      "sich gehören",
      "Rechenschaft ablegen",
      "zu Unrecht"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1171,7 +1204,8 @@
      "signalisieren",
      "aus Versehen",
      "absichtlich"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

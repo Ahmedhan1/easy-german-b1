@@ -634,7 +634,9 @@
     "text": "Haste schon den Müll rausgebracht?",
     "t": 148
    },
-   "example_new": "Kannst du bitte den Müll rausbringen?"
+   "example_new": "Kannst du bitte den Müll rausbringen?",
+   "icon": "trash",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -649,7 +651,9 @@
     "text": "Beispiel Nummer zwei sind unbestimmte Artikel.",
     "t": 235
    },
-   "example_new": "„Ein“ und „eine“ sind unbestimmte Artikel."
+   "example_new": "„Ein“ und „eine“ sind unbestimmte Artikel.",
+   "icon": "article",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -665,7 +669,9 @@
     "t": 250
    },
    "example_new": "„Zu dem“ wird zu „zum“ zusammengezogen.",
-   "forms": "zieht zusammen – hat zusammengezogen"
+   "forms": "zieht zusammen – hat zusammengezogen",
+   "icon": "contract",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -899,7 +905,9 @@
     "text": "weil man ja daran gewöhnt ist",
     "t": 867
    },
-   "example_new": "Ich bin an das Wetter gewöhnt."
+   "example_new": "Ich bin an das Wetter gewöhnt.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -932,7 +940,8 @@
      "informell",
      "der Dialekt",
      "transkribieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Grammatik",
@@ -942,7 +951,8 @@
      "die Interjektion",
      "die Satzstellung",
      "einleiten"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Kommunikation und Denken",
@@ -955,7 +965,8 @@
      "verwerfen",
      "im Gegenteil",
      "der Denkprozess"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -964,7 +975,8 @@
      "auffallen",
      "den Müll rausbringen",
      "gewöhnt sein an"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -751,7 +751,9 @@
    },
    "example_new": "Such dir ein Geschenk aus!",
    "forms": "sucht sich aus – hat sich ausgesucht",
-   "note": "Recycled from chapter 67"
+   "note": "Recycled from chapter 67",
+   "icon": "pick",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -783,7 +785,9 @@
     "text": "Also meine Freundesliste ist eh sehr klein",
     "t": 53
    },
-   "example_new": "Er hat 500 Leute auf seiner Freundesliste."
+   "example_new": "Er hat 500 Leute auf seiner Freundesliste.",
+   "icon": "friends",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -800,7 +804,9 @@
    },
    "example_new": "Kannst du den Link teilen?",
    "forms": "teilt – hat geteilt",
-   "note": "Recycled from chapter 73"
+   "note": "Recycled from chapter 73",
+   "icon": "share",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -832,7 +838,9 @@
     "t": 76
    },
    "example_new": "Das Foto ist mir peinlich.",
-   "note": "Recycled from chapter 86"
+   "note": "Recycled from chapter 86",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -847,7 +855,9 @@
     "text": "da war ein Kostümwettbewerb",
     "t": 100
    },
-   "example_new": "Beim Kostümwettbewerb hat sie gewonnen."
+   "example_new": "Beim Kostümwettbewerb hat sie gewonnen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -863,7 +873,9 @@
     "t": 100
    },
    "example_new": "An Karneval verkleiden sich viele Leute.",
-   "forms": "verkleidet sich – hat sich verkleidet"
+   "forms": "verkleidet sich – hat sich verkleidet",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -879,7 +891,9 @@
     "t": 100
    },
    "example_new": "Ich stelle das Video morgen rein.",
-   "forms": "stellt rein – hat reingestellt"
+   "forms": "stellt rein – hat reingestellt",
+   "icon": "upload",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -926,7 +940,9 @@
     "t": 133
    },
    "example_new": "Vor dem Winter decken wir uns mit Holz ein.",
-   "forms": "deckt sich ein – hat sich eingedeckt"
+   "forms": "deckt sich ein – hat sich eingedeckt",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -973,7 +989,9 @@
     "t": 173
    },
    "example_new": "Ich verbringe zu viel Zeit in den sozialen Medien.",
-   "note": "auch: Social Media"
+   "note": "auch: Social Media",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -988,7 +1006,9 @@
     "text": "und du kannst nicht mitreden?",
     "t": 178
    },
-   "example_new": "Bei dem Thema kann ich nicht mitreden."
+   "example_new": "Bei dem Thema kann ich nicht mitreden.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1003,7 +1023,9 @@
     "text": "anstatt einfach selber zu tanzen",
     "t": 198
    },
-   "example_new": "Anstatt zu lernen, schaut er Videos."
+   "example_new": "Anstatt zu lernen, schaut er Videos.",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1018,7 +1040,9 @@
     "text": "Hast du so eine Tendenz: Wer benutzt das eher, und warum?",
     "t": 214
    },
-   "example_new": "Es gibt eine Tendenz zu mehr Online-Kommunikation."
+   "example_new": "Es gibt eine Tendenz zu mehr Online-Kommunikation.",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1035,7 +1059,9 @@
    },
    "example_new": "Hast du mitgekriegt, was passiert ist?",
    "forms": "kriegt mit – hat mitgekriegt",
-   "note": "= mitbekommen"
+   "note": "= mitbekommen",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1052,7 +1078,9 @@
    },
    "example_new": "Die Zeitung berichtet über den Unfall.",
    "forms": "berichtet – hat berichtet",
-   "note": "der Bericht"
+   "note": "der Bericht",
+   "icon": "report",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1068,7 +1096,9 @@
     "t": 264
    },
    "example_new": "Was für ein Zufall!",
-   "note": "Recycled from chapter 60"
+   "note": "Recycled from chapter 60",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1084,7 +1114,9 @@
     "t": 314
    },
    "example_new": "Das Wetter hat sich verschlechtert.",
-   "forms": "verbessert / verschlechtert – hat verbessert / verschlechtert"
+   "forms": "verbessert / verschlechtert – hat verbessert / verschlechtert",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1115,7 +1147,9 @@
     "text": "Also generell durch Social Media.",
     "t": 344
    },
-   "example_new": "Generell bin ich zufrieden."
+   "example_new": "Generell bin ich zufrieden.",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1130,7 +1164,9 @@
     "text": "Aber keine persönliche Kommunikation?",
     "t": 354
    },
-   "example_new": "Ich spreche lieber persönlich mit dir."
+   "example_new": "Ich spreche lieber persönlich mit dir.",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1146,7 +1182,9 @@
     "t": 356
    },
    "example_new": "Das Wetter ist grausam!",
-   "note": "ugs.: schrecklich"
+   "note": "ugs.: schrecklich",
+   "icon": "mood-wink-2",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1163,7 +1201,9 @@
    },
    "example_new": "Ich schlage vor, wir gehen ins Kino.",
    "forms": "schlägt vor – hat vorgeschlagen",
-   "note": "Recycled from chapter 75"
+   "note": "Recycled from chapter 75",
+   "icon": "barbell",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1178,7 +1218,9 @@
     "text": "Ihr könnt natürlich auch über andere soziale Netzwerke reden",
     "t": 415
    },
-   "example_new": "Ich nutze kein soziales Netzwerk."
+   "example_new": "Ich nutze kein soziales Netzwerk.",
+   "icon": "network",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1199,7 +1241,8 @@
      "das Netzwerk",
      "der Mainstream",
      "aktiv"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -1209,7 +1252,8 @@
      "berichten über",
      "persönlich",
      "vorschlagen"
-    ]
+    ],
+    "icon": "barbell"
    },
    {
     "label": "Meinung",
@@ -1220,7 +1264,8 @@
      "verbessern / verschlechtern",
      "die Tendenz",
      "anstatt … zu"
-    ]
+    ],
+    "icon": "mood-wink-2"
    },
    {
     "label": "Alltag",
@@ -1230,7 +1275,8 @@
      "sich verkleiden",
      "sich eindecken mit",
      "der Zufall"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

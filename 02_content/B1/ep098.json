@@ -589,7 +589,9 @@
     "text": "das Straßenleben mag ich an Deutschland sehr gerne",
     "t": 81
    },
-   "example_new": "In Neukölln gibt es viel Straßenleben."
+   "example_new": "In Neukölln gibt es viel Straßenleben.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -666,7 +668,9 @@
     "t": 189
    },
    "example_new": "Meine Heimat ist Bayern.",
-   "note": "Recycled from chapter 61"
+   "note": "Recycled from chapter 61",
+   "icon": "home",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -682,7 +686,9 @@
     "t": 192
    },
    "example_new": "Das Angebot ist sehr vielfältig.",
-   "note": "die Vielfalt"
+   "note": "die Vielfalt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -699,7 +705,9 @@
    },
    "example_new": "Was wollen wir am Wochenende unternehmen?",
    "forms": "unternimmt – hat unternommen",
-   "note": "untrennbar"
+   "note": "untrennbar",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -715,7 +723,9 @@
     "t": 203
    },
    "example_new": "Ich schätze die Vielseitigkeit dieser Stadt.",
-   "note": "vielseitig"
+   "note": "vielseitig",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -731,7 +741,9 @@
     "t": 203
    },
    "example_new": "Die Tradition reicht bis ins Mittelalter zurück.",
-   "forms": "reicht zurück – hat zurückgereicht"
+   "forms": "reicht zurück – hat zurückgereicht",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -854,7 +866,9 @@
     "text": "dass alle mehr vom guten Teil vom Kuchen abbekommen",
     "t": 273
    },
-   "example_new": "Alle wollen ein Stück vom Kuchen abbekommen."
+   "example_new": "Alle wollen ein Stück vom Kuchen abbekommen.",
+   "icon": "cake",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -885,7 +899,9 @@
     "text": "dieses Klein-Klein",
     "t": 288
    },
-   "example_new": "Dieses bürokratische Klein-Klein nervt mich."
+   "example_new": "Dieses bürokratische Klein-Klein nervt mich.",
+   "icon": "arrows-minimize",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -916,7 +932,9 @@
     "t": 318
    },
    "example_new": "Ich fahre nur mit den Öffentlichen.",
-   "note": "= öffentliche Verkehrsmittel"
+   "note": "= öffentliche Verkehrsmittel",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -931,7 +949,9 @@
     "text": "wenn wieder irgendwelche Baumaßnahmen sind",
     "t": 318
    },
-   "example_new": "Wegen Baumaßnahmen fährt die U-Bahn nicht."
+   "example_new": "Wegen Baumaßnahmen fährt die U-Bahn nicht.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -963,7 +983,8 @@
      "die Ungleichheit",
      "verteilen",
      "ein Stück vom Kuchen abbekommen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Eigenschaften",
@@ -974,7 +995,8 @@
      "geregelt",
      "in geordneten Bahnen",
      "das Klein-Klein"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Land und Alltag",
@@ -987,7 +1009,8 @@
      "zurückreichen",
      "die Öffentlichen",
      "die Baumaßnahme"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Meinung",
@@ -998,7 +1021,8 @@
      "pauschal",
      "hinter die Kulissen schauen",
      "die Kehrseite"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

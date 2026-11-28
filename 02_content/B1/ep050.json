@@ -415,8 +415,8 @@
     "t": 8
    },
    "example_new": "Im Sommer sitze ich gern im Schatten.",
-   "icon": "shadow",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "shadow"
   },
   {
    "id": "v05",
@@ -448,8 +448,8 @@
    },
    "example_new": "Das Gerät ist kaputt.",
    "note": "das Fitnessgerät, das Küchengerät",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v07",
@@ -465,8 +465,8 @@
     "t": 48
    },
    "example_new": "Er trainiert jeden Tag am Boxsack.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v08",
@@ -483,8 +483,8 @@
    },
    "example_new": "Man darf niemanden schlagen.",
    "forms": "schlägt – hat geschlagen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v09",
@@ -515,8 +515,8 @@
     "t": 62
    },
    "example_new": "Wie viel Gewicht kannst du heben?",
-   "icon": "weight",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "weight"
   },
   {
    "id": "v11",
@@ -532,8 +532,8 @@
     "t": 70
    },
    "example_new": "Der Ball kam mit voller Wucht.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v12",
@@ -550,8 +550,8 @@
    },
    "example_new": "Die Nachricht hat mich umgehauen!",
    "forms": "haut um – hat umgehauen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v13",
@@ -582,8 +582,8 @@
     "t": 94
    },
    "example_new": "Wie ist der Punktestand?",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v15",
@@ -599,8 +599,8 @@
     "t": 105
    },
    "example_new": "Unser Torwart hat drei Bälle gehalten.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v16",
@@ -617,8 +617,8 @@
    },
    "example_new": "Wer hat das Tor geschossen?",
    "collocation": "ein Tor schießen",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v17",
@@ -651,8 +651,8 @@
     "t": 120
    },
    "example_new": "Der Trainer erklärt die Taktik.",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v19",
@@ -669,8 +669,8 @@
    },
    "example_new": "Der Ball ging ins Netz.",
    "note": "also: das Internet = das Netz",
-   "icon": "network",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "network"
   },
   {
    "id": "v20",
@@ -686,8 +686,8 @@
     "t": 152
    },
    "example_new": "Ich habe meinen Schlüsselbund verloren.",
-   "icon": "key",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "key"
   },
   {
    "id": "v21",
@@ -719,8 +719,8 @@
    },
    "example_new": "Unsere Mannschaft hat gewonnen.",
    "note": "= das Team",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v23",
@@ -737,8 +737,8 @@
    },
    "example_new": "Das Training beginnt um 17 Uhr.",
    "note": "trainieren",
-   "icon": "map-pin",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "map-pin"
   },
   {
    "id": "v24",
@@ -770,8 +770,8 @@
     "t": 196
    },
    "example_new": "Die deutsche Flagge ist schwarz-rot-gold.",
-   "icon": "flag",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "flag"
   }
  ],
  "vocab_map": {

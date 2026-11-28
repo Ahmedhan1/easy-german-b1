@@ -512,7 +512,9 @@
     "t": 62
    },
    "example_new": "Ich spiele seit klein auf Klavier.",
-   "note": "auch: von klein auf"
+   "note": "auch: von klein auf",
+   "icon": "arrows-minimize",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -681,7 +683,9 @@
     "text": "oder dem Jenseits",
     "t": 276
    },
-   "example_new": "Glaubst du an ein Jenseits?"
+   "example_new": "Glaubst du an ein Jenseits?",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -696,7 +700,9 @@
     "text": "Es ist einfach transzendent.",
     "t": 276
    },
-   "example_new": "Musik kann eine transzendente Erfahrung sein."
+   "example_new": "Musik kann eine transzendente Erfahrung sein.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -713,7 +719,9 @@
    },
    "example_new": "Ich sehne mich nach Sonne.",
    "forms": "sehnt sich – hat sich gesehnt",
-   "note": "die Sehnsucht"
+   "note": "die Sehnsucht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -823,7 +831,9 @@
     "text": "Also er bringt es auf den Punkt",
     "t": 408
    },
-   "example_new": "Kannst du es kurz auf den Punkt bringen?"
+   "example_new": "Kannst du es kurz auf den Punkt bringen?",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -839,7 +849,9 @@
     "t": 485
    },
    "example_new": "Deine Aussprache ist sehr gut.",
-   "note": "aussprechen"
+   "note": "aussprechen",
+   "icon": "speakerphone",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -871,7 +883,9 @@
    },
    "example_new": "Ich lade die App herunter.",
    "forms": "lädt herunter – hat heruntergeladen",
-   "note": "ugs.: runterladen"
+   "note": "ugs.: runterladen",
+   "icon": "download",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -888,7 +902,8 @@
      "handeln von",
      "der Herzschmerz",
      "die Gastmoderation"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Tradition und Familie",
@@ -900,7 +915,8 @@
      "gratulieren",
      "vermissen",
      "seit klein auf"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Gefühle und Denken",
@@ -908,7 +924,8 @@
      "sich sehnen nach",
      "das Jenseits",
      "transzendent"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Gesellschaft und Lernen",
@@ -923,7 +940,8 @@
      "die Herangehensweise",
      "herunterladen",
      "jemandem einen Gefallen tun"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

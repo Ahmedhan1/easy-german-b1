@@ -649,7 +649,9 @@
     "t": 9
    },
    "example_new": "Mein Portemonnaie ist in der Jackentasche.",
-   "note": "also: der Geldbeutel, die Geldbörse"
+   "note": "also: der Geldbeutel, die Geldbörse",
+   "icon": "wallet",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -664,7 +666,9 @@
     "text": "habe meine Brieftasche liegen lassen",
     "t": 91
    },
-   "example_new": "Er steckt die Brieftasche ein."
+   "example_new": "Er steckt die Brieftasche ein.",
+   "icon": "wallet",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -711,7 +715,9 @@
     "t": 38
    },
    "example_new": "Die Polizei sucht den Park ab.",
-   "forms": "sucht ab – hat abgesucht"
+   "forms": "sucht ab – hat abgesucht",
+   "icon": "search",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -726,7 +732,9 @@
     "text": "Wenn Scheckkarten drin sind, würde ich die sperren lassen.",
     "t": 75
    },
-   "example_new": "Ruf sofort an und lass die Karte sperren!"
+   "example_new": "Ruf sofort an und lass die Karte sperren!",
+   "icon": "credit-card",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -741,7 +749,9 @@
     "text": "Würden Sie noch andere Maßnahmen ergreifen?",
     "t": 68
    },
-   "example_new": "Die Stadt ergreift Maßnahmen gegen Diebstahl."
+   "example_new": "Die Stadt ergreift Maßnahmen gegen Diebstahl.",
+   "icon": "credit-card",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -756,7 +766,9 @@
     "text": "Ich konnte so ein paar Brocken Spanisch",
     "t": 91
    },
-   "example_new": "Ich spreche ein paar Brocken Italienisch."
+   "example_new": "Ich spreche ein paar Brocken Italienisch.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -805,7 +817,9 @@
     "t": 125
    },
    "example_new": "Viele Menschen beten vor dem Essen.",
-   "forms": "betet – hat gebetet"
+   "forms": "betet – hat gebetet",
+   "icon": "pray",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -821,7 +835,9 @@
     "t": 135
    },
    "example_new": "Ich kümmere mich um die Kinder.",
-   "forms": "kümmert sich – hat sich gekümmert"
+   "forms": "kümmert sich – hat sich gekümmert",
+   "icon": "credit-card",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -870,7 +886,9 @@
     "t": 201
    },
    "example_new": "Melden Sie den Diebstahl bei der Polizei.",
-   "forms": "meldet – hat gemeldet"
+   "forms": "meldet – hat gemeldet",
+   "icon": "report",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -885,7 +903,9 @@
     "text": "hat die Polizei informiert und Anzeige erstattet",
     "t": 201
    },
-   "example_new": "Ich möchte Anzeige erstatten."
+   "example_new": "Ich möchte Anzeige erstatten.",
+   "icon": "file",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -931,7 +951,9 @@
     "text": "Das war natürlich für ihn wichtiger als die Kohle.",
     "t": 201
    },
-   "example_new": "Ich habe keine Kohle mehr."
+   "example_new": "Ich habe keine Kohle mehr.",
+   "icon": "cash",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -978,7 +1000,9 @@
     "t": 220
    },
    "example_new": "Schmeiß das nicht weg!",
-   "forms": "schmeißt weg – hat weggeschmissen"
+   "forms": "schmeißt weg – hat weggeschmissen",
+   "icon": "credit-card",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1010,7 +1034,9 @@
     "t": 330
    },
    "example_new": "Ich schließe das Geld im Schrank ein.",
-   "forms": "schließt ein – hat eingeschlossen"
+   "forms": "schließt ein – hat eingeschlossen",
+   "icon": "lock",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1041,7 +1067,9 @@
     "text": "aber ich hatte Glück",
     "t": 257
    },
-   "example_new": "Da hast du aber Glück gehabt!"
+   "example_new": "Da hast du aber Glück gehabt!",
+   "icon": "clover",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1071,7 +1099,9 @@
     "text": "habe ich meine Sparkassenkarte in einem BVG-Automaten stecken lassen",
     "t": 446
    },
-   "example_new": "Ich habe den Schlüssel stecken lassen."
+   "example_new": "Ich habe den Schlüssel stecken lassen.",
+   "icon": "key",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1084,7 +1114,8 @@
      "die Brieftasche",
      "der Ausweis",
      "die Kohle"
-    ]
+    ],
+    "icon": "box"
    },
    {
     "label": "Verlieren und Finden",
@@ -1098,7 +1129,8 @@
      "abgeben",
      "zufällig",
      "Glück haben"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kriminalität und Polizei",
@@ -1111,7 +1143,8 @@
      "melden",
      "Anzeige erstatten",
      "das Fundbüro"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handeln",
@@ -1123,7 +1156,8 @@
      "beten",
      "wegschmeißen",
      "ein paar Brocken"
-    ]
+    ],
+    "icon": "credit-card"
    }
   ]
  },

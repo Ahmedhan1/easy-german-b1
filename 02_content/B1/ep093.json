@@ -367,7 +367,9 @@
     "t": 0
    },
    "example_new": "Auf dem T-Shirt steht ein lustiger Spruch.",
-   "note": "Recycled from chapter 79"
+   "note": "Recycled from chapter 79",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -383,7 +385,9 @@
     "t": 0
    },
    "example_new": "Auf dem Laternenpfahl kleben viele Aufkleber.",
-   "note": "aufkleben"
+   "note": "aufkleben",
+   "icon": "sticker",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -398,7 +402,9 @@
     "text": "Sprüche, Aufkleber und Graffitis",
     "t": 0
    },
-   "example_new": "An der Wand ist ein buntes Graffiti."
+   "example_new": "An der Wand ist ein buntes Graffiti.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -413,7 +419,9 @@
     "text": "„Eine rauchfreie Haltestelle ist eine saubere Sache“",
     "t": 13
    },
-   "example_new": "Das Restaurant ist rauchfrei."
+   "example_new": "Das Restaurant ist rauchfrei.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -428,7 +436,9 @@
     "text": "Eine rauchfreie Haltestelle",
     "t": 13
    },
-   "example_new": "An der Haltestelle warten viele Leute."
+   "example_new": "An der Haltestelle warten viele Leute.",
+   "icon": "bus",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -552,7 +562,9 @@
     "text": "Wie in fast allen großen Städten gibt es auch in Berlin eine Umweltzone.",
     "t": 87
    },
-   "example_new": "In der Umweltzone braucht man eine grüne Plakette."
+   "example_new": "In der Umweltzone braucht man eine grüne Plakette.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -568,7 +580,9 @@
     "t": 87
    },
    "example_new": "Schadstoffreiche Autos dürfen nicht in die Stadt.",
-   "note": "der Schadstoff"
+   "note": "der Schadstoff",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -583,7 +597,9 @@
     "text": "Hier ist die Umweltzone vorbei.",
     "t": 87
    },
-   "example_new": "Der Sommer ist vorbei."
+   "example_new": "Der Sommer ist vorbei.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -630,7 +646,9 @@
     "t": 185
    },
    "example_new": "Ich will mich nicht lächerlich machen.",
-   "note": "Recycled from chapter 92"
+   "note": "Recycled from chapter 92",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -677,7 +695,9 @@
     "text": "Dieses Plakat möchte darauf aufmerksam machen",
     "t": 229
    },
-   "example_new": "Überall hängen Wahlplakate."
+   "example_new": "Überall hängen Wahlplakate.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -692,7 +712,9 @@
     "text": "Dieses Plakat möchte darauf aufmerksam machen",
     "t": 229
    },
-   "example_new": "Ich möchte auf ein Problem aufmerksam machen."
+   "example_new": "Ich möchte auf ein Problem aufmerksam machen.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -708,7 +730,9 @@
     "t": 229
    },
    "example_new": "Er fährt sehr rücksichtslos.",
-   "note": "die Rücksicht; Gegenteil: rücksichtsvoll"
+   "note": "die Rücksicht; Gegenteil: rücksichtsvoll",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -738,7 +762,9 @@
     "text": "dann folgt dem Schuhgeschäft auf Facebook",
     "t": 272
    },
-   "example_new": "Im Schuhgeschäft gibt es Rabatt."
+   "example_new": "Im Schuhgeschäft gibt es Rabatt.",
+   "icon": "shoe",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -756,7 +782,8 @@
      "die Umweltzone",
      "schadstoffreich",
      "rücksichtslos"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Politik",
@@ -768,7 +795,8 @@
      "der Konkurrent",
      "zum Anfassen",
      "die Forschung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Redewendungen und Kommunikation",
@@ -778,7 +806,8 @@
      "aufmerksam machen auf",
      "die Weisheit",
      "unterstützen"
-    ]
+    ],
+    "icon": "message-circle"
    },
    {
     "label": "Sonstiges",
@@ -787,7 +816,8 @@
      "vorbei sein",
      "der Mitmensch",
      "das Schuhgeschäft"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

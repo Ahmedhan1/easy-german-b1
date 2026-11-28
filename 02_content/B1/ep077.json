@@ -682,7 +682,9 @@
     "text": "wenn Sie Geld abheben wollen",
     "t": 144
    },
-   "example_new": "Ich muss noch Geld abheben."
+   "example_new": "Ich muss noch Geld abheben.",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -1008,7 +1010,8 @@
      "die Tiefe",
      "das Äußere",
      "das Lebensgefühl"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Politik und Gesellschaft",
@@ -1021,7 +1024,8 @@
      "die Niederlage",
      "gespalten",
      "das Vorurteil"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Vergleich",
@@ -1030,7 +1034,8 @@
      "die Gemeinsamkeit",
      "merken",
      "zusammenwachsen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Sonstiges",
@@ -1044,7 +1049,8 @@
      "die Esskultur",
      "die Rückmeldung",
      "verraten"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -642,8 +642,8 @@
    },
    "example_new": "Morgen wird es sonnig und warm.",
    "note": "die Sonne scheint",
-   "icon": "sun",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "sun"
   },
   {
    "id": "v04",
@@ -660,8 +660,8 @@
    },
    "example_new": "Heute ist keine Wolke am Himmel.",
    "note": "bewölkt = cloudy",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v05",
@@ -679,8 +679,8 @@
    "example_new": "Im Winter schneit es oft in den Alpen.",
    "forms": "es schneit – es hat geschneit",
    "note": "der Schnee",
-   "icon": "snowflake",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "snowflake"
   },
   {
    "id": "v06",
@@ -713,8 +713,8 @@
    },
    "example_new": "Der Schnee bleibt heute nicht liegen.",
    "forms": "bleibt liegen – ist liegen geblieben",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v08",
@@ -731,8 +731,8 @@
    },
    "example_new": "Die Temperatur fällt heute Nacht unter null.",
    "collocation": "Die Temperatur steigt / fällt.",
-   "icon": "temperature",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "temperature"
   },
   {
    "id": "v09",
@@ -765,8 +765,8 @@
    },
    "example_new": "Heute Morgen ist es ganz schön frisch.",
    "note": "about weather: a bit cold",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v11",
@@ -797,8 +797,8 @@
     "t": 203
    },
    "example_new": "Am Wochenende hatten wir Traumwetter.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v13",
@@ -830,8 +830,8 @@
     "t": 220
    },
    "example_new": "Wir liegen den ganzen Tag am Strand.",
-   "icon": "beach",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "beach"
   },
   {
    "id": "v15",
@@ -848,8 +848,8 @@
    },
    "example_new": "Es weht ein leichter Wind.",
    "note": "also: easy",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v16",
@@ -881,8 +881,8 @@
    },
    "example_new": "Das Klima in Spanien ist trocken und heiß.",
    "note": "der Klimawandel = climate change",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v18",
@@ -899,8 +899,8 @@
    },
    "example_new": "Morgen gibt es viel Regen.",
    "note": "es regnet; regnerisch = rainy",
-   "icon": "cloud-rain",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud-rain"
   },
   {
    "id": "v19",
@@ -917,8 +917,8 @@
    },
    "example_new": "Heute ist es sehr windig.",
    "note": "windig = windy",
-   "icon": "wind",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "wind"
   },
   {
    "id": "v20",
@@ -935,8 +935,8 @@
    },
    "example_new": "Im Herbst fallen die Blätter.",
    "note": "der Frühling, der Sommer, der Winter",
-   "icon": "leaf",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "leaf"
   },
   {
    "id": "v21",
@@ -999,8 +999,8 @@
     "t": 370
    },
    "example_new": "Der Herbst ist meine liebste Jahreszeit.",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v25",
@@ -1033,8 +1033,8 @@
    },
    "example_new": "Das Wetter war im Urlaub eher durchwachsen.",
    "note": "mix of sun and rain",
-   "icon": "cloud",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "cloud"
   },
   {
    "id": "v27",
@@ -1051,8 +1051,8 @@
    },
    "example_new": "Ich war überrascht, wie kalt es war.",
    "note": "überraschend = surprising",
-   "icon": "mood-surprised",
-   "icon_auto": true
+   "icon_auto": true,
+   "icon": "mood-surprised"
   },
   {
    "id": "v28",

@@ -379,7 +379,9 @@
    },
    "example_new": "Ich muss rausfinden, wann der Zug fährt.",
    "forms": "findet raus – hat rausgefunden",
-   "note": "standard: herausfinden"
+   "note": "standard: herausfinden",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -395,7 +397,9 @@
     "t": 19
    },
    "example_new": "Wer ist hier mein Ansprechpartner?",
-   "note": "die Ansprechpartnerin"
+   "note": "die Ansprechpartnerin",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -410,7 +414,9 @@
     "text": "Konzerte und Schwimmbäder.",
     "t": 79
    },
-   "example_new": "Im Sommer gehe ich ins Schwimmbad."
+   "example_new": "Im Sommer gehe ich ins Schwimmbad.",
+   "icon": "swimming",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -440,7 +446,9 @@
     "text": "was man woanders nicht kann",
     "t": 101
    },
-   "example_new": "Lass uns woanders essen."
+   "example_new": "Lass uns woanders essen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -518,7 +526,9 @@
     "t": 121
    },
    "example_new": "Kannst du Brot besorgen?",
-   "forms": "besorgt – hat besorgt"
+   "forms": "besorgt – hat besorgt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -549,7 +559,9 @@
     "t": 151
    },
    "example_new": "Bist du gegen Unfälle versichert?",
-   "note": "die Versicherung"
+   "note": "die Versicherung",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -613,7 +625,9 @@
     "t": 181
    },
    "example_new": "Er bekommt Sozialhilfe.",
-   "note": "heute: das Bürgergeld"
+   "note": "heute: das Bürgergeld",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -629,7 +643,9 @@
     "t": 181
    },
    "example_new": "Die soziale Absicherung ist in Deutschland gut.",
-   "note": "die Absicherung (chapter 61)"
+   "note": "die Absicherung (chapter 61)",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -661,7 +677,9 @@
     "text": "ist auf jeden Fall die Bundesliga",
     "t": 198
    },
-   "example_new": "Am Samstag läuft die Bundesliga."
+   "example_new": "Am Samstag läuft die Bundesliga.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -676,7 +694,9 @@
     "text": "Und vielleicht das Sozialsystem an sich",
     "t": 198
    },
-   "example_new": "Das Sozialsystem muss reformiert werden."
+   "example_new": "Das Sozialsystem muss reformiert werden.",
+   "icon": "social",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -738,7 +758,9 @@
     "text": "vor allen Dingen die Hauptstadt",
     "t": 218
    },
-   "example_new": "Berlin ist die Hauptstadt von Deutschland."
+   "example_new": "Berlin ist die Hauptstadt von Deutschland.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -819,7 +841,8 @@
      "das Rechtssystem",
      "hungern",
      "kündigen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Freiheit und Sicherheit",
@@ -830,7 +853,8 @@
      "sicher",
      "stabil",
      "ein Leben führen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -840,7 +864,8 @@
      "trocken",
      "verbesserungswürdig",
      "grundsätzlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
@@ -852,7 +877,8 @@
      "besorgen",
      "die Bundesliga",
      "die Hauptstadt"
-    ]
+    ],
+    "icon": "clock"
    }
   ]
  },

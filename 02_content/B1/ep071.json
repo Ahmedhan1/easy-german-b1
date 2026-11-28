@@ -694,7 +694,9 @@
     "t": 110
    },
    "example_new": "Keinen Plan, wo er ist.",
-   "note": "= keine Ahnung"
+   "note": "= keine Ahnung",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -726,7 +728,9 @@
    },
    "example_new": "Er hat den Schiedsrichter beschimpft.",
    "forms": "beschimpft – hat beschimpft",
-   "note": "+ Akk."
+   "note": "+ Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -742,7 +746,9 @@
     "t": 138
    },
    "example_new": "Seine Worte waren sehr verletzend.",
-   "note": "verletzen"
+   "note": "verletzen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -757,7 +763,9 @@
     "text": "Wenn du gerade durch eine Scherbe gefahren bist",
     "t": 173
    },
-   "example_new": "Pass auf, da liegen Scherben!"
+   "example_new": "Pass auf, da liegen Scherben!",
+   "icon": "glass",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -772,7 +780,9 @@
     "text": "und dein Reifen wird platt",
     "t": 173
    },
-   "example_new": "Mein Fahrrad hat einen platten Reifen."
+   "example_new": "Mein Fahrrad hat einen platten Reifen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -788,7 +798,9 @@
     "t": 173
    },
    "example_new": "Der Reifen ist platt.",
-   "note": "ugs. auch: müde (Ich bin platt.)"
+   "note": "ugs. auch: müde (Ich bin platt.)",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -803,7 +815,9 @@
     "text": "und du musst dringend wohin",
     "t": 173
    },
-   "example_new": "Ich muss dringend telefonieren."
+   "example_new": "Ich muss dringend telefonieren.",
+   "icon": "urgent",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -820,7 +834,9 @@
    },
    "example_new": "Reg dich nicht so auf!",
    "forms": "regt sich auf – hat sich aufgeregt",
-   "note": "sich aufregen über + Akk."
+   "note": "sich aufregen über + Akk.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -835,7 +851,9 @@
     "text": "Neulich wollte ich zum Beispiel eine Dienstreise genehmigt bekommen.",
     "t": 203
    },
-   "example_new": "Nächste Woche habe ich eine Dienstreise nach Wien."
+   "example_new": "Nächste Woche habe ich eine Dienstreise nach Wien.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -852,7 +870,9 @@
    },
    "example_new": "Der Chef hat meinen Urlaub genehmigt.",
    "forms": "genehmigt – hat genehmigt",
-   "note": "die Genehmigung"
+   "note": "die Genehmigung",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -869,7 +889,9 @@
    },
    "example_new": "Ich ärgere mich über den Stau.",
    "forms": "ärgert sich – hat sich geärgert",
-   "note": "sich ärgern über + Akk.; der Ärger"
+   "note": "sich ärgern über + Akk.; der Ärger",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -884,7 +906,9 @@
     "text": "da habe ich ein bisschen vor mich hin geflucht",
     "t": 203
    },
-   "example_new": "Er summt vor sich hin."
+   "example_new": "Er summt vor sich hin.",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -899,7 +923,9 @@
     "text": "Ganz normaler Sprachgebrauch.",
     "t": 225
    },
-   "example_new": "Im heutigen Sprachgebrauch ist das Wort selten."
+   "example_new": "Im heutigen Sprachgebrauch ist das Wort selten.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -915,7 +941,9 @@
     "t": 246
    },
    "example_new": "Die Milch ist ausgelaufen.",
-   "forms": "läuft aus – ist ausgelaufen"
+   "forms": "läuft aus – ist ausgelaufen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -931,7 +959,9 @@
     "t": 259
    },
    "example_new": "Das Messer ist stumpf.",
-   "note": "Gegenteil: scharf"
+   "note": "Gegenteil: scharf",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -947,7 +977,9 @@
     "t": 259
    },
    "example_new": "Im Zoo gibt es viele Affen.",
-   "note": "n-Deklination; als Schimpfwort mild"
+   "note": "n-Deklination; als Schimpfwort mild",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -964,7 +996,9 @@
    },
    "example_new": "Hoffentlich haut das mit dem Termin hin.",
    "forms": "haut hin – hat hingehauen",
-   "note": "= klappen"
+   "note": "= klappen",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -980,7 +1014,9 @@
     "t": 288
    },
    "example_new": "Sei nicht so ungeduldig!",
-   "note": "die Geduld"
+   "note": "die Geduld",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -996,7 +1032,9 @@
     "t": 288
    },
    "example_new": "Hat es mit der Wohnung geklappt?",
-   "forms": "klappt – hat geklappt"
+   "forms": "klappt – hat geklappt",
+   "icon": "hand-grab",
+   "icon_auto": true
   },
   {
    "id": "v26",
@@ -1012,7 +1050,9 @@
     "t": 288
    },
    "example_new": "Bei dem Lärm drehe ich durch!",
-   "forms": "dreht durch – ist durchgedreht"
+   "forms": "dreht durch – ist durchgedreht",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v27",
@@ -1027,7 +1067,9 @@
     "text": "dann hat der Türsteher mich rausgetragen",
     "t": 347
    },
-   "example_new": "Der Türsteher lässt uns nicht rein."
+   "example_new": "Der Türsteher lässt uns nicht rein.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v28",
@@ -1042,7 +1084,9 @@
     "text": "Ein Monat Hausverbot",
     "t": 347
    },
-   "example_new": "Er hat Hausverbot im Club."
+   "example_new": "Er hat Hausverbot im Club.",
+   "icon": "ban",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1057,7 +1101,8 @@
      "ungeduldig",
      "verletzend",
      "beschimpfen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Alltagsprobleme",
@@ -1071,7 +1116,8 @@
      "genehmigen",
      "der Türsteher",
      "das Hausverbot"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Umgangssprache",
@@ -1082,7 +1128,8 @@
      "vor sich hin",
      "der Affe",
      "stumpf"
-    ]
+    ],
+    "icon": "hand-grab"
    },
    {
     "label": "Sprache und Gewohnheiten",
@@ -1094,7 +1141,8 @@
      "schlau",
      "dumm",
      "zur Welt bringen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

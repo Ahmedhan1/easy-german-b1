@@ -435,7 +435,9 @@
     "t": 19
    },
    "example_new": "Was magst du an deinem Job?",
-   "forms": "mag – hat gemocht"
+   "forms": "mag – hat gemocht",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -452,7 +454,9 @@
    },
    "example_new": "Das Ergebnis hat mich überrascht.",
    "forms": "überrascht – hat überrascht",
-   "note": "die Überraschung"
+   "note": "die Überraschung",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -483,7 +487,9 @@
     "t": 40
    },
    "example_new": "Er kann Tierstimmen nachmachen.",
-   "forms": "macht nach – hat nachgemacht"
+   "forms": "macht nach – hat nachgemacht",
+   "icon": "copy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -610,7 +616,9 @@
     "t": 77
    },
    "example_new": "Sag mir ehrlich deine Meinung!",
-   "note": "die Ehrlichkeit"
+   "note": "die Ehrlichkeit",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -626,7 +634,9 @@
     "t": 84
    },
    "example_new": "Es ist unhöflich, nicht zu grüßen.",
-   "note": "Gegenteil: höflich"
+   "note": "Gegenteil: höflich",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -673,7 +683,9 @@
     "t": 96
    },
    "example_new": "London ist eine teure Stadt.",
-   "note": "Gegenteil: billig, günstig"
+   "note": "Gegenteil: billig, günstig",
+   "icon": "coin-euro",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -705,7 +717,9 @@
     "text": "Aber ich bin mir bewusst, dass es sie gibt.",
     "t": 107
    },
-   "example_new": "Ich bin mir des Problems bewusst."
+   "example_new": "Ich bin mir des Problems bewusst.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -736,7 +750,9 @@
     "text": "Ich sag mal: teilweise.",
     "t": 122
    },
-   "example_new": "Das stimmt nur teilweise."
+   "example_new": "Das stimmt nur teilweise.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -751,7 +767,9 @@
     "text": "Noch von der Musik her.",
     "t": 122
    },
-   "example_new": "Vom Preis her ist das okay."
+   "example_new": "Vom Preis her ist das okay.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -797,7 +815,9 @@
     "text": "Ja, das stimmt.",
     "t": 136
    },
-   "example_new": "Das stimmt, du hast recht."
+   "example_new": "Das stimmt, du hast recht.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -812,7 +832,9 @@
     "text": "Vor allem den Fußball.",
     "t": 66
    },
-   "example_new": "Am Samstag schauen wir Fußball."
+   "example_new": "Am Samstag schauen wir Fußball.",
+   "icon": "ball-football",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -828,7 +850,8 @@
      "der Schotte",
      "grau",
      "teuer"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Kultur",
@@ -839,7 +862,8 @@
      "beeinflussen",
      "die Marke",
      "probieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Meinung",
@@ -852,7 +876,8 @@
      "von … her",
      "das stimmt",
      "nichts Besonderes"
-    ]
+    ],
+    "icon": "thumb-up"
    },
    {
     "label": "Denken",
@@ -861,7 +886,8 @@
      "sich bewusst sein",
      "kennenlernen",
      "nachmachen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
