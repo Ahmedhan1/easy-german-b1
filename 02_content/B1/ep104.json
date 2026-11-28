@@ -1,0 +1,2107 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 104,
+ "video_id": "JwzYaIz6GMc",
+ "video_title": "What is your profession? | Easy German 266",
+ "duration_s": 512,
+ "title_de": "Was sind Sie von Beruf?",
+ "title_en": "What is your profession?",
+ "hook": "A sculptor, a teacher, an actor, a chemist and a curator who 'studied the history of machines': people in Berlin talk about their jobs, how they came to them – and what they would choose if they could start again.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann meinen Beruf und meinen Werdegang beschreiben.",
+   "en": "I can describe my job and career path."
+  },
+  {
+   "de": "Ich kann sagen, was ich mit einer neuen Chance machen würde.",
+   "en": "I can say what I would do with a new chance."
+  },
+  {
+   "de": "Ich kenne männliche und weibliche Berufsbezeichnungen.",
+   "en": "I know male and female job titles."
+  },
+  {
+   "de": "Ich verwende Infinitive mit zu.",
+   "en": "I use infinitives with zu."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Berufe sprechen",
+   "Werdegang beschreiben",
+   "Berufswünsche äußern"
+  ],
+  "wortschatz": [
+   "Berufe",
+   "Studium und Ausbildung",
+   "Lebensweg"
+  ],
+  "grammatik": [
+   "Berufe mit -in",
+   "Konjunktiv II",
+   "zu + Infinitiv"
+  ],
+  "aussprache": [
+   "Endung -in vs. -innen"
+  ],
+  "landeskunde": "Ausbildung oder Studium?",
+  "film": "What is your profession?"
+ },
+ "meet_episode": {
+  "intro": "An Easy German interviewer asks people in Berlin what their job is, how they chose it and whether they would choose it again.",
+  "speakers": [
+   {
+    "name": "Interviewer",
+    "role": "host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What is your job – or your dream job?",
+   "How did you choose it?",
+   "Would you choose the same again?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Jobs and careers",
+      "Hobbies",
+      "Holidays"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Would most people choose their job again?",
+     "options": [
+      "Yes",
+      "No",
+      "They don't say"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the German studies student recommend to learners?",
+     "options": [
+      "Meet native speakers",
+      "Watch films",
+      "Read grammar books"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where did the sculptor take a holiday course?",
+     "options": [
+      "In France",
+      "In Italy",
+      "In Berlin"
+     ],
+     "answer": 0,
+     "t": 85
+    },
+    {
+     "q": "What did the curator study?",
+     "options": [
+      "History of technology",
+      "Chemistry",
+      "Art"
+     ],
+     "answer": 0,
+     "t": 153
+    },
+    {
+     "q": "What does the social project do?",
+     "options": [
+      "Supports refugees who want to start a business",
+      "Builds houses",
+      "Teaches children"
+     ],
+     "answer": 0,
+     "t": 249
+    },
+    {
+     "q": "What did the German studies student miss in England?",
+     "options": [
+      "Having a word for everything",
+      "The food",
+      "Her family"
+     ],
+     "answer": 0,
+     "t": 202
+    },
+    {
+     "q": "Where should learners live, according to her?",
+     "options": [
+      "In the north",
+      "In Bavaria",
+      "In Baden-Württemberg"
+     ],
+     "answer": 0,
+     "t": 455
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interviewerin",
+   "text": "Diese Woche sprechen wir bei Easy German über Berufe. Ich möchte gerne von den Leuten auf der Straße wissen, welchen Beruf sie haben und wie sie zu diesem Beruf gekommen sind. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 18,
+   "speaker": "Interviewerin",
+   "text": "Was sind Sie von Beruf?"
+  },
+  {
+   "id": "s003",
+   "t": 21,
+   "speaker": "Person 1",
+   "text": "Bildhauerin."
+  },
+  {
+   "id": "s004",
+   "t": 21,
+   "speaker": "Interviewerin",
+   "text": "Was sind Sie von Beruf?"
+  },
+  {
+   "id": "s005",
+   "t": 24,
+   "speaker": "Person 2",
+   "text": "Erzieherin."
+  },
+  {
+   "id": "s006",
+   "t": 25,
+   "speaker": "Person 3",
+   "text": "Grundschullehrerin."
+  },
+  {
+   "id": "s007",
+   "t": 25,
+   "speaker": "Person 4",
+   "text": "Designer."
+  },
+  {
+   "id": "s008",
+   "t": 27,
+   "speaker": "Interviewerin",
+   "text": "Und was designen Sie?"
+  },
+  {
+   "id": "s009",
+   "t": 32,
+   "speaker": "Person 4",
+   "text": "Also, Grafikdesign: Drucksachen, Broschüren.",
+   "flag": "unclear",
+   "note": "ASR: 'was die seinen sie'"
+  },
+  {
+   "id": "s010",
+   "t": 38,
+   "speaker": "Person 5",
+   "text": "Schauspieler."
+  },
+  {
+   "id": "s011",
+   "t": 38,
+   "speaker": "Interviewerin",
+   "text": "Und wen erziehen Sie?"
+  },
+  {
+   "id": "s012",
+   "t": 42,
+   "speaker": "Person 2",
+   "text": "Grundschulkinder."
+  },
+  {
+   "id": "s013",
+   "t": 43,
+   "speaker": "Person 6",
+   "text": "Ich bin Germanistin, Promotionsstudentin."
+  },
+  {
+   "id": "s014",
+   "t": 46,
+   "speaker": "Interviewerin",
+   "text": "Und was werden Sie von Beruf, wenn Sie Ihr Studium abschließen?"
+  },
+  {
+   "id": "s015",
+   "t": 54,
+   "speaker": "Person 6",
+   "text": "Ich will vielleicht im Verlag arbeiten oder als Pressesprecherin. Mal gucken."
+  },
+  {
+   "id": "s016",
+   "t": 58,
+   "speaker": "Interviewerin",
+   "text": "Was sind Sie von Beruf?"
+  },
+  {
+   "id": "s017",
+   "t": 60,
+   "speaker": "Person 7",
+   "text": "Chemiker."
+  },
+  {
+   "id": "s018",
+   "t": 61,
+   "speaker": "Person 8",
+   "text": "Ich arbeite in einem sozialen Projekt."
+  },
+  {
+   "id": "s019",
+   "t": 63,
+   "speaker": "Person 9",
+   "text": "Ich bin Schüler."
+  },
+  {
+   "id": "s020",
+   "t": 65,
+   "speaker": "Interviewerin",
+   "text": "Was ist deine Schule?"
+  },
+  {
+   "id": "s021",
+   "t": 67,
+   "speaker": "Person 9",
+   "text": "Ein Gymnasium."
+  },
+  {
+   "id": "s022",
+   "t": 69,
+   "speaker": "Person 10",
+   "text": "Ich bin Studentin."
+  },
+  {
+   "id": "s023",
+   "t": 70,
+   "speaker": "Interviewerin",
+   "text": "Und was studierst du?"
+  },
+  {
+   "id": "s024",
+   "t": 71,
+   "speaker": "Person 10",
+   "text": "Ich studiere VWL an der Humboldt."
+  },
+  {
+   "id": "s025",
+   "t": 74,
+   "speaker": "Person 11",
+   "text": "Ich bin Kuratorin und Wissenschaftlerin.",
+   "flag": "unclear",
+   "note": "ASR: 'kuratoren'"
+  },
+  {
+   "id": "s026",
+   "t": 76,
+   "speaker": "Person 12",
+   "text": "Ich bin Studentin."
+  },
+  {
+   "id": "s027",
+   "t": 78,
+   "speaker": "Interviewerin",
+   "text": "Was studieren Sie?"
+  },
+  {
+   "id": "s028",
+   "t": 79,
+   "speaker": "Person 12",
+   "text": "Psychologie."
+  },
+  {
+   "id": "s029",
+   "t": 79,
+   "speaker": "Interviewerin",
+   "text": "Und wie kamen Sie dazu, diesen Beruf zu wählen?"
+  },
+  {
+   "id": "s030",
+   "t": 85,
+   "speaker": "Person 1",
+   "text": "Ich habe in Frankreich einen Ferienkurs besucht, wo man die kleinen Modelle eines französischen Bildhauers nachmodellieren konnte. Und dann hatte ich auch Kunst-Leistungskurs in der Schule, und dann hat sich das so ergeben."
+  },
+  {
+   "id": "s031",
+   "t": 103,
+   "speaker": "Interviewerin",
+   "text": "Und wie kamen Sie zu diesem Beruf?"
+  },
+  {
+   "id": "s032",
+   "t": 106,
+   "speaker": "Person 4",
+   "text": "Eine gute Frage. Ich weiß es ehrlich gesagt nicht. Wahrscheinlich durch tausend Interessen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s033",
+   "t": 112,
+   "speaker": "Interviewerin",
+   "text": "Und wie kommt man zu dem Beruf?"
+  },
+  {
+   "id": "s034",
+   "t": 115,
+   "speaker": "Person 3",
+   "text": "Indem man in der Schule geärgert wurde und denkt, man kann es besser machen mit den Schülern.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s035",
+   "t": 121,
+   "speaker": "Person 4",
+   "text": "Weil ich mich für Gestaltung interessiert habe und das ein ganz guter Kompromiss war.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 128,
+   "speaker": "Interviewerin",
+   "text": "Und wie kamen Sie zum Schauspielen?"
+  },
+  {
+   "id": "s037",
+   "t": 130,
+   "speaker": "Person 5",
+   "text": "Das war schon ein großer Wunsch als Kind.",
+   "flag": "unclear",
+   "note": "ASR: 'zu erarbeiten'"
+  },
+  {
+   "id": "s038",
+   "t": 137,
+   "speaker": "Interviewerin",
+   "text": "Wie sind Sie Chemiker geworden?"
+  },
+  {
+   "id": "s039",
+   "t": 139,
+   "speaker": "Person 7",
+   "text": "Durch eine Ausbildung."
+  },
+  {
+   "id": "s040",
+   "t": 140,
+   "speaker": "Person 8",
+   "text": "Ich glaube, dass man beruflich auch mehr machen kann, als nur auf sich zu schauen. Deswegen habe ich mich dazu entschlossen, in einem sozialen Projekt zu arbeiten."
+  },
+  {
+   "id": "s041",
+   "t": 150,
+   "speaker": "Interviewerin",
+   "text": "Was muss man studieren, um so einen interessanten Job zu machen wie Sie?"
+  },
+  {
+   "id": "s042",
+   "t": 153,
+   "speaker": "Person 11",
+   "text": "Ich glaube, ich bin eine Quereinsteigerin. Ich habe Technikgeschichte studiert. Das ist das Gleiche wie Kunstgeschichte, nur mit Maschinen."
+  },
+  {
+   "id": "s043",
+   "t": 160,
+   "speaker": "Person 9",
+   "text": "Ich will auf jeden Fall noch studieren."
+  },
+  {
+   "id": "s044",
+   "t": 163,
+   "speaker": "Interviewerin",
+   "text": "Und machst du dir schon Gedanken über den Beruf?"
+  },
+  {
+   "id": "s045",
+   "t": 167,
+   "speaker": "Person 9",
+   "text": "Nein, nicht wirklich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 169,
+   "speaker": "Interviewerin",
+   "text": "Und wie wird wahrscheinlich Ihr Job später aussehen?"
+  },
+  {
+   "id": "s047",
+   "t": 173,
+   "speaker": "Person 12",
+   "text": "Ich werde wahrscheinlich Psychotherapeutin werden."
+  },
+  {
+   "id": "s048",
+   "t": 175,
+   "speaker": "Interviewerin",
+   "text": "Und warum ist das toll?"
+  },
+  {
+   "id": "s049",
+   "t": 177,
+   "speaker": "Person 12",
+   "text": "Ich arbeite gerne mit Menschen, und ich mache mir gerne viele Gedanken darüber, warum die Menschen tun, was sie tun."
+  },
+  {
+   "id": "s050",
+   "t": 186,
+   "speaker": "Interviewerin",
+   "text": "Es ist toll. Ich habe einen Freund, der auch Therapeut ist, und es ist wirklich eine Freude, mit ihm ein paar Bierchen zu trinken."
+  },
+  {
+   "id": "s051",
+   "t": 193,
+   "speaker": "Person 12",
+   "text": "Ja, es ist ganz spannend."
+  },
+  {
+   "id": "s052",
+   "t": 195,
+   "speaker": "Interviewerin",
+   "text": "Und wie gefällt Ihnen die deutsche Sprache?"
+  },
+  {
+   "id": "s053",
+   "t": 197,
+   "speaker": "Person 6",
+   "text": "Ich bin großer Fan. Ich habe sie ja auch studiert."
+  },
+  {
+   "id": "s054",
+   "t": 200,
+   "speaker": "Interviewerin",
+   "text": "Und was ist das Schönste an der deutschen Sprache?"
+  },
+  {
+   "id": "s055",
+   "t": 202,
+   "speaker": "Person 6",
+   "text": "Die Vielfalt, würde ich sagen. Man kann sehr viel ausdrücken. Ich war jetzt ein Jahr in England und muss sagen, das hat mir schon ein bisschen gefehlt: für alles ein Wort zu haben."
+  },
+  {
+   "id": "s056",
+   "t": 214,
+   "speaker": "Interviewerin",
+   "text": "Und was möchtest du werden?"
+  },
+  {
+   "id": "s057",
+   "t": 216,
+   "speaker": "Person 13",
+   "text": "Gitarrist."
+  },
+  {
+   "id": "s058",
+   "t": 218,
+   "speaker": "Interviewerin",
+   "text": "Wie würden Sie Ihre Arbeit konkret beschreiben? Was machen Sie eigentlich?"
+  },
+  {
+   "id": "s059",
+   "t": 226,
+   "speaker": "Person 2",
+   "text": "Erziehen. Wir bereiten die Kinder auf das Berufsleben vor.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s060",
+   "t": 229,
+   "speaker": "Interviewerin",
+   "text": "Und schauspielern Sie nicht nur im Film oder im Theater?"
+  },
+  {
+   "id": "s061",
+   "t": 238,
+   "speaker": "Person 5",
+   "text": "Interessante philosophische Frage. Ja, wir schauspielern auch im Leben.",
+   "flag": "unclear",
+   "note": "Question partly unclear"
+  },
+  {
+   "id": "s062",
+   "t": 242,
+   "speaker": "Interviewerin",
+   "text": "Und können Sie uns in Kürze dieses Projekt beschreiben? Worum geht es in diesem Projekt?"
+  },
+  {
+   "id": "s063",
+   "t": 249,
+   "speaker": "Person 8",
+   "text": "Wir unterstützen geflüchtete Menschen, die sich in Deutschland selbstständig machen wollen."
+  },
+  {
+   "id": "s064",
+   "t": 253,
+   "speaker": "Interviewerin",
+   "text": "Das ist toll. Ich habe vor Kurzem gelesen, dass ein Drittel der Flüchtlinge schon arbeitet. Und das ist eine gute Nachricht."
+  },
+  {
+   "id": "s065",
+   "t": 262,
+   "speaker": "Person 8",
+   "text": "Ja, definitiv. Und der Rest studiert oft, weil das sehr viele junge Leute sind. Genau, es gibt Möglichkeiten zu arbeiten, es gibt Möglichkeiten zu studieren, und Selbstständigkeit ist auch ein Thema. Und darum kümmern wir uns.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s066",
+   "t": 275,
+   "speaker": "Interviewerin",
+   "text": "Und schreiben Sie Bücher?"
+  },
+  {
+   "id": "s067",
+   "t": 277,
+   "speaker": "Person 6",
+   "text": "Meine Doktorarbeit wird ein Buch. Deshalb ja."
+  },
+  {
+   "id": "s068",
+   "t": 279,
+   "speaker": "Interviewerin",
+   "text": "Und wenn du jetzt die Chance hättest, neu anzufangen, was wäre dein Berufstraum?"
+  },
+  {
+   "id": "s069",
+   "t": 290,
+   "speaker": "Person 10",
+   "text": "Vielleicht irgendwas mit Chemie, weil Chemie finde ich super. Also auf jeden Fall vielleicht irgendwas mit Pharmazie, Medizin.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s070",
+   "t": 299,
+   "speaker": "Interviewerin",
+   "text": "Und wenn Sie die Chance hätten, noch mal zu wählen, würden Sie noch mal gerne Bildhauerin werden oder vielleicht lieber etwas anderes?"
+  },
+  {
+   "id": "s071",
+   "t": 310,
+   "speaker": "Person 1",
+   "text": "Ich würde wieder Bildhauerei machen, aber ich würde gleich figürliche Kunst im Studium studieren und parallel abstrakte Kunst. Also diese beiden Schienen: figürliche Kunst und abstrakte Kunst.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s072",
+   "t": 323,
+   "speaker": "Interviewerin",
+   "text": "Und wenn Sie eine neue Chance hätten, einen Beruf zu wählen, würden Sie das Gleiche wählen?"
+  },
+  {
+   "id": "s073",
+   "t": 329,
+   "speaker": "Person 14",
+   "text": "Also, ja. Ich habe jetzt tatsächlich mein Studium angefangen als Sozialarbeiter. Aber ja, ich würde es immer wieder machen."
+  },
+  {
+   "id": "s074",
+   "t": 338,
+   "speaker": "Interviewerin",
+   "text": "Wenn Sie die Chance hätten, einen anderen Beruf zu erlernen, würden Sie …?"
+  },
+  {
+   "id": "s075",
+   "t": 345,
+   "speaker": "Person 5",
+   "text": "Es gibt nichts anderes für mich. Ich meine, das ist mein Traumberuf, nichts anderes."
+  },
+  {
+   "id": "s076",
+   "t": 352,
+   "speaker": "Person 11",
+   "text": "Ja, es gibt andere Dinge, die mich auch interessieren."
+  },
+  {
+   "id": "s077",
+   "t": 357,
+   "speaker": "Interviewerin",
+   "text": "Was zum Beispiel?"
+  },
+  {
+   "id": "s078",
+   "t": 358,
+   "speaker": "Person 11",
+   "text": "Was ich zum Beispiel ganz spannend finde, ist Orthopädietechnik, also die ganze Technik dahinter, so Prothesen und so was.",
+   "flag": "unclear",
+   "note": "ASR: 'otto partie'"
+  },
+  {
+   "id": "s079",
+   "t": 375,
+   "speaker": "Interviewerin",
+   "text": "Und wenn Sie die Chance hätten, einen anderen Beruf anzustreben, was wäre das?"
+  },
+  {
+   "id": "s080",
+   "t": 383,
+   "speaker": "Person 7",
+   "text": "Lehrer, vielleicht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s081",
+   "t": 384,
+   "speaker": "Interviewerin",
+   "text": "Und haben Sie sich irgendwann überlegt: Vielleicht würde ich doch gerne einen anderen Beruf wählen? Und wenn ja, was wäre das?"
+  },
+  {
+   "id": "s082",
+   "t": 393,
+   "speaker": "Person 2",
+   "text": "Nein, das ist schon mein zweiter Berufswunsch. Ich habe vorher Erzieherin gelernt und wollte dann gerne Psychologin werden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s083",
+   "t": 403,
+   "speaker": "Interviewerin",
+   "text": "Warum mögen Sie Ihren Beruf?"
+  },
+  {
+   "id": "s084",
+   "t": 407,
+   "speaker": "Person 3",
+   "text": "Weil die Kinder einem etwas geben, was ganz besonders ist. Ich habe die Kleinkinder, die so sechs, sieben Jahre alt sind, und die sind einfach noch mit ganz viel Herz dabei. Die sind so herzlich und so lieb, liebevoll, und das macht einfach Spaß, den Kindern etwas beizubringen. Das ist einfach irgendwie eine Berufung, Lehrer zu sein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s085",
+   "t": 429,
+   "speaker": "Interviewerin",
+   "text": "Was würden Sie Menschen, die Deutsch lernen, empfehlen, um Deutsch besser zu lernen?"
+  },
+  {
+   "id": "s086",
+   "t": 441,
+   "speaker": "Person 6",
+   "text": "Im Grunde genommen muss man sich schon mit Muttersprachlern treffen und sich vielleicht irgendwie im Café verabreden und so Patenschaften übernehmen. Weil das ist das größte Glücksgefühl: wenn man merkt, dass man versteht, was der andere sagt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s087",
+   "t": 455,
+   "speaker": "Person 6",
+   "text": "Vielleicht auch nicht mit stark Dialekt sprechenden Menschen zusammen sein. Ich habe in Baden-Württemberg eine Zeit lang mit Koreanern zusammengewohnt. Die haben da gar nichts verstanden. Das war sehr frustrierend. Im Norden wohnen, würde ich vorschlagen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s088",
+   "t": 468,
+   "speaker": "Interviewerin",
+   "text": "Und jetzt seid ihr dran! Erzählt uns, was euer Beruf oder euer Berufswunsch ist und wie ihr dazu gekommen seid, hier unten in die Kommentare. Wir freuen uns auf eure Antworten. Tschüss und bis zur nächsten Woche!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 479,
+   "asr": "Membership exercises and subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:59–08:32) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews; the interviewer is not named in the video. Captions are partly garbled; unclear passages are reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "easyjet",
+   "edited": "Easy German",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 27,
+   "asr": "was die seinen sie",
+   "edited": "was designen Sie",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 38,
+   "asr": "wen erzielen sie",
+   "edited": "wen erziehen Sie",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 71,
+   "asr": "kuratoren",
+   "edited": "Kuratorin",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 126,
+   "asr": "wie kamen sie zu erarbeiten",
+   "edited": "Und wie kamen Sie zum Schauspielen?",
+   "reason": "ASR; answer context",
+   "confidence": "low"
+  },
+  {
+   "t": 134,
+   "asr": "das ganze als kind mal dass inklusion",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 160,
+   "asr": "ich will dass immer noch studieren",
+   "edited": "Ich will auf jeden Fall noch studieren.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 192,
+   "asr": "ein paar bierchen",
+   "edited": "ein paar Bierchen",
+   "reason": "Kept (harmless)",
+   "confidence": "high"
+  },
+  {
+   "t": 224,
+   "asr": "das beredte die kinder",
+   "edited": "Wir bereiten die Kinder",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 256,
+   "asr": "das ist eine gute nacht",
+   "edited": "eine gute Nachricht",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 264,
+   "asr": "und der db und der rest",
+   "edited": "Und der Rest",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 290,
+   "asr": "zugezogen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 308,
+   "asr": "ein stuckateur lehman nicht",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 341,
+   "asr": "würden sie also ca ja es gibt nicht einmal das für mich",
+   "edited": "Es gibt nichts anderes für mich.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 356,
+   "asr": "otto partie",
+   "edited": "Orthopädietechnik",
+   "reason": "ASR; 'Prothesen'",
+   "confidence": "medium"
+  },
+  {
+   "t": 380,
+   "asr": "lehrer virtuell",
+   "edited": "Lehrer, vielleicht.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 397,
+   "asr": "ihren wirt",
+   "edited": "Ihren Beruf",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 407,
+   "asr": "dass es nach so viel spaß war ein",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 431,
+   "asr": "deut besser zu erleben … könne man die freude kriegen",
+   "edited": "Deutsch besser zu lernen",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 455,
+   "asr": "dialekt sprechenden hund",
+   "edited": "Dialekt sprechenden Menschen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 455,
+   "asr": "eine zeitige",
+   "edited": "eine Zeit lang",
+   "reason": "ASR",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Beruf",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Berufe",
+   "en": "profession, job",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Was sind Sie von Beruf?",
+    "t": 18
+   },
+   "example_new": "Mein Beruf macht mir Spaß.",
+   "note": "beruflich"
+  },
+  {
+   "id": "v02",
+   "de": "Bildhauerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Bildhauerinnen",
+   "en": "sculptor (f)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Bildhauerin.",
+    "t": 21
+   },
+   "example_new": "Die Bildhauerin arbeitet mit Stein.",
+   "note": "der Bildhauer, die Bildhauerei"
+  },
+  {
+   "id": "v03",
+   "de": "Erzieherin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Erzieherinnen",
+   "en": "nursery teacher, educator (f)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Erzieherin.",
+    "t": 24
+   },
+   "example_new": "Die Erzieherin spielt mit den Kindern.",
+   "note": "erziehen"
+  },
+  {
+   "id": "v04",
+   "de": "Promotionsstudentin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Promotionsstudentinnen",
+   "en": "PhD student (f)",
+   "level": "extra",
+   "group": "Studium",
+   "example_video": {
+    "text": "Ich bin Germanistin, Promotionsstudentin.",
+    "t": 43
+   },
+   "example_new": "Sie ist Promotionsstudentin in Leipzig.",
+   "note": "die Promotion = PhD"
+  },
+  {
+   "id": "v05",
+   "de": "ein Studium abschließen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to complete one's studies",
+   "level": "expression",
+   "group": "Studium",
+   "example_video": {
+    "text": "wenn Sie Ihr Studium abschließen",
+    "t": 46
+   },
+   "example_new": "Er hat sein Studium 2020 abgeschlossen."
+  },
+  {
+   "id": "v06",
+   "de": "Verlag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Verlage",
+   "en": "publishing house",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich will vielleicht im Verlag arbeiten",
+    "t": 54
+   },
+   "example_new": "Der Verlag veröffentlicht Kinderbücher."
+  },
+  {
+   "id": "v07",
+   "de": "Pressesprecherin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Pressesprecherinnen",
+   "en": "press officer (f)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "oder als Pressesprecherin",
+    "t": 54
+   },
+   "example_new": "Die Pressesprecherin gibt ein Interview."
+  },
+  {
+   "id": "v08",
+   "de": "Wissenschaftlerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Wissenschaftlerinnen",
+   "en": "scientist, researcher (f)",
+   "level": "core",
+   "group": "Berufe",
+   "example_video": {
+    "text": "Ich bin Kuratorin und Wissenschaftlerin.",
+    "t": 74
+   },
+   "example_new": "Die Wissenschaftlerin forscht zum Klima."
+  },
+  {
+   "id": "v09",
+   "de": "sich ergeben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to come about, to turn out",
+   "level": "core",
+   "group": "Lebensweg",
+   "example_video": {
+    "text": "und dann hat sich das so ergeben",
+    "t": 85
+   },
+   "example_new": "Die Gelegenheit hat sich zufällig ergeben.",
+   "forms": "ergibt sich – hat sich ergeben"
+  },
+  {
+   "id": "v10",
+   "de": "Leistungskurs",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Leistungskurse",
+   "en": "advanced course (Abitur)",
+   "level": "extra",
+   "group": "Schule",
+   "example_video": {
+    "text": "dann hatte ich auch Kunst-Leistungskurs in der Schule",
+    "t": 85
+   },
+   "example_new": "Mein Leistungskurs war Mathe."
+  },
+  {
+   "id": "v11",
+   "de": "Kompromiss",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Kompromisse",
+   "en": "compromise",
+   "level": "core",
+   "group": "Lebensweg",
+   "example_video": {
+    "text": "das ein ganz guter Kompromiss war",
+    "t": 121
+   },
+   "example_new": "Wir haben einen Kompromiss gefunden."
+  },
+  {
+   "id": "v12",
+   "de": "Ausbildung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausbildungen",
+   "en": "vocational training",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "Durch eine Ausbildung.",
+    "t": 139
+   },
+   "example_new": "Sie macht eine Ausbildung zur Köchin."
+  },
+  {
+   "id": "v13",
+   "de": "sich entschließen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to decide, to make up one's mind",
+   "level": "core",
+   "group": "Lebensweg",
+   "example_video": {
+    "text": "habe ich mich dazu entschlossen, in einem sozialen Projekt zu arbeiten",
+    "t": 140
+   },
+   "example_new": "Ich habe mich entschlossen, Medizin zu studieren.",
+   "forms": "entschließt sich – hat sich entschlossen"
+  },
+  {
+   "id": "v14",
+   "de": "Quereinsteigerin",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Quereinsteigerinnen",
+   "en": "career changer (f)",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "ich bin eine Quereinsteigerin",
+    "t": 153
+   },
+   "example_new": "Als Quereinsteiger arbeitet er jetzt als Lehrer.",
+   "note": "der Quereinstieg"
+  },
+  {
+   "id": "v15",
+   "de": "sich Gedanken machen über",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to think about, to consider",
+   "level": "expression",
+   "group": "Denken",
+   "example_video": {
+    "text": "Und machst du dir schon Gedanken über den Beruf?",
+    "t": 163
+   },
+   "example_new": "Mach dir keine Gedanken darüber!"
+  },
+  {
+   "id": "v16",
+   "de": "Vielfalt",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "variety, diversity",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Die Vielfalt, würde ich sagen.",
+    "t": 202
+   },
+   "example_new": "Ich liebe die Vielfalt in Berlin.",
+   "note": "vielfältig"
+  },
+  {
+   "id": "v17",
+   "de": "fehlen",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to be missing, to miss",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "das hat mir schon ein bisschen gefehlt",
+    "t": 202
+   },
+   "example_new": "Du fehlst mir!",
+   "forms": "fehlt – hat gefehlt",
+   "note": "Person who misses = dative"
+  },
+  {
+   "id": "v18",
+   "de": "vorbereiten auf",
+   "pos": "Verb, trennbar + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to prepare for",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "Wir bereiten die Kinder auf das Berufsleben vor.",
+    "t": 226
+   },
+   "example_new": "Ich bereite mich auf die Prüfung vor.",
+   "forms": "bereitet vor – hat vorbereitet"
+  },
+  {
+   "id": "v19",
+   "de": "geflüchtet",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "refugee, displaced",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Wir unterstützen geflüchtete Menschen",
+    "t": 249
+   },
+   "example_new": "Die Schule hilft geflüchteten Kindern.",
+   "note": "der/die Geflüchtete, der Flüchtling"
+  },
+  {
+   "id": "v20",
+   "de": "sich selbstständig machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to become self-employed, to start a business",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "die sich in Deutschland selbstständig machen wollen",
+    "t": 249
+   },
+   "example_new": "Sie hat sich als Friseurin selbstständig gemacht.",
+   "note": "die Selbstständigkeit"
+  },
+  {
+   "id": "v21",
+   "de": "Doktorarbeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Doktorarbeiten",
+   "en": "doctoral thesis",
+   "level": "core",
+   "group": "Studium",
+   "example_video": {
+    "text": "Meine Doktorarbeit wird ein Buch.",
+    "t": 277
+   },
+   "example_new": "Er schreibt seine Doktorarbeit über Goethe."
+  },
+  {
+   "id": "v22",
+   "de": "Traumberuf",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Traumberufe",
+   "en": "dream job",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "das ist mein Traumberuf, nichts anderes",
+    "t": 345
+   },
+   "example_new": "Mein Traumberuf ist Tierärztin."
+  },
+  {
+   "id": "v23",
+   "de": "anstreben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to aim for, to strive for",
+   "level": "extra",
+   "group": "Lebensweg",
+   "example_video": {
+    "text": "einen anderen Beruf anzustreben",
+    "t": 375
+   },
+   "example_new": "Sie strebt eine Karriere in der Politik an.",
+   "forms": "strebt an – hat angestrebt"
+  },
+  {
+   "id": "v24",
+   "de": "Berufswunsch",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Berufswünsche",
+   "en": "desired career",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "das ist schon mein zweiter Berufswunsch",
+    "t": 393
+   },
+   "example_new": "Was ist dein Berufswunsch?"
+  },
+  {
+   "id": "v25",
+   "de": "beibringen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to teach (someone something)",
+   "level": "core",
+   "group": "Ausbildung",
+   "example_video": {
+    "text": "den Kindern etwas beizubringen",
+    "t": 407
+   },
+   "example_new": "Mein Vater hat mir Schwimmen beigebracht.",
+   "forms": "bringt bei – hat beigebracht"
+  },
+  {
+   "id": "v26",
+   "de": "Berufung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Berufungen",
+   "en": "vocation, calling",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Das ist einfach irgendwie eine Berufung, Lehrer zu sein.",
+    "t": 407
+   },
+   "example_new": "Für sie ist Pflege eine Berufung."
+  },
+  {
+   "id": "v27",
+   "de": "Muttersprachler",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Muttersprachler",
+   "en": "native speaker",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "muss man sich schon mit Muttersprachlern treffen",
+    "t": 441
+   },
+   "example_new": "Ich übe mit einem Muttersprachler.",
+   "note": "die Muttersprachlerin"
+  },
+  {
+   "id": "v28",
+   "de": "sich verabreden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to arrange to meet",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "sich vielleicht irgendwie im Café verabreden",
+    "t": 441
+   },
+   "example_new": "Wir haben uns für Samstag verabredet.",
+   "forms": "verabredet sich – hat sich verabredet"
+  }
+ ],
+ "vocab_map": {
+  "title": "Berufe und Werdegang",
+  "groups": [
+   {
+    "label": "Berufe",
+    "items": [
+     "der Beruf",
+     "die Bildhauerin",
+     "die Erzieherin",
+     "die Pressesprecherin",
+     "die Wissenschaftlerin",
+     "die Quereinsteigerin",
+     "der Traumberuf",
+     "der Berufswunsch",
+     "die Berufung"
+    ]
+   },
+   {
+    "label": "Schule, Studium, Ausbildung",
+    "items": [
+     "der Leistungskurs",
+     "die Promotionsstudentin",
+     "die Doktorarbeit",
+     "ein Studium abschließen",
+     "die Ausbildung",
+     "vorbereiten auf",
+     "beibringen"
+    ]
+   },
+   {
+    "label": "Lebensweg",
+    "items": [
+     "sich ergeben",
+     "der Kompromiss",
+     "sich entschließen",
+     "anstreben",
+     "sich Gedanken machen über",
+     "sich selbstständig machen"
+    ]
+   },
+   {
+    "label": "Sonstiges",
+    "items": [
+     "der Verlag",
+     "die Vielfalt",
+     "fehlen",
+     "geflüchtet",
+     "der Muttersprachler",
+     "sich verabreden"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Berufe: ohne Artikel und mit -in",
+   "title_en": "Professions: Ich bin Lehrerin",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 60)",
+   "explanation": "After sein and werden, a job is used without an article: Ich bin Ärztin. Er ist Maler. (With an adjective, the article returns: Sie ist eine gute Ärztin.) Most job titles form the feminine with -in, sometimes with an umlaut: der Arzt – die Ärztin, der Architekt – die Architektin, der Koch – die Köchin. Words that end in -e drop it: der Kollege – die Kollegin. Nouns from adjectives change their ending: ein Polizeibeamter, der Polizeibeamte, eine Beamtin. Professions without an article: Ich bin Lehrerin. Female form: -in (sometimes with umlaut).",
+   "table": {
+    "head": [
+     "maskulin",
+     "feminin",
+     "Hinweis"
+    ],
+    "rows": [
+     [
+      "der Arzt",
+      "die Ärztin",
+      "Umlaut"
+     ],
+     [
+      "der Architekt",
+      "die Architektin",
+      "-in"
+     ],
+     [
+      "der Koch",
+      "die Köchin",
+      "Umlaut"
+     ],
+     [
+      "der Verkäufer",
+      "die Verkäuferin",
+      "-in"
+     ],
+     [
+      "der Konditor",
+      "die Konditorin",
+      "-in"
+     ],
+     [
+      "der Beamte",
+      "die Beamtin",
+      "-e fällt weg"
+     ]
+    ]
+   },
+   "examples_new": [
+    "der Lehrer → die Lehrerin",
+    "der Arzt → die Ärztin",
+    "der Koch → die Köchin"
+   ],
+   "pitfall": "No article after sein/werden: Ich bin Lehrer (not: ich bin ein Lehrer). The article only comes with an adjective: Ich bin ein guter Lehrer.",
+   "quick_check": [
+    {
+     "q": "der Arzt → die ___",
+     "a": "Ärztin"
+    },
+    {
+     "q": "der Koch → die ___",
+     "a": "Köchin"
+    },
+    {
+     "q": "Ich bin ___ Maler. (article or nothing?)",
+     "a": "(nothing)"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Bildhauerin.",
+     "t": 21
+    },
+    {
+     "text": "Erzieherin.",
+     "t": 24
+    },
+    {
+     "text": "Ich bin Kuratorin und Wissenschaftlerin.",
+     "t": 74
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Konjunktiv II: if you had the chance",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Hypothetical: wenn + hätte/wäre/könnte …, würde + infinitive.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich noch mal wählen könnte, würde ich Ärztin werden.",
+    "Was wäre dein Traumberuf?",
+    "Ich hätte gern mehr Zeit für Musik."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Und wenn du jetzt die Chance hättest, neu anzufangen, was wäre dein Berufstraum?",
+     "t": 279
+    },
+    {
+     "text": "Ich würde wieder Bildhauerei machen",
+     "t": 310
+    },
+    {
+     "text": "ich würde es immer wieder machen",
+     "t": 329
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "Infinitive with zu",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. zu + infinitive after certain verbs and nouns; with separable verbs zu goes in the middle: beizubringen, anzufangen.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe vor, eine Ausbildung zu machen.",
+    "Es macht mir Spaß, mit Menschen zu arbeiten.",
+    "Hast du Lust, mitzukommen?"
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "habe ich mich dazu entschlossen, in einem sozialen Projekt zu arbeiten",
+     "t": 140
+    },
+    {
+     "text": "das macht einfach Spaß, den Kindern etwas beizubringen",
+     "t": 407
+    },
+    {
+     "text": "Es gibt Möglichkeiten zu arbeiten",
+     "t": 262
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Endung -in vs. -innen",
+  "explanation": "The feminine ending -in is short and unstressed: Lehrerin [ˈleːrərɪn]. In the plural it doubles the n: Lehrerinnen [ˈleːrərɪnən]. The stress stays on the stem: ERzieherin, BILDhauerin, WISSenschaftlerin.",
+  "items": [
+   {
+    "de": "die Erzieherin",
+    "note": "er-ZIE-he-rin"
+   },
+   {
+    "de": "die Erzieherinnen",
+    "note": "-rin-nen"
+   },
+   {
+    "de": "die Bildhauerin",
+    "note": "BILD-hau-e-rin"
+   },
+   {
+    "de": "die Wissenschaftlerin",
+    "note": "WIS-sen-schaft-le-rin"
+   }
+  ],
+  "task": "Sagen Sie laut: „Meine Schwester ist Erzieherin, und ihre Kolleginnen sind auch Erzieherinnen.“"
+ },
+ "real_life": [
+  {
+   "title": "Small Talk auf einer Party",
+   "context": "Sie lernen jemanden kennen. / Meeting someone.",
+   "lines": [
+    {
+     "speaker": "Anna",
+     "text": "Und was machst du beruflich?"
+    },
+    {
+     "speaker": "Karim",
+     "text": "Ich bin Grafikdesigner. Ich gestalte vor allem Broschüren und Plakate."
+    },
+    {
+     "speaker": "Anna",
+     "text": "Spannend! Wie bist du dazu gekommen?"
+    },
+    {
+     "speaker": "Karim",
+     "text": "Ich habe erst eine Ausbildung als Drucker gemacht, und dann hat sich das so ergeben."
+    },
+    {
+     "speaker": "Anna",
+     "text": "Und würdest du es wieder machen?"
+    },
+    {
+     "speaker": "Karim",
+     "text": "Auf jeden Fall. Das ist mein Traumberuf."
+    }
+   ]
+  },
+  {
+   "title": "Bei der Berufsberatung",
+   "context": "Ein Schüler spricht mit einer Beraterin. / Careers advice.",
+   "lines": [
+    {
+     "speaker": "Beraterin",
+     "text": "Hast du dir schon Gedanken über deinen Beruf gemacht?"
+    },
+    {
+     "speaker": "Leon",
+     "text": "Nicht wirklich. Ich arbeite gerne mit Menschen."
+    },
+    {
+     "speaker": "Beraterin",
+     "text": "Möchtest du lieber studieren oder eine Ausbildung machen?"
+    },
+    {
+     "speaker": "Leon",
+     "text": "Lieber eine Ausbildung. Ich möchte schnell Geld verdienen."
+    },
+    {
+     "speaker": "Beraterin",
+     "text": "Dann schauen wir uns mal soziale Berufe an, zum Beispiel Erzieher."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wer macht was?",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the job and the activity.",
+   "pairs": [
+    [
+     "die Bildhauerin",
+     "macht Skulpturen"
+    ],
+    [
+     "die Erzieherin",
+     "betreut kleine Kinder"
+    ],
+    [
+     "der Schauspieler",
+     "spielt im Theater und im Film"
+    ],
+    [
+     "die Pressesprecherin",
+     "spricht mit Journalisten"
+    ],
+    [
+     "der Chemiker",
+     "arbeitet im Labor"
+    ],
+    [
+     "die Psychotherapeutin",
+     "hilft Menschen mit Problemen"
+    ],
+    [
+     "der Grafikdesigner",
+     "gestaltet Broschüren"
+    ],
+    [
+     "die Grundschullehrerin",
+     "unterrichtet Kinder"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wege zum Beruf",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Wie ist der Chemiker zu seinem Beruf gekommen?",
+     "options": [
+      "durch eine Ausbildung",
+      "durch ein Studium",
+      "durch Zufall"
+     ],
+     "answer": 0,
+     "explain": "„Durch eine Ausbildung.“",
+     "t": 139
+    },
+    {
+     "q": "Seit wann wollte der Schauspieler schauspielen?",
+     "options": [
+      "seit seiner Kindheit",
+      "seit dem Studium",
+      "seit letztem Jahr"
+     ],
+     "answer": 0,
+     "explain": "„… ein großer Wunsch als Kind.“",
+     "t": 130
+    },
+    {
+     "q": "Was wird die Doktorarbeit der Germanistin?",
+     "options": [
+      "ein Buch",
+      "ein Film",
+      "ein Artikel"
+     ],
+     "answer": 0,
+     "explain": "„Meine Doktorarbeit wird ein Buch.“",
+     "t": 277
+    },
+    {
+     "q": "Was interessiert die Kuratorin auch?",
+     "options": [
+      "Orthopädietechnik",
+      "Musik",
+      "Kochen"
+     ],
+     "answer": 0,
+     "explain": "„… Orthopädietechnik … Prothesen …“",
+     "t": 358
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Die Studentin studiert VWL an der Humboldt-Universität.",
+     "answer": true,
+     "explain": "„Ich studiere VWL an der Humboldt.“",
+     "t": 71
+    },
+    {
+     "q": "Der Schauspieler möchte gern einen anderen Beruf.",
+     "answer": false,
+     "explain": "„… das ist mein Traumberuf …“",
+     "t": 345
+    },
+    {
+     "q": "Die Lehrerin unterrichtet Kinder von sechs, sieben Jahren.",
+     "answer": true,
+     "explain": "„… so sechs, sieben Jahre alt …“",
+     "t": 407
+    },
+    {
+     "q": "Die Koreaner in Baden-Württemberg haben alles gut verstanden.",
+     "answer": false,
+     "explain": "„Die haben da gar nichts verstanden.“",
+     "t": 455
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Weibliche Berufe",
+   "instruction_de": "Bilden Sie die weibliche Form.",
+   "instruction_en": "Female form.",
+   "items": [
+    {
+     "q": "der Lehrer → die ___",
+     "answers": [
+      "Lehrerin"
+     ],
+     "explain": "+ -in."
+    },
+    {
+     "q": "der Arzt → die ___",
+     "answers": [
+      "Ärztin"
+     ],
+     "explain": "+ Umlaut + -in."
+    },
+    {
+     "q": "der Koch → die ___",
+     "answers": [
+      "Köchin"
+     ],
+     "explain": "+ Umlaut + -in."
+    },
+    {
+     "q": "der Schauspieler → die ___",
+     "answers": [
+      "Schauspielerin"
+     ],
+     "explain": "+ -in."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "zu + Infinitiv",
+   "instruction_de": "Ergänzen Sie den Infinitiv mit zu.",
+   "instruction_en": "zu + infinitive.",
+   "items": [
+    {
+     "q": "Es macht Spaß, den Kindern etwas ___. (beibringen)",
+     "answers": [
+      "beizubringen"
+     ],
+     "explain": "trennbar: bei-zu-bringen."
+    },
+    {
+     "q": "Ich habe mich entschlossen, in einem Projekt ___. (arbeiten)",
+     "answers": [
+      "zu arbeiten"
+     ],
+     "explain": "zu arbeiten."
+    },
+    {
+     "q": "Wenn du die Chance hättest, neu ___ … (anfangen)",
+     "answers": [
+      "anzufangen"
+     ],
+     "explain": "an-zu-fangen."
+    },
+    {
+     "q": "Ich habe vor, mein Studium ___. (abschließen)",
+     "answers": [
+      "abzuschließen"
+     ],
+     "explain": "ab-zu-schließen."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wenn ich die Chance hätte …",
+   "instruction_de": "Ergänzen Sie hätte, wäre oder würde.",
+   "instruction_en": "hätte, wäre, würde.",
+   "items": [
+    {
+     "q": "Wenn ich die Chance ___, würde ich Musik studieren.",
+     "answers": [
+      "hätte"
+     ],
+     "explain": "haben → hätte."
+    },
+    {
+     "q": "Was ___ dein Traumberuf?",
+     "answers": [
+      "wäre"
+     ],
+     "explain": "sein → wäre."
+    },
+    {
+     "q": "Ich ___ wieder Bildhauerei machen.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "würde + Infinitiv."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "von Beruf?",
+      "Sie",
+      "Was sind"
+     ],
+     "answer": "Was sind Sie von Beruf?",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ich",
+      "Erzieherin",
+      "gelernt.",
+      "habe"
+     ],
+     "answer": "Ich habe Erzieherin gelernt.",
+     "alt": []
+    },
+    {
+     "words": [
+      "das so",
+      "ergeben.",
+      "Dann hat sich"
+     ],
+     "answer": "Dann hat sich das so ergeben.",
+     "alt": []
+    },
+    {
+     "words": [
+      "über den Beruf?",
+      "Machst du",
+      "Gedanken",
+      "dir schon"
+     ],
+     "answer": "Machst du dir schon Gedanken über den Beruf?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„eine Quereinsteigerin“",
+     "options": [
+      "jemand, der aus einem anderen Bereich kommt",
+      "eine Anfängerin im Studium",
+      "eine Chefin"
+     ],
+     "answer": 0,
+     "explain": "Quereinstieg = Wechsel aus einem anderen Fach.",
+     "t": 153
+    },
+    {
+     "q": "„Das ist eine Berufung.“",
+     "options": [
+      "Man fühlt sich für diese Arbeit bestimmt.",
+      "Das ist ein Telefonanruf.",
+      "Das ist ein Vertrag."
+     ],
+     "answer": 0,
+     "explain": "Berufung = innerer Ruf.",
+     "t": 407
+    },
+    {
+     "q": "„sich selbstständig machen“",
+     "options": [
+      "eine eigene Firma gründen",
+      "allein wohnen",
+      "die Schule abbrechen"
+     ],
+     "answer": 0,
+     "explain": "= eigenes Geschäft.",
+     "t": 249
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Beruf",
+   "instruction_de": "Schreiben Sie in die Kommentare, wie im Video gewünscht (60–80 Wörter): Was ist Ihr Beruf oder Ihr Berufswunsch? Wie sind Sie dazu gekommen? Würden Sie ihn noch einmal wählen?",
+   "instruction_en": "Write about your job.",
+   "items": [
+    {
+     "q": "Mein Beruf / mein Berufswunsch"
+    }
+   ],
+   "model": "Ich bin von Beruf Krankenpflegerin und arbeite in einer Klinik in Hamburg. Zu diesem Beruf bin ich eher zufällig gekommen: Nach der Schule habe ich ein Praktikum im Krankenhaus gemacht, und dann hat sich das so ergeben. Mir macht es Spaß, Menschen zu helfen, auch wenn die Arbeit oft anstrengend ist. Wenn ich noch einmal wählen könnte, würde ich wahrscheinlich denselben Beruf wählen, aber vielleicht vorher ein Jahr im Ausland verbringen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Berufe-Interview: Fragen Sie drei Personen nach Beruf, Weg und Traumberuf. / Ask three people about their jobs.",
+  "prep": [
+   "Was sind Sie von Beruf?",
+   "Wie sind Sie dazu gekommen?",
+   "Würden Sie es wieder machen?"
+  ],
+  "starters": [
+   "Was machst du beruflich?",
+   "Wie bist du dazu gekommen?",
+   "Wenn du die Chance hättest …",
+   "Ich habe mich entschlossen, … zu …",
+   "Das hat sich so ergeben."
+  ],
+  "checklist": [
+   "I used the job titles without an article.",
+   "I used the correct female forms.",
+   "I used Konjunktiv II.",
+   "I used zu + infinitive."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "der Arzt → die …?",
+    "a": "Ärztin"
+   },
+   {
+    "q": "Ich bin ___ Lehrerin. (Artikel?)",
+    "a": "kein Artikel: Ich bin Lehrerin."
+   },
+   {
+    "q": "beibringen + zu = ?",
+    "a": "beizubringen"
+   },
+   {
+    "q": "Was ist eine Quereinsteigerin?",
+    "a": "jemand, der aus einem anderen Bereich in einen Beruf kommt"
+   },
+   {
+    "q": "Wenn ich die Chance ___, …",
+    "a": "hätte"
+   },
+   {
+    "q": "Was empfiehlt die Germanistin?",
+    "a": "sich mit Muttersprachlern treffen"
+   }
+  ],
+  "can_do": [
+   "I can talk about my job.",
+   "I can describe my career path.",
+   "I can use female job titles.",
+   "I can use zu + infinitive."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was sind Sie von Beruf – oder was möchten Sie werden?",
+   "Wie sind Sie zu Ihrem Beruf gekommen?",
+   "Würden Sie ihn noch einmal wählen?",
+   "Was ist Ihr Tipp zum Deutschlernen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Ausbildung oder Studium?",
+  "text": "In Germany, a university degree is not the only route to a good job. About half of all school leavers do a dual Ausbildung (vocational training): three years split between a company and a Berufsschule, with a salary from the first month. There are around 320 recognised training occupations, from Erzieher (in some states trained at a Fachschule) to Chemielaborant or Mechatroniker. Many people later combine both routes – a training first, a degree later – or change careers as Quereinsteiger, which is especially common in teaching and IT."
+ }
+}
