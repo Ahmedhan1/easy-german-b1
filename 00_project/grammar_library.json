@@ -7938,5 +7938,60 @@
    }
   ],
   "first_ep": 151
+ },
+ "haeufigkeit_mal": {
+  "title_de": "Häufigkeit: einmal pro Woche, alle zwei Tage",
+  "title_en": "Frequency: once a week, every two days",
+  "level_note": null,
+  "explanation": "To say how often: einmal / zweimal / dreimal + pro Woche / die Woche / im Monat; alle + number + plural (alle zwei Tage, alle drei, vier Tage); jeden Tag / jede Woche (accusative); fast täglich; jeden zweiten Tag.",
+  "table": {
+   "head": [
+    "Muster",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "… -mal pro / die Woche",
+     "dreimal die Woche, einmal pro Woche"
+    ],
+    [
+     "alle + Zahl + Plural",
+     "alle zwei Tage, alle drei Monate"
+    ],
+    [
+     "jeden / jede / jedes (Akk.)",
+     "jeden Tag, jede Woche, jedes Jahr"
+    ],
+    [
+     "jeden zweiten …",
+     "jeden zweiten Tag"
+    ],
+    [
+     "-lich",
+     "täglich, wöchentlich, monatlich"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich gehe jeden zweiten Tag joggen.",
+   "Wir telefonieren alle drei Wochen.",
+   "Sie besucht ihre Oma monatlich."
+  ],
+  "pitfall": "alle takes the plural: alle zwei Tage (not *alle zwei Tag).",
+  "quick_check": [
+   {
+    "q": "every two days",
+    "a": "alle zwei Tage"
+   },
+   {
+    "q": "twice a week",
+    "a": "zweimal pro Woche / die Woche"
+   },
+   {
+    "q": "every other day",
+    "a": "jeden zweiten Tag"
+   }
+  ],
+  "first_ep": 153
  }
 }
