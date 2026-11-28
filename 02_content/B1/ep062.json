@@ -1,0 +1,1859 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 62,
+ "video_id": "DEVdK94aXSI",
+ "video_title": "What is typical German? (2) | Easy German 21",
+ "duration_s": 333,
+ "title_de": "Typisch deutsch? (Teil 2)",
+ "title_en": "What is typical German? Part 2",
+ "hook": "More answers to the big question: beer and pork knuckle, potatoes and dumplings, efficiency and 'no spontaneity'. Then: are you proud to be German – and if you didn't live in Germany, where would you live? Italy, Argentina for the tango, Greece, Sweden, Australia …",
+ "study_time_min": 140,
+ "outcomes": [
+  {
+   "de": "Ich kann Klischees nennen und kommentieren.",
+   "en": "I can name and comment on clichés."
+  },
+  {
+   "de": "Ich kann Länder, Nationalitäten und Sprachen nennen.",
+   "en": "I can name countries, nationalities and languages."
+  },
+  {
+   "de": "Ich kann sagen, wo ich gern leben würde.",
+   "en": "I can say where I would like to live."
+  },
+  {
+   "de": "Ich kann sagen, wo und warum ich mich wohlfühle.",
+   "en": "I can say where and why I feel at home."
+  },
+  {
+   "de": "Ich kann irreale Bedingungen ausdrücken.",
+   "en": "I can express unreal conditions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Klischees kommentieren",
+   "über Wunschländer sprechen",
+   "höflich ablehnen"
+  ],
+  "wortschatz": [
+   "Eigenschaften",
+   "Essen",
+   "Länder und Gefühle"
+  ],
+  "grammatik": [
+   "Wenn du nicht hier leben würdest …",
+   "Länder, Nationalitäten, Sprachen",
+   "sich wohlfühlen, sich verstehen"
+  ],
+  "aussprache": [
+   "Wortakzent bei -ität und -ion"
+  ],
+  "landeskunde": "Döner, Currywurst und Pommesbude",
+  "film": "What is typical German? (2)"
+ },
+ "meet_episode": {
+  "intro": "The second part of the early street survey: more clichés, the question of pride, and the question where people would live if not in Germany. At the end, some people simply have no time.",
+  "speakers": [],
+  "format": "Street interviews; very short answers; weak captions.",
+  "before_watch": [
+   "Which German food do you know?",
+   "Where would you live if not in your country?",
+   "Where do you feel at home?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Which food is mentioned?",
+     "options": [
+      "Currywurst, Bratwurst, Schweinshaxe, Klöße, Sauerkraut",
+      "Pizza and pasta",
+      "Sushi"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which third question is asked?",
+     "options": [
+      "Where would you live if not in Germany?",
+      "What is your job?",
+      "What do you eat at Christmas?"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How does the video end?",
+     "options": [
+      "People have no time for questions",
+      "With a song",
+      "With a quiz"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What does Person 15 call the 'German virtues'?",
+     "options": [
+      "Punctuality, efficiency, orderliness",
+      "Beer and sausages",
+      "Spontaneity"
+     ],
+     "answer": 0,
+     "t": 105
+    },
+    {
+     "q": "What does Person 18 think of the clichés?",
+     "options": [
+      "They are just clichés",
+      "They are all true",
+      "She doesn't know any"
+     ],
+     "answer": 0,
+     "t": 147
+    },
+    {
+     "q": "Why would Person 29 live in Argentina?",
+     "options": [
+      "To dance tango",
+      "For the weather",
+      "For work"
+     ],
+     "answer": 0,
+     "t": 233
+    },
+    {
+     "q": "Why Greece for Person 30?",
+     "options": [
+      "Holidays every year, feels at home, the mentality",
+      "Family",
+      "Work"
+     ],
+     "answer": 0,
+     "t": 240
+    },
+    {
+     "q": "Why can't Person 41 answer?",
+     "options": [
+      "The bus is leaving",
+      "She doesn't speak German",
+      "She is at work"
+     ],
+     "answer": 0,
+     "t": 313
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interview",
+   "text": "Was ist typisch deutsch? Sagen Sie es uns!"
+  },
+  {
+   "id": "s002",
+   "t": 4,
+   "speaker": "Person 1",
+   "text": "Also ich würde sagen: Bierchen trinken. Currywurst."
+  },
+  {
+   "id": "s003",
+   "t": 8,
+   "speaker": "Interview",
+   "text": "Typisch deutsch?"
+  },
+  {
+   "id": "s004",
+   "t": 9,
+   "speaker": "Person 2",
+   "text": "Was ist denn typisch deutsch? Ich wüsste nicht, was typisch deutsch ist.",
+   "flag": "unclear",
+   "note": "ASR: 'we ich wüste nicht was'"
+  },
+  {
+   "id": "s005",
+   "t": 16,
+   "speaker": "Person 3",
+   "text": "Keine Spontanität."
+  },
+  {
+   "id": "s006",
+   "t": 18,
+   "speaker": "Person 4",
+   "text": "Ach, typisch deutsch: Bratwurst, Gemütlichkeit, Zuverlässigkeit."
+  },
+  {
+   "id": "s007",
+   "t": 24,
+   "speaker": "Interview",
+   "text": "Okay. Und für Sie?"
+  },
+  {
+   "id": "s008",
+   "t": 27,
+   "speaker": "Person 5",
+   "text": "Bier und Schweinshaxe."
+  },
+  {
+   "id": "s009",
+   "t": 31,
+   "speaker": "Interview",
+   "text": "Was ist für dich typisch deutsch?"
+  },
+  {
+   "id": "s010",
+   "t": 34,
+   "speaker": "Person 6",
+   "text": "Dass wir fleißig sind und ordentlich."
+  },
+  {
+   "id": "s011",
+   "t": 41,
+   "speaker": "Person 7",
+   "text": "Kartoffel."
+  },
+  {
+   "id": "s012",
+   "t": 46,
+   "speaker": "Person 8",
+   "text": "Ordentlich."
+  },
+  {
+   "id": "s013",
+   "t": 66,
+   "speaker": "Interview",
+   "text": "Was ist für dich typisch deutsch?"
+  },
+  {
+   "id": "s014",
+   "t": 66,
+   "speaker": "Person 9",
+   "text": "Bockwurst.",
+   "flag": "unclear",
+   "note": "ASR: 'bockwus'"
+  },
+  {
+   "id": "s015",
+   "t": 71,
+   "speaker": "Person 10",
+   "text": "Es gibt ja diese Klischees, die im Ausland so kursieren. Da würde ich jetzt sagen: Ich bin in Deutschland, also ist das für mich hier typisch deutsch.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s016",
+   "t": 81,
+   "speaker": "Person 11",
+   "text": "Klöße."
+  },
+  {
+   "id": "s017",
+   "t": 81,
+   "speaker": "Person 12",
+   "text": "Weiß ich nicht. Ich glaube, das ist die Angepasstheit."
+  },
+  {
+   "id": "s018",
+   "t": 86,
+   "speaker": "Person 13",
+   "text": "Oje, das weiß ich jetzt gar nicht. Gute Frage. Typisch deutsch: Pünktlichkeit.",
+   "flag": "unclear",
+   "note": "ASR: 'typisch durchpunktlichkeit'"
+  },
+  {
+   "id": "s019",
+   "t": 92,
+   "speaker": "Interview",
+   "text": "Was ist für Sie typisch deutsch?"
+  },
+  {
+   "id": "s020",
+   "t": 94,
+   "speaker": "Person 14",
+   "text": "Ich glaube, dass wir sehr korrekt und sehr pünktlich sind. Immer noch, im Verhältnis zu allen anderen."
+  },
+  {
+   "id": "s021",
+   "t": 105,
+   "speaker": "Person 15",
+   "text": "Pünktlichkeit und Effizienz, Ordentlichkeit. Die sogenannten deutschen Tugenden."
+  },
+  {
+   "id": "s022",
+   "t": 111,
+   "speaker": "Person 16",
+   "text": "Sauerkraut. Ja, alles, was mit Kartoffeln zu tun hat."
+  },
+  {
+   "id": "s023",
+   "t": 130,
+   "speaker": "Person 17",
+   "text": "Immer hektisch, immer in Eile. Pünktlichkeit erwarten. Ordentlichkeit.",
+   "flag": "unclear",
+   "note": "Start of the answer unclear"
+  },
+  {
+   "id": "s024",
+   "t": 142,
+   "speaker": "Interview",
+   "text": "Was ist für Sie typisch deutsch?"
+  },
+  {
+   "id": "s025",
+   "t": 147,
+   "speaker": "Person 18",
+   "text": "Fällt mir nichts ein. Das ist alles nur so Klischee, was erzählt wird, ne? Eigentlich nicht.",
+   "flag": "unclear",
+   "note": "ASR: 'gibt nicht spontan nichts ein'"
+  },
+  {
+   "id": "s026",
+   "t": 157,
+   "speaker": "Interview",
+   "text": "Sind Sie stolz, Deutscher zu sein?"
+  },
+  {
+   "id": "s027",
+   "t": 159,
+   "speaker": "Person 19",
+   "text": "Ach so, stolz … Ich kann es nicht ändern. Ich bin halt in Deutschland geboren worden.",
+   "flag": "unclear",
+   "note": "Part of the answer unclear"
+  },
+  {
+   "id": "s028",
+   "t": 166,
+   "speaker": "Person 20",
+   "text": "Stolz darauf, dass man ein Vaterland hat? Ja, kann man sein. Ja, wieso nicht?"
+  },
+  {
+   "id": "s029",
+   "t": 171,
+   "speaker": "Person 21",
+   "text": "Ja, ist mir eigentlich egal, welche Nationalität ich habe."
+  },
+  {
+   "id": "s030",
+   "t": 175,
+   "speaker": "Person 22",
+   "text": "Stolz? Ich bin zufrieden. Da kann man durchaus mit leben."
+  },
+  {
+   "id": "s031",
+   "t": 179,
+   "speaker": "Person 23",
+   "text": "Ja, ich bin glücklich. Auf jeden Fall."
+  },
+  {
+   "id": "s032",
+   "t": 183,
+   "speaker": "Person 24",
+   "text": "Ich bin keine Deutsche, aber ich bin stolz, hier zu sein, bei euch."
+  },
+  {
+   "id": "s033",
+   "t": 187,
+   "speaker": "Person 25",
+   "text": "Ja, würde ich schon sagen. Wir fühlen uns wohl in Deutschland, und ich möchte eigentlich auch bleiben."
+  },
+  {
+   "id": "s034",
+   "t": 202,
+   "speaker": "Person 26",
+   "text": "Ja und nein. Also, das sind sehr nette Leute. Es gibt die vielleicht, die nicht so die Ausländer mögen.",
+   "flag": "unclear",
+   "note": "ASR: 'stop was war die Frage sehr'"
+  },
+  {
+   "id": "s035",
+   "t": 211,
+   "speaker": "Interview",
+   "text": "Also würden Sie auch sagen, dass der Döner zu Deutschland gehört?"
+  },
+  {
+   "id": "s036",
+   "t": 217,
+   "speaker": "Person 27",
+   "text": "Sieht man allein schon daran, dass es keine deutschen Pommesbuden mehr gibt.",
+   "flag": "unclear",
+   "note": "Question partly unclear; shop name omitted"
+  },
+  {
+   "id": "s037",
+   "t": 221,
+   "speaker": "Interview",
+   "text": "Wenn du nicht in Deutschland leben würdest, wo würdest du denn dann gerne leben? In welchem Land?"
+  },
+  {
+   "id": "s038",
+   "t": 226,
+   "speaker": "Person 28",
+   "text": "Italien. Schönes Land an sich."
+  },
+  {
+   "id": "s039",
+   "t": 229,
+   "speaker": "Person 29",
+   "text": "Ich würde auch gerne in einem anderen Land leben: Argentinien."
+  },
+  {
+   "id": "s040",
+   "t": 233,
+   "speaker": "Interview",
+   "text": "Ja?"
+  },
+  {
+   "id": "s041",
+   "t": 233,
+   "speaker": "Person 29",
+   "text": "Weil man da Tango tanzen kann, und ich bin leidenschaftliche Tangotänzerin."
+  },
+  {
+   "id": "s042",
+   "t": 237,
+   "speaker": "Person 30",
+   "text": "Griechenland."
+  },
+  {
+   "id": "s043",
+   "t": 237,
+   "speaker": "Interview",
+   "text": "Warum Griechenland? Das ist eine sehr interessante Antwort."
+  },
+  {
+   "id": "s044",
+   "t": 240,
+   "speaker": "Person 30",
+   "text": "Ich mache jedes Jahr dort Urlaub. Ich fühle mich da sehr wohl. Die Mentalität. Jetzt gerade Athen am besten.",
+   "flag": "unclear",
+   "note": "Answer partly unclear"
+  },
+  {
+   "id": "s045",
+   "t": 253,
+   "speaker": "Person 31",
+   "text": "Kanada."
+  },
+  {
+   "id": "s046",
+   "t": 255,
+   "speaker": "Person 32",
+   "text": "Nee, also ich lebe hier gerne."
+  },
+  {
+   "id": "s047",
+   "t": 257,
+   "speaker": "Person 33",
+   "text": "Schweden. Ich neige zu Skandinavien."
+  },
+  {
+   "id": "s048",
+   "t": 262,
+   "speaker": "Person 34",
+   "text": "Zum Beispiel Spanien, Italien, Frankreich, Jugoslawien. Da versteht man sich mit den Leuten.",
+   "flag": "unclear",
+   "note": "ASR: 'da mus ber versteht mit Leute'"
+  },
+  {
+   "id": "s049",
+   "t": 267,
+   "speaker": "Person 35",
+   "text": "Ich glaube, mir ist das ziemlich gleich, welche Nationalität ich habe. Aber in Deutschland leben hat seine Vorteile, auf jeden Fall."
+  },
+  {
+   "id": "s050",
+   "t": 273,
+   "speaker": "Person 36",
+   "text": "Deutschland ist das beste Land, in dem ich mir vorstellen könnte zu leben."
+  },
+  {
+   "id": "s051",
+   "t": 276,
+   "speaker": "Interview",
+   "text": "Sehen Sie das auch so, dass das hier so eine multikulturelle Kultur ist?"
+  },
+  {
+   "id": "s052",
+   "t": 281,
+   "speaker": "Person 37",
+   "text": "Ich wollte schon immer nach Australien. Australien war für mich so ein Lebenstraum, irgendwann mal hinzugehen.",
+   "flag": "unclear",
+   "note": "ASR: 'ich woll schon immer … irgendwon mal hinzugehen'"
+  },
+  {
+   "id": "s053",
+   "t": 288,
+   "speaker": "Person 38",
+   "text": "Es muss immer ein Zusammenleben sein, ne? Ausländer und Deutsche."
+  },
+  {
+   "id": "s054",
+   "t": 293,
+   "speaker": "Interview",
+   "text": "Entschuldigung, können wir Ihnen ein paar Fragen stellen?"
+  },
+  {
+   "id": "s055",
+   "t": 297,
+   "speaker": "Person 39",
+   "text": "Ein paar Fragen stellen? Keine Zeit. Tut mir leid."
+  },
+  {
+   "id": "s056",
+   "t": 303,
+   "speaker": "Interview",
+   "text": "Ja, verstehe ich."
+  },
+  {
+   "id": "s057",
+   "t": 305,
+   "speaker": "Interview",
+   "text": "Entschuldigung, haben Sie zwei Minuten? Für ein Schulprojekt."
+  },
+  {
+   "id": "s058",
+   "t": 310,
+   "speaker": "Person 40",
+   "text": "Nein.",
+   "flag": "unclear",
+   "note": "ASR: 'Zein Z jetzt gleich Z Minuten'"
+  },
+  {
+   "id": "s059",
+   "t": 313,
+   "speaker": "Person 41",
+   "text": "Keine Zeit, mein Bus, der fährt jetzt gleich."
+  },
+  {
+   "id": "s060",
+   "t": 313,
+   "speaker": "Interview",
+   "text": "Schade."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Early episode with weak lower-case captions and many one-word answers; unclear passages flagged or shortened.",
+   "confidence": "medium"
+  },
+  {
+   "t": 30,
+   "asr": "Hakenkreuz",
+   "edited": "(omitted)",
+   "reason": "Provocative one-word answer (Nazi symbol) omitted from the learning text",
+   "confidence": "high"
+  },
+  {
+   "t": 61,
+   "asr": "die jungleute vor heute nichts gut er meint",
+   "edited": "(omitted)",
+   "reason": "Unintelligible passage omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 127,
+   "asr": "friend Problem",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 161,
+   "asr": "auszu",
+   "edited": "(omitted)",
+   "reason": "Unclear fragment",
+   "confidence": "low"
+  },
+  {
+   "t": 194,
+   "asr": "doch weil ich deutsche jetzt nicht ganz so cool finde ich bin mal deutscher e was soll ich dazu sagen",
+   "edited": "(omitted)",
+   "reason": "Incoherent ASR passage; not reconstructed",
+   "confidence": "low"
+  },
+  {
+   "t": 211,
+   "asr": "King Döner und der Döner in King Döner",
+   "edited": "der Döner",
+   "reason": "Shop name and ASR repetition removed",
+   "confidence": "medium"
+  },
+  {
+   "t": 21,
+   "asr": "zu verlässigkeit",
+   "edited": "Zuverlässigkeit",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 30,
+   "asr": "schweinshachse",
+   "edited": "Schweinshaxe",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 85,
+   "asr": "angepastheit",
+   "edited": "Angepasstheit",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 279,
+   "asr": "multiultikulturelle",
+   "edited": "multikulturelle",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 287,
+   "asr": "deutschechuldigung",
+   "edited": "Deutsche. – Entschuldigung",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 318,
+   "asr": "am besten h abhauen ne",
+   "edited": "(omitted)",
+   "reason": "Unclear end",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Spontanität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "spontaneity",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Keine Spontanität.",
+    "t": 16
+   },
+   "example_new": "Im Urlaub mag ich Spontanität.",
+   "note": "spontan"
+  },
+  {
+   "id": "v02",
+   "de": "Gemütlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "cosiness, comfort",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Bratwurst, Gemütlichkeit, Zuverlässigkeit.",
+    "t": 18
+   },
+   "example_new": "Im Winter genießen wir die Gemütlichkeit zu Hause.",
+   "note": "gemütlich"
+  },
+  {
+   "id": "v03",
+   "de": "Schweinshaxe",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Schweinshaxen",
+   "en": "pork knuckle",
+   "level": "extra",
+   "group": "Essen",
+   "example_video": {
+    "text": "Bier und Schweinshaxe.",
+    "t": 27
+   },
+   "example_new": "In Bayern isst man gern Schweinshaxe."
+  },
+  {
+   "id": "v04",
+   "de": "ordentlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "tidy, orderly",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Dass wir fleißig sind und ordentlich.",
+    "t": 34
+   },
+   "example_new": "Sein Zimmer ist immer ordentlich.",
+   "note": "die Ordnung; die Ordentlichkeit"
+  },
+  {
+   "id": "v05",
+   "de": "Klischee",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Klischees",
+   "en": "cliché, stereotype",
+   "level": "core",
+   "group": "Meinung",
+   "example_video": {
+    "text": "Es gibt ja diese Klischees, die im Ausland so kursieren.",
+    "t": 71
+   },
+   "example_new": "Das ist doch nur ein Klischee!"
+  },
+  {
+   "id": "v06",
+   "de": "kursieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to circulate",
+   "level": "extra",
+   "group": "Meinung",
+   "example_video": {
+    "text": "die im Ausland so kursieren",
+    "t": 71
+   },
+   "example_new": "Im Internet kursieren viele Gerüchte.",
+   "forms": "kursiert – hat kursiert"
+  },
+  {
+   "id": "v07",
+   "de": "Ausland",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "abroad, foreign countries",
+   "level": "core",
+   "group": "Länder",
+   "example_video": {
+    "text": "die im Ausland so kursieren",
+    "t": 71
+   },
+   "example_new": "Sie hat ein Jahr im Ausland studiert.",
+   "note": "ins Ausland / im Ausland; der Ausländer"
+  },
+  {
+   "id": "v08",
+   "de": "Kloß",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Klöße",
+   "en": "dumpling",
+   "level": "core",
+   "group": "Essen",
+   "example_video": {
+    "text": "Klöße.",
+    "t": 81
+   },
+   "example_new": "Zum Braten gibt es Klöße und Rotkohl.",
+   "note": "süddeutsch auch: der Knödel"
+  },
+  {
+   "id": "v09",
+   "de": "angepasst",
+   "pos": "Adj./Partizip",
+   "article": null,
+   "plural": null,
+   "en": "conformist, adapted",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Ich glaube, das ist die Angepasstheit.",
+    "t": 81
+   },
+   "example_new": "Er ist sehr angepasst und fällt nie auf.",
+   "note": "sich anpassen; die Angepasstheit"
+  },
+  {
+   "id": "v10",
+   "de": "korrekt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "correct, proper",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "dass wir sehr korrekt und sehr pünktlich sind",
+    "t": 94
+   },
+   "example_new": "Sie ist immer sehr korrekt."
+  },
+  {
+   "id": "v11",
+   "de": "im Verhältnis zu",
+   "pos": "Ausdruck + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "compared with, in relation to",
+   "level": "expression",
+   "group": "Vergleich",
+   "example_video": {
+    "text": "im Verhältnis zu allen anderen",
+    "t": 94
+   },
+   "example_new": "Im Verhältnis zu Berlin ist München teuer."
+  },
+  {
+   "id": "v12",
+   "de": "Effizienz",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "efficiency",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Pünktlichkeit und Effizienz",
+    "t": 105
+   },
+   "example_new": "Die Effizienz der Firma ist hoch.",
+   "note": "effizient"
+  },
+  {
+   "id": "v13",
+   "de": "sogenannt",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "so-called",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Die sogenannten deutschen Tugenden.",
+    "t": 105
+   },
+   "example_new": "Das ist das sogenannte Wirtschaftswunder."
+  },
+  {
+   "id": "v14",
+   "de": "hektisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "hectic",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "Immer hektisch, immer in Eile.",
+    "t": 130
+   },
+   "example_new": "Montags ist es im Büro sehr hektisch.",
+   "note": "die Hektik"
+  },
+  {
+   "id": "v15",
+   "de": "in Eile sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be in a hurry",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Immer hektisch, immer in Eile.",
+    "t": 130
+   },
+   "example_new": "Entschuldigung, ich bin in Eile.",
+   "note": "sich beeilen"
+  },
+  {
+   "id": "v16",
+   "de": "einfallen",
+   "pos": "Verb, trennbar + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to occur to someone",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Fällt mir nichts ein.",
+    "t": 147
+   },
+   "example_new": "Mir fällt sein Name nicht ein.",
+   "forms": "fällt ein – ist eingefallen"
+  },
+  {
+   "id": "v17",
+   "de": "Vaterland",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Vaterländer",
+   "en": "fatherland, homeland",
+   "level": "extra",
+   "group": "Land",
+   "example_video": {
+    "text": "Stolz darauf, dass man ein Vaterland hat?",
+    "t": 166
+   },
+   "example_new": "Das Wort Vaterland klingt heute altmodisch.",
+   "note": "neutraler: die Heimat"
+  },
+  {
+   "id": "v18",
+   "de": "Nationalität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Nationalitäten",
+   "en": "nationality",
+   "level": "core",
+   "group": "Land",
+   "example_video": {
+    "text": "Ja, ist mir eigentlich egal, welche Nationalität ich habe.",
+    "t": 171
+   },
+   "example_new": "Welche Nationalität haben Sie?",
+   "note": "die Staatsangehörigkeit"
+  },
+  {
+   "id": "v19",
+   "de": "zufrieden",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "content, satisfied",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich bin zufrieden.",
+    "t": 175
+   },
+   "example_new": "Bist du mit deiner Wohnung zufrieden?",
+   "note": "die Zufriedenheit"
+  },
+  {
+   "id": "v20",
+   "de": "sich wohlfühlen",
+   "pos": "Verb, reflexiv, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to feel at home, to feel comfortable",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Wir fühlen uns wohl in Deutschland",
+    "t": 187
+   },
+   "example_new": "Ich fühle mich in Berlin sehr wohl.",
+   "forms": "fühlt sich wohl – hat sich wohlgefühlt"
+  },
+  {
+   "id": "v21",
+   "de": "Pommesbude",
+   "pos": "Nomen (ugs.)",
+   "article": "die",
+   "plural": "die Pommesbuden",
+   "en": "chip shop, fries stand",
+   "level": "extra",
+   "group": "Essen",
+   "example_video": {
+    "text": "dass es keine deutschen Pommesbuden mehr gibt",
+    "t": 217
+   },
+   "example_new": "An der Ecke ist eine Pommesbude."
+  },
+  {
+   "id": "v22",
+   "de": "leidenschaftlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "passionate",
+   "level": "core",
+   "group": "Eigenschaften",
+   "example_video": {
+    "text": "ich bin leidenschaftliche Tangotänzerin",
+    "t": 233
+   },
+   "example_new": "Er ist ein leidenschaftlicher Koch.",
+   "note": "die Leidenschaft"
+  },
+  {
+   "id": "v23",
+   "de": "Mentalität",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Mentalitäten",
+   "en": "mentality",
+   "level": "core",
+   "group": "Land",
+   "example_video": {
+    "text": "Die Mentalität.",
+    "t": 240
+   },
+   "example_new": "Die Mentalität im Süden ist entspannter."
+  },
+  {
+   "id": "v24",
+   "de": "neigen zu",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to tend towards",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Ich neige zu Skandinavien.",
+    "t": 257
+   },
+   "example_new": "Er neigt zu Übertreibungen.",
+   "forms": "neigt – hat geneigt"
+  },
+  {
+   "id": "v25",
+   "de": "sich verstehen mit",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to get on with",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Da versteht man sich mit den Leuten.",
+    "t": 262
+   },
+   "example_new": "Ich verstehe mich gut mit meinen Kollegen.",
+   "forms": "versteht sich – hat sich verstanden"
+  },
+  {
+   "id": "v26",
+   "de": "multikulturell",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "multicultural",
+   "level": "core",
+   "group": "Land",
+   "example_video": {
+    "text": "dass das hier so eine multikulturelle Kultur ist",
+    "t": 276
+   },
+   "example_new": "Berlin ist eine multikulturelle Stadt."
+  },
+  {
+   "id": "v27",
+   "de": "Lebenstraum",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Lebensträume",
+   "en": "lifelong dream",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Australien war für mich so ein Lebenstraum",
+    "t": 281
+   },
+   "example_new": "Ein eigenes Café ist ihr Lebenstraum."
+  },
+  {
+   "id": "v28",
+   "de": "Zusammenleben",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "living together, coexistence",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Es muss immer ein Zusammenleben sein, ne?",
+    "t": 288
+   },
+   "example_new": "Das Zusammenleben in der WG klappt gut.",
+   "note": "zusammenleben"
+  }
+ ],
+ "vocab_map": {
+  "title": "Typisch deutsch (2)",
+  "groups": [
+   {
+    "label": "Eigenschaften",
+    "items": [
+     "die Spontanität",
+     "die Gemütlichkeit",
+     "ordentlich",
+     "angepasst",
+     "korrekt",
+     "die Effizienz",
+     "hektisch",
+     "in Eile sein",
+     "leidenschaftlich"
+    ]
+   },
+   {
+    "label": "Essen",
+    "items": [
+     "die Schweinshaxe",
+     "der Kloß",
+     "die Pommesbude"
+    ]
+   },
+   {
+    "label": "Länder",
+    "items": [
+     "das Ausland",
+     "das Vaterland",
+     "die Nationalität",
+     "die Mentalität",
+     "multikulturell",
+     "das Zusammenleben"
+    ]
+   },
+   {
+    "label": "Denken und Gefühle",
+    "items": [
+     "das Klischee",
+     "kursieren",
+     "im Verhältnis zu",
+     "sogenannt",
+     "einfallen",
+     "zufrieden",
+     "sich wohlfühlen",
+     "neigen zu",
+     "sich verstehen mit",
+     "der Lebenstraum"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Irreale Bedingungen: wenn … würde / wäre / hätte",
+   "title_en": "Wenn du nicht hier leben würdest …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 12)",
+   "explanation": "To talk about an imagined (unreal) situation and its consequence, both parts use the Konjunktiv II: Wenn ich Zeit hätte, würde ich reisen. In the wenn-clause the verb goes to the end. If the wenn-clause comes first, the main clause starts with the verb. Typical wish structures: Mein größter Wunsch wäre, wenn …; Was würden Sie machen, wenn …? Unreal conditions: Wenn ich … würde / hätte / wäre, würde ich … Also useful: Ich könnte mir vorstellen, … zu + infinitive.",
+   "table": {
+    "head": [
+     "wenn-Satz (Bedingung)",
+     "Hauptsatz (Folge)"
+    ],
+    "rows": [
+     [
+      "Wenn ich viel Geld hätte,",
+      "würde ich eine Burg kaufen."
+     ],
+     [
+      "Wenn die Pandemie vorbei wäre,",
+      "würde ich eine große Feier machen."
+     ],
+     [
+      "Wenn ich heilen könnte,",
+      "würde ich allen helfen."
+     ],
+     [
+      "(Ich würde reisen,)",
+      "wenn ich Zeit hätte."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich in einem anderen Land leben würde, würde ich nach Kanada gehen.",
+    "Wenn ich mehr Zeit hätte, würde ich Tango lernen.",
+    "Ich könnte mir vorstellen, in Schweden zu leben."
+   ],
+   "pitfall": "Don't mix tenses: Wenn ich Zeit hätte, würde ich kommen (not: *Wenn ich Zeit habe, würde ich kommen*). Avoid würde twice with sein/haben: wenn ich reich wäre (not: *sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich nach Hawaii fliegen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wenn es nicht so teuer ___, würde ich es kaufen. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du machen, wenn du reich wärst?",
+     "a": "würdest"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Wenn du nicht in Deutschland leben würdest, wo würdest du denn dann gerne leben?",
+     "t": 221
+    },
+    {
+     "text": "Ich würde auch gerne in einem anderen Land leben",
+     "t": 229
+    },
+    {
+     "text": "Deutschland ist das beste Land, in dem ich mir vorstellen könnte zu leben.",
+     "t": 273
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Länder, Nationalitäten, Sprachen",
+   "title_en": "Countries, nationalities, languages",
+   "level_note": null,
+   "explanation": "For each country, German has a noun for the person (masculine and feminine) and an adjective, which is also the language. Many follow patterns: -er / -erin (Italien – der Italiener – die Italienerin – italienisch), -e / -in (n-declension: der Franzose – die Französin, der Schwede – die Schwedin, der Grieche – die Griechin). Der Deutsche is special: it is an adjectival noun (ein Deutscher, eine Deutsche, die Deutschen). Countries usually have no article (in Italien), but some do: die Schweiz, die Türkei, die USA (in der Schweiz, in die Türkei).",
+   "table": {
+    "head": [
+     "Land",
+     "Person (m / f)",
+     "Adjektiv / Sprache"
+    ],
+    "rows": [
+     [
+      "Italien",
+      "der Italiener / die Italienerin",
+      "italienisch"
+     ],
+     [
+      "Spanien",
+      "der Spanier / die Spanierin",
+      "spanisch"
+     ],
+     [
+      "Griechenland",
+      "der Grieche / die Griechin",
+      "griechisch"
+     ],
+     [
+      "Schweden",
+      "der Schwede / die Schwedin",
+      "schwedisch"
+     ],
+     [
+      "Frankreich",
+      "der Franzose / die Französin",
+      "französisch"
+     ],
+     [
+      "Deutschland",
+      "ein Deutscher / eine Deutsche",
+      "deutsch"
+     ]
+    ]
+   },
+   "examples_video": [
+    {
+     "text": "Ich bin keine Deutsche, aber ich bin stolz, hier zu sein, bei euch.",
+     "t": 183
+    },
+    {
+     "text": "Ja, ist mir eigentlich egal, welche Nationalität ich habe.",
+     "t": 171
+    },
+    {
+     "text": "Es muss immer ein Zusammenleben sein, ne? Ausländer und Deutsche.",
+     "t": 288
+    }
+   ],
+   "examples_new": [
+    "Meine Nachbarin ist Griechin.",
+    "Er spricht Schwedisch und Spanisch.",
+    "Viele Italiener leben in München."
+   ],
+   "pitfall": "Adjectives of nationality are written in lower case (deutsches Essen), but the language as a noun is capitalised: Ich spreche Deutsch. Auf Deutsch.",
+   "quick_check": [
+    {
+     "q": "Spanien → die ___",
+     "a": "Spanierin"
+    },
+    {
+     "q": "Griechenland → der ___",
+     "a": "Grieche"
+    },
+    {
+     "q": "Ich bin ___ Deutscher. (ein / eine)",
+     "a": "ein"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Reflexive Verben",
+   "title_en": "Review: sich wohlfühlen, sich verstehen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "Many verbs about feelings and personal experience are reflexive: the action goes back to the subject. The reflexive pronoun changes with the person (mich, dich, sich, uns, euch, sich). In the Perfekt, reflexive verbs normally take haben, and the pronoun stays right after the conjugated verb in a main clause. Feelings and relationships are often reflexive: sich wohlfühlen, sich verstehen mit, sich freuen, sich ärgern. The reflexive pronoun changes with the person: ich mich, du dich, wir uns.",
+   "table": {
+    "head": [
+     "Person",
+     "sich blamieren (Präsens)",
+     "Perfekt"
+    ],
+    "rows": [
+     [
+      "ich",
+      "ich blamiere mich",
+      "ich habe mich blamiert"
+     ],
+     [
+      "du",
+      "du blamierst dich",
+      "du hast dich blamiert"
+     ],
+     [
+      "er/sie/es",
+      "sie blamiert sich",
+      "sie hat sich blamiert"
+     ],
+     [
+      "wir",
+      "wir blamieren uns",
+      "wir haben uns blamiert"
+     ],
+     [
+      "ihr",
+      "ihr blamiert euch",
+      "ihr habt euch blamiert"
+     ],
+     [
+      "sie/Sie",
+      "sie blamieren sich",
+      "sie haben sich blamiert"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich fühle mich in meiner neuen Stadt wohl.",
+    "Verstehst du dich gut mit deinen Nachbarn?",
+    "Wir haben uns sofort wohlgefühlt."
+   ],
+   "pitfall": "In a subordinate clause the pronoun comes early, the verb at the end: …, weil ich mich blamiert habe (not: *weil ich habe mich blamiert*).",
+   "quick_check": [
+    {
+     "q": "Ich habe ___ total blamiert.",
+     "a": "mich"
+    },
+    {
+     "q": "Habt ihr ___ schon eingelebt?",
+     "a": "euch"
+    },
+    {
+     "q": "Er fühlt ___ hier nicht wohl.",
+     "a": "sich"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Wir fühlen uns wohl in Deutschland",
+     "t": 187
+    },
+    {
+     "text": "Da versteht man sich mit den Leuten.",
+     "t": 262
+    },
+    {
+     "text": "Ich fühle mich da sehr wohl.",
+     "t": 240
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent bei -ität und -ion",
+  "explanation": "Nouns ending in -ität and -ion are always stressed on the last syllable: Spontani-TÄT, Mentali-TÄT, Nationali-TÄT, Na-TION; -enz is stressed too: Effi-ZIENZ. These nouns are always feminine: die Mentalität, die Nation, die Effizienz.",
+  "items": [
+   {
+    "de": "Spontanität",
+    "note": "spon-ta-ni-TÄT"
+   },
+   {
+    "de": "Nationalität",
+    "note": "na-tio-na-li-TÄT"
+   },
+   {
+    "de": "Effizienz",
+    "note": "ef-fi-ZIENZ"
+   },
+   {
+    "de": "Mentalität",
+    "note": "men-ta-li-TÄT"
+   }
+  ],
+  "task": "Sagen Sie: „Mir ist die Nationalität egal – die Mentalität ist wichtiger als die Effizienz.“"
+ },
+ "real_life": [
+  {
+   "title": "Neue Kollegin",
+   "context": "In der Kaffeeküche. / In the office kitchen.",
+   "lines": [
+    {
+     "speaker": "Paul",
+     "text": "Woher kommst du eigentlich?"
+    },
+    {
+     "speaker": "Eleni",
+     "text": "Ich bin Griechin, aus Thessaloniki. Ich lebe seit drei Jahren hier."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Und, fühlst du dich wohl in Deutschland?"
+    },
+    {
+     "speaker": "Eleni",
+     "text": "Ja, sehr. Nur die Spontanität fehlt mir manchmal. Hier plant man alles."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Das ist wohl typisch deutsch!"
+    }
+   ]
+  },
+  {
+   "title": "Auf der Straße",
+   "context": "Eine Umfrage für ein Schulprojekt. / A survey for a school project.",
+   "lines": [
+    {
+     "speaker": "Schülerin",
+     "text": "Entschuldigung, haben Sie zwei Minuten für ein Schulprojekt?"
+    },
+    {
+     "speaker": "Passant",
+     "text": "Tut mir leid, ich bin in Eile. Mein Bus fährt gleich."
+    },
+    {
+     "speaker": "Schülerin",
+     "text": "Kein Problem. Schönen Tag noch!"
+    },
+    {
+     "speaker": "Passant",
+     "text": "Danke, gleichfalls. Viel Erfolg!"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "die Spontanität",
+     "spontaneity"
+    ],
+    [
+     "die Gemütlichkeit",
+     "cosiness"
+    ],
+    [
+     "das Klischee",
+     "stereotype"
+    ],
+    [
+     "das Ausland",
+     "abroad"
+    ],
+    [
+     "hektisch",
+     "hectic"
+    ],
+    [
+     "zufrieden",
+     "content"
+    ],
+    [
+     "leidenschaftlich",
+     "passionate"
+    ],
+    [
+     "der Lebenstraum",
+     "lifelong dream"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Wer sagt was?",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Was findet Person 3 typisch deutsch?",
+     "options": [
+      "keine Spontanität",
+      "zu viel Spontanität",
+      "Gemütlichkeit"
+     ],
+     "answer": 0,
+     "explain": "„Keine Spontanität.“",
+     "t": 16
+    },
+    {
+     "q": "Was glaubt Person 14?",
+     "options": [
+      "Die Deutschen sind korrekt und pünktlich.",
+      "Die Deutschen sind unpünktlich.",
+      "Die Deutschen sind spontan."
+     ],
+     "answer": 0,
+     "explain": "„… sehr korrekt und sehr pünktlich …“",
+     "t": 94
+    },
+    {
+     "q": "Was sagt Person 24?",
+     "options": [
+      "Sie ist keine Deutsche, aber stolz, hier zu sein.",
+      "Sie will zurück in ihr Land.",
+      "Sie ist Deutsche."
+     ],
+     "answer": 0,
+     "explain": "„Ich bin keine Deutsche, aber …“",
+     "t": 183
+    },
+    {
+     "q": "Wohin wollte Person 37 schon immer?",
+     "options": [
+      "nach Australien",
+      "nach Kanada",
+      "nach Schweden"
+     ],
+     "answer": 0,
+     "explain": "„Ich wollte schon immer nach Australien.“",
+     "t": 281
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 19 sagt, sie kann es nicht ändern, dass sie in Deutschland geboren ist.",
+     "answer": true,
+     "explain": "„Ich kann es nicht ändern.“",
+     "t": 159
+    },
+    {
+     "q": "Person 25 möchte Deutschland bald verlassen.",
+     "answer": false,
+     "explain": "„… ich möchte eigentlich auch bleiben.“",
+     "t": 187
+    },
+    {
+     "q": "Person 33 neigt zu Skandinavien.",
+     "answer": true,
+     "explain": "„Ich neige zu Skandinavien.“",
+     "t": 257
+    },
+    {
+     "q": "Person 36 findet Deutschland ein schlechtes Land.",
+     "answer": false,
+     "explain": "„… das beste Land …“",
+     "t": 273
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Wenn … würde",
+   "instruction_de": "Ergänzen Sie würde, würdest oder könnte.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wenn du nicht in Deutschland leben ___, wo würdest du leben?",
+     "answers": [
+      "würdest"
+     ],
+     "explain": "du würdest."
+    },
+    {
+     "q": "Ich ___ gerne in Argentinien leben.",
+     "answers": [
+      "würde"
+     ],
+     "explain": "ich würde."
+    },
+    {
+     "q": "Das ist das beste Land, in dem ich mir vorstellen ___ zu leben.",
+     "answers": [
+      "könnte"
+     ],
+     "explain": "können → könnte."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Nationalitäten",
+   "instruction_de": "Ergänzen Sie die Nationalität.",
+   "instruction_en": "Write the nationality.",
+   "items": [
+    {
+     "q": "Sie kommt aus Griechenland. Sie ist ___.",
+     "answers": [
+      "Griechin"
+     ],
+     "explain": "der Grieche – die Griechin."
+    },
+    {
+     "q": "Er kommt aus Italien. Er ist ___.",
+     "answers": [
+      "Italiener"
+     ],
+     "explain": "-er."
+    },
+    {
+     "q": "Sie kommt aus Schweden. Sie ist ___.",
+     "answers": [
+      "Schwedin"
+     ],
+     "explain": "der Schwede – die Schwedin."
+    },
+    {
+     "q": "Er kommt aus Frankreich. Er ist ___.",
+     "answers": [
+      "Franzose"
+     ],
+     "explain": "der Franzose."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "Reflexivpronomen",
+   "instruction_de": "Ergänzen Sie mich, dich, sich oder uns.",
+   "instruction_en": "Fill in.",
+   "items": [
+    {
+     "q": "Wir fühlen ___ wohl in Deutschland.",
+     "answers": [
+      "uns"
+     ],
+     "explain": "wir – uns."
+    },
+    {
+     "q": "Ich fühle ___ da sehr wohl.",
+     "answers": [
+      "mich"
+     ],
+     "explain": "ich – mich."
+    },
+    {
+     "q": "Da versteht man ___ mit den Leuten.",
+     "answers": [
+      "sich"
+     ],
+     "explain": "man – sich."
+    },
+    {
+     "q": "Fühlst du ___ hier wohl?",
+     "answers": [
+      "dich"
+     ],
+     "explain": "du – dich."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "wohl",
+      "Wir",
+      "in Deutschland.",
+      "uns",
+      "fühlen"
+     ],
+     "answer": "Wir fühlen uns wohl in Deutschland.",
+     "alt": [
+      "Wir fühlen uns in Deutschland wohl."
+     ]
+    },
+    {
+     "words": [
+      "nichts",
+      "Mir",
+      "ein.",
+      "fällt"
+     ],
+     "answer": "Mir fällt nichts ein.",
+     "alt": []
+    },
+    {
+     "words": [
+      "in Eile.",
+      "Ich",
+      "leider",
+      "bin"
+     ],
+     "answer": "Ich bin leider in Eile.",
+     "alt": [
+      "Leider bin ich in Eile."
+     ]
+    },
+    {
+     "words": [
+      "Tango tanzen kann.",
+      "Weil",
+      "da",
+      "man"
+     ],
+     "answer": "Weil man da Tango tanzen kann.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„Klischees, die im Ausland kursieren“",
+     "options": [
+      "die man im Ausland oft hört",
+      "die im Ausland verboten sind",
+      "die niemand kennt"
+     ],
+     "answer": 0,
+     "explain": "kursieren = verbreitet sein.",
+     "t": 71
+    },
+    {
+     "q": "„im Verhältnis zu allen anderen“",
+     "options": [
+      "im Vergleich zu allen anderen",
+      "zusammen mit allen anderen",
+      "gegen alle anderen"
+     ],
+     "answer": 0,
+     "explain": "= verglichen mit.",
+     "t": 94
+    },
+    {
+     "q": "„Ich neige zu Skandinavien.“",
+     "options": [
+      "Skandinavien gefällt mir eher.",
+      "Ich war nie in Skandinavien.",
+      "Ich komme aus Skandinavien."
+     ],
+     "answer": 0,
+     "explain": "neigen zu = Tendenz zu.",
+     "t": 257
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Mein Wunschland",
+   "instruction_de": "Schreiben Sie 80–100 Wörter: Wenn Sie nicht in Ihrem Land leben würden, wo würden Sie gern leben? Warum? Wo fühlen Sie sich wohl?",
+   "instruction_en": "Write 80–100 words about where you would like to live.",
+   "items": [
+    {
+     "q": "Land – Gründe – Mentalität – wohlfühlen"
+    }
+   ],
+   "model": "Wenn ich nicht in Deutschland leben würde, würde ich gern in Portugal leben. Ich war schon dreimal in Lissabon und habe mich dort sofort wohlgefühlt. Die Mentalität gefällt mir: Die Menschen sind entspannt, freundlich und nicht so hektisch wie bei uns. Im Verhältnis zu Deutschland ist das Wetter natürlich viel besser, und man kann fast das ganze Jahr am Meer sitzen. Ein Problem wäre die Sprache, aber ich lerne schon ein bisschen Portugiesisch. Ein Haus am Meer wäre mein Lebenstraum. Vielleicht kann ich ihn mir irgendwann erfüllen."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Umfrage in der Klasse: Wo würdest du gern leben? Fragen Sie drei Personen und berichten Sie. / Class survey.",
+  "prep": [
+   "Wenn du nicht hier leben würdest, wo würdest du leben?",
+   "Warum?",
+   "Wo fühlst du dich wohl?"
+  ],
+  "starters": [
+   "Wenn ich nicht hier leben würde, würde ich …",
+   "Ich neige zu …",
+   "Ich fühle mich in … wohl, weil …",
+   "Die Mentalität dort …",
+   "Mir fällt nichts ein."
+  ],
+  "checklist": [
+   "I used wenn … würde.",
+   "I named countries and nationalities.",
+   "I used sich wohlfühlen.",
+   "I reported the answers of others."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Griechenland → die ___",
+    "a": "Griechin"
+   },
+   {
+    "q": "Wir fühlen ___ wohl.",
+    "a": "uns"
+   },
+   {
+    "q": "Was ist eine Pommesbude?",
+    "a": "ein kleiner Imbiss für Pommes, Wurst usw."
+   },
+   {
+    "q": "Wenn ich nicht hier leben ___, würde ich nach Italien gehen.",
+    "a": "würde"
+   },
+   {
+    "q": "Was bedeutet „in Eile sein“?",
+    "a": "keine Zeit haben, sich beeilen"
+   },
+   {
+    "q": "Artikel von „Mentalität“?",
+    "a": "die"
+   },
+   {
+    "q": "Spricht man „Spontanität“ auf der ersten Silbe?",
+    "a": "Nein, auf -tät."
+   }
+  ],
+  "can_do": [
+   "I can comment on clichés.",
+   "I can name nationalities.",
+   "I can say where I would like to live.",
+   "I can politely refuse when I am in a hurry."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was ist für Sie typisch deutsch – und was nicht?",
+   "Wenn Sie nicht in Ihrem Land leben würden, wo dann?",
+   "Wo fühlen Sie sich wohl? Warum?",
+   "Welches Klischee über Ihr Land kursiert im Ausland?"
+  ]
+ },
+ "culture_note": {
+  "title": "Döner, Currywurst und Pommesbude",
+  "text": "Two of the most popular fast foods in Germany have an immigrant or post-war story. The Döner Kebab in bread was popularised in Berlin in the early 1970s by Turkish immigrants and is today often called Germany's favourite fast food. The Currywurst is said to have been invented in Berlin in 1949, when Herta Heuwer mixed ketchup with curry powder she got from British soldiers. The classic German Imbiss or Pommesbude sells chips, sausages and Currywurst; in many cities, Döner shops have become just as common. That is why people joke that the Döner now 'belongs to Germany'."
+ }
+}

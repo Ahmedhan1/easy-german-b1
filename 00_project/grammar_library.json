@@ -4686,5 +4686,71 @@
    }
   ],
   "first_ep": 61
+ },
+ "laender_nationalitaeten": {
+  "title_de": "Länder, Nationalitäten, Sprachen",
+  "title_en": "Countries, nationalities, languages",
+  "level_note": null,
+  "explanation": "For each country, German has a noun for the person (masculine and feminine) and an adjective, which is also the language. Many follow patterns: -er / -erin (Italien – der Italiener – die Italienerin – italienisch), -e / -in (n-declension: der Franzose – die Französin, der Schwede – die Schwedin, der Grieche – die Griechin). Der Deutsche is special: it is an adjectival noun (ein Deutscher, eine Deutsche, die Deutschen). Countries usually have no article (in Italien), but some do: die Schweiz, die Türkei, die USA (in der Schweiz, in die Türkei).",
+  "table": {
+   "head": [
+    "Land",
+    "Person (m / f)",
+    "Adjektiv / Sprache"
+   ],
+   "rows": [
+    [
+     "Italien",
+     "der Italiener / die Italienerin",
+     "italienisch"
+    ],
+    [
+     "Spanien",
+     "der Spanier / die Spanierin",
+     "spanisch"
+    ],
+    [
+     "Griechenland",
+     "der Grieche / die Griechin",
+     "griechisch"
+    ],
+    [
+     "Schweden",
+     "der Schwede / die Schwedin",
+     "schwedisch"
+    ],
+    [
+     "Frankreich",
+     "der Franzose / die Französin",
+     "französisch"
+    ],
+    [
+     "Deutschland",
+     "ein Deutscher / eine Deutsche",
+     "deutsch"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Meine Nachbarin ist Griechin.",
+   "Er spricht Schwedisch und Spanisch.",
+   "Viele Italiener leben in München."
+  ],
+  "pitfall": "Adjectives of nationality are written in lower case (deutsches Essen), but the language as a noun is capitalised: Ich spreche Deutsch. Auf Deutsch.",
+  "quick_check": [
+   {
+    "q": "Spanien → die ___",
+    "a": "Spanierin"
+   },
+   {
+    "q": "Griechenland → der ___",
+    "a": "Grieche"
+   },
+   {
+    "q": "Ich bin ___ Deutscher. (ein / eine)",
+    "a": "ein"
+   }
+  ],
+  "first_ep": 62
  }
 }
