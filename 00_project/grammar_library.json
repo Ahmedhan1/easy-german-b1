@@ -6203,5 +6203,60 @@
    }
   ],
   "first_ep": 88
+ },
+ "definitionen": {
+  "title_de": "Definitionen und persönliche Meinungen",
+  "title_en": "Definitions and personal opinions",
+  "level_note": null,
+  "explanation": "To define something: X ist (für mich) … / X bedeutet (für mich) … / Unter X verstehe ich … / X ist alles, was … / X ist das, was … Relative clauses with was after alles, das, etwas, nichts: Kunst ist alles, was nichts mit nützlichen Dingen zu tun hat. Kunst ist das, was nicht natürlich ist. Saying you can't define it: Das kann ich so nicht definieren. Das ist keine kurze Frage. Mehr fällt mir dazu nicht ein.",
+  "table": {
+   "head": [
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "X ist für mich …",
+     "Kunst ist für mich Freiheit."
+    ],
+    [
+     "X bedeutet für mich …",
+     "Kunst bedeutet für mich Leben."
+    ],
+    [
+     "X ist alles, was …",
+     "Kunst ist alles, was nicht nützlich ist."
+    ],
+    [
+     "X ist das, was …",
+     "Kunst ist das, was der Mensch schafft."
+    ],
+    [
+     "Unter X verstehe ich …",
+     "Unter Kunst verstehe ich Ausdruck."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Glück ist für mich Zeit mit der Familie.",
+   "Musik ist alles, was mich berührt.",
+   "Unter Heimat verstehe ich den Ort, wo meine Freunde sind."
+  ],
+  "pitfall": "After alles, das (demonstrative), etwas, nichts, vieles: relative pronoun was (not das).",
+  "quick_check": [
+   {
+    "q": "Kunst ist alles, ___ schön ist.",
+    "a": "was"
+   },
+   {
+    "q": "Kunst ___ für mich Leben. (bedeuten)",
+    "a": "bedeutet"
+   },
+   {
+    "q": "Das ist das, ___ der Mensch schafft.",
+    "a": "was"
+   }
+  ],
+  "first_ep": 89
  }
 }
