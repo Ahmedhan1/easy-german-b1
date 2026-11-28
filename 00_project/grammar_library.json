@@ -6603,5 +6603,56 @@
    }
   ],
   "first_ep": 95
+ },
+ "konj2_wunsch_import": {
+  "title_de": "Wünsche mit würde, hätte, könnte",
+  "title_en": "Wishes: würde, hätte, könnte",
+  "level_note": null,
+  "explanation": "To talk about what you would like to take from other cultures: Ich würde gern … importieren. Ich hätte gern den Mut, … zu … Wenn ich etwas mitnehmen könnte, wäre das … Da könnten sich die Deutschen eine Scheibe abschneiden. Most verbs use würde + infinitive; haben, sein, können, mögen use their own Konjunktiv forms (hätte, wäre, könnte, möchte).",
+  "table": {
+   "head": [
+    "Form",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "würde + Inf.",
+     "Ich würde gern die Lockerheit importieren."
+    ],
+    [
+     "hätte gern",
+     "Ich hätte gern den Mut, Nein zu sagen."
+    ],
+    [
+     "wenn … könnte, wäre",
+     "Wenn ich etwas mitnehmen könnte, wäre das die Gastfreundschaft."
+    ],
+    [
+     "könnten (Vorschlag)",
+     "Davon könnten sich die Deutschen eine Scheibe abschneiden."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Ich würde gern die italienische Küche nach Deutschland bringen.",
+   "Ich hätte gern mehr Lockerheit im Alltag.",
+   "Wenn ich könnte, würde ich die Gastfreundschaft importieren."
+  ],
+  "pitfall": "hätte gern = would like to have; würde gern = would like to do.",
+  "quick_check": [
+   {
+    "q": "Ich ___ gern den Mut, Nein zu sagen. (haben)",
+    "a": "hätte"
+   },
+   {
+    "q": "Was ___ du gern importieren?",
+    "a": "würdest"
+   },
+   {
+    "q": "Wenn ich etwas mitnehmen ___, … (können)",
+    "a": "könnte"
+   }
+  ],
+  "first_ep": 96
  }
 }
