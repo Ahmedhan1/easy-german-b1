@@ -3024,5 +3024,61 @@
    }
   ],
   "first_ep": 37
+ },
+ "gehoeren_in": {
+  "title_de": "Wohin gehört das? gehören in / kommen in + Akkusativ",
+  "title_en": "Where does it go? gehören / kommen in + accusative",
+  "level_note": null,
+  "explanation": "For waste, Germans say: Das gehört in die gelbe Tonne / Das kommt in den Restmüll. Because it is a direction (wohin?), in takes the accusative: in den Glascontainer, in die Biotonne, in das (ins) Altpapier. For the place where something is (wo?), in takes the dative: Im Restmüll liegt Papier. zu + Dativ for places you bring something to: zum Recyclinghof bringen.",
+  "table": {
+   "head": [
+    "Frage",
+    "Struktur",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Wohin?",
+     "gehören / kommen in + Akk.",
+     "Zahnbürsten gehören in den Gelben Sack."
+    ],
+    [
+     "Wohin?",
+     "werfen / tun in + Akk.",
+     "Wirf das in die Biotonne."
+    ],
+    [
+     "Wo?",
+     "liegen / sein in + Dat.",
+     "Im Restmüll liegt viel Papier."
+    ],
+    [
+     "Wohin?",
+     "bringen zu + Dat.",
+     "Möbel bringt man zum Recyclinghof."
+    ]
+   ]
+  },
+  "examples_new": [
+   "Batterien gehören nicht in den Hausmüll.",
+   "Die Eierschalen kommen in die Biotonne.",
+   "Im Papiermüll liegt eine Plastiktüte."
+  ],
+  "pitfall": "gehören zu (to belong to a group) vs. gehören in (to go into a place): Zahnbürsten gehören zum Plastikmüll / Zahnbürsten gehören in die gelbe Tonne. Both are correct, but different prepositions!",
+  "quick_check": [
+   {
+    "q": "Das Glas gehört in ___ Glascontainer.",
+    "a": "den"
+   },
+   {
+    "q": "Bananenschalen kommen in ___ Biotonne.",
+    "a": "die"
+   },
+   {
+    "q": "Möbel bringt man ___ Recyclinghof.",
+    "a": "zum"
+   }
+  ],
+  "first_ep": 38
  }
 }
