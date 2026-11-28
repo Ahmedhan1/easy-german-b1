@@ -8044,5 +8044,71 @@
    }
   ],
   "first_ep": 156
+ },
+ "tierlaute_verben": {
+  "title_de": "Tierlaute: Verben und Lautmalerei",
+  "title_en": "Animal sounds: verbs and onomatopoeia",
+  "level_note": null,
+  "explanation": "German has a verb for most animal sounds: der Hund bellt (wuff), die Katze miaut (miau), die Kuh muht (muh), das Schaf mäht/blökt (mäh), die Ziege meckert (meck), das Pferd wiehert, der Frosch/die Ente quakt (quak), der Vogel zwitschert/piept (piep), der Löwe brüllt, die Schlange zischt, das Huhn gackert, der Hahn kräht (kikeriki), das Schwein grunzt (oink/grunz), der Esel macht 'i-ah'. Several are also used for people: meckern (to grumble), brüllen (to shout), quaken (to chatter).",
+  "table": {
+   "head": [
+    "Tier",
+    "Verb",
+    "Laut"
+   ],
+   "rows": [
+    [
+     "Hund",
+     "bellen",
+     "wuff"
+    ],
+    [
+     "Katze",
+     "miauen",
+     "miau"
+    ],
+    [
+     "Kuh",
+     "muhen",
+     "muh"
+    ],
+    [
+     "Ziege",
+     "meckern",
+     "meck"
+    ],
+    [
+     "Hahn",
+     "krähen",
+     "kikeriki"
+    ],
+    [
+     "Schwein",
+     "grunzen",
+     "grunz / oink"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Mein Chef meckert immer.",
+   "Die Kinder brüllen im Garten.",
+   "Draußen zwitschern die Vögel."
+  ],
+  "pitfall": "In the perfect, these verbs take 'haben': Der Hund hat gebellt.",
+  "quick_check": [
+   {
+    "q": "Der Hund …",
+    "a": "bellt"
+   },
+   {
+    "q": "Die Kuh …",
+    "a": "muht"
+   },
+   {
+    "q": "Der Hahn …",
+    "a": "kräht – Kikeriki!"
+   }
+  ],
+  "first_ep": 157
  }
 }
