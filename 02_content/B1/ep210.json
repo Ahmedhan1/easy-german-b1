@@ -737,9 +737,7 @@
     "text": "nämlich Stricken",
     "t": 66
    },
-   "example_new": "Stricken ist wieder modern.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Stricken ist wieder modern."
   },
   {
    "id": "v03",
@@ -770,9 +768,7 @@
     "text": "ich versuche, es wieder aufzunehmen",
     "t": 106
    },
-   "example_new": "Ich nehme das Klavierspielen wieder auf.",
-   "icon": "palette",
-   "icon_auto": true
+   "example_new": "Ich nehme das Klavierspielen wieder auf."
   },
   {
    "id": "v05",
@@ -788,9 +784,7 @@
     "t": 117
    },
    "example_new": "Die Kinder basteln Sterne.",
-   "forms": "bastelt – hat gebastelt",
-   "icon": "briefcase",
-   "icon_auto": true
+   "forms": "bastelt – hat gebastelt"
   },
   {
    "id": "v06",
@@ -822,9 +816,7 @@
     "t": 203
    },
    "example_new": "Im Urlaub lebe ich meine Kreativität aus.",
-   "forms": "lebt aus – hat ausgelebt",
-   "icon": "palette",
-   "icon_auto": true
+   "forms": "lebt aus – hat ausgelebt"
   },
   {
    "id": "v08",
@@ -840,9 +832,7 @@
     "t": 207
    },
    "example_new": "Er betreibt viel Sport.",
-   "forms": "betreibt – hat betrieben",
-   "icon": "palette",
-   "icon_auto": true
+   "forms": "betreibt – hat betrieben"
   },
   {
    "id": "v09",
@@ -903,9 +893,7 @@
     "text": "Wenn man eine Leidenschaft dafür hat",
     "t": 400
    },
-   "example_new": "Fotografie ist meine Leidenschaft.",
-   "icon": "mood-happy",
-   "icon_auto": true
+   "example_new": "Fotografie ist meine Leidenschaft."
   },
   {
    "id": "v13",
@@ -952,9 +940,7 @@
     "t": 471
    },
    "example_new": "Das Kind balanciert auf der Mauer.",
-   "forms": "balanciert – hat balanciert",
-   "icon": "map-pin",
-   "icon_auto": true
+   "forms": "balanciert – hat balanciert"
   },
   {
    "id": "v16",
@@ -969,9 +955,7 @@
     "text": "ist man ausgestattet",
     "t": 482
    },
-   "example_new": "Die Küche ist gut ausgestattet.",
-   "icon": "clock",
-   "icon_auto": true
+   "example_new": "Die Küche ist gut ausgestattet."
   },
   {
    "id": "v17",
@@ -1018,9 +1002,7 @@
     "t": 588
    },
    "example_new": "Im Kurs töpfern wir Tassen.",
-   "forms": "töpfert – hat getöpfert",
-   "icon": "briefcase",
-   "icon_auto": true
+   "forms": "töpfert – hat getöpfert"
   },
   {
    "id": "v20",
@@ -1035,9 +1017,7 @@
     "text": "viele Handarbeitssachen",
     "t": 588
    },
-   "example_new": "Das ist echte Handarbeit.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Das ist echte Handarbeit."
   },
   {
    "id": "v21",
@@ -1053,9 +1033,7 @@
     "t": 641
    },
    "example_new": "Wir rudern über den See.",
-   "forms": "rudert – ist/hat gerudert",
-   "icon": "map-pin",
-   "icon_auto": true
+   "forms": "rudert – ist/hat gerudert"
   },
   {
    "id": "v22",
@@ -1101,9 +1079,7 @@
     "text": "etwas Sinnstiftendes",
     "t": 718
    },
-   "example_new": "Meine Arbeit ist sinnstiftend.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Meine Arbeit ist sinnstiftend."
   },
   {
    "id": "v25",
@@ -1118,9 +1094,7 @@
     "text": "ich habe mein Hobby schon zum Teil zum Beruf gemacht",
     "t": 745
    },
-   "example_new": "Sie hat ihr Hobby zum Beruf gemacht.",
-   "icon": "briefcase",
-   "icon_auto": true
+   "example_new": "Sie hat ihr Hobby zum Beruf gemacht."
   }
  ],
  "vocab_map": {
@@ -1130,8 +1104,7 @@
     "label": "Beziehungen",
     "items": [
      "verbinden"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Handarbeit",
@@ -1140,15 +1113,13 @@
      "basteln",
      "töpfern",
      "die Handarbeit"
-    ],
-    "icon": "briefcase"
+    ]
    },
    {
     "label": "Denken",
     "items": [
      "auslegen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Freizeit",
@@ -1156,96 +1127,83 @@
      "wieder aufnehmen",
      "ausleben",
      "betreiben"
-    ],
-    "icon": "palette"
+    ]
    },
    {
     "label": "Gewohnheiten",
     "items": [
      "sich zwingen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Musik",
     "items": [
      "dudeln"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Natur",
     "items": [
      "die Mücke"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Bewertung",
     "items": [
      "albern",
      "eine Rolle spielen"
-    ],
-    "icon": "run"
+    ]
    },
    {
     "label": "Gefühle",
     "items": [
      "die Leidenschaft"
-    ],
-    "icon": "mood-happy"
+    ]
    },
    {
     "label": "Gesundheit",
     "items": [
      "schaden",
      "die Intensivstation"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Umwelt",
     "items": [
      "klimaschädlich"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Sport",
     "items": [
      "balancieren",
      "rudern"
-    ],
-    "icon": "map-pin"
+    ]
    },
    {
     "label": "Alltag",
     "items": [
      "ausgestattet"
-    ],
-    "icon": "clock"
+    ]
    },
    {
     "label": "Tiere",
     "items": [
      "schmusen"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Entwicklung",
     "items": [
      "sich entfalten"
-    ],
-    "icon": "point"
+    ]
    },
    {
     "label": "Arbeit",
     "items": [
      "sinnstiftend",
      "zum Beruf machen"
-    ],
-    "icon": "briefcase"
+    ]
    }
   ]
  },
@@ -1317,24 +1275,26 @@
    "title_en": "The conjunction 'solange'",
    "level_note": null,
    "explanation": "'Solange' (as long as) introduces a subordinate clause with the verb at the end. It expresses a condition ('as long as / provided that') or a time span ('while').",
-   "table": [
-    [
+   "table": {
+    "head": [
      "Hauptsatz",
      "Nebensatz mit solange"
     ],
-    [
-     "Warum nicht,",
-     "solange es niemandem schadet?"
-    ],
-    [
-     "Es ist in Ordnung,",
-     "solange sie die anderen nicht verletzen."
-    ],
-    [
-     "Ich bleibe,",
-     "solange du willst."
+    "rows": [
+     [
+      "Warum nicht,",
+      "solange es niemandem schadet?"
+     ],
+     [
+      "Es ist in Ordnung,",
+      "solange sie die anderen nicht verletzen."
+     ],
+     [
+      "Ich bleibe,",
+      "solange du willst."
+     ]
     ]
-   ],
+   },
    "examples_video": [
     {
      "text": "Solange es einem Freude bereitet und niemandem schadet, warum nicht?",
@@ -1352,14 +1312,14 @@
    ],
    "pitfall": "Don't confuse 'solange' (conjunction, one word) with 'so lange' (adverb + adjective): Ich habe so lange gewartet!",
    "quick_check": [
-    [
-     "___ du glücklich bist, ist alles gut.",
-     "Solange"
-    ],
-    [
-     "Ich habe ___ gewartet! (so lange / solange)",
-     "so lange"
-    ]
+    {
+     "q": "___ du glücklich bist, ist alles gut.",
+     "a": "Solange"
+    },
+    {
+     "q": "Ich habe ___ gewartet! (so lange / solange)",
+     "a": "so lange"
+    }
    ]
   }
  ],
