@@ -1,0 +1,1603 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 149,
+ "video_id": "QZC5VTwYCLw",
+ "video_title": "What's your favourite German word? | Super Easy German (92)",
+ "duration_s": 348,
+ "title_de": "Mein Lieblingswort",
+ "title_en": "My favourite German word",
+ "hook": "Gemütlichkeit, hundemüde, Schmetterling, genau, Eichhörnchen, Lebenskünstler – students in a German class in the USA share their favourite German words and explain why they love them.",
+ "study_time_min": 90,
+ "outcomes": [
+  {
+   "de": "Ich nenne mein Lieblingswort und begründe meine Wahl.",
+   "en": "I name my favourite word and explain why."
+  },
+  {
+   "de": "Ich erkläre ein Wort mit einer Definition.",
+   "en": "I explain a word with a definition."
+  },
+  {
+   "de": "Ich verstehe zusammengesetzte Wörter.",
+   "en": "I understand compound words."
+  },
+  {
+   "de": "Ich benutze „schwer/leicht + zu + Infinitiv“.",
+   "en": "I use 'schwer/leicht + zu + infinitive'."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "begründen",
+   "Wörter erklären",
+   "Meinung äußern"
+  ],
+  "wortschatz": [
+   "Sprache",
+   "Gefühle",
+   "Charakter"
+  ],
+  "grammatik": [
+   "Komposita: Kofferraum, Scheibenwischer",
+   "Infinitiv mit zu und um … zu"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Gemütlichkeit",
+  "film": "What's your favourite German word?"
+ },
+ "meet_episode": {
+  "intro": "The Easy German team visits a German class at a university in the USA and asks the students about their favourite German words.",
+  "speakers": [
+   {
+    "name": "Interviewerin",
+    "role": "Easy German"
+   },
+   {
+    "name": "Studierende",
+    "role": "German learners"
+   },
+   {
+    "name": "Lehrerin",
+    "role": "German teacher"
+   }
+  ],
+  "format": "Classroom interviews.",
+  "before_watch": [
+   "What is your favourite German word?",
+   "Which German words are hard to pronounce?",
+   "Are there words in your language that cannot be translated?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Where does the video take place?",
+     "options": [
+      "In a German class in the USA",
+      "In a Berlin café",
+      "In a school in Austria"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the topic?",
+     "options": [
+      "Favourite German words",
+      "German food",
+      "Learning tips"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which word describes a warm, friendly atmosphere?",
+     "options": [
+      "Gemütlichkeit",
+      "verblüfft",
+      "genau"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Why does one student like 'genau'?",
+     "options": [
+      "You can answer everything with it",
+      "It sounds funny",
+      "It's long"
+     ],
+     "answer": 0,
+     "t": 136
+    },
+    {
+     "q": "What do Americans think about 'Schmetterling'?",
+     "options": [
+      "It sounds hard",
+      "It's beautiful",
+      "It's easy"
+     ],
+     "answer": 0,
+     "t": 92
+    },
+    {
+     "q": "Why does the teacher like compounds?",
+     "options": [
+      "They are logical",
+      "They are short",
+      "They are old"
+     ],
+     "answer": 0,
+     "t": 196
+    },
+    {
+     "q": "Which animal does the camera person love most?",
+     "options": [
+      "Cats",
+      "Dogs",
+      "Lizards"
+     ],
+     "answer": 0,
+     "t": 243
+    },
+    {
+     "q": "What does a 'Lebenskünstler' do?",
+     "options": [
+      "Makes the best of every situation",
+      "Paints pictures",
+      "Works a lot"
+     ],
+     "answer": 0,
+     "t": 262
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interviewerin",
+   "text": "Eine Deutschlehrerin an einer Universität in den USA hat uns heute eingeladen, ihre Klasse zu besuchen und mit ihren Studenten ein Video zu drehen. Was ist unser Thema heute? Was ist ein deutsches Lieblingswort? Ich bin gespannt, was die Studenten sagen. Los geht's! Was ist dein Lieblingswort?",
+   "flag": "unclear",
+   "note": "Teacher's name and university omitted"
+  },
+  {
+   "id": "s002",
+   "t": 20,
+   "speaker": "Student 1",
+   "text": "Gemütlichkeit."
+  },
+  {
+   "id": "s003",
+   "t": 20,
+   "speaker": "Interviewerin",
+   "text": "Und warum ist „Gemütlichkeit“ ein Lieblingswort?"
+  },
+  {
+   "id": "s004",
+   "t": 24,
+   "speaker": "Student 1",
+   "text": "Weil es mein Lieblingsgefühl ist. „Gemütlich“ ist ein besonderes Wort auf Deutsch, und es gibt ähnliche Wörter in den Niederlanden, in Dänemark, in den skandinavischen Ländern. Diese Wörter beschreiben ein Gefühl, und es ist nicht ganz übersetzbar. Wenn etwas gemütlich ist, dann ist eine Umgebung besonders freundlich, besonders warm, und dazu trägt nicht nur die physische Umgebung bei. Meine Wohnung kann gemütlich sein, aber meistens ist es auch die soziale Atmosphäre. Ich fühle mich gemütlich in meiner Familie oder bei meinem Freund.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 65,
+   "speaker": "Interviewerin",
+   "text": "Was ist dein Lieblingswort?"
+  },
+  {
+   "id": "s006",
+   "t": 68,
+   "speaker": "Studentin 2",
+   "text": "Hundemüde."
+  },
+  {
+   "id": "s007",
+   "t": 69,
+   "speaker": "Interviewerin",
+   "text": "Warum ist das dein Lieblingswort?"
+  },
+  {
+   "id": "s008",
+   "t": 75,
+   "speaker": "Studentin 2",
+   "text": "Weil dieses Wort sehr beschreibend für mich ist. Es beschreibt wortwörtlich, wie du dich fühlst.",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s009",
+   "t": 85,
+   "speaker": "Interviewerin",
+   "text": "Warum Hund? Warum ist ein Hund da drin?"
+  },
+  {
+   "id": "s010",
+   "t": 92,
+   "speaker": "Student 3",
+   "text": "Ich würde sagen „Schmetterling“, weil, wenn ein Amerikaner mich fragt, was ist ein Lieblingswort auf Deutsch, das sage ich auch, weil sie denken immer, es ist so lustig, weil „Schmetterling“ ein sehr hartes Wort ist. Aber eigentlich ist Deutsch eine ziemlich schöne Sprache, und man sieht das nicht wirklich im Internet. Aber ja, das ist nicht so.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 115,
+   "speaker": "Interviewerin",
+   "text": "Es hängt davon ab, wie man das Wort betont. Es gibt so viele Witze im Internet, wo Deutsche einfach „Schmetterling“ sagen, und dann klingt das sehr hart. Aber man kann auch einfach „Schmetterling“ sanft sagen, und dann ist es ein wunderschönes Wort. Was ist dein Lieblingswort?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s012",
+   "t": 133,
+   "speaker": "Student 4",
+   "text": "Mein Lieblingswort ist „genau“."
+  },
+  {
+   "id": "s013",
+   "t": 135,
+   "speaker": "Interviewerin",
+   "text": "Genau. Ja, warum?"
+  },
+  {
+   "id": "s014",
+   "t": 136,
+   "speaker": "Student 4",
+   "text": "Weil es sehr einfach ist. Man kann das einfach benutzen: „Genau, genau.“ Man kann hier einfach alles mit „genau“ beantworten."
+  },
+  {
+   "id": "s015",
+   "t": 147,
+   "speaker": "Interviewerin",
+   "text": "Ja, genau. Was ist dein Lieblingswort?"
+  },
+  {
+   "id": "s016",
+   "t": 151,
+   "speaker": "Student 5",
+   "text": "Mein Lieblingswort ist „verblüfft“. Es ist lustig in beiden Sprachen. Auf Englisch ist es „flabbergasted“. Das ist ein bisschen lustig.",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s017",
+   "t": 162,
+   "speaker": "Interviewerin",
+   "text": "Ja, du hast recht, es klingt in beiden Sprachen sehr lustig. Was ist dein Lieblingswort?"
+  },
+  {
+   "id": "s018",
+   "t": 170,
+   "speaker": "Student 6",
+   "text": "Mein Lieblingswort ist „wunderbar“."
+  },
+  {
+   "id": "s019",
+   "t": 172,
+   "speaker": "Interviewerin",
+   "text": "Warum „wunderbar“?"
+  },
+  {
+   "id": "s020",
+   "t": 173,
+   "speaker": "Student 6",
+   "text": "Weil die Welt wunderbar ist."
+  },
+  {
+   "id": "s021",
+   "t": 178,
+   "speaker": "Interviewerin",
+   "text": "Das gefällt mir. Und jetzt möchte ich von dir wissen: Was ist dein Lieblingswort?"
+  },
+  {
+   "id": "s022",
+   "t": 188,
+   "speaker": "Lehrerin",
+   "text": "„Eichhörnchen“, eigentlich, weil es einfach schön klingt und unmöglich auszusprechen ist."
+  },
+  {
+   "id": "s023",
+   "t": 194,
+   "speaker": "Interviewerin",
+   "text": "Aber du sagst es perfekt."
+  },
+  {
+   "id": "s024",
+   "t": 196,
+   "speaker": "Lehrerin",
+   "text": "Danke, ich habe jahrelang daran gearbeitet. Ich mag auch alle Komposita, zum Beispiel „Zootier“, weil sie ganz logisch sind, und darin liegt die Schönheit der deutschen Sprache, meiner Meinung nach.",
+   "flag": "unclear",
+   "note": "ASR: 'zbv tier'"
+  },
+  {
+   "id": "s025",
+   "t": 208,
+   "speaker": "Interviewerin",
+   "text": "Also du magst diese besonders langen Nomen."
+  },
+  {
+   "id": "s026",
+   "t": 212,
+   "speaker": "Lehrerin",
+   "text": "Ja, auch wenn sie ein bisschen schwierig auszusprechen sind."
+  },
+  {
+   "id": "s027",
+   "t": 216,
+   "speaker": "Interviewerin",
+   "text": "Aber „Eichhörnchen“ ist so ein Wort, was für englische Muttersprachler schwierig auszusprechen ist, und das englische Wort ist für Deutsche unmöglich auszusprechen. Ich kann das auch nicht sagen."
+  },
+  {
+   "id": "s028",
+   "t": 233,
+   "speaker": "Interviewerin",
+   "text": "Hinter der Kamera: Hast du ein Lieblingswort?"
+  },
+  {
+   "id": "s029",
+   "t": 236,
+   "speaker": "Kamera",
+   "text": "Ja, mein Lieblingswort ist „Katze“, weil „cat“ oder „gato“ oder „koschka“ – das ist immer mein Lieblingswort in allen Sprachen.",
+   "flag": "unclear",
+   "note": "ASR unclear"
+  },
+  {
+   "id": "s030",
+   "t": 243,
+   "speaker": "Interviewerin",
+   "text": "Warum?"
+  },
+  {
+   "id": "s031",
+   "t": 243,
+   "speaker": "Kamera",
+   "text": "Ich liebe Katzen. Sie sind wunderbar. Ich liebe die Eidechsen auch, aber Katzen sind immer zuerst in meinem Herzen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 252,
+   "speaker": "Interviewerin",
+   "text": "Hast du ein deutsches Lieblingswort?"
+  },
+  {
+   "id": "s033",
+   "t": 255,
+   "speaker": "Student 1",
+   "text": "Ich denke, mein Lieblingswort ist „Lebenskünstler“."
+  },
+  {
+   "id": "s034",
+   "t": 258,
+   "speaker": "Interviewerin",
+   "text": "Das ist ein super tolles Wort, ja. Warum ist das dein Lieblingswort?"
+  },
+  {
+   "id": "s035",
+   "t": 262,
+   "speaker": "Student 1",
+   "text": "Ich denke, weil es mich so ein bisschen motiviert, nicht immer so pessimistisch zu sein. Leute, die aus allen Situationen irgendwas machen können, sind meine Motivation, weil für mich ist es immer: Alles wird schiefgehen, es ist das Ende der Welt. Also ich lasse mich gern inspirieren von Leuten, die einfach aus jeder Situation das Beste machen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 285,
+   "speaker": "Interviewerin",
+   "text": "Was heißt das, „Lebenskünstler“?"
+  },
+  {
+   "id": "s037",
+   "t": 287,
+   "speaker": "Student 1",
+   "text": "Lebenskünstler sind Leute, die, auch wenn es mal Probleme gibt, einfach immer eine Lösung finden und sich immer arrangieren und aus allem irgendwie das Beste machen und optimistisch sind und immer denken: Ich finde eine Lösung, es wird irgendwie klappen."
+  },
+  {
+   "id": "s038",
+   "t": 305,
+   "speaker": "Interviewerin",
+   "text": "Also sie machen aus dem Leben eine Kunst."
+  },
+  {
+   "id": "s039",
+   "t": 308,
+   "speaker": "Student 1",
+   "text": "Genau. Das würde ich auch gern."
+  },
+  {
+   "id": "s040",
+   "t": 311,
+   "speaker": "Interviewerin",
+   "text": "Und jetzt seid ihr dran. Wir wollen von euch wissen: Was ist euer Lieblingswort, und warum? Schreibt uns einen Kommentar. Tschüss und bis bald!"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 318,
+   "asr": "Membership plug / outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:18–05:48) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Interviews with students in a German class at a US university. The teacher's name, the university and the students' names are omitted; speakers are numbered. Membership plug omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "chelsea ist eine deutschlehrerin an der usb",
+   "edited": "Eine Deutschlehrerin an einer Universität in den USA",
+   "reason": "Names omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 24,
+   "asr": "es war es meiner lieblings gefühl",
+   "edited": "Weil es mein Lieblingsgefühl ist",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 74,
+   "asr": "war diese welt sehr beschreiben für mich hilfe",
+   "edited": "Weil dieses Wort sehr beschreibend für mich ist",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 149,
+   "asr": "in englisch ist vorbei das sind durch",
+   "edited": "Auf Englisch ist es „flabbergasted“",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 201,
+   "asr": "komposite zbv tier",
+   "edited": "Komposita, zum Beispiel „Zootier“",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 235,
+   "asr": "katte oder camp oder koska",
+   "edited": "„cat“ oder „gato“ oder „koschka“",
+   "reason": "ASR reconstruction",
+   "confidence": "low"
+  },
+  {
+   "t": 300,
+   "asr": "aus dem leeren eine kunst",
+   "edited": "aus dem Leben eine Kunst",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Lieblingswort",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Lieblingswörter",
+   "en": "favourite word",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Was ist ein deutsches Lieblingswort?",
+    "t": 0
+   },
+   "example_new": "Mein Lieblingswort ist „Feierabend“."
+  },
+  {
+   "id": "v02",
+   "de": "gespannt sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be curious, to look forward",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Ich bin gespannt, was die Studenten sagen.",
+    "t": 0
+   },
+   "example_new": "Ich bin gespannt auf den Film."
+  },
+  {
+   "id": "v03",
+   "de": "Gemütlichkeit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "cosiness",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Gemütlichkeit.",
+    "t": 20
+   },
+   "example_new": "Im Winter mag ich die Gemütlichkeit."
+  },
+  {
+   "id": "v04",
+   "de": "übersetzbar",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "translatable",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "es ist nicht ganz übersetzbar",
+    "t": 24
+   },
+   "example_new": "Dieses Wort ist kaum übersetzbar.",
+   "note": "übersetzen"
+  },
+  {
+   "id": "v05",
+   "de": "Umgebung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Umgebungen",
+   "en": "surroundings, environment",
+   "level": "core",
+   "group": "Orte",
+   "example_video": {
+    "text": "dann ist eine Umgebung besonders freundlich",
+    "t": 24
+   },
+   "example_new": "Die Umgebung ist sehr ruhig."
+  },
+  {
+   "id": "v06",
+   "de": "beitragen zu",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to contribute to",
+   "level": "core",
+   "group": "Handlungen",
+   "example_video": {
+    "text": "dazu trägt nicht nur die physische Umgebung bei",
+    "t": 24
+   },
+   "example_new": "Jeder trägt etwas dazu bei.",
+   "forms": "trägt bei – hat beigetragen"
+  },
+  {
+   "id": "v07",
+   "de": "Atmosphäre",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Atmosphären",
+   "en": "atmosphere",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "aber meistens ist es auch die soziale Atmosphäre",
+    "t": 24
+   },
+   "example_new": "Die Atmosphäre im Team ist super."
+  },
+  {
+   "id": "v08",
+   "de": "hundemüde",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "dog-tired",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Hundemüde.",
+    "t": 68
+   },
+   "example_new": "Nach der Arbeit bin ich hundemüde."
+  },
+  {
+   "id": "v09",
+   "de": "wortwörtlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "literally",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Es beschreibt wortwörtlich, wie du dich fühlst.",
+    "t": 75
+   },
+   "example_new": "Das meine ich wortwörtlich."
+  },
+  {
+   "id": "v10",
+   "de": "Schmetterling",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schmetterlinge",
+   "en": "butterfly",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "Ich würde sagen „Schmetterling“",
+    "t": 92
+   },
+   "example_new": "Im Garten fliegt ein Schmetterling."
+  },
+  {
+   "id": "v11",
+   "de": "betonen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to stress, to emphasize",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "wie man das Wort betont",
+    "t": 115
+   },
+   "example_new": "Man betont die erste Silbe.",
+   "forms": "betont – hat betont"
+  },
+  {
+   "id": "v12",
+   "de": "Witz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Witze",
+   "en": "joke",
+   "level": "core",
+   "group": "Freizeit",
+   "example_video": {
+    "text": "Es gibt so viele Witze im Internet",
+    "t": 115
+   },
+   "example_new": "Erzähl mal einen Witz!"
+  },
+  {
+   "id": "v13",
+   "de": "klingen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to sound",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "und dann klingt das sehr hart",
+    "t": 115
+   },
+   "example_new": "Das klingt gut!",
+   "forms": "klingt – hat geklungen"
+  },
+  {
+   "id": "v14",
+   "de": "beantworten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to answer",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Man kann hier einfach alles mit „genau“ beantworten.",
+    "t": 136
+   },
+   "example_new": "Bitte beantworten Sie alle Fragen.",
+   "forms": "beantwortet – hat beantwortet"
+  },
+  {
+   "id": "v15",
+   "de": "verblüfft",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "astonished, baffled",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Mein Lieblingswort ist „verblüfft“.",
+    "t": 151
+   },
+   "example_new": "Ich war total verblüfft."
+  },
+  {
+   "id": "v16",
+   "de": "Eichhörnchen",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Eichhörnchen",
+   "en": "squirrel",
+   "level": "core",
+   "group": "Natur",
+   "example_video": {
+    "text": "weil es einfach schön klingt",
+    "t": 188
+   },
+   "example_new": "Im Park sieht man viele Eichhörnchen."
+  },
+  {
+   "id": "v17",
+   "de": "aussprechen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to pronounce",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "und unmöglich auszusprechen ist",
+    "t": 188
+   },
+   "example_new": "Wie spricht man das aus?",
+   "forms": "spricht aus – hat ausgesprochen"
+  },
+  {
+   "id": "v18",
+   "de": "Kompositum",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Komposita",
+   "en": "compound word",
+   "level": "extra",
+   "group": "Sprache",
+   "example_video": {
+    "text": "Ich mag auch alle Komposita",
+    "t": 196
+   },
+   "example_new": "„Hausschuh“ ist ein Kompositum."
+  },
+  {
+   "id": "v19",
+   "de": "Muttersprachler",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Muttersprachler",
+   "en": "native speaker",
+   "level": "core",
+   "group": "Sprache",
+   "example_video": {
+    "text": "für englische Muttersprachler schwierig auszusprechen",
+    "t": 216
+   },
+   "example_new": "Sie spricht wie eine Muttersprachlerin."
+  },
+  {
+   "id": "v20",
+   "de": "Lebenskünstler",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Lebenskünstler",
+   "en": "someone who makes the best of life",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "mein Lieblingswort ist „Lebenskünstler“",
+    "t": 255
+   },
+   "example_new": "Mein Opa war ein echter Lebenskünstler."
+  },
+  {
+   "id": "v21",
+   "de": "pessimistisch",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "pessimistic",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "nicht immer so pessimistisch zu sein",
+    "t": 262
+   },
+   "example_new": "Sei nicht so pessimistisch!"
+  },
+  {
+   "id": "v22",
+   "de": "schiefgehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to go wrong",
+   "level": "core",
+   "group": "Probleme",
+   "example_video": {
+    "text": "Alles wird schiefgehen",
+    "t": 262
+   },
+   "example_new": "Was kann schon schiefgehen?",
+   "forms": "geht schief – ist schiefgegangen"
+  },
+  {
+   "id": "v23",
+   "de": "das Beste aus etwas machen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to make the best of sth",
+   "level": "expression",
+   "group": "Charakter",
+   "example_video": {
+    "text": "aus jeder Situation das Beste machen",
+    "t": 262
+   },
+   "example_new": "Wir machen das Beste daraus."
+  },
+  {
+   "id": "v24",
+   "de": "sich arrangieren",
+   "pos": "Verb, reflexiv",
+   "article": null,
+   "plural": null,
+   "en": "to come to terms, to adapt",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "und sich immer arrangieren",
+    "t": 287
+   },
+   "example_new": "Man muss sich mit der Situation arrangieren.",
+   "forms": "arrangiert sich – hat sich arrangiert"
+  },
+  {
+   "id": "v25",
+   "de": "klappen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to work out",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "es wird irgendwie klappen",
+    "t": 287
+   },
+   "example_new": "Hat alles geklappt?",
+   "forms": "klappt – hat geklappt"
+  }
+ ],
+ "vocab_map": {
+  "title": "Mein Lieblingswort",
+  "groups": [
+   {
+    "label": "Sprache",
+    "items": [
+     "das Lieblingswort",
+     "übersetzbar",
+     "wortwörtlich",
+     "betonen",
+     "klingen",
+     "aussprechen",
+     "das Kompositum",
+     "der Muttersprachler"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "gespannt sein",
+     "die Gemütlichkeit",
+     "die Atmosphäre",
+     "hundemüde",
+     "verblüfft"
+    ]
+   },
+   {
+    "label": "Orte",
+    "items": [
+     "die Umgebung"
+    ]
+   },
+   {
+    "label": "Handlungen",
+    "items": [
+     "beitragen zu"
+    ]
+   },
+   {
+    "label": "Natur",
+    "items": [
+     "der Schmetterling",
+     "das Eichhörnchen"
+    ]
+   },
+   {
+    "label": "Freizeit",
+    "items": [
+     "der Witz"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "beantworten"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "der Lebenskünstler",
+     "pessimistisch",
+     "das Beste aus etwas machen",
+     "sich arrangieren"
+    ]
+   },
+   {
+    "label": "Probleme",
+    "items": [
+     "schiefgehen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "klappen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Komposita: Kofferraum, Scheibenwischer",
+   "title_en": "Compound words: Lieblingswort, hundemüde",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 123)",
+   "explanation": "Car vocabulary is full of compound nouns. The last part is the main word and gives the article; the first part describes it: der Koffer + der Raum → der Kofferraum (room for suitcases); die Scheibe + der Wischer → der Scheibenwischer. Sometimes a linking -n-, -s- or -en- appears: Scheibe-n-wischer, Geschwindigkeit-s-anzeige. Many parts repeat: -anzeige (Tankanzeige, Geschwindigkeitsanzeige, Temperaturanzeige), Scheibe (Windschutzscheibe, Heckscheibe), Sitz (Beifahrersitz, Rücksitz). Compounds: the last part decides the word type and article; the first part adds meaning (hunde- = sehr).",
+   "table": {
+    "head": [
+     "Teile",
+     "Kompositum",
+     "Artikel"
+    ],
+    "rows": [
+     [
+      "der Koffer + der Raum",
+      "der Kofferraum",
+      "der"
+     ],
+     [
+      "die Scheibe + der Wischer",
+      "der Scheibenwischer",
+      "der"
+     ],
+     [
+      "der Tank + die Anzeige",
+      "die Tankanzeige",
+      "die"
+     ],
+     [
+      "die Geschwindigkeit + die Anzeige",
+      "die Geschwindigkeitsanzeige",
+      "die"
+     ],
+     [
+      "der Beifahrer + der Sitz",
+      "der Beifahrersitz",
+      "der"
+     ],
+     [
+      "das Gas + das Pedal",
+      "das Gaspedal",
+      "das"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Lieblings- + Wort = das Lieblingswort",
+    "Leben + s + Künstler = der Lebenskünstler",
+    "Hund + müde = hundemüde (sehr müde)"
+   ],
+   "pitfall": "The article always comes from the LAST word: das Glas + die Scheibe = die Glasscheibe.",
+   "quick_check": [
+    {
+     "q": "Artikel: Kofferraum?",
+     "a": "der (der Raum)"
+    },
+    {
+     "q": "Artikel: Tankanzeige?",
+     "a": "die (die Anzeige)"
+    },
+    {
+     "q": "Was ist ein Beifahrersitz?",
+     "a": "der Sitz neben dem Fahrer"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Hundemüde.",
+     "t": 68
+    },
+    {
+     "text": "Gemütlichkeit.",
+     "t": 20
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "schwierig auszusprechen: adjective + zu-infinitive",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. Adjective + zu + infinitive: schwierig auszusprechen (zu goes between prefix and stem).",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Das Wort ist schwer auszusprechen.",
+    "Es ist leicht zu verstehen.",
+    "Er versucht, optimistisch zu sein."
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "und unmöglich auszusprechen ist",
+     "t": 188
+    },
+    {
+     "text": "nicht immer so pessimistisch zu sein",
+     "t": 262
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "die Gemütlichkeit",
+    "note": "long ü"
+   },
+   {
+    "de": "verblüfft",
+    "note": "short ü"
+   },
+   {
+    "de": "hundemüde",
+    "note": "long ü"
+   },
+   {
+    "de": "das Eichhörnchen",
+    "note": "ö + ch"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Lieblingswörter",
+   "context": "In der Mittagspause. / At lunch.",
+   "lines": [
+    {
+     "speaker": "Ana",
+     "text": "Was ist eigentlich dein deutsches Lieblingswort?"
+    },
+    {
+     "speaker": "Kemal",
+     "text": "„Feierabend“. Das Wort ist schwer zu übersetzen."
+    },
+    {
+     "speaker": "Ana",
+     "text": "Stimmt! Meins ist „Eichhörnchen“, auch wenn es schwer auszusprechen ist."
+    },
+    {
+     "speaker": "Kemal",
+     "text": "Sag mal schnell drei Mal „Eichhörnchen“!"
+    }
+   ]
+  },
+  {
+   "title": "Was bedeutet das?",
+   "context": "Im Deutschkurs. / In German class.",
+   "lines": [
+    {
+     "speaker": "Lernende",
+     "text": "Was heißt „Lebenskünstler“?"
+    },
+    {
+     "speaker": "Lehrer",
+     "text": "Ein Lebenskünstler macht aus jeder Situation das Beste."
+    },
+    {
+     "speaker": "Lernende",
+     "text": "Also jemand, der optimistisch ist?"
+    },
+    {
+     "speaker": "Lehrer",
+     "text": "Genau. Er findet immer eine Lösung."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Lieblingswort",
+     "favourite word"
+    ],
+    [
+     "gespannt sein",
+     "to be curious"
+    ],
+    [
+     "Gemütlichkeit",
+     "cosiness"
+    ],
+    [
+     "übersetzbar",
+     "translatable"
+    ],
+    [
+     "Umgebung",
+     "surroundings"
+    ],
+    [
+     "beitragen zu",
+     "to contribute to"
+    ],
+    [
+     "Atmosphäre",
+     "atmosphere"
+    ],
+    [
+     "hundemüde",
+     "dog-tired"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Schmetterling“ in diesem Satz? „Ich würde sagen „Schmetterling““",
+     "options": [
+      "to work out",
+      "to pronounce",
+      "butterfly"
+     ],
+     "answer": 2,
+     "explain": "butterfly",
+     "t": 92
+    },
+    {
+     "q": "Was bedeutet „betonen“ in diesem Satz? „wie man das Wort betont“",
+     "options": [
+      "to be curious, to look forward",
+      "to make the best of sth",
+      "to stress, to emphasize"
+     ],
+     "answer": 2,
+     "explain": "to stress, to emphasize",
+     "t": 115
+    },
+    {
+     "q": "Was bedeutet „Witz“ in diesem Satz? „Es gibt so viele Witze im Internet“",
+     "options": [
+      "atmosphere",
+      "cosiness",
+      "joke"
+     ],
+     "answer": 2,
+     "explain": "joke",
+     "t": 115
+    },
+    {
+     "q": "Was bedeutet „klingen“ in diesem Satz? „und dann klingt das sehr hart“",
+     "options": [
+      "butterfly",
+      "to sound",
+      "surroundings, environment"
+     ],
+     "answer": 1,
+     "explain": "to sound",
+     "t": 115
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "„Gemütlich“ kann man gut in jede Sprache übersetzen.",
+     "answer": false,
+     "explain": "„… nicht ganz übersetzbar.“",
+     "t": 24
+    },
+    {
+     "q": "Die Lehrerin findet „Eichhörnchen“ schwierig auszusprechen.",
+     "answer": true,
+     "explain": "„… unmöglich auszusprechen …“",
+     "t": 188
+    },
+    {
+     "q": "„Verblüfft“ klingt laut der Studentin nur auf Deutsch lustig.",
+     "answer": false,
+     "explain": "„… lustig in beiden Sprachen.“",
+     "t": 151
+    },
+    {
+     "q": "Der letzte Student möchte optimistischer sein.",
+     "answer": true,
+     "explain": "„… nicht immer so pessimistisch zu sein.“",
+     "t": 262
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Was ist ein deutsches ___?",
+     "answers": [
+      "Lieblingswort"
+     ],
+     "explain": "Lieblingswort – favourite word",
+     "t": 0
+    },
+    {
+     "q": "___.",
+     "answers": [
+      "Gemütlichkeit"
+     ],
+     "explain": "Gemütlichkeit – cosiness",
+     "t": 20
+    },
+    {
+     "q": "es ist nicht ganz ___",
+     "answers": [
+      "übersetzbar"
+     ],
+     "explain": "übersetzbar – translatable",
+     "t": 24
+    },
+    {
+     "q": "dann ist eine ___ besonders freundlich",
+     "answers": [
+      "Umgebung"
+     ],
+     "explain": "Umgebung – surroundings, environment",
+     "t": 24
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "aber meistens ist es auch die soziale ___",
+     "answers": [
+      "Atmosphäre"
+     ],
+     "explain": "Atmosphäre – atmosphere",
+     "t": 24
+    },
+    {
+     "q": "___.",
+     "answers": [
+      "Hundemüde"
+     ],
+     "explain": "hundemüde – dog-tired",
+     "t": 68
+    },
+    {
+     "q": "Es beschreibt ___, wie du dich fühlst.",
+     "answers": [
+      "wortwörtlich"
+     ],
+     "explain": "wortwörtlich – literally",
+     "t": 75
+    },
+    {
+     "q": "Ich würde sagen „___“",
+     "answers": [
+      "Schmetterling"
+     ],
+     "explain": "Schmetterling – butterfly",
+     "t": 92
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Im Garten fliegt ein ___. (Schmetterling)",
+     "answers": [
+      "Schmetterling"
+     ],
+     "explain": "Schmetterling – butterfly"
+    },
+    {
+     "q": "Man ___ die erste Silbe. (betonen)",
+     "answers": [
+      "betont"
+     ],
+     "explain": "betonen – to stress, to emphasize"
+    },
+    {
+     "q": "Erzähl mal einen ___! (Witz)",
+     "answers": [
+      "Witz"
+     ],
+     "explain": "Witz – joke"
+    },
+    {
+     "q": "Das ___ gut! (klingen)",
+     "answers": [
+      "klingt"
+     ],
+     "explain": "klingen – to sound"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "dein Lieblingswort?",
+      "das",
+      "Warum ist"
+     ],
+     "answer": "Warum ist das dein Lieblingswort?",
+     "alt": []
+    },
+    {
+     "words": [
+      "daran gearbeitet.",
+      "habe jahrelang",
+      "Danke, ich"
+     ],
+     "answer": "Danke, ich habe jahrelang daran gearbeitet.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Also sie",
+      "dem Leben",
+      "machen aus",
+      "eine Kunst."
+     ],
+     "answer": "Also sie machen aus dem Leben eine Kunst.",
+     "alt": []
+    },
+    {
+     "words": [
+      "die",
+      "Studenten sagen.",
+      "Ich bin",
+      "gespannt, was"
+     ],
+     "answer": "Ich bin gespannt, was die Studenten sagen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Man muss sich mit der Situation ___.",
+     "options": [
+      "gespannt",
+      "arrangieren",
+      "beitragen"
+     ],
+     "answer": 1,
+     "explain": "sich arrangieren – to come to terms, to adapt"
+    },
+    {
+     "q": "Was kann schon ___?",
+     "options": [
+      "pessimistisch",
+      "aussprechen",
+      "schiefgehen"
+     ],
+     "answer": 2,
+     "explain": "schiefgehen – to go wrong"
+    },
+    {
+     "q": "Sei nicht so ___!",
+     "options": [
+      "übersetzbar",
+      "Lieblingswort",
+      "pessimistisch"
+     ],
+     "answer": 2,
+     "explain": "pessimistisch – pessimistic"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Wählen Sie Ihr deutsches Lieblingswort. Erklären Sie in fünf bis sechs Sätzen, was es bedeutet, wann man es benutzt und warum Sie es mögen.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Mein Lieblingswort"
+    }
+   ],
+   "model": "Mein Lieblingswort ist „Feierabend“. Es bedeutet die Zeit nach der Arbeit, wenn man endlich frei hat. Man sagt oft: „Schönen Feierabend!“ Ich mag das Wort, weil es so positiv klingt. In meiner Sprache gibt es kein genaues Wort dafür, deshalb ist es schwer zu übersetzen. Wenn ich das Wort höre, fühle ich mich sofort entspannt."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Machen Sie eine kleine Umfrage: Fragen Sie drei Personen nach ihrem deutschen Lieblingswort und nach dem Grund.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Mein Lieblingswort ist …, weil …",
+   "Das bedeutet …",
+   "Es ist schwer auszusprechen.",
+   "Es klingt …",
+   "In meiner Sprache sagt man …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „favourite word“ auf Deutsch?",
+    "a": "Lieblingswort"
+   },
+   {
+    "q": "Wie sagt man „to be curious, to look forward“ auf Deutsch?",
+    "a": "gespannt sein"
+   },
+   {
+    "q": "Wie sagt man „cosiness“ auf Deutsch?",
+    "a": "Gemütlichkeit"
+   },
+   {
+    "q": "Wie sagt man „surroundings, environment“ auf Deutsch?",
+    "a": "Umgebung"
+   },
+   {
+    "q": "Wie sagt man „to contribute to“ auf Deutsch?",
+    "a": "beitragen zu"
+   },
+   {
+    "q": "Wie sagt man „atmosphere“ auf Deutsch?",
+    "a": "Atmosphäre"
+   }
+  ],
+  "can_do": [
+   "I name my favourite word and explain why.",
+   "I explain a word with a definition.",
+   "I understand compound words.",
+   "I use 'schwer/leicht + zu + infinitive'."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was ist Ihr Lieblingswort und warum?",
+   "Welches deutsche Wort finden Sie lustig?",
+   "Welches Wort ist schwer auszusprechen?",
+   "Wann haben Sie es zuletzt benutzt?"
+  ]
+ },
+ "culture_note": {
+  "title": "Gemütlichkeit",
+  "text": "'Gemütlichkeit' is often called a typically German word. It describes a feeling of warmth, comfort and belonging – a cosy living room, candles in winter, a long breakfast with friends or a relaxed evening in a beer garden. Similar words exist in Danish ('hygge') and Dutch ('gezelligheid'). Germans often use 'gemütlich' for places ('Das Café ist gemütlich') but also for a relaxed pace: 'Wir machen das ganz gemütlich' means 'We'll take it easy.'"
+ }
+}
