@@ -1,0 +1,1812 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 134,
+ "video_id": "TLZB7vRqpfU",
+ "video_title": "We Asked Berliners How Much They Earn | Easy German 406",
+ "duration_s": 733,
+ "title_de": "Was verdienst du?",
+ "title_en": "We asked Berliners how much they earn",
+ "hook": "In Germany, talking about your salary is a real taboo – so Cari simply asks Berliners 'What do you earn?'. You'll hear honest numbers, polite dodges, the difference between brutto and netto, and why many people think money isn't the most important thing.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann über Gehalt und Geld sprechen.",
+   "en": "I can talk about salary and money."
+  },
+  {
+   "de": "Ich verstehe brutto, netto und Mindestlohn.",
+   "en": "I understand gross, net and minimum wage."
+  },
+  {
+   "de": "Ich verwende das Passiv für Fakten und Forderungen.",
+   "en": "I use the passive for facts and demands."
+  },
+  {
+   "de": "Ich kann einer unangenehmen Frage höflich ausweichen.",
+   "en": "I can politely dodge an awkward question."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "über Geld sprechen",
+   "einer Frage ausweichen",
+   "Zufriedenheit ausdrücken"
+  ],
+  "wortschatz": [
+   "Geld",
+   "Arbeit",
+   "Kommunikation"
+  ],
+  "grammatik": [
+   "Passiv (Vorgangspassiv)",
+   "Relativsätze mit „was“",
+   "Vergleiche: anders als, im Vergleich zu, Komparativ"
+  ],
+  "aussprache": [
+   "Zahlen und Jahreszahlen"
+  ],
+  "landeskunde": "Gehalt, brutto und netto",
+  "film": "We Asked Berliners How Much They Earn"
+ },
+ "meet_episode": {
+  "intro": "Cari asks Berliners the 'provocative' question how much they earn and why salaries are a taboo topic in Germany. She also explains some salary statistics.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "interviewer"
+   },
+   {
+    "name": "Janusch",
+    "role": "co-host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews with explanation.",
+  "before_watch": [
+   "Do people talk about salaries in your country?",
+   "What is the difference between gross and net?",
+   "Is money important for happiness?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Why is the question 'provocative'?",
+     "options": [
+      "Salaries are a taboo topic in Germany",
+      "It is rude in all countries",
+      "It's illegal"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Do most people answer?",
+     "options": [
+      "Many answer, some dodge politely",
+      "Nobody answers",
+      "Everybody shows their payslip"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is most important for many?",
+     "options": [
+      "Being satisfied with life",
+      "Earning a lot",
+      "Owning a car"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What is the average gross salary, according to Cari?",
+     "options": [
+      "About 3000 euros",
+      "About 1000 euros",
+      "About 8000 euros"
+     ],
+     "answer": 0,
+     "t": 228
+    },
+    {
+     "q": "What was the minimum wage at the time of the video?",
+     "options": [
+      "9.50 euros per hour",
+      "15 euros",
+      "5 euros"
+     ],
+     "answer": 0,
+     "t": 228
+    },
+    {
+     "q": "Why does Person 9 have no income right now?",
+     "options": [
+      "He quit his job and lives on savings",
+      "He is ill",
+      "He is a student"
+     ],
+     "answer": 0,
+     "t": 126
+    },
+    {
+     "q": "Why is Person 21 happier now with less money?",
+     "options": [
+      "His work is less stressful",
+      "He won the lottery",
+      "He works less"
+     ],
+     "answer": 0,
+     "t": 564
+    },
+    {
+     "q": "What does Janusch spend his pocket money on?",
+     "options": [
+      "Guitars, amplifiers and lessons",
+      "Travel",
+      "Clothes"
+     ],
+     "answer": 0,
+     "t": 657
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "In Deutschland ist es ein echtes Tabuthema, darüber zu sprechen, was man verdient. Und genau deshalb gehen wir halt mal auf die Straße und fragen einfach diese provokante Frage: Was verdienst du? Ich freue mich schon auf die Antworten. Los geht's!"
+  },
+  {
+   "id": "s002",
+   "t": 22,
+   "speaker": "Cari",
+   "text": "Wie viel verdienst du?"
+  },
+  {
+   "id": "s003",
+   "t": 23,
+   "speaker": "Person 1",
+   "text": "Das ist wirklich eine ziemlich typische Frage. Da muss ich jetzt erst mal kurz überlegen, ob ich da so geradeaus reagiere.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s004",
+   "t": 39,
+   "speaker": "Person 2",
+   "text": "Es ist schwer zu sagen. Das schwankt immer sehr, je nachdem, wie viel ich arbeite. Aber zwischen so 1000 und 2000 Euro im Monat.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s005",
+   "t": 49,
+   "speaker": "Person 3",
+   "text": "Für mich genug und ausreichend. Doch so viel, dass ich happy bin und hier in Berlin leben kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s006",
+   "t": 57,
+   "speaker": "Person 4",
+   "text": "Ich verdiene immer unterschiedlich viel Geld, aber auch Wertschätzung.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s007",
+   "t": 65,
+   "speaker": "Person 5",
+   "text": "Okay, aber beantworte ich gerne. Also, mittlerweile genug. Und wenn man von netto redet, dann sind es, lass mich nachdenken, 2000 Euro. Das ist zwar nicht die Welt, aber mir reicht das.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s008",
+   "t": 81,
+   "speaker": "Person 6",
+   "text": "Das ist tatsächlich bei mir unterschiedlich, weil ich einen Job habe, aber ich bekomme noch zusätzliche Leistungen. Genau deswegen variiert das bei mir tatsächlich.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 95,
+   "speaker": "Person 7",
+   "text": "Ich verdiene gemäß TV-L 13. Ich bin wissenschaftlicher Mitarbeiter, und da gibt es Tarifverträge.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s010",
+   "t": 104,
+   "speaker": "Person 8",
+   "text": "Im Moment gar kein Geld."
+  },
+  {
+   "id": "s011",
+   "t": 109,
+   "speaker": "Cari",
+   "text": "Wieso, gar kein Job? Wie überlebst du denn?"
+  },
+  {
+   "id": "s012",
+   "t": 112,
+   "speaker": "Person 8",
+   "text": "Ich kriege ein bisschen Support von meiner Familie und habe noch einiges Angespartes vom Arbeiten."
+  },
+  {
+   "id": "s013",
+   "t": 126,
+   "speaker": "Person 9",
+   "text": "Ich habe tatsächlich heute meinen Job gekündigt. Oder heute war mein letzter Arbeitstag. Und ich war die ganze Zeit im Vertrieb tätig und habe sehr gut verdient, da ich Software verkauft habe. Und deswegen gibt es die nächsten zwei, drei Monate frei, von meinem Ersparten vom letzten Jahr.",
+   "flag": "unclear",
+   "note": "ASR: 'mein erster arbeitstag'"
+  },
+  {
+   "id": "s014",
+   "t": 151,
+   "speaker": "Cari",
+   "text": "Wie viel verdienen Sie?"
+  },
+  {
+   "id": "s015",
+   "t": 154,
+   "speaker": "Person 10",
+   "text": "Das ist unregelmäßig, weil ich selbstständig bin. Ja, ich weiß gar nicht, runtergebrochen ist es vielleicht 10.000 im Jahr.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 167,
+   "speaker": "Person 11",
+   "text": "Ganz unterschiedlich. Es geht von 17 Euro bis 1800 die Stunde.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s017",
+   "t": 177,
+   "speaker": "Cari",
+   "text": "1800 die Stunde? Respekt!"
+  },
+  {
+   "id": "s018",
+   "t": 181,
+   "speaker": "Person 11",
+   "text": "Das ist nicht so die höchste Summe … Die kommt halt sehr selten vor, aber das kann passieren. Also, die Spanne von 17 bis fast 1800 ist durchaus möglich. Ich rede jetzt von einem Einzelbeispiel. Aber ich sage mal so, grundlegend von 17 bis 80 Euro, so ist der Schnitt, letztendlich je nachdem, was ich mache.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s019",
+   "t": 208,
+   "speaker": "Cari",
+   "text": "Während wir hier über Gehälter reden, oder auch nicht reden – denn es ist ja immer noch ein Tabuthema in Deutschland –, fragt ihr euch bestimmt: Was ist denn eigentlich ein gutes Gehalt in Deutschland, und wie viel verdienen die Leute eigentlich in Deutschland? Dazu habe ich euch mal ein paar Zahlen mitgebracht."
+  },
+  {
+   "id": "s020",
+   "t": 228,
+   "speaker": "Cari",
+   "text": "Das Durchschnittsgehalt in Deutschland liegt ungefähr bei 3000 Euro brutto. Brutto heißt: Man zieht dann noch Steuern und Versicherungen ab, zum Beispiel Krankenversicherung, und dann hat man das Nettogehalt übrig. Und das ist das Geld, was man dann tatsächlich am Ende des Monats hat. Das durchschnittliche Nettogehalt beträgt in Deutschland circa 2000 Euro. Und der Mindestlohn in Deutschland, der beträgt 9 Euro 50 pro Stunde."
+  },
+  {
+   "id": "s021",
+   "t": 261,
+   "speaker": "Cari",
+   "text": "Jetzt variieren die Gehälter allerdings sehr stark, je nachdem, in welcher Branche man arbeitet. Wenn man zum Beispiel kellnert oder Verkäufer in einem Supermarkt ist, dann verdient man so zwischen 1800 und 2000 Euro im Monat. Wenn man aber zum Beispiel Ingenieur oder Arzt oder Ärztin ist, dann kann das auch schon schnell über 5000 Euro sein. Ihr seht, hier gibt es eine riesige Spanne."
+  },
+  {
+   "id": "s022",
+   "t": 289,
+   "speaker": "Cari",
+   "text": "Warum ist diese Frage ein Tabu in Deutschland? Warum stellt man nicht gerne diese Frage?"
+  },
+  {
+   "id": "s023",
+   "t": 295,
+   "speaker": "Person 12",
+   "text": "Ich glaube, dass Deutschland gesellschaftlich ein sehr sozialer Staat ist, und für manche Leute ist viel Geld haben nichts, womit man angeben sollte, sondern es geht darum, dass alles gleich verteilt ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s024",
+   "t": 315,
+   "speaker": "Person 13",
+   "text": "In der Türkei, wo ich herkomme, sprechen die Leute viel über Geld.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s025",
+   "t": 320,
+   "speaker": "Person 14",
+   "text": "Finde ich auch nicht gut. Es ist auch zu viel Vergleichen, sich zu vergleichen, sich einzuordnen: Ist man irgendwie besser oder schlechter dran als der andere?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 330,
+   "speaker": "Person 15",
+   "text": "Ich glaube, es gibt die Vorbehalte, dass man dann komisch beäugt wird, weil man entweder zu viel oder zu wenig verdient, gemessen daran, was man eigentlich tut. Also ich glaube, das ist einfach so historisch gewachsen, dass das ein bisschen tabuisiert worden ist. Aber eigentlich finde ich es gut, wenn man transparent redet. Also ich bin auch ein bisschen hin- und hergerissen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 364,
+   "speaker": "Person 16",
+   "text": "Geld ist ja generell immer so ein bisschen ein Tabuthema. Manchmal wollen die Leute nicht so richtig sagen, wie viel sie eigentlich haben, um sich danach nicht rechtfertigen zu müssen, wieso sie so mit ihrem Geld haushalten, wie sie damit haushalten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 384,
+   "speaker": "Person 17",
+   "text": "Das ist ja auch vom Arbeitgeber gewollt, weil der Arbeitgeber nicht will, dass sich die Arbeitnehmer untereinander unterhalten und austauschen. Weil jeder hat vielleicht einen anderen Stundenlohn, und wenn die sich dann austauschen und sehen: Die arbeiten das Gleiche und verdienen aber unterschiedlich, dann gibt es Ärger.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s029",
+   "t": 411,
+   "speaker": "Person 18",
+   "text": "Das ist schon richtig, es gibt überall Neider. Und die sagen dann auch: Der ist voll blöd, der verdient mehr, und sehen vielleicht auch nicht das komplette Spektrum, was derjenige zum Beispiel übernimmt, warum er vielleicht mehr verdient. Aber wenn es genau das Gleiche ist, ist es gut, sich auszutauschen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s030",
+   "t": 441,
+   "speaker": "Person 19",
+   "text": "Es ist einfach nicht freundlich, quasi jedem auf die Nase zu binden, was man verdient, weil die Gehaltsunterschiede in Deutschland auch schon durchaus hoch sein können. Die Schere zwischen Arm und Reich wächst in Deutschland, und nicht jeder Beruf wird adäquat bezahlt. Wir kennen das: Soziale Berufe werden schlecht bezahlt, andere Berufe werden sehr gut bezahlt. Und von daher ist es respektvoll, zurückhaltend zu sein.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s031",
+   "t": 466,
+   "speaker": "Person 19",
+   "text": "Und das muss man auch sagen: Gehalt ist ja auch nicht alles. Menschen in Deutschland haben Geld mit Vermögen, mit Häusern, mit Einkommen, mit Erbschaften. Manche verdienen vielleicht wenig, haben aber viel Geld auf dem Konto. Und ich glaube, deswegen sind Menschen in Deutschland auch geneigt, dieser Frage erst mal auszuweichen und sie eher im engeren, wohlwollenden Freundeskreis konkret zu diskutieren.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 532,
+   "speaker": "Cari",
+   "text": "Denken Sie, dass die Bezahlung angemessen ist für das, was Sie leisten müssen?"
+  },
+  {
+   "id": "s033",
+   "t": 542,
+   "speaker": "Person 20",
+   "text": "Gerade momentan habe ich sehr viel Arbeit, und das könnte, glaube ich, dementsprechend ein bisschen mehr sein, vom Gefühl her.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 548,
+   "speaker": "Cari",
+   "text": "Und war deine Bezahlung angemessen an dem, was du leisten musstest?"
+  },
+  {
+   "id": "s035",
+   "t": 555,
+   "speaker": "Person 9",
+   "text": "Wenn überhaupt, dann war es zu viel.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 560,
+   "speaker": "Cari",
+   "text": "Sind Sie zufrieden mit dem, was Sie verdienen?"
+  },
+  {
+   "id": "s037",
+   "t": 564,
+   "speaker": "Person 21",
+   "text": "Ich bin zufrieden, weil ich ein genügsamer Mensch bin. Also, ich habe früher schon mal mehr verdient, nicht viel mehr, aber ein bisschen mehr, und da war ich tatsächlich unzufriedener, weil mir die Arbeit keinen Spaß gemacht hat. Und jetzt arbeite ich in einem Kiosk, ganz einfach als Verkäufer, und es gibt mir mehr als vorher. Vorher hatte ich mehr Stress.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s038",
+   "t": 597,
+   "speaker": "Person 22",
+   "text": "Ich denke, der Mindestlohn sollte zum Beispiel erhöht werden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 603,
+   "speaker": "Person 23",
+   "text": "Für die Musik, die ich mache, wenn ich auflege, da könnte ich ein bisschen mehr Geld verdienen. Es ist in Ordnung, aber es ist noch Luft nach oben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 617,
+   "speaker": "Cari",
+   "text": "Bist du zufrieden damit, was du verdienst?"
+  },
+  {
+   "id": "s041",
+   "t": 622,
+   "speaker": "Person 24",
+   "text": "Ja, weil der Großteil meines Lebens mich so glücklich macht: meine Freunde, meine Familie, mein Mindset, so wie ich denke. Das andere läuft nebenbei. Also Hauptsache, es reicht, um sich das eine oder andere zu finanzieren. Aber ich glaube, das Wichtigste ist, dass man zufrieden mit seinem Leben ist, und Geld ist nicht das Leben. Der Alltag, Freunde, Familie sind für mich wichtig.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 651,
+   "speaker": "Cari",
+   "text": "Das ist sehr schön. Jetzt interessiert uns mal, was Janusch verdient."
+  },
+  {
+   "id": "s043",
+   "t": 657,
+   "speaker": "Janusch",
+   "text": "Ja, ich verdiene genug. Aber mich interessiert am meisten, was davon übrig bleibt für mein Taschengeld, weil das gebe ich dann wirklich mit Freude aus, für neue Gitarren oder neue Verstärker oder neue Unterrichtsstunden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 499,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (08:19–08:51) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 679,
+   "asr": "Comment request and membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (11:19–12:13) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Cari in Berlin plus her short explanation with statistics; captions partly garbled. Figures are given as stated in the video (2021).",
+   "confidence": "medium"
+  },
+  {
+   "t": 22,
+   "asr": "eine ziemliche und typische verlage",
+   "edited": "eine ziemlich typische Frage",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 48,
+   "asr": "was verdienen die ich für wenig genug … wirklichkeit hin berlin",
+   "edited": "Für mich genug und ausreichend … hier in Berlin leben kann",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 57,
+   "asr": "dass wir nicht schön",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 95,
+   "asr": "tv l 13 ich bin wissenschaftler mitarbeiter",
+   "edited": "TV-L 13. Ich bin wissenschaftlicher Mitarbeiter",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 126,
+   "asr": "heute war mein erster arbeitstag",
+   "edited": "heute war mein letzter Arbeitstag",
+   "reason": "Context: he has just quit",
+   "confidence": "medium"
+  },
+  {
+   "t": 176,
+   "asr": "1000 aktuelle stunde dann respekt man",
+   "edited": "1800 die Stunde? Respekt!",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 313,
+   "asr": "ist das nicht ein thema web sicherheit in der türkei … sprechen leute viele bargeld",
+   "edited": "In der Türkei … sprechen die Leute viel über Geld",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 377,
+   "asr": "gelten sie wirklich verdienen um danach nicht rechtfertigen zu müssen",
+   "edited": "um sich danach nicht rechtfertigen zu müssen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 393,
+   "asr": "deshalb revolte oder ähnlich wie auch mehr und so deswegen ist es eigentlich nur vom arbeitgeber geworden … night erzeugt",
+   "edited": "dann gibt es Ärger.",
+   "reason": "Unclear; summarised",
+   "confidence": "low"
+  },
+  {
+   "t": 443,
+   "asr": "die geschirre zwischen arm und reich",
+   "edited": "Die Schere zwischen Arm und Reich",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 458,
+   "asr": "seine gehaltshöhe seien geheilt check für die nase zu halten",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 548,
+   "asr": "das ist teil lud der aussage prima",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 603,
+   "asr": "da kann sich auch ein bisschen mehr geld viel verdienen",
+   "edited": "da könnte ich ein bisschen mehr Geld verdienen",
+   "reason": "ASR",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Tabuthema",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Tabuthemen",
+   "en": "taboo subject",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "In Deutschland ist es ein echtes Tabuthema",
+    "t": 0
+   },
+   "example_new": "Geld ist oft ein Tabuthema.",
+   "note": "das Tabu"
+  },
+  {
+   "id": "v02",
+   "de": "verdienen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to earn",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "darüber zu sprechen, was man verdient",
+    "t": 0
+   },
+   "example_new": "Wie viel verdienst du?",
+   "forms": "verdient – hat verdient",
+   "note": "der Verdienst"
+  },
+  {
+   "id": "v03",
+   "de": "provokant",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "provocative",
+   "level": "extra",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "diese provokante Frage",
+    "t": 0
+   },
+   "example_new": "Das war eine provokante Bemerkung."
+  },
+  {
+   "id": "v04",
+   "de": "schwanken",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to fluctuate",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Das schwankt immer sehr",
+    "t": 39
+   },
+   "example_new": "Die Preise schwanken stark.",
+   "forms": "schwankt – hat geschwankt"
+  },
+  {
+   "id": "v05",
+   "de": "ausreichend",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "sufficient",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Für mich genug und ausreichend.",
+    "t": 49
+   },
+   "example_new": "Das Geld ist ausreichend."
+  },
+  {
+   "id": "v06",
+   "de": "Wertschätzung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "appreciation, esteem",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "aber auch Wertschätzung",
+    "t": 57
+   },
+   "example_new": "Ich wünsche mir mehr Wertschätzung."
+  },
+  {
+   "id": "v07",
+   "de": "netto / brutto",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "net / gross",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Und wenn man von netto redet",
+    "t": 65
+   },
+   "example_new": "Mein Gehalt ist 3000 Euro brutto."
+  },
+  {
+   "id": "v08",
+   "de": "variieren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to vary",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Genau deswegen variiert das bei mir tatsächlich.",
+    "t": 81
+   },
+   "example_new": "Die Preise variieren je nach Saison.",
+   "forms": "variiert – hat variiert"
+  },
+  {
+   "id": "v09",
+   "de": "Tarifvertrag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Tarifverträge",
+   "en": "collective wage agreement",
+   "level": "extra",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "und da gibt es Tarifverträge",
+    "t": 95
+   },
+   "example_new": "Die Gewerkschaft verhandelt den Tarifvertrag."
+  },
+  {
+   "id": "v10",
+   "de": "kündigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to quit, to give notice",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Ich habe tatsächlich heute meinen Job gekündigt.",
+    "t": 126
+   },
+   "example_new": "Sie hat die Wohnung gekündigt.",
+   "forms": "kündigt – hat gekündigt",
+   "note": "die Kündigung"
+  },
+  {
+   "id": "v11",
+   "de": "das Ersparte",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "savings",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "von meinem Ersparten vom letzten Jahr",
+    "t": 126
+   },
+   "example_new": "Ich lebe von meinem Ersparten.",
+   "note": "sparen"
+  },
+  {
+   "id": "v12",
+   "de": "selbstständig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "self-employed",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "weil ich selbstständig bin",
+    "t": 154
+   },
+   "example_new": "Er ist als Fotograf selbstständig."
+  },
+  {
+   "id": "v13",
+   "de": "Spanne",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Spannen",
+   "en": "range, span",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "die Spanne von 17 bis fast 1800",
+    "t": 181
+   },
+   "example_new": "Die Preisspanne ist groß."
+  },
+  {
+   "id": "v14",
+   "de": "Gehalt",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Gehälter",
+   "en": "salary",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Was ist denn eigentlich ein gutes Gehalt in Deutschland",
+    "t": 208
+   },
+   "example_new": "Mein Gehalt kommt am Monatsende."
+  },
+  {
+   "id": "v15",
+   "de": "Durchschnitt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Durchschnitte",
+   "en": "average",
+   "level": "core",
+   "group": "Statistik",
+   "example_video": {
+    "text": "Das Durchschnittsgehalt in Deutschland",
+    "t": 228
+   },
+   "example_new": "Im Durchschnitt arbeite ich 40 Stunden.",
+   "note": "durchschnittlich"
+  },
+  {
+   "id": "v16",
+   "de": "Steuern",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Steuern",
+   "en": "taxes",
+   "level": "core",
+   "group": "Geld",
+   "example_video": {
+    "text": "Man zieht dann noch Steuern und Versicherungen ab",
+    "t": 228
+   },
+   "example_new": "In Deutschland zahlt man viele Steuern."
+  },
+  {
+   "id": "v17",
+   "de": "Mindestlohn",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Mindestlöhne",
+   "en": "minimum wage",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Und der Mindestlohn in Deutschland",
+    "t": 228
+   },
+   "example_new": "Der Mindestlohn wurde erhöht."
+  },
+  {
+   "id": "v18",
+   "de": "Branche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Branchen",
+   "en": "industry, sector",
+   "level": "core",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "je nachdem, in welcher Branche man arbeitet",
+    "t": 261
+   },
+   "example_new": "Sie arbeitet in der IT-Branche."
+  },
+  {
+   "id": "v19",
+   "de": "angeben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to show off",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "nichts, womit man angeben sollte",
+    "t": 295
+   },
+   "example_new": "Er gibt mit seinem Auto an.",
+   "forms": "gibt an – hat angegeben"
+  },
+  {
+   "id": "v20",
+   "de": "sich vergleichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to compare oneself",
+   "level": "core",
+   "group": "Verhalten",
+   "example_video": {
+    "text": "sich zu vergleichen, sich einzuordnen",
+    "t": 320
+   },
+   "example_new": "Vergleich dich nicht mit anderen!",
+   "forms": "vergleicht sich – hat sich verglichen"
+  },
+  {
+   "id": "v21",
+   "de": "hin- und hergerissen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "torn",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Also ich bin auch ein bisschen hin- und hergerissen.",
+    "t": 330
+   },
+   "example_new": "Ich bin hin- und hergerissen."
+  },
+  {
+   "id": "v22",
+   "de": "sich rechtfertigen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to justify oneself",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "um sich danach nicht rechtfertigen zu müssen",
+    "t": 364
+   },
+   "example_new": "Du musst dich nicht rechtfertigen.",
+   "forms": "rechtfertigt sich – hat sich gerechtfertigt"
+  },
+  {
+   "id": "v23",
+   "de": "Neider",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Neider",
+   "en": "envious person",
+   "level": "extra",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "es gibt überall Neider",
+    "t": 411
+   },
+   "example_new": "Erfolg bringt Neider.",
+   "note": "der Neid, neidisch"
+  },
+  {
+   "id": "v24",
+   "de": "jemandem etwas auf die Nase binden",
+   "pos": "Ausdruck, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to tell sb. sth. (unnecessarily)",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "quasi jedem auf die Nase zu binden, was man verdient",
+    "t": 441
+   },
+   "example_new": "Das muss ich nicht jedem auf die Nase binden."
+  },
+  {
+   "id": "v25",
+   "de": "angemessen",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "appropriate, adequate",
+   "level": "core",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "Denken Sie, dass die Bezahlung angemessen ist",
+    "t": 532
+   },
+   "example_new": "Der Preis ist angemessen."
+  },
+  {
+   "id": "v26",
+   "de": "genügsam",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "modest, undemanding",
+   "level": "extra",
+   "group": "Charakter",
+   "example_video": {
+    "text": "weil ich ein genügsamer Mensch bin",
+    "t": 564
+   },
+   "example_new": "Sie lebt sehr genügsam."
+  },
+  {
+   "id": "v27",
+   "de": "Luft nach oben",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "room for improvement",
+   "level": "expression",
+   "group": "Bewertung",
+   "example_video": {
+    "text": "es ist noch Luft nach oben",
+    "t": 603
+   },
+   "example_new": "Bei meinem Deutsch ist noch Luft nach oben."
+  },
+  {
+   "id": "v28",
+   "de": "zufrieden",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "satisfied",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Sind Sie zufrieden mit dem, was Sie verdienen?",
+    "t": 560
+   },
+   "example_new": "Ich bin mit meiner Arbeit zufrieden.",
+   "note": "die Zufriedenheit"
+  }
+ ],
+ "vocab_map": {
+  "title": "Was verdienst du?",
+  "groups": [
+   {
+    "label": "Gesellschaft",
+    "items": [
+     "das Tabuthema"
+    ]
+   },
+   {
+    "label": "Geld",
+    "items": [
+     "verdienen",
+     "schwanken",
+     "netto / brutto",
+     "variieren",
+     "das Ersparte",
+     "die Spanne",
+     "das Gehalt",
+     "die Steuern"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "provokant",
+     "sich rechtfertigen",
+     "jemandem etwas auf die Nase binden"
+    ]
+   },
+   {
+    "label": "Bewertung",
+    "items": [
+     "ausreichend",
+     "angemessen",
+     "Luft nach oben"
+    ]
+   },
+   {
+    "label": "Arbeit",
+    "items": [
+     "die Wertschätzung",
+     "der Tarifvertrag",
+     "kündigen",
+     "selbstständig",
+     "der Mindestlohn",
+     "die Branche"
+    ]
+   },
+   {
+    "label": "Statistik",
+    "items": [
+     "der Durchschnitt"
+    ]
+   },
+   {
+    "label": "Verhalten",
+    "items": [
+     "angeben",
+     "sich vergleichen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "hin- und hergerissen",
+     "der Neider",
+     "zufrieden"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "genügsam"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive: wird bezahlt, sollte erhöht werden",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Passive for general facts and demands: wird bezahlt / sollte erhöht werden.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Pflegekräfte werden oft schlecht bezahlt.",
+    "Das Gehalt wird am Monatsende überwiesen.",
+    "Die Steuern müssen bezahlt werden."
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "und nicht jeder Beruf wird adäquat bezahlt",
+     "t": 441
+    },
+    {
+     "text": "Soziale Berufe werden schlecht bezahlt, andere Berufe werden sehr gut bezahlt.",
+     "t": 441
+    },
+    {
+     "text": "Ich denke, der Mindestlohn sollte zum Beispiel erhöht werden.",
+     "t": 597
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Relativsätze mit „was“",
+   "title_en": "mit dem, was …; für das, was …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 1)",
+   "explanation": "After a superlative used as a noun (das Dümmste, das Peinlichste, das Beste), after alles, etwas, nichts, vieles and after das, German uses the relative pronoun 'was' – not 'das'. The conjugated verb goes to the end of the relative clause. The question of the whole video is built like this: Was ist das Dümmste, was du je gemacht hast? Preposition + dem/das + was: mit dem, was …; für das, was …",
+   "table": {
+    "head": [
+     "Bezugswort",
+     "Relativsatz mit „was“",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "das Dümmste",
+      "…, was du je gemacht hast",
+      "the most stupid thing (that) you have ever done"
+     ],
+     [
+      "das Peinlichste",
+      "…, was dir je passiert ist",
+      "the most embarrassing thing that ever happened to you"
+     ],
+     [
+      "das",
+      "…, was mir auf jeden Fall einfällt",
+      "what I can definitely think of"
+     ],
+     [
+      "alles / etwas / nichts",
+      "…, was ich weiß",
+      "everything / something / nothing (that) I know"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich bin zufrieden mit dem, was ich habe.",
+    "Das, was ich verdiene, reicht.",
+    "Ich spare alles, was übrig bleibt."
+   ],
+   "pitfall": "Not: *das Dümmste, das du gemacht hast* (after a superlative noun, 'was' is the standard choice). And keep the verb at the end: … was du je gemacht hast (not: *was hast du je gemacht*).",
+   "quick_check": [
+    {
+     "q": "Das ist das Beste, ___ ich je gegessen habe.",
+     "a": "was"
+    },
+    {
+     "q": "Es gibt nichts, ___ mich mehr nervt.",
+     "a": "was"
+    },
+    {
+     "q": "Der Film, ___ ich gestern gesehen habe, war super.",
+     "a": "den"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Sind Sie zufrieden mit dem, was Sie verdienen?",
+     "t": 560
+    },
+    {
+     "text": "Denken Sie, dass die Bezahlung angemessen ist für das, was Sie leisten müssen?",
+     "t": 532
+    },
+    {
+     "text": "was davon übrig bleibt",
+     "t": 657
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Vergleiche: anders als, im Vergleich zu, Komparativ",
+   "title_en": "Comparing then and now",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "To compare, use the comparative + als (schöner als, besser als), anders als (different from), or im Vergleich zu/mit + Dativ. Verbs like sich unterscheiden von + Dativ also express difference. For equality use (genau)so … wie. mehr / weniger / Komparativ + als; früher – heute.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Komparativ + als",
+      "Die Kindheit war schöner als heute."
+     ],
+     [
+      "anders als",
+      "Man wächst hier anders auf als in anderen Ländern."
+     ],
+     [
+      "im Vergleich zu + Dat.",
+      "die Kindheit damals im Vergleich zu heute"
+     ],
+     [
+      "sich unterscheiden von + Dat.",
+      "Wie unterscheidet sich die Kindheit …?"
+     ],
+     [
+      "so … wie",
+      "Es ist hier so ruhig wie auf dem Land."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich verdiene weniger als früher, bin aber glücklicher.",
+    "Ärzte verdienen mehr als Kellner.",
+    "Heute habe ich weniger Stress als vorher."
+   ],
+   "pitfall": "After a comparative use als, not wie: größer als (not: *größer wie*). wie is for equality: so groß wie.",
+   "quick_check": [
+    {
+     "q": "Früher war alles ruhiger ___ heute.",
+     "a": "als"
+    },
+    {
+     "q": "Mein Bruder ist so alt ___ ich.",
+     "a": "wie"
+    },
+    {
+     "q": "Im Vergleich ___ früher gibt es mehr Technik.",
+     "a": "zu"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Also, ich habe früher schon mal mehr verdient, nicht viel mehr, aber ein bisschen mehr, und da war ich tatsächlich unzufriedener",
+     "t": 564
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Zahlen und Jahreszahlen",
+  "explanation": "Units before tens: 21 = einundzwanzig. Years before 2000 in hundreds: 1989 = neunzehnhundertneunundachtzig. Prices: 12,50 € = zwölf Euro fünfzig.",
+  "items": [
+   {
+    "de": "3000 Euro",
+    "note": "dreitausend Euro"
+   },
+   {
+    "de": "9,50 €",
+    "note": "neun Euro fünfzig"
+   },
+   {
+    "de": "1800",
+    "note": "tausendachthundert / achtzehnhundert"
+   },
+   {
+    "de": "10.000",
+    "note": "zehntausend"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Gehaltsgespräch",
+   "context": "Mit der Chefin über das Gehalt. / A salary talk.",
+   "lines": [
+    {
+     "speaker": "Herr Kaya",
+     "text": "Frau Lenz, ich möchte gern über mein Gehalt sprechen."
+    },
+    {
+     "speaker": "Frau Lenz",
+     "text": "Gern. Was haben Sie sich vorgestellt?"
+    },
+    {
+     "speaker": "Herr Kaya",
+     "text": "Ich arbeite seit zwei Jahren hier und habe mehr Verantwortung. Ich finde, 300 Euro mehr wären angemessen."
+    },
+    {
+     "speaker": "Frau Lenz",
+     "text": "Das kann ich verstehen. Ab Januar wird Ihr Gehalt um 200 Euro erhöht."
+    },
+    {
+     "speaker": "Herr Kaya",
+     "text": "Danke, das ist ein guter Kompromiss."
+    }
+   ]
+  },
+  {
+   "title": "Eine unangenehme Frage",
+   "context": "Auf einer Party. / At a party.",
+   "lines": [
+    {
+     "speaker": "Ralf",
+     "text": "Und, was verdient man so als Lehrerin?"
+    },
+    {
+     "speaker": "Mira",
+     "text": "Ach, das muss ich ja nicht jedem auf die Nase binden."
+    },
+    {
+     "speaker": "Ralf",
+     "text": "Sorry, war eine blöde Frage."
+    },
+    {
+     "speaker": "Mira",
+     "text": "Kein Problem. Sagen wir so: Ich bin zufrieden, aber es ist noch Luft nach oben."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Tabuthema",
+     "taboo subject"
+    ],
+    [
+     "verdienen",
+     "to earn"
+    ],
+    [
+     "provokant",
+     "provocative"
+    ],
+    [
+     "schwanken",
+     "to fluctuate"
+    ],
+    [
+     "ausreichend",
+     "sufficient"
+    ],
+    [
+     "Wertschätzung",
+     "appreciation"
+    ],
+    [
+     "netto / brutto",
+     "net / gross"
+    ],
+    [
+     "variieren",
+     "to vary"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „das Ersparte“ in diesem Satz? „von meinem Ersparten vom letzten Jahr“",
+     "options": [
+      "savings",
+      "average",
+      "range, span"
+     ],
+     "answer": 0,
+     "explain": "savings",
+     "t": 126
+    },
+    {
+     "q": "Was bedeutet „selbstständig“ in diesem Satz? „weil ich selbstständig bin“",
+     "options": [
+      "to vary",
+      "provocative",
+      "self-employed"
+     ],
+     "answer": 2,
+     "explain": "self-employed",
+     "t": 154
+    },
+    {
+     "q": "Was bedeutet „Spanne“ in diesem Satz? „die Spanne von 17 bis fast 1800“",
+     "options": [
+      "to show off",
+      "range, span",
+      "modest, undemanding"
+     ],
+     "answer": 1,
+     "explain": "range, span",
+     "t": 181
+    },
+    {
+     "q": "Was bedeutet „Gehalt“ in diesem Satz? „Was ist denn eigentlich ein gutes Gehalt in Deutschland“",
+     "options": [
+      "to justify oneself",
+      "salary",
+      "sufficient"
+     ],
+     "answer": 1,
+     "explain": "salary",
+     "t": 208
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 2 verdient zwischen 1000 und 2000 Euro im Monat.",
+     "answer": true,
+     "explain": "„… zwischen so 1000 und 2000 Euro im Monat.“",
+     "t": 39
+    },
+    {
+     "q": "Netto ist das Geld vor Steuern und Versicherungen.",
+     "answer": false,
+     "explain": "Netto ist das Geld, das man am Ende hat.",
+     "t": 228
+    },
+    {
+     "q": "Laut Person 19 werden soziale Berufe gut bezahlt.",
+     "answer": false,
+     "explain": "„Soziale Berufe werden schlecht bezahlt …“",
+     "t": 441
+    },
+    {
+     "q": "Person 24 findet Geld nicht das Wichtigste.",
+     "answer": true,
+     "explain": "„… Geld ist nicht das Leben.“",
+     "t": 622
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "In Deutschland ist es ein echtes ___",
+     "answers": [
+      "Tabuthema"
+     ],
+     "explain": "Tabuthema – taboo subject",
+     "t": 0
+    },
+    {
+     "q": "darüber zu sprechen, was man ___",
+     "answers": [
+      "verdient"
+     ],
+     "explain": "verdienen – to earn",
+     "t": 0
+    },
+    {
+     "q": "diese ___ Frage",
+     "answers": [
+      "provokante"
+     ],
+     "explain": "provokant – provocative",
+     "t": 0
+    },
+    {
+     "q": "Das ___ immer sehr",
+     "answers": [
+      "schwankt"
+     ],
+     "explain": "schwanken – to fluctuate",
+     "t": 39
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Für mich genug und ___.",
+     "answers": [
+      "ausreichend"
+     ],
+     "explain": "ausreichend – sufficient",
+     "t": 49
+    },
+    {
+     "q": "aber auch ___",
+     "answers": [
+      "Wertschätzung"
+     ],
+     "explain": "Wertschätzung – appreciation, esteem",
+     "t": 57
+    },
+    {
+     "q": "Genau deswegen ___ das bei mir tatsächlich.",
+     "answers": [
+      "variiert"
+     ],
+     "explain": "variieren – to vary",
+     "t": 81
+    },
+    {
+     "q": "und da gibt es ___",
+     "answers": [
+      "Tarifverträge"
+     ],
+     "explain": "Tarifvertrag – collective wage agreement",
+     "t": 95
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Ich lebe von meinem ___. (Ersparte)",
+     "answers": [
+      "Ersparten"
+     ],
+     "explain": "das Ersparte – savings"
+    },
+    {
+     "q": "Er ist als Fotograf ___. (selbstständig)",
+     "answers": [
+      "selbstständig"
+     ],
+     "explain": "selbstständig – self-employed"
+    },
+    {
+     "q": "Mein ___ kommt am Monatsende. (Gehalt)",
+     "answers": [
+      "Gehalt"
+     ],
+     "explain": "Gehalt – salary"
+    },
+    {
+     "q": "Im ___ arbeite ich 40 Stunden. (Durchschnitt)",
+     "answers": [
+      "Durchschnitt"
+     ],
+     "explain": "Durchschnitt – average"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Mensch bin.",
+      "Ich bin",
+      "zufrieden, weil",
+      "ich ein genügsamer"
+     ],
+     "answer": "Ich bin zufrieden, weil ich ein genügsamer Mensch bin.",
+     "alt": []
+    },
+    {
+     "words": [
+      "und hergerissen.",
+      "bin auch",
+      "Also ich",
+      "ein bisschen hin-"
+     ],
+     "answer": "Also ich bin auch ein bisschen hin- und hergerissen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "hier gibt",
+      "riesige Spanne.",
+      "es eine",
+      "Ihr seht,"
+     ],
+     "answer": "Ihr seht, hier gibt es eine riesige Spanne.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auch",
+      "Finde ich",
+      "nicht gut."
+     ],
+     "answer": "Finde ich auch nicht gut.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Ich bin mit meiner Arbeit ___.",
+     "options": [
+      "netto",
+      "zufrieden",
+      "angeben"
+     ],
+     "answer": 1,
+     "explain": "zufrieden – satisfied"
+    },
+    {
+     "q": "Sie lebt sehr ___.",
+     "options": [
+      "genügsam",
+      "Tarifvertrag",
+      "Luft"
+     ],
+     "answer": 0,
+     "explain": "genügsam – modest, undemanding"
+    },
+    {
+     "q": "Der Preis ist ___.",
+     "options": [
+      "Gehalt",
+      "angemessen",
+      "kündigen"
+     ],
+     "answer": 1,
+     "explain": "angemessen – appropriate, adequate"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Spricht man in Ihrem Land über Gehälter? Ist das Thema ein Tabu? Wie wichtig ist Ihnen Geld im Vergleich zu anderen Dingen? Schreiben Sie einen Kommentar (60–80 Wörter).",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Was verdienst du?"
+    }
+   ],
+   "model": "In meinem Land, den Niederlanden, spricht man ein bisschen offener über Geld als in Deutschland, aber auch nicht mit jedem. Mit meinen engen Freunden rede ich über mein Gehalt, mit Kollegen eher nicht. Ich finde Transparenz eigentlich gut, damit Frauen und Männer gleich bezahlt werden. Für mich ist Geld wichtig, aber nicht das Wichtigste. Ich bin zufrieden mit dem, was ich verdiene, weil mir meine Arbeit Spaß macht."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Diskussion: Sollte man offen über Gehälter sprechen? Sammeln Sie Argumente dafür und dagegen und diskutieren Sie.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich finde, man sollte offen …, weil …",
+   "Andererseits …",
+   "Das muss man nicht jedem auf die Nase binden.",
+   "Soziale Berufe sollten besser bezahlt werden.",
+   "Für mich ist … wichtiger als Geld."
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „taboo subject“ auf Deutsch?",
+    "a": "Tabuthema"
+   },
+   {
+    "q": "Wie sagt man „to earn“ auf Deutsch?",
+    "a": "verdienen"
+   },
+   {
+    "q": "Wie sagt man „to fluctuate“ auf Deutsch?",
+    "a": "schwanken"
+   },
+   {
+    "q": "Wie sagt man „sufficient“ auf Deutsch?",
+    "a": "ausreichend"
+   },
+   {
+    "q": "Wie sagt man „appreciation, esteem“ auf Deutsch?",
+    "a": "Wertschätzung"
+   },
+   {
+    "q": "Wie sagt man „net / gross“ auf Deutsch?",
+    "a": "netto / brutto"
+   }
+  ],
+  "can_do": [
+   "I can talk about salary and money.",
+   "I understand gross, net and minimum wage.",
+   "I use the passive for facts and demands.",
+   "I can politely dodge an awkward question."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Ist Gehalt in Ihrem Land ein Tabuthema?",
+   "Sind Sie zufrieden mit dem, was Sie verdienen?",
+   "Welche Berufe sollten besser bezahlt werden?",
+   "Wofür geben Sie Ihr Geld am liebsten aus?"
+  ]
+ },
+ "culture_note": {
+  "title": "Gehalt, brutto und netto",
+  "text": "In Germany, a large part of gross salary (brutto) goes to income tax and social insurance (health, pension, unemployment and long-term care). As a rule of thumb, single employees keep roughly 60–65 % as net pay (netto). The statutory minimum wage was 9.50 euros when this video was filmed; it has risen several times since then (12.82 euros per hour in 2025). Many public-sector jobs are paid according to collective agreements such as TV-L, so salaries there are public. Since 2018, employees in larger companies have a legal right to ask how colleagues of the other gender are paid (Entgelttransparenzgesetz)."
+ }
+}
