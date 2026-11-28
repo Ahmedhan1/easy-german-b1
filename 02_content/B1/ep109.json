@@ -1,0 +1,1980 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 109,
+ "video_id": "sVYX2ODNVnk",
+ "video_title": "Why did you move to Berlin? | Easy German 278",
+ "duration_s": 484,
+ "title_de": "Warum bist du nach Berlin gezogen?",
+ "title_en": "Why did you move to Berlin?",
+ "hook": "For work, for love, to study – or because Brussels got boring. People explain why they moved to Berlin, what they love (summer, culture, the freedom to live your own way) and what is hard (crowds, finding friends, rising rents).",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann Gründe für einen Umzug nennen.",
+   "en": "I can give reasons for moving."
+  },
+  {
+   "de": "Ich kann Vor- und Nachteile einer Stadt beschreiben.",
+   "en": "I can describe a city's pros and cons."
+  },
+  {
+   "de": "Ich verwende wegen + Genitiv.",
+   "en": "I use wegen + genitive."
+  },
+  {
+   "de": "Ich spreche mit könnte über Möglichkeiten.",
+   "en": "I talk about possibilities with könnte."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "Gründe für einen Umzug",
+   "eine Stadt bewerten",
+   "sich etwas vorstellen"
+  ],
+  "wortschatz": [
+   "Wohnen und Umziehen",
+   "Stadtleben",
+   "Gefühle"
+  ],
+  "grammatik": [
+   "der Arbeit wegen",
+   "könnte, müsste",
+   "sich vorstellen, … zu …"
+  ],
+  "aussprache": [
+   "ch nach a, o, u: Bauch-Laut"
+  ],
+  "landeskunde": "Berlin – Zuzugsstadt",
+  "film": "Why did you move to Berlin?"
+ },
+ "meet_episode": {
+  "intro": "An Easy German interviewer asks people why they moved to Berlin – or whether they could imagine moving there – and how real Berliners feel about all the newcomers.",
+  "speakers": [
+   {
+    "name": "Interviewer",
+    "role": "host"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Have you ever moved to another city?",
+   "Why do people move to big cities?",
+   "What do you know about Berlin?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What are the main reasons people moved?",
+     "options": [
+      "Work, study and love",
+      "Cheap rent",
+      "The weather"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do people like about Berlin?",
+     "options": [
+      "There's a lot going on",
+      "It is quiet",
+      "It is small"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What problem is mentioned at the end?",
+     "options": [
+      "Affordable housing",
+      "Too few cafés",
+      "Bad schools"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "Where did Person 2 live before?",
+     "options": [
+      "In Brussels",
+      "In Paris",
+      "In Munich"
+     ],
+     "answer": 0,
+     "t": 47
+    },
+    {
+     "q": "How long has the product designer lived in Berlin?",
+     "options": [
+      "18 years",
+      "5 years",
+      "8 years"
+     ],
+     "answer": 0,
+     "t": 94
+    },
+    {
+     "q": "Why did the woman from Magdeburg come?",
+     "options": [
+      "For a concert",
+      "For work",
+      "To study"
+     ],
+     "answer": 0,
+     "t": 112
+    },
+    {
+     "q": "Why can't the man move to Berlin?",
+     "options": [
+      "His job is in Düsseldorf",
+      "He doesn't like Berlin",
+      "It's too expensive"
+     ],
+     "answer": 0,
+     "t": 175
+    },
+    {
+     "q": "What is hard at the beginning, says Person 23?",
+     "options": [
+      "Building a circle of friends",
+      "Finding a job",
+      "Learning German"
+     ],
+     "answer": 0,
+     "t": 338
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Interviewerin",
+   "text": "Hallo, Leute! Heute sind wir wieder in Berlin und drehen eine neue Episode für euch zu dem Thema: Warum bist du nach Berlin gezogen? Oder für den waschechten Berliner, der schon sein ganzes Leben lang hier wohnt: Wie findest du das, dass so viele Menschen nach Berlin wollen oder nach Berlin ziehen? Okay, lasst uns ein paar Leute fragen. Los geht's!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s002",
+   "t": 25,
+   "speaker": "Interviewerin",
+   "text": "Wohnen Sie in Berlin?"
+  },
+  {
+   "id": "s003",
+   "t": 32,
+   "speaker": "Person 1",
+   "text": "Ja."
+  },
+  {
+   "id": "s004",
+   "t": 33,
+   "speaker": "Interviewerin",
+   "text": "Wieso sind Sie nach Berlin gezogen?"
+  },
+  {
+   "id": "s005",
+   "t": 34,
+   "speaker": "Person 1",
+   "text": "Der Arbeit wegen."
+  },
+  {
+   "id": "s006",
+   "t": 35,
+   "speaker": "Interviewerin",
+   "text": "Und gefällt es Ihnen hier gut in Berlin?"
+  },
+  {
+   "id": "s007",
+   "t": 38,
+   "speaker": "Person 1",
+   "text": "Ja, sehr gut. Also, dass viel los ist, und internationale Stadt, viele Leute, die man hier treffen kann. Interessant."
+  },
+  {
+   "id": "s008",
+   "t": 47,
+   "speaker": "Person 2",
+   "text": "Schwierige Frage. Ursprünglich, weil ich keine Lust mehr hatte, in Brüssel zu leben. Und ich wollte nur mal ein Jahr in Berlin bleiben, und das sind jetzt schon fünf Jahre inzwischen geworden, weil man in dieser Stadt dann doch sehr gut und angenehm leben kann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s009",
+   "t": 63,
+   "speaker": "Person 3",
+   "text": "Ich wurde mehr oder weniger hier geboren. Also ja, mein Vater hat hier Arbeit gefunden."
+  },
+  {
+   "id": "s010",
+   "t": 69,
+   "speaker": "Interviewerin",
+   "text": "Und von wo seid ihr hergezogen?"
+  },
+  {
+   "id": "s011",
+   "t": 73,
+   "speaker": "Person 3",
+   "text": "Mexiko."
+  },
+  {
+   "id": "s012",
+   "t": 73,
+   "speaker": "Person 4",
+   "text": "Ich bin schon immer hier. Also, ich bin hier geboren."
+  },
+  {
+   "id": "s013",
+   "t": 80,
+   "speaker": "Interviewerin",
+   "text": "Wieso sind Sie nach Berlin gezogen?"
+  },
+  {
+   "id": "s014",
+   "t": 83,
+   "speaker": "Person 5",
+   "text": "Um zu studieren."
+  },
+  {
+   "id": "s015",
+   "t": 85,
+   "speaker": "Interviewerin",
+   "text": "Und was studieren Sie?"
+  },
+  {
+   "id": "s016",
+   "t": 87,
+   "speaker": "Person 5",
+   "text": "Ich studiere nicht mehr. Ich habe Produktdesign studiert."
+  },
+  {
+   "id": "s017",
+   "t": 90,
+   "speaker": "Interviewerin",
+   "text": "Seit wie vielen Jahren leben Sie in Berlin?"
+  },
+  {
+   "id": "s018",
+   "t": 94,
+   "speaker": "Person 5",
+   "text": "Seit 18 Jahren."
+  },
+  {
+   "id": "s019",
+   "t": 95,
+   "speaker": "Interviewerin",
+   "text": "Also nach dem Studium haben Sie sich trotzdem entschlossen, weiterhin in Berlin wohnen zu bleiben?"
+  },
+  {
+   "id": "s020",
+   "t": 102,
+   "speaker": "Person 5",
+   "text": "Ja, das hat sich so ergeben, weil ich hier halt Arbeit gefunden habe."
+  },
+  {
+   "id": "s021",
+   "t": 106,
+   "speaker": "Person 6",
+   "text": "Ich komme aus Magdeburg."
+  },
+  {
+   "id": "s022",
+   "t": 108,
+   "speaker": "Interviewerin",
+   "text": "Und du machst gerade Urlaub in Berlin?"
+  },
+  {
+   "id": "s023",
+   "t": 112,
+   "speaker": "Person 6",
+   "text": "Ich bin für ein Konzert hergekommen, und meine Freundin kommt aus Berlin, und wir verbringen also das Wochenende hier."
+  },
+  {
+   "id": "s024",
+   "t": 119,
+   "speaker": "Interviewerin",
+   "text": "Könntest du dir vorstellen, mal nach Berlin zu ziehen?"
+  },
+  {
+   "id": "s025",
+   "t": 123,
+   "speaker": "Person 6",
+   "text": "Haben wir gerade drüber gesprochen. Also, vielleicht ein paar Jahre ausprobieren, vielleicht auch länger. Aber es ist schon sehr groß.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 135,
+   "speaker": "Interviewerin",
+   "text": "Wieso seid ihr nach Berlin gezogen?"
+  },
+  {
+   "id": "s027",
+   "t": 138,
+   "speaker": "Person 7",
+   "text": "Ich wollte das schon immer. Berlin ist einfach alles so offen, dass alle herkommen. Jeder macht, was er will.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 148,
+   "speaker": "Interviewerin",
+   "text": "Woher kommt ihr denn, wenn ich fragen darf?"
+  },
+  {
+   "id": "s029",
+   "t": 151,
+   "speaker": "Person 8",
+   "text": "Aus der Nähe von München. Ja, aus Bayern."
+  },
+  {
+   "id": "s030",
+   "t": 154,
+   "speaker": "Interviewerin",
+   "text": "Könnten Sie sich vorstellen, mal nach Berlin zu ziehen?"
+  },
+  {
+   "id": "s031",
+   "t": 157,
+   "speaker": "Person 9",
+   "text": "Das kann ich, ja."
+  },
+  {
+   "id": "s032",
+   "t": 159,
+   "speaker": "Interviewerin",
+   "text": "Und wieso würden Sie nach Berlin ziehen?"
+  },
+  {
+   "id": "s033",
+   "t": 161,
+   "speaker": "Person 9",
+   "text": "Das ist sicherlich die ganze Multikulti-Atmosphäre, und dass es so riesengroß ist und immer noch ein Stück von Freiheit auch so ein bisschen darstellt."
+  },
+  {
+   "id": "s034",
+   "t": 172,
+   "speaker": "Interviewerin",
+   "text": "Was müsste passieren, dass Sie nach Berlin ziehen?"
+  },
+  {
+   "id": "s035",
+   "t": 175,
+   "speaker": "Person 10",
+   "text": "Es ist sehr unwahrscheinlich, dass ich nach Berlin ziehe. Aber vom Gefühl her könnte ich es mir gut vorstellen, weil ich mich hier sehr wohlfühle. Aber ich bin beruflich gebunden, woanders, in Düsseldorf."
+  },
+  {
+   "id": "s036",
+   "t": 185,
+   "speaker": "Interviewerin",
+   "text": "Könntest du dir vielleicht vorstellen, nach Berlin zu ziehen?"
+  },
+  {
+   "id": "s037",
+   "t": 188,
+   "speaker": "Person 11",
+   "text": "Ja, aber auf Dauer ist es mir zu voll, zu groß.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s038",
+   "t": 194,
+   "speaker": "Interviewerin",
+   "text": "Was gefällt Ihnen besonders an Berlin?"
+  },
+  {
+   "id": "s039",
+   "t": 196,
+   "speaker": "Person 12",
+   "text": "Dass man überall sehr gut hinkommt, mit den Öffentlichen, auch nachts immer noch gut.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 203,
+   "speaker": "Person 13",
+   "text": "Die Häuser an sich, die Architektur. Man kann gut shoppen. Die Leute, schöne Cafés."
+  },
+  {
+   "id": "s041",
+   "t": 211,
+   "speaker": "Person 14",
+   "text": "Momentan die breiten Bürgersteige."
+  },
+  {
+   "id": "s042",
+   "t": 213,
+   "speaker": "Person 15",
+   "text": "Aber generell einfach, dass das eine Stadt ist, die es jedem ermöglicht, sein eigenes Lebensmodell zu finden und zu leben. Und dass es sehr unterschiedliche Möglichkeiten gibt. Es ist einfach eine Stadt, die sich nicht auf einen Nenner bringen lässt, wie vielleicht andere Städte.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s043",
+   "t": 235,
+   "speaker": "Person 16",
+   "text": "Den Sommer. Dass man im Sommer viel draußen sein kann, die ganzen Cafés. Und schön, dass es viel Kultur gibt: Konzerte, Ausstellungen. Dass viele von meinen Freunden hier leben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 251,
+   "speaker": "Interviewerin",
+   "text": "Was magst du besonders an Berlin?"
+  },
+  {
+   "id": "s045",
+   "t": 254,
+   "speaker": "Person 17",
+   "text": "Dass so viel los ist. Also, dass wir irgendwie immer alles machen können. Man kommt schnell überall hin. Es hat sehr viele verschiedene Aspekte und Bereiche, wo man irgendwie andere Dinge erlebt. Also, dass so viel los ist, schon cool.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 274,
+   "speaker": "Interviewerin",
+   "text": "Und sind Sie auch nach Berlin gezogen?"
+  },
+  {
+   "id": "s047",
+   "t": 276,
+   "speaker": "Person 18",
+   "text": "Der Liebe wegen. Meinem Mann gefolgt."
+  },
+  {
+   "id": "s048",
+   "t": 278,
+   "speaker": "Interviewerin",
+   "text": "Das ist ein schöner Grund. Und gefällt es Ihnen?"
+  },
+  {
+   "id": "s049",
+   "t": 282,
+   "speaker": "Person 18",
+   "text": "Ja, auch gut. Ja, wir leben schon sehr lange in Berlin, und das ist einfach eine tolle Stadt. Wie sie sich verändert über die Zeit auch, und wirklich sehr schön.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s050",
+   "t": 291,
+   "speaker": "Interviewerin",
+   "text": "Gibt es etwas, was Ihnen nicht so gut an Berlin gefällt?"
+  },
+  {
+   "id": "s051",
+   "t": 298,
+   "speaker": "Person 19",
+   "text": "Ich glaube, so nach ein paar Monaten war so das Gefühl, dass man einfach überfordert war, weil es halt schon sehr voll ist und sehr viele Leute. Irgendwann gewöhnt man sich dran, und man weiß Berlin wieder zu schätzen.",
+   "flag": "unclear",
+   "note": "ASR: 'zu chancen'"
+  },
+  {
+   "id": "s052",
+   "t": 310,
+   "speaker": "Person 20",
+   "text": "Man kommt nicht überall so schnell mit dem Fahrrad hin. Das werde ich vermissen. Also hier muss man schon von A nach B ein bisschen Zeit einplanen und kann nicht sofort sagen: Ich nehme das Bike und bin direkt da.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s053",
+   "t": 320,
+   "speaker": "Interviewerin",
+   "text": "Gibt es etwas, das Sie vermissen?"
+  },
+  {
+   "id": "s054",
+   "t": 322,
+   "speaker": "Person 21",
+   "text": "Ja, viel Grün, vielleicht das Meer."
+  },
+  {
+   "id": "s055",
+   "t": 325,
+   "speaker": "Interviewerin",
+   "text": "Kommen Sie vom Meer?"
+  },
+  {
+   "id": "s056",
+   "t": 328,
+   "speaker": "Person 21",
+   "text": "Meine Eltern kommen aus Norddeutschland, ja.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s057",
+   "t": 332,
+   "speaker": "Person 22",
+   "text": "Also, manchmal die Sauberkeit. Gerade aufgefallen in der U-Bahn."
+  },
+  {
+   "id": "s058",
+   "t": 338,
+   "speaker": "Person 23",
+   "text": "Aber ansonsten: Ich glaube, es ist manchmal schwierig am Anfang, sich seinen Freundeskreis aufzubauen. Ich glaube, das dauert ein bisschen. Man muss so ein bisschen mehr tun, um mit Menschen in Kontakt zu kommen, weil es einfach eine große Stadt ist.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s059",
+   "t": 353,
+   "speaker": "Interviewerin",
+   "text": "Können Sie sich vorstellen, Ihr ganzes Leben in Berlin zu bleiben?"
+  },
+  {
+   "id": "s060",
+   "t": 359,
+   "speaker": "Person 24",
+   "text": "Ja, schon. Vielleicht noch so 10, 15 Jahre, und dann hätte ich auch nichts dagegen, woanders hinzugehen. Mit zwischenzeitlichen Pausenjahren.",
+   "flag": "unclear",
+   "note": "ASR: 'häufig zu werden'"
+  },
+  {
+   "id": "s061",
+   "t": 367,
+   "speaker": "Person 25",
+   "text": "Ich finde, ab und an wird es immer ein bisschen … gerade jetzt, wenn es irgendwie grau und trist ist. Aber prinzipiell wüsste ich nicht, wo ich lieber leben will.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s062",
+   "t": 379,
+   "speaker": "Person 26",
+   "text": "Ich könnte mir auf jeden Fall vorstellen, hier zu bleiben, aber ich würde auf jeden Fall viel reisen, also irgendwie die Welt besichtigen."
+  },
+  {
+   "id": "s063",
+   "t": 386,
+   "speaker": "Person 27",
+   "text": "Wenn sich die Mietpreise so weiterentwickeln wie jetzt und die Gentrifizierung so aggressiv fortschreitet wie jetzt, eher nicht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s064",
+   "t": 396,
+   "speaker": "Interviewerin",
+   "text": "Und wie findest du das, dass so viele Menschen aus Deutschland oder auch aus der Welt nach Berlin ziehen wollen?"
+  },
+  {
+   "id": "s065",
+   "t": 404,
+   "speaker": "Person 28",
+   "text": "Ich finde es gut. Also, ich habe auf jeden Fall kein Problem damit. Und ja, hier gibt's Arbeitsplätze, und es gibt noch Wohnungen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s066",
+   "t": 412,
+   "speaker": "Person 29",
+   "text": "Also ich finde das cool, weil es immer sehr viele Menschen gibt, die man kennenlernen kann, und sehr viele tolle Menschen. Ich finde, dass das die Stadt bereichert."
+  },
+  {
+   "id": "s067",
+   "t": 426,
+   "speaker": "Person 30",
+   "text": "Insofern, als dass das, was Berlin besonders macht, ja, wie Sie eben schon meinten, die Vielfalt ist. Was mich eher stört, ist, dass die Politik keine Verantwortung übernimmt und dafür sorgt, dass für all die Menschen, die nach Berlin wollen und die auch gerne nach Berlin kommen sollen, bezahlbarer Wohnraum zur Verfügung steht."
+  },
+  {
+   "id": "s068",
+   "t": 448,
+   "speaker": "Interviewerin",
+   "text": "Das war es heute von uns. Ich hoffe, euch hat die Frage und das Thema, wieso Menschen nach Berlin gezogen sind oder wieso sie sich vorstellen könnten, nach Berlin zu ziehen, gefallen."
+  },
+  {
+   "id": "s069",
+   "t": 457,
+   "speaker": "Interviewerin",
+   "text": "Und ich nehme jetzt den durchgefrorenen, aber glücklichen Francisco, und wir gehen in ein warmes Café, um uns aufzuwärmen.",
+   "flag": "unclear",
+   "note": "ASR: 'um uns auf zu bewerben'"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 455,
+   "asr": "Patreon and subscribe plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:35–07:48) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews; the interviewer is not named. Captions partly garbled; unclear passages reconstructed only where the meaning is clear, otherwise omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 6,
+   "asr": "gut wie findest du das",
+   "edited": "hier wohnt: Wie findest du das",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 24,
+   "asr": "ja ja ja ja nein ja",
+   "edited": "(shortened)",
+   "reason": "Many one-word answers",
+   "confidence": "high"
+  },
+  {
+   "t": 55,
+   "asr": "weil meine dieser stadt dann doch sehr guten angenehm leben kann",
+   "edited": "weil man in dieser Stadt dann doch sehr gut und angenehm leben kann",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 69,
+   "asr": "ich wurde schon immer hier",
+   "edited": "Ich bin schon immer hier.",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 114,
+   "asr": "was hamburg könntest du",
+   "edited": "Könntest du",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 122,
+   "asr": "also wieso nur vielen jahre … das intensiv also sehr groß",
+   "edited": "vielleicht ein paar Jahre … Aber es ist schon sehr groß.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 139,
+   "asr": "berlin ist einfach alles so offen an dass alle herkommen jeder macht",
+   "edited": "… Jeder macht, was er will.",
+   "reason": "ASR; completion",
+   "confidence": "low"
+  },
+  {
+   "t": 163,
+   "asr": "multi multikulti",
+   "edited": "Multikulti",
+   "reason": "Repetition",
+   "confidence": "high"
+  },
+  {
+   "t": 178,
+   "asr": "nach berlin hier",
+   "edited": "nach Berlin ziehe",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 186,
+   "asr": "auf dauer werden so voll so groß",
+   "edited": "auf Dauer ist es mir zu voll, zu groß",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 194,
+   "asr": "was gefällt ihr",
+   "edited": "Was gefällt Ihnen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 220,
+   "asr": "von kikic",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 228,
+   "asr": "wie vielleicht andere städte den sommer und früher legen ist nicht so wie ich jetzt",
+   "edited": "… Den Sommer.",
+   "reason": "Unclear; speaker change",
+   "confidence": "low"
+  },
+  {
+   "t": 263,
+   "asr": "und an als lehr hat",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 291,
+   "asr": "kann ich jetzt nicht von turn sagen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 306,
+   "asr": "berlin wieder zu chancen",
+   "edited": "Berlin wieder zu schätzen",
+   "reason": "ASR",
+   "confidence": "high"
+  },
+  {
+   "t": 313,
+   "asr": "ich trinke das bike",
+   "edited": "Ich nehme das Bike",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 322,
+   "asr": "viel grün für mäßig das meer kommen sie vom mehr nehme",
+   "edited": "viel Grün, vielleicht das Meer. Kommen Sie vom Meer?",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 361,
+   "asr": "häufig zu werden mit zwischenzeitlichen pausenjahr",
+   "edited": "woanders hinzugehen. Mit zwischenzeitlichen Pausenjahren.",
+   "reason": "ASR; low confidence",
+   "confidence": "low"
+  },
+  {
+   "t": 370,
+   "asr": "teilweise ein bisschen soll aber prinzipiell wirklichkeit nicht wo ich lieber leben will",
+   "edited": "Aber prinzipiell wüsste ich nicht, wo ich lieber leben will.",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 395,
+   "asr": "fortschreitet wir jetzt beim 1",
+   "edited": "fortschreitet wie jetzt, eher nicht",
+   "reason": "ASR; completion from context",
+   "confidence": "low"
+  },
+  {
+   "t": 468,
+   "asr": "um uns auf zu bewerben",
+   "edited": "um uns aufzuwärmen",
+   "reason": "ASR",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "ziehen nach",
+   "pos": "Verb + Dat.",
+   "article": null,
+   "plural": null,
+   "en": "to move to",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Warum bist du nach Berlin gezogen?",
+    "t": 0
+   },
+   "example_new": "Wir ziehen nächstes Jahr nach Hamburg.",
+   "forms": "zieht – ist gezogen",
+   "note": "umziehen = to move house"
+  },
+  {
+   "id": "v02",
+   "de": "waschecht",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "true-blue, genuine",
+   "level": "extra",
+   "group": "Herkunft",
+   "example_video": {
+    "text": "für den waschechten Berliner",
+    "t": 0
+   },
+   "example_new": "Sie ist eine waschechte Kölnerin."
+  },
+  {
+   "id": "v03",
+   "de": "der Arbeit wegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "because of work",
+   "level": "expression",
+   "group": "Gründe",
+   "example_video": {
+    "text": "Der Arbeit wegen.",
+    "t": 34
+   },
+   "example_new": "Er ist der Kinder wegen aufs Land gezogen.",
+   "note": "= wegen der Arbeit (Genitiv)"
+  },
+  {
+   "id": "v04",
+   "de": "Es ist viel los.",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "There's a lot going on.",
+   "level": "expression",
+   "group": "Stadt",
+   "example_video": {
+    "text": "Also, dass viel los ist",
+    "t": 38
+   },
+   "example_new": "Am Wochenende ist in der Stadt viel los."
+  },
+  {
+   "id": "v05",
+   "de": "ursprünglich",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "originally",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Ursprünglich, weil ich keine Lust mehr hatte, in Brüssel zu leben.",
+    "t": 47
+   },
+   "example_new": "Ursprünglich wollte ich nur ein Jahr bleiben."
+  },
+  {
+   "id": "v06",
+   "de": "inzwischen",
+   "pos": "Adv.",
+   "article": null,
+   "plural": null,
+   "en": "meanwhile, by now",
+   "level": "core",
+   "group": "Zeit",
+   "example_video": {
+    "text": "das sind jetzt schon fünf Jahre inzwischen geworden",
+    "t": 47
+   },
+   "example_new": "Inzwischen wohne ich seit zehn Jahren hier."
+  },
+  {
+   "id": "v07",
+   "de": "geboren",
+   "pos": "Partizip",
+   "article": null,
+   "plural": null,
+   "en": "born",
+   "level": "core",
+   "group": "Herkunft",
+   "example_video": {
+    "text": "Also, ich bin hier geboren.",
+    "t": 73
+   },
+   "example_new": "Ich bin 1995 in Köln geboren.",
+   "note": "Ich bin … geboren. / Ich wurde … geboren."
+  },
+  {
+   "id": "v08",
+   "de": "hierherziehen / herziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to move here",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Und von wo seid ihr hergezogen?",
+    "t": 69
+   },
+   "example_new": "Wann seid ihr hergezogen?",
+   "forms": "zieht her – ist hergezogen"
+  },
+  {
+   "id": "v09",
+   "de": "sich entschließen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to decide",
+   "level": "core",
+   "group": "Entscheidungen",
+   "example_video": {
+    "text": "haben Sie sich trotzdem entschlossen, weiterhin in Berlin wohnen zu bleiben",
+    "t": 95
+   },
+   "example_new": "Ich habe mich entschlossen, hierzubleiben.",
+   "forms": "entschließt sich – hat sich entschlossen"
+  },
+  {
+   "id": "v10",
+   "de": "sich etwas vorstellen können",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "can imagine sth.",
+   "level": "expression",
+   "group": "Zukunft",
+   "example_video": {
+    "text": "Könntest du dir vorstellen, mal nach Berlin zu ziehen?",
+    "t": 119
+   },
+   "example_new": "Ich kann mir gut vorstellen, im Ausland zu leben."
+  },
+  {
+   "id": "v11",
+   "de": "Multikulti",
+   "pos": "Nomen, ugs.",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "multiculturalism",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Das ist sicherlich die ganze Multikulti-Atmosphäre",
+    "t": 161
+   },
+   "example_new": "Unser Viertel ist sehr multikulti.",
+   "note": "also adj.: multikulti"
+  },
+  {
+   "id": "v12",
+   "de": "Freiheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Freiheiten",
+   "en": "freedom",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "immer noch ein Stück von Freiheit",
+    "t": 161
+   },
+   "example_new": "Die Freiheit ist mir wichtig.",
+   "note": "frei"
+  },
+  {
+   "id": "v13",
+   "de": "unwahrscheinlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "unlikely",
+   "level": "core",
+   "group": "Zukunft",
+   "example_video": {
+    "text": "Es ist sehr unwahrscheinlich, dass ich nach Berlin ziehe.",
+    "t": 175
+   },
+   "example_new": "Es ist unwahrscheinlich, dass es heute regnet.",
+   "note": "Gegenteil: wahrscheinlich"
+  },
+  {
+   "id": "v14",
+   "de": "beruflich gebunden sein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be tied (to a place) by work",
+   "level": "expression",
+   "group": "Arbeit",
+   "example_video": {
+    "text": "Aber ich bin beruflich gebunden",
+    "t": 175
+   },
+   "example_new": "Ich kann nicht umziehen, ich bin beruflich gebunden."
+  },
+  {
+   "id": "v15",
+   "de": "auf Dauer",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in the long run",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "Ja, aber auf Dauer ist es mir zu voll, zu groß.",
+    "t": 188
+   },
+   "example_new": "Auf Dauer ist das zu teuer."
+  },
+  {
+   "id": "v16",
+   "de": "Bürgersteig",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Bürgersteige",
+   "en": "pavement, sidewalk",
+   "level": "core",
+   "group": "Stadt",
+   "example_video": {
+    "text": "Momentan die breiten Bürgersteige.",
+    "t": 211
+   },
+   "example_new": "Fahrräder dürfen nicht auf dem Bürgersteig fahren.",
+   "note": "also: der Gehweg"
+  },
+  {
+   "id": "v17",
+   "de": "ermöglichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to make possible, to enable",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "die es jedem ermöglicht, sein eigenes Lebensmodell zu finden",
+    "t": 213
+   },
+   "example_new": "Das Stipendium ermöglicht mir das Studium.",
+   "forms": "ermöglicht – hat ermöglicht"
+  },
+  {
+   "id": "v18",
+   "de": "auf einen Nenner bringen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to sum up in one formula",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "eine Stadt, die sich nicht auf einen Nenner bringen lässt",
+    "t": 213
+   },
+   "example_new": "Unsere Meinungen lassen sich nicht auf einen Nenner bringen."
+  },
+  {
+   "id": "v19",
+   "de": "Ausstellung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ausstellungen",
+   "en": "exhibition",
+   "level": "core",
+   "group": "Kultur",
+   "example_video": {
+    "text": "Konzerte, Ausstellungen",
+    "t": 235
+   },
+   "example_new": "Die Ausstellung im Museum ist toll."
+  },
+  {
+   "id": "v20",
+   "de": "erleben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to experience",
+   "level": "core",
+   "group": "Erfahrungen",
+   "example_video": {
+    "text": "wo man irgendwie andere Dinge erlebt",
+    "t": 254
+   },
+   "example_new": "In Berlin habe ich viel erlebt.",
+   "forms": "erlebt – hat erlebt",
+   "note": "das Erlebnis"
+  },
+  {
+   "id": "v21",
+   "de": "überfordert",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "overwhelmed",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass man einfach überfordert war",
+    "t": 298
+   },
+   "example_new": "Am Anfang war ich total überfordert."
+  },
+  {
+   "id": "v22",
+   "de": "sich gewöhnen an",
+   "pos": "Verb + Akk.",
+   "article": null,
+   "plural": null,
+   "en": "to get used to",
+   "level": "core",
+   "group": "Gewohnheiten",
+   "example_video": {
+    "text": "Irgendwann gewöhnt man sich dran",
+    "t": 298
+   },
+   "example_new": "Ich habe mich an das Wetter gewöhnt.",
+   "forms": "gewöhnt sich – hat sich gewöhnt"
+  },
+  {
+   "id": "v23",
+   "de": "zu schätzen wissen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to appreciate",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und man weiß Berlin wieder zu schätzen",
+    "t": 298
+   },
+   "example_new": "Ich weiß deine Hilfe sehr zu schätzen."
+  },
+  {
+   "id": "v24",
+   "de": "vermissen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to miss",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Gibt es etwas, das Sie vermissen?",
+    "t": 320
+   },
+   "example_new": "Ich vermisse meine Familie.",
+   "forms": "vermisst – hat vermisst"
+  },
+  {
+   "id": "v25",
+   "de": "einen Freundeskreis aufbauen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to build a circle of friends",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "sich seinen Freundeskreis aufzubauen",
+    "t": 338
+   },
+   "example_new": "In einer neuen Stadt braucht man Zeit, um einen Freundeskreis aufzubauen."
+  },
+  {
+   "id": "v26",
+   "de": "Gentrifizierung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "gentrification",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "und die Gentrifizierung so aggressiv fortschreitet",
+    "t": 386
+   },
+   "example_new": "Die Gentrifizierung verändert das Viertel."
+  },
+  {
+   "id": "v27",
+   "de": "bereichern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to enrich",
+   "level": "core",
+   "group": "Gesellschaft",
+   "example_video": {
+    "text": "Ich finde, dass das die Stadt bereichert.",
+    "t": 412
+   },
+   "example_new": "Neue Menschen bereichern unser Leben.",
+   "forms": "bereichert – hat bereichert"
+  },
+  {
+   "id": "v28",
+   "de": "bezahlbarer Wohnraum",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "affordable housing",
+   "level": "expression",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "bezahlbarer Wohnraum zur Verfügung steht",
+    "t": 426
+   },
+   "example_new": "In Großstädten fehlt bezahlbarer Wohnraum."
+  }
+ ],
+ "vocab_map": {
+  "title": "Leben in Berlin",
+  "groups": [
+   {
+    "label": "Umziehen und Wohnen",
+    "items": [
+     "ziehen nach",
+     "herziehen",
+     "der Bürgersteig",
+     "die Gentrifizierung",
+     "bezahlbarer Wohnraum",
+     "beruflich gebunden sein"
+    ]
+   },
+   {
+    "label": "Herkunft und Zeit",
+    "items": [
+     "waschecht",
+     "geboren",
+     "ursprünglich",
+     "inzwischen",
+     "auf Dauer"
+    ]
+   },
+   {
+    "label": "Stadtleben",
+    "items": [
+     "Es ist viel los.",
+     "das Multikulti",
+     "die Freiheit",
+     "ermöglichen",
+     "die Ausstellung",
+     "erleben",
+     "bereichern",
+     "auf einen Nenner bringen"
+    ]
+   },
+   {
+    "label": "Gefühle und Entscheidungen",
+    "items": [
+     "der Arbeit wegen",
+     "sich entschließen",
+     "sich etwas vorstellen können",
+     "unwahrscheinlich",
+     "überfordert",
+     "sich gewöhnen an",
+     "zu schätzen wissen",
+     "vermissen",
+     "einen Freundeskreis aufbauen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "Gründe mit Präpositionen: wegen + Genitiv, für, zum",
+   "title_en": "wegen + Genitiv: der Arbeit wegen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 21)",
+   "explanation": "Besides weil-clauses, reasons can be given with a preposition + noun. wegen takes the genitive in standard written German (wegen des Studiums, wegen eines Teils meiner Familie); in everyday speech many people use the dative (wegen dem Studium). With pronouns: wegen mir / meinetwegen. Also common: für + Akk. (fürs Studium = für das Studium) and zum + Nomen (zum Arbeiten). wegen + Genitiv can also stand after the noun (der Arbeit wegen) – this sounds a bit more elevated. In everyday speech you also hear wegen + Dativ.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Register"
+    ],
+    "rows": [
+     [
+      "wegen + Genitiv",
+      "wegen des Studiums / wegen eines Teils meiner Familie",
+      "Standard, schriftlich"
+     ],
+     [
+      "wegen + Dativ",
+      "wegen dem Studium",
+      "gesprochen"
+     ],
+     [
+      "wegen mir / meinetwegen",
+      "Sie kam wegen mir nach Deutschland.",
+      "beides"
+     ],
+     [
+      "für + Akkusativ",
+      "Ich bin fürs Studium nach Berlin gekommen.",
+      "neutral"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wegen der Arbeit bin ich umgezogen.",
+    "Der Kinder wegen leben wir auf dem Land.",
+    "Wegen des Wetters bleiben wir zu Hause."
+   ],
+   "pitfall": "Genitive endings: masculine/neuter -es/-s on the article AND the noun: wegen des Regens, wegen eines Jobs; feminine: wegen der Arbeit (no ending on the noun).",
+   "quick_check": [
+    {
+     "q": "Wegen ___ Regens bleiben wir zu Hause. (der Regen)",
+     "a": "des"
+    },
+    {
+     "q": "Sie ist wegen ___ Arbeit umgezogen. (die Arbeit)",
+     "a": "der"
+    },
+    {
+     "q": "Ich bin ___ Studium nach Berlin gekommen. (für das)",
+     "a": "fürs"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Der Arbeit wegen.",
+     "t": 34
+    },
+    {
+     "text": "Der Liebe wegen.",
+     "t": 276
+    }
+   ]
+  },
+  {
+   "title_de": "Selbstkritik und Rat: müsste, sollte, könnte",
+   "title_en": "könnte, müsste: talking about possibilities",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 7)",
+   "explanation": "The Konjunktiv II of modal verbs softens obligations and gives advice: ich müsste (I really ought to), man sollte (one should), du könntest (you could). Ich müsste mehr Sport machen sounds like self-criticism – I know I should, but I don't. Man sollte … is a polite general recommendation. könnte / müsste make questions about possibilities polite and hypothetical.",
+   "table": {
+    "head": [
+     "Modalverb",
+     "Konjunktiv II",
+     "Funktion",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "müssen",
+      "müsste",
+      "Selbstkritik / starke Empfehlung",
+      "Ich müsste weniger Alkohol trinken."
+     ],
+     [
+      "sollen",
+      "sollte",
+      "Rat, Empfehlung",
+      "Man sollte Zeit einplanen."
+     ],
+     [
+      "können",
+      "könnte",
+      "Vorschlag, Möglichkeit",
+      "Du könntest meditieren."
+     ],
+     [
+      "dürfen",
+      "dürfte",
+      "Vermutung (höflich)",
+      "Das dürfte gehen."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Könnten Sie sich vorstellen, im Ausland zu leben?",
+    "Was müsste sich ändern?",
+    "Ich könnte mir vorstellen, Lehrerin zu werden."
+   ],
+   "pitfall": "No umlaut in sollte and wollte: man sollte (not: *söllte*). müsste, könnte, dürfte have an umlaut.",
+   "quick_check": [
+    {
+     "q": "Ich ___ mehr Wasser trinken. (müssen, Selbstkritik)",
+     "a": "müsste"
+    },
+    {
+     "q": "Du ___ dich ausruhen. (sollen, Rat)",
+     "a": "solltest"
+    },
+    {
+     "q": "Wir ___ ins Kino gehen. (können, Vorschlag)",
+     "a": "könnten"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Könntest du dir vorstellen, mal nach Berlin zu ziehen?",
+     "t": 119
+    },
+    {
+     "text": "Was müsste passieren, dass Sie nach Berlin ziehen?",
+     "t": 172
+    },
+    {
+     "text": "Aber vom Gefühl her könnte ich es mir gut vorstellen",
+     "t": 175
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Infinitiv mit zu und um … zu",
+   "title_en": "Infinitive with zu: sich vorstellen, … zu …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "To describe a dream or a goal, German often uses a clause with zu + infinitive at the end: Mein Traum ist (es), Künstler zu sein. With separable verbs, zu goes between the prefix and the verb (weiterzuentwickeln, dranzubleiben). Um … zu expresses a purpose (in order to); the subject of both parts must be the same person. If the subjects are different, use damit + full clause. sich vorstellen, keine Lust haben, es ist schwierig + zu-Infinitiv.",
+   "table": {
+    "head": [
+     "Struktur",
+     "Beispiel",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Mein Traum ist (es), … zu + Inf.",
+      "Mein Traum ist, gesund zu bleiben.",
+      "dream / goal"
+     ],
+     [
+      "Ich habe (keine) Lust, … zu + Inf.",
+      "Ich habe Lust, viele Leute zu fragen.",
+      "desire"
+     ],
+     [
+      "trennbares Verb",
+      "versuchen, mich weiterzuentwickeln",
+      "zu in the middle"
+     ],
+     [
+      "um … zu + Inf.",
+      "studieren, um Astronautin zu werden",
+      "purpose, same subject"
+     ],
+     [
+      "damit + Nebensatz",
+      "…, damit ich mehr Geld verdiene",
+      "purpose (also with a different subject)"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich habe keine Lust, umzuziehen.",
+    "Es ist schwierig, Freunde zu finden.",
+    "Kannst du dir vorstellen, hier zu leben?"
+   ],
+   "pitfall": "No zu after modal verbs: Ich möchte Musik machen (not: *zu machen*). And not *um damit*: either um … zu or damit.",
+   "quick_check": [
+    {
+     "q": "Mein Traum ist es, Pilotin ___ werden.",
+     "a": "zu"
+    },
+    {
+     "q": "Er spart, ___ eine Reise nach Südafrika zu machen.",
+     "a": "um"
+    },
+    {
+     "q": "Ich versuche, jeden Tag ___ (früh aufstehen).",
+     "a": "früh aufzustehen"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Könntest du dir vorstellen, mal nach Berlin zu ziehen?",
+     "t": 119
+    },
+    {
+     "text": "die es jedem ermöglicht, sein eigenes Lebensmodell zu finden",
+     "t": 213
+    },
+    {
+     "text": "Ich könnte mir auf jeden Fall vorstellen, hier zu bleiben",
+     "t": 379
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ch nach a, o, u: Bauch-Laut",
+  "explanation": "After a, o, u and au, ch is the 'back' sound [x], made in the throat: auch, Nacht, Buch, Bauch. After e, i, ä, ö, ü, ei, eu and consonants it is the soft 'front' sound [ç]: ich, möchte, Milch, Bürgersteig (-ig).",
+  "items": [
+   {
+    "de": "auch nachts",
+    "note": "[x] [x]"
+   },
+   {
+    "de": "ich möchte",
+    "note": "[ç] [ç]"
+   },
+   {
+    "de": "ursprünglich",
+    "note": "-lich [ç]"
+   },
+   {
+    "de": "Bauch – Bäuche",
+    "note": "[x] → [ç]"
+   }
+  ],
+  "task": "Sagen Sie laut: „Ich mag Berlin auch nachts, weil ich mich hier wohlfühle.“"
+ },
+ "real_life": [
+  {
+   "title": "Neue Kollegin",
+   "context": "Small Talk in der Kaffeeküche. / Small talk at work.",
+   "lines": [
+    {
+     "speaker": "Paul",
+     "text": "Du bist neu hier, oder? Woher kommst du?"
+    },
+    {
+     "speaker": "Mira",
+     "text": "Ursprünglich aus Leipzig. Ich bin der Arbeit wegen nach Berlin gezogen."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Und, gefällt es dir?"
+    },
+    {
+     "speaker": "Mira",
+     "text": "Ja, es ist immer viel los. Aber am Anfang war ich ein bisschen überfordert."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Das kenne ich. Man gewöhnt sich dran."
+    }
+   ]
+  },
+  {
+   "title": "Umzugspläne",
+   "context": "Zwei Freunde am Telefon. / Two friends on the phone.",
+   "lines": [
+    {
+     "speaker": "Jan",
+     "text": "Könntest du dir vorstellen, nach Hamburg zu ziehen?"
+    },
+    {
+     "speaker": "Ece",
+     "text": "Vielleicht. Was müsste denn passieren?"
+    },
+    {
+     "speaker": "Jan",
+     "text": "Na ja, du bräuchtest einen Job und eine bezahlbare Wohnung."
+    },
+    {
+     "speaker": "Ece",
+     "text": "Eben. Und ich würde meine Freunde hier vermissen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match.",
+   "pairs": [
+    [
+     "waschecht",
+     "typisch, echt"
+    ],
+    [
+     "inzwischen",
+     "mittlerweile"
+    ],
+    [
+     "überfordert",
+     "es ist zu viel"
+    ],
+    [
+     "vermissen",
+     "traurig sein, weil etwas fehlt"
+    ],
+    [
+     "der Bürgersteig",
+     "der Gehweg"
+    ],
+    [
+     "auf Dauer",
+     "für lange Zeit"
+    ],
+    [
+     "bereichern",
+     "besser, interessanter machen"
+    ],
+    [
+     "Es ist viel los.",
+     "Es passiert viel."
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören",
+   "title_de": "Gründe",
+   "instruction_de": "Wählen Sie die richtige Antwort.",
+   "instruction_en": "Choose.",
+   "items": [
+    {
+     "q": "Warum ist Person 1 nach Berlin gezogen?",
+     "options": [
+      "der Arbeit wegen",
+      "der Liebe wegen",
+      "zum Studieren"
+     ],
+     "answer": 0,
+     "explain": "„Der Arbeit wegen.“",
+     "t": 34
+    },
+    {
+     "q": "Woher ist die Familie von Person 3 gekommen?",
+     "options": [
+      "aus Mexiko",
+      "aus Spanien",
+      "aus Bayern"
+     ],
+     "answer": 0,
+     "explain": "„Mexiko.“",
+     "t": 73
+    },
+    {
+     "q": "Warum ist Person 18 nach Berlin gezogen?",
+     "options": [
+      "Sie ist ihrem Mann gefolgt.",
+      "Sie hat einen Job gefunden.",
+      "Sie wollte studieren."
+     ],
+     "answer": 0,
+     "explain": "„Meinem Mann gefolgt.“",
+     "t": 276
+    },
+    {
+     "q": "Was vermisst Person 21?",
+     "options": [
+      "viel Grün und das Meer",
+      "die Berge",
+      "ihre Arbeit"
+     ],
+     "answer": 0,
+     "explain": "„… viel Grün, vielleicht das Meer.“",
+     "t": 322
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 2 wollte ursprünglich nur ein Jahr bleiben.",
+     "answer": true,
+     "explain": "„… nur mal ein Jahr in Berlin bleiben …“",
+     "t": 47
+    },
+    {
+     "q": "Man kommt in Berlin nachts schlecht nach Hause.",
+     "answer": false,
+     "explain": "„… auch nachts immer noch gut.“",
+     "t": 196
+    },
+    {
+     "q": "Person 22 findet die U-Bahn manchmal nicht sauber.",
+     "answer": true,
+     "explain": "„… die Sauberkeit … in der U-Bahn.“",
+     "t": 332
+    },
+    {
+     "q": "Person 30 findet, die Politik tut genug für bezahlbaren Wohnraum.",
+     "answer": false,
+     "explain": "„… keine Verantwortung übernimmt …“",
+     "t": 426
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "wegen + Genitiv",
+   "instruction_de": "Ergänzen Sie den Artikel im Genitiv.",
+   "instruction_en": "Genitive article.",
+   "items": [
+    {
+     "q": "Ich bin ___ Arbeit wegen umgezogen.",
+     "answers": [
+      "der"
+     ],
+     "explain": "die Arbeit → der Arbeit."
+    },
+    {
+     "q": "Wegen ___ Wetters bleiben wir zu Hause.",
+     "answers": [
+      "des"
+     ],
+     "explain": "das Wetter → des Wetters."
+    },
+    {
+     "q": "Sie lebt ___ Kinder wegen auf dem Land.",
+     "answers": [
+      "der"
+     ],
+     "explain": "Plural → der."
+    },
+    {
+     "q": "Wegen ___ Mieten ziehen viele weg.",
+     "answers": [
+      "der"
+     ],
+     "explain": "Plural → der."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "könnte, müsste",
+   "instruction_de": "Ergänzen Sie könnte(st/n) oder müsste.",
+   "instruction_en": "könnte or müsste.",
+   "items": [
+    {
+     "q": "___ du dir vorstellen, nach Berlin zu ziehen?",
+     "answers": [
+      "Könntest"
+     ],
+     "explain": "du könntest."
+    },
+    {
+     "q": "Was ___ passieren, dass Sie umziehen?",
+     "answers": [
+      "müsste"
+     ],
+     "explain": "es müsste."
+    },
+    {
+     "q": "Vom Gefühl her ___ ich es mir gut vorstellen.",
+     "answers": [
+      "könnte"
+     ],
+     "explain": "ich könnte."
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Grammatik",
+   "title_de": "zu + Infinitiv",
+   "instruction_de": "Ergänzen Sie den Infinitiv mit zu.",
+   "instruction_en": "zu + infinitive.",
+   "items": [
+    {
+     "q": "Ich hatte keine Lust mehr, in Brüssel ___. (leben)",
+     "answers": [
+      "zu leben"
+     ],
+     "explain": "keine Lust haben + zu."
+    },
+    {
+     "q": "Es ist schwierig, einen Freundeskreis ___. (aufbauen)",
+     "answers": [
+      "aufzubauen"
+     ],
+     "explain": "trennbar: auf-zu-bauen."
+    },
+    {
+     "q": "Ich könnte mir vorstellen, hier ___. (bleiben)",
+     "answers": [
+      "zu bleiben"
+     ],
+     "explain": "zu bleiben."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze bauen",
+   "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.",
+   "instruction_en": "Put the words in order.",
+   "items": [
+    {
+     "words": [
+      "nach Berlin",
+      "gezogen?",
+      "Warum",
+      "bist du"
+     ],
+     "answer": "Warum bist du nach Berlin gezogen?",
+     "alt": []
+    },
+    {
+     "words": [
+      "gewöhnt",
+      "Irgendwann",
+      "sich dran.",
+      "man"
+     ],
+     "answer": "Irgendwann gewöhnt man sich dran.",
+     "alt": []
+    },
+    {
+     "words": [
+      "in Berlin.",
+      "Ich bin",
+      "geboren",
+      "hier"
+     ],
+     "answer": "Ich bin hier in Berlin geboren.",
+     "alt": []
+    },
+    {
+     "words": [
+      "viel los.",
+      "In Berlin",
+      "immer",
+      "ist"
+     ],
+     "answer": "In Berlin ist immer viel los.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Was bedeutet das?",
+   "instruction_de": "Wählen Sie die richtige Bedeutung.",
+   "instruction_en": "Choose the meaning.",
+   "items": [
+    {
+     "q": "„eine Stadt, die sich nicht auf einen Nenner bringen lässt“",
+     "options": [
+      "Man kann sie nicht einfach beschreiben.",
+      "Sie ist sehr klein.",
+      "Sie hat keine Regeln."
+     ],
+     "answer": 0,
+     "explain": "zu vielfältig für eine Formel.",
+     "t": 213
+    },
+    {
+     "q": "„Ich bin beruflich gebunden.“",
+     "options": [
+      "Mein Job hält mich an einem Ort.",
+      "Ich habe keinen Job.",
+      "Ich arbeite zu viel."
+     ],
+     "answer": 0,
+     "explain": "durch den Job festgelegt.",
+     "t": 175
+    },
+    {
+     "q": "„Man weiß Berlin wieder zu schätzen.“",
+     "options": [
+      "Man mag Berlin wieder.",
+      "Man weiß, wie teuer Berlin ist.",
+      "Man verlässt Berlin."
+     ],
+     "answer": 0,
+     "explain": "zu schätzen wissen = wertschätzen.",
+     "t": 298
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Meine Stadt",
+   "instruction_de": "Schreiben Sie 60–80 Wörter: Wo wohnen Sie und warum? Was gefällt Ihnen dort, was nicht? Könnten Sie sich vorstellen, Ihr ganzes Leben dort zu bleiben?",
+   "instruction_en": "Write about your city.",
+   "items": [
+    {
+     "q": "Warum ich hier wohne"
+    }
+   ],
+   "model": "Ich wohne seit drei Jahren in Wien. Ursprünglich bin ich des Studiums wegen hierhergezogen, und inzwischen arbeite ich hier. Mir gefällt, dass immer viel los ist: Es gibt Konzerte, Ausstellungen und schöne Cafés. Außerdem kommt man mit den Öffentlichen überall gut hin. Weniger gut finde ich die steigenden Mieten. Am Anfang war es schwierig, einen Freundeskreis aufzubauen. Ich könnte mir vorstellen, noch lange hier zu bleiben, aber vielleicht nicht mein ganzes Leben."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Interview: Fragen Sie eine Partnerin oder einen Partner, warum sie oder er in ihrer oder seiner Stadt wohnt, und berichten Sie. / Interview and report.",
+  "prep": [
+   "Warum dort?",
+   "Was gefällt?",
+   "Was fehlt?",
+   "Zukunft?"
+  ],
+  "starters": [
+   "Warum bist du nach … gezogen?",
+   "Der Arbeit wegen.",
+   "Was gefällt dir besonders an …?",
+   "Könntest du dir vorstellen, …?",
+   "Was vermisst du?"
+  ],
+  "checklist": [
+   "I asked about reasons.",
+   "I used wegen + genitive.",
+   "I used könnte.",
+   "I used a zu-infinitive."
+  ],
+  "duration": "4 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "„Der Arbeit wegen“ = ?",
+    "a": "wegen der Arbeit"
+   },
+   {
+    "q": "„Es ist viel los“ bedeutet …?",
+    "a": "Es passiert viel."
+   },
+   {
+    "q": "Ein anderes Wort für „Bürgersteig“?",
+    "a": "der Gehweg"
+   },
+   {
+    "q": "Was ist „bezahlbarer Wohnraum“?",
+    "a": "Wohnungen, die man sich leisten kann"
+   },
+   {
+    "q": "Könnt___ du dir vorstellen …?",
+    "a": "Könntest"
+   },
+   {
+    "q": "Was ist am Anfang in Berlin oft schwierig?",
+    "a": "einen Freundeskreis aufzubauen"
+   }
+  ],
+  "can_do": [
+   "I can give reasons for moving.",
+   "I can describe a city.",
+   "I can use wegen + genitive.",
+   "I can talk about possibilities with könnte."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Warum wohnen Sie dort, wo Sie wohnen?",
+   "Was gefällt Ihnen an Ihrer Stadt besonders?",
+   "Was vermissen Sie?",
+   "Könnten Sie sich vorstellen, nach Berlin zu ziehen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Berlin – Zuzugsstadt",
+  "text": "Berlin has about 3.8 million inhabitants and is Germany's largest city. Since reunification in 1990 it has attracted people from all over Germany and the world: around a quarter of Berliners have a foreign passport, and many more have a migration background. Newcomers come for jobs (especially in start-ups and the creative industry), universities, culture and the famously tolerant atmosphere. The downside is a tight housing market: rents have risen sharply, and debates about gentrification, rent caps and affordable housing are central to Berlin politics."
+ }
+}
