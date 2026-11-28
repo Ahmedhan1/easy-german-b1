@@ -1,0 +1,1887 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 132,
+ "video_id": "qKmzWk8Ig4o",
+ "video_title": "Do Germans Argue With Their Parents? | Easy German 397",
+ "duration_s": 715,
+ "title_de": "Streit mit den Eltern",
+ "title_en": "Do Germans argue with their parents?",
+ "hook": "Tidying your room, coming home by ten, a pair of trousers under a dress – or communism: Berliners remember what they argued about with their parents, who won, and which little secrets their parents still don't know.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich kann über Konflikte in der Familie sprechen.",
+   "en": "I can talk about family conflicts."
+  },
+  {
+   "de": "Ich erzähle von Regeln in meiner Kindheit (durfte, musste).",
+   "en": "I talk about childhood rules."
+  },
+  {
+   "de": "Ich kann ausdrücken, wer sich durchgesetzt hat.",
+   "en": "I can say who got their way."
+  },
+  {
+   "de": "Ich verwende hätte … sollen.",
+   "en": "I use hätte … sollen."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "von der Kindheit erzählen",
+   "Konflikte beschreiben",
+   "Kompromisse finden"
+  ],
+  "wortschatz": [
+   "Konflikt",
+   "Geheimnisse",
+   "Regeln"
+  ],
+  "grammatik": [
+   "können, wollen und ihre Verneinung",
+   "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "Passiv (Vorgangspassiv)"
+  ],
+  "aussprache": [
+   "ü und u"
+  ],
+  "landeskunde": "Jugendschutz und Erziehung in Deutschland",
+  "film": "Do Germans Argue With Their Parents?"
+ },
+ "meet_episode": {
+  "intro": "Janusch – who argued with his parents about communism in Poland – asks Berliners what they argued about with their parents.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "host"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passers-by",
+    "role": "interviewees"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What did you argue about with your parents?",
+   "Which rules did you have as a child?",
+   "Did you have secrets from your parents?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What did Janusch argue about with his parents?",
+     "options": [
+      "Communism",
+      "School marks",
+      "Football"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What are classic topics?",
+     "options": [
+      "Tidying up and how long you can stay out",
+      "Politics only",
+      "Holidays"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do most conflicts end?",
+     "options": [
+      "With a compromise",
+      "Parents always win",
+      "Children always win"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "From what age did Person 5 argue a lot?",
+     "options": [
+      "12 or 13",
+      "6",
+      "20"
+     ],
+     "answer": 0,
+     "t": 116
+    },
+    {
+     "q": "What did Person 7 refuse to wear?",
+     "options": [
+      "Trousers under her dress",
+      "A hat",
+      "School uniform"
+     ],
+     "answer": 0,
+     "t": 137
+    },
+    {
+     "q": "How did Person 11 go to the disco anyway?",
+     "options": [
+      "She slept at a friend's",
+      "She asked her teacher",
+      "She went with her mother"
+     ],
+     "answer": 0,
+     "t": 202
+    },
+    {
+     "q": "What was Person 21's cinema trick?",
+     "options": [
+      "Asking both parents for half the ticket",
+      "Buying fake tickets",
+      "Going for free"
+     ],
+     "answer": 0,
+     "t": 415
+    },
+    {
+     "q": "What does Person 29 call her old secrets?",
+     "options": [
+      "Diplomacy",
+      "Lies",
+      "Mistakes"
+     ],
+     "answer": 0,
+     "t": 643
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, worüber hast du dich eigentlich früher mit deinen Eltern gestritten?"
+  },
+  {
+   "id": "s002",
+   "t": 5,
+   "speaker": "Janusch",
+   "text": "Über alles Mögliche, zum Beispiel über Kommunismus. Es war so typisch, weil ich als Kind schon gesehen habe, dass irgendwas nicht stimmt. Meine Eltern wollten es mir aber nicht so direkt sagen. Das war zu gefährlich. Und so kam es zu stundenlangen Diskussionen und Streitereien.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s003",
+   "t": 25,
+   "speaker": "Cari",
+   "text": "Das finde ich sehr spannend. Wir fragen heute die Leute hier auf der Straße in Berlin, worüber sie mit ihren Eltern gestritten haben oder vielleicht auch noch streiten. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 40,
+   "speaker": "Janusch",
+   "text": "Hast du dich mit deinen Eltern in deiner Kindheit gestritten?"
+  },
+  {
+   "id": "s005",
+   "t": 48,
+   "speaker": "Person 1",
+   "text": "Ja."
+  },
+  {
+   "id": "s006",
+   "t": 48,
+   "speaker": "Janusch",
+   "text": "Und was war das Thema, oder worum ging es da?"
+  },
+  {
+   "id": "s007",
+   "t": 55,
+   "speaker": "Person 1",
+   "text": "Wahrscheinlich Zimmer aufräumen, saubermachen. Die klassischen Themen, die man jetzt als Eltern kennt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s008",
+   "t": 62,
+   "speaker": "Person 2",
+   "text": "Auf jeden Fall sehr viel habe ich mich mit meinen Eltern gestritten, über die klassischen Themen: Wie lange darf man raus? Darf man über Nacht wegbleiben, oder wie lange darf man auf der Party bleiben? Das waren regelmäßig Konflikte."
+  },
+  {
+   "id": "s009",
+   "t": 76,
+   "speaker": "Person 3",
+   "text": "Ja, ich habe mich in der Kindheit oft mit meinen Eltern gestritten, aber das ist auch voll normal. Aber wir haben uns immer wieder vertragen."
+  },
+  {
+   "id": "s010",
+   "t": 85,
+   "speaker": "Person 4",
+   "text": "Da muss man sich getraut haben. Ich komme aus der Generation 55. Ich bin 61. Ich habe mich nicht so getraut. Also, ich habe natürlich nicht das gemacht, was meine Eltern gesagt haben, aber gestritten habe ich mich nicht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s011",
+   "t": 116,
+   "speaker": "Person 5",
+   "text": "Auf jeden Fall sehr viel. Ich würde sagen, ab der Pubertät. Als ich 12, 13 Jahre alt war, ging es los, und das blieb dann auch schwierig, bis ich 17 war."
+  },
+  {
+   "id": "s012",
+   "t": 127,
+   "speaker": "Person 6",
+   "text": "Ich habe mich überhaupt nicht mit meinen Eltern gestritten. Das war eigentlich alles in Ordnung. Es gab keine großen … Ich war, glaube ich, ein kleiner Streber.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s013",
+   "t": 137,
+   "speaker": "Person 7",
+   "text": "Ich habe mit meinen Eltern gestritten über meine Anziehsachen. Also, ich hatte immer Kleider an, und ich fand Kleider toll, aber meine Mutter wollte, dass ich so eine Hose unterm Kleid anziehe, damit das Kleid irgendwie besser fällt, oder keine Ahnung. Und ich habe mich immer geweigert. Ich habe gesagt: Nein, ich werde diese Hose nicht anziehen! Und jeden Sonntag gab es große Diskussionen, und ich habe geweint, und meine Mutter war genervt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s014",
+   "t": 168,
+   "speaker": "Person 7",
+   "text": "Aber na ja, als ich kleiner war, hat meine Mama gewonnen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s015",
+   "t": 174,
+   "speaker": "Janusch",
+   "text": "Und streitest du manchmal mit deiner Mutter?",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s016",
+   "t": 177,
+   "speaker": "Person 8",
+   "text": "Also ganz, ganz selten."
+  },
+  {
+   "id": "s017",
+   "t": 180,
+   "speaker": "Janusch",
+   "text": "Und worum geht es dann?"
+  },
+  {
+   "id": "s018",
+   "t": 185,
+   "speaker": "Person 8",
+   "text": "Süßigkeiten."
+  },
+  {
+   "id": "s019",
+   "t": 186,
+   "speaker": "Person 9",
+   "text": "Ich hätte zu Hause bleiben sollen, lernen oder Klavier üben, und ich wollte lieber zu meinen Freunden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s020",
+   "t": 193,
+   "speaker": "Person 10",
+   "text": "Als Kind muss man das Zimmer aufräumen, und ich wollte nicht, hatte keine Lust. Oder ich wollte nicht zum Zahnarzt. Ganz schlimm!",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s021",
+   "t": 202,
+   "speaker": "Person 11",
+   "text": "Ich wollte zum Beispiel mit meinen Freunden zusammen in die Disco gehen. Ich war irgendwie 15 oder so, und meine Mutter hat zu mir gesagt: Ja, wenn du 16 bist. Und dann bin ich 16 geworden, und dann wollte ich das machen, und dann durfte ich es trotzdem noch nicht. Das fand ich natürlich total blöd. Und mit meinem Papa habe ich dann immer so heimliche Verträge gemacht. Dann habe ich halt bei einer Freundin geschlafen und habe es trotzdem gemacht.",
+   "flag": "unclear",
+   "note": "A vulgar word is softened to 'blöd'"
+  },
+  {
+   "id": "s022",
+   "t": 230,
+   "speaker": "Person 12",
+   "text": "Aber ich glaube, so normal: Ich wollte sehr gerne viel alleine bestimmen und eigenständig sein, und meiner Mutter nicht erzählen, was ich mache, ihr nicht mehr erzählen, was ich denke, und ihr nicht erzählen, wo ich hingehe. Und das wollte sie natürlich nicht. Sie wollte natürlich weiterhin alles wissen über mein Leben, und das war eigentlich das Hauptproblem.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s023",
+   "t": 249,
+   "speaker": "Janusch",
+   "text": "Und wer hat gewonnen?"
+  },
+  {
+   "id": "s024",
+   "t": 251,
+   "speaker": "Person 12",
+   "text": "Das Problem ist im Kern immer noch da. Sie möchte immer noch mehr über mich wissen, als ich ihr erzählen will."
+  },
+  {
+   "id": "s025",
+   "t": 259,
+   "speaker": "Person 13",
+   "text": "Ich würde sagen, keiner hat gewonnen. Wir haben uns unentschieden die Hand gereicht, irgendwann.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s026",
+   "t": 263,
+   "speaker": "Person 14",
+   "text": "Ich glaube, es war immer so ein Kompromiss am Ende. Beide sind so einen Schritt aufeinander zugegangen."
+  },
+  {
+   "id": "s027",
+   "t": 269,
+   "speaker": "Person 11",
+   "text": "Im ersten Schritt haben meine Eltern gewonnen. Im zweiten Schritt, als ich die Sache dann heimlich gemacht habe, habe immer ich gewonnen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s028",
+   "t": 281,
+   "speaker": "Person 15",
+   "text": "Ich hatte einen Dickkopf. Ich habe schon ab und zu meinen Kopf durchgesetzt und es geschafft."
+  },
+  {
+   "id": "s029",
+   "t": 292,
+   "speaker": "Person 16",
+   "text": "Ja, nach langem Hin und Her meistens meine Eltern. Aber es hat lange gedauert."
+  },
+  {
+   "id": "s030",
+   "t": 332,
+   "speaker": "Janusch",
+   "text": "Was haben dir deine Eltern verboten?"
+  },
+  {
+   "id": "s031",
+   "t": 336,
+   "speaker": "Person 17",
+   "text": "Zum Beispiel, als ich 14, 15 war, durfte ich halt nur, wie es das Gesetz vorschreibt, bis 10 Uhr draußen bleiben, und ab 10 Uhr musste ich halt nach Hause. Fand ich halt blöd damals, weil es immer Freunde gab, die noch länger draußen bleiben durften.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s032",
+   "t": 354,
+   "speaker": "Person 18",
+   "text": "Nicht so viel verboten. Sie haben vieles gar nicht gewusst, was wir gemacht haben.",
+   "flag": "unclear",
+   "note": "The rest of the answer (drugs, alcohol) is omitted"
+  },
+  {
+   "id": "s033",
+   "t": 374,
+   "speaker": "Person 19",
+   "text": "Lange wach bleiben, zu lange fernsehen gucken, wahrscheinlich Videospiele, nur in Maßen. Süßigkeiten, zu viele Süßigkeiten essen oder so.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s034",
+   "t": 395,
+   "speaker": "Person 20",
+   "text": "Ja, ich glaube, in der Pubertät habe ich meine Eltern öfter mal angelogen, um zum Beispiel … Irgendwann habe ich dann gesagt, dass ich ins Kino gehe, und der letzte Bus kommt dann um halb elf, und dann durfte ich halt ein bisschen länger als zehn draußen bleiben. Und ich war aber ganz oft im Kino.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s035",
+   "t": 415,
+   "speaker": "Person 21",
+   "text": "Jeder hat so seine kleinen Tricks. Ich kann mich daran erinnern, dass ich zum Beispiel ins Kino gehen wollte, und dann bin ich zu meiner Mama gegangen und habe gesagt: Hey, gibst du mir die Hälfte fürs Kino dazu? Und sie hat es gemacht. Und dann bin ich zu meinem Papa gegangen und habe gefragt: Gibst du mir die Hälfte fürs Kino dazu? Und er hat es auch gemacht. Und dann hatte ich sozusagen das neben meinem Taschengeld zur Verfügung. Und irgendwann ist es mal rausgeflogen. Und danach hat es nicht mehr funktioniert.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s036",
+   "t": 450,
+   "speaker": "Person 22",
+   "text": "Bestimmt schon mal. Aber das war zu ihrer und meiner eigenen Sicherheit, damit der Familien- und Hausfrieden gewahrt bleibt.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s037",
+   "t": 461,
+   "speaker": "Janusch",
+   "text": "Das heißt, du hast lieber auf dem Umweg der Lüge Streitigkeiten vermieden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s038",
+   "t": 472,
+   "speaker": "Person 23",
+   "text": "Gestritten habe ich mit den Kumpels. Aber wenn es um die Eltern ging, da gab es ganz klar Priorität. Das sind die Eltern. Die sagen was, und das wird dann gemacht.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s039",
+   "t": 486,
+   "speaker": "Person 24",
+   "text": "Gerade in diesen Tagen habe ich oft mit meinen Brüdern darüber gesprochen, was für Geschichten es gab, worüber wir mit den Eltern nicht gesprochen haben. Zum Beispiel hat mein Bruder meinem Vater eine Uhr weggenommen. Und mein Vater hat gesagt: Du hast doch meine Uhr! Und er hat immer gesagt: Nee, die habe ich auf der Straße gefunden. Mein Vater wusste sehr genau, dass das seine Uhr ist, aber er hat nie gesagt: Nee, das stimmt nicht, das ist eigentlich meine.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s040",
+   "t": 516,
+   "speaker": "Janusch",
+   "text": "Und merken Sie manchmal, dass Sie von Ihren Kindern angelogen werden?"
+  },
+  {
+   "id": "s041",
+   "t": 524,
+   "speaker": "Person 25",
+   "text": "Ja, also das gab es schon auch, ja. Und es ist dann aber auch witzig, damit umzugehen. Da gibt es dann Geschichten, ob man den Fahrradhelm aufgehabt hat oder nicht, und ich weiß genau, wie es war. Und das löste sich bisher immer gut auf.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s042",
+   "t": 552,
+   "speaker": "Janusch",
+   "text": "Gibt es etwas, was du vor deinen Eltern immer noch verheimlichst?"
+  },
+  {
+   "id": "s043",
+   "t": 558,
+   "speaker": "Person 26",
+   "text": "Nein, nein, es gibt nichts, was ich vor meinen Eltern verheimlicht habe. Ich wohne nicht mehr zu Hause, und seitdem können wir auch über alles reden.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s044",
+   "t": 567,
+   "speaker": "Person 21",
+   "text": "Das mit dem Kino habe ich bis heute erzählt, als sie irgendwann noch einmal danach gefragt haben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s045",
+   "t": 576,
+   "speaker": "Person 27",
+   "text": "Ich glaube schon, dass es noch Sachen gibt, die ich nicht erzählt habe. Dass ich irgendwann mal bei einer Freundin, die meine Eltern nicht so mochten, geschlafen habe, und dann habe ich einfach gesagt, ich habe bei der anderen Freundin geschlafen. Manchmal kam das raus, weil die irgendwie angerufen haben oder so. Aber in den meisten Fällen ist es gut gegangen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s046",
+   "t": 615,
+   "speaker": "Janusch",
+   "text": "Gibt es Sachen, die du deinen Eltern damals verheimlicht hast und die sie immer noch nicht wissen dürfen?"
+  },
+  {
+   "id": "s047",
+   "t": 625,
+   "speaker": "Person 28",
+   "text": "Bestimmt. Manche Sachen. Man muss auch kleine Geheimnisse haben. Die werde ich jetzt aber auch hier nicht verraten.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s048",
+   "t": 643,
+   "speaker": "Person 29",
+   "text": "Das waren damals noch keine Lügen. Das war damals vielleicht Verschweigen der Wahrheit. Also keine Lügen. Diplomatie.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s049",
+   "t": 666,
+   "speaker": "Cari",
+   "text": "Jetzt wollen wir mal von euch wissen: Worüber habt ihr euch denn mit euren Eltern gestritten, als ihr klein wart, oder vielleicht streitet ihr noch? Ein sensibles Thema, aber auch interessant zu sehen, worüber man sich in unterschiedlichen Kulturen streitet. Schreibt uns mal einen Kommentar hier unten auf Deutsch. Das ist eine gute Übung.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 300,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:00–05:30) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 683,
+   "asr": "Membership plug",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (11:23–11:55) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews by Janusch in Berlin; captions partly garbled. Unclear passages reconstructed only where clear.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "jannis",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 9,
+   "asr": "kommunismus nutzen",
+   "edited": "Kommunismus",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 91,
+   "asr": "ich habe mich irgendwo her wo kommst du her aus polen … scheiß kind … anständigkeit",
+   "edited": "(omitted)",
+   "reason": "Unclear; vulgar word omitted",
+   "confidence": "low"
+  },
+  {
+   "t": 162,
+   "asr": "betonen damit meine mutter sagen sondern ich mir bei der ich alt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 170,
+   "asr": "deiner wirbel",
+   "edited": "deiner Mutter",
+   "reason": "ASR",
+   "confidence": "low"
+  },
+  {
+   "t": 211,
+   "asr": "total scheiße",
+   "edited": "total blöd",
+   "reason": "Vulgar word softened (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 253,
+   "asr": "keine hat geworden",
+   "edited": "keiner hat gewonnen",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 357,
+   "asr": "drogen … alkohol haben sie selber gezogen",
+   "edited": "(omitted)",
+   "reason": "Drug/alcohol reference omitted (content policy)",
+   "confidence": "high"
+  },
+  {
+   "t": 384,
+   "asr": "hat schon einige anmeldungen wenn dann nur in ganz kleinen sachen",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 432,
+   "asr": "kevin gemacht sind das schon … gemäss gesagt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 454,
+   "asr": "gewährt",
+   "edited": "gewahrt",
+   "reason": "Grammar",
+   "confidence": "medium"
+  },
+  {
+   "t": 461,
+   "asr": "georgen",
+   "edited": "(omitted)",
+   "reason": "ASR noise",
+   "confidence": "low"
+  },
+  {
+   "t": 477,
+   "asr": "oder ich hab's vergessen aber nicht das habe ich für mieten hier bestimmt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 502,
+   "asr": "in brühl",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 593,
+   "asr": "also ich rede viel am früher … aber ein von beiden habe ich selber erzählt",
+   "edited": "(omitted)",
+   "reason": "Unclear",
+   "confidence": "low"
+  },
+  {
+   "t": 650,
+   "asr": "ich könnte jetzt in die politik gehen … gesundheitsminister … lügen können",
+   "edited": "(omitted)",
+   "reason": "Joke about a public figure, unclear",
+   "confidence": "low"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich streiten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to argue, to quarrel",
+   "level": "core",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "worüber hast du dich eigentlich früher mit deinen Eltern gestritten?",
+    "t": 0
+   },
+   "example_new": "Die Kinder streiten sich oft.",
+   "forms": "streitet sich – stritt sich – hat sich gestritten",
+   "note": "der Streit"
+  },
+  {
+   "id": "v02",
+   "de": "Streiterei",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Streitereien",
+   "en": "squabble",
+   "level": "core",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "Und so kam es zu stundenlangen Diskussionen und Streitereien.",
+    "t": 5
+   },
+   "example_new": "Ständige Streitereien nerven."
+  },
+  {
+   "id": "v03",
+   "de": "aufräumen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to tidy up",
+   "level": "core",
+   "group": "Haushalt",
+   "example_video": {
+    "text": "Wahrscheinlich Zimmer aufräumen, saubermachen.",
+    "t": 55
+   },
+   "example_new": "Räum bitte dein Zimmer auf!",
+   "forms": "räumt auf – hat aufgeräumt"
+  },
+  {
+   "id": "v04",
+   "de": "wegbleiben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to stay away/out",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Darf man über Nacht wegbleiben",
+    "t": 62
+   },
+   "example_new": "Wie lange darfst du wegbleiben?",
+   "forms": "bleibt weg – ist weggeblieben"
+  },
+  {
+   "id": "v05",
+   "de": "sich vertragen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to make up, to get on",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Aber wir haben uns immer wieder vertragen.",
+    "t": 76
+   },
+   "example_new": "Vertragt euch wieder!",
+   "forms": "verträgt sich – hat sich vertragen"
+  },
+  {
+   "id": "v06",
+   "de": "sich trauen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to dare",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Da muss man sich getraut haben.",
+    "t": 85
+   },
+   "example_new": "Ich traue mich nicht, ihn zu fragen.",
+   "forms": "traut sich – hat sich getraut"
+  },
+  {
+   "id": "v07",
+   "de": "Pubertät",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "puberty",
+   "level": "core",
+   "group": "Lebensphasen",
+   "example_video": {
+    "text": "ab der Pubertät",
+    "t": 116
+   },
+   "example_new": "In der Pubertät gibt es oft Streit."
+  },
+  {
+   "id": "v08",
+   "de": "Streber",
+   "pos": "Nomen, ugs.",
+   "article": "der",
+   "plural": "die Streber",
+   "en": "swot, nerd (at school)",
+   "level": "core",
+   "group": "Schule",
+   "example_video": {
+    "text": "Ich war, glaube ich, ein kleiner Streber.",
+    "t": 127
+   },
+   "example_new": "Er ist ein richtiger Streber."
+  },
+  {
+   "id": "v09",
+   "de": "Anziehsachen",
+   "pos": "Nomen, Plural",
+   "article": "die",
+   "plural": "die Anziehsachen",
+   "en": "clothes",
+   "level": "core",
+   "group": "Kleidung",
+   "example_video": {
+    "text": "über meine Anziehsachen",
+    "t": 137
+   },
+   "example_new": "Pack deine Anziehsachen ein!"
+  },
+  {
+   "id": "v10",
+   "de": "sich weigern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to refuse",
+   "level": "core",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "Und ich habe mich immer geweigert.",
+    "t": 137
+   },
+   "example_new": "Er weigert sich, das Zimmer aufzuräumen.",
+   "forms": "weigert sich – hat sich geweigert"
+  },
+  {
+   "id": "v11",
+   "de": "weinen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to cry",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "und ich habe geweint",
+    "t": 137
+   },
+   "example_new": "Das Baby weint.",
+   "forms": "weint – hat geweint"
+  },
+  {
+   "id": "v12",
+   "de": "heimlich",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "secret(ly)",
+   "level": "core",
+   "group": "Geheimnisse",
+   "example_video": {
+    "text": "Und mit meinem Papa habe ich dann immer so heimliche Verträge gemacht.",
+    "t": 202
+   },
+   "example_new": "Sie raucht heimlich."
+  },
+  {
+   "id": "v13",
+   "de": "eigenständig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "independent",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "und eigenständig sein",
+    "t": 230
+   },
+   "example_new": "Mit 18 wollte ich eigenständig sein."
+  },
+  {
+   "id": "v14",
+   "de": "Hauptproblem",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Hauptprobleme",
+   "en": "main problem",
+   "level": "core",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "und das war eigentlich das Hauptproblem",
+    "t": 230
+   },
+   "example_new": "Das Hauptproblem ist die Zeit."
+  },
+  {
+   "id": "v15",
+   "de": "im Kern",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "essentially, at its core",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "Das Problem ist im Kern immer noch da.",
+    "t": 251
+   },
+   "example_new": "Im Kern hast du recht."
+  },
+  {
+   "id": "v16",
+   "de": "aufeinander zugehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to meet halfway",
+   "level": "expression",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "Beide sind so einen Schritt aufeinander zugegangen.",
+    "t": 263
+   },
+   "example_new": "Nach dem Streit sind wir aufeinander zugegangen."
+  },
+  {
+   "id": "v17",
+   "de": "Dickkopf",
+   "pos": "Nomen, ugs.",
+   "article": "der",
+   "plural": "die Dickköpfe",
+   "en": "stubborn person",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Ich hatte einen Dickkopf.",
+    "t": 281
+   },
+   "example_new": "Unser Sohn ist ein Dickkopf."
+  },
+  {
+   "id": "v18",
+   "de": "seinen Kopf durchsetzen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to get one's way",
+   "level": "expression",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "Ich habe schon ab und zu meinen Kopf durchgesetzt",
+    "t": 281
+   },
+   "example_new": "Sie setzt immer ihren Kopf durch."
+  },
+  {
+   "id": "v19",
+   "de": "Hin und Her",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "back and forth",
+   "level": "expression",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "nach langem Hin und Her",
+    "t": 292
+   },
+   "example_new": "Nach langem Hin und Her haben wir entschieden."
+  },
+  {
+   "id": "v20",
+   "de": "verbieten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to forbid",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Was haben dir deine Eltern verboten?",
+    "t": 332
+   },
+   "example_new": "Rauchen ist hier verboten.",
+   "forms": "verbietet – verbot – hat verboten",
+   "note": "das Verbot"
+  },
+  {
+   "id": "v21",
+   "de": "vorschreiben",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to prescribe, to stipulate",
+   "level": "core",
+   "group": "Regeln",
+   "example_video": {
+    "text": "wie es das Gesetz vorschreibt",
+    "t": 336
+   },
+   "example_new": "Das Gesetz schreibt eine Pause vor.",
+   "forms": "schreibt vor – hat vorgeschrieben"
+  },
+  {
+   "id": "v22",
+   "de": "in Maßen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in moderation",
+   "level": "expression",
+   "group": "Regeln",
+   "example_video": {
+    "text": "Videospiele, nur in Maßen",
+    "t": 374
+   },
+   "example_new": "Schokolade ist in Maßen okay."
+  },
+  {
+   "id": "v23",
+   "de": "anlügen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to lie to",
+   "level": "core",
+   "group": "Geheimnisse",
+   "example_video": {
+    "text": "habe ich meine Eltern öfter mal angelogen",
+    "t": 395
+   },
+   "example_new": "Lüg mich nicht an!",
+   "forms": "lügt an – log an – hat angelogen"
+  },
+  {
+   "id": "v24",
+   "de": "Taschengeld",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "(kein Plural)",
+   "en": "pocket money",
+   "level": "core",
+   "group": "Familie",
+   "example_video": {
+    "text": "neben meinem Taschengeld",
+    "t": 415
+   },
+   "example_new": "Wie viel Taschengeld bekommst du?"
+  },
+  {
+   "id": "v25",
+   "de": "rausfliegen",
+   "pos": "Verb, trennbar, ugs.",
+   "article": null,
+   "plural": null,
+   "en": "to come out (be discovered)",
+   "level": "extra",
+   "group": "Geheimnisse",
+   "example_video": {
+    "text": "Und irgendwann ist es mal rausgeflogen.",
+    "t": 415
+   },
+   "example_new": "Der Trick ist schnell rausgeflogen.",
+   "note": "meist: rauskommen"
+  },
+  {
+   "id": "v26",
+   "de": "vermeiden",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to avoid",
+   "level": "core",
+   "group": "Konflikt",
+   "example_video": {
+    "text": "du hast lieber auf dem Umweg der Lüge Streitigkeiten vermieden",
+    "t": 461
+   },
+   "example_new": "Ich vermeide Streit.",
+   "forms": "vermeidet – hat vermieden"
+  },
+  {
+   "id": "v27",
+   "de": "verheimlichen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to keep secret",
+   "level": "core",
+   "group": "Geheimnisse",
+   "example_video": {
+    "text": "Gibt es etwas, was du vor deinen Eltern immer noch verheimlichst?",
+    "t": 552
+   },
+   "example_new": "Er verheimlicht etwas.",
+   "forms": "verheimlicht – hat verheimlicht"
+  },
+  {
+   "id": "v28",
+   "de": "verraten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to reveal, to give away",
+   "level": "core",
+   "group": "Geheimnisse",
+   "example_video": {
+    "text": "Die werde ich jetzt aber auch hier nicht verraten.",
+    "t": 625
+   },
+   "example_new": "Verrat es niemandem!",
+   "forms": "verrät – verriet – hat verraten"
+  }
+ ],
+ "vocab_map": {
+  "title": "Streit mit den Eltern",
+  "groups": [
+   {
+    "label": "Konflikt",
+    "items": [
+     "sich streiten",
+     "die Streiterei",
+     "sich weigern",
+     "das Hauptproblem",
+     "seinen Kopf durchsetzen",
+     "Hin und Her",
+     "vermeiden"
+    ]
+   },
+   {
+    "label": "Haushalt",
+    "items": [
+     "aufräumen"
+    ]
+   },
+   {
+    "label": "Regeln",
+    "items": [
+     "wegbleiben",
+     "verbieten",
+     "vorschreiben",
+     "in Maßen"
+    ]
+   },
+   {
+    "label": "Beziehungen",
+    "items": [
+     "sich vertragen",
+     "aufeinander zugehen"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "sich trauen",
+     "weinen"
+    ]
+   },
+   {
+    "label": "Lebensphasen",
+    "items": [
+     "die Pubertät"
+    ]
+   },
+   {
+    "label": "Schule",
+    "items": [
+     "der Streber"
+    ]
+   },
+   {
+    "label": "Kleidung",
+    "items": [
+     "die Anziehsachen"
+    ]
+   },
+   {
+    "label": "Geheimnisse",
+    "items": [
+     "heimlich",
+     "anlügen",
+     "rausfliegen",
+     "verheimlichen",
+     "verraten"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "eigenständig",
+     "der Dickkopf"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "im Kern"
+    ]
+   },
+   {
+    "label": "Familie",
+    "items": [
+     "das Taschengeld"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "title_de": "können, wollen und ihre Verneinung",
+   "title_en": "Childhood rules: durfte, musste, wollte",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 25)",
+   "explanation": "können expresses ability or possibility (I can juggle / I can sleep in tomorrow); wollen expresses a strong wish or plan (stronger than möchte). The modal verb is in position 2, the infinitive goes to the end. Negation: nicht usually goes before the infinitive or the part it negates (Ich kann nicht singen). Ich will nicht, dass … introduces a dass-clause when someone else should (not) do something. In questions and Konjunktiv II, würde + infinitive is often used for hypothetical situations. Modal verbs in the Präteritum for childhood rules: durfte, musste, wollte, konnte, sollte.",
+   "table": {
+    "head": [
+     "Person",
+     "können",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "kann",
+      "will"
+     ],
+     [
+      "du",
+      "kannst",
+      "willst"
+     ],
+     [
+      "er/sie/es",
+      "kann",
+      "will"
+     ],
+     [
+      "wir",
+      "können",
+      "wollen"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "wollt"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "wollen"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Als Kind durfte ich nicht lange fernsehen.",
+    "Ich musste immer um acht ins Bett.",
+    "Ich wollte länger draußen bleiben."
+   ],
+   "pitfall": "ich will and er will (no -t!): *er willt* is wrong. wollen sounds direct; in polite requests use möchte or würde gern: Ich möchte bitte einen Kaffee – not *Ich will einen Kaffee*.",
+   "quick_check": [
+    {
+     "q": "Er ___ gut malen. (können)",
+     "a": "kann"
+    },
+    {
+     "q": "___ du mit ins Kino kommen? (wollen)",
+     "a": "Willst"
+    },
+    {
+     "q": "Ich will nicht, ___ es regnet.",
+     "a": "dass"
+    }
+   ],
+   "id": "g1",
+   "examples_video": [
+    {
+     "text": "Darf man über Nacht wegbleiben",
+     "t": 62
+    },
+    {
+     "text": "und dann durfte ich es trotzdem noch nicht",
+     "t": 202
+    },
+    {
+     "text": "ab 10 Uhr musste ich halt nach Hause",
+     "t": 336
+    }
+   ]
+  },
+  {
+   "title_de": "Irreale Vergangenheit: Fast wäre ich gestolpert.",
+   "title_en": "Ich hätte … sollen",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 94)",
+   "explanation": "Konjunktiv II in the past describes something that almost happened or did not happen: Fast wäre ich gestolpert (I almost tripped – but didn't). Formed with wäre/hätte + Partizip II: Ich wäre fast hingefallen. Er hätte fast einen Unfall gehabt. In Janusz's story: Die hätten sich was dabei gedacht (= he assumed). Also with wenn: Wir wären nicht in Deutschland, wenn es nicht noch 5000 Sonderregeln gäbe (present unreal). hätte … sollen: something that was expected but not done.",
+   "table": {
+    "head": [
+     "Satz",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Fast wäre ich gestolpert.",
+      "I almost tripped (but didn't)."
+     ],
+     [
+      "Ich hätte das Schild fast übersehen.",
+      "I almost missed the sign."
+     ],
+     [
+      "Wir wären nicht in Deutschland, wenn …",
+      "It wouldn't be Germany if …"
+     ],
+     [
+      "Das wäre zu niedrig für mich.",
+      "That would be too low for me."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich hätte mein Zimmer aufräumen sollen.",
+    "Ich hätte nicht lügen sollen.",
+    "Du hättest mich fragen sollen."
+   ],
+   "pitfall": "fast + Konjunktiv II Vergangenheit = 'almost' (it didn't happen): Fast wäre ich … / Fast hätte ich …",
+   "quick_check": [
+    {
+     "q": "Fast ___ ich gestolpert. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Fast ___ ich das Schild übersehen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Wir ___ nicht in Deutschland, wenn … (sein)",
+     "a": "wären"
+    }
+   ],
+   "id": "g2",
+   "examples_video": [
+    {
+     "text": "Ich hätte zu Hause bleiben sollen",
+     "t": 186
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title_de": "Passiv (Vorgangspassiv)",
+   "title_en": "Passive with von",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 3)",
+   "explanation": "The passive puts the action in focus, not the person who does it. Form: werden + Partizip II (Präsens: wird organisiert; Präteritum: wurde eingeladen). In the Perfekt the passive uses sein + Partizip II + worden: wir sind nicht überwacht worden. If you want to name the person, use von + Dativ. Passive with von + Dativ: Ich werde von meinen Kindern angelogen.",
+   "table": {
+    "head": [
+     "Zeit",
+     "Aktiv",
+     "Passiv"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "Die Eltern organisieren viel.",
+      "Es wird viel organisiert."
+     ],
+     [
+      "Präteritum",
+      "Die Oma lud alle ein.",
+      "Alle wurden eingeladen."
+     ],
+     [
+      "Perfekt",
+      "Man hat uns nicht überwacht.",
+      "Wir sind nicht überwacht worden."
+     ],
+     [
+      "mit Agens",
+      "Die Mutter schickt Essen.",
+      "Essen wird von der Mutter geschickt."
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich wurde oft ermahnt.",
+    "Als Kind wurde ich nie bestraft.",
+    "Wurdest du von deinen Eltern kontrolliert?"
+   ],
+   "pitfall": "In the passive Perfekt it is worden, not geworden: Das Haus ist gebaut worden (not: *gebaut geworden*).",
+   "quick_check": [
+    {
+     "q": "Hier ___ viel gefeiert. (Präsens)",
+     "a": "wird"
+    },
+    {
+     "q": "Das Lied ___ 1841 geschrieben. (Präteritum)",
+     "a": "wurde"
+    },
+    {
+     "q": "Wir sind nicht gefragt ___.",
+     "a": "worden"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "dass Sie von Ihren Kindern angelogen werden",
+     "t": 516
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "ü und u",
+  "explanation": "ü is an i with rounded lips (Tür, Müll, über); u is made at the back of the mouth (Zug, Fuß). Don't replace ü with u or i.",
+  "items": [
+   {
+    "de": "müssen – musste",
+    "note": "ü – u"
+   },
+   {
+    "de": "dürfen – durfte",
+    "note": "ü – u"
+   },
+   {
+    "de": "Süßigkeiten",
+    "note": "long ü"
+   },
+   {
+    "de": "die Pubertät",
+    "note": "u – ä"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Wie lange darf ich?",
+   "context": "Eine Tochter und ihr Vater. / Daughter and father.",
+   "lines": [
+    {
+     "speaker": "Lena",
+     "text": "Papa, darf ich am Samstag auf die Party? Bis ein Uhr?"
+    },
+    {
+     "speaker": "Vater",
+     "text": "Bis ein Uhr? Du bist fünfzehn. Bis elf."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Alle anderen dürfen länger bleiben!"
+    },
+    {
+     "speaker": "Vater",
+     "text": "Okay, Kompromiss: Halb zwölf, und ich hole dich ab."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Na gut. Abgemacht."
+    }
+   ]
+  },
+  {
+   "title": "Erinnerungen",
+   "context": "Geschwister erzählen. / Siblings remember.",
+   "lines": [
+    {
+     "speaker": "Tom",
+     "text": "Weißt du noch, wie wir immer gestritten haben, wer abwaschen muss?"
+    },
+    {
+     "speaker": "Anna",
+     "text": "Klar! Und ich musste immer früher ins Bett als du."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Ich hätte dir öfter helfen sollen."
+    },
+    {
+     "speaker": "Anna",
+     "text": "Ach, wir haben uns ja immer wieder vertragen."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "sich streiten",
+     "to argue"
+    ],
+    [
+     "Streiterei",
+     "squabble"
+    ],
+    [
+     "aufräumen",
+     "to tidy up"
+    ],
+    [
+     "wegbleiben",
+     "to stay away/out"
+    ],
+    [
+     "sich vertragen",
+     "to make up"
+    ],
+    [
+     "sich trauen",
+     "to dare"
+    ],
+    [
+     "Pubertät",
+     "puberty"
+    ],
+    [
+     "Streber",
+     "swot"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „Anziehsachen“ in diesem Satz? „über meine Anziehsachen“",
+     "options": [
+      "to forbid",
+      "stubborn person",
+      "clothes"
+     ],
+     "answer": 2,
+     "explain": "clothes",
+     "t": 137
+    },
+    {
+     "q": "Was bedeutet „sich weigern“ in diesem Satz? „Und ich habe mich immer geweigert.“",
+     "options": [
+      "to refuse",
+      "to reveal, to give away",
+      "to meet halfway"
+     ],
+     "answer": 0,
+     "explain": "to refuse",
+     "t": 137
+    },
+    {
+     "q": "Was bedeutet „weinen“ in diesem Satz? „und ich habe geweint“",
+     "options": [
+      "to forbid",
+      "puberty",
+      "to cry"
+     ],
+     "answer": 2,
+     "explain": "to cry",
+     "t": 137
+    },
+    {
+     "q": "Was bedeutet „heimlich“ in diesem Satz? „Und mit meinem Papa habe ich dann immer so heimliche Verträge gemacht.“",
+     "options": [
+      "to dare",
+      "secret(ly)",
+      "essentially, at its core"
+     ],
+     "answer": 1,
+     "explain": "secret(ly)",
+     "t": 202
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Person 4 hat sich nicht getraut, mit den Eltern zu streiten.",
+     "answer": true,
+     "explain": "„… gestritten habe ich mich nicht.“",
+     "t": 85
+    },
+    {
+     "q": "Person 6 war ein kleiner Streber.",
+     "answer": true,
+     "explain": "„Ich war, glaube ich, ein kleiner Streber.“",
+     "t": 127
+    },
+    {
+     "q": "Person 17 durfte bis Mitternacht draußen bleiben.",
+     "answer": false,
+     "explain": "„… bis 10 Uhr draußen bleiben …“",
+     "t": 336
+    },
+    {
+     "q": "Person 26 verheimlicht ihren Eltern noch viel.",
+     "answer": false,
+     "explain": "„… es gibt nichts, was ich … verheimlicht habe.“",
+     "t": 558
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Und so kam es zu stundenlangen Diskussionen und ___.",
+     "answers": [
+      "Streitereien"
+     ],
+     "explain": "Streiterei – squabble",
+     "t": 5
+    },
+    {
+     "q": "Wahrscheinlich Zimmer ___, saubermachen.",
+     "answers": [
+      "aufräumen"
+     ],
+     "explain": "aufräumen – to tidy up",
+     "t": 55
+    },
+    {
+     "q": "Darf man über Nacht ___",
+     "answers": [
+      "wegbleiben"
+     ],
+     "explain": "wegbleiben – to stay away/out",
+     "t": 62
+    },
+    {
+     "q": "Aber wir haben uns immer wieder ___.",
+     "answers": [
+      "vertragen"
+     ],
+     "explain": "sich vertragen – to make up, to get on",
+     "t": 76
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "ab der ___",
+     "answers": [
+      "Pubertät"
+     ],
+     "explain": "Pubertät – puberty",
+     "t": 116
+    },
+    {
+     "q": "Ich war, glaube ich, ein kleiner ___.",
+     "answers": [
+      "Streber"
+     ],
+     "explain": "Streber – swot, nerd (at school)",
+     "t": 127
+    },
+    {
+     "q": "über meine ___",
+     "answers": [
+      "Anziehsachen"
+     ],
+     "explain": "Anziehsachen – clothes",
+     "t": 137
+    },
+    {
+     "q": "Und mit meinem Papa habe ich dann immer so ___ Verträge gemacht.",
+     "answers": [
+      "heimliche"
+     ],
+     "explain": "heimlich – secret(ly)",
+     "t": 202
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Pack deine ___ ein! (Anziehsachen)",
+     "answers": [
+      "Anziehsachen"
+     ],
+     "explain": "Anziehsachen – clothes"
+    },
+    {
+     "q": "Er ___ sich, das Zimmer aufzuräumen. (weigern)",
+     "answers": [
+      "weigert"
+     ],
+     "explain": "sich weigern – to refuse"
+    },
+    {
+     "q": "Das Baby ___. (weinen)",
+     "answers": [
+      "weint"
+     ],
+     "explain": "weinen – to cry"
+    },
+    {
+     "q": "Sie raucht ___. (heimlich)",
+     "answers": [
+      "heimlich"
+     ],
+     "explain": "heimlich – secret(ly)"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "keine Lügen.",
+      "Das waren",
+      "damals noch"
+     ],
+     "answer": "Das waren damals noch keine Lügen.",
+     "alt": []
+    },
+    {
+     "words": [
+      "viele Süßigkeiten",
+      "oder so.",
+      "Süßigkeiten, zu",
+      "essen"
+     ],
+     "answer": "Süßigkeiten, zu viele Süßigkeiten essen oder so.",
+     "alt": []
+    },
+    {
+     "words": [
+      "total blöd.",
+      "Das fand",
+      "ich natürlich"
+     ],
+     "answer": "Das fand ich natürlich total blöd.",
+     "alt": []
+    },
+    {
+     "words": [
+      "langem Hin",
+      "und Her meistens",
+      "meine Eltern.",
+      "Ja, nach"
+     ],
+     "answer": "Ja, nach langem Hin und Her meistens meine Eltern.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "___ es niemandem!",
+     "options": [
+      "in",
+      "Verrat",
+      "aufräumen"
+     ],
+     "answer": 1,
+     "explain": "verraten – to reveal, to give away"
+    },
+    {
+     "q": "Er ___ etwas.",
+     "options": [
+      "in",
+      "Hin",
+      "verheimlicht"
+     ],
+     "answer": 2,
+     "explain": "verheimlichen – to keep secret"
+    },
+    {
+     "q": "Ich ___ Streit.",
+     "options": [
+      "heimlich",
+      "Pubertät",
+      "vermeide"
+     ],
+     "answer": 2,
+     "explain": "vermeiden – to avoid"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Worüber haben Sie sich als Kind oder Jugendlicher mit Ihren Eltern gestritten? Was durften Sie nicht, was mussten Sie? Wer hat sich durchgesetzt? Schreiben Sie einen Kommentar (60–80 Wörter).",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Streit mit den Eltern"
+    }
+   ],
+   "model": "Als Jugendliche habe ich mich mit meinen Eltern vor allem über das Handy gestritten. Ich durfte es nur eine Stunde am Tag benutzen und musste es abends um neun in der Küche abgeben. Das fand ich total unfair, denn alle meine Freundinnen durften länger. Ich habe mich manchmal geweigert und es heimlich mit ins Zimmer genommen. Nach langem Hin und Her haben wir einen Kompromiss gefunden: zwei Stunden, aber nicht am Esstisch."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Erzählrunde: Erzählen Sie von einem Streit mit Ihren Eltern – worum ging es, was durften/mussten Sie, wie ging es aus?",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Als Kind durfte ich nicht …",
+   "Ich musste immer …",
+   "Wir haben uns oft über … gestritten.",
+   "Am Ende hat … gewonnen.",
+   "Ich hätte … sollen."
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to argue, to quarrel“ auf Deutsch?",
+    "a": "sich streiten"
+   },
+   {
+    "q": "Wie sagt man „squabble“ auf Deutsch?",
+    "a": "Streiterei"
+   },
+   {
+    "q": "Wie sagt man „to tidy up“ auf Deutsch?",
+    "a": "aufräumen"
+   },
+   {
+    "q": "Wie sagt man „to stay away/out“ auf Deutsch?",
+    "a": "wegbleiben"
+   },
+   {
+    "q": "Wie sagt man „to make up, to get on“ auf Deutsch?",
+    "a": "sich vertragen"
+   },
+   {
+    "q": "Wie sagt man „to dare“ auf Deutsch?",
+    "a": "sich trauen"
+   }
+  ],
+  "can_do": [
+   "I can talk about family conflicts.",
+   "I talk about childhood rules.",
+   "I can say who got their way.",
+   "I use hätte … sollen."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Worüber haben Sie mit Ihren Eltern gestritten?",
+   "Welche Regeln gab es bei Ihnen zu Hause?",
+   "Hatten Sie Geheimnisse vor Ihren Eltern?",
+   "Wie würden Sie es mit eigenen Kindern machen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Jugendschutz und Erziehung in Deutschland",
+  "text": "German youth protection law (Jugendschutzgesetz) sets clear limits: under-16s may only stay in pubs or discos until 22:00 without a parent, 16- and 17-year-olds until midnight – which is why several people in the video mention 'ten o'clock'. Parents can give written permission (the famous 'Muttizettel') for a trusted adult to accompany their teenager. Parenting in Germany has become much less authoritarian since the 1960s: today most families discuss and negotiate rules, and children have a legal right to a non-violent upbringing since 2000."
+ }
+}
