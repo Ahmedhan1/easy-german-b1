@@ -1,0 +1,1656 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 199,
+ "video_id": "hI5lVq7l9bE",
+ "video_title": "What Would You Tell Your Younger Self? | Easy German",
+ "duration_s": 870,
+ "title_de": "Rat an mein jüngeres Ich",
+ "title_en": "Advice to your younger self",
+ "hook": "If you met your younger self, what would you say? People in Berlin talk about intuition, courage, travel, enjoying the moment – how they have changed over the years and what they would ask their future self.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich gebe Ratschläge im Konjunktiv II.",
+   "en": "I give advice using Konjunktiv II."
+  },
+  {
+   "de": "Ich beschreibe, wie ich mich verändert habe.",
+   "en": "I describe how I have changed."
+  },
+  {
+   "de": "Ich spreche über verpasste Möglichkeiten.",
+   "en": "I talk about missed opportunities."
+  },
+  {
+   "de": "Ich verstehe Wörter über Persönlichkeit und Gefühle.",
+   "en": "I understand words about personality and feelings."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "raten",
+   "reflektieren",
+   "hypothetisch sprechen"
+  ],
+  "wortschatz": [
+   "Gefühle",
+   "Denken",
+   "Charakter"
+  ],
+  "grammatik": [
+   "Konjunktiv II: wäre, würde, könnte",
+   "Konjunktiv II der Vergangenheit"
+  ],
+  "aussprache": [
+   "Satzmelodie"
+  ],
+  "landeskunde": "Abitur und danach",
+  "film": "What Would You Tell Your Younger Self?"
+ },
+ "meet_episode": {
+  "intro": "Cari asks people in Berlin what they would tell their younger self, how they have changed and what they would ask their future self.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "interviewer"
+   },
+   {
+    "name": "Janusch",
+    "role": "Easy German"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "What would you tell yourself at 15?",
+   "How have you changed in the last ten years?",
+   "Would you like to know your future?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "What is Janusch's advice?",
+     "options": [
+      "Concentrate on what you're good at",
+      "Travel more",
+      "Save money"
+     ],
+     "answer": 0,
+     "t": 7
+    },
+    {
+     "q": "What should one man listen to?",
+     "options": [
+      "His intuition",
+      "His parents",
+      "His teachers"
+     ],
+     "answer": 0,
+     "t": 45
+    },
+    {
+     "q": "Why couldn't one woman travel?",
+     "options": [
+      "Because of Corona",
+      "No money",
+      "Fear of flying"
+     ],
+     "answer": 0,
+     "t": 129
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What advice does the pregnant woman give?",
+     "options": [
+      "Don't think so long, do it earlier",
+      "Wait longer",
+      "Travel first"
+     ],
+     "answer": 0,
+     "t": 256
+    },
+    {
+     "q": "What was the cameraman's dream?",
+     "options": [
+      "To stand behind the camera",
+      "To be an actor",
+      "To travel"
+     ],
+     "answer": 0,
+     "t": 279
+    },
+    {
+     "q": "How has the older man changed physically?",
+     "options": [
+      "Getting up hurts more",
+      "He runs faster",
+      "He sleeps less"
+     ],
+     "answer": 0,
+     "t": 566
+    },
+    {
+     "q": "What does the student do to earn pocket money?",
+     "options": [
+      "Cuts hair",
+      "Babysits",
+      "Works in a café"
+     ],
+     "answer": 0,
+     "t": 649
+    },
+    {
+     "q": "Why wouldn't one woman look into a crystal ball?",
+     "options": [
+      "Fear of disappointment",
+      "She doesn't believe in it",
+      "It's too expensive"
+     ],
+     "answer": 0,
+     "t": 774
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Janusch, wenn du heute deinem jüngeren Ich begegnen würdest, welchen Ratschlag würdest du ihm geben?"
+  },
+  {
+   "id": "s002",
+   "t": 7,
+   "speaker": "Janusch",
+   "text": "Ich würde sagen: Konzentriere dich. Konzentriere dich auf das, wo du denkst, dass du darin gut sein kannst, und geh den Weg ganz intensiv."
+  },
+  {
+   "id": "s003",
+   "t": 19,
+   "speaker": "Cari",
+   "text": "Das ist sehr schön. Genau diese Frage wollen wir jetzt den Leuten auf der Straße stellen. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 29,
+   "speaker": "Cari",
+   "text": "Stell dir vor, du kannst in der Zeit reisen. Du gehst 15 Jahre zurück und triffst dich selbst, dein jüngeres Ich. Worüber würdest du reden?"
+  },
+  {
+   "id": "s005",
+   "t": 45,
+   "speaker": "Passant/in",
+   "text": "Dass ich auf meine Intuition hören soll und sie nicht ignorieren soll. Ich habe mittlerweile mitgekriegt: Das ist meine Seele, die mir sehr leise den Weg zeigt. Ich kann entweder auf mein Herz hören und den leichten Weg finden, oder ich ignoriere das und gehe den langen, schwierigen Weg.",
+   "flag": "unclear",
+   "note": "Grammar smoothed"
+  },
+  {
+   "id": "s006",
+   "t": 69,
+   "speaker": "Cari",
+   "text": "Stell dir vor, du begegnest deinem jüngeren Ich. Worüber würdet ihr reden?"
+  },
+  {
+   "id": "s007",
+   "t": 74,
+   "speaker": "Passant/in",
+   "text": "Wahrscheinlich würden wir darüber reden, dass man sich immer viel vornimmt und alles eh anders kommt. Mit 15 kommt einem 30 wahnsinnig weit weg vor, und wahrscheinlich würde ich sagen: So viel ändert sich gar nicht."
+  },
+  {
+   "id": "s008",
+   "t": 92,
+   "speaker": "Passant/in",
+   "text": "Ich denke, ich würde mit mir selbst über meine berufliche und persönliche Zukunft sprechen. Vor genau 15 Jahren bin ich mit meinem Mann zusammengekommen, heute vor 15 Jahren. Und ich würde mir einfach empfehlen, dass ich offen sein soll für alles, was in der Zukunft kommt."
+  },
+  {
+   "id": "s009",
+   "t": 114,
+   "speaker": "Passant/in",
+   "text": "Wahrscheinlich würde mein jüngeres Ich mich auf eine Art bewundern oder sich freuen, mich zu sehen. Und ich würde mich auch freuen. Ich würde vielleicht versuchen, Tipps zu geben, was mein jüngeres Ich hätte besser machen können."
+  },
+  {
+   "id": "s010",
+   "t": 129,
+   "speaker": "Passant/in",
+   "text": "Ich würde meinem jüngeren Ich sagen: Sei genauso mutig, wie ich jetzt gewesen bin. Versuch, die Welt kennenzulernen, versuch, so viel wie möglich zu reisen, weil man nie weiß, was kommt. Ich wäre zum Beispiel gerne in verschiedene Länder gereist, was aber durch Corona dann nicht mehr möglich war. Das heißt, ich würde alles Geld, das ich habe, in Reisen investieren."
+  },
+  {
+   "id": "s011",
+   "t": 154,
+   "speaker": "Cari",
+   "text": "Stellen Sie sich vor, Sie begegnen Ihrem jüngeren Ich. Worüber würden Sie sprechen?"
+  },
+  {
+   "id": "s012",
+   "t": 160,
+   "speaker": "Passant/in",
+   "text": "Mit meinem jüngeren Ich würde ich über eine sehr, sehr schöne Zukunft sprechen, die das jüngere Ich noch vor sich hat. Und dass es das, was es sich vornimmt, nicht nur vornimmt, sondern dann auch tatsächlich durchführt."
+  },
+  {
+   "id": "s013",
+   "t": 176,
+   "speaker": "Passant/in",
+   "text": "Es kommt darauf an, wie jung natürlich: ob man mit einem fünfjährigen oder einem 18-jährigen Ich spricht. Dem 18-jährigen Ich würde ich raten, dass man das machen sollte, was man möchte, und nicht das, was andere erwarten. Und dass eigentlich alles gar nicht so ernst ist. Ich würde ihm schon ein paar Investment-Tipps geben.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s014",
+   "t": 203,
+   "speaker": "Passant/in",
+   "text": "Aber ansonsten würde ich ihm sagen: Mach mal! Fehler sind auch gut, um zu wachsen.",
+   "flag": "unclear",
+   "note": "Shortened"
+  },
+  {
+   "id": "s015",
+   "t": 214,
+   "speaker": "Cari",
+   "text": "Welchen Rat würdest du dir damals geben? Du bist jetzt ein bisschen älter und hast mehr Erfahrung."
+  },
+  {
+   "id": "s016",
+   "t": 227,
+   "speaker": "Passant/in",
+   "text": "Ich denke, ich würde mir sagen: Mach immer das, was du für richtig hältst und worauf du Lust hast. Es gibt nichts im Leben, was man nicht probieren sollte. Vertrau einfach dir und mach das, was dir Spaß macht.",
+   "flag": "unclear",
+   "note": "Grammar smoothed"
+  },
+  {
+   "id": "s017",
+   "t": 240,
+   "speaker": "Passant/in",
+   "text": "Ich würde dem jüngeren Ich raten, dem älteren Ich trotzdem zuzuhören, auch wenn es schwerfällt, und ihm auch zu glauben, was es sagt."
+  },
+  {
+   "id": "s018",
+   "t": 249,
+   "speaker": "Cari",
+   "text": "Ja, das ist ein guter Tipp. Der Ältere hat schon die Erfahrung."
+  },
+  {
+   "id": "s019",
+   "t": 256,
+   "speaker": "Passant/in",
+   "text": "Ich bin gerade schwanger und habe lange darüber nachgedacht. Ich würde meinem früheren Ich sagen: Denk nicht so lange nach, mach das früher. Es dauert länger, als man denkt."
+  },
+  {
+   "id": "s020",
+   "t": 268,
+   "speaker": "Cari",
+   "text": "Voll schön. Gratulation!"
+  },
+  {
+   "id": "s021",
+   "t": 271,
+   "speaker": "Passant/in",
+   "text": "Ich würde mir auf jeden Fall den Rat geben, einfach weiter mein Ding durchzuziehen und an meinen Traum zu glauben."
+  },
+  {
+   "id": "s022",
+   "t": 277,
+   "speaker": "Cari",
+   "text": "Und was war dein Traum?"
+  },
+  {
+   "id": "s023",
+   "t": 279,
+   "speaker": "Passant/in",
+   "text": "Mein Traum war, Kameramann zu werden und hinter der Kamera zu stehen."
+  },
+  {
+   "id": "s024",
+   "t": 283,
+   "speaker": "Cari",
+   "text": "Was würdet ihr eurem jüngeren Ich raten? Eine konkrete Sache."
+  },
+  {
+   "id": "s025",
+   "t": 294,
+   "speaker": "Passant/in",
+   "text": "Herauszufinden, was einen wirklich interessiert. Und nicht so viel darauf zu geben, was die ganzen Leute um einen herum machen, wollen und sagen, sondern eher ein bisschen in sich selbst hineinzuhören: Worauf hat man wirklich Lust? Womit verbringt man automatisch Zeit? Was fesselt einen?",
+   "flag": "unclear",
+   "note": "Slang softened"
+  },
+  {
+   "id": "s026",
+   "t": 315,
+   "speaker": "Passant/in",
+   "text": "Es klingt jetzt so kitschig, aber einfach die Zeit genießen. In jeder Zeit habe ich irgendwie Probleme gehabt, bei denen ich im Nachhinein dachte: Das waren doch gar keine richtigen Probleme. Deswegen einfach mehr die Zeit genießen und in gewisser Weise auch die Probleme genießen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s027",
+   "t": 334,
+   "speaker": "Cari",
+   "text": "Wow, das ist sehr weise."
+  },
+  {
+   "id": "s028",
+   "t": 341,
+   "speaker": "Passant/in",
+   "text": "Das Leben ist auch einfach manchmal anstrengend. Vielleicht würde ich sagen: Das Leben ist manchmal anstrengend, und das wird auch so bleiben, aber es ist trotzdem schön."
+  },
+  {
+   "id": "s029",
+   "t": 433,
+   "speaker": "Cari",
+   "text": "Was hat sich in dir in der Zeit zwischen 15 und jetzt verändert?"
+  },
+  {
+   "id": "s030",
+   "t": 440,
+   "speaker": "Passant/in",
+   "text": "Das ist eine schwierige Frage. Was hat sich nicht verändert? Irgendwie gleichzeitig nichts, aber auch alles. Ich versuche nach wie vor, mein Leben authentisch zu leben und ein ehrlicher Mensch zu sein, und ich glaube, dass mir das nach wie vor gut gelingt. Aber ich werde reicher an Erfahrungen, und die haben mein Handeln hoffentlich zum Guten bewegt."
+  },
+  {
+   "id": "s031",
+   "t": 471,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, ich bin in vielen Punkten ernster geworden, aber auch sicherer. Als kleines Kind hinterfragt man ja nicht so viel, aber mit 13, 14 war ich noch viel unsicherer. Ich mache mir weniger Gedanken darüber, was andere Leute von mir denken."
+  },
+  {
+   "id": "s032",
+   "t": 501,
+   "speaker": "Passant/in",
+   "text": "Ich bin mutiger geworden. Ich gehe eher ein Risiko ein, weil ich auf mich selbst höre, und ich bin davon überzeugt, dass ich mit schwierigen Situationen gut klarkomme."
+  },
+  {
+   "id": "s033",
+   "t": 517,
+   "speaker": "Passant/in",
+   "text": "Tausend Sachen. Das Leben passiert. Man lernt Menschen kennen, man lernt Sachen, und das verändert einen. Alles verändert einen. Man wird natürlich ein anderer Mensch."
+  },
+  {
+   "id": "s034",
+   "t": 533,
+   "speaker": "Passant/in",
+   "text": "Ich habe das Gefühl, ich verstehe die Welt ein bisschen besser als damals. Damals hat man sich in seiner kleinen Blase bewegt. Jetzt kann ich besser nachvollziehen, warum verschiedene Menschen so denken und ich vielleicht ein bisschen anders denke. Damals hat es sich eher angefühlt, als hätte ich noch Scheuklappen auf."
+  },
+  {
+   "id": "s035",
+   "t": 566,
+   "speaker": "Passant/in",
+   "text": "Erst mal eine ganze Menge. Das Aufstehen tut mehr weh und dauert länger. Beim Schuheanziehen brauche ich Hilfsmittel. Und die Einstellung zum Leben hat sich grundsätzlich etwas geändert: ein bisschen mehr Gelassenheit, und den Tag zu genießen, egal ob Montag oder Freitag ist."
+  },
+  {
+   "id": "s036",
+   "t": 590,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, ich bin einfach geduldiger geworden, obwohl mein Mann das, glaube ich, nicht bestätigen würde. Und milder in meinem Urteil. Ich war sonst immer sehr schwarz-weiß, und das hat sich doch geändert."
+  },
+  {
+   "id": "s037",
+   "t": 620,
+   "speaker": "Passant/in",
+   "text": "Ich kann von meinen eigenen Gedanken und Emotionen ein bisschen Abstand nehmen und sie beobachten und nicht alles so zu Herzen nehmen und persönlich nehmen.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s038",
+   "t": 637,
+   "speaker": "Cari",
+   "text": "Und jetzt reisen wir noch in die Zukunft. Stellt euch vor, ihr trefft euer zukünftiges Ich. Was würdet ihr fragen?"
+  },
+  {
+   "id": "s039",
+   "t": 649,
+   "speaker": "Passant/in",
+   "text": "Wir sind bald mit dem Abitur fertig, und dann ist die Frage: In welche Richtung geht's? Ich schneide jetzt seit zweieinhalb Jahren Haare, es macht echt Spaß, und ich verdiene mir mein Taschengeld dazu. Ich will auch erfolgreich werden. Ich würde fragen: Bin ich damit erfolgreich, oder habe ich einen ganz anderen Weg eingeschlagen?",
+   "flag": "unclear",
+   "note": "Shortened"
+  },
+  {
+   "id": "s040",
+   "t": 687,
+   "speaker": "Passant/in",
+   "text": "Bist du Künstlerin geworden?"
+  },
+  {
+   "id": "s041",
+   "t": 693,
+   "speaker": "Passant/in",
+   "text": "Ich würde fragen, wie es mit dem Kind gelaufen ist und wie die ersten Jahre gewesen sind. Und ich würde gucken, ob es vielleicht noch ein zweites Kind gibt oder nur eins."
+  },
+  {
+   "id": "s042",
+   "t": 708,
+   "speaker": "Passant/in",
+   "text": "Ich würde mein zukünftiges Ich fragen, ob ich glücklich geworden bin, weil es darum irgendwie viel im Leben geht. Ob das, wovon ich jetzt glaube, dass es wichtig ist, tatsächlich so wichtig war. Oder ob mein 60-jähriges Ich sagt: „Weißt du was? Mach dir da keinen Kopf drum, passt schon.“"
+  },
+  {
+   "id": "s043",
+   "t": 729,
+   "speaker": "Passant/in",
+   "text": "Ich würde mich mit meinem zukünftigen Ich darüber unterhalten, wie wichtig es ist, mit den Menschen, die mir am Herzen liegen, Zeit zu verbringen."
+  },
+  {
+   "id": "s044",
+   "t": 755,
+   "speaker": "Passant/in",
+   "text": "Wie geht's dir? Wen hast du so um dich herum? Mit welchen Leuten solltest du auf jeden Fall befreundet bleiben? Solche Fragen."
+  },
+  {
+   "id": "s045",
+   "t": 774,
+   "speaker": "Passant/in",
+   "text": "Da hätte ich ein wenig Angst, wie das zukünftige Ich aussieht. Ich würde auch in keine Glaskugel gucken wollen, weil ich glaube, die Neugier ist nicht ganz so stark wie eine mögliche Enttäuschung."
+  },
+  {
+   "id": "s046",
+   "t": 786,
+   "speaker": "Passant/in",
+   "text": "Ich weiß gar nicht, was ich fragen würde, aber ich würde mir wünschen, dass mein zukünftiges Ich zu mir sagt: „Entspann dich. Alles, was dich jetzt unter Druck setzt, wird irgendwie gut. Du kannst deine Eltern gut unterstützen.“",
+   "flag": "unclear",
+   "note": "Shortened"
+  },
+  {
+   "id": "s047",
+   "t": 819,
+   "speaker": "Passant/in",
+   "text": "Wir denken immer über die Vergangenheit nach oder darüber, was die Zukunft bringt, aber wir verlieren dabei, im Moment zu sein und ihn zu genießen. Das ist für mich momentan das Wichtigste.",
+   "flag": "unclear",
+   "note": "Grammar smoothed"
+  },
+  {
+   "id": "s048",
+   "t": 829,
+   "speaker": "Cari",
+   "text": "Das waren echt super viele schöne Antworten. Janusch, was würdest du denn dein zukünftiges Ich fragen?"
+  },
+  {
+   "id": "s049",
+   "t": 836,
+   "speaker": "Janusch",
+   "text": "Hast du gut gelebt? Hast du sinnvoll gelebt? Ich glaube an den Sinn im Leben. Allerdings glaube ich, dass wir ihn selbst erfinden müssen, und danach würde ich dann fragen."
+  },
+  {
+   "id": "s050",
+   "t": 848,
+   "speaker": "Cari",
+   "text": "Jetzt wollen wir es von euch wissen: Welchen Rat würdet ihr eurem jüngeren Ich geben? Schreibt es uns unten in die Kommentare."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 352,
+   "asr": "Membership offer",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (05:52–07:13) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 851,
+   "asr": "Membership plug and outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (14:11–14:30) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Street interviews in Berlin. Passers-by are not named. Learner grammar and repetitions smoothed where noted; English words, a cryptocurrency joke and the membership offer omitted.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "janus",
+   "edited": "Janusch",
+   "reason": "ASR (name)",
+   "confidence": "high"
+  },
+  {
+   "t": 45,
+   "asr": "zu meiner intuition zuhören",
+   "edited": "auf meine Intuition hören",
+   "reason": "Grammar smoothed",
+   "confidence": "high"
+  },
+  {
+   "t": 198,
+   "asr": "bitcoins",
+   "edited": "(omitted)",
+   "reason": "Investment brand omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 302,
+   "asr": "bock",
+   "edited": "Lust",
+   "reason": "Slang softened",
+   "confidence": "high"
+  },
+  {
+   "t": 319,
+   "asr": "dings",
+   "edited": "kitschig",
+   "reason": "Filler interpreted",
+   "confidence": "medium"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "Ich",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Ichs",
+   "en": "self, ego",
+   "level": "core",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "deinem jüngeren Ich begegnen würdest",
+    "t": 0
+   },
+   "example_new": "Mein jüngeres Ich war sehr schüchtern."
+  },
+  {
+   "id": "v02",
+   "de": "Ratschlag",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Ratschläge",
+   "en": "piece of advice",
+   "level": "core",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "welchen Ratschlag würdest du ihm geben",
+    "t": 0
+   },
+   "example_new": "Danke für den Ratschlag!"
+  },
+  {
+   "id": "v03",
+   "de": "Intuition",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Intuitionen",
+   "en": "intuition",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "dass ich auf meine Intuition hören soll",
+    "t": 45
+   },
+   "example_new": "Ich vertraue meiner Intuition."
+  },
+  {
+   "id": "v04",
+   "de": "mitkriegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to realise, to notice (coll.)",
+   "level": "core",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "Ich habe mittlerweile mitgekriegt",
+    "t": 45
+   },
+   "example_new": "Hast du das mitgekriegt?",
+   "forms": "kriegt mit – hat mitgekriegt"
+  },
+  {
+   "id": "v05",
+   "de": "vorkommen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to seem",
+   "level": "core",
+   "group": "Wahrnehmung",
+   "example_video": {
+    "text": "Mit 15 kommt einem 30 wahnsinnig weit weg vor",
+    "t": 74
+   },
+   "example_new": "Das kommt mir komisch vor.",
+   "forms": "kommt vor – ist vorgekommen"
+  },
+  {
+   "id": "v06",
+   "de": "bewundern",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to admire",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "mich auf eine Art bewundern",
+    "t": 114
+   },
+   "example_new": "Ich bewundere deinen Mut.",
+   "forms": "bewundert – hat bewundert"
+  },
+  {
+   "id": "v07",
+   "de": "mutig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "brave",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "Sei genauso mutig",
+    "t": 129
+   },
+   "example_new": "Das war sehr mutig von dir."
+  },
+  {
+   "id": "v08",
+   "de": "durchführen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to carry out",
+   "level": "core",
+   "group": "Planen",
+   "example_video": {
+    "text": "sondern dann auch tatsächlich durchführt",
+    "t": 160
+   },
+   "example_new": "Wir führen eine Umfrage durch.",
+   "forms": "führt durch – hat durchgeführt"
+  },
+  {
+   "id": "v09",
+   "de": "wachsen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to grow",
+   "level": "core",
+   "group": "Entwicklung",
+   "example_video": {
+    "text": "Fehler sind auch gut, um zu wachsen.",
+    "t": 203
+   },
+   "example_new": "Kinder wachsen so schnell.",
+   "forms": "wächst – ist gewachsen"
+  },
+  {
+   "id": "v10",
+   "de": "schwerfallen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to be difficult (for sb)",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "auch wenn es schwerfällt",
+    "t": 240
+   },
+   "example_new": "Das Aufstehen fällt mir schwer.",
+   "forms": "fällt schwer – ist schwergefallen"
+  },
+  {
+   "id": "v11",
+   "de": "sein Ding durchziehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to do one's own thing",
+   "level": "expression",
+   "group": "Persönlichkeit",
+   "example_video": {
+    "text": "einfach weiter mein Ding durchzuziehen",
+    "t": 271
+   },
+   "example_new": "Sie zieht ihr Ding durch."
+  },
+  {
+   "id": "v12",
+   "de": "fesseln",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to captivate",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "Was fesselt einen?",
+    "t": 294
+   },
+   "example_new": "Das Buch hat mich gefesselt.",
+   "forms": "fesselt – hat gefesselt"
+  },
+  {
+   "id": "v13",
+   "de": "im Nachhinein",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "in hindsight",
+   "level": "expression",
+   "group": "Zeit",
+   "example_video": {
+    "text": "bei denen ich im Nachhinein dachte",
+    "t": 315
+   },
+   "example_new": "Im Nachhinein war es eine gute Entscheidung."
+  },
+  {
+   "id": "v14",
+   "de": "weise",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "wise",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "das ist sehr weise",
+    "t": 334
+   },
+   "example_new": "Meine Oma ist eine weise Frau."
+  },
+  {
+   "id": "v15",
+   "de": "gelingen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to succeed",
+   "level": "core",
+   "group": "Erfolg",
+   "example_video": {
+    "text": "dass mir das nach wie vor gut gelingt",
+    "t": 440
+   },
+   "example_new": "Der Kuchen ist mir gut gelungen.",
+   "forms": "gelingt – ist gelungen"
+  },
+  {
+   "id": "v16",
+   "de": "hinterfragen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to question",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Als kleines Kind hinterfragt man ja nicht so viel",
+    "t": 471
+   },
+   "example_new": "Man sollte Nachrichten hinterfragen.",
+   "forms": "hinterfragt – hat hinterfragt"
+  },
+  {
+   "id": "v17",
+   "de": "ein Risiko eingehen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take a risk",
+   "level": "expression",
+   "group": "Entscheidungen",
+   "example_video": {
+    "text": "Ich gehe eher ein Risiko ein",
+    "t": 501
+   },
+   "example_new": "Ich gehe kein Risiko ein."
+  },
+  {
+   "id": "v18",
+   "de": "klarkommen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to cope",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "dass ich mit schwierigen Situationen gut klarkomme",
+    "t": 501
+   },
+   "example_new": "Ich komme gut mit ihm klar.",
+   "forms": "kommt klar – ist klargekommen"
+  },
+  {
+   "id": "v19",
+   "de": "nachvollziehen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to understand, to comprehend",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "Jetzt kann ich besser nachvollziehen",
+    "t": 533
+   },
+   "example_new": "Ich kann deine Entscheidung nachvollziehen.",
+   "forms": "vollzieht nach – hat nachvollzogen"
+  },
+  {
+   "id": "v20",
+   "de": "Scheuklappen",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Scheuklappen (Pl.)",
+   "en": "blinkers",
+   "level": "extra",
+   "group": "Denken",
+   "example_video": {
+    "text": "als hätte ich noch Scheuklappen auf",
+    "t": 533
+   },
+   "example_new": "Er hat Scheuklappen auf."
+  },
+  {
+   "id": "v21",
+   "de": "Gelassenheit",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "calmness, composure",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "ein bisschen mehr Gelassenheit",
+    "t": 566
+   },
+   "example_new": "Mit dem Alter kommt die Gelassenheit."
+  },
+  {
+   "id": "v22",
+   "de": "geduldig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "patient",
+   "level": "core",
+   "group": "Charakter",
+   "example_video": {
+    "text": "ich bin einfach geduldiger geworden",
+    "t": 590
+   },
+   "example_new": "Sei geduldig mit dir!"
+  },
+  {
+   "id": "v23",
+   "de": "Urteil",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Urteile",
+   "en": "judgement",
+   "level": "core",
+   "group": "Denken",
+   "example_video": {
+    "text": "milder in meinem Urteil",
+    "t": 590
+   },
+   "example_new": "Bilde dir dein eigenes Urteil."
+  },
+  {
+   "id": "v24",
+   "de": "einen Weg einschlagen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to take a path",
+   "level": "expression",
+   "group": "Entscheidungen",
+   "example_video": {
+    "text": "habe ich einen ganz anderen Weg eingeschlagen",
+    "t": 649
+   },
+   "example_new": "Sie hat einen neuen Weg eingeschlagen."
+  },
+  {
+   "id": "v25",
+   "de": "am Herzen liegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to be close to one's heart",
+   "level": "expression",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "mit den Menschen, die mir am Herzen liegen",
+    "t": 729
+   },
+   "example_new": "Meine Familie liegt mir am Herzen."
+  }
+ ],
+ "vocab_map": {
+  "title": "Rat an mein jüngeres Ich",
+  "groups": [
+   {
+    "label": "Persönlichkeit",
+    "items": [
+     "das Ich",
+     "sein Ding durchziehen"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "der Ratschlag"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Intuition",
+     "bewundern",
+     "schwerfallen",
+     "fesseln",
+     "die Gelassenheit",
+     "am Herzen liegen"
+    ]
+   },
+   {
+    "label": "Wahrnehmung",
+    "items": [
+     "mitkriegen",
+     "vorkommen"
+    ]
+   },
+   {
+    "label": "Charakter",
+    "items": [
+     "mutig",
+     "weise",
+     "geduldig"
+    ]
+   },
+   {
+    "label": "Planen",
+    "items": [
+     "durchführen"
+    ]
+   },
+   {
+    "label": "Entwicklung",
+    "items": [
+     "wachsen"
+    ]
+   },
+   {
+    "label": "Zeit",
+    "items": [
+     "im Nachhinein"
+    ]
+   },
+   {
+    "label": "Erfolg",
+    "items": [
+     "gelingen"
+    ]
+   },
+   {
+    "label": "Denken",
+    "items": [
+     "hinterfragen",
+     "nachvollziehen",
+     "die Scheuklappen",
+     "das Urteil"
+    ]
+   },
+   {
+    "label": "Entscheidungen",
+    "items": [
+     "ein Risiko eingehen",
+     "einen Weg einschlagen"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "klarkommen"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Was würdest du sagen?",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future. Hypothetical situations: würde + infinitive, wäre, hätte.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Wenn ich 18 wäre, würde ich mehr reisen.",
+    "Was würdest du anders machen?",
+    "Ich würde mir sagen: Hab keine Angst!"
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "wenn du heute deinem jüngeren Ich begegnen würdest, welchen Ratschlag würdest du ihm geben",
+     "t": 0
+    },
+    {
+     "text": "Worüber würden Sie sprechen?",
+     "t": 154
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title_de": "Konjunktiv II der Vergangenheit",
+   "title_en": "Ich wäre gerne gereist",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 6)",
+   "explanation": "To talk about something that did NOT happen in the past (regret, imagined alternatives), use the Konjunktiv II of the past: hätte or wäre + Partizip II. The choice between hätte and wäre follows the Perfekt (haben/sein). Very common: Wenn ich das gewusst hätte, … – Das hätte ich nicht gedacht. – Wie hättet ihr euren Tag verbracht?",
+   "table": {
+    "head": [
+     "Perfekt (real)",
+     "Konjunktiv II Vergangenheit (unreal)",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "Ich habe es gewusst.",
+      "Wenn ich es gewusst hätte, …",
+      "if I had known"
+     ],
+     [
+      "Ich habe das Ticket gekauft.",
+      "Dann hätte ich mir das Ticket gespart.",
+      "I would have saved"
+     ],
+     [
+      "Es ist teuer gewesen.",
+      "Privat wäre mir das zu teuer gewesen.",
+      "would have been"
+     ],
+     [
+      "Ihr habt den Tag verbracht.",
+      "Wie hättet ihr den Tag verbracht?",
+      "how would you have spent"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ich hätte früher Deutsch lernen sollen.",
+    "Wir wären gern länger geblieben.",
+    "Du hättest mich fragen können."
+   ],
+   "pitfall": "Movement verbs take wäre: Ich wäre gern mitgefahren (not: *hätte mitgefahren*). Don't use würde + Partizip in normal speech: Ich hätte es gemacht (not: *würde es gemacht haben*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich das gewusst ___, wäre ich gekommen.",
+     "a": "hätte"
+    },
+    {
+     "q": "Ich ___ gern länger geblieben. (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Das ___ ich nicht gedacht!",
+     "a": "hätte"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "was mein jüngeres Ich hätte besser machen können",
+     "t": 114
+    },
+    {
+     "text": "Ich wäre zum Beispiel gerne in verschiedene Länder gereist",
+     "t": 129
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Satzmelodie",
+  "explanation": "Statements and W-questions fall at the end ↘; yes/no questions rise ↗. Lists rise before each comma and fall at the end.",
+  "items": [
+   {
+    "de": "Was würdest du sagen?",
+    "note": "steigend-fallend"
+   },
+   {
+    "de": "Konzentriere dich!",
+    "note": "fallend, betont"
+   },
+   {
+    "de": "Bist du glücklich geworden?",
+    "note": "steigend am Ende"
+   },
+   {
+    "de": "Passt schon.",
+    "note": "fallend, beruhigend"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Zeitreise",
+   "context": "Unter Freunden. / Among friends.",
+   "lines": [
+    {
+     "speaker": "Ben",
+     "text": "Was würdest du deinem jüngeren Ich sagen?"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Ich würde sagen: Sei mutiger! Ich hätte früher ins Ausland gehen sollen."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Und was würdest du dein zukünftiges Ich fragen?"
+    },
+    {
+     "speaker": "Lisa",
+     "text": "Ob ich glücklich geworden bin."
+    }
+   ]
+  },
+  {
+   "title": "Veränderung",
+   "context": "Beim Kaffee. / Over coffee.",
+   "lines": [
+    {
+     "speaker": "Oma",
+     "text": "Mit den Jahren bin ich gelassener geworden."
+    },
+    {
+     "speaker": "Enkel",
+     "text": "Wirklich? Du warst früher streng?"
+    },
+    {
+     "speaker": "Oma",
+     "text": "Sehr! Ich war immer schwarz-weiß. Heute kann ich vieles besser nachvollziehen."
+    },
+    {
+     "speaker": "Enkel",
+     "text": "Das ist sehr weise."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "Ich",
+     "self"
+    ],
+    [
+     "Ratschlag",
+     "piece of advice"
+    ],
+    [
+     "Intuition",
+     "intuition"
+    ],
+    [
+     "mitkriegen",
+     "to realise"
+    ],
+    [
+     "vorkommen",
+     "to seem"
+    ],
+    [
+     "bewundern",
+     "to admire"
+    ],
+    [
+     "mutig",
+     "brave"
+    ],
+    [
+     "durchführen",
+     "to carry out"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „wachsen“ in diesem Satz? „Fehler sind auch gut, um zu wachsen.“",
+     "options": [
+      "to grow",
+      "to understand, to comprehend",
+      "intuition"
+     ],
+     "answer": 0,
+     "explain": "to grow",
+     "t": 203
+    },
+    {
+     "q": "Was bedeutet „schwerfallen“ in diesem Satz? „auch wenn es schwerfällt“",
+     "options": [
+      "to carry out",
+      "to be difficult (for sb)",
+      "calmness, composure"
+     ],
+     "answer": 1,
+     "explain": "to be difficult (for sb)",
+     "t": 240
+    },
+    {
+     "q": "Was bedeutet „sein Ding durchziehen“ in diesem Satz? „einfach weiter mein Ding durchzuziehen“",
+     "options": [
+      "to question",
+      "to take a path",
+      "to do one's own thing"
+     ],
+     "answer": 2,
+     "explain": "to do one's own thing",
+     "t": 271
+    },
+    {
+     "q": "Was bedeutet „fesseln“ in diesem Satz? „Was fesselt einen?“",
+     "options": [
+      "to carry out",
+      "patient",
+      "to captivate"
+     ],
+     "answer": 2,
+     "explain": "to captivate",
+     "t": 294
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Mit 15 kommt einem 30 sehr nah vor.",
+     "answer": false,
+     "explain": "„Mit 15 kommt einem 30 wahnsinnig weit weg vor …“",
+     "t": 74
+    },
+    {
+     "q": "Eine Frau ist vor 15 Jahren mit ihrem Mann zusammengekommen.",
+     "answer": true,
+     "explain": "„… heute vor 15 Jahren.“",
+     "t": 92
+    },
+    {
+     "q": "Eine Frau war früher sehr schwarz-weiß.",
+     "answer": true,
+     "explain": "„Ich war sonst immer sehr schwarz-weiß …“",
+     "t": 590
+    },
+    {
+     "q": "Janusch glaubt nicht an einen Sinn im Leben.",
+     "answer": false,
+     "explain": "„Ich glaube an den Sinn im Leben.“",
+     "t": 836
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "deinem jüngeren ___ begegnen würdest",
+     "answers": [
+      "Ich"
+     ],
+     "explain": "Ich – self, ego",
+     "t": 0
+    },
+    {
+     "q": "welchen ___ würdest du ihm geben",
+     "answers": [
+      "Ratschlag"
+     ],
+     "explain": "Ratschlag – piece of advice",
+     "t": 0
+    },
+    {
+     "q": "dass ich auf meine ___ hören soll",
+     "answers": [
+      "Intuition"
+     ],
+     "explain": "Intuition – intuition",
+     "t": 45
+    },
+    {
+     "q": "mich auf eine Art ___",
+     "answers": [
+      "bewundern"
+     ],
+     "explain": "bewundern – to admire",
+     "t": 114
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Sei genauso ___",
+     "answers": [
+      "mutig"
+     ],
+     "explain": "mutig – brave",
+     "t": 129
+    },
+    {
+     "q": "sondern dann auch tatsächlich ___",
+     "answers": [
+      "durchführt"
+     ],
+     "explain": "durchführen – to carry out",
+     "t": 160
+    },
+    {
+     "q": "Fehler sind auch gut, um zu ___.",
+     "answers": [
+      "wachsen"
+     ],
+     "explain": "wachsen – to grow",
+     "t": 203
+    },
+    {
+     "q": "Was ___ einen?",
+     "answers": [
+      "fesselt"
+     ],
+     "explain": "fesseln – to captivate",
+     "t": 294
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Kinder ___ so schnell. (wachsen)",
+     "answers": [
+      "wachsen"
+     ],
+     "explain": "wachsen – to grow"
+    },
+    {
+     "q": "Meine Oma ist eine ___ Frau. (weise)",
+     "answers": [
+      "weise"
+     ],
+     "explain": "weise – wise"
+    },
+    {
+     "q": "Man sollte Nachrichten ___. (hinterfragen)",
+     "answers": [
+      "hinterfragen"
+     ],
+     "explain": "hinterfragen – to question"
+    },
+    {
+     "q": "Ich kann deine Entscheidung ___. (nachvollziehen)",
+     "answers": [
+      "nachvollziehen"
+     ],
+     "explain": "nachvollziehen – to understand, to comprehend"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "zukünftiges Ich.",
+      "trefft euer",
+      "Stellt euch",
+      "vor, ihr"
+     ],
+     "answer": "Stellt euch vor, ihr trefft euer zukünftiges Ich.",
+     "alt": []
+    },
+    {
+     "words": [
+      "eine",
+      "ganze Menge.",
+      "Erst mal"
+     ],
+     "answer": "Erst mal eine ganze Menge.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Schreibt es",
+      "in",
+      "uns unten",
+      "die Kommentare."
+     ],
+     "answer": "Schreibt es uns unten in die Kommentare.",
+     "alt": []
+    },
+    {
+     "words": [
+      "auch freuen.",
+      "würde mich",
+      "Und ich"
+     ],
+     "answer": "Und ich würde mich auch freuen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "Bilde dir dein eigenes ___.",
+     "options": [
+      "Ich",
+      "bewundern",
+      "Urteil"
+     ],
+     "answer": 2,
+     "explain": "Urteil – judgement"
+    },
+    {
+     "q": "Sei ___ mit dir!",
+     "options": [
+      "geduldig",
+      "Gelassenheit",
+      "Intuition"
+     ],
+     "answer": 0,
+     "explain": "geduldig – patient"
+    },
+    {
+     "q": "Mit dem Alter kommt die ___.",
+     "options": [
+      "nachvollziehen",
+      "Gelassenheit",
+      "im"
+     ],
+     "answer": 1,
+     "explain": "Gelassenheit – calmness, composure"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Schreiben Sie einen kurzen Brief an Ihr jüngeres Ich (mit 15 Jahren). Was würden Sie ihm raten? Was hätten Sie anders machen sollen? Wie haben Sie sich seitdem verändert?",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Rat an mein jüngeres Ich"
+    }
+   ],
+   "model": "Liebes jüngeres Ich, ich würde dir gern sagen: Mach dir nicht so viele Gedanken darüber, was andere denken. Du hättest ruhig mutiger sein können – zum Beispiel beim Austauschjahr, das du abgesagt hast. Heute bin ich gelassener, und ich kann besser nachvollziehen, warum Menschen anders denken. Vertrau deiner Intuition und genieß die Zeit. Alles wird gut. Dein älteres Ich"
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Fragen Sie eine ältere Person in Ihrer Familie: „Was würdest du deinem jüngeren Ich raten?“ Notieren Sie die Antwort auf Deutsch.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Wenn ich dir begegnen würde, …",
+   "Ich würde dir raten, …",
+   "Du hättest … sollen.",
+   "Seitdem bin ich … geworden.",
+   "Ich würde mein zukünftiges Ich fragen, ob …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „self, ego“ auf Deutsch?",
+    "a": "Ich"
+   },
+   {
+    "q": "Wie sagt man „piece of advice“ auf Deutsch?",
+    "a": "Ratschlag"
+   },
+   {
+    "q": "Wie sagt man „intuition“ auf Deutsch?",
+    "a": "Intuition"
+   },
+   {
+    "q": "Wie sagt man „to realise, to notice (coll.)“ auf Deutsch?",
+    "a": "mitkriegen"
+   },
+   {
+    "q": "Wie sagt man „to seem“ auf Deutsch?",
+    "a": "vorkommen"
+   },
+   {
+    "q": "Wie sagt man „to admire“ auf Deutsch?",
+    "a": "bewundern"
+   }
+  ],
+  "can_do": [
+   "I give advice using Konjunktiv II.",
+   "I describe how I have changed.",
+   "I talk about missed opportunities.",
+   "I understand words about personality and feelings."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Was würden Sie Ihrem jüngeren Ich sagen?",
+   "Wie haben Sie sich verändert?",
+   "Was hätten Sie anders machen sollen?",
+   "Was würden Sie Ihr zukünftiges Ich fragen?"
+  ]
+ },
+ "culture_note": {
+  "title": "Abitur und danach",
+  "text": "The 'Abitur' is the German school-leaving exam that allows you to go to university. Many young people don't start studying immediately afterwards: they take a gap year ('Gap Year', 'Work and Travel'), do a 'Freiwilliges Soziales Jahr' (voluntary social year), start an apprenticeship ('Ausbildung') or work. The question 'Was machst du nach dem Abi?' is therefore a classic – and for many 18-year-olds a stressful one."
+ }
+}
