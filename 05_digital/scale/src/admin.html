@@ -23,7 +23,7 @@ th{background:#EAF1E8;font-size:12px;text-transform:uppercase;letter-spacing:.05
 .on{background:#DDEFD8;color:var(--gd)} .no{background:#F9DEDC;color:var(--bad)}
 .new{background:#FFF7D6;border:2px solid #E9C400;padding:12px;border-radius:8px;margin-top:10px;font-size:16px}
 .books label{display:inline-flex;gap:5px;align-items:center;margin-right:12px;font-weight:400}
-.books input{width:auto}.lvrow{margin:4px 0 10px}.lv{display:inline-block;min-width:34px;text-align:center;color:#fff;border-radius:6px;padding:1px 6px}.lv-A1{background:#2F6B26}.lv-A2{background:#1F4E8C}.lv-B1{background:#5B3A8E}.mini{padding:3px 10px!important;font-size:13px!important;width:auto!important;margin:0 4px!important}
+.books input{width:auto}.lvrow{margin:4px 0 10px}.lv{display:inline-block;min-width:34px;text-align:center;color:#fff;border-radius:6px;padding:1px 6px}.lv-A1{background:#2F6B26}.lv-A2{background:#1F4E8C}.lv-B1{background:#5B3A8E}.lv-B2{background:#8E2B2B}.mini{padding:3px 10px!important;font-size:13px!important;width:auto!important;margin:0 4px!important}
 .log{font-size:12px;max-height:260px;overflow:auto;font-family:ui-monospace,monospace}
 .lang button{background:transparent;border:1px solid #A8C2A4;color:#fff;margin-inline-start:6px;padding:5px 12px}
 .lang button.act{background:#fff;color:#0E3909}
@@ -81,8 +81,8 @@ async function api(p,b){const r=await fetch('/admin/api/'+p,b?{method:'POST',hea
 async function load(){S=await api('state');render()}
 function render(){
   $('#max').placeholder=S.defaultMax;
-  if(!$('#bookboxes').children.length){const lv=[...new Set(S.books.map(b=>b.code.split('.')[0]))];
-    $('#bookboxes').innerHTML=lv.map(L=>`<div class="lvrow"><b class="lv lv-${L}">${L}</b> <button type="button" class="sec mini" onclick="selLv('${L}',true)">${t('all')} ${L}</button> <button type="button" class="sec mini" onclick="selLv('${L}',false)">${t('none')}</button><br>`+S.books.filter(b=>b.code.startsWith(L+'.')).map(b=>`<label><input type="checkbox" data-lv="${L}" value="${b.no}"> ${esc(b.label)} (${esc(b.code)})</label>`).join('')+'</div>').join('')}
+  if(!$('#bookboxes').children.length){const lv=[...new Set(S.books.map(b=>b.code.split('.')[0]))].sort();
+    $('#bookboxes').innerHTML=lv.map(L=>`<div class="lvrow"><b class="lv lv-${L}">${L}</b> <button type="button" class="sec mini" onclick="selLv('${L}',true)">${t('all')} ${L}</button> <button type="button" class="sec mini" onclick="selLv('${L}',false)">${t('none')}</button><br>`+S.books.filter(b=>b.code.startsWith(L+'.')).sort((x,y)=>x.code.localeCompare(y.code,undefined,{numeric:true})).map(b=>`<label><input type="checkbox" data-lv="${L}" value="${b.no}"> ${esc(b.label)} (${esc(b.code)})</label>`).join('')+'</div>').join('')}
   const q=$('#q').value.toLowerCase();
   const L=S.licences.filter(l=>!q||(l.name+l.email+l.key+l.note).toLowerCase().includes(q)).slice().reverse();
   $('#stats').textContent=t('stats')(S.licences.length,S.licences.reduce((a,l)=>a+l.devices.length,0));
