@@ -1,0 +1,1688 @@
+{
+ "schema_version": "B1-1.0",
+ "episode": 16,
+ "video_id": "SxDm2IxtUlY",
+ "video_title": "Why Most Berliners Don't Have a Car | Easy German 534",
+ "duration_s": 846,
+ "title_de": "Braucht man in Berlin ein Auto?",
+ "title_en": "Why most Berliners don't have a car",
+ "hook": "Germany is famous for its cars – but do Berliners actually need one? Passers-by talk about the stress of parking, a car 'buried' at the scrapyard, a self-built camper van, long-distance love by car share – and whether the future is electric, hydrogen or simply more public transport.",
+ "study_time_min": 120,
+ "outcomes": [
+  {
+   "de": "Ich spreche über Verkehrsmittel in der Stadt.",
+   "en": "I talk about transport in the city."
+  },
+  {
+   "de": "Ich nenne Vor- und Nachteile eines Autos.",
+   "en": "I name pros and cons of a car."
+  },
+  {
+   "de": "Ich äußere Vermutungen über die Zukunft.",
+   "en": "I make guesses about the future."
+  },
+  {
+   "de": "Ich benutze den Konjunktiv II für Meinungen.",
+   "en": "I use Konjunktiv II for opinions."
+  }
+ ],
+ "toc": {
+  "kommunikation": [
+   "vergleichen",
+   "Vor- und Nachteile nennen",
+   "Vermutungen äußern"
+  ],
+  "wortschatz": [
+   "Verkehr",
+   "Technik",
+   "Alltag"
+  ],
+  "grammatik": [
+   "Konjunktiv II: wäre, würde, könnte"
+  ],
+  "aussprache": [
+   "Wortakzent in Komposita"
+  ],
+  "landeskunde": "Autoland Deutschland – und Berlin?",
+  "film": "Why Most Berliners Don't Have a Car"
+ },
+ "meet_episode": {
+  "intro": "Janusch asks people in Berlin whether they have a car, why (not), and what the future of cars will look like.",
+  "speakers": [
+   {
+    "name": "Cari",
+    "role": "Easy German"
+   },
+   {
+    "name": "Janusch",
+    "role": "interviewer"
+   },
+   {
+    "name": "Passant/in",
+    "role": "passers-by"
+   }
+  ],
+  "format": "Street interviews.",
+  "before_watch": [
+   "Do you have a car?",
+   "How do you get around in your city?",
+   "Will cars be electric in the future?"
+  ]
+ },
+ "viewing_tasks": {
+  "first_watch": {
+   "instruction": "Sehen Sie das ganze Video. / Watch the whole video.",
+   "items": [
+    {
+     "q": "Why was one woman glad to sell her car?",
+     "options": [
+      "It caused a lot of stress",
+      "She needed money",
+      "It was broken"
+     ],
+     "answer": 0,
+     "t": 79
+    },
+    {
+     "q": "What did one man do with his old car?",
+     "options": [
+      "Painted it and took it to the scrapyard",
+      "Sold it",
+      "Gave it to his son"
+     ],
+     "answer": 0,
+     "t": 110
+    },
+    {
+     "q": "Why doesn't one student need a car?",
+     "options": [
+      "Rental bikes, U-Bahn and buses",
+      "She lives in the country",
+      "She has no licence"
+     ],
+     "answer": 0,
+     "t": 138
+    }
+   ]
+  },
+  "second_watch": {
+   "instruction": "Sehen Sie die Abschnitte noch einmal. / Watch the sections again.",
+   "items": [
+    {
+     "q": "What did one man convert his van into?",
+     "options": [
+      "A camper",
+      "A shop",
+      "A food truck"
+     ],
+     "answer": 0,
+     "t": 152
+    },
+    {
+     "q": "What has one girl's father promised her?",
+     "options": [
+      "An old Beetle",
+      "A new bike",
+      "A trip"
+     ],
+     "answer": 0,
+     "t": 309
+    },
+    {
+     "q": "How did one man travel to see his partner?",
+     "options": [
+      "By car, taking passengers",
+      "By plane",
+      "By train"
+     ],
+     "answer": 0,
+     "t": 404
+    },
+    {
+     "q": "What does one person think about electric cars?",
+     "options": [
+      "Just a transitional technology",
+      "The only solution",
+      "Too expensive"
+     ],
+     "answer": 0,
+     "t": 557
+    },
+    {
+     "q": "What share of German households have a car?",
+     "options": [
+      "78 %",
+      "50 %",
+      "95 %"
+     ],
+     "answer": 0,
+     "t": 766
+    }
+   ]
+  }
+ },
+ "transcript": [
+  {
+   "id": "s001",
+   "t": 0,
+   "speaker": "Cari",
+   "text": "Deutschland ist bekannt für seine Autos. Ihr kennt sie alle, diese Marken. Aber fahren eigentlich alle Deutschen ein Auto? Gerade in einer Stadt wie Berlin braucht man nicht unbedingt ein Auto. Janusch, hast du eins?",
+   "flag": "unclear",
+   "note": "Brand names omitted"
+  },
+  {
+   "id": "s002",
+   "t": 14,
+   "speaker": "Janusch",
+   "text": "Ich brauche keins, aber ich habe eins."
+  },
+  {
+   "id": "s003",
+   "t": 16,
+   "speaker": "Cari",
+   "text": "Wir wollen heute mal wissen, wie viele Leute eigentlich ein Auto haben, wer vielleicht nicht, und warum. Das fragen wir jetzt hier auf der Straße. Los geht's!"
+  },
+  {
+   "id": "s004",
+   "t": 28,
+   "speaker": "Janusch",
+   "text": "Hast du ein Auto?"
+  },
+  {
+   "id": "s005",
+   "t": 29,
+   "speaker": "Passant/in",
+   "text": "Ja, einen Kombi."
+  },
+  {
+   "id": "s006",
+   "t": 42,
+   "speaker": "Passant/in",
+   "text": "Ein Auto habe ich noch nicht, aber zumindest einen Führerschein."
+  },
+  {
+   "id": "s007",
+   "t": 45,
+   "speaker": "Passant/in",
+   "text": "Ja, ich habe einen Kleinwagen.",
+   "flag": "unclear",
+   "note": "Brand names generalised"
+  },
+  {
+   "id": "s008",
+   "t": 51,
+   "speaker": "Passant/in",
+   "text": "Nein, ich habe kein Auto, leider."
+  },
+  {
+   "id": "s009",
+   "t": 53,
+   "speaker": "Janusch",
+   "text": "Hattest du schon mal ein Auto in deinem Leben?"
+  },
+  {
+   "id": "s010",
+   "t": 59,
+   "speaker": "Passant/in",
+   "text": "Nee, auch noch nie."
+  },
+  {
+   "id": "s011",
+   "t": 60,
+   "speaker": "Janusch",
+   "text": "Hast du einen Führerschein?"
+  },
+  {
+   "id": "s012",
+   "t": 61,
+   "speaker": "Passant/in",
+   "text": "Auch nicht."
+  },
+  {
+   "id": "s013",
+   "t": 62,
+   "speaker": "Janusch",
+   "text": "Dann bist du ja sozusagen sorgenlos."
+  },
+  {
+   "id": "s014",
+   "t": 65,
+   "speaker": "Passant/in",
+   "text": "Ich habe kein Auto, noch nie gehabt, und noch keinen Führerschein."
+  },
+  {
+   "id": "s015",
+   "t": 70,
+   "speaker": "Janusch",
+   "text": "Und wie bewegst du dich fort?"
+  },
+  {
+   "id": "s016",
+   "t": 72,
+   "speaker": "Passant/in",
+   "text": "Mit den öffentlichen Verkehrsmitteln."
+  },
+  {
+   "id": "s017",
+   "t": 75,
+   "speaker": "Janusch",
+   "text": "Hast du ein Auto gehabt?"
+  },
+  {
+   "id": "s018",
+   "t": 79,
+   "speaker": "Passant/in",
+   "text": "Ja. In der Zeit, in der ich es gebraucht habe, war es gut. Aber ich war froh, als ich es nicht mehr brauchte und losgeworden bin, weil es einfach ganz viel Stress gemacht hat: mit den ganzen Untersuchungen und der Frage, wo ich es hinstelle, wenn man in der Stadt wohnt. Parkplatzsuche. Als ich es verkauft habe, war ich total glücklich, weil ich eine Last weniger hatte."
+  },
+  {
+   "id": "s019",
+   "t": 96,
+   "speaker": "Passant/in",
+   "text": "Ich hatte 20 Jahre lang einen Kleinwagen und habe ihn vor zwei Jahren aus ökologischen Gründen verschrotten lassen.",
+   "flag": "unclear",
+   "note": "Brand generalised"
+  },
+  {
+   "id": "s020",
+   "t": 107,
+   "speaker": "Janusch",
+   "text": "Warum sind Sie Ihr Auto losgeworden?"
+  },
+  {
+   "id": "s021",
+   "t": 110,
+   "speaker": "Passant/in",
+   "text": "Nicht losgeworden, sondern ich habe es sozusagen beerdigt: als Zeichen für das Ende des fossilen Zeitalters. Ich habe es noch schön mit Farbe besprüht und dann zum Schrottplatz gefahren.",
+   "flag": "unclear",
+   "note": "Shortened"
+  },
+  {
+   "id": "s022",
+   "t": 127,
+   "speaker": "Janusch",
+   "text": "Hast du schon mal ein Auto gehabt?"
+  },
+  {
+   "id": "s023",
+   "t": 132,
+   "speaker": "Passant/in",
+   "text": "Nein, noch nicht."
+  },
+  {
+   "id": "s024",
+   "t": 134,
+   "speaker": "Janusch",
+   "text": "Lässt du dir einfach Zeit, oder bist du generell dagegen?"
+  },
+  {
+   "id": "s025",
+   "t": 138,
+   "speaker": "Passant/in",
+   "text": "Ich habe mit meinem Führerschein angefangen, bin dann fürs Studium umgezogen und habe gemerkt, dass ich in der Stadt einfach kein Auto brauche, weil es Leihfahrräder, die U-Bahn und die Busse gibt. Dann war es nicht mehr wichtig."
+  },
+  {
+   "id": "s026",
+   "t": 152,
+   "speaker": "Passant/in",
+   "text": "Ja, ich habe ein Auto, einen Transporter. Den habe ich selbst als Camper ausgebaut, schön mit Holz.",
+   "flag": "unclear",
+   "note": "Brand generalised"
+  },
+  {
+   "id": "s027",
+   "t": 161,
+   "speaker": "Janusch",
+   "text": "Wow. Was unternimmst du mit deinem Auto?"
+  },
+  {
+   "id": "s028",
+   "t": 167,
+   "speaker": "Passant/in",
+   "text": "Am liebsten mache ich mit meinem Auto Urlaub. Ich fahre sehr gerne Mountainbike, und ich habe ihn so ausgebaut, dass ich mein Fahrrad mitnehmen kann. Damit fahre ich gerne in die Berge."
+  },
+  {
+   "id": "s029",
+   "t": 177,
+   "speaker": "Janusch",
+   "text": "Und warum brauchst du ein Auto?"
+  },
+  {
+   "id": "s030",
+   "t": 179,
+   "speaker": "Passant/in",
+   "text": "Für meine Fernreisen, wenn ich in den Urlaub fahre, für mein vieles Gepäck."
+  },
+  {
+   "id": "s031",
+   "t": 184,
+   "speaker": "Janusch",
+   "text": "Wäre ein Mietwagen nicht eine Lösung?"
+  },
+  {
+   "id": "s032",
+   "t": 188,
+   "speaker": "Passant/in",
+   "text": "In Berlin nutze ich tatsächlich Carsharing."
+  },
+  {
+   "id": "s033",
+   "t": 192,
+   "speaker": "Janusch",
+   "text": "Wozu brauchst du dein Auto?"
+  },
+  {
+   "id": "s034",
+   "t": 193,
+   "speaker": "Passant/in",
+   "text": "Meistens, um nach Hause zu kommen. Sonst steht es häufig rum."
+  },
+  {
+   "id": "s035",
+   "t": 198,
+   "speaker": "Passant/in",
+   "text": "Hauptsächlich, um Dinge für unsere Haustiere und ab und zu Möbel zu kaufen. Sonst fahre ich in der Stadt hauptsächlich Rad."
+  },
+  {
+   "id": "s036",
+   "t": 207,
+   "speaker": "Passant/in",
+   "text": "Ich fotografiere nebenbei sehr häufig, und deswegen muss ich längere Strecken zurücklegen, sei es nach Bayern, an die Nordsee oder an die Ostsee, zu Sehenswürdigkeiten in der Natur. An bestimmte Orte komme ich ohne Auto nicht hin. Mit öffentlichen Verkehrsmitteln ist das unheimlich schwer zu vereinbaren."
+  },
+  {
+   "id": "s037",
+   "t": 237,
+   "speaker": "Janusch",
+   "text": "Braucht man in Berlin ein eigenes Auto?"
+  },
+  {
+   "id": "s038",
+   "t": 240,
+   "speaker": "Passant/in",
+   "text": "Nein, man kommt mit dem Fahrrad und mit den Öffentlichen überall hin."
+  },
+  {
+   "id": "s039",
+   "t": 244,
+   "speaker": "Janusch",
+   "text": "Dann erzähl mir etwas von dem Privileg, das wir hier in Berlin haben, kein Auto zu brauchen."
+  },
+  {
+   "id": "s040",
+   "t": 252,
+   "speaker": "Passant/in",
+   "text": "Es ist wirklich ein Privileg. Ich liebe das, weil du einfach, wenn du irgendwo hinmusst, in die U-Bahn-Station oder an die Bushaltestelle gehen kannst. In der Regel kommt in wenigen Minuten eine U-Bahn oder ein Bus, die dich dahin bringen, wo du hinwillst. Du musst dir keine Gedanken machen."
+  },
+  {
+   "id": "s041",
+   "t": 266,
+   "speaker": "Passant/in",
+   "text": "Berlin ist wunderbar, weil wir alles sehr nah haben. Ich kann fast alles zu Fuß erreichen. Ich fahre sogar wenig mit öffentlichen Verkehrsmitteln, ich mache alles zu Fuß. Das tut auch der Gesundheit gut. Wir sind hier so gut angebunden. Und wenn mal etwas zu transportieren ist, kann man sich auch mal ein Auto ausleihen. Selbst wenn man in den Urlaub fährt, ist es immer noch billiger, mit einem Leihwagen zu fahren als mit dem eigenen."
+  },
+  {
+   "id": "s042",
+   "t": 305,
+   "speaker": "Janusch",
+   "text": "Und träumst du von einem Auto?"
+  },
+  {
+   "id": "s043",
+   "t": 309,
+   "speaker": "Passant/in",
+   "text": "Ein bisschen. Mein Papa restauriert Autos und hat mir einen Käfer in Aussicht gestellt, wenn ich einen Führerschein habe."
+  },
+  {
+   "id": "s044",
+   "t": 321,
+   "speaker": "Janusch",
+   "text": "Wenn ihr jetzt ein Auto eurer Wahl fahren könntet, was wäre das für ein Auto?"
+  },
+  {
+   "id": "s045",
+   "t": 332,
+   "speaker": "Passant/in",
+   "text": "Vielleicht ein Mercedes. Es muss nicht so sportlich sein, es muss auch nicht der neueste sein."
+  },
+  {
+   "id": "s046",
+   "t": 348,
+   "speaker": "Passant/in",
+   "text": "Für mich auf jeden Fall ein alter britischer Sportwagen.",
+   "flag": "unclear",
+   "note": "Model generalised"
+  },
+  {
+   "id": "s047",
+   "t": 352,
+   "speaker": "Janusch",
+   "text": "Können Sie sich an eine Geschichte erinnern, bei der mit dem Auto etwas Schönes passiert ist?"
+  },
+  {
+   "id": "s048",
+   "t": 363,
+   "speaker": "Passant/in",
+   "text": "Das Schönste ist eigentlich immer, zu wissen: Ich kann jetzt einsteigen und losfahren. Bei einer der letzten Fahrten bin ich an die Ostsee gefahren und stand dann oben auf der Steilküste, und wir guckten beide aufs Meer runter. Das Auto ist schon wie eine Art Begleiter.",
+   "flag": "unclear",
+   "note": "Partly unclear"
+  },
+  {
+   "id": "s049",
+   "t": 389,
+   "speaker": "Passant/in",
+   "text": "Ich hatte schon viele schöne Momente mit meinem Auto, weil ich damit auf den Campingplatz fahre. Es ist schön, in der Abendsonne nach dem Mountainbiken noch vor dem Auto zu sitzen und ein Abendessen zu genießen."
+  },
+  {
+   "id": "s050",
+   "t": 404,
+   "speaker": "Passant/in",
+   "text": "Ich hatte mal dreieinhalb Jahre eine Fernbeziehung von Norddeutschland nach Süddeutschland, und da bin ich immer mit dem Auto hingefahren, sechseinhalb Stunden pro Strecke. Ich war Student und hatte nicht viel Geld, und dann habe ich immer Leute mitgenommen, als Mitfahrgelegenheit. Da habe ich wirklich viele Menschen kennengelernt. Das Auto war ein Begegnungsort."
+  },
+  {
+   "id": "s051",
+   "t": 511,
+   "speaker": "Janusch",
+   "text": "Was glaubst du, was bringt uns die Zukunft mit den Autos? Womit werden wir die Autos bald betreiben?"
+  },
+  {
+   "id": "s052",
+   "t": 521,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, die Automobilindustrie hat sich in den meisten Fällen für die E-Mobilität entschieden. Ich glaube, dass das bei Autos ganz gut klappen kann, weil Autos so beliebt sind, dass es sie immer geben wird. Wasserstoff wird dann wahrscheinlich eher für Lkws genutzt werden."
+  },
+  {
+   "id": "s053",
+   "t": 557,
+   "speaker": "Passant/in",
+   "text": "Ich hoffe, dass wir schneller auf Wasserstoff kommen, weil Elektro für mich nur eine Übergangstechnologie ist. Gerade für Transporter gibt es noch nicht viele Lösungen. Und dann bräuchten wir nicht so viele Batterien."
+  },
+  {
+   "id": "s054",
+   "t": 573,
+   "speaker": "Passant/in",
+   "text": "Es wird ganz sicher Elektro sein, weil die Solarenergie so günstig wird, dass man sie leicht auf dem Garagendach oder auf dem Haus gewinnen kann. Die Technik ist da, wir müssen sie nur noch ausrollen."
+  },
+  {
+   "id": "s055",
+   "t": 596,
+   "speaker": "Passant/in",
+   "text": "Meiner Meinung nach löst das langfristig das Problem nicht wirklich. Wir haben immer noch einen Akku, der teuer und schwer zu entsorgen ist."
+  },
+  {
+   "id": "s056",
+   "t": 608,
+   "speaker": "Passant/in",
+   "text": "Aber viele Start-ups fangen jetzt mit Batterierecycling an, und die Akkus werden immer leistungsfähiger. Deswegen glaube ich, dass E-Autos im Moment auf jeden Fall das Hauptding sind."
+  },
+  {
+   "id": "s057",
+   "t": 625,
+   "speaker": "Passant/in",
+   "text": "Ich glaube, wichtiger als der Antrieb ist, wie wir Autos persönlich nutzen: dass man sich Autos teilt, vielleicht in einer Straße oder in einem Haus. Ich studiere Raumplanung und Städtebau, und allein die Infrastruktur mit Ladestationen bereitzustellen, ist eine sehr schwierige, langfristige Aufgabe."
+  },
+  {
+   "id": "s058",
+   "t": 670,
+   "speaker": "Passant/in",
+   "text": "Ich hoffe, dass es viel Innovation geben wird und dass wir weg von den Verbrennern kommen, weil sie für die Luftqualität in der Stadt echt schlecht sind.",
+   "flag": "unclear",
+   "note": "Political remark shortened"
+  },
+  {
+   "id": "s059",
+   "t": 690,
+   "speaker": "Passant/in",
+   "text": "Ich halte das Auto auch für keine richtige Alternative. Ich fände es sinnvoller, den öffentlichen Nahverkehr auszubauen, weil Autos eine relativ egoistische Lösung sind. Man kann höchstens vier Personen damit transportieren. Es ergibt mehr Sinn, in größere Züge zu investieren."
+  },
+  {
+   "id": "s060",
+   "t": 705,
+   "speaker": "Passant/in",
+   "text": "Aber man hat doch das Gefühl der Freiheit."
+  },
+  {
+   "id": "s061",
+   "t": 709,
+   "speaker": "Passant/in",
+   "text": "Ich habe beim Autofahren immer Angst."
+  },
+  {
+   "id": "s062",
+   "t": 714,
+   "speaker": "Janusch",
+   "text": "Werden wir in Zukunft selbst Auto fahren, oder werden wir von den Autos gefahren?"
+  },
+  {
+   "id": "s063",
+   "t": 719,
+   "speaker": "Passant/in",
+   "text": "Ich würde sagen, ein Mix. Die Technologie gibt es ja schon, dass man vom Bordcomputer gefahren wird. Aber gerade in der deutschen Bevölkerung fahren viele gern selbst Auto. Deshalb wird es noch lange die Möglichkeit geben, selbst zu fahren und sich einen Assistenten dazuzuholen."
+  },
+  {
+   "id": "s064",
+   "t": 745,
+   "speaker": "Passant/in",
+   "text": "Rein logisch müssten wir sagen: Lassen wir lieber die künstliche Intelligenz übernehmen. Aber es ist so ein Gefühlsding, Bauch gegen Vernunft. Ich könnte mich nicht in so ein Auto setzen, vielleicht noch mit dem Rücken zur Fahrtrichtung, und mit jemandem ein Spiel spielen. Da hätte ich vom Bauchgefühl her Angst."
+  },
+  {
+   "id": "s065",
+   "t": 766,
+   "speaker": "Cari",
+   "text": "Janusch, ich habe nachgeguckt: 78 Prozent aller Haushalte in ganz Deutschland haben ein Auto. Was denkst du, wie ist das hier in Berlin?"
+  },
+  {
+   "id": "s066",
+   "t": 777,
+   "speaker": "Janusch",
+   "text": "Mit Sicherheit weniger. In Berlin braucht man kein Auto. In Berlin hat man die Straßenbahn, die U-Bahn und vor allem Fahrräder, und eigentlich kann man auch zu Fuß alles gut erreichen. Mit dem Auto hat man womöglich nur Stress, und den braucht man nicht."
+  },
+  {
+   "id": "s067",
+   "t": 794,
+   "speaker": "Cari",
+   "text": "Und jetzt wollen wir wissen, wie das bei euch ist: Habt ihr ein Auto? Braucht ihr vielleicht sogar ein Auto, weil ihr sonst nicht wegkommt? Und was ist eure Meinung zur Zukunft? Schreibt uns einen Kommentar."
+  }
+ ],
+ "editorial_log": [
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "confidence": "high",
+   "reason": "Source: YouTube German auto-generated captions (ASR), read from the transcript panel. Punctuation, capitalisation and sentence breaks added; obvious recognition errors corrected (logged below); speakers named only when the name is said in the video, otherwise neutral labels. Timestamps aligned to the caption blocks (±2 s)."
+  },
+  {
+   "t": 427,
+   "asr": "Sponsor segment (language app)",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (07:07–08:31) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 827,
+   "asr": "Outro",
+   "edited": "(omitted)",
+   "reason": "Sponsor/advertising segment (13:47–14:06) is not printed.",
+   "confidence": "high"
+  },
+  {
+   "t": 0,
+   "asr": "(whole video)",
+   "edited": "(edited)",
+   "reason": "Source: Whisper transcription of the video's audio (no YouTube captions exist). Street interviews in Berlin; passers-by are not named; car brands and models are mostly generalised; a political remark is shortened; the sponsor segment is omitted.",
+   "confidence": "medium"
+  },
+  {
+   "t": 0,
+   "asr": "bmw, mercedes, porsche",
+   "edited": "(omitted)",
+   "reason": "Brands omitted",
+   "confidence": "high"
+  },
+  {
+   "t": 28,
+   "asr": "volvo / honda / golf / ford fiesta",
+   "edited": "Kombi / Kleinwagen",
+   "reason": "Brands generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 96,
+   "asr": "smart",
+   "edited": "Kleinwagen",
+   "reason": "Brand generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 155,
+   "asr": "renault traffic",
+   "edited": "Transporter",
+   "reason": "Brand generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 198,
+   "asr": "föhne ich euch",
+   "edited": "fahre ich",
+   "reason": "ASR",
+   "confidence": "medium"
+  },
+  {
+   "t": 348,
+   "asr": "jaguar e-type",
+   "edited": "alter britischer Sportwagen",
+   "reason": "Model generalised",
+   "confidence": "high"
+  },
+  {
+   "t": 365,
+   "asr": "ahnung zob",
+   "edited": "Steilküste",
+   "reason": "ASR (uncertain)",
+   "confidence": "low"
+  },
+  {
+   "t": 685,
+   "asr": "autolobby",
+   "edited": "(omitted)",
+   "reason": "Political remark shortened",
+   "confidence": "high"
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "v01",
+   "de": "sich fortbewegen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to get around",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "wie bewegst du dich fort",
+    "t": 70
+   },
+   "example_new": "In Berlin bewege ich mich mit dem Rad fort.",
+   "forms": "bewegt sich fort – hat sich fortbewegt"
+  },
+  {
+   "id": "v02",
+   "de": "öffentliche Verkehrsmittel",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(Pl.)",
+   "en": "public transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Mit den öffentlichen Verkehrsmitteln.",
+    "t": 72
+   },
+   "example_new": "Ich fahre mit öffentlichen Verkehrsmitteln zur Arbeit."
+  },
+  {
+   "id": "v03",
+   "de": "loswerden",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to get rid of",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "als ich es nicht mehr brauchte und losgeworden bin",
+    "t": 79
+   },
+   "example_new": "Ich werde meine alten Möbel nicht los.",
+   "forms": "wird los – ist losgeworden"
+  },
+  {
+   "id": "v04",
+   "de": "Parkplatzsuche",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "(kein Plural)",
+   "en": "search for a parking space",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Parkplatzsuche.",
+    "t": 79
+   },
+   "example_new": "Die Parkplatzsuche dauert ewig."
+  },
+  {
+   "id": "v05",
+   "de": "Last",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Lasten",
+   "en": "burden, load",
+   "level": "core",
+   "group": "Gefühle",
+   "example_video": {
+    "text": "weil ich eine Last weniger hatte",
+    "t": 79
+   },
+   "example_new": "Das ist eine große Last für mich."
+  },
+  {
+   "id": "v06",
+   "de": "verschrotten",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to scrap",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "verschrotten lassen",
+    "t": 96
+   },
+   "example_new": "Das alte Auto wurde verschrottet.",
+   "forms": "verschrottet – hat verschrottet"
+  },
+  {
+   "id": "v07",
+   "de": "Schrottplatz",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Schrottplätze",
+   "en": "scrapyard",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "zum Schrottplatz gefahren",
+    "t": 110
+   },
+   "example_new": "Das Auto steht auf dem Schrottplatz."
+  },
+  {
+   "id": "v08",
+   "de": "Leihfahrrad",
+   "pos": "Nomen",
+   "article": "das",
+   "plural": "die Leihfahrräder",
+   "en": "rental bike",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "weil es Leihfahrräder",
+    "t": 138
+   },
+   "example_new": "Ich nehme ein Leihfahrrad."
+  },
+  {
+   "id": "v09",
+   "de": "ausbauen",
+   "pos": "Verb, trennbar",
+   "article": null,
+   "plural": null,
+   "en": "to convert, to fit out",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "Den habe ich selbst als Camper ausgebaut",
+    "t": 152
+   },
+   "example_new": "Wir bauen das Dachgeschoss aus.",
+   "forms": "baut aus – hat ausgebaut"
+  },
+  {
+   "id": "v10",
+   "de": "Mietwagen",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Mietwagen",
+   "en": "rental car",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Wäre ein Mietwagen nicht eine Lösung?",
+    "t": 184
+   },
+   "example_new": "Im Urlaub nehmen wir einen Mietwagen."
+  },
+  {
+   "id": "v11",
+   "de": "eine Strecke zurücklegen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to cover a distance",
+   "level": "expression",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "längere Strecken zurücklegen",
+    "t": 207
+   },
+   "example_new": "Wir haben 500 Kilometer zurückgelegt."
+  },
+  {
+   "id": "v12",
+   "de": "vereinbaren",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to reconcile, to combine",
+   "level": "core",
+   "group": "Alltag",
+   "example_video": {
+    "text": "unheimlich schwer zu vereinbaren",
+    "t": 207
+   },
+   "example_new": "Beruf und Familie sind schwer zu vereinbaren.",
+   "forms": "vereinbart – hat vereinbart"
+  },
+  {
+   "id": "v13",
+   "de": "angebunden",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "connected (transport)",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "Wir sind hier so gut angebunden.",
+    "t": 266
+   },
+   "example_new": "Das Dorf ist schlecht angebunden."
+  },
+  {
+   "id": "v14",
+   "de": "in Aussicht stellen",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "to hold out the prospect of",
+   "level": "expression",
+   "group": "Kommunikation",
+   "example_video": {
+    "text": "hat mir einen Käfer in Aussicht gestellt",
+    "t": 309
+   },
+   "example_new": "Der Chef hat mir eine Beförderung in Aussicht gestellt."
+  },
+  {
+   "id": "v15",
+   "de": "Begleiter",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Begleiter",
+   "en": "companion",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "wie eine Art Begleiter",
+    "t": 363
+   },
+   "example_new": "Mein Hund ist mein ständiger Begleiter."
+  },
+  {
+   "id": "v16",
+   "de": "Fernbeziehung",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Fernbeziehungen",
+   "en": "long-distance relationship",
+   "level": "core",
+   "group": "Beziehungen",
+   "example_video": {
+    "text": "eine Fernbeziehung",
+    "t": 404
+   },
+   "example_new": "Fernbeziehungen sind anstrengend."
+  },
+  {
+   "id": "v17",
+   "de": "betreiben",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to power, to run",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "Womit werden wir die Autos bald betreiben?",
+    "t": 511
+   },
+   "example_new": "Das Haus wird mit Solarstrom betrieben.",
+   "forms": "betreibt – hat betrieben"
+  },
+  {
+   "id": "v18",
+   "de": "Übergangstechnologie",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Übergangstechnologien",
+   "en": "transitional technology",
+   "level": "extra",
+   "group": "Technik",
+   "example_video": {
+    "text": "nur eine Übergangstechnologie",
+    "t": 557
+   },
+   "example_new": "Ist das nur eine Übergangstechnologie?"
+  },
+  {
+   "id": "v19",
+   "de": "entsorgen",
+   "pos": "Verb",
+   "article": null,
+   "plural": null,
+   "en": "to dispose of",
+   "level": "core",
+   "group": "Umwelt",
+   "example_video": {
+    "text": "schwer zu entsorgen",
+    "t": 596
+   },
+   "example_new": "Batterien muss man richtig entsorgen.",
+   "forms": "entsorgt – hat entsorgt"
+  },
+  {
+   "id": "v20",
+   "de": "leistungsfähig",
+   "pos": "Adj.",
+   "article": null,
+   "plural": null,
+   "en": "powerful, efficient",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "immer leistungsfähiger",
+    "t": 608
+   },
+   "example_new": "Der neue Computer ist sehr leistungsfähig."
+  },
+  {
+   "id": "v21",
+   "de": "Ladestation",
+   "pos": "Nomen",
+   "article": "die",
+   "plural": "die Ladestationen",
+   "en": "charging station",
+   "level": "core",
+   "group": "Technik",
+   "example_video": {
+    "text": "mit Ladestationen",
+    "t": 625
+   },
+   "example_new": "Wo ist die nächste Ladestation?"
+  },
+  {
+   "id": "v22",
+   "de": "Verbrenner",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Verbrenner",
+   "en": "combustion-engine car",
+   "level": "extra",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "weg von den Verbrennern",
+    "t": 670
+   },
+   "example_new": "Ab wann werden keine Verbrenner mehr verkauft?"
+  },
+  {
+   "id": "v23",
+   "de": "Nahverkehr",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "(kein Plural)",
+   "en": "local public transport",
+   "level": "core",
+   "group": "Verkehr",
+   "example_video": {
+    "text": "den öffentlichen Nahverkehr auszubauen",
+    "t": 690
+   },
+   "example_new": "Der Nahverkehr in Berlin ist gut."
+  },
+  {
+   "id": "v24",
+   "de": "Bauch gegen Vernunft",
+   "pos": "Ausdruck",
+   "article": null,
+   "plural": null,
+   "en": "gut feeling versus reason",
+   "level": "expression",
+   "group": "Entscheidungen",
+   "example_video": {
+    "text": "Bauch gegen Vernunft",
+    "t": 745
+   },
+   "example_new": "Bei Entscheidungen kämpft oft Bauch gegen Vernunft."
+  },
+  {
+   "id": "v25",
+   "de": "Haushalt",
+   "pos": "Nomen",
+   "article": "der",
+   "plural": "die Haushalte",
+   "en": "household",
+   "level": "core",
+   "group": "Wohnen",
+   "example_video": {
+    "text": "78 Prozent aller Haushalte",
+    "t": 766
+   },
+   "example_new": "In unserem Haushalt leben vier Personen."
+  }
+ ],
+ "vocab_map": {
+  "title": "Braucht man in Berlin ein Auto?",
+  "groups": [
+   {
+    "label": "Verkehr",
+    "items": [
+     "sich fortbewegen",
+     "die öffentliche Verkehrsmittel",
+     "die Parkplatzsuche",
+     "verschrotten",
+     "der Schrottplatz",
+     "das Leihfahrrad",
+     "der Mietwagen",
+     "eine Strecke zurücklegen",
+     "angebunden",
+     "der Verbrenner",
+     "der Nahverkehr"
+    ]
+   },
+   {
+    "label": "Alltag",
+    "items": [
+     "loswerden",
+     "vereinbaren"
+    ]
+   },
+   {
+    "label": "Gefühle",
+    "items": [
+     "die Last"
+    ]
+   },
+   {
+    "label": "Wohnen",
+    "items": [
+     "ausbauen",
+     "der Haushalt"
+    ]
+   },
+   {
+    "label": "Kommunikation",
+    "items": [
+     "in Aussicht stellen"
+    ]
+   },
+   {
+    "label": "Beziehungen",
+    "items": [
+     "der Begleiter",
+     "die Fernbeziehung"
+    ]
+   },
+   {
+    "label": "Technik",
+    "items": [
+     "betreiben",
+     "die Übergangstechnologie",
+     "leistungsfähig",
+     "die Ladestation"
+    ]
+   },
+   {
+    "label": "Umwelt",
+    "items": [
+     "entsorgen"
+    ]
+   },
+   {
+    "label": "Entscheidungen",
+    "items": [
+     "Bauch gegen Vernunft"
+    ]
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "id": "g1",
+   "title_de": "Konjunktiv II: wäre, würde, könnte",
+   "title_en": "Ich fände es sinnvoller …",
+   "level_note": "Wiederholung und Vertiefung (zuerst in Video 2)",
+   "explanation": "Dreams are not reality yet. For imagined or hypothetical situations, German uses the Konjunktiv II. With sein, haben and the modal verbs, use the special forms (wäre, hätte, könnte, müsste). For most other verbs use würde + infinitive. The question form „Wie würde sich dein Leben verändern, wenn …?“ asks about an imagined future.",
+   "table": {
+    "head": [
+     "Verb",
+     "Indikativ",
+     "Konjunktiv II"
+    ],
+    "rows": [
+     [
+      "sein",
+      "es ist cool",
+      "es wäre cool"
+     ],
+     [
+      "haben",
+      "ich habe Zeit",
+      "ich hätte Zeit"
+     ],
+     [
+      "können",
+      "wir können fliegen",
+      "wir könnten fliegen"
+     ],
+     [
+      "andere Verben",
+      "sich verändern",
+      "würde sich verändern"
+     ]
+    ]
+   },
+   "examples_new": [
+    "Ein Auto wäre für mich zu teuer.",
+    "Ich würde lieber mit dem Zug fahren.",
+    "Wenn ich auf dem Land wohnen würde, bräuchte ich ein Auto."
+   ],
+   "pitfall": "Do not use würde with sein and haben in good German: wenn ich reich wäre (not: *wenn ich reich sein würde*).",
+   "quick_check": [
+    {
+     "q": "Wenn ich Zeit ___, würde ich mehr reisen. (haben)",
+     "a": "hätte"
+    },
+    {
+     "q": "Das ___ toll! (sein)",
+     "a": "wäre"
+    },
+    {
+     "q": "Was ___ du mit einer Million Euro machen?",
+     "a": "würdest"
+    }
+   ],
+   "examples_video": [
+    {
+     "text": "Ich fände es sinnvoller, den öffentlichen Nahverkehr auszubauen",
+     "t": 690
+    },
+    {
+     "text": "Da hätte ich vom Bauchgefühl her Angst.",
+     "t": 745
+    }
+   ]
+  }
+ ],
+ "pronunciation": {
+  "focus": "Wortakzent in Komposita",
+  "explanation": "In compound nouns the first part carries the main stress, the article comes from the last part: der KOFFERraum, die BAHNfahrt.",
+  "items": [
+   {
+    "de": "die Parkplatzsuche",
+    "note": "PARK-platz-su-che"
+   },
+   {
+    "de": "das Leihfahrrad",
+    "note": "LEIH-fahr-rad"
+   },
+   {
+    "de": "die Ladestation",
+    "note": "LA-de-sta-tion"
+   },
+   {
+    "de": "der Nahverkehr",
+    "note": "NAH-ver-kehr"
+   }
+  ],
+  "task": "Lesen Sie drei Sätze aus dem Transkript laut und achten Sie auf diesen Punkt."
+ },
+ "real_life": [
+  {
+   "title": "Auto oder nicht?",
+   "context": "Unter Kollegen. / Among colleagues.",
+   "lines": [
+    {
+     "speaker": "Mia",
+     "text": "Hast du eigentlich ein Auto?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Nein, in Berlin brauche ich keins. Die U-Bahn kommt alle paar Minuten."
+    },
+    {
+     "speaker": "Mia",
+     "text": "Und wenn du etwas transportieren musst?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Dann leihe ich mir ein Auto über Carsharing."
+    }
+   ]
+  },
+  {
+   "title": "Die Zukunft",
+   "context": "Diskussion. / Discussion.",
+   "lines": [
+    {
+     "speaker": "Anna",
+     "text": "Ich glaube, bald fahren alle elektrisch."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Ich fände es sinnvoller, den Nahverkehr auszubauen."
+    },
+    {
+     "speaker": "Anna",
+     "text": "Aber viele Menschen auf dem Land brauchen ein Auto."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Stimmt. Vielleicht ist ein Mix die beste Lösung."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "type": "match",
+   "skill": "Wortschatz",
+   "title_de": "Wörter und Bedeutungen",
+   "instruction_de": "Ordnen Sie zu.",
+   "instruction_en": "Match the German and the English.",
+   "pairs": [
+    [
+     "sich fortbewegen",
+     "to get around"
+    ],
+    [
+     "öffentliche Verkehrsmittel",
+     "public transport"
+    ],
+    [
+     "loswerden",
+     "to get rid of"
+    ],
+    [
+     "Parkplatzsuche",
+     "search for a parking space"
+    ],
+    [
+     "Last",
+     "burden"
+    ],
+    [
+     "verschrotten",
+     "to scrap"
+    ],
+    [
+     "Schrottplatz",
+     "scrapyard"
+    ],
+    [
+     "Leihfahrrad",
+     "rental bike"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "type": "mc",
+   "skill": "Hören / Wortschatz",
+   "title_de": "Wörter im Video",
+   "instruction_de": "Hören Sie die Stelle und wählen Sie die Bedeutung.",
+   "instruction_en": "Listen and choose the meaning.",
+   "items": [
+    {
+     "q": "Was bedeutet „vereinbaren“ in diesem Satz? „unheimlich schwer zu vereinbaren“",
+     "options": [
+      "to reconcile, to combine",
+      "powerful, efficient",
+      "combustion-engine car"
+     ],
+     "answer": 0,
+     "explain": "to reconcile, to combine",
+     "t": 207
+    },
+    {
+     "q": "Was bedeutet „angebunden“ in diesem Satz? „Wir sind hier so gut angebunden.“",
+     "options": [
+      "local public transport",
+      "connected (transport)",
+      "to convert, to fit out"
+     ],
+     "answer": 1,
+     "explain": "connected (transport)",
+     "t": 266
+    },
+    {
+     "q": "Was bedeutet „in Aussicht stellen“ in diesem Satz? „hat mir einen Käfer in Aussicht gestellt“",
+     "options": [
+      "powerful, efficient",
+      "to hold out the prospect of",
+      "connected (transport)"
+     ],
+     "answer": 1,
+     "explain": "to hold out the prospect of",
+     "t": 309
+    },
+    {
+     "q": "Was bedeutet „Begleiter“ in diesem Satz? „wie eine Art Begleiter“",
+     "options": [
+      "to get rid of",
+      "companion",
+      "long-distance relationship"
+     ],
+     "answer": 1,
+     "explain": "companion",
+     "t": 363
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "type": "tf",
+   "skill": "Hören",
+   "title_de": "Richtig oder falsch?",
+   "instruction_de": "Richtig oder falsch?",
+   "instruction_en": "True or false?",
+   "items": [
+    {
+     "q": "Janusch hat kein Auto.",
+     "answer": false,
+     "explain": "„Ich brauche keins, aber ich habe eins.“",
+     "t": 14
+    },
+    {
+     "q": "Eine Frau findet es ein Privileg, in Berlin kein Auto zu brauchen.",
+     "answer": true,
+     "explain": "„Es ist wirklich ein Privileg.“",
+     "t": 244
+    },
+    {
+     "q": "Eine Studentin der Raumplanung hält Ladestationen für eine leichte Aufgabe.",
+     "answer": false,
+     "explain": "„… eine sehr schwierige, langfristige Aufgabe.“",
+     "t": 625
+    },
+    {
+     "q": "Eine Frau hätte Angst in einem selbstfahrenden Auto.",
+     "answer": true,
+     "explain": "„Da hätte ich vom Bauchgefühl her Angst.“",
+     "t": 709
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das Wort aus dem Video.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Mit den ___ Verkehrsmitteln.",
+     "answers": [
+      "öffentlichen"
+     ],
+     "explain": "öffentliche Verkehrsmittel – public transport",
+     "t": 72
+    },
+    {
+     "q": "___.",
+     "answers": [
+      "Parkplatzsuche"
+     ],
+     "explain": "Parkplatzsuche – search for a parking space",
+     "t": 79
+    },
+    {
+     "q": "weil ich eine ___ weniger hatte",
+     "answers": [
+      "Last"
+     ],
+     "explain": "Last – burden, load",
+     "t": 79
+    },
+    {
+     "q": "___ lassen",
+     "answers": [
+      "verschrotten"
+     ],
+     "explain": "verschrotten – to scrap",
+     "t": 96
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Noch einmal: Wörter aus dem Video",
+   "instruction_de": "Ergänzen Sie das passende Wort.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "zum ___ gefahren",
+     "answers": [
+      "Schrottplatz"
+     ],
+     "explain": "Schrottplatz – scrapyard",
+     "t": 110
+    },
+    {
+     "q": "weil es ___",
+     "answers": [
+      "Leihfahrräder"
+     ],
+     "explain": "Leihfahrrad – rental bike",
+     "t": 138
+    },
+    {
+     "q": "Wäre ein ___ nicht eine Lösung?",
+     "answers": [
+      "Mietwagen"
+     ],
+     "explain": "Mietwagen – rental car",
+     "t": 184
+    },
+    {
+     "q": "unheimlich schwer zu ___",
+     "answers": [
+      "vereinbaren"
+     ],
+     "explain": "vereinbaren – to reconcile, to combine",
+     "t": 207
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "type": "gap",
+   "skill": "Wortschatz",
+   "title_de": "Wörter in neuen Sätzen",
+   "instruction_de": "Ergänzen Sie das Wort in der richtigen Form.",
+   "instruction_en": "Fill the gap.",
+   "items": [
+    {
+     "q": "Im Urlaub nehmen wir einen ___. (Mietwagen)",
+     "answers": [
+      "Mietwagen"
+     ],
+     "explain": "Mietwagen – rental car"
+    },
+    {
+     "q": "Beruf und Familie sind schwer zu ___. (vereinbaren)",
+     "answers": [
+      "vereinbaren"
+     ],
+     "explain": "vereinbaren – to reconcile, to combine"
+    },
+    {
+     "q": "Das Dorf ist schlecht ___. (angebunden)",
+     "answers": [
+      "angebunden"
+     ],
+     "explain": "angebunden – connected (transport)"
+    },
+    {
+     "q": "Mein Hund ist mein ständiger ___. (Begleiter)",
+     "answers": [
+      "Begleiter"
+     ],
+     "explain": "Begleiter – companion"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "type": "order",
+   "skill": "Satzbau",
+   "title_de": "Sätze aus dem Video bauen",
+   "instruction_de": "Bringen Sie die Teile in die richtige Reihenfolge.",
+   "instruction_en": "Put the parts in order.",
+   "items": [
+    {
+     "words": [
+      "Gesundheit gut.",
+      "auch der",
+      "Das tut"
+     ],
+     "answer": "Das tut auch der Gesundheit gut.",
+     "alt": []
+    },
+    {
+     "words": [
+      "eigentlich alle",
+      "Aber fahren",
+      "Deutschen",
+      "ein Auto?"
+     ],
+     "answer": "Aber fahren eigentlich alle Deutschen ein Auto?",
+     "alt": []
+    },
+    {
+     "words": [
+      "tatsächlich Carsharing.",
+      "In Berlin",
+      "nutze ich"
+     ],
+     "answer": "In Berlin nutze ich tatsächlich Carsharing.",
+     "alt": []
+    },
+    {
+     "words": [
+      "Ja, ich",
+      "einen Kleinwagen.",
+      "habe"
+     ],
+     "answer": "Ja, ich habe einen Kleinwagen.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "type": "mc",
+   "skill": "Wortschatz",
+   "title_de": "Welches Wort passt?",
+   "instruction_de": "Wählen Sie das passende Wort.",
+   "instruction_en": "Choose the word that fits.",
+   "items": [
+    {
+     "q": "In unserem ___ leben vier Personen.",
+     "options": [
+      "loswerden",
+      "Haushalt",
+      "leistungsfähig"
+     ],
+     "answer": 1,
+     "explain": "Haushalt – household"
+    },
+    {
+     "q": "Der ___ in Berlin ist gut.",
+     "options": [
+      "leistungsfähig",
+      "Nahverkehr",
+      "in"
+     ],
+     "answer": 1,
+     "explain": "Nahverkehr – local public transport"
+    },
+    {
+     "q": "Ab wann werden keine ___ mehr verkauft?",
+     "options": [
+      "Übergangstechnologie",
+      "Verbrenner",
+      "Nahverkehr"
+     ],
+     "answer": 1,
+     "explain": "Verbrenner – combustion-engine car"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "type": "open",
+   "skill": "Schreiben",
+   "title_de": "Schreiben",
+   "instruction_de": "Brauchen Sie ein Auto? Beschreiben Sie, wie Sie sich in Ihrer Stadt fortbewegen. Nennen Sie Vor- und Nachteile eines eigenen Autos und sagen Sie, wie Sie sich die Zukunft des Verkehrs vorstellen.",
+   "instruction_en": "Writing task (about 60–80 words).",
+   "items": [
+    {
+     "q": "Braucht man in Berlin ein Auto?"
+    }
+   ],
+   "model": "Ich wohne in einer mittelgroßen Stadt und habe kein Auto. Zur Arbeit fahre ich mit dem Fahrrad, und für längere Strecken nehme ich den Zug. Ein eigenes Auto wäre praktisch für den Einkauf und für Ausflüge, aber es ist teuer, und die Parkplatzsuche ist anstrengend. Ich glaube, in Zukunft werden mehr Menschen Autos teilen. Ich fände es außerdem gut, wenn der Nahverkehr auf dem Land besser ausgebaut würde."
+  }
+ ],
+ "speaking_mission": {
+  "goal": "Recherchieren Sie, wie viel ein Monatsticket für Bus und Bahn in einer deutschen Stadt kostet, und vergleichen Sie es mit den Kosten für ein Auto.",
+  "prep": [
+   "Notizen machen",
+   "Wörter aus dem Kapitel auswählen"
+  ],
+  "starters": [
+   "Ich bewege mich meistens … fort.",
+   "Ein Vorteil ist …, ein Nachteil ist …",
+   "Ich fände es sinnvoller, …",
+   "In Zukunft werden …",
+   "In meiner Stadt braucht man (k)ein Auto, weil …"
+  ],
+  "checklist": [
+   "I used at least five words from this chapter.",
+   "I used the grammar of this chapter at least twice.",
+   "I gave reasons or examples.",
+   "I spoke for the full time."
+  ],
+  "duration": "3 Minuten"
+ },
+ "review": {
+  "quiz": [
+   {
+    "q": "Wie sagt man „to get around“ auf Deutsch?",
+    "a": "sich fortbewegen"
+   },
+   {
+    "q": "Wie sagt man „public transport“ auf Deutsch?",
+    "a": "öffentliche Verkehrsmittel"
+   },
+   {
+    "q": "Wie sagt man „to get rid of“ auf Deutsch?",
+    "a": "loswerden"
+   },
+   {
+    "q": "Wie sagt man „burden, load“ auf Deutsch?",
+    "a": "Last"
+   },
+   {
+    "q": "Wie sagt man „rental bike“ auf Deutsch?",
+    "a": "Leihfahrrad"
+   },
+   {
+    "q": "Wie sagt man „to convert, to fit out“ auf Deutsch?",
+    "a": "ausbauen"
+   }
+  ],
+  "can_do": [
+   "I talk about transport in the city.",
+   "I name pros and cons of a car.",
+   "I make guesses about the future.",
+   "I use Konjunktiv II for opinions."
+  ]
+ },
+ "sprachmemo": {
+  "prompts": [
+   "Haben Sie ein Auto?",
+   "Wie kommen Sie zur Arbeit?",
+   "Was ist besser: Auto oder Bahn?",
+   "Wie sieht der Verkehr der Zukunft aus?"
+  ]
+ },
+ "culture_note": {
+  "title": "Autoland Deutschland – und Berlin?",
+  "text": "Germany is home to some of the world's best-known car brands, and about three quarters of German households own at least one car. Berlin is different: fewer than half of Berlin households have a car, thanks to a dense network of U-Bahn, S-Bahn, trams and buses, car sharing and bike lanes. The 'Deutschlandticket' (introduced in 2023) allows travel on all local public transport in Germany for a monthly flat fee. The debate about electric cars, hydrogen and the end of the combustion engine ('Verbrenner-Aus') is a hot topic in Germany."
+ }
+}
