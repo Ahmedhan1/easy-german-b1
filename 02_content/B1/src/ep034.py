@@ -54,12 +54,12 @@ unbestimmter Artikel | Nomen | indefinite article | die unbestimmten Artikel | �
 übrig lassen | Ausdruck | to leave (over) | Man lässt genau die Endung übrig | Lass mir ein Stück Kuchen übrig! | l=expression | g=Alltag
 umkehren | Verb, trennbar | to reverse, to turn around | in eine Frage umkehre | Wir müssen umkehren. | g=Bewegung | f=kehrt um – hat umgekehrt
 Pronomen | Nomen | pronoun | und dann das Pronomen | „Er“ ist ein Pronomen. | a=das | p=die Pronomen | g=Grammatik
-festhalten | Verb, trennbar | to note, to establish | Wir haben schon festgestellt | Halten wir fest: Es war ein Fehler. | g=Kommunikation | f=hält fest – hat festgehalten
+feststellen | Verb, trennbar | to establish, to notice | Wir haben schon festgestellt | Ich stelle fest, dass es regnet. | g=Kommunikation | f=stellt fest – hat festgestellt
 jemandem auf den Wecker gehen | Ausdruck | to get on sb's nerves | Das geht mir sowieso auf'n Wecker. | Der Lärm geht mir auf den Wecker. | l=expression | g=Gefühle
 genervt | Adj. | annoyed | genervt vom Online-Shopping | Ich bin total genervt. | g=Gefühle
 umgangssprachlich | Adj. | colloquial | eher umgangssprachlich | Das Wort ist umgangssprachlich. | g=Sprache
 Apostroph | Nomen | apostrophe | mit Apostroph | In „geht's“ steht ein Apostroph. | a=der | p=die Apostrophe | l=extra | g=Schrift
-Hörverständnis | Nomen | listening comprehension | Hören | Ich übe mein Hörverständnis mit Podcasts. | a=das | p=(kein Plural) | g=Lernen
+Hörverständnis | Nomen | listening comprehension | Achtet beim Hören mal wirklich darauf | Ich übe mein Hörverständnis mit Podcasts. | a=das | p=(kein Plural) | g=Lernen
 """)
 c.grammar_new("kontraktionen_gesprochen", "Verkürzungen im gesprochenen Deutsch", "Contractions in spoken German",
  "In fast, informal speech, Germans merge and shorten words. You don't have to speak like this, but you need to recognise these forms to understand natives. Writing them is only common in chats and informal texts (often with an apostrophe).",
