@@ -1,0 +1,1589 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 399,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo Leute, wir sind heute an einer\nechten Universität.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 6759,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Willkommen an der Uni Victoria\nUniversity of Wellington.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 11120,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind in Wellington, Neuseeland und\nJanusch, heute ist es soweit. Du wirst",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 17080,
+    "dDurationMs": 6119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "endlich ein Student.\nEine richtige Ehre für mich.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 20920,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie alt bist du jetzt, Janusch?\nIch bin jetzt 66.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 25880,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist doch genau der richtige Moment,\num ein Studium zu beginnen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 31160,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Richtig, ein Studium im Alter. Wir\nbegleiten heute Janusch auf seinem",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 36719,
+    "dDurationMs": 7761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ersten Studientag zusammen mit den\nStudentinnen der Victoria University of",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 42320,
+    "dDurationMs": 6205,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wellington. Los geht's.\nLos geht's.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 46505,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 55199,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch, unsere erste Station heute ist\nder Deutschunterricht.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 60519,
+    "dDurationMs": 8521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind jetzt im Anfängerkurs.\nDu sprichst aber schon Deutsch, oder?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 66400,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "So in etwa. Ja.\nHallo Janusch.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 70360,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, guten Tag Frau Professorin Monika.\nAber Janusch, für dich bin ich doch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 76119,
+    "dDurationMs": 4721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Moni.\nHallo Moni.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 79000,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da haben wir schon ein sehr\ninteressantes Thema. Wie spricht man die",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 83880,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lehrenden oder die Professorinnen in der\nUni an? Wie macht man das hier in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 89479,
+    "dDurationMs": 8521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Neuseeland? Wie nennen dich deine\nStudierenden, Monika?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 93479,
+    "dDurationMs": 11121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sie nennen mich Monika oder Moni.\nDas ist sehr nett und sehr informell. In",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 101479,
+    "dDurationMs": 8361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland ist das ein bisschen anders.\nEs kommt darauf an, welches Fach, wie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 107520,
+    "dDurationMs": 8199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Atmosphäre an der Uni ist.\nVielleicht kommt es auch auf das Alter",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 112119,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Lehrenden an. An meiner Uni mussten\nwir die Professorinzen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 117840,
+    "dDurationMs": 8879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und wir haben Sie angesprochen mit Guten\nTag Herr Professor oder guten Tag Frau",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 123840,
+    "dDurationMs": 8039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Professorin und dann kommt der Nachname\nFrau Professorin Tempan.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 129560,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist die große Frage heute in diesem\nKurs. Du oder sie?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 134760,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch, bist du bereit?\nIch bin bereit und ich bin auch sehr",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 138720,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "froh, dass wir das machen. Ich Übungen\nfür dich.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 143000,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch muss jetzt bei einer Übung\nmitmachen und heute soll in diesem Kurs",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 148440,
+    "dDurationMs": 9400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nämlich genau das geklärt werden. Du\noder sie? Monika, du hast Janusch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 154599,
+    "dDurationMs": 11560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eingeladen bei einer Übung mitzumachen.\nWas ist die Übung? Wir spielen eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 161120,
+    "dDurationMs": 12399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kleine Szene und du Janusch musst raten,\nob du zu dieser Alltagssituation jetzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 169319,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit du oder sie reagierst.\nDas wird mit Sicherheit nicht so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 174840,
+    "dDurationMs": 6759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach.\nDas wird schwierig.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 178360,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Guten Tag, ich bin Annelene Beboch. Ich\nbin Präsidentin der Generalversammlung",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 184280,
+    "dDurationMs": 8959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Verein Nationen und jetzt bin ich zu\nBesuch im Neuseeland.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 190319,
+    "dDurationMs": 6521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Anna Lena, willkommen in New Zealand.\nWas geht ab?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 197360,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Monika, wie bewertest du Januschs\nPerformance?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 201319,
+    "dDurationMs": 8321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, leider Janusch hat das nicht so gut\ngeklappt. Eigentlich wird man eine",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 207200,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Politikerin sitzen, wenn man im\nEmpfangskomitee",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 211159,
+    "dDurationMs": 4921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist.\nAuch in Neuseeland.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 213879,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auch in Neuseeland.\nAber da du bekommst was Süßes.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 221680,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gerne,\ndenn im Deutschkurs",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 224560,
+    "dDurationMs": 8519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bekommen die Anfänger und Anfängerinnen\nwas Süßes, wenn sie Fehler machen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 230519,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist das in ganz Neuseeland so oder\nnur bei dir? nur bei mir.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 235599,
+    "dDurationMs": 8521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eine gute Methode. Ich nehme schon\netwas, was ich mir verdient habe. Ja,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 241599,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unbedingt. Der Trick ist, Janusch, dass\ndu dir die Fehler merkst, sonst",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 247040,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schmecken sie im Test nicht so süß.\nJa,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 251560,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "interessante Unterrichtsmethode, Monika.\nDanke.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 255560,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nicht dutzen, immer sitzen\nbei Politikern.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 263967,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 267840,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt sind wir in der Uniibliothek\nund Rebecca, hier gibt es etwas",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 273840,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Besonderes. Was ist das?\nSo, wir haben grüneshnen für die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 280000,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Studenten, die an einem Projekt arbeiten\nmussten und blauen Sohnen, wo sich zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 286120,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Studenden konzentrieren und ihrer\nAufgaben bearbeiten können.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 290919,
+    "dDurationMs": 6361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, also es gibt eine laute und eine\nleise Zone.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 294960,
+    "dDurationMs": 9079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist interessant. Ich glaube, bei mir\nin der Uni gab es nur die blaue Zone.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 300880,
+    "dDurationMs": 9879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir waren immer alle ruhig und hier in\nder Bibliothek ist es richtig belebt.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 307360,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Menschen hängen ab und haben Spaß.\nJa, genau. [gelächter]",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 312759,
+    "dDurationMs": 8481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch, jetzt sind wir mitten in der\nBibliothek. Was macht man in einer Uni",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 319680,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bibliothek?\nÄhm, man kommt vorbei, man lässt sich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 323919,
+    "dDurationMs": 8801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "inspirieren, man findet gute Bücher, man\nbegleicht die Gebühren, die man verpasst",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 330360,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat zu bezahlen für die letzten Bücher,\ndie man ausgelehen hat und zu spät",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 335759,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zurückgebracht hat.\nIn einer Uniibliothek kann man natürlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 339960,
+    "dDurationMs": 9120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bücher kostenlos ausleihen als Student,\naber bei mir war das so, wenn man sie zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 346360,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "spät zurückgibt, muss man Gebühren\nzahlen. Ja. Als ich meine Masterarbeit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 352400,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geschrieben habe, hatte ich 200 Bücher\nausgeliehen und dann habe ich bei vielen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 359160,
+    "dDurationMs": 8879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Büchern das Datum verpasst und musste\ngleich ganz viele Gebühren zahlen, weil",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 365319,
+    "dDurationMs": 6481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "50 Bücher auf einmal zu spät waren.\nJa. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 369080,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Komm, wir setzen uns in die Ecke und\nlesen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 372400,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau, das ist das andere, was man in\nder Bibliothek machen kann und zwar",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 376160,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "entspannt hinsetzen und lesen und\nnachdenken. Es ist ein sehr schöner Ort",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 382160,
+    "dDurationMs": 9039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier.\nJetzt sitzen wir in der Bibliothek.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 387319,
+    "dDurationMs": 8761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch liest ein Buch über Kant und ich\nspreche mit Mel. Mel, du studierst hier",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 394400,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "an der Victoria University.\nJa.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 397000,
+    "dDurationMs": 7319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was ist dein Fach? Was studierst du?\nIch studiere internationale Beziehungen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 403039,
+    "dDurationMs": 8961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Deutsch.\nWow, das ist eine schöne Kombination.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 407160,
+    "dDurationMs": 10719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, es ist sehr interessant. Janusch,\nist dein Buch interessant?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 413599,
+    "dDurationMs": 9521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist sehr interessant. Es ist äh nicht\nein Buch vornkan, sondern Überkannt. Und",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 420720,
+    "dDurationMs": 8159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "genau das würde ich allen empfehlen zu\nlesen, bevor man an die sich an die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 426080,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Originale wirkt. Lisa, in eurer\nBibliothek gibt es viele Besonderheiten.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 432280,
+    "dDurationMs": 9400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was bedeuten die Flaggen hier? Also äh\nwir können die südpazifischen Plagen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 438319,
+    "dDurationMs": 10280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier sehen. Ähm und sie spielen eine\nrepräsentative Rolle sozusagen und ja",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 445360,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stehen für kulturell Vielfalt und starke\nZusammenarbeit zwischen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 451199,
+    "dDurationMs": 6241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Neuseeland und andere Länder.\nUnd wahrscheinlich habt ihr auch viele",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 455080,
+    "dDurationMs": 9200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "internationale Studierende hier.\nAuf jeden Fall haben wir so viele",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 459639,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "internationale Studierenden. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 465710,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 467919,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn ich hier in der Bücherei bin,\nbekomme ich direkt Lust, neue Dinge zu",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 473000,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lernen. Und vielleicht habt ihr ja auch\nLust mit uns noch mehr Deutsch zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 478039,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lernen, denn ihr könnt noch mehr machen\nals nur unsere Videos gucken. Ihr könnt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 482960,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zu unseren Videos interaktive Übungen\nmachen und euer Deutsch vertiefen. Das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 488520,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht ganz einfach. Ihr werdet ein\nMitglied von EasyGerman bei",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 492000,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "easygerman.org/membership\nund dann bekommt ihr Zugang zu unserer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 496319,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lernplattform. Dort gibt es wahnsinnig\nviele tolle Übungen und es gibt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 501319,
+    "dDurationMs": 8641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lernpfade. Da könnt ihr sagen, welches\nNiveau ihr lernen möchtet und könnt dann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 507120,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all unsere Videos und unsere Übungen in\nder richtigen Reihenfolge durcharbeiten",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 512880,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Schritt für Schritt euer Deutsch\nverbessern.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 525399,
+    "dDurationMs": 11681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, jetzt sind wir an einem ganz\nbesonderen Ort. Auf eurem Campus gibt es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 533080,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine Kunstgalerie Isaac. Se, was ist das\nfür ein Ort?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 538120,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, wir sind in gerade in der RMA\nGalerie auf dem Campus. an die",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 543120,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ausstellungen in diese Galerie\ngelegentlich wechs gelegentlich und die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 547760,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eigent ist kostenmos. Ah\nja,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 550320,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist toll. Ein Ort zum Entspannen und\num Kunst zu konsumieren während des",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 555880,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Studentenalltags.\nDas gibt es in Deutschland an den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 559920,
+    "dDurationMs": 11159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meisten Unis, glaube ich, nicht. Ja, ist\ntotal cool. Also gerade sind wir am",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 567040,
+    "dDurationMs": 9799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ersten Stockwerk und im Moment gibt es\neine Ausstellung mit dem Schwerpunkt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 573279,
+    "dDurationMs": 9680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tetri Whitangi. Also hier gibt's viele\nKunstwerke von eminenter Modi Künstlern",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 579720,
+    "dDurationMs": 3239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Künstlerinnen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 588200,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was sehen wir hier?\nAlso ein sehr auffallendes Gemälde. Es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 593680,
+    "dDurationMs": 9200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heißt Tangatafenur. Das bedeutet die\nMenschen des Landes und es ist von Robin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 599320,
+    "dDurationMs": 9360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kahukia gemalt. Ich finde es sehr schön.\nJanusch, wie findest du dieses Gemälde?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 605959,
+    "dDurationMs": 9401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich finde dieses Gemälde sehr stark,\nsehr schön, auch sehr ausdrucksstark.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 612320,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe noch mir die Zeit genommen, um\näh äh diese Schönheit dieses Gemäldes",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 618560,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder die die Stärke dieses Gemeldes auf\nmich wirken zu lassen. Und äh es ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 624279,
+    "dDurationMs": 9401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber nicht schwierig, dieses Gemälde\nauch zu verstehen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 629200,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kunstexperte Jan Schamierski.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 637322,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 639920,
+    "dDurationMs": 9719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jakob, wo sind wir jetzt?\nHier sind wir im Huntergebäuder, das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 646399,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erste Ärzteoffizielle Gebäude der\nUniversität.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 651839,
+    "dDurationMs": 5721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "M\nund hier sitzt auch die Verwaltung und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 654639,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "da kommt gerade die Prorektorin der Uni.\nWas für ein Zufall.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 658920,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, Kob, wie geht's? Joder, ganz gut,\ndanke. Wir filmen gerade eine Zähne mit",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 664480,
+    "dDurationMs": 5599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Karie und Janusch vor unserer Deutsch\ncourse.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 667600,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Na toll. Studiert ihr den aller Deutsch?\nJa, studierst du noch Deutsch?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 671959,
+    "dDurationMs": 7481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich studiere immer noch Deutsch. Ich\nstudiere Deutsch schon seit 40 Jahren",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 676920,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und heute studiere ich Deutsch seit 40\nJahren und einem Tag an ihrer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 681680,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Universität.\nFantastisch. Herzliche Willkommen an",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 685959,
+    "dDurationMs": 3401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unsere Universität.\nDanke schön und Janes.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 688880,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Danke.\nDanke schön. Danke schön. Wiedersehen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 691600,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wiedersehen. Das war ja eine spontane\nBegegnung, Janusch.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 695720,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, ich bin immer noch beeindruckt.\nJetzt bist du auch offiziell willkommen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 699639,
+    "dDurationMs": 6514,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier an der Uni.\nAls Student wo ist mein Doktortitel?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 704133,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]"
+    } ]
+  }, {
+    "tStartMs": 713200,
+    "dDurationMs": 7759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch, jetzt sind wir in einem sehr\nfeierlichen Raum. Ein feierlicher und",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 718480,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber auch ein gemütlicher Raum.\nFibi, du hast uns hier hingebracht. Was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 724040,
+    "dDurationMs": 8599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "studierst du?\nJa, so Kai, ich habe studiert Musik an",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 729079,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Otago Universität und jetzt ich\nstudiere Deutsch mit Victoria",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 735199,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Universität.\nMusik und Deutsch, das scheint die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 738639,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "perfekte Kombination zu sein. Janusch,\ndu interessierst dich auch für Musik?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 743000,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, auf jeden Fall. Jetzt kannst du z.B.\nSchubert singen. Oh ja,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 747360,
+    "dDurationMs": 3800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja.\nJa,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 748279,
+    "dDurationMs": 6761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil ich bin sehr interessiert. Ja.\nWie wäre es, wenn ihr beiden zusammen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 753480,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "etwas Musik macht?\nJa. Janusch, möchtest du singen mit mir?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 758800,
+    "dDurationMs": 4839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, ja.\nJa, perfekt.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 762440,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Los geht's.\nLos geht's. Janusch und Fibi üben jetzt",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 767839,
+    "dDurationMs": 6921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "singen. Ich glaube, sie wollen gleich\neinen Konzert geben.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 788199,
+    "dDurationMs": 3961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pa pa pa",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 802480,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pa\npa.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 807624,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[jubel][applaus]"
+    } ]
+  }, {
+    "tStartMs": 819760,
+    "dDurationMs": 9400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt sind wir in der Cafeteria.\nHier arbeitet Nick und er spricht auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 826240,
+    "dDurationMs": 8440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch. Was für ein Glück. Jetzt können\nwir etwas auf Deutsch bestellen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 832160,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, ich hätte gerne einen Kaffee und\nzwar den Long Black.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 836959,
+    "dDurationMs": 6281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nUnd ich hätte gerne den Chi Cup.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 840720,
+    "dDurationMs": 8039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könnte ich bitte ein Stück Lolliooken\nbekommen? Nick, du sprichst auch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 846440,
+    "dDurationMs": 8839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch. Wie kommt das?\nAlso aus 14 war hatte ich Gelegenheit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 851639,
+    "dDurationMs": 8961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch auf Lingo zu lernen und das war\nmir so spaßig und dann zwei Jahre später",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 858160,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hatte ich Gelegenheit in Chaosruh als\nAsda Schule zu Wen. Also ich war zwei",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 863600,
+    "dDurationMs": 8239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Monaten in Chaosruhe und danach in der\nUni war Deutsch einen meinen Halfächen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 869320,
+    "dDurationMs": 8079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und ich war nur einmal in Deutschland,\naber ich freue mich sehr ähm auf so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 874360,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einer Gelegenheit mal durchzuüben. Ja.\nSchön, dass wir bei dir auf Deutsch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 879160,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bestellen können in Neuseeland. Wir\nhaben jetzt unser Essen bekommen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 884639,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Elisabeth, was hast du bestellt?\nIch habe ein Stück neuseeländisches",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 889920,
+    "dDurationMs": 7919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lolliuchen bekommen.\nEin Stück Kuchen. Und was ist das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 894759,
+    "dDurationMs": 7721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also für dich, Janusch? Wir haben einen\nKäseskon bestellt. Es ist sehr typisch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 900959,
+    "dDurationMs": 7401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "neuseeländisches.\nEs ist als wie ein Muffin, aber dichter.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 906160,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, Janusch, willst du das probieren?\nEin Käsescone?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 910720,
+    "dDurationMs": 3280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gerne.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 915160,
+    "dDurationMs": 11119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Endlich probiert Janusch etwas Lokales.\nSchmeckt sehr lecker und sehr sättigend.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 923240,
+    "dDurationMs": 9279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wir haben noch Butter dabei.\nKäse, Butter, Schmacko Fatz.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 931120,
+    "dDurationMs": 5719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr lecker.\nOkay, wollen wir unseren Kuchen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 934319,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "probieren, Elisabeth.\nWow, mein Kuchen ist sehr süß.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 944000,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Klaust du etwa Elisabeth Kuchen?\nElisabeth hat mich eingeladen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 950279,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Elisabeth, hast du Janusch eingeladen?\nNa klar, [gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 955160,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stimmt gar nicht. Ich habe mich selber\neingeladen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 959079,
+    "dDurationMs": 3601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie immer Janusch,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 973240,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt seid ihr dran. Wir wollen von euch\nwissen, welches Fach studiert ihr oder",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 978160,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "welches Fach würdet ihr gerne studieren,\nwenn ihr noch mal studieren könntet.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 982639,
+    "dDurationMs": 7841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schreibt uns einen Kommentar und danke\nIsaac Pibi und an alle Leute hier an der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 988399,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Victoria University in Wellington. Es\nwar wirklich schön bei euch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 991839,
+    "dDurationMs": 9201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gerne. Wie war dein Tag an der Unianos?\nEs war absolut wunderschön. Ähm",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 998880,
+    "dDurationMs": 7079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euer Uni ist total schön. Ihr habt das\nwahrscheinlich jetzt schon im Video",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1002440,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gesehen. Ähm, das Singen war eine die\ngrößte Überraschung meines Lebens",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1008711,
+    "dDurationMs": 4368,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]"
+    }, {
+      "utf8": "\nund ich nehme ein Souvenir mit nach",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1011279,
+    "dDurationMs": 6281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hause, nämlich diesen Stock, dass ich\nhier gerade gefunden habe. Es fährt mit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1015560,
+    "dDurationMs": 8600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mir zurück nach Berlin.\nTolles Souvenir. Danke fürs Zusehen und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1020480,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bis [musik] bald. Bis ciao.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1025086,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  } ]
+}

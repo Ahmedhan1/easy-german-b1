@@ -1,0 +1,547 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "juJustifCode": 2
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 70,
+    "rcRows": 1,
+    "ccCols": 32
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 73,
+    "rcRows": 2,
+    "ccCols": 32
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 1160,
+    "segs": [ {
+      "utf8": "Sagen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 1160,
+    "dDurationMs": 1600,
+    "segs": [ {
+      "utf8": "Ich sage"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 2760,
+    "dDurationMs": 1240,
+    "segs": [ {
+      "utf8": "Ich sage: Hallo."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 4000,
+    "dDurationMs": 1560,
+    "segs": [ {
+      "utf8": "Du sagst"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 5560,
+    "dDurationMs": 3840,
+    "segs": [ {
+      "utf8": "Du sagst nichts."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 9400,
+    "dDurationMs": 960,
+    "segs": [ {
+      "utf8": "Er sagt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 10360,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "Er sagt Quatsch."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 13760,
+    "dDurationMs": 1360,
+    "segs": [ {
+      "utf8": "Quatsch!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 15120,
+    "dDurationMs": 1360,
+    "segs": [ {
+      "utf8": "Sie sagt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 16480,
+    "dDurationMs": 2520,
+    "segs": [ {
+      "utf8": "Sie sagt: Aua!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 19000,
+    "dDurationMs": 1000,
+    "segs": [ {
+      "utf8": "Aua!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 20000,
+    "dDurationMs": 1480,
+    "segs": [ {
+      "utf8": "Es sagt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 21480,
+    "dDurationMs": 2520,
+    "segs": [ {
+      "utf8": "Es sagt mir nichts."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 24000,
+    "dDurationMs": 1480,
+    "segs": [ {
+      "utf8": "Wir sagen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 25480,
+    "dDurationMs": 3120,
+    "segs": [ {
+      "utf8": "Wir sagen: Willkommen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 28600,
+    "dDurationMs": 2200,
+    "segs": [ {
+      "utf8": "Ihr sagt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 30800,
+    "dDurationMs": 1800,
+    "segs": [ {
+      "utf8": "Ihr sagt Tschüss."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 32600,
+    "dDurationMs": 2280,
+    "segs": [ {
+      "utf8": "Tschüss!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 34880,
+    "dDurationMs": 1600,
+    "segs": [ {
+      "utf8": "Sie sagen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 36480,
+    "dDurationMs": 3040,
+    "segs": [ {
+      "utf8": "Sie sagen: Auf Wiedersehen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 39520,
+    "dDurationMs": 2920,
+    "segs": [ {
+      "utf8": "Auf Wiedersehen! - Auf Wiedersehen!"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 42440,
+    "dDurationMs": 1000,
+    "segs": [ {
+      "utf8": "Machen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 43440,
+    "dDurationMs": 1120,
+    "segs": [ {
+      "utf8": "Ich mache"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 44560,
+    "dDurationMs": 3040,
+    "segs": [ {
+      "utf8": "Ich mache ein Video für euch."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 47600,
+    "dDurationMs": 1760,
+    "segs": [ {
+      "utf8": "Du machst"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 49360,
+    "dDurationMs": 2920,
+    "segs": [ {
+      "utf8": "Du machst mit."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 52280,
+    "dDurationMs": 1320,
+    "segs": [ {
+      "utf8": "Er macht"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 53600,
+    "dDurationMs": 3880,
+    "segs": [ {
+      "utf8": "Er macht nichts."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 57480,
+    "dDurationMs": 1240,
+    "segs": [ {
+      "utf8": "Sie macht"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 58720,
+    "dDurationMs": 3160,
+    "segs": [ {
+      "utf8": "Sie macht mich verrückt."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 61880,
+    "dDurationMs": 1920,
+    "segs": [ {
+      "utf8": "Es macht"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 63800,
+    "dDurationMs": 4000,
+    "segs": [ {
+      "utf8": "Es macht alles keinen Sinn."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 67800,
+    "dDurationMs": 1320,
+    "segs": [ {
+      "utf8": "Wir machen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 69120,
+    "dDurationMs": 7480,
+    "segs": [ {
+      "utf8": "Wir machen etwas Geheimes."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 76600,
+    "dDurationMs": 1160,
+    "segs": [ {
+      "utf8": "Ihr macht"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 77760,
+    "dDurationMs": 3720,
+    "segs": [ {
+      "utf8": "Ihr macht uns glücklich mit einem Like."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 81480,
+    "dDurationMs": 1360,
+    "segs": [ {
+      "utf8": "Sie machen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 82840,
+    "dDurationMs": 7960,
+    "segs": [ {
+      "utf8": "Sie machen Krach."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 90800,
+    "dDurationMs": 480,
+    "segs": [ {
+      "utf8": "Hören"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 91280,
+    "dDurationMs": 1560,
+    "segs": [ {
+      "utf8": "Ich höre"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 92840,
+    "dDurationMs": 8880,
+    "segs": [ {
+      "utf8": "Ich höre Cari und Ana."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 101720,
+    "dDurationMs": 1520,
+    "segs": [ {
+      "utf8": "Du hörst"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 103240,
+    "dDurationMs": 3200,
+    "segs": [ {
+      "utf8": "Du hörst mir nicht zu."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 106440,
+    "dDurationMs": 1520,
+    "segs": [ {
+      "utf8": "Er hört"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 107960,
+    "dDurationMs": 3200,
+    "segs": [ {
+      "utf8": "Er hört nichts."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 111160,
+    "dDurationMs": 1960,
+    "segs": [ {
+      "utf8": "Sie hört"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 113120,
+    "dDurationMs": 4480,
+    "segs": [ {
+      "utf8": "Sie hört Stimmen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 117600,
+    "dDurationMs": 1960,
+    "segs": [ {
+      "utf8": "Es hört"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 119560,
+    "dDurationMs": 5360,
+    "segs": [ {
+      "utf8": "Es hört sich gut an."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 124920,
+    "dDurationMs": 1720,
+    "segs": [ {
+      "utf8": "Wir hören"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 126640,
+    "dDurationMs": 11160,
+    "segs": [ {
+      "utf8": "Wir hören Musik."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 137800,
+    "dDurationMs": 800,
+    "segs": [ {
+      "utf8": "Ihr hört"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 138600,
+    "dDurationMs": 3760,
+    "segs": [ {
+      "utf8": "Cari, Michael!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 142360,
+    "dDurationMs": 2360,
+    "segs": [ {
+      "utf8": "Ihr hört mich nicht."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 144720,
+    "dDurationMs": 1680,
+    "segs": [ {
+      "utf8": "Sie hören"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 146400,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "Sie hören mir nicht zu."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 150640,
+    "dDurationMs": 3560,
+    "segs": [ {
+      "utf8": "Und jetzt seid ihr dran: In unserer App Seedlang"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 154200,
+    "dDurationMs": 3200,
+    "segs": [ {
+      "utf8": "könnt ihr selbst interaktiv die Konjugationen"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 157400,
+    "dDurationMs": 3360,
+    "segs": [ {
+      "utf8": "von deutschen Verben üben. Unter anderem könnt ihr dort"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 160760,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "eure Aussprache üben und ihr könnt auf die Untertitel"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 164160,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "draufklicken und dort Informationen zur Grammatik"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 167560,
+    "dDurationMs": 3360,
+    "segs": [ {
+      "utf8": "und zu den Übersetzungen erhalten. Probiert es mal aus,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 170920,
+    "dDurationMs": 3520,
+    "segs": [ {
+      "utf8": "hier geht es direkt zu Seedlang und hier könnt ihr"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 174440,
+    "dDurationMs": 3960,
+    "segs": [ {
+      "utf8": "Easy German abonnieren und das solltet hr unbedingt machen."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 178400,
+    "dDurationMs": 8280,
+    "segs": [ {
+      "utf8": "Viel Spaß und bis nächste Woche!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  } ]
+}

@@ -1,0 +1,361 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 480,
+    "dDurationMs": 18799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo heute sprechen wir ganz\nlangsam weil dieses Video ist extra für",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 14120,
+    "dDurationMs": 12360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Leute die jetzt anfangen Deutsch zu\nlernen heute beschäftigen wir uns mit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 24359,
+    "dDurationMs": 14040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den\nNomen ganz wichtig ist im deutschen dass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 31960,
+    "dDurationMs": 15560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr zu der Vokabel auch den Artikel dazu\nlernt im Deutschen haben wir drei",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 43840,
+    "dDurationMs": 12840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verschiedene Artikel ein\nmaskulinartikel der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 50960,
+    "dDurationMs": 12279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein ein feminin Artikel die\neine und ein neutralen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 60719,
+    "dDurationMs": 11521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das\nein jetzt üben wir das Los geht's yay",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 69320,
+    "dDurationMs": 14479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist ein\nBaum der Baum der Baum ist grün was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 80360,
+    "dDurationMs": 10439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das das ist der\nBaum das ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 87680,
+    "dDurationMs": 12799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrrad das Fahrrad\ndas Fahrrad ist schwarz was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 96200,
+    "dDurationMs": 10400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das das ist das\nFahrrad das ist eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 104200,
+    "dDurationMs": 9760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Brücke die\nBrücke die Brücke ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 110520,
+    "dDurationMs": 11959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "braun was ist\ndas das ist die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 118840,
+    "dDurationMs": 12520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Brücke was ist eine\nBlume die Blume die Blume ist lila was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 129360,
+    "dDurationMs": 13680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist\ndas das ist die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 136160,
+    "dDurationMs": 11520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Blume das ist ein Auto das Auto das Auto\nist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 144560,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rot was ist\ndas das ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 150360,
+    "dDurationMs": 13879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das\nAuto das ist eine Schaukel warte",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 158480,
+    "dDurationMs": 9679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt die Schaukel die Schaukel ist\nschwarz was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 168640,
+    "dDurationMs": 18440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das das ist die Schaukel das ist ein\nWagen der Wagen der Wagen ist blau und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 183599,
+    "dDurationMs": 8441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rot was ist\ndas das ist der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 192200,
+    "dDurationMs": 13599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wagen das ist ein Schuh der Schuh der\nSchuh ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 199799,
+    "dDurationMs": 18121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "blaugrau was ist das das ist der\nSchuh das ist ein Schrank der Schrank",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 211640,
+    "dDurationMs": 12280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Schrank ist braun was ist das das\nist der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 219879,
+    "dDurationMs": 14041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schrank das ist eine\nWippe die Wippe die Wippe ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 230280,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rot was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 234519,
+    "dDurationMs": 10000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das das ist die Wippe\nein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 242159,
+    "dDurationMs": 13920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Geländer das\nGeländer das Geländer ist grau was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 252040,
+    "dDurationMs": 15400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das das ist das\nGeländer das ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 259840,
+    "dDurationMs": 13960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tor das Tor das ist ein silbernes Tor\nwas ist das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 270120,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist das Tor\nalso lern immer zu dem Nomen auch den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 278039,
+    "dDurationMs": 10681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Artikel\ndazu wenn eine Sache bestimmt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 284720,
+    "dDurationMs": 13000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist benutzt ihr den bestimmten Artikel\nder die das die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 292680,
+    "dDurationMs": 14040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sache wenn eine Sache unbestimmt ist\nbenutz die unbestimmten Artikel ein eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 303720,
+    "dDurationMs": 14160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein eine\nSache heute haben wir auf die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 312560,
+    "dDurationMs": 11280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Frage wer oder was ist das\ngeantwortet damit haben wir den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 322360,
+    "dDurationMs": 13040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nominativ\ngebildet im nächsten Video werden wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 328800,
+    "dDurationMs": 16839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auf die Frage wen oder was sehe ich\nAntworten diese Frage fragt nach dem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 340880,
+    "dDurationMs": 4759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Akkusativ bis dahin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 350880,
+    "dDurationMs": 3939,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  }, {
+    "tStartMs": 358639,
+    "dDurationMs": 3961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tschüss ه",
+      "acAsrConf": 0
+    } ]
+  } ]
+}

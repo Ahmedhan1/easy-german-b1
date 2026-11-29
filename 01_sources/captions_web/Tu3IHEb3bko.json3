@@ -1,0 +1,1071 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bonjour,\nhallo, ich bin heute für einen Tag in"
+    } ]
+  }, {
+    "tStartMs": 4720,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paris und nehme euch mit auf einen\nSpaziergang und später werde ich sogar"
+    } ]
+  }, {
+    "tStartMs": 11120,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein paar von euch hier treffen. Los\ngeht's."
+    } ]
+  }, {
+    "tStartMs": 20960,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 24235,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen]"
+    } ]
+  }, {
+    "tStartMs": 28820,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 31440,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen]"
+    } ]
+  }, {
+    "tStartMs": 34715,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 39300,
+    "dDurationMs": 2675,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen]\n[musik]"
+    } ]
+  }, {
+    "tStartMs": 48880,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bonjour. Ah, un croissant\neh",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 53480,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "un cappuccino avec\nTo take away to go?"
+    } ]
+  }, {
+    "tStartMs": 57640,
+    "dDurationMs": 2960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah\nalle.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 60160,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "To go?\nTo go.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 62240,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe mir ein Croissant und einen\nCappuccino auf Französisch bestellt,"
+    } ]
+  }, {
+    "tStartMs": 68680,
+    "dDurationMs": 7355,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denn ich lerne gerade ein bisschen\nFranzösisch."
+    } ]
+  }, {
+    "tStartMs": 74015,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 78600,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 85760,
+    "dDurationMs": 2880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fantastique.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 94976,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik][singen]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 106111,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 109280,
+    "dDurationMs": 10480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das hier ist die Kirche Sacré-Cœur. Das\nbedeutet",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 115280,
+    "dDurationMs": 11560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heiliges Herz. Hier gibt es sehr viele\nTouristen und einen fantastischen"
+    } ]
+  }, {
+    "tStartMs": 123000,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ausblick auf die Stadt."
+    } ]
+  }, {
+    "tStartMs": 134931,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen][musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 140826,
+    "dDurationMs": 3985,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]\n[singen]"
+    } ]
+  }, {
+    "tStartMs": 147376,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen]"
+    } ]
+  }, {
+    "tStartMs": 150000,
+    "dDurationMs": 10520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dieser Stadtteil Montmartre ist bekannt\nfür seine vielen Gassen und hier gibt es",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 156760,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch viele Künstlerinnen und Künstler.\nVielleicht kennt ihr den Film \"Die"
+    } ]
+  }, {
+    "tStartMs": 162600,
+    "dDurationMs": 6446,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fabelhafte Welt der Amelie\". Der wurde\nauch hier gedreht."
+    } ]
+  }, {
+    "tStartMs": 167026,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[singen]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 174231,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik][singen]"
+    } ]
+  }, {
+    "tStartMs": 184200,
+    "dDurationMs": 9720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eigentlich war ich hier in Paris mit\nKari und Janosch verabredet, aber die",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 190360,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beiden sind krank geworden. Ich rufe sie\nmal an."
+    } ]
+  }, {
+    "tStartMs": 205680,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo ihr beiden."
+    } ]
+  }, {
+    "tStartMs": 210680,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bonjour."
+    } ]
+  }, {
+    "tStartMs": 215400,
+    "dDurationMs": 11200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh je, ihr klingt sehr krank.\nJa, das sind wir leider auch."
+    } ]
+  }, {
+    "tStartMs": 222600,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh nein, das tut mir sehr leid.\nWir haben gehofft, dass es bis heute bis",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 230120,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "morgen vorbei geht. alle\nDie Krankheit ist ja"
+    } ]
+  }, {
+    "tStartMs": 237360,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Immer noch da\nImmer noch da",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 240280,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich vermisse euch hier in Paris\nWir vermissen dich auch Manuel",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 248400,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Werdet schnell\nIst es schön dort?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 250520,
+    "dDurationMs": 7999,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist sehr schön hier, das Wetter ist\nfantastisch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 254760,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Paris ist eine schöne Stadt\nSag uns lieber dass es regnet und wir"
+    } ]
+  }, {
+    "tStartMs": 261480,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nichts verpassen\nEs regnet und es schneit und es ist grau"
+    } ]
+  }, {
+    "tStartMs": 267040,
+    "dDurationMs": 4879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und hässlich hier\nJuhu"
+    } ]
+  }, {
+    "tStartMs": 270200,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja\nOkay, da jetzt geht es uns besser",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 275103,
+    "dDurationMs": 6697,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nIch wünsche euch eine schnelle und gute",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 279600,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genesung\nDankeschön"
+    } ]
+  }, {
+    "tStartMs": 282919,
+    "dDurationMs": 7161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dankeschön Manuel und dankeschön Robert\nBis bald ihr beiden",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 289600,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ciao\nSpaß in Paris ohne uns",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 293360,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, es ist echt nicht schön",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 297200,
+    "dDurationMs": 5719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tschüss, a bientôt\nCiao",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 300560,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "A bientôt\nSo schade, dass die beiden nicht hier",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 305880,
+    "dDurationMs": 2840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sein können"
+    } ]
+  }, {
+    "tStartMs": 310919,
+    "dDurationMs": 4881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hier gibt es schöne Kunst"
+    } ]
+  }, {
+    "tStartMs": 323573,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 330760,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Robert, [musik]\nwie gefällt dir der Tag in Paris mit",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 333840,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mir?\nSehr gut eigentlich, ist ein bisschen"
+    } ]
+  }, {
+    "tStartMs": 336960,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stressig, weil so viele Menschen\nunterwegs sind"
+    } ]
+  }, {
+    "tStartMs": 340280,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist sehr voll im August in Paris\nJa, das mag ich nicht, also die Stadt",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 345640,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die ein bisschen zu stressig.\nWelche Ecke von Paris gefällt dir am"
+    } ]
+  }, {
+    "tStartMs": 350680,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "besten?\nÄh, ich glaube, die Bibliotheken in"
+    } ]
+  }, {
+    "tStartMs": 355400,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paris. Ich mag die am liebsten. Es gibt\nsehr viele schöne kleine Bibliotheken"
+    } ]
+  }, {
+    "tStartMs": 360920,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und größere auch, wo man da sitzen kann,\nein Buch lesen kann und sie sind so alt"
+    } ]
+  }, {
+    "tStartMs": 367200,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und die Architektur ist wunderschön.\nDas ist ein Top-Tipp von unserem"
+    } ]
+  }, {
+    "tStartMs": 372600,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Videoproduzenten Rabat.\nJetzt fahren wir mit der Seilbahn"
+    } ]
+  }, {
+    "tStartMs": 379400,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von Sacré-Cœur\nnach unten."
+    } ]
+  }, {
+    "tStartMs": 384280,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich finde es sehr süß, dass es dieses\nkurze Funiculaire gibt, damit man nicht"
+    } ]
+  }, {
+    "tStartMs": 391400,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit der Treppe den Berg heruntergehen\nmuss."
+    } ]
+  }, {
+    "tStartMs": 407160,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich mache eine kleine Pause und schaue\neine meiner Lieblingssendungen aus"
+    } ]
+  }, {
+    "tStartMs": 411880,
+    "dDurationMs": 8520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland. Das geht auch im Ausland\ndank unseres Sponsors NordVPN, denn mit"
+    } ]
+  }, {
+    "tStartMs": 418400,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "NordVPN kann ich mich mit einem\ndeutschen Server verbinden und so auf"
+    } ]
+  }, {
+    "tStartMs": 423440,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alle lokalen Inhalte zugreifen. Super\nzum Deutschlernen. Außerdem, egal ob auf"
+    } ]
+  }, {
+    "tStartMs": 430000,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Reisen oder zu Hause, ist NordVPN eine\nAll-in-One-App für digitale Sicherheit."
+    } ]
+  }, {
+    "tStartMs": 437080,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "NordVPN beinhaltet einen Antivirus der\nnächsten Generation und schützt mich vor"
+    } ]
+  }, {
+    "tStartMs": 443120,
+    "dDurationMs": 9600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Malware, Phishing und anderen\nBedrohungen im Internet. Ihr könnt"
+    } ]
+  }, {
+    "tStartMs": 448840,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "NordVPN 30 Tage risikofrei ausprobieren\nmit der 30-Tage-Geld-zurück-Garantie"
+    } ]
+  }, {
+    "tStartMs": 455480,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von Nord und wenn ihr euch für das\n2-Jahres-Paket mit unserem Code"
+    } ]
+  }, {
+    "tStartMs": 460280,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anmeldet, Easy German, der Link ist auch\nhier unten, dann bekommt ihr einen"
+    } ]
+  }, {
+    "tStartMs": 465320,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "riesigen Rabatt und vier extra Monate.\nProbiert das einfach mal risikofrei aus."
+    } ]
+  }, {
+    "tStartMs": 480640,
+    "dDurationMs": 8050,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die U-Bahn in Paris ist sehr voll, aber\nauch sehr schnell."
+    } ]
+  }, {
+    "tStartMs": 486670,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 502560,
+    "dDurationMs": 10200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wusstet ihr, dass es Easy German auch\nauf anderen Sprachen gibt? Neben mir",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 508880,
+    "dDurationMs": 10279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stehen Judith und Axel vom Easy French\nTeam. Judith, was haben wir heute vor?"
+    } ]
+  }, {
+    "tStartMs": 516280,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Heute wir machen eine Schiffahrt auf der\nSeine.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 520080,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zusammen mit Zuschauern von Easy French\nund von Easy German.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 525560,
+    "dDurationMs": 2520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Los geht's.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 543320,
+    "dDurationMs": 11400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir fahren mitten durch Paris. Hier ist\ndie berühmte Kirche Notre Dame.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 551600,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mal schauen, wen es hier auf dem Boot so\ngibt."
+    } ]
+  }, {
+    "tStartMs": 558720,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, hier sehe ich einen Celebrity.\n[gelächter]"
+    } ]
+  }, {
+    "tStartMs": 564920,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo Elin, du sprichst auch Deutsch.\nJa, ich spreche auch Deutsch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 570680,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vom Easy French Team.\nJa, das stimmt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 574640,
+    "dDurationMs": 10080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was sehen wir hier um uns herum?\nWir sehen ähm das äh Rathaus von Paris.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 583200,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist das Rathaus?\nJa, das ist das Rathaus. Hier es gibt",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 587400,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein altes Gebäude, das heißt La\nConciergerie und La Conciergerie war"
+    } ]
+  }, {
+    "tStartMs": 591760,
+    "dDurationMs": 9200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine alte ähm Gefängnis, eine alte\nGefängnis und damals war Marie"
+    } ]
+  }, {
+    "tStartMs": 597800,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Antoinette äh da drinnen. Ja.\nHélène kennt sich sehr gut aus in Paris."
+    } ]
+  }, {
+    "tStartMs": 604320,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn ich noch mehr über das Leben in\nFrankreich und in Paris erfahren will,"
+    } ]
+  }, {
+    "tStartMs": 609120,
+    "dDurationMs": 8440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "am liebsten zum Hören oder zum Schauen,\nwie geht das?"
+    } ]
+  }, {
+    "tStartMs": 613120,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh ja, kann man Easy French anschauen\nauf YouTube. Wir haben auch ein Podcast.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 620680,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der ist sehr gut, ich höre ihn seit\neinigen Wochen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 623680,
+    "dDurationMs": 11680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, ich das habe ich nicht gewusst.\nDas hier ist die älteste Brücke Paris",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 630720,
+    "dDurationMs": 9280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aus dem Jahre 1607.\nSeltsamerweise heißt sie die neue"
+    } ]
+  }, {
+    "tStartMs": 638360,
+    "dDurationMs": 10440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Brücke.\nHier ist er endlich, der Eiffelturm, La"
+    } ]
+  }, {
+    "tStartMs": 643400,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tour Eiffel. Ich sehe die Spitze."
+    } ]
+  }, {
+    "tStartMs": 658282,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 664880,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Katrina, wo kommst du her?\nIch komme aus San Francisco in den USA.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 669800,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wieso lernst du Deutsch?\nIch lerne Deutsch, ähm weil ich habe äh",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 675240,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein halbes Jahr in Berlin gewohnt, um\nein Praktikum zu machen. Und ähm jetzt"
+    } ]
+  }, {
+    "tStartMs": 681080,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bin ich seit einem Jahr äh mit einer\nSchweizerin zusammen und ähm"
+    } ]
+  }, {
+    "tStartMs": 687000,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es ist schön mit ihrer Familie Deutsch\nreden zu können."
+    } ]
+  }, {
+    "tStartMs": 691920,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und du einen Tipp für Deutschlernende?\nWie kann man so gut Deutsch lernen wie",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 697280,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du?\nÄhm, also, man muss"
+    } ]
+  }, {
+    "tStartMs": 702200,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr, sehr viel hören. Das ist was, was\nfür mich, mich am meisten geholfen hat,"
+    } ]
+  }, {
+    "tStartMs": 708320,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist einfach ähm\nalltäglich ein bisschen Deutsch"
+    } ]
+  }, {
+    "tStartMs": 714040,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zuzuhören.\nWas hörst du am liebsten?"
+    } ]
+  }, {
+    "tStartMs": 716720,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Am liebsten ähm habe ich die Harry\nPotter Audiobücher.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 723560,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auf Deutsch?\nAuf Deutsch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 725480,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Victor, hast du einen Tipp zum\nDeutschlernen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 729360,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Ähm\nschaut gerne Easy German an. Das ist",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 734280,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wirklich sehr hilfreich. Wenn es zu\nschnell ist, einfach auf 0,5"
+    } ]
+  }, {
+    "tStartMs": 739520,
+    "dDurationMs": 8600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "setzen, dann ist es viel angenehmer. Man\nversteht auch, wenn man nicht die super"
+    } ]
+  }, {
+    "tStartMs": 744680,
+    "dDurationMs": 9880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "äh slow ähm anschaut. Das ist\n0,5 Geschwindigkeit bei YouTube."
+    } ]
+  }, {
+    "tStartMs": 751720,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Judith, wie fühlt es sich an, deine\nganzen Fans hier zu treffen?"
+    } ]
+  }, {
+    "tStartMs": 756839,
+    "dDurationMs": 9161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, ach mein Gott, Fans. Ähm, ja, es ist\nähm ja, wunderschön,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 762800,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "diese Leute zu treffen, zu\nkennenzulernen."
+    } ]
+  }, {
+    "tStartMs": 767520,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wir haben viel Spaß. Und die\nAussicht ist"
+    } ]
+  }, {
+    "tStartMs": 771920,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "atemberaubend.\nMagnifique."
+    } ]
+  }, {
+    "tStartMs": 774720,
+    "dDurationMs": 3800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Magnifique. Ja.\nFantastique.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 776839,
+    "dDurationMs": 4561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fantastique, fantastisch.\nMagisch, oder?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 779640,
+    "dDurationMs": 5059,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Magisch, magique.\nMagique.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 782120,
+    "dDurationMs": 4599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Magique.\n[gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 787080,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und hier sehen wir noch mal den\nEiffelturm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 791240,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist unglaublich, dass\nDirekt aus deinem Kopf heraus.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 794524,
+    "dDurationMs": 4276,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nEs ist unglaublich, dass wir das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 797760,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verpassen.\nJa, es ist echt schade."
+    } ]
+  }, {
+    "tStartMs": 801240,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, jetzt habe ich wirklich ganz Paris\ngesehen. Wie hat es euch gefallen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 806839,
+    "dDurationMs": 7681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schreibt uns mal einen Kommentar und\nwenn ihr ein bisschen Französisch lernen"
+    } ]
+  }, {
+    "tStartMs": 811400,
+    "dDurationMs": 9640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollt, dann folgt unbedingt dem Kanal\nvon Easy French. Vielen Dank fürs"
+    } ]
+  }, {
+    "tStartMs": 816800,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zuschauen und à bientôt."
+    } ]
+  } ]
+}

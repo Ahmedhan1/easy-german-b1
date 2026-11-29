@@ -1,0 +1,887 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 179,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bahn fahren ist super populär in\nDeutschland und deswegen wollen wir euch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 5220,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heute mal die wichtigsten Vokabeln\nzeigen die ihr braucht wenn ihr in",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 9900,
+    "dDurationMs": 11539,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland mit dem",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Zugfahrt",
+      "acAsrConf": 217
+    }, {
+      "utf8": " los geht's\ndie Reise die Reise",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 17100,
+    "dDurationMs": 10740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir machen heute eine Reise\nwohin wohin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 25260,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wohin",
+      "acAsrConf": 227
+    }, {
+      "utf8": " fahren wir\nfahren fahren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 30960,
+    "dDurationMs": 10919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir fahren nach München\nder Koffer der Koffer",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 38399,
+    "dDurationMs": 10461,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "packen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " packen",
+      "acAsrConf": 191
+    }, {
+      "utf8": "\nwie immer",
+      "acAsrConf": 233
+    }, {
+      "utf8": " paktianisch",
+      "acAsrConf": 227
+    }, {
+      "utf8": " seinen Koffer auf",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 45660,
+    "dDurationMs": 3200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die letzte Minute",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 49760,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Bahnhof der Bahnhof",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 57360,
+    "dDurationMs": 3019,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wo ist der Bahnhof",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 61020,
+    "dDurationMs": 9360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der\nFahrkartenautomat der Fahrkartenautomat",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 66080,
+    "dDurationMs": 9520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Schalter",
+      "acAsrConf": 233
+    }, {
+      "utf8": " der",
+      "acAsrConf": 214
+    }, {
+      "utf8": " Schalter",
+      "acAsrConf": 211
+    }, {
+      "utf8": "\nman kann Tickets am",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 72619,
+    "dDurationMs": 8581,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrkartenautomat oder am Schalter\nkaufen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 77159,
+    "dDurationMs": 9441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Fahrplan der Fahrplan",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nErik",
+      "acAsrConf": 214
+    }, {
+      "utf8": " studiert den Fahrplan",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 85439,
+    "dDurationMs": 8820,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nFahrradmitnahme",
+      "acAsrConf": 218
+    }, {
+      "utf8": " die Fahrradmitnahme",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 90500,
+    "dDurationMs": 10180,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in diesem Zug ist eine Fahrradmitnahme\nmöglich das heißt man kann sein Fahrrad",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 96840,
+    "dDurationMs": 13319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im Zug transportieren\nder Zug der Zug",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 104340,
+    "dDurationMs": 14160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Gleis das Gleis wir stehen auf Gleis\n3 und warten auf den Zug",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 113180,
+    "dDurationMs": 9899,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Durchsage die Durchsage",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nachtung",
+      "acAsrConf": 225
+    }, {
+      "utf8": " es kommt eine",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Durchsage",
+      "acAsrConf": 231
+    } ]
+  }, {
+    "tStartMs": 123320,
+    "dDurationMs": 10440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfahren",
+      "acAsrConf": 233
+    }, {
+      "utf8": " einfahren",
+      "acAsrConf": 226
+    }, {
+      "utf8": "\nauf Gleis 3 fährt ein der EC",
+      "acAsrConf": 233
+    }, {
+      "utf8": " 88",
+      "acAsrConf": 217
+    }, {
+      "utf8": " nach",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 130860,
+    "dDurationMs": 2900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "München Hauptbahnhof",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 134060,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einsteigen einsteigen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 142760,
+    "dDurationMs": 10600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abfahren",
+      "acAsrConf": 233
+    }, {
+      "utf8": " abfahren",
+      "acAsrConf": 200
+    }, {
+      "utf8": "\nunser Zug fährt jetzt ab",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 150379,
+    "dDurationMs": 8741,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dauern",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dauern",
+      "acAsrConf": 209
+    }, {
+      "utf8": "\ndie Fahrt von Bozen nach München dauert",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 156720,
+    "dDurationMs": 8420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vier",
+      "acAsrConf": 200
+    }, {
+      "utf8": " Stunden\ndie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 160400,
+    "dDurationMs": 4740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gepäckablage die Gepäckablage",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 165860,
+    "dDurationMs": 12099,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mein Koffer ist jetzt in der\nGepäckablage",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 171360,
+    "dDurationMs": 12560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Sitzplatz der Sitzplatz am Gang am\nGang",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 178700,
+    "dDurationMs": 5220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "am Fenster am Fenster",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 186239,
+    "dDurationMs": 3561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janisch",
+      "acAsrConf": 225
+    }, {
+      "utf8": " sitzt",
+      "acAsrConf": 226
+    }, {
+      "utf8": " am",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Fenster",
+      "acAsrConf": 226
+    } ]
+  }, {
+    "tStartMs": 189920,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "reservieren reservieren\ndie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 195500,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sitzplatzreservierung die\nSitzplatzreservierung",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 205080,
+    "dDurationMs": 11659,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Fahrschein die Fahrkarte\ndas Ticket und das Billet",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 215060,
+    "dDurationMs": 5039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kontrollieren\nkontrollieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 218480,
+    "dDurationMs": 9460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der\nZugbegleiter oder der Schaffner",
+      "acAsrConf": 233
+    }, {
+      "utf8": " guten",
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 225239,
+    "dDurationMs": 9741,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tag die",
+      "acAsrConf": 230
+    }, {
+      "utf8": " Fahrscheine",
+      "acAsrConf": 229
+    }, {
+      "utf8": " bitte\nder Schaffner kontrolliert die",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 230900,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrscheine vielen Dank",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 235560,
+    "dDurationMs": 7140,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "übrigens wenn ich mal auf den Zug warten\nmuss dann nutze ich diese Zeit oft um",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 240000,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meine Vokabeln zu lernen ich lerne\ngerade Spanisch Vokabeln und ich zeige",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 245220,
+    "dDurationMs": 3620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euch jetzt mal wie ich das mache",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 266100,
+    "dDurationMs": 7260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier in der Siedlung App lerne ich\nVokabeln mit der Methode der Space",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 270479,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Repetition das heißt das Vokabeln in\nbestimmten Abständen wieder angezeigt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 275340,
+    "dDurationMs": 7620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden und ich bestimme eigentlich\nselber wie oft das passiert wenn ich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 279780,
+    "dDurationMs": 8460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "finde dass es einfach war sich an eine\nVokabel zu erinnern klicke ich einfach",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 284880,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und dann wird die Vokabel erst später\nwieder angezeigt und so kann ich nach",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 290759,
+    "dDurationMs": 5101,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und nach mehr und mehr Vokabeln lernen\nund ich habe jetzt schon ein paar",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 293639,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hundert Spanisch Vokabeln gelernt wenn\nihr das auch mal nutzen möchte",
+      "acAsrConf": 233
+    }, {
+      "utf8": " für",
+      "acAsrConf": 216
+    } ]
+  }, {
+    "tStartMs": 297360,
+    "dDurationMs": 6660,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch",
+      "acAsrConf": 228
+    }, {
+      "utf8": " dann sucht mal",
+      "acAsrConf": 233
+    }, {
+      "utf8": " nach",
+      "acAsrConf": 231
+    }, {
+      "utf8": " Siedlung",
+      "acAsrConf": 222
+    }, {
+      "utf8": " in\neurem App",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Store",
+      "acAsrConf": 216
+    }, {
+      "utf8": " oder im Google Play",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 301919,
+    "dDurationMs": 7101,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Store ladet",
+      "acAsrConf": 233
+    }, {
+      "utf8": " die",
+      "acAsrConf": 224
+    }, {
+      "utf8": " App herunter und\nprobiert das einfach mal",
+      "acAsrConf": 233
+    }, {
+      "utf8": " aus",
+      "acAsrConf": 231
+    }, {
+      "utf8": " es",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 305820,
+    "dDurationMs": 8540,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "funktioniert bei mir ganz wunderbar\ndie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 310580,
+    "dDurationMs": 11380,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Verspätung die Verspätung\nfeierte Fahrgäste unser Zug hat aktuell",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 318120,
+    "dDurationMs": 7639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine Verspätung von 20 Minuten grund\ndafür ist die",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 323220,
+    "dDurationMs": 2539,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Verständnis",
+      "acAsrConf": 221
+    }, {
+      "utf8": " vor",
+      "acAsrConf": 203
+    } ]
+  }, {
+    "tStartMs": 326160,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aussetzung",
+      "acAsrConf": 189
+    }, {
+      "utf8": " zu steigen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zu",
+      "acAsrConf": 199
+    }, {
+      "utf8": " steigen",
+      "acAsrConf": 182
+    }, {
+      "utf8": "\nist hier noch jemand",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zugestiegen",
+      "acAsrConf": 231
+    } ]
+  }, {
+    "tStartMs": 334400,
+    "dDurationMs": 12340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "umsteigen umsteigen der Umstieg der\nUmstieg",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 342360,
+    "dDurationMs": 10260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in Innsbruck müssen wir umsteigen\ndas Wort Bistro oder das",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Board",
+      "acAsrConf": 197
+    } ]
+  }, {
+    "tStartMs": 350940,
+    "dDurationMs": 8099,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Restaurant\nin vielen Zügen gibt es ein richtiges",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 355199,
+    "dDurationMs": 9961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bordrestaurant oder ein Bistro hier gibt\nes",
+      "acAsrConf": 233
+    }, {
+      "utf8": " jedoch",
+      "acAsrConf": 227
+    }, {
+      "utf8": " nur eine Minibar in der man",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 362400,
+    "dDurationMs": 9079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kaffee kaufen kann\nJanusz hat zwei Kaffees in",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Bonn",
+      "acAsrConf": 224
+    }, {
+      "utf8": " Bistro",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 369120,
+    "dDurationMs": 2359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gekauft",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 372240,
+    "dDurationMs": 12480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Hinfahrt die Hinfahrt die Rückfahrt\ndie Rückfahrt auf der Hinfahrt war der",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 381780,
+    "dDurationMs": 12800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zug leer auf der Rückfahrt ist er\nrappelvoll der Wagen der Wagen das",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 391340,
+    "dDurationMs": 8139,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Abteil das Abteil\nwir sitzen in Wagen 258",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 402300,
+    "dDurationMs": 8179,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich gehe in einen anderen Wagen\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 406500,
+    "dDurationMs": 7759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Ruhebereich der Ruhebereich",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\ney",
+      "acAsrConf": 214
+    }, {
+      "utf8": " das",
+      "acAsrConf": 231
+    }, {
+      "utf8": " gibt es gar nicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 414440,
+    "dDurationMs": 9099,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in vielen Zügen gibt es Ruhebereiche in\ndenen man nicht laut reden sollte halt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 421199,
+    "dDurationMs": 10021,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Schnauze",
+      "acAsrConf": 220
+    }, {
+      "utf8": " jetzt",
+      "acAsrConf": 228
+    }, {
+      "utf8": "\nder halt der halt der Ausstieg der",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 429720,
+    "dDurationMs": 8580,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ausstieg\nsehr verehrte Fahrgäste der nächste Halt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 434340,
+    "dDurationMs": 11160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in wenigen Minuten ist Rosenheim der\nAusstieg ist",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dem",
+      "acAsrConf": 187
+    }, {
+      "utf8": " Fahrtrichtung",
+      "acAsrConf": 217
+    }, {
+      "utf8": " rechts",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 442099,
+    "dDurationMs": 9241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ankommen ankommen\nunser Zug kommt um 14 Uhr 23",
+      "acAsrConf": 233
+    }, {
+      "utf8": " in",
+      "acAsrConf": 193
+    }, {
+      "utf8": " München",
+      "acAsrConf": 225
+    } ]
+  }, {
+    "tStartMs": 449580,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "an\naussteigen aussteigen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 455300,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusz",
+      "acAsrConf": 223
+    }, {
+      "utf8": " steigt aus dem Zug aus\nwenn ihr jetzt noch weiter lernen wollt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 461160,
+    "dDurationMs": 6599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "empfehlen wir euch auf jeden Fall ein\nMitglied zu werden von Easy German dann",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 465780,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "könnt ihr zu diesem Video und zu diesem\nVokabeln noch mal spezielle Übungen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 469500,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "machen und die Vokabeln dafür empfehlen\nwir euch ganz besonders unsere",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 474620,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "partner-apps Liebling und wenn ihr\nbeides habt die Easy German",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 477960,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mitgliedschaft und zieht lang dann\nkriegt ihr sogar einen Rabatt können Sie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 482340,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "länger ein bisschen günstiger nutzen und\nihr könnt tatsächlich beides kombinieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 486780,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr könnt unsere Vokabeln direkt in\nSiedlung reinladen und dort jeden Tag",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 492720,
+    "dDurationMs": 7220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wiederholen so wie ich das mit meinen\nSpanisch Vokabeln mache tschüss und bis",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 497819,
+    "dDurationMs": 2121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bald",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 502910,
+    "dDurationMs": 3239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  } ]
+}

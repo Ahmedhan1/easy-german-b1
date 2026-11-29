@@ -1,0 +1,801 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 2360,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es ist 8 Uhr",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanosch",
+      "acAsrConf": 204
+    }, {
+      "utf8": " schläft",
+      "acAsrConf": 224
+    }, {
+      "utf8": " noch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 10080,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Wecker klingelt",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanusz",
+      "acAsrConf": 223
+    }, {
+      "utf8": " drückt schlummern",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 18660,
+    "dDurationMs": 12920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch dreht sich noch mal um\nes ist",
+      "acAsrConf": 233
+    }, {
+      "utf8": " 9",
+      "acAsrConf": 217
+    }, {
+      "utf8": " Uhr",
+      "acAsrConf": 224
+    }, {
+      "utf8": " der Wecker klingelt wieder",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 34820,
+    "dDurationMs": 11320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 232
+    }, {
+      "utf8": " willst du jetzt aufstehen nein\nich will noch ein bisschen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " schlummern",
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 41239,
+    "dDurationMs": 4901,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 211
+    }, {
+      "utf8": " will immer noch schlummern",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 48480,
+    "dDurationMs": 6980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es ist",
+      "acAsrConf": 233
+    }, {
+      "utf8": " 10",
+      "acAsrConf": 188
+    }, {
+      "utf8": " Uhr jetzt steht Janosch auf",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 56820,
+    "dDurationMs": 12839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 207
+    }, {
+      "utf8": " wann",
+      "acAsrConf": 233
+    }, {
+      "utf8": " bist",
+      "acAsrConf": 227
+    }, {
+      "utf8": " du ins Bett gegangen",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nes",
+      "acAsrConf": 193
+    }, {
+      "utf8": " war so",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 64680,
+    "dDurationMs": 13080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "etwa 2 Uhr jetzt schauen wir was",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janusz",
+      "acAsrConf": 211
+    }, {
+      "utf8": "\nmorgens als erstes macht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 72960,
+    "dDurationMs": 11900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als erstes geht",
+      "acAsrConf": 233
+    }, {
+      "utf8": " janush",
+      "acAsrConf": 204
+    }, {
+      "utf8": " aufs",
+      "acAsrConf": 230
+    }, {
+      "utf8": " Klo",
+      "acAsrConf": 211
+    }, {
+      "utf8": " was\nmacht Janosch das",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ist",
+      "acAsrConf": 215
+    }, {
+      "utf8": " privat",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 81420,
+    "dDurationMs": 3440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist privat",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 90420,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt putzt Janisch die Zähne",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 99119,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 224
+    }, {
+      "utf8": " gurgelt mit Mundwasser",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 109140,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als nächstes macht Janosch die",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nbluetooth-box",
+      "acAsrConf": 209
+    }, {
+      "utf8": " an",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 113960,
+    "dDurationMs": 11390,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt geht Janisch in die Dusche und\nhört Hip",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Hop",
+      "acAsrConf": 194
+    } ]
+  }, {
+    "tStartMs": 120979,
+    "dDurationMs": 11400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 210
+    }, {
+      "utf8": " duscht und wäscht sich die Haare\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 128039,
+    "dDurationMs": 11420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn ja nicht duscht ist danach",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nalles",
+      "acAsrConf": 186
+    }, {
+      "utf8": " unter",
+      "acAsrConf": 201
+    }, {
+      "utf8": " Wasser",
+      "acAsrConf": 197
+    } ]
+  }, {
+    "tStartMs": 136040,
+    "dDurationMs": 10300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "während Janosch duscht möchte ich Euch\neinladen ein Mitglied von Easy German zu",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 143520,
+    "dDurationMs": 8340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden wir haben einen kleinen Club bei\nEasy German und wir lernen mit euch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 148980,
+    "dDurationMs": 7979,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch auch nach den Videos und nach\nunseren Podcast Episoden könnt ihr als",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 154440,
+    "dDurationMs": 6659,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mitglied weiter lernen ihr könnt zum\nBeispiel interaktive Übungen machen zu",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 159120,
+    "dDurationMs": 8220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all unseren Videos und nochmal die\nVokabeln und die Grammatik vertiefen und",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 164160,
+    "dDurationMs": 7980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im conversation Member Level könnt ihr\nsogar mit uns sprechen wir haben dreimal",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 169860,
+    "dDurationMs": 6780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in der Woche einen Zoom call",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zu",
+      "acAsrConf": 217
+    }, {
+      "utf8": "\nverschiedensten Themen da könnt ihr uns",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 174300,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kennenlernen und auch andere easy German\nMitglieder kennenlernen und einfach",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 178739,
+    "dDurationMs": 7681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutsch sprechen üben wir freuen uns\nwenn ihr dabei seid ihr könnt das auch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 183540,
+    "dDurationMs": 6300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach mal für einen Monat testen unter\neasy",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 187940,
+    "dDurationMs": 6820,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "german.org/membership seht ihr",
+      "acAsrConf": 233
+    }, {
+      "utf8": " die",
+      "acAsrConf": 232
+    }, {
+      "utf8": "\nverschiedenen Angebote und könnt einfach",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 191940,
+    "dDurationMs": 10640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal mitmachen wir freuen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " uns",
+      "acAsrConf": 232
+    }, {
+      "utf8": "\nJanisch hat geduscht alles ist",
+      "acAsrConf": 233
+    }, {
+      "utf8": " nass",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 199500,
+    "dDurationMs": 3080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "danke",
+      "acAsrConf": 233
+    }, {
+      "utf8": " schön",
+      "acAsrConf": 230
+    }, {
+      "utf8": " Janisch",
+      "acAsrConf": 202
+    } ]
+  }, {
+    "tStartMs": 203900,
+    "dDurationMs": 9960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "trocknet sich ab aber wann trocknet\nJanosch die Wände ab",
+      "acAsrConf": 233
+    }, {
+      "utf8": " oh",
+      "acAsrConf": 224
+    }, {
+      "utf8": " Gott",
+      "acAsrConf": 221
+    } ]
+  }, {
+    "tStartMs": 214519,
+    "dDurationMs": 9061,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 233
+    }, {
+      "utf8": " kämmt",
+      "acAsrConf": 192
+    }, {
+      "utf8": " sich die Haare\nund den Bart",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 222659,
+    "dDurationMs": 5121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann\nföhnt sich Janosch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 228920,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "parfümiert sich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 234840,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 229
+    }, {
+      "utf8": " geht zurück ins Schlafzimmer und\nsucht seine Klamotten",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 243720,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier liegt deine Hose",
+      "acAsrConf": 233
+    }, {
+      "utf8": " danke",
+      "acAsrConf": 209
+    } ]
+  }, {
+    "tStartMs": 248700,
+    "dDurationMs": 2480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "toll",
+      "acAsrConf": 187
+    } ]
+  }, {
+    "tStartMs": 251959,
+    "dDurationMs": 10960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch zieht sich an\njetzt sucht Janosch ein T-Shirt ein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 260280,
+    "dDurationMs": 10740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Handgriff und T-Shirt hatte vielleicht\ndieses gefunden",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 265880,
+    "dDurationMs": 11680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch hat zu viele T-Shirts Janusz hat\nvielleicht zu wenig Platz im Schrank",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 274220,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janus hat vielleicht ein Chaos im\nSchrank wir müssen gucken wie viel Platz",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 280560,
+    "dDurationMs": 11160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im Schrank Kari hat nämlich das\nFünffache stimmt nicht",
+      "acAsrConf": 233
+    }, {
+      "utf8": " lüge",
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 288320,
+    "dDurationMs": 11379,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so",
+      "acAsrConf": 233
+    }, {
+      "utf8": " so",
+      "acAsrConf": 225
+    }, {
+      "utf8": " viel Platz hat Kari hier diesen\nriesigen Schrank und wir gehen weiter",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 294180,
+    "dDurationMs": 10079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bitte hier einmal",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zack",
+      "acAsrConf": 216
+    }, {
+      "utf8": "\nzweimal",
+      "acAsrConf": 224
+    } ]
+  }, {
+    "tStartMs": 301740,
+    "dDurationMs": 10320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dreimal",
+      "acAsrConf": 210
+    }, {
+      "utf8": "\nalles gehört",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Kari",
+      "acAsrConf": 227
+    }, {
+      "utf8": " ich habe auch viele",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 308040,
+    "dDurationMs": 8599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Klamotten aber ordentlich gefaltet so\nwie es sich in eine guten Familie gehört",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 316740,
+    "dDurationMs": 9600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als nächstes am Morgen macht Janosch\nsich einen Kaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 323479,
+    "dDurationMs": 12031,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 224
+    }, {
+      "utf8": " wie trinkst du deinen Kaffee\ngerne ich trinke meinen Kaffee schwarz",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 329300,
+    "dDurationMs": 13309,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dünn und ohne",
+      "acAsrConf": 233
+    }, {
+      "utf8": " mich",
+      "acAsrConf": 227
+    }, {
+      "utf8": " und ohne",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Koffein\n[Musik]",
+      "acAsrConf": 231
+    } ]
+  }, {
+    "tStartMs": 344880,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als nächstes geht",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 202
+    }, {
+      "utf8": " in sein Zimmer",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 353880,
+    "dDurationMs": 11099,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch was machst du als nächstes als\nnächstes genieße ich meinen Kaffee ich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 361560,
+    "dDurationMs": 12240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lasse mir etwas Zeit auch um das Leben\nzu genießen ich lasse es langsam angehen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 369440,
+    "dDurationMs": 10300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und so fängt mein Arbeitstag an und dann\nöffnest du 50 Youtube",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Tabs",
+      "acAsrConf": 203
+    }, {
+      "utf8": " ja",
+      "acAsrConf": 232
+    }, {
+      "utf8": " langsam",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 377220,
+    "dDurationMs": 8060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht wirklich 50 dafür hätte ich zwei\nTage gebraucht aber ich bin schon",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 382440,
+    "dDurationMs": 9960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fleißig",
+      "acAsrConf": 227
+    }, {
+      "utf8": " dabei",
+      "acAsrConf": 233
+    }, {
+      "utf8": " immer",
+      "acAsrConf": 232
+    }, {
+      "utf8": "\nKari und jetzt würde mich interessieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 389460,
+    "dDurationMs": 9120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was ist eigentlich deine Morgenroutine\ngut dass du fragst Janosch mein morgen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 395580,
+    "dDurationMs": 9559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beginnt schon vor deinem Morgen ich\nstehe früher auf als",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 401180,
+    "dDurationMs": 12760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "normalerweise stehe ich um 8 Uhr auf\nmanchmal auch 8:30 Uhr auch spät dann",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 410460,
+    "dDurationMs": 10859,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gehe ich ins Badezimmer dann dusche ich\nich ziehe mich an und dann fahre ich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 417900,
+    "dDurationMs": 12480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meistens direkt ins Büro mit meinem\nFahrrad und das mache ich jetzt auch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 424740,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann viel Spaß auf dem Weg und tschüss",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 439620,
+    "dDurationMs": 11220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich fahre jetzt ins Büro und ihr könnt\nweiter deutsch üben auch mit Easy German",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 447539,
+    "dDurationMs": 7861,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr könnt ein Mitglied werden von Easy\nGerman als Mitglied unterstützt ihr",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 452699,
+    "dDurationMs": 7500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unsere Arbeit und ihr könnt weiter üben\nihr könnt zum Beispiel interaktive",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 457560,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Übungen bekommen zu diesem Video und\ndamit euer Deutsch verbessern und wenn",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 462479,
+    "dDurationMs": 6541,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr schon sprechen könnt und sprechen\nüben möchtet könnt ihr auch mit der",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 466680,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "conversation Mitgliedschaft jeden Tag\nmit uns telefonieren und euer deutsch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 472080,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "üben probiert das mal aus wir würden uns\nwirklich freuen wenn ihr dabei seid easy",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 476580,
+    "dDurationMs": 16759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "german.org",
+      "acAsrConf": 233
+    }, {
+      "utf8": " /",
+      "acAsrConf": 216
+    }, {
+      "utf8": " membership ist unser Link\nund ich fahre jetzt ins Büro tschüss",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 483270,
+    "dDurationMs": 10069,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  } ]
+}

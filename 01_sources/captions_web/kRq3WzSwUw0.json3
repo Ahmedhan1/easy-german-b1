@@ -1,0 +1,1879 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind heute in Magdeburg und Janosch,\nwas wollen wir von den Leuten heute"
+    } ]
+  }, {
+    "tStartMs": 4240,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wissen?\nWir wollen von den Leuten wissen, wie es"
+    } ]
+  }, {
+    "tStartMs": 7000,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihnen geht und was sie heute machen, was\nsie heute planen"
+    } ]
+  }, {
+    "tStartMs": 11680,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und was wir Schönes erleben können in\ndieser Stadt."
+    } ]
+  }, {
+    "tStartMs": 14880,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Los geht's.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 18880,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was habt ihr hier heute noch vor in der\nStadt Magdeburg?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 22440,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also setzen uns jetzt gleich an die\nElbe, quatschen dann ein bisschen und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 25320,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "genießen unser Getränk.\nGenau, ja."
+    } ]
+  }, {
+    "tStartMs": 28480,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was haben Sie heute noch vor?\nIch mache einen Tarifwechsel zu einem",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 32880,
+    "dDurationMs": 4455,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "niedrigeren Tarif wegen dem\nDatenvolumen."
+    } ]
+  }, {
+    "tStartMs": 36000,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spannend.\n[gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 38240,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was haben Sie vor in Magdeburg?\nWir gehen in ein Konzert.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 42040,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was für ein Konzert? Jethro Tull?\nElement of Crime heute Abend, genau.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 47360,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, toll. Ist das eine neue Band oder\neine alte Band?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 50920,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Band.\nWas hast du heute noch vor?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 53320,
+    "dDurationMs": 4160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich gehe zur Arbeit.\nWas arbeitest [schnauben] du?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 55760,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pflegefachkraft.\nOkay, und du hast jetzt Spätschicht?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 59400,
+    "dDurationMs": 4799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau, richtig.\nWie lange geht die?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 61520,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bis etwa 20 Uhr.\nHeute Abend beim Handball die deutsche",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 66520,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Meisterschaft feiern mit SC Magdeburg.\nToll, du bist ein sportlicher Typ, oder?"
+    } ]
+  }, {
+    "tStartMs": 71120,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 72360,
+    "dDurationMs": 7160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir fahren Motorrad\nund wenn wir",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 76360,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bald Zeit haben, dann studieren.\nAh ja."
+    } ]
+  }, {
+    "tStartMs": 79960,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und arbeiten.\nUnd wohnt ist kommt ihr aus Magdeburg?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 83320,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, Ottersleben. Hinten Ottersleben, ja.\nIch gehe heute noch zum",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 86560,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Englischunterricht.\nAch, wie schön. Warum"
+    } ]
+  }, {
+    "tStartMs": 91000,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil Sie Deutsch können und warum lernen\nSie Englisch?"
+    } ]
+  }, {
+    "tStartMs": 93480,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil man das immer mal gebrauchen kann.\nIch bin jetzt im Rentenstand und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 98040,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir sind jetzt öfters mal unterwegs im\nAusland und da ist das schon, wenn man"
+    } ]
+  }, {
+    "tStartMs": 101640,
+    "dDurationMs": 3520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sich ein bisschen behelfen kann, ganz\ngut."
+    } ]
+  }, {
+    "tStartMs": 103600,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bummeln. Also ich will bummeln in der\nStadt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 105680,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, wie schön. Und wollen Sie irgendwas\nBestimmtes kaufen oder sind Sie auf der",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 109760,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Suche auf der Suche oder einfach mal\nschauen?"
+    } ]
+  }, {
+    "tStartMs": 111640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Einfach nur schauen, tatsächlich, ja.\nDurch die Stadt und dann",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 115840,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bin nicht unbedingt zum Kaufen hier,\nsondern besuche eine Bibliothek."
+    } ]
+  }, {
+    "tStartMs": 120400,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann paar Bücher angucken und genau,\ndeswegen bin ich hier."
+    } ]
+  }, {
+    "tStartMs": 124800,
+    "dDurationMs": 5599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich gehe gleich noch zu einer Freundin\nund wir machen uns noch einen schönen",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 128880,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Abend,\nsitzen ein bisschen auf dem Balkon und"
+    } ]
+  }, {
+    "tStartMs": 132200,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lassen den Tag ein bisschen ausklingen.\nSchön, habt ihr noch was bestimmtes"
+    } ]
+  }, {
+    "tStartMs": 136000,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geplant? Wollt ihr was essen oder was\ntrinken oder einfach quatschen?"
+    } ]
+  }, {
+    "tStartMs": 140040,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Einfach quatschen, ein bisschen Zeit\naufholen, wir haben uns länger nicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 143120,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gesehen und einfach\nein bisschen chillen."
+    } ]
+  }, {
+    "tStartMs": 146400,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich werde gleich noch mein Auto laden,\nich fahre ein Elektroauto, ich fahre",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 149720,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gleich gleich mein Auto laden und dann\ngehe ich noch mit Freunden essen im"
+    } ]
+  }, {
+    "tStartMs": 152560,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Restaurant.\nWo geht ihr essen?"
+    } ]
+  }, {
+    "tStartMs": 154680,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In der Nähe von der Schrote, in einem\nKleingartenverein, das Restaurant heißt",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 158640,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eichelschanze.\nWas ist die Schrote?"
+    } ]
+  }, {
+    "tStartMs": 161440,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Schrote ist ein kleiner Bachlauf\ndurch Stadtfeld.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 164520,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was haben Sie heute noch vor? Was haben\nSie geplant?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 168760,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich gucke jetzt noch einmal durch das\nAlleecenter,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 172000,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werde noch Kaffee trinken und dann fahre\nich wieder mit dem Zug nach Hause."
+    } ]
+  }, {
+    "tStartMs": 175080,
+    "dDurationMs": 4439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nIch warte jetzt auf meine Frau, damit",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 178400,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Kaffee kocht.\nDas ist toll, das ist gemütlich, sehr"
+    } ]
+  }, {
+    "tStartMs": 182360,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schön.\nKaffee und ich hole jetzt noch ein"
+    } ]
+  }, {
+    "tStartMs": 184600,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Stückchen Kuchen und dann\nmachen wir es gemütlich."
+    } ]
+  }, {
+    "tStartMs": 188000,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das freut mich total viel für Sie und\nfür Ihre Frau.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 191280,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wahrscheinlich was für die Uni machen,\nich bin noch Student.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 194840,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was studierst du?\nIch studiere im Master",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 197320,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wirtschaftsinformatik.\nHoffentlich im letzten oder vorletzten"
+    } ]
+  }, {
+    "tStartMs": 200680,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Semester.\nSo dass ich heute noch ein paar Projekte"
+    } ]
+  }, {
+    "tStartMs": 204680,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fertig machen möchte.\nUnd die Uni hier in Magdeburg, ist die"
+    } ]
+  }, {
+    "tStartMs": 208239,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schön?\nIch finde die Größe ganz gut. So um die"
+    } ]
+  }, {
+    "tStartMs": 213320,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "12.000 Studenten.\nFinde ich relativ angenehm und halbwegs"
+    } ]
+  }, {
+    "tStartMs": 218400,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "familiär.\nWas habt ihr heute noch vor?"
+    } ]
+  }, {
+    "tStartMs": 221560,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir gehen auch zur Bibliothek, weil\nmeine Tochter braucht paar Bücher für",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 224600,
+    "dDurationMs": 3639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Schule.\nLeiht ihr die da aus?"
+    } ]
+  }, {
+    "tStartMs": 227360,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau.\nUnd was hast du heute noch vor? Willst",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 229920,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du was spielen oder oder\nessen? Was willst du essen?"
+    } ]
+  }, {
+    "tStartMs": 235200,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Süßigkeiten.\nHast du eine Lieblingssüßigkeit?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 239880,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eigentlich nicht.\nOkay, ich gehe noch zur Arbeit und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 244320,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchte ich gerne meine Gäste bedienen\nhalt. Ich bin Barkeeper bzw. Barmanager"
+    } ]
+  }, {
+    "tStartMs": 248480,
+    "dDurationMs": 3560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bei Werder Barriere.\nCool, wie lange musst du dann noch"
+    } ]
+  }, {
+    "tStartMs": 250880,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "arbeiten heute?\nKommt drauf an, wie viele Gäste mich"
+    } ]
+  }, {
+    "tStartMs": 253760,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heute vergnügen, sage ich mal jetzt so.\nIch hole jetzt mein kleines Kind vom"
+    } ]
+  }, {
+    "tStartMs": 258160,
+    "dDurationMs": 3560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spielplatz ab und dann gehen wir\neinkaufen."
+    } ]
+  }, {
+    "tStartMs": 260000,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, schön, wo geht ihr einkaufen?\nWir gehen zu Edeka, denke ich, oder zu",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 263840,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Netto, je nachdem.\nAlso einfach den Wocheneinkauf machen?"
+    } ]
+  }, {
+    "tStartMs": 266919,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nee, wir wollen über Pfingsten wegfahren\nund also wir fahren campen und darum",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 272600,
+    "dDurationMs": 2960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "müssen wir noch ein bisschen was zu\nessen holen."
+    } ]
+  }, {
+    "tStartMs": 274280,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ach, wie schön, wohin fahrt ihr denn\ncampen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 276400,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Plötzki, Königsee, das gar nicht weit\nweg von hier.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 279360,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schön für die Kinder, können sie spielen\nund ich kann mich entspannen."
+    } ]
+  }, {
+    "tStartMs": 282680,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was habt ihr heute noch vor?\nWir gehen Abendessen und packen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 288760,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was, warum müsst ihr packen?\nWeil wir eine Fahrradtour gemacht haben",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 293480,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und ja, morgen wieder nach Hause wollen\nund dafür noch unsere ganzen Sachen"
+    } ]
+  }, {
+    "tStartMs": 297400,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zusammenpacken müssen und\nja."
+    } ]
+  }, {
+    "tStartMs": 300280,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Cool, wo seid ihr denn mit dem Fahrrad\nlang gefahren?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 303840,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind bei der KLP, bei der\nKulturellen Landpartie im Wendland",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 309000,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "losgefahren.\nIch weiß nicht genau, welche Berge,"
+    } ]
+  }, {
+    "tStartMs": 312800,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Havelberg,\nTangermünde und dann Magdeburg."
+    } ]
+  }, {
+    "tStartMs": 316720,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich gehe jetzt gleich noch Abendessen\nund ich bin hier mit einer Gruppe, die",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 321720,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein gemeinsames Seminar besucht. Das\nheißt, wir gehen danach vielleicht"
+    } ]
+  }, {
+    "tStartMs": 325320,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zusammen noch was trinken.\nSchön, erstmal, was für ein Seminar ist"
+    } ]
+  }, {
+    "tStartMs": 328640,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das?\nWir haben jetzt eine Woche Moderation"
+    } ]
+  }, {
+    "tStartMs": 331800,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gelernt.\nSehr cool, na dann geben Sie mir mal"
+    } ]
+  }, {
+    "tStartMs": 334720,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "paar Tipps.\nEin paar Tipps, also"
+    } ]
+  }, {
+    "tStartMs": 339400,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tipp von heute wäre vielleicht,\nalso was besonders aufgefallen ist in"
+    } ]
+  }, {
+    "tStartMs": 345320,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Gruppe, was auch verschiedene\nTeilnehmende gelobt haben ist, dass"
+    } ]
+  }, {
+    "tStartMs": 348720,
+    "dDurationMs": 6949,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "diejenigen, die sich getraut haben, was\nzu moderieren, dass die sehr klar waren,"
+    } ]
+  }, {
+    "tStartMs": 352680,
+    "dDurationMs": 5009,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr verständlich.\n[musik]"
+    } ]
+  }, {
+    "tStartMs": 378880,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, was hast du heute noch vor?\nViele Sachen, aber unter anderem auch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 383960,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen Conversation Call und ich werde\nmich mit vielen Menschen dort"
+    } ]
+  }, {
+    "tStartMs": 387960,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unterhalten.\nHabt ihr auch mal Lust, euch mit Janosch"
+    } ]
+  }, {
+    "tStartMs": 392000,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "über euren Tag zu unterhalten? Dann\nwerdet ein Conversation Mitglied, denn"
+    } ]
+  }, {
+    "tStartMs": 396800,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als Conversation Member könnt ihr an\nsechs Tagen der Woche euch mit uns, dem"
+    } ]
+  }, {
+    "tStartMs": 401560,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Easy German Team und Mitgliedern aus der\nganzen Welt unterhalten. Und das Beste"
+    } ]
+  }, {
+    "tStartMs": 406760,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist, seit Mai haben wir auch einen extra\nCall, den wir anbieten, damit auch"
+    } ]
+  }, {
+    "tStartMs": 412040,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mitglieder aus Australien und Ostasien\nmit dabei sein können. Und ihr fühlt"
+    } ]
+  }, {
+    "tStartMs": 417240,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euch noch nicht so ganz so sicher mit\neurem Deutsch und deshalb sind unsere"
+    } ]
+  }, {
+    "tStartMs": 421240,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Conversation Calls eine super\nMöglichkeit, um selbstbewusster zu"
+    } ]
+  }, {
+    "tStartMs": 425360,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden und in einer sicheren Atmosphäre\neuer Deutsch zu üben. Probiert es doch"
+    } ]
+  }, {
+    "tStartMs": 431000,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach mal aus. Alle Infos findet ihr\nunten in der Infobox oder auf"
+    } ]
+  }, {
+    "tStartMs": 436720,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "easygerman.org/membership."
+    } ]
+  }, {
+    "tStartMs": 439919,
+    "dDurationMs": 5486,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und Janosch, wir werden jetzt weiter\nMagdeburg erkunden."
+    } ]
+  }, {
+    "tStartMs": 443760,
+    "dDurationMs": 3665,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, mit Freude.\n[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 465880,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir wollen wissen, was sie heute schon\nerlebt haben.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 469480,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ich heute erlebt habe, das schönste\nfür mich ist eine Führung im",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 472920,
+    "dDurationMs": 3400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hundertwasserhaus.\nAh."
+    } ]
+  }, {
+    "tStartMs": 474960,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bin extra nach Magdeburg gekommen, um\nmir ein bisschen was anzuschauen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 477560,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was hast du heute schon gemacht?\nÄhm, ich habe mich gerade schon mit",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 480960,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meiner Mutter getroffen. Äh, das machen\nwir ab und an, dass wir uns einfach mal"
+    } ]
+  }, {
+    "tStartMs": 483760,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auf einen Kaffee irgendwie mittags\ntreffen, genau. Das war's."
+    } ]
+  }, {
+    "tStartMs": 486680,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach bisschen gequatscht.\nJa, genau.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 489320,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe schon im Garten gearbeitet und\nich habe im Fitnesscenter Sport gemacht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 493640,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und jetzt war ich lecker essen mit\nmeiner Frau."
+    } ]
+  }, {
+    "tStartMs": 495880,
+    "dDurationMs": 4039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das hört sich sehr gut an.\nÄh, äh, heute habe ich meine",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 498720,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hausaufgaben gemacht.\nMensch, Sie sind ja vorbildlich."
+    } ]
+  }, {
+    "tStartMs": 502390,
+    "dDurationMs": 3890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nBin auch damals ganz zur Schule",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 504400,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gegangen.\nJa, und äh, ja, geputzt habe ich nicht"
+    } ]
+  }, {
+    "tStartMs": 508720,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "viel, die Arbeit läuft nicht weg. Und\njetzt mache ich noch meine Wege, dass"
+    } ]
+  }, {
+    "tStartMs": 512159,
+    "dDurationMs": 4241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich in Bewegung bleibe.\nWas ich heute erlebt habe, ich war heute"
+    } ]
+  }, {
+    "tStartMs": 514919,
+    "dDurationMs": 4881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon beim Arzt.\nOje, aber hoffentlich äh alles gut"
+    } ]
+  }, {
+    "tStartMs": 518800,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ausgegangen, oder?\nJa, ich habe nämlich meinen Arm mit"
+    } ]
+  }, {
+    "tStartMs": 521240,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zerrung und da war jetzt Nachkontrolle\nund mehr auch nicht."
+    } ]
+  }, {
+    "tStartMs": 524480,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nUnd ansonsten alles in Ordnung.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 526839,
+    "dDurationMs": 6361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, dann Zeit wird der beste Heiler\nsein, wahrscheinlich.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 530200,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, ich war beim Sport. Ja.\nIm",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 534360,
+    "dDurationMs": 3200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fitnessstudio?\nJa, genau. Ja."
+    } ]
+  }, {
+    "tStartMs": 536200,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was hast du heute trainiert? Arme,\nBeine, Rücken?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 539080,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, Push, also\nBrust, Trizeps, Schulter. Ja.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 544080,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir saßen eben zusammen und haben Kaffee\ngetrunken und Eis gegessen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 547640,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Toll.\nHört sich gut an. Und was machen Sie",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 550520,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier in diesem äh Hundertwasserhaus?\nWir zeigen unserem Freund dieses"
+    } ]
+  }, {
+    "tStartMs": 555720,
+    "dDurationMs": 3520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hundertwasserhaus. Der ist nicht aus\nMagdeburg."
+    } ]
+  }, {
+    "tStartMs": 557920,
+    "dDurationMs": 2840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ist hübsch, oder?\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 560686,
+    "dDurationMs": 2194,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nSchön rund.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 561600,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ist schön rund.\nWas hast du denn heute schon gemacht?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 564640,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, ich war in meiner Ausbildung, also\nin der Schule. Ich mache eine Ausbildung",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 567960,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zur Pflegefachkraft.\nUnd acht Stunden sitzen, tatsächlich ist"
+    } ]
+  }, {
+    "tStartMs": 572360,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das nicht immer so leicht für mich.\nEigentlich müsste ich mich jetzt bewegen"
+    } ]
+  }, {
+    "tStartMs": 575360,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und rennen, aber ich bin faul.\nTatsächlich."
+    } ]
+  }, {
+    "tStartMs": 579120,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was haben Sie denn heute schon\ngemacht?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 581640,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe einen 88-jährigen Vater, den\nich heute betreut habe und jetzt habe",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 586400,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich mir noch ein bisschen was eingekauft\nund dann gehe ich weiter nichts. Das"
+    } ]
+  }, {
+    "tStartMs": 589880,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "reicht, das ist anstrengend genug.\nWollte schon sagen, das ist schon"
+    } ]
+  }, {
+    "tStartMs": 592400,
+    "dDurationMs": 3480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einiges, ne? Was haben Sie denn\neingekauft?"
+    } ]
+  }, {
+    "tStartMs": 594640,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ein paar T-Shirts.\nAh, sehr schön.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 597560,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich komme gerade von der Arbeit. Ich\nwar beim bei einem Dreh auch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 603000,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tatsächlich. Ich bin Redakteur und ja,\nhabe also im Prinzip das Gleiche"
+    } ]
+  }, {
+    "tStartMs": 608840,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gemacht, was du gerade machst.\nCool, was habt ihr denn heute gedreht?"
+    } ]
+  }, {
+    "tStartMs": 611640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir waren beim Dias-Bewerbertag. Das ist\nso eine Sicherheitsmesse, wo",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 616360,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Interessierte und Sicherheitsfirmen\naufeinandertreffen und wir haben dann"
+    } ]
+  }, {
+    "tStartMs": 618680,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen redaktionellen Beitrag drüber\ngemacht."
+    } ]
+  }, {
+    "tStartMs": 620840,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind\nja so 60, 65 km Fahrrad gefahren.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 627040,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und also haben heute Morgen gecampt,\nsind aufgestanden, Fahrrad gefahren,"
+    } ]
+  }, {
+    "tStartMs": 631720,
+    "dDurationMs": 4040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kaffee getrunken.\ngelegen."
+    } ]
+  }, {
+    "tStartMs": 633760,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Am Fluss gelegen, Mittagsschlaf gemacht.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 636760,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Riegel gegessen, so Müsliriegel.\nIch habe ein Vorstellungsgespräch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 642360,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gehabt, ich war bei meiner Oma, habe am\nzum Mittag gegessen und habe halbwegs"
+    } ]
+  }, {
+    "tStartMs": 647120,
+    "dDurationMs": 5719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein halbes Date fast ausgemacht, könnte\nman sagen."
+    } ]
+  }, {
+    "tStartMs": 650800,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, ich will mehrere Sachen wissen.\nErstmal, wie lief das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 653800,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vorstellungsgespräch?\nMan könnte sagen, gut, habe Probezeit"
+    } ]
+  }, {
+    "tStartMs": 657280,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "morgen.\nVon 8 Uhr bis 14 Uhr als Reinigungskraft"
+    } ]
+  }, {
+    "tStartMs": 663680,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und wenn alles gut läuft, fange ich am\nnächsten Dienstag schon an."
+    } ]
+  }, {
+    "tStartMs": 666360,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, super, dann drücke ich die Daumen.\nDann was gab es zu essen bei der Oma?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 670680,
+    "dDurationMs": 7159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spargel Spargel und Kartoffeln.\nLecker.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 675320,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und ihr, was habt ihr bis jetzt gemacht?\nWir sind jetzt Motorrad gefahren.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 679640,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nUnd heute gehen wir noch einkaufen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 682360,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mir diese Freude, Fahrrad zu fahren.\nMotorrad.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 686600,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Motorrad zu fahren.\nFahrrad fahren.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 689722,
+    "dDurationMs": 2878,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nMan kann es, glaube ich, nicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 691120,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beschreiben, dieses Gefühl, wenn man\neinfach fährt. Man spürt nichts, man"
+    } ]
+  }, {
+    "tStartMs": 695160,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fährt einfach und man freut sich.\nJa, ja."
+    } ]
+  }, {
+    "tStartMs": 698160,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und du?\nUnd ihr seid gut, da finde ich, da finde",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 701800,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich gucken, dass du\ngut gepolstert, ne?"
+    } ]
+  }, {
+    "tStartMs": 704720,
+    "dDurationMs": 2520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nWow.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 706160,
+    "dDurationMs": 3720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nAh.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 708800,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nAn einem stressigen Tag, wenn man dann",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 711160,
+    "dDurationMs": 6783,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Motorrad fährt, dann äh ja, kann man\nsich mal die Gedanken frei fahren."
+    } ]
+  }, {
+    "tStartMs": 715923,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 721163,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 727058,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 735573,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 740158,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 743160,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich bin heute zum ersten Mal in\nMagdeburg.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 747120,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dankeschön. Und ähm ja, kannst du mir\nnoch was empfehlen?"
+    } ]
+  }, {
+    "tStartMs": 752720,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie viel Eigenwerbung darf man machen?\nGanz viel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 755520,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ganz viel. Also, falls ihr einen coolen\nOrt sucht, wo man ein bisschen Kunst und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 761440,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kultur erleben könnt, kommt in die\nWagenhalle 11. So ein kleiner Kunst- und"
+    } ]
+  }, {
+    "tStartMs": 765320,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kulturverein, der gerade so einen\nFestungsbau in ein Kulturhaus umwandelt."
+    } ]
+  }, {
+    "tStartMs": 770880,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh ansonsten äh kann man hier\nwunderschön entlang der Elbe spazieren"
+    } ]
+  }, {
+    "tStartMs": 776080,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und auch in meinen Stadtpark gehen, vor\nallem wenn schönes Wetter ist, wenn es"
+    } ]
+  }, {
+    "tStartMs": 778960,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gerade schön warm wird und wenn es mal\nsonniger ist als jetzt. Ähm genau, also"
+    } ]
+  }, {
+    "tStartMs": 784480,
+    "dDurationMs": 6359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es gibt den Elbauenpark ähm hinten raus\nzum Herrenkrug, der ist richtig schön."
+    } ]
+  }, {
+    "tStartMs": 789160,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh gerade jetzt\nblüht ja alles."
+    } ]
+  }, {
+    "tStartMs": 791880,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nÄhm aber auch das Zentrum, glaube ich,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 794360,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "an der Elbe. Es gibt viele gute\nRestaurants ähm"
+    } ]
+  }, {
+    "tStartMs": 798200,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also es gibt schon ein paar schöne\nSehenswürdigkeiten. Das"
+    } ]
+  }, {
+    "tStartMs": 800360,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hundertwasserhaus ist ja schon da.\nJa."
+    } ]
+  }, {
+    "tStartMs": 802480,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und äh ja, aber ich da ich mehr der\nNaturtyp bin, würde ich mehr Richtung",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 806640,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Elbe ähm tendieren.\nAlso, ich denke mal, sich mal die Straße"
+    } ]
+  }, {
+    "tStartMs": 810320,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "angucken, durch die Straßen gehen. Ich\nbin beeindruckt, wie sauber das ist. Ich"
+    } ]
+  }, {
+    "tStartMs": 814520,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bin oft in Berlin und das ist ein\nUnterschied wie Tag und Nacht. Also,"
+    } ]
+  }, {
+    "tStartMs": 818280,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Berlin ist dreckig, vermüllt und hier\nsind Blumen und Grünanlagen, das gefällt"
+    } ]
+  }, {
+    "tStartMs": 823120,
+    "dDurationMs": 4809,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mir. Das habe ich mir auch angeschaut.\nnur bestätigen, wir kommen aus Berlin."
+    } ]
+  }, {
+    "tStartMs": 826800,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, na gut.\n[gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 828920,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also hier, das Zentrum, Alleecenter,\nhaben Sie es schon gesehen? Drüben ist",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 833400,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zwar die Baustelle, das ist der alte\nMarkt noch, da wird jetzt aufgebaut für"
+    } ]
+  }, {
+    "tStartMs": 838200,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pfingsten, Stadtfest und gegenüber ist\nGaleria,"
+    } ]
+  }, {
+    "tStartMs": 842160,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja, wo man alles kriegt im Haus. Ja, und\nhier Hundertwasserhaus und wenn Sie an"
+    } ]
+  }, {
+    "tStartMs": 846800,
+    "dDurationMs": 10080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Elbe wollen, empfehle ich da runter\nund nach rechts und links."
+    } ]
+  }, {
+    "tStartMs": 850920,
+    "dDurationMs": 9320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, zum ersten Mal hier. Ähm, wir haben\nleider nicht so viele",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 857760,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehenswürdigkeiten. Der Dom, recht\ngigantisch groß."
+    } ]
+  }, {
+    "tStartMs": 862560,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, wir haben Lasertec.\nWir haben"
+    } ]
+  }, {
+    "tStartMs": 867760,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Komm, Robert, wir gehen erstmal Lasertec\nspielen. [gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 870560,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann haben wir äh das das ist so ein\nkomisches Spiel, da wird man drinne",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 874360,
+    "dDurationMs": 3479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eingesperrt in Räumlichkeiten und muss\nRätsel lösen."
+    } ]
+  }, {
+    "tStartMs": 877280,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Escape Room.\nEscape Room, genau.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 879320,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, ja, also ich bin diese Woche zum\nersten Mal in Magdeburg, aber wir haben",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 883760,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uns gestern nach dem Seminar ähm waren\nwir in der Führung vom"
+    } ]
+  }, {
+    "tStartMs": 888640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hundertwasserhaus. Also, man soll nicht\nHundertwasserhaus lernen äh sagen, habe"
+    } ]
+  }, {
+    "tStartMs": 893280,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich gelernt,\nsondern"
+    } ]
+  }, {
+    "tStartMs": 896200,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Grüne Zitadelle,\nweil Hundertwasser nicht wollte, dass"
+    } ]
+  }, {
+    "tStartMs": 900000,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Gebäude dann alle so nach ihm\nbenannt werden, deswegen hat jedes"
+    } ]
+  }, {
+    "tStartMs": 903240,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seiner Gebäude einen eigenen Namen. Und\ngenau, wir waren in der Grünen Zitadelle"
+    } ]
+  }, {
+    "tStartMs": 907280,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und haben uns die angeguckt. Das ist\nsehr spannend."
+    } ]
+  }, {
+    "tStartMs": 910480,
+    "dDurationMs": 4040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Super, danke schön, das ist sehr\ninteressant. Habe ich sogar was Neues",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 913320,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gelernt. Es haben bis jetzt viele\nHundertwasserhaus gesagt. Ja, Nusch, wie"
+    } ]
+  }, {
+    "tStartMs": 916520,
+    "dDurationMs": 9520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat dir Magdeburg gefallen?\nTotal, eine wunderschöne Stadt, voller"
+    } ]
+  }, {
+    "tStartMs": 922120,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Geschichte, 1200 Jahre Geschichte,\nsuper liebe, warme,"
+    } ]
+  }, {
+    "tStartMs": 928760,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nette Menschen, total gut.\nDas freut mich. Ich glaube, ich muss dir"
+    } ]
+  }, {
+    "tStartMs": 932920,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ehrlich sagen, Magdeburg wird nicht\nmeine Lieblingsstadt,"
+    } ]
+  }, {
+    "tStartMs": 936560,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber jetzt wollen wir von euch wissen,\nwelche Stadt sollen wir als nächstes"
+    } ]
+  }, {
+    "tStartMs": 940360,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "besuchen? Schreibt uns einen Kommentar.\nTschüss."
+    } ]
+  }, {
+    "tStartMs": 943400,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ciao.\nHi.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 947320,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kann ich Ihnen eine Frage stellen?\nSie sind ja Sie sind sehr sehr schön"
+    } ]
+  }, {
+    "tStartMs": 951200,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch.\nWir helfen Menschen beim Deutsch lernen"
+    } ]
+  }, {
+    "tStartMs": 954120,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und ich brauch paar Deutsch sprechende,\ndie uns weiterhelfen."
+    } ]
+  }, {
+    "tStartMs": 956640,
+    "dDurationMs": 2360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.",
+      "isSpeakerChange": 1
+    } ]
+  } ]
+}

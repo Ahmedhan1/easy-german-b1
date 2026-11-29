@@ -71,7 +71,7 @@ def page(p):
     e = html.escape
     others = [x for x in PAGES if x["slug"] != p["slug"]]
     return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-force-lang="ar">
 <head>
 <meta charset="utf-8">
 <title>{e(p['title'])}</title>

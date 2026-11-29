@@ -1,0 +1,401 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "juJustifCode": 2
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 63,
+    "rcRows": 1,
+    "ccCols": 32
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 66,
+    "rcRows": 2,
+    "ccCols": 32
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 70,
+    "rcRows": 3,
+    "ccCols": 32
+  } ],
+  "events": [ {
+    "tStartMs": 500,
+    "dDurationMs": 3900,
+    "segs": [ {
+      "utf8": "Wie heißt du? Ich heiße Angela. "
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 4400,
+    "dDurationMs": 5280,
+    "segs": [ {
+      "utf8": "Mein Name ist Rosi. Ich heiße Julie. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 9680,
+    "dDurationMs": 4129,
+    "segs": [ {
+      "utf8": "Ich heiße David. Ich heiße Emilio. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 13809,
+    "dDurationMs": 4121,
+    "segs": [ {
+      "utf8": "Ich heiße Lui. Ich heiße Arides. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 17930,
+    "dDurationMs": 2760,
+    "segs": [ {
+      "utf8": "Eckbert Stern. Ich heiße Eleni. "
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 20690,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "Ich heiße Pauli. Ich heiße Lydia Löffler. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 24500,
+    "dDurationMs": 5190,
+    "segs": [ {
+      "utf8": "Woher kommst du? Ich komme aus Zürich. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 29690,
+    "dDurationMs": 4950,
+    "segs": [ {
+      "utf8": "Ich komme aus der Schweiz. Ich komme aus Frankreich. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 34640,
+    "dDurationMs": 7050,
+    "segs": [ {
+      "utf8": "Ich bin halb Mexikaner und halb Deutscher. Ich bin halb Mexikaner und halb Deutscher. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 41690,
+    "dDurationMs": 4020,
+    "segs": [ {
+      "utf8": "Ich komme aus München. Ich komme aus Berlin. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 45710,
+    "dDurationMs": 4710,
+    "segs": [ {
+      "utf8": "Ich auch. Ich komme aus Berlin und äh "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 50420,
+    "dDurationMs": 4080,
+    "segs": [ {
+      "utf8": "bin aber nicht hier geboren worden, sondern ich komme aus Thüringen. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 54500,
+    "dDurationMs": 3030,
+    "segs": [ {
+      "utf8": "Ich komme aus Berlin. Ich komme aus Köln. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 57530,
+    "dDurationMs": 4780,
+    "segs": [ {
+      "utf8": "Ich komme aus Deutschland. Wo lebst du? "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 62310,
+    "dDurationMs": 4830,
+    "segs": [ {
+      "utf8": "Ich lebe in Zürich. Momentan lebe ich in Zürich. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 67140,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "Ich lebe in Berlin. Ich wohne in Berlin-Charlottenburg. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 73290,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "Ich leb' hier in Berlin, Charlottenburg. Ich wohne in Berlin. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 78810,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "Ich lebe in Berlin, Berlin-Mitte. Ich lebe in Berlin-Mitte und in Kreuzberg. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 84810,
+    "dDurationMs": 5400,
+    "segs": [ {
+      "utf8": "Ich lebe in Brandenburg. Ich wohne in Berlin. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 90210,
+    "dDurationMs": 5340,
+    "segs": [ {
+      "utf8": "Ich lebe in Berlin. Was ist dein Beruf? "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 95550,
+    "dDurationMs": 5220,
+    "segs": [ {
+      "utf8": "Das ist schwierig. Ich äh bin Gastronom. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 100770,
+    "dDurationMs": 5730,
+    "segs": [ {
+      "utf8": "Ich schneide Filme. Ich gehe noch zur Schule. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 106500,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "Ich geh' zur Schule und mach' zur Zeit Abi. Ich bin Student. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 112500,
+    "dDurationMs": 4650,
+    "segs": [ {
+      "utf8": "Äh wir sind Schüler. Ich bin ein Lehrer. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 117150,
+    "dDurationMs": 4530,
+    "segs": [ {
+      "utf8": "Was lehren Sie? Geschichte und Geografie. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 123100,
+    "dDurationMs": 3720,
+    "segs": [ {
+      "utf8": "Ich hab gerade meine Schule abgeschlossen. Ich studiere. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 126820,
+    "dDurationMs": 6750,
+    "segs": [ {
+      "utf8": "Ich bin ähm, arbeite in der IT. Was ist dein Hobby? "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 133570,
+    "dDurationMs": 4530,
+    "segs": [ {
+      "utf8": "Ich geh' gerne Fahrrad fahren. Meine Hobbies sind zeichnen,  "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 138100,
+    "dDurationMs": 5010,
+    "segs": [ {
+      "utf8": "Fahrrad fahren und schwimmen. Bier trinken. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 143110,
+    "dDurationMs": 6450,
+    "segs": [ {
+      "utf8": "Ich äh reise gerne und ich lese gerne und ich trinke gerne Kaffee. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 149560,
+    "dDurationMs": 7950,
+    "segs": [ {
+      "utf8": "Meine Hobbies sind Theater spielen, malen, zeichnen, klettern oder anderen Sport. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 157510,
+    "dDurationMs": 4170,
+    "segs": [ {
+      "utf8": "Ich spiele gerne Fußball,  mach' gern Sport wie klettern, "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 161680,
+    "dDurationMs": 6420,
+    "segs": [ {
+      "utf8": "joggen gehen und lese noch gerne, treff' mich mit Freunden. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 168100,
+    "dDurationMs": 11730,
+    "segs": [ {
+      "utf8": "Meine Hobbies sind kochen, Musik machen, reisen. Unsere Hobbies, also was wir in der  "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 179830,
+    "dDurationMs": 2770,
+    "segs": [ {
+      "utf8": "Freizeit machen: draußen sein,  "
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 182600,
+    "dDurationMs": 8070,
+    "segs": [ {
+      "utf8": "mit Freunden treffen, tanzen gehen, ja. Oh, oh, das ist schwer. Fahrrad fahren, "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 190670,
+    "dDurationMs": 6930,
+    "segs": [ {
+      "utf8": "äh, schwimmen, lesen. Mein Hobby ist, sich mit Freunden zu treffen "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 197600,
+    "dDurationMs": 5370,
+    "segs": [ {
+      "utf8": "und das Leben zu genießen. Hobbies ähm ich lese gern. Ich schwimme gern. "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 202970,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "(Ich) geh' gern ins Kino. Das war ein Video für  "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 208490,
+    "dDurationMs": 4800,
+    "segs": [ {
+      "utf8": "Menschen, die gerade anfangen, Deutsch zu lernen. In den nächsten Wochen "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 213290,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "werden wir noch viele weitere  solche Videos produzieren, "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 217100,
+    "dDurationMs": 6900,
+    "segs": [ {
+      "utf8": "die für A1 und A2 Niveau gedacht sind. Wenn ihr zu diesem Video noch interaktive Übungen "
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 224000,
+    "dDurationMs": 3750,
+    "segs": [ {
+      "utf8": "machen wollt, dann werdet  ein Patreon von Easy German. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 227750,
+    "dDurationMs": 4110,
+    "segs": [ {
+      "utf8": "Dann bekommt ihr jede Woche  Übungen zu unseren Videos, "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 231860,
+    "dDurationMs": 3870,
+    "segs": [ {
+      "utf8": "lernt das Vokabular, die  Ausdrücke und die Grammatik. "
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 236240,
+    "dDurationMs": 2880,
+    "segs": [ {
+      "utf8": "Hier könnt ihr Easy German abonnieren. Bis bald."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  } ]
+}

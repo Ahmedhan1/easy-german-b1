@@ -1,0 +1,3654 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 15559,
+    "dDurationMs": 4761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Halli hallo. Oh.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 21615,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[jubel]"
+    } ]
+  }, {
+    "tStartMs": 27510,
+    "dDurationMs": 6690,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[jubel]\n[applaus]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 30759,
+    "dDurationMs": 9041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Halli hallo, herzlich willkommen heute\nAbend aus Köln mit einer Live",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 36960,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aufzeichnung des Easy German Podcasts.\nWillkommen Manuel.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 41440,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo Kari.\nNa,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 43480,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "na, [gelächter] wie geht's dir hier in\nKöln?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 46199,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gut. Wir sind schon seit zwei Tagen\nhier und ich muss sagen, ich bin ein",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 52280,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bisschen in Köln verliebt.\nSo geht's mir auch. Köln hat einfach",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 57680,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wahnsinnig freundliche liebe Menschen.\nWir haben gestern Straßeninterviews",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 62160,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gemacht und selbst diejenigen, die nein\ngesagt haben, haben immer eine Erklärung",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 67479,
+    "dDurationMs": 6121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mitgeliefert. Es tut mir sehr leid, aber\nich habe jetzt einen wichtigen Termin.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 71720,
+    "dDurationMs": 5570,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das passiert in Berlin selten.\nNee, in Berlin sagen die Leute einfach",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 75640,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ungerne.\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 79040,
+    "dDurationMs": 6039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wer sitzt denn da im Publikum und redet\neinfach ungefragt ins Mikrofon?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 84495,
+    "dDurationMs": 5385,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]"
+    }, {
+      "utf8": "\nIst das unser lieber Jane Schamerski?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 93666,
+    "dDurationMs": 7093,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[applaus]",
+      "isSpeakerChange": 1
+    }, {
+      "utf8": "\nJanisch ist heute unser Joker. Der ist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 97799,
+    "dDurationMs": 7841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im Publikum unterwegs. Wir haben hier\n120 wunderschöne Menschen im Publikum.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 103759,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich muss sagen, unser Publikum ist sieht\nwahnsinnig sympathisch aus.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 107560,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Unser Publikum ist auch wahnsinnig\nsympathisch. Karry, weißt du, wer noch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 112560,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sympathisch ist?\nOh, das ist aber eine Überleitung.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 117520,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Werbung. [gelächter]\nUnser Sponsor Italky ist tatsächlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 122640,
+    "dDurationMs": 7479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wahnsinnig sympathisch. Wir arbeiten\nseit vielen Jahren mit Italky zusammen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 127600,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Italky hat dieses Event überhaupt\nerst möglich gemacht als Sponsor.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 132840,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir kennen die aber auch.\nWir kennen die persönlich,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 135720,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "richtig? Wir wir schleimen jetzt nicht\nnur rum. Wir kennen die Leute und die",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 139519,
+    "dDurationMs": 3521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind wirklich nett. Ja.\nUnd wir kennen sogar Leute, die da",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 142280,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "arbeiten.\nAbsolut. Was ist denn Italky? Kari",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 146319,
+    "dDurationMs": 6681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Italky ist eine Plattform, auf der ihr\neinen Deutschlehrer oder eine",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 150280,
+    "dDurationMs": 8319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschlehrerin finden könnt, wenn ihr\nim eins zu eins arbeiten möchtet. Das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 155760,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "macht Sinn, wenn man z.B. möglichst\nschnell oder intensiv Deutsch lernen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 160640,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchte und persönliches Feedback haben\nmöchte. Genau. Es gibt hunderte",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 165519,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tutorinnen für Deutsch, aber auch für\nandere Sprachen, die ihr da auswählen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 169680,
+    "dDurationMs": 7639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "könnt, je nach eurem Budget, nach eurer\nZeit, egal in welcher Zeitzone ihr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 174519,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vielleicht auch lebt. Und wenn ihr das\nnoch nie ausprobiert habt, ist jetzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 179560,
+    "dDurationMs": 11319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine super Gelegenheit, denn mit unserem\nCode Easy Live 10 bekommt ihr 10 €",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 187840,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Startguthaben für eure für eure erste\nStunde bei Italky und den Code und den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 193760,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Link findet ihr auch in den Showotes und\nin der Infobox.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 199122,
+    "dDurationMs": 4958,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    }, {
+      "utf8": "\nThema der Woche.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 204239,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Manuel, ich bin schon ganz aufgeregt,\ndenn ich habe heute ein Thema",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 208400,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vorbereitet, bei dem wir unser ganzes\nPublikum mit einbeziehen können.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 214040,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich bin sehr gespannt.\nDu warst nicht involviert, du wolltest",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 218040,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gar nichts wissen.\nWir machen das immer so, dass du die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 221200,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Themen vorbereitest bei unseren Live\nPodcasts und ich kümmere mich um die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 224840,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Technik.\nRichtig. Unser Thema der Woche heute",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 228680,
+    "dDurationMs": 10639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind schöne und hässliche Wörter. Es\ngeht um die deutsche Sprache und wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 236239,
+    "dDurationMs": 7423,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchten tatsächlich herausfinden.\nAh, Manuel hat vergessen, dass er den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 241040,
+    "dDurationMs": 6039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bildschirm aufnehmen wollte.\n[gelächter]",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 245079,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gut, dass du jetzt dran gedacht hast.\nWir wollen gleich mit euch zusammen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 248879,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "herausfinden, was sind eigentlich die\nschönsten Wörter der deutschen Sprache",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 254159,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und was sind die hässlichsten Wörter der\ndeutschen Sprache? Janusch, hast du aus",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 259560,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dem Kopf ein besonders schönes Wort, was\nwo du immer schon gedacht hast, das mag",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 264360,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich?\nSo viele, z.B. gemütlich.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 268080,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm.\nOder",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 271759,
+    "dDurationMs": 8761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, na gut. Pilzner Urkfell, [gelächter]\ndas ist kein Wort der deutschen Sprache,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 278600,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber ja, Pilz. Ja, okay. Ist leider\nnicht auf unserer Liste. Wir testen das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 282800,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach mal, indem wir anfangen. Manuel,\nsehr gerne.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 285560,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ganze funktioniert so. Ich werde\neuch ein Wort zeigen, z.B. das Wort",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 291320,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehnsucht und ihr könnt jetzt live auf\neurem Handy abstimmen. Wenn man das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 297280,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt zu Hause hört oder sieht, was\nmacht man dann? Manuel,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 302160,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kann man auch mit abstimmen, ja, ne?\nIn Gedanken könnt ihr euch überlegen,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 306199,
+    "dDurationMs": 9881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Sehnsucht, ist das ein sehr schönes\nWort oder ein sehr schreckliches Wort?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 313520,
+    "dDurationMs": 8600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Und wir arbeiten mit einer Skala\nvon 1 bis 10. Ein ist ganz schrecklich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 320000,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zeh ist super schön. Und wenn ihr Lust\nhabt, könnt ihr jetzt zu Hause einfach",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 323759,
+    "dDurationMs": 7241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal ein Stift und ein Zettel holen und\neine Zahl aufschreiben. Und Manuel, du",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 328600,
+    "dDurationMs": 8719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "darfst jetzt präsentieren, was unser\nPublikum sagt zu dem Wort Sehnsucht.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 334560,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, es gibt eine ganze Bandbreite\ntatsächlich von relativ schrecklich bis",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 341240,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "super schön und der Durchschnitt liegt\nso bei 7,0. Also, es ist ein populäres",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 346400,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wort.\n7,0 für ein Wort. Janusch, was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 350400,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verbindest du mit dem Wort Sehnsucht?\nAuch Nostalgie.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 355720,
+    "dDurationMs": 9039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm. Was was ist in dem Wort drin?\nJa, das sind zwei Wörter, ne? Also sich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 360960,
+    "dDurationMs": 10639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nach etwas sehnen. Wenn man etwas\nvermisst, sehnt man sich danach. Und die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 367720,
+    "dDurationMs": 8879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sucht ist ja eigentlich etwas Negatives,\neine Sucht nach Drogen oder so.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 373759,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kann das nicht positiv sein? Du hast ja\neine Sucht nach Ordnung, die hat dich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 378400,
+    "dDurationMs": 4519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weit gebracht im Leben.\nIch finde Sucht hat schon was Negatives,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 381639,
+    "dDurationMs": 6921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil man das dann ja nicht mehr\nkontrollieren kann. Aber zusammengesetzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 385400,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Sehnsucht, ich habe da so eine Sucht\nnach Dingen, nach denen ich mich sehne.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 391280,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich find es ein schönes Wort, weil es\nbedeutet eigentlich, dass man was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 394240,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vermisst und ich find es schön.\nGucken wir mal weiter. Also, ich glaube,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 397639,
+    "dDurationMs": 7881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es geht noch besser als 7,0.\nUnser nächstes Wort heißt Schmetterling.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 404599,
+    "dDurationMs": 3440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmetterling.\nDer Schmetterling. Was ist ein",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 407000,
+    "dDurationMs": 7674,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmetterling?\nEin Butterfly. Ein ein wunderschöner",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 411199,
+    "dDurationMs": 3475,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmetterling. [gelächter]",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 414759,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, es ist ein Tier. Und wie würdest\ndu das Tier beschreiben?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 418720,
+    "dDurationMs": 4919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, es ist ein Insekt, glaube ich.\nInsekt? Ja.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 421360,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Es artet jetzt in einen Quiz, in ein\nbiologisches Quiz aus.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 425400,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es hat Flügel.\nJa. Es es startet als Larfe und dann",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 428879,
+    "dDurationMs": 6521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird's ein Schmetterling.\nOkay, ich bin überrascht. Also das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 432639,
+    "dDurationMs": 9201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Publikum ist sehr stark eingestiegen mit\nvielen Zähnern und jetzt sind wir doch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 438120,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber runtergegangen auf eine 6,4. Es ist\ninteressant, es gibt auch dieses Meme,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 443720,
+    "dDurationMs": 7759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ne, wo die Leute das Wort Schmetterling\nin verschiedenen Sprachen vergleichen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 449199,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann ist das, wie heißt das auf\nSpanisch?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 452479,
+    "dDurationMs": 7361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Maripossa.\nAuf Französisch.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 457039,
+    "dDurationMs": 5961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Papillon. Oh, auf polnisch Janusch\nMottel.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 460800,
+    "dDurationMs": 6399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann auf Deutsch Schmetterling.\nSchmetterling. Genau. Deswegen denken",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 465479,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "viele Leute, dass Deutsch nicht gut\nklingt, aber wir haben das damals",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 469000,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "andersrum gemacht und haben ähm all die\nanderen alle schrecklich ausgesprochen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 474400,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und das Video ging damals viral.\nDa gibt's ein Video, das verlinken wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 477960,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal.\nWeiter geht's. Also, wir sind beim",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 480919,
+    "dDurationMs": 11801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmetterling bei 6,5 gelandet. Hm, ich\nhätte da mehr erwartet.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 487800,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das nächste Wort ist Hackfleisch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 493520,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Manuel, du ziehst dir das Gesicht\nzusammen. Was verbindest du mit dem Wort",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 498599,
+    "dDurationMs": 4241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hackfleisch?\nJa, also Fleisch esse ich selbst schon",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 501560,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal nicht. Das ist schon mal ein\nschlechter Start, aber ich finde das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 504360,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wort Hack, man hackt etwas, das ist so\nrichtig aggressiv. Das ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 509280,
+    "dDurationMs": 7639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist eine Onatopoesie.\nDas Wort Hack beschreibt, was man hört.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 514200,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn man mit einem Messer stark auf\neinen Brett haut, dann macht das Hack",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 518680,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hack hack hack hack. Und wenn da drunter\nFleisch ist, dann ist das Hackfleisch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 523519,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hack hack hack Hack hack.\nIch bin froh, dass unser Publikum",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 526760,
+    "dDurationMs": 7071,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "größtenteils übereinstimmt. Eine Person\nhat super schön gestimmt und den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 531360,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Durchschnitt ein bisschen versaut, aber\n[gelächter]",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 534519,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "insgesamt sind es dann immer noch 3,5.\nDanke an alle anderen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 539040,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Möchte die Person hier im Publikum, die\nsagt Hackfleisch ist ein super schönes",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 543480,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wort.\nJanusch, geh mal hin mit dem Mikrofon,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 547279,
+    "dDurationMs": 6481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir möchten das gerne wissen. Wer findet\nHackfleisch schön und warum?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 551120,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hi. Ich finde Hackfleisch ist ein\nschönes deutsches Wort, weil ein Wort,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 556760,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was genau beschreibt, was passiert, ist\nein schönes deutsches Wort.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 560760,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh,\nJanis, da hinten noch mal. Da war noch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 565000,
+    "dDurationMs": 8600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jemand. Was sagst du? Gibt's noch zwei\nHackfleisch Fans, die mit Hackfleisch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 570800,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr leckeres Kebab mache.\nOkay, du denkst an das Produkt, das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 576640,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "später da kommt.\nJa, okay. Das ist ja interessant, aber",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 580560,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Mehrheit sagt dann doch, es ist ein\nschreckliches Wort. 3,4.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 585399,
+    "dDurationMs": 7761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gut,\ndas nächste Wort ist Feierabend.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 590720,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da jubeln die Menschen, denn sie denken\nan",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 595279,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den das Ende der Arbeit.\nGenau. Wenn die Arbeit zu Ende ist, das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 600040,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nennen wir Feierabend, Manuel. Warum?\nJa, weil man meistens abends aufhört zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 605800,
+    "dDurationMs": 6039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "arbeiten oder nachmittags und dann hat\nman Zeit zum Feiern. Das ist der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 610480,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Feierabend. Das\nist das der Grund, warum das so heißt?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 613959,
+    "dDurationMs": 7641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vermute ich, oder? Ja, ich kann es auch\nleider nicht genau erklären, aber es hat",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 619360,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auf jeden Fall vom Ursprung des Wortes\netwas miteinander zu tun. Aber es ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 623800,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht so, dass die Deutschen immer\ndenken, wir feiern gleich, sondern",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 627760,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieses Wort hat sich schon einfach als\nnormales Wort eingebürgert ohne Feiern.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 634079,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schönen Feierabend, sagt man, wenn man\naus dem Büro rausgeht. Ja, genau.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 638760,
+    "dDurationMs": 8120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dieses Wort hat extrem gut\nabgeschnitten. 9,5",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 643519,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auf der Skala. 9,5 von 10.\nIch glaube, weil die Menschen das aus",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 648480,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dem Alltag kennen und damit was\nPositives verbinden, nämlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 652839,
+    "dDurationMs": 4721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tschüssikowski, ich gehe nach Hause.\nJa, San Francisco.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 656440,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Scheiß auf die Arbeit,\nich habe Feierabend. [gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 660480,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das nächste Wort ist ein Wort ähm das\nuns an etwas Positives erinnert, die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 667760,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gemütlichkeit.\nManchmal sagt man auch dieses Wort gibt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 672240,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es nicht in allen Sprachen. Was heißt\nGemütlichkeit?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 676000,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Gemütlichkeit, also es gibt das\nsowas ähnliches auf Schwedisch. Hüge.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 683720,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Oder dänisch.\nDänisch. Dänisch. Und ähm aber es ist,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 687560,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "glaube ich, immer ein bisschen was\nanderes. Also im Deutschen würde ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 690760,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sagen, man kann es sich zu Hause\ngemütlich machen, ein gemütliches",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 695560,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wohnzimmer, wenn das Licht schön ist und\ndie Möbel schön sein. Man kann aber auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 701079,
+    "dDurationMs": 7841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "etwas gemütlich machen. Wir sitzen hier\ngemütlich auf diesen Sessel",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 706680,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auf den Sesseln von Anita aus unserem\nPublikum.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 711338,
+    "dDurationMs": 7262,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]",
+      "isSpeakerChange": 1
+    }, {
+      "utf8": "\nGenau. Man kann auch ein gemütlicher",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 716279,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mensch sein. Janusch, sagst du das von\ndir selbst?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 720079,
+    "dDurationMs": 6281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, ich bin schon kompliziert. Manchmal\nmanchmal. Ja,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 723760,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber gemütlicher Mensch heißt, du machst\nalles ganz in Ruhe. Du hast viel Zeit",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 729440,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für dich selbst oder was würdest du\nsein? Freue mich, dass du das so siehst,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 733240,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber es gibt Zeiten, gute Zeiten,\nschlechtere Zeiten.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 738639,
+    "dDurationMs": 5121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das Leben ist kompliziert. Ich bin nicht\nimmer gemütlich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 741760,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, aber das Gegenteil von einem\ngemütlichen Mensch wäre vielleicht ein",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 745440,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr hektischer Mensch und so nehme ich\ndich nicht wahr.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 748639,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spannend. Also, was sagt das Publikum,\nManuel?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 752440,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was haben wir da? 8,4. Ein schönes Wort.\nIch find es auch schön. Gemütlich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 758199,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gemütlich. Und ich glaube, es hat auch\nwas damit zu tun. Also, diese Wörter",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 763800,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "existieren vor allem in Nordeuropa, wo\nes im Winter sehr kalt ist. Ich glaube,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 768399,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Konzept ist, dass wir drinnen sind\nund uns wohlfühlen und das verbinden wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 774120,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein bisschen. Also, wenn du an Winter\ndenkst, denkst du nicht nur an Kälte, du",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 778480,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denkst auch an das gemütliche\nWohnzimmer.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 780880,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Oder das gemütliche Kaffee.\nHm. Unser nächstes Wort ist das Wort",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 786240,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kotflügel.\nOh Gott,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 789480,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wer von euch kennt dieses Wort\nüberhaupt? Was ist das, Manuel?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 793600,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der Cotflügel. Ich glaube, das ist ein\nTeil am Auto.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 797480,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Richtig. Das ist der Teil, der über dem\nRad ist. Das ist der Cotflügel",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 802959,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und es hat nichts mit Code zu tun. Es\nklingt aber nach Code.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 809279,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\nwas ist Code?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 811320,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh wie nennt man das im Fachjargon?\nÄh",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 815880,
+    "dDurationMs": 3519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Exkremente.\nExkremente. Ja,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 819079,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "genau.\nJa, komisch, dass das so heißt. Weißt du",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 821199,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "warum? Äh nein. Das hätte ich\nrecherchieren sollen. Gibt's hier ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 824959,
+    "dDurationMs": 9921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Linguist innen im Publikum?\nJanusch zeigt auf. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 830279,
+    "dDurationMs": 7961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh Kot kann auch generell ähm Dreck\nbezeichnen. Einfach Dreck.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 837120,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aber im Auto. Ach so.\nJa, das macht ja Sinn. Das das sorgt",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 840399,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dafür, dass das Dreck, der Dreck, der\nvon den Reifen nach oben fliegt.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 844639,
+    "dDurationMs": 6521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow. Janus, du weißt mehr als wir.\nJa,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 848000,
+    "dDurationMs": 8759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "warum sitzt du nicht auf der Bühne?\nStark. Also eine stabile 3,8.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 854880,
+    "dDurationMs": 9280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "3,8 für den Kotflügel finde ich ein\ngutes Rating. Danke ans Publikum.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 859759,
+    "dDurationMs": 6841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Unser nächstes Wort ist der Popel.\nPopel.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 865399,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Darf ich mal ganz kurz eine\nZwischenfrage fragen?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 869920,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Woher kommt diese Liste an Wörtern? Wer\nhat die ausgesucht?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 875240,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, Manuel, diese Liste habe ich\nausgesucht.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 878320,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\nes ist eine Mischung an Wörtern, die ihr",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 881920,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vorgeschlagen habt, denn wir haben auf\nYouTube schon mal gesucht. Kennst du die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 886360,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Community Section auf YouTube?\nJa, klar.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 888560,
+    "dDurationMs": 8199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da geht's heiß her auf unserem\nYouTube-Kanal. Da gibt's manchmal Quisse",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 893959,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und manchmal gibt's auch einfach Fragen\nund neulich haben wir gefragt, was ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 898519,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das schönste deutsche Wort? Und das war\nnicht auf der Liste.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 902759,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, [gelächter]\nich habe dann noch ein paar Wörter dazu",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 905800,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gemischt mit meiner eigenen Recherche.\nOkay.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 908639,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Um das die um das noch ein bisschen\nbrisanter zu machen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 912120,
+    "dDurationMs": 5719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, ich bin doch überrascht, dass der\nPopel genau in der Mitte liegt. Wir",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 916079,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben wirklich Stimmen von ganz\nschrecklich bis super schön. Alles ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 920120,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dabei und am Ende ist es eine solide 5,2\nfür den Popel.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 924880,
+    "dDurationMs": 6439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist überraschend, ne? Weil dafür,\ndass das Ding ein bisschen ekelig ist.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 929800,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist jetzt in Popel? Kannst du das\nWieso muss ich diese hässlichen Wörter,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 933440,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die du ausgesucht hast, erklären auf\nYouTube und im Podcast?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 937160,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also ein Popel Janisch möchte das\nerklären, was ein Popel ist. Ich finde",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 941480,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es auch eine schö ein ein schöner\nAusdruck in der Nase bohren.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 947120,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, aber [gelächter]\ngenau das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 949120,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und als Ergebnis von Nasebohren ist ein\nPopel.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 953079,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Also Popel ist das, was man in\nder Nase hat.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 956440,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nächstes Wort bitte.\nUnd es gibt auch das schöne Verbeln.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 962160,
+    "dDurationMs": 5239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Popeln. Ja.\nJa, ich find's es ist Es klingt schön.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 965560,
+    "dDurationMs": 8436,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was? Was? [gelächter]\nJa. Machen wir weiter.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 969519,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Unser nächstes Wort ist die Brustwarze.\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 974800,
+    "dDurationMs": 7839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es hat viel mit Körperteilen zu tun und\näh Dinge, die aus dem Körper rauskommen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 979839,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, also ich fand dieses Wort besonders\nherausstechend,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 984199,
+    "dDurationMs": 8481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil dafür, dass es ja eigentlich etwas\nSchönes ist, klingt es sehr schlimm.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 990000,
+    "dDurationMs": 7279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also meine persönliche Meinung ist ganz\nschrecklich. Ich denke auch, es ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 995120,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eigentlich ein Teil des Körpers, der\nauch wichtig ist, aber wir Deutschen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1000279,
+    "dDurationMs": 6761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben dann einfach wieder mal zwei\nWörter genommen, die Brust und die Warz.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1005279,
+    "dDurationMs": 6761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist eine Warze?\nKann ich nicht beschreiben. Weiß auch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1008240,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das englische Wort gerade nicht.\nW",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1012839,
+    "dDurationMs": 7401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "W Ws. Wir haben einige Ärztinnen im\nPublikum. Ähm ja, und das sieht",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1018040,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vielleicht so ein bisschen so aus, weiß\nich nicht. Eigentlich auch nicht. Und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1021959,
+    "dDurationMs": 8921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann hat man gesagt Brustwarze.\nBrustwarze. Genau. Es ist also eine Ja,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1028360,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein interessantes Kompositum in der\ndeutschen Sprache. Janusch, was denkst",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1033160,
+    "dDurationMs": 8120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du? Ist das ein ganz schreckliches Wort\noder ein schönes Wort?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1037079,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, wenn ich an die Warzen denke, die\nnicht auf dieser Stelle liegen, dann ist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1043720,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es unangene\nJa, zeigt auf seine Brust. Ja,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1047199,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unangenehm.\nAber Brustwarze hat sich äh äh",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1053039,
+    "dDurationMs": 6921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "angebürget in der Schule, in der in der\nSprache. Wir sind daran gewöhnt, das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1058039,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stimmt, aber wenn man das neu lernt,\nalso ich finde Nippel irgendwie schöner.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1063280,
+    "dDurationMs": 3440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was? Sag das doch mal.\nNippel",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1066352,
+    "dDurationMs": 3687,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]"
+    }, {
+      "utf8": "\nist doch viel besser.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1068480,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wieso sagt man das mit so einer\nBetonung?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1071200,
+    "dDurationMs": 8440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nippel. [gelächter]\nOkay, Manuel. Ja, also die Brustwarze",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1076559,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat eine 3,7 bekommen auf unserer Skala.\nGut, das passt.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1080720,
+    "dDurationMs": 6079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist nicht das schlimmste Wort, aber\nnah dran. Wir machen weiter mit dem",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1085240,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Augenblick.\nDer Augenblick. Wow. Also die Augen, mit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1090240,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denen guckt man und der Blick, das ist\nauch das, was man macht und Augenblick",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1096720,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zusammen. Also mit den Augen kann man\nblicken, aber Augenblick zusammen, das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1101679,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heißt\nein ganz kurzer Moment und ich finde,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1105039,
+    "dDurationMs": 7961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist wirklich ein perfektes Wort,\nweil man kann ja mit den Augen auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1109799,
+    "dDurationMs": 7321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "immer nur eine Sache fokussieren und das\nist so der Augenblick und dann ist er",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1114559,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon wieder vorbei. Das finde ich passt\ngut. Deutsche Sprache. Die deutsche",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1119760,
+    "dDurationMs": 7159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sprache kann auch schön sein und ihr\nsagt 8,8.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1124799,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gut, finde ich schön. Ist ein schönes\nWort.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1128720,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jain,\ndas ist ein Wort, da habe ich mich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1132919,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefragt, also es ist ganz einfach\nerklärt, im Deutschen gibt es ja und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1138280,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nein, aber wir haben auch noch, wenn man\nsich nicht entscheiden kann, das Wort",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1143120,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jain dazu genommen. Wie ist das in\nanderen Sprachen? Gibt's das in anderen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1147799,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sprachen? Vielleicht? Nein. Alle\nschütteln den Kopf. Wer könnte denn in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1151960,
+    "dDurationMs": 6839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seiner Sprache sagen, dass es das gibt?\nJa, eine Mischung aus Janusch,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1157000,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kannst du mal aufstehen? Wir haben eine\nPerson, die das in ihrer Sprache hat.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1161120,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist das?\nIn russischer Sprache gibt es ein Wort,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1165679,
+    "dDurationMs": 8641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "welches einiges Wort dann werne, was\nbedeutet auch ja und nein gleichzeitig.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1172080,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, also in Russisch noch eine\nSprache.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1176280,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. hier vorne. Oh, hier Janusch, dreh\ndich um. Hinter dir ganz am äußeren",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1183280,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ende.\nJa, auf Italienisch sagt man nie.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1187400,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also no und sie.\nNo und sie heißt nie. Okay,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1191039,
+    "dDurationMs": 6841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also Deutsch, Italienisch und Russisch.\nJa, ich liebe das Wort Jain. Es ist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1196120,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "super, wenn man weder ja noch nein\nantworten kann, sagt man Jain. Und es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1200039,
+    "dDurationMs": 7401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist auch ein tolles Lied.\nDas wusste ich, dass du das sagst. Eins",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1203919,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deiner Lieblingslieder. Jain 7,9 sagt\nunser Publikum.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1209360,
+    "dDurationMs": 7319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ein anderes Wort,\ndas ganz oben im Ranking war,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1214559,
+    "dDurationMs": 7841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "komischerweise in unserem YouTube\nPublikum und ich habe nie gedacht, dass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1219280,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Wort schön ist, ist doch\ndoch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1224360,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist, glaube ich, erstmal schwer zu\nlernen für viele Menschen, denn das kann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1229120,
+    "dDurationMs": 8520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "man ja nur\nsagen in äh als Antwort auf etwas",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1236760,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Negatives,\nrichtig? Also, ich sage, ich finde Köln",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1240600,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gar nicht schön und du sagst\ndoch, Köln ist voll schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1243960,
+    "dDurationMs": 3959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\naber umgekehrt funktioniert's nicht.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1246679,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht sagen, Köln ist sehr\nschön. Und du sagst,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1250080,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nein, da kann man nicht doch sagen, das\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1252640,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "funktioniert nicht.\nAlso, man möchte eine negative Aussage",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1257559,
+    "dDurationMs": 6921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "äh da etwas dagegen setzen, dann sagt\nman doch und ihr sagt tolles Wort, es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1262520,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist eine 7,8.\nJa, doch. Das ist das R. Ich finde das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1267039,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gut. Doch.\nKlingt anstrengend, aber ist es auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1271159,
+    "dDurationMs": 6681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "irgendwie schön.\nIch find's auch schön. Doch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1274640,
+    "dDurationMs": 9399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Handschuhe, was sagt ihr?\nWir haben ja viele Kompositer heute und",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1280760,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist irgendwie besonders schön. Man\nhat ja Schuhe an den Füßen und wie nennt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1287320,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "man das, was man an die Hände macht?\nGanz klar im Winter Handschuhe.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1292200,
+    "dDurationMs": 4359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Richtig.\nSchuhe für die Hände.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1294279,
+    "dDurationMs": 6241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist eigentlich eine schöne Idee,\noder? Ich finde, das ist genau wie",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1298039,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Stefan gesagt hat, das ist ein Wort, was\nseinen Zweck erfüllt. Da muss man jetzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1303039,
+    "dDurationMs": 7561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kein Wort sich ausdenken, sondern man\nnimmt einfach die beiden Wörter, die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1308760,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zusammenpassen, dann versteht jeder, was\ngemeint ist.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1311880,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In unserem YouTube Publikum waren da\nsehr viele positive Antworten. Hier nur",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1316640,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eine 7,0.\nImmerhin 7,0 solides Mittelfeld für die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1320960,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Handschuhe.\nJanusch, was hast du dazu zu sagen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1325320,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das Problem mit dem Wort Handschuhe ist,\nich glaube in der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1330960,
+    "dDurationMs": 8959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weltliteratur,\nin der Poesie hat oft das Wort Glass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1336919,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder Renkawitski hat einen romantischen\nTouch, aber auf Deutsch hat es nicht. Es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1342600,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind Handschuhe.\nOh, das wusste ich gar nicht. Handschuhe",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1346080,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "können romantisch sein.\nDas wusste ich auch nicht.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1348240,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nee. H\nja, weil wir sind ja Deutsche. Ja.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1351935,
+    "dDurationMs": 9864,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]"
+    }, {
+      "utf8": "\nWeiter geht's. mit einem weiteren tollen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1356559,
+    "dDurationMs": 11841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "typisch deutschen Wort, der Weltschmerz.\nDas ist etwas, was man empfindet, wenn",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1365159,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alles in der Welt scheiße ist, dann\nja, das ist ein Gefühl, was wir haben",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1370679,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "manchmal, wenn einen die negativen\nNachrichten überwältigen und man",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1375000,
+    "dDurationMs": 7799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "irgendwie so eine Traurigkeit hat für\nalles, was so passiert auf der Welt,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1380279,
+    "dDurationMs": 8201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann spürt man Weltschmerz. Und ich\nfinde das toll, weil das Wort beschreibt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1385640,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eigentlich etwas Negatives,\naber trotzdem wird das Wort als schön",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1391440,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wahrgenommen. Eine 7,2 habt ihr gegeben.\nJanusch, wann hattest du das letzte Mal",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1396760,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weltschmerz?\nMein ganzes Leben lang. Weil",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1399640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weltschmerz,\nWeltschmerz sind nicht nur die schlimmen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1403799,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nachrichten, sondern es wird\nmetaphysisch auf der metaphysischen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1407480,
+    "dDurationMs": 8079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ebene verstanden. ist einfach dieser\nSchmerz, diese Traurigkeit,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1412559,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ähm das ganze Universum nicht ganz zu\nbegreifen, traurig darüber sein, dass es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1418640,
+    "dDurationMs": 9279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so viel Unglück gibt, dass es so viel\nUnruhe gibt, dass es so viel Geheimnis",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1424279,
+    "dDurationMs": 8321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gibt, einfach diese ganze riesige\nWelt zerdrückt uns ein bisschen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1430159,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, also ich finde, man sollte sich da\nnicht weiter reinbegeben in diese",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1434279,
+    "dDurationMs": 7241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spirale, aber ich finde es schön, dass\nwir ein Wort für dieses Gefühl haben.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1438159,
+    "dDurationMs": 10601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, hoffen wir. Das nächste Wort ist\npositiver, Manuel. Das Wort Fernweh. Oh,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1446640,
+    "dDurationMs": 9159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieses Gefühl kennst du sehr gut, Kari.\nIch habe sehr oft Fernweh. Das ist quasi",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1452120,
+    "dDurationMs": 9600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Gegenteil zu Heimweh. Heimweh ist,\nwenn man sich nach Hause sehnt. Fernweh",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1459080,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist, wenn man sich nach der Weite sehnt.\nNach einem fernen Ort.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1463880,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn man zum Flughafen möchte oder zum\nBahnhof und einfach irgendwo einsteigen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1468520,
+    "dDurationMs": 8639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchte, andere Länder kennenlernen, dann\nhat man Fernweh.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1474360,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was sagen die Punkte? 8,5 sagt ihr zum\nFernwehl ist eins unserer Topwörter",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1479080,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heute.\nIch find es auch wirklich ein Topwort.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1482159,
+    "dDurationMs": 5801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\nLebensfreude.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1485159,
+    "dDurationMs": 8681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Du merkst viele Kompositer heute,\nLebensfreude beschreibt nichts anderes",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1490640,
+    "dDurationMs": 4039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als die Freude am Leben.\nHm,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1494240,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "toll.\nHast du viel Lebensfreude?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1496000,
+    "dDurationMs": 7799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich verspüre sehr viel Lebensfreude und\nich find es auch ein schönes Wort. Die",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1501840,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Freude am Leben, Lebensfreude.\nIch glaube, das könnte eins unserer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1505399,
+    "dDurationMs": 6361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Topwörter werden. Wir haben eine solide\n9,0. Manuel.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1510880,
+    "dDurationMs": 3399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\nManuel, das nächste Wort finde ich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1513200,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "richtig gut.\nJa,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1514960,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es ist das Wort Fressnapf.\nOh ja.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1519679,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist ein Fressnapf?\nAus irgendeinem Grund haben wir",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1523279,
+    "dDurationMs": 9161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beschlossen, dass wir Menschen essen,\naber Tiere essen nicht. Tiere fressen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1530679,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich weiß nicht, warum man da man wollte\ndas Wort ein bisschen hässlicher machen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1534000,
+    "dDurationMs": 6279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für die Tiere. Und der Napf ist der\nTeller. Wir haben Teller, die Tiere",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1538399,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben Nepfe oder zumindest Hunde und\nKatzen haben Nepfe,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1542320,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn sie Haustiere sind.\nDer Napf, die Nepfe.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1545799,
+    "dDurationMs": 9161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Und daraus fressen sie Fressnapf.\nUnd Fressnapf klingt für mich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1553440,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht so schön. Nee,\nnee.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1555520,
+    "dDurationMs": 4879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aus dem Telleressen und Fressnapf.\nJa,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1559000,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben wir irgendwie ein bisschen\nhässlich gemacht.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1561840,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Na ja, gut, aber das Publikum kann sich\nüberhaupt nicht entscheiden. Manche von",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1566440,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euch sagen, das ist ein Topwort und\nandere sagen nee und in der Mitte gibt's",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1572360,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch sehr viele. Deswegen ist es eine\nsolide 5,3.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1576399,
+    "dDurationMs": 6041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, genau. In der Mitte\nvielleicht unser durchschnittlichstes",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1579679,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wort des Abends,\nManuel.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1584360,
+    "dDurationMs": 6039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zum Ende noch mal etwas richtig Schönes.\nDie Schleimbeutelentzündung.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1591279,
+    "dDurationMs": 6361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Schleimbeutelentzündung. Was für ein\nfantastisches Wort, dass du da gefunden",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1595200,
+    "dDurationMs": 7599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hast. Wie bist du darauf gekommen?\nÄh das mein guter Freund Michael, der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1601120,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hatte vor zwei Wochen eine\nSchleimbeutelentzündung im Ellebogen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1608279,
+    "dDurationMs": 7081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Also, es ist eine Entzündung im\nKörper.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1612840,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Und warum das Schleimbeutel sind,\nweiß ich nicht und so genau möchte ich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1617279,
+    "dDurationMs": 4321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es auch nicht wissen.\nHaben wir Mediziner innen anwesend, die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1620760,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das\nerklären könnten? Ja, gibt's hier",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1623320,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jemand, der das mal kurz erklären\nmöchte, was das ist? Oder habt ihr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1628039,
+    "dDurationMs": 7801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "überhaupt das Wort schon gelernt?\nZum Glück nicht.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1630760,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Nein. Okay. Doch, es gibt jemanden.\nHallo.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1636720,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo.\nIch kenne den Fachbegriff Buritis Oran",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1642559,
+    "dDurationMs": 7921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier Schleimbeutel in Sund am Ellenboge.\nUnd wieso heißt das auf deutsch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1646960,
+    "dDurationMs": 8959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schleimbeutel? Ich würde sagen, das Wort\nist ein Kompositor.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1652919,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Entsundis",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1656039,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schleim und Beutel, aber ich bin nicht\nsicher, warum [gelächter] genau? Ich bin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1660880,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mir auch nicht sicher, was das soll mit\ndiesem Wort. Ich würde sagen, wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1664360,
+    "dDurationMs": 2840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bleiben beim lateinischen Fachbegriff.\nJa.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1666840,
+    "dDurationMs": 2559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\ndas gefällt dir besser, ne?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1669120,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gut.\nJa. Was haben wir? 3,3. Okay.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1672960,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr schrecklich.\nEs hat wieder eine Person sehr, sehr",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1675559,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schön angeklickt. Wer ist das hier im\nPublikum, der immer du da vorne. Sag",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1680120,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doch mal, warum findest du das Wort denn\nschön? Ach, du bist du bist der gleiche,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1684679,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der gerade\nNee, ist jemand anders?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1688360,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, du brauchst ein Mikro. Jus, das\nMikrofon schnell lauf. Janusch, Janusch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1694320,
+    "dDurationMs": 5424,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "läuft jetzt und bringt das Mikrofon.\nAch, guck mal,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1696559,
+    "dDurationMs": 7881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich bin Mediziner auch. Ja, ja. Hi. Äh\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1700919,
+    "dDurationMs": 8201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja. Ja. Aber ich kann ich kann das ich\nkann die die Krankheit leider nicht",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1706559,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schlecht erzählen, also erklären, aber\nBeutel also ist von also Basitis also",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1712080,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Burst Burst kommt das Borsa, das heißt\nBeutel und Schleim, weil es es gibt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1717720,
+    "dDurationMs": 10360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schleim drin und es hilft äh damit damit\ndie sehnen und eben das, was eben äh",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1724880,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also die Sehnen und und Gelenke halt ähm\nsagen wir mal so geölt, gut geölt sind",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1730760,
+    "dDurationMs": 5009,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und solche\nreiben.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1732760,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Aber warum findest du es schön?\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1736440,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil es gut geht. Ja,\nich meine Schleimbeutel, das klingt so",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1741080,
+    "dDurationMs": 7839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das es klingt cool und dann Entzündung\nund so. Okay. Was ist [gelächter] hier?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1746240,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir brauchen alle Schleim.\nGen. Danke. Danke Janus.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1751320,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Danke Janos für diesen\nBeitrag.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1753799,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nJa.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1755080,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schön. Ich freue mich ähm, dass wir so\nviel Spaß haben mit der deutschen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1759840,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sprache. Da bist du selber überrascht.\nAbsolut. Absolut.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1764200,
+    "dDurationMs": 6839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Haben wir noch ein Wort? Nein,\nwir sind am Ende.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1768240,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und ist traurig, aber macht nichts. Wir\nwerden gleich noch weitermachen in",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1772720,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unserer Aftershow. Da habe ich noch eine\nZugabe.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1775919,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es gibt weitere Wörter. Die Leute, die\nhier im Raum sind und unsere Mitglieder,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1780559,
+    "dDurationMs": 9401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die können gleich noch weitermachen.\nAber jetzt haben wir uns gefragt, was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1786039,
+    "dDurationMs": 7161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist denn das schönste Wort und das\nschrecklichste Wort? Manuel, hast du ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1791840,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Favorit?\nJa. Ähm, boah, jetzt habe ich gerade",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1796360,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alle Wörter vergessen, über die wir\ngerade gesprochen haben. Welches Wort",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1799960,
+    "dDurationMs": 8079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fand ich denn noch mal schön?\nFeierabend.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1805039,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.W",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1809200,
+    "dDurationMs": 5719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmetterling. Ja, ich kann mich nicht\nentscheiden. Welches Wort hat denn das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1813480,
+    "dDurationMs": 4559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "höchste Rating bekommen?\nJa, da warten wir jetzt noch auf die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1816519,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Abstimmung. Ich sehe da hinten, dass\nLisa und Erik dabei sind.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1821080,
+    "dDurationMs": 7719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird noch gerechnetter zu rechnen.\nLeider hat unser System das nicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1825919,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hergegeben, das live auszurechnen. Wir\nbrauchen dafür noch Menschen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1830440,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, ich weiß, das Einort hatte 9,5,\naber ich weiß nicht mehr, welches das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1834519,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "war.\nOkay, die das Publikum hat aufgepasst.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1839480,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich war das der Feierabend, das war\nfrüher.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1842840,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. So, wir können jetzt das Ergebnis\nverkünden. Janusch, wir brauchen jetzt",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1847799,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Mikrofon. Oder vielleicht kommt Lisa\neinfach zu dir. Stellt euch mal da in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1852360,
+    "dDurationMs": 5159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Mitte, da sehen wir euch gut. Ja.\nOkay. Fangen wir an mit dem schönsten",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1856360,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder mit dem schlimmsten?\nDas schönste Wort, Lisa.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1859039,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das schönste Wort.\nDas schönste Wort. Was denkt ihr?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1863840,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, ich höre gar nichts. Das schönste\nWort war Feierabend.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1870080,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da hast du auch ein schönes Lied, was du\ndazu empfehlen kann.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1873679,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt ist Feierabend. Genau, von\nGroßstadtgeflüster auch ein",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1877760,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fantastisches Lied.\nDann wollen wir jetzt unbedingt hören,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1880919,
+    "dDurationMs": 4801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was war denn das schrecklichste Wort,\nLisa,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1883799,
+    "dDurationMs": 6681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was war das schrecklichste für dich,\nJanusch?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1887399,
+    "dDurationMs": 11240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gar keins. Ich ich finde Wörter nicht\nschrecklich. Wörter haben ihre",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1893559,
+    "dDurationMs": 8881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Geschichte. Äh und ich liebe Wörter. Ja.\nOkay. Das schrecklichste Wort war das,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1900960,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was auf jeden Fall Manuel auch am\nschrecklichsten findet. und zwar",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1905919,
+    "dDurationMs": 5961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hackfleisch.\nHackfleischfleisch ist das Unwort der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1910720,
+    "dDurationMs": 5559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Episode.\nIch will doch,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1913039,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil ich finde auch ein ähnliches Wort\nschrecklich und das ist abschlachten.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1918799,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh.\nDas passt zum Hackfleisch.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1921639,
+    "dDurationMs": 8961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, das ist das ist zu eklig. Ja, ich\nhabe versucht die Wörter noch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1927440,
+    "dDurationMs": 8119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ähm ein bisschen, na ja, nicht so\nschrecklich zu lassen. Ja, Leute, was",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1933440,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sagt ihr zu dieser Episode? War das ein\nTop oder Flop?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1937960,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, schön, toll vorbereitet, Karri. Ich\nwürde sagen, wenn ihr noch besonders",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1942480,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schöne oder schreckliche Wörter kennt,\nschreibt mal einen Kommentar,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1946799,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja, bei easygerman.fm FM oder auf\nYouTube.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1950799,
+    "dDurationMs": 7561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Und ansonsten werdet ein Mitglied\nvon Easy German, dann könnt ihr jetzt",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 1955919,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "noch unsere Aftershow hören und vielen\nDank, dass ihr hier alle aus Köln und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1961080,
+    "dDurationMs": 4479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aus vielen anderen Städten extra heute\nvorbeigekommen seid. Schön, dass ihr da",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1964919,
+    "dDurationMs": 4688,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wart.\nDanke schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 1967642,
+    "dDurationMs": 3985,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]\n[applaus]"
+    } ]
+  }, {
+    "tStartMs": 1972480,
+    "dDurationMs": 3732,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "เ\n[applaus]",
+      "acAsrConf": 0
+    } ]
+  } ]
+}

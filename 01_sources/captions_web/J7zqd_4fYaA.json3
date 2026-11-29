@@ -1,0 +1,433 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 440,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo Leute, in dieser Episode möchten\nwir mit euch kochen. Wir sind keine"
+    } ]
+  }, {
+    "tStartMs": 4880,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kochsendung, also erwartet bitte keine\nneuen Rezepte von uns, aber wir möchten"
+    } ]
+  }, {
+    "tStartMs": 9280,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "euch das Vokabular rund ums Kochen näher\nbringen. Los geht's."
+    } ]
+  }, {
+    "tStartMs": 22040,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir kochen heute ein Spaghettigericht.\nSpaghetti kennt ihr alle, die lange Form"
+    } ]
+  }, {
+    "tStartMs": 28000,
+    "dDurationMs": 10080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von Nudeln und wir werden Spaghetti\nkochen mit einer Tomaten-Basilikum-Soße,"
+    } ]
+  }, {
+    "tStartMs": 34480,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit frischen Tomaten, Zucchini und vegan\nBällchen, da wir vegetarisch kochen."
+    } ]
+  }, {
+    "tStartMs": 40280,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dazu brauchen wir natürlich auch\nGewürze."
+    } ]
+  }, {
+    "tStartMs": 43760,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Basilikum haben wir frisch da.\nKnoblauch haben wir leider nicht frisch"
+    } ]
+  }, {
+    "tStartMs": 47800,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "da, das heißt wir benutzen\nKnoblauchgranulat. Natürlich auch Salz,"
+    } ]
+  }, {
+    "tStartMs": 52240,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pfeffer, wir werden wahrscheinlich auch\netwas Paprika nutzen und vielleicht noch"
+    } ]
+  }, {
+    "tStartMs": 55840,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein paar andere Gewürze.\nZum Kochen benötigen wir einen großen"
+    } ]
+  }, {
+    "tStartMs": 59760,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kochtopf, um die Spaghetti zu kochen,\ndann um das Wasser später abzugießen,"
+    } ]
+  }, {
+    "tStartMs": 65040,
+    "dDurationMs": 7160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieses Sieb.\nDann werden wir das Gemüse in einem Wok"
+    } ]
+  }, {
+    "tStartMs": 69720,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anbraten. Man kann natürlich auch eine\nPfanne benutzen, aber ich nutze immer"
+    } ]
+  }, {
+    "tStartMs": 74320,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gerne einen Wok. Dann haben wir einen\nNudellöffel für die Spaghetti, einen"
+    } ]
+  }, {
+    "tStartMs": 79400,
+    "dDurationMs": 8520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kochlöffel für die Soße, einen\nPfannenwender, um die Zucchini"
+    } ]
+  }, {
+    "tStartMs": 84280,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "umzudrehen und die vegan Bällchen und\nnatürlich, das kommt als erstes zum"
+    } ]
+  }, {
+    "tStartMs": 90120,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vorschein, ein gutes Schneidemesser, um\ndie Zucchini zu schneiden, auf diesem"
+    } ]
+  }, {
+    "tStartMs": 94040,
+    "dDurationMs": 9640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schneidebrett. So, jetzt fangen wir an.\nErst einmal stellen wir den Herd an, die"
+    } ]
+  }, {
+    "tStartMs": 99960,
+    "dDurationMs": 9680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Herdplatte an und werden etwas\nÖl in den Wok gießen. Nun werden wir als"
+    } ]
+  }, {
+    "tStartMs": 107520,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erstes die Zucchini schneiden. Wir haben\nnatürlich schon die Zucchini und die"
+    } ]
+  }, {
+    "tStartMs": 111360,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tomaten alles gewaschen und ganz\nwichtig, vorher natürlich die Hände"
+    } ]
+  }, {
+    "tStartMs": 115280,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gründlich waschen, gerade in diesen\nZeiten."
+    } ]
+  }, {
+    "tStartMs": 118080,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt kommen die Zucchini in die Pfanne."
+    } ]
+  }, {
+    "tStartMs": 123760,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, die war schon sehr heiß, das Öl."
+    } ]
+  }, {
+    "tStartMs": 132600,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt braten wir die Zucchini in Öl an."
+    } ]
+  }, {
+    "tStartMs": 137920,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Zucchini zwischendurch natürlich\nimmer schön wenden. Zucchini jetzt"
+    } ]
+  }, {
+    "tStartMs": 142640,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "würzen mit\nSalz, Pfeffer,"
+    } ]
+  }, {
+    "tStartMs": 147120,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Knoblauch\nund Paprika."
+    } ]
+  }, {
+    "tStartMs": 150560,
+    "dDurationMs": 9560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Zucchini braten wir in Öl mit den\nGewürzen an, bis sie"
+    } ]
+  }, {
+    "tStartMs": 157520,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "etwas braun werden.\nJetzt werden wir die Tomaten schneiden,"
+    } ]
+  }, {
+    "tStartMs": 162680,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die dann ebenfalls\nin die Pfanne kommen."
+    } ]
+  }, {
+    "tStartMs": 170920,
+    "dDurationMs": 8319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die halbieren wir einfach nur einmal,\ndamit ein bisschen Pfanne"
+    } ]
+  }, {
+    "tStartMs": 176120,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von dem frischen Tomatensaft\nin die Zucchini zieht."
+    } ]
+  }, {
+    "tStartMs": 191120,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt, wo die Zucchini und die Tomaten\ngut angebraten sind,"
+    } ]
+  }, {
+    "tStartMs": 195480,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden wir die veganen Bällchen\nhinzufügen"
+    } ]
+  }, {
+    "tStartMs": 200720,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und ebenfalls anbraten.\nJetzt, wo wir alles gut angebraten"
+    } ]
+  }, {
+    "tStartMs": 206120,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben, werden wir die\nTomaten-Basilikum-Soße hinzufügen."
+    } ]
+  }, {
+    "tStartMs": 216680,
+    "dDurationMs": 6839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und das Ganze jetzt etwas länger ziehen\nlassen, während wir die Spaghetti"
+    } ]
+  }, {
+    "tStartMs": 220800,
+    "dDurationMs": 2719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kochen."
+    } ]
+  }, {
+    "tStartMs": 230120,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir haben jetzt etwas Wasser im\nWasserkocher gekocht und werden das"
+    } ]
+  }, {
+    "tStartMs": 234760,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt dem Kochwasser hinzufügen."
+    } ]
+  }, {
+    "tStartMs": 242640,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann fügen wir dem Wasser etwas Öl\nhinzu, damit die Spaghetti nicht"
+    } ]
+  }, {
+    "tStartMs": 247920,
+    "dDurationMs": 9200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zusammenkleben\nund ebenfalls etwas Salz."
+    } ]
+  }, {
+    "tStartMs": 254880,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vom Basilikum pflücken wir einige\nfrische Blätter ab, die wir dann später"
+    } ]
+  }, {
+    "tStartMs": 260400,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für die Spaghetti nutzen können.\nDas Wasser kocht, jetzt können wir die"
+    } ]
+  }, {
+    "tStartMs": 265000,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spaghetti hinzufügen."
+    } ]
+  }, {
+    "tStartMs": 275000,
+    "dDurationMs": 10480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Nudeln sind jetzt fertig. Jetzt\ngießen wir das heiße Wasser ab."
+    } ]
+  }, {
+    "tStartMs": 281440,
+    "dDurationMs": 4040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und vorsichtig, nicht verbrennen."
+    } ]
+  }, {
+    "tStartMs": 286160,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann sind wir auch gleich mit dem\nKochen schon fertig."
+    } ]
+  }, {
+    "tStartMs": 293160,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind fertig. Jetzt müssen wir die\nSpaghetti nur noch anrichten auf einem"
+    } ]
+  }, {
+    "tStartMs": 298720,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nudelteller,\nein bisschen frisches Basilikum"
+    } ]
+  }, {
+    "tStartMs": 302919,
+    "dDurationMs": 3481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist immer perfekt."
+    } ]
+  }, {
+    "tStartMs": 314120,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das war unsere kleine Kochepisode. Falls\nihr jetzt noch mehr Deutsch lernen"
+    } ]
+  }, {
+    "tStartMs": 318120,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollt, dann probiert doch mal unsere App\nSeedlang aus. Dort könnt ihr in einem"
+    } ]
+  }, {
+    "tStartMs": 321640,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vokabeltrainer systematisch die\nwichtigsten deutschen Vokabeln lernen,"
+    } ]
+  }, {
+    "tStartMs": 325280,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von A1 bis B2. Viel Spaß und bis bald."
+    } ]
+  } ]
+}

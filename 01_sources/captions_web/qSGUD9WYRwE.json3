@@ -1,0 +1,1322 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 13470,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir sind heute in Berlin und wir\nsprechen heute ganz langsam und deutlich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 10160,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "los geht's\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 16430,
+    "dDurationMs": 5170,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Applaus]"
+    }, {
+      "utf8": "\ndas ist",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 217
+    } ]
+  }, {
+    "tStartMs": 21619,
+    "dDurationMs": 13901,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusz",
+      "acAsrConf": 230
+    }, {
+      "utf8": " kommt aus Polen",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanisch",
+      "acAsrConf": 214
+    }, {
+      "utf8": " lebt in Berlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 31160,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch trinkt Kaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 36660,
+    "dDurationMs": 12800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist Paul Paul kommt aus Mexiko Paul\nbesucht Berlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 44600,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heute ist es windig und kalt",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\npaar",
+      "acAsrConf": 195
+    }, {
+      "utf8": " friert",
+      "acAsrConf": 220
+    } ]
+  }, {
+    "tStartMs": 50930,
+    "dDurationMs": 6490,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\nwir gehen jetzt spazieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 59280,
+    "dDurationMs": 11720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist eine Bank",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nPaul",
+      "acAsrConf": 222
+    }, {
+      "utf8": " und Janosch sitzen auf der Bank sie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 67920,
+    "dDurationMs": 14000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "genießen die Sonne",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanosch",
+      "acAsrConf": 211
+    }, {
+      "utf8": " findet Früchte auf der Straße",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 78240,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kann man die essen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 83220,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 87900,
+    "dDurationMs": 19880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich stehe auf der Straße\nes gibt einen Stau",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 98150,
+    "dDurationMs": 19990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\ndas ist ein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 111799,
+    "dDurationMs": 11441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Briefkasten es ist ein Kasten und in den\nKasten tut man Briefe",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 123380,
+    "dDurationMs": 16320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch findet Müll auf der Straße\nerhebt den Müll auf und tut",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ihn",
+      "acAsrConf": 207
+    }, {
+      "utf8": " in den",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 134660,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mülleimer danke Janosch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 139739,
+    "dDurationMs": 14601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist ein Bagger\nJanisch träumt davon",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 148220,
+    "dDurationMs": 16420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Baggerfahrer zu sein hier gibt es\nKaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 155900,
+    "dDurationMs": 16860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Kaffee kostet",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zwei",
+      "acAsrConf": 213
+    }, {
+      "utf8": " Euro",
+      "acAsrConf": 233
+    }, {
+      "utf8": " 20",
+      "acAsrConf": 221
+    }, {
+      "utf8": "\ndas ist ein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 167000,
+    "dDurationMs": 15239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Waschsalon und ein",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Café",
+      "acAsrConf": 198
+    }, {
+      "utf8": " gleichzeitig hä\nJanisch willst du einen Kaffee kaufen ja",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 178080,
+    "dDurationMs": 4159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bitte hast du Geld",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 182280,
+    "dDurationMs": 9920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja das habe ich",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanusz",
+      "acAsrConf": 204
+    }, {
+      "utf8": " geht in den",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Waschsalon",
+      "acAsrConf": 231
+    }, {
+      "utf8": " und kauft",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 189060,
+    "dDurationMs": 9020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen Kaffee",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanosch",
+      "acAsrConf": 212
+    }, {
+      "utf8": " kommt aus dem",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 196340,
+    "dDurationMs": 10660,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Waschsalon\nJanosch",
+      "acAsrConf": 233
+    }, {
+      "utf8": " probiert",
+      "acAsrConf": 229
+    }, {
+      "utf8": " den Kaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 202220,
+    "dDurationMs": 8519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie",
+      "acAsrConf": 233
+    }, {
+      "utf8": " schmeckt",
+      "acAsrConf": 231
+    }, {
+      "utf8": " der Kaffee der Kaffee\nschmeckt super",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 218220,
+    "dDurationMs": 4579,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier gibt es Essen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 222860,
+    "dDurationMs": 10959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gebratene Nudeln mit Tofu für",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nsechs",
+      "acAsrConf": 196
+    }, {
+      "utf8": " Euro 50 das ist günstig",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 234659,
+    "dDurationMs": 12800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pau findet eine komische Skulptur auf\nder Straße in Berlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 242420,
+    "dDurationMs": 9340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Skulptur hat einen spanischen Spruch\nnie wieder locker",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 252659,
+    "dDurationMs": 5341,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist eine Telefonzelle",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 258900,
+    "dDurationMs": 6119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul",
+      "acAsrConf": 202
+    }, {
+      "utf8": " möchte nach Hause telefonieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 266580,
+    "dDurationMs": 4460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Telefon ist kaputt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 272160,
+    "dDurationMs": 10740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchtet ihr Spanisch lernen\ngeht",
+      "acAsrConf": 233
+    }, {
+      "utf8": " espanol",
+      "acAsrConf": 208
+    } ]
+  }, {
+    "tStartMs": 279060,
+    "dDurationMs": 10980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "paul ist die Moderatorin von",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Easy",
+      "acAsrConf": 216
+    }, {
+      "utf8": "\nSpanish sie macht solche Videos in",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 287040,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mexiko",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 290120,
+    "dDurationMs": 10799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch und Paul\nverabschieden sich",
+      "acAsrConf": 233
+    }, {
+      "utf8": " tschüss",
+      "acAsrConf": 225
+    } ]
+  }, {
+    "tStartMs": 296639,
+    "dDurationMs": 4280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul",
+      "acAsrConf": 201
+    }, {
+      "utf8": " muss",
+      "acAsrConf": 233
+    }, {
+      "utf8": " jetzt",
+      "acAsrConf": 223
+    }, {
+      "utf8": " zum Flughafen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 301160,
+    "dDurationMs": 17860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch und",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Pau",
+      "acAsrConf": 212
+    }, {
+      "utf8": " gehen jetzt zur U-Bahn\nsie gehen die Treppe runter",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 313139,
+    "dDurationMs": 5881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pau",
+      "acAsrConf": 192
+    }, {
+      "utf8": " fährt mit der",
+      "acAsrConf": 233
+    }, {
+      "utf8": " U8",
+      "acAsrConf": 217
+    } ]
+  }, {
+    "tStartMs": 319320,
+    "dDurationMs": 10920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusz",
+      "acAsrConf": 228
+    }, {
+      "utf8": " kauft Paul eine",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Brezel",
+      "acAsrConf": 229
+    }, {
+      "utf8": " zum\nAbschied eine Brezel bitte",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Salz",
+      "acAsrConf": 209
+    } ]
+  }, {
+    "tStartMs": 330720,
+    "dDurationMs": 5460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul probiert die",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Brezel",
+      "acAsrConf": 228
+    } ]
+  }, {
+    "tStartMs": 337620,
+    "dDurationMs": 17579,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul",
+      "acAsrConf": 232
+    }, {
+      "utf8": " magst du Brezeln ja\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 347720,
+    "dDurationMs": 16600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul",
+      "acAsrConf": 223
+    }, {
+      "utf8": " kauft ein Ticket für die U-Bahn\nwenn Ihr mehr wissen wollt wie das geht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 359039,
+    "dDurationMs": 11481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier ist ein Video über Tickets in\nBerlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 366120,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die U-Bahn kommt an",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 370979,
+    "dDurationMs": 4940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Paul",
+      "acAsrConf": 219
+    }, {
+      "utf8": " steigt",
+      "acAsrConf": 231
+    }, {
+      "utf8": " in die U-Bahn ein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 377220,
+    "dDurationMs": 4220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir winken zum Abschied",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 382730,
+    "dDurationMs": 16710,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\njetzt stehen wir vor einer Schule",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 393000,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 226
+    }, {
+      "utf8": " und",
+      "acAsrConf": 232
+    }, {
+      "utf8": " ich gehen in",
+      "acAsrConf": 233
+    }, {
+      "utf8": " die",
+      "acAsrConf": 232
+    }, {
+      "utf8": " Schule rein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 404220,
+    "dDurationMs": 11819,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in dieser Schule kann man Deutsch lernen\ndie Schule heißt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 410780,
+    "dDurationMs": 8340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "GLS",
+      "acAsrConf": 233
+    }, {
+      "utf8": " German language",
+      "acAsrConf": 211
+    }, {
+      "utf8": " school",
+      "acAsrConf": 206
+    }, {
+      "utf8": "\nich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 417440,
+    "dDurationMs": 9819,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lerne\nDeutsch in Berlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 424380,
+    "dDurationMs": 10560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollt ihr auch mal Deutsch lernen hier\nin Berlin dann empfehlen wir euch unsere",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 430919,
+    "dDurationMs": 11461,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Partnerschule die GLS und mit uns könnt\nihr sogar die Anmeldegebühr von 25 Euro",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 438660,
+    "dDurationMs": 11580,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sparen wählt einfach bei der Anmeldung\neasy German aus und dann könnt ihr 25",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 446160,
+    "dDurationMs": 11939,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Euro bei der Anmeldung",
+      "acAsrConf": 233
+    }, {
+      "utf8": " sparen",
+      "acAsrConf": 210
+    }, {
+      "utf8": "\nwir haben gerade Ronald getroffen Ronald",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 454500,
+    "dDurationMs": 8180,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kommt gerade aus dem Unterricht was hast\ndu gemacht ich habe ein privater",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 460979,
+    "dDurationMs": 8041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Unterricht\nvorbereiten für einen Test wie ein Test",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 465780,
+    "dDurationMs": 11039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in Deutsch und wie gefällt dir der\nUnterricht an der GLS mir gefällt dir",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 472880,
+    "dDurationMs": 11140,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sehr sehr viel der Unterricht ich glaube\nist ein schönen Schüler hier in Berlin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 480120,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und ich freue mich hier zu sein und dann\ntriffst du auch noch uns ja ja ich bin",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 487080,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein großer Fan von Isi German ich komme\naus Venezuela und da ist",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 492620,
+    "dDurationMs": 7060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jeden Tag deine Programme deine\nSendungen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 497220,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "freut mich sehr\nwir haben Hunger",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 502620,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir gehen in ein vietnamesisches\nRestaurant",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 509879,
+    "dDurationMs": 10381,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich bestelle",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Essen",
+      "acAsrConf": 230
+    }, {
+      "utf8": "\neinmal Nummer",
+      "acAsrConf": 233
+    }, {
+      "utf8": " 5",
+      "acAsrConf": 209
+    }, {
+      "utf8": " bitte",
+      "acAsrConf": 220
+    } ]
+  }, {
+    "tStartMs": 516599,
+    "dDurationMs": 8961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janisch",
+      "acAsrConf": 212
+    }, {
+      "utf8": " ist",
+      "acAsrConf": 225
+    }, {
+      "utf8": " stolz",
+      "acAsrConf": 219
+    }, {
+      "utf8": "\ner kann mit Stäbchen essen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 525600,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oh",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nJanusz",
+      "acAsrConf": 214
+    }, {
+      "utf8": " hat",
+      "acAsrConf": 233
+    }, {
+      "utf8": " gekleckert",
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 534600,
+    "dDurationMs": 4500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir gehen weiter",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 541320,
+    "dDurationMs": 9380,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kari",
+      "acAsrConf": 216
+    }, {
+      "utf8": " ich möchte einen Kaffee\ndann hol dir einen Kaffee das Problem",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 548459,
+    "dDurationMs": 11461,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist dass ich kein Geld habe\nJanus hat kein Geld",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 553880,
+    "dDurationMs": 9000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber ich habe Geld hier Janosch 5 Euro\ndanke",
+      "acAsrConf": 233
+    }, {
+      "utf8": " schön",
+      "acAsrConf": 205
+    } ]
+  }, {
+    "tStartMs": 563120,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 206
+    }, {
+      "utf8": " wartet auf seinen Kaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 572120,
+    "dDurationMs": 10500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das ist Graffiti in Berlin gibt es sehr\nviel Graffiti",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 579899,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieses Graffiti\nbeinhaltet",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Kapitalismuskritik",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 587839,
+    "dDurationMs": 15101,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch möchtest du auch noch ein Eis ja\ngerne ich möchte in eine Hand den Kaffee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 597899,
+    "dDurationMs": 11211,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben und in der anderen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ein",
+      "acAsrConf": 197
+    }, {
+      "utf8": " Eis",
+      "acAsrConf": 201
+    }, {
+      "utf8": "\nich kaufe Eis",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 605900,
+    "dDurationMs": 3210,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  }, {
+    "tStartMs": 609180,
+    "dDurationMs": 12020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt hat",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 228
+    }, {
+      "utf8": " ein Eis in der einen\nHand und einen Kaffee in der anderen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 617100,
+    "dDurationMs": 4100,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hand das Leben ist gut",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 621480,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nein",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janus",
+      "acAsrConf": 212
+    }, {
+      "utf8": "\nja",
+      "acAsrConf": 233
+    }, {
+      "utf8": " nicht",
+      "acAsrConf": 232
+    }, {
+      "utf8": " hat schon wieder",
+      "acAsrConf": 233
+    }, {
+      "utf8": " gekleckert",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 628320,
+    "dDurationMs": 10260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verdammt\nda geht",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 220
+    }, {
+      "utf8": " mit seinem Eis und mit",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 636540,
+    "dDurationMs": 8060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seinem",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Kaffee",
+      "acAsrConf": 232
+    }, {
+      "utf8": "\ner",
+      "acAsrConf": 207
+    }, {
+      "utf8": " hat Probleme alles zu koordinieren",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 647100,
+    "dDurationMs": 9260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Eis",
+      "acAsrConf": 230
+    }, {
+      "utf8": " tropft ich muss\nschneller essen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 658680,
+    "dDurationMs": 11940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieses Eis war eine Fehlentscheidung\njetzt sind wir im Park",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 666740,
+    "dDurationMs": 10760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kari kämpft mit ihrem Eis",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nKaries",
+      "acAsrConf": 193
+    }, {
+      "utf8": " Hände sind so dreckig dass sie",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 674339,
+    "dDurationMs": 13381,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Mikrofon",
+      "acAsrConf": 223
+    }, {
+      "utf8": " nicht mehr halten kann\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 682820,
+    "dDurationMs": 9780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Cari",
+      "acAsrConf": 216
+    }, {
+      "utf8": " was machst du jetzt ich gehe auf\ndie",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Männertoilette",
+      "acAsrConf": 226
+    }, {
+      "utf8": " und wasche meine",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 691560,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hände\ndas mache ich auch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 698579,
+    "dDurationMs": 7801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bitte beachten\nim Park ist",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 703339,
+    "dDurationMs": 11740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "grillen verboten\nFußball",
+      "acAsrConf": 233
+    }, {
+      "utf8": " spielen",
+      "acAsrConf": 198
+    }, {
+      "utf8": " verboten",
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 710220,
+    "dDurationMs": 8540,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hunde müssen an die Leine\naber",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 716360,
+    "dDurationMs": 9599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "radfahren ist\nerlaubt wir stehen vor einem",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 724399,
+    "dDurationMs": 13721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Späti\nSpäti ist ein Berliner Wort für Kiosk",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 731600,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 203
+    }, {
+      "utf8": " geht in den Späti",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 738600,
+    "dDurationMs": 13620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so sieht ein typischer Späti in Berlin\naus es gibt Getränke es gibt Snacks und",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 748320,
+    "dDurationMs": 12600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "viele andere schöne Dinge\nso",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Janosch",
+      "acAsrConf": 214
+    }, {
+      "utf8": " was hast du dir gekauft",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 757440,
+    "dDurationMs": 8459,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "natürlich Bier\nScherz ein Wasser",
+      "acAsrConf": 233
+    }, {
+      "utf8": " lustig",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 766500,
+    "dDurationMs": 14300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich bin jetzt in einer Baustelle was\ngibt es in der Baustelle",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 775320,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in der Baustelle gibt es einen Stein",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 781019,
+    "dDurationMs": 11461,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oh",
+      "acAsrConf": 190
+    }, {
+      "utf8": "\nin der Baustelle gibt es ein Schild",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 787980,
+    "dDurationMs": 6859,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janisch sitzt im Schatten und ruht sich\naus",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 794899,
+    "dDurationMs": 12821,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch",
+      "acAsrConf": 209
+    }, {
+      "utf8": " brauchst",
+      "acAsrConf": 233
+    }, {
+      "utf8": " du",
+      "acAsrConf": 230
+    }, {
+      "utf8": " eine neue Brille",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nnein",
+      "acAsrConf": 201
+    } ]
+  }, {
+    "tStartMs": 801959,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier gibt es Brillen und Kontaktlinsen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 808560,
+    "dDurationMs": 10880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier sehen wir eine typische Sehne in\nBerlin auf der Straße steht Müll man",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 818339,
+    "dDurationMs": 10201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nennt das\nSperrmüll was ist das Janosch das sind",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 823920,
+    "dDurationMs": 13979,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zwei Fahrradreifen und was ist das und\ndas ist ein Bügeleisen und diese Dinge",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 832320,
+    "dDurationMs": 13860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat jemand hier auf die Straße gelegt\nso auch diesen Sessel",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 842490,
+    "dDurationMs": 9330,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\nJanusz",
+      "acAsrConf": 226
+    }, {
+      "utf8": " interessiert sich für Computer",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 852779,
+    "dDurationMs": 12781,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "janush",
+      "acAsrConf": 226
+    }, {
+      "utf8": " hat einen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Scooter",
+      "acAsrConf": 226
+    }, {
+      "utf8": " geliehen er",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nflitzt",
+      "acAsrConf": 228
+    }, {
+      "utf8": " mit dem",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Scooter",
+      "acAsrConf": 226
+    }, {
+      "utf8": " durch die Stadt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 860820,
+    "dDurationMs": 12540,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das war unsere super langsame Episode\nsuper easy German hat es euch gefallen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 869300,
+    "dDurationMs": 10000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann schreibt uns einen Kommentar und",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\ngibt",
+      "acAsrConf": 202
+    }, {
+      "utf8": " uns",
+      "acAsrConf": 212
+    }, {
+      "utf8": " einen Daumen nach oben dann",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 876120,
+    "dDurationMs": 6839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden wir nächstes Mal noch mehr solche\nVideos machen tschüss",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 886400,
+    "dDurationMs": 6170,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  } ]
+}

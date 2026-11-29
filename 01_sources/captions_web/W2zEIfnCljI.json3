@@ -1,0 +1,1388 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, ich kann\nIch kann gut singen."
+    } ]
+  }, {
+    "tStartMs": 5200,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht\nIch kann nicht abschalten, wenn ich Easy",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 9400,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "German gucke.\nWir sind heute wieder auf der Straße"
+    } ]
+  }, {
+    "tStartMs": 13200,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unterwegs, genau genommen auf dem\nFlohmarkt und wir werden Menschen"
+    } ]
+  }, {
+    "tStartMs": 17720,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bitten, Wörter und Sätze zu\nvervollständigen. Heute mit dem Verb"
+    } ]
+  }, {
+    "tStartMs": 22680,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann.\nAlso können. Los",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 25800,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht's.\nIch kann.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 28680,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Du kannst.\nIch kann."
+    } ]
+  }, {
+    "tStartMs": 31680,
+    "dDurationMs": 3720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann im Moment keinen Kopfstand\nmachen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 34560,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil?\nIch schwanger bin.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 37240,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, Gratulationen. Ich kann\nIch kann einen guten Wein trinken.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 43840,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, ich auch.\nIch kann heute in der Sonne spazieren",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 47200,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gehen.\nIch kann"
+    } ]
+  }, {
+    "tStartMs": 50080,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gut mit Leuten reden.\nOh, da haben wir ja Glück."
+    } ]
+  }, {
+    "tStartMs": 53520,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann gut feiern.\nAh, das ist gut, das ist wichtig.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 58800,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann guter Freund sein.\nOh, das ist das Wichtigste in der ganzen",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 62800,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Welt, toll. Ich kann\nIch kann gut auf Menschen zugehen."
+    } ]
+  }, {
+    "tStartMs": 66440,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann Fahrrad fahren.\nIch kann gutes Sauerteigbrot machen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 72280,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sonntags auf dem Flohmarkt gehen.\nIch kann Geige spielen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 77480,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Echt?\nNein.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 79840,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann Gitarre spielen.\nWow, welche Richtung?"
+    } ]
+  }, {
+    "tStartMs": 84200,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Klassisch oder Jazz oder Blues?\nAkustik Akustik"
+    } ]
+  }, {
+    "tStartMs": 88080,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Akustisch, also Begleitinstrument.\nDu singst auch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 92480,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hin und zu.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 94360,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann American Football spielen.\nJa, das ist hart.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 99480,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, das ist hart.\nUnd was kannst du?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 102400,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann Parkour machen und Geige\nspielen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 104680,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Parkour ist geil, oder?\nIch kann spielen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 108360,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was spielst du?\nIch spiele Fußball.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 112440,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow.\nOkay, ich habe gerade Fußballfans",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 117160,
+    "dDurationMs": 4160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gesehen und ich dachte, vielleicht bist\ndu ein Fußballfan."
+    } ]
+  }, {
+    "tStartMs": 120000,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sieht es mir nicht an, aber ich bin\ngroßer Fußballfan, ja.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 122720,
+    "dDurationMs": 3040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann alles.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 125840,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist toll. Ich habe einen Freund, er\nweiß alles.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 129520,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht\nIch kann nicht gut kochen."
+    } ]
+  }, {
+    "tStartMs": 133240,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht Angeber gut leiden.\nIch kann nicht gut pünktlich sein.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 138920,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist toll, das ist in Deutschland ist\ndas eine gute Sitte.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 142120,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht zu viel arbeiten.\nJa,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 146520,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lieber schlau arbeiten als viel\narbeiten, ne?"
+    } ]
+  }, {
+    "tStartMs": 149280,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht ähm\nDas kann ich nicht Flugzeug fliegen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 155160,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht auf einer Bank in der\nSonne sitzen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 159400,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wegen was?\nWeil die Bank schon besetzt ist.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 163040,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, okay, Pech.\nIch kann nicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 167160,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unfreundlich sein.\nOh, Mann."
+    } ]
+  }, {
+    "tStartMs": 170320,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich weiß nicht, ob ich dich beneiden\nsoll oder nicht, da"
+    } ]
+  }, {
+    "tStartMs": 173959,
+    "dDurationMs": 4201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "böse sein.\nIch kann nicht böse sein.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 177320,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Echt nicht.\nWarte, wir probieren es aus."
+    } ]
+  }, {
+    "tStartMs": 180840,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht gut hüpfen.\nOkay, und ich kann nicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 185840,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht gut tauchen.\nnicht singen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 189600,
+    "dDurationMs": 4359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht\nvor vielen Leuten sprechen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 193320,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Echt?\nProbleme, Mann.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 196519,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, und ich kann nicht\nIch kann nicht einen Backflip machen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 200239,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht wütend sein.\nDas ist eine gute Eigenschaft, oder? Das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 207080,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist\nManchmal muss man vielleicht auch wütend"
+    } ]
+  }, {
+    "tStartMs": 209280,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sein. Manchmal wäre ich auch gerne\nwütend."
+    } ]
+  }, {
+    "tStartMs": 212040,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann nicht sehr gut Konflikten aus\ndem Weg gehen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 217480,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das bedeutet, dass du dann\ndurchstreitest.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 221400,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, und dass ich, sage ich mal, sehr\nhäufig irgendwie ähm, das auch bei mir",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 228239,
+    "dDurationMs": 4441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "selbst merke, dass ich irgendwie mich\nschnell reizen lasse an manchen Punkten."
+    } ]
+  }, {
+    "tStartMs": 232440,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aber dann\nkämpfst du.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 234080,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, schon manchmal ein bisschen.\nIch würde gerne das und das können.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 241920,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich würde gerne Ballett tanzen können.\nWow, aber dafür bist du jetzt schon zu",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 247520,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alt, ne?\nJa. Ich würde gerne so klettern können."
+    } ]
+  }, {
+    "tStartMs": 252200,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich auch, glaub mir.\nDie Zeiten sind vorbei, leider.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 257519,
+    "dDurationMs": 5321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich würde gerne das und das können. Ich\nwürde gerne"
+    } ]
+  }, {
+    "tStartMs": 261239,
+    "dDurationMs": 5001,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich würde gerne Trump in die Fresse\nschlagen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 264440,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wem willst du in die Fresse?\nTrump. Oh, ja, ja, ja.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 268919,
+    "dDurationMs": 5641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wirklich.\nIch würde gerne richtig gut Sport machen",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 272520,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "können, also\nja, zielstrebig sein und meinen eigenen"
+    } ]
+  }, {
+    "tStartMs": 277720,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schweinehund überwinden können.\nIch würde gerne das und das können."
+    } ]
+  }, {
+    "tStartMs": 282520,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich würde gerne fliegen können.\nDas ist mittlerweile möglich, glaube",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 286520,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich. Es gibt diese Drohnen jetzt, die\nman besser"
+    } ]
+  }, {
+    "tStartMs": 291480,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich auch.\nIch würde gerne mehr reisen können."
+    } ]
+  }, {
+    "tStartMs": 295360,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, ja. Meine Frau liebt das auch.\nJa, ich würde gerne mal in Urlaub",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 301040,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fahren.\nDas tue ich schon lange nicht mehr."
+    } ]
+  }, {
+    "tStartMs": 304040,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, weil du so beschäftigt bist oder\nweil du keine Zeit hast?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 307919,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil ich sehr beschäftigt bin, ja.\nWeil ich keinen Satz finde.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 311480,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich würde gerne Arabisch sprechen und\nauch dort mehr Urlaub machen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 315880,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und hast du schon in einem\nUrlaub gemacht in einem arabisch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 319320,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sprechenden Land?\nNein, aber ich habe es dieses Jahr vor,"
+    } ]
+  }, {
+    "tStartMs": 322720,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im August.\nIn welchem?"
+    } ]
+  }, {
+    "tStartMs": 325240,
+    "dDurationMs": 4040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, Ägypten.\nÄgypten. Ah, ich weiß nicht, ich weiß",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 328080,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht, ich bin so zufrieden, ich weiß\njetzt nicht, was ich sagen soll. Ich"
+    } ]
+  }, {
+    "tStartMs": 330680,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "würde gerne mehr Zeit mit meinem Sohn\nverbringen."
+    } ]
+  }, {
+    "tStartMs": 334160,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, ja. Ich ich auch.\nÄh, wie alt ist dein Sohn?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 338840,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mein Sohn 16.\nIch würde gerne tanzen können.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 343280,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Geil, ich auch. Ich sammle mittlerweile\nso YouTube-Videos mit diesen Schritten,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 348280,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weißt du?\nJa, ja, ich versuche auch immer ein paar"
+    } ]
+  }, {
+    "tStartMs": 351280,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Moves zu machen.\nGenau."
+    } ]
+  }, {
+    "tStartMs": 369240,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kati, ich kann\nIch kann ohne Sorgen im Internet surfen,"
+    } ]
+  }, {
+    "tStartMs": 374760,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn ich unseren Partner NordVPN\nbenutze. NordVPN, Janosch, ist eine"
+    } ]
+  }, {
+    "tStartMs": 380320,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Software, die kannst du dir auf deinem\nHandy installieren oder auf deinem"
+    } ]
+  }, {
+    "tStartMs": 384640,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Laptop. Mit einem Konto könnt ihr bis zu\nzehn Geräte schützen. Und wenn das dann"
+    } ]
+  }, {
+    "tStartMs": 389560,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erstmal installiert ist, dann kannst du\nerstens sicherer im Internet surfen und"
+    } ]
+  }, {
+    "tStartMs": 394160,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zweitens auch Inhalte aus aller Welt\nanwählen, denn mit NordVPN könnt ihr"
+    } ]
+  }, {
+    "tStartMs": 399800,
+    "dDurationMs": 8200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z.B. das sogenannte Geo-Blocking einfach\numgehen. Und es gibt noch viele, viele"
+    } ]
+  }, {
+    "tStartMs": 405280,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "andere tolle Features. Z.B. hat NordVPN\nden NordPass, das ist ein"
+    } ]
+  }, {
+    "tStartMs": 409520,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Passwort-Manager. Brauchst du auch\nunbedingt, Janosch, dann bist du nämlich"
+    } ]
+  }, {
+    "tStartMs": 413120,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "noch sicherer im Internet. Ja, ihr könnt\neinfach mal auf den Link klicken hier in"
+    } ]
+  }, {
+    "tStartMs": 417760,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unserer Infobox. Wenn ihr euch NordVPN\nmit diesem Link gönnt, dann unterstützt"
+    } ]
+  }, {
+    "tStartMs": 422760,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr einmal unsere Arbeit und ihr sichert\neuch noch einen riesigen Rabatt und vier"
+    } ]
+  }, {
+    "tStartMs": 427320,
+    "dDurationMs": 3520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Monate gratis."
+    } ]
+  }, {
+    "tStartMs": 445360,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich konnte früher\nIch konnte früher Kopfstand machen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 450919,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da kommst du noch zusammen mit deinem\nKind dann. Wärst du die im Kopfstand",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 455640,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "machen.\nIch konnte früher besser Leute einfach"
+    } ]
+  }, {
+    "tStartMs": 459440,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von mir aus ansprechen, die ich nicht\nkannte und war quasi früher so ein"
+    } ]
+  }, {
+    "tStartMs": 462680,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bisschen extrovertierter, das konnte ich\nfrüher besser."
+    } ]
+  }, {
+    "tStartMs": 464880,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich konnte früher\nIch konnte früher sehr gut reiten, ich",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 468800,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "war fast ein Profi.\nWow. Und aber schon bei der Olympiade"
+    } ]
+  }, {
+    "tStartMs": 474240,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gewesen?\nNee, aber deutsche Meisterschaften."
+    } ]
+  }, {
+    "tStartMs": 477400,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, in Münster?\nNee, in Heidelberg.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 481400,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich konnte früher Radschlag.\nUnd jetzt nicht mehr?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 486880,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aber am Strand wahrscheinlich schon,\noder?"
+    } ]
+  }, {
+    "tStartMs": 490160,
+    "dDurationMs": 3400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sieht wahrscheinlich nicht mehr so schön\naus wie früher.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 492440,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.\nIch konnte früher",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 496960,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "besser mir Sachen vorstellen.\nImagination."
+    } ]
+  }, {
+    "tStartMs": 502760,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nJa, vor dem Handy und so war das mehr in",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 505840,
+    "dDurationMs": 7160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meinem Kopf los, glaube ich. Ja.\nIch konnte früher"
+    } ]
+  }, {
+    "tStartMs": 510240,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir sind in 20 Sekunden noch, ja? Ich\nkonnte früher"
+    } ]
+  }, {
+    "tStartMs": 514760,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Muss ich mir überlegen, was könnte ich\nfrüher?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 518680,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lockerer sein.\nOh, ja."
+    } ]
+  }, {
+    "tStartMs": 521000,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich konnte früher Purzelbäume schlagen.\nToll.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 526200,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Früher konnte ich Alkohol trinken, jetzt\nkann ich keinen Alkohol mehr trinken.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 530560,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nee, trinke ich nicht mehr. Ist\nirgendwie so komisch. Also nicht an dem",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 534440,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dings, sondern am anderen Tag fühle habe\nich irgendwann habe ich gedacht so, ich"
+    } ]
+  }, {
+    "tStartMs": 537560,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lass das, ich trinke lieber Kaffee.\nUnd du?"
+    } ]
+  }, {
+    "tStartMs": 539880,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich konnte mich früher gut dehnen.\nDehnen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 542760,
+    "dDurationMs": 2520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "So so",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 548920,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich könnte vielleicht\nIch könnte vielleicht heute besser in",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 553800,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Schule sein.\nJa."
+    } ]
+  }, {
+    "tStartMs": 557240,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mir geht's ja ganz ähnlich, ich war\nschrecklich in der Schule. Ich könnte"
+    } ]
+  }, {
+    "tStartMs": 561240,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vielleicht\nIch könnte vielleicht noch studieren,"
+    } ]
+  }, {
+    "tStartMs": 564600,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber ich studiere heute die Leute, so\nwie Sie jetzt."
+    } ]
+  }, {
+    "tStartMs": 567440,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Danke sehr. Ja.\nIch könnte vielleicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 573040,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Du lässt dich von der Umgebung\ninspirieren, ne?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 575520,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "inspirieren.\nIch könnte vielleicht eine Runde",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 579560,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schaukeln.\nIch könnte vielleicht"
+    } ]
+  }, {
+    "tStartMs": 583080,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich könnte vielleicht mal wieder in den\nUrlaub fahren.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 586680,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und ich könnte vielleicht\nmal wieder zu Hause was Produktives",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 590200,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "machen.\nIch könnte vielleicht"
+    } ]
+  }, {
+    "tStartMs": 594520,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich könnte vielleicht\nmeiner Mama genauso viel zurückgeben,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 599800,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie sie mir bis jetzt gegeben hat.\nOh, das ist süß, ja."
+    } ]
+  }, {
+    "tStartMs": 603480,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich könnte vielleicht",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 607560,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "noch mehr\nfür Frieden tun."
+    } ]
+  }, {
+    "tStartMs": 612880,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich könnte vielleicht die Weltherrschaft\nübernehmen, wenn ich mich mehr mit der",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 615840,
+    "dDurationMs": 4120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Politik beschaffen würde, beschäftigen\nwürde."
+    } ]
+  }, {
+    "tStartMs": 618480,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Direkt Weltherrschaft?\nLogisch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 620680,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Logisch.\nEy, die Guten werden irgendwann",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 623840,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gewinnen, ja?\nOder?"
+    } ]
+  }, {
+    "tStartMs": 625560,
+    "dDurationMs": 3280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Davon, das wünsche ich mir.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 627560,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich gehe davon aus.\nKönntest du bitte",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 631440,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh\nKönntest du bitte mit mir gleich einen",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 633680,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kaffee trinken gehen?\nSehr gerne, ja."
+    } ]
+  }, {
+    "tStartMs": 637520,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könntest du bitte dafür sorgen, dass\njetzt die Sonne scheint?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 640839,
+    "dDurationMs": 4681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könntest du bitte leise sein?\nSehr gerne.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 644400,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Leise hast du gesagt?\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 646120,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sagt meine Frau immer, wenn ich singe.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 650440,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, könntest du mir bitte mehr Zeit\ngeben, um eine Antwort zu überlegen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 654760,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könntest du bitte\nKönntest du bitte mir zeigen, wo meine",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 660440,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Freunde sind?\nIch suche schon so seit fünf Minuten,"
+    } ]
+  }, {
+    "tStartMs": 664240,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber ich finde sie nicht.\nKönntest du bitte anfangen, für dich"
+    } ]
+  }, {
+    "tStartMs": 667400,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "selbst Verantwortung zu übernehmen?\nNein."
+    } ]
+  }, {
+    "tStartMs": 673240,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könntest du bitte ganz viele solche\nProjekte weitermachen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 676760,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, das ist so lieb, vielen Dank. Kannst\ndu",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 680440,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein.\nNein.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 681960,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kannst du bitte mal nett sein?\nSehr schön.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 686040,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und kannst du\nmich mal aussprechen lassen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 688880,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gerne.\nKannst du von den Lippen lesen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 692560,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kannst du von den Lippen lesen?\nKannst du heute äh",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 697680,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den ganzen Tag lächeln?\nDas mache ich sehr gerne. Nichts"
+    } ]
+  }, {
+    "tStartMs": 701760,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anderes, ja.\nKannst du mir mal ein bisschen Geld"
+    } ]
+  }, {
+    "tStartMs": 705000,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "leihen?\nKannst du?"
+    } ]
+  }, {
+    "tStartMs": 707440,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kannst du\nmir ein Beat geben?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 715080,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt seid ihr dran. Wir wollen eure\nAntworten hören. Schreibt uns doch mal",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 720400,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eure Antworten in die Kommentare, dann\nkönnt ihr Deutsch üben und ihr könnt"
+    } ]
+  }, {
+    "tStartMs": 725560,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch das Gleiche bei uns in unserer\nDiscord-Gruppe machen. Da gibt sogar"
+    } ]
+  }, {
+    "tStartMs": 729520,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "immer noch eine kleine Korrektur dazu.\nJanosch, kannst du dich jetzt von"
+    } ]
+  }, {
+    "tStartMs": 734840,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unseren Zuschauern verabschieden?\nViel Spaß bei der Aufgabe und tschüss."
+    } ]
+  }, {
+    "tStartMs": 740960,
+    "dDurationMs": 2680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ciao.",
+      "isSpeakerChange": 1
+    } ]
+  } ]
+}

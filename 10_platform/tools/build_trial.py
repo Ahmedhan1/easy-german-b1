@@ -56,6 +56,15 @@ for f in sorted(imgs):
         os.makedirs(os.path.dirname(os.path.join(OUT, "img", f)), exist_ok=True); open(os.path.join(OUT, "img", f), "wb").write(b)
     except Exception: missing.append(f)
 
+# precise line timings aligned to the caption words (see 05_digital/scale/align_timing.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "05_digital", "scale"))
+from align_timing import align_chapter, caption_file, caption_words
+for ch in data["chapters"]:
+    f = ch.get("video_id") and ch.get("transcript") and caption_file(ch["video_id"])
+    if f:
+        t, e, filled, cov = align_chapter(ch, caption_words(f))
+        for s, a, b in zip(ch["transcript"], t, e): s["t"], s["e"] = a, b
+        print(f"timing kap{ch['kap']}: {len(t)} lines, word coverage {cov:.0%}, interpolated {filled}")
 open(os.path.join(PRIV, "trial-book-data.js"), "w", encoding="utf-8").write("window.BOOK = " + json.dumps(data, ensure_ascii=False) + ";\n")
 for f in ("book-data.js",):
     p = os.path.join(OUT, f)

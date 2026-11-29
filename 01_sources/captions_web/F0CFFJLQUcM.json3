@@ -1,0 +1,960 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 7049,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was",
+      "acAsrConf": 186
+    }, {
+      "utf8": " ist das",
+      "acAsrConf": 247
+    }, {
+      "utf8": " erste",
+      "acAsrConf": 189
+    }, {
+      "utf8": " was du",
+      "acAsrConf": 247
+    }, {
+      "utf8": " morgens",
+      "acAsrConf": 240
+    }, {
+      "utf8": " machst",
+      "acAsrConf": 241
+    }, {
+      "utf8": "\nwenn",
+      "acAsrConf": 224
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 214
+    }, {
+      "utf8": " morgens aufstehe dann",
+      "acAsrConf": 247
+    }, {
+      "utf8": " hole",
+      "acAsrConf": 200
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 211
+    } ]
+  }, {
+    "tStartMs": 5549,
+    "dDurationMs": 7321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zuerst",
+      "acAsrConf": 224
+    }, {
+      "utf8": " meine",
+      "acAsrConf": 245
+    }, {
+      "utf8": " tageszeitung",
+      "acAsrConf": 247
+    }, {
+      "utf8": "\nich",
+      "acAsrConf": 240
+    }, {
+      "utf8": " gehe",
+      "acAsrConf": 216
+    }, {
+      "utf8": " unter",
+      "acAsrConf": 245
+    }, {
+      "utf8": " die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " füße",
+      "acAsrConf": 210
+    } ]
+  }, {
+    "tStartMs": 10110,
+    "dDurationMs": 6269,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn ich aufstehe strecke",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 245
+    }, {
+      "utf8": " mich",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 243
+    }, {
+      "utf8": "\nziehe",
+      "acAsrConf": 247
+    }, {
+      "utf8": " meine",
+      "acAsrConf": 243
+    }, {
+      "utf8": " hausschuhe",
+      "acAsrConf": 245
+    }, {
+      "utf8": " an",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 14420,
+    "dDurationMs": 7839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn",
+      "acAsrConf": 241
+    }, {
+      "utf8": " ich morgens",
+      "acAsrConf": 247
+    }, {
+      "utf8": " aufstehe",
+      "acAsrConf": 245
+    }, {
+      "utf8": " schaut",
+      "acAsrConf": 187
+    }, {
+      "utf8": " euch",
+      "acAsrConf": 188
+    }, {
+      "utf8": "\ndas",
+      "acAsrConf": 199
+    }, {
+      "utf8": " erste handy",
+      "acAsrConf": 179
+    }, {
+      "utf8": " als",
+      "acAsrConf": 202
+    }, {
+      "utf8": " erstes",
+      "acAsrConf": 247
+    }, {
+      "utf8": " mache",
+      "acAsrConf": 183
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 209
+    }, {
+      "utf8": " mir",
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 19529,
+    "dDurationMs": 8581,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen frisch gebrühten kaffee",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 197
+    }, {
+      "utf8": " trinke",
+      "acAsrConf": 238
+    }, {
+      "utf8": "\nmeinen",
+      "acAsrConf": 227
+    }, {
+      "utf8": " kaffee",
+      "acAsrConf": 247
+    }, {
+      "utf8": " trinke",
+      "acAsrConf": 198
+    }, {
+      "utf8": " meinen",
+      "acAsrConf": 243
+    }, {
+      "utf8": " tee",
+      "acAsrConf": 210
+    }, {
+      "utf8": " wenn ich",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 26309,
+    "dDurationMs": 6450,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "morgens",
+      "acAsrConf": 247
+    }, {
+      "utf8": " aufstehe dann",
+      "acAsrConf": 245
+    }, {
+      "utf8": " gehe",
+      "acAsrConf": 246
+    }, {
+      "utf8": " ich als\nerstes ins",
+      "acAsrConf": 247
+    }, {
+      "utf8": " bad",
+      "acAsrConf": 231
+    }, {
+      "utf8": " und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " stelle",
+      "acAsrConf": 168
+    }, {
+      "utf8": " mich",
+      "acAsrConf": 149
+    }, {
+      "utf8": " unter",
+      "acAsrConf": 196
+    }, {
+      "utf8": " die",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 30090,
+    "dDurationMs": 14250,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dusche",
+      "acAsrConf": 243
+    }, {
+      "utf8": " gibt",
+      "acAsrConf": 212
+    }, {
+      "utf8": " es etwas was du",
+      "acAsrConf": 247
+    }, {
+      "utf8": " regelmäßig",
+      "acAsrConf": 237
+    }, {
+      "utf8": "\nmachst",
+      "acAsrConf": 235
+    }, {
+      "utf8": " hast",
+      "acAsrConf": 247
+    }, {
+      "utf8": " du",
+      "acAsrConf": 240
+    }, {
+      "utf8": " gar nicht",
+      "acAsrConf": 247
+    }, {
+      "utf8": " magst",
+      "acAsrConf": 246
+    }, {
+      "utf8": " ja",
+      "acAsrConf": 214
+    }, {
+      "utf8": " das",
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 37050,
+    "dDurationMs": 9890,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "katzenklo",
+      "acAsrConf": 247
+    }, {
+      "utf8": " nehme",
+      "acAsrConf": 0
+    }, {
+      "utf8": " mir",
+      "acAsrConf": 205
+    }, {
+      "utf8": " gefällt",
+      "acAsrConf": 222
+    }, {
+      "utf8": " eigentlich\nalles",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 48340,
+    "dDurationMs": 10649,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also es gibt nichts was",
+      "acAsrConf": 247
+    }, {
+      "utf8": " mir",
+      "acAsrConf": 235
+    }, {
+      "utf8": " nicht",
+      "acAsrConf": 245
+    }, {
+      "utf8": "\ngefällt die",
+      "acAsrConf": 247
+    }, {
+      "utf8": " geschirrspülmaschine",
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 53750,
+    "dDurationMs": 12619,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einräumen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " naja",
+      "acAsrConf": 200
+    }, {
+      "utf8": " aber",
+      "acAsrConf": 247
+    }, {
+      "utf8": " natürlich",
+      "acAsrConf": 234
+    }, {
+      "utf8": " nein",
+      "acAsrConf": 240
+    }, {
+      "utf8": "\nnatürlich",
+      "acAsrConf": 221
+    }, {
+      "utf8": " nicht",
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 61030,
+    "dDurationMs": 5339,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich",
+      "acAsrConf": 230
+    }, {
+      "utf8": " räume",
+      "acAsrConf": 218
+    }, {
+      "utf8": " jeden",
+      "acAsrConf": 250
+    }, {
+      "utf8": " tag",
+      "acAsrConf": 234
+    }, {
+      "utf8": " auf",
+      "acAsrConf": 241
+    }, {
+      "utf8": " bisher",
+      "acAsrConf": 234
+    }, {
+      "utf8": " zumindest",
+      "acAsrConf": 209
+    } ]
+  }, {
+    "tStartMs": 66550,
+    "dDurationMs": 10270,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aufräumen",
+      "acAsrConf": 208
+    }, {
+      "utf8": " also",
+      "acAsrConf": 219
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 247
+    }, {
+      "utf8": " freue",
+      "acAsrConf": 50
+    }, {
+      "utf8": " mich",
+      "acAsrConf": 52
+    }, {
+      "utf8": " nicht",
+      "acAsrConf": 199
+    }, {
+      "utf8": "\ngerne auf",
+      "acAsrConf": 247
+    }, {
+      "utf8": " den",
+      "acAsrConf": 206
+    }, {
+      "utf8": " rechner",
+      "acAsrConf": 247
+    }, {
+      "utf8": " anschalten",
+      "acAsrConf": 245
+    }, {
+      "utf8": " und",
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 72770,
+    "dDurationMs": 10260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "arbeiten",
+      "acAsrConf": 247
+    }, {
+      "utf8": " was",
+      "acAsrConf": 208
+    }, {
+      "utf8": " machst",
+      "acAsrConf": 224
+    }, {
+      "utf8": " du jeden abend kurz\nvor dem einschlafen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " das",
+      "acAsrConf": 219
+    }, {
+      "utf8": " licht aus",
+      "acAsrConf": 247
+    }, {
+      "utf8": " mir",
+      "acAsrConf": 246
+    } ]
+  }, {
+    "tStartMs": 81560,
+    "dDurationMs": 9620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fällt",
+      "acAsrConf": 234
+    }, {
+      "utf8": " dazu",
+      "acAsrConf": 232
+    }, {
+      "utf8": " ein",
+      "acAsrConf": 208
+    }, {
+      "utf8": " immer",
+      "acAsrConf": 211
+    }, {
+      "utf8": " vor dem",
+      "acAsrConf": 247
+    }, {
+      "utf8": "\nschlafengehen",
+      "acAsrConf": 236
+    }, {
+      "utf8": " putze",
+      "acAsrConf": 242
+    }, {
+      "utf8": " ich mir die zähne",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 85520,
+    "dDurationMs": 11670,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rausmachen lassen",
+      "acAsrConf": 215
+    }, {
+      "utf8": " oder",
+      "acAsrConf": 208
+    }, {
+      "utf8": " sonst",
+      "acAsrConf": 189
+    }, {
+      "utf8": " gucken",
+      "acAsrConf": 181
+    }, {
+      "utf8": "\nich",
+      "acAsrConf": 240
+    }, {
+      "utf8": " gucke mir",
+      "acAsrConf": 211
+    }, {
+      "utf8": " die",
+      "acAsrConf": 230
+    }, {
+      "utf8": " nachrichten",
+      "acAsrConf": 247
+    }, {
+      "utf8": " an",
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 94240,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich gucke aus dem fenster",
+      "acAsrConf": 247
+    }, {
+      "utf8": " vor",
+      "acAsrConf": 239
+    }, {
+      "utf8": " dem",
+      "acAsrConf": 209
+    }, {
+      "utf8": "\nschlafengehen",
+      "acAsrConf": 246
+    }, {
+      "utf8": " schaue",
+      "acAsrConf": 202
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 240
+    }, {
+      "utf8": " kurz",
+      "acAsrConf": 245
+    }, {
+      "utf8": " aufs",
+      "acAsrConf": 231
+    }, {
+      "utf8": " handy",
+      "acAsrConf": 242
+    } ]
+  }, {
+    "tStartMs": 98750,
+    "dDurationMs": 9210,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich",
+      "acAsrConf": 172
+    }, {
+      "utf8": " vorm",
+      "acAsrConf": 223
+    }, {
+      "utf8": " schlafengehen",
+      "acAsrConf": 235
+    }, {
+      "utf8": " putz",
+      "acAsrConf": 123
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 212
+    }, {
+      "utf8": " mir",
+      "acAsrConf": 219
+    }, {
+      "utf8": " die\nzähne",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 103690,
+    "dDurationMs": 9539,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich lese",
+      "acAsrConf": 247
+    }, {
+      "utf8": " immer",
+      "acAsrConf": 222
+    }, {
+      "utf8": " bevor",
+      "acAsrConf": 237
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 243
+    }, {
+      "utf8": " ein schlag",
+      "acAsrConf": 244
+    }, {
+      "utf8": " ich\ndenke daran",
+      "acAsrConf": 247
+    }, {
+      "utf8": " was",
+      "acAsrConf": 242
+    }, {
+      "utf8": " ich",
+      "acAsrConf": 247
+    }, {
+      "utf8": " am",
+      "acAsrConf": 245
+    }, {
+      "utf8": " tag gemacht habe",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 110000,
+    "dDurationMs": 3229,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und",
+      "acAsrConf": 246
+    }, {
+      "utf8": " dann",
+      "acAsrConf": 245
+    }, {
+      "utf8": " schlafe ich",
+      "acAsrConf": 182
+    }, {
+      "utf8": " ein",
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 114400,
+    "dDurationMs": 6900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "noch",
+      "acAsrConf": 197
+    }, {
+      "utf8": " mal",
+      "acAsrConf": 183
+    }, {
+      "utf8": " auf",
+      "acAsrConf": 230
+    }, {
+      "utf8": " mein handy",
+      "acAsrConf": 247
+    }, {
+      "utf8": " gucken",
+      "acAsrConf": 241
+    }, {
+      "utf8": " und",
+      "acAsrConf": 245
+    }, {
+      "utf8": "\nnachrichten",
+      "acAsrConf": 247
+    }, {
+      "utf8": " anschauen",
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 118290,
+    "dDurationMs": 10810,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "als",
+      "acAsrConf": 247
+    }, {
+      "utf8": " letztes",
+      "acAsrConf": 228
+    }, {
+      "utf8": " am",
+      "acAsrConf": 234
+    }, {
+      "utf8": " tag",
+      "acAsrConf": 217
+    }, {
+      "utf8": " putzen",
+      "acAsrConf": 189
+    }, {
+      "utf8": " der",
+      "acAsrConf": 119
+    }, {
+      "utf8": " zähne",
+      "acAsrConf": 245
+    }, {
+      "utf8": "\nvielen",
+      "acAsrConf": 247
+    }, {
+      "utf8": " dank",
+      "acAsrConf": 232
+    }, {
+      "utf8": " und",
+      "acAsrConf": 220
+    }, {
+      "utf8": " jetzt",
+      "acAsrConf": 209
+    }, {
+      "utf8": " seid ihr dran",
+      "acAsrConf": 247
+    }, {
+      "utf8": " wir",
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 126370,
+    "dDurationMs": 8130,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollen von euch wissen was",
+      "acAsrConf": 247
+    }, {
+      "utf8": " eure",
+      "acAsrConf": 231
+    }, {
+      "utf8": " tägliche",
+      "acAsrConf": 247
+    }, {
+      "utf8": "\nroutine",
+      "acAsrConf": 242
+    }, {
+      "utf8": " ist",
+      "acAsrConf": 231
+    }, {
+      "utf8": " was",
+      "acAsrConf": 245
+    }, {
+      "utf8": " macht ihr als erstes am",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 131830,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "morgen was macht",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihr",
+      "acAsrConf": 245
+    }, {
+      "utf8": " jeden tag was",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ihr",
+      "acAsrConf": 243
+    }, {
+      "utf8": "\ngar nicht",
+      "acAsrConf": 247
+    }, {
+      "utf8": " mögt",
+      "acAsrConf": 236
+    }, {
+      "utf8": " und",
+      "acAsrConf": 245
+    }, {
+      "utf8": " was",
+      "acAsrConf": 229
+    }, {
+      "utf8": " ist das",
+      "acAsrConf": 247
+    }, {
+      "utf8": " letzte",
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 136870,
+    "dDurationMs": 6210,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was",
+      "acAsrConf": 245
+    }, {
+      "utf8": " er",
+      "acAsrConf": 179
+    }, {
+      "utf8": " macht",
+      "acAsrConf": 225
+    }, {
+      "utf8": " bevor",
+      "acAsrConf": 246
+    }, {
+      "utf8": " ihr schlafen",
+      "acAsrConf": 243
+    }, {
+      "utf8": " geht",
+      "acAsrConf": 231
+    }, {
+      "utf8": "\nschreibt",
+      "acAsrConf": 241
+    }, {
+      "utf8": " uns einen kommentar",
+      "acAsrConf": 247
+    }, {
+      "utf8": " hier unten",
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 141220,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unter",
+      "acAsrConf": 247
+    }, {
+      "utf8": " unserem",
+      "acAsrConf": 236
+    }, {
+      "utf8": " youtube",
+      "acAsrConf": 239
+    }, {
+      "utf8": " video",
+      "acAsrConf": 245
+    }, {
+      "utf8": "\nund",
+      "acAsrConf": 246
+    }, {
+      "utf8": " wenn ihr wissen wollt was wir den",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 145690,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ganzen tag",
+      "acAsrConf": 247
+    }, {
+      "utf8": " so",
+      "acAsrConf": 212
+    }, {
+      "utf8": " machen",
+      "acAsrConf": 222
+    }, {
+      "utf8": "\ndann folgt uns unbedingt auch",
+      "acAsrConf": 247
+    }, {
+      "utf8": " auf",
+      "acAsrConf": 234
+    } ]
+  }, {
+    "tStartMs": 148810,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "instagram",
+      "acAsrConf": 242
+    }, {
+      "utf8": " und",
+      "acAsrConf": 247
+    }, {
+      "utf8": " auch",
+      "acAsrConf": 221
+    }, {
+      "utf8": " facebook",
+      "acAsrConf": 247
+    }, {
+      "utf8": " besonders",
+      "acAsrConf": 242
+    }, {
+      "utf8": "\nauf",
+      "acAsrConf": 236
+    }, {
+      "utf8": " instagram",
+      "acAsrConf": 247
+    }, {
+      "utf8": " teilen",
+      "acAsrConf": 235
+    }, {
+      "utf8": " wir auch immer",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 152920,
+    "dDurationMs": 7500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stories",
+      "acAsrConf": 147
+    }, {
+      "utf8": " aus",
+      "acAsrConf": 242
+    }, {
+      "utf8": " unserem täglichen leben und\ndann seht ihr",
+      "acAsrConf": 247
+    }, {
+      "utf8": " was bei",
+      "acAsrConf": 246
+    }, {
+      "utf8": " easy",
+      "acAsrConf": 222
+    }, {
+      "utf8": " german",
+      "acAsrConf": 238
+    }, {
+      "utf8": " hinter",
+      "acAsrConf": 245
+    } ]
+  }, {
+    "tStartMs": 158260,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den kulissen passiert",
+      "acAsrConf": 247
+    }, {
+      "utf8": " zum beispiel",
+      "acAsrConf": 245
+    }, {
+      "utf8": " haben",
+      "acAsrConf": 241
+    }, {
+      "utf8": "\nwir diese woche",
+      "acAsrConf": 247
+    }, {
+      "utf8": " unsere",
+      "acAsrConf": 238
+    }, {
+      "utf8": " summer school",
+      "acAsrConf": 184
+    } ]
+  }, {
+    "tStartMs": 162070,
+    "dDurationMs": 5130,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier in berlin",
+      "acAsrConf": 247
+    }, {
+      "utf8": " den",
+      "acAsrConf": 200
+    }, {
+      "utf8": " link findet ihr unter",
+      "acAsrConf": 247
+    }, {
+      "utf8": "\ndem",
+      "acAsrConf": 238
+    }, {
+      "utf8": " video",
+      "acAsrConf": 237
+    } ]
+  }, {
+    "tStartMs": 165250,
+    "dDurationMs": 4140,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier könnt ihr",
+      "acAsrConf": 247
+    }, {
+      "utf8": " noch",
+      "acAsrConf": 223
+    }, {
+      "utf8": " wie",
+      "acAsrConf": 219
+    }, {
+      "utf8": " sie",
+      "acAsrConf": 222
+    }, {
+      "utf8": " german",
+      "acAsrConf": 229
+    }, {
+      "utf8": "\nunterstützen",
+      "acAsrConf": 236
+    }, {
+      "utf8": " und",
+      "acAsrConf": 235
+    }, {
+      "utf8": " hier könnt ihr uns",
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 168790,
+    "dDurationMs": 4340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abonnieren\nbis nächste woche",
+      "acAsrConf": 247
+    }, {
+      "utf8": " ciao",
+      "acAsrConf": 221
+    } ]
+  }, {
+    "tStartMs": 173750,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  } ]
+}

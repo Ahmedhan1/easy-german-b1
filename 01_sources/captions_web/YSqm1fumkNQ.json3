@@ -1,0 +1,1568 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 440,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Willkommen zur 19. Folge von Easy\nGerman. Heute zum Thema Atomenergie.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 5160,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sind Sie für oder gegen\nAtomkraftenergie?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 7359,
+    "dDurationMs": 5881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gegen Atomkraft.\nWas gibt's für Sie für Alternativen?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 11320,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Na ja, ökologische Energieerzeugung,\nWindkraft, Sonnenenergie. Kohle ist ja",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 15839,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch keine Zukunftsenergie.\nÄhm, Sie wissen auch, dass diese",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 18880,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erneubbaren Energien teurer sind. Wären\nSie bereit, mehr Geld dafür zu zahlen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 22640,
+    "dDurationMs": 3959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm, durchaus. Ist ja auch nachhaltig\nund nicht umweltschädlich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 25480,
+    "dDurationMs": 3160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön.\nOkay, gerne.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 27480,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sind Sie für oder gegen\nAtomkraftenergie? dagegen. Ich gehe auch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 30960,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gleich hin zum Domplatz. Also, da wird\ndann wieder schön demonstriert.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 34879,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was gibt's für Sie, also für Sie für\nAlternativen?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 38239,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Na ja, gut, das mit den regenerativen\nEnergien, das dauert sicherlich noch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 41320,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seine Zeit, bis das alles ausgebaut\ngenug ist. Ähm, aber na ja, gut, man",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 45760,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "muss eben gucken, dass man die Zeit bis\ndahin vielleicht mit noch mehr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 49320,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Erdgasanlagen, Biogas und so etwas dann\nüberbrücken kann. Und deswegen, ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 54920,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denke, das könnte man sogar ganz gut\nhinkriegen, wenn man das ganze Stromnetz",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 58640,
+    "dDurationMs": 4719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "etwas dezentraler aufbaut.\nÄhm, sie wissen auch, dass diese",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 61680,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erneubbaren Energien teurer sind. Wären\nSie auch bereit dafür mehr Geld zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 64680,
+    "dDurationMs": 4479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zahlen?\nDa wäre ich bereit, mehr Geld dafür zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 66840,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zahlen. Da habe ich kein Problem mit.\nOkay, danke schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 70799,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Warum Sie gegen Atomkraftenergie sind?\nWeil die Atomkraft keine Zukunft hat und",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 75080,
+    "dDurationMs": 7999,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil sie äh Menschenvernichtend ist. Die\nSchwierigkeit bei der Atomkraft ist ja,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 80240,
+    "dDurationMs": 11839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dass wir kein Endlagermöglichkeit von\nähm keine Endmög Endlagermöglichkeit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 87360,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben äh für unseren atomanen Abfall und\nähm es keine Idee gibt, wo man ihn",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 94560,
+    "dDurationMs": 7559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lagern kann. Das ist das erste Thema.\nUnd das andere ist das natürlich schon",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 98680,
+    "dDurationMs": 9320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bei der Herstellung äh von Plutonium\nbzw. Uran welches für die Kraftwerke",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 105119,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wichtig ist. es äh nicht die Möglichkeit\ngibt, das z.B. sauber ähm zu fördern.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 112159,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das heißt, die Fördergebiete\nähm werden auch verschmutzt und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 115960,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "versäucht und ähm Thema Stichwort\nFukushima macht ja deutlich, dass es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 122479,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach nicht beherrschbar ist und der\ninsofern wird es also Zeit für den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 127439,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sofortigen Ausstieg.\nWarum sind Sie gegen Atomkraftenergie?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 132280,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, weil es einfach gefährlich ist und\nes keine Lösung fürs Endlager gibt. Und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 136800,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was gibt's für Sie für Alternativen?\nJa, auf jeden Fall Photovoltaik und",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 140400,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Windenergie, denke ich.\nSie wissen auch, dass die erneubbaren",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 143200,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Energien teurer sind. Werden Sie auch\nbereit, mehr Geld dafür zu zahlen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 146599,
+    "dDurationMs": 5201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, ich glaube gar nicht unbedingt, dass\nsie wirklich teurer sind. Das wird halt",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 149239,
+    "dDurationMs": 7041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oft behauptet und ja, ich wäre sogar\nbereit dafür mehr bezahlen. Natürlich.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 153560,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön. Problem\nHallo,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 157200,
+    "dDurationMs": 5399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "warum sind Sie gegen Atomkraftenergie?\nWarum wir gegen Atomkraftenergie sind?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 161319,
+    "dDurationMs": 5321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, selbstverständlich, weil das eine\nMenschenverachtende Technologie ist. Das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 164720,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heißt, also sobald es eine Supergau\ngibt, ja, gehen unheimlich viel Menschen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 170280,
+    "dDurationMs": 5959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "äh zu Tode und nicht nur Menschen, auch\nTiere. Und das ist also unheimlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 174599,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefährlich, diese Technologie. Wir\nsetzen darauf für erneuerbare Energien,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 179440,
+    "dDurationMs": 3480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die sind auf jeden Fall\numweltfreundlicher und nicht so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 181560,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefährlich.\nOkay, sie wissen auch, dass die meistens",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 184599,
+    "dDurationMs": 3161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "teurer sind. Werden Sie denn auch bereit\ndafür mehr Geld zu zahlen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 187519,
+    "dDurationMs": 3360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja,\nalso wenn man z.B. nur eine",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 188720,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Betriebshaftpflicht äh dagegen rechnen\nwürden für ein Atomkraftwerk, was sie ja",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 192920,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gar nicht bezahlen müssen und den\nAufbau, die Unterhaltung und den Abbau",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 197280,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eines Atomkraftwerkes inklusive der\nEntlagung glaube ich kaum, dass das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 200599,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "billiger ist als regenerative Energien.\nMan muss nur die die Technologie weiter",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 204560,
+    "dDurationMs": 4959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nach vorne bringen.\nOkay, danke schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 207319,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, bitte schön.\nWarum sind Sie gegen Atomkraftenergie?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 211840,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir wollen doch unser den nachfolgenden\nGenerationen nicht den ganzen Mist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 215280,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hinterlassen. Das ist doch\nunverantwortlich.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 218200,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, was wären für Sie Alternativen?\nJa, regenerative Energien.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 223879,
+    "dDurationMs": 4241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sie wissen auch, dass sie meistens\nteurer sind. Werden Sie denn bereit,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 226319,
+    "dDurationMs": 5321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mehr Geld dafür zu zahlen?\nSofort.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 229480,
+    "dDurationMs": 5959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön. Und was gibt's für\nSie für Alternativen?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 233280,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, ich bin der festen Überzeugung,\ndass es a Alternativen gibt, dass der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 237840,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Strom nicht äh dass die Lichter hier\nnicht ausgehen. Und das andere ist, ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 241920,
+    "dDurationMs": 7599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "finde immer, man muss auch ähm noch mal\ndeutlich machen, dass äh wir haben im",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 246519,
+    "dDurationMs": 6121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Moment Probleme, Atommüll zu\ntransportieren, zu lagern,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 251079,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zwischenzulagern\nähm für Strom, der schon längst",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 255200,
+    "dDurationMs": 9640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verbraucht ist. Ja, und ähm so wichtig\nkann das gar nicht sein, dass wir nach",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 261400,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie vor auf Atomenergie setzen. Meistens\nsind ja auch die neu ernearen Energien",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 266600,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "teurer. Wären Sie bereit mehr Geld dafür\nzu zahlen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 269240,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe seit 15 Jahren ähm Strom,\nalternativen Strom und ich finde das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 274960,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach wichtig und das ist auch\nmöglich. Wir ziehen den Strom aus",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 278479,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schönau und äh das ist wunderbar\nfunktioniert. Kann ich nur jedem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 283000,
+    "dDurationMs": 2880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "empfehlen.\nOkay, danke schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 284759,
+    "dDurationMs": 3641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schönen Tag noch. müss du gegen\nAtomkraftenergie.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 286840,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, also zum einen, weil es die\nMenschen gefährdet, also es ist ja auch",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 291160,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in der Nähe von Atomkraftwerken so, dass\nerhöhte Leukemierate und so ist. Ähm",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 296240,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "allgemein kann es ziemlich leicht zu\neiner Katastrophe kommen. Meine meisten",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 300840,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind ja überhaupt nicht äh ab, also bei\nFlugzeugen, die abschlüssen sind sie gar",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 305160,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht sicher dafür. Und was in Fukushima\npassiert ist, das zeigt ja auch, dass es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 309360,
+    "dDurationMs": 4839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "überhaupt nicht sicher ist. Und\nallgemein denke ich, dass die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 312240,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "regenerativen Energien mehr gefördert\nwerden müssen. Und diese die Atomkraft",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 316520,
+    "dDurationMs": 6119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird zwar als Brücke bezeichnet, ist es\nist aber keine Brücke. Das ist totaler",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 320280,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Unsinn und das blockiert das Ganze nur.\nOkay. Ähm, du hast ja gerade schon von",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 324319,
+    "dDurationMs": 4281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den erneuerbaren Energien gesprochen und\nes wird ja gesagt, dass die auf teurer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 327280,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind. Wärst du denn bereit mehr Geld\ndafür zu zahlen? Äh, also wenn ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 331840,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "überlege, was für Risiken die Atomkraft\nhat und vor allem auch der Klimawandel",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 336280,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "berücksichtigt wird wegen den fossilen\nEnergien, dann denke ich, dass auf jeden",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 339639,
+    "dDurationMs": 3521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fall wert ist.\nOkay, danke schön.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 341840,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gerne. Ähm,\nwarum sind Sie gegen Atomkraftenergie?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 345720,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wegen der starken Gefährdung der\nGesundheit, würde ich mal sagen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 350479,
+    "dDurationMs": 7401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was für Alternativen gibt's für Sie?\nWindkraft, Sonnenergie, Wasserkraft.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 356520,
+    "dDurationMs": 4959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Erneuerbare Energien sind ja auch\nteurer. Ähm wären Sie bereit mehr Geld",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 359919,
+    "dDurationMs": 5801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dafür zu zahlen?\nJa, tue ich auch im Moment schon. Also,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 363560,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich bezie Ökostrom.\nKann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 365840,
+    "dDurationMs": 4160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was dazu sagen, dass erneuerbare\nEnergien angeblich teurer sind? Weil das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 369080,
+    "dDurationMs": 4959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist ein Argument, was sich immer\nziemlich aufregt, wenn man nämlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 371440,
+    "dDurationMs": 7479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "letztendlich äh mal ausrechnet, was der\nSteuerzahler alles zahlen muss, um die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 376000,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "äh Restmüll des der Atomenergie für die\nnächsten Hunderte von Jahren zu zahlen,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 381240,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn man das alles aufrechnen würde,\ndann müsste man nämlich viel viel mehr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 384280,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für den Atomenstrom zahlen als für die\nerneuerbaren Energien. Und die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 387080,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Energiekonzerne, die berechnen das\nnatürlich nicht drauf, weil das müssen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 389520,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sie ja schließlich auch nicht zahlen und\ndeswegen ist es nämlich ein Argument,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 392120,
+    "dDurationMs": 3199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was mich wirklich wirklich aggressiv\nmacht.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 394440,
+    "dDurationMs": 5319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön.\nWarum sind Sie gegen Atomkraft in? äh",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 397960,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil die die Entlagerung nicht geklärt\nist und weil es einfach eine große",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 401199,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefährliche Technologie ist, die wir\nnicht beherrschen können.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 404080,
+    "dDurationMs": 4839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was gibt's für Sie für Alternativen?\nAlternativen sind natürlich die",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 407479,
+    "dDurationMs": 4961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erneuerbaren Energien, die massiver\nausgebaut werden müssen, als die im",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 410199,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Moment ausgebaut werden. Äh man hat ja\nauch gesehen, dass man da ganz andere",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 414080,
+    "dDurationMs": 3839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Anstrengung unternehmen kann, wenn auf\neinmal sieben Atomkraftwerke",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 416319,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abgeschaltet werden können. Ja, gut, es\nist Sommer, aber trotzdem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 421039,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klang das in letzter Zeit eigentlich\nnicht so als wenn man gerade mal sieben",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 423440,
+    "dDurationMs": 3800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Atomkraftwerke auch im Sommer einfach\nmal abschalten könnte. eine Kernschmelze",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 426680,
+    "dDurationMs": 3519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erst einmal.\nOkay. Es gibt ja das Argument, dass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 428639,
+    "dDurationMs": 3400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erneubbare Energien teurer sind. Wären\nSie denn bereit mehr Geld dafür zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 431440,
+    "dDurationMs": 2920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zahlen?\nIch habe schon erneubare Energien, von",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 433360,
+    "dDurationMs": 4279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "daher bin ich da auf jeden Fall zu\nbereit. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 435400,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön. Also, warum sind Sie\ngegen Atomkraftenergie?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 439000,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich bin aus verschiedenen Gründen gegen\nAtomenergie. Zwei der aus meiner Sicht",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 441840,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wichtigsten Argumente ist zum einen das\nEndlagerprem. Wir bürden also",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 445319,
+    "dDurationMs": 5641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zukünftigen Generationen Probleme auf,\nfür die sie gar nicht verantwortlich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 448560,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind auf sozusagen ihre Kosten, aber zu\nunseren Gunsten und die sind",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 452400,
+    "dDurationMs": 4919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unkalkulierbar. Zum zweiten, der die\nGefahr des Gaus, die nach wie vor, wie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 456080,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt leider auch wieder gezeigt wurde,\nbesteht äh mit Risiken, die wir als",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 459360,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Menschen kaum beherrschen können und die\nwiederum dann äh Leuten zu Schaden",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 462840,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kommen, die dafür gar nichts können.\nUnd was für Alternativen gibt's für Sie?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 467159,
+    "dDurationMs": 3241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh\nnatürlich müssen wir so forciert wie wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 469240,
+    "dDurationMs": 7639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "können die erneuerbaren Energien\nausbauen. Äh notfalls eben auch andere",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 473039,
+    "dDurationMs": 7401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Energiearten so CO2 sparend wie möglich\neinsetzen, um eben von dem Atomrisiko",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 479560,
+    "dDurationMs": 2919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt so schnell wie möglich\nwegzukommen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 481440,
+    "dDurationMs": 4719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön. Bitte\nschön. gegen Atomkraftenergie",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 486759,
+    "dDurationMs": 10400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fukushima zeigt, dass man das überhaupt\nnicht unter Kontrolle hat. Das ist eine",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 492599,
+    "dDurationMs": 7921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hoch technisierte Nation Japan und was\nmachen die? Die fummeln darum und wissen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 499039,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "überhaupt nicht, was sie machen sollen.\nSind ganz dilettantisch, schicken die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 502960,
+    "dDurationMs": 10680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Feuerwehr hin und\nJapan ist führend im in der Entwicklung",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 510240,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "von Robotern z.B. Warum setzen die da\nkeine Roboter ein?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 516039,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und das ist der Beweis, so wie irgendein\nStörfall ist, weiß man überhaupt nicht,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 521240,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was man machen soll und hat kein\nKrisenmanagement und nichts. Das ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 526240,
+    "dDurationMs": 12200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach so kläglich und deshalb muss man\ngegen diese Technologie sein von Anfang",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 534519,
+    "dDurationMs": 8401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "an. hier, wie Einstein schon gesagt hat,\neine Technik,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 540320,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die niemals versagen darf, ist nicht zu\nverantworten.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 544640,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was wären das dann für Alternativen\nfür Sie?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 548000,
+    "dDurationMs": 10839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Alternativen gibt's genug. die äh\nregenerativen Energie",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 555560,
+    "dDurationMs": 10200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Formen sind so ausgeweitet und wenn da\nmehr ein bisschen mehr investiert,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 561880,
+    "dDurationMs": 10040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn investiert werden hätte hätte\nvorher schon investiert worden wäre,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 569320,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann würde das allemal reichen und das\nreicht auch jetzt, wenn man das ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 573360,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bisschen ausweitet und ausbaut.\nOkay, danke schön. Okay.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 578560,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo. Warum sind Sie gegen\nAtomkraftenergie?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 581079,
+    "dDurationMs": 7921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Warum nicht? Äh ist eigentlich\nNaturgesetz, weil Atomkraft zu unsicher",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 585640,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist und zu viel Müll produziert\nund weil es unverantwortlich ist, daran",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 591200,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "festzuhalten. Ähm weil man von Anfang an\nsich keine Gedanken gemacht hat, wohin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 596399,
+    "dDurationMs": 6201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit den Atommüll, weil man sich von\nAnfang an keine Gedanken gemacht hat,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 600480,
+    "dDurationMs": 8520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was ist mit der Normalstrahlung im\nNormalbetrieb.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 604399,
+    "dDurationMs": 9361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh ja, ich denke und natürlich auch äh\nin wie ist den die Atomkraft so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 611680,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gesellschaftlich durchgesetzt worden\neigentlich gegen eine Mehrheit immer und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 617680,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gegen eine Mehrheit der Bevölkerung wird\nauch daran festgehalten.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 621120,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und was für Alternativen gibt's für Sie?\nGanz klar",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 626320,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "regenerative Energiequellen,\nSonnenkraft, Wasserkraft,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 631839,
+    "dDurationMs": 5401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Windkraft.\nBlockheitraftwerke",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 637880,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und so weiter und so fort.\nErneuerbare Energien sind ja auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 640279,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "teurer. Wären Sie denn bereit mehr Geld\ndafür zu zahlen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 643839,
+    "dDurationMs": 5481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, ich sag jetzt mal so, Atomkraft wäre\nauch teurer, wenn der Staat nicht mehr",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 648079,
+    "dDurationMs": 5801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "subventioniert hätte in der\nVergangenheit. Und ich denke mir, wenn",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 651600,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das politisch gewollt ist, ist das auf\njeden Fall möglich, das zu ersetzen und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 656920,
+    "dDurationMs": 4039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich wäre natürlich auch bereit mehr zu\nzahlen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 659279,
+    "dDurationMs": 5601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön.\nHallo. Warum sind Sie gegen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 663120,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Atomkraftenergie?\nIch bin gegen Atomkraft, weil ich das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 666399,
+    "dDurationMs": 5321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht mehr verantwortlich finde und mich\nregt vor allem ähm auf, wie halt das um",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 670560,
+    "dDurationMs": 4519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also die Laufzeitverlängerung\nzurückgenommen wurde oder eingesetzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 673680,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wurde wieder. Und ich möchte\nbekräftigen, dass ich nicht für einen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 676360,
+    "dDurationMs": 5479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sofortigen Ausstieg bin und ich denke,\ndas macht uns unglaubwürdig und ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 680000,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "finde, das sollte ein bisschen mit\nAugenmaske geschehen, weil ich auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 682959,
+    "dDurationMs": 4601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht will, dass jetzt der Klimaschutz\ndarunter leidet, aber ich denke, das ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 686279,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "realistisch, so dass das jetzt in den\nnächsten Jahren irgendwann passiert.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 688839,
+    "dDurationMs": 4721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aber ich finde, man sollte das nicht so\nbekräftigen, dass es sofort",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 692160,
+    "dDurationMs": 5239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ausgeschaltet werden soll.\nUnd was für Alternativen gibt's für Sie?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 695880,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm erneueren Energien. Also ich finde\nes halt wichtig, dass jeder Verbraucher",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 698920,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "da einzel drauf achtet, dass man weiß\nnicht was man halt tun kann, dass man zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 702200,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ökostrom wechselt und\nja und es muss halt wirklich jetzt ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 705720,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ruck durch die Gesellschaft gehen und\nhalt diese Debatte auch dazu genutzt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 709040,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden, halt in nachhaltige Energien zu\ninvestieren und ja, also ich finde halt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 713800,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Atomkraft, ich bin eigentlich deshalb\ngegen Atomkraft, weil ich denke, dass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 716519,
+    "dDurationMs": 7241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das den Klimaschutz behindert und den\nAusbau erneuerbarer Energien halt ähm ja",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 722160,
+    "dDurationMs": 4239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "unnötig verhindert eigentlich.\nEs gibt ja das Argument, dass",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 724760,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erneuerbare Energien teurer sind. Wären\nSie denn dafür bereit mehr Geld zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 728160,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zahlen?\nAlso, ich zahle ja jetzt schon bisschen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 730480,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mehr. Also, es ist wirklich nicht viel\nund das bisschen ist es mir auf jeden",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 734040,
+    "dDurationMs": 6919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fall wert. Also, man braucht eine\nAntwort.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 737480,
+    "dDurationMs": 3479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, danke schön.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  } ]
+}

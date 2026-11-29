@@ -1,0 +1,1576 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Immer wieder höre ich, dass München die\nteuerste Stadt Deutschlands sei. Heute"
+    } ]
+  }, {
+    "tStartMs": 4920,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bin ich hier und möchte herausfinden,\nwie hoch sind die Mieten hier wirklich?"
+    } ]
+  }, {
+    "tStartMs": 10160,
+    "dDurationMs": 2760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Los geht's."
+    } ]
+  }, {
+    "tStartMs": 13600,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich möchte von dir wissen, wie hoch ist\ndeine Miete?"
+    } ]
+  }, {
+    "tStartMs": 17680,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Uff. Da ist gebe ich tatsächlich keine\nAuskunft drüber.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 21480,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Warum nicht?\nDas ist einfach so ein Ding, genau wie",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 24440,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mein Gehalt und so, das geht nicht so\nniemand groß was an."
+    } ]
+  }, {
+    "tStartMs": 27760,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Wie hoch ist deine Miete?\n13",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 32599,
+    "dDurationMs": 3361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Warm oder kalt?\nWarm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 34520,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Für wie viel Quadratmeter?\n35 Quadratmeter.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 37160,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, das ist klein. In welcher Gegend?\nHier gleich, hier vorne.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 40160,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Im Universitätsviertel?\nGenau.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 42040,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, meine Miete 1300 Euro.\nFür wie viel Quadratmeter?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 47120,
+    "dDurationMs": 5880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, so anonym, ne?\nJa, Jain.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 51160,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, Jain am Schluss.\nÄh, ja, aber was habe ich zu",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 55880,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "60 Quadratmeter. Also Kaltmiete 1300,\ngenau. 60 Quadratmeter."
+    } ]
+  }, {
+    "tStartMs": 60120,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In welchem Stadtteil?\nJa, hier in dem Viertel, Haidhausen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 63640,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eins der teuersten Viertel Münchens.\nÄh, aktuell zahle ich 1180."
+    } ]
+  }, {
+    "tStartMs": 70120,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Für wie\nFür wie viele Quadratmeter?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 72840,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "28 Quadratmeter. Es klingt erstmal sehr\nhoch, aber das ist direkt um die Ecke.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 78080,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "So zentral, ich liebe es einfach und es\nlohnt sich für mich tatsächlich, würde"
+    } ]
+  }, {
+    "tStartMs": 82120,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich sagen.\nWelcher Stadtteil ist das hier?"
+    } ]
+  }, {
+    "tStartMs": 84080,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, Maxvorstadt oder halt Univiertel.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 87440,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das eine ganze Wohnung für dich oder ein\nZimmer?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 90200,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh, eine ganze Wohnung.\nOh, Mieten in München sind sehr hoch,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 93440,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber ich hatte Glück, ich habe ein sehr\nschönes Zimmer für 650 Euro."
+    } ]
+  }, {
+    "tStartMs": 97080,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm, wie groß ist dein Zimmer? In einer\nWG, vermute ich?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 99920,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es ist in einer Mehrgenerationen-WG,\nalso ich wohne bei einem älteren Ehepaar",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 103840,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im Anbau und habe da mein eigenes\nWohnzimmer, Schlafzimmer und Badezimmer."
+    } ]
+  }, {
+    "tStartMs": 108200,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es sind 40 Quadratmeter und nutze die\nKüche mit denen gemeinsam."
+    } ]
+  }, {
+    "tStartMs": 111480,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, das ist ja cool. Und in welcher\nGegend?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 114360,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Im Hasengarten, also ein bisschen ab vom\nSchuss. Dafür mit Garten.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 119400,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "2,53\nWarm oder kalt?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 123200,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Alles mit Land.\nFür wie viel Quadratmeter?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 127080,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "114\nUnd in welchem Stadtteil?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 130960,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ramersdorf-Perlach\nWas ist das so für ein Stadtteil? Eher",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 134560,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "teuer?\nGanz normal, eigentlich günstig."
+    } ]
+  }, {
+    "tStartMs": 136840,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie hoch ist Ihre Miete?\nOh, die ist sehr hoch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 141840,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich kann sagen, dass ich 23 Euro pro\nQuadratmeter zahle."
+    } ]
+  }, {
+    "tStartMs": 146959,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe gelesen, Neubauten in München\nkosten 25 Euro mittlerweile.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 151560,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich glaube, nach oben gibt es keine\nGrenze. In München habe ich auch schon",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 155040,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal Anzeigen gesehen für 30 Euro im\nMonat und noch mehr."
+    } ]
+  }, {
+    "tStartMs": 158680,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wie viel Quadratmeter haben Sie?\nGute Frage. [gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 162880,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weniger als 100 Quadratmeter.\nDas ist jetzt nicht Ihr Ernst, das"
+    } ]
+  }, {
+    "tStartMs": 167240,
+    "dDurationMs": 2960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollen Sie wirklich wissen.\nUnbedingt."
+    } ]
+  }, {
+    "tStartMs": 169440,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wirklich?\nWirklich.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 170760,
+    "dDurationMs": 6199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, jetzt muss man sagen, es sind\nEs sind 200 Quadratmeter.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 175240,
+    "dDurationMs": 4999,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, das ist eine große Wohnung.\nGut, also 3800",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 179120,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Euro.\nKalt oder warm?"
+    } ]
+  }, {
+    "tStartMs": 181280,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fast warm.\nUnd in welchem Stadtteil?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 185680,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hier direkt. Hier, dieses Backsteinhaus.\nWir sind hier im Glocken",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 191280,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Glockenbachviertel.\nGlockenbachviertel, das ist schon ein",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 193840,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "teureres Viertel.\nJa, man muss aber sagen, ich wir wohnen"
+    } ]
+  }, {
+    "tStartMs": 197160,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dort schon seit 20 Jahren. Also diese\nWohnung würde mit den 200 Quadratmetern"
+    } ]
+  }, {
+    "tStartMs": 202440,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und drei Balkonen würde heute\nAlso, wenn man sie jetzt neu vermieten"
+    } ]
+  }, {
+    "tStartMs": 206680,
+    "dDurationMs": 4279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "würde,\nmüssten Sie noch mal wahrscheinlich"
+    } ]
+  }, {
+    "tStartMs": 209080,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sogar noch mal 2000 Euro locker\ndrauflegen."
+    } ]
+  }, {
+    "tStartMs": 212040,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie hoch ist eure Miete?\nWir haben Wir haben uns einbetoniert.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 218320,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was bedeutet das denn?\nWir leben da schon sehr lange.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 221519,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Erst gelebt, jetzt leben wir zu zweit.\nWie lange schon?"
+    } ]
+  }, {
+    "tStartMs": 225400,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "20 Jahre.\nGenau, das heißt, wir haben halt einfach",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 230519,
+    "dDurationMs": 8361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uns überhaupt nicht bewegt, weil bewegen\nheißt in München sofort exponentielles"
+    } ]
+  }, {
+    "tStartMs": 236400,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "exponentielle Ausgabensteigerung.\nDas heißt, unsere Miete ist jetzt im"
+    } ]
+  }, {
+    "tStartMs": 240200,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Moment warm bei 1200 für\nQuadratmeter. Heißt aber, wir arbeiten"
+    } ]
+  }, {
+    "tStartMs": 245960,
+    "dDurationMs": 3999,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "da auch drin.\nAber wir sind auch wir wir haben auch"
+    } ]
+  }, {
+    "tStartMs": 248160,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zwei Kinder und das heißt, wir leben da\nzu viert und ich habe da noch ein"
+    } ]
+  }, {
+    "tStartMs": 252040,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Studio, ich bin Komponist, das heißt,\nwir leben effektiv auf 70 Quadratmeter"
+    } ]
+  }, {
+    "tStartMs": 256079,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zu viert, das ist die Realität.\n60 nur, genau."
+    } ]
+  }, {
+    "tStartMs": 258720,
+    "dDurationMs": 8199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie hoch ist deine Miete?\nOh, das ist schwierig.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 263280,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir haben äh wir heizen mit Strom.\nGenau, deswegen ist es ziemlich teuer,"
+    } ]
+  }, {
+    "tStartMs": 268960,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber eine Kaltmiete haben wir von 1140\nim Monat."
+    } ]
+  }, {
+    "tStartMs": 273360,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Für wie viel Quadratmeter?\nDas darf ich gar nicht sagen für",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 276200,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "München, 70.\nDas ist doch gut. Und was kostet der"
+    } ]
+  }, {
+    "tStartMs": 280400,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Spaß dann warm mit Strom?\n1400."
+    } ]
+  }, {
+    "tStartMs": 285120,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In welcher Gegend?\nSendling.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 288000,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist eine ganz schicke Gegend so, ne?\nIst eine ganz gute Gegend, ja. Also,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 292080,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Münchner Süden.\nOh, ich zahle noch günstig, weil ich"
+    } ]
+  }, {
+    "tStartMs": 297040,
+    "dDurationMs": 7538,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon vor fast 30 Jahre dort wohne. Aber\nich weiß, dass momentan ist"
+    } ]
+  }, {
+    "tStartMs": 302880,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "katastrophal.\n[gelächter]"
+    } ]
+  }, {
+    "tStartMs": 305400,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und verraten Sie, wie viel Sie ungefähr\nbezahlen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 308440,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, ich bin immer noch unter 1000 Euro,\naber weil ich so was äh in einem alten",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 314960,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vertrag bin.\nFür wie viel Quadratmeter?"
+    } ]
+  }, {
+    "tStartMs": 318160,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Äh ungefähr 60.\nUnd in welchem Stadtteil?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 321680,
+    "dDurationMs": 9600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist Berg am Laim.\nDa haben Sie Glück bzw. lange Ausdauer.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 327480,
+    "dDurationMs": 11280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, ja, du ich äh Sie, ich bin schon\nviele Jahre dort, aber ich bin auch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 334080,
+    "dDurationMs": 9880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ziemlich ähm alt und äh für junge Leute,\ndas ist das ist katastrophal."
+    } ]
+  }, {
+    "tStartMs": 341520,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Kaltmiete ist der reine Mietpreis\nfür die Wohnung. Dazu kommen aber noch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 346320,
+    "dDurationMs": 8520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nebenkosten und zusammen ergibt das dann\ndie Warmmiete. Das habe ich hier auch"
+    } ]
+  }, {
+    "tStartMs": 351000,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon mal ausführlicher erklärt."
+    } ]
+  }, {
+    "tStartMs": 366000,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Egal, ob München oder eine andere Stadt,\nwenn ihr in Deutschland lebt oder leben"
+    } ]
+  }, {
+    "tStartMs": 371000,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchtet, dann müsst ihr Deutsch lernen\nund dabei hilft euch unser Sponsor"
+    } ]
+  }, {
+    "tStartMs": 375880,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "iTalki. Bei iTalki gibt es hunderte\nTutorinnen, mit denen ihr"
+    } ]
+  }, {
+    "tStartMs": 381600,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Einzelunterricht buchen könnt. Das ist\nwahnsinnig effektiv und es gibt ganz"
+    } ]
+  }, {
+    "tStartMs": 386680,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "viele unterschiedliche Optionen, je nach\neurem Budget und es geht, egal wo ihr"
+    } ]
+  }, {
+    "tStartMs": 391960,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seid, rund um die Uhr. Ich benutze das\nim Moment, um mein Französisch ein"
+    } ]
+  }, {
+    "tStartMs": 397000,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bisschen aufzubessern und mir\npersönliches Feedback zu holen."
+    } ]
+  }, {
+    "tStartMs": 433680,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn ihr also jetzt Deutsch oder eine\nandere Sprache mit iTalki lernen wollt,"
+    } ]
+  }, {
+    "tStartMs": 438840,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann meldet euch an und benutzt unseren\nCode Easy German 8, dann bekommt ihr 5"
+    } ]
+  }, {
+    "tStartMs": 444600,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Euro Rabatt auf eure erste Stunde bei\niTalki und den Code und den Link findet"
+    } ]
+  }, {
+    "tStartMs": 449720,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr auch hier unten."
+    } ]
+  }, {
+    "tStartMs": 460120,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, jetzt noch eine persönliche Frage,\nmüssen Sie wissen,"
+    } ]
+  }, {
+    "tStartMs": 463480,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verraten Sie mir prozentual von Ihrem\nEinkommen, wie viel Sie für die Miete"
+    } ]
+  }, {
+    "tStartMs": 467440,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jeden Monat zahlen?\nUngefähr"
+    } ]
+  }, {
+    "tStartMs": 470880,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Drittel, etwas weniger.\nVerrätst du mir, wie viel Prozent deines"
+    } ]
+  }, {
+    "tStartMs": 475920,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Einkommens du für die Miete aufwendest?\nWir sind zu zweit, deswegen geht das,"
+    } ]
+  }, {
+    "tStartMs": 480720,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber wahrscheinlich sind es bei mir\ntrotzdem so 50 %."
+    } ]
+  }, {
+    "tStartMs": 484600,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist eigentlich zu viel.\n60 %",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 488800,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eigentlich soll es umgekehrt sein, ne?\n30 soll man da ausgeben, idealerweise.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 492520,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Idealerweise, ja, aber leider ist es\nnicht so. Das, was ich verdiene, ist die",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 495960,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hälfte von dem, was die Miete kostet.\nWie funktioniert denn diese Rechnung?"
+    } ]
+  }, {
+    "tStartMs": 500600,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir müssen halt improvisieren können.\nProzentual gesehen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 504160,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, ungefähr.\nJa, das ist jetzt natürlich schon",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 507000,
+    "dDurationMs": 5479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schockierend, weil ich über die Hälfte,\nich bin halt Rentner jetzt schon, ja."
+    } ]
+  }, {
+    "tStartMs": 510840,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und als Rentner bist du ja noch mal in\neiner schwierigeren Situation als als"
+    } ]
+  }, {
+    "tStartMs": 514520,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Angestellter.\nDa hast du über die Hälfte von der Rente"
+    } ]
+  }, {
+    "tStartMs": 519120,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht\nfür die Miete drauf, dann musst du"
+    } ]
+  }, {
+    "tStartMs": 521599,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Steuern zahlen noch auf die Rente,\nFinanzamt kommt dann auch noch an."
+    } ]
+  }, {
+    "tStartMs": 525520,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann hast du die\nNebenkosten, dann hast du, was weiß ich,"
+    } ]
+  }, {
+    "tStartMs": 528280,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Telefon, sonst was, da bleibt nicht mehr\nviel."
+    } ]
+  }, {
+    "tStartMs": 531000,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wie hast du dieses Zimmer in dem\nMehrgenerationenhaus gefunden?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 536400,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tatsächlich über WG-gesucht.\nWas ist das? Wie funktioniert das?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 540080,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, also einfach Webseite, da kann man\nGesuche einstellen oder eben direkt",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 543480,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "selber suchen, was andere Leute\nreingestellt haben und da kann man"
+    } ]
+  }, {
+    "tStartMs": 546760,
+    "dDurationMs": 6079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "WG-Zimmer finden.\nWie hast du diese Wohnung gefunden?"
+    } ]
+  }, {
+    "tStartMs": 551040,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Durch einen Kunden von mir. Der ist\nausgezogen und hat er mich",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 553920,
+    "dDurationMs": 3919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weiterempfohlen.\nIn welchem Beruf?"
+    } ]
+  }, {
+    "tStartMs": 556240,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Im Friseur, ich bin Friseur, alles mein\nKunde.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 558920,
+    "dDurationMs": 3440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann hast du das geteilt mit allen\ndeinen Kunden, dass du eine Wohnung",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 562000,
+    "dDurationMs": 3520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "suchst?\nNe, ehrlich gesagt nicht, das hat sich"
+    } ]
+  }, {
+    "tStartMs": 563480,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach so ergeben. Wir haben darüber\ngesprochen und dann meinte er, er zieht"
+    } ]
+  }, {
+    "tStartMs": 566680,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aus, dann habe ich ihn gefragt, wo er\nwohnt und er meinte hier und ich habe"
+    } ]
+  }, {
+    "tStartMs": 570320,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon seit längerem hier eine Wohnung\ngesucht und so ist dann eins zum anderen"
+    } ]
+  }, {
+    "tStartMs": 573880,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gekommen.\nDas war ja ein Glücksfall."
+    } ]
+  }, {
+    "tStartMs": 576320,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "War auf jeden Fall ein Glücksfall, ja.\nWie lange haben Sie diese Wohnung schon",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 580000,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und wie haben Sie sie gefunden?\nDie habe ich jetzt seit fünf Jahre und"
+    } ]
+  }, {
+    "tStartMs": 584080,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefunden habe ich sie über Annonce in\nder Zeitung und vorher habe ich 34 Jahre"
+    } ]
+  }, {
+    "tStartMs": 588080,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier am Pariser Platz gewohnt.\nUnd eine Annonce in der Zeitung"
+    } ]
+  }, {
+    "tStartMs": 592160,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bedeutet, Sie haben geantwortet oder?\nJa, ich habe halt darauf reagiert. Die"
+    } ]
+  }, {
+    "tStartMs": 596040,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "war in der Zeitung drinnen, da habe ich\nangerufen und gesagt, ich nehme die"
+    } ]
+  }, {
+    "tStartMs": 598280,
+    "dDurationMs": 4040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wohnung.\nUnd so schnell ging das, dann haben Sie"
+    } ]
+  }, {
+    "tStartMs": 601120,
+    "dDurationMs": 4280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sie sofort bekommen?\nJa."
+    } ]
+  }, {
+    "tStartMs": 604280,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist sehr schön,\nauch in der heutigen Zeit noch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 606640,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "funktioniert über die Zeitung.\nKlar, warum nicht?"
+    } ]
+  }, {
+    "tStartMs": 609960,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie hast du die Wohnung ursprünglich\ngefunden?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 612800,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Über Vitamin B, also Freunde. Ich habe\nhier im angefangen zu studieren damals",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 616920,
+    "dDurationMs": 9360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und bin in eine WG dort eingezogen, bin\nim Haus mehrmals umgezogen, von einer 70"
+    } ]
+  }, {
+    "tStartMs": 624240,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Quadratmeter Wohnung auf eine 30\nQuadratmeter Wohnung, nach oben. In"
+    } ]
+  }, {
+    "tStartMs": 628760,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieser 30 Quadratmeter Wohnung durften\nwir dann einen Durchbruch netterweise"
+    } ]
+  }, {
+    "tStartMs": 631840,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "machen mit unserem ehemaligen Vermieter,\nder leider verstorben ist. Und ähm haben"
+    } ]
+  }, {
+    "tStartMs": 636720,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt eben unsere knapp 90 Quadratmeter\ndraus gemacht. Und der Vertrag ist der"
+    } ]
+  }, {
+    "tStartMs": 641560,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alte noch, also sind wir haben zwei\nMietverträge sozusagen."
+    } ]
+  }, {
+    "tStartMs": 645240,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wie haben Sie diese Wohnung\nursprünglich gefunden?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 648560,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm. Also, wir haben praktisch hier oben\ngewohnt mal, also da sind wir schon ganz",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 653600,
+    "dDurationMs": 6520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jung eingezogen und dann habe ich\ngesehen, dass dieses Haus entkernt"
+    } ]
+  }, {
+    "tStartMs": 657320,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wurde. Und dann habe ich den Eigentümer\nangeschrieben und habe gefragt."
+    } ]
+  }, {
+    "tStartMs": 662720,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann haben wir wirklich fast zwei\nJahre gewartet, weil das sich hinzog mit"
+    } ]
+  }, {
+    "tStartMs": 666960,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "den Bauarbeiten. Also, das war wirklich\nnicht einfach, immer wieder"
+    } ]
+  }, {
+    "tStartMs": 669720,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "angeschrieben.\nUnd so haben wir dann die Wohnung"
+    } ]
+  }, {
+    "tStartMs": 672640,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bekommen. Also, es war eine richtige\nAlso, ja, da muss man sich richtig"
+    } ]
+  }, {
+    "tStartMs": 677280,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anstrengen, dass wir die bekommen haben.\nDas ging über drei Ecken, also, das ist"
+    } ]
+  }, {
+    "tStartMs": 682640,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die\nder Freund"
+    } ]
+  }, {
+    "tStartMs": 686120,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "äh der Tochter einer Freundin von mir\ngewesen. So war das."
+    } ]
+  }, {
+    "tStartMs": 690040,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Noch mal?\nJa. Der Freund einer Tochter einer",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 693680,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Freundin von mir.\nSo eine gute Übung für den Genitiv."
+    } ]
+  }, {
+    "tStartMs": 698238,
+    "dDurationMs": 8402,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nUnd wie hast du dein WG-Zimmer gefunden?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 703040,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Über so einen peinlichen ähm Insta- äh\nStory-Aufruf",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 708480,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und dann hat eine Freundin darauf\ngeantwortet und dann hat sie mir eben"
+    } ]
+  }, {
+    "tStartMs": 711160,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gesagt, dass jemand auszieht und dann\nähm ja, habe ich das Zimmer bekommen."
+    } ]
+  }, {
+    "tStartMs": 715360,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist jetzt interessant, weil super\nviele Leute mir gesagt haben, Social",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 718840,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Media. Also, du hast eine Story gepostet\nbei Instagram, ich suche ein WG-Zimmer"
+    } ]
+  }, {
+    "tStartMs": 723040,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und dann hat sich jemand gemeldet.\nJa."
+    } ]
+  }, {
+    "tStartMs": 726480,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Welche Tipps hast du für jemanden, der\nnach München kommt und eine Wohnung oder",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 729920,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Zimmer sucht?\nJa, Studienort wechseln."
+    } ]
+  }, {
+    "tStartMs": 733800,
+    "dDurationMs": 5080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Könnte man sagen, nein, München ist ganz\nschön. Bisschen Frustrationstoleranz,"
+    } ]
+  }, {
+    "tStartMs": 737680,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wie im Physikstudium, würde ich sagen,\nist das. Ähm man muss weit pendeln, aber"
+    } ]
+  }, {
+    "tStartMs": 741520,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es gibt ein gutes U-Bahn-Netz und man\nkann ja das meiste auch von zu Hause aus"
+    } ]
+  }, {
+    "tStartMs": 745440,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lernen. Und private Wohnheime lohnen\nsich, da sind oft viele Plätze frei, die"
+    } ]
+  }, {
+    "tStartMs": 749360,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind nicht so am Blick am Bildschirm von\nden meisten Menschen. Die meisten haben"
+    } ]
+  }, {
+    "tStartMs": 753240,
+    "dDurationMs": 6599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nur Stuwerk, äh aber gerade die privaten\nWohnheime bieten viele Wohnplätze zu"
+    } ]
+  }, {
+    "tStartMs": 757920,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch günstigen Preisen.\nEin Top-Tipp."
+    } ]
+  }, {
+    "tStartMs": 760960,
+    "dDurationMs": 9360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auf jeden Fall schon mindestens ein Jahr\nvorher alles vorplanen. Das heißt,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 766560,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beantragt durch in den Wartelisten und\nFür Studentenzimmer."
+    } ]
+  }, {
+    "tStartMs": 771440,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau, Studentenzimmer und ihr müsst auf\njeden Fall wissen, wie ihr euch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 774480,
+    "dDurationMs": 8120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "finanziert werdet, weil es wird nicht\nrelativ so schnell gehen mit BAföG, das"
+    } ]
+  }, {
+    "tStartMs": 779720,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wissen ja fast mittlerweile alle. Und\nja, also, wenn du davor schon weißt, wie"
+    } ]
+  }, {
+    "tStartMs": 784120,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du dich finanzierst, dann kannst du\nbesser klarkommen tatsächlich in"
+    } ]
+  }, {
+    "tStartMs": 788160,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "München.\nAlso, ich würde den äh Zureisenden"
+    } ]
+  }, {
+    "tStartMs": 791720,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "raten, mehrere Leute zu suchen, alt,\njung und so weiter und dann versuchen,"
+    } ]
+  }, {
+    "tStartMs": 796720,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Mehrgenerationenhaus zu machen, weil\ndas finde ich eine coole Sache. Und dann"
+    } ]
+  }, {
+    "tStartMs": 801080,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wirklich schauen, was kann man irgendwie\nteilen, wie kann man irgendwie gemeinsam"
+    } ]
+  }, {
+    "tStartMs": 804520,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in einem ja, sage ich jetzt mal, vier,\nfünf Stockwerkehaus"
+    } ]
+  }, {
+    "tStartMs": 808920,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ähm Zusammen helfen, sich unterstützen.\nUnd ja, da braucht es natürlich auch"
+    } ]
+  }, {
+    "tStartMs": 815200,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "irgendwie wieder Leute, die das\nfinanzieren vielleicht oder einen tollen"
+    } ]
+  }, {
+    "tStartMs": 819120,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vermieter, der sagt, ich habe hier ein\nHaus, mach das bei mir. Also"
+    } ]
+  }, {
+    "tStartMs": 822600,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mehrgenerationen fände ich toll.\nNicht nach München ziehen, ganz ehrlich."
+    } ]
+  }, {
+    "tStartMs": 828080,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weil die Stadt wird immer mehr\nverdichtet."
+    } ]
+  }, {
+    "tStartMs": 831480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn Sie versuchen mit dem Auto\nirgendwie rein oder rauszukommen."
+    } ]
+  }, {
+    "tStartMs": 835440,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich glaube, die Qualität hat die Stadt\nnicht mehr, die sie mal hatte. Die"
+    } ]
+  }, {
+    "tStartMs": 840160,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Preise sind Wahnsinn. Sie kriegen keine\nschöne Wohnung. Sie haben immer Lärm."
+    } ]
+  }, {
+    "tStartMs": 846320,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich weiß nicht, ob man ich meine gut,\nBerlin ist jetzt auch noch mal eine ganz"
+    } ]
+  }, {
+    "tStartMs": 849000,
+    "dDurationMs": 3400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "andere Geschichte, aber\nWelche Stadt würden Sie mir denn"
+    } ]
+  }, {
+    "tStartMs": 851440,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "empfehlen?\nIch würde Ihnen Erfurt empfehlen,"
+    } ]
+  }, {
+    "tStartMs": 854200,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Leipzig, Dresden. Ich würde Ihnen den\nOsten empfehlen."
+    } ]
+  }, {
+    "tStartMs": 857480,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Toll.\nWesten, Ravensburg, sowas, diese",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 860240,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kleineren schönen Städte.\nPuh, stolze Preise hier in München. Wie"
+    } ]
+  }, {
+    "tStartMs": 865720,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Lage in Berlin ist, seht ihr in\ndiesem Video, denn Paulina hat vor einem"
+    } ]
+  }, {
+    "tStartMs": 870600,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jahr die gleiche Frage in Berlin\ngestellt. Gibt es noch andere Städte, wo"
+    } ]
+  }, {
+    "tStartMs": 874400,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir diese Frage mal stellen sollten?\nSchreibt uns mal einen Kommentar. Und"
+    } ]
+  }, {
+    "tStartMs": 878680,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wenn ihr mit uns über das Leben in\nDeutschland chatten möchtet auf Discord,"
+    } ]
+  }, {
+    "tStartMs": 882600,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann werdet ein Easy German Mitglied.\nVielen Dank fürs Zuschauen und bis bald."
+    } ]
+  } ]
+}

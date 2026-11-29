@@ -1,0 +1,666 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 480,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo wir sind heute in Berlin und\nzeigen euch Geschäfte die man in den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 7040,
+    "dDurationMs": 10480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Straßen in Deutschland\nsieht das ist eine Bank das ist die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 13639,
+    "dDurationMs": 9560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sparkasse die Sparkasse ist eine\nbesonders populäre Bank in Deutschland",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 20480,
+    "dDurationMs": 6119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich gehe in die\nSparkasse Geld",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 26640,
+    "dDurationMs": 10560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abheben das ist das Zeichen von einer\nApotheke in Deutschland wenn ihr dieses",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 33360,
+    "dDurationMs": 9679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zeichen seht dann habt ihr eine Apotheke\ngefunden und die Apotheke hat einen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 40640,
+    "dDurationMs": 9880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eigenen\nfahradständer aber diesen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 46719,
+    "dDurationMs": 10961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrradständer darf man nur in den\nöffnungsseiten der Apotheke benutzen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 53520,
+    "dDurationMs": 11080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nämlich samstags bis 13 Uhr und in der\nWoche bis 19 Uhr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 60680,
+    "dDurationMs": 11560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt stehen wir vor einer Praxis die\nPraxis ist ein Ort wo man sich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 68080,
+    "dDurationMs": 12440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "medizinisch behandeln lässt es gibt z.B\neine Arztpraxis eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 75560,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zahnarztpraxis oder wie hier eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 80960,
+    "dDurationMs": 9560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "physiootherapiepraxis das ist eine\nBäckerei Bäckereien sind sehr populär in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 87400,
+    "dDurationMs": 8600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland in der Bäckerei kauft man\nBrote und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 92640,
+    "dDurationMs": 9479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Brötchen manchmal kann man auch drinnen\nund draußen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 97960,
+    "dDurationMs": 9799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sitzen hier stehen wir vor einem\nKlamottengeschäft das ist eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 105560,
+    "dDurationMs": 8839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schaufensterpuppe hier können wir\nKlamotten ansehen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 110399,
+    "dDurationMs": 11400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auswählen anprobieren und\nkaufen das hier ist eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 117840,
+    "dDurationMs": 10279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "billigspitzeria hier kostet alles 4 €\nfrüher hat die alles 3 € gekostet aber",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 124640,
+    "dDurationMs": 13480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt ist sie teurer geworden Spaghetti\n4 € Rigatoni 4 € gnooki 4 € Tortellini 4",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 135080,
+    "dDurationMs": 8879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "€ alle Pizzas 4\n€ diese Art von Geschäfte sind sehr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 141400,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "populär und es gibt viele verschiedene\nWorte dafür",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 145760,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dönerimbis Dönerladen\nKAB",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 151319,
+    "dDurationMs": 10000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "keperbladen das hier ist ein gemüsekeber\ndas heißt es gibt Dönerfleisch mit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 157959,
+    "dDurationMs": 11081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gemüse drin das populärste was man hier\nessen kann ist eine Dönertasche im",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 165000,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fladenbrot und ein dürm gerollt\nnormalerweise kosten die zwischen 3 und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 172040,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "4\n€ das hier ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 176800,
+    "dDurationMs": 11359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schreibwarenladen im\nSchreibwarenladen kauft man Schreibwaren",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 182239,
+    "dDurationMs": 13801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z.B Stifte Hefte Bücher z.B Sachen für\ndie Schule das hier ist eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 191799,
+    "dDurationMs": 10921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Buchhandlung die Buchhandlung Janusch\nbehauptet ich wäre hier noch nie drin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 198120,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gewesen das stimmt aber gar nicht Janus\nsagt ihr könnt toll Deutsch lernen mit",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 204480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klugen Sprüchen auf Postkarten so toll\nsind die aber gar nicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 208760,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 212799,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z.B\nist mehr geht immer das ist witzig weil",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 219599,
+    "dDurationMs": 7241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mehr und\nmehr klingt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 223599,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ähnlich das hier ist ein\nComputerladen hier reparieren sie alles",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 230280,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Apple\nPC",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 234799,
+    "dDurationMs": 11000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mäuse\nTastaturen das hier ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 240519,
+    "dDurationMs": 12841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eisele in der Eisele kauft man\nEis das ist ein Fahrradgeschäft in dem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 250239,
+    "dDurationMs": 10120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrradgeschäft hat Janusch sein Fahrrad\ngekauft im Fahrradgeschäft kann man",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 256359,
+    "dDurationMs": 10481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrräder kaufen aber auch\nFahrradzubehör wie Schlösser",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 263639,
+    "dDurationMs": 10441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fahrradhelme oder\nFahrradkleidung das ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 271280,
+    "dDurationMs": 10240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schallplattenladen Janus steht\nstaunend vor dem Schaufenster des",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 278880,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schallplattenladens in diesem\nSchallplattenladen gibt es viele seltene",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 284759,
+    "dDurationMs": 8681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schallplatten und\nBücher dieser Schallplattenladen steht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 290680,
+    "dDurationMs": 9880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "für Sex Drugs und\nVolksmusik ein Stück Brasilien in Berlin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 297160,
+    "dDurationMs": 10560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das braasil Waxing Studio hier könnt ihr\neure lästigen Körperhaare entfernen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 303639,
+    "dDurationMs": 9681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lassen und zwar ganz ohne Termine das\nist ein Möbelgeschäft in Berlin kannst",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 311120,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "du dich entscheiden entweder kaufst du\ndir teure hipstermöbel oder du baust dir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 316600,
+    "dDurationMs": 10439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dir selber aus einer\nEuropalette das ist ein Supermarkt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 322880,
+    "dDurationMs": 10599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieser Supermarkt ist von 8 bis 24 Uhr\ngeöffnet samstags bis 23",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 331000,
+    "dDurationMs": 9720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sonntags haben alle Supermärkte in\nDeutschland geschlossen nur in Bahnhöfen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 337160,
+    "dDurationMs": 11240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben Supermärkte manchmal auch sonntags\ngeöffnet das hier ist ein Restaurant in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 345120,
+    "dDurationMs": 9919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Berlin sind die Restaurants oft ein\nbisschen günstiger als in anderen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 351120,
+    "dDurationMs": 6359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Städten das ist ein Waschsalon ich gehe\nin den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 358639,
+    "dDurationMs": 10361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Waschsalon im Waschsalon kann man seine\nWäsche waschen eine Wäsche kostet 3,50",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 365800,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "€ das ist das\nüberraschungsparadies ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 373800,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geschenkartikelgeschäft im\ngeschenkartikelgeschäft gibt es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 377240,
+    "dDurationMs": 9920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Verkleidungen aller\nArt das ist mein Restaurant Taris",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 383560,
+    "dDurationMs": 9440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Restaurant ich stehe vor einem\nBlumengeschäft im Blumengeschäft kann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 390080,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch Blumen für Kari kaufen oder Kari\nkann Blumen für Janisch kaufen machen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 395599,
+    "dDurationMs": 9281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir aber\nnie das ist ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 400520,
+    "dDurationMs": 11200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Späti Spätis heißen Spätis weil sie auch\nspät noch aufhaben sie verkaufen vor",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 408319,
+    "dDurationMs": 9401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "allem Getränke aber auch Tabak und\nSnacks in anderen Regionen von",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 414800,
+    "dDurationMs": 10760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland heißen diese Läden anders\nz.B Kiosk Buden oder Trinkhallen in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 422840,
+    "dDurationMs": 9320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "manchen Regionen gibt es gar keine\nSpätis z.B in bestimmten Regionen von",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 429759,
+    "dDurationMs": 8321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Süddeutschland dort gibt es solche Läden\ngar nicht dieses Geschäft ist eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 435240,
+    "dDurationMs": 9519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mischung zwischen einem Späti und einem\nSupermarkt es ist 24 Stunden am Tag",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 441319,
+    "dDurationMs": 8440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geöffnet und es ist typisch für Berlin\nhier kann man viele Dinge kaufen die man",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 446919,
+    "dDurationMs": 8801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch im normalen Supermarkt kaufen kann\nwie z Tomatensoße aber zusätzlich kann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 453639,
+    "dDurationMs": 5481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "man auch viele türkische Dinge kaufen\nwie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 456639,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fladenbrot jetzt fehlt nur noch ein\nFriseur Janusch braucht dringend einen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 462160,
+    "dDurationMs": 11680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "neuen Haarschnitt Janusch geht zum\nFriseur um einen Termin zu machen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 469199,
+    "dDurationMs": 11280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oh nein der Friseur hat schon\nzu das war mit unserer heutigen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 477440,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Episode kein\naber vielleicht möchtet ihr patreon",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 482560,
+    "dDurationMs": 8919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden dann werdet jetzt Patron und\nabonniert easy German für viele neue",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 489560,
+    "dDurationMs": 10120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Videos\ntschüss liebe Grüße ja bei uns auf der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 495680,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Straße ist es immer so laut Wink noch\nmal",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 503319,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janus",
+      "acAsrConf": 0
+    } ]
+  } ]
+}

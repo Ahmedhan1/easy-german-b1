@@ -1,0 +1,1238 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 10080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Heute sprechen wir [musik] über Essen.\nIch habe Essen mitgebracht und Janosch"
+    } ]
+  }, {
+    "tStartMs": 8320,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird es probieren.\nIch freue mich darauf."
+    } ]
+  }, {
+    "tStartMs": 11800,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lecker.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 17840,
+    "dDurationMs": 9520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, ich habe typisch deutsches\nEssen."
+    } ]
+  }, {
+    "tStartMs": 24000,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hier ist dein Teller.\nDas ist das Messer und das"
+    } ]
+  }, {
+    "tStartMs": 30200,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist die Gabel.\nOkay.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 33480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir fangen an mit\neinem Schnitzel."
+    } ]
+  }, {
+    "tStartMs": 39120,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm, gute Wahl.\nMagst du Schnitzel?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 42840,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich mag tatsächlich Schnitzel sehr\nlecker, sehr gut.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 49680,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gerne.\nSehr gerne.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 52600,
+    "dDurationMs": 11200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich mag Schnitzel sehr gerne. Was ist\nauf dem Schnitzel drauf?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 59000,
+    "dDurationMs": 10800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, auf dem Schnitzel ist ähm ein Stück\nZitrone. Und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 65920,
+    "dDurationMs": 8120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in Deutschland isst man ein Schnitzel\nmit Zitrone.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 72000,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auf. Ja.\nDas die Zitrone wird auf dem Schnitzel",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 79080,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ausgedrückt. [schnauben]\nJa."
+    } ]
+  }, {
+    "tStartMs": 81200,
+    "dDurationMs": 11360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, jetzt probierst du das\nSchnitzel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 87880,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das Schnitzel ist aus Fleisch. Das ist\nKalbsfleisch."
+    } ]
+  }, {
+    "tStartMs": 94600,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es gibt auch Schnitzel mit\nSchweinefleisch"
+    } ]
+  }, {
+    "tStartMs": 98560,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Hähnchenfleisch.\nJanosch, wie schmeckt es?"
+    } ]
+  }, {
+    "tStartMs": 103720,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es schmeckt sehr lecker. Fleisch ist\nhier drinnen, aber draußen ist noch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 107800,
+    "dDurationMs": 3240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dieser\ndie Panade."
+    } ]
+  }, {
+    "tStartMs": 110600,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nEs gibt einen Teig. Das Fleisch ist in",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 115720,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Panade.\nZum Schnitzel gibt es Beilagen."
+    } ]
+  }, {
+    "tStartMs": 122120,
+    "dDurationMs": 6359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch,\nwas ist das?"
+    } ]
+  }, {
+    "tStartMs": 125760,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist Sauerkraut.\nPasst Sauerkraut gut zum Schnitzel?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 131560,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "100%ig.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 134880,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist Sauerkraut.\nDanke.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 138440,
+    "dDurationMs": 9440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "populär in Deutschland. Wie schmeckt\nSauerkraut? Schmeckt es sauer",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 145000,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder schmeckt es süß?\nEs schmeckt eindeutig süß-sauer."
+    } ]
+  }, {
+    "tStartMs": 152400,
+    "dDurationMs": 6040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.\nJanosch, das Sauerkraut, ist das warm",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 157000,
+    "dDurationMs": 9680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder kalt?\nEs ist warm gemacht worden."
+    } ]
+  }, {
+    "tStartMs": 161880,
+    "dDurationMs": 11280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe noch eine passende Beilage. Die\nBeilage zum Essen. Was ist das?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 170240,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das sind Bratkartoffeln.\nDas sind Kartoffeln, die in einer Pfanne",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 176880,
+    "dDurationMs": 7160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gebraten wurden. Magst du\nBratkartoffeln?"
+    } ]
+  }, {
+    "tStartMs": 180480,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Natürlich. Bratkartoffeln sind lecker.\nWie schmecken Bratkartoffeln?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 187400,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm.\nSind die Kartoffeln gewürzt?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 192959,
+    "dDurationMs": 5601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich glaube ja, ein bisschen, ja.\nSchmecken sie salzig?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 197120,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die schmecken nicht salzig, sie\nschmecken einfach lecker.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 200519,
+    "dDurationMs": 2801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 204480,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kartoffeln sind in Deutschland sehr\npopulär."
+    } ]
+  }, {
+    "tStartMs": 209000,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es gibt auch Kartoffelsalat.\nJanosch,"
+    } ]
+  }, {
+    "tStartMs": 214200,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hör damit nicht so viel.\nNicht so viel?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 217360,
+    "dDurationMs": 4159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein, wir haben noch viele andere\nBeilagen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 222720,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das schmeckt\nkomisch ein bisschen."
+    } ]
+  }, {
+    "tStartMs": 226720,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das schmeckt etwas säuerlich."
+    } ]
+  }, {
+    "tStartMs": 232920,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und äh\nIch find's lecker."
+    } ]
+  }, {
+    "tStartMs": 236640,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist ein Kartoffelsalat mit einer\nEssig"
+    } ]
+  }, {
+    "tStartMs": 242240,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau.\nMit einer Essigsoße",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 246200,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und es gibt Gurken und Radieschen.\nVoll gut."
+    } ]
+  }, {
+    "tStartMs": 251280,
+    "dDurationMs": 4799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lecker.\nWir haben noch mehr.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 254600,
+    "dDurationMs": 9080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tada.\nWas ist das?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 259200,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist Das sind drei Bockwürste.\nDas ist eine Wiener ein Wiener Wurst.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 266640,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, Wiener Wurst.\nEin Wiener Würstchen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 269240,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bitte nur so viel abschneiden.\nJanosch probiert ein Stück Wiener",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 273680,
+    "dDurationMs": 2920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Würstchen. [schnauben]\nAber"
+    } ]
+  }, {
+    "tStartMs": 275960,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nkein Wiener Würstchen ohne Senf.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 280040,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich habe auch Senf gekauft für dich.\nMhm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 283680,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wär's mal am Rand von meinem Teller,\ndanke."
+    } ]
+  }, {
+    "tStartMs": 287040,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch probiert die Wiener Wurst mit\nSenf. Janosch, isst man die Wurst warm",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 293919,
+    "dDurationMs": 6921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder kalt?\nEigentlich immer warm, aber unsere Wurst"
+    } ]
+  }, {
+    "tStartMs": 298240,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist kalt.\nMan kann eine Wiener Wurst warm und kalt"
+    } ]
+  }, {
+    "tStartMs": 304919,
+    "dDurationMs": 4761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "essen.\nMag ich nicht kalt."
+    } ]
+  }, {
+    "tStartMs": 308508,
+    "dDurationMs": 3732,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]\nNicht zu empfehlen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 311783,
+    "dDurationMs": 8297,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[schnauben]\nJanosch, wir machen ein kleines Quiz.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 315640,
+    "dDurationMs": 10160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der, die oder das Kartoffelsalat?\nÄhm, der Salat."
+    } ]
+  }, {
+    "tStartMs": 323680,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der Kartoffelsalat,\ndie Kartoffelsalate.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 327840,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Richtig, Janosch. Nächstes Wort. Der,\ndie oder das Gabel?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 333240,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Gabel.\nDie Gabel, die Gabeln.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 338640,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich bin gut.\nJanosch, der, die oder das Schnitzel?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 344080,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der Schnitzel.\nDas Schnitzel, die Schnitzel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 350040,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Richtig. Manchmal verwechselt man in der\ndeutschen Sprache die Artikel. Das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 356040,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "passiert auch dir noch nach vielen\nJahren in Deutschland."
+    } ]
+  }, {
+    "tStartMs": 360360,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jahren in Deutschland und ich rate bis\nheute und ich freue mich auf diesen",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 365360,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Trainer, weil das das brauche ich selbst\nich, ja."
+    } ]
+  }, {
+    "tStartMs": 369120,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wir haben gerade den Gendertrainer von\nSeedlang ausprobiert. Seedlang ist eine",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 373960,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tolle App, mit der ihr Deutsch lernen\nkönnt auf eurem Handy und Janosch und"
+    } ]
+  }, {
+    "tStartMs": 378919,
+    "dDurationMs": 7801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich sind sogar in der App. Diese App\nkönnt ihr herunterladen im Google Play"
+    } ]
+  }, {
+    "tStartMs": 384240,
+    "dDurationMs": 8109,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Store und im App Store von Apple und\ndann könnt ihr einfach auf eurem Handy"
+    } ]
+  }, {
+    "tStartMs": 389520,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "interaktiv Deutsch lernen mit Videos\n[räuspern] und vielen tollen Funktionen"
+    } ]
+  }, {
+    "tStartMs": 394320,
+    "dDurationMs": 5599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und mit uns.\nViel Erfolg."
+    } ]
+  }, {
+    "tStartMs": 397000,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sucht einfach nach Seedlang.\nWas ist das?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 404440,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und das sind Matjes.\nDas ist Fisch, oder?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 408640,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nIch mag gar kein Fisch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 412600,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und sind das äh Heringe?\nMatjes ist ein junger Hering.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 420040,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wow, Junge.\nHering ist die Fischart und Matjes",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 424400,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bedeutet junger Hering. So wie Rind.\nBaby Hering."
+    } ]
+  }, {
+    "tStartMs": 429760,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der arme Hering. Es gibt Rindfleisch und\nes gibt Kalbsfleisch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 435200,
+    "dDurationMs": 2760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nKalb ist das junge Rind.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 437320,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nJanosch, ich mag gar kein Fisch. Ich",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 441440,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "finde, der Fisch riecht auch nicht gut.\nMhm."
+    } ]
+  }, {
+    "tStartMs": 446000,
+    "dDurationMs": 9760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist mit dir? Magst du Fisch?\nIch mag Fisch sehr gerne.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 451880,
+    "dDurationMs": 13600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auch in diese Form, sie ist speziell,\naber diese Soße schmeckt mir nicht."
+    } ]
+  }, {
+    "tStartMs": 459840,
+    "dDurationMs": 8440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist Fisch in einer Dillsauce.\nIst das eine Remouladensauce?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 467520,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm.\nSchmeckt nicht?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 470040,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ach, schmeckt eigentlich gut, aber ist\netwas zu süß.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 473760,
+    "dDurationMs": 5800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Sauce ist zu süß.\nMhm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 477760,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch\ngenug",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 480440,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ist genug.\nGenug ist genug.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 485440,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, das sieht gut aus.\nWas ist das?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 491440,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist eine grüne Suppe.\nDas ist eine Erbsensuppe.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 497120,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Erbsensuppe ist in Deutschland sehr\npopulär."
+    } ]
+  }, {
+    "tStartMs": 501200,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Habe ich noch nie gegessen, ehrlich\ngesagt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 503760,
+    "dDurationMs": 9800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hey!\nEs gibt einen Löffel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 508240,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch probiert die Erbsensuppe."
+    } ]
+  }, {
+    "tStartMs": 514159,
+    "dDurationMs": 9241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, wie schmeckt die Erbsensuppe?\nDie Erbsensuppe schmeckt lecker."
+    } ]
+  }, {
+    "tStartMs": 521640,
+    "dDurationMs": 6351,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es würde aber ein bisschen helfen,\nglaube ich, wenn sie warm wäre."
+    } ]
+  }, {
+    "tStartMs": 525971,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 528080,
+    "dDurationMs": 9960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Erbsensuppe, die haben wir bestellt.\nDie Erbsensuppe wurde warm geliefert,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 535240,
+    "dDurationMs": 6599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aber jetzt ist sie kalt.\nSchmeckt nicht?"
+    } ]
+  }, {
+    "tStartMs": 539240,
+    "dDurationMs": 9599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es schmeckt super.\nAls letztes probieren wir einen typisch",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 545520,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deutschen Snack. Was ist das?\nDas ist eine Brezel."
+    } ]
+  }, {
+    "tStartMs": 551760,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wann isst man eine Brezel?\nWann man will.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 556480,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Morgens, mittags, abends\nNachts.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 560080,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Immer.\nImmer.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 563080,
+    "dDurationMs": 7720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Allerdings ist diese Brezel etwas\nlaktosefrei."
+    } ]
+  }, {
+    "tStartMs": 567520,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein, diese Brezel ist glutenfrei.\nGenau, und das sieht man diese Brezel",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 572520,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein bisschen an.\nDiese Brezel ist glutenfrei, deshalb"
+    } ]
+  }, {
+    "tStartMs": 577280,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sieht sie nicht so lecker aus\nund schmeckt auch nicht so lecker."
+    } ]
+  }, {
+    "tStartMs": 582640,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, das würde ich nicht behaupten, die\narme Brezel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 585720,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Möchtest du probieren?\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 589240,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mhm.\nTotal lecker."
+    } ]
+  }, {
+    "tStartMs": 594000,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmeckt gut.\nEin bisschen hart."
+    } ]
+  }, {
+    "tStartMs": 597080,
+    "dDurationMs": 7491,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das liegt aber nicht am Gluten, sondern\nweil du die schon tagelang hier irgendwo",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 601880,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "stehen hast.\n[schnauben]"
+    } ]
+  }, {
+    "tStartMs": 605160,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zum Abschluss\nzeigen wir noch mal alles,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 612280,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "was wir probiert haben."
+    } ]
+  }, {
+    "tStartMs": 616960,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schnitzel nicht vergessen, bitte.\nUnd das Schnitzel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 621960,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das Schnitzel. Ich dachte, das wäre der\nSchnitzel. Das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 625640,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein, das Schnitzel.\nJa.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 627960,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, was hat dir am besten\ngeschmeckt?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 631280,
+    "dDurationMs": 9160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, mit Abstand das Schnitzel.\nMit Abstand das Schnitzel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 637560,
+    "dDurationMs": 5657,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja. Dann der Sauerkraut.\nDas Sauerkraut.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 641839,
+    "dDurationMs": 4721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Auch gut.\n[gelächter]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 644520,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das Sauerkraut.\nDann die Kartoffeln.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 649000,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Lecker.\nLecker. Dann die Suppe.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 653160,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Erbsensuppe.\nErbsensuppe.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 655880,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann\ndie Matjes."
+    } ]
+  }, {
+    "tStartMs": 660040,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.\nDann",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 662839,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Bockwürste.\nJa, das Wiener Würstchen."
+    } ]
+  }, {
+    "tStartMs": 667000,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wiener Würstchen. Dann der das\nKartoffelsalat.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 671360,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Der Salat.\nDer Kartoffelsalat.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 675040,
+    "dDurationMs": 6680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit. Der Kartoffelsalat.\nUnd",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 678440,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und der die [räuspern] leckeren Brezeln.\nDie Brezeln waren der letzte Platz.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 684680,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Na, ja, aber immer noch sehr lecker.\nNa ja.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 688600,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, den Senf haben wir vergessen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 694600,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janosch, was ist deine Botschaft zum\nAbschluss?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 698760,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Meine Botschaft ist, Leute, ernährt euch\nvernünftig und gesund.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 704720,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das wäre gut. Kein Schnitzel,\nkeine Bockwurst,",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 709400,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kein\nkeine Bratkartoffeln."
+    } ]
+  }, {
+    "tStartMs": 712120,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Aber Salate sind gut, oder?\nJa, vielleicht nicht unbedingt deutscher",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 717920,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kartoffelsalat.\nJa, es ist kaum ein Salat, es ist"
+    } ]
+  }, {
+    "tStartMs": 721800,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Heißsalat, aber\nWenn ihr mehr Videos über Essen sehen"
+    } ]
+  }, {
+    "tStartMs": 726520,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollt, dann klickt mal hier. Janosch und\nich haben noch viele andere Videos"
+    } ]
+  }, {
+    "tStartMs": 732400,
+    "dDurationMs": 9640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aufgenommen. Z.B. eins, wo wir noch mehr\ntypisch deutsche Produkte für euch"
+    } ]
+  }, {
+    "tStartMs": 738800,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "testen. Guckt mal hier. Tschüss.\nCiao."
+    } ]
+  }, {
+    "tStartMs": 743360,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Magst du generell gerne Brezeln?\nJa. Und",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 749280,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah! Dir ist Essen aus dem Mund gefallen.\nDas passiert beim Essen manchmal.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 756160,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Besonders, wenn man da [gelächter] dabei\nredet."
+    } ]
+  } ]
+}

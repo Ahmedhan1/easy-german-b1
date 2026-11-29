@@ -1,0 +1,357 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 400,
+    "dDurationMs": 11040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo, heute drehen wir eine neue Folge\nsuper easy German. Wir sind in einer"
+    } ]
+  }, {
+    "tStartMs": 7600,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schule in Tschechien. Eli, wo sind wir?\nIn Prostejov."
+    } ]
+  }, {
+    "tStartMs": 12920,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wie heißt die Schule?\nCMG.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 16040,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und wie heißt eure Lehrerin?\nLehrerin Malickova.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 19680,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Frau Malickova hat uns hierhin\neingeladen. Heute ist unser Thema das",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 25320,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Perfekt."
+    } ]
+  }, {
+    "tStartMs": 29160,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Da kommt schon die Polizei.\nHeute erklären wir, wie man im Deutschen"
+    } ]
+  }, {
+    "tStartMs": 34280,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Perfekt bildet.\nFrau Deutschlehrerin, wie macht man das"
+    } ]
+  }, {
+    "tStartMs": 39560,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Perfekt?\nAlso, wir konjugieren Hilfsverb haben"
+    } ]
+  }, {
+    "tStartMs": 44120,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder sein und dazu bilden wir Partizip\nzwei und Partizip zwei muss am Ende des"
+    } ]
+  }, {
+    "tStartMs": 50280,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Satzes stehen.\nDas sind schon die wichtigsten Regeln."
+    } ]
+  }, {
+    "tStartMs": 55240,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zum Beispiel, laufen\nist gelaufen. Ich laufe, ich bin"
+    } ]
+  }, {
+    "tStartMs": 62480,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gelaufen.\nOder trinken"
+    } ]
+  }, {
+    "tStartMs": 66800,
+    "dDurationMs": 8920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat getrunken. Ich trinke, ich habe\ngetrunken. Jetzt gucken wir uns das in"
+    } ]
+  }, {
+    "tStartMs": 73800,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Klasse an.\nVictoria schläft im Unterricht."
+    } ]
+  }, {
+    "tStartMs": 78840,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Victoria, schläfst du wohl im\nUnterricht?"
+    } ]
+  }, {
+    "tStartMs": 82640,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Victoria hat im Unterricht geschlafen.\nIch trinke Wasser.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 90720,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Klara hat Wasser getrunken.\nKarolina, was machst du?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 96720,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich male ein Bild.\nHm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 102440,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Fertig.\nKarolina hat ein Bild gemalt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 108040,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Philipp, was machst du?\nIch lerne Deutsch."
+    } ]
+  }, {
+    "tStartMs": 112240,
+    "dDurationMs": 2200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hm.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 116040,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Philipp, was hast du gemacht?\nIch habe nichts gelernt."
+    } ]
+  }, {
+    "tStartMs": 120400,
+    "dDurationMs": 10640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Philipp hat Deutsch im Buch gelernt,\naber er hat dabei nichts gelernt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 127680,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich ziehe die Strickjacke an.\nTheresa hat die Strickjacke angezogen.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 138480,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eliska läuft in der Klasse herum."
+    } ]
+  }, {
+    "tStartMs": 143520,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eliska ist in der Klasse herumgelaufen."
+    } ]
+  }, {
+    "tStartMs": 151440,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, die Lehrerin kommt in die Klasse."
+    } ]
+  }, {
+    "tStartMs": 158080,
+    "dDurationMs": 9920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Lehrerin ist in die Klasse gekommen.\nPlötzlich sind alle aufgestanden"
+    } ]
+  }, {
+    "tStartMs": 164880,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und es ist ruhig."
+    } ]
+  }, {
+    "tStartMs": 168400,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Julia, kannst du bitte das Fenster\naufmachen?",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 172480,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Julia steht auf und macht das Fenster\nauf.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 176360,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Julia ist aufgestanden und hat das\nFenster aufgemacht."
+    } ]
+  }, {
+    "tStartMs": 181800,
+    "dDurationMs": 3320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich wische die Tafel.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 190600,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Anita hat die Tafel gewischt.\nIch lege das Handy auf den Tisch.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 197440,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Carolina hat das Handy auf den Tisch\ngelegt.",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 201640,
+    "dDurationMs": 5599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Eliska geht nach Hause.\nTschüss."
+    } ]
+  }, {
+    "tStartMs": 205480,
+    "dDurationMs": 8120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tschüss.\nEliska ist nach Hause gegangen."
+    } ]
+  }, {
+    "tStartMs": 211640,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Gruppe\nDie Gruppe spielt die Bottle Flip"
+    } ]
+  }, {
+    "tStartMs": 215800,
+    "dDurationMs": 7960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Challenge.\nOh!"
+    } ]
+  }, {
+    "tStartMs": 220400,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sie hat die Flasche geworfen. Die\nFlasche ist stehend auf dem Tisch"
+    } ]
+  }, {
+    "tStartMs": 226400,
+    "dDurationMs": 10200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gelandet.\nDas war Super Easy German aus dem CMG"
+    } ]
+  }, {
+    "tStartMs": 233720,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gymnasium in Prostějov.\nDanke für eure Einladung."
+    } ]
+  }, {
+    "tStartMs": 239400,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Tschüss."
+    } ]
+  } ]
+}

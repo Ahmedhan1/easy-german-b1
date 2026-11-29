@@ -1,0 +1,787 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 299,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo leute wenn ihr schon ein bisschen\nDeutsch könnt dann kennt ihr bestimmt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 5339,
+    "dDurationMs": 9661,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schon die Fälle im deutschen nämlich\nNominativ Genitiv Dativ und Akkusativ",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 12380,
+    "dDurationMs": 7540,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr wisst vielleicht auch schon dass die\nObjekte eines Verbs immer in einem",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 17460,
+    "dDurationMs": 9300,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bestimmten Fall stehen müssen das hängt\nvom Verb ab ihr müsst euch also beim",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 23580,
+    "dDurationMs": 11120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vokabeln",
+      "acAsrConf": 213
+    }, {
+      "utf8": " lernen",
+      "acAsrConf": 220
+    }, {
+      "utf8": " direkt merken welchen\nFall oder welche Fälle ein Verb braucht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 29939,
+    "dDurationMs": 12120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bzw",
+      "acAsrConf": 233
+    }, {
+      "utf8": " fordert",
+      "acAsrConf": 229
+    }, {
+      "utf8": " wir",
+      "acAsrConf": 233
+    }, {
+      "utf8": " zeigen",
+      "acAsrConf": 231
+    }, {
+      "utf8": " euch heute mal 15\nwichtige Verben mit Dativ für Anfänger",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 38100,
+    "dDurationMs": 7500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also in den Levels A1 und A2 damit ihr\neuch diese besser merken könnt los",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 44100,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht's",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nschmecken",
+      "acAsrConf": 224
+    } ]
+  }, {
+    "tStartMs": 50460,
+    "dDurationMs": 11520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eh",
+      "acAsrConf": 203
+    }, {
+      "utf8": " die",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Suppe",
+      "acAsrConf": 221
+    }, {
+      "utf8": " schmeckt",
+      "acAsrConf": 213
+    }, {
+      "utf8": " mir gar nicht das\nBrot schmeckt",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dem",
+      "acAsrConf": 230
+    }, {
+      "utf8": " Kind",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 57300,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schmeckt dir das Brot nicht glauben",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 63059,
+    "dDurationMs": 9001,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja",
+      "acAsrConf": 233
+    }, {
+      "utf8": " care ich",
+      "acAsrConf": 193
+    }, {
+      "utf8": " glaube",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dir",
+      "acAsrConf": 224
+    }, {
+      "utf8": " das ich glaube\nder Frau",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 69420,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich glaube meinem Onkel die Geschichte",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nfolgen",
+      "acAsrConf": 232
+    } ]
+  }, {
+    "tStartMs": 78479,
+    "dDurationMs": 4041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich folge dem Hund",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 89360,
+    "dDurationMs": 4740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit",
+      "acAsrConf": 233
+    }, {
+      "utf8": " folgt",
+      "acAsrConf": 219
+    }, {
+      "utf8": " seinem Hund",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 100979,
+    "dDurationMs": 4820,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit",
+      "acAsrConf": 233
+    }, {
+      "utf8": " und",
+      "acAsrConf": 208
+    }, {
+      "utf8": " ich Folgen der",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Hündin",
+      "acAsrConf": 227
+    } ]
+  }, {
+    "tStartMs": 106650,
+    "dDurationMs": 11329,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\nhelfen ich helfe der Frau ich helfe",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 113159,
+    "dDurationMs": 10401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meiner Schwester ich helfe dem Kind\npassieren was ist dir denn passiert",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 126299,
+    "dDurationMs": 9481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das passiert ihm immer mir passiert das\naber auch manchmal",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 132080,
+    "dDurationMs": 10120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Grundstruktur ist bei Sätzen mit\nVerben mit Dativ oft dieselbe zuerst",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 139020,
+    "dDurationMs": 7859,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kommt das Substantiv dann das Verb und\ndann das Objekt im Dativ zum Beispiel",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 144900,
+    "dDurationMs": 8339,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Substantiv oder ein Pronomen\nmanchmal steht das Objekt im Dativ im",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 150480,
+    "dDurationMs": 10200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Satz auch ganz vorne wie ihr in diesem\nSatz gesehen habt mir passiert das auch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 156540,
+    "dDurationMs": 9419,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "manchmal die Artikel der Substantive und\ndie Pronomen müsst ihr natürlich immer",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 163019,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anpassen hier seht ihr zunächst eine\nTabelle mit dem bestimmten Artikel im",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 168660,
+    "dDurationMs": 13740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nominativ und Dativ\nder wir zu dem ich glaube dem Mann die",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 176819,
+    "dDurationMs": 14280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird zu der ich glaube der Frau das wird\nzu dem ich glaube dem Kind und hier seht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 187560,
+    "dDurationMs": 13140,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr die unbestimmten Artikel einer wird\nzu einem ich antworte",
+      "acAsrConf": 233
+    }, {
+      "utf8": " einem",
+      "acAsrConf": 199
+    }, {
+      "utf8": " Mann ein nee",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 196200,
+    "dDurationMs": 11940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wird zu ein",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Meer",
+      "acAsrConf": 229
+    }, {
+      "utf8": " ich antworte einer Frau\nein wird zu einnehmen ich antworte einem",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 204239,
+    "dDurationMs": 13981,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kind und hier seht ihr die Pronomen im\nDativ er wird zu ihm ich vertraue ihm",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 213200,
+    "dDurationMs": 11920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sie wird zu ihr ich vertraue ihr und es\nwir zu ihm ich vertraue ihm jetzt haben",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 222540,
+    "dDurationMs": 8040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir euch gerade unter anderem die\nArtikel gezeigt leider sind die Artikel",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 228180,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im deutschen richtig nervig zu lernen\naber wir brauchen sie in fast jedem Satz",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 233519,
+    "dDurationMs": 8940,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "um die Nomen richtig zu deklinieren\ndaher haben wir uns etwas Gutes überlegt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 239700,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in unserer App sieht länger findet ihr\nunter anderem den gender-trainer dieser",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 245400,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hilft euch die Artikel der wichtigsten\ndeutschen Nomen spielerisch und",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 249540,
+    "dDurationMs": 7500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "erfolgreich zu lernen und dabei lernt\nihr auch noch die wichtigsten Regeln",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 254159,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier können Sie Ihren kostenlos im",
+      "acAsrConf": 233
+    }, {
+      "utf8": "\nAppstore",
+      "acAsrConf": 211
+    }, {
+      "utf8": " oder Google Play Store",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 259079,
+    "dDurationMs": 7321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "herunterladen und",
+      "acAsrConf": 233
+    }, {
+      "utf8": " auch",
+      "acAsrConf": 190
+    }, {
+      "utf8": " kostenfrei nutzen\nwenn euch die App gut gefällt könnt ihr",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 264300,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weitere Inhalte mit einer Mitgliedschaft\nfreischalten probiert's mal aus hier",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 269220,
+    "dDurationMs": 8840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sind noch weitere Beispiele\ngeh hören mit gehört dir",
+      "acAsrConf": 233
+    }, {
+      "utf8": " dieser",
+      "acAsrConf": 193
+    } ]
+  }, {
+    "tStartMs": 275100,
+    "dDurationMs": 6740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hässliche",
+      "acAsrConf": 217
+    }, {
+      "utf8": " Brille mir gehört sie nicht\nwem gehört sie dann",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 283860,
+    "dDurationMs": 12080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gefallen das Video gefällt mir noch\nnicht so richtig dem Hund gefällt das",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 290759,
+    "dDurationMs": 5181,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Essen nicht ihm gefällt der Song nicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 300560,
+    "dDurationMs": 11579,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "raten ich rate ihr das Angebot\nanzunehmen ich rate dir zum kauf ich",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 308520,
+    "dDurationMs": 11720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rate der Mitarbeiterin zu der Stelle\nzuhören ich höre dir zu",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Mitch",
+      "acAsrConf": 218
+    }, {
+      "utf8": " hört mir",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 317880,
+    "dDurationMs": 2360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zu",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 323520,
+    "dDurationMs": 10560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Kind hört der Lehrerin zu fehlen mir\nfehlt heute Zeit",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 331620,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit mir fehlen noch Geschenke für\nWeihnachten und uns fehlt noch",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 336780,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Weihnachtsdekoration",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 343979,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "am Anfang habe ich euch schon den Tipp\ngegeben dass sie am besten die Verben",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 349199,
+    "dDurationMs": 7021,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "immer direkt mit dem Fall lernt so\nbrennt ihr euch die richtige",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 353780,
+    "dDurationMs": 9100,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verbfallkombination direkt ins\nGedächtnis ein die Bedeutung des Dates",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 359880,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist etwas abstrakt man kann aber sagen\ndass ein Objekt im Dativ allgemein für",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 366240,
+    "dDurationMs": 10080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jemanden oder etwas steht der die oder\ndas der Empfänger einer Sache ist der",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 372960,
+    "dDurationMs": 8579,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Empfänger bekommt sozusagen etwas von\neiner anderen Person das können Dinge",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 379139,
+    "dDurationMs": 6301,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und Gegenstände sein aber auch etwas\ngesprochen",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ist",
+      "acAsrConf": 204
+    } ]
+  }, {
+    "tStartMs": 383460,
+    "dDurationMs": 10920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "passen",
+      "acAsrConf": 214
+    }, {
+      "utf8": "\nach das passt dir zeitlich nicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 389580,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Bluse passt mir gut die Kappe passt\nmir nicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 396300,
+    "dDurationMs": 9980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "danke\nich danke der Nachbarin ich danke den",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 403500,
+    "dDurationMs": 2780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Zuschauern",
+      "acAsrConf": 208
+    } ]
+  }, {
+    "tStartMs": 406500,
+    "dDurationMs": 6900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oh",
+      "acAsrConf": 233
+    }, {
+      "utf8": " mit",
+      "acAsrConf": 209
+    }, {
+      "utf8": " ich danke dir\nvertrauen",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 414800,
+    "dDurationMs": 8500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich vertraue der ganzen Sache irgendwie\nnicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 419759,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich vertraue ihr nicht\nich vertraue der",
+      "acAsrConf": 233
+    }, {
+      "utf8": " Frau",
+      "acAsrConf": 202
+    }, {
+      "utf8": " nicht",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 426919,
+    "dDurationMs": 7701,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wehtun",
+      "acAsrConf": 208
+    }, {
+      "utf8": "\nmir tut die Schulter weh ihm tut der",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 433440,
+    "dDurationMs": 11060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kopf weh\n[Musik]",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 440039,
+    "dDurationMs": 4461,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr tut die Pfote weh",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 448160,
+    "dDurationMs": 11460,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Antworten ich antworte eine Mitglied ich\nantworte dem Team ja ich antworte dir",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 458580,
+    "dDurationMs": 6839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "später\nfassen wir zusammen es gibt viele Verben",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 463500,
+    "dDurationMs": 6539,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "im deutschen die mit dem Dativ stehen\nweil es für euch aber etwas schwierig",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 468000,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist zu erkennen mit welchem Fall ein\nVerb steht solltet ihr von Anfang an die",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 472979,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Verben zusammen mit dem Fall lernen so\nkönnte das Objekt also ein Substantiv",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 478380,
+    "dDurationMs": 8099,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder ein Pronomen so wie die Adjektive\ndirekt in den richtigen Fall setzen den",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 484319,
+    "dDurationMs": 8100,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dativ könnt ihr euch so merken dass es\noft darum geht dass jemand etwas bekommt",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 489080,
+    "dDurationMs": 7899,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir hoffen dass euch dieses Video etwas\nweitergeholfen hat und ihr den Dativ",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 495060,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt mit Sicherheit nutzen könnt wenn\nihr Deutsch sprecht hinterlasst uns",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 499139,
+    "dDurationMs": 7620,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einen Kommentar darüber freuen wir uns\nimmer",
+      "acAsrConf": 233
+    }, {
+      "utf8": " und",
+      "acAsrConf": 228
+    }, {
+      "utf8": " bis bald",
+      "acAsrConf": 233
+    } ]
+  }, {
+    "tStartMs": 503340,
+    "dDurationMs": 3419,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja",
+      "acAsrConf": 233
+    }, {
+      "utf8": " ja",
+      "acAsrConf": 185
+    } ]
+  } ]
+}

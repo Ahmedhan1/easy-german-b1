@@ -1,0 +1,1033 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "juJustifCode": 2
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 66,
+    "rcRows": 2,
+    "ccCols": 32
+  }, {
+    "apPoint": 4,
+    "ahHorPos": 50,
+    "avVerPos": 70,
+    "rcRows": 3,
+    "ccCols": 32
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 86,
+    "rcRows": 4,
+    "ccCols": 32
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 2910,
+    "segs": [ {
+      "utf8": "Hallo Leute! In unserem heutigen Video"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 2910,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "möchte ich mit euch darüber sprechen, wie man im Deutschen Sätze verneint."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 8430,
+    "dDurationMs": 4890,
+    "segs": [ {
+      "utf8": "Tatsächlich gibt es im Deutschen zwei Methoden, eine Aussage zu verneinen."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 13320,
+    "dDurationMs": 5220,
+    "segs": [ {
+      "utf8": "Man kann \"nicht\" benutzen und man kann \"kein\" benutzen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 18540,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "Und in diesem Video erklären wir euch, wann man was benutzt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 22890,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "und wie man diese Sätze formuliert. Los gehts!"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 26700,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "Der grundlegende Unterschied ist eigentlich einfach:"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 30510,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "\"Kein\" benutzt man immer dann, wenn man ein Nomen verneint,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 35550,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "und zwar ein Nomen mit einem unbestimmten Artikel oder keinem Artikel."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 40590,
+    "dDurationMs": 6060,
+    "segs": [ {
+      "utf8": "\"Nicht\" benutzt man in allen anderen Fällen. Hier seht ihr zwei Beispiele:"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 46650,
+    "dDurationMs": 4470,
+    "segs": [ {
+      "utf8": "Ich bin nicht dumm. Ich bin kein dummer Mensch."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 51120,
+    "dDurationMs": 6600,
+    "segs": [ {
+      "utf8": "Schauen wir uns den ersten Satz an. Janusz hat gesagt: \"Ich bin nicht dumm\"."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 57720,
+    "dDurationMs": 7500,
+    "segs": [ {
+      "utf8": "Ohne Verneinung heißt dieser Satz \"Ich bin dumm.\" In diesem Satz gibt es ein Verb und ein Adjektiv."
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 65220,
+    "dDurationMs": 7200,
+    "segs": [ {
+      "utf8": "Man benutzt daher zur Verneinung ein \"nicht\". Und dieses \"nicht\" stellt man hier direkt hinter"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 72420,
+    "dDurationMs": 3780,
+    "segs": [ {
+      "utf8": "das konjugierte Verb. Ich bin nicht dumm."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 76200,
+    "dDurationMs": 4290,
+    "segs": [ {
+      "utf8": "Ich bin nicht dumm. Ich bin kein dummer Mensch."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 80490,
+    "dDurationMs": 6120,
+    "segs": [ {
+      "utf8": "Schauen wir uns den zweiten Satz an. Ohne Verneinung heißt dieser Satz:"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 86610,
+    "dDurationMs": 6390,
+    "segs": [ {
+      "utf8": "\"Ich bin ein dummer Mensch\". In diesem Satz gibt es auch ein Verb,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 93000,
+    "dDurationMs": 6780,
+    "segs": [ {
+      "utf8": "auch ein Adjektiv. Aber es gibt auch ein Nomen und dieses Nomen hat einen unbestimmten Artikel."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 99780,
+    "dDurationMs": 3660,
+    "segs": [ {
+      "utf8": "\"Ein\" dummer Mensch. Und deshalb benutzt"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 103440,
+    "dDurationMs": 4500,
+    "segs": [ {
+      "utf8": "man hier \"kein\" zur Verneinung. Ich bin \"kein\" dummer Mensch."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 107940,
+    "dDurationMs": 4710,
+    "segs": [ {
+      "utf8": "Theoretisch könnte man auch sagen: \"Ich bin nicht ein dummer Mensch.\""
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 112650,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "Das könnte man zum Beispiel sagen, wenn man speziell das Verb betonen will,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 117690,
+    "dDurationMs": 4020,
+    "segs": [ {
+      "utf8": "zum Beispiel als Antwort. Jemand hat gesagt: \"Du bist ein dummer Mensch\""
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 121710,
+    "dDurationMs": 5820,
+    "segs": [ {
+      "utf8": "und ich sage: \"Ich bin nicht ein dummer Mensch\" Aber eigentlich ist sowas extrem ungewöhnlich"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 127530,
+    "dDurationMs": 3750,
+    "segs": [ {
+      "utf8": "und es klingt auch komisch im Deutschen. Deshalb merkt euch unbedingt:"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 131280,
+    "dDurationMs": 3280,
+    "segs": [ {
+      "utf8": "Immer wenn es ein Nomen gibt mit einem unbestimmten Artikel,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 134560,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "benutzt man \"kein\". Hier gibt es noch ein paar Beispielsätze:"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 138910,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "Also 'n Ausländer is klar, 'n Ausländer ist jemand, der kein Bürger"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 142720,
+    "dDurationMs": 2190,
+    "segs": [ {
+      "utf8": "der Bundesrepublik Deutschland is. Das is 'n Ausländer."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 144910,
+    "dDurationMs": 2220,
+    "segs": [ {
+      "utf8": "Und ich bin, auch wenn ich in England bin, bin ich der Ausländer."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 147130,
+    "dDurationMs": 2520,
+    "segs": [ {
+      "utf8": "Aber für mich ist das keine Beleidigung, sondern einfach nur 'ne Definierung"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 149650,
+    "dDurationMs": 3900,
+    "segs": [ {
+      "utf8": "von jemandem, der nicht von hier is sozusagen. Und davon hängt das ab, also ich mein',"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 153550,
+    "dDurationMs": 1920,
+    "segs": [ {
+      "utf8": "für mich is das klar. Ein Ausländer ist jemand der"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 155470,
+    "dDurationMs": 3870,
+    "segs": [ {
+      "utf8": "kein Deutscher ist, so einfach is das. Sind Sie der Meinung, dass ma..."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 159340,
+    "dDurationMs": 3360,
+    "segs": [ {
+      "utf8": "dass es in Deutschland auch so'n sozialen Druck gibt zu"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 162700,
+    "dDurationMs": 2730,
+    "segs": [ {
+      "utf8": "trinken mit den Freunden? Ja, gibts auf jeden"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 165430,
+    "dDurationMs": 3231,
+    "segs": [ {
+      "utf8": "Fall. Also das ist jetzt kein Druck, das ist einfach gesellschaftlich so verankert,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 168661,
+    "dDurationMs": 3639,
+    "segs": [ {
+      "utf8": "denk ich mal schon, ja bestimmt. Was ist, die die perfekte"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 172300,
+    "dDurationMs": 2940,
+    "segs": [ {
+      "utf8": "Menge am (an) Alkohol an einem Abend? Ähm, kein Alkohol."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 175240,
+    "dDurationMs": 4343,
+    "segs": [ {
+      "utf8": "Schauen wir uns den letzten Satz nochmal genauer an."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 179583,
+    "dDurationMs": 3337,
+    "segs": [ {
+      "utf8": "Janusz hat gefragt: \"Was ist die perfekte Menge Alkohol?\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 182920,
+    "dDurationMs": 5700,
+    "segs": [ {
+      "utf8": "und der Mann hat geantwortet: \"Kein Alkohol\" Im Englischen ist die Satzkonstruktion"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 188620,
+    "dDurationMs": 2610,
+    "segs": [ {
+      "utf8": "hier sehr ähnlich oder die Übersetzung"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 191230,
+    "dDurationMs": 7440,
+    "segs": [ {
+      "utf8": "sehr ähnlich. \"kein Alkohol\" = \"no alcohol\". Sobald wir jedoch einen vollständigen Satz haben,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 198670,
+    "dDurationMs": 4170,
+    "segs": [ {
+      "utf8": "sieht man den Unterschied im Englischen und Deutschen sehr deutlich."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 202840,
+    "dDurationMs": 3690,
+    "segs": [ {
+      "utf8": "Ich trinke nicht. Ich trinke keinen Alkohol."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 207460,
+    "dDurationMs": 4380,
+    "segs": [ {
+      "utf8": "Wenn ich im Englischen sage: \"I don't drink.\" dann würde ich auf Deutsch sagen,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 211840,
+    "dDurationMs": 3990,
+    "segs": [ {
+      "utf8": "\"Ich trinke nicht.\" Ich verneine das Verb."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 215830,
+    "dDurationMs": 3750,
+    "segs": [ {
+      "utf8": "Wenn ich im Englischen jedoch sage: \"I don't drink alcohol.\","
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 220150,
+    "dDurationMs": 4950,
+    "segs": [ {
+      "utf8": "es kommt also dieses Objekt hinzu, dann verändert sich im Deutschen die Satzstruktur."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 225100,
+    "dDurationMs": 4800,
+    "segs": [ {
+      "utf8": "Im Englischen sagt man immer noch: \"I don't drink alcohol.\" Im"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 229900,
+    "dDurationMs": 3780,
+    "segs": [ {
+      "utf8": "Deutschen sagt man jetzt: \"Ich trinke keinen Alkohol.\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 234790,
+    "dDurationMs": 4830,
+    "segs": [ {
+      "utf8": "Etwas anders ist es, wenn man über eine bestimmte Person"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 239620,
+    "dDurationMs": 5820,
+    "segs": [ {
+      "utf8": "oder ein bestimmtes Objekt spricht. Wenn ich sage: \"Ich trinke kein Bier\","
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 245440,
+    "dDurationMs": 7260,
+    "segs": [ {
+      "utf8": "dann heißt das allgemein: \"Ich trinke nie Bier.\" Wenn ich jedoch Bier trinke, aber dieses eine"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 252700,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "Bier nicht trinken möchte, dann sag ich im Deutschen:"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 256510,
+    "dDurationMs": 4020,
+    "segs": [ {
+      "utf8": "Ah, ich trinke dieses Bier nicht, es sieht komisch aus."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 260530,
+    "dDurationMs": 6820,
+    "segs": [ {
+      "utf8": "Hier sind noch zwei weitere Beispiele: Wer ist das? Ich kenne den Mann nicht."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 267350,
+    "dDurationMs": 4800,
+    "segs": [ {
+      "utf8": "Wessen Jacke ist das? Mir gehört diese Jacke nicht."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 272150,
+    "dDurationMs": 6330,
+    "segs": [ {
+      "utf8": "Wir können uns also merken: immer wenn wir ein unbestimmtes Nomen verneinen"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 278480,
+    "dDurationMs": 5220,
+    "segs": [ {
+      "utf8": "oder ein Nomen ohne Artikel verneinen, dann benutzen wir \"kein\"."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 283700,
+    "dDurationMs": 6060,
+    "segs": [ {
+      "utf8": "In allen anderen Fällen benutzen wir \"nicht\". Und dieses \"nicht\" und dessen Satzkonstruktion,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 289760,
+    "dDurationMs": 4650,
+    "segs": [ {
+      "utf8": "gucken wir uns jetzt genauer an. Wie sagt man das auf Deutsch? Also,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 294410,
+    "dDurationMs": 6060,
+    "segs": [ {
+      "utf8": "nein, ich bin nicht verkatert. Nein. Der Mann sagt: \"Nein, ich bin nicht verkatert!\""
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 300470,
+    "dDurationMs": 3900,
+    "segs": [ {
+      "utf8": "Hier sehen wir das \"nicht\" in einem regulären Hauptsatz."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 304370,
+    "dDurationMs": 4860,
+    "segs": [ {
+      "utf8": "\"Ich bin nicht verkatert.\" Das \"nicht\" steht also"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 309230,
+    "dDurationMs": 5010,
+    "segs": [ {
+      "utf8": "direkt hinter dem konjugierten Verb. Hier noch ein paar weitere Beispiele."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 314240,
+    "dDurationMs": 3420,
+    "segs": [ {
+      "utf8": "Ich trinke nicht. Ich kann nicht singen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 317660,
+    "dDurationMs": 5970,
+    "segs": [ {
+      "utf8": "Ich bin nicht verkatert. Als Nächstes schauen wir uns einen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 323630,
+    "dDurationMs": 4320,
+    "segs": [ {
+      "utf8": "Hauptsatz mit einem Objekt an. Aber würdest du auch sagen,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 327950,
+    "dDurationMs": 5850,
+    "segs": [ {
+      "utf8": "dass du Deutscher bist? Äh, Nein. Also nein, weil ich hab'"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 333800,
+    "dDurationMs": 3390,
+    "segs": [ {
+      "utf8": "hier meine Kindheit nich verbracht. Ich spreche die Sprache sehr gut,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 337190,
+    "dDurationMs": 4410,
+    "segs": [ {
+      "utf8": "aber nicht muttersprachlich, ja? Janusz sagt: \"Ich habe hier meine"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 341600,
+    "dDurationMs": 4950,
+    "segs": [ {
+      "utf8": "Kindheit nicht verbracht.\" Sobald es ein Objekt gibt,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 346550,
+    "dDurationMs": 6720,
+    "segs": [ {
+      "utf8": "ändert sich die Satzstellung manchmal leicht, dann steht das \"nicht\" meistens hinter dem Objekt."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 353270,
+    "dDurationMs": 8910,
+    "segs": [ {
+      "utf8": "\"Ich habe hier meine Kindheit nicht verbracht.\" Interessant wird es übrigens bei Adverben."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 362180,
+    "dDurationMs": 4410,
+    "segs": [ {
+      "utf8": "Wie ihr wisst, sind deutsche Satzstellungen manchmal flexibel und"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 366590,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "vor allem Adverben können an ganz unterschiedlichen Stellen im Satz stehen."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 370940,
+    "dDurationMs": 5430,
+    "segs": [ {
+      "utf8": "Und so kann auch das \"nicht\" vor oder nach einem Adverb stehen"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 376370,
+    "dDurationMs": 4020,
+    "segs": [ {
+      "utf8": "und manchmal ändert sich dadurch sogar die Satzaussage leicht,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 380390,
+    "dDurationMs": 3960,
+    "segs": [ {
+      "utf8": "wie in diesem Beispiel. Ich gehe heute nicht einkaufen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 384890,
+    "dDurationMs": 6510,
+    "segs": [ {
+      "utf8": "Ich gehe nicht heute einkaufen. Beide Sätze, die Janusz gesagt hat,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 391400,
+    "dDurationMs": 4550,
+    "segs": [ {
+      "utf8": "sind richtig grammatikalisch. Im ersten Satz sagt Janusz:"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 395950,
+    "dDurationMs": 1890,
+    "segs": [ {
+      "utf8": "\"Ich gehe heute nicht einkaufen\","
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 397840,
+    "dDurationMs": 4560,
+    "segs": [ {
+      "utf8": "das ist eine allgemeine Verneinung, er geht heute nicht einkaufen."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 402400,
+    "dDurationMs": 4200,
+    "segs": [ {
+      "utf8": "Vielleicht geht er morgen, aber das spielt hier überhaupt keine Rolle,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 406600,
+    "dDurationMs": 5100,
+    "segs": [ {
+      "utf8": "denn er verneint das \"einkaufen gehen\" an sich. Im zweiten Satz"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 411700,
+    "dDurationMs": 3930,
+    "segs": [ {
+      "utf8": "ist das leicht anders, dort sieht man das \"nicht\" vor dem \"heute\"."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 415630,
+    "dDurationMs": 4920,
+    "segs": [ {
+      "utf8": "\"ich gehe nicht heute einkaufen\". Damit betont man das \"heute\"."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 420550,
+    "dDurationMs": 4140,
+    "segs": [ {
+      "utf8": "Und wenn das \"nicht\" direkt vor dem Adverb steht, dann wird also"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 424690,
+    "dDurationMs": 7170,
+    "segs": [ {
+      "utf8": "dieses Adverb betont und speziell verneint. Janusz sagt damit, ich gehe nicht heute einkaufen,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 432490,
+    "dDurationMs": 2670,
+    "segs": [ {
+      "utf8": "aber ich gehe wahrscheinlich an einem anderen Tag einkaufen."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 435160,
+    "dDurationMs": 3630,
+    "segs": [ {
+      "utf8": "Das würde man zum Beispiel sagen, wenn man sagen möchte,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 438790,
+    "dDurationMs": 2820,
+    "segs": [ {
+      "utf8": "ich gehe morgen einkaufen. Ich gehe nicht heute"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 441610,
+    "dDurationMs": 6360,
+    "segs": [ {
+      "utf8": "einkaufen, ich gehe erst morgen. Als letztes schauen wir uns noch Nebensätze an,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 447970,
+    "dDurationMs": 6150,
+    "segs": [ {
+      "utf8": "hier ein Beispiel mit Janusz: Ich fühle mich gesund, weil ich nicht rauche."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 454120,
+    "dDurationMs": 5430,
+    "segs": [ {
+      "utf8": "Janusz sagt: \"Ich fühle mich gesund, weil ich nicht rauche.\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 459550,
+    "dDurationMs": 5220,
+    "segs": [ {
+      "utf8": "Wie ihr wahrscheinlich wisst, ist die Satzstellung in einem Nebensatz"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 464770,
+    "dDurationMs": 5640,
+    "segs": [ {
+      "utf8": "etwas anders als in einem Hauptsatz. In einem Nebensatz steht das konjugierte"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 470410,
+    "dDurationMs": 4830,
+    "segs": [ {
+      "utf8": "Verb immer am Ende des Satzes und das \"nicht\" steht meistens"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 475240,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "direkt vor dem konjugierten Verb. \"...,weil ich nicht rauche.\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 479920,
+    "dDurationMs": 8250,
+    "segs": [ {
+      "utf8": "Man kann die deutsche Staatsbürgerschaft bekommen. Dazu gibt es Tests, die gar nich' einfach sind."
+    } ],
+    "wpWinPosId": 3,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 488170,
+    "dDurationMs": 3030,
+    "segs": [ {
+      "utf8": "Ich hab mir das mal angekuckt. Die Fragen könnte ich nicht"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 491200,
+    "dDurationMs": 4410,
+    "segs": [ {
+      "utf8": "ohne weiteres beantworten. In diesem Beispiel gibt es sogar"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 495610,
+    "dDurationMs": 6390,
+    "segs": [ {
+      "utf8": "noch ein Adjektiv vor dem \"nicht\". \"...die gar nicht einfach sind.\""
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 502000,
+    "dDurationMs": 4260,
+    "segs": [ {
+      "utf8": "Die Frau beschreibt die Tests zur Einbürgerung in Deutschland"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 506260,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "und sie möchte sagen, dass dieser Test nicht einfach ist."
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 510610,
+    "dDurationMs": 4830,
+    "segs": [ {
+      "utf8": "Es wird also das Adjektiv betont und diesem Fall kann das \"nicht\""
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 515440,
+    "dDurationMs": 4470,
+    "segs": [ {
+      "utf8": "auch vor dem Adjektiv stehen. \"...die nicht einfach sind.\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 519910,
+    "dDurationMs": 7410,
+    "segs": [ {
+      "utf8": "Ja das war jetzt gar nicht so einfach. Wir haben tatsächlich noch nicht alle Fälle"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 527320,
+    "dDurationMs": 3210,
+    "segs": [ {
+      "utf8": "der deutschen Satzstellung erörtert, das ist vielleicht nochmal"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 530530,
+    "dDurationMs": 4290,
+    "segs": [ {
+      "utf8": "ein Thema für ein anderes Video, aber wir hoffen, ihr konntet schon mal verstehen,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 534820,
+    "dDurationMs": 5430,
+    "segs": [ {
+      "utf8": "wann man \"kein\" und wann man \"nicht\" benutzt. Und das solltet ihr jetzt auch"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 540250,
+    "dDurationMs": 2700,
+    "segs": [ {
+      "utf8": "unbedingt weiter üben und das könnt ihr auch zum"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 542950,
+    "dDurationMs": 4650,
+    "segs": [ {
+      "utf8": "Beispiel mit unseren interaktiven Übungen. Wie ihr vielleicht wisst, haben wir eine"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 547600,
+    "dDurationMs": 3000,
+    "segs": [ {
+      "utf8": "Mitgliedschaft bei \"Easy German\", ihr könnt ein Mitglied werden"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 550600,
+    "dDurationMs": 4500,
+    "segs": [ {
+      "utf8": "über Patreon und alle unsere Mitglieder bekommen jede Woche interaktive Übungen,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 555100,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "die meine Schwester Isi für euch vorbereitet. Und bei den Übungen,"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 559780,
+    "dDurationMs": 3420,
+    "segs": [ {
+      "utf8": "zu den Übungen, gibt es auch ein Forum wo man sich austauschen kann."
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 563200,
+    "dDurationMs": 3150,
+    "segs": [ {
+      "utf8": "Wenn ihr Lust habt \"kein\" und \"nicht\" weiter zu üben,"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 566350,
+    "dDurationMs": 3180,
+    "segs": [ {
+      "utf8": "dann werdet doch ein Mitglied, für nur einen Dollar pro Woche"
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 569530,
+    "dDurationMs": 3630,
+    "segs": [ {
+      "utf8": "seid ihr schon dabei und damit unterstützt ihr auch unsere Arbeit"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 573160,
+    "dDurationMs": 2940,
+    "segs": [ {
+      "utf8": "und damit helft ihr uns, dass wir mit \"Easy German\""
+    } ],
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 576100,
+    "dDurationMs": 3810,
+    "segs": [ {
+      "utf8": "immer weiter machen können. Vielen Dank für's Zusehen und bis bald!"
+    } ],
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  } ]
+}

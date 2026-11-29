@@ -1,0 +1,595 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 480,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo liebe Zuschauer von Easy German\nwir sind heute wieder in Berlin und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 4000,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heute fragen wir die Leute mal wo sie\nhingehen und wo sie herkommen los",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 13200,
+    "dDurationMs": 12239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    }, {
+      "utf8": "\ngeht's hi wo kommt ihr gerade her von",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 23080,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Schule wo geht ihr jetzt hin Kaffee\ntrinken ich komme gerade von indischem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 27480,
+    "dDurationMs": 12599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Essen vom Indis essen essen ja war gut\nja aus London aus London ja Nein letzte",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 36280,
+    "dDurationMs": 10240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mittwoche aus der Küche meiner\nFreundin und was habt ihr da gemacht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 43039,
+    "dDurationMs": 3481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mittag gegessen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 47879,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Entschuldigung ja aber wir machen ein\nDeutsch Lernprogramm Entschuldigung",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 52600,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wollen eigentlich nur wissen wo kommen\nsie gerade her von zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 55960,
+    "dDurationMs": 10880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hause aus die Richtung aus Stück vom\nFrühstück ach jetzt gerade um 3 sehr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 64239,
+    "dDurationMs": 7041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "cool schönes langes Frühstück so ist das\nLeben in Berlin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 68320,
+    "dDurationMs": 6439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ne heute ist das mal so wir machen einen\ndeutschsprachkurs und helfen Menschen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 72960,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "beim Deutsch lernen indem wir Menschen\nauf der Straße interviewen das ist",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 76200,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "überus ehrenwert aus der Schweiz jetzt\naus der Schweiz ah nein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 82360,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt nein wir waren in ein Kaffee wo\nkommst Du gerade her ich f beim",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 88479,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Einkaufen ich ich wohne hier in der\nNummer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 92000,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und wo gehen Sie jetzt hin\nEinkauf und was hast du einkauft eine",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 96479,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dartscheibe und was zu essen und dann\ngibt's gleich eine Dart Party mit mir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 101600,
+    "dDurationMs": 9600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "alleine ja also abwechseln Essen Dart\nspielen was man halt so macht wenn man",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 107479,
+    "dDurationMs": 9521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Urlaub hat wir kommen aus Hannover und\ngehen jetzt hier rein also ihr kommt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 114680,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt gerade aus Hannover und wie seid\nihr wie seid ihr nach Berlin gekommen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 118920,
+    "dDurationMs": 10839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit dem Auto wir gekommen a Spanien aus\nSpanien ja und jetzt gerade was habt ihr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 125640,
+    "dDurationMs": 10520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gemacht bis jetzt geschlafen können Sie\nuns mal kurz die Frage beantworten auf",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 131640,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schwitzerditch wo kommen sie gerade her\njaflerland das ist ganz nach an der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 138680,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schwezer grrenze und wir gehen sie\ngerade hin also wir suchen irgendwie so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 143560,
+    "dDurationMs": 7480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Spielzeug Laden ah da vorne gibt es\nein ich habe gerade einen gesehen ja",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 148599,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wunderbar und wo gehen Sie jetzt hin zu\nHause okay nach Hause können Sie auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 153840,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schwizerdeutsch nein weil ich komme aus\nder italienische Schweiz ah schade wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 158120,
+    "dDurationMs": 6759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "machen nämlich einen deutschsprachkurs\nund uns schreiben ganz viele Menschen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 161800,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sie würden gerne schwizerdeutsch lernen\ndas glaube ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 166640,
+    "dDurationMs": 11560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nicht und wo geht ihr jetzt hin\njetzt zu ein Banktermin es ist gan ganz",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 174920,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "langweilig und wo geht ihr jetzt hin ins\nKino ihr habt aber schönen Tag ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 181200,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "freien\nTag ich arbeite immer noch in der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 184760,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schweiz ja in der deutsche Schweiz aber\nich äh ich spreche auf auch Deutsch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 191159,
+    "dDurationMs": 6601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "normales Deutsch normales Deutsch\nversteht einen da jeder ja ja ja ja oder",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 196200,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ich kann schützerdisch reden wenn ich\nbesoffen bin dann das funktioniert und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 199920,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wo gehst du jetzt hin ich habe Geige\nGeige genau wie lange spielst du schon",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 204200,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Geige seit ich fünf bin wow dann bist du\nwahrscheinlich schon ein eine na ja",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 210319,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geigenwiteoseln hält sich in Grenzen\nhast du auch Auftritte ja aber vor allem",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 215120,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mit der Schule Halt und wo gehen Sie\njetzt hin das wissen wir noch nicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 219159,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einfach ein bisschen bummeln bisschen\nbummeln und auf de Spielplatz vielleicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 223040,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "noch genau wir gehen hier vorne zu dem\nFotoladen um",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 230120,
+    "dDurationMs": 9679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein Foto abzuholen okay ein Abzug ein\nAbzug einen großen Abzug einen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 236840,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "aufgezogenen großen Abzug und was machen\nsie heute noch eigentlich gar nicht bei",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 243159,
+    "dDurationMs": 6920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dem Wetter bin ich nicht so viel\nunterwegs ja und wo gehst du jetzt hin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 247280,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nach Hause und Essen sehr cool viel Spaß\ndabei ja euch auch noch viel Spaß was",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 251920,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "macht ihr sonst studieren studieren was\nSchauspiel WoW und du ich auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 257680,
+    "dDurationMs": 12920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schauspiel zwei angehende Schauspieler\nund warum wollt ihr nach Berlin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 263560,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "m ja weil wir Deutschland mögen und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 270919,
+    "dDurationMs": 10041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ja wir mögen Berlin es ist ein coole\nStadt es gibt viel zu tun London ist zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 278680,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "TEU so und heute haben wir etwas\nBesonderes für euch denn viele von euch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 282720,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sagen immer dass wir viel zu schnell\nreden und deswegen haben wir heute",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 286759,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Menschen gefragt auf der Straße dass sie\ndas was sie gerade gesagt haben noch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 290520,
+    "dDurationMs": 9440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einmal wiederholen und zwar langsam das\nseht ihr jetzt okay wo kommt ihr gerade",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 295120,
+    "dDurationMs": 10079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "her von der Schule und wo geht ihr hin\nwir gehen dann zum Kaffee und wie seid",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 302960,
+    "dDurationMs": 9799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ihr gefahren mit der\nU-Bahn wo kommt ihr gerade",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 309039,
+    "dDurationMs": 9201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "her aus der Küche von meiner\nFreundin und was habt ihr da",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 315919,
+    "dDurationMs": 14161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gemacht Mittag\ngegessen und und wo geht ihr jetzt hin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 322880,
+    "dDurationMs": 10680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ins Kino super wo kommen sie gerade her\naus meiner Wohnung ich wohne hier",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 331880,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pappelale\n8 zwei Häuser weiter und wo gehen sie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 337759,
+    "dDurationMs": 11201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hin\neinkaufen wo geht ihr gerade",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 343960,
+    "dDurationMs": 10959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hin wir wir gehen einen Abzug abholen\nbeim Fotoladen ja beim Fotoladen und wo",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 353680,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kommt ihr\nher von einem ausgedehnten",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 358080,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Frühstück ja liebe easy German Fans das\nwar unsere kurze Episode für heute und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 362440,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jetzt haben wir noch eine Übung für euch\nund zwar schreibt ihr uns doch mal in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 366280,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "die Kommentare wohin ihr jetzt geht\nwohin gehst du jetzt und wir werden euch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 371599,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann helfen und euer Deutsch auch\nkorrigieren wenn ihr möchtet viel Spaß",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 375240,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bis zum nächsten Mal und vergesst nicht\nunseren Channel zu abonnieren dann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 379000,
+    "dDurationMs": 3800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "freuen wir uns ciao",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 383670,
+    "dDurationMs": 16870,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Musik]"
+    } ]
+  } ]
+}

@@ -1,0 +1,1580 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 0,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  }, {
+    "apPoint": 7,
+    "ahHorPos": 50,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 2,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 680,
+    "dDurationMs": 7599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch hat ein neues Fahrrad. Er fährt\n[musik] zum Supermarkt.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 8519,
+    "dDurationMs": 7000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh nein.\nAu.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 13320,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch, ist alles okay?\nNein, es ist nichts okay. Ich bin",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 17920,
+    "dDurationMs": 6279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "verletzt.\nKannst du dich hinsetzen?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 22240,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh Gott, der Arm tut mir weh.\nKomm, Janusch, wir bringen dich ins",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 26640,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Krankenhaus.\nOkay, schnell.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 31440,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    }, {
+      "utf8": "\nJanusch geht jetzt in die Notaufnahme.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 36040,
+    "dDurationMs": 7839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In diesem Video zeigen wir euch, was\npassiert, wenn man in Deutschland ins",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 41079,
+    "dDurationMs": 9320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Krankenhaus geht. Wir zeigen euch die\nwichtigsten Vokabeln und später sprechen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 47520,
+    "dDurationMs": 9039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir mit einer Ärztin und beantworten für\neuch die wichtigsten Fragen. Los geht's.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 61079,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Au!",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 73439,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh, guten Tag.\nGuten Tag.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 76680,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ähm, ich glaube, ich habe äh mir einen\nArm gebrochen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 80400,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist denn passiert?\nÄh, ich bin vom Fahrrad gefahren.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 85280,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ist Ihnen das auf dem Weg zur Arbeit\npassiert oder wo?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 89560,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich war auf dem Weg zum Einkaufen.\nOkay. Haben Sie denn mal eine",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 93720,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Krankenkassenkarte für mich?\nJa,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 99280,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hier bitte.\nDanke schön. Dann würde ich Sie einmal",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 102880,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bitten, dort hinten Platz zu nehmen. Ich\nkomme dann gleich zu Ihnen, dann messen",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 106640,
+    "dDurationMs": 3640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wir Blutdruck und dann schauen wir\nweiter.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 109280,
+    "dDurationMs": 3320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Super. Danke.\nBis gleich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 110840,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bis gleich.\nJanusch sitzt jetzt im Wartebereich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 116600,
+    "dDurationMs": 8799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Manchmal muss man in einer Notaufnahme\nwarten, je nachdem wie viel andere",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 122320,
+    "dDurationMs": 8639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Menschen da sind und wie dringend es\nist. Janisch Situation ist schmerzhaft,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 129640,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auah,\naber nicht lebensbedrohlich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 133560,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deshalb muss er jetzt ein bisschen\nwarten, bis er ins Behandlungszimmer",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 138720,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gerufen wird.\nHerr Hamerski.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 141879,
+    "dDurationMs": 6681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nWas machen die Schmerzen?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 146160,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Es tut richtig weh.\nAm Arm.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 149319,
+    "dDurationMs": 5241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Yeah.\nDann bekommen Sie gleich von mir ein",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 151800,
+    "dDurationMs": 7079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Schmerzmedikament. Aber vorher würde ich\neinmal den Blutdruck messen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 156440,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nUnd wenn wir beide hier fertig sind,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 161200,
+    "dDurationMs": 7959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dann kommt Frau Doktor und schaut\neinmal, was mit dem Arm los ist.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 165879,
+    "dDurationMs": 3280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Sehr gut.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 170440,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nicht erschrecken, es wird einmal eng am\nArm.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 173720,
+    "dDurationMs": 3239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kenne ich.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 178680,
+    "dDurationMs": 8919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Super. Ihr Blutdruck ist 130,\ngenau wie er sein soll.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 184200,
+    "dDurationMs": 3399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Toll. Danke.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 187920,
+    "dDurationMs": 8319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Dann hole ich jetzt ihr\nSchmerzmedikament und schick Frau Doktor",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 190959,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rein. Ja, bis gleich. Sehr gut. Danke.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 196799,
+    "dDurationMs": 3641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo.\nHallo.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 198720,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hallo. Sie sind Herr Hamerski.\nJa.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 200840,
+    "dDurationMs": 5119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Guten Tag. Hallo Müer. Mein Name. Ich\nbin die Ärztin",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 203840,
+    "dDurationMs": 5399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in der Rettungsstelle.\nIch würde Sie gleich einmal gerne",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 207680,
+    "dDurationMs": 6279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "untersuchen.\nVorher erzählen Sie mir doch bitte noch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 211080,
+    "dDurationMs": 6840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal, was passiert ist. Ja, ich bin mit\nmeinem Fahrrad losgefahren. Ich wollte",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 216120,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "einkaufen fahren\nund ich bin an so eine komische Stelle",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 219959,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gekommen mit ihm vor der Rad und bin\nausgerutscht und bin ganz heftig zum",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 225280,
+    "dDurationMs": 2879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Boden gefahren.\nA okay.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 227519,
+    "dDurationMs": 4440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nOkay. Kann ich mir vorstellen, dass das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 230080,
+    "dDurationMs": 2999,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weh tut. Ich würde einmal den Arm\nnehmen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 232560,
+    "dDurationMs": 3720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nOkay,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 233959,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das tut weh. Okay.\nWenn ich hier drücke.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 238040,
+    "dDurationMs": 2119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh ja.\nUnd hier.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 239480,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Au.\nOkay. Entschuldigung. Alles klar. Hier",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 242840,
+    "dDurationMs": 4599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geht's. Ja.\nOkay. Wenn ich hier streiche, spüren Sie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 246640,
+    "dDurationMs": 2599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das?\nJa. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 247879,
+    "dDurationMs": 2681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hier auch.\nJa.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 249720,
+    "dDurationMs": 3400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hier auch.\nKein Problem. Ja.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 251480,
+    "dDurationMs": 3440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Dann drücken Sie mal kräftig meine\nHand.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 253799,
+    "dDurationMs": 3321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ah, das tut\nda oben.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 256160,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay,\ngut. Danke. Ich spür einmal noch mal.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 261239,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Alles klar. Haben Sie irgendwelche\nAllergien?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 265919,
+    "dDurationMs": 5961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein, eigentlich nicht.\nAuch keine Allergien gegen Medikamente?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 271320,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Nein.\nOkay. Nehmen Sie Medikamente regelmäßig",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 274720,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ein?\nNein, gar keine.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 276600,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Alles klar.\nOkay. Ich würde sie zum Röntgen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 281120,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "schicken, ja, dass wir ein Rönbild vom\nArm machen,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 284639,
+    "dDurationMs": 4601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "weil es leider gut sein kann, dass ihr\nArm gebrochen ist.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 287680,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, das habe ich mir sogar schon\ngedacht. Ja.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 289919,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay. Das heißt, ich schicke sie zum\nRöntgen. Jemand holt sie ab. Sie müssen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 295280,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nichts machen. Ja. Äh und dann\nbesprechen wir nach dem Röngenbild, wie",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 299440,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "es weitergeht.\nAh, danke sehr.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 301759,
+    "dDurationMs": 3361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, bis dahin erstmal.\nBis dahin. Ja,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 304080,
+    "dDurationMs": 2720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gut. Bis dann. Tschüss.\nVielen Dank.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 305720,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gerne. Tschüss.\nTschüss.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 311280,
+    "dDurationMs": 9880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Während Janusch behandelt wird,\nwiederhole ich die Vokabeln von heute.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 317639,
+    "dDurationMs": 3521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Die Notaufnahme,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 322759,
+    "dDurationMs": 7560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das Krankenhaus.\nKrankenhaus",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 327800,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und\ndas Medikament,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 332479,
+    "dDurationMs": 7641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das geht ganz einfach mit der Seedlang\nApp, unsere Partnerapp. die hat alle",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 338280,
+    "dDurationMs": 7080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vokabelen, die ihr zum Deutsch lernen\nbraucht, als Video aufgenommen. Ihr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 342919,
+    "dDurationMs": 9361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "könnt die regelmäßig wiederholen und\ndabei all eure Sinne benutzen. Hören,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 349120,
+    "dDurationMs": 9440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sprechen, schreiben. Das ist wichtig,\ndamit ihr euch an die Vokabeln erinnert.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 355360,
+    "dDurationMs": 8559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Jetzt z.B. wiederhole ich die Vokabeln\nund ich spreche selbst die Übersetzung",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 362240,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und kann direkt prüfen, ob die\nÜbersetzung stimmt. Siedline gibt es im",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 366479,
+    "dDurationMs": 6521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Google Play Store und im App Store von\nApple und das Tolle ist, diese",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 370319,
+    "dDurationMs": 7361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Basisfunktionen, die Vokabeln lernen und\nwiederholen, sind sogar komplett",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 375039,
+    "dDurationMs": 3880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kostenlos.\nHallo,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 378360,
+    "dDurationMs": 4279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hallo.\nHallo, Herr Herr Merski,",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 382720,
+    "dDurationMs": 4599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nehmen Sie Platz, bitte.\nJa.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 387680,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay,\nso. Sie waren beim Rönken gewesen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 391560,
+    "dDurationMs": 8280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Super. Okay, dann würde ich sagen, wir\nschauen uns das Röntgenbild mal an. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 398800,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh,\noha. Das sieht nach einem ordentlichen",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 402280,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Bruch aus, Herr Hamerski.\nJa,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 405599,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das heißt, wir müssen jetzt einen\nVerband anlegen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 409960,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nJa.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 411720,
+    "dDurationMs": 5960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und dann würde ich noch ihre Wunde\nsäubern, noch mal ein Pflaster drauf",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 416440,
+    "dDurationMs": 6039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kleben\nund dann bekommen sie den Verband. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 421639,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay.\nIch würde einmal rausgehen und das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 423919,
+    "dDurationMs": 6361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Material holen. Ja.\nUnd dann würden sie noch Schmerzmittel",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 429000,
+    "dDurationMs": 4919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mitbekommen.\nJa.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 431160,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Und das wäre erstmal der Plan.\nOkay.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 434680,
+    "dDurationMs": 3720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja.\nGut, dann bis gleich. Ich komme gleich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 437919,
+    "dDurationMs": 4041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wieder. Ja,\nbis gleich. Ja.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 442130,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 449720,
+    "dDurationMs": 2290,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gut. [musik]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 456540,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]",
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 461780,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 467675,
+    "dDurationMs": 2020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[musik]"
+    } ]
+  }, {
+    "tStartMs": 473599,
+    "dDurationMs": 7241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Rieke, Janusch hat seinen Auftritt heute\nsehr gut gespielt, aber du bist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 479000,
+    "dDurationMs": 4919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eigentlich eine echte Ärztin. und\narbeitest hier im Krankenhaus.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 482720,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ganz genau.\nUnd das ist eine super Gelegenheit. Ich",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 486159,
+    "dDurationMs": 7361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "möchte dir ein paar Fragen stellen, die\neuch interessieren könnten. Fangen wir",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 490360,
+    "dDurationMs": 8360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "mal an. Ich bin krank in Deutschland.\nWas mache ich da erstmal grundsätzlich?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 495639,
+    "dDurationMs": 10041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wo gehe ich hin? Die erste Anlaufstelle\nist immer oder sind immer die Hausärzte,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 502240,
+    "dDurationMs": 7880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das heißt ambulante Praxen äh mit\nMedizinern, die äh Hausärzte sind. Das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 508280,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "heißt, sich um ähm die\nallgemeinmedizinischen Probleme und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 512120,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Beschwerden kümmern.\nDas heißt, jeder Mensch in Deutschland",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 516039,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat einen Hausarzt.\nDas ist mit Sicherheit nicht so. Es",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 520200,
+    "dDurationMs": 6759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "macht aber Sinn, einen Hausarzt zu haben\noder sich einen Hausarzt oder Hausärztin",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 524519,
+    "dDurationMs": 4681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zu suchen, wo man immer hingehen kann,\nwenn man gesundheitliche Beschwerden",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 528560,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hat.\nOkay. Was ist jetzt im Notfall? Wann",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 532480,
+    "dDurationMs": 8039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "soll ich ins Krankenhaus kommen? Und was\nist überhaupt ein Notfall?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 536959,
+    "dDurationMs": 6681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also Krankenhaus bzw. die Notaufnahme\nist immer dann die richtige",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 542320,
+    "dDurationMs": 6360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Anlaufstelle, wenn es um\nlebensbedrohliche Notfälle oder",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 545880,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lebensbedrohliche Situationen geht. Das\nheißt, z.B.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 550800,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Atemnot, ähm Bewusstseinsstörungen\noder auch Brustschmerzen. Das wären so",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 557360,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "klassische Beispiele,\nwo man sich dann in die Rettungsstelle",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 560920,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder zur Notaufnahme begeben kann.\nJanuschfall war jetzt nicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 565399,
+    "dDurationMs": 8041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lebensbedrohlich, aber er ist trotzdem\nbei euch in die Rettungsstelle gekommen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 570000,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Warum? Tatsächlich ist das oft so, dass\ngerade Unfälle ins Krankenhaus gebracht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 575600,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "werden, weil die Versorgung dort einfach\ngewährleistet ist bei schweren",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 579519,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Verkehrsunfällen z.B.,\nAber auch bei Wegeunfällen auf dem Weg",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 584200,
+    "dDurationMs": 8759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zur Arbeit ist es in der Regel so, dass\ndie vorgestellt werden, weil ein",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 588360,
+    "dDurationMs": 8680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bestimmter Arzt, der sogenannte DAZ,\ndie Patienten dann noch mal sehen muss.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 595600,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vielleicht ist das jetzt aber auch ein\nbisschen zu detailliert. [gelächter]",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 599640,
+    "dDurationMs": 6199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Also, wir können festhalten, bei\nnormalen Beschwerden gehe ich immer zum",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 603519,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Hausarzt, wenn es lebensbedrohlich ist,\nins Krankenhaus und bei Unfällen, wo ich",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 608640,
+    "dDurationMs": 5720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vielleicht Rönken und weitere Dienste\nbrauche, auch ins Krankenhaus.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 612600,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Genau. Es gibt aber auch ambulante\nChirurgen, die auch Unfälle behandeln.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 616839,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, das ist auch eine Anlaufstelle. Also\ngenau wie andere Facharztpraxen auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 621920,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gibt es auch ambulante Chirurgen,\ndie dann Anlaufstelle wären.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 626800,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Janusch hatte jetzt heute einen Unfall\nund ist einfach reingegangen. Er hat",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 630600,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "seine Krankenkassenkarte bezahlt. Viele\nLeute von euch, die vielleicht neu in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 635639,
+    "dDurationMs": 5801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Deutschland sind, haben vielleicht auch\nAngst vor den Kosten. Wer bezahlt das",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 640320,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "denn eigentlich, wenn ich ins\nKrankenhaus gehe?",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 643120,
+    "dDurationMs": 7640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "In der Regel ist es bei uns ja so, dass\njeder krankenversichert ist. Das ist",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 647440,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Pflicht. Ähm und darüber äh läuft dann\nso die Kostenabwicklung auch.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 653120,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das heißt, ich muss nicht selber erstmal\nzahlen.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 655880,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Wenn ich eine Krankenversicherung habe,\nmuss ich nicht selber zahlen. Also, das",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 659079,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ist nicht so. Auch wenn Leute oder\nMenschen keine Krankenversicherung",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 663800,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben, aber einen lebensbedrohlichen\nNotfall haben, werden auch die behandelt",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 667800,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "und fallen dann unter die\nNotfallversorgung und müssen dann auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 671680,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "das nicht selber zahlen. Und da wird\ndann alles behandelt, was unter der",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 675680,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Notfallversorgung notwendig ist. Ja, und\nokay, so ist das.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 680160,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das ist gut zu wissen. Also, wenn ihr in\nDeutschland einen Unfall habt und es",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 684079,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dringend ist, ihr dürft den Notruf\nwählen und das kostet euch auch nichts.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 688680,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gleichzeitig gibt es auch das Phänomen,\ndass Leute zu schnell oder zu oft den",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 692920,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Notruf wählen. Das habt ihr auch hier im\nKrankenhaus.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 695959,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ja, das gibt es auch. Äh, das ist gar\nnicht so selten und deswegen umso",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 700639,
+    "dDurationMs": 7481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wichtiger zu wissen, wann gehe ich zum\nHausarzt, wann gehe ich ins Krankenhaus",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 705399,
+    "dDurationMs": 10641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oder wähle den Notruf. Äh und manchmal\nist es gut, eine Zwischenstelle dazu zu",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 710160,
+    "dDurationMs": 9799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "haben, die 116 117 z.B. das ist äh die\näh kassenärztliche Vereinigung und zwar",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 717959,
+    "dDurationMs": 6041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Bereitschaftsdienst.\nJa, das heißt, da kann man anrufen und",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 722000,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sich erstmal beraten lassen und die\nempfehlen einem dann auch weiteres",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 725600,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Vorgehen. Ähm in der Regel sagt man aber\nalles, was erstmal nicht",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 729959,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lebensbedrohlich ist, wird über den\nHausarzt abgewickelt.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 735320,
+    "dDurationMs": 7759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Was ist, wenn ich noch nicht so gut\nDeutsch spreche? Mhm. Das äh ist auch in",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 740240,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "der Regel kein Problem, weil viele\nMenschen auch Englisch sprechen. Klar,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 745600,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ähm manchmal kann es sein, dass man ein\nbisschen unbehäufen vielleicht dann auch",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 749440,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "miteinander spricht, aber in der Regel\nist die Versorgung trotzdem gut möglich,",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 753720,
+    "dDurationMs": 6760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "auch weil es die Möglichkeitkeit gibt,\nDolmatcher dazu zu holen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 759399,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Danke, Dirike.\nGerne.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 762600,
+    "dDurationMs": 9799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Das war unser Tag in der Notaufnahme.\nJanusch, wie fühlst du dich jetzt?",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 768639,
+    "dDurationMs": 8521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ich fühle mich total geheilt.\nRieke, war Janisch ein guter Patient? Er",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 775399,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "war der Beste.\nWenn ihr noch Fragen habt zum",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 779120,
+    "dDurationMs": 7240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Krankenhaus in Deutschland, zum\nGesundheitssystem, schreibt sie in die",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 783399,
+    "dDurationMs": 8281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kommentare und wir versuchen sie so gut\nes geht zu beantworten. Danke, dass ihr",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 789120,
+    "dDurationMs": 6519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zugesehen habt und viel Spaß beim\nnächsten Video. Ciao.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 794320,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ciao.\nHilfe!",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 797279,
+    "dDurationMs": 6481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh Gott,\nich kann nicht aufstehen.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 802320,
+    "dDurationMs": 4600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Komm.\nOh Mann.",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  }, {
+    "tStartMs": 805560,
+    "dDurationMs": 5994,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Okay, [gelächter] wir bringen dich ins\nKrankenhaus.",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 809000,
+    "dDurationMs": 4574,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh Gott.\n[gelächter]",
+      "acAsrConf": 0,
+      "isSpeakerChange": 1
+    } ]
+  } ]
+}
