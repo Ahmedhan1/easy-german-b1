@@ -34,11 +34,11 @@ FAQ = [("أبدأ منين لو مش عارف مستوايا؟", "اعمل اخ�
        ("الدفع إزاي؟", "اختار الباقة واضغط اشترك، هيفتح واتساب مع فريق المبيعات ونكمل معاك طرق الدفع.")]
 
 def ld_home():
-    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": D + "/assets/icon-512.png",
+    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch", "dabeideutsch.com", "دابي دويتش", "دباي دويتش"], "url": D + "/", "logo": D + "/assets/icon-512.png",
            "description": "Online German courses A1–B2 for Arabic speakers with personal trainer and AI coach.", "slogan": "Ich bin dabei",
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+201011876425", "contactType": "sales", "availableLanguage": ["ar", "en", "de"]},
                             {"@type": "ContactPoint", "telephone": "+201228275295", "contactType": "technical support", "availableLanguage": ["ar", "en", "de"]}]}
-    site = {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "dabei Deutsch", "inLanguage": ["ar", "en", "de"], "publisher": {"@id": D + "/#org"}}
+    site = {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch"], "inLanguage": ["ar", "en", "de"], "publisher": {"@id": D + "/#org"}}
     courses = [{"@type": "Course", "name": f"Deutsch {lv} – dabei Deutsch", "description": desc, "educationalLevel": lv, "inLanguage": "de",
                 "provider": {"@id": D + "/#org"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3M"}}
                for lv, desc in (("A1", "German for beginners with interactive video lessons, homework and A1 exam."), ("A2", "Everyday German with interactive books, AI correction and A2 exam."),
