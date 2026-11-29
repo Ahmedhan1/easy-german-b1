@@ -1,16 +1,16 @@
-# Missing-caption report (B1 playlist)
+# Videos without YouTube captions (B1 playlist)
 
-Total videos: 218 · transcripts available: 210 · missing: 8
+8 of 218 videos had no captions on YouTube. Status after the audio route (2026-11-29):
 
-These videos showed no 'Show transcript' button on YouTube (GitHub runner, 2026-11-27). They probably have no German captions. Owner option: supply legally obtained audio/video files → offline Whisper transcription (00_project/scripts/transcribe_audio.py).
+| # | Title | Source used | Status |
+|---|---|---|---|
+| 5 | Small Things That Make Germans Happy (EG 592) | audio supplied by the owner → Whisper | chapter written |
+| 16 | Why Most Berliners Don't Have a Car (EG 534) | audio supplied by the owner → Whisper | chapter written |
+| 17 | How Germans Define Love (EG 536) | audio supplied by the owner → Whisper | chapter written |
+| 34 | 7 Tips to Better Understand Fast Spoken German (SEG 238) | audio supplied by the owner → Whisper; spoken short forms reconstructed from the explanations | chapter written |
+| 47 | How Much Beer Do Germans Actually Drink? (EG 529) | audio supplied by the owner → Whisper (transcript kept in 01_sources/transcripts_timed) | **not included**: the whole video is about beer consumption and brands, which conflicts with the project's content rule (no alcohol). Can be added on the owner's request. |
+| 152 | Writing Text Messages in German (EG 419) | audio supplied by the owner → Whisper | chapter written |
+| 162 | The Sunniest City in Germany? (EG 528) | audio supplied by the owner → Whisper | chapter written |
+| 188 | 7 Mistakes I Still Make After 40 Years of Learning German (EG Podcast 595) | official public podcast feed audio → Whisper | chapter written (timestamps from the podcast audio; may differ from the video by up to ~1 min) |
 
-| # | Title | Video |
-|---|---|---|
-| 5 | Small Things That Make Germans Happy | Easy German 592 | https://www.youtube.com/watch?v=G-WTBhyoK7o |
-| 16 | Why Most Berliners Don’t Have a Car | Easy German 534 | https://www.youtube.com/watch?v=SxDm2IxtUlY |
-| 17 | How Germans Define Love | Easy German 536 | https://www.youtube.com/watch?v=TAsO1rl0Zlg |
-| 34 | 7 Tips to Better Understand Fast Spoken German | Super Easy German 238 | https://www.youtube.com/watch?v=nOAg4xyScmI |
-| 47 | How Much Beer Do Germans Actually Drink? | Easy German 529 | https://www.youtube.com/watch?v=91M6rPc4Hqc |
-| 152 | Writing Text Messages in German | Easy German 419 | https://www.youtube.com/watch?v=Doqh0ekgNeg |
-| 162 | The Sunniest City in Germany? | Easy German 528 | https://www.youtube.com/watch?v=OvPYHKcN2pk |
-| 188 | 7 Mistakes I Still Make After 40 Years of Learning German | Easy German Podcast 595 | https://www.youtube.com/watch?v=qBdc_xMNRuE |
+Whisper transcripts are machine transcripts of the original audio; every chapter was edited by hand like the caption-based chapters, and all changes are logged in each chapter's editorial_log.
