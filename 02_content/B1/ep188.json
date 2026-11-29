@@ -739,7 +739,9 @@
     "text": "Das hätte ich mir nie träumen lassen.",
     "t": 123
    },
-   "example_new": "Diesen Erfolg hätte ich mir nie träumen lassen."
+   "example_new": "Diesen Erfolg hätte ich mir nie träumen lassen.",
+   "icon": "ban",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -832,7 +834,9 @@
     "t": 367
    },
    "example_new": "Die Nachricht hat mich beruhigt.",
-   "forms": "beruhigt – hat beruhigt"
+   "forms": "beruhigt – hat beruhigt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -848,7 +852,9 @@
     "t": 557
    },
    "example_new": "Den Laut kann ich nicht reproduzieren.",
-   "forms": "reproduziert – hat reproduziert"
+   "forms": "reproduziert – hat reproduziert",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -863,7 +869,9 @@
     "text": "sich bewusst macht",
     "t": 611
    },
-   "example_new": "Mach dir bewusst, was du sagst."
+   "example_new": "Mach dir bewusst, was du sagst.",
+   "icon": "hammer",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -879,7 +887,9 @@
     "t": 676
    },
    "example_new": "In Notfällen greifen wir auf Englisch zurück.",
-   "forms": "greift zurück – hat zurückgegriffen"
+   "forms": "greift zurück – hat zurückgegriffen",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -986,7 +996,9 @@
     "text": "dass ich imstande bin",
     "t": 978
    },
-   "example_new": "Er ist nicht imstande zu helfen."
+   "example_new": "Er ist nicht imstande zu helfen.",
+   "icon": "equal",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -1002,7 +1014,9 @@
     "t": 978
    },
    "example_new": "Mit Englisch kommt man überall durch.",
-   "forms": "kommt durch – ist durchgekommen"
+   "forms": "kommt durch – ist durchgekommen",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -1017,7 +1031,9 @@
     "text": "um einen Possessivartikel",
     "t": 1121
    },
-   "example_new": "„Mein“ ist ein Possessivartikel."
+   "example_new": "„Mein“ ist ein Possessivartikel.",
+   "icon": "article",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -1032,7 +1048,9 @@
     "text": "Mir schwirrt der Kopf!",
     "t": 1187
    },
-   "example_new": "Nach der Prüfung schwirrt mir der Kopf."
+   "example_new": "Nach der Prüfung schwirrt mir der Kopf.",
+   "icon": "mood-empty",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -1048,7 +1066,9 @@
     "t": 1427
    },
    "example_new": "Wir erkunden die Stadt.",
-   "forms": "erkundet – hat erkundet"
+   "forms": "erkundet – hat erkundet",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1063,7 +1083,9 @@
     "text": "Man muss wirklich am Sprachgefühl arbeiten.",
     "t": 1645
    },
-   "example_new": "Sie hat ein gutes Sprachgefühl."
+   "example_new": "Sie hat ein gutes Sprachgefühl.",
+   "icon": "language",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1105,7 +1127,8 @@
     "label": "Medien",
     "items": [
      "die Sonderausgabe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -1113,14 +1136,16 @@
      "sich etwas nicht träumen lassen",
      "beruhigen",
      "Mir schwirrt der Kopf"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Charakter",
     "items": [
      "begabt",
      "der Ehrgeiz"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Handlungen",
@@ -1129,33 +1154,38 @@
      "zurückgreifen auf",
      "bestücken",
      "sich opfern"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "erleichtern",
      "das Sprachgefühl"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Regeln",
     "items": [
      "die Grundvoraussetzung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "das Muster",
      "sich bewusst machen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Aussprache",
     "items": [
      "reproduzieren"
-    ]
+    ],
+    "icon": "alphabet-latin"
    },
    {
     "label": "Grammatik",
@@ -1165,31 +1195,36 @@
      "der Satzbau",
      "das Hilfsverb",
      "der Possessivartikel"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Fähigkeiten",
     "items": [
      "imstande sein"
-    ]
+    ],
+    "icon": "equal"
    },
    {
     "label": "Alltag",
     "items": [
      "durchkommen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Freizeit",
     "items": [
      "erkunden"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Kommunikation",
     "items": [
      "sich verständigen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },
