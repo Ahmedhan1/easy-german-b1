@@ -9340,5 +9340,64 @@
    ]
   ],
   "first_ep": 217
+ },
+ "kontraktionen_gesprochen": {
+  "title_de": "Verkürzungen im gesprochenen Deutsch",
+  "title_en": "Contractions in spoken German",
+  "level_note": null,
+  "explanation": "In fast, informal speech, Germans merge and shorten words. You don't have to speak like this, but you need to recognise these forms to understand natives. Writing them is only common in chats and informal texts (often with an apostrophe).",
+  "table": {
+   "head": [
+    "Langform",
+    "Gesprochen"
+   ],
+   "rows": [
+    [
+     "Wie geht es dir?",
+     "Wie geht's dir?"
+    ],
+    [
+     "ein / eine / einen / einer",
+     "'n / 'ne / 'nen / 'ner"
+    ],
+    [
+     "ich habe / ich gehe",
+     "ich hab / ich geh"
+    ],
+    [
+     "hast du / kannst du",
+     "haste / kannste"
+    ],
+    [
+     "schauen wir / seid ihr",
+     "schau'n wa / seider"
+    ],
+    [
+     "in der / an der / auf den",
+     "inner / anner / auf'n"
+    ],
+    [
+     "gesehen / gehen",
+     "geseh'n / geh'n"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Haste mal 'nen Stift?",
+   "Ich geh jetzt inner Stadt einkaufen.",
+   "Kannste mir mal helfen?"
+  ],
+  "pitfall": "The grammar stays: 'nen (accusative masculine) vs. 'n (neuter) – the case ending is kept even in the short form.",
+  "quick_check": [
+   {
+    "q": "Langform von „haste“?",
+    "a": "hast du"
+   },
+   {
+    "q": "Langform von „anner Kasse“?",
+    "a": "an der Kasse"
+   }
+  ],
+  "first_ep": 34
  }
 }
