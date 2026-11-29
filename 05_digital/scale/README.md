@@ -25,3 +25,9 @@
   nameservers `cass.ns.cloudflare.com` / `cullen.ns.cloudflare.com`, eu.org request `20261129111237-arf-49455`).
 - DNS, certificate, Always-HTTPS, TLS ≥ 1.2 are already set; the site goes live by itself once eu.org delegates the name.
 - `workers.dev` stays on as well. Keep the `routes` block in every deploy so the domain is not dropped.
+
+## Temporary link: easydeutsch.pages.dev
+- Pages project `easydeutsch`. It has a service binding `APP` to `easygerman-a1`.
+- `pages/_worker.js` forwards every request to the Worker.
+- `pages/_routes.json` keeps img/fonts/app.js/app.css as free static files (served from the same `dist/`).
+- It is deployed by the same GitHub workflow. The token needs **Cloudflare Pages: Edit** as well.
