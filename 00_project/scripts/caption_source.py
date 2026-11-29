@@ -23,4 +23,11 @@ def load_segments(vid):
         if segs: return segs, "auto"
     a = J3 / f"{vid}.de-orig.json3"
     if a.exists(): return _json3(a), "auto"
+    import re
+    for t in sorted((ROOT / "01_sources/transcripts_timed").glob(f"ep*_{vid}.txt")):   # Whisper transcript of the original audio
+        segs = []
+        for line in t.read_text().splitlines():
+            m2 = re.match(r"\[(\d+):(\d+)\] (.*)", line)
+            if m2: segs.append({"start": int(m2[1]) * 60 + int(m2[2]), "text": m2[3]})
+        if segs: return segs, "whisper"
     return [], "none"
