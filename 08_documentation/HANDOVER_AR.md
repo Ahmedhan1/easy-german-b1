@@ -43,5 +43,19 @@ python3 00_project/scripts/build.py --books 6 --only screen   # معاينة س�
 ## الملفات على iDrive e2
 - bucket `easy-german`، فولدر `B1/`: ملفات الـ ZIP الكاملة للكتب السبعة، والسيرفر، وملف التسليم ده، وتقارير المراجعة.
 
-## اللي لسه
-- الدومين: آخر خطوة.
+## تحمّل الزوار (29 نوفمبر)
+- الصور والخطوط و`app.js` و`app.css` لكل الكتب الـ23 بقت **Workers Static Assets** (مجانية ومن غير حد، ومش بتشغّل الـ Worker ولا بتقرا KV).
+- `index.html` و`book-data.js` لسه ورا الرخصة.
+- فتح الكتاب بقى طلبين بس على الـ Worker. الخطة المجانية تشيل حوالي 20–25 ألف زائر في اليوم، ولـ 80 ألف لازم Workers Paid (حوالي 5.6 دولار في الشهر).
+- الرفع بيتعمل من GitHub: Actions ← "Deploy Worker with static assets" ← Run (محتاج secret اسمه `CLOUDFLARE_API_TOKEN`).
+- **أي رفع للـ Worker بعد كده لازم يبقى من `05_digital/scale/wrangler.toml`** (فيه الصور والدومين). التفاصيل في `05_digital/scale/README.md`.
+
+## الدومين
+- `easygerman.eu.org` و`www`، طلب eu.org رقم `20261129111237-arf-49455`، والسيرفرات `cass.ns.cloudflare.com` و`cullen.ns.cloudflare.com`.
+- مربوط بالـ Worker، ومعاه HTTPS وتحويل تلقائي لـ https. هيشتغل لوحده أول ما eu.org يوافق.
+- في مهمة بتشيّك كل يوم الساعة 1:17 الضهر بتوقيت القاهرة، وأول ما يشتغل هتبلّغ وتوقف نفسها.
+- `easygerman-a1.gymio-lic.workers.dev` فاضل شغال برضه.
+
+## مراجعة أمان مطلوبة منك
+- غيّر مفاتيح e2 اللي اتبعتت في الشات.
+- رجّع مشاركة فولدر Drive لـ Restricted.
