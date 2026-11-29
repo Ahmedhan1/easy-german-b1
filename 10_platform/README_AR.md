@@ -1,6 +1,6 @@
 # dabei Deutsch – دليل التشغيل
 
-**الموقع:** https://dabeideutsch.pages.dev · **الأدمن:** `/admin/` · **دخول الطلاب:** `/account/` · **منطقة الطالب:** `/app/`
+**الموقع:** https://dabeideutsch.com · **الأدمن:** `/admin/` · **دخول الطلاب:** `/account/` · **منطقة الطالب:** `/app/`
 
 ## الرفع
 - كل تعديل على الموقع بيترفع من ريبو `Ahmedhan1/dabei-deutsch`، من **Actions** ← **Deploy dabei Deutsch website** ← **Run**.
@@ -44,7 +44,7 @@
 |---|---|---|
 | `GROQ_API_KEY` | Secret | https://console.groq.com/keys |
 | `GEMINI_API_KEY` | Secret | https://aistudio.google.com/apikey |
-| `GOOGLE_CLIENT_ID` | Text | Google Cloud Console ← Credentials ← OAuth client ID (Web)، وAuthorized JavaScript origins = `https://dabeideutsch.pages.dev` |
+| `GOOGLE_CLIENT_ID` | Text | Google Cloud Console ← Credentials ← OAuth client ID (Web)، وAuthorized JavaScript origins = `https://dabeideutsch.com` |
 
 بعد ما تضيفهم، اعمل **Run** للرفع مرة.
 
