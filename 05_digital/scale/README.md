@@ -37,4 +37,8 @@
   A customer who keeps studying never re-enters the key on the same device.
 - Old 30-day cookies are upgraded on the next visit.
 - The level page shows the customer's own key with a copy button, so they can use it on their other devices (device limit unchanged).
+- Devices: a device is recognised by its id (per browser) or by a browser-independent hardware id
+  (OS, screen, time zone, CPU cores, touch points). Another browser, cleared data or a browser update on the same device does not use a new slot.
+- Full limit: a device unused for 60 days is replaced automatically. The customer can also remove a device on the start page (max 2 per 30 days).
+- Last use is written once a month per device (KV-write friendly).
 - Lost key: look it up in /admin by name or email. Leaked key: deactivate it, reset its devices, or create a new one.

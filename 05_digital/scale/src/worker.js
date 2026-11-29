@@ -3,7 +3,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 
 // src/worker.js
 import ADMIN_HTML from "./admin.html";
-var SESSION_DAYS = 365, REFRESH_DAYS = 7;
+var SESSION_DAYS = 365, REFRESH_DAYS = 30, IDLE_DAYS = 60, SELF_REMOVALS = 2;
 var enc = new TextEncoder();
 var b64u = /* @__PURE__ */ __name((buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
 var b64uStr = /* @__PURE__ */ __name((s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64uStr");
@@ -220,9 +220,10 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px soli
 var LOGIN_JS = `<script>
 function devId(){let id=null;try{id=localStorage.getItem('eg-device')}catch(e){}if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('eg-device',id)}catch(e){}}return id}
 async function fp(){const s=[navigator.userAgent,navigator.platform,navigator.language,screen.width+'x'+screen.height,screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0].join('|');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function hw(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.maxTouchPoints>1&&/Mac/.test(u))?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Win/.test(u)?'Windows':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'other';const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);const s=[os,a+'x'+b,Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0].join('|');const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function devName(){const u=navigator.userAgent;const t=/iPad|Tablet|Android(?!.*Mobile)/i.test(u)||(navigator.maxTouchPoints>1&&/Mac/.test(u))?'Tablet':/Mobi|iPhone|Android/i.test(u)?'Handy':'Computer';const b=/Edg\\//.test(u)?'Edge':/Chrome\\//.test(u)?'Chrome':/Firefox\\//.test(u)?'Firefox':/Safari\\//.test(u)?'Safari':'Browser';return t+' \xB7 '+b}
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m');m.textContent='\u2026';
-const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:document.getElementById('k').value,id:devId(),fp:await fp(),name:devName()})});
+const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:document.getElementById('k').value,id:devId(),fp:await fp(),hw:await hw(),name:devName()})});
 const j=await r.json();if(j.ok)location.href='/';else{m.className='err';m.textContent=j.error}}
 <\/script>`;
 var BOOKS_CACHE = null;
@@ -257,6 +258,8 @@ var worker_default = {
     const res = await handle(req, env);
     const s = SESS.get(req);
     if (s && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
+      const lic = await getLic(env, s.lic.key), d = lic && lic.devices.find((x) => x.id === s.dev.id);
+      if (d) { d.last = (/* @__PURE__ */ new Date()).toISOString(); await putLic(env, lic); }
       const r = new Response(res.body, res);
       r.headers.append("Set-Cookie", `egs=${await makeSession(env, s.lic.key, s.dev.id)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`);
       return r;
@@ -277,19 +280,28 @@ async function handle(req, env) {
         return json({ ok: false, error: "Ung\xFCltiger Lizenzschl\xFCssel. / Invalid licence key." }, 403);
       }
       if (lic.expires && Date.parse(lic.expires) < Date.now()) return json({ ok: false, error: "Lizenz abgelaufen. / Licence expired." }, 403);
-      const dev = { id: String(b.id || "").slice(0, 64), fp: String(b.fp || "").slice(0, 64), ua: (req.headers.get("User-Agent") || "").slice(0, 200), name: String(b.name || "").slice(0, 60) };
-      let d = lic.devices.find((x) => x.id === dev.id) || dev.fp && lic.devices.find((x) => x.fp === dev.fp && x.ua === dev.ua);
+      const dev = { id: String(b.id || "").replace(/[^\w-]/g, "").slice(0, 64) || newKey(), fp: String(b.fp || "").slice(0, 64), hw: String(b.hw || "").slice(0, 64), ua: (req.headers.get("User-Agent") || "").slice(0, 200), name: String(b.name || "").slice(0, 60) };
+      let d = lic.devices.find((x) => x.id === dev.id) || dev.hw && lic.devices.find((x) => x.hw === dev.hw) || dev.fp && lic.devices.find((x) => x.fp === dev.fp && x.ua === dev.ua);
       let added = false;
+      if (!d && lic.devices.length >= (lic.maxDevices || maxDev(env))) {
+        const idle = lic.devices.filter((x) => Date.parse(x.last || x.first || 0) < Date.now() - IDLE_DAYS * 864e5).sort((p, q) => Date.parse(p.last || p.first || 0) - Date.parse(q.last || q.first || 0))[0];
+        if (idle) {
+          lic.devices = lic.devices.filter((x) => x !== idle);
+          await log(env, "device_replaced", { ip, key: lic.key, name: lic.name, device: idle.name });
+        }
+      }
       if (!d) {
         if (lic.devices.length >= (lic.maxDevices || maxDev(env))) {
           await log(env, "device_limit", { ip, key: lic.key, name: lic.name });
-          return json({ ok: false, error: `Diese Lizenz ist bereits auf ${lic.maxDevices || maxDev(env)} Ger\xE4ten aktiv. Bitte wende dich an den Verlag. / This licence is already active on ${lic.maxDevices || maxDev(env)} devices.` }, 403);
+          return json({ ok: false, error: `Diese Lizenz ist bereits auf ${lic.maxDevices || maxDev(env)} Ger\xE4ten aktiv. Bitte wende dich an den Verlag. / This licence is already active on ${lic.maxDevices || maxDev(env)} devices. Remove one on the start page of a device where you are logged in, or contact us.` }, 403);
         }
         d = { ...dev, first: (/* @__PURE__ */ new Date()).toISOString() };
         lic.devices.push(d);
         added = true;
       }
       d.id = dev.id;
+      if (dev.hw) d.hw = dev.hw;
+      if (dev.fp) { d.fp = dev.fp; d.ua = dev.ua; }
       d.last = (/* @__PURE__ */ new Date()).toISOString();
       await putLic(env, lic);
       await log(env, added ? "device_added" : "device_login", { ip, key: lic.key, name: lic.name, device: d.name });
@@ -340,6 +352,19 @@ async function handle(req, env) {
     }
     const s = await readSession(env, req);
     if (s) SESS.set(req, s);
+    if (p === "/api/device/remove" && req.method === "POST") {
+      if (!s) return json({ ok: false }, 401);
+      const b = await req.json().catch(() => ({})), lic = await getLic(env, s.lic.key);
+      if (!b.id || b.id === s.dev.id || !lic.devices.some((x) => x.id === b.id)) return json({ ok: false, error: "?" }, 400);
+      lic.rm = (lic.rm || []).filter((t) => Date.parse(t) > Date.now() - 30 * 864e5);
+      if (lic.rm.length >= SELF_REMOVALS) return json({ ok: false, error: "Maximal " + SELF_REMOVALS + " pro Monat. Bitte wende dich an uns. / Max " + SELF_REMOVALS + " per month, please contact us." }, 429);
+      const gone = lic.devices.find((x) => x.id === b.id);
+      lic.devices = lic.devices.filter((x) => x.id !== b.id);
+      lic.rm.push((/* @__PURE__ */ new Date()).toISOString());
+      await putLic(env, lic);
+      await log(env, "device_removed_by_user", { ip, key: lic.key, name: lic.name, device: gone.name });
+      return json({ ok: true });
+    }
     if (p === "/api/check") return json({ ok: !!s, name: s && s.lic.name }, s ? 200 : 401);
     if (p === "/" || p === "/index.html") {
       if (!s) return html(page("Easy German \u2013 Login", `<div class="card"><h2>Interaktive Ausgabe</h2><p>Bitte gib deinen pers\xF6nlichen Lizenzschl\xFCssel ein.<br><span class="muted">Please enter your personal licence key. One key works on up to ${maxDev(env)} of your devices.</span></p>
@@ -350,7 +375,7 @@ async function handle(req, env) {
         return `<a class="lv${own.length ? "" : " off"}" href="/${L.name.toLowerCase()}" style="background:linear-gradient(135deg,${L.color},${L.dark})"><div class="big">${L.name}</div><div class="nm">${L.de} \xB7 ${L.en}</div><div class="ar" dir="rtl">${L.ar}</div>
           <span class="st">${own.length ? `${own.length} von ${bs.length} B\xE4nden freigeschaltet` : "nicht freigeschaltet"}</span>${first ? `<img src="/band${first.no}/img/cover.jpg" alt="" onerror="this.remove()">` : ""}</a>`;
       }).join("");
-      return html(page("Easy German \u2013 Niveau w\xE4hlen", `<p>Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 ${esc(s.dev.name)} \xB7 <a href="/logout">Abmelden</a></p><p class="muted">Dein Lizenzschl\xFCssel \xB7 Your licence key \xB7 \u0643\u0648\u062F\u0643: <code id="lk" style="font-size:16px;color:#111;background:#fff;padding:3px 8px;border-radius:6px">${esc(s.lic.key)}</code> <button style="width:auto;margin:0 0 0 6px;padding:4px 12px;font-size:14px" onclick="navigator.clipboard.writeText(document.getElementById('lk').textContent).then(()=>{this.textContent='\u2713'})">Kopieren \xB7 Copy</button><br>F\xFCr weitere Ger\xE4te (max. ${s.lic.maxDevices || maxDev(env)}). \xB7 Use it on your other devices.</p><h2>Welches Niveau? <span class="muted">\xB7 Choose your level \xB7 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></h2><div class="lvgrid">${tiles}</div>`));
+      return html(page("Easy German \u2013 Niveau w\xE4hlen", `<p>Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 ${esc(s.dev.name)} \xB7 <a href="/logout">Abmelden</a></p><p class="muted">Dein Lizenzschl\xFCssel \xB7 Your licence key \xB7 \u0643\u0648\u062F\u0643: <code id="lk" style="font-size:16px;color:#111;background:#fff;padding:3px 8px;border-radius:6px">${esc(s.lic.key)}</code> <button style="width:auto;margin:0 0 0 6px;padding:4px 12px;font-size:14px" onclick="navigator.clipboard.writeText(document.getElementById('lk').textContent).then(()=>{this.textContent='\u2713'})">Kopieren \xB7 Copy</button><br>F\xFCr weitere Ger\xE4te (max. ${s.lic.maxDevices || maxDev(env)}). \xB7 Use it on your other devices.</p><details class="muted"><summary>Meine Ger\xE4te \xB7 My devices \xB7 \u0623\u062C\u0647\u0632\u062A\u064A (${s.lic.devices.length}/${s.lic.maxDevices || maxDev(env)})</summary><ul style="padding-left:18px">${s.lic.devices.map((x) => `<li>${esc(x.name || "Ger\xE4t")} \xB7 ${esc((x.last || x.first || "").slice(0, 10))} ${x.id === s.dev.id ? "<b>(dieses Ger\xE4t \xB7 this device)</b>" : `<button style="width:auto;margin:0 0 0 6px;padding:2px 10px;font-size:13px" onclick="rmDev(this,'${String(x.id).replace(/[^\w-]/g, "")}')">Entfernen \xB7 Remove</button>`}</li>`).join("")}</ul>Ger\xE4te, die ${IDLE_DAYS} Tage nicht benutzt wurden, werden automatisch ersetzt. \xB7 Devices unused for ${IDLE_DAYS} days are replaced automatically.</details><script>async function rmDev(b,id){if(!confirm('Entfernen? / Remove?'))return;const r=await fetch('/api/device/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});const j=await r.json();if(j.ok)b.parentNode.remove();else alert(j.error||'Error')}<\/script><h2>Welches Niveau? <span class="muted">\xB7 Choose your level \xB7 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></h2><div class="lvgrid">${tiles}</div>`));
     }
     const lv = p.match(/^\/(a1|a2|b1|b2)\/?$/);
     if (lv) {
