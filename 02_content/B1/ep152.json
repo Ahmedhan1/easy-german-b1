@@ -740,7 +740,9 @@
     "text": "eine Textnachricht verschicken",
     "t": 0
    },
-   "example_new": "Ich schicke dir gleich eine Textnachricht."
+   "example_new": "Ich schicke dir gleich eine Textnachricht.",
+   "icon": "message",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -756,7 +758,9 @@
     "t": 37
    },
    "example_new": "Hast du die Einladungen schon verschickt?",
-   "forms": "verschickt – hat verschickt"
+   "forms": "verschickt – hat verschickt",
+   "icon": "send",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -772,7 +776,9 @@
     "t": 43
    },
    "example_new": "Ich schaue im Kalender nach.",
-   "forms": "schaut nach – hat nachgeschaut"
+   "forms": "schaut nach – hat nachgeschaut",
+   "icon": "check",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -850,7 +856,9 @@
     "t": 159
    },
    "example_new": "Ich muss den Fahrradreifen flicken.",
-   "forms": "flickt – hat geflickt"
+   "forms": "flickt – hat geflickt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -865,7 +873,9 @@
     "text": "in vollen Zügen",
     "t": 171
    },
-   "example_new": "Genieß den Urlaub in vollen Zügen!"
+   "example_new": "Genieß den Urlaub in vollen Zügen!",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -880,7 +890,9 @@
     "text": "da hast du dir aber viel Mühe gegeben",
     "t": 197
    },
-   "example_new": "Er gibt sich beim Kochen viel Mühe."
+   "example_new": "Er gibt sich beim Kochen viel Mühe.",
+   "icon": "gift",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -925,7 +937,9 @@
     "text": "Ich bin eher altmodisch",
     "t": 421
    },
-   "example_new": "Mein Opa ist ein bisschen altmodisch."
+   "example_new": "Mein Opa ist ein bisschen altmodisch.",
+   "icon": "old",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -971,7 +985,9 @@
     "text": "das Emoji mit den rollenden Augen",
     "t": 465
    },
-   "example_new": "Sie verdreht die Augen."
+   "example_new": "Sie verdreht die Augen.",
+   "icon": "eye",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -1094,7 +1110,9 @@
     "t": 685
    },
    "example_new": "Stell bitte den Wecker aus!",
-   "forms": "stellt aus – hat ausgestellt"
+   "forms": "stellt aus – hat ausgestellt",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1124,101 +1142,117 @@
      "rüberkommen",
      "sich beschweren",
      "eventuell"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Alltag",
     "items": [
      "nachschauen",
      "flicken"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gesellschaft",
     "items": [
      "der Hüter"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
     "items": [
      "in vollen Zügen genießen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Verhalten",
     "items": [
      "sich Mühe geben"
-    ]
+    ],
+    "icon": "gift"
    },
    {
     "label": "Sprache",
     "items": [
      "die Abkürzung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "altmodisch",
      "penibel"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "necken"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schule",
     "items": [
      "der Streber"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Körpersprache",
     "items": [
      "Augen verdrehen"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Tiere",
     "items": [
      "die Tierliebhaberin"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Denken",
     "items": [
      "interpretieren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Feste",
     "items": [
      "der Anlass"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Technik",
     "items": [
      "löschen",
      "ausstellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schrift",
     "items": [
      "die Rechtschreibung",
      "die Kommasetzung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
     "items": [
      "gleichmäßig"
-    ]
+    ],
+    "icon": "run"
    }
   ]
  },

@@ -666,7 +666,9 @@
     "text": "Lage hier am Rande des Schwarzwaldes",
     "t": 0
    },
-   "example_new": "Das Hotel hat eine tolle Lage."
+   "example_new": "Das Hotel hat eine tolle Lage.",
+   "icon": "location",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -681,7 +683,9 @@
     "text": "fast eine Tropennacht",
     "t": 64
    },
-   "example_new": "Gestern war eine Tropennacht."
+   "example_new": "Gestern war eine Tropennacht.",
+   "icon": "cloud",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -697,7 +701,9 @@
     "t": 83
    },
    "example_new": "Das Leben spielt sich draußen ab.",
-   "forms": "spielt sich ab – hat sich abgespielt"
+   "forms": "spielt sich ab – hat sich abgespielt",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -818,7 +824,9 @@
     "text": "Menschen mit erhobenem Zeigefinger",
     "t": 239
    },
-   "example_new": "Er erklärt alles mit erhobenem Zeigefinger."
+   "example_new": "Er erklärt alles mit erhobenem Zeigefinger.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -833,7 +841,9 @@
     "text": "die Dichte der Fettnäpfchen relativ hoch ist",
     "t": 249
    },
-   "example_new": "Ich bin bei der Party ins Fettnäpfchen getreten."
+   "example_new": "Ich bin bei der Party ins Fettnäpfchen getreten.",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -849,7 +859,9 @@
     "t": 254
    },
    "example_new": "Ich möchte Sie auf einen Fehler hinweisen.",
-   "forms": "weist hin – hat hingewiesen"
+   "forms": "weist hin – hat hingewiesen",
+   "icon": "point",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -864,7 +876,9 @@
     "text": "überall mit Kopfsteinpflaster",
     "t": 317
    },
-   "example_new": "Mit dem Fahrrad auf Kopfsteinpflaster ist anstrengend."
+   "example_new": "Mit dem Fahrrad auf Kopfsteinpflaster ist anstrengend.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -879,7 +893,9 @@
     "text": "ein sehr gemütliches, unbeschwertes Leben",
     "t": 367
    },
-   "example_new": "Wir hatten eine unbeschwerte Kindheit."
+   "example_new": "Wir hatten eine unbeschwerte Kindheit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -924,7 +940,9 @@
     "text": "so viele Baustellen",
     "t": 549
    },
-   "example_new": "Wegen der Baustelle gibt es Stau."
+   "example_new": "Wegen der Baustelle gibt es Stau.",
+   "icon": "map-pin",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -939,7 +957,9 @@
     "text": "wo man Umwege fahren muss",
     "t": 549
    },
-   "example_new": "Wir mussten einen Umweg fahren."
+   "example_new": "Wir mussten einen Umweg fahren.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -969,7 +989,9 @@
     "text": "diese heile Welt",
     "t": 597
    },
-   "example_new": "Im Dorf scheint die Welt noch heil zu sein."
+   "example_new": "Im Dorf scheint die Welt noch heil zu sein.",
+   "icon": "world",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -999,7 +1021,9 @@
     "text": "Was ist dein Geheimtipp?",
     "t": 679
    },
-   "example_new": "Das Café ist ein Geheimtipp."
+   "example_new": "Das Café ist ein Geheimtipp.",
+   "icon": "train",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -1009,7 +1033,8 @@
     "label": "Zahlen",
     "items": [
      "der Durchschnitt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Bewertung",
@@ -1018,25 +1043,29 @@
      "problemlos",
      "lebhaft",
      "eingeschränkt"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Orte",
     "items": [
      "die Lage"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Wetter",
     "items": [
      "die Tropennacht"
-    ]
+    ],
+    "icon": "cloud"
    },
    {
     "label": "Alltag",
     "items": [
      "sich abspielen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gesellschaft",
@@ -1044,7 +1073,8 @@
      "vielsprachig",
      "der Vorreiter",
      "heile Welt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
@@ -1052,63 +1082,73 @@
      "behaupten",
      "jemandem etwas nachsagen",
      "hinweisen auf"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "bodenständig"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lebensstil",
     "items": [
      "genussvoll"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
     "items": [
      "mit erhobenem Zeigefinger",
      "ins Fettnäpfchen treten"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Stadt",
     "items": [
      "das Kopfsteinpflaster",
      "die Baustelle"
-    ]
+    ],
+    "icon": "map-pin"
    },
    {
     "label": "Gefühle",
     "items": [
      "unbeschwert"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wohnen",
     "items": [
      "der Mietpreis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verkehr",
     "items": [
      "der Umweg"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Denken",
     "items": [
      "der Widerspruch"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Reisen",
     "items": [
      "der Geheimtipp"
-    ]
+    ],
+    "icon": "train"
    }
   ]
  },

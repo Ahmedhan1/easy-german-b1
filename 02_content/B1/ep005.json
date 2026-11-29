@@ -559,7 +559,9 @@
     "text": "Was sind Kleinigkeiten im Alltag",
     "t": 27
    },
-   "example_new": "Es sind die Kleinigkeiten, die zählen."
+   "example_new": "Es sind die Kleinigkeiten, die zählen.",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -590,7 +592,9 @@
     "t": 42
    },
    "example_new": "Ich schätze deine Hilfe sehr.",
-   "forms": "schätzt – hat geschätzt"
+   "forms": "schätzt – hat geschätzt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -605,7 +609,9 @@
     "text": "dann ist das Gemüt gleich ganz anders",
     "t": 55
    },
-   "example_new": "Sonne ist gut fürs Gemüt."
+   "example_new": "Sonne ist gut fürs Gemüt.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -621,7 +627,9 @@
     "t": 72
    },
    "example_new": "Im Urlaub kann ich gut abschalten.",
-   "forms": "schaltet ab – hat abgeschaltet"
+   "forms": "schaltet ab – hat abgeschaltet",
+   "icon": "switch",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -636,7 +644,9 @@
     "text": "so eine positive Beziehung führen darf",
     "t": 77
    },
-   "example_new": "Sie führen eine glückliche Beziehung."
+   "example_new": "Sie führen eine glückliche Beziehung.",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -726,7 +736,9 @@
     "text": "wenn du gerade mal nicht so gut drauf bist",
     "t": 235
    },
-   "example_new": "Heute bin ich gut drauf."
+   "example_new": "Heute bin ich gut drauf.",
+   "icon": "thumb-up",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -742,7 +754,9 @@
     "t": 235
    },
    "example_new": "Mit Tee und Suppe päpple ich mich auf.",
-   "forms": "päppelt auf – hat aufgepäppelt"
+   "forms": "päppelt auf – hat aufgepäppelt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -773,7 +787,9 @@
     "t": 287
    },
    "example_new": "Man muss Gefühle zulassen.",
-   "forms": "lässt zu – hat zugelassen"
+   "forms": "lässt zu – hat zugelassen",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -789,7 +805,9 @@
     "t": 287
    },
    "example_new": "Sie tröstet ihr weinendes Kind.",
-   "forms": "tröstet – hat getröstet"
+   "forms": "tröstet – hat getröstet",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v17",
@@ -804,7 +822,9 @@
     "text": "frische Luft schnappen",
     "t": 306
    },
-   "example_new": "Ich gehe kurz frische Luft schnappen."
+   "example_new": "Ich gehe kurz frische Luft schnappen.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -819,7 +839,9 @@
     "text": "in meine Hängematte lege",
     "t": 375
    },
-   "example_new": "Im Garten hängt eine Hängematte."
+   "example_new": "Im Garten hängt eine Hängematte.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v19",
@@ -849,7 +871,9 @@
     "text": "Ich habe Schallplatten.",
     "t": 690
    },
-   "example_new": "Mein Vater sammelt Schallplatten."
+   "example_new": "Mein Vater sammelt Schallplatten.",
+   "icon": "vinyl",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -864,7 +888,9 @@
     "text": "Wenn ich die Muße habe",
     "t": 690
    },
-   "example_new": "Zum Lesen braucht man Muße."
+   "example_new": "Zum Lesen braucht man Muße.",
+   "icon": "palette",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -879,7 +905,9 @@
     "text": "als grundlos glücklich bezeichnen",
     "t": 750
    },
-   "example_new": "Sie lachte grundlos."
+   "example_new": "Sie lachte grundlos.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -894,7 +922,9 @@
     "text": "erschöpft und niedergeschlagen bin",
     "t": 792
    },
-   "example_new": "Nach der Absage war er niedergeschlagen."
+   "example_new": "Nach der Absage war er niedergeschlagen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -934,13 +964,15 @@
     "label": "Alltag",
     "items": [
      "die Kleinigkeit"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Schlaf",
     "items": [
      "ausgeschlafen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gefühle",
@@ -953,7 +985,8 @@
      "trösten",
      "grundlos",
      "niedergeschlagen"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Freizeit",
@@ -962,63 +995,73 @@
      "frische Luft schnappen",
      "die Hängematte",
      "die Muße"
-    ]
+    ],
+    "icon": "palette"
    },
    {
     "label": "Beziehungen",
     "items": [
      "eine Beziehung führen"
-    ]
+    ],
+    "icon": "heart"
    },
    {
     "label": "Tiere",
     "items": [
      "die Taube"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
     "items": [
      "die Höflichkeit"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Familie",
     "items": [
      "das Patenkind"
-    ]
+    ],
+    "icon": "users"
    },
    {
     "label": "Kommunikation",
     "items": [
      "die Brieffreundin",
      "das Kuvert"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Natur",
     "items": [
      "die Knospe"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Gewohnheiten",
     "items": [
      "fester Bestandteil"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Musik",
     "items": [
      "die Schallplatte"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Charakter",
     "items": [
      "der Grundoptimist",
      "nachtragend"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

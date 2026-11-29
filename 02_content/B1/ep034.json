@@ -469,7 +469,9 @@
     "text": "Das kann wirklich frustrierend sein.",
     "t": 0
    },
-   "example_new": "Die Wohnungssuche ist frustrierend."
+   "example_new": "Die Wohnungssuche ist frustrierend.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -499,7 +501,9 @@
     "text": "viel mehr Silben pro Sekunde",
     "t": 36
    },
-   "example_new": "„Banane“ hat drei Silben."
+   "example_new": "„Banane“ hat drei Silben.",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -515,7 +519,9 @@
     "t": 61
    },
    "example_new": "Im Gespräch ziehen wir Wörter zusammen.",
-   "forms": "zieht zusammen – hat zusammengezogen"
+   "forms": "zieht zusammen – hat zusammengezogen",
+   "icon": "contract",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -546,7 +552,9 @@
     "text": "dass Laute zusammengezogen werden",
     "t": 61
    },
-   "example_new": "Der Laut „ch“ ist schwierig."
+   "example_new": "Der Laut „ch“ ist schwierig.",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -576,7 +584,9 @@
     "text": "undeutlicher gesprochen",
     "t": 200
    },
-   "example_new": "Er spricht sehr undeutlich."
+   "example_new": "Er spricht sehr undeutlich.",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -592,7 +602,9 @@
     "t": 200
    },
    "example_new": "Man betont die erste Silbe.",
-   "forms": "betont – hat betont"
+   "forms": "betont – hat betont",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v10",
@@ -607,7 +619,9 @@
     "text": "dass sie richtig viele Silben verschlucken",
     "t": 229
    },
-   "example_new": "Wenn man schnell spricht, verschluckt man Silben."
+   "example_new": "Wenn man schnell spricht, verschluckt man Silben.",
+   "icon": "alphabet-latin",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -639,7 +653,9 @@
     "t": 320
    },
    "example_new": "Darf ich die Jacke anprobieren?",
-   "forms": "probiert an – hat anprobiert"
+   "forms": "probiert an – hat anprobiert",
+   "icon": "shopping-cart",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -669,7 +685,9 @@
     "text": "die unbestimmten Artikel",
     "t": 352
    },
-   "example_new": "„Ein“ ist ein unbestimmter Artikel."
+   "example_new": "„Ein“ ist ein unbestimmter Artikel.",
+   "icon": "article",
+   "icon_auto": true
   },
   {
    "id": "v15",
@@ -684,7 +702,9 @@
     "text": "Man lässt genau die Endung übrig",
     "t": 416
    },
-   "example_new": "Lass mir ein Stück Kuchen übrig!"
+   "example_new": "Lass mir ein Stück Kuchen übrig!",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v16",
@@ -746,7 +766,9 @@
     "text": "Das geht mir sowieso auf'n Wecker.",
     "t": 874
    },
-   "example_new": "Der Lärm geht mir auf den Wecker."
+   "example_new": "Der Lärm geht mir auf den Wecker.",
+   "icon": "alarm",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -761,7 +783,9 @@
     "text": "genervt vom Online-Shopping",
     "t": 879
    },
-   "example_new": "Ich bin total genervt."
+   "example_new": "Ich bin total genervt.",
+   "icon": "mood-annoyed",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -818,14 +842,16 @@
      "frustrierend",
      "jemandem auf den Wecker gehen",
      "genervt"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewertung",
     "items": [
      "das Mittelmaß",
      "umfangreich"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Aussprache",
@@ -836,64 +862,74 @@
      "undeutlich",
      "betonen",
      "Silben verschlucken"
-    ]
+    ],
+    "icon": "alphabet-latin"
    },
    {
     "label": "Sprache",
     "items": [
      "verkürzen",
      "umgangssprachlich"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Wissenschaft",
     "items": [
      "die Sprachwissenschaft"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Lernen",
     "items": [
      "sich gewöhnen an",
      "das Hörverständnis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Einkaufen",
     "items": [
      "anprobieren"
-    ]
+    ],
+    "icon": "shopping-cart"
    },
    {
     "label": "Grammatik",
     "items": [
      "der unbestimmter Artikel",
      "das Pronomen"
-    ]
+    ],
+    "icon": "bulb"
    },
    {
     "label": "Alltag",
     "items": [
      "übrig lassen"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Bewegung",
     "items": [
      "umkehren"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "feststellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Schrift",
     "items": [
      "der Apostroph"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

@@ -594,7 +594,9 @@
     "t": 0
    },
    "example_new": "Ich beschäftige mich mit Geschichte.",
-   "forms": "beschäftigt sich – hat sich beschäftigt"
+   "forms": "beschäftigt sich – hat sich beschäftigt",
+   "icon": "link",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -609,7 +611,9 @@
     "text": "sicher und aufgehoben fühlt",
     "t": 19
    },
-   "example_new": "Bei ihr fühle ich mich gut aufgehoben."
+   "example_new": "Bei ihr fühle ich mich gut aufgehoben.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -655,7 +659,9 @@
     "t": 32
    },
    "example_new": "Sie hat sich in ihren Nachbarn verliebt.",
-   "forms": "verliebt sich – hat sich verliebt"
+   "forms": "verliebt sich – hat sich verliebt",
+   "icon": "fall",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -686,7 +692,9 @@
     "t": 96
    },
    "example_new": "Ich empfinde große Dankbarkeit.",
-   "forms": "empfindet – hat empfunden"
+   "forms": "empfindet – hat empfunden",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -701,7 +709,9 @@
     "text": "eine Mischung aus Zuneigung",
     "t": 117
    },
-   "example_new": "Sie zeigt ihre Zuneigung offen."
+   "example_new": "Sie zeigt ihre Zuneigung offen.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -731,7 +741,9 @@
     "text": "und Geborgenheit",
     "t": 196
    },
-   "example_new": "Zu Hause finde ich Geborgenheit."
+   "example_new": "Zu Hause finde ich Geborgenheit.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -839,7 +851,9 @@
     "t": 515
    },
    "example_new": "Mir kribbelt es in den Fingern.",
-   "forms": "kribbelt – hat gekribbelt"
+   "forms": "kribbelt – hat gekribbelt",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -870,7 +884,9 @@
     "t": 597
    },
    "example_new": "Sie kann sich gut in andere einfühlen.",
-   "forms": "fühlt sich ein – hat sich eingefühlt"
+   "forms": "fühlt sich ein – hat sich eingefühlt",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v20",
@@ -885,7 +901,9 @@
     "text": "seiner Mimik",
     "t": 597
    },
-   "example_new": "Ihre Mimik verrät alles."
+   "example_new": "Ihre Mimik verrät alles.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v21",
@@ -900,7 +918,9 @@
     "text": "Es kann beflügelnd sein",
     "t": 619
    },
-   "example_new": "Das Lob war beflügelnd."
+   "example_new": "Das Lob war beflügelnd.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v22",
@@ -930,7 +950,9 @@
     "text": "bin meinem Herzen gefolgt",
     "t": 691
    },
-   "example_new": "Folge deinem Herzen!"
+   "example_new": "Folge deinem Herzen!",
+   "icon": "heart",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -961,7 +983,9 @@
     "text": "Liebe macht blind.",
     "t": 771
    },
-   "example_new": "Er merkt nichts – Liebe macht blind!"
+   "example_new": "Er merkt nichts – Liebe macht blind!",
+   "icon": "heart",
+   "icon_auto": true
   }
  ],
  "vocab_map": {
@@ -971,7 +995,8 @@
     "label": "Denken",
     "items": [
      "sich beschäftigen mit"
-    ]
+    ],
+    "icon": "link"
    },
    {
     "label": "Gefühle",
@@ -982,27 +1007,31 @@
      "die Geborgenheit",
      "sich einfühlen",
      "beflügelnd"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Bewertung",
     "items": [
      "unbeschreiblich",
      "vielfältig"
-    ]
+    ],
+    "icon": "run"
    },
    {
     "label": "Kommunikation",
     "items": [
      "in Worte fassen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Liebe",
     "items": [
      "sich verlieben",
      "Liebe macht blind"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
@@ -1014,38 +1043,44 @@
      "die Vertrautheit",
      "vom Thron stoßen",
      "verzeihen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Verhalten",
     "items": [
      "sich verstellen",
      "die Absicht"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Psychologie",
     "items": [
      "das Bedürfnis"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Körper",
     "items": [
      "kribbeln"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Körpersprache",
     "items": [
      "die Mimik"
-    ]
+    ],
+    "icon": "body-scan"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "seinem Herzen folgen"
-    ]
+    ],
+    "icon": "point"
    }
   ]
  },

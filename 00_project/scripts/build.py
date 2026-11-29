@@ -407,8 +407,8 @@ def build_server_bundle(cfg):
     """Protected online edition: licence server + all built books (book data only reachable after activation)."""
     out = EXPORT / "server_bundle"
     if out.exists(): shutil.rmtree(out)
-    srv = ROOT / "05_digital" / "server"
-    shutil.copytree(srv, out, ignore=shutil.ignore_patterns("data", "books", "node_modules", "kv"))
+    srv = ROOT / "05_digital" / "server_b1"
+    shutil.copytree(srv, out, ignore=shutil.ignore_patterns("data", "books", "node_modules", "kv", "kv_pack"))
     cf = ROOT / "05_digital" / "cloudflare" / "public"
     if cf.exists(): shutil.rmtree(cf)
     for b in cfg["books"]:
@@ -428,4 +428,4 @@ def build_server_bundle(cfg):
 if __name__ == "__main__":
     main()
     write_hub(load_books())
-    if (ROOT / "05_digital" / "server").exists(): print("server bundle:", build_server_bundle(load_books()))
+    if (ROOT / "05_digital" / "server_b1").exists(): print("server bundle:", build_server_bundle(load_books()))

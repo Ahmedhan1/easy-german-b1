@@ -682,7 +682,9 @@
     "t": 70
    },
    "example_new": "In Berlin bewege ich mich mit dem Rad fort.",
-   "forms": "bewegt sich fort – hat sich fortbewegt"
+   "forms": "bewegt sich fort – hat sich fortbewegt",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v02",
@@ -697,7 +699,9 @@
     "text": "Mit den öffentlichen Verkehrsmitteln.",
     "t": 72
    },
-   "example_new": "Ich fahre mit öffentlichen Verkehrsmitteln zur Arbeit."
+   "example_new": "Ich fahre mit öffentlichen Verkehrsmitteln zur Arbeit.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v03",
@@ -713,7 +717,9 @@
     "t": 79
    },
    "example_new": "Ich werde meine alten Möbel nicht los.",
-   "forms": "wird los – ist losgeworden"
+   "forms": "wird los – ist losgeworden",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v04",
@@ -728,7 +734,9 @@
     "text": "Parkplatzsuche.",
     "t": 79
    },
-   "example_new": "Die Parkplatzsuche dauert ewig."
+   "example_new": "Die Parkplatzsuche dauert ewig.",
+   "icon": "search",
+   "icon_auto": true
   },
   {
    "id": "v05",
@@ -743,7 +751,9 @@
     "text": "weil ich eine Last weniger hatte",
     "t": 79
    },
-   "example_new": "Das ist eine große Last für mich."
+   "example_new": "Das ist eine große Last für mich.",
+   "icon": "mood-happy",
+   "icon_auto": true
   },
   {
    "id": "v06",
@@ -759,7 +769,9 @@
     "t": 96
    },
    "example_new": "Das alte Auto wurde verschrottet.",
-   "forms": "verschrottet – hat verschrottet"
+   "forms": "verschrottet – hat verschrottet",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v07",
@@ -774,7 +786,9 @@
     "text": "zum Schrottplatz gefahren",
     "t": 110
    },
-   "example_new": "Das Auto steht auf dem Schrottplatz."
+   "example_new": "Das Auto steht auf dem Schrottplatz.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v08",
@@ -789,7 +803,9 @@
     "text": "weil es Leihfahrräder",
     "t": 138
    },
-   "example_new": "Ich nehme ein Leihfahrrad."
+   "example_new": "Ich nehme ein Leihfahrrad.",
+   "icon": "bike",
+   "icon_auto": true
   },
   {
    "id": "v09",
@@ -820,7 +836,9 @@
     "text": "Wäre ein Mietwagen nicht eine Lösung?",
     "t": 184
    },
-   "example_new": "Im Urlaub nehmen wir einen Mietwagen."
+   "example_new": "Im Urlaub nehmen wir einen Mietwagen.",
+   "icon": "car",
+   "icon_auto": true
   },
   {
    "id": "v11",
@@ -835,7 +853,9 @@
     "text": "längere Strecken zurücklegen",
     "t": 207
    },
-   "example_new": "Wir haben 500 Kilometer zurückgelegt."
+   "example_new": "Wir haben 500 Kilometer zurückgelegt.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v12",
@@ -851,7 +871,9 @@
     "t": 207
    },
    "example_new": "Beruf und Familie sind schwer zu vereinbaren.",
-   "forms": "vereinbart – hat vereinbart"
+   "forms": "vereinbart – hat vereinbart",
+   "icon": "clock",
+   "icon_auto": true
   },
   {
    "id": "v13",
@@ -866,7 +888,9 @@
     "text": "Wir sind hier so gut angebunden.",
     "t": 266
    },
-   "example_new": "Das Dorf ist schlecht angebunden."
+   "example_new": "Das Dorf ist schlecht angebunden.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v14",
@@ -927,7 +951,9 @@
     "t": 511
    },
    "example_new": "Das Haus wird mit Solarstrom betrieben.",
-   "forms": "betreibt – hat betrieben"
+   "forms": "betreibt – hat betrieben",
+   "icon": "power",
+   "icon_auto": true
   },
   {
    "id": "v18",
@@ -1003,7 +1029,9 @@
     "text": "weg von den Verbrennern",
     "t": 670
    },
-   "example_new": "Ab wann werden keine Verbrenner mehr verkauft?"
+   "example_new": "Ab wann werden keine Verbrenner mehr verkauft?",
+   "icon": "engine",
+   "icon_auto": true
   },
   {
    "id": "v23",
@@ -1018,7 +1046,9 @@
     "text": "den öffentlichen Nahverkehr auszubauen",
     "t": 690
    },
-   "example_new": "Der Nahverkehr in Berlin ist gut."
+   "example_new": "Der Nahverkehr in Berlin ist gut.",
+   "icon": "train",
+   "icon_auto": true
   },
   {
    "id": "v24",
@@ -1033,7 +1063,9 @@
     "text": "Bauch gegen Vernunft",
     "t": 745
    },
-   "example_new": "Bei Entscheidungen kämpft oft Bauch gegen Vernunft."
+   "example_new": "Bei Entscheidungen kämpft oft Bauch gegen Vernunft.",
+   "icon": "body-scan",
+   "icon_auto": true
   },
   {
    "id": "v25",
@@ -1068,40 +1100,46 @@
      "angebunden",
      "der Verbrenner",
      "der Nahverkehr"
-    ]
+    ],
+    "icon": "train"
    },
    {
     "label": "Alltag",
     "items": [
      "loswerden",
      "vereinbaren"
-    ]
+    ],
+    "icon": "clock"
    },
    {
     "label": "Gefühle",
     "items": [
      "die Last"
-    ]
+    ],
+    "icon": "mood-happy"
    },
    {
     "label": "Wohnen",
     "items": [
      "ausbauen",
      "der Haushalt"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Kommunikation",
     "items": [
      "in Aussicht stellen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Beziehungen",
     "items": [
      "der Begleiter",
      "die Fernbeziehung"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Technik",
@@ -1110,19 +1148,22 @@
      "die Übergangstechnologie",
      "leistungsfähig",
      "die Ladestation"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Umwelt",
     "items": [
      "entsorgen"
-    ]
+    ],
+    "icon": "point"
    },
    {
     "label": "Entscheidungen",
     "items": [
      "Bauch gegen Vernunft"
-    ]
+    ],
+    "icon": "body-scan"
    }
   ]
  },
