@@ -9399,5 +9399,68 @@
    }
   ],
   "first_ep": 34
+ },
+ "textabkuerzungen": {
+  "title_de": "Abkürzungen beim Texten",
+  "title_en": "Abbreviations in text messages",
+  "level_note": null,
+  "explanation": "In German text messages, people often use abbreviations. Some are also used in formal writing (bzw., etc., evtl.), others are only informal (LG, HDGDL, vllt). In emails and formal letters, write the full words.",
+  "table": {
+   "head": [
+    "Abkürzung",
+    "Bedeutung"
+   ],
+   "rows": [
+    [
+     "LG / VG",
+     "Liebe Grüße / Viele Grüße"
+    ],
+    [
+     "vllt",
+     "vielleicht"
+    ],
+    [
+     "evtl.",
+     "eventuell"
+    ],
+    [
+     "bzw.",
+     "beziehungsweise"
+    ],
+    [
+     "eigtl.",
+     "eigentlich"
+    ],
+    [
+     "wsl.",
+     "wahrscheinlich"
+    ],
+    [
+     "HDL / HDGDL",
+     "Hab dich (ganz doll) lieb"
+    ],
+    [
+     "kA",
+     "keine Ahnung"
+    ]
+   ]
+  },
+  "examples_new": [
+   "Kommst du evtl. später? LG",
+   "Ich weiß es nicht, vllt morgen.",
+   "Danke für alles, HDGDL!"
+  ],
+  "pitfall": "HDGDL and HDL are only for close friends and family – never write them to colleagues!",
+  "quick_check": [
+   {
+    "q": "Was bedeutet „LG“?",
+    "a": "Liebe Grüße"
+   },
+   {
+    "q": "Was bedeutet „vllt“?",
+    "a": "vielleicht"
+   }
+  ],
+  "first_ep": 152
  }
 }
