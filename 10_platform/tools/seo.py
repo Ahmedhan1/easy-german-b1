@@ -23,6 +23,7 @@ PAGES = {
                      "كلم فريق dabei Deutsch على واتساب، ابعت سؤالك، أو احجز مكالمة تعارف مجانية عشان نختارلك الكورس المناسب.", True),
     "account/index.html": ("/account/", "دخول الطلاب – dabei Deutsch", "سجّل دخول أو اعمل حسابك في منصة dabei Deutsch لتعلم الألماني.", True),
     "verify/index.html": ("/verify/", "التحقق من شهادة – dabei Deutsch", "اتأكد من صحة شهادة صادرة من dabei Deutsch برقمها.", True),
+    "privacy.html": ("/privacy", "سياسة الخصوصية – dabei Deutsch", "سياسة الخصوصية وحماية البيانات في منصة dabei Deutsch.", True),
     "app/index.html": ("/app/", "منطقة الطالب – dabei Deutsch", "", False),
     "admin/index.html": ("/admin/", "لوحة التحكم – dabei Deutsch", "", False),
 }
