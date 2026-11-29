@@ -24,8 +24,9 @@ NEW_POLL = r'''function startPoll(ch) {
       const el = segs[idx];
       if (!follow || !box || Date.now() < (box._egUntil || 0) || box.scrollHeight <= box.clientHeight) return;
       const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-      if (top < box.scrollTop + 30 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 30) {
-        const target = Math.max(0, top - box.clientHeight / 3);
+      const h = Math.min(el.offsetHeight, box.clientHeight - 60);
+      if (top < box.scrollTop + 30 || top + h > box.scrollTop + box.clientHeight - 30) {
+        const target = Math.max(0, top - Math.max(30, Math.min(box.clientHeight / 3, box.clientHeight - h - 30)));
         box.scrollTo({ top: target, behavior: Math.abs(target - box.scrollTop) > box.clientHeight ? "auto" : "smooth" });
       }
     }, 400);
