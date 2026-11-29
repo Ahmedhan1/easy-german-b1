@@ -42,3 +42,8 @@
 - Full limit: a device unused for 60 days is replaced automatically. The customer can also remove a device on the start page (max 2 per 30 days).
 - Last use is written once a month per device (KV-write friendly).
 - Lost key: look it up in /admin by name or email. Leaked key: deactivate it, reset its devices, or create a new one.
+
+## app.js patches (patch_app.py, applied to every band at build time)
+- Transcript follows the video correctly. The line position is measured inside the transcript box, it only scrolls when the line is out of view,
+  and it pauses 8 s whenever the reader scrolls or touches the transcript. Browser-tested: the active line was visible 26/26 (it was 6/26 before).
+- The licence ping runs every 30 min.

@@ -56,13 +56,27 @@
   }
   function startPoll(ch) {
     clearInterval(pollTimer);
+    let last = -1;
     pollTimer = setInterval(() => {
+      const box = $(".transcript");
+      if (box && !box._egUser) {
+        box._egUser = true;
+        const pause = () => { box._egUntil = Date.now() + 8000; };
+        ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(ev => box.addEventListener(ev, pause, { passive: true }));
+      }
       if (!player || !player.getCurrentTime) return;
       const t = player.getCurrentTime(); let idx = -1;
       ch.transcript.forEach((s, i) => { if (s.t <= t + 0.3) idx = i; });
-      const segs = $$(".seg"); segs.forEach(e => e.classList.remove("on"));
-      if (idx >= 0 && segs[idx]) { segs[idx].classList.add("on"); if (follow) { const box = $(".transcript"); const el = segs[idx];
-        if (box && (el.offsetTop < box.scrollTop + 40 || el.offsetTop > box.scrollTop + box.clientHeight - 80)) box.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" }); } }
+      const segs = $$(".seg");
+      if (idx !== last) { if (segs[last]) segs[last].classList.remove("on"); last = idx; if (segs[idx]) segs[idx].classList.add("on"); }
+      if (idx < 0 || !segs[idx]) return;
+      const el = segs[idx];
+      if (!follow || !box || Date.now() < (box._egUntil || 0) || box.scrollHeight <= box.clientHeight) return;
+      const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+      if (top < box.scrollTop + 30 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 30) {
+        const target = Math.max(0, top - box.clientHeight / 3);
+        box.scrollTo({ top: target, behavior: Math.abs(target - box.scrollTop) > box.clientHeight ? "auto" : "smooth" });
+      }
     }, 400);
   }
   function stopPlayer() { clearInterval(pollTimer); if (player && player.destroy) try { player.destroy(); } catch (e) {} player = null; }
@@ -414,7 +428,7 @@
     const w = document.createElement("div"); w.className = "licensee"; w.textContent = "Lizenziert für " + window.LICENSEE.name + " · " + window.LICENSEE.device; document.body.appendChild(w);
     const lib = document.createElement("a"); lib.href = "/"; lib.textContent = "⌂ Bibliothek"; lib.className = "libbtn"; $(".topnav").prepend(lib);
     const chk = () => fetch("/api/check", { cache: "no-store" }).then(r => { if (r.status === 401) location.href = "/"; }).catch(() => {});
-    setInterval(chk, 5 * 60e3); chk();
+    setInterval(chk, 30 * 60e3);
   }
   updateDue(); route();
 })();

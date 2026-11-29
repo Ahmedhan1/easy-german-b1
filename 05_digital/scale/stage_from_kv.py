@@ -8,7 +8,8 @@ BASE = f"https://api.cloudflare.com/client/v4/accounts/{A}/storage/kv/namespaces
 S = requests.Session(); S.headers["Authorization"] = "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 SECRET = {"index.html", "book-data.js"}
-POLL_OLD, POLL_NEW = "setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from patch_app import patch
 
 def get(k):
     for _ in range(5):
@@ -27,7 +28,7 @@ def keys(prefix):
 def write(path, data):
     name = path.rsplit("/", 1)[1]
     if name in SECRET: return
-    if name == "app.js": data = data.replace(POLL_OLD.encode(), POLL_NEW.encode())
+    if name == "app.js": data = patch(data.decode("utf-8")).encode("utf-8")
     f = OUT + path; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "wb").write(data)
 
 books = json.loads(get("pack:/_meta/books.json"))
