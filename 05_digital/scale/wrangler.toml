@@ -4,6 +4,10 @@ name = "easygerman-a1"
 main = "src/worker.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
+routes = [
+  { pattern = "easygerman.eu.org", custom_domain = true },
+  { pattern = "www.easygerman.eu.org", custom_domain = true },
+]
 
 rules = [ { type = "Text", globs = ["**/*.html"], fallthrough = false } ]
 

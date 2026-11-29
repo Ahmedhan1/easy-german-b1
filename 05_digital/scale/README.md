@@ -19,3 +19,9 @@
    - `wrangler deploy` uploads the Worker and the assets. The existing secrets are kept.
 3. Every later Worker deploy (including from the B2 project) must use this `wrangler.toml` `[assets]` block.
    Otherwise the assets are dropped, and the site falls back to the slower KV path.
+
+## Domain
+- `easygerman.eu.org` + `www` are attached as Worker Custom Domains (zone `65b4793528e6179119a885b01f9f5cc5`,
+  nameservers `cass.ns.cloudflare.com` / `cullen.ns.cloudflare.com`, eu.org request `20261129111237-arf-49455`).
+- DNS, certificate, Always-HTTPS, TLS ≥ 1.2 are already set; the site goes live by itself once eu.org delegates the name.
+- `workers.dev` stays on as well. Keep the `routes` block in every deploy so the domain is not dropped.
