@@ -1,4 +1,4 @@
-"""Pack the B1 interactive books into the production 'pack:' KV format (like A2): band12..band18.
+"""Pack the B1 interactive books into the production 'pack:' KV format (like A2): band21..band27.
 Output: kv_pack/<key-as-filename> files + plan.json (key -> file). book-data.js gets the new band number (no)."""
 import json, hashlib, re
 from pathlib import Path
@@ -7,7 +7,7 @@ OUT.mkdir(exist_ok=True); [f.unlink() for f in OUT.iterdir()]
 CH = 10 * 2**20; plan = {}; meta = []
 cfg = json.load(open(ROOT / "00_project/books.json"))
 for b in cfg["books"]:
-    src = IA / f"EasyGerman_B1_Band{b['no']}"; n = b["no"] + 6           # 6..12 -> 12..18
+    src = IA / f"EasyGerman_B1_Band{b['no']}"; n = b["no"] + 15          # 6..12 -> 21..27 (A1 1-5, A2 6-11, B2 12-16)
     files = []
     for f in sorted(src.rglob("*")):
         if not f.is_file(): continue
