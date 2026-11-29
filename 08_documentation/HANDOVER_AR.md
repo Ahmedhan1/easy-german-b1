@@ -50,6 +50,15 @@ python3 00_project/scripts/build.py --books 6 --only screen   # معاينة س�
 - الرفع بيتعمل من GitHub: Actions ← "Deploy Worker with static assets" ← Run (محتاج secret اسمه `CLOUDFLARE_API_TOKEN`).
 - **أي رفع للـ Worker بعد كده لازم يبقى من `05_digital/scale/wrangler.toml`** (فيه الصور والدومين). التفاصيل في `05_digital/scale/README.md`.
 
+## الدخول بالكود
+- العميل بيدخل الكود مرة واحدة على كل جهاز. الدخول بيتجدد لوحده لسنة من آخر زيارة.
+- الكود بيظهر للعميل في الصفحة الرئيسية ومعاه زرار نسخ، عشان يستخدمه على أجهزته التانية (لحد 3 أجهزة).
+- لو العميل ضيّع الكود، دوّر عليه في `/admin`. ولو اتسرب، اقفله أو امسح الأجهزة أو اعمل كود جديد.
+
+## اللينكات
+- للعملاء: `https://easydeutsch.pages.dev`، والاحتياطي `https://easygerman-a1.gymio-lic.workers.dev`.
+- للأدمن: `https://easydeutsch.pages.dev/admin`.
+
 ## الدومين
 - `easygerman.eu.org` و`www`، طلب eu.org رقم `20261129111237-arf-49455`، والسيرفرات `cass.ns.cloudflare.com` و`cullen.ns.cloudflare.com`.
 - مربوط بالـ Worker، ومعاه HTTPS وتحويل تلقائي لـ https. هيشتغل لوحده أول ما eu.org يوافق.

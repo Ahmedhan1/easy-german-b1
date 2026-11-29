@@ -3,7 +3,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 
 // src/worker.js
 import ADMIN_HTML from "./admin.html";
-var SESSION_DAYS = 30;
+var SESSION_DAYS = 365, REFRESH_DAYS = 7;
 var enc = new TextEncoder();
 var b64u = /* @__PURE__ */ __name((buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
 var b64uStr = /* @__PURE__ */ __name((s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64uStr");
@@ -190,7 +190,7 @@ async function readSession(env, req) {
   if (lic.expires && Date.parse(lic.expires) < Date.now()) return null;
   const dev = lic.devices.find((d) => d.id === o.d);
   if (!dev) return null;
-  return { lic, dev };
+  return { lic, dev, exp: o.e };
 }
 __name(readSession, "readSession");
 async function adminOk(env, req) {
@@ -251,8 +251,21 @@ var LEVELS = {
   B1: { name: "B1", de: "Mittelstufe", en: "Intermediate", ar: "\u0645\u062A\u0648\u0633\u0637", color: "#5B3A8E", dark: "#2E1A4D" },
   B2: { name: "B2", de: "Selbstst\xE4ndige Sprachverwendung", en: "Upper intermediate", ar: "\u0641\u0648\u0642 \u0627\u0644\u0645\u062A\u0648\u0633\u0637", color: "#8E2B2B", dark: "#3E0D10" }
 };
+var SESS = new WeakMap();
 var worker_default = {
   async fetch(req, env) {
+    const res = await handle(req, env);
+    const s = SESS.get(req);
+    if (s && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
+      const r = new Response(res.body, res);
+      r.headers.append("Set-Cookie", `egs=${await makeSession(env, s.lic.key, s.dev.id)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`);
+      return r;
+    }
+    return res;
+  }
+};
+async function handle(req, env) {
+  {
     const u = new URL(req.url), p = decodeURIComponent(u.pathname), ip = req.headers.get("CF-Connecting-IP") || "0";
     if (!env.SECRET || env.SECRET.length < 24 || !env.ADMIN_PASSWORD) return new Response("Server not configured: set SECRET and ADMIN_PASSWORD.", { status: 500 });
     if (p === "/api/activate" && req.method === "POST") {
@@ -326,6 +339,7 @@ var worker_default = {
       return new Response(null, { status: 302, headers: { Location: await presign(env, `site/band${am[1]}${am[2]}`), "Cache-Control": "private, max-age=3000" } });
     }
     const s = await readSession(env, req);
+    if (s) SESS.set(req, s);
     if (p === "/api/check") return json({ ok: !!s, name: s && s.lic.name }, s ? 200 : 401);
     if (p === "/" || p === "/index.html") {
       if (!s) return html(page("Easy German \u2013 Login", `<div class="card"><h2>Interaktive Ausgabe</h2><p>Bitte gib deinen pers\xF6nlichen Lizenzschl\xFCssel ein.<br><span class="muted">Please enter your personal licence key. One key works on up to ${maxDev(env)} of your devices.</span></p>
@@ -336,7 +350,7 @@ var worker_default = {
         return `<a class="lv${own.length ? "" : " off"}" href="/${L.name.toLowerCase()}" style="background:linear-gradient(135deg,${L.color},${L.dark})"><div class="big">${L.name}</div><div class="nm">${L.de} \xB7 ${L.en}</div><div class="ar" dir="rtl">${L.ar}</div>
           <span class="st">${own.length ? `${own.length} von ${bs.length} B\xE4nden freigeschaltet` : "nicht freigeschaltet"}</span>${first ? `<img src="/band${first.no}/img/cover.jpg" alt="" onerror="this.remove()">` : ""}</a>`;
       }).join("");
-      return html(page("Easy German \u2013 Niveau w\xE4hlen", `<p>Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 ${esc(s.dev.name)} \xB7 <a href="/logout">Abmelden</a></p><h2>Welches Niveau? <span class="muted">\xB7 Choose your level \xB7 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></h2><div class="lvgrid">${tiles}</div>`));
+      return html(page("Easy German \u2013 Niveau w\xE4hlen", `<p>Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 ${esc(s.dev.name)} \xB7 <a href="/logout">Abmelden</a></p><p class="muted">Dein Lizenzschl\xFCssel \xB7 Your licence key \xB7 \u0643\u0648\u062F\u0643: <code id="lk" style="font-size:16px;color:#111;background:#fff;padding:3px 8px;border-radius:6px">${esc(s.lic.key)}</code> <button style="width:auto;margin:0 0 0 6px;padding:4px 12px;font-size:14px" onclick="navigator.clipboard.writeText(document.getElementById('lk').textContent).then(()=>{this.textContent='\u2713'})">Kopieren \xB7 Copy</button><br>F\xFCr weitere Ger\xE4te (max. ${s.lic.maxDevices || maxDev(env)}). \xB7 Use it on your other devices.</p><h2>Welches Niveau? <span class="muted">\xB7 Choose your level \xB7 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></h2><div class="lvgrid">${tiles}</div>`));
     }
     const lv = p.match(/^\/(a1|a2|b1|b2)\/?$/);
     if (lv) {

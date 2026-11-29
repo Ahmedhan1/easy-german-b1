@@ -31,3 +31,10 @@
 - `pages/_worker.js` forwards every request to the Worker.
 - `pages/_routes.json` keeps img/fonts/app.js/app.css as free static files (served from the same `dist/`).
 - It is deployed by the same GitHub workflow. The token needs **Cloudflare Pages: Edit** as well.
+
+## Login (licence key)
+- A session lasts 365 days and renews by itself. When it is older than 7 days, any visit issues a fresh 365-day cookie.
+  A customer who keeps studying never re-enters the key on the same device.
+- Old 30-day cookies are upgraded on the next visit.
+- The level page shows the customer's own key with a copy button, so they can use it on their other devices (device limit unchanged).
+- Lost key: look it up in /admin by name or email. Leaked key: deactivate it, reset its devices, or create a new one.
