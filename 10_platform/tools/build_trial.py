@@ -78,6 +78,12 @@ css = patch_css(get("app.css").decode("utf-8")) + """
 .trialbar .left{font-family:Inter,sans-serif;background:#F2B705;color:#0F1626;border-radius:8px;padding:3px 8px}
 .topbar{top:46px}
 """
+# the sticky trial bar sits above the lesson header: offset header, tabs, side menu and player by its real height
+for x, y in [(".topbar { position: sticky; top: 0; z-index: 20;", ".topbar { position: sticky; top: var(--tbh, 0px); z-index: 20;"),
+             ("position: sticky; top: 52px; height: calc(100vh - 52px); overflow: auto; }", "position: sticky; top: calc(var(--tbh, 0px) + var(--tph, 52px)); height: calc(100vh - var(--tbh, 0px) - var(--tph, 52px)); overflow: auto; }"),
+             (".tabs { position: sticky; top: 52px; z-index: 10;", ".tabs { position: sticky; top: calc(var(--tbh, 0px) + var(--tph, 52px)); z-index: 10;"),
+             (".player { position: sticky; top: 110px; }", ".player { position: sticky; top: calc(var(--tbh, 0px) + var(--tph, 52px) + 58px); }")]:
+    css = css.replace(x, y)
 open(os.path.join(OUT, "app.css"), "w", encoding="utf-8").write(css)
 html = get("index.html").decode("utf-8")
 html = html.replace("<title>Easy German A1 – Interaktiv</title>", "<title>Probekapitel A1.2 – dabei Deutsch</title>")
