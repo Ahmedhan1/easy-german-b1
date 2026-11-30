@@ -48,7 +48,8 @@ export function makeMiniflare(env, root = ROOT) {
   fs.mkdirSync(P.data, { recursive: true });
   const siteVars = {
     ...pick(env, ["SECRET", "ADMIN_PASSWORD", "TURNSTILE_SECRET", "TURNSTILE_SITEKEY", "GOOGLE_CLIENT_ID", "GROQ_API_KEY", "GEMINI_API_KEY",
-      "RESEND_API_KEY", "BREVO_API_KEY", "MAIL_FROM", "AI_MOCK", "MAIL_MOCK"]),
+      "RESEND_API_KEY", "BREVO_API_KEY", "MAIL_FROM", "AI_MOCK", "MAIL_MOCK", "OPENROUTER_API_KEY",
+      ...Object.keys(env).filter((k) => /^(GROQ|GEMINI|OPENROUTER)_API_KEY_[2-9]$/.test(k))]),
     SELF_HOSTED: "1",
   };
   const booksVars = {

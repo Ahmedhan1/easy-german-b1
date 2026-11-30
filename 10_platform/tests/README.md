@@ -23,6 +23,7 @@ Run each test in a second terminal, for example `node tests/qa_regress.js`.
 
 | Test | What it checks | Expected |
 |---|---|---|
+| `aikeys_unit.mjs` | No network: several Groq keys, OpenRouter fallback, keys masked and never in settings or config | `15 passed, 0 failed` (run with `node --no-warnings`) |
 | `qa_regress.js` | Regression tests for the QA reports: book keys, certificate rules, in-page dialogs, rank, readiness | `14 passed, 0 failed` |
 | `mailtest.js` | Email verification, password reset, WhatsApp fallback | `20 passed, 0 failed` |
 | `e2e3.js`, `e2e4.js` | Student journey: placement, trainer review, homework, level exam, certificates, verification, Excel export | `JS ERRORS: none` |

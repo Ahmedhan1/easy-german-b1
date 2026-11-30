@@ -25,7 +25,7 @@ Read this whole file before you touch code, then read the task prompt you were g
   - the "ready to sell" checklist, the capacity panel and alarms, and the e-signature.
 - **Interactive books** (separate app, licence key login): 23 books A1–B2 with video, synced transcript, exercises, flashcards and shadowing. They are reached from the student area.
   - At `https://books.dabeideutsch.com` (Pages project `easydeutsch`, custom domain). The old `https://easydeutsch.pages.dev` still works.
-- **Instant correction / quick answers**: Groq (several models with fallback), Gemini as a backup, Whisper for speech.
+- **Instant correction / quick answers**: Groq, OpenRouter (free `:free` models) and Gemini, in an order the admin chooses. Each provider can have **several API keys**: Cloudflare secrets (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, comma-separated or `_2`…`_9`) plus keys added in the admin panel (stored in the `settings` row `ai_keys`, never sent to the browser, shown masked). A key that returns 429 rests for 1 minute, and one that returns 401 rests for 1 hour. Whisper (Groq) handles speech. Unit test: `node tests/aikeys_unit.mjs`.
 - **Email**: verification and password reset, via Resend, Cloudflare Email or Brevo; the first one configured wins. There is a WhatsApp fallback when no mail provider is set.
 
 ### Honesty rule for wording (owner's decision, keep it)
@@ -76,7 +76,7 @@ Read this whole file before you touch code, then read the task prompt you were g
 | R2 `UPLOADS` | `dabei-uploads` (recordings, files, `private/trial-book-data.js`) |
 | KV `LIC` | `17a4d70090de4f6ebdebd0bcf622b5d2` (book licences, shared with the books Worker) |
 
-- Secrets (names only): `SECRET`, `ADMIN_PASSWORD`, `TURNSTILE_SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`, and optional `RESEND_API_KEY` / `CF_EMAIL_TOKEN` / `BREVO_API_KEY`.
+- Secrets (names only): `SECRET`, `ADMIN_PASSWORD`, `TURNSTILE_SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, and optional `RESEND_API_KEY` / `CF_EMAIL_TOKEN` / `BREVO_API_KEY`.
 - Vars: `GOOGLE_CLIENT_ID`, `TURNSTILE_SITEKEY`.
 
 **Worker `easygerman-a1`** (the books):

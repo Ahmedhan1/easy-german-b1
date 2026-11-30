@@ -134,6 +134,7 @@ code{background:#0b1222;padding:1px 6px;border-radius:6px;direction:ltr;display:
   <div class="card" id="secrets"><b>٤) المفاتيح</b> <span class="small mut">بتتحفظ على السيرفر بس، في ملف مقفول. مش بتتحفظ على الجهاز ده.</span>
     <div class="row"><div><label for="eAdm">باسورد لوحة الإدارة *</label><input id="eAdm" type="password" dir="ltr"></div><div><label for="eBAdm">باسورد إدارة الكتب (لو فاضي = نفس باسورد الأدمن)</label><input id="eBAdm" type="password" dir="ltr"></div></div>
     <div class="row"><div><label for="eGroq">GROQ_API_KEY (التصحيح الفوري)</label><input id="eGroq" type="password" dir="ltr"></div><div><label for="eGem">GEMINI_API_KEY (احتياطي)</label><input id="eGem" type="password" dir="ltr"></div></div>
+    <div class="row"><div><label for="eOr">OPENROUTER_API_KEY (احتياطي – اختياري)</label><input id="eOr" type="password" dir="ltr"></div><div class="small mut" style="padding-top:30px">مفاتيح Groq زيادة تقدر تضيفها بعدين من لوحة الأدمن ← التصحيح الفوري. لو عندك كذا مفتاح Groq هنا افصلهم بفاصلة.</div></div>
     <div class="row"><div><label for="eRes">RESEND_API_KEY (الإيميلات)</label><input id="eRes" type="password" dir="ltr"></div><div><label for="eGoo">GOOGLE_CLIENT_ID (الدخول بجوجل)</label><input id="eGoo" dir="ltr" value="1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com"></div></div>
     <div class="row"><div><label for="eTsK">TURNSTILE_SITEKEY</label><input id="eTsK" dir="ltr" value="0x4AAAAAAGYcaAV00RiRTjKf"></div><div><label for="eTsS">TURNSTILE_SECRET</label><input id="eTsS" type="password" dir="ltr"></div></div>
     <p class="small mut">Turnstile (الحماية من البوتات) من Cloudflare: لو الحساب مقفول سيب الاتنين فاضيين والحماية دي هتقف. الطلاب هيحتاجوا يعملوا تسجيل دخول تاني بعد النقل (مرة واحدة).</p>
@@ -248,7 +249,7 @@ $("#goBtn").onclick = async () => {
   const s = server(), mode = document.querySelector("input[name=mode]:checked").value;
   if (!s.host || !s.password) return alertBox($("#mvLog"), "اكتب بيانات السيرفر في الخطوة ١");
   if (!confirm(mode === "code" ? "تحديث الكود على السيرفر؟" : "هيتم تركيب المنصة ونقل البيانات للسيرفر ده. لو فيه بيانات قديمة عليه هتتحفظ نسخة منها وتتبدّل. نكمل؟")) return;
-  const env = mode === "code" ? null : { ADMIN_PASSWORD: $("#eAdm").value, BOOKS_ADMIN_PASSWORD: $("#eBAdm").value, GROQ_API_KEY: $("#eGroq").value, GEMINI_API_KEY: $("#eGem").value, RESEND_API_KEY: $("#eRes").value, GOOGLE_CLIENT_ID: $("#eGoo").value, TURNSTILE_SITEKEY: $("#eTsS").value ? $("#eTsK").value : "", TURNSTILE_SECRET: $("#eTsS").value };
+  const env = mode === "code" ? null : { ADMIN_PASSWORD: $("#eAdm").value, BOOKS_ADMIN_PASSWORD: $("#eBAdm").value, GROQ_API_KEY: $("#eGroq").value, GEMINI_API_KEY: $("#eGem").value, OPENROUTER_API_KEY: $("#eOr").value, RESEND_API_KEY: $("#eRes").value, GOOGLE_CLIENT_ID: $("#eGoo").value, TURNSTILE_SITEKEY: $("#eTsS").value ? $("#eTsK").value : "", TURNSTILE_SECRET: $("#eTsS").value };
   const r = await api("deploy", { ...s, site: $("#dS").value, books: $("#dB").value, email: $("#acme").value, mode, backup: $("#bkPick").value, env });
   if (!r.ok) return alertBox($("#mvLog"), r.error);
   lock($("#goBtn"), true); const j = await follow(r.job, $("#mvLog"), $("#mvBar")); lock($("#goBtn"), false);
