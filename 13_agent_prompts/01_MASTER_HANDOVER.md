@@ -24,7 +24,7 @@ Read this whole file before you touch code, then read the task prompt you were g
   - homework queue, sessions and slots, trainers, settings (all site texts and prices);
   - the "ready to sell" checklist, the capacity panel and alarms, and the e-signature.
 - **Interactive books** (separate app, licence key login): 23 books A1–B2 with video, synced transcript, exercises, flashcards and shadowing. They are reached from the student area.
-  - Today at `https://easydeutsch.pages.dev`. Planned: `books.dabeideutsch.com`, which needs the owner's approval for DNS.
+  - At `https://books.dabeideutsch.com` (Pages project `easydeutsch`, custom domain). The old `https://easydeutsch.pages.dev` still works.
 - **Instant correction / quick answers**: Groq (several models with fallback), Gemini as a backup, Whisper for speech.
 - **Email**: verification and password reset, via Resend, Cloudflare Email or Brevo; the first one configured wins. There is a WhatsApp fallback when no mail provider is set.
 
@@ -163,7 +163,6 @@ Tables: `settings` (JSON per key), `packages`, `leads`, `users`, `enrollments`, 
 ## 9. Open items you may be asked about
 
 - **Resend.** The owner adds the domain in the Resend dashboard (DNS records via Cloudflare) and adds `RESEND_API_KEY` as a Pages secret. Then `config.mail` becomes true, and you send one test email to the owner's address.
-- **`books.dabeideutsch.com`.** Waiting for the owner's approval to add DNS.
 - **Security.** Recommend rotating the Groq/Gemini keys and the Google client secret, and changing the admin password, if this has not been done yet.
 - **Copyright.** Easy German licence for the book videos (see rule 9).
 
