@@ -57,6 +57,25 @@ async function clickAll(page, tag, container, reopen) {
       await clickAll(a, `admin/${dev}/${v}`, '#view', open);
     }
     await ac.close();
+    // ---------- trainer (made by the admin pass above if missing) ----------
+    if (process.env.TR_LOGIN) {
+      const tc = await b.newContext({ viewport: vp }); const t = await tc.newPage(); await watch(t, `trainer/${dev}`);
+      await t.goto(L + '/admin/'); await t.fill('#em', process.env.TR_LOGIN); await t.fill('#pw', process.env.TR_PW || 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { timeout: 20000 }); await t.waitForTimeout(800);
+      const tv = await t.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
+      if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
+      for (const [v, name] of tv) {
+        const open = async () => { await t.click(`.side button[data-v="${v}"]`, { force: true }).catch(() => {}); await t.waitForTimeout(900); };
+        await open();
+        const txt = (await t.locator('#view').innerText().catch(() => '')).trim();
+        if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`trainer/${dev} view "${name}" stayed empty`);
+        await clickAll(t, `trainer/${dev}/${v}`, '#view', open);
+      }
+      // every recording on the trainer's pages must play (no 403/404)
+      const bad = await t.evaluate(async () => { const out = []; for (const v of ['queue', 'placements']) { document.querySelector(`.side button[data-v="${v}"]`)?.click(); await new Promise((r) => setTimeout(r, 1500));
+        for (const a of document.querySelectorAll('#view audio[src]')) { const r = await fetch(a.src); if (!r.ok) out.push(v + ' ' + r.status + ' ' + a.getAttribute('src').slice(0, 60)); } } return out; });
+      bad.forEach((x) => fails.push(`trainer/${dev} recording does not play: ${x}`));
+      await tc.close();
+    }
     // ---------- student ----------
     for (const lg of ['ar', 'en', 'de']) {
       const sc = await b.newContext({ viewport: vp }); const s = await sc.newPage(); await watch(s, `app/${dev}/${lg}`);
