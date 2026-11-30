@@ -1,0 +1,42 @@
+# Tests (Playwright, against a local copy)
+
+## Setup
+
+Run these from `10_platform/`:
+
+```bash
+cat > .dev.vars <<'E'
+SECRET=local-only-secret-at-least-24-characters-long
+ADMIN_PASSWORD=local-test-pass-123
+AI_MOCK=1
+MAIL_MOCK=1
+E
+for f in schema.sql migrations/*.sql; do npx wrangler@4 d1 execute dabei --local --file "$f"; done   # first time only
+npx wrangler@4 pages dev --port 8788 --ip 127.0.0.1
+```
+
+`.dev.vars` is git-ignored. Never put real keys in it. `AI_MOCK=1` and `MAIL_MOCK=1` keep the tests offline: the instant correction returns fixed answers, and emails are stored in `mail_log` instead of being sent.
+
+## Run
+
+Run each test in a second terminal, for example `node tests/qa_regress.js`.
+
+| Test | What it checks | Expected |
+|---|---|---|
+| `qa_regress.js` | Regression tests for the QA reports: book keys, certificate rules, in-page dialogs, rank, readiness | `14 passed, 0 failed` |
+| `mailtest.js` | Email verification, password reset, WhatsApp fallback | `20 passed, 0 failed` |
+| `e2e3.js`, `e2e4.js` | Student journey: placement, trainer review, homework, level exam, certificates, verification, Excel export | `JS ERRORS: none` |
+| `audit2.js` | Every page (desktop + mobile) in AR, EN and DE: overflow, missing translation keys, raw keys, CSP, Arabic left on EN/DE pages, and **AI wording on public pages** | `NO ISSUES`. The Google sign-in "origin is not allowed" message on `/account/` is expected on localhost. |
+| `langsw.js` | The language switch applies without a manual refresh | every line `OK` |
+| `captest.js` | Capacity panel, alarm email (once a day), quick questions pause at 90 % tokens, homework correction keeps working | Read the printed lines |
+| `synctest.js` | Book progress sync between two devices, upload when a tab closes | Read the printed lines |
+| `trial.js`, `coach.js` | Free trial chapter and the instant-answer chat | `JS ERRORS: none` |
+
+Set `BASE=...` to test another address. Screenshots and downloads go to the temp folder, or to `OUT=...`.
+Clear the rate-limit table between long runs:
+
+```bash
+npx wrangler@4 d1 execute dabei --local --command "DELETE FROM hits"
+```
+
+The self-hosted server (`12_ops/selfhost`) passes the same tests. Start it with `DABEI_TEST=1`; it then answers `/__test/sql` and `/__test/kv` on localhost only, and the tests can use those instead of wrangler.

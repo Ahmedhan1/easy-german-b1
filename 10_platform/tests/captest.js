@@ -1,0 +1,24 @@
+// Run from 10_platform: BASE=http://127.0.0.1:8788 node tests/captest.js  (see tests/README.md)
+const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'fixtures'), __OUT = process.env.OUT || __OS.tmpdir();
+const { chromium } = require('playwright'); const { execSync } = require('child_process');
+const L = (process.env.BASE || 'http://127.0.0.1:8788'), ROOT = __P.resolve(__dirname, '..');
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(L + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.click('#lf button'); await p.waitForSelector('.kpi');
+  const S = await p.evaluate(() => fetch('/api/admin/settings').then((r) => r.json()));
+  await p.evaluate(() => fetch('/api/admin/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ alerts: { email: 'owner@example.com' } }) }));
+  await p.click('.side button[data-v="overview"]'); await p.waitForTimeout(2500);
+  console.log('capacity panel:', (await p.$eval('#capBox', (e) => e.innerText)).split('\n').filter(Boolean).slice(0, 9).join(' | '));
+  await p.screenshot({ path: __P.join(__OUT, 'capacity.png'), clip: { x: 0, y: 0, width: 1366, height: 900 } });
+  const mails1 = sql("SELECT COUNT(*) n FROM mail_log WHERE kind = 'alarm'")[0].n;
+  await p.evaluate(() => fetch('/api/admin/capacity').then((r) => r.json())); const mails2 = sql("SELECT COUNT(*) n FROM mail_log WHERE kind = 'alarm'")[0].n;
+  console.log('alarm emails sent:', mails1, '| after reloading again:', mails2, '(same = once per day)');
+  console.log('alarm subjects:', sql("SELECT substr(body,1,80) b FROM mail_log WHERE kind = 'alarm'").map((r) => r.b.split('\n')[0]).join(' || '));
+  const s2 = await b.newContext(); const q = await s2.newPage(); await q.goto(L + '/account/');
+  await q.evaluate(() => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'nour1795978591827@example.com', password: 'secret123' }) }));
+  const chat = await q.evaluate(() => fetch('/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'Was heißt Haus?' }], lang: 'ar' }) }).then((r) => r.json()));
+  console.log('quick questions at 93% tokens:', JSON.stringify(chat).slice(0, 140));
+  const hw = await q.evaluate(() => fetch('/api/ai/homework', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'Ich heiße Mona und ich wohne in Kairo seit drei Jahren.', task: 'Stell dich vor', level: 'A1' }) }).then((r) => r.json()));
+  console.log('homework correction still works:', !!(hw.ok && hw.ai), hw.error || '');
+  await p.evaluate((S) => fetch('/api/admin/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ alerts: S.alerts || { email: '' } }) }), S);
+  console.log('JS ERRORS:', errs.join(' | ') || 'none'); await b.close(); })();
