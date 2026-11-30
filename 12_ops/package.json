@@ -1,0 +1,8 @@
+{
+  "name": "dabei-ops",
+  "private": true,
+  "type": "module",
+  "description": "dabei Deutsch ops tool: backup, hosting advisor, move to your own server.",
+  "engines": { "node": ">=20" },
+  "dependencies": { "ssh2": "1.16.0" }
+}

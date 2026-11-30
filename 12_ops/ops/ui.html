@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة dabei – النسخ والنقل</title>
+<style>
+:root{--bg:#0f1626;--card:#16213a;--line:#2a3a5e;--tx:#eef2fb;--mut:#9fb0d0;--gold:#f2b705;--ok:#2fbf71;--err:#ff6b6b;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 Tahoma,"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#0b1222;position:sticky;top:0;z-index:5}
+header b{font-size:20px}header span{color:var(--mut);font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}
+nav{border-left:1px solid var(--line);padding:12px}nav button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--tx);padding:11px 12px;border-radius:10px;font:inherit;cursor:pointer;margin-bottom:4px}
+nav button.on,nav button:hover{background:var(--card)}nav button i{font-style:normal;color:var(--gold);margin-left:8px}
+main{padding:22px 26px;max-width:980px}section{display:none}section.on{display:block}
+h2{margin:0 0 6px;font-size:24px}h3{margin:22px 0 8px;font-size:18px}p.l{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1222;color:var(--tx);font:inherit}
+input[dir=ltr]{text-align:left}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.btn{display:inline-block;background:var(--gold);color:#111;border:0;border-radius:10px;padding:10px 18px;font:700 15px Tahoma,Arial;cursor:pointer;margin:12px 0 0 8px}
+.btn.sec{background:#26385f;color:var(--tx)}.btn.red{background:var(--err);color:#fff}.btn:disabled{opacity:.5;cursor:wait}
+.log{background:#060b16;border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:300px;overflow:auto;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;direction:rtl;margin-top:12px}
+.bar{height:10px;background:#0b1222;border-radius:9px;overflow:hidden;margin-top:10px;display:none}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ok{color:var(--ok)}.err{color:var(--err)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+.prov{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.prov.top{border-color:var(--gold)}.prov h4{margin:0 0 6px;font-size:17px}
+.tag{display:inline-block;background:#26385f;border-radius:7px;padding:1px 8px;margin:2px;font-size:13px}.tag.g{background:#1d4d35}
+ol li,ul li{margin:4px 0}.small{font-size:13px}.msg{margin-top:10px}
+code{background:#0b1222;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{border:0;display:flex;overflow:auto}nav button{white-space:nowrap}.row,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>dabei Deutsch</b><span>أداة النسخ الاحتياطي والنقل لسيرفر خاص</span></header>
+<div class="wrap">
+<nav id="nav">
+  <button data-s="home" class="on"><i>①</i>البداية</button>
+  <button data-s="cf"><i>②</i>ربط Cloudflare</button>
+  <button data-s="bk"><i>③</i>النسخ الاحتياطي</button>
+  <button data-s="host"><i>④</i>اختيار الاستضافة</button>
+  <button data-s="move"><i>⑤</i>النقل للسيرفر</button>
+  <button data-s="dns"><i>⑥</i>تحويل الدومين</button>
+  <button data-s="check"><i>⑦</i>فحص الموقع</button>
+</nav>
+<main>
+<section id="home" class="on">
+  <h2>الأداة دي بتعمل إيه؟</h2>
+  <p class="l">بتحمي المنصة لو حصلت مشكلة في حساب Cloudflare أو الأعداد زادت عن الخطة المجانية. بتنقل الموقع والكتب والطلاب لسيرفر خاص، ولا حاجة بتضيع.</p>
+  <div class="card">
+    <ol>
+      <li><b>اربط Cloudflare</b> مرة واحدة بتوكن قراءة بس.</li>
+      <li><b>اعمل نسخة احتياطية</b> على جهازك، وفعّلها يومية أوتوماتيك.</li>
+      <li><b>اختار استضافة</b> بتقبل فوري أو فودافون كاش أو انستاباي، واشتري السيرفر اللي الأداة بتقولك عليه.</li>
+      <li><b>انقل</b>: اكتب الـ IP والباسورد والأداة بتعمل كل حاجة (5–15 دقيقة).</li>
+      <li><b>حوّل الدومين</b> للسيرفر الجديد، و<b>افحص</b> إن كل حاجة شغالة.</li>
+    </ol>
+  </div>
+  <div class="card" id="homeState">…</div>
+  <div class="card small mut">متى تنقل؟ لما لوحة الإدارة تقولك إن السعة قربت تخلص (طلبات السيرفر أو قاعدة البيانات)، أو لو حساب Cloudflare اتقفل أو حصل فيه مشكلة. وإنت على Cloudflare خلي النسخة اليومية شغالة دايمًا.</div>
+</section>
+
+<section id="cf">
+  <h2>ربط Cloudflare</h2>
+  <p class="l">التوكن ده بيقرا بس (ومعاه صلاحية DNS اختيارية علشان تحويل الدومين). مش بيقدر يمسح أو يغيّر الموقع.</p>
+  <div class="card">
+    <b>إزاي تعمل التوكن:</b>
+    <ol class="small">
+      <li>ادخل <code>dash.cloudflare.com</code>، ومن فوق على الشمال اختار <b>My Profile</b> ثم <b>API Tokens</b>، ثم <b>Create Token</b> ثم <b>Custom token</b>.</li>
+      <li>الصلاحيات (Permissions):
+        <ul>
+          <li>Account · <b>Account Settings</b> · Read</li><li>Account · <b>D1</b> · Read</li>
+          <li>Account · <b>Workers KV Storage</b> · Read</li><li>Account · <b>Workers R2 Storage</b> · Read</li>
+          <li>Zone · <b>DNS</b> · Edit (اختياري، لتحويل الدومين) واختار dabeideutsch.com</li>
+        </ul></li>
+      <li>اضغط <b>Continue to summary</b> ثم <b>Create Token</b>، وانسخ التوكن هنا.</li>
+    </ol>
+    <label for="tok">التوكن</label><input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="cfut_...">
+    <label class="small"><input type="checkbox" id="tokSave" checked style="width:auto"> احفظه على الجهاز ده (مطلوب للنسخة اليومية الأوتوماتيك)</label>
+    <button class="btn" id="tokBtn">افحص التوكن</button><button class="btn sec" id="tokForget">امسح التوكن المحفوظ</button>
+    <div class="msg" id="tokMsg"></div>
+  </div>
+</section>
+
+<section id="bk">
+  <h2>النسخ الاحتياطي</h2>
+  <p class="l">بتاخد قاعدة البيانات (الطلاب والنتايج والشهادات)، وأكواد الكتب، والكتب نفسها، والتسجيلات، وكود الموقع. أول نسخة حوالي 5 دقايق و650 ميجا.</p>
+  <div class="card">
+    <label class="small"><input type="checkbox" id="reuse" style="width:auto"> أسرع: انسخ الكتب من النسخة اللي قبلها (الكتب نادرًا ما بتتغير)</label>
+    <button class="btn" id="bkBtn">اعمل نسخة دلوقتي</button><button class="btn sec" id="openF">افتح فولدر النسخ</button>
+    <div class="bar" id="bkBar"><i></i></div><div class="log" id="bkLog" hidden></div>
+  </div>
+  <div class="card"><b>نسخة يومية أوتوماتيك (3 الفجر)</b>
+    <p class="small mut">لازم الكمبيوتر يكون شغال والتوكن محفوظ. بيحتفظ بآخر 10 نسخ ويمسح الأقدم.</p>
+    <span id="schState">…</span><br><button class="btn" id="schOn">فعّل النسخة اليومية</button><button class="btn sec" id="schOff">وقّفها</button><div class="msg" id="schMsg"></div>
+  </div>
+  <div class="card"><b>النسخ اللي على الجهاز</b><div id="bkList" class="small"></div></div>
+</section>
+
+<section id="host">
+  <h2>اختيار الاستضافة</h2>
+  <p class="l">شركات بتقبل الدفع المصري. الأسعار اتراجعت <span id="chk"></span>، فاتأكد منها على موقع الشركة قبل الدفع.</p>
+  <div class="card">
+    <div class="row">
+      <div><label for="stu">عدد الطلاب النشطين المتوقع</label><input id="stu" type="number" value="300" min="10" step="50"></div>
+      <div><label for="pay">طريقة الدفع</label><select id="pay"><option value="any">أي طريقة</option><option value="فوري">فوري</option><option value="فودافون">فودافون كاش</option><option value="InstaPay">InstaPay</option><option value="فيزا">فيزا / ماستركارد</option></select></div>
+    </div>
+    <button class="btn" id="recBtn">اقترح عليّا</button>
+  </div>
+  <div id="rec"></div>
+  <div class="card"><b>وإنت بتشتري:</b>
+    <ul class="small"><li>نوع الخدمة: <b>VPS</b> (مش Shared Hosting ومش Windows).</li><li>نظام التشغيل: <b>Ubuntu 24.04</b> من غير لوحة تحكم (Plain OS).</li><li>المكان: أوروبا (فرانكفورت أو هولندا) أو مصر.</li><li>لو طلب منك تختار باسورد لـ root: اختار باسورد قوي واكتبه عندك.</li></ul>
+    <b>بعد الشراء هات من الإيميل أو لوحة الشركة:</b><ul class="small" id="bring"></ul>
+  </div>
+</section>
+
+<section id="move">
+  <h2>النقل للسيرفر الجديد</h2>
+  <p class="l">الأداة بتركّب كل حاجة على السيرفر: البرنامج، وشهادة HTTPS المجانية، والنسخة اليومية على السيرفر، وبتنقل البيانات. الموقع الحالي بيفضل شغال لحد ما تحوّل الدومين.</p>
+  <div class="card"><b>١) بيانات السيرفر</b>
+    <div class="row3"><div><label for="sh">IP السيرفر</label><input id="sh" dir="ltr" placeholder="123.45.67.89"></div><div><label for="su">المستخدم</label><input id="su" dir="ltr" value="root"></div><div><label for="sp">البورت</label><input id="sp" dir="ltr" value="22"></div></div>
+    <label for="spw">باسورد السيرفر (مش بيتحفظ)</label><input id="spw" type="password" dir="ltr" autocomplete="off">
+    <button class="btn sec" id="insBtn">افحص السيرفر</button><div class="msg" id="insMsg"></div>
+  </div>
+  <div class="card"><b>٢) الدومينات</b>
+    <div class="row"><div><label for="dS">دومين الموقع</label><input id="dS" dir="ltr" value="dabeideutsch.com"></div><div><label for="dB">دومين الكتب</label><input id="dB" dir="ltr" value="books.dabeideutsch.com"></div></div>
+    <label for="acme">إيميلك (لشهادة HTTPS المجانية)</label><input id="acme" dir="ltr" type="email">
+  </div>
+  <div class="card"><b>٣) نوع العملية</b>
+    <label class="small"><input type="radio" name="mode" value="direct" checked style="width:auto"> نقل كامل: السيرفر ياخد البيانات من Cloudflare مباشرة (الأسرع، لو الحساب لسه شغال)</label>
+    <label class="small"><input type="radio" name="mode" value="upload" style="width:auto"> نقل كامل من نسخة على جهازي (لو حساب Cloudflare مقفول): <select id="bkPick" style="width:auto"></select></label>
+    <label class="small"><input type="radio" name="mode" value="code" style="width:auto"> تحديث الكود بس (بعد أي تعديل اتعمل على GitHub) والبيانات تفضل زي ما هي</label>
+  </div>
+  <div class="card" id="secrets"><b>٤) المفاتيح</b> <span class="small mut">بتتحفظ على السيرفر بس، في ملف مقفول. مش بتتحفظ على الجهاز ده.</span>
+    <div class="row"><div><label for="eAdm">باسورد لوحة الإدارة *</label><input id="eAdm" type="password" dir="ltr"></div><div><label for="eBAdm">باسورد إدارة الكتب (لو فاضي = نفس باسورد الأدمن)</label><input id="eBAdm" type="password" dir="ltr"></div></div>
+    <div class="row"><div><label for="eGroq">GROQ_API_KEY (التصحيح الفوري)</label><input id="eGroq" type="password" dir="ltr"></div><div><label for="eGem">GEMINI_API_KEY (احتياطي)</label><input id="eGem" type="password" dir="ltr"></div></div>
+    <div class="row"><div><label for="eRes">RESEND_API_KEY (الإيميلات)</label><input id="eRes" type="password" dir="ltr"></div><div><label for="eGoo">GOOGLE_CLIENT_ID (الدخول بجوجل)</label><input id="eGoo" dir="ltr" value="1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com"></div></div>
+    <div class="row"><div><label for="eTsK">TURNSTILE_SITEKEY</label><input id="eTsK" dir="ltr" value="0x4AAAAAAGYcaAV00RiRTjKf"></div><div><label for="eTsS">TURNSTILE_SECRET</label><input id="eTsS" type="password" dir="ltr"></div></div>
+    <p class="small mut">Turnstile (الحماية من البوتات) من Cloudflare: لو الحساب مقفول سيب الاتنين فاضيين والحماية دي هتقف. الطلاب هيحتاجوا يعملوا تسجيل دخول تاني بعد النقل (مرة واحدة).</p>
+  </div>
+  <button class="btn" id="goBtn">ابدأ النقل</button>
+  <div class="bar" id="mvBar"><i></i></div><div class="log" id="mvLog" hidden></div>
+</section>
+
+<section id="dns">
+  <h2>تحويل الدومين للسيرفر الجديد</h2>
+  <p class="l">آخر خطوة. بعدها الزوار بيروحوا للسيرفر الجديد خلال دقايق (لحد ساعة).</p>
+  <div class="card"><b>لو حساب Cloudflare شغال (أوتوماتيك)</b>
+    <label for="dIp">IP السيرفر الجديد</label><input id="dIp" dir="ltr">
+    <button class="btn sec" id="dnsDry">وريني هيتغيّر إيه</button><button class="btn red" id="dnsGo" disabled>حوّل الدومين</button>
+    <div class="msg small" id="dnsMsg"></div>
+  </div>
+  <div class="card"><b>بعد التحويل: فعّل HTTPS</b>
+    <p class="small mut">لما الدومين يوصل للسيرفر (من 5 دقايق لساعة) دوس الزرار ده: بيتأكد إن الدومين وصل، ويطلّع شهادة HTTPS المجانية على طول، ويجرب الموقع. محتاج باسورد السيرفر في تاب «النقل للسيرفر».</p>
+    <button class="btn" id="httpsBtn">فعّل HTTPS وافحص</button><div class="msg small" id="httpsMsg"></div>
+  </div>
+  <div class="card small"><b>لو حساب Cloudflare مقفول (يدوي)</b>
+    <ol>
+      <li>ادخل الموقع اللي اشتريت منه الدومين (الـ Registrar).</li>
+      <li>غيّر الـ Nameservers للـ Nameservers الافتراضية بتاعتهم (Default).</li>
+      <li>من DNS Records اعمل 3 سجلات من نوع <b>A</b> كلهم بيشاوروا على IP السيرفر: <code>@</code> و <code>www</code> و <code>books</code>.</li>
+      <li>استنى من ساعة لـ 24 ساعة، وبعدين افحص من تاب «فحص الموقع». شهادة HTTPS بتطلع لوحدها أول ما الدومين يوصل للسيرفر.</li>
+    </ol>
+    <p class="warn">لو الدومين نفسه متسجّل في Cloudflare Registrar وحسابك اتقفل، كلم دعم Cloudflare. علشان كده الأفضل يكون الدومين عند شركة تانية.</p>
+  </div>
+</section>
+
+<section id="check">
+  <h2>فحص الموقع</h2>
+  <p class="l">بيفتح أهم الصفحات من جهازك ويتأكد إنها شغالة.</p>
+  <div class="card"><button class="btn" id="hBtn">افحص دلوقتي</button><div id="hOut" class="small"></div></div>
+  <div class="card"><b>نسخة من السيرفر الخاص لجهازك</b><p class="small mut">السيرفر بيعمل نسخة لنفسه كل يوم الساعة 3:30 الفجر. الزرار ده بينزّل نسخة كاملة لجهازك (البيانات والكتب والكود)، وبتظهر في «النقل كامل من نسخة على جهازي» لو حبيت تنقل لسيرفر تاني. الموقع بيقف حوالي دقيقة وقت النسخ، فاعملها في وقت هادي. محتاج بيانات السيرفر من تاب «النقل للسيرفر».</p>
+    <button class="btn sec" id="pullBtn">نزّل نسخة من السيرفر</button><div class="log" id="pullLog" hidden></div></div>
+</section>
+</main>
+</div>
+<script>
+const T = "__TOKEN__", $ = (s) => document.querySelector(s);
+const api = (n, b) => fetch("/api/" + n, { method: "POST", headers: { "X-Token": T, "Content-Type": "application/json" }, body: JSON.stringify(b || {}) }).then((r) => r.json()).catch((e) => ({ ok: false, error: "الأداة مقفولة؟ افتح start.bat تاني" }));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const mb = (b) => b ? (b / 1048576).toFixed(b < 1e7 ? 2 : 0) + " MB" : "";
+const say = (el, t, cls) => { el.className = "msg " + (cls || ""); el.innerHTML = t; };
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button,section").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on"); $("#" + b.dataset.s).classList.add("on"); if (b.dataset.s === "host" && !$("#rec").innerHTML) $("#recBtn").click();
+});
+let S = {};
+async function refresh() {
+  S = await api("state"); if (!S.ok) return;
+  $("#homeState").innerHTML = `<b>الحالة:</b> توكن Cloudflare ${S.hasToken ? '<span class="ok">محفوظ ✓</span>' : '<span class="warn">مش محفوظ</span>'} · آخر نسخة: ${S.backups[0] ? esc(new Date(S.backups[0].created).toLocaleString("ar-EG")) : '<span class="warn">مفيش</span>'} · النسخة اليومية: ${S.scheduled ? '<span class="ok">شغالة ✓</span>' : '<span class="warn">مش مفعّلة</span>'}`;
+  $("#bkList").innerHTML = S.backups.length ? "<table><tr><th>التاريخ</th><th>الطلاب/البيانات</th><th>الكتب</th><th>الحجم</th></tr>" + S.backups.map((b) => `<tr><td>${esc(new Date(b.created).toLocaleString("ar-EG"))}</td><td>${b.counts.d1_inserts ?? b.counts.d1_rows ?? "-"} صف · ${b.counts.kv_LIC ?? "-"} ترخيص</td><td>${b.counts.kv_BOOKS ?? "-"}</td><td>${mb(Object.values(b.bytes || {}).reduce((a, x) => a + x, 0))}</td></tr>`).join("") + "</table>" : '<span class="mut">لسه مفيش نسخ.</span>';
+  $("#bkPick").innerHTML = S.backups.map((b) => `<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("") || "<option>مفيش نسخ</option>";
+  $("#schState").innerHTML = S.win ? (S.scheduled ? '<span class="ok">النسخة اليومية شغالة ✓</span>' : '<span class="warn">النسخة اليومية مش مفعّلة</span>') : '<span class="mut">(متاحة على ويندوز)</span>';
+  $("#chk").textContent = S.checked; $("#bring").innerHTML = S.bring.map((x) => `<li>${esc(x)}</li>`).join("");
+  if (S.server.host && !$("#sh").value) { $("#sh").value = S.server.host; $("#su").value = S.server.user || "root"; $("#sp").value = S.server.port || 22; $("#dIp").value = S.server.host; }
+  if (S.domains) { $("#dS").value = S.domains.site; $("#dB").value = S.domains.books; }
+}
+async function follow(id, logEl, barEl) {
+  logEl.hidden = false; logEl.textContent = ""; let from = 0;
+  if (barEl) { barEl.style.display = "none"; barEl.firstElementChild.style.width = "0"; }
+  for (;;) {
+    const r = await fetch(`/api/job/${id}?from=${from}`, { headers: { "X-Token": T } }).then((x) => x.json()).catch(() => null);
+    if (r && r.ok) {
+      from = r.next; r.logs.forEach((l) => { logEl.textContent += new Date(l.t).toLocaleTimeString("ar-EG") + "  " + l.m + "\n"; }); logEl.scrollTop = 1e9;
+      if (barEl && r.progress != null) { barEl.style.display = "block"; barEl.firstElementChild.style.width = r.progress + "%"; }
+      if (r.done) return r;
+    }
+    await new Promise((s) => setTimeout(s, 900));
+  }
+}
+const lock = (btn, on) => { btn.disabled = on; };
+$("#tokBtn").onclick = async () => {
+  lock($("#tokBtn"), true); say($("#tokMsg"), "بيفحص…");
+  const r = await api("cfCheck", { token: $("#tok").value, save: $("#tokSave").checked }); lock($("#tokBtn"), false);
+  if (!r.items) return say($("#tokMsg"), esc(r.error), "err");
+  say($("#tokMsg"), r.items.map((i) => `${i.ok ? '<span class="ok">✓</span>' : i.need ? '<span class="err">✗</span>' : '<span class="warn">–</span>'} ${esc(i.label)}${i.ok ? "" : ` <span class="small mut">(${esc(i.error)})</span>`}`).join("<br>") + (r.ok ? `<br><b class="ok">التوكن تمام${$("#tokSave").checked ? " واتحفظ" : ""}.</b>` : '<br><b class="err">ناقص صلاحيات: راجع الخطوات فوق.</b>'));
+  $("#tok").value = ""; refresh();
+};
+$("#tokForget").onclick = async () => { await api("cfForget"); say($("#tokMsg"), "اتمسح.", "ok"); refresh(); };
+$("#bkBtn").onclick = async () => {
+  const r = await api("backup", { reuseBooks: $("#reuse").checked }); if (!r.ok) return alertBox($("#bkLog"), r.error);
+  lock($("#bkBtn"), true); const j = await follow(r.job, $("#bkLog"), $("#bkBar")); lock($("#bkBtn"), false); refresh();
+};
+const alertBox = (el, t) => { el.hidden = false; el.textContent = "✗ " + t; };
+$("#openF").onclick = async () => { const r = await api("openFolder"); if (!S.win) alert(r.path); };
+$("#schOn").onclick = async () => { const r = await api("schedule", { on: true }); say($("#schMsg"), r.ok ? "اتفعّلت ✓" : esc(r.error), r.ok ? "ok" : "err"); refresh(); };
+$("#schOff").onclick = async () => { const r = await api("schedule", { on: false }); say($("#schMsg"), r.ok ? "اتوقفت" : esc(r.error), r.ok ? "" : "err"); refresh(); };
+$("#recBtn").onclick = async () => {
+  const r = await api("recommend", { students: $("#stu").value, pay: $("#pay").value });
+  $("#rec").innerHTML = `<div class="card"><b>المقاس المناسب:</b> ${r.size.cpu} vCPU · ${r.size.ram} GB RAM · ${r.size.disk} GB مساحة أو أكتر. <span class="mut">${esc(r.size.note)}</span></div>` +
+    (r.list.length ? r.list.map((p, i) => `<div class="prov ${i === 0 ? "top" : ""}"><h4>${i === 0 ? "⭐ " : ""}${esc(p.name)} ${p.fitsLoad ? "" : '<span class="tag">للأعداد الأقل</span>'}</h4>
+      <div>${p.pay.map((x) => `<span class="tag g">${esc(x)}</span>`).join("")} <span class="tag">${esc(p.currency)}</span></div>
+      <div class="small"><b>الباقة:</b> ${esc(p.plan)} – ${esc(p.specs)}<br><b>السعر:</b> ${esc(p.price)}<br><b>المكان:</b> ${esc(p.dc)}<br><b>النظام:</b> ${esc(p.os)}</div>
+      <div class="small"><span class="ok">+</span> ${p.pros.map(esc).join(" · ")}<br><span class="warn">−</span> ${p.cons.map(esc).join(" · ")}</div>
+      <a class="btn sec" href="${esc(p.url)}" target="_blank" rel="noopener">افتح موقع الشركة</a></div>`).join("") : '<div class="card">مفيش شركة في القايمة بطريقة الدفع دي. جرّب «أي طريقة».</div>');
+};
+const server = () => ({ host: $("#sh").value.trim(), port: +$("#sp").value || 22, user: $("#su").value.trim() || "root", password: $("#spw").value });
+$("#insBtn").onclick = async () => {
+  const s = server(); if (!s.host || !s.password) return say($("#insMsg"), "اكتب الـ IP والباسورد", "err");
+  lock($("#insBtn"), true); say($("#insMsg"), "بيتصل…"); const r = await api("inspect", s); lock($("#insBtn"), false);
+  if (!r.ok) return say($("#insMsg"), "✗ " + esc(r.error), "err");
+  const i = r.info;
+  say($("#insMsg"), `النظام: ${esc(i.os)} · المعالج: ${esc(i.cpu)} · الرامات: ${(i.ram / 1e9).toFixed(1)} GB · المساحة الفاضية: ${(i.disk / 1e9).toFixed(0)} GB<br>` +
+    (i.ok ? '<b class="ok">السيرفر مناسب ✓</b>' : '<b class="err">' + i.problems.map(esc).join("<br>") + "</b>") + (i.warnings.length ? '<br><span class="warn">' + i.warnings.map(esc).join("<br>") + "</span>" : ""), i.ok ? "" : "err");
+};
+document.querySelectorAll("input[name=mode]").forEach((r) => r.onchange = () => { $("#secrets").style.display = r.value === "code" && r.checked ? "none" : ""; });
+$("#goBtn").onclick = async () => {
+  const s = server(), mode = document.querySelector("input[name=mode]:checked").value;
+  if (!s.host || !s.password) return alertBox($("#mvLog"), "اكتب بيانات السيرفر في الخطوة ١");
+  if (!confirm(mode === "code" ? "تحديث الكود على السيرفر؟" : "هيتم تركيب المنصة ونقل البيانات للسيرفر ده. لو فيه بيانات قديمة عليه هتتحفظ نسخة منها وتتبدّل. نكمل؟")) return;
+  const env = mode === "code" ? null : { ADMIN_PASSWORD: $("#eAdm").value, BOOKS_ADMIN_PASSWORD: $("#eBAdm").value, GROQ_API_KEY: $("#eGroq").value, GEMINI_API_KEY: $("#eGem").value, RESEND_API_KEY: $("#eRes").value, GOOGLE_CLIENT_ID: $("#eGoo").value, TURNSTILE_SITEKEY: $("#eTsS").value ? $("#eTsK").value : "", TURNSTILE_SECRET: $("#eTsS").value };
+  const r = await api("deploy", { ...s, site: $("#dS").value, books: $("#dB").value, email: $("#acme").value, mode, backup: $("#bkPick").value, env });
+  if (!r.ok) return alertBox($("#mvLog"), r.error);
+  lock($("#goBtn"), true); const j = await follow(r.job, $("#mvLog"), $("#mvBar")); lock($("#goBtn"), false);
+  if (!j.error) { $("#dIp").value = s.host; $("#spw").value = ""; }
+};
+$("#dnsDry").onclick = async () => {
+  const r = await api("dns", { ip: $("#dIp").value }); if (!r.ok) return say($("#dnsMsg"), esc(r.error), "err");
+  say($("#dnsMsg"), r.plan.map((p) => `<b dir="ltr">${esc(p.host)}</b>: ${p.remove.length ? "هيتشال " + p.remove.map((x) => esc(x.type + " " + x.content)).join("، ") + " و" : ""}هيتعمل A → ${esc($("#dIp").value)}`).join("<br>") + '<br><span class="warn">بعد التحويل الموقع اللي على Cloudflare Pages مش هيستقبل زوار. ارجع بنفس الطريقة لو حبيت.</span>');
+  $("#dnsGo").disabled = false;
+};
+$("#dnsGo").onclick = async () => {
+  if (!confirm("متأكد؟ الدومين هيتحوّل للسيرفر الجديد دلوقتي.")) return;
+  const r = await api("dns", { ip: $("#dIp").value, confirm: true }); say($("#dnsMsg"), r.ok ? '<b class="ok">اتحوّل ✓</b> افحص الموقع بعد 5 دقايق من تاب «فحص الموقع».' : esc(r.error), r.ok ? "" : "err"); $("#dnsGo").disabled = true;
+};
+$("#httpsBtn").onclick = async () => {
+  const s = server(); if (!s.host || !s.password) return say($("#httpsMsg"), "اكتب الـ IP والباسورد في تاب «النقل للسيرفر»", "err");
+  lock($("#httpsBtn"), true); say($("#httpsMsg"), "بيتأكد من الدومين ويطلّع الشهادة (لحد دقيقتين)…");
+  const r = await api("https", s); lock($("#httpsBtn"), false);
+  const rows = (r.rows || []).map((x) => `${x.ok ? '<span class="ok">✓</span>' : '<span class="warn">…</span>'} <span dir="ltr">${esc(x.host)} → ${esc(x.ip || "لسه")}</span>`).join("<br>");
+  if (r.ok) return say($("#httpsMsg"), rows + '<br><b class="ok">HTTPS شغال والموقع على السيرفر الجديد ✓</b>');
+  say($("#httpsMsg"), rows + "<br>" + (r.waiting ? '<span class="warn">الدومين لسه موصلش للسيرفر. استنى 10 دقايق وجرب تاني.</span>' : '<span class="err">' + esc(r.error) + "</span>"));
+};
+$("#hBtn").onclick = async () => {
+  $("#hOut").innerHTML = "بيفحص…"; const r = await api("health", { site: $("#dS").value, books: $("#dB").value });
+  if (!r.ok) return ($("#hOut").innerHTML = esc(r.error));
+  $("#hOut").innerHTML = "<table>" + r.checks.map((c) => `<tr><td>${c.ok ? '<span class="ok">✓</span>' : '<span class="err">✗</span>'} ${esc(c.label)}</td><td dir="ltr">${esc(c.url)}</td><td>${c.status || esc(c.error)}</td><td>${c.ms ? c.ms + " ms" : ""}</td><td class="mut">${esc(c.server)}</td></tr>`).join("") + "</table>" +
+    (r.checks.every((c) => c.ok) ? '<p class="ok"><b>كل حاجة شغالة ✓</b></p>' : '<p class="err">فيه صفحات مش شغالة. لو لسه محوّل الدومين استنى شوية وافحص تاني.</p>');
+};
+$("#pullBtn").onclick = async () => {
+  const s = server(); if (!s.host || !s.password) return alertBox($("#pullLog"), "اكتب بيانات السيرفر في تاب «النقل للسيرفر»");
+  const r = await api("pullServer", s); if (!r.ok) return alertBox($("#pullLog"), r.error); await follow(r.job, $("#pullLog")); refresh();
+};
+refresh();
+</script>
+</body>
+</html>

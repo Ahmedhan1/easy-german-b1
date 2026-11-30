@@ -1,0 +1,8 @@
+{
+  "name": "dabei-selfhost",
+  "private": true,
+  "type": "module",
+  "description": "Runs the dabei Deutsch website and books on any Linux server (same code as Cloudflare).",
+  "engines": { "node": ">=20" },
+  "dependencies": { "miniflare": "4.20260730.0" }
+}

@@ -15,8 +15,8 @@ m = re.search(r"const D = (\{[\s\S]*?\n  \});", dict_js)
 AR = json.loads(subprocess.run(["node", "-e", f"const D={m.group(1)};const o={{}};for(const k in D)o[k]=D[k][0];process.stdout.write(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout)
 
 PAGES = {
-    "index.html": ("/", "dabei Deutsch – اتعلّم ألماني من A1 لـ B2 مع ترينر ومدرّب ذكي | كورسات ألماني أونلاين",
-                   "كورسات ألماني أونلاين من A1 لـ B2 للعرب: كتب تفاعلية بفيديوهات حقيقية، ترينر خاص، مدرّب AI يصحح فورًا، سيشن كلام أسبوعية، امتحانات بنظام جوته وtelc وشهادة. اختبار تحديد مستوى مجاني.", True),
+    "index.html": ("/", "dabei Deutsch – اتعلّم ألماني من A1 لـ B2 مع ترينرز وسيشنز كلام | كورسات ألماني أونلاين",
+                   "كورسات ألماني أونلاين من A1 لـ B2 للعرب: كتب تفاعلية بفيديوهات حقيقية، ترينرز للمشتركين 24 ساعة، تصحيح فوري للواجبات، سيشن كلام أسبوعية ومحاكاة مقابلات، امتحانات بنظام جوته وtelc وشهادة. اختبار تحديد مستوى مجاني.", True),
     "test/index.html": ("/test/", "اختبار تحديد مستوى الألماني مجانًا (A1–B2) بنظام جوته وtelc | dabei Deutsch",
                         "اختبار ألماني مجاني أونلاين: قواعد، قراءة، استماع، كتابة وكلام. تقرير تفصيلي وشهادة من ترينر معتمد، وفصل مجاني 24 ساعة.", True),
     "contact.html": ("/contact", "تواصل معانا – dabei Deutsch | واتساب ومكالمة تعارف مجانية",
@@ -30,18 +30,18 @@ PAGES = {
 
 FAQ = [("أبدأ منين لو مش عارف مستوايا؟", "اعمل اختبار تحديد المستوى المجاني، وهيطلعلك مستواك في كل مهارة ومنين تبدأ، وتاخد فصل مجاني 24 ساعة."),
        ("الشهادة معتمدة؟", "الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين. الامتحانات الرسمية (جوته / telc / ÖSD) بتتعمل في مراكزها، وإحنا بنجهزك ليها بنفس الشكل."),
-       ("مين بيصحح الواجبات؟", "المدرّب الذكي بيصحح فورًا ويشرح الغلط، والترينر الخاص بيراجع ويتابع في الباقات اللي فيها ترينر."),
+       ("مين بيصحح الواجبات؟", "الواجب بيتصحح فورًا مع شرح كل غلطة، والترينر بيراجع ويتابع معاك."),
        ("الدفع إزاي؟", "اختار الباقة واضغط اشترك، هيفتح واتساب مع فريق المبيعات ونكمل معاك طرق الدفع.")]
 
 def ld_home():
     org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch", "dabeideutsch.com", "دابي دويتش", "دباي دويتش"], "url": D + "/", "logo": D + "/assets/icon-512.png",
-           "description": "Online German courses A1–B2 for Arabic speakers with personal trainer and AI coach.", "slogan": "Ich bin dabei",
+           "description": "Online German courses A1–B2 for Arabic speakers with personal trainers, speaking sessions and interview simulations.", "slogan": "Ich bin dabei",
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+201011876425", "contactType": "sales", "availableLanguage": ["ar", "en", "de"]},
                             {"@type": "ContactPoint", "telephone": "+201228275295", "contactType": "technical support", "availableLanguage": ["ar", "en", "de"]}]}
     site = {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch"], "inLanguage": ["ar", "en", "de"], "publisher": {"@id": D + "/#org"}}
     courses = [{"@type": "Course", "name": f"Deutsch {lv} – dabei Deutsch", "description": desc, "educationalLevel": lv, "inLanguage": "de",
                 "provider": {"@id": D + "/#org"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3M"}}
-               for lv, desc in (("A1", "German for beginners with interactive video lessons, homework and A1 exam."), ("A2", "Everyday German with interactive books, AI correction and A2 exam."),
+               for lv, desc in (("A1", "German for beginners with interactive video lessons, homework and A1 exam."), ("A2", "Everyday German with interactive books, instant homework feedback and A2 exam."),
                                 ("B1", "Independent German for work and visa with trainer, speaking sessions and B1 exam."), ("B2", "Professional German for university and work with B2 exam preparation."))]
     faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return {"@context": "https://schema.org", "@graph": [org, site, *courses, faq]}

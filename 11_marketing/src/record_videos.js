@@ -75,14 +75,14 @@ const VIDEOS = {
   async 1(b) { // overview
     const S = await setup(b, 'video_1_overview');
     await S.card(INTRO('اتعلّم ألماني بجد…<br><em>وكمّل لحد ما توصل</em>', 'منصة كاملة من A1 لـ B2 للعرب')); await S.wait(3200);
-    await S.go('/'); await S.cap('01', 'منصة ألماني <em>كاملة</em>', 'كتب تفاعلية · ترينر حقيقي · مدرّب ذكي'); await S.card(); await S.wait(2600);
+    await S.go('/'); await S.cap('01', 'منصة ألماني <em>كاملة</em>', 'كتب تفاعلية · ترينرز · سيشنز كلام'); await S.card(); await S.wait(2600);
     await S.scroll(700, 1800); await S.scroll(800, 1800); await S.scroll(900, 1800);
     await S.go('/test/'); await S.cap('02', 'اختبار مستوى <em>مجاني</em>', 'بنظام جوته وtelc · تقرير من ترينر معتمد'); await S.wait(1800);
-    await S.tap('#go', { after: 1500 }); await S.tap('.opt >> nth=1', { after: 1500 }).catch(() => {});
+    await S.f().selectOption('#goal', { index: 1 }); await S.wait(500); await S.tap('#go', { after: 1500 }); await S.tap('.opt >> nth=1', { after: 1500 }).catch(() => {});
     await S.go('/trial/#k1/video'); await S.cap('03', 'فصل كامل <em>مجانًا 24 ساعة</em>', 'فيديو حقيقي + تفريغ بيمشي مع الكلام'); await S.tap('#playBtn', { after: 600 });
     await S.f().waitForFunction(() => window.__fp, null, { timeout: 15000 }); await S.f().evaluate(() => window.__fp.seekTo(18)); await S.wait(1500);
     await S.f().evaluate(() => { const t = document.querySelector('.transcript'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); await S.wait(7000);
-    await S.cap('04', 'مدرّب ذكي <em>بيصحح ويشرح</em>', 'بالعربي · في ثواني · أي وقت'); await S.tap('#coachBtn', { js: true, after: 900 }); await S.tap('#coachChips button >> nth=0', { after: 3800 });
+    await S.cap('04', 'إجابات <em>فورية</em> لأسئلتك', 'وترينرز بيتابعوك 24 ساعة'); await S.tap('#coachBtn', { js: true, after: 900 }); await S.tap('#coachChips button >> nth=0', { after: 3800 });
     await S.go('/#packages'); await S.f().evaluate(() => document.querySelector('#packages').scrollIntoView()); await S.cap('05', 'باقات لكل هدف', 'خصم <span class="de">33%</span> لأول 100 مشترك'); await S.wait(1500);
     await S.scroll(600, 1800); await S.scroll(700, 1800);
     await S.card(OUTRO('ابدأ النهارده <em>مجانًا</em>', 'اعمل اختبار المستوى')); await S.wait(3800);
@@ -103,7 +103,7 @@ const VIDEOS = {
     await S.go('/trial/homework'); await S.cap('08', 'واجب <em>بيتصحح في ثواني</em>', 'والترينر بيراجع وراه'); await S.wait(800);
     await S.type('#txt', 'Ich habe heute gute Laune, weil ich habe frei. Gestern ich bin ins Kino gegangen.', 28);
     await S.tap('#send', { after: 1500 }); await S.f().evaluate(() => document.querySelector('#aiOut').scrollIntoView({ behavior: 'smooth' })); await S.wait(2500); await S.scroll(450, 2200);
-    await S.go('/trial/'); await S.cap('09', 'واسأل <em>المدرّب الذكي</em>', 'أي سؤال · أي وقت'); await S.tap('#coachBtn', { js: true, after: 900 }); await S.tap('#coachChips button >> nth=0', { after: 4200 });
+    await S.go('/trial/'); await S.cap('09', 'واسأل <em>أي سؤال</em>', 'إجابات فورية · وترينر بيتابعك'); await S.tap('#coachBtn', { js: true, after: 900 }); await S.tap('#coachChips button >> nth=0', { after: 4200 });
     await S.card(OUTRO('جرّب الفصل كامل<br><em>مجانًا 24 ساعة</em>', 'اعمل حساب مجاني')); await S.wait(3800);
     await finish(S, 'video_2_free_chapter');
   },
