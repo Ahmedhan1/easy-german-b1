@@ -133,12 +133,12 @@ export async function deploy(cfg, opts, { log = console.log, progress = () => {}
       }
       const name = path.basename(opts.backupDir);
       const p = tar.plan([{ dir: opts.backupDir, as: name }]);
-      log(`رفع النسخة الاحتياطية (${(p.total / 1048576).toFixed(0)} MB) – حسب سرعة النت عندك…`);
+      log(opts.mode === "code" ? "رفع الكود للسيرفر…" : `رفع النسخة الاحتياطية (${(p.total / 1048576).toFixed(0)} MB) – حسب سرعة النت عندك…`);
       let last = 0;
       await s.run("rm -rf /root/dabei-upload/backups; mkdir -p /root/dabei-upload/backups");
       await s.uploadTar(p, "/root/dabei-upload/backups", (b) => { const pct = Math.floor((b / p.total) * 100); if (pct !== last) { last = pct; progress(pct); } });
       backupOnServer = "/root/dabei-upload/backups/" + name;
-      log("✓ النسخة اترفعت");
+      log(opts.mode === "code" ? "✓ الكود اترفع" : "✓ النسخة اترفعت");
     }
 
     const envText = Object.entries(opts.env || {}).filter(([, v]) => v != null && String(v).trim() !== "").map(([k, v]) => `${k}=${String(v).trim().replace(/[\r\n]/g, "")}`).join("\n");
@@ -151,7 +151,7 @@ export async function deploy(cfg, opts, { log = console.log, progress = () => {}
       `TLS_MODE=${opts.tls || "auto"}`, `RESTORE=${opts.restore === false ? 0 : 1}`,
     ].join("\n"));
 
-    log("تركيب الموقع والكتب ونقل البيانات…");
+    log(opts.mode === "code" ? "تركيب الكود الجديد (البيانات زي ما هي)…" : "تركيب الموقع والكتب ونقل البيانات…");
     r = await s.run(`bash /root/dabei-upload/selfhost/install.sh deploy ${backupOnServer}`, { onLine: (l) => (l.startsWith("==") || l.startsWith("   ") || l.startsWith("[restore]")) && log("   " + l.replace(/^== /, "")) });
     if (!/DABEI_OK deploy/.test(r.out)) fail(r, "التركيب");
     await s.run(`rm -rf /root/dabei-upload/backups`);
