@@ -53,3 +53,28 @@
 - Transcript follows the video correctly. The line position is measured inside the transcript box, it only scrolls when the line is out of view,
   and it pauses 8 s whenever the reader scrolls or touches the transcript. Browser-tested: the active line was visible 26/26 (it was 6/26 before).
 - The licence ping runs every 30 min.
+- `window.__eg` exposes `B, CH, S, save, route, nav` so the reader layer can draw the page again; the YouTube note names the right level (A1/A2/B1/B2-Playlist).
+
+## Reader layer (`reader/reader.js`, `reader/reader.css` → `/_dabei/*`)
+The books Worker adds both files to every book page (index.html) and changes the logo to «DABEI DEUTSCH» and the privacy line
+(progress is synced with the licence). The book data in KV is never changed. What the layer adds:
+- **Explanation language EN | ع** in the top bar (saved in the browser, `?lang=ar|en` also works). German stays German; chapter titles,
+  goals, grammar explanations and pitfalls, and word meanings switch. Arabic comes from `/bandN/dabei.json` (KV key `dabei:/bandN`,
+  licence only). Books without Arabic show the ع button disabled.
+- **Weiter / Zurück bar** under every tab: next tab, next chapter, and at the end of a book the next book in course order
+  (A1.1 … A2.6, B1.1 … B1.7, B2.1 … B2.5).
+- **YouGlish** link on every word (opens youglish.com in a new tab; a link, not an embed).
+- **Grammar Compass** link on every grammar box whose topic is known (`/kompass/a1` … `/kompass/b2`, page rendered by the Worker
+  from `dabei:kompass:<LEVEL>`). The level page shows a Compass card when the key exists.
+
+## Arabic explanations and Grammar Compass (private sources, `i18n/`)
+`i18n/` holds our own texts and is **never** copied to the public deploy repo (the sync script stops if it finds it):
+- `ar/band1.txt` … `band5.txt`: Arabic (Egyptian, simple) for every chapter title, goal and grammar point of A1. Format `T kap ¦ …`,
+  `O kap:i ¦ …`, `G kap:gid ¦ title ¦ explanation ¦ pitfall`.
+- `ar/vocab_A1.tsv`: Arabic meaning of every A1 word (`de<TAB>en<TAB>ar`).
+- `kompass/A1.txt` … `B2.txt`: the Grammar Compass (A1 22 topics, A2 21, B1 20 incl. **n-Deklination**, B2 17 incl.
+  **Funktionsverbgefüge**): explanation EN + AR, table, examples, pitfall, self-check questions, and a pattern that links every grammar
+  point of the books to its topic (A1 161, A2 396, B1 539, B2 222 points linked).
+- Build, check and upload (only `dabei:*` keys are written; the script refuses any other key):
+  `CLOUDFLARE_API_TOKEN=… python3 i18n/build_i18n.py --books /tmp/bk --fetch --upload`
+  (`--fetch` downloads the book data into a temporary folder to check every key against the books; delete the folder afterwards).
