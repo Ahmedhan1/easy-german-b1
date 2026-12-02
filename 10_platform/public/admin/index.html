@@ -33,7 +33,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   <aside class="side"><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
-    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
+    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js"></script>
@@ -312,12 +312,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       $("#sgD").onclick = async () => { img = ""; await api("settings", { method: "PUT", body: { signature: { img: "", name: $("#sgN").value, title: $("#sgT").value } } }); views.signature(); };
     },
     async students() {
-      const d = await api("students"), T = d.trainers, isA = ROLE === "admin";
+      const d = await api("students"), T = d.trainers, isA = CAN("manage_students"), canAssign = CAN("assign_students");
       const tsel = (v, id) => `<select class="f small" data-tr="${id}"><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
       const stl = { pending: "⏳ مستني التفعيل", active: "✅ شغال", paused: "⏸ موقوف", blocked: "⛔ محظور" };
       V.innerHTML = `<h2>الطلاب</h2><p class="muted">الطالب بيعمل حساب من الموقع، وإنت بتفعّله هنا بعد الدفع: تختار المستويات والترينر والمدة، و<b>كود الكتب بيتعمل لوحده</b>.</p>
         <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم…" style="max-width:320px;margin-bottom:10px">
-        <table class="t" id="stT"><tr><th>الطالب</th><th>الحالة</th><th>الاشتراك</th><th>نشاط</th><th>${isA ? "تفعيل / تعديل" : ""}</th></tr>${d.students.map((u) => `<tr data-q="${esc((u.name + " " + (u.phone || "") + " " + (u.email || "")).toLowerCase())}"><td><b>${esc(u.name)}</b><br><span class="de small">${esc(u.phone || "")}</span><br><span class="de small muted">${esc(u.email || "")}${u.email ? (u.email_verified ? ' <span title="الإيميل متأكد" style="color:var(--ok)">✓</span>' : ' <span class="small muted">(مش متأكد)</span>') : ""}</span>${u.phone ? `<br><a class="btn wa sm" target="_blank" href="${wa(u.phone, "")}">واتساب</a>` : ""}</td>
+        <table class="t" id="stT"><tr><th>الطالب</th><th>الحالة</th><th>الاشتراك</th><th>نشاط</th><th>${isA ? "تفعيل / تعديل" : canAssign ? "الترينر" : ""}</th></tr>${d.students.map((u) => `<tr data-q="${esc((u.name + " " + (u.phone || "") + " " + (u.email || "")).toLowerCase())}"><td><b>${esc(u.name)}</b><br><span class="de small">${esc(u.phone || "")}</span><br><span class="de small muted">${esc(u.email || "")}${u.email ? (u.email_verified ? ' <span title="الإيميل متأكد" style="color:var(--ok)">✓</span>' : ' <span class="small muted">(مش متأكد)</span>') : ""}</span>${u.phone ? `<br><a class="btn wa sm" target="_blank" href="${wa(u.phone, "")}">واتساب</a>` : ""}</td>
           <td>${stl[u.status] || u.status}<br><small>${u.trainer_name ? "🧑‍🏫 " + esc(u.trainer_name) : '<span style="color:var(--red)">⚠️ بدون ترينر</span>'}</small>${u.lic_key ? `<br><small class="de">🔑 ${esc(u.lic_key)}</small>` : ""}</td>
           <td>${u.levels ? `<b class="de">${JSON.parse(u.levels).join(" → ")}</b><br>الحالي: <b class="de">${esc(u.current_level || "")}</b><br><small>${dt(u.start)} → ${dt(u.end)}</small><br><small>${esc(u.package || "")} · ${u.sessions_total} سيشن</small>` : "—"}</td>
           <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
@@ -327,7 +327,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
             <div class="row2"><input class="f small" type="number" data-se="${u.id}" placeholder="سيشنز" value="${u.sessions_total || 12}">${tsel(u.trainer_id, u.id)}</div>
             <button class="btn gold sm" data-enroll="${u.id}">حفظ وتفعيل</button>
             <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${u.status === "active" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="paused">إيقاف</button>` : u.status === "paused" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="active">رجوع</button>` : ""}<button class="btn soft sm" data-pw="${u.id}">باسورد جديد</button>${u.current_level ? `<select class="f small" data-cl="${u.id}" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${u.current_level === l ? " selected" : ""}>${l}</option>`).join("")}</select>` : ""}</div>
-            <textarea class="f small" rows="2" data-note="${u.id}" placeholder="ملاحظة">${esc(u.note || "")}</textarea><button class="btn soft sm" data-savenote="${u.id}">حفظ الملاحظة</button></div></details>` : ""}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش طلاب.</td></tr>"}</table>`;
+            <textarea class="f small" rows="2" data-note="${u.id}" placeholder="ملاحظة">${esc(u.note || "")}</textarea><button class="btn soft sm" data-savenote="${u.id}">حفظ الملاحظة</button></div></details>` : canAssign ? tsel(u.trainer_id, u.id) : ""}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش طلاب.</td></tr>"}</table>`;
       $("#flt").oninput = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q))); };
       const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
       V.onclick = async (e) => { const t = e.target, id = t.dataset.enroll || t.dataset.st || t.dataset.pw || t.dataset.savenote;
@@ -338,7 +338,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.onchange = async (e) => { const t = e.target;
         if (t.dataset.cl) { const r = await act(t.dataset.cl, { action: "level", level: t.value }); notify(r.ok ? "✓ المستوى الحالي اتغير" : "✗ " + (r.error || "متحفظش"), !!r.ok); }
         // changing the trainer of an active student saves right away (no new subscription)
-        if (t.dataset.tr) { const u = d.students.find((x) => x.id == t.dataset.tr); if (!u || u.status !== "active") return;
+        if (t.dataset.tr) { const u = d.students.find((x) => x.id == t.dataset.tr); if (!u || (u.status !== "active" && isA)) return;
           const r = await act(u.id, { action: "trainer", trainer_id: t.value }); notify(r.ok ? (t.value ? "✓ الترينر اتغير" : "⚠️ الطالب بقى من غير ترينر") : "✗ " + (r.error || "متحفظش"), !!r.ok); if (r.ok) views.students(); } };
     },
     async queue() {
@@ -383,7 +383,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       if (uid) open(uid);
     },
     async groups() {
-      const d = await api("sessions"), isA = ROLE === "admin";
+      const d = await api("sessions"), isA = CAN("sessions");
       V.innerHTML = `<h2>سيشن الكلام</h2>${isA ? `<div class="card"><b>إضافة سيشنز</b><div class="row3"><div><label class="f">اليوم</label><input class="f" type="date" id="gd"></div><div><label class="f">الأوقات (بتوقيت القاهرة)</label><input class="f de" id="gt" placeholder="19:00, 21:00"></div><div><label class="f">المستوى</label><select class="f" id="gl"><option value="">كل المستويات</option>${["A1", "A2", "B1", "B2"].map((l) => `<option>${l}</option>`).join("")}</select></div>
         <div><label class="f">العنوان / الموضوع</label><input class="f" id="gti" placeholder="Speaking Club: Arbeit"></div><div><label class="f">عدد الأماكن</label><input class="f" type="number" id="gc" value="6"></div><div><label class="f">لينك (Meet/Zoom)</label><input class="f de" id="gk" placeholder="https://meet.google.com/..."></div></div>
         <label class="f">تكرار أسبوعي (عدد الأسابيع)</label><input class="f" type="number" id="gw" value="1" style="max-width:120px"><button class="btn navy" id="ga" style="margin-top:10px">أضف</button> <span class="msg" id="gm"></span></div>` : ""}
@@ -419,7 +419,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async trainers() {
       const T = await api("trainers");
       V.innerHTML = `<h2>الترينرز</h2><p class="muted">الترينر بيدخل من نفس صفحة الأدمن بالإيميل والباسورد، وبيشوف طلابه بس: طابور التصحيح، والرسايل، والسيشنز.</p>
-        <table class="t"><tr><th>الاسم</th><th>الإيميل</th><th>الرقم</th><th>طلاب</th><th>الحالة</th><th></th></tr>${T.map((t) => `<tr><td>${esc(t.name)}</td><td class="de">${esc(t.email)}</td><td class="de">${esc(t.phone || "")}</td><td>${t.students}</td><td>${t.status === "active" ? "✅ شغال" : "⛔ موقوف"}</td><td style="white-space:nowrap"><button class="btn soft sm" data-tedit="${t.id}">تعديل</button> ${t.status === "active" ? `<button class="btn soft sm" data-tdel="${t.id}">إيقاف</button>` : `<button class="btn navy sm" data-ton="${t.id}">تشغيل</button>`}</td></tr>`).join("") || "<tr><td colspan=6 class='muted'>مفيش ترينرز.</td></tr>"}</table>
+        <table class="t"><tr><th>الاسم</th><th>الإيميل</th><th>الرقم</th><th>طلاب</th><th>الحالة</th><th></th></tr>${T.map((t) => `<tr><td>${esc(t.name)}</td><td class="de">${esc(t.email)}</td><td class="de">${esc(t.phone || "")}</td><td>${t.students}</td><td>${t.status === "active" ? "✅ شغال" : "⛔ موقوف"}</td><td style="white-space:nowrap"><button class="btn soft sm" data-tedit="${t.id}">تعديل</button> <button class="btn soft sm" data-tperm="${t.id}">🔑 الصلاحيات (${(t.perms || []).length})</button> ${t.status === "active" ? `<button class="btn soft sm" data-tdel="${t.id}">إيقاف</button>` : `<button class="btn navy sm" data-ton="${t.id}">تشغيل</button>`}</td></tr>`).join("") || "<tr><td colspan=6 class='muted'>مفيش ترينرز.</td></tr>"}</table>
         <div class="card" style="margin-top:14px" id="tcard"><b id="ttl">+ ترينر جديد</b><div class="row2"><input class="f" id="tn" placeholder="الاسم"><input class="f de" id="tp" placeholder="رقم الموبايل"><input class="f de" id="te" placeholder="الإيميل"><input class="f" id="tpw" placeholder="باسورد (10 حروف على الأقل)"></div><button class="btn navy" id="tadd" style="margin-top:10px">أضف</button> <button class="btn soft hide" id="tcan" style="margin-top:10px">رجوع لإضافة ترينر جديد</button> <span class="msg" id="tm"></span> <button class="btn soft sm hide" id="tpro" style="margin-top:8px"></button></div>`;
       let editId = 0, clash = null;
       const form = () => ({ name: $("#tn").value, phone: $("#tp").value, email: $("#te").value, password: $("#tpw").value });
@@ -440,7 +440,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         const r = await api("trainers", { method: "POST", body: { ...form(), promote: clash.id } }).catch((e) => ({ ok: false, error: e.message }));
         $("#tm").textContent = r.ok ? "بقى ترينر ✓" : r.error || "حصلت مشكلة"; if (r.ok) setTimeout(() => views.trainers(), 500);
       };
+      const permBox = (t) => { const C = t.catalog || {};
+        return `<div class="card" id="pbox" style="margin-top:14px;border-color:var(--gold)"><b>🔑 صلاحيات ${esc(t.name)}</b><p class="small muted mt0">الترينر دايمًا بيشوف طلابه: الواجبات والتسجيلات والرسايل والامتحانات وسيشن الكلام. اختار اللي يزيد عليهم. الإعدادات ومفاتيح التصحيح والترينرز والتوقيع وباسورد الأدمن ليك إنت بس.</p>
+          ${Object.entries(C).map(([k, label]) => `<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" data-pk="${k}"${(t.perms || []).includes(k) ? " checked" : ""}> ${esc(label)}</label>`).join("")}
+          <button class="btn navy sm" data-psave="${t.id}" style="margin-top:8px">احفظ الصلاحيات</button> <button class="btn soft sm" data-pclose="1" style="margin-top:8px">قفل</button> <span class="small muted">بتشتغل من أول ما الترينر يفتح الصفحة تاني.</span></div>`; };
+      const dropBox = () => { const x = $("#pbox"); if (x) x.outerHTML = ""; };
       V.onclick = async (e) => { const d = e.target.dataset;
+        if (d.tperm) { dropBox(); const t = T.find((x) => x.id == d.tperm); e.target.closest("table").insertAdjacentHTML("afterend", permBox(t)); $("#pbox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        if (d.pclose) { dropBox(); return; }
+        if (d.psave) { const list = $$("#pbox [data-pk]:checked").map((x) => x.dataset.pk); const r = await api("trainers", { method: "POST", body: { perms: d.psave, list } }).catch(() => null);
+          if (r && r.ok) { notify("✓ الصلاحيات اتحفظت", true); views.trainers(); } else notify("✗ " + ((r && r.error) || "متحفظتش"), false); return; }
         if (d.tedit) setEdit(T.find((t) => t.id == d.tedit));
         else if (d.tdel) { const n = (T.find((t) => t.id == d.tdel) || {}).students || 0; if (await ask("توقف الترينر ده؟ مش هيقدر يدخل لحد ما تشغّله تاني." + (n ? `\nعنده ${n} طالب: واجباتهم ورسايلهم هتظهر لباقي الترينرز ولحد ما تختارلهم ترينر جديد من «الطلاب».` : ""))) { await api("trainers", { method: "POST", body: { delete: d.tdel } }); views.trainers(); } }
         else if (d.ton) { await api("trainers", { method: "POST", body: { activate: d.ton } }); views.trainers(); } };
@@ -451,11 +460,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       $("#lo").onclick = async () => { await api("logout", { method: "POST" }); location.reload(); };
     },
   };
-  let ROLE = "admin";
+  let ROLE = "admin", PERMS = [];
+  const CAN = (k) => ROLE === "admin" || PERMS.includes(k);
+  const VIEW_PERM = { overview: "overview", assign: "assign", files: "files", questions: "questions", slots: "slots", packages: "packages", placements: "placements" };
   async function start() {
     $("#ui").classList.remove("hide");
-    const w = await api("whoami").catch(() => ({ role: "admin" })); ROLE = w.role || "admin";
-    if (ROLE !== "admin") { $$(".side [data-admin]").forEach((b) => b.remove()); $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
+    const w = await api("whoami").catch(() => ({ role: "admin" })); ROLE = w.role || "admin"; PERMS = w.perms || [];
+    if (ROLE !== "admin") {
+      // a trainer sees their own pages plus the admin pages the admin allowed
+      $$(".side button[data-v]").forEach((b) => { const v = b.dataset.v; if (b.hasAttribute("data-admin") ? !(VIEW_PERM[v] && CAN(VIEW_PERM[v])) : (VIEW_PERM[v] && !CAN(VIEW_PERM[v]))) b.remove(); });
+      $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
     views.overview().catch(() => {});
   }
   // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
@@ -463,6 +477,10 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
   $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; V.innerHTML = '<p class="muted">بيحمّل…</p>'; views[b.dataset.v]().catch((e) => { if (!/^(login|offline|refused|bad response)$/.test(e.message)) { notify("✗ الصفحة دي محمّلتش: " + e.message, false); window.DDERR && DDERR("admin view " + b.dataset.v + ": " + e.message, true); } }); });
+  // open the student platform as a student subscribed to every level and all books (hidden preview account)
+  $("#pvGo").onclick = async () => { const w = window.open("about:blank", "_blank");
+    try { const r = await api("preview", { method: "POST" }); if (!r.ok) throw new Error(r.error || "x"); if (w) w.location = r.url; else location.href = r.url; }
+    catch (e) { if (w) w.close(); if (!/^(login|offline|refused|bad response)$/.test(e.message)) notify("✗ المعاينة مفتحتش: " + e.message, false); } };
   api("whoami").then((w) => { if (w && w.ok) start(); }).catch(() => {});
 })();
 </script>
