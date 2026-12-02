@@ -605,33 +605,6 @@ async function api(req, env, ctx, p) {
       let list = []; try { list = r ? JSON.parse(r.value) : []; } catch {}
       return json({ ok: true, items: list });
     }
-    if (p === "/api/admin/ai-keys") {
-      const mask = (k) => k.slice(0, 4) + "…" + k.slice(-4);
-      const save = async (v) => { await DB.prepare("INSERT INTO settings (key, value) VALUES ('ai_keys', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(v)).run(); KEYC = { at: 0, v: null }; };
-      if (Mth === "GET") {
-        const db = await adminKeys(env), envCount = {};
-        for (const pv of PROVIDERS) { let n = 0; for (const nm of [ENV_NAME[pv], ...[2, 3, 4, 5, 6, 7, 8, 9].map((i) => ENV_NAME[pv] + "_" + i)]) n += String(env[nm] || "").split(",").filter((x) => x.trim()).length; envCount[pv] = n; }
-        return json({ ok: true, env: envCount, keys: Object.fromEntries(PROVIDERS.map((pv) => [pv, db[pv].map((k) => ({ id: k.id, label: k.label || "", masked: mask(k.key), on: k.on !== false, added: k.added, resting: (REST.get(k.key) || 0) > Date.now() }))])) });
-      }
-      const b = await body(req, 4000), pv = String(b.provider || "");
-      if (!PROVIDERS.includes(pv)) return json({ ok: false, error: "provider" }, 400);
-      const db = await adminKeys(env);
-      if (Mth === "POST") {
-        const key = String(b.key || "").trim();
-        if (!/^[\w.-]{20,200}$/.test(key)) return json({ ok: false, error: "شكل المفتاح مش مظبوط. انسخه كامل من غير مسافات." }, 400);
-        if (db[pv].some((k) => k.key === key)) return json({ ok: false, error: "المفتاح ده متضاف قبل كده." }, 400);
-        if (db[pv].length >= 20) return json({ ok: false, error: "أقصى حاجة 20 مفتاح لكل مزوّد." }, 400);
-        // check the key with the provider before saving it
-        const test = pv === "groq" ? await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
-          : pv === "openrouter" ? await fetch("https://openrouter.ai/api/v1/key", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
-          : await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": key } }).catch(() => null);
-        if (!test || !test.ok) return json({ ok: false, error: `المفتاح اترفض من ${pv} (${test ? test.status : "مفيش اتصال"}). اتأكد إنك نسخته صح.` }, 400);
-        db[pv].push({ id: crypto.randomUUID().slice(0, 8), key, label: str(b.label, 40), on: true, added: now() });
-        await save(db); return json({ ok: true });
-      }
-      if (Mth === "PATCH") { const k = db[pv].find((x) => x.id === b.id); if (!k) return json({ ok: false }, 404); k.on = !!b.on; await save(db); return json({ ok: true }); }
-      if (Mth === "DELETE") { db[pv] = db[pv].filter((x) => x.id !== b.id); await save(db); return json({ ok: true }); }
-    }
     if (p === "/api/admin/openrouter-free" && Mth === "GET") {
       // models that cost nothing on OpenRouter right now (list changes often)
       const r = await fetch("https://openrouter.ai/api/v1/models").catch(() => null);
@@ -1161,6 +1134,51 @@ async function staffApi(req, env, p, staff) {
     // complete sample profile, so the platform opens straight away (certificates are never issued to this account)
     await DB.prepare("UPDATE users SET lic_key = ?2, status = 'active', name = ?3, first_name = 'معاينة', last_name = ?4, birth_date = COALESCE(birth_date, '2000-01-01'), birth_place = COALESCE(birth_place, 'Kairo'), country = COALESCE(country, 'Egypt'), city = COALESCE(city, 'Cairo') WHERE id = ?1").bind(u.id, lic, "معاينة – " + who, who).run();
     return json({ ok: true, url: "/app/" }, 200, { "Set-Cookie": await userCookie(env, u.id) });
+  }
+  // correction keys (Groq / OpenRouter / Gemini): the admin and every trainer can add keys, many at once; each key is
+  // checked with the provider and used right away (stored in D1, no Cloudflare change). Trainers see and manage only their own.
+  if (p === "/api/admin/ai-keys") {
+    const mask = (k) => k.slice(0, 4) + "…" + k.slice(-4), me = isAdmin ? "admin" : "trainer:" + staff.uid;
+    const mine = (k) => isAdmin || k.by === me;
+    const save = async (v) => { await DB.prepare("INSERT INTO settings (key, value) VALUES ('ai_keys', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(v)).run(); KEYC = { at: 0, v: null }; };
+    const db = await adminKeys(env);
+    if (Mth === "GET") {
+      const envCount = {};
+      for (const pv of PROVIDERS) { let n = 0; for (const nm of [ENV_NAME[pv], ...[2, 3, 4, 5, 6, 7, 8, 9].map((i) => ENV_NAME[pv] + "_" + i)]) n += String(env[nm] || "").split(",").filter((x) => x.trim()).length; envCount[pv] = n; }
+      const names = Object.fromEntries(((await DB.prepare("SELECT id, name FROM users WHERE role = 'trainer'").all()).results || []).map((t) => ["trainer:" + t.id, t.name]));
+      return json({ ok: true, admin: isAdmin, env: envCount, total: Object.fromEntries(PROVIDERS.map((pv) => [pv, db[pv].filter((k) => k.on !== false).length + envCount[pv]])),
+        keys: Object.fromEntries(PROVIDERS.map((pv) => [pv, db[pv].filter(mine).map((k) => ({ id: k.id, label: k.label || "", masked: mask(k.key), on: k.on !== false, added: k.added, by: !k.by || k.by === "admin" ? "الأدمن" : names[k.by] || "ترينر", resting: (REST.get(k.key) || 0) > Date.now() }))])) });
+    }
+    const b = await body(req, 20000);
+    if (Mth === "POST") {
+      if (await limited(env, "keys:" + me, 30, 3600)) return json({ ok: false, error: "محاولات كتير، استنى شوية." }, 429);
+      const guess = (k) => /^gsk_/.test(k) ? "groq" : /^sk-or-/.test(k) ? "openrouter" : /^AIza/.test(k) ? "gemini" : null;
+      const list = [...new Set(String(b.keys || b.key || "").split(/[\s,;]+/).map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean))].slice(0, 25);
+      if (!list.length) return json({ ok: false, error: "الصق المفاتيح الأول (كل مفتاح في سطر)." }, 400);
+      const check = async (pv, key) => { if (env.AI_MOCK) return { ok: true };
+        const r = pv === "groq" ? await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
+          : pv === "openrouter" ? await fetch("https://openrouter.ai/api/v1/key", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
+          : await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": key } }).catch(() => null);
+        return { ok: !!(r && r.ok), status: r ? r.status : 0 }; };
+      const results = await Promise.all(list.map(async (key) => {
+        const pv = PROVIDERS.includes(b.provider) && b.provider !== "auto" ? b.provider : guess(key), m = mask(key);
+        if (!pv) return { key: m, ok: false, why: "مش عارف ده مفتاح أنهي مزوّد (Groq بيبدأ بـ gsk_ ، OpenRouter بـ sk-or- ، Gemini بـ AIza)" };
+        if (!/^[\w.-]{20,200}$/.test(key)) return { key: m, ok: false, why: "شكله مش مظبوط، انسخه كامل" };
+        if (PROVIDERS.some((x) => db[x].some((k) => k.key === key))) return { key: m, ok: false, why: "متضاف قبل كده", dup: true };
+        const t = await check(pv, key);
+        return t.ok ? { key: m, ok: true, pv, raw: key } : { key: m, ok: false, why: `${pv} رفضه (${t.status || "مفيش اتصال"})` };
+      }));
+      let added = 0;
+      for (const r of results) { if (!r.ok) continue; if (db[r.pv].length >= 100) { r.ok = false; r.why = "وصلت لأقصى عدد (100 مفتاح للمزوّد)"; continue; }
+        db[r.pv].push({ id: crypto.randomUUID().slice(0, 8), key: r.raw, label: str(b.label, 40), on: true, added: now(), by: me }); added++; delete r.raw; }
+      if (added) await save(db);
+      return json({ ok: added > 0, added, results: results.map(({ raw, ...x }) => x), error: added ? undefined : "ولا مفتاح اتضاف: " + results.map((r) => r.key + " – " + r.why).join(" · ") }, added ? 200 : 400);
+    }
+    const pv = String(b.provider || ""); if (!PROVIDERS.includes(pv)) return json({ ok: false, error: "provider" }, 400);
+    const k = db[pv].find((x) => x.id === b.id); if (!k || !mine(k)) return json({ ok: false, error: "المفتاح ده مش بتاعك" }, 404);
+    if (Mth === "PATCH") { k.on = !!b.on; await save(db); return json({ ok: true }); }
+    if (Mth === "DELETE") { db[pv] = db[pv].filter((x) => x.id !== b.id); await save(db); return json({ ok: true }); }
+    return json({ ok: false }, 405);
   }
   if (p === "/api/admin/whoami") return json({ ok: true, role: staff.role, uid: staff.uid, perms: staff.perms });
   if (p === "/api/admin/placements") {
