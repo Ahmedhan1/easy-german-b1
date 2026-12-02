@@ -40,7 +40,7 @@ const post = (c, u, d) => c.call(u, 'POST', d), get = (c, u) => c.call(u, 'GET')
   ok((await post(P, '/api/admin/students', { id: sid, action: 'trainer', trainer_id: String(tr.id) })).j?.ok, 'distribute: moves a student to a trainer');
   ok((await post(P, '/api/admin/students', { id: sid, action: 'status', status: 'paused' })).s === 403, 'distribute only: still cannot pause students');
   ok((await post(P, '/api/admin/students', { id: sid, action: 'enroll', levels: ['A1'], trainer_id: String(tr.id) })).s === 403, 'distribute only: cannot activate/re-subscribe');
-  ok((await get(P, '/api/admin/overview')).s === 200 && (await get(P, '/api/admin/settings')).s === 403 && (await get(P, '/api/admin/ai-keys')).s === 403, 'overview allowed; settings and keys never');
+  ok((await get(P, '/api/admin/overview')).s === 200 && (await get(P, '/api/admin/settings')).s === 403 && (await get(P, '/api/admin/ai-keys')).j?.admin === false, 'overview allowed; settings never; keys page shows only the trainer\'s own keys');
   ok((await get(P, '/api/admin/placements')).s === 403, 'placement review removed');
   ok((await post(P, '/api/admin/trainers', { perms: tr.id, list: Object.keys(tr.catalog) })).s === 403, 'a trainer can never change permissions');
   // panel shows exactly the allowed pages
