@@ -43,5 +43,22 @@ const h = await (await go("https://books.dabeideutsch.com/")).text(); ok("brand 
 // paused licence: the link never opens it
 store.set("lic:" + KEY, JSON.stringify({ ...JSON.parse(store.get("lic:" + KEY)), active: false }));
 r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: KEY, id: "dev2" }) }); ok("paused licence refused", r.status === 403);
+// first sign-in while KV has not reached this location yet: the fresh signed cookie is enough for 10 minutes, not longer
+const K2 = "STAL-EKVX-ABCD-EFGH";
+store.set("lic:" + K2, JSON.stringify({ key: K2, name: "Stale", note: "dabei:user:2", books: [1], maxDevices: 3, active: true, devices: [] }));
+r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K2, id: "devS", hw: "hS", name: "Phone" }) });
+const c2 = (r.headers.get("Set-Cookie") || "").split(";")[0]; ok("stale-KV: activation gives a cookie", r.status === 200 && c2.startsWith("egs="));
+store.set("lic:" + K2, JSON.stringify({ ...JSON.parse(store.get("lic:" + K2)), devices: [] }));   // the read sees the old copy
+r = await go("https://books.dabeideutsch.com/api/check", { headers: { Cookie: c2 } }); ok("stale-KV: just signed in → still signed in", r.status === 200, r.status);
+r = await go("https://books.dabeideutsch.com/a1", { headers: { Cookie: c2 } }); ok("stale-KV: level page opens, no bounce to login", r.status === 200 && !(await r.text()).includes('id="k"'));
+const realNow = Date.now; Date.now = () => realNow() + 11 * 6e4;
+r = await go("https://books.dabeideutsch.com/api/check", { headers: { Cookie: c2 } }); ok("stale-KV: after 10 min a device missing from the licence is signed out", r.status === 401 || r.status === 403, r.status);
+Date.now = realNow;
+const K3 = "PAUS-EDXX-ABCD-EFGH";   // own key: the 60 s licence cache of K2 would hide the change
+store.set("lic:" + K3, JSON.stringify({ key: K3, name: "Paused", note: "dabei:user:3", books: [1], maxDevices: 3, active: true, devices: [] }));
+r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K3, id: "devP", hw: "hP" }) });
+const c3 = (r.headers.get("Set-Cookie") || "").split(";")[0];
+store.set("lic:" + K3, JSON.stringify({ ...JSON.parse(store.get("lic:" + K3)), devices: [], active: false }));
+r = await go("https://books.dabeideutsch.com/api/check", { headers: { Cookie: c3 } }); ok("stale-KV: paused licence is not opened by the grace", r.status !== 200, r.status);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
