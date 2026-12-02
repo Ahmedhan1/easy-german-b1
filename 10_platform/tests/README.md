@@ -35,7 +35,11 @@ Run each test in a second terminal, for example `node tests/qa_regress.js`.
 | `langsw.js` | The language switch applies without a manual refresh | every line `OK` |
 | `captest.js` | Capacity panel, alarm email (once a day), quick questions pause at 90 % tokens, homework correction keeps working | Read the printed lines |
 | `synctest.js` | Book progress sync between two devices, upload when a tab closes | Read the printed lines |
+| `booksso.js` | One click from the student area into the books (books.dabeideutsch.com): signed and encrypted 2-minute link, no key typing, same device slot, forged/expired links refused, paused students get no link, logged-out visitors go to the login page first. Needs the books Worker on :8797 (`cd ../05_digital/scale && npx wrangler@4 dev --port 8797 --ip 127.0.0.1 --local --persist-to ../../10_platform/.wrangler/state`, with a `.dev.vars` holding `SECRET`, `ADMIN_PASSWORD`, `MAIN_URL=http://127.0.0.1:8788` and an empty `CANONICAL_HOST=`, because local wrangler dev reports the custom-domain host) | `18 passed, 0 failed` |
+| `books_unit.mjs` | No network: the books Worker moves old addresses (easydeutsch.pages.dev, workers.dev, easygerman.eu.org) to books.dabeideutsch.com and keeps the student signed in; the link never shows the key | `22 passed, 0 failed` (run with `node --no-warnings`) |
 | `trial.js`, `coach.js` | Free trial chapter and the instant-answer chat | `JS ERRORS: none` |
+
+`clickall.js`, `captest.js` and `audit2.js` sign in as the test student `nour1795978591827@example.com`. `tests/fixture.js` creates that student (registered, placement sent, enrolled in A1) on a fresh local database, so they also run on a new setup. Set `ST_LOGIN`/`ST_PW` to use another account. `captest.js` sets the token meter to 93 % itself and removes it afterwards.
 
 Set `BASE=...` to test another address. Screenshots and downloads go to the temp folder, or to `OUT=...`.
 Clear the rate-limit table between long runs:

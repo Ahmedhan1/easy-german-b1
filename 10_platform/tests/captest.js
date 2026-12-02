@@ -3,7 +3,13 @@ const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'f
 const { chromium } = require('playwright'); const { execSync } = require('child_process');
 const L = (process.env.BASE || 'http://127.0.0.1:8788'), ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
-(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+const { ensureStudent, STUDENT } = require('./fixture');
+const DAY = new Date().toISOString().slice(0, 10), TOK = `m:tok:${DAY}`;
+(async () => { await ensureStudent(L);
+  // tokens at 93 % of the daily cap (600k): the alarm email goes out once, quick questions pause, homework correction continues
+  sql(`DELETE FROM mail_log WHERE kind = 'alarm'`); sql(`DELETE FROM hits WHERE k LIKE 'alarm:%' OR k LIKE 'al:%'`);
+  sql(`INSERT INTO hits (k, n, exp) VALUES ('${TOK}', 560000, 9999999999) ON CONFLICT(k) DO UPDATE SET n = 560000`);
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(L + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.click('#lf button'); await p.waitForSelector('.kpi');
   const S = await p.evaluate(() => fetch('/api/admin/settings').then((r) => r.json()));
   await p.evaluate(() => fetch('/api/admin/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ alerts: { email: 'owner@example.com' } }) }));
@@ -15,10 +21,11 @@ const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local 
   console.log('alarm emails sent:', mails1, '| after reloading again:', mails2, '(same = once per day)');
   console.log('alarm subjects:', sql("SELECT substr(body,1,80) b FROM mail_log WHERE kind = 'alarm'").map((r) => r.b.split('\n')[0]).join(' || '));
   const s2 = await b.newContext(); const q = await s2.newPage(); await q.goto(L + '/account/');
-  await q.evaluate(() => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'nour1795978591827@example.com', password: 'secret123' }) }));
+  await q.evaluate((c) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(c) }), STUDENT);
   const chat = await q.evaluate(() => fetch('/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'Was heißt Haus?' }], lang: 'ar' }) }).then((r) => r.json()));
   console.log('quick questions at 93% tokens:', JSON.stringify(chat).slice(0, 140));
   const hw = await q.evaluate(() => fetch('/api/ai/homework', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'Ich heiße Mona und ich wohne in Kairo seit drei Jahren.', task: 'Stell dich vor', level: 'A1' }) }).then((r) => r.json()));
   console.log('homework correction still works:', !!(hw.ok && hw.ai), hw.error || '');
   await p.evaluate((S) => fetch('/api/admin/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ alerts: S.alerts || { email: '' } }) }), S);
+  sql(`DELETE FROM hits WHERE k = '${TOK}'`);
   console.log('JS ERRORS:', errs.join(' | ') || 'none'); await b.close(); })();

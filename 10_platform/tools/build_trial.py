@@ -71,7 +71,12 @@ for f in ("book-data.js",):
     if os.path.exists(p): os.remove(p)
 
 app = get("app.js").decode("utf-8")
-open(os.path.join(OUT, "app.js"), "w", encoding="utf-8").write(patch(app))
+app = patch(app)
+# trial only: no crash when the chapter data did not load (book-data.js then sends the visitor back to the dashboard)
+GUARD_FROM = '  const B = window.BOOK, CH = B.chapters,'
+assert app.count(GUARD_FROM) == 1, "trial guard: app.js changed, update GUARD_FROM"
+app = app.replace(GUARD_FROM, '  if (!window.BOOK || !window.BOOK.chapters) return;   // chapter data not loaded (expired, missing): book-data.js already sends the visitor on\n' + GUARD_FROM)
+open(os.path.join(OUT, "app.js"), "w", encoding="utf-8").write(app)
 css = patch_css(get("app.css").decode("utf-8")) + """
 .trialbar{position:sticky;top:0;z-index:100;background:#1E2A44;color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;font:600 14px 'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;flex-wrap:wrap}
 .trialbar img{height:30px;display:block}.trialbar nav{display:flex;gap:6px;flex-wrap:wrap}.trialbar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border-radius:8px;padding:5px 10px}.trialbar a.cta{background:#F2B705;color:#0F1626;font-weight:700}

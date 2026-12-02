@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
-const STUDENT = { login: process.env.ST_LOGIN || 'nour1795978591827@example.com', password: process.env.ST_PW || 'secret123' };
+const { STUDENT, ensureStudent } = require('./fixture');
 // never click these (they delete, block, log out or open external apps)
 const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|ابعت للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
 let fails = [], notes = [], clicks = 0, dead = [];
@@ -42,7 +42,7 @@ async function clickAll(page, tag, container, reopen) {
   }
 }
 
-(async () => {
+(async () => { await ensureStudent(L);
   const b = await chromium.launch();
   for (const [dev, vp] of [['desk', { width: 1440, height: 900 }], ['mob', { width: 390, height: 844 }]]) {
     // ---------- admin ----------
