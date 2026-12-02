@@ -11,7 +11,10 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), errs = [];
     if (lng === 'en') await p.evaluate(() => localStorage.setItem('dd_lang', 'en'));
     const ts = String(Date.now()).slice(-7);
     await p.click('#tR'); for (const [k, v] of Object.entries({ first_name: 'Omar', last_name: 'Ali', country: 'Egypt', city: 'Giza', birth_date: '1999-01-01', birth_place: 'Giza', phone: '0102' + ts, email: 'c' + ts + '@example.com', password: 'secret123' })) await p.fill(`#fR [name=${k}]`, v);
-    await p.click('#bR'); await p.waitForURL(/\/trial\//); await p.waitForSelector('#coachBtn'); await p.waitForTimeout(800);
+    await p.click('#bR'); await p.waitForURL(/\/trial\//);
+    // a local copy without the chapter file (R2 private/trial-book-data.js, built by tools/build_trial.py) goes on to the dashboard
+    await p.waitForTimeout(1500); if (/\/app\//.test(p.url())) { console.log('SKIPPED: no free chapter in the local R2 – build it with tools/build_trial.py (KV_DIR=backup) to test the chat'); await c.close(); break; }
+    await p.waitForSelector('#coachBtn'); await p.waitForTimeout(800);
     await p.click('#coachBtn'); await p.waitForTimeout(400);
     const col = await p.$eval('#coachMsgs .m.a', (e) => getComputedStyle(e).color + ' on ' + getComputedStyle(e).backgroundColor);
     await p.screenshot({ path: `${__OUT}/coach_${lng}${dev ? '_m' : ''}_1.png` });
