@@ -58,8 +58,8 @@ python3 00_project/scripts/build.py --books 6 --only screen   # معاينة س�
 - لو العميل ضيّع الكود، دوّر عليه في `/admin`. ولو اتسرب، اقفله أو امسح الأجهزة أو اعمل كود جديد.
 
 ## اللينكات
-- للعملاء: `https://easydeutsch.pages.dev`، والاحتياطي `https://easygerman-a1.gymio-lic.workers.dev`.
-- للأدمن: `https://easydeutsch.pages.dev/admin`.
+- للعملاء: `https://books.dabeideutsch.com` (العنوان الوحيد). الروابط القديمة `easydeutsch.pages.dev` و`workers.dev` بتحوّل عليه تلقائي والطالب بيفضل داخل. الطالب المشترك بيفتح الكتب بضغطة من حسابه على dabeideutsch.com من غير كود.
+- للأدمن: `https://books.dabeideutsch.com/admin`.
 
 ## الدومين
 - `easygerman.eu.org` و`www`، طلب eu.org رقم `20261129111237-arf-49455`، والسيرفرات `cass.ns.cloudflare.com` و`cullen.ns.cloudflare.com`.

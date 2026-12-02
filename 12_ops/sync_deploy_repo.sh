@@ -13,5 +13,5 @@ rsync -a --delete "$SRC/05_digital/scale/src/" "$DST/books/src/"
 rsync -a --delete "$SRC/05_digital/scale/pages/" "$DST/books/pages/"
 rsync -a --delete "$SRC/05_digital/scale/timing/" "$DST/books/timing/"
 # a secret must never reach the public repository
-if grep -rIlE '(gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|re_[A-Za-z0-9]{20,}|GOCSPX-|xkeysib-)' "$DST/site" "$DST/books"; then echo "SECRET FOUND – stop"; exit 1; fi
+if grep -rIlE '(gsk_[A-Za-z0-9]{20,}|cf[au]t_[A-Za-z0-9]{30,}|sk-or-v1-[a-f0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|re_[A-Za-z0-9]{20,}|GOCSPX-|xkeysib-)' "$DST/site" "$DST/books"; then echo "SECRET FOUND – stop"; exit 1; fi
 echo "synced into $DST"

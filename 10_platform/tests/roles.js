@@ -62,8 +62,10 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
     await post(s.c, '/api/me/messages', { body: `Hallo von Student ${i + 1}` });
   }
   // placement recording (anonymous visitor)
-  const V = await ctx(); const pu = await upload(V, 'tests');
-  ok(pu.j?.key, 'visitor uploads a placement recording');
+  const V = await ctx(); ok((await upload(V, 'tests')).s === 403, 'anonymous upload refused (no R2 filling without an account)');
+  await post(V, '/api/auth/register', { first_name: 'Visitor', last_name: tag, phone: '0178' + tag, email: 'visitor' + tag + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1999-01-01', birth_place: 'Giza', lang: 'ar' });
+  const pu = await upload(V, 'tests');
+  ok(pu.j?.key, 'registered visitor uploads a placement recording');
   const ld = await post(V, '/api/lead', { name: 'Visitor ' + tag, phone: '0177' + tag, goal: 'work', level: 'A2', scores: { Hören: 10 }, detail: {}, writing: 'Ich bin Visitor.', speaking_key: pu.j.key, lang: 'ar' });
   // trainers log in
   const TC = [];

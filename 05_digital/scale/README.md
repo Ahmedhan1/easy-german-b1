@@ -20,7 +20,13 @@
 3. Every later Worker deploy (including from the B2 project) must use this `wrangler.toml` `[assets]` block.
    Otherwise the assets are dropped, and the site falls back to the slower KV path.
 
-## Domain
+## Domain (one books address)
+- `https://books.dabeideutsch.com` is the only address. With `CANONICAL_HOST` set (wrangler.toml), page requests
+  (`/`, `/a1`…`/b2`, `/bandN/`) on `*.pages.dev`, `*.workers.dev` or `easygerman.eu.org` get a 302 there; a reader with a session is
+  moved signed in (`/sso` link). Static files, `/api/*` and `/admin` are never redirected.
+- Single sign-on from dabeideutsch.com: `/sso?t=…&to=…` accepts a 2-minute AES-GCM token made by the website from the LIC key `sso:secret`;
+  `/api/activate` also takes `{ sso }` instead of `{ key }` (same device rules). `MAIN_URL` is the main site (back link, sign-in button).
+- Old notes:
 - `easygerman.eu.org` + `www` are attached as Worker Custom Domains (zone `65b4793528e6179119a885b01f9f5cc5`,
   nameservers `cass.ns.cloudflare.com` / `cullen.ns.cloudflare.com`, eu.org request `20261129111237-arf-49455`).
 - DNS, certificate, Always-HTTPS, TLS ≥ 1.2 are already set; the site goes live by itself once eu.org delegates the name.

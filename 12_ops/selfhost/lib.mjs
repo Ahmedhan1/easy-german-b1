@@ -58,7 +58,7 @@ export function makeMiniflare(env, root = ROOT) {
     // the books need their own SECRET and ADMIN_PASSWORD: derived from the website ones when not given
     SECRET: env.BOOKS_SECRET || (env.SECRET ? crypto.createHash("sha256").update("books:" + env.SECRET).digest("hex") : ""),
     ADMIN_PASSWORD: env.BOOKS_ADMIN_PASSWORD || env.ADMIN_PASSWORD || "",
-    ...pick(env, ["E2_KEY_ID", "E2_SECRET"]),
+    ...pick(env, ["E2_KEY_ID", "E2_SECRET", "MAIN_URL"]),
   };
   const books = staticSite(P.booksDist, { pretty: false, notFound: false });
   // Miniflare only accepts Host/Origin headers of hostnames listed in a route
