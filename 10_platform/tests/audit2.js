@@ -14,7 +14,7 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
   // public pages never say AI (the trainers and sessions are people; the instant correction is just called instant)
   if (!adm) { const tx = (document.title + ' ' + (document.querySelector('meta[name=description]') || {}).content + ' ' + document.body.innerText); out.aiw = (tx.match(/\bAI\b|\bA\.I\.|ذكاء اصطناعي|الذكاء الاصطناعي|مدرّب ذكي|مدرب ذكي|ChatGPT|\bKI\b|künstliche Intelligenz|artificial intelligence/gi) || []); } else out.aiw = [];
   out.ar = [...new Set(out.ar)].slice(0, 5); out.raw = [...new Set(out.raw)].slice(0, 8); return out; };
-(async () => {
+(async () => { await require('./fixture').ensureStudent(L, ADMIN_PW);
   const b = await chromium.launch(); const issues = []; let n = 0;
   const visit = async (c, name, lg, fn) => {
     const p = await c.newPage(); const errs = [];

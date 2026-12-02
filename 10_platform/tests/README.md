@@ -39,6 +39,8 @@ Run each test in a second terminal, for example `node tests/qa_regress.js`.
 | `books_unit.mjs` | No network: the books Worker moves old addresses (easydeutsch.pages.dev, workers.dev, easygerman.eu.org) to books.dabeideutsch.com and keeps the student signed in; the link never shows the key | `22 passed, 0 failed` (run with `node --no-warnings`) |
 | `trial.js`, `coach.js` | Free trial chapter and the instant-answer chat | `JS ERRORS: none` |
 
+`clickall.js`, `captest.js` and `audit2.js` sign in as the test student `nour1795978591827@example.com`. `tests/fixture.js` creates that student (registered, placement sent, enrolled in A1) on a fresh local database, so they also run on a new setup. Set `ST_LOGIN`/`ST_PW` to use another account. `captest.js` sets the token meter to 93 % itself and removes it afterwards.
+
 Set `BASE=...` to test another address. Screenshots and downloads go to the temp folder, or to `OUT=...`.
 Clear the rate-limit table between long runs:
 
