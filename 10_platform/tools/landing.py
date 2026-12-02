@@ -59,6 +59,9 @@ PAGES = [
    "faq": [("الدفع إزاي؟", "بالجنيه المصري، بتختار الباقة وبنكمل معاك على واتساب بطرق الدفع المتاحة."), ("فيه تجربة مجانية؟", "أيوه، بعد اختبار تحديد المستوى بيتفتحلك فصل كامل مجاني لمدة 24 ساعة.")]},
 ]
 
+from guides import GUIDES
+PAGES += GUIDES
+
 def page(p):
     url = f"{D}/{p['slug']}/"
     c1, c2 = LV[p["level"]]
@@ -67,7 +70,14 @@ def page(p):
               "provider": {"@type": "EducationalOrganization", "name": "dabei Deutsch", "url": D + "/"},
               "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "inLanguage": "ar"}}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dabei Deutsch", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}
-    ld = json.dumps({"@context": "https://schema.org", "@graph": [course, faq_ld, crumbs]}, ensure_ascii=False)
+    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": D + "/assets/logo.svg"}
+    if p.get("kind") == "guide":
+        main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ar", "about": "تعلم اللغة الألمانية والسفر لألمانيا",
+                "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
+        graph = [org, main, course, faq_ld, crumbs]
+    else:
+        graph = [course, faq_ld, crumbs]
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     e = html.escape
     others = [x for x in PAGES if x["slug"] != p["slug"]]
     return f"""<!doctype html>
@@ -94,9 +104,9 @@ def page(p):
 <span class="lvb" style="margin-top:14px">{p['level']}</span><h1>{e(p['h1'])}</h1><p>{e(p['lead'])}</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">اختبر مستواك مجانًا</a><a class="btn ghost" style="color:#fff" href="/#packages">شوف الباقات والأسعار</a></div></div></section>
 <section class="lc" style="padding-top:56px"><div class="wrap grid g2" style="align-items:start">
-<div class="card"><h2 style="font-size:26px">هتتعلم إيه؟</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in p['learn'])}</ul></div>
-<div><div class="card"><h2 style="font-size:26px">الامتحان والشهادة</h2><p class="muted">{e(p['exam'])}</p><p><b>المدة:</b> {e(p['dur'])}</p></div>
-<div class="card" style="margin-top:16px"><h2 style="font-size:22px">مناسب ليك لو…</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-user-check"/></svg><span>{e(x)}</span></li>' for x in p['who'])}</ul></div></div>
+<div class="card"><h2 style="font-size:26px">{e(p.get('learn_h', 'هتتعلم إيه؟'))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in p['learn'])}</ul></div>
+<div><div class="card"><h2 style="font-size:26px">{e(p.get('exam_h', 'الامتحان والشهادة'))}</h2><p class="muted">{e(p['exam'])}</p><p><b>المدة:</b> {e(p['dur'])}</p></div>
+<div class="card" style="margin-top:16px"><h2 style="font-size:22px">{e(p.get('who_h', 'مناسب ليك لو…'))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-user-check"/></svg><span>{e(x)}</span></li>' for x in p['who'])}</ul></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">إزاي بتذاكر معانا؟</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">دروس من فيديوهات حقيقية بتفريغ متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس بيتصحح فورًا، ترينر بيتابعك، سيشن كلام كل أسبوع، وامتحان وشهادة في آخر كل مستوى.</p><a class="btn navy" href="/#tour">جولة في المنصة</a> <a class="btn gold" href="/test/">ابدأ بالاختبار المجاني</a></div></div></section>
 <section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">أسئلة شائعة</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
@@ -113,6 +123,6 @@ for p in PAGES:
 # sitemap
 import re
 sm = os.path.join(ROOT, "sitemap.xml"); s = open(sm, encoding="utf-8").read()
-s = re.sub(r"<url><loc>https://dabeideutsch\.com/(courses/|goethe-telc|german-)[^<]*</loc>.*?</url>\n?", "", s)
-add = "".join(f'<url><loc>{D}/{p["slug"]}/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES)
+for p in PAGES: s = re.sub(r"<url><loc>" + re.escape(f"{D}/{p['slug']}/") + r"</loc>.*?</url>\n?", "", s)
+add = "".join(f'<url><loc>{D}/{p["slug"]}/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES)
 s = s.replace("</urlset>", add + "</urlset>"); open(sm, "w", encoding="utf-8").write(s)
