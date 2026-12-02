@@ -313,7 +313,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     },
     async students() {
       const d = await api("students"), T = d.trainers, isA = CAN("manage_students"), canAssign = CAN("assign_students");
-      const tsel = (v, id) => `<select class="f small" data-tr="${id}"><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
+      const tsel = (v, id) => `<select class="f small" data-tr="${id}"${CAN("assign_students") ? "" : ' disabled title="تغيير الترينر محتاج صلاحية «توزيع الطلاب»"'}><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
       const stl = { pending: "⏳ مستني التفعيل", active: "✅ شغال", paused: "⏸ موقوف", blocked: "⛔ محظور" };
       V.innerHTML = `<h2>الطلاب</h2><p class="muted">الطالب بيعمل حساب من الموقع، وإنت بتفعّله هنا بعد الدفع: تختار المستويات والترينر والمدة، و<b>كود الكتب بيتعمل لوحده</b>.</p>
         <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم…" style="max-width:320px;margin-bottom:10px">

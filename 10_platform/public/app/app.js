@@ -170,6 +170,7 @@
             let audio_key = null; try { audio_key = rec ? await rec.upload() : null; } catch { $("#exM").className = "msg err"; $("#exM").textContent = X.recFail; t.disabled = false; return; }
             const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key }).catch((e) => ({ ok: false, error: e.message }));
             if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; t.disabled = false; return; }
+            if (res.pending && res.preview) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>👀 وضع المعاينة</h2><p class="muted">الطالب الحقيقي هنا بيشوف «امتحانك اتسلّم، الترينر بيصحح الكتابة والكلام». في المعاينة مفيش حاجة بتتسجل ولا بتروح للترينر.</p></div>`; return; }
             if (res.pending) { ME = await api("/api/me"); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }
             ME = await api("/api/me");
             V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${res.passed ? X.passed : X.failed}</h2><div style="font:900 64px var(--fl);color:${res.passed ? "var(--ok)" : "var(--red)"}">${res.score}%</div>

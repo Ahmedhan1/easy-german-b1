@@ -140,6 +140,7 @@ async function trialPass(env, req) {
 }
 // A logged-in account gets the free chapter once (24 h from the first open), on any device.
 async function accountTrial(env, req, u) {
+  if (u.role === "preview") return { exp: Date.now() + 864e5, id: 0 };   // preview: open, but never stored as a lead
   const prev = await env.DB.prepare("SELECT id, trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
   if (prev) return { exp: Date.parse(prev.trial_until), id: prev.id };
   const s = await getSettings(env), until = Date.now() + (+(s.trial?.hours || 24)) * 3600e3;
@@ -356,7 +357,8 @@ async function adminSession(env, req) {
   const [exp, role = "admin", uid = "0"] = p.split(".");
   if (+exp < Date.now()) return null;
   let perms = Object.keys(PERMS);
-  if (role === "trainer") { const t = await env.DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(+uid).first(); if (!t) return null;
+  if (role === "trainer") { const t = await env.DB.prepare("SELECT id, pw_changed FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(+uid).first(); if (!t) return null;
+    if (t.pw_changed && +exp - 7 * 864e5 < Date.parse(t.pw_changed) - 2000) return null;   // signed in before the last password change
     const all = await trainerPerms(env); perms = (all[uid] || DEFAULT_PERMS).filter((k) => k in PERMS); }
   return { role, uid: +uid, perms, can: (k) => role === "admin" || perms.includes(k) };
 }
@@ -546,13 +548,13 @@ async function api(req, env, ctx, p) {
       return json({
         leads_total: (await q("SELECT COUNT(*) n FROM leads")).n, leads_24h: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day)).n,
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
-        won: (await q("SELECT COUNT(DISTINCT user_id) n FROM enrollments WHERE status = 'active'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
+        won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
         questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
         bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
         ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
         ready: await readiness(env),
         students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
-        queue: (await q("SELECT COUNT(*) n FROM submissions WHERE status = 'submitted'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages WHERE sender = 'student' AND seen = 0")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
+        queue: (await q("SELECT COUNT(*) n FROM submissions s JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND u.role = 'student'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
         ai_ready: await (async () => { const k = await aiKeys(env); return { groq: k.groq.length, openrouter: k.openrouter.length, gemini: k.gemini.length, mock: !!env.AI_MOCK }; })(),
         levels: (await DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all()).results,
         goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
@@ -780,7 +782,7 @@ async function userSession(env, req) {
   const [exp, uid, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `user:${exp}:${uid}`), s) || +exp < Date.now()) return null;
   const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?1").bind(+uid).first();
-  if (!u || u.status === "blocked") return null;
+  if (!u || u.status === "blocked" || u.role === "trainer" || u.role === "admin") return null;
   // a session started before the last password change is no longer valid (issued = exp - 180 days)
   if (u.pw_changed && +exp - 180 * 864e5 < Date.parse(u.pw_changed) - 2000) return null;
   return u;
@@ -982,6 +984,7 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
+    if (u.role === "preview") return json({ ok: false, error: "ده وضع معاينة: الاختبار مش بيتسجل ولا بيروح للمراجعة. جرّبه بحساب طالب لو عاوز تشوف النتيجة." }, 400);
     if (await limited(env, "pl:" + u.id, 4, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 60000), s0 = await getSettings(env), hours = +(s0.trial?.hours || 24);
     const prev = await DB.prepare("SELECT trial_until FROM leads WHERE (phone = ?1 OR user_id = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.phone || "-", u.id).first();
@@ -1138,7 +1141,7 @@ async function staffApi(req, env, p, staff) {
     if (!/^(tests|hw)\/[\w.-]+$/.test(key)) return json({ ok: false }, 400);
     if (!isAdmin) {
       let ok = false;
-      if (key.startsWith("tests/")) ok = !!(await DB.prepare("SELECT id FROM leads WHERE speaking_key = ?1").bind(key).first());
+      if (key.startsWith("tests/")) ok = staff.can("placements") && !!(await DB.prepare("SELECT id FROM leads WHERE speaking_key = ?1").bind(key).first());
       else { const o = await DB.prepare("SELECT user_id FROM submissions WHERE audio_key = ?1 UNION ALL SELECT user_id FROM exams WHERE json_extract(detail, '$.audio_key') = ?1 LIMIT 1").bind(key).first(); ok = !!o && (await canSee(o.user_id)); }
       if (!ok) return json({ ok: false, error: "التسجيل ده مش لطالب من طلابك" }, 403);
     }
@@ -1163,7 +1166,7 @@ async function staffApi(req, env, p, staff) {
   if (p === "/api/admin/placements") {
     if (!staff.can("placements")) return json({ ok: false, error: "مراجعة اختبار المستوى محتاجة صلاحية من الأدمن." }, 403);
     if (Mth === "GET") {
-      const r = (await DB.prepare(`SELECT l.*, u.first_name, u.last_name, u.birth_date, u.birth_place, u.country ucountry, u.city ucity, u.email uemail, u.status ustatus FROM leads l LEFT JOIN users u ON u.id = l.user_id WHERE COALESCE(l.review, '') <> 'trial' ORDER BY l.id DESC LIMIT 2000`).all()).results;
+      const r = (await DB.prepare(`SELECT l.*, u.first_name, u.last_name, u.birth_date, u.birth_place, u.country ucountry, u.city ucity, u.email uemail, u.status ustatus FROM leads l LEFT JOIN users u ON u.id = l.user_id WHERE COALESCE(l.review, '') <> 'trial' AND COALESCE(u.role, 'student') <> 'preview' ORDER BY l.id DESC LIMIT 2000`).all()).results;
       return json(r.map((x) => ({ ...x, scores: JSON.parse(x.scores || "{}"), detail: JSON.parse(x.detail || "{}"), ai: x.ai ? JSON.parse(x.ai) : null, final: x.final ? JSON.parse(x.final) : null })));
     }
     const b = await body(req, 10000), l = await DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(int(b.id)).first();
@@ -1226,7 +1229,7 @@ async function staffApi(req, env, p, staff) {
       if (b.action === "trainer") { if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر ده موقوف أو مش موجود" }, 400);
         await DB.prepare("UPDATE users SET trainer_id = ?2 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null).run(); return json({ ok: true }); }
       if (b.action === "level") { const e = await enrollment(env, u.id); if (e && LEVELS.includes(b.level)) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(e.id, b.level).run(); return json({ ok: true }); }
-      if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2 WHERE id = ?1").bind(u.id, await hashPw(pw)).run(); return json({ ok: true }); }
+      if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(pw), now()).run(); return json({ ok: true }); }
       if (b.action === "note") { await DB.prepare("UPDATE users SET note = ?2 WHERE id = ?1").bind(u.id, str(b.note, 2000)).run(); return json({ ok: true }); }
     }
   }
@@ -1253,7 +1256,7 @@ async function staffApi(req, env, p, staff) {
       if (pw && pw.length < 10) return json({ ok: false, error: "الباسورد الجديد لازم 10 حروف على الأقل (أو سيبه فاضي)" }, 400);
       if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم في حساب ${who(clash)}` }, 409);
       await DB.prepare("UPDATE users SET name = ?2, phone = ?3, email = ?4 WHERE id = ?1").bind(editId, name, phone, email).run();
-      if (pw) await DB.prepare("UPDATE users SET pass = ?2 WHERE id = ?1").bind(editId, await hashPw(pw)).run();
+      if (pw) await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(editId, await hashPw(pw), now()).run();
       return json({ ok: true });
     }
     if (name.length < 2 || !email || pw.length < 10) return json({ ok: false, error: "الاسم والإيميل والباسورد (10 حروف) مطلوبين" }, 400);
@@ -1262,7 +1265,10 @@ async function staffApi(req, env, p, staff) {
       const u = await DB.prepare("SELECT id, role FROM users WHERE id = ?1 AND role = 'student'").bind(editId).first();
       if (!u) return json({ ok: false, error: "الحساب ده مش حساب طالب" }, 400);
       if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم كمان في حساب ${who(clash)}` }, 409);
-      await DB.prepare("UPDATE users SET role = 'trainer', status = 'active', trainer_id = NULL, name = ?2, phone = ?3, email = ?4, pass = ?5 WHERE id = ?1").bind(editId, name, phone, email, await hashPw(pw)).run();
+      const old = await DB.prepare("SELECT lic_key FROM users WHERE id = ?1").bind(editId).first();
+      await DB.batch([DB.prepare("UPDATE users SET role = 'trainer', status = 'active', trainer_id = NULL, name = ?2, phone = ?3, email = ?4, pass = ?5, pw_changed = ?6 WHERE id = ?1").bind(editId, name, phone, email, await hashPw(pw), now()),
+        DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(editId)]);
+      try { await setBooksActive(env, old && old.lic_key, false); } catch {}
       return json({ ok: true });
     }
     if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم في حساب ${who(clash)}.` + (clash.role === "trainer" ? " عدّله من زرار «تعديل» في الجدول" + (clash.status === "blocked" ? " أو رجّعه بزرار «تشغيل»." : ".") : ""), clash: { id: clash.id, role: clash.role, name: clash.name } }, 409);

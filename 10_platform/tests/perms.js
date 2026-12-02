@@ -78,6 +78,16 @@ const post = (c, u, d) => c.call(u, 'POST', d), get = (c, u) => c.call(u, 'GET')
   ok(/وضع المعاينة/.test(await tab.locator('#pvBar').innerText()), 'admin button opens the student platform in preview mode');
   const tabs = await tab.$$eval('#nav button[data-v]', (b) => b.map((x) => x.dataset.v)); ok(tabs.includes('hw') && tabs.includes('exam') && tabs.includes('files'), 'all course tabs open: ' + tabs.join(','));
   await Promise.all([tab.waitForNavigation(), tab.selectOption('#pvLv', 'A2')]); await tab.waitForSelector('#pvBar'); ok((await tab.$eval('#pvLv', (e) => e.value)) === 'A2', 'level switch in the bar works');
+  // review fixes
+  ok((await post(A, '/api/placement', {})).s === 400, 'preview: a placement test is never stored as a lead');
+  const ov1 = (await get(A, '/api/admin/overview')).j; await post(A, '/api/admin/preview', {}); const ov2 = (await get(A, '/api/admin/overview')).j;
+  ok(ov1.won === ov2.won && ov1.queue === ov2.queue, 'overview counters ignore preview accounts');
+  await post(A, '/api/admin/trainers', { perms: tr.id, list: ['assign_students'] });
+  const anyLead = (await get(A, '/api/admin/placements')).j.find((x) => x.speaking_key);
+  if (anyLead) ok((await P.call('/api/admin/file?key=' + encodeURIComponent(anyLead.speaking_key), 'GET')).s === 403, 'without the placements permission, placement recordings are refused');
+  ok((await post(A, '/api/admin/trainers', { edit: tr.id, name: 'Perm ' + tag, email, phone: '0128' + tag, password: 'newtrainerpass1' })).j?.ok, 'admin sets a new trainer password');
+  ok((await get(P, '/api/admin/whoami')).s === 401, 'the old trainer session ends after the password change');
+  const P2 = await ctx(); ok((await post(P2, '/api/admin/login', { email, password: 'newtrainerpass1' })).j?.role === 'trainer', 'the trainer logs in with the new password');
   await BR.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
