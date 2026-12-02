@@ -1285,6 +1285,7 @@ async function staffApi(req, env, p, staff) {
     if (Mth === "GET") { const lv = new URL(req.url).searchParams.get("level") || "A1"; await assignmentsFor(env, lv); return json((await DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY sort, id").bind(lv).all()).results); }
     if (!isAdmin) return json({ ok: false }, 403);
     const b = await body(req, 10000);
+    if (str(b.title, 120).trim().length < 2 || str(b.task, 2000).trim().length < 5) return json({ ok: false, error: "اكتب عنوان الواجب والمطلوب فيه الأول" }, 400);
     if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7), b.active ? 1 : 0, int(b.sort)).run();
     else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days) VALUES (?1,?2,?3,?4,?5)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7)).run();
     return json({ ok: true });

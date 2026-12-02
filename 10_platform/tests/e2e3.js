@@ -12,10 +12,10 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.waitForURL(/\/app\//); await s.waitForSelector('.topline'); out('REGISTER -> ' + (await s.$eval('#view', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 90))));
   // 2 admin: trainer + enroll
   const ac = await mk('ar'), a = await ac.newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf button'); await a.waitForSelector('.kpi');
-  await a.click('button[data-v=trainers]'); await a.waitForSelector('#tadd'); await a.fill('#tn', 'Coach Ahmed'); await a.fill('#tp', '0112' + String(Date.now()).slice(-7)); await a.fill('#te', 'trainer' + (globalThis.TS = Date.now()) + '@example.com'); await a.fill('#tpw', 'trainerpass1'); await a.click('#tadd'); await a.waitForTimeout(900);
+  await a.click('button[data-v=trainers]'); await a.waitForSelector('#tadd'); await a.fill('#tn', 'Coach Ahmed ' + (globalThis.CN = String(Date.now()).slice(-6))); await a.fill('#tp', '0112' + String(Date.now()).slice(-7)); await a.fill('#te', 'trainer' + (globalThis.TS = Date.now()) + '@example.com'); await a.fill('#tpw', 'trainerpass1'); await a.click('#tadd'); await a.waitForTimeout(900);
   out('TRAINERS: ' + (await a.$$eval('table.t tr', (r) => r.length - 1)));
   await a.click('button[data-v=students]'); await a.waitForSelector('#stT'); await a.click('#stT tr:nth-child(2) details summary'); await a.check('[data-lv] >> nth=0'); await a.check('[data-lv] >> nth=1');
-  await a.selectOption('select[data-tr]', { index: (await a.$$eval('select[data-tr] >> nth=0 >> option', (o) => o.length)) - 1 }); a.once('dialog', (d) => { out('ENROLL dialog: ' + d.message().replace(/\n/g, ' ')); d.accept(); }); await a.click('[data-enroll]'); await a.waitForTimeout(1500);
+  await a.selectOption('select[data-tr] >> nth=0', { label: 'Coach Ahmed ' + globalThis.CN }); a.once('dialog', (d) => { out('ENROLL dialog: ' + d.message().replace(/\n/g, ' ')); d.accept(); }); await a.click('[data-enroll]'); await a.waitForTimeout(1500);
   // sessions + file
   await a.click('button[data-v=groups]'); await a.waitForSelector('#ga'); await a.fill('#gd', new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10)); await a.fill('#gt', '19:00'); await a.selectOption('#gl', 'A1'); await a.fill('#gti', 'Speaking Club A1'); await a.fill('#gw', '2'); await a.click('#ga'); await a.waitForTimeout(1200);
   out('GROUP sessions: ' + (await a.$$eval('.pkE', (e) => e.length)));
@@ -50,6 +50,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.click('#nav button[data-v=exam]'); await s.waitForSelector('#exGo'); await s.click('#exGo'); await s.waitForSelector('#exSend');
   for (const [k, v] of Object.entries(ANS)) await s.check(`input[name="${k}"][value="${v}"]`);
   await s.fill('#exW', 'Liebe Frau Weber, ich bin leider krank. Ich habe Fieber und Kopfschmerzen. Ich komme am Montag wieder. Viele Grüße, Mariam');
+  await s.click('#exRec'); await s.waitForTimeout(1800); await s.click('#exRec'); await s.waitForTimeout(500);   // speaking part (no recording = no pass)
   await s.click('#exSend'); await s.waitForSelector('.lvl-ring, .card.center', { timeout: 20000 }); await s.waitForTimeout(800);
   out('EXAM result: ' + (await s.$eval('.card.center', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 160))));
   const certHref = await s.$eval('a[href*="/cert/"]', (e) => e.getAttribute('href')).catch(() => null);

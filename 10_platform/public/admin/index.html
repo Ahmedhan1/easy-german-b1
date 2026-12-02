@@ -404,8 +404,8 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <div class="pkE"><b>+ واجب جديد لـ <span class="de">${lv}</span></b><input class="f de" id="nt" placeholder="Titel"><textarea class="f de" rows="3" id="nk" placeholder="Aufgabe…"></textarea><input class="f" type="number" id="nd" value="7" style="max-width:120px"> يوم <button class="btn gold sm" id="nadd">أضف</button></div>`;
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.al) views.assign(t.dataset.al);
-        if (t.dataset.asv) { const id = t.dataset.asv; await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); t.textContent = "اتحفظ ✓"; }
-        if (t.id === "nadd") { await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); views.assign(lv); } };
+        if (t.dataset.asv) { const id = t.dataset.asv; const r = await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); t.textContent = "اتحفظ ✓"; }
+        if (t.id === "nadd") { if ($("#nt").value.trim().length < 2 || $("#nk").value.trim().length < 5) return notify("✗ اكتب عنوان الواجب والمطلوب فيه الأول", false); const r = await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); views.assign(lv); } };
     },
     async files() {
       const F = await api("files");
