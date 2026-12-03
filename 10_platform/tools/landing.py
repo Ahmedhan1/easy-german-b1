@@ -62,6 +62,22 @@ PAGES = [
 from guides import GUIDES
 PAGES += GUIDES
 
+def body(p):
+    """optional article body (sections: [(heading, paragraph or [items])]) and official sources (links: [(label, url)])"""
+    e = html.escape; out = ""
+    if p.get("sections"):
+        parts = []
+        for h, t in p["sections"]:
+            inner = (f'<ul class="ck">' + "".join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in t) + "</ul>") if isinstance(t, list) else f"<p>{e(t)}</p>"
+            parts.append(f'<h2 style="font-size:24px">{e(h)}</h2>{inner}')
+        out += f'<section class="lc" style="padding-top:0"><div class="wrap"><article class="card" style="max-width:860px;margin:0 auto;line-height:1.9">{"".join(parts)}</article></div></section>\n'
+    if p.get("links"):
+        out += ('<section style="padding-top:0"><div class="wrap"><div class="card rel" style="max-width:860px;margin:0 auto"><h3>مصادر رسمية</h3>'
+                + "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in p["links"])
+                + '<p class="muted" style="margin-top:12px">المعلومات دي للتوجيه بس وبتتغيّر؛ المرجع الرسمي هو السفارة الألمانية والجهات الألمانية والمصرية المختصة.</p></div></div></section>\n')
+    return out
+
+
 def page(p):
     url = f"{D}/{p['slug']}/"
     c1, c2 = LV[p["level"]]
@@ -73,7 +89,7 @@ def page(p):
     org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": D + "/assets/logo.svg"}
     if p.get("kind") == "guide":
         main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ar", "about": "تعلم اللغة الألمانية والسفر لألمانيا",
-                "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
+                "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": p.get("date", "2026-12-02"), "dateModified": p.get("date", "2026-12-02"), "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
         graph = [org, main, course, faq_ld, crumbs]
     else:
         graph = [course, faq_ld, crumbs]
@@ -108,7 +124,7 @@ def page(p):
 <div><div class="card"><h2 style="font-size:26px">{e(p.get('exam_h', 'الامتحان والشهادة'))}</h2><p class="muted">{e(p['exam'])}</p><p><b>المدة:</b> {e(p['dur'])}</p></div>
 <div class="card" style="margin-top:16px"><h2 style="font-size:22px">{e(p.get('who_h', 'مناسب ليك لو…'))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-user-check"/></svg><span>{e(x)}</span></li>' for x in p['who'])}</ul></div></div>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">إزاي بتذاكر معانا؟</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">دروس من فيديوهات حقيقية بتفريغ متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس بيتصحح فورًا، ترينر بيتابعك، سيشن كلام كل أسبوع، وامتحان وشهادة في آخر كل مستوى.</p><a class="btn navy" href="/#tour">جولة في المنصة</a> <a class="btn gold" href="/test/">ابدأ بالاختبار المجاني</a></div></div></section>
+{body(p)}<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">إزاي بتذاكر معانا؟</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">دروس من فيديوهات حقيقية بتفريغ متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس بيتصحح فورًا، ترينر بيتابعك، سيشن كلام كل أسبوع، وامتحان وشهادة في آخر كل مستوى.</p><a class="btn navy" href="/#tour">جولة في المنصة</a> <a class="btn gold" href="/test/">ابدأ بالاختبار المجاني</a></div></div></section>
 <section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">أسئلة شائعة</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
 <div class="card rel"><h3>صفحات تهمك</h3>{''.join(f'<a href="/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/test/">اختبار تحديد المستوى المجاني</a></div></div></section>
 <script src="/assets/site.js"></script><script>DD.mount();</script>
@@ -124,5 +140,5 @@ for p in PAGES:
 import re
 sm = os.path.join(ROOT, "sitemap.xml"); s = open(sm, encoding="utf-8").read()
 for p in PAGES: s = re.sub(r"<url><loc>" + re.escape(f"{D}/{p['slug']}/") + r"</loc>.*?</url>\n?", "", s)
-add = "".join(f'<url><loc>{D}/{p["slug"]}/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES)
+add = "".join(f'<url><loc>{D}/{p["slug"]}/</loc><lastmod>{p.get("date", "2026-12-02")}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES)
 s = s.replace("</urlset>", add + "</urlset>"); open(sm, "w", encoding="utf-8").write(s)
