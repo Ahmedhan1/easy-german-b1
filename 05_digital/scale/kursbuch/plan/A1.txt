@@ -1,0 +1,80 @@
+# Begegnungen A1+ (Schubert-Verlag, licensed) -> dabei Deutsch A1.1–A1.5 (bands 1–5)
+# BOOK <id> <pdf page of printed page 0 ...: offset> ; U <printed start page> <band> <Kapitel> <Teil> <title> ; END <last printed page>
+# A unit runs from its start page to the page before the next unit. Kapitel 0 = front/back matter.
+BOOK A1 offset=1 level=A1 title=Begegnungen A1+
+U 4 1 0 - Kursübersicht · Vorwort
+U 7 1 1 A Guten Tag! · Sich vorstellen
+U 10 1 1 A Das Alphabet
+U 13 1 1 A Sprachen und Länder
+U 15 1 1 A Die Zahlen
+U 18 1 1 A Personen und Hobbys
+U 21 1 1 B Wissenswertes
+U 25 1 1 C Personalpronomen und Verben im Präsens
+U 28 1 1 C Satzbau
+U 29 1 1 C Die Nomengruppe
+U 32 1 1 D Rückblick
+U 35 1 2 A Erste Kontakte am Arbeitsplatz · Im Büro
+U 41 1 2 A An der Universität
+U 43 1 2 A Freizeit
+U 47 1 2 B Wissenswertes
+U 48 1 2 C Die Nomengruppe
+U 50 1 2 C Verben
+U 52 1 2 C Die Negation
+U 53 1 2 C Lokale Präpositionen · Fragen
+U 54 1 2 D Rückblick
+U 57 2 3 A Unterwegs in München · Im Hotel
+U 66 2 3 A Der Stadtplan
+U 67 2 3 A In München
+U 72 2 3 B Wissenswertes
+U 74 2 3 C Die Nomengruppe
+U 77 2 3 C Verben
+U 81 2 3 C Präpositionen
+U 82 2 3 D Rückblick
+U 85 2 4 A Essen und Trinken · Frühstück im Hotel
+U 89 2 4 A Geschirr und Besteck
+U 90 2 4 A Essen und Trinken
+U 95 2 4 A Im Restaurant
+U 98 2 4 B Wissenswertes
+U 100 2 4 C Die Nomengruppe
+U 102 2 4 C Verben
+U 105 2 4 C Personalpronomen
+U 106 2 4 D Rückblick
+U 109 3 5 A Alltag · Tagesablauf
+U 114 3 5 A Stress im Büro
+U 120 3 5 A Am Computer
+U 121 3 5 A Einen Termin vereinbaren
+U 128 3 5 B Wissenswertes
+U 130 3 5 C Verben
+U 136 3 5 C Temporale Präpositionen
+U 137 3 5 D Rückblick
+U 141 3 6 A Reisen · Die Jahreszeiten und das Wetter
+U 144 3 6 A Reiseziele
+U 145 3 6 A Reisevorbereitungen
+U 151 3 6 A Verkehrsmittel
+U 157 3 6 B Wissenswertes
+U 159 3 6 C Satzverbindungen: Konjunktionen
+U 160 3 6 C Verben
+U 164 3 6 C Die Nomengruppe
+U 166 3 6 D Rückblick
+U 169 4 7 A Wohnen · Eine Wohnung in der Stadt
+U 178 4 7 A Die Wohnungseinrichtung
+U 183 4 7 A Die Hausordnung
+U 185 4 7 B Wissenswertes
+U 187 4 7 C Lokalangaben
+U 189 4 7 C Verben
+U 192 4 7 C Adjektive
+U 193 4 7 C Nomen
+U 194 4 7 D Rückblick
+U 197 5 8 A Begegnungen und Ereignisse · Gute Wünsche und schöne Geschenke
+U 201 5 8 A Die Gesundheit
+U 205 5 8 A Entschuldigungen
+U 207 5 8 A Was ist noch alles passiert?
+U 210 5 8 B Wissenswertes
+U 213 5 8 C Verben
+U 214 5 8 C Modalverben
+U 218 5 8 D Rückblick
+U 221 5 0 - Abschlusstest: Start Deutsch 1
+U 229 5 0 - Wichtige Redemittel für den Unterricht
+U 230 5 0 - Grammatikübersichten
+U 237 5 0 - Liste unregelmäßiger Verben
+END 238
