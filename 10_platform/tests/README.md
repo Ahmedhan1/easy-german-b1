@@ -35,7 +35,7 @@ Run each test in a second terminal, for example `node tests/qa_regress.js`.
 | `qa_regress.js` | Regression tests for the QA reports: book keys, certificate rules, in-page dialogs, rank, readiness | `14 passed, 0 failed` |
 | `mailtest.js` | Email verification, password reset, WhatsApp fallback | `20 passed, 0 failed` |
 | `e2e3.js`, `e2e4.js` | Student journey: placement, trainer review, homework, level exam, certificates, verification, Excel export | `JS ERRORS: none` |
-| `audit2.js` | Every page (desktop + mobile) in AR, EN and DE: overflow, missing translation keys, raw keys, CSP, Arabic left on EN/DE pages, and **AI wording on public pages** | `NO ISSUES`. The Google sign-in "origin is not allowed" message on `/account/` is expected on localhost. |
+| `audit2.js` | Every page (desktop + mobile) in AR, EN and DE: overflow, missing translation keys, raw keys, CSP, Arabic left on EN/DE pages, and **AI wording on public pages** | `NO ISSUES` (the Google sign-in "origin is not allowed" message is ignored on localhost only) |
 | `langsw.js` | The language switch applies without a manual refresh | every line `OK` |
 | `captest.js` | Capacity panel, alarm email (once a day), quick questions pause at 90 % tokens, homework correction keeps working | Read the printed lines |
 | `synctest.js` | Book progress sync between two devices: upload, merge without losing anything, reload, push a few seconds after a change, beacon when the page is left. Needs band 21 served on :8799 (`12_ops/check/full_check.sh` does this) | `7 passed, 0 failed` |

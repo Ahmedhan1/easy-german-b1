@@ -81,6 +81,10 @@ for f in sorted(os.listdir(out)):
     key = f"dabei:/band{m.group(1)}" if m else "dabei:" + stem[len("dabei_"):].replace("_", ":")
     bulk.append({"key": key, "value": open(os.path.join(out, f), encoding="utf-8").read()})
 json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
+# a local test licence for books 1–5 (tests/bookvideos.js), only in the LOCAL licence store
+json.dump([{"key": "lic:TEST-READ-ERAA-BCDE", "value": json.dumps({"key": "TEST-READ-ERAA-BCDE", "name": "dabei: local test", "email": "", "note": "dabei: local test licence",
+           "books": [1, 2, 3, 4, 5], "maxDevices": 10, "expires": None, "active": True, "created": "2026-01-01T00:00:00Z", "devices": []})}],
+          open(os.path.join(WORK, "kv_lic.json"), "w"))
 # coverage: every grammar point needs an Arabic and a German explanation (own text, or the Grammar Compass text of
 # its topic; B2 books are explained in German in the book itself)
 lines, gaps = [], 0

@@ -7,6 +7,7 @@
 # Book content goes to a temp folder that is deleted at the end, also on Ctrl-C or failure.
 # Report: 12_ops/check/report/summary.md (+ one log per test). Exit code 0 only when every test passed.
 set -uo pipefail
+{ # read the whole script before running it (safe if the file changes during the long run)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
 REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
 ONLY=""; BOOKS=1; WR="npx --yes wrangler@4"
@@ -35,6 +36,7 @@ if [ "$BOOKS" = 1 ]; then
   python3 "$ROOT/12_ops/check/seed_test_data.py" "$WORK" >"$REPORT/logs/seed.log" 2>&1 || { cp "$WORK/coverage.md" "$REPORT/logs/" 2>/dev/null; tail -20 "$REPORT/logs/seed.log"; log "SEED FAILED"; exit 1; }
   cp "$WORK/i18n_build.log" "$WORK/coverage.md" "$REPORT/logs/" 2>/dev/null
   (cd "$PLAT" && $WR kv bulk put "$WORK/kv_books.json" --namespace-id 300c649da8424f6e86522549cb0b89f4 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED"; exit 1; }
+  (cd "$PLAT" && $WR kv bulk put "$WORK/kv_lic.json" --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED (licence)"; exit 1; }
   if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist"; fi
 fi
 
@@ -88,3 +90,5 @@ done
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$REPORT/summary.md" >> "$GITHUB_STEP_SUMMARY"
 cat "$REPORT/summary.md"
 [ "$FAIL" -eq 0 ] && [ "$PASS" -gt 0 ]
+exit $?
+}
