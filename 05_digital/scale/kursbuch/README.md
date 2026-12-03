@@ -38,4 +38,24 @@ Run tesseract-heavy steps with `OMP_THREAD_LIMIT=1`.
 - `segment.py` – page blocks → exercises / rows / paragraphs; for scanned pages the circles from `marks.py` split the
   page, OCR noise is dropped, exercise numbers are repaired from their order (an unreadable number stays empty).
 
+## What the publisher offers for free, merged into every unit
+
+| What | Tool | In the band | Reader |
+|---|---|---|---|
+| Recordings (MP3, schubert-verlag.de/medien.php) | `kb_audio.py`, track lists `audio/<SET>.tsv` | `e.aud` at the exercise whose page prints the track; other tracks of the newer edition in `u.aud`; files in `dabei:kbaud:<BOOK>:<track>` | player under the exercise (speed 1×/0.8×/0.65×), «More listening» per unit; served by `/band<N>/kba/<BOOK>/<track>.mp3` only for tracks of that band, with ranges |
+| Answer keys (Lösungsschlüssel PDFs, loesungen.php) | `kb_keys.py` (`score` checks the edition) | `e.key` (with the Hörtexte of listening exercises), `u.key` for the practice test | folded «Solution» at the end of the exercise |
+| Online exercises + worksheets (aufgaben.schubert-verlag.de) | `kb_online.py fetch` → `online/<SET>.json` | `u.web` per Kapitel | «Extra practice online» list, opens the publisher's page |
+
+```bash
+CLOUDFLARE_API_TOKEN=… python3 kb_audio.py upload MP3_DIR      # once; then build_kursbuch.py attaches the tracks itself
+python3 build_kursbuch.py --work WORK --keys KEYS_DIR --upload  # KEYS_DIR: the Lösungsschlüssel PDFs (kb_keys.FILES)
+# without a rebuild, on the bands already live:
+CLOUDFLARE_API_TOKEN=… python3 kb_audio.py patch-live
+CLOUDFLARE_API_TOKEN=… python3 kb_keys.py patch-live KEYS_DIR
+CLOUDFLARE_API_TOKEN=… python3 kb_online.py patch-live
+```
+
+The publisher allows these files for owners of the book and not for commercial use; using them here rests on the
+publisher's permission for the platform (keep it in writing). The MP3s, keys and PDFs never go into git.
+
 The reader is `../reader/kursbuch.js` (`/band<N>/kursbuch`, served by `../src/worker.js`); test: `10_platform/tests/kursbuch.js`.

@@ -67,6 +67,32 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     ok('other bands and pages of other bands are refused', lic[0] === 403 && lic[1] === 404 && lic[2] === 404, lic.join(' '));
     const anon = await b.newContext(); const ap = await anon.newPage(); const r = await ap.goto(BK + '/band2/kursbuch.json');
     ok('logged-out visitors get nothing', r.url().replace(/\/$/, '') === BK && !(await ap.content()).includes('"units"'), r.url());
+    // the publisher's recordings: a player at the exercise, served with ranges, only for tracks of this band
+    const au = await p.evaluate(async () => {
+      const d = await (await fetch('/band2/kursbuch.json')).json(); let x = null;
+      d.units.forEach((u) => u.pages.forEach((pg) => pg.els.forEach((e) => { if (!x && e.aud) x = [u.id, u.book, e.aud]; })));
+      if (!x) return null;
+      const r = await fetch('/band2/kba/' + x[1] + '/' + x[2] + '.mp3', { headers: { Range: 'bytes=0-99' } });
+      const f = await fetch('/band2/kba/A2/1.02.mp3');
+      return [x[0], r.status, r.headers.get('content-type'), (await r.arrayBuffer()).byteLength, f.status];
+    });
+    ok('a band 2 exercise has its recording', !!au, String(au));
+    if (au) {
+      ok('recording streams in ranges, foreign tracks refused', au[1] === 206 && au[2] === 'audio/mpeg' && au[3] === 100 && au[4] === 404, au.join(' '));
+      await p.goto(BK + '/band2/kursbuch#u=' + au[0]); await p.reload(); await p.waitForSelector('.kb-ex');
+      ok('player shown under the exercise', (await p.$$('.kb-ex .kb-aud audio')).length >= 1);
+    }
+    // the publisher's answer key: folded at the end of the exercise, opens on a click
+    const kn = await p.$$eval('.kb-ex .kb-key', (a) => a.length);
+    ok('solutions at the exercises', kn >= 3, kn + ' solutions');
+    if (kn) {
+      ok('solution folded until asked', await p.$eval('.kb-ex .kb-key', (d) => !d.open));
+      await p.$eval('.kb-ex .kb-key', (d) => { d.open = true; });
+      ok('solution text shown', (await p.$eval('.kb-ex .kb-key .kb-key-t', (d) => d.innerText.trim().length)) > 3);
+    }
+    // the publisher's free online exercises of the Kapitel
+    const web = await p.$$eval('.kb-web a', (a) => a.map((x) => x.href));
+    ok('online exercises of the Kapitel linked', web.length >= 3 && web.every((h) => h.startsWith('https://www.schubert-verlag.de/aufgaben/')), web.length + ' links');
     // phone
     const m = await login({ width: 360, height: 780 });
     await m.p.goto(BK + '/band2/kursbuch#u=' + target); await m.p.waitForSelector('.kb-ex');

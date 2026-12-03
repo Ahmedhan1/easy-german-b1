@@ -75,6 +75,7 @@ def translate(e, tr):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--out"); ap.add_argument("--upload", action="store_true")
     ap.add_argument("--books", help="only these books, e.g. A1,B1-1")
+    ap.add_argument("--keys", help="folder with the publisher's Lösungsschlüssel PDFs (see kb_keys.py)")
     a = ap.parse_args()
     bands, img_keys, report = {}, {}, []
     TR = load_instr()
@@ -135,6 +136,13 @@ def main():
         if cur: chunks.append(bytes(cur))
         img_keys[f"dabei:kbimg:{B}:index"] = json.dumps(idx).encode()
         for c, d in enumerate(chunks): img_keys[f"dabei:kbimg:{B}:{ver}:{c}"] = d
+    import kb_audio      # the publisher's recordings: player at the exercise, the rest listed per unit
+    print("audio: to exercises %d, to units %d" % kb_audio.attach([u for us in bands.values() for u in us]))
+    import kb_online     # the publisher's free online exercises per Kapitel (online/<BOOK>.json, see kb_online.py)
+    print("online exercises:", kb_online.attach([u for us in bands.values() for u in us]), "units")
+    if a.keys:
+        import kb_keys
+        print("answer keys:", kb_keys.attach([u for us in bands.values() for u in us], kb_keys.keys_for(a.keys)))
     out = {f"dabei:kb:/band{n}": json.dumps({"v": 1, "units": us}, ensure_ascii=False).encode("utf-8") for n, us in sorted(bands.items())}
     print("\n".join(report)); print("bands:", ", ".join(f"{n} ({len(us)} units)" for n, us in sorted(bands.items())))
     print(f"{len(out)} Kursbuch keys, {len(img_keys)} image keys, {sum(len(v) for v in img_keys.values()) / 1e6:.0f} MB images")

@@ -92,6 +92,13 @@ if kb:
         v = json.loads(ix)["__v"]
         for c in sorted({e[0] for k, e in json.loads(ix).items() if k != "__v"}):
             bulk.append({"key": f"dabei:kbimg:{book}:{v}:{c}", "value": base64.b64encode(get(f"dabei:kbimg:{book}:{v}:{c}")).decode(), "base64": True})
+    tracks = set()     # the publisher's recordings used in band 2 (dabei:kbaud:<BOOK>:<track>, MP3)
+    for u in json.loads(kb)["units"]:
+        tracks |= {(u["book"], a["tr"]) for a in u.get("aud", [])}
+        tracks |= {(u["book"], e["aud"]) for pg in u["pages"] for e in pg["els"] if e.get("aud")}
+    for book, tr in sorted(tracks):
+        d = get(f"dabei:kbaud:{book}:{tr}")
+        if d: bulk.append({"key": f"dabei:kbaud:{book}:{tr}", "value": base64.b64encode(d).decode(), "base64": True})
     print("kursbuch band 2 ok", flush=True)
 else: print("no Kursbuch in the live KV yet – tests/kursbuch.js will fail", flush=True)
 json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
