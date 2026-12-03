@@ -95,3 +95,11 @@ The books Worker adds both files to every book page (index.html) and changes the
 - Build, check and upload (only `dabei:*` keys are written; the script refuses any other key):
   `CLOUDFLARE_API_TOKEN=… python3 i18n/build_i18n.py --books /tmp/bk --fetch --upload`
   (`--fetch` downloads the book data into a temporary folder to check every key against the books; delete the folder afterwards).
+
+## My word bank (`reader/reader.js` + `/api/words`)
+
+- ☆ on every word card and «save all words of this chapter»; 🧠 button in the header with the number of words due.
+- Review dialog: German word (article, plural), 🔊 listen (browser voice, de-DE), 🎙 say it (speech recognition where the browser has it), YouGlish and DWDS links, meaning in the chosen language (Arabic from the overlay), example sentence. Grades: again (10 minutes) / good / easy, Leitner boxes 1–64 days. Keys: Space, 1, 2, 3, Esc.
+- Export for Anki: tab-separated file with tags `dabei-deutsch BandN KapN`.
+- Saved in the browser and per licence key in `book_progress` with `band = 0` (all books together, up to 5000 words). Each device merges word by word, so the newest change of each word wins; removed words are kept as a small marker so the removal syncs.
+- The student app shows «My words» (total, learned, due) and opens the review with `/bandN/?review=1` through the signed link; `/api/me/continue` ignores band 0.

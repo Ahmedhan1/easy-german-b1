@@ -51,3 +51,4 @@ npx wrangler@4 d1 execute dabei --local --command "DELETE FROM hits"
 ```
 
 The self-hosted server (`12_ops/selfhost`) passes the same tests. Start it with `DABEI_TEST=1`; it then answers `/__test/sql` and `/__test/kv` on localhost only, and the tests can use those instead of wrangler.
+| `words.js` | My word bank: ☆ on every word card and «save all words of this chapter», 🧠 review in the book (meaning hidden until shown, Arabic meaning, listen, speak, YouGlish, DWDS, keys Space/1/2/3, «again» comes back), Anki export (tab-separated, with tags), saved per licence and seen on a second device, removing a word syncs, «My words» card in the student app (totals, due, one click opens the review), the bank never appears in «continue», API guards. Same setup as `booksso.js` | `31 passed, 0 failed` |
