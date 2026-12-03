@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# One command for the whole check: a fresh local copy of the site + the books, every test, one report.
+#   CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh            # everything
+#   bash 12_ops/check/full_check.sh --only "audit2 synctest"            # some tests
+#   bash 12_ops/check/full_check.sh --no-books                          # site tests only (no token needed)
+# Reads the live books KV (read-only) for the test data; writes only to the LOCAL copy (.wrangler/state).
+# Book content goes to a temp folder that is deleted at the end, also on Ctrl-C or failure.
+# Report: 12_ops/check/report/summary.md (+ one log per test). Exit code 0 only when every test passed.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
+REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
+ONLY=""; BOOKS=1; WR="npx --yes wrangler@4"
+while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; *) echo "unknown option $1"; exit 2;; esac; done
+[ "$BOOKS" = 1 ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && { echo "CLOUDFLARE_API_TOKEN is needed for the book tests (or use --no-books)"; exit 2; }
+rm -rf "$REPORT"; mkdir -p "$REPORT/logs" "$REPORT/files"
+PIDS=(); MADE_DIST=0
+cleanup() {
+  for p in "${PIDS[@]}"; do kill -- "-$p" 2>/dev/null || kill "$p" 2>/dev/null; done
+  rm -rf "$WORK"; [ "$MADE_DIST" = 1 ] && rm -rf "$SCALE/dist"
+  # the local KV copy held book pages for the tests: remove it again (licences/progress stay in D1, which is local test data)
+  [ "$BOOKS" = 1 ] && rm -rf "$STATE/v3/kv"
+}
+trap cleanup EXIT; trap 'exit 130' INT TERM
+log() { echo "[$(date +%H:%M:%S)] $*"; }
+wait_up() { for _ in $(seq 1 120); do curl -s -o /dev/null "$1" && return 0; sleep 1; done; log "NOT STARTED: $1"; return 1; }
+start() { local name="$1" dir="$2"; shift 2; (cd "$dir" && exec setsid "$@" >"$REPORT/logs/server_$name.log" 2>&1) & PIDS+=($!); }
+
+# ---- 1. local setup ------------------------------------------------------------------------------
+[ -f "$PLAT/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nAI_MOCK=1\nMAIL_MOCK=1\n' > "$PLAT/.dev.vars"
+[ -f "$SCALE/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nMAIN_URL=http://127.0.0.1:8788\nCANONICAL_HOST=\n' > "$SCALE/.dev.vars"
+log "database: schema + migrations"
+(cd "$PLAT" && for f in schema.sql migrations/*.sql; do $WR d1 execute dabei --local --file "$f" >>"$REPORT/logs/setup.log" 2>&1 || { echo "FAILED $f" >>"$REPORT/logs/setup.log"; }; done)
+if [ "$BOOKS" = 1 ]; then
+  log "test data from the live books (read-only)"
+  python3 "$ROOT/12_ops/check/seed_test_data.py" "$WORK" >"$REPORT/logs/seed.log" 2>&1 || { tail -20 "$REPORT/logs/seed.log"; log "SEED FAILED"; exit 1; }
+  cp "$WORK/i18n_build.log" "$REPORT/logs/" 2>/dev/null
+  (cd "$PLAT" && $WR kv bulk put "$WORK/kv_books.json" --namespace-id 300c649da8424f6e86522549cb0b89f4 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED"; exit 1; }
+  if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist"; fi
+fi
+
+# ---- 2. servers ------------------------------------------------------------------------------------
+log "starting servers"
+start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
+if [ "$BOOKS" = 1 ]; then
+  start books "$SCALE" $WR dev --port 8797 --ip 127.0.0.1 --inspector-port 9232 --local --persist-to "$STATE"
+  start static "$WORK/static" python3 -m http.server 8799 --bind 127.0.0.1
+fi
+wait_up http://127.0.0.1:8788/ || exit 1
+if [ "$BOOKS" = 1 ]; then wait_up http://127.0.0.1:8797/ || exit 1; wait_up http://127.0.0.1:8799/band21/ || exit 1; fi
+(cd "$PLAT" && node tests/fixture.js >"$REPORT/logs/fixture.log" 2>&1) || log "fixture.js reported a problem (see logs/fixture.log)"
+
+# ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
+# rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
+TESTS="aikeys_unit.mjs|3|0|count books_unit.mjs|3|0|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
+qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
+langsw.js|10|0|ok captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
+synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count"
+judge() { local rule="$1" f="$2"
+  case "$rule" in
+    count) grep -Eq '^[0-9]+ passed, 0 failed' "$f" ;;
+    nf) grep -q 'NO FAILURES' "$f" ;;
+    ni) grep -q 'NO ISSUES' "$f" ;;
+    js) grep -q 'JS ERRORS: none' "$f" ;;
+    ok) grep -q 'OK' "$f" && ! grep -q 'FAIL' "$f" ;;
+  esac; }
+PASS=0; FAIL=0; ROWS=""
+for t in $TESTS; do
+  IFS='|' read -r name mins needb rule <<<"$t"; short="${name%.*}"
+  if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* ]]; then continue; fi
+  if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
+  (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)
+  log "test $short (max ${mins} min)"; start_s=$(date +%s); lf="$REPORT/logs/$short.log"
+  args=(node); [[ "$name" == *.mjs ]] && args+=(--no-warnings)
+  (cd "$PLAT" && OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?
+  secs=$(( $(date +%s) - start_s ))
+  if [ $code -ne 124 ] && judge "$rule" "$lf"; then PASS=$((PASS+1)); res="PASS"; else FAIL=$((FAIL+1)); res="FAIL"; [ $code -eq 124 ] && res="FAIL (timeout)"; fi
+  last="$(grep -E 'passed, [0-9]+ failed|NO FAILURES|NO ISSUES|JS ERRORS|checked [0-9]+' "$lf" | tail -2 | tr '\n' ' ' | tr '|' '/' | cut -c1-160)"
+  ROWS+="| $short | $res | ${secs}s | $last |"$'\n'; log "  -> $res ($last)"
+  [ "$res" != PASS ] && { echo; echo "---- $short (last lines) ----"; grep -E 'FAIL|ERROR|Error|issue|overflow|MISSING|RAW|CSP|arabic' "$lf" | head -30 || tail -30 "$lf"; echo; }
+done
+
+# ---- 4. report ---------------------------------------------------------------------------------------
+{ echo "# Full check: $PASS passed, $FAIL failed"; echo; echo "$(date -u '+%Y-%m-%d %H:%M UTC') · commit $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"; echo
+  echo "| Test | Result | Time | Last lines |"; echo "|---|---|---|---|"; printf '%s' "$ROWS"
+  if [ "$FAIL" -gt 0 ]; then echo; echo "## Details of the failed tests"; for f in "$REPORT"/logs/*.log; do s="$(basename "$f" .log)"; if grep -q "| $s | FAIL" <<<"$ROWS"; then echo; echo "### $s"; echo '```'; grep -E 'FAIL|ERROR|Error|: ' "$f" | grep -v '^OK' | head -40; echo '```'; fi; done; fi
+} > "$REPORT/summary.md"
+[ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$REPORT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+cat "$REPORT/summary.md"
+[ "$FAIL" -eq 0 ] && [ "$PASS" -gt 0 ]
