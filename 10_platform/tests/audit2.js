@@ -5,6 +5,8 @@ const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'f
 const { chromium, devices } = require('playwright');
 const L = process.env.BASE || (process.env.BASE || 'http://127.0.0.1:8788'), ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const PUBLIC = ['/', '/test/', '/contact', '/account/', '/courses/a1/', '/courses/b1/', '/goethe-telc/', '/german-for-work/', '/german-online-egypt/', '/guide/german-level-for-germany/', '/guide/how-long-to-learn-german/', '/german-for-nursing/', '/ausbildung-germany/', '/german-family-reunion/', '/learn-german-from-zero/', '/privacy', '/verify/', '/does-not-exist', '/account/reset/?t=' + 'a'.repeat(64)];
+// Google sign-in refuses localhost as origin: expected on a local copy, still an issue on a real address
+const LOCAL = /\/\/(127\.0\.0\.1|localhost)[:/]/.test(L + '/');
 const INIT = () => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); };
 const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { overflow: document.documentElement.scrollWidth - W, ar: [], raw: [], miss: (window.__i18nMiss || []).slice(), csp: (window.__csp || []).slice() };
   const forced = document.documentElement.dataset.forceLang, adm = location.pathname.startsWith('/admin');
@@ -19,7 +21,7 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
   const visit = async (c, name, lg, fn) => {
     const p = await c.newPage(); const errs = [];
     p.on('pageerror', (e) => errs.push('JS: ' + e.message.slice(0, 120)));
-    p.on('console', (m) => { const u = (m.location() || {}).url || ''; if (m.type() === 'error' && !/challenges\.cloudflare|accounts\.google|youtube|favicon|401|403|404|429|ERR_/.test(u + m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
+    p.on('console', (m) => { const u = (m.location() || {}).url || ''; if (m.type() === 'error' && !(LOCAL && /GSI_LOGGER.*origin is not allowed/.test(m.text())) && !/challenges\.cloudflare|accounts\.google|youtube|favicon|401|403|404|429|ERR_/.test(u + m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
     try { await fn(p); await p.waitForTimeout(600); const r = await p.evaluate(CHECK, lg); n++;
       const bad = [r.overflow > 1 && `overflowX ${r.overflow}px`, r.miss.length && `MISSING KEYS ${r.miss.join(',')}`, r.raw.length && `RAW TEXT ${r.raw.join(',')}`, r.csp.length && `CSP ${r.csp.join(' | ')}`, r.ar.length && `arabic ${r.ar.join(' | ')}`, r.aiw.length && `AI WORDING ${[...new Set(r.aiw)].join(',')}`, ...errs].filter(Boolean);
       if (bad.length) issues.push(`${name}: ${bad.join('; ')}`);
