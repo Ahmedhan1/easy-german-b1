@@ -19,7 +19,8 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const uid = sql(`SELECT id FROM users WHERE email = 'cont${ts}@example.com'`)[0].id;
     // not subscribed yet: Germany step by step is open to everyone
     await sp.goto(L + '/app/#germany'); await sp.waitForSelector('#de-visa');
-    ok('pending student sees Germany step by step', (await sp.$$('details[id^=de-]')).length === 8);
+    const G = JSON.parse(require('fs').readFileSync(__dirname + '/../public/app/germany.json', 'utf8'));
+    ok('pending student sees Germany step by step', (await sp.$$('details[id^=de-]')).length === G.steps.length, G.steps.length + ' steps');
     const en = await api('students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' });
     const key = en.lic_key; ok('enrolled, key created', !!key);
     // no progress yet
@@ -51,7 +52,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('checklist tick is remembered', await sp.$eval('#de-week1 input[data-ck=week10]', (e) => e.checked));
     ok('dialogues and official links present', (await sp.$$('details[id^=de-] h4')).length >= 20 && (await sp.$$('details a[href^="https://"]')).length >= 10);
     await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('#view .card a[href^="https://"]');
-    ok('Watch & learn lists the sources', (await sp.$$('#view .card a[href^="https://"]')).length === 8);
+    ok('Watch & learn lists the sources', (await sp.$$('#view .card a[href^="https://"]')).length === G.watch.length, G.watch.length + ' sources');
     ok('no AI wording in the new views', !/\b(AI|KI)\b|ذكاء اصطناعي/.test(await sp.$eval('#view', (e) => e.innerText)));
     ok('no JS errors', errs.length === 0, errs.join(' | '));
   } finally { await b.close(); }
