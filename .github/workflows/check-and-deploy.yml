@@ -1,0 +1,89 @@
+# One button for everything: Actions → "Check and deploy" → Run workflow.
+# 1. check:  a fresh local copy of the site + books, every test (12_ops/check/full_check.sh), report in the run summary
+# 2. deploy: only when every test passed: books (Worker + easydeutsch.pages.dev), website (dabeideutsch.com), search engines
+# Needs the repository secret CLOUDFLARE_API_TOKEN (the same one the other deploy workflows use).
+name: Check and deploy
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "What to deploy after the tests pass"
+        type: choice
+        options: [both, books, site, none]
+        default: both
+      upload_i18n:
+        description: "Upload the Arabic/German explanations, Grammar Compass and videos (dabei:* keys) to the books"
+        type: boolean
+        default: true
+      tests:
+        description: "Tests to run (empty = all), e.g. audit2 synctest"
+        default: ""
+concurrency: { group: check-and-deploy, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Full check (every test on a local copy)
+        run: bash 12_ops/check/full_check.sh ${{ inputs.tests != '' && format('--only "{0}"', inputs.tests) || '' }}
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+      - name: Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: check-report, path: 12_ops/check/report, retention-days: 14 }
+
+  deploy:
+    needs: check
+    if: inputs.deploy != 'none' && inputs.tests == ''
+    runs-on: ubuntu-latest
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Upload explanations, Grammar Compass, videos (dabei:* keys only)
+        if: inputs.upload_i18n && inputs.deploy != 'site'
+        working-directory: 05_digital/scale/i18n
+        run: python build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --upload && rm -rf "$RUNNER_TEMP/bk"
+      - name: Books, static files from the live books (never index.html / book-data.js)
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale
+        run: python stage_from_kv.py
+      - name: Books Worker
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale
+        run: npx --yes wrangler@4 deploy
+      - name: easydeutsch.pages.dev (same static files, the rest goes to the Worker)
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale/pages
+        run: |
+          cp _worker.js _routes.json ../dist/
+          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-dirty=true
+      - name: Website dabeideutsch.com
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-dirty=true
+      - name: Notify search engines (IndexNow)
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: |
+          urls=$(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"dabeideutsch.com\",\"key\":\"cbb0fa6fa5b40929499e36242c689b28\",\"keyLocation\":\"https://dabeideutsch.com/cbb0fa6fa5b40929499e36242c689b28.txt\",\"urlList\":$urls}" || true
+      - name: Live smoke test
+        run: |
+          for u in https://dabeideutsch.com/ https://dabeideutsch.com/app/ https://books.dabeideutsch.com/; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u $c"; [ "$c" -lt 500 ] || exit 1; done
+      - name: Clean up
+        if: always()
+        run: rm -rf 05_digital/scale/dist

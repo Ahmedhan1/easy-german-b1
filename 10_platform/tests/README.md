@@ -1,5 +1,9 @@
 # Tests (Playwright, against a local copy)
 
+## Everything at once
+
+`12_ops/check/full_check.sh` does the whole setup below, loads the test data from the live books (read-only), starts the three local servers, runs every test and writes `12_ops/check/report/summary.md`. See `12_ops/check/README.md`.
+
 ## Setup
 
 Run these from `10_platform/`:
@@ -34,7 +38,7 @@ Run each test in a second terminal, for example `node tests/qa_regress.js`.
 | `audit2.js` | Every page (desktop + mobile) in AR, EN and DE: overflow, missing translation keys, raw keys, CSP, Arabic left on EN/DE pages, and **AI wording on public pages** | `NO ISSUES`. The Google sign-in "origin is not allowed" message on `/account/` is expected on localhost. |
 | `langsw.js` | The language switch applies without a manual refresh | every line `OK` |
 | `captest.js` | Capacity panel, alarm email (once a day), quick questions pause at 90 % tokens, homework correction keeps working | Read the printed lines |
-| `synctest.js` | Book progress sync between two devices, upload when a tab closes | Read the printed lines |
+| `synctest.js` | Book progress sync between two devices: upload, merge without losing anything, reload, push a few seconds after a change, beacon when the page is left. Needs band 21 served on :8799 (`12_ops/check/full_check.sh` does this) | `7 passed, 0 failed` |
 | `booksso.js` | One click from the student area into the books (books.dabeideutsch.com): signed and encrypted 2-minute link, no key typing, same device slot, forged/expired links refused, paused students get no link, logged-out visitors go to the login page first. Needs the books Worker on :8797 (`cd ../05_digital/scale && npx wrangler@4 dev --port 8797 --ip 127.0.0.1 --local --persist-to ../../10_platform/.wrangler/state`, with a `.dev.vars` holding `SECRET`, `ADMIN_PASSWORD`, `MAIN_URL=http://127.0.0.1:8788` and an empty `CANONICAL_HOST=`, because local wrangler dev reports the custom-domain host) | `18 passed, 0 failed` |
 | `bookvideos.js` | Books: English by default (also for an Arabic browser), switch EN / ع / DE, German without English, choice remembered; native-speaker videos in every linked grammar box; player with German subtitles, speed, A–B loop, record while the sentence plays, compare; Grammar Compass in three languages with videos; admin removes / restores a video and the book shows the change (after the one-minute cache; `VID_WAIT=1000` skips the wait when the books Worker was just restarted); broken ids refused; student app «grammar videos» per level; no overflow, no AI wording, no JS errors. Same setup as `booksso.js`, plus the `dabei:*` keys in the local KV (`build_i18n.py --out DIR`, then `wrangler kv key put --local`) | `35 passed, 0 failed` |
 | `continue.js` | Student dashboard: «continue where you left off» from the books' saved progress (last opened, unfinished chapter; one click opens that chapter in the book), Grammar Compass card, «Germany step by step» (8 steps, checklist remembered) and «Watch & learn» in AR/EN/DE, no overflow at 360 px, no AI wording. Same setup as `booksso.js` | `19 passed, 0 failed` |

@@ -1,0 +1,84 @@
+"""Test data for the full check (12_ops/check/full_check.sh). READ-ONLY on the live KV: it only downloads.
+Writes into WORK (a temp folder that full_check.sh deletes at the end, book content never goes into git):
+  WORK/kv_books.json   bulk file for the LOCAL books KV: pack:/_meta/books.json, band 2 (index.html, book-data.js),
+                       and every dabei:* key (Arabic/German explanations, Grammar Compass, videos) built from i18n/
+  WORK/dist/           public static files of band 2 and band 21 (app.js, app.css, images) + /_dabei/reader.*
+  WORK/static/band21/  a full unlicensed copy of band 21 for tests/synctest.js (served on :8799, local only)
+Needs CLOUDFLARE_API_TOKEN with Workers KV read."""
+import json, os, re, shutil, subprocess, sys, urllib.parse
+import requests
+
+A = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "4679bb21f13d7a85e83c68ea96972c34")
+NS = "300c649da8424f6e86522549cb0b89f4"
+BASE = f"https://api.cloudflare.com/client/v4/accounts/{A}/storage/kv/namespaces/{NS}"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SCALE = os.path.join(ROOT, "05_digital", "scale")
+WORK = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: seed_test_data.py WORK_DIR")
+S = requests.Session(); S.headers["Authorization"] = "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]
+sys.path.insert(0, SCALE)
+from patch_app import patch, patch_css
+
+
+def get(k):
+    for _ in range(5):
+        r = S.get(BASE + "/values/" + urllib.parse.quote(k, safe=""), timeout=60)
+        if r.status_code == 200: return r.content
+        if r.status_code == 404: return None
+    r.raise_for_status()
+
+
+def keys(prefix):
+    out, cur = [], None
+    while True:
+        j = S.get(BASE + "/keys", params={"prefix": prefix, "limit": 1000, **({"cursor": cur} if cur else {})}, timeout=60).json()
+        out += [k["name"] for k in j["result"]]
+        cur = j["result_info"].get("cursor")
+        if not cur: return out
+
+
+def band_files(n):
+    """every file of a band as {path: bytes}, A1 style (one key per file) or packed"""
+    ks = keys(f"asset:/band{n}/")
+    if ks: return {k[len("asset:"):]: get(k) for k in ks}
+    idx = json.loads(get(f"pack:/band{n}/index")); v = idx.pop("__v"); files, chunks = {}, {}
+    for p, (c, o, l) in idx.items():
+        if c not in chunks: chunks[c] = get(f"pack:/band{n}/{v}/{c}")
+        files[p] = chunks[c][o:o + l]
+    return files
+
+
+def write(base, path, data):
+    f = os.path.join(base, path.lstrip("/")); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "wb").write(data)
+
+
+os.makedirs(WORK, exist_ok=True)
+bulk = [{"key": "pack:/_meta/books.json", "value": get("pack:/_meta/books.json").decode("utf-8")}]
+SECRET = {"index.html", "book-data.js"}
+for n in (2, 21):
+    for p, data in band_files(n).items():
+        name = p.rsplit("/", 1)[1]
+        if name == "app.js": data = patch(data.decode("utf-8")).encode("utf-8")
+        if name == "app.css": data = patch_css(data.decode("utf-8")).encode("utf-8")
+        if n == 21: write(os.path.join(WORK, "static"), p, data)      # full copy for the sync test
+        if name in SECRET:
+            if n == 2: bulk.append({"key": "asset:" + p, "value": data.decode("utf-8")})
+        else: write(os.path.join(WORK, "dist"), p, data)
+    tim = os.path.join(SCALE, "timing", f"band{n}.json")
+    if os.path.exists(tim): shutil.copy(tim, os.path.join(WORK, "dist", f"band{n}", "timing.json"))
+    print("band", n, "ok", flush=True)
+for f in ("reader.js", "reader.css"):
+    write(os.path.join(WORK, "dist"), "/_dabei/" + f, open(os.path.join(SCALE, "reader", f), "rb").read())
+shutil.copy(os.path.join(SCALE, "_headers"), os.path.join(WORK, "dist", "_headers"))
+# dabei:* keys exactly as build_i18n.py builds them (it also checks every overlay file)
+bk, out = os.path.join(WORK, "bk"), os.path.join(WORK, "i18n")
+r = subprocess.run([sys.executable, os.path.join(SCALE, "i18n", "build_i18n.py"), "--books", bk, "--fetch", "--out", out], capture_output=True, text=True)
+print(r.stdout[-3000:], r.stderr[-2000:])
+if r.returncode: sys.exit("build_i18n.py failed")
+open(os.path.join(WORK, "i18n_build.log"), "w").write(r.stdout + r.stderr)
+for f in sorted(os.listdir(out)):
+    stem = f[:-5]
+    m = re.fullmatch(r"dabei_band(\d+)", stem)
+    key = f"dabei:/band{m.group(1)}" if m else "dabei:" + stem[len("dabei_"):].replace("_", ":")
+    bulk.append({"key": key, "value": open(os.path.join(out, f), encoding="utf-8").read()})
+json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
+print(len(bulk), "local KV keys ready")
