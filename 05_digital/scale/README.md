@@ -58,20 +58,37 @@
 ## Reader layer (`reader/reader.js`, `reader/reader.css` → `/_dabei/*`)
 The books Worker adds both files to every book page (index.html) and changes the logo to «DABEI DEUTSCH» and the privacy line
 (progress is synced with the licence). The book data in KV is never changed. What the layer adds:
-- **Explanation language EN | ع** in the top bar (saved in the browser, `?lang=ar|en` also works). German stays German; chapter titles,
-  goals, grammar explanations and pitfalls, and word meanings switch. Arabic comes from `/bandN/dabei.json` (KV key `dabei:/bandN`,
-  licence only). Books without Arabic show the ع button disabled.
+- **Explanation language EN | ع | DE** in the top bar of every book. **English is always the default** (the browser language does not
+  change it); the choice is saved in the browser, `?lang=en|ar|de` also works. ع = Egyptian Arabic, DE = everything in German.
+  Chapter titles, goals, grammar explanations and pitfalls, and word meanings switch. Texts come from `/bandN/dabei.json`
+  (KV key `dabei:/bandN`, licence only). A grammar point without its own translation yet shows the Grammar Compass text of its topic in
+  that language, marked «short explanation of the topic» – so every book from A1.1 to B2.5 works in all three languages today.
+- **Native-speaker videos at every grammar rule**: under each grammar box, 1–2 videos by native German teachers (Benjamin – Der
+  Deutschlehrer, Easy German, Hallo Deutschschule, Lingster Academy, Dein Sprachcoach, Learn German with Anja, Deutsch mit Rieke …),
+  158 videos for the 80 Compass topics, every one checked to allow embedding. They play inside the page with German subtitles on and
+  shadowing tools: speed 0.5–1.25×, 5 s back, mark a sentence A–B and repeat it, record yourself while the sentence plays, play your
+  voice, compare (original sentence, then you). Recordings stay in the browser. Once per topic and chapter; further boxes of the same
+  topic point to it. The admin changes the videos in the platform (🎬 فيديوهات القواعد, D1 `settings.videos`); the books read that
+  row (cached one minute) and merge it into `dabei.json`.
 - **Weiter / Zurück bar** under every tab: next tab, next chapter, and at the end of a book the next book in course order
   (A1.1 … A2.6, B1.1 … B1.7, B2.1 … B2.5).
 - **YouGlish** link on every word (opens youglish.com in a new tab; a link, not an embed).
 - **Grammar Compass** link on every grammar box whose topic is known (`/kompass/a1` … `/kompass/b2`, page rendered by the Worker
-  from `dabei:kompass:<LEVEL>`). The level page shows a Compass card when the key exists.
+  from `dabei:kompass:<LEVEL>`, in EN / ع / DE with the topic's videos). The level page shows a Compass card when the key exists.
 
-## Arabic explanations and Grammar Compass (private sources, `i18n/`)
+## Arabic and German explanations, Grammar Compass, videos (private sources, `i18n/`)
 `i18n/` holds our own texts and is **never** copied to the public deploy repo (the sync script stops if it finds it):
 - `ar/band1.txt` … `band5.txt`: Arabic (Egyptian, simple) for every chapter title, goal and grammar point of A1. Format `T kap ¦ …`,
   `O kap:i ¦ …`, `G kap:gid ¦ title ¦ explanation ¦ pitfall`.
 - `ar/vocab_A1.tsv`: Arabic meaning of every A1 word (`de<TAB>en<TAB>ar`).
+- `de/band<N>.txt` and `de/vocab_<L>.tsv`: the same for German explanations (T and O lines optional – the books have German titles and
+  goals). `de/band1.txt` … `band5.txt` cover every grammar point of A1.
+- For A2–B2 each grammar point shows the text of its Compass topic (AR/DE, marked "short explanation"). Points that fit no topic
+  (situations, set phrases, „so“, „ach“ …) have their own lines in `ar/band<N>.txt` and `de/band<N>.txt`. `build_i18n.py -v` lists
+  points without a topic; full per-point files for the other books can be added book by book.
+- `kompass/<L>.de.txt`: the German explanation and tip of every Compass topic (`id ¦ Erklärung ¦ Tipp ¦ Hinweis`).
+- `videos.txt`: `topic ¦ YouTube id ¦ channel ¦ title ¦ length`. The build also writes the public list
+  `10_platform/public/app/videos.json` (topic names and video ids only, no book content) for the student app and the admin page.
 - `kompass/A1.txt` … `B2.txt`: the Grammar Compass (A1 22 topics, A2 21, B1 20 incl. **n-Deklination**, B2 17 incl.
   **Funktionsverbgefüge**): explanation EN + AR, table, examples, pitfall, self-check questions, and a pattern that links every grammar
   point of the books to its topic (A1 161, A2 396, B1 539, B2 222 points linked).
