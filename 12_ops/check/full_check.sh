@@ -32,8 +32,8 @@ log "database: schema + migrations"
 (cd "$PLAT" && for f in schema.sql migrations/*.sql; do $WR d1 execute dabei --local --file "$f" >>"$REPORT/logs/setup.log" 2>&1 || { echo "FAILED $f" >>"$REPORT/logs/setup.log"; }; done)
 if [ "$BOOKS" = 1 ]; then
   log "test data from the live books (read-only)"
-  python3 "$ROOT/12_ops/check/seed_test_data.py" "$WORK" >"$REPORT/logs/seed.log" 2>&1 || { tail -20 "$REPORT/logs/seed.log"; log "SEED FAILED"; exit 1; }
-  cp "$WORK/i18n_build.log" "$REPORT/logs/" 2>/dev/null
+  python3 "$ROOT/12_ops/check/seed_test_data.py" "$WORK" >"$REPORT/logs/seed.log" 2>&1 || { cp "$WORK/coverage.md" "$REPORT/logs/" 2>/dev/null; tail -20 "$REPORT/logs/seed.log"; log "SEED FAILED"; exit 1; }
+  cp "$WORK/i18n_build.log" "$WORK/coverage.md" "$REPORT/logs/" 2>/dev/null
   (cd "$PLAT" && $WR kv bulk put "$WORK/kv_books.json" --namespace-id 300c649da8424f6e86522549cb0b89f4 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED"; exit 1; }
   if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist"; fi
 fi
@@ -82,6 +82,7 @@ done
 # ---- 4. report ---------------------------------------------------------------------------------------
 { echo "# Full check: $PASS passed, $FAIL failed"; echo; echo "$(date -u '+%Y-%m-%d %H:%M UTC') · commit $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"; echo
   echo "| Test | Result | Time | Last lines |"; echo "|---|---|---|---|"; printf '%s' "$ROWS"
+  [ -f "$REPORT/logs/coverage.md" ] && { echo; echo "## Explanations per book (Arabic / German)"; echo; cat "$REPORT/logs/coverage.md"; }
   if [ "$FAIL" -gt 0 ]; then echo; echo "## Details of the failed tests"; for f in "$REPORT"/logs/*.log; do s="$(basename "$f" .log)"; if grep -q "| $s | FAIL" <<<"$ROWS"; then echo; echo "### $s"; echo '```'; grep -E 'FAIL|ERROR|Error|: ' "$f" | grep -v '^OK' | head -40; echo '```'; fi; done; fi
 } > "$REPORT/summary.md"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$REPORT/summary.md" >> "$GITHUB_STEP_SUMMARY"

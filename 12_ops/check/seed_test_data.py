@@ -81,4 +81,23 @@ for f in sorted(os.listdir(out)):
     key = f"dabei:/band{m.group(1)}" if m else "dabei:" + stem[len("dabei_"):].replace("_", ":")
     bulk.append({"key": key, "value": open(os.path.join(out, f), encoding="utf-8").read()})
 json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
+# coverage: every grammar point needs an Arabic and a German explanation (own text, or the Grammar Compass text of
+# its topic; B2 books are explained in German in the book itself)
+lines, gaps = [], 0
+for f in sorted(os.listdir(bk)):
+    m = re.fullmatch(r"band(\d+)\.js", f)
+    if not m: continue
+    n = int(m.group(1)); txt = open(os.path.join(bk, f), encoding="utf-8").read(); B = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+    jf = os.path.join(out, f"dabei_band{n}.json"); ov = json.load(open(jf, encoding="utf-8")) if os.path.exists(jf) else {}
+    k, kx = ov.get("k", {}), ov.get("kx", {})
+    pts = [f"{c['kap']}:{g['id']}" for c in B["chapters"] for g in (c.get("grammar") or [])]
+    has = lambda lg, p: p in ov.get(lg, {}).get("g", {}) or (p in k and kx.get(k[p], {}).get(lg))
+    no_ar = [p for p in pts if not has("ar", p)]
+    no_de = [] if B["book"]["code"].startswith("B2") else [p for p in pts if not has("de", p)]
+    gaps += len(no_ar) + len(no_de)
+    lines.append(f"| {B['book']['code']} | {len(pts)} | {len(no_ar) or '✓'} | {len(no_de) or '✓'} |" + (f" {(no_ar + no_de)[:5]}" if no_ar or no_de else ""))
+lines.sort(key=lambda l: l.split("|")[1])
+open(os.path.join(WORK, "coverage.md"), "w").write("| Book | Grammar points | without Arabic | without German |\n|---|---|---|---|\n" + "\n".join(lines) + "\n")
+print("explanation gaps:", gaps)
+if gaps: sys.exit("some grammar points have no Arabic or German explanation (see coverage.md)")
 print(len(bulk), "local KV keys ready")
