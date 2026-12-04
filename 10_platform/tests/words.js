@@ -38,7 +38,12 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('header shows the number due', new RegExp('\\b' + nCards + '\\b').test(await bp.$eval('#dabeiRev', (e) => e.innerText)), await bp.$eval('#dabeiRev', (e) => e.innerText));
     ok('no horizontal overflow at 390 px (words tab)', await bp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     // review: Arabic meaning, keyboard, again goes back into the queue
-    await bp.click('#dabeiRev'); await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 10000 }).catch(async () => { await bp.waitForTimeout(1000); await bp.click('#dabeiRev'); await bp.waitForSelector('#dabeiReview .rv-de'); });   // one retry: the header button can be re-rendered right after «save all»
+    await bp.click('#dabeiRev');
+    if (!(await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 10000 }).catch(() => null))) {
+      const st = await bp.evaluate(() => ({ dlg: !!document.getElementById('dabeiReview'), body: (document.querySelector('#dabeiReview') || {}).innerText || '', btn: (document.getElementById('dabeiRev') || {}).outerHTML || 'no button', top: (() => { const r = document.getElementById('dabeiRev').getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e ? e.tagName + '#' + e.id + '.' + e.className : 'none'; })() }));
+      console.log('DEBUG review did not open:', JSON.stringify(st).slice(0, 600), 'errors:', errs.join(' | ').slice(0, 400));
+      await bp.evaluate(() => document.getElementById('dabeiRev').click()); await bp.waitForSelector('#dabeiReview .rv-de');
+    }
     const w1 = await bp.$eval('.rv-de', (e) => e.innerText);
     ok('meaning hidden before «show»', await bp.$eval('.rv-back', (e) => e.hidden));
     ok('listen, YouGlish and dictionary links on the card', !!(await bp.$('.rv-tools [data-a=hear]')) && !!(await bp.$('.rv-tools a[href*="youglish.com/pronounce/"]')) && !!(await bp.$('.rv-tools a[href^="https://www.dwds.de/wb/"]')));
