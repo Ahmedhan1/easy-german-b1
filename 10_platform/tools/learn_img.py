@@ -92,6 +92,37 @@ SCENES = {
    '<rect x="420" y="150" width="70" height="40" rx="6" fill="#8B5E3C"/><rect x="440" y="110" width="30" height="44" rx="6" fill="#5A3A22"/><rect x="410" y="190" width="90" height="16" rx="4" fill="#E2574C"/>'
    '<rect x="540" y="70" width="150" height="110" rx="8" fill="#1F2B44"/><text x="615" y="110" font-family="Arial" font-size="14" fill="#F2B233" text-anchor="middle">Anerkennung</text><text x="615" y="134" font-family="Arial" font-size="13" fill="#fff" text-anchor="middle">gleichwertig ✓</text>'
    + person(600, 200, shirt="#2F5BD3", skin="#B57A50", s=.8))),
+ "a1-markt": ("Markt: Stände mit Obst und Gemüse, Mutter und Sohn mit Tasche", svg("Auf dem Markt",
+   ground("#D9CBB2", 240) + sun(640, 56, 28) + cloud(160, 60, .8) +
+   "".join(f'<rect x="{x}" y="150" width="190" height="90" fill="#C99A6B"/><path d="M{x-10},150 l20,-50 h170 l20,50z" fill="{c1}"/>' + "".join(f'<path d="M{x-10+i*42},150 l10,-50 h21 l-10,50z" fill="{c2}"/>' for i in range(5)) for x, c1, c2 in [(40, "#E2574C", "#fff"), (470, "#2F9E6A", "#fff")]) +
+   "".join(f'<circle cx="{60+i*22}" cy="{145-(i%2)*8}" r="11" fill="{c}"/>' for i, c in enumerate(["#E2574C", "#D33", "#E2574C", "#F2B233", "#F2B233", "#F59E0B", "#E2574C", "#D33"])) +
+   "".join(f'<ellipse cx="{490+i*26}" cy="{144-(i%2)*6}" rx="12" ry="9" fill="{c}"/>' for i, c in enumerate(["#3E9B5A", "#C98E63", "#B5523B", "#3E9B5A", "#C98E63", "#7B4FA3", "#3E9B5A"])) +
+   person(300, 150, shirt="#2F5BD3", hijab="#E2574C") + person(370, 175, shirt="#F2B233", skin="#C98E63", s=.75) +
+   '<rect x="388" y="215" width="34" height="30" rx="5" fill="#8B5E3C"/><path d="M392,215 q13,-18 26,0" stroke="#5A3A22" stroke-width="3" fill="none"/>',
+   sky=("#BFE3FF", "#F5FAFF"))),
+ "a2-anmeldung": ("Bürgeramt: Schalter, Wartenummer, Pass und Formular", svg("Bürgeramt",
+   '<rect width="720" height="320" fill="#EEF1F7"/><rect y="250" width="720" height="70" fill="#B8C1D1"/>'
+   '<rect x="40" y="40" width="250" height="60" rx="8" fill="#1F2B44"/><text x="165" y="80" font-family="Arial" font-size="24" font-weight="700" fill="#F2B233" text-anchor="middle">B 042</text>'
+   '<rect x="380" y="150" width="300" height="100" fill="#8D96A6"/><rect x="370" y="140" width="320" height="16" rx="4" fill="#59647A"/>'
+   '<rect x="560" y="80" width="80" height="60" rx="6" fill="#2B3445"/><rect x="566" y="86" width="68" height="44" fill="#7FB4FF"/>'
+   + person(600, 120, shirt="#59647A", skin="#F1C8A5", hair="#8B5E3C", s=.8) +
+   '<rect x="430" y="120" width="60" height="22" rx="3" fill="#fff" stroke="#AEB8CC"/><rect x="436" y="126" width="40" height="4" fill="#D5DBE7"/><rect x="436" y="133" width="30" height="4" fill="#D5DBE7"/>'
+   '<rect x="455" y="96" width="34" height="26" rx="3" fill="#7A1F2B"/><text x="472" y="113" font-family="Arial" font-size="9" fill="#F2B233" text-anchor="middle">PASS</text>'
+   + person(300, 150, shirt="#4FB3A6", hijab="#1F4E79", skin="#B57A50") +
+   "".join(f'<rect x="{x}" y="200" width="44" height="12" rx="3" fill="#5B7BD5"/><rect x="{x+4}" y="212" width="6" height="38" fill="#59647A"/><rect x="{x+34}" y="212" width="6" height="38" fill="#59647A"/>' for x in (60, 130)))),
+ "b1-pruefung": ("Prüfungsraum: Tische, Uhr an der Wand, Prüfungsbogen", svg("Prüfung",
+   '<rect width="720" height="320" fill="#F4F1EA"/><rect y="250" width="720" height="70" fill="#C9B79A"/>'
+   '<circle cx="620" cy="70" r="38" fill="#fff" stroke="#1F2B44" stroke-width="5"/><line x1="620" y1="70" x2="620" y2="44" stroke="#1F2B44" stroke-width="4"/><line x1="620" y1="70" x2="640" y2="78" stroke="#E2574C" stroke-width="3"/>'
+   '<rect x="60" y="40" width="300" height="110" rx="6" fill="#2E4A3A"/><text x="210" y="90" font-family="Arial" font-size="22" fill="#fff" text-anchor="middle">Prüfung B1</text><text x="210" y="120" font-family="Arial" font-size="15" fill="#CFE6D6" text-anchor="middle">Lesen · Hören · Schreiben</text>'
+   + "".join(f'<rect x="{x}" y="200" width="150" height="12" rx="3" fill="#8B5E3C"/><rect x="{x+10}" y="212" width="8" height="38" fill="#8B5E3C"/><rect x="{x+132}" y="212" width="8" height="38" fill="#8B5E3C"/><rect x="{x+40}" y="190" width="60" height="12" fill="#fff" stroke="#AEB8CC"/>' for x in (120, 420)) +
+   person(195, 145, shirt="#2F5BD3", skin="#B57A50") + person(495, 145, shirt="#7B4FA3", hijab="#E2574C", skin="#C98E63") +
+   '<path d="M250,178 l26,-10" stroke="#F2B233" stroke-width="4"/>')),
+ "b2-wohnungsmarkt": ("Großstadt: viele Wohnhäuser, Schlange vor einer Haustür", svg("Wohnungssuche",
+   ground("#B8C1D1", 255) + cloud(560, 50, .9) +
+   "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{255-y}" fill="{c}"/>' + "".join(f'<rect x="{x+10+i*22}" y="{y+12+j*26}" width="12" height="16" fill="#FFF1B8"/>' for i in range(int((w-14)/22)) for j in range(int((255-y-20)/26))) for x, y, w, c in [(20, 90, 120, "#C9A27E"), (150, 60, 100, "#B5835A"), (260, 110, 130, "#D8B48A"), (560, 80, 140, "#A9876A")]) +
+   '<rect x="400" y="120" width="150" height="135" fill="#E8D2B0"/><rect x="455" y="200" width="40" height="55" fill="#5A3A22"/><text x="475" y="150" font-family="Arial" font-size="13" font-weight="700" fill="#1F2B44" text-anchor="middle">Besichtigung</text>'
+   + "".join(person(x, 195, shirt=c, skin=k, s=.55) for x, c, k in [(520, "#E2574C", "#F1C8A5"), (560, "#2F5BD3", "#B57A50"), (600, "#2F9E6A", "#E0B38F"), (640, "#7B4FA3", "#C98E63"), (680, "#F2B233", "#F1C8A5")]),
+   sky=("#C9D6EA", "#EEF3FA"))),
 }
 
 os.makedirs(OUT, exist_ok=True)

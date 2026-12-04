@@ -1,7 +1,7 @@
 # A1/A2 words
 sein	bin,bist,ist,sind,Sind,seid,war,waren,warst,gewesen	Verb: ich bin, er ist, wir sind; war, ist gewesen	يكون (أنا/هو/هم …)	to be
 haben	habe,hast,hat,habt,hatte,hatten,hattest,gehabt	Verb: ich habe, er hat; hatte, hat gehabt	عنده / يملك	to have
-werden	wird,wurde,wurden,geworden	Verb: er wird; wurde, ist geworden; auch Passiv: wird geleert	يبقى / يصبح (وللمبني للمجهول)	to become; (passive)
+werden	wird,wurde,wurden,geworden,würden	Verb: er wird; wurde, ist geworden; auch Passiv: wird geleert	يبقى / يصبح (وللمبني للمجهول)	to become; (passive)
 können	kann,kannst,konnte,konnten,könnte	Modalverb: er kann; konnte	يقدر	can, to be able to
 müssen	muss,musst,musste,mussten	Modalverb: er muss; musste	لازم	must, to have to
 dürfen	darf,darfst,durfte	Modalverb: er darf; durfte	مسموح له	may, to be allowed to
@@ -40,7 +40,7 @@ Freundin	Freundinnen	die Freundin, -nen	صاحبة	friend (female); girlfriend
 gehen	geht,gehe,gehst,ging,gegangen	Verb: er geht, ist gegangen	يروح / يمشي	to go, to walk
 heißen	heißt,heiße,hieß,geheißen	Verb: er heißt; das heißt = also	اسمه / يعني (das heißt)	to be called; that is
 interessant	interessante	Adjektiv	مثير للاهتمام / حلو	interesting
-essen	isst,esse,isst,aß,gegessen	Verb: er isst, hat gegessen	ياكل	to eat
+essen	isst,esse,isst,aß,gegessen,iss	Verb: er isst, hat gegessen	ياكل	to eat
 Essen	Essen	das Essen (Nomen)	الأكل	food, meal
 Jahr	Jahre,Jahren	das Jahr, -e; 23 Jahre alt	سنة	year
 Kairo	Kairo	Stadt in Ägypten	القاهرة	Cairo
@@ -97,9 +97,9 @@ hell	helle	Adjektiv	منوّر / فاتح	bright, light
 Hotel	Hotels	das Hotel, -s	فندق	hotel
 Jonas	Jonas	Name	يوناس (اسم)	Jonas (name)
 Karim	Karims	Name; Karims Zimmer = das Zimmer von Karim	كريم (اسم) / بتاع كريم	Karim (name); Karim's
-klein	kleine,kleinen,kleiner,kleines	Adjektiv: klein – kleiner	صغير	small
+klein	kleine,kleinen,kleiner,kleines,kleinere,kleineren	Adjektiv: klein – kleiner	صغير	small
 kochen	kocht,koche,kochte,gekocht	Verb: er kocht, hat gekocht	يطبخ	to cook
-kommen	kommt,komme,kommst,kam,gekommen	Verb: er kommt, ist gekommen	ييجي	to come
+kommen	kommt,komme,kommst,kam,gekommen,komm	Verb: er kommt, ist gekommen	ييجي	to come
 Koshari	Koshari	ägyptisches Gericht	كشري	koshari (Egyptian dish)
 kosten	kostet,kostete,gekostet	Verb: es kostet	يتكلف / سعره	to cost
 Küche	Küchen	die Küche, -n	مطبخ	kitchen
@@ -123,7 +123,7 @@ Schule	Schulen	die Schule, -n	مدرسة	school
 Spanien	Spanien	(das) Spanien	إسبانيا	Spain
 Stock	Stockwerke	der Stock (Etage); im dritten Stock	الدور	floor, storey
 Stuhl	Stühle	der Stuhl, ¨-e	كرسي	chair
-teuer	teure,teurer	Adjektiv: teuer – teurer	غالي	expensive
+teuer	teure,teurer,teuren	Adjektiv: teuer – teurer	غالي	expensive
 Tisch	Tische	der Tisch, -e	ترابيزة	table
 Wohngemeinschaft	Wohngemeinschaften,WG	die Wohngemeinschaft, -en (WG)	سكن مشترك	shared flat
 zehn	Zehn	Zahl	عشرة	ten
@@ -154,7 +154,7 @@ Gericht	Gerichte	das Gericht, -e (Essen)	طبق / أكلة	dish
 geben	gibt,gab,gegeben	Verb: es gibt = es existiert	يدّي / فيه (es gibt)	to give; there is (es gibt)
 glücklich	glückliche,glücklichen	Adjektiv	سعيد	happy
 grau	graue,grauen	Adjektiv	رمادي	grey
-gut	gute,guten,Guten,besser,beste,besten	Adjektiv: gut – besser – am besten; Guten Morgen!	كويس / أحسن	good; better; best
+gut	gute,guten,Guten,besser,beste,besten,bessere	Adjektiv: gut – besser – am besten; Guten Morgen!	كويس / أحسن	good; better; best
 Hand	Hände	die Hand, ¨-e; die Hand geben	إيد	hand
 Hassan	Hassan	Name	حسن (اسم)	Hassan (name)
 Heft	Hefte	das Heft, -e	كشكول	notebook
@@ -220,7 +220,7 @@ eins	Eins	eins = ein Stück davon	واحد (منه)	one
 Elbe	Elbe	die Elbe (Fluss in Hamburg)	نهر الإلبه	the Elbe (river)
 Elbphilharmonie	Elbphilharmonie	die Elbphilharmonie (Konzerthaus in Hamburg)	الإلبفيلهارموني (قاعة موسيقى)	Elbphilharmonie (concert hall)
 Fahrt	Fahrten	die Fahrt, -en	الرحلة (المشوار)	journey, ride
-falsch	falsche,falschen	Adjektiv	غلط	wrong
+falsch	falsche,falschen,falsches	Adjektiv	غلط	wrong
 Fisch	Fische	der Fisch, -e	سمك	fish
 Fischbrötchen	Fischbrötchen	das Fischbrötchen, -	ساندويتش سمك	fish roll
 Foto	Fotos	das Foto, -s	صورة	photo
@@ -232,7 +232,7 @@ schmecken	schmeckt,geschmeckt	Verb + Dat.: Das schmeckt mir.	طعمه (حلو/و
 schneien	schneit,geschneit	Verb: es schneit	تتلج	to snow
 Glück	Glück	das Glück; zum Glück = glücklicherweise	حظ / سعادة	luck; happiness
 Gruß	Grüße	der Gruß, ¨-e; Liebe Grüße	سلام / تحية	greeting
-günstig	günstige,günstiges,günstigen	Adjektiv	رخيص / مناسب	cheap, good value
+günstig	günstige,günstiges,günstigen,günstiger	Adjektiv	رخيص / مناسب	cheap, good value
 Hafen	Häfen	der Hafen, ¨-	ميناء	port, harbour
 Hafenrundfahrt	Hafenrundfahrten	die Hafenrundfahrt, -en	جولة بالمركب في الميناء	harbour tour
 Hamburg	Hamburger	Stadt in Deutschland; die Hamburger = Leute aus Hamburg	هامبورج / أهل هامبورج	Hamburg; people from Hamburg
@@ -242,9 +242,9 @@ Kleidung	Kleidung	die Kleidung	هدوم	clothes
 Konzerthaus	Konzerthäuser	das Konzerthaus, ¨-er	قاعة حفلات موسيقى	concert hall
 Kran	Kräne	der Kran, ¨-e	ونش	crane
 lecker	leckere	Adjektiv	لذيذ	tasty, delicious
-lieb	Liebe,liebe,lieben	Liebe Nour, … (Brief); Liebe Grüße	عزيزتي / مع حبي	dear; love (letter)
+lieb	Liebe,liebe,lieben,liebsten	Liebe Nour, … (Brief); Liebe Grüße	عزيزتي / مع حبي	dear; love (letter)
 modern	moderne,modernes,modernen	Adjektiv	حديث / مودرن	modern
-Nour	Nour	Name	نور (اسم)	Nour (name)
+Nour	Nour,Nours	Name	نور (اسم)	Nour (name)
 probieren	probiert,probierte	Verb: er hat probiert	يجرّب / يدوق	to try, to taste
 Regen	Regen	der Regen	مطر	rain
 Regenjacke	Regenjacken	die Regenjacke, -n	جاكيت مطر	rain jacket
@@ -260,7 +260,7 @@ Sonne	Sonne	die Sonne	الشمس	sun
 Sonntag	Sonntage	der Sonntag; am Sonntag	الحد	Sunday
 spazieren	spazieren gehen	spazieren gehen, ist spazieren gegangen	يتمشّى	to go for a walk
 Speicherstadt	Speicherstadt	die Speicherstadt (altes Viertel in Hamburg)	حي المخازن القديم في هامبورج	Speicherstadt (warehouse district)
-Stadt	Städte	die Stadt, ¨-e	مدينة	city, town
+Stadt	Städte,Städten	die Stadt, ¨-e	مدينة	city, town
 Stein	Steine	der Stein, -e	حجر / طوب	stone, brick
 Ticket	Tickets	das Ticket, -s	تذكرة	ticket
 toll	tolle,tollen	Adjektiv	رائع / جامد	great

@@ -16,7 +16,7 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
   const WORD = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g;
   const miss = R.texts.flatMap((t) => t.paras.join(' ').match(WORD).filter((w) => R.forms[w] == null && R.forms[w.toLowerCase()] == null));
   ok('every word of every reading text has a dictionary entry', !miss.length, miss.slice(0, 5).join(', '));
-  ok('2 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 2));
+  ok('3 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 3));
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
   ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 2 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
