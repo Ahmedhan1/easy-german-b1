@@ -67,6 +67,10 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     await p.click('#dC'); await p.fill('#dIn', 'ich weiß es nicht'); await p.click('#dC');
     ok(lg + ': dictation marks missing words', (await p.$$('#dR .miss')).length >= 1);
     ok(lg + ': dictation page fits the screen', (await over()) <= 1);
+    await p.goBack(); await p.waitForSelector('.rd w', { timeout: 8000 }).catch(() => {});
+    ok(lg + ': phone Back button returns to the text (inside the app)', !!(await p.$('.rd w')) && /\/app\//.test(p.url()));
+    await p.goBack(); await p.waitForSelector('.tcard', { timeout: 8000 }).catch(() => {});
+    ok(lg + ': Back again returns to the list of texts', (await p.$$('.tcard')).length >= 3);
     // vocabulary trainer
     await p.click('#nav button[data-v=words]'); await p.waitForSelector('[data-starter]');
     await p.click('[data-starter="A1"]'); await p.waitForSelector('table.tb tr');
