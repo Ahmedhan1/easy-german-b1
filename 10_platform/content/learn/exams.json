@@ -97,7 +97,18 @@
     ["Das ist nicht mein Buch, das ist ___ Buch.", ["dein", "du", "dich"], 0],
     ["Wann ___ der Kurs? – Um 18 Uhr.", ["beginnt", "beginnen", "begann"], 0],
     ["Ich ___ Deutsch lernen.", ["möchte", "möchtest", "möchten"], 0],
-    ["Hast du Geschwister? – Ja, ___ Bruder.", ["einen", "ein", "eine"], 0]]}
+    ["Hast du Geschwister? – Ja, ___ Bruder.", ["einen", "ein", "eine"], 0]]},
+   {"id": "a1-t3", "t": "Zwischentest A1 · 3", "items": [
+    ["Ich ___ aus Ägypten.", ["komme", "kommst", "kommt"], 0],
+    ["Wie ___ du?", ["heißt", "heiße", "heißen"], 0],
+    ["Das ist ___ Tasche.", ["meine", "mein", "meinen"], 0],
+    ["Ich habe ___ Bruder.", ["einen", "ein", "eine"], 0],
+    ["Wir ___ am Sonntag ins Kino.", ["gehen", "geht", "gehst"], 0],
+    ["___ wohnst du? – In Kairo.", ["Wo", "Wer", "Was"], 0],
+    ["Der Kurs beginnt ___ neun Uhr.", ["um", "am", "im"], 0],
+    ["Ich trinke ___ Kaffee, ich trinke Tee.", ["keinen", "nicht", "kein"], 0],
+    ["___ Sie bitte langsam!", ["Sprechen", "Sprichst", "Spricht"], 0],
+    ["Im Sommer fahre ich ___ Deutschland.", ["nach", "in", "zu"], 0]]}
   ],
   "A2": [
    {"id": "a2-t1", "t": "Zwischentest A2 · 1", "items": [
@@ -121,7 +132,18 @@
     ["Wir treffen uns ___ dem Kino.", ["vor", "für", "um"], 0],
     ["Du ___ mehr Wasser trinken – das ist gesund.", ["solltest", "sollst", "musst nicht"], 0],
     ["Ich lege das Buch auf ___ Tisch.", ["den", "dem", "der"], 0],
-    ["Das Buch liegt auf ___ Tisch.", ["dem", "den", "der"], 0]]}
+    ["Das Buch liegt auf ___ Tisch.", ["dem", "den", "der"], 0]]},
+   {"id": "a2-t3", "t": "Zwischentest A2 · 3", "items": [
+    ["Ich ___ gestern meine Oma besucht.", ["habe", "bin", "hatte"], 0],
+    ["Kannst du mir das Buch ___?", ["geben", "gibst", "gegeben"], 0],
+    ["Ich interessiere mich ___ Musik.", ["für", "an", "auf"], 0],
+    ["Er ist ___ als sein Bruder.", ["älter", "alt", "am ältesten"], 0],
+    ["Ich weiß nicht, ___ er heute kommt.", ["ob", "dass", "wenn"], 0],
+    ["Wir treffen uns ___ dem Bahnhof.", ["vor", "auf", "zu"], 0],
+    ["Das ist die Frau, ___ mir geholfen hat.", ["die", "der", "das"], 0],
+    ["Als Kind ___ ich in Alexandria.", ["wohnte", "wohne", "gewohnt"], 0],
+    ["Ich freue mich ___ die Ferien.", ["auf", "über", "für"], 0],
+    ["Du ___ mehr Wasser trinken.", ["solltest", "sollst du", "sollen"], 0]]}
   ],
   "B1": [
    {"id": "b1-t1", "t": "Zwischentest B1 · 1", "items": [
@@ -145,7 +167,18 @@
     ["Die Prüfung muss bis Freitag angemeldet ___.", ["werden", "wird", "worden"], 0],
     ["Ich bin ___ meinen Fehler sehr ärgerlich.", ["über", "auf", "an"], 0],
     ["Wegen ___ Streiks fahren keine Züge.", ["des", "dem", "der"], 0],
-    ["Statt zu lernen, ___ er den ganzen Tag fern.", ["sah", "sehen", "gesehen"], 0]]}
+    ["Statt zu lernen, ___ er den ganzen Tag fern.", ["sah", "sehen", "gesehen"], 0]]},
+   {"id": "b1-t3", "t": "Zwischentest B1 · 3", "items": [
+    ["Obwohl es regnete, ___ wir spazieren.", ["gingen", "wir gingen", "gegangen"], 0],
+    ["Ich hätte gern mehr Zeit, ___ ich mehr lesen könnte.", ["damit", "weil", "obwohl"], 0],
+    ["Das Haus ___ 1990 gebaut.", ["wurde", "wird", "ist"], 0],
+    ["Er tut so, ___ er alles wüsste.", ["als ob", "ob", "wenn"], 0],
+    ["Ich erinnere mich gern ___ meine Schulzeit.", ["an", "auf", "über"], 0],
+    ["Nachdem er gegessen ___, ging er schlafen.", ["hatte", "hat", "war"], 0],
+    ["Je mehr du übst, ___ besser sprichst du.", ["desto", "als", "so"], 0],
+    ["Das ist der Mann, ___ Auto gestohlen wurde.", ["dessen", "dem", "den"], 0],
+    ["Wenn ich Zeit ___, würde ich dich besuchen.", ["hätte", "habe", "hatte"], 0],
+    ["Statt zu arbeiten, ___ er den ganzen Tag fern.", ["sah", "sieht er", "gesehen"], 0]]}
   ],
   "B2": [
    {"id": "b2-t1", "t": "Zwischentest B2 · 1", "items": [
@@ -169,7 +202,18 @@
     ["Sie hat sich ___ die Stelle beworben.", ["um", "für", "auf"], 0],
     ["Im Gegensatz ___ seinem Bruder ist er sehr ruhig.", ["zu", "von", "mit"], 0],
     ["Angesichts ___ Lage müssen wir handeln.", ["der", "die", "dem"], 0],
-    ["Er gab zu, den Fehler ___ zu haben.", ["gemacht", "machen", "gemachten"], 0]]}
+    ["Er gab zu, den Fehler ___ zu haben.", ["gemacht", "machen", "gemachten"], 0]]},
+   {"id": "b2-t3", "t": "Zwischentest B2 · 3", "items": [
+    ["Die Wohnung, ___ wir seit Monaten suchen, ist endlich gefunden.", ["nach der", "die", "für die"], 0],
+    ["___ des schlechten Wetters fand das Fest statt.", ["Trotz", "Wegen", "Während"], 0],
+    ["Der Bericht muss bis morgen ___ werden.", ["fertiggestellt", "fertigstellen", "fertiggestellt sein"], 0],
+    ["Er behauptet, er ___ krank gewesen.", ["sei", "ist", "wäre gewesen"], 0],
+    ["Es ist nicht leicht, eine bezahlbare Wohnung zu ___.", ["finden", "gefunden", "findet"], 0],
+    ["___ man mehr investiert hätte, wäre das Projekt erfolgreich gewesen.", ["Wenn", "Hätte", "Ob"], 0],
+    ["Die Entscheidung hängt ___ vielen Faktoren ab.", ["von", "an", "auf"], 0],
+    ["Sie hat die Stelle bekommen, ___ sie keine Erfahrung hatte.", ["obwohl", "trotzdem", "dennoch"], 0],
+    ["Die Zahl der Bewerber hat ___ verdoppelt.", ["sich", "es", "ihr"], 0],
+    ["Ich bin ___ überzeugt, dass wir es schaffen.", ["davon", "darauf", "daran"], 0]]}
   ]
  }
 }

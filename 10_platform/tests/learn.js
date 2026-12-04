@@ -19,8 +19,8 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
   ok('3 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 3));
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
-  ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 2 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
-  ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 3));
+  ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
+  ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 4));
   ok('videos: every item has words and questions', F.items.every((i) => /^[\w-]{11}$/.test(i.yt) && i.words.length && i.q.length && F.series.some((s) => s.id === i.s)));
 
   const b = await chromium.launch(), errs = [];
@@ -31,6 +31,7 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
   const cookies = await reg.cookies(); await reg.close();
   for (const [lg, vp] of [['ar', { width: 360, height: 780 }], ['en', { width: 1280, height: 860 }], ['de', { width: 360, height: 780 }]]) {
     const c = await b.newContext({ viewport: vp, locale: lg }); await c.addCookies(cookies);
+    await c.addInitScript(() => { window.SpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [[{ transcript: window.__say || '' }]] }); this.onend && this.onend(); }, 60); } stop() {} abort() {} }; });
     await c.addInitScript((lg) => { try { localStorage.setItem('lang', lg); localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} }, lg);
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
     const over = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -40,7 +41,7 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path has 9 steps', (await p.$$('.lw')).length === 9);
+    ok(lg + ': learning path has 10 steps', (await p.$$('.lw')).length === 10);
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
     // reading
     await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
@@ -67,6 +68,17 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     await p.click('#dC'); await p.fill('#dIn', 'ich weiß es nicht'); await p.click('#dC');
     ok(lg + ': dictation marks missing words', (await p.$$('#dR .miss')).length >= 1);
     ok(lg + ': dictation page fits the screen', (await over()) <= 1);
+    // speaking: listen, say it (fake recogniser), word-by-word result
+    await p.goBack(); await p.waitForSelector('.rd w', { timeout: 8000 }).catch(() => {});
+    await p.click('.card [data-lgo*="speak"]'); await p.waitForSelector('#spT');
+    const said = await p.$eval('#spS', (e) => e.textContent);
+    await p.evaluate((x) => { window.__say = x.toLowerCase(); }, said); await p.click('#spT'); await p.waitForSelector('#spN:not([style*="none"])', { timeout: 5000 }).catch(() => {});
+    ok(lg + ': speaking: the sentence said is compared word by word (capitals ignored)', /100%/.test(await p.$eval('#spR', (e) => e.textContent)));
+    await p.click('#spN'); await p.evaluate(() => { window.__say = 'ich weiß nicht'; }); await p.click('#spT'); await p.waitForTimeout(400);
+    ok(lg + ': speaking: missing words are marked', (await p.$$('#spR .miss')).length >= 1);
+    ok(lg + ': speaking page fits the screen', (await over()) <= 1);
+    await p.goBack(); await p.waitForSelector('.rd w', { timeout: 8000 }).catch(() => {});
+    await p.click('.card [data-lgo*="dict"]'); await p.waitForSelector('#dIn');
     await p.goBack(); await p.waitForSelector('.rd w', { timeout: 8000 }).catch(() => {});
     ok(lg + ': phone Back button returns to the text (inside the app)', !!(await p.$('.rd w')) && /\/app\//.test(p.url()));
     await p.goBack(); await p.waitForSelector('.tcard', { timeout: 8000 }).catch(() => {});
