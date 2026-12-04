@@ -321,3 +321,107 @@ Q mc | Was machen viele Familien mit Kindern? | Sie ziehen in die Innenstadt. ; 
 Q rf | Alle sind sich einig, dass der Staat mehr Sozialwohnungen bauen soll. | f | فيه آراء مختلفة: ناس عايزة الدولة تبني، وناس شايفة إن قواعد أقل أحسن. | Opinions differ: some want more state building, others want fewer rules.
 Q mc | Was empfiehlt der Text Neuankömmlingen? | nur in Großstädten suchen ; *mit einer Wohngemeinschaft anfangen und auch in kleineren Städten suchen ; ein Haus kaufen | «Eine Wohngemeinschaft ist … die einfachste Lösung … auch in kleineren Städten zu suchen». | «Eine Wohngemeinschaft … auch in kleineren Städten zu suchen».
 Q mc | Was bedeutet „etwas in Kauf nehmen“ im Text? | etwas kaufen ; *einen Nachteil akzeptieren ; etwas verkaufen | «lange Arbeitswege in Kauf nehmen» = يقبل بعيب عشان مصلحة أكبر. | «lange Arbeitswege in Kauf nehmen» = accept a disadvantage.
+
+@text a1-geburtstag
+lv A1
+title Ein Geburtstag in Berlin
+ar عيد ميلاد في برلين
+en A birthday in Berlin
+img a1-geburtstag.svg
+min 4
+---
+Heute ist der zwölfte Mai. Yasmin hat Geburtstag. Sie ist jetzt dreißig Jahre alt. Yasmin kommt aus Syrien und wohnt seit drei Jahren in Berlin. Sie arbeitet in einer Bäckerei.
+
+Am Abend macht Yasmin eine Party in ihrer Wohnung. Sie kocht den ganzen Nachmittag: Reis mit Hähnchen, Salat und Falafel. Ihre Nachbarin Frau Schmidt backt einen Kuchen. Die Wohnung ist klein, aber sehr gemütlich.
+
+Um sieben Uhr kommen die Gäste. Ihre Kollegin Anna bringt Blumen. Ihr Freund Tarek bringt ein Buch auf Deutsch. „Alles Gute zum Geburtstag!", sagen alle. Yasmin freut sich sehr. Sie sagt: „Danke! Kommt rein, das Essen ist fertig."
+
+Die Gäste essen, trinken und erzählen. Anna findet die Falafel super. „Kannst du mir das Rezept geben?", fragt sie. Später singen alle zusammen ein Lied. Frau Schmidt bringt den Kuchen mit dreißig Kerzen. Yasmin macht die Augen zu und wünscht sich etwas.
+
+Um elf Uhr gehen die Gäste nach Hause. Yasmin ist müde, aber glücklich. Sie denkt: Berlin ist jetzt mein Zuhause.
+---
+Q mc | Wie alt ist Yasmin heute? | 23 Jahre ; *30 Jahre ; 33 Jahre | «Sie ist jetzt dreißig Jahre alt». | «Sie ist jetzt dreißig Jahre alt».
+Q mc | Wo arbeitet Yasmin? | in einem Büro ; *in einer Bäckerei ; in einem Café | «Sie arbeitet in einer Bäckerei». | «Sie arbeitet in einer Bäckerei».
+Q rf | Yasmin backt den Kuchen. | f | الجارة Frau Schmidt هي اللي عملت الكيكة. | The neighbour, Frau Schmidt, bakes the cake.
+Q mc | Was bringt Tarek mit? | Blumen ; Kuchen ; *ein Buch | «Tarek bringt ein Buch auf Deutsch». | «Tarek bringt ein Buch auf Deutsch».
+Q rf | Anna möchte das Rezept für die Falafel. | r | «Kannst du mir das Rezept geben?» | «Kannst du mir das Rezept geben?»
+Q mc | Wann gehen die Gäste nach Hause? | um sieben Uhr ; um zehn Uhr ; *um elf Uhr | «Um elf Uhr gehen die Gäste nach Hause». | «Um elf Uhr gehen die Gäste nach Hause».
+
+@text a2-zug
+lv A2
+title Mit dem Zug nach München
+ar بالقطر لميونخ
+en By train to Munich
+img a2-zug.svg
+min 5
+---
+Mahmoud wohnt in Köln und macht dort einen Deutschkurs. Am Wochenende möchte er seinen Cousin Ali in München besuchen. Ali lebt schon seit fünf Jahren in Bayern und arbeitet als Koch in einem Restaurant.
+
+Zuerst sucht Mahmoud im Internet eine Verbindung. Mit dem ICE dauert die Fahrt etwa viereinhalb Stunden. Das Ticket kostet normal über hundert Euro, aber Mahmoud bucht schon drei Wochen vorher. Deshalb bezahlt er nur vierzig Euro. Er reserviert auch einen Sitzplatz am Fenster.
+
+Am Samstag steht Mahmoud früh auf, denn der Zug fährt um sieben Uhr zwanzig. Am Bahnhof ist es sehr voll. Auf der Anzeige steht: „Zehn Minuten Verspätung." Mahmoud kauft einen Kaffee und wartet. Endlich kommt der Zug. Er findet seinen Platz in Wagen zwölf.
+
+Die Fahrt ist schön. Mahmoud sieht Felder, Wälder und kleine Dörfer. Neben ihm sitzt eine ältere Frau aus Stuttgart. Sie erzählt ihm viel über ihre Enkel, und Mahmoud kann sein Deutsch üben. Er versteht fast alles, nur ihr Dialekt ist manchmal schwer.
+
+In Nürnberg muss Mahmoud nicht umsteigen, der Zug fährt direkt nach München. Um zwölf Uhr kommt er an. Ali wartet schon am Gleis. „Herzlich willkommen in München!", ruft er. Zusammen fahren sie mit der U-Bahn zu Alis Wohnung. Am Abend kocht Ali ein ägyptisches Essen, und die beiden erzählen bis Mitternacht.
+---
+Q mc | Warum fährt Mahmoud nach München? | Er hat dort einen Deutschkurs. ; *Er besucht seinen Cousin. ; Er sucht dort Arbeit. | عايز يزور ابن عمه Ali. | He wants to visit his cousin Ali.
+Q mc | Warum kostet das Ticket nur vierzig Euro? | Mahmoud ist Student. ; *Er bucht drei Wochen vorher. ; Er fährt nicht mit dem ICE. | «bucht schon drei Wochen vorher. Deshalb bezahlt er nur vierzig Euro». | Booking early makes it cheaper.
+Q rf | Der Zug fährt pünktlich ab. | f | Auf der Anzeige steht: «Zehn Minuten Verspätung». | The display says ten minutes' delay.
+Q mc | Was macht Mahmoud im Zug? | Er schläft. ; Er liest ein Buch. ; *Er spricht mit einer Frau aus Stuttgart. | بيتكلم مع ست كبيرة من Stuttgart ويتمرّن على الألماني. | He talks to an older woman from Stuttgart and practises his German.
+Q rf | Mahmoud muss in Nürnberg umsteigen. | f | «muss Mahmoud nicht umsteigen, der Zug fährt direkt». | He does not have to change trains.
+Q mc | Wo wartet Ali? | in seiner Wohnung ; *am Gleis ; im Restaurant | «Ali wartet schon am Gleis». | «Ali wartet schon am Gleis».
+Q mc | Was ist Alis Beruf? | Lehrer ; Zugbegleiter ; *Koch | «arbeitet als Koch in einem Restaurant». | «arbeitet als Koch in einem Restaurant».
+
+@text b1-erstewoche
+lv B1
+title Die erste Woche im neuen Job
+ar أول أسبوع في الشغل الجديد
+en The first week in a new job
+img b1-erstewoche.svg
+min 6
+---
+Nach zwei Jahren Sprachkurs und vielen Bewerbungen hat Rania es geschafft: Seit Montag arbeitet sie als Bürokauffrau in einer Firma für Solartechnik in Freiburg. In Jordanien hat sie schon sechs Jahre im Büro gearbeitet, trotzdem war sie vor dem ersten Tag sehr nervös.
+
+Am Montagmorgen wurde sie von ihrer Chefin, Frau Becker, begrüßt. Sie zeigte ihr das Büro, die Kaffeeküche und den Kopierraum und stellte sie allen Kolleginnen und Kollegen vor. Rania bekam einen Laptop, eine Zugangskarte und einen Ordner mit wichtigen Informationen. Besonders hilfreich fand sie, dass ihr ein Kollege als Pate zur Seite gestellt wurde. Thomas arbeitet seit zehn Jahren in der Firma und beantwortet geduldig alle ihre Fragen.
+
+Schon am ersten Tag merkte Rania, dass manches anders ist als in ihrem alten Job. Fast alle duzen sich, auch die Chefin. Besprechungen beginnen pünktlich auf die Minute und dauern selten länger als eine halbe Stunde. Wer eine Frage hat, schreibt oft eine kurze Nachricht im Team-Chat, statt ins Büro des Kollegen zu gehen. Die Mittagspause verbringen viele gemeinsam in der Kantine, und am Freitag gehen einige nach der Arbeit noch zusammen etwas trinken.
+
+Am schwierigsten war für Rania das Telefonieren. Die Kunden sprechen schnell, manchmal mit badischem Dialekt, und am Telefon kann man nicht von den Lippen lesen. Thomas gab ihr einen Tipp: Sie soll sich nicht schämen nachzufragen und am Ende des Gesprächs die wichtigsten Informationen noch einmal wiederholen. „Das machen die Deutschen auch", sagte er lachend.
+
+Am Freitagnachmittag hatte Rania ein kurzes Gespräch mit Frau Becker. Die Chefin war sehr zufrieden und fragte, ob Rania sich wohlfühle. Rania antwortete ehrlich, dass die Woche anstrengend, aber schön gewesen sei. Auf dem Heimweg rief sie ihre Mutter in Amman an und erzählte ihr alles – natürlich auf Arabisch.
+---
+Q mc | Welchen Beruf hat Rania? | Sie ist Solartechnikerin. ; *Sie ist Bürokauffrau. ; Sie ist Sprachlehrerin. | «arbeitet sie als Bürokauffrau in einer Firma für Solartechnik». | «arbeitet sie als Bürokauffrau».
+Q rf | Rania hat vorher noch nie in einem Büro gearbeitet. | f | اشتغلت 6 سنين في مكتب في الأردن. | She worked in an office in Jordan for six years.
+Q mc | Wer ist Thomas? | Ranias Chef ; *ein Kollege, der ihr hilft ; ein Kunde aus Freiburg | Pate = زميل مسؤول يساعدها. | A colleague who helps her as a mentor (Pate).
+Q mc | Was ist in der Firma anders als in Ranias altem Job? | Die Pausen sind länger. ; *Fast alle duzen sich, auch die Chefin. ; Besprechungen dauern sehr lange. | «Fast alle duzen sich, auch die Chefin». | «Fast alle duzen sich, auch die Chefin».
+Q rf | Bei Fragen gehen die Kollegen meistens direkt ins Büro des anderen. | f | بيكتبوا رسالة قصيرة في Team-Chat بدل ما يروحوا المكتب. | They usually write a short message in the team chat.
+Q mc | Warum ist das Telefonieren schwer für Rania? | Das Telefon funktioniert nicht gut. ; *Die Kunden sprechen schnell und manchmal Dialekt. ; Sie darf kein Deutsch sprechen. | «Die Kunden sprechen schnell, manchmal mit badischem Dialekt». | Customers speak fast and sometimes in dialect.
+Q mc | Was rät Thomas ihr? | Sie soll nur E-Mails schreiben. ; *Sie soll nachfragen und am Ende alles wiederholen. ; Sie soll einen Telefonkurs machen. | «nicht schämen nachzufragen … die wichtigsten Informationen noch einmal wiederholen». | Ask again and repeat the key information at the end.
+Q rf | Frau Becker ist mit Ranias erster Woche zufrieden. | r | «Die Chefin war sehr zufrieden». | «Die Chefin war sehr zufrieden».
+
+@text b2-puenktlich
+lv B2
+title Ist Pünktlichkeit typisch deutsch?
+ar هل الالتزام بالمواعيد صفة ألمانية؟
+en Is punctuality typically German?
+img b2-puenktlich.svg
+min 7
+---
+Wer nach Deutschland zieht, bekommt oft schon vor der Ankunft einen guten Rat: Sei pünktlich! Tatsächlich gilt Pünktlichkeit hierzulande als Zeichen von Respekt. Wer zu einem Vorstellungsgespräch zu spät kommt, hat häufig schon verloren, bevor er den ersten Satz gesagt hat. Und auch bei privaten Einladungen erwartet man, dass die Gäste ungefähr zur vereinbarten Zeit erscheinen – zehn Minuten später gelten als höflich, eine Stunde dagegen nicht.
+
+Doch das Bild vom überpünktlichen Deutschen hat Risse bekommen. Ausgerechnet die Deutsche Bahn, einst Symbol für Zuverlässigkeit, kämpft seit Jahren mit Verspätungen. Im Fernverkehr erreicht inzwischen nur noch ein Teil der Züge sein Ziel nach Fahrplan. Viele Pendlerinnen und Pendler planen deshalb automatisch einen Puffer ein, und Witze über die Bahn gehören längst zum Alltag.
+
+Kulturwissenschaftler weisen außerdem darauf hin, dass der Umgang mit Zeit nicht in erster Linie eine Frage der Nationalität ist. Entscheidend sei vielmehr, ob eine Gesellschaft Zeit eher als begrenzte Ressource betrachtet, die man planen und einteilen muss, oder eher als etwas Flexibles, bei dem Beziehungen wichtiger sind als der Terminkalender. In vielen Ländern des Nahen Ostens etwa ist es unhöflich, ein Gespräch abzubrechen, nur weil der nächste Termin wartet. In Deutschland dagegen gilt genau das als professionell.
+
+Für Zugewanderte kann dieser Unterschied zu Missverständnissen führen. Wer aus Höflichkeit länger bleibt, wirkt auf deutsche Kollegen möglicherweise unorganisiert. Umgekehrt empfinden manche Neuankömmlinge die deutsche Termintreue als kalt. Hilfreich ist es, die unausgesprochenen Regeln zu kennen: Beruflich und bei Behörden sollte man lieber fünf Minuten zu früh als zu spät sein. Ist eine Verspätung nicht zu vermeiden, ruft man vorher an und entschuldigt sich.
+
+Pünktlichkeit ist also weniger eine deutsche Charaktereigenschaft als eine gesellschaftliche Vereinbarung. Und wie jede Vereinbarung kann man sie lernen – auch wenn der Zug mal wieder zu spät kommt.
+---
+Q mc | Was gilt in Deutschland als Zeichen von Respekt? | lange Gespräche ; *Pünktlichkeit ; kleine Geschenke | «gilt Pünktlichkeit hierzulande als Zeichen von Respekt». | «gilt Pünktlichkeit hierzulande als Zeichen von Respekt».
+Q rf | Bei privaten Einladungen ist es unhöflich, zehn Minuten später zu kommen. | f | 10 دقايق تأخير في عزومة خاصة يعتبر ذوق، ساعة لأ. | Ten minutes late is polite at private invitations; an hour is not.
+Q mc | Was sagt der Text über die Deutsche Bahn? | Sie ist das pünktlichste Verkehrsmittel. ; *Sie hat seit Jahren Probleme mit Verspätungen. ; Sie fährt nur noch nach Fahrplan. | «kämpft seit Jahren mit Verspätungen». | «kämpft seit Jahren mit Verspätungen».
+Q mc | Wovon hängt der Umgang mit Zeit laut Kulturwissenschaftlern vor allem ab? | von der Nationalität ; vom Alter ; *davon, wie eine Gesellschaft Zeit betrachtet | Ressource begrenzte ولا حاجة مرنة – مش الجنسية. | Whether a society sees time as limited or flexible – not nationality.
+Q rf | In vielen Ländern des Nahen Ostens ist es unhöflich, ein Gespräch wegen eines Termins zu beenden. | r | «ist es unhöflich, ein Gespräch abzubrechen, nur weil der nächste Termin wartet». | It is impolite there to end a conversation because of the next appointment.
+Q mc | Was soll man tun, wenn man zu spät kommt? | Nichts sagen. ; *Vorher anrufen und sich entschuldigen. ; Den Termin absagen. | «ruft man vorher an und entschuldigt sich». | Call ahead and apologise.
+Q mc | Was ist die Hauptaussage des Textes? | Deutsche sind von Natur aus pünktlich. ; *Pünktlichkeit ist eine gesellschaftliche Regel, die man lernen kann. ; Pünktlichkeit ist heute in Deutschland unwichtig. | الخلاصة: Vereinbarung تقدر تتعلّمها. | The conclusion: it is a social agreement that can be learned.

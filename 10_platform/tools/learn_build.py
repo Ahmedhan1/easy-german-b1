@@ -2,7 +2,7 @@
 """Builds the static learning content of the student app (all texts written by hand, nothing generated):
 
   content/learn/reading.txt + content/learn/lex.tsv  ->  public/learn/reading.json
-  content/learn/*.json (exams, writing, fun)         ->  checked and copied to public/learn/
+  content/learn/*.json (exams, writing, fun, listening)         ->  checked and copied to public/learn/
 
   python3 tools/learn_build.py            build; stops if a word of a reading text has no dictionary entry
   python3 tools/learn_build.py --missing  only list the words that still need an entry in lex.tsv
@@ -75,7 +75,11 @@ def main():
     json.dump(out, open(os.path.join(OUT, "reading.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for t in texts: print(f'{t["lv"]} {t["id"]}: {t["words"]} words, {len(t["q"])} questions')
     print(len(out["lex"]), "dictionary entries,", len(out["forms"]), "forms")
-    for name in ("exams", "writing", "fun"):
+    L = json.load(open(os.path.join(SRC, "listening.json"), encoding="utf-8"))
+    for d in L["items"]:   # listening: every line by a known speaker, every question with one right answer among 3 options
+        assert all(w in d["who"] and t.strip() for w, t in d["lines"]), d["id"]
+        assert all(len(o) == 3 and 0 <= a < 3 for _, o, a, *_ in d["q"]), d["id"]
+    for name in ("exams", "writing", "fun", "listening"):
         f = os.path.join(SRC, name + ".json")
         if os.path.exists(f):
             d = json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")

@@ -123,6 +123,40 @@ SCENES = {
    '<rect x="400" y="120" width="150" height="135" fill="#E8D2B0"/><rect x="455" y="200" width="40" height="55" fill="#5A3A22"/><text x="475" y="150" font-family="Arial" font-size="13" font-weight="700" fill="#1F2B44" text-anchor="middle">Besichtigung</text>'
    + "".join(person(x, 195, shirt=c, skin=k, s=.55) for x, c, k in [(520, "#E2574C", "#F1C8A5"), (560, "#2F5BD3", "#B57A50"), (600, "#2F9E6A", "#E0B38F"), (640, "#7B4FA3", "#C98E63"), (680, "#F2B233", "#F1C8A5")]),
    sky=("#C9D6EA", "#EEF3FA"))),
+ "a1-geburtstag": ("Geburtstagsfeier: Tisch mit Kuchen und Kerzen, Gäste mit Blumen und Geschenk", svg("Geburtstag",
+   '<rect width="720" height="320" fill="#FFF4E6"/><rect y="250" width="720" height="70" fill="#E6C9A8"/>'
+   + "".join(f'<path d="M{40+i*70},30 l35,0 l-17,30z" fill="{c}"/>' for i, c in enumerate(["#E2574C", "#F2B233", "#2F5BD3", "#2F9E6A", "#7B4FA3", "#E2574C", "#F2B233", "#2F5BD3", "#2F9E6A", "#7B4FA3"])) +
+   '<path d="M40,30 Q360,50 700,30" stroke="#8B5E3C" stroke-width="2" fill="none"/>'
+   '<rect x="230" y="200" width="260" height="14" rx="4" fill="#8B5E3C"/><rect x="250" y="214" width="10" height="40" fill="#8B5E3C"/><rect x="460" y="214" width="10" height="40" fill="#8B5E3C"/>'
+   '<rect x="320" y="160" width="80" height="40" rx="6" fill="#F7D9E3"/><rect x="320" y="160" width="80" height="12" rx="6" fill="#fff"/>'
+   + "".join(f'<rect x="{330+i*12}" y="140" width="4" height="20" fill="#5B7BD5"/><ellipse cx="{332+i*12}" cy="136" rx="3" ry="6" fill="#F2B233"/>' for i in range(6)) +
+   person(150, 150, shirt="#E2574C", hijab="#2F5BD3", skin="#C98E63") + person(570, 150, shirt="#2F9E6A", skin="#F1C8A5", hair="#E0B060") + person(650, 160, shirt="#59647A", skin="#B57A50", s=.9) +
+   '<g transform="translate(520,175)"><path d="M0,0 l8,-30 M6,0 l12,-26 M12,0 l4,-32" stroke="#2F9E6A" stroke-width="3"/><circle cx="8" cy="-32" r="7" fill="#E2574C"/><circle cx="18" cy="-28" r="7" fill="#F2B233"/><circle cx="16" cy="-38" r="6" fill="#7B4FA3"/></g>'
+   '<rect x="600" y="210" width="34" height="30" fill="#2F5BD3"/><rect x="614" y="210" width="6" height="30" fill="#F2B233"/><rect x="600" y="222" width="34" height="6" fill="#F2B233"/>')),
+ "a2-zug": ("ICE am Bahnsteig, Anzeige mit Verspätung, Reisender mit Koffer", svg("Bahnhof",
+   '<rect width="720" height="320" fill="#E9EEF6"/><rect y="235" width="720" height="85" fill="#9AA5B8"/><rect y="230" width="720" height="8" fill="#F2F2F2"/>'
+   '<rect x="20" y="130" width="560" height="95" rx="40" fill="#F5F6F8" stroke="#C4CBD7" stroke-width="3"/><rect x="20" y="190" width="560" height="10" fill="#E2001A"/>'
+   + "".join(f'<rect x="{80+i*90}" y="148" width="60" height="30" rx="6" fill="#33415C"/>' for i in range(5)) +
+   '<rect x="440" y="30" width="250" height="80" rx="8" fill="#1F2B44"/><text x="460" y="60" font-family="Arial" font-size="16" fill="#fff">ICE 7:20 München</text><text x="460" y="90" font-family="Arial" font-size="15" fill="#F2B233">+10 Min. Verspätung</text>'
+   '<text x="60" y="60" font-family="Arial" font-size="40" font-weight="700" fill="#2F5BD3">Gleis 4</text>'
+   + person(640, 160, shirt="#2F9E6A", skin="#B57A50") +
+   '<rect x="670" y="205" width="30" height="40" rx="5" fill="#7B4FA3"/><rect x="682" y="196" width="6" height="10" fill="#59647A"/>')),
+ "b1-erstewoche": ("Büro: Schreibtische mit Laptops, Kollegin am Telefon, Kollege erklärt", svg("Im Büro",
+   '<rect width="720" height="320" fill="#F3F5F9"/><rect y="250" width="720" height="70" fill="#C7CED9"/>'
+   '<rect x="40" y="40" width="200" height="120" rx="6" fill="#BFE3FF" stroke="#fff" stroke-width="6"/><path d="M40,100 h200 M140,40 v120" stroke="#fff" stroke-width="4"/>'
+   '<rect x="430" y="50" width="250" height="90" rx="8" fill="#fff" stroke="#D5DBE7"/>' + "".join(f'<rect x="{450+i*55}" y="{120-h}" width="30" height="{h}" fill="{c}"/>' for i, (h, c) in enumerate([(30, "#5B7BD5"), (50, "#2F9E6A"), (40, "#F2B233"), (60, "#E2574C")])) +
+   "".join(f'<rect x="{x}" y="200" width="200" height="12" rx="3" fill="#8B5E3C"/><rect x="{x+10}" y="212" width="8" height="40" fill="#8B5E3C"/><rect x="{x+182}" y="212" width="8" height="40" fill="#8B5E3C"/><rect x="{x+60}" y="172" width="64" height="28" rx="3" fill="#2B3445"/><rect x="{x+56}" y="198" width="72" height="4" fill="#59647A"/>' for x in (80, 420)) +
+   person(170, 140, shirt="#7B4FA3", hijab="#1F4E79", skin="#C98E63") + person(300, 140, shirt="#2F5BD3", skin="#F1C8A5", hair="#8B5E3C") + person(520, 140, shirt="#E2574C", skin="#E0B38F", hair="#2B1B12") +
+   '<path d="M150,128 q-12,10 -4,26" stroke="#1F2B44" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   '<g transform="translate(330,70)"><rect width="120" height="44" rx="12" fill="#fff" stroke="#AEB8CC"/><path d="M20,44 l-8,14 l20,-14" fill="#fff" stroke="#AEB8CC"/><text x="60" y="28" font-family="Arial" font-size="16" fill="#1F2B44" text-anchor="middle">Willkommen!</text></g>')),
+ "b2-puenktlich": ("Große Bahnhofsuhr, Kalender und Menschen mit Blick auf die Uhr", svg("Pünktlichkeit",
+   '<rect width="720" height="320" fill="#EEF0F4"/><rect y="250" width="720" height="70" fill="#B8C1D1"/>'
+   '<rect x="355" y="150" width="10" height="100" fill="#59647A"/><circle cx="360" cy="110" r="78" fill="#fff" stroke="#1F2B44" stroke-width="10"/>'
+   + "".join(f'<rect x="357" y="40" width="6" height="16" fill="#1F2B44" transform="rotate({i*30} 360 110)"/>' for i in range(12)) +
+   '<rect x="357" y="62" width="6" height="50" fill="#1F2B44" transform="rotate(10 360 110)"/><rect x="358" y="78" width="4" height="34" fill="#1F2B44" transform="rotate(120 360 110)"/><circle cx="360" cy="110" r="7" fill="#E2001A"/><line x1="360" y1="110" x2="360" y2="50" stroke="#E2001A" stroke-width="3" transform="rotate(200 360 110)"/>'
+   '<rect x="40" y="50" width="150" height="130" rx="8" fill="#fff" stroke="#D5DBE7"/><rect x="40" y="50" width="150" height="30" rx="8" fill="#E2574C"/><text x="115" y="72" font-family="Arial" font-size="15" fill="#fff" text-anchor="middle">Termin</text><text x="115" y="140" font-family="Arial" font-size="40" font-weight="700" fill="#1F2B44" text-anchor="middle">9:00</text>'
+   + person(520, 160, shirt="#2F5BD3", skin="#B57A50") + person(610, 165, shirt="#F2B233", hijab="#2F9E6A", skin="#C98E63", s=.9) + person(230, 165, shirt="#59647A", skin="#F1C8A5", hair="#E0B060", s=.9) +
+   '<path d="M545,150 l18,-14" stroke="#1F2B44" stroke-width="5" stroke-linecap="round"/><rect x="560" y="128" width="10" height="10" rx="2" fill="#1F2B44"/>'))
 }
 
 os.makedirs(OUT, exist_ok=True)

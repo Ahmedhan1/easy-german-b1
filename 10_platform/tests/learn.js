@@ -1,7 +1,7 @@
 // Run from 10_platform: node tests/learn.js  (needs the site on :8788, see tests/README.md)
 // Learning area of the student app: learning path, reading (tap a word → dictionary sheet, listen, questions),
 // writing (phrases, word count, checklist, model answer, correction), exam training (parts, official links,
-// periodic test), videos with words and questions, dictation, vocabulary trainer, server sync (second device), the «today» card on the home page and the nav groups –
+// periodic test), videos with words and questions, playlists with a subtitle switch, listening dialogues, natural recorded voices, Anki export, dictation, vocabulary trainer, server sync (second device), the «today» card on the home page and the nav groups –
 // in AR/EN/DE, on a 360 px phone and on desktop, without JS errors or sideways scrolling.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -11,12 +11,21 @@ const R = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/reading.json'
 const F = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/fun.json', 'utf8'));
 const E = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/exams.json', 'utf8'));
 const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json', 'utf8'));
+const H = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/listening.json', 'utf8'));
+const VOICE = new Set(JSON.parse(fs.readFileSync(__dirname + '/../public/learn/voice.json', 'utf8')));
+// the player's own sentence split and file names (public/test/speak.js), run here without a browser
+const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.reject(0)); return w.DSpeak; })();
 (async () => {
   // content checks (no browser)
   const WORD = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g;
   const miss = R.texts.flatMap((t) => t.paras.join(' ').match(WORD).filter((w) => R.forms[w] == null && R.forms[w.toLowerCase()] == null));
   ok('every word of every reading text has a dictionary entry', !miss.length, miss.slice(0, 5).join(', '));
-  ok('3 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 3));
+  ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
+  ok('listening: 3 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 3) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
+  ok('playlists: at least 4 per level, each a playlist or a video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 4) && F.playlists.every((x) => /^PL[\w-]{14,40}$/.test(x.pl || '') || /^[\w-]{11}$/.test(x.yt || '')));
+  { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('m', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key(w === 'A' ? 'f' : 'm', y))))];
+    const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + '/../public/voice/' + k + '.mp3'));
+    ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
   ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
@@ -41,7 +50,7 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path has 10 steps', (await p.$$('.lw')).length === 10);
+    ok(lg + ': learning path has 11 steps', (await p.$$('.lw')).length === 11);
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
     // reading
     await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
@@ -52,6 +61,10 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     ok(lg + ': tapping a word shows the dictionary sheet', sh.length > 10 && (lg !== 'ar' || /[؀-ۿ]/.test(sh)), sh.replace(/\n/g, ' ').slice(0, 60));
     await p.click('#wsV'); if (!/★/.test(await p.$eval('#wsV', (e) => e.textContent))) await p.click('#wsV'); ok(lg + ': word saved (toggle)', /★/.test(await p.$eval('#wsV', (e) => e.textContent)));
     await p.click('#wsX');
+    { const got = []; const on = (r) => { if (/\/voice\/[fm][0-9a-f]{8}\.mp3/.test(r.url())) got.push(r.status()); }; p.on('response', on);
+      await p.click('#rdPlay'); await p.waitForTimeout(1500);
+      ok(lg + ': listen: the text plays a natural recording, the sentence is marked', got.some((x) => x === 200 || x === 206) && !!(await p.$('.rd .sn.cur')), got.join(','));
+      await p.click('#rdStop'); p.off('response', on); ok(lg + ': listen: stop clears the mark', !(await p.$('.rd .sn.cur'))); }
     const qs = await p.$$('.qz'); for (const q of qs) { const o = await q.$$('.o'); await o[0].click(); }
     await p.click('[data-qcheck]'); await p.waitForTimeout(200);
     ok(lg + ': reading questions are checked', /\d/.test(await p.$eval('.qres', (e) => e.textContent)) && (await p.$$('.qz .o.ok')).length === qs.length);
@@ -127,6 +140,30 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     ok(lg + ': video has key words and questions', (await p.$$('table.tb tr')).length >= 3 && (await p.$$('.qz')).length >= 1);
     { const before = await p.$eval('[data-svw]', (e) => e.textContent); await p.click('[data-svw]'); ok(lg + ': video word can be saved to my words', before !== (await p.$eval('[data-svw]', (e) => e.textContent))); }
     ok(lg + ': video page fits the screen', (await over()) <= 1);
+    // playlists with a subtitle switch
+    ok(lg + ': video subtitle switch (German / Arabic / English / off)', (await p.$$('[data-cc]')).length === 4);
+    await p.click('#nav button[data-v=fun]'); await p.waitForSelector('.tcard.pl');
+    ok(lg + ': playlists listed under the episodes', (await p.$$('.tcard.pl')).length >= 16 && !!(await p.$('#plH')));
+    await p.click('.tcard.pl'); await p.waitForSelector('iframe.ytbox');
+    ok(lg + ': a playlist plays inside the platform', /youtube-nocookie\.com\/embed\/(videoseries\?list=PL|[\w-]{11}\?)/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    await p.click('[data-cc=ar]'); ok(lg + ': subtitles switched to Arabic', /cc_lang_pref=ar/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    await p.click('#plOk'); ok(lg + ': playlist marked as watched', /soft/.test(await p.$eval('#plOk', (e) => e.className)));
+    ok(lg + ': playlist page fits the screen', (await over()) <= 1);
+    // listening: a dialogue with two recorded voices, transcript, words, questions
+    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    await p.click('.lw [data-lgo*="hear"]'); await p.waitForSelector('#hP');
+    await p.click('#hT'); ok(lg + ': listening: transcript shown on request', await p.$eval('#hTx', (e) => e.style.display === 'block'));
+    { const got = []; const on = (r) => { if (/\/voice\/f[0-9a-f]{8}\.mp3/.test(r.url())) got.push(r.status()); }; p.on('response', on);
+      await p.click('#hP'); await p.waitForTimeout(1500); p.off('response', on);
+      ok(lg + ': listening: the dialogue plays (woman’s voice), the line is marked', got.length > 0 && !!(await p.$('#hTx .sn.cur')), got.join(',')); await p.click('#hX'); }
+    await p.click('[data-saveall]'); ok(lg + ': listening: all words saved at once', /\d/.test(await p.$eval('#saR', (e) => e.textContent)));
+    { const hq = await p.$$('.qz'); for (const q of hq) await (await q.$$('.o'))[0].click(); await p.click('[data-qcheck]'); await p.waitForTimeout(200);
+      ok(lg + ': listening questions are scored', hq.length >= 3 && /\d/.test(await p.$eval('.qres', (e) => e.textContent))); }
+    ok(lg + ': listening page fits the screen', (await over()) <= 1);
+    // my words: export for Anki
+    await p.click('#nav button[data-v=words]'); await p.waitForSelector('#wAnki');
+    { const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#wAnki')]); const txt = fs.readFileSync(await dl.path(), 'utf8');
+      ok(lg + ': Anki export: a tab-separated file with Anki\'s import header and the saved words', /^#separator:tab\n/.test(txt) && txt.trim().split('\n').filter((x) => !x.startsWith('#')).length >= 5 && txt.includes('\t'), dl.suggestedFilename()); }
     // progress shows on the path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
     ok(lg + ': learning path counts what is done', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)));
