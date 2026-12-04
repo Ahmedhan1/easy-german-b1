@@ -66,7 +66,7 @@ for n in (2, 21):
     tim = os.path.join(SCALE, "timing", f"band{n}.json")
     if os.path.exists(tim): shutil.copy(tim, os.path.join(WORK, "dist", f"band{n}", "timing.json"))
     print("band", n, "ok", flush=True)
-for f in ("reader.js", "reader.css"):
+for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css"):
     write(os.path.join(WORK, "dist"), "/_dabei/" + f, open(os.path.join(SCALE, "reader", f), "rb").read())
 shutil.copy(os.path.join(SCALE, "_headers"), os.path.join(WORK, "dist", "_headers"))
 # dabei:* keys exactly as build_i18n.py builds them (it also checks every overlay file)
@@ -80,6 +80,27 @@ for f in sorted(os.listdir(out)):
     m = re.fullmatch(r"dabei_band(\d+)", stem)
     key = f"dabei:/band{m.group(1)}" if m else "dabei:" + stem[len("dabei_"):].replace("_", ":")
     bulk.append({"key": key, "value": open(os.path.join(out, f), encoding="utf-8").read()})
+# the Kursbuch of band 2 (licensed course book pages, tests/kursbuch.js): its unit list and the page images it uses,
+# copied from the live KV (dabei:kb* keys written by 05_digital/scale/kursbuch/build_kursbuch.py --upload)
+kb = get("dabei:kb:/band2")
+if kb:
+    import base64
+    bulk.append({"key": "dabei:kb:/band2", "value": kb.decode("utf-8")})
+    for book in sorted({u["book"] for u in json.loads(kb)["units"]}):
+        ix = get(f"dabei:kbimg:{book}:index")
+        bulk.append({"key": f"dabei:kbimg:{book}:index", "value": ix.decode()})
+        v = json.loads(ix)["__v"]
+        for c in sorted({e[0] for k, e in json.loads(ix).items() if k != "__v"}):
+            bulk.append({"key": f"dabei:kbimg:{book}:{v}:{c}", "value": base64.b64encode(get(f"dabei:kbimg:{book}:{v}:{c}")).decode(), "base64": True})
+    tracks = set()     # the publisher's recordings used in band 2 (dabei:kbaud:<BOOK>:<track>, MP3)
+    for u in json.loads(kb)["units"]:
+        tracks |= {(u["book"], a["tr"]) for a in u.get("aud", [])}
+        tracks |= {(u["book"], e["aud"]) for pg in u["pages"] for e in pg["els"] if e.get("aud")}
+    for book, tr in sorted(tracks):
+        d = get(f"dabei:kbaud:{book}:{tr}")
+        if d: bulk.append({"key": f"dabei:kbaud:{book}:{tr}", "value": base64.b64encode(d).decode(), "base64": True})
+    print("kursbuch band 2 ok", flush=True)
+else: print("no Kursbuch in the live KV yet – tests/kursbuch.js will fail", flush=True)
 json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
 # a local test licence for books 1–5 (tests/bookvideos.js), only in the LOCAL licence store
 json.dump([{"key": "lic:TEST-READ-ERAA-BCDE", "value": json.dumps({"key": "TEST-READ-ERAA-BCDE", "name": "dabei: local test", "email": "", "note": "dabei: local test licence",

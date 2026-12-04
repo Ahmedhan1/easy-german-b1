@@ -79,3 +79,9 @@ Open: page budget (see owner question) before books.json is final.
 - Photos: 170 culture photos (Pixabay, reviewed); cards without a suitable photo stay text-only. Frames reviewed, rejects logged in ad_check.tsv.
 - Delivery assembled in 06_exports/DELIVERY (1.6 GB). B1 Worker prepared locally in 05_digital/server (NOT deployed; needs owner approval).
 - Open: Worker deploy (approval), iDrive e2 upload (credentials), domain (last).
+
+## 2026-12-04 – Learning area and project close-out
+- Student app learning area: learning path (10 steps), 12 reading texts with tap-word dictionary (936 entries), dictation, speaking practice, My words (Leitner review), 16 exam-style writing tasks with self-check and send-to-trainer, Goethe/telc exam training with 12 periodic tests, 19 embedded videos, streak and daily goal.
+- Progress on the server (`/api/me/learn`, table `learn_progress`), summary in the admin/trainer student list; Back button inside the app.
+- Kursbuch B1-2 (bands 25–27) live; books reader: review button always gets its handler.
+- Full check green, deployed with «Check and deploy»; PRs merged into main. Status and handover: `08_documentation/PROJECT_STATUS_AR.md`.
