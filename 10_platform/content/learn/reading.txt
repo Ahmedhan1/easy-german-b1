@@ -1,0 +1,219 @@
+# Long reading texts per level (written by us). Built by tools/learn_build.py into public/learn/reading.json.
+# @text <id> · lv · title · ar · en · img · min (minutes) · then the text (blank line = new paragraph) between --- lines,
+# then the questions:  Q mc | question | option ; *right option ; option | Arabic explanation | English explanation
+#                      Q rf | statement | r or f | Arabic explanation | English explanation
+# Every word must be in lex.tsv (the build stops and lists the missing ones).
+
+@text a1-kairo
+lv A1
+title Ein Tag in Kairo
+ar يوم في القاهرة
+en A day in Cairo
+img a1-kairo.svg
+min 4
+---
+Das ist Lina. Lina ist 23 Jahre alt und wohnt in Kairo. Sie wohnt mit ihrer Familie in einer Wohnung in Nasr City. Lina hat einen Bruder und eine Schwester. Ihr Bruder heißt Omar, ihre Schwester heißt Salma.
+
+Lina steht jeden Tag um sieben Uhr auf. Sie trinkt einen Tee und isst ein Brot mit Käse. Um acht Uhr fährt sie mit der Metro zur Arbeit. Sie arbeitet in einem Büro. Die Arbeit ist interessant, aber der Weg ist lang.
+
+Am Abend lernt Lina Deutsch. Sie hat einen Deutschkurs online, dreimal pro Woche. Der Kurs beginnt um sieben Uhr und dauert zwei Stunden. Deutsch ist nicht leicht, aber Lina lernt gern. Sie möchte im Sommer nach Deutschland fahren.
+
+Am Wochenende hat Lina frei. Am Freitag besucht sie ihre Oma. Am Samstag geht sie mit Freundinnen ins Café oder in den Park. Dort sprechen sie viel und lachen. Am Abend schaut Lina einen Film auf Deutsch. Sie versteht noch nicht alles, aber jeden Tag ein bisschen mehr.
+---
+Q mc | Wo wohnt Lina? | in Alexandria ; *in Kairo ; in Deutschland | في أول فقرة: «wohnt in Kairo». | First paragraph: «wohnt in Kairo».
+Q mc | Wie fährt Lina zur Arbeit? | mit dem Bus ; mit dem Auto ; *mit der Metro | «fährt sie mit der Metro zur Arbeit». | «fährt sie mit der Metro zur Arbeit».
+Q rf | Der Deutschkurs ist jeden Tag. | f | الكورس تلات مرات في الأسبوع (dreimal pro Woche). | The course is three times a week (dreimal pro Woche).
+Q mc | Wie lange dauert der Kurs? | eine Stunde ; *zwei Stunden ; drei Stunden | «dauert zwei Stunden». | «dauert zwei Stunden».
+Q rf | Am Freitag besucht Lina ihre Oma. | r | «Am Freitag besucht sie ihre Oma». | «Am Freitag besucht sie ihre Oma».
+Q mc | Was möchte Lina im Sommer machen? | einen Kurs beginnen ; *nach Deutschland fahren ; eine Wohnung suchen | «Sie möchte im Sommer nach Deutschland fahren». | «Sie möchte im Sommer nach Deutschland fahren».
+
+@text a1-wohnung
+lv A1
+title Karims Zimmer in Leipzig
+ar أوضة كريم في لايبزيج
+en Karim's room in Leipzig
+img a1-wohnung.svg
+min 4
+---
+Karim kommt aus Mansura in Ägypten. Er ist 24 und macht jetzt eine Ausbildung in Leipzig. Er wohnt in einer Wohngemeinschaft, das heißt, er wohnt mit zwei Leuten zusammen: mit Jonas aus Dresden und mit Maria aus Spanien.
+
+Die Wohnung ist im dritten Stock. Sie hat drei Zimmer, eine Küche und ein Bad. Karims Zimmer ist klein, aber hell. Es hat ein großes Fenster. Im Zimmer stehen ein Bett, ein Tisch, ein Stuhl und ein Schrank. Auf dem Tisch liegen seine Bücher und sein Laptop.
+
+Die Küche ist groß. Dort kochen und essen die drei oft zusammen. Karim kocht gern ägyptisch, zum Beispiel Koshari. Jonas mag das sehr. Maria macht oft Pasta oder Salat.
+
+Die Miete kostet 380 Euro im Monat. Das ist nicht billig, aber auch nicht teuer für Leipzig. Die Wohnung ist nah am Bahnhof. Karim braucht nur zehn Minuten zur Arbeit. Er sagt: „Ich bin froh. Meine Mitbewohner sind sehr nett, und ich spreche jeden Tag Deutsch."
+---
+Q mc | Woher kommt Karim? | aus Kairo ; *aus Mansura ; aus Dresden | «Karim kommt aus Mansura in Ägypten». | «Karim kommt aus Mansura in Ägypten».
+Q mc | Was ist eine Wohngemeinschaft? | eine Schule ; *Leute wohnen zusammen in einer Wohnung ; ein Hotel | النص بيشرحها: «das heißt, er wohnt mit zwei Leuten zusammen». | The text explains it: «das heißt, er wohnt mit zwei Leuten zusammen».
+Q rf | Karims Zimmer ist groß und dunkel. | f | الأوضة صغيرة بس منورة (klein, aber hell). | The room is small but bright (klein, aber hell).
+Q mc | Was kocht Karim gern? | Pasta ; Salat ; *Koshari | «Karim kocht gern ägyptisch, zum Beispiel Koshari». | «Karim kocht gern ägyptisch, zum Beispiel Koshari».
+Q mc | Wie viel kostet die Miete? | 280 Euro ; *380 Euro ; 830 Euro | «Die Miete kostet 380 Euro im Monat». | «Die Miete kostet 380 Euro im Monat».
+Q rf | Karim braucht eine Stunde zur Arbeit. | f | بياخد عشر دقايق بس (nur zehn Minuten). | He needs only ten minutes (nur zehn Minuten).
+
+@text a2-ausbildung
+lv A2
+title Der erste Tag in der Ausbildung
+ar أول يوم في الـ Ausbildung
+en The first day of the apprenticeship
+img a2-ausbildung.svg
+min 6
+---
+Montag, 1. September, 7:15 Uhr. Youssef steht vor einem großen, grauen Gebäude in Stuttgart. Hier beginnt heute seine Ausbildung als Kfz-Mechatroniker. Er ist ein bisschen nervös. Vor zwei Monaten ist er aus Alexandria nach Deutschland gekommen. Vorher hat er ein Jahr lang Deutsch gelernt und die B1-Prüfung gemacht.
+
+Am Eingang wartet schon eine Frau. „Guten Morgen! Sind Sie Herr Hassan? Ich bin Frau Keller, Ihre Ausbilderin. Herzlich willkommen!" Sie gibt ihm die Hand und zeigt ihm zuerst die Werkstatt. Dort arbeiten zwölf Mechatroniker und vier Azubis. Es ist laut, und überall stehen Autos.
+
+Danach bekommt Youssef seine Arbeitskleidung: eine blaue Hose, eine Jacke und Sicherheitsschuhe. „Die Schuhe müssen Sie in der Werkstatt immer tragen", erklärt Frau Keller. Dann lernt er seinen Kollegen Ben kennen. Ben ist im zweiten Ausbildungsjahr und soll Youssef in den ersten Wochen helfen.
+
+Um zwölf Uhr gehen alle zusammen in die Kantine. Youssef fragt, ob es Gerichte ohne Schweinefleisch gibt. „Klar", sagt Ben, „jeden Tag gibt es auch ein vegetarisches Essen." Beim Essen erzählt Ben von der Berufsschule: Zwei Tage pro Woche sind die Azubis in der Schule, drei Tage im Betrieb.
+
+Am Nachmittag darf Youssef schon mitarbeiten. Zusammen mit Ben wechselt er die Reifen an einem Auto. Manche Wörter versteht er nicht, zum Beispiel „Drehmomentschlüssel". Er schreibt sie in sein Heft. Am Abend ist er müde, aber glücklich. Er ruft seine Mutter an und sagt: „Mama, der erste Tag war super!"
+---
+Q mc | Was lernt Youssef in der Ausbildung? | Koch ; *Kfz-Mechatroniker ; Pflegefachmann | «beginnt heute seine Ausbildung als Kfz-Mechatroniker». | «beginnt heute seine Ausbildung als Kfz-Mechatroniker».
+Q rf | Youssef ist vor zwei Jahren nach Deutschland gekommen. | f | جه من شهرين (vor zwei Monaten)، مش سنتين. | He came two months ago (vor zwei Monaten), not two years.
+Q mc | Wer ist Frau Keller? | eine Kollegin aus der Kantine ; *seine Ausbilderin ; seine Lehrerin in der Berufsschule | «Ich bin Frau Keller, Ihre Ausbilderin». | «Ich bin Frau Keller, Ihre Ausbilderin».
+Q mc | Was muss Youssef in der Werkstatt immer tragen? | eine Mütze ; *Sicherheitsschuhe ; eine Brille | «Die Schuhe müssen Sie in der Werkstatt immer tragen». | «Die Schuhe müssen Sie in der Werkstatt immer tragen».
+Q mc | Wie viele Tage pro Woche sind die Azubis in der Berufsschule? | einen Tag ; *zwei Tage ; drei Tage | «Zwei Tage pro Woche sind die Azubis in der Schule, drei Tage im Betrieb». | «Zwei Tage pro Woche … in der Schule, drei Tage im Betrieb».
+Q rf | Youssef schreibt neue Wörter in sein Heft. | r | «Er schreibt sie in sein Heft». | «Er schreibt sie in sein Heft».
+Q mc | Wie war der erste Tag für Youssef? | langweilig ; schwer und schlecht ; *anstrengend, aber schön | كان تعبان بس مبسوط: «müde, aber glücklich … super». | Tired but happy: «müde, aber glücklich … super».
+
+@text a2-hamburg
+lv A2
+title Ein Wochenende in Hamburg
+ar ويك إند في هامبورج
+en A weekend in Hamburg
+img a2-hamburg.svg
+min 6
+---
+Liebe Nour,
+
+viele Grüße aus Hamburg! Ich bin seit Freitag hier, zusammen mit meiner Freundin Sara aus dem Deutschkurs. Wir sind mit dem Zug von Berlin gekommen. Die Fahrt hat nur zwei Stunden gedauert, und wir haben ein günstiges Ticket für 25 Euro gefunden.
+
+Am Freitagabend sind wir an der Elbe spazieren gegangen. Der Hafen ist riesig! Überall sind Schiffe, Kräne und Container. Am Abend haben wir in einem kleinen Restaurant Fisch gegessen. Die Hamburger essen gern Fischbrötchen, das ist typisch hier. Ich habe auch eins probiert. Es war lecker, aber für mich ein bisschen zu sauer.
+
+Am Samstag hat es leider viel geregnet. Die Leute hier sagen: „Es gibt kein schlechtes Wetter, nur falsche Kleidung." Wir hatten zum Glück Regenjacken dabei. Wir haben die Elbphilharmonie besucht. Das ist ein modernes Konzerthaus direkt am Wasser. Von oben hat man einen tollen Blick über die ganze Stadt. Danach waren wir in der Speicherstadt. Die alten Häuser aus rotem Stein haben mir sehr gut gefallen.
+
+Heute ist Sonntag und die Sonne scheint. Wir machen gleich noch eine Hafenrundfahrt mit dem Boot. Am Abend fahren wir zurück nach Berlin. Ich habe viele Fotos gemacht und schicke dir bald welche.
+
+Hamburg ist wirklich schön. Wenn du nach Deutschland kommst, müssen wir zusammen hierherfahren!
+
+Liebe Grüße
+deine Hana
+---
+Q mc | Wie sind Hana und Sara nach Hamburg gefahren? | mit dem Auto ; *mit dem Zug ; mit dem Bus | «Wir sind mit dem Zug von Berlin gekommen». | «Wir sind mit dem Zug von Berlin gekommen».
+Q rf | Das Fischbrötchen hat Hana gar nicht geschmeckt. | f | كان لذيذ بس حمضان شوية (lecker, aber … zu sauer). | It was tasty but a bit too sour (lecker, aber … zu sauer).
+Q mc | Wie war das Wetter am Samstag? | *Es hat viel geregnet. ; Die Sonne hat geschienen. ; Es hat geschneit. | «Am Samstag hat es leider viel geregnet». | «Am Samstag hat es leider viel geregnet».
+Q mc | Was ist die Elbphilharmonie? | ein altes Haus aus rotem Stein ; *ein modernes Konzerthaus ; ein Schiff | «Das ist ein modernes Konzerthaus direkt am Wasser». | «Das ist ein modernes Konzerthaus direkt am Wasser».
+Q rf | Am Sonntag machen die beiden eine Hafenrundfahrt. | r | «Wir machen gleich noch eine Hafenrundfahrt mit dem Boot». | «Wir machen gleich noch eine Hafenrundfahrt mit dem Boot».
+Q mc | Was bedeutet: „Es gibt kein schlechtes Wetter, nur falsche Kleidung"? | Man soll bei Regen zu Hause bleiben. ; *Mit der richtigen Kleidung ist jedes Wetter okay. ; In Hamburg ist das Wetter immer schlecht. | المعنى: لو لابس صح، أي جو يعدي. | Meaning: with the right clothes, any weather is fine.
+
+@text b1-pflege
+lv B1
+title „Ich wollte immer Menschen helfen" – Mona arbeitet in der Pflege
+ar «كنت دايمًا عايزة أساعد الناس» – منى بتشتغل في التمريض
+en "I always wanted to help people" – Mona works in nursing
+img b1-pflege.svg
+min 8
+---
+Mona Saleh ist 29 Jahre alt und kommt aus Assiut. In Ägypten hat sie Krankenpflege studiert und fünf Jahre in einem Krankenhaus gearbeitet. Seit drei Jahren lebt sie in Köln und arbeitet als Pflegefachfrau auf einer Station für innere Medizin. Wir haben mit ihr über ihren Weg nach Deutschland gesprochen.
+
+Frau Saleh, warum wollten Sie in Deutschland arbeiten?
+„Ich wollte immer Menschen helfen, das ist für mich der wichtigste Grund für diesen Beruf. Aber in Ägypten waren die Arbeitsbedingungen schwierig: lange Schichten, wenig Geld. Eine Kollegin hat mir von einem Programm erzählt, das Pflegekräfte nach Deutschland vermittelt. Da habe ich gedacht: Warum nicht?"
+
+Wie haben Sie Deutsch gelernt?
+„Am Anfang konnte ich kein einziges Wort. Ich habe in Kairo einen Intensivkurs besucht, jeden Tag vier Stunden, und nach etwa zehn Monaten hatte ich das B1-Zertifikat. Für die Anerkennung brauchte ich später noch B2. Das Schwierigste war für mich das Hören, weil die Leute hier schnell sprechen und viele Dialekte haben."
+
+Wie war der Anfang in Köln?
+„Ehrlich gesagt nicht leicht. Mein Abschluss musste erst anerkannt werden. Deshalb habe ich zuerst ein Jahr als Pflegehelferin gearbeitet und gleichzeitig einen Anpassungslehrgang gemacht. Ich hatte oft Heimweh, besonders im ersten Winter, als es schon um vier Uhr dunkel wurde. Aber meine Kolleginnen haben mir sehr geholfen."
+
+Was ist anders als in Ägypten?
+„In Deutschland machen Pflegekräfte vieles selbstständig, und man dokumentiert alles sehr genau. Außerdem helfen die Familien weniger bei der Pflege im Krankenhaus als bei uns. Dafür gibt es klare Regeln für Pausen und Arbeitszeiten, das finde ich gut."
+
+Was empfehlen Sie Menschen, die auch in der Pflege in Deutschland arbeiten möchten?
+„Lernt die Sprache gründlich, nicht nur für die Prüfung. Im Beruf muss man mit Patienten, Ärzten und Angehörigen sprechen, oft am Telefon. Und informiert euch nur bei offiziellen Stellen, nicht bei Leuten, die viel Geld für ein Visum verlangen. Wenn man geduldig ist, kann man es schaffen."
+---
+Q mc | Wo arbeitet Mona heute? | in einem Krankenhaus in Assiut ; *auf einer Station in Köln ; in einem Altenheim in Kairo | «Seit drei Jahren lebt sie in Köln und arbeitet als Pflegefachfrau auf einer Station». | «… lebt sie in Köln und arbeitet … auf einer Station».
+Q mc | Warum wollte Mona in Deutschland arbeiten? | Sie wollte Deutsch studieren. ; *Die Arbeitsbedingungen in Ägypten waren schwierig. ; Ihre Familie wohnt in Köln. | «… waren die Arbeitsbedingungen schwierig: lange Schichten, wenig Geld». | «… waren die Arbeitsbedingungen schwierig: lange Schichten, wenig Geld».
+Q rf | Mona hatte nach etwa zehn Monaten das B1-Zertifikat. | r | «nach etwa zehn Monaten hatte ich das B1-Zertifikat». | «nach etwa zehn Monaten hatte ich das B1-Zertifikat».
+Q mc | Was war für Mona beim Deutschlernen am schwierigsten? | das Schreiben ; die Grammatik ; *das Hören | «Das Schwierigste war für mich das Hören». | «Das Schwierigste war für mich das Hören».
+Q mc | Warum hat Mona zuerst als Pflegehelferin gearbeitet? | Sie wollte zuerst die Stadt kennenlernen. ; *Ihr Abschluss war noch nicht anerkannt. ; Es gab keine Stelle als Pflegefachfrau. | «Mein Abschluss musste erst anerkannt werden. Deshalb …». | «Mein Abschluss musste erst anerkannt werden. Deshalb …».
+Q rf | In deutschen Krankenhäusern helfen die Familien mehr bei der Pflege als in Ägypten. | f | العكس: العيلة بتساعد أقل (weniger). | The opposite: families help less (weniger).
+Q mc | Was rät Mona am Ende? | Man soll schnell ein Visum kaufen. ; *Man soll sich nur bei offiziellen Stellen informieren. ; Man soll nur für die Prüfung lernen. | «informiert euch nur bei offiziellen Stellen». | «informiert euch nur bei offiziellen Stellen».
+Q mc | Was bedeutet „Heimweh"? | Schmerzen im Kopf ; *Man vermisst die Heimat und die Familie. ; Man hat keine Wohnung. | Heimweh = الحنين للبلد والأهل. | Heimweh = missing home and family.
+
+@text b1-muell
+lv B1
+title Gelb, blau, braun, schwarz – wie man in Deutschland Müll trennt
+ar أصفر، أزرق، بني، أسود – إزاي الألمان بيفصلوا الزبالة
+en Yellow, blue, brown, black – how waste is sorted in Germany
+img b1-muell.svg
+min 7
+---
+Wer nach Deutschland zieht, wundert sich oft: In der Küche stehen nicht ein, sondern drei oder vier Mülleimer. Und vor dem Haus warten Tonnen in verschiedenen Farben. Mülltrennung ist in Deutschland ein wichtiges Thema, und viele Nachbarn achten genau darauf, ob alle mitmachen.
+
+Das System ist eigentlich logisch, auch wenn es von Stadt zu Stadt kleine Unterschiede gibt. In die blaue Tonne kommt Papier: Zeitungen, Kartons und alte Hefte. In die gelbe Tonne oder den gelben Sack gehören Verpackungen aus Plastik und Metall, zum Beispiel Joghurtbecher, Konservendosen oder Folie. Die braune Tonne ist für Bioabfall, also Reste von Obst und Gemüse, Kaffeesatz oder Teebeutel. Alles, was man nicht recyceln kann, kommt in die schwarze oder graue Tonne, den Restmüll.
+
+Glas wirft man nicht in eine Tonne am Haus, sondern bringt es zu einem Glascontainer an der Straße. Dabei muss man auf die Farbe achten: Weißglas, Grünglas und Braunglas werden getrennt. Wichtig ist auch die Uhrzeit: Weil das Einwerfen laut ist, darf man Flaschen meistens nur werktags zwischen sieben und zwanzig Uhr einwerfen.
+
+Viele Flaschen muss man gar nicht wegwerfen. Auf Plastikflaschen und Dosen bezahlt man beim Kaufen Pfand, oft 25 Cent. Wenn man die leeren Flaschen in den Supermarkt zurückbringt, bekommt man das Geld wieder. Dafür gibt es dort Automaten, die einen Bon drucken.
+
+Warum machen die Deutschen das alles? Durch das Trennen kann man Rohstoffe wiederverwenden und Energie sparen. Außerdem kostet Restmüll mehr Geld als Papier oder Verpackungen, deshalb lohnt sich die Mülltrennung auch für die Mieter. Wer neu ist, sollte am besten die Nachbarn fragen oder den Abfallkalender der Stadt lesen. Dort steht genau, an welchem Tag welche Tonne geleert wird.
+---
+Q mc | Was kommt in die blaue Tonne? | Glas ; *Papier ; Bioabfall | «In die blaue Tonne kommt Papier». | «In die blaue Tonne kommt Papier».
+Q mc | Wohin gehört ein leerer Joghurtbecher? | in die braune Tonne ; *in die gelbe Tonne ; zum Glascontainer | «gelbe Tonne … Verpackungen aus Plastik … Joghurtbecher». | «gelbe Tonne … Verpackungen aus Plastik … Joghurtbecher».
+Q rf | Teebeutel kommen in den Restmüll. | f | أكياس الشاي بتروح الصندوق البني (Bioabfall). | Tea bags go in the brown bin (Bioabfall).
+Q mc | Warum darf man Glas nicht am Abend spät einwerfen? | Die Container sind dann voll. ; *Das Einwerfen ist laut. ; Dann kommt die Müllabfuhr. | «Weil das Einwerfen laut ist …». | «Weil das Einwerfen laut ist …».
+Q mc | Was ist Pfand? | ein Rabatt im Supermarkt ; *Geld, das man für leere Flaschen zurückbekommt ; eine Strafe für falschen Müll | بتدفعه وانت بتشتري وبترجّعه لما ترجّع الزجاجة. | You pay it when buying and get it back when returning the bottle.
+Q rf | Restmüll ist teurer als Papier oder Verpackungen. | r | «Außerdem kostet Restmüll mehr Geld …». | «Außerdem kostet Restmüll mehr Geld …».
+Q mc | Wo findet man, wann welche Tonne geleert wird? | im Supermarkt ; *im Abfallkalender der Stadt ; auf der Flasche | «… den Abfallkalender der Stadt lesen. Dort steht genau …». | «… den Abfallkalender der Stadt lesen. Dort steht genau …».
+
+@text b2-homeoffice
+lv B2
+title Homeoffice – Freiheit oder Falle?
+ar الشغل من البيت – حرية ولا فخ؟
+en Working from home – freedom or trap?
+img b2-homeoffice.svg
+min 9
+---
+Seit einigen Jahren arbeiten in Deutschland deutlich mehr Menschen ganz oder teilweise von zu Hause aus. Was früher als Ausnahme galt, ist in vielen Büros zur Normalität geworden. Doch während die einen das Homeoffice als Gewinn an Freiheit feiern, warnen andere vor Einsamkeit und der Auflösung der Grenze zwischen Arbeit und Privatleben.
+
+Die Vorteile liegen auf der Hand. Wer nicht pendeln muss, spart Zeit, Geld und Nerven. Gerade in Großstädten, in denen der Weg zur Arbeit oft eine Stunde oder länger dauert, gewinnen Beschäftigte so wertvolle Freizeit. Eltern können Beruf und Familie leichter vereinbaren, und viele berichten, dass sie zu Hause konzentrierter arbeiten, weil sie seltener von Kollegen unterbrochen werden. Auch Unternehmen profitieren: Sie benötigen weniger Bürofläche und können Fachkräfte einstellen, die weit entfernt wohnen.
+
+Allerdings hat die Medaille eine Kehrseite. Psychologen weisen darauf hin, dass der informelle Austausch in der Kaffeeküche nicht nur Zeitverschwendung ist, sondern für Kreativität und Zusammenhalt eine wichtige Rolle spielt. Wer ausschließlich zu Hause arbeitet, fühlt sich nicht selten isoliert. Hinzu kommt, dass viele Beschäftigte abends noch schnell ihre E-Mails beantworten und dadurch nie richtig abschalten. Nicht zuletzt fehlt in vielen Wohnungen ein ruhiger Arbeitsplatz; wer am Küchentisch sitzt, klagt häufig über Rückenschmerzen.
+
+Für Berufseinsteiger stellt sich das Problem noch einmal anders dar. Sie lernen viel, indem sie erfahrene Kolleginnen und Kollegen beobachten und spontan Fragen stellen können. Fehlt dieser direkte Kontakt, dauert die Einarbeitung länger, und es fällt schwerer, sich im Unternehmen ein Netzwerk aufzubauen. Das gilt besonders für Menschen, die neu in Deutschland sind und die Arbeitskultur erst kennenlernen müssen.
+
+Die meisten Fachleute plädieren deshalb für ein hybrides Modell: Zwei oder drei Tage im Büro, die übrigen Tage zu Hause. Entscheidend sei, klare Absprachen zu treffen, etwa zu festen Erreichbarkeitszeiten und gemeinsamen Präsenztagen im Team. Ob das Homeoffice Freiheit oder Falle ist, hängt also weniger vom Ort ab als davon, wie bewusst Arbeitgeber und Beschäftigte es gestalten.
+---
+Q mc | Welchen Vorteil des Homeoffice nennt der Text? | Man verdient mehr Geld. ; *Man spart die Zeit für den Weg zur Arbeit. ; Man hat mehr Kontakt zu Kollegen. | «Wer nicht pendeln muss, spart Zeit, Geld und Nerven». | «Wer nicht pendeln muss, spart Zeit, Geld und Nerven».
+Q mc | Was sagen Psychologen über die Gespräche in der Kaffeeküche? | Sie sind reine Zeitverschwendung. ; *Sie sind wichtig für Kreativität und Zusammenhalt. ; Sie stören die Konzentration. | «… nicht nur Zeitverschwendung …, sondern für Kreativität und Zusammenhalt eine wichtige Rolle». | «… not just a waste of time but important for creativity and cohesion».
+Q rf | Laut Text können viele Beschäftigte im Homeoffice abends besser abschalten. | f | العكس: كتير بيردّوا على الإيميلات بالليل ومبيفصلوش (nie richtig abschalten). | The opposite: many answer emails in the evening and never really switch off.
+Q mc | Warum ist das Homeoffice für Berufseinsteiger besonders schwierig? | Sie haben keinen Computer. ; *Sie lernen viel durch direkten Kontakt mit erfahrenen Kollegen. ; Sie dürfen nicht von zu Hause arbeiten. | «Sie lernen viel, indem sie erfahrene Kolleginnen und Kollegen beobachten …». | «They learn a lot by watching experienced colleagues …».
+Q mc | Was empfehlen die meisten Fachleute? | nur Homeoffice ; nur Büro ; *ein hybrides Modell mit klaren Absprachen | «… plädieren deshalb für ein hybrides Modell … klare Absprachen». | «… recommend a hybrid model … clear agreements».
+Q mc | Was bedeutet „Die Medaille hat eine Kehrseite"? | Etwas ist sehr wertvoll. ; *Eine Sache hat auch Nachteile. ; Man hat einen Preis gewonnen. | تعبير: لكل حاجة وش تاني (عيوب). | Idiom: everything has a downside.
+Q rf | Der Autor meint, der Ort allein entscheidet, ob Homeoffice gut oder schlecht ist. | f | آخر جملة: الأهم إزاي بننظّمه، مش المكان (weniger vom Ort …). | Last sentence: it depends less on the place than on how it is organised.
+
+@text b2-anerkennung
+lv B2
+title Der lange Weg zur Anerkennung
+ar الطريق الطويل للمعادلة
+en The long road to recognition
+img b2-anerkennung.svg
+min 9
+---
+Deutschland sucht Fachkräfte – in der Pflege, im Handwerk, in der Informatik und in vielen anderen Bereichen. Wer im Ausland eine Ausbildung oder ein Studium abgeschlossen hat, stellt sich deshalb häufig die Frage, ob sein Abschluss in Deutschland etwas wert ist. Die Antwort lautet: Es kommt darauf an. Denn in Deutschland unterscheidet man zwischen reglementierten und nicht reglementierten Berufen.
+
+Reglementiert sind Berufe, die man nur mit einer staatlichen Erlaubnis ausüben darf. Dazu gehören zum Beispiel Ärztinnen, Pflegefachkräfte, Lehrer oder Apothekerinnen. Wer in einem solchen Beruf arbeiten möchte, muss seinen ausländischen Abschluss zwingend anerkennen lassen. Bei nicht reglementierten Berufen, etwa vielen kaufmännischen oder technischen Ausbildungsberufen, ist eine Anerkennung dagegen nicht vorgeschrieben. Sie kann sich aber trotzdem lohnen, weil Arbeitgeber die Qualifikation dann besser einschätzen können und weil sie für bestimmte Visa verlangt wird.
+
+Im Anerkennungsverfahren prüft die zuständige Stelle, ob der ausländische Abschluss einem deutschen Referenzberuf gleichwertig ist. Dafür vergleicht sie Inhalte und Dauer der Ausbildung. Stellt sie wesentliche Unterschiede fest, wird der Abschluss nicht abgelehnt, sondern es wird ein Bescheid erstellt, der die fehlenden Teile beschreibt. Diese Lücken lassen sich häufig durch Berufserfahrung, eine Kenntnisprüfung oder eine Anpassungsmaßnahme ausgleichen.
+
+Das Verfahren erfordert Geduld. Man muss Zeugnisse, Fächerübersichten und Nachweise über Berufserfahrung einreichen, und zwar meist als beglaubigte Übersetzung ins Deutsche. Je nach Beruf und Bundesland können Gebühren von mehreren hundert Euro entstehen. Wer noch im Ausland lebt, kann den Antrag in vielen Fällen bereits von dort aus stellen.
+
+Erfahrene Beraterinnen raten, sich frühzeitig zu informieren. Das offizielle Portal „Anerkennung in Deutschland" bietet einen sogenannten Anerkennungs-Finder, der zeigt, welche Stelle für welchen Beruf und welchen Ort zuständig ist. Außerdem gibt es kostenlose Beratungsangebote, auch telefonisch. Vorsicht ist dagegen bei privaten Vermittlern geboten, die eine schnelle Anerkennung gegen hohe Gebühren versprechen: Über die Anerkennung entscheidet allein die zuständige deutsche Behörde.
+---
+Q mc | Was ist ein reglementierter Beruf? | ein Beruf ohne Ausbildung ; *ein Beruf, für den man eine staatliche Erlaubnis braucht ; ein Beruf, den nur Deutsche ausüben dürfen | «Berufe, die man nur mit einer staatlichen Erlaubnis ausüben darf». | «jobs you may only do with state permission».
+Q rf | Für nicht reglementierte Berufe ist die Anerkennung immer Pflicht. | f | مش إجبارية (nicht vorgeschrieben)، بس ممكن تكون مفيدة. | Not compulsory (nicht vorgeschrieben), but can be useful.
+Q mc | Was passiert, wenn die Stelle wesentliche Unterschiede feststellt? | Der Abschluss wird abgelehnt. ; *Ein Bescheid beschreibt, was fehlt. ; Man muss die ganze Ausbildung wiederholen. | «… nicht abgelehnt, sondern es wird ein Bescheid erstellt, der die fehlenden Teile beschreibt». | «… not rejected; a notice describes the missing parts».
+Q mc | Wie kann man fehlende Teile ausgleichen? | nur durch ein neues Studium ; *durch Berufserfahrung, eine Prüfung oder eine Anpassungsmaßnahme ; durch eine höhere Gebühr | «… durch Berufserfahrung, eine Kenntnisprüfung oder eine Anpassungsmaßnahme ausgleichen». | «… through work experience, an exam or an adaptation measure».
+Q rf | Man kann den Antrag oft schon aus dem Ausland stellen. | r | «… kann den Antrag in vielen Fällen bereits von dort aus stellen». | «… can often apply from abroad».
+Q mc | Wer entscheidet über die Anerkennung? | private Vermittler ; der Arbeitgeber ; *die zuständige deutsche Behörde | «Über die Anerkennung entscheidet allein die zuständige deutsche Behörde». | «Only the responsible German authority decides».
+Q mc | Was bedeutet hier „gleichwertig"? | *genauso viel wert ; billiger ; schwieriger | gleichwertig = بنفس القيمة/المستوى. | gleichwertig = of equal value.
