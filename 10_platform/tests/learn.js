@@ -1,7 +1,7 @@
 // Run from 10_platform: node tests/learn.js  (needs the site on :8788, see tests/README.md)
 // Learning area of the student app: learning path, reading (tap a word → dictionary sheet, listen, questions),
 // writing (phrases, word count, checklist, model answer, correction), exam training (parts, official links,
-// periodic test), videos with words and questions, the «today» card on the home page and the nav groups –
+// periodic test), videos with words and questions, dictation, vocabulary trainer, server sync (second device), the «today» card on the home page and the nav groups –
 // in AR/EN/DE, on a 360 px phone and on desktop, without JS errors or sideways scrolling.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -40,7 +40,8 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path has 7 steps', (await p.$$('.lw')).length === 7);
+    ok(lg + ': learning path has 9 steps', (await p.$$('.lw')).length === 9);
+    ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
     // reading
     await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
     await p.click('.tcard'); await p.waitForSelector('.rd w');
@@ -48,12 +49,41 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     await p.click('.rd p:nth-child(2) w:nth-child(3)'); await p.waitForSelector('#wsheet .lm');
     const sh = await p.$eval('#wsheet', (e) => e.innerText);
     ok(lg + ': tapping a word shows the dictionary sheet', sh.length > 10 && (lg !== 'ar' || /[؀-ۿ]/.test(sh)), sh.replace(/\n/g, ' ').slice(0, 60));
-    await p.click('#wsV'); ok(lg + ': word saved', /★/.test(await p.$eval('#wsV', (e) => e.textContent)));
+    await p.click('#wsV'); if (!/★/.test(await p.$eval('#wsV', (e) => e.textContent))) await p.click('#wsV'); ok(lg + ': word saved (toggle)', /★/.test(await p.$eval('#wsV', (e) => e.textContent)));
     await p.click('#wsX');
     const qs = await p.$$('.qz'); for (const q of qs) { const o = await q.$$('.o'); await o[0].click(); }
     await p.click('[data-qcheck]'); await p.waitForTimeout(200);
     ok(lg + ': reading questions are checked', /\d/.test(await p.$eval('.qres', (e) => e.textContent)) && (await p.$$('.qz .o.ok')).length === qs.length);
     ok(lg + ': reading page fits the screen', (await over()) <= 1);
+    // progress is on the server (another device sees it)
+    await p.waitForTimeout(1800);
+    const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
+    ok(lg + ': progress saved on the server', srv.ok && Object.keys(srv.data.read || {}).length >= 1 && Object.values(srv.data.words || {}).some(Boolean), JSON.stringify(srv).slice(0, 90));
+    // dictation of this text
+    await p.click('.card [data-lgo*="dict"]'); await p.waitForSelector('#dIn');
+    await p.click('#dV'); const sent = await p.$eval('#dT', (e) => e.textContent);
+    await p.fill('#dIn', sent); await p.click('#dC');
+    ok(lg + ': dictation checks the sentence word by word', /100%/.test(await p.$eval('#dR', (e) => e.textContent)) && (await p.$$('#dR .ok')).length >= 4);
+    await p.click('#dC'); await p.fill('#dIn', 'ich weiß es nicht'); await p.click('#dC');
+    ok(lg + ': dictation marks missing words', (await p.$$('#dR .miss')).length >= 1);
+    ok(lg + ': dictation page fits the screen', (await over()) <= 1);
+    // vocabulary trainer
+    await p.click('#nav button[data-v=words]'); await p.waitForSelector('[data-starter]');
+    await p.click('[data-starter="A1"]'); await p.waitForSelector('table.tb tr');
+    const nWords = (await p.$$('table.tb tr')).length; ok(lg + ': my words: saved + level words listed', nWords >= 5, nWords + ' words');
+    const cardsBtn = await p.$('[data-lgo*="cards"]');
+    if (cardsBtn) { await cardsBtn.click(); await p.waitForSelector('.fc .de1');
+      for (let k = 0; k < 3; k++) { await p.click('#wShow'); await p.click(k === 1 ? '#wNo' : '#wOk'); }
+      ok(lg + ': flashcards: show meaning, knew / not yet', !!(await p.$('.fc')));
+      await p.click('.topline [data-lgo]'); await p.waitForSelector('[data-starter]'); }
+    else ok(lg + ': flashcards (nothing due)', true);
+    const typeBtn = await p.$('[data-lgo*="type"]');
+    if (typeBtn) { await typeBtn.click(); await p.waitForSelector('#wIn');
+      const ans = await p.evaluate(() => { const L = JSON.parse(localStorage.getItem('dd_learn')); const m = document.querySelector('.fc .m').textContent; const e = Object.entries(L.words).find(([, v]) => v && (v[1] === m || v[2] === m)); return e ? e[0] : ''; });
+      await p.fill('#wIn', ans); await p.click('#wChk');
+      ok(lg + ': typing trainer accepts the right word', /✓/.test(await p.$eval('#wFb', (e) => e.textContent)), ans);
+    } else ok(lg + ': typing trainer (nothing due)', true);
+    ok(lg + ': words page fits the screen', (await over()) <= 1);
     // writing
     await p.click('#nav button[data-v=write]'); await p.waitForSelector('[data-lgo]');
     await p.click('.card [data-lgo]'); await p.waitForSelector('#wtx');
@@ -76,12 +106,19 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
     await p.click('.tcard'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': video plays inside the platform (youtube-nocookie)', /youtube-nocookie\.com\/embed\/[\w-]{11}/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
     ok(lg + ': video has key words and questions', (await p.$$('table.tb tr')).length >= 3 && (await p.$$('.qz')).length >= 1);
+    { const before = await p.$eval('[data-svw]', (e) => e.textContent); await p.click('[data-svw]'); ok(lg + ': video word can be saved to my words', before !== (await p.$eval('[data-svw]', (e) => e.textContent))); }
     ok(lg + ': video page fits the screen', (await over()) <= 1);
     // progress shows on the path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path counts what is done', /[1-9]\d*%/.test(await p.$eval('.card b', (e) => e.textContent)));
+    ok(lg + ': learning path counts what is done', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)));
     await c.close();
   }
+  { const c = await b.newContext({ viewport: { width: 1280, height: 860 } }); await c.addCookies(cookies);
+    await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} });
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push('dev2: ' + e.message));
+    await p.goto(L + '/app/#learn'); await p.waitForSelector('.lw', { timeout: 15000 });
+    ok('second device: progress comes from the server', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)) && /🔥 [1-9]/.test(await p.$eval('.dots', (e) => e.closest('.card').textContent)));
+    await c.close(); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -29,9 +29,9 @@ Every phase: 1. research, 2. review of what we have + plan, 3. build, 4. test.
 | 3 Reading | levels and text length per CEFR level | 2 texts per level (A1 ~160 → B2 ~300+ words), pictures, tap-word dictionary, 6–8 questions with explanations | `read` view, 743 entries | every word covered, quiz, overflow |
 | 4 Exam training | Goethe/telc formats and official free model tests (goethe.de Prüfungstraining A1–B2, telc free downloads) | per part: time, tasks, Arabic tip; link to the Kursbuch practice test; periodic tests | `prep` view, 8 periodic tests (80 items) | links, test scoring |
 | 5 Writing | Goethe/telc writing tasks per level | 3 exam-style tasks per level with Redemittel, checklist, timer, model answer, correction | `write` view | phrases, word count, correction |
+| 7 Practice every day | what keeps learners going: spaced review, dictation, a small daily goal | vocabulary trainer (Leitner boxes, flashcards + typing), dictation from the reading texts (word-by-word check), streak + daily goal, progress on the server (`/api/me/learn`, table `learn_progress`), summary in the trainer/admin student list | `words`, `dict` views | `learn.js` (incl. a second device) |
 | 6 Entertainment | embeddable official sources: DW (Nicos Weg, Jojo), WDR (Die Maus), Easy German; logo! (ZDF) does not allow embedding | key words + a task while watching + questions on the words and phrases | `fun` view, 19 videos | plays inside the platform |
 
 ## Next steps
 - More texts: aim for one new reading text per level every two weeks (same format).
-- Save the reading/test progress on the server (now: in the browser) so the trainer can see it.
 - More videos per level as DW and WDR publish them; keep checking embeddability.
