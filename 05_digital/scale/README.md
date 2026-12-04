@@ -76,6 +76,19 @@ The books Worker adds both files to every book page (index.html) and changes the
 - **Grammar Compass** link on every grammar box whose topic is known (`/kompass/a1` … `/kompass/b2`, page rendered by the Worker
   from `dabei:kompass:<LEVEL>`, in EN / ع / DE with the topic's videos). The level page shows a Compass card when the key exists.
 
+## Library books (bands 101–110, `kursbuch/plan/<BOOK>.txt` with `lib=`, `kursbuch/kb_lib.py`)
+Further licensed books from the owner's Drive (used with the publishers' written permission), shown page by page in the Kursbuch
+reader: the original page (1100 px webp), the publisher's tracks on the page where the book prints them (speed 1/0.8/0.65), a «done»
+box and notes per page, synced like the course books. The scanned text is not shown (too poor for a text layer).
+- 101 Netzwerk neu A1 KB · 102 Netzwerk neu A1 ÜB · 103 Fit fürs Goethe A1 · 104 Netzwerk neu A2 KB · 105 Netzwerk neu A2 ÜB ·
+  106 Prüfungstraining A2 · 107 Spektrum B1+ · 108 Zertifikat B1 neu · 109 Menschen im Beruf Pflege B1 · 110 Spektrum B2.
+- Access: `canOpen()` in the Worker – a licence that holds any band of the same level opens them (no licence is changed).
+  The level page lists them under «Weitere Bücher»; `/band10x/` opens the reader directly.
+- Build: `extract.py` (all pages), `rotate.py` for a scan on its side (Prüfungstraining A2), plan files by hand from the table of
+  contents, `build_kursbuch.py --books … --upload`, audio `kb_lib.py upload DRIVE` (track lists in `kursbuch/audio/lib/`).
+- Audio placement: Netzwerk (`ocr`): track numbers read on the pages, the rest spread between them; Menschen im Beruf (`lesson`):
+  lesson in the file name; Spektrum, Fit A1 (`list`): a «Hörtexte» unit. Prüfungstraining A2 and Zertifikat B1 came without audio.
+
 ## Arabic and German explanations, Grammar Compass, videos (private sources, `i18n/`)
 `i18n/` holds our own texts and is **never** copied to the public deploy repo (the sync script stops if it finds it):
 - `ar/band1.txt` … `band5.txt`: Arabic (Egyptian, simple) for every chapter title, goal and grammar point of A1. Format `T kap ¦ …`,

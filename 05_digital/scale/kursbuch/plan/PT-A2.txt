@@ -1,0 +1,14 @@
+# Prüfungstraining Goethe-Zertifikat A2 (Cornelsen, used with the publisher's written permission) -> library band 106 (A2).
+# Units by PDF page (printed page n = PDF page n-3). The scan lay on its side: kursbuch/rotate.py turned it upright.
+# The answers and audio are not part of this PDF (Cornelsen publishes them online: see the link in the book).
+BOOK PT-A2 offset=0 level=A2 lib=a2 title=Prüfungstraining Goethe-Zertifikat A2
+U 1 106 0 - Titel · Inhalt · Die Prüfungsteile
+U 7 106 1 - Modelltest 1 Schritt für Schritt: Lesen
+U 29 106 1 - Modelltest 1 Schritt für Schritt: Hören
+U 51 106 1 - Modelltest 1 Schritt für Schritt: Schreiben
+U 58 106 1 - Modelltest 1 Schritt für Schritt: Sprechen
+U 70 106 0 - Wortschatztraining (12 Wortfelder)
+U 134 106 2 - Modelltest 2
+U 152 106 3 - Modelltest 3
+U 170 106 4 - Modelltest 4
+END 187

@@ -56,6 +56,16 @@ def read_plan(f):
     return meta, units + extra
 
 
+def page_img(f, small):
+    """library books: pages 1100 px wide at webp quality 62 (readable on a phone, half the size); course books as extracted"""
+    if not small: return open(f, "rb").read()
+    import io
+    from PIL import Image
+    im = Image.open(f).convert("RGB")
+    if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "WEBP", quality=62, method=6); return b.getvalue()
+
+
 def load_instr():
     """kursbuch/instr/*.tsv: German instruction sentence -> English, Arabic (written by hand, one sentence per line)"""
     tr, d = {}, os.path.join(HERE, "instr")
@@ -77,7 +87,7 @@ def main():
     ap.add_argument("--books", help="only these books, e.g. A1,B1-1")
     ap.add_argument("--keys", help="folder with the publisher's Lösungsschlüssel PDFs (see kb_keys.py)")
     a = ap.parse_args()
-    bands, img_keys, report = {}, {}, []
+    bands, img_keys, report, LIB = {}, {}, [], {}
     TR = load_instr()
     for pf in sorted(os.listdir(os.path.join(HERE, "plan"))):
         meta, units = read_plan(os.path.join(HERE, "plan", pf))
@@ -95,7 +105,8 @@ def main():
                 pg = json.load(open(jf, encoding="utf-8"))
                 mf = os.path.join(a.work, B, "marks", f"p{n:03d}.json")
                 mk = json.load(open(mf)) if os.path.exists(mf) else []
-                if f"p{n:03d}" in fixes: els = fixes[f"p{n:03d}"]
+                if meta.get("lib"): els = []      # library book: the original page is shown, the scanned text is not good enough
+                elif f"p{n:03d}" in fixes: els = fixes[f"p{n:03d}"]
                 elif mk: els = segment.elements_marked(pg, mk)
                 else: els = segment.elements(pg)
                 if u["teil"] in "ABCD" and len(u["teil"]) == 1 and f"p{n:03d}" not in fixes:
@@ -106,6 +117,7 @@ def main():
                 for pg in pages: pg["els"] = [{"t": "p", "lines": [(e["no"] + " " + e["instr"]).strip()]} if e["t"] == "ex" else e for pg in [pg] for e in pg["els"]]
             uid = f"{B}-{i + 1:03d}"
             bands.setdefault(u["band"], []).append({"id": uid, "book": B, "bt": meta.get("title", B), "k": u["k"], "teil": u["teil"], "title": u["title"], "pages": pages})
+            if meta.get("lib"): LIB[u["band"]] = meta["lib"]
         # exercise numbers in order, per Kapitel (circle readings repaired; hand-checked pages kept as they are)
         byk = {}
         for us in bands.values():
@@ -127,7 +139,7 @@ def main():
         nex = sum(1 for b in bands.values() for u in b if u["book"] == B for pg in u["pages"] for e in pg["els"] if e["t"] == "ex")
         report.append(f"{B}: {len(units)} units, {len(used)} pages, {nex} exercises ({ntr} with en/ar instructions), {len(fixes)} hand-checked pages")
         # page images, packed
-        files = [(f"p{n:03d}", open(os.path.join(a.work, B, "img", f"p{n:03d}.webp"), "rb").read()) for n in sorted(set(used))]
+        files = [(f"p{n:03d}", page_img(os.path.join(a.work, B, "img", f"p{n:03d}.webp"), bool(meta.get("lib")))) for n in sorted(set(used))]
         ver = hashlib.sha1(b"".join(d for _, d in files)).hexdigest()[:10]
         idx, chunks, cur = {"__v": ver}, [], bytearray()
         for name, d in files:
@@ -140,10 +152,14 @@ def main():
     print("audio: to exercises %d, to units %d" % kb_audio.attach([u for us in bands.values() for u in us]))
     import kb_online     # the publisher's free online exercises per Kapitel (online/<BOOK>.json, see kb_online.py)
     print("online exercises:", kb_online.attach([u for us in bands.values() for u in us]), "units")
+    import kb_lib        # library books: the publisher's audio per page / lesson / list
+    rep, extra = kb_lib.attach([u for n, us in bands.items() if n in LIB for u in us], a.work)
+    for ln in rep: print("lib audio:", ln)
+    for x in extra: next(us for n, us in bands.items() if any(u["book"] == x["book"] for u in us)).append(x)
     if a.keys:
         import kb_keys
         print("answer keys:", kb_keys.attach([u for us in bands.values() for u in us], kb_keys.keys_for(a.keys)))
-    out = {f"dabei:kb:/band{n}": json.dumps({"v": 1, "units": us}, ensure_ascii=False).encode("utf-8") for n, us in sorted(bands.items())}
+    out = {f"dabei:kb:/band{n}": json.dumps({"v": 1, **({"lib": LIB[n]} if n in LIB else {}), "units": us}, ensure_ascii=False).encode("utf-8") for n, us in sorted(bands.items())}
     print("\n".join(report)); print("bands:", ", ".join(f"{n} ({len(us)} units)" for n, us in sorted(bands.items())))
     print(f"{len(out)} Kursbuch keys, {len(img_keys)} image keys, {sum(len(v) for v in img_keys.values()) / 1e6:.0f} MB images")
     if a.out:
