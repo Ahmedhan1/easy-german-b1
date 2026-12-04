@@ -175,6 +175,32 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await p.goto(L + '/app/#learn'); await p.waitForSelector('.lw', { timeout: 15000 });
     ok('second device: progress comes from the server', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)) && /🔥 [1-9]/.test(await p.$eval('.dots', (e) => e.closest('.card').textContent)));
     await c.close(); }
+  { // Ausbildung & work centre (mobile, Arabic)
+    const BJ = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/beruf.json', 'utf8'));
+    ok('beruf: 9 fields, each with units, words and official links', BJ.fields.length >= 9 && BJ.fields.every((f) => f.units.length && f.w.length >= 10 && f.links.length));
+    const c = await b.newContext({ viewport: { width: 360, height: 780 } }); await c.addCookies(cookies);
+    await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); localStorage.setItem('lang', 'ar'); localStorage.setItem('dd_lang', 'ar'); } catch (e) {} });
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push('beruf: ' + e.message));
+    await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v=beruf]'); await p.click('#nav button[data-v=beruf]');
+    await p.waitForSelector('[data-lgo*="pflege"]');
+    ok('beruf: field list shows all fields', (await p.$$('[data-lgo]')).length >= BJ.fields.length);
+    await p.click('[data-lgo=\'["beruf","pflege"]\']'); await p.waitForSelector('[data-lgo*="b-pf-aufnahme"]');
+    ok('beruf: Pflege page has facts, words, phrases and links', (await p.$$('table.tb tr')).length >= 4 && (await p.$$('[data-say]')).length >= 10 && /BERUFENET/.test(await p.$eval('#view', (e) => e.innerText)));
+    ok('beruf: daily word test (10 questions)', (await p.$$('.qz')).length === 10);
+    ok('beruf: no overflow at 360 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.click('[data-lgo*="b-pf-aufnahme"]'); await p.waitForSelector('.qz');
+    for (const q of await p.$$('.qz')) { const a = await q.getAttribute('data-a'); await (await q.$(`.o[data-k="${a}"]`)).click(); }
+    await p.click('[data-qcheck]'); await p.waitForTimeout(1800);
+    const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
+    ok('beruf: dialogue score saved on the server', JSON.stringify(srv).includes('b-pf-aufnahme'), JSON.stringify(srv).slice(0, 160));
+    await p.goBack(); await p.waitForSelector('[data-lgo*="b-pf-bericht"]'); await p.click('[data-lgo*="b-pf-bericht"]'); await p.waitForSelector('#btA');
+    const T = BJ.fields.find((f) => f.id === 'pflege').tasks[0];
+    await p.fill('#btA', T.model); await p.waitForTimeout(500);
+    ok('beruf: writing task finds every required word', (await p.$$('[data-need]')).length === T.need.length);
+    await p.goto(L + '/app/#germany'); await p.waitForSelector('[data-ph]'); await p.click('[data-ph=before]'); await p.click('#de-azubiweg summary');
+    await p.click('#de-azubiweg [data-gov=beruf]');
+    ok('Germany → Ausbildung centre link works', !!(await p.waitForSelector('[data-lgo*="pflege"]', { timeout: 8000 }).catch(() => null)));
+    await c.close(); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

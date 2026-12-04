@@ -20,7 +20,11 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     // not subscribed yet: Germany step by step is open to everyone
     await sp.goto(L + '/app/#germany'); await sp.waitForSelector('#de-visa');
     const G = JSON.parse(require('fs').readFileSync(__dirname + '/../public/app/germany.json', 'utf8'));
-    ok('pending student sees Germany step by step', (await sp.$$('details[id^=de-]')).length === G.steps.length, G.steps.length + ' steps');
+    ok('pending student sees Germany step by step (phase 1)', (await sp.$$('details[id^=de-]')).length === G.steps.filter((s) => s.phase === G.phases[0].id).length, G.steps.length + ' steps');
+    let seen = 0; for (const P of G.phases) { await sp.click(`[data-ph=${P.id}]`); await sp.waitForTimeout(200); seen += (await sp.$$('details[id^=de-]')).length; }
+    ok('three phases show every step', G.phases.length === 3 && seen === G.steps.length, seen + '/' + G.steps.length);
+    ok('every step photo has a credit', G.steps.filter((s) => s.img).every((s) => require('fs').existsSync(__dirname + '/../public/learn/img/de/' + s.img + '.webp')) && (await sp.$$('figcaption a[href*="commons.wikimedia.org"]')).length >= 1);
+    ok('advice is kept apart from official rules', G.steps.filter((s) => s.tips).length >= 10);
     const en = await api('students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' });
     const key = en.lic_key; ok('enrolled, key created', !!key);
     // no progress yet
@@ -43,14 +47,14 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     // Germany step by step in three languages
     for (const lg of ['ar', 'en', 'de']) {
       await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-l]');
-      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await sp.click('#nav button[data-v=germany]'); await sp.waitForSelector('#de-week1');
+      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await sp.click('#nav button[data-v=germany]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
       await sp.click('#de-week1 summary'); const tl = await sp.$eval('#de-week1 summary b', (e) => e.innerText);
       ok(`[${lg}] Germany: step title in the right language`, lg === 'ar' ? /[؀-ۿ]/.test(tl) : lg === 'de' ? /Anmeldung/.test(tl) : /registration/.test(tl), tl);
       ok(`[${lg}] Germany: no overflow at 360 px`, await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
-    await sp.check('#de-week1 input[data-ck=week10]'); await sp.reload(); await sp.waitForSelector('#de-week1');
+    await sp.check('#de-week1 input[data-ck=week10]'); await sp.reload(); await sp.waitForSelector('[data-ph]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
     ok('checklist tick is remembered', await sp.$eval('#de-week1 input[data-ck=week10]', (e) => e.checked));
-    ok('dialogues and official links present', (await sp.$$('details[id^=de-] h4')).length >= 20 && (await sp.$$('details a[href^="https://"]')).length >= 10);
+    ok('dialogues and official links present', (await sp.$$('details[id^=de-] h4')).length >= 15 && (await sp.$$('details a[href^="https://"]')).length >= 10);
     await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('#view .card a[href^="https://"]');
     ok('Watch & learn lists the sources', (await sp.$$('#view .card a[href^="https://"]')).length === G.watch.length, G.watch.length + ' sources');
     ok('no AI wording in the new views', !/\b(AI|KI)\b|ذكاء اصطناعي/.test(await sp.$eval('#view', (e) => e.innerText)));

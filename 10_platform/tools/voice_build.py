@@ -80,6 +80,13 @@ def items():
         for d in json.load(open(L, encoding="utf-8"))["items"]:
             for who, txt in d["lines"]: add(who, txt)
             for de, *_ in d.get("words", []): word(de)
+    B = os.path.join(PUB, "learn", "beruf.json")   # Ausbildung centre: work dialogues, key words, phrases
+    if os.path.exists(B):
+        for f in json.load(open(B, encoding="utf-8"))["fields"]:
+            for de, *_ in f["w"] + [w for u in f["units"] for w in u["words"]]: word(de)
+            for de, *_ in f["p"]: add("N", de)
+            for u in f["units"]:
+                for who, txt in u["lines"]: add(who, txt)
     # listening parts of the placement test and the level exams: ["A", "…"] / ["B", "…"] in the code
     for f in ("_worker.js", "test/bank.js"):
         for who, txt in re.findall(r'\["([AB])", "((?:[^"\\]|\\.)*)"\]', open(os.path.join(PUB, f), encoding="utf-8").read()):

@@ -3,6 +3,7 @@
 
   content/learn/reading.txt + content/learn/lex.tsv  ->  public/learn/reading.json
   content/learn/*.json (exams, writing, fun, listening)         ->  checked and copied to public/learn/
+  content/learn/beruf/*.txt (Ausbildung centre, format in pflege.txt) ->  public/learn/beruf.json
 
   python3 tools/learn_build.py            build; stops if a word of a reading text has no dictionary entry
   python3 tools/learn_build.py --missing  only list the words that still need an entry in lex.tsv
@@ -83,6 +84,62 @@ def main():
         f = os.path.join(SRC, name + ".json")
         if os.path.exists(f):
             d = json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
+    B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
+
+
+def read_beruf():
+    """content/learn/beruf/*.txt -> {"fields": [...]}; stops on a malformed line (the format is described in pflege.txt)."""
+    d, fields, cur, obj = os.path.join(SRC, "beruf"), [], None, None
+    order = ["bewerbung", "pflege", "mfa", "it", "hotel", "koch", "handel", "logistik", "kfz"]
+    tri = lambda *x: {"ar": x[0], "en": x[1]}
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".txt"): continue
+        for n, ln in enumerate(open(os.path.join(d, fn), encoding="utf-8"), 1):
+            ln = ln.rstrip("\n")
+            if not ln.strip() or ln.startswith("#"): continue
+            where = f"{fn}:{n}"
+            def parts(k):
+                p = [x.strip() for x in ln.split(":", 1)[1].split(" | ")]
+                if len(p) != k: sys.exit(f"{where}: {k} parts expected: {ln}")
+                return p
+            if ln.startswith("@field "):
+                id_, ic, lv, de, ar, en = [x.strip() for x in ln[7:].split(" | ")]
+                cur = {"id": id_, "icon": ic, "lv": lv, "de": de, "t": tri(ar, en), "x": {}, "facts": [], "links": [], "vids": [], "w": [], "p": [], "units": [], "tasks": []}
+                fields.append(cur); obj = cur; continue
+            if ln.startswith("@unit ") or ln.startswith("@task "):
+                id_, lv, title = [x.strip() for x in ln[6:].split(" | ")]
+                obj = {"id": id_, "lv": lv, "t": title}
+                if ln.startswith("@unit "): obj.update({"who": {}, "sit": {}, "lines": [], "words": [], "q": []}); cur["units"].append(obj)
+                else: obj.update({"task": {}, "need": [], "model": ""}); cur["tasks"].append(obj)
+                continue
+            k = ln.split(":", 1)[0]
+            if k in ("x.ar", "x.en", "x.de"): cur["x"][k[2:]] = ln.split(":", 1)[1].strip()
+            elif k == "fact": cur["facts"].append(parts(4))
+            elif k == "link": cur["links"].append(parts(2))
+            elif k == "vid": cur["vids"].append(parts(3))
+            elif k == "p": cur["p"].append(parts(3))
+            elif k == "w": (obj["words"] if obj is not cur else cur["w"]).append(parts(3))
+            elif k == "who": obj["who"] = dict(x.strip().split("=", 1) for x in ln.split(":", 1)[1].split(";"))
+            elif k in ("sit.ar", "sit.en"): obj["sit"][k[4:]] = ln.split(":", 1)[1].strip()
+            elif k in ("A", "B"): obj["lines"].append([k, ln.split(":", 1)[1].strip()])
+            elif k == "q":
+                q, a, b, c, xa, xe = parts(6); obj["q"].append([q, [a, b, c], 0, tri(xa, xe)])
+            elif k in ("t.ar", "t.en"): obj["task"][k[2:]] = ln.split(":", 1)[1].strip()
+            elif k == "need": obj["need"] = [x.strip() for x in ln.split(":", 1)[1].split(";") if x.strip()]
+            elif k == "model": obj["model"] = ln.split(":", 1)[1].strip()
+            else: sys.exit(f"{where}: unknown line: {ln}")
+    fields.sort(key=lambda f: order.index(f["id"]) if f["id"] in order else 99)
+    for f in fields:
+        assert f["x"].get("ar") and f["x"].get("en") and f["w"] and (f["units"] or f["tasks"]), f["id"]
+        for u in f["units"]:
+            assert set(u["who"]) == {"A", "B"} and len(u["lines"]) >= 6 and len(u["q"]) >= 3 and len(u["words"]) >= 5 and u["sit"].get("ar") and u["sit"].get("en"), u["id"]
+        for t in f["tasks"]:
+            assert t["task"].get("ar") and t["task"].get("en") and t["need"] and t["model"], t["id"]
+            assert all(w.lower() in t["model"].lower() for w in t["need"]), t["id"] + ": the model text must contain every required word"
+    ids = [u["id"] for f in fields for u in f["units"] + f["tasks"]]
+    assert len(ids) == len(set(ids)), "duplicate unit id"
+    return {"fields": fields}
 
 
 if __name__ == "__main__":
