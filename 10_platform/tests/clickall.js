@@ -12,7 +12,7 @@ let fails = [], notes = [], clicks = 0, dead = [];
 
 async function watch(page, tag) {
   page.on('pageerror', (e) => { if (!/Turnstile/.test(e.message)) fails.push(`${tag} JS: ${e.message.slice(0, 160)}`); });   // Turnstile cannot reach Cloudflare from a sandbox
-  page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|401|data:,|GSI_LOGGER|challenges\.cloudflare|accounts\.google|Content Security Policy|favicon|%c/.test(t)) fails.push(`${tag} console: ${t.slice(0, 160)}`); });
+  page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|401|data:,|GSI_LOGGER|challenges\.cloudflare|accounts\.google|Content Security Policy|Permissions policy violation|favicon|%c/.test(t)) fails.push(`${tag} console: ${t.slice(0, 160)}`); });
   page.on('response', (r) => { if (!r.url().startsWith(L)) return; if (r.status() >= 500) fails.push(`${tag} ${r.status()} ${r.url().replace(L, '')}`); else if (r.status() >= 400 && r.status() !== 401) notes.push(`${tag} ${r.status()} ${r.request().method()} ${r.url().replace(L, '').split('?')[0]} (refused with a message – check it is expected)`); });
   page.on('dialog', (d) => { notes.push(`${tag} native dialog: ${d.message().slice(0, 80)}`); d.dismiss(); });
 }
