@@ -185,7 +185,8 @@
     },
     async hw() {
       const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late").length;
-      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
+      const HWT = { ar: ["✍️ عايز تتمرّن أكتر على الكتابة؟", "مواضيع بنفس شكل امتحان جوته و telc، بتعبيرات جاهزة ونموذج إجابة.", "تمرين الكتابة"], en: ["✍️ Want more writing practice?", "Tasks in the Goethe/telc exam format, with ready phrases and a model answer.", "Writing practice"], de: ["✍️ Mehr Schreibtraining?", "Aufgaben im Format von Goethe und telc, mit Redemitteln und Musterlösung.", "Schreibtraining"] }[lang];
+      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`, `<button type="button" class="btn soft sm" data-go="write" title="${HWT[1]}">${icon("notebook")} ${HWT[2]}</button>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
         const s = a.submission, ai = s && s.ai;
         return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${X.status[a.status]}</span></div><small class="muted">${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task">${esc(a.task)}</div>
           ${s && s.status === "reviewed" ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.trainerSays} · ${X.grade} ${s.grade}/100</div>${esc(s.feedback || "")}</div>` : ""}
