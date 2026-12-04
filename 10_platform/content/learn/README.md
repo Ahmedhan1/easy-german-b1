@@ -7,16 +7,20 @@ checks it and writes `public/learn/*.json`; `tools/learn_img.py` draws the pictu
 ```bash
 python3 tools/learn_img.py      # pictures
 python3 tools/learn_build.py    # stops and lists the words that still need a dictionary entry
+/opt/tts/bin/python3 tools/voice_build.py --qa   # records new sentences/words with the natural voices, then checks them with Whisper
 node tests/learn.js             # site on :8788
 ```
 
 | File | What | How to add |
 |---|---|---|
 | `reading.txt` | long texts per level, with questions | `@text` block (format at the top of the file); every word must be in `lex*.tsv` |
-| `lex1_base.tsv` … `lex5_more.tsv` | the dictionary behind «tap a word»: lemma, forms, grammar, Arabic, English | one line per word; add the forms that occur in the texts |
+| `lex1_base.tsv` … `lex6_more.tsv` | the dictionary behind «tap a word»: lemma, forms, grammar, Arabic, English | one line per word; add the forms that occur in the texts |
 | `writing.json` | exam-style writing tasks (Goethe/telc format), phrases, checklist, model answer | one object per task |
 | `exams.json` | exam formats per level (Goethe, telc), tips, official model tests, the practice test in the Kursbuch, periodic tests | tests: the right option is always first, the app shuffles |
-| `fun.json` | series, cartoons and clips (embedded from the official channels), key words, task, questions | only videos whose owner allows embedding (check `youtube.com/oembed?url=…` → 200) |
+| `fun.json` | series, cartoons and clips (embedded from the official channels), key words, task, questions; `playlists`: whole official playlists (or one long official video, `yt`) per level | only videos/playlists from the owner's own channel that allow embedding (check `youtube.com/oembed?url=…` → 200); no re-uploads by other channels |
+| `listening.json` | everyday dialogues and announcements per level: speakers, lines, key words, questions (right option first, the app shuffles) | after a change run `tools/voice_build.py` so every line has its recording |
+
+**Voices.** Every sentence the platform reads aloud (reading texts, dialogues, words, the listening parts of the placement test and the level exams) is recorded once with two natural German voices (Piper, CC0: `de_DE-kerstin-medium` woman, `de_DE-thorsten-high` man) by `tools/voice_build.py` into `public/voice/*.mp3` (file name = hash of voice + sentence), list in `public/learn/voice.json`. The player `public/test/speak.js` plays the recording and falls back to the browser voice only for a sentence without one (e.g. a word a student saved from a book). The books use the same player from dabeideutsch.com.
 
 ## The phases (as asked by the owner)
 
@@ -31,6 +35,7 @@ Every phase: 1. research, 2. review of what we have + plan, 3. build, 4. test.
 | 5 Writing | Goethe/telc writing tasks per level | 3 exam-style tasks per level with Redemittel, checklist, timer, model answer, correction | `write` view | phrases, word count, correction |
 | 7 Practice every day | what keeps learners going: spaced review, dictation, a small daily goal | vocabulary trainer (Leitner boxes, flashcards + typing), dictation from the reading texts (word-by-word check), streak + daily goal, progress on the server (`/api/me/learn`, table `learn_progress`), summary in the trainer/admin student list | `words`, `dict` views | `learn.js` (incl. a second device) |
 | 8 Speaking + more practice | speaking is the part learners practise least; more exam-style tasks and tests | speaking practice from the reading texts (listen, repeat, the browser's speech recognition compares word by word; self-rating where it is missing), a 3rd periodic test and a 4th writing task per level | `speak` view, 12 tests, 16 writing tasks | `learn.js` (fake recogniser) |
+| 9 Natural voices, listening, playlists | the browser voices sound robotic; learners need everyday dialogues and long series to binge | recorded natural voices for everything the app reads aloud (3,000+ files, checked with Whisper), a listening section (12 dialogues, two voices, transcript, words, questions), a 4th reading text per level, 29 official playlists (DW, Easy German, Studio 100: Heidi, Biene Maja; Mascha und der Bär), subtitle switch DE/AR/EN, save all words of a video, flip cards, Anki export | `hear` view, `voice_build.py`, 16 texts | `learn.js` |
 | 6 Entertainment | embeddable official sources: DW (Nicos Weg, Jojo), WDR (Die Maus), Easy German; logo! (ZDF) does not allow embedding | key words + a task while watching + questions on the words and phrases | `fun` view, 19 videos | plays inside the platform |
 
 ## Next steps

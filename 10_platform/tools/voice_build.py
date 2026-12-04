@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Records every German sentence and word the platform reads aloud, once, with natural German voices.
+
+Voices (Piper, both CC0, run offline – nothing is generated while a student uses the site):
+  f = de_DE-kerstin-medium (woman, speaker "A" in dialogues)
+  m = de_DE-thorsten-high  (man, speaker "B" and the narrator "N")
+
+  python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
+  python3 tools/voice_build.py --list     only count what would be recorded
+  python3 tools/voice_build.py --qa       also let Whisper write down every recorded sentence and list the ones that differ
+
+Needs:  python3 -m venv /opt/tts && /opt/tts/bin/pip install piper-tts faster-whisper ; ffmpeg ;
+        the two voices (.onnx + .onnx.json) from huggingface.co/rhasspy/piper-voices in $VOICES (default /opt/voices).
+The player is public/test/speak.js (DSpeak); split() and key() there must stay the same as here.
+"""
+import json, os, re, subprocess, sys, tempfile, wave
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
+SRC = os.path.join(ROOT, "content", "learn")
+VOICES = os.environ.get("VOICES", "/opt/voices")
+MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high"}
+VO = {"A": "f", "B": "m", "N": "m"}
+
+AB = re.compile(r"^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$")
+END = re.compile(r"[.!?…]+[\"“”»«)']*(?= |$)")
+WORD = re.compile(r"[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*")
+
+
+def clean(t): return re.sub(r"\s+", " ", str(t or "")).strip()
+
+
+def split(t):
+    t = clean(t); out, s = [], 0
+    for m in END.finditer(t):
+        if m.group(0) == "." and AB.match(t[s:m.start()].split(" ")[-1]): continue
+        out.append(t[s:m.end()].strip()); s = m.end()
+    if t[s:].strip(): out.append(t[s:].strip())
+    return [x for x in out if re.search(r"[A-Za-zÄÖÜäöüß0-9]", x)]
+
+
+def key(v, t):
+    h = 0x811C9DC5
+    for c in v + "|" + clean(t): h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
+    return f"{v}{h:08x}"
+
+
+def spoken(t):
+    """What the voice reads (the key stays the written text): abbreviations and times written out."""
+    r = [(r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
+         (r"\bz\. ?B\.", "zum Beispiel"), (r"\bd\. ?h\.", "das heißt"), (r"\bu\. ?a\.", "unter anderem"), (r"\busw\.", "und so weiter"), (r"\bbzw\.", "beziehungsweise"),
+         (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bDr\.", "Doktor"), (r"\bStr\.", "Straße"), (r"\bevtl\.", "eventuell"), (r"\bggf\.", "gegebenenfalls"),
+         (r"\b(\d{1,2}):(\d{2}) Uhr", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"), (r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"),
+         (r"(\d)\s?€", r"\1 Euro"), (r"€\s?(\d+)", r"\1 Euro"), (r"(\d)\s?%", r"\1 Prozent"), (r"„|“|”|»|«", ""), (r"–", ","), (r"\s+", " ")]
+    for a, b in r: t = re.sub(a, b, t)
+    return t.strip()
+
+
+# ---------------------------------------------------------------- what the platform reads aloud
+def items():
+    want = {}   # key -> (voice, written text)
+    def add(who, txt):
+        for s in split(txt): want.setdefault(key(VO[who], s), (VO[who], s))
+    def word(w):
+        w = clean(w)
+        if w: want.setdefault(key("m", w), ("m", w))
+    R = json.load(open(os.path.join(PUB, "learn", "reading.json"), encoding="utf-8"))
+    for t in R["texts"]:
+        for p in t["paras"]: add("N", p)
+        for p in t["paras"]:
+            for w in WORD.findall(p): word(w)
+    for lemma, gram, *_ in R["lex"]:
+        word(lemma); a = re.match(r"(der|die|das) ", gram)
+        if a: word(a[1] + " " + lemma)
+    F = json.load(open(os.path.join(SRC, "fun.json"), encoding="utf-8"))
+    for it in F["items"]:
+        for de, *_ in it["words"]: word(de)
+    L = os.path.join(SRC, "listening.json")
+    if os.path.exists(L):
+        for d in json.load(open(L, encoding="utf-8"))["items"]:
+            for who, txt in d["lines"]: add(who, txt)
+            for de, *_ in d.get("words", []): word(de)
+    # listening parts of the placement test and the level exams: ["A", "…"] / ["B", "…"] in the code
+    for f in ("_worker.js", "test/bank.js"):
+        for who, txt in re.findall(r'\["([AB])", "((?:[^"\\]|\\.)*)"\]', open(os.path.join(PUB, f), encoding="utf-8").read()):
+            add(who, json.loads('"' + txt + '"'))
+    return want
+
+
+# ---------------------------------------------------------------- recording
+def record(todo):
+    from piper import PiperVoice, SynthesisConfig
+    os.makedirs(OUT, exist_ok=True)
+    V = {v: PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx")) for v in {v for v, _ in todo.values()}}
+    cfg = {"f": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "m": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
+    tmp = tempfile.mkdtemp()
+    for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
+        wav = os.path.join(tmp, k + ".wav")
+        with wave.open(wav, "wb") as w: V[v].synthesize_wav(spoken(t), w, syn_config=cfg[v])
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=60,apad=pad_dur=0.08", "-ac", "1", "-ar", "22050", "-b:a", "40k", os.path.join(OUT, k + ".mp3")], check=True)
+        os.remove(wav)
+        if n % 100 == 0: print(f"  {n}/{len(todo)}", flush=True)
+
+
+def qa(want):
+    """Whisper writes down every recorded sentence (not single words); prints the ones whose words differ."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    M = WhisperModel(os.environ.get("QA_MODEL", "small"), device="cpu", compute_type="int8")
+    norm = lambda s: re.findall(r"[a-zäöüß0-9]+", spoken(s).lower().replace("ß", "ss"))
+    bad = 0; sents = [(k, v, t) for k, (v, t) in sorted(want.items()) if len(t.split()) >= 3]
+    for k, v, t in sents:
+        a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(OUT, k + ".mp3"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+        seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=1)
+        heard = " ".join(s.text for s in seg); x, y = norm(t), norm(heard)
+        diff = len(set(x) ^ set(y)) / max(1, len(set(x)))
+        if diff > 0.25: bad += 1; print(f"{k}  {t}\n           heard: {heard.strip()}")
+    print(f"QA: {len(sents) - bad}/{len(sents)} sentences heard as written")
+
+
+def main():
+    want = items(); have = {f[:-4] for f in os.listdir(OUT) if f.endswith(".mp3")} if os.path.isdir(OUT) else set()
+    todo = {k: v for k, v in want.items() if k not in have}
+    print(f"{len(want)} recordings ({sum(1 for v, _ in want.values() if v == 'f')} woman, {sum(1 for v, _ in want.values() if v == 'm')} man), {len(todo)} to record, {len(have - set(want))} unused")
+    if "--list" in sys.argv: return
+    if todo: record(todo)
+    for k in have - set(want): os.remove(os.path.join(OUT, k + ".mp3"))
+    json.dump(sorted(want), open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
+    size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
+    print(f"public/voice: {len(want)} files, {size / 1e6:.1f} MB")
+    if "--qa" in sys.argv: qa(want)
+
+
+if __name__ == "__main__":
+    main()
