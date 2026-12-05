@@ -56,7 +56,7 @@ add('page/profile_720.png', 720, 720, `<div class="mk" style="position:absolute;
 
 // cover 1640x624 – text kept in the middle 1100 px (phones crop the sides) and away from the bottom corners (profile picture)
 add('page/cover_1640x624.png', 1640, 624, `<div class="bgph" style="background-image:url(${PH('m-student')});background-position:center 30%;left:0;right:auto;width:900px"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(11,18,34,.1) 0,rgba(11,18,34,.55) 380px,${C.navy} 820px)"></div><div class="grid" style="left:820px;mask-image:linear-gradient(90deg,transparent,#000 40%)"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(11,18,34,0) 0,rgba(11,18,34,.25) 420px,${C.navy} 860px)"></div><div class="grid" style="left:820px;mask-image:linear-gradient(90deg,transparent,#000 40%)"></div>
   <div style="position:absolute;right:300px;top:84px;width:640px">
     <span class="pill" style="font-size:24px;padding:8px 20px">من <span class="de">A1</span> لـ <span class="de">B2</span> · كتب تفاعلية + ترينرز</span>
     <h1 style="font-size:62px;margin-top:22px">اتعلّم ألماني بجد…<br><em>وكمّل لحد ما توصل</em></h1>
