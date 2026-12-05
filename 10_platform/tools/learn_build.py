@@ -2,7 +2,7 @@
 """Builds the static learning content of the student app (all texts written by hand, nothing generated):
 
   content/learn/reading.txt + content/learn/lex.tsv  ->  public/learn/reading.json
-  content/learn/*.json (exams, writing, fun, listening)         ->  checked and copied to public/learn/
+  content/learn/*.json (exams, writing, fun, listening, speaking)         ->  checked and copied to public/learn/
   content/learn/beruf/*.txt (Ausbildung centre, format in pflege.txt) ->  public/learn/beruf.json
 
   python3 tools/learn_build.py            build; stops if a word of a reading text has no dictionary entry
@@ -19,12 +19,25 @@ WORD = re.compile(r"[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*"
 
 def read_lex():
     lex, forms = [], {}
-    lines = [ln for f in sorted(x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv")) for ln in open(os.path.join(SRC, f), encoding="utf-8")]
+    files = sorted(x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv"))
+    lines = [ln for f in files for ln in open(os.path.join(SRC, f), encoding="utf-8")]
+    base = sum(1 for f in files[:6] for _ in open(os.path.join(SRC, f), encoding="utf-8"))   # lex1–lex6 keep their old behaviour
     for n, ln in enumerate(lines, 1):
         if not ln.strip() or ln.startswith("#"): continue
         p = ln.rstrip("\n").split("\t")
+        if p[0].startswith("+"):   # +lemma <TAB> more forms of a word that is already in the dictionary
+            i = next((j for j, e in enumerate(lex) if e[0] == p[0][1:]), None)
+            if i is None or len(p) != 2: sys.exit(f"lex.tsv line {n}: +lemma of a known word and its forms expected: {ln!r}")
+            for f in [x.strip() for x in p[1].split(",") if x.strip()]:
+                for k in {f, f.lower()}: forms.setdefault(k, i)
+            continue
         if len(p) != 5: sys.exit(f"lex.tsv line {n}: 5 columns expected, got {len(p)}: {ln!r}")
         lemma, other, gram, ar, en = (x.strip() for x in p)
+        known = next((j for j, e in enumerate(lex) if e[0] == lemma), None)
+        if known is not None and n > base:   # a later file lists a word again: only its new forms count
+            for f in [x.strip() for x in other.split(",") if x.strip()]:
+                for k in {f, f.lower()}: forms.setdefault(k, known)
+            continue
         i = len(lex); lex.append([lemma, gram, ar, en])
         for f in [lemma] + [x.strip() for x in other.split(",") if x.strip()]:
             for k in {f, f.lower()}:
@@ -35,11 +48,12 @@ def read_lex():
 
 def read_texts():
     texts, cur, part = [], None, None
-    for ln in open(os.path.join(SRC, "reading.txt"), encoding="utf-8"):
+    lines = [ln for f in sorted(x for x in os.listdir(SRC) if x.startswith("reading") and x.endswith(".txt")) for ln in open(os.path.join(SRC, f), encoding="utf-8")]
+    for ln in lines:
         ln = ln.rstrip("\n")
         if ln.startswith("#") and part != "body": continue
         if ln.startswith("@text "):
-            cur = {"id": ln.split()[1], "paras": [], "q": []}; texts.append(cur); part = "head"; body = []; continue
+            cur = {"id": ln.split()[1], "paras": [], "q": [], "voc": [], "ex": []}; texts.append(cur); part = "head"; body = []; continue
         if cur is None: continue
         if ln == "---":
             if part == "head": part = "body"; body = []
@@ -48,9 +62,17 @@ def read_texts():
         if part == "head" and ln.strip():
             k, v = ln.split(" ", 1); cur[k] = int(v) if k == "min" else v.strip()
         elif part == "body": body.append(ln)
+        elif part == "q" and ln.startswith("V "):
+            cur["voc"] += [x.strip() for x in ln[2:].split(" ; ") if x.strip()]
+        elif part == "q" and ln.startswith("E "):
+            f = [x.strip() for x in ln[2:].split(" | ")]
+            if len(f) != 3: sys.exit(f"{cur['id']}: E expression | Arabic | English expected: {ln}")
+            cur["ex"].append(f)
         elif part == "q" and ln.startswith("Q "):
             t, rest = ln[2:].split(" | ", 1); f = [x.strip() for x in rest.split(" | ")]
-            if t == "mc":
+            if t == "order":   # sentences in the order of the text; the app shuffles them
+                cur["q"].append({"t": "order", "o": [o.strip() for o in f[0].split(" ; ")], "x": {"ar": f[1], "en": f[2]}})
+            elif t == "mc":
                 opts = [o.strip() for o in f[1].split(" ; ")]; a = [i for i, o in enumerate(opts) if o.startswith("*")]
                 if len(a) != 1: sys.exit(f"{cur['id']}: one right option (*) expected: {ln}")
                 cur["q"].append({"t": "mc", "q": f[0], "o": [o.lstrip("*") for o in opts], "a": a[0], "x": {"ar": f[2], "en": f[3]}})
@@ -63,29 +85,109 @@ def main():
     lex, forms = read_lex(); texts = read_texts(); missing = {}
     for t in texts:
         t["words"] = sum(len(WORD.findall(p)) for p in t["paras"])
-        for p in t["paras"] + [q["q"] for q in t["q"]] + [o for q in t["q"] for o in q.get("o", [])]:
+        for p in t["paras"] + [q.get("q", "") for q in t["q"]] + [o for q in t["q"] for o in q.get("o", [])]:
             for w in WORD.findall(p):
                 if w not in forms and w.lower() not in forms: missing.setdefault(w, t["id"])
+        for v in t["voc"]:
+            if v not in forms: missing.setdefault(v, t["id"] + " (V)")
     if missing or "--missing" in sys.argv:
         for w, i in sorted(missing.items(), key=lambda x: (x[1], x[0].lower())): print(i, w)
         print(len(missing), "words without an entry"); sys.exit(1 if missing else 0)
-    used = sorted({forms.get(w, forms.get(w.lower())) for t in texts for p in t["paras"] + [q["q"] for q in t["q"]] + [o for q in t["q"] for o in q.get("o", [])] for w in WORD.findall(p)})
+    used = sorted({forms.get(w, forms.get(w.lower())) for t in texts for p in t["paras"] + [q.get("q", "") for q in t["q"]] + [o for q in t["q"] for o in q.get("o", [])] for w in WORD.findall(p)})
+    used = sorted(set(used) | {forms[v] for t in texts for v in t["voc"]})
     remap = {old: new for new, old in enumerate(used)}
+    for t in texts: t["voc"] = [remap[forms[v]] for v in t["voc"]]
     out = {"lex": [lex[i] for i in used], "forms": {f: remap[i] for f, i in sorted(forms.items()) if i in remap}, "texts": texts}
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "reading.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    for t in texts: print(f'{t["lv"]} {t["id"]}: {t["words"]} words, {len(t["q"])} questions')
+    for t in texts: print(f'{t["lv"]} {t["id"]}: {t["words"]} words, {len(t["q"])} questions, {len(t["voc"])} words, {len(t["ex"])} expressions')
     print(len(out["lex"]), "dictionary entries,", len(out["forms"]), "forms")
     L = json.load(open(os.path.join(SRC, "listening.json"), encoding="utf-8"))
+    L["items"] += read_listen()
+    ids = [d["id"] for d in L["items"]]; assert len(ids) == len(set(ids)), "listening: an id is used twice"
     for d in L["items"]:   # listening: every line by a known speaker, every question with one right answer among 3 options
         assert all(w in d["who"] and t.strip() for w, t in d["lines"]), d["id"]
         assert all(len(o) == 3 and 0 <= a < 3 for _, o, a, *_ in d["q"]), d["id"]
-    for name in ("exams", "writing", "fun", "listening"):
+    Sp = json.load(open(os.path.join(SRC, "speaking.json"), encoding="utf-8"))
+    for u in Sp["units"]:   # speaking: every model line by a known speaker, phrases de|ar|en
+        assert u["lines"] and all(w in u["who"] and t.strip() for w, t in u["lines"]), u["id"]
+        assert all(len(p) == 3 for p in u["phr"]), u["id"]
+        assert not u.get("img") or os.path.exists(os.path.join(OUT, "img", u["img"])), u["id"]
+    for name in ("exams", "writing", "fun", "listening", "speaking"):
         f = os.path.join(SRC, name + ".json")
         if os.path.exists(f):
-            d = json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
+            d = L if name == "listening" else json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
+    for t in texts: assert not t.get("img") or os.path.exists(os.path.join(OUT, "img", t["img"])), t["id"] + ": image missing " + t["img"]
+    G = read_grammar(texts); json.dump({"topics": G}, open(os.path.join(OUT, "grammar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
     B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
+
+
+def read_grammar(texts):
+    """content/learn/grammar_*.txt -> grammar topics (see the header of grammar_a.txt for the format).
+    Videos come from grammar_videos.txt (id ¦ YouTube id ¦ channel ¦ title ¦ length; same ids, else the same topic at another level);
+    K links the topic to reading texts whose grammar note matches."""
+    V = {}
+    for ln in open(os.path.join(SRC, "grammar_videos.txt"), encoding="utf-8"):
+        p = [x.strip() for x in ln.split("¦")]
+        if len(p) == 5: V.setdefault(p[0], []).append({"y": p[1], "ch": p[2], "t": p[3], "d": p[4]})
+    out, cur = [], None
+    for fn in sorted(x for x in os.listdir(SRC) if x.startswith("grammar_") and x.endswith(".txt") and x != "grammar_videos.txt"):
+        for n, ln in enumerate(open(os.path.join(SRC, fn), encoding="utf-8"), 1):
+            ln = ln.rstrip("\n"); where = f"{fn}:{n}"
+            if not ln.strip() or ln.startswith("#"): continue
+            tag, _, rest = ln.partition(" "); p = [x.strip() for x in rest.split(" | ")]
+            if tag == "@g":
+                assert len(p) == 5 and p[1] in ("A1", "A2", "B1", "B2"), where
+                cur = {"id": p[0], "lv": p[1], "de": p[2], "en": p[3], "ar": p[4], "f": [], "x": [], "q": []}; out.append(cur)
+            elif tag == "K": cur["k"] = rest.strip()
+            elif tag == "R": assert len(p) == 2, where; cur["r"] = {"ar": p[0], "en": p[1]}
+            elif tag == "F": assert len(p) == 3, where; cur["f"].append(p)
+            elif tag == "X": assert len(p) == 4, where; cur["x"].append(p)
+            elif tag == "Q":
+                assert len(p) == 4, where; o = [x.strip() for x in p[1].split(" ; ")]; assert len(o) == 3 and len(set(o)) == 3, where
+                cur["q"].append({"q": p[0], "o": o, "a": 0, "x": {"ar": p[2], "en": p[3]}})
+            else: raise SystemExit(f"{where}: unknown line {tag}")
+    ids = [g["id"] for g in out]; assert len(ids) == len(set(ids)), "duplicate grammar id"
+    for g in out:
+        assert g.get("r") and len(g["f"]) >= 2 and len(g["x"]) >= 2 and len(g["q"]) >= 6, g["id"]
+        suf = g["id"].split("-", 1)[1]
+        g["v"] = (V.get(g["id"]) or next((V[k] for k in V if k.split("-", 1)[1] == suf), []))[:2]
+        rx = re.compile(g.pop("k", "^$"), re.I)
+        g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
+    return out
+
+
+def read_listen():
+    """content/learn/listening_*.txt -> listening items (same shape as listening.json). Format:
+    @h id | A1 | kind | title          kind: gespraech, telefon, durchsage, interview, monolog, nachrichten
+    who A=Name ; B=Name ; C=… ; D=…    A/C women, B/D men (the recorded voices), N narrator
+    sit Arabic | English | German      the situation
+    pre Arabic | English               a task before listening (what to listen for)
+    A: line …                          the lines in order
+    W German | Arabic | English        key words and phrases
+    Q question | right ; wrong ; wrong | Arabic | English   (the right option first, the app shuffles)"""
+    items, cur = [], None
+    for fn in sorted(x for x in os.listdir(SRC) if x.startswith("listening_") and x.endswith(".txt")):
+        for n, ln in enumerate(open(os.path.join(SRC, fn), encoding="utf-8"), 1):
+            ln = ln.rstrip("\n"); where = f"{fn}:{n}"
+            if not ln.strip() or ln.startswith("#"): continue
+            if ln.startswith("@h "):
+                i, lv, kind, t = [x.strip() for x in ln[3:].split(" | ")]
+                cur = {"id": i, "lv": lv, "kind": kind, "t": t, "who": {}, "lines": [], "words": [], "q": []}; items.append(cur); continue
+            if cur is None: sys.exit(where + ": @h first")
+            if ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
+            elif ln.startswith("sit "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["sit"] = {"ar": a[0], "en": a[1], "de": a[2]}
+            elif ln.startswith("pre "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["pre"] = {"ar": a[0], "en": a[1]}
+            elif ln.startswith("W "): cur["words"].append([x.strip() for x in ln[2:].split(" | ")])
+            elif ln.startswith("Q "):
+                f = [x.strip() for x in ln[2:].split(" | ")]
+                if len(f) != 4: sys.exit(where + ": Q question | right ; wrong ; wrong | Arabic | English")
+                cur["q"].append([f[0], [o.strip() for o in f[1].split(" ; ")], 0, {"ar": f[2], "en": f[3]}])
+            elif re.match(r"^[ABCDN]: ", ln): cur["lines"].append([ln[0], ln[3:].strip()])
+            else: sys.exit(where + ": unknown line: " + ln)
+    return items
 
 
 def read_beruf():

@@ -74,6 +74,11 @@ def search(q):
         if OK.match(i["licence"]) and i["w"] >= 1200 and i["w"] > i["h"]: print(f'{t[5:]} | {i["licence"]} | {i["w"]}x{i["h"]} | {i["author"][:40]}')
 
 
+# photos of the reading/listening lessons: key -> Commons file, kept in content/learn/photos.json (chosen the same way)
+_PF = os.path.join(ROOT, "content", "learn", "photos.json")
+if os.path.exists(_PF): PICK.update(json.load(open(_PF, encoding="utf-8")))
+
+
 def main():
     if "--search" in sys.argv: return search(sys.argv[sys.argv.index("--search") + 1])
     os.makedirs(OUT, exist_ok=True); cf = os.path.join(OUT, "credits.json")

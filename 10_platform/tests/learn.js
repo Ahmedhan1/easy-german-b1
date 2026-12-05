@@ -21,12 +21,12 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   const miss = R.texts.flatMap((t) => t.paras.join(' ').match(WORD).filter((w) => R.forms[w] == null && R.forms[w.toLowerCase()] == null));
   ok('every word of every reading text has a dictionary entry', !miss.length, miss.slice(0, 5).join(', '));
   ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
-  ok('listening: 3 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 3) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
+  ok('listening: ≥20 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 20) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
   ok('playlists: at least 4 per level, each a playlist or a video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 4) && F.playlists.every((x) => /^PL[\w-]{14,40}$/.test(x.pl || '') || /^[\w-]{11}$/.test(x.yt || '')));
-  { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('m', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key(w === 'A' ? 'f' : 'm', y))))];
+  { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('m', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key({ A: 'f', B: 'm', N: 'm', C: 'g', D: 'h' }[w], y))))];
     const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + '/../public/voice/' + k + '.mp3'));
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
-  ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.a >= 0 && q.a < q.o.length)));
+  ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.t === 'order' ? q.o.length >= 3 : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
   ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
   ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 4));
@@ -50,7 +50,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path has 11 steps', (await p.$$('.lw')).length === 11);
+    ok(lg + ': learning path has 12 steps (grammar first)', (await p.$$('.lw')).length === 12 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
     // reading
     await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
@@ -151,11 +151,12 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': playlist page fits the screen', (await over()) <= 1);
     // listening: a dialogue with two recorded voices, transcript, words, questions
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    await p.click('.lw [data-lgo*="hear"]'); await p.waitForSelector('#hP');
-    await p.click('#hT'); ok(lg + ': listening: transcript shown on request', await p.$eval('#hTx', (e) => e.style.display === 'block'));
+    await p.evaluate(() => [...document.querySelectorAll('.lw [data-lgo*="hear"]')].find((b) => !/✓/.test(b.textContent)).click()); await p.waitForSelector('#hP');
+    ok(lg + ': listening: transcript locked before the first listen', await p.$eval('#hT', (b) => b.disabled));
     { const got = []; const on = (r) => { if (/\/voice\/f[0-9a-f]{8}\.mp3/.test(r.url())) got.push(r.status()); }; p.on('response', on);
       await p.click('#hP'); await p.waitForTimeout(1500); p.off('response', on);
       ok(lg + ': listening: the dialogue plays (woman’s voice), the line is marked', got.length > 0 && !!(await p.$('#hTx .sn.cur')), got.join(',')); await p.click('#hX'); }
+    await p.click('#hT'); ok(lg + ': listening: transcript opens after the first listen', await p.$eval('#hTx', (e) => e.style.display === 'block'));
     await p.click('[data-saveall]'); ok(lg + ': listening: all words saved at once', /\d/.test(await p.$eval('#saR', (e) => e.textContent)));
     { const hq = await p.$$('.qz'); for (const q of hq) await (await q.$$('.o'))[0].click(); await p.click('[data-qcheck]'); await p.waitForTimeout(200);
       ok(lg + ': listening questions are scored', hq.length >= 3 && /\d/.test(await p.$eval('.qres', (e) => e.textContent))); }

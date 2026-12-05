@@ -1,0 +1,339 @@
+# A1 reading texts 5–15 (format: see reading.txt). V = key words (lemmas from lex), E = expression | Arabic | English,
+# Q order = sentences in the order of the text, gram = the grammar the text practises.
+
+@text a1-familie
+lv A1
+title Meine Familie
+ar عيلتي
+en My family
+img 
+min 4
+gram Possessivartikel: mein, meine, dein, sein, ihr
+---
+Hallo, ich heiße Karim. Ich bin 30 Jahre alt und komme aus Ägypten. Jetzt wohne ich in Köln. Meine Familie ist groß. Ich habe zwei Brüder und eine Schwester.
+
+Mein Vater heißt Ahmed. Er ist 62 Jahre alt und Lehrer von Beruf. Meine Mutter heißt Mona. Sie ist Ärztin und arbeitet in einem Krankenhaus in Alexandria. Meine Eltern wohnen noch in Ägypten.
+
+Meine Schwester Nour ist verheiratet. Ihr Mann heißt Tarek. Sie haben zwei Kinder, einen Sohn und eine Tochter. Der Sohn ist fünf, die Tochter ist drei Jahre alt. Ich bin also Onkel!
+
+Meine Brüder sind jung. Yassin ist 20 und studiert Informatik. Adam ist 16 und geht noch zur Schule. Er spielt gern Fußball.
+
+Ich bin nicht verheiratet, aber ich habe eine Freundin. Sie heißt Anna und kommt aus Köln. Am Sonntag telefoniere ich immer mit meiner Familie. Wir sprechen eine Stunde oder mehr. Ich vermisse meine Familie, aber im August fliege ich nach Hause.
+---
+Q mc | Wo wohnt Karim jetzt? | in Alexandria ; *in Köln ; in Kairo | «Jetzt wohne ich in Köln». | «Jetzt wohne ich in Köln».
+Q mc | Was ist Karims Mutter von Beruf? | Lehrerin ; *Ärztin ; Studentin | «Sie ist Ärztin». | «Sie ist Ärztin».
+Q rf | Nour hat drei Kinder. | f | عندها طفلين: ولد وبنت. | She has two children: a son and a daughter.
+Q rf | Adam geht noch zur Schule. | r | «Adam ist 16 und geht noch zur Schule». | «Adam ist 16 und geht noch zur Schule».
+Q mc | Wann telefoniert Karim mit seiner Familie? | am Samstag ; *am Sonntag ; jeden Tag | «Am Sonntag telefoniere ich immer mit meiner Familie». | «Am Sonntag telefoniere ich immer …».
+Q rf | Karim ist verheiratet. | f | «Ich bin nicht verheiratet, aber ich habe eine Freundin». | «Ich bin nicht verheiratet …».
+Q order | Karim stellt sich vor. ; Er erzählt von seinen Eltern. ; Er erzählt von seiner Schwester. ; Er spricht über seine Brüder. | النص بيبدأ بكريم، وبعدين الأب والأم، وبعدين الأخت، وبعدين الإخوات الصبيان. | The text goes: Karim, his parents, his sister, then his brothers.
+V Familie ; Bruder ; Schwester ; Vater ; Mutter ; Eltern ; verheiratet ; Sohn ; Tochter ; Onkel ; vermissen
+E Ich komme aus Ägypten. | أنا من مصر. | I'm from Egypt.
+E Er ist Lehrer von Beruf. | هو شغال مدرّس. | He is a teacher by profession.
+E Ich vermisse meine Familie. | عيلتي وحشاني. | I miss my family.
+
+@text a1-kochen
+lv A1
+title Was essen wir heute?
+ar هناكل إيه النهارده؟
+en What are we eating today?
+img de/markt.webp
+min 4
+gram Akkusativ: einen, eine, ein · möchten
+---
+Es ist Samstag. Sara und ihr Mitbewohner Jonas haben Hunger. Sie möchten zusammen kochen. Aber was? Jonas möchte Pizza. Sara möchte lieber etwas Gesundes.
+
+Sara schaut in den Kühlschrank. Da sind drei Eier, ein Stück Käse, Milch und zwei Tomaten. Das ist nicht viel. Sie schreiben eine Einkaufsliste: Nudeln, eine Zwiebel, eine Paprika, Brot und Obst.
+
+Dann gehen sie zusammen in den Supermarkt. Er ist nicht weit, nur fünf Minuten zu Fuß. Jonas nimmt auch eine Flasche Saft und Schokolade. Sara sagt: „Schokolade? Das ist nicht gesund!“ Jonas lacht: „Aber lecker!“ An der Kasse bezahlen sie 18 Euro.
+
+Zu Hause kochen sie Nudeln mit Tomatensoße. Sara schneidet die Zwiebel und die Paprika. Jonas kocht das Wasser und die Nudeln. Nach zwanzig Minuten ist das Essen fertig. Es schmeckt sehr gut. Und zum Nachtisch? Natürlich Schokolade!
+---
+Q mc | Was möchte Jonas zuerst essen? | Nudeln ; *Pizza ; Salat | «Jonas möchte Pizza». | «Jonas möchte Pizza».
+Q rf | Im Kühlschrank ist viel Essen. | f | «Das ist nicht viel». | «Das ist nicht viel».
+Q mc | Wie weit ist der Supermarkt? | zehn Minuten mit dem Bus ; *fünf Minuten zu Fuß ; eine Stunde | «nur fünf Minuten zu Fuß». | «nur fünf Minuten zu Fuß».
+Q mc | Wie viel bezahlen sie? | 8 Euro ; *18 Euro ; 80 Euro | «An der Kasse bezahlen sie 18 Euro». | «… bezahlen sie 18 Euro».
+Q rf | Sara schneidet die Zwiebel. | r | «Sara schneidet die Zwiebel und die Paprika». | «Sara schneidet die Zwiebel …».
+Q mc | Was essen sie zum Nachtisch? | Obst ; Kuchen ; *Schokolade | «Und zum Nachtisch? Natürlich Schokolade!» | «Natürlich Schokolade!»
+Q order | Sara schaut in den Kühlschrank. ; Sie schreiben eine Einkaufsliste. ; Sie gehen in den Supermarkt. ; Sie kochen Nudeln mit Tomatensoße. | الترتيب: التلاجة، وبعدين قايمة المشتريات، وبعدين السوبر ماركت، وبعدين الطبخ. | Fridge, shopping list, supermarket, cooking.
+V Hunger ; kochen ; Kühlschrank ; Ei ; Einkaufsliste ; Supermarkt ; Flasche ; bezahlen ; schmecken ; Nachtisch ; gesund
+E Ich habe Hunger. | أنا جعان. | I'm hungry.
+E Das schmeckt sehr gut. | ده طعمه حلو جدًا. | That tastes very good.
+E zum Nachtisch | كحلو بعد الأكل | for dessert
+
+@text a1-bus
+lv A1
+title Mit Bus und U-Bahn
+ar بالأتوبيس والمترو
+en By bus and underground
+img de/tram.webp
+min 4
+gram Präpositionen mit Dativ: mit, zu, von · Uhrzeit
+---
+Mariam ist neu in München. Heute hat sie einen Termin bei der Sprachschule. Die Schule ist in der Stadtmitte, am Marienplatz. Mariam wohnt aber in Pasing. Das ist nicht im Zentrum.
+
+Am Morgen geht Mariam zur Haltestelle. Der Bus kommt um 8:10 Uhr. Sie fährt mit dem Bus zum Bahnhof Pasing. Das dauert nur sieben Minuten. Am Bahnhof kauft sie ein Ticket am Automaten. Ein Ticket kostet 3,90 Euro.
+
+Dann fährt sie mit der S-Bahn zum Marienplatz. Die Bahn ist sehr voll. Viele Leute fahren zur Arbeit. Mariam steht, denn alle Plätze sind besetzt. Nach fünfzehn Minuten ist sie am Marienplatz.
+
+Aber wo ist die Schule? Mariam fragt eine Frau: „Entschuldigung, wo ist die Sprachschule Dialog?“ Die Frau sagt: „Gehen Sie hier geradeaus und dann links. Die Schule ist neben der Apotheke.“ Mariam sagt: „Vielen Dank!“ Um 8:55 Uhr ist sie da, fünf Minuten zu früh. Morgen kauft sie eine Monatskarte. Das ist billiger.
+---
+Q mc | Wo wohnt Mariam? | am Marienplatz ; *in Pasing ; in der Stadtmitte | «Mariam wohnt aber in Pasing». | «Mariam wohnt aber in Pasing».
+Q mc | Wann kommt der Bus? | um 8:55 Uhr ; *um 8:10 Uhr ; um 7:10 Uhr | «Der Bus kommt um 8:10 Uhr». | «Der Bus kommt um 8:10 Uhr».
+Q rf | Mariam kauft das Ticket im Bus. | f | اشترت التذكرة من المكنة في المحطة (am Automaten). | She buys it at the ticket machine at the station.
+Q rf | In der S-Bahn sind viele Leute. | r | «Die Bahn ist sehr voll». | «Die Bahn ist sehr voll».
+Q mc | Wo ist die Schule? | neben dem Bahnhof ; *neben der Apotheke ; neben dem Supermarkt | «Die Schule ist neben der Apotheke». | «… neben der Apotheke».
+Q mc | Was kauft Mariam morgen? | ein Fahrrad ; *eine Monatskarte ; ein Auto | «Morgen kauft sie eine Monatskarte». | «Morgen kauft sie eine Monatskarte».
+Q order | Mariam fährt mit dem Bus zum Bahnhof. ; Sie kauft ein Ticket. ; Sie fährt mit der S-Bahn. ; Sie fragt eine Frau nach dem Weg. | الأول الأتوبيس، وبعدين التذكرة، وبعدين القطر، وبعدين سألت ست على الطريق. | Bus, ticket, S-Bahn, asking the way.
+V Haltestelle ; Bahnhof ; Ticket ; Automat ; fahren ; voll ; Platz ; geradeaus ; links ; neben ; Monatskarte
+E Entschuldigung, wo ist …? | لو سمحت، فين …؟ | Excuse me, where is …?
+E Gehen Sie geradeaus und dann links. | امشي على طول وبعدين شمال. | Go straight on and then left.
+E Das dauert sieben Minuten. | ده بياخد سبع دقايق. | That takes seven minutes.
+
+@text a1-kurs
+lv A1
+title Mein Deutschkurs
+ar كورس الألماني بتاعي
+en My German course
+img de/schule.webp
+min 4
+gram Modalverben: können, müssen · Satzklammer
+---
+Ich heiße Daniel und komme aus Brasilien. Seit zwei Monaten lebe ich in Leipzig und mache einen Deutschkurs. Der Kurs ist von Montag bis Freitag, jeden Tag von neun bis zwölf Uhr.
+
+In meiner Klasse sind vierzehn Leute. Sie kommen aus vielen Ländern: aus Syrien, aus der Ukraine, aus Spanien, aus Indien und aus der Türkei. Wir sprechen zusammen Deutsch, denn das ist unsere Sprache im Kurs. Unsere Lehrerin heißt Frau Becker. Sie ist sehr nett und erklärt alles gut.
+
+Im Kurs lesen und schreiben wir viel. Wir hören auch Dialoge und sprechen zu zweit. Die Grammatik ist manchmal schwer, zum Beispiel die Artikel der, die und das. Ich muss viele Wörter lernen. Jeden Abend lerne ich eine halbe Stunde mit meinen Karteikarten.
+
+In der Pause trinken wir Kaffee und sprechen über das Wochenende. Meine Freundin Olena aus Kiew kann schon gut sprechen. Sie hilft mir oft. Im Juni machen wir die Prüfung A1. Ich habe ein bisschen Angst, aber ich lerne viel. Ich kann das schaffen!
+---
+Q mc | Seit wann lebt Daniel in Leipzig? | seit zwei Jahren ; *seit zwei Monaten ; seit zwei Wochen | «Seit zwei Monaten lebe ich in Leipzig». | «Seit zwei Monaten …».
+Q mc | Wie viele Leute sind in der Klasse? | vier ; *vierzehn ; vierzig | «In meiner Klasse sind vierzehn Leute». | «… vierzehn Leute».
+Q rf | Im Kurs sprechen alle Englisch. | f | بيتكلموا ألماني، دي لغة الكورس. | They speak German, the course language.
+Q rf | Frau Becker erklärt alles gut. | r | «Sie ist sehr nett und erklärt alles gut». | «… erklärt alles gut».
+Q mc | Was ist für Daniel manchmal schwer? | das Lesen ; *die Artikel ; die Pause | «… zum Beispiel die Artikel der, die und das». | «… die Artikel der, die und das».
+Q mc | Wann ist die Prüfung? | im Mai ; *im Juni ; im Juli | «Im Juni machen wir die Prüfung A1». | «Im Juni …».
+Q order | Daniel erzählt, wann der Kurs ist. ; Er beschreibt die Leute in der Klasse. ; Er erzählt, wie er lernt. ; Er spricht über die Prüfung. | الأول مواعيد الكورس، وبعدين الناس، وبعدين إزاي بيذاكر، وآخر حاجة الامتحان. | Course times, classmates, how he learns, the exam.
+V Kurs ; Klasse ; Land ; Sprache ; erklären ; Grammatik ; schwer ; lernen ; Pause ; Prüfung ; helfen
+E zu zweit sprechen | نتكلم اتنين اتنين | to talk in pairs
+E Ich habe ein bisschen Angst. | أنا خايف شوية. | I'm a bit scared.
+E Ich kann das schaffen! | أقدر أعملها! | I can do it!
+
+@text a1-arzt
+lv A1
+title Beim Arzt
+ar عند الدكتور
+en At the doctor's
+img de/klinik.webp
+min 4
+gram Imperativ (Sie-Form) · Körperteile
+---
+Herr Haddad ist krank. Er hat seit gestern Kopfschmerzen und Fieber. Sein Hals tut auch weh. Am Morgen ruft er bei Doktor Schulz an. Die Frau am Telefon sagt: „Kommen Sie heute um zehn Uhr. Bringen Sie bitte Ihre Versichertenkarte mit.“
+
+Um zehn Uhr ist Herr Haddad in der Praxis. Er gibt seine Karte an der Anmeldung ab. Dann wartet er im Wartezimmer. Dort sitzen schon sechs Leute. Er wartet fast eine Stunde.
+
+Dann sagt die Ärztin: „Guten Tag, Herr Haddad. Was fehlt Ihnen?“ Er antwortet: „Ich habe Kopfschmerzen und Halsschmerzen. Und ich bin sehr müde.“ Die Ärztin untersucht ihn. Sie sagt: „Machen Sie bitte den Mund auf.“ Dann misst sie das Fieber: 38,5 Grad.
+
+„Sie haben eine Grippe“, sagt die Ärztin. „Bleiben Sie drei Tage im Bett. Trinken Sie viel Tee und Wasser. Nehmen Sie diese Tabletten dreimal am Tag nach dem Essen.“ Herr Haddad bekommt ein Rezept und eine Krankmeldung für seine Firma. Danach geht er zur Apotheke und kauft die Tabletten.
+---
+Q mc | Was hat Herr Haddad? | Bauchschmerzen ; *Kopfschmerzen und Fieber ; Rückenschmerzen | «Er hat seit gestern Kopfschmerzen und Fieber». | «… Kopfschmerzen und Fieber».
+Q mc | Was muss er mitbringen? | seinen Pass ; *seine Versichertenkarte ; ein Foto | «Bringen Sie bitte Ihre Versichertenkarte mit». | «… Ihre Versichertenkarte …».
+Q rf | Im Wartezimmer ist niemand. | f | كان فيه ست أشخاص قاعدين. | Six people are already sitting there.
+Q mc | Wie lange soll er im Bett bleiben? | einen Tag ; *drei Tage ; eine Woche | «Bleiben Sie drei Tage im Bett». | «… drei Tage im Bett».
+Q mc | Wie oft soll er die Tabletten nehmen? | einmal am Tag ; zweimal am Tag ; *dreimal am Tag | «dreimal am Tag nach dem Essen». | «dreimal am Tag …».
+Q rf | Er bekommt eine Krankmeldung für seine Firma. | r | «… und eine Krankmeldung für seine Firma». | «… eine Krankmeldung für seine Firma».
+Q order | Herr Haddad ruft in der Praxis an. ; Er wartet im Wartezimmer. ; Die Ärztin untersucht ihn. ; Er geht zur Apotheke. | التليفون، وبعدين الانتظار، وبعدين الكشف، وبعدين الصيدلية. | Call, waiting room, examination, pharmacy.
+V krank ; Kopfschmerzen ; Fieber ; Hals ; Praxis ; Versichertenkarte ; Wartezimmer ; untersuchen ; Grippe ; Tablette ; Rezept ; Krankmeldung
+E Was fehlt Ihnen? | مالك؟ / حاسس بإيه؟ | What's wrong with you?
+E Mein Hals tut weh. | زوري واجعني. | My throat hurts.
+E dreimal am Tag nach dem Essen | تلات مرات في اليوم بعد الأكل | three times a day after meals
+
+@text a1-handy
+lv A1
+title Mein Handy
+ar موبايلي
+en My mobile phone
+img 
+min 3
+gram Verben mit Vokalwechsel: lesen – er liest, sehen – er sieht
+---
+Lukas ist 19 Jahre alt. Sein Handy ist immer bei ihm. Am Morgen klingelt der Wecker auf dem Handy um halb sieben. Lukas liest dann zuerst seine Nachrichten. Er sieht auch das Wetter für heute.
+
+Im Bus hört Lukas Musik oder er sieht kurze Videos. Er schreibt viele Nachrichten an seine Freunde. Er telefoniert nicht so oft. Mit seiner Oma telefoniert er aber jeden Sonntag. Sie hat kein Smartphone, nur ein altes Telefon.
+
+Lukas bezahlt auch mit dem Handy, zum Beispiel im Café oder im Supermarkt. Die Fahrkarte für den Bus ist auch auf dem Handy. Das ist praktisch.
+
+Aber am Abend ist der Akku oft leer. Dann ist Lukas nervös. Seine Mutter sagt: „Lukas, du bist jeden Tag fünf Stunden am Handy. Das ist zu viel!“ Jetzt macht Lukas einen Test: Am Samstag ist das Handy aus. Er spielt Fußball, liest ein Buch und trifft Freunde im Park. Am Abend sagt er: „Der Tag war ruhig. Und ganz schön!“
+---
+Q mc | Was macht Lukas am Morgen zuerst? | Er telefoniert. ; *Er liest seine Nachrichten. ; Er sieht Videos. | «Lukas liest dann zuerst seine Nachrichten». | «… zuerst seine Nachrichten».
+Q rf | Lukas telefoniert jeden Tag mit seiner Oma. | f | بيكلم جدته يوم الحد بس. | Only every Sunday.
+Q mc | Wie bezahlt Lukas im Café? | bar ; *mit dem Handy ; mit Karte | «Lukas bezahlt auch mit dem Handy». | «… mit dem Handy».
+Q rf | Am Abend ist der Akku oft leer. | r | «Aber am Abend ist der Akku oft leer». | «… der Akku oft leer».
+Q mc | Wie lange ist Lukas jeden Tag am Handy? | zwei Stunden ; *fünf Stunden ; acht Stunden | الأم قالت: «fünf Stunden». | His mother says: «fünf Stunden».
+Q mc | Was macht Lukas am Samstag? | Er kauft ein neues Handy. ; *Er macht das Handy aus. ; Er schläft den ganzen Tag. | «Am Samstag ist das Handy aus». | «Am Samstag ist das Handy aus».
+Q order | Der Wecker klingelt. ; Lukas hört im Bus Musik. ; Am Abend ist der Akku leer. ; Am Samstag spielt er Fußball. | الصبح المنبّه، وبعدين الأتوبيس، وبعدين البطارية بليل، وبعدين يوم السبت. | Alarm, bus, empty battery, Saturday.
+V Handy ; Nachricht ; Wecker ; telefonieren ; bezahlen ; Fahrkarte ; praktisch ; Akku ; leer ; ruhig
+E Das ist praktisch. | ده عملي. | That's handy.
+E Der Akku ist leer. | البطارية فاضية. | The battery is dead.
+E Das ist zu viel! | ده كتير قوي! | That's too much!
+
+@text a1-wetter
+lv A1
+title Das Wetter in Deutschland
+ar الجو في ألمانيا
+en The weather in Germany
+img 
+min 4
+gram es regnet, es schneit · Jahreszeiten und Monate
+---
+Omar kommt aus Assuan. Dort ist es fast immer warm und sonnig. Jetzt lebt er seit einem Jahr in Hamburg. Das Wetter in Hamburg ist ganz anders.
+
+Im Winter ist es kalt und dunkel. Im Dezember ist es schon um vier Uhr dunkel. Manchmal schneit es. Omar trägt dann eine dicke Jacke, eine Mütze und einen Schal. Die Temperatur ist oft null Grad oder weniger.
+
+Im Frühling wird es wärmer. Die Tage sind länger, und die Bäume sind wieder grün. Aber es regnet oft. Omar hat jetzt immer einen Regenschirm in der Tasche. Die Leute in Hamburg sagen: „Es gibt kein schlechtes Wetter, nur falsche Kleidung.“
+
+Der Sommer ist Omars Lieblingsjahreszeit. Im Juli sind es manchmal 25 oder 28 Grad. Dann sitzen alle Leute draußen im Park oder an der Elbe. Am Abend ist es lange hell, bis zehn Uhr. Im Herbst sind die Blätter gelb, rot und braun. Es ist windig und kühl. Omar mag den Herbst auch, aber er vermisst die Sonne von Assuan.
+---
+Q mc | Wie ist das Wetter in Assuan? | kalt und windig ; *warm und sonnig ; oft regnerisch | «Dort ist es fast immer warm und sonnig». | «… warm und sonnig».
+Q rf | Im Dezember ist es in Hamburg schon um vier Uhr dunkel. | r | «Im Dezember ist es schon um vier Uhr dunkel». | «… um vier Uhr dunkel».
+Q mc | Was hat Omar immer in der Tasche? | eine Mütze ; *einen Regenschirm ; eine Sonnenbrille | «… immer einen Regenschirm in der Tasche». | «… einen Regenschirm …».
+Q mc | Welche Jahreszeit mag Omar am liebsten? | den Winter ; den Frühling ; *den Sommer | «Der Sommer ist Omars Lieblingsjahreszeit». | «Der Sommer ist Omars Lieblingsjahreszeit».
+Q rf | Im Sommer ist es am Abend früh dunkel. | f | في الصيف النور بيفضل لحد الساعة عشرة. | It stays light until ten.
+Q mc | Wie ist das Wetter im Herbst? | heiß und sonnig ; *windig und kühl ; kalt mit Schnee | «Es ist windig und kühl». | «Es ist windig und kühl».
+Q order | Omar erzählt vom Winter. ; Er erzählt vom Frühling. ; Er erzählt vom Sommer. ; Er erzählt vom Herbst. | الفصول بالترتيب في النص: الشتا، الربيع، الصيف، الخريف. | Winter, spring, summer, autumn.
+V Wetter ; warm ; kalt ; dunkel ; schneien ; Jacke ; Frühling ; regnen ; Regenschirm ; Sommer ; Herbst ; windig
+E Es gibt kein schlechtes Wetter, nur falsche Kleidung. | مفيش جو وحش، فيه بس لبس غلط. | There's no bad weather, only the wrong clothes.
+E Es ist null Grad. | الحرارة صفر. | It's zero degrees.
+E meine Lieblingsjahreszeit | فصلي المفضّل | my favourite season
+
+@text a1-feste
+lv A1
+title Feste im Jahr
+ar الأعياد والمناسبات في السنة
+en Holidays through the year
+img 
+min 4
+gram Ordinalzahlen und Datum: am 24. Dezember
+---
+In Deutschland gibt es viele Feste. Das erste Fest im Jahr ist Silvester, am 31. Dezember. Um Mitternacht gibt es ein Feuerwerk, und alle sagen: „Frohes neues Jahr!“
+
+Im Frühling feiern viele Familien Ostern. Die Kinder suchen bunte Eier im Garten. Es gibt auch Osterhasen aus Schokolade. Am Ostermontag haben die meisten Leute frei.
+
+Im Herbst feiern viele Menschen in München das Oktoberfest. Das Fest beginnt aber schon im September! Die Leute tragen oft Dirndl oder Lederhose.
+
+Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt. Dort trinkt man Glühwein oder Kinderpunsch und isst Lebkuchen. Am 24. Dezember ist Heiligabend. Die Familien essen zusammen und schenken sich etwas.
+
+In Deutschland leben auch viele Muslime. Sie feiern das Zuckerfest am Ende von Ramadan. Yasmin aus Berlin erzählt: „Wir besuchen unsere Verwandten und essen viele Süßigkeiten. Meine deutschen Nachbarn bekommen auch Kekse von uns. Sie sagen dann: Schönes Fest!“
+---
+Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar | «Silvester, am 31. Dezember». | «… am 31. Dezember».
+Q mc | Was suchen die Kinder an Ostern? | Geschenke ; *bunte Eier ; Kekse | «Die Kinder suchen bunte Eier im Garten». | «… bunte Eier …».
+Q rf | Das Oktoberfest beginnt im September. | r | «Das Fest beginnt aber schon im September!» | «… schon im September!»
+Q mc | Was trinkt man auf dem Weihnachtsmarkt? | Bier ; *Glühwein oder Kinderpunsch ; Kaffee | «Dort trinkt man Glühwein oder Kinderpunsch». | «… Glühwein oder Kinderpunsch».
+Q rf | Heiligabend ist am 25. Dezember. | f | Heiligabend يوم ٢٤ ديسمبر. | It is on 24 December.
+Q mc | Was bekommen Yasmins Nachbarn? | Geld ; Blumen ; *Kekse | «Meine deutschen Nachbarn bekommen auch Kekse von uns». | «… Kekse von uns».
+Q order | Silvester ; Ostern ; das Oktoberfest ; Weihnachten | النص ماشي مع السنة: رأس السنة، شم النسيم/عيد الفصح، أكتوبر، الكريسماس. | The text follows the year.
+V Fest ; feiern ; Feuerwerk ; Ostern ; Weihnachtsmarkt ; schenken ; Verwandte ; Nachbar ; Süßigkeit
+E Frohes neues Jahr! | سنة جديدة سعيدة! | Happy New Year!
+E Schönes Fest! | كل سنة وانت طيب! | Happy holiday!
+E Frohe Weihnachten! | كريسماس سعيد! | Merry Christmas!
+
+@text a1-neu
+lv A1
+title Neu in Berlin
+ar جديد في برلين
+en New in Berlin
+img de/berlin.webp
+min 4
+gram Perfekt (erste Formen): ich habe … gemacht, ich bin … gefahren
+---
+Ich heiße Fatma und bin 26 Jahre alt. Vor drei Wochen bin ich nach Berlin gekommen. Mein Mann arbeitet hier als Ingenieur. Am Anfang war alles neu und ein bisschen schwer.
+
+In der ersten Woche haben wir eine Wohnung gesucht. Das war nicht leicht! Jetzt wohnen wir in einer kleinen Wohnung in Neukölln. Sie hat zwei Zimmer, eine Küche und einen Balkon.
+
+Dann sind wir zum Bürgeramt gegangen. Dort haben wir uns angemeldet. Wir haben auch ein Konto bei einer Bank eröffnet. Für alles braucht man in Deutschland Papiere und Termine!
+
+In der zweiten Woche habe ich die Stadt angesehen. Ich bin mit dem Fahrrad an der Spree gefahren und habe das Brandenburger Tor gesehen. Berlin ist sehr groß und sehr international. In unserer Straße gibt es einen türkischen Bäcker, ein vietnamesisches Restaurant und einen arabischen Supermarkt.
+
+Jetzt suche ich einen Deutschkurs. Ich möchte schnell Deutsch lernen und später als Erzieherin arbeiten. Meine Nachbarin Frau Klein ist sehr nett. Sie hat gesagt: „Wenn Sie Fragen haben, klingeln Sie einfach!“
+---
+Q mc | Wann ist Fatma nach Berlin gekommen? | vor drei Monaten ; *vor drei Wochen ; vor drei Jahren | «Vor drei Wochen bin ich nach Berlin gekommen». | «Vor drei Wochen …».
+Q mc | Was ist Fatmas Mann von Beruf? | Arzt ; *Ingenieur ; Lehrer | «Mein Mann arbeitet hier als Ingenieur». | «… als Ingenieur».
+Q rf | Die Wohnung hat drei Zimmer. | f | فيها أوضتين (zwei Zimmer). | It has two rooms.
+Q mc | Wo haben sie sich angemeldet? | bei der Bank ; *beim Bürgeramt ; bei der Schule | «Dann sind wir zum Bürgeramt gegangen. Dort haben wir uns angemeldet». | «… zum Bürgeramt … angemeldet».
+Q rf | Fatma ist mit dem Fahrrad an der Spree gefahren. | r | «Ich bin mit dem Fahrrad an der Spree gefahren». | «… mit dem Fahrrad an der Spree …».
+Q mc | Was möchte Fatma später arbeiten? | als Ärztin ; *als Erzieherin ; als Verkäuferin | «… später als Erzieherin arbeiten». | «… als Erzieherin …».
+Q order | Sie haben eine Wohnung gesucht. ; Sie sind zum Bürgeramt gegangen. ; Fatma hat die Stadt angesehen. ; Jetzt sucht sie einen Deutschkurs. | الشقة، وبعدين البلدية، وبعدين لفّت المدينة، ودلوقتي بتدوّر على كورس. | Flat, registration office, sightseeing, now a course.
+V Anfang ; Wohnung ; Zimmer ; Bürgeramt ; anmelden ; Konto ; Termin ; Fahrrad ; international ; Nachbarin
+E Am Anfang war alles neu. | في الأول كل حاجة كانت جديدة. | At first everything was new.
+E Ein Konto eröffnen | يفتح حساب في البنك | to open a bank account
+E Klingeln Sie einfach! | اضربي الجرس وخلاص! | Just ring the bell!
+
+@text a1-beruf
+lv A1
+title Was sind Sie von Beruf?
+ar بتشتغل إيه؟
+en What do you do for a living?
+img 
+min 4
+gram Berufe: der Koch – die Köchin · arbeiten als …
+---
+Vier Personen erzählen von ihrer Arbeit.
+
+Elena, 34: „Ich bin Krankenschwester – heute sagt man Pflegefachfrau. Ich arbeite in einem Krankenhaus in Stuttgart. Manchmal arbeite ich in der Nacht. Das ist anstrengend, aber ich helfe gern Menschen.“
+
+Mustafa, 41: „Ich bin Koch und arbeite in einem Restaurant. Ich fange um zehn Uhr an und arbeite bis zehn Uhr abends, mit einer langen Pause am Nachmittag. Am Montag habe ich frei. Ich koche gern, besonders Fisch.“
+
+Julia, 28: „Ich bin Programmiererin. Ich arbeite für eine Firma in Frankfurt, aber oft im Homeoffice. Ich sitze den ganzen Tag am Computer. Mein Job ist interessant, und ich verdiene gut. Aber ich brauche viel Kaffee!“
+
+Ali, 19: „Ich mache eine Ausbildung zum Elektroniker. Drei Tage pro Woche arbeite ich in einer Firma, zwei Tage gehe ich in die Berufsschule. Ich verdiene noch nicht viel, aber ich lerne jeden Tag etwas Neues. Später möchte ich eine eigene Firma haben.“
+---
+Q mc | Wo arbeitet Elena? | in einer Schule ; *in einem Krankenhaus ; in einem Restaurant | «Ich arbeite in einem Krankenhaus in Stuttgart». | «… in einem Krankenhaus …».
+Q rf | Mustafa hat am Montag frei. | r | «Am Montag habe ich frei». | «Am Montag habe ich frei».
+Q mc | Wo arbeitet Julia oft? | im Büro ; *im Homeoffice ; im Café | «… aber oft im Homeoffice». | «… oft im Homeoffice».
+Q rf | Ali geht jeden Tag in die Berufsschule. | f | بيروح مدرسة المهنة يومين بس في الأسبوع. | Only two days a week.
+Q mc | Was möchte Ali später haben? | ein Auto ; *eine eigene Firma ; ein Haus | «Später möchte ich eine eigene Firma haben». | «… eine eigene Firma …».
+Q mc | Wer arbeitet manchmal in der Nacht? | Mustafa ; *Elena ; Julia | Elena قالت: «Manchmal arbeite ich in der Nacht». | Elena: «Manchmal arbeite ich in der Nacht».
+Q order | Elena ; Mustafa ; Julia ; Ali | الأشخاص بالترتيب: إلينا، مصطفى، يوليا، علي. | Elena, Mustafa, Julia, Ali.
+V Beruf ; Krankenhaus ; anstrengend ; Koch ; anfangen ; frei ; Firma ; verdienen ; Ausbildung ; Berufsschule
+E Was sind Sie von Beruf? | حضرتك بتشتغل إيه؟ | What do you do for a living?
+E Ich arbeite als Koch. | أنا شغال طبّاخ. | I work as a cook.
+E Ich mache eine Ausbildung zum … | أنا بعمل تدريب مهني كـ … | I'm training to be a …
+
+@text a1-nachricht
+lv A1
+title Eine Nachricht an Tom
+ar رسالة لتوم
+en A message to Tom
+img 
+min 3
+gram Einladung und Antwort · Uhrzeit und Wochentage
+---
+Hallo Tom,
+
+wie geht es dir? Ich hoffe, gut! Am Samstag habe ich Geburtstag. Ich werde 25. Ich möchte mit Freunden feiern und lade dich herzlich ein. Die Party beginnt um 19 Uhr bei mir zu Hause, in der Gartenstraße 12. Der Bus Nummer 5 hält direkt vor dem Haus.
+
+Ich koche ägyptisches Essen: Koshari und Falafel. Kannst du bitte Getränke mitbringen? Saft oder Wasser ist super. Ich habe keine Kühlbox, aber der Kühlschrank ist groß.
+
+Sag mir bitte bis Donnerstag Bescheid, ob du kommst. Ich freue mich!
+
+Viele Grüße
+Hana
+
+Hallo Hana,
+
+danke für die Einladung! Ich komme sehr gern. Ich bringe Saft und Wasser mit. Kann meine Schwester Lisa auch kommen? Sie ist am Wochenende bei mir. Ich komme aber etwas später, so um halb acht. Am Samstag arbeite ich bis sieben Uhr.
+
+Bis Samstag!
+Tom
+---
+Q mc | Warum feiert Hana? | Sie hat eine neue Wohnung. ; *Sie hat Geburtstag. ; Sie hat die Prüfung bestanden. | «Am Samstag habe ich Geburtstag». | «Am Samstag habe ich Geburtstag».
+Q mc | Wann beginnt die Party? | um 17 Uhr ; *um 19 Uhr ; um 21 Uhr | «Die Party beginnt um 19 Uhr». | «… um 19 Uhr».
+Q rf | Hana kocht Pizza. | f | هتطبخ كشري وفلافل. | She is cooking koshari and falafel.
+Q mc | Was soll Tom mitbringen? | Kuchen ; *Getränke ; Musik | «Kannst du bitte Getränke mitbringen?» | «… Getränke mitbringen?»
+Q rf | Tom kommt mit seiner Schwester. | r | سأل: «Kann meine Schwester Lisa auch kommen?» | He asks if his sister may come.
+Q mc | Warum kommt Tom später? | Er hat keinen Bus. ; *Er arbeitet bis sieben Uhr. ; Er kauft ein Geschenk. | «Am Samstag arbeite ich bis sieben Uhr». | «… arbeite ich bis sieben Uhr».
+Q order | Hana lädt Tom ein. ; Sie sagt, was sie kocht. ; Sie bittet um eine Antwort. ; Tom antwortet. | الدعوة، الأكل، طلب الرد، وبعدين رد توم. | Invitation, food, asking for an answer, Tom's reply.
+V Geburtstag ; feiern ; einladen ; Party ; Getränk ; mitbringen ; Einladung ; später
+E Ich lade dich herzlich ein. | بعزمك من قلبي. | I warmly invite you.
+E Sag mir bitte Bescheid. | قولّي لو سمحت (بلّغني). | Please let me know.
+E Ich freue mich! | أنا مبسوط / مستنّيك! | I'm looking forward to it!

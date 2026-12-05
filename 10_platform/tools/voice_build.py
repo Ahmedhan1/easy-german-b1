@@ -4,6 +4,7 @@
 Voices (Piper, both CC0, run offline – nothing is generated while a student uses the site):
   f = de_DE-kerstin-medium (woman, speaker "A" in dialogues)
   m = de_DE-thorsten-high  (man, speaker "B" and the narrator "N")
+  g, h = de_DE-mls-medium speakers 36 and 22 (a second woman "C" and a second man "D", CC BY 4.0, Multilingual LibriSpeech)
 
   python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
   python3 tools/voice_build.py --list     only count what would be recorded
@@ -19,8 +20,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
-MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high"}
-VO = {"A": "f", "B": "m", "N": "m"}
+MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high", "g": "de_DE-mls-medium", "h": "de_DE-mls-medium"}
+SPK = {"g": 36, "h": 22}          # speakers of the multi-speaker MLS voice: g a second woman, h a second man (chosen by pitch and a Whisper check)
+VO = {"A": "f", "B": "m", "N": "m", "C": "g", "D": "h"}
 
 AB = re.compile(r"^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$")
 END = re.compile(r"[.!?…]+[\"“”»«)']*(?= |$)")
@@ -75,11 +77,16 @@ def items():
     F = json.load(open(os.path.join(SRC, "fun.json"), encoding="utf-8"))
     for it in F["items"]:
         for de, *_ in it["words"]: word(de)
-    L = os.path.join(SRC, "listening.json")
+    L = os.path.join(PUB, "learn", "listening.json")   # built by learn_build.py (listening.json + listening_*.txt)
     if os.path.exists(L):
         for d in json.load(open(L, encoding="utf-8"))["items"]:
             for who, txt in d["lines"]: add(who, txt)
             for de, *_ in d.get("words", []): word(de)
+    S = os.path.join(PUB, "learn", "speaking.json")   # speaking curriculum: model answers and phrases
+    if os.path.exists(S):
+        for u in json.load(open(S, encoding="utf-8"))["units"]:
+            for who, txt in u["lines"]: add(who, txt)
+            for de, *_ in u["phr"]: add("N", de)
     B = os.path.join(PUB, "learn", "beruf.json")   # Ausbildung centre: work dialogues, key words, phrases
     if os.path.exists(B):
         for f in json.load(open(B, encoding="utf-8"))["fields"]:
@@ -98,8 +105,10 @@ def items():
 def record(todo):
     from piper import PiperVoice, SynthesisConfig
     os.makedirs(OUT, exist_ok=True)
-    V = {v: PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx")) for v in {v for v, _ in todo.values()}}
-    cfg = {"f": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "m": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
+    M = {m: PiperVoice.load(os.path.join(VOICES, m + ".onnx")) for m in {MODEL[v] for v, _ in todo.values()}}
+    V = {v: M[MODEL[v]] for v in {v for v, _ in todo.values()}}
+    cfg = {"f": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "m": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7),
+           "g": SynthesisConfig(speaker_id=SPK["g"], length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "h": SynthesisConfig(speaker_id=SPK["h"], length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
     tmp = tempfile.mkdtemp()
     for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
         wav = os.path.join(tmp, k + ".wav")

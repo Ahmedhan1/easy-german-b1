@@ -1,0 +1,92 @@
+// Run from 10_platform: node tests/learn2.js  (needs the site on :8788, see tests/README.md)
+// The content overhaul: grammar topics, speaking curriculum, writing vocabulary, listening library, reading order questions,
+// recommendations — content checks without a browser, then every level in AR (360 px phone), EN (desktop) and DE.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const L = process.env.BASE || 'http://127.0.0.1:8788';
+let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
+const J = (f) => JSON.parse(fs.readFileSync(__dirname + '/../public/learn/' + f + '.json', 'utf8'));
+const R = J('reading'), H = J('listening'), W = J('writing'), S = J('speaking'), G = J('grammar'), VOICE = new Set(J('voice'));
+const LV = ['A1', 'A2', 'B1', 'B2'];
+(async () => {
+  // content: amounts per level, nothing empty, every line recorded
+  for (const lv of LV) {
+    ok(lv + ': ≥15 reading texts', R.texts.filter((t) => t.lv === lv).length >= 15);
+    ok(lv + ': ≥20 listening activities', H.items.filter((t) => t.lv === lv).length >= 20);
+    ok(lv + ': 10 writing tasks', W.tasks.filter((t) => t.lv === lv).length >= 10);
+    ok(lv + ': 8 speaking units', S.units.filter((t) => t.lv === lv).length >= 8);
+    ok(lv + ': ≥6 grammar topics', G.topics.filter((t) => t.lv === lv).length >= 6);
+  }
+  ok('reading: every new text has key words, expressions and a grammar note', R.texts.filter((t) => (t.voc || []).length).every((t) => t.voc.length >= 6 && t.ex.length >= 2 && t.gram));
+  ok('reading: there are order questions', R.texts.some((t) => t.q.some((q) => q.t === 'order')));
+  ok('listening: new items have a kind, a task before listening and ≥4 questions', H.items.filter((d) => d.kind).length >= 68 && H.items.filter((d) => d.kind).every((d) => d.pre && d.q.length >= 4 && d.words.length >= 5));
+  ok('listening: four different voices are used', new Set(H.items.flatMap((d) => d.lines.map((l) => l[0]))).size >= 5);
+  ok('writing: every task has points, phrases, checklist and a model answer', W.tasks.every((t) => t.points.length >= 3 && t.red.length >= 3 && t.check.length >= 3 && t.model.length > 60));
+  ok('writing: tasks are marked as practice, not official exams', W.tasks.every((t) => /^Übung im Format/.test(t.exam)));
+  ok('grammar: every topic has rule, forms, mistakes, 6 exercises and 2 videos', G.topics.every((g) => g.r.ar && g.r.en && g.f.length >= 3 && g.x.length >= 3 && g.q.length >= 6 && g.v.length === 2));
+  ok('grammar: every exercise has 3 different options and an explanation', G.topics.every((g) => g.q.every((q) => new Set(q.o).size === 3 && q.x.ar && q.x.en)));
+  { const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.resolve({ json: () => [] }), undefined); return w.DSpeak; })();
+    const VO = { A: 'f', B: 'm', N: 'm', C: 'g', D: 'h' }, miss = [];
+    for (const u of S.units) for (const [w, t] of u.lines) for (const x of DS.split(t)) if (!VOICE.has(DS.key(VO[w], x))) miss.push(x);
+    for (const d of H.items) for (const [w, t] of d.lines) for (const x of DS.split(t)) if (!VOICE.has(DS.key(VO[w], x))) miss.push(x);
+    ok('audio: every listening and speaking line is recorded', !miss.length, miss.length + ' missing: ' + miss.slice(0, 2).join(' | ')); }
+
+  const b = await chromium.launch(); const errs = [];
+  const ts = String(Date.now()).slice(-7);
+  const reg = await b.newContext(), rp = await reg.newPage(); await rp.goto(L + '/account/');
+  const r = await rp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Lern', last_name: 'Zwei', phone: '0108' + ts, email: 'learn2' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1996-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((x) => x.json()), ts);
+  ok('student registered', r.ok, JSON.stringify(r).slice(0, 80));
+  const cookies = await reg.cookies(); await reg.close();
+  for (const [lg, vp] of [['ar', { width: 360, height: 780 }], ['en', { width: 1280, height: 860 }], ['de', { width: 360, height: 780 }]]) {
+    const c = await b.newContext({ viewport: vp, locale: lg }); await c.addCookies(cookies);
+    await c.addInitScript(() => { window.SpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [[{ transcript: 'Ich heiße Leila und ich komme aus dem Libanon. Ich wohne in Köln und spreche Arabisch.' }]] }); this.onend && this.onend(); }, 60); } stop() {} abort() {} }; });
+    await c.addInitScript((lg) => { try { localStorage.setItem('lang', lg); localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} }, lg);
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
+    const over = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const voices = []; p.on('response', (x) => { if (/\/voice\/[fmgh][0-9a-f]{8}\.mp3/.test(x.url())) voices.push(x.url().match(/voice\/(\w)/)[1] + x.status()); });
+    await p.goto(L + '/app/#learn'); await p.waitForSelector('.lw', { timeout: 15000 }).catch(() => {});
+    // grammar: list per level, topic page, exercises
+    for (const lv of LV) {
+      await p.evaluate((lv) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['gram', lv]); document.body.appendChild(b); b.click(); }, lv);
+      await p.waitForSelector('[data-lgo*="gram"][data-lgo*="-"]'); const n = (await p.$$('.card [data-lgo*="\\"gram\\""]')).length;
+      ok(`${lg} ${lv}: grammar list shows every topic`, n === G.topics.filter((g) => g.lv === lv).length, String(n));
+    }
+    const g = G.topics.find((x) => x.lv === 'A2');
+    await p.evaluate((id) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['gram', 'A2', id]); document.body.appendChild(b); b.click(); }, g.id);
+    await p.waitForSelector('.gtab');
+    ok(lg + ': grammar topic shows rule, forms table and mistakes', (await p.$$('.gtab tr')).length === g.f.length + 1 && (await p.$$('.gvp')).length === 2);
+    await p.click('.gvp'); ok(lg + ': grammar video plays inside the platform', /youtube-nocookie\.com\/embed\/[\w-]{11}\?autoplay=1/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    await p.$$eval('#qz-g-' + g.id + ' .qz', (qs) => qs.forEach((q) => q.querySelector('.o[data-k="0"]').click()));
+    await p.click('[data-qcheck="g-' + g.id + '"]');
+    ok(lg + ': grammar exercises all right → 6 of 6', /6/.test(await p.$eval('#qz-g-' + g.id + ' .qres', (e) => e.textContent)) && (await p.$$('#qz-g-' + g.id + ' .x')).length > 0);
+    ok(lg + ': grammar page fits the screen', (await over()) <= 1);
+    // speaking: list, unit with photo, phrases, recorded model, speech check, checklist
+    await p.click('#nav button[data-v=speak]'); await p.waitForSelector('[data-lgo*="s-a"], [data-lgo*="s-b"]');
+    ok(lg + ': speaking list shows the units', (await p.$$('[data-lgo*="\\"s-"]')).length >= 8);
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'A1', 's-a1-vorstellen']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
+    voices.length = 0; await p.click('#spMp'); await p.waitForTimeout(1500);
+    ok(lg + ': speaking model answer plays a recorded voice', voices.some((v) => /200$/.test(v)), voices.join(','));
+    await p.click('#spMx'); ok(lg + ': model text shown', await p.$eval('#spMl', (e) => e.style.display === 'block'));
+    if (await p.$('#spSr')) { await p.click('#spSr'); await p.waitForTimeout(300); ok(lg + ': speech check lists the key words used', (await p.$$eval('#spSo .chip', (x) => x.filter((c) => /✅/.test(c.textContent)).length)) >= 3); }
+    await p.$$eval('.spCk', (x) => x.forEach((c) => (c.checked = true))); await p.click('#spDn');
+    ok(lg + ': speaking unit can be marked as done', /✓/.test(await p.$eval('#spDn', (e) => e.textContent)));
+    ok(lg + ': speaking page fits the screen', (await over()) <= 1);
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'B1', 's-b1-bild-pflege']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
+    ok(lg + ': picture description shows the licensed photo', await p.waitForFunction(() => { const e = document.querySelector('.wt img'); return e && e.complete && e.naturalWidth > 0; }, null, { timeout: 8000 }).then(() => true, () => false));
+    // writing: practice note and vocabulary
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['write', 'B2', 'b2-w6']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#wtx');
+    ok(lg + ': writing task shows its vocabulary', (await p.$$('.wt .vtab tr')).length >= 4);
+    // reading with an order question; text without a photo has no broken image
+    const t = R.texts.find((x) => x.lv === 'B1' && x.q.some((q) => q.t === 'order'));
+    await p.evaluate((id) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'B1', id]); document.body.appendChild(b); b.click(); }, t.id); await p.waitForSelector('.ordP');
+    const ordQ = t.q.find((q) => q.t === 'order'); for (let k = 0; k < ordQ.o.length; k++) await p.click(`.ordP .o[data-k="${k}"]`);
+    await p.click('[data-qcheck]'); ok(lg + ': reading order question checks the order', (await p.$$('.ordA .o.ok')).length === ordQ.o.length);
+    ok(lg + ': no broken images on the reading list', await p.evaluate(async () => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'A2']); document.body.appendChild(b); b.click(); await new Promise((r) => setTimeout(r, 1500)); return [...document.querySelectorAll('img')].every((i) => i.complete && i.naturalWidth > 0); }));
+    // learning path: grammar step and recommendations after a weak result
+    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    ok(lg + ': learning path starts with grammar', /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
+    await c.close();
+  }
+  ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
+  await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();
