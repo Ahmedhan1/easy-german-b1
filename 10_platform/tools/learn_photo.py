@@ -7,7 +7,7 @@ Prompts are in content/learn/photos.tsv (id <TAB> scene description); PHOTOS=pho
 speaking, grammar and job topics. Existing files are kept unless named on the command line."""
 import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "public", "learn", "img", "gen")
+OUT = os.environ.get("OUT") or os.path.join(ROOT, "public", "learn", "img", "gen")   # OUT/W/H env: other uses (e.g. marketing photos)
 STYLE = ", editorial photograph, natural light, realistic, sharp focus, Germany, no text, no letters"
 
 
@@ -22,7 +22,7 @@ def main():
     pipe = DiffusionPipeline.from_pretrained("SimianLuo/LCM_Dreamshaper_v7", torch_dtype=torch.float32, safety_checker=None)
     for n, (i, p) in enumerate(todo, 1):
         g = torch.Generator().manual_seed(int(os.environ.get("SEED", "7")))
-        img = pipe(prompt=p + STYLE, num_inference_steps=6, guidance_scale=8.0, width=768, height=512, generator=g).images[0]
+        img = pipe(prompt=p + STYLE, num_inference_steps=6, guidance_scale=8.0, width=int(os.environ.get("W", "768")), height=int(os.environ.get("H", "512")), generator=g).images[0]
         img.save(os.path.join(OUT, i + ".webp"), "WEBP", quality=78)
         print(f"{n}/{len(todo)} {i}", flush=True)
 
