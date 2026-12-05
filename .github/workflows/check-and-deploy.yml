@@ -25,6 +25,10 @@ on:
         description: "Build the PDF edition of every book and upload it to the private R2 bucket (pdf/band<N>.pdf, for the PDF shop)"
         type: boolean
         default: false
+      library_extras:
+        description: "Add the companion material (word list, transcripts, solutions) of the library books from the Drive to the live books (dabei:kb:/band109 only)"
+        type: boolean
+        default: false
 concurrency: { group: check-and-deploy, cancel-in-progress: false }
 env:
   CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
@@ -81,6 +85,18 @@ jobs:
       - name: Clean up
         if: always()
         run: rm -rf "$RUNNER_TEMP/bk" "$RUNNER_TEMP/pdf" 05_digital/scale/dist
+
+  # Menschen im Beruf – Pflege B1: the publisher's word list, transcripts and solutions, parsed per Lektion and merged into
+  # its Kursbuch (dabei:kb:/band109). The source comes from the owner's Drive at run time; nothing of it goes into git.
+  library_extras:
+    if: inputs.library_extras
+    runs-on: ubuntu-latest
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q unrar poppler-utils > /dev/null
+      - name: Parse and merge (writes only dabei:kb:/band109)
+        run: python3 05_digital/scale/kursbuch/kb_extras.py live | tee -a "$GITHUB_STEP_SUMMARY"
 
   test_account:
     if: inputs.test_account != ''
