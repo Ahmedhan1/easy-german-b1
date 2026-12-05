@@ -17,6 +17,20 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     await p.goto(BK + '/a2');
     const l2 = await p.$$eval('a[data-lib]', (a) => a.map((x) => x.className));
     ok('A2 library books shown locked for an A1 licence', l2.length === 3 && l2.every((x) => /lock/.test(x)));
+    // publishers: every book under its own publisher with its real cover; Easy German never mixed in
+    await p.goto(BK + '/');
+    const pubs = await p.$$eval('.pubgrid a.pub', (a) => a.map((x) => [x.getAttribute('href'), x.querySelector('b').textContent]));
+    ok('library home lists the publishers (Schubert, Klett, Hueber, Cornelsen)', pubs.length === 4 && ['schubert', 'klett', 'hueber', 'cornelsen'].every((id) => pubs.some((x) => x[0] === '/verlag/' + id)), JSON.stringify(pubs));
+    const want = { klett: ['NW-A1', 'NWU-A1', 'NW-A2', 'NWU-A2'], hueber: ['FIT-A1', 'ZB1', 'MIB-P'], cornelsen: ['PT-A2'], schubert: ['BEG-A1', 'BEG-A2', 'BEG-B1', 'ERK-B2', 'SP-B1', 'SP-B2'] };
+    for (const [id, codes] of Object.entries(want)) {
+      await p.goto(BK + '/verlag/' + id); await p.waitForLoadState('load');
+      const cv = await p.$$eval('.grid a.bk img', (im) => im.map((i) => [i.getAttribute('src').match(/covers\/(.+)\.webp/)?.[1], i.complete && i.naturalWidth > 100]));
+      const txt = await p.textContent('main');
+      ok(`${id}: its own books with real covers (${codes.join(', ')}), no Easy German`, cv.length === codes.length && codes.every((c) => cv.some((x) => x[0] === c && x[1])) && !/Easy German/i.test(txt), JSON.stringify(cv));
+    }
+    const bk = await p.goto(BK + '/buch/beg-a1'); 
+    ok('Begegnungen A1+ has its own book page (Schubert, real cover)', bk.status() === 200 && /Begegnungen A1\+/.test(await p.textContent('h1')) && /Schubert/.test(await p.textContent('main')));
+    ok('a library book link goes to its pages', (await p.goto(BK + '/buch/nw-a1')).url().endsWith('/band101/'));
     const st = await p.evaluate(async () => [(await fetch('/band104/')).status, (await fetch('/band104/kursbuch.json')).status, (await fetch('/api/progress?band=104')).status, (await fetch('/api/progress?band=101')).status]);
     ok('other level closed (book, data, progress), own level open', st[0] === 403 && st[1] === 403 && st[2] === 403 && st[3] === 200, st.join(' '));
     await p.evaluate(() => { localStorage.removeItem('dabei-kb-101'); localStorage.removeItem('dabei-kb-101:last'); localStorage.setItem('dabei-explain', 'ar'); });
