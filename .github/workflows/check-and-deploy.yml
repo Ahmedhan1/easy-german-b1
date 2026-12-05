@@ -19,7 +19,7 @@ on:
         description: "Tests to run (empty = all), e.g. audit2 synctest"
         default: ""
       test_account:
-        description: "Create/refresh the QA test student in production: <email> <password hash salt:pbkdf2> (the password itself is never given here)"
+        description: "Create/refresh a test student in production: <email> <password hash salt:pbkdf2> [label, e.g. Demo for the marketing account] (the password itself is never given here)"
         default: ""
       pdfs:
         description: "Build the PDF edition of every book and upload it to the private R2 bucket (pdf/band<N>.pdf, for the PDF shop)"
