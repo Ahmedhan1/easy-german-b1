@@ -67,7 +67,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     voices.length = 0; await p.click('#spMp'); await p.waitForTimeout(1500);
     ok(lg + ': speaking model answer plays a recorded voice', voices.some((v) => /200$/.test(v)), voices.join(','));
     await p.click('#spMx'); ok(lg + ': model text shown', await p.$eval('#spMl', (e) => e.style.display === 'block'));
-    if (await p.$('#spSr')) { await p.click('#spSr'); await p.waitForTimeout(300); ok(lg + ': speech check lists the key words used', (await p.$$eval('#spSo .chip', (x) => x.filter((c) => /✅/.test(c.textContent)).length)) >= 3); }
+    if (await p.$('#spSr')) { await p.click('#spSr'); await p.waitForTimeout(300); ok(lg + ': speech check lists the key words used', (await p.$$eval('#spSo .chip', (x) => x.filter((c) => /✓/.test(c.textContent)).length)) >= 3); }
     await p.$$eval('.spCk', (x) => x.forEach((c) => (c.checked = true))); await p.click('#spDn');
     ok(lg + ': speaking unit can be marked as done', /✓/.test(await p.$eval('#spDn', (e) => e.textContent)));
     ok(lg + ': speaking page fits the screen', (await over()) <= 1);
