@@ -3,7 +3,8 @@
 (LCM Dreamshaper v7, MIT licence) and saved as WebP in public/learn/img/gen/<id>.webp. Nothing is generated while students use the app.
 
   /opt/sd/bin/python tools/learn_photo.py [id ...]      (venv: torch CPU + diffusers)
-Prompts are in content/learn/photos.tsv (id <TAB> scene description). Existing files are kept unless named on the command line."""
+Prompts are in content/learn/photos.tsv (id <TAB> scene description); PHOTOS=photos_more.tsv for listening, writing,
+speaking, grammar and job topics. Existing files are kept unless named on the command line."""
 import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "learn", "img", "gen")
@@ -11,7 +12,7 @@ STYLE = ", editorial photograph, natural light, realistic, sharp focus, Germany,
 
 
 def main():
-    rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "content", "learn", "photos.tsv"), encoding="utf-8") if l.strip() and not l.startswith("#")]
+    rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "content", "learn", os.environ.get("PHOTOS", "photos.tsv")), encoding="utf-8") if l.strip() and not l.startswith("#")]
     only = set(sys.argv[1:]); os.makedirs(OUT, exist_ok=True)
     todo = [(i, p) for i, p in rows if (i in only) or (not only and not os.path.exists(os.path.join(OUT, i + ".webp")))]
     if not todo: return print("nothing to draw")

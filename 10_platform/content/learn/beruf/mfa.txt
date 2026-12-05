@@ -82,3 +82,29 @@ w: auffällig | فيه حاجة مش طبيعية | abnormal
 q: Was hat Herr Okafor heute getrunken? | ein Glas Wasser | einen Kaffee | nichts | «nur ein Glas Wasser» | Only a glass of water.
 q: Warum soll er sich hinlegen? | Ihm wird bei Blut manchmal schlecht. | Er ist sehr müde. | Er hat Rückenschmerzen. | «Mir wird bei Blut manchmal schlecht.» | He sometimes feels faint at the sight of blood.
 q: Wann ruft die Ärztin an? | wenn der Befund auffällig ist | immer nach drei Tagen | morgen früh | «Die Ärztin ruft Sie an, wenn etwas auffällig ist.» | Only if something is abnormal.
+
+@unit b-mfa-rezept | B1 | Rezept und Überweisung am Empfang
+who: A=Frau Vogel (MFA); B=Herr Öztürk (Patient)
+sit.ar: مريض جاي ياخد روشتة وتحويل لطبيب متخصص، والمساعدة بتشرح له الخطوات.
+sit.en: A patient picks up a prescription and a referral; the assistant explains the next steps.
+B: Guten Tag, ich möchte mein Rezept abholen. Ich habe gestern angerufen.
+A: Guten Tag. Ihre Versichertenkarte, bitte.
+B: Hier, bitte.
+A: Danke. Das Rezept ist fertig, es ist ein E-Rezept. Sie können es mit der Karte direkt in der Apotheke einlösen.
+B: Ah, ich brauche also kein Papier?
+A: Genau. Die Ärztin hat Ihnen außerdem eine Überweisung zum Orthopäden geschrieben.
+B: Muss ich da selbst einen Termin machen?
+A: Ja. Auf der Überweisung steht ein Code. Damit bekommen Sie über die Terminservicestelle schneller einen Termin.
+B: Und wie lange ist die Überweisung gültig?
+A: Bis zum Ende des Quartals, also bis Ende März.
+B: Gut, das schaffe ich. Danke für die Erklärung!
+A: Gern. Gute Besserung, Herr Öztürk!
+w: das Rezept, -e | الروشتة | prescription
+w: die Versichertenkarte | كارت التأمين الصحي | health insurance card
+w: einlösen | يصرف | to redeem
+w: die Überweisung, -en | التحويل لطبيب تاني | referral
+w: gültig | ساري | valid
+w: das Quartal | ربع السنة | quarter
+q: Wo löst Herr Öztürk das E-Rezept ein? | in der Apotheke mit seiner Karte | am Empfang | beim Orthopäden | «Sie können es mit der Karte direkt in der Apotheke einlösen.» | At the pharmacy with his card.
+q: Wer macht den Termin beim Orthopäden? | Herr Öztürk selbst | Frau Vogel | die Ärztin | «Muss ich da selbst einen Termin machen?» – «Ja.» | He does it himself.
+q: Bis wann ist die Überweisung gültig? | bis Ende März | eine Woche | ein Jahr | «Bis zum Ende des Quartals, also bis Ende März.» | Until the end of March.

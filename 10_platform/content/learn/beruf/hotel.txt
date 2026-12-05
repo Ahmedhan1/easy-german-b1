@@ -78,3 +78,29 @@ w: einladen | يعزم | to invite
 q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen der Bar. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über der Bar.» | The bar below was loud.
 q: Was bietet die Rezeptionistin an? | ein ruhiges Zimmer ohne Aufpreis | Geld zurück | ein Frühstück im Zimmer | «ein ruhiges Zimmer zum Innenhof … ohne Aufpreis» | A quiet room at no extra cost.
 q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Bar leiser. | Er trägt das Gepäck. | الفنّي رايح الأوضة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
+
+@unit b-ho-fruehstueck | A2 | Am Frühstücksbuffet
+who: A=Frau Lindqvist (Gast); B=Jonas (Azubi)
+sit.ar: ضيفة في الفندق بتسأل عن الفطار، والمتدرّب بيساعدها.
+sit.en: A hotel guest asks about breakfast and the trainee helps her.
+B: Guten Morgen! Welche Zimmernummer haben Sie, bitte?
+A: Zweihundertvierzehn.
+B: Danke. Möchten Sie drinnen oder auf der Terrasse sitzen?
+A: Auf der Terrasse, bitte. Bis wann gibt es Frühstück?
+B: Unter der Woche bis zehn Uhr, am Wochenende bis halb elf.
+A: Gibt es auch etwas ohne Gluten?
+B: Ja, glutenfreies Brot liegt links am Buffet, extra verpackt. Ich kann Ihnen auch ein Brötchen aufbacken.
+A: Das ist nett. Und kann ich Tee bekommen?
+B: Natürlich. Schwarzen Tee, grünen Tee oder Pfefferminze?
+A: Grünen Tee, bitte.
+B: Kommt sofort. Eier machen wir auch frisch, wie Sie möchten: gekocht, als Spiegelei oder Rührei.
+A: Ein Rührei wäre toll, danke!
+w: das Buffet | البوفيه | buffet
+w: die Terrasse | التراس | terrace
+w: unter der Woche | أيام الأسبوع | on weekdays
+w: aufbacken | يسخّن العيش في الفرن | to warm up (bread)
+w: das Spiegelei | البيض العيون | fried egg
+w: das Rührei | البيض المخفوق | scrambled eggs
+q: Bis wann gibt es am Samstag Frühstück? | bis halb elf | bis zehn | bis elf | «am Wochenende bis halb elf» | Until 10:30.
+q: Wo liegt das glutenfreie Brot? | links am Buffet | auf der Terrasse | in der Küche | «glutenfreies Brot liegt links am Buffet» | On the left of the buffet.
+q: Was möchte Frau Lindqvist trinken? | grünen Tee | schwarzen Tee | Kaffee | «Grünen Tee, bitte.» | Green tea.

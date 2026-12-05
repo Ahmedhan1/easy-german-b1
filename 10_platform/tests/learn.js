@@ -37,6 +37,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   const reg = await b.newContext(), rp = await reg.newPage(); await rp.goto(L + '/account/');
   const r = await rp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Lern', last_name: 'Test', phone: '0109' + ts, email: 'learn' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1996-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), ts);
   ok('student registered', r.ok, JSON.stringify(r).slice(0, 80));
+  await require('./fixture').enrolEmail(L, 'learn' + ts + '@example.com');   // the learning area is for subscribers
   const cookies = await reg.cookies(); await reg.close();
   for (const [lg, vp] of [['ar', { width: 360, height: 780 }], ['en', { width: 1280, height: 860 }], ['de', { width: 360, height: 780 }]]) {
     const c = await b.newContext({ viewport: vp, locale: lg }); await c.addCookies(cookies);

@@ -26,4 +26,12 @@ async function ensureStudent(L, adminPw = 'local-test-pass-123') {
   }
   return STUDENT;
 }
-module.exports = { STUDENT, ensureStudent, sql };
+// the learning area is for subscribers only: a freshly registered test student is enrolled like the admin does it
+async function enrolEmail(L, email, levels = ['A1', 'A2', 'B1', 'B2'], adminPw = 'local-test-pass-123') {
+  const a = await call(L, '/api/admin/login', { password: adminPw }); const ac = cookieOf(a.r);
+  const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
+  const e = await call(L, '/api/admin/students', { id: uid, action: 'enroll', levels, package: 'test', months: 6, sessions: 0, trainer_id: '' }, ac);
+  if (!e.j.ok) throw new Error('fixture: could not enrol ' + email + ': ' + JSON.stringify(e.j));
+  return e.j;
+}
+module.exports = { STUDENT, ensureStudent, enrolEmail, sql };

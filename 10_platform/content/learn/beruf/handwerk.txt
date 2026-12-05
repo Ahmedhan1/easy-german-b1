@@ -48,6 +48,31 @@ q: Was hat die Dame an Tisch sieben? | eine Nussallergie | eine Sesamallergie | 
 q: Was nimmt Malik statt der Cashewkerne? | Sesam | Erdnüsse | nichts | «Ich nehme stattdessen Sesam.» | Sesame.
 q: Wozu ist der rote Zettel? | damit niemand die Teller verwechselt | damit der Gast bezahlt | damit das Essen warm bleibt | «damit niemand die Teller verwechselt» | So nobody mixes up the plates.
 
+@unit b-ko-misenplace | A2 | Mise en place am Morgen
+who: A=Frau Berger (Küchenchefin); B=Amir (Azubi)
+sit.ar: الشيف بتوزّع شغل التحضير الصبح على المتدرّب قبل ما المطعم يفتح.
+sit.en: The head chef gives the trainee his preparation tasks in the morning before the restaurant opens.
+A: Guten Morgen, Amir. Heute haben wir achtzig Reservierungen. Wir müssen schnell sein.
+B: Guten Morgen! Was soll ich zuerst machen?
+A: Schäl bitte zuerst die Kartoffeln, ungefähr zehn Kilo. Dann schneidest du die Zwiebeln in kleine Würfel.
+B: Alles klar. Und die Kräuter?
+A: Die Petersilie wäschst du und hackst sie fein. Den Schnittlauch schneidest du erst kurz vor dem Service.
+B: Warum erst später?
+A: Weil er sonst nicht mehr frisch aussieht.
+B: Verstanden. Soll ich auch die Soße vorbereiten?
+A: Nein, die mache ich selbst. Aber kontrolliere bitte noch die Temperatur im Kühlraum und schreib sie in die Liste.
+B: Mache ich. Um wie viel Uhr ist Teambesprechung?
+A: Um halb zwölf. Bis dahin muss alles fertig sein.
+w: die Reservierung, -en | الحجز | reservation
+w: schälen | يقشّر | to peel
+w: die Zwiebel, -n | البصلة | onion
+w: der Würfel, - | المكعّب | cube
+w: hacken | يفرم | to chop
+w: der Kühlraum | غرفة التبريد | cold room
+q: Was soll Amir zuerst machen? | die Kartoffeln schälen | die Soße kochen | den Schnittlauch schneiden | «Schäl bitte zuerst die Kartoffeln» | Peel the potatoes.
+q: Warum schneidet Amir den Schnittlauch erst später? | Sonst sieht er nicht mehr frisch aus. | Er ist noch nicht geliefert. | Die Chefin braucht ihn nicht. | «Weil er sonst nicht mehr frisch aussieht.» | Otherwise it no longer looks fresh.
+q: Was schreibt Amir in die Liste? | die Temperatur im Kühlraum | die Reservierungen | die Zutaten für die Soße | «kontrolliere bitte noch die Temperatur im Kühlraum und schreib sie in die Liste» | The cold-room temperature.
+
 @field handel | shopping-cart | A2–B1 | Kaufmann / Kauffrau im Einzelhandel | البيع في المحلات (Kaufmann/-frau im Einzelhandel) | Retail sales (Kaufmann/-frau im Einzelhandel)
 x.ar: Ausbildung مزدوجة 3 سنين (أو سنتين لوظيفة Verkäufer/in). البيع، ونصيحة الزباين، والكاشير، والمخزن، والعروض. فيها كلام كتير مع الناس، فمناسبة جدًا لتقوية الألماني.
 x.en: A 3-year dual Ausbildung (or 2 years for Verkäufer/in): selling, advising customers, the till, stock and promotions. Lots of talking to people, which is great for your German.
@@ -97,6 +122,32 @@ w: günstiger | أرخص | cheaper
 q: Warum braucht die Kundin bequeme Schuhe? | Sie steht bei der Arbeit den ganzen Tag. | Sie läuft einen Marathon. | Sie hat Rückenschmerzen. | «Ich stehe den ganzen Tag.» | She stands all day at work.
 q: Wo findet Yusuf Größe 39? | im Lager | im Regal | in einem anderen Geschäft | «Ich schaue gern im Lager nach.» – ولقاها. | In the stockroom.
 q: Wie viel kosten die Schuhe diese Woche? | 20 % weniger als 79 € | 79 € | 59 € plus 20 % | «Neunundsiebzig Euro, diese Woche zwanzig Prozent günstiger.» | 20 % off €79.
+
+@unit b-ha-umtausch | B1 | Umtausch an der Kasse
+who: A=Frau Wolf (Kundin); B=Lukas (Azubi)
+sit.ar: زبونة راجعة المحل عايزة تبدّل جاكيت اشترته، والمتدرّب بيشرح لها القواعد.
+sit.en: A customer comes back to exchange a jacket she bought, and the trainee explains the rules to her.
+A: Guten Tag. Ich habe letzte Woche diese Jacke gekauft. Sie ist mir leider zu klein.
+B: Das tut mir leid. Haben Sie den Kassenbon dabei?
+A: Ja, hier ist er.
+B: Danke. Sie haben die Jacke vor neun Tagen gekauft, das ist kein Problem. Bei uns kann man innerhalb von vierzehn Tagen umtauschen.
+A: Gut. Haben Sie sie eine Nummer größer?
+B: Moment, ich schaue im System nach. In Größe L ist sie leider nicht mehr da, aber wir können sie für Sie bestellen.
+A: Wie lange dauert das?
+B: Etwa drei Werktage. Oder möchten Sie lieber einen Gutschein?
+A: Kann ich nicht einfach das Geld zurückbekommen?
+B: Bei Umtausch ohne Mangel geben wir leider kein Geld zurück, nur einen Gutschein oder eine neue Ware.
+A: Na gut, dann bestellen Sie bitte Größe L.
+B: Gern. Ich brauche nur Ihre Telefonnummer, dann rufen wir Sie an.
+w: der Kassenbon, -s | إيصال الكاشير | receipt
+w: umtauschen | يبدّل | to exchange
+w: innerhalb von | خلال | within
+w: der Werktag, -e | يوم عمل | working day
+w: der Gutschein, -e | القسيمة / الفاوتشر | voucher
+w: der Mangel | العيب | defect
+q: Warum bringt Frau Wolf die Jacke zurück? | Sie ist zu klein. | Sie hat einen Mangel. | Die Farbe gefällt ihm nicht. | «Sie ist mir leider zu klein.» | It is too small.
+q: Wie lange kann man in diesem Geschäft umtauschen? | 14 Tage | 9 Tage | 3 Werktage | «innerhalb von vierzehn Tagen umtauschen» | 14 days.
+q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | das Geld zurück | nichts | «nur einen Gutschein oder eine neue Ware» | A voucher or new goods.
 
 @field logistik | truck | A2–B1 | Fachkraft für Lagerlogistik | المخازن واللوجستيات (Fachkraft für Lagerlogistik) | Warehouse logistics
 x.ar: Ausbildung مزدوجة 3 سنين (أو سنتين لـ Fachlagerist). استلام البضاعة، وفحصها، وتخزينها، وتجهيز الطلبات، والشحن، والسواقة على الـ Gabelstapler بعد التدريب. الشغل عملي، والأمان فيه أهم حاجة.
@@ -148,6 +199,31 @@ q: Wie viele Paletten fehlen? | zwei | zehn | zwölf | 12 مكتوبة و10 وص
 q: Was soll Tobias zuerst mit den nassen Kartons machen? | Fotos machen | sie ins Regal stellen | sie wegwerfen | «Dann bitte zuerst Fotos» | Take photos first.
 q: Was soll Tobias anziehen? | die Warnweste | Handschuhe | einen Helm | «denk an die Warnweste» | The hi-vis vest.
 
+@unit b-lo-kommission | A2 | Kommissionieren mit dem Scanner
+who: A=Frau Krause (Schichtleiterin); B=Daniel (Azubi)
+sit.ar: مسؤولة الوردية بتشرح للمتدرّب إزاي يجهّز طلب بالسكانر في المخزن.
+sit.en: The shift leader shows the trainee how to pick an order with the scanner in the warehouse.
+A: Daniel, heute kommissionierst du zum ersten Mal allein. Hast du den Scanner?
+B: Ja, hier. Was muss ich machen?
+A: Du scannst zuerst den Auftrag. Dann zeigt dir der Scanner den Lagerplatz, zum Beispiel Gang vier, Regal zwölf.
+B: Und dann nehme ich die Ware aus dem Regal?
+A: Genau. Aber du scannst immer auch den Artikel. So sieht das System, ob es der richtige ist.
+B: Was mache ich, wenn das Fach leer ist?
+A: Dann drückst du auf „Fehlmenge" und sagst mir Bescheid.
+B: Okay. Und wohin bringe ich die fertigen Pakete?
+A: Zur Packstation am Tor zwei. Und denk an die Sicherheitsschuhe und die Warnweste!
+B: Habe ich an. Wie viele Aufträge schaffe ich pro Stunde?
+A: Am Anfang vielleicht zehn. Keine Sorge, Genauigkeit ist wichtiger als Tempo.
+w: kommissionieren | يجهّز الطلبات من المخزن | to pick orders
+w: der Auftrag, Aufträge | الطلب / الأوردر | order
+w: der Lagerplatz | مكان التخزين | storage location
+w: der Gang, Gänge | الممر | aisle
+w: die Fehlmenge | كمية ناقصة | shortage
+w: die Warnweste | السديري العاكس | high-visibility vest
+q: Was scannt Daniel zuerst? | den Auftrag | den Artikel | das Paket | «Du scannst zuerst den Auftrag.» | The order.
+q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge" und sagt Bescheid. | Er nimmt einen anderen Artikel. | Er wartet eine Stunde. | «Dann drückst du auf „Fehlmenge" und sagst mir Bescheid.» | He presses "shortage" and tells her.
+q: Was ist am Anfang wichtiger? | Genauigkeit | Tempo | Pausen | «Genauigkeit ist wichtiger als Tempo.» | Accuracy.
+
 @field kfz | car | B1 | Kfz-Mechatroniker/in | ميكانيكا وكهربا العربيات (Kfz-Mechatroniker) | Car mechatronics technician
 x.ar: Ausbildung مزدوجة 3 سنين ونص في ورشة. صيانة، وكشف أعطال بالكمبيوتر، وكهربا العربيات، والعربيات الكهربا. وظيفة مطلوبة جدًا، والكلام فيها مع الزبون ومع الزمايل عن الأعطال والأسعار.
 x.en: A 3.5-year dual Ausbildung in a workshop: servicing, computer diagnostics, vehicle electrics and electric cars. Very much in demand; you talk with customers and colleagues about faults and prices.
@@ -196,3 +272,29 @@ w: voraussichtlich | غالبًا / متوقع | probably
 q: Was ist das Problem? | Die Bremsen quietschen. | Der Motor startet nicht. | Ein Reifen ist kaputt. | «Mein Auto macht beim Bremsen so ein komisches Quietschen.» | The brakes squeak.
 q: Wie viel kostet es, wenn auch die Scheiben kaputt sind? | ungefähr 400 € | ungefähr 200 € | 16 € | «eher vierhundert» | About €400.
 q: Was möchte die Kundin? | einen Anruf vor der Reparatur | ein Ersatzauto | sofort bezahlen | «Rufen Sie mich bitte an, bevor Sie etwas reparieren?» | A call before any repair.
+
+@unit b-kfz-anruf | A2 | Das Auto ist fertig
+who: A=Frau Schulz (Kundin); B=Kerem (Azubi)
+sit.ar: المتدرّب بيتصل بزبونة يقولها إن عربيتها خلصت، وبيشرح لها اتعمل فيها إيه والتكلفة.
+sit.en: The trainee calls a customer to say her car is ready and explains the work and the cost.
+B: Guten Tag, Frau Schulz. Hier ist Kerem von der Autowerkstatt Neumann.
+A: Ah, hallo! Ist mein Auto schon fertig?
+B: Ja, Sie können es ab fünfzehn Uhr abholen. Wir haben die Inspektion gemacht und das Öl gewechselt.
+A: Sehr gut. Gab es noch Probleme?
+B: Ja, die Bremsbeläge vorne waren stark abgenutzt. Wir haben Sie heute Morgen angerufen, aber niemand ist rangegangen.
+A: Oh, Entschuldigung. Haben Sie sie gewechselt?
+B: Nein, ohne Ihre Erlaubnis machen wir das nicht. Sollen wir sie wechseln?
+A: Ja, bitte. Was kostet das?
+B: Ungefähr hundertachtzig Euro extra, mit Arbeit. Dann ist das Auto morgen Vormittag fertig.
+A: In Ordnung. Und wie viel kostet alles zusammen?
+B: Etwa vierhundertzwanzig Euro. Die genaue Rechnung bekommen Sie bei der Abholung.
+A: Danke, dann komme ich morgen um elf.
+w: die Werkstatt, Werkstätten | الورشة | garage, workshop
+w: abholen | يستلم | to pick up
+w: die Inspektion | الصيانة الدورية | service
+w: der Bremsbelag, -beläge | تيل الفرامل | brake pad
+w: abgenutzt | مستهلك | worn
+w: die Erlaubnis | الإذن | permission
+q: Was hat die Werkstatt schon gemacht? | die Inspektion und den Ölwechsel | neue Bremsbeläge | nichts | «Wir haben die Inspektion gemacht und das Öl gewechselt.» | The service and the oil change.
+q: Warum hat die Werkstatt die Bremsbeläge noch nicht gewechselt? | Sie hatte keine Erlaubnis vom Kunden. | Sie hatte keine Teile. | Die Bremsen waren in Ordnung. | «ohne Ihre Erlaubnis machen wir das nicht» | They had no permission from the customer.
+q: Wann holt Frau Schulz das Auto ab? | morgen um elf | heute um fünfzehn Uhr | übermorgen | «dann komme ich morgen um elf» | Tomorrow at eleven.
