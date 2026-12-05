@@ -15,14 +15,14 @@ m = re.search(r"const D = (\{[\s\S]*?\n  \});", dict_js)
 AR = json.loads(subprocess.run(["node", "-e", f"const D={m.group(1)};const o={{}};for(const k in D)o[k]=D[k][0];process.stdout.write(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout)
 
 PAGES = {
-    "index.html": ("/", "dabei Deutsch – اتعلّم ألماني من A1 لـ B2 مع ترينرز وسيشنز كلام | كورسات ألماني أونلاين",
+    "index.html": ("/", "dabei Deutsch | كورسات ألماني أونلاين من A1 لـ B2 مع ترينر",
                    "كورسات ألماني أونلاين من A1 لـ B2 للعرب: كتب تفاعلية بفيديوهات حقيقية، ترينرز للمشتركين 24 ساعة، تصحيح فوري للواجبات، سيشن كلام أسبوعية ومحاكاة مقابلات، امتحانات بنظام جوته وtelc وشهادة. اختبار تحديد مستوى مجاني.", True),
     "test/index.html": ("/test/", "اختبار تحديد مستوى الألماني مجانًا (A1–B2) بنظام جوته وtelc | dabei Deutsch",
                         "اختبار ألماني مجاني أونلاين: قواعد، قراءة، استماع، كتابة وكلام. تقرير تفصيلي وشهادة من ترينر معتمد، وفصل مجاني 24 ساعة.", True),
     "contact.html": ("/contact", "تواصل معانا – dabei Deutsch | واتساب ومكالمة تعارف مجانية",
                      "كلم فريق dabei Deutsch على واتساب، ابعت سؤالك، أو احجز مكالمة تعارف مجانية عشان نختارلك الكورس المناسب.", True),
     "account/index.html": ("/account/", "دخول الطلاب – dabei Deutsch", "سجّل دخول أو اعمل حسابك في منصة dabei Deutsch لتعلم الألماني.", True),
-    "verify/index.html": ("/verify/", "التحقق من شهادة – dabei Deutsch", "اتأكد من صحة شهادة صادرة من dabei Deutsch برقمها.", True),
+    "verify/index.html": ("/verify/", "التحقق من شهادة – dabei Deutsch", "اتأكد من صحة شهادة صادرة من dabei Deutsch برقم التحقق المكتوب عليها: الاسم والمستوى والدرجة وتاريخ الإصدار.", True),
     "privacy.html": ("/privacy", "سياسة الخصوصية – dabei Deutsch", "سياسة الخصوصية وحماية البيانات في منصة dabei Deutsch.", True),
     "app/index.html": ("/app/", "منطقة الطالب – dabei Deutsch", "", False),
     "admin/index.html": ("/admin/", "لوحة التحكم – dabei Deutsch", "", False),
@@ -34,7 +34,7 @@ FAQ = [("أبدأ منين لو مش عارف مستوايا؟", "اعمل اخ�
        ("الدفع إزاي؟", "اختار الباقة واضغط اشترك، هيفتح واتساب مع فريق المبيعات ونكمل معاك طرق الدفع.")]
 
 def ld_home():
-    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch", "dabeideutsch.com", "دابي دويتش", "دباي دويتش"], "url": D + "/", "logo": D + "/assets/icon-512.png",
+    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch", "dabeideutsch.com", "دابي دويتش", "دباي دويتش"], "url": D + "/", "logo": {"@type": "ImageObject", "url": D + "/assets/icon-512.png", "width": 512, "height": 512}, "image": D + "/assets/og.jpg",
            "description": "Online German courses A1–B2 for Arabic speakers with personal trainers, speaking sessions and interview simulations.", "slogan": "Ich bin dabei",
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+201011876425", "contactType": "sales", "availableLanguage": ["ar", "en", "de"]},
                             {"@type": "ContactPoint", "telephone": "+201228275295", "contactType": "technical support", "availableLanguage": ["ar", "en", "de"]}]}
@@ -51,7 +51,7 @@ def head(path, title, desc, index):
     parts = [f"<title>{title}</title>", f'<meta name="description" content="{desc}">' if desc else "",
              f'<meta name="robots" content="{"index, follow, max-image-preview:large" if index else "noindex, nofollow"}">',
              '<meta name="theme-color" content="#0B1222"><link rel="manifest" href="/manifest.webmanifest">',
-             '<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">']
+             '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">']
     if index:
         parts += [f'<link rel="canonical" href="{url}">',
                   f'<link rel="alternate" hreflang="ar" href="{url}"><link rel="alternate" hreflang="en" href="{url}?lang=en"><link rel="alternate" hreflang="de" href="{url}?lang=de"><link rel="alternate" hreflang="x-default" href="{url}">',
@@ -70,7 +70,7 @@ for rel, (path, title, desc, index) in PAGES.items():
     s = re.sub(r"<title>[\s\S]*?</title>", "", s, count=1)
     s = re.sub(r'<meta name="(description|robots|theme-color)"[^>]*>', "", s)
     s = re.sub(r'<meta property="og:[^"]+" content="[^"]*">', "", s)
-    s = re.sub(r'<link rel="icon" href="/assets/icon.svg">', "", s)
+    s = re.sub(r'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">', "", s)
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head(path, title, desc, index), 1)
     # static Arabic text for empty data-i18n elements
     s = re.sub(r'(<([a-z0-9]+)([^>]*?)data-i18n="([a-z0-9_]+)"([^>]*)>)(</\2>)', lambda mm: mm.group(1) + (AR.get(mm.group(4), "") if isinstance(AR.get(mm.group(4)), str) else "") + mm.group(6), s)
