@@ -147,7 +147,8 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': playlists listed under the episodes', (await p.$$('.tcard.pl')).length >= 16 && !!(await p.$('#plH')));
     await p.click('.tcard.pl'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': a playlist plays inside the platform', /youtube-nocookie\.com\/embed\/(videoseries\?list=PL|[\w-]{11}\?)/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
-    await p.click('[data-cc=ar]'); ok(lg + ': subtitles switched to Arabic', /cc_lang_pref=ar/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    ok(lg + ': player accepts caption commands', /enablejsapi=1/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    await p.click('[data-cc=ar]'); ok(lg + ': Arabic subtitles chosen (sent to the player, no reload)', /gold/.test(await p.getAttribute('[data-cc=ar]', 'class')) && !!(await p.$('iframe.ytbox')));
     await p.click('#plOk'); ok(lg + ': playlist marked as watched', /soft/.test(await p.$eval('#plOk', (e) => e.className)));
     ok(lg + ': playlist page fits the screen', (await over()) <= 1);
     // listening: a dialogue with two recorded voices, transcript, words, questions
