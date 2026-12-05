@@ -9,12 +9,13 @@ Voices (Piper, both CC0, run offline – nothing is generated while a student us
   python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
   python3 tools/voice_build.py --list     only count what would be recorded
   python3 tools/voice_build.py --qa       also let Whisper write down every recorded sentence and list the ones that differ
+  python3 tools/voice_build.py --fix      listen again to the flagged ones with a larger model, record the unclear ones again
 
 Needs:  python3 -m venv /opt/tts && /opt/tts/bin/pip install piper-tts faster-whisper ; ffmpeg ;
         the two voices (.onnx + .onnx.json) from huggingface.co/rhasspy/piper-voices in $VOICES (default /opt/voices).
 The player is public/test/speak.js (DSpeak); split() and key() there must stay the same as here.
 """
-import json, os, re, subprocess, sys, tempfile, wave
+import json, os, re, shutil, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
@@ -146,6 +147,51 @@ def qa(want):
     print(f"QA: {len(rows) - len(bad)}/{len(rows)} sentences heard as written")
 
 
+def fix(want):
+    """Second look at the sentences the first check flagged: a larger Whisper model listens again; if the recording is
+    still unclear it is recorded again (3 tries, a little slower) and the clearest version is kept. Log: QA_OUT + ".fix"."""
+    import difflib, numpy as np
+    from faster_whisper import WhisperModel
+    from num2words import num2words
+    from piper import PiperVoice, SynthesisConfig
+    out = os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")); log = out + ".fix"
+    done = {json.loads(l)["k"] for l in open(log, encoding="utf-8")} if os.path.exists(log) else set()
+    bad = [json.loads(l) for l in open(out, encoding="utf-8")]
+    bad = [x for x in bad if x["r"] < float(os.environ.get("QA_MIN", "0.85")) and x["k"] in want and x["k"] not in done]
+    M = WhisperModel(os.environ.get("FIX_MODEL", "medium"), device="cpu", compute_type="int8")
+    def norm(s):
+        s = re.sub(r"(\d+)[.,](\d+)", r"\1 \2", spoken(s).lower().replace("m²", " quadratmeter"))
+        s = re.sub(r"\d+", lambda m: num2words(int(m[0]), lang="de"), s)
+        return re.sub(r"[^a-zäöü]", "", s.replace("ß", "ss"))
+    def score(mp3, t):
+        a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+        seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=5)
+        h = " ".join(x.text for x in seg).strip(); return difflib.SequenceMatcher(None, norm(t), norm(h)).ratio(), h
+    VO = {}; tmp = tempfile.mkdtemp(); fixed = kept = 0
+    with open(log, "a", encoding="utf-8") as f:
+        for x in bad:
+            k = x["k"]; v, t = want[k]; mp3 = os.path.join(OUT, k + ".mp3")
+            r0, h0 = score(mp3, t); best = (r0, h0, None)
+            if r0 < 0.85:
+                if MODEL[v] not in VO: VO[MODEL[v]] = PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx"))
+                for i, ls in enumerate([1.1, 1.15, 1.2]):
+                    kw = {"speaker_id": SPK[v]} if v in SPK else {}
+                    cfg = SynthesisConfig(length_scale=ls, noise_scale=0.5, noise_w_scale=0.6, **kw)
+                    wav, cand = os.path.join(tmp, f"{k}{i}.wav"), os.path.join(tmp, f"{k}{i}.mp3")
+                    with wave.open(wav, "wb") as w: VO[MODEL[v]].synthesize_wav(spoken(t), w, syn_config=cfg)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=60,apad=pad_dur=0.08", "-ac", "1", "-ar", "22050", "-b:a", "40k", cand], check=True)
+                    r, h = score(cand, t)
+                    if r > best[0]: best = (r, h, cand)
+                    if r >= 0.95: break
+                if best[2]: shutil.copy(best[2], mp3); fixed += 1
+            else: kept += 1
+            f.write(json.dumps({"k": k, "t": t, "r0": round(r0, 3), "r": round(best[0], 3), "h": best[1], "new": bool(best[2])}, ensure_ascii=False) + "\n"); f.flush()
+    rows = [json.loads(l) for l in open(log, encoding="utf-8")]
+    print(f"fix: {len(rows)} checked again, {sum(1 for x in rows if x['r0'] >= 0.85)} were fine (first check misheard), {sum(1 for x in rows if x['new'])} recorded again, {sum(1 for x in rows if x['r'] < 0.85)} still unclear")
+    for x in sorted(rows, key=lambda x: x["r"]):
+        if x["r"] < 0.85: print(f'  {x["k"]} {x["r"]}  {x["t"]}\n           heard: {x["h"]}')
+
+
 def main():
     want = items(); have = {f[:-4] for f in os.listdir(OUT) if f.endswith(".mp3")} if os.path.isdir(OUT) else set()
     todo = {k: v for k, v in want.items() if k not in have}
@@ -157,6 +203,7 @@ def main():
     size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print(f"public/voice: {len(want)} files, {size / 1e6:.1f} MB")
     if "--qa" in sys.argv: qa(want)
+    if "--fix" in sys.argv: fix(want)
 
 
 if __name__ == "__main__":
