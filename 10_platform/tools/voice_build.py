@@ -4,7 +4,7 @@
 Voices (Piper, run offline – nothing is generated while a student uses the site):
   f = de_DE-kerstin-medium (woman, speaker "A" in dialogues)
   m = de_DE-thorsten-high  (man, speaker "B" and the narrator "N")
-  g = de_DE-ramona-low (a second woman, "C"), h = de_DE-karlsson-low (a second man, "D") – both trained on the M-AILABS speech dataset (free use)
+  r = de_DE-ramona-low (a second woman, "C"), k = de_DE-karlsson-low (a second man, "D") – both trained on the M-AILABS speech dataset (free use)
 
   python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
   python3 tools/voice_build.py --list     only count what would be recorded
@@ -21,9 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
-MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high", "g": "de_DE-ramona-low", "h": "de_DE-karlsson-low"}
+MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high", "r": "de_DE-ramona-low", "k": "de_DE-karlsson-low"}
 SPK = {}          # all four voices have one speaker (the multi-speaker MLS voice was dropped: Whisper understood under half of its sentences)
-VO = {"A": "f", "B": "m", "N": "m", "C": "g", "D": "h"}
+VO = {"A": "f", "B": "m", "N": "m", "C": "r", "D": "k"}   # a new voice gets a new letter: file names change, so no browser keeps an old cached recording
 
 AB = re.compile(r"^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$")
 END = re.compile(r"[.!?…]+[\"“”»«)']*(?= |$)")
@@ -50,7 +50,7 @@ def key(v, t):
 
 def spoken(t):
     """What the voice reads (the key stays the written text): abbreviations and times written out."""
-    r = [(r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
+    r = [(r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
          (r"\bz\. ?B\.", "zum Beispiel"), (r"\bd\. ?h\.", "das heißt"), (r"\bu\. ?a\.", "unter anderem"), (r"\busw\.", "und so weiter"), (r"\bbzw\.", "beziehungsweise"),
          (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bDr\.", "Doktor"), (r"\bStr\.", "Straße"), (r"\bevtl\.", "eventuell"), (r"\bggf\.", "gegebenenfalls"),
          (r"\b(\d{1,2}):(\d{2}) Uhr", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"), (r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"),
@@ -109,7 +109,7 @@ def record(todo):
     M = {m: PiperVoice.load(os.path.join(VOICES, m + ".onnx")) for m in {MODEL[v] for v, _ in todo.values()}}
     V = {v: M[MODEL[v]] for v in {v for v, _ in todo.values()}}
     cfg = {"f": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "m": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7),
-           "g": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "h": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
+           "r": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "k": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
     tmp = tempfile.mkdtemp()
     for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
         wav = os.path.join(tmp, k + ".wav")

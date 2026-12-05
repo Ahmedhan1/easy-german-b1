@@ -16,7 +16,7 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/trial/', '/verify/', '/cer
 (async () => {
   // 1. the live site serves this checkout
   const V = JSON.parse(fs.readFileSync(path.join(PUB, 'learn', 'voice.json'), 'utf8'));
-  const g = V.find((k) => k[0] === 'g'), h = V.find((k) => k[0] === 'h');
+  const g = V.find((k) => k[0] === 'r'), h = V.find((k) => k[0] === 'k');
   for (const f of ['app/learn.js', 'learn/voice.json', 'learn/reading.json', 'learn/listening.json', 'voice/' + g + '.mp3', 'voice/' + h + '.mp3']) {
     const a = sha(fs.readFileSync(path.join(PUB, f))), b = sha(await live(MAIN + '/' + f));
     ok(`deployed = this checkout: ${f}`, a === b, a + ' / live ' + b);
@@ -71,7 +71,7 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/trial/', '/verify/', '/cer
   { const R = await (await fetch(MAIN + '/learn/reading.json')).json(), im = [...new Set(R.texts.map((t) => t.img).filter(Boolean))];
     const st = await Promise.all(im.map((i) => fetch(MAIN + '/learn/img/' + i, { method: 'HEAD' }).then((r) => r.status)));
     ok(`platform: every reading picture is served (${im.length}, ${im.filter((i) => /^gen\//.test(i)).length} drawn)`, st.every((s) => s === 200), im.filter((_, i) => st[i] !== 200).slice(0, 4).join(',')); }
-  { const pick = [...'fmgh'].flatMap((v) => { const ks = V.filter((k) => k[0] === v); return [0, 1, 2, 3, 4].map((i) => ks[Math.floor(i * (ks.length - 1) / 4)]); });
+  { const pick = [...'fmrk'].flatMap((v) => { const ks = V.filter((k) => k[0] === v); return [0, 1, 2, 3, 4].map((i) => ks[Math.floor(i * (ks.length - 1) / 4)]); });
     const st = await Promise.all(pick.map((k) => fetch(MAIN + '/voice/' + k + '.mp3', { method: 'HEAD' }).then((r) => r.status + ' ' + r.headers.get('content-type'))));
     ok(`platform: recordings served as audio (20 of ${V.length}, all four voices)`, st.every((s) => /^200 audio\/mpeg/.test(s)), st.filter((s) => !/^200 audio/.test(s)).slice(0, 3).join(','));
     const c = await b.newContext(), p = await c.newPage(); await p.goto(MAIN + '/');

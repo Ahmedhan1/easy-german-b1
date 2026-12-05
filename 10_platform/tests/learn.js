@@ -23,7 +23,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
   ok('listening: ≥20 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 20) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
   ok('playlists: at least 4 per level, each a playlist or a video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 4) && F.playlists.every((x) => /^PL[\w-]{14,40}$/.test(x.pl || '') || /^[\w-]{11}$/.test(x.yt || '')));
-  { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('m', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key({ A: 'f', B: 'm', N: 'm', C: 'g', D: 'h' }[w], y))))];
+  { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('m', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key({ A: 'f', B: 'm', N: 'm', C: 'r', D: 'k' }[w], y))))];
     const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + '/../public/voice/' + k + '.mp3'));
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.t === 'order' ? q.o.length >= 3 : q.a >= 0 && q.a < q.o.length)));
