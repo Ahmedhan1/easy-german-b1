@@ -84,7 +84,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     await ap.goto(L + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', PW); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     await ap.click('.side button[data-v=videos]'); await ap.waitForSelector('#vt-a1-negation');
     ok('admin: videos page lists the topics of the level', (await ap.$$('[id^=vt-a1-]')).length === 22);
-    const tid = J.k['1:g1'], first = (await (await fetch(L + '/app/videos.json')).json()).topics.find((t) => t.id === tid).vids;
+    const tid = J.k['1:g1'], first = (await ap.evaluate(() => fetch('/app/videos.json').then((r) => r.json()))).topics.find((t) => t.id === tid).vids;   // subscribers/staff only
     await ap.click('.side button[data-v=videos]'); await ap.waitForSelector('#vt-' + tid);
     ap.once('dialog', (d) => d.accept()); await ap.click(`#vt-${tid} [data-rm="${tid}"][data-i="0"]`);
     let ov = {}; for (let i = 0; i < 20 && !(tid in ov); i++) { await ap.waitForTimeout(500); ov = JSON.parse((sql(`SELECT value FROM settings WHERE key = 'videos'`)[0] || { value: '{}' }).value); }
@@ -102,6 +102,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     const ts = String(Date.now()).slice(-7);
     await sp.goto(L + '/account/');
     await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Vid', last_name: 'Test', phone: '0109' + ts, email: 'vid' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1995-01-01', birth_place: 'Giza', lang: 'en' }) }), ts);
+    await require('./fixture').enrolEmail(L, 'vid' + ts + '@example.com');   // the videos are for subscribers
     await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-v=watch]'); await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('details.gvt');
     ok('app: grammar videos of A1 listed', (await sp.$$('details.gvt')).length === 22);
     await sp.click('[data-glv=B2]'); await sp.waitForSelector('#gv-b2-passiv');
