@@ -11,7 +11,7 @@ const PUB = path.join(__dirname, '..', 'public'), SHOT = process.env.SHOT;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex').slice(0, 16);
 const live = async (u) => Buffer.from(await (await fetch(u, { cache: 'no-store' })).arrayBuffer());
-const PAGES = ['/', '/app/', '/account/', '/test/', '/trial/', '/verify/', '/cert/', '/courses/a1/', '/courses/b2/', '/guide/egypt-germany-official-route/', '/guide/free-german-resources/', '/goethe-telc/', '/learn-german-from-zero/', '/german-for-work/',
+const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verify/', '/cert/', '/courses/a1/', '/courses/b2/', '/guide/egypt-germany-official-route/', '/guide/free-german-resources/', '/goethe-telc/', '/learn-german-from-zero/', '/german-for-work/',
   '/german-for-nursing/', '/german-family-reunion/', '/german-online-egypt/', '/ausbildung-germany/', '/contact.html', '/privacy.html'];
 (async () => {
   // 1. the live site serves this checkout

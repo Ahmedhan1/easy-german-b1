@@ -18,6 +18,13 @@ on:
       tests:
         description: "Tests to run (empty = all), e.g. audit2 synctest"
         default: ""
+      test_account:
+        description: "Create/refresh the QA test student in production: <email> <password hash salt:pbkdf2> (the password itself is never given here)"
+        default: ""
+      pdfs:
+        description: "Build the PDF edition of every book and upload it to the private R2 bucket (pdf/band<N>.pdf, for the PDF shop)"
+        type: boolean
+        default: false
 concurrency: { group: check-and-deploy, cancel-in-progress: false }
 env:
   CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
@@ -40,6 +47,50 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: { name: check-report, path: 12_ops/check/report, retention-days: 14 }
+
+  # PDF edition of the 23 books: built on the runner from the live book data, uploaded to the PRIVATE bucket dabei-uploads
+  # (pdf/band<N>.pdf + pdf/manifest.json). The files never go into git or into a public folder; the platform hands
+  # them out only to buyers whose order was approved. Read-only on the books KV.
+  pdfs:
+    if: inputs.pdfs
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -q libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 >/dev/null && pip install -q requests weasyprint jinja2 qrcode pikepdf
+      - name: Can the token write to R2?
+        run: npx --yes wrangler@4 r2 bucket list | grep -q dabei-uploads || { echo "::error::The Cloudflare token cannot see the R2 bucket dabei-uploads (needs R2 edit permission)"; exit 1; }
+      - name: Book data (all bands) and their pictures, from the live books KV
+        run: |
+          python 05_digital/scale/i18n/build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --out "$RUNNER_TEMP/i18n" > /dev/null
+          (cd 05_digital/scale && python stage_from_kv.py > /dev/null)
+          ls "$RUNNER_TEMP/bk"
+      - name: Build the PDFs
+        run: python 05_digital/scale/pdf/make_pdf.py --data "$RUNNER_TEMP/bk" --img 05_digital/scale/dist --out "$RUNNER_TEMP/pdf" --jobs 4 2>&1 | grep -v "^WARNING\|Ignored" ; cat "$RUNNER_TEMP/pdf/manifest.json"
+      - name: Upload to the private R2 bucket
+        run: |
+          python3 -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(1 if m['failed'] or not m['bands'] else 0)" "$RUNNER_TEMP/pdf/manifest.json" || echo "::warning::some bands failed, uploading the rest"
+          for f in "$RUNNER_TEMP"/pdf/band*.pdf; do
+            npx --yes wrangler@4 r2 object put "dabei-uploads/pdf/$(basename "$f")" --file "$f" --content-type application/pdf --remote
+          done
+          npx --yes wrangler@4 r2 object put dabei-uploads/pdf/manifest.json --file "$RUNNER_TEMP/pdf/manifest.json" --content-type application/json --remote
+          echo "### PDF edition" >> "$GITHUB_STEP_SUMMARY"; python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print('\n'.join(f\"- band {b['band']} {b['code']}: {b['pages']} pages, {b['bytes']/1e6:.1f} MB\" for b in m['bands'])); print('failed:', m['failed'])" "$RUNNER_TEMP/pdf/manifest.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Clean up
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/bk" "$RUNNER_TEMP/pdf" 05_digital/scale/dist
+
+  test_account:
+    if: inputs.test_account != ''
+    runs-on: ubuntu-latest
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: QA test student (only this one account is touched)
+        env: { ACC: "${{ inputs.test_account }}" }
+        run: python3 12_ops/ops/test_account.py $ACC
 
   deploy:
     needs: check

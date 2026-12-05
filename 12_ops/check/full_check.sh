@@ -40,6 +40,11 @@ if [ "$BOOKS" = 1 ]; then
   if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist"; fi
 fi
 
+# PDF shop (tests/shop.js): a manifest that lists every book and a small test PDF for each, in the LOCAL bucket only
+python3 -c "import json; json.dump({'bands':[{'band':n,'code':'test','pages':3,'bytes':3193,'sha256':'-','chapters':1} for n in [*range(1,17),*range(21,28)]],'failed':[]}, open('$WORK/pdf_manifest.json','w'))"
+(cd "$PLAT" && $WR r2 object put dabei-uploads/pdf/manifest.json --file "$WORK/pdf_manifest.json" --content-type application/json --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1
+  for n in 1 2 3 4 5 21; do $WR r2 object put "dabei-uploads/pdf/band$n.pdf" --file tests/fixtures/test.pdf --content-type application/pdf --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1; done) || log "local PDF files for the shop test could not be put"
+
 # ---- 2. servers ------------------------------------------------------------------------------------
 log "starting servers"
 start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
@@ -61,7 +66,7 @@ fi
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
 TESTS="aikeys_unit.mjs|3|0|count books_unit.mjs|3|0|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
-langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
+langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
 judge() { local rule="$1" f="$2"
   case "$rule" in
