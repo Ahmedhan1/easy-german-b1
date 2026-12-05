@@ -23,7 +23,7 @@ body{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;direction:rtl;color:#
 .word .wm{font-size:calc(var(--s)*64px);letter-spacing:-.03em;line-height:1}.word .wm b{font-weight:800}.word .wm span{font-weight:300;margin-left:.18em}
 .word .tag{font:600 calc(var(--s)*14.5px) "Inter","IBM Plex Sans Arabic";letter-spacing:.2em;margin-top:calc(var(--s)*10px);display:flex;align-items:center;gap:calc(var(--s)*10px)}
 .flag{display:inline-flex;border-radius:3px;overflow:hidden}.flag i{flex:1}
-.bgph{position:absolute;inset:0;background-size:cover;background-position:center}
+.bgph{position:absolute;inset:0;background-size:cover;background-position:center;filter:contrast(1.12) saturate(1.12)}
 .shade{position:absolute;inset:0}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(242,183,5,.16);border:1.5px solid rgba(242,183,5,.55);color:${C.gold2};border-radius:999px;font-weight:600}
@@ -95,10 +95,10 @@ camp('c5_ziel_deutschland', { photo: 'm-travel', badge: 'عرض الافتتاح
   body: (st) => `<div class="price" style="font-size:${st ? 100 : 86}px;margin-top:${st ? 30 : 12}px"><b>7,999</b><small>ج.م</small><s>12,000</s></div>` + list(['A1 + A2 + B1 كاملين مع ترينر', 'تحضير جوته / telc / ÖSD', 'CV وخطاب دافع وتدريب مقابلات', 'مساعدة في خطوات السفر والأوراق'], 32)(st), cta: 'كلّمنا على واتساب' });
 
 // ---------- organic posts 1080x1080 ----------
-const post = (id, o) => add(`posts/${id}.png`, 1080, 1080, `${o.photo ? `<div class="bgph" style="background-image:url(${PH(o.photo)});${o.pos ? 'background-position:' + o.pos : ''}"></div><div class="shade" style="background:linear-gradient(180deg,rgba(11,18,34,.55),rgba(11,18,34,.15) 35%,rgba(11,18,34,.92) 70%)"></div>` : '<div class="grid"></div>'}
+const post = (id, o) => add(`posts/${id}.png`, 1080, 1080, `${o.photo ? `<div class="bgph" style="background-image:url(${PH(o.photo)});${o.pos ? 'background-position:' + o.pos + ';' : ''}${o.size ? 'background-size:' + o.size : ''}"></div><div class="shade" style="background:linear-gradient(180deg,rgba(11,18,34,.55),rgba(11,18,34,.15) 35%,rgba(11,18,34,.92) 70%)"></div>` : '<div class="grid"></div>'}
   <div style="position:absolute;inset:56px;display:flex;flex-direction:column">
     <div style="display:flex;justify-content:space-between;align-items:center">${logo(58, '#fff', 'rgba(255,255,255,.8)', C.gold, C.navy)}<span class="pill" style="font-size:26px;padding:8px 20px">${o.pill}</span></div>
-    <div style="margin-top:auto">${o.inner}</div>
+    <div style="margin:auto 0 ${o.photo ? '0' : 'auto'}">${o.inner}</div>
     <div class="foot" style="margin-top:28px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px"><span style="font-size:28px;font-weight:600;color:${C.gold2}">${o.cta}</span><span class="url" style="font-size:28px">${SITE}</span></div>
   </div>`, { bg: o.photo ? '' : `background:radial-gradient(800px 600px at 90% 0,rgba(242,183,5,.22),transparent 60%),linear-gradient(160deg,#16213A,${C.navy} 70%)` });
 
@@ -111,8 +111,8 @@ post('p2_perfekt', { pill: 'قاعدة في دقيقة', inner: `<h1 style="font
 post('p3_ausbildung', { photo: 'm-work', pos: 'center 25%', pill: '<span class="de">Ausbildung</span>', inner: `<h1 style="font-size:70px">9 مهن… <em>وألماني كل مهنة</em></h1>
   <div class="chips" style="margin-top:26px">${['التمريض', 'مساعد طبيب', 'الفندقة', 'الطبخ', 'البيع', 'المخازن', 'ميكانيكا العربيات', 'IT', 'التقديم والإنترفيو'].map((x) => `<span style="font-size:28px;padding:10px 18px">${x}</span>`).join('')}</div>`, cta: 'حوارات بصوت ألماني + اختبارات' });
 post('p4_exam', { photo: 'm-exam', pill: 'امتحان <span class="de">B1</span>', inner: `<h1 style="font-size:66px">3 حاجات تفرق معاك<br><em>في امتحان B1</em></h1>
-  <ul class="ck" style="font-size:36px;margin-top:26px"><li>اتدرّب بالوقت زي الامتحان بالظبط</li><li>اكتب رسالة كل يوم واتصحّحلك</li><li>اتكلم بصوت عالي: سجّل وقارن</li></ul>`, cta: 'Prüfungstraining · 4 امتحانات تجريبية' });
-post('p5_berlin', { photo: 'm-berlin', pill: 'رايح ألمانيا؟', inner: `<h1 style="font-size:66px">الطريق لألمانيا<br><em>خطوة بخطوة</em></h1>
+  <ul class="ck" style="font-size:36px;margin-top:26px"><li>اتدرّب بالوقت زي الامتحان بالظبط</li><li>اكتب رسالة كل يوم واتصحّحلك</li><li>اتكلم بصوت عالي: سجّل وقارن</li></ul>`, cta: '4 امتحانات تجريبية في <span class="de">Prüfungstraining</span>' });
+post('p5_berlin', { photo: 'm-berlin', size: 'auto 135%', pos: 'center 100%', pill: 'رايح ألمانيا؟', inner: `<h1 style="font-size:66px">الطريق لألمانيا<br><em>خطوة بخطوة</em></h1>
   <p style="font-size:34px;line-height:1.6;color:${C.ink};margin-top:18px">اللغة، الفيزا، الورق، السكن، أول أسبوع… كله مشروح بالعربي في دليل ألمانيا على المنصة.</p>`, cta: 'افتح دليل ألمانيا' });
 post('p6_speaking', { photo: 'm-classroom', pill: '<span class="de">Speaking Club</span>', inner: `<h1 style="font-size:66px">بتفهم بس <em>مش بتتكلم؟</em></h1>
   <div class="price" style="font-size:84px;margin-top:14px"><b>599</b><small>ج.م / شهريًا</small><s>900</s></div>
