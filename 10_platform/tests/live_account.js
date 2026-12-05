@@ -44,6 +44,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     // books through the account (single sign-on) → library, a book, the Grammar Compass
     if (tag === 'desktop') {
       cur = 'books sso'; await p.goto(MAIN + '/api/me/books'); await p.waitForLoadState('load');
+      await p.waitForURL((u) => u.host === new URL(BK).host && !u.pathname.startsWith('/sso'), { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1000);
       ok('books: signed in through the account (library)', p.url().startsWith(BK) && !(await p.$('#f #k')), p.url());
       if (SHOT) await p.screenshot({ path: path.join(SHOT, 'acc-books-library.png') });
       for (const u of ['/a1', '/b1', '/band21/', '/kompass/b1']) {
