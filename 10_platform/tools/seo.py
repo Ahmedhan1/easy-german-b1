@@ -40,7 +40,9 @@ def ld_home():
                             {"@type": "ContactPoint", "telephone": "+201228275295", "contactType": "technical support", "availableLanguage": ["ar", "en", "de"]}]}
     site = {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch"], "inLanguage": ["ar", "en", "de"], "publisher": {"@id": D + "/#org"}}
     courses = [{"@type": "Course", "name": f"Deutsch {lv} – dabei Deutsch", "description": desc, "educationalLevel": lv, "inLanguage": "de",
-                "provider": {"@id": D + "/#org"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3M"}}
+                "provider": {"@id": D + "/#org"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": "ar",
+                                                            "courseSchedule": {"@type": "Schedule", "duration": "PT4H", "repeatFrequency": "P1W", "repeatCount": {"A1": 8, "A2": 10, "B1": 13, "B2": 13}[lv]}},
+                "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": D + "/#packages"}}
                for lv, desc in (("A1", "German for beginners with interactive video lessons, homework and A1 exam."), ("A2", "Everyday German with interactive books, instant homework feedback and A2 exam."),
                                 ("B1", "Independent German for work and visa with trainer, speaking sessions and B1 exam."), ("B2", "Professional German for university and work with B2 exam preparation."))]
     faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}

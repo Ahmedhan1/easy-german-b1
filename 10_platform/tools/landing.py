@@ -78,15 +78,19 @@ def body(p):
     return out
 
 
+WEEKS = {"A1": 8, "A2": 10, "B1": 13, "B2": 13}  # typical weeks per level at about 4 hours a week (llms.txt)
+
 def page(p):
     url = f"{D}/{p['slug']}/"
     c1, c2 = LV[p["level"]]
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     course = {"@type": "Course", "name": p["h1"], "description": p["desc"], "inLanguage": "de", "educationalLevel": p["level"],
               "provider": {"@type": "EducationalOrganization", "name": "dabei Deutsch", "url": D + "/"},
-              "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "inLanguage": "ar"}}
+              "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": "ar",
+                                    "courseSchedule": {"@type": "Schedule", "duration": "PT4H", "repeatFrequency": "P1W", "repeatCount": WEEKS[p["level"]]}},
+              "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": D + "/#packages"}}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dabei Deutsch", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}
-    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": D + "/assets/logo.svg"}
+    org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": {"@type": "ImageObject", "url": D + "/assets/icon-512.png", "width": 512, "height": 512}}
     if p.get("kind") == "guide":
         main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ar", "about": "تعلم اللغة الألمانية والسفر لألمانيا",
                 "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": p.get("date", "2026-12-02"), "dateModified": p.get("date", "2026-12-02"), "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
