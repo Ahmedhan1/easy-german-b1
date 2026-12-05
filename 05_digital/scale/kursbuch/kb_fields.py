@@ -25,11 +25,12 @@ def runs(row, gap):
 
 
 def detect(path):
-    im = Image.open(path).convert("L"); W, H = im.size
-    a = np.asarray(im) < 150
+    rgb = np.asarray(Image.open(path).convert("RGB")).astype(np.int16); H, W = rgb.shape[:2]
+    g = rgb.mean(axis=2); sat = rgb.max(axis=2) - rgb.min(axis=2)
+    a = (g < 205) & (sat < 45)          # grey/black ink only: coloured stripes and pictures are not write-in lines
     minw, maxw = int(W * 0.035), int(W * 0.62)
     segs = {}
-    for y in range(int(H * 0.04), int(H * 0.97)):
+    for y in range(int(H * 0.09), int(H * 0.95)):
         for s, e in runs(a[y], gap=4):
             if minw <= e - s <= maxw and a[y, s:e].mean() > 0.45: segs.setdefault(y, []).append((s, e))
     # join the rows of one line (lines are 1–4 px thick)
@@ -41,7 +42,7 @@ def detect(path):
             else: lines.append([s, e, y, y])
     out = []
     for s, e, y0, y1 in lines:
-        if y1 - y0 > 4: continue                       # a bar or a box edge, not a write-in line
+        if y1 - y0 > 3: continue                       # a bar or a box edge, not a write-in line
         h = max(14, int(H * 0.017))
         above = a[max(0, y0 - h):y0 - 2, s + 2:e - 2]
         below = a[y1 + 2:min(H, y1 + 6), s + 2:e - 2]

@@ -43,6 +43,25 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.reload(); await p.waitForTimeout(1500); await p.click('.kb-voc summary');
     ok(tag + ': own meaning kept after reload', (await p.inputValue('.kb-voc .kb-vm >> nth=0')) === 'test');
     ok(tag + ': best score shown after reload', /\d+\/\d+/.test(await p.textContent('.kb-art summary')));
+    // writing on the original page: tap a spot, type, kept in place after reload
+    const pg = await p.$('.kb-lib');
+    await pg.scrollIntoViewIfNeeded(); await p.click('.kb-lib .kb-wb');
+    await p.$eval('.kb-lib .kb-pw', (e) => e.scrollIntoView({ block: 'start' }));
+    const box = await p.$eval('.kb-lib .kb-pw', (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+    await p.waitForFunction(() => document.querySelector('.kb-lib .kb-pw img').complete);
+    const tok = 'w' + Date.now().toString(36), vh = (p.viewportSize() || {}).height || 800;
+    const top = Math.max(box.y, 0) + 40, bot = Math.min(box.y + box.h, vh) - 40;
+    await p.mouse.click(box.x + box.w * 0.4, top + Math.random() * Math.max(10, bot - top));
+    await p.keyboard.type(tok);
+    const pos1 = await p.$$eval('.kb-lib .kb-wf', (F, tk) => { const f = F.find((x) => x.value === tk); return f ? [f.style.left, f.style.top] : []; }, tok);
+    ok(tag + ': write mode puts a field where the page was tapped', !!pos1[0] && Math.abs(parseFloat(pos1[0]) - 40) < 2, pos1.join(' '));
+    if (SH) await p.screenshot({ path: SH + '/mib-' + tag + '-write.png' });
+    await p.click('.kb-lib .kb-wb');   // leave write mode
+    await p.reload(); await p.waitForSelector('.kb-lib .kb-wf', { timeout: 8000 }).catch(() => {});
+    const kept = await p.$$eval('.kb-lib .kb-wf', (F, tk) => { const f = F.find((x) => x.value === tk); return f ? [f.value, f.style.left, f.style.top] : []; }, tok);
+    ok(tag + ': written answer kept in place after reload', kept[0] === tok && kept[1] === pos1[0] && kept[2] === pos1[1], kept.join(' '));
+    const cnt = await p.$$eval('.kb-lib', (L) => L.map((x) => [!!x.querySelector('.kb-wf'), x.querySelector('.kb-wn').textContent]).filter((x) => x[0]).map((x) => x[1]));
+    ok(tag + ': counter shows the answers of the page', cnt.length >= 1 && /^\d+ /.test(cnt[0]), JSON.stringify(cnt));
     await c.close();
   }
   ok('no JS errors', !errs.length, errs.join(' | ')); await b.close();
