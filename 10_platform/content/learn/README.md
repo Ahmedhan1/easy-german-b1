@@ -46,6 +46,6 @@ Every phase: 1. research, 2. review of what we have + plan, 3. build, 4. test.
 | 10 Content overhaul | what each skill needs per level (CEFR, Goethe/telc formats) | grammar first in the path; 15–20 reading, 20 listening, 10 writing, 8 speaking per level; recommendations from weak scores | `gram` view, speaking units, 4–5 voices | `learn.js`, `learn2.js` |
 
 ## Next steps
-- 26 reading texts still have no photo (no fitting licensed photo yet).
+- Pictures for texts without a fitting licensed photo: `tools/learn_photo.py` (prompts in `photos.tsv`, open model, drawn offline once, checked by eye).
 - More texts: aim for one new reading text per level every two weeks (same format).
 - More videos per level as DW and WDR publish them; keep checking embeddability.

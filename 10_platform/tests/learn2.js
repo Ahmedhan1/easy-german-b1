@@ -85,6 +85,15 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     // learning path: grammar step and recommendations after a weak result
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
     ok(lg + ': learning path starts with grammar', /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
+    // vocabulary set of a text: words go into the deck as flash cards, the step is marked, and progress reaches the server
+    const vt = R.texts.find((x) => x.lv === 'A1' && (x.voc || []).length);
+    await p.evaluate((id) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['words', 'A1', 't:' + id]); document.body.appendChild(b); b.click(); }, vt.id);
+    await p.waitForSelector('.fc .de1');
+    ok(lg + ': vocabulary set opens flash cards with a word of the text', vt.voc.map((k) => R.lex[k][0]).includes(await p.$eval('.fc .de1', (e) => e.textContent)));
+    ok(lg + ': vocabulary set fits the screen', (await over()) <= 1);
+    await p.waitForTimeout(2500);
+    const sv = await p.evaluate(() => fetch('/api/me/learn').then((x) => x.json()));
+    ok(lg + ': grammar and vocabulary progress saved on the server', JSON.stringify(sv).includes(vt.id) && JSON.stringify(sv).includes('"gram"'), JSON.stringify(sv).slice(0, 120));
     await c.close();
   }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));

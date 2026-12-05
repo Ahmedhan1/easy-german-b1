@@ -119,19 +119,31 @@ def record(todo):
 
 
 def qa(want):
-    """Whisper writes down every recorded sentence (not single words); prints the ones whose words differ."""
-    import numpy as np
+    """Whisper writes down every recorded sentence (not single words) and compares the letters with the text (numbers written out,
+    spaces and punctuation ignored, so "30 m²" / "dreißig Quadratmeter" or "weiter empfehlen" are not counted as errors).
+    Results go to QA_OUT (one JSON line per sentence, resumable); the sentences below the threshold are printed."""
+    import difflib, numpy as np
     from faster_whisper import WhisperModel
+    from num2words import num2words
     M = WhisperModel(os.environ.get("QA_MODEL", "small"), device="cpu", compute_type="int8")
-    norm = lambda s: re.findall(r"[a-zäöüß0-9]+", spoken(s).lower().replace("ß", "ss"))
-    bad = 0; sents = [(k, v, t) for k, (v, t) in sorted(want.items()) if len(t.split()) >= 3]
-    for k, v, t in sents:
-        a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(OUT, k + ".mp3"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
-        seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=1)
-        heard = " ".join(s.text for s in seg); x, y = norm(t), norm(heard)
-        diff = len(set(x) ^ set(y)) / max(1, len(set(x)))
-        if diff > 0.25: bad += 1; print(f"{k}  {t}\n           heard: {heard.strip()}")
-    print(f"QA: {len(sents) - bad}/{len(sents)} sentences heard as written")
+    out = os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl"))
+    done = {json.loads(l)["k"] for l in open(out, encoding="utf-8")} if os.path.exists(out) else set()
+    def norm(s):
+        s = re.sub(r"(\d+)[.,](\d+)", r"\1 \2", spoken(s).lower().replace("m²", " quadratmeter"))
+        s = re.sub(r"\d+", lambda m: num2words(int(m[0]), lang="de"), s)
+        return re.sub(r"[^a-zäöü]", "", s.replace("ß", "ss"))
+    sents = [(k, v, t) for k, (v, t) in sorted(want.items()) if len(t.split()) >= 3 and k not in done]
+    with open(out, "a", encoding="utf-8") as f:
+        for k, v, t in sents:
+            a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(OUT, k + ".mp3"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+            seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=1)
+            heard = " ".join(s.text for s in seg).strip()
+            r = difflib.SequenceMatcher(None, norm(t), norm(heard)).ratio()
+            f.write(json.dumps({"k": k, "t": t, "h": heard, "r": round(r, 3)}, ensure_ascii=False) + "\n"); f.flush()
+    rows = [json.loads(l) for l in open(out, encoding="utf-8")]
+    bad = [x for x in rows if x["r"] < float(os.environ.get("QA_MIN", "0.85"))]
+    for x in sorted(bad, key=lambda x: x["r"]): print(f'{x["k"]} {x["r"]}  {x["t"]}\n           heard: {x["h"]}')
+    print(f"QA: {len(rows) - len(bad)}/{len(rows)} sentences heard as written")
 
 
 def main():

@@ -50,7 +50,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
     await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
-    ok(lg + ': learning path has 12 steps (grammar first)', (await p.$$('.lw')).length === 12 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
+    ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
     // reading
     await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
