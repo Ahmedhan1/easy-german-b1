@@ -35,6 +35,7 @@
 ## Temporary link: easydeutsch.pages.dev
 - Pages project `easydeutsch`. It has a service binding `APP` to `easygerman-a1`.
 - `pages/_worker.js` forwards every request to the Worker.
+- `src/shell.js`: the pages around the books (sign-in, levels, library, Grammar Compass, account, 403/404) – one design, one language at a time (EN / ع / DE in the header, cookie `bl`), right-to-left for Arabic. Tested by `10_platform/tests/booksui.js`.
 - `pages/_routes.json` keeps img/fonts/app.js/app.css as free static files (served from the same `dist/`).
 - It is deployed by the same GitHub workflow. The token needs **Cloudflare Pages: Edit** as well.
 
