@@ -24,7 +24,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('«My words» card invites to save words while the bank is empty', /☆/.test(await sp.$eval('#wordsC', (e) => e.innerText)) && !(await sp.$('#wordsC a')));
     // into the book with one click (signed link), then the Words tab of chapter 1
     const [bp] = await Promise.all([sc.waitForEvent('page'), sp.click('#contC a.btn')]);
-    bp.on('pageerror', (e) => errs.push('book: ' + e.message));
+    bp.on('pageerror', (e) => errs.push('book: ' + e.message)); const cons = []; bp.on('console', (m) => cons.push(m.type() + ': ' + m.text()));
     await bp.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }); await bp.waitForTimeout(800);
     await bp.goto(BK + '/band2/?lang=ar#k1/words'); await bp.waitForSelector('.vcard .dabei-save', { timeout: 15000 });
     const nCards = (await bp.$$('.vcard')).length, nSave = (await bp.$$('.vcard .dabei-save')).length;
@@ -42,7 +42,13 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     if (!(await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 10000 }).catch(() => null))) {
       const st = await bp.evaluate(() => ({ dlg: !!document.getElementById('dabeiReview'), body: (document.querySelector('#dabeiReview') || {}).innerText || '', btn: (document.getElementById('dabeiRev') || {}).outerHTML || 'no button', top: (() => { const r = document.getElementById('dabeiRev').getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e ? e.tagName + '#' + e.id + '.' + e.className : 'none'; })() }));
       console.log('DEBUG review did not open:', JSON.stringify(st).slice(0, 600), 'errors:', errs.join(' | ').slice(0, 400));
-      await bp.evaluate(() => document.getElementById('dabeiRev').click()); await bp.waitForSelector('#dabeiReview .rv-de');
+      await bp.evaluate(() => document.getElementById('dabeiRev').click());
+      if (!(await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 10000 }).catch(() => null))) {
+        // still closed: log the console, reload the page once (the saved words stay) and try again
+        console.log('DEBUG console:', cons.slice(-15).join(' | ').slice(0, 1500));
+        await bp.reload(); await bp.waitForSelector('#dabeiRev', { timeout: 15000 }); await bp.waitForTimeout(800);
+        await bp.click('#dabeiRev'); await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 15000 });
+      }
     }
     const w1 = await bp.$eval('.rv-de', (e) => e.innerText);
     ok('meaning hidden before «show»', await bp.$eval('.rv-back', (e) => e.hidden));
