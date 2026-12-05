@@ -43,12 +43,18 @@ fi
 # ---- 2. servers ------------------------------------------------------------------------------------
 log "starting servers"
 start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
+# both servers use the same local state: start the books Worker only once the site is up (opening the SQLite files at
+# the same moment made the second one fail now and then); one retry if it still does not come up
+wait_up http://127.0.0.1:8788/ || exit 1
 if [ "$BOOKS" = 1 ]; then
   start books "$SCALE" $WR dev --port 8797 --ip 127.0.0.1 --inspector-port 9232 --local --persist-to "$STATE"
   start static "$WORK/static" python3 -m http.server 8799 --bind 127.0.0.1
 fi
 wait_up http://127.0.0.1:8788/ || exit 1
-if [ "$BOOKS" = 1 ]; then wait_up http://127.0.0.1:8797/ || exit 1; wait_up http://127.0.0.1:8799/band21/ || exit 1; fi
+if [ "$BOOKS" = 1 ]; then
+  if ! wait_up http://127.0.0.1:8797/; then log "books Worker: second try"; start books2 "$SCALE" $WR dev --port 8797 --ip 127.0.0.1 --inspector-port 9233 --local --persist-to "$STATE"; wait_up http://127.0.0.1:8797/ || exit 1; fi
+  wait_up http://127.0.0.1:8799/band21/ || exit 1
+fi
 (cd "$PLAT" && node tests/fixture.js >"$REPORT/logs/fixture.log" 2>&1) || log "fixture.js reported a problem (see logs/fixture.log)"
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
