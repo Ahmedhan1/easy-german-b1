@@ -1,0 +1,21 @@
+# Hardware audit – 2026-12-06T12:57:56Z
+## lscpu
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Processor @ 2.10GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Flags: … avx512 present …
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.2Gi       2.0Gi        13Mi       9.9Gi        11Gi
+Swap:             0B          0B          0B
+## GPU
+/bin/bash: line 1: nvidia-smi: command not found
+ls: cannot access '/dev/dri': No such file or directory
+lspci: no VGA/3D device listed
+## disk
+/dev/vda        252G   51G   19G  74% /
+## OS
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.18.44-fc-v1252

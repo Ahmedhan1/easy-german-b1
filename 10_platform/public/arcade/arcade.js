@@ -92,7 +92,7 @@
     stage.innerHTML = `<div class="scene" id="sc"></div><div class="rain" aria-hidden="true"></div><div class="flash" id="fl" aria-hidden="true"></div>
       <div class="hud"><span class="clock" id="clk" aria-label="time">23:41</span><span class="ttl">${esc(L(C.title))} · <span lang="de">${esc(C.title.de)}</span></span>
       <button class="ib" id="setB" aria-label="${T.settings}">⚙</button><button class="ib" id="exitB" aria-label="${T.pause}">⏸ <span class="sr">${T.pause}</span></button></div>
-      <div class="clues" id="clues" aria-label="${T.clues}"></div><div class="dlg"><div class="box" id="box" aria-live="polite"></div></div>`;
+      <div class="clues" id="clues" role="toolbar" aria-label="${T.clues}"></div><div class="dlg"><div class="box" id="box" aria-live="polite"></div></div>`;
     document.body.append(stage); document.body.style.overflow = "hidden";
     const art = C.art || {}, sc = $("#sc", stage), box = $("#box", stage), cluesEl = $("#clues", stage), clk = $("#clk", stage);
     const bg = (k) => { if (art[k]) sc.style.backgroundImage = `url('${base}${art[k]}')`; };
@@ -267,7 +267,7 @@
         const o = overlay(`<div class="deb"><h2 style="font-size:30px">🏁 ${T.debT}</h2><p class="muted" lang="de">${esc(C.title.de)} · ${esc(L(C.title))}</p>
           <div class="sum"><div class="st"><span>${T.time}</span><b>${mins} ${T.min}</b></div><div class="st"><span>${T.tries}</span><b>${S.tries}</b></div><div class="st"><span>${T.hints}</span><b>${S.hints}</b></div><div class="st"><span>${T.clueN}</span><b>${seen} / ${CL.length}</b></div></div>
           <h3>${T.phrases}</h3><ul>${D.phrases.map((p) => `<li lang="de"><b>${esc(p)}</b></li>`).join("")}</ul><h3>${T.words}</h3><ul>${words}</ul>
-          <div class="note"><h2>${T.nextC}: <span lang="de">${esc(D.next.de)}</span></h2><p>${esc(L(D.next))} · ${T.soonC}</p></div></div>`);
+          <div class="note"><h2>${T.nextC}: <span lang="de">${esc(D.next.de)}</span></h2><p>${esc(L(D.next))} · ${T.soonC}</p></div>${(C.credits || []).length ? `<details class="cred"><summary>Credits</summary><ul lang="de">${C.credits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>`);
         $("[data-x]", o).textContent = T.toHub; o.addEventListener("closed", close);
       },
     };

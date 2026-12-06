@@ -1,0 +1,125 @@
+
+Report Summary
+
+┌───────────────────────────────────┬──────┬─────────────────┬─────────┬───────────────────┐
+│              Target               │ Type │ Vulnerabilities │ Secrets │ Misconfigurations │
+├───────────────────────────────────┼──────┼─────────────────┼─────────┼───────────────────┤
+│ 12_ops/package-lock.json          │ npm  │        0        │    -    │         -         │
+├───────────────────────────────────┼──────┼─────────────────┼─────────┼───────────────────┤
+│ 12_ops/selfhost/package-lock.json │ npm  │       26        │    -    │         -         │
+└───────────────────────────────────┴──────┴─────────────────┴─────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+12_ops/selfhost/package-lock.json (npm)
+=======================================
+Total: 26 (UNKNOWN: 0, LOW: 3, MEDIUM: 13, HIGH: 10, CRITICAL: 0)
+
+┌─────────┬─────────────────────┬──────────┬────────┬───────────────────┬──────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library │    Vulnerability    │ Severity │ Status │ Installed Version │        Fixed Version         │                            Title                             │
+├─────────┼─────────────────────┼──────────┼────────┼───────────────────┼──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ sharp   │ GHSA-rgj7-g3m4-5g8c │ HIGH     │ fixed  │ 0.35.2            │ 0.35.4                       │ sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and   │
+│         │                     │          │        │                   │                              │ GHSA-2jg2-4ch7-h545                                          │
+│         │                     │          │        │                   │                              │ https://github.com/advisories/GHSA-rgj7-g3m4-5g8c            │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ GHSA-wq5f-xc86-pv6w │          │        │                   │ 0.35.5                       │ sharp : Vulnerability in librsvg dependency CVE-2026-96889   │
+│         │                     │          │        │                   │                              │ https://github.com/advisories/GHSA-wq5f-xc86-pv6w            │
+├─────────┼─────────────────────┤          │        ├───────────────────┼──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ undici  │ CVE-2026-109383     │          │        │ 7.28.0            │ 6.29.1, 7.30.1, 8.12.2       │ undici: undici: Certificate validation bypass via dropped    │
+│         │                     │          │        │                   │                              │ TLS options in Agent                                         │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109383                  │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-109829     │          │        │                   │ 7.30.1, 8.12.2               │ undici: undici: Cache poisoning and information disclosure   │
+│         │                     │          │        │                   │                              │ via improper cross-origin redirect caching...                │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109829                  │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-109869     │          │        │                   │ 6.29.1, 7.30.1, 8.12.2       │ undici: undici: Denial of Service via unhandled stream error │
+│         │                     │          │        │                   │                              │ on excessive content...                                      │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109869                  │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-13697      │          │        │                   │ 7.29.0, 8.9.0                │ undici: undici: Information disclosure and Denial of Service │
+│         │                     │          │        │                   │                              │ via malformed Cache-Control directives...                    │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-13697                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-19534      │          │        │                   │ 6.28.1, 7.29.1, 8.10.2       │ undici: undici: Denial of Service via unrequested WebSocket  │
+│         │                     │          │        │                   │                              │ subprotocol                                                  │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-19534                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-84961      │          │        │                   │ 7.29.1, 8.10.2               │ undici: undici: TLS certificate validation bypass in         │
+│         │                     │          │        │                   │                              │ BalancedPool via dropped connect options...                  │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-84961                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-87018      │          │        │                   │ 6.29.1, 7.30.1, 8.12.2       │ undici: undici: Denial of Service via TLS renegotiation with │
+│         │                     │          │        │                   │                              │ mismatched certificate                                       │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-87018                   │
+│         ├─────────────────────┼──────────┤        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-109841     │ MEDIUM   │        │                   │ 7.30.1, 8.12.2               │ undici: undici: Subresource Integrity bypass via             │
+│         │                     │          │        │                   │                              │ non-lowercase algorithm tokens                               │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109841                  │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-109924     │          │        │                   │ 6.29.1, 7.30.1, 8.12.2       │ undici: undici: Denial of Service via memory exhaustion in   │
+│         │                     │          │        │                   │                              │ EventSource client                                           │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109924                  │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-109932     │          │        │                   │                              │ undici: undici: Denial of Service via unbounded WebSocket    │
+│         │                     │          │        │                   │                              │ PONG buffering                                               │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-109932                  │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-14643      │          │        │                   │ 7.29.0, 8.9.0                │ undici: undici: Cross-user information disclosure due to     │
+│         │                     │          │        │                   │                              │ improper Cache-Control directive parsing                     │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-14643                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-15157      │          │        │                   │ 6.28.0, 7.29.0, 8.9.0        │ undici: undici: HTTP header injection via unvalidated        │
+│         │                     │          │        │                   │                              │ blob-like body type property                                 │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-15157                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-16728      │          │        │                   │                              │ undici: undici: Response desynchronization via retry         │
+│         │                     │          │        │                   │                              │ interceptor with mismatched Content-Length                   │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-16728                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-16729      │          │        │                   │                              │ undici: Undici: Cookie attribute injection allows bypassing  │
+│         │                     │          │        │                   │                              │ security protections                                         │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-16729                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-18149      │          │        │                   │ 7.29.1, 8.10.2               │ undici: undici: Denial of Service due to orphaned response   │
+│         │                     │          │        │                   │                              │ body in retry...                                             │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-18149                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-84890      │          │        │                   │                              │ undici: undici: Denial of Service via unbounded              │
+│         │                     │          │        │                   │                              │ decompression of compressed responses                        │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-84890                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-84933      │          │        │                   │                              │ undici: undici: Cross-user cookie disclosure via Set-Cookie  │
+│         │                     │          │        │                   │                              │ caching                                                      │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-84933                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-85014      │          │        │                   │                              │ undici: undici: Denial of Service via WebSocketStream        │
+│         │                     │          │        │                   │                              │ unclean close                                                │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-85014                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-85024      │          │        │                   │ 6.28.1, 7.29.1, 8.10.2       │ undici: undici: Denial of Service via unhandled error in     │
+│         │                     │          │        │                   │                              │ WebSocket permessage-deflate decompression...                │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-85024                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-87029      │          │        │                   │ 7.30.1, 8.12.2               │ undici: undici: Denial of Service via unhandled exception in │
+│         │                     │          │        │                   │                              │ decompress interceptor                                       │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-87029                   │
+│         ├─────────────────────┼──────────┤        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-18540      │ LOW      │        │                   │ 6.28.1, 7.29.1, 8.10.2       │ undici: undici: HTTP response splitting via retry            │
+│         │                     │          │        │                   │                              │ interceptor                                                  │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-18540                   │
+│         ├─────────────────────┤          │        │                   ├──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-84947      │          │        │                   │ 7.29.1, 8.10.2               │ undici: Undici: Response truncation and connection           │
+│         │                     │          │        │                   │                              │ termination                                                  │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-84947                   │
+│         ├─────────────────────┤          │        │                   │                              ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-85008      │          │        │                   │                              │ undici: undici: Integrity failure due to caching of unsafe   │
+│         │                     │          │        │                   │                              │ HTTP method responses...                                     │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-85008                   │
+├─────────┼─────────────────────┼──────────┤        ├───────────────────┼──────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ ws      │ CVE-2026-140009     │ HIGH     │        │ 8.21.0            │ 5.2.8, 6.2.7, 7.5.14, 8.23.0 │ ws is an open source WebSocket client and server for         │
+│         │                     │          │        │                   │                              │ Node.js. Prior...                                            │
+│         │                     │          │        │                   │                              │ https://avd.aquasec.com/nvd/cve-2026-140009                  │
+└─────────┴─────────────────────┴──────────┴────────┴───────────────────┴──────────────────────────────┴──────────────────────────────────────────────────────────────┘

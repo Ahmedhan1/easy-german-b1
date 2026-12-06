@@ -1,0 +1,41 @@
+time="2026-12-06T12:55:48Z" level=info msg="ledger: used=2 of 2" source=console
+
+
+  █ THRESHOLDS 
+
+    starts_other
+    ✓ 'count==0' count=0
+
+    starts_won
+    ✓ 'count==2' count=2
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 20      37.149211/s
+    checks_succeeded...: 100.00% 20 out of 20
+    checks_failed......: 0.00%   0 out of 20
+
+    ✓ 200 or 429 limit
+
+    CUSTOM
+    starts_limit...................: 18     33.434289/s
+    starts_other...................: 0      0/s
+    starts_won.....................: 2      3.714921/s
+
+    HTTP
+    http_req_duration..............: avg=290.35ms min=6.19ms  med=420.18ms max=423.28ms p(90)=422.21ms p(95)=422.96ms
+      { expected_response:true }...: avg=290.35ms min=6.19ms  med=420.18ms max=423.28ms p(90)=422.21ms p(95)=422.96ms
+    http_req_failed................: 0.00%  0 out of 28
+    http_reqs......................: 28     52.008895/s
+
+    EXECUTION
+    iteration_duration.............: avg=402.56ms min=35.98ms med=422.29ms max=425.63ms p(90)=424.88ms p(95)=425.46ms
+    iterations.....................: 20     37.149211/s
+
+    NETWORK
+    data_received..................: 8.6 kB 16 kB/s
+    data_sent......................: 8.1 kB 15 kB/s
+
+
+

@@ -1,16 +1,24 @@
-// Run from 10_platform against the local copy: node tests/arcade_play.js   (BASE=… to change the address, OUT=… for screenshots)
+// Run from 10_platform against the local copy: node tests/arcade_play.js   (site on :8788, BASE=… to change it, OUT=… for screenshots)
 // Plays chapter 1 of «Die letzten 60 Sekunden» from start to debrief as the staff preview account: level choice, questions,
 // clues, save & exit + resume from the checkpoint, wrong answers with feedback, a hint, the 60-second decision, debrief.
 const { chromium, devices } = require('playwright'); const path = require('path'), fs = require('fs');
-const B = process.env.BASE || 'http://127.0.0.1:8790', OUT = process.env.OUT || path.join(__dirname, '..', '..', 'docs', 'arcade', 'evidence', 'play');
+const B = process.env.BASE || 'http://127.0.0.1:8788', OUT = process.env.OUT || path.join(__dirname, '..', '..', 'docs', 'arcade', 'evidence', 'play');
 fs.mkdirSync(OUT, { recursive: true });
+let AXE = null; try { AXE = fs.readFileSync(process.env.AXE || '/opt/qa/node_modules/axe-core/axe.min.js', 'utf8'); } catch {}
+const axeLog = [];
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails++; console.log('FAIL', m); } };
 (async () => {
   const b = await chromium.launch();
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
     const c = await b.newContext(opt), p = await c.newPage(), errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError/.test(m.text())) errs.push(m.text() + ' @' + JSON.stringify(m.location())); });
-    const shot = (n) => p.screenshot({ path: path.join(OUT, `${name}_${n}.jpg`), type: 'jpeg', quality: 80 });
+    // every screen is also checked with axe-core (WCAG 2.0/2.1 A + AA); serious and critical findings fail the test
+    const axe = async (n) => { if (!AXE) return; if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
+      const r = await p.evaluate(() => axe.run(document, { preload: false, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }).then((x) => x.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' ') }))));
+      axeLog.push({ screen: `${name}_${n}`, violations: r }); const bad = r.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      ok(!bad.length, `${name} ${n}: axe WCAG 2.1 AA, no serious/critical findings ${bad.map((v) => v.id + '×' + v.n + ' ' + v.t).join(' | ')}`); };
+    const shot0 = (n) => p.screenshot({ path: path.join(OUT, `${name}_${n}.jpg`), type: 'jpeg', quality: 80 });
+    const shot = async (n) => { await shot0(n); await axe(n); };
     const nx = async () => { await p.waitForSelector('#nx', { timeout: 15000 }); await p.click('#nx'); await p.waitForTimeout(150); };
     const pick = async (v) => { await p.waitForSelector(`.ch [data-c="${v}"]`, { timeout: 15000 }); await p.click(`.ch [data-c="${v}"]`); await p.waitForTimeout(200); };
     // staff: the admin opens the hidden preview account
@@ -65,5 +73,6 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     if (name === 'desktop') await p.evaluate(() => localStorage.setItem('arc_prefs', JSON.stringify({ timer: false, tr: true, vol: 0.9 })));
     await c.close();
   }
+  fs.writeFileSync(path.join(OUT, 'axe.json'), JSON.stringify(axeLog, null, 1));
   await b.close(); console.log(`${passes} passed, ${fails} failed`); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

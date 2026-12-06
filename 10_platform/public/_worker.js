@@ -439,7 +439,7 @@ async function api(req, env, ctx, p) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
 
   if (p === "/trial/book-data.js") {
-    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...x } });
+    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", ...x } });
     // The free trial is the A1.1 sample only (app + book A1.1). This old address of the A1.2 free chapter now signs in or
     // registers, starts that trial and opens it in the app; the A1.2 chapter is no longer handed out for free.
     const u = await userSession(env, req);
@@ -1990,7 +1990,7 @@ async function arcadeTables(env) {
 async function arcadeSettings(env) {
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'arcade'").first().catch(() => null);
   let s = {}; try { s = r ? JSON.parse(r.value) || {} : {}; } catch {}
-  return { ...ARCADE_DEFAULT, ...s, tiers: { ...ARCADE_DEFAULT.tiers, ...(s.tiers || {}) }, plan_tier: { ...ARCADE_DEFAULT.plan_tier, ...(s.plan_tier || {}) }, released: { ...ARCADE_DEFAULT.released, ...(s.released || {}) }, demo: { ...ARCADE_DEFAULT.demo, ...(s.demo || {}) } };
+  return { ...ARCADE_DEFAULT, ...s, tiers: Object.fromEntries(Object.keys(ARCADE_DEFAULT.tiers).map((k) => [k, { ...ARCADE_DEFAULT.tiers[k], ...((s.tiers || {})[k] || {}) }])), plan_tier: { ...ARCADE_DEFAULT.plan_tier, ...(s.plan_tier || {}) }, released: { ...ARCADE_DEFAULT.released, ...(s.released || {}) }, demo: { ...ARCADE_DEFAULT.demo, ...(s.demo || {}) } };
 }
 // the student's own calendar day (sent by the app), accepted only within a day of the server's date
 function arcadeDay(d) {

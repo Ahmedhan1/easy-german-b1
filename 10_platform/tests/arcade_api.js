@@ -1,9 +1,9 @@
-// Run from 10_platform: node tests/arcade_api.js   (site on :8790 or BASE=…; chapter media uploaded locally: bash tools/arcade_r2.sh --local)
+// Run from 10_platform: node tests/arcade_api.js   (site on :8788 or BASE=…; chapter media uploaded locally: bash tools/arcade_r2.sh --local)
 // The Arcade rules on the server: switched off by default, staff preview, the one-time 24-hour demo, the daily learning
 // mission, the daily allowance per plan (also under parallel requests), idempotent starts, continuing without a second
 // charge, checkpoints (newer wins, size limit, closed runs), and that the chapter files open only for the right accounts.
 const { execSync } = require('child_process'); const __P = require('path');
-const L = process.env.BASE || 'http://127.0.0.1:8790', ROOT = __P.resolve(__dirname, '..');
+const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const jar = (r, c = '') => { const m = {}; for (const p of c.split('; ').filter(Boolean)) { const [k, ...v] = p.split('='); m[k] = v.join('='); }
@@ -34,7 +34,7 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     await setArc({ enabled: true });
     ok('on + staff_only: still closed to students', (await call('/api/me/arcade?day=' + day, null, S.c)).j.arcade.open === false);
     // 3 open for everyone
-    await setArc({ enabled: true, staff_only: false });
+    await setArc({ enabled: true, staff_only: false, tiers: { entry: { daily: 2 }, middle: { daily: 2 }, top: { daily: 3 } } });   // as the admin card saves it: numbers only
     // 3a no plan: the one-time demo
     let a = (await call('/api/me/arcade?day=' + day, null, S.c)).j.arcade;
     ok('no plan: demo offered, nothing playable yet', a.open && !a.paid && a.trial && a.trial.available && a.reason === 'trial', JSON.stringify(a.trial));

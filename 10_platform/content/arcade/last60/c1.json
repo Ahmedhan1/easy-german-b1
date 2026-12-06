@@ -841,6 +841,13 @@
   "desk": "c1_platform_00001_.png",
   "notice": "c1_notice_00001_.png",
   "underpass": "c1_underpass_00001_.png",
-  "av_mira": "c1_mira_00001_.png"
- }
+  "av_mira": "bench_mira_00001_.png"
+ },
+ "credits": [
+  "Geschichte, Rätsel, Texte: dabei Deutsch (Lindenhafen, LBN und alle Personen sind erfunden)",
+  "Stimmen: Piper TTS – de_DE-kerstin-medium (CC0; Grundlage: Hi-Fi TTS Dataset, Sprecherin 92, CC BY 4.0), de_DE-thorsten-medium (CC0)",
+  "Geräusche: Mixkit (Mixkit Free License), eigene Klänge mit SoX",
+  "Bilder: erstellt mit FLUX.1 schnell (Apache-2.0); Dokumente, Tafel und Plan: dabei Deutsch",
+  "Schriften: Inter, IBM Plex Sans Arabic, JetBrains Mono (SIL OFL 1.1)"
+ ]
 }

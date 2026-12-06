@@ -136,6 +136,10 @@ jobs:
         run: |
           cp _worker.js _routes.json ../dist/
           npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-dirty=true
+      - name: Dabei Arcade chapter files (private bucket dabei-uploads/arcade/, only changed files)
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: bash tools/arcade_r2.sh --remote
       - name: Website dabeideutsch.com
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
         working-directory: 10_platform

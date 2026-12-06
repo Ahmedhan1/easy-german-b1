@@ -45,6 +45,9 @@ python3 -c "import json; json.dump({'bands':[{'band':n,'code':'test','pages':3,'
 (cd "$PLAT" && $WR r2 object put dabei-uploads/pdf/manifest.json --file "$WORK/pdf_manifest.json" --content-type application/json --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1
   for n in 1 2 3 4 5 21; do $WR r2 object put "dabei-uploads/pdf/band$n.pdf" --file tests/fixtures/test.pdf --content-type application/pdf --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1; done) || log "local PDF files for the shop test could not be put"
 
+# Dabei Arcade (tests/arcade_*.js): the built chapter files into the LOCAL private bucket, as the deploy puts them in R2
+(cd "$PLAT" && PERSIST="$STATE" bash tools/arcade_r2.sh --local >>"$REPORT/logs/setup.log" 2>&1) || log "local Arcade files could not be put into the local bucket (see logs/setup.log)"
+
 # ---- 2. servers ------------------------------------------------------------------------------------
 log "starting servers"
 start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
@@ -69,6 +72,7 @@ fi
 TESTS="aikeys_unit.mjs|3|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
+arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count
 synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
 judge() { local rule="$1" f="$2"
   case "$rule" in

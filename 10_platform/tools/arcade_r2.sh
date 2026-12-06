@@ -6,7 +6,7 @@
 #   bash tools/arcade_r2.sh --remote    production (deploy workflow)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MODE="${1:---local}"; EXTRA=(); [ "$MODE" = "--local" ] && EXTRA=(--persist-to .wrangler/state)
+MODE="${1:---local}"; EXTRA=(); [ "$MODE" = "--local" ] && EXTRA=(--persist-to "${PERSIST:-.wrangler/state}")
 W() { npx --yes wrangler@4 "$@" "$MODE" "${EXTRA[@]}" > /dev/null 2>&1; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 W r2 object get dabei-uploads/arcade/manifest.json --file "$T/old.json" || echo '{}' > "$T/old.json"
