@@ -39,10 +39,10 @@ const DEFAULT_SETTINGS = {
     sub: tri("دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز بيتابعوك 24 ساعة، واجبات بتصحيح فوري، سيشن كلام كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.", "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.", "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat.") },
   stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في الكورس", "speaking sessions per course", "Sprechstunden pro Kurs") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
   faqs: [
-    { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان فصل مجاني تجربه 24 ساعة.", "Take the free placement test. You get your level per skill, where to start, the right package – and a free chapter for 24 hours.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und ein Gratis-Kapitel für 24 Stunden.") },
+    { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان تقدر تجرّب أول وحدة A1.1 ببلاش.", "Take the free placement test. You get your level per skill, where to start, the right package – and you can try the first unit (A1.1) for free.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und du kannst die erste Einheit (A1.1) gratis testen.") },
     { q: tri("الشهادة معتمدة؟", "Is the certificate official?", "Ist das Zertifikat offiziell?"), a: tri("الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين، وبتثبت إنك خلصت المستوى ونجحت في امتحانه. الامتحانات الرسمية (جوته / telc / ÖSD) بتتعمل في مراكزها، وإحنا بنجهزك ليها بنفس الشكل.", "It is issued by dabei Deutsch with an online verification ID and proves you completed and passed the level. Official exams (Goethe / telc / ÖSD) are taken at their centres – we prepare you in exactly that format.", "Es wird von dabei Deutsch mit Online-Prüfnummer ausgestellt und bestätigt Abschluss und bestandene Prüfung. Offizielle Prüfungen (Goethe / telc / ÖSD) legst du in deren Zentren ab – wir bereiten dich im gleichen Format vor.") },
     { q: tri("مين بيصحح الواجبات؟", "Who corrects my homework?", "Wer korrigiert meine Hausaufgaben?"), a: tri("الواجب بيتصحح فورًا مع شرح كل غلطة، والترينر بتاعك بيراجع ويتابع معاك.", "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.", "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich.") },
-    { q: tri("الدفع إزاي؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختار الباقة أو صمّم باقتك، ودوس اشترك. هيفتح معاك واتساب على فريق المبيعات، ونكمل معاك طرق الدفع المتاحة.", "Pick or build a package and press subscribe – WhatsApp opens with our sales team and we arrange payment.", "Paket wählen oder selbst zusammenstellen, auf Buchen tippen – WhatsApp öffnet sich und wir klären die Zahlung.") },
+    { q: tri("الدفع إزاي؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختار الباقة من حسابك ودوس «اشترك»، وحوّل المبلغ بـ InstaPay وارفع صورة الإيصال. فريقنا بيراجع التحويل وبيفعّل اشتراكك، وتقدر تتابع حالة الطلب من حسابك. لو عندك سؤال كلّمنا على واتساب.", "Choose a package in your account and press subscribe, pay by InstaPay and upload the receipt. Our team checks the transfer and activates your subscription – you can follow the status in your account. Questions? Message us on WhatsApp.", "Paket in deinem Konto wählen, auf Buchen tippen, per InstaPay bezahlen und den Beleg hochladen. Unser Team prüft die Überweisung und schaltet dein Abo frei – den Status siehst du in deinem Konto. Fragen? Schreib uns auf WhatsApp.") },
     { q: tri("فيه C1؟", "Is there C1?", "Gibt es C1?"), a: tri("حاليًا من A1 لـ B2، وC1 جاي قريب. ابعتلنا على واتساب ونبلغك أول ما ينزل.", "Currently A1 to B2; C1 is coming soon – message us and we'll notify you.", "Aktuell A1 bis B2; C1 kommt bald – schreib uns und wir melden uns.") },
   ],
   testimonials: [],
@@ -63,7 +63,7 @@ const DEFAULT_SETTINGS = {
   signature: { img: "", name: "", title: "" },
   links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
-  trial: { hours: 24, book: "A1.2" },
+  trial: { hours: 24, book: "A1.1" },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
 const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts"];
@@ -188,6 +188,18 @@ async function trialPass(env, req) {
   const [exp, id, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `trial:${exp}:${id}`), s)) return null;
   return +exp > Date.now() ? { exp: +exp, id: +id } : null;
+}
+// Start (or continue) the free trial of an account: the A1.1 sample in the app plus a key for book A1.1 only.
+// Paid students and the preview account keep what they have. { ent, cookie?, used? }
+async function startTrial(env, req, u) {
+  if (u.role === "preview") return { ent: await entitlements(env, req, u) };
+  const E0 = await entitlements(env, req, u); if (E0.paid) return { ent: E0 };
+  const t = await accountTrial(env, req, u);
+  if (!(t.exp > Date.now())) return { ent: E0, used: true };
+  if (!u.lic_key && env.LIC) {   // a trial key that opens book A1.1 only; never replaces a key the student already has
+    const key = await grantTrialBook(env, u, t.exp); if (key) await env.DB.prepare("UPDATE users SET lic_key = ?2 WHERE id = ?1 AND lic_key IS NULL").bind(u.id, key).run();
+  }
+  return { ent: await entitlements(env, req, u), cookie: await trialCookie(env, t.exp, t.id) };
 }
 // A logged-in account gets the free chapter once (24 h from the first open), on any device.
 async function accountTrial(env, req, u) {
@@ -426,18 +438,12 @@ async function api(req, env, ctx, p) {
 
   if (p === "/trial/book-data.js") {
     const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...x } });
-    let t = await trialPass(env, req), extra = {};
-    if (!t) {
-      const u = await userSession(env, req);
-      if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent(location.pathname));`);
-      t = await accountTrial(env, req, u);
-      if (!(t.exp > Date.now())) return js(`location.replace("/app/#home");`);
-      extra = { "Set-Cookie": await trialCookie(env, t.exp, t.id) };
-    }
-    const o = await env.UPLOADS.get("private/trial-book-data.js");
-    // the chapter file is missing in R2 (see the readiness checklist): back to the dashboard instead of a broken page
-    if (!o) return js(`window.BOOK_MISSING=1;location.replace("/app/#home");`, { ...H, ...extra });
-    return js(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { ...H, ...extra });
+    // The free trial is the A1.1 sample only (app + book A1.1). This old address of the A1.2 free chapter now signs in or
+    // registers, starts that trial and opens it in the app; the A1.2 chapter is no longer handed out for free.
+    const u = await userSession(env, req);
+    if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent("/trial/"));`);
+    const r = await startTrial(env, req, u);
+    return js(`location.replace(${JSON.stringify(r.used ? "/app/#home" : "/app/#learn")});`, r.cookie ? { "Set-Cookie": r.cookie } : {});
   }
 
   if (p.startsWith("/api/shop/")) return shopApi(req, env, p);
@@ -949,7 +955,6 @@ async function readiness(env) {
   if (s.flash && s.flash.active && !s.flash.ends_at) out.push({ level: "info", text: "عرض الافتتاح شغال من غير تاريخ انتهاء، فمفيش عدّاد تنازلي. حط تاريخ من «نصوص وإعدادات الموقع» لو عايز عدّاد." });
   if (!mailProvider(env)) out.push({ level: "info", text: "الإيميلات مش متفعّلة: تأكيد الإيميل واسترجاع الباسورد الأوتوماتيك مستنيين مفتاح خدمة الإيميل. لحد ما يتفعّل، استرجاع الباسورد بيتم من الدعم على واتساب." });
   else { const f = await q("SELECT COUNT(*) n FROM mail_log WHERE status = 'failed' AND created > ?1", new Date(Date.now() - 864e5).toISOString()); if (f) out.push({ level: "warn", text: `${f} إيميل فشل إرساله آخر 24 ساعة. راجع إعدادات خدمة الإيميل.` }); }
-  if (await (async () => !(await env.UPLOADS.head("private/trial-book-data.js")))().catch(() => false)) out.push({ level: "bad", text: "ملف الفصل المجاني (private/trial-book-data.js) مش موجود في R2، فالفصل المجاني مش هيفتح. اعمله بـ tools/build_trial.py وارفعه." });
   if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
   return out;
 }
@@ -1095,14 +1100,9 @@ async function studentApi(req, env, p, ctx) {
 
   // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
   if (p === "/api/me/trial" && Mth === "POST") {
-    if (u.role === "preview") return json({ ok: true, ent: await entitlements(env, req, u) });
-    const E0 = await entitlements(env, req, u); if (E0.paid) return json({ ok: true, ent: E0 });
-    const t = await accountTrial(env, req, u);
-    if (!(t.exp > Date.now())) return json({ ok: false, error: msg(req, "trialUsed"), ent: E0 }, 409);
-    if (!u.lic_key && env.LIC) {   // a trial key that opens book A1.1 only; never replaces a key the student already has
-      const key = await grantTrialBook(env, u, t.exp); if (key) await DB.prepare("UPDATE users SET lic_key = ?2 WHERE id = ?1 AND lic_key IS NULL").bind(u.id, key).run();
-    }
-    return json({ ok: true, ent: await entitlements(env, req, u) }, 200, { "Set-Cookie": await trialCookie(env, t.exp, t.id) });
+    const r = await startTrial(env, req, u);
+    if (r.used) return json({ ok: false, error: msg(req, "trialUsed"), ent: r.ent }, 409);
+    return json({ ok: true, ent: r.ent }, 200, r.cookie ? { "Set-Cookie": r.cookie } : {});
   }
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
   if (p === "/api/me/books" && Mth === "GET") {
