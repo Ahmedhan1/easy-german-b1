@@ -1,0 +1,123 @@
+# S07 Die Anhörung – Stage 2 (B2+): Wem gehört der Hafen?
+@meta level=7 n=2 cefr=B2+ title="Wem gehört der Hafen?" title_ar="لمن الميناء؟" title_en="Who Owns the Harbour?" case="Die Anhörung" case_ar="جلسة الاستماع" case_en="The Hearing"
+
+@cine
+shot sc01a cam=push
+N: Drei Tage vor der Anhörung. Die Ausschussvorlage vom 16. März liegt auf dem Tisch. Zwölftausend Quadratmeter am alten Hafen. Ein Kaufpreis. Und ein Käufer – unter einem grauen Balken. || قبل جلسة الاستماع بثلاثة أيام. ورقة لجنة البناء بتاريخ 16 مارس على الطاولة. اثنا عشر ألف متر مربع عند الميناء القديم. سعر شراء. ومشترٍ – تحت شريط رمادي. || Three days before the hearing. The committee paper of 16 March lies on the table. Twelve thousand square metres at the old harbour. A purchase price. And a buyer – under a grey bar.
+shot sc01b cam=left
+NORA: „Aus Wettbewerbsgründen geschwärzt.“ Die Ausschussmitglieder haben über einen Verkauf abgestimmt, ohne zu wissen, an wen. Und keiner hat gefragt. || "حُجب لأسباب تتعلق بالمنافسة." أعضاء اللجنة صوّتوا على بيع دون أن يعرفوا لمن. ولم يسأل أحد. || "Redacted for competition reasons." The committee members voted on a sale without knowing to whom. And nobody asked.
+shot sc01c cam=rise
+N: Eine Hand auf einem Blatt, daneben ein Telefon. Nora hat im Kulturamt angerufen. Dort liegt eine zweite Fassung der Vorlage. Ohne Balken. || يد على ورقة، وبجانبها هاتف. نورا اتصلت بمكتب الثقافة. هناك توجد نسخة ثانية من الورقة. بلا شريط. || A hand on a sheet, beside it a phone. Nora has called the culture office. There lies a second version of the paper. Without a bar.
+shot sc01d cam=pull fx=pulse
+ME: Wieder ein Balken. Wer zweimal dasselbe Werkzeug benutzt, hinterlässt zweimal dieselbe Spur. || شريط مرة أخرى. من يستخدم الأداة نفسها مرتين، يترك الأثر نفسه مرتين. || A bar again. Whoever uses the same tool twice leaves the same trace twice.
+
+@cine
+shot sc02a cam=orbit
+YUSUF: Das Handelsregister ist öffentlich. Jeder kann nachsehen, wem eine Firma gehört. Man muss nur wissen, welchen Namen man sucht. || السجل التجاري علني. يستطيع أي شخص أن يعرف لمن تعود شركة ما. يكفي أن يعرف الاسم الذي يبحث عنه. || The commercial register is public. Anyone can look up who owns a company. You just have to know which name to look for.
+shot sc02b cam=push
+NORA: Der Käufer heißt Hafenquartier Lindenhafen GmbH. So steht es in der Fassung des Kulturamts. Gegründet am 2. Februar dieses Jahres. || المشتري اسمه "هافنكفارتير ليندنهافن" ذات المسؤولية المحدودة. هكذا مكتوب في نسخة مكتب الثقافة. تأسست في 2 فبراير من هذا العام. || The buyer is called Hafenquartier Lindenhafen GmbH. That's what the culture office's version says. Founded on 2 February this year.
+shot sc02c cam=rise
+N: Vier Papierstreifen auf dem Tisch, nebeneinander. Gründung, Zahlung, Versionen, Abstimmung. Zwischen dem ersten und dem letzten Streifen liegen sechs Wochen. || أربعة شرائط ورقية على الطاولة، جنبًا إلى جنب. التأسيس، الدفع، الصيغ، التصويت. بين الشريط الأول والأخير ستة أسابيع. || Four paper strips on the table, side by side. Founding, payment, versions, vote. Six weeks lie between the first strip and the last.
+shot sc02d cam=left
+TESSA: Holger Eber. Ich kenne den Namen. Er hat jeden Freitag im Büro angerufen. Herr Eber hat dann immer die Tür zugemacht. || هولغر إيبر. أعرف هذا الاسم. كان يتصل بالمكتب كل يوم جمعة. وكان السيد إيبر يغلق الباب دائمًا عندها. || Holger Eber. I know the name. He called the office every Friday. Mr Eber would always close the door then.
+
+@inspect sc03c
+ask: Welcher Beleg verbindet den Käufer des Hafengrundstücks mit Signaltechnik Nord? || أي دليل يربط مشتري أرض الميناء بشركة سيغنالتِشنيك نورد؟ || Which evidence links the buyer of the harbour plot to Signaltechnik Nord?
+card a sc03c | Ausschussvorlage 16.03. || ورقة اللجنة 16.03 || Committee paper 16 March
+> „Käufer: ███ (aus Wettbewerbsgründen geschwärzt). Kaufpreis: 1,2 Millionen Euro.“ || "المشتري: ███ (محجوب لأسباب المنافسة). سعر الشراء: 1,2 مليون يورو." || "Buyer: ███ (redacted for competition reasons). Purchase price: 1.2 million euros."
+card b sc01c | Fassung des Kulturamts || نسخة مكتب الثقافة || Culture office's version
+> „Käufer: Hafenquartier Lindenhafen GmbH.“ Wertgutachten der Stadt: 4,8 Millionen Euro. || "المشتري: هافنكفارتير ليندنهافن ذ.م.م." تقييم المدينة للقيمة: 4,8 مليون يورو. || "Buyer: Hafenquartier Lindenhafen GmbH." City valuation: 4.8 million euros.
+card c sc02c | Handelsregister || السجل التجاري || Commercial register
+> Hafenquartier Lindenhafen GmbH: einzige Gesellschafterin Signaltechnik Nord GmbH. Geschäftsführer von Signaltechnik Nord: Holger Eber. || هافنكفارتير ليندنهافن: الشريك الوحيد سيغنالتِشنيك نورد. المدير التنفيذي لسيغنالتِشنيك نورد: هولغر إيبر. || Hafenquartier Lindenhafen GmbH: sole shareholder Signaltechnik Nord GmbH. Managing director of Signaltechnik Nord: Holger Eber.
+answer c
+why: Die Vorlage verschweigt den Käufer, die Fassung des Kulturamts nennt ihn – aber erst das Handelsregister zeigt, wem der Käufer gehört: Signaltechnik Nord. Das Grundstück sollte also an dieselbe Firma gehen, die schon das Geld bekommen hat. || الورقة تُخفي المشتري، ونسخة مكتب الثقافة تُسمّيه – لكن السجل التجاري وحده يُظهر لمن يعود المشتري: سيغنالتِشنيك نورد. أي أن الأرض كانت ستذهب إلى نفس الشركة التي حصلت على المال من قبل. || The paper conceals the buyer, the culture office's version names him – but only the commercial register shows who owns the buyer: Signaltechnik Nord. So the plot was to go to the same company that already got the money.
+hint: Ein Name allein reicht nicht. Wem gehört die Firma? || الاسم وحده لا يكفي. لمن تعود الشركة؟ || A name alone isn't enough. Who owns the company?
+
+@interview NORA sc01b sc03a
+ME: Frau Weiss, Sie haben die ungeschwärzte Fassung. Wie kommt das Kulturamt dazu? || سيدة فايس، لديكِ النسخة غير المحجوبة. كيف وصلت إلى مكتب الثقافة؟ || Ms Weiss, you have the unredacted version. How did the culture office come to have it?
+q denkmal: Warum bekommt das Kulturamt einen Kaufvertrag? || لماذا يتلقى مكتب الثقافة عقد بيع؟ || Why does the culture office receive a sales contract?
+NORA: Weil auf dem Grundstück der alte Hafenkran steht. Ein Denkmal. Jeder Verkauf braucht unsere Zustimmung, deshalb muss man uns den Käufer nennen. Das wusste Eber offenbar nicht – oder er hat es vergessen. || لأن الرافعة القديمة للميناء قائمة على الأرض. وهي أثر محمي. وكل بيع يحتاج موافقتنا، لذلك يجب أن يُذكر لنا المشتري. ويبدو أن إيبر لم يكن يعرف ذلك – أو نسيه. || Because the old harbour crane stands on the plot. A listed monument. Every sale needs our consent, so the buyer has to be named to us. Eber apparently didn't know that – or he forgot.
+note denkmal: Wegen des denkmalgeschützten Hafenkrans musste der Käufer dem Kulturamt genannt werden. || بسبب رافعة الميناء المحمية كان لا بد من إبلاغ مكتب الثقافة باسم المشتري. || Because of the listed harbour crane, the buyer had to be named to the culture office.
+q preis: Ist der Kaufpreis angemessen? || هل سعر الشراء مناسب؟ || Is the purchase price appropriate?
+NORA: Das Wertgutachten der Stadt nennt 4,8 Millionen Euro. Verkauft werden sollte für 1,2 Millionen. Ein Viertel des Wertes. Das Gutachten lag dem Ausschuss nicht vor. || تقييم المدينة يذكر 4,8 مليون يورو. وكان البيع سيتم بـ 1,2 مليون. ربع القيمة. ولم يُعرض التقييم على اللجنة. || The city's valuation says 4.8 million euros. It was to be sold for 1.2 million. A quarter of the value. The valuation wasn't put before the committee.
+note preis: Kaufpreis 1,2 Mio. € bei einem Gutachtenwert von 4,8 Mio. € – das Gutachten lag dem Ausschuss nicht vor. || سعر 1,2 مليون € مقابل قيمة تقديرية 4,8 مليون € – ولم يُعرض التقييم على اللجنة. || Price €1.2m against a valuation of €4.8m – the valuation wasn't put before the committee.
+q vorlage: Wer hat die Vorlage für den Ausschuss erstellt? || من أعدّ الورقة للجنة؟ || Who prepared the paper for the committee?
+NORA: Die Stabsstelle. Im Kopf steht: „Bearbeitung: SDF, Zimmer 4.12“. Der Balken und das Wort Wettbewerbsgründe kamen also aus demselben Zimmer wie alles andere. || الوحدة. في الترويسة مكتوب: "الإعداد: SDF، الغرفة 4.12". أي أن الشريط وعبارة أسباب المنافسة خرجا من نفس الغرفة التي خرج منها كل شيء آخر. || The Office. The header says: "Prepared by: SDF, room 4.12". So the bar and the word competition reasons came from the same room as everything else.
+note vorlage: Die Ausschussvorlage wurde in Zimmer 4.12 erstellt – mitsamt der Schwärzung des Käufers. || ورقة اللجنة أُعدّت في الغرفة 4.12 – بما في ذلك حجب اسم المشتري. || The committee paper was prepared in room 4.12 – including the redaction of the buyer.
+q bruder: Wissen wir sicher, dass Holger Eber sein Bruder ist? || هل نعرف يقينًا أن هولغر إيبر أخوه؟ || Do we know for sure that Holger Eber is his brother?
+NORA: Sicher? Nein. Gleicher Nachname, Anrufe jeden Freitag. Das ist ein Hinweis, kein Beweis. Für die Anhörung brauchen wir das nicht. Es reicht, dass die Vorlage den Käufer und den Wert verschwiegen hat. || يقينًا؟ لا. نفس اسم العائلة، واتصالات كل جمعة. هذا مؤشر، لا دليل. ولا نحتاجه لجلسة الاستماع. يكفي أن الورقة أخفت المشتري والقيمة. || For sure? No. Same surname, calls every Friday. That's a hint, not proof. We don't need it for the hearing. It's enough that the paper concealed the buyer and the value.
+note bruder: Die Verwandtschaft ist nur ein Hinweis, kein Beweis – und für die Anhörung nicht nötig. || القرابة مجرد مؤشر لا دليل – وليست ضرورية لجلسة الاستماع. || The family link is only a hint, not proof – and not needed for the hearing.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Also: Die Stadt sollte ein Grundstück für ein Viertel seines Wertes verkaufen. An eine Firma, die Signaltechnik Nord gehört. Auf Grundlage eines Beschlusses, der in der Nacht davor umgeschrieben wurde. || إذن: كان على المدينة أن تبيع أرضًا بربع قيمتها. لشركة تملكها سيغنالتِشنيك نورد. على أساس قرار أُعيدت كتابته في الليلة السابقة. || So: the city was to sell a plot for a quarter of its value. To a company owned by Signaltechnik Nord. Based on a decision rewritten the night before.
+shot sc03c cam=push fx=pulse
+N: Das Blatt mit dem grauen Balken, ein Stift, der Rekorder. Mara schreibt nur einen Satz an den Rand: „Was der Ausschuss nicht wusste.“ || الورقة ذات الشريط الرمادي، قلم، المسجّل. مارا تكتب جملة واحدة على الهامش: "ما لم تعرفه اللجنة." || The sheet with the grey bar, a pen, the recorder. Mara writes just one sentence in the margin: "What the committee didn't know."
+shot sc03d cam=rise
+ME: Wir behaupten nichts über Familien. Wir zeigen, was verschwiegen wurde. Das reicht. || لن ندّعي شيئًا عن العائلات. سنُظهر ما أُخفي. وهذا يكفي. || We claim nothing about families. We show what was concealed. That's enough.
+
+@compare sc04c
+ask: Vergleiche die Vorlage für den Ausschuss mit der Fassung des Kulturamts. Welche Angabe wurde dem Ausschuss vorenthalten? || قارن ورقة اللجنة بنسخة مكتب الثقافة. أي معلومة حُجبت عن اللجنة؟ || Compare the committee paper with the culture office's version. Which detail was withheld from the committee?
+doc A | Vorlage Bauausschuss, 16.03. || ورقة لجنة البناء، 16.03 || Building committee paper, 16 March
+> [p1] Gegenstand: Grundstück am alten Hafen, 12 000 m². || الموضوع: أرض الميناء القديم، 12 000 م². || Subject: plot at the old harbour, 12,000 m².
+> [p2] Käufer: ███ (aus Wettbewerbsgründen geschwärzt). || المشتري: ███ (محجوب لأسباب المنافسة). || Buyer: ███ (redacted for competition reasons).
+> [p3] Grundlage: Ratsbeschluss vom 9. November 1989 in der Fassung des Archivs. || الأساس: قرار المجلس الصادر في 9 نوفمبر 1989 بالصيغة الموجودة في الأرشيف. || Basis: council decision of 9 November 1989 in the archive's version.
+doc B | Fassung Kulturamt (Denkmalschutz) || نسخة مكتب الثقافة (حماية الآثار) || Culture office version (monument protection)
+> Grundstück am alten Hafen, 12 000 m²; Käufer: Hafenquartier Lindenhafen GmbH; Grundlage: Ratsbeschluss 1989. || أرض الميناء القديم، 12 000 م²؛ المشتري: هافنكفارتير ليندنهافن ذ.م.م؛ الأساس: قرار المجلس 1989. || Plot at the old harbour, 12,000 m²; buyer: Hafenquartier Lindenhafen GmbH; basis: council decision 1989.
+answer p2
+why: Fläche und Grundlage stehen in beiden Fassungen. Nur der Käufer fehlt in der Vorlage für den Ausschuss. Dass die „Fassung des Archivs“ selbst gefälscht war, ist ein zweites Problem – aber in den Dokumenten steht in beiden Fällen dasselbe Wort. || المساحة والأساس موجودان في النسختين. المشتري وحده غائب عن ورقة اللجنة. أما أن "صيغة الأرشيف" نفسها كانت مزورة فهي مشكلة ثانية – لكن الكلمة المكتوبة في الوثيقتين هي نفسها. || Area and basis are in both versions. Only the buyer is missing from the committee paper. That the "archive's version" was itself forged is a second problem – but both documents use the same word.
+hint: Was steht in Fassung B, aber nicht in Fassung A? || ما الموجود في النسخة ب وغير موجود في النسخة أ؟ || What's in version B but not in version A?
+
+@cine
+shot sc04a cam=orbit
+N: An der Tafel hängt jetzt ein Stadtplan. Ein roter Kreis um den alten Hafen. Ein roter Faden vom Kreis bis zu einem Foto des Hafenkrans. || على اللوحة الآن خريطة للمدينة. دائرة حمراء حول الميناء القديم. وخيط أحمر من الدائرة إلى صورة رافعة الميناء. || A city map now hangs on the board. A red circle around the old harbour. A red thread from the circle to a photo of the harbour crane.
+shot sc04b cam=push
+YUSUF: Zwei Fotos, unscharf, von der Ausschusssitzung. Sechs Hände oben, fünf unten. Zwei der sechs haben gestern angerufen. Sie wollen ihre Stimme zurück. || صورتان، غير واضحتين، من جلسة اللجنة. ست أيدٍ مرفوعة، وخمس منخفضة. اثنان من الستة اتصلا أمس. يريدان استرداد صوتيهما. || Two photos, blurry, from the committee meeting. Six hands up, five down. Two of the six called yesterday. They want their vote back.
+shot sc04c cam=rise
+N: Unscharfe Fotos, ein roter Faden, ein Blatt mit Balken, ein Tablet. Sechs zu fünf. Zwei Stimmen hätten gereicht. || صور غير واضحة، خيط أحمر، ورقة بأشرطة، جهاز لوحي. ستة مقابل خمسة. كان صوتان كافيين. || Blurry photos, a red thread, a sheet with bars, a tablet. Six to five. Two votes would have been enough.
+shot sc04d cam=left
+TESSA: Wenn ich am 18. März bei meiner Aussage geblieben wäre, hätte vielleicht schon damals jemand gefragt. || لو بقيتُ على إفادتي في 18 مارس، ربما كان أحد سيسأل منذ ذلك الحين. || If I had stuck to my statement on 18 March, maybe someone would have asked back then.
+
+@rhythm sc05a sec=8 bpm=134
+stmt t1 NORA: Der Käufer ist die Hafenquartier Lindenhafen GmbH. || المشتري هو شركة هافنكفارتير ليندنهافن ذ.م.م. || The buyer is Hafenquartier Lindenhafen GmbH.
+stmt t2 YUSUF: Einzige Gesellschafterin des Käufers ist Signaltechnik Nord. || الشريك الوحيد للمشتري هو سيغنالتِشنيك نورد. || The buyer's sole shareholder is Signaltechnik Nord.
+stmt t3 MEMO: Der Kaufpreis entsprach genau dem Wertgutachten der Stadt. || سعر الشراء كان مطابقًا تمامًا لتقييم المدينة. || The purchase price matched the city's valuation exactly.
+stmt t4 NORA: Es ist bewiesen, dass Holger Eber der Bruder von Konrad Eber ist. || ثبت أن هولغر إيبر أخو كونراد إيبر. || It is proven that Holger Eber is Konrad Eber's brother.
+stmt t5 TESSA: Holger Eber hat jeden Freitag im Büro angerufen. || هولغر إيبر كان يتصل بالمكتب كل يوم جمعة. || Holger Eber called the office every Friday.
+stmt t6 YUSUF: Die Vorlage für den Ausschuss wurde in Zimmer 4.12 erstellt. || ورقة اللجنة أُعدّت في الغرفة 4.12. || The committee paper was prepared in room 4.12.
+answer t1=WAHR, t2=WAHR, t3=IRRTUM, t4=LUEGE, t5=WAHR, t6=WAHR
+why t1: So steht es in der Fassung des Kulturamts. || هكذا مكتوب في نسخة مكتب الثقافة. || That's what the culture office's version says.
+why t2: Handelsregister. || السجل التجاري. || Commercial register.
+why t3: 1,2 statt 4,8 Millionen. Wer das sagt, kennt das Gutachten nicht – es lag ja nicht vor. || 1,2 بدل 4,8 مليون. من يقول ذلك لا يعرف التقييم – فهو لم يُعرض أصلًا. || 1.2 instead of 4.8 million. Whoever says that doesn't know the valuation – it wasn't presented, after all.
+why t4: Nora hat selbst gesagt: ein Hinweis, kein Beweis. Sie weiß, dass das nicht bewiesen ist. || نورا قالت بنفسها: مؤشر، لا دليل. وهي تعرف أن ذلك لم يثبت. || Nora said it herself: a hint, not proof. She knows it isn't proven.
+why t5: Das hat Tessa selbst erlebt. || هذا ما عاشته تيسا بنفسها. || Tessa experienced that herself.
+why t6: Im Kopf der Vorlage: „Bearbeitung: SDF, Zimmer 4.12“. || في ترويسة الورقة: "الإعداد: SDF، الغرفة 4.12". || In the paper's header: "Prepared by: SDF, room 4.12".
+
+@cine
+shot sc05b cam=left
+NORA: Wir haben das Motiv, ohne eine einzige Vermutung zu brauchen. Der Ausschuss hat über ein Viertel des Wertes abgestimmt, ohne Käufer, auf Grundlage einer Fälschung. || لدينا الدافع دون أن نحتاج إلى ظنّ واحد. اللجنة صوّتت على ربع القيمة، دون مشترٍ، على أساس تزوير. || We have the motive without needing a single assumption. The committee voted on a quarter of the value, without a buyer, based on a forgery.
+shot sc05c cam=push fx=flicker
+N: Hände auf der Zeitleiste. Gründung am 2. Februar, Zahlung am 1. März, Versionen am 15., Abstimmung am 16. Eine Linie, kein Zufall. || أيدٍ على الخط الزمني. التأسيس في 2 فبراير، الدفع في 1 مارس، الصيغ في 15، التصويت في 16. خط واحد، لا صدفة. || Hands on the timeline. Founding on 2 February, payment on 1 March, versions on the 15th, vote on the 16th. One line, no coincidence.
+shot sc05d cam=pull fx=pulse
+ME: Eine Linie hat einen Anfang. Tessa, Sie sagten, der Hof hatte in jener Nacht ein Licht. Zeigen Sie mir den Hof. || للخط بداية. تيسا، قلتِ إن الفناء كان فيه ضوء تلك الليلة. أريني الفناء. || A line has a beginning. Tessa, you said the yard had a light that night. Show me the yard.
+
+@choice sc05d
+ask: Wie formuliert die Prüfstelle das Motiv vor dem Ausschuss am besten? || كيف يصوغ مكتب الرقابة الدافع أمام اللجنة بأفضل شكل؟ || How does the audit office best formulate the motive before the committee?
+opt a: „Herr Eber wollte seinem Bruder ein Grundstück schenken.“ || "السيد إيبر أراد أن يهدي أخاه قطعة أرض." || "Mr Eber wanted to give his brother a plot of land."
+opt b: „Die Vorlage verschwieg den Käufer und das Wertgutachten; der Käufer gehört Signaltechnik Nord, die bereits städtische Gelder über Zimmer 4.12 erhielt.“ || "الورقة أخفت المشتري وتقييم القيمة؛ والمشتري تملكه سيغنالتِشنيك نورد، التي تلقّت بالفعل أموالًا من المدينة عبر الغرفة 4.12." || "The paper concealed the buyer and the valuation; the buyer belongs to Signaltechnik Nord, which already received city money via room 4.12."
+opt c: „Der Preis war vielleicht etwas niedrig, aber der Markt schwankt.“ || "ربما كان السعر منخفضًا قليلًا، لكن السوق متقلّب." || "The price was perhaps a bit low, but the market fluctuates."
+answer b
+why: Satz b stützt sich nur auf Dokumente: Vorlage, Kulturamtsfassung, Gutachten, Handelsregister. Satz a behauptet eine Verwandtschaft und eine Absicht, die nicht bewiesen sind – die Gegenseite würde genau dort angreifen. Satz c verharmlost einen Abschlag von drei Vierteln. || الجملة ب تستند إلى وثائق فقط: الورقة، ونسخة مكتب الثقافة، والتقييم، والسجل التجاري. والجملة أ تدّعي قرابة ونية غير مثبتتين – وهناك بالضبط سيهاجم الطرف الآخر. والجملة ج تهوّن من خصم ثلاثة أرباع القيمة. || Sentence b relies only on documents: paper, culture office version, valuation, commercial register. Sentence a claims a family link and an intent that aren't proven – that's exactly where the other side would attack. Sentence c plays down a three-quarter discount.
+hint: Welcher Satz überlebt die Frage „Woher wissen Sie das?“ || أي جملة تصمد أمام سؤال "من أين تعرفين ذلك؟" || Which sentence survives the question "How do you know that?"
+
+@debrief
+reveal: Das Hafengrundstück sollte für 1,2 Millionen Euro verkauft werden – ein Viertel seines Wertes – an die Hafenquartier Lindenhafen GmbH, die Signaltechnik Nord gehört. Die Vorlage aus Zimmer 4.12 verschwieg Käufer und Gutachten. Nur weil auf dem Grundstück ein Denkmal steht, kannte das Kulturamt den Namen. Ob Holger Eber Konrads Bruder ist, bleibt ein Hinweis – die Prüfstelle braucht es nicht. || أرض الميناء كانت ستُباع بـ 1,2 مليون يورو – ربع قيمتها – لشركة هافنكفارتير ليندنهافن التي تملكها سيغنالتِشنيك نورد. الورقة الخارجة من الغرفة 4.12 أخفت المشتري والتقييم. ولأن على الأرض أثرًا محميًا فقط، عرف مكتب الثقافة الاسم. أما كون هولغر إيبر أخا كونراد فيبقى مؤشرًا – ومكتب الرقابة لا يحتاجه. || The harbour plot was to be sold for 1.2 million euros – a quarter of its value – to Hafenquartier Lindenhafen GmbH, owned by Signaltechnik Nord. The paper from room 4.12 concealed buyer and valuation. Only because a monument stands on the plot did the culture office know the name. Whether Holger Eber is Konrad's brother remains a hint – the audit office doesn't need it.
+phrase: Das ist ein Hinweis, kein Beweis. || هذا مؤشر، لا دليل. || That's a hint, not proof.
+phrase: Das Gutachten lag dem Ausschuss nicht vor. || التقييم لم يُعرض على اللجنة. || The valuation wasn't put before the committee.
+phrase: Wir zeigen, was verschwiegen wurde. || نُظهر ما أُخفي. || We show what was concealed.
+word: das Handelsregister || السجل التجاري || the commercial register
+word: die Gesellschafterin || الشريك (في شركة) || the shareholder
+word: das Wertgutachten || تقرير تقييم القيمة || the valuation report
+word: vorenthalten || يحجب / يمنع (معلومة) || to withhold
+word: der Denkmalschutz || حماية الآثار || monument protection

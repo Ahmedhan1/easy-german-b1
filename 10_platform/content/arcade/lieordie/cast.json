@@ -16,17 +16,17 @@
   "name": "Nora Weiss",
   "model": "de_DE-kerstin-medium",
   "speed": 1.04,
-  "pitch": -330,
+  "pitch": -200,
   "eq": [
    "treble",
-   "-2"
+   "-1"
   ]
  },
  "JANA": {
   "name": "Jana Bender",
   "model": "de_DE-kerstin-medium",
-  "speed": 0.97,
-  "pitch": 220
+  "speed": 0.95,
+  "pitch": 140
  },
  "BIRGIT": {
   "name": "Birgit Lenz",
@@ -38,8 +38,8 @@
  "NINA": {
   "name": "Nina Kroll",
   "model": "de_DE-kerstin-medium",
-  "speed": 0.94,
-  "pitch": 330
+  "speed": 0.92,
+  "pitch": 160
  },
  "SABINE": {
   "name": "Sabine Kahl",
@@ -134,5 +134,44 @@
   "speed": 1.0,
   "pitch": -200,
   "fx": "radio"
+ },
+ "MURAT": {
+  "name": "Murat Demir",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.98,
+  "pitch": 90,
+  "eq": [
+   "treble",
+   "2"
+  ]
+ },
+ "RICHTER": {
+  "name": "Paul Richter",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.02,
+  "pitch": -60,
+  "fx": "radio"
+ },
+ "MEMO": {
+  "name": "Sprachnachricht",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.04,
+  "pitch": -120,
+  "eq": [
+   "treble",
+   "-3"
+  ],
+  "fx": "radio"
+ },
+ "VORSITZ": {
+  "name": "Vorsitzende",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.94,
+  "pitch": -120,
+  "eq": [
+   "treble",
+   "-2"
+  ],
+  "fx": "room"
  }
 }

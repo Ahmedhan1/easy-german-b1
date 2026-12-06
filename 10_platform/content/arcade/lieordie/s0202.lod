@@ -1,0 +1,117 @@
+# S02 Ein Signal ohne Zug – Stage 2 (A2): Der Fahrer
+@meta level=2 n=2 cefr=A2 title="Der Fahrer" title_ar="السائق" title_en="The Driver" case="Ein Signal ohne Zug" case_ar="إشارة من غير قطر" case_en="A Signal Without a Train"
+
+@cine
+shot sc01a cam=push fx=rain
+N: Montag. Die Bahn will eine Entscheidung bis Freitag. || الاثنين. شركة القطارات تريد قرارًا قبل الجمعة. || Monday. The railway wants a decision by Friday.
+shot sc01b cam=left
+YUSUF: Jonas hat eine Aussage geschrieben. Zwei Seiten, mit Unterschrift. || يوناس كتب إفادة. صفحتان، مع توقيع. || Jonas has written a statement. Two pages, signed.
+BIRGIT: Natürlich schreibt er, dass er unschuldig ist. Was soll er sonst schreiben? || طبعًا يكتب أنه بريء. ماذا سيكتب غير ذلك؟ || Of course he writes that he's innocent. What else would he write?
+shot sc01c cam=rise
+N: „Ich habe alles richtig gemacht. Ich habe kein Handy benutzt. Ich war ruhig.“ Unterschrift: J. Hartmann. || "فعلتُ كل شيء بشكل صحيح. لم أستخدم الهاتف. كنت هادئًا." التوقيع: ي. هارتمان. || "I did everything right. I didn't use a phone. I was calm." Signature: J. Hartmann.
+shot sc01d cam=pull fx=pulse
+ME: Drei Sätze. Ich prüfe jeden einzeln. || ثلاث جمل. سأفحص كل جملة على حدة. || Three sentences. I'll check each one.
+
+@cine
+shot sc02a cam=orbit
+N: Das Depot. Hier beginnt jede Schicht. Eine Uhr, ein großer Spiegel, ein Buch für die Unterschriften. || المستودع. هنا تبدأ كل وردية. ساعة، مرآة كبيرة، دفتر للتوقيعات. || The depot. Every shift starts here. A clock, a big mirror, a book for signatures.
+shot sc02b cam=push
+YUSUF: Vor jeder Fahrt unterschreibt der Fahrer im Dienstbuch. Mit Uhrzeit. || قبل كل رحلة يوقّع السائق في دفتر الخدمة. مع الوقت. || Before every trip the driver signs the duty book. With the time.
+
+@inspect sc02d
+ask: Was zeigt, dass Jonas am Dienstag fit für die Fahrt war? || ما الذي يُظهر أن يوناس كان لائقًا للرحلة يوم الثلاثاء؟ || What shows that Jonas was fit for the trip on Tuesday?
+card a sc02c | Dienstbuch, Dienstag || دفتر الخدمة، الثلاثاء || Duty book, Tuesday
+> 05:48 – J. Hartmann – Bremsprobe: in Ordnung || 05:48 – ي. هارتمان – اختبار الفرامل: سليم || 05:48 – J. Hartmann – brake test: OK
+> Alkoholtest: 0,0 || اختبار الكحول: 0.0 || Alcohol test: 0.0
+> Ruhezeit: 11 Stunden || فترة الراحة: 11 ساعة || Rest period: 11 hours
+card b sc01c | Aussage von Jonas || إفادة يوناس || Jonas's statement
+> „Ich habe alles richtig gemacht.“ || "فعلتُ كل شيء بشكل صحيح." || "I did everything right."
+card c sc01b | Notiz von Birgit || ملاحظة بيرغيت || Birgit's note
+> „Hartmann war am Montag müde.“ || "هارتمان كان متعبًا يوم الاثنين." || "Hartmann was tired on Monday."
+answer a
+why: Das Dienstbuch ist ein Beleg mit Uhrzeit: Bremsprobe in Ordnung, Alkohol 0,0, elf Stunden Ruhe. Jonas' eigene Aussage ist kein Beleg. || دفتر الخدمة دليل عليه وقت: الفرامل سليمة، الكحول 0.0، إحدى عشرة ساعة راحة. إفادة يوناس نفسه ليست دليلًا. || The duty book is evidence with a time: brakes OK, alcohol 0.0, eleven hours of rest. Jonas's own statement isn't evidence.
+hint: Eine Person kann viel sagen. Was hat ein Gerät gemessen? || الشخص يمكن أن يقول الكثير. ماذا قاس الجهاز؟ || A person can say a lot. What did a device measure?
+
+@interview JONAS sc03d sc03a
+ME: Herr Hartmann, ich habe Ihre Aussage gelesen. || سيد هارتمان، قرأتُ إفادتك. || Mr Hartmann, I've read your statement.
+q handy: Haben Sie am Dienstag Ihr Handy benutzt? || هل استخدمتَ هاتفك يوم الثلاثاء؟ || Did you use your phone on Tuesday?
+JONAS: Nein. Das Handy ist im Zug verboten. Es war in meiner Tasche. Aus. || لا. الهاتف ممنوع في القطار. كان في حقيبتي. مطفأ. || No. Phones are forbidden in the train. It was in my bag. Off.
+note handy: Jonas: Handy war aus, in der Tasche. || يوناس: الهاتف كان مطفأ في الحقيبة. || Jonas: phone was off, in his bag.
+q halt: Wo haben Sie vor Lindenhafen-Nord gehalten? || أين توقفتَ قبل لينْدِنهافن-نورد؟ || Where did you stop before Lindenhafen-Nord?
+JONAS: In Lindenhafen-Mitte. Von 6:08 bis 6:10 Uhr. Die Türen waren offen. || في لينْدِنهافن-ميته. من 6:08 إلى 6:10. الأبواب كانت مفتوحة. || At Lindenhafen-Mitte. From 6:08 to 6:10. The doors were open.
+note halt: Halt in Lindenhafen-Mitte: 6:08 – 6:10 Uhr. || توقف في لينْدِنهافن-ميته: 6:08 – 6:10. || Stop at Lindenhafen-Mitte: 6:08–6:10.
+q vorsignal: Was hat das Vorsignal gezeigt? || ماذا أظهرت الإشارة التمهيدية؟ || What did the distant signal show?
+JONAS: Gelb. „Halt erwarten.“ Darum bin ich langsam gefahren. Ich habe es gezeichnet. || أصفر. "توقّع التوقف". لذلك سرتُ ببطء. رسمتُ ذلك. || Amber. "Expect stop." That's why I drove slowly. I drew it.
+note vorsignal: Vorsignal: Gelb = „Halt erwarten“. Jonas fährt langsam. || الإشارة التمهيدية: أصفر = "توقّع التوقف". يوناس يسير ببطء. || Distant signal: amber = "expect stop". Jonas drives slowly.
+q tempo: Wie schnell sind Sie gefahren? || ما سرعتك؟ || How fast were you going?
+JONAS: Vierzig. Erlaubt sind sechzig. Das steht im Fahrtenschreiber. || أربعون. المسموح ستون. هذا مكتوب في جهاز تسجيل الرحلة. || Forty. Sixty is allowed. It's in the trip recorder.
+note tempo: Tempo laut Jonas: 40 km/h (erlaubt: 60). || السرعة حسب يوناس: 40 كم/س (المسموح: 60). || Speed according to Jonas: 40 km/h (allowed: 60).
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Ich habe die Handydaten von der Firma bekommen. Es gab einen Anruf. Dienstag, 6:09 Uhr, vierzig Sekunden. || حصلتُ على بيانات الهاتف من الشركة. كانت هناك مكالمة. الثلاثاء، 6:09، أربعون ثانية. || I've got the phone data from the company. There was a call. Tuesday, 6:09, forty seconds.
+shot sc03c cam=push fx=pulse
+ME: Herr Hartmann, Ihr Handy war nicht aus. || سيد هارتمان. هاتفك لم يكن مطفأ. || Mr Hartmann. Your phone wasn't off.
+
+@order sc04c
+ask: Bring Jonas' Morgen in die richtige Reihenfolge. || رتّب صباح يوناس بالترتيب الصحيح. || Put Jonas's morning in the right order.
+item a: Jonas unterschreibt im Dienstbuch. || يوناس يوقّع في دفتر الخدمة. || Jonas signs the duty book.
+item b: Der Zug hält in Lindenhafen-Mitte. || القطار يتوقف في لينْدِنهافن-ميته. || The train stops at Lindenhafen-Mitte.
+item c: Jonas telefoniert vierzig Sekunden. || يوناس يتكلم في الهاتف أربعين ثانية. || Jonas is on the phone for forty seconds.
+item d: Jonas funkt: „S7 zeigt Gelb.“ || يوناس يرسل: "S7 صفراء". || Jonas radios: "S7 shows amber."
+item e: Der Zug fährt am Signal S7 vorbei. || القطار يمرّ بالإشارة S7. || The train passes signal S7.
+answer a,b,c,d,e
+why: 05:48 Dienstbuch – 06:08 Halt – 06:09 Anruf (der Zug steht!) – 06:11:40 Funk – 06:12:05 Signal. || 05:48 الدفتر – 06:08 التوقف – 06:09 المكالمة (القطار واقف!) – 06:11:40 اللاسلكي – 06:12:05 الإشارة. || 05:48 duty book – 06:08 stop – 06:09 call (the train is standing!) – 06:11:40 radio – 06:12:05 signal.
+hint: Der Halt war von 6:08 bis 6:10 Uhr. || التوقف كان من 6:08 إلى 6:10. || The stop was from 6:08 to 6:10.
+
+@cine
+shot sc04a cam=orbit
+JONAS: Meine Tochter war krank. Meine Frau hat angerufen. Der Zug hat gestanden, die Türen waren offen! || ابنتي كانت مريضة. زوجتي اتصلت. القطار كان واقفًا والأبواب مفتوحة! || My daughter was ill. My wife called. The train was standing, the doors were open!
+shot sc04b cam=left
+BIRGIT: Er hat gelogen. Er lügt auch beim Signal. || لقد كذب. وهو يكذب أيضًا بشأن الإشارة. || He lied. He's lying about the signal too.
+shot sc04d cam=push
+ME: Eine Lüge über ein Handy ist keine Lüge über ein Signal. Wir trennen das. || كذبة عن هاتف ليست كذبة عن إشارة. نفصل بين الأمرين. || A lie about a phone isn't a lie about a signal. We keep them apart.
+
+@rhythm sc05a sec=13 bpm=100
+stmt t1 JONAS: Mein Handy war die ganze Zeit aus. || هاتفي كان مطفأ طوال الوقت. || My phone was off the whole time.
+stmt t2 YUSUF: Der Anruf war, als der Zug gestanden hat. || المكالمة كانت والقطار واقف. || The call was while the train was standing.
+stmt t3 BIRGIT: Hartmann hat beim Fahren telefoniert. || هارتمان تكلم في الهاتف وهو يقود. || Hartmann was on the phone while driving.
+stmt t4 JONAS: Am Dienstag habe ich elf Stunden Ruhe gehabt. || يوم الثلاثاء كان عندي إحدى عشرة ساعة راحة. || On Tuesday I had eleven hours of rest.
+stmt t5 JONAS: Das Vorsignal hat Gelb gezeigt. || الإشارة التمهيدية أظهرت الأصفر. || The distant signal showed amber.
+stmt t6 BIRGIT: Der Test auf Alkohol war nicht in Ordnung. || اختبار الكحول لم يكن سليمًا. || The alcohol test wasn't OK.
+answer t1=LUEGE, t2=WAHR, t3=IRRTUM, t4=WAHR, t5=WAHR, t6=IRRTUM
+why t1: Die Handydaten zeigen einen Anruf um 6:09 Uhr. Jonas wusste das. || بيانات الهاتف تُظهر مكالمة الساعة 6:09. ويوناس كان يعرف ذلك. || The phone data show a call at 6:09. Jonas knew that.
+why t2: 6:09 Uhr liegt im Halt von 6:08 bis 6:10 Uhr. || 6:09 تقع داخل التوقف من 6:08 إلى 6:10. || 6:09 is within the stop from 6:08 to 6:10.
+why t3: Birgit glaubt das, aber der Zug hat beim Anruf gestanden. Sie irrt sich. || بيرغيت تظن ذلك، لكن القطار كان واقفًا وقت المكالمة. هي مخطئة. || Birgit thinks so, but the train was standing during the call. She is mistaken.
+why t4: Das Dienstbuch: Ruhezeit elf Stunden. || دفتر الخدمة: فترة الراحة إحدى عشرة ساعة. || The duty book: rest period eleven hours.
+why t5: Das passt zu seinem Funkspruch und zu seinem Tempo. || هذا يتطابق مع رسالته اللاسلكية وسرعته. || That fits his radio message and his speed.
+why t6: Das Dienstbuch sagt 0,0. Birgit hat das falsch im Kopf. || دفتر الخدمة يقول 0.0. بيرغيت تتذكر خطأ. || The duty book says 0.0. Birgit remembers it wrong.
+
+@cine
+shot sc05b cam=left
+YUSUF: Noch etwas. Das Signal S7 hat um 6:11:58 Uhr eine Störung gemeldet. Vierzehn Sekunden vor dem Zug. || شيء آخر. الإشارة S7 أبلغت عن عطل الساعة 6:11:58. قبل القطار بأربع عشرة ثانية. || One more thing. Signal S7 reported a fault at 6:11:58. Fourteen seconds before the train.
+shot sc05c cam=push fx=flicker
+N: Jonas' Skizze. Ein Pfeil. Ein Kreuz über dem Signal. Daneben: „Gelb – dann plötzlich Rot?“ || رسم يوناس. سهم. علامة × فوق الإشارة. وبجانبها: "أصفر – ثم فجأة أحمر؟" || Jonas's sketch. An arrow. A cross over the signal. Next to it: "Amber – then suddenly red?"
+shot sc05d cam=pull fx=pulse
+JONAS: Es war gelb. Und dann, ganz kurz vor mir… ich weiß es nicht mehr. || كانت صفراء. ثم، قبلي بقليل جدًا... لا أتذكر. || It was amber. And then, just before me… I don't remember any more.
+
+@choice sc05d
+ask: Urteil für heute: Was ist richtig? || حكم اليوم: ما الصحيح؟ || Today's verdict: what is right?
+opt a: Jonas hat gelogen, also ist er bei Rot gefahren. || يوناس كذب، إذن عبر والإشارة حمراء. || Jonas lied, so he went through a red.
+opt b: Jonas hat über das Handy gelogen – aber das Telefonat war im Halt. Das Signal hatte kurz vor dem Zug eine Störung. || يوناس كذب بشأن الهاتف – لكن المكالمة كانت أثناء التوقف. والإشارة كان بها عطل قبل القطار بقليل. || Jonas lied about the phone – but the call was during the stop. The signal had a fault just before the train.
+opt c: Birgit hat den Anruf gemacht. || بيرغيت هي من أجرت المكالمة. || Birgit made the call.
+answer b
+why: Eine Lüge bleibt eine Lüge. Aber sie beweist nichts über das Signal. Die Störung um 6:11:58 Uhr ist neu. || الكذبة تظل كذبة. لكنها لا تُثبت شيئًا عن الإشارة. والعطل الساعة 6:11:58 أمر جديد. || A lie remains a lie. But it proves nothing about the signal. The fault at 6:11:58 is new.
+hint: Trenne zwei Fragen: das Handy und das Signal. || افصل بين سؤالين: الهاتف والإشارة. || Separate two questions: the phone and the signal.
+
+@debrief
+reveal: Jonas hat gelogen, weil er Angst um seinen Job hatte. Aber er hat im Halt telefoniert, nicht beim Fahren. Und das Signal S7 hatte eine Störung – vierzehn Sekunden vor dem Zug. || يوناس كذب لأنه خاف على وظيفته. لكنه تكلم في الهاتف أثناء التوقف، لا أثناء القيادة. والإشارة S7 كان بها عطل – قبل القطار بأربع عشرة ثانية. || Jonas lied because he was afraid for his job. But he phoned during the stop, not while driving. And signal S7 had a fault – fourteen seconds before the train.
+phrase: Ich habe kein Handy benutzt. || لم أستخدم الهاتف. || I didn't use a phone.
+phrase: Darum bin ich langsam gefahren. || لذلك سرتُ ببطء. || That's why I drove slowly.
+phrase: Ich weiß es nicht mehr. || لا أتذكر. || I don't remember any more.
+word: die Aussage || الإفادة || the statement
+word: das Dienstbuch || دفتر الخدمة || the duty book
+word: die Bremsprobe || اختبار الفرامل || the brake test
+word: die Störung || العطل || the fault
+word: der Halt || التوقف || the stop

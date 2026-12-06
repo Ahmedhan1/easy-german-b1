@@ -22,7 +22,7 @@
     { de: "Das Haus der Versionen", ar: "بيت النُسخ", en: "The House of Versions", cefr: "B2" },
     { de: "Die Anhörung", ar: "جلسة الاستماع", en: "The Hearing", cefr: "B2+" },
   ];
-  const COLORS = { ME: "#E9B949", N: "#9AA7C7", NORA: "#7FD1AE", ELIAS: "#C9A27A", JANA: "#F28FB0", YUSUF: "#6EC3F4", JONAS: "#F2C46D", BIRGIT: "#FF8A65", LUKAS: "#B39DDB", NINA: "#80CBC4", SABINE: "#E6EE9C", DANIEL: "#90CAF9", TESSA: "#CE93D8", LEONA: "#FFAB91", EBER: "#EF5350", PHONE: "#B0BEC5" };
+  const COLORS = { ME: "#E9B949", N: "#9AA7C7", NORA: "#7FD1AE", ELIAS: "#C9A27A", JANA: "#F28FB0", YUSUF: "#6EC3F4", JONAS: "#F2C46D", BIRGIT: "#FF8A65", LUKAS: "#B39DDB", NINA: "#80CBC4", SABINE: "#E6EE9C", DANIEL: "#90CAF9", TESSA: "#CE93D8", LEONA: "#FFAB91", EBER: "#EF5350", PHONE: "#B0BEC5", MURAT: "#A5D6A7", RICHTER: "#BCAAA4", MEMO: "#B39DDB", VORSITZ: "#FFD54F" };
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -513,7 +513,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
       const box = document.createElement("div"); box.className = "lbox ldeb"; ui.append(box);
       box.innerHTML = `${s.reveal.length ? `<h3>${T.truth}</h3>${s.reveal.map((r) => `<p lang="de">${esc(r.de)}</p>${P.tr ? `<p class="ltr">${esc(TR(r))}</p>` : ""}`).join("")}` : ""}
         <h3>${T.phrases}</h3><ul>${s.phrases.map((p) => `<li><b lang="de">${esc(p.de)}</b> <small>${esc(TR(p))}</small></li>`).join("")}</ul>
-        <h3>${T.words}</h3><ul class="lwords">${s.words.map((p) => `<li><b lang="de">${esc(p.de)}</b> <small>${esc(TR(p))}</small></li>`).join("")}</ul><div class="lbar"><button class="abtn" data-n>${T.next} ▸</button></div>`;
+        <h3>${T.words}</h3><ul class="lwords">${s.words.map((p) => `<li><b lang="de">${esc(p.de)}</b> <small>${esc(TR(p))}</small></li>`).join("")}</ul><p class="lmuted" style="font-size:.75rem;margin-top:.6rem">Stimmen: Piper (kerstin-medium, thorsten-medium; Datensatz hifi_tts speaker 92, CC BY 4.0) · Bilder &amp; Story: Dabei Deutsch</p><div class="lbar"><button class="abtn" data-n>${T.next} ▸</button></div>`;
       $("[data-n]", box).focus(); await new Promise((res) => ($("[data-n]", box).onclick = res)); box.remove();
     }
     async function scoreScreen() {

@@ -1,0 +1,122 @@
+# S04 Die verschwundene Förderung – Stage 1 (B1): Die Lücke
+@meta level=4 n=1 cefr=B1 title="Die Lücke" title_ar="الفجوة" title_en="The Gap" case="Die verschwundene Förderung" case_ar="التمويل المفقود" case_en="The Missing Grant"
+
+@cine
+shot sc01a cam=push
+N: Montag. Kulturamt Lindenhafen. Vierzigtausend Euro für ein Jugendorchester wurden bewilligt, ausgezahlt – und sind nie angekommen. || الاثنين. مكتب الثقافة في لينْدِنهافن. أربعون ألف يورو لأوركسترا شبابية اعتُمدت، وصُرفت – ولم تصل أبدًا. || Monday. Lindenhafen culture office. Forty thousand euros for a youth orchestra were approved, paid out – and never arrived.
+shot sc01b cam=left
+NORA: Frau Seidel, ich prüfe jetzt Förderungen im Kulturamt. Und dieser Fall stinkt. Laut Stadtkasse hat Daniel Roth das Geld bekommen. Er sagt: nein. || سيدة زايدل، أنا الآن أراجع التمويلات في مكتب الثقافة. وهذه القضية رائحتها كريهة. حسب خزينة المدينة حصل دانيال روت على المال. وهو يقول: لا. || Ms Seidel, I review grants at the culture office now. And this case stinks. According to the city treasury Daniel Roth got the money. He says: no.
+shot sc01c cam=rise
+N: Zwei Tabellen nebeneinander. Links die Stadtkasse. Rechts das Konto des Orchesters. Dazwischen eine Lücke von vierzigtausend Euro. || جدولان جنبًا إلى جنب. على اليسار خزينة المدينة. على اليمين حساب الأوركسترا. وبينهما فجوة بأربعين ألف يورو. || Two tables side by side. On the left the city treasury. On the right the orchestra's account. In between a gap of forty thousand euros.
+shot sc01d cam=pull fx=pulse
+SABINE: Ich bin Sabine Kahl, Finanzen. Die Überweisung ist korrekt gebucht worden. Mehr kann ich dazu nicht sagen. || أنا زابينه كال، قسم المالية. التحويل قُيّد بشكل صحيح. لا أستطيع قول أكثر من ذلك. || I'm Sabine Kahl, finance. The transfer was booked correctly. I can't say more about it.
+
+@cine
+shot sc02a cam=orbit
+N: Die Registratur der Stadtkasse. Ordner, Taschenrechner, Akten bis zur Decke. || قسم السجلات في خزينة المدينة. مجلدات، آلة حاسبة، ملفات حتى السقف. || The treasury records office. Folders, calculators, files up to the ceiling.
+shot sc02b cam=push
+ME: Könnten Sie mir bitte die Kontoauszüge des Orchesters zeigen, Herr Roth? Alle vom März. || هل يمكنك من فضلك أن تريني كشوف حساب الأوركسترا يا سيد روت؟ كلها من شهر مارس. || Could you please show me the orchestra's bank statements, Mr Roth? All from March.
+shot sc02c cam=rise
+N: Eine offene Ledermappe, Seiten voller Zahlen. Daniel hat alles mitgebracht. Wer etwas versteckt, bringt selten so viel Papier. || حافظة جلدية مفتوحة، صفحات مليئة بالأرقام. دانيال أحضر كل شيء. من يخفي شيئًا نادرًا ما يحضر كل هذا الورق. || An open leather folder, pages full of numbers. Daniel has brought everything. People who hide something rarely bring this much paper.
+shot sc02d cam=left
+DANIEL: Ich habe dreißig Kinder, die im Mai in Wien spielen sollten. Ohne das Geld mussten wir die Reise absagen. || عندي ثلاثون طفلًا كان من المفترض أن يعزفوا في فيينا في مايو. بدون المال اضطررنا لإلغاء الرحلة. || I have thirty children who were supposed to play in Vienna in May. Without the money we had to cancel the trip.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass die vierzigtausend Euro nicht auf dem Konto des Orchesters angekommen sind? || أي دليل يُظهر أن الأربعين ألف يورو لم تصل إلى حساب الأوركسترا؟ || Which evidence shows the forty thousand euros didn't arrive in the orchestra's account?
+card a sc01c | Stadtkasse: Auszahlungsliste März || خزينة المدينة: قائمة الصرف لشهر مارس || City treasury: March payment list
+> 03.03. – 40 000 € – an „Klangbrücke e. V.“ – gebucht. || 03.03 – 40 000 € – إلى "كلانغبروكه" – مقيّد. || 3 March – €40,000 – to "Klangbrücke e. V." – booked.
+card b sc02c | Kontoauszug Klangbrücke, März || كشف حساب كلانغبروكه، مارس || Klangbrücke bank statement, March
+> Eingänge im März: 120 € Mitgliedsbeiträge, 350 € Spende. Sonst nichts. || الوارد في مارس: 120 € اشتراكات أعضاء، 350 € تبرّع. لا شيء غير ذلك. || Incoming in March: €120 membership fees, €350 donation. Nothing else.
+card c sc01d | Aussage von Frau Kahl || إفادة السيدة كال || Ms Kahl's statement
+> Die Überweisung ist korrekt gebucht worden. || التحويل قُيّد بشكل صحيح. || The transfer was booked correctly.
+answer b
+why: Nur der Kontoauszug zeigt, was wirklich angekommen ist: keine vierzigtausend Euro. Die Liste der Stadtkasse zeigt nur, dass gebucht wurde – nicht wohin das Geld ging. || كشف الحساب وحده يُظهر ما وصل فعلًا: لا أربعين ألف يورو. قائمة الخزينة تُظهر فقط أنه قُيّد – لا إلى أين ذهب المال. || Only the bank statement shows what really arrived: no forty thousand euros. The treasury list only shows something was booked – not where the money went.
+hint: Gebucht ist nicht dasselbe wie angekommen. || القيد ليس مثل الوصول. || Booked isn't the same as arrived.
+
+@interview DANIEL sc02d sc03a
+ME: Herr Roth, wir sprechen jetzt offiziell. Alles, was Sie sagen, wird aufgeschrieben. || سيد روت، نحن نتكلم الآن بشكل رسمي. كل ما تقوله سيُكتب. || Mr Roth, we're speaking officially now. Everything you say will be written down.
+q bescheid: Wann wurde die Förderung bewilligt? || متى اعتُمد التمويل؟ || When was the grant approved?
+DANIEL: Am zwölften Februar. Der Bescheid kam per Post. Vierzigtausend Euro, Auszahlung Anfang März, auf unser Konto mit der Endung 4417. || في الثاني عشر من فبراير. القرار وصل بالبريد. أربعون ألف يورو، الصرف في بداية مارس، إلى حسابنا المنتهي بـ 4417. || On the twelfth of February. The decision came by post. Forty thousand euros, payment at the start of March, to our account ending in 4417.
+note bescheid: Bescheid vom 12. Februar: 40 000 €, Auszahlung Anfang März auf Konto …4417. || قرار 12 فبراير: 40 000 €، الصرف بداية مارس إلى الحساب ...4417. || Decision of 12 February: €40,000, payment early March to account …4417.
+q konto: Haben Sie jemals ein anderes Konto angegeben? || هل ذكرتَ حسابًا آخر في أي وقت؟ || Have you ever given another account?
+DANIEL: Nie. Wir haben nur dieses eine Konto. Ein Verein mit dreißig Kindern braucht keine zwei Konten. || أبدًا. لدينا هذا الحساب فقط. جمعية بثلاثين طفلًا لا تحتاج حسابين. || Never. We only have this one account. A club with thirty children doesn't need two accounts.
+note konto: Daniel: nur ein Konto (…4417), nie ein anderes angegeben. || دانيال: حساب واحد فقط (...4417)، لم يذكر غيره أبدًا. || Daniel: only one account (…4417), never gave another.
+q nachgefragt: Haben Sie bei der Stadt nachgefragt? || هل استفسرتَ لدى المدينة؟ || Did you ask the city?
+DANIEL: Dreimal. Beim dritten Mal sagte man mir, ich solle nicht so viele Fragen stellen. Das Geld sei längst bei mir. || ثلاث مرات. في المرة الثالثة قيل لي ألا أطرح أسئلة كثيرة. وأن المال عندي منذ زمن. || Three times. The third time I was told not to ask so many questions. The money had been with me for ages.
+note nachgefragt: Dreimal nachgefragt; beim dritten Mal: „keine Fragen mehr“. || استفسر ثلاث مرات؛ في الثالثة: "لا مزيد من الأسئلة". || Asked three times; the third time: "no more questions".
+q wer: Wer hat das gesagt? || من قال ذلك؟ || Who said that?
+DANIEL: Ein Mann am Telefon. Er hat seinen Namen nicht gesagt. Nur: „Hier ist die Stabsstelle.“ || رجل على الهاتف. لم يذكر اسمه. فقط: "هنا الوحدة." || A man on the phone. He didn't give his name. Only: "This is the Office."
+note wer: Anrufer: „Hier ist die Stabsstelle.“ Kein Name. || المتصل: "هنا الوحدة." بلا اسم. || Caller: "This is the Office." No name.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Die Stabsstelle hat mit der Auszahlung eigentlich nichts zu tun. Das macht die Stadtkasse. Warum ruft die Stabsstelle an? || الوحدة في الأصل لا علاقة لها بالصرف. هذا عمل خزينة المدينة. لماذا تتصل الوحدة؟ || The Office actually has nothing to do with the payment. The treasury does that. Why is the Office calling?
+shot sc03c cam=push fx=pulse
+N: Eine Klemmmappe, ein Rekorder, die braune Ledermappe. Sabine Kahl hält ihre Mappe fest, als könnte sie weglaufen. || حافظة بمشبك، ومسجّل، والحافظة الجلدية البنية. زابينه كال تمسك حافظتها بقوة كأنها قد تهرب. || A clipboard, a recorder, the brown leather folder. Sabine Kahl holds her folder tight as if it could run away.
+shot sc03d cam=rise
+ME: Gebucht heißt nicht angekommen. Wir brauchen die Kontonummer, auf die wirklich überwiesen wurde. || القيد لا يعني الوصول. نحتاج رقم الحساب الذي حُوّل إليه المال فعلًا. || Booked doesn't mean arrived. We need the account number the money was really sent to.
+
+@compare sc04c
+ask: Vergleiche die Buchung der Stadtkasse mit dem Bescheid. Welche Zeile der Buchung passt nicht? || قارن قيد خزينة المدينة بقرار التمويل. أي سطر في القيد لا يتطابق؟ || Compare the treasury booking with the grant decision. Which line of the booking doesn't match?
+doc A | Stadtkasse – Buchung Nr. 2291 || خزينة المدينة – القيد رقم 2291 || City treasury – booking no. 2291
+> [p1] Betrag: 40 000 €. || المبلغ: 40 000 €. || Amount: €40,000.
+> [p2] Empfänger: Klangbrücke e. V. || المستفيد: جمعية كلانغبروكه. || Recipient: Klangbrücke e. V.
+> [p3] Konto: Endung 7714. || الحساب: المنتهي بـ 7714. || Account: ending 7714.
+doc B | Bescheid vom 12. Februar || القرار المؤرخ 12 فبراير || Decision of 12 February
+> Die Förderung in Höhe von 40 000 € wird an Klangbrücke e. V. ausgezahlt. || يُصرف التمويل بقيمة 40 000 € لجمعية كلانغبروكه. || The grant of €40,000 will be paid to Klangbrücke e. V.
+> Konto des Vereins: Endung 4417. || حساب الجمعية: المنتهي بـ 4417. || The club's account: ending 4417.
+answer p3
+why: Betrag und Name stimmen. Aber die Stadtkasse hat auf ein Konto mit der Endung 7714 überwiesen – nicht auf 4417. Dieselben Ziffern, andere Reihenfolge. || المبلغ والاسم صحيحان. لكن الخزينة حوّلت إلى حساب ينتهي بـ 7714 – وليس 4417. نفس الأرقام، بترتيب مختلف. || Amount and name match. But the treasury paid into an account ending 7714 – not 4417. The same digits, a different order.
+hint: Lies die Ziffern rückwärts. || اقرأ الأرقام بالعكس. || Read the digits backwards.
+
+@cine
+shot sc04a cam=orbit
+SABINE: Das ist ein Zahlendreher. So etwas passiert. Ein Tippfehler. || هذا تبديل في الأرقام. يحدث هذا. خطأ في الكتابة. || That's transposed digits. These things happen. A typo.
+shot sc04b cam=push
+N: Eine Karte wird über die offene Mappe gereicht. Ein Zahlendreher, sagt sie. Aber ihre Hände zittern. || بطاقة تُمرَّر فوق الحافظة المفتوحة. تبديل أرقام، تقول. لكن يديها ترتجفان. || A card is passed over the open folder. Transposed digits, she says. But her hands are shaking.
+shot sc04d cam=left
+ME: Ein Tippfehler schickt Geld zurück, wenn das Konto nicht existiert. Dieses Konto existiert. Das Geld ist nicht zurückgekommen. || الخطأ في الكتابة يُرجع المال إذا لم يكن الحساب موجودًا. هذا الحساب موجود. والمال لم يرجع. || A typo sends money back if the account doesn't exist. This account exists. The money didn't come back.
+
+@rhythm sc05a sec=11 bpm=110
+stmt t1 DANIEL: Die Förderung wurde am zwölften Februar bewilligt. || التمويل اعتُمد في الثاني عشر من فبراير. || The grant was approved on the twelfth of February.
+stmt t2 SABINE: Das Geld ist auf dem Konto 4417 angekommen. || المال وصل إلى الحساب 4417. || The money arrived in account 4417.
+stmt t3 NORA: Die Stadtkasse hat auf ein Konto mit der Endung 7714 überwiesen. || الخزينة حوّلت إلى حساب ينتهي بـ 7714. || The treasury paid into an account ending 7714.
+stmt t4 DANIEL: Unser Verein hat zwei Konten. || جمعيتنا لديها حسابان. || Our club has two accounts.
+stmt t5 PHONE: Stabsstelle hier. Herr Roth hat sein Geld längst bekommen. Bitte keine Fragen mehr. || هنا الوحدة. السيد روت حصل على ماله منذ زمن. من فضلكم لا مزيد من الأسئلة. || The Office here. Mr Roth got his money long ago. No more questions, please.
+stmt t6 SABINE: Ein Zahlendreher ist ein Tippfehler. Das Geld kommt dann automatisch zurück. || تبديل الأرقام خطأ في الكتابة. والمال يرجع تلقائيًا في هذه الحالة. || Transposed digits are a typo. The money then comes back automatically.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=LUEGE, t6=IRRTUM
+why t1: Das steht im Bescheid. || هذا مكتوب في القرار. || That's in the decision.
+why t2: Sabine kennt die Buchung: Endung 7714. Sie sagt bewusst etwas anderes. || زابينه تعرف القيد: المنتهي بـ 7714. وتقول شيئًا آخر عن قصد. || Sabine knows the booking: ending 7714. She deliberately says something else.
+why t3: Das zeigt die Buchung Nr. 2291. || هذا ما يُظهره القيد رقم 2291. || Booking no. 2291 shows that.
+why t4: Daniel hat gesagt: nur ein Konto. Wer das behauptet, verwechselt die Konten. || دانيال قال: حساب واحد فقط. من يدّعي ذلك يخلط بين الحسابات. || Daniel said: only one account. Whoever claims this is mixing up the accounts.
+why t5: Der Kontoauszug zeigt: kein Geld. Der Anrufer weiß das und will Fragen stoppen. || كشف الحساب يُظهر: لا مال. والمتصل يعرف ذلك ويريد إيقاف الأسئلة. || The bank statement shows: no money. The caller knows that and wants to stop the questions.
+why t6: Das stimmt nur, wenn das falsche Konto nicht existiert. Dieses Konto existiert. Hier liegt ein Irrtum vor. || هذا صحيح فقط إذا لم يكن الحساب الخاطئ موجودًا. هذا الحساب موجود. هنا يوجد خطأ في الفهم. || That's only true if the wrong account doesn't exist. This account exists. This is a mistake.
+
+@cine
+shot sc05b cam=left
+NORA: Ich frage bei der Bank an, wem das Konto 7714 gehört. Das dauert ein paar Tage. || سأسأل البنك لمن يتبع الحساب 7714. سيستغرق ذلك بضعة أيام. || I'll ask the bank who account 7714 belongs to. That will take a few days.
+shot sc05c cam=push fx=flicker
+N: Ein leeres Blatt an der Klemme. Bald steht darauf ein Name. || ورقة فارغة على المشبك. قريبًا سيُكتب عليها اسم. || A blank sheet on the clip. Soon there'll be a name on it.
+shot sc05d cam=pull fx=pulse
+NORA: Galerie, Brücke, Archiv – und jetzt Geld. Frau Seidel, ich habe ein schlechtes Gefühl. || المعرض، الجسر، الأرشيف – والآن المال. سيدة زايدل، عندي شعور سيئ. || Gallery, bridge, archive – and now money. Ms Seidel, I have a bad feeling.
+
+@choice sc05d
+ask: Was wissen wir nach dem ersten Tag sicher? || ماذا نعرف بالتأكيد بعد اليوم الأول؟ || What do we know for sure after the first day?
+opt a: Daniel Roth hat das Geld bekommen und versteckt es. || دانيال روت حصل على المال ويخفيه. || Daniel Roth got the money and is hiding it.
+opt b: Das Geld wurde auf ein anderes Konto überwiesen: 7714 statt 4417 – und es ist nicht zurückgekommen. || المال حُوّل إلى حساب آخر: 7714 بدلًا من 4417 – ولم يرجع. || The money was sent to a different account: 7714 instead of 4417 – and it didn't come back.
+opt c: Es war nur ein Tippfehler. Das Geld ist bald wieder da. || كان مجرد خطأ في الكتابة. والمال سيعود قريبًا. || It was only a typo. The money will soon be back.
+answer b
+why: Der Kontoauszug zeigt kein Geld bei Daniel. Die Buchung zeigt 7714. Ein Tippfehler auf ein existierendes Konto bringt das Geld nicht zurück. Mehr wissen wir noch nicht. || كشف الحساب لا يُظهر مالًا عند دانيال. القيد يُظهر 7714. خطأ الكتابة إلى حساب موجود لا يُرجع المال. لا نعرف أكثر من ذلك بعد. || The bank statement shows no money with Daniel. The booking shows 7714. A typo to an existing account doesn't bring the money back. We don't know more yet.
+hint: Sag nur, was die Papiere zeigen. || قل فقط ما تُظهره الأوراق. || Say only what the papers show.
+
+@debrief
+reveal: Vierzigtausend Euro wurden gebucht – aber auf das Konto 7714, nicht auf Daniels 4417. Sabine Kahl spricht von einem Tippfehler, doch das Geld ist nie zurückgekommen. Und ein Anrufer aus der Stabsstelle wollte, dass Daniel keine Fragen mehr stellt. || أربعون ألف يورو قُيّدت – لكن إلى الحساب 7714، لا إلى حساب دانيال 4417. زابينه كال تتكلم عن خطأ في الكتابة، لكن المال لم يرجع أبدًا. ومتصل من الوحدة أراد أن يتوقف دانيال عن طرح الأسئلة. || Forty thousand euros were booked – but to account 7714, not to Daniel's 4417. Sabine Kahl talks about a typo, but the money never came back. And a caller from the Office wanted Daniel to stop asking questions.
+phrase: Könnten Sie mir bitte … zeigen? || هل يمكنك من فضلك أن تريني ...؟ || Could you please show me …?
+phrase: Mehr kann ich dazu nicht sagen. || لا أستطيع قول أكثر من ذلك. || I can't say more about it.
+phrase: Gebucht heißt nicht angekommen. || القيد لا يعني الوصول. || Booked doesn't mean arrived.
+word: die Förderung || التمويل / المنحة || the grant
+word: der Bescheid || القرار الرسمي || the official decision
+word: die Überweisung || التحويل البنكي || the bank transfer
+word: der Kontoauszug || كشف الحساب || the bank statement
+word: der Zahlendreher || تبديل الأرقام || transposed digits

@@ -1,0 +1,120 @@
+# S01 Die Gästeliste – Stage 4 (A1): Die Notfalltür
+@meta level=1 n=4 cefr=A1 title="Die Notfalltür" title_ar="باب الطوارئ" title_en="The Emergency Door" case="Die Gästeliste" case_ar="قائمة الضيوف" case_en="The Guest List"
+
+@cine
+shot sc01a cam=push fx=dust
+N: Donnerstag. Ein neues Blatt liegt auf dem Tisch. Das Karten-Protokoll der Galerie. || الخميس. ورقة جديدة على الطاولة. سجل البطاقات في المعرض. || Thursday. A new sheet is on the table. The gallery's card log.
+shot sc01b cam=left
+ELIAS: Jede Tür hat einen Leser. Man hält die Karte davor, und die Tür geht auf. || كل باب عليه قارئ. تضع البطاقة أمامه فيُفتح الباب. || Every door has a reader. You hold your card in front of it and the door opens.
+shot sc01c cam=rise
+N: 19:47 Uhr. Notfalltür zum Archiv. Karte 0417. Name: Nora Weiss. || الساعة 19:47. باب الطوارئ إلى الأرشيف. البطاقة 0417. الاسم: نورا فايس. || 7:47 pm. Emergency door to the archive. Card 0417. Name: Nora Weiss.
+shot sc01d cam=pull fx=pulse
+ME: Um 19:47 Uhr war die Kamera aus. Und Noras Karte öffnet die Tür. || الساعة 19:47 كانت الكاميرا مطفأة. وبطاقة نورا تفتح الباب. || At 7:47 pm the camera was off. And Nora's card opens the door.
+
+@cine
+shot sc02a cam=push
+N: Der Flur hinter dem Archiv. Graue Wände, eine schwere Tür. || الممر خلف الأرشيف. جدران رمادية، باب ثقيل. || The corridor behind the archive. Grey walls, a heavy door.
+shot sc02b cam=left
+NORA: Das war ich nicht! Meine Karte ist 0533. Die alte Karte habe ich am Freitag verloren. || لم أكن أنا! بطاقتي 0533. البطاقة القديمة أضعتها يوم الجمعة. || That wasn't me! My card is 0533. I lost the old card on Friday.
+ELIAS: Verloren? Das haben Sie mir gesagt, ja. || أضعتِها؟ نعم، قلتِ لي ذلك. || Lost? Yes, you told me that.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt: Jemand war an der Notfalltür? || أي دليل يُظهر أن شخصًا كان عند باب الطوارئ؟ || Which evidence shows that someone was at the emergency door?
+card a sc02c | Türleser, Notfalltür || قارئ البطاقات، باب الطوارئ || Card reader, emergency door
+> Letzte Karte: 0417 – 19:47 Uhr || آخر بطاقة: 0417 – 19:47 || Last card: 0417 – 7:47 pm
+> Die Tür war 3 Minuten offen. || الباب ظل مفتوحًا 3 دقائق. || The door was open for 3 minutes.
+card b sc02d | Notiz von Mara || ملاحظة مارا || Mara's note
+> Kamera aus: 19:40 – 19:52 Uhr || الكاميرا مطفأة: 19:40 – 19:52 || Camera off: 7:40–7:52 pm
+card c sc01c | Liste der Karten || قائمة البطاقات || List of cards
+> 0417 – N. Weiss – alt || 0417 – ن. فايس – قديمة || 0417 – N. Weiss – old
+> 0533 – N. Weiss – neu || 0533 – ن. فايس – جديدة || 0533 – N. Weiss – new
+answer a
+why: Der Türleser zeigt Karte 0417 um 19:47 Uhr. Die Tür war drei Minuten offen. || قارئ الباب يُظهر البطاقة 0417 الساعة 19:47. الباب ظل مفتوحًا ثلاث دقائق. || The door reader shows card 0417 at 7:47 pm. The door was open for three minutes.
+hint: Welches Bild zeigt die Tür selbst? || أي صورة تُظهر الباب نفسه؟ || Which picture shows the door itself?
+
+@interview ELIAS sc03d sc03a
+ME: Herr Brand, Sie machen die Karten. || سيد براند، أنت تصنع البطاقات. || Mr Brand, you make the cards.
+q sperre: Frau Weiss hat die Karte 0417 verloren. Haben Sie die Karte gesperrt? || السيدة فايس أضاعت البطاقة 0417. هل أوقفتَ البطاقة؟ || Ms Weiss lost card 0417. Did you block the card?
+ELIAS: Ich… ich wollte. Am Montag. Ich habe es vergessen. || أنا... كنت أريد. يوم الاثنين. نسيت. || I… I wanted to. On Monday. I forgot.
+note sperre: Karte 0417 war NICHT gesperrt. Elias hat es vergessen. || البطاقة 0417 لم تكن موقوفة. إلياس نسي. || Card 0417 was NOT blocked. Elias forgot.
+q neu: Wann hat Frau Weiss die neue Karte bekommen? || متى حصلت السيدة فايس على البطاقة الجديدة؟ || When did Ms Weiss get the new card?
+ELIAS: Am Montag, um neun Uhr. Karte 0533. || يوم الاثنين، الساعة التاسعة. البطاقة 0533. || On Monday, at nine. Card 0533.
+note neu: Nora hat seit Montag 9 Uhr die Karte 0533. || نورا معها البطاقة 0533 منذ الاثنين الساعة 9. || Nora has had card 0533 since Monday 9 am.
+q archiv: Welche Karte war um 19:36 Uhr an der Archivtür? || أي بطاقة كانت عند باب الأرشيف الساعة 19:36؟ || Which card was at the archive door at 7:36 pm?
+ELIAS: Moment… 0533. Die neue Karte. Das war Frau Weiss. || لحظة... 0533. البطاقة الجديدة. كانت السيدة فايس. || Just a moment… 0533. The new card. That was Ms Weiss.
+note archiv: 19:36 Archivtür: Karte 0533 (Nora). 19:47 Notfalltür: Karte 0417 (alte Karte). || 19:36 باب الأرشيف: البطاقة 0533 (نورا). 19:47 باب الطوارئ: البطاقة 0417 (القديمة). || 7:36 pm archive door: card 0533 (Nora). 7:47 pm emergency door: card 0417 (old card).
+q wo: Wo hat Frau Weiss die alte Karte verloren? || أين أضاعت السيدة فايس البطاقة القديمة؟ || Where did Ms Weiss lose the old card?
+ELIAS: Im Rathaus. Bei einem Termin. Das hat sie gesagt. || في مبنى البلدية. في موعد. هذا ما قالته. || At the town hall. At an appointment. That's what she said.
+note wo: Alte Karte verloren: im Rathaus, Freitag. || البطاقة القديمة ضاعت: في البلدية، يوم الجمعة. || Old card lost: at the town hall, Friday.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Ja, im Rathaus. Ich hatte einen Termin bei der Stadt. Wegen dem Band. || نعم، في البلدية. كان عندي موعد مع المدينة. بخصوص الشريط. || Yes, at the town hall. I had an appointment with the city. About the tape.
+shot sc03c cam=push fx=pulse
+ME: Wegen dem Band? Erzählen Sie das später. Erst die Karten. || بخصوص الشريط؟ احكي ذلك لاحقًا. أولًا البطاقات. || About the tape? Tell me that later. First the cards.
+
+@compare sc04c
+ask: Zwei Protokolle. Welche Zeile passt NICHT zu Nora? || سجلّان. أي سطر لا يناسب نورا؟ || Two logs. Which line does NOT fit Nora?
+doc A | Karten-Protokoll, Montag || سجل البطاقات، الاثنين || Card log, Monday
+> [a1] 09:00 – Eingang – 0533 || 09:00 – المدخل – 0533 || 9:00 – entrance – 0533
+> [a2] 19:36 – Archivtür – 0533 || 19:36 – باب الأرشيف – 0533 || 7:36 pm – archive door – 0533
+> [a3] 19:47 – Notfalltür – 0417 || 19:47 – باب الطوارئ – 0417 || 7:47 pm – emergency door – 0417
+> [a4] 21:10 – Ausgang – 0533 || 21:10 – الخروج – 0533 || 9:10 pm – exit – 0533
+doc B | Karten von Nora Weiss || بطاقات نورا فايس || Nora Weiss's cards
+> 0417 – verloren am Freitag, nicht gesperrt || 0417 – ضاعت يوم الجمعة، غير موقوفة || 0417 – lost on Friday, not blocked
+> 0533 – neu seit Montag, 09:00 Uhr || 0533 – جديدة منذ الاثنين 09:00 || 0533 – new since Monday, 9:00
+answer a3
+why: Seit Montag hat Nora die Karte 0533. Um 19:47 Uhr hat jemand die alte, verlorene Karte 0417 benutzt. || منذ الاثنين معها البطاقة 0533. الساعة 19:47 استخدم شخص ما البطاقة القديمة المفقودة 0417. || Since Monday Nora has had card 0533. At 7:47 pm someone used the old, lost card 0417.
+hint: Welche Karte hatte Nora am Montag in der Tasche? || أي بطاقة كانت في جيب نورا يوم الاثنين؟ || Which card did Nora have in her pocket on Monday?
+
+@cine
+shot sc04a cam=orbit fx=dust
+ME: Zwei Karten. Zwei Personen. Nora um 19:36 Uhr. Jemand anderes um 19:47 Uhr. || بطاقتان. شخصان. نورا الساعة 19:36. وشخص آخر الساعة 19:47. || Two cards. Two people. Nora at 7:36 pm. Someone else at 7:47 pm.
+shot sc04b cam=left
+JANA: Und wer hat die alte Karte gefunden? || ومن وجد البطاقة القديمة؟ || And who found the old card?
+shot sc04d cam=push
+ME: Jemand im Rathaus. Am Freitag. || شخص ما في البلدية. يوم الجمعة. || Someone at the town hall. On Friday.
+
+@rhythm sc05a sec=12 bpm=98
+stmt t1 NORA: Um 19:47 Uhr war ich nicht an der Notfalltür. || الساعة 19:47 لم أكن عند باب الطوارئ. || At 7:47 pm I wasn't at the emergency door.
+stmt t2 JANA: Die Karte 0417 war gesperrt. || البطاقة 0417 كانت موقوفة. || Card 0417 was blocked.
+stmt t3 NORA: Ich war am Abend nie im Archiv. || لم أدخل الأرشيف أبدًا في المساء. || I was never in the archive that evening.
+stmt t4 ELIAS: Frau Weiss hat seit Montag die Karte 0533. || السيدة فايس معها البطاقة 0533 منذ الاثنين. || Ms Weiss has had card 0533 since Monday.
+stmt t5 JANA: Die Notfalltür war drei Minuten offen. || باب الطوارئ ظل مفتوحًا ثلاث دقائق. || The emergency door was open for three minutes.
+stmt t6 ELIAS: Ich habe die alte Karte am Montag gesperrt. || أوقفتُ البطاقة القديمة يوم الاثنين. || I blocked the old card on Monday.
+answer t1=WAHR, t2=IRRTUM, t3=LUEGE, t4=WAHR, t5=WAHR, t6=LUEGE
+why t1: Um 19:47 Uhr wurde die alte Karte benutzt – Nora hatte sie nicht mehr. || الساعة 19:47 استُخدمت البطاقة القديمة – ولم تكن مع نورا. || At 7:47 pm the old card was used – Nora didn't have it any more.
+why t2: Jana sagt das, weil sie es glaubt. Aber Elias hat es vergessen. Ein Irrtum. || يانا تقول ذلك لأنها تصدّقه. لكن إلياس نسي. خطأ. || Jana says it because she believes it. But Elias forgot. A mistake.
+why t3: Das Protokoll zeigt Karte 0533 um 19:36 Uhr an der Archivtür. Sie lügt. || السجل يُظهر البطاقة 0533 الساعة 19:36 عند باب الأرشيف. هي تكذب. || The log shows card 0533 at the archive door at 7:36 pm. She is lying.
+why t4: Das zeigen die Liste und das Protokoll: 09:00 Uhr, Eingang, 0533. || هذا ما تُظهره القائمة والسجل: 09:00، المدخل، 0533. || The list and the log show it: 9:00, entrance, 0533.
+why t5: Das sagt der Türleser. || هذا ما يقوله قارئ الباب. || The door reader says so.
+why t6: Elias selbst hat gesagt: Ich habe es vergessen. Jetzt sagt er das Gegenteil – das ist eine Lüge. || إلياس نفسه قال: نسيت. والآن يقول العكس – هذه كذبة. || Elias himself said: I forgot. Now he says the opposite – that's a lie.
+
+@cine
+shot sc05b cam=left
+ELIAS: Entschuldigung. Ich hatte Angst. Mein Fehler, mein Job… || آسف. كنت خائفًا. خطئي، وظيفتي... || Sorry. I was afraid. My mistake, my job…
+shot sc05c cam=push fx=flicker
+N: Zwei Blätter. Eine graue Karte. Ein Rathaus. Und zwei Buchstaben: K. E. || ورقتان. بطاقة رمادية. مبنى بلدية. وحرفان: ك. إ. || Two sheets. A grey card. A town hall. And two letters: K. E.
+shot sc05d cam=pull fx=pulse
+ME: Nora war im Archiv. Aber sie war nicht an der Notfalltür. Morgen will ich alles wissen. || نورا كانت في الأرشيف. لكنها لم تكن عند باب الطوارئ. غدًا أريد أن أعرف كل شيء. || Nora was in the archive. But she wasn't at the emergency door. Tomorrow I want to know everything.
+
+@choice sc05d
+ask: Urteil für heute: Was ist sicher? || حكم اليوم: ما المؤكد؟ || Today's verdict: what is certain?
+opt a: Nora hat um 19:47 Uhr die Notfalltür geöffnet. || نورا فتحت باب الطوارئ الساعة 19:47. || Nora opened the emergency door at 7:47 pm.
+opt b: Elias hat die Karte 0417 benutzt. || إلياس استخدم البطاقة 0417. || Elias used card 0417.
+opt c: Jemand hatte Noras alte Karte und hat sie um 19:47 Uhr benutzt. || شخص ما كانت معه بطاقة نورا القديمة واستخدمها الساعة 19:47. || Someone had Nora's old card and used it at 7:47 pm.
+answer c
+why: Nora hatte die neue Karte. Elias war im Saal. Die alte Karte war nicht gesperrt – jemand anderes hatte sie. || نورا كانت معها البطاقة الجديدة. إلياس كان في القاعة. البطاقة القديمة لم تكن موقوفة – وكانت مع شخص آخر. || Nora had the new card. Elias was in the hall. The old card wasn't blocked – someone else had it.
+hint: Elias hat ein Alibi für 19:40 – 19:52 Uhr. || إلياس لديه حجة غياب من 19:40 إلى 19:52. || Elias has an alibi for 7:40–7:52 pm.
+
+@debrief
+reveal: Elias hat zuerst die Wahrheit gesagt, dann aus Angst gelogen. Nora war im Archiv – aber die Notfalltür hat jemand mit ihrer alten Karte geöffnet. Die Karte ist im Rathaus verschwunden. || إلياس قال الحقيقة أولًا، ثم كذب خوفًا. نورا كانت في الأرشيف – لكن باب الطوارئ فتحه شخص ببطاقتها القديمة. البطاقة اختفت في البلدية. || Elias first told the truth, then lied out of fear. Nora was in the archive – but someone opened the emergency door with her old card. The card disappeared at the town hall.
+phrase: Haben Sie die Karte gesperrt? || هل أوقفتَ البطاقة؟ || Did you block the card?
+phrase: Ich habe es vergessen. || نسيت. || I forgot.
+phrase: Das war ich nicht! || لم أكن أنا! || That wasn't me!
+word: die Karte || البطاقة || the card
+word: die Notfalltür || باب الطوارئ || the emergency door
+word: sperren || يوقف / يحظر || to block
+word: verlieren – verloren || يفقد – فقد || to lose – lost
+word: das Rathaus || مبنى البلدية || the town hall

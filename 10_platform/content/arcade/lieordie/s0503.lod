@@ -1,0 +1,123 @@
+# S05 Der Zeugenraum – Stage 3 (B1+): Die Nacht
+@meta level=5 n=3 cefr=B1+ title="Die Nacht" title_ar="الليلة" title_en="The Night" case="Der Zeugenraum" case_ar="غرفة الشهود" case_en="The Witness Room"
+
+@cine
+shot sc01a cam=push fx=night
+N: Mittwoch, 23:30 Uhr. Das Rathaus ist dunkel. Nur im vierten Stock brennt Licht – diesmal bei der Prüfstelle. || الأربعاء، 23:30. البلدية مظلمة. فقط في الطابق الرابع ضوء – هذه المرة عند مكتب المراجعة. || Wednesday, 11:30 pm. The town hall is dark. Only on the fourth floor is there a light – this time at the review office.
+shot sc01b cam=left fx=night
+TESSA: Genau so war es. Dieselbe Stille. Dieselben Lichter draußen. Nur dass ich damals allein war. || هكذا كان الأمر تمامًا. نفس الصمت. نفس الأضواء في الخارج. لكني وقتها كنت وحدي. || It was exactly like this. The same silence. The same lights outside. Except that back then I was alone.
+shot sc01c cam=rise fx=night
+N: Blätter, ein Rekorder, Kopfhörer. Heute Nacht wird nicht nur erinnert. Heute Nacht wird gemessen. || أوراق، مسجّل، سماعات. الليلة لن نكتفي بالتذكر. الليلة سنقيس. || Sheets, a recorder, headphones. Tonight isn't only about remembering. Tonight we measure.
+shot sc01d cam=pull fx=night
+ME: Erinnerungen kann man bestreiten, Frau Brandt. Maschinen nicht so leicht. || الذكريات يمكن إنكارها يا سيدة براندت. أما الآلات فليس بهذه السهولة. || Memories can be disputed, Ms Brandt. Machines not so easily.
+
+@cine
+shot sc02a cam=orbit fx=night
+N: Auf dem Bildschirm: der Stromverbrauch des Lastenaufzugs. Jeder Balken eine Fahrt. In der Nacht vom 14. auf den 15. März sind es sieben. || على الشاشة: استهلاك الكهرباء لمصعد البضائع. كل عمود رحلة. في ليلة 14 إلى 15 مارس عددها سبعة. || On the screen: the freight lift's power use. Each bar a trip. In the night of 14 to 15 March there are seven.
+shot sc02b cam=push fx=night
+NORA: Der Hausmeister hat mir die Daten gegeben. Der Aufzug fährt nachts normalerweise gar nicht. || البوّاب أعطاني البيانات. المصعد عادةً لا يعمل ليلًا إطلاقًا. || The caretaker gave me the data. The lift normally doesn't run at night at all.
+shot sc02c cam=rise fx=night
+N: Tastatur, Bildschirm, Blätter. Sieben Balken zwischen 23:50 Uhr und 00:12 Uhr. Wie sieben Herzschläge. || لوحة مفاتيح، شاشة، أوراق. سبعة أعمدة بين 23:50 و00:12. مثل سبع نبضات قلب. || Keyboard, screen, sheets. Seven bars between 11:50 pm and 12:12 am. Like seven heartbeats.
+shot sc02d cam=left fx=night
+TESSA: Sieben Fahrten. Sieben Kisten. Ich habe jede einzeln gezählt. Er wollte es so. || سبع رحلات. سبعة صناديق. عددتُ كل واحد منها. هو أراد ذلك. || Seven trips. Seven boxes. I counted every single one. He wanted it that way.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt unabhängig von Tessa, dass in dieser Nacht sieben Mal etwas aus dem Keller gefahren wurde? || أي دليل يُظهر، بمعزل عن تيسا، أن شيئًا نُقل من القبو سبع مرات في تلك الليلة؟ || Which evidence shows, independently of Tessa, that something was taken up from the basement seven times that night?
+card a sc02c | Lastenaufzug, Protokoll || مصعد البضائع، السجل || Freight lift, log
+> 14./15.03.: 7 Fahrten Keller → Hof, 23:50 – 00:12 Uhr. Sonst nachts: 0 Fahrten. || 14/15.03: 7 رحلات من القبو ← الفناء، 23:50 – 00:12. في الليالي الأخرى: 0 رحلات. || 14/15 March: 7 trips basement → yard, 11:50 pm – 12:12 am. Other nights: 0 trips.
+card b sc01c | Tessas Notizen von damals || ملاحظات تيسا من ذلك الوقت || Tessa's notes from back then
+> 7 Kisten, „Kopien 1–7“, Hof, Lieferwagen. || 7 صناديق، "نسخ 1–7"، الفناء، شاحنة صغيرة. || 7 boxes, "Copies 1–7", yard, van.
+card c sc05c | Hausordnung Rathaus || لائحة البلدية الداخلية || Town hall house rules
+> Der Keller ist von 20 bis 6 Uhr geschlossen. || القبو مغلق من الساعة 20 إلى 6. || The basement is closed from 8 pm to 6 am.
+answer a
+why: Das Protokoll des Aufzugs ist ein Beleg, den Tessa nicht beeinflussen konnte: sieben Fahrten, genau in ihrer Zeit. Ihre Notizen kommen von ihr selbst, und die Hausordnung sagt nur, was erlaubt ist. || سجل المصعد دليل لم يكن بمقدور تيسا التأثير فيه: سبع رحلات، في نفس توقيتها بالضبط. ملاحظاتها صادرة عنها هي، واللائحة تقول فقط ما هو مسموح. || The lift log is evidence Tessa couldn't influence: seven trips, exactly at her time. Her notes come from herself, and the house rules only say what's allowed.
+hint: „Unabhängig“ heißt: Der Beleg kommt nicht von Tessa. || "بمعزل" تعني: الدليل لا يأتي من تيسا. || "Independently" means: the evidence doesn't come from Tessa.
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, heute ist Ihre Aussage keine Erinnerung mehr, sondern ein Beleg unter vielen. Erzählen Sie. || سيدة براندت، اليوم إفادتك لم تعد مجرد ذكرى، بل دليلًا بين أدلة كثيرة. احكي. || Ms Brandt, today your statement is no longer just a memory but one piece of evidence among many. Tell us.
+q wer: Wer war im Keller? || من كان في القبو؟ || Who was in the basement?
+TESSA: Herr Eber. Und zwei Männer in grauen Jacken. Auf dem Rücken stand „SN“. Sie haben kaum gesprochen. || السيد إيبر. ورجلان في سترتين رماديتين. على ظهرهما مكتوب "SN". بالكاد تكلما. || Mr Eber. And two men in grey jackets. "SN" was written on their backs. They hardly spoke.
+note wer: Im Keller: Konrad Eber und zwei Männer mit „SN“ auf den Jacken. || في القبو: كونراد إيبر ورجلان على ستراتهما "SN". || In the basement: Konrad Eber and two men with "SN" on their jackets.
+q kisten: Was stand auf den Kisten? || ماذا كان مكتوبًا على الصناديق؟ || What was written on the boxes?
+TESSA: „Ratsbeschluss 1989 – Kopien 1 bis 7“. Ich habe mich gewundert. Warum braucht man sieben Kopien von einem einzigen Beschluss? || "قرار المجلس 1989 – النسخ 1 إلى 7". استغربت. لماذا يحتاج أحد سبع نسخ من قرار واحد؟ || "Council decision 1989 – copies 1 to 7". I was surprised. Why would anyone need seven copies of a single decision?
+note kisten: Beschriftung: „Ratsbeschluss 1989 – Kopien 1 bis 7“. || الملصق: "قرار المجلس 1989 – النسخ 1 إلى 7". || Label: "Council decision 1989 – copies 1 to 7".
+q satz: Was hat Herr Eber zu Ihnen gesagt? || ماذا قال لكِ السيد إيبر؟ || What did Mr Eber say to you?
+TESSA: Am Ende sagte er: „Frau Kollegin, Sie haben heute nichts gesehen. Wenn jemand fragt: Sie haben Ihr Ladekabel geholt.“ || في النهاية قال: "زميلتي العزيزة، أنتِ لم تري شيئًا اليوم. إذا سألك أحد: جئتِ لتأخذي شاحن هاتفك." || At the end he said: "Dear colleague, you saw nothing today. If anyone asks: you came to fetch your charger."
+note satz: Eber: „Sie haben heute nichts gesehen. Sie haben Ihr Ladekabel geholt.“ || إيبر: "أنتِ لم تري شيئًا اليوم. جئتِ لتأخذي شاحن هاتفك." || Eber: "You saw nothing today. You came to fetch your charger."
+q kabel: Warum haben Sie die Geschichte mit dem Ladekabel trotzdem erzählt – auch uns? || لماذا رويتِ قصة الشاحن رغم ذلك – حتى لنا؟ || Why did you still tell the charger story – even to us?
+TESSA: Weil es die Ausrede war, die er mir gegeben hatte. Ich habe sie benutzt, obwohl ich die Wahrheit sagen wollte. Halb Wahrheit, halb Angst. || لأنها كانت الحجة التي أعطاني إياها. استخدمتُها رغم أني أردتُ قول الحقيقة. نصف حقيقة ونصف خوف. || Because it was the excuse he'd given me. I used it even though I wanted to tell the truth. Half truth, half fear.
+note kabel: Das „Ladekabel“ war Ebers Ausrede; Tessa hat sie aus Angst übernommen. || "الشاحن" كانت حجة إيبر؛ وتيسا تبنّتها خوفًا. || The "charger" was Eber's excuse; Tessa adopted it out of fear.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Sieben Kopien eines Beschlusses von 1989. Lukas hat gesagt, die Originale der Ratsbeschlüsse liegen in Regal sieben. Wer Kopien hat, kann Originale ersetzen. || سبع نسخ من قرار صادر عام 1989. لوكاس قال إن أصول قرارات المجلس موجودة في الرف السابع. ومن لديه نسخ يستطيع استبدال الأصول. || Seven copies of a decision from 1989. Lukas said the originals of the council decisions are on shelf seven. Whoever has copies can replace originals.
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder auf einem Stapel. Morgen wird diese Aussage zum zweiten Mal unterschrieben. Diesmal ohne Ausrede. || مسجّل فوق رزمة. غدًا ستُوقَّع هذه الإفادة للمرة الثانية. هذه المرة بلا حجج. || A recorder on a stack. Tomorrow this statement will be signed for the second time. This time without an excuse.
+
+@match sc04c
+ask: Verbinde jede Uhrzeit mit dem, was in dieser Nacht passiert ist. || صِل كل وقت بما حدث في تلك الليلة. || Connect each time with what happened that night.
+left t2230: 22:30 Uhr || 22:30 || 10:30 pm
+left t2338: 23:38 Uhr || 23:38 || 11:38 pm
+left t2350: 23:50 – 00:12 Uhr || 23:50 – 00:12 || 11:50 pm – 12:12 am
+left t0015: 00:15 Uhr || 00:15 || 12:15 am
+right x: Ein Anruf: „Kommen Sie ins Büro, zählen Sie die Kisten.“ || مكالمة: "تعالي إلى المكتب، عدّي الصناديق." || A call: "Come to the office, count the boxes."
+right y: Tessas Karte öffnet den Seiteneingang. || بطاقة تيسا تفتح المدخل الجانبي. || Tessa's card opens the side entrance.
+right z: Sieben Fahrten des Lastenaufzugs. || سبع رحلات لمصعد البضائع. || Seven trips of the freight lift.
+right w: Die Schranke am Hof öffnet für einen Lieferwagen: LH-SN 412. || حاجز الفناء يُفتح لشاحنة صغيرة: LH-SN 412. || The yard barrier opens for a van: LH-SN 412.
+answer t2230=x,t2338=y,t2350=z,t0015=w
+why: Zuerst der Anruf, dann der Eingang, dann die Kisten, dann der Wagen. Das Kennzeichen LH-SN 412 gehört zu Signaltechnik Nord. || أولًا المكالمة، ثم الدخول، ثم الصناديق، ثم الشاحنة. ولوحة الأرقام LH-SN 412 تتبع سيغنالتيشنيك نورد. || First the call, then the entrance, then the boxes, then the van. Registration LH-SN 412 belongs to Signaltechnik Nord.
+hint: Erst muss Tessa gerufen werden, dann kommt sie, dann wird getragen, dann wird gefahren. || أولًا تُستدعى تيسا، ثم تأتي، ثم يُحمل، ثم يُنقل بالسيارة. || First Tessa has to be called, then she comes, then things are carried, then driven away.
+
+@cine
+shot sc04a cam=orbit fx=night
+N: Die Wand voller Fotos, auf dem Tisch Karten. Zum ersten Mal hängen alle Fälle an einer Wand. || الحائط مليء بالصور، وعلى الطاولة بطاقات. لأول مرة تُعلَّق كل القضايا على حائط واحد. || The wall full of photos, cards on the table. For the first time all the cases hang on one wall.
+shot sc04b cam=push fx=night
+ME: Galerie, Signal, Stimme, Förderung – und jetzt sieben Kisten. Er räumt auf. Und er hat es eilig. || المعرض، الإشارة، الصوت، التمويل – والآن سبعة صناديق. إنه ينظّف وراءه. وهو مستعجل. || Gallery, signal, voice, grant – and now seven boxes. He's cleaning up. And he's in a hurry.
+shot sc04c cam=rise fx=night
+N: Ein gerolltes Blatt und ein Stift. Tessa schreibt ihre Aussage neu. Mit eigener Hand. || ورقة ملفوفة وقلم. تيسا تعيد كتابة إفادتها. بيدها هي. || A rolled sheet and a pen. Tessa writes her statement again. In her own hand.
+shot sc04d cam=left fx=night
+TESSA: Wenn ich die Stelle verliere, dann verliere ich sie. Aber nicht so. || إذا فقدتُ الوظيفة، فسأفقدها. لكن ليس بهذه الطريقة. || If I lose the job, then I lose it. But not like this.
+
+@rhythm sc05a sec=10 bpm=118
+stmt t1 NORA: Der Lastenaufzug fährt nachts normalerweise gar nicht. || مصعد البضائع عادةً لا يعمل ليلًا إطلاقًا. || The freight lift normally doesn't run at night at all.
+stmt t2 PHONE: Hausmeister hier. Der Aufzug war in der Nacht vom 14. März wegen Wartung abgeschaltet. || هنا البوّاب. المصعد كان مطفأ ليلة 14 مارس بسبب الصيانة. || Caretaker here. The lift was switched off for maintenance on the night of 14 March.
+stmt t3 TESSA: Auf den Kisten stand „Kopien 1 bis 7“. || على الصناديق كان مكتوبًا "النسخ 1 إلى 7". || "Copies 1 to 7" was written on the boxes.
+stmt t4 LEONA: Tessa ist ins Rathaus gefahren, weil sie wirklich ihr Ladekabel vergessen hatte. || تيسا ذهبت إلى البلدية لأنها نسيت شاحنها فعلًا. || Tessa went to the town hall because she really had forgotten her charger.
+stmt t5 TESSA: Herr Eber hat mir gesagt, was ich erzählen soll. || السيد إيبر قال لي ما يجب أن أحكيه. || Mr Eber told me what to say.
+stmt t6 NORA: Das Kennzeichen LH-SN 412 gehört der Stadt. || لوحة الأرقام LH-SN 412 تتبع المدينة. || Registration LH-SN 412 belongs to the city.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=IRRTUM
+why t1: Das hat Nora vom Hausmeister erfahren. || هذا ما عرفته نورا من البوّاب. || Nora learnt that from the caretaker.
+why t2: Das Protokoll zeigt sieben Fahrten. Ein abgeschalteter Aufzug verbraucht keinen Strom. Der Anrufer lügt. || السجل يُظهر سبع رحلات. المصعد المطفأ لا يستهلك كهرباء. المتصل يكذب. || The log shows seven trips. A switched-off lift uses no power. The caller is lying.
+why t3: Das steht in beiden Aussagen. || هذا موجود في الإفادتين. || That's in both statements.
+why t4: Leona glaubt die Ausrede noch. Aber das Ladekabel war Ebers Idee. Sie irrt sich. || ليونا ما زالت تصدّق الحجة. لكن الشاحن كان فكرة إيبر. إنها مخطئة. || Leona still believes the excuse. But the charger was Eber's idea. She's mistaken.
+why t5: „Sie haben Ihr Ladekabel geholt.“ || "جئتِ لتأخذي شاحن هاتفك." || "You came to fetch your charger."
+why t6: LH-SN 412 gehört Signaltechnik Nord, nicht der Stadt. Hier wird verwechselt. || LH-SN 412 تتبع سيغنالتيشنيك نورد، لا المدينة. هنا يوجد خلط. || LH-SN 412 belongs to Signaltechnik Nord, not the city. Something's being mixed up here.
+
+@cine
+shot sc05b cam=left fx=night
+NORA: Wenn die sieben Kisten noch existieren, dann irgendwo, wo Signaltechnik Nord den Schlüssel hat. || إذا كانت الصناديق السبعة ما زالت موجودة، فهي في مكان ما تملك سيغنالتيشنيك نورد مفتاحه. || If the seven boxes still exist, then somewhere Signaltechnik Nord has the key to.
+shot sc05c cam=push fx=night
+N: Blätter und ein Rekorder. Draußen geht das Licht im vierten Stock an – ein Stockwerk über ihnen. Zimmer 4.12. || أوراق ومسجّل. في الخارج يُضاء نور في الطابق الرابع – فوقهم بطابق. الغرفة 4.12. || Sheets and a recorder. Outside a light goes on on the fourth floor – one floor above them. Room 4.12.
+shot sc05d cam=pull fx=night
+TESSA: Er ist noch da. Um diese Zeit. Er weiß, dass wir hier sind. || إنه ما زال هنا. في هذا الوقت. يعرف أننا هنا. || He's still here. At this hour. He knows we're here.
+
+@choice sc05d
+ask: Urteil für heute: Was ist Tessas erste Aussage vom 18. März? || حكم اليوم: ما حقيقة إفادة تيسا الأولى بتاريخ 18 مارس؟ || Today's verdict: what is Tessa's first statement of 18 March?
+opt a: Wahr im Kern: Aufzug, Karte und Hofschranke bestätigen sie. Nur das „Ladekabel“ war eine Ausrede, die Eber ihr gegeben hatte. || صحيحة في جوهرها: المصعد والبطاقة وحاجز الفناء تؤكدها. فقط "الشاحن" كان حجة أعطاها لها إيبر. || True at its core: the lift, the card and the yard barrier confirm it. Only the "charger" was an excuse Eber had given her.
+opt b: Ein Irrtum: Sie hat eine andere Nacht mit dem 14. März verwechselt. || خطأ: خلطت ليلة أخرى بليلة 14 مارس. || A mistake: she confused another night with 14 March.
+opt c: Eine Lüge, die Leona für sie erfunden hat. || كذبة اختلقتها ليونا لها. || A lie Leona invented for her.
+answer a
+why: Drei unabhängige Belege – Aufzug, Zugangskarte, Hofschranke – stimmen mit Tessas Aussage überein. Der einzige falsche Teil, das Ladekabel, kam von Eber selbst. || ثلاثة أدلة مستقلة – المصعد، بطاقة الدخول، حاجز الفناء – تتفق مع إفادة تيسا. والجزء الخاطئ الوحيد، الشاحن، جاء من إيبر نفسه. || Three independent pieces of evidence – lift, access card, yard barrier – match Tessa's statement. The only false part, the charger, came from Eber himself.
+hint: Wie viele Belege, die nicht von Tessa kommen, bestätigen sie? || كم دليلًا لا يأتي من تيسا يؤكدها؟ || How many pieces of evidence that don't come from Tessa confirm her?
+
+@debrief
+reveal: In der Nacht vom 14. auf den 15. März fuhr der Lastenaufzug sieben Mal, ein Lieferwagen von Signaltechnik Nord verließ um 00:15 Uhr den Hof. Tessa hat Konrad Eber gesehen – und sieben Kisten mit „Ratsbeschluss 1989 – Kopien 1 bis 7“. Die Ausrede mit dem Ladekabel hatte er ihr selbst gegeben. || في ليلة 14 إلى 15 مارس عمل مصعد البضائع سبع مرات، وغادرت شاحنة صغيرة لسيغنالتيشنيك نورد الفناء الساعة 00:15. تيسا رأت كونراد إيبر – وسبعة صناديق عليها "قرار المجلس 1989 – النسخ 1 إلى 7". وحجة الشاحن أعطاها لها هو بنفسه. || In the night of 14 to 15 March the freight lift ran seven times, a Signaltechnik Nord van left the yard at 12:15 am. Tessa saw Konrad Eber – and seven boxes marked "Council decision 1989 – copies 1 to 7". He had given her the charger excuse himself.
+phrase: Erinnerungen kann man bestreiten. || الذكريات يمكن إنكارها. || Memories can be disputed.
+phrase: Halb Wahrheit, halb Angst. || نصف حقيقة ونصف خوف. || Half truth, half fear.
+phrase: Wenn ich die Stelle verliere, dann verliere ich sie. Aber nicht so. || إذا فقدتُ الوظيفة فسأفقدها. لكن ليس بهذه الطريقة. || If I lose the job, I lose it. But not like this.
+word: der Lastenaufzug || مصعد البضائع || the freight lift
+word: die Ausrede || الحجة / العذر الكاذب || the excuse
+word: unabhängig || مستقل || independent
+word: das Kennzeichen || لوحة أرقام السيارة || the registration plate
+word: der Beschluss || القرار || the decision

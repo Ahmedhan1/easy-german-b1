@@ -1,0 +1,117 @@
+# S03 Die geliehene Stimme – Stage 4 (A2+): Das Paket
+@meta level=3 n=4 cefr=A2+ title="Das Paket" title_ar="الطرد" title_en="The Package" case="Die geliehene Stimme" case_ar="الصوت المستعار" case_en="The Borrowed Voice"
+
+@cine
+shot sc01a cam=push
+N: Donnerstag. Ein Paket von der Hochschule. Klebeband, ein Stempel, kein Absender außer der Poststelle. || الخميس. طرد من الكلية. شريط لاصق، وختم، ولا مرسل سوى قسم البريد. || Thursday. A package from the college. Tape, a stamp, no sender except the post room.
+shot sc01b cam=left
+YUSUF: Die Bestellungen der letzten Woche. Auf Papier. Die Hochschule mag kein Telefon. || طلبات الأسبوع الماضي. على الورق. الكلية لا تحب الهاتف. || Last week's orders. On paper. The college doesn't like the phone.
+shot sc01c cam=rise
+N: Ein Blatt liegt oben. Darauf steht, wer zwei Tage vor der Nachricht Lukas' Stimme gekauft hat. || ورقة في الأعلى. مكتوب عليها من اشترى صوت لوكاس قبل الرسالة بيومين. || One sheet lies on top. It says who bought Lukas's voice two days before the message.
+shot sc01d cam=pull fx=pulse
+ME: Bevor wir lesen: Ich will die Akten sehen. Mit eigenen Augen. || قبل أن نقرأ: أريد أن أرى الملفات. بعينيّ. || Before we read: I want to see the files. With my own eyes.
+
+@cine
+shot sc02a cam=orbit
+N: Das Stadtarchiv. Graue Kisten, so weit man sieht. Lukas trägt weiße Handschuhe. || أرشيف المدينة. صناديق رمادية على مدّ البصر. لوكاس يرتدي قفازات بيضاء. || The city archive. Grey boxes as far as you can see. Lukas wears white gloves.
+shot sc02b cam=push
+LUKAS: Regal sieben. Bauamt, 1989. Vierzehn Ordner. Alle da. Und das hier lag oben drauf. || الرف السابع. إدارة البناء، 1989. أربعة عشر مجلدًا. كلها موجودة. وهذا كان موضوعًا فوقها. || Shelf seven. Building office, 1989. Fourteen folders. All there. And this was lying on top.
+shot sc02d cam=left
+LUKAS: Ein Umschlag. Den habe ich nicht dort hingelegt. || ظرف. لم أضعه أنا هناك. || An envelope. I didn't put it there.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass die Akten nicht weggeworfen wurden? || أي دليل يُظهر أن الملفات لم تُرمَ؟ || Which evidence shows the files weren't thrown away?
+card a sc02b | Regal 7, heute || الرف 7، اليوم || Shelf 7, today
+> Bauamt 1989: 14 von 14 Ordnern. Gezählt vor drei Zeugen. || إدارة البناء 1989: 14 من 14 مجلدًا. عُدّت أمام ثلاثة شهود. || Building office 1989: 14 of 14 folders. Counted in front of three witnesses.
+card b sc02c | Umschlag auf dem Regal || الظرف على الرف || Envelope on the shelf
+> Leer. Nur ein Stempel: „Stadt Lindenhafen – Hauspost“. || فارغ. ختم فقط: "مدينة لينْدِنهافن – البريد الداخلي". || Empty. Only a stamp: "City of Lindenhafen – internal mail".
+card c sc01c | Bestellschein der Hochschule || إيصال طلب الكلية || College order form
+> Kopie Vortrag Kern – bestellt am Freitag. || نسخة محاضرة كيرن – طُلبت يوم الجمعة. || Copy of Kern's lecture – ordered on Friday.
+answer a
+why: Vierzehn von vierzehn Ordnern, vor Zeugen gezählt. Der Umschlag und der Bestellschein sind wichtig – aber sie zeigen nicht, dass die Akten da sind. || أربعة عشر من أربعة عشر مجلدًا، عُدّت أمام شهود. الظرف وإيصال الطلب مهمّان – لكنهما لا يُظهران أن الملفات موجودة. || Fourteen of fourteen folders, counted in front of witnesses. The envelope and the order form matter – but they don't show the files are there.
+hint: Wer hat gezählt? || من الذي عدّ؟ || Who counted?
+
+@interview LUKAS sc03d sc03a
+ME: Herr Kern, wer kommt in dieses Archiv? || سيد كيرن، من يدخل هذا الأرشيف؟ || Mr Kern, who comes into this archive?
+q buch: Wer war in der letzten Woche bei Regal sieben? || من كان عند الرف السابع في الأسبوع الماضي؟ || Who was at shelf seven last week?
+LUKAS: Das steht im Besucherbuch. Freitag, sechzehn Uhr vierzig. Ein Besucher aus der Stadtverwaltung. Zimmer 4.12. || هذا مكتوب في دفتر الزوار. الجمعة، الرابعة وأربعون دقيقة عصرًا. زائر من إدارة المدينة. الغرفة 4.12. || It's in the visitors' book. Friday, 4:40 pm. A visitor from the city administration. Room 4.12.
+note buch: Besucherbuch: Freitag 16:40 Uhr, Regal 7, Besucher aus Zimmer 4.12. || دفتر الزوار: الجمعة 16:40، الرف 7، زائر من الغرفة 4.12. || Visitors' book: Friday 4:40 pm, shelf 7, visitor from room 4.12.
+q unterschrift: Wie hat der Besucher unterschrieben? || كيف وقّع الزائر؟ || How did the visitor sign?
+LUKAS: Nur zwei Buchstaben. K. E. Mein Kollege hat gesagt, er trug einen dunkelblauen Anzug. || حرفان فقط. K. E. زميلي قال إنه كان يرتدي بدلة زرقاء داكنة. || Only two letters. K. E. My colleague said he wore a dark-blue suit.
+note unterschrift: Unterschrift im Besucherbuch: K. E. – dunkelblauer Anzug. || التوقيع في دفتر الزوار: K. E. – بدلة زرقاء داكنة. || Signature in the visitors' book: K. E. – dark-blue suit.
+q warum: Warum sollte jemand wollen, dass alle glauben, die Akten sind weg? || لماذا قد يريد أحد أن يصدّق الجميع أن الملفات اختفت؟ || Why would someone want everyone to believe the files are gone?
+LUKAS: Wenn alle glauben, die Akten sind weg, sucht sie niemand. Und wenn sie dann wirklich verschwinden – dann war es der Archivar. || إذا صدّق الجميع أن الملفات اختفت، فلن يبحث عنها أحد. وإذا اختفت فعلًا بعد ذلك – سيكون أمين الأرشيف هو الفاعل. || If everyone believes the files are gone, nobody looks for them. And if they then really disappear – it was the archivist.
+note warum: Motiv: Wer glaubt, die Akten sind weg, sucht sie nicht. Verschwinden sie später, ist Lukas schuld. || الدافع: من يصدّق أن الملفات اختفت لا يبحث عنها. وإذا اختفت لاحقًا، يكون لوكاس هو المذنب. || Motive: whoever believes the files are gone won't look for them. If they vanish later, Lukas is to blame.
+q inhalt: Was steht in den Akten von 1989? || ماذا يوجد في ملفات 1989؟ || What is in the 1989 files?
+LUKAS: Alte Baupläne. Und die Originale der Ratsbeschlüsse. Wer sie hat, weiß, was die Stadt wirklich entschieden hat. || مخططات بناء قديمة. والنسخ الأصلية لقرارات المجلس. من يملكها يعرف ما قررته المدينة فعلًا. || Old building plans. And the originals of the council decisions. Whoever has them knows what the city really decided.
+note inhalt: Akten 1989: Baupläne und Originale der Ratsbeschlüsse. || ملفات 1989: مخططات بناء والنسخ الأصلية لقرارات المجلس. || 1989 files: building plans and originals of council decisions.
+need 3
+
+@cine
+shot sc03b cam=left
+NINA: Ich habe geholfen, Lukas zu zerstören. Mit einer einzigen Nachricht. Ohne einen Anruf. || لقد ساعدتُ في تدمير لوكاس. برسالة واحدة. بدون مكالمة واحدة. || I helped destroy Lukas. With one single message. Without one phone call.
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder auf einem Blatt Papier. Diesmal nimmt er die Wahrheit auf. || مسجّل على ورقة. هذه المرة يسجّل الحقيقة. || A recorder on a sheet of paper. This time it's recording the truth.
+
+@compare sc04c
+ask: Der Bestellschein und das Besucherbuch. Welche Zeile auf dem Bestellschein verbindet die beiden? || إيصال الطلب ودفتر الزوار. أي سطر في الإيصال يربط بينهما؟ || The order form and the visitors' book. Which line on the order form connects the two?
+doc A | Hochschule Lindenhafen – Bestellschein || كلية لينْدِنهافن – إيصال طلب || Lindenhafen College – order form
+> [p1] Bestellt: Freitag, 09:12 Uhr. Kopie: Vortrag Kern, Hörsaal 2. || طُلب: الجمعة، 09:12. النسخة: محاضرة كيرن، القاعة 2. || Ordered: Friday, 9:12 am. Copy: Kern lecture, hall 2.
+> [p2] Besteller: Stadtverwaltung, Zimmer 4.12. || صاحب الطلب: إدارة المدينة، الغرفة 4.12. || Ordered by: city administration, room 4.12.
+> [p3] Lieferung: als Datei, per E-Mail. || التسليم: ملف، بالبريد الإلكتروني. || Delivery: as a file, by e-mail.
+doc B | Stadtarchiv – Besucherbuch || أرشيف المدينة – دفتر الزوار || City archive – visitors' book
+> Freitag, 16:40 Uhr – Regal 7 – Zimmer 4.12 – Unterschrift: K. E. || الجمعة، 16:40 – الرف 7 – الغرفة 4.12 – التوقيع: K. E. || Friday, 4:40 pm – shelf 7 – room 4.12 – signature: K. E.
+answer p2
+why: Dasselbe Zimmer: 4.12. Am selben Tag bestellt jemand aus Zimmer 4.12 Lukas' Stimme und besucht Regal 7. || نفس الغرفة: 4.12. في نفس اليوم يطلب شخص من الغرفة 4.12 صوت لوكاس ويزور الرف 7. || The same room: 4.12. On the same day someone from room 4.12 orders Lukas's voice and visits shelf 7.
+hint: Welche Nummer steht in beiden Papieren? || أي رقم موجود في الورقتين؟ || Which number is in both papers?
+
+@cine
+shot sc04a cam=orbit
+ME: Zimmer 4.12. Zum dritten Mal. In der Galerie, auf der Brücke, und jetzt hier. || الغرفة 4.12. للمرة الثالثة. في المعرض، وعلى الجسر، والآن هنا. || Room 4.12. For the third time. In the gallery, on the bridge, and now here.
+shot sc04b cam=push
+YUSUF: Die Stabsstelle Dokumente und Förderung. Vierter Stock. Ich habe den Plan vom Rathaus. || وحدة الوثائق والتمويل. الطابق الرابع. معي مخطط مبنى البلدية. || The Office for Records and Grants. Fourth floor. I've got the town hall plan.
+shot sc04d cam=left
+ME: Zwei Karten an der Wand, ein roter Faden dazwischen. Noch beweisen wir nur ein Zimmer. Keinen Menschen. || بطاقتان على الحائط، وخيط أحمر بينهما. حتى الآن نُثبت غرفة فقط. لا شخصًا. || Two cards on the wall, a red thread between them. So far we're only proving a room. Not a person.
+
+@rhythm sc05a sec=11 bpm=110
+stmt t1 LUKAS: Im Regal sieben stehen vierzehn von vierzehn Ordnern. || في الرف السابع توجد أربعة عشر من أربعة عشر مجلدًا. || On shelf seven there are fourteen of fourteen folders.
+stmt t2 YUSUF: Die Kopie wurde am Freitag bestellt. || النسخة طُلبت يوم الجمعة. || The copy was ordered on Friday.
+stmt t3 PHONE: Stadtverwaltung hier. Aus Zimmer 4.12 hat niemand etwas bestellt. || هنا إدارة المدينة. لم يطلب أحد من الغرفة 4.12 أي شيء. || City administration here. Nobody from room 4.12 ordered anything.
+stmt t4 NINA: Die Kopie vom Vortrag kam mit der Post, in diesem Paket. || نسخة المحاضرة وصلت بالبريد، في هذا الطرد. || The copy of the lecture came by post, in this package.
+stmt t5 LUKAS: Den Umschlag auf dem Regal habe ich selbst hingelegt. || الظرف الموجود على الرف وضعته أنا بنفسي. || I put the envelope on the shelf myself.
+stmt t6 YUSUF: Im Besucherbuch steht die Unterschrift K. E. || في دفتر الزوار يوجد التوقيع K. E. || The visitors' book has the signature K. E.
+answer t1=WAHR, t2=WAHR, t3=LUEGE, t4=IRRTUM, t5=IRRTUM, t6=WAHR
+why t1: Gezählt vor drei Zeugen. || عُدّت أمام ثلاثة شهود. || Counted in front of three witnesses.
+why t2: Das steht auf dem Bestellschein. || هذا مكتوب في إيصال الطلب. || That's on the order form.
+why t3: Der Bestellschein nennt Zimmer 4.12. Der Anrufer will die Spur löschen – bewusst. || إيصال الطلب يذكر الغرفة 4.12. المتصل يريد محو الأثر – عن قصد. || The order form names room 4.12. The caller wants to erase the trail – on purpose.
+why t4: Im Paket ist nur der Bestellschein. Die Kopie ging als Datei per E-Mail. Nina verwechselt das. || في الطرد إيصال الطلب فقط. النسخة أُرسلت كملف بالبريد الإلكتروني. نينا تخلط بين الأمرين. || The package only contains the order form. The copy went as a file by e-mail. Nina mixes that up.
+why t5: Lukas hat gesagt: Den habe ich nicht dort hingelegt. Wer ihm das zuschreibt, irrt sich. || لوكاس قال: لم أضعه هناك. من ينسب ذلك إليه مخطئ. || Lukas said: I didn't put it there. Whoever attributes it to him is mistaken.
+why t6: Freitag, 16:40 Uhr: K. E. || الجمعة، 16:40: K. E. || Friday, 4:40 pm: K. E.
+
+@cine
+shot sc05b cam=left
+LUKAS: Ich nehme die Ordner heute mit in den Tresorraum. Und ich schreibe auf, wer mich sieht. || سآخذ المجلدات اليوم إلى غرفة الخزنة. وسأكتب من يراني. || I'll take the folders to the vault room today. And I'll write down who sees me.
+shot sc05c cam=push fx=flicker
+N: Das Paket ist leer. Das Blatt nicht. Eine Zahl: 4.12. Zwei Buchstaben: K. E. || الطرد فارغ. أما الورقة فلا. رقم: 4.12. وحرفان: K. E. || The package is empty. The sheet isn't. A number: 4.12. Two letters: K. E.
+shot sc05d cam=pull fx=pulse
+ME: Morgen spricht Nina. Öffentlich. Und wir hören genau zu. || غدًا تتكلم نينا. علنًا. ونحن سنستمع جيدًا. || Tomorrow Nina speaks. In public. And we'll listen closely.
+
+@choice sc05d
+ask: Wer hat die Kopie von Lukas' Vortrag am Freitag bestellt? || من طلب نسخة محاضرة لوكاس يوم الجمعة؟ || Who ordered the copy of Lukas's lecture on Friday?
+opt a: Nina Kroll, für ihren Artikel. || نينا كرول، لمقالها. || Nina Kroll, for her article.
+opt b: Jemand aus Zimmer 4.12 der Stadtverwaltung – derselbe Besucher, der am Freitag bei Regal 7 war. || شخص من الغرفة 4.12 في إدارة المدينة – نفس الزائر الذي كان عند الرف 7 يوم الجمعة. || Someone from room 4.12 of the city administration – the same visitor who was at shelf 7 on Friday.
+opt c: Lukas selbst, um sich zu schützen. || لوكاس نفسه، ليحمي نفسه. || Lukas himself, to protect himself.
+answer b
+why: Bestellschein: Zimmer 4.12. Besucherbuch: Zimmer 4.12, K. E., am selben Tag. Für Nina oder Lukas gibt es keinen Beleg. || إيصال الطلب: الغرفة 4.12. دفتر الزوار: الغرفة 4.12، K. E.، في نفس اليوم. لا يوجد دليل على نينا أو لوكاس. || Order form: room 4.12. Visitors' book: room 4.12, K. E., on the same day. There's no evidence for Nina or Lukas.
+hint: Folge der Zimmernummer. || تتبّع رقم الغرفة. || Follow the room number.
+
+@debrief
+reveal: Die Akten sind da: vierzehn von vierzehn. Am Freitag hat jemand aus Zimmer 4.12 morgens die Aufnahme bestellt und nachmittags Regal 7 besucht. Die Unterschrift: K. E. Der Plan: Alle sollen glauben, die Akten sind weg – dann sucht sie niemand. || الملفات موجودة: أربعة عشر من أربعة عشر. يوم الجمعة طلب شخص من الغرفة 4.12 التسجيل صباحًا وزار الرف 7 بعد الظهر. التوقيع: K. E. الخطة: أن يصدّق الجميع أن الملفات اختفت – وحينها لن يبحث عنها أحد. || The files are there: fourteen of fourteen. On Friday someone from room 4.12 ordered the recording in the morning and visited shelf 7 in the afternoon. The signature: K. E. The plan: everyone should believe the files are gone – then nobody looks for them.
+phrase: Mit eigenen Augen. || بعينيّ. || With my own eyes.
+phrase: Den habe ich nicht dort hingelegt. || لم أضعه هناك. || I didn't put it there.
+phrase: Folge der Zimmernummer. || تتبّع رقم الغرفة. || Follow the room number.
+word: das Paket || الطرد || the package
+word: der Umschlag || الظرف || the envelope
+word: das Besucherbuch || دفتر الزوار || the visitors' book
+word: der Ordner || المجلد (الملف الكبير) || the folder
+word: die Unterschrift || التوقيع || the signature

@@ -1,0 +1,120 @@
+# S04 Die verschwundene Förderung – Stage 3 (B1): Die Unterschrift
+@meta level=4 n=3 cefr=B1 title="Die Unterschrift" title_ar="التوقيع" title_en="The Signature" case="Die verschwundene Förderung" case_ar="التمويل المفقود" case_en="The Missing Grant"
+
+@cine
+shot sc01a cam=push
+N: Mittwoch. Der „Antrag des Empfängers“ ist aufgetaucht. Ein Blatt Papier, unterschrieben mit „D. Roth“. || الأربعاء. "طلب المستفيد" ظهر. ورقة واحدة، موقّعة باسم "د. روت". || Wednesday. The "recipient's request" has turned up. One sheet of paper, signed "D. Roth".
+shot sc01b cam=left
+SABINE: Das lag in meinem Fach. Am ersten März, um sechs Uhr abends. Ich sollte es sofort bearbeiten. || كان هذا في درجي. في الأول من مارس، الساعة السادسة مساءً. كان عليّ أن أعالجه فورًا. || This was in my tray. On the first of March, at six in the evening. I was supposed to process it at once.
+shot sc01c cam=rise
+N: Ein Blatt zwischen zwei Händen. Ein Name, den Daniel nie so schreibt. || ورقة بين يدين. اسم لا يكتبه دانيال أبدًا بهذه الطريقة. || A sheet between two hands. A name Daniel never writes like that.
+shot sc01d cam=pull fx=pulse
+SABINE: Ich hätte es prüfen müssen. Ich weiß. || كان يجب أن أتحقق منه. أعرف. || I should have checked it. I know.
+
+@cine
+shot sc02a cam=orbit
+N: Die Registratur. Neben dem Antrag liegt Daniels alter Förderantrag vom letzten Jahr. Auch darauf: „D. Roth“. || قسم السجلات. بجانب الطلب يوجد طلب التمويل القديم لدانيال من العام الماضي. وعليه أيضًا: "د. روت". || The records office. Next to the request lies Daniel's old grant application from last year. On it too: "D. Roth".
+shot sc02b cam=push
+NORA: Legen Sie die beiden übereinander. Gegen das Licht. || ضعي الورقتين فوق بعضهما. في مواجهة الضوء. || Put the two on top of each other. Against the light.
+shot sc02c cam=rise
+N: Eine Klemmmappe, Text verschwommen, unten eine Unterschrift. Und darunter, durch das Papier – dieselbe Unterschrift. Genau dieselbe. || حافظة بمشبك، النص ضبابي، وفي الأسفل توقيع. وتحته، عبر الورق – نفس التوقيع. نفسه تمامًا. || A clipboard, the text blurred, a signature at the bottom. And beneath it, through the paper – the same signature. Exactly the same.
+shot sc02d cam=left
+DANIEL: Kein Mensch unterschreibt zweimal genau gleich. Nicht mal ich. || لا أحد يوقّع مرتين بنفس الشكل تمامًا. ولا حتى أنا. || Nobody signs exactly the same way twice. Not even me.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass die Unterschrift auf dem Antrag kopiert wurde? || أي دليل يُظهر أن التوقيع على الطلب منسوخ؟ || Which evidence shows the signature on the request was copied?
+card a sc02c | Antrag auf Kontoänderung || طلب تغيير الحساب || Request for change of account
+> Datum: 27.02. Neues Konto: 7714. Unterschrift: D. Roth. || التاريخ: 27.02. الحساب الجديد: 7714. التوقيع: د. روت. || Date: 27 Feb. New account: 7714. Signature: D. Roth.
+card b sc03c | Vergleich gegen das Licht || المقارنة في مواجهة الضوء || Comparison against the light
+> Unterschrift Antrag und Unterschrift Förderantrag vom letzten Jahr: Jede Linie liegt genau übereinander. || توقيع الطلب وتوقيع طلب التمويل من العام الماضي: كل خط يقع فوق الآخر تمامًا. || Signature on the request and on last year's grant application: every line lies exactly on top of the other.
+card c sc01c | Daniels Unterschrift heute || توقيع دانيال اليوم || Daniel's signature today
+> Dreimal unterschrieben – dreimal etwas anders. || وقّع ثلاث مرات – وفي كل مرة مختلف قليلًا. || Signed three times – a little different each time.
+answer b
+why: Zwei echte Unterschriften sind nie genau gleich. Wenn jede Linie übereinanderliegt, wurde die alte Unterschrift kopiert. Daniels Unterschriften von heute zeigen nur, dass er jedes Mal etwas anders schreibt. || توقيعان حقيقيان لا يتطابقان تمامًا أبدًا. إذا وقع كل خط فوق الآخر، فالتوقيع القديم نُسخ. توقيعات دانيال اليوم تُظهر فقط أنه يكتب بشكل مختلف قليلًا كل مرة. || Two real signatures are never exactly the same. If every line lies on top of the other, the old signature was copied. Daniel's signatures from today only show that he writes a little differently each time.
+hint: Was wäre unmöglich bei einer echten Unterschrift? || ما الذي يستحيل في توقيع حقيقي؟ || What would be impossible with a real signature?
+
+@interview NORA sc03d sc03a
+ME: Frau Weiss, Sie kennen die Regeln im Kulturamt besser als ich. || سيدة فايس، أنتِ تعرفين قواعد مكتب الثقافة أفضل مني. || Ms Weiss, you know the culture office's rules better than I do.
+q regel: Wie wird eine Kontoänderung normalerweise gemacht? || كيف يتم تغيير الحساب عادةً؟ || How is a change of account normally done?
+NORA: Nur persönlich, im Kulturamt, mit Ausweis. Jede Änderung wird im Eingangsbuch eingetragen. So steht es im Merkblatt. || شخصيًا فقط، في مكتب الثقافة، مع بطاقة الهوية. وكل تغيير يُسجَّل في دفتر الوارد. هكذا مكتوب في النشرة. || Only in person, at the culture office, with ID. Every change is entered in the incoming-post book. That's what the information sheet says.
+note regel: Kontoänderung nur persönlich mit Ausweis im Kulturamt, Eintrag ins Eingangsbuch. || تغيير الحساب شخصيًا فقط مع الهوية في مكتب الثقافة، وتسجيل في دفتر الوارد. || Change of account only in person with ID at the culture office, entry in the incoming-post book.
+q buch: Steht der Antrag im Eingangsbuch? || هل الطلب مسجّل في دفتر الوارد؟ || Is the request in the incoming-post book?
+NORA: Ich habe nachgesehen. Februar und März: kein Eintrag für Klangbrücke. Der Antrag kam nie über das Kulturamt. || راجعتُ. فبراير ومارس: لا يوجد قيد لكلانغبروكه. الطلب لم يمر أبدًا عبر مكتب الثقافة. || I checked. February and March: no entry for Klangbrücke. The request never came through the culture office.
+note buch: Kein Eintrag im Eingangsbuch (Februar, März) für Klangbrücke. || لا يوجد قيد في دفتر الوارد (فبراير، مارس) لكلانغبروكه. || No entry in the incoming-post book (February, March) for Klangbrücke.
+q weg: Wie ist der Antrag dann zu Frau Kahl gekommen? || إذن كيف وصل الطلب إلى السيدة كال؟ || Then how did the request reach Ms Kahl?
+NORA: Mit der Hauspost. Auf dem Umschlag steht: „Absender: 4. Stock“. Ein Verein kann gar keine Hauspost schicken. || بالبريد الداخلي. على الظرف مكتوب: "المرسل: الطابق 4". الجمعية لا يمكنها أصلًا إرسال بريد داخلي. || By internal mail. The envelope says: "Sender: 4th floor". A club can't send internal mail at all.
+note weg: Antrag kam per Hauspost, Absender „4. Stock“ – ein Verein hat keine Hauspost. || الطلب جاء بالبريد الداخلي، المرسل "الطابق 4" – الجمعية ليس لديها بريد داخلي. || Request came by internal mail, sender "4th floor" – a club has no internal mail.
+q alt: Wer hat Zugang zu den alten Förderanträgen? || من لديه وصول إلى طلبات التمويل القديمة؟ || Who has access to the old grant applications?
+NORA: Die Kopien liegen bei uns. Die Originale verwaltet die Stabsstelle Dokumente und Förderung. Dort wurde der alte Antrag eingescannt. || النسخ عندنا. أما الأصول فتديرها وحدة الوثائق والتمويل. هناك تم مسح الطلب القديم ضوئيًا. || The copies are with us. The originals are managed by the Office for Records and Grants. That's where the old application was scanned.
+note alt: Originale der Förderanträge: bei der Stabsstelle – dort eingescannt. || أصول طلبات التمويل: عند الوحدة – وهناك مُسحت ضوئيًا. || Originals of the grant applications: at the Office – scanned there.
+need 3
+
+@cine
+shot sc03b cam=left
+DANIEL: Also hat jemand meinen alten Antrag genommen, meine Unterschrift ausgeschnitten und unter ein fremdes Konto gesetzt. || إذن أخذ شخص ما طلبي القديم، وقصّ توقيعي، ووضعه تحت حساب غريب. || So someone took my old application, cut out my signature and put it under a stranger's account.
+shot sc03c cam=push fx=pulse
+N: Zwei Blätter, eines unterschrieben, daneben der Rekorder. Eine Unterschrift kann man kopieren. Eine Hand nicht. || ورقتان، إحداهما موقّعة، وبجانبهما المسجّل. التوقيع يمكن نسخه. أما اليد فلا. || Two sheets, one signed, next to them the recorder. You can copy a signature. Not a hand.
+
+@compare sc04c
+ask: Vergleiche den Antrag mit dem Merkblatt des Kulturamts. Welche Zeile verstößt gegen die Regeln? || قارن الطلب بنشرة مكتب الثقافة. أي سطر يخالف القواعد؟ || Compare the request with the culture office's information sheet. Which line breaks the rules?
+doc A | Antrag auf Kontoänderung – Klangbrücke e. V. || طلب تغيير حساب – جمعية كلانغبروكه || Request for change of account – Klangbrücke e. V.
+> [p1] Datum: 27.02. Neues Konto: Endung 7714. || التاريخ: 27.02. الحساب الجديد: المنتهي بـ 7714. || Date: 27 Feb. New account: ending 7714.
+> [p2] Eingang: Hauspost, Absender „4. Stock“. || الوارد: البريد الداخلي، المرسل "الطابق 4". || Received: internal mail, sender "4th floor".
+> [p3] Unterschrift: D. Roth. || التوقيع: د. روت. || Signature: D. Roth.
+doc B | Merkblatt: Kontoänderung bei Förderungen || نشرة: تغيير الحساب في التمويلات || Information sheet: change of account for grants
+> Eine Kontoänderung muss persönlich im Kulturamt abgegeben werden. || يجب تقديم تغيير الحساب شخصيًا في مكتب الثقافة. || A change of account must be handed in in person at the culture office.
+> Der Ausweis wird geprüft, die Änderung ins Eingangsbuch eingetragen. || تُفحص بطاقة الهوية، ويُسجَّل التغيير في دفتر الوارد. || The ID is checked, the change is entered in the incoming-post book.
+answer p2
+why: Das Merkblatt verlangt: persönlich, mit Ausweis, im Kulturamt. Der Antrag kam aber mit der Hauspost aus dem vierten Stock. Das Datum allein verstößt gegen keine Regel, und die Unterschrift ist ein eigenes Problem. || النشرة تشترط: شخصيًا، مع الهوية، في مكتب الثقافة. لكن الطلب جاء بالبريد الداخلي من الطابق الرابع. التاريخ وحده لا يخالف أي قاعدة، والتوقيع مشكلة أخرى مستقلة. || The sheet requires: in person, with ID, at the culture office. But the request came by internal mail from the fourth floor. The date alone breaks no rule, and the signature is a separate problem.
+hint: Wie musste der Antrag ankommen – und wie kam er? || كيف كان يجب أن يصل الطلب – وكيف وصل؟ || How did the request have to arrive – and how did it arrive?
+
+@cine
+shot sc04a cam=orbit
+NORA: Eine kopierte Unterschrift, Hauspost aus dem vierten Stock, kein Eintrag. Das ist keine Schlamperei mehr. Das ist eine Fälschung. || توقيع منسوخ، بريد داخلي من الطابق الرابع، ولا قيد. هذا لم يعد إهمالًا. هذا تزوير. || A copied signature, internal mail from the fourth floor, no entry. That's not sloppiness any more. That's a forgery.
+shot sc04b cam=push
+SABINE: Ich habe den Antrag gesehen und gedacht: Das ist nicht richtig. Aber ich sollte nicht denken. Ich sollte buchen. || رأيتُ الطلب وفكرتُ: هذا ليس صحيحًا. لكن لم يكن مطلوبًا مني أن أفكر. كان مطلوبًا مني أن أقيّد. || I saw the request and thought: this isn't right. But I wasn't supposed to think. I was supposed to book.
+shot sc04d cam=left
+ME: Wer hat Ihnen das gesagt, Frau Kahl? Heute brauche ich einen Namen. || من قال لكِ ذلك يا سيدة كال؟ اليوم أحتاج اسمًا. || Who told you that, Ms Kahl? Today I need a name.
+
+@rhythm sc05a sec=10 bpm=114
+stmt t1 NORA: Eine Kontoänderung muss persönlich im Kulturamt abgegeben werden. || يجب تقديم تغيير الحساب شخصيًا في مكتب الثقافة. || A change of account must be handed in in person at the culture office.
+stmt t2 SABINE: Der Antrag kam mit der normalen Post, mit Briefmarke. || الطلب جاء بالبريد العادي، بطابع. || The request came by normal post, with a stamp.
+stmt t3 DANIEL: Meine Unterschrift sieht jedes Mal etwas anders aus. || توقيعي يبدو مختلفًا قليلًا في كل مرة. || My signature looks a little different every time.
+stmt t4 PHONE: Stabsstelle hier. Der Antrag wurde ordnungsgemäß im Kulturamt eingetragen. || هنا الوحدة. الطلب سُجّل وفق الأصول في مكتب الثقافة. || The Office here. The request was duly entered at the culture office.
+stmt t5 NORA: Die Originale der Förderanträge liegen bei der Stabsstelle. || أصول طلبات التمويل موجودة عند الوحدة. || The originals of the grant applications are at the Office.
+stmt t6 DANIEL: Die Unterschrift auf dem Antrag ist eine echte, neue Unterschrift von mir. || التوقيع على الطلب توقيع حقيقي وجديد مني. || The signature on the request is a real, new signature of mine.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=WAHR, t6=IRRTUM
+why t1: Das steht im Merkblatt. || هذا مكتوب في النشرة. || That's on the information sheet.
+why t2: Der Umschlag zeigt Hauspost aus dem vierten Stock. Sabine erinnert sich falsch. || الظرف يُظهر بريدًا داخليًا من الطابق الرابع. زابينه تتذكر بشكل خاطئ. || The envelope shows internal mail from the fourth floor. Sabine remembers it wrongly.
+why t3: Das zeigen seine drei Unterschriften von heute. || هذا ما تُظهره توقيعاته الثلاثة اليوم. || His three signatures from today show that.
+why t4: Nora hat nachgesehen: kein Eintrag im Eingangsbuch. Der Anrufer weiß das. || نورا راجعت: لا قيد في دفتر الوارد. والمتصل يعرف ذلك. || Nora checked: no entry in the incoming-post book. The caller knows that.
+why t5: Das hat Nora erklärt. || هذا ما شرحته نورا. || Nora explained that.
+why t6: Die Linien liegen genau über der alten Unterschrift – sie ist kopiert. Wer das glaubt, irrt sich. || الخطوط تقع تمامًا فوق التوقيع القديم – إنه منسوخ. من يصدّق ذلك مخطئ. || The lines lie exactly over the old signature – it's copied. Whoever believes this is mistaken.
+
+@cine
+shot sc05b cam=left
+SABINE: Am ersten März um sechs rief jemand an. Er sagte: „Der Antrag liegt in Ihrem Fach. Buchen Sie heute. Sonst haben Sie morgen keinen Schreibtisch mehr.“ || في الأول من مارس الساعة السادسة اتصل شخص. قال: "الطلب في درجك. قيّديه اليوم. وإلا فلن يكون لكِ مكتب غدًا." || On the first of March at six someone called. He said: "The request is in your tray. Book it today. Otherwise you won't have a desk tomorrow."
+shot sc05c cam=push fx=flicker
+N: Eine Seite mit einer Unterschrift unten. Die Unterschrift ist kopiert. Die Angst darüber war echt. || صفحة عليها توقيع في الأسفل. التوقيع منسوخ. أما الخوف فوقه فكان حقيقيًا. || A page with a signature at the bottom. The signature is copied. The fear above it was real.
+shot sc05d cam=pull fx=pulse
+SABINE: Den Namen sage ich Ihnen, wenn Sie mir zeigen, dass ich nicht allein bin. || سأقول لكِ الاسم عندما تُثبتين لي أنني لستُ وحدي. || I'll tell you the name when you show me I'm not alone.
+
+@choice sc05d
+ask: Urteil für heute: Was ist der „Antrag des Empfängers“? || حكم اليوم: ما حقيقة "طلب المستفيد"؟ || Today's verdict: what is the "recipient's request"?
+opt a: Ein echter Antrag von Daniel, den er vergessen hat. || طلب حقيقي من دانيال نسيه. || A real request from Daniel that he forgot.
+opt b: Ein Irrtum des Kulturamts, das den Antrag nicht eingetragen hat. || خطأ من مكتب الثقافة الذي لم يسجّل الطلب. || A mistake by the culture office, which didn't enter the request.
+opt c: Eine Fälschung: kopierte Unterschrift, Hauspost aus dem vierten Stock, kein Eintrag im Kulturamt. || تزوير: توقيع منسوخ، بريد داخلي من الطابق الرابع، ولا قيد في مكتب الثقافة. || A forgery: copied signature, internal mail from the fourth floor, no entry at the culture office.
+answer c
+why: Die Unterschrift liegt genau auf der alten, der Weg war falsch, und das Kulturamt hat den Antrag nie gesehen. Wer das gemacht hat, hatte Zugang zu den Originalen – und die liegen bei der Stabsstelle. || التوقيع يقع تمامًا فوق القديم، والطريق كان خاطئًا، ومكتب الثقافة لم يرَ الطلب أبدًا. من فعل هذا كان لديه وصول إلى الأصول – وهي عند الوحدة. || The signature lies exactly on the old one, the route was wrong, and the culture office never saw the request. Whoever did this had access to the originals – and they're at the Office.
+hint: Drei Fehler auf einmal sind kein Zufall. || ثلاثة أخطاء في وقت واحد ليست صدفة. || Three errors at once aren't chance.
+
+@debrief
+reveal: Der Antrag ist gefälscht. Daniels Unterschrift wurde aus seinem alten Förderantrag kopiert – und die Originale liegen bei der Stabsstelle. Der Antrag kam per Hauspost aus dem vierten Stock, nie über das Kulturamt. Sabine wurde am Telefon gedroht. Noch nennt sie keinen Namen. || الطلب مزوّر. توقيع دانيال نُسخ من طلب تمويله القديم – والأصول موجودة عند الوحدة. الطلب جاء بالبريد الداخلي من الطابق الرابع، ولم يمر أبدًا عبر مكتب الثقافة. زابينه هُدّدت بالهاتف. لكنها لا تذكر اسمًا بعد. || The request is forged. Daniel's signature was copied from his old grant application – and the originals are at the Office. The request came by internal mail from the fourth floor, never through the culture office. Sabine was threatened on the phone. She still names nobody.
+phrase: Ich hätte es prüfen müssen. || كان يجب أن أتحقق منه. || I should have checked it.
+phrase: Das ist keine Schlamperei mehr. || هذا لم يعد إهمالًا. || That's not sloppiness any more.
+phrase: Heute brauche ich einen Namen. || اليوم أحتاج اسمًا. || Today I need a name.
+word: die Fälschung || التزوير || the forgery
+word: das Merkblatt || النشرة الإرشادية || the information sheet
+word: der Ausweis || بطاقة الهوية || the ID card
+word: das Eingangsbuch || دفتر الوارد || the incoming-post book
+word: drohen || يهدّد || to threaten

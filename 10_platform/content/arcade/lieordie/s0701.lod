@@ -1,0 +1,127 @@
+# S07 Die Anhörung – Stage 1 (B2+): Sieben Umschläge
+@meta level=7 n=1 cefr=B2+ title="Sieben Umschläge" title_ar="سبعة مظاريف" title_en="Seven Envelopes" case="Die Anhörung" case_ar="جلسة الاستماع" case_en="The Hearing"
+
+@cine
+shot sc01a cam=push
+N: Lindenhafen, vier Tage vor der Anhörung. Auf dem Tisch der Prüfstelle liegen sieben leere Karten. Eine für jeden Fall – und eine für das, was alle Fälle verbindet. || ليندنهافن، قبل جلسة الاستماع بأربعة أيام. على طاولة مكتب الرقابة سبع بطاقات فارغة. واحدة لكل قضية – وواحدة لما يربط القضايا كلها. || Lindenhafen, four days before the hearing. On the audit office's table lie seven blank cards. One for each case – and one for what links all the cases.
+shot sc01b cam=left
+NORA: Der Rat gibt uns eine Stunde. Eine Stunde für sechs Fälle und ein Original. Wer zu viel erzählt, verliert den Ausschuss. Wer zu wenig erzählt, verliert den Fall. || المجلس يعطينا ساعة واحدة. ساعة لست قضايا وأصل واحد. من يحكي أكثر من اللازم يخسر اللجنة. ومن يحكي أقل من اللازم يخسر القضية. || The council gives us one hour. One hour for six cases and one original. Whoever says too much loses the committee. Whoever says too little loses the case.
+shot sc01c cam=rise
+N: Sieben Umschläge, aufrecht in einer Reihe. Einer liegt flach davor, noch offen. Jeder wird versiegelt, bevor er den Raum verlässt. || سبعة مظاريف، واقفة في صف. وواحد مستلقٍ أمامها، ما زال مفتوحًا. كل مظروف سيُختم قبل أن يغادر الغرفة. || Seven envelopes, upright in a row. One lies flat in front, still open. Each will be sealed before it leaves the room.
+shot sc01d cam=pull fx=pulse
+ME: Ich glaube niemandem. Ich glaube Belegen. Und am Montag glauben sieben Umschläge für uns. || لا أصدّق أحدًا. أصدّق الأدلة. ويوم الاثنين ستتكلم سبعة مظاريف نيابة عنا. || I believe no one. I believe evidence. And on Monday seven envelopes will speak for us.
+
+@cine
+shot sc02a cam=orbit
+YUSUF: Ein Umschlag pro Fall. Galerie, Signal, Stimme, Förderung, Zeugenraum, Archiv. Und Nummer sieben: die Urschrift von 1989, in ihrer Hülle. || مظروف لكل قضية. المعرض، الإشارة، الصوت، التمويل، غرفة الشهود، الأرشيف. والرقم سبعة: النسخة الأصلية من 1989، في غلافها. || One envelope per case. Gallery, signal, voice, grant, witness room, archive. And number seven: the 1989 original, in its sleeve.
+shot sc02b cam=push
+N: Tessa Brandt sitzt mit am Tisch. Zum ersten Mal nicht als Verdächtige, sondern als Zeugin der Prüfstelle. Ihre Hände liegen ruhig auf dem Holz. || تيسا براندت تجلس معهم على الطاولة. للمرة الأولى ليست مشتبهًا بها، بل شاهدة لمكتب الرقابة. يداها ساكنتان على الخشب. || Tessa Brandt sits at the table with them. For the first time not as a suspect, but as the audit office's witness. Her hands lie calmly on the wood.
+shot sc02c cam=rise
+N: Eine Hand zieht einen Umschlag aus dem Fächer. Daneben läuft der Rekorder. Alles, was in diesem Raum gesagt wird, kann am Montag gefragt werden. || يد تسحب مظروفًا من المروحة. وبجانبها يعمل المسجّل. كل ما يُقال في هذه الغرفة قد يُسأل عنه يوم الاثنين. || A hand draws an envelope from the fan. Beside it the recorder runs. Everything said in this room may be asked about on Monday.
+shot sc02d cam=left
+TESSA: Ich habe einmal eine Aussage zurückgenommen. Das wird die Gegenseite mir vorhalten. Ich will vorbereitet sein. || سحبتُ إفادة مرة من قبل. وهذا ما سيأخذه الطرف الآخر عليّ. أريد أن أكون مستعدة. || I withdrew a statement once. The other side will hold that against me. I want to be prepared.
+
+@inspect sc02c
+ask: Nach welchem Grundsatz sollte jeder Umschlag zusammengestellt werden, damit er vor dem Ausschuss standhält? || وفق أي مبدأ ينبغي تجميع كل مظروف حتى يصمد أمام اللجنة؟ || According to which principle should each envelope be put together so that it holds up before the committee?
+card a sc01c | Prinzip A: Vollständigkeit || المبدأ أ: الاكتمال || Principle A: completeness
+> Alles hinein, was wir je gefunden haben – Fotos, Notizen, Vermutungen, Zeitungsartikel. || كل ما وجدناه يومًا يدخل فيه – صور، ملاحظات، ظنون، مقالات صحفية. || Put in everything we ever found – photos, notes, assumptions, newspaper articles.
+card b sc02c | Prinzip B: Belegkette || المبدأ ب: سلسلة الأدلة || Principle B: chain of evidence
+> Pro Fall nur Originalbelege mit Herkunft, Datum und Unterschrift – und ein Satz, was jeder Beleg beweist und was nicht. || لكل قضية أدلة أصلية فقط مع مصدرها وتاريخها وتوقيعها – وجملة توضّح ما يثبته كل دليل وما لا يثبته. || Per case only original evidence with origin, date and signature – and one sentence on what each piece proves and what it doesn't.
+card c sc04c | Prinzip C: Wirkung || المبدأ ج: التأثير || Principle C: impact
+> Die überzeugendsten Belege zuerst, unklare Stellen weglassen. || الأدلة الأكثر إقناعًا أولًا، وحذف المواضع غير الواضحة. || The most convincing evidence first, leave out unclear points.
+answer b
+why: Ein Ausschuss prüft, ob ein Befund trägt. Vermutungen und Zeitungsartikel schwächen jeden Umschlag, und wer unklare Stellen weglässt, wird im Kreuzverhör dabei ertappt. Nur eine Belegkette mit offener Grenze – was bewiesen ist und was nicht – hält stand. || اللجنة تفحص ما إذا كانت النتيجة متماسكة. الظنون والمقالات الصحفية تُضعف كل مظروف، ومن يحذف المواضع غير الواضحة يُضبط في الاستجواب. فقط سلسلة أدلة بحدود واضحة – ما ثبت وما لم يثبت – تصمد. || A committee checks whether a finding holds. Assumptions and newspaper articles weaken every envelope, and whoever leaves out unclear points gets caught in cross-examination. Only a chain of evidence with open limits – what's proven and what isn't – holds up.
+hint: Was nützt dir, wenn die Gegenseite nachfragt? || ما الذي ينفعك عندما يسأل الطرف الآخر؟ || What helps you when the other side asks questions?
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, bevor wir anfangen: Was genau werden Sie am Montag bezeugen – und was nicht? || سيدة براندت، قبل أن نبدأ: بماذا ستشهدين يوم الاثنين بالضبط – وبماذا لن تشهدي؟ || Ms Brandt, before we start: what exactly will you testify to on Monday – and what not?
+q gesehen: Was haben Sie in der Nacht zum 15. März selbst gesehen? || ماذا رأيتِ بنفسك ليلة 15 مارس؟ || What did you see yourself on the night of 15 March?
+TESSA: Sieben Kisten mit rotem Klebeband, beschriftet „Kopien 1 bis 7“. Den Lastenaufzug. Zwei Männer in Jacken mit „SN“. Einen Lieferwagen im Hof. Das habe ich gesehen. || سبعة صناديق بشريط أحمر، مكتوب عليها "النسخ 1 إلى 7". مصعد البضائع. رجلين في سترات عليها "SN". شاحنة صغيرة في الفناء. هذا ما رأيته. || Seven boxes with red tape, labelled "copies 1 to 7". The freight lift. Two men in jackets with "SN". A van in the yard. That's what I saw.
+note gesehen: Tessa bezeugt aus eigener Wahrnehmung: Kisten, Aufzug, zwei Männer mit „SN“, Lieferwagen. || تيسا تشهد مما رأته بنفسها: الصناديق، المصعد، رجلان عليهما "SN"، الشاحنة. || Tessa testifies from her own perception: boxes, lift, two men with "SN", van.
+q nicht: Was haben Sie nicht gesehen? || ما الذي لم تريه؟ || What did you not see?
+TESSA: Ich habe Herrn Eber in dieser Nacht nicht im Haus gesehen. Ich habe nicht gesehen, wer die Versionen angelegt hat. Das werde ich auch nicht behaupten. || لم أرَ السيد إيبر في المبنى تلك الليلة. ولم أرَ من أنشأ الصيغ. ولن أدّعي ذلك أيضًا. || I didn't see Mr Eber in the building that night. I didn't see who created the versions. And I won't claim that either.
+note nicht: Tessa hat Eber in der Nacht nicht im Haus gesehen und behauptet das auch nicht. || تيسا لم ترَ إيبر في المبنى تلك الليلة ولا تدّعي ذلك. || Tessa didn't see Eber in the building that night and doesn't claim to have.
+q ruecknahme: Wie erklären Sie die Rücknahme Ihrer Aussage? || كيف تفسّرين سحب إفادتك؟ || How do you explain withdrawing your statement?
+TESSA: Ich wurde am 25. März abends von Nebenstelle 412 angerufen. Man hat mir gesagt, Loyalität werde in der Probezeit belohnt. Am nächsten Tag lag die Rücknahme fertig auf meinem Tisch. Ich habe unterschrieben. Das war falsch. || اتُّصل بي مساء 25 مارس من الرقم الداخلي 412. قيل لي إن الولاء يُكافأ في فترة التجربة. وفي اليوم التالي كان نص السحب جاهزًا على مكتبي. وقّعتُ. وكان ذلك خطأ. || On the evening of 25 March I was called from extension 412. I was told loyalty would be rewarded during probation. The next day the withdrawal lay ready on my desk. I signed. That was wrong.
+note ruecknahme: Rücknahme nach Anruf von Nebenstelle 412 (25.03.) – vorbereiteter Text, unter Druck unterschrieben. || السحب جاء بعد اتصال من الرقم 412 (25.03) – نص جاهز، وُقّع تحت الضغط. || Withdrawal after the call from extension 412 (25 March) – prepared text, signed under pressure.
+q angst: Haben Sie heute Angst? || هل أنتِ خائفة اليوم؟ || Are you afraid today?
+TESSA: Ja. Aber diesmal habe ich alles aufgeschrieben, bevor jemand anruft. || نعم. لكن هذه المرة كتبتُ كل شيء قبل أن يتصل أحد. || Yes. But this time I wrote everything down before anyone calls.
+note angst: Tessa hat ihre Aussage vorab schriftlich festgehalten. || تيسا دوّنت إفادتها كتابيًا مسبقًا. || Tessa recorded her statement in writing in advance.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Gut. Eine Zeugin, die sagt, was sie nicht gesehen hat, ist mehr wert als zehn, die alles gesehen haben wollen. || جيد. شاهدة تقول ما لم تره تساوي أكثر من عشرة يدّعون أنهم رأوا كل شيء. || Good. A witness who says what she didn't see is worth more than ten who claim to have seen everything.
+shot sc03c cam=push fx=pulse
+N: Umschläge, ein Rekorder. Tessas Grenzen werden in den fünften Umschlag geschrieben, gleich unter ihre Beobachtungen. || مظاريف، مسجّل. حدود شهادة تيسا تُكتب في المظروف الخامس، تحت ملاحظاتها مباشرة. || Envelopes, a recorder. Tessa's limits are written into the fifth envelope, right below her observations.
+shot sc03d cam=rise
+ME: Was Sie nicht gesehen haben, sehen die Protokolle. Dafür gibt es Umschlag sechs. || ما لم تريه، تراه السجلات. ولهذا يوجد المظروف السادس. || What you didn't see, the logs saw. That's what envelope six is for.
+
+@match sc04c
+ask: Ordne jedem Umschlag den Kernbeleg zu, der auf Eber oder sein Büro zeigt. || صِل كل مظروف بالدليل الأساسي الذي يشير إلى إيبر أو مكتبه. || Match each envelope to the core evidence pointing to Eber or his office.
+left u1: Umschlag 1 – Die Gästeliste || المظروف 1 – قائمة الضيوف || Envelope 1 – The Guest List
+left u2: Umschlag 2 – Ein Signal ohne Zug || المظروف 2 – إشارة من غير قطر || Envelope 2 – A Signal Without a Train
+left u3: Umschlag 3 – Die geliehene Stimme || المظروف 3 – الصوت المستعار || Envelope 3 – The Borrowed Voice
+left u4: Umschlag 4 – Die verschwundene Förderung || المظروف 4 – التمويل المفقود || Envelope 4 – The Missing Grant
+left u6: Umschlag 6 – Das Haus der Versionen || المظروف 6 – بيت الصيغ || Envelope 6 – The House of Versions
+right p: Brief aus Zimmer 4.12 und der fünfte Gast „K. E.“ || خطاب من الغرفة 4.12 والضيف الخامس "ك. إ." || Letter from room 4.12 and the fifth guest "K. E."
+right q: Modul für 9 000 €, bezahlt von der Stabsstelle, Unterschrift K. E. || وحدة بـ 9000 €، دفعتها الوحدة، توقيع ك. إ. || Module for €9,000, paid by the Office, signature K. E.
+right r: Kopie des Vortrags, bestellt aus Zimmer 4.12 || نسخة المحاضرة، طُلبت من الغرفة 4.12 || Copy of the lecture, ordered from room 4.12
+right s: Override von Rechner R-412, Zielkonto Signaltechnik Nord || تجاوز من الجهاز R-412، الحساب المستفيد سيغنالتِشنيك نورد || Override from computer R-412, target account Signaltechnik Nord
+right t: Transponder, Notfallfreigabe, Siegelprotokoll mit Ebers Unterschrift || الشريحة، الموافقة الطارئة، محضر الختم بتوقيع إيبر || Transponder, emergency approval, seal record with Eber's signature
+answer u1=p,u2=q,u3=r,u4=s,u6=t
+why: Galerie: Brief aus 4.12 und „K. E.“ auf dem Bon. Signal: das Modul aus dem Förderbudget. Stimme: die bestellte Kopie. Förderung: Override und Zielkonto. Archiv: drei Protokolle und Ebers eigene Unterschrift von 2019. || المعرض: خطاب من 4.12 و"ك. إ." على الإيصال. الإشارة: الوحدة من ميزانية التمويل. الصوت: النسخة المطلوبة. التمويل: التجاوز والحساب المستفيد. الأرشيف: ثلاثة سجلات وتوقيع إيبر نفسه عام 2019. || Gallery: letter from 4.12 and "K. E." on the receipt. Signal: the module from the grant budget. Voice: the ordered copy. Grant: override and target account. Archive: three logs and Eber's own signature from 2019.
+hint: Umschlag 6 ist der einzige, in dem Eber selbst unterschrieben hat – zweimal. || المظروف 6 هو الوحيد الذي وقّع فيه إيبر بنفسه – مرتين. || Envelope 6 is the only one where Eber signed himself – twice.
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Fünf Fälle, ein Zimmer: 4.12. Ein Konto: Signaltechnik Nord. Und immer jemand Kleines, der schuld sein sollte. Eine Kuratorin, ein Lokführer, ein Archivar, ein Projektleiter, eine Sachbearbeiterin. || خمس قضايا، غرفة واحدة: 4.12. حساب واحد: سيغنالتِشنيك نورد. ودائمًا شخص صغير كان يجب أن يكون المذنب. أمينة معرض، سائق قطار، أمين أرشيف، مدير مشروع، موظفة. || Five cases, one room: 4.12. One account: Signaltechnik Nord. And always someone small who was supposed to be guilty. A curator, a train driver, an archivist, a project leader, a clerk.
+shot sc04b cam=push
+NORA: Das ist das Muster. Wenn wir das Muster zeigen, muss der Ausschuss nicht jeden Fall glauben. Er muss nur sehen, dass es sich wiederholt. || هذا هو النمط. إذا أظهرنا النمط، فلن تحتاج اللجنة أن تصدّق كل قضية. يكفي أن ترى أنه يتكرر. || That's the pattern. If we show the pattern, the committee doesn't have to believe every case. It only has to see that it repeats.
+shot sc04c cam=rise
+N: Eine Hand hebt eine Karte aus dem Stapel. Darauf, in Maras Schrift: „Wer profitiert?“ Daneben ist noch Platz. || يد ترفع بطاقة من الكومة. عليها، بخط مارا: "من المستفيد؟" وبجانبها ما زال هناك مكان فارغ. || A hand lifts a card from the pile. On it, in Mara's handwriting: "Who benefits?" There's still space beside it.
+shot sc04d cam=left
+TESSA: Signaltechnik Nord bekommt das Geld. Aber wer bekommt das Grundstück am Hafen? Das hat noch niemand gefragt. || سيغنالتِشنيك نورد تحصل على المال. لكن من يحصل على أرض الميناء؟ هذا لم يسأل عنه أحد بعد. || Signaltechnik Nord gets the money. But who gets the plot at the harbour? Nobody has asked that yet.
+
+@rhythm sc05a sec=8 bpm=132
+stmt t1 YUSUF: In fünf Fällen führt eine Spur nach Zimmer 4.12. || في خمس قضايا يقود أثر إلى الغرفة 4.12. || In five cases a trail leads to room 4.12.
+stmt t2 TESSA: Ich habe Herrn Eber in der Nacht zum 15. März im Haus gesehen. || رأيتُ السيد إيبر في المبنى ليلة 15 مارس. || I saw Mr Eber in the building on the night of 15 March.
+stmt t3 NORA: Umschlag sieben enthält die Urschrift von 1989 in ihrer Hülle. || المظروف السابع يحتوي النسخة الأصلية من 1989 في غلافها. || Envelope seven contains the 1989 original in its sleeve.
+stmt t4 PHONE: Ratsbüro hier. Die Anhörung dauert einen ganzen Tag, Sie haben genug Zeit. || هنا مكتب المجلس. جلسة الاستماع تستمر يومًا كاملًا، ولديكم وقت كافٍ. || Council office here. The hearing lasts a whole day, you have plenty of time.
+stmt t5 TESSA: Die Rücknahme meiner Aussage lag am nächsten Tag fertig auf meinem Tisch. || نص سحب إفادتي كان جاهزًا على مكتبي في اليوم التالي. || The withdrawal of my statement lay ready on my desk the next day.
+stmt t6 NORA: Ein guter Umschlag enthält auch Vermutungen, damit er überzeugender wirkt. || المظروف الجيد يحتوي ظنونًا أيضًا حتى يبدو أكثر إقناعًا. || A good envelope also contains assumptions so it seems more convincing.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=IRRTUM
+why t1: Galerie, Signal, Stimme, Förderung, Archiv. || المعرض، الإشارة، الصوت، التمويل، الأرشيف. || Gallery, signal, voice, grant, archive.
+why t2: Tessa hat ausdrücklich gesagt, dass sie ihn nicht gesehen hat. Wer ihr diesen Satz in den Mund legt, will sie unglaubwürdig machen. || تيسا قالت صراحة إنها لم تره. ومن يضع هذه الجملة على لسانها يريد أن يجعلها غير جديرة بالتصديق. || Tessa said explicitly that she didn't see him. Whoever puts this sentence in her mouth wants to make her seem untrustworthy.
+why t3: Die Hülle mit dem neuen Siegel und drei Unterschriften. || الغلاف بالختم الجديد وثلاثة توقيعات. || The sleeve with the new seal and three signatures.
+why t4: Der Rat gibt eine Stunde. Das Ratsbüro hat die Termine verwechselt. || المجلس يعطي ساعة واحدة. مكتب المجلس خلط بين المواعيد. || The council gives one hour. The council office mixed up the appointments.
+why t5: So hat Tessa es beschrieben – und der Text kam vom Drucker D-412. || هكذا وصفته تيسا – والنص خرج من الطابعة D-412. || That's how Tessa described it – and the text came from printer D-412.
+why t6: Nora meint das Gegenteil: Vermutungen schwächen jeden Umschlag. Wer das glaubt, hat sie falsch verstanden. || نورا تقصد العكس: الظنون تُضعف كل مظروف. من يصدّق ذلك فقد أساء فهمها. || Nora means the opposite: assumptions weaken every envelope. Whoever believes that misunderstood her.
+
+@cine
+shot sc05b cam=left
+NORA: Tessa hat recht. Wir wissen, wohin das Geld floss. Aber wir wissen nicht, wem das Grundstück am Hafen nach dem Verkauf gehören soll. || تيسا على حق. نعرف إلى أين ذهب المال. لكننا لا نعرف لمن ستؤول أرض الميناء بعد البيع. || Tessa is right. We know where the money went. But we don't know who the harbour plot is supposed to belong to after the sale.
+shot sc05c cam=push fx=flicker
+N: Sieben Umschläge in einer Reihe. Sechs sind versiegelt. Der siebte trägt die Urschrift. Und über allen steht eine Frage, die noch keinen Umschlag hat. || سبعة مظاريف في صف. ستة مختومة. والسابع يحمل النسخة الأصلية. وفوقها جميعًا سؤال ليس له مظروف بعد. || Seven envelopes in a row. Six are sealed. The seventh holds the original. And above them all stands a question that has no envelope yet.
+shot sc05d cam=pull fx=pulse
+ME: Morgen folgen wir dem Grundstück. Wer eine Stadt bestiehlt, will am Ende etwas besitzen. || غدًا نتتبّع الأرض. من يسرق مدينة يريد في النهاية أن يملك شيئًا. || Tomorrow we follow the plot. Whoever robs a city wants to own something in the end.
+
+@choice sc05d
+ask: Welcher Kernsatz eignet sich am besten als Eröffnung vor dem Ausschuss? || أي جملة محورية أنسب لافتتاح العرض أمام اللجنة؟ || Which core sentence works best as the opening before the committee?
+opt a: „Konrad Eber ist ein Betrüger, das weiß in diesem Haus jeder.“ || "كونراد إيبر محتال، وكل من في هذا المبنى يعرف ذلك." || "Konrad Eber is a fraud, everyone in this building knows it."
+opt b: „In sechs Fällen wurde jeweils eine unbeteiligte Person beschuldigt; in fünf davon führen Belege nach Zimmer 4.12, und das Original von 1989 widerspricht der Grundlage der Abstimmung vom 16. März.“ || "في ست قضايا اتُّهم في كل مرة شخص لا علاقة له؛ وفي خمس منها تقود الأدلة إلى الغرفة 4.12، والأصل من 1989 يناقض أساس تصويت 16 مارس." || "In six cases an uninvolved person was blamed each time; in five of them evidence leads to room 4.12, and the 1989 original contradicts the basis of the vote of 16 March."
+opt c: „Wir haben viele Hinweise, und wir glauben, dass vielleicht etwas nicht stimmt.“ || "لدينا مؤشرات كثيرة، ونعتقد أن شيئًا ربما ليس على ما يرام." || "We have many clues, and we believe something perhaps isn't right."
+answer b
+why: Eine gute Eröffnung nennt Muster, Umfang und Folge – sachlich und überprüfbar. Satz a ist ein Vorwurf ohne Beleg und lädt zum Widerspruch ein. Satz c ist so vorsichtig, dass er nichts behauptet. || الافتتاح الجيد يذكر النمط والحجم والنتيجة – بموضوعية وبشكل قابل للتحقق. الجملة أ اتهام بلا دليل وتدعو للاعتراض. والجملة ج حذرة لدرجة أنها لا تدّعي شيئًا. || A good opening names pattern, scope and consequence – factually and verifiably. Sentence a is an accusation without evidence and invites objection. Sentence c is so cautious it claims nothing.
+hint: Sachlich, konkret, überprüfbar. || موضوعي، محدد، قابل للتحقق. || Factual, concrete, verifiable.
+
+@debrief
+reveal: Sieben Umschläge: sechs Fälle und die Urschrift. Jeder Umschlag enthält nur Originalbelege und einen Satz, was sie beweisen und was nicht. Tessa Brandt sagt als Zeugin aus – auch darüber, was sie nicht gesehen hat. Das Muster ist klar: Zimmer 4.12, Signaltechnik Nord, und jedes Mal ein kleiner Sündenbock. Offen bleibt: Wer soll das Grundstück am Hafen bekommen? || سبعة مظاريف: ست قضايا والنسخة الأصلية. كل مظروف يحتوي أدلة أصلية فقط وجملة توضّح ما تثبته وما لا تثبته. تيسا براندت تشهد – حتى عمّا لم تره. النمط واضح: الغرفة 4.12، سيغنالتِشنيك نورد، وفي كل مرة كبش فداء صغير. ويبقى سؤال مفتوح: من سيحصل على أرض الميناء؟ || Seven envelopes: six cases and the original. Each envelope contains only original evidence and a sentence on what it proves and what not. Tessa Brandt testifies – including about what she didn't see. The pattern is clear: room 4.12, Signaltechnik Nord, and every time a small scapegoat. Still open: who is supposed to get the harbour plot?
+phrase: Was bewiesen ist und was nicht. || ما ثبت وما لم يثبت. || What is proven and what isn't.
+phrase: Das wird die Gegenseite mir vorhalten. || هذا ما سيأخذه الطرف الآخر عليّ. || The other side will hold that against me.
+phrase: Wer profitiert? || من المستفيد؟ || Who benefits?
+word: die Belegkette || سلسلة الأدلة || the chain of evidence
+word: das Kreuzverhör || الاستجواب المضاد || the cross-examination
+word: bezeugen || يشهد بـ || to testify to
+word: der Sündenbock || كبش الفداء || the scapegoat
+word: das Muster || النمط || the pattern

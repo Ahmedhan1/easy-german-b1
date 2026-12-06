@@ -1,0 +1,123 @@
+# S01 Die Gästeliste – Stage 3 (A1): Vier Alibis
+@meta level=1 n=3 cefr=A1 title="Vier Alibis" title_ar="أربع حجج غياب" title_en="Four Alibis" case="Die Gästeliste" case_ar="قائمة الضيوف" case_en="The Guest List"
+
+@cine
+shot sc01a cam=push fx=dust
+N: Mittwoch. Die Kamera war von 19:40 bis 19:52 Uhr aus. Wer war wo? || الأربعاء. الكاميرا كانت مطفأة من 19:40 إلى 19:52. من كان أين؟ || Wednesday. The camera was off from 7:40 to 7:52 pm. Who was where?
+shot sc01b cam=left
+ME: Vier Gäste haben unterschrieben. Ich will vier Alibis. || أربعة ضيوف وقّعوا. أريد أربع حجج غياب. || Four guests signed. I want four alibis.
+JANA: Alibis? Wir sind doch keine Diebe! || حجج غياب؟ نحن لسنا لصوصًا! || Alibis? We're not thieves!
+shot sc01c cam=rise
+N: Vier Blätter. Vier Namen. Vier Geschichten. || أربع أوراق. أربعة أسماء. أربع قصص. || Four sheets. Four names. Four stories.
+shot sc01d cam=pull fx=pulse
+ME: Eine Geschichte ist nicht wahr. Ich finde sie. || قصة واحدة ليست صحيحة. سأجدها. || One story isn't true. I'll find it.
+
+@cine
+shot sc02a cam=orbit
+N: Der Saal der Galerie. Bilder, eine Bank, große Fenster. || قاعة المعرض. لوحات، مقعد، نوافذ كبيرة. || The gallery hall. Paintings, a bench, big windows.
+shot sc02b cam=push
+NORA: Hier standen die Gäste. Hier war auch das Etui. || هنا وقف الضيوف. وهنا كانت العلبة أيضًا. || The guests stood here. The case was here too.
+ELIAS: Herr Demir war die ganze Zeit hier. Er hat fotografiert. || السيد دمير كان هنا طوال الوقت. كان يصوّر. || Mr Demir was here the whole time. He was taking photos.
+
+@inspect sc02d
+ask: Welcher Beleg zeigt, wo Murat Demir um 19:45 Uhr wirklich war? || أي دليل يُظهر أين كان مراد دمير فعلًا الساعة 19:45؟ || Which evidence shows where Murat Demir really was at 7:45 pm?
+card a sc02c | Alibi Murat Demir || حجة غياب مراد دمير || Murat Demir's alibi
+> „Ich war von 19:30 bis 20:00 Uhr im Saal.“ || "كنت في القاعة من 19:30 إلى 20:00." || "I was in the hall from 7:30 to 8 pm."
+> Unterschrift: M. Demir || التوقيع: م. دمير || Signature: M. Demir
+card b sc01c | Notiz vom Pförtner || ملاحظة البوّاب || Doorman's note
+> 19:42 – 19:50 Uhr: Herr Demir raucht vor der Tür. || 19:42 – 19:50: السيد دمير يدخّن أمام الباب. || 7:42–7:50 pm: Mr Demir is smoking outside the door.
+> Er hat eine Kamera. || معه كاميرا. || He has a camera.
+card c sc02b | Saal-Foto, 19:44 Uhr || صورة القاعة، 19:44 || Hall photo, 7:44 pm
+> Foto von Jana Bender. || صورة من يانا بِندر. || Photo by Jana Bender.
+> Im Saal: Sophie Lange, Elias Brand, Paul Richter. || في القاعة: صوفي لانغه، إلياس براند، باول ريشتر. || In the hall: Sophie Lange, Elias Brand, Paul Richter.
+answer b
+why: Der Pförtner hat Murat von 19:42 bis 19:50 Uhr vor der Tür gesehen – nicht im Saal. || البوّاب رأى مراد من 19:42 إلى 19:50 أمام الباب – ليس في القاعة. || The doorman saw Murat outside the door from 7:42 to 7:50 pm – not in the hall.
+hint: Wer sagt etwas über Murat UND eine Uhrzeit? || من يقول شيئًا عن مراد ومعه وقت؟ || Who says something about Murat AND gives a time?
+
+@interview JANA sc03b sc03a
+ME: Frau Bender, Sie haben viele Fotos gemacht. || سيدة بِندر، التقطتِ صورًا كثيرة. || Ms Bender, you took a lot of photos.
+JANA: Das ist mein Beruf. Ich bin Journalistin. || هذه مهنتي. أنا صحفية. || That's my job. I'm a journalist.
+q foto: Was zeigt Ihr Foto um 19:44 Uhr? || ماذا تُظهر صورتك الساعة 19:44؟ || What does your photo at 7:44 pm show?
+JANA: Den Saal. Sophie Lange, Elias und Herrn Richter. Herr Richter telefoniert. || القاعة. صوفي لانغه، وإلياس، والسيد ريشتر. السيد ريشتر يتكلم في الهاتف. || The hall. Sophie Lange, Elias and Mr Richter. Mr Richter is on the phone.
+note foto: Foto 19:44: Sophie, Elias, Richter im Saal. Richter telefoniert. || صورة 19:44: صوفي وإلياس وريشتر في القاعة. ريشتر يتكلم في الهاتف. || Photo 7:44 pm: Sophie, Elias, Richter in the hall. Richter on the phone.
+q murat: Und Murat Demir? || ومراد دمير؟ || And Murat Demir?
+JANA: Murat? Nein, der war nicht auf dem Foto. || مراد؟ لا، لم يكن في الصورة. || Murat? No, he wasn't in the photo.
+note murat: Murat ist nicht auf Janas Foto. || مراد ليس في صورة يانا. || Murat is not in Jana's photo.
+q nora: Wo war Frau Weiss? || أين كانت السيدة فايس؟ || Where was Ms Weiss?
+JANA: Keine Ahnung. Sie war weg. Vielleicht zehn Minuten. || لا أعرف. كانت غائبة. ربما عشر دقائق. || No idea. She was gone. Maybe ten minutes.
+note nora: Nora war ca. zehn Minuten nicht im Saal. Kein Zeuge. || نورا غابت عن القاعة حوالي عشر دقائق. لا شاهد. || Nora was out of the hall for about ten minutes. No witness.
+q sie: Und Sie? Wo waren Sie? || وأنتِ؟ أين كنتِ؟ || And you? Where were you?
+JANA: Im Saal. Ich habe das Foto gemacht. Das ist mein Alibi. || في القاعة. أنا التقطتُ الصورة. هذه حجتي. || In the hall. I took the photo. That's my alibi.
+note sie: Jana: im Saal (sie hat das Foto um 19:44 gemacht). || يانا: في القاعة (التقطت الصورة الساعة 19:44). || Jana: in the hall (she took the photo at 7:44 pm).
+need 3
+
+@cine
+shot sc03c cam=push
+N: Herr Richter schickt ein Blatt: sein Telefon-Protokoll. Ein Anruf, 19:38 bis 19:50 Uhr. || السيد ريشتر يرسل ورقة: سجل هاتفه. مكالمة من 19:38 إلى 19:50. || Mr Richter sends a sheet: his phone log. A call, 7:38 to 7:50 pm.
+shot sc03d cam=pull fx=pulse
+ME: Vier Gäste. Drei Belege. Und eine kleine Lüge. || أربعة ضيوف. ثلاثة أدلة. وكذبة صغيرة. || Four guests. Three pieces of evidence. And a small lie.
+
+@match sc04c
+ask: Wer war wo? Verbinde jede Person mit ihrem Beleg. || من كان أين؟ صِل كل شخص بدليله. || Who was where? Connect each person with their evidence.
+left richter: Paul Richter || باول ريشتر || Paul Richter
+left sophie: Sophie Lange || صوفي لانغه || Sophie Lange
+left murat: Murat Demir || مراد دمير || Murat Demir
+left elias: Elias Brand || إلياس براند || Elias Brand
+right x: Telefon-Protokoll, 19:38 – 19:50 Uhr || سجل الهاتف، 19:38 – 19:50 || Phone log, 7:38–7:50 pm
+right y: Notiz vom Pförtner: vor der Tür || ملاحظة البوّاب: أمام الباب || Doorman's note: outside the door
+right z: Janas Foto, 19:44 Uhr – aber nur sie, nicht Elias || صورة يانا، 19:44 – هي فقط وليس إلياس || Jana's photo, 7:44 pm – but only her, not Elias
+right w: Janas Foto UND Herr Richter als Zeuge || صورة يانا والسيد ريشتر كشاهد || Jana's photo AND Mr Richter as a witness
+answer richter=x,sophie=z,murat=y,elias=w
+why: Richter: Telefon. Sophie: Foto. Murat: Pförtner. Elias: Foto und Zeuge. Nur Nora hat keinen Beleg. || ريشتر: الهاتف. صوفي: الصورة. مراد: البوّاب. إلياس: الصورة والشاهد. نورا وحدها بلا دليل. || Richter: phone. Sophie: photo. Murat: doorman. Elias: photo and witness. Only Nora has no evidence.
+hint: Elias hat zwei Belege. Sophie hat nur einen. || إلياس لديه دليلان. صوفي لديها دليل واحد فقط. || Elias has two pieces of evidence. Sophie has only one.
+
+@cine
+shot sc04a cam=orbit fx=dust
+ME: Alle vier Gäste haben ein Alibi. Auch Murat – er war vor der Tür. || الضيوف الأربعة لديهم حجج غياب. حتى مراد – كان أمام الباب. || All four guests have an alibi. Even Murat – he was outside the door.
+shot sc04b cam=left
+NORA: Und ich? Ich war in meinem Büro. Allein. || وأنا؟ كنت في مكتبي. وحدي. || And me? I was in my office. Alone.
+shot sc04d cam=push
+ME: Allein heißt: kein Beleg. Für Sie und für den fünften Gast. || وحدي يعني: لا دليل. لكِ وللضيف الخامس. || Alone means: no evidence. For you and for the fifth guest.
+
+@rhythm sc05a sec=12 bpm=96
+stmt t1 MURAT: Ich war von 19:30 bis 20:00 Uhr im Saal. || كنت في القاعة من 19:30 إلى 20:00. || I was in the hall from 7:30 to 8 pm.
+stmt t2 JANA: Um 19:44 Uhr war Herr Richter im Saal. || الساعة 19:44 كان السيد ريشتر في القاعة. || At 7:44 pm Mr Richter was in the hall.
+stmt t3 ELIAS: Herr Demir war die ganze Zeit im Saal. || السيد دمير كان في القاعة طوال الوقت. || Mr Demir was in the hall the whole time.
+stmt t4 NORA: Ich war um 19:45 Uhr in meinem Büro. || الساعة 19:45 كنت في مكتبي. || At 7:45 pm I was in my office.
+stmt t5 JANA: Murat ist nicht auf meinem Foto. || مراد ليس في صورتي. || Murat isn't in my photo.
+stmt t6 ELIAS: Herr Richter hat telefoniert. || السيد ريشتر كان يتكلم في الهاتف. || Mr Richter was on the phone.
+answer t1=LUEGE, t2=WAHR, t3=IRRTUM, t4=LUEGE, t5=WAHR, t6=WAHR
+why t1: Der Pförtner hat ihn vor der Tür gesehen. Murat weiß das. || البوّاب رآه أمام الباب. ومراد يعرف ذلك. || The doorman saw him outside the door. Murat knows that.
+why t2: Janas Foto zeigt Richter im Saal, und sein Telefon-Protokoll passt. || صورة يانا تُظهر ريشتر في القاعة، وسجل هاتفه يتطابق. || Jana's photo shows Richter in the hall, and his phone log matches.
+why t3: Elias hat Murat nicht gut gesehen. Er irrt sich – er lügt nicht. || إلياس لم يرَ مراد جيدًا. هو مخطئ – لا يكذب. || Elias didn't see Murat well. He is mistaken – he isn't lying.
+why t4: Um 19:36 Uhr war sie im Archiv – das zeigt das Video. Ihr Büro hat keinen Zeugen. || الساعة 19:36 كانت في الأرشيف – هذا ما يُظهره الفيديو. ومكتبها بلا شاهد. || At 7:36 pm she was in the archive – the video shows it. Her office has no witness.
+why t5: Das stimmt. Er war ja vor der Tür. || هذا صحيح. فقد كان أمام الباب. || True. He was outside the door.
+why t6: Das Telefon-Protokoll zeigt einen Anruf von 19:38 bis 19:50 Uhr. || سجل الهاتف يُظهر مكالمة من 19:38 إلى 19:50. || The phone log shows a call from 7:38 to 7:50 pm.
+
+@cine
+shot sc05b cam=left
+N: Murat Demir am Telefon: Er hat geraucht. Er wollte nicht, dass Herr Richter es weiß. Herr Richter ist sein Chef. || مراد دمير على الهاتف: كان يدخّن. لم يُرد أن يعرف السيد ريشتر. السيد ريشتر مديره. || Murat Demir on the phone: he was smoking. He didn't want Mr Richter to know. Mr Richter is his boss.
+shot sc05c cam=push fx=flicker
+N: Zwei Blätter, eine Klammer. Die Liste wird kürzer. || ورقتان ومشبك. القائمة تقصر. || Two sheets, a clip. The list gets shorter.
+shot sc05d cam=pull fx=pulse
+ME: Eine kleine Lüge über eine Zigarette. Aber die große Lüge ist noch hier. || كذبة صغيرة عن سيجارة. لكن الكذبة الكبيرة ما زالت هنا. || A small lie about a cigarette. But the big lie is still here.
+
+@choice sc05d
+ask: Urteil für heute: Wer hat für 19:40 – 19:52 Uhr KEIN Alibi? || حكم اليوم: من ليس لديه حجة غياب بين 19:40 و19:52؟ || Today's verdict: who has NO alibi for 7:40–7:52 pm?
+opt a: Murat Demir und Jana Bender || مراد دمير ويانا بِندر || Murat Demir and Jana Bender
+opt b: Nora Weiss und der fünfte Gast „K. E.“ || نورا فايس والضيف الخامس "ك. إ." || Nora Weiss and the fifth guest "K. E."
+opt c: Paul Richter und Elias Brand || باول ريشتر وإلياس براند || Paul Richter and Elias Brand
+answer b
+why: Alle vier Gäste und Elias haben Belege. Nora war allein, und K. E. hat niemand gesehen. || الضيوف الأربعة وإلياس لديهم أدلة. نورا كانت وحدها، ولم يرَ أحد ك. إ. || All four guests and Elias have evidence. Nora was alone, and nobody saw K. E.
+hint: Lies das Notizbuch: Wer hat einen Zeugen, ein Foto oder ein Protokoll? || اقرأ الدفتر: من لديه شاهد أو صورة أو سجل؟ || Read the notebook: who has a witness, a photo or a log?
+
+@debrief
+reveal: Murat hat gelogen – aber nur wegen einer Zigarette. Elias hat sich geirrt. Zwei Menschen bleiben ohne Alibi: Nora Weiss und K. E. || مراد كذب – لكن بسبب سيجارة فقط. إلياس أخطأ. يبقى شخصان بلا حجة غياب: نورا فايس وك. إ. || Murat lied – but only about a cigarette. Elias was mistaken. Two people remain without an alibi: Nora Weiss and K. E.
+phrase: Wo waren Sie von … bis … Uhr? || أين كنتَ من … إلى …؟ || Where were you from … to …?
+phrase: Das ist mein Alibi. || هذه حجتي (حجة غيابي). || That's my alibi.
+phrase: Keine Ahnung. || لا أعرف. || No idea.
+word: das Alibi || حجة الغياب || the alibi
+word: der Pförtner || البوّاب || the doorman
+word: der Zeuge || الشاهد || the witness
+word: das Foto || الصورة || the photo
+word: telefonieren || يتكلم في الهاتف || to be on the phone

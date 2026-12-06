@@ -1,0 +1,121 @@
+# S02 Ein Signal ohne Zug – Stage 3 (A2): Die Uhr im Stellwerk
+@meta level=2 n=3 cefr=A2 title="Die Uhr im Stellwerk" title_ar="الساعة في مركز التحكم" title_en="The Clock in the Signal Box" case="Ein Signal ohne Zug" case_ar="إشارة من غير قطر" case_en="A Signal Without a Train"
+
+@cine
+shot sc01a cam=push fx=rain
+N: Mittwoch. Yusuf hat die ganze Nacht gearbeitet. || الأربعاء. يوسف عمل طوال الليل. || Wednesday. Yusuf has worked all night.
+shot sc01b cam=left
+YUSUF: Ich habe alle Zeiten verglichen. Die Uhr im Stellwerk geht seit acht Tagen drei Minuten vor. || قارنتُ كل الأوقات. ساعة مركز التحكم تتقدم ثلاث دقائق منذ ثمانية أيام. || I've compared all the times. The signal box clock has been three minutes fast for eight days.
+BIRGIT: Das kann nicht sein. Die Uhr bekommt jede Nacht ein Funksignal. || هذا مستحيل. الساعة تستقبل إشارة لاسلكية كل ليلة. || That can't be. The clock gets a radio signal every night.
+shot sc01c cam=rise
+N: Auf dem Tablet: zwei Linien. Eine ist drei Minuten nach rechts verschoben. || على الجهاز اللوحي: خطّان. أحدهما مُزاح ثلاث دقائق إلى اليمين. || On the tablet: two lines. One is shifted three minutes to the right.
+shot sc01d cam=pull fx=pulse
+ME: Wir fahren ins Stellwerk. Ich will die Uhr sehen. Mit meinen eigenen Augen. || سنذهب إلى مركز التحكم. أريد أن أرى الساعة. بعيني. || We're going to the signal box. I want to see the clock. With my own eyes.
+
+@cine
+shot sc02a cam=orbit
+N: Das Stellwerk Lindenhafen. Zwölf Bildschirme, ein Funkpult, eine runde Uhr an der Wand. || مركز التحكم في لينْدِنهافن. اثنتا عشرة شاشة، لوحة لاسلكي، ساعة مستديرة على الحائط. || The Lindenhafen signal box. Twelve screens, a radio desk, a round clock on the wall.
+shot sc02b cam=push
+ME: Es ist jetzt 10:00 Uhr. Mein Telefon sagt 10:00 Uhr. Und die Uhr an der Wand? || الساعة الآن 10:00. هاتفي يقول 10:00. والساعة على الحائط؟ || It's 10:00 now. My phone says 10:00. And the clock on the wall?
+YUSUF: Zehn Uhr drei. || العاشرة وثلاث دقائق. || Three minutes past ten.
+
+@inspect sc02a
+ask: Warum geht die Uhr falsch? Welcher Beleg erklärt es? || لماذا الساعة غير مضبوطة؟ أي دليل يفسّر ذلك؟ || Why is the clock wrong? Which piece of evidence explains it?
+card a sc02c | Aufkleber hinten an der Uhr || ملصق خلف الساعة || Sticker on the back of the clock
+> Wartung: Signaltechnik Nord || الصيانة: سيغنالتِخنيك نورد || Maintenance: Signaltechnik Nord
+> Datum: vor acht Tagen || التاريخ: قبل ثمانية أيام || Date: eight days ago
+> Funkempfang: AUS || استقبال الإشارة اللاسلكية: مُغلق || Radio reception: OFF
+card b sc02d | Dienstplan Birgit || جدول ورديات بيرغيت || Birgit's rota
+> Montag bis Mittwoch: 05:00 – 13:00 Uhr || من الاثنين إلى الأربعاء: 05:00 – 13:00 || Monday to Wednesday: 5 am – 1 pm
+card c sc01c | Yusufs Kurven || منحنيات يوسف || Yusuf's curves
+> Unterschied seit acht Tagen: +3 Minuten || الفرق منذ ثمانية أيام: +3 دقائق || Difference for eight days: +3 minutes
+answer a
+why: Bei der Wartung vor acht Tagen wurde der Funkempfang ausgeschaltet. Seitdem bekommt die Uhr kein Signal mehr. || أثناء الصيانة قبل ثمانية أيام أُغلق استقبال الإشارة. ومنذ ذلك الحين لا تستقبل الساعة أي إشارة. || During maintenance eight days ago the radio reception was switched off. Since then the clock hasn't received a signal.
+hint: Yusufs Kurven zeigen WAS. Welche Karte zeigt WARUM? || منحنيات يوسف تُظهر "ماذا". أي بطاقة تُظهر "لماذا"؟ || Yusuf's curves show WHAT. Which card shows WHY?
+
+@interview BIRGIT sc03d sc03a
+ME: Frau Lenz, niemand sagt, dass Sie lügen. Ich will nur verstehen. || سيدة لينتس، لا أحد يقول إنكِ تكذبين. أريد فقط أن أفهم. || Ms Lenz, nobody is saying you're lying. I just want to understand.
+q blick: Wann genau haben Sie am Dienstag auf die Uhr geschaut? || متى بالضبط نظرتِ إلى الساعة يوم الثلاثاء؟ || When exactly did you look at the clock on Tuesday?
+BIRGIT: Als S7 rot geworden ist. Ich habe auf die Uhr geschaut, und dann habe ich es aufgeschrieben. || عندما أصبحت S7 حمراء. نظرتُ إلى الساعة ثم كتبتُ ذلك. || When S7 turned red. I looked at the clock and then I wrote it down.
+note blick: Birgit: Blick auf die Wanduhr, als S7 rot wurde. || بيرغيت: نظرت إلى ساعة الحائط عندما أصبحت S7 حمراء. || Birgit: looked at the wall clock when S7 turned red.
+q zahl: Was haben Sie aufgeschrieben? || ماذا كتبتِ؟ || What did you write down?
+BIRGIT: Hier: „06:15 – S7 rot.“ Oh. Fünfzehn. Nicht zwölf. || هنا: "06:15 – S7 حمراء". أوه. خمسة عشر. وليس اثنا عشر. || Here: "06:15 – S7 red." Oh. Fifteen. Not twelve.
+note zahl: Birgits Notiz: „06:15 – S7 rot“ (Wanduhr). || ملاحظة بيرغيت: "06:15 – S7 حمراء" (ساعة الحائط). || Birgit's note: "06:15 – S7 red" (wall clock).
+q zwoelf: Woher kommt dann „6:12 Uhr“? || إذن من أين جاء "6:12"؟ || Then where does "6:12" come from?
+BIRGIT: Aus dem Bericht der Bahn. Ich habe die Zeit vom Zug gelesen und… ich habe sie einfach übernommen. || من تقرير شركة القطارات. قرأتُ وقت القطار و... نقلته ببساطة. || From the railway's report. I read the train's time and… I just took it over.
+note zwoelf: „6:12“ kommt aus dem Bericht, nicht aus Birgits Erinnerung. || "6:12" جاءت من التقرير، لا من ذاكرة بيرغيت. || "6:12" comes from the report, not from Birgit's memory.
+q wartung: Wer hat die Uhr gewartet? || من قام بصيانة الساعة؟ || Who serviced the clock?
+BIRGIT: Eine Firma. Signaltechnik Nord. Die machen jetzt alles hier: Uhren, Signale, Module. || شركة. سيغنالتِخنيك نورد. يقومون الآن بكل شيء هنا: الساعات والإشارات والوحدات. || A company. Signaltechnik Nord. They do everything here now: clocks, signals, modules.
+note wartung: Signaltechnik Nord wartet Uhren, Signale und Module. || سيغنالتِخنيك نورد تصون الساعات والإشارات والوحدات. || Signaltechnik Nord services clocks, signals and modules.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Also: 06:15 auf der Wanduhr ist 06:12 Uhr in echt. Genau: 06:12:00 Uhr. || إذن: 06:15 على ساعة الحائط تعني 06:12 في الواقع. بالضبط: 06:12:00. || So: 06:15 on the wall clock is 06:12 in reality. Exactly: 06:12:00.
+shot sc03c cam=push fx=pulse
+ME: Störung um 06:11:58 Uhr. Rot um 06:12:00 Uhr. Der Zug am Signal um 06:12:05 Uhr. || العطل الساعة 06:11:58. الأحمر الساعة 06:12:00. القطار عند الإشارة الساعة 06:12:05. || Fault at 06:11:58. Red at 06:12:00. The train at the signal at 06:12:05.
+
+@match sc04c
+ask: Rechne um: Welche echte Zeit (GPS) gehört zu welcher Zeit auf der Wanduhr? || حوّل: أي وقت حقيقي (GPS) يناسب أي وقت على ساعة الحائط؟ || Convert: which real time (GPS) goes with which time on the wall clock?
+left w1: Wanduhr 06:14:40 – Funk „Gelb“ || ساعة الحائط 06:14:40 – لاسلكي "أصفر" || Wall clock 06:14:40 – radio "amber"
+left w2: Wanduhr 06:15:00 – S7 rot || ساعة الحائط 06:15:00 – S7 حمراء || Wall clock 06:15:00 – S7 red
+left w3: Wanduhr 06:11:00 – Zug hält in Mitte || ساعة الحائط 06:11:00 – القطار يتوقف في ميته || Wall clock 06:11:00 – train stops at Mitte
+left w4: Wanduhr 06:13:00 – Zug fährt in Mitte ab || ساعة الحائط 06:13:00 – القطار يغادر ميته || Wall clock 06:13:00 – train leaves Mitte
+right a: 06:08:00 || 06:08:00 || 06:08:00
+right b: 06:10:00 || 06:10:00 || 06:10:00
+right c: 06:11:40 || 06:11:40 || 06:11:40
+right d: 06:12:00 || 06:12:00 || 06:12:00
+answer w1=c,w2=d,w3=a,w4=b
+why: Immer drei Minuten weniger: Die Wanduhr geht drei Minuten vor. || دائمًا ثلاث دقائق أقل: ساعة الحائط تتقدم ثلاث دقائق. || Always three minutes less: the wall clock is three minutes fast.
+hint: Nimm jede Zeit minus drei Minuten. || اطرح ثلاث دقائق من كل وقت. || Take three minutes off every time.
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Der Zug fährt vierzig. Für einen Halt braucht er etwa hundert Meter. In fünf Sekunden fährt er nur fünfundfünfzig Meter. || القطار يسير بسرعة أربعين. يحتاج نحو مئة متر ليتوقف. في خمس ثوانٍ يقطع خمسة وخمسين مترًا فقط. || The train is doing forty. To stop it needs about a hundred metres. In five seconds it only travels fifty-five metres.
+shot sc04b cam=left
+JONAS: Fünf Sekunden… Ich hatte keine Chance. || خمس ثوانٍ... لم تكن لدي أي فرصة. || Five seconds… I had no chance.
+shot sc04d cam=push
+ME: Kein Mensch kann in fünf Sekunden halten. Das Signal ist zu spät rot geworden. || لا يستطيع إنسان أن يتوقف في خمس ثوانٍ. الإشارة أصبحت حمراء متأخرة جدًا. || Nobody can stop in five seconds. The signal turned red too late.
+
+@rhythm sc05a sec=12 bpm=102
+stmt t1 BIRGIT: Ich habe „06:15“ aufgeschrieben, nicht „06:12“. || كتبتُ "06:15" وليس "06:12". || I wrote "06:15", not "06:12".
+stmt t2 BIRGIT: Die Wanduhr bekommt jede Nacht ein Funksignal. || ساعة الحائط تستقبل إشارة لاسلكية كل ليلة. || The wall clock gets a radio signal every night.
+stmt t3 YUSUF: Die Wanduhr geht seit acht Tagen drei Minuten vor. || ساعة الحائط تتقدم ثلاث دقائق منذ ثمانية أيام. || The wall clock has been three minutes fast for eight days.
+stmt t4 JONAS: Das Signal war fünf Sekunden vor mir noch gelb. || الإشارة كانت لا تزال صفراء قبلي بخمس ثوانٍ. || Five seconds before me the signal was still amber.
+stmt t5 YUSUF: S7 ist um 06:12:00 Uhr rot geworden. || S7 أصبحت حمراء الساعة 06:12:00. || S7 turned red at 06:12:00.
+stmt t6 BIRGIT: Ich habe die Zeit 6:12 Uhr selbst auf der Uhr gesehen. || رأيتُ الوقت 6:12 بنفسي على الساعة. || I saw the time 6:12 myself on the clock.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=IRRTUM
+why t1: Das steht in ihrer eigenen Notiz. || هذا مكتوب في ملاحظتها نفسها. || It's in her own note.
+why t2: Birgit glaubt das. Aber seit der Wartung ist der Funkempfang aus. || بيرغيت تظن ذلك. لكن منذ الصيانة استقبال الإشارة مُغلق. || Birgit believes that. But since the maintenance the radio reception has been off.
+why t3: Yusufs Kurven und der Blick auf die Uhr zeigen es. || منحنيات يوسف والنظر إلى الساعة يُظهران ذلك. || Yusuf's curves and looking at the clock show it.
+why t4: Fünf Sekunden vorher war es schon rot (06:12:00). Jonas erinnert sich falsch – er lügt nicht. || قبلها بخمس ثوانٍ كانت حمراء بالفعل (06:12:00). يوناس يتذكر خطأ – لا يكذب. || Five seconds before, it was already red (06:12:00). Jonas remembers it wrong – he isn't lying.
+why t5: Wanduhr 06:15:00 minus drei Minuten. || ساعة الحائط 06:15:00 ناقص ثلاث دقائق. || Wall clock 06:15:00 minus three minutes.
+why t6: Sie hat die Zeit aus dem Bericht übernommen. Sie glaubt jetzt, sie hat sie gesehen. Ein Irrtum. || أخذت الوقت من التقرير. وتظن الآن أنها رأته. خطأ. || She took the time from the report. Now she believes she saw it. A mistake.
+
+@cine
+shot sc05b cam=left
+BIRGIT: Es tut mir leid, Jonas. Ich war sicher. Ich war wirklich sicher. || آسفة يا يوناس. كنت متأكدة. كنت متأكدة فعلًا. || I'm sorry, Jonas. I was sure. I was really sure.
+shot sc05c cam=push fx=flicker
+N: Auf dem Bildschirm: ein Formular von Signaltechnik Nord. „Modul S7 – neu eingebaut vor acht Tagen.“ || على الشاشة: استمارة من سيغنالتِخنيك نورد. "وحدة S7 – رُكّبت جديدة قبل ثمانية أيام." || On the screen: a form from Signaltechnik Nord. "Module S7 – newly installed eight days ago."
+shot sc05d cam=pull fx=pulse
+ME: Dieselbe Firma. Derselbe Tag. Eine Uhr ohne Signal und ein Signal mit Störung. || نفس الشركة. نفس اليوم. ساعة بلا إشارة وإشارة بها عطل. || The same company. The same day. A clock without a signal and a signal with a fault.
+
+@choice sc05d
+ask: Urteil für heute: Was ist mit Birgit passiert? || حكم اليوم: ماذا حدث مع بيرغيت؟ || Today's verdict: what happened with Birgit?
+opt a: Birgit hat gelogen, um Jonas zu schaden. || بيرغيت كذبت لتؤذي يوناس. || Birgit lied to hurt Jonas.
+opt b: Birgit hat sich geirrt: Die Uhr ging vor, und sie hat die Zeit aus dem Bericht übernommen. || بيرغيت أخطأت: الساعة كانت متقدمة، وأخذت الوقت من التقرير. || Birgit was mistaken: the clock was fast, and she took the time from the report.
+opt c: Birgit hat die Uhr verstellt. || بيرغيت غيّرت ضبط الساعة. || Birgit changed the clock.
+answer b
+why: Ihre eigene Notiz sagt 06:15. Die Uhr ging vor, weil der Funkempfang aus war. Kein Grund, kein Plan – ein Irrtum. || ملاحظتها تقول 06:15. الساعة كانت متقدمة لأن الاستقبال كان مُغلقًا. لا دافع ولا خطة – مجرد خطأ. || Her own note says 06:15. The clock was fast because reception was off. No motive, no plan – a mistake.
+hint: Wer hat den Funkempfang ausgeschaltet? Birgit? || من أغلق استقبال الإشارة؟ بيرغيت؟ || Who switched off the radio reception? Birgit?
+
+@debrief
+reveal: Birgit hat nicht gelogen. Sie hat sich geirrt – wie viele Menschen, die müde sind und eine Zeit aus einem Bericht lesen. Das Signal wurde nur fünf Sekunden vor dem Zug rot. Und vor acht Tagen hat Signaltechnik Nord die Uhr UND das Modul angefasst. || بيرغيت لم تكذب. أخطأت – مثل أي شخص متعب يقرأ وقتًا من تقرير. الإشارة أصبحت حمراء قبل القطار بخمس ثوانٍ فقط. وقبل ثمانية أيام لمست سيغنالتِخنيك نورد الساعة والوحدة معًا. || Birgit didn't lie. She was mistaken – like many tired people who read a time from a report. The signal turned red only five seconds before the train. And eight days ago Signaltechnik Nord touched the clock AND the module.
+phrase: Das kann nicht sein. || هذا مستحيل. || That can't be.
+phrase: Ich war wirklich sicher. || كنت متأكدة فعلًا. || I was really sure.
+phrase: Die Uhr geht drei Minuten vor. || الساعة متقدمة ثلاث دقائق. || The clock is three minutes fast.
+word: vorgehen (die Uhr geht vor) || تتقدم (الساعة متقدمة) || to be fast (clock)
+word: die Wartung || الصيانة || the maintenance
+word: übernehmen || ينقل / يتبنى || to take over
+word: der Bericht || التقرير || the report
+word: der Irrtum || الخطأ (غير المقصود) || the mistake

@@ -1,0 +1,120 @@
+# S05 Der Zeugenraum – Stage 1 (B1+): Die Rücknahme
+@meta level=5 n=1 cefr=B1+ title="Die Rücknahme" title_ar="سحب الإفادة" title_en="The Withdrawal" case="Der Zeugenraum" case_ar="غرفة الشهود" case_en="The Witness Room"
+
+@cine
+shot sc01a cam=push
+N: Montag. Ein Name auf einem gelben Zettel reicht nicht. Die Prüfstelle braucht einen Menschen, der Konrad Eber gesehen hat. Sie hatte einen. Bis heute Morgen. || الاثنين. اسم على ورقة صفراء لا يكفي. مكتب المراجعة يحتاج إنسانًا رأى كونراد إيبر. كان لديه واحد. حتى صباح اليوم. || Monday. A name on a yellow note isn't enough. The review office needs a person who saw Konrad Eber. It had one. Until this morning.
+shot sc01b cam=left
+NORA: Tessa Brandt, Sachbearbeiterin in der Stabsstelle. Vor zwei Wochen hat sie ausgesagt. Heute hat sie alles zurückgenommen. Per Brief. || تيسا براندت، موظفة في الوحدة. قبل أسبوعين أدلت بإفادتها. واليوم سحبت كل شيء. بخطاب. || Tessa Brandt, a clerk in the Office. Two weeks ago she gave a statement. Today she withdrew everything. By letter.
+shot sc01c cam=rise
+N: Ein Stapel leerer Blätter. So sieht eine Aussage aus, die niemand mehr machen will. || رزمة أوراق فارغة. هكذا تبدو الإفادة التي لم يعد أحد يريد الإدلاء بها. || A stack of blank sheets. That's what a statement looks like that nobody wants to make any more.
+shot sc01d cam=pull fx=pulse
+LEONA: Ich bin Leona, ihre Schwester. Tessa möchte nur, dass man sie in Ruhe lässt. Sie hat sich geirrt. Das ist alles. || أنا ليونا، أختها. تيسا تريد فقط أن يتركوها في حالها. لقد أخطأت. هذا كل شيء. || I'm Leona, her sister. Tessa just wants to be left in peace. She was mistaken. That's all.
+
+@cine
+shot sc02a cam=orbit
+N: Das Büro der Prüfstelle. Auf dem Bildschirm: die Aufnahme der ersten Aussage. Achtzehnter März, vierzehn Minuten. || مكتب المراجعة. على الشاشة: تسجيل الإفادة الأولى. الثامن عشر من مارس، أربع عشرة دقيقة. || The review office. On the screen: the recording of the first statement. Eighteenth of March, fourteen minutes.
+shot sc02b cam=push
+ME: Frau Brandt, ich spiele Ihnen Ihre eigenen Worte vor. Sie müssen nichts sagen. Hören Sie nur zu. || سيدة براندت، سأُسمعكِ كلماتك أنتِ. لستِ مضطرة لقول شيء. استمعي فقط. || Ms Brandt, I'll play you your own words. You don't have to say anything. Just listen.
+shot sc02c cam=rise
+N: Zwei Blätter, ein Rekorder, Kopfhörer. Links die Aussage. Rechts die Rücknahme. Dazwischen vierzehn Tage. || ورقتان، مسجّل، سماعات. على اليسار الإفادة. على اليمين السحب. وبينهما أربعة عشر يومًا. || Two sheets, a recorder, headphones. On the left the statement. On the right the withdrawal. Fourteen days in between.
+shot sc02d cam=left
+TESSA: Ich weiß, was ich damals gesagt habe. Ich bitte Sie nur, es zu vergessen. || أعرف ما قلته وقتها. أطلب منكِ فقط أن تنسيه. || I know what I said back then. I'm only asking you to forget it.
+
+@inspect sc02a
+ask: Welcher Beleg passt am wenigsten zu der Behauptung, Tessa habe sich nur geirrt? || أي دليل لا يتفق إطلاقًا مع الادعاء بأن تيسا أخطأت فقط؟ || Which evidence fits least with the claim that Tessa was simply mistaken?
+card a sc02c | Erste Aussage, 18. März (Auszug) || الإفادة الأولى، 18 مارس (مقتطف) || First statement, 18 March (extract)
+> 23:52 Uhr, Keller des Rathauses. Sieben Kisten, beschriftet „Kopien 1–7“. Ein Mann im dunkelblauen Anzug, graue Schläfen, gab Anweisungen. || 23:52، قبو البلدية. سبعة صناديق، مكتوب عليها "نسخ 1–7". رجل في بدلة زرقاء داكنة، صدغان رماديان، كان يعطي التعليمات. || 11:52 pm, town hall basement. Seven boxes labelled "Copies 1–7". A man in a dark-blue suit, grey temples, was giving instructions.
+card b sc01c | Rücknahme vom 26. März || السحب بتاريخ 26 مارس || Withdrawal of 26 March
+> Ich habe mich geirrt. Ich war an diesem Abend nicht im Rathaus. || لقد أخطأت. لم أكن في البلدية في ذلك المساء. || I was mistaken. I wasn't in the town hall that evening.
+card c sc02d | Aussage von Leona Brandt || إفادة ليونا براندت || Statement by Leona Brandt
+> Tessa war bei mir. Ich hatte Geburtstag. || تيسا كانت عندي. كان عيد ميلادي. || Tessa was with me. It was my birthday.
+answer a
+why: Wer sich irrt, erinnert sich ungenau. Die erste Aussage ist aber sehr genau: Uhrzeit, Ort, Zahl, Beschriftung, Aussehen. So viele Details erfindet man nicht aus Versehen. || من يخطئ يتذكر بشكل غير دقيق. لكن الإفادة الأولى دقيقة جدًا: الوقت، المكان، العدد، الملصق، والمظهر. لا أحد يختلق كل هذه التفاصيل عن طريق الخطأ. || People who are mistaken remember vaguely. But the first statement is very precise: time, place, number, label, appearance. Nobody invents that many details by accident.
+hint: Wie genau ist ein Irrtum normalerweise? || عادةً، ما مدى دقة الخطأ؟ || How precise is a mistake usually?
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, Sie sind nicht angeklagt. Ich will nur verstehen, was zwischen dem 18. und dem 26. März passiert ist. || سيدة براندت، لستِ متهمة. أريد فقط أن أفهم ما حدث بين 18 و26 مارس. || Ms Brandt, you're not accused. I only want to understand what happened between the 18th and the 26th of March.
+q abend: Wo waren Sie am Abend des 14. März? || أين كنتِ مساء 14 مارس؟ || Where were you on the evening of 14 March?
+TESSA: Bei meiner Schwester. Sie hatte Geburtstag. Das steht ja in meinem Brief. || عند أختي. كان عيد ميلادها. هذا مكتوب في خطابي. || At my sister's. It was her birthday. It says so in my letter.
+note abend: Tessa jetzt: am 14. März bei Leona (Geburtstag). || تيسا الآن: يوم 14 مارس عند ليونا (عيد ميلاد). || Tessa now: on 14 March at Leona's (birthday).
+q brief: Haben Sie den Brief selbst geschrieben? || هل كتبتِ الخطاب بنفسك؟ || Did you write the letter yourself?
+TESSA: Ich habe ihn unterschrieben. … Geschrieben hat ihn – jemand hat mir geholfen. Mit den Formulierungen. || أنا وقّعته. ... أما كتابته – ساعدني شخص ما. في الصياغة. || I signed it. … Written it – someone helped me. With the wording.
+note brief: Tessa hat die Rücknahme unterschrieben, aber jemand hat ihr „beim Formulieren geholfen“. || تيسا وقّعت السحب، لكن شخصًا "ساعدها في الصياغة". || Tessa signed the withdrawal, but someone "helped her with the wording".
+q job: Wie lange arbeiten Sie schon in der Stabsstelle? || منذ متى تعملين في الوحدة؟ || How long have you worked in the Office?
+TESSA: Seit Oktober. Ich bin noch in der Probezeit. Bis Ende April. || منذ أكتوبر. ما زلتُ في فترة التجربة. حتى نهاية أبريل. || Since October. I'm still on probation. Until the end of April.
+note job: Tessa ist in der Probezeit bis Ende April. || تيسا في فترة التجربة حتى نهاية أبريل. || Tessa is on probation until the end of April.
+q angst: Hat Ihnen jemand gesagt, dass Sie die Aussage zurücknehmen sollen? || هل قال لكِ أحد أن تسحبي إفادتك؟ || Did someone tell you to withdraw your statement?
+TESSA: Dazu möchte ich nichts sagen. Bitte. || لا أريد قول شيء عن ذلك. من فضلك. || I'd rather not say anything about that. Please.
+note angst: Auf die Frage nach Druck: „Dazu möchte ich nichts sagen.“ || عند السؤال عن الضغط: "لا أريد قول شيء عن ذلك." || Asked about pressure: "I'd rather not say anything about that."
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: „Jemand hat mir geholfen.“ Wer hilft einer Zeugin dabei, ihre Aussage zurückzunehmen? || "ساعدني شخص ما." من الذي يساعد شاهدة على سحب إفادتها؟ || "Someone helped me." Who helps a witness withdraw her statement?
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder auf einem Blatt. Er hat beide Stimmen gehört: die vom 18. März und die von heute. Es ist dieselbe Frau. Aber nicht dieselbe Angst. || مسجّل على ورقة. سمع الصوتين: صوت 18 مارس وصوت اليوم. إنها نفس المرأة. لكن ليس نفس الخوف. || A recorder on a sheet. It has heard both voices: that of 18 March and today's. It's the same woman. But not the same fear.
+
+@compare sc04c
+ask: Vergleiche die Rücknahme mit Tessas erster Aussage. Welche Zeile im Rücknahme-Brief zeigt, dass er nicht nur von Tessa kommt? || قارن السحب بإفادة تيسا الأولى. أي سطر في خطاب السحب يُظهر أنه لم يأتِ من تيسا وحدها؟ || Compare the withdrawal with Tessa's first statement. Which line in the withdrawal letter shows it doesn't come from Tessa alone?
+doc A | Rücknahme vom 26. März || السحب بتاريخ 26 مارس || Withdrawal of 26 March
+> [p1] Ich nehme meine Aussage vom 18. März zurück. || أسحب إفادتي المؤرخة 18 مارس. || I withdraw my statement of 18 March.
+> [p2] Ich war am 14. März nicht im Rathaus, sondern bei meiner Schwester. || يوم 14 مارس لم أكن في البلدية، بل عند أختي. || On 14 March I wasn't in the town hall but at my sister's.
+> [p3] Fußzeile, ganz klein: Druckercode D-412. || تذييل الصفحة، صغير جدًا: كود الطابعة D-412. || Footer, very small: printer code D-412.
+doc B | Erste Aussage vom 18. März || الإفادة الأولى بتاريخ 18 مارس || First statement of 18 March
+> Ich habe Überstunden gemacht und bin zurück ins Rathaus gegangen, weil ich mein Ladekabel vergessen hatte. || كنت أعمل ساعات إضافية ورجعتُ إلى البلدية لأني نسيتُ شاحن هاتفي. || I'd been working overtime and went back into the town hall because I'd forgotten my charging cable.
+> Aufgenommen in der Prüfstelle, unterschrieben von Tessa Brandt. || سُجّلت في مكتب المراجعة، ووقّعتها تيسا براندت. || Recorded at the review office, signed by Tessa Brandt.
+answer p3
+why: D-412 ist der Drucker im vierten Stock, Zimmer 4.12 – derselbe Code wie beim falschen Zeugenbrief auf der Brücke. Der Brief wurde in der Stabsstelle gedruckt, nicht bei Tessa zu Hause. || D-412 هي الطابعة في الطابق الرابع، الغرفة 4.12 – نفس الكود الموجود في خطاب الشاهد المزيّف على الجسر. الخطاب طُبع في الوحدة، لا في بيت تيسا. || D-412 is the printer on the fourth floor, room 4.12 – the same code as on the fake witness letter at the bridge. The letter was printed in the Office, not at Tessa's home.
+hint: Diesen Code hast du schon einmal gesehen – in Staffel zwei. || هذا الكود رأيته من قبل – في الموسم الثاني. || You've seen this code before – in season two.
+
+@cine
+shot sc04a cam=orbit
+ME: D-412. Der Drucker, der schon einen falschen Zeugen erfunden hat. Jetzt nimmt er einer echten Zeugin die Stimme. || D-412. الطابعة التي اختلقت شاهدًا مزيّفًا من قبل. والآن تسلب شاهدة حقيقية صوتها. || D-412. The printer that already invented a fake witness. Now it's taking the voice away from a real one.
+shot sc04b cam=push
+TESSA: Ich wusste nicht, dass man das sieht. Diese kleine Nummer. || لم أكن أعرف أن هذا يظهر. هذا الرقم الصغير. || I didn't know you could see that. That small number.
+shot sc04d cam=left
+LEONA: Tessa, sag nichts mehr. Bitte. Wir gehen jetzt. || تيسا، لا تقولي شيئًا آخر. من فضلك. سنذهب الآن. || Tessa, don't say any more. Please. We're leaving now.
+
+@rhythm sc05a sec=10 bpm=116
+stmt t1 NORA: Tessa hat am 18. März eine Aussage mit vielen Details gemacht. || تيسا أدلت في 18 مارس بإفادة فيها تفاصيل كثيرة. || Tessa made a statement with many details on 18 March.
+stmt t2 LEONA: Tessa hat den Brief ganz allein zu Hause geschrieben. || تيسا كتبت الخطاب وحدها تمامًا في البيت. || Tessa wrote the letter completely alone at home.
+stmt t3 TESSA: Ich bin noch bis Ende April in der Probezeit. || ما زلتُ في فترة التجربة حتى نهاية أبريل. || I'm on probation until the end of April.
+stmt t4 PHONE: Stabsstelle hier. Der Drucker D-412 steht im Erdgeschoss, für alle Besucher. || هنا الوحدة. الطابعة D-412 في الطابق الأرضي، متاحة لكل الزوار. || The Office here. Printer D-412 is on the ground floor, for all visitors.
+stmt t5 NORA: Wer sich irrt, kennt normalerweise keine genauen Uhrzeiten und Beschriftungen. || من يخطئ عادةً لا يعرف أوقاتًا دقيقة ولا ملصقات. || Someone who's mistaken usually doesn't know exact times and labels.
+stmt t6 LEONA: Tessa hat ihre erste Aussage nie unterschrieben. || تيسا لم توقّع إفادتها الأولى أبدًا. || Tessa never signed her first statement.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=LUEGE, t5=WAHR, t6=IRRTUM
+why t1: Uhrzeit, Ort, Kisten, Beschriftung, Aussehen. || الوقت، المكان، الصناديق، الملصق، المظهر. || Time, place, boxes, label, appearance.
+why t2: Tessa hat selbst gesagt: Jemand hat geholfen. Und der Code zeigt den Drucker im vierten Stock. Leona deckt sie. || تيسا قالت بنفسها: شخص ما ساعدني. والكود يُظهر الطابعة في الطابق الرابع. ليونا تتستر عليها. || Tessa said herself: someone helped. And the code shows the printer on the fourth floor. Leona is covering for her.
+why t3: Das hat Tessa gesagt. || هذا ما قالته تيسا. || Tessa said that.
+why t4: D-412 steht im vierten Stock, Zimmer 4.12 – das wissen wir seit der Brücke. Der Anrufer will die Spur verwischen. || D-412 موجودة في الطابق الرابع، الغرفة 4.12 – نعرف هذا منذ قضية الجسر. المتصل يريد طمس الأثر. || D-412 is on the fourth floor, room 4.12 – we've known that since the bridge. The caller wants to blur the trail.
+why t5: Genau darum passt die erste Aussage nicht zu einem Irrtum. || لهذا بالضبط لا تتفق الإفادة الأولى مع الخطأ. || That's exactly why the first statement doesn't fit a mistake.
+why t6: Die erste Aussage ist unterschrieben. Leona kennt sie nur vom Erzählen und irrt sich. || الإفادة الأولى موقّعة. ليونا تعرفها فقط مما سمعته وهي مخطئة. || The first statement is signed. Leona only knows it from hearsay and is mistaken.
+
+@cine
+shot sc05b cam=left
+NORA: Frau Brandt, falls Sie es sich anders überlegen: Die Prüfstelle kann Zeugen schützen. Auch vor ihrem eigenen Chef. || سيدة براندت، إذا غيّرتِ رأيك: مكتب المراجعة يستطيع حماية الشهود. حتى من رئيسهم. || Ms Brandt, if you change your mind: the review office can protect witnesses. Even from their own boss.
+shot sc05c cam=push fx=flicker
+N: Ein Blatt und eine Mappe auf dem Tisch. Tessa hat ihre Visitenkarte liegen lassen. Auf der Rückseite, mit Bleistift: „Fragen Sie Leona nach den Fotos.“ || ورقة وحافظة على الطاولة. تيسا تركت بطاقة عملها. على ظهرها، بالقلم الرصاص: "اسألوا ليونا عن الصور." || A sheet and a folder on the table. Tessa has left her business card behind. On the back, in pencil: "Ask Leona about the photos."
+shot sc05d cam=pull fx=pulse
+ME: Sie will reden. Sie darf nur nicht. Also lassen wir die Fotos sprechen. || هي تريد أن تتكلم. لكنها لا تستطيع. إذن سندع الصور تتكلم. || She wants to talk. She just isn't allowed to. So we'll let the photos speak.
+
+@choice sc05d
+ask: Was wissen wir nach dem ersten Tag? || ماذا نعرف بعد اليوم الأول؟ || What do we know after the first day?
+opt a: Tessa hat am 18. März gelogen und sich jetzt korrigiert. || تيسا كذبت في 18 مارس وصحّحت نفسها الآن. || Tessa lied on 18 March and has now corrected herself.
+opt b: Die Rücknahme wurde in der Stabsstelle gedruckt, und Tessa hat sie nicht allein geschrieben. Ein einfacher Irrtum ist das nicht. || السحب طُبع في الوحدة، وتيسا لم تكتبه وحدها. هذا ليس خطأً بسيطًا. || The withdrawal was printed in the Office, and Tessa didn't write it alone. This isn't a simple mistake.
+opt c: Leona hat die erste Aussage für Tessa erfunden. || ليونا اختلقت الإفادة الأولى بدلًا من تيسا. || Leona invented the first statement for Tessa.
+answer b
+why: Die erste Aussage ist zu genau für einen Irrtum. Die Rücknahme hat den Druckercode D-412, und Tessa sagt, jemand habe ihr geholfen. Ob sie im Rathaus war, beweisen wir noch nicht – aber dass jemand nachgeholfen hat, schon. || الإفادة الأولى دقيقة جدًا لتكون خطأً. السحب عليه كود الطابعة D-412، وتيسا تقول إن شخصًا ساعدها. لم نُثبت بعد إن كانت في البلدية – لكننا أثبتنا أن شخصًا تدخّل. || The first statement is too precise for a mistake. The withdrawal has printer code D-412, and Tessa says someone helped her. We can't prove yet whether she was in the town hall – but we can prove someone interfered.
+hint: Sag nur, was die Papiere schon beweisen. || قل فقط ما تُثبته الأوراق بالفعل. || Say only what the papers already prove.
+
+@debrief
+reveal: Tessa Brandt hat ihre Aussage zurückgenommen – mit einem Brief, der auf dem Drucker D-412 in Zimmer 4.12 gedruckt wurde. Sie ist in der Probezeit und hat Angst. Ihre Schwester Leona sagt, Tessa sei am 14. März bei ihr gewesen. Auf einer Visitenkarte steht: „Fragen Sie Leona nach den Fotos.“ || تيسا براندت سحبت إفادتها – بخطاب طُبع على الطابعة D-412 في الغرفة 4.12. إنها في فترة التجربة وخائفة. أختها ليونا تقول إن تيسا كانت عندها في 14 مارس. وعلى بطاقة عمل مكتوب: "اسألوا ليونا عن الصور." || Tessa Brandt withdrew her statement – with a letter printed on printer D-412 in room 4.12. She's on probation and afraid. Her sister Leona says Tessa was with her on 14 March. A business card says: "Ask Leona about the photos."
+phrase: Dazu möchte ich nichts sagen. || لا أريد قول شيء عن ذلك. || I'd rather not say anything about that.
+phrase: Falls Sie es sich anders überlegen … || إذا غيّرتِ رأيك ... || If you change your mind …
+phrase: Jemand hat mir beim Formulieren geholfen. || شخص ما ساعدني في الصياغة. || Someone helped me with the wording.
+word: die Rücknahme || السحب (التراجع عن إفادة) || the withdrawal
+word: die Aussage || الإفادة / الشهادة || the statement
+word: die Probezeit || فترة التجربة || the probation period
+word: die Überstunden || ساعات العمل الإضافية || overtime
+word: Zeugen schützen || حماية الشهود || to protect witnesses

@@ -1,0 +1,122 @@
+# S06 Das Haus der Versionen – Stage 2 (B2): Die fremden Seiten
+@meta level=6 n=2 cefr=B2 title="Die fremden Seiten" title_ar="الصفحات الغريبة" title_en="The Foreign Pages" case="Das Haus der Versionen" case_ar="بيت الصيغ" case_en="The House of Versions"
+
+@cine
+shot sc01a cam=push
+N: Dienstag. Eber hat ein Schreiben geschickt. Zwei Seiten, sachlich, kühl. Die Prüfstelle möge ihre Arbeit im Archiv bis auf Weiteres ruhen lassen. || الثلاثاء. إيبر أرسل خطابًا. صفحتان، موضوعيتان، باردتان. على مكتب الرقابة أن يوقف عمله في الأرشيف حتى إشعار آخر. || Tuesday. Eber has sent a letter. Two pages, factual, cool. The audit office should suspend its work in the archive until further notice.
+shot sc01b cam=left
+YUSUF: Er beruft sich auf Paragraf zwölf der Archivordnung. Die Stabsstelle sei für den Ersatz beschädigter Seiten zuständig. Man habe lediglich beschädigte Seiten ersetzt. || يستند إلى المادة الثانية عشرة من لائحة الأرشيف. الوحدة مختصة باستبدال الصفحات التالفة. ويقول إنهم استبدلوا صفحات تالفة فحسب. || He cites section twelve of the archive regulations. The Office is responsible for replacing damaged pages. They had merely replaced damaged pages.
+shot sc01c cam=rise
+N: Ein einzelnes Blatt auf einem braunen Umschlag. Paragraf zwölf, kopiert und gelb markiert. Eber hat die Regel mitgeschickt – als wäre sie ein Schild. || ورقة واحدة على ظرف بني. المادة الثانية عشرة، منسوخة ومظللة بالأصفر. إيبر أرسل القاعدة معه – كأنها درع. || A single sheet on a brown envelope. Section twelve, copied and highlighted in yellow. Eber sent the rule along – as if it were a shield.
+shot sc01d cam=pull fx=pulse
+ME: Wer eine Regel als Schild benutzt, sollte sie ganz lesen. Lukas, wir brauchen den ganzen Paragrafen. || من يستخدم قاعدة كدرع، عليه أن يقرأها كاملة. لوكاس، نحتاج المادة كاملة. || Whoever uses a rule as a shield should read all of it. Lukas, we need the whole section.
+
+@cine
+shot sc02a cam=orbit fx=dust
+N: Im Archiv. Lukas zieht mit dem Handschuh eine Seite aus der dritten Mappe. Das Papier ist zu weiß für 1989. || في الأرشيف. لوكاس يسحب بالقفاز صفحة من المجلد الثالث. الورق أبيض أكثر من اللازم بالنسبة لعام 1989. || In the archive. With his glove Lukas pulls a page from the third folder. The paper is too white for 1989.
+shot sc02b cam=push fx=dust
+LUKAS: Papier von 1989 wird gelb, an den Rändern zuerst. Dieses hier ist gleichmäßig weiß. Und schauen Sie unter die Lampe: gelbe Punkte. Ein Laserdrucker. || ورق 1989 يصفرّ، من الحواف أولًا. أما هذا فأبيض بشكل متساوٍ. وانظري تحت المصباح: نقاط صفراء. طابعة ليزر. || Paper from 1989 turns yellow, at the edges first. This one is evenly white. And look under the lamp: yellow dots. A laser printer.
+shot sc02c cam=rise fx=dust
+N: Die gelben Punkte ergeben einen Code. Yusuf liest ihn ab. D-412. Derselbe Drucker wie bei der Rücknahme von Tessa Brandt. || النقاط الصفراء تشكّل رمزًا. يوسف يقرؤه. D-412. نفس الطابعة التي طُبع عليها سحب إفادة تيسا براندت. || The yellow dots make up a code. Yusuf reads it off. D-412. The same printer as Tessa Brandt's withdrawal letter.
+shot sc02d cam=left fx=dust
+ME: Raum 4.12. Wieder. Paragraf zwölf erlaubt keinen Ersatz auf einem fremden Drucker, oder? || الغرفة 4.12. مجددًا. المادة الثانية عشرة لا تسمح بالاستبدال على طابعة غريبة، أليس كذلك؟ || Room 4.12. Again. Section twelve doesn't allow replacement on an outside printer, does it?
+
+@inspect sc02a
+ask: Welcher Befund zeigt, dass die Seite nicht aus dem Jahr 1989 stammen kann? || أي نتيجة فحص تُظهر أن الصفحة لا يمكن أن تكون من عام 1989؟ || Which finding shows that the page cannot date from 1989?
+card a sc02b | Papier und Druck || الورق والطباعة || Paper and print
+> Gleichmäßig weiß, gelbe Druckerpunkte, Code D-412 – Laserdrucker, angeschafft 2016. || أبيض بشكل متساوٍ، نقاط طابعة صفراء، رمز D-412 – طابعة ليزر، اشتُريت عام 2016. || Evenly white, yellow printer dots, code D-412 – laser printer, bought in 2016.
+card b sc01c | Ebers Schreiben || خطاب إيبر || Eber's letter
+> „Es wurden ausschließlich beschädigte Seiten ersetzt.“ || "لم تُستبدل إلا الصفحات التالفة." || "Only damaged pages were replaced."
+card c sc02c | Inhalt der Seite || محتوى الصفحة || Contents of the page
+> Datum 9. November 1989, Unterschrift des damaligen Bürgermeisters, Satz zum Grundstück am alten Hafen. || التاريخ 9 نوفمبر 1989، توقيع العمدة آنذاك، جملة عن أرض الميناء القديم. || Date 9 November 1989, signature of the mayor at the time, sentence about the plot at the old harbour.
+answer a
+why: Ein Drucker, der 2016 gekauft wurde, kann keine Seite von 1989 gedruckt haben. Datum und Unterschrift stehen nur auf dem Papier – sie lassen sich abschreiben. Ebers Satz ist eine Behauptung, kein Befund. || طابعة اشتُريت عام 2016 لا يمكن أن تكون قد طبعت صفحة من 1989. التاريخ والتوقيع مجرد كلام على الورق – يمكن نسخهما. وجملة إيبر ادعاء، لا نتيجة فحص. || A printer bought in 2016 can't have printed a page from 1989. Date and signature are only on the paper – they can be copied. Eber's sentence is a claim, not a finding.
+hint: Was lässt sich nicht nachträglich fälschen – der Text oder das Material? || ما الذي لا يمكن تزويره لاحقًا – النص أم المادة؟ || What can't be faked afterwards – the text or the material?
+
+@interview LUKAS sc04a sc03a
+ME: Herr Kern, lesen Sie uns Paragraf zwölf vor. Den ganzen. || سيد كيرن، اقرأ لنا المادة الثانية عشرة. كاملة. || Mr Kern, read section twelve to us. All of it.
+q schaden: Was muss geschehen, bevor eine Seite ersetzt werden darf? || ما الذي يجب أن يحدث قبل أن يُسمح باستبدال صفحة؟ || What must happen before a page may be replaced?
+LUKAS: Absatz eins: Eine Schadensmeldung des Archivs. Ohne Meldung kein Ersatz. Für R-1989-11 gibt es keine einzige Schadensmeldung – ich habe sie selbst gesucht. || الفقرة الأولى: بلاغ تلف من الأرشيف. بلا بلاغ لا استبدال. ولا يوجد بلاغ تلف واحد للمجلد R-1989-11 – بحثتُ بنفسي. || Paragraph one: a damage report from the archive. No report, no replacement. For R-1989-11 there isn't a single damage report – I searched myself.
+note schaden: Paragraf 12 (1): Ersatz nur nach Schadensmeldung des Archivs. Für R-1989-11: keine. || المادة 12 (1): الاستبدال فقط بعد بلاغ تلف من الأرشيف. للمجلد R-1989-11: لا يوجد. || Section 12 (1): replacement only after a damage report from the archive. For R-1989-11: none.
+q vier: Darf die Stabsstelle allein ersetzen? || هل يحق للوحدة أن تستبدل وحدها؟ || May the Office replace pages alone?
+LUKAS: Absatz zwei: Vier-Augen-Prinzip. Die Stabsstelle ersetzt, das Archiv zeichnet gegen. Ich habe nichts gegengezeichnet. Niemand hat mich gefragt. || الفقرة الثانية: مبدأ الأعين الأربع. الوحدة تستبدل، والأرشيف يوقّع بالموافقة. لم أوقّع على شيء. لم يسألني أحد. || Paragraph two: four-eyes principle. The Office replaces, the archive countersigns. I countersigned nothing. Nobody asked me.
+note vier: Paragraf 12 (2): Gegenzeichnung durch das Archiv nötig. Lukas hat nichts gegengezeichnet. || المادة 12 (2): توقيع الأرشيف بالموافقة ضروري. لوكاس لم يوقّع شيئًا. || Section 12 (2): countersignature by the archive required. Lukas countersigned nothing.
+q huelle: Und was geschieht mit der beschädigten Originalseite? || وماذا يحدث لصفحة الأصل التالفة؟ || And what happens to the damaged original page?
+LUKAS: Absatz drei: Das Original wird nicht vernichtet. Es kommt in eine Sicherungshülle, versiegelt, ins Sicherungsfach. Eber hat Absatz eins zitiert. Absatz drei hat er wohl übersehen. || الفقرة الثالثة: الأصل لا يُتلف. يوضع في غلاف حفظ، مختومًا، في خزانة الحفظ. إيبر استشهد بالفقرة الأولى. أما الفقرة الثالثة فيبدو أنه أغفلها. || Paragraph three: the original isn't destroyed. It goes into a protective sleeve, sealed, into the safe compartment. Eber quoted paragraph one. He seems to have overlooked paragraph three.
+note huelle: Paragraf 12 (3): Originale werden versiegelt in einer Sicherungshülle aufbewahrt – nicht vernichtet. || المادة 12 (3): الأصول تُحفظ مختومة في غلاف حفظ – ولا تُتلف. || Section 12 (3): originals are kept sealed in a protective sleeve – not destroyed.
+q faden: Was ist mit dem roten Faden an der Mappe? || وما قصة الخيط الأحمر في المجلد؟ || What about the red thread on the folder?
+LUKAS: Wir binden Ratsbeschlüsse mit rotem Archivfaden und einem Bleisiegel. Diese Mappe ist mit rotem Faden gebunden – aber ohne Siegel. Wer neu gebunden hat, kannte unsere Farbe, aber nicht unser Siegel. || نربط قرارات المجلس بخيط أرشيف أحمر وختم من الرصاص. هذا المجلد مربوط بخيط أحمر – لكن بلا ختم. من أعاد ربطه عرف لوننا، لكنه لم يعرف ختمنا. || We bind council decisions with red archive thread and a lead seal. This folder is bound with red thread – but without a seal. Whoever rebound it knew our colour, but not our seal.
+note faden: Mappe neu gebunden: roter Faden, aber ohne Bleisiegel des Archivs. || المجلد أُعيد ربطه: خيط أحمر، لكن بلا ختم الأرشيف الرصاصي. || Folder rebound: red thread, but without the archive's lead seal.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Also: keine Schadensmeldung, keine Gegenzeichnung, Druck aus Raum 4.12. Paragraf zwölf schützt ihn nicht. Er belastet ihn. || إذن: لا بلاغ تلف، لا توقيع بالموافقة، طباعة من الغرفة 4.12. المادة الثانية عشرة لا تحميه. بل تُدينه. || So: no damage report, no countersignature, printed in room 4.12. Section twelve doesn't protect him. It incriminates him.
+shot sc03c cam=push fx=pulse
+N: Ein Blatt auf einer schwarzen Mappe, der Rekorder läuft. Absatz drei, rot unterstrichen: Das Original wird nicht vernichtet. || ورقة على مجلد أسود، والمسجّل يعمل. الفقرة الثالثة، مسطّر تحتها بالأحمر: الأصل لا يُتلف. || A sheet on a black folder, the recorder running. Paragraph three, underlined in red: the original is not destroyed.
+shot sc03d cam=rise
+ME: Wenn jemand die Regel befolgt hat, dann gibt es irgendwo eine Hülle. Und wenn niemand sie befolgt hat – dann hat Eber das Original. || إذا كان أحد قد اتبع القاعدة، فهناك غلاف في مكان ما. وإن لم يتبعها أحد – فالأصل عند إيبر. || If anyone followed the rule, there's a sleeve somewhere. And if nobody followed it – then Eber has the original.
+
+@order sc04c
+ask: Wie hätte ein rechtmäßiger Ersatz nach Paragraf zwölf ablaufen müssen? Bring die Schritte in die richtige Reihenfolge. || كيف كان يجب أن يتم الاستبدال القانوني وفق المادة الثانية عشرة؟ رتّب الخطوات بالترتيب الصحيح. || How should a lawful replacement under section twelve have proceeded? Put the steps in the right order.
+item a: Das Archiv stellt einen Schaden fest und meldet ihn. || الأرشيف يكتشف التلف ويبلّغ عنه. || The archive detects damage and reports it.
+item b: Die Stabsstelle fertigt eine Ersatzseite an. || الوحدة تُعدّ صفحة بديلة. || The Office prepares a replacement page.
+item c: Das Archiv prüft die Ersatzseite und zeichnet gegen. || الأرشيف يفحص الصفحة البديلة ويوقّع بالموافقة. || The archive checks the replacement page and countersigns.
+item d: Die Ersatzseite wird mit einem Vermerk eingebunden und versiegelt. || الصفحة البديلة تُربط مع ملاحظة رسمية وتُختم. || The replacement page is bound in with a note and sealed.
+item e: Das Original kommt versiegelt in eine Sicherungshülle ins Sicherungsfach. || الأصل يوضع مختومًا في غلاف حفظ داخل خزانة الحفظ. || The original goes sealed in a protective sleeve into the safe compartment.
+answer a,b,c,d,e
+why: Ohne Meldung gibt es keinen Ersatz, ohne Prüfung keine Gegenzeichnung, ohne Gegenzeichnung kein Einbinden – und das Original wird erst gesichert, wenn der Ersatz rechtmäßig im Akt steht. In R-1989-11 fehlen die Schritte a, c und e vollständig. || بلا بلاغ لا استبدال، وبلا فحص لا توقيع، وبلا توقيع لا ربط – والأصل يُحفظ عندما يصبح البديل في الملف بشكل قانوني. في R-1989-11 الخطوات a وc وe غائبة تمامًا. || No report, no replacement; no check, no countersignature; no countersignature, no binding – and the original is secured once the replacement is lawfully in the file. In R-1989-11 steps a, c and e are missing entirely.
+hint: Jeder Schritt setzt den vorherigen voraus. Am Anfang steht das Archiv, nicht die Stabsstelle. || كل خطوة تفترض سابقتها. البداية عند الأرشيف، لا عند الوحدة. || Each step presupposes the previous one. It starts with the archive, not the Office.
+
+@cine
+shot sc04a cam=orbit
+EBER: Herr Kern, Sie wissen doch, dass Paragraf zwölf in der Praxis nie so streng ausgelegt wurde. Formfehler kommen vor. Daraus eine Fälschung zu machen, wäre unverhältnismäßig. || سيد كيرن، أنت تعرف أن المادة الثانية عشرة لم تُفسَّر عمليًا بهذه الصرامة أبدًا. الأخطاء الشكلية تحدث. وتحويلها إلى تزوير سيكون مبالغًا فيه. || Mr Kern, you know that in practice section twelve was never interpreted that strictly. Formal errors happen. Making a forgery out of them would be disproportionate.
+shot sc04b cam=push
+LUKAS: Ich arbeite seit einunddreißig Jahren hier, Herr Eber. Ich habe jeden einzelnen Ersatz gegengezeichnet. Jeden. || أعمل هنا منذ واحد وثلاثين عامًا يا سيد إيبر. وقّعتُ بالموافقة على كل استبدال. كل استبدال. || I've worked here for thirty-one years, Mr Eber. I've countersigned every single replacement. Every one.
+shot sc04c cam=rise
+N: Mappen, ein Rekorder, ein roter Faden ohne Siegel. Ein Formfehler ist etwas, das passiert. Ein fehlendes Siegel ist etwas, das man weglässt. || مجلدات، مسجّل، خيط أحمر بلا ختم. الخطأ الشكلي شيء يحدث. أما الختم المفقود فشيء يُترك عمدًا. || Folders, a recorder, a red thread without a seal. A formal error is something that happens. A missing seal is something one leaves out.
+shot sc04d cam=left
+ME: Herr Eber, ein Formfehler betrifft das Verfahren. Hier hat sich der Inhalt geändert. Das ist der Unterschied. || سيد إيبر، الخطأ الشكلي يتعلق بالإجراء. أما هنا فقد تغيّر المحتوى. هذا هو الفرق. || Mr Eber, a formal error concerns the procedure. Here the content changed. That's the difference.
+
+@rhythm sc05a sec=10 bpm=124
+stmt t1 LUKAS: Für R-1989-11 gibt es keine Schadensmeldung. || لا يوجد بلاغ تلف للمجلد R-1989-11. || There is no damage report for R-1989-11.
+stmt t2 EBER: Es wurden ausschließlich beschädigte Seiten ersetzt. || لم تُستبدل إلا الصفحات التالفة. || Only damaged pages were replaced.
+stmt t3 YUSUF: Die Ersatzseite wurde auf dem Drucker D-412 gedruckt. || الصفحة البديلة طُبعت على الطابعة D-412. || The replacement page was printed on printer D-412.
+stmt t4 MEMO: Paragraf zwölf erlaubt der Stabsstelle, Seiten allein auszutauschen. || المادة الثانية عشرة تسمح للوحدة باستبدال الصفحات وحدها. || Section twelve allows the Office to exchange pages on its own.
+stmt t5 EBER: Paragraf zwölf wurde in der Praxis nie streng ausgelegt. || المادة الثانية عشرة لم تُفسَّر عمليًا بصرامة أبدًا. || Section twelve was never strictly interpreted in practice.
+stmt t6 LUKAS: Nach Paragraf zwölf wird das Original nicht vernichtet. || وفق المادة الثانية عشرة لا يُتلف الأصل. || Under section twelve the original is not destroyed.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=LUEGE, t6=WAHR
+why t1: Lukas hat selbst gesucht – keine Meldung. || لوكاس بحث بنفسه – لا بلاغ. || Lukas searched himself – no report.
+why t2: Ohne Schadensmeldung war nichts beschädigt. Geändert wurde der Inhalt, nicht eine kaputte Seite. || بلا بلاغ تلف لم يكن شيء تالفًا. ما تغيّر هو المحتوى، لا صفحة ممزقة. || Without a damage report nothing was damaged. What changed was the content, not a broken page.
+why t3: Die gelben Punkte ergeben den Code D-412. || النقاط الصفراء تشكّل الرمز D-412. || The yellow dots give the code D-412.
+why t4: Wer nur Absatz eins gelesen hat, glaubt das. Absatz zwei verlangt die Gegenzeichnung des Archivs. || من قرأ الفقرة الأولى فقط يصدّق ذلك. الفقرة الثانية تشترط توقيع الأرشيف. || Whoever has only read paragraph one believes that. Paragraph two requires the archive's countersignature.
+why t5: Lukas hat in einunddreißig Jahren jeden Ersatz gegengezeichnet. Eber kennt diese Praxis. || لوكاس وقّع على كل استبدال خلال واحد وثلاثين عامًا. وإيبر يعرف هذه الممارسة. || Lukas countersigned every replacement in thirty-one years. Eber knows this practice.
+why t6: Absatz drei: versiegelte Sicherungshülle. || الفقرة الثالثة: غلاف حفظ مختوم. || Paragraph three: sealed protective sleeve.
+
+@cine
+shot sc05b cam=left
+LUKAS: Das Sicherungsfach hat zwei Schlüssel. Einen hat das Archiv. Den anderen … hatte bis vor drei Jahren die Stabsstelle. Dann wurde das Schloss getauscht. Eber hat den neuen Schlüssel nie abgeholt. || لخزانة الحفظ مفتاحان. واحد مع الأرشيف. والآخر ... كان مع الوحدة حتى قبل ثلاث سنوات. ثم تغيّر القفل. وإيبر لم يأخذ المفتاح الجديد قط. || The safe compartment has two keys. The archive has one. The other … was with the Office until three years ago. Then the lock was changed. Eber never collected the new key.
+shot sc05c cam=push fx=flicker
+N: Papierstapel, schwarze Mappe, Rekorder. Ein Mann, der Regeln zitiert, aber seinen Schlüssel nie abholt, weiß vielleicht nicht, was hinter dem Schloss liegt. || رزمة أوراق، مجلد أسود، مسجّل. رجل يستشهد بالقواعد لكنه لم يأخذ مفتاحه قط، ربما لا يعرف ما وراء القفل. || A paper stack, a black folder, a recorder. A man who quotes rules but never collects his key may not know what lies behind the lock.
+shot sc05d cam=pull fx=pulse
+ME: Morgen lesen wir die sieben Versionen Zeile für Zeile. Wer etwas ändert, ändert nie alles. || غدًا نقرأ الصيغ السبع سطرًا سطرًا. من يغيّر شيئًا لا يغيّر كل شيء أبدًا. || Tomorrow we read the seven versions line by line. Whoever changes something never changes everything.
+
+@choice sc05d
+ask: Was ist nach dem zweiten Tag die stärkste Schlussfolgerung? || ما أقوى استنتاج بعد اليوم الثاني؟ || What's the strongest conclusion after the second day?
+opt a: Eber hat einen Formfehler begangen; inhaltlich ist alles in Ordnung. || إيبر ارتكب خطأً شكليًا؛ أما المحتوى فسليم. || Eber made a formal error; the content is fine.
+opt b: Die Seiten wurden ohne Schaden, ohne Gegenzeichnung und auf dem Drucker D-412 ersetzt; Paragraf zwölf deckt das nicht. || الصفحات استُبدلت بلا تلف، وبلا توقيع، وعلى الطابعة D-412؛ والمادة الثانية عشرة لا تغطي ذلك. || The pages were replaced without damage, without countersignature and on printer D-412; section twelve doesn't cover that.
+opt c: Lukas hat vergessen, die Ersatzseiten gegenzuzeichnen. || لوكاس نسي التوقيع على الصفحات البديلة. || Lukas forgot to countersign the replacement pages.
+answer b
+why: Drei unabhängige Befunde – fehlende Meldung, fehlende Gegenzeichnung, Druckercode – zeigen, dass Paragraf zwölf nicht befolgt, sondern vorgeschoben wurde. Lukas wurde nie gefragt; er kann nichts vergessen haben. || ثلاث نتائج مستقلة – بلاغ مفقود، توقيع مفقود، رمز الطابعة – تُظهر أن المادة الثانية عشرة لم تُتّبع، بل اتُّخذت ذريعة. لوكاس لم يُسأل قط؛ فلا يمكن أن يكون قد نسي شيئًا. || Three independent findings – missing report, missing countersignature, printer code – show that section twelve wasn't followed but used as a pretext. Lukas was never asked; he can't have forgotten anything.
+hint: Ein Formfehler ändert keinen Inhalt. || الخطأ الشكلي لا يغيّر المحتوى. || A formal error doesn't change content.
+
+@debrief
+reveal: Eber beruft sich auf Paragraf zwölf, aber er hat nur den ersten Absatz zitiert. Es gab keinen Schaden, keine Gegenzeichnung, und die „alte“ Seite kommt aus dem Drucker in Raum 4.12. Absatz drei verlangt, dass Originale in einer versiegelten Hülle aufbewahrt werden. Den neuen Schlüssel zum Sicherungsfach hat Eber nie abgeholt. || إيبر يستند إلى المادة الثانية عشرة، لكنه استشهد بالفقرة الأولى فقط. لم يكن هناك تلف ولا توقيع بالموافقة، والصفحة "القديمة" خرجت من طابعة الغرفة 4.12. الفقرة الثالثة تشترط حفظ الأصول في غلاف مختوم. وإيبر لم يأخذ قط المفتاح الجديد لخزانة الحفظ. || Eber cites section twelve, but he only quoted the first paragraph. There was no damage, no countersignature, and the "old" page comes from the printer in room 4.12. Paragraph three requires originals to be kept in a sealed sleeve. Eber never collected the new key to the safe compartment.
+phrase: Er beruft sich auf … || يستند إلى ... || He cites …
+phrase: Daraus eine Fälschung zu machen, wäre unverhältnismäßig. || تحويل ذلك إلى تزوير سيكون مبالغًا فيه. || Making a forgery out of it would be disproportionate.
+phrase: Ein Formfehler betrifft das Verfahren, nicht den Inhalt. || الخطأ الشكلي يتعلق بالإجراء، لا بالمحتوى. || A formal error concerns the procedure, not the content.
+word: der Paragraf / der Absatz || المادة / الفقرة || the section / the paragraph
+word: die Gegenzeichnung || التوقيع بالموافقة || the countersignature
+word: die Schadensmeldung || بلاغ التلف || the damage report
+word: das Siegel || الختم || the seal
+word: unverhältnismäßig || غير متناسب / مبالغ فيه || disproportionate

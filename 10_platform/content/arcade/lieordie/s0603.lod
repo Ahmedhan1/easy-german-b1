@@ -1,0 +1,125 @@
+# S06 Das Haus der Versionen – Stage 3 (B2): Die geschwärzte Zeile
+@meta level=6 n=3 cefr=B2 title="Die geschwärzte Zeile" title_ar="السطر المحجوب" title_en="The Blacked-out Line" case="Das Haus der Versionen" case_ar="بيت الصيغ" case_en="The House of Versions"
+
+@cine
+shot sc01a cam=push
+N: Mittwoch. Sieben Versionen, nebeneinander auf dem Bildschirm. Yusuf legt sie übereinander wie Folien. Fast alles deckt sich. Fast. || الأربعاء. سبع صيغ، جنبًا إلى جنب على الشاشة. يوسف يضعها فوق بعضها كالشفافيات. كل شيء تقريبًا يتطابق. تقريبًا. || Wednesday. Seven versions, side by side on the screen. Yusuf lays them over each other like transparencies. Almost everything matches. Almost.
+shot sc01b cam=left
+N: Als Yusuf die Dateieigenschaften öffnet, steht Eber auf. Ein dringender Termin, sagt er. Die Tür fällt leise ins Schloss. || عندما يفتح يوسف خصائص الملف، ينهض إيبر. موعد عاجل، يقول. والباب يُغلق بهدوء. || When Yusuf opens the file properties, Eber stands up. An urgent appointment, he says. The door closes quietly.
+shot sc01c cam=rise
+N: Eine gedruckte Seite, fünf Zeilen. Vier davon sind in allen Versionen gleich. Die fünfte verschwimmt, sobald man die Versionen übereinanderlegt. || صفحة مطبوعة، خمسة أسطر. أربعة منها متطابقة في كل الصيغ. أما الخامس فيصبح ضبابيًا بمجرد وضع الصيغ فوق بعضها. || A printed page, five lines. Four of them are the same in all versions. The fifth blurs as soon as the versions are laid over each other.
+shot sc01d cam=pull fx=pulse
+ME: Eine einzige Zeile, sieben Mal anders. Das ist kein Zufall. Das ist ein Ziel. || سطر واحد، مختلف سبع مرات. هذه ليست صدفة. هذا هدف. || One single line, different seven times. That isn't chance. That's a target.
+
+@cine
+shot sc02a cam=orbit fx=dust
+YUSUF: Zeile fünf, Version eins: Das Grundstück bleibt im Besitz der Stadt. Version vier: Es wird verkauft. Version sieben: Die Zeile ist geschwärzt. || السطر الخامس، الصيغة الأولى: الأرض تبقى ملكًا للمدينة. الصيغة الرابعة: تُباع. الصيغة السابعة: السطر محجوب. || Line five, version one: the plot stays owned by the city. Version four: it is sold. Version seven: the line is blacked out.
+shot sc02b cam=push fx=dust
+LUKAS: Und Version sieben ist die, die jetzt in Regal sieben steht. Wer heute im Archiv nachschlägt, findet einen grauen Balken. Und daneben das Wort „Datenschutz“. || والصيغة السابعة هي الموجودة الآن في الرف السابع. من يبحث اليوم في الأرشيف يجد شريطًا رماديًا. وبجانبه كلمة "حماية البيانات". || And version seven is the one now on shelf seven. Whoever looks it up in the archive today finds a grey bar. And next to it the word "data protection".
+shot sc02c cam=rise fx=dust
+N: Graue Balken über der Zeile. Ein Ratsbeschluss ist öffentlich. Er nennt ein Grundstück, keinen Menschen. Was gibt es da zu schützen? || أشرطة رمادية فوق السطر. قرار المجلس علني. يذكر قطعة أرض، لا إنسانًا. فما الذي يُحمى هنا؟ || Grey bars over the line. A council decision is public. It names a plot of land, not a person. What is there to protect?
+shot sc02d cam=left fx=dust
+ME: Nicht die Daten. Den Käufer. || ليست البيانات. بل المشتري. || Not the data. The buyer.
+
+@inspect sc02a
+ask: Welcher Befund verbindet die Schwärzung mit einem bestimmten Konto? || أي نتيجة فحص تربط الحجب بحساب محدد؟ || Which finding links the redaction to a specific account?
+card a sc01c | Vergleich der sieben Versionen || مقارنة الصيغ السبع || Comparison of the seven versions
+> Zeilen 1–4 identisch; nur Zeile 5 (Grundstück am alten Hafen) weicht ab. || الأسطر 1–4 متطابقة؛ السطر 5 وحده (أرض الميناء القديم) مختلف. || Lines 1–4 identical; only line 5 (plot at the old harbour) differs.
+card b sc02c | Vermerk neben dem Balken || ملاحظة بجانب الشريط || Note next to the bar
+> „Geschwärzt aus Gründen des Datenschutzes.“ || "حُجب لأسباب تتعلق بحماية البيانات." || "Redacted for data protection reasons."
+card c sc03c | Dateieigenschaften Version 7 || خصائص ملف الصيغة 7 || File properties of version 7
+> Schwärzung erstellt: 15.03., 02:31 Uhr, Benutzer „k.eber“, Rechner R-412. || الحجب أُنشئ: 15.03، 02:31، المستخدم "k.eber"، الجهاز R-412. || Redaction created: 15 March, 2:31 am, user "k.eber", computer R-412.
+answer c
+why: Nur die Dateieigenschaften nennen ein Benutzerkonto und einen Rechner. Der Vergleich zeigt, was geändert wurde, und der Vermerk, womit man es begründet – aber nicht, wer es getan hat. || خصائص الملف وحدها تذكر حساب مستخدم وجهازًا. المقارنة تُظهر ما الذي تغيّر، والملاحظة تُظهر بماذا بُرّر – لكن لا أحد منهما يُظهر من فعله. || Only the file properties name a user account and a computer. The comparison shows what was changed, and the note how it was justified – but not who did it.
+hint: Gesucht ist ein Name oder ein Konto. || المطلوب اسم أو حساب. || You're looking for a name or an account.
+
+@interview EBER sc03d sc03a
+ME: Herr Eber, danke, dass Sie zurückgekommen sind. Ich möchte Ihre Sicht hören – in Ihren Worten. || سيد إيبر، شكرًا لعودتك. أريد أن أسمع وجهة نظرك – بكلماتك. || Mr Eber, thank you for coming back. I'd like to hear your view – in your own words.
+q datenschutz: Warum wurde Zeile fünf geschwärzt? || لماذا حُجب السطر الخامس؟ || Why was line five redacted?
+EBER: Die Zeile enthält Angaben zu einem laufenden Grundstücksverfahren. Solche Angaben unterliegen dem Datenschutz. Das ist geltendes Recht, Frau Seidel, keine Willkür. || السطر يحتوي على معلومات عن إجراء عقاري جارٍ. ومثل هذه المعلومات تخضع لحماية البيانات. هذا قانون نافذ يا سيدة زايدل، لا تعسّف. || The line contains details of an ongoing property procedure. Such details are subject to data protection. That's applicable law, Ms Seidel, not arbitrariness.
+note datenschutz: Eber sagt, Zeile fünf enthalte Angaben zu einem laufenden Verfahren und unterliege dem Datenschutz. || إيبر يقول إن السطر الخامس يحتوي معلومات عن إجراء جارٍ ويخضع لحماية البيانات. || Eber says line five contains details of an ongoing procedure and is subject to data protection.
+q konto: Die Schwärzung wurde mit Ihrem Konto erstellt. || الحجب أُنشئ بحسابك. || The redaction was created with your account.
+EBER: Mein Passwort kennt auch meine Assistentin. So ist das in einer Behörde. Man vertraut einander – manchmal zu sehr. || كلمة مروري تعرفها مساعدتي أيضًا. هكذا الحال في المؤسسات الحكومية. يثق الناس ببعضهم – أحيانًا أكثر من اللازم. || My assistant knows my password too. That's how it is in a public authority. People trust each other – sometimes too much.
+note konto: Eber sagt, seine Assistentin kenne sein Passwort. || إيبر يقول إن مساعدته تعرف كلمة مروره. || Eber says his assistant knows his password.
+q nacht: Wo waren Sie in der Nacht zum 15. März? || أين كنتَ ليلة 15 مارس؟ || Where were you on the night of 15 March?
+EBER: Zu Hause, selbstverständlich. Ich schlafe nachts, Frau Seidel. Wie die meisten Menschen, die ein ruhiges Gewissen haben. || في البيت طبعًا. أنا أنام ليلًا يا سيدة زايدل. مثل معظم الناس الذين ضميرهم مرتاح. || At home, of course. I sleep at night, Ms Seidel. Like most people with a clear conscience.
+note nacht: Eber sagt, er sei in der Nacht zum 15. März zu Hause gewesen und habe geschlafen. || إيبر يقول إنه كان في البيت ليلة 15 مارس ونائمًا. || Eber says he was at home asleep on the night of 15 March.
+q regel: Mit welchem Recht darf Ihre Stelle Ratsbeschlüsse verändern? || بأي حق تستطيع وحدتك تعديل قرارات المجلس؟ || By what right may your office change council decisions?
+EBER: Verändern? Wir legen aus. Die Stabsstelle trägt die Verantwortung für die Lesbarkeit städtischer Dokumente. Wer die Verantwortung trägt, muss auch entscheiden dürfen, was ein Dokument bedeutet. || تعديل؟ نحن نفسّر. الوحدة تتحمل مسؤولية وضوح وثائق المدينة. ومن يتحمل المسؤولية يجب أن يُسمح له أيضًا بأن يقرر ما تعنيه الوثيقة. || Change? We interpret. The Office bears responsibility for the legibility of city documents. Whoever bears the responsibility must also be allowed to decide what a document means.
+note regel: Eber: Wer die Verantwortung trage, dürfe entscheiden, was ein Dokument bedeute – seine „Regel der Zuständigkeit“. || إيبر: من يتحمل المسؤولية يحق له أن يقرر ما تعنيه الوثيقة – "قاعدة الاختصاص" التي يتبناها. || Eber: whoever bears the responsibility may decide what a document means – his "rule of authority".
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Seine Assistentin. Ich habe in der Personalstelle angerufen. Die Stelle ist seit dem 1. Januar unbesetzt. Er hat seit drei Monaten keine Assistentin. || مساعدته. اتصلتُ بشؤون الموظفين. الوظيفة شاغرة منذ 1 يناير. ليس لديه مساعدة منذ ثلاثة أشهر. || His assistant. I called the personnel office. The post has been vacant since 1 January. He hasn't had an assistant for three months.
+shot sc03c cam=push fx=pulse
+N: Ein Blatt, ein Tablet, der Rekorder. Eber hat höflich geantwortet, ruhig, in ganzen Sätzen. Jeder einzelne Satz lässt sich überprüfen. || ورقة، جهاز لوحي، المسجّل. إيبر أجاب بأدب، بهدوء، بجمل كاملة. وكل جملة منها يمكن التحقق منها. || A sheet, a tablet, the recorder. Eber answered politely, calmly, in complete sentences. Every single sentence can be checked.
+shot sc03d cam=rise
+ME: Er sagt, er lege aus. Ich sage: Wer auslegt, braucht einen Text, der bleibt. Er hat den Text geändert. || يقول إنه يفسّر. وأنا أقول: من يفسّر يحتاج نصًا ثابتًا. أما هو فقد غيّر النص. || He says he interprets. I say: whoever interprets needs a text that stays. He changed the text.
+
+@match sc04c
+ask: Ordne jeder Aussage Ebers den Beleg zu, der sie widerlegt. || صِل كل ادعاء لإيبر بالدليل الذي يدحضه. || Match each of Eber's statements to the evidence that disproves it.
+left dsgvo: Die Zeile unterliege dem Datenschutz. || السطر يخضع لحماية البيانات. || The line is subject to data protection.
+left assist: Seine Assistentin kenne sein Passwort. || مساعدته تعرف كلمة مروره. || His assistant knows his password.
+left digit: Die Versionen stammten aus dem Jahr 2019. || الصيغ تعود إلى عام 2019. || The versions date from 2019.
+left ersatz: Man habe nur beschädigte Seiten ersetzt. || لم تُستبدل إلا الصفحات التالفة. || Only damaged pages had been replaced.
+right x: Kopie 1: Zeile fünf nennt nur das Grundstück, keine Person. || النسخة 1: السطر الخامس يذكر الأرض فقط، لا أي شخص. || Copy 1: line five names only the plot, no person.
+right y: Personalstelle: Assistenz seit dem 1. Januar unbesetzt. || شؤون الموظفين: وظيفة المساعدة شاغرة منذ 1 يناير. || Personnel office: assistant post vacant since 1 January.
+right z: Protokoll: alle Versionen angelegt am 15. März dieses Jahres. || السجل: كل الصيغ أُنشئت في 15 مارس من هذا العام. || Log: all versions created on 15 March this year.
+right w: Keine Schadensmeldung; Druckercode D-412. || لا بلاغ تلف؛ رمز الطابعة D-412. || No damage report; printer code D-412.
+answer dsgvo=x,assist=y,digit=z,ersatz=w
+why: Datenschutz schützt Personen – Zeile fünf nennt keine. Eine Assistentin, die es nicht gibt, kann kein Passwort benutzen. Das Protokoll datiert die Versionen auf diesen März. Und ohne Schadensmeldung gab es nichts Beschädigtes zu ersetzen. || حماية البيانات تحمي الأشخاص – والسطر الخامس لا يذكر أحدًا. مساعدة غير موجودة لا تستطيع استخدام كلمة مرور. السجل يؤرخ الصيغ بشهر مارس هذا. وبلا بلاغ تلف لم يكن هناك شيء تالف لاستبداله. || Data protection protects people – line five names none. An assistant who doesn't exist can't use a password. The log dates the versions to this March. And without a damage report there was nothing damaged to replace.
+hint: Frag bei jeder Aussage: Was müsste wahr sein, damit sie stimmt? || اسأل عند كل ادعاء: ما الذي يجب أن يكون صحيحًا حتى يصحّ؟ || For each statement ask: what would have to be true for it to hold?
+
+@cine
+shot sc04a cam=orbit
+N: Mara steht an der Tafel. Vier Aussagen, vier rote Linien. Eber hat in jedem Satz den Konjunktiv benutzt. Die Belege benutzen den Indikativ. || مارا تقف عند اللوحة. أربعة ادعاءات، أربعة خطوط حمراء. إيبر استخدم صيغة النقل في كل جملة. أما الأدلة فتستخدم صيغة الإخبار. || Mara stands at the board. Four statements, four red lines. Eber used the subjunctive in every sentence. The evidence uses the indicative.
+shot sc04b cam=push
+YUSUF: Rechner R-412 steht in Raum 4.12. Ebers Büro. Abgeschlossen, Schlüssel nur bei ihm und beim Hausdienst. Fragen wir den Hausdienst, wer nachts die Tür aufgeschlossen hat. || الجهاز R-412 موجود في الغرفة 4.12. مكتب إيبر. مقفول، والمفتاح معه ومع خدمة المبنى فقط. لنسأل خدمة المبنى من فتح الباب ليلًا. || Computer R-412 is in room 4.12. Eber's office. Locked, key only with him and building services. Let's ask building services who unlocked the door at night.
+shot sc04c cam=rise
+N: Zwei Seiten neben dem Laptop. Version eins, Version sieben. Ein Satz – und ein grauer Balken, wo er einmal stand. || صفحتان بجانب الحاسوب المحمول. الصيغة الأولى، الصيغة السابعة. جملة – وشريط رمادي حيث كانت. || Two pages beside the laptop. Version one, version seven. A sentence – and a grey bar where it once stood.
+shot sc04d cam=left
+ME: Ein Balken verdeckt einen Satz. Aber er verrät, dass dort einer war. || الشريط يخفي جملة. لكنه يفضح أنه كانت هناك جملة. || A bar hides a sentence. But it betrays that there was one there.
+
+@rhythm sc05a sec=9 bpm=128
+stmt t1 YUSUF: In allen sieben Versionen unterscheidet sich nur Zeile fünf. || في الصيغ السبع لا يختلف إلا السطر الخامس. || In all seven versions only line five differs.
+stmt t2 EBER: Zeile fünf enthält Angaben, die dem Datenschutz unterliegen. || السطر الخامس يحتوي معلومات تخضع لحماية البيانات. || Line five contains details subject to data protection.
+stmt t3 EBER: Meine Assistentin kennt mein Passwort. || مساعدتي تعرف كلمة مروري. || My assistant knows my password.
+stmt t4 LUKAS: In Regal sieben steht jetzt die Version mit dem grauen Balken. || في الرف السابع توجد الآن الصيغة ذات الشريط الرمادي. || On shelf seven there's now the version with the grey bar.
+stmt t5 PHONE: Personalstelle. Herr Eber hatte im März eine Aushilfe im Vorzimmer. || شؤون الموظفين. السيد إيبر كان لديه مساعد مؤقت في مكتب الاستقبال في مارس. || Personnel office. Mr Eber had a temp in his outer office in March.
+stmt t6 YUSUF: Die Schwärzung wurde auf dem Rechner R-412 erstellt. || الحجب أُنشئ على الجهاز R-412. || The redaction was created on computer R-412.
+answer t1=WAHR, t2=LUEGE, t3=LUEGE, t4=WAHR, t5=IRRTUM, t6=WAHR
+why t1: Zeilen eins bis vier sind identisch. || الأسطر من واحد إلى أربعة متطابقة. || Lines one to four are identical.
+why t2: Die Zeile nennt nur ein Grundstück, keine Person. Eber kennt den Text. || السطر يذكر قطعة أرض فقط، لا شخصًا. وإيبر يعرف النص. || The line names only a plot of land, no person. Eber knows the text.
+why t3: Die Stelle ist seit dem 1. Januar unbesetzt – das weiß Eber am besten. || الوظيفة شاغرة منذ 1 يناير – وإيبر يعرف ذلك أكثر من أي أحد. || The post has been vacant since 1 January – Eber knows that better than anyone.
+why t4: Version sieben ersetzt das Original im Regal. || الصيغة السابعة حلّت محل الأصل في الرف. || Version seven replaces the original on the shelf.
+why t5: Die Personalakte zeigt: unbesetzt seit Januar. Eine Aushilfe ist dort nicht verzeichnet – der Anrufer hat sich in der Abteilung geirrt. || ملف الموظفين يُظهر: شاغرة منذ يناير. لا يوجد مساعد مؤقت مسجل – المتصل أخطأ في القسم. || The personnel file shows: vacant since January. No temp is recorded – the caller confused the department.
+why t6: So steht es in den Dateieigenschaften. || هكذا مكتوب في خصائص الملف. || That's what the file properties say.
+
+@cine
+shot sc05b cam=left
+EBER: Frau Kollegin, Sie verwechseln Auslegung mit Fälschung. Ich hoffe, Sie können diesen Unterschied vor einem Ausschuss genauso sicher erklären. || يا زميلتي، أنتِ تخلطين بين التفسير والتزوير. آمل أن تستطيعي شرح هذا الفرق أمام لجنة بنفس هذه الثقة. || Dear colleague, you're confusing interpretation with forgery. I hope you can explain that difference just as confidently before a committee.
+shot sc05c cam=push fx=flicker
+N: Aufgefächerte Seiten, ein Tablet. „Frau Kollegin“ – so hat Eber auch Tessa Brandt genannt, am Telefon, an einem Abend im März. || صفحات مفرودة، جهاز لوحي. "يا زميلتي" – هكذا نادى إيبر تيسا براندت أيضًا، على الهاتف، في إحدى ليالي مارس. || Fanned pages, a tablet. "Dear colleague" – that's what Eber also called Tessa Brandt, on the phone, one evening in March.
+shot sc05d cam=pull fx=pulse
+ME: Er droht mit einem Ausschuss. Gut. Dann bringen wir ihm einen. Aber zuerst die Tür von Raum 4.12. || يهدد بلجنة. حسنًا. سنحضر له واحدة إذن. لكن أولًا باب الغرفة 4.12. || He threatens a committee. Fine. Then we'll bring him one. But first the door of room 4.12.
+
+@choice sc05d
+ask: Was ist nach dem Gespräch mit Eber belegt – und was noch nicht? || ما الثابت بعد الحديث مع إيبر – وما الذي لم يثبت بعد؟ || What is proven after the conversation with Eber – and what isn't yet?
+opt a: Belegt: Eber hat in der Nacht persönlich am Rechner gesessen. Offen: nichts. || ثابت: إيبر جلس شخصيًا أمام الجهاز تلك الليلة. غير ثابت: لا شيء. || Proven: Eber personally sat at the computer that night. Open: nothing.
+opt b: Belegt: Die Schwärzung kam vom Konto „k.eber“ auf R-412, und seine Erklärungen halten nicht. Offen: wer in jener Nacht in Raum 4.12 war. || ثابت: الحجب جاء من حساب "k.eber" على الجهاز R-412، وتفسيراته لا تصمد. غير ثابت: من كان في الغرفة 4.12 تلك الليلة. || Proven: the redaction came from the "k.eber" account on R-412, and his explanations don't hold. Open: who was in room 4.12 that night.
+opt c: Belegt: Die Zeile wurde aus Datenschutzgründen zu Recht geschwärzt. || ثابت: السطر حُجب عن حق لأسباب تتعلق بحماية البيانات. || Proven: the line was rightly redacted for data protection reasons.
+answer b
+why: Konto und Rechner stehen in den Dateieigenschaften, und alle vier Erklärungen Ebers sind widerlegt. Aber ein Konto ist noch kein Mensch: Dass Eber selbst dort war, beweist erst ein Zutrittsprotokoll. Gute Prüfer trennen Belegtes von Vermutetem. || الحساب والجهاز مذكوران في خصائص الملف، وتفسيرات إيبر الأربعة كلها مدحوضة. لكن الحساب ليس إنسانًا بعد: وجود إيبر نفسه هناك يثبته فقط سجل دخول. المدقق الجيد يفصل بين المثبت والمظنون. || Account and computer are in the file properties, and all four of Eber's explanations are disproved. But an account isn't yet a person: that Eber himself was there is only proven by an access log. Good auditors separate what's proven from what's assumed.
+hint: Ein Konto ist noch kein Mensch. || الحساب ليس إنسانًا بعد. || An account isn't yet a person.
+
+@debrief
+reveal: Die sieben Versionen unterscheiden sich in einer einzigen Zeile: der Zeile über das Grundstück am alten Hafen. In der Version, die heute im Regal steht, ist sie geschwärzt – angeblich wegen Datenschutz. Die Schwärzung wurde am 15. März um 02:31 Uhr mit dem Konto „k.eber“ auf dem Rechner in Raum 4.12 erstellt. Ebers Erklärungen – Datenschutz, Assistentin, 2019, beschädigte Seiten – sind alle widerlegt. || الصيغ السبع تختلف في سطر واحد فقط: السطر الخاص بأرض الميناء القديم. وفي الصيغة الموجودة اليوم في الرف هو محجوب – بحجة حماية البيانات. الحجب أُنشئ في 15 مارس الساعة 02:31 بحساب "k.eber" على جهاز الغرفة 4.12. وتفسيرات إيبر – حماية البيانات، المساعدة، 2019، الصفحات التالفة – كلها مدحوضة. || The seven versions differ in a single line: the line about the plot at the old harbour. In the version on the shelf today it's redacted – supposedly for data protection. The redaction was created on 15 March at 2:31 am with the "k.eber" account on the computer in room 4.12. Eber's explanations – data protection, assistant, 2019, damaged pages – are all disproved.
+phrase: Er sagt, er sei zu Hause gewesen. (Konjunktiv I) || يقول إنه كان في البيت. (صيغة النقل) || He says he was at home. (reported speech)
+phrase: Die Zeile unterliege dem Datenschutz. || السطر يخضع (حسب قوله) لحماية البيانات. || The line is (allegedly) subject to data protection.
+phrase: Sie verwechseln Auslegung mit Fälschung. || أنتِ تخلطين بين التفسير والتزوير. || You're confusing interpretation with forgery.
+word: die Schwärzung || الحجب / الطمس || the redaction
+word: der Datenschutz || حماية البيانات || data protection
+word: die Auslegung || التفسير || the interpretation
+word: unbesetzt || شاغر || vacant
+word: die Dateieigenschaften || خصائص الملف || the file properties

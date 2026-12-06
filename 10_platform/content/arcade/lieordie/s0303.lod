@@ -1,0 +1,123 @@
+# S03 Die geliehene Stimme – Stage 3 (A2+): Der Hörsaal
+@meta level=3 n=3 cefr=A2+ title="Der Hörsaal" title_ar="قاعة المحاضرات" title_en="The Lecture Hall" case="Die geliehene Stimme" case_ar="الصوت المستعار" case_en="The Borrowed Voice"
+
+@cine
+shot sc01a cam=push
+N: Mittwoch. Zweiundfünfzig Minuten Vortrag. Yusuf hört sie zum dritten Mal. || الأربعاء. اثنتان وخمسون دقيقة محاضرة. يوسف يسمعها للمرة الثالثة. || Wednesday. Fifty-two minutes of lecture. Yusuf is listening for the third time.
+shot sc01b cam=left
+YUSUF: Ich habe sie. Alle drei Teile. Die Nachricht hat Lukas nie in einem Satz gesagt. || وجدتُها. الأجزاء الثلاثة كلها. لوكاس لم يقل الرسالة أبدًا في جملة واحدة. || I've got them. All three parts. Lukas never said the message in one sentence.
+shot sc01c cam=rise
+N: Auf dem Tablet: eine Linie aus Ton. An zwei Stellen springt sie, wie ein Herz, das stolpert. || على الجهاز اللوحي: خط من الصوت. في موضعين يقفز، مثل قلب يتعثر. || On the tablet: a line of sound. In two places it jumps, like a heart that stumbles.
+shot sc01d cam=pull fx=pulse
+ME: Dann gehen wir dahin, wo er gesprochen hat. || إذن لنذهب إلى حيث تكلّم. || Then let's go where he spoke.
+
+@cine
+shot sc02a cam=orbit
+N: Hörsaal zwei. Leer. Hundertzwanzig Stühle und ein Beamer, der immer noch brummt. || القاعة رقم اثنين. فارغة. مئة وعشرون كرسيًا وجهاز عرض ما زال يطنّ. || Lecture hall two. Empty. A hundred and twenty chairs and a projector that is still humming.
+shot sc02b cam=push
+YUSUF: Hören Sie? Dasselbe Brummen. Ich nehme es noch einmal auf. Zum Vergleich. || هل تسمعين؟ نفس الطنين. سأسجّله مرة أخرى. للمقارنة. || Do you hear it? The same hum. I'll record it once more. For comparison.
+shot sc02c cam=rise
+N: Ein Mikrofon am Pult. Hier hat Lukas gestanden. Hier hat er von Akten gesprochen, die gerettet wurden. || ميكروفون على المنصة. هنا وقف لوكاس. هنا تكلم عن ملفات أُنقذت. || A microphone on the lectern. Lukas stood here. Here he talked about files that were saved.
+shot sc02d cam=left
+YUSUF: Ein Wort hat mich am meisten überrascht. Kommen Sie, ich zeige es Ihnen. || كلمة واحدة فاجأتني أكثر من غيرها. تعالي، سأريكِ إياها. || One word surprised me most. Come, I'll show you.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, woher das Wort „weggeworfen“ kommt? || أي دليل يُظهر من أين جاءت كلمة "رميتُ"؟ || Which evidence shows where the word "weggeworfen" (thrown away) comes from?
+card a sc02c | Vortrag, Minute 12 || المحاضرة، الدقيقة 12 || Lecture, minute 12
+> Viele denken, wir Archivare haben alles weggeworfen. Das stimmt nicht. || كثيرون يظنون أننا، أمناء الأرشيف، رمينا كل شيء. هذا غير صحيح. || Many people think we archivists have thrown everything away. That isn't true.
+card b sc01c | Tonlinie der Nachricht || خط صوت الرسالة || Sound line of the message
+> Zwei Sprünge: bei Sekunde 2 und bei Sekunde 4. || قفزتان: عند الثانية 2 وعند الثانية 4. || Two jumps: at second 2 and at second 4.
+card c sc03c | Vortrag, Minute 41 || المحاضرة، الدقيقة 41 || Lecture, minute 41
+> Ohne Ordnung gilt: Niemand wird sie finden. || بدون ترتيب تكون القاعدة: لن يجدها أحد. || Without order the rule is: nobody will find them.
+answer a
+why: In Minute 12 sagt Lukas „weggeworfen“ – aber in einem Satz, in dem er das Gegenteil meint. Die Tonlinie zeigt nur, dass geschnitten wurde, nicht woher. Minute 41 ist ein anderer Teil. || في الدقيقة 12 يقول لوكاس "رمينا" – لكن في جملة يقصد فيها العكس. خط الصوت يُظهر فقط أنه تم القطع، لا من أين. الدقيقة 41 جزء آخر. || In minute 12 Lukas says "weggeworfen" – but in a sentence where he means the opposite. The sound line only shows that it was cut, not where from. Minute 41 is a different part.
+hint: Wir suchen genau das Wort „weggeworfen“. || نبحث عن كلمة "رميتُ" بالذات. || We're looking for exactly the word "weggeworfen".
+
+@interview YUSUF sc03d sc03a
+ME: Yusuf, erklären Sie es mir, als wäre ich das Gericht. || يوسف، اشرح لي كأنني المحكمة. || Yusuf, explain it to me as if I were the court.
+q teil1: Woher kommt „Ich habe die Akten“? || من أين جاءت "لقد ... الملفات"؟ || Where does "Ich habe die Akten" come from?
+YUSUF: Aus Minute sieben. Dort sagt Lukas: „Ich habe die Akten von 1989 selbst geordnet.“ Der Rest des Satzes ist weg. || من الدقيقة السابعة. هناك يقول لوكاس: "لقد رتّبتُ ملفات 1989 بنفسي." وبقية الجملة محذوفة. || From minute seven. There Lukas says: "I sorted the 1989 files myself." The rest of the sentence is gone.
+note teil1: Teil 1 („Ich habe die Akten“) aus Minute 7: „… von 1989 selbst geordnet.“ || الجزء 1 من الدقيقة 7: "... رتّبتُ ملفات 1989 بنفسي." || Part 1 from minute 7: "... sorted the 1989 files myself."
+q teil3: Und „Niemand wird sie finden“? || و"لن يجدها أحد"؟ || And "Nobody will find them"?
+YUSUF: Minute einundvierzig. Er sagt: Ohne Ordnung findet niemand etwas. Darum braucht eine Stadt ein Archiv. || الدقيقة الحادية والأربعون. يقول: بدون ترتيب لا يجد أحد شيئًا. لهذا تحتاج المدينة إلى أرشيف. || Minute forty-one. He says: without order nobody finds anything. That's why a city needs an archive.
+note teil3: Teil 3 („Niemand wird sie finden“) aus Minute 41: Warum eine Stadt ein Archiv braucht. || الجزء 3 من الدقيقة 41: لماذا تحتاج المدينة إلى أرشيف. || Part 3 from minute 41: why a city needs an archive.
+q schnitt: Woran hört man die Schnitte? || كيف نسمع أماكن القطع؟ || How can you hear the cuts?
+YUSUF: Zwei Dinge. Lukas atmet vor jedem Satz – aber in der Nachricht fehlt der Atem. Und das Brummen springt, weil es aus anderen Minuten kommt. || شيئان. لوكاس يتنفس قبل كل جملة – لكن في الرسالة لا يوجد نفَس. والطنين يقفز، لأنه آتٍ من دقائق مختلفة. || Two things. Lukas breathes before every sentence – but in the message the breath is missing. And the hum jumps because it comes from different minutes.
+note schnitt: Schnitte: kein Atem vor den Teilen, das Brummen springt. || القطع: لا نفَس قبل الأجزاء، والطنين يقفز. || Cuts: no breath before the parts, the hum jumps.
+q kopie: Wer hatte die Aufnahme außer uns? || من كان لديه التسجيل غيرنا؟ || Who had the recording apart from us?
+YUSUF: Die Hochschule sagt: Es gab noch eine Bestellung. Am Freitag. Zwei Tage vor der Nachricht. Den Namen sagen sie nicht am Telefon – sie schicken uns die Papiere. || الكلية تقول: كان هناك طلب آخر. يوم الجمعة. قبل الرسالة بيومين. لا يقولون الاسم بالهاتف – سيرسلون لنا الأوراق. || The college says: there was another order. On Friday. Two days before the message. They won't give the name on the phone – they'll send us the papers.
+note kopie: Andere Bestellung der Aufnahme: Freitag, zwei Tage vor der Nachricht. Papiere kommen. || طلب آخر للتسجيل: الجمعة، قبل الرسالة بيومين. الأوراق قادمة. || Another order of the recording: Friday, two days before the message. Papers are coming.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Hier. Hören Sie mit. Zuerst der echte Satz, dann die Nachricht. || هنا. استمعي معي. أولًا الجملة الحقيقية، ثم الرسالة. || Here. Listen with me. First the real sentence, then the message.
+shot sc03c cam=push fx=pulse
+N: Kopfhörer, Rekorder, ein leeres Blatt. Aus drei ehrlichen Sätzen ist eine Lüge geworden. || سماعات، مسجّل، ورقة فارغة. من ثلاث جمل صادقة صُنعت كذبة. || Headphones, a recorder, a blank sheet. Three honest sentences have become a lie.
+
+@compare sc04c
+ask: Welcher Teil der Nachricht kommt aus einem Satz, in dem Lukas das Gegenteil sagt? || أي جزء من الرسالة جاء من جملة يقول فيها لوكاس العكس؟ || Which part of the message comes from a sentence in which Lukas says the opposite?
+doc A | Die Nachricht (6 Sekunden) || الرسالة (6 ثوانٍ) || The message (6 seconds)
+> [p1] „Ich habe die Akten“ || "لقد ... الملفات" || "Ich habe die Akten"
+> [p2] „weggeworfen.“ || "رميتُ." || "weggeworfen" (thrown away)
+> [p3] „Niemand wird sie finden.“ || "لن يجدها أحد." || "Nobody will find them."
+doc B | Vortrag „Was ein Archiv rettet“ || محاضرة "ما الذي ينقذه الأرشيف" || Lecture "What an archive saves"
+> Minute 7: Ich habe die Akten von 1989 selbst geordnet. || الدقيقة 7: رتّبتُ ملفات 1989 بنفسي. || Minute 7: I sorted the 1989 files myself.
+> Minute 12: Viele denken, wir haben alles weggeworfen. Das stimmt nicht. || الدقيقة 12: كثيرون يظنون أننا رمينا كل شيء. هذا غير صحيح. || Minute 12: Many think we threw everything away. That isn't true.
+> Minute 41: Ohne Ordnung gilt: Niemand wird sie finden. || الدقيقة 41: بدون ترتيب: لن يجدها أحد. || Minute 41: Without order: nobody will find them.
+answer p2
+why: „Weggeworfen“ kommt aus Minute 12 – direkt danach sagt Lukas: „Das stimmt nicht.“ Genau dieser Satz wurde weggeschnitten. || "رمينا" جاءت من الدقيقة 12 – وبعدها مباشرة يقول لوكاس: "هذا غير صحيح." هذه الجملة بالذات هي التي قُطعت. || "Weggeworfen" comes from minute 12 – right after it Lukas says: "That isn't true." Exactly that sentence was cut out.
+hint: Lies, was in Minute 12 nach dem Wort kommt. || اقرأ ما يأتي بعد الكلمة في الدقيقة 12. || Read what comes after the word in minute 12.
+
+@cine
+shot sc04a cam=orbit
+ME: Sieben, zwölf, einundvierzig. Wer das gebaut hat, hat sich den ganzen Vortrag angehört. || سبعة، اثنا عشر، واحد وأربعون. من صنع هذا استمع إلى المحاضرة كلها. || Seven, twelve, forty-one. Whoever built this listened to the whole lecture.
+shot sc04b cam=push
+N: Mara zeigt auf die Wand. Ein Foto fehlt noch: der Mann im dunkelblauen Anzug. || مارا تشير إلى الحائط. صورة ما زالت ناقصة: الرجل ذو البدلة الزرقاء الداكنة. || Mara points at the wall. One photo is still missing: the man in the dark-blue suit.
+shot sc04c cam=rise
+YUSUF: Er ist nach zehn Minuten gegangen. Er brauchte den Vortrag nicht. Er hatte ja die Kopie. || خرج بعد عشر دقائق. لم يكن يحتاج المحاضرة. فقد كانت معه النسخة. || He left after ten minutes. He didn't need the lecture. He had the copy, after all.
+shot sc04d cam=left
+ME: Oder er wollte nur sehen, dass das Mikrofon an ist. || أو أراد فقط أن يتأكد أن الميكروفون يعمل. || Or he only wanted to see that the microphone was on.
+
+@rhythm sc05a sec=11 bpm=110
+stmt t1 YUSUF: „Ich habe die Akten“ kommt aus Minute sieben. || "لقد ... الملفات" جاءت من الدقيقة السابعة. || "Ich habe die Akten" comes from minute seven.
+stmt t2 NINA: Lukas hat den Satz an einem Stück gesagt. || لوكاس قال الجملة دفعة واحدة. || Lukas said the sentence in one piece.
+stmt t3 YUSUF: In der Nachricht fehlt der Atem vor den Teilen. || في الرسالة لا يوجد نفَس قبل الأجزاء. || In the message the breath before the parts is missing.
+stmt t4 MEMO: Ich habe die Akten weggeworfen. || لقد رميتُ الملفات. || I threw the files away.
+stmt t5 LUKAS: Nach „weggeworfen“ habe ich gesagt: „Das stimmt nicht.“ || بعد "رمينا" قلتُ: "هذا غير صحيح." || After "weggeworfen" I said: "That isn't true."
+stmt t6 YUSUF: Die Hochschule hat die Aufnahme nur uns geschickt. || الكلية أرسلت التسجيل لنا فقط. || The college only sent the recording to us.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=WAHR, t6=IRRTUM
+why t1: Das hat Yusuf im Vortrag gefunden. || هذا ما وجده يوسف في المحاضرة. || Yusuf found that in the lecture.
+why t2: Nina glaubt immer noch an einen Satz. Aber es sind drei Teile aus drei Minuten. || نينا ما زالت تصدّق أنها جملة واحدة. لكنها ثلاثة أجزاء من ثلاث دقائق. || Nina still believes it's one sentence. But it's three parts from three minutes.
+why t3: Das hat Yusuf erklärt. || هذا ما شرحه يوسف. || Yusuf explained that.
+why t4: Drei Teile, zusammengeschnitten, damit sie das Gegenteil sagen. Das ist eine bewusste Lüge. || ثلاثة أجزاء، رُكّبت معًا حتى تقول العكس. هذه كذبة متعمدة. || Three parts, cut together so they say the opposite. That's a deliberate lie.
+why t5: Minute 12: „Das stimmt nicht.“ || الدقيقة 12: "هذا غير صحيح." || Minute 12: "That isn't true."
+why t6: Es gab eine zweite Bestellung am Freitag. Wer das sagt, weiß es noch nicht. || كان هناك طلب ثانٍ يوم الجمعة. من يقول هذا لا يعرف بعد. || There was a second order on Friday. Whoever says this doesn't know yet.
+
+@cine
+shot sc05b cam=left
+ME: Hier ist der ganze Satz. Wir veröffentlichen ihn neben der Nachricht. Dann hört jeder den Unterschied. || ها هي الجملة كاملة. سننشرها بجانب الرسالة. وسيسمع الجميع الفرق. || Here is the whole sentence. We'll publish it next to the message. Then everyone will hear the difference.
+shot sc05c cam=push fx=flicker
+N: Ein Blatt, ein Rekorder, ein Telefon. Das Telefon klingelt: Die Papiere der Hochschule sind da. || ورقة، ومسجّل، وهاتف. الهاتف يرن: أوراق الكلية وصلت. || A sheet, a recorder, a phone. The phone rings: the college's papers have arrived.
+shot sc05d cam=pull fx=pulse
+ME: Morgen lesen wir, wer am Freitag bestellt hat. || غدًا سنقرأ من طلب يوم الجمعة. || Tomorrow we'll read who ordered on Friday.
+
+@choice sc05d
+ask: Was ist die Nachricht? || ما حقيقة الرسالة؟ || What is the message?
+opt a: Ein Geständnis, das Lukas im Vortrag gemacht hat. || اعتراف قاله لوكاس في المحاضرة. || A confession Lukas made in the lecture.
+opt b: Ein Irrtum: Die Hochschule hat die Datei falsch gespeichert. || خطأ: الكلية حفظت الملف بشكل خاطئ. || A mistake: the college saved the file wrongly.
+opt c: Eine Lüge: drei echte Teile aus drei Minuten, so geschnitten, dass sie das Gegenteil sagen. || كذبة: ثلاثة أجزاء حقيقية من ثلاث دقائق، قُطعت بحيث تقول العكس. || A lie: three real parts from three minutes, cut so they say the opposite.
+answer c
+why: Minute 7, 12 und 41, zwei Schnitte, kein Atem, springendes Brummen. Und der wichtigste Satz – „Das stimmt nicht“ – wurde entfernt. Das ist Absicht. || الدقائق 7 و12 و41، قطعان، لا نفَس، وطنين يقفز. والجملة الأهم – "هذا غير صحيح" – حُذفت. هذا متعمد. || Minutes 7, 12 and 41, two cuts, no breath, jumping hum. And the most important sentence – "That isn't true" – was removed. That's on purpose.
+hint: Kann ein Fehler drei Minuten auswählen? || هل يمكن لخطأ أن يختار ثلاث دقائق؟ || Can a mistake choose three minutes?
+
+@debrief
+reveal: Die Nachricht ist aus drei echten Stellen gebaut: Minute 7, 12 und 41. Wer sie geschnitten hat, hat den Satz „Das stimmt nicht“ entfernt. Die Hochschule hatte am Freitag eine zweite Bestellung – zwei Tage vor der Nachricht. || الرسالة مبنية من ثلاثة مواضع حقيقية: الدقائق 7 و12 و41. من قطّعها حذف جملة "هذا غير صحيح". الكلية تلقّت طلبًا ثانيًا يوم الجمعة – قبل الرسالة بيومين. || The message is built from three real places: minutes 7, 12 and 41. Whoever cut it removed the sentence "That isn't true". The college had a second order on Friday – two days before the message.
+phrase: Erklären Sie es mir, als wäre ich das Gericht. || اشرح لي كأنني المحكمة. || Explain it to me as if I were the court.
+phrase: Das stimmt nicht. || هذا غير صحيح. || That isn't true.
+phrase: Dann hört jeder den Unterschied. || وسيسمع الجميع الفرق. || Then everyone will hear the difference.
+word: der Atem || النفَس || the breath
+word: schneiden || يقطع / يقصّ || to cut
+word: das Pult || المنصة || the lectern
+word: die Bestellung || الطلب (الأوردر) || the order
+word: das Gegenteil || العكس || the opposite

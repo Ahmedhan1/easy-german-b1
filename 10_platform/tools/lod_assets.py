@@ -12,7 +12,7 @@ rx = re.compile(r"^S(\d\d)-(\d\d)-SC(\d\d)-([A-D])_[A-Z_]+\.webp$")
 files = sorted(f for f in os.listdir(SRC) if rx.match(f) and f.startswith(ONLY))
 t0 = time.time()
 for i, f in enumerate(files):
-    s, e, sc, x = rx.match(f).groups(); d = os.path.join(OUT, f"s{s}-{e}"); os.makedirs(d, exist_ok=True)
+    s, e, sc, x = rx.match(f).groups(); d = os.path.join(OUT, f"s{s}{e}"); os.makedirs(d, exist_ok=True)
     img, dep = os.path.join(d, f"sc{sc}{x.lower()}.webp"), os.path.join(d, f"sc{sc}{x.lower()}_d.webp")
     if os.path.exists(img) and os.path.exists(dep): continue
     im = Image.open(os.path.join(SRC, f)).convert("RGB")

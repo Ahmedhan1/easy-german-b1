@@ -1,0 +1,119 @@
+# S03 Die geliehene Stimme – Stage 2 (A2+): Drei Aufnahmen
+@meta level=3 n=2 cefr=A2+ title="Drei Aufnahmen" title_ar="ثلاثة تسجيلات" title_en="Three Recordings" case="Die geliehene Stimme" case_ar="الصوت المستعار" case_en="The Borrowed Voice"
+
+@cine
+shot sc01a cam=push
+N: Dienstag. Drei Rekorder auf dem Tisch. Drei Mal dieselbe Stimme. Aber nur ein Raum ist der richtige. || الثلاثاء. ثلاثة مسجّلات على الطاولة. نفس الصوت ثلاث مرات. لكن غرفة واحدة فقط هي الصحيحة. || Tuesday. Three recorders on the table. The same voice three times. But only one room is the right one.
+shot sc01b cam=left
+YUSUF: Erstens: die Nachricht von der Zeitung. Zweitens: eine Nachricht, die Lukas mir gestern am Telefon geschickt hat. Drittens: Lukas, heute Morgen, hier im Labor. || أولًا: الرسالة من الجريدة. ثانيًا: رسالة أرسلها لي لوكاس أمس بالهاتف. ثالثًا: لوكاس، صباح اليوم، هنا في المعمل. || First: the message from the paper. Second: a message Lukas sent me by phone yesterday. Third: Lukas, this morning, here in the lab.
+shot sc01c cam=rise
+YUSUF: Und die vierte ist gerade gekommen: die Aufnahme vom Vortrag. Zweiundfünfzig Minuten. || والرابعة وصلت للتو: تسجيل المحاضرة. اثنتان وخمسون دقيقة. || And the fourth has just arrived: the recording of the lecture. Fifty-two minutes.
+shot sc01d cam=pull fx=pulse
+ME: Dann hören wir nicht auf die Stimme. Wir hören auf den Raum. || إذن لن نستمع إلى الصوت. سنستمع إلى الغرفة. || Then we don't listen to the voice. We listen to the room.
+
+@cine
+shot sc02a cam=orbit
+N: Hinter der Tür des Labors liegt ein leerer Hörsaal. Yusuf hat ihn zum Vergleich gemessen. || خلف باب المعمل قاعة محاضرات فارغة. يوسف قاسها للمقارنة. || Behind the lab door lies an empty lecture hall. Yusuf measured it for comparison.
+shot sc02b cam=push
+YUSUF: Ein großer Saal hat lange Hall. Aber jeder Saal hat auch sein eigenes Brummen. Ein Lüfter, ein Beamer, eine Heizung. || القاعة الكبيرة صداها طويل. لكن كل قاعة لها أيضًا طنينها الخاص. مروحة، جهاز عرض، تدفئة. || A big hall has long reverb. But every hall also has its own hum. A fan, a projector, a heater.
+shot sc02d cam=left
+ME: Das ist wie ein Fingerabdruck. Nur zum Hören. || هذا مثل بصمة الإصبع. لكن للسمع. || That's like a fingerprint. Only for the ears.
+
+@inspect sc02a
+ask: Welche Aufnahme hat denselben Raum wie die Nachricht? || أي تسجيل له نفس الغرفة مثل الرسالة؟ || Which recording has the same room as the message?
+card a sc01c | Telefonnachricht von Lukas || رسالة لوكاس الهاتفية || Lukas's phone message
+> Hall: 0,3 Sekunden. Telefonklang. Kein Brummen. || الصدى: 0.3 ثانية. صوت هاتف. لا طنين. || Reverb: 0.3 seconds. Phone sound. No hum.
+card b sc02c | Vortrag, Hörsaal 2 || المحاضرة، القاعة 2 || Lecture, hall 2
+> Hall: 1,8 Sekunden. Brummen: 120 Hertz (Beamer). || الصدى: 1.8 ثانية. طنين: 120 هرتز (جهاز العرض). || Reverb: 1.8 seconds. Hum: 120 hertz (projector).
+card c sc05c | Labor, heute Morgen || المعمل، صباح اليوم || Lab, this morning
+> Hall: 0,1 Sekunden. Ganz trocken. || الصدى: 0.1 ثانية. جاف تمامًا. || Reverb: 0.1 seconds. Completely dry.
+answer b
+why: Die Nachricht hat 1,8 Sekunden Hall und 120 Hertz Brummen. Genau das hat nur der Vortrag in Hörsaal 2. || الرسالة فيها 1.8 ثانية صدى و120 هرتز طنين. هذا بالضبط موجود فقط في محاضرة القاعة 2. || The message has 1.8 seconds of reverb and a 120 hertz hum. Only the lecture in hall 2 has exactly that.
+hint: Zwei Zahlen müssen passen: der Hall und das Brummen. || رقمان يجب أن يتطابقا: الصدى والطنين. || Two numbers have to match: the reverb and the hum.
+
+@interview LUKAS sc03d sc03a
+ME: Herr Kern, erzählen Sie uns vom Donnerstag. || سيد كيرن، احكِ لنا عن يوم الخميس. || Mr Kern, tell us about Thursday.
+q gesagt: Haben Sie im Vortrag über weggeworfene Akten gesprochen? || هل تكلمت في المحاضرة عن ملفات مرمية؟ || Did you talk about thrown-away files in the lecture?
+LUKAS: Ja, aber anders. Ich habe gesagt, was die Leute über Archivare denken. Dass wir alles wegwerfen. Das stimmt nicht. || نعم، لكن بشكل مختلف. قلتُ ما يظنه الناس عن أمناء الأرشيف. أننا نرمي كل شيء. وهذا غير صحيح. || Yes, but differently. I said what people think about archivists. That we throw everything away. That isn't true.
+note gesagt: Im Vortrag: Lukas hat über das Gerücht gesprochen, dass Archivare Akten wegwerfen. || في المحاضرة: تكلم لوكاس عن الإشاعة بأن أمناء الأرشيف يرمون الملفات. || In the lecture: Lukas talked about the rumour that archivists throw files away.
+q beamer: War im Saal etwas laut? || هل كان هناك شيء مزعج في القاعة؟ || Was anything loud in the hall?
+LUKAS: Der Beamer. Er hat die ganze Zeit gebrummt. Ich habe mich am Anfang sogar entschuldigt. || جهاز العرض. ظل يطنّ طوال الوقت. حتى إني اعتذرتُ في البداية. || The projector. It hummed the whole time. I even apologised at the start.
+note beamer: Der Beamer in Hörsaal 2 hat die ganze Zeit gebrummt. || جهاز العرض في القاعة 2 ظل يطنّ طوال الوقت. || The projector in hall 2 hummed the whole time.
+q publikum: Ist Ihnen jemand im Publikum aufgefallen? || هل لفت انتباهك أحد من الجمهور؟ || Did anyone in the audience catch your eye?
+LUKAS: Ein Mann in einem dunkelblauen Anzug, ganz hinten. Graue Schläfen. Er ist nach zehn Minuten gegangen. || رجل في بدلة زرقاء داكنة، في الخلف تمامًا. صدغان رماديان. خرج بعد عشر دقائق. || A man in a dark-blue suit, right at the back. Grey temples. He left after ten minutes.
+note publikum: Mann im dunkelblauen Anzug, graue Schläfen, ganz hinten; nach 10 Minuten gegangen. || رجل في بدلة زرقاء داكنة، صدغان رماديان، في الخلف؛ خرج بعد 10 دقائق. || Man in a dark-blue suit, grey temples, at the back; left after 10 minutes.
+q regal: Wer weiß, wo die Akten von 1989 liegen? || من يعرف أين توجد ملفات 1989؟ || Who knows where the 1989 files are?
+LUKAS: Ich. Mein Team. Und jeder, der sie bestellt hat. Letzten Monat hat die Stabsstelle Dokumente und Förderung danach gefragt. || أنا. فريقي. وكل من طلبها. الشهر الماضي سألت عنها وحدة الوثائق والتمويل. || Me. My team. And anyone who ordered them. Last month the Office for Records and Grants asked about them.
+note regal: Letzten Monat: Die Stabsstelle Dokumente und Förderung hat nach den Akten von 1989 gefragt. || الشهر الماضي: وحدة الوثائق والتمويل سألت عن ملفات 1989. || Last month: the Office for Records and Grants asked about the 1989 files.
+need 3
+
+@cine
+shot sc03b cam=left
+NINA: Ich habe die E-Mail noch. Absender: wahrheit-lindenhafen. Kein Name. Ich habe gedacht, das ist ein mutiger Mensch. || ما زال عندي البريد الإلكتروني. المرسل: wahrheit-lindenhafen. بلا اسم. ظننتُ أنه شخص شجاع. || I still have the e-mail. Sender: wahrheit-lindenhafen. No name. I thought it was a brave person.
+shot sc03c cam=push fx=pulse
+YUSUF: Ich höre noch etwas: zwei kleine Klicks. Bei Sekunde zwei und bei Sekunde vier. So klingt ein Schnitt. || أسمع شيئًا آخر: نقرتان صغيرتان. عند الثانية الثانية وعند الثانية الرابعة. هكذا يبدو القطع. || I hear something else: two small clicks. At second two and at second four. That's what a cut sounds like.
+
+@match sc04c
+ask: Verbinde jede Aufnahme mit dem, was Yusuf gefunden hat. || صِل كل تسجيل بما وجده يوسف. || Connect each recording with what Yusuf found.
+left nachricht: Die Nachricht (6 Sekunden) || الرسالة (6 ثوانٍ) || The message (6 seconds)
+left vortrag: Der Vortrag (52 Minuten) || المحاضرة (52 دقيقة) || The lecture (52 minutes)
+left telefon: Lukas' Telefonnachricht || رسالة لوكاس الهاتفية || Lukas's phone message
+left labor: Lukas im Labor || لوكاس في المعمل || Lukas in the lab
+right x: Wenig Hall, Telefonklang || صدى قليل، صوت هاتف || Little reverb, phone sound
+right y: Fast kein Hall, ganz trocken || تقريبًا بلا صدى، جاف تمامًا || Almost no reverb, completely dry
+right z: Hörsaal-Klang, Beamer-Brummen, ohne Pause || صوت قاعة، طنين جهاز العرض، بلا توقف || Lecture-hall sound, projector hum, no breaks
+right w: Hörsaal-Klang, Beamer-Brummen – und zwei Klicks || صوت قاعة، طنين جهاز العرض – ونقرتان || Lecture-hall sound, projector hum – and two clicks
+answer nachricht=w,vortrag=z,telefon=x,labor=y
+why: Nachricht und Vortrag haben denselben Raum. Aber nur die Nachricht hat Schnitte. Telefon und Labor haben fast keinen Hall. || الرسالة والمحاضرة لهما نفس الغرفة. لكن الرسالة وحدها فيها قطع. الهاتف والمعمل تقريبًا بلا صدى. || The message and the lecture have the same room. But only the message has cuts. The phone and the lab have almost no reverb.
+hint: Zwei Aufnahmen klingen gleich. Was hat nur eine davon? || تسجيلان يبدوان متشابهين. ما الذي يوجد في واحد منهما فقط؟ || Two recordings sound the same. What does only one of them have?
+
+@cine
+shot sc04a cam=orbit
+ME: Ein Mann im dunkelblauen Anzug. Graue Schläfen. Geht nach zehn Minuten. Warum kommt man überhaupt? || رجل في بدلة زرقاء داكنة. صدغان رماديان. يخرج بعد عشر دقائق. لماذا يأتي أصلًا؟ || A man in a dark-blue suit. Grey temples. Leaves after ten minutes. Why come at all?
+shot sc04b cam=push
+N: Mara zeigt auf die Wand. Viele Gesichter. Keines mit grauen Schläfen. Noch nicht. || مارا تشير إلى الحائط. وجوه كثيرة. لا أحد منها بصدغين رماديين. ليس بعد. || Mara points at the wall. Many faces. None with grey temples. Not yet.
+shot sc04d cam=left
+YUSUF: Vielleicht wollte er nicht den Vortrag hören. Vielleicht wollte er nur sehen, ob aufgenommen wird. || ربما لم يرد أن يسمع المحاضرة. ربما أراد فقط أن يرى إن كانت تُسجَّل. || Maybe he didn't want to hear the lecture. Maybe he only wanted to see whether it was being recorded.
+
+@rhythm sc05a sec=12 bpm=108
+stmt t1 YUSUF: Die Nachricht und der Vortrag haben dasselbe Brummen. || الرسالة والمحاضرة فيهما نفس الطنين. || The message and the lecture have the same hum.
+stmt t2 LUKAS: Im Vortrag habe ich über ein Gerücht gesprochen. || في المحاضرة تكلمتُ عن إشاعة. || In the lecture I talked about a rumour.
+stmt t3 NINA: Der Absender hat seinen Namen genannt. || المرسل ذكر اسمه. || The sender gave his name.
+stmt t4 YUSUF: Lukas' Telefonnachricht hat 1,8 Sekunden Hall. || رسالة لوكاس الهاتفية فيها 1.8 ثانية صدى. || Lukas's phone message has 1.8 seconds of reverb.
+stmt t5 PHONE: Hochschule hier. Wir haben den Vortrag nicht aufgenommen, der Beamer war kaputt. || هنا الكلية. لم نسجّل المحاضرة، جهاز العرض كان معطلًا. || College here. We didn't record the lecture, the projector was broken.
+stmt t6 YUSUF: In der Nachricht hört man zwei Schnitte. || في الرسالة يُسمع قطعان. || In the message you can hear two cuts.
+answer t1=WAHR, t2=WAHR, t3=LUEGE, t4=IRRTUM, t5=LUEGE, t6=WAHR
+why t1: 120 Hertz in beiden Aufnahmen. || 120 هرتز في التسجيلين. || 120 hertz in both recordings.
+why t2: Das hat Lukas erklärt: über das Gerücht, dass Archivare Akten wegwerfen. || هذا ما شرحه لوكاس: عن إشاعة أن أمناء الأرشيف يرمون الملفات. || Lukas explained that: about the rumour that archivists throw files away.
+why t3: Nina hat die E-Mail gesehen: kein Name. Wer das sagt, weiß es besser. || نينا رأت البريد: بلا اسم. من يقول ذلك يعرف الحقيقة. || Nina saw the e-mail: no name. Whoever says this knows better.
+why t4: Die Telefonnachricht hat nur 0,3 Sekunden. Hier hat jemand die Zahlen verwechselt. || رسالة الهاتف فيها 0.3 ثانية فقط. هنا شخص خلط الأرقام. || The phone message only has 0.3 seconds. Someone has mixed up the numbers here.
+why t5: Die Aufnahme liegt auf unserem Tisch – 52 Minuten mit Beamer-Brummen. Der Anrufer lügt bewusst. || التسجيل على طاولتنا – 52 دقيقة بطنين جهاز العرض. المتصل يكذب عن قصد. || The recording is on our table – 52 minutes with projector hum. The caller is lying on purpose.
+why t6: Zwei Klicks bei Sekunde zwei und vier. || نقرتان عند الثانية الثانية والرابعة. || Two clicks at seconds two and four.
+
+@cine
+shot sc05b cam=left
+YUSUF: Wer hat gerade angerufen? Die Nummer gehört nicht zur Hochschule. || من اتصل للتو؟ الرقم ليس تابعًا للكلية. || Who just called? The number doesn't belong to the college.
+shot sc05c cam=push fx=flicker
+N: Drei Rekorder in einer Reihe. Und irgendwo in zweiundfünfzig Minuten liegen sechs Sekunden. || ثلاثة مسجّلات في صف. وفي مكان ما داخل اثنتين وخمسين دقيقة توجد ست ثوانٍ. || Three recorders in a row. And somewhere in fifty-two minutes lie six seconds.
+shot sc05d cam=pull fx=pulse
+ME: Jemand will nicht, dass wir den Vortrag hören. Also hören wir ihn ganz. || شخص ما لا يريدنا أن نسمع المحاضرة. إذن سنسمعها كاملة. || Someone doesn't want us to hear the lecture. So we'll hear all of it.
+
+@choice sc05d
+ask: Woher kommt der Klang der Nachricht? || من أين جاء صوت الرسالة؟ || Where does the sound of the message come from?
+opt a: Aus Lukas' Küche. Er hat am Telefon gesprochen. || من مطبخ لوكاس. كان يتكلم في الهاتف. || From Lukas's kitchen. He was speaking on the phone.
+opt b: Aus dem Vortrag in Hörsaal 2 – und jemand hat ihn geschnitten. || من محاضرة القاعة 2 – وشخص ما قطّعها. || From the lecture in hall 2 – and someone cut it.
+opt c: Aus dem Tonlabor. Yusuf hat einen Fehler gemacht. || من معمل الصوت. يوسف أخطأ. || From the sound lab. Yusuf made a mistake.
+answer b
+why: Gleicher Hall, gleiches Brummen wie der Vortrag – und zwei Schnitte. Die Nachricht ist aus dem Vortrag gebaut. || نفس الصدى، ونفس الطنين مثل المحاضرة – وقطعان. الرسالة مبنية من المحاضرة. || Same reverb, same hum as the lecture – and two cuts. The message is built from the lecture.
+hint: Was hat die Nachricht, was der Vortrag nicht hat? || ما الذي في الرسالة وليس في المحاضرة؟ || What does the message have that the lecture doesn't?
+
+@debrief
+reveal: Die Nachricht hat denselben Raum wie der Vortrag: Hörsaal 2, Beamer-Brummen, 1,8 Sekunden Hall. Dazu zwei Schnitte. Jemand hat Lukas' Worte aus dem Vortrag geschnitten. Und ein falscher Anruf wollte uns sagen, dass es keine Aufnahme gibt. || الرسالة لها نفس غرفة المحاضرة: القاعة 2، طنين جهاز العرض، 1.8 ثانية صدى. بالإضافة إلى قطعين. شخص ما قصّ كلمات لوكاس من المحاضرة. ومكالمة مزيّفة أرادت أن تقول لنا إنه لا يوجد تسجيل. || The message has the same room as the lecture: hall 2, projector hum, 1.8 seconds of reverb. Plus two cuts. Someone cut Lukas's words out of the lecture. And a fake call wanted to tell us there was no recording.
+phrase: Wir hören auf den Raum. || سنستمع إلى الغرفة. || We listen to the room.
+phrase: Ist Ihnen jemand aufgefallen? || هل لفت انتباهك أحد؟ || Did anyone catch your eye?
+phrase: So klingt ein Schnitt. || هكذا يبدو القطع. || That's what a cut sounds like.
+word: die Aufnahme || التسجيل || the recording
+word: der Hörsaal || قاعة المحاضرات || the lecture hall
+word: das Brummen || الطنين || the hum
+word: der Schnitt || القطع (في التسجيل) || the cut
+word: das Gerücht || الإشاعة || the rumour

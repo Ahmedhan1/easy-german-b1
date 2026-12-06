@@ -1,0 +1,121 @@
+# S05 Der Zeugenraum – Stage 5 (B1+): Das Lager
+@meta level=5 n=5 cefr=B1+ title="Das Lager" title_ar="المخزن" title_en="The Warehouse" case="Der Zeugenraum" case_ar="غرفة الشهود" case_en="The Witness Room"
+
+@cine
+shot sc01a cam=push
+N: Freitag. Auf dem großen Bildschirm: eine Rechnung, die Tessa jeden Monat abgezeichnet hat, ohne zu ahnen, was sie bedeutet. || الجمعة. على الشاشة الكبيرة: فاتورة كانت تيسا توقّع عليها كل شهر، دون أن تدرك ما تعنيه. || Friday. On the big screen: an invoice Tessa initialled every month without suspecting what it meant.
+shot sc01b cam=left
+TESSA: „Miete Lager Ost, Halle 3.“ Achthundert Euro im Monat. Bezahlt von der Stabsstelle. Mieter: Signaltechnik Nord. || "إيجار مخزن الشرق، الهنجر 3." ثمانمئة يورو في الشهر. تدفعها الوحدة. المستأجر: سيغنالتيشنيك نورد. || "Rent Warehouse East, Hall 3." Eight hundred euros a month. Paid by the Office. Tenant: Signaltechnik Nord.
+shot sc01c cam=rise
+N: Blätter, ein Rekorder, Kopfhörer, eine Klammer. Alles, was eine Zeugin braucht, um ein zweites Mal zu sprechen. || أوراق، مسجّل، سماعات، مشبك. كل ما تحتاجه شاهدة لتتكلم مرة ثانية. || Sheets, a recorder, headphones, a clip. Everything a witness needs to speak a second time.
+shot sc01d cam=pull fx=pulse
+NORA: Die Stadt bezahlt die Halle. Dann darf die Prüfstelle sie öffnen. Heute noch. || المدينة تدفع إيجار الهنجر. إذن يحق لمكتب المراجعة أن يفتحه. اليوم. || The city pays for the hall. So the review office may open it. Today.
+
+@cine
+shot sc02a cam=orbit fx=dust
+N: Lager Ost, Halle 3. Kartons bis unter die Decke, ein gelbes Absperrband, dahinter leere Stühle. Als hätte hier jemand eine Sitzung erwartet. || مخزن الشرق، الهنجر 3. كراتين حتى السقف، شريط عزل أصفر، وخلفه كراسٍ فارغة. كأن أحدًا كان ينتظر اجتماعًا هنا. || Warehouse East, Hall 3. Cartons up to the ceiling, a yellow barrier tape, empty chairs behind it. As if someone had been expecting a meeting here.
+shot sc02b cam=push fx=dust
+TESSA: Dort. Die Kartons mit dem roten Klebeband. Genau so sahen sie im Keller aus. || هناك. الكراتين ذات الشريط الأحمر. هكذا بالضبط كانت تبدو في القبو. || There. The cartons with the red tape. That's exactly how they looked in the basement.
+shot sc02c cam=rise fx=dust
+N: Ein Karton, darauf ein Blatt: „Ratsbeschluss 1989 – Kopie 4“. Daneben sechs weitere. || كرتونة، وعليها ورقة: "قرار المجلس 1989 – النسخة 4". وبجانبها ستة أخرى. || A carton, a sheet on top: "Council decision 1989 – copy 4". Six more beside it.
+shot sc02d cam=left fx=dust
+ME: Sieben Kisten. Gezählt von der Frau, die sie schon einmal zählen musste. || سبعة صناديق. عدّتها المرأة التي اضطرت لعدّها من قبل. || Seven boxes. Counted by the woman who already had to count them once.
+
+@inspect sc02a
+ask: Welcher Beleg gibt der Prüfstelle das Recht, Halle 3 zu öffnen? || أي دليل يعطي مكتب المراجعة الحق في فتح الهنجر 3؟ || Which evidence gives the review office the right to open Hall 3?
+card a sc02c | Karton in Halle 3 || كرتونة في الهنجر 3 || Carton in Hall 3
+> „Ratsbeschluss 1989 – Kopie 4“, rotes Klebeband. || "قرار المجلس 1989 – النسخة 4"، شريط أحمر. || "Council decision 1989 – copy 4", red tape.
+card b sc01c | Mietrechnung Lager Ost || فاتورة إيجار مخزن الشرق || Warehouse East rent invoice
+> Halle 3, 800 € monatlich, bezahlt aus dem Haushalt der Stabsstelle. Mieter: Signaltechnik Nord. || الهنجر 3، 800 € شهريًا، تُدفع من ميزانية الوحدة. المستأجر: سيغنالتيشنيك نورد. || Hall 3, €800 a month, paid from the Office's budget. Tenant: Signaltechnik Nord.
+card c sc02d | Tessas Aussage || إفادة تيسا || Tessa's statement
+> Die Kartons sahen genau so aus wie im Keller. || الكراتين كانت تبدو هكذا بالضبط في القبو. || The cartons looked exactly like in the basement.
+answer b
+why: Die Prüfstelle darf alles prüfen, was mit städtischem Geld bezahlt wird. Die Rechnung zeigt: Die Stadt bezahlt die Halle. Der Karton und Tessas Aussage sind wichtig – aber erst, wenn die Tür offen ist. || مكتب المراجعة يحق له فحص كل ما يُدفع بمال المدينة. والفاتورة تُظهر: المدينة تدفع إيجار الهنجر. الكرتونة وإفادة تيسا مهمّتان – لكن فقط بعد أن يُفتح الباب. || The review office may examine everything paid for with city money. The invoice shows: the city pays for the hall. The carton and Tessa's statement matter – but only once the door is open.
+hint: Wer bezahlt, darf geprüft werden. || ما يُدفع (من مال المدينة) يجوز فحصه. || What's paid for (with city money) may be examined.
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, dies ist Ihre förmliche Aussage. Sie wird aufgenommen und Ihnen vorgelesen. || سيدة براندت، هذه إفادتك الرسمية. ستُسجَّل وتُقرأ عليكِ. || Ms Brandt, this is your formal statement. It will be recorded and read back to you.
+q bestaetigen: Bestätigen Sie Ihre Aussage vom 18. März? || هل تؤكدين إفادتك بتاريخ 18 مارس؟ || Do you confirm your statement of 18 March?
+TESSA: Ja. In allen Punkten. Mit einer Korrektur: Ich bin nicht wegen eines Ladekabels ins Rathaus gekommen. Herr Eber hatte mich angerufen. || نعم. في كل النقاط. مع تصحيح واحد: لم آتِ إلى البلدية من أجل شاحن. السيد إيبر كان قد اتصل بي. || Yes. On every point. With one correction: I didn't come to the town hall because of a charger. Mr Eber had called me.
+note bestaetigen: Tessa bestätigt den 18. März in allen Punkten; Korrektur: Eber hatte sie angerufen. || تيسا تؤكد إفادة 18 مارس في كل النقاط؛ تصحيح: إيبر كان قد اتصل بها. || Tessa confirms 18 March on every point; correction: Eber had called her.
+q ruecknahme: Und die Rücknahme vom 26. März? || وماذا عن السحب بتاريخ 26 مارس؟ || And the withdrawal of 26 March?
+TESSA: Die nehme ich zurück. Ich habe sie unterschrieben, weil ich Angst um meine Stelle hatte. Der Text war nicht von mir. || أتراجع عنه. وقّعته لأني كنت خائفة على وظيفتي. النص لم يكن مني. || I withdraw it. I signed it because I was afraid for my job. The text wasn't mine.
+note ruecknahme: Tessa widerruft die Rücknahme: unterschrieben aus Angst, Text nicht von ihr. || تيسا تتراجع عن السحب: وقّعته خوفًا، والنص ليس منها. || Tessa revokes the withdrawal: signed out of fear, text not hers.
+q kisten: Erkennen Sie diese Kisten? || هل تتعرفين على هذه الصناديق؟ || Do you recognise these boxes?
+TESSA: Ja. Rotes Klebeband, Beschriftung „Kopie 1“ bis „Kopie 7“. Es sind die Kisten aus dem Keller. || نعم. شريط أحمر، والملصقات "النسخة 1" إلى "النسخة 7". إنها صناديق القبو. || Yes. Red tape, labels "copy 1" to "copy 7". They're the boxes from the basement.
+note kisten: Tessa erkennt die sieben Kisten aus dem Keller wieder. || تيسا تتعرف على الصناديق السبعة من القبو. || Tessa recognises the seven boxes from the basement.
+q leona: Ihre Schwester hat für Sie gelogen. Was sagen Sie dazu? || أختك كذبت من أجلك. ماذا تقولين عن ذلك؟ || Your sister lied for you. What do you say about that?
+TESSA: Dass sie es aus Liebe getan hat. Und dass ich nie wieder will, dass jemand für mich lügen muss. || أنها فعلت ذلك بدافع الحب. وأنني لا أريد أبدًا مرة أخرى أن يضطر أحد للكذب من أجلي. || That she did it out of love. And that I never again want anyone to have to lie for me.
+note leona: Tessa: Leona hat aus Liebe gelogen; niemand soll mehr für sie lügen müssen. || تيسا: ليونا كذبت بدافع الحب؛ ولا تريد أن يكذب أحد من أجلها بعد الآن. || Tessa: Leona lied out of love; nobody should have to lie for her any more.
+need 3
+
+@cine
+shot sc03b cam=left
+LEONA: Tessa … ich habe dir nicht geholfen. Ich habe dir nur den Weg zurück schwerer gemacht. || تيسا ... أنا لم أساعدك. جعلتُ طريق عودتك أصعب فقط. || Tessa … I didn't help you. I only made your way back harder.
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder, zwei Blätter. Kopie 1 und Kopie 4. Sie sollten gleich sein. Sie sind es nicht. || مسجّل، وورقتان. النسخة 1 والنسخة 4. كان يجب أن تكونا متطابقتين. لكنهما ليستا كذلك. || A recorder, two sheets. Copy 1 and copy 4. They should be identical. They aren't.
+
+@compare sc04c
+ask: Kopie 1 und Kopie 4 desselben Ratsbeschlusses von 1989. Welche Zeile ist in Kopie 4 anders? || النسخة 1 والنسخة 4 من نفس قرار المجلس لعام 1989. أي سطر مختلف في النسخة 4؟ || Copy 1 and copy 4 of the same 1989 council decision. Which line is different in copy 4?
+doc A | Ratsbeschluss 1989 – Kopie 4 || قرار المجلس 1989 – النسخة 4 || Council decision 1989 – copy 4
+> [p1] Der Rat der Stadt Lindenhafen hat am 9. November 1989 beschlossen: || قرّر مجلس مدينة لينْدِنهافن في 9 نوفمبر 1989: || On 9 November 1989 the Lindenhafen city council decided:
+> [p2] Das Grundstück am alten Hafen wird an private Investoren verkauft. || تُباع قطعة الأرض في الميناء القديم لمستثمرين من القطاع الخاص. || The plot at the old harbour will be sold to private investors.
+> [p3] Der Beschluss tritt sofort in Kraft. || يسري القرار فورًا. || The decision takes effect immediately.
+doc B | Ratsbeschluss 1989 – Kopie 1 || قرار المجلس 1989 – النسخة 1 || Council decision 1989 – copy 1
+> Der Rat der Stadt Lindenhafen hat am 9. November 1989 beschlossen: || قرّر مجلس مدينة لينْدِنهافن في 9 نوفمبر 1989: || On 9 November 1989 the Lindenhafen city council decided:
+> Das Grundstück am alten Hafen bleibt für immer im Besitz der Stadt und wird öffentlich genutzt. || تبقى قطعة الأرض في الميناء القديم ملكًا للمدينة إلى الأبد وتُستخدم للمنفعة العامة. || The plot at the old harbour remains the city's property for ever and will be used publicly.
+> Der Beschluss tritt sofort in Kraft. || يسري القرار فورًا. || The decision takes effect immediately.
+answer p2
+why: Datum und letzter Satz sind gleich. Aber in Kopie 1 bleibt das Grundstück bei der Stadt, in Kopie 4 wird es verkauft. Zwei „Kopien“ desselben Beschlusses sagen das Gegenteil. || التاريخ والجملة الأخيرة متطابقان. لكن في النسخة 1 تبقى الأرض للمدينة، وفي النسخة 4 تُباع. "نسختان" من نفس القرار تقولان العكس. || The date and the last sentence are the same. But in copy 1 the plot stays with the city, in copy 4 it's sold. Two "copies" of the same decision say the opposite.
+hint: Was passiert mit dem Grundstück? || ماذا يحدث لقطعة الأرض؟ || What happens to the plot?
+
+@cine
+shot sc04a cam=orbit
+NORA: Das sind keine Kopien. Das sind Versionen. Jemand hat einen Beschluss sieben Mal neu geschrieben. || هذه ليست نسخًا. هذه صيغ مختلفة. شخص ما أعاد كتابة قرار واحد سبع مرات. || These aren't copies. They're versions. Someone rewrote one decision seven times.
+shot sc04b cam=push
+ME: Das Grundstück am alten Hafen. Wer es heute kaufen darf, wird reich. Wenn der Beschluss von 1989 es erlaubt. || أرض الميناء القديم. من يُسمح له بشرائها اليوم يصبح غنيًا. إذا كان قرار 1989 يسمح بذلك. || The plot at the old harbour. Whoever may buy it today will get rich. If the 1989 decision allows it.
+shot sc04d cam=left
+TESSA: Im Archiv liegt das Original. Regal sieben. Lukas hat es gesagt. Wenn sie es austauschen, gibt es nur noch Versionen. || الأصل موجود في الأرشيف. الرف السابع. لوكاس قال ذلك. إذا استبدلوه، فلن يبقى إلا صيغ. || The original is in the archive. Shelf seven. Lukas said so. If they swap it, only versions will be left.
+
+@rhythm sc05a sec=10 bpm=120
+stmt t1 TESSA: Ich bestätige meine Aussage vom 18. März in allen Punkten. || أؤكد إفادتي بتاريخ 18 مارس في كل النقاط. || I confirm my statement of 18 March on every point.
+stmt t2 PHONE: Signaltechnik Nord hier. In Halle 3 lagern nur Ersatzteile für Signale. || هنا سيغنالتيشنيك نورد. في الهنجر 3 لا توجد إلا قطع غيار للإشارات. || Signaltechnik Nord here. Hall 3 only stores spare parts for signals.
+stmt t3 NORA: Die Miete für Halle 3 wird aus dem Haushalt der Stabsstelle bezahlt. || إيجار الهنجر 3 يُدفع من ميزانية الوحدة. || The rent for Hall 3 is paid from the Office's budget.
+stmt t4 LEONA: Kopie 1 und Kopie 4 sind genau gleich. || النسخة 1 والنسخة 4 متطابقتان تمامًا. || Copy 1 and copy 4 are exactly the same.
+stmt t5 TESSA: Ich bin wegen meines Ladekabels ins Rathaus gekommen. || جئتُ إلى البلدية من أجل شاحني. || I came to the town hall because of my charger.
+stmt t6 NORA: Eine Rücknahme unter Druck macht eine wahre Aussage nicht falsch. || السحب تحت الضغط لا يجعل الإفادة الصادقة كاذبة. || A withdrawal under pressure doesn't make a true statement false.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=LUEGE, t6=WAHR
+why t1: Das hat Tessa förmlich erklärt. || هذا ما أعلنته تيسا رسميًا. || Tessa formally declared that.
+why t2: In Halle 3 stehen die sieben Kisten mit den Ratsbeschlüssen. Die Firma weiß, was sie lagert. || في الهنجر 3 توجد الصناديق السبعة بقرارات المجلس. والشركة تعرف ما تخزّنه. || The seven boxes with the council decisions are in Hall 3. The company knows what it stores.
+why t3: Das zeigt die Mietrechnung. || هذا ما تُظهره فاتورة الإيجار. || The rent invoice shows that.
+why t4: Leona hat die Blätter nicht gelesen. In einer bleibt das Grundstück, in der anderen wird es verkauft. || ليونا لم تقرأ الأوراق. في إحداهما تبقى الأرض، وفي الأخرى تُباع. || Leona hasn't read the sheets. In one the plot stays, in the other it's sold.
+why t5: Das war Ebers Ausrede. Heute hat Tessa sie selbst korrigiert – wer sie wiederholt, sagt bewusst die Unwahrheit. || كانت هذه حجة إيبر. واليوم صحّحتها تيسا بنفسها – ومن يكررها يقول الباطل عن قصد. || That was Eber's excuse. Today Tessa corrected it herself – anyone repeating it is knowingly saying something untrue.
+why t6: Genau das hat die Prüfstelle festgestellt. || هذا بالضبط ما قرّره مكتب المراجعة. || That's exactly what the review office established.
+
+@cine
+shot sc05b cam=left
+N: Mara, Nora, Tessa und Leona vor dem Absperrband. Hinter ihnen sieben Kisten. Vor ihnen ein letzter Ort: das Archiv. || مارا ونورا وتيسا وليونا أمام شريط العزل. خلفهن سبعة صناديق. وأمامهن مكان أخير: الأرشيف. || Mara, Nora, Tessa and Leona at the barrier tape. Behind them seven boxes. Ahead of them one last place: the archive.
+shot sc05c cam=push fx=flicker
+N: Ein Stift, ein Rekorder, Blätter. Tessa unterschreibt. Langsam. Mit ihrem vollen Namen. || قلم، مسجّل، أوراق. تيسا توقّع. ببطء. باسمها الكامل. || A pen, a recorder, sheets. Tessa signs. Slowly. With her full name.
+shot sc05d cam=pull fx=pulse
+TESSA: Wenn er mich jetzt entlässt, dann wegen der Wahrheit. Damit kann ich leben. || إذا فصلني الآن، فسيكون بسبب الحقيقة. وأستطيع أن أعيش مع ذلك. || If he dismisses me now, it'll be because of the truth. I can live with that.
+
+@choice sc05d
+ask: Urteil: Was ist im Fall „Der Zeugenraum“ passiert? || الحكم: ماذا حدث في قضية "غرفة الشهود"؟ || Verdict: what happened in the "Witness Room" case?
+opt a: Tessa hat am 18. März gelogen und die Prüfstelle getäuscht. Leona hat die Wahrheit gesagt. || تيسا كذبت في 18 مارس وخدعت مكتب المراجعة. وليونا قالت الحقيقة. || Tessa lied on 18 March and deceived the review office. Leona told the truth.
+opt b: Tessa hat die Wahrheit gesagt und unter Druck zurückgenommen. Leona hat aus Liebe gelogen. Konrad Eber hat gedroht, schriftlich gelogen und sieben Versionen eines Beschlusses verstecken lassen. || تيسا قالت الحقيقة وتراجعت تحت الضغط. ليونا كذبت بدافع الحب. كونراد إيبر هدّد، وكذب كتابيًا، وأمر بإخفاء سبع صيغ لقرار واحد. || Tessa told the truth and withdrew under pressure. Leona lied out of love. Konrad Eber threatened, lied in writing and had seven versions of one decision hidden.
+opt c: Alle haben sich geirrt. Die Kisten sind Ersatzteile von Signaltechnik Nord. || الجميع أخطؤوا. الصناديق قطع غيار لسيغنالتيشنيك نورد. || Everyone was mistaken. The boxes are Signaltechnik Nord spare parts.
+answer b
+why: Aufzug, Karte, Hofschranke und Halle 3 bestätigen Tessa. Der Anruf, die Mappe und der Druckercode zeigen den Druck. Leona hat bewusst die Küche erfunden. Und in den Kisten liegen widersprüchliche Versionen eines Beschlusses. || المصعد والبطاقة وحاجز الفناء والهنجر 3 تؤكد كلام تيسا. المكالمة والحافظة وكود الطابعة تُظهر الضغط. ليونا اختلقت قصة المطبخ عن وعي. وفي الصناديق صيغ متناقضة لقرار واحد. || The lift, card, yard barrier and Hall 3 confirm Tessa. The call, folder and printer code show the pressure. Leona knowingly invented the kitchen. And the boxes hold contradictory versions of one decision.
+hint: Wer hat die Wahrheit gesagt – und wer hat gelogen, aus welchem Grund? || من قال الحقيقة – ومن كذب، ولأي سبب؟ || Who told the truth – and who lied, for what reason?
+
+@debrief
+reveal: Tessa Brandt ist keine Lügnerin: Sie hat gesehen, was sie gesehen hat, und unter Druck geschwiegen. Leona hat aus Liebe gelogen. In Halle 3, bezahlt von der Stabsstelle, gemietet von Signaltechnik Nord, liegen sieben „Kopien“ eines Ratsbeschlusses von 1989 – und sie widersprechen sich. Es geht um das Grundstück am alten Hafen. Das Original liegt im Archiv. Noch. || تيسا براندت ليست كاذبة: رأت ما رأته، وصمتت تحت الضغط. ليونا كذبت بدافع الحب. وفي الهنجر 3، الذي تدفع الوحدة إيجاره وتستأجره سيغنالتيشنيك نورد، توجد سبع "نسخ" من قرار للمجلس عام 1989 – وهي متناقضة. الأمر يتعلق بأرض الميناء القديم. والأصل موجود في الأرشيف. حتى الآن. || Tessa Brandt isn't a liar: she saw what she saw and kept quiet under pressure. Leona lied out of love. In Hall 3, paid for by the Office and rented by Signaltechnik Nord, lie seven "copies" of a 1989 council decision – and they contradict each other. It's about the plot at the old harbour. The original is in the archive. For now.
+phrase: In allen Punkten. || في كل النقاط. || On every point.
+phrase: Damit kann ich leben. || أستطيع أن أعيش مع ذلك. || I can live with that.
+phrase: Das sind keine Kopien. Das sind Versionen. || هذه ليست نسخًا. هذه صيغ مختلفة. || These aren't copies. They're versions.
+word: die Halle || الهنجر / القاعة الكبيرة || the hall
+word: die Miete || الإيجار || the rent
+word: das Grundstück || قطعة الأرض || the plot of land
+word: widerrufen || يتراجع رسميًا عن || to revoke
+word: die Version || الصيغة / النسخة المعدّلة || the version

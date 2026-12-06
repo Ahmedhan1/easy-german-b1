@@ -1,0 +1,121 @@
+# S05 Der Zeugenraum – Stage 4 (B1+): Der Anruf
+@meta level=5 n=4 cefr=B1+ title="Der Anruf" title_ar="المكالمة" title_en="The Call" case="Der Zeugenraum" case_ar="غرفة الشهود" case_en="The Witness Room"
+
+@cine
+shot sc01a cam=push
+N: Donnerstag. Konrad Eber hat geantwortet. Schriftlich, höflich, auf drei Seiten. Er habe mit Frau Brandts Rücknahme nichts zu tun. || الخميس. كونراد إيبر ردّ. كتابيًا، بأدب، في ثلاث صفحات. قال إنه لا علاقة له بسحب السيدة براندت لإفادتها. || Thursday. Konrad Eber has replied. In writing, politely, on three pages. He says he has nothing to do with Ms Brandt's withdrawal.
+shot sc01b cam=left
+NORA: Drei Seiten, um zu sagen, dass man nichts weiß. Das ist viel Papier für nichts. || ثلاث صفحات ليقول إنه لا يعرف شيئًا. هذا ورق كثير من أجل لا شيء. || Three pages to say you know nothing. That's a lot of paper for nothing.
+shot sc01c cam=rise
+N: Ein dicker Stapel. Ebers Antwort, Tessas Personalakte, die Liste der Telefonzentrale. || رزمة سميكة. رد إيبر، ملف تيسا الوظيفي، وقائمة مركز الهاتف. || A thick stack. Eber's reply, Tessa's personnel file, the phone exchange's list.
+shot sc01d cam=pull fx=pulse
+TESSA: Er hat nicht gelogen, dass er höflich war. Er war sehr höflich. Am Telefon. || لم يكذب عندما قال إنه كان مهذبًا. كان مهذبًا جدًا. على الهاتف. || He didn't lie about being polite. He was very polite. On the phone.
+
+@cine
+shot sc02a cam=orbit
+N: Der Flur mit den grauen Spinden. Tessas Spind, Nummer 41. Sie hat ihn seit dem 26. März nicht mehr geöffnet. || الممر بالخزائن الرمادية. خزانة تيسا، رقم 41. لم تفتحها منذ 26 مارس. || The corridor with the grey lockers. Tessa's locker, number 41. She hasn't opened it since 26 March.
+shot sc02b cam=push
+ME: Sie müssen ihn nicht öffnen. Aber wenn darin ist, was ich denke, dann schützt Sie der Inhalt besser als Ihr Schweigen. || لستِ مضطرة لفتحها. لكن إن كان فيها ما أظنه، فمحتواها سيحميكِ أكثر من صمتك. || You don't have to open it. But if it contains what I think, the contents will protect you better than your silence.
+shot sc02c cam=rise
+N: Eine geschlossene graue Mappe auf einem Stapel. Hauspost. Ohne Absender. Aber mit einem Datum: 25. März. || حافظة رمادية مغلقة فوق رزمة. بريد داخلي. بلا مرسل. لكن بتاريخ: 25 مارس. || A closed grey folder on a stack. Internal mail. No sender. But with a date: 25 March.
+shot sc02d cam=left
+TESSA: Ich wollte sie wegwerfen. Ich konnte nicht. Als ob ich gewusst hätte, dass ich sie noch brauche. || أردتُ أن أرميها. لم أستطع. كأني كنت أعرف أنني سأحتاجها. || I wanted to throw it away. I couldn't. As if I'd known I'd still need it.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass Tessa vor der Rücknahme unter Druck gesetzt wurde? || أي دليل يُظهر أن تيسا تعرّضت للضغط قبل السحب؟ || Which evidence shows Tessa was put under pressure before the withdrawal?
+card a sc02c | Brief in der grauen Mappe, 25. März || الخطاب في الحافظة الرمادية، 25 مارس || Letter in the grey folder, 25 March
+> „Ob Ihre Probezeit verlängert wird, hängt von Ihrer Loyalität ab.“ Darunter ein fertiger Text: „Ich nehme meine Aussage zurück …“ || "تمديد فترة تجربتك يتوقف على ولائك." وتحته نص جاهز: "أسحب إفادتي ..." || "Whether your probation is extended depends on your loyalty." Underneath a ready-made text: "I withdraw my statement …"
+card b sc01c | Tessas Personalakte || الملف الوظيفي لتيسا || Tessa's personnel file
+> Beurteilung Januar: „sehr gewissenhaft, zuverlässig“. || تقييم يناير: "دقيقة جدًا، يُعتمد عليها". || January assessment: "very conscientious, reliable".
+card c sc04c | Rücknahme vom 26. März || السحب بتاريخ 26 مارس || Withdrawal of 26 March
+> Ich nehme meine Aussage vom 18. März zurück. || أسحب إفادتي المؤرخة 18 مارس. || I withdraw my statement of 18 March.
+answer a
+why: Der Brief vom 25. März verbindet ihre Stelle mit „Loyalität“ und liefert den Text der Rücknahme gleich mit – einen Tag bevor sie ihn unterschrieb. Die Akte zeigt nur, dass sie gut arbeitet, und die Rücknahme selbst zeigt keinen Druck. || خطاب 25 مارس يربط وظيفتها بـ"الولاء" ويقدّم نص السحب جاهزًا – قبل يوم من توقيعها له. الملف يُظهر فقط أنها تعمل جيدًا، والسحب نفسه لا يُظهر أي ضغط. || The 25 March letter links her job to "loyalty" and supplies the withdrawal text with it – one day before she signed. The file only shows she works well, and the withdrawal itself shows no pressure.
+hint: Was kam zuerst: der Druck oder die Unterschrift? || ما الذي جاء أولًا: الضغط أم التوقيع؟ || What came first: the pressure or the signature?
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, erzählen Sie uns von dem Anruf am 25. März. Mit seinen Worten, so gut Sie können. || سيدة براندت، احكي لنا عن مكالمة 25 مارس. بكلماته هو، قدر ما تستطيعين. || Ms Brandt, tell us about the call on 25 March. In his words, as well as you can.
+q wann: Wann hat er angerufen, und wo waren Sie? || متى اتصل، وأين كنتِ؟ || When did he call, and where were you?
+TESSA: Abends, kurz nach neun. Zu Hause, auf dem Festnetz. Ich habe mich gewundert, dass er die Nummer kannte. || مساءً، بعد التاسعة بقليل. في البيت، على الهاتف الأرضي. استغربتُ أنه يعرف الرقم. || In the evening, just after nine. At home, on the landline. I was surprised he knew the number.
+note wann: Anruf am 25. März kurz nach 21 Uhr, auf Tessas Festnetz zu Hause. || المكالمة يوم 25 مارس بعد الساعة 21 بقليل، على هاتف تيسا الأرضي في البيت. || Call on 25 March just after 9 pm, on Tessa's landline at home.
+q gesagt: Was hat er gesagt? || ماذا قال؟ || What did he say?
+TESSA: Er sagte, meine Erinnerung sei vielleicht nicht ganz genau. Nachts im Keller sehe man vieles anders. Eine Rücknahme sei das Vernünftigste – für alle. || قال إن ذاكرتي ربما ليست دقيقة تمامًا. وإن المرء يرى أشياء كثيرة بشكل مختلف ليلًا في القبو. وإن السحب هو التصرف الأكثر عقلانية – للجميع. || He said my memory was perhaps not quite accurate. That at night in the basement you see many things differently. That a withdrawal would be the most sensible thing – for everyone.
+note gesagt: Eber: Ihre Erinnerung sei „nicht ganz genau“, eine Rücknahme sei „das Vernünftigste – für alle“. || إيبر: ذاكرتها "ليست دقيقة تمامًا"، والسحب هو "الأكثر عقلانية – للجميع". || Eber: her memory was "not quite accurate", a withdrawal would be "the most sensible thing – for everyone".
+q probezeit: Hat er Ihre Probezeit erwähnt? || هل ذكر فترة تجربتك؟ || Did he mention your probation?
+TESSA: Nicht direkt. Er sagte nur, er schreibe nächste Woche meine Beurteilung. Und er freue sich auf eine lange Zusammenarbeit. || ليس مباشرة. قال فقط إنه سيكتب تقييمي الأسبوع القادم. وإنه يتطلع إلى تعاون طويل. || Not directly. He only said he'd be writing my assessment next week. And that he looked forward to a long working relationship.
+note probezeit: Eber erwähnte, er schreibe nächste Woche ihre Beurteilung. || إيبر ذكر أنه سيكتب تقييمها الأسبوع القادم. || Eber mentioned he'd be writing her assessment next week.
+q text: Woher kam der Text der Rücknahme? || من أين جاء نص السحب؟ || Where did the text of the withdrawal come from?
+TESSA: Am nächsten Morgen lag die graue Mappe auf meinem Platz. Ich musste nur noch unterschreiben. Gedruckt war schon alles. || في الصباح التالي كانت الحافظة الرمادية على مكتبي. كان عليّ فقط أن أوقّع. كل شيء كان مطبوعًا مسبقًا. || The next morning the grey folder was on my desk. I only had to sign. Everything was already printed.
+note text: Rücknahme fertig gedruckt in der grauen Mappe – Tessa musste nur unterschreiben. || السحب كان مطبوعًا جاهزًا في الحافظة الرمادية – وتيسا وقّعت فقط. || Withdrawal ready-printed in the grey folder – Tessa only had to sign.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Kein einziges böses Wort. Nur Beurteilung, Zusammenarbeit, das Vernünftigste. So klingt eine Drohung, die vor Gericht nicht wie eine Drohung klingen soll. || ولا كلمة سيئة واحدة. فقط تقييم، وتعاون، والتصرف الأكثر عقلانية. هكذا يبدو التهديد الذي لا يُراد له أن يبدو تهديدًا أمام المحكمة. || Not a single nasty word. Only assessment, cooperation, the most sensible thing. That's what a threat sounds like that isn't supposed to sound like a threat in court.
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder auf Blättern. Tessa spricht jetzt seit zwanzig Minuten. Ihre Stimme ist ruhiger geworden. || مسجّل فوق أوراق. تيسا تتكلم الآن منذ عشرين دقيقة. صار صوتها أهدأ. || A recorder on sheets. Tessa has been talking for twenty minutes now. Her voice has grown calmer.
+
+@compare sc04c
+ask: Vergleiche Ebers schriftliche Antwort mit der Liste der Telefonzentrale. Welchen Satz widerlegt die Liste direkt? || قارن رد إيبر المكتوب بقائمة مركز الهاتف. أي جملة تدحضها القائمة مباشرة؟ || Compare Eber's written reply with the phone exchange's list. Which sentence does the list directly disprove?
+doc A | Antwort K. Eber an die Prüfstelle || رد ك. إيبر على مكتب المراجعة || K. Eber's reply to the review office
+> [p1] Ich habe Frau Brandt zu keinem Zeitpunkt privat angerufen. || لم أتصل بالسيدة براندت على هاتفها الخاص في أي وقت. || I never called Ms Brandt privately at any time.
+> [p2] Frau Brandt ist eine geschätzte Mitarbeiterin. || السيدة براندت موظفة مقدَّرة. || Ms Brandt is a valued employee.
+> [p3] Die Rücknahme war allein ihre Entscheidung. || السحب كان قرارها وحدها. || The withdrawal was her decision alone.
+doc B | Telefonzentrale Rathaus, Auszug 25. März || مركز هاتف البلدية، مقتطف 25 مارس || Town hall phone exchange, extract 25 March
+> 21:07 Uhr – Nebenstelle 412 (Zimmer 4.12) → Privatnummer T. Brandt – Dauer 4 Minuten. || 21:07 – الخط الداخلي 412 (الغرفة 4.12) ← الرقم الخاص لـ ت. براندت – المدة 4 دقائق. || 9:07 pm – extension 412 (room 4.12) → private number T. Brandt – duration 4 minutes.
+answer p1
+why: Die Liste zeigt einen Anruf von seinem Apparat auf ihre Privatnummer, vier Minuten lang. Satz zwei ist eine Meinung, und Satz drei widerlegen andere Belege – die Mappe und der Druckercode –, aber nicht diese Liste. || القائمة تُظهر مكالمة من جهازه إلى رقمها الخاص، مدتها أربع دقائق. الجملة الثانية رأي، والجملة الثالثة تدحضها أدلة أخرى – الحافظة وكود الطابعة – لا هذه القائمة. || The list shows a call from his extension to her private number, four minutes long. Sentence two is an opinion, and sentence three is disproved by other evidence – the folder and the printer code – but not by this list.
+hint: Was genau steht in der Liste – und welcher Satz spricht genau darüber? || ما المكتوب بالضبط في القائمة – وأي جملة تتكلم عنه تحديدًا؟ || What exactly is in the list – and which sentence talks about exactly that?
+
+@cine
+shot sc04a cam=orbit
+ME: „Zu keinem Zeitpunkt privat angerufen.“ Einundzwanzig Uhr sieben, vier Minuten, Nebenstelle 412. Er hat gelogen. Schriftlich. An eine Prüfstelle. || "لم أتصل على الهاتف الخاص في أي وقت." الحادية والعشرون وسبع دقائق، أربع دقائق، الخط الداخلي 412. لقد كذب. كتابيًا. لمكتب مراجعة. || "Never called privately at any time." 9:07 pm, four minutes, extension 412. He lied. In writing. To a review office.
+shot sc04b cam=push
+NORA: Das ist das erste Mal, dass wir ihn bei einer Lüge haben, die er selbst unterschrieben hat. || هذه أول مرة نُمسكه فيها بكذبة وقّعها بنفسه. || This is the first time we've caught him in a lie he signed himself.
+shot sc04c cam=rise
+N: Zwei Blätter, ein Rekorder. Eine höfliche Antwort und vier Minuten, die sie widerlegen. || ورقتان، ومسجّل. رد مهذّب، وأربع دقائق تدحضه. || Two sheets, a recorder. A polite reply and four minutes that disprove it.
+shot sc04d cam=left
+TESSA: Ich habe den Brief damals gelesen und gedacht: Er hat recht, ich bin unwichtig. Heute lese ich ihn und denke: Er hat Angst. || قرأتُ الخطاب وقتها وفكرتُ: إنه محق، أنا غير مهمة. واليوم أقرؤه وأفكر: إنه خائف. || Back then I read the letter and thought: he's right, I'm unimportant. Today I read it and think: he's afraid.
+
+@rhythm sc05a sec=10 bpm=120
+stmt t1 NORA: Von Nebenstelle 412 ging am 25. März ein Anruf auf Tessas Privatnummer. || من الخط الداخلي 412 خرجت مكالمة يوم 25 مارس إلى الرقم الخاص لتيسا. || On 25 March a call went from extension 412 to Tessa's private number.
+stmt t2 PHONE: Hier spricht Konrad Eber. Ich habe Frau Brandt nie außerhalb der Dienstzeit kontaktiert. || هنا كونراد إيبر. لم أتواصل مع السيدة براندت أبدًا خارج أوقات العمل. || Konrad Eber speaking. I never contacted Ms Brandt outside working hours.
+stmt t3 TESSA: Er sagte, eine Rücknahme sei das Vernünftigste für alle. || قال إن السحب هو التصرف الأكثر عقلانية للجميع. || He said a withdrawal would be the most sensible thing for everyone.
+stmt t4 LEONA: Tessa hat den Text der Rücknahme selbst formuliert. || تيسا صاغت نص السحب بنفسها. || Tessa worded the withdrawal text herself.
+stmt t5 NORA: Der fertige Text lag einen Tag vor der Unterschrift in der grauen Mappe. || النص الجاهز كان في الحافظة الرمادية قبل التوقيع بيوم. || The finished text was in the grey folder one day before the signature.
+stmt t6 TESSA: Er hat mir am Telefon direkt mit der Kündigung gedroht. || هدّدني على الهاتف بالفصل مباشرة. || He threatened me directly with dismissal on the phone.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=IRRTUM
+why t1: Das zeigt die Liste der Telefonzentrale. || هذا ما تُظهره قائمة مركز الهاتف. || The phone exchange's list shows that.
+why t2: 21:07 Uhr ist außerhalb der Dienstzeit – und die Liste zeigt den Anruf. Eber weiß das. || الساعة 21:07 خارج أوقات العمل – والقائمة تُظهر المكالمة. وإيبر يعرف ذلك. || 9:07 pm is outside working hours – and the list shows the call. Eber knows it.
+why t3: Das hat Tessa so wiedergegeben. || هكذا نقلت تيسا كلامه. || That's how Tessa reported it.
+why t4: Der Text war fertig gedruckt. Leona weiß es nicht besser – ein Irrtum. || النص كان مطبوعًا جاهزًا. ليونا لا تعرف ذلك – خطأ. || The text was ready-printed. Leona doesn't know better – a mistake.
+why t5: Der Brief ist vom 25., die Unterschrift vom 26. März. || الخطاب بتاريخ 25، والتوقيع بتاريخ 26 مارس. || The letter is dated the 25th, the signature 26 March.
+why t6: Nicht direkt – er sprach von „Beurteilung“ und „Zusammenarbeit“. Tessa erinnert sich hier schärfer, als es war. Ein Irrtum, keine Lüge. || ليس مباشرة – تكلم عن "التقييم" و"التعاون". تيسا تتذكر هنا بحدّة أكبر مما كان. خطأ، لا كذبة. || Not directly – he talked about "assessment" and "cooperation". Tessa remembers it more sharply than it was here. A mistake, not a lie.
+
+@cine
+shot sc05b cam=left
+NORA: Ab heute stehen Sie unter dem Schutz der Prüfstelle. Ihre Beurteilung schreibt nicht mehr Herr Eber. || من اليوم أنتِ تحت حماية مكتب المراجعة. وتقييمك لن يكتبه السيد إيبر بعد الآن. || From today you're under the review office's protection. Mr Eber won't be writing your assessment any more.
+shot sc05c cam=push fx=flicker
+N: Blätter und die graue Mappe. Was als Drohung kam, wird jetzt Beweis. || أوراق والحافظة الرمادية. ما جاء كتهديد صار الآن دليلًا. || Sheets and the grey folder. What came as a threat is now evidence.
+shot sc05d cam=pull fx=pulse
+TESSA: Dann fehlt nur noch eins: die sieben Kisten. Ich weiß, wie der Lieferwagen aussah. Und ich weiß, wohin Signaltechnik Nord ihre Sachen bringt. || إذن لم يتبقَّ سوى شيء واحد: الصناديق السبعة. أعرف كيف كانت الشاحنة. وأعرف إلى أين تأخذ سيغنالتيشنيك نورد أغراضها. || Then only one thing is missing: the seven boxes. I know what the van looked like. And I know where Signaltechnik Nord takes its things.
+
+@choice sc05d
+ask: Urteil für heute: Was ist Tessas Rücknahme vom 26. März? || حكم اليوم: ما حقيقة سحب تيسا لإفادتها في 26 مارس؟ || Today's verdict: what is Tessa's withdrawal of 26 March?
+opt a: Eine ehrliche Korrektur: Tessa hatte am 18. März gelogen. || تصحيح صادق: تيسا كذبت في 18 مارس. || An honest correction: Tessa had lied on 18 March.
+opt b: Eine erzwungene Rücknahme: Nach einem Anruf von Nebenstelle 412 und einem fertigen Text hat Tessa unter Druck unterschrieben. Ihre erste Aussage gilt. || سحب بالإكراه: بعد مكالمة من الخط الداخلي 412 ونص جاهز، وقّعت تيسا تحت الضغط. إفادتها الأولى سارية. || A forced withdrawal: after a call from extension 412 and a ready-made text, Tessa signed under pressure. Her first statement stands.
+opt c: Ein Irrtum der Prüfstelle, die die Aussage falsch aufgeschrieben hat. || خطأ من مكتب المراجعة الذي دوّن الإفادة بشكل خاطئ. || A mistake by the review office, which wrote the statement down wrongly.
+answer b
+why: Der Anruf, die Mappe mit dem fertigen Text und die Probezeit zeigen den Druck. Die erste Aussage ist durch Aufzug, Karte und Hofschranke bestätigt. Eine Rücknahme unter Druck macht eine wahre Aussage nicht falsch. || المكالمة، والحافظة بالنص الجاهز، وفترة التجربة تُظهر الضغط. والإفادة الأولى مؤكدة بالمصعد والبطاقة وحاجز الفناء. السحب تحت الضغط لا يجعل الإفادة الصادقة كاذبة. || The call, the folder with the ready-made text and the probation show the pressure. The first statement is confirmed by the lift, card and yard barrier. A withdrawal under pressure doesn't make a true statement false.
+hint: Wird eine wahre Aussage falsch, wenn man sie unter Druck zurücknimmt? || هل تصبح الإفادة الصادقة كاذبة إذا سُحبت تحت الضغط؟ || Does a true statement become false if it's withdrawn under pressure?
+
+@debrief
+reveal: Am 25. März um 21:07 Uhr rief Nebenstelle 412 bei Tessa an, vier Minuten lang. Kein lautes Wort – nur „Beurteilung“, „Zusammenarbeit“ und „das Vernünftigste“. Am nächsten Morgen lag der fertige Text in der grauen Mappe. Und Konrad Eber hat schriftlich gelogen: Er habe sie nie privat angerufen. || في 25 مارس الساعة 21:07 اتصل الخط الداخلي 412 بتيسا، لمدة أربع دقائق. لا كلمة عالية – فقط "التقييم" و"التعاون" و"التصرف الأكثر عقلانية". وفي الصباح التالي كان النص الجاهز في الحافظة الرمادية. وكونراد إيبر كذب كتابيًا: قال إنه لم يتصل بها على هاتفها الخاص أبدًا. || On 25 March at 9:07 pm extension 412 called Tessa, for four minutes. Not a loud word – only "assessment", "cooperation" and "the most sensible thing". The next morning the ready-made text was in the grey folder. And Konrad Eber lied in writing: he says he never called her privately.
+phrase: Er sagte, meine Erinnerung sei nicht ganz genau. || قال إن ذاكرتي ليست دقيقة تمامًا. || He said my memory wasn't quite accurate.
+phrase: Eine Rücknahme sei das Vernünftigste. || (قال إن) السحب هو التصرف الأكثر عقلانية. || A withdrawal would (he said) be the most sensible thing.
+phrase: Ab heute stehen Sie unter Schutz. || من اليوم أنتِ تحت الحماية. || From today you're under protection.
+word: die Drohung || التهديد || the threat
+word: die Nebenstelle || الخط الداخلي (التحويلة) || the extension
+word: die Beurteilung || التقييم الوظيفي || the assessment
+word: widerlegen || يدحض || to disprove
+word: erzwungen || بالإكراه || forced

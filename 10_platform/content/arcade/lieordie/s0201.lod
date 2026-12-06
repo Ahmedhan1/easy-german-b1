@@ -1,0 +1,120 @@
+# S02 Ein Signal ohne Zug – Stage 1 (A2): Gelb oder Rot?
+@meta level=2 n=1 cefr=A2 title="Gelb oder Rot?" title_ar="أصفر أم أحمر؟" title_en="Amber or Red?" case="Ein Signal ohne Zug" case_ar="إشارة من غير قطر" case_en="A Signal Without a Train"
+
+@cine
+shot sc01a cam=push fx=rain
+N: Zwei Wochen später. Ein neuer Fall. Es regnet seit drei Tagen. || بعد أسبوعين. قضية جديدة. المطر ينزل منذ ثلاثة أيام. || Two weeks later. A new case. It has been raining for three days.
+shot sc01b cam=left
+YUSUF: Ich bin Yusuf Aydin, Ihr neuer Analyst. Ich habe die Funkaufnahme schon geprüft. || أنا يوسف أيدين، المحلل الجديد. لقد فحصتُ تسجيل اللاسلكي بالفعل. || I'm Yusuf Aydin, your new analyst. I've already checked the radio recording.
+JONAS: Ich bin nicht bei Rot gefahren. Das Signal war gelb! || لم أعبر والإشارة حمراء. الإشارة كانت صفراء! || I didn't go through a red. The signal was amber!
+BIRGIT: Ich habe es auf meinem Bildschirm gesehen. Es war rot. || رأيتُ ذلك على شاشتي. كانت حمراء. || I saw it on my screen. It was red.
+shot sc01c cam=rise
+N: Dienstag, sechs Uhr zwölf. Der Zug RB 34 ist am Signal S7 vorbeigefahren. Niemand ist verletzt. Aber Jonas Hartmann verliert vielleicht seinen Job. || الثلاثاء، السادسة واثنتا عشرة دقيقة. القطار RB 34 مرّ بجانب الإشارة S7. لم يُصَب أحد. لكن يوناس هارتمان قد يفقد وظيفته. || Tuesday, 6:12 am. Train RB 34 passed signal S7. Nobody was hurt. But Jonas Hartmann may lose his job.
+shot sc01d cam=pull fx=pulse
+ME: Ein Fahrer sagt gelb. Eine Fahrdienstleiterin sagt rot. Einer von beiden hat nicht recht. || سائق يقول أصفر. ومشرفة الحركة تقول أحمر. أحدهما ليس على حق. || A driver says amber. A dispatcher says red. One of them is wrong.
+
+@cine
+shot sc02a cam=orbit fx=rain
+N: Bahnhof Lindenhafen-Nord. Gleis zwei. Am Ende des Bahnsteigs steht das Signal S7. || محطة لينْدِنهافن-نورد. الرصيف الثاني. في نهاية الرصيف تقف الإشارة S7. || Lindenhafen-Nord station. Platform two. At the end of the platform stands signal S7.
+shot sc02b cam=push fx=rain
+YUSUF: Heute leuchtet es gelb. Aber das heißt nichts. Wir brauchen den Dienstag. || اليوم تضيء صفراء. لكن هذا لا يعني شيئًا. نحتاج يوم الثلاثاء. || Today it's showing amber. But that means nothing. We need Tuesday.
+
+@inspect sc02a
+ask: Welcher Beleg sagt etwas über das Signal am Dienstag um 6:12 Uhr? || أي دليل يقول شيئًا عن الإشارة يوم الثلاثاء الساعة 6:12؟ || Which piece of evidence tells us something about the signal on Tuesday at 6:12?
+card a sc02c | Foto vom Signal, heute || صورة الإشارة، اليوم || Photo of the signal, today
+> Aufgenommen: Freitag, 10:30 Uhr || التُقطت: الجمعة، 10:30 || Taken: Friday, 10:30 am
+> Licht: gelb || الضوء: أصفر || Light: amber
+card b sc01c | Funkaufnahme RB 34 || تسجيل اللاسلكي RB 34 || Radio recording RB 34
+> 06:11:40 – Jonas: „Signal S7 zeigt Gelb, ich fahre langsam.“ || 06:11:40 – يوناس: "الإشارة S7 صفراء، سأسير ببطء." || 06:11:40 – Jonas: "Signal S7 shows amber, I'm going slowly."
+> 06:12:05 – Zug fährt am Signal vorbei. || 06:12:05 – القطار يمرّ بالإشارة. || 06:12:05 – train passes the signal.
+card c sc02d | Notiz von Mara || ملاحظة مارا || Mara's note
+> Regen seit drei Tagen. Sicht: schlecht. || مطر منذ ثلاثة أيام. الرؤية: سيئة. || Rain for three days. Visibility: poor.
+answer b
+why: Nur die Funkaufnahme ist vom Dienstag. Jonas hat schon VOR dem Signal „Gelb“ gesagt. Das Foto ist von heute. || تسجيل اللاسلكي وحده من يوم الثلاثاء. يوناس قال "أصفر" قبل الإشارة. والصورة من اليوم. || Only the radio recording is from Tuesday. Jonas said "amber" BEFORE the signal. The photo is from today.
+hint: Achte auf das Datum. Welcher Beleg ist vom Dienstag? || انتبه للتاريخ. أي دليل من يوم الثلاثاء؟ || Look at the date. Which piece of evidence is from Tuesday?
+
+@interview BIRGIT sc03b sc03a
+ME: Frau Lenz, Sie haben am Dienstag im Stellwerk gearbeitet. || سيدة لينتس، كنتِ تعملين في مركز التحكم يوم الثلاثاء. || Ms Lenz, you were working in the signal box on Tuesday.
+BIRGIT: Ja, von fünf bis dreizehn Uhr. Wie immer. || نعم، من الخامسة حتى الواحدة ظهرًا. كالعادة. || Yes, from five until one. As always.
+q rot: Was haben Sie um 6:12 Uhr gesehen? || ماذا رأيتِ الساعة 6:12؟ || What did you see at 6:12?
+BIRGIT: Auf meinem Bildschirm war S7 rot. Ich habe auf die Uhr geschaut: genau 6:12 Uhr. || على شاشتي كانت S7 حمراء. نظرتُ إلى الساعة: 6:12 بالضبط. || On my screen S7 was red. I looked at the clock: exactly 6:12.
+note rot: Birgit: S7 rot auf dem Bildschirm, ihre Uhr: 6:12 Uhr. || بيرغيت: S7 حمراء على الشاشة، ساعتها: 6:12. || Birgit: S7 red on the screen, her clock: 6:12.
+q uhr: Welche Uhr war das? || أي ساعة كانت؟ || Which clock was that?
+BIRGIT: Die Uhr an der Wand im Stellwerk. Die ist immer richtig. || الساعة على الحائط في مركز التحكم. هي دائمًا مضبوطة. || The clock on the wall in the signal box. It is always right.
+note uhr: Birgit hat die Wanduhr im Stellwerk benutzt. || بيرغيت استخدمت ساعة الحائط في مركز التحكم. || Birgit used the wall clock in the signal box.
+q funk: Hat Jonas Sie über Funk gerufen? || هل نادى يوناس عليكِ باللاسلكي؟ || Did Jonas call you on the radio?
+BIRGIT: Ja, kurz vorher. Er hat „Gelb“ gesagt. Aber da war es schon rot, das weiß ich. || نعم، قبلها بقليل. قال "أصفر". لكن كانت حمراء بالفعل، أنا متأكدة. || Yes, just before. He said "amber". But it was already red then, I know that.
+note funk: Birgit hat Jonas' „Gelb“ gehört – sie glaubt aber: rot. || بيرغيت سمعت "أصفر" من يوناس – لكنها تعتقد: أحمر. || Birgit heard Jonas's "amber" – but she believes: red.
+q schicht: Wie lange haben Sie vorher geschlafen? || كم ساعة نمتِ قبلها؟ || How long had you slept before?
+BIRGIT: Vier Stunden. Ich hatte drei Frühschichten hintereinander. || أربع ساعات. كان عندي ثلاث ورديات صباحية متتالية. || Four hours. I'd had three early shifts in a row.
+note schicht: Birgit: nur vier Stunden Schlaf, dritte Frühschicht. || بيرغيت: أربع ساعات نوم فقط، الوردية الصباحية الثالثة. || Birgit: only four hours of sleep, third early shift.
+need 3
+
+@cine
+shot sc03c cam=push
+YUSUF: Ich habe zwei Kurven. Eine aus dem Zug, eine aus dem Stellwerk. Schauen Sie mal. || معي منحنيان. واحد من القطار وواحد من مركز التحكم. انظري. || I have two curves. One from the train, one from the signal box. Have a look.
+shot sc03d cam=pull fx=pulse
+ME: Zwei Aufnahmen vom selben Moment. Sie müssen gleich sein. || تسجيلان لنفس اللحظة. يجب أن يكونا متطابقين. || Two recordings of the same moment. They must be the same.
+
+@compare sc04c
+ask: Zwei Protokolle vom selben Funkspruch. Welche Zeile passt nicht? || سجلّان لنفس الرسالة اللاسلكية. أي سطر لا يتطابق؟ || Two logs of the same radio message. Which line doesn't match?
+doc A | Aufnahme im Zug (GPS-Zeit) || التسجيل في القطار (توقيت GPS) || Recording in the train (GPS time)
+> [z1] 06:11:40 – Jonas: „S7 zeigt Gelb.“ || 06:11:40 – يوناس: "S7 صفراء." || 06:11:40 – Jonas: "S7 shows amber."
+> [z2] 06:12:05 – Zug am Signal S7 || 06:12:05 – القطار عند الإشارة S7 || 06:12:05 – train at signal S7
+doc B | Protokoll im Stellwerk (Wanduhr) || سجل مركز التحكم (ساعة الحائط) || Signal box log (wall clock)
+> [s1] 06:14:40 – Funk RB 34: „S7 zeigt Gelb.“ || 06:14:40 – لاسلكي RB 34: "S7 صفراء." || 06:14:40 – radio RB 34: "S7 shows amber."
+> [s2] 06:15:00 – S7 rot (Bildschirm) || 06:15:00 – S7 حمراء (الشاشة) || 06:15:00 – S7 red (screen)
+answer s1
+why: Derselbe Satz – aber drei Minuten Unterschied. Die GPS-Zeit im Zug ist genau. Die Uhr im Stellwerk geht vielleicht falsch. || نفس الجملة – لكن بفارق ثلاث دقائق. توقيت GPS في القطار دقيق. ربما ساعة مركز التحكم غير مضبوطة. || The same sentence – but three minutes apart. The GPS time in the train is exact. The signal box clock may be wrong.
+hint: Suche den gleichen Satz in beiden Protokollen. Vergleiche die Zeit. || ابحث عن نفس الجملة في السجلين. قارن الوقت. || Find the same sentence in both logs. Compare the time.
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Drei Minuten! Wenn die Wanduhr falsch geht, dann hat Birgit um 6:12 Uhr noch kein Rot gesehen. || ثلاث دقائق! إذا كانت ساعة الحائط غير مضبوطة، فبيرغيت لم ترَ الأحمر بعد الساعة 6:12. || Three minutes! If the wall clock is wrong, then Birgit hadn't seen red yet at 6:12.
+shot sc04b cam=left
+BIRGIT: Unsere Uhr geht nicht falsch! Das habe ich doch gesagt! || ساعتنا ليست خاطئة! لقد قلتُ ذلك! || Our clock isn't wrong! I told you that!
+shot sc04d cam=push
+ME: Vielleicht. Das prüfen wir im Stellwerk. Nicht hier. || ربما. سنفحص ذلك في مركز التحكم. ليس هنا. || Maybe. We'll check that in the signal box. Not here.
+
+@rhythm sc05a sec=13 bpm=98
+stmt t1 JONAS: Ich habe vor dem Signal „Gelb“ gefunkt. || أرسلتُ "أصفر" باللاسلكي قبل الإشارة. || I radioed "amber" before the signal.
+stmt t2 BIRGIT: Um 6:12 Uhr war S7 auf meinem Bildschirm rot. || الساعة 6:12 كانت S7 حمراء على شاشتي. || At 6:12 S7 was red on my screen.
+stmt t3 YUSUF: Die zwei Protokolle haben drei Minuten Unterschied. || السجلّان بينهما فارق ثلاث دقائق. || The two logs are three minutes apart.
+stmt t4 BIRGIT: Ich habe Jonas über Funk nicht gehört. || لم أسمع يوناس على اللاسلكي. || I didn't hear Jonas on the radio.
+stmt t5 JONAS: Das Foto zeigt: Am Dienstag war das Signal gelb. || الصورة تُظهر: يوم الثلاثاء كانت الإشارة صفراء. || The photo shows: on Tuesday the signal was amber.
+stmt t6 YUSUF: Die GPS-Zeit im Zug ist genau. || توقيت GPS في القطار دقيق. || The GPS time in the train is exact.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=IRRTUM, t6=WAHR
+why t1: Die Funkaufnahme: 06:11:40 Uhr, „S7 zeigt Gelb“. || تسجيل اللاسلكي: 06:11:40، "S7 صفراء". || The radio recording: 06:11:40, "S7 shows amber".
+why t2: Birgit glaubt es. Aber ihre Uhr ist drei Minuten anders als GPS. Wahrscheinlich ein Irrtum. || بيرغيت تصدّق ذلك. لكن ساعتها تختلف ثلاث دقائق عن GPS. على الأرجح خطأ. || Birgit believes it. But her clock is three minutes off GPS. Probably a mistake.
+why t3: 06:11:40 und 06:14:40 – genau drei Minuten. || 06:11:40 و06:14:40 – ثلاث دقائق بالضبط. || 06:11:40 and 06:14:40 – exactly three minutes.
+why t4: Sie hat vorher gesagt: Er hat „Gelb“ gesagt. Jetzt sagt sie das Gegenteil. || قالت من قبل: قال "أصفر". والآن تقول العكس. || She said earlier: he said "amber". Now she says the opposite.
+why t5: Das Foto ist von Freitag, nicht vom Dienstag. Jonas irrt sich. || الصورة من الجمعة، لا من الثلاثاء. يوناس مخطئ. || The photo is from Friday, not Tuesday. Jonas is mistaken.
+why t6: GPS-Zeit kommt vom Satelliten. Sie ist genau. || توقيت GPS يأتي من القمر الصناعي. وهو دقيق. || GPS time comes from the satellite. It is exact.
+
+@cine
+shot sc05b cam=left
+JONAS: Ich fahre seit zwölf Jahren. Ich bin noch nie bei Rot gefahren. Nie. || أقود منذ اثني عشر عامًا. لم أعبر إشارة حمراء أبدًا. أبدًا. || I've been driving for twelve years. I've never gone through a red. Never.
+shot sc05c cam=push fx=flicker
+N: Auf dem Tablet: die Kurve aus dem Zug. Ruhig, klar, ohne Pause. || على الجهاز اللوحي: المنحنى من القطار. هادئ وواضح بلا توقف. || On the tablet: the curve from the train. Calm, clear, no pause.
+shot sc05d cam=pull fx=pulse
+ME: Ein Fahrer, der vor dem Signal funkt, ist nicht in Eile. Aber das allein ist noch kein Beweis. || سائق يرسل باللاسلكي قبل الإشارة ليس مستعجلًا. لكن هذا وحده ليس دليلًا بعد. || A driver who radios before the signal isn't in a hurry. But that alone isn't proof yet.
+
+@choice sc05d
+ask: Urteil für heute: Was wissen wir sicher? || حكم اليوم: ماذا نعرف بالتأكيد؟ || Today's verdict: what do we know for sure?
+opt a: Jonas ist bei Rot gefahren. || يوناس عبر والإشارة حمراء. || Jonas went through a red.
+opt b: Jonas hat vor dem Signal „Gelb“ gefunkt, und die Uhr im Stellwerk zeigt drei Minuten mehr als GPS. || يوناس أرسل "أصفر" قبل الإشارة، وساعة مركز التحكم تزيد ثلاث دقائق عن GPS. || Jonas radioed "amber" before the signal, and the signal box clock shows three minutes more than GPS.
+opt c: Birgit hat gelogen, weil sie Jonas nicht mag. || بيرغيت كذبت لأنها لا تحب يوناس. || Birgit lied because she doesn't like Jonas.
+answer b
+why: Das zeigen die beiden Protokolle. Über Birgits Grund wissen wir nichts – und ein Rot um 6:12 Uhr ist nicht bewiesen. || هذا ما يُظهره السجلّان. لا نعرف شيئًا عن دوافع بيرغيت – والأحمر الساعة 6:12 ليس مُثبتًا. || That's what both logs show. We know nothing about Birgit's motive – and a red at 6:12 isn't proven.
+hint: Wähle nur, was ein Protokoll zeigt. || اختر فقط ما يُظهره السجل. || Only choose what a log shows.
+
+@debrief
+reveal: Jonas hat die Wahrheit gesagt – bis jetzt. Birgit hat sich wahrscheinlich geirrt, weil die Uhr im Stellwerk falsch geht. Aber warum wurde S7 überhaupt rot – ohne Zug davor? || يوناس قال الحقيقة – حتى الآن. بيرغيت على الأرجح أخطأت لأن ساعة مركز التحكم غير مضبوطة. لكن لماذا أصبحت S7 حمراء أصلًا – بلا قطار أمامها؟ || Jonas has told the truth – so far. Birgit was probably mistaken because the signal box clock is wrong. But why did S7 turn red at all – with no train ahead?
+phrase: Ich habe auf die Uhr geschaut. || نظرتُ إلى الساعة. || I looked at the clock.
+phrase: Ich bin noch nie bei Rot gefahren. || لم أعبر إشارة حمراء أبدًا. || I've never gone through a red.
+phrase: Das heißt nichts. || هذا لا يعني شيئًا. || That means nothing.
+word: das Signal || الإشارة || the signal
+word: das Stellwerk || مركز التحكم بالإشارات || the signal box
+word: der Funk || اللاسلكي || the radio
+word: die Frühschicht || الوردية الصباحية || the early shift
+word: der Unterschied || الفرق || the difference

@@ -1,0 +1,119 @@
+# S02 Ein Signal ohne Zug – Stage 4 (A2): Der Zeuge auf der Brücke
+@meta level=2 n=4 cefr=A2 title="Der Zeuge auf der Brücke" title_ar="الشاهد على الجسر" title_en="The Witness on the Bridge" case="Ein Signal ohne Zug" case_ar="إشارة من غير قطر" case_en="A Signal Without a Train"
+
+@cine
+shot sc01a cam=push fx=rain
+N: Donnerstag. Ein Brief ist angekommen. Ein Zeuge. Endlich, sagt die Bahn. || الخميس. وصل خطاب. شاهد. أخيرًا، تقول شركة القطارات. || Thursday. A letter has arrived. A witness. Finally, says the railway.
+shot sc01b cam=left
+YUSUF: Ein Fahrgast: Gustav Pohl. Er schreibt: „Ich habe auf der Brücke gestanden. Das Signal war rot. Der Zug ist schnell gefahren.“ || راكب: غوستاف بول. يكتب: "كنت واقفًا على الجسر. الإشارة كانت حمراء. القطار كان سريعًا." || A passenger: Gustav Pohl. He writes: "I was standing on the bridge. The signal was red. The train was going fast."
+JONAS: Schnell? Ich bin vierzig gefahren! || سريعًا؟ كنت أسير بسرعة أربعين! || Fast? I was doing forty!
+shot sc01c cam=rise
+N: Ein Notizbuch, ein Tablet, ein Rekorder. Und ein Brief ohne Telefonnummer. || دفتر، جهاز لوحي، مسجّل. وخطاب بلا رقم هاتف. || A notebook, a tablet, a recorder. And a letter with no phone number.
+shot sc01d cam=pull fx=pulse
+ME: Ein Zeuge, den niemand anrufen kann. Wir gehen auf die Brücke. || شاهد لا يستطيع أحد الاتصال به. سنذهب إلى الجسر. || A witness nobody can call. We're going to the bridge.
+
+@cine
+shot sc02a cam=orbit fx=rain
+N: Die Fußgängerbrücke über die Gleise. Ein Glasdach. Regen. || جسر المشاة فوق القضبان. سقف زجاجي. مطر. || The footbridge over the tracks. A glass roof. Rain.
+shot sc02b cam=push fx=rain
+ME: Wo ist das Signal S7? Von hier sehe ich es nicht. || أين الإشارة S7؟ لا أراها من هنا. || Where is signal S7? I can't see it from here.
+YUSUF: Hinter dem Dach. Man sieht nur das Gleis, nicht das Licht. || خلف السقف. نرى القضبان فقط، لا الضوء. || Behind the roof. You only see the track, not the light.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass Herr Pohl am Dienstag um 6:12 Uhr nicht auf der Brücke war? || أي دليل يُظهر أن السيد بول لم يكن على الجسر يوم الثلاثاء الساعة 6:12؟ || Which evidence shows that Mr Pohl wasn't on the bridge on Tuesday at 6:12?
+card a sc02c | Nasses Geländer || درابزين مبلول || Wet railing
+> Das Glas ist nass und dunkel. || الزجاج مبلول ومعتم. || The glass is wet and dark.
+card b sc01c | Aushang der Bahn || إعلان شركة القطارات || Railway notice
+> Brücke Nord gesperrt: Montag bis Mittwoch, 22:00 – 07:00 Uhr || جسر الشمال مغلق: من الاثنين إلى الأربعاء، 22:00 – 07:00 || North bridge closed: Monday to Wednesday, 10 pm – 7 am
+> Grund: Bauarbeiten am Dach || السبب: أعمال بناء في السقف || Reason: work on the roof
+card c sc02d | Foto von Mara || صورة مارا || Mara's photo
+> Von der Brücke: kein Blick auf S7. || من الجسر: لا رؤية للإشارة S7. || From the bridge: no view of S7.
+answer b
+why: Am Dienstag um 6:12 Uhr war die Brücke gesperrt. Niemand konnte dort stehen. Maras Foto zeigt nur: Man sieht S7 nicht – das ist auch wichtig, aber es zeigt nicht, dass er nicht da war. || يوم الثلاثاء الساعة 6:12 كان الجسر مغلقًا. لا يمكن لأحد أن يقف هناك. صورة مارا تُظهر فقط: لا نرى S7 – وهذا مهم أيضًا، لكنه لا يُظهر أنه لم يكن هناك. || On Tuesday at 6:12 the bridge was closed. Nobody could stand there. Mara's photo only shows: you can't see S7 – that matters too, but it doesn't show he wasn't there.
+hint: Die Frage ist: WAR er da? Nicht: Was konnte er sehen? || السؤال: هل كان هناك؟ وليس: ماذا كان يستطيع أن يرى؟ || The question is: WAS he there? Not: what could he see?
+
+@interview BIRGIT sc03d sc03a
+ME: Frau Lenz, der Brief ist zuerst bei Ihnen angekommen. || سيدة لينتس، الخطاب وصل إليكِ أولًا. || Ms Lenz, the letter arrived with you first.
+q wie: Wie ist der Brief zu Ihnen gekommen? || كيف وصل الخطاب إليكِ؟ || How did the letter reach you?
+BIRGIT: Mit der Hauspost. Nicht mit der normalen Post. Ohne Briefmarke. || بالبريد الداخلي. ليس بالبريد العادي. بلا طابع. || By internal mail. Not by normal post. Without a stamp.
+note wie: Brief kam mit der Hauspost der Stadt, ohne Briefmarke. || الخطاب وصل بالبريد الداخلي للمدينة، بلا طابع. || Letter came by the city's internal mail, no stamp.
+q wann: Wann ist er gekommen? || متى وصل؟ || When did it come?
+BIRGIT: Am Mittwochmorgen. Einen Tag nach dem Vorfall. Sehr schnell, finde ich. || صباح الأربعاء. بعد الحادثة بيوم. سريع جدًا في رأيي. || On Wednesday morning. One day after the incident. Very fast, I think.
+note wann: Brief kam Mittwochmorgen – einen Tag nach dem Vorfall. || الخطاب وصل صباح الأربعاء – بعد الحادثة بيوم. || Letter came Wednesday morning – one day after the incident.
+q pohl: Kennen Sie Gustav Pohl? || هل تعرفين غوستاف بول؟ || Do you know Gustav Pohl?
+BIRGIT: Nein. Ich habe im Telefonbuch gesucht. Es gibt keinen Gustav Pohl in Lindenhafen. || لا. بحثتُ في دليل الهاتف. لا يوجد غوستاف بول في لينْدِنهافن. || No. I looked in the phone book. There is no Gustav Pohl in Lindenhafen.
+note pohl: Kein Gustav Pohl in Lindenhafen gefunden. || لم يُعثر على غوستاف بول في لينْدِنهافن. || No Gustav Pohl found in Lindenhafen.
+q drucker: Was sehen Sie unten auf dem Papier? || ماذا ترين أسفل الورقة؟ || What do you see at the bottom of the paper?
+BIRGIT: Eine kleine Nummer. Ganz klein. „D-412“. Das drucken die Drucker der Stadt immer. || رقم صغير. صغير جدًا. "D-412". طابعات المدينة تطبعه دائمًا. || A small number. Very small. "D-412". The city's printers always print that.
+note drucker: Druckercode auf dem Brief: D-412 (Drucker der Stadt). || كود الطابعة على الخطاب: D-412 (طابعة تابعة للمدينة). || Printer code on the letter: D-412 (city printer).
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Hauspost. Ein Druckercode. Ein Mann, den es nicht gibt. Der Brief kommt aus einem Büro der Stadt. || بريد داخلي. كود طابعة. رجل غير موجود. الخطاب جاء من مكتب تابع للمدينة. || Internal mail. A printer code. A man who doesn't exist. The letter comes from a city office.
+shot sc03c cam=push fx=pulse
+ME: Jemand will, dass Jonas schuldig ist. Schnell. Bevor wir das Signal prüfen. || شخص ما يريد أن يكون يوناس مذنبًا. بسرعة. قبل أن نفحص الإشارة. || Someone wants Jonas to be guilty. Fast. Before we check the signal.
+
+@compare sc04c
+ask: Der Brief und der Plan der Brücke. Welcher Satz im Brief kann nicht stimmen? || الخطاب وخريطة الجسر. أي جملة في الخطاب لا يمكن أن تكون صحيحة؟ || The letter and the plan of the bridge. Which sentence in the letter can't be true?
+doc A | Brief von „Gustav Pohl“ || خطاب من "غوستاف بول" || Letter from "Gustav Pohl"
+> [p1] Ich bin jeden Morgen mit dem Hund unterwegs. || أخرج كل صباح مع الكلب. || I'm out with the dog every morning.
+> [p2] Ich habe auf der Brücke gestanden und direkt auf das rote Licht von S7 gesehen. || وقفتُ على الجسر ونظرتُ مباشرة إلى الضوء الأحمر للإشارة S7. || I stood on the bridge and looked straight at the red light of S7.
+> [p3] Es hat stark geregnet. || كانت تمطر بشدة. || It was raining hard.
+doc B | Plan: Brücke Nord und Signal S7 || الخريطة: جسر الشمال والإشارة S7 || Plan: North bridge and signal S7
+> Das Signal steht 40 Meter hinter der Brücke. || الإشارة تقع على بُعد 40 مترًا خلف الجسر. || The signal stands 40 metres behind the bridge.
+> Das Licht zeigt nach Süden, zum Zug. Von der Brücke sieht man nur die Rückseite. || الضوء يتجه جنوبًا نحو القطار. من الجسر لا يُرى إلا ظهر الإشارة. || The light faces south, towards the train. From the bridge you only see the back.
+answer p2
+why: Von der Brücke sieht man nur die Rückseite des Signals. Das rote Licht kann man dort nicht sehen. || من الجسر لا يُرى إلا ظهر الإشارة. لا يمكن رؤية الضوء الأحمر من هناك. || From the bridge you only see the back of the signal. You can't see the red light from there.
+hint: In welche Richtung zeigt das Licht? || في أي اتجاه يتجه الضوء؟ || Which way does the light face?
+
+@cine
+shot sc04a cam=orbit
+JONAS: Also hat jemand einen falschen Zeugen gemacht. Gegen mich. Warum? || إذن صنع شخص ما شاهدًا مزيفًا. ضدي. لماذا؟ || So someone made up a fake witness. Against me. Why?
+shot sc04b cam=left
+YUSUF: Wenn der Fahrer schuld ist, prüft niemand das Signal. Und niemand prüft die Firma. || إذا كان السائق هو المذنب، لن يفحص أحد الإشارة. ولن يفحص أحد الشركة. || If the driver is to blame, nobody checks the signal. And nobody checks the company.
+shot sc04d cam=push
+JONAS: Ich habe zwei Kinder. Ich bin nur ein Fahrer. || عندي طفلان. أنا مجرد سائق. || I have two children. I'm just a driver.
+
+@rhythm sc05a sec=12 bpm=104
+stmt t1 YUSUF: Der Brief kam mit der Hauspost der Stadt. || الخطاب وصل بالبريد الداخلي للمدينة. || The letter came by the city's internal mail.
+stmt t2 BIRGIT: Gustav Pohl wohnt in Lindenhafen. || غوستاف بول يسكن في لينْدِنهافن. || Gustav Pohl lives in Lindenhafen.
+stmt t3 JONAS: Von der Brücke sieht man das rote Licht nicht. || من الجسر لا يُرى الضوء الأحمر. || You can't see the red light from the bridge.
+stmt t4 YUSUF: Die Brücke war am Dienstagmorgen offen. || الجسر كان مفتوحًا صباح الثلاثاء. || The bridge was open on Tuesday morning.
+stmt t5 BIRGIT: Der Druckercode D-412 kommt von einem Drucker der Stadt. || كود الطابعة D-412 يأتي من طابعة تابعة للمدينة. || Printer code D-412 comes from a city printer.
+stmt t6 PHONE: Hier spricht Gustav Pohl. Ich habe am Dienstag alles von der Brücke gesehen. || هنا غوستاف بول. رأيتُ كل شيء من الجسر يوم الثلاثاء. || This is Gustav Pohl. I saw everything from the bridge on Tuesday.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=LUEGE
+why t1: Das hat Birgit gesagt: ohne Briefmarke, mit der Hauspost. || هذا ما قالته بيرغيت: بلا طابع، بالبريد الداخلي. || Birgit said so: no stamp, internal mail.
+why t2: Birgit hat gesucht und keinen Pohl gefunden. Wer das sagt, irrt sich. || بيرغيت بحثت ولم تجد أي بول. من يقول ذلك مخطئ. || Birgit searched and found no Pohl. Whoever says this is mistaken.
+why t3: Der Plan: Von der Brücke sieht man nur die Rückseite. || الخريطة: من الجسر لا يُرى إلا ظهر الإشارة. || The plan: from the bridge you only see the back.
+why t4: Der Aushang: gesperrt bis 7:00 Uhr. Wer das glaubt, irrt sich. || الإعلان: مغلق حتى 7:00. من يصدّق ذلك مخطئ. || The notice: closed until 7:00. Whoever believes it is mistaken.
+why t5: Das hat Birgit erklärt. || هذا ما شرحته بيرغيت. || Birgit explained that.
+why t6: Die Brücke war gesperrt, und einen Gustav Pohl gibt es in Lindenhafen nicht. Wer so anruft, lügt bewusst. || الجسر كان مغلقًا، ولا يوجد غوستاف بول في لينْدِنهافن. من يتصل هكذا يكذب عن قصد. || The bridge was closed, and there is no Gustav Pohl in Lindenhafen. Whoever calls like this is lying on purpose.
+
+@cine
+shot sc05b cam=left
+YUSUF: Ich habe die Nummer D-412 gesucht. Der Drucker steht im Rathaus. Vierter Stock. || بحثتُ عن الرقم D-412. الطابعة في مبنى البلدية. الطابق الرابع. || I looked up the number D-412. The printer is in the town hall. Fourth floor.
+shot sc05c cam=push fx=flicker
+N: Zwei Blätter nebeneinander. Links der Zeugenbrief. Rechts ein alter Brief der Stabsstelle Dokumente und Förderung. Dieselbe Schrift. Derselbe Code. || ورقتان جنبًا إلى جنب. على اليسار خطاب الشاهد. على اليمين خطاب قديم من وحدة الوثائق والتمويل. نفس الخط. نفس الكود. || Two sheets side by side. On the left the witness letter. On the right an old letter from the Office for Records and Grants. The same font. The same code.
+shot sc05d cam=pull fx=pulse
+ME: Vierter Stock. Zimmer 4.12. Das kenne ich. || الطابق الرابع. الغرفة 4.12. أعرف هذا المكان. || Fourth floor. Room 4.12. I know that.
+
+@choice sc05d
+ask: Urteil für heute: Was ist der Brief von „Gustav Pohl“? || حكم اليوم: ما حقيقة خطاب "غوستاف بول"؟ || Today's verdict: what is the letter from "Gustav Pohl"?
+opt a: Ein echter Zeuge, der sich beim Licht geirrt hat. || شاهد حقيقي أخطأ في الضوء. || A real witness who was mistaken about the light.
+opt b: Eine Lüge: ein falscher Zeuge, geschrieben in einem Büro der Stadt. || كذبة: شاهد مزيّف، مكتوب في مكتب تابع للمدينة. || A lie: a fake witness, written in a city office.
+opt c: Ein Brief von Birgit. || خطاب من بيرغيت. || A letter from Birgit.
+answer b
+why: Brücke gesperrt, Licht nicht sichtbar, kein Pohl in der Stadt, Hauspost, Drucker im Rathaus. Ein Irrtum hat keinen Druckercode. Das ist eine bewusste Lüge. || الجسر مغلق، الضوء غير مرئي، لا يوجد بول في المدينة، بريد داخلي، طابعة في البلدية. الخطأ ليس له كود طابعة. هذه كذبة متعمدة. || Bridge closed, light not visible, no Pohl in the city, internal mail, printer in the town hall. A mistake doesn't have a printer code. This is a deliberate lie.
+hint: Kann ein Mensch, den es nicht gibt, sich irren? || هل يمكن لشخص غير موجود أن يخطئ؟ || Can a person who doesn't exist be mistaken?
+
+@debrief
+reveal: Der Zeuge war erfunden. Jemand im vierten Stock des Rathauses wollte schnell einen Schuldigen: den Fahrer. Und wieder führt die Spur in die Stabsstelle Dokumente und Förderung. || الشاهد كان مختلَقًا. شخص في الطابق الرابع بالبلدية أراد مذنبًا بسرعة: السائق. ومرة أخرى يقود الخيط إلى وحدة الوثائق والتمويل. || The witness was invented. Someone on the fourth floor of the town hall wanted a culprit quickly: the driver. And once again the trail leads to the Office for Records and Grants.
+phrase: Von hier sehe ich es nicht. || لا أراه من هنا. || I can't see it from here.
+phrase: Sehr schnell, finde ich. || سريع جدًا في رأيي. || Very fast, I think.
+phrase: Das kenne ich. || أعرف هذا. || I know that.
+word: der Zeuge || الشاهد || the witness
+word: die Brücke || الجسر || the bridge
+word: gesperrt || مغلق (ممنوع المرور) || closed
+word: die Hauspost || البريد الداخلي || the internal mail
+word: der Drucker || الطابعة || the printer

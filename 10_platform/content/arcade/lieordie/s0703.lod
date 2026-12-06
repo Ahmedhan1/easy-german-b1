@@ -1,0 +1,123 @@
+# S07 Die Anhörung – Stage 3 (B2+): Die graue Tür
+@meta level=7 n=3 cefr=B2+ title="Die graue Tür" title_ar="الباب الرمادي" title_en="The Grey Door" case="Die Anhörung" case_ar="جلسة الاستماع" case_en="The Hearing"
+
+@cine
+shot sc01a cam=push
+N: Zwei Tage vor der Anhörung. Yusuf hat eine Liste aus dem Hausdienst-System. Eine Zeile ist gelb markiert: „Hofkamera – 14.03., ab 18 Uhr – Wartung.“ || قبل جلسة الاستماع بيومين. يوسف لديه قائمة من نظام خدمة المبنى. سطر واحد مظلل بالأصفر: "كاميرا الفناء – 14.03، من الساعة 18 – صيانة." || Two days before the hearing. Yusuf has a list from the building-services system. One line is highlighted yellow: "Yard camera – 14 March, from 6 pm – maintenance."
+shot sc01b cam=left
+YUSUF: Wartung bedeutet: Das Bild geht nicht mehr ins Netz. Aber manche alten Kameras haben einen eigenen Speicher im Technikraum. Der läuft weiter, bis jemand den Stecker zieht. || الصيانة تعني: الصورة لم تعد تصل إلى الشبكة. لكن بعض الكاميرات القديمة لها ذاكرة خاصة في غرفة التقنية. وتستمر في التسجيل إلى أن يسحب أحد القابس. || Maintenance means: the image no longer goes to the network. But some old cameras have their own storage in the technical room. It keeps running until someone pulls the plug.
+shot sc01c cam=rise
+N: Blätter, ein Rekorder, ein Tablet. Der Wartungsauftrag ist ein einziges Formular. Unten rechts: Auftraggeber Stabsstelle, Zimmer 4.12. Kürzel: K. E. || أوراق، مسجّل، جهاز لوحي. أمر الصيانة استمارة واحدة. في الأسفل يمينًا: الجهة الطالبة الوحدة، الغرفة 4.12. الاختصار: ك. إ. || Sheets, a recorder, a tablet. The maintenance order is a single form. Bottom right: requested by the Office, room 4.12. Initials: K. E.
+shot sc01d cam=pull fx=pulse
+TESSA: Den Technikraum kenne ich. Im Keller, am Ende des Flurs, hinter einer grauen Tür. Ich musste dort einmal Kabelpläne holen. || أعرف غرفة التقنية. في القبو، في نهاية الممر، خلف باب رمادي. اضطررتُ مرة لإحضار مخططات الكابلات من هناك. || I know the technical room. In the basement, at the end of the corridor, behind a grey door. I once had to fetch cable plans from there.
+
+@cine
+shot sc02a cam=orbit fx=dust
+N: Der Kellerflur. Nackte Wände, ein paar Kisten, ein Laptop auf einem Tischchen. Am Ende eine graue Tür ohne Schild. || ممر القبو. جدران عارية، بضعة صناديق، حاسوب محمول على طاولة صغيرة. وفي النهاية باب رمادي بلا لافتة. || The basement corridor. Bare walls, a few boxes, a laptop on a small table. At the end a grey door with no sign.
+shot sc02b cam=push fx=dust
+TESSA: Da. Durch diesen Flur sind in jener Nacht die Kisten gefahren. Der Aufzug ist dort links. Und die Tür hier – das ist der Technikraum. || هناك. عبر هذا الممر مرّت الصناديق تلك الليلة. المصعد هناك على اليسار. وهذا الباب – هو غرفة التقنية. || There. The boxes went through this corridor that night. The lift is there on the left. And this door – that's the technical room.
+shot sc02c cam=rise fx=dust
+N: Eine Hand auf einem ausgedruckten Standbild, schwarzweiß, körnig. Zeitstempel: 15.03., 00:09 Uhr. Ein Hoftor. Ein Mann im dunklen Anzug, der das Tor aufhält. || يد على صورة ثابتة مطبوعة، بالأبيض والأسود، محببة. الختم الزمني: 15.03، 00:09. بوابة فناء. رجل في بدلة داكنة يُمسك البوابة مفتوحة. || A hand on a printed still, black and white, grainy. Timestamp: 15 March, 0:09 am. A yard gate. A man in a dark suit holding the gate open.
+shot sc02d cam=left fx=dust
+ME: Der Speicher lief weiter. Er hat die Wartung nicht mitbekommen. Maschinen lassen sich nicht unter Druck setzen. || الذاكرة استمرت في التسجيل. لم تعلم بالصيانة. الآلات لا يمكن الضغط عليها. || The storage kept running. It didn't notice the maintenance. Machines can't be put under pressure.
+
+@inspect sc02c
+ask: Was darf die Prüfstelle aus dem Standbild von 00:09 Uhr vor dem Ausschuss sicher ableiten? || ما الذي يمكن لمكتب الرقابة أن يستنتجه بثقة من الصورة الثابتة الساعة 00:09 أمام اللجنة؟ || What may the audit office safely conclude from the 0:09 still before the committee?
+card a sc02c | Standbild Hofkamera || صورة كاميرا الفناء الثابتة || Yard camera still
+> 00:09 Uhr: Mann im dunklen Anzug hält das Hoftor auf; Gesicht halb im Schatten. Lieferwagen LH-SN 412 im Bild. || 00:09: رجل في بدلة داكنة يُمسك بوابة الفناء؛ وجهه نصفه في الظل. الشاحنة LH-SN 412 في الصورة. || 0:09: man in a dark suit holds the yard gate open; face half in shadow. Van LH-SN 412 in the frame.
+card b sc01c | Wartungsauftrag || أمر الصيانة || Maintenance order
+> Hofkamera „Wartung“ ab 14.03., 18 Uhr; Auftraggeber Zimmer 4.12, Kürzel K. E. Kein Techniker ist eingetragen. || كاميرا الفناء "صيانة" من 14.03 الساعة 18؛ الجهة الطالبة الغرفة 4.12، الاختصار ك. إ. لا يوجد فنّي مسجل. || Yard camera "maintenance" from 14 March, 6 pm; requested by room 4.12, initials K. E. No technician is recorded.
+card c sc01a | Eine mögliche Folgerung || استنتاج محتمل || A possible conclusion
+> „Das Bild zeigt eindeutig Konrad Eber, wie er die Kisten abtransportieren lässt.“ || "الصورة تُظهر بوضوح كونراد إيبر وهو يأمر بنقل الصناديق." || "The image clearly shows Konrad Eber having the boxes taken away."
+answer b
+why: Das Standbild allein identifiziert niemanden: Das Gesicht liegt im Schatten, ein dunkler Anzug ist kein Name. Sicher ist aber: Die Kamera wurde aus Zimmer 4.12 „in Wartung“ gesetzt – ohne Techniker, sechs Stunden vor dem Abtransport. Folgerung c geht weiter, als die Belege tragen. || الصورة الثابتة وحدها لا تحدد أحدًا: الوجه في الظل، والبدلة الداكنة ليست اسمًا. لكن الثابت: الكاميرا وُضعت "في الصيانة" من الغرفة 4.12 – بلا فنّي، قبل النقل بست ساعات. والاستنتاج ج يذهب أبعد مما تحمله الأدلة. || The still alone identifies nobody: the face is in shadow, a dark suit isn't a name. But what is certain: the camera was put "into maintenance" from room 4.12 – with no technician, six hours before the removal. Conclusion c goes further than the evidence supports.
+hint: Ein Gesicht im Schatten ist kein Beweis. Ein Formular mit Kürzel schon. || الوجه في الظل ليس دليلًا. أما الاستمارة ذات الاختصار فدليل. || A face in shadow isn't proof. A form with initials is.
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, Sie waren in jener Nacht im Haus. Ich möchte, dass Sie sich das Standbild ansehen – und nur sagen, was Sie wirklich wissen. || سيدة براندت، كنتِ في المبنى تلك الليلة. أريدك أن تنظري إلى الصورة الثابتة – وأن تقولي فقط ما تعرفينه حقًا. || Ms Brandt, you were in the building that night. I'd like you to look at the still – and only say what you really know.
+q tor: Haben Sie das Hoftor um 00:09 Uhr gesehen? || هل رأيتِ بوابة الفناء الساعة 00:09؟ || Did you see the yard gate at 0:09?
+TESSA: Ich stand am Fenster im ersten Stock. Ich habe gesehen, dass jemand das Tor aufhielt. Eine Silhouette. Ich habe mich damals gefragt, wer so spät noch einen Anzug trägt. || كنتُ واقفة عند النافذة في الطابق الأول. رأيتُ أن أحدًا يُمسك البوابة. ظلّ شخص. وتساءلتُ حينها من يرتدي بدلة في هذا الوقت المتأخر. || I was standing at the window on the first floor. I saw someone holding the gate open. A silhouette. I wondered at the time who still wears a suit so late.
+note tor: Tessa sah vom ersten Stock eine Silhouette im Anzug am Tor – ohne Gesicht. || تيسا رأت من الطابق الأول ظلّ شخص في بدلة عند البوابة – بلا وجه. || From the first floor Tessa saw a silhouette in a suit at the gate – no face.
+q erkennen: Erkennen Sie den Mann auf dem Bild? || هل تتعرفين على الرجل في الصورة؟ || Do you recognise the man in the picture?
+TESSA: Ich habe eine Vermutung. Aber ich werde vor dem Ausschuss keinen Namen nennen, den ich nicht beweisen kann. Einmal habe ich etwas unterschrieben, das nicht stimmte. Das passiert mir nicht noch einmal. || لديّ ظنّ. لكنني لن أذكر أمام اللجنة اسمًا لا أستطيع إثباته. مرة وقّعتُ على شيء غير صحيح. ولن يتكرر ذلك معي. || I have a suspicion. But I won't name anyone before the committee whom I can't prove. Once I signed something that wasn't true. That won't happen to me again.
+note erkennen: Tessa nennt keinen Namen, den sie nicht beweisen kann. || تيسا لا تذكر اسمًا لا تستطيع إثباته. || Tessa names no one she can't prove.
+q wagen: Was sehen Sie sonst auf dem Bild? || ماذا ترين أيضًا في الصورة؟ || What else do you see in the picture?
+TESSA: Den Lieferwagen. LH-SN 412. Denselben, den ich gesehen habe. Und die Kisten mit dem roten Klebeband auf der Ladefläche. Das kann ich bezeugen. || الشاحنة. LH-SN 412. نفس الشاحنة التي رأيتها. والصناديق ذات الشريط الأحمر في صندوق التحميل. هذا أستطيع أن أشهد به. || The van. LH-SN 412. The same one I saw. And the boxes with the red tape on the loading area. That I can testify to.
+note wagen: Tessa bestätigt Lieferwagen LH-SN 412 und Kisten mit rotem Klebeband auf dem Standbild. || تيسا تؤكد الشاحنة LH-SN 412 والصناديق ذات الشريط الأحمر في الصورة. || Tessa confirms van LH-SN 412 and boxes with red tape in the still.
+q technik: Wer hat Zugang zum Technikraum? || من لديه صلاحية الدخول إلى غرفة التقنية؟ || Who has access to the technical room?
+TESSA: Der Hausdienst. Und die Stabsstelle, für Notfälle. Aber Herr Eber wusste, glaube ich, nicht einmal, dass es diesen Speicher gibt. Er hat nur das Netz abgestellt. || خدمة المبنى. والوحدة، لحالات الطوارئ. لكن السيد إيبر، على ما أظن، لم يكن يعرف حتى بوجود هذه الذاكرة. لقد أوقف الشبكة فقط. || Building services. And the Office, for emergencies. But Mr Eber, I think, didn't even know this storage existed. He only switched off the network.
+note technik: Laut Tessa wusste Eber vermutlich nichts vom lokalen Speicher – nur das Netz wurde abgestellt. || حسب تيسا، لم يكن إيبر يعرف على الأرجح بالذاكرة المحلية – أُوقفت الشبكة فقط. || According to Tessa, Eber probably didn't know about the local storage – only the network was switched off.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Das ist die stärkste Zeugin, die wir haben können. Sie hätte den Namen sagen können, und jeder hätte ihr geglaubt. Sie hat es nicht getan. || هذه أقوى شاهدة يمكن أن نحصل عليها. كان بإمكانها أن تقول الاسم، وكان الجميع سيصدّقها. لكنها لم تفعل. || That's the strongest witness we could have. She could have said the name, and everyone would have believed her. She didn't.
+shot sc03c cam=push fx=pulse
+N: Der Rekorder, ein Blatt. Was Tessa nicht sagt, kann die Gegenseite nicht angreifen. || المسجّل، ورقة. ما لا تقوله تيسا لا يستطيع الطرف الآخر مهاجمته. || The recorder, a sheet. What Tessa doesn't say, the other side can't attack.
+shot sc03d cam=rise
+ME: Den Namen bringt ein anderer Beleg. Yusuf – um wie viel Uhr hat Ebers Transponder das Rathaus betreten? || الاسم سيأتي به دليل آخر. يوسف – في أي ساعة دخلت شريحة إيبر مبنى البلدية؟ || Another piece of evidence will bring the name. Yusuf – at what time did Eber's transponder enter the town hall?
+
+@order sc04c
+ask: Rekonstruiere die Nacht vom 14. auf den 15. März. Bring die Ereignisse in die richtige Reihenfolge. || أعد بناء ليلة 14 إلى 15 مارس. رتّب الأحداث بالترتيب الصحيح. || Reconstruct the night of 14 to 15 March. Put the events in the right order.
+item a: Die Hofkamera wird aus Zimmer 4.12 „in Wartung“ gesetzt. || كاميرا الفناء توضع "في الصيانة" من الغرفة 4.12. || The yard camera is put "into maintenance" from room 4.12.
+item b: Tessa bekommt einen Anruf: Sie soll ins Büro kommen und Kisten zählen. || تيسا تتلقى اتصالًا: عليها أن تأتي إلى المكتب وتعدّ الصناديق. || Tessa gets a call: she's to come to the office and count boxes.
+item c: Tessas Karte öffnet den Seiteneingang. || بطاقة تيسا تفتح المدخل الجانبي. || Tessa's card opens the side entrance.
+item d: Ein Mann im Anzug hält das Hoftor auf; der Lieferwagen steht im Hof. || رجل في بدلة يُمسك بوابة الفناء؛ والشاحنة في الفناء. || A man in a suit holds the yard gate open; the van stands in the yard.
+item e: Der Lieferwagen LH-SN 412 verlässt den Hof. || الشاحنة LH-SN 412 تغادر الفناء. || Van LH-SN 412 leaves the yard.
+item f: Ebers Transponder öffnet den Haupteingang. || شريحة إيبر تفتح المدخل الرئيسي. || Eber's transponder opens the main entrance.
+answer a,b,c,d,e,f
+why: 18:00 Uhr Wartung – 22:30 Uhr Anruf – 23:38 Uhr Seiteneingang – 00:09 Uhr Hoftor – 00:15 Uhr Abfahrt – 01:52 Uhr Haupteingang. Wer um 00:09 Uhr am Tor stand, war nicht im Haus – erst eineinhalb Stunden später öffnet Ebers Transponder die Tür. || 18:00 الصيانة – 22:30 الاتصال – 23:38 المدخل الجانبي – 00:09 البوابة – 00:15 المغادرة – 01:52 المدخل الرئيسي. من وقف عند البوابة الساعة 00:09 لم يكن داخل المبنى – فشريحة إيبر لا تفتح الباب إلا بعد ساعة ونصف. || 6 pm maintenance – 10:30 pm call – 11:38 pm side entrance – 0:09 am gate – 0:15 departure – 1:52 main entrance. Whoever stood at the gate at 0:09 wasn't inside the building – Eber's transponder only opens the door an hour and a half later.
+hint: Die Kamera musste blind sein, bevor jemand angerufen wurde. || كان لا بد أن تكون الكاميرا عمياء قبل أن يُتصل بأحد. || The camera had to be blind before anyone was called.
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Ein Mann im Anzug am Tor um 00:09 Uhr. Kein Transponder im Haus bis 01:52 Uhr. Dann Ebers Transponder. Er hat draußen gewartet, bis der Wagen weg war. Und ist dann hineingegangen, um die Versionen anzulegen. || رجل في بدلة عند البوابة الساعة 00:09. لا شريحة في المبنى حتى 01:52. ثم شريحة إيبر. انتظر في الخارج حتى رحلت الشاحنة. ثم دخل ليُنشئ الصيغ. || A man in a suit at the gate at 0:09. No transponder in the building until 1:52. Then Eber's transponder. He waited outside until the van was gone. And then went in to create the versions.
+shot sc04b cam=push
+NORA: Das ist eine schlüssige Erklärung. Aber wir sagen „schlüssig“, nicht „bewiesen“. Der Ausschuss soll selbst den letzten Schritt gehen. || هذا تفسير متماسك. لكننا نقول "متماسك"، لا "مثبت". على اللجنة أن تخطو الخطوة الأخيرة بنفسها. || That's a coherent explanation. But we say "coherent", not "proven". The committee should take the last step itself.
+shot sc04c cam=rise
+N: Ein Bilderrahmen, zwei Blätter mit Balken, der Rekorder. Das Standbild wird nicht vergrößert, nicht geschärft, nicht bearbeitet. Es kommt so in den Umschlag, wie die Kamera es gespeichert hat. || إطار صورة، ورقتان بأشرطة، المسجّل. الصورة الثابتة لن تُكبَّر، ولن تُوضَّح، ولن تُعدَّل. ستدخل المظروف كما حفظتها الكاميرا. || A picture frame, two sheets with bars, the recorder. The still won't be enlarged, sharpened or edited. It goes into the envelope exactly as the camera stored it.
+shot sc04d cam=left
+TESSA: Wenn ich damals nach unten gegangen wäre, hätte ich ihn vielleicht erkannt. Ich bin oben geblieben. Heute bin ich froh darüber – sonst wäre ich jetzt eine Zeugin mit einer Meinung. || لو نزلتُ حينها، ربما كنتُ تعرفتُ عليه. لكنني بقيتُ في الأعلى. واليوم أنا سعيدة بذلك – وإلا لكنتُ الآن شاهدة لديها رأي. || If I had gone down back then, I might have recognised him. I stayed upstairs. Today I'm glad – otherwise I'd now be a witness with an opinion.
+
+@rhythm sc05a sec=8 bpm=136
+stmt t1 YUSUF: Der Wartungsauftrag für die Hofkamera kam aus Zimmer 4.12. || أمر صيانة كاميرا الفناء جاء من الغرفة 4.12. || The maintenance order for the yard camera came from room 4.12.
+stmt t2 PHONE: Hausdienst hier. Die Hofkamera wurde am 14. März von unserem Techniker gewartet. || هنا خدمة المبنى. كاميرا الفناء صانها فنّيّنا في 14 مارس. || Building services here. The yard camera was maintained by our technician on 14 March.
+stmt t3 TESSA: Ich habe das Gesicht des Mannes am Tor erkannt. || تعرفتُ على وجه الرجل عند البوابة. || I recognised the face of the man at the gate.
+stmt t4 NORA: Das Standbild zeigt den Lieferwagen LH-SN 412. || الصورة الثابتة تُظهر الشاحنة LH-SN 412. || The still shows van LH-SN 412.
+stmt t5 YUSUF: Ebers Transponder betrat das Rathaus erst um 01:52 Uhr. || شريحة إيبر لم تدخل مبنى البلدية إلا الساعة 01:52. || Eber's transponder only entered the town hall at 1:52 am.
+stmt t6 MEMO: Wir sollten das Standbild schärfen, damit man das Gesicht besser sieht. || يجب أن نوضّح الصورة الثابتة حتى يُرى الوجه بشكل أفضل. || We should sharpen the still so the face can be seen better.
+answer t1=WAHR, t2=IRRTUM, t3=LUEGE, t4=WAHR, t5=WAHR, t6=IRRTUM
+why t1: Auftraggeber Zimmer 4.12, Kürzel K. E. || الجهة الطالبة الغرفة 4.12، الاختصار ك. إ. || Requested by room 4.12, initials K. E.
+why t2: Auf dem Auftrag ist kein Techniker eingetragen. Der Hausdienst verlässt sich auf das, was im System steht – und irrt sich. || لا يوجد فنّي مسجل في الأمر. خدمة المبنى تعتمد على ما في النظام – وتخطئ. || No technician is recorded on the order. Building services rely on what's in the system – and are mistaken.
+why t3: Tessa hat ausdrücklich gesagt: eine Silhouette, kein Gesicht. Wer ihr das in den Mund legt, lügt. || تيسا قالت صراحة: ظلّ شخص، لا وجه. ومن يضع هذا على لسانها يكذب. || Tessa said explicitly: a silhouette, no face. Whoever puts this in her mouth is lying.
+why t4: Das Kennzeichen ist im Bild. || رقم اللوحة ظاهر في الصورة. || The number plate is in the picture.
+why t5: Eingangsprotokoll aus Umschlag sechs. || سجل المدخل من المظروف السادس. || Entrance log from envelope six.
+why t6: Ein bearbeitetes Bild verliert seinen Beweiswert. Gut gemeint – aber falsch. || الصورة المعدّلة تفقد قيمتها كدليل. نية حسنة – لكنها خاطئة. || An edited image loses its value as evidence. Well meant – but wrong.
+
+@cine
+shot sc05b cam=left
+YUSUF: Ich habe den Speicher kopiert, zweimal, mit Prüfsumme. Der Hausdienst hat den Vorgang unterschrieben. Niemand kann sagen, wir hätten etwas verändert. || نسختُ الذاكرة مرتين، مع رقم تحقق. وخدمة المبنى وقّعت على الإجراء. لا أحد يستطيع أن يقول إننا غيّرنا شيئًا. || I copied the storage twice, with a checksum. Building services signed off the procedure. Nobody can say we changed anything.
+shot sc05c cam=push fx=flicker
+N: Blätter, Kopfhörer, ein Telefon, ein Tablet. Achtzehn Stunden Video. Neun Sekunden davon kommen in den Umschlag. || أوراق، سماعات، هاتف، جهاز لوحي. ثماني عشرة ساعة من الفيديو. تسع ثوانٍ منها تدخل المظروف. || Sheets, headphones, a phone, a tablet. Eighteen hours of video. Nine seconds of it go into the envelope.
+shot sc05d cam=pull fx=pulse
+ME: Morgen spielen wir die Gegenseite. Nora, Sie sind Ebers Anwältin. Seien Sie unfair. || غدًا نلعب دور الطرف الآخر. نورا، أنتِ محامية إيبر. كوني غير منصفة. || Tomorrow we play the other side. Nora, you're Eber's lawyer. Be unfair.
+
+@choice sc05d
+ask: Wie stellt die Prüfstelle das Standbild im Umschlag dar? || كيف يعرض مكتب الرقابة الصورة الثابتة في المظروف؟ || How does the audit office present the still in the envelope?
+opt a: „Das Bild zeigt Konrad Eber am Hoftor.“ || "الصورة تُظهر كونراد إيبر عند بوابة الفناء." || "The picture shows Konrad Eber at the yard gate."
+opt b: „Unbearbeitetes Standbild, 00:09 Uhr: Person im Anzug am Tor, nicht identifiziert; Lieferwagen LH-SN 412. Die Kamera war per Auftrag aus Zimmer 4.12 ohne Techniker ‚in Wartung‘.“ || "صورة ثابتة غير معدّلة، 00:09: شخص في بدلة عند البوابة، غير محدد الهوية؛ الشاحنة LH-SN 412. الكاميرا كانت 'في الصيانة' بأمر من الغرفة 4.12 بلا فنّي." || "Unedited still, 0:09: person in a suit at the gate, not identified; van LH-SN 412. The camera was 'in maintenance' by order from room 4.12 with no technician."
+opt c: „Leider ist das Bild unscharf und daher wertlos.“ || "للأسف الصورة غير واضحة ولذلك لا قيمة لها." || "Unfortunately the picture is blurry and therefore worthless."
+answer b
+why: Satz b beschreibt genau, was das Bild zeigt und was nicht, und verbindet es mit einem eindeutigen Dokument. Satz a behauptet eine Identität, die das Bild nicht trägt. Satz c übersieht, dass Kennzeichen und Zeitstempel klar sind. || الجملة ب تصف بدقة ما تُظهره الصورة وما لا تُظهره، وتربطها بوثيقة واضحة. والجملة أ تدّعي هوية لا تحملها الصورة. والجملة ج تتجاهل أن رقم اللوحة والختم الزمني واضحان. || Sentence b describes exactly what the image shows and what it doesn't, and links it to an unambiguous document. Sentence a claims an identity the picture doesn't support. Sentence c overlooks that the plate and timestamp are clear.
+hint: Beschreiben, nicht deuten. || صِف، لا تفسّر. || Describe, don't interpret.
+
+@debrief
+reveal: Die Hofkamera war aus Zimmer 4.12 „in Wartung“ gesetzt – ohne Techniker. Ihr lokaler Speicher lief trotzdem weiter. Um 00:09 Uhr hält ein Mann im Anzug das Tor auf, der Lieferwagen LH-SN 412 steht im Hof. Das Gesicht ist nicht zu erkennen, und Tessa nennt keinen Namen. Ebers Transponder betritt das Haus erst um 01:52 Uhr – eine schlüssige Linie, die der Ausschuss selbst ziehen soll. || كاميرا الفناء وُضعت "في الصيانة" من الغرفة 4.12 – بلا فنّي. ومع ذلك استمرت ذاكرتها المحلية في التسجيل. في 00:09 يُمسك رجل في بدلة البوابة، والشاحنة LH-SN 412 في الفناء. الوجه غير واضح، وتيسا لا تذكر اسمًا. وشريحة إيبر لا تدخل المبنى إلا في 01:52 – خط متماسك على اللجنة أن تستنتجه بنفسها. || The yard camera was put "into maintenance" from room 4.12 – with no technician. Its local storage kept running anyway. At 0:09 a man in a suit holds the gate open; van LH-SN 412 stands in the yard. The face can't be made out, and Tessa names no one. Eber's transponder only enters the building at 1:52 – a coherent line the committee should draw itself.
+phrase: Ich werde keinen Namen nennen, den ich nicht beweisen kann. || لن أذكر اسمًا لا أستطيع إثباته. || I won't name anyone I can't prove.
+phrase: Das ist schlüssig, aber nicht bewiesen. || هذا متماسك، لكنه غير مثبت. || That's coherent but not proven.
+phrase: Beschreiben, nicht deuten. || صِف، لا تفسّر. || Describe, don't interpret.
+word: das Standbild || الصورة الثابتة (لقطة من فيديو) || the still
+word: der Zeitstempel || الختم الزمني || the timestamp
+word: die Prüfsumme || رقم التحقق || the checksum
+word: schlüssig || متماسك / منطقي || coherent
+word: der Beweiswert || قيمة الدليل || evidential value

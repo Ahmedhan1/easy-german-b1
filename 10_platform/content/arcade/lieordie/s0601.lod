@@ -1,0 +1,124 @@
+# S06 Das Haus der Versionen – Stage 1 (B2): Sieben Mappen
+@meta level=6 n=1 cefr=B2 title="Sieben Mappen" title_ar="سبعة مجلدات" title_en="Seven Folders" case="Das Haus der Versionen" case_ar="بيت الصيغ" case_en="The House of Versions"
+
+@cine
+shot sc01a cam=push
+N: Montag. Sieben schwarze Mappen auf einem Tisch im Stadtarchiv. In jeder derselbe Ratsbeschluss von 1989 – und in jeder ein anderer. || الاثنين. سبعة مجلدات سوداء على طاولة في أرشيف المدينة. في كل منها نفس قرار المجلس لعام 1989 – وفي كل منها قرار مختلف. || Monday. Seven black folders on a table in the city archive. In each the same 1989 council decision – and in each a different one.
+shot sc01b cam=left
+EBER: Konrad Eber, Leiter der Stabsstelle Dokumente und Förderung. Ich bin gekommen, um zu helfen. Für Dokumente ist schließlich meine Stelle zuständig. || كونراد إيبر، رئيس وحدة الوثائق والتمويل. جئتُ لأساعد. ففي النهاية، وحدتي هي المختصة بالوثائق. || Konrad Eber, head of the Office for Records and Grants. I've come to help. After all, my office is responsible for documents.
+shot sc01c cam=rise
+N: Mappen, ein Rekorder, ein Tablet. Eine Hand im weißen Handschuh. Lukas lässt niemanden ohne Handschuhe an die Akten. Auch keinen Abteilungsleiter. || مجلدات، مسجّل، جهاز لوحي. يد في قفاز أبيض. لوكاس لا يسمح لأحد بلمس الملفات بلا قفازات. ولا حتى لرئيس قسم. || Folders, a recorder, a tablet. A hand in a white glove. Lukas lets nobody touch the files without gloves. Not even a head of department.
+shot sc01d cam=pull fx=pulse
+ME: Herr Eber. Wir sind uns noch nie begegnet. Und doch habe ich das Gefühl, Sie seit fünf Fällen zu kennen. || سيد إيبر. لم نلتقِ من قبل. ومع ذلك أشعر أنني أعرفك منذ خمس قضايا. || Mr Eber. We've never met. And yet I feel I've known you for five cases.
+
+@cine
+shot sc02a cam=orbit fx=dust
+N: Die Regale des Archivs. Graue Kisten, Jahrzehnt für Jahrzehnt. Lukas hebt die erste Mappe heraus, als wäre sie aus Glas. || رفوف الأرشيف. صناديق رمادية، عقدًا بعد عقد. لوكاس يُخرج المجلد الأول كأنه من زجاج. || The archive shelves. Grey boxes, decade after decade. Lukas lifts out the first folder as if it were made of glass.
+shot sc02b cam=push fx=dust
+LUKAS: Jede Mappe hat einen Eintrag im Archivsystem. Wann sie angelegt wurde, von wem, mit welchem Recht. Das System vergisst nichts – es sei denn, man befiehlt es ihm. || لكل مجلد قيد في نظام الأرشيف. متى أُنشئ، ومن أنشأه، وبأي صلاحية. النظام لا ينسى شيئًا – إلا إذا أُمر بذلك. || Every folder has an entry in the archive system. When it was created, by whom, with what right. The system forgets nothing – unless it's ordered to.
+shot sc02c cam=rise fx=dust
+N: Sieben Mappen stehen, eine liegt offen. Eine weiße Seite – noch ohne Antwort. || سبعة مجلدات واقفة، وواحد مفتوح. صفحة بيضاء – بلا إجابة بعد. || Seven folders standing, one lying open. A white page – still without an answer.
+shot sc02d cam=left fx=dust
+ME: Dann lassen wir das System sprechen, bevor jemand es zum Schweigen bringt. || إذن لندع النظام يتكلم قبل أن يُسكته أحد. || Then let's let the system speak before someone silences it.
+
+@inspect sc02a
+ask: Welcher Beleg spricht am deutlichsten gegen einen zufälligen Systemfehler? || أي دليل يتعارض بوضوح أكبر مع فرضية خطأ عشوائي في النظام؟ || Which evidence speaks most clearly against a random system error?
+card a sc02c | Systemeintrag der sieben Versionen || قيد النظام للصيغ السبع || System entry of the seven versions
+> Angelegt am 15. März zwischen 02:10 und 02:40 Uhr – alle sieben über das Konto „SDF-Leitung“ mit Sonderrecht. || أُنشئت في 15 مارس بين 02:10 و02:40 – السبعة كلها عبر الحساب "رئاسة الوحدة" بصلاحية خاصة. || Created on 15 March between 2:10 and 2:40 am – all seven via the "SDF head" account with special rights.
+card b sc01c | Ebers Erklärung || توضيح إيبر || Eber's explanation
+> Bei der Digitalisierung 2019 sei es zu einem Systemfehler gekommen, der Dubletten erzeugt habe. || قال إنه حدث خلل في النظام أثناء الرقمنة عام 2019 أنتج نسخًا مكررة. || During digitisation in 2019 a system error had supposedly occurred that produced duplicates.
+card c sc04c | Inhalt der Mappen || محتوى المجلدات || Contents of the folders
+> Sieben Fassungen, sieben verschiedene Sätze zum Grundstück am alten Hafen. || سبع صيغ، سبع جمل مختلفة عن أرض الميناء القديم. || Seven versions, seven different sentences about the plot at the old harbour.
+answer a
+why: Ein zufälliger Fehler erzeugt keine sieben Fassungen in dreißig Minuten, nachts, über ein Konto mit Sonderrecht – drei Tage nach dem Abtransport der Kisten. Ebers Erklärung ist eine Behauptung, und die verschiedenen Inhalte zeigen nur, dass es Versionen gibt, nicht wer sie angelegt hat. || الخطأ العشوائي لا ينتج سبع صيغ في ثلاثين دقيقة، ليلًا، عبر حساب بصلاحية خاصة. توضيح إيبر مجرد ادعاء، والمحتويات المختلفة تُظهر فقط وجود صيغ، لا من أنشأها. || A random error doesn't produce seven versions in thirty minutes, at night, via an account with special rights. Eber's explanation is a claim, and the different contents only show versions exist, not who created them.
+hint: Achte auf Datum, Uhrzeit und Konto. || انتبه إلى التاريخ والوقت والحساب. || Pay attention to date, time and account.
+
+@interview LUKAS sc02b sc03a
+ME: Herr Kern, erklären Sie mir das Archivsystem so, dass es auch ein Gericht versteht. || سيد كيرن، اشرح لي نظام الأرشيف بطريقة تفهمها المحكمة أيضًا. || Mr Kern, explain the archive system to me in a way a court would understand too.
+q konten: Wer darf im System Fassungen anlegen oder ersetzen? || من يحق له في النظام إنشاء صيغ أو استبدالها؟ || Who may create or replace versions in the system?
+LUKAS: Zwei Konten. Meines, das Archivkonto – und das der Leitung der Stabsstelle, weil sie formal die Aufsicht über die städtischen Dokumente hat. || حسابان. حسابي، حساب الأرشيف – وحساب رئاسة الوحدة، لأنها تتولى رسميًا الإشراف على وثائق المدينة. || Two accounts. Mine, the archive account – and that of the head of the Office, because it formally supervises the city's documents.
+note konten: Nur zwei Konten dürfen Fassungen anlegen: Archiv (Lukas) und „SDF-Leitung“. || حسابان فقط يحق لهما إنشاء صيغ: الأرشيف (لوكاس) و"رئاسة الوحدة". || Only two accounts may create versions: archive (Lukas) and "SDF head".
+q nacht: Wo waren Sie am 15. März um zwei Uhr nachts? || أين كنتَ في 15 مارس الساعة الثانية فجرًا؟ || Where were you on 15 March at two in the morning?
+LUKAS: In der Klinik. Unsere Tochter hat in dieser Nacht ihr erstes Kind bekommen. Ich war von Mitternacht bis morgens dort. Die Klinik kann das bestätigen. || في المستشفى. ابنتنا وضعت حفيدنا في تلك الليلة. كنتُ هناك من منتصف الليل حتى الصباح. والمستشفى يستطيع تأكيد ذلك. || At the hospital. Our daughter gave birth to our grandchild that night. I was there from midnight until morning. The hospital can confirm it.
+note nacht: Lukas war in der Nacht zum 15. März von Mitternacht bis morgens in der Klinik (Geburt des Enkels). || لوكاس كان ليلة 15 مارس من منتصف الليل حتى الصباح في المستشفى (ولادة حفيده). || Lukas was at the hospital from midnight until morning on the night of 15 March (birth of his grandchild).
+q fehler: Kann die Digitalisierung von 2019 Dubletten erzeugt haben? || هل يمكن أن تكون رقمنة 2019 قد أنتجت نسخًا مكررة؟ || Could the 2019 digitisation have produced duplicates?
+LUKAS: Dubletten ja – aber identische. Eine Maschine erfindet keinen neuen Satz über ein Grundstück. Und 2019 ist nicht der 15. März dieses Jahres. || نسخ مكررة نعم – لكن متطابقة. الآلة لا تخترع جملة جديدة عن قطعة أرض. و2019 ليس 15 مارس من هذا العام. || Duplicates yes – but identical ones. A machine doesn't invent a new sentence about a plot of land. And 2019 isn't 15 March this year.
+note fehler: Systemfehler erzeugen höchstens identische Dubletten, keine neuen Sätze. || أخطاء النظام تنتج في أقصى الأحوال نسخًا متطابقة، لا جملًا جديدة. || System errors at most produce identical duplicates, not new sentences.
+q original: Wo ist das Original? || أين الأصل؟ || Where is the original?
+LUKAS: Laut System in Regal sieben, Mappe „R-1989-11“. Aber die Mappe, die dort jetzt steht, ist eine dieser sieben. Das Original … ich weiß es nicht. Noch nicht. || حسب النظام في الرف السابع، المجلد "R-1989-11". لكن المجلد الموجود هناك الآن واحد من هذه السبعة. الأصل ... لا أعرف. ليس بعد. || According to the system on shelf seven, folder "R-1989-11". But the folder standing there now is one of these seven. The original … I don't know. Not yet.
+note original: Im Regal steht statt des Originals eine der sieben Versionen. Original: unbekannt. || في الرف توجد إحدى الصيغ السبع بدل الأصل. الأصل: غير معروف المكان. || On the shelf, one of the seven versions stands in place of the original. Original: whereabouts unknown.
+need 3
+
+@cine
+shot sc03b cam=left
+EBER: Frau Seidel, ich verstehe Ihren Eifer. Aber Sie sollten bedenken, dass die Aufsicht über diese Dokumente nun einmal bei meiner Stelle liegt. || سيدة زايدل، أتفهّم حماسك. لكن ينبغي أن تضعي في اعتبارك أن الإشراف على هذه الوثائق يقع على عاتق وحدتي في نهاية المطاف. || Ms Seidel, I understand your zeal. But you should bear in mind that supervision of these documents does happen to lie with my office.
+shot sc03c cam=push fx=pulse
+N: Mappen in einer Reihe, ein Tablet, ein Rekorder. Eber spricht leise. Wer leise spricht, zwingt die anderen, still zu sein. || مجلدات في صف، جهاز لوحي، مسجّل. إيبر يتكلم بصوت منخفض. ومن يتكلم بصوت منخفض يُجبر الآخرين على الصمت. || Folders in a row, a tablet, a recorder. Eber speaks quietly. Whoever speaks quietly forces the others to be silent.
+shot sc03d cam=rise
+ME: Aufsicht heißt hinsehen, Herr Eber. Nicht umschreiben. || الإشراف يعني المراقبة يا سيد إيبر. لا إعادة الكتابة. || Supervision means watching, Mr Eber. Not rewriting.
+
+@compare sc04c
+ask: Vergleiche Ebers Erklärung mit dem Systemprotokoll. Welche Aussage Ebers wird durch das Protokoll unmittelbar widerlegt? || قارن توضيح إيبر بسجل النظام. أي ادعاء لإيبر يدحضه السجل مباشرة؟ || Compare Eber's explanation with the system log. Which of Eber's claims does the log directly disprove?
+doc A | Erklärung K. Eber (Auszug) || توضيح ك. إيبر (مقتطف) || Statement by K. Eber (extract)
+> [p1] Die Stabsstelle trägt die formale Aufsicht über städtische Dokumente. || الوحدة تتولى الإشراف الرسمي على وثائق المدينة. || The Office holds formal supervision over city documents.
+> [p2] Die Versionen seien im Zuge der Digitalisierung 2019 entstanden. || قيل إن الصيغ نشأت في سياق رقمنة 2019. || The versions are said to have arisen in the course of the 2019 digitisation.
+> [p3] Er bedaure etwaige Unannehmlichkeiten. || قال إنه يأسف لأي إزعاج محتمل. || He regrets any inconvenience.
+doc B | Archivsystem, Protokoll R-1989-11 || نظام الأرشيف، سجل R-1989-11 || Archive system, log R-1989-11
+> Fassungen 1–7 angelegt: 15.03. (dieses Jahr), 02:10–02:40 Uhr, Konto „SDF-Leitung“. || الصيغ 1–7 أُنشئت: 15.03 (هذا العام)، 02:10–02:40، الحساب "رئاسة الوحدة". || Versions 1–7 created: 15 March (this year), 2:10–2:40 am, account "SDF head".
+> Vor dem 15.03.: genau eine Fassung (Original, Scan von 2019). || قبل 15.03: صيغة واحدة فقط (الأصل، مسح ضوئي من 2019). || Before 15 March: exactly one version (original, 2019 scan).
+answer p2
+why: Das Protokoll zeigt: Bis zum 15. März gab es genau eine Fassung, den Scan von 2019. Die sieben Versionen entstanden in einer Nacht dieses Jahres. Satz eins ist formal korrekt, Satz drei eine Höflichkeit. || السجل يُظهر: حتى 15 مارس كانت هناك صيغة واحدة فقط، مسح 2019. والصيغ السبع نشأت في ليلة واحدة هذا العام. الجملة الأولى صحيحة رسميًا، والثالثة مجاملة. || The log shows: up to 15 March there was exactly one version, the 2019 scan. The seven versions arose in one night this year. Sentence one is formally correct, sentence three a courtesy.
+hint: Wann gab es laut Protokoll zum ersten Mal mehr als eine Fassung? || متى ظهرت، حسب السجل، أكثر من صيغة لأول مرة؟ || According to the log, when was there more than one version for the first time?
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Zwei Uhr zehn bis zwei Uhr vierzig. Zwei Stunden, nachdem der Lieferwagen den Hof verlassen hat. Erst werden die Papiere geholt, dann wird das System angepasst. || الثانية وعشر دقائق حتى الثانية وأربعين. بعد ساعتين من مغادرة الشاحنة للفناء. أولًا تُؤخذ الأوراق، ثم يُعدَّل النظام. || 2:10 to 2:40. Two hours after the van left the yard. First the papers are fetched, then the system is adjusted.
+shot sc04b cam=push
+EBER: Ich kann nicht ausschließen, dass jemand mein Konto missbraucht hat. Passwörter werden heutzutage leider allzu oft weitergegeben. || لا أستطيع أن أستبعد أن يكون أحدهم قد أساء استخدام حسابي. فكلمات المرور للأسف تُتداول هذه الأيام كثيرًا جدًا. || I can't rule out that someone misused my account. Passwords are unfortunately passed around all too often these days.
+shot sc04c cam=rise
+N: Aufgefächerte schwarze Mappen, daneben ein Papierstapel. „Ich kann nicht ausschließen“ – der Satz eines Mannes, der genau weiß, was man beweisen kann. || مجلدات سوداء مفرودة، وبجانبها رزمة أوراق. "لا أستطيع أن أستبعد" – جملة رجل يعرف تمامًا ما يمكن إثباته. || Fanned black folders, a stack of paper beside them. "I can't rule out" – the sentence of a man who knows exactly what can be proven.
+shot sc04d cam=left
+ME: Dann schließen wir es aus, Herr Eber. Einen Schritt nach dem anderen. || إذن سنستبعده نحن يا سيد إيبر. خطوة بعد خطوة. || Then we'll rule it out, Mr Eber. One step at a time.
+
+@rhythm sc05a sec=10 bpm=120
+stmt t1 LUKAS: Nur zwei Konten dürfen im Archivsystem Fassungen anlegen. || حسابان فقط يحق لهما إنشاء صيغ في نظام الأرشيف. || Only two accounts may create versions in the archive system.
+stmt t2 EBER: Die sieben Versionen sind bei der Digitalisierung 2019 entstanden. || الصيغ السبع نشأت أثناء رقمنة 2019. || The seven versions arose during the 2019 digitisation.
+stmt t3 YUSUF: Die Versionen wurden zwei Stunden nach dem Abtransport der Kisten angelegt. || الصيغ أُنشئت بعد ساعتين من نقل الصناديق. || The versions were created two hours after the boxes were taken away.
+stmt t4 PHONE: IT-Abteilung hier. Das Konto „SDF-Leitung“ war im März gesperrt. || هنا قسم تقنية المعلومات. حساب "رئاسة الوحدة" كان موقوفًا في مارس. || IT department here. The "SDF head" account was locked in March.
+stmt t5 PHONE: Hausdienst hier. In der Nacht zum 15. März brannte im Archiv Licht. Das war bestimmt Herr Kern. || هنا خدمة المبنى. ليلة 15 مارس كان النور مضاءً في الأرشيف. لا بد أنه كان السيد كيرن. || Building services here. On the night of 15 March there was a light on in the archive. That was surely Mr Kern.
+stmt t6 YUSUF: Ein Systemfehler kann höchstens identische Dubletten erzeugen. || خطأ النظام يمكنه في أقصى الأحوال إنتاج نسخ متطابقة. || A system error can at most produce identical duplicates.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=LUEGE, t5=IRRTUM, t6=WAHR
+why t1: Archivkonto und „SDF-Leitung“. || حساب الأرشيف و"رئاسة الوحدة". || The archive account and "SDF head".
+why t2: Das Protokoll zeigt den 15. März dieses Jahres. Eber kennt das Protokoll seiner eigenen Stelle. || السجل يُظهر 15 مارس من هذا العام. وإيبر يعرف سجل وحدته. || The log shows 15 March this year. Eber knows his own office's log.
+why t3: Lieferwagen 00:15 Uhr, Versionen ab 02:10 Uhr. || الشاحنة 00:15، والصيغ ابتداءً من 02:10. || Van 12:15 am, versions from 2:10 am.
+why t4: Mit einem gesperrten Konto hätte niemand sieben Fassungen anlegen können. Der Anrufer will Eber entlasten. || بحساب موقوف لم يكن أحد ليستطيع إنشاء سبع صيغ. المتصل يريد تبرئة إيبر. || With a locked account nobody could have created seven versions. The caller wants to clear Eber.
+why t5: Lukas war in der Klinik – das kann die Klinik bestätigen. Wer ihn im Archiv vermutet, irrt sich. || لوكاس كان في المستشفى – والمستشفى يستطيع تأكيد ذلك. من يظنه في الأرشيف مخطئ. || Lukas was at the hospital – the hospital can confirm it. Whoever assumes he was in the archive is mistaken.
+why t6: Das hat Lukas erklärt: Eine Maschine erfindet keine neuen Sätze. || هذا ما شرحه لوكاس: الآلة لا تخترع جملًا جديدة. || Lukas explained that: a machine doesn't invent new sentences.
+
+@cine
+shot sc05b cam=left
+LUKAS: Wenn das Original nicht mehr im Regal steht, dann hat es jemand mitgenommen – oder versteckt, damit es niemand vernichten kann. || إذا لم يعد الأصل في الرف، فإما أن أحدًا أخذه – أو أخفاه حتى لا يتمكن أحد من إتلافه. || If the original is no longer on the shelf, then someone took it – or hid it so that nobody could destroy it.
+shot sc05c cam=push fx=flicker
+N: Eine Hand im Handschuh hebt die siebte Mappe. Darunter, auf dem Tisch, ein Abdruck im Staub. Rechteckig. Kleiner als eine Mappe. || يد في قفاز ترفع المجلد السابع. تحته، على الطاولة، أثر في الغبار. مستطيل. أصغر من مجلد. || A gloved hand lifts the seventh folder. Underneath, on the table, an imprint in the dust. Rectangular. Smaller than a folder.
+shot sc05d cam=pull fx=pulse
+ME: Wer sieben Versionen braucht, hat Angst vor einer einzigen. Wir suchen die eine. || من يحتاج سبع صيغ يخاف من صيغة واحدة. سنبحث عن تلك الواحدة. || Whoever needs seven versions is afraid of a single one. We're looking for that one.
+
+@choice sc05d
+ask: Was steht nach dem ersten Tag fest? || ما الثابت بعد اليوم الأول؟ || What's established after the first day?
+opt a: Die Versionen sind ein Systemfehler von 2019; niemand ist verantwortlich. || الصيغ خطأ نظام من 2019؛ ولا أحد مسؤول. || The versions are a 2019 system error; nobody is responsible.
+opt b: Die sieben Versionen wurden am 15. März nachts über das Konto „SDF-Leitung“ angelegt; Lukas kommt dafür nicht in Frage. || الصيغ السبع أُنشئت ليلة 15 مارس عبر حساب "رئاسة الوحدة"؛ ولوكاس مستبعد من ذلك. || The seven versions were created on the night of 15 March via the "SDF head" account; Lukas can be ruled out.
+opt c: Lukas hat die Versionen angelegt, um sein Archiv zu schützen. || لوكاس أنشأ الصيغ ليحمي أرشيفه. || Lukas created the versions to protect his archive.
+answer b
+why: Datum, Uhrzeit und Konto stehen im Protokoll; vor dem 15. März gab es nur eine Fassung. Lukas war nachweislich in der Klinik, und sein Konto taucht im Protokoll nicht auf. Wer am Rechner saß, ist damit noch nicht bewiesen – wohl aber, welches Konto benutzt wurde. || التاريخ والوقت والحساب مسجلة في السجل؛ وقبل 15 مارس لم تكن هناك إلا صيغة واحدة. لوكاس كان في المستشفى بشكل مثبت، وحسابه لا يظهر في السجل. لم يُثبت بعد من جلس أمام الجهاز – لكن ثبت أي حساب استُخدم. || Date, time and account are in the log; before 15 March there was only one version. Lukas was demonstrably at the hospital, and his account doesn't appear in the log. Who sat at the computer isn't proven yet – but which account was used is.
+hint: Unterscheide: Welches Konto – und welcher Mensch? || فرّق بين: أي حساب – وأي شخص؟ || Distinguish: which account – and which person?
+
+@debrief
+reveal: Bis zum 15. März gab es eine einzige Fassung des Ratsbeschlusses. In der Nacht, zwei Stunden nach dem Abtransport der Kisten, entstanden sieben – über das Konto „SDF-Leitung“. Eber spricht von einem Systemfehler und von missbrauchten Passwörtern. Das Original ist nicht mehr in Regal sieben. || حتى 15 مارس كانت هناك صيغة واحدة فقط لقرار المجلس. وفي تلك الليلة، بعد ساعتين من نقل الصناديق، نشأت سبع صيغ – عبر حساب "رئاسة الوحدة". إيبر يتكلم عن خطأ في النظام وعن كلمات مرور أُسيء استخدامها. والأصل لم يعد في الرف السابع. || Up to 15 March there was a single version of the council decision. That night, two hours after the boxes were taken away, seven appeared – via the "SDF head" account. Eber talks of a system error and misused passwords. The original is no longer on shelf seven.
+phrase: Ich kann nicht ausschließen, dass … || لا أستطيع أن أستبعد أن ... || I can't rule out that …
+phrase: Sie sollten bedenken, dass … || ينبغي أن تضعي في اعتبارك أن ... || You should bear in mind that …
+phrase: Aufsicht heißt hinsehen, nicht umschreiben. || الإشراف يعني المراقبة، لا إعادة الكتابة. || Supervision means watching, not rewriting.
+word: die Fassung || الصيغة / النسخة || the version
+word: die Aufsicht || الإشراف || the supervision
+word: zuständig sein für || يكون مختصًا بـ || to be responsible for
+word: die Dublette || النسخة المكررة || the duplicate
+word: das Protokoll || السجل || the log

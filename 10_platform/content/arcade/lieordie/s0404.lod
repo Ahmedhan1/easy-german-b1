@@ -1,0 +1,122 @@
+# S04 Die verschwundene Förderung – Stage 4 (B1): Der Stempel
+@meta level=4 n=4 cefr=B1 title="Der Stempel" title_ar="الختم" title_en="The Stamp" case="Die verschwundene Förderung" case_ar="التمويل المفقود" case_en="The Missing Grant"
+
+@cine
+shot sc01a cam=push
+N: Donnerstag. Die Stadtkasse schickt eine Erklärung: Die Kontoänderung sei schon am 28. Februar eingegangen – also vor dem Storno. Alles korrekt. || الخميس. خزينة المدينة ترسل توضيحًا: تغيير الحساب وصل بالفعل في 28 فبراير – أي قبل الإلغاء. كل شيء سليم. || Thursday. The treasury sends an explanation: the change of account had already arrived on 28 February – before the cancellation. All correct.
+shot sc01b cam=left
+NORA: Wenn das stimmt, war die Umbuchung erlaubt. Dann hätte Daniel Pech gehabt, und niemand wäre schuld. || إذا كان هذا صحيحًا، فالتحويل كان مسموحًا. وحينها يكون دانيال سيئ الحظ، ولا أحد مذنب. || If that's true, the re-booking was allowed. Then Daniel would just have been unlucky, and nobody would be to blame.
+shot sc01c cam=rise
+N: Zwei Formulare nebeneinander. Auf einem ein runder Eingangsstempel mit dem Datum 28. Februar || استمارتان جنبًا إلى جنب. على إحداهما ختم دائري: "وارد 28 فبراير". || Two forms side by side. On one a round stamp: "Received 28 Feb".
+shot sc01d cam=pull fx=pulse
+DANIEL: Ein Stempel. Und schon ist alles legal? || ختم. وفجأة يصبح كل شيء قانونيًا؟ || A stamp. And suddenly everything is legal?
+
+@cine
+shot sc02a cam=orbit
+N: Die Registratur. Auf dem Tisch: das Freigabeformular, ein Taschenrechner, ein Stift. Und das Protokoll des Stempelgeräts. || قسم السجلات. على الطاولة: استمارة الاعتماد، وآلة حاسبة، وقلم. وسجل جهاز الختم. || The records office. On the table: the approval form, a calculator, a pen. And the stamp machine's log.
+shot sc02b cam=push
+NORA: Die Stadtkasse stempelt digital. Das Gerät merkt sich jede Benutzung. Auch die, die niemand sehen soll. || خزينة المدينة تختم رقميًا. الجهاز يتذكر كل استخدام. حتى ذلك الذي لا يُراد لأحد أن يراه. || The treasury stamps digitally. The machine remembers every use. Even the ones nobody is supposed to see.
+shot sc02c cam=rise
+N: Zwei getippte Seiten, eine mit rundem Stempel. Der Stempel sagt Februar. Das Papier sagt etwas anderes. || صفحتان مطبوعتان، إحداهما بختم دائري. الختم يقول فبراير. والورق يقول شيئًا آخر. || Two typed pages, one with a round stamp. The stamp says February. The paper says something else.
+shot sc02d cam=left
+SABINE: Bitte lesen Sie das nicht laut vor. || من فضلك لا تقرئي هذا بصوت عالٍ. || Please don't read that out loud.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass der Stempel „28. Februar“ später gemacht wurde? || أي دليل يُظهر أن ختم "28 فبراير" وُضع لاحقًا؟ || Which evidence shows the "28 February" stamp was made later?
+card a sc02c | Protokoll Stempelgerät Kasse 2 || سجل جهاز الختم، الخزينة 2 || Log of stamp machine, treasury 2
+> 01.03., 18:14 Uhr – Datum von Hand auf 28.02. gestellt – 1 Stempel – Benutzerin: S. Kahl. || 01.03، 18:14 – التاريخ ضُبط يدويًا على 28.02 – ختم واحد – المستخدمة: ز. كال. || 1 March, 6:14 pm – date set by hand to 28 Feb – 1 stamp – user: S. Kahl.
+card b sc03c | Der Stempel auf dem Formular || الختم على الاستمارة || The stamp on the form
+> Eingang 28. Feb. – Stadtkasse. || وارد 28 فبراير – خزينة المدينة. || Received 28 Feb – city treasury.
+card c sc01c | Erklärung der Stadtkasse || توضيح خزينة المدينة || Treasury's explanation
+> Die Kontoänderung ist am 28.02. eingegangen. Alles ist korrekt. || تغيير الحساب وصل في 28.02. كل شيء سليم. || The change of account arrived on 28 Feb. Everything is correct.
+answer a
+why: Das Gerät zeigt: Am 1. März um 18:14 Uhr wurde das Datum von Hand zurückgestellt. Der Stempel und die Erklärung zeigen nur, was man uns glauben lassen will. || الجهاز يُظهر: في 1 مارس الساعة 18:14 أُعيد التاريخ يدويًا إلى الوراء. الختم والتوضيح يُظهران فقط ما يريدون منا أن نصدّقه. || The machine shows: on 1 March at 6:14 pm the date was set back by hand. The stamp and the explanation only show what they want us to believe.
+hint: Ein Stempel kann lügen. Kann ein Protokoll lügen? || الختم يمكن أن يكذب. هل يمكن للسجل أن يكذب؟ || A stamp can lie. Can a log lie?
+
+@interview SABINE sc02d sc03a
+ME: Frau Kahl, das Gerät hat Ihren Namen gespeichert. Jetzt ist die Zeit für die Wahrheit. || سيدة كال، الجهاز حفظ اسمك. الآن وقت الحقيقة. || Ms Kahl, the machine stored your name. Now it's time for the truth.
+q gemacht: Haben Sie den Stempel zurückdatiert? || هل أرجعتِ تاريخ الختم؟ || Did you back-date the stamp?
+SABINE: Ja. Um 18:14 Uhr habe ich das Datum auf den 28. Februar gestellt und gestempelt. Ich wusste, dass es falsch war. || نعم. الساعة 18:14 ضبطتُ التاريخ على 28 فبراير وختمت. كنت أعرف أن هذا خطأ. || Yes. At 6:14 pm I set the date to 28 February and stamped. I knew it was wrong.
+note gemacht: Sabine hat am 1. März um 18:14 Uhr bewusst auf den 28. Februar zurückdatiert. || زابينه أرجعت التاريخ عمدًا إلى 28 فبراير في 1 مارس الساعة 18:14. || Sabine deliberately back-dated to 28 February on 1 March at 6:14 pm.
+q warum: Warum musste das Datum vor dem Storno liegen? || لماذا كان يجب أن يكون التاريخ قبل الإلغاء؟ || Why did the date have to be before the cancellation?
+SABINE: Eine Kontoänderung nach der Anordnung ist verboten. Davor ist sie erlaubt. Mit dem 28. Februar sah alles sauber aus. || تغيير الحساب بعد صدور الأمر ممنوع. أما قبله فمسموح. بتاريخ 28 فبراير بدا كل شيء نظيفًا. || A change of account after the payment order is forbidden. Before it, it's allowed. With 28 February everything looked clean.
+note warum: Kontoänderung nach der Anordnung ist verboten – mit dem 28.02. sah sie erlaubt aus. || تغيير الحساب بعد الأمر ممنوع – بتاريخ 28.02 بدا مسموحًا. || Change of account after the order is forbidden – dated 28 Feb it looked allowed.
+q fuer: Hatten Sie selbst einen Vorteil davon? || هل كانت لكِ أنتِ مصلحة في ذلك؟ || Did you yourself gain anything from it?
+SABINE: Keinen Cent. Ich habe nur meinen Schreibtisch behalten. Das war der Preis. || ولا سنتًا. احتفظتُ بمكتبي فقط. هذا كان الثمن. || Not a cent. I only kept my desk. That was the price.
+note fuer: Sabine hatte keinen Geldvorteil; sie wollte ihre Stelle behalten. || زابينه لم تحصل على أي مال؛ أرادت الاحتفاظ بوظيفتها. || Sabine gained no money; she wanted to keep her job.
+q stimme: Kannten Sie die Stimme am Telefon? || هل عرفتِ الصوت على الهاتف؟ || Did you know the voice on the phone?
+SABINE: Ja. Ich habe sie oft in Sitzungen gehört. Ruhig, höflich, nie laut. Er sagt immer „Frau Kollegin“. || نعم. سمعتُه كثيرًا في الاجتماعات. هادئ، مهذّب، لا يرفع صوته أبدًا. يقول دائمًا "زميلتي العزيزة". || Yes. I've heard it often in meetings. Calm, polite, never loud. He always says "dear colleague".
+note stimme: Sabine kennt die Stimme aus Sitzungen: ruhig, höflich, „Frau Kollegin“. || زابينه تعرف الصوت من الاجتماعات: هادئ، مهذّب، "زميلتي العزيزة". || Sabine knows the voice from meetings: calm, polite, "dear colleague".
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Sie haben gelogen, Frau Kahl. Aber nicht für sich. Das ist ein Unterschied – vor Gericht und für mich. || لقد كذبتِ يا سيدة كال. لكن ليس لمصلحتك. هذا فرق – أمام المحكمة وبالنسبة لي. || You lied, Ms Kahl. But not for yourself. That's a difference – in court and for me.
+shot sc03c cam=push fx=pulse
+N: Ein Blatt mit einem schwachen, runden Stempel. Daneben läuft der Rekorder. Diesmal mit ihrer Erlaubnis. || ورقة عليها ختم دائري باهت. وبجانبها المسجّل يعمل. هذه المرة بإذنها. || A sheet with a faint round stamp. Next to it the recorder is running. This time with her permission.
+shot sc03d cam=rise
+ME: Eine Lüge unter Druck bleibt eine Lüge. Aber wer den Druck macht, trägt die größere Schuld. || الكذبة تحت الضغط تبقى كذبة. لكن من يمارس الضغط يحمل الذنب الأكبر. || A lie under pressure is still a lie. But whoever applies the pressure bears the greater guilt.
+
+@compare sc04c
+ask: Das Freigabeformular und die Mitteilung im Intranet. Welche Zeile auf dem Formular kann nicht stimmen? || استمارة الاعتماد وإعلان الشبكة الداخلية. أي سطر في الاستمارة لا يمكن أن يكون صحيحًا؟ || The approval form and the intranet notice. Which line on the form can't be true?
+doc A | Freigabeformular F-12 || استمارة الاعتماد F-12 || Approval form F-12
+> [p1] Eingangsstempel: 28. Februar. || ختم الوارد: 28 فبراير. || Received stamp: 28 February.
+> [p2] Betrag: 40 000 €, Konto Endung 7714. || المبلغ: 40 000 €، الحساب المنتهي بـ 7714. || Amount: €40,000, account ending 7714.
+> [p3] Fußzeile: „F-12, Fassung vom 1. März“. || تذييل الصفحة: "F-12، نسخة 1 مارس". || Footer: "F-12, version of 1 March".
+doc B | Intranet der Stadt, Mitteilung || الشبكة الداخلية للمدينة، إعلان || City intranet, notice
+> Ab dem 1. März gilt die neue Fassung des Formulars F-12. || ابتداءً من 1 مارس تسري النسخة الجديدة من الاستمارة F-12. || From 1 March the new version of form F-12 applies.
+> Die neue Fassung steht erst ab diesem Tag zum Ausdrucken bereit. || النسخة الجديدة متاحة للطباعة ابتداءً من هذا اليوم فقط. || The new version is only available for printing from that day.
+answer p1
+why: Das Formular wurde in der Fassung vom 1. März gedruckt – die gab es am 28. Februar noch gar nicht. Also kann es am 28. Februar nicht eingegangen sein. Der Stempel lügt. || الاستمارة طُبعت بنسخة 1 مارس – ولم تكن موجودة أصلًا في 28 فبراير. إذن لا يمكن أن تكون قد وصلت في 28 فبراير. الختم يكذب. || The form was printed in the 1 March version – which didn't even exist on 28 February. So it can't have been received on 28 February. The stamp is lying.
+hint: Kann man am 28. Februar ein Formular drucken, das es erst ab dem 1. März gibt? || هل يمكن في 28 فبراير طباعة استمارة لا توجد إلا من 1 مارس؟ || Can you print on 28 February a form that only exists from 1 March?
+
+@cine
+shot sc04a cam=orbit
+N: Drei Blätter. Auf einem ein schwaches Rechteck, wo früher etwas klebte. Ein Zettel, den jemand abgezogen hat. || ثلاث أوراق. على إحداها مستطيل باهت، حيث كان شيء ملصقًا من قبل. ورقة صغيرة نزعها أحدهم. || Three sheets. On one a faint rectangle where something used to be stuck. A note someone peeled off.
+shot sc04b cam=push
+SABINE: Da war ein gelber Zettel. Mit Anweisungen. „Datum 28.02. – Override folgt – K. E.“ Ich habe ihn abgezogen und mitgenommen. Er liegt bei mir zu Hause. || كانت هناك ورقة صفراء. عليها تعليمات. "التاريخ 28.02 – التجاوز سيأتي – K. E." نزعتُها وأخذتها معي. إنها في بيتي. || There was a yellow note. With instructions. "Date 28 Feb – override follows – K. E." I peeled it off and took it with me. It's at my home.
+shot sc04d cam=left
+NORA: Ein gelber Zettel mit zwei Buchstaben. Frau Seidel – den müssen wir haben. Heute noch. || ورقة صفراء عليها حرفان. سيدة زايدل – يجب أن نحصل عليها. اليوم. || A yellow note with two letters. Ms Seidel – we have to have it. Today.
+
+@rhythm sc05a sec=10 bpm=114
+stmt t1 SABINE: Ich habe das Datum am 1. März von Hand zurückgestellt. || أرجعتُ التاريخ يدويًا يوم 1 مارس. || I set the date back by hand on 1 March.
+stmt t2 PHONE: Stadtkasse hier. Unser Stempelgerät speichert keine Benutzung. || هنا خزينة المدينة. جهاز الختم عندنا لا يحفظ أي استخدام. || Treasury here. Our stamp machine doesn't store any use.
+stmt t3 NORA: Die Fassung vom 1. März gab es am 28. Februar noch nicht. || نسخة 1 مارس لم تكن موجودة بعد في 28 فبراير. || The 1 March version didn't exist yet on 28 February.
+stmt t4 DANIEL: Frau Kahl hat sich mit dem Geld ein Auto gekauft. || السيدة كال اشترت سيارة بالمال. || Ms Kahl bought a car with the money.
+stmt t5 PHONE: Stabsstelle hier, Frau Kollegin. Eine Kontoänderung nach der Anordnung ist ganz normal. || هنا الوحدة يا زميلتي العزيزة. تغيير الحساب بعد صدور الأمر أمر عادي تمامًا. || The Office here, dear colleague. A change of account after the order is completely normal.
+stmt t6 NORA: Auf dem gelben Zettel standen die Buchstaben K. E. || على الورقة الصفراء كان الحرفان K. E. || The yellow note had the letters K. E. on it.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=LUEGE, t6=WAHR
+why t1: Das hat Sabine gestanden, und das Gerät zeigt es. || هذا ما اعترفت به زابينه، والجهاز يُظهره. || Sabine confessed that, and the machine shows it.
+why t2: Wir haben das Protokoll in der Hand. Der Anrufer will es wertlos machen. || السجل بين أيدينا. المتصل يريد أن يجعله بلا قيمة. || We have the log in our hands. The caller wants to make it worthless.
+why t3: Das steht im Intranet. || هذا مكتوب في الشبكة الداخلية. || That's on the intranet.
+why t4: Sabine hatte keinen Cent Vorteil. Daniel ist wütend und glaubt das – aber es stimmt nicht. || زابينه لم تحصل على سنت واحد. دانيال غاضب ويصدّق ذلك – لكنه غير صحيح. || Sabine gained not a cent. Daniel is angry and believes it – but it isn't true.
+why t5: Sabine hat erklärt: Das ist verboten. Genau darum musste sie zurückdatieren. Der Anrufer weiß das – und sagt „Frau Kollegin“. || زابينه شرحت: هذا ممنوع. ولهذا بالضبط اضطرت لإرجاع التاريخ. المتصل يعرف ذلك – ويقول "زميلتي العزيزة". || Sabine explained: it's forbidden. That's exactly why she had to back-date. The caller knows that – and says "dear colleague".
+why t6: Das hat Sabine gesagt: „Override folgt – K. E.“ || هذا ما قالته زابينه: "التجاوز سيأتي – K. E." || Sabine said that: "Override follows – K. E."
+
+@cine
+shot sc05b cam=left
+DANIEL: Frau Kahl … es tut mir leid, was ich über das Auto gesagt habe. Sie hatten Angst. Ich auch. || سيدة كال ... آسف على ما قلته عن السيارة. كنتِ خائفة. وأنا أيضًا. || Ms Kahl … I'm sorry about what I said about the car. You were afraid. So was I.
+shot sc05c cam=push fx=flicker
+N: Ein dicker Stapel Papier in Daniels Händen. Dreißig Anmeldungen für eine Reise, die nicht stattfand. || رزمة ورق سميكة في يدي دانيال. ثلاثون استمارة تسجيل لرحلة لم تتم. || A thick stack of paper in Daniel's hands. Thirty registrations for a trip that didn't happen.
+shot sc05d cam=pull fx=pulse
+DANIEL: Wenn das Geld zurückkommt, fahren wir im Herbst. Alle dreißig. || إذا رجع المال، سنسافر في الخريف. الثلاثون كلهم. || If the money comes back, we'll go in the autumn. All thirty.
+
+@choice sc05d
+ask: Urteil für heute: Was hat Sabine Kahl mit dem Stempel getan? || حكم اليوم: ماذا فعلت زابينه كال بالختم؟ || Today's verdict: what did Sabine Kahl do with the stamp?
+opt a: Ein Irrtum: Sie hat aus Versehen das falsche Datum eingestellt. || خطأ: ضبطت التاريخ الخاطئ عن غير قصد. || A mistake: she set the wrong date by accident.
+opt b: Eine Lüge für sich selbst: Sie wollte das Geld. || كذبة لمصلحتها: أرادت المال. || A lie for herself: she wanted the money.
+opt c: Eine Lüge unter Druck: Sie hat bewusst zurückdatiert, damit die Umbuchung legal aussieht – auf Anweisung von „K. E.“. || كذبة تحت الضغط: أرجعت التاريخ عمدًا حتى يبدو التحويل قانونيًا – بتعليمات من "K. E.". || A lie under pressure: she deliberately back-dated so the re-booking looks legal – on instructions from "K. E.".
+answer c
+why: Sie hat das Datum von Hand gestellt und wusste, dass es falsch war – also kein Irrtum. Sie hatte keinen Cent Vorteil. Die Anweisung kam am Telefon und auf dem gelben Zettel. || ضبطت التاريخ يدويًا وكانت تعرف أنه خاطئ – إذن ليس خطأً. ولم تحصل على سنت واحد. التعليمات جاءت بالهاتف وعلى الورقة الصفراء. || She set the date by hand and knew it was wrong – so not a mistake. She gained not a cent. The instruction came by phone and on the yellow note.
+hint: Wusste sie es? Und wer hatte den Vorteil? || هل كانت تعرف؟ ومن المستفيد؟ || Did she know? And who benefited?
+
+@debrief
+reveal: Der Stempel „28. Februar“ wurde am 1. März um 18:14 Uhr gemacht – von Sabine, bewusst, aber unter Druck. Das Formular gab es erst ab dem 1. März. Auf einem gelben Zettel stand die Anweisung: „Datum 28.02. – Override folgt – K. E.“ Sabine hat ihn aufbewahrt. || ختم "28 فبراير" وُضع في 1 مارس الساعة 18:14 – بيد زابينه، عمدًا، لكن تحت الضغط. الاستمارة لم تكن موجودة قبل 1 مارس. وعلى ورقة صفراء كانت التعليمات: "التاريخ 28.02 – التجاوز سيأتي – K. E." زابينه احتفظت بها. || The "28 February" stamp was made on 1 March at 6:14 pm – by Sabine, deliberately, but under pressure. The form only existed from 1 March. A yellow note held the instruction: "Date 28 Feb – override follows – K. E." Sabine kept it.
+phrase: Ich wusste, dass es falsch war. || كنت أعرف أن هذا خطأ. || I knew it was wrong.
+phrase: Eine Lüge unter Druck bleibt eine Lüge. || الكذبة تحت الضغط تبقى كذبة. || A lie under pressure is still a lie.
+phrase: Das war der Preis. || هذا كان الثمن. || That was the price.
+word: der Stempel || الختم || the stamp
+word: zurückdatieren || يُرجع التاريخ إلى الوراء || to back-date
+word: die Fassung || النسخة / الصيغة || the version
+word: die Anweisung || التعليمات / الأمر || the instruction
+word: der Druck || الضغط || the pressure

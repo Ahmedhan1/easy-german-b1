@@ -1,0 +1,121 @@
+# S01 Die Gästeliste – Stage 2 (A1): Die Kamera
+@meta level=1 n=2 cefr=A1 title="Die Kamera" title_ar="الكاميرا" title_en="The Camera" case="Die Gästeliste" case_ar="قائمة الضيوف" case_en="The Guest List"
+
+@cine
+shot sc01a cam=push fx=dust
+N: Dienstag, neun Uhr. Die Prüfstelle. || الثلاثاء، الساعة التاسعة. مكتب الفحص. || Tuesday, nine o'clock. The review office.
+ME: Die Galerie hat eine Kamera. Ich will die Bilder sehen. || المعرض فيه كاميرا. أريد أن أرى الصور. || The gallery has a camera. I want to see the pictures.
+shot sc01b cam=left
+ELIAS: Kamera zwei ist am Archiv. Sie filmt die Tür. || الكاميرا رقم اثنين عند الأرشيف. تصوّر الباب. || Camera two is at the archive. It films the door.
+JANA: Und? Was sieht man? || وماذا؟ ماذا نرى؟ || And? What can you see?
+shot sc01c cam=rise
+N: Ein Foto vom Video. Die Zeit: neunzehn Uhr sechsunddreißig. || صورة من الفيديو. الوقت: السابعة وستٌّ وثلاثون دقيقة. || A still from the video. The time: 7:36 pm.
+shot sc01d cam=pull fx=pulse
+ME: Man sieht eine Frau mit einer Kiste. Grüne Jacke. Graue Haare. || نرى امرأة مع صندوق. جاكيت أخضر. شعر رمادي. || You can see a woman with a box. Green jacket. Grey hair.
+
+@cine
+shot sc02a cam=orbit fx=dust
+N: Das Archiv der Galerie. Regale, ein Bildschirm, eine Kamera an der Decke. || أرشيف المعرض. رفوف، شاشة، كاميرا في السقف. || The gallery archive. Shelves, a screen, a camera on the ceiling.
+shot sc02b cam=push
+ELIAS: Um neunzehn Uhr vierzig war die Kamera aus. Zwölf Minuten lang. || الساعة 19:40 كانت الكاميرا مطفأة. لمدة اثنتي عشرة دقيقة. || At 7:40 pm the camera was off. For twelve minutes.
+ELIAS: Ich glaube, der Strom war weg. || أعتقد أن الكهرباء انقطعت. || I think the power was gone.
+
+@inspect sc02a
+ask: Warum war die Kamera aus? Welcher Beleg zeigt es? || لماذا كانت الكاميرا مطفأة؟ أي دليل يُظهر ذلك؟ || Why was the camera off? Which piece of evidence shows it?
+card a sc02c | Kamera-Protokoll || سجل الكاميرا || Camera log
+> Kamera 2: aus um 19:40 Uhr || الكاميرا 2: أُطفئت 19:40 || Camera 2: off at 7:40 pm
+> Kamera 2: an um 19:52 Uhr || الكاميرا 2: شُغّلت 19:52 || Camera 2: on at 7:52 pm
+> Grund: Schalter von Hand || السبب: المفتاح يدويًا || Reason: switch by hand
+card b sc02d | Strom-Protokoll || سجل الكهرباء || Power log
+> Montag, 18:00 – 23:00 Uhr || الاثنين، 18:00 – 23:00 || Monday, 6–11 pm
+> Strom: immer an || الكهرباء: تعمل طوال الوقت || Power: always on
+card c sc01c | Video-Foto 19:36 || صورة من الفيديو 19:36 || Video still 7:36 pm
+> Eine Frau mit Kiste geht ins Archiv. || امرأة مع صندوق تدخل الأرشيف. || A woman with a box goes into the archive.
+answer a
+why: Das Kamera-Protokoll sagt: Schalter von Hand. Jemand hat die Kamera ausgemacht. || سجل الكاميرا يقول: المفتاح يدويًا. شخص ما أطفأ الكاميرا. || The camera log says: switch by hand. Someone turned the camera off.
+hint: Suche das Wort „Grund“. || ابحث عن كلمة "السبب". || Look for the word "Grund" (reason).
+
+@interview ELIAS sc03b sc03a
+ME: Herr Brand, Sie haben gesagt: Der Strom war weg. || سيد براند، قلتَ: الكهرباء انقطعت. || Mr Brand, you said: the power was gone.
+q schalter: Wo ist der Schalter für die Kamera? || أين مفتاح الكاميرا؟ || Where is the switch for the camera?
+ELIAS: Im Flur vor dem Archiv. Jeder kann ihn sehen. || في الممر أمام الأرشيف. الكل يستطيع رؤيته. || In the corridor in front of the archive. Everyone can see it.
+note schalter: Kamera-Schalter: im Flur vor dem Archiv, offen für alle. || مفتاح الكاميرا: في الممر أمام الأرشيف، متاح للجميع. || Camera switch: in the corridor by the archive, open to all.
+q strom: Warum glauben Sie, der Strom war weg? || لماذا تعتقد أن الكهرباء انقطعت؟ || Why do you think the power was gone?
+ELIAS: Der Bildschirm war schwarz. Das ist oft so. || الشاشة كانت سوداء. هذا يحدث كثيرًا. || The screen was black. That happens often.
+note strom: Elias: Bildschirm schwarz – er denkt, der Strom war weg. || إلياس: الشاشة سوداء – يظن أن الكهرباء انقطعت. || Elias: screen black – he thinks the power was gone.
+q wo: Wo waren Sie um 19:40 Uhr? || أين كنتَ الساعة 19:40؟ || Where were you at 7:40 pm?
+ELIAS: Im Saal, bei den Gästen. Herr Richter hat mich gesehen. || في القاعة، مع الضيوف. السيد ريشتر رآني. || In the hall, with the guests. Mr Richter saw me.
+note wo: Elias um 19:40 im Saal. Zeuge: Paul Richter. || إلياس 19:40 في القاعة. الشاهد: باول ريشتر. || Elias at 7:40 pm in the hall. Witness: Paul Richter.
+q frau: Wer ist die Frau auf dem Video? || من المرأة في الفيديو؟ || Who is the woman in the video?
+ELIAS: Grüne Jacke… Das ist Frau Weiss. Ganz sicher. || جاكيت أخضر... هذه السيدة فايس. بالتأكيد. || Green jacket… That is Ms Weiss. Quite sure.
+note frau: Video 19:36: Nora Weiss mit einer Kiste. || الفيديو 19:36: نورا فايس مع صندوق. || Video 7:36 pm: Nora Weiss with a box.
+need 3
+
+@cine
+shot sc03c cam=push fx=pulse
+ME: Frau Weiss, was war in der Kiste? || سيدة فايس، ماذا كان في الصندوق؟ || Ms Weiss, what was in the box?
+NORA: Nur Kataloge. Für die Gäste. || كتالوجات فقط. للضيوف. || Only catalogues. For the guests.
+shot sc03d cam=pull
+ME: Kataloge? Ins Archiv? Am Abend? Wirklich? || كتالوجات؟ إلى الأرشيف؟ في المساء؟ || Catalogues? Into the archive? In the evening?
+
+@order sc04c
+ask: Bring den Abend in die richtige Reihenfolge. || رتّب أحداث المساء بالترتيب الصحيح. || Put the evening in the right order.
+item a: Jana macht ein Foto vom Band. || يانا تلتقط صورة للشريط. || Jana takes a photo of the tape.
+item b: Nora geht mit einer Kiste ins Archiv. || نورا تدخل الأرشيف بصندوق. || Nora goes into the archive with a box.
+item c: Die Kamera geht aus. || الكاميرا تنطفئ. || The camera goes off.
+item d: Elias sieht das Band im Etui. || إلياس يرى الشريط في العلبة. || Elias sees the tape in the case.
+item e: Die Kamera geht wieder an. || الكاميرا تعمل من جديد. || The camera comes back on.
+answer a,d,b,c,e
+why: 19:10 Foto – 19:30 Elias – 19:36 Nora mit Kiste – 19:40 Kamera aus – 19:52 Kamera an. || 19:10 الصورة – 19:30 إلياس – 19:36 نورا مع الصندوق – 19:40 الكاميرا مطفأة – 19:52 الكاميرا تعمل. || 7:10 photo – 7:30 Elias – 7:36 Nora with box – 7:40 camera off – 7:52 camera on.
+hint: Schau ins Notizbuch: Dort stehen die Uhrzeiten. || انظر في الدفتر: الأوقات مكتوبة هناك. || Look in the notebook: the times are there.
+
+@cine
+shot sc04a cam=orbit fx=dust
+ME: Zwölf Minuten ohne Kamera. Und eine Frau mit einer Kiste, vier Minuten vorher. || اثنتا عشرة دقيقة بلا كاميرا. وامرأة مع صندوق، قبلها بأربع دقائق. || Twelve minutes without a camera. And a woman with a box, four minutes before.
+shot sc04b cam=left
+JANA: Das ist doch klar! Es war Frau Weiss! || هذا واضح! هي الفاعلة! || That's obvious! It was her!
+shot sc04d cam=push
+ME: Klar ist nur ein Beleg. Noch haben wir keinen. || الواضح هو الدليل فقط. وليس معنا دليل بعد. || Only evidence is obvious. We don't have any yet.
+
+@rhythm sc05a sec=12 bpm=94
+stmt t1 ELIAS: Der Strom war um 19:40 Uhr weg. || الكهرباء انقطعت الساعة 19:40. || The power was gone at 7:40 pm.
+stmt t2 NORA: In der Kiste waren nur Kataloge. || في الصندوق كانت كتالوجات فقط. || There were only catalogues in the box.
+stmt t3 ELIAS: Der Schalter ist im Flur vor dem Archiv. || المفتاح في الممر أمام الأرشيف. || The switch is in the corridor by the archive.
+stmt t4 JANA: Die Kamera war zwölf Minuten aus. || الكاميرا كانت مطفأة اثنتي عشرة دقيقة. || The camera was off for twelve minutes.
+stmt t5 ELIAS: Um 19:40 Uhr war ich im Saal. || الساعة 19:40 كنت في القاعة. || At 7:40 pm I was in the hall.
+stmt t6 NORA: Ich war am Abend nicht im Archiv. || لم أكن في الأرشيف في المساء. || I wasn't in the archive that evening.
+answer t1=IRRTUM, t2=LUEGE, t3=WAHR, t4=WAHR, t5=WAHR, t6=LUEGE
+why t1: Das Strom-Protokoll sagt: Strom immer an. Elias hat das nur gedacht. || سجل الكهرباء يقول: الكهرباء تعمل دائمًا. إلياس ظن ذلك فقط. || The power log says: power always on. Elias only thought so.
+why t2: Nora sagt „Kataloge“ – aber Kataloge bringt man nicht am Abend ins Archiv. Sie verschweigt etwas. || نورا تقول "كتالوجات" – لكن لا أحد يأخذ كتالوجات إلى الأرشيف مساءً. هي تخفي شيئًا. || Nora says "catalogues" – but nobody takes catalogues to the archive at night. She is hiding something.
+why t3: Das sagt Elias, und das Protokoll sagt: Schalter von Hand. || هذا ما يقوله إلياس، والسجل يقول: المفتاح يدويًا. || Elias says so, and the log says: switch by hand.
+why t4: Von 19:40 bis 19:52 Uhr – das sind zwölf Minuten. || من 19:40 إلى 19:52 – هذه اثنتا عشرة دقيقة. || From 7:40 to 7:52 pm – that is twelve minutes.
+why t5: Paul Richter hat Elias im Saal gesehen. || باول ريشتر رأى إلياس في القاعة. || Paul Richter saw Elias in the hall.
+why t6: Das Video zeigt sie um 19:36 Uhr an der Archivtür. || الفيديو يُظهرها الساعة 19:36 عند باب الأرشيف. || The video shows her at the archive door at 7:36 pm.
+
+@cine
+shot sc05b cam=left
+NORA: Gut. Ich war im Archiv. Aber ich habe nichts gestohlen. || حسنًا. كنت في الأرشيف. لكنني لم أسرق شيئًا. || All right. I was in the archive. But I stole nothing.
+shot sc05c cam=push fx=flicker
+N: Auf dem Tisch: ein Foto vom Flur. Der Schalter. Und ein Fingerabdruck aus Staub. || على الطاولة: صورة للممر. المفتاح. وبصمة في الغبار. || On the table: a photo of the corridor. The switch. And a fingerprint in the dust.
+shot sc05d cam=pull fx=pulse
+ME: Nora war um 19:36 Uhr im Archiv. Aber die Kamera ging erst um 19:40 Uhr aus. || نورا كانت في الأرشيف الساعة 19:36. لكن الكاميرا انطفأت الساعة 19:40 فقط. || Nora was in the archive at 7:36 pm. But the camera only went off at 7:40 pm.
+
+@choice sc05d
+ask: Urteil für heute: Was ist sicher? || حكم اليوم: ما المؤكد؟ || Today's verdict: what is certain?
+opt a: Es gab einen Stromausfall. || حدث انقطاع في الكهرباء. || There was a power cut.
+opt b: Jemand hat die Kamera von Hand ausgemacht, und Nora sagt nicht die ganze Wahrheit. || شخص ما أطفأ الكاميرا يدويًا، ونورا لا تقول الحقيقة كاملة. || Someone turned the camera off by hand, and Nora isn't telling the whole truth.
+opt c: Elias hat die Kamera ausgemacht. || إلياس أطفأ الكاميرا. || Elias turned the camera off.
+answer b
+why: Kein Stromausfall, Schalter von Hand. Elias war im Saal. Nora war im Archiv und hat gelogen. || لا انقطاع كهرباء، والمفتاح يدوي. إلياس كان في القاعة. نورا كانت في الأرشيف وكذبت. || No power cut, switch by hand. Elias was in the hall. Nora was in the archive and lied.
+hint: Elias hat einen Zeugen. Das Strom-Protokoll ist klar. || إلياس لديه شاهد. وسجل الكهرباء واضح. || Elias has a witness. The power log is clear.
+
+@debrief
+reveal: Elias hat nicht gelogen – er hat sich geirrt. Nora hat gelogen: Sie war mit einer Kiste im Archiv. Aber wer hat um 19:40 Uhr den Schalter gedrückt? || إلياس لم يكذب – لقد أخطأ. نورا كذبت: كانت في الأرشيف بصندوق. لكن من ضغط المفتاح الساعة 19:40؟ || Elias didn't lie – he was mistaken. Nora lied: she was in the archive with a box. But who pressed the switch at 7:40 pm?
+phrase: Wo waren Sie um … Uhr? || أين كنتَ الساعة …؟ || Where were you at … o'clock?
+phrase: Ich glaube, der Strom war weg. || أعتقد أن الكهرباء انقطعت. || I think the power was gone.
+phrase: Was war in der Kiste? || ماذا كان في الصندوق؟ || What was in the box?
+word: die Kamera || الكاميرا || the camera
+word: der Schalter || المفتاح (الكهربائي) || the switch
+word: der Strom || الكهرباء || the power / electricity
+word: die Kiste || الصندوق || the box
+word: das Archiv || الأرشيف || the archive

@@ -1,0 +1,125 @@
+# S07 Die Anhörung – Stage 4 (B2+): Die Gegenseite
+@meta level=7 n=4 cefr=B2+ title="Die Gegenseite" title_ar="الطرف الآخر" title_en="The Other Side" case="Die Anhörung" case_ar="جلسة الاستماع" case_en="The Hearing"
+
+@cine
+shot sc01a cam=push
+N: Der Tag vor der Anhörung. Am Morgen kommt ein Schreiben von Ebers Anwalt: eine Stellungnahme, elf Seiten. Höflich im Ton, hart in der Sache. || اليوم السابق لجلسة الاستماع. في الصباح يصل خطاب من محامي إيبر: بيان موقف، إحدى عشرة صفحة. مهذب في نبرته، قاسٍ في مضمونه. || The day before the hearing. In the morning a letter arrives from Eber's lawyer: a statement, eleven pages. Polite in tone, hard in substance.
+shot sc01b cam=left
+NORA: Heute bin ich nicht Ihre Verbündete. Heute bin ich Herrn Ebers Anwältin. Ich werde alles angreifen, was wackelt. Wenn es heute wackelt, fällt es morgen. || اليوم لستُ حليفتكم. اليوم أنا محامية السيد إيبر. سأهاجم كل ما يهتز. فإذا اهتز اليوم، سقط غدًا. || Today I'm not your ally. Today I'm Mr Eber's lawyer. I'll attack everything that wobbles. If it wobbles today, it falls tomorrow.
+shot sc01c cam=rise
+N: Karten, Umschläge, Kopfhörer, ein Tablet. Auf jeder Karte steht ein Satz aus der Stellungnahme. Auf der Rückseite soll die Antwort stehen. || بطاقات، مظاريف، سماعات، جهاز لوحي. على كل بطاقة جملة من بيان الموقف. وعلى ظهرها يجب أن يُكتب الرد. || Cards, envelopes, headphones, a tablet. On each card a sentence from the statement. The answer is to go on the back.
+shot sc01d cam=pull fx=pulse
+TESSA: Steht da etwas über mich? || هل هناك شيء عني؟ || Is there anything in there about me?
+
+@cine
+shot sc02a cam=orbit
+YUSUF: Seite sieben. „Die Zeugin Brandt hat ihre Aussage bereits einmal zurückgenommen. Ihre Glaubwürdigkeit ist daher erheblich eingeschränkt.“ || الصفحة السابعة. "الشاهدة براندت سحبت إفادتها مرة من قبل. لذلك فإن مصداقيتها محدودة إلى حد كبير." || Page seven. "The witness Brandt has already withdrawn her statement once. Her credibility is therefore considerably limited."
+shot sc02b cam=push
+NORA: Das ist ihr bestes Argument. Es ist wahr, und es klingt gut. Wir dürfen es nicht bestreiten. Wir müssen es erklären. || هذه أقوى حجة لديهم. إنها صحيحة، ووقعها جيد. لا يجوز أن ننكرها. علينا أن نفسّرها. || That's their best argument. It's true, and it sounds good. We mustn't deny it. We have to explain it.
+shot sc02c cam=rise
+N: Ein Stapel Seiten mit grauen Balken, Kopfhörer, ein Telefon. Ebers Anwalt hat Teile der eigenen Anlagen geschwärzt. Wieder Balken. || رزمة صفحات بأشرطة رمادية، سماعات، هاتف. محامي إيبر حجب أجزاء من ملاحقه الخاصة. أشرطة مرة أخرى. || A stack of pages with grey bars, headphones, a phone. Eber's lawyer has redacted parts of his own annexes. Bars again.
+shot sc02d cam=left
+TESSA: Dann erklären wir es. Ich habe gelogen, weil man mir gedroht hat. Und ich kann zeigen, wer gedroht hat. || إذن سنفسّرها. كذبتُ لأنني هُدّدتُ. وأستطيع أن أُثبت من هدّدني. || Then we'll explain it. I lied because I was threatened. And I can show who threatened me.
+
+@inspect sc02c
+ask: Welche Behauptung der Stellungnahme lässt sich mit einem Beleg aus den Umschlägen sofort widerlegen? || أي ادعاء في بيان الموقف يمكن دحضه فورًا بدليل من المظاريف؟ || Which claim in the statement can be disproved immediately with evidence from the envelopes?
+card a sc02c | Seite 4 || الصفحة 4 || Page 4
+> „Herr Eber hatte von der Notfallfreigabe vom 15. März keine Kenntnis.“ || "السيد إيبر لم يكن على علم بالموافقة الطارئة في 15 مارس." || "Mr Eber had no knowledge of the emergency approval of 15 March."
+card b sc01c | Seite 6 || الصفحة 6 || Page 6
+> „Die Prüfstelle hat in ihrer Arbeit einen Ton angeschlagen, der einer Vorverurteilung gleichkommt.“ || "مكتب الرقابة استخدم في عمله نبرة تُعادل إدانة مسبقة." || "The audit office has struck a tone in its work that amounts to a prejudgement."
+card c sc04c | Seite 9 || الصفحة 9 || Page 9
+> „Die wirtschaftliche Entwicklung des Hafens liegt im öffentlichen Interesse.“ || "التنمية الاقتصادية للميناء تصبّ في المصلحة العامة." || "The economic development of the harbour is in the public interest."
+answer a
+why: Die Notfallfreigabe wurde mit einem Code auf Ebers Diensthandy bestätigt, und sein Transponder war zur selben Zeit in Raum 4.12. Wer den Code eingegeben hat, wusste davon. Seite sechs ist eine Wertung, Seite neun eine politische Meinung – beide kann man nicht mit einem Beleg widerlegen, nur einordnen. || الموافقة الطارئة أُكّدت برمز على هاتف عمل إيبر، وكانت شريحته في نفس الوقت في الغرفة 4.12. ومن أدخل الرمز كان يعلم بها. الصفحة السادسة تقييم، والتاسعة رأي سياسي – ولا يمكن دحض أي منهما بدليل، بل وضعهما في سياقهما فقط. || The emergency approval was confirmed with a code on Eber's work phone, and his transponder was in room 4.12 at the same time. Whoever entered the code knew about it. Page six is a value judgement, page nine a political opinion – neither can be disproved with evidence, only put into context.
+hint: Was ist eine Tatsachenbehauptung – und was eine Meinung? || ما هو ادعاء واقعي – وما هو رأي؟ || What's a factual claim – and what's an opinion?
+
+@interview NORA sc03b sc03a
+ME: Frau Anwältin, ich höre. Was werden Sie morgen gegen uns vorbringen? || حضرة المحامية، أنا أسمعك. ماذا ستطرحين ضدنا غدًا؟ || Counsel, I'm listening. What will you put forward against us tomorrow?
+q zeugin: Was sagen Sie zu Frau Brandt? || ماذا تقولين عن السيدة براندت؟ || What do you say about Ms Brandt?
+NORA: Eine Zeugin, die einmal unterschrieben hat, dass sie sich geirrt hat, kann sich auch ein zweites Mal irren. Warum sollte der Ausschuss ihrer zweiten Version mehr glauben als der ersten? || شاهدة وقّعت مرة على أنها أخطأت، قد تخطئ مرة ثانية. لماذا ينبغي للجنة أن تصدّق روايتها الثانية أكثر من الأولى؟ || A witness who once signed that she was mistaken can be mistaken a second time. Why should the committee believe her second version more than the first?
+note zeugin: Angriff: Tessa sei unglaubwürdig. Antwort: Ihre erste Aussage (18.03.) stimmt minutengenau mit Bus, Karte und Aufzug überein; die Rücknahme kam nach dem Anruf von Nebenstelle 412 und wurde auf D-412 gedruckt. || الهجوم: تيسا غير جديرة بالثقة. الرد: إفادتها الأولى (18.03) تتطابق بالدقيقة مع الحافلة والبطاقة والمصعد؛ والسحب جاء بعد اتصال الرقم 412 وطُبع على D-412. || Attack: Tessa is untrustworthy. Answer: her first statement (18 March) matches bus, card and lift to the minute; the withdrawal came after the call from extension 412 and was printed on D-412.
+q konto: Und das Konto „k.eber“? || وحساب "k.eber"؟ || And the "k.eber" account?
+NORA: Konten werden geteilt, Passwörter weitergegeben. Mein Mandant hat das bereits erklärt. Die Prüfstelle kann nicht beweisen, wessen Finger auf der Tastatur lagen. || الحسابات تُشارَك، وكلمات المرور تُعطى للآخرين. موكلي شرح ذلك بالفعل. ومكتب الرقابة لا يستطيع إثبات أصابع من كانت على لوحة المفاتيح. || Accounts are shared, passwords passed on. My client has already explained that. The audit office can't prove whose fingers were on the keyboard.
+note konto: Angriff: Kontomissbrauch. Antwort: Transponder, Diensthandy und Konto – drei Systeme, ein Raum, keine zweite Person; die angebliche Assistentin gibt es seit Januar nicht. || الهجوم: إساءة استخدام الحساب. الرد: الشريحة وهاتف العمل والحساب – ثلاثة أنظمة، غرفة واحدة، لا شخص ثانٍ؛ والمساعدة المزعومة غير موجودة منذ يناير. || Attack: account misuse. Answer: transponder, work phone and account – three systems, one room, no second person; the supposed assistant hasn't existed since January.
+q zustaendig: Und die Änderung des Ratsbeschlusses? || وتعديل قرار المجلس؟ || And the change to the council decision?
+NORA: Mein Mandant war nach Paragraf zwölf für Ersatzseiten zuständig. Selbst wenn Formfehler vorlägen, wäre das eine Frage des Dienstrechts, nicht dieser Anhörung. || موكلي كان مختصًا بالصفحات البديلة وفق المادة الثانية عشرة. وحتى لو وُجدت أخطاء شكلية، فهذه مسألة تخص قانون الخدمة، لا هذه الجلسة. || My client was responsible for replacement pages under section twelve. Even if there were formal errors, that would be a matter of civil-service law, not this hearing.
+note zustaendig: Angriff: Zuständigkeit nach § 12. Antwort: kein Schaden, keine Gegenzeichnung; der Inhalt wurde geändert, nicht eine Seite ersetzt – und die Urschrift trägt Ebers eigene Gegenzeichnung von 2019. || الهجوم: الاختصاص وفق المادة 12. الرد: لا تلف، لا توقيع بالموافقة؛ المحتوى غُيّر ولم تُستبدل صفحة – والنسخة الأصلية تحمل توقيع إيبر نفسه من 2019. || Attack: authority under section 12. Answer: no damage, no countersignature; the content was changed, not a page replaced – and the original bears Eber's own 2019 countersignature.
+q bild: Und das Standbild vom Hoftor? || والصورة الثابتة لبوابة الفناء؟ || And the still of the yard gate?
+NORA: Ein Mann im Anzug. In einem Rathaus. Herzlichen Glückwunsch, Frau Seidel. Sie haben die Hälfte der Verwaltung identifiziert. || رجل في بدلة. في مبنى بلدية. تهانينا يا سيدة زايدل. لقد حددتِ هوية نصف الإدارة. || A man in a suit. In a town hall. Congratulations, Ms Seidel. You've identified half the administration.
+note bild: Angriff: Das Bild identifiziert niemanden. Antwort: Das behaupten wir auch nicht – wir zeigen den Wartungsauftrag aus 4.12 ohne Techniker und den Lieferwagen LH-SN 412. || الهجوم: الصورة لا تحدد أحدًا. الرد: ونحن لا ندّعي ذلك – بل نُظهر أمر الصيانة من 4.12 بلا فنّي والشاحنة LH-SN 412. || Attack: the picture identifies nobody. Answer: we don't claim it does – we show the maintenance order from 4.12 with no technician and van LH-SN 412.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Und jetzt wieder ich selbst: Ihr Vorteil ist, dass Sie nie mehr behauptet haben, als Sie belegen können. Jeder Angriff trifft ins Leere, wenn Sie das morgen beibehalten. || والآن أعود لنفسي: ميزتكم أنكم لم تدّعوا أبدًا أكثر مما تستطيعون إثباته. كل هجوم سيضرب في الفراغ إذا حافظتم على ذلك غدًا. || And now myself again: your advantage is that you never claimed more than you can prove. Every attack hits nothing if you keep that up tomorrow.
+shot sc03c cam=push fx=pulse
+N: Der Rekorder, ein paar Blätter. Vier Angriffe, vier Antworten. Keine davon braucht ein Adjektiv. || المسجّل، بضع أوراق. أربعة هجمات، أربعة ردود. ولا يحتاج أي منها إلى صفة. || The recorder, a few sheets. Four attacks, four answers. None of them needs an adjective.
+shot sc03d cam=rise
+TESSA: Ich habe Angst vor der Frage, warum ich gelogen habe. Aber ich habe keine Angst vor der Antwort. || أخاف من السؤال عن سبب كذبي. لكنني لا أخاف من الإجابة. || I'm afraid of the question why I lied. But I'm not afraid of the answer.
+
+@match sc04c
+ask: Ordne jedem Angriff der Gegenseite die passende Erwiderung zu. || صِل كل هجوم من الطرف الآخر بالرد المناسب. || Match each attack by the other side to the fitting reply.
+left z: „Die Zeugin hat ihre Aussage schon einmal zurückgenommen.“ || "الشاهدة سحبت إفادتها مرة من قبل." || "The witness has already withdrawn her statement once."
+left k: „Das Konto kann jeder benutzt haben.“ || "أي شخص قد يكون استخدم الحساب." || "Anyone could have used the account."
+left p: „Paragraf zwölf deckt den Ersatz von Seiten.“ || "المادة الثانية عشرة تغطي استبدال الصفحات." || "Section twelve covers the replacement of pages."
+left b: „Das Bild zeigt irgendeinen Mann im Anzug.“ || "الصورة تُظهر رجلًا ما في بدلة." || "The picture shows some man in a suit."
+right r1: Anruf von Nebenstelle 412 am 25.03.; Rücknahmetext vom Drucker D-412; erste Aussage minutengenau bestätigt. || اتصال من الرقم 412 في 25.03؛ نص السحب من الطابعة D-412؛ الإفادة الأولى مؤكدة بالدقيقة. || Call from extension 412 on 25 March; withdrawal text from printer D-412; first statement confirmed to the minute.
+right r2: Transponder, Diensthandy und Konto zur selben Zeit in Raum 4.12 – ohne zweite Person. || الشريحة وهاتف العمل والحساب في نفس الوقت في الغرفة 4.12 – بلا شخص ثانٍ. || Transponder, work phone and account at the same time in room 4.12 – no second person.
+right r3: Kein Schaden, keine Gegenzeichnung; geändert wurde der Inhalt von Zeile fünf. || لا تلف، لا توقيع بالموافقة؛ ما تغيّر هو محتوى السطر الخامس. || No damage, no countersignature; what changed was the content of line five.
+right r4: Wir identifizieren niemanden; wir zeigen Wartungsauftrag aus 4.12 und Lieferwagen LH-SN 412. || نحن لا نحدد هوية أحد؛ بل نُظهر أمر الصيانة من 4.12 والشاحنة LH-SN 412. || We identify no one; we show the maintenance order from 4.12 and van LH-SN 412.
+answer z=r1,k=r2,p=r3,b=r4
+why: Jede Erwiderung bleibt bei Belegen und greift genau den Punkt auf, den der Angriff nennt. Keine Erwiderung bestreitet etwas, das wahr ist: Tessa hat zurückgenommen, das Bild zeigt kein Gesicht. || كل رد يبقى عند الأدلة ويتناول بالضبط النقطة التي يذكرها الهجوم. ولا ينكر أي رد شيئًا صحيحًا: تيسا سحبت إفادتها، والصورة لا تُظهر وجهًا. || Each reply stays with the evidence and takes up exactly the point the attack names. No reply denies anything true: Tessa did withdraw, the picture shows no face.
+hint: Eine gute Erwiderung gibt zu, was stimmt, und zeigt, was fehlt. || الرد الجيد يعترف بما هو صحيح، ويُظهر ما هو ناقص. || A good reply admits what's true and shows what's missing.
+
+@cine
+shot sc04a cam=orbit
+N: An der Tafel hängen jetzt sechs Porträts. Nora, Jonas, Lukas, Daniel, Tessa – und ein leerer Rahmen. Rote Fäden laufen von jedem Porträt zu demselben Punkt: Zimmer 4.12. || على اللوحة الآن ست صور شخصية. نورا، يوناس، لوكاس، دانيال، تيسا – وإطار فارغ. خيوط حمراء تمتد من كل صورة إلى النقطة نفسها: الغرفة 4.12. || Six portraits now hang on the board. Nora, Jonas, Lukas, Daniel, Tessa – and an empty frame. Red threads run from each portrait to the same point: room 4.12.
+shot sc04b cam=push
+YUSUF: Fünf Menschen, die beschuldigt wurden. Keiner von ihnen hat einen Cent bekommen. Das Geld ging an eine einzige Firma. Das sagen wir morgen – in genau diesen Worten. || خمسة أشخاص اتُّهموا. لم يحصل أي منهم على سنت واحد. المال ذهب إلى شركة واحدة فقط. هذا ما سنقوله غدًا – بهذه الكلمات بالضبط. || Five people who were accused. None of them got a cent. The money went to a single company. That's what we'll say tomorrow – in exactly these words.
+shot sc04c cam=rise
+N: Die Tafel verschwimmt im Hintergrund. Vorne ein Umschlag, ein Rekorder, Blätter. Der leere Rahmen bleibt leer. Den Namen soll morgen der Ausschuss hineinschreiben. || اللوحة تصبح ضبابية في الخلفية. وفي المقدمة مظروف، ومسجّل، وأوراق. الإطار الفارغ يبقى فارغًا. على اللجنة أن تكتب الاسم فيه غدًا. || The board blurs in the background. In front, an envelope, a recorder, sheets. The empty frame stays empty. Tomorrow the committee is to write the name in.
+shot sc04d cam=left
+TESSA: Vor drei Wochen war mein Bild auch an so einer Tafel. Mit einem Fragezeichen. || قبل ثلاثة أسابيع كانت صورتي أيضًا على لوحة كهذه. مع علامة استفهام. || Three weeks ago my picture was on a board like this too. With a question mark.
+
+@rhythm sc05a sec=8 bpm=138
+stmt t1 NORA: Die Notfallfreigabe wurde mit einem Code auf Ebers Diensthandy bestätigt. || الموافقة الطارئة أُكّدت برمز على هاتف عمل إيبر. || The emergency approval was confirmed with a code on Eber's work phone.
+stmt t2 MEMO: Herr Eber hatte von der Notfallfreigabe keine Kenntnis. || السيد إيبر لم يكن على علم بالموافقة الطارئة. || Mr Eber had no knowledge of the emergency approval.
+stmt t3 YUSUF: Keine der fünf beschuldigten Personen hat Geld bekommen. || لم يحصل أي من الأشخاص الخمسة المتهمين على مال. || None of the five accused people received money.
+stmt t4 TESSA: Meine erste Aussage vom 18. März stimmt mit Bus, Karte und Aufzug überein. || إفادتي الأولى في 18 مارس تتطابق مع الحافلة والبطاقة والمصعد. || My first statement of 18 March matches bus, card and lift.
+stmt t5 PHONE: Ratsbüro hier. Wegen des Anwaltsschreibens wird die Anhörung verschoben. || هنا مكتب المجلس. بسبب خطاب المحامي ستُؤجَّل جلسة الاستماع. || Council office here. Because of the lawyer's letter, the hearing is being postponed.
+stmt t6 NORA: Das Standbild beweist, dass Eber am Hoftor stand. || الصورة الثابتة تُثبت أن إيبر كان واقفًا عند بوابة الفناء. || The still proves that Eber stood at the yard gate.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=WAHR, t5=IRRTUM, t6=LUEGE
+why t1: Freigabeprotokoll aus Umschlag sechs. || سجل الموافقات من المظروف السادس. || Approvals log from envelope six.
+why t2: Das ist der Satz von Seite vier – und er wird von Code und Transponder widerlegt. Die Gegenseite kennt diese Protokolle. || هذه جملة الصفحة الرابعة – ويدحضها الرمز والشريحة. والطرف الآخر يعرف هذه السجلات. || That's the sentence from page four – disproved by the code and transponder. The other side knows these logs.
+why t3: Das Geld ging an Signaltechnik Nord. || المال ذهب إلى سيغنالتِشنيك نورد. || The money went to Signaltechnik Nord.
+why t4: Bus 22:48, Karte 23:38, Aufzug ab 23:50 – minutengenau. || الحافلة 22:48، البطاقة 23:38، المصعد من 23:50 – بالدقيقة. || Bus 10:48 pm, card 11:38, lift from 11:50 – to the minute.
+why t5: Die Anhörung findet statt. Das Ratsbüro hat einen Antrag mit einer Entscheidung verwechselt. || جلسة الاستماع ستُعقد. مكتب المجلس خلط بين طلب وقرار. || The hearing is taking place. The council office confused a request with a decision.
+why t6: Nora weiß es besser – sie hat selbst gesagt, das Bild identifiziere niemanden. Hier spricht die Anwältin, die eine Falle stellt. || نورا تعرف أفضل – فقد قالت بنفسها إن الصورة لا تحدد أحدًا. هنا تتكلم المحامية التي تنصب فخًا. || Nora knows better – she said herself the picture identifies no one. Here the lawyer is speaking, setting a trap.
+
+@cine
+shot sc05b cam=left
+NORA: Letzte Übung. Frau Seidel, Ihr Schlusswort in drei Sätzen. Keine Adjektive, keine Vermutungen, keine Rache. || تمرين أخير. سيدة زايدل، كلمتك الختامية في ثلاث جمل. بلا صفات، بلا ظنون، بلا انتقام. || Last exercise. Ms Seidel, your closing statement in three sentences. No adjectives, no assumptions, no revenge.
+shot sc05c cam=push fx=flicker
+N: Fünf Blätter in einer Reihe. Fünf Namen, die morgen gestrichen werden sollen. Ein sechstes Blatt ist noch leer. || خمس أوراق في صف. خمسة أسماء يجب أن تُشطب غدًا. وورقة سادسة ما زالت فارغة. || Five sheets in a row. Five names that are to be crossed off tomorrow. A sixth sheet is still blank.
+shot sc05d cam=pull fx=pulse
+TESSA: Und wenn er morgen einfach schweigt? || وماذا لو صمت غدًا ببساطة؟ || And what if he simply stays silent tomorrow?
+
+@choice sc05d
+ask: Tessa fragt: „Und wenn er schweigt?“ Welche Antwort ist richtig? || تيسا تسأل: "وماذا لو صمت؟" أي إجابة صحيحة؟ || Tessa asks: "And what if he stays silent?" Which answer is right?
+opt a: „Dann haben wir verloren. Ohne Geständnis gibt es keinen Beweis.“ || "إذن خسرنا. بلا اعتراف لا يوجد دليل." || "Then we've lost. Without a confession there's no proof."
+opt b: „Dann sprechen die Belege. Wir brauchen kein Geständnis – nur einen Ausschuss, der die Umschläge öffnet.“ || "إذن ستتكلم الأدلة. لا نحتاج إلى اعتراف – بل إلى لجنة تفتح المظاريف فقط." || "Then the evidence speaks. We don't need a confession – only a committee that opens the envelopes."
+opt c: „Dann müssen Sie doch sagen, dass Sie ihn am Tor erkannt haben.“ || "إذن عليكِ أن تقولي إنكِ تعرفتِ عليه عند البوابة." || "Then you'll have to say you recognised him at the gate."
+answer b
+why: Die ganze Arbeit der Prüfstelle beruht darauf, dass Belege für sich sprechen. Schweigen ist ein Recht und kein Beweis – weder für noch gegen ihn. Antwort c würde Tessa zu einer falschen Aussage drängen und alles zerstören, was sie aufgebaut hat. || عمل مكتب الرقابة كله قائم على أن الأدلة تتكلم بنفسها. والصمت حق وليس دليلًا – لا له ولا عليه. والإجابة ج ستدفع تيسا إلى إفادة كاذبة وتهدم كل ما بنته. || The audit office's whole work rests on evidence speaking for itself. Silence is a right and not proof – neither for nor against him. Answer c would push Tessa into a false statement and destroy everything she has built.
+hint: „Ich glaube niemandem. Ich glaube Belegen.“ || "لا أصدّق أحدًا. أصدّق الأدلة." || "I believe no one. I believe evidence."
+
+@debrief
+reveal: Die Gegenseite hat vier Angriffe: Tessas Rücknahme, das geteilte Konto, Paragraf zwölf und das Standbild. Für jeden gibt es eine Erwiderung, die zugibt, was stimmt, und zeigt, was fehlt. Die Stellungnahme behauptet auf Seite vier, Eber habe von der Notfallfreigabe nichts gewusst – Code und Transponder widerlegen das. Fünf Menschen wurden beschuldigt, keiner hat Geld bekommen. Morgen ist die Anhörung. || للطرف الآخر أربعة هجمات: سحب تيسا لإفادتها، الحساب المشترك، المادة الثانية عشرة، والصورة الثابتة. ولكل منها رد يعترف بما هو صحيح ويُظهر ما هو ناقص. بيان الموقف يدّعي في الصفحة الرابعة أن إيبر لم يكن يعلم بالموافقة الطارئة – والرمز والشريحة يدحضان ذلك. خمسة أشخاص اتُّهموا، ولم يحصل أي منهم على مال. وغدًا جلسة الاستماع. || The other side has four attacks: Tessa's withdrawal, the shared account, section twelve and the still. For each there's a reply that admits what's true and shows what's missing. The statement claims on page four that Eber knew nothing of the emergency approval – code and transponder disprove that. Five people were accused, none got any money. Tomorrow is the hearing.
+phrase: Ihre Glaubwürdigkeit ist erheblich eingeschränkt. || مصداقيتها محدودة إلى حد كبير. || Her credibility is considerably limited.
+phrase: Selbst wenn Formfehler vorlägen, wäre das … || حتى لو وُجدت أخطاء شكلية، لكان ذلك ... || Even if there were formal errors, that would be …
+phrase: Schweigen ist ein Recht, kein Beweis. || الصمت حق، لا دليل. || Silence is a right, not proof.
+word: die Stellungnahme || بيان الموقف / الرأي المكتوب || the (written) statement
+word: der Mandant || الموكل || the client
+word: die Erwiderung || الرد || the reply
+word: die Glaubwürdigkeit || المصداقية || credibility
+word: die Vorverurteilung || الإدانة المسبقة || prejudgement

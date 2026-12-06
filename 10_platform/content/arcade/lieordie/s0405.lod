@@ -1,0 +1,123 @@
+# S04 Die verschwundene Förderung – Stage 5 (B1): Das Konto
+@meta level=4 n=5 cefr=B1 title="Das Konto" title_ar="الحساب" title_en="The Account" case="Die verschwundene Förderung" case_ar="التمويل المفقود" case_en="The Missing Grant"
+
+@cine
+shot sc01a cam=push
+N: Freitag. Die Bank hat geantwortet. Ein einziger Satz, und alle vier Fälle bekommen ein gemeinsames Gesicht. || الجمعة. البنك ردّ. جملة واحدة، وتحصل القضايا الأربع كلها على وجه مشترك. || Friday. The bank has replied. A single sentence, and all four cases get a common face.
+shot sc01b cam=left
+NORA: Frau Seidel, setzen Sie sich lieber hin. || سيدة زايدل، من الأفضل أن تجلسي. || Ms Seidel, you'd better sit down.
+shot sc01c cam=rise
+N: Ein offenes Kassenbuch, daneben Stapel. Jede Zeile eine Zahl. Eine Zeile ein Name. || دفتر صندوق مفتوح، وبجانبه رزم. كل سطر رقم. وسطر واحد اسم. || An open cash book, stacks next to it. Every line a number. One line a name.
+shot sc01d cam=pull fx=pulse
+NORA: Das Konto 7714 gehört nicht einem Menschen. Es gehört einer Firma. Und die kennen wir schon. || الحساب 7714 لا يتبع شخصًا. إنه يتبع شركة. ونحن نعرفها بالفعل. || Account 7714 doesn't belong to a person. It belongs to a company. And we already know it.
+
+@cine
+shot sc02a cam=orbit
+N: Die Registratur, später am Tag. Zwei hohe Stapel: alle Zahlungen der Stabsstelle in diesem Jahr. || قسم السجلات، في وقت لاحق من اليوم. رزمتان عاليتان: كل مدفوعات الوحدة هذا العام. || The records office, later in the day. Two tall stacks: all the Office's payments this year.
+shot sc02b cam=push
+ME: Wenn ein Name dreimal auftaucht, ist es kein Zufall mehr. Er ist ein Muster. || إذا ظهر اسم ثلاث مرات، فلم يعد صدفة. بل نمطًا. || If a name turns up three times, it's no longer chance. It's a pattern.
+shot sc02c cam=rise
+N: Ein Taschenrechner, eine Brille, zwei Stapel. Die Summe ist schnell gerechnet. || آلة حاسبة، نظارة، رزمتان. المجموع يُحسب بسرعة. || A calculator, a pair of glasses, two stacks. The total is quickly worked out.
+shot sc02d cam=left
+ME: Neuntausend Euro für ein Signalmodul. Vierzigtausend von einem Jugendorchester. Und wie viel noch? || تسعة آلاف يورو لوحدة إشارة. أربعون ألفًا من أوركسترا شبابية. وكم بعد؟ || Nine thousand euros for a signal module. Forty thousand from a youth orchestra. And how much more?
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, wem das Konto mit der Endung 7714 gehört? || أي دليل يُظهر لمن يتبع الحساب المنتهي بـ 7714؟ || Which evidence shows who owns the account ending 7714?
+card a sc02c | Antwort der Bank || رد البنك || The bank's reply
+> Konto Endung 7714 – Inhaberin: Signaltechnik Nord GmbH, Lindenhafen. || الحساب المنتهي بـ 7714 – المالك: شركة سيغنالتيشنيك نورد، لينْدِنهافن. || Account ending 7714 – holder: Signaltechnik Nord GmbH, Lindenhafen.
+card b sc01c | Kassenbuch der Stadt || دفتر صندوق المدينة || City cash book
+> 03.03. – 40 000 € – Empfänger laut Buchung: Klangbrücke e. V. || 03.03 – 40 000 € – المستفيد حسب القيد: جمعية كلانغبروكه. || 3 March – €40,000 – recipient according to the booking: Klangbrücke e. V.
+card c sc04c | Daniels Skizzen || رسومات دانيال || Daniel's sketches
+> Sitzplan für das Konzert in Wien: 30 Stühle, 30 Namen. || مخطط الجلوس لحفل فيينا: 30 كرسيًا، 30 اسمًا. || Seating plan for the concert in Vienna: 30 chairs, 30 names.
+answer a
+why: Nur die Bank kann sagen, wem ein Konto gehört: Signaltechnik Nord. Das Kassenbuch nennt den Namen, der in der Buchung steht – nicht den echten Inhaber. || البنك وحده يستطيع أن يقول لمن يتبع الحساب: سيغنالتيشنيك نورد. دفتر الصندوق يذكر الاسم المكتوب في القيد – لا المالك الحقيقي. || Only the bank can say who owns an account: Signaltechnik Nord. The cash book gives the name written in the booking – not the real holder.
+hint: Wer weiß, wem ein Konto wirklich gehört? || من يعرف لمن يتبع الحساب فعلًا؟ || Who knows who an account really belongs to?
+
+@interview SABINE sc03d sc03a
+ME: Frau Kahl, Sie wollten wissen, ob Sie allein sind. Sie sind es nicht. Signaltechnik Nord, das Signal S7, die Brücke, das Archiv. || سيدة كال، أردتِ أن تعرفي إن كنتِ وحدك. لستِ وحدك. سيغنالتيشنيك نورد، الإشارة S7، الجسر، الأرشيف. || Ms Kahl, you wanted to know whether you're alone. You aren't. Signaltechnik Nord, signal S7, the bridge, the archive.
+q zettel: Haben Sie den gelben Zettel mitgebracht? || هل أحضرتِ الورقة الصفراء؟ || Did you bring the yellow note?
+SABINE: Er war die ganze Zeit in meiner Mappe. Hier. „Datum 28.02. – Override folgt – K. E.“ Mit Kugelschreiber. Seine Handschrift. || كانت في حافظتي طوال الوقت. ها هي. "التاريخ 28.02 – التجاوز سيأتي – K. E." بقلم حبر جاف. بخط يده. || It was in my folder the whole time. Here. "Date 28 Feb – override follows – K. E." In ballpoint. His handwriting.
+note zettel: Gelber Zettel: „Datum 28.02. – Override folgt – K. E.“, handgeschrieben. || الورقة الصفراء: "التاريخ 28.02 – التجاوز سيأتي – K. E."، بخط اليد. || Yellow note: "Date 28 Feb – override follows – K. E.", handwritten.
+q name: Wem gehört die Stimme am Telefon? || صوت من كان على الهاتف؟ || Whose voice was on the phone?
+SABINE: Konrad Eber. Leiter der Stabsstelle Dokumente und Förderung. Zimmer 4.12. Ich sage es vor jedem Gericht. || كونراد إيبر. رئيس وحدة الوثائق والتمويل. الغرفة 4.12. سأقولها أمام أي محكمة. || Konrad Eber. Head of the Office for Records and Grants. Room 4.12. I'll say it before any court.
+note name: Sabine nennt den Anrufer: Konrad Eber, Leiter der Stabsstelle, Zimmer 4.12. || زابينه تذكر المتصل: كونراد إيبر، رئيس الوحدة، الغرفة 4.12. || Sabine names the caller: Konrad Eber, head of the Office, room 4.12.
+q override: Woher wissen wir, dass das Override von ihm kam? || كيف نعرف أن التجاوز جاء منه؟ || How do we know the override came from him?
+SABINE: Das System speichert den Rechner. 18:19 Uhr, Benutzer „Leitung SDF“, Rechner R-412. R-412 steht in Zimmer 4.12. || النظام يحفظ الجهاز. 18:19، المستخدم "رئاسة الوحدة"، الجهاز R-412. والجهاز R-412 موجود في الغرفة 4.12. || The system stores the computer. 6:19 pm, user "head of SDF", computer R-412. R-412 is in room 4.12.
+note override: Override 18:19 Uhr, Benutzer „Leitung SDF“, Rechner R-412 in Zimmer 4.12. || التجاوز 18:19، المستخدم "رئاسة الوحدة"، الجهاز R-412 في الغرفة 4.12. || Override 6:19 pm, user "head of SDF", computer R-412 in room 4.12.
+q mehr: Gab es noch mehr Zahlungen an Signaltechnik Nord? || هل كانت هناك مدفوعات أخرى لسيغنالتيشنيك نورد؟ || Were there more payments to Signaltechnik Nord?
+SABINE: Drei in diesem Jahr. Immer „Wartung“, immer mit Override, immer nach Dienstschluss. Ich habe sie mir aufgeschrieben. Für den Fall, dass ich einmal Mut habe. || ثلاث هذا العام. دائمًا "صيانة"، ودائمًا بصلاحية التجاوز، ودائمًا بعد الدوام. كتبتُها لنفسي. تحسّبًا ليوم تكون عندي فيه الشجاعة. || Three this year. Always "maintenance", always with override, always after hours. I wrote them down. In case I ever had the courage.
+note mehr: Drei Zahlungen an Signaltechnik Nord dieses Jahr: „Wartung“, Override, nach Dienstschluss. || ثلاث مدفوعات لسيغنالتيشنيك نورد هذا العام: "صيانة"، تجاوز، بعد الدوام. || Three payments to Signaltechnik Nord this year: "maintenance", override, after hours.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Konrad Eber. Ich saß mit ihm in Sitzungen. Er hat mir vor zwei Jahren den Preis für die beste Ausstellung überreicht. || كونراد إيبر. جلستُ معه في اجتماعات. سلّمني قبل عامين جائزة أفضل معرض. || Konrad Eber. I've sat in meetings with him. Two years ago he handed me the prize for the best exhibition.
+shot sc03c cam=push fx=pulse
+N: Eine Uhr, eine Brille, ein Telefon, eine Ledermappe. Sabine legt alles auf den Tisch. Sie hat nichts mehr zu verstecken. || ساعة، نظارة، هاتف، حافظة جلدية. زابينه تضع كل شيء على الطاولة. لم يعد لديها ما تخفيه. || A watch, a pair of glasses, a phone, a leather folder. Sabine puts everything on the table. She has nothing left to hide.
+shot sc03d cam=rise
+SABINE: Ich habe gelogen, weil ich Angst hatte. Ab heute sage ich die Wahrheit, weil ich noch mehr Angst habe, zu schweigen. || كذبتُ لأني كنت خائفة. ومن اليوم سأقول الحقيقة، لأني أخاف أكثر من الصمت. || I lied because I was afraid. From today I'll tell the truth, because I'm even more afraid of keeping quiet.
+
+@match sc04c
+ask: Verbinde jede Spur mit dem, was sie beweist. || صِل كل أثر بما يُثبته. || Connect each trace with what it proves.
+left konto: Konto 7714 || الحساب 7714 || Account 7714
+left override: Override um 18:19 Uhr || التجاوز الساعة 18:19 || Override at 6:19 pm
+left stempel: Stempel „28. Februar“ || ختم "28 فبراير" || Stamp "28 February"
+left antrag: Antrag mit kopierter Unterschrift || الطلب بالتوقيع المنسوخ || Request with copied signature
+right x: Gehört Signaltechnik Nord. || يتبع سيغنالتيشنيك نورد. || Belongs to Signaltechnik Nord.
+right y: Rechner R-412 in Zimmer 4.12. || الجهاز R-412 في الغرفة 4.12. || Computer R-412 in room 4.12.
+right z: Von Sabine gemacht – unter Druck, auf Anweisung. || صنعته زابينه – تحت الضغط، بتعليمات. || Made by Sabine – under pressure, on instruction.
+right w: Hauspost aus dem 4. Stock, Original aus der Stabsstelle. || بريد داخلي من الطابق 4، والأصل من الوحدة. || Internal mail from the 4th floor, original from the Office.
+answer konto=x,override=y,stempel=z,antrag=w
+why: Die Bank nennt den Inhaber. Das System nennt den Rechner. Das Stempelgerät nennt Sabine. Der Umschlag und die kopierte Unterschrift führen in die Stabsstelle. || البنك يذكر المالك. النظام يذكر الجهاز. جهاز الختم يذكر زابينه. والظرف والتوقيع المنسوخ يقودان إلى الوحدة. || The bank names the holder. The system names the computer. The stamp machine names Sabine. The envelope and the copied signature lead to the Office.
+hint: Jede Spur hat ihren eigenen Zeugen: Bank, System, Gerät, Umschlag. || لكل أثر شاهده الخاص: البنك، النظام، الجهاز، الظرف. || Each trace has its own witness: bank, system, machine, envelope.
+
+@cine
+shot sc04a cam=orbit
+DANIEL: Signaltechnik Nord. Die Firma mit dem kaputten Signal. Mit dem Geld meiner Kinder. || سيغنالتيشنيك نورد. الشركة صاحبة الإشارة المعطلة. بمال أطفالي. || Signaltechnik Nord. The company with the broken signal. With my children's money.
+shot sc04b cam=push
+NORA: Das Kulturamt fordert das Geld heute zurück. Schriftlich. Und mit Kopie an die Staatsanwaltschaft. || مكتب الثقافة يطالب باسترداد المال اليوم. كتابيًا. ومع نسخة إلى النيابة العامة. || The culture office is demanding the money back today. In writing. And with a copy to the public prosecutor.
+shot sc04d cam=left
+DANIEL: Dann sage ich den Kindern heute Abend: Wien ist nicht abgesagt. Nur verschoben. || إذن سأقول للأطفال الليلة: فيينا لم تُلغَ. فقط تأجلت. || Then tonight I'll tell the children: Vienna isn't cancelled. Only postponed.
+
+@rhythm sc05a sec=10 bpm=116
+stmt t1 NORA: Das Konto 7714 gehört Signaltechnik Nord. || الحساب 7714 يتبع سيغنالتيشنيك نورد. || Account 7714 belongs to Signaltechnik Nord.
+stmt t2 PHONE: Stabsstelle hier. Herr Eber war am 1. März den ganzen Abend in einer Sitzung im Rathaussaal. || هنا الوحدة. السيد إيبر كان طوال مساء 1 مارس في اجتماع بقاعة البلدية. || The Office here. Mr Eber was in a meeting in the town hall chamber the whole evening of 1 March.
+stmt t3 SABINE: Der Rechner R-412 steht in Zimmer 4.12. || الجهاز R-412 موجود في الغرفة 4.12. || Computer R-412 is in room 4.12.
+stmt t4 DANIEL: Frau Kahl hat das Override selbst gemacht. || السيدة كال نفّذت التجاوز بنفسها. || Ms Kahl did the override herself.
+stmt t5 SABINE: Dieses Jahr gab es drei Zahlungen an Signaltechnik Nord mit Override. || هذا العام كانت هناك ثلاث مدفوعات لسيغنالتيشنيك نورد بصلاحية تجاوز. || This year there were three payments to Signaltechnik Nord with override.
+stmt t6 NORA: Das Kassenbuch zeigt den echten Inhaber des Kontos. || دفتر الصندوق يُظهر المالك الحقيقي للحساب. || The cash book shows the real holder of the account.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=WAHR, t6=IRRTUM
+why t1: Das schreibt die Bank. || هذا ما كتبه البنك. || The bank says so.
+why t2: Das Override kam um 18:19 Uhr vom Rechner in Zimmer 4.12. Wer im Rathaussaal sitzt, kann dort nicht tippen. Der Anrufer baut ein falsches Alibi. || التجاوز جاء الساعة 18:19 من الجهاز في الغرفة 4.12. من يجلس في قاعة البلدية لا يستطيع أن يكتب هناك. المتصل يصنع حجة غياب مزيّفة. || The override came at 6:19 pm from the computer in room 4.12. Someone sitting in the town hall chamber can't type there. The caller is building a false alibi.
+why t3: Das hat Sabine aus dem System gelesen. || هذا ما قرأته زابينه من النظام. || Sabine read that from the system.
+why t4: Sabine hat kein Override-Recht. Nur der Kämmerer und die Leitung der Stabsstelle haben es. Daniel verwechselt Stempel und Override. || زابينه لا تملك صلاحية التجاوز. يملكها فقط أمين الخزانة ورئاسة الوحدة. دانيال يخلط بين الختم والتجاوز. || Sabine has no override right. Only the treasurer and the head of the Office have it. Daniel is mixing up the stamp and the override.
+why t5: Das hat Sabine sich aufgeschrieben. || هذا ما دوّنته زابينه. || Sabine wrote that down.
+why t6: Das Kassenbuch zeigt nur den Namen aus der Buchung. Den Inhaber nennt die Bank. || دفتر الصندوق يُظهر فقط الاسم الوارد في القيد. أما المالك فيذكره البنك. || The cash book only shows the name from the booking. The bank names the holder.
+
+@cine
+shot sc05b cam=left
+N: Der große Bildschirm zeigt den Plan des Rathauses. Vierter Stock. Ein Zimmer ist rot markiert. || الشاشة الكبيرة تعرض مخطط البلدية. الطابق الرابع. غرفة واحدة مُعلَّمة بالأحمر. || The big screen shows the town hall plan. Fourth floor. One room is marked in red.
+shot sc05c cam=push fx=flicker
+N: Ein offenes Kassenbuch mit leeren Kästchen. Bald werden sie gefüllt – mit Zeugen statt mit Zahlen. || دفتر صندوق مفتوح بخانات فارغة. قريبًا ستُملأ – بشهود بدل الأرقام. || An open cash book with empty boxes. Soon they'll be filled – with witnesses instead of numbers.
+shot sc05d cam=pull fx=pulse
+ME: Konrad Eber. Vier Fälle, ein Name. Aber ein Name auf einem gelben Zettel reicht nicht für ein Urteil. Wir brauchen jemanden, der ihn gesehen hat. || كونراد إيبر. أربع قضايا، واسم واحد. لكن اسمًا على ورقة صفراء لا يكفي لحكم. نحتاج شخصًا رآه. || Konrad Eber. Four cases, one name. But a name on a yellow note isn't enough for a verdict. We need someone who saw him.
+
+@choice sc05d
+ask: Urteil: Wer ist für die verschwundene Förderung verantwortlich? || الحكم: من المسؤول عن التمويل المفقود؟ || Verdict: who is responsible for the missing grant?
+opt a: Daniel Roth – er hat das Konto geändert. || دانيال روت – هو من غيّر الحساب. || Daniel Roth – he changed the account.
+opt b: Sabine Kahl allein – sie hat gestempelt und gebucht. || زابينه كال وحدها – هي من ختمت وقيّدت. || Sabine Kahl alone – she stamped and booked.
+opt c: Die Leitung der Stabsstelle: gefälschter Antrag, Override aus Zimmer 4.12, Geld an Signaltechnik Nord. Sabine hat unter Druck gelogen, Daniel ist unschuldig. || رئاسة الوحدة: طلب مزوّر، تجاوز من الغرفة 4.12، ومال إلى سيغنالتيشنيك نورد. زابينه كذبت تحت الضغط، ودانيال بريء. || The head of the Office: forged request, override from room 4.12, money to Signaltechnik Nord. Sabine lied under pressure, Daniel is innocent.
+answer c
+why: Der Antrag ist gefälscht, das Override kam vom Rechner in Zimmer 4.12, das Geld ging an Signaltechnik Nord. Sabine hat gestempelt, aber ohne Vorteil und auf Anweisung. Daniel hat nichts beantragt. || الطلب مزوّر، والتجاوز جاء من الجهاز في الغرفة 4.12، والمال ذهب إلى سيغنالتيشنيك نورد. زابينه ختمت، لكن بلا مصلحة وبتعليمات. ودانيال لم يطلب شيئًا. || The request is forged, the override came from the computer in room 4.12, the money went to Signaltechnik Nord. Sabine stamped, but without gain and on instruction. Daniel requested nothing.
+hint: Wer hatte das Override – und wohin ging das Geld? || من كان يملك صلاحية التجاوز – وإلى أين ذهب المال؟ || Who had the override – and where did the money go?
+
+@debrief
+reveal: Daniel Roth ist frei, das Kulturamt fordert die 40 000 € zurück. Das Geld ging an Signaltechnik Nord – mit einem gefälschten Antrag, einem zurückdatierten Stempel und einem Override aus Zimmer 4.12. Sabine Kahl hat unter Druck gelogen und ist jetzt Zeugin. Zum ersten Mal hat die Spur einen vollen Namen: Konrad Eber. || دانيال روت بريء، ومكتب الثقافة يطالب باسترداد 40 000 €. المال ذهب إلى سيغنالتيشنيك نورد – بطلب مزوّر، وختم بتاريخ مُرجَع، وصلاحية تجاوز من الغرفة 4.12. زابينه كال كذبت تحت الضغط وأصبحت الآن شاهدة. ولأول مرة صار للأثر اسم كامل: كونراد إيبر. || Daniel Roth is free, the culture office is reclaiming the €40,000. The money went to Signaltechnik Nord – with a forged request, a back-dated stamp and an override from room 4.12. Sabine Kahl lied under pressure and is now a witness. For the first time the trail has a full name: Konrad Eber.
+phrase: Setzen Sie sich lieber hin. || من الأفضل أن تجلس. || You'd better sit down.
+phrase: Ich sage es vor jedem Gericht. || سأقولها أمام أي محكمة. || I'll say it before any court.
+phrase: Nicht abgesagt, nur verschoben. || لم يُلغَ، فقط تأجّل. || Not cancelled, only postponed.
+word: der Inhaber / die Inhaberin || المالك / المالكة || the holder
+word: das Muster || النمط || the pattern
+word: zurückfordern || يطالب باسترداد || to reclaim
+word: die Staatsanwaltschaft || النيابة العامة || the public prosecutor
+word: schweigen || يصمت || to keep quiet

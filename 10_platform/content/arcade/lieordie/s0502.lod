@@ -1,0 +1,123 @@
+# S05 Der Zeugenraum – Stage 2 (B1+): Die Fotos
+@meta level=5 n=2 cefr=B1+ title="Die Fotos" title_ar="الصور" title_en="The Photos" case="Der Zeugenraum" case_ar="غرفة الشهود" case_en="The Witness Room"
+
+@cine
+shot sc01a cam=push
+N: Dienstag. Tessa kommt allein. Sie sagt kein Wort über die Nacht. Aber sie hat etwas mitgebracht. || الثلاثاء. تيسا تأتي وحدها. لا تقول كلمة عن تلك الليلة. لكنها أحضرت شيئًا. || Tuesday. Tessa comes alone. She doesn't say a word about the night. But she's brought something.
+shot sc01b cam=left
+TESSA: Das ist meine Zugangskarte fürs Rathaus. Und das ist ein Busticket. Ich gebe Ihnen nur Papier. Reden kann ich nicht. || هذه بطاقة دخولي للبلدية. وهذه تذكرة أتوبيس. أعطيكم ورقًا فقط. أما الكلام فلا أستطيع. || This is my access card for the town hall. And this is a bus ticket. I'm only giving you paper. I can't talk.
+shot sc01c cam=rise
+N: Lose Blätter auf dem Tisch. Wenn ein Mensch schweigen muss, sprechen manchmal Dinge. || أوراق متناثرة على الطاولة. عندما يُجبَر إنسان على الصمت، تتكلم الأشياء أحيانًا. || Loose sheets on the table. When a person has to stay silent, things sometimes speak.
+shot sc01d cam=pull fx=pulse
+TESSA: Leona will mich schützen. Bitte seien Sie nicht zu hart zu ihr. || ليونا تريد حمايتي. من فضلكم لا تقسوا عليها. || Leona wants to protect me. Please don't be too hard on her.
+
+@cine
+shot sc02a cam=orbit
+N: Ein kleiner Raum mit Garderobe. Kaffeebecher, draußen Fahrräder im Regen. Leona hat ihr Handy auf den Tisch gelegt. || غرفة صغيرة بمشجب للملابس. أكواب قهوة، وفي الخارج دراجات تحت المطر. ليونا وضعت هاتفها على الطاولة. || A small room with coat hooks. Coffee cups, bicycles outside in the rain. Leona has put her phone on the table.
+shot sc02b cam=push
+LEONA: Hier sind die Fotos von meinem Geburtstag. Sie werden sehen: Tessa war da. || ها هي صور عيد ميلادي. سترون: تيسا كانت هناك. || Here are the photos from my birthday. You'll see: Tessa was there.
+shot sc02c cam=rise
+N: Zwei Karten auf dem Tisch: ein Busticket und eine Zugangskarte. Jede hat eine Uhrzeit gespeichert. || بطاقتان على الطاولة: تذكرة أتوبيس وبطاقة دخول. كل واحدة حفظت وقتًا. || Two cards on the table: a bus ticket and an access card. Each has stored a time.
+shot sc02d cam=left
+ME: Jedes Foto hat eine Uhrzeit, Frau Brandt. Auch die Fotos, auf denen jemand fehlt. || لكل صورة وقت يا سيدة براندت. حتى الصور التي يغيب عنها أحد. || Every photo has a time, Ms Brandt. Even the photos someone is missing from.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass Tessa die Feier vor Mitternacht verlassen hat? || أي دليل يُظهر أن تيسا غادرت الحفلة قبل منتصف الليل؟ || Which evidence shows Tessa left the party before midnight?
+card a sc02c | Busticket Linie 4 || تذكرة أتوبيس الخط 4 || Bus ticket line 4
+> 14.03., 22:48 Uhr – Nordstadt → Rathausplatz. || 14.03، 22:48 – نوردشتات ← ميدان البلدية. || 14 March, 10:48 pm – Nordstadt → Rathausplatz.
+card b sc02b | Leonas Foto, 22:31 Uhr || صورة ليونا، 22:31 || Leona's photo, 10:31 pm
+> Tessa mit Mantel an der Tür. || تيسا بالمعطف عند الباب. || Tessa in her coat at the door.
+card c sc01c | Leonas Foto, 23:58 Uhr || صورة ليونا، 23:58 || Leona's photo, 11:58 pm
+> Anstoßen um Mitternacht. Zwölf Gäste. Tessa ist nicht dabei. || نخب منتصف الليل. اثنا عشر ضيفًا. تيسا ليست بينهم. || Toast at midnight. Twelve guests. Tessa isn't there.
+answer a
+why: Das Busticket zeigt, dass Tessa um 22:48 Uhr von Nordstadt zum Rathausplatz gefahren ist. Das Foto an der Tür zeigt nur einen Mantel, und das Mitternachtsfoto nur, dass sie fehlt – nicht, wohin sie ging. || تذكرة الأتوبيس تُظهر أن تيسا ركبت الساعة 22:48 من نوردشتات إلى ميدان البلدية. صورة الباب تُظهر معطفًا فقط، وصورة منتصف الليل تُظهر فقط أنها غائبة – لا إلى أين ذهبت. || The bus ticket shows Tessa travelled from Nordstadt to Rathausplatz at 10:48 pm. The photo at the door only shows a coat, and the midnight photo only that she's missing – not where she went.
+hint: Welcher Beleg sagt nicht nur „weg“, sondern auch „wohin“? || أي دليل لا يقول "غادرت" فقط، بل "إلى أين" أيضًا؟ || Which evidence says not only "gone" but also "where to"?
+
+@interview LEONA sc02d sc03a
+ME: Frau Brandt – Leona – ich frage Sie nicht als Zeugin gegen Ihre Schwester. Ich frage Sie als jemand, der ihr helfen will. || سيدة براندت – ليونا – لا أسألك كشاهدة ضد أختك. أسألك كشخص يريد مساعدتها. || Ms Brandt – Leona – I'm not asking you as a witness against your sister. I'm asking you as someone who wants to help her.
+q wann: Wann ist Tessa gegangen? || متى غادرت تيسا؟ || When did Tessa leave?
+LEONA: Nach Mitternacht. Wir haben noch zusammen aufgeräumt. … Ehrlich gesagt, weiß ich es nicht mehr genau. || بعد منتصف الليل. رتّبنا المكان معًا. ... بصراحة، لا أتذكر بالضبط. || After midnight. We tidied up together. … To be honest, I don't remember exactly.
+note wann: Leona zuerst: „nach Mitternacht“ – dann: „weiß es nicht mehr genau“. || ليونا أولًا: "بعد منتصف الليل" – ثم: "لا أتذكر بالضبط". || Leona first: "after midnight" – then: "don't remember exactly".
+q foto: Warum fehlt Tessa auf dem Foto um 23:58 Uhr? || لماذا تغيب تيسا عن صورة الساعة 23:58؟ || Why is Tessa missing from the 11:58 pm photo?
+LEONA: Sie war in der Küche. Glaube ich. Sie macht nicht gern Fotos. || كانت في المطبخ. على ما أظن. هي لا تحب الصور. || She was in the kitchen. I think. She doesn't like photos.
+note foto: Leona: Tessa sei beim Mitternachtsfoto „in der Küche“ gewesen. || ليونا: تيسا كانت "في المطبخ" وقت صورة منتصف الليل. || Leona: Tessa was supposedly "in the kitchen" for the midnight photo.
+q anruf: Hat Tessa an dem Abend telefoniert? || هل تكلمت تيسا في الهاتف في ذلك المساء؟ || Did Tessa make a phone call that evening?
+LEONA: Gegen halb elf. Sie war danach blass und hat gesagt, sie habe ihr Ladekabel im Büro vergessen. Ich habe gesagt: Lass es doch bis morgen. || حوالي العاشرة والنصف. بعدها كانت شاحبة وقالت إنها نسيت شاحنها في المكتب. قلتُ لها: اتركيه للغد. || Around half past ten. Afterwards she was pale and said she'd forgotten her charger at the office. I said: leave it till tomorrow.
+note anruf: Gegen 22:30 Uhr ein Anruf; danach: „Ladekabel im Büro vergessen“. || حوالي 22:30 مكالمة؛ بعدها: "نسيت الشاحن في المكتب". || Around 10:30 pm a call; afterwards: "forgot charger at the office".
+q warum: Warum haben Sie gesagt, sie sei die ganze Nacht bei Ihnen gewesen? || لماذا قلتِ إنها كانت عندك طوال الليل؟ || Why did you say she was with you all night?
+LEONA: Weil sie meine kleine Schwester ist. Weil sie diese Stelle braucht. Und weil sie geweint hat, als der Brief kam. || لأنها أختي الصغرى. لأنها تحتاج هذه الوظيفة. ولأنها بكت عندما وصل الخطاب. || Because she's my little sister. Because she needs this job. And because she cried when the letter came.
+note warum: Leona hat gelogen, um Tessa zu schützen: Stelle, Angst, „der Brief“. || ليونا كذبت لتحمي تيسا: الوظيفة، الخوف، "الخطاب". || Leona lied to protect Tessa: the job, fear, "the letter".
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Die Zugangskarte des Rathauses speichert jede Tür. Ich habe die Liste vom Pförtner. || بطاقة دخول البلدية تحفظ كل باب. معي القائمة من البوّاب. || The town hall access card stores every door. I've got the list from the porter.
+shot sc03c cam=push fx=pulse
+N: Ein Rekorder auf einem Stapel Blätter. Die Uhrzeiten passen zusammen wie Perlen an einer Kette. || مسجّل فوق رزمة أوراق. الأوقات تترابط مثل حبات عقد. || A recorder on a stack of sheets. The times fit together like beads on a string.
+shot sc03d cam=rise
+TESSA: Ich habe niemanden angelogen, als ich am 18. März geredet habe. Nur danach. || لم أكذب على أحد عندما تكلمتُ في 18 مارس. فقط بعد ذلك. || I didn't lie to anyone when I spoke on 18 March. Only afterwards.
+
+@order sc04c
+ask: Bring den Abend des 14. März in die richtige Reihenfolge. || رتّب مساء 14 مارس بالترتيب الصحيح. || Put the evening of 14 March in the right order.
+item a: Leona schneidet die Torte an. || ليونا تقطع الكعكة. || Leona cuts the cake.
+item b: Tessa steht mit Mantel an der Tür. || تيسا تقف بالمعطف عند الباب. || Tessa stands at the door in her coat.
+item c: Tessa fährt mit Linie 4 zum Rathausplatz. || تيسا تركب الخط 4 إلى ميدان البلدية. || Tessa takes line 4 to Rathausplatz.
+item d: Tessas Karte öffnet den Seiteneingang des Rathauses. || بطاقة تيسا تفتح المدخل الجانبي للبلدية. || Tessa's card opens the town hall side entrance.
+item e: Im Keller werden sieben Kisten getragen. || في القبو تُحمل سبعة صناديق. || Seven boxes are carried in the basement.
+item f: Tessas Karte meldet: Ausgang Seiteneingang. || بطاقة تيسا تسجّل: خروج من المدخل الجانبي. || Tessa's card reports: exit via side entrance.
+answer a,b,c,d,e,f
+why: 19:40 Torte – 22:31 Mantel – 22:48 Bus – 23:38 Eingang – 23:52 Kisten – 00:20 Ausgang. Beim Anstoßen um 23:58 war Tessa im Rathaus. || 19:40 الكعكة – 22:31 المعطف – 22:48 الأتوبيس – 23:38 الدخول – 23:52 الصناديق – 00:20 الخروج. وقت النخب في 23:58 كانت تيسا في البلدية. || 7:40 pm cake – 10:31 coat – 10:48 bus – 11:38 entrance – 11:52 boxes – 12:20 am exit. During the toast at 11:58 Tessa was in the town hall.
+hint: Die Karte des Rathauses kennt zwei Zeiten: 23:38 und 00:20 Uhr. || بطاقة البلدية تعرف وقتين: 23:38 و00:20. || The town hall card knows two times: 11:38 pm and 12:20 am.
+
+@cine
+shot sc04a cam=orbit
+LEONA: Ich habe gelogen. Nicht für mich. Für sie. Ist das jetzt eine Straftat? || لقد كذبت. ليس لنفسي. لأجلها. هل هذه جريمة الآن؟ || I lied. Not for myself. For her. Is that a crime now?
+shot sc04b cam=push
+NORA: Zwei Blätter nebeneinander: Leonas Aussage und die Liste des Pförtners. Sie können nicht beide stimmen. || ورقتان جنبًا إلى جنب: إفادة ليونا وقائمة البوّاب. لا يمكن أن تكونا صحيحتين معًا. || Two sheets side by side: Leona's statement and the porter's list. They can't both be true.
+shot sc04c cam=rise
+N: Blätter, Kopfhörer, eine Klammer. Und ein Anruf um halb elf, nach dem Tessa blass wurde. Von wem? || أوراق، سماعات، مشبك. ومكالمة في العاشرة والنصف، شحبت تيسا بعدها. ممن؟ || Sheets, headphones, a clip. And a call at half past ten after which Tessa went pale. From whom?
+shot sc04d cam=left
+TESSA: Er hat gesagt, ich solle sofort ins Büro kommen. Er brauche jemanden, der die Kisten zählt. || قال إن عليّ أن آتي فورًا إلى المكتب. إنه يحتاج شخصًا يعدّ الصناديق. || He said I should come to the office at once. He needed someone to count the boxes.
+
+@rhythm sc05a sec=10 bpm=118
+stmt t1 LEONA: Tessa war die ganze Nacht bei mir. || تيسا كانت عندي طوال الليل. || Tessa was with me all night.
+stmt t2 NORA: Tessas Karte hat den Seiteneingang um 23:38 Uhr geöffnet. || بطاقة تيسا فتحت المدخل الجانبي الساعة 23:38. || Tessa's card opened the side entrance at 11:38 pm.
+stmt t3 TESSA: Um 22:48 Uhr bin ich mit Linie 4 zum Rathausplatz gefahren. || الساعة 22:48 ركبتُ الخط 4 إلى ميدان البلدية. || At 10:48 pm I took line 4 to Rathausplatz.
+stmt t4 LEONA: Auf dem Mitternachtsfoto war Tessa in der Küche. || وقت صورة منتصف الليل كانت تيسا في المطبخ. || At the time of the midnight photo Tessa was in the kitchen.
+stmt t5 PHONE: Pförtner hier. Am 14. März hat niemand nach 22 Uhr das Rathaus betreten. || هنا البوّاب. يوم 14 مارس لم يدخل أحد البلدية بعد الساعة 22. || Porter here. On 14 March nobody entered the town hall after 10 pm.
+stmt t6 NORA: Leona wollte mit ihrer Aussage sich selbst schützen. || ليونا أرادت بإفادتها أن تحمي نفسها. || With her statement Leona wanted to protect herself.
+answer t1=LUEGE, t2=WAHR, t3=WAHR, t4=LUEGE, t5=LUEGE, t6=IRRTUM
+why t1: Leona weiß, dass Tessa gegangen ist – sie hat es zugegeben. Eine Lüge aus Liebe bleibt eine Lüge. || ليونا تعرف أن تيسا غادرت – واعترفت بذلك. الكذبة بدافع الحب تبقى كذبة. || Leona knows Tessa left – she admitted it. A lie out of love is still a lie.
+why t2: Das zeigt die Liste des Pförtners. || هذا ما تُظهره قائمة البوّاب. || The porter's list shows that.
+why t3: Das Busticket zeigt es. || تذكرة الأتوبيس تُظهر ذلك. || The bus ticket shows it.
+why t4: Um 23:58 Uhr war Tessa im Rathaus. Leona hat das mit der Küche erfunden. || الساعة 23:58 كانت تيسا في البلدية. ليونا اختلقت قصة المطبخ. || At 11:58 pm Tessa was in the town hall. Leona made up the kitchen.
+why t5: Die eigene Liste des Pförtners zeigt 23:38 Uhr. Der Anrufer will die Liste wertlos machen. || قائمة البوّاب نفسها تُظهر 23:38. المتصل يريد أن يجعل القائمة بلا قيمة. || The porter's own list shows 11:38 pm. The caller wants to make the list worthless.
+why t6: Leona wollte Tessa schützen, nicht sich selbst. Hier wird das Motiv verwechselt. || ليونا أرادت حماية تيسا، لا نفسها. هنا تم الخلط في الدافع. || Leona wanted to protect Tessa, not herself. The motive is mixed up here.
+
+@cine
+shot sc05b cam=left
+ME: Ein Anruf um halb elf. „Komm ins Büro, zähl die Kisten.“ Wer ruft eine Mitarbeiterin in der Probezeit nachts an? || مكالمة في العاشرة والنصف. "تعالي إلى المكتب، عدّي الصناديق." من يتصل بموظفة في فترة التجربة ليلًا؟ || A call at half past ten. "Come to the office, count the boxes." Who calls an employee on probation at night?
+shot sc05c cam=push fx=flicker
+N: Eine Hand auf einem Stapel. Leona drückt ihn fest, als könnte er sie wieder zur Lügnerin machen. || يد على رزمة أوراق. ليونا تضغط عليها بقوة، كأنها قد تجعلها كاذبة من جديد. || A hand on a stack. Leona presses it down hard, as if it could make her a liar again.
+shot sc05d cam=pull fx=pulse
+TESSA: Morgen Nacht gehe ich mit Ihnen ins Rathaus. Ich zeige Ihnen, wo ich gestanden habe. || ليلة الغد سأذهب معكم إلى البلدية. سأريكم أين وقفت. || Tomorrow night I'll go to the town hall with you. I'll show you where I stood.
+
+@choice sc05d
+ask: Urteil für heute: Was ist Leonas Aussage, Tessa sei die ganze Nacht bei ihr gewesen? || حكم اليوم: ما حقيقة إفادة ليونا بأن تيسا كانت عندها طوال الليل؟ || Today's verdict: what is Leona's statement that Tessa was with her all night?
+opt a: Ein Irrtum: Leona hat auf der Feier nicht auf die Uhr geschaut. || خطأ: ليونا لم تنظر إلى الساعة في الحفلة. || A mistake: Leona didn't look at the clock at the party.
+opt b: Eine Lüge, um ihre Schwester zu schützen. Tessa war von 23:38 bis 00:20 Uhr im Rathaus. || كذبة لحماية أختها. تيسا كانت في البلدية من 23:38 حتى 00:20. || A lie to protect her sister. Tessa was in the town hall from 11:38 pm to 12:20 am.
+opt c: Die Wahrheit: Die Liste des Pförtners ist falsch. || الحقيقة: قائمة البوّاب خاطئة. || The truth: the porter's list is wrong.
+answer b
+why: Leona wusste, dass Tessa gegangen war – sie hat sie gehen sehen und die Küche erfunden. Busticket und Zugangskarte zeigen, wo Tessa wirklich war. Leona hat gelogen, aber aus Liebe, nicht aus Eigennutz. || ليونا كانت تعرف أن تيسا غادرت – رأتها تخرج واختلقت قصة المطبخ. تذكرة الأتوبيس وبطاقة الدخول تُظهران أين كانت تيسا فعلًا. ليونا كذبت، لكن بدافع الحب، لا لمصلحتها. || Leona knew Tessa had left – she saw her go and invented the kitchen. The bus ticket and access card show where Tessa really was. Leona lied, but out of love, not self-interest.
+hint: Wusste Leona, dass Tessa weg war? || هل كانت ليونا تعرف أن تيسا غادرت؟ || Did Leona know Tessa was gone?
+
+@debrief
+reveal: Leona hat gelogen, um ihre Schwester zu schützen. Um 22:30 Uhr bekam Tessa einen Anruf: Sie solle ins Büro kommen und Kisten zählen. Um 22:48 Uhr nahm sie den Bus, um 23:38 Uhr öffnete ihre Karte den Seiteneingang, um 00:20 Uhr ging sie. Ihre erste Aussage stimmt in jeder Minute. || ليونا كذبت لتحمي أختها. في 22:30 تلقت تيسا مكالمة: أن تأتي إلى المكتب وتعدّ الصناديق. في 22:48 ركبت الأتوبيس، وفي 23:38 فتحت بطاقتها المدخل الجانبي، وفي 00:20 غادرت. إفادتها الأولى صحيحة في كل دقيقة. || Leona lied to protect her sister. At 10:30 pm Tessa got a call: she should come to the office and count boxes. At 10:48 she took the bus, at 11:38 her card opened the side entrance, at 12:20 am she left. Her first statement is right to the minute.
+phrase: Ehrlich gesagt, weiß ich es nicht mehr genau. || بصراحة، لا أتذكر بالضبط. || To be honest, I don't remember exactly.
+phrase: Seien Sie nicht zu hart zu ihr. || لا تقسوا عليها. || Don't be too hard on her.
+phrase: Eine Lüge aus Liebe bleibt eine Lüge. || الكذبة بدافع الحب تبقى كذبة. || A lie out of love is still a lie.
+word: die Zugangskarte || بطاقة الدخول || the access card
+word: der Seiteneingang || المدخل الجانبي || the side entrance
+word: der Pförtner || البوّاب || the porter
+word: anstoßen || يشرب نخبًا || to toast
+word: schützen || يحمي || to protect

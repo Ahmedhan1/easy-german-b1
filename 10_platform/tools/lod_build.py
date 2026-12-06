@@ -23,7 +23,7 @@ Script format (one statement per line, '#' = comment):
   @debrief                     'phrase: de || ar || en', 'word: de || ar || en', 'reveal: de || ar || en'
   Dialogue line anywhere:      'WHO: de || ar || en'   (WHO = cast key below; N = narrator, ME = Mara)
 """
-import hashlib, json, os, re, subprocess, sys, tempfile
+import random, hashlib, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "content", "arcade", "lieordie"), os.path.join(ROOT, "arcade_media", "lieordie")
@@ -125,11 +125,47 @@ def parse(path):
     return meta, steps
 
 
-SAY = [(r"\bK\. ?E\.", "Ka, Eh"), (r"„|“", ""), (r"(\d{1,2}):(\d{2}) Uhr", r"\1 Uhr \2"), (r"\bDr\.", "Doktor"), (r"€", " Euro"), (r"…", ", ")]   # how Piper should say it; the caption keeps the text
+SAY = [(r"\bK\. ?E\.", "Ka Eh"), (r"\bKataloge", "Kata-loge"), (r"\bTresor", "Tre-sor"), (r"„|“", ""), (r"\bDr\.", "Doktor"), (r"€", " Euro"), (r"…", ", "), (r"\bOverride", "Ower-reid"), (r"\bKontoänderung", "Konto-Änderung"), (r"\bFeb\.", "Februar"), (r"\bSiegelprotokoll", "Siegel-Protokoll"), (r"\bK\. Eber", "Konrad Eber")]   # how Piper should say it; the caption keeps the text
+
+
+ONES = "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split()
+TENS = {2: "zwanzig", 3: "dreißig", 4: "vierzig", 5: "fünfzig", 6: "sechzig", 7: "siebzig", 8: "achtzig", 9: "neunzig"}
+def de_num(n):
+    n = int(n)
+    if n < 20: return ONES[n]
+    if n < 100:
+        t, o = divmod(n, 10)
+        return TENS[t] if not o else ("ein" if o == 1 else ONES[o]) + "und" + TENS[t]
+    big, unit = (1000, "tausend") if n >= 1000 else (100, "hundert")
+    h, r = divmod(n, big)
+    return ("ein" if h == 1 else de_num(h)) + unit + (de_num(r) if r else "")
+def de_time(m):   # 19:36 Uhr -> neunzehn Uhr sechsunddreißig; 06:12:05 -> sechs Uhr zwölf und fünf Sekunden
+    h, mi, sec = int(m.group(1)), int(m.group(2)), m.group(3)
+    s = de_num(h) + " Uhr" + ("" if mi == 0 else " " + de_num(mi))
+    if sec and int(sec[1:]): s += " und " + de_num(sec[1:]) + " Sekunden"
+    return s
+
+
+MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+
+
+def de_date(m):   # "28.02." -> "achtundzwanzigsten Februar"
+    d, mo = int(m.group(1)), int(m.group(2))
+    if not (1 <= d <= 31 and 1 <= mo <= 12): return m.group(0)
+    o = {1: "ersten", 3: "dritten", 7: "siebten", 8: "achten"}.get(d) or de_num(d) + ("ten" if d < 20 else "sten")
+    return f"{o} {MONTHS[mo - 1]}"
+
+
+def speak(text):
+    text = re.sub(r"\b(\d{1,2}):(\d{2})(:\d{2})?(?: Uhr)?", de_time, text)
+    text = re.sub(r"\b(\d{1,2})\.(\d{2})\.(?!\d)", de_date, text)
+    text = re.sub(r"\b(\d{1,2})\. (" + "|".join(MONTHS) + r")\b", lambda m: de_date(re.match(r"(\d+)\.(\d+)", f"{m.group(1)}.{MONTHS.index(m.group(2)) + 1}")), text)
+    for a, b in SAY: text = re.sub(a, b, text)
+    return text
 
 
 def voice_file(out, who, text):
-    for a, b in SAY: text = re.sub(a, b, text)
+    text = speak(text)
     c = CAST[who]; h = hashlib.sha1(json.dumps([c, text], ensure_ascii=False).encode()).hexdigest()[:12]
     f = f"v_{h}.mp3"; p = os.path.join(out, f)
     if not os.path.exists(p):
@@ -179,6 +215,15 @@ def build(sid, qa=True):
             else:
                 if "answer" not in s: sys.exit(f"{sid} step {i} ({t}): no answer")
                 k.update(answer=s.pop("answer"), pts=PTS[t])
+                # authors write items/right cards in solution order: show them in a fixed shuffled order instead
+                rnd = random.Random(f"{sid}:{i}")
+                if t == "order" and len(s["items"]) > 1:
+                    want = [x.strip() for x in k["answer"].split(",")]
+                    while [x["id"] for x in s["items"]] == want: rnd.shuffle(s["items"])
+                if t == "match" and len(s["right"]) > 1:
+                    pairs = dict(x.split("=") for x in k["answer"].replace(" ", "").split(","))
+                    want = [pairs.get(x["id"]) for x in s["left"]]
+                    while [x["id"] for x in s["right"]][:len(want)] == want: rnd.shuffle(s["right"])
             key[str(i)] = k
     for k2 in ("level", "n"): meta[k2] = int(meta.get(k2, 0))
     seen = {im for s in steps for im in [s.get("img"), s.get("bg")] + [sh["img"] for sh in s.get("shots", [])] + [c["img"] for c in s.get("cards", [])] if im}
@@ -203,20 +248,21 @@ def qa_check(out, audio):
     import numpy as np
     from faster_whisper import WhisperModel
     _W = _W or WhisperModel("small", device="cpu", compute_type="int8")
-    NUM = {w: str(i) for i, w in enumerate("null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split())}
-    NUM.update(ein="1", eine="1", zwanzig="20", dreißig="30", vierzig="40", fünfzig="50", hundert="100", tausend="1000")
-    def norm(s):
-        s = re.sub(r"(\d)[.:](\d)", r"\1 \2", s.lower())
-        return [NUM.get(w, w).replace("ß", "ss") for w in re.sub(r"[^a-zäöüß0-9 ]", " ", s).split()]
+    def norm(s):   # both sides as words: digits -> German number words, so "19.36 Uhr" and "neunzehn Uhr sechsunddreißig" agree
+        s = re.sub(r"(\d),(\d)", r"\1 komma \2", s.lower())
+        s = re.sub(r"\d+", lambda m: " " + de_num(m.group()) + " " if len(m.group()) < 5 else m.group(), re.sub(r"(\d)[.:](\d)", r"\1 \2", s))
+        out = [w.replace("ß", "ss") for w in re.sub(r"[^a-zäöüß0-9 ]", " ", s).split() if w not in ("e", "eh", "uhr", "und")]
+        return [{"k": "ka"}.get(w, w) for w in out]
     cache_p = os.path.join(out, ".qa.json"); cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
+    cache = {k: v[1] if isinstance(v, list) else v for k, v in cache.items()}   # file -> what Whisper heard
     bad = []
     for f, ln in audio.items():
         if f not in cache:
             a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(out, f), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
-            heard = " ".join(x.text for x in _W.transcribe(a, language="de", beam_size=5)[0])
-            want, got = norm(ln["de"]), set(norm(heard)); miss = [w for w in want if w not in got]
-            cache[f] = [round(1 - len(miss) / max(1, len(want)), 2), heard]
-        if cache[f][0] < 0.8: bad.append((f, cache[f][0], cache[f][1]))
+            cache[f] = " ".join(x.text for x in _W.transcribe(a, language="de", beam_size=5)[0])
+        want, got = norm(re.sub(r"\b(\d{1,2})\.(\d{2})\.(?!\d)", lambda m: f"{int(m.group(1))} {MONTHS[int(m.group(2)) - 1]}" if 1 <= int(m.group(2)) <= 12 else m.group(0), re.sub(r"\b(\d{1,2}):(\d{2})(:\d{2})?(?: Uhr)?", de_time, ln["de"]))), set(norm(cache[f])); miss = [w for w in want if w not in got]
+        sc = round(1 - len(miss) / max(1, len(want)), 2)
+        if sc < 0.8: bad.append((f, sc, cache[f]))
     json.dump({k: v for k, v in cache.items() if k in audio}, open(cache_p, "w"), ensure_ascii=False)
     return bad
 

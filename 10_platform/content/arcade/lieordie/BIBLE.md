@@ -43,6 +43,13 @@ brings him down in S07 with seven sealed findings (the seven envelopes) – one 
 | Leona Brandt | shoulder-length light brown, beige coat | S05 Tessa's sister | mls voice I |
 | Konrad Eber | navy suit, silver temples | S06 head of the Stabsstelle | thorsten (formal) |
 | Sprecher/in | – | case titles, system voice | kerstin |
+| Vorsitzende | – (voice only) | S07 chair of the council hearing | kerstin (low, room) |
+| Sprachnachricht / Anrufer | – (voice only) | anonymous voice memos and callers in the rhythm rounds (often mistaken, never a cast member lying) | thorsten (radio) |
+| Holger Eber | – (named only) | managing director of Signaltechnik Nord; family link to Konrad is a *hint, not proof* (S07-02) | – |
+
+Voice column = original plan. The build uses only the two cleared models **kerstin-medium** and **thorsten-medium**,
+shaped per speaker in `cast.json` (pitch/tempo/EQ/effect); the MLS voices are not used. Retuned after Whisper QA:
+Jana (pitch 140, tempo 0.95) and Nina (pitch 160, tempo 0.92).
 
 **Voices (final, see cast.json):** the MLS speakers were tested (79 of 236, one sentence each, Whisper small): best 0.88 of the
 words understood, too unclear for learners. Every character is therefore Kerstin (CC0) or Thorsten (CC0) shaped with its own

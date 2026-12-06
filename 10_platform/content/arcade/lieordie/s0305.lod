@@ -1,0 +1,121 @@
+# S03 Die geliehene Stimme – Stage 5 (A2+): Die Reporterin
+@meta level=3 n=5 cefr=A2+ title="Die Reporterin" title_ar="الصحفية" title_en="The Reporter" case="Die geliehene Stimme" case_ar="الصوت المستعار" case_en="The Borrowed Voice"
+
+@cine
+shot sc01a cam=push
+N: Freitag. Sechs Gesichter an der Wand. Eine Stimme, die geliehen war. Und eine Frau, die sie geglaubt hat. || الجمعة. ستة وجوه على الحائط. صوت كان مستعارًا. وامرأة صدّقته. || Friday. Six faces on the wall. A voice that was borrowed. And a woman who believed it.
+shot sc01b cam=left
+NINA: Ich will es heute richtigstellen. Aber ich will zuerst wissen, woher die E-Mail kam. || أريد أن أصحّح الأمر اليوم. لكني أريد أولًا أن أعرف من أين جاء البريد. || I want to set it right today. But first I want to know where the e-mail came from.
+shot sc01c cam=rise
+N: Ein Rekorder auf einem Blatt. Heute wird nichts geschnitten. || مسجّل على ورقة. اليوم لن يُقطع شيء. || A recorder on a sheet. Today nothing gets cut.
+shot sc01d cam=pull fx=pulse
+ME: Ein Fehler ist keine Lüge, Frau Kroll. Aber man muss ihn laut sagen. || الخطأ ليس كذبة يا سيدة كرول. لكن يجب قوله بصوت عالٍ. || A mistake isn't a lie, Ms Kroll. But you have to say it out loud.
+
+@cine
+shot sc02a cam=orbit
+N: Das Büro der Zeitung. Ein Laptop, ein offenes Postfach. Lukas bringt die Kiste mit den Papieren der Hochschule. || مكتب الجريدة. حاسوب محمول، وصندوق بريد مفتوح. لوكاس يحضر الصندوق بأوراق الكلية. || The newspaper office. A laptop, an open inbox. Lukas brings the box with the college papers.
+shot sc02b cam=push
+YUSUF: Jede E-Mail hat einen Kopf. Man sieht ihn nicht, aber er sagt, durch welches Netz sie gekommen ist. || كل بريد إلكتروني له رأس. لا نراه، لكنه يقول عبر أي شبكة جاء. || Every e-mail has a header. You don't see it, but it says which network it came through.
+shot sc02c cam=rise
+LUKAS: Und hier, in der Kiste, liegt mein ganzer Vortrag. Auf Papier. Für alle, die lesen wollen. || وهنا، في الصندوق، محاضرتي كاملة. على الورق. لكل من يريد أن يقرأ. || And here, in the box, is my whole lecture. On paper. For anyone who wants to read.
+shot sc02d cam=left
+ME: Zeigen Sie mir den Kopf, Yusuf. || أرِني الرأس يا يوسف. || Show me the header, Yusuf.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, von wo die E-Mail an die Zeitung geschickt wurde? || أي دليل يُظهر من أين أُرسل البريد إلى الجريدة؟ || Which evidence shows where the e-mail to the paper was sent from?
+card a sc01c | Kopf der E-Mail || رأس البريد الإلكتروني || E-mail header
+> Gesendet: Sonntag, 23:14 Uhr. Netz: „Rathaus-Gast, 4. Stock“. || أُرسل: الأحد، 23:14. الشبكة: "ضيوف البلدية، الطابق 4". || Sent: Sunday, 23:14. Network: "Town hall guests, 4th floor".
+card b sc02c | Ninas Notiz vom Montag || ملاحظة نينا يوم الاثنين || Nina's note from Monday
+> Stimme = Kern (kenne ich aus dem Radio). Sofort online! || الصوت = كيرن (أعرفه من الراديو). انشر فورًا! || Voice = Kern (know it from the radio). Online at once!
+card c sc03c | Adresse des Absenders || عنوان المرسل || Sender's address
+> wahrheit-lindenhafen – angelegt am Sonntag, 22:58 Uhr. || wahrheit-lindenhafen – أُنشئ يوم الأحد، 22:58. || wahrheit-lindenhafen – created on Sunday, 22:58.
+answer a
+why: Nur der Kopf zeigt das Netz: das Gastnetz im vierten Stock des Rathauses. Die Adresse zeigt nur, dass sie ganz neu war. Ninas Notiz zeigt ihren Fehler, nicht den Ort. || الرأس وحده يُظهر الشبكة: شبكة الضيوف في الطابق الرابع بالبلدية. العنوان يُظهر فقط أنه جديد تمامًا. وملاحظة نينا تُظهر خطأها، لا المكان. || Only the header shows the network: the guest network on the fourth floor of the town hall. The address only shows it was brand new. Nina's note shows her mistake, not the place.
+hint: Wir fragen nach dem Ort, nicht nach der Zeit. || نسأل عن المكان، لا عن الوقت. || We're asking about the place, not the time.
+
+@interview NINA sc03b sc03a
+ME: Frau Kroll, erzählen Sie uns den Montag. Ehrlich. || سيدة كرول، احكي لنا يوم الاثنين. بصدق. || Ms Kroll, tell us about Monday. Honestly.
+q warum: Warum haben Sie Lukas nicht angerufen? || لماذا لم تتصلي بلوكاس؟ || Why didn't you call Lukas?
+NINA: Ich hatte Angst, dass eine andere Zeitung schneller ist. Um sieben Uhr hatte ich die Datei, um halb acht war sie online. || خفتُ أن تسبقني جريدة أخرى. في السابعة كان الملف معي، وفي السابعة والنصف كان منشورًا. || I was afraid another paper would be faster. At seven I had the file, at half past seven it was online.
+note warum: Nina: Datei um 7:00 Uhr, online um 7:30 Uhr – aus Angst vor der Konkurrenz, ohne Anruf. || نينا: الملف 7:00، النشر 7:30 – خوفًا من المنافسة، بلا مكالمة. || Nina: file at 7:00, online at 7:30 – for fear of competition, no call.
+q glauben: Haben Sie die Nachricht damals wirklich geglaubt? || هل صدّقتِ الرسالة فعلًا وقتها؟ || Did you really believe the message then?
+NINA: Ja. Es war seine Stimme. Ich habe nicht daran gedacht, dass man auch Sätze leihen kann. || نعم. كان صوته. لم أفكر أن الجمل أيضًا يمكن استعارتها. || Yes. It was his voice. I didn't think that sentences can be borrowed too.
+note glauben: Nina hat die Nachricht wirklich geglaubt – ein Irrtum, keine Lüge. || نينا صدّقت الرسالة فعلًا – خطأ، لا كذبة. || Nina really believed the message – a mistake, not a lie.
+q zweite: Hat der Absender danach noch einmal geschrieben? || هل كتب المرسل مرة أخرى بعد ذلك؟ || Did the sender write again afterwards?
+NINA: Am Dienstag. Eine Zeile: „Schreiben Sie weiter über das Archiv. Die Akten sind weg.“ Dann wurde die Adresse gelöscht. || يوم الثلاثاء. سطر واحد: "استمري في الكتابة عن الأرشيف. الملفات اختفت." ثم حُذف العنوان. || On Tuesday. One line: "Keep writing about the archive. The files are gone." Then the address was deleted.
+note zweite: Zweite E-Mail am Dienstag: „Die Akten sind weg.“ Danach Adresse gelöscht. || بريد ثانٍ يوم الثلاثاء: "الملفات اختفت." بعدها حُذف العنوان. || Second e-mail on Tuesday: "The files are gone." Then the address was deleted.
+q jetzt: Was machen Sie jetzt? || ماذا ستفعلين الآن؟ || What will you do now?
+NINA: Ich bringe den ganzen Satz aus Minute zwölf. Und ich schreibe: Ich habe mich geirrt. Mit meinem Namen. || سأنشر الجملة كاملة من الدقيقة الثانية عشرة. وسأكتب: لقد أخطأت. باسمي. || I'll run the whole sentence from minute twelve. And I'll write: I was wrong. With my name.
+note jetzt: Nina veröffentlicht den ganzen Satz und eine Richtigstellung mit ihrem Namen. || نينا ستنشر الجملة كاملة وتصحيحًا باسمها. || Nina will publish the whole sentence and a correction with her name.
+need 3
+
+@cine
+shot sc03c cam=rise
+N: Die Sätze liegen nebeneinander. Der geliehene und der echte. Man muss sie nur lesen. || الجمل موضوعة جنبًا إلى جنب. المستعارة والحقيقية. يكفي أن نقرأها. || The sentences lie side by side. The borrowed one and the real one. You only have to read them.
+shot sc03d cam=push fx=pulse
+ME: Vierter Stock. Nachts um elf. Wer arbeitet am Sonntag so spät im Rathaus? || الطابق الرابع. الحادية عشرة ليلًا. من يعمل يوم الأحد حتى هذا الوقت في البلدية؟ || Fourth floor. Eleven at night. Who works that late in the town hall on a Sunday?
+
+@match sc04c
+ask: Wer hat was getan? Verbinde jede Person mit ihrer Rolle. || من فعل ماذا؟ صِل كل شخص بدوره. || Who did what? Connect each person with their role.
+left lukas: Lukas Kern || لوكاس كيرن || Lukas Kern
+left nina: Nina Kroll || نينا كرول || Nina Kroll
+left absender: Der Absender aus dem Rathaus || المرسل من البلدية || The sender from the town hall
+left leser: Der Leser am Telefon || القارئ على الهاتف || The reader on the phone
+right x: Hat die Wahrheit gesagt – und nichts weggeworfen. || قال الحقيقة – ولم يرمِ شيئًا. || Told the truth – and threw nothing away.
+right y: Irrtum: hat geglaubt und nicht geprüft. || خطأ: صدّق ولم يتحقق. || Mistake: believed and didn't check.
+right z: Lüge: hat geschnitten und geschickt. || كذبة: قطّع وأرسل. || Lie: cut and sent.
+right w: Irrtum: hat den Artikel im Radio gehört und weitererzählt. || خطأ: سمع المقال في الراديو ونقله للآخرين. || Mistake: heard the article on the radio and passed it on.
+answer lukas=x,nina=y,absender=z,leser=w
+why: Lukas: vierzehn Ordner, ganzer Vortrag. Nina: geglaubt, nicht angerufen. Absender: drei Teile, zwei Schnitte, Gastnetz im Rathaus. Leser: hat nur weitergesagt, was er gehört hat. || لوكاس: أربعة عشر مجلدًا، والمحاضرة كاملة. نينا: صدّقت ولم تتصل. المرسل: ثلاثة أجزاء، قطعان، وشبكة ضيوف البلدية. القارئ: نقل فقط ما سمعه. || Lukas: fourteen folders, the whole lecture. Nina: believed, didn't call. Sender: three parts, two cuts, town hall guest network. Reader: only passed on what he heard.
+hint: Zwei Personen haben sich geirrt. Wer hat wo gehört? || شخصان أخطآ. من سمع وأين؟ || Two people were mistaken. Who heard it where?
+
+@cine
+shot sc04a cam=orbit
+NINA: Lukas, es tut mir leid. Ich habe Ihre Stimme gekannt, aber nicht Ihre Arbeit. || لوكاس، أنا آسفة. كنت أعرف صوتك، لكن لم أعرف عملك. || Lukas, I'm sorry. I knew your voice, but not your work.
+shot sc04b cam=push
+LUKAS: Lesen Sie Minute zwölf vor. Ganz. Das reicht mir. || اقرئي الدقيقة الثانية عشرة بصوت عالٍ. كاملة. هذا يكفيني. || Read minute twelve out loud. All of it. That's enough for me.
+shot sc04d cam=left
+ME: Sechs Gesichter. Und eines fehlt immer noch: der Mann aus dem vierten Stock. || ستة وجوه. وما زال وجه ناقصًا: الرجل من الطابق الرابع. || Six faces. And one is still missing: the man from the fourth floor.
+
+@rhythm sc05a sec=11 bpm=112
+stmt t1 YUSUF: Die E-Mail kam über das Gastnetz im vierten Stock des Rathauses. || البريد جاء عبر شبكة الضيوف في الطابق الرابع بالبلدية. || The e-mail came through the guest network on the fourth floor of the town hall.
+stmt t2 NINA: Ich habe Lukas am Montag nicht angerufen. || لم أتصل بلوكاس يوم الاثنين. || I didn't call Lukas on Monday.
+stmt t3 PHONE: Rathaus, Hausmeister hier. Am Sonntag war das Rathaus ganz geschlossen, das Netz war aus. || البلدية، البوّاب يتكلم. يوم الأحد كانت البلدية مغلقة تمامًا، والشبكة مطفأة. || Town hall, caretaker here. On Sunday the town hall was completely closed, the network was off.
+stmt t4 LUKAS: Im Vortrag habe ich gesagt: „Das stimmt nicht.“ || في المحاضرة قلت: "هذا غير صحيح." || In the lecture I said: "That isn't true."
+stmt t5 NINA: Die zweite E-Mail kam am Montag. || البريد الثاني جاء يوم الاثنين. || The second e-mail came on Monday.
+stmt t6 YUSUF: Die Adresse des Absenders gibt es heute noch. || عنوان المرسل ما زال موجودًا اليوم. || The sender's address still exists today.
+answer t1=WAHR, t2=WAHR, t3=LUEGE, t4=WAHR, t5=IRRTUM, t6=IRRTUM
+why t1: Das zeigt der Kopf der E-Mail. || هذا ما يُظهره رأس البريد. || The e-mail header shows that.
+why t2: Das hat Nina ehrlich zugegeben. || هذا ما اعترفت به نينا بصدق. || Nina honestly admitted that.
+why t3: Um 23:14 Uhr war das Gastnetz an – sonst gäbe es den Kopf nicht. Wer das sagt, deckt jemanden. || الساعة 23:14 كانت شبكة الضيوف تعمل – وإلا لما وُجد الرأس. من يقول هذا يتستّر على أحد. || At 23:14 the guest network was on – otherwise the header wouldn't exist. Whoever says this is covering for someone.
+why t4: Minute 12. || الدقيقة 12. || Minute 12.
+why t5: Die zweite E-Mail kam am Dienstag. Hier ist der Tag verwechselt. || البريد الثاني جاء يوم الثلاثاء. هنا تم الخلط في اليوم. || The second e-mail came on Tuesday. The day has been mixed up here.
+why t6: Nach Dienstag wurde die Adresse gelöscht. Wer das glaubt, irrt sich. || بعد الثلاثاء حُذف العنوان. من يصدّق هذا مخطئ. || After Tuesday the address was deleted. Whoever believes this is mistaken.
+
+@cine
+shot sc05b cam=left
+NINA: Hier ist meine Richtigstellung. Mit dem ganzen Satz. Und mit meinem Namen. || ها هو تصحيحي. مع الجملة كاملة. وباسمي. || Here is my correction. With the whole sentence. And with my name.
+shot sc05c cam=push fx=flicker
+N: Eine Hand auf einem Blatt. Ein Rekorder, der läuft. Diesmal bleibt der ganze Satz drin. || يد على ورقة. ومسجّل يعمل. هذه المرة تبقى الجملة كاملة. || A hand on a sheet. A recorder running. This time the whole sentence stays in.
+shot sc05d cam=pull fx=pulse
+ME: Galerie. Brücke. Archiv. Dreimal Zimmer 4.12. Beim nächsten Mal folgen wir dem Geld. || المعرض. الجسر. الأرشيف. ثلاث مرات الغرفة 4.12. في المرة القادمة سنتتبّع المال. || Gallery. Bridge. Archive. Three times room 4.12. Next time we follow the money.
+
+@choice sc05d
+ask: Urteil: Was ist mit der Stimme von Lukas Kern passiert? || الحكم: ماذا حدث لصوت لوكاس كيرن؟ || Verdict: what happened to Lukas Kern's voice?
+opt a: Lukas hat die Akten weggeworfen und es nachts gesagt. Nina hat richtig berichtet. || لوكاس رمى الملفات وقال ذلك ليلًا. ونينا نقلت الخبر بشكل صحيح. || Lukas threw the files away and said so at night. Nina reported correctly.
+opt b: Jemand aus dem vierten Stock hat den Vortrag geschnitten und geschickt. Nina hat sich geirrt. Lukas ist unschuldig. || شخص من الطابق الرابع قطّع المحاضرة وأرسلها. نينا أخطأت. لوكاس بريء. || Someone from the fourth floor cut the lecture and sent it. Nina was mistaken. Lukas is innocent.
+opt c: Nina hat die Nachricht selbst gebaut, um eine gute Geschichte zu haben. || نينا صنعت الرسالة بنفسها لتحصل على قصة جيدة. || Nina built the message herself to get a good story.
+answer b
+why: Drei Teile, zwei Schnitte, die Kopie aus Zimmer 4.12, das Gastnetz im vierten Stock. Nina hat geglaubt, ohne zu prüfen – ein Irrtum. Die Akten sind alle da. || ثلاثة أجزاء، قطعان، النسخة من الغرفة 4.12، وشبكة الضيوف في الطابق الرابع. نينا صدّقت دون أن تتحقق – خطأ. والملفات كلها موجودة. || Three parts, two cuts, the copy from room 4.12, the guest network on the fourth floor. Nina believed without checking – a mistake. The files are all there.
+hint: Wer hat sich geirrt, und wer hat gelogen? || من أخطأ، ومن كذب؟ || Who was mistaken, and who lied?
+
+@debrief
+reveal: Lukas Kern ist frei. Seine Stimme war echt, sein Satz nicht: geschnitten aus Minute 7, 12 und 41. Die Kopie kam aus Zimmer 4.12, die E-Mail aus dem Gastnetz im vierten Stock des Rathauses. Nina hat sich geirrt und es öffentlich gesagt. Drei Fälle, ein Zimmer. Jetzt geht es um Geld. || لوكاس كيرن بريء. صوته كان حقيقيًا، أما جملته فلا: مقطوعة من الدقائق 7 و12 و41. النسخة جاءت من الغرفة 4.12، والبريد من شبكة الضيوف في الطابق الرابع بالبلدية. نينا أخطأت واعترفت بذلك علنًا. ثلاث قضايا، وغرفة واحدة. الآن الأمر يتعلق بالمال. || Lukas Kern is free. His voice was real, his sentence wasn't: cut from minutes 7, 12 and 41. The copy came from room 4.12, the e-mail from the guest network on the fourth floor of the town hall. Nina was mistaken and said so publicly. Three cases, one room. Now it's about money.
+phrase: Ein Fehler ist keine Lüge. || الخطأ ليس كذبة. || A mistake isn't a lie.
+phrase: Ich habe mich geirrt. || لقد أخطأت. || I was wrong.
+phrase: Das reicht mir. || هذا يكفيني. || That's enough for me.
+word: die Richtigstellung || التصحيح (لخبر منشور) || the correction
+word: der Absender || المرسل || the sender
+word: das Netz || الشبكة || the network
+word: prüfen || يتحقق / يفحص || to check
+word: sich irren || يخطئ (يظن خطأً) || to be mistaken

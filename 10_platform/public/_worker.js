@@ -1969,7 +1969,7 @@ async function adminShop(req, env, p, staff) {
 const ARCADE_GAMES = ["last60", "lieordie", "germanlife"];
 const ARCADE_DEFAULT = {
   enabled: false, staff_only: true,                       // off for everyone until the team switches it on; then staff only until staff_only = false
-  released: { last60: ["c1"], lieordie: [], germanlife: [] },
+  released: { last60: ["c1"], lieordie: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}0${1 + (i % 5)}`), germanlife: [] },
   demo: { game: "last60", chapter: "c1", hours: 24 },
   tiers: { entry: { games: ["last60"], daily: 2 }, middle: { games: ["last60", "lieordie"], daily: 2 }, top: { games: ARCADE_GAMES, daily: 3 } },
   plan_tier: { a1: "entry", a2: "entry", b1: "entry", b2: "entry", exam: "entry", pro: "middle", ziel: "top", komplett: "top" },

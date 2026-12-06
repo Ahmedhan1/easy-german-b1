@@ -1,0 +1,124 @@
+# S01 Die Gästeliste – Stage 5 (A1): Der Bon
+@meta level=1 n=5 cefr=A1 title="Der Bon" title_ar="الإيصال" title_en="The Receipt" case="Die Gästeliste" case_ar="قائمة الضيوف" case_en="The Guest List"
+
+@cine
+shot sc01a cam=push fx=dust
+N: Freitag. Der letzte Tag. Heute will die Stadt einen Namen. || الجمعة. اليوم الأخير. اليوم تريد المدينة اسمًا. || Friday. The last day. Today the city wants a name.
+shot sc01b cam=left
+JANA: Morgen steht es in der Zeitung. Mit Namen oder ohne. || غدًا سيُنشر في الجريدة. باسم أو بدون اسم. || Tomorrow it'll be in the paper. With a name or without.
+shot sc01c cam=rise
+N: Eine Mappe, ein Rekorder, Kopfhörer. Alles, was wir haben. || ملف، جهاز تسجيل، سماعات. كل ما لدينا. || A folder, a recorder, headphones. Everything we have.
+shot sc01d cam=pull fx=pulse
+ME: Der fünfte Gast hatte einen Mantel. Und ein Mantel braucht eine Garderobe. || الضيف الخامس كان معه معطف. والمعطف يحتاج غرفة معاطف. || The fifth guest had a coat. And a coat needs a cloakroom.
+
+@cine
+shot sc02a cam=orbit
+N: Der Lesesaal der Galerie. Hier ist auch die Garderobe – mit einem kleinen Drucker. || قاعة القراءة في المعرض. هنا أيضًا غرفة المعاطف – مع طابعة صغيرة. || The gallery's reading room. The cloakroom is here too – with a small printer.
+shot sc02b cam=push
+ELIAS: Jeder Mantel bekommt einen Bon. Der Drucker hat eine Rolle. Alles steht darauf. || كل معطف يأخذ إيصالًا. للطابعة لفّة ورق. كل شيء مكتوب عليها. || Every coat gets a receipt. The printer has a roll. Everything is on it.
+
+@inspect sc02a
+ask: Was zeigt die Rolle über den fünften Gast? || ماذا تُظهر لفّة الورق عن الضيف الخامس؟ || What does the roll show about the fifth guest?
+card a sc02c | Drucker-Rolle, Garderobe || لفّة الطابعة، غرفة المعاطف || Printer roll, cloakroom
+> Nr. 1 – 18:58 – Bender || رقم 1 – 18:58 – بِندر || No. 1 – 6:58 pm – Bender
+> Nr. 5 – 19:38 – Name: K. E. || رقم 5 – 19:38 – الاسم: ك. إ. || No. 5 – 7:38 pm – Name: K. E.
+> Nr. 5 – abgeholt: 19:55 Uhr || رقم 5 – استُلم: 19:55 || No. 5 – collected: 7:55 pm
+card b sc02d | Notiz von Mara || ملاحظة مارا || Mara's note
+> Kamera aus: 19:40 – 19:52 || الكاميرا مطفأة: 19:40 – 19:52 || Camera off: 7:40–7:52 pm
+> Notfalltür: 19:47, Karte 0417 || باب الطوارئ: 19:47، البطاقة 0417 || Emergency door: 7:47 pm, card 0417
+card c sc01c | Gästeliste || قائمة الضيوف || Guest list
+> 5. K. E. – Gast || 5. ك. إ. – ضيف || 5. K. E. – guest
+answer a
+why: Die Rolle zeigt: K. E. kommt um 19:38 Uhr und holt den Mantel um 19:55 Uhr. Genau um die Zeit ohne Kamera. || اللفّة تُظهر: ك. إ. جاء الساعة 19:38 وأخذ المعطف الساعة 19:55. بالضبط في وقت غياب الكاميرا. || The roll shows: K. E. arrives at 7:38 pm and collects the coat at 7:55 pm. Exactly around the time without a camera.
+hint: Suche eine Nummer, einen Namen und zwei Uhrzeiten. || ابحث عن رقم واسم ووقتين. || Look for a number, a name and two times.
+
+@interview ELIAS sc03d sc03a
+ME: Herr Brand, Sie waren an der Garderobe. || سيد براند، كنتَ عند غرفة المعاطف. || Mr Brand, you were at the cloakroom.
+q mann: Wie sah der Gast Nummer fünf aus? || كيف كان شكل الضيف رقم خمسة؟ || What did guest number five look like?
+ELIAS: Ein Mann. Dunkler Anzug, graue Haare an der Seite. Sehr ruhig. || رجل. بدلة داكنة، شعر رمادي على الجانبين. هادئ جدًا. || A man. Dark suit, grey hair at the sides. Very calm.
+note mann: Gast Nr. 5: Mann, dunkler Anzug, graue Haare an der Seite. || الضيف رقم 5: رجل، بدلة داكنة، شعر رمادي على الجانبين. || Guest no. 5: man, dark suit, grey hair at the sides.
+q eile: War er in Eile? || هل كان مستعجلًا؟ || Was he in a hurry?
+ELIAS: Ja. Um 19:55 Uhr. Er hat nicht gewartet. Er hat den Mantel genommen und ist gegangen. || نعم. الساعة 19:55. لم ينتظر. أخذ المعطف ومشى. || Yes. At 7:55 pm. He didn't wait. He took the coat and left.
+note eile: 19:55: Gast Nr. 5 geht schnell. || 19:55: الضيف رقم 5 يغادر بسرعة. || 7:55 pm: guest no. 5 leaves quickly.
+q tasche: Hatte er etwas in der Hand? || هل كان في يده شيء؟ || Did he have anything in his hand?
+ELIAS: Nein. Nichts. Keine Tasche, kein Paket. || لا. لا شيء. لا حقيبة، لا طرد. || No. Nothing. No bag, no parcel.
+note tasche: Gast Nr. 5 hatte NICHTS in der Hand. || الضيف رقم 5 لم يكن في يده شيء. || Guest no. 5 had NOTHING in his hand.
+q karte: Hat er eine Karte gezeigt? || هل أظهر بطاقة؟ || Did he show a card?
+ELIAS: Eine Karte von der Stadt, glaube ich. Mit einem Logo. || بطاقة من المدينة، على ما أعتقد. عليها شعار. || A card from the city, I think. With a logo.
+note karte: Gast Nr. 5 hatte eine Karte von der Stadt. || الضيف رقم 5 كانت معه بطاقة من المدينة. || Guest no. 5 had a card from the city.
+need 3
+
+@cine
+shot sc03b cam=left
+ME: Er hatte nichts in der Hand. Dann hat er das Band nicht. || لم يكن في يده شيء. إذن الشريط ليس معه. || He had nothing in his hand. Then he doesn't have the tape.
+NORA: Nein. Er hat es nicht. || لا. ليس معه. || No. He doesn't have it.
+shot sc03c cam=push fx=pulse
+ME: Frau Weiss. Jetzt die Wahrheit. Was war in der Kiste? || سيدة فايس. الآن الحقيقة. ماذا كان في الصندوق؟ || Ms Weiss. Now the truth. What was in the box?
+NORA: Das Band. Ich habe das Band in den Tresor gelegt. Um 19:36 Uhr. || الشريط. وضعتُ الشريط في الخزنة. الساعة 19:36. || The tape. I put the tape in the safe. At 7:36 pm.
+
+@compare sc04c
+ask: Nora zeigt einen Brief. Welche Zeile ist falsch? || نورا تُظهر خطابًا. أي سطر خاطئ؟ || Nora shows a letter. Which line is wrong?
+doc A | Brief an die Galerie || خطاب إلى المعرض || Letter to the gallery
+> [b1] Betreff: Restaurierung vom Band 1989 || الموضوع: ترميم شريط 1989 || Subject: restoration of the 1989 tape
+> [b2] Bitte geben Sie das Original am Montag ab. || من فضلك سلّموا الأصل يوم الاثنين. || Please hand over the original on Monday.
+> [b3] Absender: Stabsstelle Dokumente und Förderung, Zimmer 4.12 || المرسِل: وحدة الوثائق والتمويل، غرفة 4.12 || Sender: Office for Records and Grants, room 4.12
+> [b4] Unterschrift: K. E. || التوقيع: ك. إ. || Signature: K. E.
+doc B | Regeln der Stadt || قواعد المدينة || City rules
+> Restaurierung: nur das Kulturamt. || الترميم: مكتب الثقافة فقط. || Restoration: only the culture office.
+> Das Kulturamt ist in Zimmer 2.03. || مكتب الثقافة في الغرفة 2.03. || The culture office is in room 2.03.
+answer b3
+why: Restaurierung macht nur das Kulturamt. Der Brief kommt aber von der Stabsstelle Dokumente und Förderung. Der Brief ist falsch. || الترميم يقوم به مكتب الثقافة فقط. لكن الخطاب جاء من وحدة الوثائق والتمويل. الخطاب مزيّف. || Only the culture office does restoration. But the letter comes from the Office for Records and Grants. The letter is fake.
+hint: Wer darf restaurieren? Und wer hat den Brief geschickt? || من يحق له الترميم؟ ومن أرسل الخطاب؟ || Who may restore? And who sent the letter?
+
+@cine
+shot sc04a cam=orbit fx=dust
+NORA: Ich habe es gesehen. Der Brief war falsch. Jemand wollte das Original – und eine Kopie zurückgeben. || رأيتُ ذلك. الخطاب كان مزيفًا. شخص ما أراد الأصل – وأن يعيد نسخة. || I saw it. The letter was fake. Someone wanted the original – and to give back a copy.
+shot sc04b cam=left
+ME: Und warum haben Sie nichts gesagt? || ولماذا لم تقولي شيئًا؟ || And why didn't you say anything?
+NORA: Der Brief kam von der Stadt. Wem soll ich glauben? || الخطاب جاء من المدينة. من أصدّق؟ || The letter came from the city. Whom should I believe?
+shot sc04d cam=push
+ELIAS: Dann war der Tresor richtig. Gut gemacht, Frau Weiss. || إذن الخزنة كانت القرار الصحيح. أحسنتِ يا سيدة فايس. || Then the safe was right. Well done, Ms Weiss.
+
+@rhythm sc05a sec=11 bpm=100
+stmt t1 NORA: Das Band ist im Tresor. Seit 19:36 Uhr. || الشريط في الخزنة. منذ 19:36. || The tape is in the safe. Since 7:36 pm.
+stmt t2 ELIAS: Gast Nummer fünf hatte das Band in der Hand. || الضيف رقم خمسة كان الشريط في يده. || Guest number five had the tape in his hand.
+stmt t3 JANA: Der Brief kommt vom Kulturamt. || الخطاب من مكتب الثقافة. || The letter comes from the culture office.
+stmt t4 ELIAS: Um 19:55 Uhr hat K. E. seinen Mantel geholt. || الساعة 19:55 أخذ ك. إ. معطفه. || At 7:55 pm K. E. collected his coat.
+stmt t5 NORA: In der Kiste waren Kataloge. || في الصندوق كانت كتالوجات. || There were catalogues in the box.
+stmt t6 JANA: K. E. war um 19:38 Uhr in der Galerie. || ك. إ. كان في المعرض الساعة 19:38. || K. E. was in the gallery at 7:38 pm.
+answer t1=WAHR, t2=LUEGE, t3=IRRTUM, t4=WAHR, t5=LUEGE, t6=WAHR
+why t1: Nora sagt es jetzt, und das passt zur Karte 0533 um 19:36 Uhr an der Archivtür. || نورا تقول ذلك الآن، وهذا يتطابق مع البطاقة 0533 الساعة 19:36 عند باب الأرشيف. || Nora says it now, and it fits card 0533 at the archive door at 7:36 pm.
+why t2: Elias selbst hat gesagt: Er hatte nichts in der Hand. Jetzt sagt er das Gegenteil. || إلياس نفسه قال: لم يكن في يده شيء. والآن يقول العكس. || Elias himself said: he had nothing in his hand. Now he says the opposite.
+why t3: Jana glaubt das. Aber der Absender ist die Stabsstelle, Zimmer 4.12. Ein Irrtum. || يانا تظن ذلك. لكن المرسِل هو الوحدة، غرفة 4.12. خطأ. || Jana believes it. But the sender is the Office, room 4.12. A mistake.
+why t4: Die Drucker-Rolle: Nr. 5, abgeholt 19:55 Uhr. || لفّة الطابعة: رقم 5، استُلم 19:55. || The printer roll: no. 5, collected 7:55 pm.
+why t5: Das war ihre alte Lüge. In der Kiste war das Band. || كانت هذه كذبتها القديمة. في الصندوق كان الشريط. || That was her old lie. The tape was in the box.
+why t6: Die Rolle: Nr. 5, 19:38 Uhr, K. E. || اللفّة: رقم 5، 19:38، ك. إ. || The roll: no. 5, 7:38 pm, K. E.
+
+@cine
+shot sc05b cam=left
+N: Der Tresor wird geöffnet. Das Band liegt darin. Das Original von 1989. || تُفتح الخزنة. الشريط بداخلها. الأصل من 1989. || The safe is opened. The tape is inside. The original from 1989.
+shot sc05c cam=push fx=flicker
+N: Auf dem Tisch: eine Mappe, ein schwarzes Notizbuch und ein Briefkopf. Stabsstelle Dokumente und Förderung. || على الطاولة: ملف، دفتر أسود، وترويسة خطاب. وحدة الوثائق والتمويل. || On the table: a folder, a black notebook and a letterhead. Office for Records and Grants.
+shot sc05d cam=pull fx=pulse
+ME: K. E. hat das Band nicht. Aber er arbeitet für die Stadt. Und ich finde ihn. || ك. إ. ليس معه الشريط. لكنه يعمل للمدينة. وسأجده. || K. E. doesn't have the tape. But he works for the city. And I will find him.
+
+@choice sc05d
+ask: Das Urteil im Fall „Die Gästeliste“: Was ist passiert? || الحكم في قضية "قائمة الضيوف": ماذا حدث؟ || The verdict in the case "The Guest List": what happened?
+opt a: Nora hat das Band gestohlen und gelogen. || نورا سرقت الشريط وكذبت. || Nora stole the tape and lied.
+opt b: Nora hat das Band geschützt. K. E. wollte das Original mit einem falschen Brief – und kam um 19:47 Uhr durch die Notfalltür. || نورا حمت الشريط. ك. إ. أراد الأصل بخطاب مزيّف – ودخل الساعة 19:47 من باب الطوارئ. || Nora protected the tape. K. E. wanted the original with a fake letter – and came through the emergency door at 7:47 pm.
+opt c: Jana hat das Band für ein Foto versteckt. || يانا خبّأت الشريط من أجل صورة. || Jana hid the tape for a photo.
+answer b
+why: Tresor 19:36 (Nora). Kamera aus 19:40. Alte Karte 19:47. Mantel 19:55, ohne Paket. Der Brief: falsch, von der Stabsstelle. || الخزنة 19:36 (نورا). الكاميرا مطفأة 19:40. البطاقة القديمة 19:47. المعطف 19:55، بلا طرد. الخطاب: مزيّف، من الوحدة. || Safe 7:36 pm (Nora). Camera off 7:40. Old card 7:47. Coat 7:55, no parcel. The letter: fake, from the Office.
+hint: Wer hatte nichts in der Hand – und warum? || من لم يكن في يده شيء – ولماذا؟ || Who had nothing in his hand – and why?
+
+@debrief
+reveal: Nora Weiss ist unschuldig. Sie hat gelogen, um das Band zu schützen. Der fünfte Gast kam mit Noras alter Karte ins Archiv – aber das Etui war schon leer. Sein Brief kam aus Zimmer 4.12. Der Fall ist gelöst. Die Spur nicht. || نورا فايس بريئة. كذبت لتحمي الشريط. الضيف الخامس دخل الأرشيف ببطاقة نورا القديمة – لكن العلبة كانت فارغة بالفعل. خطابه جاء من الغرفة 4.12. القضية حُلّت. لكن الخيط لم ينتهِ. || Nora Weiss is innocent. She lied to protect the tape. The fifth guest got into the archive with Nora's old card – but the case was already empty. His letter came from room 4.12. The case is solved. The trail is not.
+phrase: Jetzt die Wahrheit. || الآن الحقيقة. || Now the truth.
+phrase: Wem soll ich glauben? || من أصدّق؟ || Whom should I believe?
+phrase: Gut gemacht! || أحسنت! || Well done!
+word: der Bon || الإيصال || the receipt
+word: die Garderobe || غرفة المعاطف || the cloakroom
+word: der Mantel || المعطف || the coat
+word: der Tresor || الخزنة || the safe
+word: der Brief || الخطاب || the letter
+word: unschuldig || بريء || innocent

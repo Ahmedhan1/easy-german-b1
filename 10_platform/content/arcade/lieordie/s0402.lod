@@ -1,0 +1,122 @@
+# S04 Die verschwundene Förderung – Stage 2 (B1): Drei Belege
+@meta level=4 n=2 cefr=B1 title="Drei Belege" title_ar="ثلاثة إيصالات" title_en="Three Slips" case="Die verschwundene Förderung" case_ar="التمويل المفقود" case_en="The Missing Grant"
+
+@cine
+shot sc01a cam=push
+N: Dienstag. Die Bank antwortet nicht. Aber jemand anderes will reden – nur nicht laut. || الثلاثاء. البنك لا يرد. لكن شخصًا آخر يريد أن يتكلم – فقط ليس بصوت عالٍ. || Tuesday. The bank isn't answering. But someone else wants to talk – just not out loud.
+shot sc01b cam=left
+NORA: Frau Kahl hat heute Morgen angerufen. Sie wollte wissen, ob unser Raum abgehört werden kann. || السيدة كال اتصلت صباح اليوم. أرادت أن تعرف إن كان يمكن التنصّت على غرفتنا. || Ms Kahl called this morning. She wanted to know whether our room could be bugged.
+shot sc01c cam=rise
+N: Drei leere Blätter auf dem Tisch. Noch. || ثلاث أوراق فارغة على الطاولة. حتى الآن. || Three blank sheets on the table. For now.
+shot sc01d cam=pull fx=pulse
+DANIEL: Wenn sie etwas weiß, warum hat sie es nicht gleich gesagt? || إذا كانت تعرف شيئًا، لماذا لم تقله فورًا؟ || If she knows something, why didn't she say it straight away?
+
+@cine
+shot sc02a cam=orbit
+N: Die Registratur. Sabine Kahl kommt herein, schaut zur Tür, und schiebt Mara drei Zettel zu. || قسم السجلات. زابينه كال تدخل، تنظر نحو الباب، وتدفع لمارا ثلاث قصاصات. || The records office. Sabine Kahl comes in, glances at the door, and slides three slips to Mara.
+shot sc02b cam=push
+SABINE: Das habe ich Ihnen nicht gegeben. Ich durfte die Belege nicht kopieren. Ich habe es trotzdem getan. || أنا لم أعطكِ هذا. لم يكن مسموحًا لي أن أنسخ الإيصالات. لكني فعلتُ ذلك رغم هذا. || I didn't give you this. I wasn't allowed to copy the slips. I did it anyway.
+shot sc02c cam=rise
+N: Drei Zettel neben dem Taschenrechner. Drei Uhrzeiten am selben Abend. || ثلاث قصاصات بجانب الآلة الحاسبة. ثلاثة أوقات في نفس المساء. || Three slips next to the calculator. Three times on the same evening.
+shot sc02d cam=left
+ME: Danke, Frau Kahl. Ich lese sie jetzt laut vor. Sie sagen nur, ob ich mich verlese. || شكرًا سيدة كال. سأقرؤها الآن بصوت عالٍ. وأنتِ تقولين فقط إن أخطأتُ في القراءة. || Thank you, Ms Kahl. I'll read them out now. You only tell me if I misread.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass das Geld zuerst an das richtige Konto gehen sollte? || أي إيصال يُظهر أن المال كان سيذهب في البداية إلى الحساب الصحيح؟ || Which slip shows the money was first meant to go to the right account?
+card a sc02c | Beleg 1: Auszahlungsanordnung || الإيصال 1: أمر الصرف || Slip 1: payment order
+> 28.02. – 40 000 € an Klangbrücke, Konto 4417. || 28.02 – 40 000 € لكلانغبروكه، الحساب 4417. || 28 Feb – €40,000 to Klangbrücke, account 4417.
+> Status: storniert am 01.03., 18:05 Uhr. || الحالة: أُلغي في 01.03، الساعة 18:05. || Status: cancelled on 1 March, 6:05 pm.
+card b sc03c | Beleg 2: Kontoänderung || الإيصال 2: تغيير الحساب || Slip 2: change of account
+> 01.03., 18:10 Uhr – neues Konto: 7714. Grund: „Antrag des Empfängers“. || 01.03، 18:10 – حساب جديد: 7714. السبب: "طلب المستفيد". || 1 March, 6:10 pm – new account: 7714. Reason: "recipient's request".
+card c sc05c | Beleg 3: Neue Anordnung || الإيصال 3: أمر جديد || Slip 3: new order
+> 01.03., 18:20 Uhr – 40 000 € an Konto 7714. Freigabe: Kahl + Override. || 01.03، 18:20 – 40 000 € إلى الحساب 7714. الموافقة: كال + صلاحية تجاوز. || 1 March, 6:20 pm – €40,000 to account 7714. Approval: Kahl + override.
+answer a
+why: Beleg 1 ist die erste Anordnung: richtiges Konto, 4417. Sie wurde erst am 1. März storniert. Die anderen zwei Belege kamen danach. || الإيصال 1 هو الأمر الأول: الحساب الصحيح 4417. ولم يُلغَ إلا في 1 مارس. الإيصالان الآخران جاءا بعده. || Slip 1 is the first order: right account, 4417. It was only cancelled on 1 March. The other two slips came after.
+hint: Welcher Beleg hat das früheste Datum? || أي إيصال له أقدم تاريخ؟ || Which slip has the earliest date?
+
+@interview SABINE sc02d sc03a
+ME: Frau Kahl, Sie müssen nichts sagen, was Sie belastet. Aber was Sie sagen, muss stimmen. || سيدة كال، لستِ مضطرة لقول ما يدينك. لكن ما تقولينه يجب أن يكون صحيحًا. || Ms Kahl, you don't have to say anything that incriminates you. But what you say has to be true.
+q vier: Wie viele Personen müssen eine Auszahlung freigeben? || كم شخصًا يجب أن يوافق على الصرف؟ || How many people have to approve a payment?
+SABINE: Zwei. Das Vier-Augen-Prinzip. Ich und meine Chefin. Normalerweise. || اثنان. مبدأ العيون الأربع. أنا ومديرتي. في العادة. || Two. The four-eyes principle. Me and my boss. Normally.
+note vier: Vier-Augen-Prinzip: zwei Freigaben nötig – normalerweise Kahl und ihre Chefin. || مبدأ العيون الأربع: موافقتان لازمتان – عادة كال ومديرتها. || Four-eyes principle: two approvals needed – normally Kahl and her boss.
+q override: Was bedeutet „Override“ auf Beleg drei? || ماذا تعني "صلاحية تجاوز" في الإيصال الثالث؟ || What does "override" on slip three mean?
+SABINE: Ein Sonderrecht. Damit kann man die zweite Freigabe ersetzen. Das haben nur zwei Personen in der Stadt: der Kämmerer – und die Leitung der Stabsstelle Dokumente und Förderung. || صلاحية خاصة. بها يمكن الاستغناء عن الموافقة الثانية. يملكها شخصان فقط في المدينة: أمين الخزانة – ورئاسة وحدة الوثائق والتمويل. || A special right. It can replace the second approval. Only two people in the city have it: the treasurer – and the head of the Office for Records and Grants.
+note override: Override ersetzt die zweite Freigabe. Nur Kämmerer und Leitung der Stabsstelle haben es. || صلاحية التجاوز تحل محل الموافقة الثانية. لا يملكها إلا أمين الخزانة ورئاسة الوحدة. || Override replaces the second approval. Only the treasurer and the head of the Office have it.
+q kaemmerer: Wo war der Kämmerer am 1. März? || أين كان أمين الخزانة في 1 مارس؟ || Where was the treasurer on 1 March?
+SABINE: Im Urlaub. Auf Teneriffa. Die ganze Woche. Das weiß im Haus jeder. || في إجازة. في تينيريفي. الأسبوع كله. الجميع في المبنى يعرف ذلك. || On holiday. In Tenerife. The whole week. Everyone in the building knows that.
+note kaemmerer: Der Kämmerer war am 1. März im Urlaub (ganze Woche). || أمين الخزانة كان في إجازة يوم 1 مارس (الأسبوع كله). || The treasurer was on holiday on 1 March (the whole week).
+q warum: Warum haben Sie nach Dienstschluss noch gebucht? || لماذا قيّدتِ بعد انتهاء الدوام؟ || Why did you still book after work hours?
+SABINE: Man hat mir gesagt, es müsse sofort passieren. Wer das gesagt hat … das darf ich nicht sagen. Noch nicht. || قيل لي إن الأمر يجب أن يتم فورًا. من قال ذلك ... لا يُسمح لي أن أقول. ليس بعد. || I was told it had to happen at once. Who said that … I'm not allowed to say. Not yet.
+note warum: Buchung nach Dienstschluss „sofort“ verlangt – Sabine nennt noch keinen Namen. || طُلب القيد "فورًا" بعد الدوام – زابينه لا تذكر اسمًا بعد. || Booking "at once" demanded after hours – Sabine names nobody yet.
+need 3
+
+@cine
+shot sc03b cam=left
+DANIEL: Antrag des Empfängers? Ich bin der Empfänger. Ich habe nichts beantragt! || طلب المستفيد؟ أنا المستفيد. لم أطلب شيئًا! || The recipient's request? I'm the recipient. I didn't request anything!
+shot sc03c cam=push fx=pulse
+N: Drei Zettel, aufgefächert neben dem Rekorder. Fünfzehn Minuten zwischen dem ersten und dem letzten. || ثلاث قصاصات مفرودة بجانب المسجّل. خمس عشرة دقيقة بين الأولى والأخيرة. || Three slips fanned out next to the recorder. Fifteen minutes between the first and the last.
+shot sc03d cam=rise
+ME: Ein Zahlendreher passiert in einer Sekunde. Das hier hat fünfzehn Minuten gedauert. Und drei Schritte. || تبديل الأرقام يحدث في ثانية. أما هذا فاستغرق خمس عشرة دقيقة. وثلاث خطوات. || Transposed digits happen in a second. This took fifteen minutes. And three steps.
+
+@order sc04c
+ask: Bring die Schritte in die richtige Reihenfolge. || رتّب الخطوات بالترتيب الصحيح. || Put the steps in the right order.
+item a: Die Förderung wird bewilligt. || التمويل يُعتمد. || The grant is approved.
+item b: Die Auszahlung an Konto 4417 wird angeordnet. || يُصدر أمر الصرف إلى الحساب 4417. || Payment to account 4417 is ordered.
+item c: Die erste Anordnung wird storniert. || الأمر الأول يُلغى. || The first order is cancelled.
+item d: Das Konto wird auf 7714 geändert. || الحساب يُغيَّر إلى 7714. || The account is changed to 7714.
+item e: Eine neue Anordnung wird mit Override freigegeben. || أمر جديد يُعتمد بصلاحية تجاوز. || A new order is approved with override.
+item f: Die Stadtkasse bucht 40 000 € auf Konto 7714. || الخزينة تقيّد 40 000 € في الحساب 7714. || The treasury books €40,000 to account 7714.
+answer a,b,c,d,e,f
+why: 12.02. Bescheid – 28.02. Anordnung – 01.03. 18:05 Storno – 18:10 Kontoänderung – 18:20 Override – 03.03. Buchung. || 12.02 القرار – 28.02 الأمر – 01.03 18:05 الإلغاء – 18:10 تغيير الحساب – 18:20 التجاوز – 03.03 القيد. || 12 Feb decision – 28 Feb order – 1 March 6:05 pm cancel – 6:10 change of account – 6:20 override – 3 March booking.
+hint: Man kann nur stornieren, was schon angeordnet wurde. || لا يمكن إلغاء إلا ما صدر به أمر بالفعل. || You can only cancel what has already been ordered.
+
+@cine
+shot sc04a cam=orbit
+NORA: Das Vier-Augen-Prinzip soll genau das verhindern. Ein Mensch allein darf kein Geld bewegen. || مبدأ العيون الأربع وُضع لمنع هذا بالضبط. لا يجوز لشخص واحد أن يحرّك المال وحده. || The four-eyes principle is meant to prevent exactly this. One person alone mustn't move money.
+shot sc04b cam=push
+SABINE: Ich war nicht allein. Das ist ja das Problem. Die zweite Person war nicht im Raum. Sie war im System. || لم أكن وحدي. هذه هي المشكلة. الشخص الثاني لم يكن في الغرفة. كان في النظام. || I wasn't alone. That's exactly the problem. The second person wasn't in the room. They were in the system.
+shot sc04d cam=left
+NORA: Der Kämmerer war auf Teneriffa. Dann bleibt nur einer, der das Override hat. || أمين الخزانة كان في تينيريفي. إذن لا يبقى إلا شخص واحد يملك صلاحية التجاوز. || The treasurer was in Tenerife. Then only one person with the override is left.
+
+@rhythm sc05a sec=11 bpm=112
+stmt t1 SABINE: Für eine Auszahlung braucht man zwei Freigaben. || للصرف يلزم موافقتان. || A payment needs two approvals.
+stmt t2 NORA: Laut Beleg zwei hat Daniel Roth selbst ein neues Konto beantragt. Also stimmt das. || حسب الإيصال الثاني طلب دانيال روت بنفسه حسابًا جديدًا. إذن هذا صحيح. || According to slip two Daniel Roth requested a new account himself. So that's true.
+stmt t3 NORA: Die Kontoänderung kam fünf Minuten nach dem Storno. || تغيير الحساب جاء بعد الإلغاء بخمس دقائق. || The change of account came five minutes after the cancellation.
+stmt t4 PHONE: Kämmerei hier. Der Kämmerer war am 1. März im Büro und hat selbst freigegeben. || هنا مكتب الخزانة. أمين الخزانة كان في مكتبه في 1 مارس ووافق بنفسه. || Treasury here. The treasurer was in the office on 1 March and approved it himself.
+stmt t5 SABINE: Ein Override ersetzt die zweite Freigabe. || صلاحية التجاوز تحل محل الموافقة الثانية. || An override replaces the second approval.
+stmt t6 DANIEL: Die Stadt hat sofort nach dem Zahlendreher angerufen. || المدينة اتصلت فورًا بعد تبديل الأرقام. || The city called straight after the transposed digits.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=WAHR, t6=IRRTUM
+why t1: Das Vier-Augen-Prinzip. || مبدأ العيون الأربع. || The four-eyes principle.
+why t2: Nora glaubt dem Beleg. Aber Daniel hat nie etwas beantragt – ein Papier ist noch kein Beweis. Ein Irrtum. || نورا تصدّق الإيصال. لكن دانيال لم يطلب شيئًا أبدًا – والورقة ليست دليلًا بعد. خطأ. || Nora believes the slip. But Daniel never requested anything – a paper isn't proof yet. A mistake.
+why t3: 18:05 Storno, 18:10 Kontoänderung. || 18:05 الإلغاء، 18:10 تغيير الحساب. || 6:05 pm cancellation, 6:10 change of account.
+why t4: Der Kämmerer war die ganze Woche auf Teneriffa. Der Anrufer will die Spur auf ihn lenken. || أمين الخزانة كان الأسبوع كله في تينيريفي. المتصل يريد توجيه الأثر نحوه. || The treasurer was in Tenerife all week. The caller wants to point the trail at him.
+why t5: Das hat Sabine erklärt. || هذا ما شرحته زابينه. || Sabine explained that.
+why t6: Es gab keinen Anruf zum Fehler. Es gab nur den Anruf: „Keine Fragen mehr.“ Hier wird etwas verwechselt. || لم تكن هناك مكالمة بخصوص الخطأ. كانت هناك فقط مكالمة: "لا مزيد من الأسئلة." هنا يوجد خلط. || There was no call about the error. There was only the call: "No more questions." Something is being mixed up here.
+
+@cine
+shot sc05b cam=left
+SABINE: Wenn das herauskommt, verliere ich meine Stelle. Ich habe zwei Kinder und eine kranke Mutter. || إذا انكشف هذا، سأفقد وظيفتي. عندي طفلان وأم مريضة. || If this comes out, I'll lose my job. I have two children and a sick mother.
+shot sc05c cam=push fx=flicker
+N: Ein langer Zettel, ganz nah. Unten, kaum lesbar: „Override – Benutzer: Leitung SDF“. || قصاصة طويلة، عن قرب شديد. في الأسفل، بالكاد مقروءة: "تجاوز – المستخدم: رئاسة الوحدة". || A long slip, very close. At the bottom, barely legible: "Override – user: head of SDF".
+shot sc05d cam=pull fx=pulse
+ME: SDF. Stabsstelle Dokumente und Förderung. Wir brauchen den Antrag, der angeblich von Daniel kam. || SDF. وحدة الوثائق والتمويل. نحتاج الطلب الذي يُزعم أنه جاء من دانيال. || SDF. Office for Records and Grants. We need the request that supposedly came from Daniel.
+
+@choice sc05d
+ask: Was zeigen die drei Belege? || ماذا تُظهر الإيصالات الثلاثة؟ || What do the three slips show?
+opt a: Einen Zahlendreher, den niemand bemerkt hat. || تبديل أرقام لم يلاحظه أحد. || Transposed digits nobody noticed.
+opt b: Eine bewusste Umleitung: Storno, neues Konto und Override – in fünfzehn Minuten nach Dienstschluss. || تحويل متعمد للمسار: إلغاء، حساب جديد، وصلاحية تجاوز – في خمس عشرة دقيقة بعد الدوام. || A deliberate diversion: cancellation, new account and override – in fifteen minutes after hours.
+opt c: Daniel hat das Konto geändert und will jetzt das Geld zweimal. || دانيال غيّر الحساب ويريد الآن المال مرتين. || Daniel changed the account and now wants the money twice.
+answer b
+why: Ein Zahlendreher braucht keinen Storno und kein Override. Hier wurden drei Schritte gemacht, nach Dienstschluss, mit einem Sonderrecht, das nur zwei Personen haben – und einer davon war im Urlaub. || تبديل الأرقام لا يحتاج إلغاءً ولا صلاحية تجاوز. هنا تمت ثلاث خطوات، بعد الدوام، بصلاحية خاصة لا يملكها إلا شخصان – وأحدهما كان في إجازة. || Transposed digits need no cancellation and no override. Here three steps were taken, after hours, with a special right only two people have – and one of them was on holiday.
+hint: Braucht ein Tippfehler ein Sonderrecht? || هل يحتاج خطأ الكتابة إلى صلاحية خاصة؟ || Does a typo need a special right?
+
+@debrief
+reveal: Das Geld wurde nicht vertippt, sondern umgeleitet: am 1. März zwischen 18:05 und 18:20 Uhr. Die zweite Freigabe war ein Override – ein Recht, das nur der Kämmerer und die Leitung der Stabsstelle haben. Der Kämmerer war im Urlaub. Und der „Antrag des Empfängers“? Daniel hat keinen gestellt. || المال لم يُكتب خطأً، بل حُوّل مساره: في 1 مارس بين 18:05 و18:20. الموافقة الثانية كانت صلاحية تجاوز – حق لا يملكه إلا أمين الخزانة ورئاسة الوحدة. وأمين الخزانة كان في إجازة. و"طلب المستفيد"؟ دانيال لم يقدّم أي طلب. || The money wasn't mistyped, it was diverted: on 1 March between 6:05 and 6:20 pm. The second approval was an override – a right only the treasurer and the head of the Office have. The treasurer was on holiday. And the "recipient's request"? Daniel never made one.
+phrase: Das darf ich nicht sagen. Noch nicht. || لا يُسمح لي أن أقول. ليس بعد. || I'm not allowed to say. Not yet.
+phrase: Ich durfte die Belege nicht kopieren. || لم يكن مسموحًا لي أن أنسخ الإيصالات. || I wasn't allowed to copy the slips.
+phrase: Man hat mir gesagt, es müsse sofort passieren. || قيل لي إن الأمر يجب أن يتم فورًا. || I was told it had to happen at once.
+word: der Beleg || الإيصال / المستند || the slip / receipt
+word: stornieren || يُلغي (عملية مالية) || to cancel
+word: die Freigabe || الموافقة / الاعتماد || the approval
+word: das Vier-Augen-Prinzip || مبدأ العيون الأربع || the four-eyes principle
+word: der Dienstschluss || نهاية الدوام || the end of work hours

@@ -1,0 +1,123 @@
+# S03 Die geliehene Stimme – Stage 1 (A2+): Die Nachricht
+@meta level=3 n=1 cefr=A2+ title="Die Nachricht" title_ar="الرسالة" title_en="The Message" case="Die geliehene Stimme" case_ar="الصوت المستعار" case_en="The Borrowed Voice"
+
+@cine
+shot sc01a cam=push
+N: Montag, halb acht. Der „Lindenhafener Morgen“ bringt eine Sprachnachricht. Sechs Sekunden. Die ganze Stadt hört sie. || الاثنين، السابعة والنصف. صحيفة "صباح لينْدِنهافن" تنشر رسالة صوتية. ست ثوانٍ. المدينة كلها تسمعها. || Monday, half past seven. The "Lindenhafen Morning" runs a voice message. Six seconds. The whole city hears it.
+shot sc01b cam=left
+MEMO: Ich habe die Akten weggeworfen. Niemand wird sie finden. || لقد رميتُ الملفات. لن يجدها أحد. || I threw the files away. Nobody will find them.
+NINA: Das ist Lukas Kern, der Archivar der Stadt. Ich kenne seine Stimme aus dem Radio. || هذا لوكاس كيرن، أمين أرشيف المدينة. أعرف صوته من الراديو. || That's Lukas Kern, the city archivist. I know his voice from the radio.
+shot sc01c cam=rise
+N: Ein Rekorder, ein leeres Blatt. Und ein Mann, der seit dreißig Jahren Papier rettet. || مسجّل، وورقة فارغة. ورجل ينقذ الورق منذ ثلاثين عامًا. || A recorder, a blank sheet. And a man who has been saving paper for thirty years.
+LUKAS: Das ist meine Stimme. Aber das habe ich nie gesagt. || هذا صوتي. لكني لم أقل هذا أبدًا. || That's my voice. But I never said that.
+shot sc01d cam=pull fx=pulse
+ME: Eine Stimme ist kein Beleg. Yusuf, hören wir genau hin. || الصوت ليس دليلًا. يوسف، لنستمع جيدًا. || A voice is not evidence. Yusuf, let's listen closely.
+
+@cine
+shot sc02a cam=orbit
+N: Das Tonlabor. Schaumstoff an den Wänden. Hier ist es so still, dass man das eigene Herz hört. || معمل الصوت. إسفنج على الجدران. هنا الهدوء شديد لدرجة أنك تسمع قلبك. || The sound lab. Foam on the walls. It's so quiet here you can hear your own heart.
+shot sc02b cam=push
+YUSUF: Hören Sie das Ende? Nach dem letzten Wort klingt die Stimme noch lange nach. || هل تسمعين النهاية؟ بعد الكلمة الأخيرة يظل الصوت يتردد طويلًا. || Do you hear the end? After the last word the voice rings on for a long time.
+shot sc02c cam=rise
+YUSUF: Das ist Hall. Fast zwei Sekunden. Und im Hintergrund: Stühle. Viele Stühle. || هذا صدى. ثانيتان تقريبًا. وفي الخلفية: كراسٍ. كراسٍ كثيرة. || That's reverb. Almost two seconds. And in the background: chairs. Lots of chairs.
+shot sc02d cam=left
+ME: Die Zeitung schreibt, er hat das nachts zu Hause gesagt. || الجريدة تكتب أنه قال ذلك ليلًا في بيته. || The paper writes that he said it at home at night.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, dass die Nachricht nicht in Lukas' Wohnung aufgenommen wurde? || أي دليل يُظهر أن الرسالة لم تُسجَّل في شقة لوكاس؟ || Which evidence shows the message wasn't recorded in Lukas's flat?
+card a sc02c | Yusufs Messung || قياس يوسف || Yusuf's measurement
+> Hall in der Nachricht: 1,8 Sekunden. || الصدى في الرسالة: 1.8 ثانية. || Reverb in the message: 1.8 seconds.
+> Kleine Wohnung mit Teppich und Büchern: weniger als 0,5 Sekunden. || شقة صغيرة بسجاد وكتب: أقل من 0.5 ثانية. || Small flat with carpet and books: less than 0.5 seconds.
+card b sc01c | Artikel im „Lindenhafener Morgen“ || مقال في "صباح لينْدِنهافن" || Article in the "Lindenhafen Morning"
+> Kern hat die Nachricht nachts in seiner Wohnung aufgenommen. || كيرن سجّل الرسالة ليلًا في شقته. || Kern recorded the message at night in his flat.
+card c sc01d | Lukas' Aussage || إفادة لوكاس || Lukas's statement
+> Das habe ich nie gesagt. || لم أقل هذا أبدًا. || I never said that.
+answer a
+why: Die Messung zeigt einen großen Raum. In einer kleinen Wohnung gibt es so viel Hall nicht. Der Artikel behauptet nur, und Lukas' Aussage ist kein Beleg. || القياس يُظهر غرفة كبيرة. في شقة صغيرة لا يوجد صدى بهذا القدر. المقال يدّعي فقط، وإفادة لوكاس ليست دليلًا. || The measurement shows a large room. A small flat doesn't have that much reverb. The article only claims, and Lukas's statement isn't evidence.
+hint: Welcher Beleg ist eine Messung? || أي دليل هو قياس؟ || Which evidence is a measurement?
+
+@interview LUKAS sc03d sc03a
+ME: Herr Kern, Sie sagen, das ist Ihre Stimme. Aber nicht Ihr Satz. || سيد كيرن، تقول إن هذا صوتك. لكنها ليست جملتك. || Mr Kern, you say it's your voice. But not your sentence.
+q akten: Welche Akten meint die Nachricht? || أي ملفات تقصدها الرسالة؟ || Which files does the message mean?
+LUKAS: Vielleicht die Akten vom Bauamt, 1989. Die liegen im Archiv, Regal sieben. Ich habe sie letzte Woche noch gesehen. || ربما ملفات إدارة البناء من 1989. إنها في الأرشيف، الرف السابع. رأيتها الأسبوع الماضي. || Maybe the building office files, 1989. They're in the archive, shelf seven. I saw them last week.
+note akten: Akten Bauamt 1989: laut Lukas im Archiv, Regal 7. || ملفات إدارة البناء 1989: حسب لوكاس في الأرشيف، الرف 7. || Building office files 1989: according to Lukas in the archive, shelf 7.
+q sonntag: Wo waren Sie am Sonntag um 23:14 Uhr? Da kam die Nachricht bei der Zeitung an. || أين كنت يوم الأحد الساعة 23:14؟ حينها وصلت الرسالة إلى الجريدة. || Where were you on Sunday at 23:14? That's when the message reached the paper.
+LUKAS: Zu Hause. Ich habe geschlafen. Ich kann das nicht beweisen. || في البيت. كنت نائمًا. لا أستطيع إثبات ذلك. || At home. I was asleep. I can't prove it.
+note sonntag: Sonntag 23:14 Uhr: Nachricht an die Zeitung. Lukas: zu Hause, ohne Beleg. || الأحد 23:14: الرسالة للجريدة. لوكاس: في البيت، بلا دليل. || Sunday 23:14: message to the paper. Lukas: at home, no evidence.
+q vortrag: Haben Sie in letzter Zeit vor vielen Menschen gesprochen? || هل تكلمت مؤخرًا أمام جمهور كبير؟ || Have you spoken in front of many people recently?
+LUKAS: Ja, am Donnerstag. Ein Vortrag in der Hochschule, Hörsaal zwei. Hundertzwanzig Leute. Thema: „Was ein Archiv rettet“. || نعم، يوم الخميس. محاضرة في الكلية، القاعة رقم اثنين. مئة وعشرون شخصًا. الموضوع: "ما الذي ينقذه الأرشيف". || Yes, on Thursday. A lecture at the college, lecture hall two. A hundred and twenty people. Topic: "What an archive saves".
+note vortrag: Donnerstag: Vortrag in Hörsaal 2, 120 Personen. || الخميس: محاضرة في القاعة 2، 120 شخصًا. || Thursday: lecture in hall 2, 120 people.
+q aufnahme: Hat jemand den Vortrag aufgenommen? || هل سجّل أحد المحاضرة؟ || Did anyone record the lecture?
+LUKAS: Die Hochschule nimmt alle Vorträge auf. Jeder kann eine Kopie bestellen. || الكلية تسجّل كل المحاضرات. أي شخص يستطيع طلب نسخة. || The college records all lectures. Anyone can order a copy.
+note aufnahme: Die Hochschule nimmt alle Vorträge auf; Kopien kann man bestellen. || الكلية تسجّل كل المحاضرات؛ يمكن طلب نسخ. || The college records all lectures; copies can be ordered.
+need 3
+
+@cine
+shot sc03b cam=left
+NINA: Ich habe ihn nicht angerufen, bevor ich es gebracht habe. Die Nachricht war so klar. || لم أتصل به قبل أن أنشرها. الرسالة كانت واضحة جدًا. || I didn't call him before I ran it. The message was so clear.
+shot sc03c cam=push fx=pulse
+N: Ein kleiner Speicherchip neben dem Rekorder. Die Kopie, die die Zeitung bekommen hat. || شريحة ذاكرة صغيرة بجانب المسجّل. النسخة التي وصلت للجريدة. || A small memory card next to the recorder. The copy the paper received.
+
+@compare sc04c
+ask: Vergleiche den Artikel mit Yusufs Bericht. Welcher Satz im Artikel ist falsch? || قارن المقال بتقرير يوسف. أي جملة في المقال خاطئة؟ || Compare the article with Yusuf's report. Which sentence in the article is wrong?
+doc A | „Lindenhafener Morgen“, Montag || "صباح لينْدِنهافن"، الاثنين || "Lindenhafen Morning", Monday
+> [p1] Die Nachricht ist sechs Sekunden lang. || الرسالة مدتها ست ثوانٍ. || The message is six seconds long.
+> [p2] Sie kam am Sonntag um 23:14 Uhr bei uns an. || وصلتنا يوم الأحد الساعة 23:14. || It reached us on Sunday at 23:14.
+> [p3] Kern hat sie nachts allein in seiner Wohnung aufgenommen. || كيرن سجّلها ليلًا وحده في شقته. || Kern recorded it alone at night in his flat.
+doc B | Tonlabor: Bericht Y. Aydin || معمل الصوت: تقرير ي. أيدين || Sound lab: report Y. Aydin
+> Länge: 6 Sekunden. Hall: 1,8 Sekunden – ein großer Raum. || المدة: 6 ثوانٍ. الصدى: 1.8 ثانية – غرفة كبيرة. || Length: 6 seconds. Reverb: 1.8 seconds – a large room.
+> Im Hintergrund: Stühle und Husten von vielen Menschen. || في الخلفية: كراسٍ وسعال من أشخاص كثيرين. || In the background: chairs and coughing from many people.
+answer p3
+why: Allein und in einer kleinen Wohnung – das passt nicht zu großem Hall, Stühlen und Husten. Länge und Uhrzeit stimmen. || وحده وفي شقة صغيرة – هذا لا يتفق مع الصدى الكبير والكراسي والسعال. المدة والوقت صحيحان. || Alone and in a small flat – that doesn't fit with big reverb, chairs and coughing. Length and time are right.
+hint: Wer hustet, wenn man allein ist? || من يسعل إذا كنت وحدك؟ || Who coughs when you're alone?
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Ein großer Raum. Viele Menschen. Das klingt nicht nach einem Geständnis. Das klingt nach Publikum. || غرفة كبيرة. أشخاص كثيرون. هذا لا يبدو كاعتراف. هذا يبدو كجمهور. || A large room. Many people. That doesn't sound like a confession. That sounds like an audience.
+shot sc04b cam=push
+ME: Hundertzwanzig Leute am Donnerstag. Und eine Hochschule, die alles aufnimmt. || مئة وعشرون شخصًا يوم الخميس. وكلية تسجّل كل شيء. || A hundred and twenty people on Thursday. And a college that records everything.
+shot sc04d cam=left
+NINA: Wenn das stimmt, dann habe ich einen Fehler gemacht. Einen großen. || إذا كان هذا صحيحًا، فقد ارتكبتُ خطأ. خطأ كبيرًا. || If that's true, then I've made a mistake. A big one.
+
+@rhythm sc05a sec=12 bpm=106
+stmt t1 YUSUF: Die Nachricht hat fast zwei Sekunden Hall. || الرسالة فيها صدى قرابة ثانيتين. || The message has almost two seconds of reverb.
+stmt t2 NINA: Lukas hat die Nachricht allein zu Hause aufgenommen. || لوكاس سجّل الرسالة وحده في البيت. || Lukas recorded the message alone at home.
+stmt t3 LUKAS: Ich habe am Donnerstag in Hörsaal zwei gesprochen. || تكلمتُ يوم الخميس في القاعة رقم اثنين. || I spoke in lecture hall two on Thursday.
+stmt t4 MEMO: Ich habe die Akten weggeworfen. Niemand wird sie finden. || لقد رميتُ الملفات. لن يجدها أحد. || I threw the files away. Nobody will find them.
+stmt t5 PHONE: Hier spricht ein Leser. Kern hat das gestern im Radio gesagt, ich habe es selbst gehört! || معك قارئ. كيرن قال هذا أمس في الراديو، سمعته بنفسي! || A reader here. Kern said that on the radio yesterday, I heard it myself!
+stmt t6 YUSUF: Im Hintergrund hört man viele Stühle. || في الخلفية تُسمع كراسٍ كثيرة. || In the background you hear lots of chairs.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=IRRTUM, t6=WAHR
+why t1: Das hat Yusuf gemessen. || هذا ما قاسه يوسف. || Yusuf measured that.
+why t2: Nina glaubt das wirklich, aber der Hall zeigt einen großen Raum. Sie irrt sich. || نينا تصدّق ذلك فعلًا، لكن الصدى يُظهر غرفة كبيرة. إنها مخطئة. || Nina really believes it, but the reverb shows a large room. She's mistaken.
+why t3: Das hat Lukas gesagt, und 120 Leute waren da. || هذا ما قاله لوكاس، و120 شخصًا كانوا هناك. || Lukas said so, and 120 people were there.
+why t4: Die Nachricht will täuschen: Sie tut so, als wäre sie nachts zu Hause gesagt. Wer sie geschickt hat, lügt bewusst. || الرسالة تريد الخداع: تتظاهر بأنها قيلت ليلًا في البيت. من أرسلها يكذب عن قصد. || The message is meant to deceive: it pretends to be said at home at night. Whoever sent it is lying on purpose.
+why t5: Der Leser hat die Nachricht im Radio gehört – das Radio hat nur den Artikel gespielt. Er glaubt es, aber er irrt sich. || القارئ سمع الرسالة في الراديو – الراديو أذاع المقال فقط. هو يصدّق ذلك، لكنه مخطئ. || The reader heard the message on the radio – the radio only played the article. He believes it, but he's mistaken.
+why t6: Das steht in Yusufs Bericht. || هذا مكتوب في تقرير يوسف. || That's in Yusuf's report.
+
+@cine
+shot sc05b cam=left
+YUSUF: Ich bestelle die Aufnahme vom Donnerstag. Heute noch. || سأطلب تسجيل يوم الخميس. اليوم. || I'll order the recording from Thursday. Today.
+shot sc05c cam=push fx=flicker
+N: Ein Rekorder, ein Telefon, ein leeres Blatt. Noch hat niemand verglichen. || مسجّل، وهاتف، وورقة فارغة. لم يقارن أحد بعد. || A recorder, a phone, a blank sheet. Nobody has compared yet.
+shot sc05d cam=pull fx=pulse
+ME: Eine Stimme kann man leihen. Einen Raum nicht. || الصوت يمكن استعارته. أما الغرفة فلا. || You can borrow a voice. Not a room.
+
+@choice sc05d
+ask: Was wissen wir nach dem ersten Tag? || ماذا نعرف بعد اليوم الأول؟ || What do we know after the first day?
+opt a: Lukas hat gestanden. Die Akten sind weg. || لوكاس اعترف. الملفات اختفت. || Lukas confessed. The files are gone.
+opt b: Die Nachricht wurde in einem großen Raum mit Publikum aufgenommen – nicht nachts zu Hause. || الرسالة سُجّلت في غرفة كبيرة بها جمهور – وليس ليلًا في البيت. || The message was recorded in a large room with an audience – not at home at night.
+opt c: Nina hat die Stimme selbst gemacht. || نينا صنعت الصوت بنفسها. || Nina made the voice herself.
+answer b
+why: Hall, Stühle und Husten zeigen einen großen Raum. Ein Geständnis ist das nicht bewiesen, und für Nina als Täterin gibt es keinen Beleg. || الصدى والكراسي والسعال تُظهر غرفة كبيرة. الاعتراف غير مُثبت، ولا يوجد دليل على أن نينا هي الفاعلة. || Reverb, chairs and coughing show a large room. A confession isn't proven, and there's no evidence Nina did it.
+hint: Sag nur, was die Messung zeigt. || قل فقط ما يُظهره القياس. || Say only what the measurement shows.
+
+@debrief
+reveal: Die Stimme ist echt – der Satz vielleicht nicht. Die Nachricht klingt nach einem großen Raum voller Menschen. Am Donnerstag hat Lukas vor 120 Leuten gesprochen, und die Hochschule hat alles aufgenommen. Nina hat zu schnell veröffentlicht. || الصوت حقيقي – أما الجملة فربما لا. الرسالة تبدو كأنها في غرفة كبيرة مليئة بالناس. يوم الخميس تكلم لوكاس أمام 120 شخصًا، والكلية سجّلت كل شيء. نينا نشرت بسرعة زائدة. || The voice is real – the sentence maybe not. The message sounds like a large room full of people. On Thursday Lukas spoke to 120 people, and the college recorded everything. Nina published too fast.
+phrase: Das habe ich nie gesagt. || لم أقل هذا أبدًا. || I never said that.
+phrase: Ich kann das nicht beweisen. || لا أستطيع إثبات ذلك. || I can't prove it.
+phrase: Hören wir genau hin. || لنستمع جيدًا. || Let's listen closely.
+word: die Sprachnachricht || الرسالة الصوتية || the voice message
+word: der Hall || الصدى || the reverb
+word: der Vortrag || المحاضرة || the lecture
+word: die Akte || الملف || the file
+word: veröffentlichen || ينشر || to publish

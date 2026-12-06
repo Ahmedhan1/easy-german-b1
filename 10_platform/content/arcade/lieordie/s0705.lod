@@ -1,0 +1,122 @@
+# S07 Die Anhörung – Stage 5 (B2+): Die Anhörung
+@meta level=7 n=5 cefr=B2+ title="Die Anhörung" title_ar="جلسة الاستماع" title_en="The Hearing" case="Die Anhörung" case_ar="جلسة الاستماع" case_en="The Hearing"
+
+@cine
+shot sc01a cam=push
+N: Montag, zehn Uhr. Sitzungssaal des Rates. Auf dem langen Tisch liegen die Unterlagen der Prüfstelle, Blatt neben Blatt. Die Umschläge sind geöffnet – vor allen. || الاثنين، العاشرة صباحًا. قاعة جلسات المجلس. على الطاولة الطويلة أوراق مكتب الرقابة، ورقة بجانب ورقة. المظاريف فُتحت – أمام الجميع. || Monday, ten o'clock. The council chamber. On the long table lie the audit office's documents, sheet beside sheet. The envelopes have been opened – in front of everyone.
+shot sc01b cam=left
+VORSITZ: Die Anhörung ist eröffnet. Gegenstand ist der Beschluss des Bauausschusses vom 16. März. Ich bitte die Prüfstelle, ihre Befunde vorzutragen. Sie haben eine Stunde. || جلسة الاستماع مفتوحة. موضوعها قرار لجنة البناء الصادر في 16 مارس. أطلب من مكتب الرقابة أن يعرض نتائجه. لديكم ساعة واحدة. || The hearing is open. Its subject is the building committee's decision of 16 March. I ask the audit office to present its findings. You have one hour.
+shot sc01c cam=rise
+N: Blätter, ein Telefon, ein Tablet, Kopfhörer, Umschläge. Alles, was sechs Fälle hinterlassen haben, passt auf einen Tisch. || أوراق، هاتف، جهاز لوحي، سماعات، مظاريف. كل ما خلّفته ست قضايا يتسع على طاولة واحدة. || Sheets, a phone, a tablet, headphones, envelopes. Everything six cases left behind fits on one table.
+shot sc01d cam=pull fx=pulse
+ME: Frau Vorsitzende, in sechs Fällen wurde jeweils ein Mensch beschuldigt, der nichts getan hatte. Ich zeige Ihnen, was diese Fälle verbindet – und was wir nicht wissen. || حضرة الرئيسة، في ست قضايا اتُّهم في كل مرة إنسان لم يفعل شيئًا. سأُريكم ما يربط هذه القضايا – وما لا نعرفه. || Madam Chair, in six cases a person who had done nothing was blamed each time. I'll show you what links these cases – and what we don't know.
+
+@cine
+shot sc02a cam=orbit
+N: Mara spricht vierzig Minuten. Kein Adjektiv, kein Vorwurf. Zimmer 4.12, Signaltechnik Nord, der Drucker D-412, die Nacht zum 15. März. Und am Ende das Blatt mit dem Wasserzeichen. || مارا تتكلم أربعين دقيقة. بلا صفة، بلا اتهام. الغرفة 4.12، سيغنالتِشنيك نورد، الطابعة D-412، ليلة 15 مارس. وفي النهاية الورقة ذات العلامة المائية. || Mara speaks for forty minutes. No adjective, no accusation. Room 4.12, Signaltechnik Nord, printer D-412, the night of 15 March. And at the end the sheet with the watermark.
+shot sc02b cam=push
+EBER: Frau Vorsitzende, ich habe dieser Stadt dreißig Jahre gedient. Was hier vorgetragen wurde, sind Protokolle und Vermutungen. Ich bitte den Ausschuss, Verwaltungshandeln nicht mit Absicht zu verwechseln. || حضرة الرئيسة، خدمتُ هذه المدينة ثلاثين عامًا. ما عُرض هنا سجلات وظنون. أرجو من اللجنة ألا تخلط بين العمل الإداري والقصد. || Madam Chair, I have served this city for thirty years. What has been presented here are logs and assumptions. I ask the committee not to confuse administrative action with intent.
+shot sc02c cam=rise
+N: Drei Spalten auf dem Tisch. Links: was bewiesen ist. In der Mitte: was schlüssig ist. Rechts: was offen bleibt. Die rechte Spalte ist die kürzeste – und Mara hat sie trotzdem vorgelesen. || ثلاثة أعمدة على الطاولة. يسارًا: ما ثبت. في الوسط: ما هو متماسك. يمينًا: ما يبقى مفتوحًا. العمود الأيمن هو الأقصر – ومع ذلك قرأته مارا. || Three columns on the table. Left: what's proven. Middle: what's coherent. Right: what remains open. The right column is the shortest – and Mara read it out anyway.
+shot sc02d cam=left
+VORSITZ: Die Prüfstelle ruft eine Zeugin auf. Frau Brandt, bitte. Sie sind zur Wahrheit verpflichtet. || مكتب الرقابة يستدعي شاهدة. السيدة براندت، تفضّلي. أنتِ ملزمة بقول الحقيقة. || The audit office calls a witness. Ms Brandt, please. You are obliged to tell the truth.
+
+@inspect sc02c
+ask: Eber sagt, es seien nur „Protokolle und Vermutungen“. Welche Spalte der Prüfstelle widerlegt diesen Satz am deutlichsten? || إيبر يقول إنها مجرد "سجلات وظنون". أي عمود من أعمدة مكتب الرقابة يدحض هذه الجملة بأوضح شكل؟ || Eber says it's only "logs and assumptions". Which of the audit office's columns most clearly disproves that sentence?
+card a sc02c | Spalte „bewiesen“ || عمود "ثابت" || Column "proven"
+> Urschrift mit Wasserzeichen und Ebers Gegenzeichnung von 2019; Notfallfreigabe mit Code auf seinem Diensthandy; Transponder in Raum 4.12; Override und Zielkonto Signaltechnik Nord. || النسخة الأصلية ذات العلامة المائية وتوقيع إيبر من 2019؛ الموافقة الطارئة برمز على هاتف عمله؛ الشريحة في الغرفة 4.12؛ التجاوز والحساب المستفيد سيغنالتِشنيك نورد. || Original with watermark and Eber's 2019 countersignature; emergency approval with a code on his work phone; transponder in room 4.12; override and target account Signaltechnik Nord.
+card b sc01c | Spalte „schlüssig“ || عمود "متماسك" || Column "coherent"
+> Der Mann am Hoftor um 00:09 Uhr wartete, bis der Wagen weg war, und ging dann hinein. || الرجل عند البوابة الساعة 00:09 انتظر حتى رحلت الشاحنة ثم دخل. || The man at the gate at 0:09 waited until the van was gone and then went in.
+card c sc04c | Spalte „offen“ || عمود "مفتوح" || Column "open"
+> Ob Holger Eber Konrad Ebers Bruder ist; wo die Zweitschrift von 1989 heute liegt. || هل هولغر إيبر أخو كونراد إيبر؛ وأين توجد النسخة الثانية من 1989 اليوم. || Whether Holger Eber is Konrad Eber's brother; where the 1989 second copy is today.
+answer a
+why: In der Spalte „bewiesen“ stehen keine Vermutungen, sondern Material, Unterschriften und drei unabhängige Systeme. Die Spalte „schlüssig“ ist eine Folgerung, die Spalte „offen“ gibt ehrlich zu, was fehlt. Gerade weil die Prüfstelle beides getrennt hat, trägt die erste Spalte. || في عمود "ثابت" لا توجد ظنون، بل مادة وتوقيعات وثلاثة أنظمة مستقلة. عمود "متماسك" استنتاج، وعمود "مفتوح" يعترف بصدق بما هو ناقص. ولأن مكتب الرقابة فصل بينها بالضبط، يصمد العمود الأول. || The "proven" column holds no assumptions, but material, signatures and three independent systems. The "coherent" column is an inference; the "open" column honestly admits what's missing. Precisely because the audit office separated them, the first column holds.
+hint: Wo stehen Unterschriften und Material? || أين توجد التوقيعات والمادة؟ || Where are the signatures and the material?
+
+@interview TESSA sc03d sc03a
+ME: Frau Brandt, bitte schildern Sie dem Ausschuss, was Sie selbst erlebt haben. Nur das. || سيدة براندت، من فضلك صِفي للجنة ما عشتِه بنفسك. هذا فقط. || Ms Brandt, please describe to the committee what you experienced yourself. Only that.
+q nacht: Was haben Sie in der Nacht zum 15. März gesehen? || ماذا رأيتِ ليلة 15 مارس؟ || What did you see on the night of 15 March?
+TESSA: Ich habe sieben Kisten gezählt, rotes Klebeband, „Kopien 1 bis 7“. Zwei Männer mit „SN“ auf der Jacke. Einen Lieferwagen, LH-SN 412. Und am Tor eine Silhouette im Anzug. Ein Gesicht habe ich nicht gesehen. || عددتُ سبعة صناديق، شريط أحمر، "النسخ 1 إلى 7". رجلان على سترتيهما "SN". شاحنة صغيرة، LH-SN 412. وعند البوابة ظلّ شخص في بدلة. لم أرَ وجهًا. || I counted seven boxes, red tape, "copies 1 to 7". Two men with "SN" on their jackets. A van, LH-SN 412. And at the gate a silhouette in a suit. I didn't see a face.
+note nacht: Vor dem Ausschuss: Kisten, Männer mit „SN“, Lieferwagen, Silhouette – ausdrücklich kein Gesicht. || أمام اللجنة: الصناديق، رجلان عليهما "SN"، الشاحنة، ظلّ شخص – ومع تأكيد صريح: لا وجه. || Before the committee: boxes, men with "SN", van, silhouette – explicitly no face.
+q ruecknahme: Warum haben Sie Ihre Aussage am 26. März zurückgenommen? || لماذا سحبتِ إفادتك في 26 مارس؟ || Why did you withdraw your statement on 26 March?
+TESSA: Weil ich am Abend davor von Nebenstelle 412 angerufen wurde. Mir wurde gesagt, Loyalität werde in der Probezeit belohnt. Am Morgen lag der Text fertig auf meinem Tisch. Ich hatte Angst um meine Stelle. Ich habe unterschrieben. Das war falsch, und ich nehme es zurück. || لأنني تلقيتُ في المساء السابق اتصالًا من الرقم الداخلي 412. قيل لي إن الولاء يُكافأ في فترة التجربة. وفي الصباح كان النص جاهزًا على مكتبي. كنتُ خائفة على وظيفتي. وقّعتُ. كان ذلك خطأ، وأنا أتراجع عنه. || Because the evening before I was called from extension 412. I was told loyalty would be rewarded during probation. In the morning the text lay ready on my desk. I was afraid for my job. I signed. That was wrong, and I retract it.
+note ruecknahme: Tessa erklärt die Rücknahme mit dem Anruf von 412 und widerruft sie förmlich vor dem Ausschuss. || تيسا تفسّر السحب بالاتصال من 412 وتتراجع عنه رسميًا أمام اللجنة. || Tessa explains the withdrawal by the call from 412 and formally revokes it before the committee.
+q wer: Wer hat Sie angerufen? || من اتصل بكِ؟ || Who called you?
+TESSA: Die Stimme kannte ich. Er hat mich „Frau Kollegin“ genannt. So nennt mich nur einer. Aber ich sage Ihnen nur, was das Telefon gespeichert hat: Nebenstelle 412, 21:07 Uhr, vier Minuten. || كنتُ أعرف الصوت. ناداني "يا زميلتي". ولا يناديني هكذا إلا شخص واحد. لكنني لن أقول لكم إلا ما حفظه الهاتف: الرقم الداخلي 412، الساعة 21:07، أربع دقائق. || I knew the voice. He called me "dear colleague". Only one person calls me that. But I'll only tell you what the phone stored: extension 412, 9:07 pm, four minutes.
+note wer: Tessa erkennt die Anrede „Frau Kollegin“, stützt sich aber nur auf das Anrufprotokoll: 412, 21:07 Uhr, vier Minuten. || تيسا تتعرف على عبارة "يا زميلتي"، لكنها تستند فقط إلى سجل المكالمات: 412، 21:07، أربع دقائق. || Tessa recognises the form of address "dear colleague", but relies only on the call log: 412, 9:07 pm, four minutes.
+q heute: Warum sagen Sie heute aus? || لماذا تشهدين اليوم؟ || Why are you testifying today?
+TESSA: Weil fünf Menschen beschuldigt wurden, die nichts getan haben. Ich war die fünfte. || لأن خمسة أشخاص اتُّهموا ولم يفعلوا شيئًا. وكنتُ أنا الخامسة. || Because five people were accused who had done nothing. I was the fifth.
+note heute: Tessa sagt aus, weil fünf Unschuldige beschuldigt wurden – sie selbst eingeschlossen. || تيسا تشهد لأن خمسة أبرياء اتُّهموا – وهي منهم. || Tessa testifies because five innocent people were accused – herself included.
+need 3
+
+@cine
+shot sc03b cam=left
+VORSITZ: Herr Eber, möchten Sie zu der Aussage der Zeugin Stellung nehmen? || سيد إيبر، هل تودّ أن تعلّق على إفادة الشاهدة؟ || Mr Eber, would you like to comment on the witness's statement?
+shot sc03c cam=push fx=pulse
+N: Der Rekorder steht aufrecht zwischen den Blättern. Das rote Licht brennt. Im Saal hört man nur das Summen der Lüftung. || المسجّل منتصب بين الأوراق. الضوء الأحمر مضاء. ولا يُسمع في القاعة إلا أزيز التهوية. || The recorder stands upright between the sheets. The red light is on. In the chamber you only hear the hum of the ventilation.
+shot sc03d cam=rise
+EBER: Ich mache von meinem Recht Gebrauch, mich nicht weiter zu äußern. || أستخدم حقي في عدم الإدلاء بمزيد من الأقوال. || I'm exercising my right not to say anything further.
+
+@order sc04c
+ask: Mara hat drei Minuten für ihr Schlusswort. Bring die Teile in eine überzeugende Reihenfolge. || لدى مارا ثلاث دقائق لكلمتها الختامية. رتّب الأجزاء بترتيب مقنع. || Mara has three minutes for her closing statement. Put the parts into a convincing order.
+item a: Gegenstand nennen: Worüber entscheidet der Ausschuss heute? || تحديد الموضوع: في أي شيء تقرر اللجنة اليوم؟ || Name the subject: what is the committee deciding today?
+item b: Das Muster zusammenfassen: sechs Fälle, ein Zimmer, eine Firma. || تلخيص النمط: ست قضايا، غرفة واحدة، شركة واحدة. || Summarise the pattern: six cases, one room, one company.
+item c: Den stärksten Beleg zeigen: die Urschrift mit Ebers eigener Unterschrift. || عرض أقوى دليل: النسخة الأصلية بتوقيع إيبر نفسه. || Show the strongest evidence: the original with Eber's own signature.
+item d: Die Grenzen offenlegen: was nicht bewiesen ist. || الإفصاح عن الحدود: ما لم يثبت. || Disclose the limits: what isn't proven.
+item e: Eine Empfehlung aussprechen: was der Ausschuss tun sollte. || تقديم توصية: ما ينبغي للجنة أن تفعله. || Make a recommendation: what the committee should do.
+answer a,b,c,d,e
+why: Erst klären, worüber entschieden wird; dann das Muster, dann der stärkste Einzelbeleg. Die Grenzen kommen vor der Empfehlung – wer selbst zugibt, was offen ist, nimmt der Gegenseite das letzte Argument. Die Empfehlung steht am Ende, damit sie im Raum bleibt. || أولًا توضيح موضوع القرار؛ ثم النمط، ثم أقوى دليل منفرد. والحدود تأتي قبل التوصية – فمن يعترف بنفسه بما هو مفتوح ينزع من الطرف الآخر حجته الأخيرة. والتوصية في النهاية حتى تبقى في الأذهان. || First clarify what's being decided; then the pattern, then the strongest single piece of evidence. The limits come before the recommendation – whoever admits what's open takes away the other side's last argument. The recommendation comes last so that it stays in the room.
+hint: Was soll der Ausschuss als Letztes hören? || ما الذي يجب أن تسمعه اللجنة في النهاية؟ || What should the committee hear last?
+
+@cine
+shot sc04a cam=orbit
+ME: Wir wissen nicht, wo die Zweitschrift heute liegt. Wir wissen nicht, wer der Mann am Tor war. Aber wir wissen, was 1989 beschlossen wurde. Und wir wissen, wer es in der Nacht vor Ihrer Abstimmung geändert hat. || لا نعرف أين توجد النسخة الثانية اليوم. ولا نعرف من كان الرجل عند البوابة. لكننا نعرف ما الذي تقرر عام 1989. ونعرف من غيّره في الليلة السابقة لتصويتكم. || We don't know where the second copy is today. We don't know who the man at the gate was. But we know what was decided in 1989. And we know who changed it the night before your vote.
+shot sc04b cam=push
+VORSITZ: Der Ausschuss zieht sich zur Beratung zurück. || اللجنة تنسحب للتداول. || The committee withdraws to deliberate.
+shot sc04c cam=rise
+N: Rote Fäden auf der Tafel, Blätter darunter. Fünfundzwanzig Minuten Beratung. Niemand im Saal schaut auf die Uhr. Alle schauen auf die Tür. || خيوط حمراء على اللوحة، وأوراق تحتها. خمس وعشرون دقيقة من التداول. لا أحد في القاعة ينظر إلى الساعة. الجميع ينظرون إلى الباب. || Red threads on the board, sheets beneath. Twenty-five minutes of deliberation. Nobody in the chamber looks at the clock. Everyone looks at the door.
+shot sc04d cam=left
+VORSITZ: Der Ausschuss hebt seinen Beschluss vom 16. März auf. Der Verkauf des Grundstücks am alten Hafen wird gestoppt. Die Unterlagen gehen an die Staatsanwaltschaft. Herr Eber ist mit sofortiger Wirkung vom Dienst freigestellt. || اللجنة تُلغي قرارها الصادر في 16 مارس. بيع أرض الميناء القديم يُوقف. والأوراق تُحال إلى النيابة العامة. والسيد إيبر موقوف عن العمل بأثر فوري. || The committee revokes its decision of 16 March. The sale of the plot at the old harbour is stopped. The documents go to the public prosecutor. Mr Eber is suspended from duty with immediate effect.
+
+@rhythm sc05a sec=8 bpm=140
+stmt t1 VORSITZ: Der Beschluss des Bauausschusses vom 16. März ist aufgehoben. || قرار لجنة البناء الصادر في 16 مارس أُلغي. || The building committee's decision of 16 March is revoked.
+stmt t2 EBER: Was hier vorgetragen wurde, sind nur Protokolle und Vermutungen. || ما عُرض هنا مجرد سجلات وظنون. || What has been presented here is only logs and assumptions.
+stmt t3 TESSA: Am Tor habe ich das Gesicht von Herrn Eber gesehen. || عند البوابة رأيتُ وجه السيد إيبر. || At the gate I saw Mr Eber's face.
+stmt t4 YUSUF: Die Urschrift trägt Ebers eigene Gegenzeichnung von 2019. || النسخة الأصلية تحمل توقيع إيبر نفسه من 2019. || The original bears Eber's own countersignature from 2019.
+stmt t5 PHONE: Pressestelle hier. Herr Eber wurde heute verhaftet. || هنا المكتب الصحفي. السيد إيبر اعتُقل اليوم. || Press office here. Mr Eber was arrested today.
+stmt t6 NORA: Die Unterlagen gehen an die Staatsanwaltschaft. || الأوراق تُحال إلى النيابة العامة. || The documents go to the public prosecutor.
+answer t1=WAHR, t2=LUEGE, t3=LUEGE, t4=WAHR, t5=IRRTUM, t6=WAHR
+why t1: So hat die Vorsitzende entschieden. || هكذا قررت الرئيسة. || That's what the chair decided.
+why t2: Wasserzeichen, Unterschriften und drei unabhängige Systeme sind keine Vermutungen. Eber kennt die Spalte „bewiesen“. || العلامة المائية والتوقيعات وثلاثة أنظمة مستقلة ليست ظنونًا. وإيبر يعرف عمود "ثابت". || Watermark, signatures and three independent systems aren't assumptions. Eber knows the "proven" column.
+why t3: Tessa hat vor dem Ausschuss ausdrücklich gesagt: kein Gesicht. Wer ihr diesen Satz zuschreibt, lügt. || تيسا قالت صراحة أمام اللجنة: لا وجه. ومن ينسب إليها هذه الجملة يكذب. || Tessa said explicitly before the committee: no face. Whoever attributes this sentence to her is lying.
+why t4: Siegelprotokoll Juni 2019. || محضر الختم يونيو 2019. || Seal record June 2019.
+why t5: Freistellung vom Dienst ist keine Verhaftung. Über alles Weitere entscheidet die Staatsanwaltschaft. Die Pressestelle hat zu schnell gemeldet. || الإيقاف عن العمل ليس اعتقالًا. وكل ما بعد ذلك تقرره النيابة العامة. المكتب الصحفي أعلن بسرعة أكثر من اللازم. || Suspension from duty isn't arrest. Everything further is decided by the public prosecutor. The press office reported too fast.
+why t6: Teil der Entscheidung des Ausschusses. || جزء من قرار اللجنة. || Part of the committee's decision.
+
+@cine
+shot sc05b cam=left
+NORA: Das Kulturamt fordert die vierzigtausend Euro zurück. Daniels Jugendorchester bekommt sein Geld. Und der Hafenkran bleibt, wo er ist. || مكتب الثقافة يطالب باسترداد الأربعين ألف يورو. أوركسترا الشباب الخاصة بدانيال ستحصل على مالها. ورافعة الميناء تبقى في مكانها. || The culture office is reclaiming the forty thousand euros. Daniel's youth orchestra gets its money. And the harbour crane stays where it is.
+shot sc05c cam=push fx=flicker
+N: Umschläge, ein Rekorder, ein Tablet. Nora Weiss, Jonas Hartmann, Lukas Kern, Daniel Roth, Tessa Brandt. Fünf Namen. Hinter jedem steht jetzt dasselbe Wort: entlastet. || مظاريف، مسجّل، جهاز لوحي. نورا فايس، يوناس هارتمان، لوكاس كيرن، دانيال روت، تيسا براندت. خمسة أسماء. وخلف كل منها الآن الكلمة نفسها: بريء. || Envelopes, a recorder, a tablet. Nora Weiss, Jonas Hartmann, Lukas Kern, Daniel Roth, Tessa Brandt. Five names. Behind each now stands the same word: cleared.
+shot sc05d cam=pull fx=pulse
+TESSA: Meine Probezeit endet nächste Woche. Die Personalstelle hat angerufen. Ich bleibe. || فترة تجربتي تنتهي الأسبوع القادم. شؤون الموظفين اتصلت. سأبقى. || My probation ends next week. Personnel called. I'm staying.
+
+@choice sc05d
+ask: Ein Journalist fragt Mara nach der Anhörung: „Haben Sie gewonnen?“ Welche Antwort passt zu ihrer Arbeit? || صحفي يسأل مارا بعد جلسة الاستماع: "هل فزتِ؟" أي إجابة تناسب عملها؟ || After the hearing a journalist asks Mara: "Did you win?" Which answer fits her work?
+opt a: „Ja. Konrad Eber ist erledigt, und das hat er verdient.“ || "نعم. كونراد إيبر انتهى، وهو يستحق ذلك." || "Yes. Konrad Eber is finished, and he deserved it."
+opt b: „Die Prüfstelle gewinnt nicht. Fünf Menschen sind entlastet, ein Beschluss ist aufgehoben, und über Schuld entscheidet jetzt die Staatsanwaltschaft.“ || "مكتب الرقابة لا يفوز. خمسة أشخاص بُرّئوا، وقرار أُلغي، والنيابة العامة هي من تقرر الذنب الآن." || "The audit office doesn't win. Five people are cleared, a decision is revoked, and the public prosecutor now decides on guilt."
+opt c: „Kein Kommentar. Wir sagen nie etwas zu unseren Fällen.“ || "لا تعليق. نحن لا نقول شيئًا أبدًا عن قضايانا." || "No comment. We never say anything about our cases."
+answer b
+why: Mara hat nie ein Urteil gefällt, sondern Belege geprüft. Antwort b nennt die Ergebnisse, ohne der Staatsanwaltschaft vorzugreifen. Antwort a ist eine Vorverurteilung – genau der Vorwurf, den die Gegenseite gemacht hätte. Antwort c verschweigt, was öffentlich entschieden wurde. || مارا لم تُصدر حكمًا قط، بل فحصت الأدلة. الإجابة ب تذكر النتائج دون استباق النيابة العامة. والإجابة أ إدانة مسبقة – وهو بالضبط الاتهام الذي كان الطرف الآخر سيوجّهه. والإجابة ج تُخفي ما تقرر علنًا. || Mara never passed judgement; she examined evidence. Answer b names the results without pre-empting the prosecutor. Answer a is a prejudgement – exactly the accusation the other side would have made. Answer c conceals what was decided publicly.
+hint: Wer entscheidet über Schuld? || من يقرر الذنب؟ || Who decides on guilt?
+
+@debrief
+reveal: Der Ausschuss hebt den Beschluss vom 16. März auf, der Hafenverkauf ist gestoppt, die Unterlagen gehen an die Staatsanwaltschaft, Konrad Eber ist vom Dienst freigestellt. Nora, Jonas, Lukas, Daniel und Tessa sind entlastet. Das Original von 1989 liegt versiegelt im Archiv. Zwei Fragen bleiben offen – und Mara hat sie laut vorgelesen. Jede Aussage hat ein Ende. Diesmal ist die Lüge gestorben. || اللجنة تُلغي قرار 16 مارس، وبيع الميناء أُوقف، والأوراق أُحيلت إلى النيابة العامة، وكونراد إيبر موقوف عن العمل. نورا ويوناس ولوكاس ودانيال وتيسا بُرّئوا. والأصل من 1989 محفوظ مختومًا في الأرشيف. يبقى سؤالان مفتوحان – وقد قرأتهما مارا بصوت عالٍ. لكل إفادة نهاية. وهذه المرة ماتت الكذبة. || The committee revokes the decision of 16 March, the harbour sale is stopped, the documents go to the public prosecutor, Konrad Eber is suspended from duty. Nora, Jonas, Lukas, Daniel and Tessa are cleared. The 1989 original lies sealed in the archive. Two questions remain open – and Mara read them out loud. Every statement has an end. This time the lie died.
+phrase: Ich mache von meinem Recht Gebrauch, mich nicht zu äußern. || أستخدم حقي في عدم الإدلاء بأقوال. || I'm exercising my right to remain silent.
+phrase: Der Ausschuss hebt seinen Beschluss auf. || اللجنة تُلغي قرارها. || The committee revokes its decision.
+phrase: Über Schuld entscheidet die Staatsanwaltschaft. || النيابة العامة هي من تقرر الذنب. || The public prosecutor decides on guilt.
+word: aufheben (einen Beschluss) || يُلغي (قرارًا) || to revoke (a decision)
+word: die Staatsanwaltschaft || النيابة العامة || the public prosecutor's office
+word: vom Dienst freistellen || يوقف عن العمل || to suspend from duty
+word: entlastet || مُبرَّأ / أُزيلت عنه التهمة || cleared
+word: das Schlusswort || الكلمة الختامية || the closing statement

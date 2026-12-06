@@ -1,0 +1,123 @@
+# S06 Das Haus der Versionen – Stage 5 (B2): Das Wasserzeichen
+@meta level=6 n=5 cefr=B2 title="Das Wasserzeichen" title_ar="العلامة المائية" title_en="The Watermark" case="Das Haus der Versionen" case_ar="بيت الصيغ" case_en="The House of Versions"
+
+@cine
+shot sc01a cam=push
+N: Freitag, acht Uhr. Das Sicherungsfach wird geöffnet – mit dem Archivschlüssel, vor vier Zeugen. Eber ist gekommen. Er hat darauf bestanden. || الجمعة، الثامنة صباحًا. تُفتح خزانة الحفظ – بمفتاح الأرشيف، أمام أربعة شهود. إيبر حضر. لقد أصرّ على ذلك. || Friday, eight o'clock. The safe compartment is opened – with the archive key, in front of four witnesses. Eber has come. He insisted on it.
+shot sc01b cam=left
+N: Auf dem Tisch liegen alle sieben Versionen, ausgebreitet wie ein Fächer. Dazwischen ist Platz für ein achtes Blatt. || على الطاولة تنتشر الصيغ السبع كلها كمروحة. وبينها مكان لورقة ثامنة. || All seven versions lie spread across the table like a fan. Between them there's room for an eighth sheet.
+shot sc01c cam=rise
+N: Eine durchsichtige Hülle. Darin ein Blatt, leicht vergilbt an den Rändern. Ein Bleisiegel am Rand. Daneben ein weißes Blatt: Version sieben. || غلاف شفاف. بداخله ورقة، مصفرّة قليلًا عند الحواف. ختم رصاصي على الطرف. وبجانبها ورقة بيضاء: الصيغة السابعة. || A transparent sleeve. Inside, a sheet slightly yellowed at the edges. A lead seal on the edge. Beside it a white sheet: version seven.
+shot sc01d cam=pull fx=pulse
+ME: Herr Kern. Am Montag haben Sie gesagt, Sie wüssten nicht, wo das Original ist. || سيد كيرن. يوم الاثنين قلتَ إنك لا تعرف أين الأصل. || Mr Kern. On Monday you said you didn't know where the original was.
+
+@cine
+shot sc02a cam=orbit fx=dust
+LUKAS: Ich habe gesagt: Noch nicht. Am Montag saß Herr Eber mit am Tisch. Ich wollte nicht, dass er hört, wo die Urschrift liegt. Ich wollte zuerst sicher sein, dass sie noch da ist. || قلتُ: ليس بعد. يوم الاثنين كان السيد إيبر جالسًا معنا على الطاولة. لم أُرد أن يسمع أين توجد النسخة الأصلية. أردتُ أن أتأكد أولًا أنها ما زالت هناك. || I said: not yet. On Monday Mr Eber was sitting at the table. I didn't want him to hear where the original copy was. I wanted to be sure first that it was still there.
+shot sc02b cam=push fx=dust
+EBER: Sie haben eine Prüferin belogen, Herr Kern. Das wird ein Nachspiel haben. || لقد كذبتَ على مدقّقة يا سيد كيرن. سيكون لذلك عواقب. || You lied to an auditor, Mr Kern. That will have consequences.
+shot sc02c cam=rise fx=dust
+N: Die Hand im Handschuh hebt die Hülle an. Wer schweigt, um etwas zu schützen, und wer lügt, um etwas zu verstecken – das sind zwei verschiedene Dinge. || اليد ذات القفاز ترفع الغلاف. من يصمت ليحمي شيئًا، ومن يكذب ليخفي شيئًا – أمران مختلفان. || The gloved hand lifts the sleeve. Whoever stays silent to protect something and whoever lies to hide something – those are two different things.
+shot sc02d cam=left fx=dust
+ME: Herr Kern hat nicht gelogen, Herr Eber. Er hat geschwiegen, bis die Tür zu war. Das ist ein Unterschied, den Sie diese Woche sicher schätzen gelernt haben. || السيد كيرن لم يكذب يا سيد إيبر. لقد صمت حتى أُغلق الباب. وهذا فرق تعلّمتَ تقديره هذا الأسبوع بالتأكيد. || Mr Kern didn't lie, Mr Eber. He stayed silent until the door was closed. That's a difference you've surely learned to appreciate this week.
+
+@inspect sc02a
+ask: Welcher Befund beweist am stärksten, dass das Blatt in der Hülle die Urschrift von 1989 ist? || أي نتيجة فحص تُثبت بأقوى شكل أن الورقة في الغلاف هي النسخة الأصلية من 1989؟ || Which finding most strongly proves that the sheet in the sleeve is the 1989 original?
+card a sc04c | Papier gegen das Licht || الورق أمام الضوء || Paper against the light
+> Wasserzeichen: Stadtwappen und „1989“. Dieses Papier wurde nur bis 1994 für Ratsbeschlüsse hergestellt. || علامة مائية: شعار المدينة و"1989". هذا الورق صُنع لقرارات المجلس حتى عام 1994 فقط. || Watermark: city coat of arms and "1989". This paper was only made for council decisions until 1994.
+card b sc01c | Text von Zeile fünf || نص السطر الخامس || Text of line five
+> „Das Grundstück am alten Hafen bleibt für immer im Besitz der Stadt und wird öffentlich genutzt.“ || "تبقى أرض الميناء القديم ملكًا للمدينة إلى الأبد وتُستخدم للمنفعة العامة." || "The plot at the old harbour remains the property of the city forever and is used publicly."
+card c sc02c | Lukas' Aussage || إفادة لوكاس || Lukas' statement
+> „Ich selbst habe die Urschrift 2019 in diese Hülle gelegt.“ || "أنا بنفسي وضعتُ النسخة الأصلية في هذا الغلاف عام 2019." || "I myself put the original into this sleeve in 2019."
+answer a
+why: Text kann man abschreiben – Version eins hat denselben Wortlaut. Eine Aussage kann man bezweifeln, auch die eines ehrlichen Menschen. Aber ein Wasserzeichen steckt im Papier selbst. Papier, das nach 1994 nicht mehr hergestellt wurde, kann nicht am 15. März gedruckt worden sein. || النص يمكن نسخه – فالصيغة الأولى لها نفس الصياغة. والإفادة يمكن التشكيك فيها، حتى إفادة شخص أمين. لكن العلامة المائية موجودة في الورق نفسه. وورق لم يعد يُصنع بعد 1994 لا يمكن أن يكون قد طُبع في 15 مارس. || Text can be copied – version one has the same wording. A statement can be doubted, even an honest person's. But a watermark is in the paper itself. Paper no longer made after 1994 can't have been printed on 15 March.
+hint: Was steckt im Material und nicht im Text? || ما الموجود في المادة نفسها لا في النص؟ || What is in the material and not in the text?
+
+@interview LUKAS sc04b sc03a
+ME: Herr Kern, erzählen Sie uns die Geschichte dieser Hülle. Von Anfang an. || سيد كيرن، احكِ لنا قصة هذا الغلاف. من البداية. || Mr Kern, tell us the story of this sleeve. From the beginning.
+q zwanzig: Wann und warum kam die Urschrift in die Hülle? || متى ولماذا وُضعت النسخة الأصلية في الغلاف؟ || When and why did the original go into the sleeve?
+LUKAS: Im Juni 2019, bei der Digitalisierung. Der Rat hatte beschlossen: Alle Grundstücksbeschlüsse kommen nach dem Scannen versiegelt ins Sicherungsfach. Im Regal blieb die Zweitschrift – ebenfalls 1989 unterschrieben. || في يونيو 2019، أثناء الرقمنة. المجلس قرّر: كل قرارات الأراضي تُوضع مختومة في خزانة الحفظ بعد المسح الضوئي. وبقيت في الرف النسخة الثانية – الموقّعة أيضًا عام 1989. || In June 2019, during digitisation. The council had decided: all property decisions go sealed into the safe compartment after scanning. The second copy – also signed in 1989 – stayed on the shelf.
+note zwanzig: Juni 2019: Urschrift versiegelt ins Sicherungsfach; im Regal blieb die Zweitschrift von 1989. || يونيو 2019: النسخة الأصلية مختومة في خزانة الحفظ؛ وبقيت في الرف النسخة الثانية من 1989. || June 2019: original sealed into the safe compartment; the 1989 second copy stayed on the shelf.
+q zweitschrift: Und wo ist die Zweitschrift jetzt? || وأين النسخة الثانية الآن؟ || And where is the second copy now?
+LUKAS: Nicht mehr im Regal. Dort steht Version sieben. Wer die Mappe getauscht hat, glaubte, er habe das einzige Original mitgenommen. Er hatte nur die Zweitschrift. || لم تعد في الرف. هناك توجد الصيغة السابعة. من استبدل المجلد ظنّ أنه أخذ الأصل الوحيد. لكنه أخذ النسخة الثانية فقط. || No longer on the shelf. Version seven stands there. Whoever swapped the folder thought he had taken the only original. He only had the second copy.
+note zweitschrift: Die Zweitschrift fehlt im Regal; der Täter hielt sie für das einzige Original. || النسخة الثانية مفقودة من الرف؛ الفاعل ظنّها الأصل الوحيد. || The second copy is missing from the shelf; the culprit thought it was the only original.
+q siegel: Wer hat das Siegel 2019 gegengezeichnet? || من وقّع بالموافقة على الختم عام 2019؟ || Who countersigned the seal in 2019?
+LUKAS: Die Stabsstelle, wie es Paragraf zwölf verlangt. Hier, auf dem Siegelprotokoll. Die Unterschrift kennen Sie. K. Eber. || الوحدة، كما تشترط المادة الثانية عشرة. هنا، على محضر الختم. التوقيع تعرفونه. ك. إيبر. || The Office, as section twelve requires. Here, on the seal record. You know the signature. K. Eber.
+note siegel: Eber selbst hat 2019 das Siegelprotokoll der Hülle gegengezeichnet – und es offenbar vergessen. || إيبر نفسه وقّع عام 2019 على محضر ختم الغلاف – ويبدو أنه نسي ذلك. || Eber himself countersigned the sleeve's seal record in 2019 – and apparently forgot.
+q schluessel: Warum konnte Eber das Fach nicht selbst öffnen? || لماذا لم يستطع إيبر فتح الخزانة بنفسه؟ || Why couldn't Eber open the compartment himself?
+LUKAS: Weil vor drei Jahren das Schloss getauscht wurde. Den neuen Schlüssel hat er nie abgeholt. Für ihn war das Fach ein Schrank voller alter Papiere. Er hat nie hineingesehen. || لأن القفل تغيّر قبل ثلاث سنوات. ولم يأخذ المفتاح الجديد قط. بالنسبة له كانت الخزانة دولابًا مليئًا بأوراق قديمة. لم ينظر بداخلها قط. || Because the lock was changed three years ago. He never collected the new key. For him the compartment was a cupboard full of old papers. He never looked inside.
+note schluessel: Eber hatte keinen Schlüssel zum neuen Schloss (seit drei Jahren) und hat nie ins Fach gesehen. || إيبر لم يكن لديه مفتاح للقفل الجديد (منذ ثلاث سنوات) ولم ينظر في الخزانة قط. || Eber had no key to the new lock (for three years) and never looked into the compartment.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Ein Mann, der sieben Versionen schreibt, weil er das Original nicht findet – und das Original liegt hinter einem Schloss, dessen Schlüssel er nie abgeholt hat. || رجل يكتب سبع صيغ لأنه لا يجد الأصل – والأصل خلف قفل لم يأخذ مفتاحه قط. || A man who writes seven versions because he can't find the original – and the original lies behind a lock whose key he never collected.
+shot sc03c cam=push fx=pulse
+N: Hülle, Blatt, Rekorder. Das Siegel ist unversehrt. Auf dem Protokoll daneben stehen zwei Unterschriften: L. Kern. K. Eber. Juni 2019. || غلاف، ورقة، مسجّل. الختم سليم. وعلى المحضر بجانبه توقيعان: ل. كيرن. ك. إيبر. يونيو 2019. || Sleeve, sheet, recorder. The seal is intact. On the record beside it, two signatures: L. Kern. K. Eber. June 2019.
+shot sc03d cam=rise
+ME: Herr Eber, Sie haben sich die ganze Woche auf Ihre Aufsicht berufen. Hier ist sie. Ihre Unterschrift bestätigt, dass dies die Urschrift ist. || سيد إيبر، طوال الأسبوع استندتَ إلى إشرافك. وها هو. توقيعك يؤكد أن هذه هي النسخة الأصلية. || Mr Eber, all week you've cited your supervision. Here it is. Your signature confirms that this is the original.
+
+@order sc04c
+ask: Bring die Ereignisse des ganzen Falls in die richtige zeitliche Reihenfolge. || رتّب أحداث القضية كلها بالترتيب الزمني الصحيح. || Put the events of the whole case into the correct chronological order.
+item a: Der Rat beschließt: Das Hafengrundstück bleibt im Besitz der Stadt. || المجلس يقرّر: أرض الميناء تبقى ملكًا للمدينة. || The council decides: the harbour plot stays the city's property.
+item b: Die Urschrift kommt versiegelt ins Sicherungsfach; Eber zeichnet gegen. || النسخة الأصلية تُوضع مختومة في خزانة الحفظ؛ وإيبر يوقّع بالموافقة. || The original goes sealed into the safe compartment; Eber countersigns.
+item c: Sieben Kisten verlassen nachts im Lieferwagen den Hof. || سبعة صناديق تغادر الفناء ليلًا في شاحنة صغيرة. || Seven boxes leave the yard at night in a van.
+item d: Eber gibt die Notfallfreigabe; sieben Versionen entstehen. || إيبر يعطي الموافقة الطارئة؛ وتنشأ سبع صيغ. || Eber gives the emergency approval; seven versions are created.
+item e: Der Bauausschuss stimmt mit sechs zu fünf für den Verkauf. || لجنة البناء تصوّت بستة مقابل خمسة لصالح البيع. || The building committee votes six to five for the sale.
+item f: Nebenstelle 412 ruft Tessa Brandt privat an. || الرقم الداخلي 412 يتصل بتيسا براندت على رقمها الخاص. || Extension 412 calls Tessa Brandt privately.
+answer a,b,c,d,e,f
+why: 9. November 1989 – Juni 2019 – 15. März, 00:15 Uhr – 15. März, 02:09 Uhr – 16. März – 25. März, 21:07 Uhr. Erst wurden die Kisten geholt, dann der Text geändert, dann abgestimmt – und erst danach wurde die Zeugin unter Druck gesetzt. || 9 نوفمبر 1989 – يونيو 2019 – 15 مارس 00:15 – 15 مارس 02:09 – 16 مارس – 25 مارس 21:07. أولًا أُخذت الصناديق، ثم غُيّر النص، ثم جرى التصويت – وبعد ذلك فقط ضُغط على الشاهدة. || 9 November 1989 – June 2019 – 15 March 0:15 – 15 March 2:09 – 16 March – 25 March 9:07 pm. First the boxes were fetched, then the text changed, then the vote – and only afterwards was the witness put under pressure.
+hint: Der Anruf bei Tessa kam, nachdem alles andere schon geschehen war. || الاتصال بتيسا جاء بعد أن حدث كل شيء آخر. || The call to Tessa came after everything else had already happened.
+
+@cine
+shot sc04a cam=orbit
+EBER: Ein altes Blatt beweist, was man 1989 wollte. Es beweist nicht, was eine Stadt heute braucht. Ich habe nur getan, was andere nicht zu tun wagten. || ورقة قديمة تُثبت ما أراده الناس عام 1989. لكنها لا تُثبت ما تحتاجه المدينة اليوم. أنا فعلتُ فقط ما لم يجرؤ الآخرون على فعله. || An old sheet proves what people wanted in 1989. It doesn't prove what a city needs today. I only did what others didn't dare to do.
+shot sc04b cam=push
+N: Lukas hält die Hülle gegen das Licht. Im Papier erscheint ein Wappen, blass, aber unverkennbar. Und eine Zahl: 1989. || لوكاس يرفع الغلاف أمام الضوء. في الورق يظهر شعار، باهت لكنه لا تخطئه العين. ورقم: 1989. || Lukas holds the sleeve up to the light. A coat of arms appears in the paper, faint but unmistakable. And a number: 1989.
+shot sc04c cam=rise
+N: Hülle und Blatt nebeneinander. Das eine trägt die Stadt im Papier. Das andere trägt nur Toner aus Raum 4.12. || الغلاف والورقة جنبًا إلى جنب. الأول يحمل المدينة في ورقه. والآخر لا يحمل إلا حبر طابعة من الغرفة 4.12. || Sleeve and sheet side by side. One carries the city in its paper. The other carries only toner from room 4.12.
+shot sc04d cam=left
+ME: Was eine Stadt braucht, entscheidet der Rat, Herr Eber. Öffentlich, mit Namen und Stimmen. Nicht ein Mann um zwei Uhr nachts. || ما تحتاجه المدينة يقرّره المجلس يا سيد إيبر. علنًا، بالأسماء والأصوات. لا رجل في الثانية فجرًا. || What a city needs is decided by the council, Mr Eber. Publicly, with names and votes. Not one man at two in the morning.
+
+@rhythm sc05a sec=9 bpm=132
+stmt t1 LUKAS: Die Urschrift liegt seit Juni 2019 versiegelt im Sicherungsfach. || النسخة الأصلية موجودة مختومة في خزانة الحفظ منذ يونيو 2019. || The original has been sealed in the safe compartment since June 2019.
+stmt t2 EBER: Herr Kern hat die Prüferin belogen. || السيد كيرن كذب على المدقّقة. || Mr Kern lied to the auditor.
+stmt t3 YUSUF: Das Wasserzeichen zeigt das Stadtwappen und die Zahl 1989. || العلامة المائية تُظهر شعار المدينة والرقم 1989. || The watermark shows the city coat of arms and the number 1989.
+stmt t4 MEMO: Die Hülle wurde erst diese Woche versiegelt, damit sie echt aussieht. || الغلاف خُتم هذا الأسبوع فقط حتى يبدو حقيقيًا. || The sleeve was only sealed this week so that it looks genuine.
+stmt t5 EBER: Ich habe dieses Siegelprotokoll nie unterschrieben. || لم أوقّع على محضر الختم هذا أبدًا. || I never signed this seal record.
+stmt t6 YUSUF: Version sieben wurde auf Papier mit Wasserzeichen gedruckt. || الصيغة السابعة طُبعت على ورق بعلامة مائية. || Version seven was printed on paper with a watermark.
+answer t1=WAHR, t2=LUEGE, t3=WAHR, t4=IRRTUM, t5=LUEGE, t6=IRRTUM
+why t1: Siegelprotokoll Juni 2019, Siegel unversehrt. || محضر الختم يونيو 2019، والختم سليم. || Seal record June 2019, seal intact.
+why t2: Lukas sagte „noch nicht“ und schwieg, solange Eber zuhörte. Schweigen ist keine Lüge – und Eber weiß, was er selbst gesagt hat. || لوكاس قال "ليس بعد" وصمت ما دام إيبر يستمع. الصمت ليس كذبًا – وإيبر يعرف ما قاله هو نفسه. || Lukas said "not yet" and stayed silent while Eber was listening. Silence isn't a lie – and Eber knows what he himself said.
+why t3: So erscheint es gegen das Licht. || هكذا يظهر أمام الضوء. || That's how it appears against the light.
+why t4: Wer das glaubt, hat das Protokoll nicht gesehen: Siegel von 2019, mit zwei Unterschriften. || من يصدّق ذلك لم يرَ المحضر: ختم من 2019، بتوقيعين. || Whoever believes that hasn't seen the record: seal from 2019, with two signatures.
+why t5: Seine Unterschrift steht auf dem Protokoll von 2019 – er hat sie selbst geleistet. || توقيعه موجود على محضر 2019 – وقد وقّعه بنفسه. || His signature is on the 2019 record – he gave it himself.
+why t6: Version sieben ist gleichmäßig weißes Laserpapier aus Raum 4.12, ohne Wasserzeichen. Yusuf hat die Blätter verwechselt. || الصيغة السابعة ورق ليزر أبيض متساوٍ من الغرفة 4.12، بلا علامة مائية. يوسف خلط بين الورقتين. || Version seven is evenly white laser paper from room 4.12, without a watermark. Yusuf mixed up the sheets.
+
+@cine
+shot sc05b cam=left
+LUKAS: Die Zweitschrift ist irgendwo da draußen. Vielleicht in Halle 3. Vielleicht im Ofen. Aber die Urschrift bleibt hier. Versiegelt. Und diesmal mit drei Unterschriften. || النسخة الثانية في مكان ما بالخارج. ربما في الصالة 3. ربما في الفرن. لكن النسخة الأصلية تبقى هنا. مختومة. وهذه المرة بثلاثة توقيعات. || The second copy is out there somewhere. Maybe in hall 3. Maybe in the furnace. But the original stays here. Sealed. And this time with three signatures.
+shot sc05c cam=push fx=flicker
+N: Zwei Hüllen, zwei Hände in Handschuhen. Die alte Hülle wird in eine neue gelegt. Ein neues Siegel, ein neues Protokoll. Darunter: L. Kern. Y. Aydin. M. Seidel. || غلافان، ويدان في قفازين. الغلاف القديم يوضع في غلاف جديد. ختم جديد، ومحضر جديد. وتحته: ل. كيرن. ي. أيدين. م. زايدل. || Two sleeves, two gloved hands. The old sleeve is placed in a new one. A new seal, a new record. Below: L. Kern. Y. Aydin. M. Seidel.
+shot sc05d cam=pull fx=pulse
+ME: Sieben Versionen, eine Wahrheit. Jetzt fehlt nur noch, dass sie jemand laut ausspricht – vor allen. Der Rat hat eine Anhörung angesetzt. || سبع صيغ، وحقيقة واحدة. الآن لم يبقَ إلا أن ينطق بها أحد بصوت عالٍ – أمام الجميع. المجلس حدّد جلسة استماع. || Seven versions, one truth. Now all that's missing is for someone to say it out loud – in front of everyone. The council has scheduled a hearing.
+
+@choice sc05d
+ask: Was ist das Ergebnis des Falls „Das Haus der Versionen“? || ما نتيجة قضية "بيت الصيغ"؟ || What is the outcome of the case "The House of Versions"?
+opt a: Lukas hat das Original versteckt und damit gegen Paragraf zwölf verstoßen; die Versionen sind gleichwertig. || لوكاس أخفى الأصل وخالف بذلك المادة الثانية عشرة؛ والصيغ متساوية القيمة. || Lukas hid the original and thus violated section twelve; the versions are of equal value.
+opt b: Die Urschrift mit Wasserzeichen und Ebers eigener Gegenzeichnung von 2019 beweist: Das Grundstück bleibt bei der Stadt. Eber hat die Versionen angelegt, um eine Abstimmung zu lenken. || النسخة الأصلية ذات العلامة المائية وتوقيع إيبر نفسه عام 2019 تُثبت: الأرض تبقى للمدينة. إيبر أنشأ الصيغ ليوجّه تصويتًا. || The original with watermark and Eber's own 2019 countersignature proves: the plot stays with the city. Eber created the versions to steer a vote.
+opt c: Eber durfte als Leiter der Stabsstelle den Beschluss auslegen; die Abstimmung bleibt gültig. || إيبر كان يحق له بصفته رئيس الوحدة أن يفسّر القرار؛ والتصويت يبقى صحيحًا. || As head of the Office Eber was allowed to interpret the decision; the vote remains valid.
+answer b
+why: Lukas hat nichts versteckt – er hat die Urschrift 2019 nach Vorschrift gesichert, mit Ebers Gegenzeichnung. Das Wasserzeichen beweist das Alter, das Siegel die Unversehrtheit. Eine Auslegung braucht einen Text, der bleibt; Eber hat den Text ausgetauscht, eine Nacht vor der Abstimmung. || لوكاس لم يُخفِ شيئًا – بل حفظ النسخة الأصلية عام 2019 وفق اللائحة، وبتوقيع إيبر. العلامة المائية تُثبت العمر، والختم يُثبت السلامة. والتفسير يحتاج نصًا ثابتًا؛ وإيبر استبدل النص قبل التصويت بليلة. || Lukas hid nothing – he secured the original in 2019 according to the rules, with Eber's countersignature. The watermark proves the age, the seal the integrity. An interpretation needs a text that stays; Eber exchanged the text one night before the vote.
+hint: Wer hat die Hülle 2019 gegengezeichnet? || من وقّع على الغلاف بالموافقة عام 2019؟ || Who countersigned the sleeve in 2019?
+
+@debrief
+reveal: Die Urschrift des Ratsbeschlusses vom 9. November 1989 lag seit Juni 2019 versiegelt im Sicherungsfach – gegengezeichnet von Konrad Eber selbst. Weil er den neuen Schlüssel nie abgeholt hatte, wusste er nicht mehr davon. Er tauschte die Zweitschrift im Regal gegen eine seiner sieben Versionen und lenkte so die Abstimmung über den Hafenverkauf. Lukas Kern hat nicht gelogen; er hat geschwiegen, bis das Original sicher war. Der Rat hat eine Anhörung angesetzt. || النسخة الأصلية لقرار المجلس الصادر في 9 نوفمبر 1989 كانت محفوظة مختومة في خزانة الحفظ منذ يونيو 2019 – بتوقيع كونراد إيبر نفسه. ولأنه لم يأخذ المفتاح الجديد قط، لم يعد يتذكرها. استبدل النسخة الثانية في الرف بإحدى صيغه السبع ووجّه بذلك التصويت على بيع الميناء. لوكاس كيرن لم يكذب؛ بل صمت حتى أصبح الأصل في أمان. والمجلس حدّد جلسة استماع. || The original of the council decision of 9 November 1989 had lain sealed in the safe compartment since June 2019 – countersigned by Konrad Eber himself. Because he never collected the new key, he had forgotten it. He swapped the second copy on the shelf for one of his seven versions and thereby steered the vote on the harbour sale. Lukas Kern didn't lie; he stayed silent until the original was safe. The council has scheduled a hearing.
+phrase: Sie haben gesagt, Sie wüssten nicht, wo … (Konjunktiv II in der indirekten Rede) || قلتَ إنك لا تعرف أين ... (صيغة النقل الثانية) || You said you didn't know where … (reported speech)
+phrase: Ich habe nur getan, was andere nicht zu tun wagten. || فعلتُ فقط ما لم يجرؤ الآخرون على فعله. || I only did what others didn't dare to do.
+phrase: Was eine Stadt braucht, entscheidet der Rat – öffentlich. || ما تحتاجه المدينة يقرّره المجلس – علنًا. || What a city needs is decided by the council – publicly.
+word: die Urschrift / die Zweitschrift || النسخة الأصلية / النسخة الثانية || the original / the second copy
+word: das Wasserzeichen || العلامة المائية || the watermark
+word: unversehrt || سليم / غير ممسوس || intact
+word: die Anhörung || جلسة الاستماع || the hearing
+word: das Nachspiel || العواقب / التبعات || the consequences

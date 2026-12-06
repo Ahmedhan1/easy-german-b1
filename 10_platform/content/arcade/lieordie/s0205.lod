@@ -1,0 +1,118 @@
+# S02 Ein Signal ohne Zug – Stage 5 (A2): Das Modul
+@meta level=2 n=5 cefr=A2 title="Das Modul" title_ar="الوحدة" title_en="The Module" case="Ein Signal ohne Zug" case_ar="إشارة من غير قطر" case_en="A Signal Without a Train"
+
+@cine
+shot sc01a cam=push
+N: Freitag. Letzter Tag. Morgen entscheidet die Bahn: Jonas Hartmann bleibt Fahrer – oder nicht. || الجمعة. اليوم الأخير. غدًا تقرر شركة القطارات: يوناس هارتمان يبقى سائقًا – أو لا. || Friday. Last day. Tomorrow the railway decides: Jonas Hartmann stays a driver – or not.
+shot sc01b cam=left
+JONAS: Ich habe alles aufgeschrieben. Auch den Anruf. Ich habe unterschrieben. || كتبتُ كل شيء. المكالمة أيضًا. ووقّعت. || I've written everything down. The call too. I've signed it.
+shot sc01c cam=rise
+N: Eine Seite, mit der Hand geschrieben. Ehrlich, aber nicht genug. Ohne Beweis glaubt ihm niemand. || صفحة مكتوبة بخط اليد. صادقة، لكنها لا تكفي. بلا دليل لن يصدّقه أحد. || One page, written by hand. Honest, but not enough. Without proof nobody will believe him.
+shot sc01d cam=pull fx=pulse
+ME: Dann testen wir das Signal. Heute noch. || إذن سنختبر الإشارة. اليوم. || Then we test the signal. Today.
+
+@cine
+shot sc02a cam=orbit
+N: Die Testhalle der Bahn. Ein Fahrsimulator und das alte Modul aus Signal S7. || قاعة الاختبار في شركة القطارات. محاكي قيادة والوحدة القديمة من الإشارة S7. || The railway's test hall. A driving simulator and the old module from signal S7.
+shot sc02b cam=push
+ME: Wie am Dienstag? Mit Regen? || مثل يوم الثلاثاء؟ بالمطر؟ || Like on Tuesday? With rain?
+shot sc02d cam=rise
+YUSUF: Ja. Ich mache das Modul nass. Fünf Tests. || نعم. سأبلّل الوحدة. خمسة اختبارات. || Yes. I'll make the module wet. Five tests.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt, warum S7 am Dienstag zu spät rot war? || أي دليل يُظهر لماذا تحولت S7 إلى الأحمر متأخرة يوم الثلاثاء؟ || Which evidence shows why S7 turned red too late on Tuesday?
+card a sc02c | Testprotokoll Modul S7 || محضر اختبار الوحدة S7 || Test report, module S7
+> Trocken: 5 von 5 Tests richtig. || جاف: 5 من 5 اختبارات صحيحة. || Dry: 5 of 5 tests correct.
+> Nass: 3 von 5 Tests: Das Signal bleibt Gelb. Rot kommt 20 Sekunden zu spät. || مبلول: 3 من 5 اختبارات: الإشارة تبقى صفراء. الأحمر يأتي متأخرًا 20 ثانية. || Wet: 3 of 5 tests: the signal stays amber. Red comes 20 seconds late.
+card b sc01c | Jonas' Aussage || إفادة يوناس || Jonas's statement
+> Ich habe Gelb gesehen. Ich habe telefoniert, aber der Zug hat gestanden. || رأيت الأصفر. تكلمت في الهاتف، لكن القطار كان واقفًا. || I saw amber. I made a call, but the train was standing.
+card c sc04c | Foto vom Bahnsteig || صورة الرصيف || Photo of the platform
+> Dienstag, 06:10 Uhr: Regen, nasser Bahnsteig. || الثلاثاء، 06:10: مطر، رصيف مبلول. || Tuesday, 6:10 am: rain, wet platform.
+answer a
+why: Das Protokoll zeigt den Fehler: Wenn das Modul nass ist, bleibt das Signal oft Gelb. Das Foto zeigt nur Regen, und Jonas' Aussage ist kein Test. || المحضر يُظهر العيب: عندما تكون الوحدة مبلولة تبقى الإشارة صفراء كثيرًا. الصورة تُظهر المطر فقط، وإفادة يوناس ليست اختبارًا. || The report shows the fault: when the module is wet, the signal often stays amber. The photo only shows rain, and Jonas's statement isn't a test.
+hint: Wir suchen einen Test, nicht eine Meinung. || نبحث عن اختبار، لا عن رأي. || We're looking for a test, not an opinion.
+
+@interview BIRGIT sc03d sc03a
+ME: Frau Lenz, Sie haben Zugang zu den Papieren vom Stellwerk. || سيدة لينتس، لديكِ وصول إلى أوراق مركز التحكم. || Ms Lenz, you have access to the signal box papers.
+q wer: Wer hat das neue Modul bestellt? || من طلب الوحدة الجديدة؟ || Who ordered the new module?
+BIRGIT: Nicht die Bahn. Die Stadt. Die Stabsstelle Dokumente und Förderung hat es bestellt. || ليست شركة القطارات. المدينة. وحدة الوثائق والتمويل هي التي طلبتها. || Not the railway. The city. The Office for Records and Grants ordered it.
+note wer: Modul bestellt von der Stabsstelle Dokumente und Förderung, nicht von der Bahn. || الوحدة طلبتها وحدة الوثائق والتمويل، لا شركة القطارات. || Module ordered by the Office for Records and Grants, not the railway.
+q geld: Wer hat es bezahlt? || من دفع ثمنها؟ || Who paid for it?
+BIRGIT: Das Geld kam aus dem Förderprogramm „Sichere Schiene“. Unterschrift: K. E. || المال جاء من برنامج التمويل "سكة آمنة". التوقيع: K. E. || The money came from the grant programme "Safe Rail". Signature: K. E.
+note geld: Bezahlt aus dem Förderprogramm „Sichere Schiene“, unterschrieben von K. E. || دُفع من برنامج "سكة آمنة"، بتوقيع K. E. || Paid from the "Safe Rail" grant programme, signed by K. E.
+q test: Hat man das Modul vorher getestet? || هل اختُبرت الوحدة قبل التركيب؟ || Was the module tested beforehand?
+BIRGIT: Nein. Der Test war für März geplant. Aber die Firma hat schon im November eingebaut. Ohne Test. || لا. الاختبار كان مخططًا في مارس. لكن الشركة ركّبتها في نوفمبر. بلا اختبار. || No. The test was planned for March. But the company installed it in November already. Without a test.
+note test: Modul ohne Test eingebaut; Test war erst für März geplant. || الوحدة رُكّبت بلا اختبار؛ الاختبار كان مخططًا لمارس. || Module installed without a test; test was only planned for March.
+q alt: Was hat das alte Modul gekostet? || كم كان ثمن الوحدة القديمة؟ || What did the old module cost?
+BIRGIT: Das alte: zweitausend Euro. Das neue von Signaltechnik Nord: neuntausend Euro. Und es ist schlechter. || القديمة: ألفا يورو. الجديدة من سيغنالتيشنيك نورد: تسعة آلاف يورو. وهي أسوأ. || The old one: two thousand euros. The new one from Signaltechnik Nord: nine thousand euros. And it's worse.
+note alt: Altes Modul 2000 €, neues von Signaltechnik Nord 9000 € – und schlechter. || الوحدة القديمة 2000 €، الجديدة من سيغنالتيشنيك نورد 9000 € – وأسوأ. || Old module €2,000, new one from Signaltechnik Nord €9,000 – and worse.
+need 3
+
+@cine
+shot sc03b cam=left
+YUSUF: Die Stabsstelle bestellt. Die Stabsstelle bezahlt. Und der falsche Zeuge kommt auch aus der Stabsstelle. || الوحدة تطلب. الوحدة تدفع. والشاهد المزيّف يأتي أيضًا من الوحدة. || The Office orders. The Office pays. And the fake witness comes from the Office too.
+shot sc03c cam=push fx=pulse
+ME: Sechs Streifen. Sechs Momente. Wir bauen die ganze Woche. || ستة شرائط. ست لحظات. سنبني الأسبوع كله. || Six strips. Six moments. We'll build the whole week.
+
+@order sc03c
+ask: Bring den ganzen Fall in die richtige Reihenfolge. || رتّب القضية كلها بالترتيب الصحيح. || Put the whole case in the right order.
+item a: Die Stabsstelle bestellt das Modul mit Geld aus der Förderung. || الوحدة تطلب الوحدة الإلكترونية بمال التمويل. || The Office orders the module with grant money.
+item b: Signaltechnik Nord baut das Modul ein und stellt die Uhr. || سيغنالتيشنيك نورد تركّب الوحدة وتضبط الساعة. || Signaltechnik Nord installs the module and sets the clock.
+item c: Jonas telefoniert. Der Zug steht in Lindenhafen-Mitte. || يوناس يتكلم في الهاتف. القطار واقف في لينْدِنهافن-ميته. || Jonas makes a call. The train is standing at Lindenhafen-Mitte.
+item d: Das Modul hat einen Fehler. S7 wird zu spät rot. || الوحدة بها عطل. S7 تتحول إلى الأحمر متأخرة. || The module has a fault. S7 turns red too late.
+item e: Der Zug fährt an S7 vorbei. || القطار يمرّ بالإشارة S7. || The train passes S7.
+item f: Der falsche Zeugenbrief kommt mit der Hauspost. || خطاب الشاهد المزيّف يصل بالبريد الداخلي. || The fake witness letter arrives by internal mail.
+answer a,b,c,d,e,f
+why: Bestellung – Einbau vor acht Tagen – 06:09 Anruf im Stand – 06:11:58 Fehler – 06:12:05 Signal – Mittwoch der Brief. || الطلب – التركيب قبل ثمانية أيام – 06:09 مكالمة والقطار واقف – 06:11:58 العطل – 06:12:05 الإشارة – الأربعاء الخطاب. || Order – installation eight days before – 06:09 call while standing – 06:11:58 fault – 06:12:05 signal – Wednesday the letter.
+hint: Zuerst kommt das Geld. Am Ende kommt der Brief. || المال يأتي أولًا. والخطاب يأتي في النهاية. || First comes the money. At the end comes the letter.
+
+@cine
+shot sc04a cam=orbit
+YUSUF: Und hier: der Bahnsteig am Dienstag. Nass. Das Modul war nass. Darum war das Signal falsch. || وهنا: الرصيف يوم الثلاثاء. مبلول. الوحدة كانت مبلولة. لهذا كانت الإشارة خاطئة. || And here: the platform on Tuesday. Wet. The module was wet. That's why the signal was wrong.
+shot sc04b cam=push
+N: Ein Foto, das niemand sehen wollte. Es hat die ganze Zeit im System gelegen. || صورة لم يرد أحد أن يراها. كانت في النظام طوال الوقت. || A photo nobody wanted to see. It was in the system the whole time.
+shot sc04d cam=left
+YUSUF: Ich habe noch etwas: einen Anruf von der Firma. Hören Sie selbst. || عندي شيء آخر: مكالمة من الشركة. اسمعي بنفسك. || I've got something else: a call from the company. Listen yourself.
+
+@rhythm sc05a sec=12 bpm=106
+stmt t1 PHONE: Signaltechnik Nord hier. Unser Modul hat keinen Fehler. Wir haben es getestet. || هنا سيغنالتيشنيك نورد. وحدتنا ليس بها عيب. لقد اختبرناها. || Signaltechnik Nord here. Our module has no fault. We tested it.
+stmt t2 YUSUF: Im Test war das Signal bei Nässe dreimal Gelb statt Rot. || في الاختبار كانت الإشارة مع البلل صفراء بدل الأحمر ثلاث مرات. || In the test the signal was amber instead of red three times when wet.
+stmt t3 BIRGIT: Die Uhr im Stellwerk war richtig. || ساعة مركز التحكم كانت مضبوطة. || The clock in the signal box was right.
+stmt t4 JONAS: Ich habe telefoniert, als der Zug gestanden hat. || تكلمتُ في الهاتف عندما كان القطار واقفًا. || I made a call while the train was standing.
+stmt t5 BIRGIT: Das Modul hat neuntausend Euro gekostet. || الوحدة كلّفت تسعة آلاف يورو. || The module cost nine thousand euros.
+stmt t6 PHONE: Die Bahn hat das Modul bei uns bestellt, nicht die Stadt. || شركة القطارات هي التي طلبت الوحدة منا، لا المدينة. || The railway ordered the module from us, not the city.
+answer t1=LUEGE, t2=WAHR, t3=IRRTUM, t4=WAHR, t5=WAHR, t6=LUEGE
+why t1: Die Firma hat nicht getestet: Der Test war erst für März geplant. Sie weiß das. || الشركة لم تختبر: الاختبار كان مخططًا لمارس. وهي تعرف ذلك. || The company didn't test: the test was only planned for March. It knows that.
+why t2: Das zeigt das Testprotokoll. || هذا ما يُظهره محضر الاختبار. || The test report shows that.
+why t3: Die Uhr ging drei Minuten vor. Birgit hat das nicht gewusst – ein Irrtum. || الساعة كانت مقدَّمة ثلاث دقائق. بيرغيت لم تكن تعرف – خطأ. || The clock was three minutes fast. Birgit didn't know – a mistake.
+why t4: Der Anruf war um 6:09 Uhr, der Zug stand bis 6:10 Uhr. || المكالمة كانت 6:09، والقطار كان واقفًا حتى 6:10. || The call was at 6:09, the train stood until 6:10.
+why t5: Das hat Birgit in den Papieren gefunden. || هذا ما وجدته بيرغيت في الأوراق. || Birgit found that in the papers.
+why t6: Die Stabsstelle der Stadt hat bestellt. Die Firma kennt ihren Kunden – das ist eine Lüge. || وحدة المدينة هي التي طلبت. الشركة تعرف عميلها – هذه كذبة. || The city Office ordered. The company knows its customer – that's a lie.
+
+@cine
+shot sc05b cam=left
+YUSUF: Ich habe es aufgezeichnet. Förderung „Sichere Schiene“ – Stabsstelle – Signaltechnik Nord. Und zurück: ein Brief gegen den Fahrer. || رسمتُها. تمويل "سكة آمنة" – الوحدة – سيغنالتيشنيك نورد. وفي الاتجاه المعاكس: خطاب ضد السائق. || I've drawn it. "Safe Rail" grant – the Office – Signaltechnik Nord. And back again: a letter against the driver.
+shot sc05c cam=push fx=flicker
+N: Kästchen und Pfeile. In der Mitte zwei Buchstaben, schon zum zweiten Mal: K. E. || مربعات وأسهم. في المنتصف حرفان، للمرة الثانية: K. E. || Boxes and arrows. In the middle two letters, for the second time: K. E.
+shot sc05d cam=pull fx=pulse
+ME: Für heute reicht es. Jonas ist frei. Den Rest finden wir. || هذا يكفي اليوم. يوناس بريء. والباقي سنجده. || That's enough for today. Jonas is free. We'll find the rest.
+
+@choice sc05d
+ask: Urteil: Warum ist der Zug an S7 vorbeigefahren? || الحكم: لماذا مرّ القطار بالإشارة S7؟ || Verdict: why did the train pass S7?
+opt a: Jonas hat telefoniert und nicht auf das Signal gesehen. || يوناس كان يتكلم في الهاتف ولم ينظر إلى الإشارة. || Jonas was on the phone and didn't look at the signal.
+opt b: Birgits Uhr ging falsch, darum hat sie das Signal zu spät gestellt. || ساعة بيرغيت كانت خاطئة، لذلك ضبطت الإشارة متأخرة. || Birgit's clock was wrong, so she set the signal too late.
+opt c: Das neue Modul war nass und hat versagt. Rot kam fünf Sekunden vor dem Zug. || الوحدة الجديدة كانت مبلولة وتعطلت. الأحمر جاء قبل القطار بخمس ثوانٍ. || The new module was wet and failed. Red came five seconds before the train.
+answer c
+why: Der Anruf war im Stand, die Uhr war nur ein Irrtum beim Lesen der Zeit. Das Modul hat im Test bei Nässe versagt. Jonas konnte nicht mehr halten. Er bleibt Fahrer. || المكالمة كانت والقطار واقف، والساعة مجرد خطأ في قراءة الوقت. الوحدة تعطلت في الاختبار مع البلل. يوناس لم يكن يستطيع التوقف. يبقى سائقًا. || The call was while standing, the clock was only a mistake in reading the time. The module failed the wet test. Jonas couldn't stop any more. He stays a driver.
+hint: Welcher Beleg ist ein Test? || أي دليل هو اختبار؟ || Which evidence is a test?
+
+@debrief
+reveal: Jonas Hartmann ist frei. Ein billiges, teures Modul: neuntausend Euro, ohne Test eingebaut, bezahlt von der Stabsstelle – Unterschrift K. E. Der falsche Zeuge sollte den Fahrer schuldig machen, damit niemand das Modul prüft. Zwei Fälle, dieselben Buchstaben. || يوناس هارتمان بريء. وحدة رديئة وغالية: تسعة آلاف يورو، رُكّبت بلا اختبار، دفعتها الوحدة – التوقيع K. E. الشاهد المزيّف كان هدفه أن يُدان السائق حتى لا يفحص أحد الوحدة. قضيتان، ونفس الحرفين. || Jonas Hartmann is free. A cheap, expensive module: nine thousand euros, installed without a test, paid by the Office – signature K. E. The fake witness was meant to make the driver guilty so that nobody would check the module. Two cases, the same letters.
+phrase: Hören Sie selbst. || اسمع بنفسك. || Listen yourself.
+phrase: Für heute reicht es. || هذا يكفي اليوم. || That's enough for today.
+phrase: Ohne Beweis glaubt ihm niemand. || بلا دليل لن يصدّقه أحد. || Without proof nobody will believe him.
+word: das Modul || الوحدة (القطعة الإلكترونية) || the module
+word: bestellen || يطلب (يوصي على) || to order
+word: der Test || الاختبار || the test
+word: nass || مبلول || wet
+word: die Förderung || التمويل / الدعم المالي || the grant
