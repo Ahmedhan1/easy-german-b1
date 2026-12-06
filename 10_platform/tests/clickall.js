@@ -8,7 +8,7 @@ const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const { STUDENT, ensureStudent } = require('./fixture');
 // never click these (they delete, block, log out or open external apps)
 const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|ابعت للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
-let fails = [], notes = [], clicks = 0, dead = [];
+let fails = [], notes = [], clicks = 0, dead = []; const T0 = Date.now();
 
 async function watch(page, tag) {
   page.on('pageerror', (e) => { if (!/Turnstile/.test(e.message)) fails.push(`${tag} JS: ${e.message.slice(0, 160)}`); });   // Turnstile cannot reach Cloudflare from a sandbox
@@ -50,6 +50,7 @@ async function clickAll(page, tag, container, reopen) {
     await a.goto(L + '/admin/'); await a.fill('#pw', ADMIN_PW); await a.click('#lf button'); await a.waitForSelector('.kpi', { timeout: 20000 });
     const views = await a.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
     for (const [v, name] of views) {
+      console.log(`progress admin/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
       const open = async () => { await a.click(`.side button[data-v="${v}"]`, { force: true }).catch(async () => a.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v)); await a.waitForTimeout(900); };
       await open();
       const txt = (await a.locator('#view').innerText().catch(() => '')).trim();
@@ -64,6 +65,7 @@ async function clickAll(page, tag, container, reopen) {
       const tv = await t.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
       for (const [v, name] of tv) {
+        console.log(`progress trainer/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         const open = async () => { await t.click(`.side button[data-v="${v}"]`, { force: true }).catch(() => {}); await t.waitForTimeout(900); };
         await open();
         const txt = (await t.locator('#view').innerText().catch(() => '')).trim();
@@ -85,6 +87,7 @@ async function clickAll(page, tag, container, reopen) {
       await s.goto(L + '/app/'); await s.waitForSelector('#nav button', { timeout: 20000 });
       const tabs = await s.$$eval('#nav button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       for (const [v, name] of tabs) {
+        console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         const open = async () => { await s.click(`#nav button[data-v="${v}"]`, { force: true }).catch(() => {}); await s.waitForTimeout(900); };
         await open();
         const txt = (await s.locator('#view').innerText().catch(() => '')).trim();
