@@ -250,6 +250,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         const te = $("#te").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[2]); S.testimonials = te.map(([name, meta, text], i) => ({ name, meta: sL((S.testimonials[i] || {}).meta, meta), text: sL((S.testimonials[i] || {}).text, text) }));
         S.trial = { ...(S.trial || {}), hours: +$("#trH").value || 24 };
         S.access = { enforce_end: $("#acE").checked, grace_days: Math.max(0, +$("#acG").value || 0) };
+        const ar = S.arcade || {}, n = (id, d, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+$(id).value || d)));
+        S.arcade = { ...ar, enabled: $("#arE").checked, staff_only: !$("#arAll").checked, mission_goal: n("#arM", 3, 1, 20), demo: { ...(ar.demo || {}), hours: n("#arH", 24, 1, 72) },
+          tiers: { entry: { ...((ar.tiers || {}).entry || {}), daily: n("#arT1", 2, 0, 20) }, middle: { ...((ar.tiers || {}).middle || {}), daily: n("#arT2", 2, 0, 20) }, top: { ...((ar.tiers || {}).top || {}), daily: n("#arT3", 3, 0, 20) } } };
       };
       const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
         V.innerHTML = `<h2>نصوص وإعدادات الموقع</h2><div id="lb"></div>
@@ -263,12 +266,20 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <div class="card" style="margin-bottom:12px"><b>⭐ آراء الطلاب</b><p class="muted small mt0">كل رأي في سطر: الاسم | الوصف | الرأي (آراء حقيقية بس)</p><textarea class="f" rows="5" id="te">${esc((S.testimonials || []).map((x) => `${x.name} | ${gL(x.meta)} | ${gL(x.text)}`).join("\n"))}</textarea></div>
         <div class="card" style="margin-bottom:12px"><b>🎁 الفصل المجاني</b><label class="f">مدته (ساعات) بعد اختبار المستوى</label><input class="f" type="number" id="trH" value="${(S.trial || {}).hours || 24}" style="max-width:140px"><p class="muted small">التجربة المجانية: عينة A1.1 بس (الكتاب الأول + دروسه في التطبيق). رقم الموبايل ياخدها مرة واحدة بس.</p></div>
         <div class="card" style="margin-bottom:12px"><b>⏳ انتهاء الاشتراك</b><label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="acE" ${(S.access || {}).enforce_end === false ? "" : "checked"}> اقفل المحتوى المدفوع لما مدة الاشتراك تخلص</label><label class="f">أيام سماح بعد تاريخ النهاية</label><input class="f" type="number" min="0" id="acG" value="${(S.access || {}).grace_days ?? 7}" style="max-width:140px"><p class="muted small">مفيش حاجة بتتمسح: الطالب بيفضل حسابه وتقدمه وواجباته، وبيشوف رسالة «اشتراكك خلص – جدّد». لما تفعّل له باقة جديدة كل حاجة بترجع.</p></div>
+        ${(() => { const a = S.arcade || {}, t = a.tiers || {}; return `<div class="card" style="margin-bottom:12px"><b>🎮 الألعاب (Dabei Arcade)</b>
+          <p class="small muted mt0">مقفولة للطلاب لحد ما تفتحها. أول ما تتفتح بتبقى للفريق بس (حساب المعاينة) لحد ما تختار «لكل الطلاب». الطالب لازم يخلّص مهمة التعلّم اليومية الأول، وبعدها ياخد عدد الجلسات بتاعة باقته في اليوم. غير المشتركين ليهم تجربة واحدة 24 ساعة للفصل الأول.</p>
+          <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arE" ${a.enabled ? "checked" : ""}> الألعاب شغالة</label>
+          <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arAll" ${a.enabled && a.staff_only === false ? "checked" : ""}> لكل الطلاب (مش للفريق بس)</label>
+          <div class="row2"><div><label class="f">مهمة اليوم: عدد الأنشطة قبل اللعب</label><input class="f" type="number" min="1" max="20" id="arM" value="${a.mission_goal || 3}" style="max-width:140px"></div><div><label class="f">مدة التجربة المجانية (ساعات)</label><input class="f" type="number" min="1" max="72" id="arH" value="${(a.demo || {}).hours || 24}" style="max-width:140px"></div></div>
+          <div class="row2"><div><label class="f">جلسات في اليوم – باقات المستويات وتحضير الامتحان</label><input class="f" type="number" min="0" max="20" id="arT1" value="${(t.entry || {}).daily ?? 2}" style="max-width:140px"></div><div><label class="f">جلسات في اليوم – Pro</label><input class="f" type="number" min="0" max="20" id="arT2" value="${(t.middle || {}).daily ?? 2}" style="max-width:140px"></div></div>
+          <label class="f">جلسات في اليوم – Ziel / Komplett</label><input class="f" type="number" min="0" max="20" id="arT3" value="${(t.top || {}).daily ?? 3}" style="max-width:140px">
+          <p class="small muted">جرّبها الأول من «عرض المنصة» ← <a href="/arcade/" target="_blank" rel="noopener">/arcade/</a></p></div>`; })()}
         <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw)); };
       draw();
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
-        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
     },
     async ai() {
       const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;

@@ -107,6 +107,13 @@
   $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${(k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}</div>
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
+  // Dabei Arcade: the link appears only when the server opens it for this account (switched off = nothing shown)
+  fetch("/api/me/arcade", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).then((j) => {
+    if (!j.arcade || !j.arcade.open || $("#arcLink")) return;
+    const a = document.createElement("a"); a.id = "arcLink"; a.href = "/arcade/"; a.className = "arcl";
+    a.innerHTML = `<span aria-hidden="true">🎮</span> ${esc({ ar: "ألعاب بالألماني", en: "Games in German", de: "Spiele auf Deutsch" }[lang])}`;
+    const nt = $("#nav .navtabs"); (nt || $("#nav")).append(a);
+  }).catch(() => {});
   if (C.ai && active) DD.coach();
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
   const plCard = () => {

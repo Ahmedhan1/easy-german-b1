@@ -68,7 +68,7 @@ const DEFAULT_SETTINGS = {
   access: { enforce_end: true, grace_days: 7 },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
@@ -439,7 +439,7 @@ async function api(req, env, ctx, p) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
 
   if (p === "/trial/book-data.js") {
-    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...x } });
+    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", ...x } });
     // The free trial is the A1.1 sample only (app + book A1.1). This old address of the A1.2 free chapter now signs in or
     // registers, starts that trial and opens it in the app; the A1.2 chapter is no longer handed out for free.
     const u = await userSession(env, req);
@@ -1131,6 +1131,7 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  if (p.startsWith("/api/me/arcade")) { const r = await arcadeApi(req, env, p, Mth, u); if (r) return r; }
   // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
   if (p === "/api/me/trial" && Mth === "POST") {
     const r = await startTrial(env, req, u);
@@ -1960,6 +1961,161 @@ async function adminShop(req, env, p, staff) {
   return json({ ok: false }, 404);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// DABEI ARCADE – three story games for subscribers (docs/arcade). Everything that decides access is here, on the
+// server: the feature flag, which games a package opens, the daily learning mission that unlocks play, the daily
+// session allowance (one atomic counter row per student and day), the one-time 24-hour demo, checkpoints and the
+// premium media. Nothing here deletes progress; an ended subscription only stops new sessions.
+const ARCADE_GAMES = ["last60", "lieordie", "germanlife"];
+const ARCADE_DEFAULT = {
+  enabled: false, staff_only: true,                       // off for everyone until the team switches it on; then staff only until staff_only = false
+  released: { last60: ["c1"], lieordie: [], germanlife: [] },
+  demo: { game: "last60", chapter: "c1", hours: 24 },
+  tiers: { entry: { games: ["last60"], daily: 2 }, middle: { games: ["last60", "lieordie"], daily: 2 }, top: { games: ARCADE_GAMES, daily: 3 } },
+  plan_tier: { a1: "entry", a2: "entry", b1: "entry", b2: "entry", exam: "entry", pro: "middle", ziel: "top", komplett: "top" },
+  default_tier: "entry", mission_goal: 3,
+};
+let arcadeReady = false;
+async function arcadeTables(env) {
+  if (arcadeReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_runs (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, game TEXT NOT NULL, chapter TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, ver INTEGER DEFAULT 0, state TEXT, idem TEXT NOT NULL)"),
+    env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS arcade_runs_idem ON arcade_runs(user_id, idem)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS arcade_runs_user ON arcade_runs(user_id, game, chapter)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_daily (user_id INTEGER NOT NULL, day TEXT NOT NULL, allowance INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0, plan TEXT, updated TEXT, PRIMARY KEY (user_id, day))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_trial (user_id INTEGER PRIMARY KEY, game TEXT NOT NULL, chapter TEXT NOT NULL, started TEXT NOT NULL, expires TEXT NOT NULL)"),
+  ]);
+  arcadeReady = true;
+}
+async function arcadeSettings(env) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'arcade'").first().catch(() => null);
+  let s = {}; try { s = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  return { ...ARCADE_DEFAULT, ...s, tiers: Object.fromEntries(Object.keys(ARCADE_DEFAULT.tiers).map((k) => [k, { ...ARCADE_DEFAULT.tiers[k], ...((s.tiers || {})[k] || {}) }])), plan_tier: { ...ARCADE_DEFAULT.plan_tier, ...(s.plan_tier || {}) }, released: { ...ARCADE_DEFAULT.released, ...(s.released || {}) }, demo: { ...ARCADE_DEFAULT.demo, ...(s.demo || {}) } };
+}
+// the student's own calendar day (sent by the app), accepted only within a day of the server's date
+function arcadeDay(d) {
+  const t = Date.parse(String(d || "") + "T12:00:00Z"); if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d)) || !t) return today();
+  return Math.abs(t - Date.now()) <= 36 * 36e5 ? String(d) : today();
+}
+// who may play what today. staff = the admin's preview account or a signed-in admin (testing, no mission gate)
+async function arcadeAccess(env, req, u, day) {
+  const S = await arcadeSettings(env); await arcadeTables(env);
+  const staff = (u && u.role === "preview") || !!(await adminSession(env, req).catch(() => null));
+  const open = staff || (S.enabled && !S.staff_only);
+  const A = { open, staff, flag: { enabled: !!S.enabled, staff_only: !!S.staff_only }, day, released: S.released, demo: S.demo, games: [], daily: 0, used: 0, tier: null, mission: null, trial: null, paid: false, reason: "" };
+  if (!open) { A.reason = "closed"; return A; }
+  if (staff) { A.games = ARCADE_GAMES.slice(); A.daily = 99; A.tier = "staff"; A.paid = true; A.mission = { done: true, n: 0, goal: 0 }; }
+  else if (u) {
+    const E = await entitlements(env, req, u);
+    if (E.paid) {
+      const e = await enrollment(env, u.id), tier = S.plan_tier[String((e && e.package) || "").toLowerCase()] || S.default_tier, T = S.tiers[tier] || S.tiers.entry;
+      A.paid = true; A.tier = tier; A.games = (T.games || []).filter((g) => ARCADE_GAMES.includes(g)); A.daily = Math.max(0, int(T.daily, 2));
+      // the daily learning mission: the platform's own daily goal (activities finished today, synced from the app)
+      await learnTable(env.DB);
+      const r = await env.DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
+      let d = {}; try { d = r ? JSON.parse(r.data) : {}; } catch {}
+      const goal = Math.max(1, int(d.goal, S.mission_goal)), n = int((d.days || {})[day], 0);
+      A.mission = { done: n >= goal, n, goal };
+    } else if (E.expired) A.reason = "expired";
+    const t = await env.DB.prepare("SELECT * FROM arcade_trial WHERE user_id = ?1").bind(u.id).first();
+    if (t) A.trial = { game: t.game, chapter: t.chapter, expires: t.expires, active: Date.parse(t.expires) > Date.now() };
+    else if (!A.paid) A.trial = { available: true, game: S.demo.game, chapter: S.demo.chapter, hours: S.demo.hours };
+    const L = await env.DB.prepare("SELECT used FROM arcade_daily WHERE user_id = ?1 AND day = ?2").bind(u.id, day).first();
+    A.used = L ? L.used : 0;
+    if (!A.paid && !(A.trial && A.trial.active)) A.reason = A.reason || (A.trial && A.trial.available ? "trial" : "subscribe");
+  }
+  return A;
+}
+// may this account open this chapter right now? (kind: "paid" | "trial" | "staff")
+function arcadeMay(A, game, chapter) {
+  if (!A.open || !ARCADE_GAMES.includes(game) || !((A.released[game] || []).includes(chapter) || A.staff)) return null;
+  if (A.staff) return "staff";
+  if (A.paid && A.games.includes(game)) return "paid";
+  if (A.trial && A.trial.active && A.trial.game === game && A.trial.chapter === chapter) return "trial";
+  return null;
+}
+const arcadeRun = (r) => r && { id: r.id, game: r.game, chapter: r.chapter, day: r.day, kind: r.kind, status: r.status, created: r.created, updated: r.updated, ver: r.ver, state: (() => { try { return JSON.parse(r.state || "null"); } catch { return null; } })() };
+async function arcadeApi(req, env, p, Mth, u) {
+  const DB = env.DB;
+  if (p === "/api/me/arcade" && Mth === "GET") {
+    const A = await arcadeAccess(env, req, u, arcadeDay(new URL(req.url).searchParams.get("day")));
+    if (!A.open) return json({ ok: true, arcade: { open: false } }, 200, { "Cache-Control": "no-store" });
+    const runs = (await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 ORDER BY updated DESC LIMIT 30").bind(u.id).all()).results || [];
+    return json({ ok: true, arcade: { ...A, left: Math.max(0, A.daily - A.used), runs: runs.map(arcadeRun) } }, 200, { "Cache-Control": "no-store" });
+  }
+  if (p === "/api/me/arcade/trial" && Mth === "POST") {
+    if (await limited(env, "arct:" + u.id, 10, 3600)) return json({ ok: false, error: "rate" }, 429);
+    const A = await arcadeAccess(env, req, u, today());
+    if (!A.open) return json({ ok: false, error: "closed" }, 403);
+    if (A.paid) return json({ ok: false, error: "paid" }, 409);
+    const S = await arcadeSettings(env), hrs = Math.min(72, Math.max(1, int(S.demo.hours, 24))), st = new Date(), ex = new Date(st.getTime() + hrs * 36e5);
+    // once per account, ever: the row is never deleted, so refreshing, another device or a cleared browser change nothing
+    const r = await DB.prepare("INSERT OR IGNORE INTO arcade_trial (user_id, game, chapter, started, expires) VALUES (?1,?2,?3,?4,?5)").bind(u.id, S.demo.game, S.demo.chapter, st.toISOString(), ex.toISOString()).run();
+    if (!r.meta.changes) return json({ ok: false, error: "used" }, 409);
+    return json({ ok: true, trial: { game: S.demo.game, chapter: S.demo.chapter, expires: ex.toISOString(), active: true } });
+  }
+  if (p === "/api/me/arcade/start" && Mth === "POST") {
+    if (await limited(env, "arcs:" + u.id, 30, 600)) return json({ ok: false, error: "rate" }, 429);
+    const b = await body(req, 1000), game = str(b.game, 20), chapter = str(b.chapter, 20), idem = str(b.idem, 64).replace(/[^\w-]/g, "");
+    if (!idem || idem.length < 8) return json({ ok: false, error: "idem" }, 400);
+    const day = arcadeDay(b.day), A = await arcadeAccess(env, req, u, day), kind = arcadeMay(A, game, chapter);
+    if (!kind) return json({ ok: false, error: A.open ? (A.reason || "locked") : "closed" }, 403);
+    const same = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first();
+    if (same) return json({ ok: true, run: arcadeRun(same), resumed: true });
+    // an unfinished run of this chapter is continued, never charged again
+    const open = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND game = ?2 AND chapter = ?3 AND status IN ('active','paused') ORDER BY updated DESC LIMIT 1").bind(u.id, game, chapter).first();
+    if (open && !b.fresh) return json({ ok: true, run: arcadeRun(open), resumed: true });
+    if (kind === "paid" && !A.mission.done) return json({ ok: false, error: "mission", mission: A.mission }, 403);
+    const id = "r" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), t = now();
+    const ins = await DB.prepare("INSERT OR IGNORE INTO arcade_runs (id, user_id, game, chapter, day, kind, status, created, updated, ver, state, idem) VALUES (?1,?2,?3,?4,?5,?6,'active',?7,?7,0,NULL,?8)").bind(id, u.id, game, chapter, day, kind, t, idem).run();
+    if (!ins.meta.changes) { const r = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first(); return json({ ok: true, run: arcadeRun(r), resumed: true }); }
+    if (kind === "paid") {
+      // one conditional UPDATE: two requests at the same moment can never both take the last session of the day
+      await DB.prepare("INSERT OR IGNORE INTO arcade_daily (user_id, day, allowance, used, plan, updated) VALUES (?1,?2,?3,0,?4,?5)").bind(u.id, day, A.daily, A.tier, t).run();
+      const c = await DB.prepare("UPDATE arcade_daily SET used = used + 1, updated = ?3 WHERE user_id = ?1 AND day = ?2 AND used < allowance RETURNING used").bind(u.id, day, t).first();
+      if (!c) { await DB.prepare("DELETE FROM arcade_runs WHERE id = ?1 AND ver = 0").bind(id).run(); return json({ ok: false, error: "limit", daily: A.daily }, 429); }
+      if (open) await DB.prepare("UPDATE arcade_runs SET status = 'abandoned', updated = ?2 WHERE id = ?1").bind(open.id, t).run();
+    }
+    return json({ ok: true, run: arcadeRun(await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1").bind(id).first()) });
+  }
+  if (p === "/api/me/arcade/save" && Mth === "POST") {
+    if (await limited(env, "arcv:" + u.id, 120, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 24000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    const r = await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1 AND user_id = ?2").bind(str(b.id, 30), u.id).first();
+    if (!r) return json({ ok: false, error: "run" }, 404);
+    if (r.status === "completed" || r.status === "abandoned") return json({ ok: false, error: "closed", run: arcadeRun(r) }, 409);
+    const ver = int(b.ver, 0), st = JSON.stringify(b.state ?? null); if (st.length > 16000) return json({ ok: false, error: "too large" }, 413);
+    const status = ["active", "paused", "completed"].includes(b.status) ? b.status : "active";
+    // a checkpoint only replaces an older one: another device with an older copy gets the newer state back
+    const w = await DB.prepare("UPDATE arcade_runs SET state = ?3, ver = ?4, status = ?5, updated = ?6 WHERE id = ?1 AND user_id = ?2 AND ver < ?4").bind(r.id, u.id, st, ver, status, now()).run();
+    if (!w.meta.changes) return json({ ok: false, error: "stale", run: arcadeRun(await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1").bind(r.id).first()) }, 409);
+    return json({ ok: true, ver });
+  }
+  return null;
+}
+// premium media: /arcade/media/<game>/<chapter>/… only for an account that may open that chapter (cookie session)
+async function arcadeMedia(req, env, p) {
+  const m = p.match(/^\/arcade\/media\/([a-z0-9]+)\/([a-z0-9]+)\/[\w.-]+$/); if (!m) return new Response("not found", { status: 404 });
+  const u = await userSession(env, req).catch(() => null);
+  const A = u ? await arcadeAccess(env, req, u, today()) : (await adminSession(env, req).catch(() => null)) ? await arcadeAccess(env, req, null, today()) : null;
+  if (!A || !arcadeMay(A, m[1], m[2])) return new Response(JSON.stringify({ ok: false, error: "locked" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+  // the files live in the private bucket (arcade/<game>/<chapter>/<file>), never in the public site files
+  const key = "arcade/" + p.slice("/arcade/media/".length), ext = key.split(".").pop();
+  const type = { mp3: "audio/mpeg", webp: "image/webp", json: "application/json; charset=utf-8", png: "image/png" }[ext] || "application/octet-stream";
+  const H = { "Content-Type": type, "Cache-Control": ext === "json" ? "private, no-store" : "private, max-age=86400", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" };
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || "");
+  if (rg && (rg[1] || rg[2])) {
+    // audio on Safari/iOS is only played from partial responses
+    const head = await env.UPLOADS.head(key); if (!head) return new Response("not found", { status: 404 });
+    const size = head.size; let a = rg[1] ? +rg[1] : Math.max(0, size - +rg[2]), b = rg[1] && rg[2] ? Math.min(+rg[2], size - 1) : size - 1;
+    if (a >= size || a > b) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+    const o = await env.UPLOADS.get(key, { range: { offset: a, length: b - a + 1 } }); if (!o) return new Response("not found", { status: 404 });
+    return new Response(o.body, { status: 206, headers: { ...H, "Content-Range": `bytes ${a}-${b}/${size}`, "Content-Length": String(b - a + 1) } });
+  }
+  const o = await env.UPLOADS.get(key); if (!o) return new Response("not found", { status: 404 });
+  return new Response(o.body, { headers: { ...H, "Content-Length": String(o.size) } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
@@ -1975,6 +2131,7 @@ export default {
       const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
       return new Response(r.body, { status: r.status, headers: h });
     }
+    if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));

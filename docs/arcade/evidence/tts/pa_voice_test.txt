@@ -1,0 +1,11 @@
+# Loudspeaker (PA) voice test – Whisper small, share of script words heard
+# lines: pa_depart:a, pa_depart:b, pa_call:b, pa_glitch:a (the glitch line is fragmentary on purpose)
+thorsten pa (heavy reverb+echo)   [1.0, 0.89, 0.89, 0.2]  mean 0.74
+thorsten pa_mid                   [0.94, 0.89, 0.89, 0.8] mean 0.88
+thorsten pa_light                 [0.94, 0.94, 0.94, 0.8] mean 0.91
+mls0 pa_light                     [0.89, 0.12, 0.39, 0.0] mean 0.35
+mls12 pa_light                    [0.67, 0.31, 0.33, 0.0] mean 0.33
+mls5 pa_light                     [0.89, 0.38, 0.28, 0.0] mean 0.39
+mls9 pa_light                     [0.67, 0.25, 0.28, 0.0] mean 0.30
+thorsten pa_low (pitch -180 cents, tempo 0.96, light PA) [1.0, 0.94, 0.94, 0.8] mean 0.92  <- chosen
+F0 median: pa_low 118 Hz, pa_light 134 Hz, Emil (phone) 122 Hz – the PA is band 250-6000 Hz with room, the phone 320-3300 Hz with distortion

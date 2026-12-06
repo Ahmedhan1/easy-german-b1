@@ -1,0 +1,40 @@
+# Tool versions (real command output) – 2026-12-06T12:58:01Z
+$ blender --version
+Blender 4.0.2
+$ xvfb-run -a krita --version   (Krita needs a display; Xvfb gives it one)
+krita 5.2.2
+$ xvfb-run -a krita in.png --export --export-filename out.jpg
+-> out.jpg 9409 bytes (headless export works)
+$ sox --version
+sox:      SoX v14.4.2
+$ ffmpeg -version
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+$ convert -version
+Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+$ k6 version
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+$ trivy --version
+Version: 0.77.0
+Vulnerability DB:
+$ docker --version
+Docker version 29.9.3, build 5457199
+$ /opt/tts/bin/piper --version
+piper 1.9.0
+$ /opt/tts/bin/python -c 'import faster_whisper,ctranslate2;print("faster-whisper",faster_whisper.__version__,"ctranslate2",ctranslate2.__version__)'
+faster-whisper 1.2.1 ctranslate2 4.9.1
+$ /opt/comfyvenv/bin/python -c 'import torch;print("torch",torch.__version__,"cuda",torch.cuda.is_available())'
+torch 2.15.0+cpu cuda False
+$ grep version /opt/ComfyUI/comfyui_version.py
+ComfyUI "0.47.0"
+$ /opt/qa/node_modules/.bin/lighthouse --version
+13.7.0
+$ node -e 'console.log("axe-core",require("/opt/qa/node_modules/axe-core/package.json").version)'
+axe-core 4.14.1
+$ node -e 'console.log("playwright",require("playwright/package.json").version)'
+playwright 1.63.0
+$ node --version
+v22.23.5
+$ docker image ls zaproxy
+ghcr.io/zaproxy/zaproxy:stable d0fa70b1d435 6 days ago
