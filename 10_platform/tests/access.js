@@ -51,7 +51,8 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   const c = await b.newContext({ viewport: { width: 1366, height: 800 } }); await c.addCookies(cookies); const p = await c.newPage(); p.on('pageerror', (e) => errs.push('enrolled: ' + e.message));
   await p.goto(L + '/app/#read'); await p.waitForTimeout(2000);
   ok('after enrolment: no locked sections', (await p.$$('#nav button.lk')).length === 0 && !(await p.$('.lockc')));
-  ok('after enrolment: content files open', (await p.evaluate(() => fetch('/learn/reading.json').then((r) => r.status))) === 200);
+  // enrolled in A1: the A1 files open, other levels and the whole files (staff only) stay closed (see tests/entitlements.js)
+  ok('after enrolment: A1 content open, A2 and the whole files closed', JSON.stringify(await p.evaluate(() => Promise.all(['/learn/lv/A1/reading.json', '/learn/lv/A2/reading.json', '/learn/reading.json'].map((u) => fetch(u).then((r) => r.status))))) === '[200,403,403]');
   ok('after enrolment: books & prices still in the menu', !!(await p.$('#nav button[data-v=shop]')));
   ok('no JS errors', !errs.length, errs.join(' | ')); await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

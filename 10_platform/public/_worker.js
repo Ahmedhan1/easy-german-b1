@@ -114,10 +114,21 @@ async function getSettings(env) {
   if (/llama-3\.3|^gemini-2\.5-flash$/.test(String(s.ai.groq_model) + "|" + String(s.ai.gemini_model))) { s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model; s.ai.gemini_model = DEFAULT_SETTINGS.ai.gemini_model; }
   return s;
 }
+// what each package gives (the entitlement behind the price): levels (or a list the student picks one level from),
+// months of access, speaking sessions, a personal trainer. «manual» = the team sets the levels when approving (club, 1:1).
+const PKG_ENT = {
+  a1: { levels: ["A1"], months: 2, sessions: 0 }, a2: { levels: ["A2"], months: 3, sessions: 0 }, b1: { levels: ["B1"], months: 3, sessions: 0 }, b2: { levels: ["B2"], months: 3, sessions: 0 },
+  pro: { pick: ["A1", "A2", "B1", "B2"], months: 3, sessions: 12, trainer: 1 }, ziel: { levels: ["A1", "A2", "B1"], months: 9, sessions: 36, trainer: 1 },
+  komplett: { levels: ["A1", "A2", "B1", "B2"], months: 12, sessions: 48, trainer: 1 }, exam: { pick: ["B1", "B2"], months: 2, sessions: 4, trainer: 1 },
+  club: { manual: 1, months: 1, sessions: 4 }, private: { manual: 1, months: 3, sessions: 10, trainer: 1 },
+};
+const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, sessions: 0 }, o = pk.ent || {};
+  const lv = (a) => (Array.isArray(a) ? a.filter((l) => LEVELS.includes(l)) : null);
+  return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
 async function getPackages(env, all = false) {
   const r = (await env.DB.prepare(`SELECT * FROM packages2 ${all ? "" : "WHERE active = 1"} ORDER BY sort`).all()).results || [];
-  if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1 }));
-  return r.map((x) => ({ ...JSON.parse(x.data), id: x.id, active: x.active }));
+  if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
+  return r.map((x) => { const d = { ...JSON.parse(x.data), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
 }
 
 // ---------- helpers ----------
@@ -140,6 +151,21 @@ async function learnTable(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
   learnReady = true;
 }
+let adminReady = false;
+async function adminTables(DB) {
+  if (adminReady) return;
+  await DB.prepare("CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, actor TEXT, action TEXT NOT NULL, target TEXT, detail TEXT)").run();
+  try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
+  adminReady = true;
+}
+async function audit(env, staff, action, target, detail) {
+  await adminTables(env.DB);
+  await env.DB.prepare("INSERT INTO audit (created, actor, action, target, detail) VALUES (?1,?2,?3,?4,?5)").bind(now(), staff ? (staff.role === "admin" ? "admin" : staff.role + ":" + staff.uid) : "system", action, String(target || ""), JSON.stringify(detail || {}).slice(0, 4000)).run();
+}
+const maskMail = (e) => String(e || "").replace(/^(.).*?(@.*)$/, "$1***$2");
+const maskPhone = (p) => String(p || "").replace(/^(.*)(\d{3})$/, (m, a, b) => "*".repeat(Math.max(0, a.length)) + b);
+// looks like a test account (shown as a hint in the admin; only the admin's own mark counts for deleting)
+const looksTest = (u) => /@(example\.(com|org|net)|test\.|mailinator)/i.test(u.email || "") || /\b(test|qa|demo|تجرب|تست)\b/i.test([u.name, u.first_name, u.last_name, u.note].join(" "));
 function learnSummary(d) {
   const n = (o) => Object.keys((o && typeof o === "object") ? o : {}).length;
   const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
@@ -373,7 +399,11 @@ const PERMS = {
   packages: "الباقات والأسعار",
   shop: "متجر كتب الـ PDF: مراجعة الطلبات والإيصالات وتفعيلها",
   overview: "نظرة عامة والإحصائيات",
+  export: "تصدير بيانات الطلاب (Excel)",
+  staff_only: "مساعد إدارة، مش ترينر: مش بيظهر في اختيار الترينر للطلاب",
 };
+// ready-made roles for team members (the admin can still tick single permissions)
+const ROLE_PRESETS = { payments: ["shop", "overview"], support: ["all_students", "questions", "slots", "staff_only"], homework: ["all_students", "assign"], content: ["files", "assign", "packages", "staff_only"], progress: ["all_students", "overview", "export", "staff_only"] };
 const DEFAULT_PERMS = ["placements"];
 async function trainerPerms(env) { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'trainer_perms'").first(); try { return r ? JSON.parse(r.value) : {}; } catch { return {}; } }
 async function adminSession(env, req) {
@@ -813,7 +843,7 @@ async function userSession(env, req) {
   const [exp, uid, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `user:${exp}:${uid}`), s) || +exp < Date.now()) return null;
   const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?1").bind(+uid).first();
-  if (!u || u.status === "blocked" || u.role === "trainer" || u.role === "admin") return null;
+  if (!u || u.status === "blocked" || u.status === "archived" || u.role === "trainer" || u.role === "admin") return null;
   // a session started before the last password change is no longer valid (issued = exp - 180 days)
   if (u.pw_changed && +exp - 180 * 864e5 < Date.parse(u.pw_changed) - 2000) return null;
   return u;
@@ -831,10 +861,31 @@ async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] 
 const normPhone = (v) => str(v, 30).replace(/[^\d+]/g, "");
 const normEmail = (v) => str(v, 120).toLowerCase();
 async function addPoints(env, uid, pts, reason) { await env.DB.prepare("INSERT INTO points (user_id, created, pts, reason) SELECT ?1,?2,?3,?4 WHERE EXISTS (SELECT 1 FROM users WHERE id = ?1 AND role = 'student')").bind(uid, now(), pts, reason).run(); }
-async function mayLearn(env, req) {
-  if (await adminSession(env, req).catch(() => null)) return true;
-  const u = await userSession(env, req); if (!u) return false;
-  return u.role === "preview" || (u.status === "active" && !!(await enrollment(env, u.id)));
+// ---------- entitlements: the one place that says who may open which learning content ----------
+// all   : admin/staff session or the admin's preview account – everything
+// paid  : active student with an active enrolment – the levels of that enrolment (+ features of every paid package: job German)
+// trial : signed-in visitor (or placement-test visitor with the trial cookie) inside the free-trial window – only the
+//         A1.1 sample (content/learn/trial.json) and book A1.1 (band 1)
+// The same answer drives the content gate (end of this file), /api/me (the app), the videos list and the books licence.
+const TRIAL_BAND = 1;
+async function trialOf(env, u) {
+  const r = await env.DB.prepare("SELECT id, trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
+  return r ? { id: r.id, exp: Date.parse(r.trial_until) } : null;
+}
+async function entitlements(env, req, u) {
+  if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice() }; u = await userSession(env, req); }
+  if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice() };
+  if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {} return { all: false, paid: true, trial: false, levels: lv, until: e.end || null }; } }
+  const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
+  if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp };
+  return { all: false, paid: false, trial: false, levels: [], used: !!t };
+}
+// may this request read a content bucket (public/learn/lv/<bucket>/…)?
+function mayRead(E, bucket) {
+  if (!E) return false; if (E.all) return true;
+  if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
+  if (bucket === "paid") return E.paid;
+  return E.levels.includes(bucket);
 }
 async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrollments WHERE user_id = ?1 AND status = 'active' ORDER BY id DESC LIMIT 1").bind(uid).first(); }
 async function assignmentsFor(env, level) {
@@ -860,6 +911,24 @@ async function grantBooks(env, u, levels, end, maxDevices = 3) {
   const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices, expires: end || null, active: true, created: now(), devices: [] };
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
+}
+async function grantTrialBook(env, u, exp) {
+  let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
+  const lic = { key, name: String(u.name || "").slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}:trial`, books: [TRIAL_BAND], maxDevices: 2, expires: new Date(exp).toISOString(), active: true, created: now(), devices: [] };
+  await env.LIC.put("lic:" + key, JSON.stringify(lic));
+  return key;
+}
+// enrol a student: ends the running enrolment, opens the levels' books on the same key, activates the account
+async function enrollUser(env, u, b) {
+  const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختار مستوى" };
+  if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." };
+  const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
+  await DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id).run();
+  await DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)).run();
+  let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
+  const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
+  await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
+  return { ok: true, lic_key: lic, levels, end };
 }
 // what must be in place before selling (shown at the top of the admin overview)
 async function readiness(env) {
@@ -1024,18 +1093,32 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
+  if (p === "/api/me/trial" && Mth === "POST") {
+    if (u.role === "preview") return json({ ok: true, ent: await entitlements(env, req, u) });
+    const E0 = await entitlements(env, req, u); if (E0.paid) return json({ ok: true, ent: E0 });
+    const t = await accountTrial(env, req, u);
+    if (!(t.exp > Date.now())) return json({ ok: false, error: msg(req, "trialUsed"), ent: E0 }, 409);
+    if (!u.lic_key && env.LIC) {   // a trial key that opens book A1.1 only; never replaces a key the student already has
+      const key = await grantTrialBook(env, u, t.exp); if (key) await DB.prepare("UPDATE users SET lic_key = ?2 WHERE id = ?1 AND lic_key IS NULL").bind(u.id, key).run();
+    }
+    return json({ ok: true, ent: await entitlements(env, req, u) }, 200, { "Set-Cookie": await trialCookie(env, t.exp, t.id) });
+  }
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
     const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
-    if (!u.lic_key || u.status !== "active" || !env.LIC) return go(base.replace(/\/$/, "") + to);
+    const E = await entitlements(env, req, u);
+    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + to);
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
   if (p === "/api/me/videos" && Mth === "GET") {
-    const { topics } = await videoList(env, req);
-    return json({ ok: true, topics: topics.map(({ def, ...t }) => t) }, 200, { "Cache-Control": "private, max-age=120" });
+    const { topics } = await videoList(env, req), E = await entitlements(env, req, u);
+    const TV = E.trial ? new Set((await env.ASSETS.fetch(new Request(new URL("/learn/lv/trial/videos.json", req.url))).then((r) => r.json()).catch(() => ({ topics: [] }))).topics.map((t) => t.id)) : null;
+    const ok = (t) => E.all || E.levels.includes(t.level) || (TV && TV.has(t.id));
+    return json({ ok: true, topics: topics.filter(ok).map(({ def, ...t }) => t) }, 200, { "Cache-Control": "private, max-age=120" });
   }
   if (p === "/api/me/continue" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, items: [] });
@@ -1090,7 +1173,8 @@ async function studentApi(req, env, p, ctx) {
     let st = 0; for (let i = 0; i < streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
     const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
     const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
-    return json({ ok: true, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    const ent = await entitlements(env, req, u);
+    return json({ ok: true, ent, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "ده وضع معاينة: الاختبار مش بيتسجل ولا بيروح للمراجعة. جرّبه بحساب طالب لو عاوز تشوف النتيجة." }, 400);
@@ -1356,15 +1440,17 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/students") {
     if (Mth === "GET") {
-      await learnTable(DB);
+      await learnTable(DB); await adminTables(DB);
+      const arch = new URL(req.url).searchParams.get("archived") === "1" ? " AND u.status = 'archived'" : " AND u.status <> 'archived'";
       const r = (await DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
         (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
         (SELECT name FROM users t WHERE t.id = u.trainer_id AND t.role = 'trainer' AND t.status = 'active') trainer_name
-        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly} ORDER BY u.id DESC LIMIT 1000`).all()).results;
+        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
-      return json({ students: r.map((x) => { delete x.pass; delete x.google_sub; return x; }), trainers });
+      const P0 = await trainerPerms(env), tr2 = trainers.filter((t) => !(P0[t.id] || []).includes("staff_only"));
+      return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2 });
     }
     if (Mth === "POST") {
       const b = await body(req, 8000), u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
@@ -1372,14 +1458,7 @@ async function staffApi(req, env, p, staff) {
       if (!staff.can(b.action === "trainer" ? "assign_students" : "manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
       if (b.action === "enroll" && !staff.can("assign_students") && String(b.trainer_id || "") !== String(u.trainer_id || "")) return json({ ok: false, error: "تغيير الترينر محتاج صلاحية «توزيع الطلاب»." }, 403);
       if (b.action === "enroll") {
-        const levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return json({ ok: false, error: "اختار مستوى" }, 400);
-        if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." }, 400);
-        const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
-        await DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id).run();
-        await DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)).run();
-        let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
-        await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null, lic).run();
-        return json({ ok: true, lic_key: lic });
+        const r = await enrollUser(env, u, b); return json(r, r.ok ? 200 : 400);
       }
       if (b.action === "status") { const st = ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused"; await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, st).run(); try { await setBooksActive(env, u.lic_key, st === "active"); } catch {} return json({ ok: true }); }
       if (b.action === "trainer") { if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر ده موقوف أو مش موجود" }, 400);
@@ -1387,14 +1466,73 @@ async function staffApi(req, env, p, staff) {
       if (b.action === "level") { const e = await enrollment(env, u.id); if (e && LEVELS.includes(b.level)) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(e.id, b.level).run(); return json({ ok: true }); }
       if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(pw), now()).run(); return json({ ok: true }); }
       if (b.action === "note") { await DB.prepare("UPDATE users SET note = ?2 WHERE id = ?1").bind(u.id, str(b.note, 2000)).run(); return json({ ok: true }); }
+      if (b.action === "test") { await adminTables(DB); await DB.prepare("UPDATE users SET is_test = ?2 WHERE id = ?1").bind(u.id, b.value ? 1 : 0).run(); await audit(env, staff, b.value ? "mark_test" : "unmark_test", "user:" + u.id, { name: u.name }); return json({ ok: true }); }
+      if (b.action === "archive") {
+        if (u.status === "archived") return json({ ok: true });
+        await DB.prepare("UPDATE users SET status = 'archived', note = ?2 WHERE id = ?1").bind(u.id, (`[أرشيف ${now().slice(0, 10)} – كان: ${u.status}] ` + (u.note || "")).slice(0, 2000)).run();
+        try { await setBooksActive(env, u.lic_key, false); } catch {}
+        await audit(env, staff, "archive", "user:" + u.id, { name: u.name, was: u.status }); return json({ ok: true });
+      }
+      if (b.action === "restore") {
+        if (u.status !== "archived") return json({ ok: true });
+        const was = (String(u.note || "").match(/^\[أرشيف [^\]]*كان: (\w+)\]/) || [])[1], st = ["active", "paused", "pending"].includes(was) ? was : "pending";
+        await DB.prepare("UPDATE users SET status = ?2, note = ?3 WHERE id = ?1").bind(u.id, st, String(u.note || "").replace(/^\[أرشيف [^\]]*\] /, "")).run();
+        if (st === "active") { try { await setBooksActive(env, u.lic_key, true); } catch {} }
+        await audit(env, staff, "restore", "user:" + u.id, { name: u.name, to: st }); return json({ ok: true, status: st });
+      }
+      if (b.action === "delete") {
+        // owner only; typed confirmation; never when money or certificates are attached (those stay for the records: archive instead)
+        if (staff.role !== "admin") return json({ ok: false, error: "الحذف النهائي للأدمن (صاحب المنصة) بس. استخدم «أرشفة»." }, 403);
+        await adminTables(DB); await shopTables(DB);
+        const want = String(b.confirm || "").trim(), keys = [u.phone, u.email, u.name].filter(Boolean).map(String);
+        if (!want || !keys.includes(want)) return json({ ok: false, error: "اكتب رقم الموبايل أو الإيميل بتاع الطالب بالظبط عشان تأكد الحذف." }, 400);
+        const q1 = async (sql) => ((await DB.prepare(sql).bind(u.id).first()) || {}).n || 0;
+        const paid = await q1("SELECT COUNT(*) n FROM shop_orders WHERE user_id = ?1 AND status = 'approved'"), certs = await q1("SELECT COUNT(*) n FROM certificates WHERE user_id = ?1");
+        const enr = await q1("SELECT COUNT(*) n FROM enrollments WHERE user_id = ?1 AND status = 'active' AND package NOT IN ('test','qa','demo','')");
+        if (paid || certs || (enr && !u.is_test)) return json({ ok: false, error: `مينفعش يتحذف نهائي: عليه ${paid ? paid + " دفع متأكد" : ""}${paid && certs ? " و" : ""}${certs ? certs + " شهادة" : ""}${!paid && !certs ? "اشتراك شغال" : ""}. السجلات دي لازم تفضل. استخدم «أرشفة» بدل الحذف.` }, 409);
+        const counts = {}; for (const t of ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "leads"]) counts[t] = await q1(`SELECT COUNT(*) n FROM ${t} WHERE user_id = ?1`).catch(() => 0);
+        const receipts = (await DB.prepare("SELECT receipt_key FROM shop_orders WHERE user_id = ?1 AND receipt_key IS NOT NULL").bind(u.id).all()).results.map((r) => r.receipt_key);
+        const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
+        if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
+        del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
+        await DB.batch(del);
+        for (const k of receipts) { try { await env.UPLOADS.delete(k); } catch {} }
+        try { await setBooksActive(env, u.lic_key, false); } catch {}
+        await audit(env, staff, "delete", "user:" + u.id, { name: u.name, phone: maskPhone(u.phone), email: maskMail(u.email), test: !!u.is_test, counts });
+        return json({ ok: true, deleted: counts });
+      }
     }
   }
+  if (p === "/api/admin/students/export" && Mth === "GET") {
+    if (!staff.can("export")) return json({ ok: false, error: "التصدير محتاج صلاحية «تصدير بيانات الطلاب»." }, 403);
+    await learnTable(DB); await adminTables(DB); await shopTables(DB);
+    const sp = new URL(req.url).searchParams, from = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("from") || "") ? sp.get("from") : "0000", to = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("to") || "") ? sp.get("to") + "T99" : "9999";
+    const rows = (await DB.prepare(`SELECT u.id, u.created, u.name, u.first_name, u.last_name, u.email, u.phone, u.country, u.city, u.status, u.last_seen, u.note, u.is_test,
+        e.package, e.levels, e.start, e.end, e.status estatus,
+        (SELECT trial_until FROM leads WHERE (user_id = u.id OR (u.phone IS NOT NULL AND phone = u.phone)) AND trial_until IS NOT NULL ORDER BY id LIMIT 1) trial_until,
+        (SELECT level FROM leads WHERE user_id = u.id AND review = 'released' ORDER BY id DESC LIMIT 1) placement,
+        (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
+        (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) hw, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id AND status = 'reviewed') hw_done,
+        (SELECT COUNT(*) FROM exams WHERE user_id = u.id) exams, (SELECT MAX(score) FROM exams WHERE user_id = u.id) exam_best,
+        (SELECT COUNT(*) FROM book_progress WHERE lic_key = u.lic_key) books_used,
+        (SELECT status || '|' || total || '|' || created FROM shop_orders WHERE user_id = u.id AND status <> 'cancelled' ORDER BY created DESC LIMIT 1) last_order,
+        (SELECT COALESCE(SUM(total),0) FROM shop_orders WHERE user_id = u.id AND status = 'approved') paid_total
+      FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1)
+      WHERE u.role = 'student' AND u.created >= ?1 AND u.created <= ?2 ORDER BY u.created DESC LIMIT 5000`).bind(from, to).all()).results;
+    await audit(env, staff, "export", "students", { n: rows.length, from: sp.get("from") || "", to: sp.get("to") || "" });
+    return json({ ok: true, rows: rows.map((r) => ({ ...r, looks_test: looksTest(r) })) });
+  }
+  if (p === "/api/admin/audit" && Mth === "GET" && isAdmin) {
+    await adminTables(DB);
+    return json({ ok: true, rows: (await DB.prepare("SELECT * FROM audit ORDER BY id DESC LIMIT 300").all()).results });
+  }
   if (p === "/api/admin/trainers" && isAdmin) {
-    if (Mth === "GET") { const P = await trainerPerms(env); return json((await DB.prepare("SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id = users.id AND s.role = 'student') students FROM users WHERE role = 'trainer'").all()).results.map((t) => ({ ...t, perms: P[t.id] || DEFAULT_PERMS, catalog: PERMS }))); }
+    if (Mth === "GET") { const P = await trainerPerms(env); return json((await DB.prepare("SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id = users.id AND s.role = 'student') students FROM users WHERE role = 'trainer'").all()).results.map((t) => ({ ...t, perms: P[t.id] || DEFAULT_PERMS, catalog: PERMS, presets: ROLE_PRESETS }))); }
     const b = await body(req, 4000);
     if (b.perms) {
       const t = await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer'").bind(int(b.perms)).first(); if (!t) return json({ ok: false, error: "الترينر ده مش موجود" }, 404);
-      const P = await trainerPerms(env); P[t.id] = [...new Set((b.list || []).filter((k) => k in PERMS))];
+      const P = await trainerPerms(env), before = P[t.id] || DEFAULT_PERMS; P[t.id] = [...new Set((b.list || []).filter((k) => k in PERMS))];
+      await audit(env, staff, "perms", "staff:" + t.id, { before, after: P[t.id] });
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('trainer_perms', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(P)).run();
       return json({ ok: true, perms: P[t.id] });
     }
@@ -1574,7 +1712,7 @@ function shopCatalog(S, man) {
   return { books, bundles };
 }
 const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
-const SHOP_ST = { awaiting_payment: "مستني الدفع", review: "الإيصال وصل – مستني المراجعة", approved: "اتفعّل ✓", rejected: "اترفض", cancelled: "اتلغى" };
+const SHOP_ST = { awaiting_payment: "مستني الدفع", review: "الإيصال وصل – مستني المراجعة", info: "محتاجين بيانات أو إيصال تاني", approved: "اتفعّل ✓", rejected: "اترفض", cancelled: "اتلغى" };
 function orderText(o, S, L = "ar") {
   const it = JSON.parse(o.items || "[]"), cur = L === "ar" ? "ج.م" : "EGP";
   const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
@@ -1587,7 +1725,7 @@ function orderText(o, S, L = "ar") {
 }
 const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
 const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
-  status: o.status, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: o.status === "rejected" ? o.admin_note || "" : "", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+  status: o.status, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
@@ -1606,6 +1744,27 @@ async function shopApi(req, env, p) {
     const o = (await DB.prepare("SELECT * FROM shop_orders WHERE user_id = ?1 ORDER BY created DESC LIMIT 50").bind(u.id).all()).results;
     const man = await pdfManifest(env), g = (await DB.prepare("SELECT band, created, downloads FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results;
     return json({ ok: true, orders: o.map((x) => pubOrder(x, S, cfg, L)), books: g.map((x) => ({ ...SHOP_BAND[x.band], band: x.band, since: x.created, downloads: x.downloads, ready: !!man[x.band], pages: man[x.band]?.pages || null })).filter((x) => x.code) });
+  }
+  // a subscription package, paid by InstaPay like the books: request → receipt → the team approves → enrolment opens
+  if (p === "/api/shop/package" && Mth === "POST") {
+    if (await limited(env, "so:" + u.id, 12, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 4000), pk = (await getPackages(env)).find((x) => x.id === str(b.id, 40) && !x.coming_soon && x.active !== 0);
+    const E3 = { ar: ["الباقة دي مش متاحة دلوقتي.", "اختار المستوى اللي عايز تبدأه.", "عندك طلب اشتراك بإيصال مستني المراجعة. هنرد عليك قريب.", "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك."],
+      en: ["This package is not available right now.", "Choose the level you want to start.", "You already have a subscription request with a receipt under review. We'll get back to you soon.", "Please enter a valid mobile / WhatsApp number."],
+      de: ["Dieses Paket ist gerade nicht verfügbar.", "Wähle das Niveau, mit dem du starten willst.", "Du hast schon eine Abo-Anfrage mit Beleg in Prüfung. Wir melden uns bald.", "Bitte gib eine gültige Handy-/WhatsApp-Nummer an."] }[L];
+    if (!pk || !(int(pk.price_new) > 0)) return json({ ok: false, error: E3[0] }, 400);
+    const en = pk.ent; let levels = en.levels;
+    if (en.pick) { if (!en.pick.includes(b.level)) return json({ ok: false, error: E3[1], pick: en.pick }, 400); levels = [b.level]; }
+    if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(u.id).first()) return json({ ok: false, error: E3[2] }, 409);
+    const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
+    if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
+    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = (pk.duration || {})[L] || (pk.duration || {}).en || "";
+    const item = { t: "p", id: pk.id, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: int(pk.price_new), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(u.id).run();
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: "EGP", method: b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
+    await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
+      .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
+    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
   }
   if (p === "/api/shop/order" && Mth === "POST") {
     if (S.active === false) return json({ ok: false, error: { ar: "المتجر متوقف مؤقتًا.", en: "The shop is paused.", de: "Der Shop ist pausiert." }[L] }, 403);
@@ -1626,7 +1785,7 @@ async function shopApi(req, env, p) {
     if (phone.length < 8) return json({ ok: false, error: { ar: "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك.", en: "Please enter a valid mobile / WhatsApp number.", de: "Bitte gib eine gültige Handy-/WhatsApp-Nummer an." }[L] }, 400);
     const total = fin.reduce((a, i) => a + i.price, 0), method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
     // one open order at a time: a new checkout replaces the unpaid one
-    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment'").bind(u.id).run();
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment' AND bands <> '[]'").bind(u.id).run();
     const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: "EGP", method, note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
@@ -1635,7 +1794,7 @@ async function shopApi(req, env, p) {
   if (p === "/api/shop/receipt" && Mth === "POST") {
     if (await limited(env, "sr:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1 AND user_id = ?2").bind(str(q.get("id"), 20), u.id).first();
-    if (!o || !["awaiting_payment", "review", "rejected"].includes(o.status)) return json({ ok: false, error: "order" }, 404);
+    if (!o || !["awaiting_payment", "review", "rejected", "info"].includes(o.status)) return json({ ok: false, error: "order" }, 404);
     const type = (req.headers.get("Content-Type") || "").split(";")[0], ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" }[type];
     if (!ext) return json({ ok: false, error: { ar: "ارفع صورة (JPG / PNG) أو PDF.", en: "Upload a picture (JPG / PNG) or a PDF.", de: "Lade ein Bild (JPG / PNG) oder ein PDF hoch." }[L] }, 415);
     const buf = await req.arrayBuffer();
@@ -1700,6 +1859,29 @@ async function adminShop(req, env, p, staff) {
     const b = await body(req, 4000), o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1").bind(str(b.id, 20)).first();
     if (!o) return json({ ok: false, error: "الطلب مش موجود." }, 404);
     const by = staff.role === "admin" ? "admin" : "trainer:" + staff.uid, bands = JSON.parse(o.bands || "[]");
+    const pit = JSON.parse(o.items || "[]").find((i) => i.t === "p");
+    if (b.action === "approve" && pit) {
+      if (o.status === "approved") return json({ ok: true, already: true });
+      if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
+      if (!staff.can("manage_students")) return json({ ok: false, error: "تفعيل الاشتراك محتاج صلاحية «تفعيل وإيقاف الطلاب»." }, 403);
+      const su = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(o.user_id).first(); if (!su) return json({ ok: false, error: "الطالب مش موجود." }, 404);
+      const levels = (Array.isArray(b.levels) && b.levels.length ? b.levels : pit.levels || []).filter((l) => LEVELS.includes(l));
+      if (!levels.length) return json({ ok: false, error: "اختار المستوى اللي هيتفتح للطالب." }, 400);
+      // the same order can never enrol twice: the status flips first, only if it is still open
+      const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
+      if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
+      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(b.trainer_id ? { trainer_id: b.trainer_id } : {}) });
+      if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) اتفعّل – المستويات المفتوحة: ${levels.join(" + ")} لحد ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
+      return json({ ok: true, enrolled: levels, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+    }
+    if (b.action === "info") {
+      if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);
+      const note = str(b.note, 500) || "محتاجين إيصال أوضح أو رقم العملية.";
+      await DB.batch([DB.prepare("UPDATE shop_orders SET status = 'info', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, note),
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/#mine`)]);
+      return json({ ok: true });
+    }
     if (b.action === "approve") {
       if (o.status === "approved") return json({ ok: true, already: true });
       if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
@@ -1709,11 +1891,11 @@ async function adminShop(req, env, p, staff) {
       return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/#mine\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "reject") {
-      if (o.status === "approved") return json({ ok: false, error: "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
+      if (o.status === "approved") return json({ ok: false, error: pit ? "الاشتراك متفعّل. لإيقافه استخدم «الطلاب» ← إيقاف." : "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
       await DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "الإيصال مش واضح أو المبلغ مش مطابق.").run();
       return json({ ok: true });
     }
-    if (b.action === "revoke" && staff.role === "admin") {
+    if (b.action === "revoke" && staff.role === "admin" && !pit) {
       await DB.batch([DB.prepare("DELETE FROM pdf_grants WHERE user_id = ?1 AND order_id = ?2").bind(o.user_id, o.id), DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "اتسحب التفعيل.")]);
       return json({ ok: true });
     }
@@ -1729,8 +1911,12 @@ export default {
     // the learning content (texts, dialogues, exercises, video lists) is for subscribers only: active student with an
     // active enrolment, the admin's preview account, or staff. Pictures and voice.json (only the list of recorded
     // sentences, used by the open placement test) stay public.
-    if ((/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json") {
-      if (!env.SECRET || !(await mayLearn(env, req))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+    // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
+    // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
+    if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
+      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
       return new Response(r.body, { status: r.status, headers: h });
     }

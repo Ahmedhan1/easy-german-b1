@@ -49,9 +49,33 @@ window.DDLearn = (ctx) => {
   const isDue = (w) => (w.s.d || 0) <= Date.now();
   // --- data
   const cache = {};
-  const data = (n) => cache[n] || (cache[n] = fetch("/learn/" + n + ".json").then((r) => r.json()));
-  const myLv = (lv) => (LV.includes(lv) ? lv : LV.includes(String(ctx.level || "").slice(0, 2).toUpperCase()) ? String(ctx.level).slice(0, 2).toUpperCase() : "A1");
-  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${l}</button>`).join("")}</div>`;
+  // what this student may open (server: entitlements() in _worker.js): all = staff/preview, paid = enrolled levels,
+  // trial = the A1.1 sample only. The server refuses every other file; here we only load what is allowed and say why
+  // the rest is locked.
+  const ENT = ctx.ent || { all: false, paid: false, trial: false, levels: [] };
+  const isOpen = (l) => ENT.all || (ENT.levels || []).includes(l);
+  const KX = { ar: { lock: "المستوى ده مش في اشتراكك", lockX: "اشتراكك بيفتح {L}. عشان تفتح المستوى ده اختار باقة فيها.", trial: "إنت في التجربة المجانية", trialX: "مفتوح لك عينة A1.1 كاملة: قواعد، قراءة، استماع، كتابة، كلام، فيديوهات وكتاب A1.1. باقي A1 وكل المستويات التانية بتتفتح بالاشتراك.", none: "اللي هنا بيتفتح في التجربة المجانية أو بعد الاشتراك.", go: "شوف الباقات", start: "ابدأ التجربة المجانية", paidOnly: "ألمانية المهن والأوسبيلدونج جزء من الباقات المدفوعة." },
+    en: { lock: "This level is not in your plan", lockX: "Your plan opens {L}. Choose a package that includes this level to open it.", trial: "You are on the free trial", trialX: "A complete A1.1 sample is open for you: grammar, reading, listening, writing, speaking, videos and book A1.1. The rest of A1 and all other levels open with a subscription.", none: "This opens with the free trial or a subscription.", go: "See packages", start: "Start the free trial", paidOnly: "German for jobs and Ausbildung is part of the paid packages." },
+    de: { lock: "Dieses Niveau ist nicht in deinem Paket", lockX: "Dein Paket öffnet {L}. Wähle ein Paket mit diesem Niveau, um es zu öffnen.", trial: "Du testest gerade kostenlos", trialX: "Für dich ist ein komplettes A1.1-Beispiel offen: Grammatik, Lesen, Hören, Schreiben, Sprechen, Videos und Buch A1.1. Der Rest von A1 und alle anderen Niveaus öffnen sich mit einem Abo.", none: "Das öffnet sich mit dem kostenlosen Test oder einem Abo.", go: "Pakete ansehen", start: "Kostenlos testen", paidOnly: "Deutsch für Beruf und Ausbildung gehört zu den bezahlten Paketen." } }[lang];
+  const lockCard = (x) => `<div class="card lockc" style="border:2px solid var(--gold);background:#FFFBEA;margin-bottom:14px"><h3 class="mt0">🔒 ${x.t}</h3><p class="muted">${x.x}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${x.start ? `<button type="button" class="btn gold sm" data-trialstart>${KX.start}</button>` : ""}<a class="btn ${x.start ? "soft" : "gold"} sm" href="#shop">${KX.go}</a></div></div>`;
+  const trialNote = () => `<div class="card" style="border:1px dashed var(--gold);background:#FFFBEA;margin-bottom:14px"><b>⭐ ${KX.trial}</b><p class="muted small" style="margin:6px 0 0">${KX.trialX}</p><a class="btn gold sm" style="margin-top:8px" href="#shop">${KX.go}</a></div>`;
+  const levelGate = (lv) => (isOpen(lv) ? "" : ENT.trial && lv === "A1" ? trialNote() : lockCard(ENT.paid ? { t: KX.lock, x: KX.lockX.replace("{L}", (ENT.levels || []).join(", ")) } : ENT.trial ? { t: KX.lock, x: KX.trialX } : { t: KX.lock, x: KX.none, start: true }));
+  const fetchJ = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error("locked " + r.status))));
+  const mergeJ = (parts) => { const o = {};
+    for (const d of parts) for (const [k, v] of Object.entries(d || {})) {
+      if (Array.isArray(v)) { const a = Array.isArray(o[k]) ? o[k] : (o[k] = []), seen = new Set(a.map((x) => x && x.id)); for (const x of v) if (!(x && x.id && seen.has(x.id))) a.push(x); }
+      else if (v && typeof v === "object" && o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) { for (const [kk, vv] of Object.entries(v)) o[k][kk] = Array.isArray(vv) && Array.isArray(o[k][kk]) ? mergeJ([{ x: o[k][kk] }, { x: vv }]).x : vv; }
+      else if (!(k in o)) o[k] = v;
+    } return o; };
+  const data = (n) => cache[n] || (cache[n] = ENT.all ? fetchJ("/learn/" + n + ".json")
+    : n === "beruf" ? fetchJ("/learn/lv/paid/beruf.json")
+    : Promise.all(["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])].map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({})))).then(mergeJ));
+  const myLv = (lv) => { const c = String(ctx.level || "").slice(0, 2).toUpperCase(), first = LV.find(isOpen) || "A1";
+    return LV.includes(lv) ? lv : isOpen(c) ? c : first; };
+  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${isOpen(l) || (ENT.trial && l === "A1") ? "" : "🔒 "}${l}</button>`).join("")}</div>` + levelGate(lv);
+  document.addEventListener("click", async (e) => { const b = e.target.closest && e.target.closest("[data-trialstart]"); if (!b) return; b.disabled = true;
+    const r = await fetch("/api/me/trial", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then((x) => x.json()).catch(() => ({}));
+    if (r.ok) location.reload(); else { b.disabled = false; alert(r.error || "…"); } });
   const shuffle = (a, seed) => { const r = a.map((x, i) => [x, i]); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100000, 7);
   const speak = (t, rate = 0.9, o) => { if (window.DSpeak) DSpeak.speak(Array.isArray(t) ? t : [["N", t]], rate, o); };
@@ -510,7 +534,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.9); if (e.target.closest("[data-saveall]")) $("#saR").textContent = L.savedAll(saveAll(d.words)); };
     },
     async beruf(f, sub) {
-      css(); await ready; const B = await data("beruf"), PB = P.beruf || {};
+      css(); await ready;
+      if (!ENT.all && !ENT.paid) { V.innerHTML = top(L.beruf || "Beruf") + lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }); return; }
+      const B = await data("beruf"), PB = P.beruf || {};
       const nm = (x) => lang === "de" ? x.de : x.t[lang] || x.t.en, mean = (w) => lang === "ar" ? w[1] : w[2];
       const back = (g) => `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(g))}'>${icon("arrow-left")} ${L.back}</button>`;
       const doneOf = (F) => [...F.units, ...F.tasks, { id: F.id + ":w" }].filter((u) => PB[u.id]).length, allOf = (F) => F.units.length + F.tasks.length + 1;

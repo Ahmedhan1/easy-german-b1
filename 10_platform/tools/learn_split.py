@@ -1,0 +1,73 @@
+"""Split the learning content into one file per access level, so the server can hand each student only what they paid for.
+
+public/learn/<name>.json + public/app/videos.json  ->  public/learn/lv/<bucket>/<name>.json
+  common/  level-free parts (how-to texts, the reading dictionary, series list)  – anyone with access (trial or paid)
+  A1/ A2/ B1/ B2/  the items of that level                                         – students enrolled in that level
+  trial/   the A1.1 sample listed in content/learn/trial.json                       – free trial (and everyone paid)
+  paid/    beruf.json (job German), a feature of every paid package                 – any paid enrolment
+The worker (_worker.js, gate at the end) checks the bucket against the student's entitlements; the app merges the files
+it may read (learn.js, data()). Run after tools/learn_build.py or any change of the content:  python3 tools/learn_split.py
+"""
+import json, os, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUB = os.path.join(ROOT, "public")
+OUT = os.path.join(PUB, "learn", "lv")
+LEVELS = ["A1", "A2", "B1", "B2"]
+NAMES = ["grammar", "reading", "listening", "writing", "speaking", "fun", "exams"]
+TRIAL = json.load(open(os.path.join(ROOT, "content", "learn", "trial.json"), encoding="utf-8"))
+
+
+def lv_of(x):
+    v = str(x.get("lv") or x.get("level") or "")
+    return v[:2] if v[:2] in LEVELS else None
+
+
+def split(name, d):
+    out = {b: {} for b in ["common", "trial"] + LEVELS}
+    want = TRIAL.get(name, {})
+    for k, v in d.items():
+        if isinstance(v, list) and v and all(isinstance(x, dict) and lv_of(x) for x in v):
+            for L in LEVELS:
+                out[L][k] = [x for x in v if lv_of(x) == L]
+            ids = want.get(k, [])
+            out["trial"][k] = [x for x in v if x.get("id") in ids]
+            missing = set(ids) - {x.get("id") for x in out["trial"][k]}
+            assert not missing, f"trial.json: {name}.{k} has unknown ids {missing}"
+        elif isinstance(v, dict) and v and set(v) <= set(LEVELS):
+            for L in LEVELS:
+                if L in v: out[L][k] = {L: v[L]}
+            if "A1" in v:
+                a1 = v["A1"]
+                if isinstance(a1, list) and k in want:
+                    out["trial"][k] = {"A1": [x for x in a1 if x.get("id") in want[k]]}
+                elif not isinstance(a1, list):
+                    out["trial"][k] = {"A1": a1}
+        else:
+            out["common"][k] = v
+    return out
+
+
+def main():
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    sizes = {}
+    def write(bucket, name, obj):
+        os.makedirs(os.path.join(OUT, bucket), exist_ok=True)
+        p = os.path.join(OUT, bucket, name + ".json")
+        s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        open(p, "w", encoding="utf-8").write(s); sizes[f"{bucket}/{name}"] = len(s.encode())
+    for n in NAMES:
+        d = json.load(open(os.path.join(PUB, "learn", n + ".json"), encoding="utf-8"))
+        for b, obj in split(n, d).items():
+            write(b, n, obj)
+    v = json.load(open(os.path.join(PUB, "app", "videos.json"), encoding="utf-8"))
+    for b, obj in split("videos", {"topics": v["topics"]}).items():
+        if b != "common": write(b, "videos", obj)
+    write("common", "videos", {"v": v.get("v")})
+    write("paid", "beruf", json.load(open(os.path.join(PUB, "learn", "beruf.json"), encoding="utf-8")))
+    t = sum(1 for k in sizes if k.startswith("trial/"))
+    print(f"learn_split: {len(sizes)} files ({t} trial) in public/learn/lv, largest {max(sizes.values()) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

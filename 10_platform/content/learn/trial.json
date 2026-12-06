@@ -1,0 +1,12 @@
+{
+  "_": "The free trial = this A1.1 sample and book A1.1 (band 1), nothing else. Ids from public/learn/*.json and public/app/videos.json. Run python3 tools/learn_split.py after a change.",
+  "band": 1,
+  "grammar": {"topics": ["a1-praesens", "a1-sein-haben", "a1-satzbau", "a1-artikel"]},
+  "reading": {"texts": ["a1-kairo", "a1-familie", "a1-markt"]},
+  "listening": {"items": ["h-a1-cafe", "h-a1-kurs", "l-a1-kennenlernen", "l-a1-supermarkt"]},
+  "writing": {"tasks": ["a1-w1", "a1-w2"]},
+  "speaking": {"units": ["s-a1-vorstellen", "s-a1-fragen"]},
+  "fun": {"items": ["nico-a1-1", "nico-a1-2"], "playlists": ["pl-a1-1"]},
+  "exams": {"tests": ["a1-t1"]},
+  "videos": {"topics": ["a1-praesens", "a1-sein-haben", "a1-satzbau", "a1-artikel"]}
+}
