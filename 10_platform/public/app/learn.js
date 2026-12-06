@@ -434,7 +434,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const c = e.target.closest("[data-red]"); if (!c) return; const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + (s && !/\s$/.test(ta.value.slice(0, s)) ? " " : "") + c.dataset.red + " " + ta.value.slice(s); wc(); ta.focus(); };
     },
     async prep(lv, testId) {
-      css(); lv = myLv(lv); const E = await data("exams"), X = E.levels[lv];
+      css(); lv = myLv(lv); const E = await data("exams"), X = (E.levels || {})[lv];
+      // a level outside the plan: only the level bar with its lock card (the exam data of that level is not sent)
+      if (!X) { V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep"); V.onclick = (e) => onLv(e); return; }
       if (testId === "mock") return mockExam(lv);
       if (testId) {
         const t = (E.tests[lv] || []).find((x) => x.id === testId); if (!t) return views.prep(lv);
