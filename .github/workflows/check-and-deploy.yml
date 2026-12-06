@@ -81,7 +81,7 @@ jobs:
             npx --yes wrangler@4 r2 object put "dabei-uploads/pdf/$(basename "$f")" --file "$f" --content-type application/pdf --remote
           done
           npx --yes wrangler@4 r2 object put dabei-uploads/pdf/manifest.json --file "$RUNNER_TEMP/pdf/manifest.json" --content-type application/json --remote
-          echo "### PDF edition" >> "$GITHUB_STEP_SUMMARY"; python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print('\n'.join(f\"- band {b['band']} {b['code']}: {b['pages']} pages, {b['bytes']/1e6:.1f} MB\" for b in m['bands'])); print('failed:', m['failed'])" "$RUNNER_TEMP/pdf/manifest.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "### PDF edition" >> "$GITHUB_STEP_SUMMARY"; python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print('\n'.join(f\"- band {b['band']} {b['code']}: {b['pages']} pages, {b['bytes']/1e6:.1f} MB, pictures {b['pictures']['referenced']-b['pictures']['missing']}/{b['pictures']['referenced']} on {b['pictures']['pages_with_pictures']} pages\" + (' – WITHHELD (missing pictures, not uploaded)' if b.get('withheld') else '') for b in m['bands'])); print('failed or withheld:', m['failed'])" "$RUNNER_TEMP/pdf/manifest.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Clean up
         if: always()
         run: rm -rf "$RUNNER_TEMP/bk" "$RUNNER_TEMP/pdf" 05_digital/scale/dist

@@ -42,6 +42,11 @@ def assets(tmp, img, chapters):
     vf = A / "video_frames"; vf.mkdir(); fdb = {}
     if (img / "video_frames").is_dir():
         for f in (img / "video_frames").iterdir(): (vf / f.name).symlink_to(f)
+        # the «at a glance» banner asks for the caption-free copy of a frame (…_clean.jpg), which the books site does
+        # not keep: the frame itself is used instead (same picture)
+        for f in list(vf.iterdir()):
+            c = vf / (f.stem + "_clean.jpg")
+            if f.suffix == ".jpg" and not f.stem.endswith("_clean") and not c.exists(): c.symlink_to(f.resolve())
     for ch in chapters:
         for fr in ch.get("frames") or []:
             m = re.search(r"_(\d+)\.jpg$", fr["file"])
@@ -95,12 +100,45 @@ def render(d, n, A):
     return page
 
 
+def check_images(page):
+    """Every picture the page refers to must exist, or the PDF silently loses it. Returns (page without the broken
+    <img> tags, number of picture references, missing book pictures). The print template's own decoration that this
+    edition does not ship (original_illustrations/…) is dropped without counting as a loss."""
+    from urllib.parse import unquote, urlparse
+    refs, missing = 0, []
+    def fix(m):
+        nonlocal refs
+        src = m.group(1)
+        if not src.startswith("file:"): return m.group(0)
+        f = Path(unquote(urlparse(src).path))
+        if "/original_illustrations/" in str(f): return "" if not f.exists() else m.group(0)
+        refs += 1
+        if f.exists(): return m.group(0)
+        missing.append(str(f).split("/A/", 1)[-1]); return ""
+    page = re.sub(r'<img\b[^>]*?\bsrc="([^"]+)"[^>]*>', fix, page)
+    return page, refs, missing
+
+
+def pdf_pictures(path):
+    """pictures per page of the finished PDF (page-by-page check that the illustrations made it into the file)"""
+    import pikepdf
+    per = []
+    with pikepdf.open(path) as pdf:
+        for pg in pdf.pages:
+            xo = (pg.obj.get("/Resources") or {}).get("/XObject") or {}
+            per.append(sum(1 for k in xo.keys() if xo[k].get("/Subtype") == "/Image" or (xo[k].get("/Subtype") == "/Form")))
+    return per
+
+
 def build(n, data_dir, dist, out):
     import weasyprint, pikepdf
     d = load(data_dir, n)
     with tempfile.TemporaryDirectory() as tmp:
-        A = assets(tmp, Path(dist) / f"band{n}" / "img", d["chapters"])
-        h = Path(tmp) / "book.html"; h.write_text(render(d, n, A), encoding="utf-8")
+        # absolute: the asset folder links to these files from a temporary folder (a relative path made every link
+        # dangle, and the PDFs lost all book pictures – stills, photos, video frames – keeping only icons and QR codes)
+        A = assets(tmp, (Path(dist) / f"band{n}" / "img").resolve(), d["chapters"])
+        page, refs, missing = check_images(render(d, n, A))
+        h = Path(tmp) / "book.html"; h.write_text(page, encoding="utf-8")
         doc = weasyprint.HTML(filename=str(h)).render()
         raw = Path(tmp) / "raw.pdf"
         doc.write_pdf(str(raw), optimize_images=True, jpeg_quality=78, dpi=150)
@@ -109,9 +147,11 @@ def build(n, data_dir, dist, out):
             pdf.docinfo["/Title"] = f"{d.get('series', '')} {d['book']['code']} – {d['book'].get('subtitle', '')}"
             pdf.docinfo["/Author"] = "dabei Deutsch"
             pdf.save(f, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True, recompress_flate=True)
-    data = f.read_bytes()
+    data = f.read_bytes(); per = pdf_pictures(f)
     return {"band": n, "code": d["book"]["code"], "pages": len(doc.pages), "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(), "chapters": len(d["chapters"])}
+            "sha256": hashlib.sha256(data).hexdigest(), "chapters": len(d["chapters"]),
+            "pictures": {"referenced": refs, "missing": len(missing), "missing_list": missing[:20],
+                         "pages_with_pictures": sum(1 for x in per if x), "per_page": per}}
 
 
 def main():
@@ -125,8 +165,12 @@ def main():
         futs = {n: ex.submit(build, n, a.data, a.img, a.out) for n in (a.bands or BANDS)}
         for n, f in futs.items():
             try:
-                m = f.result(); man.append(m)
-                print(f"band {n}: {m['pages']} pages, {m['bytes'] / 1e6:.1f} MB", flush=True)
+                m = f.result(); P = m["pictures"]
+                print(f"band {n}: {m['pages']} pages, {m['bytes'] / 1e6:.1f} MB, pictures {P['referenced'] - P['missing']}/{P['referenced']} on {P['pages_with_pictures']} pages", flush=True)
+                if P["missing"]:   # a PDF that lost book pictures is not sold: it is not uploaded, the band is reported
+                    os.remove(os.path.join(a.out, f"band{n}.pdf")); bad.append(n); m["withheld"] = "missing pictures"
+                    print(f"band {n}: WITHHELD – {P['missing']} pictures missing, e.g. {P['missing_list'][:5]}", flush=True)
+                man.append(m)
             except Exception as e:  # one band failing must not stop the others; the manifest says which are missing
                 bad.append(n); print(f"band {n}: FAILED {e!r}", flush=True)
     json.dump({"built": datetime.datetime.now(datetime.timezone.utc).isoformat(), "bands": man, "failed": bad},
