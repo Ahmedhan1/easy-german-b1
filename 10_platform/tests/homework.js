@@ -8,7 +8,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirn
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
-  sql("DELETE FROM hits");
+  sql("DELETE FROM hits"); sql("UPDATE submissions SET status = 'reviewed' WHERE status = 'submitted'");   // local test data only: the queue lists the 200 oldest
   const b = await chromium.launch(), errs = [];
   try {
     const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
@@ -28,6 +28,13 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const w1 = plan.find((a) => a.week === 1 && a.skill === 'schreiben'), l1 = plan.find((a) => a.week === 1 && a.skill === 'lesen');
     ok('model answer hidden before handing in', w1.has_model && w1.model === null);
     ok('deadline: week 1 = start + 7 days', Math.abs(Date.parse(w1.due) - Date.now() - 7 * 864e5) < 864e5);
+    // dashboard: this week + first-week guide
+    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#weekCard', { timeout: 20000 });
+    const wc = await p.textContent('#weekCard');
+    ok('dashboard: «This week · Week 1 of 8», the week\'s homework with deadlines and the next step', /Week 1 of 8/.test(wc) && (await p.$$('#weekCard li')).length >= 4 && /Next step/.test(wc) && /Due/.test(wc), wc.slice(0, 120));
+    ok('dashboard: first-week guide', !!(await p.$('#onbCard')));
+    await p.click('#onbOk'); await p.reload(); await p.waitForSelector('#weekCard'); ok('guide stays closed after a reload', !(await p.$('#onbCard')));
+    ok('dashboard on the phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     // the page
     await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector('#wk1', { timeout: 20000 });
     ok('page: weeks with «This week» open and a progress bar', await p.$eval('#wk1', (d) => d.open && /This week/.test(d.querySelector('summary').innerText)) && !(await p.$eval('#wk5', (d) => d.open)));
@@ -74,6 +81,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     sql(`UPDATE enrollments SET start = '${new Date(Date.now() - 30 * 864e5).toISOString()}' WHERE user_id = ${uid}`);
     r = await me();
     ok('after 30 days: week 5, weeks 1–4 open work is late', r.week === 5 && r.items.filter((a) => a.week <= 4 && a.status === 'late').length >= 6 && r.items.find((a) => a.id === w1.id).status === 'reviewed', `week ${r.week}`);
+    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#weekCard');
+    ok('dashboard after 30 days: week 5 of 8 and the late warning', /Week 5 of 8/.test(await p.textContent('#weekCard')) && /late/.test(await p.textContent('#weekCard')));
     q = await adm('queue'); const od = q.overdue.find((o) => o.id === uid);
     ok('trainer overdue list: required work only', od && od.overdue.length > 0 && od.overdue.every((t) => /^(Schreiben|Sprechen)|Ich stelle|Mein Tag|Einkaufen/.test(t)), od && od.overdue.slice(0, 3).join(' | '));
     // editor: partial edit keeps week/model; a new item with week and skill

@@ -135,6 +135,34 @@
   const gdata = async () => GDATA || (GDATA = await fetch("/app/germany.json").then((r) => r.json()));
   const tx = (o) => (o ? o[lang] || o.en || "" : "");
   const txs = (o) => (o ? o[lang === "de" ? "en" : lang] || o.en || [] : []);
+  // «this week» on the dashboard: course, week N of M, this week's homework as a checklist with deadlines, the next step;
+  // in the first week also a short «how it works» guide (can be closed). Data: /api/me/assignments (the weekly plan).
+  const WX = {
+    ar: { t: "الأسبوع ده", of: (w, n) => `الأسبوع ${w} من ${n}`, course: "كورسك", ends: "اشتراكك لحد", todo: "واجبات الأسبوع", next: "الخطوة الجاية", all: "كل الواجبات", none: "خلّصت واجبات الأسبوع ✓ كمّل في مسار التعلّم أو اعمل امتحان تجريبي.", late: (n) => `عندك ${n} واجب متأخر`, due: "آخر ميعاد", mock: "امتحان تجريبي", mockGo: "اعمله", onT: "إزاي تذاكر معانا", onX: ["كل يوم: افتح «النهارده» وخلّص الدرس اللي عليه الدور (15–30 دقيقة).", "كل أسبوع: سلّم واجبات الأسبوع – القراءة والاستماع تمرين، والكتابة والكلام الترينر بيصححهم.", "احجز سيشن الكلام مع الترينر من «سيشنز الكلام».", "قبل آخر المستوى: اعمل الامتحان التجريبي، وبعدها امتحان المستوى والشهادة."], ok: "فهمت" },
+    en: { t: "This week", of: (w, n) => `Week ${w} of ${n}`, course: "Your course", ends: "Subscription until", todo: "This week's homework", next: "Next step", all: "All homework", none: "This week's homework is done ✓ Go on with the learning path or try a mock exam.", late: (n) => `${n} homework late`, due: "Due", mock: "Mock exam", mockGo: "Start", onT: "How learning works here", onX: ["Every day: open «Today» and finish the next lesson (15–30 min).", "Every week: hand in the week's homework – reading and listening are practice, writing and speaking are marked by your trainer.", "Book your speaking session with your trainer under «Speaking sessions».", "Before the end of the level: take the mock exam, then the level exam and your certificate."], ok: "Got it" },
+    de: { t: "Diese Woche", of: (w, n) => `Woche ${w} von ${n}`, course: "Dein Kurs", ends: "Abo bis", todo: "Hausaufgaben der Woche", next: "Nächster Schritt", all: "Alle Hausaufgaben", none: "Die Hausaufgaben dieser Woche sind erledigt ✓ Weiter im Lernpfad oder mach eine Probeprüfung.", late: (n) => `${n} Hausaufgaben verspätet`, due: "Fällig", mock: "Probeprüfung", mockGo: "Starten", onT: "So lernst du hier", onX: ["Jeden Tag: «Heute» öffnen und die nächste Lektion machen (15–30 Min.).", "Jede Woche: die Hausaufgaben der Woche abgeben – Lesen und Hören sind Übung, Schreiben und Sprechen korrigiert dein Trainer.", "Buche deine Sprechstunde mit dem Trainer unter «Sprechstunden».", "Vor dem Ende des Niveaus: Probeprüfung, dann Niveauprüfung und Zertifikat."], ok: "Verstanden" },
+  }[lang];
+  const weekCard = async (e) => {
+    const box = $("#weekC"); if (!box) return;
+    const r = await api("/api/me/assignments").catch(() => null); if (!r || !r.ok || !$("#weekC")) return;
+    const weeks = Math.max(1, ...r.items.map((a) => a.week || 1)), w = Math.min(r.week || 1, weeks), its = r.items.filter((a) => (a.week || 1) === w);
+    const doneSt = (a) => ["submitted", "reviewed", "done"].includes(a.status), late = r.items.filter((a) => a.required && a.status === "late").length;
+    const SK = { lesen: "📖", hoeren: "🎧", schreiben: "✍️", sprechen: "🎙️", pruefung: "📝" };
+    const nextA = r.items.find((a) => a.status === "redo") || r.items.find((a) => a.required && a.status === "late") || its.find((a) => !doneSt(a));
+    let mk = null; try { mk = (JSON.parse(localStorage.getItem("dd_learn") || "{}").mock || {})[r.level]; } catch {}
+    const lv = String(r.level || "").slice(0, 2).toUpperCase();
+    box.innerHTML = `<div class="card" id="weekCard" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("calendar")} ${WX.t} · ${WX.of(w, weeks)}</h3><small class="muted">${WX.course}: <b class="de">${esc((e.levels || []).join(" → "))}</b>${e.end ? ` · ${WX.ends} ${dt(e.end, { day: "numeric", month: "long" })}` : ""}</small></div>
+      <div style="height:8px;border-radius:8px;background:#eee;overflow:hidden;margin:6px 0 10px"><i style="display:block;height:100%;width:${Math.round((w / weeks) * 100)}%;background:var(--gold)"></i></div>
+      ${late ? `<p class="msg err" style="margin:0 0 8px">${WX.late(late)}</p>` : ""}
+      <b>${WX.todo}</b>${its.length ? `<ul style="list-style:none;padding:0;margin:6px 0">${its.map((a) => `<li style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)"><span aria-hidden="true">${doneSt(a) ? "✅" : a.status === "redo" ? "🔁" : a.status === "late" ? "⏰" : "⬜"}</span><span style="flex:1"><span>${SK[a.skill] || ""}</span> <span class="de">${esc(a.title)}</span></span><small class="muted">${WX.due} ${dt(a.due, { day: "numeric", month: "short" })}</small></li>`).join("")}</ul>` : ""}
+      ${nextA ? `<p style="margin:10px 0 0"><b>${WX.next}:</b> <span class="de">${esc(nextA.title)}</span></p>` : `<p class="muted" style="margin:10px 0 0">${WX.none}</p>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn navy sm" data-go="hw">${WX.all}</button>${["A1", "A2", "B1", "B2"].includes(lv) ? `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv, "mock"]))}'>📝 ${WX.mock}${mk != null ? ` · ${mk}%` : ""}</button>` : ""}</div></div>`;
+    let seen = false; try { seen = !!localStorage.getItem("dd_onb"); } catch {}
+    if (w <= 1 && !seen && $("#onbC")) {
+      $("#onbC").innerHTML = `<div class="card" id="onbCard" style="margin-top:14px;border:2px solid var(--gold)"><h3 class="mt0">👋 ${WX.onT}</h3><ol style="margin:0 0 10px;padding-inline-start:20px">${WX.onX.map((x) => `<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol><button type="button" class="btn gold sm" id="onbOk">${WX.ok}</button></div>`;
+      $("#onbOk").onclick = () => { try { localStorage.setItem("dd_onb", "1"); } catch {} $("#onbC").innerHTML = ""; };
+    }
+  };
   const views = {
     async placement() {
       const r = await api("/api/me/placement"), p = r.placement;
@@ -207,6 +235,7 @@
       const ns = ME.next_session;
       V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS_GO)}" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
         emailCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
+        <div id="onbC"></div><div id="weekC"></div>
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
@@ -214,7 +243,7 @@
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       $("#cpk")?.addEventListener("click", () => DD.copy($("#lk").textContent.trim(), $("#cpk")));
       if (ME.user.lic_key) contCard(String(ME.level || "").slice(0, 2).toUpperCase());
-      todayCard();
+      todayCard(); weekCard(e);
     },
     async hw(fsk) {
       const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late" && x.required).length;
