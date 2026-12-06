@@ -216,29 +216,46 @@
       if (ME.user.lic_key) contCard(String(ME.level || "").slice(0, 2).toUpperCase());
       todayCard();
     },
-    async hw() {
-      const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late").length;
+    async hw(fsk) {
+      const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late" && x.required).length;
       const HWT = { ar: ["عايز تتمرّن أكتر على الكتابة؟", "مواضيع بنفس شكل امتحان جوته و telc، بتعبيرات جاهزة ونموذج إجابة.", "تمرين الكتابة"], en: ["Want more writing practice?", "Tasks in the Goethe/telc exam format, with ready phrases and a model answer.", "Writing practice"], de: ["Mehr Schreibtraining?", "Aufgaben im Format von Goethe und telc, mit Redemitteln und Musterlösung.", "Schreibtraining"] }[lang];
-      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`, `<button type="button" class="btn soft sm" data-go="write" title="${HWT[1]}">${icon("notebook")} ${HWT[2]}</button>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
-        const s = a.submission, ai = s && s.ai;
-        return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${X.status[a.status]}</span></div><small class="muted">${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task">${esc(a.task)}</div>
+      const HX = {
+        ar: { wk: "الأسبوع", now: "الأسبوع ده", all: "الكل", sk: { lesen: "📖 قراءة", hoeren: "🎧 استماع", schreiben: "✍️ كتابة", sprechen: "🎙️ كلام", pruefung: "📝 امتحان تجريبي" }, st: { redo: "مطلوب تعديل", done: "خلصت ✓" }, req: "مطلوب للامتحان", prac: "تمرين", open: "افتح التمرين", model: "نموذج الإجابة", modelAfter: "نموذج الإجابة بيظهر بعد ما تسلّم.", hist: (n) => `تسليماتك اللي قبل كده (${n})`, redoT: "الترينر طالب تعديل", week: (d, n) => `${d} من ${n} خلصوا`, plan: "واجبات المستوى أسبوع بأسبوع: كل أسبوع قراءة واستماع (تمرين) وكتابة وكلام (الترينر بيصححهم ومطلوبين لامتحان المستوى).", none: "مفيش واجبات هنا." },
+        en: { wk: "Week", now: "This week", all: "All", sk: { lesen: "📖 Reading", hoeren: "🎧 Listening", schreiben: "✍️ Writing", sprechen: "🎙️ Speaking", pruefung: "📝 Mock exam" }, st: { redo: "Please revise", done: "Done ✓" }, req: "Required for the exam", prac: "Practice", open: "Open the exercise", model: "Model answer", modelAfter: "The model answer appears after you hand in.", hist: (n) => `Your earlier versions (${n})`, redoT: "Your trainer asks for a new version", week: (d, n) => `${d} of ${n} done`, plan: "Your level's homework week by week: reading and listening (practice) plus writing and speaking (marked by your trainer, required for the level exam).", none: "No homework here." },
+        de: { wk: "Woche", now: "Diese Woche", all: "Alle", sk: { lesen: "📖 Lesen", hoeren: "🎧 Hören", schreiben: "✍️ Schreiben", sprechen: "🎙️ Sprechen", pruefung: "📝 Probeprüfung" }, st: { redo: "Bitte überarbeiten", done: "Erledigt ✓" }, req: "Pflicht für die Prüfung", prac: "Übung", open: "Übung öffnen", model: "Musterlösung", modelAfter: "Die Musterlösung siehst du nach der Abgabe.", hist: (n) => `Deine früheren Versionen (${n})`, redoT: "Dein Trainer möchte eine neue Version", week: (d, n) => `${d} von ${n} erledigt`, plan: "Hausaufgaben deines Niveaus Woche für Woche: Lesen und Hören (Übung) sowie Schreiben und Sprechen (vom Trainer korrigiert, Pflicht für die Niveauprüfung).", none: "Hier gibt es keine Hausaufgaben." },
+      }[lang];
+      const ST = { ...X.status, ...HX.st }, doneSt = (a) => ["submitted", "reviewed", "done"].includes(a.status);
+      const weeks = [...new Set(r.items.map((a) => a.week || 1))].sort((a, b) => a - b), cur = Math.min(r.week || 1, weeks[weeks.length - 1] || 1);
+      const items = r.items.filter((a) => !fsk || a.skill === fsk);
+      const card = (a) => { const s = a.submission, ai = s && s.ai, txt = a.kind !== "audio", aud = a.kind !== "text";
+        return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${ST[a.status] || a.status}</span></div>
+          <small class="muted">${HX.sk[a.skill] || ""} · ${a.required ? HX.req : HX.prac} · ${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task" style="white-space:pre-wrap">${esc(a.task)}</div>
+          ${a.ref ? `<p style="margin:8px 0"><button type="button" class="btn navy sm" data-lgo='${esc(JSON.stringify(a.ref))}'>${icon("player-play")} ${HX.open}</button></p>` : ""}
+          ${s && s.status === "redo" ? `<div class="aibox" style="border-color:#F5C2C9;background:#FFF5F6"><div class="h" style="color:var(--red)">🔁 ${HX.redoT}${s.grade != null ? ` · ${X.grade} ${s.grade}/100` : ""}</div>${esc(s.feedback || "")}</div>` : ""}
           ${s && s.status === "reviewed" ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.trainerSays} · ${X.grade} ${s.grade}/100</div>${esc(s.feedback || "")}</div>` : ""}
           ${ai ? DD.aiWriting(ai.writing) + DD.aiSpeaking(ai.speaking) : ""}
-          <details${s ? "" : " open"}><summary class="muted" style="cursor:pointer;margin-top:8px">${s ? X.resend : X.send}</summary><textarea class="f de" rows="6" data-t="${a.id}" style="text-align:left;margin-top:8px" placeholder="${esc(X.write)}"></textarea>
-          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn soft sm" data-rec="${a.id}">${X.rec}</button><span class="muted" data-rs="${a.id}"></span><audio data-pb="${a.id}" controls class="hide"></audio></div>
-          <button class="btn gold" data-send="${a.id}" style="margin-top:10px">${X.send}</button> <span class="msg" data-m="${a.id}"></span></details></div>`;
-      }).join("");
+          ${a.model ? `<details class="mdl" style="margin-top:8px"><summary style="cursor:pointer">${icon("bulb")} ${HX.model}</summary><div class="de" dir="ltr" style="text-align:left;white-space:pre-wrap;margin-top:6px">${esc(a.model)}</div></details>` : a.has_model ? `<p class="small muted" style="margin:6px 0">🔒 ${HX.modelAfter}</p>` : ""}
+          ${(a.history || []).length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">${HX.hist(a.history.length)}</summary>${a.history.map((h) => `<div style="border-top:1px solid #eee;padding:6px 0"><small class="muted">${dt(h.created, { day: "numeric", month: "short" })} · <span class="st ${h.status}">${ST[h.status] || h.status}</span>${h.grade != null ? ` · ${h.grade}/100` : ""}</small>${h.text ? `<div class="de" dir="ltr" style="text-align:left;white-space:pre-wrap">${esc(h.text)}</div>` : ""}${h.feedback ? `<div class="small"><b>${X.trainerSays}:</b> ${esc(h.feedback)}</div>` : ""}</div>`).join("")}</details>` : ""}
+          <details${s && s.status !== "redo" ? "" : " open"}><summary class="muted" style="cursor:pointer;margin-top:8px">${s ? X.resend : X.send}</summary>${txt ? `<textarea class="f de" rows="6" data-t="${a.id}" dir="ltr" style="text-align:left;margin-top:8px" placeholder="${esc(X.write)}"></textarea>` : `<input type="hidden" data-t="${a.id}" value="">`}
+          ${aud ? `<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn soft sm" data-rec="${a.id}">${X.rec}</button><span class="muted" data-rs="${a.id}"></span><audio data-pb="${a.id}" controls class="hide"></audio></div>` : ""}
+          <button class="btn gold" data-send="${a.id}" style="margin-top:10px">${X.send}</button> <span class="msg" data-m="${a.id}"></span></details></div>`; };
+      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`, `<button type="button" class="btn soft sm" data-go="write" title="${HWT[1]}">${icon("notebook")} ${HWT[2]}</button>`) +
+        `<p class="muted mt0">${HX.plan}</p>` + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") +
+        `<div class="card" style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap">${["", "lesen", "hoeren", "schreiben", "sprechen"].map((k) => `<button type="button" class="btn sm ${(fsk || "") === k ? "gold" : "soft"}" data-hsk="${k}">${k ? HX.sk[k] : HX.all}</button>`).join("")}</div>` +
+        (items.length ? weeks.map((w) => { const its = items.filter((a) => (a.week || 1) === w); if (!its.length) return ""; const d = its.filter(doneSt).length;
+          return `<details class="card hwk" id="wk${w}" style="margin-bottom:12px"${w === cur || its.some((a) => a.status === "late" || a.status === "redo") ? " open" : ""}><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>${HX.wk} ${w}${w === cur ? ` <span class="pill">${HX.now}</span>` : ""}</b><span class="small muted">${HX.week(d, its.length)}</span><span style="flex-basis:100%;height:6px;border-radius:6px;background:#eee;overflow:hidden"><i style="display:block;height:100%;width:${Math.round((d / its.length) * 100)}%;background:var(--ok)"></i></span></summary><div style="margin-top:10px">${its.map(card).join("")}</div></details>`; }).join("") : `<div class="card">${HX.none}</div>`);
       const recs = {};
       V.onclick = async (e) => {
         const t = e.target.closest("button"); if (!t) return;
+        if (t.dataset.hsk !== undefined) return views.hw(t.dataset.hsk || "");
         if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch (err) { recs[id] = null; $(`[data-rs="${id}"]`).textContent = { ar: "المايك مش شغال: اسمح للمتصفح يستخدم المايك (علامة القفل جنب العنوان) وجرّب تاني.", en: "Microphone blocked: allow it in the browser (lock icon next to the address) and try again.", de: "Mikrofon blockiert: im Browser erlauben (Schloss neben der Adresse) und erneut versuchen." }[lang]; } }
         if (t.dataset.send) {
           const id = t.dataset.send, m = $(`[data-m="${id}"]`); t.disabled = true; m.className = "msg"; m.textContent = X.sending;
           let audio_key = null; try { audio_key = recs[id] ? await recs[id].upload() : null; } catch (err) { m.className = "msg err"; m.textContent = { ar: "التسجيل مترفعش، جرّب تاني.", en: "The recording did not upload, please try again.", de: "Die Aufnahme wurde nicht hochgeladen, bitte erneut versuchen." }[lang]; t.disabled = false; return; }
-          const res = await post("/api/me/submit", { assignment_id: +id, text: $(`[data-t="${id}"]`).value, audio_key });
+          const res = await post("/api/me/submit", { assignment_id: +id, text: ($(`[data-t="${id}"]`) || {}).value || "", audio_key });
           if (!res.ok) { m.className = "msg err"; m.textContent = res.error || "✗"; t.disabled = false; return; }
           if (res.points) m.textContent = X.gotPts(res.points);
-          setTimeout(() => views.hw().then(() => $(`#a${id}`)?.scrollIntoView({ behavior: "smooth" })), 600);
+          setTimeout(() => views.hw(fsk).then(() => $(`#a${id}`)?.scrollIntoView({ behavior: "smooth" })), 600);
         }
       };
     },

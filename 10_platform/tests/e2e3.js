@@ -25,12 +25,15 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.screenshot({ path: __P.join(__OUT, 'p3_home.png') });
   // homework x3
   await s.click('#nav button[data-v=hw]'); await s.waitForSelector('.hw');
-  const ids = await s.$$eval('[data-send]', (e) => e.map((x) => x.dataset.send)); out('HOMEWORK items: ' + ids.length);
+  // this week's homework that takes a text, through the page (the weekly plan opens the current week)
+  const ids = await s.$$eval('.hwk[open] textarea[data-t]', (e) => e.map((x) => x.dataset.t)); out('HOMEWORK items this week: ' + ids.length);
   for (const [i, id] of ids.entries()) {
     await s.waitForSelector(`[data-send="${id}"]`); await s.fill(`[data-t="${id}"]`, 'Ich heiße Mariam, ich komme aus Kairo und ich wohne in Gizeh. Ich spreche Arabisch und ein bisschen Deutsch.');
-    if (i === 0) { await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(1800); await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(500); }
+    if (i === 0 && (await s.$(`[data-rec="${id}"]`))) { await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(1800); await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(500); }
     await s.click(`[data-send="${id}"]`); await s.waitForTimeout(2200);
   }
+  // the rest of the required homework (later weeks) through the API, so the level exam opens in step 7
+  await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then(async (j) => { for (const a of j.items.filter((x) => x.required && x.status !== 'submitted' && x.status !== 'reviewed')) await fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: a.id, text: 'Ich heiße Mariam und ich komme aus Kairo. Ich lerne jeden Tag Deutsch.' }) }); }));
   out('HOMEWORK statuses: ' + (await s.$$eval('.hw .st', (e) => e.map((x) => x.innerText).join(' | '))) + ' | AI boxes: ' + (await s.$$eval('.aibox', (e) => e.length)));
   await s.screenshot({ path: __P.join(__OUT, 'p3_hw.png'), fullPage: true });
   // 4 trainer reviews

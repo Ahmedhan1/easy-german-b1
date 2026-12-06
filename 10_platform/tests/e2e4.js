@@ -41,12 +41,12 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   // 5 level exam -> exam certificate with points
   await a.click('button[data-v=students]'); await a.waitForSelector('#stT'); const sid = await a.$eval(`#stT tr[data-q*="${EM}"] [data-enroll]`, (e) => e.dataset.enroll).catch(() => null);
   if (sid) { await a.click(`#stT tr[data-q*="${EM}"] details summary`); await a.check(`[data-lv="${sid}"][value=A1]`); a.once('dialog', (d) => d.accept()); await a.click(`[data-enroll="${sid}"]`); await a.waitForTimeout(1200);
-    const ids = await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then((j) => j.items.map((x) => x.id)));
+    const ids = await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then((j) => j.items.filter((x) => x.required).map((x) => x.id)));
     for (const x of ids) await s.evaluate((x) => fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: x, text: 'Ich heiße Nour und ich komme aus Alexandria in Ägypten.' }) }), x);
     // the speaking part needs a recording (no recording = no pass)
     const ex = await s.evaluate(async (ans) => { const up = await fetch('/api/upload?kind=hw', { method: 'POST', headers: { 'Content-Type': 'audio/webm' }, body: new Uint8Array(4000).fill(7) }).then((r) => r.json());
       return fetch('/api/me/exam', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: ans, writing: 'Liebe Frau Weber, ich bin krank und komme am Montag wieder. Viele Grüße', audio_key: up.key }) }).then((r) => r.json()); }, ANS);
-    out('LEVEL EXAM: passed=' + ex.passed + ' score=' + ex.score + ' cert=' + ex.cert);
+    out('LEVEL EXAM: passed=' + ex.passed + ' score=' + ex.score + ' cert=' + ex.cert + (ex.error ? ' error=' + ex.error : '') + (ex.passed == null ? ' status=' + JSON.stringify(await s.evaluate(() => fetch('/api/me/exam').then((r) => r.json()).then((j) => j.status)).catch(() => null)) : ''));
     const ep = await sc.newPage(); await ep.goto(B + '/cert/?id=' + ex.cert); await ep.waitForSelector('.cp'); await ep.waitForTimeout(1200); out('CERT exam: ' + (await ep.$eval('.cp', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 380))));
     await ep.screenshot({ path: __P.join(__OUT, 'p4_cert_exam.png') }); await ep.click('[data-m=course]'); await ep.waitForSelector('.cl'); await ep.waitForTimeout(800); await ep.screenshot({ path: __P.join(__OUT, 'p4_cert_course.png') }); out('COURSE design ok, sig: ' + (await ep.$$eval('.cl .sg img', (e) => e.length))); }
   // 6 SEO files

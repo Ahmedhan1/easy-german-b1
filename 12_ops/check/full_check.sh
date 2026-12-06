@@ -61,11 +61,12 @@ if [ "$BOOKS" = 1 ]; then
   wait_up http://127.0.0.1:8799/band21/ || exit 1
 fi
 (cd "$PLAT" && python3 tools/learn_split.py >"$REPORT/logs/learn_split.log" 2>&1 && git -C "$ROOT" diff --quiet -- 10_platform/public/learn/lv) || log "learn_split: the per-level files were out of date – run python3 tools/learn_split.py and commit"
+(cd "$PLAT" && python3 tools/hw_plan.py >"$REPORT/logs/hw_plan.log" 2>&1 && git -C "$ROOT" diff --quiet -- 10_platform/public/learn/hwplan.json) || log "hw_plan: the weekly homework plan was out of date – run python3 tools/hw_plan.py and commit"
 (cd "$PLAT" && node tests/fixture.js >"$REPORT/logs/fixture.log" 2>&1) || log "fixture.js reported a problem (see logs/fixture.log)"
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
-TESTS="aikeys_unit.mjs|3|0|count langmix.js|10|0|count mockexam.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
+TESTS="aikeys_unit.mjs|3|0|count langmix.js|10|0|count mockexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"

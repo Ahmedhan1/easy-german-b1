@@ -112,7 +112,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
   // level exam: AI off → writing and speaking wait for the trainer, no certificate yet
   const S = (await get(A, '/api/admin/settings')).j; const aiWas = S.ai;
   await put(A, '/api/admin/settings', { ai: { ...aiWas, enabled: false } });
-  for (const a of st[0].list.slice(1)) await post(st[0].c, '/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
+  for (const a of st[0].list.slice(1).filter((x) => x.required)) await post(st[0].c, '/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
   const exUp = await upload(st[0].c, 'hw');
   const ex = await post(st[0].c, '/api/me/exam', { answers: ANS, writing: 'Liebe Frau Weber, ich bin leider krank. Ich komme am Montag wieder. Viele Grüße', audio_key: exUp.j.key });
   ok(ex.j?.ok && ex.j.pending === true && !ex.j.cert, 'exam with writing + speaking but no automatic marking → waits for the trainer, no certificate');
@@ -129,7 +129,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
   const me = (await get(st[0].c, '/api/me')).j;
   ok(me.certificates?.some((c) => c.id === rel.j.cert) && me.exam?.passed, 'student sees the passed exam and the certificate');
   // exam with nothing written or recorded can never pass on multiple choice alone
-  for (const a of st[1].list.slice(1)) await post(st[1].c, '/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
+  for (const a of st[1].list.slice(1).filter((x) => x.required)) await post(st[1].c, '/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
   const ex2 = await post(st[1].c, '/api/me/exam', { answers: ANS, writing: '', audio_key: null });
   ok(ex2.j?.ok && !ex2.j.passed && !ex2.j.cert && ex2.j.detail.Schreiben === 0 && ex2.j.detail.Sprechen === 0, 'empty writing + no recording → not passed (used to pass on multiple choice only)');
   await put(A, '/api/admin/settings', { ai: aiWas });

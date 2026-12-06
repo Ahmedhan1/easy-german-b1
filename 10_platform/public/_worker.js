@@ -894,13 +894,35 @@ function mayRead(E, bucket) {
   return E.levels.includes(bucket);
 }
 async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrollments WHERE user_id = ?1 AND status = 'active' ORDER BY id DESC LIMIT 1").bind(uid).first(); }
+// Homework: week, skill (lesen/hoeren/schreiben/sprechen/pruefung), model answer (shown after handing in), link to the
+// exercise in the app (ref), required (counts for the level exam; practice items do not) and src ('plan' = weekly plan).
+let hwReady = false;
+async function hwTables(env) {
+  if (hwReady) return;
+  for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
+  await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS asg_plan ON assignments(level, ref) WHERE src = 'plan'").run().catch(() => {});
+  hwReady = true;
+}
+// the weekly plan (public/learn/hwplan.json, built by tools/hw_plan.py from the platform's own content) is added once per
+// level; items the team switched off stay off, edited ones keep the team's text (INSERT OR IGNORE on level + ref)
+async function hwPlan(env, level) {
+  if ((await env.DB.prepare("SELECT COUNT(*) n FROM assignments WHERE level = ?1 AND src = 'plan'").bind(level).first()).n) return;
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/hwplan.json")).catch(() => null); if (!r || !r.ok) return;
+  const plan = ((await r.json().catch(() => ({})))[level]) || []; if (!plan.length) return;
+  await env.DB.batch(plan.map((a, i) => env.DB.prepare("INSERT OR IGNORE INTO assignments (level, sort, title, task, kind, due_days, week, skill, model, ref, required, src) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'plan')")
+    .bind(level, 100 + i, a.title, a.task, a.kind || "both", 7 * a.week, a.week, a.skill, a.model || null, JSON.stringify(a.ref), a.required ? 1 : 0)));
+}
 async function assignmentsFor(env, level) {
+  await hwTables(env);
   let r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
   if (!r.length && DEFAULT_ASSIGNMENTS[level]) {
     await env.DB.batch(DEFAULT_ASSIGNMENTS[level].map(([t, task], i) => env.DB.prepare("INSERT INTO assignments (level, sort, title, task, kind, due_days) VALUES (?1,?2,?3,?4,'both',?5)").bind(level, i, t, task, 7 * (i + 1))));
-    r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
+    r = [];
   }
-  return r;
+  if (!r.some((a) => a.src === "plan")) { await hwPlan(env, level).catch(() => {}); r = []; }
+  if (!r.length) r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
+  // the team's own assignments without a week: the week follows from the deadline
+  return r.map((a) => ({ ...a, week: a.week || Math.max(1, Math.ceil((a.due_days || 7) / 7)), required: a.required === 0 ? 0 : 1 }));
 }
 const LIC_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function newLicKey() { const b = crypto.getRandomValues(new Uint8Array(16)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return s.replace(/(.{4})(?=.)/g, "$1-"); }
@@ -982,8 +1004,8 @@ async function setBooksActive(env, key, active) {
   lic.active = active; await env.LIC.put("lic:" + key, JSON.stringify(lic));
 }
 async function examStatus(env, uid, level) {
-  const as = await assignmentsFor(env, level);
-  const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1").bind(uid).all()).results.map((x) => x.assignment_id);
+  const as = (await assignmentsFor(env, level)).filter((a) => a.required);
+  const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
   const open = as.filter((a) => !done.includes(a.id)).length;
   const last = await env.DB.prepare("SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 ORDER BY id DESC LIMIT 1").bind(uid, level).first();
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
@@ -1236,13 +1258,20 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/assignments") {
     const as = await assignmentsFor(env, level), start = Date.parse(enr.start);
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
-    return json({ ok: true, level, items: as.map((a) => { const s = subs.filter((x) => x.assignment_id === a.id).pop(); const due = new Date(start + a.due_days * 864e5).toISOString();
-      return { id: a.id, title: a.title, task: a.task, kind: a.kind, due, status: s ? s.status : Date.parse(due) < Date.now() ? "late" : "open", submission: s ? { ...s, ai: s.ai ? JSON.parse(s.ai) : null } : null }; }) });
+    const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
+    const ref = (x) => { try { const r = JSON.parse(x || "null"); return Array.isArray(r) ? r : null; } catch { return null; } };
+    return json({ ok: true, level, week, start: enr.start, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+      const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : Date.parse(due) < Date.now() ? "late" : "open";
+      return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status,
+        model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
+        submission: s ? { ...s, ai: s.ai ? JSON.parse(s.ai) : null } : null,
+        history: mine.slice(0, -1).reverse().map((x) => ({ id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback, late: x.late, text: (x.text || "").slice(0, 600), audio: !!x.audio_key })) }; }) });
   }
   if (p === "/api/me/submit" && Mth === "POST") {
-    if (await limited(env, "sub:" + u.id, 20, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "sub:" + u.id, 40, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    await hwTables(env);
     const b = await body(req, 20000), a = await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.assignment_id)).first();
-    if (!a || a.level !== level) return json({ ok: false }, 400);
+    if (!a || a.level !== level || !a.active) return json({ ok: false }, 400);
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
@@ -1253,9 +1282,9 @@ async function studentApi(req, env, p, ctx) {
       try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
       try { if (key) { const o = await env.UPLOADS.get(key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
-    await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late) VALUES (?1,?2,?3,?4,?5,?6,?7)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late).run();
+    await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late, status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late, a.required === 0 ? "done" : "submitted").run();
     if (first) { await addPoints(env, u.id, PTS.homework + (late ? 0 : PTS.ontime), "homework"); }
-    return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0 });
+    return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0, model: a.model || null });
   }
   if (p === "/api/me/exam") {
     const lv = level, stt0 = await exStatus(lv);
@@ -1572,16 +1601,23 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/queue") {
     if (Mth === "GET") {
-      const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, u.name, u.phone FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted'${mineOnly} ORDER BY s.id LIMIT 200`).all()).results;
+      await hwTables(env);
+      const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted'${mineOnly} ORDER BY s.id LIMIT 200`).all()).results;
       const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active'${mineOnly}`).all()).results;
       const overdue = [];
       for (const st of late) { const as = await assignmentsFor(env, st.current_level); const done = (await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(st.id).all()).results.map((x) => x.a);
-        const od = as.filter((a) => !done.includes(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
+        const od = as.filter((a) => a.required && !done.includes(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
       return json({ items: r.map((x) => ({ ...x, ai: x.ai ? JSON.parse(x.ai) : null })), overdue });
     }
     const b = await body(req, 8000);
     const sub = await DB.prepare("SELECT user_id FROM submissions WHERE id = ?1").bind(int(b.id)).first();
     if (!sub || !(await canSee(sub.user_id))) return json({ ok: false, error: "الواجب ده مش لطالب من طلابك" }, 403);
+    if (b.redo) {   // «اطلب تعديل»: the student gets the feedback and hands in a new version; it does not count as done
+      if (str(b.feedback, 3000).trim().length < 5) return json({ ok: false, error: "اكتب للطالب يعدّل إيه بالظبط" }, 400);
+      await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'redo', reviewed = ?4 WHERE id = ?1").bind(int(b.id), typeof b.grade === "number" ? Math.max(0, Math.min(100, int(b.grade))) : null, str(b.feedback, 3000), now()).run();
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(sub.user_id, now(), "🔁 " + str(b.feedback, 3000)).run();
+      return json({ ok: true });
+    }
     if (typeof b.grade !== "number" || !(b.grade >= 0 && b.grade <= 100)) return json({ ok: false, error: "اكتب الدرجة من 0 لـ 100 الأول" }, 400);
     await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'reviewed', reviewed = ?4 WHERE id = ?1").bind(int(b.id), Math.max(0, Math.min(100, int(b.grade))), str(b.feedback, 3000), now()).run();
     const s = await DB.prepare("SELECT user_id FROM submissions WHERE id = ?1").bind(int(b.id)).first();
@@ -1636,12 +1672,20 @@ async function staffApi(req, env, p, staff) {
     return json({ ok: true, added: list.length });
   }
   if (p === "/api/admin/assignments") {
-    if (Mth === "GET") { const lv = new URL(req.url).searchParams.get("level") || "A1"; await assignmentsFor(env, lv); return json((await DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY sort, id").bind(lv).all()).results); }
+    if (Mth === "GET") { const lv = new URL(req.url).searchParams.get("level") || "A1"; await assignmentsFor(env, lv); return json((await DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY COALESCE(week, (due_days + 6) / 7), sort, id").bind(lv).all()).results); }
     if (!staff.can("assign")) return json({ ok: false, error: "تعديل الواجبات محتاج صلاحية من الأدمن." }, 403);
     const b = await body(req, 10000);
     if (str(b.title, 120).trim().length < 2 || str(b.task, 2000).trim().length < 5) return json({ ok: false, error: "اكتب عنوان الواجب والمطلوب فيه الأول" }, 400);
-    if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7), b.active ? 1 : 0, int(b.sort)).run();
-    else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days) VALUES (?1,?2,?3,?4,?5)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7)).run();
+    await hwTables(env);
+    // fields that are not sent keep their stored value (an older admin page or a partial edit never wipes week/model/required)
+    const old = b.id ? (await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.id)).first()) || {} : {};
+    const SK = ["lesen", "hoeren", "schreiben", "sprechen", "pruefung"], sk = SK.includes(b.skill) ? b.skill : old.skill || null;
+    const wk = b.week === undefined ? old.week || null : b.week ? Math.max(1, Math.min(52, int(b.week))) : null;
+    const dd = b.due_days === undefined || b.due_days === "" ? (wk ? wk * 7 : old.due_days || 7) : int(b.due_days, 7);
+    const req1 = b.required === undefined ? (old.required === 0 ? 0 : 1) : b.required === false || b.required === 0 ? 0 : 1;
+    const model = b.model === undefined ? old.model || null : str(b.model, 4000).trim() || null;
+    if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6, week = ?7, skill = ?8, required = ?9, model = ?10 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), dd, b.active ? 1 : 0, int(b.sort), wk, sk, req1, model).run();
+    else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days, week, skill, required, model, kind) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), dd, wk, sk, req1, model, sk === "sprechen" ? "audio" : "both").run();
     return json({ ok: true });
   }
   if (p === "/api/admin/files" && staff.can("files")) {
