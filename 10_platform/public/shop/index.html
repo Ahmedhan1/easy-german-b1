@@ -133,7 +133,7 @@
       const st = owned.has(b.band) ? `<span class="own">${X.own}</span>` : !b.available ? `<span class="soon">${X.soon}</span>` : coveredByBundle(b.band) ? `<span class="own" style="background:#F3F5FB;color:#3b2a6b">${X.added}</span>`
         : `<button class="btn ${inCart("b", b.band) ? "soft" : "gold"} sm" data-addb="${b.band}" aria-label="${X.add} ${b.code}">${inCart("b", b.band) ? "✓" : icon("shopping-cart")}</button>`;
       return `<article class="bk"><div class="cv"><img src="${cover(b.band)}" alt="${esc(b.code + " – " + b.title)}" loading="lazy"></div><div class="bd"><span class="code ltr">${b.code}</span><span class="tt de">${esc(b.title)}</span>
-        <span class="meta">${b.ch} ${X.ch}${b.pages ? ` · ${b.pages} ${X.pg}` : ""}${b.mb ? ` · ${b.mb} MB` : ""}</span><div class="ft"><b>${b.price} ${cur}</b>${st}</div></div></article>`; }).join("");
+        <span class="meta">${esc(b.publisher || "Dabei Deutsch")} · ${b.ch} ${X.ch}${b.pages ? ` · ${b.pages} ${X.pg}` : ""}${b.mb ? ` · ${b.mb} MB` : ""}</span><div class="ft"><b>${b.price} ${cur}</b>${st}</div></div></article>`; }).join("");
   }
   function paintCart() {
     const n = lines().length; $("#cartBtn").hidden = !n; $("#cartBtn").innerHTML = `${icon("shopping-cart")} ${X.cart} <span class="n">${n}</span> · ${total()} ${cur}`;

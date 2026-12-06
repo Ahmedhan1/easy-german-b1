@@ -64,15 +64,17 @@ const DEFAULT_SETTINGS = {
   links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
   trial: { hours: 24, book: "A1.1" },
+  // paid access ends with the subscription (enrolment end date) plus a few grace days; the team can switch this off
+  access: { enforce_end: true, grace_days: 7 },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
   P("a1", "level", "A1 · Start", tri("من الصفر لأول جملة", "From zero to your first conversations", "Von null zu den ersten Gesprächen"), 1500, 999, tri("شهرين", "2 months", "2 Monate"),
     tri(["5 كتب A1 تفاعلية (فيديو + تفريغ + تمارين)", "فلاش كاردز واستوديو شادوينج", "واجباتك بتتصحح فورًا", "امتحان A1 بنظام Start Deutsch 1", "شهادة إتمام برقم تحقق"], ["5 interactive A1 books (video, transcript, exercises)", "Flashcards & shadowing studio", "Homework corrected instantly", "A1 exam in Start Deutsch 1 format", "Completion certificate with verification ID"], ["5 interaktive A1-Bücher (Video, Transkript, Übungen)", "Karteikarten & Shadowing-Studio", "Hausaufgaben sofort korrigiert", "A1-Prüfung im Format Start Deutsch 1", "Zertifikat mit Prüfnummer"])),
-  P("a2", "level", "A2 · Alltag", tri("تتعامل في الحياة اليومية", "Handle everyday life", "Den Alltag meistern"), 1800, 1199, tri("شهرين ونص", "10 weeks", "10 Wochen"),
+  P("a2", "level", "A2 · Alltag", tri("تتعامل في الحياة اليومية", "Handle everyday life", "Den Alltag meistern"), 1800, 1199, tri("3 شهور", "3 months", "3 Monate"),
     tri(["6 كتب A2 تفاعلية", "فلاش كاردز واستوديو شادوينج", "واجبات بتصحيح فوري", "امتحان A2 بنظام جوته", "شهادة إتمام برقم تحقق"], ["6 interactive A2 books", "Flashcards & shadowing studio", "Homework with instant feedback", "A2 exam in Goethe format", "Completion certificate"], ["6 interaktive A2-Bücher", "Karteikarten & Shadowing-Studio", "Hausaufgaben mit Sofortkorrektur", "A2-Prüfung im Goethe-Format", "Zertifikat"])),
   P("b1", "level", "B1 · Selbstständig", tri("المستوى المطلوب للسفر والشغل", "The level for visas and jobs", "Das Niveau für Visum und Job"), 2400, 1599, tri("3 شهور", "3 months", "3 Monate"),
     tri(["7 كتب B1 تفاعلية", "شادوينج وفلاش كاردز", "تصحيح فوري للكتابة والكلام + مراجعة الترينر", "امتحان B1 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["7 interactive B1 books", "Shadowing & flashcards", "Instant feedback on writing and speaking + trainer review", "B1 exam in Goethe/telc format", "Completion certificate"], ["7 interaktive B1-Bücher", "Shadowing & Karteikarten", "Sofortkorrektur für Schreiben und Sprechen + Trainer", "B1-Prüfung im Goethe-/telc-Format", "Zertifikat"]), { badge: tri("الأكثر طلبًا للسفر", "Top for moving abroad", "Beliebt fürs Ausland") }),
@@ -881,10 +883,19 @@ async function trialOf(env, u) {
 async function entitlements(env, req, u) {
   if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice() }; u = await userSession(env, req); }
   if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice() };
-  if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {} return { all: false, paid: true, trial: false, levels: lv, until: e.end || null }; } }
+  if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {}
+    const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv };   // nothing is deleted: renewing opens the same account again
+    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null }; } }
   const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
   if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp };
   return { all: false, paid: false, trial: false, levels: [], used: !!t };
+}
+// has the subscription run out? (end date + grace days passed and the team has not switched the rule off). The setting
+// is read only for subscriptions past their end date, so active students cost no extra query.
+async function subEnded(env, e) {
+  if (!e || !e.end || !(Date.parse(e.end) < Date.now())) return false;
+  let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
+  return a.enforce_end !== false && Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5 < Date.now();
 }
 // may this request read a content bucket (public/learn/lv/<bucket>/…)?
 function mayRead(E, bucket) {

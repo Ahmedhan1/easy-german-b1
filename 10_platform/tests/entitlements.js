@@ -53,6 +53,21 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   const uid2 = sql(`SELECT id FROM users WHERE email = '${P2.email}'`)[0].id; sql(`UPDATE users SET status = 'paused' WHERE id = ${uid2}`);
   expect('paid A2, paused', await row(P2.c), []); sql(`UPDATE users SET status = 'active' WHERE id = ${uid2}`);
 
+  // the subscription runs out: inside the grace days nothing changes, after them the paid content closes (nothing deleted)
+  const uid1 = sql(`SELECT id FROM users WHERE email = '${P1.email}'`)[0].id, endOf = () => sql(`SELECT end FROM enrollments WHERE user_id = ${uid1} AND status = 'active'`)[0].end;
+  const end0 = endOf(), ago = (d) => new Date(Date.now() - d * 864e5).toISOString();
+  sql(`UPDATE enrollments SET end = '${ago(3)}' WHERE user_id = ${uid1} AND status = 'active'`);
+  expect('paid A1, ended 3 days ago (grace)', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  sql(`UPDATE enrollments SET end = '${ago(10)}' WHERE user_id = ${uid1} AND status = 'active'`);
+  expect('paid A1, ended 10 days ago', await row(P1.c), []);
+  me = (await call('/api/me', null, P1.c)).j; ok('/api/me says: subscription ended, levels kept for the renew card', me.ent && me.ent.expired && !me.ent.paid && (me.ent.was || []).includes('A1'), JSON.stringify(me.ent));
+  ok('the enrolment row is kept', sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid1} AND status = 'active'`)[0].n === 1);
+  await call('/api/admin/settings', { access: { enforce_end: false, grace_days: 7 } }, A, 'PUT');
+  expect('paid A1, ended, rule switched off by the team', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  await call('/api/admin/settings', { access: { enforce_end: true, grace_days: 7 } }, A, 'PUT');
+  await enrol(P1.email, ['A1']); expect('renewed', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  ok('renewal sets a new end date', Date.parse(endOf()) > Date.now() && end0);
+
   expect('admin', await row(A), files.concat(['videos.json']));
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

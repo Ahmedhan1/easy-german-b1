@@ -45,7 +45,11 @@
       cpT: "Profil vervollständigen", cpX: "Diese Angaben stehen genau so auf deinen Zertifikaten, und wir brauchen sie für den Kontakt.", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", cpSave: "Speichern & weiter",
       lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
   }[lang];
+  const EXP = { ar: ["⏳ اشتراكك خلص", (d, l) => `اشتراكك في ${l} خلص يوم ${d}. حسابك وتقدّمك وواجباتك وشهاداتك محفوظين زي ما هم. جدّد الباقة وكل حاجة بترجع تتفتح من نفس المكان.`, "جدّد الاشتراك"],
+    en: ["⏳ Your subscription has ended", (d, l) => `Your ${l} subscription ended on ${d}. Your account, progress, homework and certificates are all kept. Renew and everything opens again where you left off.`, "Renew"],
+    de: ["⏳ Dein Abo ist abgelaufen", (d, l) => `Dein Abo für ${l} ist am ${d} abgelaufen. Konto, Fortschritt, Hausaufgaben und Zertifikate bleiben gespeichert. Verlängere, dann geht alles dort weiter, wo du aufgehört hast.`, "Verlängern"] }[lang];
   const trialCard = () => { const E = ME.ent || {}, u = E.trial ? E.until : ME.trial, n = Date.now();
+    if (E.expired) return `<div class="card" id="expC" style="margin-bottom:14px;border:2px solid var(--gold)"><h3 class="mt0">${EXP[0]}</h3><p class="muted">${EXP[1](new Date(E.expired).toLocaleDateString(lang === "ar" ? "ar-EG" : lang, { day: "numeric", month: "long", year: "numeric" }), esc((E.was || []).join(" + ")))}</p><a class="btn gold" href="#shop">${EXP[2]}</a></div>`;
     if (u && u <= n || E.used) return `<div class="card" style="margin-bottom:14px;background:#F6F7FB"><h3 class="mt0">${TRX[6]}</h3><p class="muted">${TRX[7]}</p><a class="btn gold sm" href="#shop">${TRX[9]}</a></div>`;
     if (E.trial) { const h = Math.max(1, Math.round((u - n) / 36e5)), left = h >= 48 ? Math.round(h / 24) + (lang === "ar" ? " يوم" : lang === "de" ? " Tage" : " days") : h + " h";
       return `<div class="card" id="trialC" style="margin-bottom:14px;border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${TRX[3]}</h3><p class="muted">${TRX[4]}: <b class="de">${left}</b></p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn gold" href="#learn">${icon("player-play")} ${TRX[5]}</a><a class="btn navy" target="_blank" rel="noopener" href="/api/me/books?to=${encodeURIComponent("/band1/")}">${icon("book-2")} ${TRX[8]}</a><a class="btn soft" href="#shop">${TRX[9]}</a></div></div>`; }
@@ -72,7 +76,7 @@
     return { ar: `أهلاً، أنا ${ME.user.name} وعايز أشترك في dabei Deutsch.${lv ? ` نتيجة اختبار المستوى: ${lv}.` : ""} ممكن ترشحلي الباقة المناسبة وطرق الدفع؟`,
       en: `Hi, I'm ${ME.user.name} and I'd like to subscribe to dabei Deutsch.${lv ? ` My placement result: ${lv}.` : ""} Could you recommend the right package and payment options?`,
       de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang]; };
-  const active = ME.user.status === "active" && ME.enrollment;
+  const active = ME.user.status === "active" && ME.enrollment && !(ME.ent || {}).expired;   // a subscription that ran out shows the renew card
   // the learning sections: subscribers (their levels), the free trial (A1.1 sample), staff preview (everything);
   // the server refuses every other file (entitlements() in _worker.js)
   const ENT = ME.ent || {}, onTrial = !!ENT.trial;
@@ -227,7 +231,7 @@
       const todayCard = () => DL.todayCard().then((h) => { if ($("#todayC")) return; const a = V.querySelector(".kp") || V.querySelector(".card:last-of-type"); if (a && a.isConnected) a.insertAdjacentHTML("afterend", `<div style="margin-top:14px">${h}</div>`); }).catch(() => {});
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>` + `<div class="card" style="margin-top:14px">${pkCards()}</div><div class="card" style="margin-top:14px" id="homeShop"></div>`;
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + ((ME.ent || {}).expired ? "" : `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`) + `<div class="card" style="margin-top:14px">${pkCards()}</div><div class="card" style="margin-top:14px" id="homeShop"></div>`;
         shopBlock(false).then((h) => { const b = $("#homeShop"); if (b) { if (h) b.innerHTML = h; else b.remove(); } });
         return;
       }
