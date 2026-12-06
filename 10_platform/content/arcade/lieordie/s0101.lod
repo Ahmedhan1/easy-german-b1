@@ -1,0 +1,129 @@
+# S01 Die Gästeliste – Stage 1 (A1): Das leere Etui
+@meta level=1 n=1 cefr=A1 title="Das leere Etui" title_ar="العلبة الفارغة" title_en="The Empty Case" case="Die Gästeliste" case_ar="قائمة الضيوف" case_en="The Guest List"
+
+@cine
+shot sc01a cam=push fx=dust
+N: Lindenhafen. Montag, acht Uhr. || لينْدِنهافن. الاثنين، الساعة الثامنة. || Lindenhafen. Monday, eight o'clock.
+N: Die Unabhängige Prüfstelle. Hier zählt nur ein Beleg. || مكتب الفحص المستقل. هنا لا يُحسب إلا الدليل. || The Independent Review Office. Here only evidence counts.
+shot sc01b cam=left
+NORA: Das Band ist weg. Das Original von 1989. || الشريط اختفى. النسخة الأصلية من 1989. || The tape is gone. The original from 1989.
+ELIAS: Gestern Abend war es noch da. Ich habe es gesehen. || أمس مساءً كان لا يزال موجودًا. لقد رأيته. || Last night it was still there. I saw it.
+JANA: Die Presse wartet. Ich brauche eine Antwort. || الصحافة تنتظر. أحتاج إجابة. || The press is waiting. I need an answer.
+shot sc01c cam=rise fx=dust
+N: Auf dem Tisch: eine Liste, ein Rekorder, ein leeres Etui. || على الطاولة: قائمة، جهاز تسجيل، علبة فارغة. || On the table: a list, a recorder, an empty case.
+shot sc01d cam=pull fx=pulse
+ME: Ich glaube niemandem. Ich glaube Belegen. || أنا لا أصدّق أحدًا. أصدّق الأدلة. || I believe no one. I believe evidence.
+ME: Wer war gestern in der Galerie? Ich will die Gästeliste. || من كان في المعرض أمس؟ أريد قائمة الضيوف. || Who was in the gallery yesterday? I want the guest list.
+
+@cine
+shot sc02a cam=orbit
+N: Stadtgalerie, Foyer. Die Vorschau war gestern, von sieben bis neun Uhr. || المعرض البلدي، البهو. العرض المسبق كان أمس، من السابعة إلى التاسعة. || City Gallery, foyer. The preview was yesterday, from seven to nine.
+shot sc02b cam=push
+JANA: Ich war um sieben Uhr hier. Mit meiner Kamera. || كنت هنا الساعة السابعة. مع كاميرتي. || I was here at seven. With my camera.
+NORA: Ich auch. Ich bin die Kuratorin. Ich habe das Etui geöffnet. || وأنا أيضًا. أنا القيّمة على المعرض. فتحتُ العلبة. || Me too. I am the curator. I opened the case.
+
+@inspect sc02a
+ask: Welcher Beleg zeigt: Um 19:10 Uhr war das Band noch da? || أي دليل يُظهر أن الشريط كان لا يزال موجودًا الساعة 19:10؟ || Which piece of evidence shows the tape was still there at 19:10?
+card a sc02c | Gästeliste || قائمة الضيوف || Guest list
+> Vorschau: 19:00 – 21:00 Uhr || العرض المسبق: 19:00 – 21:00 || Preview: 7–9 pm
+> Gäste: fünf Personen || الضيوف: خمسة أشخاص || Guests: five people
+card b sc02d | Pressefoto, 19:10 Uhr || صورة صحفية، 19:10 || Press photo, 7:10 pm
+> Foto von Jana Bender || صورة من يانا بِندر || Photo by Jana Bender
+> Das Etui ist offen. Das Band ist im Etui. || العلبة مفتوحة. الشريط داخل العلبة. || The case is open. The tape is in the case.
+card c sc02a | Foyer-Uhr || ساعة البهو || Foyer clock
+> Die Uhr zeigt 20:30 Uhr. || الساعة تشير إلى 20:30. || The clock shows 8:30 pm.
+> Niemand ist am Tisch. || لا أحد عند الطاولة. || Nobody is at the table.
+answer b
+why: Das Pressefoto hat eine Uhrzeit: 19:10. Auf dem Foto ist das Band im Etui. || الصورة الصحفية عليها وقت: 19:10. وفي الصورة الشريط داخل العلبة. || The press photo has a time: 7:10 pm. In the photo the tape is in the case.
+hint: Suche eine Uhrzeit UND das Band. || ابحث عن وقت والشريط معًا. || Look for a time AND the tape.
+
+@interview ELIAS sc03d sc03a
+ME: Herr Brand, Sie sind der Haustechniker? || سيد براند، أنت فني المبنى؟ || Mr Brand, you are the building technician?
+ELIAS: Ja. Ich mache das Licht, die Türen, die Kameras. || نعم. أنا مسؤول عن الإضاءة والأبواب والكاميرات. || Yes. I do the lights, the doors, the cameras.
+q wann: Wann waren Sie im Raum? || متى كنت في القاعة؟ || When were you in the room?
+ELIAS: Von sieben bis acht Uhr. Dann war ich im Keller. || من السابعة إلى الثامنة. ثم كنت في القبو. || From seven to eight. Then I was in the basement.
+note wann: Elias: 19–20 Uhr im Raum, dann im Keller. || إلياس: 19–20 في القاعة، ثم في القبو. || Elias: 7–8 pm in the room, then in the basement.
+q wer: Wer hatte einen Schlüssel? || من كان معه مفتاح؟ || Who had a key?
+ELIAS: Frau Weiss und ich. Nur wir zwei. || السيدة فايس وأنا. نحن الاثنان فقط. || Ms Weiss and I. Only the two of us.
+note wer: Schlüssel: nur Nora Weiss und Elias. || المفتاح: نورا فايس وإلياس فقط. || Key: only Nora Weiss and Elias.
+q gaeste: Wie viele Gäste waren da? || كم ضيفًا كان هناك؟ || How many guests were there?
+ELIAS: Ich glaube, vier. Vier Gäste. || أعتقد أربعة. أربعة ضيوف. || I think four. Four guests.
+note gaeste: Elias sagt: vier Gäste. Die Liste sagt: fünf. || إلياس يقول: أربعة ضيوف. القائمة تقول: خمسة. || Elias says: four guests. The list says: five.
+q band: Haben Sie das Band gesehen? || هل رأيت الشريط؟ || Did you see the tape?
+ELIAS: Ja, um halb acht. Es war im Etui. Ganz sicher. || نعم، في السابعة والنصف. كان في العلبة. بالتأكيد. || Yes, at half past seven. It was in the case. Quite sure.
+note band: Elias: Band um 19:30 im Etui. || إلياس: الشريط في العلبة الساعة 19:30. || Elias: tape in the case at 7:30 pm.
+need 3
+
+@cine
+shot sc03b cam=left
+NORA: Vier Gäste? Nein. Ich habe fünf Namen geschrieben. || أربعة ضيوف؟ لا. كتبتُ خمسة أسماء. || Four guests? No. I wrote five names.
+shot sc03c cam=push fx=pulse
+ME: Der Rekorder läuft. Bitte noch einmal: wie viele Namen? || المسجّل يعمل. من فضلك مرة أخرى: كم اسمًا؟ || The recorder is running. Once more please: how many names?
+NORA: Fünf. Aber nur vier Gäste haben unterschrieben. || خمسة. لكن أربعة ضيوف فقط وقّعوا. || Five. But only four guests signed.
+
+@compare sc04c
+ask: Zwei Listen. Welcher Name hat keine Unterschrift? || قائمتان. أي اسم ليس له توقيع؟ || Two lists. Which name has no signature?
+doc A | Gästeliste (Nora Weiss) || قائمة الضيوف (نورا فايس) || Guest list (Nora Weiss)
+> [j] 1. Jana Bender, Presse || 1. يانا بِندر، صحافة || 1. Jana Bender, press
+> [r] 2. Dr. Paul Richter, Stadtrat || 2. د. باول ريشتر، مجلس المدينة || 2. Dr Paul Richter, city council
+> [s] 3. Sophie Lange, Sammlerin || 3. صوفي لانغه، جامعة تحف || 3. Sophie Lange, collector
+> [m] 4. Murat Demir, Fotograf || 4. مراد دمير، مصور || 4. Murat Demir, photographer
+> [k] 5. K. E. – Gast || 5. ك. إ. – ضيف || 5. K. E. – guest
+doc B | Unterschriften am Eingang || التوقيعات عند المدخل || Signatures at the entrance
+> [j2] Jana Bender – 19:02 || يانا بِندر – 19:02 || Jana Bender – 7:02 pm
+> [r2] Paul Richter – 19:05 || باول ريشتر – 19:05 || Paul Richter – 7:05 pm
+> [s2] Sophie Lange – 19:06 || صوفي لانغه – 19:06 || Sophie Lange – 7:06 pm
+> [m2] Murat Demir – 19:15 || مراد دمير – 19:15 || Murat Demir – 7:15 pm
+answer k
+why: Auf der Gästeliste stehen fünf Namen. Am Eingang gibt es nur vier Unterschriften. „K. E.“ fehlt. || في قائمة الضيوف خمسة أسماء. وعند المدخل أربعة توقيعات فقط. "ك. إ." غير موجود. || The guest list has five names. At the entrance there are only four signatures. "K. E." is missing.
+hint: Lies die Namen in Liste A. Wer ist nicht in Liste B? || اقرأ الأسماء في القائمة A. من ليس في القائمة B؟ || Read the names in list A. Who is not in list B?
+
+@cine
+shot sc04a cam=orbit fx=dust
+ME: K. E. Wer ist das? Niemand kennt den Namen. || ك. إ. من هذا؟ لا أحد يعرف الاسم. || K. E. Who is that? Nobody knows the name.
+shot sc04b cam=push
+NORA: Ich kenne ihn nicht. Die Einladung kam per Post. || لا أعرفه. الدعوة جاءت بالبريد. || I don't know him. The invitation came by post.
+shot sc04d cam=pull
+NORA: Frau Seidel… ich habe Angst. Ich war allein mit dem Etui. || سيدة زايدل... أنا خائفة. كنت وحدي مع العلبة. || Ms Seidel… I'm afraid. I was alone with the case.
+
+@rhythm sc05a sec=12 bpm=92
+stmt t1 NORA: Die Vorschau war von sieben bis neun Uhr. || العرض المسبق كان من السابعة إلى التاسعة. || The preview was from seven to nine.
+stmt t2 ELIAS: Es waren vier Gäste da. || كان هناك أربعة ضيوف. || There were four guests.
+stmt t3 JANA: Um 19:10 Uhr war das Band im Etui. || الساعة 19:10 كان الشريط في العلبة. || At 7:10 pm the tape was in the case.
+stmt t4 ELIAS: Nur Frau Weiss und ich haben einen Schlüssel. || فقط السيدة فايس وأنا معنا مفتاح. || Only Ms Weiss and I have a key.
+stmt t5 JANA: Ich habe das Band nie gesehen. || لم أرَ الشريط أبدًا. || I never saw the tape.
+stmt t6 NORA: Alle fünf Gäste haben unterschrieben. || الضيوف الخمسة كلهم وقّعوا. || All five guests signed.
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=WAHR, t5=LUEGE, t6=LUEGE
+why t1: Die Gästeliste sagt: 19:00 – 21:00 Uhr. || قائمة الضيوف تقول: 19:00 – 21:00. || The guest list says: 7–9 pm.
+why t2: Elias hat nur vier Unterschriften gesehen. Er irrt sich: die Liste hat fünf Namen. || إلياس رأى أربعة توقيعات فقط. هو مخطئ: القائمة فيها خمسة أسماء. || Elias only saw four signatures. He is mistaken: the list has five names.
+why t3: Das Pressefoto zeigt es: 19:10, Band im Etui. || الصورة الصحفية تُظهر ذلك: 19:10، الشريط في العلبة. || The press photo shows it: 7:10 pm, tape in the case.
+why t4: Das sagen Elias und Nora. Es gibt keinen Beleg dagegen. || هذا ما يقوله إلياس ونورا. لا يوجد دليل ضده. || Elias and Nora both say so. No evidence against it.
+why t5: Jana hat das Foto gemacht. Auf ihrem Foto ist das Band. Sie lügt. || يانا التقطت الصورة. والشريط في صورتها. هي تكذب. || Jana took the photo. The tape is in her photo. She is lying.
+why t6: Es gibt nur vier Unterschriften. K. E. hat nicht unterschrieben. || هناك أربعة توقيعات فقط. ك. إ. لم يوقّع. || There are only four signatures. K. E. did not sign.
+
+@cine
+shot sc05b cam=left
+JANA: Gut, ich war am Etui. Ich wollte nur ein Foto. Ich habe nichts genommen! || حسنًا، كنت عند العلبة. أردت فقط صورة. لم آخذ شيئًا! || Fine, I was at the case. I only wanted a photo. I took nothing!
+shot sc05c cam=push fx=flicker
+N: Unter dem Tisch: eine zerrissene Einladung. Nur zwei Buchstaben sind zu lesen. K. E. || تحت الطاولة: دعوة ممزقة. حرفان فقط يمكن قراءتهما. ك. إ. || Under the table: a torn invitation. Only two letters can be read. K. E.
+shot sc05d cam=pull fx=pulse
+ME: Der fünfte Gast hat nicht unterschrieben. Aber er war hier. || الضيف الخامس لم يوقّع. لكنه كان هنا. || The fifth guest did not sign. But he was here.
+
+@choice sc05d
+ask: Urteil für heute: Was ist sicher? || حكم اليوم: ما المؤكد؟ || Today's verdict: what is certain?
+opt a: Nora Weiss hat das Band genommen. || نورا فايس أخذت الشريط. || Nora Weiss took the tape.
+opt b: Ein fünfter Gast, „K. E.“, war da und hat nicht unterschrieben. || ضيف خامس "ك. إ." كان موجودًا ولم يوقّع. || A fifth guest, "K. E.", was there and did not sign.
+opt c: Das Band war nie in der Galerie. || الشريط لم يكن في المعرض أبدًا. || The tape was never in the gallery.
+answer b
+why: Liste, Unterschriften und Einladung zeigen: K. E. war da. Gegen Nora gibt es noch keinen Beleg. || القائمة والتوقيعات والدعوة تُظهر: ك. إ. كان هناك. ولا يوجد دليل بعد ضد نورا. || List, signatures and invitation show: K. E. was there. There is no evidence against Nora yet.
+hint: Nur Belege zählen. Was zeigen die Liste und die Einladung? || الأدلة فقط هي التي تُحسب. ماذا تُظهر القائمة والدعوة؟ || Only evidence counts. What do the list and the invitation show?
+
+@debrief
+reveal: Jana hat gelogen – aber nur, weil sie zu nah am Etui war. Das Band hat sie nicht. Der Name „K. E.“ bleibt offen. || يانا كذبت – لكن فقط لأنها اقتربت من العلبة. الشريط ليس معها. اسم "ك. إ." ما زال لغزًا. || Jana lied – but only because she got too close to the case. She doesn't have the tape. The name "K. E." stays open.
+phrase: Wann waren Sie im Raum? || متى كنت في القاعة؟ || When were you in the room?
+phrase: Ich glaube, … || أعتقد أن… || I think …
+phrase: Ganz sicher. || بالتأكيد. || Quite sure.
+word: die Gästeliste || قائمة الضيوف || the guest list
+word: die Unterschrift || التوقيع || the signature
+word: der Schlüssel || المفتاح || the key
+word: das Etui || العلبة (الحافظة) || the case

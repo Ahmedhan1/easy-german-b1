@@ -1,0 +1,138 @@
+{
+ "ME": {
+  "name": "Mara Seidel",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.0,
+  "pitch": 0
+ },
+ "N": {
+  "name": "Erzähler",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.0,
+  "pitch": -120,
+  "fx": "room"
+ },
+ "NORA": {
+  "name": "Nora Weiss",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.04,
+  "pitch": -330,
+  "eq": [
+   "treble",
+   "-2"
+  ]
+ },
+ "JANA": {
+  "name": "Jana Bender",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.97,
+  "pitch": 220
+ },
+ "BIRGIT": {
+  "name": "Birgit Lenz",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.98,
+  "pitch": 120,
+  "fx": "radio"
+ },
+ "NINA": {
+  "name": "Nina Kroll",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.94,
+  "pitch": 330
+ },
+ "SABINE": {
+  "name": "Sabine Kahl",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.04,
+  "pitch": -180,
+  "eq": [
+   "bass",
+   "3"
+  ]
+ },
+ "TESSA": {
+  "name": "Tessa Brandt",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.02,
+  "pitch": 180,
+  "eq": [
+   "treble",
+   "-3"
+  ]
+ },
+ "LEONA": {
+  "name": "Leona Brandt",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.95,
+  "pitch": 60,
+  "eq": [
+   "bass",
+   "4"
+  ]
+ },
+ "ELIAS": {
+  "name": "Elias Brand",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.0,
+  "pitch": -200,
+  "eq": [
+   "treble",
+   "-2"
+  ]
+ },
+ "JONAS": {
+  "name": "Jonas Hartmann",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.95,
+  "pitch": 150
+ },
+ "YUSUF": {
+  "name": "Yusuf Aydin",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.93,
+  "pitch": 260,
+  "eq": [
+   "treble",
+   "2"
+  ]
+ },
+ "LUKAS": {
+  "name": "Lukas Kern",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.04,
+  "pitch": -120,
+  "eq": [
+   "treble",
+   "-3"
+  ]
+ },
+ "DANIEL": {
+  "name": "Daniel Roth",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.0,
+  "pitch": 60,
+  "eq": [
+   "bass",
+   "3"
+  ]
+ },
+ "EBER": {
+  "name": "Konrad Eber",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.04,
+  "pitch": -280,
+  "fx": "room",
+  "eq": [
+   "bass",
+   "4"
+  ]
+ },
+ "PHONE": {
+  "name": "Anrufer",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.0,
+  "pitch": -200,
+  "fx": "radio"
+ }
+}

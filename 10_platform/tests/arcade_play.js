@@ -30,7 +30,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     if (name === 'mobile') await p.evaluate(() => localStorage.setItem('dd_lang', 'ar'));
     await p.goto(B + '/arcade/'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
     ok(await p.isVisible('[data-play="last60/c1"]'), `${name}: chapter 1 playable for staff`);
-    ok((await p.$$('.game.soon')).length === 2, `${name}: the two other games are marked coming soon`);
+    ok((await p.$$('.game.soon')).length === 1 && await p.isVisible('[data-lod]'), `${name}: LIE OR DIE open for staff, the third game marked coming soon`);
     // the first checkpoint request is refused (as the rate limit would): the player must send it again, nothing is lost
     let refused = 0; await p.route('**/api/me/arcade/save', (r) => { if (!refused++) return r.fulfill({ status: 429, contentType: 'application/json', body: '{"ok":false,"error":"rate"}' }); return r.continue(); });
     await p.click('[data-play="last60/c1"]');
