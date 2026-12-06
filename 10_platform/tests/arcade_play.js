@@ -4,7 +4,9 @@
 const { chromium, devices } = require('playwright'); const path = require('path'), fs = require('fs');
 const B = process.env.BASE || 'http://127.0.0.1:8788', OUT = process.env.OUT || path.join(__dirname, '..', '..', 'docs', 'arcade', 'evidence', 'play');
 fs.mkdirSync(OUT, { recursive: true });
-let AXE = null; try { AXE = fs.readFileSync(process.env.AXE || '/opt/qa/node_modules/axe-core/axe.min.js', 'utf8'); } catch {}
+// axe-core is required: AXE=…, the QA install in /opt/qa, or the npm package (CI installs it next to playwright)
+let AXE = null; for (const f of [process.env.AXE, '/opt/qa/node_modules/axe-core/axe.min.js', (() => { try { return require.resolve('axe-core/axe.min.js'); } catch { return null; } })()]) { if (!AXE && f) try { AXE = fs.readFileSync(f, 'utf8'); } catch {} }
+if (!AXE) { console.log('FAIL axe-core not found (npm i axe-core): the accessibility checks cannot run'); console.log('0 passed, 1 failed'); process.exit(1); }
 const axeLog = [];
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails++; console.log('FAIL', m); } };
 (async () => {

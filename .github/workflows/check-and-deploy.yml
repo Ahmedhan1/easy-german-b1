@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
       - name: Full check (every test on a local copy)
         run: bash 12_ops/check/full_check.sh ${{ inputs.tests != '' && format('--only "{0}"', inputs.tests) || '' }}
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }

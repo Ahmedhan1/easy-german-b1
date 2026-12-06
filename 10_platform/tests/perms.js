@@ -21,7 +21,7 @@ const post = (c, u, d) => c.call(u, 'POST', d), get = (c, u) => c.call(u, 'GET')
   // a student of another trainer (or none)
   const S = await ctx(); await post(S, '/api/auth/register', { name: 'PermStudent ' + tag, phone: '0159' + tag, email: `ps_${T}@example.com`, password: 'secret1234' });
   const sid = (await get(A, '/api/admin/students')).j.students.find((x) => x.phone === '0159' + tag).id;
-  const other = (await get(A, '/api/admin/trainers')).j.find((x) => x.status === 'active' && x.id !== tr.id);
+  const other = (await get(A, '/api/admin/trainers')).j.find((x) => x.status === 'active' && x.id !== tr.id && !(x.perms || []).includes('staff_only'));   // staff-only accounts (payments etc.) are not offered as trainers
   await post(A, '/api/admin/students', { id: sid, action: 'enroll', levels: ['A1'], months: 3, sessions: 12, trainer_id: String(other.id) });
   const P = await ctx(); await post(P, '/api/admin/login', { email, password: 'trainerpass123' });
   // without permissions
