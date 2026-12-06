@@ -16,6 +16,7 @@ books = set()
 for x in bulk:
     if x["key"] in want: books |= {u["book"] for u in json.loads(x["value"])["units"]}
 out = [x for x in bulk if x["key"] in want or any(x["key"].startswith(f"dabei:kbimg:{b}:") for b in books)]
+# NOTE: this replaces the local books list with two bands; restore it (seed_test_data.py bulk file) before tests/booksui.js
 out.append({"key": "pack:/_meta/books.json", "value": json.dumps([{"no": 1, "label": "Band 1", "code": "A1.1", "subtitle": "", "level": "A1"},
                                                                     {"no": 6, "label": "Band 6", "code": "A2.1", "subtitle": "", "level": "A2"}])})
 if DRIVE:

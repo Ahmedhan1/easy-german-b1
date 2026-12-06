@@ -45,6 +45,7 @@
       cpT: "Profil vervollständigen", cpX: "Diese Angaben stehen genau so auf deinen Zertifikaten, und wir brauchen sie für den Kontakt.", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", cpSave: "Speichern & weiter",
       lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
   }[lang];
+  const hwTask = (t) => (lang === "ar" ? String(t || "") : String(t || "").replace(/\s*\/\s*[^/]*[\u0600-\u06FF][^/]*$/, ""));   // the plan's Arabic help line only in the Arabic interface
   const EXP = { ar: ["⏳ اشتراكك خلص", (d, l) => `اشتراكك في ${l} خلص يوم ${d}. حسابك وتقدّمك وواجباتك وشهاداتك محفوظين زي ما هم. جدّد الباقة وكل حاجة بترجع تتفتح من نفس المكان.`, "جدّد الاشتراك"],
     en: ["⏳ Your subscription has ended", (d, l) => `Your ${l} subscription ended on ${d}. Your account, progress, homework and certificates are all kept. Renew and everything opens again where you left off.`, "Renew"],
     de: ["⏳ Dein Abo ist abgelaufen", (d, l) => `Dein Abo für ${l} ist am ${d} abgelaufen. Konto, Fortschritt, Hausaufgaben und Zertifikate bleiben gespeichert. Verlängere, dann geht alles dort weiter, wo du aufgehört hast.`, "Verlängern"] }[lang];
@@ -262,7 +263,7 @@
       const items = r.items.filter((a) => !fsk || a.skill === fsk);
       const card = (a) => { const s = a.submission, ai = s && s.ai, txt = a.kind !== "audio", aud = a.kind !== "text";
         return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${ST[a.status] || a.status}</span></div>
-          <small class="muted">${HX.sk[a.skill] || ""} · ${a.required ? HX.req : HX.prac} · ${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task" style="white-space:pre-wrap">${esc(a.task)}</div>
+          <small class="muted">${HX.sk[a.skill] || ""} · ${a.required ? HX.req : HX.prac} · ${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task" style="white-space:pre-wrap">${esc(hwTask(a.task))}</div>
           ${a.ref ? `<p style="margin:8px 0"><button type="button" class="btn navy sm" data-lgo='${esc(JSON.stringify(a.ref))}'>${icon("player-play")} ${HX.open}</button></p>` : ""}
           ${s && s.status === "redo" ? `<div class="aibox" style="border-color:#F5C2C9;background:#FFF5F6"><div class="h" style="color:var(--red)">🔁 ${HX.redoT}${s.grade != null ? ` · ${X.grade} ${s.grade}/100` : ""}</div>${esc(s.feedback || "")}</div>` : ""}
           ${s && s.status === "reviewed" ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.trainerSays} · ${X.grade} ${s.grade}/100</div>${esc(s.feedback || "")}</div>` : ""}
