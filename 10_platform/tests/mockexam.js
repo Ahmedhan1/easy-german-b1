@@ -1,0 +1,85 @@
+// Run from 10_platform: node tests/mockexam.js  (site on :8788)
+// The Goethe-format mock exam (Probeprüfung) for an enrolled B1 student, on a phone and on a desktop:
+// start button, module tabs, Lesen questions, Hören with the audio inside the question (two plays only), Schreiben with
+// word counter, Sprechen, timer, answers kept after a reload, a module whose time is up is locked and the exam moves on,
+// hand in, result per module + review with the right answers, result saved in the progress, no JS errors, no overflow.
+const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
+const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
+(async () => {
+  sql("DELETE FROM hits");
+  const b = await chromium.launch(), errs = [];
+  try {
+    const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
+    for (const [vp, lang] of [[{ width: 390, height: 844 }, 'en'], [{ width: 1366, height: 900 }, 'ar']]) {
+      const tag = vp.width < 500 ? 'phone' : 'desktop';
+      // after a reload the app opens «exam training»; the mock exam card offers «continue»
+      const resume = async () => { await p.reload(); await p.waitForSelector('#mockCard [data-lgo]', { timeout: 20000 }); await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#view .card [data-mmod]'); };
+      const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => d.accept());
+      const ts = String(Date.now()).slice(-7), email = `mock${ts}@example.com`;
+      await p.goto(L + '/account/');
+      const rg = await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Mock', last_name: 'Exam', phone: '0105' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), [ts, email]);
+      if (!rg.ok) throw new Error('register ' + JSON.stringify(rg));
+      const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
+      const en = await ap.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['B1'], package: 'b1', months: 1, sessions: 0, trainer_id: '' }) }).then((r) => r.json()), uid);
+      if (!en.ok) throw new Error('enroll ' + JSON.stringify(en));
+      await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard', { timeout: 20000 });
+      ok(`${tag}: exam training shows the mock exam card with a start button`, !!(await p.$('#mockCard [data-lgo]')));
+      await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#mkGo'); await p.click('#mkGo');
+      await p.waitForSelector('[data-mmod]');
+      const tabs = await p.$$eval('#view .card [data-mmod]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
+      ok(`${tag}: four module tabs (Lesen, Hören, Schreiben, Sprechen)`, ['Lesen', 'Hören', 'Schreiben', 'Sprechen'].every((m) => tabs.some((t) => t.includes(m))), tabs.join(' | '));
+      const clk1 = await p.textContent('#mkClk'); await p.waitForTimeout(2100); const clk2 = await p.textContent('#mkClk');
+      ok(`${tag}: the timer runs`, clk1 !== clk2 && /^\d+:\d\d$/.test(clk2), clk1 + ' → ' + clk2);
+      // Lesen: a text and its questions; answer all with the first option
+      const nL = (await p.$$('.qz')).length; ok(`${tag}: Lesen has texts and questions`, (await p.$$('.rd')).length >= 1 && nL >= 6, String(nL));
+      for (const q of await p.$$('.qz')) await (await q.$('[data-mo]')).click();
+      ok(`${tag}: an answer is marked when clicked`, (await p.$$('.qz .o.sel')).length === (await p.$$('.qz')).length);
+      // Hören: audio inside the question card, at most two plays
+      await p.click('#view [data-mmod="Hören"]'); await p.waitForSelector('[data-mplay]');
+      ok(`${tag}: Hören: play button inside the card with its questions`, await p.$$eval('[data-mplay]', (x) => x.every((b) => b.closest('.card').querySelectorAll('.qz').length > 0)));
+      const id = await p.$eval('[data-mplay]', (e) => e.dataset.mplay);
+      await p.click(`[data-mplay="${id}"]`); await p.waitForTimeout(300);
+      const plays = await p.evaluate((id) => JSON.parse(localStorage.getItem('dd_mock_B1')).plays[id], id);
+      ok(`${tag}: Hören: a play is counted (two allowed)`, plays === 1, String(plays));
+      await p.evaluate((id) => { const s = JSON.parse(localStorage.getItem('dd_mock_B1')); s.plays[id] = 2; localStorage.setItem('dd_mock_B1', JSON.stringify(s)); }, id);
+      await resume(); ok(`${tag}: after a reload the exam continues in the same module`, !!(await p.$('[data-mplay]')));
+      ok(`${tag}: Hören: after two plays the button is off`, await p.$eval(`[data-mplay="${id}"]`, (b) => b.disabled));
+      for (const q of await p.$$('.qz')) await (await q.$('[data-mo]')).click();
+      // reload keeps Lesen answers
+      await p.click('#view [data-mmod="Lesen"]'); await p.waitForSelector('.rd');
+      ok(`${tag}: answers are kept after a reload`, (await p.$$('.qz .o.sel')).length === nL, String((await p.$$('.qz .o.sel')).length));
+      // Schreiben
+      await p.click('#view [data-mmod="Schreiben"]'); await p.waitForSelector('#mkW');
+      await p.fill('#mkW', 'Liebe Anna, vielen Dank für deine Einladung. Leider kann ich am Samstag nicht kommen, weil ich arbeiten muss. Können wir uns am Sonntag treffen? Viele Grüße');
+      ok(`${tag}: Schreiben: word counter`, /2[0-9]/.test(await p.textContent('#mkWc')), await p.textContent('#mkWc'));
+      // the time of Schreiben runs out → locked, then on to Sprechen
+      await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('dd_mock_B1')); s.end.Schreiben = Date.now() + 1500; localStorage.setItem('dd_mock_B1', JSON.stringify(s)); });
+      await resume(); await p.waitForTimeout(3500);
+      ok(`${tag}: when the time is up the exam moves on to the next module`, (await p.evaluate(() => JSON.parse(localStorage.getItem('dd_mock_B1')).mod)) === 'Sprechen');
+      await p.click('#view [data-mmod="Schreiben"]'); await p.waitForSelector('#mkW');
+      ok(`${tag}: Schreiben is locked after its time, the text is kept`, await p.$eval('#mkW', (t) => t.disabled && t.value.length > 50));
+      await p.click('#view [data-mmod="Sprechen"]'); await p.waitForTimeout(500);
+      ok(`${tag}: Sprechen: task and record button`, /Sprechen/.test(await p.textContent('#view')) && !!(await p.$('#mkRec, .muted')));
+      ok(`${tag}: no horizontal overflow`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      // hand in
+      await p.click('#mkDone'); await p.waitForSelector('#mkNew', { timeout: 10000 });
+      const res = await p.textContent('#view');
+      ok(`${tag}: result: total and per module`, /\d+%/.test(res) && ['Lesen', 'Hören', 'Schreiben'].every((m) => res.includes(m)));
+      ok(`${tag}: review lists every question with the right answer`, (await p.$$('#view .card div[style*="border-top"]')).length >= nL);
+      await p.check('[data-chk="w0"]'); await p.waitForTimeout(300);
+      ok(`${tag}: self-check of the writing changes the result`, (await p.evaluate(() => JSON.parse(localStorage.getItem('dd_mock_B1')).chk.w0)) === true);
+      await p.waitForTimeout(2500);
+      const lp = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
+      ok(`${tag}: result saved in the progress on the server`, lp.data && lp.data.mock && typeof lp.data.mock.B1 === 'number' && lp.data.mock['B1:n'] === 1, JSON.stringify(lp.data && lp.data.mock));
+      await p.click('#mkSend').catch(() => {}); await p.waitForTimeout(1200);
+      ok(`${tag}: writing sent to the trainer`, /✓/.test(await p.textContent('#mkSent').catch(() => '')));
+      await p.click('#mkNew'); await p.waitForSelector('#view .card [data-mmod]');
+      ok(`${tag}: a new mock exam starts empty`, (await p.$$('.qz .o.sel')).length === 0);
+      await c.close();
+    }
+    ok('no JS errors', !errs.length, errs.join(' | '));
+  } finally { await b.close(); }
+  console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
