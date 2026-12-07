@@ -92,6 +92,10 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     await p.waitForSelector('.fc .de1');
     ok(lg + ': vocabulary set opens flash cards with a word of the text', vt.voc.map((k) => R.lex[k][0]).includes(await p.$eval('.fc .de1', (e) => e.textContent)));
     ok(lg + ': vocabulary set fits the screen', (await over()) <= 1);
+    // audit #79: opening the set is not progress; it counts once all its cards are done
+    ok(lg + ': opening a vocabulary set does not count as done', !(await p.evaluate((id) => { const k = Object.keys(localStorage).find((x) => x.startsWith('dd_learn')); const P = k ? JSON.parse(localStorage.getItem(k)) : {}; return P.voc && P.voc[id] != null; }, vt.id)));
+    for (let i = 0; i < 80 && !(await p.$('.fc .done-ic')); i++) { await p.keyboard.press(' '); await p.waitForTimeout(60); await p.keyboard.press('1'); await p.waitForTimeout(90); }
+    ok(lg + ': the set ends with a result', !!(await p.$('.fc .done-ic')));
     await p.waitForTimeout(2500);
     const sv = await p.evaluate(() => fetch('/api/me/learn').then((x) => x.json()));
     ok(lg + ': grammar and vocabulary progress saved on the server', JSON.stringify(sv).includes(vt.id) && JSON.stringify(sv).includes('"gram"'), JSON.stringify(sv).slice(0, 120));
