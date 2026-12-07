@@ -1,0 +1,13 @@
+﻿area,scope,acceptance,verification
+Narrative,35 episodes,Season arcs resolve and advance central mystery,Graph checks + human review
+Economy,All episodes,No random wipeout; recovery exists,Simulation property tests
+State integrity,All choices,"Server authoritative, idempotent, auditable",API integration tests
+German CEFR,8 variants,Same canonical facts; appropriate language level,Qualified human review
+Audio,All clips,"Correct scene, speaker, transcript and level",Manifest + browser tests
+Visual continuity,Recurring cast,"Face, wardrobe, proportions stable",Reference comparison
+Accessibility,All scenes,"Keyboard, touch, captions, reduced motion",axe + manual
+Save/resume,All episodes,Survives reload and network interruption,Playwright E2E
+Entitlements,All routes,Server-verified; direct media URL protected,Authorization tests
+Performance,Mobile/desktop,Measured scene/image/audio/save latency,Lighthouse + k6
+Load,Staging,"Baseline, ramp, spike, soak, stress, recovery",k6
+Legal realism,All documents,Fictional labels or current official sources,Content review

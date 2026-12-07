@@ -1,0 +1,16 @@
+BASE http://127.0.0.1:8788  rounds 5
+what                         n     p50     p95     max  (ms)
+life load                     5    10.8    12.4    12.4  errors 0
+session start                 5    12.5    18.5    18.5  errors 0
+act next                     68    14.6    22.7    28.9  errors 0
+act inspect                  15    15.0    19.8    19.8  errors 0
+act say                      18    16.1    25.5    25.5  errors 0
+act decide                    5    12.5    31.7    31.7  errors 0
+act finish                    5    18.1    20.0    20.0  errors 0
+episode.json                  1     8.4     8.4     8.4  errors 0
+picture 1600px               20     7.0    10.4    10.4  errors 0
+picture 800px                20     8.7    16.0    16.0  errors 0
+voice mp3                    93     6.9    14.0    16.7  errors 0
+life load ×20 parallel       60    72.4    94.6    94.6  errors 0
+picture 800px ×20 parallel   60    50.5    64.9    66.6  errors 0
+episode bytes: pictures desktop 1579 KB, phone 473 KB, voices 2322 KB (93 files)

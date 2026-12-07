@@ -1,0 +1,103 @@
+{
+  "currency": "fictional simulation currency only",
+  "server_authoritative_fields": {
+    "cash_balance": {
+      "type": "integer",
+      "unit": "simulation_cents",
+      "minimum": 0
+    },
+    "time_blocks_remaining": {
+      "type": "integer",
+      "range": [
+        0,
+        4
+      ]
+    },
+    "energy": {
+      "type": "integer",
+      "range": [
+        0,
+        100
+      ]
+    },
+    "stress": {
+      "type": "integer",
+      "range": [
+        0,
+        100
+      ],
+      "note": "game variable, not a health diagnosis"
+    },
+    "confidence": {
+      "type": "integer",
+      "range": [
+        0,
+        100
+      ]
+    },
+    "language_level": {
+      "enum": [
+        "A1.1",
+        "A1.2",
+        "A2.1",
+        "A2.2",
+        "B1.1",
+        "B1.2",
+        "B2.1",
+        "B2.2"
+      ]
+    },
+    "housing_status": {
+      "enum": [
+        "temporary",
+        "shared_room",
+        "stable",
+        "alternative"
+      ]
+    },
+    "employment_status": {
+      "enum": [
+        "none",
+        "trial",
+        "part_time",
+        "training",
+        "career_path"
+      ]
+    },
+    "relationships": {
+      "type": "object",
+      "keys": [
+        "lina",
+        "jonas",
+        "neumann",
+        "amira",
+        "becker",
+        "sofia"
+      ]
+    },
+    "inventory": {
+      "type": "array"
+    },
+    "deadlines": {
+      "type": "array"
+    },
+    "story_flags": {
+      "type": "object"
+    },
+    "mystery_clues": {
+      "type": "array"
+    },
+    "season_progress": {
+      "type": "object"
+    },
+    "ending_flags": {
+      "type": "object"
+    }
+  },
+  "rules": [
+    "Server is source of truth.",
+    "Every mutation has an idempotency key and audit event.",
+    "No unwinnable state; setbacks have recovery paths.",
+    "Never store real passport, bank, visa or health documents."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+ "N": {
+  "name": "Erzähler",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.02,
+  "pitch": -120,
+  "fx": "room"
+ },
+ "LINA": {
+  "name": "Lina Weber",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.98,
+  "pitch": 60
+ },
+ "LINA_SLOW": {
+  "name": "Lina Weber",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.35,
+  "pitch": 60
+ },
+ "NEUMANN": {
+  "name": "Frau Neumann",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.08,
+  "pitch": -230,
+  "eq": [
+   "treble",
+   "-2"
+  ],
+  "fx": "room"
+ },
+ "NEUMANN_TEL": {
+  "name": "Frau Neumann (Telefon)",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.06,
+  "pitch": -230,
+  "fx": "radio"
+ },
+ "JONAS": {
+  "name": "Jonas Richter",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.92,
+  "pitch": 170
+ },
+ "VERK": {
+  "name": "Kiosk",
+  "model": "de_DE-thorsten-medium",
+  "speed": 1.04,
+  "pitch": 0
+ },
+ "DU": {
+  "name": "Du (Beispielsatz)",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.0,
+  "pitch": 150
+ }
+}

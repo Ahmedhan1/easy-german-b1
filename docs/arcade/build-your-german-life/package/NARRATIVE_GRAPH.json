@@ -1,0 +1,2185 @@
+{
+  "game_id": "BUILD_YOUR_GERMAN_LIFE",
+  "structure": {
+    "seasons": 7,
+    "episodes_per_season": 5,
+    "episodes_total": 35,
+    "scene_cards_per_episode": 5,
+    "scene_cards_total": 175,
+    "planned_assets": 700
+  },
+  "world": "Fictional city Rheinstadt",
+  "canonical_mystery": "Two volunteer groups misunderstood a draft agreement for a community learning room; the unknown sender is a former volunteer seeking to reopen it, not a criminal villain.",
+  "episodes": [
+    {
+      "episode_id": "S01E01",
+      "season": 1,
+      "season_title": "A Place to Begin",
+      "episode": 1,
+      "title": "The Wrong Door",
+      "premise": "Arrival, keys, first encounters with Jonas and Lina",
+      "language_focus": "introductions, directions, asking for help",
+      "hook": "The key tag carries an old room number.",
+      "scenes": [
+        {
+          "scene_id": "S01E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Arrival, keys, first encounters with Jonas and Lina",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "introductions, directions, asking for help",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to introductions, directions, asking for help.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "introductions, directions, asking for help",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "introductions, directions, asking for help",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Wrong Door; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "introductions, directions, asking for help",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The key tag carries an old room number.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "introductions, directions, asking for help",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S01E02",
+      "season": 1,
+      "season_title": "A Place to Begin",
+      "episode": 2,
+      "title": "A Room of Your Own",
+      "premise": "Inspect the room and report a pre-existing issue",
+      "language_focus": "furniture, condition, polite requests",
+      "hook": "A scratched label reads M-0.",
+      "scenes": [
+        {
+          "scene_id": "S01E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Inspect the room and report a pre-existing issue",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "furniture, condition, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to furniture, condition, polite requests.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "furniture, condition, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "furniture, condition, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Room of Your Own; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "furniture, condition, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A scratched label reads M-0.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "furniture, condition, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S01E03",
+      "season": 1,
+      "season_title": "A Place to Begin",
+      "episode": 3,
+      "title": "The First Morning",
+      "premise": "Navigate the bakery and language-school orientation",
+      "language_focus": "time, transport, ordering",
+      "hook": "A timetable has a handwritten correction.",
+      "scenes": [
+        {
+          "scene_id": "S01E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Navigate the bakery and language-school orientation",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "time, transport, ordering",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to time, transport, ordering.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "time, transport, ordering",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "time, transport, ordering",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The First Morning; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "time, transport, ordering",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A timetable has a handwritten correction.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "time, transport, ordering",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S01E04",
+      "season": 1,
+      "season_title": "A Place to Begin",
+      "episode": 4,
+      "title": "The Letter Under the Door",
+      "premise": "Interpret a house notice and clarify it with Frau Neumann",
+      "language_focus": "dates, formal Sie, clarification",
+      "hook": "The notice references a room absent from the current plan.",
+      "scenes": [
+        {
+          "scene_id": "S01E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Interpret a house notice and clarify it with Frau Neumann",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "dates, formal Sie, clarification",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to dates, formal Sie, clarification.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "dates, formal Sie, clarification",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "dates, formal Sie, clarification",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Letter Under the Door; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "dates, formal Sie, clarification",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The notice references a room absent from the current plan.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "dates, formal Sie, clarification",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S01E05",
+      "season": 1,
+      "season_title": "A Place to Begin",
+      "episode": 5,
+      "title": "House Morgen",
+      "premise": "Agree on shared-house routines and discover an old key tag",
+      "language_focus": "household vocabulary, proposals",
+      "hook": "The tag matches the M-0 label.",
+      "scenes": [
+        {
+          "scene_id": "S01E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Agree on shared-house routines and discover an old key tag",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "household vocabulary, proposals",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to household vocabulary, proposals.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "household vocabulary, proposals",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "household vocabulary, proposals",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in House Morgen; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "household vocabulary, proposals",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S01E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The tag matches the M-0 label.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "household vocabulary, proposals",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S02E01",
+      "season": 2,
+      "season_title": "The City Has a Rhythm",
+      "episode": 1,
+      "title": "One Ticket, Three Questions",
+      "premise": "Navigate a fictional transit network",
+      "language_focus": "directions, tickets, platforms",
+      "hook": "A station photo contains the same symbol.",
+      "scenes": [
+        {
+          "scene_id": "S02E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Navigate a fictional transit network",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "directions, tickets, platforms",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to directions, tickets, platforms.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "directions, tickets, platforms",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "directions, tickets, platforms",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in One Ticket, Three Questions; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "directions, tickets, platforms",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A station photo contains the same symbol.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "directions, tickets, platforms",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S02E02",
+      "season": 2,
+      "season_title": "The City Has a Rhythm",
+      "episode": 2,
+      "title": "The Market List",
+      "premise": "Shop within a simulated budget",
+      "language_focus": "quantities, prices, substitutions",
+      "hook": "A receipt has an unusual timestamp.",
+      "scenes": [
+        {
+          "scene_id": "S02E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Shop within a simulated budget",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "quantities, prices, substitutions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to quantities, prices, substitutions.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "quantities, prices, substitutions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "quantities, prices, substitutions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Market List; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "quantities, prices, substitutions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A receipt has an unusual timestamp.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "quantities, prices, substitutions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S02E03",
+      "season": 2,
+      "season_title": "The City Has a Rhythm",
+      "episode": 3,
+      "title": "An Appointment to Keep",
+      "premise": "Book and reschedule an appointment",
+      "language_focus": "dates, phone calls, polite requests",
+      "hook": "A message references Room 0.",
+      "scenes": [
+        {
+          "scene_id": "S02E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Book and reschedule an appointment",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "dates, phone calls, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to dates, phone calls, polite requests.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "dates, phone calls, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "dates, phone calls, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in An Appointment to Keep; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "dates, phone calls, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A message references Room 0.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "dates, phone calls, polite requests",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S02E04",
+      "season": 2,
+      "season_title": "The City Has a Rhythm",
+      "episode": 4,
+      "title": "The Lost Package",
+      "premise": "Trace a delivery through messages and conversations",
+      "language_focus": "describing objects, locations",
+      "hook": "The package contains an old community photo.",
+      "scenes": [
+        {
+          "scene_id": "S02E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Trace a delivery through messages and conversations",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "describing objects, locations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to describing objects, locations.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "describing objects, locations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "describing objects, locations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Lost Package; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "describing objects, locations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The package contains an old community photo.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "describing objects, locations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S02E05",
+      "season": 2,
+      "season_title": "The City Has a Rhythm",
+      "episode": 5,
+      "title": "Sunday at the Riverside",
+      "premise": "Join a community event",
+      "language_focus": "small talk, invitations",
+      "hook": "The photo shows the room before closure.",
+      "scenes": [
+        {
+          "scene_id": "S02E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Join a community event",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "small talk, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to small talk, invitations.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "small talk, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "small talk, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in Sunday at the Riverside; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "small talk, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S02E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The photo shows the room before closure.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "small talk, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S03E01",
+      "season": 3,
+      "season_title": "Work, Money, and Choices",
+      "episode": 1,
+      "title": "A Help Wanted Sign",
+      "premise": "Discover a café opportunity",
+      "language_focus": "availability, work vocabulary",
+      "hook": "The café owner remembers the room project.",
+      "scenes": [
+        {
+          "scene_id": "S03E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Discover a café opportunity",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "availability, work vocabulary",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to availability, work vocabulary.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "availability, work vocabulary",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "availability, work vocabulary",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Help Wanted Sign; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "availability, work vocabulary",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The café owner remembers the room project.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "availability, work vocabulary",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S03E02",
+      "season": 3,
+      "season_title": "Work, Money, and Choices",
+      "episode": 2,
+      "title": "The Trial Shift",
+      "premise": "Handle a fictional practice shift",
+      "language_focus": "instructions, asking for repetition",
+      "hook": "An old rota lists a missing volunteer.",
+      "scenes": [
+        {
+          "scene_id": "S03E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Handle a fictional practice shift",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "instructions, asking for repetition",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to instructions, asking for repetition.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "instructions, asking for repetition",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "instructions, asking for repetition",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Trial Shift; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "instructions, asking for repetition",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: An old rota lists a missing volunteer.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "instructions, asking for repetition",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S03E03",
+      "season": 3,
+      "season_title": "Work, Money, and Choices",
+      "episode": 3,
+      "title": "The Payslip Puzzle",
+      "premise": "Read a simplified fictional payslip",
+      "language_focus": "numbers, dates, document reading",
+      "hook": "A line item references a community fund.",
+      "scenes": [
+        {
+          "scene_id": "S03E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Read a simplified fictional payslip",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "numbers, dates, document reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to numbers, dates, document reading.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "numbers, dates, document reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "numbers, dates, document reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Payslip Puzzle; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "numbers, dates, document reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A line item references a community fund.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "numbers, dates, document reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S03E04",
+      "season": 3,
+      "season_title": "Work, Money, and Choices",
+      "episode": 4,
+      "title": "Two Offers, One Week",
+      "premise": "Compare two fictional opportunities",
+      "language_focus": "comparisons, reasons",
+      "hook": "One opportunity connects to a former organizer.",
+      "scenes": [
+        {
+          "scene_id": "S03E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Compare two fictional opportunities",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "comparisons, reasons",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to comparisons, reasons.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "comparisons, reasons",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "comparisons, reasons",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in Two Offers, One Week; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "comparisons, reasons",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: One opportunity connects to a former organizer.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "comparisons, reasons",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S03E05",
+      "season": 3,
+      "season_title": "Work, Money, and Choices",
+      "episode": 5,
+      "title": "The Shift That Changed",
+      "premise": "Respond to a schedule change",
+      "language_focus": "polite disagreement, alternatives",
+      "hook": "A note links the café to project meetings.",
+      "scenes": [
+        {
+          "scene_id": "S03E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Respond to a schedule change",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "polite disagreement, alternatives",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to polite disagreement, alternatives.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "polite disagreement, alternatives",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "polite disagreement, alternatives",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Shift That Changed; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "polite disagreement, alternatives",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S03E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A note links the café to project meetings.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "polite disagreement, alternatives",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S04E01",
+      "season": 4,
+      "season_title": "Learning to Belong",
+      "episode": 1,
+      "title": "The Group Project",
+      "premise": "Collaborate with Amira",
+      "language_focus": "planning, suggestions, task allocation",
+      "hook": "The project overlaps the community room.",
+      "scenes": [
+        {
+          "scene_id": "S04E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Collaborate with Amira",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "planning, suggestions, task allocation",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to planning, suggestions, task allocation.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "planning, suggestions, task allocation",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "planning, suggestions, task allocation",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Group Project; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "planning, suggestions, task allocation",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The project overlaps the community room.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "planning, suggestions, task allocation",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S04E02",
+      "season": 4,
+      "season_title": "Learning to Belong",
+      "episode": 2,
+      "title": "A Message Misread",
+      "premise": "Repair a group-chat misunderstanding",
+      "language_focus": "tone, clarification, apology",
+      "hook": "An old thread has a missing reply.",
+      "scenes": [
+        {
+          "scene_id": "S04E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Repair a group-chat misunderstanding",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "tone, clarification, apology",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to tone, clarification, apology.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "tone, clarification, apology",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "tone, clarification, apology",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Message Misread; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "tone, clarification, apology",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: An old thread has a missing reply.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "tone, clarification, apology",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S04E03",
+      "season": 4,
+      "season_title": "Learning to Belong",
+      "episode": 3,
+      "title": "The Invitation",
+      "premise": "Choose how to join a local event",
+      "language_focus": "invitations, boundaries",
+      "hook": "An attendee recognizes the key-tag symbol.",
+      "scenes": [
+        {
+          "scene_id": "S04E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Choose how to join a local event",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "invitations, boundaries",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to invitations, boundaries.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "invitations, boundaries",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "invitations, boundaries",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Invitation; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "invitations, boundaries",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: An attendee recognizes the key-tag symbol.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "invitations, boundaries",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S04E04",
+      "season": 4,
+      "season_title": "Learning to Belong",
+      "episode": 4,
+      "title": "The House Meeting",
+      "premise": "Resolve a shared-space disagreement",
+      "language_focus": "opinions, turn-taking, compromise",
+      "hook": "Old house rules included Room 0.",
+      "scenes": [
+        {
+          "scene_id": "S04E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Resolve a shared-space disagreement",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "opinions, turn-taking, compromise",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to opinions, turn-taking, compromise.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "opinions, turn-taking, compromise",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "opinions, turn-taking, compromise",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The House Meeting; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "opinions, turn-taking, compromise",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: Old house rules included Room 0.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "opinions, turn-taking, compromise",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S04E05",
+      "season": 4,
+      "season_title": "Learning to Belong",
+      "episode": 5,
+      "title": "A Voice for the Project",
+      "premise": "Present an idea at the community center",
+      "language_focus": "presentation, explaining",
+      "hook": "An archive points to a missing signature.",
+      "scenes": [
+        {
+          "scene_id": "S04E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Present an idea at the community center",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "presentation, explaining",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to presentation, explaining.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "presentation, explaining",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "presentation, explaining",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Voice for the Project; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "presentation, explaining",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S04E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: An archive points to a missing signature.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "presentation, explaining",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S05E01",
+      "season": 5,
+      "season_title": "The Paper Trail",
+      "episode": 1,
+      "title": "The Form with Two Dates",
+      "premise": "Compare two fictional form versions",
+      "language_focus": "dates, fields, careful reading",
+      "hook": "The dates are draft and planned opening.",
+      "scenes": [
+        {
+          "scene_id": "S05E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Compare two fictional form versions",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "dates, fields, careful reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to dates, fields, careful reading.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "dates, fields, careful reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "dates, fields, careful reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Form with Two Dates; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "dates, fields, careful reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The dates are draft and planned opening.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "dates, fields, careful reading",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S05E02",
+      "season": 5,
+      "season_title": "The Paper Trail",
+      "episode": 2,
+      "title": "What Does This Notice Mean?",
+      "premise": "Identify sender, purpose, deadline, action",
+      "language_focus": "formal language, modal verbs",
+      "hook": "The sender was a volunteer group.",
+      "scenes": [
+        {
+          "scene_id": "S05E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Identify sender, purpose, deadline, action",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "formal language, modal verbs",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to formal language, modal verbs.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "formal language, modal verbs",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "formal language, modal verbs",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in What Does This Notice Mean?; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "formal language, modal verbs",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The sender was a volunteer group.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "formal language, modal verbs",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S05E03",
+      "season": 5,
+      "season_title": "The Paper Trail",
+      "episode": 3,
+      "title": "The Appointment Desk",
+      "premise": "Prepare questions and confirm requirements",
+      "language_focus": "question formation, checklists",
+      "hook": "A note reveals an unresolved handover.",
+      "scenes": [
+        {
+          "scene_id": "S05E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Prepare questions and confirm requirements",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "question formation, checklists",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to question formation, checklists.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "question formation, checklists",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "question formation, checklists",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Appointment Desk; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "question formation, checklists",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A note reveals an unresolved handover.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "question formation, checklists",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S05E04",
+      "season": 5,
+      "season_title": "The Paper Trail",
+      "episode": 4,
+      "title": "A Copy, Not the Original",
+      "premise": "Organize copies and protect personal information",
+      "language_focus": "document names, sequencing",
+      "hook": "A copy references a missing attachment.",
+      "scenes": [
+        {
+          "scene_id": "S05E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Organize copies and protect personal information",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "document names, sequencing",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to document names, sequencing.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "document names, sequencing",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "document names, sequencing",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Copy, Not the Original; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "document names, sequencing",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A copy references a missing attachment.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "document names, sequencing",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S05E05",
+      "season": 5,
+      "season_title": "The Paper Trail",
+      "episode": 5,
+      "title": "The Missing Signature",
+      "premise": "Reconstruct why an agreement was never finalized",
+      "language_focus": "past narration, cause and effect",
+      "hook": "Two groups misunderstood one sentence.",
+      "scenes": [
+        {
+          "scene_id": "S05E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Reconstruct why an agreement was never finalized",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "past narration, cause and effect",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to past narration, cause and effect.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "past narration, cause and effect",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "past narration, cause and effect",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Missing Signature; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "past narration, cause and effect",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S05E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: Two groups misunderstood one sentence.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "past narration, cause and effect",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S06E01",
+      "season": 6,
+      "season_title": "A Future You Can Build",
+      "episode": 1,
+      "title": "The Next Step",
+      "premise": "Choose training, study, or career progression",
+      "language_focus": "goals, future plans",
+      "hook": "One route can help reopen the room.",
+      "scenes": [
+        {
+          "scene_id": "S06E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Choose training, study, or career progression",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "goals, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to goals, future plans.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "goals, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "goals, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Next Step; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "goals, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: One route can help reopen the room.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "goals, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S06E02",
+      "season": 6,
+      "season_title": "A Future You Can Build",
+      "episode": 2,
+      "title": "The Interview",
+      "premise": "Complete a realistic fictional interview",
+      "language_focus": "experience, strengths, follow-up questions",
+      "hook": "The interviewer knows the former coordinator.",
+      "scenes": [
+        {
+          "scene_id": "S06E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Complete a realistic fictional interview",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "experience, strengths, follow-up questions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to experience, strengths, follow-up questions.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "experience, strengths, follow-up questions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "experience, strengths, follow-up questions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Interview; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "experience, strengths, follow-up questions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The interviewer knows the former coordinator.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "experience, strengths, follow-up questions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S06E03",
+      "season": 6,
+      "season_title": "A Future You Can Build",
+      "episode": 3,
+      "title": "The Cost of a Shortcut",
+      "premise": "Evaluate an unreliable opportunity",
+      "language_focus": "conditions, risk language",
+      "hook": "A vague promise repeats old wording.",
+      "scenes": [
+        {
+          "scene_id": "S06E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Evaluate an unreliable opportunity",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "conditions, risk language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to conditions, risk language.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "conditions, risk language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "conditions, risk language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Cost of a Shortcut; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "conditions, risk language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A vague promise repeats old wording.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "conditions, risk language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S06E04",
+      "season": 6,
+      "season_title": "A Future You Can Build",
+      "episode": 4,
+      "title": "A Plan B",
+      "premise": "Recover from a setback",
+      "language_focus": "alternatives, conditional language",
+      "hook": "A former volunteer supplies a timeline.",
+      "scenes": [
+        {
+          "scene_id": "S06E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Recover from a setback",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "alternatives, conditional language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to alternatives, conditional language.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "alternatives, conditional language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "alternatives, conditional language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Plan B; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "alternatives, conditional language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: A former volunteer supplies a timeline.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "alternatives, conditional language",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S06E05",
+      "season": 6,
+      "season_title": "A Future You Can Build",
+      "episode": 5,
+      "title": "The Community Proposal",
+      "premise": "Design a practical room proposal",
+      "language_focus": "persuasion, structure",
+      "hook": "The original purpose of Room 0 becomes clear.",
+      "scenes": [
+        {
+          "scene_id": "S06E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Design a practical room proposal",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "persuasion, structure",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to persuasion, structure.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "persuasion, structure",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "persuasion, structure",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Community Proposal; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "persuasion, structure",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S06E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The original purpose of Room 0 becomes clear.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "persuasion, structure",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S07E01",
+      "season": 7,
+      "season_title": "Home Is a Verb",
+      "episode": 1,
+      "title": "The Open Door",
+      "premise": "Prepare the room and invite residents",
+      "language_focus": "requests, instructions, invitations",
+      "hook": "The unknown sender replies.",
+      "scenes": [
+        {
+          "scene_id": "S07E01_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Prepare the room and invite residents",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "requests, instructions, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E01_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to requests, instructions, invitations.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "requests, instructions, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E01_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "requests, instructions, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E01_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Open Door; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "requests, instructions, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E01_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The unknown sender replies.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "requests, instructions, invitations",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S07E02",
+      "season": 7,
+      "season_title": "Home Is a Verb",
+      "episode": 2,
+      "title": "Everyone Has a Version",
+      "premise": "Compare memories and records",
+      "language_focus": "reported speech, uncertainty",
+      "hook": "The sender is a former volunteer, not a villain.",
+      "scenes": [
+        {
+          "scene_id": "S07E02_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Compare memories and records",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "reported speech, uncertainty",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E02_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to reported speech, uncertainty.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "reported speech, uncertainty",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E02_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "reported speech, uncertainty",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E02_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in Everyone Has a Version; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "reported speech, uncertainty",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E02_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: The sender is a former volunteer, not a villain.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "reported speech, uncertainty",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S07E03",
+      "season": 7,
+      "season_title": "Home Is a Verb",
+      "episode": 3,
+      "title": "The Night Before",
+      "premise": "Handle linked tasks before opening",
+      "language_focus": "prioritization, time expressions",
+      "hook": "An earlier relationship helps find a missing object.",
+      "scenes": [
+        {
+          "scene_id": "S07E03_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Handle linked tasks before opening",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "prioritization, time expressions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E03_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to prioritization, time expressions.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "prioritization, time expressions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E03_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "prioritization, time expressions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E03_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Night Before; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "prioritization, time expressions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E03_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: An earlier relationship helps find a missing object.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "prioritization, time expressions",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S07E04",
+      "season": 7,
+      "season_title": "Home Is a Verb",
+      "episode": 4,
+      "title": "The Room Comes Alive",
+      "premise": "Host the event and adapt to guests",
+      "language_focus": "spontaneous conversation, problem-solving",
+      "hook": "Community needs shape the final plan.",
+      "scenes": [
+        {
+          "scene_id": "S07E04_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Host the event and adapt to guests",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "spontaneous conversation, problem-solving",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E04_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to spontaneous conversation, problem-solving.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "spontaneous conversation, problem-solving",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E04_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "spontaneous conversation, problem-solving",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E04_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in The Room Comes Alive; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "spontaneous conversation, problem-solving",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E04_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: Community needs shape the final plan.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "spontaneous conversation, problem-solving",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    },
+    {
+      "episode_id": "S07E05",
+      "season": 7,
+      "season_title": "Home Is a Verb",
+      "episode": 5,
+      "title": "A Place to Begin Again",
+      "premise": "Resolve the mystery and choose the room's future",
+      "language_focus": "reflection, arguments, future plans",
+      "hook": "Epilogue reflects accumulated choices.",
+      "scenes": [
+        {
+          "scene_id": "S07E05_SC01",
+          "scene_type": "Cinematic arrival",
+          "dramatic_action": "Resolve the mystery and choose the room's future",
+          "visual_direction": "Wide establishing composition; show place, time, weather, movement and a clear focal point.",
+          "camera_and_motion": "Slow pan or gentle push-in; ambient room tone and location sound.",
+          "interaction_and_state": "Player gains orientation; optional inspect hotspot; transition only after continue/skip.",
+          "language_focus": "reflection, arguments, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E05_SC02",
+          "scene_type": "Interactive exploration",
+          "dramatic_action": "Inspect objects and details connected to reflection, arguments, future plans.",
+          "visual_direction": "Show 3–5 inspectable objects with spatially clear placement and mobile-safe hotspots.",
+          "camera_and_motion": "Object foley; close-up inserts; no generated readable text.",
+          "interaction_and_state": "Each inspection adds journal context or an optional clue; keyboard/touch alternatives.",
+          "language_focus": "reflection, arguments, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E05_SC03",
+          "scene_type": "Character interaction",
+          "dramatic_action": "Speak with the relevant character; uncover their immediate goal and emotional subtext.",
+          "visual_direction": "Two-shot/over-shoulder coverage; consistent character face, wardrobe and emotional intent.",
+          "camera_and_motion": "Character-specific dialogue, pauses, captions and transcript.",
+          "interaction_and_state": "2–4 meaningful dialogue choices; allow clarification and replay; relationship effects logged.",
+          "language_focus": "reflection, arguments, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E05_SC04",
+          "scene_type": "Practical decision",
+          "dramatic_action": "Choose how to respond to the situation in A Place to Begin Again; show the trade-offs before commitment.",
+          "visual_direction": "Show the real context for 2–4 choices and their known trade-offs.",
+          "camera_and_motion": "Cut-ins to relevant objects; restrained UI feedback.",
+          "interaction_and_state": "Choice changes time, money, energy, confidence, relationship or story flags; recovery route exists.",
+          "language_focus": "reflection, arguments, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        },
+        {
+          "scene_id": "S07E05_SC05",
+          "scene_type": "Consequence and hook",
+          "dramatic_action": "Resolve this beat and seed the next story question: Epilogue reflects accumulated choices.",
+          "visual_direction": "Show the consequence and a visual motif leading to the next beat.",
+          "camera_and_motion": "Emotional reaction, ambience shift, short transition cue.",
+          "interaction_and_state": "Journal recap, autosave, learning recap and episode hook.",
+          "language_focus": "reflection, arguments, future plans",
+          "production_notes": "Use exact scene ID for all image, audio, dialogue, hotspot, save and QA mappings. No invented canonical facts."
+        }
+      ]
+    }
+  ]
+}

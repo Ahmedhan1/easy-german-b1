@@ -87,6 +87,20 @@ compounds, not unclear audio.
 Generated live in the browser with the Web Audio API by `public/arcade/lod.js` (oscillators, filters, noise):
 own work, no samples, no third-party files.
 
+## «BUILD YOUR GERMAN LIFE» – S01E01 «Die falsche Tür» (vertical slice)
+
+Full reports: [`build-your-german-life/`](build-your-german-life/).
+
+- **Story:** our script `content/arcade/germanlife/s01e01.py`, based on the owner's Story Bible (`build-your-german-life/package/`).
+- **Pictures:** 20 by the owner (Drive folder «BUILD YOUR GERMAN LIFE», `BYGL_S01_E01_*`).
+  - Provenance with Drive id and sha256 per file: `content/arcade/germanlife/assets_s01e01.json`.
+  - Status: pending owner visual review. The owner's report flags them `TO_VERIFY_BEFORE_USE`.
+- **Voices:** 93 Piper lines (kerstin / thorsten medium, the voices already cleared above).
+  - Manifest: `content/arcade/germanlife/audio_s01e01.json`.
+  - Whisper QA: 93/93 ≥ 0.8.
+- **Sound:** WebAudio ambience generated in `public/arcade/life.js`. Own work, no files.
+- **Not yet processed:** S01E02–S06E05 (574 pictures on Drive). S07 has not been delivered.
+
 ## Open points before switching the Arcade on
 - (done) Credits in the debrief of every chapter, from `credits` in the chapter file (CC BY 4.0 attribution for hifi_tts speaker 92 included).
 - Human-recorded dialogue with written permission, if it becomes available, replaces the Piper lines one by one.

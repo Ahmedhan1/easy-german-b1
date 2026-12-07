@@ -1,0 +1,68 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:life}
+    ✓ 'p(95)<800' p(95)=215.39ms
+
+    http_req_duration{kind:media}
+    ✓ 'p(95)<800' p(95)=215.05ms
+
+    http_req_duration{scenario:baseline}
+    ✓ 'p(95)<2000' p(95)=33.23ms
+
+    http_req_duration{scenario:ramp}
+    ✓ 'p(95)<2000' p(95)=61.82ms
+
+    http_req_duration{scenario:recovery}
+    ✓ 'p(95)<2000' p(95)=32.07ms
+
+    http_req_duration{scenario:soak}
+    ✓ 'p(95)<2000' p(95)=42.72ms
+
+    http_req_duration{scenario:spike}
+    ✓ 'p(95)<2000' p(95)=620.67ms
+
+    http_req_duration{scenario:stress}
+    ✓ 'p(95)<2000' p(95)=111.08ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12291   35.327958/s
+    checks_succeeded...: 100.00% 12291 out of 12291
+    checks_failed......: 0.00%   0 out of 12291
+
+    ✓ login
+    ✓ life 200
+    ✓ picture 200
+
+    HTTP
+    http_req_duration..............: avg=62.73ms  p(50)=28.98ms p(90)=121.29ms p(95)=215.2ms  p(99)=638.78ms max=887.06ms
+      { expected_response:true }...: avg=62.73ms  p(50)=28.98ms p(90)=121.29ms p(95)=215.2ms  p(99)=638.78ms max=887.06ms
+      { kind:life }................: avg=59.89ms  p(50)=26.13ms p(90)=120.65ms p(95)=215.39ms p(99)=638.82ms max=866.4ms 
+      { kind:media }...............: avg=63.68ms  p(50)=29.77ms p(90)=121.54ms p(95)=215.05ms p(99)=637.3ms  max=887.06ms
+      { scenario:baseline }........: avg=19.91ms  p(50)=18.44ms p(90)=27.52ms  p(95)=33.23ms  p(99)=60.46ms  max=85.4ms  
+      { scenario:ramp }............: avg=30.94ms  p(50)=21.23ms p(90)=46.39ms  p(95)=61.82ms  p(99)=287.81ms max=508.23ms
+      { scenario:recovery }........: avg=19.55ms  p(50)=18.63ms p(90)=27.61ms  p(95)=32.07ms  p(99)=43.33ms  max=43.39ms 
+      { scenario:soak }............: avg=22.35ms  p(50)=20.06ms p(90)=34.44ms  p(95)=42.72ms  p(99)=63.78ms  max=130.57ms
+      { scenario:spike }...........: avg=155.16ms p(50)=72.36ms p(90)=512.26ms p(95)=620.67ms p(99)=780.86ms max=887.06ms
+      { scenario:stress }..........: avg=40.65ms  p(50)=30.93ms p(90)=76.74ms  p(95)=111.08ms p(99)=168.28ms max=268.7ms 
+    http_req_failed................: 0.00%  0 out of 24583
+    http_reqs......................: 24583  70.65879/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.06s    p(50)=2.06s   p(90)=2.87s    p(95)=2.96s    p(99)=3.12s    max=3.74s   
+    iterations.....................: 6145   17.662542/s
+    vus............................: 5      min=0          max=150
+    vus_max........................: 200    min=200        max=200
+
+    NETWORK
+    data_received..................: 583 MB 1.7 MB/s
+    data_sent......................: 6.9 MB 20 kB/s
+
+
+

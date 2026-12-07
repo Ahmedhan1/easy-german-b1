@@ -1,0 +1,189 @@
+S01E01 voice QA (Piper kerstin/thorsten medium -> faster-whisper small, word match)
+lines: 93  >=0.8: 93  0.6-0.8: 0  <0.6: 0  mean: 0.952
+
+0.80 VERK        Hallo! Was darf’s sein?
+      heard: Hallo, was darf sein?
+0.80 VERK        Heute im Angebot: Brezel und Tee zusammen für zwei Taler neunzig.
+      heard: Heute im Angebot, Brezel und T-Zusammen für 2 Taller 90.
+0.80 DU          Einen Tee und eine Brezel, bitte.
+      heard: Ein Tee und eine Brezel bitte.
+0.80 VERK        Bitte schön. Ein Taler zwanzig.
+      heard: Bitte schön. Ein Talle 20.
+0.80 DU          Was für Musik machst du?
+      heard: Was für Musik magst du?
+0.83 NEUMANN     Ihre Wohnung ist im dritten Stock, links. Ihr Mitbewohner heißt Jonas Richter.
+      heard: Ihre Wohnung ist im dritten Stocklinks.  Ihr Mitbewohner heißt Jonas Richter.
+0.83 DU          Danke, Lina! Ich finde eine Lösung.
+      heard: Danke, Rina. Ich finde eine Lösung.
+0.83 VERK        Gern. Das macht drei Taler achtzig.
+      heard: Gern. Das macht 3 Talle 80.
+0.83 JONAS       Und? Wie findest du Rheinstadt bis jetzt?
+      heard: Und wie findest du Reinstadt bis jetzt?
+0.86 DU          Hättest du zufällig die Handynummer von Jonas?
+      heard: Hättest du zufällig die Handelnummer von Jonas?
+0.86 VERK        Gern. Mit dem Angebot: zwei Taler neunzig.
+      heard: Gern. Mit dem Angebot 2.090.
+0.88 N           Die Briefkästen. Auf einem steht der Name Richter. Das ist Jonas. Auf einem anderen steht Weber.
+      heard: Die Briefkästen. Auf einem steht der Namenrichter. Das ist Jonas. Auf einem anderen steht Weber.
+0.88 LINA        Zeig mal deine Schlüssel. Oh. Der mit dem Anhänger ist ganz alt. Den kenne ich nicht.
+      heard: Zeig mal deine Schlüssel. Hüff, der mit dem Anhörner ist ganz alt.  Den kenne ich nicht.
+0.88 NEUMANN_TEL Wie bitte? Welche Tür? Wer spricht denn da?
+      heard: Wie bitte? Welche Tour? Wer spricht denn da?
+0.88 DU          Ich hätte gern einen Tee und eine Brezel, bitte.
+      heard: Ich hätte gerne einen Tee und eine Brezel, bitte.
+0.88 N           Als du zurückkommst, hörst du Schritte im Treppenhaus.
+      heard: Als du zurückkommst, hörst du Schritte im Kreppenhaus.
+0.88 JONAS       Hey! Da bist du ja! Sorry, sorry – Kopfhörer.
+      heard: Nein, da bist du ja.  Sorry, sorry, Kopfhörer.
+0.89 LINA        Hallo! Alles okay? Ich bin Lina. Ich wohne gegenüber.
+      heard: Heiler, alles okay, ich bin Lina, ich wohne gegenüber.
+0.89 LINA_SLOW   Kein Problem. Ich bin Lina. Ich wohne hier. Gegenüber.
+      heard: Kein Problem.  Ich bin Lina.  Ich wohne hier.  Geh nieder.
+0.89 NEUMANN_TEL Ach, Jonas und sein Schlüssel! Ich rufe ihn sofort an.
+      heard: Acht Jonas und sein Schlüssel. Ich rufe ihn sofort an.
+0.89 N           Unter dem Staub erkennst du die Nummer: eine Null.
+      heard: Unter dem Staub erkennst du die Nummer 1 0.
+0.90 N           Das Lindenviertel. Ein altes Haus mit grünen Fensterläden: Haus Morgen.
+      heard: Das Lindenviertel. Ein altes Haus mit grünen Fenster legen. Haus morgen.
+0.90 DU          Schön, aber am ersten Tag ist alles ein bisschen viel.
+      heard: Schönen, aber am ersten Tag ist alles ein bisschen viel.
+0.91 N           Neben der Tür: viele Klingeln. Dein Name steht noch nicht da.
+      heard: Neben der Tür viele klingen. Dein Name steht noch nicht da.
+0.91 N           Im Flur ist es kühl. Jemand wartet schon mit einem Schlüsselbund.
+      heard: Im Flur ist es kühl.  Jemand wartet schon mit einem Schlüsselpund.
+0.91 LINA        Na gut, okay. Fünf Minuten. Das Treffen läuft mir nicht weg.
+      heard: Na, gut, Oke, fünf Minuten, das Treffen läuft mir nicht weg.
+0.92 NEUMANN     Guten Tag! Sie sind bestimmt neu hier. Ich bin Frau Neumann, die Hausverwalterin.
+      heard: Guten Tag. Sie sind bestimmt neu hier. Ich bin Frau Neumann, die Hausverweiterin.
+0.92 N           Frau Neumann ist weg. Du bist allein im Flur. Schau dich um.
+      heard: Frau Neumann ist weg. Du bist allein im Flur. Schaut dich um.
+0.92 N           Eine Tür am Ende des Flurs. Kein Name, keine Klingel. Sie ist abgeschlossen.
+      heard: Eine Tür am Ende des Floß. Kein Name, keine Klingel. Sie ist abgeschlossen.
+0.92 LINA        Ah, du ziehst bei Jonas ein! Willkommen! Das ist die richtige Tür.
+      heard: Ah, du ziehst bei Jonas ein.  Bekommen.  Das ist die richtige Tür.
+0.92 LINA        Ich muss eigentlich gleich los. Um sechs ist Nachbarschaftstreffen. Was machst du jetzt?
+      heard: Ich muss eigentlich gleich los. Um sechs ist Nachbarschafts treffen. Was machst du jetzt?
+0.92 LINA        Im Café an der Ecke. Eigentlich gibt es unten im Haus einen Raum für so etwas. Aber der ist immer abgeschlossen. Keiner weiß genau, warum.
+      heard: In Kaffee an der Ecke. Eigentlich gibt es unten im Hause einen Raum für so etwas.  Aber der ist immer abgeschlossen. Keiner weiß genau, warum.
+0.93 NEUMANN     Ich habe leider gleich einen Termin. Meine Nummer steht auf dem Zettel. Bis bald!
+      heard: Ich habe leider gleich einen Termin.  Meine Nummer steht auf dem Zettel.  Ist bald!
+0.93 N           Am alten hängt ein Anhänger aus Leder. Darauf steht eine Nummer – fast nicht mehr lesbar.
+      heard: Am alten hängt ein Anhänger aus Lede. Darauf steht eine Nummer, fast nicht mehr lesbar.
+0.94 N           Das Licht im Treppenhaus geht nach zwei Minuten von allein aus. Der Schalter ist neben der Tür.
+      heard: Das Licht in Treppenhaus geht nach zwei Minuten von allein aus.  Der Schalter ist neben der Tür.
+0.94 LINA        Ah, ich weiß! Jonas hat innen seinen Schlüssel stecken lassen. Dann geht die Tür von außen nicht auf.
+      heard: Ah, ich weiß. Jonas hat ihn seinen Schlüssel stecken lassen.  Dann geht die Tür von außen nicht auf.
+0.94 N           Es ist zwanzig vor sechs. Jonas hört nichts. Dein Koffer steht im Flur. Was machst du?
+      heard: Es ist 20 vor 6. Jonas hört nichts. Dein Koffer steht im Flühe. Was machst du?
+0.94 DU          Guten Tag, Frau Neumann. Wir haben uns eben im Flur gesehen. Ich komme nicht in die Wohnung.
+      heard: Guten Tag, Frauen Neumann. Wir haben uns eben im Flur gesehen. Ich komme nicht in die Wohnung.
+0.95 DU          Guten Tag, Frau Neumann, wir haben uns vorhin im Flur kennengelernt. Ich habe leider ein Problem mit der Wohnungstür.
+      heard: Guten Tag, Frau Neumann. Wir haben uns vorhin im Flur kennengelernt.  Ich habe leider ein Problem mit der Wohnungsstöhr.
+1.00 N           Rheinstadt. Sonntag, kurz vor fünf.
+      heard: Rheinstadt. Sonntag kurz vor fünf.
+1.00 N           Die Straßenbahn fährt weiter. Du stehst mit deinem Koffer an der Haltestelle.
+      heard: Die Straßenbahn fährt weiter. Du stehst mit deinem Koffer an der Haltestelle.
+1.00 N           Hier wohnst du ab heute.
+      heard: Hier wohnst du ab heute.
+1.00 NEUMANN     Herzlich willkommen im Haus Morgen. Hier sind Ihre Schlüssel.
+      heard: Herzlich Willkommen im Haus morgen. Hier sind Ihre Schlüssel.
+1.00 N           Dein Name steht noch nirgends.
+      heard: Dein Name steht noch nirgends.
+1.00 N           Dein Schlüsselbund. Zwei Schlüssel: ein neuer und ein alter.
+      heard: Dein Schlüsselbund. Zwei Schlüssel, ein neuer und ein alter.
+1.00 N           Dein Koffer. Dreiundzwanzig Kilo. Und es gibt keinen Aufzug.
+      heard: Dein Koffer 23 Kilo und es gibt keinen Aufzug.
+1.00 N           Unten das Erdgeschoss. Dann der erste, der zweite und der dritte Stock.
+      heard: Unten das Erdgeschoss, dann der erste, der zweite und der dritte Stock.
+1.00 N           Stufe für Stufe. Der Koffer wird immer schwerer.
+      heard: Stufe für Stufe. Der Koffer wird immer schwerer.
+1.00 N           Dritter Stock. Links ist eine alte Holztür.
+      heard: Dritter Stock. Links ist eine alte Holztür.
+1.00 N           Du nimmst den Schlüssel mit dem Anhänger.
+      heard: Du nimmst den Schlüssel mit dem Anhänger.
+1.00 N           Der Schlüssel geht ins Schloss. Aber er dreht sich nicht.
+      heard: Der Schlüssel geht ins Schloss, aber er dreht sich nicht.
+1.00 N           Falsche Tür? Oder falscher Schlüssel?
+      heard: falsche Tür oder falscher Schlüssel
+1.00 DU          Hallo, ich bin neu hier. Ich suche die Wohnung von Jonas Richter.
+      heard: Hallo, ich bin neu hier.  Ich suche die Wohnung von Jonas Richter.
+1.00 DU          Hallo, ich bin gerade eingezogen und suche die WG von Jonas Richter.
+      heard: Hallo, ich bin gerade eingezogen und suche die WG von Jonas Richter.
+1.00 LINA        Klar! Und du kannst ruhig du sagen. Im Haus Morgen duzen sich fast alle.
+      heard: Klar. Und du kannst ruhig du sagen. Im Haus morgen duzen sich fast alle.
+1.00 DU          Entschuldigung, können Sie mir helfen? Der Schlüssel passt nicht.
+      heard: Entschuldigung, können Sie mir helfen.  Der Schlüssel passt nicht.
+1.00 DU          Entschuldigung, könnten Sie mir kurz helfen? Der Schlüssel lässt sich nicht drehen.
+      heard: Entschuldigung, könnten Sie mir kurz helfen.  Der Schlüssel lässt sich nicht drehen.
+1.00 DU          Wie bitte? Langsamer, bitte.
+      heard: Wie bitte? Langsamer, bitte.
+1.00 DU          Entschuldigung, können Sie das bitte langsamer wiederholen?
+      heard: Entschuldigung, können Sie das bitte langsamer wiederholen.
+1.00 LINA        Okay … Wenn du Hilfe brauchst: Ich bin hier.
+      heard: Okay, wenn du Hilfe brauchst, ich bin hier.
+1.00 LINA        Probier mal den anderen.
+      heard: Probier mal den anderen.
+1.00 N           Der neue Schlüssel passt. Aber auch er dreht sich nicht.
+      heard: Der neue Schlüssel passt, aber auch er dreht sich nicht.
+1.00 LINA        Jonas? Jonas! … Nichts.
+      heard: Jonas. Jonas. Nichts.
+1.00 LINA        Er hat bestimmt wieder Kopfhörer auf. Er macht Musik.
+      heard: Er hat bestimmt wieder Kopfhörer auf.  Er macht Musik.
+1.00 DU          Wo ist das Treffen?
+      heard: Wo ist das Treffen?
+1.00 DU          Wo findet denn das Treffen statt?
+      heard: Wo findet denn das Treffen statt?
+1.00 LINA        Nein, leider nicht. Aber Frau Neumann hat sie bestimmt.
+      heard: Nein, leider nicht, aber Frau Neumann hat sie bestimmt.
+1.00 DU          Hast du die Nummer von Jonas?
+      heard: Hast du die Nummer von Jonas?
+1.00 DU          Kannst du kurz bleiben?
+      heard: Kannst du kurz bleiben.
+1.00 DU          Könntest du vielleicht noch fünf Minuten bleiben?
+      heard: Könntest du vielleicht noch fünf Minuten bleiben.
+1.00 LINA        Okay! Viel Glück. Und: Willkommen im Haus!
+      heard: Okay, viel Glück und willkommen im Haus.
+1.00 DU          Danke dir, Lina! Ich krieg das schon hin.
+      heard: Danke dir, Lina.  Ich krieg das schon hin.
+1.00 NEUMANN_TEL Neumann, guten Tag?
+      heard: Neumann, guten Tag!
+1.00 NEUMANN_TEL Und der Schlüssel mit dem Anhänger? Der gehört nicht zu Ihrer Wohnung. Bitte bringen Sie ihn mir morgen ins Büro.
+      heard: Und der Schlüssel mit dem Anhänger.  Der gehört nicht zu Ihrer Wohnung.  Bitte bringen Sie ihn mir morgen ins Büro.
+1.00 LINA        Komm, wir gehen in den Hof. Jonas’ Fenster ist da oben.
+      heard: Komm, wir gehen in den Hof. Jonas Fenster ist da oben.
+1.00 LINA        Jonas! JONAS! … Da! Er hat uns gehört.
+      heard: Jonas, Jonas, da, er hat uns gehört.
+1.00 N           Du setzt dich auf die Bank im Hof. Es ist ruhig. Nach einer halben Stunde geht oben ein Fenster auf.
+      heard: Du setzt dich auf die Bank im Hof.  Es ist ruhig, nach einer halben Stunde geht oben ein Fenster auf.
+1.00 DU          Nur ein Wasser, bitte.
+      heard: Nur ein Wasser, bitte.
+1.00 DU          Für mich nur ein stilles Wasser, bitte.
+      heard: Für mich nur ein stilles Wasser, bitte.
+1.00 N           Der Schlüsseldienst kommt nach zwanzig Minuten. Er drückt den Schlüssel von innen heraus. Zwei Minuten Arbeit.
+      heard: Der Schlüsseldienst kommt nach 20 Minuten. Er drückt den Schlüssel von innen heraus. 2 Minuten Arbeit.
+1.00 N           Die Rechnung: neunundachtzig Taler. Und die Firma informiert Frau Neumann.
+      heard: Die Rechnung 89 Taler und die Firma informiert Frau Neumann
+1.00 JONAS       Der Schlüsseldienst? Echt jetzt? Mein Fehler. Ich bezahle die Hälfte.
+      heard: Der Schlüsseldienst? Echt jetzt. Mein Fehler. Ich bezahle die Hälfte.
+1.00 JONAS       Ich bin Jonas. Komm rein! Dein Zimmer ist das zweite links.
+      heard: Ich bin Jonas. Komm rein. Dein Zimmer ist das zweite links.
+1.00 JONAS       Das wird. Am Anfang ist alles neu. Ich zeig dir morgen die Gegend.
+      heard: Das wird. Am Anfang ist alles neu. Ich zeig dir morgen die Gegend.
+1.00 DU          Schön! Aber alles ist ein bisschen kompliziert.
+      heard: Schön, aber alles ist ein bisschen kompliziert.
+1.00 JONAS       Ich weiß, ich weiß. Ab jetzt ziehe ich den Schlüssel immer ab. Versprochen.
+      heard: Ich weiß, ich weiß. Ab jetzt ziehe ich den Schlüssel immer ab. Versprochen.
+1.00 DU          Du hast mich nicht gehört! Ich habe lange gewartet.
+      heard: Du hast mich nicht gehört.  Ich habe lange gewartet.
+1.00 DU          Ehrlich gesagt: Ich stand eine ganze Weile vor der Tür.
+      heard: Ehrlich gesagt, ich stand eine ganze Weile vor der Tür.
+1.00 JONAS       Elektronisch, mit Gitarre. Ich spiele dir mal was vor – leise, versprochen.
+      heard: Elektronisch mit Gitarre.  Ich spiele dir mal was vor, leise, versprochen.
+1.00 DU          Was für Musik machst du eigentlich?
+      heard: Was für Musik machst du eigentlich?
+1.00 JONAS       Moment – was ist das für ein Schlüssel? Der Anhänger ist ja uralt.
+      heard: Moment, was ist das für ein Schlüssel?  Der Anhänger ist ja Uralt.
+1.00 JONAS       Null? Im Haus Morgen fangen die Wohnungen bei eins an. Eine Wohnung null gibt es nicht.
+      heard: 0. Im Haus morgen fangen die Wohnungen bei 1 an. Eine Wohnung 0 gibt es nicht.
+1.00 N           Welche Tür öffnet dieser Schlüssel?
+      heard: Welche Tür öffnet dieser Schlüssel?
