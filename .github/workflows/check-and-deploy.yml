@@ -129,7 +129,7 @@ jobs:
         with: { name: book-voice, path: "${{ runner.temp }}/v", retention-days: 2 }
 
   test_account:
-    if: inputs.test_account != '
+    if: inputs.test_account != ''
     runs-on: ubuntu-latest
     env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
     steps:
