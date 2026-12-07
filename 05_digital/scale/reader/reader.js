@@ -221,7 +221,30 @@
   function here() { var m = (location.hash || "").match(/^#k(\d+)\/?(\w+)?/); if (!m) return null; var ch = B.chapters.filter(function (c) { return String(c.kap) === m[1]; })[0]; if (!ch) return null;
     var tab = ({ grammatik: "grammar", wortschatz: "words", uebungen: "practice", sprechen: "speak", transkript: "video" })[(m[2] || "").toLowerCase()] || m[2] || "start"; if (TABS.indexOf(tab) < 0) tab = "start"; return { ch: ch, tab: tab }; }
   function bookHref(no) { return "/band" + no + "/"; }
+  // audit #37 / #66: the fixed headings of the book pages follow the chosen language (German stays next to it,
+  // because it is the language being learned); the English-only "Editorial introduction" / "Format" labels too
+  var UIL = {
+    "Editorial introduction": { en: "About this video", ar: "عن الفيديو ده", de: "Über dieses Video" },
+    "Format:": { en: "Format:", ar: "الشكل:", de: "Format:" },
+    "Original video dialogue": { en: "Original video dialogue", ar: "حوار الفيديو الأصلي", de: "Originaldialog aus dem Video" },
+    "Sprech-Mission": { en: "Sprech-Mission · Speaking mission", ar: "Sprech-Mission · مهمة الكلام", de: "Sprech-Mission" },
+    "Vorbereitung": { en: "Vorbereitung · Preparation", ar: "Vorbereitung · التحضير", de: "Vorbereitung" },
+    "Satzanfänge": { en: "Satzanfänge · Sentence starters", ar: "Satzanfänge · بدايات جمل", de: "Satzanfänge" },
+    "Checkliste": { en: "Checkliste · Checklist", ar: "Checkliste · قائمة المراجعة", de: "Checkliste" },
+    "Aus dem Video": { en: "Aus dem Video · From the video", ar: "Aus dem Video · من الفيديو", de: "Aus dem Video" },
+    "Neu geschrieben": { en: "Neu geschrieben · New examples", ar: "Neu geschrieben · أمثلة جديدة", de: "Neu geschrieben" },
+    "Weitere Beispiele": { en: "Weitere Beispiele · More examples", ar: "Weitere Beispiele · أمثلة أكتر", de: "Weitere Beispiele" },
+    "Im Video:": { en: "Im Video · In the video:", ar: "Im Video · في الفيديو:", de: "Im Video:" },
+    "Hören & nachsprechen:": { en: "Hören & nachsprechen · Listen and repeat:", ar: "Hören & nachsprechen · اسمع وكرّر:", de: "Hören & nachsprechen:" }
+  };
+  function uiLabels() {
+    $$(".tag, .mission h3, .mission h4, .notice > b, .card > b, p > b").forEach(function (e) {
+      if (e.dataset.dl) return; var k = e.textContent.trim(), m = UIL[k]; if (!m) return;
+      e.dataset.dl = "1"; e.textContent = m[lang] || m.en;
+    });
+  }
   function decorate() {
+    try { uiLabels(); } catch (e) {}
     var h = here(), body = $("#tabBody");
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);
@@ -266,6 +289,16 @@
       bar.innerHTML = (prev ? '<a class="btn sec" href="' + prev.href + '">' + esc(prev.txt) + "</a>" : "<span></span>") +
         '<span class="dabei-dots" aria-hidden="true">' + TABS.map(function (x, k) { return '<i class="' + (k === ti ? "on" : k < ti ? "past" : "") + '"></i>'; }).join("") + "</span>" +
         '<a class="btn" href="' + nxt.href + '">' + esc(nxt.txt) + "</a>";
+      // audit #16: a question about this chapter goes straight to the trainer chat on the platform, chapter already named
+      if (!$(".dabei-ask", body)) {
+        var AQ = { en: ["Stuck on something in this chapter?", "Ask your trainer", "Your trainer answers in the chat on the platform."], ar: ["في حاجة مش واضحة في الفصل ده؟", "اسأل الترينر", "الترينر بيرد عليك في الشات على المنصة."], de: ["Etwas in diesem Kapitel unklar?", "Frag deinen Trainer", "Dein Trainer antwortet im Chat auf der Plattform."] }[lang] || [];
+        var hs = location.hostname, mainA = /^books\./.test(hs) ? "https://" + hs.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
+        var ref = (B.book.code || ("Band " + NO)) + " · Kapitel " + ch.kap + " (" + (ch.title_de || "") + ") · " + (TABN[TABS[ti]] || "") + ": ";
+        var ask = document.createElement("aside"); ask.className = "dabei-ask";
+        ask.style.cssText = "margin:22px 0 8px;padding:14px 16px;border:1.5px dashed #9bb59b;border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f7faf7";
+        ask.innerHTML = '<span style="font-size:24px" aria-hidden="true">💬</span><span style="flex:1;min-width:180px"><b>' + esc(AQ[0]) + "</b><br><small>" + esc(AQ[2]) + '</small></span><a class="btn" href="' + mainA + "?ask=" + encodeURIComponent(ref) + '#msgs">' + esc(AQ[1]) + " →</a>";
+        body.appendChild(ask);
+      }
       body.appendChild(bar);
       $$("a", bar).forEach(function (a) { if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); }); });
     }
@@ -430,7 +463,64 @@
   wSync().then(wBadge);
   if (qs.get("review") === "1") setTimeout(function () { wButton(); review(); }, 600);
 
+  // ---------- phones and tablets (audit #63, #64, #72) ----------
+  // 1) up to 1100 px the chapter list becomes the ☰ drawer, so the video and the transcript keep a readable width;
+  // 2) up to 900 px the transcript moves directly under the video (its own scroll box, can be folded) instead of
+  //    below all the exercises; 3) a fixed bottom bar keeps "Next" in reach on every screen.
+  var MT = { en: ["Transcript", "Show", "Hide", "Next"], ar: ["الترانسكريبت", "اعرض", "اخفي", "التالي"], de: ["Transkript", "zeigen", "ausblenden", "Weiter"] }[lang] || ["Transcript", "Show", "Hide", "Next"];
+  (function () {
+    var css = document.createElement("style");
+    css.textContent = "@media (max-width:1100px) and (min-width:901px){.layout{grid-template-columns:1fr!important}.sidebar{position:fixed!important;left:0;top:52px;width:86vw;max-width:330px;z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3);max-height:calc(100vh - 60px);overflow:auto}.sidebar.open{transform:none}.menu-btn{display:inline-block!important}}" +
+      ".dabei-txm{margin:12px 0;border:1.5px solid #cfd8cf;border-radius:12px;background:#fff;overflow:hidden}.dabei-txm>.dabei-txh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-weight:700;background:#f4f7f4}" +
+      ".dabei-txm>.dabei-txh button{font:600 14px system-ui,sans-serif;border:1px solid #1E5631;background:#fff;color:#1E5631;border-radius:999px;padding:6px 14px;min-height:36px}" +
+      ".dabei-txm .transcript{max-height:46vh!important;overflow:auto!important;padding:0 10px}.dabei-txm.fold .transcript,.dabei-txm.fold .toggles,.dabei-txm.fold .notice{display:none}" +
+      ".dabei-txm .seg{opacity:1!important}.dabei-dock{display:flex}.dabei-dock .dabei-nx{background:#F5B700!important;color:#0B1222!important;margin-inline-start:auto;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      "@media (max-width:900px){.dabei-home{left:0;right:0;bottom:0;inset-inline-start:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12);border-radius:0}.dabei-home a{padding:10px 12px;font-size:13px}body{padding-bottom:76px}}";
+    document.head.appendChild(css);
+  })();
+  function mobileLayout() {
+    var wrap = $(".player-wrap"), pl = wrap && $(".player", wrap), col = wrap && wrap.children[1];
+    if (wrap && pl && col && !col.classList.contains("dabei-txm") && $(".transcript", col) && matchMedia("(max-width:900px)").matches) {
+      var anchor = $(".pctl", pl) || $(".ratio", pl);
+      col.classList.add("dabei-txm");
+      var h = document.createElement("div"); h.className = "dabei-txh"; h.innerHTML = "<span>📜 " + esc(MT[0]) + '</span><button type="button" aria-expanded="true">' + esc(MT[2]) + "</button>";
+      col.insertBefore(h, col.firstChild);
+      $("button", h).onclick = function () { var f = col.classList.toggle("fold"); this.textContent = f ? MT[1] : MT[2]; this.setAttribute("aria-expanded", String(!f)); };
+      if (anchor && anchor.nextSibling) pl.insertBefore(col, anchor.nextSibling); else pl.appendChild(col);
+    }
+    // the sticky "Next": a copy of the chapter navigation's next link in the bottom bar
+    var home = $(".dabei-home"), nx = $(".dabei-next a.btn:last-child");
+    if (home) {
+      var f = $(".dabei-nx", home);
+      if (!nx) { if (f) f.remove(); return; }
+      if (!f) { f = document.createElement("a"); f.className = "dabei-nx"; home.appendChild(f); home.classList.add("dabei-dock");
+        f.addEventListener("click", function () { if ((f.getAttribute("href") || "").charAt(0) === "#") setTimeout(function () { window.scrollTo(0, 0); }, 0); }); }
+      if (f.getAttribute("href") !== nx.getAttribute("href")) { f.setAttribute("href", nx.getAttribute("href")); f.textContent = nx.textContent.replace(/^(Next|Weiter|التالي)\s*:\s*/, MT[3] + ": "); f.title = nx.textContent; }
+    }
+  }
+  // ---------- scene links play here, not on YouTube (audit #65) ----------
+  function playHere(id, t) {
+    var old = $(".dabei-yt"); if (old) old.remove();
+    var m = document.createElement("div"); m.className = "dabei-yt"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = '<div class="dabei-yt-in"><button type="button" class="dabei-yt-x" aria-label="close">✕</button><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + "?start=" + Math.max(0, Math.floor(t)) + '&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" title="Video"></iframe></div></div>';
+    m.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:14px";
+    $(".dabei-yt-in", m).style.cssText = "width:min(960px,100%);position:relative";
+    $(".dabei-yt-x", m).style.cssText = "position:absolute;top:-44px;inset-inline-end:0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer";
+    var close = function () { m.remove(); document.removeEventListener("keydown", esc2); };
+    var esc2 = function (e) { if (e.key === "Escape") close(); };
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.classList.contains("dabei-yt-x")) close(); });
+    document.addEventListener("keydown", esc2); document.body.appendChild(m); $(".dabei-yt-x", m).focus();
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest(".jump[data-t], a[href*='youtube.com/watch?v=']"); if (!el) return;
+    var m0 = (location.hash || "").match(/^#k(\d+)/), cur = m0 ? B.chapters.filter(function (c) { return String(c.kap) === m0[1]; })[0] : null, id = null, t = 0;
+    if (el.matches(".jump")) { id = cur && cur.video_id; t = +el.dataset.t || 0; }
+    else { var u; try { u = new URL(el.href); } catch (x) { return; } id = u.searchParams.get("v"); t = parseInt(u.searchParams.get("t") || "0", 10) || 0; }
+    if (!id) return;
+    e.preventDefault(); e.stopPropagation(); playHere(id, t);
+  }, true);
+
   var pend = 0;
-  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); mobileLayout(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("hashchange", function () { stopVideo(); });
 })();
