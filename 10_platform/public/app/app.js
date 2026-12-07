@@ -483,7 +483,7 @@
       <div><label class="f">${X.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" value="${esc(u.phone || "")}" placeholder="01xxxxxxxxx"></div><div><label class="f">${X.country}</label><input class="f" name="country" required maxlength="60" value="${esc(u.country)}"></div>
       <div><label class="f">${X.city}</label><input class="f" name="city" maxlength="60" value="${esc(u.city)}"></div><div><label class="f">${X.bdate}</label><input class="f" type="date" name="birth_date" required value="${esc(u.birth_date)}" max="${new Date().toISOString().slice(0, 10)}"></div>
       <div><label class="f">${X.bplace}</label><input class="f" name="birth_place" maxlength="60" value="${esc(u.birth_place)}"></div></div><button class="btn gold" style="margin-top:14px">${X.cpSave}</button> <span class="msg" id="cpm"></span></form></div>`;
-    $("#cpf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await post("/api/me/profile", { ...d, profile: 1 }); if (!r.ok) { $("#cpm").className = "msg err"; $("#cpm").textContent = r.error || "✗"; return; } location.replace("/app/#home"); location.reload(); };
+    $("#cpf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await post("/api/me/profile", { ...d, profile: 1 }); if (!r.ok) { $("#cpm").className = "msg err"; $("#cpm").textContent = r.error || "✗"; return; } history.replaceState(null, "", "/app/" + location.search + "#home"); location.reload(); };   // one reload, always on Home (audit #8)
   };
   views.profile = async () => profileForm(false);
   if (!ME.user.basics) { profileForm(true); return; }
