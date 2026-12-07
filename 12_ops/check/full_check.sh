@@ -70,7 +70,7 @@ fi
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
-TESTS="aikeys_unit.mjs|3|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
+TESTS="aikeys_unit.mjs|3|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_play.js|15|0|count

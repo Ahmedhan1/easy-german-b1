@@ -1257,7 +1257,10 @@ async function studentApi(req, env, p, ctx) {
     const email = b.email !== undefined ? normEmail(b.email) : u.email || "", emailChanged = !!email && email !== (u.email || "");
     // changing the password or the email needs the current password (a stolen session alone can't take the account over);
     // an account made with Google has no password yet and sets its first one without it
-    if ((b.password || emailChanged) && u.pass && !(await checkPw(String(b.current || ""), u.pass))) return json({ ok: false, error: CUR, code: "current" }, 403);
+    if ((b.password || emailChanged) && u.pass) {
+      if (await limited(env, "cur:" + u.id, 10, 900)) return json({ ok: false, error: M[L0].many }, 429);   // no password guessing through this form
+      if (!(await checkPw(String(b.current || ""), u.pass))) return json({ ok: false, error: CUR, code: "current" }, 403);
+    }
     if (emailChanged) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: BADMAIL }, 400);
       if (await DB.prepare("SELECT id FROM users WHERE email = ?1 AND id <> ?2").bind(email, u.id).first()) return json({ ok: false, error: M[L0].exists }, 409);
