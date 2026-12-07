@@ -29,7 +29,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const key = en.lic_key; ok('enrolled, key created', !!key);
     // no progress yet
     await sp.goto(L + '/app/'); await sp.waitForSelector('#contC h3'); await sp.waitForTimeout(1000);
-    ok('continue card without progress invites to start', /افتح أي كتاب|Open any book|Öffne ein Buch/.test(await sp.$eval('#contC', (e) => e.innerText)));
+    ok('continue card without progress invites to start', /افتح أي كتاب|Open any book|Öffne ein Buch|ابدأ من أول فصل|Start with the first chapter|Starte mit dem ersten Kapitel/.test(await sp.$eval('#contC', (e) => e.innerText)));
     ok('Grammar Compass card links to /kompass/a1', (await sp.$eval('#contBox a[href*=kompass]', (a) => a.getAttribute('href'))) === '/api/me/books?to=%2Fkompass%2Fa1');
     // progress as the books save it
     const nk = key.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-'), t = Date.now();
@@ -40,10 +40,10 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('older book listed as a second link', (await sp.$$('#contC a.pill')).length === 1);
     ok('no horizontal overflow at 360 px (home)', await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     // one click into that chapter of the book
-    const [bp] = await Promise.all([sc.waitForEvent('page'), sp.click('#contC .btn.gold')]);
+    // the book opens in the same tab (audit #70: a new tab from the sign-in redirect was blocked in some browsers)
+    await sp.click('#contC .btn.gold'); const bp = sp;
     await bp.waitForURL(/\/band2\/#k3/, { timeout: 15000 }).catch(() => {});
     ok('one click opens the book at that chapter', bp.url() === BK + '/band2/#k3', bp.url());
-    await bp.close();
     // Germany step by step in three languages
     for (const lg of ['ar', 'en', 'de']) {
       await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-l]');

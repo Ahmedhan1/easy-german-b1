@@ -24,8 +24,11 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.goto(L + '/app/?lang=en#read'); await p.waitForSelector('[data-lgo]', { timeout: 15000 });
     ok('reading A1: the 3 sample texts', (await p.$$('[data-lgo]')).length === 3, String((await p.$$('[data-lgo]')).length));
     ok('reading A1: trial note with packages', /free trial/i.test(await p.textContent('#view')));
-    await p.click('[data-lv=A2]'); await p.waitForTimeout(800);
-    ok('reading A2: lock card, no texts', !!(await p.$('.lockc')) && !(await p.$('[data-lgo]')));
+    // audit #60/#90: a level outside the plan is a disabled lock button (it cannot be opened at all) + a link to the packages
+    ok('reading A2: lock button, disabled, with the reason', await p.$eval('.lvlock:has-text("A2")', (e) => e.disabled && /not in your/i.test(e.title)).catch(() => false));
+    ok('reading: link to the packages next to the locked levels', !!(await p.$('#view a[href="#shop"]')));
+    await p.evaluate(() => { location.hash = '#read'; }); await p.waitForTimeout(300);
+    ok('reading A2 cannot be forced open (only A1 sample texts shown)', (await p.$$('[data-lgo]')).length === 3);
     await p.goto(L + '/app/?lang=en#gram'); await p.waitForTimeout(1500);
     ok('grammar: 4 sample topics', (await p.$$eval('#view [data-lgo], #view .card .btn', (x) => x.length)) > 0);
     await p.goto(L + '/app/?lang=en#beruf'); await p.waitForSelector('.lockc', { timeout: 15000 });
@@ -33,7 +36,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('horizontal overflow: none on 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     // book A1.1 on the books site
     await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#trialC a[href*="band1"]');
-    const [bp] = await Promise.all([c.waitForEvent('page'), p.click('#trialC a[href*="band1"]')]);
+    // audit #70: the book opens in the same tab (a new tab from the sign-in redirect was blocked in some browsers)
+    ok('book link opens in the same tab', await p.$eval('#trialC a[href*="band1"]', (a) => a.target !== '_blank'));
+    await p.click('#trialC a[href*="band1"]'); const bp = p;
     await bp.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 20000 }); await bp.waitForTimeout(1500);
     // the local books copy may hold only some bands (then 404); what counts here is that the licence lets band 1 through
     const r1 = await bp.goto(BK + '/band1/');
@@ -48,8 +53,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('the trial book key now opens the A2 books', JSON.stringify(sql(`SELECT lic_key FROM users WHERE id = ${uid}`)[0].lic_key || '').length > 5);
     await p.goto(L + '/app/?lang=en#read'); await p.reload(); await p.waitForSelector('[data-lgo]', { timeout: 15000 });
     ok('paid A2: reading opens on A2 with its texts', (await p.$$('[data-lgo]')).length >= 10 && (await p.$eval('[data-lv=A2]', (e) => e.getAttribute('aria-pressed'))) === 'true');
-    await p.click('[data-lv=B1]'); await p.waitForTimeout(800);
-    ok('paid A2: B1 shows «not in your plan»', /not in your plan/i.test(await p.textContent('#view')));
+    ok('paid A2: B1 is a locked level («not in your plan»)', await p.$eval('.lvlock:has-text("B1")', (e) => e.disabled && /not in your plan/i.test(e.title)).catch(() => false));
+    ok('paid A2: A1 (trial level) is locked again after enrolment', await p.$eval('.lvlock:has-text("A1")', (e) => e.disabled).catch(() => false));
     ok('no JS errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

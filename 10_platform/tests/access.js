@@ -22,7 +22,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   ok('student registered (not subscribed)', r.ok); const cookies = await rc.cookies(); await rc.close();
   for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 800 }]]) {
     const c = await b.newContext({ viewport: vp, locale: 'ar' }); await c.addCookies(cookies);
-    await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); if (!sessionStorage.getItem('t0')) { sessionStorage.setItem('t0', '1'); localStorage.removeItem('dd_cart'); } } catch (e) {} });
+    await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); if (!sessionStorage.getItem('t0')) { sessionStorage.setItem('t0', '1'); Object.keys(localStorage).filter((k) => k.startsWith('dd_cart')).forEach((k) => localStorage.removeItem(k)); } } catch (e) {} });
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
     const learnReq = []; p.on('request', (q) => { if (/\/learn\/(?!img\/|voice\.json)[\w-]+\.json|\/app\/videos\.json/.test(q.url())) learnReq.push(q.url()); });
     await p.goto(L + '/app/#home'); await p.waitForSelector('#nav button[data-v=shop]', { timeout: 15000 });
@@ -38,7 +38,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
     ok(tag + ': server refuses the content to this student', (await p.evaluate(() => fetch('/learn/reading.json').then((r) => r.status))) === 403);
     await p.click('#nav button[data-v=shop]'); await p.waitForSelector('.shopc .sb');
     await p.click('.shopc .sb [data-cart]'); await p.waitForTimeout(400);
-    const cart = await p.evaluate(() => JSON.parse(localStorage.getItem('dd_cart') || '[]'));
+    const cart = await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_cart')) || 'x') || '[]'));
     ok(tag + ': add a bundle to the cart from the app', cart.length === 1 && cart[0].t === 'k', JSON.stringify(cart));
     ok(tag + ': cart button shows the count and leads to the shop', /\(1\)/.test(await p.textContent('.shopc .shh a')) && /\/shop\/#cart$/.test(await p.getAttribute('.shopc .shh a', 'href')));
     await p.click('.shopc .sbl summary'); ok(tag + ': every book with its price', (await p.$$('.shopc .sbl li')).length >= 20);

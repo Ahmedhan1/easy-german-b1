@@ -36,8 +36,9 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await cp.screenshot({ path: __P.join(__OUT, 'p4_cert_placement.png') });
   // 4 incomplete profile gate (API register w/o birth date)
   const gc = await mk('en'), g = await gc.newPage(); await g.goto(B + '/'); await g.evaluate(() => fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Google User', phone: '0122' + String(Date.now()).slice(-7), password: 'secret123' }) }));
-  await g.goto(B + '/app/'); await g.waitForSelector('#cpf'); out('PROFILE gate: ' + (await g.$eval('#view h2', (e) => e.innerText)));
-  await g.fill('#cpf [name=first_name]', 'Google'); await g.fill('#cpf [name=last_name]', 'User'); await g.fill('#cpf [name=country]', 'Egypt'); await g.fill('#cpf [name=birth_date]', '1995-01-01'); await Promise.all([g.waitForNavigation({ waitUntil: 'load' }), g.click('#cpf button')]); await g.waitForSelector('#nav button');  // saving reloads the page out('after profile: ' + (await g.$$eval('#nav button', (e) => e.length)) + ' tabs');
+  // name + phone are enough to open the app (audit #33/#92); birth date and country are asked on the profile page, not as a gate
+  await g.goto(B + '/app/'); await g.waitForSelector('#nav button'); out('PROFILE gate for name + phone only: ' + ((await g.$('#cpf')) ? 'shown (wrong)' : 'not shown'));
+  await g.goto(B + '/app/#acct'); await g.click('[data-go=profile]'); await g.waitForSelector('#cpf'); await g.fill('#cpf [name=country]', 'Egypt'); await g.fill('#cpf [name=birth_date]', '1995-01-01'); await g.click('#cpf button'); await g.waitForTimeout(1500); await g.waitForSelector('#nav button');
   // 5 level exam -> exam certificate with points
   await a.click('button[data-v=students]'); await a.waitForSelector('#stT'); const sid = await a.$eval(`#stT tr[data-q*="${EM}"] [data-enroll]`, (e) => e.dataset.enroll).catch(() => null);
   if (sid) { await a.click(`#stT tr[data-q*="${EM}"] details summary`); await a.check(`[data-lv="${sid}"][value=A1]`); a.once('dialog', (d) => d.accept()); await a.click(`[data-enroll="${sid}"]`); await a.waitForTimeout(1200);

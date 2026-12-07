@@ -56,7 +56,7 @@ const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(
   ok('order: the server prices it (A1 bundle 299 + B1.1 85 = 384), drops the single A1.3 and unknown books', o && o.total === 384 && o.items.length === 2 && JSON.stringify(o.bands) === '[1,2,3,4,5,21]', JSON.stringify(o).slice(0, 200));
   ok('order id looks like DDXXXXXX', /^DD[A-Z0-9]{6}$/.test(o?.id || ''));
   const wa = decodeURIComponent(o?.wa || '');
-  ok('WhatsApp message has the order, the customer, the total and the admin link', /wa\.me\/201011876425/.test(o?.wa || '') && wa.includes(o.id) && wa.includes('0102' + ts) && /384/.test(wa) && wa.includes('/admin/#order=' + o.id));
+  ok('WhatsApp message has the order, the customer and the total, and no admin link (audit #50)', /wa\.me\/201011876425/.test(o?.wa || '') && wa.includes(o.id) && wa.includes('0102' + ts) && /384/.test(wa) && !wa.includes('/admin/'));
   ok('still no PDF before the payment is approved', (await call(sp, '/api/shop/pdf?band=21')).s === 403);
   ok('receipt: a text file is refused', (await call(sp, '/api/shop/receipt?id=' + o.id, 'POST', Buffer.from('x'.repeat(3000)).toString('base64'), 'text/plain')).s === 415);
   ok('receipt: someone else\'s order is refused', (await call(sp, '/api/shop/receipt?id=DDNOTYOU', 'POST', PNG, 'image/png')).s === 404);

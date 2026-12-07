@@ -109,7 +109,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     else ok(lg + ': flashcards (nothing due)', true);
     const typeBtn = await p.$('[data-lgo*="type"]');
     if (typeBtn) { await typeBtn.click(); await p.waitForSelector('#wIn');
-      const ans = await p.evaluate(() => { const L = JSON.parse(localStorage.getItem('dd_learn')); const m = document.querySelector('.fc .m').textContent; const e = Object.entries(L.words).find(([, v]) => v && (v[1] === m || v[2] === m)); return e ? e[0] : ''; });
+      const ans = await p.evaluate(() => { const L = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_learn')))); const m = document.querySelector('.fc .m').textContent; const e = Object.entries(L.words).find(([, v]) => v && (v[1] === m || v[2] === m)); return e ? e[0] : ''; });
       await p.fill('#wIn', ans); await p.click('#wChk');
       ok(lg + ': typing trainer accepts the right word', /✓/.test(await p.$eval('#wFb', (e) => e.textContent)), ans);
     } else ok(lg + ': typing trainer (nothing due)', true);

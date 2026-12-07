@@ -37,7 +37,7 @@ const probe = (p) => p.evaluate(() => {
       for (const [v, sel] of [['read', '[data-lgo]'], ['hear', '[data-lgo]'], ['prep', '#mockCard [data-lgo]']]) {
         await p.goto(L + '/app/?lang=' + lg + '#' + v); await p.reload(); const e = await p.waitForSelector(sel, { timeout: 15000 }).catch(() => null);
         if (!e) { ok(`${lg} app ${v} detail: opens`, false); continue; } await e.click(); await p.waitForTimeout(1200);
-        if (v === 'prep') { await p.click('#mkGo').catch(() => {}); await p.waitForTimeout(800); }
+        if (v === 'prep') { await p.click('#mockCard [data-lgo]').catch(() => {}); await p.waitForTimeout(800); }
         await check(`app ${v} detail`);
       }
       await c.close();

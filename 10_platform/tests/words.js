@@ -23,7 +23,8 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await sp.goto(L + '/app/'); await sp.waitForSelector('#wordsC', { timeout: 15000 });
     ok('«My words» card invites to save words while the bank is empty', /☆/.test(await sp.$eval('#wordsC', (e) => e.innerText)) && !(await sp.$('#wordsC a')));
     // into the book with one click (signed link), then the Words tab of chapter 1
-    const [bp] = await Promise.all([sc.waitForEvent('page'), sp.click('#contC a.btn')]);
+    // the book opens in the same tab (audit #70); the app stays reachable in a second tab
+    const bp = await sc.newPage(); await bp.goto(await sp.$eval('#contC a.btn', (a) => a.href));
     bp.on('pageerror', (e) => errs.push('book: ' + e.message)); const cons = []; bp.on('console', (m) => cons.push(m.type() + ': ' + m.text()));
     await bp.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }); await bp.waitForTimeout(800);
     await bp.goto(BK + '/band2/?lang=ar#k1/words'); await bp.waitForSelector('.vcard .dabei-save', { timeout: 15000 });
@@ -76,10 +77,11 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('reviewed words are scheduled in the future', live.every((o) => o.due > Date.now() && o.box >= 1));
     ok('Arabic meaning stored with the word', live.some((o) => /[؀-ۿ]/.test(o.ar || '')));
     // remove one word (in the book), then a second device sees the same bank
-    await bp.reload(); await bp.waitForSelector('.vcard .dabei-save[aria-pressed=true]');
+    await bp.waitForTimeout(1500); await bp.reload(); await bp.waitForSelector('.vcard .dabei-save[aria-pressed=true]', { timeout: 45000 });   // the bank is saved in the background: give a slow CI runner time
     await (await bp.$$('.vcard .dabei-save'))[0].click(); await bp.waitForTimeout(2200);
     const c2 = await b.newContext(), p2 = await c2.newPage(); p2.on('pageerror', (e) => errs.push('device2: ' + e.message));
-    await p2.goto(BK + '/'); await p2.fill('#k', key); await p2.keyboard.press('Enter'); await p2.waitForTimeout(2000);
+    // account keys are not typed on the books site any more: the second device signs in through the platform link
+    await sp.goto(L + '/app/#home'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await p2.goto(await sp.$eval('#contC a.btn', (a) => a.href)); await p2.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }).catch(() => {});
     await p2.goto(BK + '/band2/?lang=en#k1/words'); await p2.waitForSelector('.vcard .dabei-save'); await p2.waitForTimeout(1500);
     ok('second device: same saved words (minus the removed one)', (await p2.$$('.dabei-save[aria-pressed=true]')).length === nCards - 1, String((await p2.$$('.dabei-save[aria-pressed=true]')).length));
     ok('second device: nothing due right now', !/\d/.test(await p2.$eval('#dabeiRev', (e) => e.querySelector('b') ? e.querySelector('b').innerText : '')));
@@ -96,7 +98,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('card links into the review of the book', wh === '/api/me/books?to=%2Fband2%2F%3Freview%3D1', wh);
     const cont = await sp.evaluate(() => fetch('/api/me/continue').then((r) => r.json()));
     ok('word bank never listed as a book in «continue»', (cont.items || []).every((i) => i.band > 0));
-    const [rp] = await Promise.all([sc.waitForEvent('page'), sp.click('#wordsC a')]);
+    const rp = await sc.newPage(); await rp.goto(await sp.$eval('#wordsC a', (a) => a.href));
     rp.on('pageerror', (e) => errs.push('review: ' + e.message));
     await rp.waitForSelector('#dabeiReview .rv-de', { timeout: 20000 }).catch(() => {});
     ok('one click opens the review with the due words', !!(await rp.$('#dabeiReview .rv-de')) && /\b2 /.test(await rp.$eval('.rv-stat', (e) => e.innerText).catch(() => '')), await rp.$eval('.rv-stat', (e) => e.innerText).catch(() => 'no review'));

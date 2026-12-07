@@ -16,7 +16,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const tag = vp.width < 500 ? 'phone' : 'desktop';
       // after a reload the app opens «exam training»; the mock exam card offers «continue»
       const resume = async () => { await p.reload(); await p.waitForSelector('#mockCard [data-lgo]', { timeout: 20000 }); await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#view .card [data-mmod]'); };
-      const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => d.accept());
+      const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => { errs.push(tag + ': unexpected browser dialog ' + d.message()); d.dismiss(); });   // hand-in must not depend on window.confirm (audit #84)
       const ts = String(Date.now()).slice(-7), email = `mock${ts}@example.com`;
       await p.goto(L + '/account/');
       const rg = await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Mock', last_name: 'Exam', phone: '0105' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), [ts, email]);
@@ -26,7 +26,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       if (!en.ok) throw new Error('enroll ' + JSON.stringify(en));
       await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard', { timeout: 20000 });
       ok(`${tag}: exam training shows the mock exam card with a start button`, !!(await p.$('#mockCard [data-lgo]')));
-      await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#mkGo'); await p.click('#mkGo');
+      await p.click('#mockCard [data-lgo]');   // one click starts the exam (audit #97)
       await p.waitForSelector('[data-mmod]');
       const tabs = await p.$$eval('#view .card [data-mmod]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
       ok(`${tag}: four module tabs (Lesen, Hören, Schreiben, Sprechen)`, ['Lesen', 'Hören', 'Schreiben', 'Sprechen'].every((m) => tabs.some((t) => t.includes(m))), tabs.join(' | '));
@@ -41,9 +41,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${tag}: Hören: play button inside the card with its questions`, await p.$$eval('[data-mplay]', (x) => x.every((b) => b.closest('.card').querySelectorAll('.qz').length > 0)));
       const id = await p.$eval('[data-mplay]', (e) => e.dataset.mplay);
       await p.click(`[data-mplay="${id}"]`); await p.waitForTimeout(300);
-      const plays = await p.evaluate((id) => JSON.parse(localStorage.getItem('dd_mock_B1')).plays[id], id);
+      const plays = await p.evaluate((id) => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).plays[id], id);
       ok(`${tag}: Hören: a play is counted (two allowed)`, plays === 1, String(plays));
-      await p.evaluate((id) => { const s = JSON.parse(localStorage.getItem('dd_mock_B1')); s.plays[id] = 2; localStorage.setItem('dd_mock_B1', JSON.stringify(s)); }, id);
+      await p.evaluate((id) => { const s = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))); s.plays[id] = 2; localStorage.setItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')), JSON.stringify(s)); }, id);
       await resume(); ok(`${tag}: after a reload the exam continues in the same module`, !!(await p.$('[data-mplay]')));
       ok(`${tag}: Hören: after two plays the button is off`, await p.$eval(`[data-mplay="${id}"]`, (b) => b.disabled));
       for (const q of await p.$$('.qz')) await (await q.$('[data-mo]')).click();
@@ -55,21 +55,23 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       await p.fill('#mkW', 'Liebe Anna, vielen Dank für deine Einladung. Leider kann ich am Samstag nicht kommen, weil ich arbeiten muss. Können wir uns am Sonntag treffen? Viele Grüße');
       ok(`${tag}: Schreiben: word counter`, /2[0-9]/.test(await p.textContent('#mkWc')), await p.textContent('#mkWc'));
       // the time of Schreiben runs out → locked, then on to Sprechen
-      await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('dd_mock_B1')); s.end.Schreiben = Date.now() + 1500; localStorage.setItem('dd_mock_B1', JSON.stringify(s)); });
+      await p.evaluate(() => { const s = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))); s.end.Schreiben = Date.now() + 1500; localStorage.setItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')), JSON.stringify(s)); });
       await resume(); await p.waitForTimeout(3500);
-      ok(`${tag}: when the time is up the exam moves on to the next module`, (await p.evaluate(() => JSON.parse(localStorage.getItem('dd_mock_B1')).mod)) === 'Sprechen');
+      ok(`${tag}: when the time is up the exam moves on to the next module`, (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).mod)) === 'Sprechen');
       await p.click('#view [data-mmod="Schreiben"]'); await p.waitForSelector('#mkW');
       ok(`${tag}: Schreiben is locked after its time, the text is kept`, await p.$eval('#mkW', (t) => t.disabled && t.value.length > 50));
       await p.click('#view [data-mmod="Sprechen"]'); await p.waitForTimeout(500);
       ok(`${tag}: Sprechen: task and record button`, /Sprechen/.test(await p.textContent('#view')) && !!(await p.$('#mkRec, .muted')));
+      ok(`${tag}: Sprechen: self-check list inside the exam (audit #84)`, (await p.$$('#view [data-chk^="s"]')).length > 0);
+      ok(`${tag}: Sprechen: prep points are a list, not glued text (audit #84)`, !(await p.$('#view .chip')));
       ok(`${tag}: no horizontal overflow`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       // hand in
-      await p.click('#mkDone'); await p.waitForSelector('#mkNew', { timeout: 10000 });
+      await p.click('#mkDone'); await p.waitForSelector('#mkConf:not([hidden])'); await p.click('#mkYes'); await p.waitForSelector('#mkNew', { timeout: 10000 });
       const res = await p.textContent('#view');
       ok(`${tag}: result: total and per module`, /\d+%/.test(res) && ['Lesen', 'Hören', 'Schreiben'].every((m) => res.includes(m)));
       ok(`${tag}: review lists every question with the right answer`, (await p.$$('#view .card div[style*="border-top"]')).length >= nL);
       await p.check('[data-chk="w0"]'); await p.waitForTimeout(300);
-      ok(`${tag}: self-check of the writing changes the result`, (await p.evaluate(() => JSON.parse(localStorage.getItem('dd_mock_B1')).chk.w0)) === true);
+      ok(`${tag}: self-check of the writing changes the result`, (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).chk.w0)) === true);
       await p.waitForTimeout(2500);
       const lp = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
       ok(`${tag}: result saved in the progress on the server`, lp.data && lp.data.mock && typeof lp.data.mock.B1 === 'number' && lp.data.mock['B1:n'] === 1, JSON.stringify(lp.data && lp.data.mock));

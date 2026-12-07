@@ -10,7 +10,7 @@ const env = { SECRET: "unit-test-secret-at-least-24-chars", ADMIN_PASSWORD: "x",
 let pass = 0, fail = 0; const ok = (n, c, x = "") => { c ? pass++ : fail++; console.log((c ? "PASS " : "FAIL ") + n + (x ? " — " + x : "")); };
 const go = (url, init = {}) => W.fetch(new Request(url, { redirect: "manual", ...init }), env, null);
 const KEY = "ABCD-EFGH-JKLM-NPQR";
-store.set("lic:" + KEY, JSON.stringify({ key: KEY, name: "Unit", note: "dabei:user:1", books: [1, 2, 3, 4, 5], maxDevices: 3, active: true, devices: [] }));
+store.set("lic:" + KEY, JSON.stringify({ key: KEY, name: "Unit", note: "manual", books: [1, 2, 3, 4, 5], maxDevices: 3, active: true, devices: [] }));
 // without the shared secret nothing breaks: old host goes to the new address (key login there)
 let r = await go("https://easydeutsch.pages.dev/a1");
 ok("old host, no session → new address, same page", r.status === 302 && r.headers.get("Location") === "https://books.dabeideutsch.com/a1", r.headers.get("Location"));
@@ -45,7 +45,7 @@ store.set("lic:" + KEY, JSON.stringify({ ...JSON.parse(store.get("lic:" + KEY)),
 r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: KEY, id: "dev2" }) }); ok("paused licence refused", r.status === 403);
 // first sign-in while KV has not reached this location yet: the fresh signed cookie is enough for 10 minutes, not longer
 const K2 = "STAL-EKVX-ABCD-EFGH";
-store.set("lic:" + K2, JSON.stringify({ key: K2, name: "Stale", note: "dabei:user:2", books: [1], maxDevices: 3, active: true, devices: [] }));
+store.set("lic:" + K2, JSON.stringify({ key: K2, name: "Stale", note: "manual", books: [1], maxDevices: 3, active: true, devices: [] }));
 r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K2, id: "devS", hw: "hS", name: "Phone" }) });
 const c2 = (r.headers.get("Set-Cookie") || "").split(";")[0]; ok("stale-KV: activation gives a cookie", r.status === 200 && c2.startsWith("egs="));
 store.set("lic:" + K2, JSON.stringify({ ...JSON.parse(store.get("lic:" + K2)), devices: [] }));   // the read sees the old copy
@@ -55,10 +55,36 @@ const realNow = Date.now; Date.now = () => realNow() + 11 * 6e4;
 r = await go("https://books.dabeideutsch.com/api/check", { headers: { Cookie: c2 } }); ok("stale-KV: after 10 min a device missing from the licence is signed out", r.status === 401 || r.status === 403, r.status);
 Date.now = realNow;
 const K3 = "PAUS-EDXX-ABCD-EFGH";   // own key: the 60 s licence cache of K2 would hide the change
-store.set("lic:" + K3, JSON.stringify({ key: K3, name: "Paused", note: "dabei:user:3", books: [1], maxDevices: 3, active: true, devices: [] }));
+store.set("lic:" + K3, JSON.stringify({ key: K3, name: "Paused", note: "manual", books: [1], maxDevices: 3, active: true, devices: [] }));
 r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K3, id: "devP", hw: "hP" }) });
 const c3 = (r.headers.get("Set-Cookie") || "").split(";")[0];
 store.set("lic:" + K3, JSON.stringify({ ...JSON.parse(store.get("lic:" + K3)), devices: [], active: false }));
 r = await go("https://books.dabeideutsch.com/api/check", { headers: { Cookie: c3 } }); ok("stale-KV: paused licence is not opened by the grace", r.status !== 200, r.status);
+// ---- audit 97: account keys cannot be typed in by hand (#75), the free trial reads 2 chapters only (#49), no Compass in the trial (#85)
+const b64u = (u8) => Buffer.from(u8).toString("base64url");
+const ssoTok = async (key) => { const k = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sso-aes:" + store.get("sso:secret"))), "AES-GCM", false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12)); return b64u(iv) + "." + b64u(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify({ k: key, n: "Unit", e: Date.now() + 12e4 }))))); };
+const KA = "ACCT-KEYS-BOUN-DXYZ", KT = "TRIA-LKEY-ONLY-A11X";
+store.set("lic:" + KA, JSON.stringify({ key: KA, name: "Account", note: "dabei:user:41", books: [1, 2], maxDevices: 3, active: true, devices: [] }));
+store.set("lic:" + KT, JSON.stringify({ key: KT, name: "Trial", note: "dabei:user:42:trial", books: [1], maxDevices: 3, active: true, devices: [] }));
+r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: KA, id: "devA", hw: "hA" }) });
+ok("account key typed by hand → refused with «open from your account»", r.status === 403 && (await r.json()).code === "account");
+r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sso: await ssoTok(KA), id: "devA", hw: "hA" }) });
+ok("account key through the account link → signed in", r.status === 200 && (r.headers.get("Set-Cookie") || "").startsWith("egs="));
+const chs = Array.from({ length: 13 }, (_, i) => ({ kap: i + 1, title_de: "Kapitel-Titel " + (i + 1), title_en: "T" + (i + 1), transcript: [{ de: "GEHEIMTEXT-" + (i + 1) }] }));
+store.set("asset:/band1/book-data.js", "window.BOOK = " + JSON.stringify({ book: { no: 1 }, chapters: chs }) + ";");
+r = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sso: await ssoTok(KT), id: "devT", hw: "hT" }) });
+const cT = (r.headers.get("Set-Cookie") || "").split(";")[0]; ok("trial: signed in through the account link", r.status === 200 && cT.startsWith("egs="));
+r = await go("https://books.dabeideutsch.com/band1/book-data.js", { headers: { Cookie: cT } }); let js = await r.text();
+let BK = null; try { const j0 = js.split("\nwindow.LICENSEE")[0]; BK = JSON.parse(j0.slice(j0.indexOf("{"), j0.lastIndexOf("}") + 1)); } catch {}
+ok("trial: book A1.1 sends 2 chapters only", r.status === 200 && BK && BK.chapters.length === 2, BK ? BK.chapters.length : js.slice(0, 80));
+ok("trial: the text of chapter 3+ is not sent at all", js.includes("GEHEIMTEXT-2") && !js.includes("GEHEIMTEXT-3") && !js.includes("GEHEIMTEXT-13"));
+ok("trial: the book knows 13 chapters and lists the locked ones (titles only)", BK && BK.trial && BK.trial.total === 13 && BK.trial.locked.length === 11 && BK.trial.locked[0].kap === 3);
+store.set("dabei:kompass:A1", JSON.stringify({ topics: [] }));
+r = await go("https://books.dabeideutsch.com/kompass/a1", { headers: { Cookie: cT } }); ok("trial: Grammar Compass is locked", r.status === 403, r.status);
+const cA = await (async () => { const x = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sso: await ssoTok(KA), id: "devA2", hw: "hA2" }) }); return (x.headers.get("Set-Cookie") || "").split(";")[0]; })();
+r = await go("https://books.dabeideutsch.com/band1/book-data.js", { headers: { Cookie: cA } }); js = await r.text();
+ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEHEIMTEXT-13") && !/"trial"/.test(js));
+// (Compass opening for a paid licence is checked in tests/booksui.js against the real book list; here the list is cached empty)
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
