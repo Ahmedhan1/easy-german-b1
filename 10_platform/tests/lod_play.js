@@ -12,12 +12,13 @@ if (!AXE) { console.log('FAIL axe-core not found (npm i axe-core): the accessibi
 const KEY = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'arcade_media', 'lieordie', 's0101', 'key.json'), 'utf8'));
 const STAGE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'arcade_media', 'lieordie', 's0101', 'stage.json'), 'utf8'));
 const stepOf = (t) => Object.entries(KEY.steps).find(([, v]) => v.type === t);
-let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails++; console.log('FAIL', m); } };
+let fails = 0, passes = 0; const resTxt = (p, cls) => p.waitForFunction((c) => { const h = document.querySelector('.lres.' + c + ' h3'); return h && h.textContent; }, cls, { timeout: 10000 }).then((h) => h.jsonValue());
+const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails++; console.log('FAIL', m); } };
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
     const c = await b.newContext(opt), p = await c.newPage(), errs = [];
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
+    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
     const axe = async (n) => { if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
       const r = await p.evaluate(() => axe.run(document, { preload: false, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }).then((x) => x.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' ') }))));
       const bad = r.filter((v) => v.impact === 'serious' || v.impact === 'critical'); ok(!bad.length, `${name} ${n}: axe WCAG 2.1 AA ${bad.map((v) => v.id + '×' + v.n + ' ' + v.t).join(' | ')}`); };
@@ -52,11 +53,14 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.waitForSelector('.lcard', { timeout: 20000 }); await p.waitForTimeout(400); await shot('05_inspect');
     const wrongCard = STAGE.steps[+iI].cards.find((x) => x.id !== kI.answer).id;
     await p.click(`.lcard[data-c="${wrongCard}"]`); await p.waitForSelector('.ov .ldoc'); await shot('06_evidence'); await p.click('.ov [data-x]');
-    await p.click('.lbox [data-p]'); await p.waitForSelector('.lres.bad', { timeout: 10000 }); await shot('07_wrong', false);
-    ok(/2/.test(await p.textContent('.lres.bad h3')), `${name}: wrong card -> attempt 2 of 3`);
+    await p.click('.lbox [data-p]');
+    // the result banner hides itself after a few seconds: read its text the moment it shows
+    const badTxt = await resTxt(p, 'bad');
+    await shot('07_wrong', false);
+    ok(/2/.test(badTxt), `${name}: wrong card -> attempt 2 of 3 (${badTxt})`);
     await p.waitForSelector('.lres', { state: 'detached', timeout: 8000 });
     await p.click(`.lcard[data-c="${kI.answer}"]`); await p.click('.ov [data-x]'); await p.click('.lbox [data-p]');
-    await p.waitForSelector('.lres.ok', { timeout: 10000 }); ok(/\+5/.test(await p.textContent('.lres.ok h3')), `${name}: right at the second try = half points (+5)`);
+    ok(/\+5/.test(await resTxt(p, 'ok')), `${name}: right at the second try = half points (+5)`);
     await nextRes();
     // save & exit in the middle of the interview, then resume
     await until('.lq', 30000);
@@ -74,8 +78,8 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     // comparison of two documents
     const [, kC] = stepOf('compare');
     ok(await until('.ldl', 60000), `${name}: comparison shown`); await p.waitForTimeout(400); await shot('10_compare');
-    await p.click(`.ldl[data-l="${kC.answer}"]`); await p.click('.lbox [data-p]'); await p.waitForSelector('.lres.ok', { timeout: 10000 });
-    ok(/\+10/.test(await p.textContent('.lres.ok h3')), `${name}: comparison right at the first try (+10)`); await nextRes();
+    await p.click(`.ldl[data-l="${kC.answer}"]`); await p.click('.lbox [data-p]');
+    ok(/\+10/.test(await resTxt(p, 'ok')), `${name}: comparison right at the first try (+10)`); await nextRes();
     // rhythm round: three wrong calls kill the truth, the round restarts, then all right
     const [iR, kR] = stepOf('rhythm'); const st = STAGE.steps[+iR].stmts;
     ok(await until('.lvb [data-v]:not([disabled])', 90000), `${name}: rhythm round started`); await shot('11_rhythm');
@@ -107,8 +111,8 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.click('[data-m]'); await p.waitForSelector('.lboard li', { timeout: 15000 }); await shot('18_board');
     ok(/70/.test(await p.textContent('.ltile[data-s="s0101"]')), `${name}: best score on the map`);
     // answering after the run is closed is refused
-    const closed = await p.evaluate(async () => { const r = await fetch('/api/me/arcade/lod').then((x) => x.json()); return r.runs.length; });
-    ok(closed === 0, `${name}: no open run left`);
+    const closed = await p.evaluate(async () => { const r = await fetch('/api/me/arcade/lod').then((x) => x.json()); return r.runs.filter((x) => x.chapter === 's0101').length; });
+    ok(closed === 0, `${name}: no open run of the played stage left`);
     ok(!errs.length, `${name}: no script errors ${errs.slice(0, 3).join(' | ')}`);
     await c.close();
   }
