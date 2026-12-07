@@ -5,7 +5,13 @@
 set -euo pipefail
 SRC=$(cd "$(dirname "$0")/.." && pwd); DST=${1:?path of the dabei-deutsch checkout}
 [ -d "$DST/.git" ] || { echo "not a git checkout: $DST"; exit 1; }
-rsync -a --delete --exclude '.wrangler' --exclude '.dev.vars' --exclude 'node_modules' "$SRC/10_platform/public/" "$DST/site/public/"
+# the lesson content the server gives only to students (see the subscribers-only check in _worker.js: /learn/<name>.json,
+# /learn/lv/<bucket>/ and /app/videos.json) stays private too: only the recordings list and the locked-preview titles go public
+rsync -a --delete --exclude '.wrangler' --exclude '.dev.vars' --exclude 'node_modules' \
+  --include '/learn/voice.json' --exclude '/learn/*.json' --include '/learn/lv/teaser/***' --exclude '/learn/lv/*' --exclude '/app/videos.json' \
+  "$SRC/10_platform/public/" "$DST/site/public/"
+if find "$DST/site/public/learn/lv" -mindepth 1 -maxdepth 1 ! -name teaser 2>/dev/null | grep -q . || [ -e "$DST/site/public/app/videos.json" ]; then
+  echo "subscriber lesson files found in the public repo (site/public/learn, site/public/app/videos.json) – remove them with git rm and run again"; exit 1; fi
 rsync -a --delete "$SRC/10_platform/migrations/" "$DST/site/migrations/"
 cp "$SRC/10_platform/schema.sql" "$SRC/10_platform/wrangler.toml" "$DST/site/"
 for f in _headers align_timing.py patch_app.py stage_from_kv.py wrangler.toml; do cp "$SRC/05_digital/scale/$f" "$DST/books/"; done

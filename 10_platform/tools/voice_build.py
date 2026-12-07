@@ -153,7 +153,7 @@ def qa(want):
             r = difflib.SequenceMatcher(None, norm(t), norm(heard)).ratio()
             f.write(json.dumps({"k": k, "t": t, "h": heard, "r": round(r, 3)}, ensure_ascii=False) + "\n"); f.flush()
     rows = [json.loads(l) for l in open(out, encoding="utf-8")]
-    bad = [x for x in rows if x["r"] < float(os.environ.get("QA_MIN", "0.85"))]
+    bad = [x for x in rows if x.get("r", 1) < float(os.environ.get("QA_MIN", "0.85"))]
     for x in sorted(bad, key=lambda x: x["r"]): print(f'{x["k"]} {x["r"]}  {x["t"]}\n           heard: {x["h"]}')
     print(f"QA: {len(rows) - len(bad)}/{len(rows)} sentences heard as written")
 
@@ -168,7 +168,7 @@ def fix(want):
     out = os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")); log = out + ".fix"
     done = {json.loads(l)["k"] for l in open(log, encoding="utf-8")} if os.path.exists(log) else set()
     bad = [json.loads(l) for l in open(out, encoding="utf-8")]
-    bad = [x for x in bad if x["r"] < float(os.environ.get("QA_MIN", "0.85")) and x["k"] in want and x["k"] not in done]
+    bad = [x for x in bad if x.get("r", 1) < float(os.environ.get("QA_MIN", "0.85")) and x["k"] in want and x["k"] not in done]
     M = WhisperModel(os.environ.get("FIX_MODEL", "medium"), device="cpu", compute_type="int8")
     def norm(s):
         s = re.sub(r"(\d+)[.,](\d+)", r"\1 \2", spoken(s).lower().replace("m²", " quadratmeter"))
