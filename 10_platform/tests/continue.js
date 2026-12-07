@@ -55,8 +55,8 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await sp.check('#de-week1 input[data-ck=week10]'); await sp.reload(); await sp.waitForSelector('[data-ph]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
     ok('checklist tick is remembered', await sp.$eval('#de-week1 input[data-ck=week10]', (e) => e.checked));
     ok('dialogues and official links present', (await sp.$$('details[id^=de-] h4')).length >= 15 && (await sp.$$('details a[href^="https://"]')).length >= 10);
-    await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('#view .card a[href^="https://"]');
-    ok('Watch & learn lists the sources', (await sp.$$('#view .card a[href^="https://"]')).length === G.watch.length, G.watch.length + ' sources');
+    await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('#view .gvl');
+    ok('Watch & learn stays inside the platform (grammar videos, no list of outside sites)', (await sp.$$('#view a[href^="https://"]')).length === 0);
     ok('no AI wording in the new views', !/\b(AI|KI)\b|ذكاء اصطناعي/.test(await sp.$eval('#view', (e) => e.innerText)));
     ok('no JS errors', errs.length === 0, errs.join(' | '));
   } finally { await b.close(); }

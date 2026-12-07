@@ -46,7 +46,7 @@ const J = { 'content-type': 'application/json' };
       ok(`${tag} #80 account page has logout and the profile link`, !!(await p.$('#acctOut')) && !!(await p.$('#view [data-go="profile"]')));
       // #52/#91/#7 files: one place for the course files and the PDF books, with «My orders»
       await p.goto(L + '/app/?lang=en#files'); await p.waitForSelector('#view .topline', { timeout: 15000 }); await p.waitForTimeout(800);
-      ok(`${tag} #51/#91 files page links to My orders`, !!(await p.$('#view a[href="/shop/#mine"]')));
+      ok(`${tag} #51/#91 files page links to My orders`, !!(await p.$('#view a[href="/shop/orders/"]')));
       ok(`${tag} no horizontal overflow on files`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       // #86 the cart belongs to the account
       await p.evaluate((id) => localStorage.setItem('dd_cart_u' + id, JSON.stringify([{ t: 'b', id: 1 }])), ida);

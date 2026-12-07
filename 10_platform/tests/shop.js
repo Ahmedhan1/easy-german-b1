@@ -40,7 +40,8 @@ const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(
       await p.click('#dBody [data-close]');
       await p.click('[data-addk="A1"]');
       const t = await p.textContent('#dBody'); ok('adding the A1 bundle drops the single A1 book (bundle + B1.1 = 384)', (await p.$$('#dBody .ci')).length === 2 && /384/.test(t), t.replace(/\s+/g, ' ').slice(0, 120));
-      await p.click('#dBody [data-go]'); ok('checkout asks a guest to sign in', !!(await p.$('#dBody a[href="/account/?next=/shop/"]')));
+      await p.click('#dBody [data-go]'); await p.waitForURL(/\/shop\/checkout\//); await p.waitForSelector('.sum');
+      ok('checkout (separate page) asks a guest to sign in', !!(await p.$('a[href="/account/?next=%2Fshop%2Fcheckout%2F"]')) && await p.$eval('#place', (e) => e.disabled));
       ok('cart is kept for after sign-in (bundle + B1.1)', JSON.parse(await p.evaluate(() => localStorage.getItem('dd_cart'))).length === 2);
     }
     await c.close();
@@ -92,9 +93,9 @@ const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(
   // second order through the page: B2.1, then rejected with a reason
   await sp.evaluate(() => localStorage.setItem('dd_cart', JSON.stringify([{ t: 'b', id: 12 }])));
   await sp.goto(L + '/shop/?lang=ar'); await sp.waitForSelector('#cartBtn:not([hidden])'); await sp.click('#cartBtn'); await sp.click('#dBody [data-go]');
-  await sp.click('#cf button[type=submit]'); await sp.waitForSelector('#pay:not([hidden]) #rf');
-  const payTxt = await sp.textContent('#pay');
-  ok('payment panel: amount, InstaPay address, account name, payment link, WhatsApp button', /85/.test(payTxt) && payTxt.includes('dabei@instapay') && payTxt.includes('dabei Deutsch') && !!(await sp.$('#pay a[href^="https://ipn.eg/"]')) && !!(await sp.$('#pay a[href^="https://wa.me/"]')));
+  await sp.waitForURL(/\/shop\/checkout\//); await sp.click('#place'); await sp.waitForURL(/\/shop\/orders\/\?id=/); await sp.waitForSelector('.paybox #rf');
+  const payTxt = await sp.textContent('.paybox');
+  ok('payment panel (order page): amount, InstaPay address, account name, payment link, WhatsApp button', /85/.test(payTxt) && payTxt.includes('dabei@instapay') && payTxt.includes('dabei Deutsch') && !!(await sp.$('.paybox a[href^="https://ipn.eg/"]')) && !!(await sp.$('.paybox a[href^="https://wa.me/"]')));
   const o2 = (await call(sp, '/api/shop/orders')).j.orders.find((x) => x.status === 'awaiting_payment');
   const rj = await call(ap, '/api/admin/shop/order', 'POST', { id: o2.id, action: 'reject', note: 'المبلغ ناقص' });
   ok('admin rejects with a reason', rj.j?.ok);

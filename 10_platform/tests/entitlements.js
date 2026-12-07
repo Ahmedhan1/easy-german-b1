@@ -30,7 +30,7 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   const tr = (await call('/learn/lv/trial/reading.json', null, T.c)).j;
   ok('trial reading = the 3 A1.1 sample texts', tr.texts.length === 3 && tr.texts.every((x) => x.lv === 'A1'), tr.texts.map((x) => x.id).join(','));
   const vids = (await call('/api/me/videos', null, T.c)).j;
-  ok('trial video list = 4 A1.1 topics, nothing else', vids.ok && vids.topics.length === 4 && vids.topics.every((t) => t.level === 'A1'), vids.topics && vids.topics.length);
+  ok('trial video list = 3 A1.1 topics, nothing else', vids.ok && vids.topics.length === 3 && vids.topics.every((t) => t.level === 'A1'), vids.topics && vids.topics.length);
   const lic = sql(`SELECT lic_key FROM users WHERE email = '${T.email}'`)[0].lic_key;
   ok('trial gets its own book key', !!lic);
   const bk = await call('/api/me/books?to=' + encodeURIComponent('/band1/'), null, T.c);

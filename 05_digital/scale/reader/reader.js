@@ -6,9 +6,8 @@
    - native-speaker videos at every grammar rule, played inside the page with German subtitles, speed,
      A–B loop and record & compare (shadowing). The admin can change the videos in the platform.
    - Weiter / Zurück bar under every chapter tab: next tab, next chapter, next book
-   - YouGlish link on every word (opens youglish.com in a new tab: real people saying the word)
    - Grammatik-Kompass link on every grammar box (the level's grammar in exam order, with every chapter that uses it)
-   - my word bank: ☆ on every word, review with spaced repetition (listen, speak, YouGlish, DWDS), export for Anki;
+   - my word bank: ☆ on every word, review with spaced repetition (listen, speak), export for Anki;
      synced per licence across all books and devices (/api/words)
    Everything is optional: if the extra file is missing the book works exactly as before. */
 (function () {
@@ -251,12 +250,7 @@
     if (cur && !document.body.contains(cur.box)) stopVideo();
     // words: save to my word bank, YouGlish
     if (h.tab === "words") wDecorate(ch, body);
-    if (h.tab === "words") $$(".vcard", body).forEach(function (c, j) {
-      var v = ch.vocabulary[j]; if (!v || $(".dabei-yg", c)) return;
-      var a = document.createElement("a"); a.className = "btn sm sec dabei-yg"; a.target = "_blank"; a.rel = "noopener"; a.title = t("yg"); a.setAttribute("aria-label", t("yg") + ": " + v.de);
-      a.href = "https://youglish.com/pronounce/" + encodeURIComponent(String(v.de).replace(/^(sich|der|die|das)\s+/i, "").split(/[ ,/(]/)[0]) + "/german"; a.textContent = "YouGlish";
-      var acts = $(".acts", c); (acts || c).appendChild(a);
-    });
+    // (no links to outside sites: the 🔊 on every word plays our own recording)
     // grammar: short-explanation note, compass link, native-speaker videos (once per topic and chapter)
     if (h.tab === "grammar" && X) {
       var seen = {};
@@ -442,7 +436,7 @@
       body.innerHTML = '<div class="rv-card"><p class="rv-src">' + esc(wt("from")) + " " + esc(LBL[o.b] || "Band " + o.b) + " · Kap. " + esc(o.k) + "</p>" +
         '<p class="rv-de" lang="de">' + esc(wShown(o)) + (o.pl ? ' <small>(Pl. ' + esc(o.pl) + ")</small>" : "") + "</p>" +
         '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">' + esc(wt("say")) + "</button>" : "") +
-        '<a href="https://youglish.com/pronounce/' + encodeURIComponent(word) + '/german" target="_blank" rel="noopener">YouGlish</a><a href="https://www.dwds.de/wb/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">📖 ' + esc(wt("dict")) + "</a></div>" +
+        "</div>" +
         '<p class="rv-said" role="status" aria-live="polite"></p>' +
         '<div class="rv-back" hidden><p class="rv-m"' + (lang === "ar" && o.ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(mean) + "</p>" + (o.ex ? '<p class="rv-ex" lang="de">„' + esc(o.ex) + "“</p>" : "") + "</div>" +
         '<div class="rv-act"><button type="button" class="btn rv-show">' + esc(wt("show")) + "</button></div>" +

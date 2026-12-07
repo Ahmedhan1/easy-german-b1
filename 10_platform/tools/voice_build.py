@@ -95,6 +95,17 @@ def items():
             for de, *_ in f["p"]: add("N", de)
             for u in f["units"]:
                 for who, txt in u["lines"]: add(who, txt)
+    G = os.path.join(PUB, "learn", "grammar.json")   # grammar: the example table (statement, negation, question) and the corrected sentences
+    if os.path.exists(G):
+        for t in json.load(open(G, encoding="utf-8"))["topics"]:
+            for row in t.get("f") or []:
+                for x in row: add("N", x)
+            for x in t.get("x") or []:
+                if len(x) > 1: add("N", x[1])
+    X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
+    if os.path.exists(X):
+        for line in open(X, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"): add("N", line.strip())
     # listening parts of the placement test and the level exams: ["A", "…"] / ["B", "…"] in the code
     for f in ("_worker.js", "test/bank.js"):
         for who, txt in re.findall(r'\["([AB])", "((?:[^"\\]|\\.)*)"\]', open(os.path.join(PUB, f), encoding="utf-8").read()):

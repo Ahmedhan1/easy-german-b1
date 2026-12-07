@@ -53,7 +53,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     }
     const w1 = await bp.$eval('.rv-de', (e) => e.innerText);
     ok('meaning hidden before «show»', await bp.$eval('.rv-back', (e) => e.hidden));
-    ok('listen, YouGlish and dictionary links on the card', !!(await bp.$('.rv-tools [data-a=hear]')) && !!(await bp.$('.rv-tools a[href*="youglish.com/pronounce/"]')) && !!(await bp.$('.rv-tools a[href^="https://www.dwds.de/wb/"]')));
+    ok('listen on the card, no links to outside sites', !!(await bp.$('.rv-tools [data-a=hear]')) && !(await bp.$('.rv-tools a[href^="http"]')));
     await bp.keyboard.press(' ');
     const m = await bp.$eval('.rv-m', (e) => e.innerText);
     ok('space shows the meaning, in Arabic', /[؀-ۿ]/.test(m), m);

@@ -22,13 +22,13 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('A1 package: A1, 2 months', /Levels: A1.*2 months/s.test(await p.textContent('[data-pk=a1] .pkg2')));
     await p.click('[data-pk=pro] [data-pkbuy]'); await p.waitForSelector('[data-pk=pro] [data-pklv]');
     await p.selectOption('[data-pk=pro] [data-pklv]', 'A2');
-    await Promise.all([p.waitForURL(/\/shop\//, { timeout: 15000 }), p.click('[data-pk=pro] [data-pkgo]')]);
-    await p.waitForSelector('#pay:not([hidden]) #rf', { timeout: 15000 });
-    ok('request opens the InstaPay payment step with the amount', /2,?999|2999/.test(await p.textContent('#pay')), (await p.textContent('#pay')).slice(0, 120));
+    await Promise.all([p.waitForURL(/\/shop\/orders\/\?id=/, { timeout: 15000 }), p.click('[data-pk=pro] [data-pkgo]')]);
+    await p.waitForSelector('.paybox #rf', { timeout: 15000 });
+    ok('request opens the order page with the InstaPay payment step and the amount', /2,?999|2999/.test(await p.textContent('.paybox')) && !!(await p.$('.tl')), (await p.textContent('.paybox')).slice(0, 120));
     const oid = sql(`SELECT id, status, items, bands FROM shop_orders WHERE user_id = (SELECT id FROM users WHERE email = '${email}') ORDER BY created DESC LIMIT 1`)[0];
     ok('order stored as a subscription (A2, 3 months, 12 sessions)', oid && oid.bands === '[]' && /"levels":\["A2"\].*"months":3.*"sessions":12/.test(oid.items) && oid.status === 'awaiting_payment', JSON.stringify(oid));
     await p.setInputFiles('#rf input[type=file]', png); await p.fill('#rf input[name=ref]', 'IPN-123'); await p.click('#rf button[type=submit]');
-    await p.waitForFunction(() => /receipt|Beleg|الإيصال/i.test(document.querySelector('#pay').textContent) && !document.querySelector('#rf'), null, { timeout: 15000 });
+    await p.waitForFunction(() => /receipt|Beleg|الإيصال/i.test(document.querySelector('.hero').textContent) && !document.querySelector('#rf'), null, { timeout: 15000 });
     ok('receipt uploaded → «checking receipt»', sql(`SELECT status FROM shop_orders WHERE id = '${oid.id}'`)[0].status === 'review');
     const me1 = await p.evaluate(() => fetch('/api/me').then((r) => r.json()));
     ok('nothing opens from the receipt alone', !me1.ent.paid && !me1.enrollment);
@@ -44,7 +44,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('team asks for another receipt → status «info»', sql(`SELECT status FROM shop_orders WHERE id = '${oid.id}'`)[0].status === 'info');
     await p.goto(L + '/shop/?lang=en#mine'); await p.waitForSelector(`[data-pay="${oid.id}"]`, { timeout: 15000 });
     ok('student sees what is needed', /clearer receipt/.test(await p.textContent('#mine')));
-    await p.click(`[data-pay="${oid.id}"]`); await p.setInputFiles('#rf input[type=file]', png); await p.click('#rf button[type=submit]');
+    await p.click(`[data-pay="${oid.id}"]`); await p.waitForSelector('#rf'); await p.setInputFiles('#rf input[type=file]', png); await p.click('#rf button[type=submit]');
     await p.waitForFunction(() => !document.querySelector('#rf'), null, { timeout: 15000 });
     ok('second receipt → back to «checking»', sql(`SELECT status FROM shop_orders WHERE id = '${oid.id}'`)[0].status === 'review');
     await ap.reload(); await ap.waitForSelector(`#o_${oid.id} [data-sa=approve]`);

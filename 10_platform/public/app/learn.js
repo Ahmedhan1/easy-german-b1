@@ -521,7 +521,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (pl) {
         V.innerHTML = top(`<span class="de">${esc(pl.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
           `<div style="max-width:960px">${ytBox(pl.pl ? "https://www.youtube-nocookie.com/embed/videoseries?list=" + pl.pl : "https://www.youtube-nocookie.com/embed/" + pl.yt, pl.t)}
-          <p class="muted small">${esc(pl.by)} · <span class="pill de">${pl.range || pl.lv}</span> · <a href="${pl.pl ? "https://www.youtube.com/playlist?list=" + esc(pl.pl) : "https://www.youtube.com/watch?v=" + esc(pl.yt)}" target="_blank" rel="noopener">${L.more} ↗</a></p>
+          <p class="muted small">${esc(pl.by)} · <span class="pill de">${pl.range || pl.lv}</span></p>
           <div class="card"><p class="mt0">${esc(tx(pl.x))}</p><p class="mt0">${L.plTip}</p><button type="button" class="btn ${got("fun", pl.id) ? "soft" : "gold"}" id="plOk">${L.plDone}</button> ${goBtn(["words", lv], "⭐ " + L.vocab, "soft")}</div></div>`;
         $("#plOk").onclick = (e) => { mark("fun", pl.id); tick(); e.target.className = "btn soft"; }; wireCC();
         V.onclick = null; return;
@@ -529,7 +529,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const t = F.items.find((x) => x.id === id); if (!t) return views.fun(lv); const s = S[t.s];
       V.innerHTML = top(`<span class="de">${esc(s.name)} · ${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
         `<div class="grid g2"><div>${ytBox("https://www.youtube-nocookie.com/embed/" + t.yt, t.t)}
-        <p class="muted small">${esc(s.by)} · <a href="${esc(s.more)}" target="_blank" rel="noopener">${L.more} ↗</a></p>
+        <p class="muted small">${esc(s.by)}</p>
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
         <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button> <button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}' style="padding:2px 8px">${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
         <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })))}</div></div>`;
