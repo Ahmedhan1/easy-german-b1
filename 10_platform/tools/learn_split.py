@@ -4,6 +4,7 @@ public/learn/<name>.json + public/app/videos.json  ->  public/learn/lv/<bucket>/
   common/  level-free parts (how-to texts, the reading dictionary, series list)  – anyone with access (trial or paid)
   A1/ A2/ B1/ B2/  the items of that level                                         – students enrolled in that level
   trial/   the A1.1 sample listed in content/learn/trial.json                       – free trial (and everyone paid)
+  teaser/  titles only of the A1 items the trial does not open (shown blurred with a lock) – anyone signed in
   paid/    beruf.json (job German), a feature of every paid package                 – any paid enrolment
 The worker (_worker.js, gate at the end) checks the bucket against the student's entitlements; the app merges the files
 it may read (learn.js, data()). Run after tools/learn_build.py or any change of the content:  python3 tools/learn_split.py
@@ -24,7 +25,8 @@ def lv_of(x):
 
 
 def split(name, d):
-    out = {b: {} for b in ["common", "trial"] + LEVELS}
+    out = {b: {} for b in ["common", "trial", "teaser"] + LEVELS}
+    short = lambda x, ids: {k: x[k] for k in ("id", "lv", "level", "title", "t", "de", "exam") if isinstance(x.get(k), str) and len(x[k]) <= 140} if x.get("id") not in ids else None
     want = TRIAL.get(name, {})
     for k, v in d.items():
         if isinstance(v, list) and v and all(isinstance(x, dict) and lv_of(x) for x in v):
@@ -32,6 +34,7 @@ def split(name, d):
                 out[L][k] = [x for x in v if lv_of(x) == L]
             ids = want.get(k, [])
             out["trial"][k] = [x for x in v if x.get("id") in ids]
+            out["teaser"][k] = [y for y in (short(x, ids) for x in v if lv_of(x) == "A1") if y]   # titles only: what the trial does not open
             missing = set(ids) - {x.get("id") for x in out["trial"][k]}
             assert not missing, f"trial.json: {name}.{k} has unknown ids {missing}"
         elif isinstance(v, dict) and v and set(v) <= set(LEVELS):
@@ -41,6 +44,7 @@ def split(name, d):
                 a1 = v["A1"]
                 if isinstance(a1, list) and k in want:
                     out["trial"][k] = {"A1": [x for x in a1 if x.get("id") in want[k]]}
+                    out["teaser"][k] = {"A1": [y for y in (short(x, want[k]) for x in a1 if isinstance(x, dict)) if y]}
                 elif not isinstance(a1, list):
                     out["trial"][k] = {"A1": a1}
         else:

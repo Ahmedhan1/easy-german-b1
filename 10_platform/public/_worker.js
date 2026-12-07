@@ -911,6 +911,7 @@ async function graceEnd(env, e) {
 // may this request read a content bucket (public/learn/lv/<bucket>/…)?
 function mayRead(E, bucket) {
   if (!E) return false; if (E.all) return true;
+  if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
   if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
   if (bucket === "paid") return E.paid;
   return E.levels.includes(bucket);
@@ -1826,7 +1827,7 @@ function orderText(o, S, L = "ar") {
 }
 const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
 const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
-  status: o.status, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+  status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
@@ -1980,7 +1981,7 @@ async function adminShop(req, env, p, staff) {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);
       const note = str(b.note, 500) || "محتاجين إيصال أوضح أو رقم العملية.";
       await DB.batch([DB.prepare("UPDATE shop_orders SET status = 'info', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, note),
-        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/#mine`)]);
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/orders/?id=${o.id}`)]);
       return json({ ok: true });
     }
     if (b.action === "approve") {
@@ -1988,8 +1989,8 @@ async function adminShop(req, env, p, staff) {
       if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
       await DB.batch([...bands.map((n) => DB.prepare("INSERT INTO pdf_grants (user_id, band, order_id, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id, band) DO NOTHING").bind(o.user_id, n, o.id, now())),
         DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500)),
-        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/#mine`)]);
-      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/#mine\nبالتوفيق!`)}` : "" });
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/orders/?id=${o.id}`)]);
+      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/orders/?id=${o.id}\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "reject") {
       if (o.status === "approved") return json({ ok: false, error: pit ? "الاشتراك متفعّل. لإيقافه استخدم «الطلاب» ← إيقاف." : "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
@@ -2487,7 +2488,7 @@ export default {
     // sentences, used by the open placement test) stay public.
     // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
     // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
-    const lvm = p.match(/^\/learn\/lv\/(common|trial|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });

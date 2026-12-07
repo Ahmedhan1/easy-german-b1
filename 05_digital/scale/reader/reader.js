@@ -367,7 +367,34 @@
   }
   // natural German recordings from dabeideutsch.com (the same voices as the student app); browser voice when a word has none
   if (!window.DSpeak && /(^|\.)dabeideutsch\.com$/.test(location.hostname) && !document.getElementById("dabeiVoice")) { var vsc = document.createElement("script"); vsc.id = "dabeiVoice"; vsc.async = true; vsc.src = "https://dabeideutsch.com/test/speak.js"; document.head.appendChild(vsc); }
+  // the book's own recordings (book_voice.py): one MP3 per chapter + a map sentence -> [file, start, length]
+  (function () {
+    var bm = location.pathname.match(/^\/band(\d+)\//); if (!bm || window.DabeiSay) return;
+    var MAP = null, ctx = null, bufs = {}, run = 0, src = null;
+    fetch("/_dabei/v/band" + bm[1] + ".json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { MAP = j; }).catch(function () {});
+    var AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
+    var clean = function (t) { return String(t || "").replace(/\s+/g, " ").trim(); };
+    var split = function (t) { t = clean(t); var out = [], re = /[.!?…]+["“”»«)']*(?= |$)/g, s = 0, m;
+      while ((m = re.exec(t))) { var end = m.index + m[0].length; if (m[0] === "." && AB.test(t.slice(s, m.index).split(" ").pop())) continue; out.push(t.slice(s, end).trim()); s = end; }
+      if (t.slice(s).trim()) out.push(t.slice(s).trim()); return out.filter(function (x) { return /[A-Za-zÄÖÜäöüß0-9]/.test(x); }); };
+    var key = function (t) { var h = 0x811c9dc5; for (var c of clean(t)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, "0"); };
+    var buf = function (f) { return bufs[f] || (bufs[f] = fetch("/_dabei/v/band" + bm[1] + "/" + f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { ctx.decodeAudioData(a, ok, no); }); }).catch(function (e) { delete bufs[f]; throw e; })); };
+    var stop = function () { run++; try { src && src.stop(); } catch (e) {} src = null; };
+    window.DabeiSayStop = stop;
+    window.DabeiSay = function (t) {
+      if (!MAP || !window.AudioContext && !window.webkitAudioContext) return false;
+      var segs = split(t).map(function (p) { return MAP.k[key(p)]; }); if (!segs.length || segs.some(function (x) { return !x; })) return false;
+      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) { return false; }
+      stop(); try { window.speechSynthesis && speechSynthesis.cancel(); window.DSpeak && DSpeak.stop(); } catch (e) {}
+      var my = run, i = 0;
+      var next = function () { if (my !== run || i >= segs.length) return; var g = segs[i++];
+        buf(MAP.f[g[0]]).then(function (b) { if (my !== run) return; src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
+          src.onended = function () { setTimeout(next, 160); }; src.start(0, Math.max(0, g[1] - 0.04), g[2] + 0.1); }).catch(function () {}); };
+      next(); return true;
+    };
+  })();
   function speak(txt) {
+    if (window.DabeiSay && window.DabeiSay(txt)) return;
     if (window.DSpeak) return window.DSpeak.speak([["N", txt]], 0.9);
     try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = 0.9;
       var de = (s.getVoices() || []).filter(function (x) { return /^de(-|_|$)/i.test(x.lang); })[0]; if (de) u.voice = de; s.speak(u); } catch (e) {}
