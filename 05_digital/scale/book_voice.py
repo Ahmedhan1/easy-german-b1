@@ -101,9 +101,12 @@ def record(items, voices, M, mp3):
     pcm, pos, km = bytearray(b"\0\0" * int(SR * LEAD)), int(SR * LEAD), {}
     for vo, t, k in items:
         if vo not in M: M[vo] = PiperVoice.load(os.path.join(voices, MODEL[vo] + ".onnx"))
-        b = io.BytesIO(); w = wave.open(b, "wb"); M[vo].synthesize_wav(spoken(t), w, syn_config=cfg[vo]); b.seek(0)
-        r = wave.open(b); assert r.getframerate() == SR and r.getsampwidth() == 2 and r.getnchannels() == 1
-        fr = r.readframes(r.getnframes()); n = len(fr) // 2
+        # the audio comes in pieces; a sentence that gives no sound (only signs, no letters) is left out instead of stopping the run
+        ch = list(M[vo].synthesize(spoken(t), syn_config=cfg[vo]))
+        if not ch: continue
+        assert all(c.sample_rate == SR and c.sample_width == 2 and c.sample_channels == 1 for c in ch)
+        fr = b"".join(c.audio_int16_bytes for c in ch); n = len(fr) // 2
+        if not n: continue
         km[k] = [round(pos / SR, 3), round(n / SR, 3)]
         pcm += fr; pos += n; gap = int(SR * GAP); pcm += b"\0\0" * gap; pos += gap
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "48k", mp3], input=bytes(pcm), check=True)

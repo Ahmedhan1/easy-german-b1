@@ -121,6 +121,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/bookvoice, key: "bookvoice-v1-${{ github.run_id }}", restore-keys: bookvoice-v1- }
       - name: Record what is new
+        shell: bash   # with pipefail: a crash of book_voice.py fails the step even through tee
         run: |
           python 05_digital/scale/i18n/build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --out "$RUNNER_TEMP/i18n" > /dev/null
           python 05_digital/scale/book_voice.py --books "$RUNNER_TEMP/bk" --cache ~/bookvoice --out "$RUNNER_TEMP/v" --voices ~/voices --minutes 170 | tee -a "$GITHUB_STEP_SUMMARY"
