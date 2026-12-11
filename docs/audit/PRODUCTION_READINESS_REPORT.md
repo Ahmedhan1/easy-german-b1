@@ -43,7 +43,7 @@
 ## Known open items (not blockers for this deploy)
 
 - BOOK-01 / BOOK-02: books voices and newer reader not deployed. This needs the books deploy and is independent of this round.
-- KB-01: 8 course-book exercises without a player; needs listening verification (BOOK_AUDIO_AUDIT.md).
+- KB-01: 8 course-book exercises have no recording in the source audio. All 124 attached exercise recordings were verified correct (BOOK_AUDIO_AUDIT.md).
 - SUB-01 to SUB-03: package texts vs. features (owner decisions).
 - PERF-01 to PERF-03: layout shifts on shop, test and account pages.
 - SEC-03, SEC-04: self-host dependencies; books CSP.
