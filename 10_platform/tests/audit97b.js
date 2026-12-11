@@ -10,6 +10,10 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
 const J = { 'content-type': 'application/json' };
 (async () => {
   sql('DELETE FROM hits');
+  // the books part signs in through /api/me/books, which sends the student to the books address in the settings: point it
+  // at the local books Worker (a fresh CI database has none, so the student landed on the live site), put it back at the end
+  const prevLinks = sql("SELECT value FROM settings WHERE key = 'links'")[0];
+  sql(`INSERT INTO settings (key, value) VALUES ('links', '{"books":"${BK.replace(/\/$/, '')}/"}') ON CONFLICT(key) DO UPDATE SET value = excluded.value`);
   const ts = String(Date.now()).slice(-7), S = { first_name: 'Settings', last_name: 'Check', phone: '0104' + ts, email: `a97b${ts}@example.com`, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01' };
   let r = await fetch(L + '/api/auth/register', { method: 'POST', headers: J, body: JSON.stringify(S) }); ok('register', r.ok, r.status);
   const UC = r.headers.getSetCookie().map((h) => h.split(';')[0]).join('; ');
@@ -92,8 +96,9 @@ const J = { 'content-type': 'application/json' };
     for (const [tag, dev] of [['phone', devices['iPhone 13']], ['tablet', devices['iPad Mini landscape']]]) {
       const bc = await b.newContext({ ...dev }), bp = await bc.newPage(); bp.on('pageerror', (e) => errs.push('books: ' + e.message));
       await bp.goto(L + '/account/'); await bp.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [S.email, S.password]);
-      await bp.goto(L + '/api/me/books?to=' + encodeURIComponent('/band2/')); await bp.waitForTimeout(4000);
-      await bp.goto(BK + '/band2/#k1/video'); await bp.waitForSelector('.transcript', { timeout: 20000 }); await bp.waitForTimeout(1500);
+      await bp.goto(L + '/api/me/books?to=' + encodeURIComponent('/band2/')); await bp.waitForURL((u) => u.href.startsWith(BK + '/band2'), { timeout: 20000 }).catch(() => {});
+      ok(`${tag} signed in to the books (lands on the local books)`, bp.url().startsWith(BK + '/band2'), bp.url());
+      await bp.goto(BK + '/band2/#k1/video'); await bp.waitForSelector('.transcript', { timeout: 20000 }).catch(async (e) => { console.log('DEBUG books page:', bp.url(), (await bp.locator('body').innerText().catch(() => '')).slice(0, 300).replace(/\s+/g, ' ')); throw e; }); await bp.waitForTimeout(1500);
       const g = await bp.evaluate(() => { const t = document.querySelector('.transcript'), ex = document.querySelector('.player .ex'); return { t: t.getBoundingClientRect().top + scrollY, ex: ex ? ex.getBoundingClientRect().top + scrollY : 1e9, w: t.getBoundingClientRect().width, h: document.body.scrollHeight, vw: innerWidth }; });
       ok(`${tag} #63 transcript is next to or right under the video (before the exercises)`, g.t < g.ex || g.t < 700, JSON.stringify(g));
       ok(`${tag} #72 transcript column is wide enough`, g.w >= Math.min(320, g.vw - 40), JSON.stringify(g));
@@ -109,6 +114,6 @@ const J = { 'content-type': 'application/json' };
       await bc.close();
     }
     ok('no JS errors', !errs.length, errs.slice(0, 5).join(' | '));
-  } finally { await b.close(); }
+  } finally { await b.close(); if (prevLinks) sql(`UPDATE settings SET value = '${prevLinks.value.replace(/'/g, "''")}' WHERE key = 'links'`); else sql("DELETE FROM settings WHERE key = 'links'"); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

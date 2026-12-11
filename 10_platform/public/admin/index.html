@@ -376,7 +376,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         const tid = b.dataset.mv || b.dataset.rm || b.dataset.addb || b.dataset.reset, t = T.find((x) => x.id === tid); if (!t) return;
         const l = t.vids.slice();
         if (b.dataset.mv) { const i = +b.dataset.i, j = i + +b.dataset.d; [l[i], l[j]] = [l[j], l[i]]; return save(tid, l, 1); }
-        if (b.dataset.rm) { if (!confirm("تشيل الفيديو ده من الموضوع؟")) return; l.splice(+b.dataset.i, 1); return save(tid, l, 1); }
+        if (b.dataset.rm) { if (!(await ask("تشيل الفيديو ده من الموضوع؟"))) return; l.splice(+b.dataset.i, 1); return save(tid, l, 1); }
         if (b.dataset.reset) return save(tid, null, 1);
         const inp = V.querySelector(`input[data-add="${CSS.escape(tid)}"]`), u = inp.value.trim(); if (!u) return inp.focus();
         if (l.length >= 6) return notify("✗ أقصى حاجة 6 فيديوهات للموضوع.", false);

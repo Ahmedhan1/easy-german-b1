@@ -38,6 +38,8 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
     .wspot{position:relative;z-index:2001;box-shadow:0 0 0 4px #F5B700,0 0 0 9999px rgba(11,18,34,.55)!important;border-radius:10px}
     #wtip{position:fixed;z-index:2002;background:#fff;border-radius:14px;padding:14px;max-width:320px;box-shadow:0 14px 40px rgba(0,0,0,.35)}`;
   let box = null;
+  // Esc closes the welcome and the tour, like "Skip" (a dialog must never trap the keyboard user)
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (box || document.getElementById("wtip"))) close(); });
   const close = (to) => { try { localStorage.setItem(KEY, "1"); if (st.goal) localStorage.setItem(GKEY, st.goal); } catch {} document.querySelectorAll(".wspot").forEach((e) => e.classList.remove("wspot")); const t = document.getElementById("wtip"); if (t) t.remove(); if (box) box.remove(); box = null; if (done) done(st); if (to) go(to); };
   const frame = (n, html, foot) => { if (!box) { box = document.createElement("div"); box.id = "welc"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.innerHTML = `<style>${css}</style><div class="wbox"></div>`; document.body.appendChild(box); }
     box.querySelector(".wbox").innerHTML = `<div class="small muted" style="display:flex;justify-content:space-between"><span class="dots">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")} ${T.step(n, 3)}</span><button type="button" class="btn soft sm" data-wskip>${T.skip}</button></div>${html}<div class="wf">${foot}</div>`;

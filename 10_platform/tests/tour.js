@@ -10,6 +10,8 @@ async function page(b, dev, tag) { const c = await b.newContext({ viewport: VP[d
   const p = await c.newPage(); p.on('pageerror', (e) => fails.push(`${tag} JS: ${e.message.slice(0, 140)}`));
   p.on('response', (r) => { if (r.url().startsWith(L) && r.status() >= 500) fails.push(`${tag} ${r.status()} ${r.url().replace(L, '')}`); }); return p; }
 const shot = async (p, name) => { await p.waitForTimeout(700); if (await p.locator('[role=alert]').filter({ hasText: /مشكلة|went wrong/ }).count()) fails.push(name + ': red error note'); await p.screenshot({ path: path.join(OUT, name + '.png'), fullPage: true }); shots++; };
+// on phones the admin menu is a closed drawer: click the item, or press it from script when it is hidden
+const go = (p, sel) => p.click(sel, { force: true, timeout: 3000 }).catch(() => p.evaluate((s) => document.querySelector(s).click(), sel));
 const call = (p, u, m, d) => p.evaluate(async ([u, m, d]) => { const r = await fetch(u, { method: m, headers: { 'content-type': 'application/json' }, body: d ? JSON.stringify(d) : undefined }); return r.json().catch(() => ({})); }, [u, m, d]);
 
 (async () => {
@@ -27,17 +29,17 @@ const call = (p, u, m, d) => p.evaluate(async ([u, m, d]) => { const r = await f
   for (const dev of ['desk', 'mob']) {
     // admin: every page
     const a = await page(b, dev, `admin/${dev}`); await a.goto(L + '/admin/'); await a.fill('#pw', ADMIN_PW); await a.click('#lf button'); await a.waitForSelector('.kpi');
-    for (const v of await a.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await a.click(`.side button[data-v="${v}"]`, { force: true }); await a.waitForTimeout(1200); await shot(a, `admin_${dev}_${v}`); }
+    for (const v of await a.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(a, `.side button[data-v="${v}"]`); await a.waitForTimeout(1200); await shot(a, `admin_${dev}_${v}`); }
     await a.context().close();
     // trainer
-    const t = await page(b, dev, `trainer/${dev}`); await t.goto(L + '/admin/'); await t.fill('#em', tEmail); await t.fill('#pw', 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]');
-    for (const v of await t.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await t.click(`.side button[data-v="${v}"]`, { force: true }); await t.waitForTimeout(1200); await shot(t, `trainer_${dev}_${v}`); }
+    const t = await page(b, dev, `trainer/${dev}`); await t.goto(L + '/admin/'); await t.fill('#em', tEmail); await t.fill('#pw', 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { state: 'attached' }); await t.waitForTimeout(800);
+    for (const v of await t.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(t, `.side button[data-v="${v}"]`); await t.waitForTimeout(1200); await shot(t, `trainer_${dev}_${v}`); }
     await t.context().close();
     // students
     for (const k of Object.keys(studs)) {
       const s = await page(b, dev, `student-${k}/${dev}`); await s.goto(L + '/robots.txt'); await call(s, '/api/auth/login', 'POST', { login: `tour_${k}_${T}@example.com`, password: 'secret1234' });
       await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]');
-      for (const v of await s.$$eval('#nav button[data-v]', (x) => x.map((y) => y.dataset.v))) { await s.click(`#nav button[data-v="${v}"]`, { force: true }); await s.waitForTimeout(1200); await shot(s, `student_${k}_${dev}_${v}`); }
+      for (const v of await s.$$eval('#nav button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(s, `#nav button[data-v="${v}"]`); await s.waitForTimeout(1200); await shot(s, `student_${k}_${dev}_${v}`); }
       await s.context().close();
     }
   }
