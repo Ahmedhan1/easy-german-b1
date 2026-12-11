@@ -1,0 +1,74 @@
+# Exam audit (level exam, Goethe-style)
+
+Earlier round: [docs/qa/GOETHE_EXAM_FUNCTIONAL_AUDIT.md](../qa/GOETHE_EXAM_FUNCTIONAL_AUDIT.md) and [EXAM_NAVIGATION_STATE_MODEL.md](../qa/EXAM_NAVIGATION_STATE_MODEL.md). That round fixed EX-01 to EX-04, EX-07 and A11Y-01: answers survive a reload, the clock does not restart, no silent loss, play limits, and a hand-in confirmation. This round closes the server-side gaps.
+
+## Structure (unchanged)
+
+`EXAM` in `_worker.js` has one exam per level, A1 to B2. Each has 5 parts:
+- g: grammar/vocabulary
+- r: Lesen
+- h: Hören, with recordings
+- w: Schreiben, AI-graded with a trainer review
+- s: Sprechen, recorded and AI-graded
+
+The time limit is 60 minutes. The exam is open when the required homework is done (`examEligible`). No exam content or answer was changed (rule 15).
+
+## Fixed in this round
+
+### EX-05: the time limit is now enforced by the server
+
+**Before:** the server never knew when an exam started. Setting the device clock back, or opening the exam in a fresh browser, gave unlimited time.
+
+**After:**
+
+1. The new table `exam_attempts(id, user_id, level, started, deadline, submitted, exam_id)`:
+   - is recorded in migration `0011_exam_attempts.sql` (additive);
+   - is created by the worker on first use, like the other lazy tables;
+   - has the index `exam_attempts_open(user_id, level, submitted)`.
+2. `GET /api/me/exam` returns the questions only while an attempt is open. Otherwise it returns `startable: true`.
+3. `POST /api/me/exam {action:"start"}` opens an attempt. Its deadline is now + 60 min. If one is already open, it is returned instead, so a reload or a second tab continues the same attempt.
+4. The browser clock is drawn from the server's `deadline - now`, so the device clock does not matter.
+5. **Hand-in up to deadline + 10 min** (network grace): graded normally.
+6. **Hand-in later than that:**
+   - the answers are still stored, so nothing is lost and a trainer can see them;
+   - Schreiben and Sprechen score 0 and the AI is not called;
+   - `passed = 0` and the response carries `late: true`;
+   - the app says the time was over.
+
+### EX-08: double hand-in
+
+Before grading, the hand-in claims the attempt: `UPDATE exam_attempts SET submitted=? WHERE id=? AND submitted IS NULL`.
+- If no row changed, the answer is 409 `duplicate`, and the app reloads the state.
+- If grading throws, the claim is released, so the student can hand in again.
+
+### UX-01: exam status bar
+
+A sticky bar shows:
+- ⏱ the remaining time;
+- "x / y answered";
+- "✓ saved" (flashes on each local save);
+- links to parts 1–5.
+
+On phones the app menu is sticky at 115 px, so the bar is placed right under it (`navOff()`/`placeBar()`, also on resize). The hand-in confirmation now also says that answers cannot be changed afterwards. The start card warns if certificate details are missing.
+
+## Tests
+
+| Test | Result | What it proves |
+|---|---|---|
+| `tests/examattempt.js` (API) | **33/33 PASS** | no questions without an attempt; start is idempotent; deadline = start + 60 min; late hand-in → 0 points in Schreiben/Sprechen, `late`, not passed, answers kept; parallel hand-in → one accepted, one 409; not eligible → 403 |
+| same test against the **old** worker | FAILED on the EX-05 checks | the test detects the defect |
+| `tests/examui.js` (browser, real student) | **25/25 PASS** | device clock 3 h ahead still shows about 60:00; bar visible and on top (`elementFromPoint`) on desktop and phone; counter and part links; reload keeps the attempt; a second tab continues and does not restart |
+| `tests/levelexam.js`, `tests/mockexam.js` (existing) | see TEST_EXECUTION_REPORT.md | earlier fixes still hold |
+
+## Open / owner decisions
+
+- **EX-06:** in A1 listening clip 1, "Hallo, hier ist Tom" is read by the woman's voice. Content owner to confirm.
+- **AU-02:** voice C is unclear in 13% of its longer sentences. Re-recording needs approval.
+- **Transcript on the client:** the listening text reaches the browser, because audio files are named by the sentence's hash. Documented limitation; changing it would mean serving audio by an opaque id.
+- **SUB-01:** the exam package promises 4 full timed mock exams; one full exam per level exists (see SUBSCRIPTION_ENTITLEMENT_AUDIT.md).
+
+## Rollback
+
+1. Revert the commit. The old client ignores the `attempt` field.
+2. The `exam_attempts` table can stay (unused) or be dropped (`DROP TABLE exam_attempts`).
+3. Exam results already stored in `exams` are unchanged by either step.

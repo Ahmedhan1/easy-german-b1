@@ -3,6 +3,7 @@
 #   CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh            # everything
 #   bash 12_ops/check/full_check.sh --only "audit2 synctest"            # some tests
 #   bash 12_ops/check/full_check.sh --no-books                          # site tests only (no token needed)
+#   bash 12_ops/check/full_check.sh --shard 2/4                         # every 4th test from the 2nd (parallel CI jobs; all shards = all tests)
 # Reads the live books KV (read-only) for the test data; writes only to the LOCAL copy (.wrangler/state).
 # Book content goes to a temp folder that is deleted at the end, also on Ctrl-C or failure.
 # Report: 12_ops/check/report/summary.md (+ one log per test). Exit code 0 only when every test passed.
@@ -10,8 +11,8 @@ set -uo pipefail
 { # read the whole script before running it (safe if the file changes during the long run)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
 REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
-ONLY=""; BOOKS=1; WR="npx --yes wrangler@4"
-while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; *) echo "unknown option $1"; exit 2;; esac; done
+ONLY=""; BOOKS=1; SHARD=""; WR="npx --yes wrangler@4"
+while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --shard) SHARD="$2"; shift 2;; *) echo "unknown option $1"; exit 2;; esac; done
 [ "$BOOKS" = 1 ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && { echo "CLOUDFLARE_API_TOKEN is needed for the book tests (or use --no-books)"; exit 2; }
 rm -rf "$REPORT"; mkdir -p "$REPORT/logs" "$REPORT/files"
 PIDS=(); MADE_DIST=0
@@ -84,9 +85,10 @@ judge() { local rule="$1" f="$2"
     js) grep -q 'JS ERRORS: none' "$f" ;;
     ok) grep -q 'OK' "$f" && ! grep -q 'FAIL' "$f" ;;
   esac; }
-PASS=0; FAIL=0; ROWS=""
+PASS=0; FAIL=0; ROWS=""; IDX=-1
 for t in $TESTS; do
-  IFS='|' read -r name mins needb rule <<<"$t"; short="${name%.*}"
+  IFS='|' read -r name mins needb rule <<<"$t"; short="${name%.*}"; IDX=$((IDX+1))
+  if [ -n "$SHARD" ] && [ $((IDX % ${SHARD#*/})) -ne $(( ${SHARD%/*} - 1 )) ]; then continue; fi
   if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* ]]; then continue; fi
   if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
   (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)

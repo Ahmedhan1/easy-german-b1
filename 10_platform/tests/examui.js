@@ -48,6 +48,7 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), y: Math.round(scrollY), onTop: !!(hit && x.contains(hit)), menuBottom: nr.width >= innerWidth - 2 ? Math.round(nr.bottom) : 0 }; });
       ok(`${dev}: part link 5 scrolls down to Sprechen`, bar.y > 500, JSON.stringify(bar));
       ok(`${dev}: the bar with clock and counter stays in view, right under the app menu, not covered`, bar.onTop && Math.abs(bar.top - bar.menuBottom) <= 2, JSON.stringify(bar));
+      if (process.env.OUT) await p.screenshot({ path: require('path').join(process.env.OUT, `examui_bar_${dev}.png`) });   // evidence for the report (full check sets OUT)
       const t5 = await p.evaluate(() => Math.round(document.querySelector('#teil5').getBoundingClientRect().top));
       ok(`${dev}: the part starts below the bar (not hidden under it)`, t5 >= bar.bottom - 2, `${t5} vs ${bar.bottom}`);
       // reload: same attempt, clock goes on, answers kept

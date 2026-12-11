@@ -1,0 +1,51 @@
+# Code quality and TypeScript strategy
+
+## What the code is
+
+| Area | Files | Lines | Notes |
+|---|---|---|---|
+| `10_platform/public` (site, app, admin, API worker) | 15 JS | 6,703 | vanilla JS; no build step, no framework, no npm runtime dependencies |
+| of which `_worker.js` (whole API) | 1 | 2,564 | one file; 106 lines are longer than 300 characters; 35 empty `catch {}` |
+| `05_digital/scale/src` (books Worker) | 2 | 991 | |
+| `05_digital/scale/reader` (book reader) | 2 | 932 | |
+| `10_platform/tests` | 65 | 4,845 | Playwright + Node; run by `12_ops/check/full_check.sh` |
+| `10_platform/tools`, `12_ops` | 39 | 4,026 | Python/Bash build and ops tools |
+
+There is no TypeScript today. The brief asks for a TypeScript strategy, and the rules forbid needless rewrites. So I measured what checking the existing JavaScript would cost instead of converting files.
+
+## Measured: TypeScript's checker on the existing files
+
+I ran `tsc --noEmit --allowJs --checkJs --target es2022 --lib es2022,dom`. TypeScript was installed only in the scratch folder, not in the repository.
+
+| File | Lines | Errors | Kind |
+|---|---|---|---|
+| `_worker.js` | 2,564 | **8** | all false positives: tuple destructuring inferred as `string \| number` (lines 1830, 1980, 2249) and `{}` defaults (1077, 1352) |
+| `app/app.js` | 564 | 174 | mostly `document.querySelector()` results used without a null check, and `HTMLElement` vs `HTMLInputElement` |
+| `assets/site.js` | 205 | 25 | same kind |
+| `test/test.js` | 210 | 12 | same kind |
+
+The worker is close to type-clean as it stands. The browser files need DOM typing, which is a few hours of JSDoc casts, not a rewrite.
+
+## Recommendation: gradual checking, no conversion
+
+1. Add `// @ts-check` to `_worker.js` and fix the 8 inference spots with JSDoc (`/** @type {[number,string,string,number][]} */`).
+2. Add `10_platform/jsconfig.json` (`checkJs`, `strict: false`, `types: @cloudflare/workers-types`) so editors show errors.
+3. Add a test `tests/typecheck.mjs` to the full check. It runs `npx tsc -p 10_platform` and passes at 0 errors, so the check only grows as files are fixed.
+4. Then the browser files one at a time (`site.js`, `test.js`, then `app.js`), with JSDoc helpers such as `/** @returns {HTMLInputElement} */ const $i = (s) => document.querySelector(s)`.
+5. Only if the team wants it later: move `_worker.js` to `.ts`. Wrangler compiles TypeScript natively, so the deploy would not change.
+
+None of this changes runtime behaviour or deploys, which is why it is safe for a live product. I did not add it in this round because the priority was the defects that affect students.
+
+## Other quality observations
+
+- **One 2,564-line worker.**
+  - Routes are `if (p === ...)` chains in the main handler and four functions (`studentApi`, `staffApi`, `shopApi`, `arcadeApi`).
+  - It works and is well covered by tests. Splitting it into modules (`auth.js`, `exam.js`, `shop.js`) is possible with Wrangler's bundler, but it is a refactor with deployment risk. Recommended only together with step 1 above.
+- **Empty `catch {}` (35).** Most guard optional JSON parsing, which is fine. Recommendation: log the others with `console.warn`, which shows in Workers logs, so that silent failures can be seen.
+- **Very long lines.** These are dense one-line handlers that make diffs hard to review. A formatter (Prettier, free) would help but would touch every line. Do it once, in a separate commit, after the open branches are merged, to avoid conflicts.
+- **Tests.**
+  - The full check judges each test by a printed line ("N passed, 0 failed"), which is simple and works.
+  - Its weak point is time: 55 tests one after another take 85 minutes. `--shard N/4` (added in this round) lets CI run them in parallel; see CLOUDFLARE_DEPLOYMENT_AUDIT.md.
+- **Lazy migrations.**
+  - New tables are created with `CREATE TABLE IF NOT EXISTS` on first use.
+  - `migrations/*.sql` are the record. `0011_exam_attempts.sql` follows that pattern; it is additive and rollback is `DROP TABLE exam_attempts`.

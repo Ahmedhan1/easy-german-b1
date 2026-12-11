@@ -1,0 +1,25 @@
+area,feature,tests (10_platform/tests),kind,roles,devices / languages,in full check,known gaps
+Auth,E-mail register / login / reset,"e2e3, e2e4, trial, mailtest, qa_regress",browser e2e + API,student,desktop+phone; ar/en/de,yes,real e-mail delivery (MAIL_MOCK)
+Auth,Google sign-in linking + staff refusal (SEC-01),examattempt,API,"student, trainer",—,yes (new),real Google popup/One Tap (sandbox)
+Auth,"Onboarding: short registration, blocking profile, profile keeps data, reminder card, labels",onboarding,browser e2e,student,"desktop en, phone ar",yes (new),
+Auth,Rate limits,"qa_regress (login), code review",API,anon,—,partly,Google rate limit not exercised (would lock test IP)
+Roles,"Admin / trainer / student visibility and permissions, preview","roles, perms, adminstudents, adminmobile",browser + API,"admin, trainer, student, preview",desktop+phone,yes,
+Entitlements,"Levels per package, level locks of learn files","entitlements, levellocks, subscribe",API,student,—,yes,
+Entitlements,Expired enrolment closes paid endpoints (ENT-01),examattempt,API,student,—,yes (new),
+Trial,"Trial pass, trial bar, trial books","trial, trialui",browser,anon,desktop+phone,yes,
+Learning,"Learn area, homework, flashcards, shadowing","learn, learn2, homework, coach",browser + API,student,desktop+phone,yes,AI grading only with AI_MOCK
+Exam,"Level exam state: reload, clock, play limit, confirm",levelexam,browser,student,desktop,yes,
+Exam,"Server attempt, deadline, late hand-in, duplicate (EX-05/EX-08)",examattempt,API,student,—,yes (new),true parallel race not reproducible in local D1
+Exam,"Exam bar, device clock, second tab (UX-01)",examui,browser,student,phone 390 + desktop 1280,yes (new),
+Exam,Interim tests (mock),mockexam,browser,student,desktop,yes,
+Audio,Exam/listening audio references exist,audio_refs,unit (no network),—,—,yes,recording quality: manual/Whisper (AU-01/02)
+Books,"Books Worker unit, SSO, videos, continue, words, kursbuch, UI","books_unit, books_clean, booksso, bookvideos, continue, words, kursbuch, booksui, synctest",unit + browser,student,desktop+phone,yes (needs token),book voice map not deployed (BOOK-01) – not testable on prod
+Shop,"PDF shop end to end, packages order","shop, subscribe",browser + API,"student, admin",desktop,yes,manual payment approval simulated
+i18n / UI,"Language switch, mixed language, mobile layout, every button","langsw, langmix, mobile, clickall, tour, audit2, audit97, audit97b, flow97c",browser,all,desktop+phone; ar/en/de,yes,
+SEO,"Sitemaps, meta, structured data",seo,HTTP,anon,—,yes,
+Captions,Video captions,captest,browser,student,desktop,yes,
+AI keys,"Key rotation, fallbacks, no leak","aikeys_unit, keys",unit + API,"admin, trainer",—,yes,
+Deploy,Asset versions current (DEP-01),assetstamp,unit,—,—,yes (new),
+"Arcade (existing, not extended)","Arcade, Land of Deutsch, Life","arcade_api, arcade_admin, arcade_play, lod_play, lod_all, lod_content, life_api, life_play",browser + API,student,desktop,yes,no new game work (rule 14)
+Performance,Lighthouse on prod pages,manual (PERFORMANCE_AUDIT.md),measurement,anon,mobile profile,no,not automated
+Security,"Headers, secrets, npm audit",manual (SECURITY_AUDIT.md); sync_deploy_repo.sh secret scan,measurement,—,—,secret scan on sync,no automated header test
