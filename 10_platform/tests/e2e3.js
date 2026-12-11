@@ -8,7 +8,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   // 1 register
   const sc = await mk('ar'), s = await sc.newPage();
   await s.goto(B + '/account/#register'); await s.waitForSelector('#fR:not(.hide)');
-  await s.fill('#fR [name=first_name]', 'Mariam'); await s.fill('#fR [name=last_name]', 'Hassan'); await s.fill('#fR [name=country]', 'Egypt'); await s.fill('#fR [name=birth_date]', '1997-05-14'); await s.fill('#fR [name=phone]', '0105555' + String(Date.now()).slice(-4)); await s.fill('#fR [name=email]', (globalThis.EM = 'mariam' + Date.now() + '@example.com')); await s.fill('#fR [name=password]', 'secret123'); await s.click('#bR');
+  await s.fill('#fR [name=first_name]', 'Mariam'); await s.fill('#fR [name=last_name]', 'Hassan'); /* registration asks only name, phone, e-mail, password (certificate details later, in the profile) */ if (await s.$('#fR [name=birth_date]')) throw new Error('registration still asks for the birth date'); await s.fill('#fR [name=phone]', '0105555' + String(Date.now()).slice(-4)); await s.fill('#fR [name=email]', (globalThis.EM = 'mariam' + Date.now() + '@example.com')); await s.fill('#fR [name=password]', 'secret123'); await s.click('#bR');
   await s.waitForURL(/\/app\//); await s.waitForSelector('.topline'); out('REGISTER -> ' + (await s.$eval('#view', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 90))));
   // 2 admin: trainer + enroll
   const ac = await mk('ar'), a = await ac.newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf button'); await a.waitForSelector('.kpi');

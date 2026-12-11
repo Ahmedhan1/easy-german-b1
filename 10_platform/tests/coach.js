@@ -14,7 +14,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), errs = [];
     await p.goto(B + '/trial/'); await p.waitForURL(/account/);
     if (lng === 'en') await p.evaluate(() => localStorage.setItem('dd_lang', 'en'));
     const ts = String(Date.now()).slice(-7), em = 'c' + ts + '@example.com';
-    await p.click('#tR'); for (const [k, v] of Object.entries({ first_name: 'Omar', last_name: 'Ali', country: 'Egypt', city: 'Giza', birth_date: '1999-01-01', birth_place: 'Giza', phone: '0102' + ts, email: em, password: 'secret123' })) await p.fill(`#fR [name=${k}]`, v);
+    await p.click('#tR'); for (const [k, v] of Object.entries({ first_name: 'Omar', last_name: 'Ali', phone: '0102' + ts, email: em, password: 'secret123' })) await p.fill(`#fR [name=${k}]`, v);
     await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 });
     const en = await ap.evaluate((em) => fetch('/api/admin/students').then((r) => r.json()).then((j) => j.students.find((u) => u.email === em)).then((u) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: u.id, action: 'enroll', levels: ['A1'], package: 'a1', months: 1, sessions: 0, trainer_id: '' }) }).then((r) => r.json())), em);
     if (!en.ok) throw new Error('enroll ' + JSON.stringify(en));

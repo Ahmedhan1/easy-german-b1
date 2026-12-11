@@ -12,8 +12,8 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (x) => console.lo
   await p.goto(B + '/trial/'); await p.waitForURL(/\/account\//); out('REDIRECT: ' + p.url());
   await p.waitForSelector('#fR:not(.hide)'); out('BANNER: ' + (await p.$eval('#fL', (e) => e.previousElementSibling.innerText)).slice(0, 90));
   const ts = String(Date.now()).slice(-7), em = 'trial' + ts + '@example.com';
-  await p.fill('#fR [name=first_name]', 'Salma'); await p.fill('#fR [name=last_name]', 'Adel'); await p.fill('#fR [name=country]', 'Egypt'); await p.fill('#fR [name=city]', 'Cairo');
-  await p.fill('#fR [name=birth_date]', '2000-02-02'); await p.fill('#fR [name=birth_place]', 'Cairo'); await p.fill('#fR [name=phone]', '0109' + ts); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
+  await p.fill('#fR [name=first_name]', 'Salma'); await p.fill('#fR [name=last_name]', 'Adel');
+  await p.fill('#fR [name=phone]', '0109' + ts); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
   await p.click('#bR'); await p.waitForURL(/\/app\/#learn/, { timeout: 20000 }); await p.waitForTimeout(2500);
   const me = await p.evaluate(() => fetch('/api/me').then((r) => r.json()));
   out('TRIAL in app: ' + p.url() + ' | trial=' + (me.ent && me.ent.trial) + ' levels=' + JSON.stringify(me.ent && me.ent.levels) + ' | book key: ' + !!(me.user && me.user.lic_key));

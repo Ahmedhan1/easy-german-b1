@@ -1036,6 +1036,19 @@ async function examStatus(env, uid, level) {
   return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null };
 }
 const examPassed = (detail) => { const v = Object.values(detail); return Math.round(v.reduce((x, y) => x + y, 0) / v.length) >= 60 && v.every((x) => x >= 40) ? 1 : 0; };
+// Level-exam attempts on the server (EX-05, EX-08): the clock starts when the server hands out the questions, the deadline is
+// the server's, a hand-in after deadline + grace counts as a failed attempt, and one attempt is handed in exactly once.
+// Additive table (migrations/0011_exam_attempts.sql), created on first use like the other newer tables.
+const EXAM_MIN = 60, EXAM_GRACE_MS = 10 * 60e3;
+let attemptsReady = false;
+async function attemptTable(DB) {
+  if (attemptsReady) return;
+  await DB.prepare("CREATE TABLE IF NOT EXISTS exam_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, started TEXT NOT NULL, deadline TEXT NOT NULL, submitted TEXT, exam_id INTEGER)").run();
+  await DB.prepare("CREATE INDEX IF NOT EXISTS exam_attempts_open ON exam_attempts(user_id, level, submitted)").run();
+  attemptsReady = true;
+}
+const openAttempt = (DB, uid, lv) => DB.prepare("SELECT * FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND submitted IS NULL ORDER BY id DESC LIMIT 1").bind(uid, lv).first();
+const attemptPub = (a) => (a ? { id: a.id, started: Date.parse(a.started), deadline: Date.parse(a.deadline), now: Date.now(), grace_ms: EXAM_GRACE_MS } : null);
 async function passExam(env, u, enr, lv, score, detail) {
   const DB = env.DB, cert = certId(lv);
   const pts = Object.fromEntries(Object.entries(detail).map(([k, v]) => [k, Math.round(v * 25) / 100]));
@@ -1117,12 +1130,23 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/auth/google" && Mth === "POST") {
     if (!env.GOOGLE_CLIENT_ID) return json({ ok: false }, 503);
+    if (await limited(env, "gg:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);   // like /login: each try costs a call to Google
     const b = await body(req, 5000);
-    const t = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(String(b.credential || ""))).then((r) => r.json()).catch(() => ({}));
+    // GOOGLE_MOCK (local tests only, like AI_MOCK/MAIL_MOCK; also needs a localhost request): the credential is the token info itself
+    const mockG = env.GOOGLE_MOCK === "1" && /^(127\.0\.0\.1|localhost)$/.test(new URL(req.url).hostname) && String(b.credential || "").startsWith("mock:");
+    const t = mockG ? (() => { try { return JSON.parse(String(b.credential).slice(5)); } catch { return {}; } })()
+      : await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(String(b.credential || ""))).then((r) => r.json()).catch(() => ({}));
     if (t.aud !== env.GOOGLE_CLIENT_ID || !t.sub || String(t.email_verified) !== "true") return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
-    let u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2)").bind(t.sub, normEmail(t.email)).first();
+    let u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2) ORDER BY (google_sub = ?1) DESC LIMIT 1").bind(t.sub, normEmail(t.email)).first();
+    // staff accounts never sign in here (their e-mail would otherwise be linked to a student session)
+    if (u && u.role !== "student" && u.role !== "preview") return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
     if (!u) u = await DB.prepare("INSERT INTO users (created, name, email, google_sub, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6,?7) RETURNING *").bind(now(), str(t.name || t.email, 80), normEmail(t.email), t.sub, lang(b.lang), str(t.given_name, 50) || null, str(t.family_name, 50) || null).first();
-    else if (!u.google_sub) await DB.prepare("UPDATE users SET google_sub = ?2 WHERE id = ?1").bind(u.id, t.sub).run();
+    else if (!u.google_sub) {
+      // linked by e-mail to an account whose address was never confirmed: whoever typed that address may not own it.
+      // Google has just proved the owner, so the old password and every session started with it end (SEC-01, pre-account takeover)
+      if (!u.email_verified && u.pass) await DB.prepare("UPDATE users SET google_sub = ?2, pass = NULL, pw_changed = ?3 WHERE id = ?1").bind(u.id, t.sub, now()).run();
+      else await DB.prepare("UPDATE users SET google_sub = ?2 WHERE id = ?1").bind(u.id, t.sub).run();
+    }
     await DB.prepare("UPDATE users SET email_verified = 1 WHERE id = ?1 AND email = ?2").bind(u.id, normEmail(t.email)).run();  // Google already verified it
     return json({ ok: true, needPhone: !u.phone }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
@@ -1271,7 +1295,9 @@ async function studentApi(req, env, p, ctx) {
     if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone = ?1 AND id <> ?2").bind(phone, u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
     if (b.lang) await DB.prepare("UPDATE users SET lang = ?2 WHERE id = ?1").bind(u.id, lang(b.lang)).run();
     if (b.profile) { const pv = profileVals(b); if (!pv.first_name || !pv.last_name) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400);
-      await DB.prepare("UPDATE users SET first_name = ?2, last_name = ?3, birth_date = ?4, birth_place = ?5, country = ?6, city = ?7, name = ?8 WHERE id = ?1").bind(u.id, pv.first_name, pv.last_name, pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null, `${pv.first_name} ${pv.last_name}`).run(); }
+      // a field the form did not send keeps its value (the short first-visit form sends only the names and the phone)
+      const has = (k) => Object.prototype.hasOwnProperty.call(b, k), keep = (k, v) => (has(k) ? v || null : u[k] ?? null);
+      await DB.prepare("UPDATE users SET first_name = ?2, last_name = ?3, birth_date = ?4, birth_place = ?5, country = ?6, city = ?7, name = ?8 WHERE id = ?1").bind(u.id, pv.first_name, pv.last_name, keep("birth_date", pv.birth_date), keep("birth_place", pv.birth_place), keep("country", pv.country), keep("city", pv.city), `${pv.first_name} ${pv.last_name}`).run(); }
     return json({ ok: true }, 200, newCookie ? { "Set-Cookie": newCookie } : {});
   }
   if (p === "/api/me/verify-email" && Mth === "POST") {
@@ -1295,6 +1321,9 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, messages: (await DB.prepare("SELECT id, created, sender, body FROM messages WHERE user_id = ?1 ORDER BY id DESC LIMIT 100").bind(u.id).all()).results.reverse() });
   }
   if (!enr || u.status !== "active") return json({ ok: false, error: "inactive" }, 403);
+  // a subscription past its end date (+ grace days) opens no paid feature: homework, level exam and certificate, speaking
+  // sessions, level files. The enrolment row stays 'active' until the team changes it, so the date decides (ENT-01).
+  if (!isPreview && (await subEnded(env, enr))) return json({ ok: false, error: "inactive", expired: enr.end }, 403);
 
   if (p === "/api/me/assignments") {
     const as = await assignmentsFor(env, level), start = Date.parse(enr.start);
@@ -1329,8 +1358,34 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/exam") {
     const lv = level, stt0 = await exStatus(lv);
-    if (Mth === "GET") return json({ ok: true, status: stt0, exam: stt0.eligible ? examPublic(lv) : null });
+    // the preview account (admin/trainer) sees the exam at once and nothing is stored, so it has no server attempt
+    if (isPreview) { if (Mth === "GET") return json({ ok: true, status: stt0, exam: examPublic(lv), attempt: null }); }
+    else {
+      await attemptTable(DB);
+      const att0 = await openAttempt(DB, u.id, lv);
+      // the questions are handed out only with a running attempt: the clock starts on the server (EX-05)
+      if (Mth === "GET") return json({ ok: true, status: stt0, exam: stt0.eligible && att0 ? examPublic(lv) : null, attempt: attemptPub(att0), startable: stt0.eligible && !att0 });
+      const b0 = await body(req, 40000);
+      if (b0.action === "start") {
+        if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
+        let a = att0;
+        if (!a) { const st = Date.now(); a = await DB.prepare("INSERT INTO exam_attempts (user_id, level, started, deadline) VALUES (?1,?2,?3,?4) RETURNING *").bind(u.id, lv, new Date(st).toISOString(), new Date(st + EXAM_MIN * 60e3).toISOString()).first(); }
+        return json({ ok: true, exam: examPublic(lv), attempt: attemptPub(a) });
+      }
+      req = new Request(req.url, { method: "POST", headers: req.headers, body: JSON.stringify(b0) });
+      if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
+      // exactly one hand-in per attempt: the first request claims it, a second one (double tap, second tab) is refused (EX-08)
+      if (!att0) return json({ ok: false, error: "no_attempt", status: stt0 }, 409);
+      const claim = await DB.prepare("UPDATE exam_attempts SET submitted = ?2 WHERE id = ?1 AND submitted IS NULL").bind(att0.id, now()).run();
+      if (!claim.meta.changes) return json({ ok: false, error: "duplicate" }, 409);
+      try { return await gradeExam(att0); }
+      catch (e) { await DB.prepare("UPDATE exam_attempts SET submitted = NULL WHERE id = ?1").bind(att0.id).run().catch(() => {}); throw e; }   // nothing was stored: the attempt stays open
+    }
     if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
+    return await gradeExam(null);
+  }
+  async function gradeExam(att) {
+    const lv = level, late = !!(att && Date.now() > Date.parse(att.deadline) + EXAM_GRACE_MS);
     const b = await body(req, 40000), E = EXAM[lv], A = b.answers || {};
     const mcItems = [...E.g.map((x, i) => ["g" + i, x[2]]), ...E.r.items.map((x, i) => ["r" + i, x[2]]), ...E.h.flatMap((c, ci) => c.items.map((x, i) => [`h${ci}_${i}`, x[2]]))];
     const parts = { Grammatik: [0, 0], Lesen: [0, 0], Hören: [0, 0] };
@@ -1338,7 +1393,9 @@ async function studentApi(req, env, p, ctx) {
     const pct = (x) => Math.round((x[0] / x[1]) * 100);
     const detail = { Grammatik: pct(parts.Grammatik), Lesen: pct(parts.Lesen), Hören: pct(parts.Hören) };
     const s = await getSettings(env), cfg = s.ai; let ai = {};
-    if (cfg.enabled && (await aiReady(env))) {
+    // handed in after the deadline + grace: a failed attempt (time over); writing and speaking are not marked
+    if (late) { detail.Schreiben = 0; detail.Sprechen = 0; }
+    else if (cfg.enabled && (await aiReady(env))) {
       try { if (str(b.writing, 6000).length > 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), E.w, lv, str(b.writing, 6000)); } catch {}
       try { if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), E.s, lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
@@ -1346,14 +1403,15 @@ async function studentApi(req, env, p, ctx) {
     if (ai.writing && ai.writing.score != null) detail.Schreiben = Math.round(ai.writing.score); else if (!wrote) detail.Schreiben = 0;
     if (ai.speaking && ai.speaking.fluency != null) detail.Sprechen = Math.round((ai.speaking.fluency + ai.speaking.grammar + ai.speaking.vocabulary + ai.speaking.task) / 4); else if (!spoke) detail.Sprechen = 0;
     // writing or speaking handed in but not marked yet: the trainer marks it, then the result (and certificate) is released
-    const pending = (wrote && detail.Schreiben == null) || (spoke && detail.Sprechen == null);
+    const pending = !late && ((wrote && detail.Schreiben == null) || (spoke && detail.Sprechen == null));
     const vals = Object.values(detail), score = Math.round(vals.reduce((x, y) => x + y, 0) / vals.length);
-    const passed = pending ? 2 : examPassed(detail);
+    const passed = late ? 0 : pending ? 2 : examPassed(detail);
     if (isPreview) return json({ ok: true, preview: true, pending, score: pending ? null : score, detail, passed: passed === 1, ai, cert: null });
-    const ins = await DB.prepare("INSERT INTO exams (user_id, level, created, score, detail, passed) VALUES (?1,?2,?3,?4,?5,?6) RETURNING id").bind(u.id, lv, now(), score, JSON.stringify({ detail, ai, writing: str(b.writing, 6000), audio_key: spoke ? b.audio_key : null }), passed).first();
+    const ins = await DB.prepare("INSERT INTO exams (user_id, level, created, score, detail, passed) VALUES (?1,?2,?3,?4,?5,?6) RETURNING id").bind(u.id, lv, now(), score, JSON.stringify({ detail, ai, writing: str(b.writing, 6000), audio_key: spoke ? b.audio_key : null, ...(att ? { attempt: att.id, started: att.started, deadline: att.deadline } : {}), ...(late ? { late: true } : {}) }), passed).first();
+    if (att) await DB.prepare("UPDATE exam_attempts SET exam_id = ?2 WHERE id = ?1").bind(att.id, ins.id).run();
     const cert = passed === 1 ? await passExam(env, u, enr, lv, score, detail) : null;
     if (pending) return json({ ok: true, pending: true, score: null, detail, passed: false, ai, cert: null, id: ins.id });
-    return json({ ok: true, score, detail, passed: passed === 1, ai, cert });
+    return json({ ok: true, score, detail, passed: passed === 1, ai, cert, ...(late ? { late: true } : {}) });
   }
   if (p === "/api/me/sessions") {
     if (Mth === "POST") {

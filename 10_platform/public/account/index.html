@@ -17,8 +17,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="/assets/i18n.js"></script>
-<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/i18n.js?v=bdee87f70e"></script>
+<link rel="stylesheet" href="/assets/site.css?v=f96ed359be">
 <style>
 .auth{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.auth .side{background:var(--deep);color:#fff;padding:60px 48px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .auth .side::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0,rgba(242,183,5,.18),transparent 60%)}.auth .side>*{position:relative}.auth .side li{display:flex;gap:10px;padding:8px 0;color:#C3CBDD}.auth .side li .ic{color:var(--gold)}
@@ -35,13 +35,13 @@
   <div class="form"><div class="card">
     <div class="sw"><button id="tL" class="on"></button><button id="tR"></button></div>
     <div id="gbox" class="hide"><div id="gbtn" style="display:flex;justify-content:center"></div><div class="or" id="orT"></div></div>
-    <form method="post" action="#" id="fL"><label class="f" id="lLogin"></label><input class="f de" name="login" required autocomplete="username"><label class="f" id="lPw"></label><input class="f" type="password" name="password" required autocomplete="current-password"><button class="btn navy block" style="margin-top:16px" id="bL"></button><p style="font-size:14px;margin:10px 0 0"><a href="#" id="fgLink"></a></p><p class="muted hide" style="font-size:14px" id="forgot"></p></form>
-    <form method="post" action="#" id="fF" class="hide"><h3 class="mt0" id="fgT"></h3><p class="muted" id="fgP"></p><label class="f" id="fgL"></label><input class="f de" name="login" required autocomplete="username"><div id="fgTs" style="margin-top:10px"></div><button class="btn navy block" style="margin-top:12px" id="fgB"></button><p style="font-size:14px;margin:10px 0 0"><a href="#" id="fgBack"></a></p></form>
-    <form method="post" action="#" id="fR" class="hide"><div class="g2f"><div><label class="f" id="rFirst"></label><input class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f" id="rLast"></label><input class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div></div><label class="f" id="rPhone"></label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel"><label class="f" id="rMail"></label><input class="f de" type="email" name="email" maxlength="120" autocomplete="email"><div class="g2f"><div><label class="f" id="rCountry"></label><input class="f" name="country" required maxlength="60" autocomplete="country-name"></div><div><label class="f" id="rCity"></label><input class="f" name="city" maxlength="60" autocomplete="address-level2"></div><div><label class="f" id="rBd"></label><input class="f" type="date" name="birth_date" required></div><div><label class="f" id="rBp"></label><input class="f" name="birth_place" maxlength="60"></div></div><label class="f" id="rPw"></label><input class="f" type="password" name="password" required minlength="8" autocomplete="new-password"><div id="ts" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:14px" id="bR"></button></form>
+    <form method="post" action="#" id="fL"><label class="f" id="lLogin" for="lLoginI"></label><input id="lLoginI" class="f de" name="login" required autocomplete="username"><label class="f" id="lPw" for="lPwI"></label><input id="lPwI" class="f" type="password" name="password" required autocomplete="current-password"><button class="btn navy block" style="margin-top:16px" id="bL"></button><p style="font-size:14px;margin:10px 0 0"><a href="#" id="fgLink"></a></p><p class="muted hide" style="font-size:14px" id="forgot"></p></form>
+    <form method="post" action="#" id="fF" class="hide"><h3 class="mt0" id="fgT"></h3><p class="muted" id="fgP"></p><label class="f" id="fgL" for="fgLI"></label><input id="fgLI" class="f de" name="login" required autocomplete="username"><div id="fgTs" style="margin-top:10px"></div><button class="btn navy block" style="margin-top:12px" id="fgB"></button><p style="font-size:14px;margin:10px 0 0"><a href="#" id="fgBack"></a></p></form>
+    <form method="post" action="#" id="fR" class="hide"><div class="g2f"><div><label class="f" id="rFirst" for="rFirstI"></label><input id="rFirstI" class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f" id="rLast" for="rLastI"></label><input id="rLastI" class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div></div><label class="f" id="rPhone" for="rPhoneI"></label><input id="rPhoneI" class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel" aria-describedby="rPh"><small class="muted" id="rPh" style="display:block;margin-top:-4px"></small><label class="f" id="rMail" for="rMailI"></label><input id="rMailI" class="f de" type="email" name="email" maxlength="120" autocomplete="email"><label class="f" id="rPw" for="rPwI"></label><input id="rPwI" class="f" type="password" name="password" required minlength="8" autocomplete="new-password"><div id="ts" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:14px" id="bR"></button></form>
     <div class="msg" id="m"></div>
   </div></div>
 </div>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=aaaf2df1c0"></script>
 <script>
 (async () => {
   const { $, esc, icon, post, lang, wa, L } = DD;
@@ -53,7 +53,8 @@
   const nxt = new URLSearchParams(location.search).get("next"), dest = nxt && /^\/(?!\/)[\w\/-]*$/.test(nxt) ? nxt : "/app/", isTrial = new URLSearchParams(location.search).has("trial");
   if (me.ok) return location.replace(dest);
   $("#sTitle").textContent = X.st; $("#sList").innerHTML = X.list.map((x) => `<li>${icon("check")}<span>${x}</span></li>`).join("");
-  [["tL", "tL"], ["tR", "tR"], ["lLogin", "login"], ["lPw", "pw"], ["bL", "bL"], ["forgot", "forgot"], ["rFirst", "first"], ["rLast", "last"], ["rCountry", "country"], ["rCity", "city"], ["rBd", "bd"], ["rBp", "bp"], ["rPhone", "phone"], ["rMail", "mail"], ["rPw", "rpw"], ["bR", "bR"], ["orT", "or"]].forEach(([id, k]) => ($("#" + id).textContent = X[k]));
+  [["tL", "tL"], ["tR", "tR"], ["lLogin", "login"], ["lPw", "pw"], ["bL", "bL"], ["forgot", "forgot"], ["rFirst", "first"], ["rLast", "last"], ["rPhone", "phone"], ["rMail", "mail"], ["rPw", "rpw"], ["bR", "bR"], ["orT", "or"]].forEach(([id, k]) => ($("#" + id).textContent = X[k]));
+  $("#rPh").textContent = { ar: "للدعم على واتساب ولترينرك. مش هنشاركه مع حد. باقي البيانات (تاريخ الميلاد…) بتتطلب بعدين للشهادة بس.", en: "For WhatsApp support and your trainer – we never share it. Certificate details (birth date …) are asked later, only when you need them.", de: "Für WhatsApp-Support und deinen Trainer – wir geben sie nie weiter. Angaben fürs Zertifikat (Geburtsdatum …) fragen wir erst später, wenn du sie brauchst." }[lang] || "";
   const sup = ((c.phones?.support || [])[0] || {}).number; if (sup) $("#forgot").innerHTML = `${esc(X.forgot)} <a href="${wa(sup, L(c.wa_ask))}" target="_blank" rel="noopener" class="de">${esc(sup)}</a>`;
   // forgot password: email link when email sending is on, otherwise WhatsApp support
   ["fgLink", "fgT", "fgP", "fgL", "fgB", "fgBack"].forEach((id) => ($("#" + id).textContent = X[id]));
@@ -77,7 +78,10 @@
   if (c.google) {
     $("#gbox").classList.remove("hide");
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onerror = () => $("#gbox").classList.add("hide"); s.onload = () => { if (!window.google || !google.accounts) { $("#gbox").classList.add("hide"); return; }
-      google.accounts.id.initialize({ client_id: c.google, callback: async (resp) => done(await post("/api/auth/google", { credential: resp.credential })) });
+      google.accounts.id.initialize({ client_id: c.google, callback: async (resp) => done(await post("/api/auth/google", { credential: resp.credential, lang })), use_fedcm_for_prompt: true, cancel_on_tap_outside: true, context: isTrial ? "signup" : "signin", itp_support: true });
+      // Google One Tap: a returning Google user signs in with one tap (the button below stays for everyone else).
+      // Not under automated browsers (tests), so the prompt never covers the forms there.
+      if (!navigator.webdriver) try { google.accounts.id.prompt(); } catch {}
       google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", text: "continue_with", locale: lang, width: Math.max(200, Math.min(360, Math.floor($("#gbox").clientWidth || 300))) });
     }; document.head.appendChild(s);
   }

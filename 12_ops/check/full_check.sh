@@ -27,7 +27,8 @@ wait_up() { for _ in $(seq 1 120); do curl -s -o /dev/null "$1" && return 0; sle
 start() { local name="$1" dir="$2"; shift 2; (cd "$dir" && exec setsid "$@" >"$REPORT/logs/server_$name.log" 2>&1) & PIDS+=($!); }
 
 # ---- 1. local setup ------------------------------------------------------------------------------
-[ -f "$PLAT/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nAI_MOCK=1\nMAIL_MOCK=1\n' > "$PLAT/.dev.vars"
+[ -f "$PLAT/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nAI_MOCK=1\nMAIL_MOCK=1\nGOOGLE_MOCK=1\n' > "$PLAT/.dev.vars"
+grep -q '^GOOGLE_MOCK=' "$PLAT/.dev.vars" || echo 'GOOGLE_MOCK=1' >> "$PLAT/.dev.vars"   # Google sign-in tests (onboarding, examattempt); only answers on 127.0.0.1/localhost
 [ -f "$SCALE/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nMAIN_URL=http://127.0.0.1:8788\nCANONICAL_HOST=\n' > "$SCALE/.dev.vars"
 log "database: schema + migrations"
 (cd "$PLAT" && for f in schema.sql migrations/*.sql; do $WR d1 execute dabei --local --file "$f" >>"$REPORT/logs/setup.log" 2>&1 || { echo "FAILED $f" >>"$REPORT/logs/setup.log"; }; done)
@@ -70,8 +71,8 @@ fi
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
-TESTS="aikeys_unit.mjs|3|0|count audio_refs.mjs|2|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count flow97c.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count levelexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
-qa_regress.js|15|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
+TESTS="aikeys_unit.mjs|3|0|count assetstamp.mjs|1|0|count audio_refs.mjs|2|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count flow97c.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count levelexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
+qa_regress.js|15|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_play.js|15|0|count
 synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
