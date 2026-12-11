@@ -32,3 +32,10 @@ The exams are **original items in the Goethe/telc format** (see `test/bank.js` h
 ## Open
 
 EX-05 (server-side time) and EX-06 (voice for "Tom") need the owner's decision. The speaking recording is still lost if the page is reloaded before hand-in (documented).
+
+## UX and accessibility (round 1)
+
+Screenshots (phone 390 px and desktop 1280 px, English UI, B1): `evidence/exams/` — level exam start, running, hand-in question; mock exam Lesen and Hören.
+- Fixed: hand-in now asks first and names open questions (EX-07); writing box labelled (A11Y-01).
+- axe-core 4.14.1 (WCAG 2 A/AA) on those 5 screens × 2 sizes: **0 violations** after the fixes.
+- Still to improve (proposals, not done): the level exam is one very long page on a phone (≈ 5,700 px) with the clock only at the top; a sticky clock + "answered x / y" bar, and part tabs like the mock exam, would make it calmer and closer to the real exam.

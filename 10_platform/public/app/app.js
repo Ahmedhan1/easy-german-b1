@@ -330,9 +330,9 @@
           `<div class="card"><div class="eyebrow">Teil 1 · Sprachbausteine</div>${E.grammar.map((it, i) => q(it, "g" + i, i + 1)).join("")}</div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 2 · Lesen</div><div class="text">${esc(E.reading.text).replace(/\n/g, "<br>")}</div>${E.reading.items.map((it, i) => q(it, "r" + i, i + 1)).join("")}</div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 3 · Hören</div>${E.listening.map((c, ci) => `<div style="margin:10px 0"><button class="btn gold sm" data-play="${ci}">${X.play}</button> <span class="muted" data-pl="${ci}">${X.left2}</span></div>${c.items.map((it, i) => q(it, `h${ci}_${i}`, i + 1)).join("")}`).join("")}</div>
-          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 4 · Schreiben</div><div class="text">${esc(E.writing)}</div><textarea class="f de" rows="8" id="exW" style="text-align:left"></textarea></div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 4 · Schreiben</div><div class="text">${esc(E.writing)}</div><textarea class="f de" rows="8" id="exW" dir="ltr" style="text-align:left" aria-label="Schreiben"></textarea></div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 5 · Sprechen</div><div class="text">${esc(E.speaking)}</div><button class="btn soft sm" id="exRec">${X.rec}</button> <span class="muted" id="exRs"></span><audio id="exPb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
-          <button class="btn navy block" id="exSend" style="margin-top:14px">${X.exSubmit}</button><div class="msg" id="exM"></div>`;
+          <button class="btn navy block" id="exAsk" style="margin-top:14px">${X.exSubmit}</button><div id="exConf" class="card" role="alertdialog" aria-labelledby="exConfT" hidden style="margin-top:10px;border:2px solid var(--gold)"><p class="mt0" id="exConfT"></p><button class="btn gold" id="exSend">${X.exSubmit}</button> <button class="btn soft" id="exBack">${{ ar: "رجوع للامتحان", en: "Back to the exam", de: "Zurück zur Prüfung" }[lang]}</button></div><div class="msg" id="exM"></div>`;
         delete V.dataset.playing;
         const sv = xsLive ? XS : { end: Date.now() + 60 * 60e3, ans: {}, w: "", plays: {} }, plays = sv.plays; let rec = null;
         const keepX = () => { try { localStorage.setItem(XK, JSON.stringify(sv)); } catch {} }; keepX();
@@ -341,7 +341,7 @@
         Object.entries(plays).forEach(([ci, n]) => { if (n >= 2) { const b = V.querySelector(`[data-play="${ci}"]`); if (b) b.disabled = true; } const l = $(`[data-pl="${ci}"]`); if (l && n) l.textContent = n >= 2 ? X.left0 : X.left1; });
         V.onchange = (ev) => { if (ev.target.type === "radio") { sv.ans[ev.target.name] = +ev.target.value; keepX(); } };
         $("#exW").oninput = (ev) => { sv.w = ev.target.value; keepX(); };
-        const end = sv.end, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exSend").click(); } }, 1000);
+        const end = sv.end, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exConf").hidden = false; $("#exSend").click(); } }, 1000);
         V.onclick = async (ev) => {
           const t = ev.target.closest("button"); if (!t) return;
           if (t.dataset.play) { const ci = t.dataset.play; if ((plays[ci] || 0) >= 2 || V.dataset.playing) return; plays[ci] = (plays[ci] || 0) + 1; keepX();
@@ -349,6 +349,11 @@
             DSpeak.speak(E.listening[ci].lines, E.level === "A1" ? 0.85 : E.level === "A2" ? 0.92 : 1, { onEnd: () => { delete V.dataset.playing; V.querySelectorAll("[data-play]").forEach((b) => { b.disabled = (plays[b.dataset.play] || 0) >= 2; }); } });
             $(`[data-pl="${ci}"]`).textContent = plays[ci] >= 2 ? X.left0 : X.left1; }
           if (t.id === "exRec") { rec = rec || DRec((st, s2, url) => { $("#exRs").textContent = st === "rec" ? `${s2}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { $("#exPb").src = url; $("#exPb").classList.remove("hide"); } }); try { await rec.toggle(); } catch {} }
+          // hand-in asks first and names the unanswered questions (QA EX-07: one tap used to hand in at once)
+          if (t.id === "exAsk") { const all = new Set([...V.querySelectorAll("input[type=radio]")].map((x) => x.name)), done = new Set([...V.querySelectorAll("input[type=radio]:checked")].map((x) => x.name)), left = all.size - done.size;
+            $("#exConfT").textContent = left ? { ar: `لسه ${left} سؤال من غير إجابة. تسلّم برضه؟`, en: `${left} questions are still unanswered. Hand in anyway?`, de: `${left} Aufgaben sind noch offen. Trotzdem abgeben?` }[lang] : { ar: "تسلّم الامتحان دلوقتي؟", en: "Hand in the exam now?", de: "Prüfung jetzt abgeben?" }[lang];
+            $("#exConf").hidden = false; $("#exConf").scrollIntoView({ block: "center" }); $("#exSend").focus(); return; }
+          if (t.id === "exBack") { $("#exConf").hidden = true; $("#exAsk").focus(); return; }
           if (t.id === "exSend") {
             clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
             const answers = {}; $$("input[type=radio]:checked").forEach((x) => (answers[x.name] = +x.value));
