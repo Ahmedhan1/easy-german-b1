@@ -73,12 +73,12 @@ Every production deploy since 2026-12-04 was dispatched from `claude/focused-bel
 
 I changed no workflow. Actions cannot run (ENV-01), so a workflow change could not be tested, and the brief treats pipeline changes as high-risk. The proposal:
 
-1. **Split the full check into 4 parallel shards.** Use a `matrix: shard [1..4]` that calls `full_check.sh --shard N/4`. The option is now in the script and verified: the 4 shards run 14 + 14 + 14 + 13 = all 55 tests exactly once, and each shard starts its own local servers. Every test still gates the deploy, so the suite is not weakened. Expected wall time is about 25 min instead of 85; total minutes rise by roughly 4 × 4 min of setup.
+1. **Split the full check into 4 parallel shards.** Use a `matrix: shard [1..4]` that calls `full_check.sh --shard N/4`. The option is now in the script and verified: the 4 shards run 14 + 14 + 14 + 13 = all 55 tests exactly once, and each shard starts its own local servers. Every test still gates the deploy, so the suite is not weakened. Estimated wall time, not measured: about 25 min instead of 85; total minutes rise by roughly 4 × 4 min of setup.
 2. **Stop waiting for the voices job.** Change to `needs: [check]`. The voices job uploads its output to R2/KV itself when it finishes, and the books read the map from there. The deploy then takes about 30 min. As a side effect it fixes BOOK-01, because voices would no longer be lost whenever a test fails.
 3. **Save minutes.**
-   - Run the full check locally before dispatching; `bash 12_ops/check/full_check.sh` works offline, as this audit showed.
+   - Run the full check locally before dispatching; `bash 12_ops/check/full_check.sh` runs on any machine with the Cloudflare token (it reads the books KV read-only), as this audit showed.
    - Dispatch only the deploy (`tests` input = a short smoke list) when the local full check passed at the same commit, and keep the report as evidence.
    - Record book voices on a local machine (`book_voice.py`) instead of the 172-minute CI job.
-4. **Optional, free.** The public `dabei-deutsch` repository has free Actions minutes. Its existing deploy workflows already work (about 30 s), and running the gate there would cost nothing. This uses existing infrastructure; nothing is made public that is not public already.
+4. **Not recommended after all: deploying the site from the public `dabei-deutsch` repository.** Its minutes are free, but it cannot hold the subscriber lesson files: they must stay private, and they already leaked there (SEC-05, SECURITY_AUDIT.md). The public repository can still deploy the books Worker, whose content lives in KV.
 
-The owner should choose between 1+2 (faster, uses more parallel minutes) and 3/4 (saves minutes).
+The owner should choose between 1+2 (faster, uses more parallel minutes) and 3 (saves minutes).

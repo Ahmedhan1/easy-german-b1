@@ -9,6 +9,7 @@ Scope: `10_platform/public/_worker.js` (all API routes), the account and app pag
 | SEC-01 | **Critical** | Google sign-in linked to any account with the same e-mail, even one whose e-mail was never verified (account squatting / takeover), and gave staff e-mails a student session | Fixed, test `examattempt.js` |
 | ENT-01 | High | Expired enrolments kept access to paid API endpoints | Fixed, test `examattempt.js` |
 | EX-05 / EX-08 | High / Medium | Exam time limit only in the browser; double hand-in | Fixed, tests `examattempt.js`, `examui.js` |
+| **SEC-05** | **High** | Subscriber-only lesson files, including the interim tests with their answers, are committed in the **public** repository `dabei-deutsch` and downloadable from GitHub, although the site serves them only to subscribers | **Open – owner decision** (see below) |
 | SEC-02 | Low | `/api/auth/google` had no rate limit | Fixed (40 / 15 min / IP) |
 | SEC-03 | Medium | `12_ops/selfhost` (miniflare 4.20260730) → sharp, undici, ws: 4 high npm advisories | Open; self-host runtime only, not production. Upgrade is breaking (miniflare 5) |
 | SEC-04 | Low | books.dabeideutsch.com has no CSP | Open (recommendation) |
@@ -59,3 +60,21 @@ If someone registered `victim@gmail.com` with a password and never verified it, 
 
 - No penetration or load test against production (rule 7).
 - No change to the CSP or Cloudflare security settings (would need approval). SEC-04 is a recommendation.
+
+## SEC-05: lesson content in the public deploy repository
+
+| Request | Answer |
+|---|---|
+| `https://dabeideutsch.com/learn/exams.json` | 403 (subscribers only, `mayRead`) |
+| `https://raw.githubusercontent.com/Ahmedhan1/dabei-deutsch/main/site/public/learn/exams.json` | **200** |
+
+**What is exposed.** The files are `site/public/learn/{exams,listening,reading,writing,fun}.json` and `site/public/app/videos.json`, about 330 KB in total. They were committed in `215df2f`. `exams.json` holds the 12 interim tests; its note says "the right option is always the first one", so the answers are readable.
+
+**Why they are still there.** `12_ops/sync_deploy_repo.sh` now excludes these files. But `rsync --exclude` never deletes files that are already committed, so they stayed. The script's own guard now refuses every sync until they are removed. This is also why I did not sync this round's fixes into `dabei-deutsch`.
+
+**Options. Each needs the owner's decision.**
+1. `git rm` the files in `dabei-deutsch`. This stops further exposure of updates, but the old copies stay in git history. The public repo's *Deploy dabei Deutsch website* workflow would then deploy a site without lesson content, so the site must be deployed only from `easy-german-b1`. That is already the case for the per-level files (`learn/lv/*`), which were never public.
+2. Make `dabei-deutsch` private as well. This is allowed (it is not making a private repo public), but its Actions minutes would then count against the account (ENV-01).
+3. Rewrite the public history to remove the files. This is destructive, and copies may already exist in forks or clones.
+
+I did nothing here because each option changes either the deploy path or a public repository.
