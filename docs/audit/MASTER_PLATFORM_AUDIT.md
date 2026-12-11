@@ -1,0 +1,62 @@
+# Master platform audit — dabei Deutsch
+
+Date: 2026-12-11 · Branch: `claude/peaceful-hopper-z1wh4p` (repositories `easy-german-b1` and the deploy mirror `dabei-deutsch`) · One agent, no sub-agents.
+
+## The platform
+
+dabei Deutsch teaches German (A1–B2) to Arabic speakers. It has these parts:
+
+- **Site and student app** (dabeideutsch.com):
+  - learn area, homework with AI and trainer correction, the level exam (Goethe-style), speaking sessions, messages, certificates, a leaderboard and the arcade;
+  - a placement test, a PDF shop and the admin/trainer panel.
+- **Books** (books.dabeideutsch.com): 23 interactive books, plus course books (Kursbuch) with the publisher's audio.
+- **Payments:** manual (InstaPay or WhatsApp, a receipt, then admin approval). There is no Stripe or card processing.
+
+Inventory, routes and roles are in [docs/qa/SYSTEM_INVENTORY.md](../qa/SYSTEM_INVENTORY.md). The Cloudflare set-up is in [CLOUDFLARE_DEPLOYMENT_AUDIT.md](CLOUDFLARE_DEPLOYMENT_AUDIT.md).
+
+## Reports
+
+| Report | Topic |
+|---|---|
+| [MASTER_QA_REPORT.md](MASTER_QA_REPORT.md) | what was tested, how, and the results |
+| [DEFECT_REGISTER.csv](DEFECT_REGISTER.csv) | every defect: ID, severity, reproduction, root cause, fix, tests, result, limitations, status, commit |
+| [TEST_COVERAGE_MATRIX.csv](TEST_COVERAGE_MATRIX.csv) | features × tests |
+| [TEST_EXECUTION_REPORT.md](TEST_EXECUTION_REPORT.md) | full-check runs: baseline and after the fixes |
+| [BOOK_AUDIO_AUDIT.md](BOOK_AUDIO_AUDIT.md) | book voices, course-book audio, Whisper check |
+| [EXAM_AUDIT.md](EXAM_AUDIT.md) | level exam |
+| [AUTH_AND_ONBOARDING_AUDIT.md](AUTH_AND_ONBOARDING_AUDIT.md) | sign-in, registration, profile |
+| [UI_UX_AUDIT.md](UI_UX_AUDIT.md) | screens, phone, RTL |
+| [SECURITY_AUDIT.md](SECURITY_AUDIT.md) | security |
+| [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md) | Lighthouse, layout shift |
+| [CLOUDFLARE_DEPLOYMENT_AUDIT.md](CLOUDFLARE_DEPLOYMENT_AUDIT.md) | deploy time, CI minutes, caching |
+| [CODE_QUALITY_AND_TYPESCRIPT_REPORT.md](CODE_QUALITY_AND_TYPESCRIPT_REPORT.md) | code and the TypeScript path |
+| [SUBSCRIPTION_ENTITLEMENT_AUDIT.md](SUBSCRIPTION_ENTITLEMENT_AUDIT.md) | packages vs. access |
+| [CONTENT_GAP_REPORT.md](CONTENT_GAP_REPORT.md) | promised vs. existing content |
+| [PRODUCTION_READINESS_REPORT.md](PRODUCTION_READINESS_REPORT.md) | deploy conditions, checks, rollback |
+| [CHANGELOG.md](CHANGELOG.md) | changes of this round |
+
+## The most important findings
+
+1. **Account takeover through Google sign-in (SEC-01, critical).** Fixed and tested.
+2. **The exam time limit existed only in the browser (EX-05), and a double hand-in was possible (EX-08).** Fixed with a server-side attempt and tested.
+3. **Expired subscriptions kept API access (ENT-01).** Fixed and tested.
+4. **Deploys are slow, and CI is now blocked.**
+   - A deploy waits for an 85-minute test run and a 172-minute voice recorder.
+   - In December the private repository used 2,056 Actions minutes, 83 % of them for the full check, and GitHub stopped starting jobs (ENV-01).
+   - Shard support was added; the full proposal waits for owner approval.
+5. **Updates reached students up to 4 hours late (DEP-01).** Cloudflare's browser cache overrides `max-age=0` for scripts. Fixed with content-versioned URLs.
+6. **The book voices were never deployed (BOOK-01).** The only run that recorded them also had failing tests, so the deploy was skipped. The books use the browser voice for most sentences.
+7. **Production runs an unmerged branch (CI-05).** `main` is 83 commits behind.
+8. **Registration asked for 9 fields (ONB-01).** Now 4; certificate details are collected later.
+9. **Package texts promise more than exists in places (SUB-01, "4 full timed mock exams").** This is the owner's decision.
+
+## Rules kept
+
+- **Infrastructure and services:** no new server, hosting or paid service, and no payment change.
+- **Production data and settings:**
+  - no production data was touched (read-only GET/HEAD and KV reads only);
+  - no DNS, zone or secret change;
+  - no deploy.
+- **Content:** no educational content, exam answer or recording was changed.
+- **Tests:** no test was weakened or skipped. Three tests stopped filling form fields that no longer exist, and one of them gained a check that the field stays gone.
+- **Secrets:** the Cloudflare token was used only through the session proxy and appears nowhere.
