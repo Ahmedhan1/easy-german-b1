@@ -32,7 +32,6 @@
 ### Tests
 - New: `examattempt.js` (33 checks), `onboarding.js` (29), `examui.js` (25), `assetstamp.mjs`. All are in the full check.
 - `e2e3.js`, `trial.js` and `coach.js` no longer fill the removed registration fields. `e2e3.js` now also fails if the birth-date field comes back.
-
 - `roles.js` and `e2e4.js` start the level exam before handing it in, as the app does since EX-05. Their checks are unchanged.
 - `full_check.sh` starts each run with today's *local* mail log cleared and local automatic marking switched on (TST-01, TST-02).
 
