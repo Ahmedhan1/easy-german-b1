@@ -74,7 +74,11 @@ These exercises print a CD symbol and number, but have no player:
 
 **Conclusion:**
 - The printed numbers come from another edition of the CD. In the edition we hold, those numbers belong to other exercises, and they are correctly attached there (checked by announcement).
-- The recordings of these 8 exercises are **not among the 791 tracks** at all. The scan of all track announcements found no "K6 A29", "K6 B5" and so on.
+- The recordings of these 8 exercises are **not among the tracks of these books**.
+  - All 791 tracks were scanned for their opening announcement.
+  - In the three books concerned (A1, A2, B1-1), 182 of 192 tracks announce a chapter and exercise, and none announces one of the 8.
+  - The other 10 are the exam practice tests ("Übungstest … Hören Teil 1–4"), two news items (K8 A20, K8 A10) and one radio piece. None of them fits the 8 exercises.
+  - The other series (FIT-A1, MIB-P, NW-A1 and others) have no announcements. They were not needed for this question.
 - Nothing is attached wrongly, and nothing was changed.
 - **The gap is 8 missing recordings.** The owner can add them if the matching edition's audio is available. Until then the exercises correctly show no player, rather than a wrong one.
 
