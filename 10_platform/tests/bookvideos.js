@@ -86,7 +86,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('admin: videos page lists the topics of the level', (await ap.$$('[id^=vt-a1-]')).length === 22);
     const tid = J.k['1:g1'], first = (await ap.evaluate(() => fetch('/app/videos.json').then((r) => r.json()))).topics.find((t) => t.id === tid).vids;   // subscribers/staff only
     await ap.click('.side button[data-v=videos]'); await ap.waitForSelector('#vt-' + tid);
-    ap.once('dialog', (d) => d.accept()); await ap.click(`#vt-${tid} [data-rm="${tid}"][data-i="0"]`);
+    await ap.click(`#vt-${tid} [data-rm="${tid}"][data-i="0"]`); await ap.click('#dlg:not(.hide) #dlgY', { timeout: 5000 });   // the panel's own confirm dialog
     let ov = {}; for (let i = 0; i < 20 && !(tid in ov); i++) { await ap.waitForTimeout(500); ov = JSON.parse((sql(`SELECT value FROM settings WHERE key = 'videos'`)[0] || { value: '{}' }).value); }
     ok('admin: removing a video is saved', Array.isArray(ov[tid]) && ov[tid].length === first.length - 1 && ov[tid][0].id === (first[1] || {}).id);
     const bad = await ap.evaluate(() => fetch('/api/admin/videos', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ topic: 'a1-negation', vids: [{ id: 'x"><script>' }] }) }).then((r) => r.status));

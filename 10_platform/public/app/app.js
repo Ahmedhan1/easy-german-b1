@@ -63,7 +63,9 @@
     return `<div class="card" id="trialC" style="margin-bottom:14px;border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${TRX[0]}</h3><p class="muted">${TRX[1]}</p><button type="button" class="btn gold" data-trialstart>${icon("player-play")} ${TRX[2]}</button></div>`; };
   const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
   const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
-  const api = (p) => fetch(p).then((r) => (r.status === 401 ? (location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "مفيش اتصال، جرّب تاني." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
+  // set while signing out: a request still in flight then gets 401 and must not send the page to /account/ instead
+  let leaving = false;
+  const api = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "مفيش اتصال، جرّب تاني." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
   let ME = await api("/api/me").catch(() => ({}));
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();
@@ -101,7 +103,7 @@
       <span>👀 <b>وضع المعاينة</b>: إنت شايف المنصة زي طالب مشترك في كل المستويات والكتب. اللي بتعمله هنا مش بيظهر للترينرز ولا في الإحصائيات، ومفيش شهادات ولا حجز حقيقي.</span>
       <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
-    $("#pvExit").onclick = async () => { await post("/api/auth/logout", {}); location.replace("/admin/"); };
+    $("#pvExit").onclick = async () => { leaving = true; await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("المستوى متغيرش، جرّب تاني."); } };
   }
   // the learning area (learn.js): path, reading, writing, exam training, videos – static content, open to every student
@@ -114,7 +116,7 @@
   if (active) tabs.splice(tabs.findIndex((t) => t[0] === "certs"), 0, ["shop", "shopping-cart"]);
   $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${(k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}</div>
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
-  $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
+  $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; await post("/api/auth/logout", {}); location.replace("/"); };
   // Dabei Arcade: the link appears only when the server opens it for this account (switched off = nothing shown)
   fetch("/api/me/arcade", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).then((j) => {
     if (!j.arcade || !j.arcade.open || $("#arcLink")) return;
@@ -407,7 +409,7 @@
         ${h3(ST.pref)}<label class="f" for="pfL">${X.ui}</label><select class="f" id="pfL" name="lang">${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<option value="${k}"${lang === k ? " selected" : ""}>${n}</option>`).join("")}</select><button class="btn navy" style="margin-top:12px">${X.save}</button> <span class="msg" id="pm" role="status"></span></form>
         <hr style="border:0;border-top:1px solid #eee;margin:18px 0"><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn soft sm" href="#profile" data-go="profile" style="white-space:normal;max-width:100%">${icon("user-check")} ${ST.prof}</a><button type="button" class="btn soft sm" id="tourAgain">🧭 ${{ ar: "الجولة التعريفية وهدفي", en: "Tour and my goal", de: "Rundgang und mein Ziel" }[lang]}</button><button type="button" class="btn soft sm" id="acctOut" style="color:var(--red)">⎋ ${X.out}</button></p></div>`;
       $("#tourAgain").onclick = () => { if (window.__ddWel) window.__ddWel.show(); };
-      $("#acctOut").onclick = async () => { await post("/api/auth/logout", {}); location.replace("/"); };
+      $("#acctOut").onclick = async () => { leaving = true; await post("/api/auth/logout", {}); location.replace("/"); };
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
         if (!d.password) delete d.password; if ((d.email || "") === (U.email || "")) delete d.email; if (!d.password && d.email === undefined) delete d.current;
         const res = await post("/api/me/profile", d); $("#pm").className = "msg " + (res.ok ? "ok" : "err"); $("#pm").textContent = res.ok ? X.saved : res.error;
