@@ -85,6 +85,11 @@ judge() { local rule="$1" f="$2"
     js) grep -q 'JS ERRORS: none' "$f" ;;
     ok) grep -q 'OK' "$f" && ! grep -q 'FAIL' "$f" ;;
   esac; }
+# the local copy keeps its mail log between runs; a second run on the same day would hit the server's daily mail cap
+# (LIMITS.mail_day, a production safeguard) and fail mailtest for that reason alone – start each run with today's local log empty
+# and with automatic marking on (AI_MOCK): roles.js switches it off for one step and back; a run that crashed in between
+# left it off and failed e2e4 in the next run
+(cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM mail_log WHERE created >= strftime('%Y-%m-%d','now'); UPDATE settings SET value = json_set(value, '\$.enabled', json('true')) WHERE key = 'ai'" >/dev/null 2>&1)
 PASS=0; FAIL=0; ROWS=""; IDX=-1
 for t in $TESTS; do
   IFS='|' read -r name mins needb rule <<<"$t"; short="${name%.*}"; IDX=$((IDX+1))
