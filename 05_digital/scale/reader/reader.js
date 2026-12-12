@@ -13,6 +13,8 @@
 (function () {
   "use strict";
   var B = window.BOOK; if (!B || !B.chapters) return;
+  // the platform: from the books Worker (data-main on the script tag), else derived from the host
+  var MAINO = (function () { var sc = document.currentScript, m = sc && sc.getAttribute("data-main"); if (m && /^https?:\/\/[^/]+$/.test(m)) return m; var h = location.hostname; return /^books\./.test(h) ? "https://" + h.slice(6) : "https://dabeideutsch.com"; })();
   var NO = B.book.no, LEVEL = String(B.book.code || "").slice(0, 2).toUpperCase();
   // reading order of the whole course (A1 → A2 → B1 → B2)
   var ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 21, 22, 23, 24, 25, 26, 27, 12, 13, 14, 15, 16];
@@ -63,11 +65,11 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var T = {
     en: { next: "Next", back: "Back", nextCh: "Next chapter", prevCh: "Previous chapter", nextBook: "Next book", lib: "Library", done: "Book finished – well done!", yg: "Hear it in real videos (YouGlish)", kompass: "Grammar Compass: this topic step by step", expl: "Explanations",
-      fb: "Short explanation of the topic (Grammar Compass)", vids: "Native speakers explain it", vidSame: "Video for this topic: see above", speed: "Speed", back5: "5 s back", a: "Set start of the sentence (A)", b: "Set end of the sentence (B)", loop: "Repeat A–B", rec: "Record yourself", stop: "Stop", me: "My voice", cmp: "Compare", noMic: "Microphone not available", recNote: "Mark a sentence with A and B, then record: the sentence plays and you speak along. Compare plays the original and then you.", cc: "German subtitles are switched on. Video on YouTube by", recOn: "Recording …" },
+      fb: "Short explanation of the topic (Grammar Compass)", vids: "Native speakers explain it", vidSame: "Video for this topic: see above", speed: "Speed", back5: "5 s back", a: "Set start of the sentence (A)", b: "Set end of the sentence (B)", loop: "Repeat A–B", rec: "Record yourself", stop: "Stop", me: "My voice", cmp: "Compare", noMic: "Microphone not available", recNote: "Mark a sentence with A and B, then record: the sentence plays and you speak along. Compare plays the original and then you.", cc: "German subtitles are switched on. Video on YouTube by", recOn: "Recording …", send: "Send to my trainer", sending: "Sending …", sent: "Sent ✓ Your trainer listens to it and answers in your messages on the platform.", sendLogin: "Please sign in on the platform in this browser first, then tap «Send» again.", sendPlan: "Sending recordings to your trainer is part of a subscription.", sendFail: "Not sent. Check your connection and tap «Send» again.", sendDup: "This recording was already sent.", sendMany: "You sent many recordings today. Please try again tomorrow." },
     ar: { next: "التالي", back: "السابق", nextCh: "الفصل اللي بعده", prevCh: "الفصل اللي قبله", nextBook: "الكتاب اللي بعده", lib: "المكتبة", done: "خلّصت الكتاب – برافو!", yg: "اسمعها في فيديوهات حقيقية (YouGlish)", kompass: "بوصلة القواعد: الموضوع ده خطوة بخطوة", expl: "لغة الشرح",
-      fb: "شرح مختصر للموضوع (من بوصلة القواعد)", vids: "مدرسين ألمان بيشرحوها", vidSame: "فيديو الموضوع ده موجود فوق", speed: "السرعة", back5: "ارجع ٥ ثواني", a: "بداية الجملة (A)", b: "نهاية الجملة (B)", loop: "كرّر من A لـ B", rec: "سجّل صوتك", stop: "وقّف", me: "صوتي", cmp: "قارن", noMic: "الميكروفون مش متاح", recNote: "علّم جملة بـ A و B وبعدين سجّل: الجملة هتشتغل وانت تتكلم معاها. «قارن» بيشغّل الأصل وبعده صوتك.", cc: "الترجمة الألماني شغالة. الفيديو على يوتيوب من قناة", recOn: "بيسجّل …" },
+      fb: "شرح مختصر للموضوع (من بوصلة القواعد)", vids: "مدرسين ألمان بيشرحوها", vidSame: "فيديو الموضوع ده موجود فوق", speed: "السرعة", back5: "ارجع ٥ ثواني", a: "بداية الجملة (A)", b: "نهاية الجملة (B)", loop: "كرّر من A لـ B", rec: "سجّل صوتك", stop: "وقّف", me: "صوتي", cmp: "قارن", noMic: "الميكروفون مش متاح", recNote: "علّم جملة بـ A و B وبعدين سجّل: الجملة هتشتغل وانت تتكلم معاها. «قارن» بيشغّل الأصل وبعده صوتك.", cc: "الترجمة الألماني شغالة. الفيديو على يوتيوب من قناة", recOn: "بيسجّل …", send: "ابعت للمدرّب", sending: "بيتبعت …", sent: "اتبعت ✓ المدرّب هيسمعه ويرد عليك في رسايلك على المنصة.", sendLogin: "سجّل دخول على المنصة في نفس المتصفح الأول، وبعدين اضغط «ابعت» تاني.", sendPlan: "إرسال التسجيلات للمدرّب جزء من الاشتراك.", sendFail: "متبعتش. اتأكد من النت واضغط «ابعت» تاني.", sendDup: "التسجيل ده اتبعت قبل كده.", sendMany: "بعت تسجيلات كتير النهارده. جرّب بكرة." },
     de: { next: "Weiter", back: "Zurück", nextCh: "Nächstes Kapitel", prevCh: "Voriges Kapitel", nextBook: "Nächstes Buch", lib: "Bibliothek", done: "Buch geschafft – super!", yg: "In echten Videos hören (YouGlish)", kompass: "Grammatik-Kompass: dieses Thema Schritt für Schritt", expl: "Erklärungen",
-      fb: "Kurze Erklärung des Themas (Grammatik-Kompass)", vids: "Muttersprachler erklären es", vidSame: "Video zu diesem Thema: siehe oben", speed: "Tempo", back5: "5 s zurück", a: "Satzanfang setzen (A)", b: "Satzende setzen (B)", loop: "A–B wiederholen", rec: "Dich aufnehmen", stop: "Stopp", me: "Meine Stimme", cmp: "Vergleichen", noMic: "Mikrofon nicht verfügbar", recNote: "Markiere einen Satz mit A und B und nimm dich auf: Der Satz läuft und du sprichst mit. „Vergleichen“ spielt erst das Original, dann dich.", cc: "Deutsche Untertitel sind an. Video auf YouTube von", recOn: "Aufnahme läuft …" }
+      fb: "Kurze Erklärung des Themas (Grammatik-Kompass)", vids: "Muttersprachler erklären es", vidSame: "Video zu diesem Thema: siehe oben", speed: "Tempo", back5: "5 s zurück", a: "Satzanfang setzen (A)", b: "Satzende setzen (B)", loop: "A–B wiederholen", rec: "Dich aufnehmen", stop: "Stopp", me: "Meine Stimme", cmp: "Vergleichen", noMic: "Mikrofon nicht verfügbar", recNote: "Markiere einen Satz mit A und B und nimm dich auf: Der Satz läuft und du sprichst mit. „Vergleichen“ spielt erst das Original, dann dich.", cc: "Deutsche Untertitel sind an. Video auf YouTube von", recOn: "Aufnahme läuft …", send: "An meinen Trainer senden", sending: "Wird gesendet …", sent: "Gesendet ✓ Dein Trainer hört es an und antwortet dir in deinen Nachrichten auf der Plattform.", sendLogin: "Bitte melde dich zuerst in diesem Browser auf der Plattform an und tippe dann noch einmal auf «Senden».", sendPlan: "Aufnahmen an den Trainer senden ist Teil eines Abos.", sendFail: "Nicht gesendet. Prüfe deine Verbindung und tippe noch einmal auf «Senden».", sendDup: "Diese Aufnahme wurde schon gesendet.", sendMany: "Du hast heute schon viele Aufnahmen gesendet. Bitte morgen wieder." }
   };
   var t = function (k) { return (T[lang] || T.en)[k]; };
   var TABS = ["start", "video", "words", "grammar", "practice", "speak"], TABN = { start: "Start", video: "Video & Transkript", words: "Wortschatz", grammar: "Grammatik", practice: "Übungen", speak: "Sprechen" };
@@ -165,6 +167,7 @@
     $$(".dv-sp button", c.box).forEach(function (b) { b.setAttribute("aria-pressed", String(c.p && c.p.getPlaybackRate && +b.dataset.r === c.p.getPlaybackRate())); });
     var lb = $("[data-act=loop]", c.box); if (lb) lb.setAttribute("aria-pressed", String(!!c.loop));
     $$("[data-act=me],[data-act=cmp]", c.box).forEach(function (b) { b.disabled = !c.blob; });
+    var sb = $("[data-act=send]", c.box); if (sb) sb.disabled = !c.blob || !!c.sending || c.sent === c.blob;
   }
   function tool(c, act, btn) {
     var p = c.p; if (!p || !p.getCurrentTime) return;
@@ -175,6 +178,7 @@
     if (act === "b") { if (c.a == null || tm > c.a + 0.3) { c.b = tm; c.loop = c.a != null; } }
     if (act === "loop") { c.loop = !c.loop && c.a != null && c.b != null; if (c.loop) { p.seekTo(c.a, true); p.playVideo(); } }
     if (act === "rec") return record(c, btn);
+    if (act === "send") return send(c);
     if (act === "me" && c.url) { new Audio(c.url).play(); return; }
     if (act === "cmp" && c.url) {
       var mine = function () { new Audio(c.url).play(); };
@@ -192,7 +196,7 @@
       r.onstop = function () {
         stream.getTracks().forEach(function (x) { x.stop(); }); c.stream = null;
         if (c.url) URL.revokeObjectURL(c.url);
-        c.blob = new Blob(parts, { type: r.mimeType || "audio/webm" }); c.url = URL.createObjectURL(c.blob);
+        c.blob = new Blob(parts, { type: r.mimeType || "audio/webm" }); c.url = URL.createObjectURL(c.blob); c.sent = null;
         btn.textContent = "" + t("rec"); btn.classList.remove("on"); status(c);
       };
       r.start(); btn.textContent = "■ " + t("stop"); btn.classList.add("on"); status(c, t("recOn"));
@@ -200,13 +204,31 @@
       else c.p.pauseVideo();
     }).catch(function () { status(c, t("noMic")); });
   }
-  function videoBox(list, topic) {
-    var d = document.createElement("div"); d.className = "dabei-vid"; d.dataset.topic = topic;
+  // send the recording to the trainer: upload to the platform (private storage, tied to the signed-in student), then hand
+  // it in as book shadowing; it appears in the trainer's review queue. The recording stays here, so «Send» can be retried.
+  function send(c) {
+    if (!c.blob || c.sending) return;
+    var blob = c.blob, type = (blob.type || "audio/webm").split(";")[0];
+    c.sending = true; status(c, t("sending"));
+    var done = function (msg) { c.sending = false; status(c, msg); };
+    var errOf = function (r, j) { var e = j && j.error; return r.status === 401 || (r.status === 403 && e !== "inactive" && e !== "audio" && e !== "preview") ? t("sendLogin") : r.status === 403 ? t("sendPlan") : r.status === 409 ? t("sendDup") : r.status === 429 ? t("sendMany") : t("sendFail"); };
+    var jx = function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { r: r, j: j }; }); };
+    fetch(MAINO + "/api/upload?kind=hw", { method: "POST", credentials: "include", headers: { "Content-Type": type }, body: blob }).then(jx).then(function (x) {
+      if (!x.r.ok || !x.j || !x.j.key) return done(errOf(x.r, x.j));
+      return fetch(MAINO + "/api/me/shadow", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ audio_key: x.j.key, band: NO, book: B.book.code || "", chapter: c.box.dataset.ch || "", video: (c.v && c.v.t) || "", range: c.a != null && c.b != null ? mmss(c.a) + "–" + mmss(c.b) : "" }) }).then(jx).then(function (y) {
+        if (!y.r.ok || !y.j || !y.j.ok) return done(errOf(y.r, y.j));
+        c.sent = blob; done(t("sent"));
+      });
+    }).catch(function () { done(t("sendFail")); });
+  }
+  function videoBox(list, topic, ch) {
+    var d = document.createElement("div"); d.className = "dabei-vid"; d.dataset.topic = topic; if (ch) d.dataset.ch = "Kapitel " + ch.kap + (ch.title_de ? " (" + ch.title_de + ")" : "");
     d.innerHTML = '<div class="dv-h"><b>' + esc(t("vids")) + "</b>" + (list.length > 1 ? '<span class="dv-tabs" role="tablist">' + list.map(function (v, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (i + 1) + " · " + esc(v.c) + (v.d ? " · " + esc(v.d) : "") + "</button>"; }).join("") + "</span>" : "") + "</div>" +
       '<div class="dv-stage"></div>' +
       '<div class="dv-tools" hidden><span class="dv-sp" role="group" aria-label="' + esc(t("speed")) + '">' + [0.5, 0.75, 1, 1.25].map(function (r) { return '<button type="button" data-act="rate" data-r="' + r + '">' + r + "×</button>"; }).join("") + "</span>" +
       '<button type="button" data-act="back" title="' + esc(t("back5")) + '">⟲ 5s</button><button type="button" data-act="a" title="' + esc(t("a")) + '">A</button><button type="button" data-act="b" title="' + esc(t("b")) + '">B</button><button type="button" data-act="loop" title="' + esc(t("loop")) + '">🔁</button>' +
-      '<button type="button" data-act="rec" class="dv-rec">' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
+      '<button type="button" data-act="rec" class="dv-rec">' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><button type="button" data-act="send" class="dv-send" disabled>📤 ' + esc(t("send")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
       '<p class="dv-help">' + esc(t("recNote")) + "</p></div>" +
       '<p class="dv-cc">CC · ' + esc(t("cc")) + ' <span class="dv-by"></span></p>';
     var sel = 0;
@@ -267,7 +289,7 @@
         if (!list || !list.length) return;
         if (seen[topic]) { if (!$(".dabei-vid,.dabei-vsame", box)) { var s = document.createElement("p"); s.className = "dabei-vsame"; s.textContent = "" + t("vidSame"); inner.appendChild(s); } return; }
         seen[topic] = 1;
-        if (!$(".dabei-vid", box)) inner.appendChild(videoBox(list, topic));
+        if (!$(".dabei-vid", box)) inner.appendChild(videoBox(list, topic, ch));
       });
     }
     // Weiter / Zurück

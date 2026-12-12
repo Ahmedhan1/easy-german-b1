@@ -3,5 +3,5 @@ export default {
  "kursbuch.css": "8b8849a4dd",
  "kursbuch.js": "3e4695a9ad",
  "reader.css": "d4e0a3740e",
- "reader.js": "ad3660aad6"
+ "reader.js": "74de54b337"
 };

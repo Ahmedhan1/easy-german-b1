@@ -495,14 +495,15 @@ async function api(req, env, ctx, p) {
   if (p === "/api/upload" && Mth === "POST") {
     const kind = new URL(req.url).searchParams.get("kind") === "hw" ? "hw" : "tests";
     // only signed-in visitors (the placement test registers before it uploads) or a free-chapter pass: no anonymous R2 filling
-    if (!(await userSession(env, req)) && !(kind === "hw" && (await trialPass(env, req)))) return json({ ok: false, error: msg(req, "trial") }, 403);
+    const upUser = await userSession(env, req);
+    if (!upUser && !(kind === "hw" && (await trialPass(env, req)))) return json({ ok: false, error: msg(req, "trial") }, 403);
     if (await limited(env, "up:" + ip, 60, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const type = (req.headers.get("Content-Type") || "").split(";")[0];
     if (!/^audio\/(webm|ogg|mp4|mpeg|wav|x-m4a|aac)$/.test(type)) return json({ ok: false, error: "unsupported" }, 415);
     const buf = await req.arrayBuffer();
     if (buf.byteLength > 3e6 || buf.byteLength < 1000) return json({ ok: false, error: "size" }, 413);
     const key = `${kind}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${type.split("/")[1].replace("x-", "")}`;
-    await env.UPLOADS.put(key, buf, { httpMetadata: { contentType: type }, customMetadata: { ip, kind } });
+    await env.UPLOADS.put(key, buf, { httpMetadata: { contentType: type }, customMetadata: { ip, kind, ...(upUser ? { user: String(upUser.id) } : {}) } });
     return json({ ok: true, key });
   }
 
@@ -1355,6 +1356,31 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late, status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late, a.required === 0 ? "done" : "submitted").run();
     if (first) { await addPoints(env, u.id, PTS.homework + (late ? 0 : PTS.ontime), "homework"); }
     return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0, model: a.model || null });
+  }
+  // shadowing in the interactive books (books.<host>, reader.js): the student sends a recording to the trainer team. It
+  // goes into the normal review queue as a submission of a hidden per-level assignment (active = 0: never in the
+  // student's homework list or the overdue list); the trainer's grade and feedback come back as a message.
+  if (p === "/api/me/shadow") {
+    await hwTables(env);
+    if (Mth === "GET") {
+      const r = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, s.reviewed FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.src = 'shadow' ORDER BY s.id DESC LIMIT 30").bind(u.id).all()).results || [];
+      return json({ ok: true, items: r }, 200, { "Cache-Control": "private, no-store" });
+    }
+    if (Mth !== "POST") return json({ ok: false }, 405);
+    if (isPreview) return json({ ok: false, error: "preview" }, 403);
+    if (await limited(env, "shd:" + u.id, 20, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 4000), key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
+    if (!key) return json({ ok: false, error: "audio" }, 400);
+    // only the student's own, fresh upload (the upload stores who sent it)
+    const head = await env.UPLOADS.head(key);
+    if (!head || (head.customMetadata || {}).user !== String(u.id)) return json({ ok: false, error: "audio" }, 403);
+    if (await DB.prepare("SELECT id FROM submissions WHERE audio_key = ?1").bind(key).first()) return json({ ok: false, error: "duplicate" }, 409);
+    let a = await DB.prepare("SELECT id FROM assignments WHERE level = ?1 AND src = 'shadow'").bind(level).first();
+    if (!a) a = await DB.prepare("INSERT INTO assignments (level, sort, title, task, kind, due_days, active, required, src, skill) VALUES (?1, 999, ?2, ?3, 'audio', 0, 0, 0, 'shadow', 'sprechen') RETURNING id")
+      .bind(level, "Shadowing aus den Büchern", "Shadowing mit den Videos der interaktiven Bücher: Aufnahme anhören, Aussprache, Rhythmus und Betonung bewerten und kurz Feedback geben.").first();
+    const band = Math.max(0, Math.min(99, int(b.band))), parts = [band ? "Buch " + str(b.book, 20) + " (Band " + band + ")" : "", str(b.chapter, 120), b.video ? "Video: " + str(b.video, 160) : "", b.range ? "Stelle: " + str(b.range, 30) : ""].filter(Boolean);
+    const ins = await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, late, status) VALUES (?1,?2,?3,?4,?5,0,'submitted') RETURNING id").bind(u.id, a.id, now(), parts.join(" · ").slice(0, 600), key).first();
+    return json({ ok: true, id: ins.id });
   }
   if (p === "/api/me/exam") {
     const lv = level, stt0 = await exStatus(lv);
@@ -2539,6 +2565,20 @@ async function arcadeMedia(req, env, p) {
   return new Response(o.body, { headers: { ...H, "Content-Length": String(o.size) } });
 }
 
+// the interactive books (books.<this host>; locally the same host on another port) may call these two routes with the
+// student's platform cookie (SameSite=Lax is sent: same site). Nothing else is open to another origin.
+const BOOKS_CORS = new Set(["/api/upload", "/api/me/shadow"]);
+/** @param {Request} req */
+function booksOrigin(req) {
+  const o = req.headers.get("Origin"); if (!o) return null;
+  try { const a = new URL(o), h = new URL(req.url).hostname.replace(/^www\./, "");
+    if (a.protocol === "https:" && a.hostname === "books." + h) return o;
+    if (/^(127\.0\.0\.1|localhost)$/.test(h) && a.hostname === h) return o;
+  } catch {}
+  return null;
+}
+/** @param {string} o @param {Record<string, string>} extra */
+const corsH = (o, extra) => ({ "Access-Control-Allow-Origin": o, "Access-Control-Allow-Credentials": "true", Vary: "Origin", ...extra });
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
@@ -2557,6 +2597,9 @@ export default {
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
+    const bo = BOOKS_CORS.has(p) ? booksOrigin(req) : null;
+    if (req.method === "OPTIONS") return bo ? new Response(null, { status: 204, headers: corsH(bo, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" }) }) : new Response(null, { status: 403 });
+    if (bo) { const r = await api(req, env, ctx, p).catch(() => json({ ok: false, error: "bad request" }, 400)), h = new Headers(r.headers); for (const [k, v] of Object.entries(corsH(bo, {}))) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); }
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
     if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
     try { return await api(req, env, ctx, p); }

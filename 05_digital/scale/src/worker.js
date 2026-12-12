@@ -442,9 +442,9 @@ function bookPage(h) {
   return String(h)
     .replace(/<span class="logo">EASY<br>GERMAN<\/span>/, '<span class="logo">DABEI<br>DEUTSCH</span>')
     .replace(/<title>Easy German /, '<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>dabei Deutsch \xB7 Easy German ')
-    .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device.")
+    .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device unless you tap «Send to my trainer».")
     .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="${dv("reader.css")}">`)
-    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}"></script><script src="app.js"></script>`);
+    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script><script src="app.js"></script>`);
 }
 // videos per grammar topic: defaults from KV (dabei:videos, built from i18n/videos.txt), changed by the admin in the
 // platform (D1 settings "videos": {topic: [{id, c, t, d}]} – a topic listed there replaces the default list, [] = no video)
