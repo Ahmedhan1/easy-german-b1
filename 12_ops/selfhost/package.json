@@ -3,6 +3,15 @@
   "private": true,
   "type": "module",
   "description": "Runs the dabei Deutsch website and books on any Linux server (same code as Cloudflare).",
-  "engines": { "node": ">=20" },
-  "dependencies": { "miniflare": "4.20260730.0" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "miniflare": "4.20260730.0"
+  },
+  "overrides": {
+    "undici": "7.30.5",
+    "ws": "8.23.2",
+    "sharp": "0.35.6"
+  }
 }

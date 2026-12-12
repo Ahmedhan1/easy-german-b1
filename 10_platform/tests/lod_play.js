@@ -19,7 +19,10 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
     const c = await b.newContext(opt), p = await c.newPage(), errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
-    const axe = async (n) => { if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
+    // axe measures colours: wait until fade-ins (finite animations) are over, so a half-transparent button is not
+    // measured mid-fade (TST-04); infinite background animations are left alone, at most 3 s
+    const settle = () => p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 3000)), Promise.all(document.getAnimations().filter((a) => a.effect && isFinite(a.effect.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {})))]));
+    const axe = async (n) => { await settle(); if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
       const r = await p.evaluate(() => axe.run(document, { preload: false, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }).then((x) => x.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' ') }))));
       const bad = r.filter((v) => v.impact === 'serious' || v.impact === 'critical'); ok(!bad.length, `${name} ${n}: axe WCAG 2.1 AA ${bad.map((v) => v.id + '×' + v.n + ' ' + v.t).join(' | ')}`); };
     const shot = async (n, a = true) => { await p.screenshot({ path: path.join(OUT, `${name}_${n}.jpg`), type: 'jpeg', quality: 78 }); if (a) await axe(n); };

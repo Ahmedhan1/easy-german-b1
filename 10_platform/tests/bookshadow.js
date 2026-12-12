@@ -10,7 +10,8 @@ const KEY = process.env.BOOK_KEY || 'TEST-READ-ERAA-BCDE';
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 // the same stand-in for the YouTube player as tests/bookvideos.js (no network)
-const FAKE_YT = `window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 2, last = Date.now();
+const FAKE_YT = `window.__csp = []; document.addEventListener('securitypolicyviolation', function (e) { window.__csp.push(e.violatedDirective + ' ' + e.blockedURI); });
+window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 2, last = Date.now();
   setInterval(function () { var n = Date.now(); if (st === 1) t += (n - last) / 1000 * rate; last = n; }, 50);
   var el = document.getElementById(id), f = document.createElement('iframe'); f.src = 'about:blank#' + o.videoId; el.replaceWith(f);
   self.getCurrentTime = function () { return t; }; self.seekTo = function (s) { t = s; }; self.playVideo = function () { st = 1; }; self.pauseVideo = function () { st = 2; };
@@ -35,7 +36,7 @@ const FAKE_YT = `window.YT = { Player: function (id, o) { var self = this, t = 0
       return { c, p, uid };
     };
     const openRec = async (p) => {
-      await p.goto(BK + '/band1/?lang=en#k1/grammar'); await p.waitForSelector('.dabei-vid .dv-poster', { timeout: 20000 });
+      await p.goto(BK + '/band2/?lang=en#k1/grammar'); await p.waitForSelector('.dabei-vid .dv-poster', { timeout: 20000 });
       await p.click('.dabei-vid .dv-poster'); await p.waitForSelector('.dabei-vid .dv-tools:not([hidden])');
       await p.click('.dabei-vid [data-act=rec]'); await p.waitForTimeout(1500); await p.click('.dabei-vid [data-act=rec]');
       await p.waitForFunction(() => !document.querySelector('.dabei-vid [data-act=send]').disabled, null, { timeout: 5000 }).catch(() => {});
@@ -56,7 +57,7 @@ const FAKE_YT = `window.YT = { Player: function (id, o) { var self = this, t = 0
     ok('the same recording cannot be sent twice (button off)', await (await sendBtn(p)).isDisabled());
     const sub = sql(`SELECT s.id, s.audio_key, s.status, s.text, a.src, a.active, a.level, a.required FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ${S1.uid}`);
     ok('stored as one submission waiting for review', sub.length === 1 && sub[0].status === 'submitted' && /^hw\//.test(sub[0].audio_key), JSON.stringify(sub));
-    ok('book, chapter and video are named for the trainer', sub[0] && /Band 1/.test(sub[0].text) && /Kapitel 1/.test(sub[0].text) && /Video: /.test(sub[0].text), sub[0] && sub[0].text);
+    ok('book, chapter and video are named for the trainer', sub[0] && /Band 2/.test(sub[0].text) && /Kapitel 1/.test(sub[0].text) && /Video: /.test(sub[0].text), sub[0] && sub[0].text);
     ok('hidden per-level assignment (not in the homework list, never overdue)', sub[0] && sub[0].src === 'shadow' && sub[0].active === 0 && sub[0].required === 0 && sub[0].level === 'A1');
     // the student's homework list stays as it was
     await p.goto(L + '/app/?lang=en#hw'); await p.waitForSelector('#hwSum', { timeout: 20000 });
@@ -68,7 +69,7 @@ const FAKE_YT = `window.YT = { Player: function (id, o) { var self = this, t = 0
     // 2. the trainer team: queue, playback, review
     const q = await adm('/api/admin/queue');
     const item = q.j.items.find((x) => x.id === sub[0].id);
-    ok('in the trainer review queue with its title and context', !!item && item.title === 'Shadowing aus den Büchern' && /Band 1/.test(item.text));
+    ok('in the trainer review queue with its title and context', !!item && item.title === 'Shadowing aus den Büchern' && /Band 2/.test(item.text));
     const play = await ap.evaluate((k) => fetch('/api/admin/hwfile?key=' + encodeURIComponent(k)).then(async (r) => ({ s: r.status, t: r.headers.get('content-type'), n: (await r.arrayBuffer()).byteLength })), sub[0].audio_key);
     ok('the trainer can play it (audio, private)', play.s === 200 && /^audio\//.test(play.t) && play.n > 1000, JSON.stringify(play));
     await ap.goto(L + '/admin/#queue'); await ap.click('.side button[data-v="queue"]').catch(() => {}); await ap.waitForTimeout(1200);
@@ -98,6 +99,12 @@ const FAKE_YT = `window.YT = { Player: function (id, o) { var self = this, t = 0
     ok('preflight from the books: allowed with credentials', okP.s === 204 && okP.o === BK && okP.c === 'true', JSON.stringify(okP));
     ok('preflight from another site: refused', evil.s === 403 && !evil.o, JSON.stringify(evil));
     ok('other routes are not opened to the books', !other.o, JSON.stringify(other));
+    // SEC-04: the books send a Content-Security-Policy, and the pages used above break none of it
+    const hdr = await fetch(BK + '/band2/').then((r) => r.headers.get('content-security-policy') || '');
+    ok('books: Content-Security-Policy on the book pages', /script-src 'self'/.test(hdr) && /object-src 'none'/.test(hdr) && hdr.includes("connect-src 'self' " + L), hdr.slice(0, 160));
+    const v = [];
+    for (const u of ['/', '/band2/?lang=en#k1/grammar', '/band2/kursbuch']) { await p.goto(BK + u); await p.waitForTimeout(1500); v.push(...(await p.evaluate(() => window.__csp || []))); }
+    ok('books: no CSP violation on the library, a book with videos, the course book and the send flow', !v.length, v.join(' | '));
     for (const s of [S1, S2, S3]) await s.c.close();
     ok('no JS errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }

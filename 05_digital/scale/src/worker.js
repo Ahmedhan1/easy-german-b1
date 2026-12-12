@@ -503,11 +503,24 @@ function kompassPage(K, L, lic, lang, vids) {
     if("IntersectionObserver" in window){var L={};d.querySelectorAll(".toc a").forEach(function(a){L[a.getAttribute("href").slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){d.querySelectorAll(".toc a.on").forEach(function(a){a.classList.remove("on")});var a=L[x.target.id];if(a){a.classList.add("on");if(!matchMedia("(max-width:900px)").matches)a.scrollIntoView({block:"nearest"})}}})},{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("section.tp").forEach(function(s){io.observe(s)})}})();</script>
     <script>document.addEventListener("click",function(e){var b=e.target.closest(".vp");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.replaceWith(f)});</script>`;
 }
+// Content-Security-Policy for every HTML page of the books (SEC-04): scripts only from here, the platform (recorded voice)
+// and YouTube (the shadowing videos); connections only to here and the platform (progress, shadowing upload); no plugins,
+// no <base>, no framing by another site. Inline scripts stay allowed: the pages and the book app use them (as on the platform).
+function csp() {
+  const m = MAIN;
+  return ["default-src 'self'", `script-src 'self' 'unsafe-inline' ${m} https://www.youtube.com https://s.ytimg.com`, "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${m} https://i.ytimg.com`, `media-src 'self' blob: data: ${m}`, `connect-src 'self' ${m}`, "font-src 'self' data:",
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"].join("; ");
+}
+function withCsp(res) {
+  if (!/^text\/html/.test(res.headers.get("Content-Type") || "") || res.headers.has("Content-Security-Policy")) return res;
+  const r = new Response(res.body, res); r.headers.set("Content-Security-Policy", csp()); return r;
+}
 var worker_default = {
   async fetch(req, env, ctx) {
     // capacity meter for the platform admin (sampled: 10% of requests count 10)
     if (env.PDB && ctx && Math.random() < 0.1) ctx.waitUntil(env.PDB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 10, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 10").bind("m:req_books:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), Math.floor(Date.now() / 1e3) + 40 * 86400).run().catch(() => {}));
-    const res = await handle(req, env);
+    const res = withCsp(await handle(req, env));
     const s = SESS.get(req);
     if (s && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
       const lic = await getLic(env, s.lic.key), d = lic && lic.devices.find((x) => x.id === s.dev.id);

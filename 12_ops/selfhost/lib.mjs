@@ -76,7 +76,8 @@ export function makeMiniflare(env, root = ROOT) {
       },
       {
         name: "books", modules: true, scriptPath: real(path.join(P.books, "src", "worker.js")), modulesRoot: path.dirname(real(path.join(P.books, "src", "worker.js"))), compatibilityDate: "2025-06-01",
-        modulesRules: [{ type: "Text", include: ["**/*.html"], fallthrough: false }],
+        // the books code is split into ES modules (src/*.js import each other): every .js is an ES module
+        modulesRules: [{ type: "Text", include: ["**/*.html"], fallthrough: false }, { type: "ESModule", include: ["**/*.js"], fallthrough: false }],
         routes: booksRoutes, d1Databases: { PDB: "dabei" }, kvNamespaces: { BOOKS: "books", LIC: "lic" },
         bindings: booksVars,
         serviceBindings: { ASSETS: (req) => (fs.existsSync(P.booksDist) ? books(req) : new Response("Not found", { status: 404 })) },
