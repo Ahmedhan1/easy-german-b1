@@ -48,10 +48,10 @@ CHECKS = [
 ]
 
 
-def run(sql, remote):
+def run(sql, remote, plat=PLAT):
     if not sql.lstrip().upper().startswith("SELECT"): raise SystemExit("refused: only SELECT statements")
     cmd = ["npx", "wrangler@4", "d1", "execute", "dabei", "--json", "--command", sql, "--remote" if remote else "--local"]
-    r = subprocess.run(cmd, cwd=PLAT, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=plat, capture_output=True, text=True)
     if r.returncode:
         msg = (r.stdout + r.stderr)
         if "no such table" in msg: return None
@@ -62,11 +62,12 @@ def run(sql, remote):
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--local", action="store_true"); g.add_argument("--remote", action="store_true"); ap.add_argument("--out", default=None)
+    ap.add_argument("--plat", default=PLAT, help="10_platform folder whose .wrangler/state is the local copy (with --local)")
     a = ap.parse_args(); tgt = "production" if a.remote else "local"; out = a.out or os.path.join(HERE, "..", "..", "docs", "audit", "evidence")
     os.makedirs(out, exist_ok=True); rows, bad = [("check", "rows", "must_be_0", "result", "meaning")], 0
     for name, sql, must, meaning in CHECKS:
         try:
-            r = run(sql, a.remote); n = "table not created yet" if r is None else r[0]["n"]
+            r = run(sql, a.remote, a.plat); n = "table not created yet" if r is None else r[0]["n"]
         except Exception as e:
             n = "error: " + str(e)
         res = "ok" if (not must or n == 0 or n == "table not created yet") else "FAIL"

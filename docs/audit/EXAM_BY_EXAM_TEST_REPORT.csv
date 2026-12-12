@@ -1,0 +1,33 @@
+exam,kind,level,questions,listening_clips,writing_task,speaking_task,minutes,static_check,issues,browser_tests
+level-exam-A1,level exam,A1,16,2,yes,yes,60,ok,,levelexam.js examattempt.js examui.js
+level-exam-A2,level exam,A2,16,2,yes,yes,60,ok,,levelexam.js examattempt.js examui.js
+level-exam-B1,level exam,B1,16,2,yes,yes,60,ok,,levelexam.js examattempt.js examui.js
+level-exam-B2,level exam,B2,16,2,yes,yes,60,ok,,levelexam.js examattempt.js examui.js
+a1-t1,Zwischentest,A1,10,0,no,no,,ok,,learn.js learn2.js
+a1-t2,Zwischentest,A1,10,0,no,no,,ok,,learn.js learn2.js
+a1-t3,Zwischentest,A1,10,0,no,no,,ok,,learn.js learn2.js
+a2-t1,Zwischentest,A2,10,0,no,no,,ok,,learn.js learn2.js
+a2-t2,Zwischentest,A2,10,0,no,no,,ok,,learn.js learn2.js
+a2-t3,Zwischentest,A2,10,0,no,no,,ok,,learn.js learn2.js
+b1-t1,Zwischentest,B1,10,0,no,no,,ok,,learn.js learn2.js
+b1-t2,Zwischentest,B1,10,0,no,no,,ok,,learn.js learn2.js
+b1-t3,Zwischentest,B1,10,0,no,no,,ok,,learn.js learn2.js
+b2-t1,Zwischentest,B2,10,0,no,no,,ok,,learn.js learn2.js
+b2-t2,Zwischentest,B2,10,0,no,no,,ok,,learn.js learn2.js
+b2-t3,Zwischentest,B2,10,0,no,no,,ok,,learn.js learn2.js
+mock-A1-1,Probeprüfung,A1,19,2,a1-w1,s-a1-bild-markt,Hören 20 / Lesen 25 / Schreiben 20 / Sprechen 15,ok,,mockexam.js
+mock-A1-2,Probeprüfung,A1,19,2,a1-w10,s-a1-bitten,Hören 20 / Lesen 25 / Schreiben 20 / Sprechen 15,ok,,mockexam.js
+mock-A1-3,Probeprüfung,A1,20,2,a1-w2,s-a1-familie,Hören 20 / Lesen 25 / Schreiben 20 / Sprechen 15,ok,,mockexam.js
+mock-A1-4,Probeprüfung,A1,20,2,a1-w3,s-a1-fragen,Hören 20 / Lesen 25 / Schreiben 20 / Sprechen 15,ok,,mockexam.js
+mock-A2-1,Probeprüfung,A2,21,2,a2-w1,s-a2-beschwerde,Lesen 30 / Hören 30 / Schreiben 30 / Sprechen 15,ok,,mockexam.js
+mock-A2-2,Probeprüfung,A2,20,2,a2-w10,s-a2-bild-klinik,Lesen 30 / Hören 30 / Schreiben 30 / Sprechen 15,ok,,mockexam.js
+mock-A2-3,Probeprüfung,A2,21,2,a2-w2,s-a2-bild-schule,Lesen 30 / Hören 30 / Schreiben 30 / Sprechen 15,ok,,mockexam.js
+mock-A2-4,Probeprüfung,A2,22,2,a2-w3,s-a2-erlebnis,Lesen 30 / Hören 30 / Schreiben 30 / Sprechen 15,ok,,mockexam.js
+mock-B1-1,Probeprüfung,B1,21,2,b1-w1,s-b1-beschwerde,Lesen 65 / Hören 40 / Schreiben 60 / Sprechen 15,ok,,mockexam.js
+mock-B1-2,Probeprüfung,B1,24,2,b1-w10,s-b1-bild-pflege,Lesen 65 / Hören 40 / Schreiben 60 / Sprechen 15,ok,,mockexam.js
+mock-B1-3,Probeprüfung,B1,22,2,b1-w2,s-b1-bild-ubahn,Lesen 65 / Hören 40 / Schreiben 60 / Sprechen 15,ok,,mockexam.js
+mock-B1-4,Probeprüfung,B1,22,2,b1-w3,s-b1-diskussion,Lesen 65 / Hören 40 / Schreiben 60 / Sprechen 15,ok,,mockexam.js
+mock-B2-1,Probeprüfung,B2,22,2,b2-w1,s-b2-beschwerde,Lesen 65 / Hören 40 / Schreiben 75 / Sprechen 15,ok,,mockexam.js
+mock-B2-2,Probeprüfung,B2,22,2,b2-w10,s-b2-bild-flughafen,Lesen 65 / Hören 40 / Schreiben 75 / Sprechen 15,ok,,mockexam.js
+mock-B2-3,Probeprüfung,B2,22,2,b2-w2,s-b2-bild-uni,Lesen 65 / Hören 40 / Schreiben 75 / Sprechen 15,ok,,mockexam.js
+mock-B2-4,Probeprüfung,B2,22,2,b2-w3,s-b2-diskussion,Lesen 65 / Hören 40 / Schreiben 75 / Sprechen 15,ok,,mockexam.js
