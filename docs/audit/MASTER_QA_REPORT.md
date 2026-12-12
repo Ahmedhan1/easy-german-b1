@@ -57,3 +57,53 @@ Devices and languages: phone 390–412 px and desktop 1280 px; Arabic (RTL), Eng
    - SUB-01 to SUB-03 (package texts);
    - EX-06 and AU-02 (exam audio);
    - the 8 missing course-book recordings (KB-01).
+
+## Development cycle 2 (2026-12-12)
+
+| Layer | How | Result |
+|---|---|---|
+| Fast check | `12_ops/check/fast_check.sh`: syntax, stamps, unit tests, type check, public-sync safety | PASS, 5–11 s |
+| Full regression | 63 tests in 4 balanced shards (`--shard i/4`), each test exactly once | 61/63 at `579be03c`; the 2 failures were re-run at `d9ee8fa9` and pass. **All 63 pass** |
+| Accessibility | axe-core WCAG 2.1 AA, 7 pages × phone/desktop (`a11y.js`) | 6/14 → **14/14** |
+| Layout shift | `cls.js`: 6 URLs × phone/desktop, CLS < 0.1 | **12/12** (shop 0.568 → 0.002) |
+| Types | TypeScript checkJs on the worker | 0 errors; strict ratchet 673 |
+| Workflows | actionlint 1.7.7 | 0 findings |
+
+Every result above is **Local verified**. None is CI, staging or production verified (Actions billing; no deploy).
+
+Defects found by the cycle's own tests and fixed before the end:
+* UI-13: plan card books button navigated the page (found by `clickall`).
+* UI-14: «AI» wording on a student page (found by `audit2`).
+* DEP-04: stale asset stamps (found by `assetstamp`).
+* A11Y-03..07 (found by `a11y`).
+* TST-03: flaky wait (found by `bookvideos`).
+* TST-04 (`lod_play`, arcade) is **open**: a contrast finding that did not repeat on the re-run.
+
+### Register: 66 entries
+
+| Severity | Count |
+|---|---|
+| Critical | 1 |
+| High | 19 |
+| Medium | 26 |
+| Low | 15 |
+| Info | 4 |
+| Blocker | 1 |
+
+Status: 49 fixed (local), 13 open, 4 info.
+
+Open High and Blocker items, all owner decisions or blocked:
+
+| ID | Item | Waiting for |
+|---|---|---|
+| ENV-01 | Actions billing | owner (billing) |
+| CI-05 | release branch | owner |
+| BOOK-01 / BV-01 | book voices not live | CI + a books deploy |
+| COM-01 | «24/7 trainers» | wording W8 |
+| COM-02 | sessions promised to every buyer | wording W9 |
+| SEC-05 / SEC-06 | fixed in the sync; the public history keeps the old files | owner: visibility, rotate the exam questions |
+
+What a human still has to check: as above, plus
+1. the wordings W1–W10 (PRODUCT_COMPLETENESS_REPORT.md);
+2. a visual pass of the plan card and the 4 mock exams on a real phone
+   (screenshots: [evidence/plancard_phone.png](evidence/plancard_phone.png), [evidence/mockcard_phone.png](evidence/mockcard_phone.png)).

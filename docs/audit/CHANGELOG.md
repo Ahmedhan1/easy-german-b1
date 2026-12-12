@@ -47,7 +47,7 @@
 
 ### Reports
 `c387bafa`, `e2c2abfa` and the final report commit: completeness, commercial promises, deployment optimization, UI
-library evaluation, design system, UI/UX improvement, defect register (64), coverage matrix; cycle-2 sections in every
+library evaluation, design system, UI/UX improvement, defect register (66), coverage matrix; cycle-2 sections in every
 other report.
 
 ## 2026-12-11 — audit and fix round (branch `claude/peaceful-hopper-z1wh4p`, not deployed)

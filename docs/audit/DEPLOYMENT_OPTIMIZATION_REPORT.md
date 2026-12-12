@@ -68,12 +68,22 @@ Supporting changes:
 Full test time 84 min (62 entries incl. the 4 `clickall` parts). Simulation of the balancing with the measured
 durations (`12_ops/check/durations.tsv`):
 
-| Shards | Longest shard (tests) | + setup per job (~4 min measured: runner 50 s + local copy/seed/servers 2–3 min) | Full regression wall time | Billed minutes (approx.) |
+| Shards | Longest shard (tests) | + setup per job (~3–4 min: runner ~50 s + local copy/seed/servers 2.7–3.0 min, measured locally) | Full regression wall time | Billed minutes (approx.) |
 |---|---|---|---|---|
-| 1 (old) | 84 min | 4 min | ~88 min | ~88 |
-| 4 (default) | 20.9 min | 4 min | **~25 min** | ~100 |
-| 6 | 14.0 min | 4 min | **~18 min** | ~108 |
-| 8 | 10.5 min | 4 min | **~15 min** (floor: `audit2` 8.9 min) | ~116 |
+| 1 (old) | 83 min | 4 min | ~87 min | ~87 |
+| 4 (default) | 20.8 min | 4 min | **~25 min** | ~99 |
+| 6 | 14.9 min | 4 min | **~19 min** | ~107 |
+| 8 | 14.9 min | 4 min | **~19 min** (floor: `clickall` part 1, 14.9 min) | ~115 |
+
+**Measured, locally (run 4 in TEST_EXECUTION_REPORT.md, `579be03c`).** All 4 shards ran one after another on this
+machine and took 28.9, 26.0, 17.9 and 21.8 min, which includes 2.7–3.0 min of setup each.
+* As 4 parallel jobs, the full regression would take about **29 min + runner start**.
+* The split was less even than the simulation, because the 4 `clickall` parts were estimated at 20 min each. Measured,
+  they take 15, 12, 4 and 8.5 min.
+* The table above uses the times measured in that run (`durations.tsv` updated). With them, 4 shards come out at
+  20.8 min of test time, and 6 or more shards cannot go below the longest part.
+
+Every test still runs: 63 listed, 63 ran, none twice. **Not CI verified.**
 
 | Path | Before | After |
 |---|---|---|
@@ -87,7 +97,7 @@ billed minutes per full run rise from ~88 to ~100 (4 shards) or ~108 (6 shards).
 the fast check costs ~1–2 billed minutes per push.
 
 **The ~3–4 min target** is met by the fast check (tier 1) and by the deploy of a validated commit. A full regression
-cannot run in 3–4 min without removing tests: its floor is the longest single test (`audit2`, 8.9 min) plus setup.
+cannot run in 3–4 min without removing tests: its floor is the longest single test (`clickall` part 1, 14.9 min) plus setup.
 
 ## 4. Not done / needs the owner
 * **GitHub Actions billing** (blocked since 2026-12-11): add minutes, set a spending limit, or wait for the monthly

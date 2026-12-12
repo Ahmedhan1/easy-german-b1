@@ -48,3 +48,47 @@
 - PERF-01 to PERF-03: layout shifts on shop, test and account pages.
 - SEC-03, SEC-04: self-host dependencies; books CSP.
 - EX-06, AU-02: audio content decisions.
+
+## Development cycle 2 (2026-12-12): readiness for the first paying customer
+
+**Verdict: not yet production ready.** The code on `claude/peaceful-hopper-z1wh4p` (`d9ee8fa9` and later docs commits)
+passes every local check: all 63 regression tests, the fast check, accessibility 14/14 and layout shift 12/12. Release-critical
+steps are still **blocked** or **need approval**, so I do not claim production readiness.
+
+### Release-critical, blocked or waiting
+
+| # | Item | State | Who |
+|---|---|---|---|
+| 1 | CI cannot run (Actions billing, ENV-01). Nothing is CI verified | Blocked | Owner: billing or spending limit |
+| 2 | Production deploy of this branch | Needs approval | Owner |
+| 3 | Marketing texts that promise more than a level package gives: «24/7 trainers» (COM-01), sessions for every buyer (COM-02), «217 video lessons» unverified (COM-03) | Needs approval of wordings W8–W10. The texts are in the production DB; they were not changed | Owner |
+| 4 | Public repository still holds the old exam answer key and subscriber lessons in its history (SEC-05/06) | The sync is fixed. Visibility is the owner's own task; afterwards rotate the level-exam questions | Owner |
+| 5 | Release branch (CI-05): production runs `focused-bell-p1psh4` | Merge, then release only from this repository | Owner |
+
+### Ready once approved (Local verified)
+
+| Change | Evidence | Risk |
+|---|---|---|
+| 4 mock exams per level (SUB-01) | `mockexam` 63/63 | Low: new screens. An exam in progress before the deploy continues as exam 1 (same browser storage key); the last result per level (`B1`) is still written, and best results per exam are new keys (`B1#1`…) |
+| «Your plan includes» (SUB-04, UI-12/13/14) | `plancard` 17/17, `audit2`, `clickall` | Low: read-only card |
+| Layout shift fixes (PERF-01..03) | `cls` 12/12 | Low: CSS + placeholders |
+| Accessibility fixes (A11Y-03..08) | `a11y` 14/14 | Low: colours, labels, focus ring |
+| Book reader versioning, course-book audio revalidation (DEP-02, KB-02) | `books_unit` 38/38, `kursbuch` 27/27 | Low. **Needs a books deploy** (separate Worker) |
+| Public sync safety (SEC-05/06) | `publicsync` 11/11 | None for students |
+| Pipeline (DEP-03): `deploy.yml` refuses commits without a green `full-check` | actionlint; local runs of the same scripts | Medium: first real run will be the first CI run. Watch it |
+
+### Deploy order (when approved)
+1. Restore Actions, push. Confirm `fast-check` and the sharded `check` are green and the gate has set `full-check`.
+2. Run *Deploy* for the site with that commit.
+   - No database migration is new in this cycle.
+   - The checks under «Checks right after deploying» above still apply.
+   - Also open the dashboard as a paying student (plan card) and the training page (4 mock exams).
+3. Books:
+   - run *Book voices* once (about 3 h; it uses runner minutes);
+   - run *Deploy* with `books`;
+   - check `/_dabei/v/band1.json` returns 200.
+4. Change the marketing texts to the approved wordings in the admin (packages and settings). They are data in D1, so no deploy is needed.
+
+### Rollback
+As above: Cloudflare Pages *Rollback* to the previous deployment. This cycle deletes and migrates no data. Mock-exam best
+results are stored under new keys (`B1#1`…); the old code ignores them and still reads the last result (`B1`).

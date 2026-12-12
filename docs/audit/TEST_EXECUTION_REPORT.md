@@ -53,3 +53,79 @@ Proof that the tests detect the defects:
 - **Real Google sign-in and One Tap:** there is no Google session in the sandbox (ENV-02). Covered by `GOOGLE_MOCK` on the server side.
 - **Load and stress tests against production:** forbidden (rule 7). Not needed for this round's changes.
 - **A complete run 4 of all 55 tests in one go after the fixes:** the 3 changed tests were re-run instead, because a full run takes about 80 minutes. The other 52 did not change between `2f2f65d8` and `3d99e055`; only test files and docs changed. The owner can confirm with `bash 12_ops/check/full_check.sh`.
+
+## Development cycle 2 (2026-12-12)
+
+All runs are **Local verified**: wrangler on this machine, the same `full_check.sh` as CI. **Nothing is CI verified**,
+because GitHub Actions refuses jobs (billing, ENV-01). Nothing is staging or production verified; nothing was deployed.
+
+### Run 4: the whole suite in 4 shards at `579be03c`
+
+The shards ran one after another, as 4 CI jobs would run them side by side.
+
+| Shard | Tests | Result | Wall time | Test time | Setup |
+|---|---|---|---|---|---|
+| 1/4 | 10 | 9 passed, **1 failed** (`audit2`) | 28.9 min | 26.2 min | 2.7 min |
+| 2/4 | 15 | 15 passed | 26.0 min | 23.1 min | 2.9 min |
+| 3/4 | 21 | 21 passed | 17.9 min | 14.9 min | 3.0 min |
+| 4/4 | 17 | 16 passed, **1 failed** (`lod_play`) | 21.8 min | 19.0 min | 2.8 min |
+
+* Coverage check: **63 tests in the list, 63 ran, none missing, none twice.**
+* Reports: [shard 1](evidence/full_check_shard1of4_579be03c.md), [shard 2](evidence/full_check_shard2of4_579be03c.md),
+  [shard 3](evidence/full_check_shard3of4_579be03c.md), [shard 4](evidence/full_check_shard4of4_579be03c.md).
+
+| Failure | Cause | Action |
+|---|---|---|
+| `audit2`: «AI WORDING» on `app#home`, 6 views | **Real defect** (UI-14): the new plan card said «Instant AI feedback». The student pages never name AI | Wording changed in ar/en/de (`41f759ac`). `plancard.js` expects the new text. No check was changed |
+| `lod_play`: axe colour-contrast ×1 on the arcade debrief «Next» button | Not reproducible: the button is dark on gold (#0F1626 on #F2B705). It passed on the re-run. Probably axe measured while the pane was still fading in. Arcade code is out of scope (no arcade development), so it was not touched | Recorded as TST-04 (timing-sensitive). Not marked fixed |
+
+### Run 5: the two failed tests and `plancard` again at `d9ee8fa9`
+
+| Test | Result |
+|---|---|
+| `plancard` | 17 passed, 0 failed |
+| `audit2` | 260 page views, NO ISSUES |
+| `lod_play` | 90 passed, 0 failed |
+
+Report: [evidence/full_check_rerun_d9ee8fa9.md](evidence/full_check_rerun_d9ee8fa9.md).
+
+**Result:** all 63 tests pass on this cycle's code: 61 in run 4 plus the 2 re-run in run 5. Between `579be03c` and
+`d9ee8fa9` only the plan card wording, its test, the asset stamps and docs changed.
+
+### Found by runs during the cycle (before run 4)
+
+| Finding | How | Fix |
+|---|---|---|
+| UI-13 | `clickall` part 1 stalled: the plan card's books «Open» was a button that navigated the page away from the app | A real link (`579be03c`); `plancard.js` checks it |
+| DEP-04 | `assetstamp` / `stamp_assets.py --check` failed at `30d7309d`: `site.css`/`site.js` had changed after the last stamp | Restamped (`579be03c`). `fast_check.sh` runs before each commit from now on |
+| A11Y-03..07 | First `a11y.js` run: 6 passed, 8 failed | Fixed (`c387bafa`); 14/14 in run 4 |
+| TST-03 | `bookvideos` failed 2 of 35 checks under load (a fixed 400 ms wait) | It waits for the state, up to 3 s (`b845f7d8`) |
+
+### New tests in this cycle
+
+| Test | Checks | Run 4 |
+|---|---|---|
+| `publicsync.mjs` | 11 | PASS |
+| `plancard.js` | 17 | PASS (run 5) |
+| `cls.js` | 12 | PASS |
+| `a11y.js` | 14 | PASS |
+| `typecheck.mjs` | 2 | PASS |
+| `mockexam.js` (extended) | 63 | PASS |
+| `books_unit.mjs` (extended) | 38 | PASS |
+| `clickall.js` in 4 parts | all views × buttons | PASS (4/4) |
+
+Proof that the new tests detect the defects:
+* `cls.js` fails on the old shop (CLS 0.542).
+* `a11y.js` failed 8× before the fixes.
+* `publicsync.mjs` fails if the sync copies `exams.json` or `learn/lv`.
+* `assetstamp` failed at `30d7309d`.
+* `audit2` caught UI-14.
+
+### Fast check
+`12_ops/check/fast_check.sh`: 10 checks, **passed in 5–11 s** (Local verified at `d9ee8fa9`).
+
+### Not run, and why
+* **GitHub Actions** (fast-check, sharded check, gate, deploy, book voices): billing. The workflows passed actionlint
+  with 0 findings only.
+* **Real Google sign-in, real payments:** not possible in the sandbox; there is no card payment at all.
+* **Production:** no test ran against it except read-only page loads; nothing is deployed.
