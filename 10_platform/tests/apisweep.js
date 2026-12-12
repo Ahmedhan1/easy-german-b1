@@ -41,6 +41,7 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
     ok('admin signs in', (await R.admin.call('/api/admin/login', 'POST', { password: ADMIN_PW })).s === 200);
     const reg = async (who, first) => { const r = await R[who].call('/api/auth/register', 'POST', { first_name: first, last_name: 'Sweep', phone: '0109' + tag + (who === 'free' ? '1' : '2'), email: `sweep${who}${tag}@example.com`, password: 'secret123', lang: 'en' }); return JSON.parse(r.t); };
     const f = await reg('free', 'Frei'), pd = await reg('paid', 'Bezahlt');
+    const freeCk = (await R.free.c.cookies(L)).find((c) => c.name === 'dds');
     ok('free and paid test students registered', f.ok && pd.ok, JSON.stringify([f.error, pd.error]));
     const ids = JSON.parse((await R.admin.call('/api/admin/students?q=sweep', 'GET')).t);
     const arr = Array.isArray(ids) ? ids : ids.items || ids.students || [];
@@ -134,9 +135,7 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
     ok('stored XSS: a name with markup does not run or render as HTML in the admin list', !dialog && !injected);
     // ---- student sessions: signed cookie dds=<expiry>.<uid>.<HMAC>; an expired, stretched or re-addressed cookie is refused ----
     { const sec = ((fs.existsSync(path.join(__dirname, '..', '.dev.vars')) ? fs.readFileSync(path.join(__dirname, '..', '.dev.vars'), 'utf8') : '').match(/^SECRET=(.+)$/m) || [])[1];
-      // the route sweep ends with the logout routes, so sign the free student in again in a fresh browser for a live cookie
-      const fl = await mk(); const li = await fl.call('/api/auth/login', 'POST', { login: `sweepfree${tag}@example.com`, password: 'secret123' });
-      const ck = li.s === 200 ? (await fl.c.cookies(L)).find((c) => c.name === 'dds') : null; await fl.c.close();
+      const ck = freeCk;   // taken right after registration: the route sweep ends with the logout routes
       if (sec && ck) {
         const [, uid] = ck.value.split('.'), sign = (m) => require('crypto').createHmac('sha256', sec.trim()).update(m).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         const me = async (v) => { const c = await B.newContext(); await c.addCookies([{ name: 'dds', value: v, url: L }]); const pg = await c.newPage(); await pg.goto(L + '/robots.txt');
