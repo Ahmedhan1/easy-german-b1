@@ -1,0 +1,52 @@
+# Tier 3 – long media job, separate from deploys (it used to hold every deploy for up to ~170 minutes).
+# Natural voices for the books (book_voice.py): every 🔊 in the books plays a recording made with the same Piper voices
+# as the platform. Only chapters whose text changed are recorded again (the rest comes from the cache). Read-only on
+# the books KV. The result is kept in the PRIVATE bucket (dabei-uploads/build/book-voice/<band>.tgz + index.json);
+# "Deploy validated commit" puts the latest set into the books. Run it after book text changes, then deploy the books.
+name: Book voices
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Stop recording after this many minutes (what is finished is kept, the rest next time)"
+        default: "170"
+permissions: { contents: read }
+concurrency: { group: book-voices, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+jobs:
+  voices:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: (command -v ffmpeg || sudo apt-get install -y -q ffmpeg > /dev/null) && pip install -q requests piper-tts
+      - uses: actions/cache@v4
+        with: { path: ~/voices, key: piper-de-v1 }
+      - name: Voices (Piper, from huggingface.co/rhasspy/piper-voices)
+        run: |
+          mkdir -p ~/voices && cd ~/voices
+          for m in thorsten/high/de_DE-thorsten-high kerstin/medium/de_DE-kerstin-medium; do for x in onnx onnx.json; do
+            f=$(basename $m).$x; [ -s $f ] || curl -sSfL -o $f "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/$m.$x"; done; done; ls -la
+      - uses: actions/cache@v4
+        with: { path: ~/bookvoice, key: "bookvoice-v1-${{ github.run_id }}", restore-keys: bookvoice-v1- }
+      - name: Record what is new
+        shell: bash   # with pipefail: a crash of book_voice.py fails the step even through tee
+        run: |
+          python 05_digital/scale/i18n/build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --out "$RUNNER_TEMP/i18n" > /dev/null
+          python 05_digital/scale/book_voice.py --books "$RUNNER_TEMP/bk" --cache ~/bookvoice --out "$RUNNER_TEMP/v" --voices ~/voices --minutes "${{ inputs.minutes }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf "$RUNNER_TEMP/bk" "$RUNNER_TEMP/i18n"
+      - name: Keep the set for the deploys (private bucket, one archive per band)
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/v"; bands=()
+          for j in band*.json; do b="${j%.json}"; tar -czf "$RUNNER_TEMP/$b.tgz" "$j" $( [ -d "$b" ] && echo "$b" )
+            npx --yes wrangler@4 r2 object put "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --content-type application/gzip --remote
+            bands+=("\"$b\""); rm "$RUNNER_TEMP/$b.tgz"; done
+          echo "{\"bands\": [$(IFS=,; echo "${bands[*]}")], \"run\": \"${{ github.run_id }}\", \"sha\": \"${{ github.sha }}\"}" > "$RUNNER_TEMP/index.json"
+          npx --yes wrangler@4 r2 object put dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/index.json" --content-type application/json --remote
+          echo "stored ${#bands[@]} bands" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,104 @@
+# Deploy a commit that already passed the full regression (commit status «full-check» = success, written by
+# "Check and deploy"). Used by "Check and deploy" after its tests, and on its own (Run workflow → commit) to release an
+# already validated commit in a few minutes without running the 80-minute suite again.
+# Production is deployed ONLY from this private repository (the public mirror carries a workflow that refuses).
+# The book voices are not recorded here: they come from the latest "Book voices" run (private bucket); without them
+# the books use the platform voice, as before.
+name: Deploy validated commit
+on:
+  workflow_call:
+    inputs:
+      sha: { type: string, required: true }
+      deploy: { type: string, default: both }
+      upload_i18n: { type: boolean, default: true }
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit to deploy (must have passed the full check); empty = the selected branch's head"
+        default: ""
+      deploy:
+        description: "What to deploy"
+        type: choice
+        options: [both, books, site]
+        default: both
+      upload_i18n:
+        description: "Upload the Arabic/German explanations, Grammar Compass and videos (dabei:* keys) to the books"
+        type: boolean
+        default: true
+permissions: { contents: read, statuses: read }
+concurrency: { group: deploy-production, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+jobs:
+  deploy:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - name: Which commit
+        id: c
+        run: |
+          sha="${{ inputs.sha }}"; [ -n "$sha" ] || sha="${{ github.sha }}"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"; echo "Deploying $sha (${{ inputs.deploy }})" >> "$GITHUB_STEP_SUMMARY"
+      - name: Only a commit that passed the full check
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          state=$(gh api "repos/${{ github.repository }}/commits/${{ steps.c.outputs.sha }}/statuses?per_page=100" --jq '[.[] | select(.context == "full-check")][0].state // "none"')
+          echo "full-check status of ${{ steps.c.outputs.sha }}: $state"
+          [ "$state" = success ] || { echo "::error::This commit has not passed the full check (status: $state). Run «Check and deploy» first."; exit 1; }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ steps.c.outputs.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Upload explanations, Grammar Compass, videos (dabei:* keys only)
+        if: inputs.upload_i18n && inputs.deploy != 'site'
+        working-directory: 05_digital/scale/i18n
+        run: python build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --upload && rm -rf "$RUNNER_TEMP/bk"
+      - name: Books, static files from the live books (never index.html / book-data.js)
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale
+        run: python stage_from_kv.py
+      - name: Book voices (latest "Book voices" run, private bucket; missing = platform voice)
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        continue-on-error: true
+        run: |
+          d=05_digital/scale/dist/_dabei/v; mkdir -p "$d"
+          npx --yes wrangler@4 r2 object get dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/bv.json" --remote || { echo "no book voices stored yet"; exit 0; }
+          for b in $(python3 -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['bands']))" "$RUNNER_TEMP/bv.json"); do
+            npx --yes wrangler@4 r2 object get "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --remote && tar -xzf "$RUNNER_TEMP/$b.tgz" -C "$d" && rm "$RUNNER_TEMP/$b.tgz"
+          done
+          echo "book voices: $(ls "$d" | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
+      - name: Books Worker
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale
+        run: npx --yes wrangler@4 deploy
+      - name: easydeutsch.pages.dev (same static files, the rest goes to the Worker)
+        if: inputs.deploy == 'both' || inputs.deploy == 'books'
+        working-directory: 05_digital/scale/pages
+        run: |
+          cp _worker.js _routes.json ../dist/
+          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-dirty=true
+      - name: Dabei Arcade chapter files (private bucket dabei-uploads/arcade/, only changed files)
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: bash tools/arcade_r2.sh --remote
+      - name: Website dabeideutsch.com
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-dirty=true
+      - name: Notify search engines (IndexNow)
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: |
+          urls=$(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"dabeideutsch.com\",\"key\":\"cbb0fa6fa5b40929499e36242c689b28\",\"keyLocation\":\"https://dabeideutsch.com/cbb0fa6fa5b40929499e36242c689b28.txt\",\"urlList\":$urls}" || true
+      - name: Live smoke test
+        run: |
+          for u in https://dabeideutsch.com/ https://dabeideutsch.com/app/ https://books.dabeideutsch.com/; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u $c"; [ "$c" -lt 500 ] || exit 1; done
+      - name: Clean up
+        if: always()
+        run: rm -rf 05_digital/scale/dist

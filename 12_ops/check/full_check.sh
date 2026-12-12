@@ -74,7 +74,7 @@ fi
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
 TESTS="aikeys_unit.mjs|3|0|count assetstamp.mjs|1|0|count publicsync.mjs|2|0|count audio_refs.mjs|2|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count flow97c.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count plancard.js|10|0|count cls.js|5|0|count typecheck.mjs|5|0|count levelexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
-langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js|45|0|nf tour.js|20|0|nf audit2.js|60|0|ni
+langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js@1/4|20|0|nf clickall.js@2/4|20|0|nf clickall.js@3/4|20|0|nf clickall.js@4/4|20|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_play.js|15|0|count
 synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
 judge() { local rule="$1" f="$2"
@@ -90,16 +90,44 @@ judge() { local rule="$1" f="$2"
 # and with automatic marking on (AI_MOCK): roles.js switches it off for one step and back; a run that crashed in between
 # left it off and failed e2e4 in the next run
 (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM mail_log WHERE created >= strftime('%Y-%m-%d','now'); UPDATE settings SET value = json_set(value, '\$.enabled', json('true')) WHERE key = 'ai'" >/dev/null 2>&1)
+# --shard i/N: the tests are shared out by their measured time (12_ops/check/durations.tsv, longest first onto the
+# shard with the least work so far), so parallel CI jobs end at about the same time; all shards together = all tests.
+# A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall is split this way).
+SHARD_SEL=""
+if [ -n "$SHARD" ]; then
+  SHARD_SEL="$(python3 - "$SHARD" "$ROOT/12_ops/check/durations.tsv" $TESTS <<'PY'
+import sys
+sh, durf, tests = sys.argv[1], sys.argv[2], sys.argv[3:]
+i, n = map(int, sh.split('/'))
+dur = {}
+try:
+    for line in open(durf):
+        if line.strip() and not line.startswith('#'):
+            k, v = line.split()[:2]; dur[k] = float(v)
+except FileNotFoundError: pass
+def short(t):
+    name = t.split('|')[0]; base, _, part = name.partition('@')
+    return base.rsplit('.', 1)[0] + ('_p' + part.split('/')[0] if part else '')
+names = [short(t) for t in tests]
+load = [0.0] * n; pick = {}
+for s in sorted(names, key=lambda x: -dur.get(x, 30)):
+    k = load.index(min(load)); load[k] += dur.get(s, 30); pick[s] = k
+print(' '.join(s for s in names if pick[s] == i - 1))
+PY
+)"
+  log "shard $SHARD: $SHARD_SEL"
+fi
 PASS=0; FAIL=0; ROWS=""; IDX=-1
 for t in $TESTS; do
-  IFS='|' read -r name mins needb rule <<<"$t"; short="${name%.*}"; IDX=$((IDX+1))
-  if [ -n "$SHARD" ] && [ $((IDX % ${SHARD#*/})) -ne $(( ${SHARD%/*} - 1 )) ]; then continue; fi
-  if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* ]]; then continue; fi
+  IFS='|' read -r name mins needb rule <<<"$t"; part=""; [[ "$name" == *@* ]] && { part="${name#*@}"; name="${name%@*}"; }
+  base="${name%.*}"; short="$base${part:+_p${part%/*}}"; IDX=$((IDX+1))
+  if [ -n "$SHARD" ] && ! [[ " $SHARD_SEL " == *" $short "* ]]; then continue; fi
+  if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* || " $ONLY " == *" $base "* ]]; then continue; fi
   if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
   (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)
   log "test $short (max ${mins} min)"; start_s=$(date +%s); lf="$REPORT/logs/$short.log"
   args=(node); [[ "$name" == *.mjs ]] && args+=(--no-warnings)
-  (cd "$PLAT" && OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?
+  (cd "$PLAT" && PART="$part" OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?
   secs=$(( $(date +%s) - start_s ))
   if [ $code -ne 124 ] && judge "$rule" "$lf"; then PASS=$((PASS+1)); res="PASS"; else FAIL=$((FAIL+1)); res="FAIL"; [ $code -eq 124 ] && res="FAIL (timeout)"; fi
   last="$(grep -E 'passed, [0-9]+ failed|NO FAILURES|NO ISSUES|JS ERRORS|checked [0-9]+' "$lf" | tail -2 | tr '\n' ' ' | tr '|' '/' | cut -c1-160)"

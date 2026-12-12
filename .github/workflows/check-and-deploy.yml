@@ -1,6 +1,10 @@
-# One button for everything: Actions → "Check and deploy" → Run workflow.
-# 1. check:  a fresh local copy of the site + books, every test (12_ops/check/full_check.sh), report in the run summary
-# 2. deploy: only when every test passed: books (Worker + easydeutsch.pages.dev), website (dabeideutsch.com), search engines
+# One button for everything: Actions → "Check and deploy" → Run workflow.            (tier 2: full regression + release)
+# 1. check:  a fresh local copy of the site + books, every test (12_ops/check/full_check.sh), shared out over parallel
+#            jobs by measured test time (--shard i/N); the reports of all shards are kept as artifacts
+# 2. gate:   all shards passed → commit status «full-check» = success on this commit (a later release of the same
+#            commit can use "Deploy validated commit" directly, in minutes)
+# 3. deploy: "Deploy validated commit" (deploy.yml): books (Worker + easydeutsch.pages.dev), website, search engines
+# Tier 1 = "Fast check" on every push; tier 3 = long media jobs on their own ("Book voices", PDFs below).
 # Needs the repository secret CLOUDFLARE_API_TOKEN (the same one the other deploy workflows use).
 name: Check and deploy
 on:
@@ -16,8 +20,13 @@ on:
         type: boolean
         default: true
       tests:
-        description: "Tests to run (empty = all), e.g. audit2 synctest"
+        description: "Tests to run (empty = all), e.g. audit2 synctest – a partial run never deploys"
         default: ""
+      shards:
+        description: "Parallel test jobs (more = faster, but each job repeats ~4–5 min of setup in billed minutes)"
+        type: choice
+        options: ["4", "6", "8", "1"]
+        default: "4"
       test_account:
         description: "Create/refresh a test student in production: <email> <password hash salt:pbkdf2> [label, e.g. Demo for the marketing account] (the password itself is never given here)"
         default: ""
@@ -30,27 +39,60 @@ on:
         type: boolean
         default: false
 concurrency: { group: check-and-deploy, cancel-in-progress: false }
+permissions: { contents: read, statuses: write }
 env:
   CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
 jobs:
-  check:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    outputs: { list: "${{ steps.p.outputs.list }}", n: "${{ steps.p.outputs.n }}" }
+    steps:
+      - id: p
+        run: |
+          n="${{ inputs.tests != '' && '1' || inputs.shards }}"
+          echo "n=$n" >> "$GITHUB_OUTPUT"; echo "list=$(python3 -c "import json; print(json.dumps(list(range(1, $n + 1))))")" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: "${{ fromJSON(needs.plan.outputs.list) }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "22" }
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: 10_platform/tools/typecheck/package-lock.json
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}" }
       - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
-      - name: Full check (every test on a local copy)
-        run: bash 12_ops/check/full_check.sh ${{ inputs.tests != '' && format('--only "{0}"', inputs.tests) || '' }}
+      - name: Full check (shard ${{ matrix.shard }} of ${{ needs.plan.outputs.n }}, on a local copy)
+        run: bash 12_ops/check/full_check.sh --shard ${{ matrix.shard }}/${{ needs.plan.outputs.n }} ${{ inputs.tests != '' && format('--only "{0}"', inputs.tests) || '' }}
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
       - name: Report
         if: always()
         uses: actions/upload-artifact@v4
-        with: { name: check-report, path: 12_ops/check/report, retention-days: 14 }
+        with: { name: "check-report-${{ matrix.shard }}", path: 12_ops/check/report, retention-days: 14 }
+
+  # every shard passed → this commit is validated; a failed or partial run never marks it
+  gate:
+    needs: check
+    if: always() && inputs.tests == ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Commit status «full-check»
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ok="${{ needs.check.result == 'success' }}"; st=$([ "$ok" = true ] && echo success || echo failure)
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$st" -f context=full-check \
+            -f description="full regression, ${{ inputs.shards }} shards: $st" -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
+          echo "full-check: $st" >> "$GITHUB_STEP_SUMMARY"; [ "$ok" = true ]
 
   # PDF edition of the 23 books: built on the runner from the live book data, uploaded to the PRIVATE bucket dabei-uploads
   # (pdf/band<N>.pdf + pdf/manifest.json). The files never go into git or into a public folder; the platform hands
@@ -98,37 +140,6 @@ jobs:
       - name: Parse and merge (writes only dabei:kb:/band109)
         run: python3 05_digital/scale/kursbuch/kb_extras.py live | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # Natural voices for the books (book_voice.py): every 🔊 in the books plays a recording made here with the same Piper
-  # voices as the platform, instead of the robotic browser voice. Runs next to the tests; only chapters whose text
-  # changed are recorded again (the rest comes from the cache). Read-only on the books KV; the result goes to the deploy job.
-  voices:
-    if: inputs.deploy == 'both' || inputs.deploy == 'books'
-    runs-on: ubuntu-latest
-    timeout-minutes: 200
-    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: (command -v ffmpeg || sudo apt-get install -y -q ffmpeg > /dev/null) && pip install -q requests piper-tts
-      - uses: actions/cache@v4
-        with: { path: ~/voices, key: piper-de-v1 }
-      - name: Voices (Piper, from huggingface.co/rhasspy/piper-voices)
-        run: |
-          mkdir -p ~/voices && cd ~/voices
-          for m in thorsten/high/de_DE-thorsten-high kerstin/medium/de_DE-kerstin-medium; do for x in onnx onnx.json; do
-            f=$(basename $m).$x; [ -s $f ] || curl -sSfL -o $f "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/$m.$x"; done; done; ls -la
-      - uses: actions/cache@v4
-        with: { path: ~/bookvoice, key: "bookvoice-v1-${{ github.run_id }}", restore-keys: bookvoice-v1- }
-      - name: Record what is new
-        shell: bash   # with pipefail: a crash of book_voice.py fails the step even through tee
-        run: |
-          python 05_digital/scale/i18n/build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --out "$RUNNER_TEMP/i18n" > /dev/null
-          python 05_digital/scale/book_voice.py --books "$RUNNER_TEMP/bk" --cache ~/bookvoice --out "$RUNNER_TEMP/v" --voices ~/voices --minutes 170 | tee -a "$GITHUB_STEP_SUMMARY"
-          rm -rf "$RUNNER_TEMP/bk" "$RUNNER_TEMP/i18n"
-      - uses: actions/upload-artifact@v4
-        with: { name: book-voice, path: "${{ runner.temp }}/v", retention-days: 2 }
-
   test_account:
     if: inputs.test_account != ''
     runs-on: ubuntu-latest
@@ -140,57 +151,11 @@ jobs:
         run: python3 12_ops/ops/test_account.py $ACC
 
   deploy:
-    needs: [check, voices]
-    if: always() && needs.check.result == 'success' && inputs.deploy != 'none' && inputs.tests == ''
-    runs-on: ubuntu-latest
-    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install requests
-      - name: Upload explanations, Grammar Compass, videos (dabei:* keys only)
-        if: inputs.upload_i18n && inputs.deploy != 'site'
-        working-directory: 05_digital/scale/i18n
-        run: python build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --upload && rm -rf "$RUNNER_TEMP/bk"
-      - name: Books, static files from the live books (never index.html / book-data.js)
-        if: inputs.deploy == 'both' || inputs.deploy == 'books'
-        working-directory: 05_digital/scale
-        run: python stage_from_kv.py
-      - name: Book voices (from the voices job; without them the books use the platform voice)
-        if: (inputs.deploy == 'both' || inputs.deploy == 'books') && needs.voices.result == 'success'
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with: { name: book-voice, path: 05_digital/scale/dist/_dabei/v }
-      - name: Books Worker
-        if: inputs.deploy == 'both' || inputs.deploy == 'books'
-        working-directory: 05_digital/scale
-        run: npx --yes wrangler@4 deploy
-      - name: easydeutsch.pages.dev (same static files, the rest goes to the Worker)
-        if: inputs.deploy == 'both' || inputs.deploy == 'books'
-        working-directory: 05_digital/scale/pages
-        run: |
-          cp _worker.js _routes.json ../dist/
-          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-dirty=true
-      - name: Dabei Arcade chapter files (private bucket dabei-uploads/arcade/, only changed files)
-        if: inputs.deploy == 'both' || inputs.deploy == 'site'
-        working-directory: 10_platform
-        run: bash tools/arcade_r2.sh --remote
-      - name: Website dabeideutsch.com
-        if: inputs.deploy == 'both' || inputs.deploy == 'site'
-        working-directory: 10_platform
-        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-dirty=true
-      - name: Notify search engines (IndexNow)
-        if: inputs.deploy == 'both' || inputs.deploy == 'site'
-        working-directory: 10_platform
-        run: |
-          urls=$(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
-          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
-            -d "{\"host\":\"dabeideutsch.com\",\"key\":\"cbb0fa6fa5b40929499e36242c689b28\",\"keyLocation\":\"https://dabeideutsch.com/cbb0fa6fa5b40929499e36242c689b28.txt\",\"urlList\":$urls}" || true
-      - name: Live smoke test
-        run: |
-          for u in https://dabeideutsch.com/ https://dabeideutsch.com/app/ https://books.dabeideutsch.com/; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u $c"; [ "$c" -lt 500 ] || exit 1; done
-      - name: Clean up
-        if: always()
-        run: rm -rf 05_digital/scale/dist
+    needs: gate
+    if: needs.gate.result == 'success' && inputs.deploy != 'none' && inputs.tests == ''
+    uses: ./.github/workflows/deploy.yml
+    with:
+      sha: ${{ github.sha }}
+      deploy: ${{ inputs.deploy }}
+      upload_i18n: ${{ inputs.upload_i18n }}
+    secrets: inherit

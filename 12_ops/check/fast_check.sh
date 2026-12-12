@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Fast checks (tier 1): run on every push, no servers, no browser, no Cloudflare token. Target: well under 3 minutes.
+#   bash 12_ops/check/fast_check.sh
+# 1. syntax of every script of the site and the books Worker
+# 2. versioned asset URLs are up to date (site pages and book reader)
+# 3. unit tests without a server: AI key handling, asset stamps, the public mirror never gets paid content or the exam
+#    key, recorded-audio references, book cleanup, book Worker unit tests, type check of the site Worker
+# The full regression (tier 2, 12_ops/check/full_check.sh) and the long media jobs (tier 3) run separately.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
+FAIL=0; T0=$(date +%s); ROWS=""
+step() { local name="$1"; shift; local s=$(date +%s) out; out="$("$@" 2>&1)"; local c=$?
+  local d=$(( $(date +%s) - s )); if [ $c -eq 0 ]; then ROWS+="| $name | PASS | ${d}s |"$'\n'; echo "PASS $name (${d}s)"
+  else FAIL=$((FAIL+1)); ROWS+="| $name | FAIL | ${d}s |"$'\n'; echo "FAIL $name (${d}s)"; echo "$out" | tail -25; fi; }
+
+syntax() { local bad=0 f
+  while IFS= read -r f; do node --check "$f" 2>/dev/null || { echo "syntax error: $f"; node --check "$f" 2>&1 | head -5; bad=1; }; done < <(
+    find "$PLAT/public" "$PLAT/tests" "$SCALE/src" "$SCALE/reader" -name '*.js' -not -path '*/node_modules/*' -not -name '*.min.js' -size -3M 2>/dev/null
+    find "$PLAT/tests" -name '*.mjs' 2>/dev/null)
+  return $bad; }
+py_syntax() { python3 -m py_compile $(find "$PLAT/tools" "$SCALE" -maxdepth 2 -name '*.py' -not -path '*/node_modules/*') 2>&1; }
+stamps() { python3 "$SCALE/tools_stamp_reader.py" --check; }
+unit() { (cd "$PLAT" && node --no-warnings "tests/$1" > "/tmp/fast_$1.log" 2>&1); local c=$?
+  grep -Eq '^[0-9]+ passed, 0 failed' "/tmp/fast_$1.log" && [ $c -eq 0 ] || { tail -20 "/tmp/fast_$1.log"; return 1; }; }
+
+step "script syntax (site, tests, books)" syntax
+step "python syntax (tools)" py_syntax
+step "book reader asset versions" stamps
+for t in assetstamp.mjs aikeys_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs; do step "unit: ${t%.*}" unit "$t"; done
+
+SUM="# Fast check: $([ $FAIL -eq 0 ] && echo passed || echo "$FAIL failed") in $(( $(date +%s) - T0 ))s"$'\n\n'"| Check | Result | Time |"$'\n'"|---|---|---|"$'\n'"$ROWS"
+echo; echo "$SUM"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$SUM" >> "$GITHUB_STEP_SUMMARY"
+[ $FAIL -eq 0 ]

@@ -1,0 +1,25 @@
+# Tier 1 – fast checks on every push (about 1–2 minutes on a runner, 11 s locally): script syntax, versioned asset
+# URLs, unit tests without a server (public mirror safety, books, AI keys) and the type check of the site Worker.
+# No secrets, no deploy. The full regression is "Check and deploy"; long media jobs run on their own ("Book voices").
+name: Fast check
+on:
+  push:
+    paths-ignore: ["docs/**", "**/*.md"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "fast-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  fast:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: 10_platform/tools/typecheck/package-lock.json
+      - run: sudo apt-get install -y -q rsync > /dev/null
+      - name: Fast checks
+        run: bash 12_ops/check/fast_check.sh
