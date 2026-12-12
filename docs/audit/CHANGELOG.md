@@ -15,6 +15,8 @@
 - **SUB-04** (`fea956d4`, `ae8375a5`): the dashboard card «Your plan includes» is built from the account's real
   entitlements (levels, access date, grace, books, exams, homework, sessions used, trainer).
 - **UI-12** (`bcf106f6`): a package name saved as `{ar}` never shows as «[object Object]».
+- **UI-13** (`579be03c`): the plan card's books «Open» is a real link, not a button that navigates the page (found by `clickall`).
+- **UI-14** (`41f759ac`): the plan card says «instant automatic feedback». The student pages never name AI (found by `audit2`).
 
 ### Books and audio
 - **DEP-02, KB-02** (`fe533335`): versioned book reader scripts; course-book audio is revalidated (ETag/304), so a
@@ -37,6 +39,14 @@
   - a commit status gate;
   - the deploy runs only for a validated commit of the private repository.
   Validated locally and with actionlint. **Not run in CI** (Actions billing).
+
+- **DEP-04** (`579be03c`): the asset versions were stale after `c387bafa` (site.css/site.js changed after the last
+  stamp). They are restamped, and the fast check runs before each commit.
+
+### Full regression
+- 63 tests in 4 shards at `579be03c`: 61 passed. `audit2` (→ UI-14) and `lod_play` (TST-04, arcade, not
+  reproducible) passed on the re-run at `d9ee8fa9`. Local only (TEST_EXECUTION_REPORT.md, runs 4–5).
+- `12_ops/check/durations.tsv` now holds the times measured in that run.
 
 ### Tests added or hardened
 - New:
