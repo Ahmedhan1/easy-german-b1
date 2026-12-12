@@ -1,4 +1,4 @@
-# Production release procedure: release `aa7b6f6d` (tested product code `06616237`)
+# Production release procedure: release `e2fa787f` (tested product code `0dc0f7c6`)
 
 This is for a computer with a working Cloudflare login. It cannot run from the Claude cloud session: there the
 asset upload is refused (DEP-06, `docs/audit/DEPLOYMENT_REPORT.md`).
@@ -7,9 +7,9 @@ asset upload is refused (DEP-06, `docs/audit/DEPLOYMENT_REPORT.md`).
 
 | Commit | Role | Relationship |
 |---|---|---|
-| `06616237679c5e3461c67af22ce475d969c027c1` | tested product code (release regression: 68 tests) | parent line of the two below |
-| `aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7` | release candidate = **the commit to deploy** | descends from 06616237; adds only tests, evidence and matrices |
-| `c6d30cd5e2bee771b65f157161a9f99710c27156` and later | reports and this release kit | descend from aa7b6f6d; no deploy input changed |
+| `0dc0f7c6d1d6b2258575a7c45c0d6fa86f9d8bb3` | tested product code (remediation regression: 69 tests, 63 + 6 rerun, all pass) | contains f66df7a8 (SYNC-03, SEC-08, PERF-03 fixes) |
+| `e2fa787f37ed17f38f68e6e24e062e66deac9cd1` | release candidate = **the commit to deploy** | descends from 0dc0f7c6; changes only a test (clickall skips «Sign out») |
+| later commits on the branch | reports and evidence | descend from e2fa787f; no deploy input changed |
 
 Every deploy input is byte-identical (same git tree hash) in all three commits:
 - `05_digital/scale/{src,reader,pages,patch_app.py,stage_from_kv.py,wrangler.toml,_headers}`
@@ -17,8 +17,8 @@ Every deploy input is byte-identical (same git tree hash) in all three commits:
 
 `deploy_release.sh` checks all of this again before anything is uploaded. It refuses:
 - a commit that is not on `origin/claude/peaceful-hopper-z1wh4p`;
-- a commit that does not contain `06616237`;
-- a commit whose deploy inputs differ from `06616237`.
+- a commit that does not contain `0dc0f7c6`;
+- a commit whose deploy inputs differ from `0dc0f7c6`.
 
 It then builds and deploys from a fresh, clean `git worktree` of exactly that commit, never from your working tree.
 Evidence for all of this is in `docs/audit/evidence/release/release_kit_validation.txt`.
@@ -48,7 +48,7 @@ On 2026-12-12 at 18:00 UTC, Actions still refused to start jobs: «recent accoun
 ## Prerequisites (one time)
 
 1. **Tools:** git, curl, Python 3 with `requests` (`python3 -m pip install --user requests`), and Node 18 or newer (20 recommended).
-2. **A clone of the private repository**, on the release branch at its latest head. The kit scripts come from the head; the deployed code comes from `aa7b6f6d`.
+2. **A clone of the private repository**, on the release branch at its latest head. The kit scripts come from the head; the deployed code comes from `e2fa787f`.
    ```bash
    git clone git@github.com:ahmedhan1/easy-german-b1.git && cd easy-german-b1    # or: cd easy-german-b1 && git fetch origin
    git checkout claude/peaceful-hopper-z1wh4p && git pull --ff-only
@@ -85,11 +85,11 @@ On 2026-12-12 at 18:00 UTC, Actions still refused to start jobs: «recent accoun
 ### Step 0: dry run (nothing is uploaded)
 
 ```bash
-bash 12_ops/release/deploy_release.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 --dry-run
+bash 12_ops/release/deploy_release.sh e2fa787f37ed17f38f68e6e24e062e66deac9cd1 --dry-run
 ```
 Expected output (times differ; validated 2026-12-12 16:48 UTC, exit 0):
 ```
-[..] deploy inputs of aa7b6f6d… are identical to the tested commit 06616237
+[..] deploy inputs of e2fa787f… are identical to the tested commit 0dc0f7c6
 [..] students active in the last 30 min / exams in the last 2 h: 0 0
 [..] live before: Worker cb621eba-…, site 62e9bbb9-…, easydeutsch 9eaa4f50-…
 [..] explanations/Grammar Compass/videos: 0 source files changed since the live commit (upload: 0)
@@ -108,7 +108,7 @@ files 4351 bands [1, 2, 3, … 27]
 
 With the test accounts exported, the script also runs the behaviour checks (step 7/7):
 ```bash
-bash 12_ops/release/deploy_release.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7
+bash 12_ops/release/deploy_release.sh e2fa787f37ed17f38f68e6e24e062e66deac9cd1
 ```
 What happens, in order. Each step stops the release when it fails:
 
@@ -120,7 +120,7 @@ What happens, in order. Each step stops the release when it fails:
 | 2/7 check | `verify_live.sh --books-only --worker-version <new id>` | `N passed, 0 failed` | **automatic Worker rollback** to the previous version, then stop |
 | 3/7 | books Pages mirror `easydeutsch` (same static files) | `Deployment complete` | stop; books Worker live, site unchanged |
 | 4/7 | Arcade media: changed files only, private bucket (about 2,600 files are new since the live commit, so this takes some minutes) | `arcade media: N uploaded -> dabei-uploads/arcade/ (…)` | stop; site unchanged (a rerun sends only what is missing) |
-| 5/7 | website `dabeideutsch` Pages, `--commit-hash aa7b6f6d…` | `Deployment complete` | stop |
+| 5/7 | website `dabeideutsch` Pages, `--commit-hash e2fa787f…` | `Deployment complete` | stop |
 | 6/7 | full `verify_live.sh` (deploy ids, every fixed defect, pages, refusals, headers) | `44 passed, 0 failed` | second try after 60 s, then **automatic rollback** of Worker and website (`NO_AUTO_ROLLBACK=1` to decide yourself) |
 | 7/7 | `live_behaviour.cjs` with the test accounts | `RELEASE LIVE: …` | see the rollback rules below |
 

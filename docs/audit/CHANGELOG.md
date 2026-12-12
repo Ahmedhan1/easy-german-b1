@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12 (evening) — remediation: SYNC-03, SEC-08, PERF-03, workflows
+
+**Not deployed** (ENV-01 billing block on GitHub Actions; DEP-06 in the cloud session). Production: Worker `cb621eba`, checked 20:03 UTC.
+- Books Worker: newer course-book answers are kept when a band app saves an older copy (SYNC-03).
+- Student area: «Sign out on all devices» (SEC-08).
+- Account page: Turnstile only for registration (PERF-03).
+- Tests: `sessions.js` (SEC-08, SEC-02); SYNC-03 checks in `books_unit` and `bookwriting`; clickall skips «Sign out».
+- Workflows: step-level token, SHA-pinned actions, per-job permissions, live checks and automatic rollback in the deploy, read-only token-check workflow; ungated static-assets deploy removed.
+- Release kit points at tested `0dc0f7c6` / release `e2fa787f`. Local regression: 63 + 6 rerun, all passing.
+
 ## 2026-12-12 (later) — deployment handover (no product code changed)
 
 **Still not deployed**: production is `2adaf13b81` / Worker `cb621eba` (checked read-only 16:55 UTC).

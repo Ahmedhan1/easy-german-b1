@@ -14,7 +14,7 @@
 #     override only on purpose with ALLOW_ACTIVE=1
 # --dry-run builds everything and runs `wrangler deploy --dry-run`, then stops: nothing is uploaded.
 set -euo pipefail
-TESTED=06616237679c5e3461c67af22ce475d969c027c1          # product code that passed the release regression
+TESTED=0dc0f7c6d1d6b2258575a7c45c0d6fa86f9d8bb3          # product code that passed the release regression
 BRANCH=claude/peaceful-hopper-z1wh4p
 ACCOUNT=4679bb21f13d7a85e83c68ea96972c34                 # account id (not a secret): pins wrangler to this account
 SHA="${1:?usage: deploy_release.sh <release-sha> [--dry-run]}"; DRY=0; [ "${2:-}" = "--dry-run" ] && DRY=1

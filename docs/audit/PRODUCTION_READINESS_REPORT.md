@@ -1,5 +1,21 @@
 # Production readiness report
 
+## Remediation cycle, 2026-12-12 17:10–20:05 UTC
+
+**State: fixed and tested locally; not deployed.** At 20:03 UTC production still runs Worker `cb621eba` (read-only check). GitHub Actions refuses to start jobs for billing (ENV-01: "recent account payments have failed or your spending limit needs to be increased", last refusal 18:01 UTC), and this cloud session cannot upload to Cloudflare (DEP-06). **Nothing in this cycle is production-verified.**
+
+- **Fixes (product code, `f66df7a8`):**
+  - SYNC-03: the books Worker keeps the newer course-book answers (`kb`, by its `t` stamp) when the band app writes an older copy.
+  - SEC-08: «Sign out on all devices» (`POST /api/auth/logout-all`) ends every session of that student.
+  - PERF-03: the account page loads Turnstile only when the registration tab opens.
+  - SEC-02: rate limit on Google sign-in now has a regression test.
+- **Workflows:** the token is set only on the Cloudflare steps; actions are pinned to commit SHAs; each job gets its own permissions; the ungated `deploy-static-assets.yml` was removed (CI-07). The deploy now records the live versions, checks the live site after each part and rolls back automatically (CI-08). A new «Cloudflare token check» workflow is read-only and prints only pass/fail annotations; its steps passed locally against the account. `actionlint` is clean. **None of this has run on GitHub yet (ENV-01).**
+- **Regression (local, not CI):**
+  - Full check on `0dc0f7c6`: 63 passed, 6 failed (`evidence/full_check_remediation_0dc0f7c6.md`).
+  - 4 of the 6 failed because axe-core is missing in the container. The other 2 clicked the new «Sign out on all devices» button: the test's skip list knew «Log out» but not «Sign out». The test now skips it (`e2fa787f`).
+  - Rerun of those 6 on `e2fa787f`: 6 passed (`evidence/full_check_rerun_e2fa787f.md`).
+- **Release:** `deploy_release.sh` now uses tested commit `0dc0f7c6`; the release candidate is `e2fa787f` (same deploy inputs, checked by tree hash).
+
 ## Deployment handover, 2026-12-12 16:20–17:00 UTC
 
 **Verdict (unchanged in substance).** Release `aa7b6f6d` passed the release gates. It now has a guarded, reproducible release procedure (`12_ops/release/RELEASE_PROCEDURE.md`), and the procedure's dry run passed at 16:27 and at 16:48–16:54 UTC. The release is **not deployed**: this cloud session cannot upload to Cloudflare (DEP-06), no computer with a Cloudflare login was connected, and CI cannot run (ENV-01).

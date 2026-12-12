@@ -19,3 +19,9 @@ TST-07	Retested locally	release regression: bookwriting 152/0 with the refreshed
 DEP-05	Retested locally	release regression: books_unit 39/0
 DEP-06	Blocked	Deploy refused at the asset upload (401 through the session proxy); production unchanged
 SYNC-03	Reproduced	Local 2026-12-12 16:40 UTC: opening /band2/ puts older course-book answers back on the server; pre-existing in production
+SYNC-03	Retested locally	full regression 0dc0f7c6: bookwriting 153/0 (deterministic band 2 scenario keeps the newer course-book answers), books_unit 43/0 (4 SYNC-03 checks; 2 fail on the old Worker)
+SEC-08	Retested locally	full regression 0dc0f7c6: sessions 12/0 (copied cookie refused after «sign out on all devices», other student unaffected, re-login works); clickall rerun e2fa787f with the button skipped as a sign-out
+SEC-02	Retested locally	full regression 0dc0f7c6: sessions 12/0 (41st Google sign-in try from one IP gets 429, another IP is not blocked)
+PERF-03	Retested locally	full regression 0dc0f7c6: a11y/pagesweep/e2e pass with Turnstile loaded only on the registration tab; live check added to verify_live.sh and live_behaviour.cjs
+CI-07	Fixed	deploy-static-assets.yml removed (deployed any branch without a gate); actionlint clean; not run on GitHub (Actions refused jobs for billing, ENV-01)
+CI-08	Fixed	token step-level only, actions pinned to SHAs, per-job permissions, deploy checks and automatic rollback; token-check steps run locally OK; not run on GitHub (ENV-01)

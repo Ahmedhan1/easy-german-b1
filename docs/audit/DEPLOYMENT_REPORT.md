@@ -2,6 +2,22 @@
 
 **Result: not deployed (state at 2026-12-12 16:56 UTC).** The release gates passed. The first deploy (15:55 UTC) was refused by the infrastructure at the first upload step (DEP-06). In the handover cycle (16:20–17:00 UTC) the release was prepared as a guarded, reproducible procedure, and its dry run passed. It could not be run from the cloud session for the same reason: no computer with a Cloudflare login was connected (`list_computer_folders` empty). Production was **not changed**. Read-only checks at 16:55 UTC show Worker `cb621eba` and both Pages projects on commit `2adaf13b81` (deployed 2026-12-06). **No production verification of this release exists yet.**
 
+## Remediation cycle, 2026-12-12 17:10–20:05 UTC
+
+**State: fixed and tested locally; not deployed.** At 20:03 UTC production still runs Worker `cb621eba` (read-only check). GitHub Actions refuses to start jobs for billing (ENV-01: "recent account payments have failed or your spending limit needs to be increased", last refusal 18:01 UTC), and this cloud session cannot upload to Cloudflare (DEP-06). **Nothing in this cycle is production-verified.**
+
+- **Fixes (product code, `f66df7a8`):**
+  - SYNC-03: the books Worker keeps the newer course-book answers (`kb`, by its `t` stamp) when the band app writes an older copy.
+  - SEC-08: «Sign out on all devices» (`POST /api/auth/logout-all`) ends every session of that student.
+  - PERF-03: the account page loads Turnstile only when the registration tab opens.
+  - SEC-02: rate limit on Google sign-in now has a regression test.
+- **Workflows:** the token is set only on the Cloudflare steps; actions are pinned to commit SHAs; each job gets its own permissions; the ungated `deploy-static-assets.yml` was removed (CI-07). The deploy now records the live versions, checks the live site after each part and rolls back automatically (CI-08). A new «Cloudflare token check» workflow is read-only and prints only pass/fail annotations; its steps passed locally against the account. `actionlint` is clean. **None of this has run on GitHub yet (ENV-01).**
+- **Regression (local, not CI):**
+  - Full check on `0dc0f7c6`: 63 passed, 6 failed (`evidence/full_check_remediation_0dc0f7c6.md`).
+  - 4 of the 6 failed because axe-core is missing in the container. The other 2 clicked the new «Sign out on all devices» button: the test's skip list knew «Log out» but not «Sign out». The test now skips it (`e2fa787f`).
+  - Rerun of those 6 on `e2fa787f`: 6 passed (`evidence/full_check_rerun_e2fa787f.md`).
+- **Release:** `deploy_release.sh` now uses tested commit `0dc0f7c6`; the release candidate is `e2fa787f` (same deploy inputs, checked by tree hash).
+
 ## Handover cycle (2026-12-12 16:20–17:00 UTC)
 
 **Commit relationship (verified with git):**
