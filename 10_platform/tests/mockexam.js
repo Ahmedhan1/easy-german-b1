@@ -26,6 +26,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       if (!en.ok) throw new Error('enroll ' + JSON.stringify(en));
       await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard', { timeout: 20000 });
       ok(`${tag}: exam training shows the mock exam card with a start button`, !!(await p.$('#mockCard [data-lgo]')));
+      ok(`${tag}: four numbered mock exams on the card (SUB-01)`, (await p.$$('#mockCard [data-mock]')).length === 4 && (await p.$$eval('#mockCard [data-mock]', (x) => x.map((e) => e.dataset.mock).join(''))) === '1234');
+      ok(`${tag}: the card says these are practice exams, not official Goethe exams`, /Goethe/.test(await p.textContent('#mockCard')) && /(not official|keine offiziellen|مش امتحانات رسمية)/.test(await p.textContent('#mockCard')));
       await p.click('#mockCard [data-lgo]');   // one click starts the exam (audit #97)
       await p.waitForSelector('[data-mmod]');
       const tabs = await p.$$eval('#view .card [data-mmod]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
@@ -77,6 +79,21 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${tag}: result saved in the progress on the server`, lp.data && lp.data.mock && typeof lp.data.mock.B1 === 'number' && lp.data.mock['B1:n'] === 1, JSON.stringify(lp.data && lp.data.mock));
       await p.click('#mkSend').catch(() => {}); await p.waitForTimeout(1200);
       ok(`${tag}: writing sent to the trainer`, /✓/.test(await p.textContent('#mkSent').catch(() => '')));
+      // SUB-01: exam 2 is a different exam (no shared text or task), each exam keeps its own best result
+      ok(`${tag}: result page offers the next mock exam`, !!(await p.$('#mkNext')));
+      await p.click('#mkNext'); await p.waitForSelector('#view .card [data-mmod]');
+      const sets = await p.evaluate((uid) => [1, 2].map((n) => JSON.parse(localStorage.getItem('dd_mock_B1' + (n > 1 ? '_' + n : '') + '_u' + uid)).items), uid);
+      const flat = (o) => [...o.r.map((x) => 'r' + x), ...o.h.map((x) => 'h' + x), 'w' + o.w, 's' + o.s];
+      ok(`${tag}: mock exam 2 shares no text or task with mock exam 1`, flat(sets[1]).every((x) => !flat(sets[0]).includes(x)) && flat(sets[1]).length === 6, JSON.stringify(sets));
+      ok(`${tag}: mock exam 2 starts empty and is titled as exam 2`, (await p.$$('.qz .o.sel')).length === 0 && /(Mock exam 2|Probeprüfung 2|امتحان تجريبي 2)/.test(await p.textContent('#view')));
+      await p.waitForTimeout(2500);
+      const lp2 = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
+      ok(`${tag}: best result of mock exam 1 saved on the server`, typeof (lp2.data.mock || {})['B1#1'] === 'number', JSON.stringify(lp2.data.mock));
+      await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard [data-mock]', { timeout: 20000 });
+      const cardTx = await p.$$eval('#mockCard [data-mock]', (x) => x.map((e) => e.textContent.trim()));
+      ok(`${tag}: card shows exam 1 with its best result and exam 2 in progress`, /\d+%/.test(cardTx[0]) && !/\d+%/.test(cardTx[1]) && cardTx[1] !== cardTx[2], cardTx.join(' | '));
+      await p.click('#mockCard [data-mock="1"]'); await p.waitForSelector('#mkNew', { timeout: 10000 });
+      ok(`${tag}: a finished mock exam opens on its result`, !!(await p.$('#mkNext')));
       await p.click('#mkNew'); await p.waitForSelector('#view .card [data-mmod]');
       ok(`${tag}: a new mock exam starts empty`, (await p.$$('.qz .o.sel')).length === 0);
       await c.close();
