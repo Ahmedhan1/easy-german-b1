@@ -27,7 +27,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard', { timeout: 20000 });
       ok(`${tag}: exam training shows the mock exam card with a start button`, !!(await p.$('#mockCard [data-lgo]')));
       ok(`${tag}: four numbered mock exams on the card (SUB-01)`, (await p.$$('#mockCard [data-mock]')).length === 4 && (await p.$$eval('#mockCard [data-mock]', (x) => x.map((e) => e.dataset.mock).join(''))) === '1234');
-      ok(`${tag}: the card says these are practice exams, not official Goethe exams`, /Goethe/.test(await p.textContent('#mockCard')) && /(not official|keine offiziellen|مش امتحانات رسمية)/.test(await p.textContent('#mockCard')));
+      ok(`${tag}: the card says these are practice exams, not official Goethe exams`, /(Goethe|جوته)/.test(await p.textContent('#mockCard')) && /(not official|keine offiziellen|مش امتحانات رسمية)/.test(await p.textContent('#mockCard')));
       await p.click('#mockCard [data-lgo]');   // one click starts the exam (audit #97)
       await p.waitForSelector('[data-mmod]');
       const tabs = await p.$$eval('#view .card [data-mmod]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
