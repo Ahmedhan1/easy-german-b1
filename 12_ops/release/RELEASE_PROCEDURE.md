@@ -23,6 +23,28 @@ Every deploy input is byte-identical (same git tree hash) in all three commits:
 It then builds and deploys from a fresh, clean `git worktree` of exactly that commit, never from your working tree.
 Evidence for all of this is in `docs/audit/evidence/release/release_kit_validation.txt`.
 
+## Route A: GitHub Actions (preferred once Actions can start jobs)
+
+1. **Secret:** under Settings → Secrets and variables → Actions, set `CLOUDFLARE_API_TOKEN`. The token needs these permissions on account `4679bb21…`:
+   - Workers Scripts Edit
+   - Cloudflare Pages Edit
+   - Workers KV Storage Edit
+   - D1 Edit
+   - Workers R2 Storage Edit
+   - Account Settings Read
+2. **Token check:** Actions → «Cloudflare token check» → Run workflow (read-only). Expected: `token status: active`, then one `OK` line each for the Worker, both Pages projects, D1, both KV namespaces and R2.
+3. **Release:** Actions → «Check and deploy» → Run workflow on branch `claude/peaceful-hopper-z1wh4p`, deploy = `both`.
+   - The full regression runs in parallel shards and writes the `full-check` status.
+   - Only if every shard passes, «Deploy validated commit» runs: it records the live versions, deploys the books Worker, then checks it with `verify_live.sh --books-only`, and stops if that fails.
+   - It then deploys the books mirror, the Arcade media and the website, and runs the full `verify_live.sh`, with a second try after 60 s.
+   - On any failure it **rolls back automatically**: `wrangler rollback` for the Worker, the Pages rollback API for both Pages projects.
+   - The job summary lists the rollback targets and the new Worker version.
+4. **Behaviour checks:** `live_behaviour.cjs` with test accounts (below), from any computer; no Cloudflare login is needed.
+
+On 2026-12-12 at 18:00 UTC, Actions still refused to start jobs: «recent account payments have failed or your spending limit needs to be increased» (ENV-01). Until that is cleared, use route B.
+
+## Route B: a computer with `wrangler login`
+
 ## Prerequisites (one time)
 
 1. **Tools:** git, curl, Python 3 with `requests` (`python3 -m pip install --user requests`), and Node 18 or newer (20 recommended).
@@ -99,7 +121,7 @@ What happens, in order. Each step stops the release when it fails:
 | 3/7 | books Pages mirror `easydeutsch` (same static files) | `Deployment complete` | stop; books Worker live, site unchanged |
 | 4/7 | Arcade media: changed files only, private bucket (about 2,600 files are new since the live commit, so this takes some minutes) | `arcade media: N uploaded -> dabei-uploads/arcade/ (…)` | stop; site unchanged (a rerun sends only what is missing) |
 | 5/7 | website `dabeideutsch` Pages, `--commit-hash aa7b6f6d…` | `Deployment complete` | stop |
-| 6/7 | full `verify_live.sh` (deploy ids, every fixed defect, pages, refusals, headers) | `41 passed, 0 failed` | second try after 60 s, then **automatic rollback** of Worker and website (`NO_AUTO_ROLLBACK=1` to decide yourself) |
+| 6/7 | full `verify_live.sh` (deploy ids, every fixed defect, pages, refusals, headers) | `44 passed, 0 failed` | second try after 60 s, then **automatic rollback** of Worker and website (`NO_AUTO_ROLLBACK=1` to decide yourself) |
 | 7/7 | `live_behaviour.cjs` with the test accounts | `RELEASE LIVE: …` | see the rollback rules below |
 
 The run log is written to `12_ops/release/deploy_<UTC time>.log`. It is git-ignored and contains no credential. Keep it for the report.
@@ -126,7 +148,7 @@ It checks, on production:
 
 Exit codes:
 - `0`: everything passed.
-- `2`: only **KNOWN** pre-existing defects failed (currently SYNC-03, see below). Not a regression.
+- `2`: only **KNOWN** pre-existing defects failed (none listed at present). Not a regression.
 - `1`: a new failure.
 
 With `ALLOW_TEST_WRITES=1`, the script also clicks one «add words» button for the test student. This writes only to the test student's word list.
@@ -159,7 +181,7 @@ After a rollback, run `bash 12_ops/release/verify_live.sh 2adaf13b817bdf8b8a6cba
 
 ## Known before this release (not regressions)
 
-- **SYNC-03 (Medium, pre-existing):** opening a band-2 book app on a device that holds an older copy of the course-book answers puts those older answers back on the server. The newer answers stay on the device that wrote them and return when the course-book page is opened there again. Same code in production today; not fixed in this release, so that the tested code goes out unchanged.
+- **SYNC-03:** fixed in this release (books Worker keeps the newer course-book answers); `live_behaviour.cjs` checks it as a normal check.
 - Further limits: `docs/audit/PRODUCTION_READINESS_REPORT.md`. These include Google sign-in, real e-mail delivery, speech recognition and real phones, which none of these checks cover.
 
 ## After the release: record in the reports
