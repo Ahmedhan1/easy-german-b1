@@ -91,3 +91,18 @@ The cycle built and tested product work. The audit is in the reports above.
 - **Content:** no educational content, exam answer or recording was changed.
 - **Tests:** no test was weakened or skipped. Three tests stopped filling form fields that no longer exist, and one of them gained a check that the field stays gone.
 - **Secrets:** the Cloudflare token was used only through the session proxy and appears nowhere.
+
+
+## Development cycle 3 (2026-12-12)
+
+- **Book shadowing is a complete workflow** (BS-01): record in the book → «Send to my trainer» → private upload tied
+  to the student → review queue → playback → grade and feedback → message + homework page. With a length limit and a
+  clear message for every error (BS-02). Report: SHADOWING_RECORDER_REPORT.md.
+- **Security:** a Content-Security-Policy on the books (SEC-04, SEC-07); patched self-host dependencies (SEC-03); CORS
+  with credentials limited to the books host and two routes.
+- **Operations:** the self-host fallback starts its books Worker again (OPS-01). Test setup is ~1½ min faster per run
+  with the download cache (measured). The harness no longer tests a stale reader (TST-05).
+- **Code quality:** 673 → 644 strict errors, with a plan for the D1 row types.
+- **Commercial:** FEATURE_PLAN_MATRIX.csv (new). Promise P12 «shadowing reviewed by your trainer» is now real in code.
+  W8–W10 wait for the owner. **No price, Stripe or payment setting and no marketing text was changed.**
+- **Germany:** GERMANY_RESOURCES_REPORT.md. Links checked for real (48/67 verified). No content invented or changed.

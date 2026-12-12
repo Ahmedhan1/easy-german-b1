@@ -129,3 +129,32 @@ Proof that the new tests detect the defects:
   with 0 findings only.
 * **Real Google sign-in, real payments:** not possible in the sandbox; there is no card payment at all.
 * **Production:** no test ran against it except read-only page loads; nothing is deployed.
+
+
+## Development cycle 3 (2026-12-12)
+
+**Full regression, commit `1072c7a7`: 64 passed, 0 failed (5,915 checks).** Label: **Locally tested**. The only later
+commit changes reports, not code. Evidence: `evidence/full_check_c3_1072c7a7.md`. One unsharded run on the test container,
+06:07–07:37 UTC, with the books (licence `TEST-READ-ERAA-BCDE`, bands 2 and 21 locally).
+
+- 64 = the 63 tests of cycle 2 (all kept, none weakened) + `bookshadow` (new).
+- New or extended this cycle: `bookshadow` 27/27 (shadowing flow, protection, CORS, CSP, length limit), `booksui` 72/72
+  (CSP errors would fail «no JS errors»), `lod_play` 90/90 (TST-04), `typecheck` 2/2 (strict 644).
+- Runs on the way there, each with its result (not hidden):
+  - c3b: `bookshadow` FAIL 0/1. A stale books dist served an old reader → TST-05, harness fixed.
+  - c3c: `bookshadow` 24/25. Icons from the production host violated the CSP → SEC-07.
+  - c3d: `bookshadow` 24/25 and `booksui` 71/72. A second icon link in `shell.js` → fixed.
+  - Full run: all pass.
+- **CI tested: no.** GitHub Actions is still blocked by billing (ENV-01). **Staging / production tested: no** (not
+  deployed: needs the owner's approval).
+- Self-host runtime (OPS-01, SEC-03): a manual smoke run returned the home page with 200, books `/api/check` with 401
+  when signed out, and the CSP header on book pages. **Locally tested** by hand; there is no automated test.
+
+| Area | Label |
+|---|---|
+| Shadowing recorder → trainer | Locally tested |
+| Books CSP | Locally tested (production only after deploy) |
+| Google sign-in, real flow | Not verified (plan in AUTH_AND_ONBOARDING_AUDIT.md) |
+| Germany links | 48/67 verified; 19 Not verified (bot protection / unreachable) |
+| CI pipeline | Blocked (ENV-01) |
+| Real phones (iOS/Android recording) | Not verified |

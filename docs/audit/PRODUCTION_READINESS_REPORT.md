@@ -92,3 +92,22 @@ steps are still **blocked** or **need approval**, so I do not claim production r
 ### Rollback
 As above: Cloudflare Pages *Rollback* to the previous deployment. This cycle deletes and migrates no data. Mock-exam best
 results are stored under new keys (`B1#1`…); the old code ignores them and still reads the last result (`B1`).
+
+
+## Development cycle 3 (2026-12-12)
+
+**Not production-ready to claim.** Everything below is **Locally tested** only.
+
+Before a deploy, the owner needs to:
+1. Approve the deploy of the site and the books Worker (shadowing, CSP, recorder limit).
+2. Fix GitHub Actions billing (ENV-01), so that CI can confirm the 64 tests.
+3. Approve the wording W8–W10.
+4. Decide how long student recordings are kept (privacy text).
+5. Run the Google sign-in plan after the deploy.
+
+After the deploy, check by hand:
+- the books send the CSP, with no console errors on the library, a book with videos and the course book;
+- a real phone records and sends a shadowing clip, and it appears in the trainer queue;
+- Google sign-in steps 1–5.
+
+No DNS, secret, infrastructure or repository-visibility change was made. Nothing was pushed to `dabei-deutsch`.

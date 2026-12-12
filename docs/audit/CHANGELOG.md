@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-12 — development cycle 3 (branch `claude/peaceful-hopper-z1wh4p`, not deployed)
+
+### Books
+- **BS-01** (`8dd149cb`): book shadowing reaches the trainer: «Send to my trainer» in the reader, upload tied to the
+  student, `/api/me/shadow`, review queue, playback, feedback; card «Your recordings from the books» on the homework page.
+- **BS-02** (`1072c7a7`): recorder at 64 kbit/s, stops by itself at 2½ minutes and says so; «too long» (413) message.
+
+### Security
+- **SEC-04** (`f95f806c`): Content-Security-Policy on every book page. **SEC-07** (`2a880c23`, `1072c7a7`): relative icon links.
+- **SEC-03** (`f95f806c`): self-host `undici`, `ws` and `sharp` pinned to patched versions (`npm audit`: 0).
+
+### Operations and tests
+- **OPS-01** (`f95f806c`): the self-host books Worker starts again (module rules).
+- **TST-04** (`f95f806c`): `lod_play` waits for fade-ins before axe.
+- **TST-05** (`2aa4c0bd`): an existing books dist gets fresh reader files.
+- Download cache for test data (`2aa4c0bd`): the data step goes from 89 s to 7–8 s (measured locally).
+- `bookshadow.js` (new, 27 checks). Full regression: 64/64 on `1072c7a7` (local).
+
+### Code quality
+- `Env` typedef, typed `env` and `DB` parameters (`2aa4c0bd`): strict errors 673 → 644; checkJs 0.
+
+### Reports
+- New: SHADOWING_RECORDER_REPORT, GERMANY_RESOURCES_REPORT, FEATURE_PLAN_MATRIX.csv, Germany link evidence.
+- Updated: every report listed in the brief; the Google sign-in verification plan.
+
 ## 2026-12-12 — development cycle 2 (branch `claude/peaceful-hopper-z1wh4p`, not deployed)
 
 ### Security and the public mirror

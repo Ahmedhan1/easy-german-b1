@@ -107,3 +107,29 @@ What a human still has to check: as above, plus
 1. the wordings W1–W10 (PRODUCT_COMPLETENESS_REPORT.md);
 2. a visual pass of the plan card and the 4 mock exams on a real phone
    (screenshots: [evidence/plancard_phone.png](evidence/plancard_phone.png), [evidence/mockcard_phone.png](evidence/mockcard_phone.png)).
+
+
+## Development cycle 3 (2026-12-12)
+
+| | Cycle 2 end | Cycle 3 end |
+|---|---|---|
+| Tests in the full regression | 63 | 64 (+bookshadow) |
+| Result | 63/63 (local) | 64/64 (local, `1072c7a7`) |
+| Defects in the register | 66 | 72 (6 new: BS-01, BS-02, OPS-01, TST-05, SEC-07, GER-01) |
+| Fixed | 49 | 57 (FIXED 55 + VERIFIED 2) |
+| Strict TypeScript errors | 673 | 644 |
+
+Fixed this cycle: SEC-03, SEC-04, TST-04, BS-01, BS-02, OPS-01, TST-05, SEC-07.
+Still open, and why:
+
+| Waiting for | Defects |
+|---|---|
+| Owner wording | COM-01, COM-02, COM-03 (W8–W10) |
+| Owner content approval | AU-02, EX-06 |
+| Owner check | GER-01 (Germany figures), AU-01 (manual listening check) |
+| Billing | ENV-01 |
+| Deploy approval | BOOK-01, BOOK-02, plus everything «not deployed» |
+| Third party | PERF-03 |
+| Release process | CI-05 |
+
+No defect was closed for being hard to reproduce. Every fix has a test, or a manual smoke run that is named as such.
