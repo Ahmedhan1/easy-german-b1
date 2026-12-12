@@ -33,7 +33,13 @@ Inventory, routes and roles are in [docs/qa/SYSTEM_INVENTORY.md](../qa/SYSTEM_IN
 | [SUBSCRIPTION_ENTITLEMENT_AUDIT.md](SUBSCRIPTION_ENTITLEMENT_AUDIT.md) | packages vs. access |
 | [CONTENT_GAP_REPORT.md](CONTENT_GAP_REPORT.md) | promised vs. existing content |
 | [PRODUCTION_READINESS_REPORT.md](PRODUCTION_READINESS_REPORT.md) | deploy conditions, checks, rollback |
-| [CHANGELOG.md](CHANGELOG.md) | changes of this round |
+| [CHANGELOG.md](CHANGELOG.md) | changes of each round |
+| [PRODUCT_COMPLETENESS_REPORT.md](PRODUCT_COMPLETENESS_REPORT.md) | every package benefit: exists, partial, human or owner; wordings W1–W10 |
+| [COMMERCIAL_PROMISES_MATRIX.csv](COMMERCIAL_PROMISES_MATRIX.csv) | 32 promises × where shown × what delivers them × test |
+| [DEPLOYMENT_OPTIMIZATION_REPORT.md](DEPLOYMENT_OPTIMIZATION_REPORT.md) | tiered pipeline, shards, deploy time before/after |
+| [UI_UX_IMPROVEMENT_REPORT.md](UI_UX_IMPROVEMENT_REPORT.md) | layout shifts, accessibility fixes, new screens |
+| [DESIGN_SYSTEM_REPORT.md](DESIGN_SYSTEM_REPORT.md) | tokens, components, states |
+| [UI_LIBRARY_EVALUATION.md](UI_LIBRARY_EVALUATION.md) | why no UI library was added |
 
 ## The most important findings
 
@@ -49,6 +55,31 @@ Inventory, routes and roles are in [docs/qa/SYSTEM_INVENTORY.md](../qa/SYSTEM_IN
 7. **Production runs an unmerged branch (CI-05).** `main` is 83 commits behind.
 8. **Registration asked for 9 fields (ONB-01).** Now 4; certificate details are collected later.
 9. **Package texts promise more than exists in places (SUB-01, "4 full timed mock exams").** This is the owner's decision.
+
+## Development cycle 2 (2026-12-12)
+
+The cycle built and tested product work. The audit is in the reports above.
+
+1. **The public mirror leaked the level-exam answer key and subscriber lessons on every sync (SEC-05, SEC-06).**
+   - The sync script no longer copies them, and a test guards it.
+   - Files already pushed stay in the public repository's history; the owner is making it private.
+   - The exam questions should be rotated.
+2. **«4 full timed mock exams» is now true in the product (SUB-01):** 4 numbered Goethe-format exams per level, built from existing items.
+3. **A paying student sees exactly what the plan includes (SUB-04).** The card is computed from real entitlements.
+4. **Layout shifts:** shop CLS 0.568 → 0.002 (locally); a CLS test guards it.
+5. **Accessibility test (axe, WCAG 2.1 AA)** on the student journey; 6 issue types fixed.
+6. **Type checking** of the worker (0 errors; strict ratchet).
+7. **Pipeline:**
+   - fast check (~11 s);
+   - the full regression in 4 balanced shards (estimated 85 → ~25 min);
+   - deploy only of a validated commit of the private repository;
+   - book voices decoupled.
+   Not run in CI: Actions billing.
+8. **Marketing promises that are not true for every buyer (COM-01..03):**
+   - «24/7 trainers»;
+   - «12 speaking sessions per course» for level packages that include none;
+   - an unverified «217 video lessons».
+   These texts live in the production database; wordings W8–W10 wait for the owner.
 
 ## Rules kept
 
