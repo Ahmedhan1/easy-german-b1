@@ -1,6 +1,70 @@
 # Deployment report — end-to-end audit release
 
-**Result: not deployed.** The release gates passed, but the deploy was refused by the infrastructure at the first upload step. Production was **not changed** and still runs commit `2adaf13b81` (deployed 2026-12-06).
+**Result: not deployed (state at 2026-12-12 16:56 UTC).** The release gates passed. The first deploy (15:55 UTC) was refused by the infrastructure at the first upload step (DEP-06). In the handover cycle (16:20–17:00 UTC) the release was prepared as a guarded, reproducible procedure, and its dry run passed. It could not be run from the cloud session for the same reason: no computer with a Cloudflare login was connected (`list_computer_folders` empty). Production was **not changed**. Read-only checks at 16:55 UTC show Worker `cb621eba` and both Pages projects on commit `2adaf13b81` (deployed 2026-12-06). **No production verification of this release exists yet.**
+
+## Handover cycle (2026-12-12 16:20–17:00 UTC)
+
+**Commit relationship (verified with git):**
+- `06616237` (tested product code) is an ancestor of `aa7b6f6d` (release candidate), which is an ancestor of `c6d30cd5` (reports). `c6d30cd5` was the head of `origin/claude/peaceful-hopper-z1wh4p`.
+- Between `06616237` and `c6d30cd5`, only `docs/audit` (25 files), `10_platform/tests` (1) and `12_ops/check` changed.
+- Every deploy input has the same git tree hash in all three commits:
+  - `05_digital/scale/{src,reader,pages,patch_app.py,stage_from_kv.py,wrangler.toml,_headers}`
+  - `10_platform/{public,wrangler.toml,tools/arcade_r2.sh,arcade_media}`
+- All 10,875 site files are tracked in git, so a clean worktree deploys the complete site.
+- Evidence: `evidence/release/release_kit_validation.txt`.
+
+**Release kit (`12_ops/release/`):**
+- **`deploy_release.sh <sha> [--dry-run]`** has guards:
+  - the commit must be on the pushed branch, contain `06616237`, and have deploy inputs identical to `06616237`;
+  - the build runs in a fresh clean worktree of that commit, never the operator's working tree;
+  - wrangler must be logged in;
+  - no student may have been active in the last 30 minutes and no exam handed in during the last 2 hours (read-only D1).
+
+  It records the live ids for rollback, then mirrors `.github/workflows/deploy.yml`:
+  1. build the books `dist` (read-only from the live store);
+  2. add book voices from the private bucket when stored;
+  3. deploy the **books Worker**, then check it live (on failure: automatic `wrangler rollback`, website untouched);
+  4. deploy the books Pages mirror;
+  5. upload Arcade media;
+  6. deploy the **website**;
+  7. run the full live checks (on a second failure: automatic rollback of Worker and website);
+  8. run the behaviour checks with test accounts.
+
+  The explanations upload (`build_i18n.py --upload`) is opt-in (`UPLOAD_I18N=1`) because `05_digital/scale/i18n` is unchanged since the live commit. The script refuses to skip it if that ever changes.
+- **`verify_live.sh`** runs read-only checks of deploy ids, every fixed defect by content, pages, refusals and headers.
+- **`live_behaviour.cjs`** runs the book writing and isolation checks with two test licences (books 1, 2, 11–16) and the student-app UI-15 check. It saves and restores the test licences' data.
+- **`rollback.sh`** rolls back both the Worker and the website.
+- **`RELEASE_PROCEDURE.md`** lists the prerequisites, exact commands, expected output, rollback rules and manual admin checks.
+
+**Validation in the cloud session (nothing uploaded):**
+
+| Check | Time (UTC) | Result |
+|---|---|---|
+| Guard: older commit `6352ee6a` | 16:45 | `STOP: … does not contain the tested commit 06616237…` |
+| Guard: unpushed commit with the same tree as `aa7b6f6d` | 16:45 | `STOP: … is not on origin/claude/peaceful-hopper-z1wh4p` |
+| Dry run of `aa7b6f6d` | 16:27 and 16:48–16:54 | exit 0: inputs identical to `06616237`; 0 students active and 0 exams; live ids recorded (Worker `cb621eba`, site `62e9bbb9`, mirror `9eaa4f50`); dist 4,393 files, every book app patched, no book pages or data; no book voices stored (live serves none either: `/_dabei/v/band*.json` 404); `wrangler deploy --dry-run` OK |
+| `verify_live.sh` against production (before) | 16:55 | 20 passed, 21 failed; every failure is a deploy id or fix check that the old code cannot pass. The Worker version check passes (`cb621eba` at 100 %). File: `evidence/release/verify_live_production_before.txt` |
+| `verify_live.sh` against the local release copy | earlier today | all site and books checks pass except bands 1, 11, 13 and 16 `app.js`, which the local server does not serve; all 23 staged book apps contain the fixes |
+| `live_behaviour.cjs` against the local release copy, fresh test licences | 16:42–16:43 | **exit 0**: books 63/0 (bands 1, 2, 11–16: every tab, writing, reload, server copy, second device, other student, gap grading, offline sync, shared browser incl. course-book answers and words, CNT-01); test data restored; UI-15 shows only the A1 button, and a click reports «15 words added» |
+| `live_behaviour.cjs`, reused licences | 16:41–16:42 | exit 2: one KNOWN failure, **SYNC-03** (new defect, pre-existing in production) |
+
+**New defect found: SYNC-03 (Medium, pre-existing, not fixed in this release).**
+- **What happens:** opening the band-2 book app on a device that holds an older copy of the course-book answers writes that older copy back to the server. The newer answers stay on the device that wrote them and return when the course-book page is opened there again.
+- **Cause:** the app's sync merge takes any field outside its own maps (here `kb`) whole from the newer copy.
+- **Pre-existing:** the same code is live in `band2/app.js` today.
+- **Not fixed now:** a fix would change the tested product code. It is registered for the next cycle (`DEFECT_REGISTER.csv`).
+- **Tests:** `bookwriting.js` now checks it separately, and `live_behaviour.cjs` reports it as KNOWN, not as a regression.
+
+Test-side changes in this cycle:
+- `bookwriting.js` accepts existing licences (`LIC_A`/`LIC_B`), picks a word the licence has not saved yet, and checks course-book sync before and after opening the book app.
+- No product file changed.
+
+**Still to do, on a computer with `wrangler login`:**
+- run `RELEASE_PROCEDURE.md`;
+- run the behaviour checks with real test licences;
+- do the manual admin checks (Turnstile).
+
+**Never verified on production for this release:** every fixed defect, student isolation, book writing, annotations, saved words, offline sync, activation notices, word buttons, books 11–16, plus Google sign-in, e-mail, speech recognition and real phones.
 
 ## Release candidate
 
@@ -25,7 +89,7 @@
 | Database | additive only. `exam_attempts`, `arcade_best`, `life_state`/`life_log` and `arcade_runs.srv` are created by the code on first use. No migration has to run first, and no row is changed | `DATABASE_INTEGRITY_REPORT.md` |
 | No students taking exams | checked read-only right before the deploy (2026-12-12 15:51 UTC): last student seen 2026-12-11 23:08, 0 in the last 30 minutes, 0 exams in the last 2 hours | production D1, SELECT only |
 
-## What happened
+## First deploy attempt (2026-12-12 15:55 UTC)
 
 The deploy followed `.github/workflows/deploy.yml` step by step from a clean worktree of the release commit, because GitHub Actions cannot start jobs (ENV-01).
 
@@ -38,52 +102,26 @@ The deploy followed `.github/workflows/deploy.yml` step by step from a clean wor
 
 Not attempted, so as not to change anything without approval: storing the Cloudflare token differently, changing the environment's network settings, making a repository public, or buying Actions minutes.
 
-## How the owner can release this commit
+## How to release this commit
 
-Either of these deploys exactly the tested code. Both use existing infrastructure; neither changes DNS, secrets, prices or Stripe.
-
-**A. From a computer with `wrangler login` (about 10 minutes).** Run from the repository root at commit `aa7b6f6d`:
+Follow `12_ops/release/RELEASE_PROCEDURE.md` on a computer with `npx wrangler@4 login`:
 
 ```bash
-git fetch origin claude/peaceful-hopper-z1wh4p && git checkout aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7
-(cd 05_digital/scale && python3 stage_from_kv.py)
-(cd 05_digital/scale && npx wrangler@4 deploy)
-(cd 05_digital/scale/pages && cp _worker.js _routes.json ../dist/ && npx wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-hash aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7)
-(cd 10_platform && bash tools/arcade_r2.sh --remote)
-(cd 10_platform && npx wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-hash aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7)
-rm -rf 05_digital/scale/dist
+bash 12_ops/release/deploy_release.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 --dry-run
+bash 12_ops/release/deploy_release.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7      # with LIC_A/LIC_B exported: includes the behaviour checks
 ```
 
-**B. Through GitHub Actions** once ENV-01 is solved: the workflow «Deploy validated commit» with `sha = aa7b6f6d…`. The workflow also requires a `full-check` commit status, which only CI can set.
+The earlier hand-typed command list was replaced, because it built from the operator's checkout. Through GitHub Actions («Deploy validated commit»), the release is possible once ENV-01 is solved; that workflow also needs a `full-check` status that only CI can set. A computer connected to a cloud session would also let Claude run the procedure there.
 
-Or connect a computer to a session, and Claude can run route A there.
+## After a deploy: live verification
 
-## After a deploy: live verification (prepared, not run)
+- **Read-only (no login):** `12_ops/release/verify_live.sh`. It checks the deployed Worker version and both Pages commits, every fixed defect by the content production serves (SEC-04, DEP-05, SYNC-01/02, BOOK-03, CNT-01 on bands 1, 2, 11, 13, 16, UI-15, PERF-04, A11Y-09/10), the pages, the refusals for visitors, and the security headers. Expected after the release: `41 passed, 0 failed`.
+- **Behaviour (test accounts only):** `12_ops/release/live_behaviour.cjs`.
+- **Admin (manual, Turnstile):** checklist in `RELEASE_PROCEDURE.md`.
 
-These read-only checks need no login and write nothing. Each fixed defect is checked by its content, not by the deploy message. Run against today's production (`2adaf13b81`), all fix checks fail as expected, so the checks can tell the two versions apart.
+## Rollback (prepared, not needed so far)
 
-| Check | Expected after the release |
-|---|---|
-| Pages API: production deployment commit of `dabeideutsch` and `easydeutsch` | `aa7b6f6d…`, status success |
-| `/`, `/app/`, `/admin/`, `/account/`, `/shop/`, `/contact`, `robots.txt`, `sitemap.xml` | 200 |
-| `/api/me`, `/api/admin/students`, books `/api/progress`, `/api/words` as a visitor | 401/403 |
-| `books…/band2/app.js?v=<patch_app hash>` and band 13 | contains `S._who` (SYNC-01) and `before_watch \|\| []` (BOOK-03) |
-| `books…/_dabei/kursbuch.js`, `reader.js` | contain the owner tag `":who"` (SYNC-01) |
-| books HTML | `Content-Security-Policy` header (SEC-04) |
-| `/app/learn.js` | contains `starterNone` (UI-15) |
-| `/admin/` | contains the PERF-04 field naming |
-| Security headers on the site | HSTS, nosniff, CSP |
-
-Then signed in with a test licence (not a customer's): write a note in a book, reload, sign out, sign in with a second test licence on the same browser and check that nothing is shown (SYNC-01).
-
-## Rollback (prepared, not needed)
-
-```bash
-# Pages: back to the deployments recorded before the release
-POST /client/v4/accounts/<account>/pages/projects/dabeideutsch/deployments/62e9bbb9-dffe-4d66-ac52-4876b866b6d1/rollback
-POST /client/v4/accounts/<account>/pages/projects/easydeutsch/deployments/9eaa4f50-ee4a-489d-ab17-5b210b7d6eeb/rollback
-# Worker
-npx wrangler@4 rollback cb621eba-f771-483e-a0b6-d0e814b8ce22 --name easygerman-a1
-```
-
-The database needs no rollback: the new tables are additive, and the old code ignores them.
+- **Command:** `bash 12_ops/release/rollback.sh`. Worker: `wrangler rollback` to the recorded version, default `cb621eba-f771-483e-a0b6-d0e814b8ce22`. Website: redeploys commit `2adaf13b81` from a clean worktree.
+- **Dashboard alternative:** Workers & Pages → `dabeideutsch` → Deployments → `62e9bbb9` → Rollback (mirror `easydeutsch` → `9eaa4f50`).
+- **When:** `deploy_release.sh` rolls back automatically when the live checks fail. Roll back by hand for any data-isolation failure or failed fix check in the behaviour run (rules in `RELEASE_PROCEDURE.md`).
+- **Database:** needs no rollback. The new tables are additive, and the old code ignores them.

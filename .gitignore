@@ -17,3 +17,8 @@ out/
 
 # type-check tools (installed by tests/typecheck.mjs)
 10_platform/tools/typecheck/node_modules/
+
+# release kit: local run logs and the recorded rollback ids of a deploy (machine-specific)
+12_ops/release/deploy_*.log
+12_ops/release/rollback_ids.env
+/.wrangler/

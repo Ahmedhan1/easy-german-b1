@@ -1,5 +1,20 @@
 # Production readiness report
 
+## Deployment handover, 2026-12-12 16:20–17:00 UTC
+
+**Verdict (unchanged in substance).** Release `aa7b6f6d` passed the release gates. It now has a guarded, reproducible release procedure (`12_ops/release/RELEASE_PROCEDURE.md`), and the procedure's dry run passed at 16:27 and at 16:48–16:54 UTC. The release is **not deployed**: this cloud session cannot upload to Cloudflare (DEP-06), no computer with a Cloudflare login was connected, and CI cannot run (ENV-01).
+
+At 16:55 UTC production still runs Worker `cb621eba` and Pages commit `2adaf13b81` on both projects (`evidence/release/verify_live_production_before.txt`). **Nothing of this release is production-verified.** The release is not live until `verify_live.sh` and `live_behaviour.cjs` pass on production.
+
+| Item | State |
+|---|---|
+| Deploys exactly the tested code | Yes, by guard. `aa7b6f6d` descends from `06616237`, and all deploy inputs have the same tree hash. The script builds from a clean worktree of the commit and refuses other commits (refusals shown at 16:45 UTC) |
+| Order | Books Worker first, checked live (automatic Worker rollback on failure), then the books mirror, Arcade media and the website. Stops at the first failure |
+| Live checks prepared | `verify_live.sh`: 41 read-only checks, all 41 expected to pass after the release; 20/21 today on the old code. `live_behaviour.cjs`: test accounts only; 63/0 plus UI-15 on the local release copy at 16:42 UTC; restores the test data |
+| Rollback | `rollback.sh` with recorded ids (Worker `cb621eba`, site `62e9bbb9` = `2adaf13b81`, mirror `9eaa4f50`). Automatic after failed live checks; dashboard one-click alternative |
+| New finding | **SYNC-03** (Medium, pre-existing in production): opening a band-2 book app on a device holding older course-book answers puts the older answers back on the server; the newer ones stay on the writing device. Not a regression; deliberately not fixed in this release |
+| Still unverified on production | every fixed defect below, student isolation, book writing and annotations, saved words, offline sync, admin activation notice (manual, Turnstile), word buttons, books 11–16; plus the rows of «Not verified anywhere» |
+
 ## End-to-end audit, 2026-12-12
 
 **Verdict.** Commit `aa7b6f6d` passed every release gate, and it is ready to deploy once a working deploy path exists. It is **not deployed**: the deploy from this session was refused at the asset upload (DEP-06), and CI cannot run (ENV-01). Nothing in this report is production-verified. The fixes are verified locally only.
@@ -33,7 +48,7 @@ These also stay undeployed: everything from the earlier cycles on this branch (`
 | Book voices (BOOK-01/02) | The voices job needs CI; no voices stored in R2 |
 | Speech recognition | No STT service in this environment |
 | Real phones and tablets | Emulated viewports only |
-| Production behaviour of this release | Not deployed (DEP-06, ENV-01) |
+| Production behaviour of this release | Not deployed (DEP-06, ENV-01); checks prepared in `12_ops/release/` |
 | Marketing promises COM-01..03, VID-01 | Owner wording; not changed, by instruction |
 | CNT-02/03, SEC-08 | Owner decisions |
 

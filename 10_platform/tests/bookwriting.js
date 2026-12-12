@@ -14,15 +14,20 @@ const BK = (process.env.BOOKS_BASE || 'http://127.0.0.1:8797').replace(/\/$/, ''
 const ONLY = (process.env.BANDS || '').split(',').filter(Boolean).map(Number);
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); return c; };
 const ts = String(Date.now()).slice(-6), now = new Date().toISOString();
-const KA = `BWAA-${ts.slice(0, 4)}-${ts.slice(2, 6)}-STDA`, KB = `BWBB-${ts.slice(0, 4)}-${ts.slice(2, 6)}-STDB`;
+// LIC_A / LIC_B: two existing standalone test licences (production check, see 12_ops/release/live_behaviour.cjs);
+// without them two local test licences are created in the local data
+const LIVE = !!(process.env.LIC_A && process.env.LIC_B);
+const KA = process.env.LIC_A || `BWAA-${ts.slice(0, 4)}-${ts.slice(2, 6)}-STDA`, KB = process.env.LIC_B || `BWBB-${ts.slice(0, 4)}-${ts.slice(2, 6)}-STDB`;
 const NS = '17a4d70090de4f6ebdebd0bcf622b5d2', ST = path.join(ROOT, '.wrangler', 'state');
 const lic = (key, name) => ({ key: 'lic:' + key, value: JSON.stringify({ key, name, email: '', note: 'local test (bookwriting)', books: Array.from({ length: 40 }, (_, i) => i + 1), maxDevices: 10, expires: null, active: true, created: now, devices: [] }) });
+if (!LIVE) {
 const lf = path.join(os.tmpdir(), 'bookwriting_lic.json'); fs.writeFileSync(lf, JSON.stringify([lic(KA, 'Writer A'), lic(KB, 'Writer B')]));
 execSync(`npx wrangler@4 kv bulk put "${lf}" --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' });
 { // earlier runs from this address may have used up the failed-attempt budget (local data only)
   const W = `npx wrangler@4 kv key %s --namespace-id ${NS} --local --persist-to "${ST}"`;
   const rl = JSON.parse(execSync(W.replace('%s', 'list --prefix rl:'), { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString() || '[]');
   if (rl.length) { const d = path.join(os.tmpdir(), 'bookwriting_rl.json'); fs.writeFileSync(d, JSON.stringify(rl.map((x) => x.name))); execSync(`npx wrangler@4 kv bulk delete "${d}" --force --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' }); }
+}
 }
 const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNECTED|Failed to fetch|youtube|ytimg|net::/i;
 
@@ -119,11 +124,18 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
       await kbOpen(A.p); const ids = await A.p.evaluate(async () => (await (await fetch('/band2/kursbuch.json')).json()).units.map((u) => u.id));
       for (const id of ids) { await kbOpen(A.p, id); if (await A.p.$('.kb-ex .kb-notes textarea')) { kbUnit = id; break; } }
       await A.p.$eval('.kb-ex .kb-notes', (d) => { d.open = true; }); await A.p.fill('.kb-ex .kb-notes textarea', kbTxt); await A.p.waitForTimeout(3500);
+      const kOk0 = JSON.stringify((await server(A.p, 2)).data || {}).includes(kbTxt);
       await open(A.p, 2, '#k1/words'); await A.p.waitForSelector('.dabei-save', { timeout: 10000 });
-      wordId = await A.p.evaluate(() => { const b = document.querySelector('.dabei-save'); b.click(); return Object.keys(JSON.parse(localStorage.getItem('dabei-words') || '{}')).find((k) => !k.includes('who')) || null; });
+      // a word this licence has not saved yet (an existing test licence may already hold some words)
+      wordId = await A.p.evaluate(() => { const get = () => JSON.parse(localStorage.getItem('dabei-words') || '{}'), was = get(), on = (o, k) => o[k] && typeof o[k] === 'object' && !o[k].x;
+        const b = [...document.querySelectorAll('.dabei-save')].find((x) => x.getAttribute('aria-pressed') !== 'true'); if (!b) return null; b.click();
+        const now = get(); return Object.keys(now).find((k) => !k.includes('who') && on(now, k) && !on(was, k)) || null; });
       await A.p.waitForTimeout(2500);
       const sw = await A.p.evaluate(() => fetch('/api/words', { cache: 'no-store' }).then((r) => r.json()));
-      ok('band 2: course-book answer and a saved word reach the server (student A)', !!wordId && !!(sw.data && sw.data.w && sw.data.w[wordId]) && JSON.stringify((await server(A.p, 2)).data || {}).includes(kbTxt), String(wordId));
+      const wOk = !!wordId && !!(sw.data && sw.data.w && sw.data.w[wordId]), kOk = JSON.stringify((await server(A.p, 2)).data || {}).includes(kbTxt);
+      ok('band 2: course-book answer and a saved word reach the server (student A)', wOk && kOk0, `word ${wordId} on server ${wOk}, course-book answer on server ${kOk0}`);
+      // SYNC-03: the book app of band 2, opened afterwards on a device that holds an older copy of the answers, must not put the older copy back
+      ok('band 2: opening the book app keeps the newer course-book answer on the server (SYNC-03)', kOk, `course-book answer still on server after opening the book app: ${kOk}`);
     }
     await A.p.goto(BK + '/logout'); await login(A.p, KB); await open(A.p, 1, '#k1/speak'); await A.p.waitForTimeout(1500);
     const shown = await val(A.p, '#notes'), jb = await server(A.p, 1);

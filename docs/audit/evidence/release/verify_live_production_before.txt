@@ -1,0 +1,47 @@
+# verify_live.sh against production BEFORE the release (read-only), expected: deploy-id and fix checks FAIL on the old code
+$ bash 12_ops/release/verify_live.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 --worker-version cb621eba-f771-483e-a0b6-d0e814b8ce22
+# live checks 2026-12-12T16:55:54Z for aa7b6f6dbc5e
+books Worker live: cb621eba-f771-483e-a0b6-d0e814b8ce22@100 2026-12-06T16:05:05
+PASS books Worker: version cb621eba-f771-483e-a0b6-d0e814b8ce22 is live at 100 % — cb621eba-f771-483e-a0b6-d0e814b8ce22@100 2026-12-06T16:05:05
+FAIL Pages easydeutsch: production deployment is commit aa7b6f6 — 2adaf13 9eaa4f50-ee4a-489d-ab17-5b210b7d6eeb
+FAIL Pages dabeideutsch: production deployment is commit aa7b6f6 — 2adaf13 62e9bbb9-dffe-4d66-ac52-4876b866b6d1
+PASS books home answers — 200
+FAIL SEC-04: books HTML carries a Content-Security-Policy
+PASS books /api/progress refuses a visitor
+PASS books /api/words refuses a visitor
+PASS DEP-05: the release knows its book-app version — 14887a47f3
+FAIL SYNC-01: band 2 app.js parks another student's copy (owner tag)
+FAIL BOOK-03: band 2 app.js has the Start-tab fix
+FAIL SYNC-02: band 2 app.js pushes when the connection returns
+FAIL SYNC-01: band 11 app.js parks another student's copy (owner tag)
+FAIL BOOK-03: band 11 app.js has the Start-tab fix
+FAIL SYNC-02: band 11 app.js pushes when the connection returns
+FAIL SYNC-01: band 13 app.js parks another student's copy (owner tag)
+FAIL BOOK-03: band 13 app.js has the Start-tab fix
+FAIL SYNC-02: band 13 app.js pushes when the connection returns
+FAIL SYNC-01: band 16 app.js parks another student's copy (owner tag)
+FAIL BOOK-03: band 16 app.js has the Start-tab fix
+FAIL SYNC-02: band 16 app.js pushes when the connection returns
+FAIL CNT-01: band 1 app.js grades a numbered order
+FAIL SYNC-01: kursbuch.js keeps course-book answers / words per student
+FAIL SYNC-01: reader.js keeps course-book answers / words per student
+PASS site / answers — 200
+PASS site /app/ answers — 200
+PASS site /admin/ answers — 200
+PASS site /account/ answers — 200
+PASS site /shop/ answers — 200
+PASS site /test/ answers — 200
+PASS site /contact answers — 200
+PASS site /robots.txt answers — 200
+PASS site /sitemap.xml answers — 200
+PASS site /api/me refuses a visitor
+PASS site /api/admin/students refuses a visitor
+PASS site /api/admin/settings refuses a visitor
+FAIL UI-15: learn.js offers «add words» only for loadable lists and reports the result
+FAIL PERF-04: admin names only newly added fields
+FAIL A11Y-09/10: admin names its fields
+PASS site header strict-transport-security
+PASS site header x-content-type-options
+PASS site header content-security-policy
+
+20 passed, 21 failed

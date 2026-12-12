@@ -1,0 +1,81 @@
+# Release kit validation, 2026-12-12 (UTC). Cloud session; nothing was uploaded to production.
+
+## Commit relationship
+06616237679c5e3461c67af22ce475d969c027c1 2026-12-12T13:53:31+00:00 Admin no longer freezes on long lists (PERF-04: field naming only for new fields, no page-wide scan); «add words» buttons only for open word lists and always say what happened (UI-15); test setup refreshes the patched book apps (TST-07); session check signs in again after the logout routes; uifixes regression test; diagnostics in qa_regress/bookwriting failures; defect register
+aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 2026-12-12T15:51:19+00:00 Release regression evidence (68 tests on 06616237, apisweep rerun), controls, book-by-book and feature matrices from the release run, defect statuses; feature matrix reads part-run test names
+c6d30cd5e2bee771b65f157161a9f99710c27156 2026-12-12T15:58:50+00:00 Reports: deployment attempt (gates passed, deploy refused at the asset upload: DEP-06, production unchanged), test execution, performance (production today, PERF-04), readiness, master QA and platform audit, changelog, book writing; inventory regenerated; defect register
+06616237 ancestor of aa7b6f6d: yes
+aa7b6f6d ancestor of c6d30cd5: yes
+origin/claude/peaceful-hopper-z1wh4p = c6d30cd5e2bee771b65f157161a9f99710c27156
+
+Files changed 06616237..c6d30cd5 (top-level folders):
+      1 10_platform/tests
+      1 12_ops/check
+     25 docs/audit
+
+Deploy input trees (git tree hash) at 06616237 / aa7b6f6d / c6d30cd5:
+05_digital/scale/src 67dc8b5c77a9 67dc8b5c77a9 67dc8b5c77a9 identical
+05_digital/scale/reader e19ad92d42dd e19ad92d42dd e19ad92d42dd identical
+05_digital/scale/pages 82a7124ca5b4 82a7124ca5b4 82a7124ca5b4 identical
+05_digital/scale/patch_app.py a1ed2f4a5ed7 a1ed2f4a5ed7 a1ed2f4a5ed7 identical
+05_digital/scale/stage_from_kv.py 4ae6eaeeb0b2 4ae6eaeeb0b2 4ae6eaeeb0b2 identical
+05_digital/scale/wrangler.toml 44f9c4eb248d 44f9c4eb248d 44f9c4eb248d identical
+05_digital/scale/_headers 51dd66b67aaa 51dd66b67aaa 51dd66b67aaa identical
+10_platform/public 17322fa0b0b9 17322fa0b0b9 17322fa0b0b9 identical
+10_platform/wrangler.toml 9698c1128bd1 9698c1128bd1 9698c1128bd1 identical
+10_platform/tools/arcade_r2.sh 3b6bfff26282 3b6bfff26282 3b6bfff26282 identical
+10_platform/arcade_media 135e924e838b 135e924e838b 135e924e838b identical
+
+## Guards (deploy_release.sh --dry-run), 16:45 UTC
+$ deploy_release.sh 6352ee6a --dry-run
+[16:45:40] STOP: 6352ee6a… does not contain the tested commit 06616237…
+$ deploy_release.sh <unpushed commit with the tree of aa7b6f6d> --dry-run
+[16:45:42] STOP: 08fbb81f… is not on origin/claude/peaceful-hopper-z1wh4p
+
+## Dry run of the release candidate, 16:48–16:54 UTC (exit 0; final script except the single-try book-voice lookup)
+$ deploy_release.sh aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 --dry-run
+[16:48:49] release aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 (dry run: 1); log 12_ops/release/deploy_20261212T164849Z.log
+[16:48:51] deploy inputs of aa7b6f6dbc5e32ecd5adc18e4595d6b6d760d2a7 are identical to the tested commit 06616237
+[16:48:57] students active in the last 30 min / exams in the last 2 h: 0 0
+[16:49:04] live before: Worker cb621eba-f771-483e-a0b6-d0e814b8ce22, site 62e9bbb9-dffe-4d66-ac52-4876b866b6d1, easydeutsch 9eaa4f50-ee4a-489d-ab17-5b210b7d6eeb
+[16:49:07] explanations/Grammar Compass/videos: 0 source files changed since the live commit (upload: 0)
+[16:49:07] 1/7 books: build dist from the live book store (read-only) with this commit's patches
+files 4351 bands [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27]
+[16:54:25] book voices: none stored in the bucket (books use the platform voice, as live today)
+[16:54:25] dist: 4393 files, every book app patched, no book pages or data
+env.MAIN_URL ("https://dabeideutsch.com")                  Environment Variable      
+--dry-run: exiting now.
+[16:54:30] dry run complete: nothing uploaded
+
+Book voices: dabei-uploads/build/book-voice/index.json does not exist (R2 read 16:48 UTC: "The specified key does not exist"); live https://books.dabeideutsch.com/_dabei/v/band{1,2,11,21}.json answer 404, so production serves no book voices today and the release adds none.
+Explanations/Grammar Compass/videos: 05_digital/scale/i18n unchanged between the live commit 2adaf13 and aa7b6f6d (0 files), so the upload is not needed.
+Site files: all 10,875 files of 10_platform/public are tracked in git (none ignored), so the clean worktree deploys the complete site.
+
+## live_behaviour.cjs against the local release copy (books :8797, site :8788; local test licences and student)
+### fresh test licences, 16:42–16:43 UTC — exit 0
+[2026-12-12T16:42:44Z] live behaviour check: books http://127.0.0.1:8797, site http://127.0.0.1:8788, bands 1 2 11 12 13 14 15 16
+[2026-12-12T16:42:44Z] book data of both test licences saved ($OUT/book_data_before.json)
+  books: books installed here: 1 2 11 12 13 14 15 16
+  books: 63 passed, 0 failed
+PASS books behaviour (bookwriting.js against the live books), apart from known pre-existing defects — 63 passed, 0 failed
+PASS test licences: book data put back as it was before the check
+PASS test student signs in to the website — status 200
+PASS student app: «add words» buttons only for levels this student can load (UI-15) — {"A1":4}
+PASS student app: a click on «add words» says what happened — "＋ اتضافت 15 كلمة لمراجعتك"
+PASS student app: no JavaScript errors on the words page
+[2026-12-12T16:43:59Z] 6 passed, 0 failed
+(book test lines: 63 PASS, 0 FAIL)
+
+### reused test licences (band 2 already held course-book answers), 16:41–16:42 UTC — exit 2
+[2026-12-12T16:41:15Z] live behaviour check: books http://127.0.0.1:8797, site http://127.0.0.1:8788, bands 1 2 11 12 13 14 15 16
+[2026-12-12T16:41:16Z] book data of both test licences saved ($OUT/book_data_before.json)
+  books: books installed here: 1 2 11 12 13 14 15 16
+  books: FAIL band 2: opening the book app keeps the newer course-book answer on the server (SYNC-03) — course-book answer still on server after opening the book app: false
+  books: 62 passed, 1 failed
+PASS books behaviour (bookwriting.js against the live books), apart from known pre-existing defects — 62 passed, 1 failed (1 of them known pre-existing: SYNC-03)
+PASS test licences: book data put back as it was before the check
+PASS test student signs in to the website — status 200
+PASS student app: «add words» buttons only for levels this student can load (UI-15) — {} (no buttons; page says: كلماتيالقسم ده بيتفتح بعد الاشتراكالكلمات اللي حفظتها من القراءة والفيديوهات – ب)
+PASS student app: no JavaScript errors on the words page
+KNOWN band 2: opening the book app keeps the newer course-book answer on the server (SYNC-03) — course-book answer still on server after opening the book app: false — pre-existing defect, not a regression of this release
+[2026-12-12T16:42:29Z] 5 passed, 0 failed, 1 known pre-existing

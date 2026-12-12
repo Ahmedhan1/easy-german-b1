@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-12 (later) — deployment handover (no product code changed)
+
+**Still not deployed**: production is `2adaf13b81` / Worker `cb621eba` (checked read-only 16:55 UTC).
+- Release kit `12_ops/release/`:
+  - `deploy_release.sh`: guarded deploy of exactly the tested code; books Worker first; automatic rollback when the live checks fail;
+  - `verify_live.sh`: read-only live checks;
+  - `live_behaviour.cjs`: test-account behaviour checks that restore the test data;
+  - `rollback.sh`;
+  - `RELEASE_PROCEDURE.md`.
+- Dry run passed (16:48–16:54 UTC).
+- `tests/bookwriting.js`: runs with existing test licences (`LIC_A`/`LIC_B`), picks an unsaved word, and checks course-book sync before and after opening the book app.
+- New defect **SYNC-03** (Medium, pre-existing): opening the band-2 book app can put older course-book answers back on the server. Registered; not fixed in this release.
+
 ## 2026-12-12 — end-to-end audit and QA (branch `claude/peaceful-hopper-z1wh4p`)
 
 **Not deployed**: the deploy of `aa7b6f6d` was refused at the asset upload (DEP-06); production is still `2adaf13b81`. See `DEPLOYMENT_REPORT.md`.

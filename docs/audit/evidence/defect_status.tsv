@@ -18,3 +18,4 @@ SYNC-01	Retested locally	release regression: bookwriting 152/0 incl. shared brow
 TST-07	Retested locally	release regression: bookwriting 152/0 with the refreshed band 2 app
 DEP-05	Retested locally	release regression: books_unit 39/0
 DEP-06	Blocked	Deploy refused at the asset upload (401 through the session proxy); production unchanged
+SYNC-03	Reproduced	Local 2026-12-12 16:40 UTC: opening /band2/ puts older course-book answers back on the server; pre-existing in production
