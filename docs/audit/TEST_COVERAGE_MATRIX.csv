@@ -31,3 +31,8 @@ Security,Public mirror never receives paid lessons or the exam key (SEC-05/06),p
 Code quality,Type check of the site Worker (checkJs 0 errors; strict ratchet 673) (CQ-01),typecheck (new),static analysis,—,—,yes + fast check,strict mode not reached
 Pipeline,Fast check on push: syntax / stamps / unit tests (DEP-03),12_ops/check/fast_check.sh,script,—,—,separate tier,not CI verified (Actions blocked)
 Books,Versioned reader scripts + course audio revalidation (DEP-02/KB-02),"books_unit (extended), kursbuch (extended)",unit + browser,student,desktop,yes,production cache only after deploy
+Books,Shadowing → trainer: record / send / retry / trainer queue / playback / feedback (BS-01),bookshadow (new),browser e2e + API,"student, trainer, admin",phone viewport; en,yes (new),real iPhone/Android not checked; not CI verified
+Books,Shadowing protection: subscription gate / owner check / duplicate / sign-in / CORS only books host (BS-01),bookshadow (new),API,"student, other student, anonymous",—,yes (new),—
+Books,Recording length limit and «too long» message (BS-02),bookshadow (new),browser,student,phone viewport,yes (new),real 2½-minute recording (shortened limit in the test)
+Security,Books Content-Security-Policy and no violations (SEC-04/SEC-07),"bookshadow, booksui",browser + header,student,phone + tablet,yes (new),production host only after deploy
+Code quality,Strict-mode ratchet 644 (was 673),typecheck,static,—,—,yes,—

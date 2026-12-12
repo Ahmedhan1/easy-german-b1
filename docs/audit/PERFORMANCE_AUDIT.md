@@ -60,3 +60,12 @@ The student app now shows a skeleton (`aria-busy`) instead of an empty page whil
 Open:
 * Cover images (~4 MB of JPEG on `/shop/`): WebP 300 px covers need a books deploy.
 * Long cache with `immutable` for versioned assets: needs a zone setting change (owner).
+
+
+## Development cycle 3 (2026-12-12)
+
+- Book recorder: speech is recorded at 64 kbit/s, so a 2½-minute recording is about 1.2 MB instead of ~2.4 MB at the
+  browser default. Uploads on mobile data are faster. A recording now has a maximum length (BS-02).
+- Books CSP (SEC-04): one header, no extra requests.
+- PERF-03 (Turnstile 1.8 MB, late Google button) is unchanged: both are third-party. Local CLS stays below 0.1.
+- Test setup: 89 s → 7–8 s for the data step with the download cache (DEPLOYMENT_OPTIMIZATION_REPORT.md).

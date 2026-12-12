@@ -60,3 +60,26 @@ Regression: `onboarding` 29, `subscribe` 18, `flow97c` 50 (Local verified).
 
 Still open from the first round: Turnstile size (third-party), the Google button inserted late (CLS 0.029 locally,
 below the 0.1 limit).
+
+## Development cycle 3 (2026-12-12): Google Sign-In verification plan
+
+**Status: Not verified.** No real Google sign-in has completed in any environment we control. The server path is
+**Locally tested** with `GOOGLE_MOCK` (`examattempt.js`, `onboarding.js`). Read-only check on production
+(2026-12-12): `/api/config` publishes a Google client ID (`google` is set; the client ID is public by design). That proves the
+button is configured, **not** that sign-in works.
+
+Steps for the owner (or a tester with a real Google account), on a phone and on a desktop browser, after the next deploy:
+
+| # | Step | Expected | Evidence to keep |
+|---|---|---|---|
+| 1 | Google Cloud console → OAuth client of the client ID above → «Authorised JavaScript origins» | `https://dabeideutsch.com` (and `https://www.dabeideutsch.com` if used); consent screen **published** (not «Testing», which only lets listed test users in) | screenshot of the origins list, no secrets |
+| 2 | Private window → `/account/` → «Continue with Google» with a **new** Google account | account created; short step asks only first name, last name, phone (ONB-02); lands in `/app/` | DB row in `users` with `google_sub` set (admin → students) |
+| 3 | Sign out, sign in again with the same Google account | same account (no duplicate); session cookie `dds` | admin: one student only |
+| 4 | Register with e-mail + password (do **not** verify), then «Continue with Google» with the same address | the password is removed and old sessions end (SEC-01 rule) | `users.pw_changed` set |
+| 5 | Try with a trainer/admin e-mail | refused (403), no student session | screenshot of the message |
+| 6 | One Tap on Chrome (signed in to Google) | the One Tap prompt appears; signing in works; dismiss → no prompt again for a while | screenshot |
+| 7 | Safari / iPhone (ITP) | the button popup works (`itp_support`) | screenshot |
+| 8 | Arabic UI (`?lang=ar`) | button and the short step are RTL and translated | screenshot |
+
+When steps 1–5 pass, set AUTH status to «Production tested» with the date. Nothing in this plan needs a secret: the
+client **secret** is not used (ID-token flow); `GOOGLE_CLIENT_ID` is a public value. Do not paste tokens into tickets.

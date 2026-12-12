@@ -107,3 +107,33 @@ cannot run in 3–4 min without removing tests: its floor is the longest single 
 * After the first `Book voices` run, deploy the books once to get natural voices live. Today they are not live.
 * Measure the new pipeline on GitHub once Actions runs again, and update `durations.tsv` with the per-test times
   from the shard reports.
+
+
+## Development cycle 3 (2026-12-12)
+
+**Measured locally** (same machine, same commit, `full_check.sh`; times from the run logs):
+
+| Step per run / shard | Before | With the download cache | Run logs |
+|---|---|---|---|
+| Test data from the live books (read-only KV downloads + i18n build) | 89 s (c3b, cache off) · 93 s (c3c, cache filling) | **7–8 s** (c3d, c3full: cache warm) | `c3b`, `c3c`, `c3d`, `c3full` |
+| Setup until the first test (schema, data, local puts, servers) | ~2 min 15 s | **51–55 s** | same |
+
+How it works:
+- `seed_test_data.py` keeps the KV downloads in a private folder **outside** the repository (default `~/.cache/dabei-kv`,
+  mode 700) for 20 h (`DABEI_KV_CACHE_HOURS`). The script refuses a folder inside the repository.
+- The cache holds only read-only test data from the books KV. No tokens.
+- To switch it off: `DABEI_KV_CACHE=`.
+
+What this means for CI (**not measured**, because GitHub Actions is still blocked by billing, ENV-01):
+- Each of the 4 regression shards spends ~90 s on this step.
+- With `actions/cache` on `~/.cache/dabei-kv` (keyed by the date), ~80 s per shard should go. That is an expectation, not a
+  measurement.
+- The workflow was **not** changed: it would be an unmeasured claim, and the cache contents (subscriber book data)
+  must not end up in a cache that a public fork could read. The authoritative repository is private, so that is
+  fine there, but it should be checked when CI runs again.
+
+Other fix: `full_check.sh` refreshes the reader files in an existing books dist. A stale `reader.js` from an interrupted
+run made book tests test old code (TST-05).
+
+The 3–5 minute target for the fast gate holds: `fast_check.sh` takes 6–7 s locally. The full regression is still
+sharded ×4 (see above). No minutes were bought and no billing setting was changed.

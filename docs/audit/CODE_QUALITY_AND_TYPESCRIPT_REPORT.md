@@ -69,3 +69,31 @@ Next steps:
 1. Add JSDoc types to the D1 row shapes.
 2. Lower the strict baseline file by file.
 3. Extend `include` to `app/learn.js` and `app/app.js`.
+
+
+## Development cycle 3 (2026-12-12)
+
+**Result:** the strict-mode errors went from **673 to 644** (−29), and checkJs still has **0** errors. The ratchet
+(`tools/typecheck/strict_baseline.txt`) is lowered to 644, so the number cannot go back up (`tests/typecheck.mjs`, Locally tested).
+
+What was done:
+- One JSDoc typedef `Env` lists every binding and setting the worker reads (D1 `DB`, R2 `UPLOADS`, KV `LIC`, `ASSETS`, the
+  optional mail, Google, Turnstile and AI settings). AI provider keys are read by name (`GROQ_API_KEY_2` …), so the typedef
+  also has an index signature `[name: string]: unknown`. That is not `any`: a value read this way must be checked
+  (the code already does `String(env[n] || "")`).
+- 36 functions got `@param {Env} env` / `@param {D1Database} DB`. Annotations were kept **only where they add no new
+  check failure**, done with a script that drops an annotation when an error appears in its function.
+
+What we learned (why not more):
+- Typing `env` everywhere adds **107** checkJs errors. Almost all of them are D1 rows: once `env.DB` is typed, `.first()`
+  and `.all()` return `Record<string, unknown>`, and the code reads `row.levels`, `row.id`, … without a row type.
+  That is real untyped business data, not noise.
+- The right fix is a typedef per table (`User`, `Enrollment`, `Assignment`, `Submission`, …) and
+  `.first<Enrollment>()` in each query, about 100 queries. That is a careful refactor of the business logic, not a quick
+  win. It is planned, not started (brief: no risky rewrite).
+
+Next steps, in order:
+1. Row typedefs for `users`, `enrollments`, `assignments`, `submissions` (the subscription and homework logic), then
+   annotate `enrollment()` and `assignmentsFor()`. Estimate: 1 day, −80 to −120 strict errors.
+2. Callback parameters `x` / `k` in helpers (52 + 24). Estimate: ½ day.
+3. `req: Request`: `req.json()` becomes `unknown`, so it needs a small `body()` schema per route. Later.

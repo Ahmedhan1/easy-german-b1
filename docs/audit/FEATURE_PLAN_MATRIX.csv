@@ -1,0 +1,15 @@
+feature,a1,a2,b1,b2,pro,ziel,komplett,exam,club,private,free / trial,enforced on the backend,status (cycle 3),source
+Level lessons (reading / listening / writing / grammar / vocabulary),A1,A2,B1,B2,1 level of A1–B2,A1+A2+B1,A1–B2,B1 or B2,manual,manual,A1.1 sample,yes – content buckets per level (403 otherwise),live,SUBSCRIPTION_ENTITLEMENT_AUDIT package matrix; tests/entitlements.js
+Interactive course books,with book licence,with book licence,with book licence,with book licence,with book licence,with book licence,with book licence,with book licence,with book licence,with book licence,band 1 trial,yes – licence key on the books Worker,live (the licence is sold separately from the package),user.lic_key; tests/booksso.js
+Level exam + certificate with verification ID,yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,—,yes – exam attempts and time limit on the server,live,tests/levelexam.js
+Timed Modelltests + interim tests,yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,—,yes – server-side timing,live (built from existing content; not telc/ÖSD-branded),tests/mockexam.js
+Weekly homework reviewed by trainers,yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,—,yes – review queue with trainer permissions,live,tests/homework.js
+Book shadowing → trainer review (record in the book; send; feedback),yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,— (refused: «part of a subscription»),yes – subscription gate + recording owner check,NEW: Locally tested; not deployed,tests/bookshadow.js; SHADOWING_RECORDER_REPORT.md
+Instant automatic feedback (writing / speaking),yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,not checked this cycle,yes – signed-in + budget,live,/api/ai/*
+German for your job (Beruf: 9 fields),yes,yes,yes,yes,yes,yes,yes,yes,with the levels the team assigns,yes,—,yes – paid bucket,live,tests/entitlements.js
+Speaking sessions (live),0,0,0,0,12,36,48,4,4 a month (group),10,—,yes – sessions counter,live,enrollment sessions_total
+Personal trainer,no,no,no (SUB-02: «+ trainer review» wording),no,yes,yes,yes,yes,no,yes,—,yes – ent.trainer,live,package ent
+Visa steps / relocation / job support (human service),—,—,—,—,—,yes,yes,—,—,—,—,n/a (human service),service – not in code (SUB-03),COMMERCIAL_PROMISES_MATRIX P16
+Germany guide (22 steps + official links),all,all,all,all,all,all,all,all,all,all,all (public on purpose),n/a – free orientation,live; figures need owner re-check,GERMANY_RESOURCES_REPORT.md
+telc / ÖSD format exams,—,—,—,—,—,—,—,—,—,—,—,—,NOT AVAILABLE – do not advertise,EXAM_AUDIT.md
+C1,—,—,—,—,—,—,—,—,—,—,—,coming_soon refused by /api/shop/package,NOT AVAILABLE (cannot be ordered),SUBSCRIPTION_ENTITLEMENT_AUDIT

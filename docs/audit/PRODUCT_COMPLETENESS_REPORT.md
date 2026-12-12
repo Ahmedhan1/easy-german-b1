@@ -83,3 +83,16 @@ The paid core works and is enforced on the server: books, lessons, homework with
 level exam + certificate, 4 mock exams, dashboard plan overview. Before selling, the owner should approve W8 and W9
 (the hero promises 24/7 trainers and weekly sessions to every buyer) and confirm W10. Without that, a level-package
 customer is promised more than the package contains.
+
+
+## Development cycle 3 (2026-12-12)
+
+- New and complete: **book shadowing → trainer review** (record → upload → storage → trainer → playback → feedback),
+  Locally tested, not deployed.
+- **FEATURE_PLAN_MATRIX.csv** (new): every feature against every package, with backend enforcement and status.
+- W8–W10 are unchanged and **wait for the owner** (table above). No marketing text in the database was changed. If the
+  owner prefers to keep the promises instead of changing the wording, the effort to make them true:
+  - W8 «24/7 trainers»: a staffed rota, or replies within a stated time. Not a software task.
+  - W9 sessions for level packages: add sessions to a1–b2 (a price and business decision; the code already counts
+    sessions per package).
+  - W10 «217 video lessons»: we count 80 video topics, 23 books and 597 chapters. The number needs a source, or a change.

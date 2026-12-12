@@ -45,3 +45,18 @@ Rule 15 applies to everything here: no learning content, exam answer, audio scri
 | COM-03 | «217 video lessons» on the home page | Not verified: the count lives in the production DB. W10 asks the owner to confirm the count (23 books · 597 chapters · 80 video topics were found) |
 
 Still missing, unchanged: telc- and ÖSD-specific formats, C1 content, 8 course-book CD tracks (KB-01) and the voice C re-recordings (AU-02).
+
+
+## Development cycle 3 (2026-12-12)
+
+Prioritised content plan. Every item needs an author or a licensed source. **No placeholder and no unlicensed material.**
+
+| Priority | Content | Why | Needs | Effort |
+|---|---|---|---|---|
+| 1 | Owner wording W8–W10 (homepage promises) | the promises must match the product before selling | owner approval of exact text | ½ h after approval |
+| 2 | Voice C re-records (AU-02), A1 clip voice (EX-06) | clarity in listening | owner approval; then the tools run | 1–2 h |
+| 3 | Germany guide figures re-check (GER-01) | amounts change every January | an editor with a normal browser | 1 h, then every quarter |
+| 4 | 8 missing book recordings (KB-01) | exercises without a player | the matching CD edition from the publisher (licence) | depends on the source |
+| 5 | telc-format and ÖSD-format practice tests | students ask for them | a licensed or self-written test set, checked by a teacher | 2–3 weeks per level |
+| 6 | C1 level (lessons + exam) | the package is «coming soon» | author team; same structure as B2 | 6–8 weeks |
+| 7 | More Beruf fields (e.g. Elektro, Erziehung) | job focus | subject author | 1 week per field |

@@ -108,3 +108,18 @@ Course-book MP3s are served with `private, max-age=86400` and cached by track nu
 1. Actions billing.
 2. Run *Book voices* once (~3 h).
 3. Run *Deploy* with `books`.
+
+
+## Development cycle 3 (2026-12-12)
+
+- **Missing recordings (KB-01, 8 exercises):** no new source. All 791 tracks we hold were already scanned. The 8 are
+  not among them. They belong to another edition of the publisher's CD, which is copyrighted material we do not hold.
+  Nothing was added, invented or substituted. Exercises without a recording keep showing no player.
+- **Voice C re-recordings (AU-02)** and **the A1 clip voice (EX-06):** still waiting for the owner's approval. The exact
+  change is unchanged: re-record the 36 flagged C lines with `voice_build --fix` (or move C to the «kerstin» voice), and
+  switch EX-06 clip 1 to speaker B (5 new recordings). It is ready to run once approved.
+- **Stale cache:** book reader files are versioned (DEP-02) and course-book audio revalidates (KB-02). No change.
+- **Shadowing:** recordings in the books can now be sent to the trainer (BS-01, BS-02; SHADOWING_RECORDER_REPORT.md).
+- **Playback speed for the 🔊 sentence audio:** not added. It needs the book app's speech code (`DabeiSay`, `patch_app.py`)
+  and the book content in KV to change, and it cannot be verified locally: the voices are not deployed, and the local
+  dist is the unpatched app. The video player already has speed buttons (0.5–1.25×) and A–B repeat.

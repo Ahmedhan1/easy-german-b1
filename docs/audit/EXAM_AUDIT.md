@@ -104,3 +104,17 @@ Level exam: `examattempt` 33, `examui` 25, `levelexam` – unchanged, still pass
 * No telc- or ÖSD-specific task types (content gap; needs a verified source).
 * Speaking is self-rated with the checklist in the mock exam (plus AI assessment and trainer sessions elsewhere).
   There is no live examiner partner.
+
+
+## Development cycle 3 (2026-12-12)
+
+No exam content was written or changed. Nothing new is claimed:
+- **telc / ÖSD:** no material in either format exists. The mock exams are in Goethe format (marked «not official»).
+  They are not advertised as telc or ÖSD (FEATURE_PLAN_MATRIX.csv).
+- **C1:** no content. The package is «coming soon» and cannot be ordered (the server refuses it).
+- **Listening / speaking / writing / trainer review:** levels A1–B2 are as described above. Book shadowing now also reaches
+  the trainer (BS-01).
+- **Timing** is still enforced on the server. Earlier attempts and results were not touched: no migration changes exam
+  tables. Regression: `levelexam`, `mockexam`, `examattempt` in the full run (TEST_EXECUTION_REPORT.md).
+
+Content plan for exams: CONTENT_GAP_REPORT.md.

@@ -65,3 +65,14 @@ The gate is no critical or serious violation. Moderate and minor findings are no
   It was not changed again.
 * **Book reader:** reader and Kursbuch scripts are now versioned (no stale 4-hour cache) and the course audio
   revalidates (ETag, 304). Its layout was not redesigned.
+
+
+## Development cycle 3 (2026-12-12)
+
+- Book recorder: «Send to my trainer» uses the reader's existing button style. It shows a clear status for every case
+  (sending, sent, no connection, not signed in, no subscription, too long, too many), and the recording is always kept
+  for a retry.
+- Homework page: a card «Your recordings from the books» built from the existing card and icon components (no new
+  library). Status: Sent to the trainer / Trainer answered · grade / Please try again.
+- No working screen was redesigned. The books and homework pages were checked in their tests (booksui, bookvideos,
+  homework, bookshadow) and in the full run.

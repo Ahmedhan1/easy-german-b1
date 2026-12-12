@@ -112,3 +112,20 @@ Other checks in this cycle:
 * The book voices set is stored in the **private** bucket `dabei-uploads/build/book-voice/`, not in a public path or artifact.
 * The type check found no security defect. The 8 errors were typing gaps (signature settings, AI result object, shop
   books tuple, ISO week arithmetic).
+
+
+## Development cycle 3 (2026-12-12)
+
+| ID | Change | Status |
+|---|---|---|
+| SEC-03 | self-host dependencies: `undici`, `ws` and `sharp` pinned to patched versions via `overrides`; `npm audit` reports 0 | FIXED (local) |
+| SEC-04 | books Worker sends a Content-Security-Policy on every HTML page: scripts/images/media/connections only from self, the platform and YouTube; `object-src 'none'`; `frame-ancestors 'self'`. `'unsafe-inline'` is still needed by the book app | FIXED (local), not deployed |
+| SEC-07 | book and library pages linked icons on the hard-coded production host: now relative | FIXED (local) |
+| BS-01 | new cross-site route for book shadowing. CORS with credentials **only** for `https://books.<host>` and **only** on `/api/upload` and `/api/me/shadow`; other origins get 403 on the preflight; other routes are not opened. Hand-in requires the subscription, checks the recording's owner (R2 metadata), 409 on a duplicate, 20 a day | FIXED (local), not deployed |
+
+Student recordings are personal data. They stay in the private bucket, playback goes through the trainer permission
+check (`hwfile`), the student list is `private, no-store`, and the privacy text in the books says when a recording
+leaves the device. **Owner decision:** how long recordings are kept (SHADOWING_RECORDER_REPORT.md §5).
+
+Not changed (brief §13): DNS, secrets, production infrastructure, repository visibility. Nothing was pushed to the
+public repository `dabei-deutsch`. The public mirror rules (`publicsync.mjs`) still pass. No paid content is synced.
