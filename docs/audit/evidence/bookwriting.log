@@ -141,10 +141,14 @@ PASS band 27: another student sees none of it — screen "", server leak false
 PASS band 27: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
 PASS band 1: text typed offline stays on the device
 PASS band 1: offline text reaches the server when the connection returns
+PASS band 2: course-book answer and a saved word reach the server (student A) — 2:1:v01
 PASS shared browser: the next student does not see the previous student's notes — ""
 PASS shared browser: the previous student's notes are not copied to the next student's account
+PASS shared browser: the next student does not see the previous student's course-book answers — shown "", on B's server false, keys eg-a1-band22,dabei-kb-2,eg-a1-band25,eg-a1-band26,dabei-kb-2@972abde55ff0cc12,eg-a1-band2,eg-a1-band2@972abde55ff0cc12,dabei-kb-2:last,eg-a1-band27,dabei-kb-2:who,eg-a1-band21,eg-a1-band23,eg-a1-band24 | app S._who 97e3b597ac037e83 | server who 97e3b597ac037e83 | scripts /band2/book-data.js /_dabei/reader.js?v=8e92d3deca /band2/app.js?v=14887a47f3, B band 2: {"ex":{},"cards":{},"notes":{},"opened":{"1":1797090246413},"cando":{},"done":{},"_who":"97e3b597ac037e83","_t":1797090246413}
+PASS shared browser: the previous student's saved words are not shown or copied
 PASS shared browser: the first student signs in again and finds the notes
+PASS shared browser: the first student finds the course-book answer and the saved word again — "KB-A-232298"
 PASS band 1 Kap 2 Übung 7: the correct numbered order (2 – 4 – 1 – 5 – 3) is graded correct — fb ok ✓ Richtig!
 PASS band 1 Kap 2 Übung 7: a wrong order is still graded wrong
 PASS no JavaScript errors in the books
-148 passed, 0 failed
+152 passed, 0 failed

@@ -1,0 +1,131 @@
+[14:23:55] database: schema + migrations
+[14:24:23] test data from the live books (read-only, download cache /root/.cache/dabei-kv)
+[14:24:36] using the existing 05_digital/scale/dist (reader files and patched book apps refreshed)
+[14:24:57] local Arcade files could not be put into the local bucket (see logs/setup.log)
+[14:24:57] starting servers
+[14:25:09] test clickall_p1 (max 20 min)
+[14:43:00]   -> PASS (NO FAILURES )
+[14:43:02] test clickall_p2 (max 20 min)
+[14:56:45]   -> PASS (NO FAILURES )
+[14:56:47] test clickall_p3 (max 20 min)
+[15:01:10]   -> PASS (NO FAILURES )
+[15:01:12] test clickall_p4 (max 20 min)
+[15:09:47]   -> PASS (NO FAILURES )
+[15:09:49] test tour (max 20 min)
+[15:17:08]   -> PASS (NO FAILURES )
+[15:17:10] test audit2 (max 60 min)
+[15:26:00]   -> PASS (checked 260 page views NO ISSUES )
+[15:26:03] test arcade_api (max 10 min)
+[15:26:20]   -> PASS (45 passed, 0 failed )
+[15:26:22] test arcade_admin (max 5 min)
+[15:26:31]   -> PASS (10 passed, 0 failed )
+[15:26:33] test arcade_play (max 15 min)
+[15:27:03]   -> PASS (54 passed, 0 failed )
+[15:27:05] test lod_play (max 20 min)
+[15:30:27]   -> PASS (90 passed, 0 failed )
+[15:30:29] test lod_all (max 10 min)
+[15:30:45]   -> PASS (424 passed, 0 failed )
+[15:30:48] test lod_content (max 2 min)
+[15:30:48]   -> PASS (3521 passed, 0 failed )
+[15:30:50] test life_api (max 10 min)
+[15:31:10]   -> PASS (113 passed, 0 failed )
+[15:31:12] test life_play (max 15 min)
+[15:32:07]   -> PASS (116 passed, 0 failed )
+[15:32:09] test apisweep (max 10 min)
+[15:32:36]   -> FAIL (14 passed, 1 failed )
+
+---- apisweep (last lines) ----
+FAIL sessions: local SECRET and student cookie available for the session checks — secret true, cookie false
+
+[15:32:38] test pagesweep (max 20 min)
+[15:38:52]   -> PASS (4 passed, 0 failed )
+[15:38:54] test synctest (max 5 min)
+[15:39:07]   -> PASS (JS ERRORS: none 7 passed, 0 failed )
+[15:39:10] test booksso (max 15 min)
+[15:39:30]   -> PASS (JS ERRORS: none 18 passed, 0 failed )
+[15:39:32] test bookvideos (max 15 min)
+[15:41:00]   -> PASS (35 passed, 0 failed )
+[15:41:02] test bookshadow (max 10 min)
+[15:41:35]   -> PASS (27 passed, 0 failed )
+[15:41:38] test continue (max 15 min)
+[15:41:52]   -> PASS (22 passed, 0 failed )
+[15:41:54] test words (max 15 min)
+[15:42:55]   -> PASS (31 passed, 0 failed )
+[15:42:57] test kursbuch (max 10 min)
+[15:43:11]   -> PASS (27 passed, 0 failed )
+[15:43:13] test booksui (max 15 min)
+[15:43:49]   -> PASS (72 passed, 0 failed )
+[15:43:52] test bookwriting (max 20 min)
+[15:46:27]   -> PASS (152 passed, 0 failed )
+# Full check: 24 passed, 1 failed
+
+2026-12-12 15:46 UTC · commit 06616237
+
+| Test | Result | Time | Last lines |
+|---|---|---|---|
+| clickall_p1 | PASS | 1071s | NO FAILURES  |
+| clickall_p2 | PASS | 823s | NO FAILURES  |
+| clickall_p3 | PASS | 263s | NO FAILURES  |
+| clickall_p4 | PASS | 515s | NO FAILURES  |
+| tour | PASS | 439s | NO FAILURES  |
+| audit2 | PASS | 530s | checked 260 page views NO ISSUES  |
+| arcade_api | PASS | 17s | 45 passed, 0 failed  |
+| arcade_admin | PASS | 9s | 10 passed, 0 failed  |
+| arcade_play | PASS | 30s | 54 passed, 0 failed  |
+| lod_play | PASS | 202s | 90 passed, 0 failed  |
+| lod_all | PASS | 16s | 424 passed, 0 failed  |
+| lod_content | PASS | 0s | 3521 passed, 0 failed  |
+| life_api | PASS | 20s | 113 passed, 0 failed  |
+| life_play | PASS | 55s | 116 passed, 0 failed  |
+| apisweep | FAIL | 27s | 14 passed, 1 failed  |
+| pagesweep | PASS | 374s | 4 passed, 0 failed  |
+| synctest | PASS | 13s | JS ERRORS: none 7 passed, 0 failed  |
+| booksso | PASS | 20s | JS ERRORS: none 18 passed, 0 failed  |
+| bookvideos | PASS | 88s | 35 passed, 0 failed  |
+| bookshadow | PASS | 33s | 27 passed, 0 failed  |
+| continue | PASS | 14s | 22 passed, 0 failed  |
+| words | PASS | 61s | 31 passed, 0 failed  |
+| kursbuch | PASS | 14s | 27 passed, 0 failed  |
+| booksui | PASS | 36s | 72 passed, 0 failed  |
+| bookwriting | PASS | 155s | 152 passed, 0 failed  |
+
+## Explanations per book (Arabic / German)
+
+| Book | Grammar points | without Arabic | without German |
+|---|---|---|---|
+| A1.1 | 35 | ✓ | ✓ |
+| A1.2 | 34 | ✓ | ✓ |
+| A1.3 | 33 | ✓ | ✓ |
+| A1.4 | 34 | ✓ | ✓ |
+| A1.5 | 29 | ✓ | ✓ |
+| A2.1 | 72 | ✓ | ✓ |
+| A2.2 | 67 | ✓ | ✓ |
+| A2.3 | 61 | ✓ | ✓ |
+| A2.4 | 60 | ✓ | ✓ |
+| A2.5 | 66 | ✓ | ✓ |
+| A2.6 | 84 | ✓ | ✓ |
+| B1.1 | 71 | ✓ | ✓ |
+| B1.2 | 106 | ✓ | ✓ |
+| B1.3 | 129 | ✓ | ✓ |
+| B1.4 | 123 | ✓ | ✓ |
+| B1.5 | 57 | ✓ | ✓ |
+| B1.6 | 41 | ✓ | ✓ |
+| B1.7 | 48 | ✓ | ✓ |
+| B2.1 | 46 | ✓ | ✓ |
+| B2.2 | 46 | ✓ | ✓ |
+| B2.3 | 42 | ✓ | ✓ |
+| B2.4 | 46 | ✓ | ✓ |
+| B2.5 | 46 | ✓ | ✓ |
+
+## Details of the failed tests
+
+### apisweep
+```
+PASS placements: refused once the admin removes that permission from the trainer (enforced on the server) — 403
+INFO open to a trainer without permissions: /api/admin/ai-keys /api/admin/assignments /api/admin/exams /api/admin/messages /api/admin/queue /api/admin/sessions /api/admin/students /api/admin/whoami
+PASS trainer isolation: another trainer's student is invisible (students, search, queue, messages) — []
+PASS books Worker: 8 API routes, no server error, admin and synced data refuse a visitor
+PASS malformed JSON, unknown ids, SQL-like and path-like input: no server error
+PASS stored XSS: a name with markup does not run or render as HTML in the admin list
+FAIL sessions: local SECRET and student cookie available for the session checks — secret true, cookie false
+```

@@ -108,34 +108,34 @@ clickall,admin/desk/account,admin,,,,,,1,request 1,,ok
 clickall,admin/desk/ai,admin,,,,,,4,request 3; screen changed 1,,ok
 clickall,admin/desk/assign,admin,,,,,,41,request 40; screen changed 1,,ok
 clickall,admin/desk/builder,admin,,,,,,5,request 1; screen changed 4,,ok
-clickall,admin/desk/groups,admin,,,,,,11,request 11,,ok
+clickall,admin/desk/groups,admin,,,,,,13,request 13,,ok
 clickall,admin/desk/inbox,admin,,,,,,45,request 45,,ok
 clickall,admin/desk/keys,admin,,,,,,1,screen changed 1,,ok
 clickall,admin/desk/packages,admin,,,,,,14,nothing happened 10; request 1; screen changed 3,↑ لفوق,check by hand
-clickall,admin/desk/placements,admin,,,,,,10,request 10,,ok
-clickall,admin/desk/queue,admin,,,,,,45,request 1; screen changed 44,,ok
+clickall,admin/desk/placements,admin,,,,,,18,request 18,,ok
+clickall,admin/desk/queue,admin,,,,,,45,nothing happened 1; screen changed 44,تم التصحيح,check by hand
 clickall,admin/desk/settings,admin,,,,,,11,request 1; screen changed 10,,ok
 clickall,admin/desk/shop,admin,,,,,,44,request 6; screen changed 38,,ok
 clickall,admin/desk/signature,admin,,,,,,1,request 1,,ok
 clickall,admin/desk/slots,admin,,,,,,1,request 1,,ok
-clickall,admin/desk/students,admin,,,,,,2,nothing happened 1; screen changed 1,الكل,check by hand
+clickall,admin/desk/students,admin,,,,,,3,nothing happened 1; request 1; screen changed 1,الكل,check by hand
 clickall,admin/desk/trainers,admin,,,,,,30,screen changed 30,,ok
 clickall,admin/desk/videos,admin,,,,,,38,nothing happened 5; request 21; screen changed 12,+ ضيف,check by hand
 clickall,admin/mob/account,admin,,,,,,1,request 1,,ok
 clickall,admin/mob/ai,admin,,,,,,3,request 2; screen changed 1,,ok
 clickall,admin/mob/assign,admin,,,,,,41,request 40; screen changed 1,,ok
 clickall,admin/mob/builder,admin,,,,,,5,request 1; screen changed 4,,ok
-clickall,admin/mob/groups,admin,,,,,,12,request 12,,ok
+clickall,admin/mob/groups,admin,,,,,,14,request 14,,ok
 clickall,admin/mob/inbox,admin,,,,,,45,request 45,,ok
 clickall,admin/mob/keys,admin,,,,,,1,screen changed 1,,ok
 clickall,admin/mob/packages,admin,,,,,,14,nothing happened 10; request 1; screen changed 3,↑ لفوق,check by hand
-clickall,admin/mob/placements,admin,,,,,,10,request 10,,ok
+clickall,admin/mob/placements,admin,,,,,,17,request 17,,ok
 clickall,admin/mob/queue,admin,,,,,,45,screen changed 45,,ok
 clickall,admin/mob/settings,admin,,,,,,11,request 1; screen changed 10,,ok
 clickall,admin/mob/shop,admin,,,,,,44,request 6; screen changed 38,,ok
 clickall,admin/mob/signature,admin,,,,,,1,request 1,,ok
 clickall,admin/mob/slots,admin,,,,,,1,request 1,,ok
-clickall,admin/mob/students,admin,,,,,,2,nothing happened 1; screen changed 1,الكل,check by hand
+clickall,admin/mob/students,admin,,,,,,6,nothing happened 1; request 2; screen changed 3,الكل,check by hand
 clickall,admin/mob/trainers,admin,,,,,,30,screen changed 30,,ok
 clickall,admin/mob/videos,admin,,,,,,38,nothing happened 5; request 21; screen changed 12,+ ضيف,check by hand
 clickall,app/desk/ar/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
@@ -153,7 +153,7 @@ clickall,app/desk/ar/read,app,,,,,,1,navigated 1,,ok
 clickall,app/desk/ar/sess,app,,,,,,1,navigated 1,,ok
 clickall,app/desk/ar/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/desk/ar/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/desk/ar/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ ضيف كلمات مستوى A1 | ＋ ضيف كلمات مستوى A2 | ＋ ضيف كلمات مستوى B1 | ＋ ضيف كلمات مستوى B2,check by hand
+clickall,app/desk/ar/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ تصدير لـ Anki,check by hand
 clickall,app/desk/ar/write,app,,,,,,10,screen changed 10,,ok
 clickall,app/desk/de/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
 clickall,app/desk/de/beruf,app,,,,,,10,navigated 1; request 9,,ok
@@ -170,7 +170,7 @@ clickall,app/desk/de/read,app,,,,,,1,navigated 1,,ok
 clickall,app/desk/de/sess,app,,,,,,2,request 2,,ok
 clickall,app/desk/de/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/desk/de/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/desk/de/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Wörter A1 hinzufügen | ＋ Wörter A2 hinzufügen | ＋ Wörter B1 hinzufügen | ＋ Wörter B2 hinzufügen,check by hand
+clickall,app/desk/de/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ Für Anki exportieren,check by hand
 clickall,app/desk/de/write,app,,,,,,10,screen changed 10,,ok
 clickall,app/desk/en/acct,app,,,,,,1,screen changed 1,,ok
 clickall,app/desk/en/beruf,app,,,,,,10,navigated 1; request 9,,ok
@@ -187,7 +187,7 @@ clickall,app/desk/en/read,app,,,,,,1,navigated 1,,ok
 clickall,app/desk/en/sess,app,,,,,,1,navigated 1,,ok
 clickall,app/desk/en/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/desk/en/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/desk/en/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Add A1 words | ＋ Add A2 words | ＋ Add B1 words | ＋ Add B2 words,check by hand
+clickall,app/desk/en/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ Export to Anki,check by hand
 clickall,app/desk/en/write,app,,,,,,10,screen changed 10,,ok
 clickall,app/mob/ar/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
 clickall,app/mob/ar/beruf,app,,,,,,10,navigated 1; request 9,,ok
@@ -204,7 +204,7 @@ clickall,app/mob/ar/read,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/ar/sess,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/ar/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/mob/ar/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/mob/ar/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ ضيف كلمات مستوى A1 | ＋ ضيف كلمات مستوى A2 | ＋ ضيف كلمات مستوى B1 | ＋ ضيف كلمات مستوى B2,check by hand
+clickall,app/mob/ar/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ تصدير لـ Anki,check by hand
 clickall,app/mob/ar/write,app,,,,,,10,screen changed 10,,ok
 clickall,app/mob/de/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
 clickall,app/mob/de/beruf,app,,,,,,10,navigated 1; request 9,,ok
@@ -221,7 +221,7 @@ clickall,app/mob/de/read,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/de/sess,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/de/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/mob/de/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/mob/de/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Wörter A1 hinzufügen | ＋ Wörter A2 hinzufügen | ＋ Wörter B1 hinzufügen | ＋ Wörter B2 hinzufügen,check by hand
+clickall,app/mob/de/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ Für Anki exportieren,check by hand
 clickall,app/mob/de/write,app,,,,,,10,screen changed 10,,ok
 clickall,app/mob/en/acct,app,,,,,,1,screen changed 1,,ok
 clickall,app/mob/en/beruf,app,,,,,,10,navigated 1; request 9,,ok
@@ -238,5 +238,5 @@ clickall,app/mob/en/read,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/en/sess,app,,,,,,1,navigated 1,,ok
 clickall,app/mob/en/shop,app,,,,,,5,screen changed 5,,ok
 clickall,app/mob/en/speak,app,,,,,,23,screen changed 23,,ok
-clickall,app/mob/en/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Add A1 words | ＋ Add A2 words | ＋ Add B1 words | ＋ Add B2 words,check by hand
+clickall,app/mob/en/words,app,,,,,,4,nothing happened 1; request 1; screen changed 2,⬇️ Export to Anki,check by hand
 clickall,app/mob/en/write,app,,,,,,10,screen changed 10,,ok

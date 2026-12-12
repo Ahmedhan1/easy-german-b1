@@ -14,3 +14,6 @@ SYNC-01	Fixed	book notes: bookwriting 148/0; Kursbuch answers and words: extende
 PERF-04	Retested locally	uifixes.js 8/8 (4,500 fields in 180 ms; old page 18,621 ms); qa_regress 14/14 against the local server
 UI-15	Retested locally	uifixes.js 8/8 (A1 student: one button; first click +15 with note; complete list says so)
 TST-07	Fixed	full_check.sh copies the whole seeded dist; book tests rerun in the release regression
+SYNC-01	Retested locally	release regression: bookwriting 152/0 incl. shared browser on band 2 (notes, Kursbuch answers, saved words: hidden from B, not copied, restored for A)
+TST-07	Retested locally	release regression: bookwriting 152/0 with the refreshed band 2 app
+DEP-05	Retested locally	release regression: books_unit 39/0

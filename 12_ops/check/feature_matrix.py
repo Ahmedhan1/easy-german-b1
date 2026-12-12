@@ -60,7 +60,9 @@ for f in sys.argv[1:]:   # a test split in parts (clickall@1/4 …) fails when o
     cur = {}
     for line in open(f, encoding="utf-8"):
         m = re.match(r"^\| ([a-z0-9_]+)(?:@\d+/\d+)? \| (PASS|FAIL|skipped[^|]*) \|", line)
-        if m: cur[m.group(1)] = "FAIL" if "FAIL" in (cur.get(m.group(1)), m.group(2)) else m.group(2)
+        if not m: continue
+        n = re.sub(r"_p\d+$", "", m.group(1))   # clickall_p1 … in the summary of a part run
+        cur[n] = "FAIL" if "FAIL" in (cur.get(n), m.group(2)) else m.group(2)
     res.update(cur)
 rows = [["feature", "area", "roles", "plans", "tests", "test results", "result"]]
 for name, area, roles, plans, tests in F:
