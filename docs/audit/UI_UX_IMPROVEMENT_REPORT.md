@@ -47,6 +47,15 @@ Production numbers will change only after a deploy (needs approval).
 | A11Y-06 button without a name (critical): AI-coach button (its text is hidden on phones) and a logo link without a name | student app | aria-label on both |
 | A11Y-07 colour contrast (serious): navigation group titles #6F7B96 on #0B1222 (4.4:1 at 11 px) | student app, desktop | #8A96B0 (6.3:1) |
 
+Result (Local verified, 7 pages × phone/desktop):
+
+| Commit | Result |
+|---|---|
+| `0035dcf1`, before the fixes | 6 passed, 8 failed |
+| `30d7309d`, after the fixes | **14 passed, 0 failed** |
+
+The gate is no critical or serious violation. Moderate and minor findings are not gated and were not counted.
+
 ## 3. Not changed (and why)
 * **Full visual redesign / new component library:** not done. Every candidate library needs React and a build step
   (UI_LIBRARY_EVALUATION.md). The measured problems were fixed in place instead.
