@@ -166,5 +166,47 @@
   "fix": "Not changed (changes sign-in behaviour, owner decision). Proposal: an additive users.signed_out column set by 'sign out on all devices'; userSession refuses older sessions (same rule as pw_changed). Today the student can end every session by changing the password.",
   "regression_test": "apisweep.js 'sessions' checks expiry, stretched expiry, re-addressed and junk cookies (all refused)",
   "limits": "Owner decision; the cookie is HttpOnly, Secure, SameSite=Lax, so copying it needs access to the device"
+ },
+ {
+  "id": "PERF-04",
+  "page": "/admin/ (every view; worst on the student list)",
+  "role": "admin, trainer",
+  "severity": "High",
+  "reproduction": "Open the admin student list with a few hundred students (local copy: 451 rows, 4,368 fields) and measure long tasks; or click «حفظ وتفعيل» and watch the notice.",
+  "expected": "The list opens in well under a second, the activation notice shows at once.",
+  "actual": "The page main thread blocked for 7.2 s (0.4 s without the field-naming script); 4,500 synthetic fields took 18.6 s. The activation notice expired before it could be read (qa_regress failed).",
+  "evidence": "qa_regress full run full1 and reruns q2/q3/q5 (FAIL); bisect: 14/14 with the script removed; long-task measurement 7,194 ms vs 407 ms; uifixes.js 18,621 ms on the old page",
+  "root_cause": "The A11Y-09/10 fix in 8f24baf2 named every field after any DOM change with a full-page pass that read f.labels (a document-wide scan per field): quadratic in the number of fields.",
+  "fix": "Only newly added fields are named, without f.labels; same result on every admin view (field counts compared view by view).",
+  "regression_test": "tests/uifixes.js (4,500 fields named in < 1.5 s; all named), tests/qa_regress.js",
+  "limits": "Introduced and fixed in this audit; never deployed."
+ },
+ {
+  "id": "UI-15",
+  "page": "/app/#words",
+  "role": "paid student (one level), trial student",
+  "reproduction": "As a student enrolled in A1 only, open My words and press «Add A2 words» (or press «Add A1 words» after all A1 words are in the list).",
+  "expected": "Buttons only for word lists the student can use; every press says what happened.",
+  "severity": "Medium",
+  "actual": "Buttons for all four levels; a locked level or a complete list added nothing and showed nothing (clickall: «nothing happened» in ar/de/en, phone and desktop).",
+  "evidence": "docs/audit/BUTTON_AND_FORM_AUDIT.csv (app/*/words rows); manual reproduction script",
+  "root_cause": "The buttons were rendered for every level; the click handler silently added 0 words when the level's list was not loaded or already complete.",
+  "fix": "Buttons only for levels whose word lists the student's own data contains; a status line says how many words were added or that all are already in the list.",
+  "regression_test": "tests/uifixes.js",
+  "limits": "New sentence «All the words of this level are already in your list» in ar/en/de (interface text, not course content)."
+ },
+ {
+  "id": "TST-07",
+  "page": "test setup (12_ops/check/full_check.sh)",
+  "role": "—",
+  "severity": "Medium",
+  "reproduction": "Run the full check twice: the second run keeps 05_digital/scale/dist and refreshes only /_dabei/.",
+  "expected": "The books are tested with the app.js that patch_app.py produces now.",
+  "actual": "band 2 kept an app.js built at 01:49 (before the owner tag): in the shared-browser test student B's band 2 copy received student A's notes. Production is not affected: the deploy builds dist from scratch.",
+  "evidence": "bookwriting q3/q4 diagnostics: app S._who undefined while the server sent who; dist/band2/app.js without '_who'",
+  "root_cause": "full_check.sh copied only dist/_dabei when a dist folder existed.",
+  "fix": "The whole freshly seeded dist (patched app.js/app.css of the test books) is copied over an existing dist.",
+  "regression_test": "tests/bookwriting.js (shared browser, band 2: notes, Kursbuch answers, words)",
+  "limits": "Earlier band 2 browser results of this audit ran on that older patched app.js; the book tests were rerun after the fix."
  }
 ]

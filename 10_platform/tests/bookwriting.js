@@ -133,7 +133,8 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
       await kbOpen(A.p, kbUnit); const kv = await kbVal(A.p); await open(A.p, 2, '#k1/words'); await A.p.waitForTimeout(2500);
       const bw = await A.p.evaluate(() => fetch('/api/words', { cache: 'no-store' }).then((r) => r.json())), bl = await A.p.evaluate(() => localStorage.getItem('dabei-words') || '');
       const b2 = JSON.stringify((await server(A.p, 2)).data || {});
-      ok('shared browser: the next student does not see the previous student\'s course-book answers', kv !== null && !kv.includes(ts) && !b2.includes(kbTxt), `"${kv}"`);
+      const bls = await A.p.evaluate(async () => Object.keys(localStorage).filter((k) => /dabei-kb-2|eg-a1-band2/.test(k)).join(',') + ' | app S._who ' + (window.__eg && window.__eg.S && window.__eg.S._who) + ' | server who ' + (await (await fetch('/api/progress?band=2', { cache: 'no-store' })).json()).who + ' | scripts ' + [...document.scripts].map((x) => x.src.replace(location.origin, '')).filter(Boolean).join(' '));
+      ok('shared browser: the next student does not see the previous student\'s course-book answers', kv !== null && !kv.includes(ts) && !b2.includes(kbTxt), `shown "${kv}", on B's server ${b2.includes(kbTxt)}, keys ${bls}, B band 2: ${b2.slice(0, 300)}`);
       ok('shared browser: the previous student\'s saved words are not shown or copied', !(bw.data && bw.data.w && bw.data.w[wordId]) && !bl.includes(wordId));
     }
     await A.p.goto(BK + '/logout'); await login(A.p, KA); await open(A.p, 1, '#k1/speak');
@@ -143,7 +144,8 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
       await open(A.p, 2, '#k1/words'); await A.p.waitForTimeout(2500); const al = await A.p.evaluate(() => localStorage.getItem('dabei-words') || '');
       ok('shared browser: the first student finds the course-book answer and the saved word again', kv === kbTxt && al.includes(wordId), `"${kv}"`);
     }
-    // 9. band 1, Kap 2, Übung 7 "Ein Telefonat", item 1: numbered order
+    // 9. band 1, Kap 2, Übung 7 "Ein Telefonat", item 1: numbered order (back in band 1: the shared-browser part ends in band 2)
+    await open(A.p, 1, '#k2/practice');
     await tab(A.p, 2, 'practice', '.ex[data-ex="2:e7"] .item[data-i="0"] .chips .chip');
     for (const k of [2, 4, 1, 5, 3]) await A.p.click(`.ex[data-ex="2:e7"] .item[data-i="0"] .chips .chip:has-text("(${k})")`);
     await A.p.click('.ex[data-ex="2:e7"] .check');

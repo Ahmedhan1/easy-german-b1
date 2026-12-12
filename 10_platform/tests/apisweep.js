@@ -134,7 +134,9 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
     ok('stored XSS: a name with markup does not run or render as HTML in the admin list', !dialog && !injected);
     // ---- student sessions: signed cookie dds=<expiry>.<uid>.<HMAC>; an expired, stretched or re-addressed cookie is refused ----
     { const sec = ((fs.existsSync(path.join(__dirname, '..', '.dev.vars')) ? fs.readFileSync(path.join(__dirname, '..', '.dev.vars'), 'utf8') : '').match(/^SECRET=(.+)$/m) || [])[1];
-      const ck = (await R.free.c.cookies(L)).find((c) => c.name === 'dds');
+      // the route sweep ends with the logout routes, so sign the free student in again in a fresh browser for a live cookie
+      const fl = await mk(); const li = await fl.call('/api/auth/login', 'POST', { login: `sweepfree${tag}@example.com`, password: 'secret123' });
+      const ck = li.s === 200 ? (await fl.c.cookies(L)).find((c) => c.name === 'dds') : null; await fl.c.close();
       if (sec && ck) {
         const [, uid] = ck.value.split('.'), sign = (m) => require('crypto').createHmac('sha256', sec.trim()).update(m).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         const me = async (v) => { const c = await B.newContext(); await c.addCookies([{ name: 'dds', value: v, url: L }]); const pg = await c.newPage(); await pg.goto(L + '/robots.txt');

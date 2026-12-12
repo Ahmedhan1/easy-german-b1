@@ -8,7 +8,7 @@ const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local 
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
 (async () => {
   const b = await chromium.launch(); const c = await b.newContext(); const p = await c.newPage(); const dialogs = [];
-  p.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
+  p.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); }); const perr = []; p.on('pageerror', (e) => perr.push(String(e.message).slice(0, 160)));
   await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
   const api = (path, body, m) => p.evaluate(([path, body, m]) => fetch('/api/admin/' + path, { method: m || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [path, body, m]);
   // a fresh student
@@ -50,9 +50,12 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   ok('no "#1" rank for a student with 0 points', !/#\d/.test(rank.split('|').pop() || ''), rank.slice(-60));
   // 5. admin UI never blocks with a native dialog
   await p.click('.side button[data-v="students"]'); await p.waitForSelector('#stT'); await p.click(`#stT tr[data-q*="reg${ts}"] details summary`).catch(() => p.click('#stT tr:nth-child(2) details summary'));
+  const net = []; p.on('response', (r) => { if (r.url().includes('/api/admin/students') && r.request().method() === 'POST') net.push(r.status()); });
+  const vis = await p.isVisible(`[data-enroll="${uid}"]`).catch(() => 'err');
   await p.click(`[data-enroll="${uid}"]`); await p.waitForTimeout(1500);
+  perr.push(`enroll button visible ${vis}, POST statuses ${JSON.stringify(net)}`);
   const toast = await p.$eval('#dlgToast', (e) => e.innerText).catch(() => '');
-  ok('activation shows an in-page notice (no native dialog), page still works', dialogs.length === 0 && /اتفعّل/.test(toast), toast.slice(0, 80));
+  ok('activation shows an in-page notice (no native dialog), page still works', dialogs.length === 0 && /اتفعّل/.test(toast), `notice "${toast.slice(0, 80)}", dialogs ${JSON.stringify(dialogs)}, page errors ${JSON.stringify(perr)}`);
   await p.click('.side button[data-v="overview"]'); await p.waitForSelector('.kpi'); const ready = await p.evaluate(() => document.body.innerText.includes('جاهزية البيع'));
   ok('sales-readiness checklist on overview', ready);
   console.log(`\n${pass} passed, ${fail} failed`); await b.close(); process.exit(fail ? 1 : 0);

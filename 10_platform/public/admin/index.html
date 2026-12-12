@@ -704,12 +704,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     catch (e) { if (w) w.close(); if (!/^(login|offline|refused|bad response)$/.test(e.message)) notify("✗ المعاينة مفتحتش: " + e.message, false); } };
   // every field gets the name of the label written just before it (the views build «<label>…</label><input>» without
   // for/id); screen readers then read the label, and a tap on the label focuses the field. Runs for every view.
-  const nameFields = (root) => { for (const f of root.querySelectorAll("input:not([type=hidden]),select,textarea")) {
-    if (f.getAttribute("aria-label") || f.getAttribute("aria-labelledby") || (f.labels && f.labels.length)) continue;
+  // Only fields that were just added are looked at, and without f.labels (a document-wide scan per field): on the student
+  // list (thousands of fields) a full pass after every change froze the page for seconds (PERF-04).
+  const nameField = (f) => {
+    if (f.type === "hidden" || f.getAttribute("aria-label") || f.getAttribute("aria-labelledby") || f.closest("label")) return;
     let l = f.previousElementSibling; for (let i = 0; l && i < 3 && l.tagName !== "LABEL"; i++) l = l.previousElementSibling;
-    if (!l || l.tagName !== "LABEL" || l.htmlFor || l.querySelector("input,select,textarea")) continue;
-    if (f.id) l.htmlFor = f.id; else f.setAttribute("aria-label", l.textContent.trim()); } };
-  let nfq = 0; new MutationObserver(() => { if (!nfq) nfq = requestAnimationFrame(() => { nfq = 0; nameFields(document.body); }); }).observe(document.body, { childList: true, subtree: true });
+    if (!l || l.tagName !== "LABEL" || l.querySelector("input,select,textarea")) return;
+    if (l.htmlFor) return;   // that label already names a field
+    if (f.id) l.htmlFor = f.id; else f.setAttribute("aria-label", l.textContent.trim()); };
+  const FIELDS = "input,select,textarea", nameFields = (root) => { if (root.matches && root.matches(FIELDS)) nameField(root); if (root.querySelectorAll) for (const f of root.querySelectorAll(FIELDS)) nameField(f); };
+  new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) nameFields(n); }).observe(document.body, { childList: true, subtree: true });
   nameFields(document.body);
   api("whoami").then((w) => { if (w && w.ok) start(); }).catch(() => {});
 })();

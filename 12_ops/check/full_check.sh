@@ -41,7 +41,7 @@ if [ "$BOOKS" = 1 ]; then
   cp "$WORK/i18n_build.log" "$WORK/coverage.md" "$REPORT/logs/" 2>/dev/null
   (cd "$PLAT" && $WR kv bulk put "$WORK/kv_books.json" --namespace-id 300c649da8424f6e86522549cb0b89f4 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED"; exit 1; }
   (cd "$PLAT" && $WR kv bulk put "$WORK/kv_lic.json" --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "$STATE" >>"$REPORT/logs/setup.log" 2>&1) || { log "KV PUT FAILED (licence)"; exit 1; }
-  if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist (reader files refreshed from reader/)"; mkdir -p "$SCALE/dist/_dabei" && cp "$WORK/dist/_dabei/"* "$SCALE/dist/_dabei/"; fi
+  if [ ! -d "$SCALE/dist" ]; then cp -r "$WORK/dist" "$SCALE/dist"; MADE_DIST=1; else log "using the existing 05_digital/scale/dist (reader files and patched book apps refreshed)"; cp -r "$WORK/dist/." "$SCALE/dist/"; fi   # a stale band app.js would test an old patch_app (TST-07)
 fi
 
 # PDF shop (tests/shop.js): a manifest that lists every book and a small test PDF for each, in the LOCAL bucket only
@@ -75,7 +75,7 @@ fi
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
 TESTS="aikeys_unit.mjs|3|0|count assetstamp.mjs|1|0|count publicsync.mjs|2|0|count audio_refs.mjs|2|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count flow97c.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count plancard.js|10|0|count cls.js|5|0|count a11y.js|10|0|count typecheck.mjs|5|0|count levelexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
-qa_regress.js|15|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
+qa_regress.js|15|0|count uifixes.js|10|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js@1/4|20|0|nf clickall.js@2/4|20|0|nf clickall.js@3/4|20|0|nf clickall.js@4/4|20|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_play.js|15|0|count
 apisweep.js|10|1|count pagesweep.js|20|0|count synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count bookwriting.js|20|1|count"

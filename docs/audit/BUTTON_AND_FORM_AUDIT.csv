@@ -1,0 +1,242 @@
+section,where,role,buttons,links,fields,forms,unnamed_controls,clicked_by_clickall,click_outcomes,buttons_that_did_nothing,verdict
+page sweep,/,visitor,11,61,0,0,0,,,,ok
+page sweep,/404.html,visitor,1,30,0,0,0,,,,ok
+page sweep,/account/,visitor,5,29,2,1,0,,,,ok
+page sweep,/account/reset/,visitor,1,29,0,0,0,,,,ok
+page sweep,/admin/,visitor,1,0,2,1,0,,,,ok
+page sweep,/admin/#account,admin,23,1,1,0,0,,,,ok
+page sweep,/admin/#ai,admin,25,4,11,0,0,,,,ok
+page sweep,/admin/#assign,admin,63,1,339,0,0,,,,ok
+page sweep,/admin/#builder,admin,31,1,22,0,0,,,,ok
+page sweep,/admin/#files,admin,26,1,3,0,0,,,,ok
+page sweep,/admin/#groups,admin,30,1,15,0,0,,,,ok
+page sweep,/admin/#inbox,admin,116,1,0,0,0,,,,ok
+page sweep,/admin/#keys,admin,22,4,3,0,0,,,,ok
+page sweep,/admin/#overview,admin,21,1,0,0,0,,,,ok
+page sweep,/admin/#packages,admin,48,1,132,0,0,,,,ok
+page sweep,/admin/#placements,admin,33,12,90,0,0,,,,ok
+page sweep,/admin/#questions,admin,21,1,0,0,0,,,,ok
+page sweep,/admin/#queue,admin,171,8,154,0,0,,,,ok
+page sweep,/admin/#settings,admin,32,2,44,0,0,,,,ok
+page sweep,/admin/#shop,admin,63,54,0,0,0,,,,ok
+page sweep,/admin/#signature,admin,23,1,3,0,0,,,,ok
+page sweep,/admin/#slots,admin,22,15,3,0,0,,,,ok
+page sweep,/admin/#students,admin,2377,353,3413,1,0,,,,ok
+page sweep,/admin/#trainers,admin,163,1,4,0,0,,,,ok
+page sweep,/admin/#videos,admin,176,44,22,0,0,,,,ok
+page sweep,/app/,visitor,5,29,2,1,0,,,,ok
+page sweep,/app/#acct,free,23,3,5,1,0,,,,ok
+page sweep,/app/#acct,paid,30,3,5,1,0,,,,ok
+page sweep,/app/#beruf,free,31,13,0,0,0,,,,ok
+page sweep,/app/#beruf,paid,36,3,0,0,0,,,,ok
+page sweep,/app/#certs,free,38,17,0,0,0,,,,ok
+page sweep,/app/#certs,paid,27,2,0,0,0,,,,ok
+page sweep,/app/#dict,free,38,17,0,0,0,,,,ok
+page sweep,/app/#dict,paid,42,8,0,0,0,,,,ok
+page sweep,/app/#exam,free,38,17,0,0,0,,,,ok
+page sweep,/app/#exam,paid,28,2,0,0,0,,,,ok
+page sweep,/app/#files,free,38,17,0,0,0,,,,ok
+page sweep,/app/#files,paid,27,7,0,0,0,,,,ok
+page sweep,/app/#fun,free,31,13,0,0,0,,,,ok
+page sweep,/app/#fun,paid,33,3,0,0,0,,,,ok
+page sweep,/app/#germany,free,23,68,55,0,0,,,,ok
+page sweep,/app/#germany,paid,30,68,55,0,0,,,,ok
+page sweep,/app/#gram,free,31,13,0,0,0,,,,ok
+page sweep,/app/#gram,paid,41,3,0,0,0,,,,ok
+page sweep,/app/#hear,free,31,13,0,0,0,,,,ok
+page sweep,/app/#hear,paid,51,3,0,0,0,,,,ok
+page sweep,/app/#home,free,38,17,0,0,0,,,,ok
+page sweep,/app/#home,paid,42,8,0,0,0,,,,ok
+page sweep,/app/#hw,free,38,17,0,0,0,,,,ok
+page sweep,/app/#hw,paid,113,2,28,0,0,,,,ok
+page sweep,/app/#learn,free,31,13,0,0,0,,,,ok
+page sweep,/app/#learn,paid,131,5,0,0,0,,,,ok
+page sweep,/app/#msgs,free,21,2,1,1,0,,,,ok
+page sweep,/app/#msgs,paid,28,2,1,1,0,,,,ok
+page sweep,/app/#placement,free,20,3,0,0,0,,,,ok
+page sweep,/app/#placement,paid,27,3,0,0,0,,,,ok
+page sweep,/app/#prep,free,31,13,0,0,0,,,,ok
+page sweep,/app/#prep,paid,38,7,0,0,0,,,,ok
+page sweep,/app/#profile,free,38,17,0,0,0,,,,ok
+page sweep,/app/#profile,paid,42,8,0,0,0,,,,ok
+page sweep,/app/#rank,free,38,17,0,0,0,,,,ok
+page sweep,/app/#rank,paid,27,2,0,0,0,,,,ok
+page sweep,/app/#read,free,31,13,0,0,0,,,,ok
+page sweep,/app/#read,paid,31,3,0,0,0,,,,ok
+page sweep,/app/#sess,free,38,17,0,0,0,,,,ok
+page sweep,/app/#sess,paid,27,4,0,0,0,,,,ok
+page sweep,/app/#shop,free,58,13,0,0,0,,,,ok
+page sweep,/app/#shop,paid,55,3,0,0,0,,,,ok
+page sweep,/app/#speak,free,31,13,0,0,0,,,,ok
+page sweep,/app/#speak,paid,54,3,0,0,0,,,,ok
+page sweep,/app/#watch,free,31,13,0,0,0,,,,ok
+page sweep,/app/#watch,paid,74,3,0,0,0,,,,ok
+page sweep,/app/#words,free,31,13,0,0,0,,,,ok
+page sweep,/app/#words,paid,31,2,0,0,0,,,,ok
+page sweep,/app/#write,free,31,13,0,0,0,,,,ok
+page sweep,/app/#write,paid,41,3,0,0,0,,,,ok
+page sweep,/arcade/,visitor,5,29,2,1,0,,,,ok
+page sweep,/ausbildung-germany/,visitor,1,50,0,0,0,,,,ok
+page sweep,/cert/,visitor,0,0,0,0,0,,,,ok
+page sweep,/contact.html,visitor,2,33,4,1,0,,,,ok
+page sweep,/courses/a1/,visitor,1,50,0,0,0,,,,ok
+page sweep,/courses/a2/,visitor,1,50,0,0,0,,,,ok
+page sweep,/courses/b1/,visitor,1,50,0,0,0,,,,ok
+page sweep,/courses/b2/,visitor,1,50,0,0,0,,,,ok
+page sweep,/german-family-reunion/,visitor,1,50,0,0,0,,,,ok
+page sweep,/german-for-nursing/,visitor,1,50,0,0,0,,,,ok
+page sweep,/german-for-work/,visitor,1,50,0,0,0,,,,ok
+page sweep,/german-online-egypt/,visitor,1,50,0,0,0,,,,ok
+page sweep,/goethe-telc/,visitor,1,50,0,0,0,,,,ok
+page sweep,/guide/ausbildung-paths-curricula/,visitor,1,57,0,0,0,,,,ok
+page sweep,/guide/egypt-germany-official-route/,visitor,1,56,0,0,0,,,,ok
+page sweep,/guide/free-german-resources/,visitor,1,61,0,0,0,,,,ok
+page sweep,/guide/german-job-ads/,visitor,1,55,0,0,0,,,,ok
+page sweep,/guide/german-level-for-germany/,visitor,1,50,0,0,0,,,,ok
+page sweep,/guide/how-long-to-learn-german/,visitor,1,50,0,0,0,,,,ok
+page sweep,/learn-german-from-zero/,visitor,1,50,0,0,0,,,,ok
+page sweep,/privacy.html,visitor,1,29,0,0,0,,,,ok
+page sweep,/shop/,visitor,34,28,0,0,0,,,,ok
+page sweep,/shop/checkout/,visitor,1,29,0,0,0,,,,ok
+page sweep,/shop/orders/,visitor,1,29,0,0,0,,,,ok
+page sweep,/test/,visitor,2,29,2,0,0,,,,ok
+page sweep,/trial/,visitor,5,28,5,1,0,,,,ok
+page sweep,/trial/homework.html,visitor,5,28,5,1,0,,,,ok
+page sweep,/trial/shadowing.html,visitor,5,28,5,1,0,,,,ok
+page sweep,/verify/,visitor,2,28,1,1,0,,,,ok
+clickall,admin/desk/account,admin,,,,,,1,request 1,,ok
+clickall,admin/desk/ai,admin,,,,,,4,request 3; screen changed 1,,ok
+clickall,admin/desk/assign,admin,,,,,,41,request 40; screen changed 1,,ok
+clickall,admin/desk/builder,admin,,,,,,5,request 1; screen changed 4,,ok
+clickall,admin/desk/groups,admin,,,,,,11,request 11,,ok
+clickall,admin/desk/inbox,admin,,,,,,45,request 45,,ok
+clickall,admin/desk/keys,admin,,,,,,1,screen changed 1,,ok
+clickall,admin/desk/packages,admin,,,,,,14,nothing happened 10; request 1; screen changed 3,↑ لفوق,check by hand
+clickall,admin/desk/placements,admin,,,,,,10,request 10,,ok
+clickall,admin/desk/queue,admin,,,,,,45,request 1; screen changed 44,,ok
+clickall,admin/desk/settings,admin,,,,,,11,request 1; screen changed 10,,ok
+clickall,admin/desk/shop,admin,,,,,,44,request 6; screen changed 38,,ok
+clickall,admin/desk/signature,admin,,,,,,1,request 1,,ok
+clickall,admin/desk/slots,admin,,,,,,1,request 1,,ok
+clickall,admin/desk/students,admin,,,,,,2,nothing happened 1; screen changed 1,الكل,check by hand
+clickall,admin/desk/trainers,admin,,,,,,30,screen changed 30,,ok
+clickall,admin/desk/videos,admin,,,,,,38,nothing happened 5; request 21; screen changed 12,+ ضيف,check by hand
+clickall,admin/mob/account,admin,,,,,,1,request 1,,ok
+clickall,admin/mob/ai,admin,,,,,,3,request 2; screen changed 1,,ok
+clickall,admin/mob/assign,admin,,,,,,41,request 40; screen changed 1,,ok
+clickall,admin/mob/builder,admin,,,,,,5,request 1; screen changed 4,,ok
+clickall,admin/mob/groups,admin,,,,,,12,request 12,,ok
+clickall,admin/mob/inbox,admin,,,,,,45,request 45,,ok
+clickall,admin/mob/keys,admin,,,,,,1,screen changed 1,,ok
+clickall,admin/mob/packages,admin,,,,,,14,nothing happened 10; request 1; screen changed 3,↑ لفوق,check by hand
+clickall,admin/mob/placements,admin,,,,,,10,request 10,,ok
+clickall,admin/mob/queue,admin,,,,,,45,screen changed 45,,ok
+clickall,admin/mob/settings,admin,,,,,,11,request 1; screen changed 10,,ok
+clickall,admin/mob/shop,admin,,,,,,44,request 6; screen changed 38,,ok
+clickall,admin/mob/signature,admin,,,,,,1,request 1,,ok
+clickall,admin/mob/slots,admin,,,,,,1,request 1,,ok
+clickall,admin/mob/students,admin,,,,,,2,nothing happened 1; screen changed 1,الكل,check by hand
+clickall,admin/mob/trainers,admin,,,,,,30,screen changed 30,,ok
+clickall,admin/mob/videos,admin,,,,,,38,nothing happened 5; request 21; screen changed 12,+ ضيف,check by hand
+clickall,app/desk/ar/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
+clickall,app/desk/ar/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/desk/ar/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/ar/fun,app,,,,,,3,nothing happened 2; screen changed 1,الكل | ▶ قوايم كاملة (7),check by hand
+clickall,app/desk/ar/germany,app,,,,,,3,nothing happened 1; request 2,1. قبل السفر 0/13 خطوة خلصت,check by hand
+clickall,app/desk/ar/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/desk/ar/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/desk/ar/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/desk/ar/hw,app,,,,,,17,navigated 5; request 10; screen changed 2,,ok
+clickall,app/desk/ar/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/desk/ar/prep,app,,,,,,4,screen changed 4,,ok
+clickall,app/desk/ar/read,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/ar/sess,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/ar/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/desk/ar/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/desk/ar/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ ضيف كلمات مستوى A1 | ＋ ضيف كلمات مستوى A2 | ＋ ضيف كلمات مستوى B1 | ＋ ضيف كلمات مستوى B2,check by hand
+clickall,app/desk/ar/write,app,,,,,,10,screen changed 10,,ok
+clickall,app/desk/de/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
+clickall,app/desk/de/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/desk/de/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/de/fun,app,,,,,,3,nothing happened 2; screen changed 1,Alle | ▶ Ganze Playlists (7),check by hand
+clickall,app/desk/de/germany,app,,,,,,3,nothing happened 1; request 2,1. Vor der Reise 0/13 Schritte erledigt,check by hand
+clickall,app/desk/de/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/desk/de/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/desk/de/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/desk/de/hw,app,,,,,,12,navigated 5; request 5; screen changed 2,,ok
+clickall,app/desk/de/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/desk/de/prep,app,,,,,,4,screen changed 4,,ok
+clickall,app/desk/de/read,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/de/sess,app,,,,,,2,request 2,,ok
+clickall,app/desk/de/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/desk/de/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/desk/de/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Wörter A1 hinzufügen | ＋ Wörter A2 hinzufügen | ＋ Wörter B1 hinzufügen | ＋ Wörter B2 hinzufügen,check by hand
+clickall,app/desk/de/write,app,,,,,,10,screen changed 10,,ok
+clickall,app/desk/en/acct,app,,,,,,1,screen changed 1,,ok
+clickall,app/desk/en/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/desk/en/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/en/fun,app,,,,,,3,nothing happened 2; screen changed 1,All | ▶ Full playlists (7),check by hand
+clickall,app/desk/en/germany,app,,,,,,3,nothing happened 1; request 2,1. Before you travel 0/13 steps done,check by hand
+clickall,app/desk/en/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/desk/en/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/desk/en/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/desk/en/hw,app,,,,,,10,navigated 5; request 5,,ok
+clickall,app/desk/en/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/desk/en/prep,app,,,,,,7,screen changed 7,,ok
+clickall,app/desk/en/read,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/en/sess,app,,,,,,1,navigated 1,,ok
+clickall,app/desk/en/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/desk/en/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/desk/en/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Add A1 words | ＋ Add A2 words | ＋ Add B1 words | ＋ Add B2 words,check by hand
+clickall,app/desk/en/write,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/ar/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
+clickall,app/mob/ar/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/mob/ar/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/ar/fun,app,,,,,,3,nothing happened 2; screen changed 1,الكل | ▶ قوايم كاملة (7),check by hand
+clickall,app/mob/ar/germany,app,,,,,,3,nothing happened 1; request 2,1. قبل السفر 0/13 خطوة خلصت,check by hand
+clickall,app/mob/ar/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/ar/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/mob/ar/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/mob/ar/hw,app,,,,,,17,navigated 5; request 10; screen changed 2,,ok
+clickall,app/mob/ar/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/mob/ar/prep,app,,,,,,4,screen changed 4,,ok
+clickall,app/mob/ar/read,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/ar/sess,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/ar/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/mob/ar/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/mob/ar/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ ضيف كلمات مستوى A1 | ＋ ضيف كلمات مستوى A2 | ＋ ضيف كلمات مستوى B1 | ＋ ضيف كلمات مستوى B2,check by hand
+clickall,app/mob/ar/write,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/de/acct,app,,,,,,2,navigated 1; screen changed 1,,ok
+clickall,app/mob/de/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/mob/de/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/de/fun,app,,,,,,3,nothing happened 2; screen changed 1,Alle | ▶ Ganze Playlists (7),check by hand
+clickall,app/mob/de/germany,app,,,,,,3,nothing happened 1; request 2,1. Vor der Reise 0/13 Schritte erledigt,check by hand
+clickall,app/mob/de/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/de/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/mob/de/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/mob/de/hw,app,,,,,,12,navigated 5; request 5; screen changed 2,,ok
+clickall,app/mob/de/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/mob/de/prep,app,,,,,,4,screen changed 4,,ok
+clickall,app/mob/de/read,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/de/sess,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/de/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/mob/de/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/mob/de/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Wörter A1 hinzufügen | ＋ Wörter A2 hinzufügen | ＋ Wörter B1 hinzufügen | ＋ Wörter B2 hinzufügen,check by hand
+clickall,app/mob/de/write,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/en/acct,app,,,,,,1,screen changed 1,,ok
+clickall,app/mob/en/beruf,app,,,,,,10,navigated 1; request 9,,ok
+clickall,app/mob/en/exam,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/en/fun,app,,,,,,3,nothing happened 2; screen changed 1,All | ▶ Full playlists (7),check by hand
+clickall,app/mob/en/germany,app,,,,,,3,nothing happened 1; request 2,1. Before you travel 0/13 steps done,check by hand
+clickall,app/mob/en/gram,app,,,,,,10,screen changed 10,,ok
+clickall,app/mob/en/hear,app,,,,,,20,screen changed 20,,ok
+clickall,app/mob/en/home,app,,,,,,14,navigated 12; request 1; screen changed 1,,ok
+clickall,app/mob/en/hw,app,,,,,,10,navigated 5; request 5,,ok
+clickall,app/mob/en/learn,app,,,,,,14,navigated 14,,ok
+clickall,app/mob/en/prep,app,,,,,,7,screen changed 7,,ok
+clickall,app/mob/en/read,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/en/sess,app,,,,,,1,navigated 1,,ok
+clickall,app/mob/en/shop,app,,,,,,5,screen changed 5,,ok
+clickall,app/mob/en/speak,app,,,,,,23,screen changed 23,,ok
+clickall,app/mob/en/words,app,,,,,,7,nothing happened 4; request 2; screen changed 1,＋ Add A1 words | ＋ Add A2 words | ＋ Add B1 words | ＋ Add B2 words,check by hand
+clickall,app/mob/en/write,app,,,,,,10,screen changed 10,,ok

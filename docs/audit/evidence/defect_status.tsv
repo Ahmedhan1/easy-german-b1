@@ -11,3 +11,6 @@ CNT-03	Open	owner decision
 VID-01	Open	owner wording
 SEC-08	Open	owner decision
 SYNC-01	Fixed	book notes: bookwriting 148/0; Kursbuch answers and words: extended test not yet run
+PERF-04	Retested locally	uifixes.js 8/8 (4,500 fields in 180 ms; old page 18,621 ms); qa_regress 14/14 against the local server
+UI-15	Retested locally	uifixes.js 8/8 (A1 student: one button; first click +15 with note; complete list says so)
+TST-07	Fixed	full_check.sh copies the whole seeded dist; book tests rerun in the release regression
