@@ -1,5 +1,5 @@
 // Run from 10_platform: node tests/cls.js  (site on :8788)
-// Layout shift (CLS) of the public pages on a first visit (empty browser storage), phone and desktop (PERF-03).
+// Layout shift (CLS) of the public pages on a first visit (empty browser storage), phone and desktop (PERF-01/02/03).
 // Before the fix (production Lighthouse, desktop): shop 0.396, test 0.252, account 0.133; locally shop 0.57.
 // The offer bar, the footer, the shop's price, pills and grids keep their space while the page loads.
 // Threshold: 0.1 = the «good» limit of Core Web Vitals.

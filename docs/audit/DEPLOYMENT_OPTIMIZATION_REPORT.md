@@ -1,0 +1,99 @@
+# Deployment optimization report
+
+Date: 2026-12-12 · branch `claude/peaceful-hopper-z1wh4p` · commits `943a723a` (pipeline), `0035dcf1` (a11y gate)
+
+Status legend: **Local verified** = ran in this session's container · **CI verified** = ran on GitHub Actions ·
+**Blocked** = could not run (reason given) · **Not tested**.
+
+> GitHub Actions is **blocked** for this private repository since 2026-12-11 (billing: the monthly minutes are used up;
+> the last three runs on 2026-12-11 failed within 5 s without starting a job). None of the new workflows below has run on GitHub
+> yet. They are **not CI verified**. Each one was checked with `actionlint` 1.7.7 (0 findings) and every script they call
+> was run locally.
+
+## 1. What a release cost before (measured on GitHub, read-only API)
+
+| Run | check job | voices job | deploy job | Release done after |
+|---|---|---|---|---|
+| 47553840474 (2026-12-05, success) | 67.8 min | not run | 3.2 min | ~71 min |
+| 47662069851 (2026-12-06, success) | 84.0 min (full check step 4,981 s) | not run | 5.5 min | ~90 min |
+| 47860495001 (2026-12-07) | failed after 85 min | **172 min, success** | skipped | never – 172 min of recordings thrown away |
+
+December usage before the block: 2,056 minutes (check 1,707 · voices 174 · pdfs 136 · deploy 35).
+
+The deploy job in detail (run 47662069851):
+
+| Step | Time |
+|---|---|
+| checkout | 14 s |
+| explanations upload (dabei:* keys) | 28 s |
+| books static files from KV | 70 s |
+| books Worker | 31 s |
+| easydeutsch.pages.dev | 12 s |
+| Arcade chapter files (R2 sync) | **155 s** |
+| website dabeideutsch.com | 12 s |
+| IndexNow + smoke test | 2 s |
+
+### Root causes (not guesses)
+1. **One job ran every test in sequence.** The local baseline is 84 min of test time. `clickall` alone takes 2,213 s
+   (37 min), `audit2` 534 s and `tour` 425 s. The old `--shard` option dealt tests out round-robin, so even a sharded
+   run would wait for the shard holding `clickall`.
+2. **Deploy waited for the voices job** (`needs: [check, voices]`, up to 170 min of recording). If the check failed,
+   the recordings were lost. The live books have **no** book voices at all (`/_dabei/v/band1.json` → 404 on
+   books.dabeideutsch.com, checked 2026-12-12); the books fall back to the platform voice.
+3. **No fast feedback.** Nothing ran on push. A syntax error showed up only after the 80-minute run.
+4. **Every release re-ran the whole suite**, even for a commit that had already passed.
+
+## 2. What was changed (implemented)
+
+| Tier | Workflow / script | What it does | Time |
+|---|---|---|---|
+| 1 – every push | `.github/workflows/fast-check.yml` → `12_ops/check/fast_check.sh` | syntax of all site/book/test scripts and Python tools, versioned asset URLs, unit tests without a server (public-mirror safety `publicsync`, `books_unit`, `aikeys_unit`, `assetstamp`, `audio_refs`, `books_clean`), Worker type check | **11 s locally** (Local verified); expected 1–2 min on a runner including checkout and the cached npm install (Not CI verified) |
+| 2 – full regression | `check-and-deploy.yml` | `plan` → `check` matrix of N shards (`--shard i/N`, input `shards`: 4/6/8/1) → `gate` writes commit status **`full-check`** → `deploy` | see §3 |
+| 2 – release | `.github/workflows/deploy.yml` (reusable + manual) | deploys **only** a commit whose `full-check` status is `success`, and only from `ahmedhan1/easy-german-b1` | 3.2–5.5 min (measured deploy job) |
+| 3 – long media | `.github/workflows/book-voices.yml` | records the book voices on its own, stores one archive per band + `index.json` in the **private** bucket `dabei-uploads/build/book-voice/` | up to 170 min, no longer blocks a deploy |
+| 3 – long media | `pdfs` job (unchanged, opt-in) | PDF edition into the private bucket | unchanged |
+
+Supporting changes:
+* `full_check.sh --shard i/N` now shares tests out **by measured time** (longest first onto the least-loaded shard;
+  `12_ops/check/durations.tsv`, unknown tests = 30 s). All shards together are still all tests.
+* A test entry `name.js@i/N` runs with `PART=i/N`. `clickall.js` was split into 4 parts over its 10 independent units
+  (desktop/phone × admin, trainer, student ar/en/de). All 4 parts together = the same clicks as before. No test
+  was removed or weakened.
+* Playwright browsers are cached between runs; the npm cache is keyed on `tools/typecheck/package-lock.json`.
+* Every production workflow has `if: github.repository == 'ahmedhan1/easy-german-b1'`, so a copy in another
+  repository cannot deploy. The public-mirror sync also writes a workflow there that refuses to deploy (SEC-05/06).
+
+## 3. Expected times after the change (computed from measured test times; **Not CI verified**)
+
+Full test time 84 min (62 entries incl. the 4 `clickall` parts). Simulation of the balancing with the measured
+durations (`12_ops/check/durations.tsv`):
+
+| Shards | Longest shard (tests) | + setup per job (~4 min measured: runner 50 s + local copy/seed/servers 2–3 min) | Full regression wall time | Billed minutes (approx.) |
+|---|---|---|---|---|
+| 1 (old) | 84 min | 4 min | ~88 min | ~88 |
+| 4 (default) | 20.9 min | 4 min | **~25 min** | ~100 |
+| 6 | 14.0 min | 4 min | **~18 min** | ~108 |
+| 8 | 10.5 min | 4 min | **~15 min** (floor: `audit2` 8.9 min) | ~116 |
+
+| Path | Before | After |
+|---|---|---|
+| Feedback on a code change | none until a manual 80-min run | **fast check on push: ~1–2 min** |
+| Release of a new commit (full regression + deploy) | 71–90 min, up to ~3 h with voices | **~22–30 min** (4–6 shards + 3–5 min deploy) |
+| Release of an already validated commit | 71–90 min (everything re-run) | **3–5 min** (`Deploy validated commit`) |
+| Book voices | blocked every book deploy for up to 172 min | own workflow; deploys use the last stored set |
+
+**Trade-off (owner decision):** parallel shards make releases faster, but each shard repeats ~4 min of setup, so
+billed minutes per full run rise from ~88 to ~100 (4 shards) or ~108 (6 shards). The default is 4. On top of that,
+the fast check costs ~1–2 billed minutes per push.
+
+**The ~3–4 min target** is met by the fast check (tier 1) and by the deploy of a validated commit. A full regression
+cannot run in 3–4 min without removing tests: its floor is the longest single test (`audit2`, 8.9 min) plus setup.
+
+## 4. Not done / needs the owner
+* **GitHub Actions billing** (blocked since 2026-12-11): add minutes, set a spending limit, or wait for the monthly
+  reset. The repository's visibility was **not** changed (rule). Until then, nothing here is CI verified.
+* **Arcade sync takes 155 s of each deploy.** The work rule excludes arcade work, so it was not touched.
+  Recommendation: skip that step when no file under the arcade sources changed since the last deployed commit.
+* After the first `Book voices` run, deploy the books once to get natural voices live. Today they are not live.
+* Measure the new pipeline on GitHub once Actions runs again, and update `durations.tsv` with the per-test times
+  from the shard reports.

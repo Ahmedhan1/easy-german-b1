@@ -15,18 +15,18 @@
 <!--/seo-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="/assets/i18n.js?v=bdee87f70e"></script><link rel="stylesheet" href="/assets/site.css?v=58c0115e39">
+<script src="/assets/i18n.js?v=bdee87f70e"></script><link rel="stylesheet" href="/assets/site.css?v=04beecf26a">
 <style>
 .shop-hero{background:linear-gradient(135deg,#0B1222,#1d2a52 60%,#3b2a6b);color:#fff;padding:44px 0 34px}.shop-hero h1{font-size:clamp(26px,4.4vw,42px);margin:0 0 10px;line-height:1.25}
 .shop-hero p{color:#C9D2EA;max-width:720px;margin:0 0 16px;font-size:17px}.shop-hero .pills{display:flex;flex-wrap:wrap;gap:8px}.shop-hero .pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
-/* space kept for the parts drawn after /api/config, so the FAQ does not jump down while the shop loads (PERF-03) */
+/* space kept for the parts drawn after /api/config, so the FAQ does not jump down while the shop loads (PERF-01/02/03) */
 #bun:empty{min-height:700px}#books:empty{min-height:100vh}#tabs:empty{min-height:52px}#bS:empty,#kS:empty{min-height:29px}
 .shop-hero .price{display:inline-flex;align-items:baseline;gap:8px;background:#F5B700;color:#0B1222;border-radius:14px;padding:8px 16px;font-weight:800;margin-top:16px}.shop-hero .price b{font-size:30px}
 .sec{padding:30px 0}.sec h2{margin:0 0 6px}.sub{color:var(--muted,#5b6477);margin:0 0 18px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.bun{background:#fff;border:1px solid var(--line,#e3e7ef);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
 .bun.best{border:2px solid #F5B700;box-shadow:0 10px 30px rgba(245,183,0,.18)}.bun .tag{position:absolute;top:-11px;inset-inline-start:14px;background:#F5B700;color:#0B1222;font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 10px}
 .bun h3{margin:0;font-size:17px}.bun .covers{display:flex;gap:4px;height:64px;overflow:hidden}.bun .covers img{height:64px;flex:1 1 0;min-width:0;max-width:46px;object-fit:cover;object-position:top;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pr b{font-size:24px}.pr s{color:#8a93a6}.save{color:#0a7a45;font-weight:700;font-size:13.5px}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pr b{font-size:24px}.pr s{color:#5D6678}.save{color:#0a7a45;font-weight:700;font-size:13.5px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line,#e3e7ef);background:#fff;border-radius:999px;padding:8px 16px;font:600 15px var(--f,inherit);cursor:pointer}.tabs button.on{background:#0B1222;color:#fff;border-color:#0B1222}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.bk{background:#fff;border:1px solid var(--line,#e3e7ef);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .bk .cv{aspect-ratio:210/297;background:#eef1f7;overflow:hidden}.bk .cv img{width:100%;height:100%;object-fit:cover;display:block}.bk .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -58,7 +58,7 @@
 </main>
 <button class="cartbtn" id="cartBtn" type="button" hidden></button>
 <div class="drawer hide" id="drawer" role="dialog" aria-modal="true"><div id="dBody"></div></div>
-<script src="/assets/site.js?v=0402d56d81"></script>
+<script src="/assets/site.js?v=c24a0a0c94"></script>
 <script>
 (async () => {
   await DD.mount("/shop/"); const { $, $$, esc, icon, lang, L, copy } = DD;

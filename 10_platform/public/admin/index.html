@@ -12,7 +12,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="/assets/i18n.js?v=bdee87f70e"></script>
-<link rel="stylesheet" href="/assets/site.css?v=58c0115e39">
+<link rel="stylesheet" href="/assets/site.css?v=04beecf26a">
 <style>
 body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
 .side button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;font:500 15px var(--f);background:none;border:0;color:#AEB8D0;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.side button.on,.side button:hover{background:rgba(255,255,255,.08);color:#fff}.side .cnt{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}.side .cnt:empty{display:none}.side .sideLink{display:flex;gap:10px;align-items:center;font:500 15px var(--f);color:#AEB8D0;padding:10px 12px;border-radius:10px;text-decoration:none}.side .sideLink:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -37,7 +37,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 </style>
 </head>
 <body>
-<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
+<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" alt="dabei Deutsch" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f" for="em">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f" for="pw">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
   <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
@@ -45,7 +45,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     <button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="/assets/site.js?v=0402d56d81"></script>
+<script src="/assets/site.js?v=c24a0a0c94"></script>
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
