@@ -69,7 +69,7 @@ The app keeps an ended subscription open for `grace_days` (7) after the end date
 | 4 mock exams + 3 interim tests per level | always (paid) | level content |
 | Level exam + certificate | always (paid) | exam attempts on the server |
 | Weekly homework reviewed by the trainers | always (paid) | review queue |
-| Instant AI feedback | always (paid) | `/api/ai/*` (signed-in) |
+| Instant automatic feedback (the app does not say «AI» to students) | always (paid) | `/api/ai/*` (signed-in) |
 | German for your job | always (paid) | `paid` bucket |
 | Speaking sessions used / total | `sessions_total > 0` | enrollment + bookings |
 | Your trainer / «will be assigned soon» | trainer assigned / package includes one | `users.trainer_id` / package `ent.trainer` |

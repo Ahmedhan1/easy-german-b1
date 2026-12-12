@@ -1,7 +1,7 @@
 // Run from 10_platform: node tests/plancard.js  (site on :8788)
 // «Your plan includes» on the student dashboard (SUB-04): built from what the server grants the account, not from the
 // package's sales text. A B1 student (no sessions, no personal trainer in that package) sees B1, the access end date,
-// lessons, mock exams, level exam, homework, AI feedback – and no sessions or trainer line. A Ziel student sees three
+// lessons, mock exams, level exam, homework, instant feedback – and no sessions or trainer line. A Ziel student sees three
 // levels, «0 of 36» speaking sessions and «trainer will be assigned». A registered student without a subscription sees
 // no card. The buttons open the right page, on a phone without overflow and without JS errors.
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
@@ -32,7 +32,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const t = await p.textContent('#planC');
       ok('B1: package name and level', /Your plan: .*B1/i.test(t) && /Levels:\s*B1\b/.test(t), t.slice(0, 160));
       ok('B1: access end date from the enrollment', /Access until (\d{1,2} \w+|\w+ \d{1,2},) 20\d\d/.test(t), t.slice(0, 200));
-      ok('B1: lessons, mock exams, level exam, homework, AI feedback', ['All lessons', '4 full timed mock exams', 'level exam', 'homework', 'AI feedback'].every((w) => t.includes(w)));
+      ok('B1: lessons, mock exams, level exam, homework, instant feedback', ['All lessons', '4 full timed mock exams', 'level exam', 'homework', 'Instant automatic feedback'].every((w) => t.includes(w)));
       ok('B1: no speaking sessions line (the package has none)', !/Speaking sessions/.test(t));
       ok('B1: no trainer line (no personal trainer in this package)', !/trainer:|assign your personal trainer/.test(t));
       ok('B1: no horizontal overflow on a phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
