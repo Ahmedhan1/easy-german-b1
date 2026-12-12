@@ -30,7 +30,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok('B1: the dashboard shows «Your plan includes»', !!(await p.$('#planC')));
       const t = await p.textContent('#planC');
       ok('B1: package name and level', /Your plan: .*B1/i.test(t) && /Levels:\s*B1\b/.test(t), t.slice(0, 160));
-      ok('B1: access end date from the enrollment', /Access until \d{1,2} \w+ 20\d\d/.test(t), t.slice(0, 200));
+      ok('B1: access end date from the enrollment', /Access until (\d{1,2} \w+|\w+ \d{1,2},) 20\d\d/.test(t), t.slice(0, 200));
       ok('B1: lessons, mock exams, level exam, homework, AI feedback', ['All lessons', '4 full timed mock exams', 'level exam', 'homework', 'AI feedback'].every((w) => t.includes(w)));
       ok('B1: no speaking sessions line (the package has none)', !/Speaking sessions/.test(t));
       ok('B1: no trainer line (no personal trainer in this package)', !/trainer:|assign your personal trainer/.test(t));

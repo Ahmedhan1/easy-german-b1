@@ -491,7 +491,7 @@
       e.sessions_total > 0 ? li("calendar", PLX.sess(e.sessions_used || 0, e.sessions_total), `data-go="sess"`) : "",
       ME.trainer ? li("user-check", PLX.tr(esc(ME.trainer.name)), "") : pk && pk.ent && pk.ent.trainer ? li("user-check", PLX.trSoon, "") : "",
     ].join("");
-    return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(pk.name)}</b></small>` : ""}</div>
+    return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(tx(pk.name) || pk.name)}</b></small>` : ""}</div>
       <p class="small mt0" style="margin-bottom:6px"><b>${PLX.lv}:</b> <span class="de">${esc(lv.join(" · "))}</span>${E.until ? ` · <b>${PLX.until}</b> ${day(E.until)}` : ""}${E.grace ? ` <span class="muted">(${PLX.grace(day(E.grace))})</span>` : ""}</p>
       <ul style="list-style:none;margin:0;padding:0">${items}</ul></div>`;
   };
