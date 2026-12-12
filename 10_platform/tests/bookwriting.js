@@ -111,12 +111,38 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
     ok('band 1: text typed offline stays on the device', keptLocal === off);
     ok('band 1: offline text reaches the server when the connection returns', !!(j && j.data && j.data.notes[1] === off));
     // 8. shared browser: A signs out, B signs in on the same browser → B sees nothing of A; A signs in again → A's work is back
+    //    (book notes, course-book answers of band 2 and "My words": the three copies the book pages keep in the browser)
+    const kbOn = bands.includes(2), kbTxt = `KB-A-${ts}`; let kbUnit = null, wordId = null;
+    const kbOpen = async (p, u) => { await p.goto(`${BK}/band2/kursbuch${u ? '#u=' + u : ''}`); await p.waitForSelector('.kb-ex', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500); };
+    const kbVal = (p) => p.evaluate(() => { const t = document.querySelector('.kb-ex .kb-notes textarea'); return t ? t.value : null; });
+    if (kbOn) {
+      await kbOpen(A.p); const ids = await A.p.evaluate(async () => (await (await fetch('/band2/kursbuch.json')).json()).units.map((u) => u.id));
+      for (const id of ids) { await kbOpen(A.p, id); if (await A.p.$('.kb-ex .kb-notes textarea')) { kbUnit = id; break; } }
+      await A.p.$eval('.kb-ex .kb-notes', (d) => { d.open = true; }); await A.p.fill('.kb-ex .kb-notes textarea', kbTxt); await A.p.waitForTimeout(3500);
+      await open(A.p, 2, '#k1/words'); await A.p.waitForSelector('.dabei-save', { timeout: 10000 });
+      wordId = await A.p.evaluate(() => { const b = document.querySelector('.dabei-save'); b.click(); return Object.keys(JSON.parse(localStorage.getItem('dabei-words') || '{}')).find((k) => !k.includes('who')) || null; });
+      await A.p.waitForTimeout(2500);
+      const sw = await A.p.evaluate(() => fetch('/api/words', { cache: 'no-store' }).then((r) => r.json()));
+      ok('band 2: course-book answer and a saved word reach the server (student A)', !!wordId && !!(sw.data && sw.data.w && sw.data.w[wordId]) && JSON.stringify((await server(A.p, 2)).data || {}).includes(kbTxt), String(wordId));
+    }
     await A.p.goto(BK + '/logout'); await login(A.p, KB); await open(A.p, 1, '#k1/speak'); await A.p.waitForTimeout(1500);
     const shown = await val(A.p, '#notes'), jb = await server(A.p, 1);
     ok('shared browser: the next student does not see the previous student\'s notes', shown !== off && !(shown || '').includes(ts), `"${shown}"`);
     ok('shared browser: the previous student\'s notes are not copied to the next student\'s account', !JSON.stringify((jb && jb.data) || {}).includes(ts));
+    if (kbOn) {
+      await kbOpen(A.p, kbUnit); const kv = await kbVal(A.p); await open(A.p, 2, '#k1/words'); await A.p.waitForTimeout(2500);
+      const bw = await A.p.evaluate(() => fetch('/api/words', { cache: 'no-store' }).then((r) => r.json())), bl = await A.p.evaluate(() => localStorage.getItem('dabei-words') || '');
+      const b2 = JSON.stringify((await server(A.p, 2)).data || {});
+      ok('shared browser: the next student does not see the previous student\'s course-book answers', kv !== null && !kv.includes(ts) && !b2.includes(kbTxt), `"${kv}"`);
+      ok('shared browser: the previous student\'s saved words are not shown or copied', !(bw.data && bw.data.w && bw.data.w[wordId]) && !bl.includes(wordId));
+    }
     await A.p.goto(BK + '/logout'); await login(A.p, KA); await open(A.p, 1, '#k1/speak');
     ok('shared browser: the first student signs in again and finds the notes', await waitVal(A.p, '#notes', off) === off);
+    if (kbOn) {
+      await kbOpen(A.p, kbUnit); let kv = await kbVal(A.p); for (let i = 0; i < 10 && kv !== kbTxt; i++) { await A.p.waitForTimeout(500); kv = await kbVal(A.p); }
+      await open(A.p, 2, '#k1/words'); await A.p.waitForTimeout(2500); const al = await A.p.evaluate(() => localStorage.getItem('dabei-words') || '');
+      ok('shared browser: the first student finds the course-book answer and the saved word again', kv === kbTxt && al.includes(wordId), `"${kv}"`);
+    }
     // 9. band 1, Kap 2, Übung 7 "Ein Telefonat", item 1: numbered order
     await tab(A.p, 2, 'practice', '.ex[data-ex="2:e7"] .item[data-i="0"] .chips .chip');
     for (const k of [2, 4, 1, 5, 3]) await A.p.click(`.ex[data-ex="2:e7"] .item[data-i="0"] .chips .chip:has-text("(${k})")`);

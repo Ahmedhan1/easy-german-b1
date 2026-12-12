@@ -1,5 +1,25 @@
 # Subscription and entitlement audit
 
+## Full-system audit, 2026-12-12
+
+No price, package, billing rule, Stripe setting or real customer subscription was changed. All plan states were produced on **synthetic local accounts** (the test sets the end date in the local database).
+
+| Plan state | What must open / stay closed | Result | Test |
+|---|---|---|---|
+| Visitor | public pages only; every `/api/me*` refused | PASS | `apisweep.js`, `pagesweep.js` |
+| Registered, no trial | lock cards; paid files, videos, homework, exam refused on the server, also by direct URL | PASS | `entitlements.js`, `apisweep.js` (free × 92 routes) |
+| Free trial | A1.1 sample only: 2 grammar topics, 3 reading texts, 3 listening items, 2 writing tasks, 3 video topics (6 videos), book A1.1; one trial per account, same end on every device | PASS | `entitlements.js`, `trial.js`, `trialui.js` |
+| Paid A1 / A2 / B1 / B2 (and combinations) | exactly the plan's levels in files, videos, books (SSO), homework, level exam | PASS | `entitlements.js`, `plancard.js`, `levellocks.js`, `booksso.js` |
+| Inside the grace days | still open | PASS | `examattempt.js` |
+| Past end + grace (ENT-01) | homework, level exam, files, sessions refused; account, data and enrolment row kept; renewal card shows the old levels | PASS | `examattempt.js`, `entitlements.js` |
+| Renewal / new request | InstaPay request → receipt → team check; a receipt alone opens nothing; one open request at a time | PASS | `subscribe.js` |
+| Books licence | licence expiry = enrolment end; trial licence opens only the trial book | PASS | `booksso.js`, `books_unit.mjs` |
+
+**Finding VID-01 (owner wording):** the trial card says "3 videos", but the trial opens 3 video *topics* with 2 videos each (6 videos). Students get more than stated. The text is a business promise, so it was not changed. Proposal in `DEFECT_REGISTER.csv`.
+
+---
+
+
 Payment is manual: InstaPay or WhatsApp → the student uploads a receipt → an admin approves it → `enrollUser()`. There is no Stripe or payment-provider integration, so none was touched. Prices were only read (`GET /api/config` on production), not changed.
 
 ## How access is decided (code)

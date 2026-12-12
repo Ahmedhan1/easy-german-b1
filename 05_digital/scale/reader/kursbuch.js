@@ -52,6 +52,16 @@
     return fetch("/api/progress?band=" + N, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.ok) return;
       SRV = { data: j.data && typeof j.data === "object" ? j.data : {}, updated: j.updated || 0 };
+      // another licence signed in on this browser (SYNC-01): park the earlier student's answers, never merge them
+      if (j.who) {
+        var ow = null; try { ow = localStorage.getItem(KEY + ":who"); } catch (e) {}
+        if (ow && ow !== j.who) {
+          try { localStorage.setItem(KEY + "@" + ow, JSON.stringify(S)); } catch (e) {}
+          var st = null; try { st = JSON.parse(localStorage.getItem(KEY + "@" + j.who) || "null"); localStorage.removeItem(KEY + "@" + j.who); } catch (e) {}
+          S = st || {}; S.a = S.a || {}; S.d = S.d || {};
+        }
+        try { localStorage.setItem(KEY + ":who", j.who); } catch (e) {}
+      }
       var kb = SRV.data.kb || {};
       S = mergeKb(S, kb); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
       if ((S.t || 0) > (kb.t || 0)) timer = setTimeout(push, 1000);   // answers written while offline or just before a reload

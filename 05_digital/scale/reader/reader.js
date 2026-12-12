@@ -345,6 +345,16 @@
   function wSync() {
     return fetch("/api/words", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.ok) return;
+      // another licence signed in on this browser (SYNC-01): park the earlier student's words, never merge them
+      if (j.who) {
+        var ow = null; try { ow = localStorage.getItem(WK + ":who"); } catch (e) {}
+        if (ow && ow !== j.who) {
+          try { localStorage.setItem(WK + "@" + ow, JSON.stringify(W)); } catch (e) {}
+          var st = null; try { st = JSON.parse(localStorage.getItem(WK + "@" + j.who) || "null"); localStorage.removeItem(WK + "@" + j.who); } catch (e) {}
+          W = st || {}; wStore(false);
+        }
+        try { localStorage.setItem(WK + ":who", j.who); } catch (e) {}
+      }
       var rw = (j.data && j.data.w) || {}, mine = Object.keys(W).some(function (id) { return !rw[id] || (W[id].u || 0) > (rw[id].u || 0); });
       if (wMerge(rw)) wStore(false);
       if (mine) return fetch("/api/words", { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: { w: W }, updated: Date.now() }) });

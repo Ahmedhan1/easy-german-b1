@@ -92,7 +92,23 @@ def main():
         w.writerow(["band", "code", "level", "series", "chapters", "exercises", "open (free writing)", "gap (typed answers)", "writing fields total",
                     "auto-checked (mc/tf/match/order)", "exercises whose key cannot give feedback", "chapters with a video", "chapters with a transcript",
                     "transcript lines after the video end", "vocabulary entries", "vocabulary without de/en", "course-book units", "course-book recordings",
-                    "topic videos (reader)", "static result"])
+                    "topic videos (reader)", "static result",
+                    "browser: chapter tabs render", "browser: writing kept (reload / server / 2nd device)", "browser: other student sees nothing",
+                    "browser: gap key graded", "browser result", "defects / notes"])
+        # browser results of tests/bookwriting.js (docs/audit/evidence/bookwriting.tsv), joined per book when present
+        bw = {}; fp = os.path.join(kvread.ROOT, "docs", "audit", "evidence", "bookwriting.tsv")
+        if os.path.exists(fp):
+            for r in csv.DictReader(open(fp, encoding="utf-8"), delimiter="\t"): bw[int(r["band"])] = r
+        NOTES = {1: "CNT-01 (Kap 2 Ü7 numbered order: fixed in the app)", 11: "CNT-02 (Kap 31 Ü6, owner); BOOK-03 (Start tab, fixed)",
+                 12: "BOOK-03 (Start tab, fixed)", 13: "BOOK-03", 14: "BOOK-03", 15: "BOOK-03", 16: "BOOK-03",
+                 22: "Kap 25 Ü5 item 3: answer '–' = no ending (not a defect)", 24: "CNT-03 (Kap 11 Ü7, owner)"}
+        for r in rows:
+            b = bw.get(r[0])
+            if b:
+                keep = "ok" if b["reload_restore"] == b["server_copy"] == b["second_device"] == "ok" else f'{b["reload_restore"]}/{b["server_copy"]}/{b["second_device"]}'
+                res = "PASS" if keep == "ok" and b["other_student"] == "ok" and b["chapter_tabs"].endswith("ok") and b["gap_graded_and_kept"] in ("ok", "no gap exercise") else "FAIL"
+                r += [b["chapter_tabs"], keep, b["other_student"], b["gap_graded_and_kept"], res, NOTES.get(r[0], "")]
+            else: r += ["not run", "not run", "not run", "not run", "not run", NOTES.get(r[0], "")]
         w.writerows(rows)
     with open(os.path.join(OUT, "book_exercise_issues.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["band", "code", "kap", "chapter", "exercise", "type", "title", "issue"]); w.writerows(issues)

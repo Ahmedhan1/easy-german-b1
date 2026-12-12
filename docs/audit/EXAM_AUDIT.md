@@ -1,5 +1,40 @@
 # Exam audit (level exam, Goethe-style)
 
+## Full-system audit, 2026-12-12: exam by exam
+
+Every exam was checked one by one. The static check (`12_ops/check/exams_audit.mjs`) covers question text, at least 2 options, no empty or repeated option, a key that points at an option, listening that has something to play, the writing and speaking tasks, and the four mock exams of a level sharing no text or task. The results are in **`EXAM_BY_EXAM_TEST_REPORT.csv`**: one row per exam.
+
+| Kind | Exams | Marked questions | Static result |
+|---|---|---|---|
+| Level exam (server-graded, certificate) | 4 (A1, A2, B1, B2): 16 questions + 2 listening clips + writing + speaking each, 60 min | 64 | 4/4 ok |
+| Zwischentest (interim test) | 12 (3 per level), 10 questions each | 120 | 12/12 ok |
+| Probeprüfung (Goethe-format mock exam) | 16 (4 per level), 19–24 questions + 2 listening texts + writing + speaking, the official minutes per module | 339 | 16/16 ok; no shared text or task between the 4 of a level |
+| **Total** | **32 exams** | **523** | **0 broken keys** |
+
+In the Zwischentest data the correct option is always listed first. The app shuffles the options for each student (`quiz()` → `shuffle(q.o, hash(id + i))`), so students do not see this. Not a defect.
+
+### Edge cases (browser and HTTP tests, local)
+
+| Case | Result | Test |
+|---|---|---|
+| Questions only after the start; the answer key is never sent | PASS | `examattempt.js` (EX-05) |
+| Device clock 3 hours ahead: the exam still has 60 minutes (server time) | PASS | `examui.js` |
+| Reload / leave and come back: same attempt, same answers, same clock; the two plays of a recording are kept | PASS | `examui.js`, `levelexam.js` |
+| Two tabs: the second tab cannot hand in again and shows the state | PASS | `examui.js` |
+| Two simultaneous hand-ins (double tap): exactly one accepted, one exam row | PASS | `examattempt.js` (EX-08) |
+| Hand-in after deadline + 10 min grace: counted as time over, marked late, no certificate; 3 minutes late (slow connection) still counts normally | PASS | `examattempt.js` |
+| Another student's exam: attempts are tied to the signed-in user (`user_id`); a hand-in without one's own attempt is refused (409) | PASS | `examattempt.js`, `apisweep.js` |
+| Expired subscription: no level exam (ENT-01) | PASS | `examattempt.js` |
+| Writing and speaking need the trainer's marks before a certificate | PASS | `roles.js` |
+| Mock exam: module timer, a module whose time is up is locked, audio only twice, answers kept after a reload, result + review | PASS | `mockexam.js` |
+
+Mock exams and Zwischentests are practice. Their clock runs in the browser, so changing the device clock changes their timer. They issue no certificate, so this is accepted by design.
+
+Real exam attempts in production were not touched. Production has no `exam_attempts` table yet (the live code predates it), so there was nothing to preserve or lose (`DATABASE_INTEGRITY_REPORT.md`).
+
+---
+
+
 Earlier round: [docs/qa/GOETHE_EXAM_FUNCTIONAL_AUDIT.md](../qa/GOETHE_EXAM_FUNCTIONAL_AUDIT.md) and [EXAM_NAVIGATION_STATE_MODEL.md](../qa/EXAM_NAVIGATION_STATE_MODEL.md). That round fixed EX-01 to EX-04, EX-07 and A11Y-01: answers survive a reload, the clock does not restart, no silent loss, play limits, and a hand-in confirmation. This round closes the server-side gaps.
 
 ## Structure (unchanged)

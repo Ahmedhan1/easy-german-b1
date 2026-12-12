@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-12 — end-to-end audit and QA (branch `claude/peaceful-hopper-z1wh4p`)
+
+Deployment status of this section: see `DEPLOYMENT_REPORT.md` (the live commit is named there, with how it was verified).
+
+### Books
+- **BOOK-03** (`8f24baf2`, `patch_app.py` START_FIX): the Start tab no longer crashes in books 11–16 (154 chapters had no
+  «before you watch» list; the app called `.map` on it). Found by opening every book, not one sample.
+- **CNT-01** (`8f24baf2`): numbered-order exercises accept the numbered answer (band 1 Kap 2 Ü7).
+- **SYNC-01**: on a shared browser the next student no longer sees or inherits the previous student's book notes
+  (`8f24baf2`), course-book answers and saved words (this commit: owner tag `who` from `/api/progress` and `/api/words`,
+  parked per owner in the browser, restored on the owner's next login).
+- **SYNC-02** (`8f24baf2`): text typed offline is pushed as soon as the connection returns, without a reload.
+- **DEP-05**: book pages load `app.js` / `app.css` with a version (`?v=`), so a fixed app reaches students without waiting
+  for the 4-hour browser cache.
+
+### Accessibility
+- **A11Y-09**, **A11Y-10** (`8f24baf2`): unnamed controls found by the page sweep now have names (0 of 25,357 unnamed).
+
+### Tests and tools (no test removed or weakened)
+- New: `inventory.py` (system inventory and route matrix), `apisweep.js` (every API route × visitor/free/paid/trainer/admin,
+  hostile input, isolation, stored XSS; now also forged, expired and re-addressed session cookies), `pagesweep.js`
+  (every page × viewports, controls, axe), `bookwriting.js` (all 23 books: tabs, writing, reload, second device, other student,
+  offline, shared browser; now also Kursbuch answers and words), `exams_audit.py`, `video_audit.py`, `db_integrity.py`,
+  `books_audit.py`, `controls_report.py`, `feature_matrix.py`, `defect_register.py`.
+- `clickall.js` writes each control it pressed with its outcome.
+- Test seed: every book is installed into the local store (bands ≥6 as packs), never into the publish folder (TST-06).
+
+### Reports
+- All 28 reports of the audit brief in `docs/audit/`, the defect register in the audit format (statuses Open … Production
+  verified), evidence in `docs/audit/evidence/`.
+
 ## 2026-12-12 — development cycle 3 (branch `claude/peaceful-hopper-z1wh4p`, not deployed)
 
 ### Books

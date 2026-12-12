@@ -89,8 +89,10 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
 // DEP-02: the reader files are loaded with their content version, and src/assetv.js matches reader/*
 { const AVm = (await import(pathToFileURL(path.join(tmp, "assetv.js")).href)).default, crypto = await import("node:crypto");
   const RD = path.join(here, "../../05_digital/scale/reader"), cur = Object.fromEntries(fs.readdirSync(RD).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => [f, crypto.createHash("sha256").update(fs.readFileSync(path.join(RD, f))).digest("hex").slice(0, 10)]));
+  cur["patch_app.py"] = crypto.createHash("sha256").update(fs.readFileSync(path.join(RD, "../patch_app.py"))).digest("hex").slice(0, 10);
   ok("src/assetv.js matches reader/* (python3 05_digital/scale/tools_stamp_reader.py)", JSON.stringify(cur) === JSON.stringify(AVm), JSON.stringify(cur));
   ok("book pages load /_dabei/reader.js and reader.css with ?v=", src.includes('dv("reader.js")') && src.includes('dv("reader.css")') && !src.includes('src="/_dabei/reader.js"'));
-  ok("the Kursbuch page loads kursbuch.js and .css with ?v=", src.includes('dv("kursbuch.js")') && src.includes('dv("kursbuch.css")')); }
+  ok("the Kursbuch page loads kursbuch.js and .css with ?v=", src.includes('dv("kursbuch.js")') && src.includes('dv("kursbuch.css")'));
+  ok("book pages load app.js and app.css with the patch_app.py version (?v=)", src.includes('app.js?v=${AV["patch_app.py"]') && src.includes('app.css?v=${AV["patch_app.py"]')); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

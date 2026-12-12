@@ -1,0 +1,24 @@
+band,code,level,series,chapters,exercises,open (free writing),gap (typed answers),writing fields total,auto-checked (mc/tf/match/order),exercises whose key cannot give feedback,chapters with a video,chapters with a transcript,transcript lines after the video end,vocabulary entries,vocabulary without de/en,course-book units,course-book recordings,topic videos (reader),static result,browser: chapter tabs render,browser: writing kept (reload / server / 2nd device),browser: other student sees nothing,browser: gap key graded,browser result,defects / notes
+1,A1.1,A1,Easy German A1,13,114,13,28,41,73,1,13,13,0,367,0,20,5,0,ISSUES,78 ok,ok,ok,ok,PASS,CNT-01 (Kap 2 Ü7 numbered order: fixed in the app)
+2,A1.2,A1,Easy German A1,13,112,14,29,43,69,0,13,13,0,366,0,17,2,0,PASS,78 ok,ok,ok,ok,PASS,
+3,A1.3,A1,Easy German A1,13,114,15,27,42,72,0,13,13,0,376,0,17,7,0,PASS,78 ok,ok,ok,ok,PASS,
+4,A1.4,A1,Easy German A1,13,110,16,29,45,65,0,13,13,0,364,0,9,4,0,PASS,78 ok,ok,ok,ok,PASS,
+5,A1.5,A1,Easy German A1,12,99,12,25,37,62,0,12,12,0,317,0,12,4,0,PASS,72 ok,ok,ok,ok,PASS,
+6,A2.1,A2,Easy German A2,32,319,32,127,159,160,0,32,32,0,743,0,11,2,0,PASS,192 ok,ok,ok,ok,PASS,
+7,A2.2,A2,Easy German A2,32,317,32,127,159,158,0,32,32,0,744,0,7,3,0,PASS,192 ok,ok,ok,ok,PASS,
+8,A2.3,A2,Easy German A2,32,307,32,127,159,148,0,32,32,0,730,0,10,7,0,PASS,192 ok,ok,ok,ok,PASS,
+9,A2.4,A2,Easy German A2,32,290,32,127,159,131,0,32,32,0,690,0,9,5,0,PASS,192 ok,ok,ok,ok,PASS,
+10,A2.5,A2,Easy German A2,33,297,33,132,165,132,0,33,33,0,720,0,18,14,0,PASS,198 ok,ok,ok,ok,PASS,
+11,A2.6,A2,Easy German A2,42,375,42,164,206,169,1,42,42,0,941,0,21,10,0,ISSUES,252 ok,ok,ok,ok,PASS,"CNT-02 (Kap 31 Ü6, owner); BOOK-03 (Start tab, fixed)"
+12,B2.1,B2,Easy German B2,23,206,23,91,114,92,0,23,23,0,521,0,20,3,0,PASS,138 ok,ok,ok,ok,PASS,"BOOK-03 (Start tab, fixed)"
+13,B2.2,B2,Easy German B2,23,206,23,91,114,92,0,23,23,0,506,0,23,6,0,PASS,138 ok,ok,ok,ok,PASS,BOOK-03
+14,B2.3,B2,Easy German B2,21,189,21,84,105,84,0,21,21,0,462,0,19,2,0,PASS,126 ok,ok,ok,ok,PASS,BOOK-03
+15,B2.4,B2,Easy German B2,23,203,23,88,111,92,0,23,23,0,500,0,12,1,0,PASS,138 ok,ok,ok,ok,PASS,BOOK-03
+16,B2.5,B2,Easy German B2,23,204,23,89,112,92,0,23,23,0,505,0,16,5,0,PASS,138 ok,ok,ok,ok,PASS,BOOK-03
+21,B1.1,B1,Easy German B1,25,225,25,77,102,123,0,25,25,0,688,0,13,1,0,PASS,150 ok,ok,ok,ok,PASS,
+22,B1.2,B1,Easy German B1,36,324,36,108,144,180,1,36,36,0,993,0,8,4,0,ISSUES,216 ok,ok,ok,ok,PASS,Kap 25 Ü5 item 3: answer '–' = no ending (not a defect)
+23,B1.3,B1,Easy German B1,43,387,43,129,172,215,0,43,43,0,1180,0,8,5,0,PASS,258 ok,ok,ok,ok,PASS,
+24,B1.4,B1,Easy German B1,41,369,41,123,164,205,1,41,41,0,1113,0,9,2,0,ISSUES,246 ok,ok,ok,ok,PASS,"CNT-03 (Kap 11 Ü7, owner)"
+25,B1.5,B1,Easy German B1,28,252,28,84,112,140,0,28,28,0,708,0,9,1,0,PASS,168 ok,ok,ok,ok,PASS,
+26,B1.6,B1,Easy German B1,20,180,20,60,80,100,0,20,20,0,485,0,16,6,0,PASS,120 ok,ok,ok,ok,PASS,
+27,B1.7,B1,Easy German B1,24,216,24,72,96,120,0,24,24,0,576,0,9,5,0,PASS,144 ok,ok,ok,ok,PASS,

@@ -421,6 +421,12 @@ var cleanBook = (js) => {
 };
 // the Grammar Compass of a level opens with a paid book of that level (same rule as the books)
 var kompassOpen = (lic, bs) => !isTrialLic(lic) && bs.some((b) => (lic.books || []).includes(b.no));
+// who: a short fingerprint of the licence (SYNC-01). The book pages keep a local copy of the progress, the course-book
+// answers and "My words"; with it a shared browser keeps the work of different students apart (never merged).
+async function licWho(k) {
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("egp:" + k)))].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+__name(licWho, "licWho");
 async function canOpen(env, req, lic, n) {
   const own = lic.books || [];
   if (own.includes(n)) return true;
@@ -443,8 +449,8 @@ function bookPage(h) {
     .replace(/<span class="logo">EASY<br>GERMAN<\/span>/, '<span class="logo">DABEI<br>DEUTSCH</span>')
     .replace(/<title>Easy German /, '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>dabei Deutsch \xB7 Easy German ')
     .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device unless you tap «Send to my trainer».")
-    .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="${dv("reader.css")}">`)
-    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script><script src="app.js"></script>`);
+    .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css?v=${AV["patch_app.py"] || "0"}"><link rel="stylesheet" href="${dv("reader.css")}">`)
+    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script><script src="app.js?v=${AV["patch_app.py"] || "0"}"></script>`);
 }
 // videos per grammar topic: defaults from KV (dabei:videos, built from i18n/videos.txt), changed by the admin in the
 // platform (D1 settings "videos": {topic: [{id, c, t, d}]} – a topic listed there replaces the default list, [] = no video)
@@ -549,9 +555,7 @@ async function handle(req, env) {
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
-        // who: a short fingerprint of the licence, so a shared browser keeps the progress of different students apart
-        const who = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("egp:" + k)))].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
-        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who }, 200, { "Cache-Control": "no-store" });
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
       }
       if (req.method === "PUT" || req.method === "POST") {
         const txt = await req.text();
@@ -573,7 +577,7 @@ async function handle(req, env) {
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = 0").bind(k).first();
-        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
       }
       if (req.method === "PUT" || req.method === "POST") {
         const txt = await req.text();

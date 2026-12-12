@@ -1,0 +1,13 @@
+# id	status	retest evidence (later lines win)
+BOOK-03	Retested locally	bookwriting 148/0 on all 23 books (evidence/bookwriting.log); before the fix 94/6 (evidence/bookwriting_before_startfix.log)
+SYNC-02	Retested locally	bookwriting: offline text reaches the server when the connection returns
+CNT-01	Retested locally	bookwriting: band 1 Kap 2 Ü7 right order correct, wrong order wrong
+A11Y-09	Retested locally	a11y / pagesweep: 0 unnamed controls in 245 states
+A11Y-10	Retested locally	a11y / pagesweep: 0 unnamed controls in 245 states
+TST-06	Retested locally	bookwriting opens all 23 books from the local seed
+DEP-05	Retested locally	books_unit 39/0 (book pages load app.js/app.css with ?v=)
+CNT-02	Open	owner decision
+CNT-03	Open	owner decision
+VID-01	Open	owner wording
+SEC-08	Open	owner decision
+SYNC-01	Fixed	book notes: bookwriting 148/0; Kursbuch answers and words: extended test not yet run

@@ -1,5 +1,20 @@
 # Book audio audit
 
+## Full-system audit, 2026-12-12
+
+| Check | Result |
+|---|---|
+| Recorded book voices in the private bucket (`dabei-uploads/build/book-voice/index.json`, read-only) | **missing**: "The specified key does not exist". **BOOK-01/02 stay blocked**: the voices job (Piper, about 3 h) only runs in CI, and CI is blocked by billing (ENV-01). This release therefore ships no book voices; readers keep the platform recording or the browser voice, as before. |
+| Exam and listening audio references (every sentence has a recording, no orphan or shared file) | PASS (`audio_refs.mjs`, in the regression) |
+| Course-book MP3s (Kursbuch, band 2 locally): track behind the licence, Range requests, ETag/304, versioned URL | PASS (`kursbuch.js`, `books_unit.mjs`) |
+| Audio stops when leaving the page; plays limited in exams (2×) | PASS (`levelexam.js`, `mockexam.js`) |
+| Speech-to-text comparison of recordings with their text | **Not run in this audit.** There is no STT engine in this environment, and installing Whisper models was not done without approval. The earlier spot check of exam voices is in `docs/qa/AUDIO_DEFECT_REPORT.md` (AU-01/AU-02, owner check). |
+
+Book by book: every chapter of the 23 books has its video and transcript (`BOOK_BY_BOOK_TEST_REPORT.csv`). The 🔊 sentence audio uses the voice sources described below. No audio file was changed in this release.
+
+---
+
+
 Two kinds of audio exist:
 
 1. **Our own interactive books** (23 books, books.dabeideutsch.com/bandN). The 🔊 button reads a sentence aloud using one of three sources:

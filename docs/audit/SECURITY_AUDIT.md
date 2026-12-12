@@ -1,5 +1,37 @@
 # Security audit
 
+## Full-system audit, 2026-12-12 (this release)
+
+Non-destructive only. Every attack test ran against the **local** copy with synthetic data. Against production I made only read-only requests: response headers, pages, visitor refusals, and the read-only database checks.
+
+### New findings
+
+| ID | Severity | OWASP | Finding | Status |
+|---|---|---|---|---|
+| SYNC-01 | High | A01 Broken access control | Books on a **shared browser**: after sign-out, the next student saw the previous student's book notes, course-book answers and saved words. All three were **merged into the next student's account**. | Fixed: licence fingerprint `who` from `/api/progress` and `/api/words`; another licence's copy is parked, never merged. Test `bookwriting.js` (shared browser). |
+| SEC-08 | Low | A07 Identification and authentication failures | Student sessions are stateless signed cookies (180 days). Sign-out removes the cookie in that browser only; a copied cookie keeps working until it expires or the password changes. | Open (owner decision; proposal in `DEFECT_REGISTER.csv`). Expired, stretched, re-addressed and junk cookies are refused (new `apisweep.js` check). |
+
+### Checked in this release
+
+| Area (OWASP Top 10 2021) | How | Result |
+|---|---|---|
+| A01 access control | `apisweep.js`: 92 site routes × 5 roles (579 calls), trainer isolation, permission removal, student data isolation (`?user_id=`), books Worker routes as a visitor | no route open to a lower role |
+| A03 injection | SQL-like strings, `../` paths and `<script>` in every route's id and body; stored XSS through a student name into the admin list | no 5xx; users table intact; the name is shown as text |
+| A04 insecure design | exam clock on the server, single hand-in, entitlement expiry + grace (`examattempt.js`); price computed on the server (`shop.js`) | ok |
+| A05 misconfiguration | CSP and headers on the site and the books (`bookshadow.js` CSP check); live headers after the deploy (`DEPLOYMENT_REPORT.md`) | ok |
+| A07 authentication | session expiry and tampering (`apisweep.js`), reset links single-use, the new password ends other sessions (`mailtest.js`), Google linking (SEC-01, mock) | SEC-08 above |
+| A08 data integrity | book progress merge per licence (SYNC-01); 31 database integrity checks on production (read-only) | clean |
+| Secrets | no token, key or password in commits, reports or screenshots. The test secret in `.dev.vars` is local-only and never committed (gitignored). The Cloudflare token is injected by the proxy and never written to disk. | ok |
+| Public repository | nothing synced to `dabei-deutsch` in this release (`publicsync.mjs` keeps blocking paid content and answer keys) | ok |
+
+### Not done
+
+- No destructive or load testing against production (as the brief requires).
+- No third-party penetration test or automated scanner (for example ZAP) against production.
+- SEC-03 (self-host miniflare advisories) and SEC-05/SEC-06 (public repository contents; the owner will make it private) are unchanged. See below.
+
+## Earlier audit
+
 Scope: `10_platform/public/_worker.js` (all API routes), the account and app pages, production response headers, dependencies, and repository secrets. All tests ran against a local copy with test data. Production was only read with GET/HEAD.
 
 ## Findings

@@ -132,6 +132,19 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
     await R.admin.p.goto(L + '/admin/'); await R.admin.p.waitForSelector('.kpi', { timeout: 20000 }); await R.admin.p.click('.side button[data-v="students"]').catch(() => {}); await R.admin.p.waitForTimeout(2500);
     const injected = await R.admin.p.evaluate(() => [...document.querySelectorAll('img')].some((i) => i.getAttribute('src') === 'x'));
     ok('stored XSS: a name with markup does not run or render as HTML in the admin list', !dialog && !injected);
+    // ---- student sessions: signed cookie dds=<expiry>.<uid>.<HMAC>; an expired, stretched or re-addressed cookie is refused ----
+    { const sec = ((fs.existsSync(path.join(__dirname, '..', '.dev.vars')) ? fs.readFileSync(path.join(__dirname, '..', '.dev.vars'), 'utf8') : '').match(/^SECRET=(.+)$/m) || [])[1];
+      const ck = (await R.free.c.cookies(L)).find((c) => c.name === 'dds');
+      if (sec && ck) {
+        const [, uid] = ck.value.split('.'), sign = (m) => require('crypto').createHmac('sha256', sec.trim()).update(m).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const me = async (v) => { const c = await B.newContext(); await c.addCookies([{ name: 'dds', value: v, url: L }]); const pg = await c.newPage(); await pg.goto(L + '/robots.txt');
+          const st = await pg.evaluate(() => fetch('/api/me', { redirect: 'manual' }).then((r) => r.status).catch(() => 0)); await c.close(); return st; };
+        const past = Date.now() - 60e3, far = Date.now() + 400 * 864e5, soon = Date.now() + 864e5, valid = await me(ck.value), control = await me(`${soon}.${uid}.${sign(`user:${soon}:${uid}`)}`);
+        const expired = await me(`${past}.${uid}.${sign(`user:${past}:${uid}`)}`), stretched = await me(`${far}.${uid}.${ck.value.split('.')[2]}`);
+        const other = paidRow ? await me(`${ck.value.split('.')[0]}.${paidRow.id}.${ck.value.split('.')[2]}`) : 401, junk = await me('x.y.z');
+        ok('sessions: the real cookie works; expired, stretched, re-addressed and junk cookies are refused', valid === 200 && control === 200 && [expired, stretched, other, junk].every((x) => x === 401 || x === 302), JSON.stringify({ valid, control, expired, stretched, other, junk }));
+      } else ok('sessions: local SECRET and student cookie available for the session checks', false, `secret ${!!sec}, cookie ${!!ck}`);
+    }
     for (const k of Object.keys(R)) await R[k].c.close();
   } finally { await B.close(); }
   const SO = process.env.SWEEP_OUT || (process.env.OUT && path.join(process.env.OUT, 'apisweep.tsv')); if (SO) fs.writeFileSync(SO, '# route\trole\tmethod\tstatus\n' + out.join('\n') + '\n');
