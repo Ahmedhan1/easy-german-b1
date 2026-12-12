@@ -48,6 +48,10 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok('Ziel: three levels', /Levels:\s*A1 · A2 · B1/.test(t), t.slice(0, 160));
       ok('Ziel: speaking sessions 0 of 36', /Speaking sessions: 0 of 36 used/.test(t));
       ok('Ziel: personal trainer will be assigned', /assign your personal trainer/.test(t));
+      // with a book licence: the books line is a real link to the books (never a button that navigates the page)
+      sql(`UPDATE users SET lic_key = 'PLANCARD-TEST' WHERE email LIKE 'planziel%'`); await p.reload(); await p.waitForSelector('#planC', { timeout: 20000 });
+      ok('Ziel + book licence: «Open» next to the books is a link to /api/me/books', (await p.locator('#planC li:has(svg use[href*="book-2"]) a[href="/api/me/books"]').count()) === 1);
+      ok('plan card: no line navigates with a script (onclick)', (await p.locator('#planC [onclick]').count()) === 0);
       await p.click('#planC li:has-text("Speaking sessions") button'); await p.waitForTimeout(800);
       ok('Ziel: «Open» next to the sessions opens the sessions page', /#sess/.test(p.url()) || /session/i.test(await p.textContent('#view h1, #view h2').catch(() => '')), p.url());
       await c.close(); }

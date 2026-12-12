@@ -480,11 +480,11 @@
     const e = ME.enrollment, E = ME.ent || {}; if (!e || !E.paid || E.all) return "";
     const pk = (C.packages || []).find((p) => p.id === e.package), lv = (E.levels && E.levels.length ? E.levels : e.levels || []);
     const day = (d) => new Date(d).toLocaleDateString(lang === "ar" ? "ar-EG" : lang, { day: "numeric", month: "long", year: "numeric" });
-    const li = (ic, t, go) => `<li style="display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;border-top:1px solid var(--line,#eee)">${icon(ic)}<span style="flex:1">${t}</span>${go ? `<button type="button" class="btn soft sm" ${go}>${PLX.open}</button>` : ""}</li>`;
+    const li = (ic, t, go) => `<li style="display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;border-top:1px solid var(--line,#eee)">${icon(ic)}<span style="flex:1">${t}</span>${go && go.href ? `<a class="btn soft sm" href="${esc(go.href)}">${PLX.open}</a>` : go ? `<button type="button" class="btn soft sm" ${go}>${PLX.open}</button>` : ""}</li>`;   // a destination outside the app is a link, not a button
     const lg = (v) => `data-lgo='${esc(JSON.stringify([v, String(ME.level || lv[0] || "").slice(0, 2).toUpperCase()]))}'`;
     const items = [
       li("school", PLX.learn, lg("learn")),
-      ME.user.lic_key ? li("book-2", PLX.books, `onclick="location.href='${esc(BOOKS_GO)}'"`) : "",
+      ME.user.lic_key ? li("book-2", PLX.books, { href: BOOKS_GO }) : "",
       li("target", PLX.mock, lg("prep")),
       li("certificate", PLX.exam, `data-go="exam"`),
       li("checklist", PLX.hw, `data-go="hw"`),
