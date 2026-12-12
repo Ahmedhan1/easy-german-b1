@@ -3,7 +3,7 @@
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = fs.readFileSync(path.join(here, "../../05_digital/scale/src/worker.js"), "utf8").replace(/^import ADMIN_HTML from .*$/m, 'const ADMIN_HTML = "<p>admin</p>";');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "books-unit-")); fs.writeFileSync(path.join(tmp, "w.mjs"), src); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/shell.js"), path.join(tmp, "shell.js"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "books-unit-")); fs.writeFileSync(path.join(tmp, "w.mjs"), src); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/shell.js"), path.join(tmp, "shell.js")); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/assetv.js"), path.join(tmp, "assetv.js"));
 const W = (await import(pathToFileURL(path.join(tmp, "w.mjs")).href)).default;
 const store = new Map(), kv = { get: async (k, o) => { const v = store.get(k); return v == null ? null : (o === "json" || (o && o.type === "json")) ? JSON.parse(v) : v; }, put: async (k, v) => { store.set(k, v); }, list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }) };
 const env = { SECRET: "unit-test-secret-at-least-24-chars", ADMIN_PASSWORD: "x", LIC: kv, BOOKS: kv, CANONICAL_HOST: "books.dabeideutsch.com", MAIN_URL: "https://dabeideutsch.com" };
@@ -86,5 +86,11 @@ const cA = await (async () => { const x = await go("https://books.dabeideutsch.c
 r = await go("https://books.dabeideutsch.com/band1/book-data.js", { headers: { Cookie: cA } }); js = await r.text();
 ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEHEIMTEXT-13") && !/"trial"/.test(js));
 // (Compass opening for a paid licence is checked in tests/booksui.js against the real book list; here the list is cached empty)
+// DEP-02: the reader files are loaded with their content version, and src/assetv.js matches reader/*
+{ const AVm = (await import(pathToFileURL(path.join(tmp, "assetv.js")).href)).default, crypto = await import("node:crypto");
+  const RD = path.join(here, "../../05_digital/scale/reader"), cur = Object.fromEntries(fs.readdirSync(RD).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => [f, crypto.createHash("sha256").update(fs.readFileSync(path.join(RD, f))).digest("hex").slice(0, 10)]));
+  ok("src/assetv.js matches reader/* (python3 05_digital/scale/tools_stamp_reader.py)", JSON.stringify(cur) === JSON.stringify(AVm), JSON.stringify(cur));
+  ok("book pages load /_dabei/reader.js and reader.css with ?v=", src.includes('dv("reader.js")') && src.includes('dv("reader.css")') && !src.includes('src="/_dabei/reader.js"'));
+  ok("the Kursbuch page loads kursbuch.js and .css with ?v=", src.includes('dv("kursbuch.js")') && src.includes('dv("kursbuch.css")')); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

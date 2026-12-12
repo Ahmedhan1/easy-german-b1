@@ -4,6 +4,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 // src/worker.js
 import ADMIN_HTML from "./admin.html";
 import { page as shellPage, shellLang, T as ST, cover, LV_COL } from "./shell.js";
+import AV from "./assetv.js";
+const dv = (f) => `/_dabei/${f}?v=${AV[f] || "0"}`;   // versioned reader files (DEP-02)
 var SESSION_DAYS = 365, REFRESH_DAYS = 30, IDLE_DAYS = 60, SELF_REMOVALS = 2;
 var enc = new TextEncoder();
 var b64u = /* @__PURE__ */ __name((buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
@@ -138,7 +140,7 @@ async function kbImage(env, book, page) {
 }
 __name(kbImage, "kbImage");
 var kursbuchShell = /* @__PURE__ */ __name((n) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="/_dabei/kursbuch.css"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="/_dabei/kursbuch.js"></script></body></html>`, "kursbuchShell");
+<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="${dv("kursbuch.css")}"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="${dv("kursbuch.js")}"></script></body></html>`, "kursbuchShell");
 var hex = /* @__PURE__ */ __name((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), "hex");
 async function hmacRaw(key, msg) {
   const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -441,8 +443,8 @@ function bookPage(h) {
     .replace(/<span class="logo">EASY<br>GERMAN<\/span>/, '<span class="logo">DABEI<br>DEUTSCH</span>')
     .replace(/<title>Easy German /, '<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>dabei Deutsch \xB7 Easy German ')
     .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device.")
-    .replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="/_dabei/reader.css">')
-    .replace('<script src="app.js"></script>', '<script src="/_dabei/reader.js"></script><script src="app.js"></script>');
+    .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="${dv("reader.css")}">`)
+    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}"></script><script src="app.js"></script>`);
 }
 // videos per grammar topic: defaults from KV (dabei:videos, built from i18n/videos.txt), changed by the admin in the
 // platform (D1 settings "videos": {topic: [{id, c, t, d}]} – a topic listed there replaces the default list, [] = no video)
@@ -792,7 +794,13 @@ async function handle(req, env) {
         const buf = await env.BOOKS.get(`dabei:kbaud:${kba[1]}:${kba[2]}`, { type: "arrayBuffer", cacheTtl: 86400 });
         if (!buf) return new Response("Not found", { status: 404 });
         const len = buf.byteLength, rg = (req.headers.get("Range") || "").match(/bytes=(\d*)-(\d*)/);
-        const AH = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=86400", ...H };
+        // KB-02: a replaced recording keeps its track number, so the browser revalidates (no-cache + ETag, 304 when unchanged)
+        // instead of keeping a day-old copy; the tag hashes the length and the first/last 64 KB (cheap on the CPU budget)
+        const head = new Uint8Array(buf, 0, Math.min(len, 65536)), tail = len > 65536 ? new Uint8Array(buf, Math.max(65536, len - 65536)) : new Uint8Array(0);
+        const edge = new Uint8Array(head.length + tail.length); edge.set(head); edge.set(tail, head.length);
+        const etag = `W/"${len.toString(36)}-${hex(await crypto.subtle.digest("SHA-1", edge)).slice(0, 16)}"`;
+        const AH = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "private, no-cache", ETag: etag, ...H };
+        if (!rg && (req.headers.get("If-None-Match") || "") === etag) return new Response(null, { status: 304, headers: AH });
         if (rg && (rg[1] || rg[2])) {
           let a = rg[1] ? +rg[1] : len - +rg[2], b = rg[1] && rg[2] ? Math.min(+rg[2], len - 1) : len - 1;
           if (a < 0) a = 0;

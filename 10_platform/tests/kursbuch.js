@@ -74,8 +74,14 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
       if (!x) return null;
       const r = await fetch('/band2/kba/' + x[1] + '/' + x[2] + '.mp3', { headers: { Range: 'bytes=0-99' } });
       const f = await fetch('/band2/kba/A2/1.02.mp3');
+      // KB-02: an ETag and revalidation instead of a day-long cache (a replaced recording keeps its track number)
+      const u = '/band2/kba/' + x[1] + '/' + x[2] + '.mp3', full = await fetch(u, { cache: 'no-store' }), et = full.headers.get('etag'), cc = full.headers.get('cache-control');
+      const again = et ? await fetch(u, { cache: 'no-store', headers: { 'If-None-Match': et } }) : null;
+      window.__kbEtag = [et, cc, again && again.status];
       return [x[0], r.status, r.headers.get('content-type'), (await r.arrayBuffer()).byteLength, f.status];
     });
+    const kbE = await p.evaluate(() => window.__kbEtag || []);
+    ok('course audio: ETag + no-cache, unchanged recording answers 304 (KB-02)', !!kbE[0] && /no-cache/.test(kbE[1] || '') && kbE[2] === 304, JSON.stringify(kbE));
     ok('a band 2 exercise has its recording', !!au, String(au));
     if (au) {
       ok('recording streams in ranges, foreign tracks refused', au[1] === 206 && au[2] === 'audio/mpeg' && au[3] === 100 && au[4] === 404, au.join(' '));
