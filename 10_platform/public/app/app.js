@@ -160,6 +160,8 @@
   let GDATA = null;
   const gdata = async () => GDATA || (GDATA = await fetch("/app/germany.json").then((r) => r.json()));
   const tx = (o) => (o ? o[lang] || o.en || "" : "");
+  // a package name is a plain string, or {ar} / {ar,en,de} after an edit in the admin: never print «[object Object]»
+  const pkName = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.en || v.ar || v.de)) || "");
   const txs = (o) => (o ? o[lang === "de" ? "en" : lang] || o.en || [] : []);
   // «this week» on the dashboard: course, week N of M, this week's homework as a checklist with deadlines, the next step;
   // in the first week also a short «how it works» guide (can be closed). Data: /api/me/assignments (the weekly plan).
@@ -491,18 +493,18 @@
       e.sessions_total > 0 ? li("calendar", PLX.sess(e.sessions_used || 0, e.sessions_total), `data-go="sess"`) : "",
       ME.trainer ? li("user-check", PLX.tr(esc(ME.trainer.name)), "") : pk && pk.ent && pk.ent.trainer ? li("user-check", PLX.trSoon, "") : "",
     ].join("");
-    return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(tx(pk.name) || pk.name)}</b></small>` : ""}</div>
+    return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(pkName(pk.name))}</b></small>` : ""}</div>
       <p class="small mt0" style="margin-bottom:6px"><b>${PLX.lv}:</b> <span class="de">${esc(lv.join(" · "))}</span>${E.until ? ` · <b>${PLX.until}</b> ${day(E.until)}` : ""}${E.grace ? ` <span class="muted">(${PLX.grace(day(E.grace))})</span>` : ""}</p>
       <ul style="list-style:none;margin:0;padding:0">${items}</ul></div>`;
   };
   const pkCards = () => { const num = DD.salesNumber(C), P = (C.packages || []).filter((p) => p.active !== 0 && !p.coming_soon), mine = ME.enrollment && ME.enrollment.package;
     if (!P.length) return "";
-    return `<div class="pks"><h3 class="mt0">${SX.pk}</h3><div class="pkg">${P.map((p) => `<article class="pk${p.highlight ? " hi" : ""}" data-pk="${esc(p.id)}">${typeof p.badge === "string" ? (p.badge ? `<span class="pkb">${esc(p.badge)}</span>` : "") : tx(p.badge) ? `<span class="pkb">${esc(tx(p.badge))}</span>` : ""}<h4 class="de">${esc(tx(p.name) || p.name)}</h4><p class="muted pkt">${esc(tx(p.tagline))}</p>
+    return `<div class="pks"><h3 class="mt0">${SX.pk}</h3><div class="pkg">${P.map((p) => `<article class="pk${p.highlight ? " hi" : ""}" data-pk="${esc(p.id)}">${typeof p.badge === "string" ? (p.badge ? `<span class="pkb">${esc(p.badge)}</span>` : "") : tx(p.badge) ? `<span class="pkb">${esc(tx(p.badge))}</span>` : ""}<h4 class="de">${esc(pkName(p.name))}</h4><p class="muted pkt">${esc(tx(p.tagline))}</p>
       <div class="pkp"><b>${(+p.price_new).toLocaleString()} ${esc(cur())}</b>${+p.price_old > +p.price_new ? `<s>${(+p.price_old).toLocaleString()}</s>` : ""}</div>${tx(p.duration) ? `<p class="small muted mt0">${esc(tx(p.duration))}</p>` : ""}
       <ul class="pkf pkg2">${pkGets(p).map((x) => `<li><b>${esc(x)}</b></li>`).join("")}</ul>
       <ul class="pkf">${txs(p.features).slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${mine === p.id && active ? `<span class="pill" style="background:#E8F7EE">✓ ${PX.own}</span>` : `<button type="button" class="btn ${p.highlight ? "gold" : "navy"} sm pkc" data-pkbuy="${esc(p.id)}">${SX.pick}</button>`}
-      <a class="small pkwa" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + (tx(p.name) || p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
+      <a class="small pkwa" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest && e.target.closest("[data-pkbuy],[data-pkgo]"); if (!b) return;
     const card = b.closest("[data-pk]"), id = card.dataset.pk, pk = (C.packages || []).find((x) => x.id === id); if (!pk) return;
