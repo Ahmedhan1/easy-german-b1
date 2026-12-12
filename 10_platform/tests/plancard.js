@@ -28,6 +28,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     // 1. B1 package: one level, no sessions, no personal trainer
     { const { c, p } = await student('b1', { width: 390, height: 844 }, { levels: ['B1'], package: 'b1', months: 3, sessions: 0 });
       ok('B1: the dashboard shows «Your plan includes»', !!(await p.$('#planC')));
+      if (process.env.OUT) await (await p.$('#planC')).screenshot({ path: require('path').join(process.env.OUT, 'plancard_phone.png') });   // evidence for the report (full check sets OUT)
       const t = await p.textContent('#planC');
       ok('B1: package name and level', /Your plan: .*B1/i.test(t) && /Levels:\s*B1\b/.test(t), t.slice(0, 160));
       ok('B1: access end date from the enrollment', /Access until (\d{1,2} \w+|\w+ \d{1,2},) 20\d\d/.test(t), t.slice(0, 200));
@@ -39,6 +40,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok('B1: every line is at least 40 px tall (touch target)', lis.length >= 6 && lis.every((h) => h >= 40), lis.map(Math.round).join(','));
       await p.click('#planC li:has-text("mock exams") button'); await p.waitForSelector('#mockCard', { timeout: 20000 }).catch(() => {});
       ok('B1: «Open» next to mock exams opens the mock exam card', !!(await p.$('#mockCard [data-mock="4"]')));
+      if (process.env.OUT && (await p.$('#mockCard'))) await (await p.$('#mockCard')).screenshot({ path: require('path').join(process.env.OUT, 'mockcard_phone.png') });
       await c.close(); }
     // 2. Ziel package: three levels, 36 sessions, personal trainer not yet assigned
     { const { c, p } = await student('ziel', { width: 1366, height: 900 }, { levels: ['A1', 'A2', 'B1'], package: 'ziel', months: 9, sessions: 36 });
