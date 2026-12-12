@@ -95,3 +95,16 @@ Course-book MP3s are served with `private, max-age=86400` and cached by track nu
 | KB-01 8 exercises without recording | Medium | Verified: attachments correct; 8 recordings missing from the source material |
 | KB-02 course-book audio caching | Low | Open: recommendation |
 | BA-01, BA-02 (earlier round) | Medium | Fixed in code, not deployed |
+
+## Development cycle 2 (2026-12-12)
+
+| ID | Change | Commit | Verified |
+|---|---|---|---|
+| KB-02 / DEP-02 | Course-book audio (`/kba/…`): ETag + `Cache-Control: no-cache` + 304, so a corrected track reaches students at once. Book reader scripts: versioned URLs via `dv()` (`?v=` hash from `tools_stamp_reader.py`, checked by `--check` in fast_check) | `fe533335` | Local: `books_unit` 38/38, `kursbuch` 27/27 |
+| BV-01 | The voice recording is its own workflow (`book-voices.yml`). It uploads `<band>.tgz` plus `index.json` to the private R2 bucket `dabei-uploads/build/book-voice/`. The deploy (`deploy.yml`) downloads them and no longer depends on a test in the same run | `943a723a` | actionlint 0 findings. **Not run** (Actions billing) |
+| — | Shadowing recorder in the reader (record, play back): works; it does not upload to the trainer (partial, P12) | — | `bookvideos` 35/35 |
+
+`/_dabei/v/band1.json` still returns 404 in production: **voices are not live**. To make them live (owner approval):
+1. Actions billing.
+2. Run *Book voices* once (~3 h).
+3. Run *Deploy* with `books`.

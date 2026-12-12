@@ -34,3 +34,14 @@ Rule 15 applies to everything here: no learning content, exam answer, audio scri
 - **Level exams** exist for A1, A2, B1 and B2, each with all 5 parts.
 - **Interim tests:** 3 per level.
 - **Grammar Compass, videos and learn files** are gated by `mayRead`. `tests/levellocks.js` checks that each level opens only its own files.
+
+## Development cycle 2 (2026-12-12)
+
+| ID | Before | Now |
+|---|---|---|
+| SUB-01 | Read as «1 full exam per level». The training area actually already had one full Goethe-format mock exam with rotating content | **4 numbered mock exams per level**, built from the existing items with no overlap (exam *n* = set *n−1*; 15 reading, 20 listening, 10 writing and 8 speaking items per level are enough). No item was written or changed. Module times are shorter than the official ones; the screen says so |
+| BV-01 / BOOK-01 | Voices made in CI, dropped when any test failed | Voices are now made by their own workflow and stored in the private R2 bucket; the deploy takes them from there (`book-voices.yml`, `deploy.yml`). **Still not live:** it needs CI (billing) and one books deploy (owner approval) |
+| SUB-03 | Visa steps, job openings, community contacts, CV and interview training | Unchanged: the owner must confirm who delivers it (PRODUCT_COMPLETENESS_REPORT.md, «owner» rows). Nothing about visas, universities or jobs was written |
+| COM-03 | «217 video lessons» on the home page | Not verified: the count lives in the production DB. W10 asks the owner to confirm the count (23 books · 597 chapters · 80 video topics were found) |
+
+Still missing, unchanged: telc- and ÖSD-specific formats, C1 content, 8 course-book CD tracks (KB-01) and the voice C re-recordings (AU-02).

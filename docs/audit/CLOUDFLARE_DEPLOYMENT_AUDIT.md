@@ -82,3 +82,25 @@ I changed no workflow. Actions cannot run (ENV-01), so a workflow change could n
 4. **Not recommended after all: deploying the site from the public `dabei-deutsch` repository.** Its minutes are free, but it cannot hold the subscriber lesson files: they must stay private, and they already leaked there (SEC-05, SECURITY_AUDIT.md). The public repository can still deploy the books Worker, whose content lives in KV.
 
 The owner should choose between 1+2 (faster, uses more parallel minutes) and 3 (saves minutes).
+
+## 8. Development cycle 2 (2026-12-12): what changed
+
+| Item | Status | Detail |
+|---|---|---|
+| §4 DEP-02, KB-02 | **Fixed in code** (`fe533335`) | Both reader script URLs carry the same content hash (`src/assetv.js`, written by `tools_stamp_reader.py`; `--check` in the fast check). Course-book audio is sent with ETag + `no-cache` and answers 304, so a replaced track is heard at once while unchanged tracks cost no download |
+| §7.1 shards | **Implemented** (`943a723a`) | `check` matrix with input `shards` (4 by default; 1/6/8 possible). Shards are balanced by measured duration (`12_ops/check/durations.tsv`, LPT). clickall is split in 4 parts, which was the long pole. Simulated maxima: 4 shards 20.9 min, 6 shards 14.0, 8 shards 10.5. A `gate` job sets the commit status `full-check` |
+| §7.2 voices | **Implemented** | `book-voices.yml` runs on its own and uploads to the private R2 bucket `dabei-uploads/build/book-voice/`. The deploy no longer `needs` it |
+| deploy | **Implemented** | `deploy.yml` (reusable + manual). It refuses a commit without a successful `full-check` status and runs only in `ahmedhan1/easy-german-b1`, never from the public mirror |
+| fast check | **Implemented** | `fast-check.yml` + `12_ops/check/fast_check.sh`: syntax, stamps, unit tests, type check, public sync safety. About 11 s locally on every push (docs-only pushes are skipped) |
+| §6 CI-05 | Open (owner) | Deploys still come from a feature branch; merge and release from one branch |
+| ENV-01 | **Blocked** | Actions billing. Nothing above was run in CI. Each change was checked with actionlint (0 findings), a local run of the same scripts and a simulated shard split |
+
+Wall-time estimate (not measured in CI):
+
+| | Before | After |
+|---|---|---|
+| Check | 68–84 min, measured from the API | ~21 min + ~4 min setup with 4 shards |
+| Deploy | 3–6 min, measured | Unchanged; no longer waits for voices |
+
+Billed minutes per release rise by about 3 × 4 min of setup. With the fast check alone a push costs about 1–2 minutes.
+Every test still gates a deploy; no test was removed.

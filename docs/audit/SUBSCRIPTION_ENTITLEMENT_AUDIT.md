@@ -52,3 +52,30 @@ The app keeps an ended subscription open for `grace_days` (7) after the end date
 2. **SUB-02:** should B1 students get trainer review (`trainer: true`), or should the text be changed?
 3. **SUB-03:** confirm who delivers visa, job and community support, so support staff know it is promised.
 4. Books vs. app grace period (above).
+
+## Development cycle 2 (2026-12-12)
+
+* **SUB-01** closed in code: 4 numbered timed mock exams per level (EXAM_AUDIT.md). The wording «full» needs W6 (owner).
+* **SUB-02** reclassified: B1 homework is reviewed by the trainer team (review queue for every enrolled student); the
+  flag `trainer:false` means *no personal trainer*. Wording W2 proposed.
+* **SUB-04** (new, fixed): the dashboard shows «Your plan includes», computed from the enrollment and the server's
+  entitlements, never from sales text:
+
+| Line | Shown when | Source |
+|---|---|---|
+| Levels · access until · grace period | paid enrollment | `ent.levels`, `ent.until`, `ent.grace` |
+| All lessons of these levels | always (paid) | content buckets per level (403 otherwise) |
+| Interactive course books | the account has a book licence | `user.lic_key` |
+| 4 mock exams + 3 interim tests per level | always (paid) | level content |
+| Level exam + certificate | always (paid) | exam attempts on the server |
+| Weekly homework reviewed by the trainers | always (paid) | review queue |
+| Instant AI feedback | always (paid) | `/api/ai/*` (signed-in) |
+| German for your job | always (paid) | `paid` bucket |
+| Speaking sessions used / total | `sessions_total > 0` | enrollment + bookings |
+| Your trainer / «will be assigned soon» | trainer assigned / package includes one | `users.trainer_id` / package `ent.trainer` |
+
+Test `plancard.js` 15/15 (Local verified): b1 (no sessions line, no trainer line), ziel (A1 · A2 · B1, 0 of 36
+sessions, trainer soon), no subscription (no card), buttons open the right pages, no overflow, no JS errors.
+
+* Promise-by-promise check of every package: `COMMERCIAL_PROMISES_MATRIX.csv`. Wording proposals:
+  `PRODUCT_COMPLETENESS_REPORT.md` (W1–W10). **No price, package row or billing rule was changed.**

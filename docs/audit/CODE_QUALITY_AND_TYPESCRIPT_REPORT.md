@@ -49,3 +49,23 @@ None of this changes runtime behaviour or deploys, which is why it is safe for a
 - **Lazy migrations.**
   - New tables are created with `CREATE TABLE IF NOT EXISTS` on first use.
   - `migrations/*.sql` are the record. `0011_exam_attempts.sql` follows that pattern; it is additive and rollback is `DROP TABLE exam_attempts`.
+
+## Development cycle 2 (2026-12-12): gradual type checking in place (CQ-01, `58404d59`)
+
+* `10_platform/tools/typecheck/`: TypeScript 5.9.3 + `@cloudflare/workers-types` (pinned, `package-lock.json`).
+  These are dev-only tools: nothing is added to the site and there is no build step.
+* `tsconfig.json`: `checkJs`, `allowJs`, `noEmit`, non-strict, for `public/_worker.js` (the API and all money, entitlement
+  and exam code).
+* **0 errors** in checkJs mode after 6 small JSDoc fixes. One of them was a real bug class: `isoWeek` did arithmetic on
+  `Date` objects; it now uses `getTime()`.
+* Strict mode: 673 errors (498 are TS7006 «parameter implicitly any»). This is recorded as a **ratchet**:
+  `strict_baseline.txt`. The test fails if the count rises, so new code cannot add untyped parameters to the total.
+* `tests/typecheck.mjs` is in `fast_check.sh` and in the full check (2/2, Local verified).
+
+No conversion to `.ts` files, as recommended above: the worker is deployed as-is, and a conversion would add a build
+step to a working pipeline for no user benefit.
+
+Next steps:
+1. Add JSDoc types to the D1 row shapes.
+2. Lower the strict baseline file by file.
+3. Extend `include` to `app/learn.js` and `app/app.js`.

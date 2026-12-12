@@ -72,3 +72,35 @@ On phones the app menu is sticky at 115 px, so the bar is placed right under it 
 1. Revert the commit. The old client ignores the `attempt` field.
 2. The `exam_attempts` table can stay (unused) or be dropped (`DROP TABLE exam_attempts`).
 3. Exam results already stored in `exams` are unchanged by either step.
+
+## Development cycle 2 (2026-12-12)
+
+### SUB-01 – four timed mock exams per level (implemented, `d0f8e4e7`)
+The earlier finding («one full exam per level») missed that a full mock exam already existed (`mockExam` in
+`app/learn.js`): 4 modules, a timer per module, listening twice inside the question, answers kept after reload or loss
+of connection, a module locked when its time is up and the exam moving on, hand-in with an inline confirmation,
+result per module (Lesen/Hören marked automatically; Schreiben/Sprechen by the official-style checklist), review of
+every answer with the explanation, and writing sent to the trainer.
+Its content rotated on each new attempt. It is now **four fixed exams per level** (exam *n* = content set *n−1*):
+
+| Level | Reading texts | Listening scenes | Writing tasks | Speaking tasks | Distinct sets of (2 + 2 + 1 + 1) |
+|---|---|---|---|---|---|
+| A1 / A2 / B1 / B2 | 15 each | 20 each | 10 each | 8 each | 4 without any overlap (needs 8 / 8 / 4 / 4) |
+
+Navigation follows the exam: module tabs (Lesen, Hören, Schreiben, Sprechen) with the number of open questions,
+previous/next module, one hand-in for the whole exam. Listening has a play counter (two plays). Writing has a live
+word counter with the target range. It is the same pattern as before, now numbered.
+
+Honesty: the card and the result say «Practice exams by dabei in the Goethe format – not official Goethe-Institut
+exams». Module times are a short version (B1: 25/15/30/12 min vs. official 65/40/60/15); the screen shows both.
+
+Tests (Local verified): `mockexam.js` 63/63 on a phone (en) and a desktop (ar): 4 numbered exams on the card,
+not-official note, timer, module tabs, two-play limit, answers kept after reload, locked module after its time,
+hand-in, result + review, best result saved on the server (`B1#1`), exam 2 shares no item with exam 1, card states
+(best % / in progress), «repeat» starts empty.
+Level exam: `examattempt` 33, `examui` 25, `levelexam` – unchanged, still passing.
+
+### Not done
+* No telc- or ÖSD-specific task types (content gap; needs a verified source).
+* Speaking is self-rated with the checklist in the mock exam (plus AI assessment and trainer sessions elsewhere).
+  There is no live examiner partner.

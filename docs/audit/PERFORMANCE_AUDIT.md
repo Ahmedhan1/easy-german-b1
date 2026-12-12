@@ -40,3 +40,23 @@ CHROME_PATH=/path/to/chromium npx lighthouse@12 https://dabeideutsch.com/shop/ -
 - The new exam attempt adds one indexed query (`exam_attempts_open`) per exam GET/POST.
 - `entitlements()` reads the settings row only for subscriptions past their end date, so active students pay no extra query.
 - No load test was run against production. A k6 script exists for local load testing (`tests/life_load.k6.js`).
+
+## Development cycle 2 (2026-12-12): layout shifts fixed (local)
+
+Measured locally (wrangler pages dev, Playwright, `tests/cls.js`, first visit with no cache). Production stays at the baseline until the deploy.
+
+| Page | CLS before (local) | CLS after (local) | Fix |
+|---|---|---|---|
+| `/` home | 0.082 | 0.004 | `#flash` bar space reserved on the first visit (41 px; 99 px on phones in en/de); `body>main{min-height:100vh}` |
+| `/shop/` | 0.568 | 0.002 | PERF-01: Arabic pills pre-rendered, hero price placeholder, `:empty` min-heights for the bundle, books, tabs and search |
+| `/test/` | 0.156 | 0.004 | PERF-02: main min-height + flash space |
+| `/account/` | 0.056 | 0.029 | PERF-03 partly: flash space; the Google button and Turnstile are third-party |
+
+`tests/cls.js` covers 6 URLs on phone and desktop, with a limit of CLS < 0.1. It fails on the old shop (0.542), so it guards the fix.
+Result: **12/12 (Local verified)**.
+
+The student app now shows a skeleton (`aria-busy`) instead of an empty page while its data loads.
+
+Open:
+* Cover images (~4 MB of JPEG on `/shop/`): WebP 300 px covers need a books deploy.
+* Long cache with `immutable` for versioned assets: needs a zone setting change (owner).

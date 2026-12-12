@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-12 — development cycle 2 (branch `claude/peaceful-hopper-z1wh4p`, not deployed)
+
+### Security and the public mirror
+- **SEC-05, SEC-06** (`bfbc15bf`): `12_ops/sync_deploy_repo.sh` no longer copies the level-exam answer key or the
+  subscriber lesson files into the public repository. `tests/publicsync.mjs` (11/11) checks it on every fast check.
+  Nothing was pushed to the public repository.
+
+### Exams
+- **SUB-01** (`d0f8e4e7`, `2a83afa2`): four numbered, timed mock exams per level (Goethe format, all four modules), each
+  with its own texts and tasks and its own best result, and the «not official» note. No item was written or changed.
+
+### Subscriptions
+- **SUB-04** (`fea956d4`, `ae8375a5`): the dashboard card «Your plan includes» is built from the account's real
+  entitlements (levels, access date, grace, books, exams, homework, sessions used, trainer).
+- **UI-12** (`bcf106f6`): a package name saved as `{ar}` never shows as «[object Object]».
+
+### Books and audio
+- **DEP-02, KB-02** (`fe533335`): versioned book reader scripts; course-book audio is revalidated (ETag/304), so a
+  corrected track is heard at once.
+- **BV-01** (`943a723a`): book voices are recorded by their own workflow and stored in the private R2 bucket. The
+  deploy no longer drops them when an unrelated test fails.
+
+### Design, accessibility, layout
+- **PERF-01..03** (`98e88bb9`, `234c10c5`): layout shifts fixed. Local CLS: shop 0.568 → 0.002, test 0.156 → 0.004,
+  home 0.082 → 0.004, account 0.056 → 0.029. `bbbc29fe` was a worker approach that did not apply and was reverted.
+- **A11Y-03..08** (`c387bafa`): contrast, labels, alt text, button names; visible focus ring; reduced motion; loading
+  skeleton in the app; spacing and state tokens in `site.css`.
+
+### Code quality and pipeline
+- **CQ-01** (`58404d59`): the worker type-checks with 0 errors (TypeScript checkJs + Workers types, pinned dev-only
+  tools). Strict-mode ratchet at 673.
+- **DEP-03** (`943a723a`):
+  - `fast_check.sh` (~11 s) runs on every push;
+  - the full regression runs in duration-balanced parallel shards (clickall split into 4);
+  - a commit status gate;
+  - the deploy runs only for a validated commit of the private repository.
+  Validated locally and with actionlint. **Not run in CI** (Actions billing).
+
+### Tests added or hardened
+- New:
+  - `publicsync.mjs`, `plancard.js`, `cls.js`, `typecheck.mjs`, `a11y.js`;
+  - `mockexam.js` extended, `books_unit` and `kursbuch` extended.
+- `bookvideos.js` waits for the recording state instead of a fixed 400 ms (`b845f7d8`). This is not weakened: it waits
+  up to 3 s for the same state.
+
+### Reports
+`c387bafa`, `e2c2abfa` and the final report commit: completeness, commercial promises, deployment optimization, UI
+library evaluation, design system, UI/UX improvement, defect register (62), coverage matrix; cycle-2 sections in every
+other report.
+
 ## 2026-12-11 — audit and fix round (branch `claude/peaceful-hopper-z1wh4p`, not deployed)
 
 ### Security

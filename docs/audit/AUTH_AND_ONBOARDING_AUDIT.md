@@ -49,3 +49,14 @@ Both certificates (the level certificate and the placement test certificate) pri
 - The real Google flow (popup, One Tap, FedCM) cannot be completed in the sandbox: there is no Google account, and `gis` is blocked (ENV-02).
 - The server path is tested through `GOOGLE_MOCK`, which accepts the token info directly and only on localhost.
 - A manual check on production after deploy is listed in PRODUCTION_READINESS_REPORT.md.
+
+## Development cycle 2 (2026-12-12)
+
+The sign-in and registration code was not changed in this cycle. After registration and payment the student now sees what they
+bought: the dashboard card «Your plan includes» (SUB-04, SUBSCRIPTION_ENTITLEMENT_AUDIT.md).
+Accessibility of the sign-in pages was checked with axe (`tests/a11y.js`): `/account/` had no critical or serious
+violation; the admin sign-in had a missing logo alt and labels without `for` (A11Y-04, fixed).
+Regression: `onboarding` 29, `subscribe` 18, `flow97c` 50 (Local verified).
+
+Still open from the first round: Turnstile size (third-party), the Google button inserted late (CLS 0.029 locally,
+below the 0.1 limit).
