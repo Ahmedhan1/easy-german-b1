@@ -5,6 +5,7 @@ Sources (all in docs/audit/evidence/):
   defect_register_prev.csv   the register of the earlier rounds (old columns, kept unchanged as history)
   defects_e2e_cycle.json     defects found in the end-to-end audit
   defect_status.tsv          id <TAB> status <TAB> retest evidence   (later lines win; written after each run)
+  defect_updates.json        later fixes of earlier defects: {id: {fix, regression_test, limits, ...}}
 
 Statuses: Open, Reproduced, Fixed, Retested locally, CI verified, Staging verified,
 Production verified, Blocked, Not applicable.  A changed line of code alone is "Fixed",
@@ -20,7 +21,7 @@ STATUSES = ["Open", "Reproduced", "Fixed", "Retested locally", "CI verified", "S
 COLS = ["id", "page", "role", "severity", "reproduction", "expected", "actual", "evidence", "root_cause",
         "fix", "regression_test", "retest", "status", "status_history", "limits", "commit"]
 # fixes that were checked by reading the code only: no test proves them, so they stay "Fixed"
-CODE_ONLY = {"SEC-02", "ONB-04", "A11Y-08", "BA-01", "BA-02"}
+CODE_ONLY = {"ONB-04", "A11Y-08", "BA-01", "BA-02"}
 
 
 def old_status(sid, s):
@@ -66,6 +67,16 @@ def main():
             by[sid]["status"] = status
             if retest:
                 by[sid]["retest"] = retest
+    # later fixes of earlier defects: defect_updates.json {id: {column: new text}} (the earlier text stays in git history)
+    up = os.path.join(EV, "defect_updates.json")
+    if os.path.exists(up):
+        for sid, cols in json.load(open(up, encoding="utf-8")).items():
+            if sid not in by:
+                sys.exit(f"defect_updates.json: unknown id {sid}")
+            bad = set(cols) - set(COLS) - {"_note"}
+            if bad or "status" in cols:
+                sys.exit(f"defect_updates.json: {sid}: columns {bad or {'status'}} cannot be set here (status goes in defect_status.tsv)")
+            by[sid].update({k: v for k, v in cols.items() if k != "_note"})
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate defect ids")

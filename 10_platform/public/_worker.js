@@ -883,6 +883,8 @@ async function userSession(env, req) {
   if (!u || u.status === "blocked" || u.status === "archived" || u.role === "trainer" || u.role === "admin") return null;
   // a session started before the last password change is no longer valid (issued = exp - 180 days)
   if (u.pw_changed && +exp - 180 * 864e5 < Date.parse(u.pw_changed) - 2000) return null;
+  // SEC-08: «sign out on all devices» ends every session issued up to that moment
+  if (u.signed_out && +exp - 180 * 864e5 <= Date.parse(u.signed_out)) return null;
   return u;
 }
 async function userCookie(env, uid) {
@@ -1180,6 +1182,13 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, needPhone: !u.phone }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
   if (p === "/api/auth/logout") return json({ ok: true }, 200, { "Set-Cookie": "dds=; Path=/; Max-Age=0" });
+  // SEC-08: end the sessions of this account on every device (a copied cookie stops working too)
+  if (p === "/api/auth/logout-all" && req.method === "POST") {
+    const u = await userSession(env, req); if (!u) return json({ ok: false }, 401);
+    await DB.prepare("ALTER TABLE users ADD COLUMN signed_out TEXT").run().catch(() => {});
+    await DB.prepare("UPDATE users SET signed_out = ?2 WHERE id = ?1").bind(u.id, new Date().toISOString()).run();
+    return json({ ok: true }, 200, { "Set-Cookie": "dds=; Path=/; Max-Age=0" });
+  }
 
   const u = await userSession(env, req);
   if (!u && p === "/api/me/books") return new Response(null, { status: 302, headers: { Location: "/account/?next=/api/me/books", "Cache-Control": "no-store" } });

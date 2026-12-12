@@ -31,7 +31,7 @@ const BANDS = (process.env.BANDS || '1,2,11,12,13,14,15,16').split(',').filter(B
 const OUT = process.env.OUT || fs.mkdtempSync(path.join(os.tmpdir(), 'live-behaviour-'));
 // defects that are already in production before this release (registered in docs/audit/defect_register.md):
 // a FAIL line naming one of them is reported as KNOWN, is not a regression of this release and no reason to roll back
-const KNOWN = ['SYNC-03'], knownFails = [];
+const KNOWN = [], knownFails = [];   // SYNC-03 was listed here until its fix (books Worker keepKb)
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); return c; };
 const stamp = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
@@ -57,10 +57,17 @@ async function restore(call, s) {
   // progress: the server keeps the newest write, so the old data goes back one millisecond after the test's last write
   // (not further ahead: a later stamp would make the server refuse the licence's next real writes for a while)
   const cur = await snapshot(call);
-  for (const n of BANDS) await call('/api/progress?band=' + n, { method: 'PUT', body: JSON.stringify({ data: s.progress[n] || {}, updated: Math.max(Date.now(), cur.updated[n] + 1) }) });
+  // course-book answers ("kb"): the server keeps the newest kb.t (SYNC-03), so the original answers go back with a new t
+  // (no answers before → an empty set)
+  for (const n of BANDS) { const d = Object.assign({}, s.progress[n] || {}), had = cur.progress[n] && cur.progress[n].kb;
+    if (had) d.kb = Object.assign({ a: {}, d: {} }, d.kb || {}, { t: Math.max(Date.now(), (+had.t || 0) + 1) });
+    await call('/api/progress?band=' + n, { method: 'PUT', body: JSON.stringify({ data: d, updated: Math.max(Date.now(), cur.updated[n] + 1) }) }); }
   await call('/api/words', { method: 'PUT', body: JSON.stringify({ data: { w: (s.words && s.words.w) || {} }, updated: Date.now() }) });
-  const now = await snapshot(call), same = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
-  const bad = BANDS.filter((n) => !same(now.progress[n], s.progress[n])); if (!same(now.words && now.words.w, s.words && s.words.w)) bad.push('words');
+  // compare without the kb timestamp; an empty kb counts as none
+  const norm = (x) => { const o = Object.assign({}, x || {}); if (o.kb) { const k = Object.assign({}, o.kb); delete k.t;
+    if (!Object.keys(k.a || {}).length && !Object.keys(k.d || {}).length) delete o.kb; else o.kb = k; } return o; };
+  const now = await snapshot(call), same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+  const bad = BANDS.filter((n) => !same(now.progress[n], s.progress[n])); if (JSON.stringify((now.words && now.words.w) || {}) !== JSON.stringify((s.words && s.words.w) || {})) bad.push('words');
   return bad;
 }
 
@@ -86,6 +93,14 @@ async function restore(call, s) {
     const ba = await restore(ca, sa), bb = await restore(cb, sb);
     ok('test licences: book data put back as it was before the check', !ba.length && !bb.length, [...ba.map((x) => 'A ' + x), ...bb.map((x) => 'B ' + x)].join(', '));
   } else console.log('SKIP books behaviour: set LIC_A and LIC_B (two standalone test licences) to run it');
+
+  { // PERF-03 (no account needed): the sign-in view does not load the anti-bot script; the register form does
+    const b = await chromium.launch(), p = await (await b.newContext()).newPage(), seen = [];
+    p.on('request', (r) => { if (/challenges\.cloudflare\.com/.test(r.url())) seen.push(r.url()); });
+    await p.goto(SITE + '/account/', { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(2000);
+    const atLogin = seen.length; await p.click('#tR').catch(() => {}); await p.waitForTimeout(4000);
+    ok('PERF-03: the sign-in page does not load Turnstile; the register form does', atLogin === 0 && seen.length > 0, `at sign-in ${atLogin}, after «register» ${seen.length}`);
+    await b.close(); }
 
   if (process.env.APP_LOGIN && process.env.APP_PASSWORD) {
     const b = await chromium.launch(), p = await (await b.newContext()).newPage(), errs = [];

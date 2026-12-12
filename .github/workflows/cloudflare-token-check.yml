@@ -1,0 +1,41 @@
+# Read-only check of the repository secret CLOUDFLARE_API_TOKEN: is it active, and can it reach every resource the
+# deploy uses (books Worker, both Pages projects, D1 dabei, KV books/licences, R2 dabei-uploads)? Nothing is written,
+# the token is never printed (GitHub masks it, and no command echoes it). Write rights are proven by the deploy itself.
+# Runs by hand (Actions → "Cloudflare token check" → Run workflow) and when this file changes.
+name: Cloudflare token check
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/cloudflare-token-check.yml"]
+permissions: { contents: read }
+concurrency: { group: cf-token-check, cancel-in-progress: true }
+jobs:
+  token:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+      CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: { sparse-checkout: "05_digital/scale/wrangler.toml\n10_platform/wrangler.toml", sparse-checkout-cone-mode: false }
+      - name: Token present and active
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::The repository secret CLOUDFLARE_API_TOKEN is missing or empty"; exit 1; }
+          api() { curl -s --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }
+          st=$(api "accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | python3 -c "import json,sys; d=json.load(sys.stdin); print((d.get('result') or {}).get('status','') if d.get('success') else '')")
+          [ -n "$st" ] || st=$(api "user/tokens/verify" | python3 -c "import json,sys; d=json.load(sys.stdin); print((d.get('result') or {}).get('status','') if d.get('success') else 'invalid')")
+          echo "::notice::token status: $st"; [ "$st" = active ] || { echo "::error::token is not active ($st)"; exit 1; }
+      - name: Read access to every deploy target
+        run: |
+          rc=0; W="npx --yes wrangler@4"
+          chk() { local name="$1"; shift; if out=$("$@" 2>&1); then echo "::notice::OK   $name"; else rc=1; echo "::error::FAIL $name: $(tail -2 <<<"$out" | tr '\n' ' ' | cut -c1-200)"; fi; }
+          chk "Workers: books Worker easygerman-a1 (deployments)" bash -c "cd 05_digital/scale && $W deployments list --name easygerman-a1 --json | python3 -c 'import json,sys; assert json.load(sys.stdin)'"
+          for p in dabeideutsch easydeutsch; do chk "Pages: $p (deployments)" bash -c "$W pages deployment list --project-name $p --environment production --json | python3 -c 'import json,sys; assert json.load(sys.stdin)'"; done
+          chk "D1: dabei (read-only SELECT)" bash -c "cd 10_platform && $W d1 execute dabei --remote --json --command 'SELECT COUNT(*) AS n FROM users' | python3 -c 'import json,sys; assert json.load(sys.stdin)[0][\"success\"]'"
+          for ns in 300c649da8424f6e86522549cb0b89f4 17a4d70090de4f6ebdebd0bcf622b5d2; do
+            chk "KV: namespace $ns (list keys)" bash -c "curl -sf --max-time 30 -H \"Authorization: Bearer \$CLOUDFLARE_API_TOKEN\" 'https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces/$ns/keys?limit=10' | python3 -c 'import json,sys; assert json.load(sys.stdin)[\"success\"]'"; done
+          chk "R2: bucket dabei-uploads" bash -c "$W r2 bucket list | grep -q dabei-uploads"
+          [ $rc = 0 ] && echo "### Cloudflare token: active, every deploy target readable" >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

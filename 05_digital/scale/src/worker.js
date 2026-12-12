@@ -538,6 +538,15 @@ var worker_default = {
     return res;
   }
 };
+// SYNC-03: keep the stored course-book answers unless the incoming copy carries answers that are at least as new
+function keepKb(prevText, data) {
+  let pk; try { pk = (JSON.parse(prevText) || {}).kb; } catch (e) { return data; }
+  if (!pk || typeof pk !== "object") return data;
+  const nk = data.kb;
+  if (nk && typeof nk === "object" && (+nk.t || 0) >= (+pk.t || 0)) return data;
+  return Object.assign({}, data, { kb: pk });
+}
+__name(keepKb, "keepKb");
 async function handle(req, env) {
   {
     const u = new URL(req.url), p = decodeURIComponent(u.pathname), ip = req.headers.get("CF-Connecting-IP") || "0";
@@ -563,6 +572,11 @@ async function handle(req, env) {
         let b; try { b = JSON.parse(txt); } catch (e) { return json({ ok: false }, 400); }
         if (!b || typeof b.data !== "object" || Array.isArray(b.data)) return json({ ok: false }, 400);
         const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
+        // SYNC-03: the course-book answers ("kb") are written only by the course-book page, which merges before it writes.
+        // A book app sends the whole band copy, with an old "kb" or none: the stored answers are kept unless the
+        // incoming ones are at least as new (kb.t), so opening a book never puts older answers back.
+        const prev = await env.PDB.prepare("SELECT data FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
+        if (prev) b.data = keepKb(prev.data, b.data);
         await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated WHERE excluded.updated >= book_progress.updated").bind(k, band, JSON.stringify(b.data), upd).run();
         return json({ ok: true, updated: upd });
       }

@@ -57,6 +57,10 @@ if [ "$BOOKS_ONLY" = 0 ]; then
   js=$(get "$SITE/app/$lv"); ok "UI-15: learn.js offers «add words» only for loadable lists and reports the result" $(grep -q 'starterNone' <<<"$js" && grep -q 'LV.filter((l) => ((F0' <<<"$js" && echo 1 || echo 0) "$lv"
   adm=$(get "$SITE/admin/"); ok "PERF-04: admin names only newly added fields" $(grep -q 'PERF-04' <<<"$adm" && ! grep -q 'f.labels && f.labels.length' <<<"$adm" && echo 1 || echo 0)
   ok "A11Y-09/10: admin names its fields" $(grep -q 'const nameField' <<<"$adm" && echo 1 || echo 0)
+  # SEC-08: «sign out on all devices» exists (a visitor gets 401, the old code has no such route) and the account page offers it
+  c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 -X POST -H 'content-type: application/json' -d '{}' "$SITE/api/auth/logout-all"); ok "SEC-08: /api/auth/logout-all exists and refuses a visitor" $([ "$c" = 401 ] && echo 1 || echo 0) "$c"
+  av2=$(grep -o 'app\.js?v=[0-9a-f]*' <<<"$app" | head -1); js=$(get "$SITE/app/$av2"); ok "SEC-08: the account page offers «sign out on all devices»" $(grep -q 'acctOutAll' <<<"$js" && echo 1 || echo 0) "$av2"
+  acc=$(get "$SITE/account/"); ok "PERF-03: the account page loads Turnstile only for registration" $(grep -q 'regTs' <<<"$acc" && echo 1 || echo 0)
   h=$(curl -s -D - -o /dev/null --max-time 25 "$SITE/"); for x in strict-transport-security x-content-type-options content-security-policy; do ok "site header $x" $(grep -qi "^$x" <<<"$h" && echo 1 || echo 0); done
 fi
 echo; echo "$pass passed, $fail failed"; [ "$fail" = 0 ]

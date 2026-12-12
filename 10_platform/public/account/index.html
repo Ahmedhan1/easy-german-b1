@@ -67,14 +67,15 @@
     else { $("#m").className = "msg err"; $("#m").textContent = r.error || "…"; }
     if (window.turnstile) try { turnstile.reset(); } catch {} };
   if (new URLSearchParams(location.search).get("verify") === "failed") { $("#m").className = "msg err"; $("#m").textContent = X.vFail; }
-  const tab = (r) => { $("#fF").classList.add("hide"); $("#tL").classList.toggle("on", !r); $("#tR").classList.toggle("on", r); $("#fL").classList.toggle("hide", r); $("#fR").classList.toggle("hide", !r); $("#m").textContent = ""; };
+  // PERF-03: the anti-bot check (Turnstile, ~1.8 MB) is needed only to register: it loads when the register form opens
+  let tsP = null; const regTs = () => tsP || (tsP = DD.turnstile($("#ts")));
+  const tab = (r) => { if (r) regTs(); $("#fF").classList.add("hide"); $("#tL").classList.toggle("on", !r); $("#tR").classList.toggle("on", r); $("#fL").classList.toggle("hide", r); $("#fR").classList.toggle("hide", !r); $("#m").textContent = ""; };
   $("#tL").onclick = () => tab(false); $("#tR").onclick = () => tab(true); if (location.hash === "#register" || isTrial) tab(true);
   if (isTrial) { const TB = { ar: "اعمل حساب مجاني في دقيقة (أو ادخل بحسابك / بجوجل) وجرّب أول وحدة A1.1 ببلاش: دروس وتمارين، وكتاب A1.1 التفاعلي.", en: "Create a free account in a minute (or log in / use Google) and try the first unit (A1.1) for free: lessons, exercises and the interactive A1.1 book.", de: "Erstelle in einer Minute ein Gratis-Konto (oder logge dich ein / mit Google) – und teste die erste Einheit (A1.1) gratis: Lektionen, Übungen und das interaktive Buch A1.1." };
     $("#fL").insertAdjacentHTML("beforebegin", `<div style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#FFF4CC;color:#5A4300;font-weight:600;line-height:1.6">${esc(TB[lang] || TB.ar)}</div>`); }
-  const ts = await DD.turnstile($("#ts"));
   const done = (r) => { if (r.ok) location.replace(dest); else { $("#m").className = "msg err"; $("#m").textContent = r.error || "…"; } };
   $("#fL").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/login", Object.fromEntries(new FormData(e.target)))); };
-  $("#fR").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/register", { ...Object.fromEntries(new FormData(e.target)), ts: ts() })); };
+  $("#fR").onsubmit = async (e) => { e.preventDefault(); const ts = await regTs(); done(await post("/api/auth/register", { ...Object.fromEntries(new FormData(e.target)), ts: ts() })); };
   if (c.google) {
     $("#gbox").classList.remove("hide");
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onerror = () => $("#gbox").classList.add("hide"); s.onload = () => { if (!window.google || !google.accounts) { $("#gbox").classList.add("hide"); return; }

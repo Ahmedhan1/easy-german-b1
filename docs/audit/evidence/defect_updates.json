@@ -1,0 +1,15 @@
+{
+ "SEC-08": {
+  "fix": "«Sign out on all devices» (account page button, POST /api/auth/logout-all): sets users.signed_out (column added on first use); userSession refuses every session issued up to that moment, so a copied cookie stops working. Normal sign-out unchanged.",
+  "regression_test": "tests/sessions.js (SEC-08: two devices, copied cookie refused, other student unaffected, sign-in again works, GET ignored)",
+  "limits": "The normal sign-out still ends only this browser's session (unchanged behaviour); a student who suspects a copied session uses «sign out on all devices» or changes the password."
+ },
+ "PERF-03": {
+  "fix": "Turnstile (~1.8 MB) loads only when the register form opens (or on #register / trial links); the sign-in view no longer downloads it. Earlier: offer bar space reserved (CLS).",
+  "regression_test": "live_behaviour.cjs PERF-03 check (production, where Turnstile is configured); verify_live.sh PERF-03 content check",
+  "limits": "The Google button still loads late (Google script)."
+ },
+ "SEC-02": {
+  "regression_test": "tests/sessions.js: the 41st Google sign-in try from one test address within 15 minutes is refused (429); another address is not affected"
+ }
+}

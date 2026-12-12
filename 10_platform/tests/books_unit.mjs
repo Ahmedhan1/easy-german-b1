@@ -94,5 +94,26 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   ok("book pages load /_dabei/reader.js and reader.css with ?v=", src.includes('dv("reader.js")') && src.includes('dv("reader.css")') && !src.includes('src="/_dabei/reader.js"'));
   ok("the Kursbuch page loads kursbuch.js and .css with ?v=", src.includes('dv("kursbuch.js")') && src.includes('dv("kursbuch.css")'));
   ok("book pages load app.js and app.css with the patch_app.py version (?v=)", src.includes('app.js?v=${AV["patch_app.py"]') && src.includes('app.css?v=${AV["patch_app.py"]')); }
+// ---- SYNC-03: a book app's write never puts older course-book answers ("kb") back on the server ----
+{ const rows = new Map();   // minimal D1 stand-in: book_progress (lic_key, band) → { data, updated }
+  env.PDB = { prepare: (sql) => ({ bind: (...a) => ({
+    first: async () => { const r = rows.get(a[0] + "|" + (/band = 0/.test(sql) ? 0 : a[1])); return r ? { ...r } : null; },
+    run: async () => { const band = /VALUES \(\?1, 0,/.test(sql) ? 0 : a[1], key = a[0] + "|" + band, data = band === 0 ? a[1] : a[2], upd = band === 0 ? a[2] : a[3], cur = rows.get(key);
+      if (!cur || band === 0 || upd >= cur.updated) rows.set(key, { data, updated: upd }); return {}; } }) }) };
+  const K3 = "SYNC-THRE-EKBX-TEST"; store.set("lic:" + K3, JSON.stringify({ key: K3, name: "Sync", note: "manual", books: [1, 2], maxDevices: 3, active: true, devices: [] }));
+  const ra = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K3, id: "sync3", hw: "s3" }) });
+  const ck = (ra.headers.get("Set-Cookie") || "").split(";")[0];
+  const put = (data, updated) => go("https://books.dabeideutsch.com/api/progress?band=2", { method: "PUT", headers: { Cookie: ck, "content-type": "application/json" }, body: JSON.stringify({ data, updated }) });
+  const get = async () => (await (await go("https://books.dabeideutsch.com/api/progress?band=2", { headers: { Cookie: ck } })).json()).data;
+  const t0 = Date.now() - 50000;
+  let r = await put({ notes: { 1: "n" }, kb: { a: { x: "old" }, d: {}, t: t0 } }, t0); ok("SYNC-03: first write stored", r.status === 200, String(r.status));
+  r = await put({ notes: { 1: "n" }, kb: { a: { x: "new" }, d: {}, t: t0 + 1000 } }, t0 + 1000);   // course-book page: newer answers
+  r = await put({ notes: { 1: "n2" }, opened: { 1: 1 }, kb: { a: { x: "old" }, d: {}, t: t0 } }, t0 + 2000);   // book app with its older copy, newer _t
+  let d = await get(); ok("SYNC-03: a book app with an older copy keeps the newer course-book answer", d && d.kb && d.kb.a.x === "new" && d.notes[1] === "n2", JSON.stringify(d && d.kb));
+  r = await put({ notes: { 1: "n3" } }, t0 + 3000);   // a copy without course-book answers
+  d = await get(); ok("SYNC-03: a write without course-book answers keeps the stored ones", d && d.kb && d.kb.a.x === "new" && d.notes[1] === "n3", JSON.stringify(d && d.kb));
+  r = await put({ notes: { 1: "n3" }, kb: { a: { x: "newest" }, d: {}, t: t0 + 4000 } }, t0 + 4000);
+  d = await get(); ok("SYNC-03: newer course-book answers replace the stored ones", d && d.kb && d.kb.a.x === "newest");
+  delete env.PDB; }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

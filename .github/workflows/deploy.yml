@@ -11,6 +11,8 @@ on:
       sha: { type: string, required: true }
       deploy: { type: string, default: both }
       upload_i18n: { type: boolean, default: true }
+    secrets:
+      CLOUDFLARE_API_TOKEN: { required: true }
   workflow_dispatch:
     inputs:
       sha:
@@ -34,7 +36,7 @@ jobs:
     if: github.repository == 'ahmedhan1/easy-german-b1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    # the Cloudflare token is given only to the steps that call Cloudflare (step env CF below), never to the whole job
     steps:
       - name: Which commit
         id: c
@@ -47,20 +49,33 @@ jobs:
           state=$(gh api "repos/${{ github.repository }}/commits/${{ steps.c.outputs.sha }}/statuses?per_page=100" --jq '[.[] | select(.context == "full-check")][0].state // "none"')
           echo "full-check status of ${{ steps.c.outputs.sha }}: $state"
           [ "$state" = success ] || { echo "::error::This commit has not passed the full check (status: $state). Run «Check and deploy» first."; exit 1; }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with: { ref: "${{ steps.c.outputs.sha }}" }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "3.12" }
       - run: pip install -q requests
+      - name: Record what is live now (for the rollback)
+        id: prev
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          w=$(cd 05_digital/scale && npx --yes wrangler@4 deployments list --name easygerman-a1 --json | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print(max(d['versions'], key=lambda v: v['percentage'])['version_id'])")
+          s=$(npx --yes wrangler@4 pages deployment list --project-name dabeideutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+          b=$(npx --yes wrangler@4 pages deployment list --project-name easydeutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+          [ -n "$w" ] && [ -n "$s" ] && [ -n "$b" ] || { echo "::error::cannot read the live versions: no rollback path, nothing deployed"; exit 1; }
+          echo "w=$w" >> "$GITHUB_OUTPUT"; echo "s=$s" >> "$GITHUB_OUTPUT"; echo "b=$b" >> "$GITHUB_OUTPUT"
+          printf '### Live before this deploy (rollback targets)\n- Worker easygerman-a1: %s\n- Pages dabeideutsch: %s\n- Pages easydeutsch: %s\n' "$w" "$s" "$b" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload explanations, Grammar Compass, videos (dabei:* keys only)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.upload_i18n && inputs.deploy != 'site'
         working-directory: 05_digital/scale/i18n
         run: python build_i18n.py --books "$RUNNER_TEMP/bk" --fetch --upload && rm -rf "$RUNNER_TEMP/bk"
       - name: Books, static files from the live books (never index.html / book-data.js)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'books'
         working-directory: 05_digital/scale
         run: python stage_from_kv.py
       - name: Book voices (latest "Book voices" run, private bucket; missing = platform voice)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'books'
         continue-on-error: true
         run: |
@@ -71,23 +86,43 @@ jobs:
           done
           echo "book voices: $(ls "$d" | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
       - name: Books Worker
+        id: w
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'books'
         working-directory: 05_digital/scale
-        run: npx --yes wrangler@4 deploy
+        run: |
+          out=$(npx --yes wrangler@4 deploy 2>&1) || { echo "$out" | tail -20; exit 1; }
+          echo "$out" | grep -E 'Uploaded|Deployed|Current Version ID'
+          id=$(sed -n 's/.*Current Version ID: \([0-9a-f-]*\).*/\1/p' <<<"$out" | head -1); [ -n "$id" ] || { echo "::error::no Worker version reported"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"; echo "- Worker easygerman-a1 now: $id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Books live check (read-only; the website is not touched before this passes)
+        if: steps.w.outcome == 'success'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: sleep 20 && bash 12_ops/release/verify_live.sh "${{ steps.c.outputs.sha }}" --books-only --worker-version "${{ steps.w.outputs.id }}"
       - name: easydeutsch.pages.dev (same static files, the rest goes to the Worker)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'books'
         working-directory: 05_digital/scale/pages
         run: |
           cp _worker.js _routes.json ../dist/
-          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-dirty=true
+          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
       - name: Dabei Arcade chapter files (private bucket dabei-uploads/arcade/, only changed files)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
         working-directory: 10_platform
         run: bash tools/arcade_r2.sh --remote
       - name: Website dabeideutsch.com
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
         working-directory: 10_platform
-        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-dirty=true
+        id: site
+        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
+      - name: Live checks (read-only; every fixed defect by what production serves)
+        if: inputs.deploy == 'both'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          sleep 20
+          bash 12_ops/release/verify_live.sh "${{ steps.c.outputs.sha }}" --worker-version "${{ steps.w.outputs.id }}" || { echo "second try in 60 s (edge caches)"; sleep 60; bash 12_ops/release/verify_live.sh "${{ steps.c.outputs.sha }}" --worker-version "${{ steps.w.outputs.id }}"; }
       - name: Notify search engines (IndexNow)
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
         working-directory: 10_platform
@@ -99,6 +134,18 @@ jobs:
         run: |
           for u in https://dabeideutsch.com/ https://dabeideutsch.com/app/ https://books.dabeideutsch.com/; do
             c=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u $c"; [ "$c" -lt 500 ] || exit 1; done
+      # any failure after a deploy step puts back what was live before (API calls only, no upload); student data is untouched
+      - name: Roll back after a failure
+        if: failure() && steps.prev.outcome == 'success'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          A=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects; rc=0
+          if [ "${{ steps.w.outcome }}" = success ]; then (cd 05_digital/scale && npx --yes wrangler@4 rollback "${{ steps.prev.outputs.w }}" --name easygerman-a1 --message "automatic rollback: release checks failed" -y) || rc=1; fi
+          for x in "dabeideutsch ${{ steps.prev.outputs.s }}" "easydeutsch ${{ steps.prev.outputs.b }}"; do set -- $x
+            now=$(npx --yes wrangler@4 pages deployment list --project-name "$1" --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+            if [ "$now" != "$2" ]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$A/$1/deployments/$2/rollback"); echo "Pages $1 → $2: HTTP $c"; [ "$c" = 200 ] || rc=1; fi
+          done
+          echo "### Rolled back to the versions recorded before the deploy (exit $rc)" >> "$GITHUB_STEP_SUMMARY"; exit $rc
       - name: Clean up
         if: always()
         run: rm -rf 05_digital/scale/dist

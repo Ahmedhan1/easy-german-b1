@@ -123,6 +123,11 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
     if (kbOn) {
       await kbOpen(A.p); const ids = await A.p.evaluate(async () => (await (await fetch('/band2/kursbuch.json')).json()).units.map((u) => u.id));
       for (const id of ids) { await kbOpen(A.p, id); if (await A.p.$('.kb-ex .kb-notes textarea')) { kbUnit = id; break; } }
+      // SYNC-03 set-up: an OLDER answer first, then the book app of band 2 is opened so its local copy holds that older answer
+      await A.p.$eval('.kb-ex .kb-notes', (d) => { d.open = true; }); await A.p.fill('.kb-ex .kb-notes textarea', kbTxt + '-old'); await A.p.waitForTimeout(3500);
+      await open(A.p, 2, '#k1/start'); await A.p.waitForTimeout(5000);
+      const staleOk = await A.p.evaluate(() => JSON.stringify((window.__eg.S || {}).kb || {})); await kbOpen(A.p, kbUnit);
+      if (!staleOk.includes('-old')) console.log('note: the book app copy did not pick up the older course-book answer: ' + staleOk.slice(0, 120));
       await A.p.$eval('.kb-ex .kb-notes', (d) => { d.open = true; }); await A.p.fill('.kb-ex .kb-notes textarea', kbTxt); await A.p.waitForTimeout(3500);
       const kOk0 = JSON.stringify((await server(A.p, 2)).data || {}).includes(kbTxt);
       await open(A.p, 2, '#k1/words'); await A.p.waitForSelector('.dabei-save', { timeout: 10000 });
