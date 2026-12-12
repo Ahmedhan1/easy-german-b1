@@ -17,3 +17,4 @@ TST-07	Fixed	full_check.sh copies the whole seeded dist; book tests rerun in the
 SYNC-01	Retested locally	release regression: bookwriting 152/0 incl. shared browser on band 2 (notes, Kursbuch answers, saved words: hidden from B, not copied, restored for A)
 TST-07	Retested locally	release regression: bookwriting 152/0 with the refreshed band 2 app
 DEP-05	Retested locally	release regression: books_unit 39/0
+DEP-06	Blocked	Deploy refused at the asset upload (401 through the session proxy); production unchanged

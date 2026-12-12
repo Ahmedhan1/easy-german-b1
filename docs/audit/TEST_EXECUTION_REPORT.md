@@ -1,5 +1,40 @@
 # Test execution report
 
+## Release run of the end-to-end audit (2026-12-12)
+
+All runs were local, using `12_ops/check/full_check.sh` on a fresh worktree: site and books on wrangler, local D1/KV/R2, and test data read from the live books. **Nothing ran in CI**, because GitHub Actions cannot start jobs (ENV-01).
+
+| Run | Commit | Tests | Result | Evidence |
+|---|---|---|---|---|
+| Full regression before this cycle's last fixes | `9102d46a` + working tree | 67 | 66 passed; `qa_regress` failed. It reproduced alone and was bisected to the A11Y-09/10 field-naming script, a real regression (PERF-04) | `evidence/release/` logs; DEFECT_REGISTER PERF-04 |
+| Book, API and admin tests after the SYNC-01 extension | `6352ee6a` + diagnostics | 12 | `bookwriting` failed on the band 2 shared browser. The cause was a stale band 2 `app.js` in the test setup (TST-07), not the product. `apisweep` failed on a test bug | DEFECT_REGISTER TST-07 |
+| **Release regression** | `06616237` | **68** (the full list) | **67 passed**. `apisweep` 14/15: the new session check could not read the Secure cookie (test bug) | `evidence/release/regression_part1_summary.md` (43 tests), `regression_part2_summary.md` (25 tests) |
+| `apisweep` rerun after the test fix | `a54838ee` + fix (committed in `aa7b6f6d`) | 1 | **15/15** | `evidence/release/apisweep_rerun_summary.md` |
+
+The release regression ran in two parts. The first part was stopped by the session's 30-minute background limit after 43 tests, all passed. The other 25 then ran on the same commit. Counted checks: 6,030 (the sum of the «N passed» figures), plus the click and sweep tests that report «no failures».
+
+Main results of the release run:
+- `bookwriting` 152/0: all 23 books; shared browser on band 1 and band 2 with notes, course-book answers and saved words.
+- `apisweep` 15/15.
+- `uifixes` 8/8 (new).
+- `qa_regress` 14/14.
+- `clickall` 4/4 parts: 1,465 clicks.
+- `pagesweep`, `a11y`, `mockexam`, `levelexam`, `examattempt`: all passed.
+
+No test was removed, skipped or weakened. Tests changed in this cycle:
+- `apisweep`: new session-forgery check; reads the cookie of the registered student.
+- `bookwriting`: course-book answers and words in the shared-browser part; returns to band 1 before the order exercise; failure messages with diagnostics.
+- `qa_regress`: failure message with page errors and network status. Its assertion is unchanged.
+- `uifixes`: new.
+
+What these runs cannot show:
+- real Google sign-in (`GOOGLE_MOCK` locally);
+- real e-mail delivery (`MAIL_MOCK`);
+- speech recognition;
+- real phones;
+- the production deploy (see `DEPLOYMENT_REPORT.md`).
+
+
 All runs use `12_ops/check/full_check.sh` on a fresh local copy: site and books on wrangler, local D1/KV/R2, the books KV read-only from production for test data, and `AI_MOCK`/`MAIL_MOCK`/`GOOGLE_MOCK`. Nothing ran against production except read-only GET/HEAD and Lighthouse page loads. Full summaries are in [evidence/](evidence/).
 
 ## Run 1: baseline, before any change of this round

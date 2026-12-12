@@ -23,7 +23,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | D1 indexes | 23 |
 | Learning content files (`public/learn`) | 68 |
 | CI/CD workflows | 7 |
-| Test files (`10_platform/tests`) | 74 |
+| Test files (`10_platform/tests`) | 75 |
 | **Routes no test names** | **0** |
 
 ## 3. User roles
@@ -83,7 +83,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 
 | Route | Methods | Tests that name it |
 |---|---|---|
-| `/api/admin/*` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, coach.js, continue.js, e2e3.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
+| `/api/admin/*` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, coach.js, continue.js, e2e3.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
 | `/api/admin/ai-keys` | any | aikeys_unit.mjs, apisweep.js, keys.js, perms.js |
 | `/api/admin/ai-test` | POST | aikeys_unit.mjs, apisweep.js |
 | `/api/admin/assignments` | any | apisweep.js, perms.js |
@@ -114,7 +114,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `/api/admin/shop/receipt` | GET | shop.js |
 | `/api/admin/shop/settings` | any | shop.js |
 | `/api/admin/slots` | any | — |
-| `/api/admin/students` | any | adminstudents.js, apisweep.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, coach.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, levellocks.js, life_api.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, roles.js, tour.js, trialui.js |
+| `/api/admin/students` | any | adminstudents.js, apisweep.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, coach.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, levellocks.js, life_api.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, tour.js, trialui.js, uifixes.js |
 | `/api/admin/students/export` | GET | adminstudents.js |
 | `/api/admin/trainers` | any | adminstudents.js, apisweep.js, keys.js, perms.js, roles.js, tour.js |
 | `/api/admin/videos` | any | bookvideos.js |
@@ -124,12 +124,12 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `/api/ai/assess` | any | — |
 | `/api/ai/chat` | any | captest.js |
 | `/api/ai/homework` | any | captest.js |
-| `/api/auth/*` | any | a11y.js, access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, live_account.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, words.js |
+| `/api/auth/*` | any | a11y.js, access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, live_account.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
 | `/api/auth/forgot` | POST | — |
 | `/api/auth/google` | POST | examattempt.js, onboarding.js |
 | `/api/auth/login` | POST | a11y.js, audit2.js, audit97.js, audit97b.js, captest.js, clickall.js, examattempt.js, fixture.js, live_account.js, mailtest.js, mobile.js, pagesweep.js, probe_overflow.js, tour.js, words.js |
 | `/api/auth/logout` | any | audit97.js |
-| `/api/auth/register` | POST | access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, mailtest.js, mockexam.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, words.js |
+| `/api/auth/register` | POST | access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, mailtest.js, mockexam.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
 | `/api/auth/reset` | POST | mailtest.js |
 | `/api/auth/verify` | GET | — |
 | `/api/book` | POST | — |
@@ -188,10 +188,10 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | Kind | Route | Tests that name it |
 |---|---|---|
 | site page | `/404.html` | — |
-| site page | `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, words.js |
+| site page | `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
 | site page | `/account/reset/` | audit2.js |
-| site page | `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
-| site page | `/app/` | a11y.js, access.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
+| site page | `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| site page | `/app/` | a11y.js, access.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
 | site page | `/arcade/` | arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js |
 | site page | `/ausbildung-germany/` | audit2.js, langmix.js, live_smoke.js |
 | site page | `/cert/` | audit2.js, audit97b.js, e2e3.js, e2e4.js, live_smoke.js |
@@ -232,7 +232,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | student view | `/app/#germany` | audit97b.js, continue.js, learn.js |
 | student view | `/app/#gram` | access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, trialui.js |
 | student view | `/app/#hear` | levellocks.js, live_account.js, mobile.js |
-| student view | `/app/#home` | a11y.js, access.js, audit2.js, audit97.js, coach.js, examui.js, homework.js, learn.js, levelexam.js, levellocks.js, live_account.js, mobile.js, plancard.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
+| student view | `/app/#home` | a11y.js, access.js, audit2.js, audit97.js, bookwriting.js, coach.js, examui.js, homework.js, learn.js, levelexam.js, levellocks.js, live_account.js, mobile.js, plancard.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
 | student view | `/app/#hw` | audit2.js, bookshadow.js, homework.js, perms.js, roles.js |
 | student view | `/app/#learn` | access.js, audit97.js, flow97c.js, learn.js, learn2.js, levellocks.js, live_smoke.js, trialui.js |
 | student view | `/app/#msgs` | audit2.js, audit97b.js |
@@ -245,7 +245,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | student view | `/app/#shop` | adminmobile.js, audit97.js, flow97c.js, shop.js, subscribe.js, trialui.js |
 | student view | `/app/#speak` | bookwriting.js, learn2.js, levellocks.js, live_account.js |
 | student view | `/app/#watch` | levellocks.js |
-| student view | `/app/#words` | learn2.js, live_account.js, words.js |
+| student view | `/app/#words` | bookwriting.js, learn2.js, live_account.js, uifixes.js, words.js |
 | student view | `/app/#write` | learn2.js, levellocks.js, live_account.js |
 | admin view | `/admin/#account` | clickall.js |
 | admin view | `/admin/#ai` | clickall.js, perms.js |
@@ -264,7 +264,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | admin view | `/admin/#shop` | adminmobile.js, shop.js, subscribe.js |
 | admin view | `/admin/#signature` | — |
 | admin view | `/admin/#slots` | adminmobile.js |
-| admin view | `/admin/#students` | adminstudents.js, apisweep.js, booksso.js, continue.js, homework.js, perms.js, qa_regress.js, words.js |
+| admin view | `/admin/#students` | adminstudents.js, apisweep.js, booksso.js, continue.js, homework.js, perms.js, qa_regress.js, uifixes.js, words.js |
 | admin view | `/admin/#trainers` | clickall.js, perms.js |
 | admin view | `/admin/#videos` | bookvideos.js |
 
@@ -273,11 +273,11 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | Route | Tests |
 |---|---|
 | `/` | bookshadow.js, booksso.js, booksui.js, bookvideos.js, bookwriting.js, kursbuch.js, library.js, library_extras.js, live_smoke.js, words.js |
-| `/account` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
-| `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, words.js |
-| `/admin` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
-| `/admin*` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
-| `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
+| `/account` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
+| `/admin` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/admin*` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
 | `/admin/api/create` | — |
 | `/admin/api/state` | — |
 | `/admin/api/update` | — |
@@ -285,7 +285,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `/api/check` | books_unit.mjs, booksso.js |
 | `/api/device/remove` | — |
 | `/api/progress` | books_unit.mjs, bookwriting.js, kursbuch.js, library.js, synctest.js |
-| `/api/words` | kursbuch.js, live_smoke.js, words.js |
+| `/api/words` | bookwriting.js, kursbuch.js, live_smoke.js, words.js |
 | `/index.html` | books_unit.mjs |
 | `/logout` | apisweep.js, audit97.js, books_unit.mjs, booksui.js, bookwriting.js |
 | `/sso` | books_unit.mjs, booksso.js, entitlements.js, live_account.js, trialui.js, words.js |

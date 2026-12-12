@@ -208,5 +208,19 @@
   "fix": "The whole freshly seeded dist (patched app.js/app.css of the test books) is copied over an existing dist.",
   "regression_test": "tests/bookwriting.js (shared browser, band 2: notes, Kursbuch answers, words)",
   "limits": "Earlier band 2 browser results of this audit ran on that older patched app.js; the book tests were rerun after the fix."
+ },
+ {
+  "id": "DEP-06",
+  "page": "release pipeline (manual deploy from the cloud session)",
+  "role": "—",
+  "severity": "High",
+  "reproduction": "From this cloud session run `npx wrangler@4 deploy` in 05_digital/scale with a changed static file.",
+  "expected": "The changed static files are uploaded and a new Worker version is deployed.",
+  "actual": "POST /workers/assets/upload answers 401 Unauthorized five times; nothing is deployed (production unchanged, still 2adaf13b81 / Worker cb621eba).",
+  "evidence": "DEPLOYMENT_REPORT.md; wrangler log of 2026-12-12 15:55 UTC; Worker versions list unchanged",
+  "root_cause": "The session's proxy adds the saved Cloudflare API token to every api.cloudflare.com request and so replaces the upload-session token that asset uploads must carry. Pages uploads use the same mechanism.",
+  "fix": "None possible without changing the environment, credentials or CI billing. Owner: deploy from a computer with wrangler login (commands in DEPLOYMENT_REPORT.md) or through GitHub Actions once ENV-01 is solved.",
+  "regression_test": "live verification script (DEPLOYMENT_REPORT.md) after a deploy",
+  "limits": "Blocks the production release of this audit."
  }
 ]

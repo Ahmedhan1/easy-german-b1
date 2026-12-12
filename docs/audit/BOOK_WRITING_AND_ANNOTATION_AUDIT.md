@@ -32,7 +32,7 @@ Each book (bands 1–23) is opened by its own chapter; the test does not general
 | Shared browser: student A logs out, student B logs in on the same browser | B does not see A's notes; A's notes are not copied into B's account; A gets them back on login (fix SYNC-01) | `bookwriting.log` |
 | Numbered-order exercise (band 1 Kap 2 Ü7) | correct order graded right, wrong order wrong (fix CNT-01) | `bookwriting.log` |
 
-Result of the committed run (`evidence/bookwriting.log`): **148 passed, 0 failed**.
+Result before the extension (`bw4`): 148 passed, 0 failed. `evidence/bookwriting.log` now holds the release run (152/0).
 The run before the Start-tab fix is kept as `evidence/bookwriting_before_startfix.log` (94 passed, 6 failed, "Cannot read properties of undefined (reading 'map')"): that is defect BOOK-03.
 
 ## Extended after that run (this cycle)
@@ -41,6 +41,10 @@ The shared-browser check covered book notes only. The course-book answers (`dabe
 
 Fix: the server now returns an owner tag `who` (first 8 bytes of SHA-256 of the licence, never the licence itself) with `/api/progress` and `/api/words`. `kursbuch.js` and `reader.js` park the previous owner's local data under `KEY@who` and restore the current owner's, exactly as the book notes already do.
 The test now writes a Kursbuch answer and saves a word as A, then checks as B (none visible, none on B's server rows) and as A again (both restored). The result of that run is in `TEST_EXECUTION_REPORT.md`.
+
+**Result in the release regression (`06616237`): `bookwriting` 152 passed, 0 failed.** That includes band 2 on a shared browser: B sees none of A's notes, course-book answers or words, none of them reaches B's account, and A gets all of them back.
+
+The first runs of the extended test failed: B's band 2 server copy received A's *notes*. The browser showed that the band 2 app had no owner tag at all. The local test setup was serving a band 2 `app.js` built at 01:49, before the owner tag existed (TST-07). A deploy builds the book apps from scratch, so production would not be affected. The setup now refreshes the patched apps, and the rerun passes. This also means that band 2 results from runs of this audit before TST-07 used an older patched app; the release run replaces them.
 
 ## Failed saves
 

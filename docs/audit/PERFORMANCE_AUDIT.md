@@ -1,5 +1,38 @@
 # Performance audit
 
+## End-to-end audit, 2026-12-12
+
+### Production today (before any release of this audit)
+
+Lighthouse 12 with the session's Chromium, mobile profile, one load per page, read-only, measured on 2026-12-12 15:52 UTC. Production is on `2adaf13b81`; the release of this audit could not be deployed (`DEPLOYMENT_REPORT.md`), so there is no «after» measurement on production.
+
+| Page | Perf | A11y | Best pr. | SEO | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| `/` home | 90 | 100 | 100 | 100 | 2.9 s | 0 ms | 0 | 197 KiB |
+| `/account/?mode=register` | 80 | 96 | 96 | 100 | 2.7 s | 40 ms | 0.243 | 2,152 KiB |
+| `/test/` placement test | 79 | 100 | 100 | 100 | 2.7 s | 0 ms | 0.252 | 179 KiB |
+| `/shop/` | 71 | 95 | 100 | 100 | 2.8 s | 0 ms | 0.396 | 4,140 KiB |
+
+These match the baseline of 2026-12-11. The layout-shift fixes of the earlier rounds (PERF-01/02, `tests/cls.js`) are in the branch but not live, so the CLS on shop and test remains.
+
+### Found and fixed in this audit: PERF-04 (admin freeze)
+
+This was measured locally, with the long-task API of the browser, on the admin student list (451 students, 4,368 fields in the local copy):
+
+| Version | Longest main-thread task when the list opens | 4,500 synthetic fields named (`tests/uifixes.js`) |
+|---|---|---|
+| With the A11Y-09/10 field naming of `8f24baf2` | **7,194 ms** | **18,621 ms** |
+| Without that script (reference) | 407 ms | — |
+| Fixed (`06616237`) | 418 ms | 180 ms |
+
+The script had read `field.labels` for every field after every DOM change. Each read scans the whole document, so the cost grew with the square of the number of fields. Now only new fields are named, without that lookup. The same fields get the same names on every admin view (compared view by view). Production never had the slow version.
+
+### Not measured
+
+- Load or stress tests against production: not run, by rule.
+- The student app and the books behind sign-in: Lighthouse cannot sign in. Their speed is covered by the browser tests' timeouts only.
+
+
 Tool: Lighthouse 12 (free, npm) with the session's Chromium, mobile profile (simulated slow 4G, 4× CPU throttling), against **production** on 2026-12-11. These are single page loads, read-only, with no load or stress test against production (rule 7). Layout-shift sources were traced with a `PerformanceObserver` in Playwright (412 × 823 viewport).
 
 ## Baseline (production, before this round's changes – none of them is deployed)

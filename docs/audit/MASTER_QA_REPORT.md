@@ -1,5 +1,28 @@
 # Master QA report
 
+## End-to-end audit and release attempt, 2026-12-12
+
+This was a realistic simulation of every role: visitor, free student, paid student, trainer and admin, in Arabic, English and German, on phone and desktop. Everything ran on a local copy with production book data, except the read-only checks of production.
+
+| Area | What was done | Result | Report |
+|---|---|---|---|
+| Inventory | 99 API routes, 35 pages, 25 app views, 20 admin views, 17 books routes, 31 tables, generated from code | 0 untested routes | FULL_SYSTEM_INVENTORY, ROUTE_COVERAGE_MATRIX |
+| API | every route × 5 roles (579 calls), hostile input, isolation, stored XSS, forged sessions | 15/15 | API_TEST_REPORT |
+| Pages and controls | 245 page states, 25,357 controls, 1,465 clicks | 0 unnamed controls; 1 dead control found and fixed (UI-15) | BUTTON_AND_FORM_AUDIT, ACCESSIBILITY, RESPONSIVE |
+| Books | all 23 books opened in the browser, book by book | BOOK-03 crash in books 11–16 fixed; 23/23 pass | BOOK_BY_BOOK_TEST_REPORT |
+| Writing and annotations | reload, server copy, second device, other student, offline, shared browser | SYNC-01/02 fixed; 152/0 | BOOK_WRITING_AND_ANNOTATION_AUDIT |
+| Exams | 32 exams, 523 questions, keys and edge cases | 0 key issues | EXAM_BY_EXAM_TEST_REPORT, EXAM_AUDIT |
+| Video | 786 places, 730 distinct videos checked at YouTube | 0 gone; VID-01 wording | VIDEO_AUDIT |
+| Database | 31 integrity checks on production (read-only) | 0 failed | DATABASE_INTEGRITY_REPORT |
+| Performance | Lighthouse on production; long tasks in the admin | PERF-04 found and fixed (7.2 s → 0.4 s) | PERFORMANCE_AUDIT |
+| Release regression | 68 tests | 67 + 1 rerun after a test fix: all pass | TEST_EXECUTION_REPORT |
+| Deploy | gates passed; deploy refused at the asset upload | **not deployed** (DEP-06) | DEPLOYMENT_REPORT |
+
+Defects in this audit: 16 new (BOOK-03, SYNC-01/02, CNT-01/02/03, VID-01, A11Y-09/10, TST-06/07, DEP-05/06, SEC-08, PERF-04, UI-15). PERF-04 was introduced by this audit's own A11Y fix and caught by the regression before any release. The register has 88 entries with the statuses of the brief. None is «Production verified», because nothing was deployed.
+
+The platform is not free of bugs. The areas that are blocked, unverified or incomplete are listed in PRODUCTION_READINESS_REPORT.
+
+
 Round of 2026-12-11. One agent. The work was done in this order: inspect → reproduce → fix → test → document.
 
 ## How it was tested

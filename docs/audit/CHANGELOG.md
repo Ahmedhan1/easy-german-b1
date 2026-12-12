@@ -2,7 +2,7 @@
 
 ## 2026-12-12 — end-to-end audit and QA (branch `claude/peaceful-hopper-z1wh4p`)
 
-Deployment status of this section: see `DEPLOYMENT_REPORT.md` (the live commit is named there, with how it was verified).
+**Not deployed**: the deploy of `aa7b6f6d` was refused at the asset upload (DEP-06); production is still `2adaf13b81`. See `DEPLOYMENT_REPORT.md`.
 
 ### Books
 - **BOOK-03** (`8f24baf2`, `patch_app.py` START_FIX): the Start tab no longer crashes in books 11–16 (154 chapters had no
@@ -17,6 +17,8 @@ Deployment status of this section: see `DEPLOYMENT_REPORT.md` (the live commit i
 
 ### Accessibility
 - **A11Y-09**, **A11Y-10** (`8f24baf2`): unnamed controls found by the page sweep now have names (0 of 25,357 unnamed).
+- **PERF-04** (`06616237`): the field naming of A11Y-09/10 froze the admin page on long lists (7.2 s); it now only names new fields (0.4 s). Found by the regression, never deployed.
+- **UI-15** (`06616237`): «Add words» buttons only for word lists the student can use, and each press says what happened.
 
 ### Tests and tools (no test removed or weakened)
 - New: `inventory.py` (system inventory and route matrix), `apisweep.js` (every API route × visitor/free/paid/trainer/admin,
@@ -25,7 +27,8 @@ Deployment status of this section: see `DEPLOYMENT_REPORT.md` (the live commit i
   offline, shared browser; now also Kursbuch answers and words), `exams_audit.py`, `video_audit.py`, `db_integrity.py`,
   `books_audit.py`, `controls_report.py`, `feature_matrix.py`, `defect_register.py`.
 - `clickall.js` writes each control it pressed with its outcome.
-- Test seed: every book is installed into the local store (bands ≥6 as packs), never into the publish folder (TST-06).
+- Test seed: every book is installed into the local store (bands ≥6 as packs), never into the publish folder (TST-06); an existing local dist gets the freshly patched book apps (TST-07).
+- New `uifixes.js` (UI-15, PERF-04).
 
 ### Reports
 - All 28 reports of the audit brief in `docs/audit/`, the defect register in the audit format (statuses Open … Production

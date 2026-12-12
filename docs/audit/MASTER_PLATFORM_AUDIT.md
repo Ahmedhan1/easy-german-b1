@@ -1,5 +1,28 @@
 # Master platform audit — dabei Deutsch
 
+# Master platform audit — dabei Deutsch
+
+## Update 2026-12-12: end-to-end audit
+
+- **Live:** commit `2adaf13b81` (2026-12-06) on both Pages projects; books Worker version `cb621eba`. The audit's release `aa7b6f6d` passed the gates, but the deploy was refused at the asset upload (DEP-06). Production is unchanged.
+- **Most important findings:**
+  - Students sharing a browser saw each other's book work (SYNC-01).
+  - Books 11–16 crashed on the Start tab (BOOK-03).
+  - My own accessibility fix froze the admin page on long lists (PERF-04). It was caught by the regression and never deployed.
+  - All three are fixed and retested locally.
+- **Healthy areas:**
+  - API authorisation: no wrong grant in 579 calls.
+  - Exam keys: 523 questions, 0 issues.
+  - Videos: none gone.
+  - Production data integrity: 31/31 checks.
+- **Waiting on the owner:**
+  - a deploy path: a computer with `wrangler login`, or CI billing;
+  - wording of COM-01..03 and VID-01;
+  - CNT-02/03 and SEC-08;
+  - the merge of the branch (CI-05);
+  - the book voices job (BOOK-01/02, needs CI).
+
+
 Date: 2026-12-11 · Branch: `claude/peaceful-hopper-z1wh4p` (repositories `easy-german-b1` and the deploy mirror `dabei-deutsch`) · One agent, no sub-agents.
 
 ## The platform

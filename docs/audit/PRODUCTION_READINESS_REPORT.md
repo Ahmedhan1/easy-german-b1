@@ -1,5 +1,43 @@
 # Production readiness report
 
+## End-to-end audit, 2026-12-12
+
+**Verdict.** Commit `aa7b6f6d` passed every release gate, and it is ready to deploy once a working deploy path exists. It is **not deployed**: the deploy from this session was refused at the asset upload (DEP-06), and CI cannot run (ENV-01). Nothing in this report is production-verified. The fixes are verified locally only.
+
+### What the release would fix for students and staff
+
+| Defect | Who notices | Local evidence |
+|---|---|---|
+| SYNC-01 (High) | Two students on one browser: the second one saw, and could save into their own account, the first one's book notes, course-book answers and saved words | `bookwriting` 152/0 |
+| BOOK-03 (High) | Books 11–16: the Start tab crashed in 154 chapters | `bookwriting` (94/6 before, 148/0 and 152/0 after) |
+| SYNC-02 (Medium) | Text typed offline reached the server only after a reload | `bookwriting` |
+| CNT-01 (Medium) | A numbered-order exercise rejected the right answer | `bookwriting` |
+| DEP-05 (Medium) | A fixed book app reached students only after up to 4 hours of browser cache | `books_unit` |
+| UI-15 (Medium) | «Add words» buttons that did nothing | `uifixes` |
+| A11Y-09/10 (Medium) | Unnamed controls for screen readers | `pagesweep`/`a11y`; PERF-04 fixed the freeze this fix introduced |
+
+These also stay undeployed: everything from the earlier cycles on this branch (`2adaf13b81..aa7b6f6d`) — mock exams, plan card, shadowing to trainer, CSP on books, layout-shift fixes and the others in `CHANGELOG.md`.
+
+### Risks of the release, and how they are covered
+
+- **Database:** additive only; new tables are created on first use. Rollback = redeploy the recorded deployments; no data change is needed.
+- **Students already signed in on a shared browser:** a copy from before the release has no owner tag. The first licence that opens it after the release adopts it, as it does today. From then on, copies are kept per student.
+- **Big change set:** 70+ commits since the live version. All 68 tests passed on the product code (one test bug fixed and rerun).
+
+### Not verified anywhere (needs the owner or other access)
+
+| Area | Why |
+|---|---|
+| Real Google sign-in and One Tap | Only `GOOGLE_MOCK` locally; needs a real Google account on the live site |
+| Real e-mail delivery | `MAIL_MOCK` locally |
+| Book voices (BOOK-01/02) | The voices job needs CI; no voices stored in R2 |
+| Speech recognition | No STT service in this environment |
+| Real phones and tablets | Emulated viewports only |
+| Production behaviour of this release | Not deployed (DEP-06, ENV-01) |
+| Marketing promises COM-01..03, VID-01 | Owner wording; not changed, by instruction |
+| CNT-02/03, SEC-08 | Owner decisions |
+
+
 **Verdict:** the fixes on `claude/peaceful-hopper-z1wh4p` are ready for a **staged** deploy, once the owner approves it and the conditions below are met. Nothing from this round is deployed. Production still runs the code from `claude/focused-bell-p1psh4`.
 
 ## What is ready (tested locally)
