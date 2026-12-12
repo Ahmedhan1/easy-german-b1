@@ -99,6 +99,17 @@ window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 
     ok('preflight from the books: allowed with credentials', okP.s === 204 && okP.o === BK && okP.c === 'true', JSON.stringify(okP));
     ok('preflight from another site: refused', evil.s === 403 && !evil.o, JSON.stringify(evil));
     ok('other routes are not opened to the books', !other.o, JSON.stringify(other));
+    // 4. length: a recording stops by itself at the limit (shortened here), and «too big» (413) says what to do
+    await p.context().addInitScript('window.DABEI_MAXREC = 1500');
+    await p.goto(BK + '/band2/?lang=en#k1/grammar'); await p.waitForSelector('.dabei-vid .dv-poster', { timeout: 20000 });
+    await p.click('.dabei-vid .dv-poster'); await p.waitForSelector('.dabei-vid .dv-tools:not([hidden])');
+    await p.click('.dabei-vid [data-act=rec]');
+    await p.waitForFunction(() => /Stopped after/.test(document.querySelector('.dabei-vid .dv-st').textContent), null, { timeout: 8000 }).catch(() => {});
+    ok('a recording stops by itself at the longest length, the student is told, and it can be sent', /Stopped after 2½ minutes/.test(await st(p)) && !(await (await sendBtn(p)).isDisabled()), await st(p));
+    await p.route(L + '/api/upload*', (r) => r.fulfill({ status: 413, contentType: 'application/json', body: '{"ok":false,"error":"size"}' }));
+    await p.click('.dabei-vid [data-act=send]'); await p.waitForFunction(() => /too long/.test(document.querySelector('.dabei-vid .dv-st').textContent), null, { timeout: 8000 }).catch(() => {});
+    ok('too big for the platform (413): «too long, record a shorter part»', /too long to send/.test(await st(p)), await st(p));
+    await p.unroute(L + '/api/upload*');
     // SEC-04: the books send a Content-Security-Policy, and the pages used above break none of it
     const hdr = await fetch(BK + '/band2/').then((r) => r.headers.get('content-security-policy') || '');
     ok('books: Content-Security-Policy on the book pages', /script-src 'self'/.test(hdr) && /object-src 'none'/.test(hdr) && hdr.includes("connect-src 'self' " + L), hdr.slice(0, 160));
