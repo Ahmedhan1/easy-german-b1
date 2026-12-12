@@ -158,10 +158,9 @@ jobs:
     permissions: { contents: read, statuses: read }
     if: needs.gate.result == 'success' && inputs.deploy != 'none' && inputs.tests == ''
     uses: ./.github/workflows/deploy.yml
-    # a called workflow gets no secrets unless they are passed: only this one is
+    # only the Cloudflare token is passed to the deploy (narrower than secrets: inherit)
     secrets: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
     with:
       sha: ${{ github.sha }}
       deploy: ${{ inputs.deploy }}
       upload_i18n: ${{ inputs.upload_i18n }}
-    secrets: inherit

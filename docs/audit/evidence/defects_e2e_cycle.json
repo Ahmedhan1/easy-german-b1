@@ -238,20 +238,6 @@
   "limits": "Course-book answers deleted on one device can come back from another device's newer copy only by the course-book page's own merge (unchanged)."
  },
  {
-  "id": "CI-06",
-  "page": ".github/workflows/check-and-deploy.yml → deploy.yml (reusable workflow)",
-  "role": "—",
-  "severity": "High",
-  "reproduction": "Run «Check and deploy» with deploy = both after the tests pass.",
-  "expected": "The called deploy workflow can use the Cloudflare token.",
-  "actual": "The deploy job calls deploy.yml without passing secrets, so secrets.CLOUDFLARE_API_TOKEN is empty in the called workflow and every Cloudflare step fails (found by reading the workflows; never reached because Actions is blocked, ENV-01).",
-  "evidence": "check-and-deploy.yml deploy job had no `secrets:`; GitHub passes no secrets to a called workflow unless named or inherited",
-  "root_cause": "Reusable-workflow secrets must be passed explicitly.",
-  "fix": "The caller passes only CLOUDFLARE_API_TOKEN; deploy.yml declares it under workflow_call.secrets.",
-  "regression_test": "First «Check and deploy» run once ENV-01 is solved",
-  "limits": "Not run in CI yet (ENV-01)."
- },
- {
   "id": "CI-07",
   "page": ".github/workflows/deploy-static-assets.yml",
   "role": "anyone with Actions run rights",
