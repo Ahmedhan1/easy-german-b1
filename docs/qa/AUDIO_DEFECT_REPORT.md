@@ -19,7 +19,7 @@ Date 2026-12-11. Scope: every sentence that the level exams, the placement test 
 - **No recording belongs to another sentence or task.** No exam clip plays unrelated audio; nothing is chosen at random (the mock exam picks its tasks deterministically from the attempt number and stores them with the attempt).
 - Of the 99 below the threshold, 63 are lines under 5 words ("Gern.", "Gut.", "Hm.", "Und du?"), where a small ASR model is unreliable. They are marked `LISTEN (short line, ASR unreliable)` for a human to listen to.
 
-### AU-02 — the voice "C" (ramona-low) is often unclear · Medium · Content/audio quality issue
+### AU-02 — the voice "C" (ramona-low) seemed unclear · re-checked: not confirmed
 
 | Speaker (voice) | Sentences ≥ 5 words | Misheard |
 |---|---|---|
@@ -31,7 +31,9 @@ Date 2026-12-11. Scope: every sentence that the level exams, the placement test 
 
 Examples: "Wie weit sind Sie mit der Arbeit?" → heard "Die Weihzinsinzine der Arbeit"; "Muss ich für die Rücksendung etwas bezahlen?" → "…für ihre Xenomatopoeie zahlen"; "Herr Rahimi, schön, dass Sie da sind." → "Er reinigt schön…". In a listening exam this means a student can fail a question because the recording is unclear, which matches the owner's report that the audio "seems unrelated to the task".
 
-Proposed fix (not applied, needs the owner's go): run `tools/voice_build.py --qa` + `--fix` on the 36 flagged C sentences (re-recorded slower, up to 3 tries, best kept by Whisper `medium`), or move speaker C's lines to the clearer kerstin voice. Text, questions and answers stay unchanged.
+**Re-check 2026-12-12 (owner chose "re-record the 36 unclear lines").** `voice_build.py --fix` listened to all 36 flagged lines (all speakers, ≥ 5 words) again with Whisper `medium` (beam 5) before re-recording: 29 were heard correctly (the `small` model had misheard them), and the other 7 differ only in how numbers are written ("0173 456892" for "null eins sieben drei…", "6,80 Euro" for "sechs Euro achtzig"). For those 7, three slower re-recordings each did not score higher, so the originals were kept. **Result: 0 files changed; AU-02 not confirmed** — the higher error rate of voice C was mostly the small model. Evidence: `evidence/au02_whisper_medium_recheck.jsonl`. A human listen to voice C is still worthwhile, since it is the least clear voice for an ASR model and possibly for learners.
+
+Original proposal: run `tools/voice_build.py --qa` + `--fix` on the 36 flagged C sentences (re-recorded slower, up to 3 tries, best kept by Whisper `medium`), or move speaker C's lines to the clearer kerstin voice. Text, questions and answers stay unchanged.
 
 ### AU-01 — short lines need a human ear · Info
 
