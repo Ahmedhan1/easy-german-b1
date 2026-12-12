@@ -99,6 +99,15 @@ const DEFAULT_PACKAGES = [
 // native-speaker videos per grammar topic: default list /app/videos.json (built with the books' Grammar Compass),
 // the admin's changes in settings "videos" ({topic: [{id, c, t, d}]}; a topic listed there replaces the default, [] = none).
 // The books site reads the same settings row, so a change shows in the Compass, the books and the student app.
+/**
+ * The Worker's bindings and settings (wrangler.toml, secrets). AI provider keys are read by name (GROQ_API_KEY, …_2…),
+ * hence the index signature.
+ * @typedef {{ DB: D1Database, UPLOADS: R2Bucket, LIC: KVNamespace, ASSETS: Fetcher, HOST?: Fetcher,
+ *   SECRET: string, ADMIN_PASSWORD?: string, GOOGLE_CLIENT_ID?: string, TURNSTILE_SECRET?: string, TURNSTILE_SITEKEY?: string,
+ *   RESEND_API_KEY?: string, BREVO_API_KEY?: string, CF_EMAIL_TOKEN?: string, CF_ACCOUNT_ID?: string, MAIL_FROM?: string,
+ *   AI_MOCK?: string, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
+ */
+/** @param {Env} env */
 async function videoList(env, req) {
   const base = await env.ASSETS.fetch(new Request(new URL("/app/videos.json", req.url))).then((r) => (r.ok ? r.json() : { topics: [] })).catch(() => ({ topics: [] }));
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'videos'").first().catch(() => null);
@@ -134,12 +143,14 @@ async function getPackages(env, all = false) {
 }
 
 // ---------- helpers ----------
+/** @param {Env} env */
 async function limited(env, key, max, windowSec) {
   const t = Math.floor(Date.now() / 1000), k = key + ":" + Math.floor(t / windowSec);
   const r = await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n").bind(k, t + windowSec).first();
   if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM hits WHERE exp < ?1").bind(t).run();
   return r && r.n > max;
 }
+/** @param {Env} env */
 async function turnstileOk(env, token, ip) {
   if (!env.TURNSTILE_SECRET) return true;
   const fd = new FormData(); fd.append("secret", env.TURNSTILE_SECRET); fd.append("response", token || ""); fd.append("remoteip", ip);
@@ -148,18 +159,21 @@ async function turnstileOk(env, token, ip) {
 }
 // learning-area progress (reading, tests, writing, videos, words, streak) per student; created on first use
 let learnReady = false;
+/** @param {D1Database} DB */
 async function learnTable(DB) {
   if (learnReady) return;
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
   learnReady = true;
 }
 let adminReady = false;
+/** @param {D1Database} DB */
 async function adminTables(DB) {
   if (adminReady) return;
   await DB.prepare("CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, actor TEXT, action TEXT NOT NULL, target TEXT, detail TEXT)").run();
   try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
   adminReady = true;
 }
+/** @param {Env} env */
 async function audit(env, staff, action, target, detail) {
   await adminTables(env.DB);
   await env.DB.prepare("INSERT INTO audit (created, actor, action, target, detail) VALUES (?1,?2,?3,?4,?5)").bind(now(), staff ? (staff.role === "admin" ? "admin" : staff.role + ":" + staff.uid) : "system", action, String(target || ""), JSON.stringify(detail || {}).slice(0, 4000)).run();
@@ -185,6 +199,7 @@ const Mfor = (req, b) => M[lang((b && b.lang) || new URL(req.url).searchParams.g
 const msg = (req, k) => M[lang(new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))][k];
 
 // ---------- trial pass (24 h, one per phone) ----------
+/** @param {Env} env */
 async function trialPass(env, req) {
   const c = cookies(req).ddt; if (!c) return null;
   const [exp, id, s] = c.split(".");
@@ -193,6 +208,7 @@ async function trialPass(env, req) {
 }
 // Start (or continue) the free trial of an account: the A1.1 sample in the app plus a key for book A1.1 only.
 // Paid students and the preview account keep what they have. { ent, cookie?, used? }
+/** @param {Env} env */
 async function startTrial(env, req, u) {
   if (u.role === "preview") return { ent: await entitlements(env, req, u) };
   const E0 = await entitlements(env, req, u); if (E0.paid) return { ent: E0 };
@@ -213,17 +229,20 @@ async function accountTrial(env, req, u) {
     .bind(new Date().toISOString(), [u.first_name, u.last_name].filter(Boolean).join(" ") || u.name || "", u.phone || "", u.email || "", new Date(until).toISOString(), lang((req.headers.get("Accept-Language") || "").slice(0, 2)), u.id, u.country || "", u.city || "").first();
   return { exp: until, id: r.id };
 }
+/** @param {Env} env */
 async function trialCookie(env, exp, id) { return `ddt=${exp}.${id}.${await hmac(env.SECRET, `trial:${exp}:${id}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.max(0, Math.round((exp - Date.now()) / 1000))}`; }
 
 // ---------- AI (Groq first, Gemini as fallback; both have free tiers) ----------
 // ---------- capacity: daily meters, limits of the free plans, alarms ----------
 const today = () => new Date().toISOString().slice(0, 10);
+/** @param {Env} env */
 async function meter(env, name, n = 1) {
   await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET n = n + ?2").bind(`m:${name}:${today()}`, n, Math.floor(Date.now() / 1000) + 40 * 86400).run();
 }
 const meterGet = async (env, name, day) => ((await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(`m:${name}:${day || today()}`).first()) || { n: 0 }).n;
 // free-plan limits (Cloudflare Workers/D1/R2, Groq per model, Resend free)
 const LIMITS = { req: 100000, tok_per_model: 200000, mail_day: 100, mail_month: 3000, d1_bytes: 500 * 1024 * 1024, r2_bytes: 10 * 1024 ** 3 };
+/** @param {Env} env */
 async function capacity(env, fresh) {
   const s = await getSettings(env), models = String(s.ai.groq_model || "").split(",").filter((x) => x.trim()).length || 1, d = today(), month = d.slice(0, 7);
   const q1 = async (sql, ...a) => ((await env.DB.prepare(sql).bind(...a).first()) || {}).n || 0;
@@ -254,6 +273,7 @@ async function capacity(env, fresh) {
   ];
 }
 // at most one alarm per metric per day: admin overview banner + email to the alert address
+/** @param {Env} env */
 async function checkAlarms(env, caps) {
   const s = await getSettings(env), to = (s.alerts || {}).email, hot = caps.filter((c) => c.pct >= 80);
   for (const c of hot) {
@@ -268,6 +288,7 @@ async function checkAlarms(env, caps) {
 }
 const tokCap = async (env, cfg) => (String(cfg.groq_model || "").split(",").filter((x) => x.trim()).length || 1) * Math.max(1, (await aiKeys(env)).groq.length) * LIMITS.tok_per_model;
 const tokenPct = async (env, cfg) => (await meterGet(env, "tok")) / (await tokCap(env, cfg));
+/** @param {Env} env */
 async function aiBudget(env, cfg) {
   const day = new Date().toISOString().slice(0, 10);
   const r = await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n").bind("ai:" + day, Math.floor(Date.now() / 1000) + 172800).first();
@@ -279,12 +300,14 @@ async function aiBudget(env, cfg) {
 const PROVIDERS = ["groq", "openrouter", "gemini"];
 const ENV_NAME = { groq: "GROQ_API_KEY", gemini: "GEMINI_API_KEY", openrouter: "OPENROUTER_API_KEY" };
 let KEYC = { at: 0, v: null };
+/** @param {Env} env */
 async function adminKeys(env) {
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'ai_keys'").first().catch(() => null);
   let v = {}; try { v = r ? JSON.parse(r.value) : {}; } catch {}
   for (const pv of PROVIDERS) v[pv] = Array.isArray(v[pv]) ? v[pv] : [];
   return v;
 }
+/** @param {Env} env */
 async function aiKeys(env) {
   if (KEYC.v && Date.now() - KEYC.at < 30000) return KEYC.v;
   const db = await adminKeys(env), out = {};
@@ -317,6 +340,7 @@ async function tryKeys(keys, label, errors, call) {
 }
 const openAiBody = (model, system, turns, wantJson, extra = {}) => JSON.stringify({ model, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}), ...extra });
 
+/** @param {Env} env */
 async function llm(env, cfg, system, turns, wantJson) {
   if (env.AI_MOCK) return mockAI(system, wantJson);
   const errors = [], K = await aiKeys(env);
@@ -921,6 +945,7 @@ async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrol
 // Homework: week, skill (lesen/hoeren/schreiben/sprechen/pruefung), model answer (shown after handing in), link to the
 // exercise in the app (ref), required (counts for the level exam; practice items do not) and src ('plan' = weekly plan).
 let hwReady = false;
+/** @param {Env} env */
 async function hwTables(env) {
   if (hwReady) return;
   for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
@@ -929,6 +954,7 @@ async function hwTables(env) {
 }
 // the weekly plan (public/learn/hwplan.json, built by tools/hw_plan.py from the platform's own content) is added once per
 // level; items the team switched off stay off, edited ones keep the team's text (INSERT OR IGNORE on level + ref)
+/** @param {Env} env */
 async function hwPlan(env, level) {
   if ((await env.DB.prepare("SELECT COUNT(*) n FROM assignments WHERE level = ?1 AND src = 'plan'").bind(level).first()).n) return;
   const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/hwplan.json")).catch(() => null); if (!r || !r.ok) return;
@@ -951,6 +977,7 @@ async function assignmentsFor(env, level) {
 const LIC_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function newLicKey() { const b = crypto.getRandomValues(new Uint8Array(16)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return s.replace(/(.{4})(?=.)/g, "$1-"); }
 // Creates (or updates) the book licence in the books platform's licence store (new keys only; existing customer keys are never touched).
+/** @param {Env} env */
 async function grantBooks(env, u, levels, end, maxDevices = 3) {
   if (!env.LIC) return null;
   const books = [...new Set(levels.flatMap((l) => BANDS[l] || []))];
@@ -964,6 +991,7 @@ async function grantBooks(env, u, levels, end, maxDevices = 3) {
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
 }
+/** @param {Env} env */
 async function grantTrialBook(env, u, exp) {
   let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
   const lic = { key, name: String(u.name || "").slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}:trial`, books: [TRIAL_BAND], maxDevices: 2, expires: new Date(exp).toISOString(), active: true, created: now(), devices: [] };
@@ -1870,11 +1898,13 @@ const DEFAULT_SHOP = {
   dl_per_day: 8,           // downloads per book and buyer per day
   note: tri("", "", ""),
 };
+/** @param {Env} env */
 async function shopSettings(env) {
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'shop'").first().catch(() => null);
   let o = {}; try { o = r ? JSON.parse(r.value) || {} : {}; } catch {}
   return { ...structuredClone(DEFAULT_SHOP), ...o, instapay: { ...DEFAULT_SHOP.instapay, ...(o.instapay || {}) } };
 }
+/** @param {D1Database} DB */
 async function shopTables(DB) {
   await DB.batch([
     DB.prepare("CREATE TABLE IF NOT EXISTS shop_orders (id TEXT PRIMARY KEY, created TEXT NOT NULL, user_id INTEGER NOT NULL, name TEXT, phone TEXT, email TEXT, items TEXT NOT NULL, bands TEXT NOT NULL, total INTEGER NOT NULL, currency TEXT, method TEXT, status TEXT NOT NULL DEFAULT 'awaiting_payment', receipt_key TEXT, payer_ref TEXT, paid_at TEXT, note TEXT, admin_note TEXT, decided_at TEXT, decided_by TEXT)"),
@@ -1884,6 +1914,7 @@ async function shopTables(DB) {
   ]);
 }
 let PDF_MAN = null, PDF_MAN_AT = 0;
+/** @param {Env} env */
 async function pdfManifest(env) {     // which PDFs are uploaded (pages, size); cached for 10 minutes per isolate
   if (PDF_MAN && Date.now() - PDF_MAN_AT < 600e3) return PDF_MAN;
   const o = await env.UPLOADS.get("pdf/manifest.json").catch(() => null);
@@ -2107,6 +2138,7 @@ const ARCADE_DEFAULT = {
   default_tier: "entry", mission_goal: 3,
 };
 let arcadeReady = false;
+/** @param {Env} env */
 async function arcadeTables(env) {
   if (arcadeReady) return;
   await env.DB.batch([
@@ -2123,6 +2155,7 @@ async function arcadeTables(env) {
   await env.DB.prepare("ALTER TABLE arcade_runs ADD COLUMN srv TEXT").run().catch(() => {});
   arcadeReady = true;
 }
+/** @param {Env} env */
 async function arcadeSettings(env) {
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'arcade'").first().catch(() => null);
   let s = {}; try { s = r ? JSON.parse(r.value) || {} : {}; } catch {}
@@ -2171,6 +2204,7 @@ function arcadeMay(A, game, chapter) {
   return null;
 }
 const arcadeRun = (r) => r && { id: r.id, game: r.game, chapter: r.chapter, day: r.day, kind: r.kind, status: r.status, created: r.created, updated: r.updated, ver: r.ver, state: (() => { try { return JSON.parse(r.state || "null"); } catch { return null; } })(), srv: (() => { try { return JSON.parse(r.srv || "null"); } catch { return null; } })() };
+/** @param {Env} env */
 async function arcadeApi(req, env, p, Mth, u) {
   const DB = env.DB;
   if (p === "/api/me/arcade" && Mth === "GET") {
@@ -2260,11 +2294,13 @@ async function arcadeApi(req, env, p, Mth, u) {
 // later = nothing; after three wrong tries the answer is shown with its reason. Rhythm statements: one try each; if
 // credibility runs out the student restarts the round (reset) and the round then counts half.
 const LOD_KEYS = new Map();
+/** @param {Env} env */
 async function lodKey(env, ch) {
   const c = LOD_KEYS.get(ch); if (c && c.t > Date.now() - 300e3) return c.k;
   const o = await env.UPLOADS.get(`arcade/lieordie/${ch}/key.json`); if (!o) return null;
   const k = await o.json(); LOD_KEYS.set(ch, { k, t: Date.now() }); return k;
 }
+/** @param {Env} env */
 async function lodIndex(env) {
   const c = LOD_KEYS.get("#index"); if (c && c.t > Date.now() - 300e3) return c.k;
   const o = await env.UPLOADS.get("arcade/lieordie/index.json"); const k = o ? await o.json() : { stages: [] };
@@ -2282,12 +2318,14 @@ const lodNorm = (t, a) => {
   return v;
 };
 // stage order = index.json; a stage is open when the one before it was solved (staff: everything)
+/** @param {Env} env */
 async function lodOpen(env, u, A, ch) {
   if (A.staff) return true;
   const st = (await lodIndex(env)).stages.map((x) => x.id).filter((x) => (A.released.lieordie || []).includes(x)), i = st.indexOf(ch);
   if (i <= 0) return i === 0;
   return !!(await env.DB.prepare("SELECT 1 FROM arcade_best WHERE user_id = ?1 AND game = 'lieordie' AND chapter = ?2").bind(u.id, st[i - 1]).first());
 }
+/** @param {Env} env */
 async function lodHome(env, req, u, q) {
   const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
   if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
@@ -2372,6 +2410,7 @@ async function lodAnswer(env, u, b) {
 // effects come from the episode file in the private bucket. Every accepted action is written to life_log (audit).
 // All money is fictional game money; stress/energy/confidence are game values only.
 const LIFE_EPS = new Map();
+/** @param {Env} env */
 async function lifeFile(env, k) {
   const c = LIFE_EPS.get(k); if (c && c.t > Date.now() - 300e3) return c.v;
   const o = await env.UPLOADS.get(`arcade/germanlife/${k}`); const v = o ? await o.json() : null;
@@ -2380,6 +2419,7 @@ async function lifeFile(env, k) {
 const lifeEp = (env, id) => (/^s\d\de\d\d$/.test(id) ? lifeFile(env, `${id}/episode.json`) : null);
 const lifeIndex = async (env) => (await lifeFile(env, "index.json")) || { episodes: [] };
 let lifeReady = false;
+/** @param {Env} env */
 async function lifeTables(env) {
   if (lifeReady) return;
   await env.DB.batch([
@@ -2441,6 +2481,7 @@ async function lifeLoad(env, uid) {
   const r = await env.DB.prepare("SELECT ver, state FROM life_state WHERE user_id = ?1").bind(uid).first();
   if (!r) return null; try { return { ver: r.ver, st: JSON.parse(r.state) }; } catch { return null; }
 }
+/** @param {Env} env */
 async function lifeHome(env, req, u, q) {
   const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
   if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
@@ -2543,6 +2584,7 @@ async function lifePrefs(env, req, u, b) {
   return json({ ok: false, error: "busy" }, 503);
 }
 // premium media: /arcade/media/<game>/<chapter>/… only for an account that may open that chapter (cookie session)
+/** @param {Env} env */
 async function arcadeMedia(req, env, p) {
   const m = p.match(/^\/arcade\/media\/([a-z0-9]+)\/([a-z0-9]+)\/([\w.-]+)$/); if (!m || /^key/i.test(m[3])) return new Response("not found", { status: 404 });   // key.json = answers, read by the Worker only
   const u = await userSession(env, req).catch(() => null);

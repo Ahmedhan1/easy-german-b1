@@ -5,7 +5,7 @@ Writes into WORK (a temp folder that full_check.sh deletes at the end, book cont
   WORK/dist/           public static files of band 2 and band 21 (app.js, app.css, images) + /_dabei/reader.*
   WORK/static/band21/  a full unlicensed copy of band 21 for tests/synctest.js (served on :8799, local only)
 Needs CLOUDFLARE_API_TOKEN with Workers KV read."""
-import json, os, re, shutil, subprocess, sys, urllib.parse
+import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.parse
 import requests
 
 A = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "4679bb21f13d7a85e83c68ea96972c34")
@@ -19,7 +19,41 @@ sys.path.insert(0, SCALE)
 from patch_app import patch, patch_css
 
 
+# optional local cache of what was read from the live KV (DABEI_KV_CACHE=dir, kept DABEI_KV_CACHE_HOURS, default 20):
+# a second full check on the same day does not download the books again. Only downloads are cached; everything built
+# from the repository (patched app.js, reader files, i18n) is made fresh each time. The folder holds book content:
+# it is created for the owner only and must stay outside the repository.
+CACHE = os.environ.get("DABEI_KV_CACHE") or ""
+HOURS = float(os.environ.get("DABEI_KV_CACHE_HOURS") or 20)
+if CACHE:
+    os.makedirs(CACHE, mode=0o700, exist_ok=True); os.chmod(CACHE, 0o700)
+    if os.path.commonpath([os.path.abspath(CACHE), ROOT]) == ROOT: sys.exit("DABEI_KV_CACHE must be outside the repository")
+
+
+def fresh(path):
+    return os.path.exists(path) and time.time() - os.path.getmtime(path) < HOURS * 3600
+
+
+def cached(name, fn):
+    if not CACHE: return fn()
+    f = os.path.join(CACHE, hashlib.sha1(name.encode()).hexdigest())
+    if fresh(f): return open(f, "rb").read()
+    if fresh(f + ".none"): return None
+    v = fn()
+    if v is None: open(f + ".none", "wb").close()
+    else: open(f, "wb").write(v)
+    return v
+
+
 def get(k):
+    return cached("v:" + k, lambda: _get(k))
+
+
+def keys(prefix):
+    return json.loads(cached("k:" + prefix, lambda: json.dumps(_keys(prefix)).encode()))
+
+
+def _get(k):
     for _ in range(5):
         r = S.get(BASE + "/values/" + urllib.parse.quote(k, safe=""), timeout=60)
         if r.status_code == 200: return r.content
@@ -27,7 +61,7 @@ def get(k):
     r.raise_for_status()
 
 
-def keys(prefix):
+def _keys(prefix):
     out, cur = [], None
     while True:
         j = S.get(BASE + "/keys", params={"prefix": prefix, "limit": 1000, **({"cursor": cur} if cur else {})}, timeout=60).json()
@@ -71,6 +105,10 @@ for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css"):
 shutil.copy(os.path.join(SCALE, "_headers"), os.path.join(WORK, "dist", "_headers"))
 # dabei:* keys exactly as build_i18n.py builds them (it also checks every overlay file)
 bk, out = os.path.join(WORK, "bk"), os.path.join(WORK, "i18n")
+if CACHE:   # build_i18n.py --fetch skips a book whose data file is there: the downloaded book data is reused for HOURS
+    bk = os.path.join(CACHE, "bk")
+    if os.path.isdir(bk) and not fresh(os.path.join(bk, ".stamp")): shutil.rmtree(bk)
+    if not os.path.isdir(bk): os.makedirs(bk, mode=0o700); open(os.path.join(bk, ".stamp"), "w").close()
 r = subprocess.run([sys.executable, os.path.join(SCALE, "i18n", "build_i18n.py"), "--books", bk, "--fetch", "--out", out], capture_output=True, text=True)
 print(r.stdout[-3000:], r.stderr[-2000:])
 if r.returncode: sys.exit("build_i18n.py failed")
