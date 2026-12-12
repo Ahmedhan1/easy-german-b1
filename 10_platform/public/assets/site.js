@@ -100,7 +100,9 @@ window.DD = (() => {
       if (bar.dataset.h !== html) { bar.dataset.h = html; bar.innerHTML = html; cdOn = false; }
       if (f.ends_at && !cdOn) cdOn = countdown($("#cdTop"), f.ends_at);
     };
-    flash((cached() || {}).flash);
+    // the server writes the current offer into the page (no jump at the first paint); the last known one is the fallback
+    const ssr = (() => { try { const m = document.querySelector('meta[name="dd-flash"]'); return m ? { f: JSON.parse(m.content) } : null; } catch { return null; } })();
+    flash(ssr ? ssr.f : (cached() || {}).flash);
     const c = await config();
     document.body.insertAdjacentHTML("beforeend", footer(c));
     flash(c.flash);

@@ -2538,6 +2538,22 @@ async function arcadeMedia(req, env, p) {
   return new Response(o.body, { headers: { ...H, "Content-Length": String(o.size) } });
 }
 
+// the offer bar of the public pages is written into each HTML page (<meta name="dd-flash">), so the browser draws it
+// with the first paint instead of after /api/config – a first-time visitor's page no longer jumps down by the bar's
+// height (layout shift, PERF-03). Only the «flash» setting is read, at most once a minute per isolate.
+let FLASH_MEMO = { t: 0, v: null };
+async function flashNow(env) {
+  if (Date.now() - FLASH_MEMO.t < 60000) return FLASH_MEMO.v;
+  let v = DEFAULT_SETTINGS.flash; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'flash'").first(); if (r) v = JSON.parse(r.value); } catch {}
+  FLASH_MEMO = { t: Date.now(), v }; return v;
+}
+const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+async function withFlash(req, env, r) {
+  if (req.method !== "GET" || r.status !== 200 || !env.DB || !(r.headers.get("content-type") || "").includes("text/html")) return r;
+  const f = await flashNow(env).catch(() => null); if (f == null) return r;
+  return new HTMLRewriter().on("head", { element(e) { e.append(`<meta name="dd-flash" content="${attr(JSON.stringify(f))}">`, { html: true }); } }).transform(r);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
@@ -2554,7 +2570,7 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
-    if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
+    if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return withFlash(req, env, await env.ASSETS.fetch(req));
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
     if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
