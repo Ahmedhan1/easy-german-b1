@@ -9,7 +9,8 @@ Scope: `10_platform/public/_worker.js` (all API routes), the account and app pag
 | SEC-01 | **Critical** | Google sign-in linked to any account with the same e-mail, even one whose e-mail was never verified (account squatting / takeover), and gave staff e-mails a student session | Fixed, test `examattempt.js` |
 | ENT-01 | High | Expired enrolments kept access to paid API endpoints | Fixed, test `examattempt.js` |
 | EX-05 / EX-08 | High / Medium | Exam time limit only in the browser; double hand-in | Fixed, tests `examattempt.js`, `examui.js` |
-| **SEC-05** | **High** | Subscriber-only lesson files, including the interim tests with their answers, are committed in the **public** repository `dabei-deutsch` and downloadable from GitHub, although the site serves them only to subscribers | **Open – owner decision** (see below) |
+| **SEC-05** | **High** | Subscriber-only lesson files, including the interim tests with their answers, are committed in the **public** repository `dabei-deutsch` and downloadable from GitHub, although the site serves them only to subscribers | **Sync fixed (local, `bfbc15bf`)**; public history and visibility: owner (see below) |
+| **SEC-06** | **High** | The **level-exam questions with their answer key** (`const EXAM` in `site/public/_worker.js`) are in the public repository. The site never sends them to the browser (`examPublic`), but the source code is public | **Sync fixed (local, `bfbc15bf`)**; recommend rotating the questions once the repo is private |
 | SEC-02 | Low | `/api/auth/google` had no rate limit | Fixed (40 / 15 min / IP) |
 | SEC-03 | Medium | `12_ops/selfhost` (miniflare 4.20260730) → sharp, undici, ws: 4 high npm advisories | Open; self-host runtime only, not production. Upgrade is breaking (miniflare 5) |
 | SEC-04 | Low | books.dabeideutsch.com has no CSP | Open (recommendation) |
@@ -78,3 +79,36 @@ If someone registered `victim@gmail.com` with a password and never verified it, 
 3. Rewrite the public history to remove the files. This is destructive, and copies may already exist in forks or clones.
 
 I did nothing here because each option changes either the deploy path or a public repository.
+
+## Development cycle 2 (2026-12-12): SEC-05 / SEC-06 resolved in the sync
+
+The owner decided: no rewrite of the public history in this cycle; the owner makes `dabei-deutsch` private; until then
+it is treated as exposed; production deploys only from `easy-german-b1`.
+
+What changed in `12_ops/sync_deploy_repo.sh` (commit `bfbc15bf`):
+* every subscriber-only file is **removed** from the mirror's tree (`git rm --cached` + delete), not only excluded:
+  `site/public/app/videos.json`, every `site/public/learn/*.json` except `voice.json`, every `learn/lv/*` except `teaser`.
+  The script stops if any remains;
+* the level-exam block `const EXAM = {…}` is replaced by an empty object in the mirror's `_worker.js`. The script
+  stops if the block is not found or if a known exam question is still present;
+* the mirror gets a `deploy-site.yml` that **refuses** to deploy (production comes only from the private repository).
+  All production workflows in `easy-german-b1` also check `github.repository`.
+
+Test `tests/publicsync.mjs` (11/11, local, no network): in a temporary git repo it checks that the stripped EXAM is
+in the mirror while the private source keeps it, that only `voice.json` remains among the learn files, that the
+pre-committed `exams.json` is deleted, that `lv` holds only `teaser`, that there is no `videos.json`, `.dev.vars`,
+i18n or kursbuch data, and that the refusing workflow is present.
+A dry run into a throwaway clone of `dabei-deutsch` removed the 6 exposed files. **Nothing was pushed to
+`dabei-deutsch`.**
+
+Still exposed until the owner acts: everything already in the public history (lesson JSON of commit `215df2f`, the
+EXAM block of every published `_worker.js`). After the repository is private: consider rotating the level-exam
+questions (content decision, needs a verified source).
+
+Other checks in this cycle:
+* Paid content through direct URLs and APIs: `/learn/lv/<level>/*.json` 403 without entitlement (levellocks),
+  `/learn/*.json` admin/preview only, mock exams read only the entitled level's content (mockexam), plan card
+  only for paid enrollments (plancard).
+* The book voices set is stored in the **private** bucket `dabei-uploads/build/book-voice/`, not in a public path or artifact.
+* The type check found no security defect. The 8 errors were typing gaps (signature settings, AI result object, shop
+  books tuple, ISO week arithmetic).

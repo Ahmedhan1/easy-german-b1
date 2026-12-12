@@ -23,3 +23,11 @@ Deploy,Asset versions current (DEP-01),assetstamp,unit,—,—,yes (new),
 "Arcade (existing, not extended)","Arcade, Land of Deutsch, Life","arcade_api, arcade_admin, arcade_play, lod_play, lod_all, lod_content, life_api, life_play",browser + API,student,desktop,yes,no new game work (rule 14)
 Performance,Lighthouse on prod pages,manual (PERFORMANCE_AUDIT.md),measurement,anon,mobile profile,no,not automated
 Security,"Headers, secrets, npm audit",manual (SECURITY_AUDIT.md); sync_deploy_repo.sh secret scan,measurement,—,—,secret scan on sync,no automated header test
+Exams,Four numbered mock exams per level (SUB-01): distinct content per exam; best result per exam; card states; not-official note,mockexam (extended),browser e2e,student,phone en + desktop ar,yes,real speech recording (fake microphone in Chromium)
+Subscriptions,«Your plan includes» dashboard card from real entitlements (SUB-04),plancard (new),browser e2e,"student (b1, ziel, unsubscribed)",phone + desktop; en,yes,other packages (pro / exam pick-a-level) not driven
+Performance,Layout shift on a first visit: home / shop (ar+en) / test / account (ar+de) (PERF-01..03),cls (new),browser measurement (layout-shift API),visitor,phone + desktop,yes,Chromium only; local server (no CDN latency)
+Accessibility,axe-core WCAG 2.1 A/AA on home / shop / test / account / admin sign-in / dashboard / exam training,a11y (new),axe-core in the browser,"visitor, student, admin sign-in",phone + desktop; ar + en,yes,moderate/minor findings listed but not failed; books not covered
+Security,Public mirror never receives paid lessons or the exam key (SEC-05/06),publicsync (new),unit (temp git repo),—,—,yes + fast check,the history of the public repository (owner action)
+Code quality,Type check of the site Worker (checkJs 0 errors; strict ratchet 673) (CQ-01),typecheck (new),static analysis,—,—,yes + fast check,strict mode not reached
+Pipeline,Fast check on push: syntax / stamps / unit tests (DEP-03),12_ops/check/fast_check.sh,script,—,—,separate tier,not CI verified (Actions blocked)
+Books,Versioned reader scripts + course audio revalidation (DEP-02/KB-02),"books_unit (extended), kursbuch (extended)",unit + browser,student,desktop,yes,production cache only after deploy
