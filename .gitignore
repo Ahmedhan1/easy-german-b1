@@ -14,3 +14,6 @@ out/
 05_digital/cloudflare/public/
 05_digital/scale/dist/
 12_ops/check/report/
+
+# type-check tools (installed by tests/typecheck.mjs)
+10_platform/tools/typecheck/node_modules/

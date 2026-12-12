@@ -1,0 +1,9 @@
+{
+  "name": "dabei-typecheck",
+  "private": true,
+  "description": "Type-check of the site Worker (public/_worker.js) with JSDoc types. Not deployed. Run: node ../../tests/typecheck.mjs",
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260702.1",
+    "typescript": "5.9.3"
+  }
+}

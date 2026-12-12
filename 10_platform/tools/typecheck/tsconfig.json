@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": true, "noEmit": true,
+    "target": "es2022", "module": "es2022", "moduleResolution": "bundler", "lib": ["es2023"],
+    "types": ["@cloudflare/workers-types"], "skipLibCheck": true,
+    "strict": false
+  },
+  "files": ["../../public/_worker.js"]
+}

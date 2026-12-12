@@ -1073,7 +1073,7 @@ async function studentApi(req, env, p, ctx) {
     // public verification: only what proves the certificate (no birth data, no detail)
     if (new URL(req.url).searchParams.get("brief")) return json({ ok: true, cert: { id: c.id, level: c.level, name: c.name, score: c.score, issued: c.issued, type: c.type } });
     if (await limited(env, "cert:" + ip, 120, 3600)) return json({ ok: false }, 429);
-    const sg = (await getSettings(env)).signature || {};
+    const sg = /** @type {{ img?: string, name?: string, title?: string }} */ ((await getSettings(env)).signature || {});
     return json({ ok: true, cert: { ...c, detail: c.detail ? JSON.parse(c.detail) : null }, signature: { img: sg.img || "", name: sg.name || "", title: sg.title || "" } });
   }
   // ----- auth -----
@@ -1348,7 +1348,7 @@ async function studentApi(req, env, p, ctx) {
     const first = !(await DB.prepare("SELECT id FROM submissions WHERE user_id = ?1 AND assignment_id = ?2").bind(u.id, a.id).first());
     let ai = null; const s = await getSettings(env), cfg = s.ai;
     if (cfg.enabled && (await aiReady(env)) && (await aiBudget(env, cfg))) {
-      ai = {};
+      ai = /** @type {Record<string, any>} */ ({});
       try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
       try { if (key) { const o = await env.UPLOADS.get(key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
@@ -1823,11 +1823,12 @@ async function staffApi(req, env, p, staff) {
 // ---------- PDF shop: the PDF edition of the 23 books, cart → order → InstaPay / WhatsApp → receipt → admin approves → download ----------
 // Prices, bundles and payment details are editable in the admin (settings key "shop"); the server always computes the total itself.
 // The PDFs live in the private R2 bucket (pdf/band<N>.pdf, built by the check-and-deploy workflow) and are only streamed to buyers.
+/** @type {Array<{ band: number, code: string, title: string, ch: number, level: string }>} */
 const SHOP_BOOKS = [[1, "A1.1", "Erste Schritte", 13], [2, "A1.2", "Alltag & Verben", 13], [3, "A1.3", "Essen, Haus & Leute", 13], [4, "A1.4", "Unterwegs", 13], [5, "A1.5", "Fälle & Präpositionen", 12],
   [6, "A2.1", "Menschen & Alltag", 32], [7, "A2.2", "Verben, Orte & Gesundheit", 32], [8, "A2.3", "Zuhause, Freizeit & Gesundheit", 32], [9, "A2.4", "Unterwegs & im Alltag", 32], [10, "A2.5", "Leben in Deutschland", 33], [11, "A2.6", "Grammatik, Aussprache & Kultur", 42],
   [21, "B1.1", "Leben, Lernen und Alltag", 25], [22, "B1.2", "Stadt, Land, Leute", 36], [23, "B1.3", "Meinungen & Gewohnheiten", 43], [24, "B1.4", "Sprache im Alltag", 41], [25, "B1.5", "Beziehungen & Werte", 28], [26, "B1.6", "Unterwegs in Deutschland", 20], [27, "B1.7", "Deutsch wie es wirklich ist", 24],
   [12, "B2.1", "Arbeit, Geld & Glück", 23], [13, "B2.2", "Gesellschaft & Meinungen", 23], [14, "B2.3", "Freiheit, Gefühle & Partikeln", 21], [15, "B2.4", "Kultur, Österreich & Schweiz", 23], [16, "B2.5", "Leben, Liebe & Aussprache", 23]]
-  .map(([band, code, title, ch]) => ({ band, code, title, ch, level: code.slice(0, 2) }));
+  .map(/** @param {[number, string, string, number]} r  band, code, title, chapters */ ([band, code, title, ch]) => ({ band, code, title, ch, level: code.slice(0, 2) }));
 const SHOP_BAND = Object.fromEntries(SHOP_BOOKS.map((b) => [b.band, b]));
 const DEFAULT_SHOP = {
   active: true, price_book: 85, books: {},   // books: { "<band>": { price, active } } overrides
@@ -2244,9 +2245,9 @@ async function lodIndex(env) {
   LOD_KEYS.set("#index", { k, t: Date.now() }); return k;
 }
 function isoWeek(d = new Date()) {
-  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), n = t.getUTCDay() || 7;
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), n = t.getUTCDay() || 7;   // t is a Date; t.getTime() below keeps the arithmetic typed
   t.setUTCDate(t.getUTCDate() + 4 - n); const y = t.getUTCFullYear();
-  return y + "-W" + String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, "0");
+  return y + "-W" + String(Math.ceil(((t.getTime() - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, "0");
 }
 const lodNorm = (t, a) => {
   const v = String(a ?? "").trim().toLowerCase().slice(0, 300);
