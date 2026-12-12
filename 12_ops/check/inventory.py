@@ -96,7 +96,8 @@ for v in aviews:
     rows.append(["admin view", "/admin/#" + v, "GET", "yes", ", ".join(t) or "—", "pagesweep: " + ("; ".join(" ".join(x) for x in sw) if sw else "not swept"), "yes" if (t or sw) else "NO"])
 for r in broutes:
     t = tests_naming(r.rstrip("*")) if len(r) > 1 else tests_naming("BK + '/'")
-    rows.append(["books Worker", r, "any", "yes", ", ".join(t) or "—", "", "yes" if t else "NO"])
+    sw = AS.get("books 127.0.0.1:8797" + r.rstrip("*"), [])
+    rows.append(["books Worker", r, "any", "yes", ", ".join(t) or "—", ("apisweep: " + "; ".join(" ".join(x) for x in sw)) if sw else "", "yes" if (t or sw) else "NO"])
 
 if "--check" in sys.argv:
     miss = [r for r in rows if r[-1] == "NO"]

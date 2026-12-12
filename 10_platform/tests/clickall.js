@@ -8,7 +8,7 @@ const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const { STUDENT, ensureStudent } = require('./fixture');
 // never click these (they delete, block, log out or open external apps)
 const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|ابعت للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
-let fails = [], notes = [], clicks = 0, dead = []; const T0 = Date.now();
+let fails = [], notes = [], clicks = 0, dead = [], log = []; const T0 = Date.now();
 // PART=i/N runs every N-th of the 10 units (desk|mob × admin, trainer, student ar/en/de) from the i-th, so that
 // parallel CI jobs share the work; all parts together = the whole run. Without PART: everything.
 const [PI, PN] = (process.env.PART || '1/1').split('/').map(Number); let UNIT = -1; const mine = () => (++UNIT % PN) === PI - 1;
@@ -38,6 +38,7 @@ async function clickAll(page, tag, container, reopen) {
     const toast = await page.locator('[role=alert]').filter({ hasText: /مشكلة|went wrong|schiefgelaufen/ }).count().catch(() => 0);
     if (toast) fails.push(`${tag} red error note after "${label}"`);
     if (before === after && reqs === 0) dead.push(`${tag} "${label}"`);
+    log.push([tag, label, toast ? 'error note' : before === after && reqs === 0 ? 'nothing happened' : (after === 'nav' || after.split('|')[1] !== before.split('|')[1]) ? 'navigated' : reqs ? `request (${reqs})` : 'screen changed']);
     // close dialogs/overlays the click opened, then go back to the view
     await page.keyboard.press('Escape').catch(() => {});
     if (await page.locator('#dlg:not(.hide)').count().catch(() => 0)) await page.click('#dlgN').catch(() => {});
@@ -111,6 +112,8 @@ async function clickAll(page, tag, container, reopen) {
     }
   }
   console.log(`clicked ${clicks} buttons` + (PN > 1 ? ` (part ${PI}/${PN})` : ''));
+  // every click with what it did (docs/audit/BUTTON_AND_FORM_AUDIT.csv is built from these files)
+  require('fs').writeFileSync(require('path').join(process.env.OUT || require('os').tmpdir(), `clickall_${PI || 1}of${PN || 1}.tsv`), log.map((r) => r.map((x) => String(x).replace(/\t/g, ' ')).join('\t')).join('\n') + '\n');
   console.log(dead.length ? 'BUTTONS THAT DID NOTHING:\n  ' + [...new Set(dead)].join('\n  ') : 'no dead buttons');
   console.log(notes.length ? 'NOTES:\n  ' + [...new Set(notes)].slice(0, 40).join('\n  ') : 'no notes');
   console.log(fails.length ? 'FAILURES:\n  ' + [...new Set(fails)].join('\n  ') : 'NO FAILURES');

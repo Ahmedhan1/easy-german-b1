@@ -75,8 +75,15 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setIte
     window.__egSync = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => push(false), 4000); };
     addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") push(true); });
     addEventListener("pagehide", () => push(true));
+    addEventListener("online", () => { if (dirty) push(false); });
     fetch(URL_, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
       ready = true; if (!j || !j.ok) return;
+      // another licence signed in on this browser: park the earlier student's copy (nothing is lost) and never merge it
+      let swapped = false;
+      if (j.who) { if (S._who && S._who !== j.who) { try { localStorage.setItem(KEY + "@" + S._who, JSON.stringify(S)); } catch (e) {}
+          let st = null; try { st = JSON.parse(localStorage.getItem(KEY + "@" + j.who)); localStorage.removeItem(KEY + "@" + j.who); } catch (e) {}
+          Object.keys(S).forEach(k => delete S[k]); Object.assign(S, st || {}); MAPS.forEach(k => { S[k] = S[k] || {}; }); swapped = true; }
+        S._who = j.who; }
       const local = S._t || 0, server = j.data;
       if (server && typeof server === "object") {
         const m = local >= (j.updated || 0) ? merge(server, S) : merge(S, server);
@@ -85,13 +92,26 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setIte
         MAPS.forEach(k => { S[k] = S[k] || {}; });
         try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
         if (changedServer) { dirty = true; push(false); }
-        if (changedLocal && typeof route === "function") try { route(); } catch (e) {}
-      } else if (local) { dirty = true; push(false); }
+        if ((changedLocal || swapped) && typeof route === "function") try { route(); } catch (e) {}
+      } else { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (local) { dirty = true; push(false); } if (swapped && typeof route === "function") try { route(); } catch (e) {} }
     }).catch(() => { ready = true; });
   })();"""
 NOTICE_OLD = "All progress is saved in this browser only (localStorage). Clearing your browser data deletes it. You can export a backup file and import it on another device."
 NOTICE_NEW = "Your progress is saved in this browser and synced to your licence, so it appears on every device where you open your books. You can also export a backup file."
 
+
+ORDER_OLD = 'ok = [it.answer, ...(it.alt || [])].some(a => norm(a) === norm(s)); why = ok ? "" : "Lösung: " + it.answer;'
+ORDER_NEW = ('const nums = $$(".built .chip", item).map(c => (c.textContent.match(/^\\s*\\((\\d+)\\)/) || [])[1] || "?").join("-"); '
+             'ok = [it.answer, ...(it.alt || [])].some(a => norm(a) === norm(s) || (/^\\d+(\\s*[–-]\\s*\\d+)+$/.test(String(a).trim()) && String(a).trim().replace(/\\s*[–-]\\s*/g, "-") === nums)); '
+             'why = ok ? "" : "Lösung: " + it.answer;')
+
+
+# Start tab: chapters whose editorial intro has no "format" / "before_watch" (books 11-16) made tStart throw, so the
+# chapter opened on an empty tab. Code fix only: no list instead of a crash, no "Format:" line without a format.
+START_FIX = [
+    ('<p class="notice"><b>Format:</b> ${esc(m.format)}', '<p class="notice">${m.format ? `<b>Format:</b> ${esc(m.format)}` : ""}'),
+    ('<ol>${m.before_watch.map(p => `<li>${esc(p)}</li>`).join("")}</ol>', '<ol>${(m.before_watch || []).map(p => `<li>${esc(p)}</li>`).join("")}</ol>'),
+]
 
 def patch(js: str) -> str:
     n = len(PATTERN.findall(js))
@@ -129,6 +149,10 @@ def patch(js: str) -> str:
     js = js.replace("function speak(t) {\n    if (!canTTS) return; speechSynthesis.cancel();",
                     "function speak(t) {\n    if (window.DabeiSay && window.DabeiSay(t)) return; if (window.DSpeak) return DSpeak.speak([[\"N\", t.replace(/\\(.*?\\)/g, \"\")]], 0.9); if (!(\"speechSynthesis\" in window)) return; speechSynthesis.cancel();")
     js = js.replace('aria-label="Aussprache (Computerstimme)"', 'aria-label="Aussprache anhören"')
+    # «order» exercises whose answer is a numbered order ("2 – 4 – 1 – 5 – 3", the chips start with "(2) …"): compare the
+    # numbers of the chips the student placed; before, even the right order was marked wrong (band 1, Kapitel 2, Übung 7)
+    js = js.replace(ORDER_OLD, ORDER_NEW)
+    for a, b in START_FIX: js = js.replace(a, b)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 

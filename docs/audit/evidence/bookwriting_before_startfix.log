@@ -1,0 +1,102 @@
+PASS two test licences sign in
+books installed here: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 22 23 24 25 26 27
+PASS books are installed for the test (at least 20) — 22 books
+PASS band 1: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 1: server copy holds the text under book/chapter/exercise
+PASS band 1: second device shows the same writing
+PASS band 1: another student sees none of it — screen "", server leak false
+PASS band 1: gap exercise Kap 1 Übung 5: answer key graded correct, result kept — 6,6 · "Letztes Ergebnis: 6/6"
+PASS band 2: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 2: server copy holds the text under book/chapter/exercise
+PASS band 2: second device shows the same writing
+PASS band 2: another student sees none of it — screen "", server leak false
+PASS band 2: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 6,6 · "Letztes Ergebnis: 6/6"
+PASS band 3: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 3: server copy holds the text under book/chapter/exercise
+PASS band 3: second device shows the same writing
+PASS band 3: another student sees none of it — screen "", server leak false
+PASS band 3: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 4: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 4: server copy holds the text under book/chapter/exercise
+PASS band 4: second device shows the same writing
+PASS band 4: another student sees none of it — screen "", server leak false
+PASS band 4: gap exercise Kap 1 Übung 5: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 5: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 5: server copy holds the text under book/chapter/exercise
+PASS band 5: second device shows the same writing
+PASS band 5: another student sees none of it — screen "", server leak false
+PASS band 5: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 6: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 6: server copy holds the text under book/chapter/exercise
+PASS band 6: second device shows the same writing
+PASS band 6: another student sees none of it — screen "", server leak false
+PASS band 6: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 7: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 7: server copy holds the text under book/chapter/exercise
+PASS band 7: second device shows the same writing
+PASS band 7: another student sees none of it — screen "", server leak false
+PASS band 7: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 8: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 8: server copy holds the text under book/chapter/exercise
+PASS band 8: second device shows the same writing
+PASS band 8: another student sees none of it — screen "", server leak false
+PASS band 8: gap exercise Kap 1 Übung 5: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 9: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 9: server copy holds the text under book/chapter/exercise
+PASS band 9: second device shows the same writing
+PASS band 9: another student sees none of it — screen "", server leak false
+PASS band 9: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 5,5 · "Letztes Ergebnis: 5/5"
+PASS band 10: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 10: server copy holds the text under book/chapter/exercise
+PASS band 10: second device shows the same writing
+PASS band 10: another student sees none of it — screen "", server leak false
+PASS band 10: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 11: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 11: server copy holds the text under book/chapter/exercise
+PASS band 11: second device shows the same writing
+PASS band 11: another student sees none of it — screen "", server leak false
+PASS band 11: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+FAIL band 12: test ran through — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL band 13: test ran through — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL band 14: test ran through — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL band 15: test ran through — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL band 16: test ran through — page.waitForSelector: Timeout 10000ms exceeded.
+PASS band 22: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 22: server copy holds the text under book/chapter/exercise
+PASS band 22: second device shows the same writing
+PASS band 22: another student sees none of it — screen "", server leak false
+PASS band 22: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 23: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 23: server copy holds the text under book/chapter/exercise
+PASS band 23: second device shows the same writing
+PASS band 23: another student sees none of it — screen "", server leak false
+PASS band 23: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 24: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 24: server copy holds the text under book/chapter/exercise
+PASS band 24: second device shows the same writing
+PASS band 24: another student sees none of it — screen "", server leak false
+PASS band 24: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 25: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 25: server copy holds the text under book/chapter/exercise
+PASS band 25: second device shows the same writing
+PASS band 25: another student sees none of it — screen "", server leak false
+PASS band 25: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 26: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 26: server copy holds the text under book/chapter/exercise
+PASS band 26: second device shows the same writing
+PASS band 26: another student sees none of it — screen "", server leak false
+PASS band 26: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 27: writing restored after reload (open answer, predictions, notes) — true/true/true
+PASS band 27: server copy holds the text under book/chapter/exercise
+PASS band 27: second device shows the same writing
+PASS band 27: another student sees none of it — screen "", server leak false
+PASS band 27: gap exercise Kap 1 Übung 4: answer key graded correct, result kept — 4,4 · "Letztes Ergebnis: 4/4"
+PASS band 1: text typed offline stays on the device
+PASS band 1: offline text reaches the server when the connection returns
+PASS shared browser: the next student does not see the previous student's notes — ""
+PASS shared browser: the previous student's notes are not copied to the next student's account
+PASS shared browser: the first student signs in again and finds the notes
+PASS band 1 Kap 2 Übung 7: the correct numbered order (2 – 4 – 1 – 5 – 3) is graded correct — fb ok ✓ Richtig!
+PASS band 1 Kap 2 Übung 7: a wrong order is still graded wrong
+FAIL no JavaScript errors in the books — Cannot read properties of undefined (reading 'map') | Cannot read properties of undefined (reading 'map') | Cannot read properties of undefined (reading 'map') | Cannot read properties of undefined (reading 'map') | Cannot read properties of undefined (reading 'map')
+94 passed, 6 failed

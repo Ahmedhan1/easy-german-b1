@@ -549,7 +549,9 @@ async function handle(req, env) {
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
-        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
+        // who: a short fingerprint of the licence, so a shared browser keeps the progress of different students apart
+        const who = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("egp:" + k)))].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who }, 200, { "Cache-Control": "no-store" });
       }
       if (req.method === "PUT" || req.method === "POST") {
         const txt = await req.text();

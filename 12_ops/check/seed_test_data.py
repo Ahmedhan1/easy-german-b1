@@ -100,6 +100,35 @@ for n in (2, 21):
     tim = os.path.join(SCALE, "timing", f"band{n}.json")
     if os.path.exists(tim): shutil.copy(tim, os.path.join(WORK, "dist", f"band{n}", "timing.json"))
     print("band", n, "ok", flush=True)
+# every other book, without its pictures and fonts (tests/bookwriting.js opens every book): index.html and book-data.js
+# into the local KV, app.js (patched as on the live books) and app.css into the local dist. DABEI_ALL_BOOKS=0 switches it off.
+if os.environ.get("DABEI_ALL_BOOKS", "1") != "0":
+    CORE = ("index.html", "book-data.js", "app.js", "app.css")
+    for b in json.loads(get("pack:/_meta/books.json")):
+        n = b["no"]
+        if n == 2: continue   # band 21 too: its full copy above is for the static test server (:8799), not the Worker
+        ks = keys(f"asset:/band{n}/")
+        if ks: files = {k[len("asset:"):]: get(k) for k in ks if k.rsplit("/", 1)[1] in CORE}
+        else:
+            idx = json.loads(get(f"pack:/band{n}/index")); v = idx.pop("__v"); files, chunks = {}, {}
+            for pth, (c, o, l) in idx.items():
+                if pth.rsplit("/", 1)[1] not in CORE: continue
+                if c not in chunks: chunks[c] = get(f"pack:/band{n}/{v}/{c}")
+                files[pth] = chunks[c][o:o + l]
+        # the Worker reads bands 1-5 from the KV (asset:...) and bands 6+ as static files, falling back to a KV pack
+        # (staticAsset in src/worker.js). Everything goes into the LOCAL KV, which full_check.sh deletes afterwards:
+        # never into dist/, which is the folder the books site is published from.
+        pk, blob = {"__v": "local"}, b""
+        for pth, data in files.items():
+            name = pth.rsplit("/", 1)[1]
+            if name == "app.js": data = patch(data.decode("utf-8")).encode("utf-8")
+            if n < 6: bulk.append({"key": "asset:" + pth, "value": data.decode("utf-8")})
+            else: pk[pth] = [0, len(blob), len(data)]; blob += data
+        if n >= 6:
+            import base64
+            bulk.append({"key": f"pack:/band{n}/index", "value": json.dumps(pk)})
+            bulk.append({"key": f"pack:/band{n}/local/0", "value": base64.b64encode(blob).decode(), "base64": True})
+        print("band", n, "core files ok", flush=True)
 for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css"):
     write(os.path.join(WORK, "dist"), "/_dabei/" + f, open(os.path.join(SCALE, "reader", f), "rb").read())
 shutil.copy(os.path.join(SCALE, "_headers"), os.path.join(WORK, "dist", "_headers"))
@@ -142,7 +171,10 @@ else: print("no Kursbuch in the live KV yet – tests/kursbuch.js will fail", fl
 json.dump(bulk, open(os.path.join(WORK, "kv_books.json"), "w"), ensure_ascii=False)
 # a local test licence for books 1–5 (tests/bookvideos.js), only in the LOCAL licence store
 json.dump([{"key": "lic:TEST-READ-ERAA-BCDE", "value": json.dumps({"key": "TEST-READ-ERAA-BCDE", "name": "dabei: local test", "email": "", "note": "dabei: local test licence",
-           "books": [1, 2, 3, 4, 5], "maxDevices": 10, "expires": None, "active": True, "created": "2026-01-01T00:00:00Z", "devices": []})}],
+           "books": [1, 2, 3, 4, 5], "maxDevices": 10, "expires": None, "active": True, "created": "2026-01-01T00:00:00Z", "devices": []})},
+           # every book (tests/bookwriting.js), local only
+           {"key": "lic:TEST-READ-ALLB-OOKS", "value": json.dumps({"key": "TEST-READ-ALLB-OOKS", "name": "dabei: local test (all books)", "email": "", "note": "dabei: local test licence, every book",
+           "books": [b["no"] for b in json.loads(get("pack:/_meta/books.json"))], "maxDevices": 40, "expires": None, "active": True, "created": "2026-01-01T00:00:00Z", "devices": []})}],
           open(os.path.join(WORK, "kv_lic.json"), "w"))
 # coverage: every grammar point needs an Arabic and a German explanation (own text, or the Grammar Compass text of
 # its topic; B2 books are explained in German in the book itself)
