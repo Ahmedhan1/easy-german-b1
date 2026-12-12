@@ -543,5 +543,6 @@
 
   var pend = 0;
   new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); mobileLayout(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener("hashchange", function () { stopVideo(); });
+  // a new page or tab stops what is still speaking (the recorded sentences play on through a whole dialogue otherwise; QA BA-02)
+  window.addEventListener("hashchange", function () { stopVideo(); try { window.DabeiSayStop && window.DabeiSayStop(); window.speechSynthesis && speechSynthesis.cancel(); window.DSpeak && DSpeak.stop(); } catch (e) {} });
 })();

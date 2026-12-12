@@ -88,7 +88,10 @@ def main():
                 if time.time() - t0 > a.minutes * 60: skipped += 1; continue
                 m = record(items, a.voices, M, mp3); m["h"] = h; json.dump(m, open(meta, "w")); made += 1
             else: reused += 1
-            shutil.copy(mp3, os.path.join(odir, name + ".mp3")); fi = len(fl); fl.append(name + ".mp3")
+            # the served file name carries the content hash: a chapter recorded again gets a new URL, so a browser or edge
+            # cache can never pair the new sentence map with the old recording (wrong sentence played; QA BA-01)
+            pub = f"{name}-{h[:10]}.mp3"
+            shutil.copy(mp3, os.path.join(odir, pub)); fi = len(fl); fl.append(pub)
             for k, (s, d) in m["k"].items(): km[k] = [fi, s, d]
         json.dump({"v": 1, "f": fl, "k": km}, open(os.path.join(a.out, f"band{n}.json"), "w"), separators=(",", ":"))
         stats.append((n, len(km), made, reused, skipped)); print(f"band {n}: {len(km)} sentences, chapters recorded {made}, from cache {reused}, left for later {skipped}", flush=True)

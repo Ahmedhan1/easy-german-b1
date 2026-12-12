@@ -317,29 +317,50 @@
       const r = await api("/api/me/exam"), s = r.status;
       if (!r.exam) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(ME.level)}</span>`) + `<div class="card">${s.passed ? X.exPassed : s.pending ? X.exPending : s.wait_ms ? X.exWait(Math.ceil(s.wait_ms / 36e5)) : X.exLocked(s.open)}${s.last_score != null ? `<p class="muted">${X.score}: ${s.last_score}%</p>` : ""}${!s.passed && !s.pending && s.open ? `<button class="btn navy sm" data-go="hw">${X.hw}</button>` : ""}</div>`; return; }
       const E = r.exam;
-      V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card"><p>${X.exReady}</p><button class="btn gold" id="exGo">${X.exStart}</button></div>`;
+      // the attempt is kept in this browser (answers, text, plays, end time): a reload, a lost connection or opening another
+      // page does not lose it and does not restart the clock or the two plays of each recording (QA EX-01..EX-03)
+      const XK = "dd_lexam_u" + ME.user.id + "_" + E.level, XG = () => { try { return JSON.parse(localStorage.getItem(XK) || "null"); } catch { return null; } };
+      const XS = XG(), xsLive = XS && XS.end > Date.now() - 5 * 60e3;
+      const resumeT = { ar: "كمّل الامتحان (إجاباتك محفوظة والوقت ماشي)", en: "Continue the exam (your answers are saved, the clock is running)", de: "Prüfung fortsetzen (Antworten gespeichert, die Zeit läuft)" }[lang];
+      V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card"><p>${xsLive ? resumeT : X.exReady}</p><button class="btn gold" id="exGo">${xsLive ? "▶ " + resumeT.split(" (")[0] : X.exStart}</button></div>`;
       $("#exGo").onclick = () => {
         const mc = (it, name) => `<div class="mc">${it.o.map((o, i) => `<label class="opt"><input type="radio" name="${name}" value="${i}"><span class="de">${esc(o)}</span></label>`).join("")}</div>`;
         const q = (it, name, n) => `<div class="qq"><div class="qt">${n ? n + ". " : ""}${esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</div>${mc(it, name)}</div>`;
-        V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`, `<span class="clockw" style="font:700 18px var(--fl)">⏱ <b id="clk">60:00</b></span>`) +
+        V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`, `<span class="clockw" style="font:700 18px var(--fl)">⏱ <b id="clk">${(() => { const s2 = Math.max(0, Math.round(((xsLive ? XS.end : Date.now() + 60 * 60e3) - Date.now()) / 1000)); return `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; })()}</b></span>`) +
           `<div class="card"><div class="eyebrow">Teil 1 · Sprachbausteine</div>${E.grammar.map((it, i) => q(it, "g" + i, i + 1)).join("")}</div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 2 · Lesen</div><div class="text">${esc(E.reading.text).replace(/\n/g, "<br>")}</div>${E.reading.items.map((it, i) => q(it, "r" + i, i + 1)).join("")}</div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 3 · Hören</div>${E.listening.map((c, ci) => `<div style="margin:10px 0"><button class="btn gold sm" data-play="${ci}">${X.play}</button> <span class="muted" data-pl="${ci}">${X.left2}</span></div>${c.items.map((it, i) => q(it, `h${ci}_${i}`, i + 1)).join("")}`).join("")}</div>
-          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 4 · Schreiben</div><div class="text">${esc(E.writing)}</div><textarea class="f de" rows="8" id="exW" style="text-align:left"></textarea></div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 4 · Schreiben</div><div class="text">${esc(E.writing)}</div><textarea class="f de" rows="8" id="exW" dir="ltr" style="text-align:left" aria-label="Schreiben"></textarea></div>
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 5 · Sprechen</div><div class="text">${esc(E.speaking)}</div><button class="btn soft sm" id="exRec">${X.rec}</button> <span class="muted" id="exRs"></span><audio id="exPb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
-          <button class="btn navy block" id="exSend" style="margin-top:14px">${X.exSubmit}</button><div class="msg" id="exM"></div>`;
-        const plays = {}; let rec = null;
-        const end = Date.now() + 60 * 60e3, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exSend").click(); } }, 1000);
+          <button class="btn navy block" id="exAsk" style="margin-top:14px">${X.exSubmit}</button><div id="exConf" class="card" role="alertdialog" aria-labelledby="exConfT" hidden style="margin-top:10px;border:2px solid var(--gold)"><p class="mt0" id="exConfT"></p><button class="btn gold" id="exSend">${X.exSubmit}</button> <button class="btn soft" id="exBack">${{ ar: "رجوع للامتحان", en: "Back to the exam", de: "Zurück zur Prüfung" }[lang]}</button></div><div class="msg" id="exM"></div>`;
+        delete V.dataset.playing;
+        const sv = xsLive ? XS : { end: Date.now() + 60 * 60e3, ans: {}, w: "", plays: {} }, plays = sv.plays; let rec = null;
+        const keepX = () => { try { localStorage.setItem(XK, JSON.stringify(sv)); } catch {} }; keepX();
+        Object.entries(sv.ans).forEach(([n, v]) => { const x = V.querySelector(`input[type=radio][name="${n}"][value="${v}"]`); if (x) x.checked = true; });
+        if ($("#exW")) $("#exW").value = sv.w || "";
+        Object.entries(plays).forEach(([ci, n]) => { if (n >= 2) { const b = V.querySelector(`[data-play="${ci}"]`); if (b) b.disabled = true; } const l = $(`[data-pl="${ci}"]`); if (l && n) l.textContent = n >= 2 ? X.left0 : X.left1; });
+        V.onchange = (ev) => { if (ev.target.type === "radio") { sv.ans[ev.target.name] = +ev.target.value; keepX(); } };
+        $("#exW").oninput = (ev) => { sv.w = ev.target.value; keepX(); };
+        const end = sv.end, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exConf").hidden = false; $("#exSend").click(); } }, 1000);
         V.onclick = async (ev) => {
           const t = ev.target.closest("button"); if (!t) return;
-          if (t.dataset.play) { const ci = t.dataset.play; plays[ci] = (plays[ci] || 0) + 1; if (plays[ci] > 2) return; DSpeak.speak(E.listening[ci].lines, E.level === "A1" ? 0.85 : E.level === "A2" ? 0.92 : 1); $(`[data-pl="${ci}"]`).textContent = plays[ci] >= 2 ? X.left0 : X.left1; if (plays[ci] >= 2) t.disabled = true; }
+          if (t.dataset.play) { const ci = t.dataset.play; if ((plays[ci] || 0) >= 2 || V.dataset.playing) return; plays[ci] = (plays[ci] || 0) + 1; keepX();
+            V.querySelectorAll("[data-play]").forEach((b) => (b.disabled = true)); V.dataset.playing = ci;
+            DSpeak.speak(E.listening[ci].lines, E.level === "A1" ? 0.85 : E.level === "A2" ? 0.92 : 1, { onEnd: () => { delete V.dataset.playing; V.querySelectorAll("[data-play]").forEach((b) => { b.disabled = (plays[b.dataset.play] || 0) >= 2; }); } });
+            $(`[data-pl="${ci}"]`).textContent = plays[ci] >= 2 ? X.left0 : X.left1; }
           if (t.id === "exRec") { rec = rec || DRec((st, s2, url) => { $("#exRs").textContent = st === "rec" ? `${s2}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { $("#exPb").src = url; $("#exPb").classList.remove("hide"); } }); try { await rec.toggle(); } catch {} }
+          // hand-in asks first and names the unanswered questions (QA EX-07: one tap used to hand in at once)
+          if (t.id === "exAsk") { const all = new Set([...V.querySelectorAll("input[type=radio]")].map((x) => x.name)), done = new Set([...V.querySelectorAll("input[type=radio]:checked")].map((x) => x.name)), left = all.size - done.size;
+            $("#exConfT").textContent = left ? { ar: `لسه ${left} سؤال من غير إجابة. تسلّم برضه؟`, en: `${left} questions are still unanswered. Hand in anyway?`, de: `${left} Aufgaben sind noch offen. Trotzdem abgeben?` }[lang] : { ar: "تسلّم الامتحان دلوقتي؟", en: "Hand in the exam now?", de: "Prüfung jetzt abgeben?" }[lang];
+            $("#exConf").hidden = false; $("#exConf").scrollIntoView({ block: "center" }); $("#exSend").focus(); return; }
+          if (t.id === "exBack") { $("#exConf").hidden = true; $("#exAsk").focus(); return; }
           if (t.id === "exSend") {
             clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
             const answers = {}; $$("input[type=radio]:checked").forEach((x) => (answers[x.name] = +x.value));
             let audio_key = null; try { audio_key = rec ? await rec.upload() : null; } catch { $("#exM").className = "msg err"; $("#exM").textContent = X.recFail; t.disabled = false; return; }
             const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key }).catch((e) => ({ ok: false, error: e.message }));
             if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; t.disabled = false; return; }
+            try { localStorage.removeItem(XK); } catch {} V.onchange = null;
             if (res.pending && res.preview) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>👀 وضع المعاينة</h2><p class="muted">الطالب الحقيقي هنا بيشوف «امتحانك اتسلّم، الترينر بيصحح الكتابة والكلام». في المعاينة مفيش حاجة بتتسجل ولا بتروح للترينر.</p></div>`; return; }
             if (res.pending) { ME = await api("/api/me"); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }
             ME = await api("/api/me");

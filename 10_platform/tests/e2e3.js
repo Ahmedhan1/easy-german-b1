@@ -50,11 +50,11 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.click('#nav button[data-v=sess]'); await s.waitForSelector('[data-book]'); await s.click('[data-book]:not([disabled])'); await s.waitForTimeout(800); out('SESSIONS booked: ' + (await s.$$eval('[data-cancel]', (e) => e.length)));
   await s.click('#nav button[data-v=files]'); await s.waitForSelector('a[href*="/api/me/file"]'); const href = await s.$eval('a[href*="/api/me/file"]', (e) => e.href); const r = await s.evaluate(async (h) => { const x = await fetch(h, { credentials: 'include' }); return x.status + ' ' + x.headers.get('content-type') + ' ' + (await x.arrayBuffer()).byteLength + 'B'; }, href); out('FILE download: ' + r);
   // 7 exam
-  await s.click('#nav button[data-v=exam]'); await s.waitForSelector('#exGo'); await s.click('#exGo'); await s.waitForSelector('#exSend');
+  await s.click('#nav button[data-v=exam]'); await s.waitForSelector('#exGo'); await s.click('#exGo'); await s.waitForSelector('#exAsk');
   for (const [k, v] of Object.entries(ANS)) await s.check(`input[name="${k}"][value="${v}"]`);
   await s.fill('#exW', 'Liebe Frau Weber, ich bin leider krank. Ich habe Fieber und Kopfschmerzen. Ich komme am Montag wieder. Viele Grüße, Mariam');
   await s.click('#exRec'); await s.waitForTimeout(1800); await s.click('#exRec'); await s.waitForTimeout(500);   // speaking part (no recording = no pass)
-  await s.click('#exSend'); await s.waitForSelector('.lvl-ring, .card.center', { timeout: 20000 }); await s.waitForTimeout(800);
+  await s.click('#exAsk'); await s.click('#exSend'); await s.waitForSelector('.lvl-ring, .card.center', { timeout: 20000 }); await s.waitForTimeout(800);
   out('EXAM result: ' + (await s.$eval('.card.center', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 160))));
   const certHref = await s.$eval('a[href*="/cert/"]', (e) => e.getAttribute('href')).catch(() => null);
   if (certHref) { const cp = await sc.newPage(); await cp.goto(B + certHref); await cp.waitForSelector('.cp'); await cp.waitForTimeout(1200); out('CERT page: ' + (await cp.$eval('.cp h1', (e) => e.innerText)) + ' | ' + (await cp.$eval('.cp .grid', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 90))) + ' | qr: ' + (await cp.$$eval('#qr canvas, #qr img', (e) => e.length)));
