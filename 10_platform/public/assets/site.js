@@ -95,14 +95,18 @@ window.DD = (() => {
     let cdOn = false;
     const flash = (f) => {
       const bar = $("#flash"), on = !!(f && f.active && (!f.ends_at || Date.parse(f.ends_at) > Date.now()));
+      bar.classList.remove("pending"); bar.style.minHeight = "";
       bar.classList.toggle("hide", !on); if (!on) { bar.innerHTML = ""; return; }
       const html = `${icon("flame")} <span>${esc(L(f.label))} – ${esc(L(f.note))}</span>${f.ends_at ? '<span class="cd" id="cdTop"></span>' : ""}`;
       if (bar.dataset.h !== html) { bar.dataset.h = html; bar.innerHTML = html; cdOn = false; }
       if (f.ends_at && !cdOn) cdOn = countdown($("#cdTop"), f.ends_at);
     };
-    // the server writes the current offer into the page (no jump at the first paint); the last known one is the fallback
-    const ssr = (() => { try { const m = document.querySelector('meta[name="dd-flash"]'); return m ? { f: JSON.parse(m.content) } : null; } catch { return null; } })();
-    flash(ssr ? ssr.f : (cached() || {}).flash);
+    // first visit (nothing cached yet): keep the bar's usual space free until /api/config says whether an offer runs, so
+    // the page does not jump down when the bar arrives (layout shift, PERF-03). The heights are those of the bar with one
+    // line (and three lines on a phone in English / German); the real bar replaces the placeholder.
+    const c0 = cached();
+    if (c0) flash(c0.flash);
+    else { const bar = $("#flash"); bar.classList.remove("hide"); bar.classList.add("pending"); bar.style.minHeight = innerWidth < 600 && (document.documentElement.lang || "ar").slice(0, 2) !== "ar" ? "99px" : "41px"; }
     const c = await config();
     document.body.insertAdjacentHTML("beforeend", footer(c));
     flash(c.flash);
