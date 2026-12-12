@@ -1,0 +1,197 @@
+kind,route,methods,discovered,tests that exercise it (10_platform/tests),sweep result,tested
+site API,/api/admin/*,any,yes,"adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, coach.js, continue.js, e2e3.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",apisweep: not swept,yes
+site API,/api/admin/ai-keys,any,yes,"aikeys_unit.mjs, apisweep.js, keys.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 400; admin GET 200,yes
+site API,/api/admin/ai-test,POST,yes,"aikeys_unit.mjs, apisweep.js",apisweep: visitor POST 401; free POST 401; paid POST 401; trainer POST 403,yes
+site API,/api/admin/assignments,any,yes,"apisweep.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 403; admin GET 200,yes
+site API,/api/admin/audit,GET,yes,"adminstudents.js, apisweep.js",apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 200,yes
+site API,/api/admin/capacity,any,yes,"aikeys_unit.mjs, captest.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/client-errors,any,yes,—,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/exams,any,yes,"apisweep.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 403; admin GET 200,yes
+site API,/api/admin/file,GET,yes,"perms.js, roles.js",apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 400; admin GET 400,yes
+site API,/api/admin/files,any,yes,—,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/hwfile,GET,yes,"bookshadow.js, roles.js",apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 400; admin GET 400,yes
+site API,/api/admin/leads,any,yes,"e2e3.js, trial.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/login,POST,yes,"adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_api.js, audit97.js, audit97b.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, keys.js, life_api.js, life_load.k6.js, life_perf.js, lod_all.js, perms.js, roles.js, shop.js, social.js, tour.js",apisweep: visitor POST 403; free POST 403; paid POST 403; trainer POST 403,yes
+site API,/api/admin/logout,any,yes,—,apisweep: visitor GET 401; visitor POST 401,yes
+site API,/api/admin/messages,any,yes,"apisweep.js, perms.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 403; admin GET 200,yes
+site API,/api/admin/openrouter-free,GET,yes,aikeys_unit.mjs,apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 200,yes
+site API,/api/admin/overview,any,yes,"aikeys_unit.mjs, perms.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/packages,any,yes,apisweep.js,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/password,POST,yes,—,apisweep: visitor POST 401; free POST 401; paid POST 401; trainer POST 403,yes
+site API,/api/admin/placements,any,yes,"apisweep.js, perms.js, trial.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 404; admin GET 200,yes
+site API,/api/admin/preview,POST,yes,"arcade_play.js, audit97.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, perms.js",apisweep: visitor POST 401; free POST 401; paid POST 401; trainer POST 200,yes
+site API,/api/admin/questions,any,yes,—,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/queue,any,yes,"apisweep.js, bookshadow.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 403; admin GET 200,yes
+site API,/api/admin/sessions,any,yes,"apisweep.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 200; admin GET 200,yes
+site API,/api/admin/settings,any,yes,"adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, captest.js, entitlements.js, life_api.js, perms.js, roles.js, social.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/shop/*,any,yes,"adminstudents.js, flow97c.js, shop.js, subscribe.js",apisweep: not swept,yes
+site API,/api/admin/shop/order,POST,yes,"adminstudents.js, flow97c.js, shop.js, subscribe.js",apisweep: visitor POST 401; free POST 401; paid POST 401; trainer POST 403,yes
+site API,/api/admin/shop/orders,GET,yes,"adminstudents.js, shop.js",apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 200,yes
+site API,/api/admin/shop/receipt,GET,yes,shop.js,apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 404,yes
+site API,/api/admin/shop/settings,any,yes,shop.js,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/slots,any,yes,—,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/students,any,yes,"adminstudents.js, apisweep.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, coach.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, levellocks.js, life_api.js, mockexam.js, onboarding.js, perms.js, plancard.js, roles.js, tour.js, trialui.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 404; admin GET 200,yes
+site API,/api/admin/students/export,GET,yes,adminstudents.js,apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 200,yes
+site API,/api/admin/trainers,any,yes,"adminstudents.js, apisweep.js, keys.js, perms.js, roles.js, tour.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/videos,any,yes,bookvideos.js,apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 403; trainer POST 403; admin GET 200,yes
+site API,/api/admin/videos/check,GET,yes,—,apisweep: visitor GET 401; free GET 401; paid GET 401; trainer GET 403; admin GET 400,yes
+site API,/api/admin/whoami,any,yes,"apisweep.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 401; free POST 401; paid GET 401; paid POST 401; trainer GET 200; trainer POST 200; admin GET 200,yes
+site API,/api/ai/*,POST,yes,captest.js,apisweep: not swept,yes
+site API,/api/ai/assess,any,yes,—,apisweep: visitor GET 404; visitor POST 403; free GET 404; free POST 403; paid GET 404; paid POST 403; trainer GET 404; trainer POST 403; admin GET 404,yes
+site API,/api/ai/chat,any,yes,captest.js,apisweep: visitor GET 404; visitor POST 403; free GET 404; free POST 400; paid GET 404; paid POST 400; trainer GET 404; trainer POST 400; admin GET 404,yes
+site API,/api/ai/homework,any,yes,captest.js,apisweep: visitor GET 404; visitor POST 403; free GET 404; free POST 200; paid GET 404; paid POST 200; trainer GET 404; trainer POST 200; admin GET 404,yes
+site API,/api/auth/*,any,yes,"a11y.js, access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, live_account.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, words.js",apisweep: not swept,yes
+site API,/api/auth/forgot,POST,yes,—,apisweep: visitor POST 200; free POST 200; paid POST 200; trainer POST 200,yes
+site API,/api/auth/google,POST,yes,"examattempt.js, onboarding.js",apisweep: visitor POST 403; free POST 403; paid POST 403; trainer POST 403,yes
+site API,/api/auth/login,POST,yes,"a11y.js, audit2.js, audit97.js, audit97b.js, captest.js, clickall.js, examattempt.js, fixture.js, live_account.js, mailtest.js, mobile.js, probe_overflow.js, tour.js, words.js",apisweep: visitor POST 403; free POST 403; paid POST 403; trainer POST 403,yes
+site API,/api/auth/logout,any,yes,audit97.js,apisweep: visitor GET 200; visitor POST 200,yes
+site API,/api/auth/register,POST,yes,"access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, mailtest.js, mockexam.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, words.js",apisweep: visitor POST 400; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/auth/reset,POST,yes,mailtest.js,apisweep: visitor POST 400; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/auth/verify,GET,yes,—,apisweep: visitor GET 302; free GET 302; paid GET 302; trainer GET 302; admin GET 302,yes
+site API,/api/book,POST,yes,—,apisweep: visitor POST 400; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/cert,GET/any,yes,qa_regress.js,apisweep: visitor GET 404; visitor POST 401; free GET 404; free POST 403; paid GET 404; paid POST 404; trainer GET 404; trainer POST 404; admin GET 404,yes
+site API,/api/client-error,POST,yes,—,apisweep: visitor POST 204; free POST 204; paid POST 204; trainer POST 204,yes
+site API,/api/config,GET,yes,"aikeys_unit.mjs, examattempt.js, onboarding.js",apisweep: visitor GET 200; free GET 200; paid GET 200; trainer GET 200; admin GET 200,yes
+site API,/api/lead,POST,yes,roles.js,apisweep: visitor POST 400; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/me,GET/any,yes,"adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mailtest.js, mockexam.js, onboarding.js, perms.js, plancard.js, roles.js, subscribe.js, tour.js, trial.js, words.js",apisweep: visitor GET 401; visitor POST 401; free GET 200; free POST 403; paid GET 200; paid POST 404; trainer GET 200; trainer POST 404; admin GET 401,yes
+site API,/api/me/*,any,yes,"apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, perms.js, plancard.js, roles.js, tour.js, words.js",apisweep: not swept,yes
+site API,/api/me/arcade,GET,yes,"arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js",apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/arcade*,any,yes,"arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js",apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/arcade/answer,POST,yes,lod_all.js,apisweep: visitor POST 401; free POST 404; paid POST 404; trainer POST 404,yes
+site API,/api/me/arcade/life,GET,yes,"life_api.js, life_load.k6.js, life_perf.js, life_play.js",apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/arcade/life/act,POST,yes,"life_api.js, life_perf.js",apisweep: visitor POST 401; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/me/arcade/life/prefs,POST,yes,life_api.js,apisweep: visitor POST 401; free POST 403; paid POST 403; trainer POST 200,yes
+site API,/api/me/arcade/life/reset,POST,yes,"life_api.js, life_perf.js, life_play.js",apisweep: visitor POST 401; free POST 403; paid POST 403; trainer POST 200,yes
+site API,/api/me/arcade/lod,GET,yes,"lod_all.js, lod_play.js",apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/arcade/save,POST,yes,"arcade_api.js, arcade_play.js",apisweep: visitor POST 401; free POST 404; paid POST 404; trainer POST 404,yes
+site API,/api/me/arcade/start,POST,yes,"arcade_admin.js, arcade_api.js, life_api.js, life_perf.js, lod_all.js",apisweep: visitor POST 401; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/me/arcade/trial,POST,yes,arcade_api.js,apisweep: visitor POST 401; free POST 403; paid POST 403; trainer POST 409,yes
+site API,/api/me/assignments,any,yes,"apisweep.js, bookshadow.js, e2e3.js, e2e4.js, examattempt.js, examui.js, homework.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 200; paid POST 200; trainer GET 200; trainer POST 200; admin GET 401,yes
+site API,/api/me/books,GET/any,yes,"audit97.js, audit97b.js, books_unit.mjs, booksso.js, booksui.js, continue.js, entitlements.js, live_account.js, live_smoke.js, plancard.js, words.js",apisweep: visitor GET 302; visitor POST 302; free GET 302; free POST 403; paid GET 302; paid POST 404; trainer GET 302; trainer POST 404; admin GET 302,yes
+site API,/api/me/continue,GET,yes,words.js,apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/exam,any,yes,"audio_refs.mjs, e2e4.js, examattempt.js, homework.js, levelexam.js, perms.js, roles.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 200; paid POST 403; trainer GET 200; trainer POST 200; admin GET 401,yes
+site API,/api/me/file,any,yes,"e2e3.js, examattempt.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 404; paid POST 404; trainer GET 404; trainer POST 404; admin GET 401,yes
+site API,/api/me/files,any,yes,examattempt.js,apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 200; paid POST 200; trainer GET 200; trainer POST 200; admin GET 401,yes
+site API,/api/me/leaderboard,any,yes,"audit97b.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 200; free POST 200; paid GET 200; paid POST 200; trainer GET 200; trainer POST 200; admin GET 401,yes
+site API,/api/me/learn,GET/POST,yes,"arcade_api.js, learn.js, learn2.js, life_api.js, mockexam.js",apisweep: visitor GET 401; visitor POST 401; free GET 200; free POST 400; paid GET 200; paid POST 400; trainer GET 200; trainer POST 400; admin GET 401,yes
+site API,/api/me/messages,any,yes,"apisweep.js, perms.js, roles.js, tour.js",apisweep: visitor GET 401; visitor POST 401; free GET 200; free POST 400; paid GET 200; paid POST 400; trainer GET 200; trainer POST 400; admin GET 401,yes
+site API,/api/me/placement,any,yes,—,apisweep: visitor GET 401; visitor POST 401; free GET 200; free POST 200; paid GET 200; paid POST 200; trainer GET 200; trainer POST 200; admin GET 401,yes
+site API,/api/me/preview-level,POST,yes,"levelexam.js, perms.js",apisweep: visitor POST 401; free POST 403; paid POST 403; trainer POST 400,yes
+site API,/api/me/profile,POST,yes,"apisweep.js, audit97b.js, bookshadow.js, onboarding.js",apisweep: visitor POST 401; free POST 200; paid POST 200; trainer POST 200,yes
+site API,/api/me/sessions,any,yes,"examattempt.js, perms.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 200; paid POST 400; trainer GET 200; trainer POST 400; admin GET 401,yes
+site API,/api/me/shadow,any,yes,"apisweep.js, bookshadow.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 403; paid GET 200; paid POST 400; trainer GET 200; trainer POST 403; admin GET 401,yes
+site API,/api/me/submit,POST,yes,"e2e3.js, e2e4.js, homework.js, roles.js",apisweep: visitor POST 401; free POST 403; paid POST 400; trainer POST 400,yes
+site API,/api/me/trial,POST,yes,"entitlements.js, flow97c.js",apisweep: visitor POST 401; free POST 200; paid POST 200; trainer POST 200,yes
+site API,/api/me/verify-email,POST,yes,—,apisweep: visitor POST 401; free POST 200; paid POST 200; trainer POST 200,yes
+site API,/api/me/videos,GET,yes,entitlements.js,apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/me/words,GET,yes,apisweep.js,apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/placement,POST/any,yes,"fixture.js, perms.js, qa_regress.js",apisweep: visitor GET 401; visitor POST 401; free GET 403; free POST 200; paid GET 404; paid POST 200; trainer GET 404; trainer POST 400; admin GET 401,yes
+site API,/api/question,POST,yes,—,apisweep: visitor POST 400; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/shop/*,any,yes,"live_account.js, shop.js, subscribe.js",apisweep: not swept,yes
+site API,/api/shop/cancel,POST,yes,live_account.js,apisweep: visitor POST 401; free POST 200; paid POST 200; trainer POST 200,yes
+site API,/api/shop/catalog,GET,yes,"live_account.js, shop.js",apisweep: visitor GET 200; free GET 200; paid GET 200; trainer GET 200; admin GET 200,yes
+site API,/api/shop/order,POST,yes,"live_account.js, shop.js",apisweep: visitor POST 401; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/shop/orders,GET,yes,"live_account.js, shop.js",apisweep: visitor GET 401; free GET 200; paid GET 200; trainer GET 200; admin GET 401,yes
+site API,/api/shop/package,POST,yes,subscribe.js,apisweep: visitor POST 401; free POST 400; paid POST 400; trainer POST 400,yes
+site API,/api/shop/pdf,GET,yes,"live_account.js, shop.js",apisweep: visitor GET 401; free GET 403; paid GET 403; trainer GET 403; admin GET 401,yes
+site API,/api/shop/receipt,POST,yes,shop.js,apisweep: visitor POST 401; free POST 404; paid POST 404; trainer POST 404,yes
+site API,/api/slots,GET,yes,—,apisweep: visitor GET 200; free GET 200; paid GET 200; trainer GET 200; admin GET 200,yes
+site API,/api/trial/status,any,yes,—,apisweep: visitor GET 200; visitor POST 200; free GET 200; free POST 200; paid GET 200; paid POST 200; trainer GET 200; trainer POST 200; admin GET 200,yes
+site API,/api/upload,POST,yes,"bookshadow.js, e2e4.js, roles.js",apisweep: visitor POST 403; free POST 415; paid POST 415; trainer POST 415,yes
+site page,/404.html,GET,yes,—,pagesweep: not swept,NO
+site page,/account/,GET,yes,"a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, words.js",pagesweep: not swept,yes
+site page,/account/reset/,GET,yes,audit2.js,pagesweep: not swept,yes
+site page,/admin/,GET,yes,"a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",pagesweep: not swept,yes
+site page,/app/,GET,yes,"a11y.js, access.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",pagesweep: not swept,yes
+site page,/arcade/,GET,yes,"arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js",pagesweep: not swept,yes
+site page,/ausbildung-germany/,GET,yes,"audit2.js, langmix.js, live_smoke.js",pagesweep: not swept,yes
+site page,/cert/,GET,yes,"audit2.js, audit97b.js, e2e3.js, e2e4.js, live_smoke.js",pagesweep: not swept,yes
+site page,/contact.html,GET,yes,live_smoke.js,pagesweep: not swept,yes
+site page,/courses/a1/,GET,yes,"audit2.js, langmix.js, live_smoke.js, mobile.js, tour.js",pagesweep: not swept,yes
+site page,/courses/a2/,GET,yes,—,pagesweep: not swept,NO
+site page,/courses/b1/,GET,yes,audit2.js,pagesweep: not swept,yes
+site page,/courses/b2/,GET,yes,live_smoke.js,pagesweep: not swept,yes
+site page,/german-family-reunion/,GET,yes,"audit2.js, langmix.js, live_smoke.js",pagesweep: not swept,yes
+site page,/german-for-nursing/,GET,yes,"audit2.js, langmix.js, live_smoke.js, tour.js",pagesweep: not swept,yes
+site page,/german-for-work/,GET,yes,"audit2.js, langmix.js, live_smoke.js, mobile.js",pagesweep: not swept,yes
+site page,/german-online-egypt/,GET,yes,"audit2.js, langmix.js, live_smoke.js",pagesweep: not swept,yes
+site page,/goethe-telc/,GET,yes,"audit2.js, langmix.js, live_smoke.js, mobile.js",pagesweep: not swept,yes
+site page,/guide/ausbildung-paths-curricula/,GET,yes,audit2.js,pagesweep: not swept,yes
+site page,/guide/egypt-germany-official-route/,GET,yes,"audit2.js, live_smoke.js",pagesweep: not swept,yes
+site page,/guide/free-german-resources/,GET,yes,"audit2.js, live_smoke.js",pagesweep: not swept,yes
+site page,/guide/german-job-ads/,GET,yes,audit2.js,pagesweep: not swept,yes
+site page,/guide/german-level-for-germany/,GET,yes,"audit2.js, langmix.js, tour.js",pagesweep: not swept,yes
+site page,/guide/how-long-to-learn-german/,GET,yes,audit2.js,pagesweep: not swept,yes
+site page,/,GET,yes,"apisweep.js, audit2.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, e2e4.js, kursbuch.js, langsw.js, library.js, library_extras.js, live_smoke.js, social.js, trial.js, words.js",pagesweep: not swept,yes
+site page,/learn-german-from-zero/,GET,yes,"audit2.js, langmix.js, live_smoke.js, tour.js",pagesweep: not swept,yes
+site page,/privacy.html,GET,yes,live_smoke.js,pagesweep: not swept,yes
+site page,/shop/checkout/,GET,yes,—,pagesweep: not swept,NO
+site page,/shop/,GET,yes,"a11y.js, access.js, adminstudents.js, audit97.js, cls.js, flow97c.js, langmix.js, levellocks.js, live_account.js, live_smoke.js, mobile.js, seo.js, shop.js, subscribe.js",pagesweep: not swept,yes
+site page,/shop/orders/,GET,yes,"adminstudents.js, audit97.js, flow97c.js, live_account.js, shop.js",pagesweep: not swept,yes
+site page,/test/,GET,yes,"a11y.js, audio_refs.mjs, audit2.js, cls.js, e2e4.js, langmix.js, langsw.js, learn.js, learn2.js, live_smoke.js, mobile.js, tour.js",pagesweep: not swept,yes
+site page,/trial/homework.html,GET,yes,—,pagesweep: not swept,NO
+site page,/trial/,GET,yes,"arcade_api.js, audit2.js, coach.js, entitlements.js, flow97c.js, live_smoke.js, probe_overflow.js, trial.js",pagesweep: not swept,yes
+site page,/trial/shadowing.html,GET,yes,—,pagesweep: not swept,NO
+site page,/verify/,GET,yes,"audit2.js, e2e3.js, langmix.js, live_smoke.js, mobile.js, tour.js",pagesweep: not swept,yes
+student view,/app/#acct,GET,yes,"audit2.js, audit97.js, audit97b.js, e2e4.js",pagesweep: not swept,yes
+student view,/app/#beruf,GET,yes,"access.js, trialui.js",pagesweep: not swept,yes
+student view,/app/#certs,GET,yes,audit2.js,pagesweep: not swept,yes
+student view,/app/#dict,GET,yes,—,pagesweep: not swept,NO
+student view,/app/#exam,GET,yes,"audit2.js, perms.js",pagesweep: not swept,yes
+student view,/app/#files,GET,yes,"audit2.js, audit97.js, clickall.js, perms.js",pagesweep: not swept,yes
+student view,/app/#fun,GET,yes,"access.js, flow97c.js, levellocks.js, live_account.js",pagesweep: not swept,yes
+student view,/app/#germany,GET,yes,"audit97b.js, continue.js, learn.js",pagesweep: not swept,yes
+student view,/app/#gram,GET,yes,"access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, trialui.js",pagesweep: not swept,yes
+student view,/app/#hear,GET,yes,"levellocks.js, live_account.js, mobile.js",pagesweep: not swept,yes
+student view,/app/#home,GET,yes,"a11y.js, access.js, audit2.js, audit97.js, coach.js, examui.js, homework.js, learn.js, levelexam.js, levellocks.js, live_account.js, mobile.js, plancard.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",pagesweep: not swept,yes
+student view,/app/#hw,GET,yes,"audit2.js, bookshadow.js, homework.js, perms.js, roles.js",pagesweep: not swept,yes
+student view,/app/#learn,GET,yes,"access.js, audit97.js, flow97c.js, learn.js, learn2.js, levellocks.js, live_smoke.js, trialui.js",pagesweep: not swept,yes
+student view,/app/#msgs,GET,yes,"audit2.js, audit97b.js",pagesweep: not swept,yes
+student view,/app/#placement,GET,yes,"audit2.js, audit97b.js, e2e4.js, qa_regress.js",pagesweep: not swept,yes
+student view,/app/#prep,GET,yes,"a11y.js, levellocks.js, live_account.js, mobile.js, mockexam.js",pagesweep: not swept,yes
+student view,/app/#profile,GET,yes,onboarding.js,pagesweep: not swept,yes
+student view,/app/#rank,GET,yes,"audit2.js, audit97.js",pagesweep: not swept,yes
+student view,/app/#read,GET,yes,"access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, mobile.js, trialui.js",pagesweep: not swept,yes
+student view,/app/#sess,GET,yes,audit2.js,pagesweep: not swept,yes
+student view,/app/#shop,GET,yes,"adminmobile.js, audit97.js, flow97c.js, shop.js, subscribe.js, trialui.js",pagesweep: not swept,yes
+student view,/app/#speak,GET,yes,"learn2.js, levellocks.js, live_account.js",pagesweep: not swept,yes
+student view,/app/#watch,GET,yes,levellocks.js,pagesweep: not swept,yes
+student view,/app/#words,GET,yes,"learn2.js, live_account.js, words.js",pagesweep: not swept,yes
+student view,/app/#write,GET,yes,"learn2.js, levellocks.js, live_account.js",pagesweep: not swept,yes
+admin view,/admin/#account,GET,yes,clickall.js,pagesweep: not swept,yes
+admin view,/admin/#ai,GET,yes,"clickall.js, perms.js",pagesweep: not swept,yes
+admin view,/admin/#assign,GET,yes,homework.js,pagesweep: not swept,yes
+admin view,/admin/#builder,GET,yes,—,pagesweep: not swept,NO
+admin view,/admin/#files,GET,yes,"audit2.js, audit97.js, clickall.js, perms.js",pagesweep: not swept,yes
+admin view,/admin/#groups,GET,yes,—,pagesweep: not swept,NO
+admin view,/admin/#inbox,GET,yes,—,pagesweep: not swept,NO
+admin view,/admin/#keys,GET,yes,"life_api.js, life_perf.js",pagesweep: not swept,yes
+admin view,/admin/#overview,GET,yes,"adminmobile.js, captest.js, perms.js, qa_regress.js",pagesweep: not swept,yes
+admin view,/admin/#packages,GET,yes,"adminmobile.js, langsw.js",pagesweep: not swept,yes
+admin view,/admin/#placements,GET,yes,"adminmobile.js, clickall.js, perms.js, qa_regress.js",pagesweep: not swept,yes
+admin view,/admin/#questions,GET,yes,—,pagesweep: not swept,NO
+admin view,/admin/#queue,GET,yes,"adminmobile.js, bookshadow.js, clickall.js, homework.js",pagesweep: not swept,yes
+admin view,/admin/#settings,GET,yes,"arcade_admin.js, clickall.js, life_play.js, perms.js, qa_regress.js",pagesweep: not swept,yes
+admin view,/admin/#shop,GET,yes,"adminmobile.js, shop.js, subscribe.js",pagesweep: not swept,yes
+admin view,/admin/#signature,GET,yes,—,pagesweep: not swept,NO
+admin view,/admin/#slots,GET,yes,adminmobile.js,pagesweep: not swept,yes
+admin view,/admin/#students,GET,yes,"adminstudents.js, apisweep.js, booksso.js, continue.js, homework.js, perms.js, qa_regress.js, words.js",pagesweep: not swept,yes
+admin view,/admin/#trainers,GET,yes,"clickall.js, perms.js",pagesweep: not swept,yes
+admin view,/admin/#videos,GET,yes,bookvideos.js,pagesweep: not swept,yes
+books Worker,/,any,yes,"bookshadow.js, booksso.js, booksui.js, bookvideos.js, kursbuch.js, library.js, library_extras.js, live_smoke.js, words.js",,yes
+books Worker,/account,any,yes,"a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",,yes
+books Worker,/account/,any,yes,"a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, words.js",,yes
+books Worker,/admin,any,yes,"a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",,yes
+books Worker,/admin*,any,yes,"a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",,yes
+books Worker,/admin/,any,yes,"a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, words.js",,yes
+books Worker,/admin/api/create,any,yes,—,,NO
+books Worker,/admin/api/state,any,yes,—,,NO
+books Worker,/admin/api/update,any,yes,—,,NO
+books Worker,/api/activate,any,yes,"books_unit.mjs, booksso.js, booksui.js, live_smoke.js",,yes
+books Worker,/api/check,any,yes,"books_unit.mjs, booksso.js",,yes
+books Worker,/api/device/remove,any,yes,—,,NO
+books Worker,/api/progress,any,yes,"books_unit.mjs, kursbuch.js, library.js, synctest.js",,yes
+books Worker,/api/words,any,yes,"kursbuch.js, live_smoke.js, words.js",,yes
+books Worker,/index.html,any,yes,books_unit.mjs,,yes
+books Worker,/logout,any,yes,"apisweep.js, audit97.js, books_unit.mjs, booksui.js",,yes
+books Worker,/sso,any,yes,"books_unit.mjs, booksso.js, entitlements.js, live_account.js, trialui.js, words.js",,yes

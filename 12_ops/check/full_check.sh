@@ -78,7 +78,7 @@ TESTS="aikeys_unit.mjs|3|0|count assetstamp.mjs|1|0|count publicsync.mjs|2|0|cou
 qa_regress.js|15|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js@1/4|20|0|nf clickall.js@2/4|20|0|nf clickall.js@3/4|20|0|nf clickall.js@4/4|20|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_play.js|15|0|count
-synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
+apisweep.js|10|1|count synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count"
 judge() { local rule="$1" f="$2"
   case "$rule" in
     count) grep -Eq '^[0-9]+ passed, 0 failed' "$f" ;;
