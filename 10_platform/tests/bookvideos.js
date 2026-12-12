@@ -64,7 +64,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     await p.evaluate(() => __yt.playVideo()); await p.waitForTimeout(2600);
     const tm = await p.evaluate(() => __yt.getCurrentTime());
     ok('loop jumps back to A', tm >= 10 && tm < 11.6 && (await p.evaluate(() => __ytCalls.filter((x) => x === 'seek:10').length)) >= 2, 't=' + tm.toFixed(2));
-    await p.click('[data-act=rec]'); await p.waitForTimeout(400);
+    await p.click('[data-act=rec]'); await p.waitForFunction(() => /■/.test(document.querySelector('[data-act=rec]').textContent), null, { timeout: 3000 }).catch(() => {}); // the fake microphone can take >400 ms to start on a busy machine
     ok('record: sentence plays from A while recording', /■/.test(await p.$eval('[data-act=rec]', (e) => e.textContent)));
     await p.waitForFunction(() => !/■/.test(document.querySelector('[data-act=rec]').textContent), null, { timeout: 8000 }).catch(() => {});
     ok('record stops by itself after B', !/■/.test(await p.$eval('[data-act=rec]', (e) => e.textContent)) && !(await p.$eval('[data-act=cmp]', (e) => e.disabled)));
