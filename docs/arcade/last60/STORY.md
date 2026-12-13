@@ -56,6 +56,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c03 | Die Stimme | A1.2 | mein/dein (choose) · 60 seconds (type) · W-question (choose) · W-question order (order) |
 | c04 | Schlüssel 17 | A1.2 | im/auf/unter (choose) · spelling E wie Emil (type) · jobs (choose) · imperative (order) |
 | c05 | Die Wand | A1.2 | times (choose) · family (type) · war/hatte (choose) · on the phone (order) |
+| c06 | Der Plan | A2.1 | under/left of (choose) · comparative älter (type) · perfect with haben (choose) · perfect word order (order) |
+| c07 | Raum Null | A2.1 | dürfen/müssen (choose) · participle gezogen (type) · perfect with sein (choose) · perfect with sein, word order (order) |
+| c08 | Der Umschlag | A2.1 | post words (choose) · comparative kleiner (type) · weil (choose) · weil + perfect (order) |
+| c09 | Wasser | A2.1 | measurements (choose) · dates vom ersten (type) · dass (choose) · sequence of events (order) |
+| c10 | Die rote Mappe | A2.1 | wenn (choose) · numbers (type) · drawing conclusions (choose) · dass word order (order) |
 
 ## German QA (machine check, not a human review)
 
