@@ -597,3 +597,33 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «Deckblatt mit Trennblättern» heard «entdeckt Blatt mit Rindblättern»;
   - «PDF» heard «will Df».
 - **Test:** `tests/life_s05e04.js`, local 176/0.
+
+## S05E05 «Die fehlende Unterschrift» (season 5 finale)
+
+- **Canon (story bible):**
+  - premise: reconstruct why an agreement was never finalised;
+  - focus: past narration, cause and effect;
+  - season hook: "two groups misunderstood one sentence".
+- **Authored here and needing review:**
+  - Every German line.
+  - **New backstory: Sofia did her homework in Room 0 as a twelve-year-old.** This needs owner approval as canon.
+  - The underlined sentence: «Der Lernkreis übernimmt die Verantwortung für den Raum.»
+  - The timeline: draft (March), no contact person, no signature, no opening (September).
+  - Talking to Sofia:
+    - why: «weil sie Angst hatten … vor Kosten» (Sofia +1);
+    - when: «Im Herbst … dann kam keiner mehr mit dem Schlüssel»;
+    - Perfekt vs Präteritum (keep).
+  - The two meanings:
+    - the Hausverwaltung meant liability for damage;
+    - the Lernkreis meant tidying up and locking up;
+    - «deshalb hat niemand unterschrieben».
+  - The next step:
+    - a meeting of both sides (confidence +2). Seeded 50 %: yes at once (Becker +1). Otherwise in writing, with a journal entry.
+    - rewrite the sentence: «… schließt den Raum auf und ab und hält ihn sauber. Für Schäden haftet die Hausverwaltung.» (Lina +1)
+    - first find the membership list (Sofia +1, stress +2).
+  - **The hook:** a note at the café door, «Ein Satz hat alles angehalten.» Lina at the river says «Heute können wir es besser machen». Flag `season5_done`.
+- **Whisper below 0.8:** 4 lines.
+  - «Sofia» heard «Soviel»;
+  - «mit Raum null» heard «Mitraum 0» (two lines);
+  - «Ein Satz» heard «Einsatz».
+- **Test:** `tests/life_s05e05.js`, local 182/0.
