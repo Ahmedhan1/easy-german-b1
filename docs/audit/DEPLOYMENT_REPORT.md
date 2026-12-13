@@ -1,5 +1,22 @@
 # Deployment report — end-to-end audit release
 
+## Release R6, 2026-12-13 12:51–13:58 UTC: deployed and verified
+
+- **Commit:** `8505da8a`, run 49111739813, deploy=both.
+- **Order (as required):**
+  1. Books Worker `b72d7a74`, live at 100 %; the books live check passed.
+  2. easydeutsch Pages `03b10609`.
+  3. Arcade media: 451 files to the private bucket.
+  4. Website dabeideutsch Pages `a7ee630f`.
+- **Live checks:** every check `verify_live.sh` makes, by what production serves, passed:
+  - each Pages project's production deployment is commit 8505da8;
+  - SYNC-01/02, BOOK-03, CNT-01 and DEP-05 in the served book apps;
+  - SEC-04 and SEC-08, PERF-03 and PERF-04, UI-15, A11Y-09/10;
+  - the visitor refusals and the security headers.
+- **After the deploy:** the smoke test and IndexNow 200 passed. The rollback step was skipped, because nothing failed.
+- **Checked from the session afterwards (read-only, as a guest):** `lang_crawl.js` on production passed 412/0 (every sitemap page in en, de and ar: language, script errors, broken files, internal links).
+- **Data:** no student data was touched; the deploy writes code and static files only.
+
 **Result: not deployed (state at 2026-12-12 16:56 UTC).** The release gates passed. The first deploy (15:55 UTC) was refused by the infrastructure at the first upload step (DEP-06). In the handover cycle (16:20–17:00 UTC) the release was prepared as a guarded, reproducible procedure, and its dry run passed. It could not be run from the cloud session for the same reason: no computer with a Cloudflare login was connected (`list_computer_folders` empty). Production was **not changed**. Read-only checks at 16:55 UTC show Worker `cb621eba` and both Pages projects on commit `2adaf13b81` (deployed 2026-12-06). **No production verification of this release exists yet.**
 
 ## Remediation cycle, 2026-12-12 17:10–20:05 UTC

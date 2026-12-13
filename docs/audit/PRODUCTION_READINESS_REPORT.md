@@ -1,5 +1,15 @@
 # Production readiness report
 
+## 2026-12-13 (afternoon): state after release R6
+
+- **Production state:** production runs release R6 (`8505da8a`), deployed through CI and verified live; see DEPLOYMENT_REPORT and CHANGELOG.
+- **Rollback:** the workflow records the live ids before every deploy and restores them on any failed step; the R5 ids are the previous targets.
+- **Waiting for deploy:** German Life season 2 (S02E01–S02E05), run 49117359517.
+- **Open, needing the owner:**
+  - human German review of the lines the QA report flags;
+  - the voice verdict;
+  - making the repository private again (Phase 2) and the CI-only public mirror (Phase 3).
+
 ## Remediation cycle, 2026-12-12 17:10–20:05 UTC
 
 **State: fixed and tested locally; not deployed.** At 20:03 UTC production still runs Worker `cb621eba` (read-only check). GitHub Actions refuses to start jobs for billing (ENV-01: "recent account payments have failed or your spending limit needs to be increased", last refusal 18:01 UTC), and this cloud session cannot upload to Cloudflare (DEP-06). **Nothing in this cycle is production-verified.**

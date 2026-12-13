@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-13 (afternoon): release R6, deployed and verified
+
+**Deployed and verified:**
+- **Release:** commit `8505da8a`, «Check and deploy» run 49111739813 (12:51–13:58 UTC). Checks 1–4 and the gate passed in CI.
+- **Deployed parts:**
+  - Books Worker `b72d7a74` at 100 % (books live check passed).
+  - easydeutsch Pages `03b10609`.
+  - Arcade media: 451 files uploaded to the private bucket.
+  - dabeideutsch Pages `a7ee630f`.
+- **Checks after the deploy:**
+  - The CI live checks (`verify_live.sh`) all passed, and so did IndexNow (200) and the smoke test. The rollback was not needed.
+  - From the session (read-only, as a guest): `lang_crawl.js` against https://dabeideutsch.com passed 412/0 in en, de and ar.
+  - Production refuses `/api/me/arcade/life` to a visitor (401) and Arcade episode files to a visitor (403).
+- **Rollback targets:** the R5 versions that were live before (Worker `652a2050`, Pages `b5b311bc`, books mirror `20c3c6cf`).
+- **Now live:**
+  - LANG-01, UI-17 and ENT-05 (G1).
+  - The interview simulator with the owner's five interviewer portraits (I1, AV1) and the career guides (C1).
+  - Build Your German Life S01E02–S01E05.
+  - The test fixes: trialui follows the G1 plan, and levellocks waits for the account check.
+
+**Not yet deployed:** Build Your German Life S02E01–S02E05 (`573a2ef7` … `c9d5e16a`), including the fix for how the spent amount is shown (no double minus). «Check and deploy» run 49117359517 was started for `c9d5e16a`. The German lines of these episodes still need human review (`docs/arcade/build-your-german-life/GERMAN_QA_REPORT.md`); the game stays behind its feature flag.
+
 ## 2026-12-13 — release R5, languages, phones, packages, interview simulator
 
 **Deployed and verified (R5):** commit `cda8c4fa`, «Check and deploy» run 49080416919 (07:46 UTC).
