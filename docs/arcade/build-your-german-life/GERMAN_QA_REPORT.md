@@ -47,3 +47,33 @@
   - B2 hides captions by default.
   - Translation and speed depend on the level.
 - **Planned:** full per-level narration and dialogue variants. These need a reviewer for each band.
+
+## S01E03 «Der erste Morgen» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s01e03.py`
+- **Build:** 23 beats, 20 pictures, 90 voice lines.
+- **New voice:** Amira Haddad (kerstin-medium, shaped).
+- **Authored here and needing review:**
+  - Every German line.
+  - Sofia selling rolls at the café in the morning.
+  - Line 4 to Marktplatz, the orientation at 8:00, and the Taler prices (0,45 per roll, 3,20 per ticket).
+  - The hook: 7:50 is crossed out and «7:58» written next to it, with a small key, in the same hand as the hallway note.
+
+### Whisper below 0.8: 12 lines to check by ear
+
+| Score | Speaker | Line | What Whisper heard |
+|---|---|---|---|
+| 0.69 | JONAS | «Mit der Linie vier … Aber kauf die Fahrkarte vorher!» | «liefert», «Kaufgefahrkarte» |
+| 0.73 | SOFIA | «Na, schon so früh unterwegs? Was darf’s sein?» | |
+| 0.75 | SOFIA | «Fünfundvierzig Cent.» | «5 und wird sich zähnt» |
+| 0.78 | N | «Haltestelle Lindenstraße …» | «Halte Stelle» |
+| 0.62 | LINA | «Denk an Samstag, ja?» | «Sandstark» |
+| 0.70 | LINA | «Dann los! Rechts an der Apotheke vorbei …» | |
+| 0.78 | DU | «… Bis später!» | |
+| 0.78 | LINA | «… Samstag … Hoffest» | «Sandstag», «Hofwurst» |
+| 0.73 | N | «Jacken an der Garderobe … ein Whiteboard» | «Garde Obe», «weit Bord» |
+| 0.78 | N | «Ihr kommt um acht Uhr zwanzig.» | «Wir kommen» |
+| 0.78 | SOFIA | «Aber vor sechs, ja?» | «vor sechs Jahren» |
+| 0.67 | DU | «Wer schreibt am Fahrplan Zeiten dazu?» | «Fabianzeiten» |
+
+«Samstag» in Lina's voice fails twice. If it really sounds wrong, add a pronunciation hint to `SAY` in `tools/life_build.py`.

@@ -64,5 +64,15 @@
    "2"
   ],
   "fx": "room"
+ },
+ "AMIRA": {
+  "name": "Amira Haddad",
+  "model": "de_DE-kerstin-medium",
+  "speed": 0.96,
+  "pitch": 110,
+  "eq": [
+   "treble",
+   "1"
+  ]
  }
 }
