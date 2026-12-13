@@ -91,7 +91,12 @@ window.DD_SITE = "https://dabeideutsch.com";
   if (!LANGS.includes(cur)) cur = (navigator.language || "ar").slice(0, 2) === "de" ? "de" : "ar"; // first visit: Arabic (audit #18), German browsers get German
   try { localStorage.setItem("dd_lang", cur); } catch {}
   const root = document.documentElement, pref = cur, forced = root.getAttribute("data-force-lang");
-  if (LANGS.includes(forced)) cur = forced; // page written in one language only (SEO pages): render it fully in that language
+  // page written in one language only (SEO pages): it may have a version in another language (<link rel=alternate hreflang>).
+  // A visitor who chose another language goes to that version (German readers: the English one until a German one exists).
+  const alt = (l) => { const x = document.querySelector(`link[rel=alternate][hreflang="${l}"]`); return x ? new URL(x.href).pathname : null; };
+  const twin = (l) => alt(l) || (l === "de" && forced === "ar" ? alt("en") : null);
+  if (LANGS.includes(forced) && pref !== forced) { const t = twin(pref); if (t && t !== location.pathname) { location.replace(t + location.search + location.hash); } }
+  if (LANGS.includes(forced)) cur = forced; // render the page fully in its own language
   if (!root.hasAttribute("data-keep-dir")) { root.lang = cur; root.dir = cur === "ar" ? "rtl" : "ltr"; }
   // Pages are shipped in Arabic. For English/German hide the body until the texts are swapped,
   // so the reader never sees Arabic text in a left-to-right layout (or the page jumping).
@@ -113,12 +118,12 @@ window.DD_SITE = "https://dabeideutsch.com";
   // Always reload: assigning the same URL (e.g. "/#packages" or "/app/#acct") would only jump to the anchor.
   function set(l) {
     try { localStorage.setItem("dd_lang", l); } catch {}
-    if (forced && l !== forced) { location.href = "/"; return; }
+    if (forced && l !== forced) { location.href = twin(l) || "/"; return; }   // the same page in the chosen language, if it exists
     const u = new URL(location.href); u.searchParams.delete("lang");
     if (u.toString() !== location.href) location.replace(u.toString()); else location.reload();
   }
   // back/forward cache: a page restored from memory may show the previous language
   addEventListener("pageshow", (e) => { if (!e.persisted) return; let p = null; try { p = localStorage.getItem("dd_lang"); } catch {} if (LANGS.includes(p) && p !== pref) location.reload(); });
-  window.I18N = { lang: cur, pref, forced, langs: LANGS, t, L, apply, set, dict: D };
+  window.I18N = { lang: cur, pref, forced, twin, langs: LANGS, t, L, apply, set, dict: D };
   document.addEventListener("DOMContentLoaded", () => { apply(); requestAnimationFrame(() => root.classList.remove("i18n-wait")); });
 })();

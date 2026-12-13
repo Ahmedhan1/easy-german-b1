@@ -61,8 +61,19 @@ PAGES = [
 
 from guides import GUIDES
 PAGES += GUIDES
+from landing_en import EN, UI
 
-def body(p):
+def loc(p, lang):
+    """the page in one language: English replaces the texts it has; source links keep their URL (None = keep the original label)"""
+    if lang == "ar": return p
+    q = dict(p); en = EN[p["slug"]]
+    q.update({k: v for k, v in en.items() if k != "links"})
+    if p.get("links"): q["links"] = [((en.get("links") or [None] * len(p["links"]))[i] or l, u) for i, (l, u) in enumerate(p["links"])]
+    return q
+
+PRE = {"ar": "", "en": "/en"}
+
+def body(p, u):
     """optional article body (sections: [(heading, paragraph or [items])]) and official sources (links: [(label, url)])"""
     e = html.escape; out = ""
     if p.get("sections"):
@@ -72,43 +83,45 @@ def body(p):
             parts.append(f'<h2 style="font-size:24px">{e(h)}</h2>{inner}')
         out += f'<section class="lc" style="padding-top:0"><div class="wrap"><article class="card" style="max-width:860px;margin:0 auto;line-height:1.9">{"".join(parts)}</article></div></section>\n'
     if p.get("links"):
-        out += ('<section style="padding-top:0"><div class="wrap"><div class="card rel" style="max-width:860px;margin:0 auto"><h3>مصادر رسمية</h3>'
+        out += ('<section style="padding-top:0"><div class="wrap"><div class="card rel" style="max-width:860px;margin:0 auto"><h3>{e(u["src_h"])}</h3>'
                 + "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in p["links"])
-                + '<p class="muted" style="margin-top:12px">المعلومات دي للتوجيه بس وبتتغيّر؛ المرجع الرسمي هو السفارة الألمانية والجهات الألمانية والمصرية المختصة.</p></div></div></section>\n')
+                + '<p class="muted" style="margin-top:12px">{e(u["src_note"])}</p></div></div></section>\n')
     return out
 
 
 WEEKS = {"A1": 8, "A2": 10, "B1": 13, "B2": 13}  # typical weeks per level at about 4 hours a week (llms.txt)
 
-def page(p):
-    url = f"{D}/{p['slug']}/"
+def page(p0, lang="ar"):
+    p, u = loc(p0, lang), UI[lang]; other = "en" if lang == "ar" else "ar"
+    url = f"{D}{PRE[lang]}/{p['slug']}/"; alt = f"{D}{PRE[other]}/{p['slug']}/"
     c1, c2 = LV[p["level"]]
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     course = {"@type": "Course", "name": p["h1"], "description": p["desc"], "inLanguage": "de", "educationalLevel": p["level"],
               "provider": {"@type": "EducationalOrganization", "name": "dabei Deutsch", "url": D + "/"},
-              "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": "ar",
+              "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": lang,
                                     "courseSchedule": {"@type": "Schedule", "duration": "PT4H", "repeatFrequency": "P1W", "repeatCount": WEEKS[p["level"]]}},
               "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": D + "/#packages"}}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dabei Deutsch", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}
     org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": {"@type": "ImageObject", "url": D + "/assets/icon-512.png", "width": 512, "height": 512}}
     if p.get("kind") == "guide":
-        main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ar", "about": "تعلم اللغة الألمانية والسفر لألمانيا",
+        main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": lang, "about": u["about"],
                 "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": p.get("date", "2026-12-02"), "dateModified": p.get("date", "2026-12-02"), "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
         graph = [org, main, course, faq_ld, crumbs]
     else:
         graph = [course, faq_ld, crumbs]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     e = html.escape
-    others = [x for x in PAGES if x["slug"] != p["slug"]]
+    others = [loc(x, lang) for x in PAGES if x["slug"] != p["slug"]]
     return f"""<!doctype html>
-<html lang="ar" dir="rtl" data-force-lang="ar">
+<html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}" data-force-lang="{lang}">
 <head>
 <meta charset="utf-8">
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="dabei Deutsch"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}"><meta property="og:image" content="{D}/assets/og.jpg"><meta property="og:locale" content="ar_EG">
+<link rel="alternate" hreflang="{lang}" href="{url}"><link rel="alternate" hreflang="{other}" href="{alt}"><link rel="alternate" hreflang="x-default" href="{D}/{p['slug']}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="dabei Deutsch"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}"><meta property="og:image" content="{D}/assets/og.jpg"><meta property="og:locale" content="{u['locale']}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{D}/assets/og.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1222">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
@@ -120,29 +133,31 @@ def page(p):
 .lc ul.ck{{list-style:none;padding:0;margin:0}}.lc ul.ck li{{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}}.lc ul.ck li .ic{{color:var(--ok);margin-top:3px}}.rel a{{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}}.rel a:hover{{color:var(--red)}}</style>
 </head>
 <body>
-<section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › {e(p['h1'].split('–')[0].strip())}</div>
+<section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › {e(p['h1'].split('–')[0].strip())} · <a href="{PRE[other]}/{p['slug']}/" hreflang="{other}" lang="{other}">{u['other_note']}</a></div>
 <span class="lvb" style="margin-top:14px">{p['level']}</span><h1>{e(p['h1'])}</h1><p>{e(p['lead'])}</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">اختبر مستواك مجانًا</a><a class="btn ghost" style="color:#fff" href="/#packages">شوف الباقات والأسعار</a></div></div></section>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">{e(u['test'])}</a><a class="btn ghost" style="color:#fff" href="/#packages">{e(u['packages'])}</a></div></div></section>
 <section class="lc" style="padding-top:56px"><div class="wrap grid g2" style="align-items:start">
-<div class="card"><h2 style="font-size:26px">{e(p.get('learn_h', 'هتتعلم إيه؟'))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in p['learn'])}</ul></div>
-<div><div class="card"><h2 style="font-size:26px">{e(p.get('exam_h', 'الامتحان والشهادة'))}</h2><p class="muted">{e(p['exam'])}</p><p><b>المدة:</b> {e(p['dur'])}</p></div>
-<div class="card" style="margin-top:16px"><h2 style="font-size:22px">{e(p.get('who_h', 'مناسب ليك لو…'))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-user-check"/></svg><span>{e(x)}</span></li>' for x in p['who'])}</ul></div></div>
+<div class="card"><h2 style="font-size:26px">{e(p.get('learn_h', u['learn_h']))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in p['learn'])}</ul></div>
+<div><div class="card"><h2 style="font-size:26px">{e(p.get('exam_h', u['exam_h']))}</h2><p class="muted">{e(p['exam'])}</p><p><b>{u['dur']}</b> {e(p['dur'])}</p></div>
+<div class="card" style="margin-top:16px"><h2 style="font-size:22px">{e(p.get('who_h', u['who_h']))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-user-check"/></svg><span>{e(x)}</span></li>' for x in p['who'])}</ul></div></div>
 </div></section>
-{body(p)}<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">إزاي بتذاكر معانا؟</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">دروس من فيديوهات حقيقية بتفريغ متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس بيتصحح فورًا، ترينر بيتابعك، سيشن كلام كل أسبوع، وامتحان وشهادة في آخر كل مستوى.</p><a class="btn navy" href="/#tour">جولة في المنصة</a> <a class="btn gold" href="/test/">ابدأ بالاختبار المجاني</a></div></div></section>
-<section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">أسئلة شائعة</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
-<div class="card rel"><h3>صفحات تهمك</h3>{''.join(f'<a href="/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/test/">اختبار تحديد المستوى المجاني</a></div></div></section>
+{body(p, u)}<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">{e(u['how_h'])}</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">{e(u['how'])}</p><a class="btn navy" href="/#tour">{e(u['tour'])}</a> <a class="btn gold" href="/test/">{e(u['start'])}</a></div></div></section>
+<section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">{e(u['faq_h'])}</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
+<div class="card rel"><h3>{e(u['rel_h'])}</h3>{''.join(f'<a href="{PRE[lang]}/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/test/">{e(u['rel_test'])}</a></div></div></section>
 <script src="/assets/site.js"></script><script>DD.mount();</script>
 </body>
 </html>
 """
 
 for p in PAGES:
-    d = os.path.join(ROOT, p["slug"]); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p))
-    print("landing:", p["slug"])
+    for lang in ("ar", "en"):
+        d = os.path.join(ROOT, PRE[lang].strip("/"), p["slug"]); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p, lang))
+    print("landing:", p["slug"], "(ar, en)")
 # sitemap
 import re
 sm = os.path.join(ROOT, "sitemap.xml"); s = open(sm, encoding="utf-8").read()
-for p in PAGES: s = re.sub(r"<url><loc>" + re.escape(f"{D}/{p['slug']}/") + r"</loc>.*?</url>\n?", "", s)
-add = "".join(f'<url><loc>{D}/{p["slug"]}/</loc><lastmod>{p.get("date", "2026-12-02")}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES)
+for p in PAGES:
+    for pre in PRE.values(): s = re.sub(r"<url><loc>" + re.escape(f"{D}{pre}/{p['slug']}/") + r"</loc>.*?</url>\n?", "", s)
+add = "".join(f'<url><loc>{D}{pre}/{p["slug"]}/</loc><lastmod>{p.get("date", "2026-12-02")}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES for pre in PRE.values())
 s = s.replace("</urlset>", add + "</urlset>"); open(sm, "w", encoding="utf-8").write(s)

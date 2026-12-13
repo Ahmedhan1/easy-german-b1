@@ -75,16 +75,21 @@ window.DD = (() => {
   }
   async function mount(active) {
     document.body.insertAdjacentHTML("afterbegin", header(active));
-    if (I18N.forced && I18N.pref !== I18N.forced) {
+    if (I18N.forced && I18N.pref !== I18N.forced && !I18N.twin(I18N.pref)) {   // only when this page has no version in the visitor's language
       const N = { en: ["This page is in Arabic.", "Open the English site"], de: ["Diese Seite ist auf Arabisch.", "Zur deutschen Website"] }[I18N.pref];
-      if (N) $("header.top").insertAdjacentHTML("afterend", `<div class="langnote" dir="ltr" lang="${I18N.pref}">${icon("world")} <span>${N[0]}</span> <a href="/">${N[1]} →</a></div>`);
+      const sum = document.getElementById("english");   // a page with its own English summary links to it instead of the home page
+      if (N) $("header.top").insertAdjacentHTML("afterend", `<div class="langnote" dir="ltr" lang="${I18N.pref}">${icon("world")} <span>${N[0]}</span> <a href="${sum ? "#english" : "/"}">${sum ? { en: "Read the English summary", de: "Englische Zusammenfassung lesen" }[I18N.pref] : N[1]} ${sum ? "↓" : "→"}</a></div>`);
     }
     // pages written in Arabic only (SEO guides): in English / German every link to them says so before the click (audit #53)
     if (I18N.pref !== "ar") {
-      const AR_ONLY = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|guide\/[a-z-]+|learn-german-from-zero)\/?$|^\/privacy\.html$/;
+      // these have an English version under /en/: links go straight there; pages still only in Arabic get a tag
+      const HAS_EN = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|guide\/[a-z-]+|learn-german-from-zero)\/?$/;
+      const AR_ONLY = /^\/privacy\.html$/;
       const tag = { en: "Arabic page", de: "Seite auf Arabisch" }[I18N.pref] || "العربية";
       const mark = () => document.querySelectorAll("a[href]:not([data-arpg])").forEach((a) => { let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { return; }
-        if (u.origin !== location.origin || !AR_ONLY.test(u.pathname)) return; a.dataset.arpg = "1"; a.hreflang = "ar"; a.title = tag;
+        if (u.origin !== location.origin) return;
+        if (HAS_EN.test(u.pathname)) { a.dataset.arpg = "en"; a.setAttribute("href", "/en" + u.pathname.replace(/\/?$/, "/") + u.hash); a.hreflang = "en"; return; }
+        if (!AR_ONLY.test(u.pathname)) return; a.dataset.arpg = "1"; a.hreflang = "ar"; a.title = tag;
         a.insertAdjacentHTML("beforeend", ` <span class="arpg" lang="${I18N.pref}" style="font:600 11px/1.6 system-ui,sans-serif;background:#EEF2FF;color:#14213D;border-radius:999px;padding:1px 7px;white-space:nowrap">${tag}</span>`); });
       mark(); new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
     }
