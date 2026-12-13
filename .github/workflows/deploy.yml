@@ -13,6 +13,8 @@ on:
       upload_i18n: { type: boolean, default: true }
     secrets:
       CLOUDFLARE_API_TOKEN: { required: true }
+  push:   # only so that GitHub registers this workflow for «Run workflow» on this branch; the job never runs on a push
+    paths: [".github/workflows/deploy.yml"]
   workflow_dispatch:
     inputs:
       sha:
@@ -33,7 +35,7 @@ env:
   CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
 jobs:
   deploy:
-    if: github.repository == 'ahmedhan1/easy-german-b1'
+    if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 75   # the first Arcade upload to production sends ~2,600 files (run 49076524507 hit 30 min)
     # the Cloudflare token is given only to the steps that call Cloudflare (step env CF below), never to the whole job
