@@ -144,6 +144,9 @@ often misheard by the recogniser, not by people.
 
 ## Tests
 
+Last local run (2026-12-13, wrangler dev, not CI): `l60_chapters.js` with all 34 chapters 2052 passed, 0 failed;
+`l60_play.js` 72 passed, 0 failed (axe included); `life_api.js` 113/0; `life_s07e05.js` 251/0.
+
 - `tests/l60_chapters.js` checks every built chapter file: 20 pictures, audio for every line, de/ar/en text, tasks,
   the 60-second decision, the hook and the season/episode number. It then plays all chapters in order on the server:
   - wrong answers, hints, revealed answers, typed and ordered answers;

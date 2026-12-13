@@ -66,6 +66,7 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
 
   let st = null, total = 0; const seen = { wrong: false, hint: false, reveal: false, type: false, order: false, late: false, chosen: false, explore: false, hot: false };
   for (const [ci, CH] of CHS.entries()) {
+    sql('DELETE FROM hits');   // one staff account plays all chapters back to back; the per-user limit (400 actions / 10 min) is real, so reset the local counter per chapter
     const E = epf(CH);
     const act = (a, id, o = {}) => A('/api/me/arcade/life/act', { game: 'last60', ep: CH, act: a, id: id || '', idem: idem(), ...o });
     if (ci === 0) {
