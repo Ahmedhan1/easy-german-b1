@@ -467,3 +467,69 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
     - Flag `season4_done`.
 - **Whisper below 0.8:** 1 line. «Fang du an … den Schluss» was heard «Fand du an … deinen Entschluss».
 - **Test:** `tests/life_s04e05.js`, local 155/0.
+
+## S05E01 «Das Formular mit zwei Daten» (season 5 «Die Papierspur» opener)
+
+- **Canon (story bible S5):**
+  - premise: compare two form versions;
+  - focus: dates, fields, careful reading;
+  - hook: "the dates are draft and planned opening".
+- **Authored here and needing review:**
+  - Every German line.
+  - The two forms:
+    - «Antrag auf Nutzung von Raum 0 – ENTWURF», dated 3 March;
+    - «Eröffnung geplant am: 1. September»;
+    - neither has a year.
+  - A pencil note in the margin, «Bitte prüfen».
+  - Lina explains «ein Datum, zwei Daten» (and «Daten» = data).
+  - Talking to Lina:
+    - field by field (Lina +1);
+    - a quick look («das Kleingedruckte»);
+    - ask (keep).
+  - Frau Neumann's question:
+    - both dates have their own meaning (+1, confidence +2);
+    - «the first, it's at the top»;
+    - «Was bedeutet Entwurf?» (keep).
+  - The player's helper registration for the learning corner, field «Beginn» (TT.MM.):
+    - 01.10. (accepted);
+    - 10/01 (read as the tenth of January and rewritten, journal);
+    - pencil first. Seeded 50 %: the office is closed from 12 noon, with a journal entry.
+  - Frau Neumann: her mother spoke of an opening in September, «aber dann gab es keine Feier».
+  - **The hook:** an envelope with a new note, «Der Entwurf war fertig. Die Eröffnung nicht.»
+- **Fixed in this episode:** «(TT.MM.)» in two narration lines was spoken letter by letter. The narration now says «Tag und Monat, mit Punkten»; the vocabulary card keeps «TT.MM.».
+- **Whisper below 0.8:** 8 lines (first build). The worst:
+  - «Feld für Feld» heard «Felfe fällt»;
+  - «es steht» heard «er stieg»;
+  - «Der Entwurf war fertig» heard «erfertigt».
+- **Test:** `tests/life_s05e01.js`, local 158/0.
+
+## S05E02 «Was bedeutet dieser Aushang?»
+
+- **Canon (story bible):**
+  - premise: identify sender, purpose, deadline, action;
+  - focus: formal language, modal verbs;
+  - hook: "the sender was a volunteer group".
+- **Authored here and needing review:**
+  - Every German line.
+  - The building management's notice: «Bekanntmachung … Kellerabteile bis zum 15. November aufräumen … Gegenstände ohne Namen müssen entfernt werden … Der Kellergang darf nicht zugestellt werden …»
+  - Talking to Amira:
+    - «müssen» ≠ «dürfen nicht» (explain, Amira +1);
+    - a wrong guess (stress +2);
+    - ask about the difference (keep).
+  - The four questions Wer / Was / Bis wann / Was tun, and a modal list: Pflicht, Verbot, Bitte, Möglichkeit.
+  - Lina on formal requests:
+    - «Könnten Sie mir bitte sagen …» (Lina +1);
+    - too direct (corrected);
+    - «Sehr geehrte Damen und Herren / Mit freundlichen Grüßen» (keep).
+  - The three responses:
+    - a formal email. Seeded 50 %: an automatic out-of-office reply «bis 16. November», after the deadline, with a journal entry «selbst handeln, an die Vertretung schreiben». Otherwise the answer «Raum 0 ist kein Mieterkeller, bitte trotzdem beschriften».
+    - label all the boxes (Amira +1, energy −4);
+    - nothing (stress +4, Amira −1; Frau Neumann labels them herself, Neumann −1).
+  - **The hook:**
+    - An old notice from the binder: «Ab 1. September finden in Raum 0 Lernabende statt. Alle dürfen kommen.» Absender: «Lernkreis Haus Morgen – ehrenamtlich».
+    - Lina: no company, no authority, so perhaps no stamp and no signature.
+    - A new note: «Wir waren keine Firma. Wir waren Nachbarn.»
+- **Whisper below 0.8:** 3 lines.
+  - «wegwerfen» heard «Wegwürfen»;
+  - «einen formellen Brief» heard as one word «Formellenbrief» (two lines).
+- **Test:** `tests/life_s05e02.js`, local 164/0.
