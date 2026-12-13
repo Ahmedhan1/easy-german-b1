@@ -99,7 +99,7 @@ def pictures(ep, src, out):
         info[a] = {"asset_id": a, "drive_file_id": drive.get(a + ".webp"), "original_sha256": hashlib.sha256(raw).hexdigest(), "original_bytes": len(raw),
                    "original_px": f"{im.width}x{im.height}", "web": {s: os.path.getsize(os.path.join(out, a + s + ".webp")) for s in ("", "_s")},
                    "generation_status": st.get("generation_status", ""), "review_notes": st.get("review_notes", ""),
-                   "focal": FOCAL.get(a[len(pre):], (50, 50))}
+                   "focal": tuple(ep.get("focal", {}).get(a[len(pre):]) or FOCAL.get(a[len(pre):], (50, 50)))}   # an episode may set its own focal points
     return have, info
 
 

@@ -53,5 +53,16 @@
   "model": "de_DE-kerstin-medium",
   "speed": 1.0,
   "pitch": 150
+ },
+ "SOFIA": {
+  "name": "Sofia Keller",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.0,
+  "pitch": -60,
+  "eq": [
+   "bass",
+   "2"
+  ],
+  "fx": "room"
  }
 }
