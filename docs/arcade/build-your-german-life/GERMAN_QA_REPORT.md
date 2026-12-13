@@ -106,3 +106,22 @@
   - 0.70 N «… ein Teller von gestern. Niemand hat gespült.»: heard «Telefon», «gespielt».
   - 0.75 DU «… dein nächstes Konzert?»: heard «der nächste».
   - 0.79 N «… Eingeritzt: M-0 …»: heard «N0».
+
+## S02E01 «Eine Fahrkarte, drei Fragen», season 2 opener (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s02e01.py`
+- **Build:** 19 beats, 20 pictures, 76 voice lines. The pictures are the package's own S02E01 set; its production report flags ENV_02, CHAR_02, PROP_01, ACT_01 and CINE_02 as «PASS-with-deviations», all without readable text.
+- **Authored here and needing review:**
+  - Every German line.
+  - The route Lindenplatz – Hauptbahnhof (line 4) – Nordpark (line 7).
+  - The fictional fares: single 3,40, day ticket 7,80, fine 60 Taler.
+  - The switched-off displays.
+  - The envelope on the bench.
+  - The photo wall «Rheinstadt früher».
+  - No backstory was added for any character.
+- **Whisper below 0.8:** 4 lines, to check by ear.
+  - 0.71 DU «Sollen wir zusammen auf den Plan schauen?»: heard «auf dem Planen».
+  - 0.79 LINA «Dort steigst du in die Sieben um, Richtung Nordpark …»: heard «Umrichtung» and «Heiterstelle». Check the pause after «um».
+  - 0.67 JONAS «Hey! Du willst zur Sieben? Die fährt von Gleis drei …»: heard «Weil gewählst du», «Leistrei». This is the weakest line. It may need re-recording, or a comma pause before «Gleis drei».
+  - 0.78 NEUMANN «Dasselbe Zeichen wie auf Ihrer Fahrkarte …»: heard «zeichnen wir».
+- **Please check:** «schwarzfahren» is taught as a word only; the game itself shows that riding without a ticket can be fined.
