@@ -189,7 +189,7 @@ EP = {
              "x": {"de": "Jonas bekommt seinen Bergkäse. Was in der Kasse fehlt, zahlst du aus deinem Geld.", "ar": "يوناس ياخد الجبنة الجبلي بتاعته. واللي ناقص من الفلوس تدفعه إنت من فلوسك.", "en": "Jonas gets his mountain cheese. What's missing in the kitty you pay from your own money."},
              "fx": {"money": -300, "rel": {"jonas": 2}, "flags": {"cheese_paid": True}, "check": {"list": "done"}, "inv": ["+groceries"],
                     "learn": [{"de": "selbst bezahlen", "ar": "يدفع بنفسه", "en": "to pay oneself"}, {"de": "Es fehlen drei Taler.", "ar": "ناقص تلاتة تالر.", "en": "Three Taler are missing."}]},
-             "need": {"money": 420}, "show": {"money": "−3,00"}},
+             "need": {"money": 420}, "show": {"money": "3,00"}},
             {"id": "skip", "img": A + "PROP_03", "de": "Ohne Käse kochen", "ar": "تطبخوا من غير جبنة", "en": "Cook without cheese",
              "x": {"de": "Das Geld bleibt in der Kasse. Aber Jonas wird enttäuscht sein.", "ar": "الفلوس تفضل في الظرف. بس يوناس هيزعل.", "en": "The money stays in the kitty. But Jonas will be disappointed."},
              "fx": {"stress": 2, "rel": {"jonas": -1}, "flags": {"cheese_none": True}, "check": {"budget": "done"}, "inv": ["+groceries"],

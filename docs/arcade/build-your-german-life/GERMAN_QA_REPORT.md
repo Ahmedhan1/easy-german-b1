@@ -148,3 +148,22 @@
   - 0.75 N «Brötchen, Brezeln, zwei große Brote …»: heard «Brötchenbätseln».
   - 0.79 SOFIA «… Heute Nachmittag habe ich frei …»: heard «Heute Nacht mit der». Check «Nachmittag».
 - **Please check:** «Nach dem Dinkelbrot sind es sogar nur acht Taler zehn» (narrator, A2). Is it natural?
+
+## S02E03 «Ein Termin, der zählt» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s02e03.py`
+- **Build:** 21 beats, 20 pictures, 57 voice lines. The player («DU») speaks one line when calling back to move the appointment.
+- **Authored here and needing review:**
+  - Every German line.
+  - The «Beratungsbüro Rheinstadt», where Herr Becker works.
+  - Appointments by phone only, Monday to Thursday, 9–12.
+  - Wednesday 9:00 clashing with the course.
+  - Lina's second interview.
+  - The notes «Raum 0 – Freitag, drei Uhr» on every door.
+  - Frau Neumann not having written them.
+- **Whisper below 0.8:** 4 lines.
+  - 0.69 BECKER «Be-ra-tungs-bü-ro»: spoken syllable by syllable on purpose. Check that it sounds slow and clear, not broken.
+  - 0.73 N «… zu Herrn Becker …»: heard «zur Handbecke». Check «Herrn».
+  - 0.69 NEUMANN «Zusammen, ja. … Um drei hole ich Sie ab.»: heard «Zusammenjahr», «rohle».
+  - 0.67 DU «Sollen wir am Freitag zusammen hingehen?»: heard «zusammenhängigen».
+- **Fixed in S02E01/S02E02 at the same time:** the cost preview on the decision cards showed «−−3,40». The player adds the minus sign itself, so `show.money` now holds the amount without a sign.
