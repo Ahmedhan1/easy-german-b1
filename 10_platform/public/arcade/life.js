@@ -9,7 +9,7 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const T = {
-    ar: { title: "ابني حياتك في ألمانيا", sub: "إنت لسه واصل راينشتات. كل قرار بيغيّر وقتك وفلوسك وطاقتك وعلاقاتك – وكل جملة ألماني بتفتح لك باب جديد.", back: "الألعاب", season: "الموسم", ep: "حلقة", play: "ابدأ", cont: "كمّل", done: "خلصت", locked: "مقفولة – خلّص اللي قبلها", soon: "قريبًا",
+    ar: { title: "ابني حياتك في ألمانيا", sub: "إنت لسه واصل راينشتات. كل قرار بيغيّر وقتك وفلوسك وطاقتك وعلاقاتك – وكل جملة ألماني بتفتح لك باب جديد.", back: "الألعاب", season: "الموسم", ep: "حلقة", play: "ابدأ", cont: "كمّل", done: "خلصت", locked: "مقفولة – خلّص اللي قبلها", soon: "قريبًا", theEnd: "دي آخر حلقة في القصة دلوقتي – حياتك في راينشتات محفوظة.",
       day: "اليوم", blocks: ["الصبح", "الضهر", "بعد الضهر", "بالليل"], days: ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], money: "فلوس اللعبة", energy: "الطاقة", stress: "التوتر", conf: "الثقة", fict: "كل المبالغ وهمية – فلوس لعبة بس",
       next: "كمّل", skip: "تخطّي", replay: "اسمع تاني", speed: "السرعة", showText: "اعرض النص", tr: "الترجمة", model: "اسمع الجملة", list: "قائمة الحاجات", found: (a, b) => `اكتشفت ${a} من ${b}`, need: (n) => `اكتشف ${n} حاجات على الأقل علشان تكمّل`,
       confirm: "تأكيد القرار", cancel: "رجوع", notEnough: "الفلوس مش كفاية", journal: "اليوميات", people: "الناس", map: "الخريطة", list2: "المهام", wallet: "المحفظة", settings: "الإعدادات", exit: "حفظ وخروج",
@@ -18,7 +18,7 @@
       rent: "مصاريف ثابتة", every: { month: "كل شهر" }, mission: "خلّص مهمة التعلم بتاعة النهارده الأول", limit: "خلصت جلسات النهارده – ارجع بكرة", uses: (l, d) => `دي هتستخدم جلسة من جلساتك (${l} من ${d} فاضلين النهارده). نبدأ؟`, yes: "يلا", no: "لأ",
       err: "حصلت مشكلة، جرّب تاني", net: "مفيش اتصال", staff: "وضع الفريق", reset: "ابدأ الحياة من الأول (حساب المعاينة بس)", items: "حاجتك", housing: { temporary: "مؤقت", shared_room: "أوضة في شقة مشتركة", stable: "سكن ثابت", alternative: "حل بديل" }, home: "السكن",
       tradeoff: "قبل ما تختار: ده اللي هيتغير", time1: "وقت", choose: "اختار", note: "دي لعبة تعليمية. الورق والفلوس والقرارات هنا وهمية ومش نصيحة لحياتك الحقيقية.", start: "يلا نبدأ", tap: "دوس على أي حاجة في الصورة" },
-    en: { title: "Build Your German Life", sub: "You've just arrived in Rheinstadt. Every decision changes your time, money, energy and relationships – and every German sentence opens a new door.", back: "Games", season: "Season", ep: "Episode", play: "Start", cont: "Continue", done: "Done", locked: "Locked – finish the one before", soon: "Coming soon",
+    en: { title: "Build Your German Life", sub: "You've just arrived in Rheinstadt. Every decision changes your time, money, energy and relationships – and every German sentence opens a new door.", back: "Games", season: "Season", ep: "Episode", play: "Start", cont: "Continue", done: "Done", locked: "Locked – finish the one before", soon: "Coming soon", theEnd: "This is the last episode of the story for now – your life in Rheinstadt is saved.",
       day: "Day", blocks: ["Morning", "Midday", "Afternoon", "Evening"], days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], money: "Game money", energy: "Energy", stress: "Stress", conf: "Confidence", fict: "All amounts are fictional – game money only",
       next: "Continue", skip: "Skip", replay: "Replay", speed: "Speed", showText: "Show text", tr: "Translation", model: "Hear the sentence", list: "List of things", found: (a, b) => `${a} of ${b} found`, need: (n) => `Find at least ${n} things to continue`,
       confirm: "Confirm decision", cancel: "Back", notEnough: "Not enough money", journal: "Journal", people: "People", map: "Map", list2: "Tasks", wallet: "Wallet", settings: "Settings", exit: "Save & exit",
@@ -27,7 +27,7 @@
       rent: "Fixed costs", every: { month: "every month" }, mission: "Finish today's learning mission first", limit: "No sessions left today – come back tomorrow", uses: (l, d) => `This uses one of your sessions (${l} of ${d} left today). Start?`, yes: "Start", no: "No",
       err: "Something went wrong, try again", net: "No connection", staff: "Team mode", reset: "Start the life again (preview account only)", items: "Your things", housing: { temporary: "Temporary", shared_room: "Room in a flat share", stable: "Stable home", alternative: "Alternative" }, home: "Housing",
       tradeoff: "Before you choose: this will change", time1: "time", choose: "Choose", note: "This is a learning game. Documents, money and decisions here are fictional and not advice for your real life.", start: "Let's begin", tap: "Tap anything in the picture" },
-    de: { title: "Dein Leben in Deutschland", sub: "Du bist gerade in Rheinstadt angekommen. Jede Entscheidung verändert Zeit, Geld, Energie und Beziehungen – und jeder deutsche Satz öffnet eine neue Tür.", back: "Spiele", season: "Staffel", ep: "Folge", play: "Starten", cont: "Weiter", done: "Fertig", locked: "Gesperrt – erst die Folge davor", soon: "Bald",
+    de: { title: "Dein Leben in Deutschland", sub: "Du bist gerade in Rheinstadt angekommen. Jede Entscheidung verändert Zeit, Geld, Energie und Beziehungen – und jeder deutsche Satz öffnet eine neue Tür.", back: "Spiele", season: "Staffel", ep: "Folge", play: "Starten", cont: "Weiter", done: "Fertig", locked: "Gesperrt – erst die Folge davor", soon: "Bald", theEnd: "Das ist vorerst die letzte Folge der Geschichte – dein Leben in Rheinstadt ist gespeichert.",
       day: "Tag", blocks: ["Morgen", "Mittag", "Nachmittag", "Abend"], days: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"], money: "Spielgeld", energy: "Energie", stress: "Stress", conf: "Selbstvertrauen", fict: "Alle Beträge sind fiktiv – nur Spielgeld",
       next: "Weiter", skip: "Überspringen", replay: "Nochmal hören", speed: "Tempo", showText: "Text zeigen", tr: "Übersetzung", model: "Satz anhören", list: "Liste der Dinge", found: (a, b) => `${a} von ${b} entdeckt`, need: (n) => `Entdecke mindestens ${n} Dinge, um weiterzugehen`,
       confirm: "Entscheidung bestätigen", cancel: "Zurück", notEnough: "Nicht genug Geld", journal: "Tagebuch", people: "Menschen", map: "Karte", list2: "Aufgaben", wallet: "Geldbörse", settings: "Einstellungen", exit: "Speichern & raus",
@@ -38,7 +38,7 @@
       tradeoff: "Bevor du wählst: Das ändert sich", time1: "Zeit", choose: "Wählen", note: "Ein Lernspiel. Dokumente, Geld und Entscheidungen hier sind fiktiv und keine Beratung für dein echtes Leben.", start: "Los geht’s", tap: "Tippe auf etwas im Bild" },
   }[lang];
   const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
-  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A" };
+  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A", DANIEL: "#D9C27A" };
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -391,12 +391,15 @@
       const dec = Object.entries(e.choice || {}).map(([bid, oid]) => { const bt = E.beats.find((x) => x.id === bid), o = bt && bt.opts.find((x) => x.id === oid); return o ? `<li><span lang="de">${esc(hi() && o.de_b ? o.de_b : o.de)}</span> <small>${esc(TR(o))}</small></li>` : ""; }).join("");
       const learned = S.learned.filter((x) => x.ep === eid).map((x) => `<li><b lang="de">${esc(x.de)}</b> <small>${esc(TR(x))}</small></li>`).join("");
       const jr = S.journal.filter((x) => x.ep === eid).map((x) => `<li><span lang="de">${esc(x.de)}</span>${showTr() ? `<small>${esc(TR(x))}</small>` : ""}</li>`).join("");
+      // the closing line of the episode: the beat called "hook", else the last beat that sets a hook_ flag (most episodes)
+      const hb = E.beats.find((x) => x.id === "hook" && x.lines && x.lines.length) || [...E.beats].reverse().find((x) => x.lines && x.lines.length && x.fx && x.fx.flags && Object.keys(x.fx.flags).some((k) => k.startsWith("hook_")));
+      const hookLine = hb ? hb.lines[hb.id === "hook" ? 0 : hb.lines.length - 1] : null;
       P2.classList.add("wide");
       P2.innerHTML = `<div class="grecap"><h2>✦ ${T.recapT}</h2><p lang="de" class="gde">${esc(E.title.de)}</p>
         <div class="grgrid"><section><h3>${T.choices}</h3><ul>${dec}</ul></section><section><h3>${T.learned}</h3><ul>${learned}</ul></section><section><h3>${T.journal}</h3><ul>${jr}</ul></section>
         <section><h3>${T.changes}</h3><ul><li>💶 ${money(S.money)}</li><li>⚡ ${S.energy} · ☁ ${S.stress} · ★ ${S.confidence}</li><li>🏠 ${esc(T.housing[S.housing] || S.housing)}</li>${E.people.filter((p) => !p.locked).map((p) => `<li>♥ ${esc(p.name)}: ${S.rel[p.id] > 0 ? "+" : ""}${S.rel[p.id]}</li>`).join("")}</ul></section></div>
-        <p class="ghook" lang="de">„${esc(E.beats.find((x) => x.id === "hook").lines[0].de)}“</p>
-        <p class="gsmall">${T.nextEp}: <span lang="de">${esc(E.next.de)}</span> (${esc(L(E.next))}) – ${T.soon}</p>
+        ${hookLine ? `<p class="ghook" lang="de">„${esc(hookLine.de)}“</p>` : ""}
+        <p class="gsmall">${E.next ? `${T.nextEp}: <span lang="de">${esc(E.next.de)}</span> (${esc(L(E.next))}) – ${T.soon}` : T.theEnd}</p>
         <div class="gctl"><button class="abtn ghost" data-p2="tasks">☑ ${T.list2}</button><button class="abtn ghost" data-p2="map">🗺 ${T.map}</button><span class="sp"></span><button class="abtn" data-fin>${T.finish} ▸</button></div>
         <p class="gsmall gcred">${esc(E.credits)}</p></div>`;
       $$("[data-p2]", P2).forEach((x) => (x.onclick = () => panel(x.dataset.p2)));

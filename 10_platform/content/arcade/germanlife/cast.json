@@ -95,5 +95,16 @@
    "-1"
   ],
   "fx": "room"
+ },
+ "DANIEL": {
+  "name": "Daniel Krämer",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.97,
+  "pitch": 40,
+  "eq": [
+   "treble",
+   "1"
+  ],
+  "fx": "room"
  }
 }

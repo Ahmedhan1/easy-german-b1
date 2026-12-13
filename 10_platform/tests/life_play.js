@@ -114,6 +114,30 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await shot('14_done');
     const st = await p.evaluate(() => fetch('/api/me/arcade/life').then((r) => r.json()));
     ok(st.state && st.state.ep.s01e01.done && st.state.flags.lina_late && st.state.housing === 'shared_room', `${name}: server life matches what was played`);
+    // later episodes reach their recap too (regression: the recap used to need a beat called "hook", which only three
+    // episodes have, and threw on every other one); S07E05 is the last episode (no "next"). Staff may open any episode.
+    if (name === 'desktop') for (const [eid, end] of [['s01e02', /Der erste Morgen/], ['s07e05', /last episode of the story|letzte Folge der Geschichte|آخر حلقة في القصة/]]) {
+      await p.goto(B + '/arcade/'); await p.click('[data-life]'); await p.waitForSelector(`.gep[data-e="${eid}"]`, { timeout: 15000 });
+      await p.click(`.gep[data-e="${eid}"]`); await p.waitForSelector('.gtitle', { timeout: 20000 }); await p.click('.gpanel [data-go]');
+      const t0 = Date.now(); let done = false;
+      while (Date.now() - t0 < 240000) {   // a generic player: closes close-ups, finds things, picks the first open choice, confirms
+        if (await vis('.grecap')) { done = true; break; }
+        const pick = async (sel) => { const e = await p.$(sel); if (e && await e.isVisible().catch(() => false)) { await e.click().catch(() => {}); await p.waitForTimeout(200); return true; } return false; };
+        if (await pick('.ov.gins [data-go]')) continue;
+        if (await pick('.gconf [data-c="1"]')) continue;
+        if (await pick('.gstage [data-go]:not([disabled])')) continue;
+        if (await pick('.gspot:not(.seen)')) continue;
+        if (await pick('.gopt[data-o]:not(.used)')) continue;
+        if (await pick('.gcard:not([disabled])')) continue;
+        await p.waitForTimeout(250);
+      }
+      ok(done, `${name}: ${eid} played to its recap`);
+      if (done) {
+        ok(!!(await p.$('.grecap .ghook')), `${name}: ${eid} recap quotes the closing line`);
+        ok(end.test(await p.textContent('.grecap')), `${name}: ${eid} recap ends with ${end}`);
+        if (eid === 's07e05') await shot('15_finale_recap');
+      }
+    }
     ok(!errs.length, `${name}: no script errors ${errs.slice(0, 3).join(' | ')}`);
     await c.close();
   }

@@ -76,6 +76,9 @@ def check(ep, have):
     if missing: die("pictures not found: " + " ".join(sorted(missing)))
     for s in range(len(ep["scenes"])):
         if not any(b["scene"] == s for b in ep["beats"]): die(f"scene {s} has no beat")
+    # the recap quotes the episode's closing line: a beat called "hook", or a beat that sets a hook_ flag (life.js)
+    if not any(b.get("lines") and (b["id"] == "hook" or any(k.startswith("hook_") for k in b.get("fx", {}).get("flags", {}))) for b in ep["beats"]):
+        die("no closing line: name a beat \"hook\" or set a hook_ flag on a beat with lines")
     return used
 
 

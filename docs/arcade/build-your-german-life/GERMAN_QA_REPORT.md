@@ -674,3 +674,154 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «hebt Sofia» heard «soviel». The second sentence was reworded («arbeitet sie allein»).
   - «Dann frag Sofia» heard «Dann fragt Sophia».
 - **Test:** `tests/life_s06e02.js`, local 200/0.
+
+## S06E03 «Der Preis einer Abkürzung»
+
+- **Canon (story bible):**
+  - premise: a shortcut that looks too good;
+  - focus: reading conditions, asking critical questions.
+- **Authored here and needing review:**
+  - Every German line.
+  - A glossy flyer for a «Schnell-Zertifikat Gruppenleitung»: two weekends, «garantiert anerkannt», sold from a pop-up office.
+  - A 50-euro deposit, and the contract sentence «Wir übernehmen die Verantwortung für Ihre Anerkennung.»
+  - The 14-day right of withdrawal as the way back.
+  - Seeded: the pop-up office is empty the next evening (deposit lost) or still open (deposit back).
+  - Lina pins an envelope for the unknown sender on the noticeboard (`sender_invited`).
+- **Whisper below 0.8:** 2 lines; both were heard correctly apart from small function words.
+- **Test:** `tests/life_s06e03.js`, local 203/0.
+
+## S06E04 «Ein Plan B»
+
+- **Authored here and needing review:**
+  - Every German line.
+  - The course start moves by three months.
+  - The building management sets a deadline: by the end of the year, or Room 0 becomes a storeroom again. Seeded: the deadline moves to spring.
+  - Three plans B:
+    - a recognised weekend course in the next town (24 euros, energy −3);
+    - Herr Becker as contact person for a while;
+    - waiting and planning.
+  - **New canon: Frau Neumann was a member of the old learning circle** and kept quiet out of shame. She gives you her handwritten timeline.
+  - A keep question on «wenn» and «falls».
+- **Whisper below 0.8:** 1 line («wenn/falls», 0.78; it sounds correct).
+- **Test:** `tests/life_s06e04.js`, local 212/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S06E05 «Der Vorschlag für alle» (season 6 finale)
+
+- **Authored here and needing review:**
+  - Every German line.
+  - The evening presentation to Herr Albers of the building management. He is narrated only and has no voice.
+  - Three cores of the proposal: a learning room, a meeting place for the house, or a weekly plan with both.
+  - A clear responsibility sentence.
+  - Seeded question from Herr Albers: who pays for damage. You either answer at once or put everything in writing by Monday.
+  - The old opening card explains the name: «Hier darf jeder bei null anfangen.»
+- **Whisper below 0.8:** 0 lines.
+- **Test:** `tests/life_s06e05.js`, local 218/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S07E01 «Die offene Tür» (season 7 «Zuhause ist ein Verb» opener)
+
+- **Authored here and needing review:**
+  - Every German line.
+  - The open day on Saturday at three.
+  - Three ways to invite the house:
+    - cards in every letterbox;
+    - a poster on the board;
+    - knocking on doors.
+  - Jonas reacts to a polite request, an order, or a question about his idea.
+  - Seeded: neighbours come to help paint.
+  - The key moves from the drawer to the hook by the door.
+  - The sender replies (`sender_replied`).
+- **Whisper below 0.8:** 3 lines.
+  - «Stell sie da hin. Schnell.» (0.60) is a deliberately short and curt line.
+  - «Jawohl, Chef» was heard correctly apart from one word.
+  - «Vierzig Wohnungen» was heard correctly apart from one word.
+- **Test:** `tests/life_s07e01.js`, local 224/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S07E02 «Jeder hat seine Version»
+
+- **Authored here and needing review:**
+  - Every German line.
+  - **New canon: the sender is Daniel Krämer**, a former volunteer and student. The key record says «D. Krämer» returned the key. Frau Neumann always believed it was Ingrid.
+  - The same handwriting on the draft and on the notes.
+  - Seeded: an old group photo is found or stays missing.
+  - Three ways to plan the open day: welcome everyone, meet the sender first, or let the group decide.
+  - Herr Becker sums up the three versions in reported speech («sie sagt, es sei Ingrid gewesen»). A keep question explains «dass» and «er komme».
+- **Whisper below 0.8:** 2 lines.
+  - «ein D. Krämer» (0.64): the voice reads the initial as a letter. This is intended, because the record only has initials.
+  - The café-in-the-rain line was heard correctly apart from one word.
+- **Test:** `tests/life_s07e02.js`, local 230/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S07E03 «Die Nacht davor»
+
+- **Authored here and needing review:**
+  - Every German line.
+  - The evening before the open day: forty name cards, tea for forty, and chairs and tables.
+  - Jonas reacts to giving orders, splitting the tasks, or doing everything together.
+  - The key from the hook is missing. You can search now, ask for a spare, or search later.
+  - Seeded: Amira finds the tag with the key, or only the tag with a broken ring.
+  - **New canon: the player's old key from S01E01 opens Room 0.** It gets the tag «Raum null».
+- **Whisper below 0.8:** 4 lines, all at 0.73. All were heard correctly apart from one or two words: «Namensschilder», «Wasserkocher», «Kante» and «spätestens».
+- **Test:** `tests/life_s07e03.js`, local 236/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S07E04 «Der Raum wird lebendig»
+
+- **Authored here and needing review:**
+  - Every German line.
+  - **New voice: Daniel Krämer**, with the voice `DANIEL` (thorsten, pitch 40) added to `cast.json` and a colour added in `life.js`. He arrives with a bicycle helmet and is never shown in a picture.
+  - Talking to Daniel:
+    - welcome him with tea (+2);
+    - ask why he sent the notes without a name (+1);
+    - blame him (−1);
+    - ask him to speak more slowly (keep).
+  - Fifty guests and room for thirty. Three ways to make room:
+    - open the courtyard (energy −2);
+    - short tours in groups of ten;
+    - squeeze in, with Sofia's tea for 15 euros.
+  - Seeded: a neighbour from the third floor complains about the noise, then stays for cake.
+  - Wish cards: homework, practising German, just talking.
+  - Daniel offers to help with homework on Tuesdays.
+- **Whisper below 0.8:** 4 lines.
+  - The two forms of the "blame" choice, «Wegen Ihnen war Raum null jahrelang zu/geschlossen.» (0.57). The model sentence is clear when you listen to it, but needs a human check.
+  - Lina's welcome (0.77) and Amira's noticeboard line (0.76) were heard correctly apart from one word.
+- **Test:** `tests/life_s07e04.js`, local 242/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+## S07E05 «Ein Ort zum Neuanfangen» (season 7 finale, last episode for now)
+
+- **Canon (continuity sheet):**
+  - a bright Monday morning;
+  - Lina, Frau Neumann and Herr Becker at the table with a folder;
+  - the key ring handed from Frau Neumann to Lina;
+  - Lina, Jonas and Amira planning;
+  - the riverside path and the open door.
+- **Authored here and needing review:**
+  - Every German line.
+  - **New canon:**
+    - Herr Albers of the building management lets Room 0 be a room for everyone for a year, free of charge, on two conditions: a fixed weekly plan and one responsible person;
+    - Frau Neumann hands the keys to Lina.
+  - Talking to Frau Neumann:
+    - agree on Lina;
+    - thank her (+2);
+    - ask her to stay once a month;
+    - ask what «abgeben» means (keep).
+  - The weekly plan:
+    - homework help on Tuesdays with Daniel (energy −2);
+    - a language café on Thursdays with Sofia's tea (10 euros);
+    - something different every day (stress +2).
+  - Seeded: a mother from the third floor signs up her son for maths on Tuesday.
+  - An epilogue by the river looks back on earlier choices. These lines are shown only if the matching flag is set:
+    - the path (training, study or career);
+    - the lost deposit, or the declined shortcut;
+    - the weekend course;
+    - the lost or found key;
+    - how Daniel was received.
+  - The ending line: «Herzlich willkommen.» There is no next episode. The recap shows "the last episode for now".
+- **Whisper below 0.8:** 0 of 47 lines.
+- **Test:** `tests/life_s07e05.js`, local 251/0 (all routes, thirty-plus earlier episodes replayed on the server).
+
+### Player fix found while finishing the season (all episodes)
+
+- The recap screen quoted `E.beats.find(id === "hook").lines[0]`. Only S01E01, S07E01 and S07E03 have a beat called `hook`.
+- In every other episode the recap would throw, and the player would not reach the "Save and back" button.
+- No existing test reached a recap after S01E01, so nothing caught it.
+- **Fix in `life.js`:** the recap uses the beat called `hook`, or else the last beat that sets a `hook_…` flag. It also handles an episode without `next`.
+- **Build check:** `life_build.py` now refuses an episode with no such beat.
+- **Browser check:** `tests/life_play.js` now also plays S01E02 and S07E05 to their recap in a real browser. It checks that the recap shows the closing line, the next episode for S01E02, and the end text for S07E05. Local result: 123/0.
