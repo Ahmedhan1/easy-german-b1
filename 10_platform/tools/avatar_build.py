@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Our own interviewer for the interview simulator: a generated (fictional) portrait that talks in the browser.
+"""Our own interviewers for the interview simulator: a portrait of a fictional person that talks in the browser.
 
   /opt/cb/bin/python tools/avatar_build.py      (needs mediapipe, scipy, numpy, pillow; ffmpeg; the face model below)
 
-For each interviewer (A = woman, B = man):
-  - content/arcade/../avatar/<who>.png: the portrait, drawn once with LCM Dreamshaper v7 (MIT; tools/avatar_build.py
-    --draw, venv /opt/sd). It shows a person who does not exist.
+For each interview track (callcenter, ausbildung, visum, luftfahrt, studium):
+  - content/avatar/<track>.jpg: the portrait, designed by the owner to docs/avatar/IMAGE_PROMPTS.md (front view,
+    mouth closed, no glasses). It shows a person who does not exist (content/avatar/portraits.json).
   - MediaPipe Face Landmarker (Apache-2.0, face_landmarker.task in $FACE_MODEL) finds the face points once, here.
   - We keep the points around the eyes, mouth and jaw plus a ring around the face, triangulate them (Delaunay) and
     store how far each point moves when the mouth opens (jaw drop) and when the eyes close.
-  -> public/app/avatar/<who>.webp + <who>.json   (the browser warps only these triangles: public/app/interview.js)
+  -> public/app/avatar/<track>.webp + <track>.json   (the browser warps only these triangles: public/app/interview.js)
 Lip sync: for every line the interviewer speaks (content/learn/interview.json) the loudness of its recording
 (public/voice/<key>.mp3) every 40 ms -> public/app/avatar/env.json {key: "0-9 digits"}. Lines without a recording
 move the mouth with a generic rhythm in the browser.
@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "content", "avatar")
 OUT = os.path.join(ROOT, "public", "app", "avatar")
 VOICE = os.path.join(ROOT, "public", "voice")
+WIDTH = 896
 MODEL = os.environ.get("FACE_MODEL", "/opt/face_landmarker.task")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
@@ -37,23 +38,13 @@ CHEEK = [50, 280, 205, 425, 187, 411, 207, 427, 216, 436, 192, 416, 214, 434, 13
          226, 31, 228, 229, 230, 231, 232, 233, 446, 261, 448, 449, 450, 451, 452, 453, 117, 118, 119, 120, 121, 128, 346, 347, 348, 349, 350, 357, 36, 266, 142, 371, 203, 423, 206, 426, 212, 432, 202, 422, 204, 424, 210, 430, 211, 431, 208, 428]
 
 
-def draw():
-    """The two portraits (fictional people), once. Seeds chosen by looking at the candidates."""
-    import torch
-    from diffusers import DiffusionPipeline
-    torch.set_num_threads(os.cpu_count())
-    P = json.load(open(os.path.join(SRC, "portraits.json"), encoding="utf-8"))
-    pipe = DiffusionPipeline.from_pretrained("SimianLuo/LCM_Dreamshaper_v7", torch_dtype=torch.float32, safety_checker=None)
-    for who, p in P.items():
-        g = torch.Generator().manual_seed(p["seed"])
-        pipe(prompt=p["prompt"], negative_prompt=p["neg"], num_inference_steps=8, guidance_scale=8.0, width=640, height=768, generator=g).images[0].save(os.path.join(SRC, who + ".png"))
-
-
 def face(who):
     import mediapipe as mp
     from PIL import Image
     from scipy.spatial import Delaunay
-    img = Image.open(os.path.join(SRC, who + ".png")).convert("RGB"); W, H = img.size
+    img = Image.open(os.path.join(SRC, who + ".jpg")).convert("RGB")
+    if img.width > WIDTH: img = img.resize((WIDTH, round(img.height * WIDTH / img.width)), Image.LANCZOS)   # enough for a phone, small to load
+    W, H = img.size
     opt = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=MODEL), num_faces=1)
     with mp.tasks.vision.FaceLandmarker.create_from_options(opt) as det:
         r = det.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(img)))
@@ -87,7 +78,7 @@ def face(who):
     for s, (up, lo) in EYE.items():
         for a, b in zip(up[1:-1], lo[1:-1]): eyes[idx[a]] = round(float(L[b][1] - L[a][1]) * 0.92, 2)
     D = {"w": W, "h": H, "p": [[round(x, 1), round(y, 1)] for x, y in P], "t": tri, "jaw": jaw, "eye": eyes,
-         "drop": round(float(np.linalg.norm(chin - mouth)) * 0.3, 1), "mw": round(float(mw), 1),
+         "drop": round(float(np.linalg.norm(chin - mouth)) * 0.22, 1), "mw": round(float(mw), 1),
          "inUp": [idx[i] for i in LIP_UP_IN], "inLo": [idx[i] for i in LIP_LO_IN]}
     os.makedirs(OUT, exist_ok=True)
     img.save(os.path.join(OUT, who + ".webp"), quality=86)
@@ -119,7 +110,6 @@ def envelopes():
 
 
 if __name__ == "__main__":
-    if "--draw" in sys.argv: draw()
-    for who in ("A", "B"):
-        if os.path.exists(os.path.join(SRC, who + ".png")): face(who)
+    for f in sorted(os.listdir(SRC)):
+        if f.endswith(".jpg"): face(f[:-4])
     envelopes()

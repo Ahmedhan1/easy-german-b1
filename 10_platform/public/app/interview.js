@@ -75,13 +75,13 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
   // it needs a paid account and the owner's approval first, so none is wired.
   let ENV = null;   // loudness of every interviewer recording, 40 ms steps ("0"-"9"): tools/avatar_build.py
   const AVATARS = {
-    // our own photo interviewer: a generated portrait of a person who does not exist (tools/avatar_build.py). Only the
+    // our own photo interviewer, one per track: a portrait of a person who does not exist (tools/avatar_build.py). Only the
     // triangles around the mouth and eyes are warped: the jaw opens with the loudness of the recording being played,
     // the eyes blink, the head moves a little while talking and nods while listening.
-    photo: async (stage, who) => {
-      const [D, env] = await Promise.all([fetch(`/app/avatar/${who}.json`).then((r) => { if (!r.ok) throw new Error("avatar"); return r.json(); }),
+    photo: async (stage, who, face) => {
+      const [D, env] = await Promise.all([fetch(`/app/avatar/${face}.json`).then((r) => { if (!r.ok) throw new Error("avatar"); return r.json(); }),
         ENV || (ENV = fetch("/app/avatar/env.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})))]);
-      const img = new Image(); img.src = `/app/avatar/${who}.webp`; await img.decode();
+      const img = new Image(); img.src = `/app/avatar/${face}.webp`; await img.decode();
       const cv = document.createElement("canvas"); cv.className = "ivPhoto"; cv.width = D.w; cv.height = D.h; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", who === "A" ? "Interviewerin" : "Interviewer");
       stage.classList.add("photo"); stage.prepend(cv);
       const x = cv.getContext("2d"), P = D.p, N = P.length, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,18 +122,19 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
           const path = () => { x.beginPath(); const m0 = poly[n - 1], m1 = poly[0]; x.moveTo((m0[0] + m1[0]) / 2, (m0[1] + m1[1]) / 2);
             for (let k = 0; k < n; k++) { const c = poly[k], d = poly[(k + 1) % n]; x.quadraticCurveTo(c[0], c[1], (c[0] + d[0]) / 2, (c[1] + d[1]) / 2); } x.closePath(); };
           const top = Math.min(...up.map((q) => q[1])), bot = Math.max(...lo.map((q) => q[1])), tc = (up[0][0] + up[up.length - 1][0]) / 2;
+          const soft = "filter" in x ? `blur(${(D.w / 1100).toFixed(2)}px)` : "none";   // a soft edge, as a real mouth has
           x.save(); path();
-          const gr = x.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, "#160505"); gr.addColorStop(0.55, "#2e0d0d"); gr.addColorStop(1, "#5e2626");
-          x.fillStyle = gr; x.fill(); x.clip();
+          const gr = x.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, "#0e0404"); gr.addColorStop(0.6, "#220a0a"); gr.addColorStop(1, "#43191a");
+          x.fillStyle = gr; x.filter = soft; x.fill(); x.filter = "none"; x.clip();
           // upper teeth: follow the curve of the upper lip, shaded, never a flat white bar
-          const th = Math.min((bot - top) * 0.3, D.mw * 0.085), hw = D.mw * 0.28;
-          const tg = x.createLinearGradient(0, top, 0, top + th + 2); tg.addColorStop(0, "rgba(226,219,206,.92)"); tg.addColorStop(1, "rgba(168,154,140,.75)");
+          const th = Math.min((bot - top) * 0.24, D.mw * 0.07), hw = D.mw * 0.26;
+          const tg = x.createLinearGradient(0, top, 0, top + th + 2); tg.addColorStop(0, "rgba(196,186,172,.8)"); tg.addColorStop(1, "rgba(120,106,96,.55)");
           x.beginPath(); const tu = up.filter((q) => Math.abs(q[0] - tc) <= hw);
           tu.forEach((q, k) => (k ? x.lineTo(q[0], q[1] - 1) : x.moveTo(q[0], q[1] - 1)));
           for (let k = tu.length - 1; k >= 0; k--) x.lineTo(tu[k][0], tu[k][1] + th * (1 - Math.pow((tu[k][0] - tc) / hw, 2) * 0.5));
-          x.closePath(); x.fillStyle = tg; x.fill();
+          x.closePath(); x.fillStyle = tg; x.filter = soft; x.fill(); x.filter = "none";
           x.restore();
-          x.save(); path(); x.strokeStyle = "rgba(96,40,38,.55)"; x.lineWidth = 1.4; x.stroke(); x.restore();   // soft lip edge, no hard cut
+          x.save(); path(); x.strokeStyle = "rgba(110,52,50,.45)"; x.lineWidth = D.w / 600; x.stroke(); x.restore();   // soft lip edge, no hard cut
         }
       };
       let ENV_V = await env; requestAnimationFrame(frame);
@@ -190,7 +191,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
 <button type="button" class="btn soft sm" id="ivSub" aria-pressed="false">${L.sub}</button><button type="button" class="btn soft sm" id="ivEnd">${L.end}</button></div>`;
     document.body.appendChild(R); document.body.style.overflow = "hidden";
     const $r = (s) => R.querySelector(s), vid = $r(".ivSelf video"); if (vid) vid.srcObject = stream;
-    const AV = await AVATARS.photo($r("#ivStage"), who).catch(() => AVATARS.local($r("#ivStage"), who)); let over = false, cur = null, showTr = false, t0 = Date.now();
+    const AV = await AVATARS.photo($r("#ivStage"), who, T.id).catch(() => AVATARS.local($r("#ivStage"), who)); let over = false, cur = null, showTr = false, t0 = Date.now();
     const clock = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $r("#ivClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
     const cap = (de, tr) => { $r("#ivDe").textContent = de || ""; $r("#ivTr").textContent = tr || ""; $r("#ivTr").hidden = !showTr || !tr; };
     $r("#ivSub").onclick = (e) => { showTr = !showTr; e.currentTarget.setAttribute("aria-pressed", String(showTr)); $r("#ivTr").hidden = !showTr || !$r("#ivTr").textContent; };

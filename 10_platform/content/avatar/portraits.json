@@ -1,14 +1,8 @@
 {
- "A": {
-  "prompt": "professional corporate headshot photo of a friendly German woman in her early forties, customer service team leader, navy blazer, white blouse, shoulder-length brown hair, looking straight into the camera, mouth closed, calm slight smile, front view, centered, head and shoulders, softly blurred modern office background, soft window light, photorealistic, 85mm, high detail skin",
-  "neg": "glasses, open mouth, teeth, hands, text, watermark, cartoon, painting, blurry face, deformed",
-  "seed": 37,
-  "note": "fictional person; LCM Dreamshaper v7 (MIT), 8 steps, 640x768"
- },
- "B": {
-  "prompt": "professional corporate headshot photo of a friendly German man in his late forties, hiring manager, dark grey suit, light blue shirt, dark red tie, short brown hair, clean shaven, no glasses, looking straight into the camera, mouth closed, calm slight smile, front view, centered, head and shoulders, softly blurred modern office background, soft window light, photorealistic, 85mm, high detail skin",
-  "neg": "glasses, open mouth, teeth, hands, text, watermark, cartoon, painting, blurry face, deformed",
-  "seed": 37,
-  "note": "fictional person; LCM Dreamshaper v7 (MIT), 8 steps, 640x768"
- }
+  "note": "Interviewer portraits for the interview simulator. Fictional people, designed by the owner to docs/avatar/IMAGE_PROMPTS.md and received on 2026-12-13. Design tool and licence: to be recorded by the owner.",
+  "callcenter": {"name": "Frau Becker", "role": "Teamleiterin Kundenservice"},
+  "ausbildung": {"name": "Herr Wagner", "role": "Ausbildungsleiter"},
+  "visum": {"name": "Frau Schulz", "role": "Visabeamtin"},
+  "luftfahrt": {"name": "Herr Neumann", "role": "Recruiting-Manager, Airline"},
+  "studium": {"name": "Frau Dr. Krüger", "role": "Studierendenzulassung"}
 }

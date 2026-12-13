@@ -1,7 +1,7 @@
 # Interview simulator: live avatar options (for the owner's decision)
 
 **Decision 2026-12-13: the owner chose our own avatar, with no paid provider.** `AVATARS.photo` in
-`public/app/interview.js` animates a generated fictional portrait (`tools/avatar_build.py`, `content/avatar/`)
+`public/app/interview.js` animates the owner-designed portraits of fictional people, one per track (`tools/avatar_build.py`, `content/avatar/`)
 with lip-sync from our recorded voices. The provider prices below are kept for reference only.
 
 Status 2026-12-13: **nothing bought, no account opened, no key stored.** The simulator works today with our own
