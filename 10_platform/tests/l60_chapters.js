@@ -40,6 +40,9 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     ok(`${CH}: 3+ language tasks with question, hint and review`, tasks.length >= 3 && tasks.every((b) => b.q.de && b.q.ar && b.q.en && b.hint && b.review && b.tag), tasks.map((b) => b.kind).join());
     ok(`${CH}: one 60-second decision with a default`, E.beats.filter((b) => b.kind === 'timed').length === 1 && E.beats.some((b) => b.kind === 'timed' && b.opts.some((o) => o.id === b.timeout)));
     ok(`${CH}: the closing shot sets hook_${CH}`, E.beats.some((b) => b.fx && b.fx.flags && b.fx.flags['hook_' + CH]));
+    const setChecks = new Set(); (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.check && typeof o.check === 'object') Object.keys(o.check).forEach((k) => setChecks.add(k)); Object.values(o).forEach(walk); } })(E.beats);
+    const listIds = new Set(E.checklist.map((c) => c.id));
+    ok(`${CH}: every checklist item can be ticked and every tick is on the list`, [...listIds].every((k) => setChecks.has(k)) && [...setChecks].every((k) => listIds.has(k)), `list ${[...listIds]} / set ${[...setChecks]}`);
     ok(`${CH}: title unique`, !titles.has(E.title.de)); titles.add(E.title.de);
     ok(`${CH}: season ${Math.floor((n - 1) / 5) + 1}, episode ${(n - 1) % 5 + 1}, ends with a recap`, E.season === Math.floor((n - 1) / 5) + 1 && E.episode === (n - 1) % 5 + 1 && E.beats[E.beats.length - 1].kind === 'recap');
     ok(`${CH}: next chapter named unless it is the last`, n === 35 ? !E.next : !!(E.next && E.next.de));

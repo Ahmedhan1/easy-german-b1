@@ -71,6 +71,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c18 | Der Alarm | B1.1 | nachdem + past perfect (choose) · Perfect passive: ist … worden (type) · zu + infinitive after «Es ist verboten» (choose) · Past perfect: hatte + participle (order) |
 | c19 | Die Umschläge | B1.1 | damit: goal in a clause (choose) · bevor: time in a clause (type) · um … zu + infinitive (choose) · während: at the same time (order) |
 | c20 | Der Schaltraum | B1.1 | ob: open question (review) (choose) · Present passive: wird gedruckt (type) · obwohl ↔ trotzdem (choose) · Indirect question: verb at the end (order) |
+| c21 | Die Karte | B1.2 | Relative clause with preposition: in dem (choose) · Past Konjunktiv II: hätte + participle (type) · Passive with modal: muss … werden (choose) · Nominalisation: öffnen → die Öffnung (order) |
+| c22 | Das Lager | B1.2 | je … desto + comparative (choose) · Relative clause after «alles»: was (type) · nicht nur … sondern auch (choose) · hätte … sollen: regret (order) |
+| c23 | Der Koffer | B1.2 | Nominalisation: nach + noun + genitive (choose) · Relative clause with preposition: mit der (type) · Unreal Konjunktiv II (past) (choose) · Passive with modal (past) (order) |
+| c24 | Die Kabine | B1.2 | indem: means / method (choose) · Future I as a guess: wird … sein (type) · weder … noch (choose) · sodass: result (order) |
+| c25 | Die Unterschrift | B1.2 | Past Konjunktiv II (review) (choose) · Relative clause with preposition: für den (type) · Passive with modal (review) (choose) · Nominalisation: prüfen → die Prüfung (order) |
 
 ## German QA (machine check, not a human review)
 
