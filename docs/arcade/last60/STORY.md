@@ -66,6 +66,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c13 | Das Band | A2.2 | als vs. wenn (choose) · Accusative relative clause: den (type) · Sie imperative: Gehen Sie …! (choose) · Simple past: bekommen → bekam (order) |
 | c14 | Armin | A2.2 | Simple past: dürfen → durfte (choose) · Simple past: müssen → musste (type) · trotzdem: contrast (choose) · Modal verb + infinitive at the end (order) |
 | c15 | Der Anruf | A2.2 | ob: yes/no question in a clause (choose) · Polite Konjunktiv II: Ich hätte gern … (type) · Konjunktiv II: würde + infinitive (choose) · Simple past: legen → legte (order) |
+| c16 | Die Uhren | B1.1 | Present passive: wird getestet (choose) · Past passive: wurde + participle (type) · Past perfect: hatte … verstellt (choose) · Passive: wurde … geändert (order) |
+| c17 | Der Ausweis | B1.1 | Indirect question: verb at the end (choose) · obwohl: contrast in a clause (type) · Polite indirect question: Können Sie mir sagen, wo …? (choose) · Past passive with «nie» (order) |
+| c18 | Der Alarm | B1.1 | nachdem + past perfect (choose) · Perfect passive: ist … worden (type) · zu + infinitive after «Es ist verboten» (choose) · Past perfect: hatte + participle (order) |
+| c19 | Die Umschläge | B1.1 | damit: goal in a clause (choose) · bevor: time in a clause (type) · um … zu + infinitive (choose) · während: at the same time (order) |
+| c20 | Der Schaltraum | B1.1 | ob: open question (review) (choose) · Present passive: wird gedruckt (type) · obwohl ↔ trotzdem (choose) · Indirect question: verb at the end (order) |
 
 ## German QA (machine check, not a human review)
 
