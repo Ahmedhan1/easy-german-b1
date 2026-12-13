@@ -125,3 +125,26 @@
   - 0.67 JONAS «Hey! Du willst zur Sieben? Die fährt von Gleis drei …»: heard «Weil gewählst du», «Leistrei». This is the weakest line. It may need re-recording, or a comma pause before «Gleis drei».
   - 0.78 NEUMANN «Dasselbe Zeichen wie auf Ihrer Fahrkarte …»: heard «zeichnen wir».
 - **Please check:** «schwarzfahren» is taught as a word only; the game itself shows that riding without a ticket can be fined.
+
+## S02E02 «Die Einkaufsliste» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s02e02.py`
+- **Build:** 19 beats, 20 pictures, 64 voice lines. Sofia Keller makes her first appearance and uses the existing SOFIA voice.
+- **Authored here and needing review:**
+  - Every German line.
+  - The Saturday market and the shared dinner for six.
+  - Every price (all fictional):
+    - tomatoes 3,20 a kilo;
+    - three courgettes for 2;
+    - onions 1,50;
+    - farmhouse bread 4, spelt bread 5,20;
+    - half a kilo of mountain cheese 12,30, young Gouda 7,30.
+  - Sofia's free afternoon.
+  - The receipt time 3:00 a.m., and its link to the day ticket ending at three.
+- **Whisper below 0.8:** 5 lines.
+  - 0.60 DU «Ein Kilo Tomaten und drei Zucchini?»: heard «1 Thilo». «Kilo» is worth checking by ear.
+  - 0.71 LINA «Klingt gut …»: heard «Kinkut».
+  - 0.67 N «Ein Netz Zwiebeln: ein Taler fünfzig …»: heard «Netzzwiebeln», «Taller». The pause after «Netz» may be too short.
+  - 0.75 N «Brötchen, Brezeln, zwei große Brote …»: heard «Brötchenbätseln».
+  - 0.79 SOFIA «… Heute Nachmittag habe ich frei …»: heard «Heute Nacht mit der». Check «Nachmittag».
+- **Please check:** «Nach dem Dinkelbrot sind es sogar nur acht Taler zehn» (narrator, A2). Is it natural?
