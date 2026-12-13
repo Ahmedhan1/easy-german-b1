@@ -19,8 +19,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import lod_build as V   # noqa: E402  (voice_file, qa_check, speak)
 
+# THE LAST 60 SECONDS chapters 2–35 (c02 … c35) use the same engine: content/arcade/last60/cNN.py -> arcade_media/last60/cNN/,
+# pictures S<season>-<episode>-SCnn-X_*.webp|png from the Drive folder "THE LAST 60 SECONDS"
+GAME = "germanlife"
 SRC, OUT = os.path.join(ROOT, "content", "arcade", "germanlife"), os.path.join(ROOT, "arcade_media", "germanlife")
-V.CAST = json.load(open(os.path.join(SRC, "cast.json"), encoding="utf-8"))
+
+
+def use_game(g):
+    global GAME, SRC, OUT
+    GAME = g
+    SRC, OUT = os.path.join(ROOT, "content", "arcade", g), os.path.join(ROOT, "arcade_media", g)
+    V.CAST = json.load(open(os.path.join(SRC, "cast.json"), encoding="utf-8"))
+
+
+use_game("germanlife")
+ASK = ("quiz", "order", "type")
 V.SAY = V.SAY + [(r"\bWG\b", "Weh-Geh"), (r"\bCafé\b", "Kaffee"), (r"\bokay\b", "okeh"), (r"\bErdgeschoss", "Ehrdgeschoss"), (r"\bBrezel", "Brehzel"), (r"\bM-0\b", "Emm Null")]
 FX_KEYS = {"money", "energy", "stress", "confidence", "time", "rel", "flags", "clues", "inv", "deadline", "housing", "employment", "journal", "learn", "check", "price"}
 # where the eye goes when a 16:9 picture is cropped for a phone (x %, y %)
@@ -57,11 +70,28 @@ def check(ep, have):
             if "img" in s: die(f"{b['id']}/{s['id']}: a spot's picture goes in \"insert\", not \"img\"")   # the player ignores img on a spot
             used.add(s.get("insert"))
         for o in b.get("opts", []): used.add(o.get("img"))
+        if b.get("hot"): used.add(b["hot"].get("insert"))   # a shot's single hotspot close-up
         fx = [b.get("fx", {})] + [x["fx"] for x in b.get("fx_if", [])] + [o.get("fx", {}) for o in b.get("opts", [])] + [s.get("fx", {}) for s in b.get("spots", [])] + ([b["hot"].get("fx", {})] if b.get("hot") else [])
         for f in fx:
             bad = set(f) - FX_KEYS
             if bad: die(f"{b['id']}: unknown state change {bad}")
-        if b["kind"] in ("talk", "decide") and not 2 <= len(b["opts"]) <= 4: die(f"{b['id']}: needs 2–4 choices ({len(b['opts'])})")
+        if b["kind"] in ("talk", "decide", "timed", "quiz") and not 2 <= len(b["opts"]) <= 4: die(f"{b['id']}: needs 2–4 choices ({len(b['opts'])})")
+        if b["kind"] in ASK:
+            if not (b.get("q", {}).get("de") and b["q"].get("ar") and b["q"].get("en")): die(f"{b['id']}: a task needs its question in de/ar/en")
+            if b.get("hint") and not all(b["hint"].get(k) for k in ("de", "ar", "en")): die(f"{b['id']}: hint without de/ar/en")
+            if not b.get("review") or not all(b["review"].get(k) for k in ("de", "ar", "en")): die(f"{b['id']}: a task needs a review item (de/ar/en) for the recap")
+        if b["kind"] == "quiz":
+            if sum(1 for o in b["opts"] if o.get("ok")) != 1: die(f"{b['id']}: exactly one right answer")
+            for o in b["opts"]:
+                if not (o.get("why") and all(o["why"].get(k) for k in ("de", "ar", "en"))): die(f"{b['id']}/{o['id']}: every answer explains why (de/ar/en)")
+        if b["kind"] == "order":
+            ids = [x["id"] for x in b["items"]]
+            if len(ids) < 3 or sorted(ids) != sorted(b["answer"]) or len(set(ids)) != len(ids): die(f"{b['id']}: order needs 3+ items and an answer that uses each once")
+            if ids == b["answer"]: die(f"{b['id']}: items are shown in the right order already – shuffle them in the script")
+            if any("," in k for k in ids): die(f"{b['id']}: item ids may not contain commas")
+        if b["kind"] in ("order", "type") and not (b.get("why") and b.get("wrong_why")): die(f"{b['id']}: needs why and wrong_why")
+        if b["kind"] == "type" and not b.get("accept"): die(f"{b['id']}: type needs accepted answers")
+        if b["kind"] == "timed" and b.get("timeout") not in [o["id"] for o in b["opts"]]: die(f"{b['id']}: timeout must be one of the options")
         if b["kind"] == "talk" and not any(not o.get("keep") for o in b["opts"]): die(f"{b['id']}: a talk needs at least one choice that moves on")
         if b["kind"] == "explore" and not 3 <= len(b["spots"]) <= 6: die(f"{b['id']}: 3–6 hotspots")
         for ln in b.get("lines", []) + [r for o in b.get("opts", []) for r in o.get("reply", [])]:
@@ -84,10 +114,12 @@ def check(ep, have):
 
 def pictures(ep, src, out):
     from PIL import Image
-    pre = f"BYGL_S{ep['season']:02d}_E{ep['episode']:02d}_"
-    have = {f[:-5] for f in os.listdir(src) if f.startswith(pre) and f.endswith(".webp")}
+    l60 = GAME == "last60"
+    pre = f"S{ep['season']:02d}-{ep['episode']:02d}-" if l60 else f"BYGL_S{ep['season']:02d}_E{ep['episode']:02d}_"
+    ext = {f[:-5] if f.endswith(".webp") else f[:-4]: f for f in os.listdir(src) if f.startswith(pre) and f.endswith((".webp", ".png"))}
+    have = set(ext)
     status = {}
-    sp = os.path.join(src, f"ASSET_STATUS_S{ep['season']:02d}E{ep['episode']:02d}.csv")
+    sp = os.path.join(src, f"ASSET_STATUS_S{ep['season']:02d}-{ep['episode']:02d}.csv" if l60 else f"ASSET_STATUS_S{ep['season']:02d}E{ep['episode']:02d}.csv")
     if os.path.exists(sp):
         for r in csv.DictReader(open(sp, encoding="utf-8-sig")): status[r["asset_id"]] = r
     drive = {}
@@ -95,13 +127,13 @@ def pictures(ep, src, out):
     if os.path.exists(dp): drive = json.load(open(dp))
     info = {}
     for a in sorted(have):
-        p = os.path.join(src, a + ".webp"); raw = open(p, "rb").read(); im = Image.open(p).convert("RGB")
+        p = os.path.join(src, ext[a]); raw = open(p, "rb").read(); im = Image.open(p).convert("RGB")
         for suf, w, q in (("", 1600, 80), ("_s", 800, 72)):
             o = os.path.join(out, a + suf + ".webp")
             if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(p):
                 im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(o, "WEBP", quality=q, method=6)
         st = status.get(a, {})
-        info[a] = {"asset_id": a, "drive_file_id": drive.get(a + ".webp"), "original_sha256": hashlib.sha256(raw).hexdigest(), "original_bytes": len(raw),
+        info[a] = {"asset_id": a, "drive_file_id": drive.get(ext[a]), "original_sha256": hashlib.sha256(raw).hexdigest(), "original_bytes": len(raw),
                    "original_px": f"{im.width}x{im.height}", "web": {s: os.path.getsize(os.path.join(out, a + s + ".webp")) for s in ("", "_s")},
                    "generation_status": st.get("generation_status", ""), "review_notes": st.get("review_notes", ""),
                    "focal": tuple(ep.get("focal", {}).get(a[len(pre):]) or FOCAL.get(a[len(pre):], (50, 50)))}   # an episode may set its own focal points
@@ -143,7 +175,7 @@ def build(eid, src, qa=True):
 
 def index():
     eps = []
-    for d in sorted(x for x in os.listdir(OUT) if re.match(r"^s\d\de\d\d$", x)):
+    for d in sorted(x for x in os.listdir(OUT) if re.match(r"^c\d\d$" if GAME == "last60" else r"^s\d\de\d\d$", x)):
         p = os.path.join(OUT, d, "episode.json")
         if os.path.exists(p):
             e = json.load(open(p, encoding="utf-8"))
@@ -154,6 +186,7 @@ def index():
 if __name__ == "__main__":
     a = sys.argv[1:]; src = a[a.index("--src") + 1] if "--src" in a else None
     ids = [x for x in a if re.match(r"^s\d\de\d\d$", x)]
-    if not src or not ids: die("usage: life_build.py s01e01 --src <folder> [--no-qa]")
+    if not ids and any(re.match(r"^c\d\d$", x) for x in a): use_game("last60"); ids = [x for x in a if re.match(r"^c\d\d$", x)]
+    if not src or not ids: die("usage: life_build.py s01e01 | c02 --src <folder> [--no-qa]")
     for e in ids: build(e, src, qa="--no-qa" not in a)
     index()

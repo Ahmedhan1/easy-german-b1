@@ -1,0 +1,15 @@
+{
+ "N": {"name": "Erzähler", "model": "de_DE-thorsten-medium", "speed": 1.02, "pitch": -120, "fx": "room"},
+ "DU": {"name": "Du (Beispielsatz)", "model": "de_DE-kerstin-medium", "speed": 0.95, "pitch": 60},
+ "MIRA": {"name": "Mira Weiss", "model": "de_DE-kerstin-medium", "speed": 0.98, "pitch": 0, "fx": "room"},
+ "NIKA": {"name": "Nika Weiss", "model": "de_DE-kerstin-medium", "speed": 1.03, "pitch": 140},
+ "JONAS": {"name": "Jonas Reuter", "model": "de_DE-thorsten-medium", "speed": 0.96, "pitch": -60, "fx": "room"},
+ "PA": {"name": "Durchsage", "model": "de_DE-thorsten-medium", "speed": 1.04, "pitch": -180, "fx": "radio"},
+ "EVA": {"name": "Eva Falk (alte Aufnahme)", "model": "de_DE-kerstin-medium", "speed": 1.0, "pitch": -160, "fx": "radio"},
+ "ELIAS": {"name": "Elias Kern", "model": "de_DE-thorsten-medium", "speed": 0.98, "pitch": 70},
+ "LENA": {"name": "Lena Vogt", "model": "de_DE-kerstin-medium", "speed": 1.04, "pitch": -90, "fx": "room"},
+ "ARMIN": {"name": "Armin Keller", "model": "de_DE-thorsten-medium", "speed": 0.9, "pitch": -220},
+ "TEL": {"name": "Am Telefon", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": 20, "fx": "radio"},
+ "EVAL": {"name": "Eva Falk", "model": "de_DE-kerstin-medium", "speed": 0.97, "pitch": -140, "fx": "room"},
+ "ADRIAN": {"name": "Adrian Voss", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": -20, "fx": "room"}
+}

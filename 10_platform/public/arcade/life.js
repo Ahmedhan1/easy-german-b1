@@ -37,8 +37,17 @@
       err: "Etwas ist schiefgelaufen, bitte nochmal", net: "Keine Verbindung", staff: "Team-Modus", reset: "Leben neu starten (nur Vorschau-Konto)", items: "Deine Sachen", housing: { temporary: "Übergangsweise", shared_room: "Zimmer in einer WG", stable: "Feste Wohnung", alternative: "Alternative" }, home: "Wohnen",
       tradeoff: "Bevor du wählst: Das ändert sich", time1: "Zeit", choose: "Wählen", note: "Ein Lernspiel. Dokumente, Geld und Entscheidungen hier sind fiktiv und keine Beratung für dein echtes Leben.", start: "Los geht’s", tap: "Tippe auf etwas im Bild" },
   }[lang];
+  // THE LAST 60 SECONDS (chapters 2–35) runs on this engine too: its own title, case file instead of a life, and the
+  // language tasks (choose / put in order / type, checked by the server) and the 60-second decision
+  const T6 = {
+    ar: { title: "آخر 60 ثانية", sub: "ليندنهافن، محطة بالليل، وقضية بتكبر من فصل للتاني. اسمع، اقرا، اختار – قبل ما الوقت يخلص.", ep: "الفصل", note: "لعبة تعليمية. المدينة والمحطة والناس كلهم من الخيال، ومفيش هنا تعليمات أمان حقيقية.", pts: "النقط", nerves: "التوتر", sure: "الثقة", check: "اتأكد", hint: "تلميح", right: "صح!", wrong: "مش ده", reveal: "وريني الإجابة", answerIs: "الإجابة", orderX: "دوس على الأجزاء بالترتيب الصح", reset2: "ابدأ تاني", typeX: "اكتب الكلمة الناقصة", left: (n) => `فاضل ${n} ثانية`, timer: "عداد الوقت في القرار", relax: "من غير وقت", score: "نتيجتك", review: "راجع الحاجات دي", caseF: "ملف القضية", reset: "ابدأ القضية من الأول (حساب المعاينة بس)", theEnd: "دي آخر حلقة في القصة دلوقتي – ملف القضية محفوظ.", city: "ليندنهافن (مدينة خيالية)" },
+    en: { title: "The Last 60 Seconds", sub: "Lindenhafen, a station at night, and a case that grows from chapter to chapter. Listen, read, choose – before time runs out.", ep: "Chapter", note: "A learning game. The city, the station and all people are fictional; nothing here is real safety advice.", pts: "Points", nerves: "Nerves", sure: "Confidence", check: "Check", hint: "Hint", right: "Correct!", wrong: "Not that one", reveal: "Show the answer", answerIs: "Answer", orderX: "Tap the parts in the right order", reset2: "Start again", typeX: "Type the missing word", left: (n) => `${n} seconds left`, timer: "Timer for the decision", relax: "No time limit", score: "Your score", review: "Review these", caseF: "Case file", reset: "Start the case again (preview account only)", theEnd: "This is the last episode of the story for now – your case file is saved.", city: "Lindenhafen (fictional city)" },
+    de: { title: "Die letzten 60 Sekunden", sub: "Lindenhafen, ein Bahnhof bei Nacht und ein Fall, der von Kapitel zu Kapitel wächst. Hören, lesen, wählen – bevor die Zeit abläuft.", ep: "Kapitel", note: "Ein Lernspiel. Stadt, Bahnhof und alle Personen sind erfunden; hier gibt es keine echten Sicherheitsanweisungen.", pts: "Punkte", nerves: "Nerven", sure: "Sicherheit", check: "Prüfen", hint: "Tipp", right: "Richtig!", wrong: "Das nicht", reveal: "Lösung zeigen", answerIs: "Lösung", orderX: "Tippe die Teile in der richtigen Reihenfolge an", reset2: "Neu anfangen", typeX: "Schreib das fehlende Wort", left: (n) => `noch ${n} Sekunden`, timer: "Zeitlimit bei der Entscheidung", relax: "Ohne Zeitlimit", score: "Dein Ergebnis", review: "Wiederhole das", caseF: "Fallakte", reset: "Fall neu starten (nur Vorschau-Konto)", theEnd: "Das ist vorerst die letzte Folge der Geschichte – deine Fallakte ist gespeichert.", city: "Lindenhafen (erfundene Stadt)" },
+  }[lang];
+  const TG = { ...T };   // German Life texts, kept to switch back
+  let G = "germanlife";
   const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
-  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A", DANIEL: "#D9C27A" };
+  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A", DANIEL: "#D9C27A", MIRA: "#5CC8C0", NIKA: "#F0B44A", PA: "#C9D3E6", EVA: "#B9C4E8", EVAL: "#B9C4E8", ELIAS: "#A8C07A", LENA: "#D98C9A", ARMIN: "#E0C9A0", TEL: "#9EC5F0", ADRIAN: "#8FA8C9" };
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -51,7 +60,7 @@
     const j = await r.json().catch(() => ({})); j._status = r.status; return j;
   }
   // local display preferences (the German level, translation and speed are kept on the server with the life)
-  const P = { size: 1, motion: !RMQ, vol: 0.8, caps: "auto" }; try { Object.assign(P, JSON.parse(localStorage.getItem("gl_prefs") || "{}")); } catch {}
+  const P = { size: 1, motion: !RMQ, vol: 0.8, caps: "auto", timer: true }; try { Object.assign(P, JSON.parse(localStorage.getItem("gl_prefs") || "{}")); } catch {}
   const saveP = () => { try { localStorage.setItem("gl_prefs", JSON.stringify(P)); } catch {} };
 
   // ================= sound: quiet ambience + small effects (WebAudio, made in the browser; no loud autoplay) =================
@@ -88,14 +97,17 @@
 
   let M = null, onExit = () => {}, HOME = null;
   // ================= episode list =================
-  async function home(main, exitCb) {
-    M = main; onExit = exitCb || onExit;
+  async function home(main, exitCb, game) {
+    M = main; onExit = exitCb || onExit; if (game) G = game === "last60" ? "last60" : "germanlife";
+    Object.assign(T, TG, G === "last60" ? T6 : {});
     M.innerHTML = `<div class="loading" role="status">…</div>`;
-    const j = await api("/api/me/arcade/life?day=" + day()).catch((e) => ({ error: e.message }));
+    const j = await api(`/api/me/arcade/life?game=${G}&day=` + day()).catch((e) => ({ error: e.message }));
     if (!j.ok || !j.open) { M.innerHTML = `<div class="note"><p>${esc(j.error || T.err)}</p><button class="abtn" id="gback">← ${T.back}</button></div>`; $("#gback").onclick = () => onExit(); return; }
     HOME = j; const st = j.state;
     const lvl = (st && st.level) || "A1.1";
-    const lifeCard = st ? `<div class="glife">
+    const l60 = G === "last60";
+    const lifeCard = st && l60 ? `<div class="glife"><div><span>🎯 ${T.pts}</span><b>${st.pts || 0}</b></div><div><span>✓ ${T.done}</span><b dir="ltr">${Object.values(st.ep).filter((x) => x.done).length} / ${j.episodes.length}</b></div><div><span>🔎 ${T.clues}</span><b>${st.clues.length}</b></div></div>`
+      : st ? `<div class="glife">
         <div><span>${T.day} ${st.day} · ${T.days[(st.day - 1) % 7]}</span><b>${T.blocks[st.block]}</b></div>
         <div><span>${T.money}</span><b>${money(st.money)}</b></div>
         <div><span>${T.home}</span><b>${esc(T.housing[st.housing] || st.housing)}</b></div>
@@ -103,7 +115,7 @@
     const ep = (e) => {
       const open = j.unlocked.includes(e.id), s = st && st.ep[e.id], r = (j.runs || []).find((x) => x.chapter === e.id), fin = s && s.done;
       return `<button class="gep${open ? "" : " lock"}${fin ? " won" : ""}" data-e="${e.id}" ${open && j.may ? "" : "disabled"}>
-        <span class="geth" style="background-image:url('/arcade/media/germanlife/${e.id}/${e.cover}_s.webp')"></span>
+        <span class="geth" style="background-image:url('/arcade/media/${G}/${e.id}/${e.cover}_s.webp')"></span>
         <span class="gen">${T.ep} ${e.episode}</span>
         <span class="get"><b lang="de">${esc(e.title.de)}</b><small>${esc(L(e.title))} · ${esc(e.cefr)} · ~${e.minutes} min</small><small class="gp">${esc(L(e.premise))}</small></span>
         <span class="ges">${open ? (fin ? `✓ ${T.done}` : `<em>${r || (s && !s.done) ? T.cont : T.play} ▸</em>`) : "🔒"}</span></button>`;
@@ -111,7 +123,7 @@
     const seasons = {}; j.episodes.forEach((e) => (seasons[e.season] = seasons[e.season] || { t: e.season_title, eps: [] }).eps.push(e));
     const sHtml = Object.entries(seasons).map(([n, s]) => `<section class="gseason"><header><small>${T.season} ${n}</small><h2><span lang="de">${esc(s.t.de)}</span> <small>${esc(L(s.t))}</small></h2></header>${s.eps.map(ep).join("")}</section>`).join("") || `<p class="muted">${T.soon}</p>`;
     M.innerHTML = `<div class="ghome">
-      <div class="ghero"><div class="ghbg" style="background-image:url('/arcade/media/germanlife/s01e01/BYGL_S01_E01_ENV_01_s.webp')"></div><div class="ghtx">
+      <div class="ghero"><div class="ghbg" style="background-image:url('${l60 ? (j.episodes[0] ? `/arcade/media/last60/${j.episodes[0].id}/${j.episodes[0].cover}_s.webp` : "") : "/arcade/media/germanlife/s01e01/BYGL_S01_E01_ENV_01_s.webp"}')"></div><div class="ghtx">
         <button class="abtn ghost sm" id="gback">← ${T.back}</button><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>${j.staff ? `<p class="gstaff">🛠 ${T.staff}</p>` : ""}</div></div>
       ${lifeCard}
       <div class="gset"><label>${T.level} <select id="glvl">${LEVELS.map((l) => `<option ${l === lvl ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
@@ -119,8 +131,8 @@
       <p class="gnote">ⓘ ${esc(T.note)}</p>
       ${j.staff ? `<button class="abtn ghost sm" id="greset">↺ ${T.reset}</button>` : ""}</div>`;
     $("#gback").onclick = () => onExit();
-    $("#glvl").onchange = async (e) => { const r = await api("/api/me/arcade/life/prefs", { level: e.target.value, tr: e.target.value < "B1" }).catch(() => ({})); if (!r.ok) toast(T.err, true); else home(M); };
-    const rb = $("#greset"); if (rb) rb.onclick = async () => { const r = await api("/api/me/arcade/life/reset", {}).catch(() => ({})); toast(r.ok ? "✓" : r.error || T.err, !r.ok); home(M); };
+    $("#glvl").onchange = async (e) => { const r = await api("/api/me/arcade/life/prefs", { game: G, level: e.target.value, tr: e.target.value < "B1" }).catch(() => ({})); if (!r.ok) toast(T.err, true); else home(M); };
+    const rb = $("#greset"); if (rb) rb.onclick = async () => { const r = await api("/api/me/arcade/life/reset", { game: G }).catch(() => ({})); toast(r.ok ? "✓" : r.error || T.err, !r.ok); home(M); };
     $$(".gep[data-e]").forEach((b) => (b.onclick = () => begin(b.dataset.e, b)));
   }
   function confirmBox(msg) {
@@ -137,7 +149,7 @@
     const j = HOME, r = (j.runs || []).find((x) => x.chapter === eid);
     if (!r && !j.staff) { if (j.mission && !j.mission.done) return toast(T.mission, true); if (j.left <= 0) return toast(T.limit, true); if (!(await confirmBox(T.uses(j.left, j.daily)))) return; }
     btn.disabled = true;
-    const s = await api("/api/me/arcade/start", { game: "germanlife", chapter: eid, idem: uid(), day: day() }).catch((e) => ({ error: e.message }));
+    const s = await api("/api/me/arcade/start", { game: G, chapter: eid, idem: uid(), day: day() }).catch((e) => ({ error: e.message }));
     btn.disabled = false;
     if (!s.ok) { toast({ mission: T.mission, limit: T.limit }[s.error] || T.err, true); return home(M); }
     player(eid);
@@ -145,7 +157,7 @@
 
   // ================= episode player =================
   async function player(eid) {
-    const base = `/arcade/media/germanlife/${eid}/`, small = matchMedia("(max-width: 760px)").matches || (navigator.connection && navigator.connection.saveData);
+    const base = `/arcade/media/${G}/${eid}/`, small = matchMedia("(max-width: 760px)").matches || (navigator.connection && navigator.connection.saveData);
     const img = (id) => base + id + (small ? "_s" : "") + ".webp";
     const host = document.createElement("div"); host.className = "gstage"; host.setAttribute("role", "region"); host.setAttribute("aria-label", T.title);
     host.style.setProperty("--ts", P.size);
@@ -155,7 +167,7 @@
     document.body.append(host); document.body.style.overflow = "hidden"; M.inert = true; M.setAttribute("aria-hidden", "true");
     let E = null, S = null, busy = false;
     try {
-      const [e, h] = await Promise.all([fetch(base + "episode.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), api("/api/me/arcade/life?day=" + day())]);
+      const [e, h] = await Promise.all([fetch(base + "episode.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), api(`/api/me/arcade/life?game=${G}&day=` + day())]);
       E = e; S = h.state;
     } catch { host.remove(); document.body.style.overflow = ""; M.inert = false; M.removeAttribute("aria-hidden"); toast(T.err, true); return home(M); }
     $("#gload", host).remove();
@@ -170,10 +182,10 @@
 
     // ---- server actions (same key on retry: the server applies it once) ----
     let pending = null;
-    async function act(a, id) {
+    async function act(a, id, extra) {
       if (busy) return null; busy = true; hud("saving");
       const cur = S && S.ep[eid] ? E.beats[S.ep[eid].i].id : E.beats[0].id;
-      const body = { ep: eid, act: a, id: id || "", idem: uid(), level: lvl(), at: cur }; pending = body;
+      const body = { game: G, ep: eid, act: a, id: id || "", idem: uid(), level: lvl(), at: cur, ...(extra || {}) }; pending = body;
       for (let n = 0; ; n++) {
         try {
           const r = await api("/api/me/arcade/life/act", body);
@@ -195,6 +207,7 @@
       if (d.block || d.day) out.push(`⏱ ${T.blocks[S.block]}`);
       if (d.clues) out.push(`🔎 ${T.clues} +${d.clues.length}`);
       if (d.learned) out.push(`📘 +${d.learned}`);
+      if (d.pts) out.push(`🎯 ${T.pts} +${d.pts}`);
       const box = $("#gdelta", host); box.innerHTML = out.map((x) => `<span>${esc(x)}</span>`).join("");
       box.classList.remove("on"); void box.offsetWidth; box.classList.add("on");
     }
@@ -203,14 +216,17 @@
       const bar = (v, c) => `<i class="gbar" style="--v:${v}%;--c:${c}" aria-hidden="true"></i>`;
       const el = $("#ghud", host);
       const cur = save || el.dataset.save || "saved"; el.dataset.save = cur;
-      el.innerHTML = `<span class="gtime"><b>${T.day} ${S.day}</b> ${T.days[(S.day - 1) % 7]} · ${T.blocks[S.block]}</span>
+      el.innerHTML = (G === "last60" ? `<span class="gtime"><b>${esc(E.clock || "")}</b> ${esc(E.title.de)}</span>
+        <span class="gstat"><small>🎯 ${T.pts}</small><b>${S.pts || 0}</b></span>
+        <span class="gstat"><small>☁ ${T.nerves}</small><b>${S.stress}</b>${bar(S.stress, "#E8897B")}</span>
+        <span class="gstat"><small>★ ${T.sure}</small><b>${S.confidence}</b>${bar(S.confidence, "#E8C14A")}</span>` : `<span class="gtime"><b>${T.day} ${S.day}</b> ${T.days[(S.day - 1) % 7]} · ${T.blocks[S.block]}</span>
         <span class="gstat" title="${esc(T.fict)}"><small>${T.money}</small><b>${money(S.money)}</b></span>
         <span class="gstat"><small>⚡ ${T.energy}</small><b>${S.energy}</b>${bar(S.energy, "#7BD389")}</span>
         <span class="gstat"><small>☁ ${T.stress}</small><b>${S.stress}</b>${bar(S.stress, "#E8897B")}</span>
-        <span class="gstat"><small>★ ${T.conf}</small><b>${S.confidence}</b>${bar(S.confidence, "#E8C14A")}</span>
+        <span class="gstat"><small>★ ${T.conf}</small><b>${S.confidence}</b>${bar(S.confidence, "#E8C14A")}</span>`) + `
         <span class="gsave ${cur}" role="status">${cur === "saving" ? T.saving : cur === "offline" ? "⚠ " + T.offline : "✓ " + T.saved}</span><span class="sp"></span>
         <button class="ib" data-p="journal" aria-label="${T.journal}">📓</button><button class="ib" data-p="people" aria-label="${T.people}">👥</button><button class="ib" data-p="map" aria-label="${T.map}">🗺</button>
-        <button class="ib" data-p="tasks" aria-label="${T.list2}">☑</button><button class="ib" data-p="wallet" aria-label="${T.wallet}">💶</button><button class="ib" data-p="settings" aria-label="${T.settings}">⚙</button><button class="ib" id="gexit" aria-label="${T.exit}">⏸</button>`;
+        <button class="ib" data-p="tasks" aria-label="${T.list2}">☑</button>${G === "last60" ? "" : `<button class="ib" data-p="wallet" aria-label="${T.wallet}">💶</button>`}<button class="ib" data-p="settings" aria-label="${T.settings}">⚙</button><button class="ib" id="gexit" aria-label="${T.exit}">⏸</button>`;
       $$("[data-p]", el).forEach((b) => (b.onclick = () => panel(b.dataset.p)));
       $("#gexit", el).onclick = () => close();
     }
@@ -376,6 +392,74 @@
             $("[data-c='1']", bar).onclick = async () => { SND.fx("decide"); P2.classList.remove("wide"); if (await act("decide", o.id)) render(); };
           }));
         }
+      } else if (b.kind === "quiz" || b.kind === "order" || b.kind === "type") {
+        picture(b.img, b.cam || "still", false);
+        await lines(b.lines, (P2) => task(P2));
+        // a language task: the server checks the answer; wrong answers explain why, a hint costs a point, after three tries the answer is shown
+        function task(P2) {
+          const q = () => ((S.ep[eid] && S.ep[eid].q) || {})[b.id] || { tries: 0, hint: false };
+          const box = document.createElement("div"); box.className = "gask"; P2.append(box);
+          const fb = document.createElement("div"); fb.className = "gfb"; fb.setAttribute("aria-live", "polite"); P2.append(fb);
+          const ctl = document.createElement("div"); ctl.className = "gctl"; P2.append(ctl);
+          const msg = (ok, o) => `<p class="${ok ? "gok" : "gno"}"><b>${ok ? "✓ " + T.right : "✗ " + T.wrong}</b>${o ? ` <span lang="de">${esc(o.de)}</span>${showTr() ? ` <small>${esc(TR(o))}</small>` : ""}` : ""}</p>`;
+          const hintHtml = () => (q().hint && b.hint ? `<p class="ghint">💡 <span lang="de">${esc(b.hint.de)}</span>${showTr() ? ` <small>${esc(TR(b.hint))}</small>` : ""}</p>` : "");
+          const done = async (why) => { fb.innerHTML = msg(true, why) + hintHtml(); SND.fx("find"); ctl.innerHTML = ""; await nextBtn(P2); if (my === rendering) render(); };
+          const solution = () => b.kind === "quiz" ? b.opts.find((o) => o.ok).de : b.kind === "order" ? b.answer.map((k) => b.items.find((x) => x.id === k).de).join(" ") : b.accept[0];
+          const controls = () => {
+            const t = q().tries;
+            ctl.innerHTML = `${b.hint && !q().hint ? `<button class="abtn ghost sm" data-h>💡 ${T.hint}</button>` : ""}${t >= 3 ? `<button class="abtn ghost sm" data-rv>${T.reveal}</button>` : ""}<span class="sp"></span>${b.kind !== "quiz" ? `<button class="abtn" data-ck>${T.check}</button>` : ""}`;
+            const h = $("[data-h]", ctl); if (h) h.onclick = async () => { if (await act("hint")) { fb.innerHTML = hintHtml(); controls(); } };
+            const rv = $("[data-rv]", ctl); if (rv) rv.onclick = async () => { const r = await act("answer", "_reveal"); if (r) done({ de: `${T.answerIs}: ${solution()}`, ar: b.why ? b.why.ar : "", en: b.why ? b.why.en : "" }); };
+            const ck = $("[data-ck]", ctl); if (ck) ck.onclick = () => check(b.kind === "order" ? picked.join(",") : ($("input", box).value || "").trim());
+          };
+          async function check(ans) {
+            if (!ans) return;
+            const r = await act("answer", ans); if (!r) return;
+            const o = b.kind === "quiz" ? b.opts.find((x) => x.id === ans) : null;
+            if (r.right) return done(o ? o.why : b.why);
+            SND.fx("rattle");
+            if (o) { const btn = $(`[data-a="${o.id}"]`, box); if (btn) { btn.disabled = true; btn.classList.add("no"); } }
+            fb.innerHTML = msg(false, o ? o.why : b.wrong_why) + hintHtml();
+            if (b.kind === "order") { picked = []; drawOrder(); }
+            controls();
+          }
+          const qhtml = `<p class="gq" lang="de" dir="ltr">${esc(b.q.de)}</p>${showTr() ? `<p class="gtr">${esc(TR(b.q))}</p>` : ""}`;
+          let picked = [];
+          const drawOrder = () => {
+            const rest = b.items.filter((x) => !picked.includes(x.id));
+            box.innerHTML = `${qhtml}<p class="gsmall">${T.orderX}</p><ol class="gord">${picked.map((k) => `<li lang="de">${esc(b.items.find((x) => x.id === k).de)}</li>`).join("")}</ol>
+              <div class="gopts">${rest.map((x) => `<button class="gopt sm" data-i="${x.id}"><span lang="de" dir="ltr">${esc(x.de)}</span></button>`).join("")}</div>${picked.length ? `<button class="glink" data-rs>↺ ${T.reset2}</button>` : ""}`;
+            $$("[data-i]", box).forEach((x) => (x.onclick = () => { SND.fx("click"); picked.push(x.dataset.i); drawOrder(); }));
+            const rs = $("[data-rs]", box); if (rs) rs.onclick = () => { picked = []; drawOrder(); };
+          };
+          if (b.kind === "quiz") {
+            const tried = []; box.innerHTML = `${qhtml}<div class="gopts" role="group">${b.opts.map((o) => `<button class="gopt" data-a="${o.id}"><span lang="de" dir="ltr">${esc(o.de)}</span>${showTr() && o.ar ? `<small>${esc(TR(o))}</small>` : ""}</button>`).join("")}</div>`;
+            $$("[data-a]", box).forEach((x) => (x.onclick = () => { SND.fx("click"); tried.push(x.dataset.a); check(x.dataset.a); }));
+          } else if (b.kind === "order") drawOrder();
+          else {
+            box.innerHTML = `${qhtml}<label class="gtype"><span class="gsmall">${T.typeX}</span><input type="text" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" dir="ltr"></label>`;
+            $("input", box).onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); check(ev.target.value.trim()); } };
+          }
+          fb.innerHTML = hintHtml(); controls();
+          const f = $("button,input", box); if (f) f.focus({ preventScroll: true });
+        }
+      } else if (b.kind === "timed") {
+        picture(b.img, "push", false);
+        await lines(b.lines, (P2) => clock(P2));
+        // the 60-second decision: every option can be chosen; when time runs out, the default option happens (relaxed mode: no timer)
+        function clock(P2) {
+          let left = b.seconds || 60, iv = null, gone = false;
+          const bar = document.createElement("div"); bar.className = "gclock"; bar.setAttribute("role", "timer");
+          const draw = () => (bar.innerHTML = P.timer ? `<i style="--v:${(left / (b.seconds || 60)) * 100}%"></i><span>⏱ ${T.left(left)}</span>` : `<span>⏱ ${T.relax}</span>`);
+          draw(); P2.append(bar);
+          const c = document.createElement("div"); c.className = "gdec";
+          c.innerHTML = b.opts.map((o) => `<button class="gcard" data-d="${o.id}">${o.img ? `<span class="gcimg" style="background-image:url('${img(o.img)}')"></span>` : ""}<span class="gcbd"><b lang="de">${esc(o.de)}</b><small>${esc(L(o))}</small></span></button>`).join("");
+          P2.append(c); P2.classList.add("wide");
+          const go = async (id, late) => { if (gone) return; gone = true; clearInterval(iv); SND.fx("decide"); P2.classList.remove("wide"); if (await act("decide", id, late ? { late: true } : null)) render(); else gone = false; };
+          $$("[data-d]", c).forEach((x) => (x.onclick = () => go(x.dataset.d, false)));
+          if (P.timer) iv = setInterval(() => { if (!document.body.contains(bar)) return clearInterval(iv); if (document.hidden || document.querySelector(".ov")) return; left -= 1; draw(); if (left <= 10) SND.tone(880, 0.06, "square", 0.03); if (left <= 0) go(b.timeout, true); }, 1000);
+          const f = $("[data-d]", c); if (f) f.focus({ preventScroll: true });
+        }
       } else if (b.kind === "recap") recap(false);
     }
     // the first screen of an episode (before the first action): title, premise, start
@@ -397,7 +481,10 @@
       P2.classList.add("wide");
       P2.innerHTML = `<div class="grecap"><h2>✦ ${T.recapT}</h2><p lang="de" class="gde">${esc(E.title.de)}</p>
         <div class="grgrid"><section><h3>${T.choices}</h3><ul>${dec}</ul></section><section><h3>${T.learned}</h3><ul>${learned}</ul></section><section><h3>${T.journal}</h3><ul>${jr}</ul></section>
-        <section><h3>${T.changes}</h3><ul><li>💶 ${money(S.money)}</li><li>⚡ ${S.energy} · ☁ ${S.stress} · ★ ${S.confidence}</li><li>🏠 ${esc(T.housing[S.housing] || S.housing)}</li>${E.people.filter((p) => !p.locked).map((p) => `<li>♥ ${esc(p.name)}: ${S.rel[p.id] > 0 ? "+" : ""}${S.rel[p.id]}</li>`).join("")}</ul></section></div>
+        ${G === "last60" ? (() => { const asks = E.beats.filter((x) => ["quiz", "order", "type"].includes(x.kind)), Q = e.q || {};
+          const rev = asks.filter((x) => Q[x.id] && (Q[x.id].tries || Q[x.id].revealed) && x.review).map((x) => `<li><b lang="de">${esc(x.review.de)}</b> <small>${esc(TR(x.review))}</small></li>`).join("");
+          return `<section><h3>🎯 ${T.score}</h3><p class="gbig" dir="ltr">${e.pts || 0} / ${asks.length * 3}</p><ul><li>☁ ${S.stress} · ★ ${S.confidence}</li><li>🎯 ${T.pts}: ${S.pts || 0}</li></ul>${rev ? `<h3>${T.review}</h3><ul>${rev}</ul>` : ""}</section>`; })() : `
+        <section><h3>${T.changes}</h3><ul><li>💶 ${money(S.money)}</li><li>⚡ ${S.energy} · ☁ ${S.stress} · ★ ${S.confidence}</li><li>🏠 ${esc(T.housing[S.housing] || S.housing)}</li>${E.people.filter((p) => !p.locked).map((p) => `<li>♥ ${esc(p.name)}: ${S.rel[p.id] > 0 ? "+" : ""}${S.rel[p.id]}</li>`).join("")}</ul></section>`}</div>
         ${hookLine ? `<p class="ghook" lang="de">„${esc(hookLine.de)}“</p>` : ""}
         <p class="gsmall">${E.next ? `${T.nextEp}: <span lang="de">${esc(E.next.de)}</span> (${esc(L(E.next))}) – ${T.soon}` : T.theEnd}</p>
         <div class="gctl"><button class="abtn ghost" data-p2="tasks">☑ ${T.list2}</button><button class="abtn ghost" data-p2="map">🗺 ${T.map}</button><span class="sp"></span><button class="abtn" data-fin>${T.finish} ▸</button></div>
@@ -419,7 +506,7 @@
         h = `<h2>👥 ${T.people}</h2><div class="gppl">${E.people.map((p) => { const met = !p.locked && (S.rel[p.id] || S.flags["met_" + p.id] || (p.id === "lina" && S.flags.told_lina) || (p.id === "lina" && S.flags.silent_lina)); const v = S.rel[p.id] || 0;
           return `<div class="gpp${met ? "" : " lock"}"><img src="${img(p.img)}" alt="${esc(p.name)}"><b>${esc(met ? p.name : "?")}</b><small>${esc(met ? L(p) : T.notMet)}</small>${met ? `<span class="grel" aria-hidden="true"><i style="--v:${(v + 10) * 5}%"></i></span><small>${T.rel}: ${v > 0 ? "+" : ""}${v}</small>` : ""}</div>`; }).join("")}</div>`;
       } else if (kind === "map") {
-        h = `<h2>🗺 ${T.map}</h2><div class="gmap"><img src="${img(E.map.img)}" alt="">${E.map.places.map((p) => `<span class="gmp${p.id === "house" ? " here" : ""}" style="left:${p.x}%;top:${p.y}%"><b lang="de">${esc(p.de)}</b><small>${esc(TR(p))}</small>${p.id === "house" ? `<em>● ${T.here}</em>` : ""}</span>`).join("")}</div><p class="gsmall">Rheinstadt (fiktiv)</p>`;
+        h = `<h2>🗺 ${T.map}</h2><div class="gmap"><img src="${img(E.map.img)}" alt="">${E.map.places.map((p) => `<span class="gmp${p.id === "house" ? " here" : ""}" style="left:${p.x}%;top:${p.y}%"><b lang="de">${esc(p.de)}</b><small>${esc(TR(p))}</small>${p.id === "house" ? `<em>● ${T.here}</em>` : ""}</span>`).join("")}</div><p class="gsmall">${G === "last60" ? T.city : "Rheinstadt (fiktiv)"}</p>`;
       } else if (kind === "tasks") {
         h = `<h2>☑ ${T.list2}</h2><div class="gtasks" style="background-image:url('${img(E.checkimg)}')"><ul>${E.checklist.map((c) => { const s = S.check[c.id]; return `<li class="${s || "none"}"><span aria-hidden="true">${s === "done" ? "✔" : s === "open" ? "☐" : "·"}</span><b lang="de">${esc(c.de)}</b><small>${esc(TR(c))}</small></li>`; }).join("")}</ul></div>
           <h3>⏳ ${T.deadlines}</h3><ul class="gj">${S.deadlines.map((d) => `<li><b>${T.day} ${d.day} · ${T.blocks[d.block]}</b> <span lang="de">${esc(d.de)}</span> <small>${esc(TR(d))}</small></li>`).join("") || "<li>–</li>"}</ul>`;
@@ -433,6 +520,7 @@
           <label>${T.speed}<select data-k="speed">${[0.8, 0.9, 1].map((v) => `<option ${v === speed() ? "selected" : ""}>${v}</option>`).join("")}</select></label>
           <label>${T.showText}<select data-k="caps"><option value="auto" ${P.caps === "auto" ? "selected" : ""}>auto</option><option value="show" ${P.caps === "show" ? "selected" : ""}>${T.on}</option><option value="hide" ${P.caps === "hide" ? "selected" : ""}>${T.off}</option></select></label>
           <label>${T.textSize}<select data-k="size">${[1, 1.15, 1.3].map((v) => `<option ${v === P.size ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+          ${G === "last60" ? `<label>${T.timer}<select data-k="timer"><option value="1" ${P.timer ? "selected" : ""}>${T.on}</option><option value="0" ${P.timer ? "" : "selected"}>${T.relax}</option></select></label>` : ""}
           <label>${T.motion}<select data-k="motion"><option value="1" ${P.motion ? "selected" : ""}>${T.on}</option><option value="0" ${P.motion ? "" : "selected"}>${T.off}</option></select></label>
           <label>${T.sound}<input type="range" min="0" max="1" step="0.1" value="${P.vol}" data-k="vol"></label></div>`;
       }
@@ -444,8 +532,8 @@
       o.onclick = (e) => { if (e.target === o || e.target.closest("[data-x]")) fin(); };
       $$("[data-k]", o).forEach((x) => (x.onchange = async () => {
         const k = x.dataset.k, v = x.value;
-        if (["size", "motion", "vol", "caps"].includes(k)) { P[k] = k === "motion" ? v === "1" : k === "caps" ? v : +v; saveP(); host.style.setProperty("--ts", P.size); SND.vol(); return; }
-        const r = await api("/api/me/arcade/life/prefs", k === "level" ? { level: v } : k === "tr" ? { tr: v === "1" } : { speed: +v }).catch(() => ({}));
+        if (["size", "motion", "vol", "caps", "timer"].includes(k)) { P[k] = k === "motion" || k === "timer" ? v === "1" : k === "caps" ? v : +v; saveP(); host.style.setProperty("--ts", P.size); SND.vol(); return; }
+        const r = await api("/api/me/arcade/life/prefs", { game: G, ...(k === "level" ? { level: v } : k === "tr" ? { tr: v === "1" } : { speed: +v }) }).catch(() => ({}));
         if (r.ok) { S = r.state; hud(); } else toast(T.err, true);
       }));
     }
