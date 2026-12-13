@@ -245,3 +245,25 @@
   - **The hook:** an old sheet «Raum 0 – Lernhilfe» behind the café's pinboard, with a first name every evening and only a question mark on Thursday («Wer übernimmt?»). No names are given.
 - **Whisper below 0.8:** 8 lines. Most are food and coffee words that Whisper mishears: «Siebträger», «ausklopfen», «Croissants» heard as «Großhands», «Cappuccino» heard as «Kapurkino».
   - Check by ear: Sofia's long instruction (0.75, «Klar?» heard as «Tja!»), and DU «Also: ein Cappuccino …» (0.60).
+
+## S03E03 «Das Lohn-Rätsel» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s03e03.py`
+- **Build:** 17 beats, 20 pictures, 50 voice lines.
+- **Canon kept:**
+  - the trial shift is paid with the first wage (S03E02);
+  - 13 Taler an hour;
+  - Herr Becker advises at the office;
+  - the circle symbol (S02E01, S02E04).
+- **The payslip is fictional and simplified** (a note says so in the game): 24 h × 13,00 = 312,00 gross; «Rentenbeitrag» −11,23 (a made-up teaching rate, not tax advice); «Nachbarschaftskasse, freiwillig» −2,00; net 298,77, paid on the 3rd. The trial shift's 6 hours are missing.
+- **Authored here and needing review:**
+  - Every German line.
+  - Amira explaining brutto and netto.
+  - The three ways to deal with the missing hours: Sofia directly (seeded 50 %: she pays the 6 hours net in cash, or with the next wage), Herr Becker first, or saying nothing (Lina tells Sofia).
+  - **The hook:** the voluntary fund «older than the café», with the circle from the old photo burnt into its box. Nothing is said about what the fund paid for.
+- **Whisper below 0.8:** 6 lines.
+  - Several are only digits written as words (heard «1.», «30.», «24»).
+  - Check by ear:
+    - «zwei Taler» heard «Zweithalla»;
+    - «mit Zahlen» heard «bezahlen»;
+    - LINA «Erst fragen, dann ärgern.» heard «Er ist fragenden Ärgern» (0.69). This line may need a pause.
