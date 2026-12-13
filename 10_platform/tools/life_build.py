@@ -53,7 +53,9 @@ def check(ep, have):
     used = set()
     for b in ep["beats"]:
         for k in ("img",): used.add(b.get(k))
-        for s in b.get("spots", []): used.add(s.get("insert"))
+        for s in b.get("spots", []):
+            if "img" in s: die(f"{b['id']}/{s['id']}: a spot's picture goes in \"insert\", not \"img\"")   # the player ignores img on a spot
+            used.add(s.get("insert"))
         for o in b.get("opts", []): used.add(o.get("img"))
         fx = [b.get("fx", {})] + [x["fx"] for x in b.get("fx_if", [])] + [o.get("fx", {}) for o in b.get("opts", [])] + [s.get("fx", {}) for s in b.get("spots", [])] + ([b["hot"].get("fx", {})] if b.get("hot") else [])
         for f in fx:

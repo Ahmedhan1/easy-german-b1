@@ -97,7 +97,7 @@ EP = {
             {"id": "pass", "x": 23, "y": 28, "w": 36, "h": 52, "de": "Die Durchreiche", "ar": "الشباك اللي بين المطبخ والصالة", "en": "The serving hatch",
              "lines": [L("SOFIA", "Hier kommen die Teller aus der Küche. Wenn die Glocke klingelt, ist das Essen fertig. Dann sofort bringen!", "هنا الأطباق بتطلع من المطبخ. لما الجرس يرن، يبقى الأكل جاهز. ساعتها تودّيه على طول!", "This is where the plates come out of the kitchen. When the bell rings, the food is ready. Then take it straight away!")],
              "fx": {"clues": ["k_pass"], "learn": [{"de": "die Glocke, -n", "ar": "الجرس", "en": "bell"}, {"de": "Bring das bitte sofort!", "ar": "ودّي ده على طول لو سمحت!", "en": "Please take that straight away!"}]}},
-            {"id": "machine", "x": 70, "y": 48, "w": 28, "h": 35, "de": "Die Kaffeemaschine", "ar": "مكنة القهوة", "en": "The coffee machine", "img": A + "PROP_03",
+            {"id": "machine", "x": 70, "y": 48, "w": 28, "h": 35, "de": "Die Kaffeemaschine", "ar": "مكنة القهوة", "en": "The coffee machine", "insert": A + "PROP_03",
              "lines": [L("SOFIA", "Die Maschine ist mein Baby. Zwei Uhren: links der Druck, rechts die Temperatur. Bitte nichts drehen!", "المكنة دي حبيبتي. فيها ساعتين: الشمال للضغط، واليمين للحرارة. لو سمحت ما تلفّش حاجة!", "The machine is my baby. Two gauges: pressure on the left, temperature on the right. Please don't turn anything!")],
              "fx": {"clues": ["k_machine"], "learn": [{"de": "der Druck", "ar": "الضغط", "en": "pressure"}, {"de": "Bitte nichts drehen!", "ar": "ما تلفّش أي حاجة لو سمحت!", "en": "Please don't turn anything!"}]}},
             {"id": "cups", "x": 52, "y": 76, "w": 24, "h": 16, "de": "Die Tassen", "ar": "الفناجين", "en": "The cups",

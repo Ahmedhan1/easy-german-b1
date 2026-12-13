@@ -122,7 +122,7 @@ EP = {
              "fx": {"clues": ["k_machine"], "learn": [{"de": "Kaffee kochen", "ar": "يعمل قهوة", "en": "to make coffee"}, {"de": "die Kaffeemaschine, -n", "ar": "مكنة القهوة", "en": "coffee machine"}]}},
             {"id": "pastry", "x": 17, "y": 72, "w": 34, "h": 26, "de": "Die Vitrine", "ar": "الفاترينة", "en": "The display case",
              "lines": [L("N", "In der Vitrine: Croissants, Zimtschnecken, ein Apfelkuchen. Jemand muss das morgens alles einräumen.", "في الفاترينة: كرواسون، ولفايف قرفة، وكيكة تفاح. لازم حد يرصهم كلهم الصبح.", "In the display case: croissants, cinnamon rolls, an apple cake. Someone has to put all this out in the morning.")],
-             "img": A + "PROP_04",
+             "insert": A + "PROP_04",
              "fx": {"clues": ["k_pastry"], "learn": [{"de": "die Vitrine, -n", "ar": "الفاترينة", "en": "display case"}, {"de": "einräumen", "ar": "يرص / يرتب", "en": "to put away, to stock"}]}},
             {"id": "menu", "x": 13, "y": 3, "w": 22, "h": 26, "de": "Die Tafel", "ar": "السبورة", "en": "The board",
              "lines": [L("N", "Die Tafel ist leer. Heute Nachmittag schreibt Sofia die Preise neu. Kreide liegt schon bereit.", "السبورة فاضية. النهارده بعد الضهر صوفيا هتكتب الأسعار من جديد. الطباشير جاهز.", "The board is empty. This afternoon Sofia will write the prices again. The chalk is ready.")],

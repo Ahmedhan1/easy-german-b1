@@ -267,3 +267,54 @@
     - «zwei Taler» heard «Zweithalla»;
     - «mit Zahlen» heard «bezahlen»;
     - LINA «Erst fragen, dann ärgern.» heard «Er ist fragenden Ärgern» (0.69). This line may need a pause.
+
+## S03E04 «Zwei Angebote, eine Woche» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s03e04.py`
+- **Build:** 17 beats, 20 pictures, 50 voice lines.
+- **Canon kept:**
+  - Saturdays at the café, 13 Taler;
+  - the course, 9–12;
+  - Herr Becker's office;
+  - the old rota «Raum 0 – Lernhilfe».
+- **Lina:** the pictures show her weighing two sheets, so she has two offers of her own (the library). She chooses the library and helps at the centre when needed.
+- **Authored here and needing review:**
+  - Every German line.
+  - **Offer 1:** Sofia, Thursday 13–17 as well, 13,50 Taler from next month.
+  - **Offer 2:** Herr Becker, homework help at the Gemeinschaftszentrum, Tuesday and Thursday 15–18, 14 Taler, 25 minutes by bike, for children in years 2–4.
+  - The Thursday clash.
+  - Jonas's question «Was ist dir am wichtigsten?».
+  - The three answers: café, centre, or both, with a seeded 50 % hard first week. Each answer has a written reply (Liebe … / Sehr geehrter …).
+  - **The hook:** a faded notice at the centre, «Lernhilfe – früher in Raum 0, jetzt hier. Gegründet von Nachbarn aus Haus Morgen». No names, no year.
+- **Whisper below 0.8:** 5 lines.
+  - Check by ear: N «Café: näher, Sofia ist nett …» heard «Sofia ist **nicht**» (0.69). This flips the meaning; a re-record or a pause may be needed.
+  - «im Café» is heard as «in Kaffee» twice.
+  - «Schaukasten», «Nähkurs».
+
+## S03E05 «Die Schicht, die sich änderte», season 3 finale (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s03e05.py`
+- **Build:** 15 beats, 20 pictures, 43 voice lines.
+- **Next episode:** S04E01 «Das Gruppenprojekt».
+- **Canon kept:**
+  - the course 9–12;
+  - the second applicant (S03E01), who now takes Saturdays;
+  - the missing Thursday on the old rota (S03E02);
+  - the fund older than the café (S03E03);
+  - the project founded by neighbours (S03E04);
+  - Frau Neumann knows Room 0 only from stories (S02E05).
+- **Authored here and needing review:**
+  - Every German line.
+  - The reason for the change: a Thursday-morning delivery.
+  - Amira's tip for a polite «no»: «Das passt mir leider nicht, weil … Könnte ich vielleicht …?».
+  - The three solutions: another time (seeded 50 %: Friday afternoon, or Thursday after the course), a swap with Lina, or accepting and missing the course.
+  - **The hook:** an envelope with no name and a round wooden tag at the café, holding an old card: «Donnerstag, 19 Uhr – Treffen der Lernhilfe, Café am Fluss, hinterer Raum». Sofia: «before this was my café».
+  - Frau Neumann at her cellar door: «nach diesen Treffen hat schon einmal jemand gefragt».
+- **Whisper below 0.8:** 3 lines.
+  - «Lohn-Ordner im Café» heard «Lunat mehr in Kaffee»; check by ear.
+  - «Hör mal zu» heard «Für mei zu».
+  - The card's text (0.69) is heard «Treffende Lernhilfe», «Floß». It needs pauses.
+
+### Fix to S03E01 and S03E02 (same day)
+
+The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were written under the key `img`, which the player ignores. They are now under `insert`. `life_build.py` now refuses a spot with `img`.
