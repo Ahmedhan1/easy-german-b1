@@ -294,5 +294,20 @@
   "regression_test": "perms alone on a fresh copy: 46/0; CI run 49072172378 shard 5 passed",
   "limits": "—",
   "status": "Fixed"
+ },
+ {
+  "id": "CI-09",
+  "page": "12_ops/release/verify_live.sh (--books-only), deploy.yml «Books live check»",
+  "role": "—",
+  "severity": "High",
+  "reproduction": "Check and deploy run 49074227971: after the Books Worker step the check read /band<N>/app.js, kursbuch.js and reader.js from books.dabeideutsch.com.",
+  "expected": "The check after the Worker step reads what that step deployed.",
+  "actual": "books.dabeideutsch.com is the Pages mirror easydeutsch, which serves those files itself and is deployed only in the next step, so the check saw the old files and failed (15 of 21); the deploy rolled back automatically (Worker 444b6a69 live 06:21:47–06:22:13 UTC, then cb621eba again).",
+  "evidence": "run 49074227971 deploy log; Pages domains API (books.dabeideutsch.com → easydeutsch); release version preview 444b6a69: 19/20 with the corrected check (SEC-04 reads HTML through the mirror and the live Worker)",
+  "root_cause": "The check assumed the custom domain is served by the Worker.",
+  "fix": "--books-only reads the book files from the Worker's own address (WORKER_URL, default easygerman-a1.gymio-lic.workers.dev); the full check after the mirror deploy still reads them through books.dabeideutsch.com.",
+  "regression_test": "verify_live.sh --books-only: old live Worker 4/16 (detects the old files); release version preview 19/1",
+  "limits": "Proven on the preview of the release version; confirmed on production only by the next deploy.",
+  "status": "Fixed"
  }
 ]

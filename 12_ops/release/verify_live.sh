@@ -39,12 +39,16 @@ ok "books /api/words refuses a visitor" $(refused "$BOOKS/api/words")
 av() { sed -n "s/.*\"$1\": \"\([0-9a-f]*\)\".*/\1/p" "$ROOT/05_digital/scale/src/assetv.js"; }
 V=$(av patch_app.py)
 ok "DEP-05: the release knows its book-app version" $([ -n "$V" ] && echo 1 || echo 0) "$V"
-for b in 2 11 13 16; do js=$(get "$BOOKS/band$b/app.js?v=$V")
+# books.dabeideutsch.com is the Pages mirror easydeutsch: it serves these files itself and is deployed AFTER the Worker.
+# Right after the Worker step (--books-only) the files are read from the Worker's own address; afterwards via the mirror.
+WORKER_URL="${WORKER_URL:-https://easygerman-a1.gymio-lic.workers.dev}"; FILES="$BOOKS"; [ "$BOOKS_ONLY" = 1 ] && FILES="$WORKER_URL"
+echo "book files read from: $FILES"
+for b in 2 11 13 16; do js=$(get "$FILES/band$b/app.js?v=$V")
   ok "SYNC-01: band $b app.js parks another student's copy (owner tag)" $(grep -q 'S._who' <<<"$js" && echo 1 || echo 0)
   ok "BOOK-03: band $b app.js has the Start-tab fix" $(grep -qF 'before_watch || []' <<<"$js" && echo 1 || echo 0)
   ok "SYNC-02: band $b app.js pushes when the connection returns" $(grep -q 'addEventListener("online"' <<<"$js" && echo 1 || echo 0); done
-js=$(get "$BOOKS/band1/app.js?v=$V"); ok "CNT-01: band 1 app.js grades a numbered order" $(grep -qF 'const nums = $$(".built .chip", item)' <<<"$js" && echo 1 || echo 0)
-for f in kursbuch.js reader.js; do v=$(av "$f"); js=$(get "$BOOKS/_dabei/$f?v=$v")
+js=$(get "$FILES/band1/app.js?v=$V"); ok "CNT-01: band 1 app.js grades a numbered order" $(grep -qF 'const nums = $$(".built .chip", item)' <<<"$js" && echo 1 || echo 0)
+for f in kursbuch.js reader.js; do v=$(av "$f"); js=$(get "$FILES/_dabei/$f?v=$v")
   ok "SYNC-01: $f keeps course-book answers / words per student" $(grep -qF '":who"' <<<"$js" && echo 1 || echo 0); done
 
 if [ "$BOOKS_ONLY" = 0 ]; then
