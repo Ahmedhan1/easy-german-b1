@@ -533,3 +533,67 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «wegwerfen» heard «Wegwürfen»;
   - «einen formellen Brief» heard as one word «Formellenbrief» (two lines).
 - **Test:** `tests/life_s05e02.js`, local 164/0.
+
+## S05E03 «Am Termin-Schalter»
+
+- **Canon (story bible):**
+  - premise: prepare questions and confirm requirements;
+  - focus: question formation, checklists;
+  - hook: "a note reveals an unresolved handover".
+- **Authored here and needing review:**
+  - Every German line.
+  - A 20-minute «Sprechstunde für ehrenamtliche Gruppen» with Herr Becker, room 3, Tuesday 10:15.
+  - Amira's first question:
+    - «Wer darf unterschreiben?» (Amira +1);
+    - «Was kostet das?»;
+    - how to ask politely (keep).
+  - The checklist: Ausweis, Kopie der Vereinbarung, Hausordnung, Helferliste.
+  - W-questions, one question per slip.
+  - Talking to Herr Becker:
+    - a clear start, «Erstens …» (Becker +1, confidence +2);
+    - a long story (stress +2);
+    - «Wie viel Zeit haben wir?» (keep).
+  - The rule: a group without a registered association needs an «Ansprechperson» who signs, plus a helper list. No costs; the key has to be handed over.
+  - Amira's conclusion: the learning circle never had a contact person.
+  - The contact person:
+    - you (confidence +3, stress +3). Seeded 50 %: the ID card is at home, so a new appointment on Thursday, with a journal entry.
+    - Amira (+1);
+    - both (Amira and Becker +1).
+  - **The hook:** a card from Herr Becker's predecessor: «Übergabe Raum 0: Schlüssel und Ordner an den Lernkreis. Übergeben am: –» (empty).
+- **Whisper below 0.8:** none.
+- **Test:** `tests/life_s05e03.js`, local 170/0.
+
+## S05E04 «Eine Kopie, nicht das Original»
+
+- **Canon (story bible):**
+  - premise: organise copies and protect personal information;
+  - focus: document names, sequencing;
+  - hook: "a copy references a missing attachment".
+- **Authored here and needing review:**
+  - Every German line.
+  - Copying at the library (10 cents a page).
+  - Jonas wants to hand over the original:
+    - keep the original, give a copy (Jonas +1);
+    - give the original (Frau Neumann: «Originale gibt man nicht aus der Hand»);
+    - «beglaubigte Kopie» (keep).
+  - The explore spots:
+    - the order: Deckblatt, Trennblätter, Vereinbarung, Hausordnung, Helferliste;
+    - private data on the helper list;
+    - Büroklammer, not tackern;
+    - the player's own form left under the copier lid.
+  - Frau Neumann on «Datenschutz»:
+    - minimal data and «schwärzen» (Neumann +1);
+    - everything (Neumann −1, «Die Eltern haben nicht zugestimmt»);
+    - ask (keep).
+  - Delivery:
+    - in person (energy −3);
+    - a chat photo. Seeded 50 %: forwarded to the house group (stress +5, Neumann −1, journal). Otherwise a warning from Becker.
+    - a PDF by email to one person (Jonas +1).
+  - **The hook:**
+    - Frau Neumann's mother's copy lists «Anlagen: 1. Hausordnung. 2. Mitgliederliste des Lernkreises».
+    - Divider 2 in the archive binder is empty.
+- **Whisper below 0.8:** 3 lines.
+  - «der Kopierer summt» heard «der kopiere Sunt»;
+  - «Deckblatt mit Trennblättern» heard «entdeckt Blatt mit Rindblättern»;
+  - «PDF» heard «will Df».
+- **Test:** `tests/life_s05e04.js`, local 176/0.
