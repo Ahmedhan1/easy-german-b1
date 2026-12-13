@@ -11,5 +11,6 @@
  "ARMIN": {"name": "Armin Keller", "model": "de_DE-thorsten-medium", "speed": 0.9, "pitch": -220},
  "TEL": {"name": "Am Telefon", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": 20, "fx": "radio"},
  "EVAL": {"name": "Eva Falk", "model": "de_DE-kerstin-medium", "speed": 0.97, "pitch": -140, "fx": "room"},
+ "EVAT": {"name": "Eva Falk (am Telefon)", "model": "de_DE-kerstin-medium", "speed": 0.97, "pitch": -140, "fx": "radio"},
  "ADRIAN": {"name": "Adrian Voss", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": -20, "fx": "room"}
 }

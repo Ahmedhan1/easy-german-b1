@@ -47,7 +47,7 @@
   const TG = { ...T };   // German Life texts, kept to switch back
   let G = "germanlife";
   const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
-  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A", DANIEL: "#D9C27A", MIRA: "#5CC8C0", NIKA: "#F0B44A", PA: "#C9D3E6", EVA: "#B9C4E8", EVAL: "#B9C4E8", ELIAS: "#A8C07A", LENA: "#D98C9A", ARMIN: "#E0C9A0", TEL: "#9EC5F0", ADRIAN: "#8FA8C9" };
+  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A", DANIEL: "#D9C27A", MIRA: "#5CC8C0", NIKA: "#F0B44A", PA: "#C9D3E6", EVA: "#B9C4E8", EVAL: "#B9C4E8", EVAT: "#B9C4E8", ELIAS: "#A8C07A", LENA: "#D98C9A", ARMIN: "#E0C9A0", TEL: "#9EC5F0", ADRIAN: "#8FA8C9" };
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

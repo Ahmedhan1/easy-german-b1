@@ -61,6 +61,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c08 | Der Umschlag | A2.1 | post words (choose) · comparative kleiner (type) · weil (choose) · weil + perfect (order) |
 | c09 | Wasser | A2.1 | measurements (choose) · dates vom ersten (type) · dass (choose) · sequence of events (order) |
 | c10 | Die rote Mappe | A2.1 | wenn (choose) · numbers (type) · drawing conclusions (choose) · dass word order (order) |
+| c11 | Der falsche Name | A2.2 | Simple past: heißen → hieß, arbeiten → arbeitete (choose) · Relative clause: der/die/das (type) · Indirect question: ob (choose) · Verb in second position (inversion) (order) |
+| c12 | Zwei Stimmen | A2.2 | Asking politely: Könnten Sie …? (choose) · Konjunktiv II: könnten (type) · deshalb ↔ trotzdem (choose) · Simple past hatte/hatten, verb in second position (order) |
+| c13 | Das Band | A2.2 | als vs. wenn (choose) · Accusative relative clause: den (type) · Sie imperative: Gehen Sie …! (choose) · Simple past: bekommen → bekam (order) |
+| c14 | Armin | A2.2 | Simple past: dürfen → durfte (choose) · Simple past: müssen → musste (type) · trotzdem: contrast (choose) · Modal verb + infinitive at the end (order) |
+| c15 | Der Anruf | A2.2 | ob: yes/no question in a clause (choose) · Polite Konjunktiv II: Ich hätte gern … (type) · Konjunktiv II: würde + infinitive (choose) · Simple past: legen → legte (order) |
 
 ## German QA (machine check, not a human review)
 
