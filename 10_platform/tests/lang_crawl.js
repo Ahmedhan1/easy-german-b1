@@ -53,6 +53,7 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
     if (!(s && s < 400)) rows.push(['link', k, v.from, '', '', s, '', ''].join('\t'));
   }
   await br.close();
-  if (OUT) fs.writeFileSync(OUT, 'lang\tpage\tlanded on\tArabic %\tscript errors\tbroken files\terrors\tfiles\n' + rows.join('\n') + '\n');
+  if (OUT) fs.writeFileSync(fs.existsSync(OUT) && fs.statSync(OUT).isDirectory() ? OUT + '/lang_crawl.tsv' : OUT,   // full_check passes its report folder
+    'lang\tpage\tlanded on\tArabic %\tscript errors\tbroken files\terrors\tfiles\n' + rows.join('\n') + '\n');
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

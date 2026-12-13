@@ -169,7 +169,7 @@ EN = {
    "faq": [("Does the Egyptian-German Centre send people to Germany?", "No. The Centre offers free advice and information and points you to the right bodies, but it does not hire people or issue visas. Visas come from the German Embassy only."),
            ("How do I know a job offer is real?", "The company's name and address exist and you can contact it, the contract is in German and states the salary and duties, and nobody asked you for money. If in doubt, ask the Egyptian-German Centre or look at Make it in Germany."),
            ("What German level do I need?", "It depends on the route: A1 for the Opportunity Card and family reunion, B1 for Ausbildung and most jobs, B2 for nursing. " + EMB)]},
-  "guide/ausbildung-paths-curricula": {"title": "Ausbildung Paths in Germany and Their Curricula: How to Choose a Profession and Read Its Curriculum | dabei Deutsch",
+  "guide/ausbildung-paths-curricula": {"title": "Ausbildung Paths in Germany: How to Choose a Profession and Read Its Curriculum | dabei Deutsch",
    "desc": "The difference between dual and school-based Ausbildung, the most popular professions for Egyptians (nursing, electrical, mechanics, hotels, IT), each profession's official curriculum (Ausbildungsordnung) on BIBB, and where to search for a training place.",
    "h1": "Ausbildung Paths and Curricula – Choose Your Profession Well", "lead": "An Ausbildung is not one thing: there are more than 300 dual professions, each with an official curriculum, duration and salary. Find out exactly what you will learn each year before you apply.",
    "learn_h": "Two types of Ausbildung",
