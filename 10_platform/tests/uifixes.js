@@ -30,6 +30,17 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const t2 = await total(), n2 = await note();
     ok('once every A1 word is in the list, a click says so instead of doing nothing', n2.length > 0 && !/^＋/.test(n2), `${t2} words, note "${n2}"`);
     ok('no JavaScript errors on the words page', errs.length === 0, JSON.stringify(errs));
+    // ---- UI-16: a slow reply after the student left the view (CI run 49072172378: «Cannot set properties of null») ----
+    let release; const held = new Promise((r) => { release = r; });
+    await sp.route('**/api/me/verify-email', async (rt) => { await held; await rt.continue(); });
+    await sp.goto(L + '/app/#home'); const card = await sp.waitForSelector('#veR', { timeout: 15000 }).then(() => true).catch(() => false);
+    ok('home shows «confirm your email» to a student with an unconfirmed email', card);
+    if (card) {
+      const e0 = errs.length; await sp.click('#veR'); await sp.click('#nav button[data-v="words"]', { force: true }); await sp.waitForSelector('#view [data-starter]', { timeout: 15000 }).catch(() => {});
+      release(); await sp.waitForTimeout(2500);
+      ok('«send the link again», then leaving home before the reply: no JavaScript error', errs.length === e0, JSON.stringify(errs.slice(e0)));
+    }
+    await sp.unroute('**/api/me/verify-email');
     // ---- PERF-04 ----
     await a.click('.side button[data-v="students"]'); await a.waitForSelector('#stT');
     const ms = await a.evaluate(async () => {

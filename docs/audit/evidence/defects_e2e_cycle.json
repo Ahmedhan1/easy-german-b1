@@ -264,5 +264,35 @@
   "fix": "Token moved to step env on the Cloudflare steps only; jobs that use it are limited to this repository; per-job permissions (only the gate may write statuses); actions pinned to commit SHAs. deploy.yml now records the live versions, runs verify_live.sh after the Worker and after the website, and rolls back automatically on failure (wrangler rollback + Pages rollback API). New read-only «Cloudflare token check» workflow.",
   "regression_test": "cloudflare-token-check.yml steps run locally 2026-12-12 18:05 UTC: token active; Worker, both Pages projects, D1, both KV namespaces, R2 readable",
   "limits": "Runs in Actions only after ENV-01."
+ },
+ {
+  "id": "UI-16",
+  "page": "/app/ (home, sessions, profile, certificate details)",
+  "role": "student",
+  "severity": "Medium",
+  "reproduction": "Home → «Send the link again» (confirm email), then open another tab before the server answers (CI run 49072172378, clickall part 1, mobile/en).",
+  "expected": "No error; the result is simply not shown once the student has left the view.",
+  "actual": "Uncaught TypeError «Cannot set properties of null (setting 'textContent')»: the handler wrote into #veM after the view was replaced. Same pattern in #sm (sessions), #pm (profile), #cpm (certificate form).",
+  "evidence": "CI run 49072172378 job check (1); uifixes.js on the old app.js: FAIL with the same message",
+  "root_cause": "The message element was looked up after the await without checking it still exists.",
+  "fix": "Look the element up once after the reply and write only if it is still there (4 handlers in app.js).",
+  "regression_test": "uifixes.js UI-16: holds the verify-email reply, leaves home, releases it; fails on the old app.js, passes on the fix",
+  "limits": "Timing-dependent in the click sweep; the new test makes it deterministic for #veM only.",
+  "status": "Fixed"
+ },
+ {
+  "id": "TST-08",
+  "page": "10_platform/tests/perms.js",
+  "role": "—",
+  "severity": "Low",
+  "reproduction": "Run perms alone on a fresh copy (CI shard 5 of 8, run 49070340959).",
+  "expected": "The test creates what it needs.",
+  "actual": "TypeError reading 'id': it relied on a trainer created by earlier tests.",
+  "evidence": "CI run 49070340959 job check (5)",
+  "root_cause": "Order dependency between tests.",
+  "fix": "perms creates its own second trainer.",
+  "regression_test": "perms alone on a fresh copy: 46/0; CI run 49072172378 shard 5 passed",
+  "limits": "—",
+  "status": "Fixed"
  }
 ]
