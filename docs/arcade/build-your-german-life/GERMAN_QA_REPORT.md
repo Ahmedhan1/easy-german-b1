@@ -369,3 +369,35 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
     - An unnamed envelope with an old yellow note: «Die Antwort liegt im Archiv.» This points at the season finale (the archive).
 - **Whisper below 0.8:** 2 lines (the player's «Lina hat «Toll» ironisch verstanden»). «Toll» in guillemets after «Lina hat» is heard «Tor» or swallowed. It may need a pause or quotation intonation.
 - **Test:** `tests/life_s04e02.js`, local 134/0.
+
+## S04E03 «Die Einladung»
+
+- **Canon (story bible):**
+  - focus: invitations, boundaries;
+  - hook: "an attendee recognizes the key-tag symbol";
+  - the project, Room 0, the round tag, two jobs.
+- **Authored here and needing review:**
+  - Every German line.
+  - The invitation card «Erzählabend: Lernen in unserem Viertel – früher und heute», Saturday 18 Uhr, reply by Thursday.
+  - Frau Neumann's personal invitation:
+    - yes (+1);
+    - maybe, «Bescheid sagen»;
+    - ask (keep).
+  - Lina: «Ein Nein ist auch okay. Nur sag es rechtzeitig.»
+  - The café spots: the Saturday shift 14–20 «wegen einer Feier», Sofia's cakes, «Ich habe nichts dagegen».
+  - Amira dislikes big evenings:
+    - push: Amira −1, and she leaves after a few minutes;
+    - respect: Amira +1, and she comes;
+    - ask (keep).
+  - The three answers:
+    - the whole evening with a swap (Neumann +1). Seeded 50 %: nobody can swap and you come late, with a journal entry. Otherwise «Max aus der Küche», a new minor name, swaps.
+    - after the shift, «gegen Viertel nach acht» (confidence +2);
+    - a polite no with the questions sent along (energy +5).
+  - **The hook:** an older gentleman sees the round wooden tag on your key ring: «So ein Schild hatten wir damals – alle, die im Lernraum geholfen haben.» Then he leaves. On the decline route, Lina tells you by phone.
+- **Whisper below 0.8:** 5 lines.
+  - «Gern!» heard «Ken».
+  - «Wenn ich allein reinkomme» heard «Bin dich».
+  - «Was genau ist für dich schwierig» (0.56).
+  - «Samstag» heard «samtstark».
+  - «langen Tisch» heard «Langtisch».
+- **Test:** `tests/life_s04e03.js`, local 143/0.
