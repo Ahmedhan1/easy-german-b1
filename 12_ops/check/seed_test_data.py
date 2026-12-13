@@ -70,6 +70,8 @@ def _keys(prefix):
             try: j = r.json()
             except ValueError: j = {}
             if r.status_code == 200 and j.get("success") and j.get("result") is not None: break
+            if 10048 in [e.get("code") for e in (j.get("errors") or [])]:   # KV list quota used up: retrying only spends more
+                sys.exit(f"KV key list failed for {prefix!r}: HTTP {r.status_code}, errors [10048] (Cloudflare KV list limit reached; it resets at 00:00 UTC)")
             time.sleep(2 ** i)
         else:   # status and Cloudflare error codes only; never the token
             sys.exit(f"KV key list failed for {prefix!r}: HTTP {r.status_code}, errors {[e.get('code') for e in (j.get('errors') or [])]}")

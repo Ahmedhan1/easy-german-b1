@@ -318,3 +318,25 @@
 ### Fix to S03E01 and S03E02 (same day)
 
 The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were written under the key `img`, which the player ignores. They are now under `insert`. `life_build.py` now refuses a spot with `img`.
+
+## S04E01 «Das Gruppenprojekt» (season 4 «Dazugehören lernen» opener)
+
+- **Canon (story bible S4):** the course group project; Amira, Lina, Jonas; Frau Neumann; Room 0. The bible's S4 hook asks for the project to lead back to Room 0.
+- **Authored here and needing review:**
+  - Every German line.
+  - The project: «Ein Lernort in unserem Viertel», in pairs, presented in three weeks.
+  - The three topics:
+    - the homework help at the centre (Amira +1);
+    - the café (Amira +1);
+    - the library (no change).
+  - Booking the group room with Herr Becker (+1).
+  - Jonas's role: the interviews (+1), the text, or «Was fehlt denn noch?».
+  - The three plans:
+    - share the tasks with a deadline (Amira and Lina +1; seeded 50 %: Jonas forgets the interview appointment, Jonas −1, journal);
+    - do everything alone (stress +8, energy −6, Amira −1);
+    - let Amira lead (Amira +2, stress −3).
+  - **The hook:** Frau Neumann recognises Room 0 in Amira's floor plan: «Er war der erste Lernort hier». An envelope at the door holds an old key with a round tag.
+- **Whisper below 0.8:** 2 lines.
+  - «Lesesaal» heard «Lisesal»; «Nachmittagssonne» heard as one sound blur.
+  - «Whiteboard … drei Klebezettel» heard «Meidbott … Handbereiklebe zetteln». The English loanword «Whiteboard» in a German voice needs a listen.
+- **Test:** `tests/life_s04e01.js`, local 128/0 (three full lives S01E01→S04E01).
