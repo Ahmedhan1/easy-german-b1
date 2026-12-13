@@ -35,12 +35,12 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
     #welc .wo{display:block;text-align:start;border:2px solid #E5E7EB;border-radius:14px;padding:12px;background:#fff;cursor:pointer;font:inherit;min-height:44px}
     #welc .wo[aria-pressed="true"]{border-color:var(--gold,#F5B700);background:#FFFBEA}#welc .wo b{display:block;font-size:16px}#welc .wo small{color:#6B7280}
     #welc .wf{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px}#welc .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5E7EB;margin:0 3px}#welc .dots i.on{background:var(--gold,#F5B700)}
-    .wspot{position:relative;z-index:2001;box-shadow:0 0 0 4px #F5B700,0 0 0 9999px rgba(11,18,34,.55)!important;border-radius:10px}
+    #wspot{position:fixed;z-index:2001;border-radius:10px;box-shadow:0 0 0 4px #F5B700,0 0 0 9999px rgba(11,18,34,.55);pointer-events:none;transition:all .15s}
     #wtip{position:fixed;z-index:2002;background:#fff;border-radius:14px;padding:14px;max-width:320px;box-shadow:0 14px 40px rgba(0,0,0,.35)}`;
   let box = null;
   // Esc closes the welcome and the tour, like "Skip" (a dialog must never trap the keyboard user)
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (box || document.getElementById("wtip"))) close(); });
-  const close = (to) => { try { localStorage.setItem(KEY, "1"); if (st.goal) localStorage.setItem(GKEY, st.goal); } catch {} document.querySelectorAll(".wspot").forEach((e) => e.classList.remove("wspot")); const t = document.getElementById("wtip"); if (t) t.remove(); if (box) box.remove(); box = null; if (done) done(st); if (to) go(to); };
+  const close = (to) => { try { localStorage.setItem(KEY, "1"); if (st.goal) localStorage.setItem(GKEY, st.goal); } catch {} document.querySelectorAll(".wspot").forEach((e) => e.classList.remove("wspot")); const spt = document.getElementById("wspot"); if (spt) spt.remove(); const t = document.getElementById("wtip"); if (t) t.remove(); if (box) box.remove(); box = null; if (done) done(st); if (to) go(to); };
   const frame = (n, html, foot) => { if (!box) { box = document.createElement("div"); box.id = "welc"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.innerHTML = `<style>${css}</style><div class="wbox"></div>`; document.body.appendChild(box); }
     box.querySelector(".wbox").innerHTML = `<div class="small muted" style="display:flex;justify-content:space-between"><span class="dots">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")} ${T.step(n, 3)}</span><button type="button" class="btn soft sm" data-wskip>${T.skip}</button></div>${html}<div class="wf">${foot}</div>`;
     box.querySelector("[data-wskip]").onclick = () => close(); };
@@ -65,6 +65,8 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
     if (box) { box.remove(); box = null; } document.querySelectorAll(".wspot").forEach((e) => e.classList.remove("wspot")); let tip = document.getElementById("wtip");
     if (i >= stops.length) { const to = FIRST[st.goal]; return close(st.lv === "beg" ? "learn" : to && has(to) ? to : "learn"); }
     const [v, n, x] = stops[i], el = document.querySelector(`#nav button[data-v="${v}"]`); el.scrollIntoView({ block: "nearest", inline: "center" }); el.classList.add("wspot");
+    let sp = document.getElementById("wspot"); if (!sp) { sp = document.createElement("div"); sp.id = "wspot"; document.body.appendChild(sp); }   // own element: the tab bar would clip a shadow on the tab
+    { const q = el.getBoundingClientRect(); Object.assign(sp.style, { left: q.left - 2 + "px", top: q.top - 2 + "px", width: q.width + 4 + "px", height: q.height + 4 + "px" }); }
     if (!tip) { tip = document.createElement("div"); tip.id = "wtip"; tip.setAttribute("role", "dialog"); document.body.appendChild(tip); }
     tip.innerHTML = `<style>${css}</style><div class="small muted">${T.tourT} · ${T.step(i + 1, stops.length)}</div><h3 style="margin:6px 0">${esc(n)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div style="display:flex;gap:8px;justify-content:space-between">${i ? `<button type="button" class="btn soft sm" data-tb>← ${T.back}</button>` : `<button type="button" class="btn soft sm" data-ts>${T.skip}</button>`}<button type="button" class="btn gold sm" data-tn>${i === stops.length - 1 ? T.finish : T.next} →</button></div>`;
     const r = el.getBoundingClientRect(), W = Math.min(320, innerWidth - 24), below = r.bottom + 12 + 170 < innerHeight;
