@@ -54,19 +54,27 @@ def keys(prefix):
 
 
 def _get(k):
-    for _ in range(5):
+    for i in range(5):
         r = S.get(BASE + "/values/" + urllib.parse.quote(k, safe=""), timeout=60)
         if r.status_code == 200: return r.content
         if r.status_code == 404: return None
+        time.sleep(2 ** i)
     r.raise_for_status()
 
 
 def _keys(prefix):
     out, cur = [], None
     while True:
-        j = S.get(BASE + "/keys", params={"prefix": prefix, "limit": 1000, **({"cursor": cur} if cur else {})}, timeout=60).json()
+        for i in range(6):   # the list call can fail for a moment (rate limit, API error): retry with back-off
+            r = S.get(BASE + "/keys", params={"prefix": prefix, "limit": 1000, **({"cursor": cur} if cur else {})}, timeout=60)
+            try: j = r.json()
+            except ValueError: j = {}
+            if r.status_code == 200 and j.get("success") and j.get("result") is not None: break
+            time.sleep(2 ** i)
+        else:   # status and Cloudflare error codes only; never the token
+            sys.exit(f"KV key list failed for {prefix!r}: HTTP {r.status_code}, errors {[e.get('code') for e in (j.get('errors') or [])]}")
         out += [k["name"] for k in j["result"]]
-        cur = j["result_info"].get("cursor")
+        cur = (j.get("result_info") or {}).get("cursor")
         if not cur: return out
 
 
