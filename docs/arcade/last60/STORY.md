@@ -93,6 +93,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c28 | Das Treffen | B2.1 | Past Konjunktiv II: hätte … sollen (choose) · da-word: sich erinnern daran, dass … (type) · je … desto (choose) · trotz + genitive (order) |
 | c29 | Der Vertrag | B2.1 | Verb-noun phrase: ein Angebot unterbreiten (choose) · in Kraft treten (type) · sofern = on condition that (choose) · Refusing formally (order) |
 | c30 | Die drei Ordner | B2.1 | Relative clause with preposition: der Ordner, in dem … (choose) · sein + zu + infinitive (type) · indem: How? (choose) · aufgrund + genitive (order) |
+| c31 | Vier Minuten | B2.2 | Supposition: dürfte = probably (choose) · Future perfect: wird … berechnet haben (type) · sodass = result (choose) · nicht … sondern (order) |
+| c32 | Der Stecker | B2.2 | es sei denn (choose) · übereinstimmen (separable) (type) · als ob + Konjunktiv II (choose) · weder … noch (order) |
+| c33 | Die Vorführung | B2.2 | es handelt sich um (choose) · Present participle: die fehlenden Minuten (type) · zumal (choose) · infolge + genitive (order) |
+| c34 | Elias | B2.2 | sich lassen + infinitive (choose) · brauchen nur / nicht … zu (type) · Konjunktiv II without «wenn» (choose) · hiermit (formal declaration) (order) |
+| c35 | Gleis eins | B2.2 | Perfect passive: ist … worden (choose) · Genitive with possessive (type) · nicht nur … sondern auch (choose) · Verbs with dative: gehören (order) |
 
 ## German QA (machine check, not a human review)
 
@@ -106,6 +111,36 @@ often misheard by the recogniser, not by people.
 | c03 | 1: «Schlüssel siebzehn …» (0.67) |
 | c04 | 3: «Was steht da?», «Von wann ist der Zettel?» (sample voice), «Eva Falk. E. F. …» |
 | c05 | 1: «Langsam. Wir haben Zeit.» (0.75) |
+| c06 | 2: «Schau, hier. Dieser Plan ist von neunzeh …» (0.77), «Elias Kern. Der Mann vom Foto. Neben mei …» (0.78) |
+| c07 | 2: «Raum Null. Ein altes Studio. Die Wände s …» (0.73), «Wer hatte einen Schlüssel?» (0.75) |
+| c08 | 2: «Auf dem alten Plan ist der Raum bei der  …» (0.78), «Zehn mal sieben Zentimeter. Genau so gro …» (0.60) |
+| c09 | 7: «Das Wasser stand bis hier. Ein Meter zwa …» (0.78), «Rechnung für drei Wasserpumpen. Notdiens …» (0.67), «Was ist ein Notdienst?» (0.75), «Mach es einfach. Was war zuerst? Was kam …» (0.67), «Eine müde Stimme am Telefon: «Bauamt, No …» (0.75), «Die Schritte kommen. Ein Mann mit Kapuze …» (0.75), «Die rote Mappe. Darin ist der echte Beri …» (0.73) |
+| c10 | 5: «Lena bricht die Siegel. In der Mappe: Fo …» (0.77), «Natürlich. Blau: Technik. Rot: Sicherhei …» (0.60), «Mira klappt die Mappe zu. Ihr Gesicht sa …» (0.67), «Zeigen Sie mal. … A. V. Ja. Das ist das  …» (0.73), «A. V. Adrian Voss. Er leitet den Bahnhof …» (0.70) |
+| c11 | 3: «Der Dienstplan von der Nacht mit Zug sie …» (0.69), «Entschuldigung, vom zweiten auf den drit …» (0.67), «Die Originale sind in Miras Tasche. Jona …» (0.78) |
+| c12 | 0 |
+| c13 | 1: «Am Anfang vom Band: weißes Vorlaufband.  …» (0.77) |
+| c14 | 2: «Ein altes, gefaltetes Blatt. Kein Text.  …» (0.79), «Wer hat angerufen?» (0.67) |
+| c15 | 3: «Zuhören. Nicht streiten. Und mir danach  …» (0.67), «Nah genug. Pass auf dich auf. Und trau k …» (0.70), «Sie hat angerufen? Wirklich sie? … Komm  …» (0.69) |
+| c16 | 1: «Ein Ausdruck aus dem Drucker. Niemand ha …» (0.65) |
+| c17 | 1: «Mein Ersatzausweis. Gültig bis sechs Uhr …» (0.62) |
+| c18 | 3: «Der Alarmausdruck vom zweiten März. Eine …» (0.78), «Ein Formular: «Wartungsauftrag Ansagesys …» (0.77), «Was heißt «quittieren»?» (0.67) |
+| c19 | 1: «Mira bricht das erste Siegel. Papiere, e …» (0.77) |
+| c20 | 2: «Ein runder Schlitz mit einer Kerbe. Dane …» (0.67), «Was heißt «stillgelegt»?» (0.67) |
+| c21 | 2: «Was ist ein Lager?» (0.50), «In der Tasche: eine Quittung von einem K …» (0.75) |
+| c22 | 1: «In der Schublade darunter: eine flache B …» (0.71) |
+| c23 | 2: «Was ist eine Banddose?» (0.75), «Dasselbe helle, glatte Papier. Dieselbe  …» (0.73) |
+| c24 | 3: «Kopfhörer auf. Mein Herz ist lauter als  …» (0.78), «Weiter. Lass es laufen.» (0.50), «Dann ein Klicken. Stille. Das Band ist z …» (0.78) |
+| c25 | 2: «Was will er hier?» (0.25), «Was heißt «i. A.»?» (0.50) |
+| c26 | 2: «Der Saal füllt sich noch nicht. Ein Pult …» (0.75), «Pause. Im Nebenraum zeigt ein großer Bil …» (0.76) |
+| c27 | 2: «Was heißt «Zugriff»?» (0.67), ««Dritter März. Bereitschaft Betriebsleit …» (0.60) |
+| c28 | 1: «Was ist ein «Gedächtnisprotokoll»?» (0.75) |
+| c29 | 3: «Ein Besprechungsraum der Bahngesellschaf …» (0.75), «Adrian öffnet die Mappe und dreht sie zu …» (0.67), «Was heißt «Verschwiegenheit»?» (0.67) |
+| c30 | 1: «Ein kleiner Raum im Rathaus. Jonas, Nika …» (0.78) |
+| c31 | 0 |
+| c32 | 1: «Auf dem zweiten Tisch: eine flache Dose  …» (0.71) |
+| c33 | 1: «Auf der Leinwand erscheint eine Handschr …» (0.79) |
+| c34 | 1: «Warum hast du geschwiegen?» (0.75) |
+| c35 | 3: «Auf dem Glas ein Fingerabdruck, genau ne …» (0.75), «Ja, Mama. Ich komme. Der nächste Zug fäh …» (0.78), «Ende.» (0.00) |
 
 ## Tests
 
