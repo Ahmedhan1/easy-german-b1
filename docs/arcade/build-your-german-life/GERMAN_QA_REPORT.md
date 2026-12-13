@@ -340,3 +340,32 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «Lesesaal» heard «Lisesal»; «Nachmittagssonne» heard as one sound blur.
   - «Whiteboard … drei Klebezettel» heard «Meidbott … Handbereiklebe zetteln». The English loanword «Whiteboard» in a German voice needs a listen.
 - **Test:** `tests/life_s04e01.js`, local 128/0 (three full lives S01E01→S04E01).
+
+## S04E02 «Eine Nachricht, falsch verstanden»
+
+- **Canon (story bible):**
+  - focus: tone, clarification, apology;
+  - hook: "an old thread has a missing reply";
+  - the course project from S04E01, Room 0, the round key-tag motif.
+- **Authored here and needing review:**
+  - Every German line.
+  - Jonas's message «Toll. Deine Kontakte sagen schon wieder ab.», read by Lina as irony. Lina leaves the group.
+  - Talking to Lina:
+    - ask (keep);
+    - listen (Lina +1);
+    - defend Jonas (Lina −1).
+  - The kitchen table spots: «Im Chat fehlt die Stimme», three model sentences, the two cups, rain at the stop.
+  - Talking to Jonas:
+    - clarify (Jonas +1);
+    - blame (Jonas −1, stress);
+    - ask (keep).
+  - Sofia's tips: a greeting, «leider/schade», call instead of writing.
+  - The three repairs:
+    - meet in person (Lina and Jonas +1; seeded 50 %: Lina has no time, and Herr Becker moderates on Tuesday with a turn-taking rule);
+    - a voice message (Jonas +1);
+    - wait (stress +5, Amira −1, three days lost).
+  - **The hook:**
+    - Frau Neumann's folder of old notes from the hallway board: «Wer hat den Schlüssel für Raum null?» – «Ich frage nach. Antwort folgt.» The next note is missing.
+    - An unnamed envelope with an old yellow note: «Die Antwort liegt im Archiv.» This points at the season finale (the archive).
+- **Whisper below 0.8:** 2 lines (the player's «Lina hat «Toll» ironisch verstanden»). «Toll» in guillemets after «Lina hat» is heard «Tor» or swallowed. It may need a pause or quotation intonation.
+- **Test:** `tests/life_s04e02.js`, local 134/0.
