@@ -21,7 +21,7 @@ import lod_build as V   # noqa: E402  (voice_file, qa_check, speak)
 
 SRC, OUT = os.path.join(ROOT, "content", "arcade", "germanlife"), os.path.join(ROOT, "arcade_media", "germanlife")
 V.CAST = json.load(open(os.path.join(SRC, "cast.json"), encoding="utf-8"))
-V.SAY = V.SAY + [(r"\bWG\b", "Weh-Geh"), (r"\bCafé\b", "Kaffee"), (r"\bokay\b", "okeh"), (r"\bErdgeschoss", "Ehrdgeschoss"), (r"\bBrezel", "Brehzel")]
+V.SAY = V.SAY + [(r"\bWG\b", "Weh-Geh"), (r"\bCafé\b", "Kaffee"), (r"\bokay\b", "okeh"), (r"\bErdgeschoss", "Ehrdgeschoss"), (r"\bBrezel", "Brehzel"), (r"\bM-0\b", "Emm Null")]
 FX_KEYS = {"money", "energy", "stress", "confidence", "time", "rel", "flags", "clues", "inv", "deadline", "housing", "employment", "journal", "learn", "check", "price"}
 # where the eye goes when a 16:9 picture is cropped for a phone (x %, y %)
 FOCAL = {"ACT_01": (48, 40), "ACT_02": (40, 35), "ACT_03": (42, 40), "CHAR_01": (32, 35), "CHAR_02": (28, 35), "CHAR_03": (38, 35), "CHAR_04": (32, 40),

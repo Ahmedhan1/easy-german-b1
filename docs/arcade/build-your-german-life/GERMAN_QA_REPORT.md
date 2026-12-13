@@ -90,3 +90,19 @@
   - The 1962 plan.
 - **Whisper below 0.8:** 1 line. «Ich glaube, es heißt: leer machen.» was heard as «Leermachen». That is only a spelling join, so the audio is fine.
 - **Please check:** the dates are said as «am Freitag, dem vierzehnten» and «bis Donnerstag, den dreizehnten». Is that the right register for A1.2–A2.1?
+
+## S01E05 «Haus Morgen», season 1 finale (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s01e05.py`
+- **Build:** 19 beats, 20 pictures, 60 voice lines.
+- **Authored here and needing review:**
+  - Every German line.
+  - The house meeting at six.
+  - The three rotas.
+  - The leather tag «M-0» in the kitchen drawer.
+  - Frau Neumann never having had a key for the old cellar door.
+- **Pronunciation:** «M-0» is now spoken «Emm Null» through `SAY` in `tools/life_build.py`. Episodes built earlier keep their recordings until they are rebuilt.
+- **Whisper below 0.8:** 3 lines.
+  - 0.70 N «… ein Teller von gestern. Niemand hat gespült.»: heard «Telefon», «gespielt».
+  - 0.75 DU «… dein nächstes Konzert?»: heard «der nächste».
+  - 0.79 N «… Eingeritzt: M-0 …»: heard «N0».
