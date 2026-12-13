@@ -1,6 +1,6 @@
 """Build ./dist (public static assets) from the live BOOKS KV namespace. Read-only on KV.
 Needs env CLOUDFLARE_API_TOKEN (Workers KV read). Never copies index.html or book-data.js."""
-import os, json, sys, urllib.parse
+import os, json, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 A = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "4679bb21f13d7a85e83c68ea96972c34")
 NS = "300c649da8424f6e86522549cb0b89f4"
@@ -21,9 +21,10 @@ def get(k):
     if KV_DIR:
         if k not in LOCAL: raise SystemExit("missing in backup: " + k)
         return open(LOCAL[k], "rb").read()
-    for _ in range(5):
+    for i in range(5):
         r = S.get(BASE + "/values/" + urllib.parse.quote(k, safe=""))
         if r.status_code == 200: return r.content
+        time.sleep(2 ** i)   # rate limit or a passing API error: back off and try again
     r.raise_for_status()
 
 def keys(prefix):
@@ -31,8 +32,16 @@ def keys(prefix):
     out, cur = [], None
     while True:
         p = {"prefix": prefix, "limit": 1000, **({"cursor": cur} if cur else {})}
-        j = S.get(BASE + "/keys", params=p).json(); out += [k["name"] for k in j["result"]]
-        cur = j["result_info"].get("cursor")
+        for i in range(6):   # the list call can fail for a moment (rate limit, API error): retry with back-off
+            r = S.get(BASE + "/keys", params=p)
+            try: j = r.json()
+            except ValueError: j = {}
+            if r.status_code == 200 and j.get("success") and j.get("result") is not None: break
+            time.sleep(2 ** i)
+        else:   # status and Cloudflare error codes only; never the token
+            raise SystemExit(f"KV key list failed for {prefix!r}: HTTP {r.status_code}, errors {[e.get('code') for e in (j.get('errors') or [])]}")
+        out += [k["name"] for k in j["result"]]
+        cur = (j.get("result_info") or {}).get("cursor")
         if not cur: return out
 
 def write(path, data):
