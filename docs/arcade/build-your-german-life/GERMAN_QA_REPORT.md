@@ -185,3 +185,23 @@
   - 0.69 JONAS «In der kleinen Bar am Fluss …»: heard «Bahnfluss».
   - 0.67 SOFIA «Braun, Schuhkarton, weißer Aufkleber … hier! …»: heard as one run-on word. The list may need longer pauses.
   - 0.78 N «… ein runder Anhänger»: heard «Runderanhänger».
+
+## S02E05 «Sonntag am Fluss», season 2 finale (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s02e05.py`
+- **Build:** 20 beats, 20 pictures, 58 voice lines.
+- **Next episode:** S03E01 «Aushilfe gesucht» (season 3 «Work, Money, and Choices»).
+- **Authored here and needing review:**
+  - Every German line.
+  - Lina's neighbourhood picnic on the river meadow, with the bandstand, the old stone bridge and Sofia's café terrace.
+  - The three ways of inviting Frau Neumann: in person, Lina's message (whether she reads it is a seeded 50 % event), or not at all.
+  - Frau Neumann's line «Das weiß ich nur aus Erzählungen.» She does not claim first-hand knowledge of Room 0. This keeps the S7 reveal open.
+  - Sofia saying she will need help soon, as a seed for S03E01.
+  - The envelope photo: Room 0 as a bright community room with tables and a pinboard, before it was closed. This is the bible's canon («the old community learning room»); the sender stays unknown.
+- **Whisper below 0.8:** 6 lines.
+  - 0.57 N «… liegen Decken, Körbe, Kinder rennen herum …»: heard «liegendecken», «Kinderrennerung». The list needs pauses.
+  - 0.73 JONAS «Smalltalk ist wie Musik: erst zuhören, dann mitspielen.»: heard «die Musik, erste Hören».
+  - 0.75 SOFIA «… du darfst mich duzen.»: heard «dutzend». This needs a check by ear.
+  - 0.67 DU «Das klingt gut. Sie arbeiten ja sonst so viel.»: heard «Das Kinkot».
+  - 0.60 DU «Und morgen? Viel los im Café?»: heard «Und morgen viel los sind Kaffe». The question intonation is weak.
+  - 0.75 LINA «… Schade. …»: heard «Verde».
