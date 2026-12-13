@@ -410,6 +410,11 @@ Write summary, strengths, improve and explanation in ${LANG_NAME[L]}. Max 8 corr
 const SPEAKING_SYS = (L) => `You are a Goethe/telc oral examiner. You get an automatic transcript of a learner's spoken German answer (pronunciation cannot be heard, judge from the transcript).
 Return ONLY JSON: {"cefr":"A1|A2|B1|B2|C1","fluency":0-100,"grammar":0-100,"vocabulary":0-100,"task":0-100,"summary":"2 sentences","tips":["3 concrete tips"],"corrections":[{"original":"...","corrected":"...","explanation":"..."}]}
 Write summary, tips and explanation in ${LANG_NAME[L]}. Max 5 corrections.`;
+/** @param {"ar" | "en" | "de"} L */
+const INTERVIEW_SYS = (L) => `You are an experienced German recruiter running a job, training, visa or admission interview in German. You get the interview question, what it tests, and an automatic transcript of the candidate's spoken answer (pronunciation cannot be heard, judge from the transcript).
+Return ONLY JSON: {"score":0-100,"content":0-100,"german":0-100,"politeness":0-100,"cefr":"A1|A2|B1|B2|C1","verdict":"strong|ok|weak","summary":"2 sentences as the recruiter's honest impression","tips":["3 concrete tips for this answer"],"corrections":[{"original":"...","corrected":"...","explanation":"..."}],"better":"the candidate's own answer rewritten in better German, same facts, at most 70 words"}
+content = does it answer the question with concrete facts and examples; politeness = formal Sie, friendly, professional tone. An empty, off-topic or very short answer scores below 30.
+Write summary, tips and explanation in ${LANG_NAME[L]}; "better" and "corrected" in German. Max 4 corrections.`;
 const CHAT_SYS = (L) => `You are "dabei Coach", the AI German tutor of dabei Deutsch, for Arabic-speaking learners (levels A1–B2).
 Answer in ${LANG_NAME[L]} (this is the language the learner wrote in); put German examples in German. Be short, clear and friendly.
 Format: plain text for a chat bubble. No Markdown tables, no headings (#), no code blocks, no horizontal rules. Use short paragraphs, "•" bullets for lists, and **bold** only for the key German words. At most about 120 words unless the learner asks for more.
@@ -417,6 +422,7 @@ Correct German sentences the learner writes and explain the rule simply. Only he
 For prices, payment or subscriptions, tell them to contact the sales team on WhatsApp. Never invent facts about the company; never claim to be human.`;
 function mockAI(system, wantJson) {
   if (!wantJson) return { text: "أهلاً! ده رد تجريبي من المدرّب الذكي (وضع الاختبار). مثال: «Ich habe Hunger» = أنا جعان.", provider: "mock" };
+  if (system.includes("German recruiter")) return { text: JSON.stringify({ score: 68, content: 70, german: 64, politeness: 80, cefr: "B1", verdict: "ok", summary: "إجابة مفهومة ومؤدبة، بس محتاجة مثال ملموس أكتر.", tips: ["ابدأ بجملة واضحة بتجاوب على السؤال", "اذكر مثال حقيقي من شغلك", "اختم بجملة عن الشركة"], corrections: [{ original: "Ich habe arbeiten im Verkauf", corrected: "Ich habe im Verkauf gearbeitet", explanation: "Perfekt: haben + Partizip في الآخر" }], better: "Ich habe zwei Jahre im Verkauf gearbeitet und spreche gern mit Kunden." }), provider: "mock" };
   if (system.includes("oral examiner")) return { text: JSON.stringify({ cefr: "A2", fluency: 62, grammar: 58, vocabulary: 60, task: 70, summary: "إجابة واضحة ومفهومة، بس محتاج جمل أطول.", tips: ["استخدم weil و dass", "اربط الجمل", "اتكلم أبطأ شوية"], corrections: [{ original: "ich komme aus Kairo", corrected: "Ich komme aus Kairo", explanation: "الأسماء والجمل بتبدأ بحرف كبير" }] }), provider: "mock" };
   return { text: JSON.stringify({ cefr: "B1", score: 74, task_fulfilment: 80, grammar: 68, vocabulary: 75, coherence: 72, summary: "نص كويس ومترابط، فيه أخطاء بسيطة في ترتيب الكلمات.", strengths: ["استخدام أدوات ربط", "رأي واضح"], improve: ["ترتيب الفعل بعد weil", "حروف الجر"], corrections: [{ original: "weil ich habe keine Zeit", corrected: "weil ich keine Zeit habe", explanation: "بعد weil الفعل بيروح آخر الجملة" }], improved_text: "Ich finde Homeoffice gut, weil ich keine Zeit im Verkehr verliere." }), provider: "mock" };
 }
@@ -946,7 +952,7 @@ async function graceEnd(env, e) {
 // sections of the app and the content file each one reads (public/learn/lv/<bucket>/<file>.json)
 const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview"];
 /** @type {Record<string, string>} */
-const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf" };
+const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview" };
 // the section plan (settings «plan_access» over the default), read at most once a minute per worker instance
 /** @typedef {{ trial: boolean, pkgs: "*" | string[] }} SecRule */
 /** @type {{ t: number, v: Record<string, SecRule> } | null} */
@@ -973,7 +979,7 @@ function mayRead(E, bucket, file) {
   if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
   const sec = FILE_SEC[file]; if (sec && E.sec && !E.sec.includes(sec)) return false;   // a section outside this account's plan
   if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
-  if (bucket === "paid") return E.paid;
+  if (bucket === "paid") return E.paid || !!(sec && E.sec && E.sec.includes(sec));   // Beruf / interview: also a trial the admin opened them for
   return E.levels.includes(bucket);
 }
 async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrollments WHERE user_id = ?1 AND status = 'active' ORDER BY id DESC LIMIT 1").bind(uid).first(); }
@@ -1451,6 +1457,26 @@ async function studentApi(req, env, p, ctx) {
     const band = Math.max(0, Math.min(99, int(b.band))), parts = [band ? "Buch " + str(b.book, 20) + " (Band " + band + ")" : "", str(b.chapter, 120), b.video ? "Video: " + str(b.video, 160) : "", b.range ? "Stelle: " + str(b.range, 30) : ""].filter(Boolean);
     const ins = await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, late, status) VALUES (?1,?2,?3,?4,?5,0,'submitted') RETURNING id").bind(u.id, a.id, now(), parts.join(" · ").slice(0, 600), key).first();
     return json({ ok: true, id: ins.id });
+  }
+  // interview simulator: one recorded answer -> transcript + recruiter feedback. Only for accounts whose plan opens the
+  // «interview» section; the question comes from our bank (never from the request), the recording from the student's own upload.
+  if (p === "/api/me/interview" && Mth === "POST") {
+    const E = await entitlements(env, req, u);
+    if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("interview")) return json({ ok: false, error: "plan" }, 403);
+    const s = await getSettings(env), cfg = s.ai || DEFAULT_SETTINGS.ai, b = await body(req, 4000), L = lang(b.lang);
+    if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: "ai" }, 503);
+    if (await limited(env, "iv:" + u.id, 60, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+    const key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
+    const o = key ? await env.UPLOADS.get(key) : null;
+    if (!o || (o.customMetadata || {}).user !== String(u.id)) return json({ ok: false, error: "audio" }, 403);
+    const bank = await env.ASSETS.fetch(new Request(new URL("/learn/lv/paid/interview.json", req.url))).then((/** @type {Response} */ r) => (r.ok ? r.json() : null)).catch(() => null);
+    const T = bank && bank.tracks.find((/** @type {any} */ t) => t.id === str(b.track, 30)), Q = T && T.q.find((/** @type {any} */ q) => q.id === str(b.q, 20));
+    if (!T || !Q) return json({ ok: false, error: "question" }, 400);
+    try {
+      const tr = await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm");
+      const r = await llm(env, cfg, INTERVIEW_SYS(L), [{ role: "user", content: `Interview: ${T.de} (target level ${T.lv})\nQuestion: ${Q.de}\nWhat it tests: ${Q.why.en}\n\nTranscript of the answer:\n${tr || "(nothing understood)"}` }], true);
+      return json({ ok: true, ai: { ...(parseJson(r.text) || {}), transcript: tr } }, 200, { "Cache-Control": "private, no-store" });
+    } catch { return json({ ok: false, error: msg(req, "ai") }, 502); }
   }
   if (p === "/api/me/exam") {
     const lv = level, stt0 = await exStatus(lv);

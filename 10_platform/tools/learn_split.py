@@ -6,6 +6,7 @@ public/learn/<name>.json + public/app/videos.json  ->  public/learn/lv/<bucket>/
   trial/   the A1.1 sample listed in content/learn/trial.json                       – free trial (and everyone paid)
   teaser/  titles only of the A1 items the trial does not open (shown blurred with a lock) – anyone signed in
   paid/    beruf.json (job German), a feature of every paid package                 – any paid enrolment
+           interview.json (interview simulator)                                    – the packages that open «interview»
 The worker (_worker.js, gate at the end) checks the bucket against the student's entitlements; the app merges the files
 it may read (learn.js, data()). Run after tools/learn_build.py or any change of the content:  python3 tools/learn_split.py
 """
@@ -69,6 +70,11 @@ def main():
         if b != "common": write(b, "videos", obj)
     write("common", "videos", {"v": v.get("v")})
     write("paid", "beruf", json.load(open(os.path.join(PUB, "learn", "beruf.json"), encoding="utf-8")))
+    IV = os.path.join(ROOT, "content", "learn", "interview.json")
+    if os.path.exists(IV):   # subscriber content: kept out of the repository while it is public (then the simulator says «not available»)
+        iv = json.load(open(IV, encoding="utf-8")); iv.pop("_", None)
+        write("paid", "interview", iv)
+    else: print("learn_split: content/learn/interview.json missing - interview simulator bank not built")   # the interview simulator (section «interview»: the packages chosen in the admin)
     t = sum(1 for k in sizes if k.startswith("trial/"))
     print(f"learn_split: {len(sizes)} files ({t} trial) in public/learn/lv, largest {max(sizes.values()) // 1024} KB")
 

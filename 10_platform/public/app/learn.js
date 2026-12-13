@@ -711,7 +711,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     },
     async beruf(f, sub) {
       css(); await ready;
-      if (!ENT.all && !ENT.paid) { V.innerHTML = top(L.beruf || "Beruf") + lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }); return; }
+      if (!ENT.all && !ENT.paid && !(ENT.sec || []).includes("beruf")) { V.innerHTML = top(L.beruf || "Beruf") + lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }); return; }
       const B = await data("beruf"), PB = P.beruf || {};
       const nm = (x) => lang === "de" ? x.de : x.t[lang] || x.t.en, mean = (w) => lang === "ar" ? w[1] : w[2];
       const back = (g) => `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(g))}'>${icon("arrow-left")} ${L.back}</button>`;

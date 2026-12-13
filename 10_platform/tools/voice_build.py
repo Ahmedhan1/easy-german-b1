@@ -95,6 +95,18 @@ def items():
             for de, *_ in f["p"]: add("N", de)
             for u in f["units"]:
                 for who, txt in u["lines"]: add(who, txt)
+    I = os.path.join(SRC, "interview.json")   # interview simulator: the interviewer (voice of the track) and the model answers
+    if os.path.exists(I):
+        iv = json.load(open(I, encoding="utf-8"))
+        for who, xs in iv["fillers"].items():
+            for x in xs: add(who, x)
+        for who, x in iv["nudge"].items(): add(who, x)
+        for t in iv["tracks"]:
+            who = t["iv"]["voice"]; add(who, t["open"]); add(who, t["close"])
+            for q in t["q"]: add(who, q["de"]); add("N", q["model"])
+        for g in iv.get("guides", []):
+            for x in g["sections"]:
+                for r in x.get("rp", []): add("N", r["de"])
     G = os.path.join(PUB, "learn", "grammar.json")   # grammar: the example table (statement, negation, question) and the corrected sentences
     if os.path.exists(G):
         for t in json.load(open(G, encoding="utf-8"))["topics"]:

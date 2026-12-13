@@ -15,6 +15,8 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
 (async () => {
   sql("DELETE FROM hits"); sql("DELETE FROM settings WHERE key = 'plan_access'");
   const A = (await call('/api/admin/login', { password: 'local-test-pass-123' })).c;
+  const reset = () => call('/api/admin/settings', { plan_access: { sections: {} } }, A, 'PUT').catch(() => {});   // also empties the worker's one-minute plan cache
+  await reset();
   const enrol = async (email, levels, pkg) => { const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id; const e = await call('/api/admin/students', { id: uid, action: 'enroll', levels, package: pkg, months: 1, sessions: 0, trainer_id: '' }, A); if (!e.j.ok) throw new Error('enrol ' + JSON.stringify(e.j)); };
   const setPlan = async (sections) => { const r = await call('/api/admin/settings', { plan_access: { sections } }, A, 'PUT'); if (!r.j || !r.j.ok) throw new Error('settings ' + JSON.stringify(r.j)); };
   try {
@@ -41,6 +43,6 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
     me = (await call('/api/me', null, T.c)).j; ok('/api/me for the trial no longer lists grammar', !me.ent.sec.includes('gram') && me.ent.sec.includes('read'), JSON.stringify(me.ent.sec));
     ok('admin still opens everything', (await st('/learn/lv/A1/writing.json', A)) === 200);
     ok('a student cannot change the plan', (await call('/api/admin/settings', { plan_access: { sections: { write: { trial: true, pkgs: '*' } } } }, P1.c, 'PUT')).r.status >= 400);
-  } finally { sql("DELETE FROM settings WHERE key = 'plan_access'"); }
+  } finally { await reset(); sql("DELETE FROM settings WHERE key = 'plan_access'"); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); sql("DELETE FROM settings WHERE key = 'plan_access'"); process.exit(1); });

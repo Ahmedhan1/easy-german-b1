@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-13 — release R5, languages, phones, packages, interview simulator
+
+**Deployed and verified (R5):** commit `cda8c4fa`, «Check and deploy» run 49080416919 (07:46 UTC).
+- Books Worker `652a2050` (live check 21/0), books mirror `20c3c6cf`, website Pages `b5b311bc`.
+- CI live checks 44/0, IndexNow and smoke test passed, rollback not needed.
+- `verify_live.sh` from the session: 41/41 public checks. The 2 checks that need the Cloudflare token are CI-only.
+- DEP-06 closed (deploys now run in GitHub Actions).
+
+**Not yet deployed** (needs «Check and deploy» and production verification):
+- **LANG-01:** English versions of the 17 Arabic-only landing and guide pages (`/en/<slug>/`, hreflang). The language switch and the saved language open the twin instead of the home page. New test `lang_crawl.js` crawls every sitemap URL in en, de and ar.
+- **UI-17:** phones get a slimmer top bar, a scrollable tab row with faded edges, and a first-visit tour that dims the page. New test `mobile_app.js`.
+- **ENT-05, sections by package:**
+  - The admin chooses per section (grammar … Beruf, interview simulator) whether it opens in the free trial, for all paid packages, or for chosen packages.
+  - The worker enforces it on `/learn/lv/*`; `/api/me` reports `ent.sec`.
+  - Sections outside the plan stay visible with a lock and the packages.
+  - After the free taster, the home page and a one-time message offer the packages.
+  - Defaults keep today's access. New test `plan_access.js`.
+- **Interview simulator** (section «interview», default packages pro, ziel, komplett, private):
+  - 5 interviews, 34 questions with our own model answers: call centre, Ausbildung, embassy visa, airport and cabin crew, university admission.
+  - Briefing with a dress and room checklist and confirmation of formal dress. The camera shows only on the device and is never recorded or sent.
+  - A drawn, animated interviewer speaks with recorded voices (180 new Piper recordings; Whisper QA 173/175, the 2 below the threshold are transcription quirks).
+  - Answers are recorded as audio only. `/api/me/interview` gives the transcript plus recruiter scores, tips, corrections and an improved answer.
+  - The report includes the model answer to listen to.
+  - New test `interview.js`.
+- **Career guides** inside the simulator, our own summaries with source links, dated 2026-12:
+  - German-language call-centre jobs in Egypt: the work, employers seen in public ads, pay ranges from ads, hiring steps, 5 mock calls, a ready-to-apply checklist;
+  - Ausbildung (§16a conditions and pay threshold);
+  - study (blocked-account amounts).
+- Live avatar options with prices for the owner's decision: `docs/INTERVIEW_AVATAR_OPTIONS.md`. Nothing was bought.
+
 ## 2026-12-12 (evening) — remediation: SYNC-03, SEC-08, PERF-03, workflows
 
 **Not deployed** (ENV-01 billing block on GitHub Actions; DEP-06 in the cloud session). Production: Worker `cb621eba`, checked 20:03 UTC.
