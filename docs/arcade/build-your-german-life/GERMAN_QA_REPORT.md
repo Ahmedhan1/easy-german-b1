@@ -77,3 +77,16 @@
 | 0.67 | DU | «Wer schreibt am Fahrplan Zeiten dazu?» | «Fabianzeiten» |
 
 «Samstag» in Lina's voice fails twice. If it really sounds wrong, add a pronunciation hint to `SAY` in `tools/life_build.py`.
+
+## S01E04 «Der Brief unter der Tür» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s01e04.py`
+- **Build:** 20 beats, 20 pictures, 60 voice lines.
+- **New voice:** Herr Becker (thorsten-medium, shaped).
+- **Authored here and needing review:**
+  - Every German line.
+  - The wording of the house notice: «Sehr geehrte Mieterinnen und Mieter …», the 14th and the 13th, and «Abstellraum null».
+  - Herr Becker living on the ground floor.
+  - The 1962 plan.
+- **Whisper below 0.8:** 1 line. «Ich glaube, es heißt: leer machen.» was heard as «Leermachen». That is only a spelling join, so the audio is fine.
+- **Please check:** the dates are said as «am Freitag, dem vierzehnten» and «bis Donnerstag, den dreizehnten». Is that the right register for A1.2–A2.1?

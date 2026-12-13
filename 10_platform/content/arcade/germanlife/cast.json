@@ -74,5 +74,15 @@
    "treble",
    "1"
   ]
+ },
+ "BECKER": {
+  "name": "Herr Becker",
+  "model": "de_DE-thorsten-medium",
+  "speed": 0.96,
+  "pitch": -60,
+  "eq": [
+   "bass",
+   "1"
+  ]
  }
 }
