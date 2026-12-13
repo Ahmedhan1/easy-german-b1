@@ -167,3 +167,21 @@
   - 0.69 NEUMANN «Zusammen, ja. … Um drei hole ich Sie ab.»: heard «Zusammenjahr», «rohle».
   - 0.67 DU «Sollen wir am Freitag zusammen hingehen?»: heard «zusammenhängigen».
 - **Fixed in S02E01/S02E02 at the same time:** the cost preview on the decision cards showed «−−3,40». The player adds the minus sign itself, so `show.money` now holds the amount without a sign.
+
+## S02E04 «Das verlorene Paket» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s02e04.py`
+- **Build:** 20 beats, 20 pictures, 55 voice lines.
+- **Authored here and needing review:**
+  - Every German line.
+  - Nobody coming to the Room 0 door on Friday at three; the door stays shut, as the season canon requires.
+  - Jonas's amplifier cable and his gig.
+  - «zugestellt, 11:42».
+  - Sofia's café as a parcel point that closes at six.
+  - The white van.
+  - Herr Becker's lost-property shelf.
+  - The parcel without an address containing an old group photo, with the circle symbol and «Sonntag» on its back.
+- **Whisper below 0.8:** 3 lines.
+  - 0.69 JONAS «In der kleinen Bar am Fluss …»: heard «Bahnfluss».
+  - 0.67 SOFIA «Braun, Schuhkarton, weißer Aufkleber … hier! …»: heard as one run-on word. The list may need longer pauses.
+  - 0.78 N «… ein runder Anhänger»: heard «Runderanhänger».
