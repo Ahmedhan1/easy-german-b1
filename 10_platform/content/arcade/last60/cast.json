@@ -13,5 +13,8 @@
  "EVAL": {"name": "Eva Falk", "model": "de_DE-kerstin-medium", "speed": 0.97, "pitch": -140, "fx": "room"},
  "EVAT": {"name": "Eva Falk (am Telefon)", "model": "de_DE-kerstin-medium", "speed": 0.97, "pitch": -140, "fx": "radio"},
  "WACHE": {"name": "Wachmann", "model": "de_DE-thorsten-medium", "speed": 1.05, "pitch": -150},
- "ADRIAN": {"name": "Adrian Voss", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": -20, "fx": "room"}
+ "VORS": {"name": "Vorsitzende der Kommission", "model": "de_DE-kerstin-medium", "speed": 1.0, "pitch": -40, "fx": "room"},
+ "GUT": {"name": "Gutachter", "model": "de_DE-thorsten-medium", "speed": 0.97, "pitch": 40, "fx": "room"},
+ "ADRIAN": {"name": "Adrian Voss", "model": "de_DE-thorsten-medium", "speed": 1.0, "pitch": -20, "fx": "room"},
+ "BRENNER": {"name": "Paul Brenner", "model": "de_DE-thorsten-medium", "speed": 0.93, "pitch": -90}
 }

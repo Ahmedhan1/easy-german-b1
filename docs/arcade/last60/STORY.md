@@ -23,6 +23,10 @@ Lindenhafen, its station and every person are fictional.
 | Lena Vogt | Building office, permits (burgundy scarf) | S02-05, S04-05, S05, S06-04, S07 |
 | Armin Keller | Retired train dispatcher, 68, model railway | S03-04, S07-02 |
 | Adrian Voss | Station operations manager. Signed the old report; cautious, never shown as a villain. | S05-05, S06-04, S07-03 |
+| Werner Hagen | Adrian's boss at the time, stand-by manager that night; died three years ago. The man's voice on the tape. Never shown. | — |
+| Ralf Sommer | Maintenance vendor technician (temp badge 17). Set the clock back and deleted the alarm on Hagen's order. Never shown. | — |
+| Paul Brenner | Retired roster planner; kept the stand-by roster page | S06-02 |
+| Commission | Chairwoman and sound expert of the city review commission (voices only) | S06-01 |
 
 **The mystery.** Twenty years ago, Train 17 was sent to a closed platform ("Gleis Null") while the tunnel was flooding.
 Eva's announcement sent the passengers away and saved them, but the official report blamed her. Then:
@@ -31,6 +35,14 @@ Eva's announcement sent the passengers away and saved them, but the official rep
 - one minute is missing from the camera log;
 - the speaker's name was deleted;
 - a form went through with no signature.
+
+**The resolution (seasons 6–7, approved canon addition).** Werner Hagen, on stand-by that night, ordered the test
+via the stand-by phone ("Leitung B") and told Eva to switch off the booth. Armin pulled the test connector at 23:41,
+and Eva announced "Zug siebzehn ist leer" at 23:42:12. At 00:12, on Hagen's order, Ralf Sommer used the shared
+"system" account to set the clock back four minutes and delete the water alarm. The 00:15 export moved Eva's
+announcement to 23:38, before the passengers had left, and the report called it "human error". Jonas had muted
+the alarm on Hagen's instruction in his first week, and Adrian signed the test order "i. A." without reading it.
+The commission annuls the report, and the case against Sommer goes to the public prosecutor.
 
 The recorder kept a 60-second ring buffer, and Elias kept a copy in a capsule. Over seven seasons Mira, Nika and the
 player put the record together again. The finale restores Eva's name in public.
@@ -76,6 +88,11 @@ tries the answer can be shown (0 points). A wrong answer puts the topic on the c
 | c23 | Der Koffer | B1.2 | Nominalisation: nach + noun + genitive (choose) · Relative clause with preposition: mit der (type) · Unreal Konjunktiv II (past) (choose) · Passive with modal (past) (order) |
 | c24 | Die Kabine | B1.2 | indem: means / method (choose) · Future I as a guess: wird … sein (type) · weder … noch (choose) · sodass: result (order) |
 | c25 | Die Unterschrift | B1.2 | Past Konjunktiv II (review) (choose) · Relative clause with preposition: für den (type) · Passive with modal (review) (choose) · Nominalisation: prüfen → die Prüfung (order) |
+| c26 | Die Anhörung | B2.1 | Konjunktiv I: sie habe, er sei (choose) · Konjunktiv I: er sei (type) · Nominal style: nach Prüfung, vor Ende (choose) · Participial attribute (order) |
+| c27 | Das Dossier | B2.1 | Passive with modal verbs (choose) · State passive: sind geschwärzt (type) · zwar … aber (choose) · Nominal style: zur Einsicht (order) |
+| c28 | Das Treffen | B2.1 | Past Konjunktiv II: hätte … sollen (choose) · da-word: sich erinnern daran, dass … (type) · je … desto (choose) · trotz + genitive (order) |
+| c29 | Der Vertrag | B2.1 | Verb-noun phrase: ein Angebot unterbreiten (choose) · in Kraft treten (type) · sofern = on condition that (choose) · Refusing formally (order) |
+| c30 | Die drei Ordner | B2.1 | Relative clause with preposition: der Ordner, in dem … (choose) · sein + zu + infinitive (type) · indem: How? (choose) · aufgrund + genitive (order) |
 
 ## German QA (machine check, not a human review)
 
