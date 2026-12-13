@@ -49,7 +49,9 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     return [st, shown];
   }
   // S01E01 first (polite call: Jonas promises to take his key out, or the locksmith: no promise)
-  const e1 = { call: { decide: 'call', spots: ['mail', 'keys', 'door'], say: { phone: ['polite'] } }, locksmith: { decide: 'locksmith', spots: ['mail', 'keys', 'door'] } };
+  // ("honest" to Jonas is the answer that makes him promise to take his key out; "nice" makes no promise)
+  const e1 = { call: { decide: 'call', spots: ['mail', 'keys', 'door'], say: { phone: ['polite'], jonastalk: ['honest'] } }, locksmith: { decide: 'locksmith', spots: ['mail', 'keys', 'door'], say: { jonastalk: ['nice'] } } };
+  const COFFEE = 280;   // the first answer at the café buys a coffee (2,80)
   const E2SPOTS = ['window', 'chair', 'bath'];
   async function life(e1route, route, label) {
     ok(`${label}: reset (preview account)`, (await A('/api/me/arcade/life/reset', {})).j.ok);
@@ -71,23 +73,24 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
   if (a) {
     ok('all: protocol + report done, protocol in the inventory', a.check.protocol === 'done' && a.check.report === 'done' && a.inv.includes('protocol'));
     ok('all: sign-the-report beat shown, shop/repair/later hidden', sa.includes('signall') && !sa.includes('shop') && !sa.includes('repaired') && !sa.includes('laterform'));
-    ok('all: no money spent', a.money === a1.money, `${a.money}/${a1.money}`);
+    ok('all: only the coffee paid (2,80)', a.money === a1.money - COFFEE, `${a.money}/${a1.money}`);
     ok('all: no protocol deadline', !a.deadlines.some((d) => d.id === 'protocol'));
   }
   let [d, sd, d1] = await life('call', { decide: 'diy' }, 'diy');
   if (d) {
     const offer = d.ev.s01e02 && d.ev.s01e02.shop_offer;
-    ok(`diy: price follows the seeded offer (${offer ? '9,90' : '12,50'})`, d.money === d1.money - (offer ? 990 : 1250), `${d.money}/${d1.money}`);
+    ok(`diy: price follows the seeded offer (${offer ? '9,90' : '12,50'}) + coffee`, d.money === d1.money - (offer ? 990 : 1250) - COFFEE, `${d.money}/${d1.money}`);
     ok('diy: shop + repaired shown', sd.includes('shop') && sd.includes('repaired') && !sd.includes('signall'));
-    ok('diy: protocol done, report still open (rest not written down)', d.check.protocol === 'done' && d.check.report !== 'done', JSON.stringify(d.check));
+    ok('diy: protocol signed with only part of the damage (window reported to Frau Neumann, the rest not written down)', d.check.protocol === 'done' && d.flags.protocol_partial && !d.flags.protocol_full && d.flags.reported_window, JSON.stringify(d.flags));
     const [d2] = await life('call', { decide: 'diy' }, 'diy again');
     if (d2) ok('diy: the seeded offer is the same in a new life', !!(d2.ev.s01e02 && d2.ev.s01e02.shop_offer) === !!offer);
   }
-  let [j] = await life('call', { decide: 'jonas' }, 'jonas+promise');
-  let [jn] = await life('locksmith', { decide: 'jonas' }, 'jonas no promise');
+  let [j, , j1] = await life('call', { decide: 'jonas' }, 'jonas+promise');
+  let [jn, , jn1] = await life('locksmith', { decide: 'jonas' }, 'jonas no promise');
   if (j && jn) {
     ok('jonas: report done, Jonas helped', j.check.protocol === 'done' && j.flags.asked_jonas);
-    ok('jonas: the S01E01 promise adds +1 Jonas and +1 confidence', j.rel.jonas - jn.rel.jonas >= 1, `${j.rel.jonas}/${jn.rel.jonas}`);
+    ok('jonas: promise made in S01E01 (call route) and not on the other route', j1.flags.jonas_promise_key === true && !jn1.flags.jonas_promise_key);
+    ok('jonas: in S01E02 the kept promise adds +1 Jonas on top', (j.rel.jonas - j1.rel.jonas) - (jn.rel.jonas - jn1.rel.jonas) === 1, `${j.rel.jonas - j1.rel.jonas}/${jn.rel.jonas - jn1.rel.jonas}`);
   }
   let [l, sl] = await life('call', { decide: 'later' }, 'later');
   if (l) {
