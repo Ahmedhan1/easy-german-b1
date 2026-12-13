@@ -434,3 +434,36 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «Sie kommen gleich dran» heard «Sie kommt leicht dran».
   - «dich aufruft» heard «nicht aufruft».
 - **Test:** `tests/life_s04e04.js`, local 146/0.
+
+## S04E05 «Eine Stimme für das Projekt» (season 4 finale)
+
+- **Canon (story bible):**
+  - premise: present an idea at the community centre;
+  - focus: presentation, explaining;
+  - season hook: "an archive points to a missing signature", leading into S5 «The Paper Trail».
+- **Authored here and needing review:**
+  - Every German line.
+  - The presentation evening at the centre:
+    - Lina welcomes the guests: «Bitte schalten Sie die Handys leise»;
+    - Jonas does the tech;
+    - Amira is nervous.
+  - Who opens:
+    - you (Amira +1, confidence +2);
+    - Amira (stress −2);
+    - ask (keep).
+  - The structure cards: «Zuerst möchte ich … Dann zeigen wir … Zum Schluss bitten wir Sie …».
+  - Seeded 50 %: the laptop does not start, so you present from Amira's sketchbook (stress +3, confidence +3, journal).
+  - Frau Neumann's question «Was ist ein Lernort für Sie?»:
+    - an example (Neumann +1);
+    - a definition;
+    - ask «früher oder heute?» (keep).
+  - The closing request:
+    - Room 0 as a learning room again (Amira and Neumann +1, stress +2);
+    - support the learning corner (Jonas +1);
+    - old documents of the learning circle (Neumann and Lina +1).
+  - **The hook:**
+    - In the centre's archive, a binder «Haus Morgen – Lernkreis» holds a «Vereinbarung über die Nutzung von Raum null». It provides two signatures: the Hausverwaltung's (signed) and the Lernkreis's (empty).
+    - Lina: «galt die Vereinbarung dann überhaupt?»
+    - Flag `season4_done`.
+- **Whisper below 0.8:** 1 line. «Fang du an … den Schluss» was heard «Fand du an … deinen Entschluss».
+- **Test:** `tests/life_s04e05.js`, local 155/0.
