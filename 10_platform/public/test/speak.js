@@ -56,7 +56,7 @@ window.DSpeak = (() => {
     };
     if (have) go(); else ready.then(() => my === run && go());
   }
-  return { speak, stop, split, has, key, ready, ok: true };
+  return { speak, stop, split, has, key, ready, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
 })();
 // Small recorder helper: returns {start(), stop(), blob}
 window.DRec = (onState) => {

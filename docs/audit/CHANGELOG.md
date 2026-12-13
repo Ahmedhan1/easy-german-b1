@@ -20,7 +20,8 @@
 - **Interview simulator** (section «interview», default packages pro, ziel, komplett, private):
   - 5 interviews, 34 questions with our own model answers: call centre, Ausbildung, embassy visa, airport and cabin crew, university admission.
   - Briefing with a dress and room checklist and confirmation of formal dress. The camera shows only on the device and is never recorded or sent.
-  - A drawn, animated interviewer speaks with recorded voices (180 new Piper recordings; Whisper QA 173/175, the 2 below the threshold are transcription quirks).
+  - **Own photo interviewer (AV1, no paid service):** two fictional portraits (Frau, Herr) generated offline with LCM Dreamshaper v7 (MIT). Face points come from MediaPipe FaceLandmarker (Apache-2.0); `tools/avatar_build.py` builds a triangle mesh plus jaw and eyelid weights and the loudness envelope of every interviewer recording (`public/app/avatar/env.json`, voice-hash keys only). In the browser a canvas warps the photo: lips follow the playing recording, blinks, head sway and a nod while listening. The drawn interviewer stays as the fallback. Checked locally: `interview.js` 33/0 and frame captures of both faces.
+  - Before AV1: a drawn, animated interviewer that speaks with recorded voices (180 new Piper recordings; Whisper QA 173/175, the 2 below the threshold are transcription quirks).
   - Answers are recorded as audio only. `/api/me/interview` gives the transcript plus recruiter scores, tips, corrections and an improved answer.
   - The report includes the model answer to listen to.
   - New test `interview.js`.

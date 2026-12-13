@@ -30,6 +30,7 @@ window.DDInterview = (ctx) => {
 #ivRoom .ivWin{position:absolute;top:7%;left:6%;width:30%;height:38%;background:linear-gradient(180deg,#BFE3FF,#E9F6FF);border:6px solid #F4F7FB;box-shadow:0 0 0 2px #B8C4D3}
 #ivRoom .ivShelf{position:absolute;top:12%;right:5%;width:22%;height:34%;background:repeating-linear-gradient(180deg,#6B4F3A 0 6px,transparent 6px 33%),linear-gradient(90deg,#B45309 0 14%,#1D4ED8 14% 24%,#15803D 24% 36%,transparent 36% 44%,#9D174D 44% 56%,#CA8A04 56% 66%,transparent 66%);background-size:100% 100%,100% 27%;background-repeat:no-repeat,repeat-y}
 #ivRoom .ivPlant{position:absolute;bottom:38%;left:3%;width:9%;aspect-ratio:1/2;background:radial-gradient(ellipse at 50% 30%,#16A34A 0 40%,transparent 41%),radial-gradient(ellipse at 30% 50%,#15803D 0 30%,transparent 31%),radial-gradient(ellipse at 70% 50%,#22C55E 0 30%,transparent 31%),linear-gradient(transparent 70%,#92400E 70%)}
+#ivRoom .ivPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}#ivRoom .ivStage.photo>.ivWin,#ivRoom .ivStage.photo>.ivShelf,#ivRoom .ivStage.photo>.ivPlant,#ivRoom .ivStage.photo>.ivDesk{display:none}
 #ivRoom svg.ivAv{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:92%;max-width:96%}
 #ivRoom .ivDesk{position:absolute;z-index:1;left:0;right:0;bottom:0;height:13%;background:linear-gradient(180deg,#5B4636,#3F3127);box-shadow:0 -4px 12px rgba(0,0,0,.25)}
 #ivRoom .ivTag{position:absolute;z-index:2;left:12px;bottom:3%;background:rgba(11,18,34,.72);padding:6px 10px;border-radius:8px;font-size:13px;line-height:1.3}
@@ -72,7 +73,78 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
   // AVATARS: a provider shows the interviewer and speaks a line. "local" is the drawn interviewer with our recorded
   // voices. A live-avatar service (video stream of a real-looking person) would be another entry with the same calls;
   // it needs a paid account and the owner's approval first, so none is wired.
+  let ENV = null;   // loudness of every interviewer recording, 40 ms steps ("0"-"9"): tools/avatar_build.py
   const AVATARS = {
+    // our own photo interviewer: a generated portrait of a person who does not exist (tools/avatar_build.py). Only the
+    // triangles around the mouth and eyes are warped: the jaw opens with the loudness of the recording being played,
+    // the eyes blink, the head moves a little while talking and nods while listening.
+    photo: async (stage, who) => {
+      const [D, env] = await Promise.all([fetch(`/app/avatar/${who}.json`).then((r) => { if (!r.ok) throw new Error("avatar"); return r.json(); }),
+        ENV || (ENV = fetch("/app/avatar/env.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})))]);
+      const img = new Image(); img.src = `/app/avatar/${who}.webp`; await img.decode();
+      const cv = document.createElement("canvas"); cv.className = "ivPhoto"; cv.width = D.w; cv.height = D.h; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", who === "A" ? "Interviewerin" : "Interviewer");
+      stage.classList.add("photo"); stage.prepend(cv);
+      const x = cv.getContext("2d"), P = D.p, N = P.length, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cx = P.reduce((a, p) => a + p[0], 0) / N, cy = P.reduce((a, p) => a + p[1], 0) / N;
+      const moves = (i) => D.jaw[i] !== 0 || D.eye[i] != null, dyn = D.t.filter((t) => t.some(moves));
+      const Q = P.map((p) => [p[0], p[1]]);
+      let talking = false, listening = false, key = "", o = 0, run = true, nextBlink = performance.now() + 1500, blinkAt = -1, last = 0;
+      const tri = (s, d) => {   // draw the source triangle s of the picture onto the destination triangle d
+        const [[x0, y0], [x1, y1], [x2, y2]] = s, [[u0, v0], [u1, v1], [u2, v2]] = d, den = x0 * (y1 - y2) + x1 * (y2 - y0) + x2 * (y0 - y1);
+        if (!den) return;
+        const a = (u0 * (y1 - y2) + u1 * (y2 - y0) + u2 * (y0 - y1)) / den, c = (u0 * (x2 - x1) + u1 * (x0 - x2) + u2 * (x1 - x0)) / den, e = (u0 * (x1 * y2 - x2 * y1) + u1 * (x2 * y0 - x0 * y2) + u2 * (x0 * y1 - x1 * y0)) / den;
+        const b = (v0 * (y1 - y2) + v1 * (y2 - y0) + v2 * (y0 - y1)) / den, dd = (v0 * (x2 - x1) + v1 * (x0 - x2) + v2 * (x1 - x0)) / den, f = (v0 * (x1 * y2 - x2 * y1) + v1 * (x2 * y0 - x0 * y2) + v2 * (x0 * y1 - x1 * y0)) / den;
+        const mx = (u0 + u1 + u2) / 3, my = (v0 + v1 + v2) / 3, g = (px, py) => [px + (px - mx) * 0.04 + Math.sign(px - mx) * 0.4, py + (py - my) * 0.04 + Math.sign(py - my) * 0.4];   // a hair larger: no seams
+        x.save(); x.beginPath(); x.moveTo(...g(u0, v0)); x.lineTo(...g(u1, v1)); x.lineTo(...g(u2, v2)); x.closePath(); x.clip(); x.transform(a, b, c, dd, e, f); x.drawImage(img, 0, 0); x.restore();
+      };
+      const frame = (now) => {
+        if (!run) return; requestAnimationFrame(frame);
+        if (now - last < 33) return; last = now; const t = now / 1000;
+        // mouth: the loudness of the recording at this moment (a generic rhythm for a line without recording)
+        let target = 0; const el = window.DSpeak && DSpeak.el;
+        if (talking) { const e = ENV_V && ENV_V[key]; if (e && el && !el.paused) { const i = Math.floor(el.currentTime / 0.04); target = i < e.length ? +e[i] / 9 : 0; } else if (!e) target = 0.35 + 0.3 * Math.sin(t * 17) * Math.sin(t * 5.3); }
+        o += (target - o) * (target > o ? 0.65 : 0.45);
+        if (now > nextBlink) { blinkAt = now; nextBlink = now + 2200 + Math.random() * 3800; }
+        const bt = (now - blinkAt) / 150, b = bt >= 0 && bt < 1 ? Math.sin(bt * Math.PI) : 0;
+        // the head: a slow drift, more life while talking, a nod now and then while listening
+        const nod = listening ? Math.pow(Math.max(0, Math.sin(t * 2.1)), 6) * 5 : 0;
+        const rot = still ? 0 : (Math.sin(t * 0.45) * 0.7 + (talking ? Math.sin(t * 1.7) * 0.6 * (0.4 + o) : 0)) * Math.PI / 180;
+        const tx = still ? 0 : Math.sin(t * 0.31) * 3, ty = still ? 0 : Math.sin(t * 0.23) * 2 + nod + (talking ? o * 1.5 : 0);
+        x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, D.w, D.h);
+        x.translate(cx + tx, cy + ty); x.rotate(rot); x.scale(1.045, 1.045); x.translate(-cx, -cy);
+        x.drawImage(img, 0, 0);
+        if (o < 0.02 && b < 0.02) return;
+        const drop = D.drop * 0.85 * Math.min(1, o * 1.1);
+        for (let i = 0; i < N; i++) { Q[i][0] = P[i][0]; Q[i][1] = P[i][1] + D.jaw[i] * drop + (D.eye[i] != null ? D.eye[i] * b : 0); }
+        for (const [i, j, k] of dyn) tri([P[i], P[j], P[k]], [Q[i], Q[j], Q[k]]);
+        if (drop > 0.8) {   // inside of the mouth: a smooth dark opening, the upper teeth showing a little under the lip
+          const up = D.inUp.map((i) => Q[i]), lo = D.inLo.map((i) => Q[i]), poly = [...up, ...lo.slice(1, -1)], n = poly.length;
+          const path = () => { x.beginPath(); const m0 = poly[n - 1], m1 = poly[0]; x.moveTo((m0[0] + m1[0]) / 2, (m0[1] + m1[1]) / 2);
+            for (let k = 0; k < n; k++) { const c = poly[k], d = poly[(k + 1) % n]; x.quadraticCurveTo(c[0], c[1], (c[0] + d[0]) / 2, (c[1] + d[1]) / 2); } x.closePath(); };
+          const top = Math.min(...up.map((q) => q[1])), bot = Math.max(...lo.map((q) => q[1])), tc = (up[0][0] + up[up.length - 1][0]) / 2;
+          x.save(); path();
+          const gr = x.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, "#160505"); gr.addColorStop(0.55, "#2e0d0d"); gr.addColorStop(1, "#5e2626");
+          x.fillStyle = gr; x.fill(); x.clip();
+          // upper teeth: follow the curve of the upper lip, shaded, never a flat white bar
+          const th = Math.min((bot - top) * 0.3, D.mw * 0.085), hw = D.mw * 0.28;
+          const tg = x.createLinearGradient(0, top, 0, top + th + 2); tg.addColorStop(0, "rgba(226,219,206,.92)"); tg.addColorStop(1, "rgba(168,154,140,.75)");
+          x.beginPath(); const tu = up.filter((q) => Math.abs(q[0] - tc) <= hw);
+          tu.forEach((q, k) => (k ? x.lineTo(q[0], q[1] - 1) : x.moveTo(q[0], q[1] - 1)));
+          for (let k = tu.length - 1; k >= 0; k--) x.lineTo(tu[k][0], tu[k][1] + th * (1 - Math.pow((tu[k][0] - tc) / hw, 2) * 0.5));
+          x.closePath(); x.fillStyle = tg; x.fill();
+          x.restore();
+          x.save(); path(); x.strokeStyle = "rgba(96,40,38,.55)"; x.lineWidth = 1.4; x.stroke(); x.restore();   // soft lip edge, no hard cut
+        }
+      };
+      let ENV_V = await env; requestAnimationFrame(frame);
+      const VO = { A: "f", B: "m", C: "r", D: "k", N: "m" };
+      return {
+        say: (text) => new Promise((res) => { listening = false; talking = true; key = ""; const fin = () => { talking = false; res(); };
+          if (window.DSpeak) DSpeak.speak([[who, text]], 1, { onPart: (i, part) => (key = DSpeak.key(VO[who], part)), onEnd: fin }); else setTimeout(fin, 1500); }),
+        listen: (on) => { listening = !!on; },
+        stop: () => { run = false; talking = false; if (window.DSpeak) DSpeak.stop(); },
+      };
+    },
     local: (stage, who) => {
       stage.insertAdjacentHTML("beforeend", svg(who)); const el = stage.querySelector(".ivAv");
       return {
@@ -118,7 +190,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
 <button type="button" class="btn soft sm" id="ivSub" aria-pressed="false">${L.sub}</button><button type="button" class="btn soft sm" id="ivEnd">${L.end}</button></div>`;
     document.body.appendChild(R); document.body.style.overflow = "hidden";
     const $r = (s) => R.querySelector(s), vid = $r(".ivSelf video"); if (vid) vid.srcObject = stream;
-    const AV = AVATARS.local($r("#ivStage"), who); let over = false, cur = null, showTr = false, t0 = Date.now();
+    const AV = await AVATARS.photo($r("#ivStage"), who).catch(() => AVATARS.local($r("#ivStage"), who)); let over = false, cur = null, showTr = false, t0 = Date.now();
     const clock = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $r("#ivClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
     const cap = (de, tr) => { $r("#ivDe").textContent = de || ""; $r("#ivTr").textContent = tr || ""; $r("#ivTr").hidden = !showTr || !tr; };
     $r("#ivSub").onclick = (e) => { showTr = !showTr; e.currentTarget.setAttribute("aria-pressed", String(showTr)); $r("#ivTr").hidden = !showTr || !$r("#ivTr").textContent; };

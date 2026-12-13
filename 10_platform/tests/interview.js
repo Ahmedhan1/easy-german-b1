@@ -55,12 +55,12 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await c1.close();
     // package pro: the whole interview on a phone
     const c2 = await b.newContext({ ...devices['Pixel 7'] }); await c2.addCookies(cookies(P2.c));
-    await c2.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {}
+    await c2.addInitScript((real) => { window.__REAL = real; try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {}
       window.__S = []; const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
       // headless Chromium gives no fake video: a drawn picture stands in for the phone camera
       navigator.mediaDevices.getUserMedia = async (c) => { const s = await g(c); if (c.video && !s.getVideoTracks().length) { const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const x = cv.getContext('2d'); setInterval(() => { x.fillStyle = '#' + Math.floor(Math.random() * 4095).toString(16).padStart(3, '0'); x.fillRect(0, 0, 160, 120); }, 200); s.addTrack(cv.captureStream(5).getVideoTracks()[0]); } window.__S.push(s); return s; };
       // the interviewer's lines take seconds each: the test only shortens their playing time
-      const w = setInterval(() => { if (window.DSpeak) { clearInterval(w); window.__said = []; DSpeak.speak = (lines, r, o = {}) => { window.__said.push(lines[0][1]); setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5); });
+      const w = setInterval(() => { if (window.DSpeak && !window.__REAL) { clearInterval(w); window.__said = []; DSpeak.speak = (lines, r, o = {}) => { window.__said.push(lines[0][1]); setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5); }, !!process.env.REALVOICE);
     const p2 = await c2.newPage(); const errs = []; p2.on('pageerror', (e) => errs.push(e.message));
     const ups = []; p2.on('request', (r) => { if (r.url().includes('/api/upload')) ups.push(r.headers()['content-type']); });
     await p2.goto(L + '/app/'); await p2.waitForSelector('#nav [data-v="interview"]');
@@ -72,14 +72,17 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     ok('guide: companies with sources, mock calls to listen to, ready-to-apply checklist, fits the phone', gd.co >= 5 && gd.ext && gd.rp === 5 && gd.ck >= 5 && gd.sx, JSON.stringify(gd));
     await p2.click('[data-ivck="callcenter:0"]'); await p2.reload(); await p2.waitForSelector('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('[data-ivck="callcenter:0"]');
     ok('guide: checklist ticks are kept', await p2.$eval('[data-ivck="callcenter:0"]', (x) => x.checked));
-    await shot(p2, 'guide'); await p2.click('#view [data-ivgo=\'["interview"]\']'); await p2.waitForSelector('[data-ivgo=\'["interview","visum"]\']');
-    await p2.click('[data-ivgo=\'["interview","visum"]\']'); await p2.waitForSelector('#ivGo');
+    await shot(p2, 'guide'); const TR = (process.env.REALVOICE && process.env.TRACK) || 'visum';   // REALVOICE frame capture may pick another track (e.g. ausbildung for the male interviewer)
+    await p2.click('#view [data-ivgo=\'["interview"]\']'); await p2.waitForSelector(`[data-ivgo='["interview","${TR}"]']`);
+    await p2.click(`[data-ivgo='["interview","${TR}"]']`); await p2.waitForSelector('#ivGo');
     ok('briefing: enter disabled at first', await p2.$eval('#ivGo', (x) => x.disabled));
     await p2.check('#ivDress');
     ok('briefing: still disabled without camera', await p2.$eval('#ivGo', (x) => x.disabled));
     await p2.click('#ivCam'); await p2.waitForSelector('#ivPrev video');
     await shot(p2, 'brief'); ok('briefing: camera preview on the device, enter enabled', !(await p2.$eval('#ivGo', (x) => x.disabled)));
-    await p2.click('#ivGo'); await p2.waitForSelector('#ivRoom .ivAv');
+    await p2.click('#ivGo'); await p2.waitForSelector('#ivRoom .ivPhoto, #ivRoom .ivAv');
+    ok('room: our own photo interviewer (not the drawn fallback)', !!(await p2.$('#ivRoom canvas.ivPhoto')) && !(await p2.$('#ivRoom .ivAv')));
+    if (process.env.REALVOICE && SH) { for (let f = 0; f < +(process.env.FRAMES || 6); f++) { await p2.waitForTimeout(+(process.env.STEP || 180)); await p2.locator('#ivRoom canvas.ivPhoto').screenshot({ path: SH + '/iv_face' + f + '.png' }); } console.log('frames saved'); process.exit(0); }
     ok('room: interviewer, self view and captions', !!(await p2.$('#ivRoom .ivSelf video')) && !!(await p2.$('#ivRoom #ivDe')));
     const box = await p2.evaluate(() => { const r = document.getElementById('ivRoom').getBoundingClientRect(); return { w: r.width, h: r.height, vw: innerWidth, vh: innerHeight, sx: document.documentElement.scrollWidth }; });
     ok('room: fills the phone screen, no sideways scroll', box.w === box.vw && Math.abs(box.h - box.vh) < 2 && box.sx <= box.vw, JSON.stringify(box));
