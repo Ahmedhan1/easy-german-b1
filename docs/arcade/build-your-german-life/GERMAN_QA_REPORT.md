@@ -227,3 +227,21 @@
   - 0.71 N «Dein Handy summt.»: heard «Hindi-Sumt».
   - 0.70 AMIRA «Bis morgen um neun! …»: heard «Es morgen um 9 Uhr».
   - 0.64 SOFIA «Immer? Auch Dienstag um sieben? …»: heard «Helma», «Chorus». The question intonation is weak; check this by ear.
+
+## S03E02 «Die Probeschicht» (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s03e02.py`
+- **Build:** 18 beats, 20 pictures, 56 voice lines.
+- **Canon kept:**
+  - the trial day from S03E01 (Saturday 8–14, Tuesday 7–11, Thursday 13–17);
+  - the course, 9–12.
+- **Lina:** the episode's pictures show Lina working, so she helps out on the same day.
+- **Authored here and needing review:**
+  - Every German line.
+  - Sofia's espresso instructions (Siebträger …) and the numbered repetition.
+  - Jonas's order with the correction to peppermint tea.
+  - The rush with three ways to handle it: order pad, ask Sofia, or memory, with a seeded 50 % mix-up.
+  - Sofia offering every Saturday and paying the trial shift with the first wage (a seed for S03E03); 6 Taler in tips.
+  - **The hook:** an old sheet «Raum 0 – Lernhilfe» behind the café's pinboard, with a first name every evening and only a question mark on Thursday («Wer übernimmt?»). No names are given.
+- **Whisper below 0.8:** 8 lines. Most are food and coffee words that Whisper mishears: «Siebträger», «ausklopfen», «Croissants» heard as «Großhands», «Cappuccino» heard as «Kapurkino».
+  - Check by ear: Sofia's long instruction (0.75, «Klar?» heard as «Tja!»), and DU «Also: ein Cappuccino …» (0.60).
