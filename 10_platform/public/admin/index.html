@@ -239,7 +239,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         if (t.id === "saveB") { read(); await api("settings", { method: "PUT", body: { builder: Bd } }); $("#bm").textContent = "اتحفظ ✓"; } };
     },
     async settings() {
-      const S = await api("settings");
+      const [S, PKS] = await Promise.all([api("settings"), api("packages").catch(() => [])]);
+      // sections × (free taster + every package): which part of the student app each account opens (server: plan_access)
+      const SECN = { gram: "القواعد", read: "القراءة", hear: "الاستماع", write: "الكتابة", speak: "الكلام", watch: "الفيديوهات", fun: "الترفيه", prep: "تدريب الامتحانات", beruf: "Ausbildung والشغل", interview: "محاكي الإنترفيو" };
+      const pkgList = (Array.isArray(PKS) ? PKS : PKS.packages || []).map((p) => ({ id: String(p.id).toLowerCase(), n: (p.name && (p.name.ar || p.name.en || p.name)) || p.id }));
+      const PA = () => ((S.plan_access || {}).sections) || {};
+      const DEFPA = { gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" }, speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" }, beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] } };
       const phRow = (p = {}) => `<div class="row2 phr" style="grid-template-columns:1fr 2fr auto auto;align-items:center"><input class="f" placeholder="الوصف" value="${esc(p.label || "")}"><input class="f de" placeholder="01xxxxxxxxx" value="${esc(p.number || "")}"><label class="small"><input type="checkbox"${p.whatsapp ? " checked" : ""}> واتساب</label><button class="btn soft sm" data-rmph>×</button></div>`;
       const ph = (k, t) => `<div class="card" style="margin-bottom:12px"><b>${t}</b><div id="ph_${k}">${(S.phones[k] || []).map(phRow).join("")}</div><button class="btn soft sm" data-addph="${k}">+ رقم</button></div>`;
       const toLocal = (iso) => iso ? new Date(new Date(iso).getTime() + 2 * 3600e3).toISOString().slice(0, 16) : "";
@@ -260,6 +265,8 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         S.trial = { ...(S.trial || {}), hours: +$("#trH").value || 24 };
         S.access = { enforce_end: $("#acE").checked, grace_days: Math.max(0, +$("#acG").value || 0) };
         const ar = S.arcade || {}, n = (id, d, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+$(id).value || d)));
+        { const sec = {}; for (const k of Object.keys(SECN)) { const all = $(`#pa_${k}_all`); const pk = pkgList.filter((p) => ($(`#pa_${k}_${p.id}`) || {}).checked).map((p) => p.id);
+            sec[k] = { trial: !!($(`#pa_${k}_trial`) || {}).checked, pkgs: all && all.checked ? "*" : pk }; } S.plan_access = { sections: sec }; }
         S.arcade = { ...ar, enabled: $("#arE").checked, staff_only: !$("#arAll").checked, mission_goal: n("#arM", 3, 1, 20), demo: { ...(ar.demo || {}), hours: n("#arH", 24, 1, 72) },
           tiers: { entry: { ...((ar.tiers || {}).entry || {}), daily: n("#arT1", 2, 0, 20) }, middle: { ...((ar.tiers || {}).middle || {}), daily: n("#arT2", 2, 0, 20) }, top: { ...((ar.tiers || {}).top || {}), daily: n("#arT3", 3, 0, 20) } } };
       };
@@ -275,6 +282,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <div class="card" style="margin-bottom:12px"><b id="teL">⭐ آراء الطلاب</b><p class="muted small mt0" id="teH">كل رأي في سطر: الاسم | الوصف | الرأي (آراء حقيقية بس)</p><textarea class="f" rows="5" id="te" aria-labelledby="teL" aria-describedby="teH">${esc((S.testimonials || []).map((x) => `${x.name} | ${gL(x.meta)} | ${gL(x.text)}`).join("\n"))}</textarea></div>
         <div class="card" style="margin-bottom:12px"><b>🎁 الفصل المجاني</b><label class="f">مدته (ساعات) بعد اختبار المستوى</label><input class="f" type="number" id="trH" value="${(S.trial || {}).hours || 24}" style="max-width:140px"><p class="muted small">التجربة المجانية: عينة A1.1 بس (الكتاب الأول + دروسه في التطبيق). رقم الموبايل ياخدها مرة واحدة بس.</p></div>
         <div class="card" style="margin-bottom:12px"><b>⏳ انتهاء الاشتراك</b><label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="acE" ${(S.access || {}).enforce_end === false ? "" : "checked"}> اقفل المحتوى المدفوع لما مدة الاشتراك تخلص</label><label class="f">أيام سماح بعد تاريخ النهاية</label><input class="f" type="number" min="0" id="acG" value="${(S.access || {}).grace_days ?? 7}" style="max-width:140px"><p class="muted small">مفيش حاجة بتتمسح: الطالب بيفضل حسابه وتقدمه وواجباته، وبيشوف رسالة «اشتراكك خلص – جدّد». لما تفعّل له باقة جديدة كل حاجة بترجع.</p></div>
+        ${(() => { const P = PA(), on = (k, f) => (P[k] ? f(P[k]) : DEFPA[k] ? f(DEFPA[k]) : false);
+          return `<div class="card" style="margin-bottom:12px" id="paCard"><b>🔐 الأقسام حسب الباقة</b>
+          <p class="small muted mt0">علّم اللي يتفتح في كل قسم. «التجربة المجانية» = العينة البسيطة من A1.1 بس، والباقي بيظهر بقفل 🔒 عشان الطالب يشوف إنه موجود. «كل الباقات المدفوعة» بيشمل أي باقة. القسم المقفول بيظهر بقفل وبيعرض الباقات، والسيرفر نفسه بيرفض المحتوى (مش بس الشكل). التغيير بيطبّق خلال دقيقة.</p>
+          <div style="overflow-x:auto"><table class="tb" style="min-width:560px"><thead><tr><th>القسم</th><th>التجربة المجانية</th><th>كل الباقات المدفوعة</th>${pkgList.map((p) => `<th class="small">${esc(String(p.n))}</th>`).join("")}</tr></thead><tbody>
+          ${Object.entries(SECN).map(([k, n]) => `<tr><td>${n}</td><td><input type="checkbox" id="pa_${k}_trial" aria-label="${n} – التجربة المجانية" ${on(k, (o) => o.trial) ? "checked" : ""}></td><td><input type="checkbox" id="pa_${k}_all" aria-label="${n} – كل الباقات" ${on(k, (o) => o.pkgs === "*") ? "checked" : ""}></td>${pkgList.map((p) => `<td><input type="checkbox" id="pa_${k}_${p.id}" aria-label="${n} – ${esc(String(p.n))}" ${on(k, (o) => o.pkgs === "*" || (o.pkgs || []).includes(p.id)) ? "checked" : ""}></td>`).join("")}</tr>`).join("")}
+          </tbody></table></div><p class="small muted">لو «كل الباقات المدفوعة» متعلّم، الباقات لوحدها مش بتفرق. شيله عشان تختار باقات معيّنة.</p></div>`; })()}
         ${(() => { const a = S.arcade || {}, t = a.tiers || {}; return `<div class="card" style="margin-bottom:12px"><b>🎮 الألعاب (Dabei Arcade)</b>
           <p class="small muted mt0">مقفولة للطلاب لحد ما تفتحها. أول ما تتفتح بتبقى للفريق بس (حساب المعاينة) لحد ما تختار «لكل الطلاب». الطالب لازم يخلّص مهمة التعلّم اليومية الأول، وبعدها ياخد عدد الجلسات بتاعة باقته في اليوم. غير المشتركين ليهم تجربة واحدة 24 ساعة للفصل الأول.</p>
           <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arE" ${a.enabled ? "checked" : ""}> الألعاب شغالة</label>
@@ -288,7 +301,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
-        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade, plan_access } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade, plan_access } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
     },
     async ai() {
       const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;

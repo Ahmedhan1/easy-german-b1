@@ -31,7 +31,8 @@ window.DDLearn = (ctx) => {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
   const save = (sync = true) => { try { localStorage.setItem(LKEY, JSON.stringify(P)); } catch {} if (sync) push(); };
   const tick = () => { const D = (P.days = P.days || {}); D[today()] = (D[today()] || 0) + 1; };
-  const mark = (k, id, v = 1) => { (P[k] = P[k] || {})[id] = v; tick(); save(); };
+  const mark = (k, id, v = 1) => { (P[k] = P[k] || {})[id] = v; tick(); save(); if (ENT0.trial && !ENT0.paid && !ENT0.all) setTimeout(() => tasterCheck().catch(() => {}), 400); };
+  const ENT0 = ctx.ent || {};
   const got = (k, id) => P[k] && P[k][id] != null;
   // what the server has (another device) + this browser: best score, every word (0 = removed), newest card state
   const merge = (S) => {
@@ -836,8 +837,23 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const W = Object.entries(P.words || {}).filter(([, v]) => v); if (!W.length) return "";
     return `<details class="card" style="margin-top:14px"><summary><b>★ ${L.myWords} (${W.length})</b> <button type="button" class="btn gold sm" data-lgo='["words"]' style="margin-inline-start:8px">${L.review}</button></summary><table class="tb" style="width:100%;margin-top:8px">${W.map(([l, [g, ar, en]]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(l)}</b><br><small class="muted">${esc(g)}</small></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></details>`;
   }
+  // the free taster is finished: the packages, once as a message right after the last open lesson, then on the home page
+  const KT = { ar: ["خلّصت التجربة المجانية 🎉", "شطور! كده جرّبت طريقتنا: درس، تمرين، تصحيح فوري. باقي A1 وكل المستويات، الترينر، سيشنات الكلام والامتحانات مستنيينك في الباقات.", "شوف الباقات", "بعدين"],
+    en: ["You finished the free taster 🎉", "Well done! You've tried how we teach: lesson, practice, instant correction. The rest of A1 and every level, your trainer, speaking sessions and exams are waiting in the packages.", "See the packages", "Later"],
+    de: ["Du hast die Gratis-Kostprobe geschafft 🎉", "Super! Du hast unsere Methode getestet: Lektion, Übung, Sofortkorrektur. Der Rest von A1 und alle Niveaus, dein Trainer, Sprech-Sessions und Prüfungen warten in den Paketen.", "Pakete ansehen", "Später"] }[lang] || [];
+  const tasterCard = () => `<div class="card" id="tasterUp" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF4CC,#fff)"><h3 class="mt0">${KT[0]}</h3><p>${KT[1]}</p><a class="btn gold" href="#shop" data-go="shop">${KT[2]} →</a></div>`;
+  const tasterDone = async () => { const p = await plan("A1"); const open = p.steps.flatMap((x) => x.items); return open.length > 0 && !p.next; };
+  async function tasterCheck() {
+    const K = "dd_taster_done_" + (ctx.uid || ""); try { if (localStorage.getItem(K)) return; } catch {}
+    if (!(await tasterDone())) return; try { localStorage.setItem(K, "1"); } catch {}
+    const d = document.createElement("div"); d.id = "tasterDlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    d.style.cssText = "position:fixed;inset:0;z-index:2100;background:rgba(11,18,34,.6);display:grid;place-items:center;padding:14px";
+    d.innerHTML = `<div class="card" style="max-width:440px;text-align:center"><h3 class="mt0">${KT[0]}</h3><p>${KT[1]}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="#shop" data-go="shop" data-tclose>${KT[2]} →</a><button type="button" class="btn soft" data-tclose>${KT[3]}</button></div></div>`;
+    document.body.appendChild(d); d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-tclose]")) d.remove(); }); d.querySelector("a").focus();
+  }
   // card for the home page: next step of the learning path
   async function todayCard(lv) {
+    if (ENT.trial && !ENT.paid && !ENT.all && (await tasterDone().catch(() => false))) return tasterCard();
     lv = myLv(lv); const p = await plan(lv);
     return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${streak() === 1 ? L.streak1 : L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
   }

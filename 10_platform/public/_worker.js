@@ -66,9 +66,16 @@ const DEFAULT_SETTINGS = {
   trial: { hours: 24, book: "A1.1" },
   // paid access ends with the subscription (enrolment end date) plus a few grace days; the team can switch this off
   access: { enforce_end: true, grace_days: 7 },
+  // which sections of the student app each kind of account opens (admin: «الأقسام حسب الباقة»). trial = the free taster
+  // (the A1.1 sample of that section; the rest of A1 is shown locked), pkgs = "*" (every paid package) or a list of
+  // package ids. The default is exactly what accounts had before this setting existed; the interview simulator is new.
+  plan_access: { sections: {
+    gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" },
+    speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" },
+    beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] } } },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
@@ -690,6 +697,7 @@ async function api(req, env, ctx, p) {
       if (Mth === "PUT") {
         const b = await body(req, 400000);
         for (const k of ADMIN_KEYS) if (k in b) await DB.prepare("INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(k, JSON.stringify(b[k])).run();
+        planCache = null;   // the section plan applies at once on this instance (others within a minute)
         return json({ ok: true });
       }
     }
@@ -912,16 +920,16 @@ async function trialOf(env, u) {
   return r ? { id: r.id, exp: Date.parse(r.trial_until) } : null;
 }
 async function entitlements(env, req, u) {
-  if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice() }; u = await userSession(env, req); }
-  if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice() };
+  if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice(), sec: SECTIONS.slice() }; u = await userSession(env, req); }
+  if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice(), sec: SECTIONS.slice() };
   if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {}
-    const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv };   // nothing is deleted: renewing opens the same account again
+    const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv, sec: [] };   // nothing is deleted: renewing opens the same account again
     // past the end date but inside the grace days: still open, and the app says clearly until when (audit #98)
     const grace = e.end && Date.parse(e.end) < Date.now() ? await graceEnd(env, e) : null;
-    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, ...(grace ? { grace } : {}) }; } }
+    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, pkg: e.package || null, sec: await sectionsFor(env, "paid", e.package), ...(grace ? { grace } : {}) }; } }
   const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
-  if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp };
-  return { all: false, paid: false, trial: false, levels: [], used: !!t };
+  if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp, sec: await sectionsFor(env, "trial") };
+  return { all: false, paid: false, trial: false, levels: [], used: !!t, sec: [] };
 }
 // has the subscription run out? (end date + grace days passed and the team has not switched the rule off). The setting
 // is read only for subscriptions past their end date, so active students cost no extra query.
@@ -935,10 +943,35 @@ async function graceEnd(env, e) {
   let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
   return a.enforce_end === false ? null : new Date(Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5).toISOString();
 }
-// may this request read a content bucket (public/learn/lv/<bucket>/…)?
-function mayRead(E, bucket) {
+// sections of the app and the content file each one reads (public/learn/lv/<bucket>/<file>.json)
+const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview"];
+/** @type {Record<string, string>} */
+const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf" };
+// the section plan (settings «plan_access» over the default), read at most once a minute per worker instance
+/** @typedef {{ trial: boolean, pkgs: "*" | string[] }} SecRule */
+/** @type {{ t: number, v: Record<string, SecRule> } | null} */
+let planCache = null;
+/** @param {Env} env @returns {Promise<Record<string, SecRule>>} */
+async function planAccess(env) {
+  if (planCache && planCache.t > Date.now() - 60e3) return planCache.v;
+  const d = /** @type {Record<string, any>} */ (DEFAULT_SETTINGS.plan_access.sections), v = /** @type {Record<string, SecRule>} */ ({});
+  /** @type {Record<string, any>} */ let st = {}; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'plan_access'").first(); if (r) st = (JSON.parse(String(r.value)) || {}).sections || {}; } catch {}
+  for (const k of SECTIONS) { const o = { ...d[k], ...(st[k] || {}) }; v[k] = { trial: !!o.trial, pkgs: o.pkgs === "*" ? "*" : Array.isArray(o.pkgs) ? o.pkgs.map((/** @type {any} */ x) => String(x).toLowerCase()).slice(0, 40) : [] }; }
+  planCache = { t: Date.now(), v }; return v;
+}
+// the sections an account opens: staff/preview all, the trial the taster sections, a paid enrolment those of its package
+/** @param {Env} env @param {"all"|"trial"|"paid"} kind @param {string | null} [pkg] */
+async function sectionsFor(env, kind, pkg) {
+  if (kind === "all") return SECTIONS.slice();
+  const P = await planAccess(env), id = String(pkg || "").toLowerCase();
+  return SECTIONS.filter((k) => (kind === "trial" ? P[k].trial : kind === "paid" ? P[k].pkgs === "*" || P[k].pkgs.includes(id) : false));
+}
+// may this request read a content bucket (public/learn/lv/<bucket>/<file>.json)?
+/** @param {any} E @param {string} bucket @param {string} file */
+function mayRead(E, bucket, file) {
   if (!E) return false; if (E.all) return true;
   if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
+  const sec = FILE_SEC[file]; if (sec && E.sec && !E.sec.includes(sec)) return false;   // a section outside this account's plan
   if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
   if (bucket === "paid") return E.paid;
   return E.levels.includes(bucket);
@@ -2638,10 +2671,10 @@ export default {
     // sentences, used by the open placement test) stay public.
     // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
     // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
-    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/([\w-]+)\.json$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
-      if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1], lvm[2])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
       return new Response(r.body, { status: r.status, headers: h });
     }
