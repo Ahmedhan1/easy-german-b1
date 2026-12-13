@@ -35,7 +35,7 @@ jobs:
   deploy:
     if: github.repository == 'ahmedhan1/easy-german-b1'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75   # the first Arcade upload to production sends ~2,600 files (run 49076524507 hit 30 min)
     # the Cloudflare token is given only to the steps that call Cloudflare (step env CF below), never to the whole job
     steps:
       - name: Which commit
