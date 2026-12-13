@@ -401,3 +401,36 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «Samstag» heard «samtstark».
   - «langen Tisch» heard «Langtisch».
 - **Test:** `tests/life_s04e03.js`, local 143/0.
+
+## S04E04 «Die Hausversammlung»
+
+- **Canon (story bible):**
+  - focus: opinions, turn-taking, compromise;
+  - hook: "old house rules included Room 0";
+  - Haus Morgen, Room 0 in the cellar, the round tags, the homework help (Herr Becker).
+- **Authored here and needing review:**
+  - Every German line.
+  - The agenda: «Erstens: die Waschküche. Zweitens: der Gemeinschaftsraum. Drittens: Verschiedenes».
+  - Amira's proposal: a learning corner for the homework help.
+  - Jonas lives above the common room and sleeps until three after night work.
+  - The laundry room spots: a broken machine, a basket with «Bitte abholen!», a blank round key tag, the cellar door.
+  - Frau Neumann chairs the meeting and Lina takes the minutes.
+  - Asking to speak:
+    - wait (Neumann +1);
+    - interrupt (Neumann −1, Jonas −1);
+    - ask Lina (keep).
+  - The opinion:
+    - partly agree, «zweimal pro Woche» (Jonas +1);
+    - «Das sehe ich anders» (Jonas −1, confidence +2);
+    - ask what bothers him (keep).
+  - The three compromises:
+    - fixed times, Tue/Thu 15–18. The vote is 11–4. Seeded 50 %: a 7–7 tie, so a trial month and a journal entry.
+    - a trial month;
+    - postpone (Amira −1).
+  - **The hook:** the old house rules from Frau Neumann's mother's cupboard. § 7: «Raum null im Keller ist für Lernabende reserviert. Dienstags und donnerstags. Den Schlüssel verwaltet der Lernkreis.» The rule was never removed, only forgotten.
+- **Fixed in this episode:** stage directions in parentheses («Hand heben und warten», «leise zu Lina») were read aloud by the player voice. They were removed from the German text; the Arabic/English hint keeps the action.
+- **Whisper below 0.8:** 4 lines (first build).
+  - «Kellergang» heard «Kellegang».
+  - «Sie kommen gleich dran» heard «Sie kommt leicht dran».
+  - «dich aufruft» heard «nicht aufruft».
+- **Test:** `tests/life_s04e04.js`, local 146/0.
