@@ -205,3 +205,25 @@
   - 0.67 DU «Das klingt gut. Sie arbeiten ja sonst so viel.»: heard «Das Kinkot».
   - 0.60 DU «Und morgen? Viel los im Café?»: heard «Und morgen viel los sind Kaffe». The question intonation is weak.
   - 0.75 LINA «… Schade. …»: heard «Verde».
+
+## S03E01 «Aushilfe gesucht», season 3 opener (authored 2026-12-13)
+
+- **Script:** `10_platform/content/arcade/germanlife/s03e01.py`
+- **Build:** 21 beats, 20 pictures, 60 voice lines.
+- **Canon kept:**
+  - the course runs Monday to Friday, 9–12 (S01E03);
+  - Sofia's café is closed on Sundays (S02E05);
+  - the photo of Room 0 (S02E05).
+- **Authored here and needing review:**
+  - Every German line.
+  - The notice text: Tuesday and Thursday 7–11, Saturday 8–14, 13 Taler an hour (fictional currency), «Keine Erfahrung nötig».
+  - The clash between the shifts and the course.
+  - The three ways to agree a trial shift: Saturday; Tuesday, missing the course; or thinking it over, where a seeded 50 % second applicant can take Saturday and the trial moves to Thursday 13–17.
+  - Sofia du-ing the player at work («Im Café …»). The player avoids du/Sie in the «always» answer.
+  - **The hook:** Sofia recognises Room 0, the pinboard and a learning project for neighbours. She does not remember who organised it. No project meetings in the café yet; that is S03E05's canon.
+- **Whisper below 0.8:** 5 lines.
+  - 0.77 N «Ein Flohmarkt, ein Yogakurs, ein Fahrrad …»: heard «Für-Markt», «Fahrer». The list needs pauses.
+  - 0.75 LINA «Mutig! Gefällt mir. Aber denk an deinen Kurs.»: heard «denkt an den Kurs».
+  - 0.71 N «Dein Handy summt.»: heard «Hindi-Sumt».
+  - 0.70 AMIRA «Bis morgen um neun! …»: heard «Es morgen um 9 Uhr».
+  - 0.64 SOFIA «Immer? Auch Dienstag um sieben? …»: heard «Helma», «Chorus». The question intonation is weak; check this by ear.
