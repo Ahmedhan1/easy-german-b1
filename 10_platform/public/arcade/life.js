@@ -38,7 +38,7 @@
       tradeoff: "Bevor du wählst: Das ändert sich", time1: "Zeit", choose: "Wählen", note: "Ein Lernspiel. Dokumente, Geld und Entscheidungen hier sind fiktiv und keine Beratung für dein echtes Leben.", start: "Los geht’s", tap: "Tippe auf etwas im Bild" },
   }[lang];
   const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
-  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9" };
+  const COLORS = { N: "#A9B4CF", LINA: "#E8B64A", LINA_SLOW: "#E8B64A", NEUMANN: "#D98C9A", NEUMANN_TEL: "#D98C9A", JONAS: "#8FD18A", VERK: "#9EC5F0", DU: "#F2E6C9", SOFIA: "#E59A6B", AMIRA: "#C98BD9", BECKER: "#7FB3C9", HARTMANN: "#B8C98A" };
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

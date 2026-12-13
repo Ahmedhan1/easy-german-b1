@@ -34,7 +34,7 @@ F = [
     ("Continue where you left off", "student app", "student", "paid, trial", "continue"),
     ("Language switch AR/EN/DE", "student app", "student", "all", "langsw langmix"),
     ("Guided tour", "student app", "student", "all", "tour"),
-    ("Arcade and German Life games (existing; no new games developed)", "games", "student, admin", "paid", "arcade_api arcade_play arcade_admin life_api life_s01e02 life_s01e03 life_s01e04 life_s01e05 life_s02e01 life_s02e02 life_s02e03 life_s02e04 life_s02e05 life_s03e01 life_s03e02 life_s03e03 life_s03e04 life_s03e05 life_s04e01 life_s04e02 life_s04e03 life_s04e04 life_s04e05 life_s05e01 life_s05e02 life_s05e03 life_s05e04 life_s05e05 life_play"),
+    ("Arcade and German Life games (existing; no new games developed)", "games", "student, admin", "paid", "arcade_api arcade_play arcade_admin life_api life_s01e02 life_s01e03 life_s01e04 life_s01e05 life_s02e01 life_s02e02 life_s02e03 life_s02e04 life_s02e05 life_s03e01 life_s03e02 life_s03e03 life_s03e04 life_s03e05 life_s04e01 life_s04e02 life_s04e03 life_s04e04 life_s04e05 life_s05e01 life_s05e02 life_s05e03 life_s05e04 life_s05e05 life_s06e01 life_s06e02 life_play"),
     ("Books: sign-in, library, Grammar Compass, account, devices", "books", "book student", "licence", "booksui books_unit"),
     ("Books: SSO from the platform", "books", "student", "paid, trial", "booksso"),
     ("Books: writing kept in every book (reload, server, 2nd device, other student, shared browser)", "books", "book student", "licence", "bookwriting synctest"),

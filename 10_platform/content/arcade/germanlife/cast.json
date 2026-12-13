@@ -84,5 +84,16 @@
    "bass",
    "1"
   ]
+ },
+ "HARTMANN": {
+  "name": "Frau Hartmann",
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.04,
+  "pitch": -140,
+  "eq": [
+   "treble",
+   "-1"
+  ],
+  "fx": "room"
  }
 }

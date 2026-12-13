@@ -627,3 +627,50 @@ The spot pictures in S03E01 (display case) and S03E02 (coffee machine) were writ
   - «mit Raum null» heard «Mitraum 0» (two lines);
   - «Ein Satz» heard «Einsatz».
 - **Test:** `tests/life_s05e05.js`, local 182/0.
+
+## S06E01 «Der nächste Schritt» (season 6 «Eine Zukunft, die du bauen kannst» opener)
+
+- **Canon (story bible):**
+  - premise: choose training, study, or career progression;
+  - focus: goals, future plans;
+  - season hook: "one route can help reopen the room".
+- **Authored here and needing review:**
+  - Every German line.
+  - The three routes:
+    - Schichtleitung at Sofia's with a six-month evening course (confidence +2, energy −2);
+    - Ausbildung (stress +2);
+    - C1 then a degree (energy −2, Amira +1).
+  - The course module «Gruppen leiten».
+  - **New backstory: Amira wants to study interior design (she is almost thirty).** This needs owner approval as canon.
+  - The old Room 0 keys lie unclaimed in Herr Becker's office.
+  - Jonas's lines per route. His brother being a Meister is new detail.
+  - Seeded 50 %: the information day is tomorrow (Jonas +1, confidence +1). Otherwise it is in six weeks, with a journal entry.
+  - **The hook:** a letter from the building management. Room 0 can go to a group if a contact person has done a course in leading groups. Lina's line depends on the route.
+- **Whisper below 0.8:** 1 line. «Du machst den Kurs sowieso» heard «Du magst den Kurs».
+- **Test:** `tests/life_s06e01.js`, local 194/0.
+
+## S06E02 «Das Vorstellungsgespräch»
+
+- **Canon (story bible):**
+  - premise: complete a realistic fictional interview;
+  - focus: experience, strengths, follow-up questions;
+  - season hook: "the interviewer knows the former coordinator".
+- **Authored here and needing review:**
+  - Every German line.
+  - **New voice: Frau Hartmann.** She is the course interviewer, with the voice `HARTMANN` (kerstin, pitch −140) added to `cast.json`.
+  - A selection interview for the evening course: twelve places, and Lina applies too.
+  - Herr Becker coaches you with a strength and an example. Sofia writes you a reference: «seit drei Monaten», punctual, friendly, calm.
+  - The interview questions:
+    - experience: the café, the Room 0 project, or «nicht viel»;
+    - repeat the question (keep).
+  - «Haben Sie noch Fragen?»:
+    - course times: «montags und mittwochs, abends von sechs bis neun»;
+    - Room 0: Ingrid may talk to you (`roth_contact`);
+    - no question: confidence −1, with a late recovery at the door.
+  - Seeded 50 %: you get a place at once. Otherwise an email arrives by Friday, with a journal entry.
+  - **New canon: the former coordinator of the learning circle is Ingrid Roth, a former colleague of Frau Hartmann.** Lina has seen the name on an old list.
+  - Speaker colours were added in `life.js` for SOFIA, AMIRA, BECKER and HARTMANN. They were missing before.
+- **Whisper below 0.8:** 2 lines.
+  - «hebt Sofia» heard «soviel». The second sentence was reworded («arbeitet sie allein»).
+  - «Dann frag Sofia» heard «Dann fragt Sophia».
+- **Test:** `tests/life_s06e02.js`, local 200/0.
