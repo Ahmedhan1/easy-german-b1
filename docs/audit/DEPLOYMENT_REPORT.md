@@ -1,5 +1,19 @@
 # Deployment report — end-to-end audit release
 
+## Release attempt R7, 2026-12-14 00:21–02:21 UTC: not deployed (CI time-out, no test failure)
+
+- **Production is still on R6** (`8505da8a`). Nothing from 2026-12-13 afternoon onwards is live: the Arcade chapters and the test fixes are not live.
+- **Earlier attempts on 2026-12-13:** runs 49117359517, 49122814102 and 49123333314 failed. The Cloudflare KV daily list quota was used up (HTTP 429, code 10048).
+- **Run 49184465111** (commit `88d8e4de`, deploy=both) was dispatched once, after the quota reset at 00:00 UTC:
+  - shards 2 and 3 passed;
+  - shards 1 and 4 were cancelled at the 120-minute job limit, with all their tests passed up to then;
+  - the gate failed, so deploy was skipped and production was not touched.
+- **Cause:** each of the four shards downloads the live books test data from KV on its own, read-only. This step took 65–100 minutes per shard, compared with roughly 30 minutes in the R6 run. The tests themselves took about 20 minutes per shard.
+- **Not dispatched again** (one attempt only, as instructed).
+- **Fix options, for the owner to choose:**
+  - raise `timeout-minutes` for the check job;
+  - download the test data once and share it between shards. While the repository is public, this must not go through Actions cache or artifacts, because they hold paid book content.
+
 ## Release R6, 2026-12-13 12:51–13:58 UTC: deployed and verified
 
 - **Commit:** `8505da8a`, run 49111739813, deploy=both.
