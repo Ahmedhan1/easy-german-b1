@@ -3,9 +3,10 @@
 //   qa/evidence/<suite>/<route>/<nn>-<step>-before|after.jpg   screenshots (public screens; see PRIVATE below)
 //   qa/evidence/<suite>/results.json + results.md               every step with its status, reason and evidence files
 //   qa/evidence/<suite>/console.json, network.json              console errors, page errors, failed requests (per route)
-//   qa/evidence/<suite>/traces/*.zip, videos/*.webm             Playwright traces and videos of failed or marked journeys
-// PRIVATE: screens that show paid content (book pages, lessons, arcade media) are written to qa/evidence-private/
-// (git-ignored while the repository is public; the paths are listed in results.json all the same).
+//   qa/evidence-private/<suite>/traces/*.zip, videos/*.webm     Playwright traces and videos of failed or marked journeys
+// PRIVATE: screens that show paid content (book pages, lessons, exams, arcade media) and ALL traces and videos (they hold
+// page snapshots, request bodies and session cookies) are written to qa/evidence-private/<suite>/ – git-ignored while the
+// repository is public; their paths are listed in results.json all the same.
 // Target: BASE (default the local copy http://127.0.0.1:8788). ENV_NAME says where it ran: local | production.
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -34,21 +35,21 @@ function suite(name, { title } = {}) {
     async start() { browser = await chromium.launch(); return S; },
     // a browser context for one person on one device; keep=true keeps trace and video even when everything passes
     async person(who, device = 'desktop', { keep = false } = {}) {
-      const vdir = path.join(EV, 'videos', '_tmp');
+      const vdir = path.join(PV, 'videos', '_tmp');
       const ctx = await browser.newContext({ ...VIEW[device], recordVideo: { dir: vdir, size: { width: 800, height: 600 } }, locale: 'de-DE' });
       await ctx.tracing.start({ screenshots: true, snapshots: true });
       const page = await ctx.newPage();
       const tag = `${who}@${device}`;
-      page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text()) && !NOISE.test((m.location() || {}).url || '') && !PROBE_MSG.test(m.text())) consoleLog.push({ who: tag, route, type: 'console', text: m.text().slice(0, 400) }); });
+      page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text()) && !NOISE.test((m.location() || {}).url || '') && !PROBE_MSG.test(m.text()) && !(page.__expect4xx && /Failed to load resource: the server responded with a status of 4\d\d/.test(m.text()))) consoleLog.push({ who: tag, route, type: 'console', text: m.text().slice(0, 400) }); });
       page.on('pageerror', (e) => { if (!NOISE.test(e.message)) consoleLog.push({ who: tag, route, type: 'pageerror', text: e.message.slice(0, 400) }); });
       page.on('requestfailed', (r) => { if (!NOISE.test(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) network.push({ who: tag, route, url: r.url().replace(BASE, ''), status: 'failed', err: r.failure()?.errorText }); });
       page.on('response', (r) => { const s = r.status(); if (s >= 400 && !NOISE.test(r.url())) network.push({ who: tag, route, url: r.url().replace(BASE, ''), method: r.request().method(), status: s, expected: !!page.__expect4xx || (s === 401 && PROBE.test(r.url())) }); });
       const P = { who: tag, ctx, page, failed: false, keep,
         async close() {
           const v = page.video(); const keepIt = P.failed || P.keep;
-          if (keepIt) { fs.mkdirSync(path.join(EV, 'traces'), { recursive: true }); await ctx.tracing.stop({ path: path.join(EV, 'traces', slug(tag) + '.zip') }); } else await ctx.tracing.stop();
+          if (keepIt) { fs.mkdirSync(path.join(PV, 'traces'), { recursive: true }); await ctx.tracing.stop({ path: path.join(PV, 'traces', slug(tag) + '.zip') }); } else await ctx.tracing.stop();
           await ctx.close();
-          if (v) { const f = await v.path().catch(() => null); if (f && fs.existsSync(f)) { if (keepIt) { fs.mkdirSync(path.join(EV, 'videos'), { recursive: true }); fs.renameSync(f, path.join(EV, 'videos', slug(tag) + '.webm')); } else fs.rmSync(f); } }
+          if (v) { const f = await v.path().catch(() => null); if (f && fs.existsSync(f)) { if (keepIt) { fs.mkdirSync(path.join(PV, 'videos'), { recursive: true }); fs.renameSync(f, path.join(PV, 'videos', slug(tag) + '.webm')); } else fs.rmSync(f); } }
         } };
       return P;
     },
@@ -57,7 +58,7 @@ function suite(name, { title } = {}) {
       if (at) route = at; n++; const id = String(n).padStart(3, '0');
       const dir = path.join(priv ? PV : EV, slug(route)); fs.mkdirSync(dir, { recursive: true });
       const shot = async (k) => { if (!P || !shots) return null; const f = path.join(dir, `${id}-${slug(label)}-${k}.jpg`); try { await P.page.screenshot({ path: f, type: 'jpeg', quality: 55 }); return path.relative(ROOT, f); } catch { return null; } };
-      const before = await shot('before'); const t0 = Date.now(); let status = 'Passed', reason = '';
+      const before = shots === 'after' ? null : await shot('before'); const t0 = Date.now(); let status = 'Passed', reason = '';
       try { const r = await fn(); if (r === false || typeof r === 'string') { status = 'Failed'; reason = r || 'check returned false'; } else if (r && r.skip) { status = 'Skipped'; reason = r.skip; } else if (r && r.blocked) { status = 'Blocked'; reason = r.blocked; } }
       catch (e) { status = 'Failed'; reason = (e.message || String(e)).split('\n')[0].slice(0, 300); }
       const after = await shot('after');
@@ -70,7 +71,7 @@ function suite(name, { title } = {}) {
     blocked(label, why, at) { results.push({ id: String(++n).padStart(3, '0'), suite: name, route: at || route, who: '-', step: label, status: 'Blocked', reason: why, evidence: [] }); console.log(`BLOCKED ${label} — ${why}`); },
     async end() {
       await browser.close();
-      fs.rmSync(path.join(EV, 'videos', '_tmp'), { recursive: true, force: true });
+      fs.rmSync(path.join(PV, 'videos', '_tmp'), { recursive: true, force: true });
       const count = (s) => results.filter((r) => r.status === s).length;
       const sum = { suite: name, title: title || name, env: ENV_NAME, base: ENV_NAME === 'local' ? 'local copy (wrangler pages dev, local D1/KV/R2)' : BASE, finished: new Date().toISOString(),
         passed: count('Passed'), failed: count('Failed'), blocked: count('Blocked'), skipped: count('Skipped'),

@@ -1,0 +1,66 @@
+[
+ {
+  "who": "student@phone",
+  "route": "/account/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student@phone",
+  "route": "/app/#exam (expired session)",
+  "url": "/api/me/exam",
+  "method": "GET",
+  "status": 401,
+  "expected": false
+ },
+ {
+  "who": "student@phone",
+  "route": "/app/#exam (expired session)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student@phone",
+  "route": "/app/#exam (expired session)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student-tab2@desktop",
+  "route": "/app/#exam (2nd device)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student-tab2@desktop",
+  "route": "/app/#exam (result)",
+  "url": "/api/me/exam?lang=de",
+  "method": "POST",
+  "status": 403,
+  "expected": false
+ },
+ {
+  "who": "mock-student@desktop",
+  "route": "/app/#prep",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@tablet",
+  "route": "/test/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ }
+]

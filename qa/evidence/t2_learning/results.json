@@ -1,0 +1,1374 @@
+{
+ "summary": {
+  "suite": "t2_learning",
+  "title": "TEST 2 – Learning (levels, lessons, media, progress, books)",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T03:34:48.391Z",
+  "passed": 96,
+  "failed": 0,
+  "blocked": 0,
+  "skipped": 2,
+  "console_errors": 5275,
+  "failed_requests": 5275
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "t2_learning",
+   "route": "/account/",
+   "who": "student@desktop",
+   "step": "enrolled student signs in",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1177,
+   "evidence": [
+    "qa/evidence/t2_learning/account/001-enrolled-student-signs-in-before.jpg",
+    "qa/evidence/t2_learning/account/001-enrolled-student-signs-in-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "tab «learn» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1281,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-learn/002-tab-learn-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-learn/002-tab-learn-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "003",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 789,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-learn/003-learn-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-learn/003-learn-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "004",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 760,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "005",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 745,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "006",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 750,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "007",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 8,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "008",
+   "suite": "t2_learning",
+   "route": "/app/#learn",
+   "who": "student@desktop",
+   "step": "«learn»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1611,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-learn/008-learn-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-learn/008-learn-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "009",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "tab «gram» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1307,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-gram/009-tab-gram-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-gram/009-tab-gram-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "010",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 904,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-gram/010-gram-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-gram/010-gram-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "011",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 844,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "012",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 839,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "013",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 807,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "014",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "015",
+   "suite": "t2_learning",
+   "route": "/app/#gram",
+   "who": "student@desktop",
+   "step": "«gram»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1572,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-gram/015-gram-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-gram/015-gram-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "016",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "tab «read» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1297,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-read/016-tab-read-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-read/016-tab-read-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "017",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 929,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-read/017-read-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-read/017-read-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "018",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 870,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "019",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 881,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "020",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 936,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "021",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "022",
+   "suite": "t2_learning",
+   "route": "/app/#read",
+   "who": "student@desktop",
+   "step": "«read»: first item opens",
+   "status": "Skipped",
+   "reason": "no item to open on this tab",
+   "ms": 33,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "023",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "tab «hear» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1303,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-hear/023-tab-hear-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-hear/023-tab-hear-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "024",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 911,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-hear/024-hear-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-hear/024-hear-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "025",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 926,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "026",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 876,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "027",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 900,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "028",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 7,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "029",
+   "suite": "t2_learning",
+   "route": "/app/#hear",
+   "who": "student@desktop",
+   "step": "«hear»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1604,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-hear/029-hear-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-hear/029-hear-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "030",
+   "suite": "t2_learning",
+   "route": "/app/#words",
+   "who": "student@desktop",
+   "step": "tab «words» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1282,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-words/030-tab-words-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-words/030-tab-words-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "031",
+   "suite": "t2_learning",
+   "route": "/app/#words",
+   "who": "student@desktop",
+   "step": "«words»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "032",
+   "suite": "t2_learning",
+   "route": "/app/#words",
+   "who": "student@desktop",
+   "step": "«words»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1577,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-words/032-words-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-words/032-words-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "033",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "tab «write» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1284,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write/033-tab-write-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-write/033-tab-write-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "034",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 871,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write/034-write-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-write/034-write-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "035",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 842,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "036",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 839,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "037",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 831,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "038",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 5,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "039",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "«write»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1614,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write/039-write-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-write/039-write-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "040",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "tab «speak» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1288,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-speak/040-tab-speak-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-speak/040-tab-speak-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "041",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 896,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-speak/041-speak-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-speak/041-speak-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "042",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 844,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "043",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 880,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "044",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 838,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "045",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 7,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "046",
+   "suite": "t2_learning",
+   "route": "/app/#speak",
+   "who": "student@desktop",
+   "step": "«speak»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1592,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-speak/046-speak-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-speak/046-speak-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "047",
+   "suite": "t2_learning",
+   "route": "/app/#watch",
+   "who": "student@desktop",
+   "step": "tab «watch» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1352,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-watch/047-tab-watch-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-watch/047-tab-watch-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "048",
+   "suite": "t2_learning",
+   "route": "/app/#watch",
+   "who": "student@desktop",
+   "step": "«watch»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 10,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "049",
+   "suite": "t2_learning",
+   "route": "/app/#watch",
+   "who": "student@desktop",
+   "step": "«watch»: first item opens",
+   "status": "Skipped",
+   "reason": "no item to open on this tab",
+   "ms": 35,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "050",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "tab «fun» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1317,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-fun/050-tab-fun-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-fun/050-tab-fun-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "051",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 790,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-fun/051-fun-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-fun/051-fun-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "052",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 755,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "053",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 758,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "054",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 738,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "055",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 7,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "056",
+   "suite": "t2_learning",
+   "route": "/app/#fun",
+   "who": "student@desktop",
+   "step": "«fun»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1559,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-fun/056-fun-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-fun/056-fun-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "057",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "tab «prep» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1319,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-prep/057-tab-prep-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-prep/057-tab-prep-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "058",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep» level A1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 765,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-prep/058-prep-level-a1-list-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/app-prep/058-prep-level-a1-list-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "059",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep» level A2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 747,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "060",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep» level B1: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 749,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "061",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep» level B2: list renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 748,
+   "evidence": [],
+   "private": true
+  },
+  {
+   "id": "062",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 5,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "063",
+   "suite": "t2_learning",
+   "route": "/app/#prep",
+   "who": "student@desktop",
+   "step": "«prep»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1583,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-prep/063-prep-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-prep/063-prep-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "064",
+   "suite": "t2_learning",
+   "route": "/app/#beruf",
+   "who": "student@desktop",
+   "step": "tab «beruf» opens with content",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1272,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-beruf/064-tab-beruf-opens-with-content-before.jpg",
+    "qa/evidence-private/t2_learning/app-beruf/064-tab-beruf-opens-with-content-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "065",
+   "suite": "t2_learning",
+   "route": "/app/#beruf",
+   "who": "student@desktop",
+   "step": "«beruf»: every clickable element is reachable with the keyboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 5,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "066",
+   "suite": "t2_learning",
+   "route": "/app/#beruf",
+   "who": "student@desktop",
+   "step": "«beruf»: first item opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1648,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-beruf/066-beruf-first-item-opens-before.jpg",
+    "qa/evidence-private/t2_learning/app-beruf/066-beruf-first-item-opens-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "067",
+   "suite": "t2_learning",
+   "route": "/app/#read (keyboard)",
+   "who": "student@desktop",
+   "step": "keyboard only: Tab to the first reading text, Enter opens it",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2785,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-read-keyboard/067-keyboard-only-tab-to-the-first-reading-text-enter-opens-it-before.jpg",
+    "qa/evidence-private/t2_learning/app-read-keyboard/067-keyboard-only-tab-to-the-first-reading-text-enter-opens-it-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "068",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "writing task: open, type, show the model answer (marks progress)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3605,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write/068-writing-task-open-type-show-the-model-answer-marks-progress-before.jpg",
+    "qa/evidence-private/t2_learning/app-write/068-writing-task-open-type-show-the-model-answer-marks-progress-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "069",
+   "suite": "t2_learning",
+   "route": "/app/#write",
+   "who": "student@desktop",
+   "step": "reload keeps the typed text and the progress mark",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2486,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write/069-reload-keeps-the-typed-text-and-the-progress-mark-before.jpg",
+    "qa/evidence-private/t2_learning/app-write/069-reload-keeps-the-typed-text-and-the-progress-mark-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "070",
+   "suite": "t2_learning",
+   "route": "/app/ (re-login)",
+   "who": "student@desktop",
+   "step": "logout and login again: progress still there",
+   "status": "Passed",
+   "reason": "",
+   "ms": 841,
+   "evidence": [
+    "qa/evidence/t2_learning/app-re-login/070-logout-and-login-again-progress-still-there-before.jpg",
+    "qa/evidence/t2_learning/app-re-login/070-logout-and-login-again-progress-still-there-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "071",
+   "suite": "t2_learning",
+   "route": "/app/#write (phone)",
+   "who": "student@phone",
+   "step": "second device (phone, empty browser) shows the done mark",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3207,
+   "evidence": [
+    "qa/evidence-private/t2_learning/app-write-phone/071-second-device-phone-empty-browser-shows-the-done-mark-before.jpg",
+    "qa/evidence-private/t2_learning/app-write-phone/071-second-device-phone-empty-browser-shows-the-done-mark-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "072",
+   "suite": "t2_learning",
+   "route": "books /a1",
+   "who": "student@desktop",
+   "step": "dashboard → books: one click signs in on the books site",
+   "status": "Passed",
+   "reason": "",
+   "ms": 201,
+   "evidence": [
+    "qa/evidence/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-before.jpg",
+    "qa/evidence/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "073",
+   "suite": "t2_learning",
+   "route": "books",
+   "who": "student@desktop",
+   "step": "release books installed for this student (23)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 0,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "074",
+   "suite": "t2_learning",
+   "route": "books /band1",
+   "who": "student@desktop",
+   "step": "book band 1: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1721,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band1/074-book-band-1-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band1/074-book-band-1-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "075",
+   "suite": "t2_learning",
+   "route": "books /band2",
+   "who": "student@desktop",
+   "step": "book band 2: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1590,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band2/075-book-band-2-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band2/075-book-band-2-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "076",
+   "suite": "t2_learning",
+   "route": "books /band3",
+   "who": "student@desktop",
+   "step": "book band 3: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2234,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band3/076-book-band-3-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band3/076-book-band-3-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "077",
+   "suite": "t2_learning",
+   "route": "books /band4",
+   "who": "student@desktop",
+   "step": "book band 4: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2253,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band4/077-book-band-4-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band4/077-book-band-4-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "078",
+   "suite": "t2_learning",
+   "route": "books /band5",
+   "who": "student@desktop",
+   "step": "book band 5: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2067,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band5/078-book-band-5-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band5/078-book-band-5-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "079",
+   "suite": "t2_learning",
+   "route": "books /band6",
+   "who": "student@desktop",
+   "step": "book band 6: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3138,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band6/079-book-band-6-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band6/079-book-band-6-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "080",
+   "suite": "t2_learning",
+   "route": "books /band7",
+   "who": "student@desktop",
+   "step": "book band 7: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2679,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band7/080-book-band-7-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band7/080-book-band-7-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "081",
+   "suite": "t2_learning",
+   "route": "books /band8",
+   "who": "student@desktop",
+   "step": "book band 8: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2686,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band8/081-book-band-8-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band8/081-book-band-8-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "082",
+   "suite": "t2_learning",
+   "route": "books /band9",
+   "who": "student@desktop",
+   "step": "book band 9: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2645,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band9/082-book-band-9-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band9/082-book-band-9-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "083",
+   "suite": "t2_learning",
+   "route": "books /band10",
+   "who": "student@desktop",
+   "step": "book band 10: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2748,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band10/083-book-band-10-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band10/083-book-band-10-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "084",
+   "suite": "t2_learning",
+   "route": "books /band11",
+   "who": "student@desktop",
+   "step": "book band 11: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 4788,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band11/084-book-band-11-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band11/084-book-band-11-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "085",
+   "suite": "t2_learning",
+   "route": "books /band12",
+   "who": "student@desktop",
+   "step": "book band 12: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2146,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band12/085-book-band-12-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band12/085-book-band-12-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "086",
+   "suite": "t2_learning",
+   "route": "books /band13",
+   "who": "student@desktop",
+   "step": "book band 13: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2151,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band13/086-book-band-13-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band13/086-book-band-13-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "087",
+   "suite": "t2_learning",
+   "route": "books /band14",
+   "who": "student@desktop",
+   "step": "book band 14: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1804,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band14/087-book-band-14-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band14/087-book-band-14-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "088",
+   "suite": "t2_learning",
+   "route": "books /band15",
+   "who": "student@desktop",
+   "step": "book band 15: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2214,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band15/088-book-band-15-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band15/088-book-band-15-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "089",
+   "suite": "t2_learning",
+   "route": "books /band16",
+   "who": "student@desktop",
+   "step": "book band 16: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2177,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band16/089-book-band-16-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band16/089-book-band-16-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "090",
+   "suite": "t2_learning",
+   "route": "books /band21",
+   "who": "student@desktop",
+   "step": "book band 21: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1147,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band21/090-book-band-21-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band21/090-book-band-21-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "091",
+   "suite": "t2_learning",
+   "route": "books /band22",
+   "who": "student@desktop",
+   "step": "book band 22: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1843,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band22/091-book-band-22-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band22/091-book-band-22-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "092",
+   "suite": "t2_learning",
+   "route": "books /band23",
+   "who": "student@desktop",
+   "step": "book band 23: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2290,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band23/092-book-band-23-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band23/092-book-band-23-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "093",
+   "suite": "t2_learning",
+   "route": "books /band24",
+   "who": "student@desktop",
+   "step": "book band 24: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2466,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band24/093-book-band-24-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band24/093-book-band-24-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "094",
+   "suite": "t2_learning",
+   "route": "books /band25",
+   "who": "student@desktop",
+   "step": "book band 25: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1649,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band25/094-book-band-25-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band25/094-book-band-25-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "095",
+   "suite": "t2_learning",
+   "route": "books /band26",
+   "who": "student@desktop",
+   "step": "book band 26: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1112,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band26/095-book-band-26-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band26/095-book-band-26-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "096",
+   "suite": "t2_learning",
+   "route": "books /band27",
+   "who": "student@desktop",
+   "step": "book band 27: every chapter × tab renders, media answer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1332,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-band27/096-book-band-27-every-chapter-tab-renders-media-answer-before.jpg",
+    "qa/evidence-private/t2_learning/books-band27/096-book-band-27-every-chapter-tab-renders-media-answer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "097",
+   "suite": "t2_learning",
+   "route": "books note sync",
+   "who": "student@desktop",
+   "step": "book note: typed → reload → restored → second device (fresh sign-in) sees it",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3873,
+   "evidence": [
+    "qa/evidence-private/t2_learning/books-note-sync/097-book-note-typed-reload-restored-second-device-fresh-sign-in--before.jpg",
+    "qa/evidence-private/t2_learning/books-note-sync/097-book-note-typed-reload-restored-second-device-fresh-sign-in--after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "note",
+   "suite": "t2_learning",
+   "route": "books media",
+   "who": "-",
+   "step": "media: 4167 files referenced; 3878 absent from the local test data but present in the live books index; 0 missing everywhere",
+   "status": "Passed",
+   "reason": "",
+   "evidence": []
+  }
+ ]
+}

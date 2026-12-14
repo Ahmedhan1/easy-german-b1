@@ -38,7 +38,7 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     await p.waitForSelector('#nav button[data-v]', { timeout: 20000 }); return true;
   }, { at: '/app/' });
   await S.step(A, 'the same mobile/e-mail cannot register twice', async () => {
-    const r = await api(p, '/api/auth/register', { first_name: 'X', last_name: 'Y', phone, email, password: pw }); return (r.s >= 400 && !(r.j && r.j.ok)) || `HTTP ${r.s} ${JSON.stringify(r.j)}`;
+    p.__expect4xx = true; const r = await api(p, '/api/auth/register', { first_name: 'X', last_name: 'Y', phone, email, password: pw }); p.__expect4xx = false; return (r.s >= 400 && !(r.j && r.j.ok)) || `HTTP ${r.s} ${JSON.stringify(r.j)}`;
   });
   await S.step(A, 'verification e-mail is written (mail mock) and the dashboard asks to confirm', async () => {
     await p.goto(BASE + '/app/'); await p.waitForSelector('#nav button[data-v]'); await p.waitForTimeout(600);
@@ -47,7 +47,9 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   await S.step(A, 'verification link confirms the address and is single-use', async () => {
     const link = (lastMail(email, 'verify').match(/https:\/\/dabeideutsch\.com(\/api\/auth\/verify\?t=[a-f0-9]{64})/) || [])[1];
     if (!link) return 'no link in the mail';
-    await p.goto(BASE + link); await p.waitForURL(/verified=1/, { timeout: 10000 });
+    // the link redirects to the live address (https://dabeideutsch.com/app/?verified=1): read the redirect, do not follow it
+    const first = await p.request.get(BASE + link, { maxRedirects: 0 }); if (!/\/app\/\?verified=1$/.test(first.headers().location || '')) return 'redirect ' + first.headers().location;
+    await p.goto(BASE + '/app/?verified=1'); await p.waitForSelector('#nav button[data-v]');
     const again = await p.request.get(BASE + link, { maxRedirects: 0 });
     return (sql(`SELECT email_verified v FROM users WHERE email='${email}'`)[0].v === 1 && /verify=failed/.test(again.headers().location || '')) || 'not verified or link reusable';
   });
@@ -93,7 +95,8 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     return (over <= 2 && vis > 3) || `overflow ${over}px, visible tabs ${vis}`;
   }, { at: '/app/ (phone)' });
   await S.step(A, 'session expiry: a removed session sends the student back to sign in, sign-in recovers', async () => {
-    sql(`DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email='${email}')`);
+    // sessions are signed cookies; the server ends them by the account's signed_out time (what «expired» means here)
+    sql(`UPDATE users SET signed_out = '${new Date(Date.now() + 1000).toISOString()}' WHERE email='${email}'`); await p.waitForTimeout(1200);
     await p.goto(BASE + '/app/'); await p.waitForURL(/\/account\//, { timeout: 15000 });
     await p.fill('#fL [name=login]', email); await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]);
     await p.waitForSelector('#nav button[data-v]'); return true;
@@ -113,8 +116,9 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   }, { at: '/account/reset/' });
   await S.step(S._C, 'log out on all devices ends every session', async () => {
     const q = S._C.page; await q.evaluate(() => { location.hash = '#acct'; }); await q.waitForSelector('#acctOutAll', { timeout: 10000 });
+    const copied = (await S._C.ctx.cookies()).filter((c) => c.name === 'dds').map((c) => `${c.name}=${c.value}`).join('; ');
     await q.click('#acctOutAll'); await q.waitForURL((u) => !/\/app\//.test(u.pathname), { timeout: 10000 });
-    return sql(`SELECT COUNT(*) n FROM sessions WHERE user_id=(SELECT id FROM users WHERE email='${email}')`)[0].n === 0 || 'sessions left';
+    const r = await fetch(BASE + '/api/me', { headers: { cookie: copied } }); return (copied && r.status === 401) || `copied cookie → /api/me ${r.status}`;
   }, { at: '/app/#acct' });
   // Google sign-in: the local copy answers a mock credential (GOOGLE_MOCK=1, only on 127.0.0.1); production is never used
   const G = await S.person('google-student', 'tablet');

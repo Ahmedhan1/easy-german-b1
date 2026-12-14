@@ -10,6 +10,8 @@ const { suite, sql, student, login, http, BASE, ENV_NAME, ADMIN_PW, ROOT } = req
 const { spawnSync } = require('child_process'); const fs = require('fs'), path = require('path');
 if (ENV_NAME !== 'local') { console.log('TEST 4 changes local arcade settings: local copy only'); process.exit(2); }
 const day = new Date().toISOString().slice(0, 10);
+// a paying student is asked «this costs one session – start?» before a new run: answer it like a student would
+const yes = async (p) => { const b = await p.waitForSelector('.ov[role=dialog] [data-v="1"]', { timeout: 5000 }).catch(() => null); if (b) await b.click(); return !!b; };
 
 (async () => {
   const S = await suite('t4_arcade', { title: 'TEST 4 – Arcade (every game and stage)' }).start();
@@ -43,20 +45,26 @@ const day = new Date().toISOString().slice(0, 10);
     });
     if ((A0.games || []).includes('last60')) {
       await S.step(A, 'last60 chapter 1: start, level choice, first scene', async () => {
-        await p.goto(BASE + '/arcade/'); await p.waitForSelector('[data-play="last60/c1"]', { timeout: 15000 }); await p.click('[data-play="last60/c1"]');
+        await p.goto(BASE + '/arcade/'); await p.waitForSelector('[data-play="last60/c1"]', { timeout: 15000 });
+        // «Später» first: nothing starts and no session is used
+        const left0 = (await p.evaluate(() => fetch('/api/me/arcade').then((r) => r.json()))).arcade.left;
+        await p.click('[data-play="last60/c1"]'); const no = await p.waitForSelector('.ov[role=dialog] [data-v="0"]', { timeout: 5000 }).catch(() => null);
+        if (!no) return 'no «costs one session» question before a new run'; await no.click(); await p.waitForTimeout(600);
+        const left1 = (await p.evaluate(() => fetch('/api/me/arcade').then((r) => r.json()))).arcade.left; if (left1 !== left0 || (await p.$('.stage'))) return `«Später» used a session (${left0} → ${left1}) or started the game`;
+        await p.click('[data-play="last60/c1"]'); await yes(p);
         await p.waitForSelector('.stage', { timeout: 15000 }); const lv = await p.waitForSelector('.ch [data-c="a"]', { timeout: 8000 }).catch(() => null); if (lv) await lv.click();
         await p.waitForTimeout(800); return true;
       }, { at: '/arcade/ last60 c1', private: true });
       await S.step(A, 'last60: save & exit → hub offers Continue → continue from the checkpoint', async () => {
         await p.click('#exitB'); await p.waitForSelector('.games', { timeout: 15000 }); const t = await p.textContent('[data-play="last60/c1"]');
-        await p.click('[data-play="last60/c1"]'); await p.waitForSelector('.stage', { timeout: 15000 }); await p.click('#exitB'); await p.waitForSelector('.games', { timeout: 15000 });
+        await p.click('[data-play="last60/c1"]'); if (await yes(p)) return 'continuing a saved run asked for a new session'; await p.waitForSelector('.stage', { timeout: 15000 }); await p.click('#exitB'); await p.waitForSelector('.games', { timeout: 15000 });
         return /Weiter|Continue|كمّل|Fortsetzen/i.test(t) || `button: ${t.trim()}`;
       }, { private: true });
     } else S.skip('last60 chapter 1 as a student', `not in this plan's games (${(A0.games || []).join(',')})`, '/arcade/ last60 c1');
     if ((A0.games || []).includes('lieordie')) {
       await S.step(A, 'LIE OR DIE: level map and stage 1 intro open', async () => {
         await p.goto(BASE + '/arcade/'); await p.waitForSelector('[data-lod]', { timeout: 15000 }); await p.click('[data-lod]');
-        await p.waitForSelector('.ltile[data-s="s0101"]', { timeout: 15000 }); await p.click('.ltile[data-s="s0101"]'); await p.waitForSelector('.lintro button, .lstage', { timeout: 15000 }); return true;
+        await p.waitForSelector('.ltile[data-s="s0101"]', { timeout: 15000 }); await p.click('.ltile[data-s="s0101"]'); await yes(p); await p.waitForSelector('.lintro button, .lstage', { timeout: 15000 }); return true;
       }, { at: '/arcade/ lieordie s0101', private: true });
     } else S.skip('LIE OR DIE as a student', 'not in this plan', '/arcade/ lieordie');
     if ((A0.games || []).includes('germanlife')) {

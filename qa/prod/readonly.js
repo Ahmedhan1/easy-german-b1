@@ -26,7 +26,7 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
           if (v.length) out.push('axe: ' + v.join(' ')); }
         if (dev === 'desktop') for (const h of await P.page.$$eval('a[href]', (as) => [...new Set(as.map((a) => a.href))])) if (h.startsWith(BASE) && !h.includes('#') && !linkSeen.has(h.split('?')[0])) linkSeen.set(h.split('?')[0], u);
         return !out.length || out.join('; ');
-      }, { at: u || '/', shots: dev === 'desktop' || ['/', '/account/', '/shop/', '/test/'].includes(u) });
+      }, { at: u || '/', shots: dev === 'desktop' || ['/', '/account/', '/shop/', '/test/'].includes(u) ? 'after' : false });   // a page load has no meaningful «before»
       await pause(300);
     }
     await P.close();

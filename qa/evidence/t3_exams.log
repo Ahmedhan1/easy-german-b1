@@ -1,0 +1,21 @@
+PASSED  /account/ | student signs in
+PASSED  /app/#exam | exam tab: instructions and a start button, no questions yet
+PASSED  /app/#exam | start: 60-minute server clock although the device clock is 2 h off; one attempt on the server
+PASSED  /app/#exam | question types present: multiple choice, written text, recordings
+PASSED  /app/#exam | answering moves the counter; part links scroll; the bar stays visible
+PASSED  /app/#exam | written answer typed; reload keeps answers and the same attempt
+PASSED  /app/#exam (expired session) | session expires in the middle: sign in again, the attempt and answers continue
+PASSED  /app/#exam (2nd device) | second tab/device opens the same attempt
+PASSED  /app/#exam (result) | hand-in asks for confirmation (final), result and review are shown
+PASSED  /app/#exam (result) | duplicate hand-in from the second device is refused: exactly one result
+PASSED  POST /api/me/exam (late) | hand-in after deadline + grace counts as time over (not passed)
+PASSED  /app/#prep | exam training shows four mock exams, marked as practice (not official)
+PASSED  /app/#prep | start: four module tabs and a running timer
+PASSED  /app/#prep | Lesen: every question answered
+PASSED  /app/#prep | Hören: a play is counted
+PASSED  /app/#prep | Schreiben: word counter follows the text
+PASSED  /app/#prep | reload continues the exam with answers kept
+PASSED  /app/#prep (result) | hand in: confirmation, result per module and review with the right answers
+PASSED  /app/#prep (result) | result saved in the progress (server copy)
+PASSED  /test/ | placement test opens with a start button
+20 passed, 0 failed, 0 blocked, 0 skipped

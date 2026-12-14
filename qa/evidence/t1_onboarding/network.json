@@ -1,0 +1,98 @@
+[
+ {
+  "who": "new-student@desktop",
+  "route": "/account/#register",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/app/",
+  "url": "/api/auth/register",
+  "method": "POST",
+  "status": 409,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/app/ (logout)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/account/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/account/",
+  "url": "/api/auth/login?lang=de",
+  "method": "POST",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "new-student@phone",
+  "route": "/account/ (phone)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/app/ (expired session)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@desktop",
+  "route": "/app/ (expired session)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "forgot@desktop",
+  "route": "/account/ (forgot)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "new-student@phone",
+  "route": "/account/reset/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "google-student@tablet",
+  "route": "/account/ (google)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "forgot@desktop",
+  "route": "/test/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ }
+]

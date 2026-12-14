@@ -1,0 +1,37 @@
+# TEST 3 – Exams (level exam, mock exam, placement test)
+
+Environment: **local** (local copy (wrangler pages dev, local D1/KV/R2)) · finished 2026-12-14T03:31:50.542Z
+
+Passed 20 · Failed 0 · Blocked 0 · Skipped 0 · console errors 1 · failed requests 2
+
+| # | route | who | step | status | reason | evidence |
+|---|---|---|---|---|---|---|
+| 001 | /account/ | student@phone | student signs in | Passed |  | [before](../../../qa/evidence/t3_exams/account/001-student-signs-in-before.jpg) [after](../../../qa/evidence/t3_exams/account/001-student-signs-in-after.jpg) |
+| 002 | /app/#exam | student@phone | exam tab: instructions and a start button, no questions yet | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam/002-exam-tab-instructions-and-a-start-button-no-questions-yet-before.jpg) [after](../../../qa/evidence/t3_exams/app-exam/002-exam-tab-instructions-and-a-start-button-no-questions-yet-after.jpg) |
+| 003 | /app/#exam | student@phone | start: 60-minute server clock although the device clock is 2 h off; one attempt on the server | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam/003-start-60-minute-server-clock-although-the-device-clock-is-2--before.jpg) [after](../../../qa/evidence/t3_exams/app-exam/003-start-60-minute-server-clock-although-the-device-clock-is-2--after.jpg) |
+| 004 | /app/#exam | student@phone | question types present: multiple choice, written text, recordings | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam/004-question-types-present-multiple-choice-written-text-recordin-before.jpg) [after](../../../qa/evidence/t3_exams/app-exam/004-question-types-present-multiple-choice-written-text-recordin-after.jpg) |
+| 005 | /app/#exam | student@phone | answering moves the counter; part links scroll; the bar stays visible | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam/005-answering-moves-the-counter-part-links-scroll-the-bar-stays--before.jpg) [after](../../../qa/evidence/t3_exams/app-exam/005-answering-moves-the-counter-part-links-scroll-the-bar-stays--after.jpg) |
+| 006 | /app/#exam | student@phone | written answer typed; reload keeps answers and the same attempt | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam/006-written-answer-typed-reload-keeps-answers-and-the-same-attem-before.jpg) [after](../../../qa/evidence/t3_exams/app-exam/006-written-answer-typed-reload-keeps-answers-and-the-same-attem-after.jpg) |
+| 007 | /app/#exam (expired session) | student@phone | session expires in the middle: sign in again, the attempt and answers continue | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam-expired-session/007-session-expires-in-the-middle-sign-in-again-the-attempt-and--before.jpg) [after](../../../qa/evidence/t3_exams/app-exam-expired-session/007-session-expires-in-the-middle-sign-in-again-the-attempt-and--after.jpg) |
+| 008 | /app/#exam (2nd device) | student-tab2@desktop | second tab/device opens the same attempt | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam-2nd-device/008-second-tab-device-opens-the-same-attempt-before.jpg) [after](../../../qa/evidence/t3_exams/app-exam-2nd-device/008-second-tab-device-opens-the-same-attempt-after.jpg) |
+| 009 | /app/#exam (result) | student@phone | hand-in asks for confirmation (final), result and review are shown | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam-result/009-hand-in-asks-for-confirmation-final-result-and-review-are-sh-before.jpg) [after](../../../qa/evidence/t3_exams/app-exam-result/009-hand-in-asks-for-confirmation-final-result-and-review-are-sh-after.jpg) |
+| 010 | /app/#exam (result) | student-tab2@desktop | duplicate hand-in from the second device is refused: exactly one result | Passed |  | [before](../../../qa/evidence/t3_exams/app-exam-result/010-duplicate-hand-in-from-the-second-device-is-refused-exactly--before.jpg) [after](../../../qa/evidence/t3_exams/app-exam-result/010-duplicate-hand-in-from-the-second-device-is-refused-exactly--after.jpg) |
+| 011 | POST /api/me/exam (late) | - | hand-in after deadline + grace counts as time over (not passed) | Passed |  |  |
+| 012 | /app/#prep | mock-student@desktop | exam training shows four mock exams, marked as practice (not official) | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/012-exam-training-shows-four-mock-exams-marked-as-practice-not-o-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/012-exam-training-shows-four-mock-exams-marked-as-practice-not-o-after.jpg) (private) |
+| 013 | /app/#prep | mock-student@desktop | start: four module tabs and a running timer | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/013-start-four-module-tabs-and-a-running-timer-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/013-start-four-module-tabs-and-a-running-timer-after.jpg) (private) |
+| 014 | /app/#prep | mock-student@desktop | Lesen: every question answered | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/014-lesen-every-question-answered-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/014-lesen-every-question-answered-after.jpg) (private) |
+| 015 | /app/#prep | mock-student@desktop | Hören: a play is counted | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/015-h-ren-a-play-is-counted-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/015-h-ren-a-play-is-counted-after.jpg) (private) |
+| 016 | /app/#prep | mock-student@desktop | Schreiben: word counter follows the text | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/016-schreiben-word-counter-follows-the-text-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/016-schreiben-word-counter-follows-the-text-after.jpg) (private) |
+| 017 | /app/#prep | mock-student@desktop | reload continues the exam with answers kept | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep/017-reload-continues-the-exam-with-answers-kept-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep/017-reload-continues-the-exam-with-answers-kept-after.jpg) (private) |
+| 018 | /app/#prep (result) | mock-student@desktop | hand in: confirmation, result per module and review with the right answers | Passed |  | [before](../../../qa/evidence-private/t3_exams/app-prep-result/018-hand-in-confirmation-result-per-module-and-review-with-the-r-before.jpg) [after](../../../qa/evidence-private/t3_exams/app-prep-result/018-hand-in-confirmation-result-per-module-and-review-with-the-r-after.jpg) (private) |
+| 019 | /app/#prep (result) | mock-student@desktop | result saved in the progress (server copy) | Passed |  | [before](../../../qa/evidence/t3_exams/app-prep-result/019-result-saved-in-the-progress-server-copy-before.jpg) [after](../../../qa/evidence/t3_exams/app-prep-result/019-result-saved-in-the-progress-server-copy-after.jpg) |
+| 020 | /test/ | visitor@tablet | placement test opens with a start button | Passed |  | [before](../../../qa/evidence/t3_exams/test/020-placement-test-opens-with-a-start-button-before.jpg) [after](../../../qa/evidence/t3_exams/test/020-placement-test-opens-with-a-start-button-after.jpg) |
+
+## Console / page errors
+
+- student-tab2@desktop · /app/#exam (result) · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+
+## Failed requests (not expected by the step)
+
+- student@phone · /app/#exam (expired session) · GET /api/me/exam → 401
+- student-tab2@desktop · /app/#exam (result) · POST /api/me/exam?lang=de → 403

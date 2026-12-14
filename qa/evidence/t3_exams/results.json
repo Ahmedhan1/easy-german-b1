@@ -1,0 +1,314 @@
+{
+ "summary": {
+  "suite": "t3_exams",
+  "title": "TEST 3 – Exams (level exam, mock exam, placement test)",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T03:31:50.542Z",
+  "passed": 20,
+  "failed": 0,
+  "blocked": 0,
+  "skipped": 0,
+  "console_errors": 1,
+  "failed_requests": 2
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "t3_exams",
+   "route": "/account/",
+   "who": "student@phone",
+   "step": "student signs in",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1509,
+   "evidence": [
+    "qa/evidence/t3_exams/account/001-student-signs-in-before.jpg",
+    "qa/evidence/t3_exams/account/001-student-signs-in-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "t3_exams",
+   "route": "/app/#exam",
+   "who": "student@phone",
+   "step": "exam tab: instructions and a start button, no questions yet",
+   "status": "Passed",
+   "reason": "",
+   "ms": 144,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam/002-exam-tab-instructions-and-a-start-button-no-questions-yet-before.jpg",
+    "qa/evidence/t3_exams/app-exam/002-exam-tab-instructions-and-a-start-button-no-questions-yet-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "003",
+   "suite": "t3_exams",
+   "route": "/app/#exam",
+   "who": "student@phone",
+   "step": "start: 60-minute server clock although the device clock is 2 h off; one attempt on the server",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2061,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam/003-start-60-minute-server-clock-although-the-device-clock-is-2--before.jpg",
+    "qa/evidence/t3_exams/app-exam/003-start-60-minute-server-clock-although-the-device-clock-is-2--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "004",
+   "suite": "t3_exams",
+   "route": "/app/#exam",
+   "who": "student@phone",
+   "step": "question types present: multiple choice, written text, recordings",
+   "status": "Passed",
+   "reason": "",
+   "ms": 97,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam/004-question-types-present-multiple-choice-written-text-recordin-before.jpg",
+    "qa/evidence/t3_exams/app-exam/004-question-types-present-multiple-choice-written-text-recordin-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "005",
+   "suite": "t3_exams",
+   "route": "/app/#exam",
+   "who": "student@phone",
+   "step": "answering moves the counter; part links scroll; the bar stays visible",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1242,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam/005-answering-moves-the-counter-part-links-scroll-the-bar-stays--before.jpg",
+    "qa/evidence/t3_exams/app-exam/005-answering-moves-the-counter-part-links-scroll-the-bar-stays--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "006",
+   "suite": "t3_exams",
+   "route": "/app/#exam",
+   "who": "student@phone",
+   "step": "written answer typed; reload keeps answers and the same attempt",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2968,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam/006-written-answer-typed-reload-keeps-answers-and-the-same-attem-before.jpg",
+    "qa/evidence/t3_exams/app-exam/006-written-answer-typed-reload-keeps-answers-and-the-same-attem-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "007",
+   "suite": "t3_exams",
+   "route": "/app/#exam (expired session)",
+   "who": "student@phone",
+   "step": "session expires in the middle: sign in again, the attempt and answers continue",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6071,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam-expired-session/007-session-expires-in-the-middle-sign-in-again-the-attempt-and--before.jpg",
+    "qa/evidence/t3_exams/app-exam-expired-session/007-session-expires-in-the-middle-sign-in-again-the-attempt-and--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "008",
+   "suite": "t3_exams",
+   "route": "/app/#exam (2nd device)",
+   "who": "student-tab2@desktop",
+   "step": "second tab/device opens the same attempt",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1274,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam-2nd-device/008-second-tab-device-opens-the-same-attempt-before.jpg",
+    "qa/evidence/t3_exams/app-exam-2nd-device/008-second-tab-device-opens-the-same-attempt-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "009",
+   "suite": "t3_exams",
+   "route": "/app/#exam (result)",
+   "who": "student@phone",
+   "step": "hand-in asks for confirmation (final), result and review are shown",
+   "status": "Passed",
+   "reason": "",
+   "ms": 590,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam-result/009-hand-in-asks-for-confirmation-final-result-and-review-are-sh-before.jpg",
+    "qa/evidence/t3_exams/app-exam-result/009-hand-in-asks-for-confirmation-final-result-and-review-are-sh-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "010",
+   "suite": "t3_exams",
+   "route": "/app/#exam (result)",
+   "who": "student-tab2@desktop",
+   "step": "duplicate hand-in from the second device is refused: exactly one result",
+   "status": "Passed",
+   "reason": "",
+   "ms": 4846,
+   "evidence": [
+    "qa/evidence/t3_exams/app-exam-result/010-duplicate-hand-in-from-the-second-device-is-refused-exactly--before.jpg",
+    "qa/evidence/t3_exams/app-exam-result/010-duplicate-hand-in-from-the-second-device-is-refused-exactly--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "011",
+   "suite": "t3_exams",
+   "route": "POST /api/me/exam (late)",
+   "who": "-",
+   "step": "hand-in after deadline + grace counts as time over (not passed)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 9454,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "012",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "exam training shows four mock exams, marked as practice (not official)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1279,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/012-exam-training-shows-four-mock-exams-marked-as-practice-not-o-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/012-exam-training-shows-four-mock-exams-marked-as-practice-not-o-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "013",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "start: four module tabs and a running timer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2294,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/013-start-four-module-tabs-and-a-running-timer-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/013-start-four-module-tabs-and-a-running-timer-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "014",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "Lesen: every question answered",
+   "status": "Passed",
+   "reason": "",
+   "ms": 764,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/014-lesen-every-question-answered-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/014-lesen-every-question-answered-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "015",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "Hören: a play is counted",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1835,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/015-h-ren-a-play-is-counted-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/015-h-ren-a-play-is-counted-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "016",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "Schreiben: word counter follows the text",
+   "status": "Passed",
+   "reason": "",
+   "ms": 102,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/016-schreiben-word-counter-follows-the-text-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/016-schreiben-word-counter-follows-the-text-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "017",
+   "suite": "t3_exams",
+   "route": "/app/#prep",
+   "who": "mock-student@desktop",
+   "step": "reload continues the exam with answers kept",
+   "status": "Passed",
+   "reason": "",
+   "ms": 415,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep/017-reload-continues-the-exam-with-answers-kept-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep/017-reload-continues-the-exam-with-answers-kept-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "018",
+   "suite": "t3_exams",
+   "route": "/app/#prep (result)",
+   "who": "mock-student@desktop",
+   "step": "hand in: confirmation, result per module and review with the right answers",
+   "status": "Passed",
+   "reason": "",
+   "ms": 249,
+   "evidence": [
+    "qa/evidence-private/t3_exams/app-prep-result/018-hand-in-confirmation-result-per-module-and-review-with-the-r-before.jpg",
+    "qa/evidence-private/t3_exams/app-prep-result/018-hand-in-confirmation-result-per-module-and-review-with-the-r-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "019",
+   "suite": "t3_exams",
+   "route": "/app/#prep (result)",
+   "who": "mock-student@desktop",
+   "step": "result saved in the progress (server copy)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2054,
+   "evidence": [
+    "qa/evidence/t3_exams/app-prep-result/019-result-saved-in-the-progress-server-copy-before.jpg",
+    "qa/evidence/t3_exams/app-prep-result/019-result-saved-in-the-progress-server-copy-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "020",
+   "suite": "t3_exams",
+   "route": "/test/",
+   "who": "visitor@tablet",
+   "step": "placement test opens with a start button",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1723,
+   "evidence": [
+    "qa/evidence/t3_exams/test/020-placement-test-opens-with-a-start-button-before.jpg",
+    "qa/evidence/t3_exams/test/020-placement-test-opens-with-a-start-button-after.jpg"
+   ],
+   "private": false
+  }
+ ]
+}

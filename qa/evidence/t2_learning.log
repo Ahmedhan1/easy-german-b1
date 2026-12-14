@@ -1,0 +1,122 @@
+PASSED  /account/ | enrolled student signs in
+PASSED  /app/#learn | tab «learn» opens with content
+PASSED  /app/#learn | «learn» level A1: list renders, media answer
+PASSED  /app/#learn | «learn» level A2: list renders, media answer
+PASSED  /app/#learn | «learn» level B1: list renders, media answer
+PASSED  /app/#learn | «learn» level B2: list renders, media answer
+PASSED  /app/#learn | «learn»: every clickable element is reachable with the keyboard
+PASSED  /app/#learn | «learn»: first item opens
+PASSED  /app/#gram | tab «gram» opens with content
+PASSED  /app/#gram | «gram» level A1: list renders, media answer
+PASSED  /app/#gram | «gram» level A2: list renders, media answer
+PASSED  /app/#gram | «gram» level B1: list renders, media answer
+PASSED  /app/#gram | «gram» level B2: list renders, media answer
+PASSED  /app/#gram | «gram»: every clickable element is reachable with the keyboard
+PASSED  /app/#gram | «gram»: first item opens
+PASSED  /app/#read | tab «read» opens with content
+PASSED  /app/#read | «read» level A1: list renders, media answer
+PASSED  /app/#read | «read» level A2: list renders, media answer
+PASSED  /app/#read | «read» level B1: list renders, media answer
+PASSED  /app/#read | «read» level B2: list renders, media answer
+PASSED  /app/#read | «read»: every clickable element is reachable with the keyboard
+SKIPPED /app/#read | «read»: first item opens — no item to open on this tab
+PASSED  /app/#hear | tab «hear» opens with content
+PASSED  /app/#hear | «hear» level A1: list renders, media answer
+PASSED  /app/#hear | «hear» level A2: list renders, media answer
+PASSED  /app/#hear | «hear» level B1: list renders, media answer
+PASSED  /app/#hear | «hear» level B2: list renders, media answer
+PASSED  /app/#hear | «hear»: every clickable element is reachable with the keyboard
+PASSED  /app/#hear | «hear»: first item opens
+PASSED  /app/#words | tab «words» opens with content
+PASSED  /app/#words | «words»: every clickable element is reachable with the keyboard
+PASSED  /app/#words | «words»: first item opens
+PASSED  /app/#write | tab «write» opens with content
+PASSED  /app/#write | «write» level A1: list renders, media answer
+PASSED  /app/#write | «write» level A2: list renders, media answer
+PASSED  /app/#write | «write» level B1: list renders, media answer
+PASSED  /app/#write | «write» level B2: list renders, media answer
+PASSED  /app/#write | «write»: every clickable element is reachable with the keyboard
+PASSED  /app/#write | «write»: first item opens
+PASSED  /app/#speak | tab «speak» opens with content
+PASSED  /app/#speak | «speak» level A1: list renders, media answer
+PASSED  /app/#speak | «speak» level A2: list renders, media answer
+PASSED  /app/#speak | «speak» level B1: list renders, media answer
+PASSED  /app/#speak | «speak» level B2: list renders, media answer
+PASSED  /app/#speak | «speak»: every clickable element is reachable with the keyboard
+PASSED  /app/#speak | «speak»: first item opens
+PASSED  /app/#watch | tab «watch» opens with content
+PASSED  /app/#watch | «watch»: every clickable element is reachable with the keyboard
+SKIPPED /app/#watch | «watch»: first item opens — no item to open on this tab
+PASSED  /app/#fun | tab «fun» opens with content
+PASSED  /app/#fun | «fun» level A1: list renders, media answer
+PASSED  /app/#fun | «fun» level A2: list renders, media answer
+PASSED  /app/#fun | «fun» level B1: list renders, media answer
+PASSED  /app/#fun | «fun» level B2: list renders, media answer
+PASSED  /app/#fun | «fun»: every clickable element is reachable with the keyboard
+PASSED  /app/#fun | «fun»: first item opens
+PASSED  /app/#prep | tab «prep» opens with content
+PASSED  /app/#prep | «prep» level A1: list renders, media answer
+PASSED  /app/#prep | «prep» level A2: list renders, media answer
+PASSED  /app/#prep | «prep» level B1: list renders, media answer
+PASSED  /app/#prep | «prep» level B2: list renders, media answer
+PASSED  /app/#prep | «prep»: every clickable element is reachable with the keyboard
+PASSED  /app/#prep | «prep»: first item opens
+PASSED  /app/#beruf | tab «beruf» opens with content
+PASSED  /app/#beruf | «beruf»: every clickable element is reachable with the keyboard
+PASSED  /app/#beruf | «beruf»: first item opens
+PASSED  /app/#read (keyboard) | keyboard only: Tab to the first reading text, Enter opens it
+PASSED  /app/#write | writing task: open, type, show the model answer (marks progress)
+PASSED  /app/#write | reload keeps the typed text and the progress mark
+PASSED  /app/ (re-login) | logout and login again: progress still there
+PASSED  /app/#write (phone) | second device (phone, empty browser) shows the done mark
+PASSED  books /a1 | dashboard → books: one click signs in on the books site
+PASSED  books | release books installed for this student (23)
+   band 1: 13 chapters, 179 media files
+PASSED  books /band1 | book band 1: every chapter × tab renders, media answer
+   band 2: 13 chapters, 181 media files
+PASSED  books /band2 | book band 2: every chapter × tab renders, media answer
+   band 3: 13 chapters, 182 media files
+PASSED  books /band3 | book band 3: every chapter × tab renders, media answer
+   band 4: 13 chapters, 170 media files
+PASSED  books /band4 | book band 4: every chapter × tab renders, media answer
+   band 5: 12 chapters, 158 media files
+PASSED  books /band5 | book band 5: every chapter × tab renders, media answer
+   band 6: 32 chapters, 249 media files
+PASSED  books /band6 | book band 6: every chapter × tab renders, media answer
+   band 7: 32 chapters, 213 media files
+PASSED  books /band7 | book band 7: every chapter × tab renders, media answer
+   band 8: 32 chapters, 253 media files
+PASSED  books /band8 | book band 8: every chapter × tab renders, media answer
+   band 9: 32 chapters, 239 media files
+PASSED  books /band9 | book band 9: every chapter × tab renders, media answer
+   band 10: 33 chapters, 245 media files
+PASSED  books /band10 | book band 10: every chapter × tab renders, media answer
+   band 11: 42 chapters, 387 media files
+PASSED  books /band11 | book band 11: every chapter × tab renders, media answer
+   band 12: 23 chapters, 180 media files
+PASSED  books /band12 | book band 12: every chapter × tab renders, media answer
+   band 13: 23 chapters, 179 media files
+PASSED  books /band13 | book band 13: every chapter × tab renders, media answer
+   band 14: 21 chapters, 168 media files
+PASSED  books /band14 | book band 14: every chapter × tab renders, media answer
+   band 15: 23 chapters, 184 media files
+PASSED  books /band15 | book band 15: every chapter × tab renders, media answer
+   band 16: 23 chapters, 183 media files
+PASSED  books /band16 | book band 16: every chapter × tab renders, media answer
+   band 21: 25 chapters, 108 media files
+PASSED  books /band21 | book band 21: every chapter × tab renders, media answer
+   band 22: 36 chapters, 135 media files
+PASSED  books /band22 | book band 22: every chapter × tab renders, media answer
+   band 23: 43 chapters, 158 media files
+PASSED  books /band23 | book band 23: every chapter × tab renders, media answer
+   band 24: 41 chapters, 147 media files
+PASSED  books /band24 | book band 24: every chapter × tab renders, media answer
+   band 25: 28 chapters, 104 media files
+PASSED  books /band25 | book band 25: every chapter × tab renders, media answer
+   band 26: 20 chapters, 76 media files
+PASSED  books /band26 | book band 26: every chapter × tab renders, media answer
+   band 27: 24 chapters, 89 media files
+PASSED  books /band27 | book band 27: every chapter × tab renders, media answer
+PASSED  books note sync | book note: typed → reload → restored → second device (fresh sign-in) sees it
+media files checked: 4167, missing locally but present in the live books: 3878, missing everywhere: 0
+96 passed, 0 failed, 0 blocked, 2 skipped
