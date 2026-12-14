@@ -1260,9 +1260,11 @@ async function studentApi(req, env, p, ctx) {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
     const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+    // the site language (i18n.js adds ?lang= to every link to the books) goes to the books site, which keeps it in its own cookie
+    const lg = ["ar", "en", "de"].includes(new URL(req.url).searchParams.get("lang") || "") ? new URL(req.url).searchParams.get("lang") : "";
     const E = await entitlements(env, req, u);
-    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + to);
-    return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
+    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + to + (lg ? (to.includes("?") ? "&" : "?") + "lang=" + lg : ""));
+    return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to) + (lg ? "&lang=" + lg : ""));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
   if (p === "/api/me/videos" && Mth === "GET") {

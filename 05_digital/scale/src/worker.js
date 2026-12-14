@@ -705,8 +705,10 @@ async function handle(req, env) {
       return new Response(null, { status: 302, headers: { Location: t ? `https://${canon}/sso?t=${encodeURIComponent(t)}&to=${encodeURIComponent(to)}` : `https://${canon}${to}`, "Cache-Control": "no-store" } });
     }
     if (p === "/sso" && req.method === "GET") {
-      const tk = u.searchParams.get("t") || "", to = SSO_TO.test(u.searchParams.get("to") || "") ? u.searchParams.get("to") : "/", t = await ssoRead(env, tk);
-      if (t && s && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store" } });
+      // the language chosen on dabeideutsch.com comes along (?lang=, from /api/me/books): it is kept for the book page and in the cookie "bl"
+      const tk = u.searchParams.get("t") || "", to0 = SSO_TO.test(u.searchParams.get("to") || "") ? u.searchParams.get("to") : "/", t = await ssoRead(env, tk);
+      const to = SL.set ? to0 + (to0.includes("?") ? "&" : "?") + "lang=" + lang : to0;
+      if (t && s && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...(SL.set ? { "Set-Cookie": SL.set } : {}) } });
       if (!t) return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: LOGIN_BOX(maxDev(env), lang, `<p class="err" role="alert">${ST[lang].expired}</p>`) + LOGIN_JS }, 200, { "Referrer-Policy": "no-referrer" });
       return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F4DA}</div><h1>${esc(t.n || "")}</h1><p id="m" class="muted" role="status">${ST[lang].opening}</p></div>
 <script>${LOGIN_FN}(async()=>{const m=document.getElementById('m');try{const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sso:${JSON.stringify(tk).replace(/</g, "\\u003c")},id:devId(),fp:await fp(),hw:await hw(),name:devName()})});const j=await r.json();if(j.ok){history.replaceState(null,'','/');location.replace(${JSON.stringify(to)});return}m.className='err';m.textContent=j.error||'?'}catch(e){m.className='err';m.textContent=${JSON.stringify(ST[lang].noConn)}}})();<\/script>` }, 200, { "Referrer-Policy": "no-referrer" });

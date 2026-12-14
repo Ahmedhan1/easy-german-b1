@@ -37,7 +37,7 @@ jobs:
   deploy:
     if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # the first Arcade upload to production sends ~2,600 files (run 49076524507 hit 30 min)
+    timeout-minutes: 150  # owner-approved (≤ 180); run 49243162267 hit 75 min uploading ~5,000 Arcade files with one wrangler per file (now curl + progress kept per batch)
     # the Cloudflare token is given only to the steps that call Cloudflare (step env CF below), never to the whole job
     steps:
       - name: Which commit
@@ -138,7 +138,7 @@ jobs:
             c=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u $c"; [ "$c" -lt 500 ] || exit 1; done
       # any failure after a deploy step puts back what was live before (API calls only, no upload); student data is untouched
       - name: Roll back after a failure
-        if: failure() && steps.prev.outcome == 'success'
+        if: (failure() || cancelled()) && steps.prev.outcome == 'success'   # also after a time-out: never leave half a release live
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         run: |
           A=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects; rc=0

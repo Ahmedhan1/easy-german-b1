@@ -124,6 +124,11 @@ window.DD_SITE = "https://dabeideutsch.com";
   }
   // back/forward cache: a page restored from memory may show the previous language
   addEventListener("pageshow", (e) => { if (!e.persisted) return; let p = null; try { p = localStorage.getItem("dd_lang"); } catch {} if (LANGS.includes(p) && p !== pref) location.reload(); });
-  window.I18N = { lang: cur, pref, forced, twin, langs: LANGS, t, L, apply, set, dict: D };
+  // The books site (books.dabeideutsch.com, reached through /api/me/books) is another address with its own language memory:
+  // every link there carries the language chosen here, set just before the link is followed (click, middle click, keyboard, touch).
+  const toBooks = (a) => { try { const u = new URL(a.href, location.href); if (!(u.origin === location.origin && u.pathname === "/api/me/books") && !/^books\.dabeideutsch\.com$/.test(u.hostname)) return;
+    if (u.searchParams.get("lang") !== pref) { u.searchParams.set("lang", pref); a.href = u.toString(); } } catch {} };
+  ["pointerdown", "click", "auxclick", "keydown", "focusin"].forEach((ev) => addEventListener(ev, (e) => { const a = e.target && e.target.closest && e.target.closest("a[href]"); if (a) toBooks(a); }, true));
+  window.I18N = { lang: cur, pref, forced, twin, langs: LANGS, t, L, apply, set, dict: D, toBooks };
   document.addEventListener("DOMContentLoaded", () => { apply(); requestAnimationFrame(() => root.classList.remove("i18n-wait")); });
 })();
