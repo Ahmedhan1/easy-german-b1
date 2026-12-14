@@ -1263,7 +1263,7 @@ async function studentApi(req, env, p, ctx) {
     // the site language (i18n.js adds ?lang= to every link to the books) goes to the books site, which keeps it in its own cookie
     const lg = ["ar", "en", "de"].includes(new URL(req.url).searchParams.get("lang") || "") ? new URL(req.url).searchParams.get("lang") : "";
     const E = await entitlements(env, req, u);
-    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + to + (lg ? (to.includes("?") ? "&" : "?") + "lang=" + lg : ""));
+    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + (lg ? (([pth, hs]) => pth + (pth.includes("?") ? "&" : "?") + "lang=" + lg + (hs != null ? "#" + hs : ""))(to.split(/#(.*)/s)) : to));   // lang before any #anchor
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to) + (lg ? "&lang=" + lg : ""));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)

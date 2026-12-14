@@ -707,7 +707,8 @@ async function handle(req, env) {
     if (p === "/sso" && req.method === "GET") {
       // the language chosen on dabeideutsch.com comes along (?lang=, from /api/me/books): it is kept for the book page and in the cookie "bl"
       const tk = u.searchParams.get("t") || "", to0 = SSO_TO.test(u.searchParams.get("to") || "") ? u.searchParams.get("to") : "/", t = await ssoRead(env, tk);
-      const to = SL.set ? to0 + (to0.includes("?") ? "&" : "?") + "lang=" + lang : to0;
+      // lang goes into the query, before any "#k3" chapter anchor (after it, it broke the anchor and was not read)
+      const to = SL.set ? (([pth, hs]) => pth + (pth.includes("?") ? "&" : "?") + "lang=" + lang + (hs != null ? "#" + hs : ""))(to0.split(/#(.*)/s)) : to0;
       if (t && s && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...(SL.set ? { "Set-Cookie": SL.set } : {}) } });
       if (!t) return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: LOGIN_BOX(maxDev(env), lang, `<p class="err" role="alert">${ST[lang].expired}</p>`) + LOGIN_JS }, 200, { "Referrer-Policy": "no-referrer" });
       return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F4DA}</div><h1>${esc(t.n || "")}</h1><p id="m" class="muted" role="status">${ST[lang].opening}</p></div>

@@ -42,8 +42,10 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     // one click into that chapter of the book
     // the book opens in the same tab (audit #70: a new tab from the sign-in redirect was blocked in some browsers)
     await sp.click('#contC .btn.gold'); const bp = sp;
-    await bp.waitForURL(/\/band2\/#k3/, { timeout: 15000 }).catch(() => {});
-    ok('one click opens the book at that chapter', bp.url() === BK + '/band2/#k3', bp.url());
+    await bp.waitForURL(/\/band2\/(\?[^#]*)?#k3/, { timeout: 15000 }).catch(() => {});
+    // the book at that chapter: the band page with the chapter anchor intact; the app's language comes along as ?lang= (before the anchor)
+    { const u = new URL(bp.url()); ok('one click opens the book at that chapter', u.origin === new URL(BK).origin && u.pathname === '/band2/' && u.hash === '#k3', bp.url());
+      ok('the chapter link carries the app language (?lang=, the #k3 anchor unbroken)', u.searchParams.get('lang') === 'ar', bp.url()); }
     // Germany step by step in three languages
     for (const lg of ['ar', 'en', 'de']) {
       await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-l]');
