@@ -144,7 +144,7 @@
   function confirmBox(msg) {
     return new Promise((res) => {
       const o = document.createElement("div"); o.className = "ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", msg);
-      o.innerHTML = `<div class="gbox" style="max-width:440px"><p style="margin:0 0 14px;font-size:18px">${esc(msg)}</p><div class="gbar"><button class="abtn ghost" data-v="0">${T.no}</button><button class="abtn" data-v="1">${T.yes}</button></div></div>`;
+      o.innerHTML = `<div class="gbox" style="max-width:440px"><p style="margin:0 0 14px;font-size:18px">${esc(msg)}</p><div class="gactions"><button class="abtn ghost" data-v="0">${T.no}</button><button class="abtn" data-v="1">${T.yes}</button></div></div>`;
       document.body.append(o); $("[data-v='1']", o).focus();
       o.onclick = (e) => { const b = e.target.closest("[data-v]"); if (b) { o.remove(); res(b.dataset.v === "1"); } };
       o.onkeydown = (e) => { if (e.key === "Escape") { o.remove(); res(false); } };
@@ -219,7 +219,7 @@
     }
     function hud(save) {
       if (!S) return;
-      const bar = (v, c) => `<i class="gbar" style="--v:${v}%;--c:${c}" aria-hidden="true"></i>`;
+      const bar = (v, c) => `<i class="ghud-meter" style="--v:${v}%;--c:${c}" aria-hidden="true"></i>`;
       const el = $("#ghud", host);
       const cur = save || el.dataset.save || "saved"; el.dataset.save = cur;
       el.innerHTML = (G === "last60" ? `<span class="gtime"><b>${esc(E.clock || "")}</b> ${esc(E.title.de)}</span>
@@ -537,7 +537,7 @@
           <label>${T.motion}<select data-k="motion"><option value="1" ${P.motion ? "selected" : ""}>${T.on}</option><option value="0" ${P.motion ? "" : "selected"}>${T.off}</option></select></label>
           <label>${T.sound}<input type="range" min="0" max="1" step="0.1" value="${P.vol}" data-k="vol"></label></div>`;
       }
-      o.innerHTML = `<div class="gbox wide gpanelbox">${h}<div class="gbar"><button class="abtn" data-x>OK</button></div></div>`;
+      o.innerHTML = `<div class="gbox wide gpanelbox">${h}<div class="gactions"><button class="abtn" data-x>OK</button></div></div>`;
       document.body.append(o); $("[data-x]", o).focus();
       const fin = () => { o.remove(); document.removeEventListener("keydown", esc2); };
       const esc2 = (e) => { if (e.key === "Escape") fin(); };

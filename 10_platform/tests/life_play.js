@@ -106,8 +106,17 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     ok(/Lina/.test(rc) && /Jonas/.test(rc), `${name}: recap lists relationships`);
     ok(await p.$$eval('.grgrid section', (a) => a.length) === 4, `${name}: recap: decisions, phrases, journal, changes`);
     await shot('11_recap');
-    for (const k of ['tasks', 'map']) { await p.click(`[data-p2="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('12_' + k); await p.click('.ov [data-x]'); }
-    for (const k of ['people', 'journal', 'wallet', 'settings']) { await p.click(`.ghud [data-p="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('13_' + k); await p.click('.ov [data-x]'); }
+    // PQ-16: the panel's OK button is really on screen – fully inside its bar and its dialog, ≥ 44 px, and the point a
+    // finger taps is the button itself (the HUD meter class used to shrink the bar to 4 px and hide the button)
+    const okBtn = (k) => p.$eval('.ov [data-x]', (x) => { const r = x.getBoundingClientRect(), bar = x.parentElement.getBoundingClientRect(), box = x.closest('.gbox').getBoundingClientRect();
+      const inside = (a, o) => a.left >= o.left - 1 && a.right <= o.right + 1 && a.top >= o.top - 1 && a.bottom <= o.bottom + 1;
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { h: Math.round(r.height), w: Math.round(r.width), inBar: inside(r, bar), inBox: inside(r, box), hit: !!hit && (hit === x || x.contains(hit)), cls: x.parentElement.className }; })
+      .then((m) => ok(m.h >= 44 && m.w >= 44 && m.inBar && m.inBox && m.hit, `${name}: panel «${k}» OK button visible and tappable ${JSON.stringify(m)}`));
+    const meter = await p.$eval('.ghud-meter', (x) => getComputedStyle(x).height).catch(() => null);
+    ok(meter === '4px', `${name}: HUD meter keeps its own 4 px component (${meter})`);
+    for (const k of ['tasks', 'map']) { await p.click(`[data-p2="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('12_' + k); await okBtn(k); await p.click('.ov [data-x]'); }
+    for (const k of ['people', 'journal', 'wallet', 'settings']) { await p.click(`.ghud [data-p="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('13_' + k); await okBtn(k); await p.click('.ov [data-x]'); }
     ok(/fiktiv|fictional|وهمية/.test(await p.evaluate(() => document.body.innerText + document.querySelector('.ghud').innerHTML)), `${name}: money labelled fictional`);
     await p.click('[data-fin]');
     ok(await p.waitForSelector('.gep.won[data-e="s01e01"]', { timeout: 20000 }).then(() => true).catch(() => false), `${name}: episode marked done`);

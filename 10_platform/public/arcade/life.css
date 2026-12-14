@@ -22,11 +22,12 @@
 .ghud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(10px,env(safe-area-inset-left));background:rgba(6,8,15,.92);border-bottom:1px solid rgba(255,255,255,.07);z-index:3;font-size:13px}
 .ghud .sp{flex:1}.gtime b{font:800 15px var(--fl);color:#FFF3D6}
 .gstat{display:grid;grid-template-columns:auto auto;column-gap:6px;align-items:baseline}.gstat small{color:#9AA6C1}.gstat b{font:800 14px var(--fl)}
-.gbar{grid-column:1/3;display:block;height:4px;width:70px;border-radius:4px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}.gbar::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--c)}
+/* HUD meter (trust/energy bar) – its own component, never shared with dialog action bars */
+.ghud-meter{grid-column:1/3;display:block;height:4px;width:70px;border-radius:4px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}.ghud-meter::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--c)}
 .gsave{font-size:12px;color:#7BD389}.gsave.saving{color:#E8C14A}.gsave.offline{color:#FF8A65;font-weight:700}
 .ghud .ib,.gstage .ib{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#E9EDF6;font-size:18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .ib.sm{width:38px;height:38px;font-size:15px}
-@media (max-width:760px){.gstat:nth-of-type(3),.gstat:nth-of-type(4){display:none}.gbar{width:46px}.ghud{gap:6px}.ghud .ib{width:38px;height:38px}}
+@media (max-width:760px){.gstat:nth-of-type(3),.gstat:nth-of-type(4){display:none}.ghud-meter{width:46px}.ghud{gap:6px}.ghud .ib{width:38px;height:38px}}
 .gview{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#000}
 .gpic{position:absolute;inset:0}.gpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;will-change:transform}
 .gpic img.in{opacity:1}
@@ -83,7 +84,8 @@
 .ghook{font:italic 700 20px Georgia,serif;color:#FFF3D6;margin:4px 0}.gcred{font-size:12px}
 .gbox{background:#0F1628;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;max-width:560px;width:calc(100% - 24px);max-height:90dvh;overflow:auto;color:#E9EDF6}
 .gbox.wide{max-width:860px}.gbox h2{margin:0 0 10px;font:800 22px var(--fl)}.gbox h3{margin:14px 0 6px;font:800 16px var(--fl);color:#E8B64A}
-.gbar{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+/* dialog/panel action bar (OK, yes/no) */
+.gactions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:14px}.gactions .abtn{min-height:44px;min-width:88px}
 .ginsimg{position:relative;border-radius:12px;overflow:hidden}.ginsimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .glab{position:absolute;transform:translate(-50%,-50%);font:700 clamp(11px,1.6vw,17px)/1 "Courier New",monospace;color:#2B2418;background:rgba(238,230,210,.92);padding:3px 6px;border-radius:3px;letter-spacing:.04em}
 .glab:empty{display:none}
