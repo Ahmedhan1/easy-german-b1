@@ -99,6 +99,9 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   }, { at: '/app/ (phone)' });
   await S.step(A, 'session expiry: a removed session sends the student back to sign in, sign-in recovers', async () => {
     // sessions are signed cookies; the server ends them by the account's signed_out time (what «expired» means here)
+    // the app adds this column lazily (POST /api/auth/logout-all: ALTER TABLE … ADD COLUMN signed_out); a fresh CI
+    // database does not have it yet, so add it the same way first (an «already exists» error is expected and ignored)
+    try { sql('ALTER TABLE users ADD COLUMN signed_out TEXT'); } catch {}
     sql(`UPDATE users SET signed_out = '${new Date(Date.now() + 1000).toISOString()}' WHERE email='${email}'`); await p.waitForTimeout(1200);
     await p.goto(BASE + '/app/'); await p.waitForURL(/\/account\//, { timeout: 15000 });
     await p.fill('#fL [name=login]', email); await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]);
