@@ -172,3 +172,45 @@ The earlier hand-typed command list was replaced, because it built from the oper
 - **Dashboard alternative:** Workers & Pages → `dabeideutsch` → Deployments → `62e9bbb9` → Rollback (mirror `easydeutsch` → `9eaa4f50`).
 - **When:** `deploy_release.sh` rolls back automatically when the live checks fail. Roll back by hand for any data-isolation failure or failed fix check in the behaviour run (rules in `RELEASE_PROCEDURE.md`).
 - **Database:** needs no rollback. The new tables are additive, and the old code ignores them.
+
+## R7 (2026-12-14): deployment safety check before the website
+
+All IDs read from Cloudflare by the read-only step of workflow «Arcade media» (runs 49283967224 and 49284905135).
+
+| Component | Live now | Commit | Rollback target (R6) |
+|---|---|---|---|
+| dabeideutsch.com (Pages `dabeideutsch`) | `a7ee630f-766f-45b0-ba80-2f1ca70b5a6a` | 8505da8 (R6) | — (this is R6) |
+| easydeutsch.pages.dev | `061634a8-dcee-4710-9899-928e08accdad` | 2ce4430 (R7) | `03b10609-3c4c-4e68-8261-7dff5f7a2f8b` (8505da8) |
+| Books Worker `easygerman-a1` | `932fca8e-72d2-4398-9e6c-858125025d35` @ 100 % (since 10:42 UTC) | 2ce4430 (R7) | `b72d7a74-87dc-46c6-a8bc-9a0925f64199` |
+
+History of the attempts:
+1. Run 49224829140 (dad6794a): full check failed (flow97c, QA-A11Y-05) → nothing deployed.
+2. Run 49243162267 (2ce44307): full check 4/4 passed; books Worker 932fca8e deployed and verified live
+   (`verify_live.sh --books-only`), easydeutsch deployed; the job then stopped at its 75-minute limit while uploading
+   Arcade media (one wrangler process per file; the manifest was only written at the end). Website not deployed; the
+   automatic rollback did not run (time-out = cancelled, not failed — fixed: the rollback now also runs on cancel).
+3. Run 49282131984 (72c3e539): cancelled by us during the tests on the owner's instruction (deploy skipped).
+
+### Arcade media in the private bucket (dabei-uploads/arcade/)
+
+Counted from the bucket itself (list → size + MD5 per object), not from a progress file:
+
+| When | Local files | Identical in the bucket | Missing | Different | Run |
+|---|---|---|---|---|---|
+| after the stopped deploy | 8,178 | 7,726 | 452 | 0 | 49283967224 (status) |
+| small test upload (20 files, 2 batches of 10) | 8,178 | 7,746 | 432 | 0 | 49284180571 (20 sent, 20 verified, 0 failed) |
+| full upload (2 batches: 300 + 132) | 8,178 | **8,178** | **0** | 0 | 49284474153 (432 sent, 432 verified, 0 failed) |
+| independent check | 8,178 | **8,178** | 0 | 0 | 49284905135 — ALL VERIFIED |
+
+Of the ≈5,080 files the stopped deploy had to send, 452 had not arrived; everything else was already in the bucket with
+the right content. Nothing was deleted; no existing object was overwritten (0 different objects). The bucket also holds
+`arcade/manifest.json` and `arcade/_sync/failed.json` (bookkeeping of the upload tool, not read by the site).
+
+Tool: `10_platform/tools/arcade_r2_sync.py` (tests: `tests/arcade_r2_sync_test.py`, 24 checks against a local stand-in
+of the R2 API, in the fast check). The deploy now only verifies the bucket, before anything is deployed.
+
+### Next gates (in this order)
+1. Full regression on f870bea7 with `deploy=none` (run 49284909181) — nothing is deployed by it.
+2. Deploy of that validated commit (`deploy.yml`): Arcade verify → books Worker → books live check → easydeutsch →
+   website → live checks + smoke test; automatic rollback to the recorded targets on any failure or time-out.
+3. Production checks by us: `qa/prod/readonly.js`, `tests/live_smoke.js`, journeys with the QA test student.
