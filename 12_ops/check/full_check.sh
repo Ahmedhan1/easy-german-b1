@@ -3,6 +3,7 @@
 #   CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh            # everything
 #   bash 12_ops/check/full_check.sh --only "audit2 synctest"            # some tests
 #   bash 12_ops/check/full_check.sh --no-books                          # site tests only (no token needed)
+#   bash 12_ops/check/full_check.sh --hold                             # set up, start the servers and keep them up (qa/run.sh)
 #   bash 12_ops/check/full_check.sh --shard 2/4                         # every 4th test from the 2nd (parallel CI jobs; all shards = all tests)
 # Reads the live books KV (read-only) for the test data; writes only to the LOCAL copy (.wrangler/state).
 # Book content goes to a temp folder that is deleted at the end, also on Ctrl-C or failure.
@@ -11,8 +12,8 @@ set -uo pipefail
 { # read the whole script before running it (safe if the file changes during the long run)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
 REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
-ONLY=""; BOOKS=1; SHARD=""; WR="npx --yes wrangler@4"
-while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --shard) SHARD="$2"; shift 2;; *) echo "unknown option $1"; exit 2;; esac; done
+ONLY=""; BOOKS=1; SHARD=""; HOLD=0; WR="npx --yes wrangler@4"
+while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --shard) SHARD="$2"; shift 2;; --hold) HOLD=1; shift;; *) echo "unknown option $1"; exit 2;; esac; done
 [ "$BOOKS" = 1 ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && { echo "CLOUDFLARE_API_TOKEN is needed for the book tests (or use --no-books)"; exit 2; }
 rm -rf "$REPORT"; mkdir -p "$REPORT/logs" "$REPORT/files"
 PIDS=(); MADE_DIST=0
@@ -71,6 +72,8 @@ fi
 (cd "$PLAT" && python3 tools/learn_split.py >"$REPORT/logs/learn_split.log" 2>&1 && git -C "$ROOT" diff --quiet -- 10_platform/public/learn/lv) || log "learn_split: the per-level files were out of date – run python3 tools/learn_split.py and commit"
 (cd "$PLAT" && python3 tools/hw_plan.py >"$REPORT/logs/hw_plan.log" 2>&1 && git -C "$ROOT" diff --quiet -- 10_platform/public/learn/hwplan.json) || log "hw_plan: the weekly homework plan was out of date – run python3 tools/hw_plan.py and commit"
 (cd "$PLAT" && node tests/fixture.js >"$REPORT/logs/fixture.log" 2>&1) || log "fixture.js reported a problem (see logs/fixture.log)"
+# --hold: set up and keep the local servers running for manual or qa/ journeys (qa/run.sh); Ctrl-C/TERM cleans up as usual
+if [ "$HOLD" = 1 ]; then log "servers ready (site :8788; books :8797 and static :8799 unless --no-books); --hold: waiting until stopped"; touch "$REPORT/READY"; while :; do sleep 3600 & wait $!; done; fi
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
 # rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines

@@ -1,0 +1,24 @@
+# OWASP ZAP Automation Framework: PASSIVE scan only (no active attack rules).
+# The spider follows links with GET only (forms are neither filled nor sent); duration and depth are capped.
+# Run: zap.sh -cmd -autorun qa/security/zap_passive.yaml  with TARGET=<url> REPORT_DIR=<dir> in the environment
+# (qa/security/zap.sh sets them). Safe for production: it reads public pages like a visitor, slowly.
+env:
+  contexts:
+    - name: site
+      urls: ["${TARGET}"]
+      includePaths: ["${TARGET}.*"]
+      excludePaths: [".*/api/.*logout.*", ".*/api/auth/.*", ".*\\.(mp3|mp4|webm|pdf|zip)$"]
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters: { maxAlertsPerRule: 10, scanOnlyInScope: true }
+  - type: spider
+    parameters: { context: site, maxDuration: 3, maxDepth: 4, maxChildren: 40, processForm: false, postForm: false, threadCount: 2 }
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+  - type: report
+    parameters: { template: traditional-json, reportDir: "${REPORT_DIR}", reportFile: zap.json }
+  - type: report
+    parameters: { template: traditional-md, reportDir: "${REPORT_DIR}", reportFile: zap.md }

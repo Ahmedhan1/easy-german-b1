@@ -14,16 +14,16 @@ Everything below is read from the code. Re-run the script after a change. Route-
 
 | Item | Count |
 |---|---|
-| Site API routes (exact + prefix + pattern) | 99 |
-| Static pages | 35 |
-| Student app views (`/app/#…`) | 25 |
+| Site API routes (exact + prefix + pattern) | 101 |
+| Static pages | 52 |
+| Student app views (`/app/#…`) | 26 |
 | Admin views (`/admin/#…`) | 20 |
 | Books Worker routes | 17 |
-| D1 tables | 31 |
-| D1 indexes | 23 |
-| Learning content files (`public/learn`) | 68 |
+| D1 tables | 33 |
+| D1 indexes | 24 |
+| Learning content files (`public/learn`) | 69 |
 | CI/CD workflows | 7 |
-| Test files (`10_platform/tests`) | 75 |
+| Test files (`10_platform/tests`) | 122 |
 | **Routes no test names** | **0** |
 
 ## 3. User roles
@@ -63,6 +63,8 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `exams` | 7 | exams_user |
 | `files` | 6 | — |
 | `hits` | 3 | — |
+| `l60_log` | 8 | l60_log_idem |
+| `l60_state` | 4 | — |
 | `leads` | 24 | leads_created, leads_phone, leads_user |
 | `learn_progress` | 4 | — |
 | `life_log` | 8 | life_log_idem |
@@ -83,9 +85,9 @@ Everything below is read from the code. Re-run the script after a change. Route-
 
 | Route | Methods | Tests that name it |
 |---|---|---|
-| `/api/admin/*` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, coach.js, continue.js, e2e3.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/api/admin/*` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, coach.js, continue.js, e2e3.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, keys.js, l60_chapters.js, l60_play.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
 | `/api/admin/ai-keys` | any | aikeys_unit.mjs, apisweep.js, keys.js, perms.js |
-| `/api/admin/ai-test` | POST | aikeys_unit.mjs, apisweep.js |
+| `/api/admin/ai-test` | POST | aikeys_unit.mjs, apisweep.js, qa/suites/t5_crossrole.js |
 | `/api/admin/assignments` | any | apisweep.js, perms.js |
 | `/api/admin/audit` | GET | adminstudents.js, apisweep.js |
 | `/api/admin/capacity` | any | aikeys_unit.mjs, captest.js |
@@ -95,85 +97,87 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `/api/admin/files` | any | — |
 | `/api/admin/hwfile` | GET | bookshadow.js, roles.js |
 | `/api/admin/leads` | any | e2e3.js, trial.js |
-| `/api/admin/login` | POST | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_api.js, audit97.js, audit97b.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, keys.js, life_api.js, life_load.k6.js, life_perf.js, lod_all.js, pagesweep.js, perms.js, roles.js, shop.js, social.js, tour.js |
+| `/api/admin/login` | POST | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_api.js, audit97.js, audit97b.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, interview.js, keys.js, l60_chapters.js, life_api.js, life_load.k6.js, life_perf.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, pagesweep.js, perms.js, plan_access.js, qa/suites/t4_arcade.js, roles.js, shop.js, social.js, tour.js |
 | `/api/admin/logout` | any | — |
-| `/api/admin/messages` | any | apisweep.js, perms.js, roles.js |
+| `/api/admin/messages` | any | apisweep.js, perms.js, qa/suites/t5_crossrole.js, roles.js |
 | `/api/admin/openrouter-free` | GET | aikeys_unit.mjs |
 | `/api/admin/overview` | any | aikeys_unit.mjs, perms.js, roles.js |
 | `/api/admin/packages` | any | apisweep.js |
 | `/api/admin/password` | POST | — |
 | `/api/admin/placements` | any | apisweep.js, perms.js, trial.js |
-| `/api/admin/preview` | POST | arcade_play.js, audit97.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, perms.js |
+| `/api/admin/preview` | POST | arcade_play.js, audit97.js, l60_chapters.js, l60_play.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, perms.js |
 | `/api/admin/questions` | any | — |
-| `/api/admin/queue` | any | apisweep.js, bookshadow.js, roles.js |
+| `/api/admin/queue` | any | apisweep.js, bookshadow.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js, roles.js |
 | `/api/admin/sessions` | any | apisweep.js, perms.js |
-| `/api/admin/settings` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, captest.js, entitlements.js, life_api.js, perms.js, roles.js, social.js |
+| `/api/admin/settings` | any | adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, captest.js, entitlements.js, interview.js, life_api.js, perms.js, plan_access.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, roles.js, social.js |
 | `/api/admin/shop/*` | any | adminstudents.js, flow97c.js, shop.js, subscribe.js |
 | `/api/admin/shop/order` | POST | adminstudents.js, flow97c.js, shop.js, subscribe.js |
 | `/api/admin/shop/orders` | GET | adminstudents.js, shop.js |
 | `/api/admin/shop/receipt` | GET | shop.js |
 | `/api/admin/shop/settings` | any | shop.js |
 | `/api/admin/slots` | any | — |
-| `/api/admin/students` | any | adminstudents.js, apisweep.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, coach.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, levellocks.js, life_api.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, tour.js, trialui.js, uifixes.js |
-| `/api/admin/students/export` | GET | adminstudents.js |
-| `/api/admin/trainers` | any | adminstudents.js, apisweep.js, keys.js, perms.js, roles.js, tour.js |
+| `/api/admin/students` | any | adminstudents.js, apisweep.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, coach.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, interview.js, levellocks.js, life_api.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, tour.js, trialui.js, uifixes.js |
+| `/api/admin/students/export` | GET | adminstudents.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js |
+| `/api/admin/trainers` | any | adminstudents.js, apisweep.js, keys.js, perms.js, qa/suites/t5_crossrole.js, roles.js, tour.js |
 | `/api/admin/videos` | any | bookvideos.js |
 | `/api/admin/videos/check` | GET | — |
-| `/api/admin/whoami` | any | apisweep.js, perms.js |
+| `/api/admin/whoami` | any | apisweep.js, perms.js, qa/prod/readonly.js |
 | `/api/ai/*` | POST | captest.js |
 | `/api/ai/assess` | any | — |
 | `/api/ai/chat` | any | captest.js |
 | `/api/ai/homework` | any | captest.js |
-| `/api/auth/*` | any | a11y.js, access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, live_account.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
+| `/api/auth/*` | any | a11y.js, access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, interview.js, learn.js, learn2.js, levellocks.js, life_api.js, live_account.js, mailtest.js, mobile.js, mobile_app.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, probe_overflow.js, qa/suites/t1_onboarding.js, qa_regress.js, roles.js, sessions.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
 | `/api/auth/forgot` | POST | — |
-| `/api/auth/google` | POST | examattempt.js, onboarding.js |
-| `/api/auth/login` | POST | a11y.js, audit2.js, audit97.js, audit97b.js, captest.js, clickall.js, examattempt.js, fixture.js, live_account.js, mailtest.js, mobile.js, pagesweep.js, probe_overflow.js, tour.js, words.js |
-| `/api/auth/logout` | any | audit97.js |
-| `/api/auth/register` | POST | access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, life_api.js, mailtest.js, mockexam.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
+| `/api/auth/google` | POST | examattempt.js, onboarding.js, qa/suites/t1_onboarding.js, sessions.js |
+| `/api/auth/login` | POST | a11y.js, audit2.js, audit97.js, audit97b.js, captest.js, clickall.js, examattempt.js, fixture.js, live_account.js, mailtest.js, mobile.js, pagesweep.js, probe_overflow.js, sessions.js, tour.js, words.js |
+| `/api/auth/logout` | any | audit97.js, sessions.js |
+| `/api/auth/logout-all` | any | sessions.js |
+| `/api/auth/register` | POST | access.js, adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, continue.js, e2e4.js, entitlements.js, examattempt.js, fixture.js, flow97c.js, homework.js, interview.js, learn.js, learn2.js, levellocks.js, life_api.js, mailtest.js, mobile_app.js, mockexam.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/suites/t1_onboarding.js, qa_regress.js, roles.js, sessions.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
 | `/api/auth/reset` | POST | mailtest.js |
 | `/api/auth/verify` | GET | — |
 | `/api/book` | POST | — |
 | `/api/cert` | GET/any | qa_regress.js |
 | `/api/client-error` | POST | — |
-| `/api/config` | GET | aikeys_unit.mjs, examattempt.js, onboarding.js |
+| `/api/config` | GET | aikeys_unit.mjs, examattempt.js, onboarding.js, qa/suites/t1_onboarding.js |
 | `/api/lead` | POST | roles.js |
-| `/api/me` | GET/any | adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mailtest.js, mockexam.js, onboarding.js, perms.js, plancard.js, roles.js, subscribe.js, tour.js, trial.js, words.js |
-| `/api/me/*` | any | apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, perms.js, plancard.js, roles.js, tour.js, words.js |
-| `/api/me/arcade` | GET | arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js |
-| `/api/me/arcade*` | any | arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js |
+| `/api/me` | GET/any | adminstudents.js, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, l60_chapters.js, l60_play.js, lang_crawl.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mailtest.js, mockexam.js, onboarding.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, roles.js, sessions.js, subscribe.js, tour.js, trial.js, uifixes.js, words.js |
+| `/api/me/*` | any | apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audio_refs.mjs, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, booksui.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, flow97c.js, homework.js, interview.js, l60_chapters.js, l60_play.js, learn.js, learn2.js, levelexam.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, live_account.js, live_smoke.js, lod_all.js, lod_play.js, mockexam.js, onboarding.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, roles.js, tour.js, uifixes.js, words.js |
+| `/api/me/arcade` | GET | arcade_admin.js, arcade_api.js, arcade_play.js, l60_chapters.js, l60_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, qa/prod/readonly.js, qa/suites/t4_arcade.js |
+| `/api/me/arcade*` | any | arcade_admin.js, arcade_api.js, arcade_play.js, l60_chapters.js, l60_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, qa/prod/readonly.js, qa/suites/t4_arcade.js |
 | `/api/me/arcade/answer` | POST | lod_all.js |
-| `/api/me/arcade/life` | GET | life_api.js, life_load.k6.js, life_perf.js, life_play.js |
-| `/api/me/arcade/life/act` | POST | life_api.js, life_perf.js |
+| `/api/me/arcade/life` | GET | l60_chapters.js, l60_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js |
+| `/api/me/arcade/life/act` | POST | l60_chapters.js, life_api.js, life_perf.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js |
 | `/api/me/arcade/life/prefs` | POST | life_api.js |
-| `/api/me/arcade/life/reset` | POST | life_api.js, life_perf.js, life_play.js |
+| `/api/me/arcade/life/reset` | POST | l60_chapters.js, l60_play.js, life_api.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js |
 | `/api/me/arcade/lod` | GET | lod_all.js, lod_play.js |
 | `/api/me/arcade/save` | POST | arcade_api.js, arcade_play.js |
-| `/api/me/arcade/start` | POST | arcade_admin.js, arcade_api.js, life_api.js, life_perf.js, lod_all.js |
+| `/api/me/arcade/start` | POST | arcade_admin.js, arcade_api.js, l60_chapters.js, life_api.js, life_perf.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, qa/suites/t4_arcade.js |
 | `/api/me/arcade/trial` | POST | arcade_api.js |
-| `/api/me/assignments` | any | apisweep.js, bookshadow.js, e2e3.js, e2e4.js, examattempt.js, examui.js, homework.js, roles.js |
-| `/api/me/books` | GET/any | audit97.js, audit97b.js, books_unit.mjs, booksso.js, booksui.js, continue.js, entitlements.js, live_account.js, live_smoke.js, plancard.js, words.js |
+| `/api/me/assignments` | any | apisweep.js, bookshadow.js, e2e3.js, e2e4.js, examattempt.js, examui.js, homework.js, qa/suites/t3_exams.js, qa/suites/t5_crossrole.js, roles.js |
+| `/api/me/books` | GET/any | audit97.js, audit97b.js, books_unit.mjs, booksso.js, booksui.js, continue.js, entitlements.js, live_account.js, live_smoke.js, plancard.js, qa/suites/t2_learning.js, words.js |
 | `/api/me/continue` | GET | words.js |
-| `/api/me/exam` | any | audio_refs.mjs, e2e4.js, examattempt.js, homework.js, levelexam.js, perms.js, roles.js |
-| `/api/me/file` | any | e2e3.js, examattempt.js |
-| `/api/me/files` | any | examattempt.js |
+| `/api/me/exam` | any | audio_refs.mjs, e2e4.js, examattempt.js, homework.js, levelexam.js, perms.js, qa/suites/t3_exams.js, roles.js |
+| `/api/me/file` | any | e2e3.js, examattempt.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js |
+| `/api/me/files` | any | examattempt.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js |
+| `/api/me/interview` | POST | interview.js |
 | `/api/me/leaderboard` | any | audit97b.js, perms.js |
-| `/api/me/learn` | GET/POST | arcade_api.js, learn.js, learn2.js, life_api.js, mockexam.js |
-| `/api/me/messages` | any | apisweep.js, perms.js, roles.js, tour.js |
+| `/api/me/learn` | GET/POST | arcade_api.js, learn.js, learn2.js, life_api.js, mockexam.js, qa/prod/readonly.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa/suites/t4_arcade.js |
+| `/api/me/messages` | any | apisweep.js, perms.js, qa/suites/t5_crossrole.js, roles.js, tour.js |
 | `/api/me/placement` | any | — |
 | `/api/me/preview-level` | POST | levelexam.js, perms.js |
 | `/api/me/profile` | POST | apisweep.js, audit97b.js, bookshadow.js, onboarding.js |
 | `/api/me/sessions` | any | examattempt.js, perms.js |
 | `/api/me/shadow` | any | apisweep.js, bookshadow.js |
-| `/api/me/submit` | POST | e2e3.js, e2e4.js, homework.js, roles.js |
-| `/api/me/trial` | POST | entitlements.js, flow97c.js |
-| `/api/me/verify-email` | POST | — |
+| `/api/me/submit` | POST | e2e3.js, e2e4.js, homework.js, qa/suites/t5_crossrole.js, roles.js |
+| `/api/me/trial` | POST | entitlements.js, flow97c.js, interview.js, plan_access.js |
+| `/api/me/verify-email` | POST | uifixes.js |
 | `/api/me/videos` | GET | entitlements.js |
 | `/api/me/words` | GET | apisweep.js |
 | `/api/placement` | POST/any | fixture.js, perms.js, qa_regress.js |
 | `/api/question` | POST | — |
-| `/api/shop/*` | any | live_account.js, shop.js, subscribe.js |
+| `/api/shop/*` | any | live_account.js, qa/suites/t5_crossrole.js, shop.js, subscribe.js |
 | `/api/shop/cancel` | POST | live_account.js |
-| `/api/shop/catalog` | GET | live_account.js, shop.js |
+| `/api/shop/catalog` | GET | live_account.js, qa/suites/t5_crossrole.js, shop.js |
 | `/api/shop/order` | POST | live_account.js, shop.js |
 | `/api/shop/orders` | GET | live_account.js, shop.js |
 | `/api/shop/package` | POST | subscribe.js |
@@ -181,91 +185,109 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `/api/shop/receipt` | POST | shop.js |
 | `/api/slots` | GET | — |
 | `/api/trial/status` | any | — |
-| `/api/upload` | POST | bookshadow.js, e2e4.js, roles.js |
+| `/api/upload` | POST | bookshadow.js, e2e4.js, interview.js, roles.js |
 
 ## 7. Pages and views
 
 | Kind | Route | Tests that name it |
 |---|---|---|
 | site page | `/404.html` | — |
-| site page | `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
-| site page | `/account/reset/` | audit2.js |
-| site page | `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
-| site page | `/app/` | a11y.js, access.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levelexam.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa_regress.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
-| site page | `/arcade/` | arcade_admin.js, arcade_api.js, arcade_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js |
-| site page | `/ausbildung-germany/` | audit2.js, langmix.js, live_smoke.js |
+| site page | `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/account/reset/` | audit2.js, qa/suites/t1_onboarding.js |
+| site page | `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, keys.js, l60_chapters.js, l60_play.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| site page | `/app/` | a11y.js, access.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examui.js, flow97c.js, homework.js, interview.js, learn.js, learn2.js, levelexam.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mobile_app.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, probe_overflow.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa/suites/t5_crossrole.js, qa_regress.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| site page | `/arcade/` | arcade_admin.js, arcade_api.js, arcade_play.js, l60_chapters.js, l60_play.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, qa/prod/readonly.js, qa/suites/t4_arcade.js |
+| site page | `/ausbildung-germany/` | audit2.js, langmix.js, live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
 | site page | `/cert/` | audit2.js, audit97b.js, e2e3.js, e2e4.js, live_smoke.js |
 | site page | `/contact.html` | live_smoke.js |
-| site page | `/courses/a1/` | audit2.js, langmix.js, live_smoke.js, mobile.js, tour.js |
-| site page | `/courses/a2/` | — |
-| site page | `/courses/b1/` | audit2.js |
-| site page | `/courses/b2/` | live_smoke.js |
-| site page | `/german-family-reunion/` | audit2.js, langmix.js, live_smoke.js |
-| site page | `/german-for-nursing/` | audit2.js, langmix.js, live_smoke.js, tour.js |
-| site page | `/german-for-work/` | audit2.js, langmix.js, live_smoke.js, mobile.js |
-| site page | `/german-online-egypt/` | audit2.js, langmix.js, live_smoke.js |
-| site page | `/goethe-telc/` | audit2.js, langmix.js, live_smoke.js, mobile.js |
-| site page | `/guide/ausbildung-paths-curricula/` | audit2.js |
-| site page | `/guide/egypt-germany-official-route/` | audit2.js, live_smoke.js |
-| site page | `/guide/free-german-resources/` | audit2.js, live_smoke.js |
-| site page | `/guide/german-job-ads/` | audit2.js |
-| site page | `/guide/german-level-for-germany/` | audit2.js, langmix.js, tour.js |
-| site page | `/guide/how-long-to-learn-german/` | audit2.js |
-| site page | `/` | apisweep.js, audit2.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, bookwriting.js, e2e4.js, kursbuch.js, langsw.js, library.js, library_extras.js, live_smoke.js, social.js, trial.js, words.js |
-| site page | `/learn-german-from-zero/` | audit2.js, langmix.js, live_smoke.js, tour.js |
+| site page | `/courses/a1/` | audit2.js, langmix.js, live_smoke.js, mobile.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/courses/a2/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/courses/b1/` | audit2.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/courses/b2/` | live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/ausbildung-germany/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/courses/a1/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/courses/a2/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/courses/b1/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/courses/b2/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/german-family-reunion/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/german-for-nursing/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/german-for-work/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/german-online-egypt/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/goethe-telc/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/ausbildung-paths-curricula/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/egypt-germany-official-route/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/free-german-resources/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/german-job-ads/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/german-level-for-germany/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/guide/how-long-to-learn-german/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/en/learn-german-from-zero/` | qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/german-family-reunion/` | audit2.js, langmix.js, live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/german-for-nursing/` | audit2.js, langmix.js, live_smoke.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/german-for-work/` | audit2.js, langmix.js, live_smoke.js, mobile.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/german-online-egypt/` | audit2.js, langmix.js, live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/goethe-telc/` | audit2.js, langmix.js, live_smoke.js, mobile.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/ausbildung-paths-curricula/` | audit2.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/egypt-germany-official-route/` | audit2.js, live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/free-german-resources/` | audit2.js, live_smoke.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/german-job-ads/` | audit2.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/german-level-for-germany/` | audit2.js, langmix.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/guide/how-long-to-learn-german/` | audit2.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/` | apisweep.js, audit2.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, bookwriting.js, e2e4.js, kursbuch.js, langsw.js, library.js, library_extras.js, live_smoke.js, mobile_app.js, social.js, trial.js, words.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| site page | `/learn-german-from-zero/` | audit2.js, langmix.js, live_smoke.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
 | site page | `/privacy.html` | live_smoke.js |
 | site page | `/shop/checkout/` | — |
-| site page | `/shop/` | a11y.js, access.js, adminstudents.js, audit97.js, cls.js, flow97c.js, langmix.js, levellocks.js, live_account.js, live_smoke.js, mobile.js, seo.js, shop.js, subscribe.js |
+| site page | `/shop/` | a11y.js, access.js, adminstudents.js, audit97.js, cls.js, flow97c.js, langmix.js, levellocks.js, live_account.js, live_smoke.js, mobile.js, qa/prod/readonly.js, qa/suites/t5_crossrole.js, seo.js, shop.js, subscribe.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
 | site page | `/shop/orders/` | adminstudents.js, audit97.js, flow97c.js, live_account.js, shop.js |
-| site page | `/test/` | a11y.js, audio_refs.mjs, audit2.js, cls.js, e2e4.js, langmix.js, langsw.js, learn.js, learn2.js, live_smoke.js, mobile.js, tour.js |
+| site page | `/test/` | a11y.js, audio_refs.mjs, audit2.js, cls.js, e2e4.js, langmix.js, langsw.js, learn.js, learn2.js, live_smoke.js, mobile.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t3_exams.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
 | site page | `/trial/homework.html` | — |
-| site page | `/trial/` | arcade_api.js, audit2.js, coach.js, entitlements.js, flow97c.js, live_smoke.js, probe_overflow.js, trial.js |
+| site page | `/trial/` | arcade_api.js, audit2.js, coach.js, entitlements.js, flow97c.js, interview.js, live_smoke.js, plan_access.js, probe_overflow.js, trial.js |
 | site page | `/trial/shadowing.html` | — |
-| site page | `/verify/` | audit2.js, e2e3.js, langmix.js, live_smoke.js, mobile.js, tour.js |
-| student view | `/app/#acct` | audit2.js, audit97.js, audit97b.js, e2e4.js |
-| student view | `/app/#beruf` | access.js, trialui.js |
+| site page | `/verify/` | audit2.js, e2e3.js, langmix.js, live_smoke.js, mobile.js, tour.js, qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links), lang_crawl.js (crawls every page and language) |
+| student view | `/app/#acct` | audit2.js, audit97.js, audit97b.js, e2e4.js, qa/suites/t1_onboarding.js |
+| student view | `/app/#beruf` | access.js, plan_access.js, qa/suites/t2_learning.js, trialui.js |
 | student view | `/app/#certs` | audit2.js |
 | student view | `/app/#dict` | — |
-| student view | `/app/#exam` | audit2.js, perms.js |
+| student view | `/app/#exam` | audit2.js, perms.js, qa/suites/t3_exams.js |
 | student view | `/app/#files` | audit2.js, audit97.js, clickall.js, perms.js |
-| student view | `/app/#fun` | access.js, flow97c.js, levellocks.js, live_account.js |
-| student view | `/app/#germany` | audit97b.js, continue.js, learn.js |
-| student view | `/app/#gram` | access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, trialui.js |
-| student view | `/app/#hear` | levellocks.js, live_account.js, mobile.js |
-| student view | `/app/#home` | a11y.js, access.js, audit2.js, audit97.js, bookwriting.js, coach.js, examui.js, homework.js, learn.js, levelexam.js, levellocks.js, live_account.js, mobile.js, plancard.js, subscribe.js, tour.js, trial.js, trialui.js, words.js |
-| student view | `/app/#hw` | audit2.js, bookshadow.js, homework.js, perms.js, roles.js |
-| student view | `/app/#learn` | access.js, audit97.js, flow97c.js, learn.js, learn2.js, levellocks.js, live_smoke.js, trialui.js |
-| student view | `/app/#msgs` | audit2.js, audit97b.js |
-| student view | `/app/#placement` | audit2.js, audit97b.js, e2e4.js, qa_regress.js |
-| student view | `/app/#prep` | a11y.js, levellocks.js, live_account.js, mobile.js, mockexam.js |
-| student view | `/app/#profile` | onboarding.js |
+| student view | `/app/#fun` | access.js, flow97c.js, levellocks.js, live_account.js, qa/suites/t2_learning.js |
+| student view | `/app/#germany` | audit97b.js, continue.js, learn.js, qa/suites/t1_onboarding.js |
+| student view | `/app/#gram` | access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, plan_access.js, qa/suites/t2_learning.js, trialui.js |
+| student view | `/app/#hear` | levellocks.js, live_account.js, mobile.js, qa/suites/t2_learning.js |
+| student view | `/app/#home` | a11y.js, access.js, audit2.js, audit97.js, bookwriting.js, coach.js, examui.js, homework.js, learn.js, levelexam.js, levellocks.js, life_s05e01.js, live_account.js, mobile.js, plancard.js, qa/suites/t1_onboarding.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| student view | `/app/#hw` | audit2.js, bookshadow.js, homework.js, perms.js, qa/suites/t5_crossrole.js, roles.js |
+| student view | `/app/#interview` | interview.js, life_s06e02.js, lod_all.js, lod_content.js, plan_access.js |
+| student view | `/app/#learn` | access.js, audit97.js, flow97c.js, learn.js, learn2.js, levellocks.js, live_smoke.js, qa/suites/t2_learning.js, trialui.js |
+| student view | `/app/#msgs` | audit2.js, audit97b.js, qa/suites/t1_onboarding.js, qa/suites/t5_crossrole.js |
+| student view | `/app/#placement` | audit2.js, audit97b.js, e2e4.js, qa/suites/t1_onboarding.js, qa_regress.js |
+| student view | `/app/#prep` | a11y.js, levellocks.js, live_account.js, mobile.js, mockexam.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js |
+| student view | `/app/#profile` | onboarding.js, qa/suites/t1_onboarding.js |
 | student view | `/app/#rank` | audit2.js, audit97.js |
-| student view | `/app/#read` | access.js, flow97c.js, learn2.js, levellocks.js, live_account.js, mobile.js, trialui.js |
+| student view | `/app/#read` | access.js, flow97c.js, learn2.js, levellocks.js, life_s02e05.js, life_s07e05.js, live_account.js, mobile.js, plan_access.js, qa/suites/t2_learning.js, trialui.js |
 | student view | `/app/#sess` | audit2.js |
-| student view | `/app/#shop` | adminmobile.js, audit97.js, flow97c.js, shop.js, subscribe.js, trialui.js |
-| student view | `/app/#speak` | bookwriting.js, learn2.js, levellocks.js, live_account.js |
-| student view | `/app/#watch` | levellocks.js |
-| student view | `/app/#words` | bookwriting.js, learn2.js, live_account.js, uifixes.js, words.js |
-| student view | `/app/#write` | learn2.js, levellocks.js, live_account.js |
+| student view | `/app/#shop` | adminmobile.js, audit97.js, flow97c.js, life_s01e02.js, qa/suites/t1_onboarding.js, qa/suites/t5_crossrole.js, shop.js, subscribe.js, trialui.js |
+| student view | `/app/#speak` | bookwriting.js, learn2.js, levellocks.js, live_account.js, qa/suites/t2_learning.js |
+| student view | `/app/#watch` | levellocks.js, qa/suites/t2_learning.js |
+| student view | `/app/#words` | bookwriting.js, learn2.js, life_s03e03.js, live_account.js, qa/suites/t2_learning.js, uifixes.js, words.js |
+| student view | `/app/#write` | learn2.js, levellocks.js, life_s01e03.js, life_s03e02.js, live_account.js, plan_access.js, qa/suites/t2_learning.js |
 | admin view | `/admin/#account` | clickall.js |
 | admin view | `/admin/#ai` | clickall.js, perms.js |
 | admin view | `/admin/#assign` | homework.js |
 | admin view | `/admin/#builder` | — |
 | admin view | `/admin/#files` | audit2.js, audit97.js, clickall.js, perms.js |
 | admin view | `/admin/#groups` | — |
-| admin view | `/admin/#inbox` | — |
-| admin view | `/admin/#keys` | life_api.js, life_perf.js |
+| admin view | `/admin/#inbox` | qa/suites/t5_crossrole.js |
+| admin view | `/admin/#keys` | life_api.js, life_perf.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js |
 | admin view | `/admin/#overview` | adminmobile.js, captest.js, perms.js, qa_regress.js |
 | admin view | `/admin/#packages` | adminmobile.js, langsw.js |
 | admin view | `/admin/#placements` | adminmobile.js, clickall.js, perms.js, qa_regress.js |
 | admin view | `/admin/#questions` | — |
-| admin view | `/admin/#queue` | adminmobile.js, bookshadow.js, clickall.js, homework.js |
+| admin view | `/admin/#queue` | adminmobile.js, bookshadow.js, clickall.js, homework.js, qa/suites/t5_crossrole.js |
 | admin view | `/admin/#settings` | arcade_admin.js, clickall.js, life_play.js, perms.js, qa_regress.js |
-| admin view | `/admin/#shop` | adminmobile.js, shop.js, subscribe.js |
+| admin view | `/admin/#shop` | adminmobile.js, life_s01e02.js, qa/suites/t1_onboarding.js, qa/suites/t5_crossrole.js, shop.js, subscribe.js |
 | admin view | `/admin/#signature` | — |
 | admin view | `/admin/#slots` | adminmobile.js |
-| admin view | `/admin/#students` | adminstudents.js, apisweep.js, booksso.js, continue.js, homework.js, perms.js, qa_regress.js, uifixes.js, words.js |
-| admin view | `/admin/#trainers` | clickall.js, perms.js |
+| admin view | `/admin/#students` | adminstudents.js, apisweep.js, booksso.js, continue.js, homework.js, perms.js, qa/suites/t5_crossrole.js, qa_regress.js, uifixes.js, words.js |
+| admin view | `/admin/#trainers` | clickall.js, perms.js, qa/suites/t5_crossrole.js |
 | admin view | `/admin/#videos` | bookvideos.js |
 
 ## 8. Books Worker routes
@@ -273,21 +295,21 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | Route | Tests |
 |---|---|
 | `/` | bookshadow.js, booksso.js, booksui.js, bookvideos.js, bookwriting.js, kursbuch.js, library.js, library_extras.js, live_smoke.js, words.js |
-| `/account` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
-| `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
-| `/admin` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
-| `/admin*` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
-| `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, keys.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plancard.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/account` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, booksui.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa_regress.js, shop.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/account/` | a11y.js, access.js, adminstudents.js, arcade_admin.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, cls.js, coach.js, continue.js, e2e3.js, examui.js, flow97c.js, homework.js, learn.js, learn2.js, levellocks.js, live_account.js, live_smoke.js, mailtest.js, mobile.js, mockexam.js, onboarding.js, plancard.js, probe_overflow.js, qa/prod/readonly.js, qa/suites/t1_onboarding.js, qa/suites/t2_learning.js, qa/suites/t3_exams.js, qa_regress.js, shop.js, subscribe.js, tour.js, trialui.js, uifixes.js, words.js |
+| `/admin` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, keys.js, l60_chapters.js, l60_play.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/admin*` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, books_unit.mjs, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, keys.js, l60_chapters.js, l60_play.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
+| `/admin/` | a11y.js, adminmobile.js, adminstudents.js, aikeys_unit.mjs, apisweep.js, arcade_admin.js, arcade_api.js, arcade_play.js, audit2.js, audit97.js, audit97b.js, bookshadow.js, booksso.js, bookvideos.js, captest.js, clickall.js, coach.js, continue.js, e2e3.js, e2e4.js, entitlements.js, examattempt.js, examui.js, fixture.js, flow97c.js, homework.js, interview.js, keys.js, l60_chapters.js, l60_play.js, levelexam.js, levellocks.js, life_api.js, life_load.k6.js, life_perf.js, life_play.js, life_s01e02.js, life_s01e03.js, life_s01e04.js, life_s01e05.js, life_s02e01.js, life_s02e02.js, life_s02e03.js, life_s02e04.js, life_s02e05.js, life_s03e01.js, life_s03e02.js, life_s03e03.js, life_s03e04.js, life_s03e05.js, life_s04e01.js, life_s04e02.js, life_s04e03.js, life_s04e04.js, life_s04e05.js, life_s05e01.js, life_s05e02.js, life_s05e03.js, life_s05e04.js, life_s05e05.js, life_s06e01.js, life_s06e02.js, life_s06e03.js, life_s06e04.js, life_s06e05.js, life_s07e01.js, life_s07e02.js, life_s07e03.js, life_s07e04.js, life_s07e05.js, lod_all.js, lod_play.js, mobile.js, mockexam.js, onboarding.js, pagesweep.js, perms.js, plan_access.js, plancard.js, qa/prod/readonly.js, qa/suites/t4_arcade.js, qa/suites/t5_crossrole.js, qa_regress.js, roles.js, shop.js, social.js, subscribe.js, tour.js, trial.js, trialui.js, uifixes.js, words.js |
 | `/admin/api/create` | — |
 | `/admin/api/state` | — |
 | `/admin/api/update` | — |
 | `/api/activate` | books_unit.mjs, booksso.js, booksui.js, live_smoke.js |
-| `/api/check` | books_unit.mjs, booksso.js |
+| `/api/check` | books_unit.mjs, booksso.js, qa/suites/t2_learning.js |
 | `/api/device/remove` | — |
 | `/api/progress` | books_unit.mjs, bookwriting.js, kursbuch.js, library.js, synctest.js |
 | `/api/words` | bookwriting.js, kursbuch.js, live_smoke.js, words.js |
 | `/index.html` | books_unit.mjs |
-| `/logout` | apisweep.js, audit97.js, books_unit.mjs, booksui.js, bookwriting.js |
+| `/logout` | apisweep.js, audit97.js, books_unit.mjs, booksui.js, bookwriting.js, qa/suites/t1_onboarding.js, sessions.js |
 | `/sso` | books_unit.mjs, booksso.js, entitlements.js, live_account.js, trialui.js, words.js |
 
 ## 9. Learning content files
@@ -340,6 +362,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 - `learn/lv/common/videos.json`
 - `learn/lv/common/writing.json`
 - `learn/lv/paid/beruf.json`
+- `learn/lv/paid/interview.json`
 - `learn/lv/teaser/exams.json`
 - `learn/lv/teaser/fun.json`
 - `learn/lv/teaser/grammar.json`
@@ -368,8 +391,8 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `book-voices.yml` | Book voices | workflow_dispatch |
 | `captions.yml` | Fetch German captions (sequential, resumable) | workflow_dispatch |
 | `check-and-deploy.yml` | Check and deploy | workflow_dispatch |
-| `deploy-static-assets.yml` | Deploy Worker with static assets |  |
-| `deploy.yml` | Deploy validated commit | workflow_call, workflow_dispatch |
+| `cloudflare-token-check.yml` | Cloudflare token check | push, workflow_dispatch |
+| `deploy.yml` | Deploy validated commit | push, workflow_call, workflow_dispatch |
 | `fast-check.yml` | Fast check | push, workflow_dispatch |
 | `panel.yml` | Fetch transcripts via browser panel (sequential, resumable) | workflow_dispatch |
 

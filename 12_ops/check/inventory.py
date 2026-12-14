@@ -15,6 +15,8 @@ P = lambda *a: os.path.join(ROOT, *a)
 rd = lambda p: open(p, encoding="utf-8", errors="ignore").read()
 W = rd(P("10_platform/public/_worker.js")); BW = rd(P("05_digital/scale/src/worker.js"))
 TESTS = {os.path.basename(f): rd(f) for f in glob.glob(P("10_platform/tests/*.*js"))}
+# the five QA journey suites and the read-only production check (qa/) count as tests too
+TESTS.update({"qa/" + os.path.relpath(f, P("qa")): rd(f) for f in glob.glob(P("qa/suites/*.js")) + glob.glob(P("qa/prod/*.js"))})
 
 def tests_naming(*needles):
     return sorted(n for n, s in TESTS.items() if any(x in s for x in needles))
@@ -82,9 +84,11 @@ for r in sorted(api):
     t = tests_naming(base)
     sw = AS.get(r.rstrip("*"), [])
     rows.append(["site API", r, "/".join(sorted(api[r])), "yes", ", ".join(t) or "—", "apisweep: " + ("; ".join(" ".join(x) for x in sw) if sw else "not swept"), "yes" if (t or sw) else "NO"])
+SITEMAP = {re.sub(r'^https://dabeideutsch\.com', '', u) for u in re.findall(r'<loc>([^<]+)</loc>', rd(P('10_platform/public/sitemap.xml')))}
 for pg in pages:
     t = tests_naming(pg if pg != "/" else "L + '/'", pg.rstrip("/") + "'", pg.rstrip("/") + "/") if pg != "/" else tests_naming("L + '/'", "BASE + '/'", "+ '/')")
     sw = PS.get(pg, [])
+    if pg in SITEMAP: t = t + ["qa/prod/readonly.js (opens every sitemap page, desktop + phone, axe, links)", "lang_crawl.js (crawls every page and language)"]
     rows.append(["site page", pg, "GET", "yes", ", ".join(t) or "—", "pagesweep: " + ("; ".join(" ".join(x) for x in sw) if sw else "not swept"), "yes" if (t or sw) else "NO"])
 for v in views:
     t = tests_naming("#" + v + "'", "#" + v + "`", "#" + v + "\"", "'" + v + "'")

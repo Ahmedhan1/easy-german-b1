@@ -2,7 +2,7 @@
 // Bindings: DB (D1), UPLOADS (R2). Secrets: SECRET, ADMIN_PASSWORD (first login), TURNSTILE_SECRET, GROQ_API_KEY, GEMINI_API_KEY (optional).
 
 const enc = new TextEncoder();
-const H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
+const H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains" };   // HSTS also on API answers (ZAP passive scan, QA-SEC-01)
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...H, ...extra } });
 const now = () => new Date().toISOString();
 const str = (v, n) => String(v ?? "").trim().slice(0, n);
