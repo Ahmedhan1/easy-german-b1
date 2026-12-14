@@ -107,7 +107,7 @@ say "3/7 books Pages mirror (easydeutsch)"
 
 # ---- 4. Arcade media (private bucket, only changed files) ----
 say "4/7 Arcade media (private bucket dabei-uploads, changed files only)"
-(cd 10_platform && bash tools/arcade_r2.sh --remote 2>&1 | tail -2 | tee -a "$LOG") || die "Arcade upload failed (books are live; site unchanged)"
+(cd 10_platform && python3 tools/arcade_r2_sync.py upload 2>&1 | tail -8 | tee -a "$LOG" && python3 tools/arcade_r2_sync.py verify 2>&1 | tail -4 | tee -a "$LOG") || die "Arcade files not all verified in the bucket (books are live; site unchanged; run the upload again: it resumes)"
 
 # ---- 5. website ----
 say "5/7 website (dabeideutsch)"

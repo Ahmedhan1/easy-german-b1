@@ -37,7 +37,7 @@ jobs:
   deploy:
     if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 150  # owner-approved (≤ 180); run 49243162267 hit 75 min uploading ~5,000 Arcade files with one wrangler per file (now curl + progress kept per batch)
+    timeout-minutes: 75   # the Arcade upload is no longer part of the deploy (workflow arcade-media.yml); run 49243162267 hit 75 min uploading it here
     # the Cloudflare token is given only to the steps that call Cloudflare (step env CF below), never to the whole job
     steps:
       - name: Which commit
@@ -66,6 +66,14 @@ jobs:
           [ -n "$w" ] && [ -n "$s" ] && [ -n "$b" ] || { echo "::error::cannot read the live versions: no rollback path, nothing deployed"; exit 1; }
           echo "w=$w" >> "$GITHUB_OUTPUT"; echo "s=$s" >> "$GITHUB_OUTPUT"; echo "b=$b" >> "$GITHUB_OUTPUT"
           printf '### Live before this deploy (rollback targets)\n- Worker easygerman-a1: %s\n- Pages dabeideutsch: %s\n- Pages easydeutsch: %s\n' "$w" "$s" "$b" >> "$GITHUB_STEP_SUMMARY"
+      # The Arcade files are uploaded beforehand by the workflow «Arcade media (private bucket)» (resumable, checked per
+      # batch). Here they are only VERIFIED: the website goes live only when every file is in the bucket with the same
+      # size and MD5 (checked before anything is deployed: a failed check deploys nothing).
+      - name: Dabei Arcade chapter files are all in the private bucket (verify only, size + MD5)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        if: inputs.deploy == 'both' || inputs.deploy == 'site'
+        working-directory: 10_platform
+        run: python3 tools/arcade_r2_sync.py verify --out "$RUNNER_TEMP/arcade_report"
       - name: Upload explanations, Grammar Compass, videos (dabei:* keys only)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.upload_i18n && inputs.deploy != 'site'
@@ -108,11 +116,6 @@ jobs:
         run: |
           cp _worker.js _routes.json ../dist/
           npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
-      - name: Dabei Arcade chapter files (private bucket dabei-uploads/arcade/, only changed files)
-        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
-        if: inputs.deploy == 'both' || inputs.deploy == 'site'
-        working-directory: 10_platform
-        run: bash tools/arcade_r2.sh --remote
       - name: Website dabeideutsch.com
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
