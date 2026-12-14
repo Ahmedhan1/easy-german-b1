@@ -1,7 +1,7 @@
 // Live check of the signed-in pages with the QA test student (12_ops/ops/test_account.py, created on the owner's request):
 //   QA_EMAIL=… QA_PW_FILE=<file with the password> [SHOT=dir] node tests/live_account.js
 // What it does on production: signs in, opens pages, opens the books through the account (adds this browser as a device
-// of the QA licence), creates one shop order and cancels it again. Nothing else is written; no other account is touched.
+// of the QA licence), creates one shop order and cancels it again (NO_ORDER=1: no order). Nothing else is written; no other account is touched.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const MAIN = process.env.LIVE_MAIN || 'https://dabeideutsch.com', BK = process.env.LIVE_BOOKS || 'https://books.dabeideutsch.com', SHOT = process.env.SHOT;
@@ -58,7 +58,8 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
       ok(`shop: catalog for the signed-in user (${cat.books?.length} books, ${cat.bundles?.length} bundles, ${cat.books?.filter((x) => x.available).length} PDFs ready)`, cat.ok && cat.user && cat.books.length === 23);
       if (SHOT) await p.screenshot({ path: path.join(SHOT, 'acc-shop.png'), fullPage: false });
       const avail = cat.books.find((x) => x.available);
-      if (avail) {
+      if (avail && process.env.NO_ORDER) ok('shop: no download without a paid order', (await p.evaluate((n) => fetch('/api/shop/pdf?band=' + n).then((r) => r.status), avail.band)) === 403);
+      else if (avail) {
         const o = await p.evaluate((id) => fetch('/api/shop/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: [{ t: 'b', id }], method: 'instapay', phone: '01000000000', note: 'QA live test – cancelled automatically' }) }).then((r) => r.json()), avail.band);
         ok('shop: order placed with the server price', o.ok && o.order.total === avail.price && /^DD[A-Z0-9]{6}$/.test(o.order.id), JSON.stringify(o).slice(0, 120));
         if (o.ok) { const cn = await p.evaluate((id) => fetch('/api/shop/cancel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id }) }).then((r) => r.json()), o.order.id);
