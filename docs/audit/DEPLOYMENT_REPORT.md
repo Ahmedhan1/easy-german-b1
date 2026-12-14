@@ -1,5 +1,90 @@
 # Deployment report — end-to-end audit release
 
+## GO/NO-GO – release candidate `a164961e` (2026-12-14, waiting for the owner's decision)
+
+**Decision asked:** deploy `a164961e3ecb00a8ed115b55cf3a5f457a0816b6` over R6, Books Worker first, main domain last.
+**Recommendation: technical GO once the staging re-run (49348324042) is green; NOT a commercial launch** – the
+product-quality verdict (`PRODUCT_QUALITY_RECOVERY.md`) is separate and still «not commercially ready».
+Production stays on R6 until the owner approves. Nothing has been deployed.
+
+### 1. Regression (CI run [49318228836](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318228836), deploy=none)
+
+| Shard | Job | Suites | Checks passed | Failed | Skipped | Time |
+|---|---|---|---|---|---|---|
+| 1 | [151754355253](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318228836/job/151754355253) | 25 | 2,256 | 0 | 0 | 1 h 42 |
+| 2 | [151754355067](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318228836/job/151754355067) | 26 | 1,655 | 0 | 0 | 1 h 43 |
+| 3 | [151754355016](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318228836/job/151754355016) | 27 | 4,071 | 0 | 0 | 1 h 48 |
+| 4 | [151754355261](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318228836/job/151754355261) | 32 | 5,774 | 0 | 0 | 2 h 21 |
+| **Total** | gate success | **110** | **13,756** | **0** | **0** | |
+
+- Type check (`typecheck`, worker `@ts-check`): PASS (CI and `fast_check.sh`). Asset-version check: PASS.
+  Lint: no linter is configured in this repository. Build: none (static site + workers); deploy bundles are built only
+  in the deploy job.
+- Flaky or intermittent: none in this run, no retries. The previous run (49284909181, `f870bea7`) failed twice: once
+  in `books_lang` (a test race, fixed in `27b70087`) and once in `continue` (a **real product bug**: `?lang=` was
+  placed after the `#chapter` anchor; fixed in `a164961e`). Both pass now.
+
+### 2. Staging (isolated copy, run [49318251359](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49318251359))
+
+| Suite | Passed | Failed |
+|---|---|---|
+| t1 onboarding and account (login, register, verify, reset, Google mock, phone layout) | 27 | **1** |
+| t2 learning (dashboard, progress, books, words, homework) | 98 | 0 |
+| t3 exams (level exam, mock exams, attempts) | 20 | 0 |
+| t4 arcade (three games, saves, limits, media) | 52 | 0 |
+| t5 cross-role (student, trainer, admin, packages and subscriptions in test mode) | 28 | 0 |
+
+- **The one failure is a test-setup defect, not the release:** the session-expiry step writes `users.signed_out`
+  directly. The app creates that column lazily (only in `POST /api/auth/logout-all`), so it is missing on CI's fresh
+  database. The same step failed the same way on the previous staging run. Reproduced locally by dropping the
+  column; the test now adds the column the way the app does (`d197cf7c`, qa/ only). App code is identical to `a164961e`.
+  Re-run: [49348324042](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49348324042) on `d197cf7c`.
+- Evidence: artifact `staging-qa-evidence` (results, logs, non-paid screenshots); paid screens are not uploaded.
+- Language switching: `lang_crawl` (412 checks), `langsw`, `books_lang`, `continue` in the regression.
+
+### 3. Production compatibility
+
+- Database: only migration `0012` (`CREATE INDEX IF NOT EXISTS`) and lazily created arcade tables. No change to user,
+  subscription, progress or exam-attempt statements; R6 code runs against the same schema.
+- Books Worker: the only change since R6 is the `/sso` language parameter (now placed before `#chapter`). It is
+  backward-compatible with the R6 main site (unknown parameters are ignored, and the R6 site never sends one).
+- R2: the arcade media bucket was verified object-by-object (8,178/8,178). The runtime read of R2 by the new code can
+  only be verified after deploy (live check in the deploy job).
+- Student data: no deploy step writes to D1/KV. No real account or subscription is touched by tests (production
+  checks are read-only).
+
+### 4. Deployment safety
+
+| Component | Live now | Rollback target (verified deployable) | Rollback command |
+|---|---|---|---|
+| Books Worker `easygerman-a1` | `932fca8e` | `b72d7a74-87dc-46c6-a8bc-9a0925f64199` | `npx wrangler@4 rollback b72d7a74-87dc-46c6-a8bc-9a0925f64199 --name easygerman-a1 -y` |
+| Pages `dabeideutsch` (main domain) | `a7ee630f` (R6) | `a7ee630f-766f-45b0-ba80-2f1ca70b5a6a` | Pages API `POST …/pages/projects/dabeideutsch/deployments/a7ee630f-…/rollback`, or `rollback.yml` (mode=rollback, confirm=ROLLBACK), or the dashboard |
+| Pages `easydeutsch` | `061634a8` | `03b10609-3c4c-4e68-8261-7dff5f7a2f8b` | same, with `03b10609…` |
+
+- Rollback does not depend on the deploy job: `rollback.yml` is its own workflow, and the wrangler and API commands
+  work from any machine with the token.
+- Order: Books Worker → verify version → easydeutsch → arcade media (add-only) → **main domain last**. Auto-rollback
+  runs if a step fails after the Books Worker. No partially updated experience: the R6 site ignores the Books
+  Worker change.
+
+### 5. Known limits (honest)
+
+- `live_smoke.js` expects R6 behaviour on one point: an anonymous `/learn` request now returns 403. The expectation
+  needs updating after the release (not a product defect).
+- There is no QA account on production. Creating one is a production write, so it is not done without approval.
+  The post-deploy live checks are read-only.
+- Product UX is **not** approved: 30 open defects (2 High, 12 Medium, 15 Low and one still to reproduce). The High PQ-16
+  fix (German Life panel button) is on the branch after `a164961e` (`cdaca568`), **not** in this candidate.
+
+### Decision
+
+| | |
+|---|---|
+| Technical release `a164961e` | **GO**, on two conditions: (1) staging re-run 49348324042 green; (2) the owner's explicit approval |
+| Commercial launch / marketing | **NO-GO** until the recovery acceptance criteria are met |
+
+
+
 ## Release attempt R7, 2026-12-14 00:21–02:21 UTC: not deployed (CI time-out, no test failure)
 
 - **Production is still on R6** (`8505da8a`). Nothing from 2026-12-13 afternoon onwards is live: the Arcade chapters and the test fixes are not live.

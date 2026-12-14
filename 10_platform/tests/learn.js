@@ -3,7 +3,7 @@
 // writing (phrases, word count, checklist, model answer, correction), exam training (parts, official links,
 // periodic test), videos with words and questions, playlists with a subtitle switch, listening dialogues, natural recorded voices, Anki export, dictation, vocabulary trainer, server sync (second device), the «today» card on the home page and the nav groups –
 // in AR/EN/DE, on a 360 px phone and on desktop, without JS errors or sideways scrolling.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const fs = require('fs');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
@@ -50,11 +50,15 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': home shows the «today» card', !!(await p.$('#todayC')));
     if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
     // learning path
-    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
+    // listening page: the voice credits are folded behind a plain label, the Latin names read left to right (PQ-22/PQ-04)
+    await openTab(p, 'hear'); await p.waitForSelector('#view details.vcred');
+    ok(lg + ': listening: voice credits folded, no model names in the visible text', await p.evaluate(() => { const d = document.querySelector('#view details.vcred'), q = d.querySelector('p');
+      return !d.open && !/Piper|AILABS|CC0/.test(document.getElementById('view').innerText) && q.dir === 'ltr' && /^Piper \(/.test(q.textContent) && !/[،؛]/.test(q.textContent) && d.querySelector('summary').getBoundingClientRect().height >= 44; }));
     // reading
-    await p.click('#nav button[data-v=read]'); await p.waitForSelector('.tcard');
+    await openTab(p, 'read'); await p.waitForSelector('.tcard');
     await p.click('.tcard'); await p.waitForSelector('.rd w');
     const nw = (await p.$$('.rd w')).length; ok(lg + ': reading text, every word tappable', nw > 100, nw + ' words');
     await p.click('.rd p:nth-child(2) w:nth-child(3)'); await p.waitForSelector('#wsheet .lm');
@@ -98,7 +102,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await p.goBack(); await p.waitForSelector('.tcard', { timeout: 8000 }).catch(() => {});
     ok(lg + ': Back again returns to the list of texts', (await p.$$('.tcard')).length >= 3);
     // vocabulary trainer
-    await p.click('#nav button[data-v=words]'); await p.waitForSelector('[data-starter]');
+    await openTab(p, 'words'); await p.waitForSelector('[data-starter]');
     await p.click('[data-starter="A1"]'); await p.waitForSelector('table.tb tr');
     const nWords = (await p.$$('table.tb tr')).length; ok(lg + ': my words: saved + level words listed', nWords >= 5, nWords + ' words');
     const cardsBtn = await p.$('[data-lgo*="cards"]');
@@ -115,7 +119,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     } else ok(lg + ': typing trainer (nothing due)', true);
     ok(lg + ': words page fits the screen', (await over()) <= 1);
     // writing
-    await p.click('#nav button[data-v=write]'); await p.waitForSelector('[data-lgo]');
+    await openTab(p, 'write'); await p.waitForSelector('[data-lgo]');
     await p.click('.card [data-lgo]'); await p.waitForSelector('#wtx');
     await p.click('[data-red]'); await p.click('[data-red]:nth-of-type(2)');
     await p.type('#wtx', ' Ich bin krank und kann leider nicht kommen.');
@@ -128,14 +132,14 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': correction answers (feedback or a clear note)', (await p.$eval('#wtR', (e) => e.innerText.trim().length)) > 5);
     ok(lg + ': writing page fits the screen', (await over()) <= 1);
     // exam training + periodic test
-    await p.click('#nav button[data-v=prep]'); await p.waitForSelector('a[href*="goethe.de"]');
+    await openTab(p, 'prep'); await p.waitForSelector('a[href*="goethe.de"]');
     ok(lg + ': exam training lists the parts and official model tests', (await p.$$('a[href*="goethe.de"], a[href*="telc.net"]')).length >= 2 && (await p.$$('.grid.g2 .card ul')).length >= 2);
     await p.click('[data-lgo*="-t1"]'); await p.waitForSelector('.qz');
     const tq = await p.$$('.qz'); for (const q of tq) await (await q.$$('.o'))[1].click();
     await p.click('[data-qcheck]'); await p.waitForTimeout(200);
     ok(lg + ': periodic test (10 questions) is scored', tq.length === 10 && /\d+/.test(await p.$eval('.qres', (e) => e.textContent)));
     // videos
-    await p.click('#nav button[data-v=fun]'); await p.waitForSelector('.tcard');
+    await openTab(p, 'fun'); await p.waitForSelector('.tcard');
     await p.click('.tcard'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': video plays inside the platform (youtube-nocookie)', /youtube-nocookie\.com\/embed\/[\w-]{11}/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
     ok(lg + ': video has key words and questions', (await p.$$('table.tb tr')).length >= 3 && (await p.$$('.qz')).length >= 1);
@@ -143,7 +147,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': video page fits the screen', (await over()) <= 1);
     // playlists with a subtitle switch
     ok(lg + ': video subtitle switch (German / Arabic / English / off)', (await p.$$('[data-cc]')).length === 4);
-    await p.click('#nav button[data-v=fun]'); await p.waitForSelector('.tcard.pl');
+    await openTab(p, 'fun'); await p.waitForSelector('.tcard.pl');
     ok(lg + ': playlists listed under the episodes', (await p.$$('.tcard.pl')).length >= 16 && !!(await p.$('#plH')));
     await p.click('.tcard.pl'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': a playlist plays inside the platform', /youtube-nocookie\.com\/embed\/(videoseries\?list=PL|[\w-]{11}\?)/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
@@ -152,7 +156,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await p.click('#plOk'); ok(lg + ': playlist marked as watched', /soft/.test(await p.$eval('#plOk', (e) => e.className)));
     ok(lg + ': playlist page fits the screen', (await over()) <= 1);
     // listening: a dialogue with two recorded voices, transcript, words, questions
-    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    await openTab(p, 'learn'); await p.waitForSelector('.lw');
     await p.evaluate(() => [...document.querySelectorAll('.lw [data-lgo*="hear"]')].find((b) => !/✓/.test(b.textContent)).click()); await p.waitForSelector('#hP');
     ok(lg + ': listening: transcript locked before the first listen', await p.$eval('#hT', (b) => b.disabled));
     { const got = []; const on = (r) => { if (/\/voice\/f[0-9a-f]{8}\.mp3/.test(r.url())) got.push(r.status()); }; p.on('response', on);
@@ -164,11 +168,11 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
       ok(lg + ': listening questions are scored', hq.length >= 3 && /\d/.test(await p.$eval('.qres', (e) => e.textContent))); }
     ok(lg + ': listening page fits the screen', (await over()) <= 1);
     // my words: export for Anki
-    await p.click('#nav button[data-v=words]'); await p.waitForSelector('#wAnki');
+    await openTab(p, 'words'); await p.waitForSelector('#wAnki');
     { const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#wAnki')]); const txt = fs.readFileSync(await dl.path(), 'utf8');
       ok(lg + ': Anki export: a tab-separated file with Anki\'s import header and the saved words', /^#separator:tab\n/.test(txt) && txt.trim().split('\n').filter((x) => !x.startsWith('#')).length >= 5 && txt.includes('\t'), dl.suggestedFilename()); }
     // progress shows on the path
-    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path counts what is done', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)));
     await c.close();
   }
@@ -184,7 +188,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     const c = await b.newContext({ viewport: { width: 360, height: 780 } }); await c.addCookies(cookies);
     await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); localStorage.setItem('lang', 'ar'); localStorage.setItem('dd_lang', 'ar'); } catch (e) {} });
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push('beruf: ' + e.message));
-    await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v=beruf]'); await p.click('#nav button[data-v=beruf]');
+    await p.goto(L + '/app/'); await openTab(p, 'beruf');
     await p.waitForSelector('[data-lgo*="pflege"]');
     ok('beruf: field list shows all fields', (await p.$$('[data-lgo]')).length >= BJ.fields.length);
     await p.click('[data-lgo=\'["beruf","pflege"]\']'); await p.waitForSelector('[data-lgo*="b-pf-aufnahme"]');

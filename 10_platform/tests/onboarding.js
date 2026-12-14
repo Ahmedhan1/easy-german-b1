@@ -6,7 +6,7 @@
 //  - certificate details (birth date/place, country, city) are optional and live on the profile page;
 //    saving the short step never erases them; enrolled students see a reminder card, the level exam names what is missing
 // Synthetic accounts only (*@example.com), local database.
-const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
@@ -29,13 +29,13 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: the mobile field says why it is needed`, ((await p.textContent('#rPh')) || '').length > 20);
       const ts = stamp(), em = `onb${ts}@example.com`;
       await p.fill('#fR [name=first_name]', 'Lina'); await p.fill('#fR [name=last_name]', 'Fathy'); await p.fill('#fR [name=phone]', '0103' + ts.slice(-7)); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
-      await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 }); await p.waitForSelector('#nav button[data-v]', { timeout: 20000 });
+      await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 }); await appReady(p, { timeout: 20000 });
       ok(`${dev}: after registering the dashboard opens at once (no extra form)`, !(await p.$('#cpf')));
       // ---- profile page: certificate details optional, saved, and not erased by the short form
       await p.evaluate(() => { location.hash = '#profile'; }); await p.waitForSelector('#cpf [name=birth_date]');
       ok(`${dev}: profile page: certificate details are optional`, !(await p.$('#cpf [name=birth_date][required]')) && !(await p.$('#cpf [name=country][required]')));
       await p.fill('#cpf [name=birth_date]', '1996-03-04'); await p.fill('#cpf [name=birth_place]', 'Tanta'); await p.fill('#cpf [name=country]', 'Egypt');
-      await p.click('#cpf button'); await p.waitForSelector('#nav button[data-v]'); await p.waitForTimeout(500);
+      await p.click('#cpf button'); await appReady(p); await p.waitForTimeout(500);
       const row = sql(`SELECT birth_date, birth_place, country FROM users WHERE email = '${em}'`)[0];
       ok(`${dev}: certificate details saved`, row.birth_date === '1996-03-04' && row.birth_place === 'Tanta' && row.country === 'Egypt', JSON.stringify(row));
       const r = await p.evaluate(() => fetch('/api/me/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Lina', last_name: 'Fathy', profile: 1 }) }).then((x) => x.json()));
@@ -54,14 +54,14 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: Google user: the first step asks only name and mobile`, JSON.stringify(gf.sort()) === JSON.stringify(['first_name', 'last_name', 'phone']), gf.join(','));
       ok(`${dev}: Google user: the name comes from Google`, (await q.inputValue('#cpf [name=first_name]')) === 'Karim' && (await q.inputValue('#cpf [name=last_name]')) === 'Nabil');
       await q.fill('#cpf [name=phone]', '0104' + stamp().slice(-7)); await q.click('#cpf button');
-      await q.waitForSelector('#nav button[data-v]', { timeout: 20000 }); await q.waitForTimeout(400);
+      await appReady(q, { timeout: 20000 }); await q.waitForTimeout(400);
       ok(`${dev}: Google user: dashboard after one step`, !(await q.$('#cpf')) && /#home|\/app\/$/.test(q.url()), q.url());
       // enrolled: reminder card on the dashboard, and the level exam says what is missing
       const uid = sql(`SELECT id FROM users WHERE email = '${gm}'`)[0].id;
       const A = await g.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf button'); await A.waitForSelector('.kpi', { timeout: 20000 });
       const en = await A.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['A1'], package: 'test', months: 1, sessions: 0, trainer_id: '' }) }).then((x) => x.json()), uid);
       ok(`${dev}: setup: enrolled`, en.ok, JSON.stringify(en));
-      await q.reload(); await q.waitForSelector('#nav button[data-v]');   // a goto to the same #home only changes the hash (no reload)
+      await q.reload(); await appReady(q);   // a goto to the same #home only changes the hash (no reload)
       ok(`${dev}: enrolled without certificate details: reminder card with a button to the profile`, !!(await q.waitForSelector('#view [data-go="profile"]', { timeout: 8000 }).catch(() => null)));
       await g.close();
     }

@@ -1,7 +1,7 @@
 // Screenshot tour for a visual review: admin, trainer, and students on different packages (not subscribed yet, A1 only,
 // all levels A1–B2), every page, desktop and mobile. Also fails on JS errors, 5xx and the red error note.
 // Run from 10_platform: OUT=/some/dir node tests/tour.js
-const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const path = require('path'), fs = require('fs');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const OUT = process.env.OUT || path.join(require('os').tmpdir(), 'tour'); fs.mkdirSync(OUT, { recursive: true });
 const fails = []; let shots = 0;
@@ -38,8 +38,8 @@ const call = (p, u, m, d) => p.evaluate(async ([u, m, d]) => { const r = await f
     // students
     for (const k of Object.keys(studs)) {
       const s = await page(b, dev, `student-${k}/${dev}`); await s.goto(L + '/robots.txt'); await call(s, '/api/auth/login', 'POST', { login: `tour_${k}_${T}@example.com`, password: 'secret1234' });
-      await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]');
-      for (const v of await s.$$eval('#nav button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(s, `#nav button[data-v="${v}"]`); await s.waitForTimeout(1200); await shot(s, `student_${k}_${dev}_${v}`); }
+      await s.goto(L + '/app/'); await appReady(s);
+      for (const v of await tabs(s)) { await openTab(s, v); await s.waitForTimeout(1200); await shot(s, `student_${k}_${dev}_${v}`); }
       await s.context().close();
     }
   }

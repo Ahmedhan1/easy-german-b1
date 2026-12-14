@@ -2,7 +2,7 @@
 // desktop and mobile. Fails on JS errors, server errors (5xx), the red error note, and buttons whose
 // click changes nothing at all (no request, no DOM change, no navigation, no dialog).
 // Run from 10_platform against the local copy: node tests/clickall.js   (BASE=… to change the address)
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const { STUDENT, ensureStudent } = require('./fixture');
@@ -95,7 +95,7 @@ async function clickAll(page, tag, container, reopen) {
       const tabs = await s.$$eval('#nav button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       for (const [v, name] of tabs) {
         console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
-        const open = async () => { await s.click(`#nav button[data-v="${v}"]`, { force: true }).catch(() => {}); await s.waitForTimeout(900); };
+        const open = async () => { await openTab(s, v).catch(() => {}); await s.waitForTimeout(900); };
         await open();
         const txt = (await s.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15) fails.push(`app/${dev}/${lg} tab "${name}" stayed empty`);

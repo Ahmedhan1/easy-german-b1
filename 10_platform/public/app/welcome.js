@@ -64,13 +64,17 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
   const tour = (i) => {
     if (box) { box.remove(); box = null; } document.querySelectorAll(".wspot").forEach((e) => e.classList.remove("wspot")); let tip = document.getElementById("wtip");
     if (i >= stops.length) { const to = FIRST[st.goal]; return close(st.lv === "beg" ? "learn" : to && has(to) ? to : "learn"); }
-    const [v, n, x] = stops[i], el = document.querySelector(`#nav button[data-v="${v}"]`); el.scrollIntoView({ block: "nearest", inline: "center" }); el.classList.add("wspot");
+    const [v, n, x] = stops[i], side = document.querySelector(`#nav button[data-v="${v}"]`);
+    // phones: the bottom-bar button for this place, or «Menu» when it lives in the menu sheet (the side menu is hidden there)
+    const vis = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden" && e.getBoundingClientRect().bottom <= innerHeight + 1;
+    const el = vis(side) ? side : document.querySelector(`#bnav [data-bv="${v}"]`) || document.querySelector("#bnav [data-menu]") || side; el.scrollIntoView({ block: "nearest", inline: "center" }); el.classList.add("wspot");
     let sp = document.getElementById("wspot"); if (!sp) { sp = document.createElement("div"); sp.id = "wspot"; document.body.appendChild(sp); }   // own element: the tab bar would clip a shadow on the tab
     { const q = el.getBoundingClientRect(); Object.assign(sp.style, { left: q.left - 2 + "px", top: q.top - 2 + "px", width: q.width + 4 + "px", height: q.height + 4 + "px" }); }
     if (!tip) { tip = document.createElement("div"); tip.id = "wtip"; tip.setAttribute("role", "dialog"); document.body.appendChild(tip); }
     tip.innerHTML = `<style>${css}</style><div class="small muted">${T.tourT} · ${T.step(i + 1, stops.length)}</div><h3 style="margin:6px 0">${esc(n)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div style="display:flex;gap:8px;justify-content:space-between">${i ? `<button type="button" class="btn soft sm" data-tb>← ${T.back}</button>` : `<button type="button" class="btn soft sm" data-ts>${T.skip}</button>`}<button type="button" class="btn gold sm" data-tn>${i === stops.length - 1 ? T.finish : T.next} →</button></div>`;
     const r = el.getBoundingClientRect(), W = Math.min(320, innerWidth - 24), below = r.bottom + 12 + 170 < innerHeight;
-    tip.style.width = W + "px"; tip.style.left = Math.max(12, Math.min(innerWidth - W - 12, innerWidth > 900 ? r.right + 14 : r.left)) + "px"; tip.style.top = (innerWidth > 900 ? Math.max(12, Math.min(innerHeight - 200, r.top)) : below ? r.bottom + 12 : Math.max(12, r.top - 190)) + "px";
+    tip.style.width = W + "px"; tip.style.left = Math.max(12, Math.min(innerWidth - W - 12, innerWidth > 900 ? r.right + 14 : r.left)) + "px"; const th = tip.offsetHeight || 190;   // the tip's real height: above a bottom-bar button it must end above the button
+    tip.style.top = (innerWidth > 900 ? Math.max(12, Math.min(innerHeight - th - 12, r.top)) : below ? r.bottom + 12 : Math.max(12, r.top - th - 12)) + "px";
     tip.querySelector("[data-tn]").onclick = () => tour(i + 1); const bb = tip.querySelector("[data-tb]"); if (bb) bb.onclick = () => tour(i - 1); const sb = tip.querySelector("[data-ts]"); if (sb) sb.onclick = () => close(); tip.querySelector("[data-tn]").focus();
   };
   return { show: () => step1(), seen: () => { try { return !!localStorage.getItem(KEY); } catch { return true; } }, goal: () => st.goal };

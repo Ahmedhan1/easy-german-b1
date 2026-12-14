@@ -1,0 +1,24 @@
+// Shared helpers for the student app navigation.
+// Desktop (>900px): every destination is a visible item in the side menu.
+// Phone (<=900px): up to five destinations sit in the bottom bar (#bnav [data-bv]);
+// the rest live in the menu sheet (#navSheet), opened with the bar's Menu button.
+// openTab() uses the same path a student would take on the current viewport.
+
+/** Wait until the app has drawn its navigation (the items exist; on phones most are inside the closed sheet). */
+exports.appReady = (p, o = {}) => p.waitForSelector('#nav [data-v]', { state: 'attached', timeout: o.timeout || 20000 });
+
+/** Open destination v the way a student would on this viewport. */
+exports.openTab = async (p, v, o = {}) => {
+  const side = p.locator(`#nav button[data-v="${v}"]`);
+  await side.waitFor({ state: 'attached', timeout: o.timeout || 20000 });
+  if (!(await p.locator('#bnav').isVisible())) return side.click();   // desktop: the side menu
+  const bar = p.locator(`#bnav button[data-bv="${v}"]`);
+  if (await bar.count()) return bar.click();
+  // phone: Menu, wait until the sheet has slid in, then the item
+  if (!(await p.locator('#nav.mopen').count())) await p.click('#bnav button[data-menu]');
+  await p.waitForFunction(() => { const s = document.getElementById('navSheet'); return s && getComputedStyle(s).visibility === 'visible' && Math.abs(new DOMMatrix(getComputedStyle(s).transform).m42) < 1; }, null, { timeout: 5000 });
+  return side.click();
+};
+
+/** All destinations in menu order (side menu on desktop, bar + sheet on phones). */
+exports.tabs = (p) => p.$$eval('#nav button[data-v]', (x) => x.map((e) => e.dataset.v));

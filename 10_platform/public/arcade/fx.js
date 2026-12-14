@@ -78,3 +78,15 @@
   }
   window.AFX = { feedback, burst, pop, shake, press, flash, confetti, countUp, setMotion: (on) => { motionOff = !on; }, calm };
 })();
+/* PQ-21: where a toast goes. A toast is a passing note and must never sit over a control the player needs: it takes the
+   first horizontal strip, from the top down, that has no button, link or field under it (e.g. just below the game's top
+   bar, or between the question and its answer buttons). It never catches a tap either (CSS: pointer-events:none). */
+window.DDToastPlace = (t) => {
+  const vh = innerHeight, h = t.offsetHeight, a = t.getBoundingClientRect(), gap = 8;
+  const ctl = [...document.querySelectorAll("button, a[href], [role=button], input, select, textarea")].filter((e) => {
+    if (t.contains(e)) return false; const cs = getComputedStyle(e); return cs.visibility !== "hidden" && +cs.opacity !== 0;
+  }).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height && r.bottom > 0 && r.top < vh && r.left < a.right && a.left < r.right);
+  const free = (y) => !ctl.some((r) => y < r.bottom && r.top < y + h);
+  const ys = [10, ...ctl.map((r) => Math.ceil(r.bottom + gap)).sort((x, y) => x - y)].filter((y) => y + h <= vh - 4);
+  const y = ys.find(free); t.style.top = (y === undefined ? 10 : y) + "px";
+};

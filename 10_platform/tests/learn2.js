@@ -1,7 +1,7 @@
 // Run from 10_platform: node tests/learn2.js  (needs the site on :8788, see tests/README.md)
 // The content overhaul: grammar topics, speaking curriculum, writing vocabulary, listening library, reading order questions,
 // recommendations — content checks without a browser, then every level in AR (360 px phone), EN (desktop) and DE.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const fs = require('fs');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
@@ -62,7 +62,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     ok(lg + ': grammar exercises all right → 6 of 6', /6/.test(await p.$eval('#qz-g-' + g.id + ' .qres', (e) => e.textContent)) && (await p.$$('#qz-g-' + g.id + ' .x')).length > 0);
     ok(lg + ': grammar page fits the screen', (await over()) <= 1);
     // speaking: list, unit with photo, phrases, recorded model, speech check, checklist
-    await p.click('#nav button[data-v=speak]'); await p.waitForSelector('[data-lgo*="s-a"], [data-lgo*="s-b"]');
+    await openTab(p, 'speak'); await p.waitForSelector('[data-lgo*="s-a"], [data-lgo*="s-b"]');
     ok(lg + ': speaking list shows the units', (await p.$$('[data-lgo*="\\"s-"]')).length >= 8);
     await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'A1', 's-a1-vorstellen']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
     voices.length = 0; await p.click('#spMp'); await p.waitForTimeout(1500);
@@ -84,7 +84,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     await p.click('[data-qcheck]'); ok(lg + ': reading order question checks the order', (await p.$$('.ordA .o.ok')).length === ordQ.o.length);
     ok(lg + ': no broken images on the reading list', await p.evaluate(async () => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'A2']); document.body.appendChild(b); b.click(); await new Promise((r) => setTimeout(r, 1500)); return [...document.querySelectorAll('img')].every((i) => i.complete && i.naturalWidth > 0); }));
     // learning path: grammar step and recommendations after a weak result
-    await p.click('#nav button[data-v=learn]'); await p.waitForSelector('.lw');
+    await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path starts with grammar', /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
     // vocabulary set of a text: words go into the deck as flash cards, the step is marked, and progress reaches the server
     const vt = R.texts.find((x) => x.lv === 'A1' && (x.voc || []).length);

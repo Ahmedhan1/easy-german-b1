@@ -4,7 +4,7 @@
 // (QA EX-01..EX-03), a click on another recording while one plays does not use it up (EX-04), and handing in clears the
 // saved attempt. The audio itself is replaced by a stub here (headless Chromium has no speech); tests/audio_refs.mjs and
 // tools/exam_audio_qa.py check the recordings.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const L = process.env.BASE || 'http://127.0.0.1:8788', PW = process.env.ADMIN_PW || 'local-test-pass-123';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
@@ -19,7 +19,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${dev}: preview account on A1`, pv);
       const uid = await p.evaluate(() => fetch('/api/me').then((r) => r.json()).then((j) => j.user.id)); const XK = `dd_lexam_u${uid}_A1`;
       await p.evaluate((k) => localStorage.removeItem(k), XK);
-      const openExam = async () => { await p.goto(L + '/app/#home'); await p.waitForSelector('#nav button[data-v]'); await p.evaluate(() => document.querySelector('#nav button[data-v="exam"]').click()); await p.waitForSelector('#exGo'); };
+      const openExam = async () => { await p.goto(L + '/app/#home'); await appReady(p); await openTab(p, 'exam'); await p.waitForSelector('#exGo'); };
       await openExam(); await p.click('#exGo'); await p.waitForSelector('#exAsk');
       ok(`${dev}: exam starts at 60 minutes`, /^(60:00|59:5\d)$/.test(await p.textContent('#clk')), await p.textContent('#clk'));
       await p.check('input[name="g0"][value="2"]'); await p.check('input[name="r1"][value="1"]'); await p.fill('#exW', 'Liebe Frau Weber, ich bin krank. Ich komme am Montag wieder.');
@@ -41,7 +41,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const sec = (t) => { const [m, s] = t.split(':').map(Number); return m * 60 + s; }, clk2 = await p.textContent('#clk');
       ok(`${dev}: the clock did not restart (EX-02)`, sec(clk2) < sec(clk1), `${clk1} → ${clk2}`);
       // leaving for another page and coming back (EX-03), then changing an answer
-      await p.evaluate(() => document.querySelector('#nav button[data-v="home"]').click()); await p.waitForTimeout(900); await openExam(); await p.click('#exGo'); await p.waitForSelector('#exAsk');
+      await openTab(p, 'home'); await p.waitForTimeout(900); await openExam(); await p.click('#exGo'); await p.waitForSelector('#exAsk');
       await p.check('input[name="g0"][value="0"]');
       ok(`${dev}: answers kept after opening another page`, await p.isChecked('input[name="r1"][value="1"]'));
       const saved = await p.evaluate((k) => JSON.parse(localStorage.getItem(k)), XK);

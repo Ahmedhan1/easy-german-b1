@@ -17,7 +17,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = [];
+    const c = await b.newContext(opt), p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
     // axe measures colours: wait until fade-ins (finite animations) are over, so a half-transparent button is not
     // measured mid-fade (TST-04); infinite background animations are left alone, at most 3 s
@@ -105,6 +105,8 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     ok(await until('.lopt', 60000), `${name}: verdict shown`); await p.waitForTimeout(400); await shot('15_verdict');
     await p.click(`.lopt[data-o="${kV.answer}"]`); await p.waitForSelector('.lres.ok', { timeout: 10000 }); await nextRes();
     ok(await until('.ldeb', 60000), `${name}: debrief`); await shot('16_debrief');
+    ok(await p.evaluate(() => { const b = document.querySelector('.ldeb'), d = b.querySelector('details.lcredits');
+      return !/kerstin-medium|thorsten-medium|hifi_tts|Datensatz/.test(b.innerText) && !!d && !d.open && /CC BY 4\.0/.test(d.textContent) && d.querySelector('summary').getBoundingClientRect().height >= 44; }), `${name}: debrief keeps technical credits folded away (PQ-22)`);
     await p.click('.ldeb [data-n]');
     await p.waitForSelector('.lscore', { timeout: 15000 }); await p.waitForTimeout(2200); await shot('17_score');
     const sc = +(await p.textContent('#lcount'));
@@ -116,6 +118,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     // answering after the run is closed is refused
     const closed = await p.evaluate(async () => { const r = await fetch('/api/me/arcade/lod').then((x) => x.json()); return r.runs.filter((x) => x.chapter === 's0101').length; });
     ok(closed === 0, `${name}: no open run of the played stage left`);
+    ok(TW.seen.length > 0 && !TW.hits.length, `${name}: toasts never cover a control (PQ-21; ${TW.seen.length} shown) ${TW.hits.slice(0, 3).join(' | ')}`);
     ok(!errs.length, `${name}: no script errors ${errs.slice(0, 3).join(' | ')}`);
     await c.close();
   }

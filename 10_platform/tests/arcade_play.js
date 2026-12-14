@@ -12,7 +12,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
 (async () => {
   const b = await chromium.launch();
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = [];
+    const c = await b.newContext(opt), p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError/.test(m.text())) errs.push(m.text() + ' @' + JSON.stringify(m.location())); });
     // every screen is also checked with axe-core (WCAG 2.0/2.1 A + AA); serious and critical findings fail the test
     const axe = async (n) => { if (!AXE) return; if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
@@ -31,6 +31,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.goto(B + '/arcade/'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
     ok(await p.isVisible('[data-play="last60/c1"]'), `${name}: chapter 1 playable for staff`);
     ok((await p.$$('.game.soon')).length === 0 && await p.isVisible('[data-lod]') && await p.isVisible('[data-life]'), `${name}: LIE OR DIE and BUILD YOUR GERMAN LIFE open for staff, none marked coming soon`);
+    { const tx = await p.innerText('body'); ok(!/\b(enabled|staff_only)\s*:|\b(true|false|undefined|null|NaN)\b/.test(tx), `${name}: no raw settings or code values on the hub (PQ-17)`); }
     // the first checkpoint request is refused (as the rate limit would): the player must send it again, nothing is lost
     let refused = 0; await p.route('**/api/me/arcade/save', (r) => { if (!refused++) return r.fulfill({ status: 429, contentType: 'application/json', body: '{"ok":false,"error":"rate"}' }); return r.continue(); });
     await p.click('[data-play="last60/c1"]');
@@ -71,6 +72,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     ok(/RE|Wie bitte/.test(await p.textContent('.deb')), `${name}: debrief with phrases`);
     const st = await p.evaluate(() => fetch('/api/me/arcade').then((r) => r.json())); const last = st.arcade.runs[0];
     ok(last.status === 'completed' && last.state.choice === 'run' && last.state.tries === 4 && last.state.hints === 1, `${name}: run stored as completed with choice/tries/hints (${last.status}, ${last.state.choice}, ${last.state.tries}, ${last.state.hints})`);
+    ok(TW.seen.length > 0 && !TW.hits.length, `${name}: toasts never cover a control (PQ-21; ${TW.seen.length} shown) ${TW.hits.slice(0, 3).join(' | ')}`);
     ok(!errs.length, `${name}: no JS errors ${errs.slice(0, 3).join(' | ')}`);
     if (name === 'desktop') await p.evaluate(() => localStorage.setItem('arc_prefs', JSON.stringify({ timer: false, tr: true, vol: 0.9 })));
     await c.close();

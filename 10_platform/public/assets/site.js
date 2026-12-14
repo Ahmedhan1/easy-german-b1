@@ -159,6 +159,7 @@ window.DD = (() => {
   // AI coach chat widget (styles in /assets/coach.css, loaded on demand)
   function coach() {
     if ($("#coachBtn")) return;
+    document.documentElement.classList.add("has-coach");
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
     const CX = {
       ar: { sub: "أونلاين · بيرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وممكن تغلط أحيانًا – الترينر بتاعك بيراجع معاك.", err: "حصلت مشكلة في الاتصال، جرّب تاني.",

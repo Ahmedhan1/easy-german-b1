@@ -163,3 +163,5 @@
 .lrow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;min-height:48px;margin-bottom:8px}.lrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--lgold)}.lrow input[type=range]{accent-color:var(--lgold)}
 @media (max-width:640px){.lcards{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding:6px 4px 12px}.lcard{flex:none;width:58vw;scroll-snap-align:center}.lsc{font-size:13px;padding:5px 8px}.lttl{max-width:40vw;font-size:12px}.lbox{padding:12px;border-radius:16px}.lstm{padding-inline-end:62px}.lring{width:50px;height:50px}}
 @media (prefers-reduced-motion:reduce){.lhbg,.lglitch::before,.lglitch::after,.lseason,.lbox,.lbanner,.lcss,.lstreak.hot,.lstars i.on,.lstamp,.ldie{animation:none!important}.hit-ok .lview,.hit-bad .lview{animation:none}}
+/* PQ-22: credits collapsed behind a plain label */
+.lcredits{font-size:.75rem;margin-top:.6rem;opacity:.75}.lcredits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.lcredits p{margin:.3rem 0 0}

@@ -3,7 +3,7 @@
 // the package prices, how to subscribe) and the server refuses the content files; logged-out visitors are refused too;
 // after the admin enrols the student everything opens. «Books & prices» inside the app: PDF prices, bundles and the
 // same cart as /shop/. Phone + desktop, no JS errors.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const { enrolEmail } = require('./fixture');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== '' ? ' — ' + x : '')); };
@@ -25,18 +25,18 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
     await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); if (!sessionStorage.getItem('t0')) { sessionStorage.setItem('t0', '1'); Object.keys(localStorage).filter((k) => k.startsWith('dd_cart')).forEach((k) => localStorage.removeItem(k)); } } catch (e) {} });
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
     const learnReq = []; p.on('request', (q) => { if (/\/learn\/(?!img\/|voice\.json)[\w-]+\.json|\/app\/videos\.json/.test(q.url())) learnReq.push(q.url()); });
-    await p.goto(L + '/app/#home'); await p.waitForSelector('#nav button[data-v=shop]', { timeout: 15000 });
+    await p.goto(L + '/app/#home'); await appReady(p, { timeout: 15000 });
     ok(tag + ': learning sections marked as locked in the menu', (await p.$$('#nav button.lk')).length === 11);
     ok(tag + ': home shows the packages with prices', /\d/.test(await p.textContent('.pkg .pkp b').catch(() => '')));
     await p.waitForSelector('#homeShop .sb', { timeout: 8000 }).catch(() => {});
     ok(tag + ': home shows the PDF book bundles with prices', (await p.$$('#homeShop .sb')).length >= 1);
     for (const v of ['learn', 'read', 'gram', 'beruf']) {
-      await p.click(`#nav button[data-v=${v}]`); await p.waitForTimeout(700);
+      await openTab(p, v); await p.waitForTimeout(700);
       ok(`${tag}: ${v} is locked with subscribe + prices`, !!(await p.$('.lockc')) && !!(await p.$('.lockc a.btn.wa')) && (await p.$$('.pkg .pk')).length >= 1);
     }
     ok(tag + ': no content file was even requested', !learnReq.length, learnReq.join(' '));
     ok(tag + ': server refuses the content to this student', (await p.evaluate(() => fetch('/learn/reading.json').then((r) => r.status))) === 403);
-    await p.click('#nav button[data-v=shop]'); await p.waitForSelector('.shopc .sb');
+    await openTab(p, 'shop'); await p.waitForSelector('.shopc .sb');
     await p.click('.shopc .sb [data-cart]'); await p.waitForTimeout(400);
     const cart = await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_cart')) || 'x') || '[]'));
     ok(tag + ': add a bundle to the cart from the app', cart.length === 1 && cart[0].t === 'k', JSON.stringify(cart));

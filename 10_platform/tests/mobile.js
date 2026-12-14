@@ -2,7 +2,7 @@
 // Phone sweep (360 px, Arabic RTL and English LTR): every public page, every section of the student app for an enrolled
 // student (and the reading/listening/exam/homework detail views), and every admin section. Checks: the page does not
 // scroll sideways, nothing visible sticks out of the screen, buttons are big enough to tap (≥ 32 px), no JS errors.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const { STUDENT, ensureStudent } = require('./fixture');
 const L = (process.env.BASE || 'http://127.0.0.1:8788').replace(/\/$/, '');
 const PUB = ['/', '/shop/', '/test/', '/contact', '/privacy', '/courses/a1/', '/goethe-telc/', '/german-for-work/', '/verify/', '/account/'];
@@ -30,7 +30,7 @@ const probe = (p) => p.evaluate(() => {
       const check = async (name) => { await p.waitForTimeout(700); const r = await probe(p); ok(`${lg} ${name}: fits the phone`, !r.sx && !r.out.length, [r.sx ? 'page scrolls sideways' : '', ...r.out].filter(Boolean).join(' | ')); if (r.small.length) console.log(`  note ${lg} ${name}: small buttons: ${r.small.join(', ')}`); };
       for (const u of PUB) { await p.goto(L + u + '?lang=' + lg, { waitUntil: 'load' }); await check(u); }
       await p.goto(L + '/account/'); await p.evaluate(async (s) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: s.login, password: s.password }) }), STUDENT);
-      await p.goto(L + '/app/?lang=' + lg + '#home'); await p.waitForSelector('#nav button[data-v]', { timeout: 20000 });
+      await p.goto(L + '/app/?lang=' + lg + '#home'); await appReady(p, { timeout: 20000 });
       const tabs = await p.$$eval('#nav button[data-v]', (x) => x.map((e) => e.dataset.v));
       for (const v of tabs) { await p.goto(L + '/app/?lang=' + lg + '#' + v); await p.reload(); await p.waitForTimeout(1200); await check('app #' + v); }
       // detail views

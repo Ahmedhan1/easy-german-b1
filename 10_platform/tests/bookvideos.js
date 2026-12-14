@@ -4,7 +4,7 @@
 // (played inside the page, German subtitles, speed, A–B loop, record & compare), Grammar Compass in three languages,
 // the admin changes the videos in the platform and the books show the change, the student app lists the videos.
 const __P = require('path');
-const { chromium } = require('playwright'); const { execSync } = require('child_process');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const { execSync } = require('child_process');
 const L = process.env.BASE || 'http://127.0.0.1:8788', BK = (process.env.BOOKS_BASE || 'http://127.0.0.1:8797').replace(/\/$/, ''), PW = 'local-test-pass-123', ROOT = __P.resolve(__dirname, '..');
 const KEY = process.env.BOOK_KEY || 'TEST-READ-ERAA-BCDE';
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
@@ -103,7 +103,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     await sp.goto(L + '/account/');
     await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Vid', last_name: 'Test', phone: '0109' + ts, email: 'vid' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1995-01-01', birth_place: 'Giza', lang: 'en' }) }), ts);
     await require('./fixture').enrolEmail(L, 'vid' + ts + '@example.com');   // the videos are for subscribers
-    await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-v=watch]'); await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('details.gvt');
+    await sp.goto(L + '/app/'); await appReady(sp); await openTab(sp, 'watch'); await sp.waitForSelector('details.gvt');
     ok('app: grammar videos of A1 listed', (await sp.$$('details.gvt')).length === 22);
     await sp.click('[data-glv=B2]'); await sp.waitForSelector('#gv-b2-passiv');
     ok('app: level switch to B2', (await sp.$$('details.gvt')).length === 17);

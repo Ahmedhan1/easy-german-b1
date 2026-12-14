@@ -27,7 +27,12 @@ const J = { 'content-type': 'application/json' };
       const home = await p.textContent('#view');
       ok(`${tag} #56 home shows no book code`, !/[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(home) && !(await p.$('#cpk')));
       ok(`${tag} #33/#92 a complete profile is not sent to the profile gate`, !(await p.$('#cpf')));
-      ok(`${tag} #24 logout is visible`, await p.isVisible('#logout'));
+      // #24: desktop shows the logout link in the side menu; on phones it is the last item of the «Menu» sheet (P1 navigation)
+      if (tag === 'phone') { await p.click('#bnav button[data-menu]'); await p.waitForTimeout(400);
+        const lo = await p.evaluate(() => { const e = document.querySelector('#navSheet [data-logout]'); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), bar = document.getElementById('bnav').getBoundingClientRect().top; return { h: r.height, top: r.top, bottom: r.bottom, bar, v: getComputedStyle(document.getElementById('navSheet')).visibility }; });
+        ok(`${tag} #24 logout is visible (in the menu, at least 44 px)`, !!lo && lo.v === 'visible' && lo.h >= 44 && lo.top >= 0 && lo.bottom <= lo.bar + 1, JSON.stringify(lo));
+        await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+      } else ok(`${tag} #24 logout is visible`, await p.isVisible('#logout'));
       ok(`${tag} #70 no book link opens a new tab`, (await p.$$eval('#view a[href*="/api/me/books"], #view a[href*="books."]', (as) => as.filter((a) => a.target === '_blank').length)) === 0);
       // #60/#90 locked levels cannot be opened, #62 learning path links work in the same tab
       await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#view [data-lv]', { timeout: 15000 });
@@ -89,7 +94,7 @@ const J = { 'content-type': 'application/json' };
     sql(`UPDATE users SET phone = NULL WHERE id = ${ida}`);
     await p2.goto(L + '/app/?lang=en&gate=1#home'); await p2.reload(); await p2.waitForSelector('#cpf', { timeout: 15000 });
     await p2.evaluate(() => { location.hash = '#learn'; }); await p2.evaluate(() => dispatchEvent(new PopStateEvent('popstate', { state: { v: 'learn' } }))); await p2.waitForTimeout(800);
-    ok('#8 the gate cannot be skipped by navigation', !!(await p2.$('#cpf')) && !(await p2.isVisible('#nav .navtabs')));
+    ok('#8 the gate cannot be skipped by navigation', !!(await p2.$('#cpf')) && !(await p2.isVisible('#nav .navtabs')) && !(await p2.isVisible('#bnav')));
     await p2.fill('#cpf [name=phone]', '0101' + ts); await p2.click('#cpf button'); await p2.waitForTimeout(2500);
     ok('#8 after saving the phone the app opens on Home', !(await p2.$('#cpf')) && /#home/.test(p2.url()));
     await p2.reload(); await p2.waitForTimeout(1500);

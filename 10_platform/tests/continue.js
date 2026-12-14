@@ -2,7 +2,7 @@
 // Student dashboard: «continue where you left off» from the books' saved progress, Grammar Compass card,
 // «Germany step by step» and «Watch & learn» in AR/EN/DE, one click into the right book chapter, no overflow at 360 px.
 const __P = require('path');
-const { chromium } = require('playwright'); const { execSync } = require('child_process');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const { execSync } = require('child_process');
 const L = process.env.BASE || 'http://127.0.0.1:8788', BK = (process.env.BOOKS_BASE || 'http://127.0.0.1:8797').replace(/\/$/, ''), PW = 'local-test-pass-123', ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
@@ -49,7 +49,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     // Germany step by step in three languages
     for (const lg of ['ar', 'en', 'de']) {
       await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-l]');
-      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await sp.click('#nav button[data-v=germany]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
+      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await openTab(sp, 'germany'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
       await sp.click('#de-week1 summary'); const tl = await sp.$eval('#de-week1 summary b', (e) => e.innerText);
       ok(`[${lg}] Germany: step title in the right language`, lg === 'ar' ? /[؀-ۿ]/.test(tl) : lg === 'de' ? /Anmeldung/.test(tl) : /registration/.test(tl), tl);
       ok(`[${lg}] Germany: no overflow at 360 px`, await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -57,7 +57,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await sp.check('#de-week1 input[data-ck=week10]'); await sp.reload(); await sp.waitForSelector('[data-ph]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
     ok('checklist tick is remembered', await sp.$eval('#de-week1 input[data-ck=week10]', (e) => e.checked));
     ok('dialogues and official links present', (await sp.$$('details[id^=de-] h4')).length >= 15 && (await sp.$$('details a[href^="https://"]')).length >= 10);
-    await sp.click('#nav button[data-v=watch]'); await sp.waitForSelector('#view .gvl');
+    await openTab(sp, 'watch'); await sp.waitForSelector('#view .gvl');
     ok('Watch & learn stays inside the platform (grammar videos, no list of outside sites)', (await sp.$$('#view a[href^="https://"]')).length === 0);
     ok('no AI wording in the new views', !/\b(AI|KI)\b|ذكاء اصطناعي/.test(await sp.$eval('#view', (e) => e.innerText)));
     ok('no JS errors', errs.length === 0, errs.join(' | '));

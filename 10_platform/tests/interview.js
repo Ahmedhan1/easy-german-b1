@@ -8,7 +8,7 @@
 //  - the camera and microphone are switched off after the interview
 //  - the endpoint refuses another student's recording and a question that is not in the bank
 //  - the admin can open the simulator for the free trial
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
@@ -40,7 +40,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     const bank = (await call('/learn/lv/paid/interview.json', null, P2.c)).j;
     ok('package pro: bank with 5 interviews', bank && bank.tracks && bank.tracks.length === 5, bank && bank.tracks && bank.tracks.map((t) => t.id).join());
     // every line the interviewer says and every model answer is recorded (no browser voice)
-    const c0 = await b.newContext(); await c0.addCookies(cookies(P2.c)); const p0 = await c0.newPage(); await p0.goto(L + '/app/'); await p0.waitForSelector('#nav [data-v]');
+    const c0 = await b.newContext(); await c0.addCookies(cookies(P2.c)); const p0 = await c0.newPage(); await p0.goto(L + '/app/'); await appReady(p0);
     const miss = await p0.evaluate(async (bank) => { await DSpeak.ready; const m = []; const has = (w, t) => DSpeak.split(t).every((s) => DSpeak.has(s, w)) || m.push(w + ': ' + t);
       for (const [w, xs] of Object.entries(bank.fillers)) xs.forEach((x) => has(w, x));
       for (const t of bank.tracks) { const w = t.iv.voice; has(w, t.open); has(w, t.close); t.q.forEach((q) => { has(w, q.de); has('N', q.model); }); } (bank.guides || []).forEach((g) => g.sections.forEach((x) => (x.rp || []).forEach((r) => has('N', r.de)))); return m; }, bank);
@@ -48,9 +48,9 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await c0.close();
     // the tab: locked for a1, open for pro
     const c1 = await b.newContext({ ...devices['Pixel 7'] }); await c1.addCookies(cookies(P1.c)); await c1.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
-    const p1 = await c1.newPage(); await p1.goto(L + '/app/#interview'); await p1.waitForSelector('#nav [data-v="interview"]');
+    const p1 = await c1.newPage(); await p1.goto(L + '/app/#interview'); await appReady(p1);
     ok('package a1: interview tab shows a lock', await p1.$eval('#nav [data-v="interview"]', (x) => x.classList.contains('lk')));
-    await p1.click('#nav [data-v="interview"]'); await p1.waitForTimeout(600);
+    await openTab(p1, 'interview'); await p1.waitForTimeout(600);
     ok('package a1: the page offers the packages instead', !!(await p1.$('[data-seclock="interview"]')));
     await c1.close();
     // package pro: the whole interview on a phone
@@ -63,9 +63,9 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
       const w = setInterval(() => { if (window.DSpeak && !window.__REAL) { clearInterval(w); window.__said = []; DSpeak.speak = (lines, r, o = {}) => { window.__said.push(lines[0][1]); setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5); }, !!process.env.REALVOICE);
     const p2 = await c2.newPage(); const errs = []; p2.on('pageerror', (e) => errs.push(e.message));
     const ups = []; p2.on('request', (r) => { if (r.url().includes('/api/upload')) ups.push(r.headers()['content-type']); });
-    await p2.goto(L + '/app/'); await p2.waitForSelector('#nav [data-v="interview"]');
+    await p2.goto(L + '/app/'); await appReady(p2);
     ok('package pro: interview tab open', !(await p2.$eval('#nav [data-v="interview"]', (x) => x.classList.contains('lk'))));
-    await p2.click('#nav [data-v="interview"]'); await p2.waitForSelector('[data-ivgo]');
+    await openTab(p2, 'interview'); await p2.waitForSelector('[data-ivgo]');
     ok('5 interviews and 3 career guides listed', (await p2.$$('#view [data-ivgo]')).length === 8);
     await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('.ivRp');
     const gd = await p2.evaluate(() => ({ co: document.querySelectorAll('#view .grid b[dir=ltr]').length, ext: [...document.querySelectorAll('#view a[target=_blank]')].every((a) => /^https:/.test(a.href) && /noopener/.test(a.rel)), rp: document.querySelectorAll('.ivRp [data-ivsay]').length, ck: document.querySelectorAll('[data-ivck]').length, sx: document.documentElement.scrollWidth <= innerWidth }));
@@ -102,7 +102,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     // camera stops when the student leaves the briefing
     await p2.click('[data-ivgo=\'["interview","callcenter"]\']').catch(() => {}); await p2.goto(L + '/app/#interview'); await p2.waitForSelector('[data-ivgo]');
     await p2.click('[data-ivgo=\'["interview","callcenter"]\']'); await p2.waitForSelector('#ivCam'); await p2.click('#ivCam'); await p2.waitForSelector('#ivPrev video');
-    await p2.click('#nav [data-v="home"]'); await p2.waitForTimeout(400);
+    await openTab(p2, 'home'); await p2.waitForTimeout(400);
     ok('leaving the briefing switches the camera off', await p2.evaluate(() => window.__S.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
     // the endpoint: another student's recording / a question outside the bank
     const key = await p2.evaluate(async () => (await fetch('/api/upload?kind=hw', { method: 'POST', headers: { 'Content-Type': 'audio/webm' }, body: new Uint8Array(4000) }).then((r) => r.json())).key);

@@ -2,7 +2,7 @@
 // The level exam as a real student sees it (not the preview account): the clock comes from the server (EX-05), so a device
 // clock that is hours off changes nothing; the sticky bar keeps the clock, «answered x / y», «saved» and the five parts in
 // view on a long phone page; the hand-in question says that it is final; a second tab cannot hand in again (EX-08).
-const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
@@ -29,8 +29,8 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
       await p.evaluate(() => fetch('/api/me/assignments'));
       sql(`INSERT INTO submissions (user_id, assignment_id, created, text, status) SELECT ${uid}, id, '2026-01-01T00:00:00Z', 'done in the test', 'reviewed' FROM assignments WHERE level = 'A1' AND active = 1 AND COALESCE(required, 1) = 1`);
       sql(`UPDATE users SET birth_date = '1999-09-09', country = 'Egypt' WHERE id = ${uid}`);
-      await p.goto(L + '/app/#home'); await p.reload(); await p.waitForSelector('#nav button[data-v]');
-      await p.evaluate(() => document.querySelector('#nav button[data-v="exam"]').click()); await p.waitForSelector('#exGo');
+      await p.goto(L + '/app/#home'); await p.reload(); await appReady(p);
+      await openTab(p, 'exam'); await p.waitForSelector('#exGo');
       ok(`${dev}: no questions on the page before the start`, !(await p.$('input[type=radio]')));
       await p.click('#exGo'); await p.waitForSelector('#exAsk');
       const clk = await p.textContent('#clk');
@@ -52,10 +52,10 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
       const t5 = await p.evaluate(() => Math.round(document.querySelector('#teil5').getBoundingClientRect().top));
       ok(`${dev}: the part starts below the bar (not hidden under it)`, t5 >= bar.bottom - 2, `${t5} vs ${bar.bottom}`);
       // reload: same attempt, clock goes on, answers kept
-      await p.reload(); await p.waitForSelector('#nav button[data-v]'); await p.evaluate(() => document.querySelector('#nav button[data-v="exam"]').click()); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
+      await p.reload(); await appReady(p); await openTab(p, 'exam'); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
       ok(`${dev}: after a reload the answers and the attempt are the same`, (await p.isChecked('input[name="g0"][value="0"]')) && sql(`SELECT COUNT(*) n FROM exam_attempts WHERE user_id = ${uid}`)[0].n === 1);
       // a second tab with the same attempt
-      const p2 = await c.newPage(); await p2.goto(L + '/app/#home'); await p2.waitForSelector('#nav button[data-v]'); await p2.evaluate(() => document.querySelector('#nav button[data-v="exam"]').click()); await p2.waitForSelector('#exGo'); await p2.click('#exGo'); await p2.waitForSelector('#exAsk');
+      const p2 = await c.newPage(); await p2.goto(L + '/app/#home'); await appReady(p2); await openTab(p2, 'exam'); await p2.waitForSelector('#exGo'); await p2.click('#exGo'); await p2.waitForSelector('#exAsk');
       await p.click('#exAsk'); const q = await p.textContent('#exConfT');
       ok(`${dev}: the hand-in question says it is final`, /cannot change/.test(q), q);
       await p.click('#exSend'); await p.waitForFunction(() => !document.querySelector('#exSend'), null, { timeout: 30000 });

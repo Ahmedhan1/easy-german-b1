@@ -83,7 +83,8 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}main:focus{outline:no
 .set{display:grid;gap:10px}.set label{display:flex;gap:10px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;min-height:48px}
 .set input[type=checkbox]{width:22px;height:22px;accent-color:#F2B705}.set input[type=range]{accent-color:#F2B705}
 .pop{position:fixed;z-index:60;max-width:280px;background:#fff;color:#141B2D;border-radius:12px;padding:10px 12px;box-shadow:0 10px 40px rgba(0,0,0,.4);font-size:15px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:70;background:#16834F;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}
+/* PQ-21: a toast is a passing note: at the top, away from the action buttons at the bottom, and it never catches a tap */
+.toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;background:#16834F;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;pointer-events:none;max-width:min(92vw,480px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .toast.err{background:#B42335}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:640px){.hud .ttl{display:none}.cap{font-size:19px}.paper{padding:22px 18px 16px}.paper p{font-size:17px}.board td{font-size:14px;padding:8px 4px}.box{padding:12px}}

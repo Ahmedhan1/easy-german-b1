@@ -105,6 +105,9 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     const rc = await p.textContent('.grecap');
     ok(/Lina/.test(rc) && /Jonas/.test(rc), `${name}: recap lists relationships`);
     ok(await p.$$eval('.grgrid section', (a) => a.length) === 4, `${name}: recap: decisions, phrases, journal, changes`);
+    // PQ-22: no voice-model names or dataset ids on the recap itself; the CC BY attribution stays one tap away
+    ok(await p.evaluate(() => { const v = document.querySelector('.grecap').innerText; const d = document.querySelector('.grecap details.gcred');
+      return !/kerstin-medium|thorsten-medium|hifi_tts|Datensatz/.test(v) && !!d && !d.open && /CC BY 4\.0/.test(d.textContent) && d.querySelector('summary').getBoundingClientRect().height >= 44; }), `${name}: recap keeps technical credits folded away (PQ-22)`);
     await shot('11_recap');
     // PQ-16: the panel's OK button is really on screen – fully inside its bar and its dialog, ≥ 44 px, and the point a
     // finger taps is the button itself (the HUD meter class used to shrink the bar to 4 px and hide the button)
