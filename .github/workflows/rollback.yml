@@ -1,0 +1,60 @@
+# Production rollback, independent of the deploy workflow (it does not need the deploy job, its outputs or a build:
+# only Cloudflare API calls to versions/deployments that already exist). Started by hand only.
+#   check     read-only: the rollback targets exist and are deployable (books Worker version, Pages deployments)
+#   rollback  puts the chosen components back (needs confirm = ROLLBACK). Student data is not touched (D1/R2/KV unchanged).
+# Default targets = R6 (live on the website until the R7 release): see docs/audit/DEPLOYMENT_REPORT.md.
+# The same can be done without GitHub: 12_ops/release/rollback.sh (wrangler login), or in the Cloudflare dashboard
+# (Workers & Pages → project → Deployments → the deployment → Rollback; Worker → Deployments → version → Rollback).
+name: Rollback production
+on:
+  push:   # only so that GitHub registers this workflow for «Run workflow» on this branch; the job never runs on a push
+    paths: [".github/workflows/rollback.yml"]
+  workflow_dispatch:
+    inputs:
+      mode: { description: "check = read-only; rollback = do it", type: choice, options: [check, rollback], default: check }
+      components: { description: "Which: website, easydeutsch, books (comma separated)", default: "website,easydeutsch,books" }
+      website: { description: "Pages dabeideutsch deployment id", default: "a7ee630f-766f-45b0-ba80-2f1ca70b5a6a" }
+      easydeutsch: { description: "Pages easydeutsch deployment id", default: "03b10609-3c4c-4e68-8261-7dff5f7a2f8b" }
+      books: { description: "Books Worker easygerman-a1 version id", default: "b72d7a74-87dc-46c6-a8bc-9a0925f64199" }
+      confirm: { description: "Type ROLLBACK for mode rollback", default: "" }
+permissions: { contents: read }
+concurrency: { group: deploy-production, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+jobs:
+  rollback:
+    if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: { sparse-checkout: "05_digital/scale/wrangler.toml", sparse-checkout-cone-mode: false }
+      - name: Targets exist and are deployable (read-only)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"; H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; rc=0
+          (
+          echo "### Rollback targets ($(date -u +%FT%TZ))"
+          for x in "dabeideutsch ${{ inputs.website }}" "easydeutsch ${{ inputs.easydeutsch }}"; do set -- $x
+            j=$(curl -s -H "$H" "$A/pages/projects/$1/deployments/$2")
+            echo "$j" | python3 -c "import json,sys; d=json.load(sys.stdin); r=d.get('result') or {}; ok=d.get('success') and r.get('id')=='$2' and (r.get('latest_stage') or {}).get('status')=='success'; m=(r.get('deployment_trigger') or {}).get('metadata') or {}; print(('- OK ' if ok else '- MISSING ')+'Pages $1 $2 · env '+str(r.get('environment'))+' · commit '+str(m.get('commit_hash',''))[:8]+' · created '+str(r.get('created_on',''))); sys.exit(0 if ok else 1)" || rc=1
+            now=$(curl -s -H "$H" "$A/pages/projects/$1/deployments?env=production&per_page=1" | python3 -c "import json,sys; print((json.load(sys.stdin).get('result') or [{}])[0].get('id',''))")
+            echo "  live now: $now"
+          done
+          v=$(cd 05_digital/scale && npx --yes wrangler@4 versions view "${{ inputs.books }}" --name easygerman-a1 --json 2>/dev/null) && echo "$v" | python3 -c "import json,sys; d=json.load(sys.stdin); print('- OK books Worker version '+d.get('id','?')+' · created '+str((d.get('metadata') or {}).get('created_on','')))" || { echo "- MISSING books Worker version ${{ inputs.books }}"; rc=1; }
+          (cd 05_digital/scale && npx --yes wrangler@4 deployments list --name easygerman-a1 --json) | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print('  books live now: ' + ', '.join(v['version_id'] + ' @ ' + str(v['percentage']) + ' %' for v in d['versions']))"
+          exit $rc
+          ) | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
+      - name: Roll back (only with confirm = ROLLBACK)
+        if: inputs.mode == 'rollback'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          [ "${{ inputs.confirm }}" = ROLLBACK ] || { echo "::error::type ROLLBACK in «confirm» to roll back"; exit 1; }
+          A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"; H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; rc=0
+          C=",${{ inputs.components }},"
+          # the main domain first when rolling back (it is the one students see), then the books mirror, then the books Worker
+          if [[ "$C" == *,website,* ]]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "$H" "$A/pages/projects/dabeideutsch/deployments/${{ inputs.website }}/rollback"); echo "website → ${{ inputs.website }}: HTTP $c" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || rc=1; fi
+          if [[ "$C" == *,easydeutsch,* ]]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "$H" "$A/pages/projects/easydeutsch/deployments/${{ inputs.easydeutsch }}/rollback"); echo "easydeutsch → ${{ inputs.easydeutsch }}: HTTP $c" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || rc=1; fi
+          if [[ "$C" == *,books,* ]]; then (cd 05_digital/scale && npx --yes wrangler@4 rollback "${{ inputs.books }}" --name easygerman-a1 --message "manual rollback (workflow Rollback production)" -y) && echo "books Worker → ${{ inputs.books }}: done" | tee -a "$GITHUB_STEP_SUMMARY" || rc=1; fi
+          exit $rc
