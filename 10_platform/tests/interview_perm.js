@@ -47,6 +47,7 @@ const SH = process.env.SHOTS;
       } else if (tag === 'camera-refused') {
         ok(`${tag}: no preview, says the camera is not available (not «allow the microphone»), offers microphone only, enter still closed`, !st.video && !st.go && st.noCam && /camera is not available/i.test(st.err) && !/microphone access/i.test(st.err), JSON.stringify(st));
         ok(`${tag}: the microphone opened by the check is let go again`, await p.evaluate(() => window.__S.length >= 1 && window.__S.every((x) => x.getTracks().every((t) => t.readyState === 'ended'))), String(await p.evaluate(() => window.__S.length)));
+        if (SH) { await p.$eval('#ivErr', (e) => e.scrollIntoView({ block: 'center' })); await p.screenshot({ path: `${SH}/ivperm_${tag}_message.png` }); }
         await p.click('#ivNoCam'); await p.waitForTimeout(800); st = await s();
         ok(`${tag}: «microphone only» opens the way in`, st.go && !st.err, JSON.stringify(st));
         if (SH) await p.screenshot({ path: `${SH}/ivperm_${tag}.png` });

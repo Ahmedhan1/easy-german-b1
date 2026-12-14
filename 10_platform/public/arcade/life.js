@@ -52,7 +52,7 @@
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^\w-]/g, "");
-  const money = (c) => (c / 100).toLocaleString(lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " T";
+  const money = (c) => (c / 100).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " T";
   const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); if (window.DDToastPlace) window.DDToastPlace(t); setTimeout(() => t.remove(), 2600); };
   async function api(p, b) {
     let r; try { r = await fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }); } catch { const e = new Error(T.net); e.net = true; throw e; }

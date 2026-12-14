@@ -1,0 +1,34 @@
+/* dabei Deutsch – design-system layer (recovery phase 2). Loaded LAST on every page (public site, student app, admin),
+   after site.css and the page's own styles, so the same rules hold everywhere. Plain CSS on purpose: the site is
+   vanilla HTML/JS without a framework, so a component library would duplicate what is here (see
+   docs/design/DESIGN_SYSTEM.md). Change a value here, not in a page.
+
+   Tokens (site.css keeps the colours and spacing; these add sizes):
+     --tap      44 px: the smallest primary control (WCAG 2.5.5 AAA / platform guidelines)
+     --tap-min  24 px: inline text links, check boxes, radios (WCAG 2.5.8 AA)
+     --fs-xs    12 px: the smallest text anywhere
+   Rules are written with logical properties (inline/block, start/end) so they work the same in RTL and LTR. */
+:root{--tap:44px;--tap-min:24px;--fs-xs:12px;--fs-s:14px;--fs-m:16px;--fs-l:20px;--fs-xl:26px}
+
+/* text: nothing under 12 px; Latin words and numbers inside Arabic keep their own direction */
+small,.small{font-size:max(var(--fs-xs),.85em)}
+bdi,.ltr-run{unicode-bidi:isolate;direction:ltr}
+/* headings wrap in balanced lines: no single word («B2») left alone on the last line */
+h1,h2,h3,.ttl{text-wrap:balance}
+/* one digit system: numbers, dates and prices are formatted with Latin digits in every language (Intl "ar-EG-u-nu-latn") */
+
+/* touch screens and phones: every control is at least 44 px high, check boxes 24 px */
+@media (max-width:900px),(pointer:coarse){
+  .btn,a.btn,button.btn,summary.btn,.btn.sm{min-height:var(--tap)}
+  .btn.sm{padding-block:6px}
+  summary:not(.btn){min-height:var(--tap);display:flex;align-items:center}
+  input[type=checkbox],input[type=radio]{inline-size:var(--tap-min);block-size:var(--tap-min);accent-color:var(--navy,#16213A);flex:none}
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]),select{min-height:var(--tap)}
+  .burger,.langsw>button{min-block-size:var(--tap);min-inline-size:var(--tap);display:inline-flex;align-items:center;justify-content:center}
+  .logo{min-block-size:var(--tap);display:inline-flex;align-items:center}
+  a.de[href^="tel:"],a.de[href*="wa.me"],a.de[href^="mailto:"]{min-block-size:var(--tap);display:flex;align-items:center}
+  a.small[data-go],a.small[href^="#"]{min-block-size:var(--tap);display:inline-flex;align-items:center}
+  .lvlock,button{min-block-size:var(--tap)}
+  a.small[href*="wa.me"]{min-block-size:var(--tap);display:inline-flex;align-items:center}
+  :is(li,div,section,nav,footer)>a.de{min-block-size:var(--tap);display:flex;align-items:center}
+}

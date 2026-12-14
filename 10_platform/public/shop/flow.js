@@ -33,8 +33,8 @@
   const api = async (p, o = {}) => { const r = await fetch("/api/shop/" + p + (p.includes("?") ? "&" : "?") + "lang=" + lang, { headers: o.body && !(o.body instanceof Blob) ? { "Content-Type": "application/json" } : o.headers || {}, ...o, body: o.body && !(o.body instanceof Blob) ? JSON.stringify(o.body) : o.body });
     const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) j.login = true; return j; };
   const toast = (m, ok = true) => { const el = document.createElement("div"); el.className = "toast " + (ok ? "ok" : "bad"); el.setAttribute("role", "status"); el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 5000); };
-  const day = (s) => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString(lang === "ar" ? "ar-EG" : lang, { day: "numeric", month: "long", year: "numeric" }); };
-  const tm = (s) => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleString(lang === "ar" ? "ar-EG" : lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+  const day = (s) => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "long", year: "numeric" }); };
+  const tm = (s) => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
   const main = $("#main");
   const C = await api("catalog"); if (!C.ok) { main.innerHTML = `<div class="card">—</div>`; return; }
   const byBand = Object.fromEntries(C.books.map((b) => [b.band, b])), owned = new Set(C.owned || []);

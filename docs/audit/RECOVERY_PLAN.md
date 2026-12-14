@@ -42,3 +42,13 @@ packages) – structure, code and tests are.
 ## Status
 
 Tracked per defect in `PRODUCT_QUALITY_RECOVERY.md` (column added when a fix is verified).
+
+### Phase progress (local verification only; nothing deployed, production stays on R6)
+
+- **P1** – done: PQ-01, PQ-02, PQ-03, PQ-16, PQ-17, PQ-21, PQ-22, PQ-31, PQ-33.
+- **P2** – mostly done: shared layer `public/assets/ds.css` (decision and rules in `docs/design/DESIGN_SYSTEM.md`:
+  no UI library; Tailwind, Pico and Web Awesome do not fit a no-build, two-direction site of 50 hand-written pages),
+  PQ-05, PQ-06, PQ-26, PQ-27, PQ-28, PQ-30, PQ-32 fixed; PQ-04 partly; PQ-08 and PQ-25 closed as not defects with the
+  reason; still open: PQ-07, PQ-09, PQ-11, PQ-12 (all Low) and PQ-29 (Low, browser-controlled). New regression tests in
+  CI: `ds_sweep.js` (164 screens × 6 checks), `admin_pq.js`.
+- **P3 – P5** – not started.
