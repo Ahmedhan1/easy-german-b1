@@ -1,0 +1,184 @@
+PASS guest: S05E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S05E05 episode file served
+PASS meeting: reset (preview account)
+PASS meeting s01e01: s01e01 session starts
+PASS meeting s01e01: s01e01 reached the end
+PASS meeting s01e02: s01e02 session starts
+PASS meeting s01e02: s01e02 reached the end
+PASS meeting s01e03: s01e03 session starts
+PASS meeting s01e03: s01e03 reached the end
+PASS meeting s01e04: s01e04 session starts
+PASS meeting s01e04: s01e04 reached the end
+PASS meeting s01e05: s01e05 session starts
+PASS meeting s01e05: s01e05 reached the end
+PASS meeting s02e01: s02e01 session starts
+PASS meeting s02e01: s02e01 reached the end
+PASS meeting s02e02: s02e02 session starts
+PASS meeting s02e02: s02e02 reached the end
+PASS meeting s02e03: s02e03 session starts
+PASS meeting s02e03: s02e03 reached the end
+PASS meeting s02e04: s02e04 session starts
+PASS meeting s02e04: s02e04 reached the end
+PASS meeting s02e05: s02e05 session starts
+PASS meeting s02e05: s02e05 reached the end
+PASS meeting s03e01: s03e01 session starts
+PASS meeting s03e01: s03e01 reached the end
+PASS meeting s03e02: s03e02 session starts
+PASS meeting s03e02: s03e02 reached the end
+PASS meeting s03e03: s03e03 session starts
+PASS meeting s03e03: s03e03 reached the end
+PASS meeting s03e04: s03e04 session starts
+PASS meeting s03e04: s03e04 reached the end
+PASS meeting s03e05: s03e05 session starts
+PASS meeting s03e05: s03e05 reached the end
+PASS meeting s04e01: s04e01 session starts
+PASS meeting s04e01: s04e01 reached the end
+PASS meeting s04e02: s04e02 session starts
+PASS meeting s04e02: s04e02 reached the end
+PASS meeting s04e03: s04e03 session starts
+PASS meeting s04e03: s04e03 reached the end
+PASS meeting s04e04: s04e04 session starts
+PASS meeting s04e04: s04e04 reached the end
+PASS meeting s04e05: s04e05 session starts
+PASS meeting s04e05: s04e05 reached the end
+PASS meeting s05e01: s05e01 session starts
+PASS meeting s05e01: s05e01 reached the end
+PASS meeting s05e02: s05e02 session starts
+PASS meeting s05e02: s05e02 reached the end
+PASS meeting s05e03: s05e03 session starts
+PASS meeting s05e03: s05e03 reached the end
+PASS meeting s05e04: s05e04 session starts
+PASS meeting s05e04: s05e04 reached the end
+PASS meeting: S05E05 unlocked after S05E04
+PASS meeting: s05e05 session starts
+PASS meeting: s05e05 reached the end
+PASS meeting: life carries over (document folder)
+PASS meeting: facts, story and plan done
+PASS meeting: exactly one next step
+PASS meeting: hook — one sentence, two meanings; season 5 done
+PASS meeting: values within 0–100, money ≥ 0
+PASS meeting: beats for other routes are hidden
+PASS meeting: Sofia +2; in writing — journal
+PASS rewrite: reset (preview account)
+PASS rewrite s01e01: s01e01 session starts
+PASS rewrite s01e01: s01e01 reached the end
+PASS rewrite s01e02: s01e02 session starts
+PASS rewrite s01e02: s01e02 reached the end
+PASS rewrite s01e03: s01e03 session starts
+PASS rewrite s01e03: s01e03 reached the end
+PASS rewrite s01e04: s01e04 session starts
+PASS rewrite s01e04: s01e04 reached the end
+PASS rewrite s01e05: s01e05 session starts
+PASS rewrite s01e05: s01e05 reached the end
+PASS rewrite s02e01: s02e01 session starts
+PASS rewrite s02e01: s02e01 reached the end
+PASS rewrite s02e02: s02e02 session starts
+PASS rewrite s02e02: s02e02 reached the end
+PASS rewrite s02e03: s02e03 session starts
+PASS rewrite s02e03: s02e03 reached the end
+PASS rewrite s02e04: s02e04 session starts
+PASS rewrite s02e04: s02e04 reached the end
+PASS rewrite s02e05: s02e05 session starts
+PASS rewrite s02e05: s02e05 reached the end
+PASS rewrite s03e01: s03e01 session starts
+PASS rewrite s03e01: s03e01 reached the end
+PASS rewrite s03e02: s03e02 session starts
+PASS rewrite s03e02: s03e02 reached the end
+PASS rewrite s03e03: s03e03 session starts
+PASS rewrite s03e03: s03e03 reached the end
+PASS rewrite s03e04: s03e04 session starts
+PASS rewrite s03e04: s03e04 reached the end
+PASS rewrite s03e05: s03e05 session starts
+PASS rewrite s03e05: s03e05 reached the end
+PASS rewrite s04e01: s04e01 session starts
+PASS rewrite s04e01: s04e01 reached the end
+PASS rewrite s04e02: s04e02 session starts
+PASS rewrite s04e02: s04e02 reached the end
+PASS rewrite s04e03: s04e03 session starts
+PASS rewrite s04e03: s04e03 reached the end
+PASS rewrite s04e04: s04e04 session starts
+PASS rewrite s04e04: s04e04 reached the end
+PASS rewrite s04e05: s04e05 session starts
+PASS rewrite s04e05: s04e05 reached the end
+PASS rewrite s05e01: s05e01 session starts
+PASS rewrite s05e01: s05e01 reached the end
+PASS rewrite s05e02: s05e02 session starts
+PASS rewrite s05e02: s05e02 reached the end
+PASS rewrite s05e03: s05e03 session starts
+PASS rewrite s05e03: s05e03 reached the end
+PASS rewrite s05e04: s05e04 session starts
+PASS rewrite s05e04: s05e04 reached the end
+PASS rewrite: S05E05 unlocked after S05E04
+PASS rewrite: s05e05 session starts
+PASS rewrite: s05e05 reached the end
+PASS rewrite: life carries over (document folder)
+PASS rewrite: facts, story and plan done
+PASS rewrite: exactly one next step
+PASS rewrite: hook — one sentence, two meanings; season 5 done
+PASS rewrite: values within 0–100, money ≥ 0
+PASS rewrite: beats for other routes are hidden
+PASS rewrite: Lina +2, Sofia +1, no meeting branch
+PASS list: reset (preview account)
+PASS list s01e01: s01e01 session starts
+PASS list s01e01: s01e01 reached the end
+PASS list s01e02: s01e02 session starts
+PASS list s01e02: s01e02 reached the end
+PASS list s01e03: s01e03 session starts
+PASS list s01e03: s01e03 reached the end
+PASS list s01e04: s01e04 session starts
+PASS list s01e04: s01e04 reached the end
+PASS list s01e05: s01e05 session starts
+PASS list s01e05: s01e05 reached the end
+PASS list s02e01: s02e01 session starts
+PASS list s02e01: s02e01 reached the end
+PASS list s02e02: s02e02 session starts
+PASS list s02e02: s02e02 reached the end
+PASS list s02e03: s02e03 session starts
+PASS list s02e03: s02e03 reached the end
+PASS list s02e04: s02e04 session starts
+PASS list s02e04: s02e04 reached the end
+PASS list s02e05: s02e05 session starts
+PASS list s02e05: s02e05 reached the end
+PASS list s03e01: s03e01 session starts
+PASS list s03e01: s03e01 reached the end
+PASS list s03e02: s03e02 session starts
+PASS list s03e02: s03e02 reached the end
+PASS list s03e03: s03e03 session starts
+PASS list s03e03: s03e03 reached the end
+PASS list s03e04: s03e04 session starts
+PASS list s03e04: s03e04 reached the end
+PASS list s03e05: s03e05 session starts
+PASS list s03e05: s03e05 reached the end
+PASS list s04e01: s04e01 session starts
+PASS list s04e01: s04e01 reached the end
+PASS list s04e02: s04e02 session starts
+PASS list s04e02: s04e02 reached the end
+PASS list s04e03: s04e03 session starts
+PASS list s04e03: s04e03 reached the end
+PASS list s04e04: s04e04 session starts
+PASS list s04e04: s04e04 reached the end
+PASS list s04e05: s04e05 session starts
+PASS list s04e05: s04e05 reached the end
+PASS list s05e01: s05e01 session starts
+PASS list s05e01: s05e01 reached the end
+PASS list s05e02: s05e02 session starts
+PASS list s05e02: s05e02 reached the end
+PASS list s05e03: s05e03 session starts
+PASS list s05e03: s05e03 reached the end
+PASS list s05e04: s05e04 session starts
+PASS list s05e04: s05e04 reached the end
+PASS list: S05E05 unlocked after S05E04
+PASS list: s05e05 session starts
+PASS list: s05e05 reached the end
+PASS list: life carries over (document folder)
+PASS list: facts, story and plan done
+PASS list: exactly one next step
+PASS list: hook — one sentence, two meanings; season 5 done
+PASS list: values within 0–100, money ≥ 0
+PASS list: beats for other routes are hidden
+PASS list: Sofia +3
+PASS the next episode is S06E01
+
+182 passed, 0 failed

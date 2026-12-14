@@ -1,0 +1,196 @@
+PASS guest: S06E01 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S06E01 episode file served
+PASS career: reset (preview account)
+PASS career s01e01: s01e01 session starts
+PASS career s01e01: s01e01 reached the end
+PASS career s01e02: s01e02 session starts
+PASS career s01e02: s01e02 reached the end
+PASS career s01e03: s01e03 session starts
+PASS career s01e03: s01e03 reached the end
+PASS career s01e04: s01e04 session starts
+PASS career s01e04: s01e04 reached the end
+PASS career s01e05: s01e05 session starts
+PASS career s01e05: s01e05 reached the end
+PASS career s02e01: s02e01 session starts
+PASS career s02e01: s02e01 reached the end
+PASS career s02e02: s02e02 session starts
+PASS career s02e02: s02e02 reached the end
+PASS career s02e03: s02e03 session starts
+PASS career s02e03: s02e03 reached the end
+PASS career s02e04: s02e04 session starts
+PASS career s02e04: s02e04 reached the end
+PASS career s02e05: s02e05 session starts
+PASS career s02e05: s02e05 reached the end
+PASS career s03e01: s03e01 session starts
+PASS career s03e01: s03e01 reached the end
+PASS career s03e02: s03e02 session starts
+PASS career s03e02: s03e02 reached the end
+PASS career s03e03: s03e03 session starts
+PASS career s03e03: s03e03 reached the end
+PASS career s03e04: s03e04 session starts
+PASS career s03e04: s03e04 reached the end
+PASS career s03e05: s03e05 session starts
+PASS career s03e05: s03e05 reached the end
+PASS career s04e01: s04e01 session starts
+PASS career s04e01: s04e01 reached the end
+PASS career s04e02: s04e02 session starts
+PASS career s04e02: s04e02 reached the end
+PASS career s04e03: s04e03 session starts
+PASS career s04e03: s04e03 reached the end
+PASS career s04e04: s04e04 session starts
+PASS career s04e04: s04e04 reached the end
+PASS career s04e05: s04e05 session starts
+PASS career s04e05: s04e05 reached the end
+PASS career s05e01: s05e01 session starts
+PASS career s05e01: s05e01 reached the end
+PASS career s05e02: s05e02 session starts
+PASS career s05e02: s05e02 reached the end
+PASS career s05e03: s05e03 session starts
+PASS career s05e03: s05e03 reached the end
+PASS career s05e04: s05e04 session starts
+PASS career s05e04: s05e04 reached the end
+PASS career s05e05: s05e05 session starts
+PASS career s05e05: s05e05 reached the end
+PASS career: S06E01 unlocked after S05E05
+PASS career: s06e01 session starts
+PASS career: s06e01 reached the end
+PASS career: life carries over (season 5 done)
+PASS career: routes, ask, Amira and choice done
+PASS career: exactly one route
+PASS career: information day in six weeks — journal
+PASS career: Lina +2, Herr Becker +1
+PASS career: hook — the letter: Room 0 needs a trained contact person
+PASS career: values within 0–100, money ≥ 0
+PASS career: beats for other routes are hidden
+PASS career: Amira +3, Lina sees the module in the course
+PASS training: reset (preview account)
+PASS training s01e01: s01e01 session starts
+PASS training s01e01: s01e01 reached the end
+PASS training s01e02: s01e02 session starts
+PASS training s01e02: s01e02 reached the end
+PASS training s01e03: s01e03 session starts
+PASS training s01e03: s01e03 reached the end
+PASS training s01e04: s01e04 session starts
+PASS training s01e04: s01e04 reached the end
+PASS training s01e05: s01e05 session starts
+PASS training s01e05: s01e05 reached the end
+PASS training s02e01: s02e01 session starts
+PASS training s02e01: s02e01 reached the end
+PASS training s02e02: s02e02 session starts
+PASS training s02e02: s02e02 reached the end
+PASS training s02e03: s02e03 session starts
+PASS training s02e03: s02e03 reached the end
+PASS training s02e04: s02e04 session starts
+PASS training s02e04: s02e04 reached the end
+PASS training s02e05: s02e05 session starts
+PASS training s02e05: s02e05 reached the end
+PASS training s03e01: s03e01 session starts
+PASS training s03e01: s03e01 reached the end
+PASS training s03e02: s03e02 session starts
+PASS training s03e02: s03e02 reached the end
+PASS training s03e03: s03e03 session starts
+PASS training s03e03: s03e03 reached the end
+PASS training s03e04: s03e04 session starts
+PASS training s03e04: s03e04 reached the end
+PASS training s03e05: s03e05 session starts
+PASS training s03e05: s03e05 reached the end
+PASS training s04e01: s04e01 session starts
+PASS training s04e01: s04e01 reached the end
+PASS training s04e02: s04e02 session starts
+PASS training s04e02: s04e02 reached the end
+PASS training s04e03: s04e03 session starts
+PASS training s04e03: s04e03 reached the end
+PASS training s04e04: s04e04 session starts
+PASS training s04e04: s04e04 reached the end
+PASS training s04e05: s04e05 session starts
+PASS training s04e05: s04e05 reached the end
+PASS training s05e01: s05e01 session starts
+PASS training s05e01: s05e01 reached the end
+PASS training s05e02: s05e02 session starts
+PASS training s05e02: s05e02 reached the end
+PASS training s05e03: s05e03 session starts
+PASS training s05e03: s05e03 reached the end
+PASS training s05e04: s05e04 session starts
+PASS training s05e04: s05e04 reached the end
+PASS training s05e05: s05e05 session starts
+PASS training s05e05: s05e05 reached the end
+PASS training: S06E01 unlocked after S05E05
+PASS training: s06e01 session starts
+PASS training: s06e01 reached the end
+PASS training: life carries over (season 5 done)
+PASS training: routes, ask, Amira and choice done
+PASS training: exactly one route
+PASS training: information day in six weeks — journal
+PASS training: Lina +2, Herr Becker +1
+PASS training: hook — the letter: Room 0 needs a trained contact person
+PASS training: values within 0–100, money ≥ 0
+PASS training: beats for other routes are hidden
+PASS training: Amira +2, asked about the training
+PASS study: reset (preview account)
+PASS study s01e01: s01e01 session starts
+PASS study s01e01: s01e01 reached the end
+PASS study s01e02: s01e02 session starts
+PASS study s01e02: s01e02 reached the end
+PASS study s01e03: s01e03 session starts
+PASS study s01e03: s01e03 reached the end
+PASS study s01e04: s01e04 session starts
+PASS study s01e04: s01e04 reached the end
+PASS study s01e05: s01e05 session starts
+PASS study s01e05: s01e05 reached the end
+PASS study s02e01: s02e01 session starts
+PASS study s02e01: s02e01 reached the end
+PASS study s02e02: s02e02 session starts
+PASS study s02e02: s02e02 reached the end
+PASS study s02e03: s02e03 session starts
+PASS study s02e03: s02e03 reached the end
+PASS study s02e04: s02e04 session starts
+PASS study s02e04: s02e04 reached the end
+PASS study s02e05: s02e05 session starts
+PASS study s02e05: s02e05 reached the end
+PASS study s03e01: s03e01 session starts
+PASS study s03e01: s03e01 reached the end
+PASS study s03e02: s03e02 session starts
+PASS study s03e02: s03e02 reached the end
+PASS study s03e03: s03e03 session starts
+PASS study s03e03: s03e03 reached the end
+PASS study s03e04: s03e04 session starts
+PASS study s03e04: s03e04 reached the end
+PASS study s03e05: s03e05 session starts
+PASS study s03e05: s03e05 reached the end
+PASS study s04e01: s04e01 session starts
+PASS study s04e01: s04e01 reached the end
+PASS study s04e02: s04e02 session starts
+PASS study s04e02: s04e02 reached the end
+PASS study s04e03: s04e03 session starts
+PASS study s04e03: s04e03 reached the end
+PASS study s04e04: s04e04 session starts
+PASS study s04e04: s04e04 reached the end
+PASS study s04e05: s04e05 session starts
+PASS study s04e05: s04e05 reached the end
+PASS study s05e01: s05e01 session starts
+PASS study s05e01: s05e01 reached the end
+PASS study s05e02: s05e02 session starts
+PASS study s05e02: s05e02 reached the end
+PASS study s05e03: s05e03 session starts
+PASS study s05e03: s05e03 reached the end
+PASS study s05e04: s05e04 session starts
+PASS study s05e04: s05e04 reached the end
+PASS study s05e05: s05e05 session starts
+PASS study s05e05: s05e05 reached the end
+PASS study: S06E01 unlocked after S05E05
+PASS study: s06e01 session starts
+PASS study: s06e01 reached the end
+PASS study: life carries over (season 5 done)
+PASS study: routes, ask, Amira and choice done
+PASS study: exactly one route
+PASS study: information day in six weeks — journal
+PASS study: Lina +2, Herr Becker +1
+PASS study: hook — the letter: Room 0 needs a trained contact person
+PASS study: values within 0–100, money ≥ 0
+PASS study: beats for other routes are hidden
+PASS study: Amira +3, goals written together
+PASS the next episode is S06E02
+
+194 passed, 0 failed

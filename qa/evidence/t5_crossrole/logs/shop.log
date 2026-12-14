@@ -1,0 +1,48 @@
+PASS admin signs in
+PASS admin: shop settings with 23 books — 23
+PASS guest ar 390px: 23 books, 5 bundles
+PASS guest ar: fits the screen
+PASS guest ar: header link to the shop
+PASS level tab A1 shows 5 books
+PASS cart button shows 2 items, 170 ج.م
+PASS cart drawer lists both books
+PASS adding the A1 bundle drops the single A1 book (bundle + B1.1 = 384) —  السلةإغلاقB1.1 – Leben, Lernen und Alltag85 ج.م×باقة A1 كاملة (5 كتب)299 ج.م×الإجمالي384 ج.مكمّل الطلب
+PASS checkout (separate page) asks a guest to sign in
+PASS cart is kept for after sign-in (bundle + B1.1)
+PASS guest en 1366px: 23 books, 5 bundles
+PASS guest en: fits the screen
+PASS guest en: header link to the shop
+PASS guest de 820px: 23 books, 5 bundles
+PASS guest de: fits the screen
+PASS guest de: header link to the shop
+PASS student registered — {"ok":true}
+PASS no PDF before buying
+PASS order: the server prices it (A1 bundle 299 + B1.1 85 = 384), drops the single A1.3 and unknown books — {"id":"DDBM8NLW","created":"2026-12-14T05:36:38.103Z","items":[{"t":"k","id":"A1","title":"باقة A1 كاملة (5 كتب)","price":299,"bands":[1,2,3,4,5]},{"t":"b","id":21,"title":"B1.1 – Leben, Lernen und Al
+PASS order id looks like DDXXXXXX
+PASS WhatsApp message has the order, the customer and the total, and no admin link (audit #50)
+PASS still no PDF before the payment is approved
+PASS receipt: a text file is refused
+PASS receipt: someone else's order is refused
+PASS receipt uploaded → order under review — {"ok":true,"order":{"id":"DDBM8NLW","created":"2026-12-14T05:36:38.103Z","items":[{"t":"k","id":"A1","title":"باقة A1 كا
+PASS student page: the order is listed with its status
+PASS admin link opens the shop page on that order
+PASS admin opens the receipt (image)
+PASS admin approved → order approved — approved
+PASS admin page: no sideways scrolling
+PASS student downloads B1.1 as a PDF attachment — 200 attachment; filename="dabei-Deutsch_B1.1_Leben-Lernen-und-Alltag.pdf" 3193
+PASS student downloads A1.3 (from the bundle)
+PASS a book not bought stays closed (B2.1)
+PASS my books: 6 PDFs — 6
+PASS student page: download buttons + "yours" on the bought books
+PASS student page fits the phone
+PASS books already owned are not sold again
+PASS payment panel (order page): amount, InstaPay address, account name, payment link, WhatsApp button
+PASS admin rejects with a reason
+PASS student sees the rejection reason and can upload again
+PASS admin prices show in the shop (book 95, B1.2 70, B1.6 hidden, B2 bundle 250)
+PASS a bundle with a hidden book is not offered (B1)
+PASS a stranger cannot read the admin shop
+PASS a guest cannot order
+PASS no JS errors
+
+46 passed, 0 failed

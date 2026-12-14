@@ -1,0 +1,136 @@
+PASS guest: S04E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S04E02 episode file served
+PASS meet: reset (preview account)
+PASS meet s01e01: s01e01 session starts
+PASS meet s01e01: s01e01 reached the end
+PASS meet s01e02: s01e02 session starts
+PASS meet s01e02: s01e02 reached the end
+PASS meet s01e03: s01e03 session starts
+PASS meet s01e03: s01e03 reached the end
+PASS meet s01e04: s01e04 session starts
+PASS meet s01e04: s01e04 reached the end
+PASS meet s01e05: s01e05 session starts
+PASS meet s01e05: s01e05 reached the end
+PASS meet s02e01: s02e01 session starts
+PASS meet s02e01: s02e01 reached the end
+PASS meet s02e02: s02e02 session starts
+PASS meet s02e02: s02e02 reached the end
+PASS meet s02e03: s02e03 session starts
+PASS meet s02e03: s02e03 reached the end
+PASS meet s02e04: s02e04 session starts
+PASS meet s02e04: s02e04 reached the end
+PASS meet s02e05: s02e05 session starts
+PASS meet s02e05: s02e05 reached the end
+PASS meet s03e01: s03e01 session starts
+PASS meet s03e01: s03e01 reached the end
+PASS meet s03e02: s03e02 session starts
+PASS meet s03e02: s03e02 reached the end
+PASS meet s03e03: s03e03 session starts
+PASS meet s03e03: s03e03 reached the end
+PASS meet s03e04: s03e04 session starts
+PASS meet s03e04: s03e04 reached the end
+PASS meet s03e05: s03e05 session starts
+PASS meet s03e05: s03e05 reached the end
+PASS meet s04e01: s04e01 session starts
+PASS meet s04e01: s04e01 reached the end
+PASS meet: S04E02 unlocked after S04E01
+PASS meet: s04e02 session starts
+PASS meet: s04e02 reached the end
+PASS meet: life carries over (project plan, old key)
+PASS meet: Lina, Jonas and the repair done
+PASS meet: exactly one repair
+PASS meet: hook — the missing reply, the archive note
+PASS meet: values within 0–100, money ≥ 0
+PASS meet: beats for other routes are hidden
+PASS meet: Lina +2, Jonas +2; Lina has no time, Herr Becker helps
+PASS voice: reset (preview account)
+PASS voice s01e01: s01e01 session starts
+PASS voice s01e01: s01e01 reached the end
+PASS voice s01e02: s01e02 session starts
+PASS voice s01e02: s01e02 reached the end
+PASS voice s01e03: s01e03 session starts
+PASS voice s01e03: s01e03 reached the end
+PASS voice s01e04: s01e04 session starts
+PASS voice s01e04: s01e04 reached the end
+PASS voice s01e05: s01e05 session starts
+PASS voice s01e05: s01e05 reached the end
+PASS voice s02e01: s02e01 session starts
+PASS voice s02e01: s02e01 reached the end
+PASS voice s02e02: s02e02 session starts
+PASS voice s02e02: s02e02 reached the end
+PASS voice s02e03: s02e03 session starts
+PASS voice s02e03: s02e03 reached the end
+PASS voice s02e04: s02e04 session starts
+PASS voice s02e04: s02e04 reached the end
+PASS voice s02e05: s02e05 session starts
+PASS voice s02e05: s02e05 reached the end
+PASS voice s03e01: s03e01 session starts
+PASS voice s03e01: s03e01 reached the end
+PASS voice s03e02: s03e02 session starts
+PASS voice s03e02: s03e02 reached the end
+PASS voice s03e03: s03e03 session starts
+PASS voice s03e03: s03e03 reached the end
+PASS voice s03e04: s03e04 session starts
+PASS voice s03e04: s03e04 reached the end
+PASS voice s03e05: s03e05 session starts
+PASS voice s03e05: s03e05 reached the end
+PASS voice s04e01: s04e01 session starts
+PASS voice s04e01: s04e01 reached the end
+PASS voice: S04E02 unlocked after S04E01
+PASS voice: s04e02 session starts
+PASS voice: s04e02 reached the end
+PASS voice: life carries over (project plan, old key)
+PASS voice: Lina, Jonas and the repair done
+PASS voice: exactly one repair
+PASS voice: hook — the missing reply, the archive note
+PASS voice: values within 0–100, money ≥ 0
+PASS voice: beats for other routes are hidden
+PASS voice: Lina −1, Jonas −1 +1, no meeting beats
+PASS wait: reset (preview account)
+PASS wait s01e01: s01e01 session starts
+PASS wait s01e01: s01e01 reached the end
+PASS wait s01e02: s01e02 session starts
+PASS wait s01e02: s01e02 reached the end
+PASS wait s01e03: s01e03 session starts
+PASS wait s01e03: s01e03 reached the end
+PASS wait s01e04: s01e04 session starts
+PASS wait s01e04: s01e04 reached the end
+PASS wait s01e05: s01e05 session starts
+PASS wait s01e05: s01e05 reached the end
+PASS wait s02e01: s02e01 session starts
+PASS wait s02e01: s02e01 reached the end
+PASS wait s02e02: s02e02 session starts
+PASS wait s02e02: s02e02 reached the end
+PASS wait s02e03: s02e03 session starts
+PASS wait s02e03: s02e03 reached the end
+PASS wait s02e04: s02e04 session starts
+PASS wait s02e04: s02e04 reached the end
+PASS wait s02e05: s02e05 session starts
+PASS wait s02e05: s02e05 reached the end
+PASS wait s03e01: s03e01 session starts
+PASS wait s03e01: s03e01 reached the end
+PASS wait s03e02: s03e02 session starts
+PASS wait s03e02: s03e02 reached the end
+PASS wait s03e03: s03e03 session starts
+PASS wait s03e03: s03e03 reached the end
+PASS wait s03e04: s03e04 session starts
+PASS wait s03e04: s03e04 reached the end
+PASS wait s03e05: s03e05 session starts
+PASS wait s03e05: s03e05 reached the end
+PASS wait s04e01: s04e01 session starts
+PASS wait s04e01: s04e01 reached the end
+PASS wait: S04E02 unlocked after S04E01
+PASS wait: s04e02 session starts
+PASS wait: s04e02 reached the end
+PASS wait: life carries over (project plan, old key)
+PASS wait: Lina, Jonas and the repair done
+PASS wait: exactly one repair
+PASS wait: hook — the missing reply, the archive note
+PASS wait: values within 0–100, money ≥ 0
+PASS wait: beats for other routes are hidden
+PASS wait: Amira −1 (after +1 in the café), stress up, journal of the lost days
+PASS the next episode is S04E03
+
+134 passed, 0 failed

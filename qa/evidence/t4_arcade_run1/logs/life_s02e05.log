@@ -1,0 +1,93 @@
+PASS guest: S02E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S02E05 episode file served
+PASS personal: reset (preview account)
+PASS personal s01e01: s01e01 session starts
+PASS personal s01e01: s01e01 reached the end
+PASS personal s01e02: s01e02 session starts
+PASS personal s01e02: s01e02 reached the end
+PASS personal s01e03: s01e03 session starts
+PASS personal s01e03: s01e03 reached the end
+PASS personal s01e04: s01e04 session starts
+PASS personal s01e04: s01e04 reached the end
+PASS personal s01e05: s01e05 session starts
+PASS personal s01e05: s01e05 reached the end
+PASS personal s02e01: s02e01 session starts
+PASS personal s02e01: s02e01 reached the end
+PASS personal s02e02: s02e02 session starts
+PASS personal s02e02: s02e02 reached the end
+PASS personal s02e03: s02e03 session starts
+PASS personal s02e03: s02e03 reached the end
+PASS personal s02e04: s02e04 session starts
+PASS personal s02e04: s02e04 reached the end
+PASS personal: S02E05 unlocked after S02E04
+PASS personal: s02e05 session starts
+PASS personal: s02e05 reached the end
+PASS personal: life carries over (group photo, «Sonntag»)
+PASS personal: invitations handed out, three chats
+PASS personal: hook — photo of Room 0 before it closed
+PASS personal: values within 0–100, money ≥ 0
+PASS personal: beats for other routes are hidden
+PASS in person: walk shown, Frau Neumann comes, Neumann +2 (capped at 10)
+PASS in person: Sofia mentions she will need help (seed for S03E01)
+PASS message: reset (preview account)
+PASS message s01e01: s01e01 session starts
+PASS message s01e01: s01e01 reached the end
+PASS message s01e02: s01e02 session starts
+PASS message s01e02: s01e02 reached the end
+PASS message s01e03: s01e03 session starts
+PASS message s01e03: s01e03 reached the end
+PASS message s01e04: s01e04 session starts
+PASS message s01e04: s01e04 reached the end
+PASS message s01e05: s01e05 session starts
+PASS message s01e05: s01e05 reached the end
+PASS message s02e01: s02e01 session starts
+PASS message s02e01: s02e01 reached the end
+PASS message s02e02: s02e02 session starts
+PASS message s02e02: s02e02 reached the end
+PASS message s02e03: s02e03 session starts
+PASS message s02e03: s02e03 reached the end
+PASS message s02e04: s02e04 session starts
+PASS message s02e04: s02e04 reached the end
+PASS message: S02E05 unlocked after S02E04
+PASS message: s02e05 session starts
+PASS message: s02e05 reached the end
+PASS message: life carries over (group photo, «Sonntag»)
+PASS message: invitations handed out, three chats
+PASS message: hook — photo of Room 0 before it closed
+PASS message: values within 0–100, money ≥ 0
+PASS message: beats for other routes are hidden
+PASS message: Frau Neumann comes only if she read it (not read)
+PASS message, not read: journal notes it
+PASS stay: reset (preview account)
+PASS stay s01e01: s01e01 session starts
+PASS stay s01e01: s01e01 reached the end
+PASS stay s01e02: s01e02 session starts
+PASS stay s01e02: s01e02 reached the end
+PASS stay s01e03: s01e03 session starts
+PASS stay s01e03: s01e03 reached the end
+PASS stay s01e04: s01e04 session starts
+PASS stay s01e04: s01e04 reached the end
+PASS stay s01e05: s01e05 session starts
+PASS stay s01e05: s01e05 reached the end
+PASS stay s02e01: s02e01 session starts
+PASS stay s02e01: s02e01 reached the end
+PASS stay s02e02: s02e02 session starts
+PASS stay s02e02: s02e02 reached the end
+PASS stay s02e03: s02e03 session starts
+PASS stay s02e03: s02e03 reached the end
+PASS stay s02e04: s02e04 session starts
+PASS stay s02e04: s02e04 reached the end
+PASS stay: S02E05 unlocked after S02E04
+PASS stay: s02e05 session starts
+PASS stay: s02e05 reached the end
+PASS stay: life carries over (group photo, «Sonntag»)
+PASS stay: invitations handed out, three chats
+PASS stay: hook — photo of Room 0 before it closed
+PASS stay: values within 0–100, money ≥ 0
+PASS stay: beats for other routes are hidden
+PASS stay: no walk, Frau Neumann does not come, less stress
+PASS season 2 ends; the next episode is S03E01
+
+91 passed, 0 failed

@@ -75,6 +75,13 @@ window.DD = (() => {
   }
   async function mount(active) {
     document.body.insertAdjacentHTML("afterbegin", header(active));
+    // pages without a <main>: their content becomes the main landmark (screen readers jump to it; axe landmark-one-main, QA-A11Y-03).
+    // A div with role=main, so the page-level `body>main` rule (min-height) does not change the layout of these pages.
+    if (!document.querySelector("main, [role=main]")) {
+      const m = document.createElement("div"), hd = $("header.top"); m.setAttribute("role", "main"); m.id = "main";
+      [...document.body.children].filter((el) => el !== hd && !/^(SCRIPT|NOSCRIPT|TEMPLATE|FOOTER|IFRAME)$/.test(el.tagName)).forEach((el) => m.appendChild(el));
+      hd.after(m);
+    }
     if (I18N.forced && I18N.pref !== I18N.forced && !I18N.twin(I18N.pref)) {   // only when this page has no version in the visitor's language
       const N = { en: ["This page is in Arabic.", "Open the English site"], de: ["Diese Seite ist auf Arabisch.", "Zur deutschen Website"] }[I18N.pref];
       const sum = document.getElementById("english");   // a page with its own English summary links to it instead of the home page

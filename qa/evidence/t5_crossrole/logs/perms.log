@@ -1,0 +1,48 @@
+  ✓ new trainer starts with the default permission; catalogue sent to the admin
+  ✓ a second active trainer exists for the student
+  ✓ without permission: does not see another trainer's student
+  ✓ without permission: cannot move students
+  ✓ without permission: cannot pause students
+  ✓ without permission: no overview, no settings
+  ✓ without permission: cannot add sessions
+  ✓ without permission: cannot edit homework
+  ✓ default permission: placement review open
+  ✓ admin saves permissions (unknown ones dropped)
+  ✓ trainer gets the new permissions without logging in again
+  ✓ distribute: sees every student
+  ✓ distribute: moves a student to a trainer
+  ✓ distribute only: still cannot pause students
+  ✓ distribute only: cannot activate/re-subscribe
+  ✓ overview allowed; settings never; keys page shows only the trainer's own keys
+  ✓ placement review removed
+  ✓ a trainer can never change permissions
+  ✓ trainer panel: overview,students,queue,inbox,groups,keys
+  ✓ students page: trainer picker shown, activation hidden
+  ✓ trainer moves a student from the page
+  ✓ admin ticks a permission in the panel and saves it
+  ✓ with "manage students" the trainer can now edit students
+  ✓ admin: preview account ready
+  ✓ admin: subscribed to all 4 levels with a book key (YEER-9PLQ-UXAR-SDHX)
+  ✓ admin: switches the level to B1
+  ✓ admin: B1 exam opens without doing the homework
+  ✓ admin: exam result shown, no certificate
+  ✓ admin: booking a session is blocked (no real seat taken)
+  ✓ trainer: preview account ready
+  ✓ trainer: subscribed to all 4 levels with a book key (5QKU-U4YV-E3FZ-ASSM)
+  ✓ trainer: switches the level to B1
+  ✓ trainer: B1 exam opens without doing the homework
+  ✓ trainer: exam result shown, no certificate
+  ✓ trainer: booking a session is blocked (no real seat taken)
+  ✓ preview accounts never show in students or messages
+  ✓ preview accounts never on the leaderboard
+  ✓ admin button opens the student platform in preview mode
+  ✓ all course tabs open: home,learn,gram,read,hear,words,write,speak,watch,fun,prep,beruf,interview,hw,exam,sess,msgs,files,shop,certs,rank,germany,placement,acct
+  ✓ level switch in the bar works
+  ✓ preview: a placement test is never stored as a lead
+  ✓ overview counters ignore preview accounts
+  ✓ without the placements permission, placement recordings are refused
+  ✓ admin sets a new trainer password
+  ✓ the old trainer session ends after the password change
+  ✓ the trainer logs in with the new password
+
+46 passed, 0 failed

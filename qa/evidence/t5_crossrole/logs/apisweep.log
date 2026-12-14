@@ -1,0 +1,18 @@
+PASS admin signs in
+PASS free and paid test students registered — [null,null]
+PASS paid student enrolled (A1, 3 months) — {"ok":true,"lic_key":"EUWG-EXGJ-G6K5-5VWU","levels":["A1"],"end":"2027-03-14T05:37:45.292Z"}
+PASS trainer signs in (default permissions) — {"ok":true,"role":"trainer"}
+PASS the admin-only routes checked above exist (the rule is not empty)
+PASS placements: refused once the admin removes that permission from the trainer (enforced on the server) — 403
+INFO open to a trainer without permissions: /api/admin/ai-keys /api/admin/assignments /api/admin/exams /api/admin/messages /api/admin/queue /api/admin/sessions /api/admin/students /api/admin/whoami
+PASS trainer isolation: another trainer's student is invisible (students, search, queue, messages) — []
+PASS a trainer without permissions reaches only own-work routes
+PASS every route × role answered without a server error and with the right refusals (94 routes, 585 calls)
+PASS books Worker: 8 API routes, no server error, admin and synced data refuse a visitor
+PASS malformed JSON, unknown ids, SQL-like and path-like input: no server error
+PASS the users table is still there after the SQL-like input
+PASS a student never gets another student's data (own routes, ?user_id= / ?id= tried)
+PASS stored XSS: a name with markup does not run or render as HTML in the admin list
+PASS sessions: the real cookie works; expired, stretched, re-addressed and junk cookies are refused — {"valid":200,"control":200,"expired":401,"stretched":401,"other":401,"junk":401}
+
+15 passed, 0 failed

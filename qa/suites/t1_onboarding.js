@@ -10,6 +10,9 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
 (async () => {
   const S = await suite('t1_onboarding', { title: 'TEST 1 – Onboarding and account' }).start();
   sql('DELETE FROM hits');
+  // the local copy has the production mail cap (verification mails pause after 95 a day); earlier suites on the same day
+  // use it up, so today's earlier local test mails are moved to an old date (local fixture only; nothing deleted, cap logic untouched)
+  sql("UPDATE mail_log SET created = '2000-01-01T00:00:00.000Z' WHERE created >= date('now')");
   const t = stamp(), email = `qa_t1_${t}@example.com`, pw = 'QaStart-' + t, phone = '011' + t.slice(-8);
   const A = await S.person('new-student', 'desktop', { keep: true }), p = A.page;
 

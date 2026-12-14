@@ -19,7 +19,7 @@ PASSED  /app/#read | «read» level A2: list renders, media answer
 PASSED  /app/#read | «read» level B1: list renders, media answer
 PASSED  /app/#read | «read» level B2: list renders, media answer
 PASSED  /app/#read | «read»: every clickable element is reachable with the keyboard
-SKIPPED /app/#read | «read»: first item opens — no item to open on this tab
+PASSED  /app/#read | «read»: first item opens
 PASSED  /app/#hear | tab «hear» opens with content
 PASSED  /app/#hear | «hear» level A1: list renders, media answer
 PASSED  /app/#hear | «hear» level A2: list renders, media answer
@@ -46,7 +46,7 @@ PASSED  /app/#speak | «speak»: every clickable element is reachable with the k
 PASSED  /app/#speak | «speak»: first item opens
 PASSED  /app/#watch | tab «watch» opens with content
 PASSED  /app/#watch | «watch»: every clickable element is reachable with the keyboard
-SKIPPED /app/#watch | «watch»: first item opens — no item to open on this tab
+PASSED  /app/#watch | «watch»: first item opens
 PASSED  /app/#fun | tab «fun» opens with content
 PASSED  /app/#fun | «fun» level A1: list renders, media answer
 PASSED  /app/#fun | «fun» level A2: list renders, media answer
@@ -119,4 +119,4 @@ PASSED  books /band26 | book band 26: every chapter × tab renders, media answer
 PASSED  books /band27 | book band 27: every chapter × tab renders, media answer
 PASSED  books note sync | book note: typed → reload → restored → second device (fresh sign-in) sees it
 media files checked: 4167, missing locally but present in the live books: 3878, missing everywhere: 0
-96 passed, 0 failed, 0 blocked, 2 skipped
+98 passed, 0 failed, 0 blocked, 0 skipped

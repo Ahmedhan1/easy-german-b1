@@ -1,0 +1,130 @@
+PASS guest: S04E01 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S04E01 episode file served
+PASS fair: reset (preview account)
+PASS fair s01e01: s01e01 session starts
+PASS fair s01e01: s01e01 reached the end
+PASS fair s01e02: s01e02 session starts
+PASS fair s01e02: s01e02 reached the end
+PASS fair s01e03: s01e03 session starts
+PASS fair s01e03: s01e03 reached the end
+PASS fair s01e04: s01e04 session starts
+PASS fair s01e04: s01e04 reached the end
+PASS fair s01e05: s01e05 session starts
+PASS fair s01e05: s01e05 reached the end
+PASS fair s02e01: s02e01 session starts
+PASS fair s02e01: s02e01 reached the end
+PASS fair s02e02: s02e02 session starts
+PASS fair s02e02: s02e02 reached the end
+PASS fair s02e03: s02e03 session starts
+PASS fair s02e03: s02e03 reached the end
+PASS fair s02e04: s02e04 session starts
+PASS fair s02e04: s02e04 reached the end
+PASS fair s02e05: s02e05 session starts
+PASS fair s02e05: s02e05 reached the end
+PASS fair s03e01: s03e01 session starts
+PASS fair s03e01: s03e01 reached the end
+PASS fair s03e02: s03e02 session starts
+PASS fair s03e02: s03e02 reached the end
+PASS fair s03e03: s03e03 session starts
+PASS fair s03e03: s03e03 reached the end
+PASS fair s03e04: s03e04 session starts
+PASS fair s03e04: s03e04 reached the end
+PASS fair s03e05: s03e05 session starts
+PASS fair s03e05: s03e05 reached the end
+PASS fair: S04E01 unlocked after S03E05
+PASS fair: s04e01 session starts
+PASS fair: s04e01 reached the end
+PASS fair: life carries over (meeting card)
+PASS fair: topic, room and tasks done, project plan
+PASS fair: exactly one topic and one plan
+PASS fair: hook — Room 0 in the project, the old key
+PASS fair: values within 0–100, money ≥ 0
+PASS fair: beats for other routes are hidden
+PASS fair: Amira and Lina +1, Jonas forgets (journal, −1)
+PASS alone: reset (preview account)
+PASS alone s01e01: s01e01 session starts
+PASS alone s01e01: s01e01 reached the end
+PASS alone s01e02: s01e02 session starts
+PASS alone s01e02: s01e02 reached the end
+PASS alone s01e03: s01e03 session starts
+PASS alone s01e03: s01e03 reached the end
+PASS alone s01e04: s01e04 session starts
+PASS alone s01e04: s01e04 reached the end
+PASS alone s01e05: s01e05 session starts
+PASS alone s01e05: s01e05 reached the end
+PASS alone s02e01: s02e01 session starts
+PASS alone s02e01: s02e01 reached the end
+PASS alone s02e02: s02e02 session starts
+PASS alone s02e02: s02e02 reached the end
+PASS alone s02e03: s02e03 session starts
+PASS alone s02e03: s02e03 reached the end
+PASS alone s02e04: s02e04 session starts
+PASS alone s02e04: s02e04 reached the end
+PASS alone s02e05: s02e05 session starts
+PASS alone s02e05: s02e05 reached the end
+PASS alone s03e01: s03e01 session starts
+PASS alone s03e01: s03e01 reached the end
+PASS alone s03e02: s03e02 session starts
+PASS alone s03e02: s03e02 reached the end
+PASS alone s03e03: s03e03 session starts
+PASS alone s03e03: s03e03 reached the end
+PASS alone s03e04: s03e04 session starts
+PASS alone s03e04: s03e04 reached the end
+PASS alone s03e05: s03e05 session starts
+PASS alone s03e05: s03e05 reached the end
+PASS alone: S04E01 unlocked after S03E05
+PASS alone: s04e01 session starts
+PASS alone: s04e01 reached the end
+PASS alone: life carries over (meeting card)
+PASS alone: topic, room and tasks done, project plan
+PASS alone: exactly one topic and one plan
+PASS alone: hook — Room 0 in the project, the old key
+PASS alone: values within 0–100, money ≥ 0
+PASS alone: beats for other routes are hidden
+PASS alone: Amira −1 (after +1 for the topic), stress up, never the forgotten-Jonas branch
+PASS amira: reset (preview account)
+PASS amira s01e01: s01e01 session starts
+PASS amira s01e01: s01e01 reached the end
+PASS amira s01e02: s01e02 session starts
+PASS amira s01e02: s01e02 reached the end
+PASS amira s01e03: s01e03 session starts
+PASS amira s01e03: s01e03 reached the end
+PASS amira s01e04: s01e04 session starts
+PASS amira s01e04: s01e04 reached the end
+PASS amira s01e05: s01e05 session starts
+PASS amira s01e05: s01e05 reached the end
+PASS amira s02e01: s02e01 session starts
+PASS amira s02e01: s02e01 reached the end
+PASS amira s02e02: s02e02 session starts
+PASS amira s02e02: s02e02 reached the end
+PASS amira s02e03: s02e03 session starts
+PASS amira s02e03: s02e03 reached the end
+PASS amira s02e04: s02e04 session starts
+PASS amira s02e04: s02e04 reached the end
+PASS amira s02e05: s02e05 session starts
+PASS amira s02e05: s02e05 reached the end
+PASS amira s03e01: s03e01 session starts
+PASS amira s03e01: s03e01 reached the end
+PASS amira s03e02: s03e02 session starts
+PASS amira s03e02: s03e02 reached the end
+PASS amira s03e03: s03e03 session starts
+PASS amira s03e03: s03e03 reached the end
+PASS amira s03e04: s03e04 session starts
+PASS amira s03e04: s03e04 reached the end
+PASS amira s03e05: s03e05 session starts
+PASS amira s03e05: s03e05 reached the end
+PASS amira: S04E01 unlocked after S03E05
+PASS amira: s04e01 session starts
+PASS amira: s04e01 reached the end
+PASS amira: life carries over (meeting card)
+PASS amira: topic, room and tasks done, project plan
+PASS amira: exactly one topic and one plan
+PASS amira: hook — Room 0 in the project, the old key
+PASS amira: values within 0–100, money ≥ 0
+PASS amira: beats for other routes are hidden
+PASS Amira leads: Amira +2, interviews after asking what is missing
+PASS the next episode is S04E02
+
+128 passed, 0 failed

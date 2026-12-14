@@ -1,0 +1,106 @@
+PASS guest: S01E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S01E02 episode file served
+PASS all: reset (preview account)
+PASS all S01E01: s01e01 session starts
+PASS all S01E01: s01e01 reached the end
+PASS all: S01E02 unlocked after S01E01
+PASS all: s01e02 session starts
+PASS all: s01e02 reached the end
+PASS all: life carries over (old key, clue tag_zero, met Jonas)
+PASS all: hook M-0 on every route
+PASS all: inspected the room
+PASS all: values within 0–100, money ≥ 0, money never above S01E01
+PASS all: met Sofia
+PASS all: beats for other routes are hidden
+PASS all: protocol + report done, protocol in the inventory
+PASS all: sign-the-report beat shown, shop/repair/later hidden
+PASS all: only the coffee paid (2,80)
+PASS all: no protocol deadline
+PASS diy: reset (preview account)
+PASS diy S01E01: s01e01 session starts
+PASS diy S01E01: s01e01 reached the end
+PASS diy: S01E02 unlocked after S01E01
+PASS diy: s01e02 session starts
+PASS diy: s01e02 reached the end
+PASS diy: life carries over (old key, clue tag_zero, met Jonas)
+PASS diy: hook M-0 on every route
+PASS diy: inspected the room
+PASS diy: values within 0–100, money ≥ 0, money never above S01E01
+PASS diy: met Sofia
+PASS diy: beats for other routes are hidden
+PASS diy: price follows the seeded offer (9,90) + coffee
+PASS diy: shop + repaired shown
+PASS diy: protocol signed with only part of the damage (window reported to Frau Neumann, the rest not written down)
+PASS diy again: reset (preview account)
+PASS diy again S01E01: s01e01 session starts
+PASS diy again S01E01: s01e01 reached the end
+PASS diy again: S01E02 unlocked after S01E01
+PASS diy again: s01e02 session starts
+PASS diy again: s01e02 reached the end
+PASS diy again: life carries over (old key, clue tag_zero, met Jonas)
+PASS diy again: hook M-0 on every route
+PASS diy again: inspected the room
+PASS diy again: values within 0–100, money ≥ 0, money never above S01E01
+PASS diy again: met Sofia
+PASS diy again: beats for other routes are hidden
+PASS diy: the seeded offer is the same in a new life
+PASS jonas+promise: reset (preview account)
+PASS jonas+promise S01E01: s01e01 session starts
+PASS jonas+promise S01E01: s01e01 reached the end
+PASS jonas+promise: S01E02 unlocked after S01E01
+PASS jonas+promise: s01e02 session starts
+PASS jonas+promise: s01e02 reached the end
+PASS jonas+promise: life carries over (old key, clue tag_zero, met Jonas)
+PASS jonas+promise: hook M-0 on every route
+PASS jonas+promise: inspected the room
+PASS jonas+promise: values within 0–100, money ≥ 0, money never above S01E01
+PASS jonas+promise: met Sofia
+PASS jonas+promise: beats for other routes are hidden
+PASS jonas no promise: reset (preview account)
+PASS jonas no promise S01E01: s01e01 session starts
+PASS jonas no promise S01E01: s01e01 reached the end
+PASS jonas no promise: S01E02 unlocked after S01E01
+PASS jonas no promise: s01e02 session starts
+PASS jonas no promise: s01e02 reached the end
+PASS jonas no promise: life carries over (old key, clue tag_zero, met Jonas)
+PASS jonas no promise: hook M-0 on every route
+PASS jonas no promise: inspected the room
+PASS jonas no promise: values within 0–100, money ≥ 0, money never above S01E01
+PASS jonas no promise: met Sofia
+PASS jonas no promise: beats for other routes are hidden
+PASS jonas: report done, Jonas helped
+PASS jonas: promise made in S01E01 (call route) and not on the other route
+PASS jonas: in S01E02 the kept promise adds +1 Jonas on top
+PASS later: reset (preview account)
+PASS later S01E01: s01e01 session starts
+PASS later S01E01: s01e01 reached the end
+PASS later: S01E02 unlocked after S01E01
+PASS later: s01e02 session starts
+PASS later: s01e02 reached the end
+PASS later: life carries over (old key, clue tag_zero, met Jonas)
+PASS later: hook M-0 on every route
+PASS later: inspected the room
+PASS later: values within 0–100, money ≥ 0, money never above S01E01
+PASS later: met Sofia
+PASS later: beats for other routes are hidden
+PASS later: protocol deadline day 4, block 2
+PASS later: protocol still open, nothing in the inventory
+PASS later: later-form beat shown, sign/shop hidden
+PASS ask M-0: reset (preview account)
+PASS ask M-0 S01E01: s01e01 session starts
+PASS ask M-0 S01E01: s01e01 reached the end
+PASS ask M-0: S01E02 unlocked after S01E01
+PASS ask M-0: s01e02 session starts
+PASS ask M-0: s01e02 reached the end
+PASS ask M-0: life carries over (old key, clue tag_zero, met Jonas)
+PASS ask M-0: hook M-0 on every route
+PASS ask M-0: inspected the room
+PASS ask M-0: values within 0–100, money ≥ 0, money never above S01E01
+PASS ask M-0: met Sofia
+PASS ask M-0: beats for other routes are hidden
+PASS ask M-0: Sofia knows something (flag sofia_m0)
+PASS key talk is a one-time option
+
+104 passed, 0 failed

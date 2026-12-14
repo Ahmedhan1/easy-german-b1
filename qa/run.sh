@@ -12,7 +12,8 @@ curl -s -o /dev/null http://127.0.0.1:8788/ || { echo "local site not running on
 rc=0
 for s in $SUITES; do
   start=$(date +%s)
-  (cd 10_platform && timeout 120m node "../qa/suites/$s.js") > "qa/evidence/$s.log" 2>&1 || rc=1
-  echo "$s: $(grep -E '^[0-9]+ passed, [0-9]+ failed' "qa/evidence/$s.log" | tail -1 || echo 'no summary (see log)') ($(( $(date +%s) - start ))s)"
+  log="qa/evidence/$s${T4_PART:+_$T4_PART}.log"; [ "$s" = t4_arcade ] || log="qa/evidence/$s.log"
+  (cd 10_platform && timeout 120m node "../qa/suites/$s.js") > "$log" 2>&1 || rc=1
+  echo "$s: $(grep -E '^[0-9]+ passed, [0-9]+ failed' "$log" | tail -1 || echo 'no summary (see log)') ($(( $(date +%s) - start ))s)"
 done
 exit $rc

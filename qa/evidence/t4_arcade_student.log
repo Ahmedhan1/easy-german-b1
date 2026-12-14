@@ -1,0 +1,12 @@
+PASSED  /arcade/ (flag off) | arcade closed while the feature flag is off (student)
+PASSED  /arcade/ | flag on: the hub shows the games of the plan
+PASSED  /arcade/ | mission not done: a start is refused with the reason, no session used
+PASSED  /arcade/ | learning mission done (3 learning activities today) → play opens
+PASSED  /arcade/ last60 c1 | last60 chapter 1: start, level choice, first scene
+PASSED  /arcade/ last60 c1 | last60: save & exit → hub offers Continue → continue from the checkpoint
+PASSED  /arcade/ lieordie s0101 | LIE OR DIE: level map and stage 1 intro open
+PASSED  /arcade/ germanlife | BUILD YOUR GERMAN LIFE: not released to students yet → card marked «soon», no play button; released → episode list
+PASSED  GET /api/me/arcade | run history and points are kept by the server
+PASSED  GET /api/me/arcade | unreleased chapter (last60 c35) refused for a student
+PASSED  /arcade/ (phone) | phone: hub fits the screen, controls reachable
+11 passed, 0 failed, 0 blocked, 0 skipped

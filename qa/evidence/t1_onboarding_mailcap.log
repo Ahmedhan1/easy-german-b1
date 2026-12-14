@@ -1,0 +1,29 @@
+PASSED  / | landing page opens with a way to register
+PASSED  /account/#register | register tab shows the form
+PASSED  /account/#register | empty form is not sent (browser validation)
+PASSED  /account/#register | too short password is refused with a message
+PASSED  /account/#register | invalid e-mail address is refused
+PASSED  /app/ | valid registration opens the dashboard
+PASSED  /app/ | the same mobile/e-mail cannot register twice
+FAILED  /app/ | verification e-mail is written (mail mock) and the dashboard asks to confirm — no verify mail or no reminder card
+FAILED  /app/ | verification link confirms the address and is single-use — no link in the mail
+PASSED  /app/#home | dashboard tab «home» opens without an error
+PASSED  /app/#placement | dashboard tab «placement» opens without an error
+PASSED  /app/#msgs | dashboard tab «msgs» opens without an error
+PASSED  /app/#germany | dashboard tab «germany» opens without an error
+PASSED  /app/#acct | dashboard tab «acct» opens without an error
+PASSED  /app/#shop | dashboard tab «shop» opens without an error
+PASSED  /app/#profile | profile: certificate details are saved
+PASSED  /app/ (language) | language switch DE → EN → AR changes the dashboard
+PASSED  /app/ (logout) | logout returns to the public site and ends the session
+PASSED  /account/ | wrong password is refused with a message
+PASSED  /account/ | login with the e-mail works
+PASSED  /account/ (phone) | login with the mobile number works (second device)
+PASSED  /app/ (phone) | phone: navigation tabs are reachable and the layout has no horizontal scroll
+PASSED  /app/ (expired session) | session expiry: a removed session sends the student back to sign in, sign-in recovers
+PASSED  /account/ (forgot) | forgot password: same answer for known and unknown addresses, mail only for the real one
+PASSED  /account/reset/ | reset: mismatching passwords refused, new password works, other devices logged out
+PASSED  /app/#acct | log out on all devices ends every session
+PASSED  /account/ (google) | Google sign-in (mock): new user gives only the mobile number and reaches the dashboard
+PASSED  /test/ | placement test page opens for a visitor
+26 passed, 2 failed, 0 blocked, 0 skipped

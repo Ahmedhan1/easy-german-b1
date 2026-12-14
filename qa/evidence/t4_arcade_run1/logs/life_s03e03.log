@@ -1,0 +1,115 @@
+PASS guest: S03E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S03E03 episode file served
+PASS sofia: reset (preview account)
+PASS sofia s01e01: s01e01 session starts
+PASS sofia s01e01: s01e01 reached the end
+PASS sofia s01e02: s01e02 session starts
+PASS sofia s01e02: s01e02 reached the end
+PASS sofia s01e03: s01e03 session starts
+PASS sofia s01e03: s01e03 reached the end
+PASS sofia s01e04: s01e04 session starts
+PASS sofia s01e04: s01e04 reached the end
+PASS sofia s01e05: s01e05 session starts
+PASS sofia s01e05: s01e05 reached the end
+PASS sofia s02e01: s02e01 session starts
+PASS sofia s02e01: s02e01 reached the end
+PASS sofia s02e02: s02e02 session starts
+PASS sofia s02e02: s02e02 reached the end
+PASS sofia s02e03: s02e03 session starts
+PASS sofia s02e03: s02e03 reached the end
+PASS sofia s02e04: s02e04 session starts
+PASS sofia s02e04: s02e04 reached the end
+PASS sofia s02e05: s02e05 session starts
+PASS sofia s02e05: s02e05 reached the end
+PASS sofia s03e01: s03e01 session starts
+PASS sofia s03e01: s03e01 reached the end
+PASS sofia s03e02: s03e02 session starts
+PASS sofia s03e02: s03e02 reached the end
+PASS sofia: S03E03 unlocked after S03E02
+PASS sofia: s03e03 session starts
+PASS sofia: s03e03 reached the end
+PASS sofia: life carries over (hired, trial paid later, old rota)
+PASS sofia: payslip read, hours checked, mistake sorted
+PASS sofia: money = before + net wage 
+PASS sofia: exactly one way the trial is paid (cash now or next wage)
+PASS sofia: hook — neighbourhood fund with the circle
+PASS sofia: values within 0–100, money ≥ 0
+PASS sofia: beats for other routes are hidden
+PASS Sofia directly: no office, Sofia fixes it (next wage)
+PASS becker: reset (preview account)
+PASS becker s01e01: s01e01 session starts
+PASS becker s01e01: s01e01 reached the end
+PASS becker s01e02: s01e02 session starts
+PASS becker s01e02: s01e02 reached the end
+PASS becker s01e03: s01e03 session starts
+PASS becker s01e03: s01e03 reached the end
+PASS becker s01e04: s01e04 session starts
+PASS becker s01e04: s01e04 reached the end
+PASS becker s01e05: s01e05 session starts
+PASS becker s01e05: s01e05 reached the end
+PASS becker s02e01: s02e01 session starts
+PASS becker s02e01: s02e01 reached the end
+PASS becker s02e02: s02e02 session starts
+PASS becker s02e02: s02e02 reached the end
+PASS becker s02e03: s02e03 session starts
+PASS becker s02e03: s02e03 reached the end
+PASS becker s02e04: s02e04 session starts
+PASS becker s02e04: s02e04 reached the end
+PASS becker s02e05: s02e05 session starts
+PASS becker s02e05: s02e05 reached the end
+PASS becker s03e01: s03e01 session starts
+PASS becker s03e01: s03e01 reached the end
+PASS becker s03e02: s03e02 session starts
+PASS becker s03e02: s03e02 reached the end
+PASS becker: S03E03 unlocked after S03E02
+PASS becker: s03e03 session starts
+PASS becker: s03e03 reached the end
+PASS becker: life carries over (hired, trial paid later, old rota)
+PASS becker: payslip read, hours checked, mistake sorted
+PASS becker: money = before + net wage 
+PASS becker: exactly one way the trial is paid (cash now or next wage)
+PASS becker: hook — neighbourhood fund with the circle
+PASS becker: values within 0–100, money ≥ 0
+PASS becker: beats for other routes are hidden
+PASS Becker first: office and advice shown, Becker +1, then Sofia fixes it
+PASS leave: reset (preview account)
+PASS leave s01e01: s01e01 session starts
+PASS leave s01e01: s01e01 reached the end
+PASS leave s01e02: s01e02 session starts
+PASS leave s01e02: s01e02 reached the end
+PASS leave s01e03: s01e03 session starts
+PASS leave s01e03: s01e03 reached the end
+PASS leave s01e04: s01e04 session starts
+PASS leave s01e04: s01e04 reached the end
+PASS leave s01e05: s01e05 session starts
+PASS leave s01e05: s01e05 reached the end
+PASS leave s02e01: s02e01 session starts
+PASS leave s02e01: s02e01 reached the end
+PASS leave s02e02: s02e02 session starts
+PASS leave s02e02: s02e02 reached the end
+PASS leave s02e03: s02e03 session starts
+PASS leave s02e03: s02e03 reached the end
+PASS leave s02e04: s02e04 session starts
+PASS leave s02e04: s02e04 reached the end
+PASS leave s02e05: s02e05 session starts
+PASS leave s02e05: s02e05 reached the end
+PASS leave s03e01: s03e01 session starts
+PASS leave s03e01: s03e01 reached the end
+PASS leave s03e02: s03e02 session starts
+PASS leave s03e02: s03e02 reached the end
+PASS leave: S03E03 unlocked after S03E02
+PASS leave: s03e03 session starts
+PASS leave: s03e03 reached the end
+PASS leave: life carries over (hired, trial paid later, old rota)
+PASS leave: payslip read, hours checked, mistake sorted
+PASS leave: money = before + net wage 
+PASS leave: exactly one way the trial is paid (cash now or next wage)
+PASS leave: hook — neighbourhood fund with the circle
+PASS leave: values within 0–100, money ≥ 0
+PASS leave: beats for other routes are hidden
+PASS say nothing: no Sofia talk, Lina tells Sofia, next wage, journal
+PASS the next episode is S03E04
+
+113 passed, 0 failed

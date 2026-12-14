@@ -1,0 +1,166 @@
+PASS guest: S05E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S05E02 episode file served
+PASS email: reset (preview account)
+PASS email s01e01: s01e01 session starts
+PASS email s01e01: s01e01 reached the end
+PASS email s01e02: s01e02 session starts
+PASS email s01e02: s01e02 reached the end
+PASS email s01e03: s01e03 session starts
+PASS email s01e03: s01e03 reached the end
+PASS email s01e04: s01e04 session starts
+PASS email s01e04: s01e04 reached the end
+PASS email s01e05: s01e05 session starts
+PASS email s01e05: s01e05 reached the end
+PASS email s02e01: s02e01 session starts
+PASS email s02e01: s02e01 reached the end
+PASS email s02e02: s02e02 session starts
+PASS email s02e02: s02e02 reached the end
+PASS email s02e03: s02e03 session starts
+PASS email s02e03: s02e03 reached the end
+PASS email s02e04: s02e04 session starts
+PASS email s02e04: s02e04 reached the end
+PASS email s02e05: s02e05 session starts
+PASS email s02e05: s02e05 reached the end
+PASS email s03e01: s03e01 session starts
+PASS email s03e01: s03e01 reached the end
+PASS email s03e02: s03e02 session starts
+PASS email s03e02: s03e02 reached the end
+PASS email s03e03: s03e03 session starts
+PASS email s03e03: s03e03 reached the end
+PASS email s03e04: s03e04 session starts
+PASS email s03e04: s03e04 reached the end
+PASS email s03e05: s03e05 session starts
+PASS email s03e05: s03e05 reached the end
+PASS email s04e01: s04e01 session starts
+PASS email s04e01: s04e01 reached the end
+PASS email s04e02: s04e02 session starts
+PASS email s04e02: s04e02 reached the end
+PASS email s04e03: s04e03 session starts
+PASS email s04e03: s04e03 reached the end
+PASS email s04e04: s04e04 session starts
+PASS email s04e04: s04e04 reached the end
+PASS email s04e05: s04e05 session starts
+PASS email s04e05: s04e05 reached the end
+PASS email s05e01: s05e01 session starts
+PASS email s05e01: s05e01 reached the end
+PASS email: S05E02 unlocked after S05E01
+PASS email: s05e02 session starts
+PASS email: s05e02 reached the end
+PASS email: life carries over (helper form, sender's note)
+PASS email: purpose, notice and reply done, copy kept, boxes labelled
+PASS email: exactly one response
+PASS email: hook — the sender was a voluntary group
+PASS email: values within 0–100, money ≥ 0
+PASS email: beats for other routes are hidden
+PASS email: Lina +3; out-of-office reply — journal
+PASS label: reset (preview account)
+PASS label s01e01: s01e01 session starts
+PASS label s01e01: s01e01 reached the end
+PASS label s01e02: s01e02 session starts
+PASS label s01e02: s01e02 reached the end
+PASS label s01e03: s01e03 session starts
+PASS label s01e03: s01e03 reached the end
+PASS label s01e04: s01e04 session starts
+PASS label s01e04: s01e04 reached the end
+PASS label s01e05: s01e05 session starts
+PASS label s01e05: s01e05 reached the end
+PASS label s02e01: s02e01 session starts
+PASS label s02e01: s02e01 reached the end
+PASS label s02e02: s02e02 session starts
+PASS label s02e02: s02e02 reached the end
+PASS label s02e03: s02e03 session starts
+PASS label s02e03: s02e03 reached the end
+PASS label s02e04: s02e04 session starts
+PASS label s02e04: s02e04 reached the end
+PASS label s02e05: s02e05 session starts
+PASS label s02e05: s02e05 reached the end
+PASS label s03e01: s03e01 session starts
+PASS label s03e01: s03e01 reached the end
+PASS label s03e02: s03e02 session starts
+PASS label s03e02: s03e02 reached the end
+PASS label s03e03: s03e03 session starts
+PASS label s03e03: s03e03 reached the end
+PASS label s03e04: s03e04 session starts
+PASS label s03e04: s03e04 reached the end
+PASS label s03e05: s03e05 session starts
+PASS label s03e05: s03e05 reached the end
+PASS label s04e01: s04e01 session starts
+PASS label s04e01: s04e01 reached the end
+PASS label s04e02: s04e02 session starts
+PASS label s04e02: s04e02 reached the end
+PASS label s04e03: s04e03 session starts
+PASS label s04e03: s04e03 reached the end
+PASS label s04e04: s04e04 session starts
+PASS label s04e04: s04e04 reached the end
+PASS label s04e05: s04e05 session starts
+PASS label s04e05: s04e05 reached the end
+PASS label s05e01: s05e01 session starts
+PASS label s05e01: s05e01 reached the end
+PASS label: S05E02 unlocked after S05E01
+PASS label: s05e02 session starts
+PASS label: s05e02 reached the end
+PASS label: life carries over (helper form, sender's note)
+PASS label: purpose, notice and reply done, copy kept, boxes labelled
+PASS label: exactly one response
+PASS label: hook — the sender was a voluntary group
+PASS label: values within 0–100, money ≥ 0
+PASS label: beats for other routes are hidden
+PASS label: Amira +1, Lina +1 (the hook only), never an email branch
+PASS nothing: reset (preview account)
+PASS nothing s01e01: s01e01 session starts
+PASS nothing s01e01: s01e01 reached the end
+PASS nothing s01e02: s01e02 session starts
+PASS nothing s01e02: s01e02 reached the end
+PASS nothing s01e03: s01e03 session starts
+PASS nothing s01e03: s01e03 reached the end
+PASS nothing s01e04: s01e04 session starts
+PASS nothing s01e04: s01e04 reached the end
+PASS nothing s01e05: s01e05 session starts
+PASS nothing s01e05: s01e05 reached the end
+PASS nothing s02e01: s02e01 session starts
+PASS nothing s02e01: s02e01 reached the end
+PASS nothing s02e02: s02e02 session starts
+PASS nothing s02e02: s02e02 reached the end
+PASS nothing s02e03: s02e03 session starts
+PASS nothing s02e03: s02e03 reached the end
+PASS nothing s02e04: s02e04 session starts
+PASS nothing s02e04: s02e04 reached the end
+PASS nothing s02e05: s02e05 session starts
+PASS nothing s02e05: s02e05 reached the end
+PASS nothing s03e01: s03e01 session starts
+PASS nothing s03e01: s03e01 reached the end
+PASS nothing s03e02: s03e02 session starts
+PASS nothing s03e02: s03e02 reached the end
+PASS nothing s03e03: s03e03 session starts
+PASS nothing s03e03: s03e03 reached the end
+PASS nothing s03e04: s03e04 session starts
+PASS nothing s03e04: s03e04 reached the end
+PASS nothing s03e05: s03e05 session starts
+PASS nothing s03e05: s03e05 reached the end
+PASS nothing s04e01: s04e01 session starts
+PASS nothing s04e01: s04e01 reached the end
+PASS nothing s04e02: s04e02 session starts
+PASS nothing s04e02: s04e02 reached the end
+PASS nothing s04e03: s04e03 session starts
+PASS nothing s04e03: s04e03 reached the end
+PASS nothing s04e04: s04e04 session starts
+PASS nothing s04e04: s04e04 reached the end
+PASS nothing s04e05: s04e05 session starts
+PASS nothing s04e05: s04e05 reached the end
+PASS nothing s05e01: s05e01 session starts
+PASS nothing s05e01: s05e01 reached the end
+PASS nothing: S05E02 unlocked after S05E01
+PASS nothing: s05e02 session starts
+PASS nothing: s05e02 reached the end
+PASS nothing: life carries over (helper form, sender's note)
+PASS nothing: purpose, notice and reply done, copy kept, boxes labelled
+PASS nothing: exactly one response
+PASS nothing: hook — the sender was a voluntary group
+PASS nothing: values within 0–100, money ≥ 0
+PASS nothing: beats for other routes are hidden
+PASS nothing: Amira 0 (+1 −1), Neumann −1
+PASS the next episode is S05E03
+
+164 passed, 0 failed

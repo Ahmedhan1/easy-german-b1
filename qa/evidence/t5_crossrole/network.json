@@ -1,0 +1,106 @@
+[
+ {
+  "who": "admin@desktop",
+  "route": "/admin/",
+  "url": "/api/admin/whoami",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student@phone",
+  "route": "/app/#hw",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "/admin/ (trainer)",
+  "url": "/api/admin/whoami",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "/admin/#queue (trainer)",
+  "url": "/api/admin/messages?user=878",
+  "method": "GET",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "/admin/#queue (trainer)",
+  "url": "/api/admin/messages",
+  "method": "POST",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "/admin/#queue (trainer)",
+  "url": "/api/admin/queue",
+  "method": "POST",
+  "status": 400,
+  "expected": true
+ },
+ {
+  "who": "student@phone",
+  "route": "/admin/#students (pause)",
+  "url": "/api/me/files",
+  "method": "GET",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "student@phone",
+  "route": "/admin/#students (pause)",
+  "url": "/api/me/submit",
+  "method": "POST",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "permissions",
+  "url": "/api/admin/settings",
+  "method": "GET",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "permissions",
+  "url": "/api/admin/students/export",
+  "method": "GET",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "trainer@tablet",
+  "route": "permissions",
+  "url": "/api/admin/ai-test",
+  "method": "POST",
+  "status": 403,
+  "expected": true
+ },
+ {
+  "who": "student@desktop",
+  "route": "/app/ (two devices)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "buyer@phone",
+  "route": "/app/#shop",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ }
+]

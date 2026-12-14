@@ -1,0 +1,55 @@
+PASS desktop: preview account opened (200)
+PASS desktop 01_hub: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: chapter 1 playable for staff
+PASS desktop: LIE OR DIE and BUILD YOUR GERMAN LIFE open for staff, none marked coming soon
+PASS desktop 02_level: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop 03_intro: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop 04_clues: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop 05_notice: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: the notice names the destination
+PASS desktop: shift note moves platform 2 to 5
+PASS desktop 06_map: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop 07_board: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: hub offers Continue (كمّل من مكانك)
+PASS desktop: resumed with the clues already read
+PASS desktop 08_solve: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: wrong destination -> points to the notice
+PASS desktop: right destination, wrong time -> points to the voicemail
+PASS desktop: right train, wrong platform -> points to the shift note
+PASS desktop: hint shown
+PASS desktop 09_hint: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: RE 12 + Gleis 5 accepted
+PASS desktop 10_sixty: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: 60-second timer running
+PASS desktop 11_debrief: axe WCAG 2.1 AA, no serious/critical findings 
+PASS desktop: debrief with phrases
+PASS desktop: run stored as completed with choice/tries/hints (completed, run, 4, 1)
+PASS desktop: no JS errors 
+PASS mobile: preview account opened (200)
+PASS mobile 01_hub: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: chapter 1 playable for staff
+PASS mobile: LIE OR DIE and BUILD YOUR GERMAN LIFE open for staff, none marked coming soon
+PASS mobile 02_level: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile 03_intro: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile 04_clues: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile 05_notice: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: the notice names the destination
+PASS mobile: shift note moves platform 2 to 5
+PASS mobile 06_map: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile 07_board: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: hub offers Continue (كمّل من مكانك)
+PASS mobile: resumed with the clues already read
+PASS mobile 08_solve: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: wrong destination -> points to the notice
+PASS mobile: right destination, wrong time -> points to the voicemail
+PASS mobile: right train, wrong platform -> points to the shift note
+PASS mobile: hint shown
+PASS mobile 09_hint: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: RE 12 + Gleis 5 accepted
+PASS mobile 10_sixty: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: 60-second timer running
+PASS mobile 11_debrief: axe WCAG 2.1 AA, no serious/critical findings 
+PASS mobile: debrief with phrases
+PASS mobile: run stored as completed with choice/tries/hints (completed, run, 4, 1)
+PASS mobile: no JS errors 
+54 passed, 0 failed

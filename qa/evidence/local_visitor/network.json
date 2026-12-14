@@ -1,0 +1,58 @@
+[
+ {
+  "who": "visitor@desktop",
+  "route": "/test/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@desktop",
+  "route": "/account/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@phone",
+  "route": "/test/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@phone",
+  "route": "/account/",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@desktop",
+  "route": "/app/ + /admin/ (visitor)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@desktop",
+  "route": "/app/ + /admin/ (visitor)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "visitor@desktop",
+  "route": "/app/ + /admin/ (visitor)",
+  "url": "/api/admin/whoami",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ }
+]

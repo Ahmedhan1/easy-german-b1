@@ -1,0 +1,306 @@
+[
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ (flag off)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/",
+  "url": "/api/me/arcade/start",
+  "method": "POST",
+  "status": 403,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0102/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0104/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0105/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0201/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0103/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0202/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0203/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0204/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0205/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0301/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0302/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0303/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0304/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0305/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0402/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0403/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0401/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0404/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0405/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0501/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0502/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0503/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0504/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0505/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0601/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0602/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0603/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0604/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0605/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0701/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0702/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0703/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0704/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "/arcade/ lieordie s0101",
+  "url": "/arcade/media/lieordie/s0705/sc01a.webp",
+  "method": "GET",
+  "status": 404,
+  "expected": false
+ },
+ {
+  "who": "student@desktop",
+  "route": "GET /api/me/arcade",
+  "url": "/api/me/arcade/start",
+  "method": "POST",
+  "status": 403,
+  "expected": false
+ },
+ {
+  "who": "student@phone",
+  "route": "/arcade/ (phone)",
+  "url": "/api/me",
+  "method": "GET",
+  "status": 401,
+  "expected": true
+ }
+]

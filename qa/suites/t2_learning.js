@@ -44,6 +44,8 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
       const go = p.locator('#view .tcard[data-lgo], #view .gvp, #view .pc .btn, #view .card a.btn, #view .card button.btn:not([data-lv])').first();
       if (!(await go.count())) return { skip: 'no item to open on this tab' };
       const sig = () => p.evaluate(() => location.href + '|' + Math.round(scrollY) + '|' + document.body.innerHTML.length + '|' + document.querySelectorAll('iframe, dialog[open], .ov, [role=dialog]').length);
+      // items inside a closed topic (<details>, e.g. the videos on «watch»): open the topic first, as a student would
+      if (await go.evaluate((e) => !!e.closest('details:not([open])'))) { await go.locator('xpath=ancestor::details[1]/summary').click(); await p.waitForTimeout(400); }
       const before = await sig(); await go.click(); await p.waitForTimeout(1500); const after = await sig();
       return before !== after || 'click changed nothing on the page';
     }, { private: true });
@@ -90,7 +92,9 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
     const ck = await bp.evaluate(() => fetch('/api/check').then((r) => r.json()).catch(() => ({}))); return ck.ok === true || JSON.stringify(ck);
   }, { at: 'books /a1', private: true });
   const bands = [];
+  bp.__expect4xx = true;   // books this licence does not own answer 403: expected while looking for the installed ones
   for (let n = 1; n <= 40; n++) { const s = await bp.evaluate((n) => fetch(`/band${n}/book-data.js`, { method: 'HEAD' }).then((r) => r.status).catch(() => 0), n); if (s === 200) bands.push(n); }
+  bp.__expect4xx = false;
   await S.step(A, `release books installed for this student (${bands.length})`, async () => bands.length === 23 || `found ${bands.length}: ${bands.join(' ')}`, { at: 'books', shots: false });
   const mediaSeen = new Set(); let mediaBad = [], localOnly = 0;
   for (const n of bands) {

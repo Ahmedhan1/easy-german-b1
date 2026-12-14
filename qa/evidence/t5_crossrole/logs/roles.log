@@ -1,0 +1,60 @@
+  ✓ admin logs in
+  ✓ admin adds trainer 1
+  ✓ admin adds trainer 2
+  ✓ student 1 registers
+  ✓ admin activates student 1 with trainer 1
+  ✓ student 2 registers
+  ✓ admin activates student 2 with trainer 2
+  ✓ student 3 registers
+  ✓ admin activates student 3 without a trainer
+  ✓ a stopped trainer cannot be given students
+  ✓ student 1 uploads a recording
+  ✓ student 1 hands in homework with the recording
+  ✓ student 2 uploads a recording
+  ✓ student 2 hands in homework with the recording
+  ✓ student 3 uploads a recording
+  ✓ student 3 hands in homework with the recording
+  ✓ anonymous upload refused (no R2 filling without an account)
+  ✓ registered visitor uploads a placement recording
+  ✓ trainer Trainer 1 6526249 logs in
+  ✓ trainer Trainer 2 6526249 logs in
+  ✓ trainer 1 sees student 1 homework, not student 2
+  ✓ trainer 2 sees student 2 homework, not student 1
+  ✓ both trainers see the student without a trainer (nothing gets lost)
+  ✓ admin sees all homework
+  ✓ trainer 1 plays student 1 recording
+  ✓ trainer 1 plays the recording of the student without a trainer
+  ✓ trainer 1 cannot play student 2 recording
+  ✓ trainer 2 plays student 2 recording
+  ✓ both trainers play the placement-test recording (was refused before)
+  ✓ admin plays every recording
+  ✓ unknown recordings are refused / not found
+  ✓ trainer 1 inbox: own student + student without trainer, not student 2
+  ✓ trainer 1 cannot open student 2 messages
+  ✓ trainer 1 opens student 1 messages
+  ✓ trainer 1 cannot write to student 2
+  ✓ an empty reply is refused
+  ✓ trainer 1 replies to student 1
+  ✓ marking without a grade is refused (used to save 0)
+  ✓ trainer 1 cannot mark student 2 homework
+  ✓ trainer 1 marks student 1 homework
+  ✓ student 1 receives the feedback and the reply
+  ✓ admin moves student 1 to trainer 2
+  ✓ the subscription stays the same (no reset), trainer name shown
+  ✓ trainer 1 no longer sees student 1
+  ✓ student 1 starts the exam (the server keeps the clock, EX-05)
+  ✓ exam with writing + speaking but no automatic marking → waits for the trainer, no certificate
+  ✓ student sees "waiting for trainer", cannot retake meanwhile
+  ✓ trainer 1 sees the exam waiting for marking
+  ✓ trainer 2 does not see it
+  ✓ exam recording plays for trainer 1 only
+  ✓ releasing without writing/speaking marks is refused
+  ✓ trainer marks writing + speaking → passed, certificate issued
+  ✓ a marked exam cannot be marked twice
+  ✓ student sees the passed exam and the certificate
+  ✓ empty writing + no recording → not passed (used to pass on multiple choice only)
+  ✓ after trainer 2 is stopped, trainer 1 sees student 2
+  ✓ the stopped trainer cannot log in
+  ✓ overview warns about students without an active trainer
+
+58 passed, 0 failed

@@ -1,0 +1,75 @@
+PASS guest: S02E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S02E02 episode file served
+PASS swap: reset (preview account)
+PASS swap s01e01: s01e01 session starts
+PASS swap s01e01: s01e01 reached the end
+PASS swap s01e02: s01e02 session starts
+PASS swap s01e02: s01e02 reached the end
+PASS swap s01e03: s01e03 session starts
+PASS swap s01e03: s01e03 reached the end
+PASS swap s01e04: s01e04 session starts
+PASS swap s01e04: s01e04 reached the end
+PASS swap s01e05: s01e05 session starts
+PASS swap s01e05: s01e05 reached the end
+PASS swap s02e01: s02e01 session starts
+PASS swap s02e01: s02e01 reached the end
+PASS swap: S02E02 unlocked after S02E01
+PASS swap: s02e02 session starts
+PASS swap: s02e02 reached the end
+PASS swap: life carries over (old ticket, the symbol on the photo)
+PASS swap: shopping in hand, receipt checked
+PASS swap: hook — receipt timed 3:00 a.m.
+PASS swap: values within 0–100, money ≥ 0
+PASS swap: beats for other routes are hidden
+PASS other cheese: list and budget done, no own money spent
+PASS other cheese: journal notes the substitution
+PASS pay: reset (preview account)
+PASS pay s01e01: s01e01 session starts
+PASS pay s01e01: s01e01 reached the end
+PASS pay s01e02: s01e02 session starts
+PASS pay s01e02: s01e02 reached the end
+PASS pay s01e03: s01e03 session starts
+PASS pay s01e03: s01e03 reached the end
+PASS pay s01e04: s01e04 session starts
+PASS pay s01e04: s01e04 reached the end
+PASS pay s01e05: s01e05 session starts
+PASS pay s01e05: s01e05 reached the end
+PASS pay s02e01: s02e01 session starts
+PASS pay s02e01: s02e01 reached the end
+PASS pay: S02E02 unlocked after S02E01
+PASS pay: s02e02 session starts
+PASS pay: s02e02 reached the end
+PASS pay: life carries over (old ticket, the symbol on the photo)
+PASS pay: shopping in hand, receipt checked
+PASS pay: hook — receipt timed 3:00 a.m.
+PASS pay: values within 0–100, money ≥ 0
+PASS pay: beats for other routes are hidden
+PASS pay the rest after the spelt bread: 4,20 from own money, list done, budget not kept
+PASS skip: reset (preview account)
+PASS skip s01e01: s01e01 session starts
+PASS skip s01e01: s01e01 reached the end
+PASS skip s01e02: s01e02 session starts
+PASS skip s01e02: s01e02 reached the end
+PASS skip s01e03: s01e03 session starts
+PASS skip s01e03: s01e03 reached the end
+PASS skip s01e04: s01e04 session starts
+PASS skip s01e04: s01e04 reached the end
+PASS skip s01e05: s01e05 session starts
+PASS skip s01e05: s01e05 reached the end
+PASS skip s02e01: s02e01 session starts
+PASS skip s02e01: s02e01 reached the end
+PASS skip: S02E02 unlocked after S02E01
+PASS skip: s02e02 session starts
+PASS skip: s02e02 reached the end
+PASS skip: life carries over (old ticket, the symbol on the photo)
+PASS skip: shopping in hand, receipt checked
+PASS skip: hook — receipt timed 3:00 a.m.
+PASS skip: values within 0–100, money ≥ 0
+PASS skip: beats for other routes are hidden
+PASS no cheese: budget kept, list left open, no money spent, Jonas line shown
+PASS seeded basil event is the same for the same player (no basil)
+PASS the next episode is S02E03
+
+73 passed, 0 failed

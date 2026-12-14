@@ -1,0 +1,91 @@
+PASS desktop: preview account
+PASS desktop: key.json is not served (404)
+PASS desktop: stage.json holds no answers or explanations
+PASS desktop 01_hub: axe WCAG 2.1 AA 
+PASS desktop 02_map: axe WCAG 2.1 AA 
+PASS desktop: stage 1 open
+PASS desktop 03_intro: axe WCAG 2.1 AA 
+PASS desktop: WebGL renderer active
+PASS desktop: voice line playing
+PASS desktop 05_inspect: axe WCAG 2.1 AA 
+PASS desktop 06_evidence: axe WCAG 2.1 AA 
+PASS desktop: wrong card -> attempt 2 of 3 (✖ غلط · محاولة 2 من 3)
+PASS desktop: right at the second try = half points (+5)
+PASS desktop: result with explanation
+PASS desktop: interview answer went into the notebook
+PASS desktop: map offers Continue
+PASS desktop: resumed in the interview with the asked question kept
+PASS desktop 08_interview: axe WCAG 2.1 AA 
+PASS desktop 09_notebook: axe WCAG 2.1 AA 
+PASS desktop: comparison shown
+PASS desktop 10_compare: axe WCAG 2.1 AA 
+PASS desktop: comparison right at the first try (+10)
+PASS desktop: result with explanation
+PASS desktop: rhythm round started
+PASS desktop 11_rhythm: axe WCAG 2.1 AA 
+PASS desktop: credibility at zero -> the truth dies
+PASS desktop 13_die: axe WCAG 2.1 AA 
+PASS desktop: statement t1
+PASS desktop: statement t2
+PASS desktop: statement t3
+PASS desktop: statement t4
+PASS desktop: statement t5
+PASS desktop: statement t6
+PASS desktop: verdict shown
+PASS desktop 15_verdict: axe WCAG 2.1 AA 
+PASS desktop: result with explanation
+PASS desktop: debrief
+PASS desktop 16_debrief: axe WCAG 2.1 AA 
+PASS desktop 17_score: axe WCAG 2.1 AA 
+PASS desktop: final score computed by the server (70, expected 70)
+PASS desktop: weekly rank shown (ترتيبك الأسبوع ده: #1 · 70)
+PASS desktop 18_board: axe WCAG 2.1 AA 
+PASS desktop: best score on the map
+PASS desktop: no open run of the played stage left
+PASS desktop: no script errors 
+PASS mobile: preview account
+PASS mobile: key.json is not served (404)
+PASS mobile: stage.json holds no answers or explanations
+PASS mobile 01_hub: axe WCAG 2.1 AA 
+PASS mobile 02_map: axe WCAG 2.1 AA 
+PASS mobile: stage 1 open
+PASS mobile 03_intro: axe WCAG 2.1 AA 
+PASS mobile: WebGL renderer active
+PASS mobile: voice line playing
+PASS mobile 05_inspect: axe WCAG 2.1 AA 
+PASS mobile 06_evidence: axe WCAG 2.1 AA 
+PASS mobile: wrong card -> attempt 2 of 3 (✖ غلط · محاولة 2 من 3)
+PASS mobile: right at the second try = half points (+5)
+PASS mobile: result with explanation
+PASS mobile: interview answer went into the notebook
+PASS mobile: map offers Continue
+PASS mobile: resumed in the interview with the asked question kept
+PASS mobile 08_interview: axe WCAG 2.1 AA 
+PASS mobile 09_notebook: axe WCAG 2.1 AA 
+PASS mobile: comparison shown
+PASS mobile 10_compare: axe WCAG 2.1 AA 
+PASS mobile: comparison right at the first try (+10)
+PASS mobile: result with explanation
+PASS mobile: rhythm round started
+PASS mobile 11_rhythm: axe WCAG 2.1 AA 
+PASS mobile: credibility at zero -> the truth dies
+PASS mobile 13_die: axe WCAG 2.1 AA 
+PASS mobile: statement t1
+PASS mobile: statement t2
+PASS mobile: statement t3
+PASS mobile: statement t4
+PASS mobile: statement t5
+PASS mobile: statement t6
+PASS mobile: verdict shown
+PASS mobile 15_verdict: axe WCAG 2.1 AA 
+PASS mobile: result with explanation
+PASS mobile: debrief
+PASS mobile 16_debrief: axe WCAG 2.1 AA 
+PASS mobile 17_score: axe WCAG 2.1 AA 
+PASS mobile: final score computed by the server (70, expected 70)
+PASS mobile: weekly rank shown (ترتيبك الأسبوع ده: #1 · 70)
+PASS mobile 18_board: axe WCAG 2.1 AA 
+PASS mobile: best score on the map
+PASS mobile: no open run of the played stage left
+PASS mobile: no script errors 
+90 passed, 0 failed

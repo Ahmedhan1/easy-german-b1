@@ -11,8 +11,10 @@ const { spawnSync } = require('child_process'); const fs = require('fs'), path =
 if (ENV_NAME !== 'local') { console.log('TEST 5 creates trainers and orders: local copy only'); process.exit(2); }
 const panelLogin = async (P, email, pw) => {
   await P.page.goto(BASE + '/admin/'); await P.page.waitForSelector('#pw', { state: 'visible', timeout: 15000 });
-  if (email) await P.page.fill('#em', email); await P.page.fill('#pw', pw); await P.page.click('#lf button'); await P.page.waitForSelector('.side button', { timeout: 20000 });
+  if (email) await P.page.fill('#em', email); await P.page.fill('#pw', pw); await P.page.click('#lf button'); await P.page.locator('.side button[data-v]:visible, #mMenu:visible').first().waitFor({ timeout: 20000 });   // desktop: the menu; tablet/phone: the ☰ button
 };
+// the panel's menu: on a tablet/phone it sits behind «☰ القائمة» (#mMenu) – open it first, like a person would
+const nav = async (P, v) => { const b = P.page.locator(`.side button[data-v="${v}"]`); if (!(await b.isVisible()) && (await P.page.isVisible('#mMenu'))) { await P.page.click('#mMenu'); await P.page.waitForTimeout(300); } await b.click(); };
 const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(p, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then(async (r) => ({ s: r.status, j: await r.json().catch(() => null) })), [p, body, method]);
 
 (async () => {
@@ -26,7 +28,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
     const a = await fx(AD, '/api/admin/trainers', { name: 'Qa Trainer ' + t, phone: '0125' + t.slice(-7), email: tEmail, password: tPw });
     const b = await fx(AD, '/api/admin/trainers', { name: 'Qa Trainer2 ' + t, phone: '0126' + t.slice(-7), email: t2Email, password: tPw });
     const list = (await fx(AD, '/api/admin/trainers')).j; trId = (list.find((x) => x.email === tEmail) || {}).id; tr2Id = (list.find((x) => x.email === t2Email) || {}).id;
-    await AD.page.click('.side button[data-v="trainers"]'); await AD.page.waitForTimeout(1000);
+    await nav(AD, 'trainers'); await AD.page.waitForTimeout(1000);
     return (a.j && a.j.ok && b.j && b.j.ok && trId && tr2Id) || JSON.stringify([a.j, b.j]);
   }, { at: '/admin/#trainers' });
   const st = await student('t5', { enrol: [] }), uid = sql(`SELECT id FROM users WHERE email='${st.email}'`)[0].id;
@@ -34,7 +36,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
   await S.step(AD, 'admin enrols student 1 with trainer 1 and student 2 with trainer 2 (students view)', async () => {
     const a = await fx(AD, '/api/admin/students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 3, sessions: 4, trainer_id: String(trId) });
     const b = await fx(AD, '/api/admin/students', { id: oid, action: 'enroll', levels: ['A1'], package: 'a1', months: 3, sessions: 4, trainer_id: String(tr2Id) });
-    await AD.page.click('.side button[data-v="students"]'); await AD.page.waitForTimeout(1200);
+    await nav(AD, 'students'); await AD.page.waitForTimeout(1200);
     return (a.j && a.j.ok && b.j && b.j.ok) || JSON.stringify([a.j, b.j]);
   }, { at: '/admin/#students' });
 
@@ -56,7 +58,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
   const TR = await S.person('trainer', 'tablet', { keep: true }), tp = TR.page;
   await S.step(TR, 'trainer signs in to the panel', async () => { await panelLogin(TR, tEmail, tPw); return true; }, { at: '/admin/ (trainer)' });
   await S.step(TR, 'queue shows own student\'s homework, not the other trainer\'s student', async () => {
-    await tp.click('.side button[data-v="queue"]'); await tp.waitForTimeout(1500);
+    await nav(TR, 'queue'); await tp.waitForTimeout(1500);
     const q = (await fx(TR, '/api/admin/queue')).j; const ids = ((q && q.items) || []).map((x) => x.user_id);
     return (ids.includes(uid) && !ids.includes(oid)) || `queue users ${ids.join(',')}`;
   }, { at: '/admin/#queue (trainer)' });
@@ -71,7 +73,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
     return (bad.s === 400 && good.j && good.j.ok && Number(row.grade) === 85) || `bad ${bad.s}, good ${JSON.stringify(good.j)}, row ${JSON.stringify(row)}`;
   });
   await S.step(TR, 'trainer answers the student message', async () => {
-    await tp.click('.side button[data-v="inbox"]').catch(() => {}); await tp.waitForTimeout(800);
+    await nav(TR, 'inbox'); await tp.waitForTimeout(800);
     const r = await fx(TR, '/api/admin/messages', { user: uid, body: 'Gern! Schau dir Kapitel 2 an.' }); return (r.j && r.j.ok) || JSON.stringify(r.j);
   }, { at: '/admin/#inbox (trainer)' });
   await S.step(ST, 'student sees grade, feedback and the trainer\'s reply', async () => {

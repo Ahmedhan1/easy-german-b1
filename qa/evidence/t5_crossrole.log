@@ -1,0 +1,29 @@
+PASSED  /admin/ | admin signs in to the panel
+PASSED  /admin/#trainers | admin adds two trainers
+PASSED  /admin/#students | admin enrols student 1 with trainer 1 and student 2 with trainer 2 (students view)
+PASSED  /app/#hw | student hands in a required homework in the app
+PASSED  /app/#msgs | student writes a message to the trainer
+PASSED  /admin/ (trainer) | trainer signs in to the panel
+PASSED  /admin/#queue (trainer) | queue shows own student's homework, not the other trainer's student
+PASSED  /admin/#queue (trainer) | trainer cannot open the other trainer's student messages or write to them
+PASSED  /admin/#queue (trainer) | grading without a grade is refused; with grade and feedback it is saved
+PASSED  /admin/#inbox (trainer) | trainer answers the student message
+PASSED  /app/#hw (feedback) | student sees grade, feedback and the trainer's reply
+PASSED  /admin/#students (pause) | admin pauses the student: homework/files closed for the student, data kept
+PASSED  /admin/#students (pause) | admin activates again: the student's work is all still there
+PASSED  permissions | visitor, student and trainer are refused on owner-only admin routes
+PASSED  permissions | a student cannot read another student's files or recordings
+PASSED  /app/ (two devices) | same student on a second device at the same time: both sessions work, data the same
+PASSED  /app/#shop | subscription: package chosen → payment step with InstaPay details (no real payment)
+PASSED  deep: roles.js | roles: who sees which homework, recording, message, exam
+PASSED  deep: perms.js | trainer permissions chosen by the admin; preview account
+PASSED  deep: adminstudents.js | admin student management (archive, delete rules, audit, export, payments role)
+PASSED  deep: subscribe.js | subscription with InstaPay receipt (mock) → approval → enrolment
+PASSED  deep: shop.js | PDF shop: order, receipt, admin approval, download
+PASSED  deep: bookshadow.js | book shadowing recording → trainer review → feedback
+PASSED  deep: sessions.js | log out everywhere; Google sign-in rate limit
+PASSED  deep: homework.js | homework plan, redo, history, deadlines
+PASSED  deep: apisweep.js | every API route × every role (authorisation sweep)
+PASSED  deep: entitlements.js | package entitlements: what opens per plan
+PASSED  deep: plan_access.js | sections per package (locked but visible)
+28 passed, 0 failed, 0 blocked, 0 skipped

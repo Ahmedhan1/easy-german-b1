@@ -1,0 +1,148 @@
+PASS guest: S04E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S04E04 episode file served
+PASS times: reset (preview account)
+PASS times s01e01: s01e01 session starts
+PASS times s01e01: s01e01 reached the end
+PASS times s01e02: s01e02 session starts
+PASS times s01e02: s01e02 reached the end
+PASS times s01e03: s01e03 session starts
+PASS times s01e03: s01e03 reached the end
+PASS times s01e04: s01e04 session starts
+PASS times s01e04: s01e04 reached the end
+PASS times s01e05: s01e05 session starts
+PASS times s01e05: s01e05 reached the end
+PASS times s02e01: s02e01 session starts
+PASS times s02e01: s02e01 reached the end
+PASS times s02e02: s02e02 session starts
+PASS times s02e02: s02e02 reached the end
+PASS times s02e03: s02e03 session starts
+PASS times s02e03: s02e03 reached the end
+PASS times s02e04: s02e04 session starts
+PASS times s02e04: s02e04 reached the end
+PASS times s02e05: s02e05 session starts
+PASS times s02e05: s02e05 reached the end
+PASS times s03e01: s03e01 session starts
+PASS times s03e01: s03e01 reached the end
+PASS times s03e02: s03e02 session starts
+PASS times s03e02: s03e02 reached the end
+PASS times s03e03: s03e03 session starts
+PASS times s03e03: s03e03 reached the end
+PASS times s03e04: s03e04 session starts
+PASS times s03e04: s03e04 reached the end
+PASS times s03e05: s03e05 session starts
+PASS times s03e05: s03e05 reached the end
+PASS times s04e01: s04e01 session starts
+PASS times s04e01: s04e01 reached the end
+PASS times s04e02: s04e02 session starts
+PASS times s04e02: s04e02 reached the end
+PASS times s04e03: s04e03 session starts
+PASS times s04e03: s04e03 reached the end
+PASS times: S04E04 unlocked after S04E03
+PASS times: s04e04 session starts
+PASS times: s04e04 reached the end
+PASS times: life carries over (invitation)
+PASS times: turn, opinion and compromise done
+PASS times: exactly one outcome
+PASS times: hook — paragraph 7, Room 0 reserved for learning
+PASS times: values within 0–100, money ≥ 0
+PASS times: beats for other routes are hidden
+PASS times: Jonas +2, accepted — the corner opens, Becker +1
+PASS trial: reset (preview account)
+PASS trial s01e01: s01e01 session starts
+PASS trial s01e01: s01e01 reached the end
+PASS trial s01e02: s01e02 session starts
+PASS trial s01e02: s01e02 reached the end
+PASS trial s01e03: s01e03 session starts
+PASS trial s01e03: s01e03 reached the end
+PASS trial s01e04: s01e04 session starts
+PASS trial s01e04: s01e04 reached the end
+PASS trial s01e05: s01e05 session starts
+PASS trial s01e05: s01e05 reached the end
+PASS trial s02e01: s02e01 session starts
+PASS trial s02e01: s02e01 reached the end
+PASS trial s02e02: s02e02 session starts
+PASS trial s02e02: s02e02 reached the end
+PASS trial s02e03: s02e03 session starts
+PASS trial s02e03: s02e03 reached the end
+PASS trial s02e04: s02e04 session starts
+PASS trial s02e04: s02e04 reached the end
+PASS trial s02e05: s02e05 session starts
+PASS trial s02e05: s02e05 reached the end
+PASS trial s03e01: s03e01 session starts
+PASS trial s03e01: s03e01 reached the end
+PASS trial s03e02: s03e02 session starts
+PASS trial s03e02: s03e02 reached the end
+PASS trial s03e03: s03e03 session starts
+PASS trial s03e03: s03e03 reached the end
+PASS trial s03e04: s03e04 session starts
+PASS trial s03e04: s03e04 reached the end
+PASS trial s03e05: s03e05 session starts
+PASS trial s03e05: s03e05 reached the end
+PASS trial s04e01: s04e01 session starts
+PASS trial s04e01: s04e01 reached the end
+PASS trial s04e02: s04e02 session starts
+PASS trial s04e02: s04e02 reached the end
+PASS trial s04e03: s04e03 session starts
+PASS trial s04e03: s04e03 reached the end
+PASS trial: S04E04 unlocked after S04E03
+PASS trial: s04e04 session starts
+PASS trial: s04e04 reached the end
+PASS trial: life carries over (invitation)
+PASS trial: turn, opinion and compromise done
+PASS trial: exactly one outcome
+PASS trial: hook — paragraph 7, Room 0 reserved for learning
+PASS trial: values within 0–100, money ≥ 0
+PASS trial: beats for other routes are hidden
+PASS trial: interrupted (Neumann −1 +1 at the end), Jonas −2, a trial month
+PASS postpone: reset (preview account)
+PASS postpone s01e01: s01e01 session starts
+PASS postpone s01e01: s01e01 reached the end
+PASS postpone s01e02: s01e02 session starts
+PASS postpone s01e02: s01e02 reached the end
+PASS postpone s01e03: s01e03 session starts
+PASS postpone s01e03: s01e03 reached the end
+PASS postpone s01e04: s01e04 session starts
+PASS postpone s01e04: s01e04 reached the end
+PASS postpone s01e05: s01e05 session starts
+PASS postpone s01e05: s01e05 reached the end
+PASS postpone s02e01: s02e01 session starts
+PASS postpone s02e01: s02e01 reached the end
+PASS postpone s02e02: s02e02 session starts
+PASS postpone s02e02: s02e02 reached the end
+PASS postpone s02e03: s02e03 session starts
+PASS postpone s02e03: s02e03 reached the end
+PASS postpone s02e04: s02e04 session starts
+PASS postpone s02e04: s02e04 reached the end
+PASS postpone s02e05: s02e05 session starts
+PASS postpone s02e05: s02e05 reached the end
+PASS postpone s03e01: s03e01 session starts
+PASS postpone s03e01: s03e01 reached the end
+PASS postpone s03e02: s03e02 session starts
+PASS postpone s03e02: s03e02 reached the end
+PASS postpone s03e03: s03e03 session starts
+PASS postpone s03e03: s03e03 reached the end
+PASS postpone s03e04: s03e04 session starts
+PASS postpone s03e04: s03e04 reached the end
+PASS postpone s03e05: s03e05 session starts
+PASS postpone s03e05: s03e05 reached the end
+PASS postpone s04e01: s04e01 session starts
+PASS postpone s04e01: s04e01 reached the end
+PASS postpone s04e02: s04e02 session starts
+PASS postpone s04e02: s04e02 reached the end
+PASS postpone s04e03: s04e03 session starts
+PASS postpone s04e03: s04e03 reached the end
+PASS postpone: S04E04 unlocked after S04E03
+PASS postpone: s04e04 session starts
+PASS postpone: s04e04 reached the end
+PASS postpone: life carries over (invitation)
+PASS postpone: turn, opinion and compromise done
+PASS postpone: exactly one outcome
+PASS postpone: hook — paragraph 7, Room 0 reserved for learning
+PASS postpone: values within 0–100, money ≥ 0
+PASS postpone: beats for other routes are hidden
+PASS postpone: no corner, Amira −1
+PASS the next episode is S04E05
+
+146 passed, 0 failed

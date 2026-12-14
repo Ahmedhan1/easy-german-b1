@@ -178,6 +178,10 @@ async function adminTables(DB) {
   if (adminReady) return;
   await DB.prepare("CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, actor TEXT, action TEXT NOT NULL, target TEXT, detail TEXT)").run();
   try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
+  // lookup indexes (migrations/0012_lookup_indexes.sql, QA-DB-01): created here too, so production gets them with the first
+  // admin action after a deploy, without a manual migration. Additive; IF NOT EXISTS makes a repeat free.
+  for (const ix of ["users_email_lookup ON users(email)", "users_phone_lookup ON users(phone)", "users_google_sub ON users(google_sub)", "mail_log_created ON mail_log(created)", "sub_audio_key ON submissions(audio_key)", "bookings_user ON bookings(user_id)", "bookings_slot ON bookings(slot_id)"])
+    try { await DB.prepare("CREATE INDEX IF NOT EXISTS " + ix).run(); } catch {}
   adminReady = true;
 }
 /** @param {Env} env */

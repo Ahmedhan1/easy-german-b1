@@ -1,0 +1,24 @@
+PASS package cards say what they open — Levels: A1 / A2 / B1 / B2 (you pick one level)3 months access12 speaking sessionsPersonal trainer
+PASS A1 package: A1, 2 months
+PASS request opens the order page with the InstaPay payment step and the amount —  Pay and upload the receipt
+    Amount due2999 EGP⧉
+    
+    1Upload the receipt Upload receipt
+    2Or send the order o
+PASS order stored as a subscription (A2, 3 months, 12 sessions) — {"id":"DDKHEX4K","status":"awaiting_payment","items":"[{\"t\":\"p\",\"id\":\"pro\",\"title\":\"Pro + Trainer · A2 · 3 months\",\"price\":2999,\"levels\":[\"A2\"],\"months\":3,\"sessions\":12,\"trainer\":true,\"manual\":false}]","bands":"[]"}
+PASS receipt uploaded → «checking receipt»
+PASS nothing opens from the receipt alone
+PASS second subscription request refused while one is checked — 409
+PASS admin sees the subscription with levels / months / sessions
+PASS team asks for another receipt → status «info»
+PASS student sees what is needed
+PASS second receipt → back to «checking»
+PASS team approves → enrolled in A2 — {"ok":true,"enrolled":["A2"],"wa_customer":"https://wa.me/201056575025?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Sub%20Scriber%20%F0%9F%91%8B%0A%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D9%83%20%D9%81%D9%8A%20dabei%20Deutsch%20(Pro%20%2B%20Trainer%20%C2%B7%20A2%20%C2%B7%203%20months)%20%D8%A7%D8%AA%D9%81%D8%B9%D9%91%D9%84%20%E2%9C%93%0A%D8%A7%D8%AF%D8%AE%D9%84%20%D9%88%D8%A7%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%D9%87%D9%86%D8%A7%3A%20https%3A%2F%2Fdabeideutsch.com%2Fapp%2F%0A%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82!"}
+PASS approving again does not enrol twice — {"ok":true,"already":true} enrolments=1
+PASS enrolment = package: A2, 12 sessions, ~3 months, package «pro» — {"levels":"[\"A2\"]","sessions_total":12,"package":"pro","end":"2027-03-14T05:36:26.588Z","start":"2026-12-14T05:36:26.588Z"}
+PASS A2 content opens, B1 stays closed — [200,403]
+PASS student app: subscribed now (no locked tabs)
+PASS message to the student
+PASS no JS errors
+
+18 passed, 0 failed

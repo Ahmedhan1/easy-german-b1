@@ -1,0 +1,238 @@
+PASS guest: S07E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S07E03 episode file served
+PASS search: reset (preview account)
+PASS search s01e01: s01e01 session starts
+PASS search s01e01: s01e01 reached the end
+PASS search s01e02: s01e02 session starts
+PASS search s01e02: s01e02 reached the end
+PASS search s01e03: s01e03 session starts
+PASS search s01e03: s01e03 reached the end
+PASS search s01e04: s01e04 session starts
+PASS search s01e04: s01e04 reached the end
+PASS search s01e05: s01e05 session starts
+PASS search s01e05: s01e05 reached the end
+PASS search s02e01: s02e01 session starts
+PASS search s02e01: s02e01 reached the end
+PASS search s02e02: s02e02 session starts
+PASS search s02e02: s02e02 reached the end
+PASS search s02e03: s02e03 session starts
+PASS search s02e03: s02e03 reached the end
+PASS search s02e04: s02e04 session starts
+PASS search s02e04: s02e04 reached the end
+PASS search s02e05: s02e05 session starts
+PASS search s02e05: s02e05 reached the end
+PASS search s03e01: s03e01 session starts
+PASS search s03e01: s03e01 reached the end
+PASS search s03e02: s03e02 session starts
+PASS search s03e02: s03e02 reached the end
+PASS search s03e03: s03e03 session starts
+PASS search s03e03: s03e03 reached the end
+PASS search s03e04: s03e04 session starts
+PASS search s03e04: s03e04 reached the end
+PASS search s03e05: s03e05 session starts
+PASS search s03e05: s03e05 reached the end
+PASS search s04e01: s04e01 session starts
+PASS search s04e01: s04e01 reached the end
+PASS search s04e02: s04e02 session starts
+PASS search s04e02: s04e02 reached the end
+PASS search s04e03: s04e03 session starts
+PASS search s04e03: s04e03 reached the end
+PASS search s04e04: s04e04 session starts
+PASS search s04e04: s04e04 reached the end
+PASS search s04e05: s04e05 session starts
+PASS search s04e05: s04e05 reached the end
+PASS search s05e01: s05e01 session starts
+PASS search s05e01: s05e01 reached the end
+PASS search s05e02: s05e02 session starts
+PASS search s05e02: s05e02 reached the end
+PASS search s05e03: s05e03 session starts
+PASS search s05e03: s05e03 reached the end
+PASS search s05e04: s05e04 session starts
+PASS search s05e04: s05e04 reached the end
+PASS search s05e05: s05e05 session starts
+PASS search s05e05: s05e05 reached the end
+PASS search s06e01: s06e01 session starts
+PASS search s06e01: s06e01 reached the end
+PASS search s06e02: s06e02 session starts
+PASS search s06e02: s06e02 reached the end
+PASS search s06e03: s06e03 session starts
+PASS search s06e03: s06e03 reached the end
+PASS search s06e04: s06e04 session starts
+PASS search s06e04: s06e04 reached the end
+PASS search s06e05: s06e05 session starts
+PASS search s06e05: s06e05 reached the end
+PASS search s07e01: s07e01 session starts
+PASS search s07e01: s07e01 reached the end
+PASS search s07e02: s07e02 session starts
+PASS search s07e02: s07e02 reached the end
+PASS search: S07E03 unlocked after S07E02
+PASS search: s07e03 session starts
+PASS search: s07e03 reached the end
+PASS search: life carries over (the badge, the old key)
+PASS search: tasks, priorities and key done
+PASS search: exactly one way with the key
+PASS search: only the broken ring — journal
+PASS search: Lina +1, Amira +1, Frau Neumann +1 (+1 spare)
+PASS search: hook — the old key from the first day opens Room 0
+PASS search: values within 0–100, money ≥ 0
+PASS search: beats for other routes are hidden
+PASS search: first, then, finally (Jonas +2)
+PASS spare: reset (preview account)
+PASS spare s01e01: s01e01 session starts
+PASS spare s01e01: s01e01 reached the end
+PASS spare s01e02: s01e02 session starts
+PASS spare s01e02: s01e02 reached the end
+PASS spare s01e03: s01e03 session starts
+PASS spare s01e03: s01e03 reached the end
+PASS spare s01e04: s01e04 session starts
+PASS spare s01e04: s01e04 reached the end
+PASS spare s01e05: s01e05 session starts
+PASS spare s01e05: s01e05 reached the end
+PASS spare s02e01: s02e01 session starts
+PASS spare s02e01: s02e01 reached the end
+PASS spare s02e02: s02e02 session starts
+PASS spare s02e02: s02e02 reached the end
+PASS spare s02e03: s02e03 session starts
+PASS spare s02e03: s02e03 reached the end
+PASS spare s02e04: s02e04 session starts
+PASS spare s02e04: s02e04 reached the end
+PASS spare s02e05: s02e05 session starts
+PASS spare s02e05: s02e05 reached the end
+PASS spare s03e01: s03e01 session starts
+PASS spare s03e01: s03e01 reached the end
+PASS spare s03e02: s03e02 session starts
+PASS spare s03e02: s03e02 reached the end
+PASS spare s03e03: s03e03 session starts
+PASS spare s03e03: s03e03 reached the end
+PASS spare s03e04: s03e04 session starts
+PASS spare s03e04: s03e04 reached the end
+PASS spare s03e05: s03e05 session starts
+PASS spare s03e05: s03e05 reached the end
+PASS spare s04e01: s04e01 session starts
+PASS spare s04e01: s04e01 reached the end
+PASS spare s04e02: s04e02 session starts
+PASS spare s04e02: s04e02 reached the end
+PASS spare s04e03: s04e03 session starts
+PASS spare s04e03: s04e03 reached the end
+PASS spare s04e04: s04e04 session starts
+PASS spare s04e04: s04e04 reached the end
+PASS spare s04e05: s04e05 session starts
+PASS spare s04e05: s04e05 reached the end
+PASS spare s05e01: s05e01 session starts
+PASS spare s05e01: s05e01 reached the end
+PASS spare s05e02: s05e02 session starts
+PASS spare s05e02: s05e02 reached the end
+PASS spare s05e03: s05e03 session starts
+PASS spare s05e03: s05e03 reached the end
+PASS spare s05e04: s05e04 session starts
+PASS spare s05e04: s05e04 reached the end
+PASS spare s05e05: s05e05 session starts
+PASS spare s05e05: s05e05 reached the end
+PASS spare s06e01: s06e01 session starts
+PASS spare s06e01: s06e01 reached the end
+PASS spare s06e02: s06e02 session starts
+PASS spare s06e02: s06e02 reached the end
+PASS spare s06e03: s06e03 session starts
+PASS spare s06e03: s06e03 reached the end
+PASS spare s06e04: s06e04 session starts
+PASS spare s06e04: s06e04 reached the end
+PASS spare s06e05: s06e05 session starts
+PASS spare s06e05: s06e05 reached the end
+PASS spare s07e01: s07e01 session starts
+PASS spare s07e01: s07e01 reached the end
+PASS spare s07e02: s07e02 session starts
+PASS spare s07e02: s07e02 reached the end
+PASS spare: S07E03 unlocked after S07E02
+PASS spare: s07e03 session starts
+PASS spare: s07e03 reached the end
+PASS spare: life carries over (the badge, the old key)
+PASS spare: tasks, priorities and key done
+PASS spare: exactly one way with the key
+PASS spare: only the broken ring — journal
+PASS spare: Lina +1, Amira +1, Frau Neumann +1 (+1 spare)
+PASS spare: hook — the old key from the first day opens Room 0
+PASS spare: values within 0–100, money ≥ 0
+PASS spare: beats for other routes are hidden
+PASS spare: split up (Jonas +2)
+PASS later: reset (preview account)
+PASS later s01e01: s01e01 session starts
+PASS later s01e01: s01e01 reached the end
+PASS later s01e02: s01e02 session starts
+PASS later s01e02: s01e02 reached the end
+PASS later s01e03: s01e03 session starts
+PASS later s01e03: s01e03 reached the end
+PASS later s01e04: s01e04 session starts
+PASS later s01e04: s01e04 reached the end
+PASS later s01e05: s01e05 session starts
+PASS later s01e05: s01e05 reached the end
+PASS later s02e01: s02e01 session starts
+PASS later s02e01: s02e01 reached the end
+PASS later s02e02: s02e02 session starts
+PASS later s02e02: s02e02 reached the end
+PASS later s02e03: s02e03 session starts
+PASS later s02e03: s02e03 reached the end
+PASS later s02e04: s02e04 session starts
+PASS later s02e04: s02e04 reached the end
+PASS later s02e05: s02e05 session starts
+PASS later s02e05: s02e05 reached the end
+PASS later s03e01: s03e01 session starts
+PASS later s03e01: s03e01 reached the end
+PASS later s03e02: s03e02 session starts
+PASS later s03e02: s03e02 reached the end
+PASS later s03e03: s03e03 session starts
+PASS later s03e03: s03e03 reached the end
+PASS later s03e04: s03e04 session starts
+PASS later s03e04: s03e04 reached the end
+PASS later s03e05: s03e05 session starts
+PASS later s03e05: s03e05 reached the end
+PASS later s04e01: s04e01 session starts
+PASS later s04e01: s04e01 reached the end
+PASS later s04e02: s04e02 session starts
+PASS later s04e02: s04e02 reached the end
+PASS later s04e03: s04e03 session starts
+PASS later s04e03: s04e03 reached the end
+PASS later s04e04: s04e04 session starts
+PASS later s04e04: s04e04 reached the end
+PASS later s04e05: s04e05 session starts
+PASS later s04e05: s04e05 reached the end
+PASS later s05e01: s05e01 session starts
+PASS later s05e01: s05e01 reached the end
+PASS later s05e02: s05e02 session starts
+PASS later s05e02: s05e02 reached the end
+PASS later s05e03: s05e03 session starts
+PASS later s05e03: s05e03 reached the end
+PASS later s05e04: s05e04 session starts
+PASS later s05e04: s05e04 reached the end
+PASS later s05e05: s05e05 session starts
+PASS later s05e05: s05e05 reached the end
+PASS later s06e01: s06e01 session starts
+PASS later s06e01: s06e01 reached the end
+PASS later s06e02: s06e02 session starts
+PASS later s06e02: s06e02 reached the end
+PASS later s06e03: s06e03 session starts
+PASS later s06e03: s06e03 reached the end
+PASS later s06e04: s06e04 session starts
+PASS later s06e04: s06e04 reached the end
+PASS later s06e05: s06e05 session starts
+PASS later s06e05: s06e05 reached the end
+PASS later s07e01: s07e01 session starts
+PASS later s07e01: s07e01 reached the end
+PASS later s07e02: s07e02 session starts
+PASS later s07e02: s07e02 reached the end
+PASS later: S07E03 unlocked after S07E02
+PASS later: s07e03 session starts
+PASS later: s07e03 reached the end
+PASS later: life carries over (the badge, the old key)
+PASS later: tasks, priorities and key done
+PASS later: exactly one way with the key
+PASS later: only the broken ring — journal
+PASS later: Lina +1, Amira +1, Frau Neumann +1 (+1 spare)
+PASS later: hook — the old key from the first day opens Room 0
+PASS later: values within 0–100, money ≥ 0
+PASS later: beats for other routes are hidden
+PASS later: all at once (Jonas +1 only for the old key)
+PASS the next episode is S07E04
+
+236 passed, 0 failed

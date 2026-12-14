@@ -1,0 +1,226 @@
+PASS guest: S07E01 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S07E01 episode file served
+PASS cards: reset (preview account)
+PASS cards s01e01: s01e01 session starts
+PASS cards s01e01: s01e01 reached the end
+PASS cards s01e02: s01e02 session starts
+PASS cards s01e02: s01e02 reached the end
+PASS cards s01e03: s01e03 session starts
+PASS cards s01e03: s01e03 reached the end
+PASS cards s01e04: s01e04 session starts
+PASS cards s01e04: s01e04 reached the end
+PASS cards s01e05: s01e05 session starts
+PASS cards s01e05: s01e05 reached the end
+PASS cards s02e01: s02e01 session starts
+PASS cards s02e01: s02e01 reached the end
+PASS cards s02e02: s02e02 session starts
+PASS cards s02e02: s02e02 reached the end
+PASS cards s02e03: s02e03 session starts
+PASS cards s02e03: s02e03 reached the end
+PASS cards s02e04: s02e04 session starts
+PASS cards s02e04: s02e04 reached the end
+PASS cards s02e05: s02e05 session starts
+PASS cards s02e05: s02e05 reached the end
+PASS cards s03e01: s03e01 session starts
+PASS cards s03e01: s03e01 reached the end
+PASS cards s03e02: s03e02 session starts
+PASS cards s03e02: s03e02 reached the end
+PASS cards s03e03: s03e03 session starts
+PASS cards s03e03: s03e03 reached the end
+PASS cards s03e04: s03e04 session starts
+PASS cards s03e04: s03e04 reached the end
+PASS cards s03e05: s03e05 session starts
+PASS cards s03e05: s03e05 reached the end
+PASS cards s04e01: s04e01 session starts
+PASS cards s04e01: s04e01 reached the end
+PASS cards s04e02: s04e02 session starts
+PASS cards s04e02: s04e02 reached the end
+PASS cards s04e03: s04e03 session starts
+PASS cards s04e03: s04e03 reached the end
+PASS cards s04e04: s04e04 session starts
+PASS cards s04e04: s04e04 reached the end
+PASS cards s04e05: s04e05 session starts
+PASS cards s04e05: s04e05 reached the end
+PASS cards s05e01: s05e01 session starts
+PASS cards s05e01: s05e01 reached the end
+PASS cards s05e02: s05e02 session starts
+PASS cards s05e02: s05e02 reached the end
+PASS cards s05e03: s05e03 session starts
+PASS cards s05e03: s05e03 reached the end
+PASS cards s05e04: s05e04 session starts
+PASS cards s05e04: s05e04 reached the end
+PASS cards s05e05: s05e05 session starts
+PASS cards s05e05: s05e05 reached the end
+PASS cards s06e01: s06e01 session starts
+PASS cards s06e01: s06e01 reached the end
+PASS cards s06e02: s06e02 session starts
+PASS cards s06e02: s06e02 reached the end
+PASS cards s06e03: s06e03 session starts
+PASS cards s06e03: s06e03 reached the end
+PASS cards s06e04: s06e04 session starts
+PASS cards s06e04: s06e04 reached the end
+PASS cards s06e05: s06e05 session starts
+PASS cards s06e05: s06e05 reached the end
+PASS cards: S07E01 unlocked after S06E05
+PASS cards: s07e01 session starts
+PASS cards: s07e01 reached the end
+PASS cards: life carries over (season 6 done)
+PASS cards: prepare, instruct and invite done
+PASS cards: exactly one way of inviting
+PASS cards: painted alone — journal
+PASS cards: Lina +1, Amira +1 (+1 cards), Frau Neumann +1 (+1 doors)
+PASS cards: hook — the sender replies
+PASS cards: values within 0–100, money ≥ 0
+PASS cards: beats for other routes are hidden
+PASS cards: a polite request (Jonas +1)
+PASS board: reset (preview account)
+PASS board s01e01: s01e01 session starts
+PASS board s01e01: s01e01 reached the end
+PASS board s01e02: s01e02 session starts
+PASS board s01e02: s01e02 reached the end
+PASS board s01e03: s01e03 session starts
+PASS board s01e03: s01e03 reached the end
+PASS board s01e04: s01e04 session starts
+PASS board s01e04: s01e04 reached the end
+PASS board s01e05: s01e05 session starts
+PASS board s01e05: s01e05 reached the end
+PASS board s02e01: s02e01 session starts
+PASS board s02e01: s02e01 reached the end
+PASS board s02e02: s02e02 session starts
+PASS board s02e02: s02e02 reached the end
+PASS board s02e03: s02e03 session starts
+PASS board s02e03: s02e03 reached the end
+PASS board s02e04: s02e04 session starts
+PASS board s02e04: s02e04 reached the end
+PASS board s02e05: s02e05 session starts
+PASS board s02e05: s02e05 reached the end
+PASS board s03e01: s03e01 session starts
+PASS board s03e01: s03e01 reached the end
+PASS board s03e02: s03e02 session starts
+PASS board s03e02: s03e02 reached the end
+PASS board s03e03: s03e03 session starts
+PASS board s03e03: s03e03 reached the end
+PASS board s03e04: s03e04 session starts
+PASS board s03e04: s03e04 reached the end
+PASS board s03e05: s03e05 session starts
+PASS board s03e05: s03e05 reached the end
+PASS board s04e01: s04e01 session starts
+PASS board s04e01: s04e01 reached the end
+PASS board s04e02: s04e02 session starts
+PASS board s04e02: s04e02 reached the end
+PASS board s04e03: s04e03 session starts
+PASS board s04e03: s04e03 reached the end
+PASS board s04e04: s04e04 session starts
+PASS board s04e04: s04e04 reached the end
+PASS board s04e05: s04e05 session starts
+PASS board s04e05: s04e05 reached the end
+PASS board s05e01: s05e01 session starts
+PASS board s05e01: s05e01 reached the end
+PASS board s05e02: s05e02 session starts
+PASS board s05e02: s05e02 reached the end
+PASS board s05e03: s05e03 session starts
+PASS board s05e03: s05e03 reached the end
+PASS board s05e04: s05e04 session starts
+PASS board s05e04: s05e04 reached the end
+PASS board s05e05: s05e05 session starts
+PASS board s05e05: s05e05 reached the end
+PASS board s06e01: s06e01 session starts
+PASS board s06e01: s06e01 reached the end
+PASS board s06e02: s06e02 session starts
+PASS board s06e02: s06e02 reached the end
+PASS board s06e03: s06e03 session starts
+PASS board s06e03: s06e03 reached the end
+PASS board s06e04: s06e04 session starts
+PASS board s06e04: s06e04 reached the end
+PASS board s06e05: s06e05 session starts
+PASS board s06e05: s06e05 reached the end
+PASS board: S07E01 unlocked after S06E05
+PASS board: s07e01 session starts
+PASS board: s07e01 reached the end
+PASS board: life carries over (season 6 done)
+PASS board: prepare, instruct and invite done
+PASS board: exactly one way of inviting
+PASS board: painted alone — journal
+PASS board: Lina +1, Amira +1 (+1 cards), Frau Neumann +1 (+1 doors)
+PASS board: hook — the sender replies
+PASS board: values within 0–100, money ≥ 0
+PASS board: beats for other routes are hidden
+PASS board: bossy (Jonas −1)
+PASS door: reset (preview account)
+PASS door s01e01: s01e01 session starts
+PASS door s01e01: s01e01 reached the end
+PASS door s01e02: s01e02 session starts
+PASS door s01e02: s01e02 reached the end
+PASS door s01e03: s01e03 session starts
+PASS door s01e03: s01e03 reached the end
+PASS door s01e04: s01e04 session starts
+PASS door s01e04: s01e04 reached the end
+PASS door s01e05: s01e05 session starts
+PASS door s01e05: s01e05 reached the end
+PASS door s02e01: s02e01 session starts
+PASS door s02e01: s02e01 reached the end
+PASS door s02e02: s02e02 session starts
+PASS door s02e02: s02e02 reached the end
+PASS door s02e03: s02e03 session starts
+PASS door s02e03: s02e03 reached the end
+PASS door s02e04: s02e04 session starts
+PASS door s02e04: s02e04 reached the end
+PASS door s02e05: s02e05 session starts
+PASS door s02e05: s02e05 reached the end
+PASS door s03e01: s03e01 session starts
+PASS door s03e01: s03e01 reached the end
+PASS door s03e02: s03e02 session starts
+PASS door s03e02: s03e02 reached the end
+PASS door s03e03: s03e03 session starts
+PASS door s03e03: s03e03 reached the end
+PASS door s03e04: s03e04 session starts
+PASS door s03e04: s03e04 reached the end
+PASS door s03e05: s03e05 session starts
+PASS door s03e05: s03e05 reached the end
+PASS door s04e01: s04e01 session starts
+PASS door s04e01: s04e01 reached the end
+PASS door s04e02: s04e02 session starts
+PASS door s04e02: s04e02 reached the end
+PASS door s04e03: s04e03 session starts
+PASS door s04e03: s04e03 reached the end
+PASS door s04e04: s04e04 session starts
+PASS door s04e04: s04e04 reached the end
+PASS door s04e05: s04e05 session starts
+PASS door s04e05: s04e05 reached the end
+PASS door s05e01: s05e01 session starts
+PASS door s05e01: s05e01 reached the end
+PASS door s05e02: s05e02 session starts
+PASS door s05e02: s05e02 reached the end
+PASS door s05e03: s05e03 session starts
+PASS door s05e03: s05e03 reached the end
+PASS door s05e04: s05e04 session starts
+PASS door s05e04: s05e04 reached the end
+PASS door s05e05: s05e05 session starts
+PASS door s05e05: s05e05 reached the end
+PASS door s06e01: s06e01 session starts
+PASS door s06e01: s06e01 reached the end
+PASS door s06e02: s06e02 session starts
+PASS door s06e02: s06e02 reached the end
+PASS door s06e03: s06e03 session starts
+PASS door s06e03: s06e03 reached the end
+PASS door s06e04: s06e04 session starts
+PASS door s06e04: s06e04 reached the end
+PASS door s06e05: s06e05 session starts
+PASS door s06e05: s06e05 reached the end
+PASS door: S07E01 unlocked after S06E05
+PASS door: s07e01 session starts
+PASS door: s07e01 reached the end
+PASS door: life carries over (season 6 done)
+PASS door: prepare, instruct and invite done
+PASS door: exactly one way of inviting
+PASS door: painted alone — journal
+PASS door: Lina +1, Amira +1 (+1 cards), Frau Neumann +1 (+1 doors)
+PASS door: hook — the sender replies
+PASS door: values within 0–100, money ≥ 0
+PASS door: beats for other routes are hidden
+PASS door: Jonas' idea (+2)
+PASS the next episode is S07E02
+
+224 passed, 0 failed

@@ -1,0 +1,65 @@
+PASS guest: S01E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S01E04 episode file served
+PASS office: reset (preview account)
+PASS office S01E01: s01e01 session starts
+PASS office S01E01: s01e01 reached the end
+PASS office S01E02: s01e02 session starts
+PASS office S01E02: s01e02 reached the end
+PASS office S01E03: s01e03 session starts
+PASS office S01E03: s01e03 reached the end
+PASS office: S01E04 unlocked after S01E03
+PASS office: s01e04 session starts
+PASS office: s01e04 reached the end
+PASS office: life carries over (old key, M-0, 7:58 hook, Amira)
+PASS office: notice read, in the inventory
+PASS office: hook room 0 on the old plan on every route
+PASS office: the plan shows no room 0
+PASS office: met Herr Becker
+PASS office: money unchanged (nothing to buy), values within 0–100
+PASS office: beats for other routes are hidden
+PASS office: clarified, date noted, Frau Neumann did not write the room-0 sentence
+PASS office: office, keys and cellar shown; e-mail and waiting hidden
+PASS office: cellar door without a number found with Jonas
+PASS mail: reset (preview account)
+PASS mail S01E01: s01e01 session starts
+PASS mail S01E01: s01e01 reached the end
+PASS mail S01E02: s01e02 session starts
+PASS mail S01E02: s01e02 reached the end
+PASS mail S01E03: s01e03 session starts
+PASS mail S01E03: s01e03 reached the end
+PASS mail: S01E04 unlocked after S01E03
+PASS mail: s01e04 session starts
+PASS mail: s01e04 reached the end
+PASS mail: life carries over (old key, M-0, 7:58 hook, Amira)
+PASS mail: notice read, in the inventory
+PASS mail: hook room 0 on the old plan on every route
+PASS mail: the plan shows no room 0
+PASS mail: met Herr Becker
+PASS mail: money unchanged (nothing to buy), values within 0–100
+PASS mail: beats for other routes are hidden
+PASS mail: clarified by phone, no deadline
+PASS mail: e-mail shown, office and cellar hidden
+PASS wait: reset (preview account)
+PASS wait S01E01: s01e01 session starts
+PASS wait S01E01: s01e01 reached the end
+PASS wait S01E02: s01e02 session starts
+PASS wait S01E02: s01e02 reached the end
+PASS wait S01E03: s01e03 session starts
+PASS wait S01E03: s01e03 reached the end
+PASS wait: S01E04 unlocked after S01E03
+PASS wait: s01e04 session starts
+PASS wait: s01e04 reached the end
+PASS wait: life carries over (old key, M-0, 7:58 hook, Amira)
+PASS wait: notice read, in the inventory
+PASS wait: hook room 0 on the old plan on every route
+PASS wait: the plan shows no room 0
+PASS wait: met Herr Becker
+PASS wait: money unchanged (nothing to buy), values within 0–100
+PASS wait: beats for other routes are hidden
+PASS wait: deadline day 5, block 3, clarify still open
+PASS wait: footsteps at night, office and e-mail hidden
+PASS Herr Becker: the informal «du» is not a model answer
+
+63 passed, 0 failed

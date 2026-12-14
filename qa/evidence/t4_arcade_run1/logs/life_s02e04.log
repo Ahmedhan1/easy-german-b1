@@ -1,0 +1,115 @@
+PASS guest: S02E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S02E04 episode file served
+PASS cafe-exact: reset (preview account)
+PASS cafe-exact s01e01: s01e01 session starts
+PASS cafe-exact s01e01: s01e01 reached the end
+PASS cafe-exact s01e02: s01e02 session starts
+PASS cafe-exact s01e02: s01e02 reached the end
+PASS cafe-exact s01e03: s01e03 session starts
+PASS cafe-exact s01e03: s01e03 reached the end
+PASS cafe-exact s01e04: s01e04 session starts
+PASS cafe-exact s01e04: s01e04 reached the end
+PASS cafe-exact s01e05: s01e05 session starts
+PASS cafe-exact s01e05: s01e05 reached the end
+PASS cafe-exact s02e01: s02e01 session starts
+PASS cafe-exact s02e01: s02e01 reached the end
+PASS cafe-exact s02e02: s02e02 session starts
+PASS cafe-exact s02e02: s02e02 reached the end
+PASS cafe-exact s02e03: s02e03 session starts
+PASS cafe-exact s02e03: s02e03 reached the end
+PASS cafe-exact: S02E04 unlocked after S02E03
+PASS cafe-exact: s02e04 session starts
+PASS cafe-exact: s02e04 reached the end
+PASS cafe-exact: life carries over (Room-0 note, appointment card)
+PASS cafe-exact: Jonas's parcel found and described
+PASS cafe-exact: hook — old group photo in the parcel without an address
+PASS cafe-exact: values within 0–100, money ≥ 0
+PASS cafe-exact: beats for other routes are hidden
+PASS cafe-exact: the card beat follows the seeded event
+PASS café, exact description: found at the café at once, no detours shown
+PASS cafe-vague: reset (preview account)
+PASS cafe-vague s01e01: s01e01 session starts
+PASS cafe-vague s01e01: s01e01 reached the end
+PASS cafe-vague s01e02: s01e02 session starts
+PASS cafe-vague s01e02: s01e02 reached the end
+PASS cafe-vague s01e03: s01e03 session starts
+PASS cafe-vague s01e03: s01e03 reached the end
+PASS cafe-vague s01e04: s01e04 session starts
+PASS cafe-vague s01e04: s01e04 reached the end
+PASS cafe-vague s01e05: s01e05 session starts
+PASS cafe-vague s01e05: s01e05 reached the end
+PASS cafe-vague s02e01: s02e01 session starts
+PASS cafe-vague s02e01: s02e01 reached the end
+PASS cafe-vague s02e02: s02e02 session starts
+PASS cafe-vague s02e02: s02e02 reached the end
+PASS cafe-vague s02e03: s02e03 session starts
+PASS cafe-vague s02e03: s02e03 reached the end
+PASS cafe-vague: S02E04 unlocked after S02E03
+PASS cafe-vague: s02e04 session starts
+PASS cafe-vague: s02e04 reached the end
+PASS cafe-vague: life carries over (Room-0 note, appointment card)
+PASS cafe-vague: Jonas's parcel found and described
+PASS cafe-vague: hook — old group photo in the parcel without an address
+PASS cafe-vague: values within 0–100, money ≥ 0
+PASS cafe-vague: beats for other routes are hidden
+PASS cafe-vague: the card beat follows the seeded event
+PASS café, vague description: still found, but Sofia −1
+PASS van: reset (preview account)
+PASS van s01e01: s01e01 session starts
+PASS van s01e01: s01e01 reached the end
+PASS van s01e02: s01e02 session starts
+PASS van s01e02: s01e02 reached the end
+PASS van s01e03: s01e03 session starts
+PASS van s01e03: s01e03 reached the end
+PASS van s01e04: s01e04 session starts
+PASS van s01e04: s01e04 reached the end
+PASS van s01e05: s01e05 session starts
+PASS van s01e05: s01e05 reached the end
+PASS van s02e01: s02e01 session starts
+PASS van s02e01: s02e01 reached the end
+PASS van s02e02: s02e02 session starts
+PASS van s02e02: s02e02 reached the end
+PASS van s02e03: s02e03 session starts
+PASS van s02e03: s02e03 reached the end
+PASS van: S02E04 unlocked after S02E03
+PASS van: s02e04 session starts
+PASS van: s02e04 reached the end
+PASS van: life carries over (Room-0 note, appointment card)
+PASS van: Jonas's parcel found and described
+PASS van: hook — old group photo in the parcel without an address
+PASS van: values within 0–100, money ≥ 0
+PASS van: beats for other routes are hidden
+PASS van: the card beat follows the seeded event
+PASS van: street shown (not the café talk), journal note, Sofia −1
+PASS shelf: reset (preview account)
+PASS shelf s01e01: s01e01 session starts
+PASS shelf s01e01: s01e01 reached the end
+PASS shelf s01e02: s01e02 session starts
+PASS shelf s01e02: s01e02 reached the end
+PASS shelf s01e03: s01e03 session starts
+PASS shelf s01e03: s01e03 reached the end
+PASS shelf s01e04: s01e04 session starts
+PASS shelf s01e04: s01e04 reached the end
+PASS shelf s01e05: s01e05 session starts
+PASS shelf s01e05: s01e05 reached the end
+PASS shelf s02e01: s02e01 session starts
+PASS shelf s02e01: s02e01 reached the end
+PASS shelf s02e02: s02e02 session starts
+PASS shelf s02e02: s02e02 reached the end
+PASS shelf s02e03: s02e03 session starts
+PASS shelf s02e03: s02e03 reached the end
+PASS shelf: S02E04 unlocked after S02E03
+PASS shelf: s02e04 session starts
+PASS shelf: s02e04 reached the end
+PASS shelf: life carries over (Room-0 note, appointment card)
+PASS shelf: Jonas's parcel found and described
+PASS shelf: hook — old group photo in the parcel without an address
+PASS shelf: values within 0–100, money ≥ 0
+PASS shelf: beats for other routes are hidden
+PASS shelf: the card beat follows the seeded event
+PASS shelf: Herr Becker shows the parcel without an address, found later at the café
+PASS the next episode is S02E05
+
+113 passed, 0 failed

@@ -1,0 +1,17 @@
+PASS default: trial opens the grammar taster
+PASS default: trial has no job German
+PASS default: package a1 opens A1 grammar, writing and job German
+PASS default: /api/me lists the sections of package a1 (no interview simulator) — ["gram","read","hear","write","speak","watch","fun","prep","beruf"]
+PASS default: package pro has the interview simulator — ["gram","read","hear","write","speak","watch","fun","prep","beruf","interview"]
+PASS trial: grammar taster now refused by the server
+PASS trial: grammar titles (locked preview) still readable
+PASS trial: reading taster still open
+PASS package a1: writing refused (not in its plan)
+PASS package a1: grammar and reading still open
+PASS package pro: writing open
+PASS /api/me for a1 no longer lists writing — ["gram","read","hear","speak","watch","fun","prep","beruf"]
+PASS /api/me for the trial no longer lists grammar — ["read","hear","write","speak","watch","fun","prep"]
+PASS admin still opens everything
+PASS a student cannot change the plan
+
+15 passed, 0 failed

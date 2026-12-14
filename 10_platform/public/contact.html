@@ -18,7 +18,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="/assets/i18n.js?v=8f245f037f"></script>
-<link rel="stylesheet" href="/assets/site.css?v=ec4397a5e1">
+<link rel="stylesheet" href="/assets/site.css?v=51a4773877">
 <style>.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.slots button{font:600 14px var(--f);border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;cursor:pointer}.slots button.on{border-color:var(--navy2);background:#F1F3F8}.day{font-weight:700;margin-top:14px}
 .ct h3{display:flex;gap:10px;align-items:center}.ct h3 .ic{color:var(--navy2)}</style>
 </head>
@@ -27,13 +27,13 @@
   <div class="center head"><div class="eyebrow" data-i18n="c_eyebrow">تواصل معانا</div><h1 data-i18n="c_title" style="font-size:clamp(28px,3.4vw,42px)">إحنا هنا عشانك</h1><p class="lead" data-i18n="c_lead">ابعت سؤالك ونرد عليك على واتساب، أو احجز مكالمة تعارف مجانية.</p></div>
   <div class="grid g3 ct" id="phones" style="margin-bottom:22px"></div>
   <div class="grid g2 ct">
-    <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-mail"/></svg><span data-i18n="c_q">ابعت سؤالك</span></h3>
+    <div class="card"><h2><svg class="ic"><use href="/assets/icons.svg#i-mail"/></svg><span data-i18n="c_q">ابعت سؤالك</span></h2>
       <form method="post" action="#" id="qf"><label class="f" for="qf_name" data-i18n="c_name">الاسم</label><input class="f" id="qf_name" name="name" required maxlength="80" autocomplete="name">
         <label class="f" for="qf_phone" data-i18n="c_phone">رقم الموبايل (واتساب)</label><input class="f de" id="qf_phone" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel">
         <label class="f" for="topic" data-i18n="c_topic">الموضوع</label><select class="f" name="topic" id="topic"></select>
         <label class="f" for="qf_msg" data-i18n="c_msg">سؤالك</label><textarea class="f" id="qf_msg" name="message" rows="5" required maxlength="3000"></textarea>
         <div id="ts1" style="margin-top:10px"></div><button class="btn navy block" style="margin-top:12px" data-i18n="c_send">ابعت</button><div class="msg" id="qm"></div></form></div>
-    <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-calendar"/></svg><span data-i18n="c_book">احجز مكالمة تعارف (مجانًا)</span></h3><p class="muted mt0" data-i18n="c_book_lead">نتكلم عن هدفك ومستواك ونقترح الأنسب. المواعيد بتوقيت القاهرة.</p>
+    <div class="card"><h2><svg class="ic"><use href="/assets/icons.svg#i-calendar"/></svg><span data-i18n="c_book">احجز مكالمة تعارف (مجانًا)</span></h2><p class="muted mt0" data-i18n="c_book_lead">نتكلم عن هدفك ومستواك ونقترح الأنسب. المواعيد بتوقيت القاهرة.</p>
       <div id="slotWrap"><p class="muted" data-i18n="c_loading">بنحمّل المواعيد…</p></div>
       <form method="post" action="#" id="bf" class="hide"><label class="f" for="bf_name" data-i18n="c_name">الاسم</label><input class="f" id="bf_name" name="name" required maxlength="80" autocomplete="name">
         <label class="f" for="bf_phone" data-i18n="c_phone">رقم الموبايل (واتساب)</label><input class="f de" id="bf_phone" name="phone" required inputmode="tel" maxlength="30" autocomplete="tel">
@@ -41,14 +41,14 @@
         <div id="ts2" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:12px" data-i18n="c_book_btn">احجز الميعاد</button><div class="msg" id="bm"></div></form></div>
   </div>
 </div></section>
-<script src="/assets/site.js?v=ad402183c3"></script>
+<script src="/assets/site.js?v=eb505b0973"></script>
 <script>
 (async () => {
   const { $, esc, wa, post, icon, t, L, lang } = DD;
   const c = await DD.mount("/contact");
   const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
   const grp = [["sales", "g_sales", "phone"], ["support", "g_support", "headset"], ["trainer", "g_trainer", "school"]];
-  $("#phones").innerHTML = grp.map(([k, lbl, ic]) => `<div class="card"><h3>${icon(ic)} ${t(lbl)}</h3>${(c.phones?.[k] || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px"><b class="de">${esc(p.number)}</b>${p.whatsapp ? `<a class="btn wa sm" href="${wa(p.number, L(c.wa_ask))}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("wa")}</a>` : `<a class="btn soft sm" href="tel:${esc(p.number)}">${icon("phone")} ${t("call")}</a>`}</div>`).join("")}</div>`).join("");
+  $("#phones").innerHTML = grp.map(([k, lbl, ic]) => `<div class="card"><h2>${icon(ic)} ${t(lbl)}</h2>${(c.phones?.[k] || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px"><b class="de">${esc(p.number)}</b>${p.whatsapp ? `<a class="btn wa sm" href="${wa(p.number, L(c.wa_ask))}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("wa")}</a>` : `<a class="btn soft sm" href="tel:${esc(p.number)}">${icon("phone")} ${t("call")}</a>`}</div>`).join("")}</div>`).join("");
   $("#topic").innerHTML = t("c_topics").map((x) => `<option>${esc(x)}</option>`).join("");
   const t1 = await DD.turnstile($("#ts1")), t2 = await DD.turnstile($("#ts2"));
   $("#qf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.ts = t1(); const m = $("#qm"); m.className = "msg"; m.textContent = "…";

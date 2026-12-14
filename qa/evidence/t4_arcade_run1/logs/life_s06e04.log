@@ -1,0 +1,214 @@
+PASS guest: S06E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S06E04 episode file served
+PASS vhs: reset (preview account)
+PASS vhs s01e01: s01e01 session starts
+PASS vhs s01e01: s01e01 reached the end
+PASS vhs s01e02: s01e02 session starts
+PASS vhs s01e02: s01e02 reached the end
+PASS vhs s01e03: s01e03 session starts
+PASS vhs s01e03: s01e03 reached the end
+PASS vhs s01e04: s01e04 session starts
+PASS vhs s01e04: s01e04 reached the end
+PASS vhs s01e05: s01e05 session starts
+PASS vhs s01e05: s01e05 reached the end
+PASS vhs s02e01: s02e01 session starts
+PASS vhs s02e01: s02e01 reached the end
+PASS vhs s02e02: s02e02 session starts
+PASS vhs s02e02: s02e02 reached the end
+PASS vhs s02e03: s02e03 session starts
+PASS vhs s02e03: s02e03 reached the end
+PASS vhs s02e04: s02e04 session starts
+PASS vhs s02e04: s02e04 reached the end
+PASS vhs s02e05: s02e05 session starts
+PASS vhs s02e05: s02e05 reached the end
+PASS vhs s03e01: s03e01 session starts
+PASS vhs s03e01: s03e01 reached the end
+PASS vhs s03e02: s03e02 session starts
+PASS vhs s03e02: s03e02 reached the end
+PASS vhs s03e03: s03e03 session starts
+PASS vhs s03e03: s03e03 reached the end
+PASS vhs s03e04: s03e04 session starts
+PASS vhs s03e04: s03e04 reached the end
+PASS vhs s03e05: s03e05 session starts
+PASS vhs s03e05: s03e05 reached the end
+PASS vhs s04e01: s04e01 session starts
+PASS vhs s04e01: s04e01 reached the end
+PASS vhs s04e02: s04e02 session starts
+PASS vhs s04e02: s04e02 reached the end
+PASS vhs s04e03: s04e03 session starts
+PASS vhs s04e03: s04e03 reached the end
+PASS vhs s04e04: s04e04 session starts
+PASS vhs s04e04: s04e04 reached the end
+PASS vhs s04e05: s04e05 session starts
+PASS vhs s04e05: s04e05 reached the end
+PASS vhs s05e01: s05e01 session starts
+PASS vhs s05e01: s05e01 reached the end
+PASS vhs s05e02: s05e02 session starts
+PASS vhs s05e02: s05e02 reached the end
+PASS vhs s05e03: s05e03 session starts
+PASS vhs s05e03: s05e03 reached the end
+PASS vhs s05e04: s05e04 session starts
+PASS vhs s05e04: s05e04 reached the end
+PASS vhs s05e05: s05e05 session starts
+PASS vhs s05e05: s05e05 reached the end
+PASS vhs s06e01: s06e01 session starts
+PASS vhs s06e01: s06e01 reached the end
+PASS vhs s06e02: s06e02 session starts
+PASS vhs s06e02: s06e02 reached the end
+PASS vhs s06e03: s06e03 session starts
+PASS vhs s06e03: s06e03 reached the end
+PASS vhs: S06E04 unlocked after S06E03
+PASS vhs: s06e04 session starts
+PASS vhs: s06e04 reached the end
+PASS vhs: life carries over (the flyer)
+PASS vhs: options, talk and plan done
+PASS vhs: exactly one plan B
+PASS vhs: deadline end of the year — journal
+PASS vhs: Jonas +1, Frau Neumann +1, Amira +1 (+1 if waiting)
+PASS vhs: hook — Frau Neumann's timeline
+PASS vhs: values within 0–100, money ≥ 0
+PASS vhs: beats for other routes are hidden
+PASS vhs: 24 € for tickets, Lina +1
+PASS interim: reset (preview account)
+PASS interim s01e01: s01e01 session starts
+PASS interim s01e01: s01e01 reached the end
+PASS interim s01e02: s01e02 session starts
+PASS interim s01e02: s01e02 reached the end
+PASS interim s01e03: s01e03 session starts
+PASS interim s01e03: s01e03 reached the end
+PASS interim s01e04: s01e04 session starts
+PASS interim s01e04: s01e04 reached the end
+PASS interim s01e05: s01e05 session starts
+PASS interim s01e05: s01e05 reached the end
+PASS interim s02e01: s02e01 session starts
+PASS interim s02e01: s02e01 reached the end
+PASS interim s02e02: s02e02 session starts
+PASS interim s02e02: s02e02 reached the end
+PASS interim s02e03: s02e03 session starts
+PASS interim s02e03: s02e03 reached the end
+PASS interim s02e04: s02e04 session starts
+PASS interim s02e04: s02e04 reached the end
+PASS interim s02e05: s02e05 session starts
+PASS interim s02e05: s02e05 reached the end
+PASS interim s03e01: s03e01 session starts
+PASS interim s03e01: s03e01 reached the end
+PASS interim s03e02: s03e02 session starts
+PASS interim s03e02: s03e02 reached the end
+PASS interim s03e03: s03e03 session starts
+PASS interim s03e03: s03e03 reached the end
+PASS interim s03e04: s03e04 session starts
+PASS interim s03e04: s03e04 reached the end
+PASS interim s03e05: s03e05 session starts
+PASS interim s03e05: s03e05 reached the end
+PASS interim s04e01: s04e01 session starts
+PASS interim s04e01: s04e01 reached the end
+PASS interim s04e02: s04e02 session starts
+PASS interim s04e02: s04e02 reached the end
+PASS interim s04e03: s04e03 session starts
+PASS interim s04e03: s04e03 reached the end
+PASS interim s04e04: s04e04 session starts
+PASS interim s04e04: s04e04 reached the end
+PASS interim s04e05: s04e05 session starts
+PASS interim s04e05: s04e05 reached the end
+PASS interim s05e01: s05e01 session starts
+PASS interim s05e01: s05e01 reached the end
+PASS interim s05e02: s05e02 session starts
+PASS interim s05e02: s05e02 reached the end
+PASS interim s05e03: s05e03 session starts
+PASS interim s05e03: s05e03 reached the end
+PASS interim s05e04: s05e04 session starts
+PASS interim s05e04: s05e04 reached the end
+PASS interim s05e05: s05e05 session starts
+PASS interim s05e05: s05e05 reached the end
+PASS interim s06e01: s06e01 session starts
+PASS interim s06e01: s06e01 reached the end
+PASS interim s06e02: s06e02 session starts
+PASS interim s06e02: s06e02 reached the end
+PASS interim s06e03: s06e03 session starts
+PASS interim s06e03: s06e03 reached the end
+PASS interim: S06E04 unlocked after S06E03
+PASS interim: s06e04 session starts
+PASS interim: s06e04 reached the end
+PASS interim: life carries over (the flyer)
+PASS interim: options, talk and plan done
+PASS interim: exactly one plan B
+PASS interim: deadline end of the year — journal
+PASS interim: Jonas +1, Frau Neumann +1, Amira +1 (+1 if waiting)
+PASS interim: hook — Frau Neumann's timeline
+PASS interim: values within 0–100, money ≥ 0
+PASS interim: beats for other routes are hidden
+PASS interim: Herr Becker +1, Lina +2, money unchanged
+PASS wait: reset (preview account)
+PASS wait s01e01: s01e01 session starts
+PASS wait s01e01: s01e01 reached the end
+PASS wait s01e02: s01e02 session starts
+PASS wait s01e02: s01e02 reached the end
+PASS wait s01e03: s01e03 session starts
+PASS wait s01e03: s01e03 reached the end
+PASS wait s01e04: s01e04 session starts
+PASS wait s01e04: s01e04 reached the end
+PASS wait s01e05: s01e05 session starts
+PASS wait s01e05: s01e05 reached the end
+PASS wait s02e01: s02e01 session starts
+PASS wait s02e01: s02e01 reached the end
+PASS wait s02e02: s02e02 session starts
+PASS wait s02e02: s02e02 reached the end
+PASS wait s02e03: s02e03 session starts
+PASS wait s02e03: s02e03 reached the end
+PASS wait s02e04: s02e04 session starts
+PASS wait s02e04: s02e04 reached the end
+PASS wait s02e05: s02e05 session starts
+PASS wait s02e05: s02e05 reached the end
+PASS wait s03e01: s03e01 session starts
+PASS wait s03e01: s03e01 reached the end
+PASS wait s03e02: s03e02 session starts
+PASS wait s03e02: s03e02 reached the end
+PASS wait s03e03: s03e03 session starts
+PASS wait s03e03: s03e03 reached the end
+PASS wait s03e04: s03e04 session starts
+PASS wait s03e04: s03e04 reached the end
+PASS wait s03e05: s03e05 session starts
+PASS wait s03e05: s03e05 reached the end
+PASS wait s04e01: s04e01 session starts
+PASS wait s04e01: s04e01 reached the end
+PASS wait s04e02: s04e02 session starts
+PASS wait s04e02: s04e02 reached the end
+PASS wait s04e03: s04e03 session starts
+PASS wait s04e03: s04e03 reached the end
+PASS wait s04e04: s04e04 session starts
+PASS wait s04e04: s04e04 reached the end
+PASS wait s04e05: s04e05 session starts
+PASS wait s04e05: s04e05 reached the end
+PASS wait s05e01: s05e01 session starts
+PASS wait s05e01: s05e01 reached the end
+PASS wait s05e02: s05e02 session starts
+PASS wait s05e02: s05e02 reached the end
+PASS wait s05e03: s05e03 session starts
+PASS wait s05e03: s05e03 reached the end
+PASS wait s05e04: s05e04 session starts
+PASS wait s05e04: s05e04 reached the end
+PASS wait s05e05: s05e05 session starts
+PASS wait s05e05: s05e05 reached the end
+PASS wait s06e01: s06e01 session starts
+PASS wait s06e01: s06e01 reached the end
+PASS wait s06e02: s06e02 session starts
+PASS wait s06e02: s06e02 reached the end
+PASS wait s06e03: s06e03 session starts
+PASS wait s06e03: s06e03 reached the end
+PASS wait: S06E04 unlocked after S06E03
+PASS wait: s06e04 session starts
+PASS wait: s06e04 reached the end
+PASS wait: life carries over (the flyer)
+PASS wait: options, talk and plan done
+PASS wait: exactly one plan B
+PASS wait: deadline end of the year — journal
+PASS wait: Jonas +1, Frau Neumann +1, Amira +1 (+1 if waiting)
+PASS wait: hook — Frau Neumann's timeline
+PASS wait: values within 0–100, money ≥ 0
+PASS wait: beats for other routes are hidden
+PASS wait: Lina +0, Amira +2
+PASS the next episode is S06E05
+
+212 passed, 0 failed

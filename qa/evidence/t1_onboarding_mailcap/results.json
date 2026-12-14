@@ -1,0 +1,434 @@
+{
+ "summary": {
+  "suite": "t1_onboarding",
+  "title": "TEST 1 – Onboarding and account",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T05:14:44.460Z",
+  "passed": 26,
+  "failed": 2,
+  "blocked": 0,
+  "skipped": 0,
+  "console_errors": 0,
+  "failed_requests": 0
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "t1_onboarding",
+   "route": "/",
+   "who": "new-student@desktop",
+   "step": "landing page opens with a way to register",
+   "status": "Passed",
+   "reason": "",
+   "ms": 794,
+   "evidence": [
+    "qa/evidence/t1_onboarding/x/001-landing-page-opens-with-a-way-to-register-before.jpg",
+    "qa/evidence/t1_onboarding/x/001-landing-page-opens-with-a-way-to-register-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "t1_onboarding",
+   "route": "/account/#register",
+   "who": "new-student@desktop",
+   "step": "register tab shows the form",
+   "status": "Passed",
+   "reason": "",
+   "ms": 172,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-register/002-register-tab-shows-the-form-before.jpg",
+    "qa/evidence/t1_onboarding/account-register/002-register-tab-shows-the-form-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "003",
+   "suite": "t1_onboarding",
+   "route": "/account/#register",
+   "who": "new-student@desktop",
+   "step": "empty form is not sent (browser validation)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 5243,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-register/003-empty-form-is-not-sent-browser-validation-before.jpg",
+    "qa/evidence/t1_onboarding/account-register/003-empty-form-is-not-sent-browser-validation-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "004",
+   "suite": "t1_onboarding",
+   "route": "/account/#register",
+   "who": "new-student@desktop",
+   "step": "too short password is refused with a message",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1120,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-register/004-too-short-password-is-refused-with-a-message-before.jpg",
+    "qa/evidence/t1_onboarding/account-register/004-too-short-password-is-refused-with-a-message-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "005",
+   "suite": "t1_onboarding",
+   "route": "/account/#register",
+   "who": "new-student@desktop",
+   "step": "invalid e-mail address is refused",
+   "status": "Passed",
+   "reason": "",
+   "ms": 768,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-register/005-invalid-e-mail-address-is-refused-before.jpg",
+    "qa/evidence/t1_onboarding/account-register/005-invalid-e-mail-address-is-refused-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "006",
+   "suite": "t1_onboarding",
+   "route": "/app/",
+   "who": "new-student@desktop",
+   "step": "valid registration opens the dashboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 320,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app/006-valid-registration-opens-the-dashboard-before.jpg",
+    "qa/evidence/t1_onboarding/app/006-valid-registration-opens-the-dashboard-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "007",
+   "suite": "t1_onboarding",
+   "route": "/app/",
+   "who": "new-student@desktop",
+   "step": "the same mobile/e-mail cannot register twice",
+   "status": "Passed",
+   "reason": "",
+   "ms": 47,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app/007-the-same-mobile-e-mail-cannot-register-twice-before.jpg",
+    "qa/evidence/t1_onboarding/app/007-the-same-mobile-e-mail-cannot-register-twice-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "008",
+   "suite": "t1_onboarding",
+   "route": "/app/",
+   "who": "new-student@desktop",
+   "step": "verification e-mail is written (mail mock) and the dashboard asks to confirm",
+   "status": "Failed",
+   "reason": "no verify mail or no reminder card",
+   "ms": 2624,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app/008-verification-e-mail-is-written-mail-mock-and-the-dashboard-a-before.jpg",
+    "qa/evidence/t1_onboarding/app/008-verification-e-mail-is-written-mail-mock-and-the-dashboard-a-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "009",
+   "suite": "t1_onboarding",
+   "route": "/app/",
+   "who": "new-student@desktop",
+   "step": "verification link confirms the address and is single-use",
+   "status": "Failed",
+   "reason": "no link in the mail",
+   "ms": 3283,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app/009-verification-link-confirms-the-address-and-is-single-use-before.jpg",
+    "qa/evidence/t1_onboarding/app/009-verification-link-confirms-the-address-and-is-single-use-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "010",
+   "suite": "t1_onboarding",
+   "route": "/app/#home",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «home» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 968,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-home/010-dashboard-tab-home-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-home/010-dashboard-tab-home-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "011",
+   "suite": "t1_onboarding",
+   "route": "/app/#placement",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «placement» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 968,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-placement/011-dashboard-tab-placement-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-placement/011-dashboard-tab-placement-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "012",
+   "suite": "t1_onboarding",
+   "route": "/app/#msgs",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «msgs» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 986,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-msgs/012-dashboard-tab-msgs-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-msgs/012-dashboard-tab-msgs-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "013",
+   "suite": "t1_onboarding",
+   "route": "/app/#germany",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «germany» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1285,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-germany/013-dashboard-tab-germany-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-germany/013-dashboard-tab-germany-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "014",
+   "suite": "t1_onboarding",
+   "route": "/app/#acct",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «acct» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1027,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-acct/014-dashboard-tab-acct-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-acct/014-dashboard-tab-acct-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "015",
+   "suite": "t1_onboarding",
+   "route": "/app/#shop",
+   "who": "new-student@desktop",
+   "step": "dashboard tab «shop» opens without an error",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1004,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-shop/015-dashboard-tab-shop-opens-without-an-error-before.jpg",
+    "qa/evidence/t1_onboarding/app-shop/015-dashboard-tab-shop-opens-without-an-error-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "016",
+   "suite": "t1_onboarding",
+   "route": "/app/#profile",
+   "who": "new-student@desktop",
+   "step": "profile: certificate details are saved",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3072,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-profile/016-profile-certificate-details-are-saved-before.jpg",
+    "qa/evidence/t1_onboarding/app-profile/016-profile-certificate-details-are-saved-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "017",
+   "suite": "t1_onboarding",
+   "route": "/app/ (language)",
+   "who": "new-student@desktop",
+   "step": "language switch DE → EN → AR changes the dashboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2187,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-language/017-language-switch-de-en-ar-changes-the-dashboard-before.jpg",
+    "qa/evidence/t1_onboarding/app-language/017-language-switch-de-en-ar-changes-the-dashboard-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "018",
+   "suite": "t1_onboarding",
+   "route": "/app/ (logout)",
+   "who": "new-student@desktop",
+   "step": "logout returns to the public site and ends the session",
+   "status": "Passed",
+   "reason": "",
+   "ms": 361,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-logout/018-logout-returns-to-the-public-site-and-ends-the-session-before.jpg",
+    "qa/evidence/t1_onboarding/app-logout/018-logout-returns-to-the-public-site-and-ends-the-session-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "019",
+   "suite": "t1_onboarding",
+   "route": "/account/",
+   "who": "new-student@desktop",
+   "step": "wrong password is refused with a message",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1508,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account/019-wrong-password-is-refused-with-a-message-before.jpg",
+    "qa/evidence/t1_onboarding/account/019-wrong-password-is-refused-with-a-message-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "020",
+   "suite": "t1_onboarding",
+   "route": "/account/",
+   "who": "new-student@desktop",
+   "step": "login with the e-mail works",
+   "status": "Passed",
+   "reason": "",
+   "ms": 303,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account/020-login-with-the-e-mail-works-before.jpg",
+    "qa/evidence/t1_onboarding/account/020-login-with-the-e-mail-works-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "021",
+   "suite": "t1_onboarding",
+   "route": "/account/ (phone)",
+   "who": "new-student@desktop",
+   "step": "login with the mobile number works (second device)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1166,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-phone/021-login-with-the-mobile-number-works-second-device-before.jpg",
+    "qa/evidence/t1_onboarding/account-phone/021-login-with-the-mobile-number-works-second-device-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "022",
+   "suite": "t1_onboarding",
+   "route": "/app/ (phone)",
+   "who": "new-student@phone",
+   "step": "phone: navigation tabs are reachable and the layout has no horizontal scroll",
+   "status": "Passed",
+   "reason": "",
+   "ms": 88,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-phone/022-phone-navigation-tabs-are-reachable-and-the-layout-has-no-ho-before.jpg",
+    "qa/evidence/t1_onboarding/app-phone/022-phone-navigation-tabs-are-reachable-and-the-layout-has-no-ho-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "023",
+   "suite": "t1_onboarding",
+   "route": "/app/ (expired session)",
+   "who": "new-student@desktop",
+   "step": "session expiry: a removed session sends the student back to sign in, sign-in recovers",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3313,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-expired-session/023-session-expiry-a-removed-session-sends-the-student-back-to-s-before.jpg",
+    "qa/evidence/t1_onboarding/app-expired-session/023-session-expiry-a-removed-session-sends-the-student-back-to-s-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "024",
+   "suite": "t1_onboarding",
+   "route": "/account/ (forgot)",
+   "who": "new-student@desktop",
+   "step": "forgot password: same answer for known and unknown addresses, mail only for the real one",
+   "status": "Passed",
+   "reason": "",
+   "ms": 7227,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-forgot/024-forgot-password-same-answer-for-known-and-unknown-addresses--before.jpg",
+    "qa/evidence/t1_onboarding/account-forgot/024-forgot-password-same-answer-for-known-and-unknown-addresses--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "025",
+   "suite": "t1_onboarding",
+   "route": "/account/reset/",
+   "who": "forgot@desktop",
+   "step": "reset: mismatching passwords refused, new password works, other devices logged out",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3924,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-reset/025-reset-mismatching-passwords-refused-new-password-works-other-before.jpg",
+    "qa/evidence/t1_onboarding/account-reset/025-reset-mismatching-passwords-refused-new-password-works-other-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "026",
+   "suite": "t1_onboarding",
+   "route": "/app/#acct",
+   "who": "forgot@desktop",
+   "step": "log out on all devices ends every session",
+   "status": "Passed",
+   "reason": "",
+   "ms": 394,
+   "evidence": [
+    "qa/evidence/t1_onboarding/app-acct/026-log-out-on-all-devices-ends-every-session-before.jpg",
+    "qa/evidence/t1_onboarding/app-acct/026-log-out-on-all-devices-ends-every-session-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "027",
+   "suite": "t1_onboarding",
+   "route": "/account/ (google)",
+   "who": "google-student@tablet",
+   "step": "Google sign-in (mock): new user gives only the mobile number and reaches the dashboard",
+   "status": "Passed",
+   "reason": "",
+   "ms": 969,
+   "evidence": [
+    "qa/evidence/t1_onboarding/account-google/027-google-sign-in-mock-new-user-gives-only-the-mobile-number-an-before.jpg",
+    "qa/evidence/t1_onboarding/account-google/027-google-sign-in-mock-new-user-gives-only-the-mobile-number-an-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "028",
+   "suite": "t1_onboarding",
+   "route": "/test/",
+   "who": "-",
+   "step": "placement test page opens for a visitor",
+   "status": "Passed",
+   "reason": "",
+   "ms": 8,
+   "evidence": [],
+   "private": false
+  }
+ ]
+}

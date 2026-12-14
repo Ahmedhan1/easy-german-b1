@@ -1,0 +1,253 @@
+PASS guest: S07E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S07E05 episode file served
+PASS homework: reset (preview account)
+PASS homework s01e01: s01e01 session starts
+PASS homework s01e01: s01e01 reached the end
+PASS homework s01e02: s01e02 session starts
+PASS homework s01e02: s01e02 reached the end
+PASS homework s01e03: s01e03 session starts
+PASS homework s01e03: s01e03 reached the end
+PASS homework s01e04: s01e04 session starts
+PASS homework s01e04: s01e04 reached the end
+PASS homework s01e05: s01e05 session starts
+PASS homework s01e05: s01e05 reached the end
+PASS homework s02e01: s02e01 session starts
+PASS homework s02e01: s02e01 reached the end
+PASS homework s02e02: s02e02 session starts
+PASS homework s02e02: s02e02 reached the end
+PASS homework s02e03: s02e03 session starts
+PASS homework s02e03: s02e03 reached the end
+PASS homework s02e04: s02e04 session starts
+PASS homework s02e04: s02e04 reached the end
+PASS homework s02e05: s02e05 session starts
+PASS homework s02e05: s02e05 reached the end
+PASS homework s03e01: s03e01 session starts
+PASS homework s03e01: s03e01 reached the end
+PASS homework s03e02: s03e02 session starts
+PASS homework s03e02: s03e02 reached the end
+PASS homework s03e03: s03e03 session starts
+PASS homework s03e03: s03e03 reached the end
+PASS homework s03e04: s03e04 session starts
+PASS homework s03e04: s03e04 reached the end
+PASS homework s03e05: s03e05 session starts
+PASS homework s03e05: s03e05 reached the end
+PASS homework s04e01: s04e01 session starts
+PASS homework s04e01: s04e01 reached the end
+PASS homework s04e02: s04e02 session starts
+PASS homework s04e02: s04e02 reached the end
+PASS homework s04e03: s04e03 session starts
+PASS homework s04e03: s04e03 reached the end
+PASS homework s04e04: s04e04 session starts
+PASS homework s04e04: s04e04 reached the end
+PASS homework s04e05: s04e05 session starts
+PASS homework s04e05: s04e05 reached the end
+PASS homework s05e01: s05e01 session starts
+PASS homework s05e01: s05e01 reached the end
+PASS homework s05e02: s05e02 session starts
+PASS homework s05e02: s05e02 reached the end
+PASS homework s05e03: s05e03 session starts
+PASS homework s05e03: s05e03 reached the end
+PASS homework s05e04: s05e04 session starts
+PASS homework s05e04: s05e04 reached the end
+PASS homework s05e05: s05e05 session starts
+PASS homework s05e05: s05e05 reached the end
+PASS homework s06e01: s06e01 session starts
+PASS homework s06e01: s06e01 reached the end
+PASS homework s06e02: s06e02 session starts
+PASS homework s06e02: s06e02 reached the end
+PASS homework s06e03: s06e03 session starts
+PASS homework s06e03: s06e03 reached the end
+PASS homework s06e04: s06e04 session starts
+PASS homework s06e04: s06e04 reached the end
+PASS homework s06e05: s06e05 session starts
+PASS homework s06e05: s06e05 reached the end
+PASS homework s07e01: s07e01 session starts
+PASS homework s07e01: s07e01 reached the end
+PASS homework s07e02: s07e02 session starts
+PASS homework s07e02: s07e02 reached the end
+PASS homework s07e03: s07e03 session starts
+PASS homework s07e03: s07e03 reached the end
+PASS homework s07e04: s07e04 session starts
+PASS homework s07e04: s07e04 reached the end
+PASS homework: S07E05 unlocked after S07E04
+PASS homework: s07e05 session starts
+PASS homework: s07e05 reached the end
+PASS homework: life carries over (the wish cards)
+PASS homework: wish cards read, Frau Neumann and the plan done
+PASS homework: exactly one weekly plan
+PASS homework: first student none
+PASS homework: Becker +1, Jonas +1, Amira +1, Lina +2 (+1 chose Lina, +1 every day), Sofia +1 for the café
+PASS homework: the agreement and the weekly plan
+PASS homework: ending — season 7 done, journal says the door stays open
+PASS homework: values within 0–100, money ≥ 0
+PASS homework: beats for other routes are hidden
+PASS homework: Lina gets the keys (Neumann +1), Daniel +1
+PASS cafe: reset (preview account)
+PASS cafe s01e01: s01e01 session starts
+PASS cafe s01e01: s01e01 reached the end
+PASS cafe s01e02: s01e02 session starts
+PASS cafe s01e02: s01e02 reached the end
+PASS cafe s01e03: s01e03 session starts
+PASS cafe s01e03: s01e03 reached the end
+PASS cafe s01e04: s01e04 session starts
+PASS cafe s01e04: s01e04 reached the end
+PASS cafe s01e05: s01e05 session starts
+PASS cafe s01e05: s01e05 reached the end
+PASS cafe s02e01: s02e01 session starts
+PASS cafe s02e01: s02e01 reached the end
+PASS cafe s02e02: s02e02 session starts
+PASS cafe s02e02: s02e02 reached the end
+PASS cafe s02e03: s02e03 session starts
+PASS cafe s02e03: s02e03 reached the end
+PASS cafe s02e04: s02e04 session starts
+PASS cafe s02e04: s02e04 reached the end
+PASS cafe s02e05: s02e05 session starts
+PASS cafe s02e05: s02e05 reached the end
+PASS cafe s03e01: s03e01 session starts
+PASS cafe s03e01: s03e01 reached the end
+PASS cafe s03e02: s03e02 session starts
+PASS cafe s03e02: s03e02 reached the end
+PASS cafe s03e03: s03e03 session starts
+PASS cafe s03e03: s03e03 reached the end
+PASS cafe s03e04: s03e04 session starts
+PASS cafe s03e04: s03e04 reached the end
+PASS cafe s03e05: s03e05 session starts
+PASS cafe s03e05: s03e05 reached the end
+PASS cafe s04e01: s04e01 session starts
+PASS cafe s04e01: s04e01 reached the end
+PASS cafe s04e02: s04e02 session starts
+PASS cafe s04e02: s04e02 reached the end
+PASS cafe s04e03: s04e03 session starts
+PASS cafe s04e03: s04e03 reached the end
+PASS cafe s04e04: s04e04 session starts
+PASS cafe s04e04: s04e04 reached the end
+PASS cafe s04e05: s04e05 session starts
+PASS cafe s04e05: s04e05 reached the end
+PASS cafe s05e01: s05e01 session starts
+PASS cafe s05e01: s05e01 reached the end
+PASS cafe s05e02: s05e02 session starts
+PASS cafe s05e02: s05e02 reached the end
+PASS cafe s05e03: s05e03 session starts
+PASS cafe s05e03: s05e03 reached the end
+PASS cafe s05e04: s05e04 session starts
+PASS cafe s05e04: s05e04 reached the end
+PASS cafe s05e05: s05e05 session starts
+PASS cafe s05e05: s05e05 reached the end
+PASS cafe s06e01: s06e01 session starts
+PASS cafe s06e01: s06e01 reached the end
+PASS cafe s06e02: s06e02 session starts
+PASS cafe s06e02: s06e02 reached the end
+PASS cafe s06e03: s06e03 session starts
+PASS cafe s06e03: s06e03 reached the end
+PASS cafe s06e04: s06e04 session starts
+PASS cafe s06e04: s06e04 reached the end
+PASS cafe s06e05: s06e05 session starts
+PASS cafe s06e05: s06e05 reached the end
+PASS cafe s07e01: s07e01 session starts
+PASS cafe s07e01: s07e01 reached the end
+PASS cafe s07e02: s07e02 session starts
+PASS cafe s07e02: s07e02 reached the end
+PASS cafe s07e03: s07e03 session starts
+PASS cafe s07e03: s07e03 reached the end
+PASS cafe s07e04: s07e04 session starts
+PASS cafe s07e04: s07e04 reached the end
+PASS cafe: S07E05 unlocked after S07E04
+PASS cafe: s07e05 session starts
+PASS cafe: s07e05 reached the end
+PASS cafe: life carries over (the wish cards)
+PASS cafe: wish cards read, Frau Neumann and the plan done
+PASS cafe: exactly one weekly plan
+PASS cafe: first student none
+PASS cafe: Becker +1, Jonas +1, Amira +1, Lina +2 (+1 chose Lina, +1 every day), Sofia +1 for the café
+PASS cafe: the agreement and the weekly plan
+PASS cafe: ending — season 7 done, journal says the door stays open
+PASS cafe: values within 0–100, money ≥ 0
+PASS cafe: beats for other routes are hidden
+PASS cafe: thanked Frau Neumann (+2); 10 € of tea
+PASS all: reset (preview account)
+PASS all s01e01: s01e01 session starts
+PASS all s01e01: s01e01 reached the end
+PASS all s01e02: s01e02 session starts
+PASS all s01e02: s01e02 reached the end
+PASS all s01e03: s01e03 session starts
+PASS all s01e03: s01e03 reached the end
+PASS all s01e04: s01e04 session starts
+PASS all s01e04: s01e04 reached the end
+PASS all s01e05: s01e05 session starts
+PASS all s01e05: s01e05 reached the end
+PASS all s02e01: s02e01 session starts
+PASS all s02e01: s02e01 reached the end
+PASS all s02e02: s02e02 session starts
+PASS all s02e02: s02e02 reached the end
+PASS all s02e03: s02e03 session starts
+PASS all s02e03: s02e03 reached the end
+PASS all s02e04: s02e04 session starts
+PASS all s02e04: s02e04 reached the end
+PASS all s02e05: s02e05 session starts
+PASS all s02e05: s02e05 reached the end
+PASS all s03e01: s03e01 session starts
+PASS all s03e01: s03e01 reached the end
+PASS all s03e02: s03e02 session starts
+PASS all s03e02: s03e02 reached the end
+PASS all s03e03: s03e03 session starts
+PASS all s03e03: s03e03 reached the end
+PASS all s03e04: s03e04 session starts
+PASS all s03e04: s03e04 reached the end
+PASS all s03e05: s03e05 session starts
+PASS all s03e05: s03e05 reached the end
+PASS all s04e01: s04e01 session starts
+PASS all s04e01: s04e01 reached the end
+PASS all s04e02: s04e02 session starts
+PASS all s04e02: s04e02 reached the end
+PASS all s04e03: s04e03 session starts
+PASS all s04e03: s04e03 reached the end
+PASS all s04e04: s04e04 session starts
+PASS all s04e04: s04e04 reached the end
+PASS all s04e05: s04e05 session starts
+PASS all s04e05: s04e05 reached the end
+PASS all s05e01: s05e01 session starts
+PASS all s05e01: s05e01 reached the end
+PASS all s05e02: s05e02 session starts
+PASS all s05e02: s05e02 reached the end
+PASS all s05e03: s05e03 session starts
+PASS all s05e03: s05e03 reached the end
+PASS all s05e04: s05e04 session starts
+PASS all s05e04: s05e04 reached the end
+PASS all s05e05: s05e05 session starts
+PASS all s05e05: s05e05 reached the end
+PASS all s06e01: s06e01 session starts
+PASS all s06e01: s06e01 reached the end
+PASS all s06e02: s06e02 session starts
+PASS all s06e02: s06e02 reached the end
+PASS all s06e03: s06e03 session starts
+PASS all s06e03: s06e03 reached the end
+PASS all s06e04: s06e04 session starts
+PASS all s06e04: s06e04 reached the end
+PASS all s06e05: s06e05 session starts
+PASS all s06e05: s06e05 reached the end
+PASS all s07e01: s07e01 session starts
+PASS all s07e01: s07e01 reached the end
+PASS all s07e02: s07e02 session starts
+PASS all s07e02: s07e02 reached the end
+PASS all s07e03: s07e03 session starts
+PASS all s07e03: s07e03 reached the end
+PASS all s07e04: s07e04 session starts
+PASS all s07e04: s07e04 reached the end
+PASS all: S07E05 unlocked after S07E04
+PASS all: s07e05 session starts
+PASS all: s07e05 reached the end
+PASS all: life carries over (the wish cards)
+PASS all: wish cards read, Frau Neumann and the plan done
+PASS all: exactly one weekly plan
+PASS all: first student none
+PASS all: Becker +1, Jonas +1, Amira +1, Lina +2 (+1 chose Lina, +1 every day), Sofia +1 for the café
+PASS all: the agreement and the weekly plan
+PASS all: ending — season 7 done, journal says the door stays open
+PASS all: values within 0–100, money ≥ 0
+PASS all: beats for other routes are hidden
+PASS all: asked what «abgeben» means, she stays once a month (+1)
+PASS S07E05 is the last episode for now (no next)
+
+251 passed, 0 failed

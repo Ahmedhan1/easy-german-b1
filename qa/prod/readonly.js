@@ -1,7 +1,8 @@
 // Production check, READ-ONLY (BASE=https://dabeideutsch.com node qa/prod/readonly.js).
 // Only GET requests as an anonymous visitor: no form is sent, no account is created or signed in, nothing is written.
 // Every page in the sitemap (desktop + phone): HTTP 200, no script error, no failed request, no horizontal scroll,
-// links on the page answer (same site, HEAD/GET, each once), axe (WCAG 2.1 AA, serious/critical) on every page.
+// links on the page answer (same site, HEAD/GET, each once), axe (WCAG 2.1 AA, serious/critical) on every page,
+// one main landmark and no skipped heading level on every page.
 // Plus: security headers, private routes refuse a visitor (401/403/redirect), the paid arcade media and the admin API
 // answer nothing to a visitor, the books site asks for a key. Paced (one request at a time, small pauses).
 process.env.BASE = process.env.BASE || 'https://dabeideutsch.com';   // BASE=http://127.0.0.1:8788 runs the same checks on the local copy
@@ -22,6 +23,10 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
         const r = await P.page.goto(BASE + u, { waitUntil: 'load', timeout: 45000 }); await P.page.waitForTimeout(600);
         const over = await P.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         const out = []; if (!r || r.status() !== 200) out.push(`HTTP ${r && r.status()}`); if (over > 2) out.push(`horizontal scroll ${over}px`);
+        // page structure (QA-A11Y-03/04): one main landmark; headings never skip a level going down (h1 → h3)
+        const st = await P.page.evaluate(() => { const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter((h) => h.offsetParent !== null).map((h) => +h.tagName[1]);
+          let skip = ''; hs.reduce((a, b) => { if (!skip && b > a + 1) skip = `h${a}→h${b}`; return b; }, 1); return { main: document.querySelectorAll('main, [role=main]').length, skip }; });
+        if (st.main !== 1) out.push(`${st.main} main landmarks`); if (st.skip) out.push(`heading skips ${st.skip}`);
         if (AXE && dev === 'desktop') { await P.page.addScriptTag({ path: AXE }); const v = await P.page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }).then((r) => r.violations.filter((x) => ['serious', 'critical'].includes(x.impact)).map((x) => `${x.id}(${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`)));
           if (v.length) out.push('axe: ' + v.join(' ')); }
         if (dev === 'desktop') for (const h of await P.page.$$eval('a[href]', (as) => [...new Set(as.map((a) => a.href))])) if (h.startsWith(BASE) && !h.includes('#') && !linkSeen.has(h.split('?')[0])) linkSeen.set(h.split('?')[0], u);

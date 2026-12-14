@@ -1,0 +1,114 @@
+PASS guest: life API asks to sign in
+PASS guest: episode file closed
+PASS guest: pictures closed
+PASS admin login
+PASS preview account
+PASS call: reset (preview account)
+PASS call: no life yet, episode 1 open
+PASS call: no action without a session
+PASS call: session starts
+PASS call: reached the end
+PASS call: housing is now a room in the flat share
+PASS call: old key with tag 0 in the inventory, key ring gone
+PASS call: clue "tag_zero" + hook flag
+PASS call: met Jonas, Frau Neumann
+PASS call: checklist keys + room done, name plate + return key open
+PASS call: journal and learned phrases filled
+PASS call: game values within 0–100, money ≥ 0
+PASS call: deadline to return the old key (day 2, midday)
+PASS call: one time block used (afternoon → evening)
+PASS call: money untouched (420,00)
+PASS call: asking slowly twice counts once (+1), help +1, bye +1, phone +3
+PASS call: Frau Neumann +1 met, +2 call, +1 polite = 4
+PASS call: clue "locked_room" from Lina
+PASS call: Jonas promises to take his key out
+PASS locksmith: reset (preview account)
+PASS locksmith: no life yet, episode 1 open
+PASS locksmith: no action without a session
+PASS locksmith: session starts
+PASS locksmith: reached the end
+PASS locksmith: housing is now a room in the flat share
+PASS locksmith: old key with tag 0 in the inventory, key ring gone
+PASS locksmith: clue "tag_zero" + hook flag
+PASS locksmith: met Jonas, Frau Neumann
+PASS locksmith: checklist keys + room done, name plate + return key open
+PASS locksmith: journal and learned phrases filled
+PASS locksmith: game values within 0–100, money ≥ 0
+PASS locksmith: 420,00 − 89,00 + 44,50 = 375,50
+PASS locksmith: no time block used, stress +10
+PASS locksmith: Frau Neumann −2 (1 − 2 = −1)
+PASS locksmith: no deadline (Frau Neumann was not called)
+PASS yard+lina: reset (preview account)
+PASS yard+lina: no life yet, episode 1 open
+PASS yard+lina: no action without a session
+PASS yard+lina: session starts
+PASS yard+lina: reached the end
+PASS yard+lina: housing is now a room in the flat share
+PASS yard+lina: old key with tag 0 in the inventory, key ring gone
+PASS yard+lina: clue "tag_zero" + hook flag
+PASS yard+lina: met Jonas, Frau Neumann
+PASS yard+lina: checklist keys + room done, name plate + return key open
+PASS yard+lina: journal and learned phrases filled
+PASS yard+lina: game values within 0–100, money ≥ 0
+PASS yard+lina: Lina +2 (intro) +1 (stays) +2 (waits) = 5, lina_late
+PASS yard+lina: energy 55 − 10 stairs + 10 rest = 55, stress 35
+PASS yard alone: reset (preview account)
+PASS yard alone: no life yet, episode 1 open
+PASS yard alone: no action without a session
+PASS yard alone: session starts
+PASS yard alone: reached the end
+PASS yard alone: housing is now a room in the flat share
+PASS yard alone: old key with tag 0 in the inventory, key ring gone
+PASS yard alone: clue "tag_zero" + hook flag
+PASS yard alone: met Jonas, Frau Neumann
+PASS yard alone: checklist keys + room done, name plate + return key open
+PASS yard alone: journal and learned phrases filled
+PASS yard alone: game values within 0–100, money ≥ 0
+PASS yard alone: Lina left, not late, Lina +2 (intro) only
+PASS yard alone: Jonas +1 met +2 music
+PASS kiosk: reset (preview account)
+PASS kiosk: no life yet, episode 1 open
+PASS kiosk: no action without a session
+PASS kiosk: session starts
+PASS kiosk: reached the end
+PASS kiosk: housing is now a room in the flat share
+PASS kiosk: old key with tag 0 in the inventory, key ring gone
+PASS kiosk: clue "tag_zero" + hook flag
+PASS kiosk: met Jonas, Frau Neumann
+PASS kiosk: checklist keys + room done, name plate + return key open
+PASS kiosk: journal and learned phrases filled
+PASS kiosk: game values within 0–100, money ≥ 0
+PASS kiosk: price follows the seeded offer (2,90)
+PASS kiosk: Lina 0 after saying nothing
+PASS kiosk again: reset (preview account)
+PASS kiosk again: no life yet, episode 1 open
+PASS kiosk again: no action without a session
+PASS kiosk again: session starts
+PASS kiosk again: reached the end
+PASS kiosk: the seeded surprise is the same in a new life
+PASS same key twice: applied once
+PASS wrong kind of action at a shot: refused, nothing changes
+PASS 5 taps at once on the same beat: exactly one moves the story
+PASS explore: continue refused after 1 of 3
+PASS explore: same hotspot twice adds nothing
+PASS explore: unknown hotspot refused
+PASS save/resume: new sign-in, same beat, same life
+PASS cannot afford the locksmith: refused, money unchanged
+PASS …but another way is open (recovery)
+PASS unknown decision refused
+PASS prefs: level, translation and speed saved with the life
+PASS prefs: unknown level ignored
+PASS audit log has the accepted actions
+PASS switched off: a student sees nothing
+PASS switched off: a student cannot act
+PASS switched off: media closed to a student
+PASS a student cannot reset a life
+PASS switched on, entry package: listed but not playable
+PASS entry package: media closed
+PASS top package: playable
+PASS top package: media open
+PASS top package: the daily learning mission gates the session
+PASS …after the mission the session starts
+PASS top package: the first action creates the life
+PASS a student life is separate from the preview life
+113 passed, 0 failed

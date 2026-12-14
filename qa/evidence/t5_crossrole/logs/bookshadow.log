@@ -1,0 +1,29 @@
+PASS «Send to my trainer» is offered once there is a recording
+PASS connection lost: clear message, the recording is kept and «Send» stays available — Not sent. Check your connection and tap «Send» again.
+PASS retry: sent, the student is told where the answer comes — Sent ✓ Your trainer listens to it and answers in your messages on the platform.
+PASS the same recording cannot be sent twice (button off)
+PASS stored as one submission waiting for review — [{"id":1181,"audio_key":"hw/1797226608862-94939021.webm","status":"submitted","text":"Buch A1.2 (Band 2) · Kapitel 1 (Ich habe gute Laune!) · Video: Deutsch lernen A1 | \"nicht\" oder \"kein\" | Verneinung mit Beispielen üben | @hallodeutschschule","src":"shadow","active":0,"level":"A1","required":0}]
+PASS book, chapter and video are named for the trainer — Buch A1.2 (Band 2) · Kapitel 1 (Ich habe gute Laune!) · Video: Deutsch lernen A1 | "nicht" oder "kein" | Verneinung mit Beispielen üben | @hallodeutschschule
+PASS hidden per-level assignment (not in the homework list, never overdue)
+PASS homework list does not contain the book-shadowing entry
+PASS homework page lists «Your recordings from the books» with «Sent to the trainer»
+PASS in the trainer review queue with its title and context
+PASS the trainer can play it (audio, private) — {"s":200,"t":"audio/webm","n":8029}
+PASS queue page shows the recording with an audio player
+PASS trainer reviews it
+PASS the student sees grade and feedback — {"id":1181,"created":"2026-12-14T05:36:48.884Z","text":"Buch A1.2 (Band 2) · Kapitel 1 (Ich habe gute Laune!) · Video: Deutsch lernen A1 | \"nicht\" oder \"kein\" | Verneinung mit Beispielen üben | @hallodeutschschule","status":"reviewed","grade":85,"feedback":"Gute Betonung, achte auf das lange a.","reviewed":"2026-12-14T05:36:53.018Z"}
+PASS …and gets it as a message
+PASS handing in the same recording again: 409 — 409
+PASS another student cannot hand in this recording: 403 — 403
+PASS not signed in: refused (401) — 401
+PASS no subscription: «part of a subscription», nothing stored — Sending recordings to your trainer is part of a subscription.
+PASS preflight from the books: allowed with credentials — {"s":204,"o":"http://127.0.0.1:8797","c":"true"}
+PASS preflight from another site: refused — {"s":403,"o":null,"c":null}
+PASS other routes are not opened to the books — {"s":403,"o":null,"c":null}
+PASS a recording stops by itself at the longest length, the student is told, and it can be sent — Stopped after 2½ minutes, the longest a recording can be.
+PASS too big for the platform (413): «too long, record a shorter part» — This recording is too long to send. Record a shorter part (up to 2½ minutes).
+PASS books: Content-Security-Policy on the book pages — default-src 'self'; script-src 'self' 'unsafe-inline' http://127.0.0.1:8788 https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-s
+PASS books: no CSP violation on the library, a book with videos, the course book and the send flow
+PASS no JS errors
+
+27 passed, 0 failed

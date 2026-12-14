@@ -1,0 +1,83 @@
+PASS guest: S02E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S02E03 episode file served
+PASS call: reset (preview account)
+PASS call s01e01: s01e01 session starts
+PASS call s01e01: s01e01 reached the end
+PASS call s01e02: s01e02 session starts
+PASS call s01e02: s01e02 reached the end
+PASS call s01e03: s01e03 session starts
+PASS call s01e03: s01e03 reached the end
+PASS call s01e04: s01e04 session starts
+PASS call s01e04: s01e04 reached the end
+PASS call s01e05: s01e05 session starts
+PASS call s01e05: s01e05 reached the end
+PASS call s02e01: s02e01 session starts
+PASS call s02e01: s02e01 reached the end
+PASS call s02e02: s02e02 session starts
+PASS call s02e02: s02e02 reached the end
+PASS call: S02E03 unlocked after S02E02
+PASS call: s02e03 session starts
+PASS call: s02e03 reached the end
+PASS call: life carries over (3 a.m. receipt, shopping)
+PASS call: appointment booked, card in hand
+PASS call: hook — note «Raum 0 – Freitag, drei Uhr», sorted with Frau Neumann
+PASS call: values within 0–100, money ≥ 0
+PASS call: beats for other routes are hidden
+PASS call: clash solved, new slot shown, other outcomes hidden
+PASS call: journal has the new slot (Friday 14:00)
+PASS call: Lina helped and Friday planned together
+PASS skip: reset (preview account)
+PASS skip s01e01: s01e01 session starts
+PASS skip s01e01: s01e01 reached the end
+PASS skip s01e02: s01e02 session starts
+PASS skip s01e02: s01e02 reached the end
+PASS skip s01e03: s01e03 session starts
+PASS skip s01e03: s01e03 reached the end
+PASS skip s01e04: s01e04 session starts
+PASS skip s01e04: s01e04 reached the end
+PASS skip s01e05: s01e05 session starts
+PASS skip s01e05: s01e05 reached the end
+PASS skip s02e01: s02e01 session starts
+PASS skip s02e01: s02e01 reached the end
+PASS skip s02e02: s02e02 session starts
+PASS skip s02e02: s02e02 reached the end
+PASS skip: S02E03 unlocked after S02E02
+PASS skip: s02e03 session starts
+PASS skip: s02e03 reached the end
+PASS skip: life carries over (3 a.m. receipt, shopping)
+PASS skip: appointment booked, card in hand
+PASS skip: hook — note «Raum 0 – Freitag, drei Uhr», sorted with Frau Neumann
+PASS skip: values within 0–100, money ≥ 0
+PASS skip: beats for other routes are hidden
+PASS miss the course: clash solved, Amira's homework shown
+PASS noshow: reset (preview account)
+PASS noshow s01e01: s01e01 session starts
+PASS noshow s01e01: s01e01 reached the end
+PASS noshow s01e02: s01e02 session starts
+PASS noshow s01e02: s01e02 reached the end
+PASS noshow s01e03: s01e03 session starts
+PASS noshow s01e03: s01e03 reached the end
+PASS noshow s01e04: s01e04 session starts
+PASS noshow s01e04: s01e04 reached the end
+PASS noshow s01e05: s01e05 session starts
+PASS noshow s01e05: s01e05 reached the end
+PASS noshow s02e01: s02e01 session starts
+PASS noshow s02e01: s02e01 reached the end
+PASS noshow s02e02: s02e02 session starts
+PASS noshow s02e02: s02e02 reached the end
+PASS noshow: S02E03 unlocked after S02E02
+PASS noshow: s02e03 session starts
+PASS noshow: s02e03 reached the end
+PASS noshow: life carries over (3 a.m. receipt, shopping)
+PASS noshow: appointment booked, card in hand
+PASS noshow: hook — note «Raum 0 – Freitag, drei Uhr», sorted with Frau Neumann
+PASS noshow: values within 0–100, money ≥ 0
+PASS noshow: beats for other routes are hidden
+PASS no-show: clash left open, empty room shown
+PASS no-show: new-appointment deadline on day 36
+PASS no-show: Herr Becker: +1 for the call, −3 for the no-show
+PASS the next episode is S02E04
+
+81 passed, 0 failed

@@ -1,0 +1,202 @@
+PASS guest: S06E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S06E02 episode file served
+PASS schedule: reset (preview account)
+PASS schedule s01e01: s01e01 session starts
+PASS schedule s01e01: s01e01 reached the end
+PASS schedule s01e02: s01e02 session starts
+PASS schedule s01e02: s01e02 reached the end
+PASS schedule s01e03: s01e03 session starts
+PASS schedule s01e03: s01e03 reached the end
+PASS schedule s01e04: s01e04 session starts
+PASS schedule s01e04: s01e04 reached the end
+PASS schedule s01e05: s01e05 session starts
+PASS schedule s01e05: s01e05 reached the end
+PASS schedule s02e01: s02e01 session starts
+PASS schedule s02e01: s02e01 reached the end
+PASS schedule s02e02: s02e02 session starts
+PASS schedule s02e02: s02e02 reached the end
+PASS schedule s02e03: s02e03 session starts
+PASS schedule s02e03: s02e03 reached the end
+PASS schedule s02e04: s02e04 session starts
+PASS schedule s02e04: s02e04 reached the end
+PASS schedule s02e05: s02e05 session starts
+PASS schedule s02e05: s02e05 reached the end
+PASS schedule s03e01: s03e01 session starts
+PASS schedule s03e01: s03e01 reached the end
+PASS schedule s03e02: s03e02 session starts
+PASS schedule s03e02: s03e02 reached the end
+PASS schedule s03e03: s03e03 session starts
+PASS schedule s03e03: s03e03 reached the end
+PASS schedule s03e04: s03e04 session starts
+PASS schedule s03e04: s03e04 reached the end
+PASS schedule s03e05: s03e05 session starts
+PASS schedule s03e05: s03e05 reached the end
+PASS schedule s04e01: s04e01 session starts
+PASS schedule s04e01: s04e01 reached the end
+PASS schedule s04e02: s04e02 session starts
+PASS schedule s04e02: s04e02 reached the end
+PASS schedule s04e03: s04e03 session starts
+PASS schedule s04e03: s04e03 reached the end
+PASS schedule s04e04: s04e04 session starts
+PASS schedule s04e04: s04e04 reached the end
+PASS schedule s04e05: s04e05 session starts
+PASS schedule s04e05: s04e05 reached the end
+PASS schedule s05e01: s05e01 session starts
+PASS schedule s05e01: s05e01 reached the end
+PASS schedule s05e02: s05e02 session starts
+PASS schedule s05e02: s05e02 reached the end
+PASS schedule s05e03: s05e03 session starts
+PASS schedule s05e03: s05e03 reached the end
+PASS schedule s05e04: s05e04 session starts
+PASS schedule s05e04: s05e04 reached the end
+PASS schedule s05e05: s05e05 session starts
+PASS schedule s05e05: s05e05 reached the end
+PASS schedule s06e01: s06e01 session starts
+PASS schedule s06e01: s06e01 reached the end
+PASS schedule: S06E02 unlocked after S06E01
+PASS schedule: s06e02 session starts
+PASS schedule: s06e02 reached the end
+PASS schedule: life carries over (the letter)
+PASS schedule: prepare, strength, interview and question done
+PASS schedule: exactly one answer at the end
+PASS schedule: answer by Friday — journal
+PASS schedule: Sofia's reference; Lina +1, Amira +1
+PASS schedule: hook — Frau Hartmann knows Ingrid Roth
+PASS schedule: values within 0–100, money ≥ 0
+PASS schedule: beats for other routes are hidden
+PASS schedule: strength with an example (Becker +1, Sofia +1), told about the café
+PASS room: reset (preview account)
+PASS room s01e01: s01e01 session starts
+PASS room s01e01: s01e01 reached the end
+PASS room s01e02: s01e02 session starts
+PASS room s01e02: s01e02 reached the end
+PASS room s01e03: s01e03 session starts
+PASS room s01e03: s01e03 reached the end
+PASS room s01e04: s01e04 session starts
+PASS room s01e04: s01e04 reached the end
+PASS room s01e05: s01e05 session starts
+PASS room s01e05: s01e05 reached the end
+PASS room s02e01: s02e01 session starts
+PASS room s02e01: s02e01 reached the end
+PASS room s02e02: s02e02 session starts
+PASS room s02e02: s02e02 reached the end
+PASS room s02e03: s02e03 session starts
+PASS room s02e03: s02e03 reached the end
+PASS room s02e04: s02e04 session starts
+PASS room s02e04: s02e04 reached the end
+PASS room s02e05: s02e05 session starts
+PASS room s02e05: s02e05 reached the end
+PASS room s03e01: s03e01 session starts
+PASS room s03e01: s03e01 reached the end
+PASS room s03e02: s03e02 session starts
+PASS room s03e02: s03e02 reached the end
+PASS room s03e03: s03e03 session starts
+PASS room s03e03: s03e03 reached the end
+PASS room s03e04: s03e04 session starts
+PASS room s03e04: s03e04 reached the end
+PASS room s03e05: s03e05 session starts
+PASS room s03e05: s03e05 reached the end
+PASS room s04e01: s04e01 session starts
+PASS room s04e01: s04e01 reached the end
+PASS room s04e02: s04e02 session starts
+PASS room s04e02: s04e02 reached the end
+PASS room s04e03: s04e03 session starts
+PASS room s04e03: s04e03 reached the end
+PASS room s04e04: s04e04 session starts
+PASS room s04e04: s04e04 reached the end
+PASS room s04e05: s04e05 session starts
+PASS room s04e05: s04e05 reached the end
+PASS room s05e01: s05e01 session starts
+PASS room s05e01: s05e01 reached the end
+PASS room s05e02: s05e02 session starts
+PASS room s05e02: s05e02 reached the end
+PASS room s05e03: s05e03 session starts
+PASS room s05e03: s05e03 reached the end
+PASS room s05e04: s05e04 session starts
+PASS room s05e04: s05e04 reached the end
+PASS room s05e05: s05e05 session starts
+PASS room s05e05: s05e05 reached the end
+PASS room s06e01: s06e01 session starts
+PASS room s06e01: s06e01 reached the end
+PASS room: S06E02 unlocked after S06E01
+PASS room: s06e02 session starts
+PASS room: s06e02 reached the end
+PASS room: life carries over (the letter)
+PASS room: prepare, strength, interview and question done
+PASS room: exactly one answer at the end
+PASS room: answer by Friday — journal
+PASS room: Sofia's reference; Lina +1, Amira +1
+PASS room: hook — Frau Hartmann knows Ingrid Roth
+PASS room: values within 0–100, money ≥ 0
+PASS room: beats for other routes are hidden
+PASS room: Sofia names the strength (+2), Ingrid Roth may talk
+PASS none: reset (preview account)
+PASS none s01e01: s01e01 session starts
+PASS none s01e01: s01e01 reached the end
+PASS none s01e02: s01e02 session starts
+PASS none s01e02: s01e02 reached the end
+PASS none s01e03: s01e03 session starts
+PASS none s01e03: s01e03 reached the end
+PASS none s01e04: s01e04 session starts
+PASS none s01e04: s01e04 reached the end
+PASS none s01e05: s01e05 session starts
+PASS none s01e05: s01e05 reached the end
+PASS none s02e01: s02e01 session starts
+PASS none s02e01: s02e01 reached the end
+PASS none s02e02: s02e02 session starts
+PASS none s02e02: s02e02 reached the end
+PASS none s02e03: s02e03 session starts
+PASS none s02e03: s02e03 reached the end
+PASS none s02e04: s02e04 session starts
+PASS none s02e04: s02e04 reached the end
+PASS none s02e05: s02e05 session starts
+PASS none s02e05: s02e05 reached the end
+PASS none s03e01: s03e01 session starts
+PASS none s03e01: s03e01 reached the end
+PASS none s03e02: s03e02 session starts
+PASS none s03e02: s03e02 reached the end
+PASS none s03e03: s03e03 session starts
+PASS none s03e03: s03e03 reached the end
+PASS none s03e04: s03e04 session starts
+PASS none s03e04: s03e04 reached the end
+PASS none s03e05: s03e05 session starts
+PASS none s03e05: s03e05 reached the end
+PASS none s04e01: s04e01 session starts
+PASS none s04e01: s04e01 reached the end
+PASS none s04e02: s04e02 session starts
+PASS none s04e02: s04e02 reached the end
+PASS none s04e03: s04e03 session starts
+PASS none s04e03: s04e03 reached the end
+PASS none s04e04: s04e04 session starts
+PASS none s04e04: s04e04 reached the end
+PASS none s04e05: s04e05 session starts
+PASS none s04e05: s04e05 reached the end
+PASS none s05e01: s05e01 session starts
+PASS none s05e01: s05e01 reached the end
+PASS none s05e02: s05e02 session starts
+PASS none s05e02: s05e02 reached the end
+PASS none s05e03: s05e03 session starts
+PASS none s05e03: s05e03 reached the end
+PASS none s05e04: s05e04 session starts
+PASS none s05e04: s05e04 reached the end
+PASS none s05e05: s05e05 session starts
+PASS none s05e05: s05e05 reached the end
+PASS none s06e01: s06e01 session starts
+PASS none s06e01: s06e01 reached the end
+PASS none: S06E02 unlocked after S06E01
+PASS none: s06e02 session starts
+PASS none: s06e02 reached the end
+PASS none: life carries over (the letter)
+PASS none: prepare, strength, interview and question done
+PASS none: exactly one answer at the end
+PASS none: answer by Friday — journal
+PASS none: Sofia's reference; Lina +1, Amira +1
+PASS none: hook — Frau Hartmann knows Ingrid Roth
+PASS none: values within 0–100, money ≥ 0
+PASS none: beats for other routes are hidden
+PASS none: a list of words (Becker +0), little experience, the late question
+PASS the next episode is S06E03
+
+200 passed, 0 failed

@@ -1,0 +1,145 @@
+PASS guest: S04E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S04E03 episode file served
+PASS full: reset (preview account)
+PASS full s01e01: s01e01 session starts
+PASS full s01e01: s01e01 reached the end
+PASS full s01e02: s01e02 session starts
+PASS full s01e02: s01e02 reached the end
+PASS full s01e03: s01e03 session starts
+PASS full s01e03: s01e03 reached the end
+PASS full s01e04: s01e04 session starts
+PASS full s01e04: s01e04 reached the end
+PASS full s01e05: s01e05 session starts
+PASS full s01e05: s01e05 reached the end
+PASS full s02e01: s02e01 session starts
+PASS full s02e01: s02e01 reached the end
+PASS full s02e02: s02e02 session starts
+PASS full s02e02: s02e02 reached the end
+PASS full s02e03: s02e03 session starts
+PASS full s02e03: s02e03 reached the end
+PASS full s02e04: s02e04 session starts
+PASS full s02e04: s02e04 reached the end
+PASS full s02e05: s02e05 session starts
+PASS full s02e05: s02e05 reached the end
+PASS full s03e01: s03e01 session starts
+PASS full s03e01: s03e01 reached the end
+PASS full s03e02: s03e02 session starts
+PASS full s03e02: s03e02 reached the end
+PASS full s03e03: s03e03 session starts
+PASS full s03e03: s03e03 reached the end
+PASS full s03e04: s03e04 session starts
+PASS full s03e04: s03e04 reached the end
+PASS full s03e05: s03e05 session starts
+PASS full s03e05: s03e05 reached the end
+PASS full s04e01: s04e01 session starts
+PASS full s04e01: s04e01 reached the end
+PASS full s04e02: s04e02 session starts
+PASS full s04e02: s04e02 reached the end
+PASS full: S04E03 unlocked after S04E02
+PASS full: s04e03 session starts
+PASS full: s04e03 reached the end
+PASS full: life carries over (archive note)
+PASS full: answered, shift checked, reply given, invitation kept
+PASS full: exactly one answer
+PASS full: hook — the older man knows the round tag
+PASS full: Amira comes or leaves, never both
+PASS full: values within 0–100, money ≥ 0
+PASS full: beats for other routes are hidden
+PASS full: Neumann +3, no swap — late, journal, Amira comes
+PASS late: reset (preview account)
+PASS late s01e01: s01e01 session starts
+PASS late s01e01: s01e01 reached the end
+PASS late s01e02: s01e02 session starts
+PASS late s01e02: s01e02 reached the end
+PASS late s01e03: s01e03 session starts
+PASS late s01e03: s01e03 reached the end
+PASS late s01e04: s01e04 session starts
+PASS late s01e04: s01e04 reached the end
+PASS late s01e05: s01e05 session starts
+PASS late s01e05: s01e05 reached the end
+PASS late s02e01: s02e01 session starts
+PASS late s02e01: s02e01 reached the end
+PASS late s02e02: s02e02 session starts
+PASS late s02e02: s02e02 reached the end
+PASS late s02e03: s02e03 session starts
+PASS late s02e03: s02e03 reached the end
+PASS late s02e04: s02e04 session starts
+PASS late s02e04: s02e04 reached the end
+PASS late s02e05: s02e05 session starts
+PASS late s02e05: s02e05 reached the end
+PASS late s03e01: s03e01 session starts
+PASS late s03e01: s03e01 reached the end
+PASS late s03e02: s03e02 session starts
+PASS late s03e02: s03e02 reached the end
+PASS late s03e03: s03e03 session starts
+PASS late s03e03: s03e03 reached the end
+PASS late s03e04: s03e04 session starts
+PASS late s03e04: s03e04 reached the end
+PASS late s03e05: s03e05 session starts
+PASS late s03e05: s03e05 reached the end
+PASS late s04e01: s04e01 session starts
+PASS late s04e01: s04e01 reached the end
+PASS late s04e02: s04e02 session starts
+PASS late s04e02: s04e02 reached the end
+PASS late: S04E03 unlocked after S04E02
+PASS late: s04e03 session starts
+PASS late: s04e03 reached the end
+PASS late: life carries over (archive note)
+PASS late: answered, shift checked, reply given, invitation kept
+PASS late: exactly one answer
+PASS late: hook — the older man knows the round tag
+PASS late: Amira comes or leaves, never both
+PASS late: values within 0–100, money ≥ 0
+PASS late: beats for other routes are hidden
+PASS late: comes after the shift, never swapped; Amira pushed and leaves
+PASS decline: reset (preview account)
+PASS decline s01e01: s01e01 session starts
+PASS decline s01e01: s01e01 reached the end
+PASS decline s01e02: s01e02 session starts
+PASS decline s01e02: s01e02 reached the end
+PASS decline s01e03: s01e03 session starts
+PASS decline s01e03: s01e03 reached the end
+PASS decline s01e04: s01e04 session starts
+PASS decline s01e04: s01e04 reached the end
+PASS decline s01e05: s01e05 session starts
+PASS decline s01e05: s01e05 reached the end
+PASS decline s02e01: s02e01 session starts
+PASS decline s02e01: s02e01 reached the end
+PASS decline s02e02: s02e02 session starts
+PASS decline s02e02: s02e02 reached the end
+PASS decline s02e03: s02e03 session starts
+PASS decline s02e03: s02e03 reached the end
+PASS decline s02e04: s02e04 session starts
+PASS decline s02e04: s02e04 reached the end
+PASS decline s02e05: s02e05 session starts
+PASS decline s02e05: s02e05 reached the end
+PASS decline s03e01: s03e01 session starts
+PASS decline s03e01: s03e01 reached the end
+PASS decline s03e02: s03e02 session starts
+PASS decline s03e02: s03e02 reached the end
+PASS decline s03e03: s03e03 session starts
+PASS decline s03e03: s03e03 reached the end
+PASS decline s03e04: s03e04 session starts
+PASS decline s03e04: s03e04 reached the end
+PASS decline s03e05: s03e05 session starts
+PASS decline s03e05: s03e05 reached the end
+PASS decline s04e01: s04e01 session starts
+PASS decline s04e01: s04e01 reached the end
+PASS decline s04e02: s04e02 session starts
+PASS decline s04e02: s04e02 reached the end
+PASS decline: S04E03 unlocked after S04E02
+PASS decline: s04e03 session starts
+PASS decline: s04e03 reached the end
+PASS decline: life carries over (archive note)
+PASS decline: answered, shift checked, reply given, invitation kept
+PASS decline: exactly one answer
+PASS decline: hook — the older man knows the round tag
+PASS decline: Amira comes or leaves, never both
+PASS decline: values within 0–100, money ≥ 0
+PASS decline: beats for other routes are hidden
+PASS decline: energy +5 at the reply, never late or swapped, Lina tells of the tag
+PASS the next episode is S04E04
+
+143 passed, 0 failed

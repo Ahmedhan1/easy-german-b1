@@ -1,0 +1,220 @@
+PASS guest: S06E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S06E05 episode file served
+PASS learning: reset (preview account)
+PASS learning s01e01: s01e01 session starts
+PASS learning s01e01: s01e01 reached the end
+PASS learning s01e02: s01e02 session starts
+PASS learning s01e02: s01e02 reached the end
+PASS learning s01e03: s01e03 session starts
+PASS learning s01e03: s01e03 reached the end
+PASS learning s01e04: s01e04 session starts
+PASS learning s01e04: s01e04 reached the end
+PASS learning s01e05: s01e05 session starts
+PASS learning s01e05: s01e05 reached the end
+PASS learning s02e01: s02e01 session starts
+PASS learning s02e01: s02e01 reached the end
+PASS learning s02e02: s02e02 session starts
+PASS learning s02e02: s02e02 reached the end
+PASS learning s02e03: s02e03 session starts
+PASS learning s02e03: s02e03 reached the end
+PASS learning s02e04: s02e04 session starts
+PASS learning s02e04: s02e04 reached the end
+PASS learning s02e05: s02e05 session starts
+PASS learning s02e05: s02e05 reached the end
+PASS learning s03e01: s03e01 session starts
+PASS learning s03e01: s03e01 reached the end
+PASS learning s03e02: s03e02 session starts
+PASS learning s03e02: s03e02 reached the end
+PASS learning s03e03: s03e03 session starts
+PASS learning s03e03: s03e03 reached the end
+PASS learning s03e04: s03e04 session starts
+PASS learning s03e04: s03e04 reached the end
+PASS learning s03e05: s03e05 session starts
+PASS learning s03e05: s03e05 reached the end
+PASS learning s04e01: s04e01 session starts
+PASS learning s04e01: s04e01 reached the end
+PASS learning s04e02: s04e02 session starts
+PASS learning s04e02: s04e02 reached the end
+PASS learning s04e03: s04e03 session starts
+PASS learning s04e03: s04e03 reached the end
+PASS learning s04e04: s04e04 session starts
+PASS learning s04e04: s04e04 reached the end
+PASS learning s04e05: s04e05 session starts
+PASS learning s04e05: s04e05 reached the end
+PASS learning s05e01: s05e01 session starts
+PASS learning s05e01: s05e01 reached the end
+PASS learning s05e02: s05e02 session starts
+PASS learning s05e02: s05e02 reached the end
+PASS learning s05e03: s05e03 session starts
+PASS learning s05e03: s05e03 reached the end
+PASS learning s05e04: s05e04 session starts
+PASS learning s05e04: s05e04 reached the end
+PASS learning s05e05: s05e05 session starts
+PASS learning s05e05: s05e05 reached the end
+PASS learning s06e01: s06e01 session starts
+PASS learning s06e01: s06e01 reached the end
+PASS learning s06e02: s06e02 session starts
+PASS learning s06e02: s06e02 reached the end
+PASS learning s06e03: s06e03 session starts
+PASS learning s06e03: s06e03 reached the end
+PASS learning s06e04: s06e04 session starts
+PASS learning s06e04: s06e04 reached the end
+PASS learning: S06E05 unlocked after S06E04
+PASS learning: s06e05 session starts
+PASS learning: s06e05 reached the end
+PASS learning: life carries over (the timeline)
+PASS learning: material, sentence, core and presentation done
+PASS learning: exactly one core
+PASS learning: who pays for damage — answered
+PASS learning: Sofia +1, Amira +1
+PASS learning: hook — start from zero; season 6 done
+PASS learning: values within 0–100, money ≥ 0
+PASS learning: beats for other routes are hidden
+PASS learning: clear sentence (Lina +1), Frau Neumann +2, Jonas +1
+PASS meeting: reset (preview account)
+PASS meeting s01e01: s01e01 session starts
+PASS meeting s01e01: s01e01 reached the end
+PASS meeting s01e02: s01e02 session starts
+PASS meeting s01e02: s01e02 reached the end
+PASS meeting s01e03: s01e03 session starts
+PASS meeting s01e03: s01e03 reached the end
+PASS meeting s01e04: s01e04 session starts
+PASS meeting s01e04: s01e04 reached the end
+PASS meeting s01e05: s01e05 session starts
+PASS meeting s01e05: s01e05 reached the end
+PASS meeting s02e01: s02e01 session starts
+PASS meeting s02e01: s02e01 reached the end
+PASS meeting s02e02: s02e02 session starts
+PASS meeting s02e02: s02e02 reached the end
+PASS meeting s02e03: s02e03 session starts
+PASS meeting s02e03: s02e03 reached the end
+PASS meeting s02e04: s02e04 session starts
+PASS meeting s02e04: s02e04 reached the end
+PASS meeting s02e05: s02e05 session starts
+PASS meeting s02e05: s02e05 reached the end
+PASS meeting s03e01: s03e01 session starts
+PASS meeting s03e01: s03e01 reached the end
+PASS meeting s03e02: s03e02 session starts
+PASS meeting s03e02: s03e02 reached the end
+PASS meeting s03e03: s03e03 session starts
+PASS meeting s03e03: s03e03 reached the end
+PASS meeting s03e04: s03e04 session starts
+PASS meeting s03e04: s03e04 reached the end
+PASS meeting s03e05: s03e05 session starts
+PASS meeting s03e05: s03e05 reached the end
+PASS meeting s04e01: s04e01 session starts
+PASS meeting s04e01: s04e01 reached the end
+PASS meeting s04e02: s04e02 session starts
+PASS meeting s04e02: s04e02 reached the end
+PASS meeting s04e03: s04e03 session starts
+PASS meeting s04e03: s04e03 reached the end
+PASS meeting s04e04: s04e04 session starts
+PASS meeting s04e04: s04e04 reached the end
+PASS meeting s04e05: s04e05 session starts
+PASS meeting s04e05: s04e05 reached the end
+PASS meeting s05e01: s05e01 session starts
+PASS meeting s05e01: s05e01 reached the end
+PASS meeting s05e02: s05e02 session starts
+PASS meeting s05e02: s05e02 reached the end
+PASS meeting s05e03: s05e03 session starts
+PASS meeting s05e03: s05e03 reached the end
+PASS meeting s05e04: s05e04 session starts
+PASS meeting s05e04: s05e04 reached the end
+PASS meeting s05e05: s05e05 session starts
+PASS meeting s05e05: s05e05 reached the end
+PASS meeting s06e01: s06e01 session starts
+PASS meeting s06e01: s06e01 reached the end
+PASS meeting s06e02: s06e02 session starts
+PASS meeting s06e02: s06e02 reached the end
+PASS meeting s06e03: s06e03 session starts
+PASS meeting s06e03: s06e03 reached the end
+PASS meeting s06e04: s06e04 session starts
+PASS meeting s06e04: s06e04 reached the end
+PASS meeting: S06E05 unlocked after S06E04
+PASS meeting: s06e05 session starts
+PASS meeting: s06e05 reached the end
+PASS meeting: life carries over (the timeline)
+PASS meeting: material, sentence, core and presentation done
+PASS meeting: exactly one core
+PASS meeting: who pays for damage — answered
+PASS meeting: Sofia +1, Amira +1
+PASS meeting: hook — start from zero; season 6 done
+PASS meeting: values within 0–100, money ≥ 0
+PASS meeting: beats for other routes are hidden
+PASS meeting: two sentences (Lina +1), Jonas +2, Frau Neumann +1
+PASS mixed: reset (preview account)
+PASS mixed s01e01: s01e01 session starts
+PASS mixed s01e01: s01e01 reached the end
+PASS mixed s01e02: s01e02 session starts
+PASS mixed s01e02: s01e02 reached the end
+PASS mixed s01e03: s01e03 session starts
+PASS mixed s01e03: s01e03 reached the end
+PASS mixed s01e04: s01e04 session starts
+PASS mixed s01e04: s01e04 reached the end
+PASS mixed s01e05: s01e05 session starts
+PASS mixed s01e05: s01e05 reached the end
+PASS mixed s02e01: s02e01 session starts
+PASS mixed s02e01: s02e01 reached the end
+PASS mixed s02e02: s02e02 session starts
+PASS mixed s02e02: s02e02 reached the end
+PASS mixed s02e03: s02e03 session starts
+PASS mixed s02e03: s02e03 reached the end
+PASS mixed s02e04: s02e04 session starts
+PASS mixed s02e04: s02e04 reached the end
+PASS mixed s02e05: s02e05 session starts
+PASS mixed s02e05: s02e05 reached the end
+PASS mixed s03e01: s03e01 session starts
+PASS mixed s03e01: s03e01 reached the end
+PASS mixed s03e02: s03e02 session starts
+PASS mixed s03e02: s03e02 reached the end
+PASS mixed s03e03: s03e03 session starts
+PASS mixed s03e03: s03e03 reached the end
+PASS mixed s03e04: s03e04 session starts
+PASS mixed s03e04: s03e04 reached the end
+PASS mixed s03e05: s03e05 session starts
+PASS mixed s03e05: s03e05 reached the end
+PASS mixed s04e01: s04e01 session starts
+PASS mixed s04e01: s04e01 reached the end
+PASS mixed s04e02: s04e02 session starts
+PASS mixed s04e02: s04e02 reached the end
+PASS mixed s04e03: s04e03 session starts
+PASS mixed s04e03: s04e03 reached the end
+PASS mixed s04e04: s04e04 session starts
+PASS mixed s04e04: s04e04 reached the end
+PASS mixed s04e05: s04e05 session starts
+PASS mixed s04e05: s04e05 reached the end
+PASS mixed s05e01: s05e01 session starts
+PASS mixed s05e01: s05e01 reached the end
+PASS mixed s05e02: s05e02 session starts
+PASS mixed s05e02: s05e02 reached the end
+PASS mixed s05e03: s05e03 session starts
+PASS mixed s05e03: s05e03 reached the end
+PASS mixed s05e04: s05e04 session starts
+PASS mixed s05e04: s05e04 reached the end
+PASS mixed s05e05: s05e05 session starts
+PASS mixed s05e05: s05e05 reached the end
+PASS mixed s06e01: s06e01 session starts
+PASS mixed s06e01: s06e01 reached the end
+PASS mixed s06e02: s06e02 session starts
+PASS mixed s06e02: s06e02 reached the end
+PASS mixed s06e03: s06e03 session starts
+PASS mixed s06e03: s06e03 reached the end
+PASS mixed s06e04: s06e04 session starts
+PASS mixed s06e04: s06e04 reached the end
+PASS mixed: S06E05 unlocked after S06E04
+PASS mixed: s06e05 session starts
+PASS mixed: s06e05 reached the end
+PASS mixed: life carries over (the timeline)
+PASS mixed: material, sentence, core and presentation done
+PASS mixed: exactly one core
+PASS mixed: who pays for damage — answered
+PASS mixed: Sofia +1, Amira +1
+PASS mixed: hook — start from zero; season 6 done
+PASS mixed: values within 0–100, money ≥ 0
+PASS mixed: beats for other routes are hidden
+PASS mixed: the old sentence (Lina +0), Frau Neumann +1, Jonas +1
+PASS the next episode is S07E01
+
+218 passed, 0 failed

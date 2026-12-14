@@ -4,7 +4,8 @@
 # 1. syntax of every script of the site and the books Worker
 # 2. versioned asset URLs are up to date (site pages and book reader)
 # 3. unit tests without a server: AI key handling, asset stamps, the public mirror never gets paid content or the exam
-#    key, recorded-audio references, book cleanup, book Worker unit tests, type check of the site Worker
+#    key, recorded-audio references, book cleanup, book Worker unit tests, type check of the site Worker,
+#    query plans of the Worker SQL (no full reads of growing tables on request paths)
 # The full regression (tier 2, 12_ops/check/full_check.sh) and the long media jobs (tier 3) run separately.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
@@ -26,7 +27,7 @@ unit() { (cd "$PLAT" && node --no-warnings "tests/$1" > "/tmp/fast_$1.log" 2>&1)
 step "script syntax (site, tests, books)" syntax
 step "python syntax (tools)" py_syntax
 step "book reader asset versions" stamps
-for t in assetstamp.mjs aikeys_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs; do step "unit: ${t%.*}" unit "$t"; done
+for t in assetstamp.mjs aikeys_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs query_plans.mjs; do step "unit: ${t%.*}" unit "$t"; done
 
 SUM="# Fast check: $([ $FAIL -eq 0 ] && echo passed || echo "$FAIL failed") in $(( $(date +%s) - T0 ))s"$'\n\n'"| Check | Result | Time |"$'\n'"|---|---|---|"$'\n'"$ROWS"
 echo; echo "$SUM"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$SUM" >> "$GITHUB_STEP_SUMMARY"

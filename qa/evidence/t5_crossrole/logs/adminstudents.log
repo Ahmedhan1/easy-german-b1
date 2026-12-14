@@ -1,0 +1,18 @@
+PASS looks like a test account (example.com)
+PASS mark as test account
+PASS archive
+PASS archived student cannot use the session any more
+PASS hidden from the list, shown in the archive
+PASS restore brings the account back
+PASS delete needs the exact phone/email
+PASS test account deleted with its data — {"s":200,"ok":true,"deleted":{"enrollments":0,"submissions":0,"messages":0,"points":0,"learn_progress":0,"bookings":0,"downloads":0,"exams":0,"shop_orders":0,"leads":0}}
+PASS delete refused when a payment is confirmed (archive instead) — مينفعش يتحذف نهائي: عليه 1 دفع متأكد. السجلات دي لازم تفضل. استخدم «أرشفة» بدل الحذف.
+PASS audit log: mark, archive, restore, delete (masked contact) — delete,restore,archive,mark_test,perms
+PASS Excel export: valid .xlsx with activity columns and the students — 6 801 True True
+PASS export written to the audit log
+PASS team member created with the payments role
+PASS payments role: orders yes; export, archive, audit log, settings no — [200,403,403,403,403]
+PASS team member is not offered as a trainer
+PASS no JS errors
+
+16 passed, 0 failed

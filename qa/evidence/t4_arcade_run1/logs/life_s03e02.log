@@ -1,0 +1,106 @@
+PASS guest: S03E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S03E02 episode file served
+PASS pad: reset (preview account)
+PASS pad s01e01: s01e01 session starts
+PASS pad s01e01: s01e01 reached the end
+PASS pad s01e02: s01e02 session starts
+PASS pad s01e02: s01e02 reached the end
+PASS pad s01e03: s01e03 session starts
+PASS pad s01e03: s01e03 reached the end
+PASS pad s01e04: s01e04 session starts
+PASS pad s01e04: s01e04 reached the end
+PASS pad s01e05: s01e05 session starts
+PASS pad s01e05: s01e05 reached the end
+PASS pad s02e01: s02e01 session starts
+PASS pad s02e01: s02e01 reached the end
+PASS pad s02e02: s02e02 session starts
+PASS pad s02e02: s02e02 reached the end
+PASS pad s02e03: s02e03 session starts
+PASS pad s02e03: s02e03 reached the end
+PASS pad s02e04: s02e04 session starts
+PASS pad s02e04: s02e04 reached the end
+PASS pad s02e05: s02e05 session starts
+PASS pad s02e05: s02e05 reached the end
+PASS pad s03e01: s03e01 session starts
+PASS pad s03e01: s03e01 reached the end
+PASS pad: S03E02 unlocked after S03E01
+PASS pad: s03e02 session starts
+PASS pad: s03e02 reached the end
+PASS pad: life carries over (apron, Saturday trial)
+PASS pad: instructions, first order and rush done
+PASS pad: hired, trial paid later, tips +6 Taler, name badge
+PASS pad: hook — old Room 0 rota, Thursday volunteer missing
+PASS pad: values within 0–100, money ≥ 0
+PASS pad: beats for other routes are hidden
+PASS pad: asked to repeat, notes and order pad, order right, rush written down
+PASS ask: reset (preview account)
+PASS ask s01e01: s01e01 session starts
+PASS ask s01e01: s01e01 reached the end
+PASS ask s01e02: s01e02 session starts
+PASS ask s01e02: s01e02 reached the end
+PASS ask s01e03: s01e03 session starts
+PASS ask s01e03: s01e03 reached the end
+PASS ask s01e04: s01e04 session starts
+PASS ask s01e04: s01e04 reached the end
+PASS ask s01e05: s01e05 session starts
+PASS ask s01e05: s01e05 reached the end
+PASS ask s02e01: s02e01 session starts
+PASS ask s02e01: s02e01 reached the end
+PASS ask s02e02: s02e02 session starts
+PASS ask s02e02: s02e02 reached the end
+PASS ask s02e03: s02e03 session starts
+PASS ask s02e03: s02e03 reached the end
+PASS ask s02e04: s02e04 session starts
+PASS ask s02e04: s02e04 reached the end
+PASS ask s02e05: s02e05 session starts
+PASS ask s02e05: s02e05 reached the end
+PASS ask s03e01: s03e01 session starts
+PASS ask s03e01: s03e01 reached the end
+PASS ask: S03E02 unlocked after S03E01
+PASS ask: s03e02 session starts
+PASS ask: s03e02 reached the end
+PASS ask: life carries over (apron, Saturday trial)
+PASS ask: instructions, first order and rush done
+PASS ask: hired, trial paid later, tips +6 Taler, name badge
+PASS ask: hook — old Room 0 rota, Thursday volunteer missing
+PASS ask: values within 0–100, money ≥ 0
+PASS ask: beats for other routes are hidden
+PASS ask: «alles klar» without asking, Amira's order mixed up, Sofia helps in the rush (+1)
+PASS memory: reset (preview account)
+PASS memory s01e01: s01e01 session starts
+PASS memory s01e01: s01e01 reached the end
+PASS memory s01e02: s01e02 session starts
+PASS memory s01e02: s01e02 reached the end
+PASS memory s01e03: s01e03 session starts
+PASS memory s01e03: s01e03 reached the end
+PASS memory s01e04: s01e04 session starts
+PASS memory s01e04: s01e04 reached the end
+PASS memory s01e05: s01e05 session starts
+PASS memory s01e05: s01e05 reached the end
+PASS memory s02e01: s02e01 session starts
+PASS memory s02e01: s02e01 reached the end
+PASS memory s02e02: s02e02 session starts
+PASS memory s02e02: s02e02 reached the end
+PASS memory s02e03: s02e03 session starts
+PASS memory s02e03: s02e03 reached the end
+PASS memory s02e04: s02e04 session starts
+PASS memory s02e04: s02e04 reached the end
+PASS memory s02e05: s02e05 session starts
+PASS memory s02e05: s02e05 reached the end
+PASS memory s03e01: s03e01 session starts
+PASS memory s03e01: s03e01 reached the end
+PASS memory: S03E02 unlocked after S03E01
+PASS memory: s03e02 session starts
+PASS memory: s03e02 reached the end
+PASS memory: life carries over (apron, Saturday trial)
+PASS memory: instructions, first order and rush done
+PASS memory: hired, trial paid later, tips +6 Taler, name badge
+PASS memory: hook — old Room 0 rota, Thursday volunteer missing
+PASS memory: values within 0–100, money ≥ 0
+PASS memory: beats for other routes are hidden
+PASS memory: the rush follows the seeded mix-up (all right)
+PASS the next episode is S03E03
+
+104 passed, 0 failed

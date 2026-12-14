@@ -1,0 +1,73 @@
+PASS desktop: preview account
+PASS desktop: fresh Last 60 life
+PASS desktop: "chapters 2–35" button on the Last 60 card
+PASS desktop: chapter list shows c02
+PASS desktop 01_chapters: axe WCAG 2.1 AA 
+PASS desktop: chapter title screen
+PASS desktop: German title
+PASS desktop 02_title: axe WCAG 2.1 AA 
+PASS desktop 04_quiz: axe WCAG 2.1 AA 
+PASS desktop: HUD shows the clock 23:52
+PASS desktop: a wrong answer is explained
+PASS desktop 05_wrong: axe WCAG 2.1 AA 
+PASS desktop 03_explore: axe WCAG 2.1 AA 
+PASS desktop 06_type: axe WCAG 2.1 AA 
+PASS desktop: typed answer accepted
+PASS desktop 07_order: axe WCAG 2.1 AA 
+PASS desktop: right order accepted
+PASS desktop: 60-second countdown shown
+PASS desktop 08_sixty: axe WCAG 2.1 AA 
+PASS desktop: c02 played to its recap
+PASS desktop: saw quiz
+PASS desktop: saw wrong
+PASS desktop: saw type
+PASS desktop: saw order
+PASS desktop: saw timed
+PASS desktop: saw explore
+PASS desktop: saw talk
+PASS desktop: saw hot
+PASS desktop: recap quotes the closing line
+PASS desktop: closing line is the hook
+PASS desktop: recap shows the points
+PASS desktop 09_recap: axe WCAG 2.1 AA 
+PASS desktop: chapter marked done
+PASS desktop 10_done: axe WCAG 2.1 AA 
+PASS desktop: server life matches what was played
+PASS desktop: no script errors 
+PASS mobile: preview account
+PASS mobile: fresh Last 60 life
+PASS mobile: "chapters 2–35" button on the Last 60 card
+PASS mobile: chapter list shows c02
+PASS mobile 01_chapters: axe WCAG 2.1 AA 
+PASS mobile: chapter title screen
+PASS mobile: German title
+PASS mobile 02_title: axe WCAG 2.1 AA 
+PASS mobile 04_quiz: axe WCAG 2.1 AA 
+PASS mobile: HUD shows the clock 23:52
+PASS mobile: a wrong answer is explained
+PASS mobile 05_wrong: axe WCAG 2.1 AA 
+PASS mobile 03_explore: axe WCAG 2.1 AA 
+PASS mobile 06_type: axe WCAG 2.1 AA 
+PASS mobile: typed answer accepted
+PASS mobile 07_order: axe WCAG 2.1 AA 
+PASS mobile: right order accepted
+PASS mobile: 60-second countdown shown
+PASS mobile 08_sixty: axe WCAG 2.1 AA 
+PASS mobile: c02 played to its recap
+PASS mobile: saw quiz
+PASS mobile: saw wrong
+PASS mobile: saw type
+PASS mobile: saw order
+PASS mobile: saw timed
+PASS mobile: saw explore
+PASS mobile: saw talk
+PASS mobile: saw hot
+PASS mobile: recap quotes the closing line
+PASS mobile: closing line is the hook
+PASS mobile: recap shows the points
+PASS mobile 09_recap: axe WCAG 2.1 AA 
+PASS mobile: chapter marked done
+PASS mobile 10_done: axe WCAG 2.1 AA 
+PASS mobile: server life matches what was played
+PASS mobile: no script errors 
+72 passed, 0 failed

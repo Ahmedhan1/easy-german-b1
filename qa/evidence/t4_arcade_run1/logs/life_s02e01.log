@@ -1,0 +1,70 @@
+PASS guest: S02E01 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S02E01 episode file served
+PASS day: reset (preview account)
+PASS day s01e01: s01e01 session starts
+PASS day s01e01: s01e01 reached the end
+PASS day s01e02: s01e02 session starts
+PASS day s01e02: s01e02 reached the end
+PASS day s01e03: s01e03 session starts
+PASS day s01e03: s01e03 reached the end
+PASS day s01e04: s01e04 session starts
+PASS day s01e04: s01e04 reached the end
+PASS day s01e05: s01e05 session starts
+PASS day s01e05: s01e05 reached the end
+PASS day: S02E01 unlocked after S01E05
+PASS day: s02e01 session starts
+PASS day: s02e01 reached the end
+PASS day: life carries over (old key, tag M-0, season-1 hook)
+PASS day: three questions answered (route, ticket, platform)
+PASS day: hook — same symbol on the old photo, old ticket in hand
+PASS day: values within 0–100, money ≥ 0
+PASS day: beats for other routes are hidden
+PASS day ticket: costs 7,80 once
+PASS day ticket: printed ticket shown, right platform, no detour
+PASS single: reset (preview account)
+PASS single s01e01: s01e01 session starts
+PASS single s01e01: s01e01 reached the end
+PASS single s01e02: s01e02 session starts
+PASS single s01e02: s01e02 reached the end
+PASS single s01e03: s01e03 session starts
+PASS single s01e03: s01e03 reached the end
+PASS single s01e04: s01e04 session starts
+PASS single s01e04: s01e04 reached the end
+PASS single s01e05: s01e05 session starts
+PASS single s01e05: s01e05 reached the end
+PASS single: S02E01 unlocked after S01E05
+PASS single: s02e01 session starts
+PASS single: s02e01 reached the end
+PASS single: life carries over (old key, tag M-0, season-1 hook)
+PASS single: three questions answered (route, ticket, platform)
+PASS single: hook — same symbol on the old photo, old ticket in hand
+PASS single: values within 0–100, money ≥ 0
+PASS single: beats for other routes are hidden
+PASS single ticket: 3,40 there and 3,40 back
+PASS wrong platform: detour noted in the journal, platform still done
+PASS none: reset (preview account)
+PASS none s01e01: s01e01 session starts
+PASS none s01e01: s01e01 reached the end
+PASS none s01e02: s01e02 session starts
+PASS none s01e02: s01e02 reached the end
+PASS none s01e03: s01e03 session starts
+PASS none s01e03: s01e03 reached the end
+PASS none s01e04: s01e04 session starts
+PASS none s01e04: s01e04 reached the end
+PASS none s01e05: s01e05 session starts
+PASS none s01e05: s01e05 reached the end
+PASS none: S02E01 unlocked after S01E05
+PASS none: s02e01 session starts
+PASS none: s02e01 reached the end
+PASS none: life carries over (old key, tag M-0, season-1 hook)
+PASS none: three questions answered (route, ticket, platform)
+PASS none: hook — same symbol on the old photo, old ticket in hand
+PASS none: values within 0–100, money ≥ 0
+PASS none: beats for other routes are hidden
+PASS no ticket: no printed ticket, an evening ticket is bought
+PASS no ticket: fine only when inspected (inspected)
+PASS the next episode is S02E02
+
+68 passed, 0 failed

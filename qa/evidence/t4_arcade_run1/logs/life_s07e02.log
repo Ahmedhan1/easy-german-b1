@@ -1,0 +1,232 @@
+PASS guest: S07E02 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S07E02 episode file served
+PASS welcome: reset (preview account)
+PASS welcome s01e01: s01e01 session starts
+PASS welcome s01e01: s01e01 reached the end
+PASS welcome s01e02: s01e02 session starts
+PASS welcome s01e02: s01e02 reached the end
+PASS welcome s01e03: s01e03 session starts
+PASS welcome s01e03: s01e03 reached the end
+PASS welcome s01e04: s01e04 session starts
+PASS welcome s01e04: s01e04 reached the end
+PASS welcome s01e05: s01e05 session starts
+PASS welcome s01e05: s01e05 reached the end
+PASS welcome s02e01: s02e01 session starts
+PASS welcome s02e01: s02e01 reached the end
+PASS welcome s02e02: s02e02 session starts
+PASS welcome s02e02: s02e02 reached the end
+PASS welcome s02e03: s02e03 session starts
+PASS welcome s02e03: s02e03 reached the end
+PASS welcome s02e04: s02e04 session starts
+PASS welcome s02e04: s02e04 reached the end
+PASS welcome s02e05: s02e05 session starts
+PASS welcome s02e05: s02e05 reached the end
+PASS welcome s03e01: s03e01 session starts
+PASS welcome s03e01: s03e01 reached the end
+PASS welcome s03e02: s03e02 session starts
+PASS welcome s03e02: s03e02 reached the end
+PASS welcome s03e03: s03e03 session starts
+PASS welcome s03e03: s03e03 reached the end
+PASS welcome s03e04: s03e04 session starts
+PASS welcome s03e04: s03e04 reached the end
+PASS welcome s03e05: s03e05 session starts
+PASS welcome s03e05: s03e05 reached the end
+PASS welcome s04e01: s04e01 session starts
+PASS welcome s04e01: s04e01 reached the end
+PASS welcome s04e02: s04e02 session starts
+PASS welcome s04e02: s04e02 reached the end
+PASS welcome s04e03: s04e03 session starts
+PASS welcome s04e03: s04e03 reached the end
+PASS welcome s04e04: s04e04 session starts
+PASS welcome s04e04: s04e04 reached the end
+PASS welcome s04e05: s04e05 session starts
+PASS welcome s04e05: s04e05 reached the end
+PASS welcome s05e01: s05e01 session starts
+PASS welcome s05e01: s05e01 reached the end
+PASS welcome s05e02: s05e02 session starts
+PASS welcome s05e02: s05e02 reached the end
+PASS welcome s05e03: s05e03 session starts
+PASS welcome s05e03: s05e03 reached the end
+PASS welcome s05e04: s05e04 session starts
+PASS welcome s05e04: s05e04 reached the end
+PASS welcome s05e05: s05e05 session starts
+PASS welcome s05e05: s05e05 reached the end
+PASS welcome s06e01: s06e01 session starts
+PASS welcome s06e01: s06e01 reached the end
+PASS welcome s06e02: s06e02 session starts
+PASS welcome s06e02: s06e02 reached the end
+PASS welcome s06e03: s06e03 session starts
+PASS welcome s06e03: s06e03 reached the end
+PASS welcome s06e04: s06e04 session starts
+PASS welcome s06e04: s06e04 reached the end
+PASS welcome s06e05: s06e05 session starts
+PASS welcome s06e05: s06e05 reached the end
+PASS welcome s07e01: s07e01 session starts
+PASS welcome s07e01: s07e01 reached the end
+PASS welcome: S07E02 unlocked after S07E01
+PASS welcome: s07e02 session starts
+PASS welcome: s07e02 reached the end
+PASS welcome: life carries over (the sender's reply)
+PASS welcome: records, versions and Saturday done
+PASS welcome: exactly one plan for Saturday
+PASS welcome: an empty space in the album — journal
+PASS welcome: Herr Becker +1, Sofia +1 (+1 meet first), Lina +2 (+1 welcome)
+PASS welcome: hook — Daniel Krämer, not a villain
+PASS welcome: values within 0–100, money ≥ 0
+PASS welcome: beats for other routes are hidden
+PASS welcome: the record shown (Frau Neumann +1)
+PASS first: reset (preview account)
+PASS first s01e01: s01e01 session starts
+PASS first s01e01: s01e01 reached the end
+PASS first s01e02: s01e02 session starts
+PASS first s01e02: s01e02 reached the end
+PASS first s01e03: s01e03 session starts
+PASS first s01e03: s01e03 reached the end
+PASS first s01e04: s01e04 session starts
+PASS first s01e04: s01e04 reached the end
+PASS first s01e05: s01e05 session starts
+PASS first s01e05: s01e05 reached the end
+PASS first s02e01: s02e01 session starts
+PASS first s02e01: s02e01 reached the end
+PASS first s02e02: s02e02 session starts
+PASS first s02e02: s02e02 reached the end
+PASS first s02e03: s02e03 session starts
+PASS first s02e03: s02e03 reached the end
+PASS first s02e04: s02e04 session starts
+PASS first s02e04: s02e04 reached the end
+PASS first s02e05: s02e05 session starts
+PASS first s02e05: s02e05 reached the end
+PASS first s03e01: s03e01 session starts
+PASS first s03e01: s03e01 reached the end
+PASS first s03e02: s03e02 session starts
+PASS first s03e02: s03e02 reached the end
+PASS first s03e03: s03e03 session starts
+PASS first s03e03: s03e03 reached the end
+PASS first s03e04: s03e04 session starts
+PASS first s03e04: s03e04 reached the end
+PASS first s03e05: s03e05 session starts
+PASS first s03e05: s03e05 reached the end
+PASS first s04e01: s04e01 session starts
+PASS first s04e01: s04e01 reached the end
+PASS first s04e02: s04e02 session starts
+PASS first s04e02: s04e02 reached the end
+PASS first s04e03: s04e03 session starts
+PASS first s04e03: s04e03 reached the end
+PASS first s04e04: s04e04 session starts
+PASS first s04e04: s04e04 reached the end
+PASS first s04e05: s04e05 session starts
+PASS first s04e05: s04e05 reached the end
+PASS first s05e01: s05e01 session starts
+PASS first s05e01: s05e01 reached the end
+PASS first s05e02: s05e02 session starts
+PASS first s05e02: s05e02 reached the end
+PASS first s05e03: s05e03 session starts
+PASS first s05e03: s05e03 reached the end
+PASS first s05e04: s05e04 session starts
+PASS first s05e04: s05e04 reached the end
+PASS first s05e05: s05e05 session starts
+PASS first s05e05: s05e05 reached the end
+PASS first s06e01: s06e01 session starts
+PASS first s06e01: s06e01 reached the end
+PASS first s06e02: s06e02 session starts
+PASS first s06e02: s06e02 reached the end
+PASS first s06e03: s06e03 session starts
+PASS first s06e03: s06e03 reached the end
+PASS first s06e04: s06e04 session starts
+PASS first s06e04: s06e04 reached the end
+PASS first s06e05: s06e05 session starts
+PASS first s06e05: s06e05 reached the end
+PASS first s07e01: s07e01 session starts
+PASS first s07e01: s07e01 reached the end
+PASS first: S07E02 unlocked after S07E01
+PASS first: s07e02 session starts
+PASS first: s07e02 reached the end
+PASS first: life carries over (the sender's reply)
+PASS first: records, versions and Saturday done
+PASS first: exactly one plan for Saturday
+PASS first: an empty space in the album — journal
+PASS first: Herr Becker +1, Sofia +1 (+1 meet first), Lina +2 (+1 welcome)
+PASS first: hook — Daniel Krämer, not a villain
+PASS first: values within 0–100, money ≥ 0
+PASS first: beats for other routes are hidden
+PASS first: asked gently (Frau Neumann +2)
+PASS group: reset (preview account)
+PASS group s01e01: s01e01 session starts
+PASS group s01e01: s01e01 reached the end
+PASS group s01e02: s01e02 session starts
+PASS group s01e02: s01e02 reached the end
+PASS group s01e03: s01e03 session starts
+PASS group s01e03: s01e03 reached the end
+PASS group s01e04: s01e04 session starts
+PASS group s01e04: s01e04 reached the end
+PASS group s01e05: s01e05 session starts
+PASS group s01e05: s01e05 reached the end
+PASS group s02e01: s02e01 session starts
+PASS group s02e01: s02e01 reached the end
+PASS group s02e02: s02e02 session starts
+PASS group s02e02: s02e02 reached the end
+PASS group s02e03: s02e03 session starts
+PASS group s02e03: s02e03 reached the end
+PASS group s02e04: s02e04 session starts
+PASS group s02e04: s02e04 reached the end
+PASS group s02e05: s02e05 session starts
+PASS group s02e05: s02e05 reached the end
+PASS group s03e01: s03e01 session starts
+PASS group s03e01: s03e01 reached the end
+PASS group s03e02: s03e02 session starts
+PASS group s03e02: s03e02 reached the end
+PASS group s03e03: s03e03 session starts
+PASS group s03e03: s03e03 reached the end
+PASS group s03e04: s03e04 session starts
+PASS group s03e04: s03e04 reached the end
+PASS group s03e05: s03e05 session starts
+PASS group s03e05: s03e05 reached the end
+PASS group s04e01: s04e01 session starts
+PASS group s04e01: s04e01 reached the end
+PASS group s04e02: s04e02 session starts
+PASS group s04e02: s04e02 reached the end
+PASS group s04e03: s04e03 session starts
+PASS group s04e03: s04e03 reached the end
+PASS group s04e04: s04e04 session starts
+PASS group s04e04: s04e04 reached the end
+PASS group s04e05: s04e05 session starts
+PASS group s04e05: s04e05 reached the end
+PASS group s05e01: s05e01 session starts
+PASS group s05e01: s05e01 reached the end
+PASS group s05e02: s05e02 session starts
+PASS group s05e02: s05e02 reached the end
+PASS group s05e03: s05e03 session starts
+PASS group s05e03: s05e03 reached the end
+PASS group s05e04: s05e04 session starts
+PASS group s05e04: s05e04 reached the end
+PASS group s05e05: s05e05 session starts
+PASS group s05e05: s05e05 reached the end
+PASS group s06e01: s06e01 session starts
+PASS group s06e01: s06e01 reached the end
+PASS group s06e02: s06e02 session starts
+PASS group s06e02: s06e02 reached the end
+PASS group s06e03: s06e03 session starts
+PASS group s06e03: s06e03 reached the end
+PASS group s06e04: s06e04 session starts
+PASS group s06e04: s06e04 reached the end
+PASS group s06e05: s06e05 session starts
+PASS group s06e05: s06e05 reached the end
+PASS group s07e01: s07e01 session starts
+PASS group s07e01: s07e01 reached the end
+PASS group: S07E02 unlocked after S07E01
+PASS group: s07e02 session starts
+PASS group: s07e02 reached the end
+PASS group: life carries over (the sender's reply)
+PASS group: records, versions and Saturday done
+PASS group: exactly one plan for Saturday
+PASS group: an empty space in the album — journal
+PASS group: Herr Becker +1, Sofia +1 (+1 meet first), Lina +2 (+1 welcome)
+PASS group: hook — Daniel Krämer, not a villain
+PASS group: values within 0–100, money ≥ 0
+PASS group: beats for other routes are hidden
+PASS group: accused (−1), then the group (+1): Frau Neumann ±0
+PASS the next episode is S07E03
+
+230 passed, 0 failed

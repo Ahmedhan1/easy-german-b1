@@ -1,8 +1,8 @@
 # TEST 2 – Learning (levels, lessons, media, progress, books)
 
-Environment: **local** (local copy (wrangler pages dev, local D1/KV/R2)) · finished 2026-12-14T03:34:48.391Z
+Environment: **local** (local copy (wrangler pages dev, local D1/KV/R2)) · finished 2026-12-14T05:33:20.427Z
 
-Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed requests 5275
+Passed 98 · Failed 0 · Blocked 0 · Skipped 0 · console errors 5253 · failed requests 5253
 
 | # | route | who | step | status | reason | evidence |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 | 019 | /app/#read | student@desktop | «read» level B1: list renders, media answer | Passed |  |  (private) |
 | 020 | /app/#read | student@desktop | «read» level B2: list renders, media answer | Passed |  |  (private) |
 | 021 | /app/#read | student@desktop | «read»: every clickable element is reachable with the keyboard | Passed |  |  |
-| 022 | /app/#read | student@desktop | «read»: first item opens | Skipped | no item to open on this tab | [before](../../../qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-after.jpg) (private) |
+| 022 | /app/#read | student@desktop | «read»: first item opens | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-read/022-read-first-item-opens-after.jpg) (private) |
 | 023 | /app/#hear | student@desktop | tab «hear» opens with content | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-hear/023-tab-hear-opens-with-content-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-hear/023-tab-hear-opens-with-content-after.jpg) (private) |
 | 024 | /app/#hear | student@desktop | «hear» level A1: list renders, media answer | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-hear/024-hear-level-a1-list-renders-media-answer-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-hear/024-hear-level-a1-list-renders-media-answer-after.jpg) (private) |
 | 025 | /app/#hear | student@desktop | «hear» level A2: list renders, media answer | Passed |  |  (private) |
@@ -54,7 +54,7 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 | 046 | /app/#speak | student@desktop | «speak»: first item opens | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-speak/046-speak-first-item-opens-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-speak/046-speak-first-item-opens-after.jpg) (private) |
 | 047 | /app/#watch | student@desktop | tab «watch» opens with content | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-watch/047-tab-watch-opens-with-content-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-watch/047-tab-watch-opens-with-content-after.jpg) (private) |
 | 048 | /app/#watch | student@desktop | «watch»: every clickable element is reachable with the keyboard | Passed |  |  |
-| 049 | /app/#watch | student@desktop | «watch»: first item opens | Skipped | no item to open on this tab | [before](../../../qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-after.jpg) (private) |
+| 049 | /app/#watch | student@desktop | «watch»: first item opens | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-watch/049-watch-first-item-opens-after.jpg) (private) |
 | 050 | /app/#fun | student@desktop | tab «fun» opens with content | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-fun/050-tab-fun-opens-with-content-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-fun/050-tab-fun-opens-with-content-after.jpg) (private) |
 | 051 | /app/#fun | student@desktop | «fun» level A1: list renders, media answer | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-fun/051-fun-level-a1-list-renders-media-answer-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-fun/051-fun-level-a1-list-renders-media-answer-after.jpg) (private) |
 | 052 | /app/#fun | student@desktop | «fun» level A2: list renders, media answer | Passed |  |  (private) |
@@ -77,7 +77,7 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 | 069 | /app/#write | student@desktop | reload keeps the typed text and the progress mark | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-write/069-reload-keeps-the-typed-text-and-the-progress-mark-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-write/069-reload-keeps-the-typed-text-and-the-progress-mark-after.jpg) (private) |
 | 070 | /app/ (re-login) | student@desktop | logout and login again: progress still there | Passed |  | [before](../../../qa/evidence/t2_learning/app-re-login/070-logout-and-login-again-progress-still-there-before.jpg) [after](../../../qa/evidence/t2_learning/app-re-login/070-logout-and-login-again-progress-still-there-after.jpg) |
 | 071 | /app/#write (phone) | student@phone | second device (phone, empty browser) shows the done mark | Passed |  | [before](../../../qa/evidence-private/t2_learning/app-write-phone/071-second-device-phone-empty-browser-shows-the-done-mark-before.jpg) [after](../../../qa/evidence-private/t2_learning/app-write-phone/071-second-device-phone-empty-browser-shows-the-done-mark-after.jpg) (private) |
-| 072 | books /a1 | student@desktop | dashboard → books: one click signs in on the books site | Passed |  | [before](../../../qa/evidence/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-before.jpg) [after](../../../qa/evidence/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-after.jpg) |
+| 072 | books /a1 | student@desktop | dashboard → books: one click signs in on the books site | Passed |  | [before](../../../qa/evidence-private/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-before.jpg) [after](../../../qa/evidence-private/t2_learning/books-a1/072-dashboard-books-one-click-signs-in-on-the-books-site-after.jpg) (private) |
 | 073 | books | student@desktop | release books installed for this student (23) | Passed |  |  |
 | 074 | books /band1 | student@desktop | book band 1: every chapter × tab renders, media answer | Passed |  | [before](../../../qa/evidence-private/t2_learning/books-band1/074-book-band-1-every-chapter-tab-renders-media-answer-before.jpg) [after](../../../qa/evidence-private/t2_learning/books-band1/074-book-band-1-every-chapter-tab-renders-media-answer-after.jpg) (private) |
 | 075 | books /band2 | student@desktop | book band 2: every chapter × tab renders, media answer | Passed |  | [before](../../../qa/evidence-private/t2_learning/books-band2/075-book-band-2-every-chapter-tab-renders-media-answer-before.jpg) [after](../../../qa/evidence-private/t2_learning/books-band2/075-book-band-2-every-chapter-tab-renders-media-answer-after.jpg) (private) |
@@ -115,23 +115,23 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 - student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
 - student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
 - student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-- student@desktop · books /a1 · console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
+- student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
 - student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
 - student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
 - student@desktop · books /band1 · console: Failed to load resource: the server responded with a status of 404 (Not Found)
@@ -310,67 +310,50 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 
 ## Failed requests (not expected by the step)
 
-- student@desktop · books /a1 · GET http://127.0.0.1:8797/band3/img/cover.jpg → 404
-- student@desktop · books /a1 · GET http://127.0.0.1:8797/band4/img/cover.jpg → 404
 - student@desktop · books /a1 · GET http://127.0.0.1:8797/band1/img/cover.jpg → 404
 - student@desktop · books /a1 · GET http://127.0.0.1:8797/_dabei/covers/BEG-A1.webp → 404
 - student@desktop · books /a1 · GET http://127.0.0.1:8797/band5/img/cover.jpg → 404
-- student@desktop · books /a1 · GET http://127.0.0.1:8797/_dabei/covers/FIT-A1.webp → 404
+- student@desktop · books /a1 · GET http://127.0.0.1:8797/band3/img/cover.jpg → 404
+- student@desktop · books /a1 · GET http://127.0.0.1:8797/band4/img/cover.jpg → 404
 - student@desktop · books /a1 · GET http://127.0.0.1:8797/_dabei/covers/NW-A1.webp → 404
 - student@desktop · books /a1 · GET http://127.0.0.1:8797/_dabei/covers/NWU-A1.webp → 404
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band17/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band18/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band19/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band20/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band28/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band29/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band30/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band31/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band32/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band33/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band34/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band35/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band36/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band37/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band38/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band39/book-data.js → 403
-- student@desktop · books /a1 · HEAD http://127.0.0.1:8797/band40/book-data.js → 403
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/_dabei/v/band1.json → 404
+- student@desktop · books /a1 · GET http://127.0.0.1:8797/_dabei/covers/FIT-A1.webp → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/cover.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/_dabei/v/band1.json → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/timing.json → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/SourceSans3-Regular.ttf → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/BowlbyOneSC-Regular.ttf → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/aRlakaPVrEw.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/LQiHX6OY_BI.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/hAkxKMlYUI4.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/huwi-cjPPXU.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/aRlakaPVrEw.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/eKLtI48rvtw.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/SourceSans3-Regular.ttf → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/r8HiWsBe5ko.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/Oswald-Bold.ttf → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/D91icSuPYQ4.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/BowlbyOneSC-Regular.ttf → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/SourceSans3-SemiBold.ttf → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/SourceSans3-Bold.ttf → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/fonts/Oswald-Bold.ttf → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/hAkxKMlYUI4.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/eKLtI48rvtw.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/D91icSuPYQ4.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/9h8p08qziG0.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/huwi-cjPPXU.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/Yaelm87PTvg.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/o7cMNtORT4I.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/tj_YhY2RMxs.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/4gl3-i0KXqY.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/jWDuDRHZvk8.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/9h8p08qziG0.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/o7cMNtORT4I.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/tj_YhY2RMxs.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/huwi-cjPPXU.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/hAkxKMlYUI4.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/r8HiWsBe5ko.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/aRlakaPVrEw.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/eKLtI48rvtw.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/LQiHX6OY_BI.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/hAkxKMlYUI4.jpg → 404
-- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/huwi-cjPPXU.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/r8HiWsBe5ko.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/D91icSuPYQ4.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/4gl3-i0KXqY.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/jWDuDRHZvk8.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/Yaelm87PTvg.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/9h8p08qziG0.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/o7cMNtORT4I.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/jWDuDRHZvk8.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/video_frames/huwi-cjPPXU_2.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/tj_YhY2RMxs.jpg → 404
-- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/4gl3-i0KXqY.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/huwi-cjPPXU.jpg → 404
+- student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/video_frames/huwi-cjPPXU_2.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/video_frames/huwi-cjPPXU_1.jpg → 404
 - student@desktop · books /band1 · GET http://127.0.0.1:8797/band1/img/video_frames/huwi-cjPPXU_3.jpg → 404
 - student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/huwi-cjPPXU_2.jpg → 404
@@ -510,3 +493,20 @@ Passed 96 · Failed 0 · Blocked 0 · Skipped 2 · console errors 5275 · failed
 - student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep10_v14.jpg → 404
 - student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep10_v15.jpg → 404
 - student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep10_v22.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/tj_YhY2RMxs.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/tj_YhY2RMxs_1.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/tj_YhY2RMxs_2.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/tj_YhY2RMxs_3.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v03.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v04.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v06.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v07.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v11.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v12.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v15.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v16.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v23.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/photos/ep11_v24.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/4gl3-i0KXqY.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/4gl3-i0KXqY_1.jpg → 404
+- student@desktop · books /band1 · HEAD http://127.0.0.1:8797/band1/img/video_frames/4gl3-i0KXqY_2.jpg → 404

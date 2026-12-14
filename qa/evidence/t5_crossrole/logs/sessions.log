@@ -1,0 +1,13 @@
+PASS two test students registered
+PASS student A signed in on two devices, B on one
+PASS normal sign-out clears this browser's cookie
+PASS normal sign-out leaves the other device signed in
+PASS «sign out on all devices» answers and clears the cookie — 200
+PASS SEC-08: after «sign out on all devices» a copied session cookie is refused — 401 401
+PASS SEC-08: another student stays signed in
+PASS SEC-08: the student can sign in again afterwards
+PASS «sign out on all devices» needs a session
+PASS «sign out on all devices» ignores GET (a link cannot sign anyone out) — GET answered 403
+PASS SEC-02: Google sign-in refuses the 41st try from one address within 15 minutes — first 429 at try 41
+PASS SEC-02: another address is not blocked — 403
+12 passed, 0 failed

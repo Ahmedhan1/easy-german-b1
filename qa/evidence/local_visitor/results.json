@@ -1,0 +1,1163 @@
+{
+ "summary": {
+  "suite": "local_visitor",
+  "title": "Read-only visitor checks",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T05:18:44.231Z",
+  "passed": 88,
+  "failed": 0,
+  "blocked": 0,
+  "skipped": 0,
+  "console_errors": 0,
+  "failed_requests": 0
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "local_visitor",
+   "route": "/sitemap.xml",
+   "who": "-",
+   "step": "sitemap lists the public pages (41)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 0,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "local_visitor",
+   "route": "/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1739,
+   "evidence": [
+    "qa/evidence/local_visitor/x/002-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "003",
+   "suite": "local_visitor",
+   "route": "/test/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 937,
+   "evidence": [
+    "qa/evidence/local_visitor/test/003-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "004",
+   "suite": "local_visitor",
+   "route": "/shop/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1239,
+   "evidence": [
+    "qa/evidence/local_visitor/shop/004-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "005",
+   "suite": "local_visitor",
+   "route": "/contact",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3442,
+   "evidence": [
+    "qa/evidence/local_visitor/contact/005-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "006",
+   "suite": "local_visitor",
+   "route": "/account/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1466,
+   "evidence": [
+    "qa/evidence/local_visitor/account/006-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "007",
+   "suite": "local_visitor",
+   "route": "/verify/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 992,
+   "evidence": [
+    "qa/evidence/local_visitor/verify/007-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "008",
+   "suite": "local_visitor",
+   "route": "/privacy",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1276,
+   "evidence": [
+    "qa/evidence/local_visitor/privacy/008-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "009",
+   "suite": "local_visitor",
+   "route": "/courses/a1/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1011,
+   "evidence": [
+    "qa/evidence/local_visitor/courses-a1/009-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "010",
+   "suite": "local_visitor",
+   "route": "/en/courses/a1/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 917,
+   "evidence": [
+    "qa/evidence/local_visitor/en-courses-a1/010-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "011",
+   "suite": "local_visitor",
+   "route": "/courses/a2/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 953,
+   "evidence": [
+    "qa/evidence/local_visitor/courses-a2/011-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "012",
+   "suite": "local_visitor",
+   "route": "/en/courses/a2/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 968,
+   "evidence": [
+    "qa/evidence/local_visitor/en-courses-a2/012-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "013",
+   "suite": "local_visitor",
+   "route": "/courses/b1/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1047,
+   "evidence": [
+    "qa/evidence/local_visitor/courses-b1/013-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "014",
+   "suite": "local_visitor",
+   "route": "/en/courses/b1/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 832,
+   "evidence": [
+    "qa/evidence/local_visitor/en-courses-b1/014-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "015",
+   "suite": "local_visitor",
+   "route": "/courses/b2/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1011,
+   "evidence": [
+    "qa/evidence/local_visitor/courses-b2/015-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "016",
+   "suite": "local_visitor",
+   "route": "/en/courses/b2/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1003,
+   "evidence": [
+    "qa/evidence/local_visitor/en-courses-b2/016-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "017",
+   "suite": "local_visitor",
+   "route": "/goethe-telc/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1171,
+   "evidence": [
+    "qa/evidence/local_visitor/goethe-telc/017-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "018",
+   "suite": "local_visitor",
+   "route": "/en/goethe-telc/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1092,
+   "evidence": [
+    "qa/evidence/local_visitor/en-goethe-telc/018-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "019",
+   "suite": "local_visitor",
+   "route": "/german-for-work/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 951,
+   "evidence": [
+    "qa/evidence/local_visitor/german-for-work/019-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "020",
+   "suite": "local_visitor",
+   "route": "/en/german-for-work/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 876,
+   "evidence": [
+    "qa/evidence/local_visitor/en-german-for-work/020-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "021",
+   "suite": "local_visitor",
+   "route": "/german-online-egypt/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 899,
+   "evidence": [
+    "qa/evidence/local_visitor/german-online-egypt/021-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "022",
+   "suite": "local_visitor",
+   "route": "/en/german-online-egypt/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 901,
+   "evidence": [
+    "qa/evidence/local_visitor/en-german-online-egypt/022-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "023",
+   "suite": "local_visitor",
+   "route": "/guide/german-level-for-germany/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 954,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-german-level-for-germany/023-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "024",
+   "suite": "local_visitor",
+   "route": "/en/guide/german-level-for-germany/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 912,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-german-level-for-germany/024-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "025",
+   "suite": "local_visitor",
+   "route": "/guide/how-long-to-learn-german/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 919,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-how-long-to-learn-german/025-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "026",
+   "suite": "local_visitor",
+   "route": "/en/guide/how-long-to-learn-german/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 900,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-how-long-to-learn-german/026-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "027",
+   "suite": "local_visitor",
+   "route": "/german-for-nursing/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 882,
+   "evidence": [
+    "qa/evidence/local_visitor/german-for-nursing/027-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "028",
+   "suite": "local_visitor",
+   "route": "/en/german-for-nursing/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 869,
+   "evidence": [
+    "qa/evidence/local_visitor/en-german-for-nursing/028-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "029",
+   "suite": "local_visitor",
+   "route": "/ausbildung-germany/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 960,
+   "evidence": [
+    "qa/evidence/local_visitor/ausbildung-germany/029-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "030",
+   "suite": "local_visitor",
+   "route": "/en/ausbildung-germany/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1016,
+   "evidence": [
+    "qa/evidence/local_visitor/en-ausbildung-germany/030-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "031",
+   "suite": "local_visitor",
+   "route": "/german-family-reunion/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1002,
+   "evidence": [
+    "qa/evidence/local_visitor/german-family-reunion/031-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "032",
+   "suite": "local_visitor",
+   "route": "/en/german-family-reunion/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 879,
+   "evidence": [
+    "qa/evidence/local_visitor/en-german-family-reunion/032-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "033",
+   "suite": "local_visitor",
+   "route": "/learn-german-from-zero/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1027,
+   "evidence": [
+    "qa/evidence/local_visitor/learn-german-from-zero/033-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "034",
+   "suite": "local_visitor",
+   "route": "/en/learn-german-from-zero/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 890,
+   "evidence": [
+    "qa/evidence/local_visitor/en-learn-german-from-zero/034-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "035",
+   "suite": "local_visitor",
+   "route": "/guide/egypt-germany-official-route/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1245,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-egypt-germany-official-route/035-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "036",
+   "suite": "local_visitor",
+   "route": "/en/guide/egypt-germany-official-route/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1060,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-egypt-germany-official-route/036-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "037",
+   "suite": "local_visitor",
+   "route": "/guide/ausbildung-paths-curricula/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1268,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-ausbildung-paths-curricula/037-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "038",
+   "suite": "local_visitor",
+   "route": "/en/guide/ausbildung-paths-curricula/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1061,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-ausbildung-paths-curricula/038-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "039",
+   "suite": "local_visitor",
+   "route": "/guide/german-job-ads/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1209,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-german-job-ads/039-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "040",
+   "suite": "local_visitor",
+   "route": "/en/guide/german-job-ads/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1109,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-german-job-ads/040-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "041",
+   "suite": "local_visitor",
+   "route": "/guide/free-german-resources/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1094,
+   "evidence": [
+    "qa/evidence/local_visitor/guide-free-german-resources/041-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "042",
+   "suite": "local_visitor",
+   "route": "/en/guide/free-german-resources/",
+   "who": "visitor@desktop",
+   "step": "desktop: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 932,
+   "evidence": [
+    "qa/evidence/local_visitor/en-guide-free-german-resources/042-desktop-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "043",
+   "suite": "local_visitor",
+   "route": "/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1642,
+   "evidence": [
+    "qa/evidence/local_visitor/x/043-phone-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "044",
+   "suite": "local_visitor",
+   "route": "/test/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1103,
+   "evidence": [
+    "qa/evidence/local_visitor/test/044-phone-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "045",
+   "suite": "local_visitor",
+   "route": "/shop/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1073,
+   "evidence": [
+    "qa/evidence/local_visitor/shop/045-phone-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "046",
+   "suite": "local_visitor",
+   "route": "/contact",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 872,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "047",
+   "suite": "local_visitor",
+   "route": "/account/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1032,
+   "evidence": [
+    "qa/evidence/local_visitor/account/047-phone-page-opens-clean-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "048",
+   "suite": "local_visitor",
+   "route": "/verify/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 690,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "049",
+   "suite": "local_visitor",
+   "route": "/privacy",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 948,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "050",
+   "suite": "local_visitor",
+   "route": "/courses/a1/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 813,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "051",
+   "suite": "local_visitor",
+   "route": "/en/courses/a1/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 749,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "052",
+   "suite": "local_visitor",
+   "route": "/courses/a2/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 751,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "053",
+   "suite": "local_visitor",
+   "route": "/en/courses/a2/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 673,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "054",
+   "suite": "local_visitor",
+   "route": "/courses/b1/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 725,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "055",
+   "suite": "local_visitor",
+   "route": "/en/courses/b1/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 667,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "056",
+   "suite": "local_visitor",
+   "route": "/courses/b2/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 743,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "057",
+   "suite": "local_visitor",
+   "route": "/en/courses/b2/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 670,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "058",
+   "suite": "local_visitor",
+   "route": "/goethe-telc/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 697,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "059",
+   "suite": "local_visitor",
+   "route": "/en/goethe-telc/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 662,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "060",
+   "suite": "local_visitor",
+   "route": "/german-for-work/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 681,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "061",
+   "suite": "local_visitor",
+   "route": "/en/german-for-work/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 755,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "062",
+   "suite": "local_visitor",
+   "route": "/german-online-egypt/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 709,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "063",
+   "suite": "local_visitor",
+   "route": "/en/german-online-egypt/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 716,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "064",
+   "suite": "local_visitor",
+   "route": "/guide/german-level-for-germany/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 700,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "065",
+   "suite": "local_visitor",
+   "route": "/en/guide/german-level-for-germany/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 696,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "066",
+   "suite": "local_visitor",
+   "route": "/guide/how-long-to-learn-german/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 701,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "067",
+   "suite": "local_visitor",
+   "route": "/en/guide/how-long-to-learn-german/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 735,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "068",
+   "suite": "local_visitor",
+   "route": "/german-for-nursing/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 766,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "069",
+   "suite": "local_visitor",
+   "route": "/en/german-for-nursing/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 697,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "070",
+   "suite": "local_visitor",
+   "route": "/ausbildung-germany/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 743,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "071",
+   "suite": "local_visitor",
+   "route": "/en/ausbildung-germany/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 667,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "072",
+   "suite": "local_visitor",
+   "route": "/german-family-reunion/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 722,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "073",
+   "suite": "local_visitor",
+   "route": "/en/german-family-reunion/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 765,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "074",
+   "suite": "local_visitor",
+   "route": "/learn-german-from-zero/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 709,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "075",
+   "suite": "local_visitor",
+   "route": "/en/learn-german-from-zero/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 684,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "076",
+   "suite": "local_visitor",
+   "route": "/guide/egypt-germany-official-route/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 773,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "077",
+   "suite": "local_visitor",
+   "route": "/en/guide/egypt-germany-official-route/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 716,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "078",
+   "suite": "local_visitor",
+   "route": "/guide/ausbildung-paths-curricula/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 702,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "079",
+   "suite": "local_visitor",
+   "route": "/en/guide/ausbildung-paths-curricula/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 690,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "080",
+   "suite": "local_visitor",
+   "route": "/guide/german-job-ads/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 712,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "081",
+   "suite": "local_visitor",
+   "route": "/en/guide/german-job-ads/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 694,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "082",
+   "suite": "local_visitor",
+   "route": "/guide/free-german-resources/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 753,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "083",
+   "suite": "local_visitor",
+   "route": "/en/guide/free-german-resources/",
+   "who": "visitor@phone",
+   "step": "phone: page opens clean",
+   "status": "Passed",
+   "reason": "",
+   "ms": 699,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "084",
+   "suite": "local_visitor",
+   "route": "links",
+   "who": "-",
+   "step": "every same-site link on the public pages answers (25)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3969,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "085",
+   "suite": "local_visitor",
+   "route": "headers",
+   "who": "-",
+   "step": "security headers on the home page and the app",
+   "status": "Passed",
+   "reason": "",
+   "ms": 32,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "086",
+   "suite": "local_visitor",
+   "route": "GET private API (visitor)",
+   "who": "-",
+   "step": "private API routes refuse a visitor",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1848,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "087",
+   "suite": "local_visitor",
+   "route": "paid files (visitor)",
+   "who": "-",
+   "step": "paid arcade media and learning files are not served to a visitor",
+   "status": "Passed",
+   "reason": "",
+   "ms": 843,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "088",
+   "suite": "local_visitor",
+   "route": "/app/ + /admin/ (visitor)",
+   "who": "-",
+   "step": "the app and the admin panel send a visitor to sign in (no data shown)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6129,
+   "evidence": [],
+   "private": false
+  }
+ ]
+}

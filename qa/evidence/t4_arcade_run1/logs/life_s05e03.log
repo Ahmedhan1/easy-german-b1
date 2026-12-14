@@ -1,0 +1,172 @@
+PASS guest: S05E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S05E03 episode file served
+PASS you: reset (preview account)
+PASS you s01e01: s01e01 session starts
+PASS you s01e01: s01e01 reached the end
+PASS you s01e02: s01e02 session starts
+PASS you s01e02: s01e02 reached the end
+PASS you s01e03: s01e03 session starts
+PASS you s01e03: s01e03 reached the end
+PASS you s01e04: s01e04 session starts
+PASS you s01e04: s01e04 reached the end
+PASS you s01e05: s01e05 session starts
+PASS you s01e05: s01e05 reached the end
+PASS you s02e01: s02e01 session starts
+PASS you s02e01: s02e01 reached the end
+PASS you s02e02: s02e02 session starts
+PASS you s02e02: s02e02 reached the end
+PASS you s02e03: s02e03 session starts
+PASS you s02e03: s02e03 reached the end
+PASS you s02e04: s02e04 session starts
+PASS you s02e04: s02e04 reached the end
+PASS you s02e05: s02e05 session starts
+PASS you s02e05: s02e05 reached the end
+PASS you s03e01: s03e01 session starts
+PASS you s03e01: s03e01 reached the end
+PASS you s03e02: s03e02 session starts
+PASS you s03e02: s03e02 reached the end
+PASS you s03e03: s03e03 session starts
+PASS you s03e03: s03e03 reached the end
+PASS you s03e04: s03e04 session starts
+PASS you s03e04: s03e04 reached the end
+PASS you s03e05: s03e05 session starts
+PASS you s03e05: s03e05 reached the end
+PASS you s04e01: s04e01 session starts
+PASS you s04e01: s04e01 reached the end
+PASS you s04e02: s04e02 session starts
+PASS you s04e02: s04e02 reached the end
+PASS you s04e03: s04e03 session starts
+PASS you s04e03: s04e03 reached the end
+PASS you s04e04: s04e04 session starts
+PASS you s04e04: s04e04 reached the end
+PASS you s04e05: s04e05 session starts
+PASS you s04e05: s04e05 reached the end
+PASS you s05e01: s05e01 session starts
+PASS you s05e01: s05e01 reached the end
+PASS you s05e02: s05e02 session starts
+PASS you s05e02: s05e02 reached the end
+PASS you: S05E03 unlocked after S05E02
+PASS you: s05e03 session starts
+PASS you: s05e03 reached the end
+PASS you: life carries over (notice copy)
+PASS you: question, documents and contact done; appointment card kept
+PASS you: exactly one contact choice; registered or a second appointment, never both
+PASS you: hook — the open handover
+PASS you: values within 0–100, money ≥ 0
+PASS you: beats for other routes are hidden
+PASS you: Becker +2; registered at once
+PASS amira: reset (preview account)
+PASS amira s01e01: s01e01 session starts
+PASS amira s01e01: s01e01 reached the end
+PASS amira s01e02: s01e02 session starts
+PASS amira s01e02: s01e02 reached the end
+PASS amira s01e03: s01e03 session starts
+PASS amira s01e03: s01e03 reached the end
+PASS amira s01e04: s01e04 session starts
+PASS amira s01e04: s01e04 reached the end
+PASS amira s01e05: s01e05 session starts
+PASS amira s01e05: s01e05 reached the end
+PASS amira s02e01: s02e01 session starts
+PASS amira s02e01: s02e01 reached the end
+PASS amira s02e02: s02e02 session starts
+PASS amira s02e02: s02e02 reached the end
+PASS amira s02e03: s02e03 session starts
+PASS amira s02e03: s02e03 reached the end
+PASS amira s02e04: s02e04 session starts
+PASS amira s02e04: s02e04 reached the end
+PASS amira s02e05: s02e05 session starts
+PASS amira s02e05: s02e05 reached the end
+PASS amira s03e01: s03e01 session starts
+PASS amira s03e01: s03e01 reached the end
+PASS amira s03e02: s03e02 session starts
+PASS amira s03e02: s03e02 reached the end
+PASS amira s03e03: s03e03 session starts
+PASS amira s03e03: s03e03 reached the end
+PASS amira s03e04: s03e04 session starts
+PASS amira s03e04: s03e04 reached the end
+PASS amira s03e05: s03e05 session starts
+PASS amira s03e05: s03e05 reached the end
+PASS amira s04e01: s04e01 session starts
+PASS amira s04e01: s04e01 reached the end
+PASS amira s04e02: s04e02 session starts
+PASS amira s04e02: s04e02 reached the end
+PASS amira s04e03: s04e03 session starts
+PASS amira s04e03: s04e03 reached the end
+PASS amira s04e04: s04e04 session starts
+PASS amira s04e04: s04e04 reached the end
+PASS amira s04e05: s04e05 session starts
+PASS amira s04e05: s04e05 reached the end
+PASS amira s05e01: s05e01 session starts
+PASS amira s05e01: s05e01 reached the end
+PASS amira s05e02: s05e02 session starts
+PASS amira s05e02: s05e02 reached the end
+PASS amira: S05E03 unlocked after S05E02
+PASS amira: s05e03 session starts
+PASS amira: s05e03 reached the end
+PASS amira: life carries over (notice copy)
+PASS amira: question, documents and contact done; appointment card kept
+PASS amira: exactly one contact choice; registered or a second appointment, never both
+PASS amira: hook — the open handover
+PASS amira: values within 0–100, money ≥ 0
+PASS amira: beats for other routes are hidden
+PASS amira: registered (Amira's ID), Amira +1, Becker +1 (the hook only)
+PASS both: reset (preview account)
+PASS both s01e01: s01e01 session starts
+PASS both s01e01: s01e01 reached the end
+PASS both s01e02: s01e02 session starts
+PASS both s01e02: s01e02 reached the end
+PASS both s01e03: s01e03 session starts
+PASS both s01e03: s01e03 reached the end
+PASS both s01e04: s01e04 session starts
+PASS both s01e04: s01e04 reached the end
+PASS both s01e05: s01e05 session starts
+PASS both s01e05: s01e05 reached the end
+PASS both s02e01: s02e01 session starts
+PASS both s02e01: s02e01 reached the end
+PASS both s02e02: s02e02 session starts
+PASS both s02e02: s02e02 reached the end
+PASS both s02e03: s02e03 session starts
+PASS both s02e03: s02e03 reached the end
+PASS both s02e04: s02e04 session starts
+PASS both s02e04: s02e04 reached the end
+PASS both s02e05: s02e05 session starts
+PASS both s02e05: s02e05 reached the end
+PASS both s03e01: s03e01 session starts
+PASS both s03e01: s03e01 reached the end
+PASS both s03e02: s03e02 session starts
+PASS both s03e02: s03e02 reached the end
+PASS both s03e03: s03e03 session starts
+PASS both s03e03: s03e03 reached the end
+PASS both s03e04: s03e04 session starts
+PASS both s03e04: s03e04 reached the end
+PASS both s03e05: s03e05 session starts
+PASS both s03e05: s03e05 reached the end
+PASS both s04e01: s04e01 session starts
+PASS both s04e01: s04e01 reached the end
+PASS both s04e02: s04e02 session starts
+PASS both s04e02: s04e02 reached the end
+PASS both s04e03: s04e03 session starts
+PASS both s04e03: s04e03 reached the end
+PASS both s04e04: s04e04 session starts
+PASS both s04e04: s04e04 reached the end
+PASS both s04e05: s04e05 session starts
+PASS both s04e05: s04e05 reached the end
+PASS both s05e01: s05e01 session starts
+PASS both s05e01: s05e01 reached the end
+PASS both s05e02: s05e02 session starts
+PASS both s05e02: s05e02 reached the end
+PASS both: S05E03 unlocked after S05E02
+PASS both: s05e03 session starts
+PASS both: s05e03 reached the end
+PASS both: life carries over (notice copy)
+PASS both: question, documents and contact done; appointment card kept
+PASS both: exactly one contact choice; registered or a second appointment, never both
+PASS both: hook — the open handover
+PASS both: values within 0–100, money ≥ 0
+PASS both: beats for other routes are hidden
+PASS both: registered, Amira +2, Becker +3
+PASS the next episode is S05E04
+
+170 passed, 0 failed

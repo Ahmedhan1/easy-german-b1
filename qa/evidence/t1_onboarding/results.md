@@ -1,6 +1,6 @@
 # TEST 1 – Onboarding and account
 
-Environment: **local** (local copy (wrangler pages dev, local D1/KV/R2)) · finished 2026-12-14T03:22:57.423Z
+Environment: **local** (local copy (wrangler pages dev, local D1/KV/R2)) · finished 2026-12-14T05:30:55.563Z
 
 Passed 28 · Failed 0 · Blocked 0 · Skipped 0 · console errors 0 · failed requests 0
 

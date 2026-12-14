@@ -1,0 +1,58 @@
+PASS guest: S01E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S01E03 episode file served
+PASS walk: reset (preview account)
+PASS walk S01E01: s01e01 session starts
+PASS walk S01E01: s01e01 reached the end
+PASS walk S01E02: s01e02 session starts
+PASS walk S01E02: s01e02 reached the end
+PASS walk: S01E03 unlocked after S01E02
+PASS walk: s01e03 session starts
+PASS walk: s01e03 reached the end
+PASS walk: life carries over (old key, M-0, handover report)
+PASS walk: rolls and ticket bought, exact prices
+PASS walk: breakfast and ticket ticked, course timetable received
+PASS walk: hook 7:58 on every route
+PASS walk: met Amira
+PASS walk: values within 0–100, money ≥ 0
+PASS walk: beats for other routes are hidden
+PASS walk: on time (school done), market and Lina shown, tram hidden
+PASS walk: Jonas's tip lets Amira hear «line 4»
+PASS wait: reset (preview account)
+PASS wait S01E01: s01e01 session starts
+PASS wait S01E01: s01e01 reached the end
+PASS wait S01E02: s01e02 session starts
+PASS wait S01E02: s01e02 reached the end
+PASS wait: S01E03 unlocked after S01E02
+PASS wait: s01e03 session starts
+PASS wait: s01e03 reached the end
+PASS wait: life carries over (old key, M-0, handover report)
+PASS wait: rolls and ticket bought, exact prices
+PASS wait: breakfast and ticket ticked, course timetable received
+PASS wait: hook 7:58 on every route
+PASS wait: met Amira
+PASS wait: values within 0–100, money ≥ 0
+PASS wait: beats for other routes are hidden
+PASS wait: tram shown, late (school still open), market and message hidden
+PASS write: reset (preview account)
+PASS write S01E01: s01e01 session starts
+PASS write S01E01: s01e01 reached the end
+PASS write S01E02: s01e02 session starts
+PASS write S01E02: s01e02 reached the end
+PASS write: S01E03 unlocked after S01E02
+PASS write: s01e03 session starts
+PASS write: s01e03 reached the end
+PASS write: life carries over (old key, M-0, handover report)
+PASS write: rolls and ticket bought, exact prices
+PASS write: breakfast and ticket ticked, course timetable received
+PASS write: hook 7:58 on every route
+PASS write: met Amira
+PASS write: values within 0–100, money ≥ 0
+PASS write: beats for other routes are hidden
+PASS write: message and tram shown, the school was informed
+PASS write: Sofia hints that someone knows more
+PASS Amira's «line 4» answer needs Jonas's tip
+PASS the timetable question to Sofia only after the hook
+
+56 passed, 0 failed

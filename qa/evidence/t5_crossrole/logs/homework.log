@@ -1,0 +1,32 @@
+PASS weekly plan for A1: 8 weeks, reading/listening/writing/speaking each week + mock exam — week 1, 33 items
+PASS writing and speaking are required, reading/listening practice
+PASS model answer hidden before handing in
+PASS deadline: week 1 = start + 7 days
+PASS dashboard: «This week · Week 1 of 8», the week's homework with deadlines and the next step —  This week · Week 1 of 8Your course: A1 · Subscription until 12 February
+      
+      
+      This week's homework⬜✍️ Ich
+PASS dashboard: first-week guide
+PASS guide stays closed after a reload
+PASS dashboard on the phone: no horizontal overflow
+PASS page: weeks with «This week» open and a progress bar
+PASS skill filter: only writing — 11 
+PASS «Open the exercise» opens the reading text in the app
+PASS phone: no horizontal overflow
+PASS practice (reading) is done at once — done
+PASS writing waits for the trainer, model answer now visible — submitted
+PASS page shows the model answer after handing in
+PASS trainer queue: writing with model answer and week; reading practice not in the queue
+PASS «redo»: student sees «Please revise» with the feedback, model hidden again — redo
+PASS new version: submitted again, the earlier one in the history with the feedback
+PASS queue shows the second try
+PASS reviewed with grade and feedback
+PASS level exam: only required homework counts (practice does not) — total 19, open 18, required 19
+PASS after 30 days: week 5, weeks 1–4 open work is late — week 5
+PASS dashboard after 30 days: week 5 of 8 and the late warning
+PASS trainer overdue list: required work only — Ich stelle mich vor | Mein Tag | Einkaufen
+PASS editor: an edit without week/model keeps them
+PASS editor page: week, skill, required and model fields
+PASS no JS errors
+
+27 passed, 0 failed

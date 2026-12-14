@@ -1,0 +1,182 @@
+{
+ "summary": {
+  "suite": "t4_arcade_student",
+  "title": "TEST 4 – Arcade (every game and stage) – part student",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T05:34:40.647Z",
+  "passed": 11,
+  "failed": 0,
+  "blocked": 0,
+  "skipped": 0,
+  "console_errors": 36,
+  "failed_requests": 36
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ (flag off)",
+   "who": "student@desktop",
+   "step": "arcade closed while the feature flag is off (student)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2806,
+   "evidence": [
+    "qa/evidence/t4_arcade_student/arcade-flag-off/001-arcade-closed-while-the-feature-flag-is-off-student-before.jpg",
+    "qa/evidence/t4_arcade_student/arcade-flag-off/001-arcade-closed-while-the-feature-flag-is-off-student-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/",
+   "who": "student@desktop",
+   "step": "flag on: the hub shows the games of the plan",
+   "status": "Passed",
+   "reason": "",
+   "ms": 180,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade/002-flag-on-the-hub-shows-the-games-of-the-plan-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade/002-flag-on-the-hub-shows-the-games-of-the-plan-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "003",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/",
+   "who": "student@desktop",
+   "step": "mission not done: a start is refused with the reason, no session used",
+   "status": "Passed",
+   "reason": "",
+   "ms": 47,
+   "evidence": [
+    "qa/evidence/t4_arcade_student/arcade/003-mission-not-done-a-start-is-refused-with-the-reason-no-sessi-before.jpg",
+    "qa/evidence/t4_arcade_student/arcade/003-mission-not-done-a-start-is-refused-with-the-reason-no-sessi-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "004",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/",
+   "who": "student@desktop",
+   "step": "learning mission done (3 learning activities today) → play opens",
+   "status": "Passed",
+   "reason": "",
+   "ms": 54,
+   "evidence": [
+    "qa/evidence/t4_arcade_student/arcade/004-learning-mission-done-3-learning-activities-today-play-opens-before.jpg",
+    "qa/evidence/t4_arcade_student/arcade/004-learning-mission-done-3-learning-activities-today-play-opens-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "005",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ last60 c1",
+   "who": "student@desktop",
+   "step": "last60 chapter 1: start, level choice, first scene",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2003,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade-last60-c1/005-last60-chapter-1-start-level-choice-first-scene-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade-last60-c1/005-last60-chapter-1-start-level-choice-first-scene-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "006",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ last60 c1",
+   "who": "student@desktop",
+   "step": "last60: save & exit → hub offers Continue → continue from the checkpoint",
+   "status": "Passed",
+   "reason": "",
+   "ms": 5416,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade-last60-c1/006-last60-save-exit-hub-offers-continue-continue-from-the-check-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade-last60-c1/006-last60-save-exit-hub-offers-continue-continue-from-the-check-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "007",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ lieordie s0101",
+   "who": "student@desktop",
+   "step": "LIE OR DIE: level map and stage 1 intro open",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1997,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade-lieordie-s0101/007-lie-or-die-level-map-and-stage-1-intro-open-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade-lieordie-s0101/007-lie-or-die-level-map-and-stage-1-intro-open-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "008",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ germanlife",
+   "who": "student@desktop",
+   "step": "BUILD YOUR GERMAN LIFE: not released to students yet → card marked «soon», no play button; released → episode list",
+   "status": "Passed",
+   "reason": "",
+   "ms": 214,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade-germanlife/008-build-your-german-life-not-released-to-students-yet-card-mar-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade-germanlife/008-build-your-german-life-not-released-to-students-yet-card-mar-after.jpg"
+   ],
+   "private": true
+  },
+  {
+   "id": "009",
+   "suite": "t4_arcade_student",
+   "route": "GET /api/me/arcade",
+   "who": "student@desktop",
+   "step": "run history and points are kept by the server",
+   "status": "Passed",
+   "reason": "",
+   "ms": 56,
+   "evidence": [
+    "qa/evidence/t4_arcade_student/get-api-me-arcade/009-run-history-and-points-are-kept-by-the-server-before.jpg",
+    "qa/evidence/t4_arcade_student/get-api-me-arcade/009-run-history-and-points-are-kept-by-the-server-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "010",
+   "suite": "t4_arcade_student",
+   "route": "GET /api/me/arcade",
+   "who": "student@desktop",
+   "step": "unreleased chapter (last60 c35) refused for a student",
+   "status": "Passed",
+   "reason": "",
+   "ms": 49,
+   "evidence": [
+    "qa/evidence/t4_arcade_student/get-api-me-arcade/010-unreleased-chapter-last60-c35-refused-for-a-student-before.jpg",
+    "qa/evidence/t4_arcade_student/get-api-me-arcade/010-unreleased-chapter-last60-c35-refused-for-a-student-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "011",
+   "suite": "t4_arcade_student",
+   "route": "/arcade/ (phone)",
+   "who": "student@phone",
+   "step": "phone: hub fits the screen, controls reachable",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1210,
+   "evidence": [
+    "qa/evidence-private/t4_arcade_student/arcade-phone/011-phone-hub-fits-the-screen-controls-reachable-before.jpg",
+    "qa/evidence-private/t4_arcade_student/arcade-phone/011-phone-hub-fits-the-screen-controls-reachable-after.jpg"
+   ],
+   "private": true
+  }
+ ]
+}

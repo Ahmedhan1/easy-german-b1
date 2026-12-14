@@ -1,0 +1,118 @@
+PASS guest: S03E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S03E04 episode file served
+PASS cafe: reset (preview account)
+PASS cafe s01e01: s01e01 session starts
+PASS cafe s01e01: s01e01 reached the end
+PASS cafe s01e02: s01e02 session starts
+PASS cafe s01e02: s01e02 reached the end
+PASS cafe s01e03: s01e03 session starts
+PASS cafe s01e03: s01e03 reached the end
+PASS cafe s01e04: s01e04 session starts
+PASS cafe s01e04: s01e04 reached the end
+PASS cafe s01e05: s01e05 session starts
+PASS cafe s01e05: s01e05 reached the end
+PASS cafe s02e01: s02e01 session starts
+PASS cafe s02e01: s02e01 reached the end
+PASS cafe s02e02: s02e02 session starts
+PASS cafe s02e02: s02e02 reached the end
+PASS cafe s02e03: s02e03 session starts
+PASS cafe s02e03: s02e03 reached the end
+PASS cafe s02e04: s02e04 session starts
+PASS cafe s02e04: s02e04 reached the end
+PASS cafe s02e05: s02e05 session starts
+PASS cafe s02e05: s02e05 reached the end
+PASS cafe s03e01: s03e01 session starts
+PASS cafe s03e01: s03e01 reached the end
+PASS cafe s03e02: s03e02 session starts
+PASS cafe s03e02: s03e02 reached the end
+PASS cafe s03e03: s03e03 session starts
+PASS cafe s03e03: s03e03 reached the end
+PASS cafe: S03E04 unlocked after S03E03
+PASS cafe: s03e04 session starts
+PASS cafe: s03e04 reached the end
+PASS cafe: life carries over (payslip, community fund)
+PASS cafe: offers understood, compared, answered
+PASS cafe: exactly one answer
+PASS cafe: hook — the homework help is the old Room 0 project
+PASS cafe: values within 0–100, money ≥ 0
+PASS cafe: beats for other routes are hidden
+PASS café: still one job, Sofia +2, chose for the people
+PASS centre: reset (preview account)
+PASS centre s01e01: s01e01 session starts
+PASS centre s01e01: s01e01 reached the end
+PASS centre s01e02: s01e02 session starts
+PASS centre s01e02: s01e02 reached the end
+PASS centre s01e03: s01e03 session starts
+PASS centre s01e03: s01e03 reached the end
+PASS centre s01e04: s01e04 session starts
+PASS centre s01e04: s01e04 reached the end
+PASS centre s01e05: s01e05 session starts
+PASS centre s01e05: s01e05 reached the end
+PASS centre s02e01: s02e01 session starts
+PASS centre s02e01: s02e01 reached the end
+PASS centre s02e02: s02e02 session starts
+PASS centre s02e02: s02e02 reached the end
+PASS centre s02e03: s02e03 session starts
+PASS centre s02e03: s02e03 reached the end
+PASS centre s02e04: s02e04 session starts
+PASS centre s02e04: s02e04 reached the end
+PASS centre s02e05: s02e05 session starts
+PASS centre s02e05: s02e05 reached the end
+PASS centre s03e01: s03e01 session starts
+PASS centre s03e01: s03e01 reached the end
+PASS centre s03e02: s03e02 session starts
+PASS centre s03e02: s03e02 reached the end
+PASS centre s03e03: s03e03 session starts
+PASS centre s03e03: s03e03 reached the end
+PASS centre: S03E04 unlocked after S03E03
+PASS centre: s03e04 session starts
+PASS centre: s03e04 reached the end
+PASS centre: life carries over (payslip, community fund)
+PASS centre: offers understood, compared, answered
+PASS centre: exactly one answer
+PASS centre: hook — the homework help is the old Room 0 project
+PASS centre: values within 0–100, money ≥ 0
+PASS centre: beats for other routes are hidden
+PASS centre: two jobs, Becker +1, chose for the future
+PASS both: reset (preview account)
+PASS both s01e01: s01e01 session starts
+PASS both s01e01: s01e01 reached the end
+PASS both s01e02: s01e02 session starts
+PASS both s01e02: s01e02 reached the end
+PASS both s01e03: s01e03 session starts
+PASS both s01e03: s01e03 reached the end
+PASS both s01e04: s01e04 session starts
+PASS both s01e04: s01e04 reached the end
+PASS both s01e05: s01e05 session starts
+PASS both s01e05: s01e05 reached the end
+PASS both s02e01: s02e01 session starts
+PASS both s02e01: s02e01 reached the end
+PASS both s02e02: s02e02 session starts
+PASS both s02e02: s02e02 reached the end
+PASS both s02e03: s02e03 session starts
+PASS both s02e03: s02e03 reached the end
+PASS both s02e04: s02e04 session starts
+PASS both s02e04: s02e04 reached the end
+PASS both s02e05: s02e05 session starts
+PASS both s02e05: s02e05 reached the end
+PASS both s03e01: s03e01 session starts
+PASS both s03e01: s03e01 reached the end
+PASS both s03e02: s03e02 session starts
+PASS both s03e02: s03e02 reached the end
+PASS both s03e03: s03e03 session starts
+PASS both s03e03: s03e03 reached the end
+PASS both: S03E04 unlocked after S03E03
+PASS both: s03e04 session starts
+PASS both: s03e04 reached the end
+PASS both: life carries over (payslip, community fund)
+PASS both: offers understood, compared, answered
+PASS both: exactly one answer
+PASS both: hook — the homework help is the old Room 0 project
+PASS both: values within 0–100, money ≥ 0
+PASS both: beats for other routes are hidden
+PASS both: three jobs, the week follows the seeded event (hard)
+PASS the next episode is S03E05
+
+116 passed, 0 failed

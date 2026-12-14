@@ -1,0 +1,157 @@
+PASS guest: S04E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S04E05 episode file served
+PASS room0: reset (preview account)
+PASS room0 s01e01: s01e01 session starts
+PASS room0 s01e01: s01e01 reached the end
+PASS room0 s01e02: s01e02 session starts
+PASS room0 s01e02: s01e02 reached the end
+PASS room0 s01e03: s01e03 session starts
+PASS room0 s01e03: s01e03 reached the end
+PASS room0 s01e04: s01e04 session starts
+PASS room0 s01e04: s01e04 reached the end
+PASS room0 s01e05: s01e05 session starts
+PASS room0 s01e05: s01e05 reached the end
+PASS room0 s02e01: s02e01 session starts
+PASS room0 s02e01: s02e01 reached the end
+PASS room0 s02e02: s02e02 session starts
+PASS room0 s02e02: s02e02 reached the end
+PASS room0 s02e03: s02e03 session starts
+PASS room0 s02e03: s02e03 reached the end
+PASS room0 s02e04: s02e04 session starts
+PASS room0 s02e04: s02e04 reached the end
+PASS room0 s02e05: s02e05 session starts
+PASS room0 s02e05: s02e05 reached the end
+PASS room0 s03e01: s03e01 session starts
+PASS room0 s03e01: s03e01 reached the end
+PASS room0 s03e02: s03e02 session starts
+PASS room0 s03e02: s03e02 reached the end
+PASS room0 s03e03: s03e03 session starts
+PASS room0 s03e03: s03e03 reached the end
+PASS room0 s03e04: s03e04 session starts
+PASS room0 s03e04: s03e04 reached the end
+PASS room0 s03e05: s03e05 session starts
+PASS room0 s03e05: s03e05 reached the end
+PASS room0 s04e01: s04e01 session starts
+PASS room0 s04e01: s04e01 reached the end
+PASS room0 s04e02: s04e02 session starts
+PASS room0 s04e02: s04e02 reached the end
+PASS room0 s04e03: s04e03 session starts
+PASS room0 s04e03: s04e03 reached the end
+PASS room0 s04e04: s04e04 session starts
+PASS room0 s04e04: s04e04 reached the end
+PASS room0: S04E05 unlocked after S04E04
+PASS room0: s04e05 session starts
+PASS room0: s04e05 reached the end
+PASS room0: life carries over (house rules)
+PASS room0: roles, structure and request done, presented
+PASS room0: exactly one opener and one request
+PASS room0: laptop works
+PASS room0: hook — the agreement, the missing signature; season 4 done
+PASS room0: values within 0–100, money ≥ 0
+PASS room0: beats for other routes are hidden
+PASS room0: you open; Amira +2, Neumann +2
+PASS corner: reset (preview account)
+PASS corner s01e01: s01e01 session starts
+PASS corner s01e01: s01e01 reached the end
+PASS corner s01e02: s01e02 session starts
+PASS corner s01e02: s01e02 reached the end
+PASS corner s01e03: s01e03 session starts
+PASS corner s01e03: s01e03 reached the end
+PASS corner s01e04: s01e04 session starts
+PASS corner s01e04: s01e04 reached the end
+PASS corner s01e05: s01e05 session starts
+PASS corner s01e05: s01e05 reached the end
+PASS corner s02e01: s02e01 session starts
+PASS corner s02e01: s02e01 reached the end
+PASS corner s02e02: s02e02 session starts
+PASS corner s02e02: s02e02 reached the end
+PASS corner s02e03: s02e03 session starts
+PASS corner s02e03: s02e03 reached the end
+PASS corner s02e04: s02e04 session starts
+PASS corner s02e04: s02e04 reached the end
+PASS corner s02e05: s02e05 session starts
+PASS corner s02e05: s02e05 reached the end
+PASS corner s03e01: s03e01 session starts
+PASS corner s03e01: s03e01 reached the end
+PASS corner s03e02: s03e02 session starts
+PASS corner s03e02: s03e02 reached the end
+PASS corner s03e03: s03e03 session starts
+PASS corner s03e03: s03e03 reached the end
+PASS corner s03e04: s03e04 session starts
+PASS corner s03e04: s03e04 reached the end
+PASS corner s03e05: s03e05 session starts
+PASS corner s03e05: s03e05 reached the end
+PASS corner s04e01: s04e01 session starts
+PASS corner s04e01: s04e01 reached the end
+PASS corner s04e02: s04e02 session starts
+PASS corner s04e02: s04e02 reached the end
+PASS corner s04e03: s04e03 session starts
+PASS corner s04e03: s04e03 reached the end
+PASS corner s04e04: s04e04 session starts
+PASS corner s04e04: s04e04 reached the end
+PASS corner: S04E05 unlocked after S04E04
+PASS corner: s04e05 session starts
+PASS corner: s04e05 reached the end
+PASS corner: life carries over (house rules)
+PASS corner: roles, structure and request done, presented
+PASS corner: exactly one opener and one request
+PASS corner: laptop works
+PASS corner: hook — the agreement, the missing signature; season 4 done
+PASS corner: values within 0–100, money ≥ 0
+PASS corner: beats for other routes are hidden
+PASS corner: Amira opens; Jonas +1, Neumann unchanged
+PASS archive: reset (preview account)
+PASS archive s01e01: s01e01 session starts
+PASS archive s01e01: s01e01 reached the end
+PASS archive s01e02: s01e02 session starts
+PASS archive s01e02: s01e02 reached the end
+PASS archive s01e03: s01e03 session starts
+PASS archive s01e03: s01e03 reached the end
+PASS archive s01e04: s01e04 session starts
+PASS archive s01e04: s01e04 reached the end
+PASS archive s01e05: s01e05 session starts
+PASS archive s01e05: s01e05 reached the end
+PASS archive s02e01: s02e01 session starts
+PASS archive s02e01: s02e01 reached the end
+PASS archive s02e02: s02e02 session starts
+PASS archive s02e02: s02e02 reached the end
+PASS archive s02e03: s02e03 session starts
+PASS archive s02e03: s02e03 reached the end
+PASS archive s02e04: s02e04 session starts
+PASS archive s02e04: s02e04 reached the end
+PASS archive s02e05: s02e05 session starts
+PASS archive s02e05: s02e05 reached the end
+PASS archive s03e01: s03e01 session starts
+PASS archive s03e01: s03e01 reached the end
+PASS archive s03e02: s03e02 session starts
+PASS archive s03e02: s03e02 reached the end
+PASS archive s03e03: s03e03 session starts
+PASS archive s03e03: s03e03 reached the end
+PASS archive s03e04: s03e04 session starts
+PASS archive s03e04: s03e04 reached the end
+PASS archive s03e05: s03e05 session starts
+PASS archive s03e05: s03e05 reached the end
+PASS archive s04e01: s04e01 session starts
+PASS archive s04e01: s04e01 reached the end
+PASS archive s04e02: s04e02 session starts
+PASS archive s04e02: s04e02 reached the end
+PASS archive s04e03: s04e03 session starts
+PASS archive s04e03: s04e03 reached the end
+PASS archive s04e04: s04e04 session starts
+PASS archive s04e04: s04e04 reached the end
+PASS archive: S04E05 unlocked after S04E04
+PASS archive: s04e05 session starts
+PASS archive: s04e05 reached the end
+PASS archive: life carries over (house rules)
+PASS archive: roles, structure and request done, presented
+PASS archive: exactly one opener and one request
+PASS archive: laptop works
+PASS archive: hook — the agreement, the missing signature; season 4 done
+PASS archive: values within 0–100, money ≥ 0
+PASS archive: beats for other routes are hidden
+PASS archive: Lina +2 (welcome, request), Neumann +2
+PASS the next episode is S05E01
+
+155 passed, 0 failed

@@ -1,0 +1,124 @@
+PASS desktop: preview account
+PASS desktop: fresh life
+PASS desktop: game card in the Arcade hub
+PASS desktop 01_hub: axe WCAG 2.1 AA 
+PASS desktop 02_episodes: axe WCAG 2.1 AA 
+PASS desktop: episode title screen
+PASS desktop 03_title: axe WCAG 2.1 AA 
+PASS desktop: first voiced line with caption
+PASS desktop: German caption marked lang=de, ltr
+PASS desktop: voice file requested
+PASS desktop 04_arrival: axe WCAG 2.1 AA 
+PASS desktop: restrained camera move on the shot
+PASS desktop: optional hotspot on the house
+PASS desktop: hotspot opens a close look
+PASS desktop: hotspot marked as seen
+PASS desktop: hallway with hotspots
+PASS desktop: every hotspot at least 44 px (201,79,113,79,79)
+PASS desktop: continue locked until 3 things are found
+PASS desktop 05_explore: axe WCAG 2.1 AA 
+PASS desktop: names on the mailboxes are HTML, not baked into the picture
+PASS desktop 06_insert_mailbox: axe WCAG 2.1 AA 
+PASS desktop: 2 found
+PASS desktop: list offers Continue
+PASS desktop: after reload: back in the hallway, mailbox still found
+PASS desktop: continue open after 3 finds
+PASS desktop: dialogue choices with Lina
+PASS desktop: 4 dialogue choices
+PASS desktop: model sentence audio for a choice
+PASS desktop 07_dialogue: axe WCAG 2.1 AA 
+PASS desktop: after "slower, please" the choices come back
+PASS desktop: asked choice marked
+PASS desktop: Lina's goal: second dialogue
+PASS desktop: decision cards
+PASS desktop: 4 options
+PASS desktop: trade-offs shown on every card before choosing
+PASS desktop: Lina staying changes what the courtyard option says
+PASS desktop 08_decision: axe WCAG 2.1 AA 
+PASS desktop: confirm step before committing
+PASS desktop: state change shown
+PASS desktop: Jonas dialogue
+PASS desktop: the key tag with "0" (HTML overlay)
+PASS desktop: overlay reads 0
+PASS desktop 10_tag: axe WCAG 2.1 AA 
+PASS desktop: recap
+PASS desktop: recap lists relationships
+PASS desktop: recap: decisions, phrases, journal, changes
+PASS desktop 11_recap: axe WCAG 2.1 AA 
+PASS desktop 12_tasks: axe WCAG 2.1 AA 
+PASS desktop 12_map: axe WCAG 2.1 AA 
+PASS desktop 13_people: axe WCAG 2.1 AA 
+PASS desktop 13_journal: axe WCAG 2.1 AA 
+PASS desktop 13_wallet: axe WCAG 2.1 AA 
+PASS desktop 13_settings: axe WCAG 2.1 AA 
+PASS desktop: money labelled fictional
+PASS desktop: episode marked done
+PASS desktop 14_done: axe WCAG 2.1 AA 
+PASS desktop: server life matches what was played
+PASS desktop: s01e02 played to its recap
+PASS desktop: s01e02 recap quotes the closing line
+PASS desktop: s01e02 recap ends with /Der erste Morgen/
+PASS desktop: s07e05 played to its recap
+PASS desktop: s07e05 recap quotes the closing line
+PASS desktop: s07e05 recap ends with /last episode of the story|letzte Folge der Geschichte|آخر حلقة في القصة/
+PASS desktop 15_finale_recap: axe WCAG 2.1 AA 
+PASS desktop: no script errors 
+PASS mobile: preview account
+PASS mobile: fresh life
+PASS mobile: game card in the Arcade hub
+PASS mobile 01_hub: axe WCAG 2.1 AA 
+PASS mobile 02_episodes: axe WCAG 2.1 AA 
+PASS mobile: episode title screen
+PASS mobile 03_title: axe WCAG 2.1 AA 
+PASS mobile: first voiced line with caption
+PASS mobile: German caption marked lang=de, ltr
+PASS mobile: voice file requested
+PASS mobile 04_arrival: axe WCAG 2.1 AA 
+PASS mobile: reduced motion – no camera moves
+PASS mobile: optional hotspot on the house
+PASS mobile: hotspot opens a close look
+PASS mobile: hotspot marked as seen
+PASS mobile: hallway with hotspots
+PASS mobile: every hotspot at least 44 px (88,44,49,44,44)
+PASS mobile: continue locked until 3 things are found
+PASS mobile 05_explore: axe WCAG 2.1 AA 
+PASS mobile: names on the mailboxes are HTML, not baked into the picture
+PASS mobile 06_insert_mailbox: axe WCAG 2.1 AA 
+PASS mobile: 2 found
+PASS mobile: list offers Continue
+PASS mobile: after reload: back in the hallway, mailbox still found
+PASS mobile: continue open after 3 finds
+PASS mobile: dialogue choices with Lina
+PASS mobile: 4 dialogue choices
+PASS mobile: model sentence audio for a choice
+PASS mobile 07_dialogue: axe WCAG 2.1 AA 
+PASS mobile: after "slower, please" the choices come back
+PASS mobile: asked choice marked
+PASS mobile: Lina's goal: second dialogue
+PASS mobile: decision cards
+PASS mobile: 4 options
+PASS mobile: trade-offs shown on every card before choosing
+PASS mobile: Lina staying changes what the courtyard option says
+PASS mobile 08_decision: axe WCAG 2.1 AA 
+PASS mobile: confirm step before committing
+PASS mobile: state change shown
+PASS mobile: Jonas dialogue
+PASS mobile: the key tag with "0" (HTML overlay)
+PASS mobile: overlay reads 0
+PASS mobile 10_tag: axe WCAG 2.1 AA 
+PASS mobile: recap
+PASS mobile: recap lists relationships
+PASS mobile: recap: decisions, phrases, journal, changes
+PASS mobile 11_recap: axe WCAG 2.1 AA 
+PASS mobile 12_tasks: axe WCAG 2.1 AA 
+PASS mobile 12_map: axe WCAG 2.1 AA 
+PASS mobile 13_people: axe WCAG 2.1 AA 
+PASS mobile 13_journal: axe WCAG 2.1 AA 
+PASS mobile 13_wallet: axe WCAG 2.1 AA 
+PASS mobile 13_settings: axe WCAG 2.1 AA 
+PASS mobile: money labelled fictional
+PASS mobile: episode marked done
+PASS mobile 14_done: axe WCAG 2.1 AA 
+PASS mobile: server life matches what was played
+PASS mobile: no script errors 
+123 passed, 0 failed

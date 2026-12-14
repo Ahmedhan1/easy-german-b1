@@ -14,12 +14,14 @@ const day = new Date().toISOString().slice(0, 10);
 const yes = async (p) => { const b = await p.waitForSelector('.ov[role=dialog] [data-v="1"]', { timeout: 5000 }).catch(() => null); if (b) await b.click(); return !!b; };
 
 (async () => {
-  const S = await suite('t4_arcade', { title: 'TEST 4 – Arcade (every game and stage)' }).start();
+  // T4_PART=student (part A only) | deep (part B only) | all (default); each part has its own evidence folder when split
+  const PART = process.env.T4_PART || 'all';
+  const S = await suite(PART === 'all' ? 't4_arcade' : `t4_arcade_${PART}`, { title: `TEST 4 – Arcade (every game and stage)${PART === 'all' ? '' : ' – part ' + PART}` }).start();
   sql('DELETE FROM hits');
   const admin = http(); await admin.call('/api/admin/login', { password: ADMIN_PW });
   const before = (sql("SELECT value FROM settings WHERE key = 'arcade'")[0] || {}).value || null;
   const setArc = async (v) => { const r = await admin.call('/api/admin/settings', { arcade: v }, 'PUT'); if (!(r.j && r.j.ok)) throw new Error('settings ' + r.t.slice(0, 160)); };
-  try {
+  if (PART !== "deep") try {
     await setArc({ enabled: false });
     const st = await student('t4', { enrol: ['A1', 'A2', 'B1', 'B2'], pkg: 'komplett' });
     const A = await S.person('student', 'desktop', { keep: true }), p = A.page;
@@ -68,9 +70,11 @@ const yes = async (p) => { const b = await p.waitForSelector('.ov[role=dialog] [
       }, { at: '/arcade/ lieordie s0101', private: true });
     } else S.skip('LIE OR DIE as a student', 'not in this plan', '/arcade/ lieordie');
     if ((A0.games || []).includes('germanlife')) {
-      await S.step(A, 'BUILD YOUR GERMAN LIFE: episode list opens', async () => {
-        await p.goto(BASE + '/arcade/'); await p.waitForSelector('[data-life]', { timeout: 15000 }); await p.click('[data-life]'); await p.waitForTimeout(1500);
-        return (await p.$$('.gep')).length > 0 || ((await p.textContent('body')).length > 100 ? { skip: 'no released episode for students (staff only)' } : 'empty');
+      await S.step(A, 'BUILD YOUR GERMAN LIFE: not released to students yet → card marked «soon», no play button; released → episode list', async () => {
+        await p.goto(BASE + '/arcade/'); await p.waitForSelector('.games', { timeout: 15000 });
+        const rel = ((A0.released || {}).germanlife || []).length, btn = await p.$('[data-life]');
+        if (!rel) return (!btn && (await p.$$('.game.soon')).length >= 1) || `unreleased game: play button ${!!btn}, soon cards ${(await p.$$('.game.soon')).length}`;
+        await btn.click(); await yes(p); await p.waitForTimeout(1500); return (await p.$$('.gep')).length > 0 || 'no episode list';
       }, { at: '/arcade/ germanlife', private: true });
     } else S.skip('BUILD YOUR GERMAN LIFE as a student', 'not in this plan', '/arcade/ germanlife');
     await S.step(A, 'run history and points are kept by the server', async () => {
@@ -96,7 +100,7 @@ const yes = async (p) => { const b = await p.waitForSelector('.ov[role=dialog] [
     ['arcade_play.js', 'last60 chapter 1 in the browser to the debrief', 15], ['lod_all.js', 'LIE OR DIE: all 35 stages through the API', 15], ['lod_play.js', 'LIE OR DIE stage 1 in the browser (desktop + phone), axe', 20],
     ['life_play.js', 'GERMAN LIFE S01E01 in the browser (desktop + phone), axe', 20], ['life_api.js', 'GERMAN LIFE server rules', 10],
     ...fs.readdirSync(path.join(ROOT, '10_platform', 'tests')).filter((f) => /^life_s\d\de\d\d\.js$/.test(f)).sort().map((f) => [f, `GERMAN LIFE episode ${f.slice(5, 11).toUpperCase()} played through`, 10])];
-  for (const [f, label, mins] of deep) {
+  for (const [f, label, mins] of (PART === "student" ? [] : deep)) {
     await S.step(null, label, async () => {
       sql('DELETE FROM hits');
       const r = spawnSync('node', [`tests/${f}`], { cwd: path.join(ROOT, '10_platform'), env, encoding: 'utf8', timeout: mins * 60e3, maxBuffer: 64 << 20 });

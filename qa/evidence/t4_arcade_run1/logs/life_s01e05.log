@@ -1,0 +1,67 @@
+PASS guest: S01E05 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S01E05 episode file served
+PASS weekly: reset (preview account)
+PASS weekly s01e01: s01e01 session starts
+PASS weekly s01e01: s01e01 reached the end
+PASS weekly s01e02: s01e02 session starts
+PASS weekly s01e02: s01e02 reached the end
+PASS weekly s01e03: s01e03 session starts
+PASS weekly s01e03: s01e03 reached the end
+PASS weekly s01e04: s01e04 session starts
+PASS weekly s01e04: s01e04 reached the end
+PASS weekly: S01E05 unlocked after S01E04
+PASS weekly: s01e05 session starts
+PASS weekly: s01e05 reached the end
+PASS weekly: life carries over (old key, M-0, 1962 plan, Becker)
+PASS weekly: house meeting held
+PASS weekly: rota agreed
+PASS weekly: hook tag M-0 on every route
+PASS weekly: values within 0–100, money ≥ 0
+PASS weekly: beats for other routes are hidden
+PASS weekly: rota in the inventory, weekly plan shown, others hidden
+PASS weekly: Frau Neumann told about the tag (checklist done)
+PASS free: reset (preview account)
+PASS free s01e01: s01e01 session starts
+PASS free s01e01: s01e01 reached the end
+PASS free s01e02: s01e02 session starts
+PASS free s01e02: s01e02 reached the end
+PASS free s01e03: s01e03 session starts
+PASS free s01e03: s01e03 reached the end
+PASS free s01e04: s01e04 session starts
+PASS free s01e04: s01e04 reached the end
+PASS free: S01E05 unlocked after S01E04
+PASS free: s01e05 session starts
+PASS free: s01e05 reached the end
+PASS free: life carries over (old key, M-0, 1962 plan, Becker)
+PASS free: house meeting held
+PASS free: rota agreed
+PASS free: hook tag M-0 on every route
+PASS free: values within 0–100, money ≥ 0
+PASS free: beats for other routes are hidden
+PASS free: no rota item, review deadline day 12
+PASS free: free plan shown, others hidden
+PASS free: tag kept secret, checklist item stays open
+PASS more: reset (preview account)
+PASS more s01e01: s01e01 session starts
+PASS more s01e01: s01e01 reached the end
+PASS more s01e02: s01e02 session starts
+PASS more s01e02: s01e02 reached the end
+PASS more s01e03: s01e03 session starts
+PASS more s01e03: s01e03 reached the end
+PASS more s01e04: s01e04 session starts
+PASS more s01e04: s01e04 reached the end
+PASS more: S01E05 unlocked after S01E04
+PASS more: s01e05 session starts
+PASS more: s01e05 reached the end
+PASS more: life carries over (old key, M-0, 1962 plan, Becker)
+PASS more: house meeting held
+PASS more: rota agreed
+PASS more: hook tag M-0 on every route
+PASS more: values within 0–100, money ≥ 0
+PASS more: beats for other routes are hidden
+PASS more: rota in the inventory, more-plan shown
+PASS the next episode is season 2
+
+65 passed, 0 failed

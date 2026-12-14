@@ -1,0 +1,178 @@
+PASS guest: S05E04 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S05E04 episode file served
+PASS envelope: reset (preview account)
+PASS envelope s01e01: s01e01 session starts
+PASS envelope s01e01: s01e01 reached the end
+PASS envelope s01e02: s01e02 session starts
+PASS envelope s01e02: s01e02 reached the end
+PASS envelope s01e03: s01e03 session starts
+PASS envelope s01e03: s01e03 reached the end
+PASS envelope s01e04: s01e04 session starts
+PASS envelope s01e04: s01e04 reached the end
+PASS envelope s01e05: s01e05 session starts
+PASS envelope s01e05: s01e05 reached the end
+PASS envelope s02e01: s02e01 session starts
+PASS envelope s02e01: s02e01 reached the end
+PASS envelope s02e02: s02e02 session starts
+PASS envelope s02e02: s02e02 reached the end
+PASS envelope s02e03: s02e03 session starts
+PASS envelope s02e03: s02e03 reached the end
+PASS envelope s02e04: s02e04 session starts
+PASS envelope s02e04: s02e04 reached the end
+PASS envelope s02e05: s02e05 session starts
+PASS envelope s02e05: s02e05 reached the end
+PASS envelope s03e01: s03e01 session starts
+PASS envelope s03e01: s03e01 reached the end
+PASS envelope s03e02: s03e02 session starts
+PASS envelope s03e02: s03e02 reached the end
+PASS envelope s03e03: s03e03 session starts
+PASS envelope s03e03: s03e03 reached the end
+PASS envelope s03e04: s03e04 session starts
+PASS envelope s03e04: s03e04 reached the end
+PASS envelope s03e05: s03e05 session starts
+PASS envelope s03e05: s03e05 reached the end
+PASS envelope s04e01: s04e01 session starts
+PASS envelope s04e01: s04e01 reached the end
+PASS envelope s04e02: s04e02 session starts
+PASS envelope s04e02: s04e02 reached the end
+PASS envelope s04e03: s04e03 session starts
+PASS envelope s04e03: s04e03 reached the end
+PASS envelope s04e04: s04e04 session starts
+PASS envelope s04e04: s04e04 reached the end
+PASS envelope s04e05: s04e05 session starts
+PASS envelope s04e05: s04e05 reached the end
+PASS envelope s05e01: s05e01 session starts
+PASS envelope s05e01: s05e01 reached the end
+PASS envelope s05e02: s05e02 session starts
+PASS envelope s05e02: s05e02 reached the end
+PASS envelope s05e03: s05e03 session starts
+PASS envelope s05e03: s05e03 reached the end
+PASS envelope: S05E04 unlocked after S05E03
+PASS envelope: s05e04 session starts
+PASS envelope: s05e04 reached the end
+PASS envelope: life carries over (handover note)
+PASS envelope: original, data and delivery done; folder kept; own form saved from the copier
+PASS envelope: exactly one delivery
+PASS envelope: hook — attachment 2 is missing
+PASS envelope: values within 0–100, money ≥ 0
+PASS envelope: beats for other routes are hidden
+PASS envelope: original kept, minimal data; Neumann +2, Jonas +1
+PASS chat: reset (preview account)
+PASS chat s01e01: s01e01 session starts
+PASS chat s01e01: s01e01 reached the end
+PASS chat s01e02: s01e02 session starts
+PASS chat s01e02: s01e02 reached the end
+PASS chat s01e03: s01e03 session starts
+PASS chat s01e03: s01e03 reached the end
+PASS chat s01e04: s01e04 session starts
+PASS chat s01e04: s01e04 reached the end
+PASS chat s01e05: s01e05 session starts
+PASS chat s01e05: s01e05 reached the end
+PASS chat s02e01: s02e01 session starts
+PASS chat s02e01: s02e01 reached the end
+PASS chat s02e02: s02e02 session starts
+PASS chat s02e02: s02e02 reached the end
+PASS chat s02e03: s02e03 session starts
+PASS chat s02e03: s02e03 reached the end
+PASS chat s02e04: s02e04 session starts
+PASS chat s02e04: s02e04 reached the end
+PASS chat s02e05: s02e05 session starts
+PASS chat s02e05: s02e05 reached the end
+PASS chat s03e01: s03e01 session starts
+PASS chat s03e01: s03e01 reached the end
+PASS chat s03e02: s03e02 session starts
+PASS chat s03e02: s03e02 reached the end
+PASS chat s03e03: s03e03 session starts
+PASS chat s03e03: s03e03 reached the end
+PASS chat s03e04: s03e04 session starts
+PASS chat s03e04: s03e04 reached the end
+PASS chat s03e05: s03e05 session starts
+PASS chat s03e05: s03e05 reached the end
+PASS chat s04e01: s04e01 session starts
+PASS chat s04e01: s04e01 reached the end
+PASS chat s04e02: s04e02 session starts
+PASS chat s04e02: s04e02 reached the end
+PASS chat s04e03: s04e03 session starts
+PASS chat s04e03: s04e03 reached the end
+PASS chat s04e04: s04e04 session starts
+PASS chat s04e04: s04e04 reached the end
+PASS chat s04e05: s04e05 session starts
+PASS chat s04e05: s04e05 reached the end
+PASS chat s05e01: s05e01 session starts
+PASS chat s05e01: s05e01 reached the end
+PASS chat s05e02: s05e02 session starts
+PASS chat s05e02: s05e02 reached the end
+PASS chat s05e03: s05e03 session starts
+PASS chat s05e03: s05e03 reached the end
+PASS chat: S05E04 unlocked after S05E03
+PASS chat: s05e04 session starts
+PASS chat: s05e04 reached the end
+PASS chat: life carries over (handover note)
+PASS chat: original, data and delivery done; folder kept; own form saved from the copier
+PASS chat: exactly one delivery
+PASS chat: hook — attachment 2 is missing
+PASS chat: values within 0–100, money ≥ 0
+PASS chat: beats for other routes are hidden
+PASS chat: not forwarded — a warning only
+PASS email: reset (preview account)
+PASS email s01e01: s01e01 session starts
+PASS email s01e01: s01e01 reached the end
+PASS email s01e02: s01e02 session starts
+PASS email s01e02: s01e02 reached the end
+PASS email s01e03: s01e03 session starts
+PASS email s01e03: s01e03 reached the end
+PASS email s01e04: s01e04 session starts
+PASS email s01e04: s01e04 reached the end
+PASS email s01e05: s01e05 session starts
+PASS email s01e05: s01e05 reached the end
+PASS email s02e01: s02e01 session starts
+PASS email s02e01: s02e01 reached the end
+PASS email s02e02: s02e02 session starts
+PASS email s02e02: s02e02 reached the end
+PASS email s02e03: s02e03 session starts
+PASS email s02e03: s02e03 reached the end
+PASS email s02e04: s02e04 session starts
+PASS email s02e04: s02e04 reached the end
+PASS email s02e05: s02e05 session starts
+PASS email s02e05: s02e05 reached the end
+PASS email s03e01: s03e01 session starts
+PASS email s03e01: s03e01 reached the end
+PASS email s03e02: s03e02 session starts
+PASS email s03e02: s03e02 reached the end
+PASS email s03e03: s03e03 session starts
+PASS email s03e03: s03e03 reached the end
+PASS email s03e04: s03e04 session starts
+PASS email s03e04: s03e04 reached the end
+PASS email s03e05: s03e05 session starts
+PASS email s03e05: s03e05 reached the end
+PASS email s04e01: s04e01 session starts
+PASS email s04e01: s04e01 reached the end
+PASS email s04e02: s04e02 session starts
+PASS email s04e02: s04e02 reached the end
+PASS email s04e03: s04e03 session starts
+PASS email s04e03: s04e03 reached the end
+PASS email s04e04: s04e04 session starts
+PASS email s04e04: s04e04 reached the end
+PASS email s04e05: s04e05 session starts
+PASS email s04e05: s04e05 reached the end
+PASS email s05e01: s05e01 session starts
+PASS email s05e01: s05e01 reached the end
+PASS email s05e02: s05e02 session starts
+PASS email s05e02: s05e02 reached the end
+PASS email s05e03: s05e03 session starts
+PASS email s05e03: s05e03 reached the end
+PASS email: S05E04 unlocked after S05E03
+PASS email: s05e04 session starts
+PASS email: s05e04 reached the end
+PASS email: life carries over (handover note)
+PASS email: original, data and delivery done; folder kept; own form saved from the copier
+PASS email: exactly one delivery
+PASS email: hook — attachment 2 is missing
+PASS email: values within 0–100, money ≥ 0
+PASS email: beats for other routes are hidden
+PASS email: Jonas +2 (copy, scan), never leaked
+PASS the next episode is S05E05
+
+176 passed, 0 failed

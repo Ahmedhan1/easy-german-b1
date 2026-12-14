@@ -1,0 +1,420 @@
+{
+ "summary": {
+  "suite": "t5_crossrole",
+  "title": "TEST 5 – Cross-role (student, trainer, admin)",
+  "env": "local",
+  "base": "local copy (wrangler pages dev, local D1/KV/R2)",
+  "finished": "2026-12-14T05:38:50.770Z",
+  "passed": 28,
+  "failed": 0,
+  "blocked": 0,
+  "skipped": 0,
+  "console_errors": 0,
+  "failed_requests": 0
+ },
+ "results": [
+  {
+   "id": "001",
+   "suite": "t5_crossrole",
+   "route": "/admin/",
+   "who": "admin@desktop",
+   "step": "admin signs in to the panel",
+   "status": "Passed",
+   "reason": "",
+   "ms": 824,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin/001-admin-signs-in-to-the-panel-before.jpg",
+    "qa/evidence/t5_crossrole/admin/001-admin-signs-in-to-the-panel-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "002",
+   "suite": "t5_crossrole",
+   "route": "/admin/#trainers",
+   "who": "admin@desktop",
+   "step": "admin adds two trainers",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1388,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-trainers/002-admin-adds-two-trainers-before.jpg",
+    "qa/evidence/t5_crossrole/admin-trainers/002-admin-adds-two-trainers-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "003",
+   "suite": "t5_crossrole",
+   "route": "/admin/#students",
+   "who": "admin@desktop",
+   "step": "admin enrols student 1 with trainer 1 and student 2 with trainer 2 (students view)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6534,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-students/003-admin-enrols-student-1-with-trainer-1-and-student-2-with-tra-before.jpg",
+    "qa/evidence/t5_crossrole/admin-students/003-admin-enrols-student-1-with-trainer-1-and-student-2-with-tra-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "004",
+   "suite": "t5_crossrole",
+   "route": "/app/#hw",
+   "who": "student@phone",
+   "step": "student hands in a required homework in the app",
+   "status": "Passed",
+   "reason": "",
+   "ms": 4445,
+   "evidence": [
+    "qa/evidence/t5_crossrole/app-hw/004-student-hands-in-a-required-homework-in-the-app-before.jpg",
+    "qa/evidence/t5_crossrole/app-hw/004-student-hands-in-a-required-homework-in-the-app-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "005",
+   "suite": "t5_crossrole",
+   "route": "/app/#msgs",
+   "who": "student@phone",
+   "step": "student writes a message to the trainer",
+   "status": "Passed",
+   "reason": "",
+   "ms": 960,
+   "evidence": [
+    "qa/evidence/t5_crossrole/app-msgs/005-student-writes-a-message-to-the-trainer-before.jpg",
+    "qa/evidence/t5_crossrole/app-msgs/005-student-writes-a-message-to-the-trainer-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "006",
+   "suite": "t5_crossrole",
+   "route": "/admin/ (trainer)",
+   "who": "trainer@tablet",
+   "step": "trainer signs in to the panel",
+   "status": "Passed",
+   "reason": "",
+   "ms": 712,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-trainer/006-trainer-signs-in-to-the-panel-before.jpg",
+    "qa/evidence/t5_crossrole/admin-trainer/006-trainer-signs-in-to-the-panel-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "007",
+   "suite": "t5_crossrole",
+   "route": "/admin/#queue (trainer)",
+   "who": "trainer@tablet",
+   "step": "queue shows own student's homework, not the other trainer's student",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3478,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-queue-trainer/007-queue-shows-own-student-s-homework-not-the-other-trainer-s-s-before.jpg",
+    "qa/evidence/t5_crossrole/admin-queue-trainer/007-queue-shows-own-student-s-homework-not-the-other-trainer-s-s-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "008",
+   "suite": "t5_crossrole",
+   "route": "/admin/#queue (trainer)",
+   "who": "trainer@tablet",
+   "step": "trainer cannot open the other trainer's student messages or write to them",
+   "status": "Passed",
+   "reason": "",
+   "ms": 69,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-queue-trainer/008-trainer-cannot-open-the-other-trainer-s-student-messages-or--before.jpg",
+    "qa/evidence/t5_crossrole/admin-queue-trainer/008-trainer-cannot-open-the-other-trainer-s-student-messages-or--after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "009",
+   "suite": "t5_crossrole",
+   "route": "/admin/#queue (trainer)",
+   "who": "trainer@tablet",
+   "step": "grading without a grade is refused; with grade and feedback it is saved",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1931,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-queue-trainer/009-grading-without-a-grade-is-refused-with-grade-and-feedback-i-before.jpg",
+    "qa/evidence/t5_crossrole/admin-queue-trainer/009-grading-without-a-grade-is-refused-with-grade-and-feedback-i-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "010",
+   "suite": "t5_crossrole",
+   "route": "/admin/#inbox (trainer)",
+   "who": "trainer@tablet",
+   "step": "trainer answers the student message",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1262,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-inbox-trainer/010-trainer-answers-the-student-message-before.jpg",
+    "qa/evidence/t5_crossrole/admin-inbox-trainer/010-trainer-answers-the-student-message-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "011",
+   "suite": "t5_crossrole",
+   "route": "/app/#hw (feedback)",
+   "who": "student@phone",
+   "step": "student sees grade, feedback and the trainer's reply",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1609,
+   "evidence": [
+    "qa/evidence/t5_crossrole/app-hw-feedback/011-student-sees-grade-feedback-and-the-trainer-s-reply-before.jpg",
+    "qa/evidence/t5_crossrole/app-hw-feedback/011-student-sees-grade-feedback-and-the-trainer-s-reply-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "012",
+   "suite": "t5_crossrole",
+   "route": "/admin/#students (pause)",
+   "who": "admin@desktop",
+   "step": "admin pauses the student: homework/files closed for the student, data kept",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2839,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-students-pause/012-admin-pauses-the-student-homework-files-closed-for-the-stude-before.jpg",
+    "qa/evidence/t5_crossrole/admin-students-pause/012-admin-pauses-the-student-homework-files-closed-for-the-stude-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "013",
+   "suite": "t5_crossrole",
+   "route": "/admin/#students (pause)",
+   "who": "admin@desktop",
+   "step": "admin activates again: the student's work is all still there",
+   "status": "Passed",
+   "reason": "",
+   "ms": 3014,
+   "evidence": [
+    "qa/evidence/t5_crossrole/admin-students-pause/013-admin-activates-again-the-student-s-work-is-all-still-there-before.jpg",
+    "qa/evidence/t5_crossrole/admin-students-pause/013-admin-activates-again-the-student-s-work-is-all-still-there-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "014",
+   "suite": "t5_crossrole",
+   "route": "permissions",
+   "who": "-",
+   "step": "visitor, student and trainer are refused on owner-only admin routes",
+   "status": "Passed",
+   "reason": "",
+   "ms": 86,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "015",
+   "suite": "t5_crossrole",
+   "route": "permissions",
+   "who": "-",
+   "step": "a student cannot read another student's files or recordings",
+   "status": "Passed",
+   "reason": "",
+   "ms": 8,
+   "evidence": [],
+   "private": false
+  },
+  {
+   "id": "016",
+   "suite": "t5_crossrole",
+   "route": "/app/ (two devices)",
+   "who": "student@desktop",
+   "step": "same student on a second device at the same time: both sessions work, data the same",
+   "status": "Passed",
+   "reason": "",
+   "ms": 1086,
+   "evidence": [
+    "qa/evidence/t5_crossrole/app-two-devices/016-same-student-on-a-second-device-at-the-same-time-both-sessio-before.jpg",
+    "qa/evidence/t5_crossrole/app-two-devices/016-same-student-on-a-second-device-at-the-same-time-both-sessio-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "017",
+   "suite": "t5_crossrole",
+   "route": "/app/#shop",
+   "who": "buyer@phone",
+   "step": "subscription: package chosen → payment step with InstaPay details (no real payment)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2606,
+   "evidence": [
+    "qa/evidence/t5_crossrole/app-shop/017-subscription-package-chosen-payment-step-with-instapay-detai-before.jpg",
+    "qa/evidence/t5_crossrole/app-shop/017-subscription-package-chosen-payment-step-with-instapay-detai-after.jpg"
+   ],
+   "private": false
+  },
+  {
+   "id": "018",
+   "suite": "t5_crossrole",
+   "route": "deep: roles.js",
+   "who": "-",
+   "step": "roles: who sees which homework, recording, message, exam",
+   "status": "Passed",
+   "reason": "",
+   "ms": 11601,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/roles.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "019",
+   "suite": "t5_crossrole",
+   "route": "deep: perms.js",
+   "who": "-",
+   "step": "trainer permissions chosen by the admin; preview account",
+   "status": "Passed",
+   "reason": "",
+   "ms": 12095,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/perms.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "020",
+   "suite": "t5_crossrole",
+   "route": "deep: adminstudents.js",
+   "who": "-",
+   "step": "admin student management (archive, delete rules, audit, export, payments role)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 23395,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/adminstudents.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "021",
+   "suite": "t5_crossrole",
+   "route": "deep: subscribe.js",
+   "who": "-",
+   "step": "subscription with InstaPay receipt (mock) → approval → enrolment",
+   "status": "Passed",
+   "reason": "",
+   "ms": 22808,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/subscribe.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "022",
+   "suite": "t5_crossrole",
+   "route": "deep: shop.js",
+   "who": "-",
+   "step": "PDF shop: order, receipt, admin approval, download",
+   "status": "Passed",
+   "reason": "",
+   "ms": 6588,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/shop.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "023",
+   "suite": "t5_crossrole",
+   "route": "deep: bookshadow.js",
+   "who": "-",
+   "step": "book shadowing recording → trainer review → feedback",
+   "status": "Passed",
+   "reason": "",
+   "ms": 30105,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/bookshadow.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "024",
+   "suite": "t5_crossrole",
+   "route": "deep: sessions.js",
+   "who": "-",
+   "step": "log out everywhere; Google sign-in rate limit",
+   "status": "Passed",
+   "reason": "",
+   "ms": 2928,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/sessions.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "025",
+   "suite": "t5_crossrole",
+   "route": "deep: homework.js",
+   "who": "-",
+   "step": "homework plan, redo, history, deadlines",
+   "status": "Passed",
+   "reason": "",
+   "ms": 28853,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/homework.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "026",
+   "suite": "t5_crossrole",
+   "route": "deep: apisweep.js",
+   "who": "-",
+   "step": "every API route × every role (authorisation sweep)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 26428,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/apisweep.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "027",
+   "suite": "t5_crossrole",
+   "route": "deep: entitlements.js",
+   "who": "-",
+   "step": "package entitlements: what opens per plan",
+   "status": "Passed",
+   "reason": "",
+   "ms": 30447,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/entitlements.log"
+   ],
+   "private": false
+  },
+  {
+   "id": "028",
+   "suite": "t5_crossrole",
+   "route": "deep: plan_access.js",
+   "who": "-",
+   "step": "sections per package (locked but visible)",
+   "status": "Passed",
+   "reason": "",
+   "ms": 11160,
+   "evidence": [
+    "qa/evidence/t5_crossrole/logs/plan_access.log"
+   ],
+   "private": false
+  }
+ ]
+}

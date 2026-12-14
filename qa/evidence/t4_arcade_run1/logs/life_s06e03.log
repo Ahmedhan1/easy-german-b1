@@ -1,0 +1,205 @@
+PASS guest: S06E03 episode file closed
+PASS admin login
+PASS preview account
+PASS staff: S06E03 episode file served
+PASS ask: reset (preview account)
+PASS ask s01e01: s01e01 session starts
+PASS ask s01e01: s01e01 reached the end
+PASS ask s01e02: s01e02 session starts
+PASS ask s01e02: s01e02 reached the end
+PASS ask s01e03: s01e03 session starts
+PASS ask s01e03: s01e03 reached the end
+PASS ask s01e04: s01e04 session starts
+PASS ask s01e04: s01e04 reached the end
+PASS ask s01e05: s01e05 session starts
+PASS ask s01e05: s01e05 reached the end
+PASS ask s02e01: s02e01 session starts
+PASS ask s02e01: s02e01 reached the end
+PASS ask s02e02: s02e02 session starts
+PASS ask s02e02: s02e02 reached the end
+PASS ask s02e03: s02e03 session starts
+PASS ask s02e03: s02e03 reached the end
+PASS ask s02e04: s02e04 session starts
+PASS ask s02e04: s02e04 reached the end
+PASS ask s02e05: s02e05 session starts
+PASS ask s02e05: s02e05 reached the end
+PASS ask s03e01: s03e01 session starts
+PASS ask s03e01: s03e01 reached the end
+PASS ask s03e02: s03e02 session starts
+PASS ask s03e02: s03e02 reached the end
+PASS ask s03e03: s03e03 session starts
+PASS ask s03e03: s03e03 reached the end
+PASS ask s03e04: s03e04 session starts
+PASS ask s03e04: s03e04 reached the end
+PASS ask s03e05: s03e05 session starts
+PASS ask s03e05: s03e05 reached the end
+PASS ask s04e01: s04e01 session starts
+PASS ask s04e01: s04e01 reached the end
+PASS ask s04e02: s04e02 session starts
+PASS ask s04e02: s04e02 reached the end
+PASS ask s04e03: s04e03 session starts
+PASS ask s04e03: s04e03 reached the end
+PASS ask s04e04: s04e04 session starts
+PASS ask s04e04: s04e04 reached the end
+PASS ask s04e05: s04e05 session starts
+PASS ask s04e05: s04e05 reached the end
+PASS ask s05e01: s05e01 session starts
+PASS ask s05e01: s05e01 reached the end
+PASS ask s05e02: s05e02 session starts
+PASS ask s05e02: s05e02 reached the end
+PASS ask s05e03: s05e03 session starts
+PASS ask s05e03: s05e03 reached the end
+PASS ask s05e04: s05e04 session starts
+PASS ask s05e04: s05e04 reached the end
+PASS ask s05e05: s05e05 session starts
+PASS ask s05e05: s05e05 reached the end
+PASS ask s06e01: s06e01 session starts
+PASS ask s06e01: s06e01 reached the end
+PASS ask s06e02: s06e02 session starts
+PASS ask s06e02: s06e02 reached the end
+PASS ask: S06E03 unlocked after S06E02
+PASS ask: s06e03 session starts
+PASS ask: s06e03 reached the end
+PASS ask: life carries over (the reference)
+PASS ask: facts, Jonas, contract and decision done
+PASS ask: exactly one decision
+PASS ask: Lina +1, Amira +1 (+1 if declined), Becker +1
+PASS ask: hook — old wording, the sender invited
+PASS ask: values within 0–100, money ≥ 0
+PASS ask: beats for other routes are hidden
+PASS ask: money unchanged, Jonas +1 (only the end)
+PASS deposit: reset (preview account)
+PASS deposit s01e01: s01e01 session starts
+PASS deposit s01e01: s01e01 reached the end
+PASS deposit s01e02: s01e02 session starts
+PASS deposit s01e02: s01e02 reached the end
+PASS deposit s01e03: s01e03 session starts
+PASS deposit s01e03: s01e03 reached the end
+PASS deposit s01e04: s01e04 session starts
+PASS deposit s01e04: s01e04 reached the end
+PASS deposit s01e05: s01e05 session starts
+PASS deposit s01e05: s01e05 reached the end
+PASS deposit s02e01: s02e01 session starts
+PASS deposit s02e01: s02e01 reached the end
+PASS deposit s02e02: s02e02 session starts
+PASS deposit s02e02: s02e02 reached the end
+PASS deposit s02e03: s02e03 session starts
+PASS deposit s02e03: s02e03 reached the end
+PASS deposit s02e04: s02e04 session starts
+PASS deposit s02e04: s02e04 reached the end
+PASS deposit s02e05: s02e05 session starts
+PASS deposit s02e05: s02e05 reached the end
+PASS deposit s03e01: s03e01 session starts
+PASS deposit s03e01: s03e01 reached the end
+PASS deposit s03e02: s03e02 session starts
+PASS deposit s03e02: s03e02 reached the end
+PASS deposit s03e03: s03e03 session starts
+PASS deposit s03e03: s03e03 reached the end
+PASS deposit s03e04: s03e04 session starts
+PASS deposit s03e04: s03e04 reached the end
+PASS deposit s03e05: s03e05 session starts
+PASS deposit s03e05: s03e05 reached the end
+PASS deposit s04e01: s04e01 session starts
+PASS deposit s04e01: s04e01 reached the end
+PASS deposit s04e02: s04e02 session starts
+PASS deposit s04e02: s04e02 reached the end
+PASS deposit s04e03: s04e03 session starts
+PASS deposit s04e03: s04e03 reached the end
+PASS deposit s04e04: s04e04 session starts
+PASS deposit s04e04: s04e04 reached the end
+PASS deposit s04e05: s04e05 session starts
+PASS deposit s04e05: s04e05 reached the end
+PASS deposit s05e01: s05e01 session starts
+PASS deposit s05e01: s05e01 reached the end
+PASS deposit s05e02: s05e02 session starts
+PASS deposit s05e02: s05e02 reached the end
+PASS deposit s05e03: s05e03 session starts
+PASS deposit s05e03: s05e03 reached the end
+PASS deposit s05e04: s05e04 session starts
+PASS deposit s05e04: s05e04 reached the end
+PASS deposit s05e05: s05e05 session starts
+PASS deposit s05e05: s05e05 reached the end
+PASS deposit s06e01: s06e01 session starts
+PASS deposit s06e01: s06e01 reached the end
+PASS deposit s06e02: s06e02 session starts
+PASS deposit s06e02: s06e02 reached the end
+PASS deposit: S06E03 unlocked after S06E02
+PASS deposit: s06e03 session starts
+PASS deposit: s06e03 reached the end
+PASS deposit: life carries over (the reference)
+PASS deposit: facts, Jonas, contract and decision done
+PASS deposit: exactly one decision
+PASS deposit: Lina +1, Amira +1 (+1 if declined), Becker +1
+PASS deposit: hook — old wording, the sender invited
+PASS deposit: values within 0–100, money ≥ 0
+PASS deposit: beats for other routes are hidden
+PASS deposit: Jonas +3; office empty — 50 € lost, journal
+PASS decline: reset (preview account)
+PASS decline s01e01: s01e01 session starts
+PASS decline s01e01: s01e01 reached the end
+PASS decline s01e02: s01e02 session starts
+PASS decline s01e02: s01e02 reached the end
+PASS decline s01e03: s01e03 session starts
+PASS decline s01e03: s01e03 reached the end
+PASS decline s01e04: s01e04 session starts
+PASS decline s01e04: s01e04 reached the end
+PASS decline s01e05: s01e05 session starts
+PASS decline s01e05: s01e05 reached the end
+PASS decline s02e01: s02e01 session starts
+PASS decline s02e01: s02e01 reached the end
+PASS decline s02e02: s02e02 session starts
+PASS decline s02e02: s02e02 reached the end
+PASS decline s02e03: s02e03 session starts
+PASS decline s02e03: s02e03 reached the end
+PASS decline s02e04: s02e04 session starts
+PASS decline s02e04: s02e04 reached the end
+PASS decline s02e05: s02e05 session starts
+PASS decline s02e05: s02e05 reached the end
+PASS decline s03e01: s03e01 session starts
+PASS decline s03e01: s03e01 reached the end
+PASS decline s03e02: s03e02 session starts
+PASS decline s03e02: s03e02 reached the end
+PASS decline s03e03: s03e03 session starts
+PASS decline s03e03: s03e03 reached the end
+PASS decline s03e04: s03e04 session starts
+PASS decline s03e04: s03e04 reached the end
+PASS decline s03e05: s03e05 session starts
+PASS decline s03e05: s03e05 reached the end
+PASS decline s04e01: s04e01 session starts
+PASS decline s04e01: s04e01 reached the end
+PASS decline s04e02: s04e02 session starts
+PASS decline s04e02: s04e02 reached the end
+PASS decline s04e03: s04e03 session starts
+PASS decline s04e03: s04e03 reached the end
+PASS decline s04e04: s04e04 session starts
+PASS decline s04e04: s04e04 reached the end
+PASS decline s04e05: s04e05 session starts
+PASS decline s04e05: s04e05 reached the end
+PASS decline s05e01: s05e01 session starts
+PASS decline s05e01: s05e01 reached the end
+PASS decline s05e02: s05e02 session starts
+PASS decline s05e02: s05e02 reached the end
+PASS decline s05e03: s05e03 session starts
+PASS decline s05e03: s05e03 reached the end
+PASS decline s05e04: s05e04 session starts
+PASS decline s05e04: s05e04 reached the end
+PASS decline s05e05: s05e05 session starts
+PASS decline s05e05: s05e05 reached the end
+PASS decline s06e01: s06e01 session starts
+PASS decline s06e01: s06e01 reached the end
+PASS decline s06e02: s06e02 session starts
+PASS decline s06e02: s06e02 reached the end
+PASS decline: S06E03 unlocked after S06E02
+PASS decline: s06e03 session starts
+PASS decline: s06e03 reached the end
+PASS decline: life carries over (the reference)
+PASS decline: facts, Jonas, contract and decision done
+PASS decline: exactly one decision
+PASS decline: Lina +1, Amira +1 (+1 if declined), Becker +1
+PASS decline: hook — old wording, the sender invited
+PASS decline: values within 0–100, money ≥ 0
+PASS decline: beats for other routes are hidden
+PASS decline: Jonas +2 (why) −1 (declined) +1 (end), money unchanged
+PASS the next episode is S06E04
+
+203 passed, 0 failed

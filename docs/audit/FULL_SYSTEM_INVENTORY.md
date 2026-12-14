@@ -20,10 +20,10 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | Admin views (`/admin/#…`) | 20 |
 | Books Worker routes | 17 |
 | D1 tables | 33 |
-| D1 indexes | 24 |
+| D1 indexes | 31 |
 | Learning content files (`public/learn`) | 69 |
 | CI/CD workflows | 7 |
-| Test files (`10_platform/tests`) | 122 |
+| Test files (`10_platform/tests`) | 123 |
 | **Routes no test names** | **0** |
 
 ## 3. User roles
@@ -54,7 +54,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `assignments` | 8 | asg_plan |
 | `audit` | 6 | — |
 | `book_progress` | 6 | — |
-| `bookings` | 9 | — |
+| `bookings` | 9 | bookings_slot, bookings_user |
 | `certificates` | 12 | — |
 | `downloads` | 6 | — |
 | `email_tokens` | 7 | email_tokens_user |
@@ -69,7 +69,7 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `learn_progress` | 4 | — |
 | `life_log` | 8 | life_log_idem |
 | `life_state` | 4 | — |
-| `mail_log` | 8 | — |
+| `mail_log` | 8 | mail_log_created |
 | `messages` | 6 | msg_user |
 | `packages2` | 4 | — |
 | `pdf_grants` | 8 | — |
@@ -78,8 +78,8 @@ Everything below is read from the code. Re-run the script after a change. Route-
 | `settings` | 2 | — |
 | `shop_orders` | 19 | shop_orders_status, shop_orders_user |
 | `slots` | 9 | slots_start |
-| `submissions` | 12 | sub_status, sub_user |
-| `users` | 22 | users_email, users_phone, users_trainer |
+| `submissions` | 12 | sub_audio_key, sub_status, sub_user |
+| `users` | 22 | users_email, users_email_lookup, users_google_sub, users_phone, users_phone_lookup, users_trainer |
 
 ## 6. Site API routes
 

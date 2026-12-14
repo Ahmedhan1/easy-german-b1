@@ -1,0 +1,27 @@
+PASS guest: opens exactly nothing
+PASS registered, no trial: opens exactly nothing
+PASS /api/me says: no access yet — {"all":false,"paid":false,"trial":false,"levels":[],"used":false,"sec":[]}
+PASS trial starts — {"ok":true,"ent":{"all":false,"paid":false,"trial":true,"levels":[],"until":1797313092444,"sec":["gram","read","hear","write","speak","watch","fun","prep"]}}
+PASS free trial: opens exactly lv/common/reading.json, lv/trial/reading.json
+PASS trial reading = the 3 A1.1 sample texts — a1-kairo,a1-markt,a1-familie
+PASS trial video list = 3 A1.1 topics, nothing else — 3
+PASS trial gets its own book key
+PASS book link of the trial goes through sign-in to book A1.1 — http://127.0.0.1:8797/sso?t=jU8cCR5TxhBe36Bp.TzQcmp9Q3ToAKXpr1xigooYNY-SSEF8V2OiHy2Un9K10kz6jspTJoHnCGPIuAHYENz4H_Jg4kpxkjM1ua-XyLZ6Qf6CfHYOPiQ&to=%2Fband1%2F
+PASS starting again keeps the same end
+PASS trial ended: opens exactly nothing
+PASS /api/me after the trial: used, no access — {"all":false,"paid":false,"trial":false,"levels":[],"used":true,"sec":[]}
+PASS no second trial on the same account
+PASS paid A1: opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A1/reading.json, lv/paid/beruf.json
+PASS paid A2: opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A2/grammar.json, lv/paid/beruf.json
+PASS paid A2 video list = A2 topics only — 21
+PASS paid A2, paused: opens exactly nothing
+PASS paid A1, ended 3 days ago (grace): opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A1/reading.json, lv/paid/beruf.json
+PASS paid A1, ended 10 days ago: opens exactly nothing
+PASS /api/me says: subscription ended, levels kept for the renew card — {"all":false,"paid":false,"trial":false,"levels":[],"expired":"2026-12-04T05:38:32.074Z","was":["A1"],"sec":[]}
+PASS the enrolment row is kept
+PASS paid A1, ended, rule switched off by the team: opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A1/reading.json, lv/paid/beruf.json
+PASS renewed: opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A1/reading.json, lv/paid/beruf.json
+PASS renewal sets a new end date
+PASS admin: opens exactly lv/common/reading.json, lv/trial/reading.json, lv/A1/reading.json, lv/A2/grammar.json, lv/B2/listening.json, lv/paid/beruf.json, reading.json, beruf.json, videos.json
+
+25 passed, 0 failed
