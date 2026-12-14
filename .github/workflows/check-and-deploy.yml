@@ -56,7 +56,7 @@ jobs:
     needs: plan
     if: github.repository == 'ahmedhan1/easy-german-b1'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180   # each shard downloads the live books test data on its own (65–100 min in run 49184465111) + ~20 min tests
     strategy:
       fail-fast: false
       matrix: { shard: "${{ fromJSON(needs.plan.outputs.list) }}" }
