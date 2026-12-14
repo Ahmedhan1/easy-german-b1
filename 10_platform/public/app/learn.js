@@ -227,8 +227,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const seqLoading = {};
   const seqMark = () => SEQ_ON && document.querySelectorAll("#view [data-lgo]").forEach((b) => { let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
     if (g[1] && seqKey(g[0], g[2]) && !SEQ[g[1]] && !seqLoading[g[1]]) { seqLoading[g[1]] = plan(g[1]).then(seqMark).catch(() => {}); return; }
-    const bl = seqBlock(g[0], g[1], g[2]); b.classList.toggle("seqlock", !!bl); if (bl) { b.setAttribute("aria-disabled", "true"); b.title = SQ[0]; if (!b.querySelector(".sqi")) b.insertAdjacentHTML("afterbegin", '<span class="sqi" aria-hidden="true">🔒 </span>'); }
-    else { b.removeAttribute("aria-disabled"); const q = b.querySelector(".sqi"); if (q) q.remove(); } });
+    const bl = seqBlock(g[0], g[1], g[2]); b.classList.toggle("seqlock", !!bl); if (bl) { b.title = SQ[0]; if (!b.querySelector(".sqi")) b.insertAdjacentHTML("afterbegin", `<span class="sqi" role="img" aria-label="${esc(SQ[0].replace(/^🔒\s*/, ""))}">🔒 </span>`); }
+    else { const q = b.querySelector(".sqi"); if (q) q.remove(); } });
+  // No aria-disabled on a locked lesson: it stays a working button (it opens the «finish the one before» dialog); the lock is announced by the icon's label.
   const seqAsk = (to) => { const old = document.getElementById("seqDlg"); if (old) old.remove();
     document.body.insertAdjacentHTML("beforeend", `<div id="seqDlg" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:300;background:rgba(11,18,34,.55);display:grid;place-items:center;padding:16px"><div class="card" style="max-width:420px;text-align:center"><h3 style="margin-top:0">${SQ[0]}</h3><p>${esc(SQ[1](to.t))}</p><p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:0"><button type="button" class="btn gold" id="seqGo" data-lgo='${esc(JSON.stringify(to.go))}'>${SQ[2]} →</button><button type="button" class="btn soft" id="seqNo">${SQ[3]}</button></p></div></div>`);
     const d = document.getElementById("seqDlg"), close = () => d.remove(); document.getElementById("seqNo").onclick = close; d.onclick = (e) => { if (e.target === d || e.target.id === "seqGo") setTimeout(close, 0); }; document.getElementById("seqGo").focus(); };
