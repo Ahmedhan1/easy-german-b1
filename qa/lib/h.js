@@ -10,6 +10,8 @@
 // Target: BASE (default the local copy http://127.0.0.1:8788). ENV_NAME says where it ran: local | production.
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
+// student-app navigation: side menu on desktop; bottom bar + «Menu» sheet on phones (recovery P1). Same helper as tests/.
+const { appReady, openTab } = require('../../10_platform/tests/_nav');
 const ROOT = path.resolve(__dirname, '..', '..');
 const BASE = process.env.BASE || 'http://127.0.0.1:8788';
 const ENV_NAME = process.env.ENV_NAME || (/127\.0\.0\.1|localhost/.test(BASE) ? 'local' : 'production');
@@ -25,7 +27,8 @@ const PROBE = /\/api\/(me|admin\/whoami)(\?|$)/, PROBE_MSG = /status of 401 \(Un
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'x';
 
 function suite(name, { title } = {}) {
-  const EV = path.join(ROOT, 'qa', 'evidence', name), PV = path.join(ROOT, 'qa', 'evidence-private', name);
+  const EVR = process.env.QA_EVIDENCE || path.join(ROOT, 'qa');   // QA_EVIDENCE: write the evidence elsewhere (local trial runs), default qa/
+  const EV = path.join(EVR, 'evidence', name), PV = path.join(EVR, 'evidence-private', name);
   fs.rmSync(EV, { recursive: true, force: true }); fs.rmSync(PV, { recursive: true, force: true });
   fs.mkdirSync(EV, { recursive: true });
   const results = [], consoleLog = [], network = [];
@@ -132,6 +135,6 @@ async function login(P, email, password) {
   await P.page.goto(BASE + '/account/?lang=de');
   await P.page.fill('#fL [name=login]', email); await P.page.fill('#fL [name=password]', password);
   await Promise.all([P.page.waitForURL(/\/app\//, { timeout: 20000 }), P.page.click('#fL button[type=submit], #bL')]);
-  await P.page.waitForSelector('#nav button[data-v]', { timeout: 20000 });
+  await appReady(P.page, { timeout: 20000 });
 }
-module.exports = { suite, http, sql, stamp, student, login, BASE, ENV_NAME, ADMIN_PW, ROOT };
+module.exports = { suite, http, sql, stamp, student, login, appReady, openTab, BASE, ENV_NAME, ADMIN_PW, ROOT };

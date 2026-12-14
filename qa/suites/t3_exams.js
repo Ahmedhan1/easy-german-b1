@@ -4,7 +4,7 @@
 // a second tab cannot hand in again, a hand-in after the deadline counts as time over.
 // Mock exam (Probeprüfung B1): modules, timer, Hören play limit, Schreiben counter, hand in, result + review.
 // Placement test (/test/) as a visitor.
-const { suite, sql, student, login, BASE, ENV_NAME } = require('../lib/h');
+const { suite, sql, student, login, BASE, ENV_NAME, appReady, openTab } = require('../lib/h');
 if (ENV_NAME !== 'local') { console.log('TEST 3 creates attempts: local copy only'); process.exit(2); }
 const sec = (t) => { const [m, s] = String(t).trim().split(':').map(Number); return m * 60 + s; };
 const stubSpeech = () => { const t = setInterval(() => { if (window.DSpeak && !window.DSpeak.__stub) { window.DSpeak.speak = (l, r, o = {}) => setTimeout(() => o.onEnd && o.onEnd(), 300); window.DSpeak.__stub = 1; clearInterval(t); } }, 20); };
@@ -22,7 +22,7 @@ const stubSpeech = () => { const t = setInterval(() => { if (window.DSpeak && !w
   await A.ctx.addInitScript(() => { const off = 2 * 3600e3, N = Date.now; Date.now = () => N() + off; });
   await S.step(A, 'student signs in', async () => { await login(A, st.email, st.password); return true; }, { at: '/account/' });
   await S.step(A, 'exam tab: instructions and a start button, no questions yet', async () => {
-    await p.click('#nav button[data-v="exam"]'); await p.waitForSelector('#exGo', { timeout: 15000 });
+    await openTab(p, 'exam'); await p.waitForSelector('#exGo', { timeout: 15000 });
     return (!(await p.$('input[type=radio]')) && ((await p.textContent('#view')) || '').length > 80) || 'questions visible before the start';
   }, { at: '/app/#exam', private: true });
   let total = 0;
@@ -45,7 +45,7 @@ const stubSpeech = () => { const t = setInterval(() => { if (window.DSpeak && !w
   }, { private: true });
   await S.step(A, 'written answer typed; reload keeps answers and the same attempt', async () => {
     const ta = p.locator('#view textarea').first(); await ta.fill('Ich heiße Salma. Ich wohne in Kairo und lerne Deutsch.'); await p.waitForTimeout(800);
-    await p.reload(); await p.waitForSelector('#nav button[data-v]'); await p.click('#nav button[data-v="exam"]'); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
+    await p.reload(); await appReady(p); await openTab(p, 'exam'); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
     const kept = await p.$$eval('input[type=radio]:checked', (x) => x.length); const txt = await p.locator('#view textarea').first().inputValue();
     const n = sql(`SELECT COUNT(*) n FROM exam_attempts WHERE user_id=${uid}`)[0].n;
     return (kept >= 3 && /Kairo/.test(txt) && n === 1) || `checked ${kept}, text kept ${/Kairo/.test(txt)}, attempts ${n}`;
@@ -53,13 +53,13 @@ const stubSpeech = () => { const t = setInterval(() => { if (window.DSpeak && !w
   await S.step(A, 'session expires in the middle: sign in again, the attempt and answers continue', async () => {
     sql(`UPDATE users SET signed_out = '${new Date(Date.now() + 1000).toISOString()}' WHERE id=${uid}`); await p.waitForTimeout(1200);   // the server ends the session (signed cookies)
     await p.goto(BASE + '/app/#exam'); await p.waitForURL(/\/account\//, { timeout: 15000 });
-    await login(A, st.email, st.password); await p.click('#nav button[data-v="exam"]'); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
+    await login(A, st.email, st.password); await openTab(p, 'exam'); await p.waitForSelector('#exGo'); await p.click('#exGo'); await p.waitForSelector('#exAsk');
     const kept = await p.$$eval('input[type=radio]:checked', (x) => x.length);
     return (kept >= 3 && sql(`SELECT COUNT(*) n FROM exam_attempts WHERE user_id=${uid}`)[0].n === 1) || `checked after re-login ${kept}`;
   }, { at: '/app/#exam (expired session)', private: true });
   const B = await S.person('student-tab2', 'desktop'); await B.ctx.addInitScript(stubSpeech);
   await S.step(B, 'second tab/device opens the same attempt', async () => {
-    await login(B, st.email, st.password); await B.page.click('#nav button[data-v="exam"]'); await B.page.waitForSelector('#exGo'); await B.page.click('#exGo'); await B.page.waitForSelector('#exAsk'); return true;
+    await login(B, st.email, st.password); await openTab(B.page, 'exam'); await B.page.waitForSelector('#exGo'); await B.page.click('#exGo'); await B.page.waitForSelector('#exAsk'); return true;
   }, { at: '/app/#exam (2nd device)', private: true });
   await S.step(A, 'hand-in asks for confirmation (final), result and review are shown', async () => {
     await p.click('#exAsk'); const q = await p.textContent('#exConfT'); await p.click('#exSend');
@@ -104,7 +104,7 @@ const stubSpeech = () => { const t = setInterval(() => { if (window.DSpeak && !w
     return /1[5-9]|2\d/.test(await m.textContent('#mkWc')) || await m.textContent('#mkWc');
   }, { private: true });
   await S.step(M, 'reload continues the exam with answers kept', async () => {
-    await m.reload(); await m.waitForSelector('#nav button[data-v]'); await m.goto(BASE + '/app/?lang=de#prep'); await m.waitForSelector('#mockCard', { timeout: 20000 });
+    await m.reload(); await appReady(m); await m.goto(BASE + '/app/?lang=de#prep'); await m.waitForSelector('#mockCard', { timeout: 20000 });
     const go = await m.$('#mockCard [data-lgo]'); if (go) await go.click(); await m.waitForSelector('[data-mmod]', { timeout: 10000 });
     await m.click('#view [data-mmod="Lesen"]'); await m.waitForSelector('.qz'); return (await m.$$('.qz .o.sel')).length > 0 || 'answers lost';
   }, { private: true });

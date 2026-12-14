@@ -6,7 +6,7 @@
 // routes → simultaneous sessions on two devices → subscription request with the InstaPay receipt flow (mock receipt,
 // local only, no real payment) → then the deep cross-role tests are executed (roles, perms, adminstudents, subscribe,
 // shop, bookshadow, sessions, homework, apisweep) with their logs as evidence.
-const { suite, sql, student, login, http, stamp, BASE, ENV_NAME, ADMIN_PW, ROOT } = require('../lib/h');
+const { suite, sql, student, login, http, stamp, BASE, ENV_NAME, ADMIN_PW, ROOT, appReady, openTab } = require('../lib/h');
 const { spawnSync } = require('child_process'); const fs = require('fs'), path = require('path');
 if (ENV_NAME !== 'local') { console.log('TEST 5 creates trainers and orders: local copy only'); process.exit(2); }
 const panelLogin = async (P, email, pw) => {
@@ -43,7 +43,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
   const ST = await S.person('student', 'phone', { keep: true }), sp = ST.page;
   let subId = null;
   await S.step(ST, 'student hands in a required homework in the app', async () => {
-    await login(ST, st.email, st.password); await sp.click('#nav button[data-v="hw"]').catch(() => sp.evaluate(() => { location.hash = '#hw'; })); await sp.waitForTimeout(1200);
+    await login(ST, st.email, st.password); await openTab(sp, 'hw').catch(() => sp.evaluate(() => { location.hash = '#hw'; })); await sp.waitForTimeout(1200);
     const as = (await fx(ST, '/api/me/assignments')).j; const list = (as && (as.assignments || as.items || as)) || [];
     const a = (Array.isArray(list) ? list : []).find((x) => x.required !== 0 && !x.submission) || (Array.isArray(list) ? list[0] : null); if (!a) return 'no homework for an A1 student';
     const r = await fx(ST, '/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Qa. Ich wohne in Kairo. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
@@ -51,7 +51,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
     return (r.j && r.j.ok && subId) || JSON.stringify(r.j);
   }, { at: '/app/#hw' });
   await S.step(ST, 'student writes a message to the trainer', async () => {
-    await sp.click('#nav button[data-v="msgs"]').catch(() => {}); await sp.waitForTimeout(800);
+    await openTab(sp, 'msgs').catch(() => {}); await sp.waitForTimeout(800);
     const r = await fx(ST, '/api/me/messages', { body: 'Hallo, ich habe eine Frage zur Hausaufgabe.' }); return (r.j && r.j.ok) || JSON.stringify(r.j);
   }, { at: '/app/#msgs' });
 
@@ -77,7 +77,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
     const r = await fx(TR, '/api/admin/messages', { user: uid, body: 'Gern! Schau dir Kapitel 2 an.' }); return (r.j && r.j.ok) || JSON.stringify(r.j);
   }, { at: '/admin/#inbox (trainer)' });
   await S.step(ST, 'student sees grade, feedback and the trainer\'s reply', async () => {
-    await sp.reload(); await sp.waitForSelector('#nav button[data-v]'); await sp.click('#nav button[data-v="hw"]').catch(() => {}); await sp.waitForTimeout(1200);
+    await sp.reload(); await appReady(sp); await openTab(sp, 'hw').catch(() => {}); await sp.waitForTimeout(1200);
     const hw = JSON.stringify((await fx(ST, '/api/me/assignments')).j || {}); const msgs = JSON.stringify((await fx(ST, '/api/me/messages')).j || {});
     return (/Verbposition/.test(hw) && /Kapitel 2/.test(msgs)) || `feedback ${/Verbposition/.test(hw)}, reply ${/Kapitel 2/.test(msgs)}`;
   }, { at: '/app/#hw (feedback)' });
@@ -114,7 +114,7 @@ const fx = (P, p, body, method) => P.page.evaluate(([p, body, method]) => fetch(
   // subscription request with the receipt flow (mock receipt image, local copy, the admin approves; no real payment)
   const NB = await student('t5buy', { enrol: [] }); const BU = await S.person('buyer', 'phone', { keep: true });
   await S.step(BU, 'subscription: package chosen → payment step with InstaPay details (no real payment)', async () => {
-    await login(BU, NB.email, NB.password); await BU.page.click('#nav button[data-v="shop"]'); await BU.page.waitForTimeout(1500);
+    await login(BU, NB.email, NB.password); await openTab(BU.page, 'shop'); await BU.page.waitForTimeout(1500);
     const cat = (await fx(BU, '/api/shop/catalog')).j; return (cat && (cat.ok !== false)) || JSON.stringify(cat).slice(0, 160);
   }, { at: '/app/#shop' });
   await A_close([AD, ST, TR, ST2, BU]);

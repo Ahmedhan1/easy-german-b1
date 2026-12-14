@@ -4,7 +4,7 @@
 // Books: every installed release book (23), every chapter × every tab rendered through the reader's own router,
 // every media file the chapter pages reference answers, a written note survives reload and reaches a second device.
 // Screens of paid content go to qa/evidence-private/ (see qa/lib/h.js).
-const { suite, sql, student, login, BASE, ENV_NAME, http, ADMIN_PW } = require('../lib/h');
+const { suite, sql, student, login, BASE, ENV_NAME, http, ADMIN_PW, appReady, openTab } = require('../lib/h');
 if (ENV_NAME !== 'local') { console.log('TEST 2 writes progress: local copy only'); process.exit(2); }
 const BK = (process.env.BOOKS_BASE || 'http://127.0.0.1:8797').replace(/\/$/, '');
 const { execFileSync } = require('child_process');
@@ -24,7 +24,7 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
     await S.step(A, `tab «${tab}» opens with content`, async () => {
       const b = p.locator(`#nav button[data-v="${tab}"]`); if (!(await b.count())) return `tab ${tab} missing for a student enrolled in every level`;
       if (await b.first().evaluate((x) => x.classList.contains('lk'))) return `tab ${tab} locked for a student enrolled in every level`;
-      await b.first().click(); await p.waitForTimeout(1200); return ((await p.textContent('#view')) || '').trim().length > 40 || 'empty view';
+      await openTab(p, tab); await p.waitForTimeout(1200); return ((await p.textContent('#view')) || '').trim().length > 40 || 'empty view';
     }, { at: `/app/#${tab}`, private: true });
     const levels = await p.$$eval('#view [data-lv]:not([disabled])', (xs) => [...new Set(xs.map((x) => x.dataset.lv))]).catch(() => []);
     for (const lv of levels.filter(Boolean)) {
@@ -51,7 +51,7 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
     }, { private: true });
   }
   await S.step(A, 'keyboard only: Tab to the first reading text, Enter opens it', async () => {
-    await p.click('#nav button[data-v="read"]'); await p.waitForTimeout(900); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500);
+    await openTab(p, 'read'); await p.waitForTimeout(900); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500);
     await p.focus('#view [data-lv="B2"]'); let hit = false; for (let i = 0; i < 6 && !hit; i++) { await p.keyboard.press('Tab'); hit = await p.evaluate(() => !!(document.activeElement && document.activeElement.matches('.tcard[data-lgo]'))); }
     if (!hit) return 'Tab never reaches a reading card';
     const before = await p.textContent('#view'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
@@ -60,7 +60,7 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
   // ---- progress: a writing task → model answer marks it → server copy → reload → second device
   let taskId = null;
   await S.step(A, 'writing task: open, type, show the model answer (marks progress)', async () => {
-    await p.click('#nav button[data-v="write"]'); await p.waitForTimeout(800); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500);
+    await openTab(p, 'write'); await p.waitForTimeout(800); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500);
     await p.locator('#view .pc .btn').first().click(); await p.waitForSelector('#wtx', { timeout: 10000 });
     await p.fill('#wtx', 'Liebe Anna, ich wohne jetzt in Köln, weil ich hier arbeite. Viele Grüße, Salma');
     await p.click('#wtM'); await p.waitForTimeout(2000);
@@ -68,8 +68,8 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
     return !!taskId || 'server copy has no writing progress: ' + JSON.stringify(srv).slice(0, 200);
   }, { at: '/app/#write', private: true });
   await S.step(A, 'reload keeps the typed text and the progress mark', async () => {
-    await p.reload(); await p.waitForSelector('#nav button[data-v]', { timeout: 15000 }); await p.waitForTimeout(800);
-    if (!(await p.$('#wtx'))) { await p.click('#nav button[data-v="write"]'); await p.waitForTimeout(800); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500); await p.locator('#view .pc .btn').first().click(); await p.waitForSelector('#wtx', { timeout: 10000 }); }
+    await p.reload(); await appReady(p, { timeout: 15000 }); await p.waitForTimeout(800);
+    if (!(await p.$('#wtx'))) { await openTab(p, 'write'); await p.waitForTimeout(800); await p.click('#view [data-lv="A1"]'); await p.waitForTimeout(500); await p.locator('#view .pc .btn').first().click(); await p.waitForSelector('#wtx', { timeout: 10000 }); }
     const v = await p.$eval('#wtx', (e) => e.value).catch(() => null);
     const mark = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json())).then((j) => Object.keys((j.data || {}).write || {}).length);
     return (v && v.includes('Köln') && mark > 0) || `textarea after reload: ${v}, marks ${mark}`;
@@ -80,7 +80,7 @@ const TABS = ['learn', 'gram', 'read', 'hear', 'words', 'write', 'speak', 'watch
   }, { at: '/app/ (re-login)' });
   const D = await S.person('student', 'phone');
   await S.step(D, 'second device (phone, empty browser) shows the done mark', async () => {
-    await login(D, st.email, st.password); await D.page.click('#nav button[data-v="write"]').catch(async () => { await D.page.evaluate(() => { location.hash = '#write'; }); });
+    await login(D, st.email, st.password); await openTab(D.page, 'write').catch(async () => { await D.page.evaluate(() => { location.hash = '#write'; }); });
     await D.page.waitForTimeout(1200); await D.page.click('#view [data-lv="A1"]').catch(() => {}); await D.page.waitForTimeout(800);
     return (await D.page.$$eval('#view .pill', (xs) => xs.some((x) => x.textContent.includes('✓')))) || 'no ✓ on the second device';
   }, { at: '/app/#write (phone)', private: true });

@@ -2,7 +2,7 @@
 // Registration with invalid and valid input, e-mail verification, login/logout, wrong password, forgot/reset password,
 // Google sign-in (local mock only), profile and certificate details, language and level, dashboard, session expiry and
 // recovery, log out everywhere, phone and tablet navigation.
-const { suite, sql, stamp, BASE, ENV_NAME } = require('../lib/h');
+const { suite, sql, stamp, BASE, ENV_NAME, appReady, openTab } = require('../lib/h');
 if (ENV_NAME !== 'local') { console.log('TEST 1 writes accounts: local copy only'); process.exit(2); }
 const lastMail = (to, kind) => (sql(`SELECT body FROM mail_log WHERE to_addr = '${to}' AND kind = '${kind}' ORDER BY id DESC LIMIT 1`)[0] || {}).body || '';
 const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}).then(async (r) => ({ s: r.status, j: await r.json().catch(() => null) })), [p, body]);
@@ -38,13 +38,13 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   });
   await S.step(A, 'valid registration opens the dashboard', async () => {
     await p.fill('#fR [name=email]', email); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bR')]);
-    await p.waitForSelector('#nav button[data-v]', { timeout: 20000 }); return true;
+    await appReady(p, { timeout: 20000 }); return true;
   }, { at: '/app/' });
   await S.step(A, 'the same mobile/e-mail cannot register twice', async () => {
     p.__expect4xx = true; const r = await api(p, '/api/auth/register', { first_name: 'X', last_name: 'Y', phone, email, password: pw }); p.__expect4xx = false; return (r.s >= 400 && !(r.j && r.j.ok)) || `HTTP ${r.s} ${JSON.stringify(r.j)}`;
   });
   await S.step(A, 'verification e-mail is written (mail mock) and the dashboard asks to confirm', async () => {
-    await p.goto(BASE + '/app/'); await p.waitForSelector('#nav button[data-v]'); await p.waitForTimeout(600);
+    await p.goto(BASE + '/app/'); await appReady(p); await p.waitForTimeout(600);
     return (!!lastMail(email, 'verify') && !!(await p.$('#veR'))) || 'no verify mail or no reminder card';
   });
   await S.step(A, 'verification link confirms the address and is single-use', async () => {
@@ -52,14 +52,14 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     if (!link) return 'no link in the mail';
     // the link redirects to the live address (https://dabeideutsch.com/app/?verified=1): read the redirect, do not follow it
     const first = await p.request.get(BASE + link, { maxRedirects: 0 }); if (!/\/app\/\?verified=1$/.test(first.headers().location || '')) return 'redirect ' + first.headers().location;
-    await p.goto(BASE + '/app/?verified=1'); await p.waitForSelector('#nav button[data-v]');
+    await p.goto(BASE + '/app/?verified=1'); await appReady(p);
     const again = await p.request.get(BASE + link, { maxRedirects: 0 });
     return (sql(`SELECT email_verified v FROM users WHERE email='${email}'`)[0].v === 1 && /verify=failed/.test(again.headers().location || '')) || 'not verified or link reusable';
   });
   for (const v of ['home', 'placement', 'msgs', 'germany', 'acct', 'shop']) {
     await S.step(A, `dashboard tab «${v}» opens without an error`, async () => {
       const b = p.locator(`#nav button[data-v="${v}"]`); if (!(await b.count())) return { skip: `tab ${v} not offered to a new account` };
-      await b.first().click(); await p.waitForTimeout(900); const txt = (await p.textContent('#view')) || '';
+      await openTab(p, v); await p.waitForTimeout(900); const txt = (await p.textContent('#view')) || '';
       return txt.trim().length > 20 || 'empty view';
     }, { at: `/app/#${v}` });
   }
@@ -71,7 +71,7 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   }, { at: '/app/#profile' });
   await S.step(A, 'language switch DE → EN → AR changes the dashboard', async () => {
     const out = [];
-    for (const l of ['en', 'ar', 'de']) { await p.click(`#nav .lsw button[data-l="${l}"]`); await p.waitForSelector('#nav button[data-v]'); await p.waitForTimeout(500); out.push(await p.evaluate(() => document.documentElement.lang + '/' + document.documentElement.dir)); }
+    for (const l of ['en', 'ar', 'de']) { await p.click(`#nav .lsw button[data-l="${l}"]`); await appReady(p); await p.waitForTimeout(500); out.push(await p.evaluate(() => document.documentElement.lang + '/' + document.documentElement.dir)); }
     return (out[0].startsWith('en') && out[1] === 'ar/rtl' && out[2].startsWith('de')) || out.join(' ');
   }, { at: '/app/ (language)' });
   await S.step(A, 'logout returns to the public site and ends the session', async () => {
@@ -84,18 +84,26 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     return (!/\/app\//.test(p.url()) && ((await p.textContent('#m')) || '').trim().length > 0) || 'no message';
   }, { at: '/account/' });
   await S.step(A, 'login with the e-mail works', async () => {
-    await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]); await p.waitForSelector('#nav button[data-v]'); return true;
+    await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]); await appReady(p); return true;
   });
   await S.step(A, 'login with the mobile number works (second device)', async () => {
     const B = await S.person('new-student', 'phone'); await B.page.goto(BASE + '/account/?lang=de');
     await B.page.fill('#fL [name=login]', phone); await B.page.fill('#fL [name=password]', pw);
-    await Promise.all([B.page.waitForURL(/\/app\//, { timeout: 20000 }), B.page.click('#bL')]); await B.page.waitForSelector('#nav button[data-v]');
+    await Promise.all([B.page.waitForURL(/\/app\//, { timeout: 20000 }), B.page.click('#bL')]); await appReady(B.page);
     S._B = B; return true;
   }, { at: '/account/ (phone)' });
   await S.step(S._B, 'phone: navigation tabs are reachable and the layout has no horizontal scroll', async () => {
-    const q = S._B.page; const over = await q.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    const vis = await q.locator('#nav button[data-v]').evaluateAll((xs) => xs.filter((x) => x.offsetParent !== null).length);
-    return (over <= 2 && vis > 3) || `overflow ${over}px, visible tabs ${vis}`;
+    // phone navigation (recovery P1, owner's rule «at most five primary destinations»): a bottom bar with 1–5 destinations
+    // and a Menu; every section of the account is reachable from the bar or the opened menu. Overflow is measured against
+    // the visual viewport (mobile Chromium widens the layout viewport to fit too-wide content, so innerWidth hides it).
+    const q = S._B.page;
+    const shown = (sel) => q.locator(sel).evaluateAll((xs) => xs.filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && x.checkVisibility({ visibilityProperty: true }); }).map((x) => x.dataset.v || x.dataset.bv));
+    const over = await q.evaluate(() => Math.round(document.documentElement.scrollWidth - visualViewport.width));
+    const bar = await shown('#bnav button[data-bv]'), all = await q.$$eval('#nav button[data-v]', (x) => x.map((e) => e.dataset.v));
+    await q.click('#bnav button[data-menu]'); await q.waitForFunction(() => { const s = document.getElementById('navSheet'); return s && getComputedStyle(s).visibility === 'visible' && Math.abs(new DOMMatrix(getComputedStyle(s).transform).m42) < 1; }, null, { timeout: 5000 });
+    const sheet = await shown('#nav button[data-v]'); const missing = all.filter((v) => !bar.includes(v) && !sheet.includes(v));
+    await q.keyboard.press('Escape');
+    return (over <= 2 && bar.length >= 1 && bar.length <= 5 && all.length > 3 && !missing.length) || `overflow ${over}px, bar ${bar.length} (${bar}), sections ${all.length}, not reachable: ${missing}`;
   }, { at: '/app/ (phone)' });
   await S.step(A, 'session expiry: a removed session sends the student back to sign in, sign-in recovers', async () => {
     // sessions are signed cookies; the server ends them by the account's signed_out time (what «expired» means here)
@@ -105,7 +113,7 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     sql(`UPDATE users SET signed_out = '${new Date(Date.now() + 1000).toISOString()}' WHERE email='${email}'`); await p.waitForTimeout(1200);
     await p.goto(BASE + '/app/'); await p.waitForURL(/\/account\//, { timeout: 15000 });
     await p.fill('#fL [name=login]', email); await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]);
-    await p.waitForSelector('#nav button[data-v]'); return true;
+    await appReady(p); return true;
   }, { at: '/app/ (expired session)' });
   await S.step(A, 'forgot password: same answer for known and unknown addresses, mail only for the real one', async () => {
     const C = await S.person('forgot', 'desktop'); S._C = C; const q = C.page; await q.goto(BASE + '/account/?lang=de');
@@ -135,11 +143,11 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
     const r = await api(q, '/api/auth/google', { credential: 'mock:' + JSON.stringify({ aud: cid, sub: 'qa' + gm, email: gm, email_verified: 'true', name: 'Gina Qa', given_name: 'Gina', family_name: 'Qa' }) });
     if (!(r.j && r.j.ok)) return JSON.stringify(r.j);
     await q.goto(BASE + '/app/'); await q.waitForSelector('#cpf'); await q.fill('#cpf [name=phone]', '012' + t.slice(-8)); await q.click('#cpf button');
-    await q.waitForSelector('#nav button[data-v]', { timeout: 20000 }); return true;
+    await appReady(q, { timeout: 20000 }); return true;
   }, { at: '/account/ (google)' });
   await S.step(null, 'placement test page opens for a visitor', async () => {
     const r = await fetch(BASE + '/test/'); return r.status === 200 || `HTTP ${r.status}`;
   }, { at: '/test/' });
-  for (const P of [A, S._B, S._C, G]) await P.close();
+  for (const P of [A, S._B, S._C, G]) if (P) await P.close();   // a person whose step failed was never created
   const sum = await S.end(); process.exit(sum.failed ? 1 : 0);
 })().catch((e) => { console.log('CRASH', e.stack); process.exit(1); });

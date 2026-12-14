@@ -3,7 +3,8 @@
 ## GO/NO-GO – release candidate `a164961e` (2026-12-14, waiting for the owner's decision)
 
 **Decision asked:** deploy `a164961e3ecb00a8ed115b55cf3a5f457a0816b6` over R6, Books Worker first, main domain last.
-**Recommendation: technical GO once the staging re-run (49348324042) is green; NOT a commercial launch** – the
+**Recommendation (updated after the staging re-run): NO-GO for now** – re-run 49348324042 was **red** (details below), so
+the condition «staging green» is not met. Not a commercial launch either –  the
 product-quality verdict (`PRODUCT_QUALITY_RECOVERY.md`) is separate and still «not commercially ready».
 Production stays on R6 until the owner approves. Nothing has been deployed.
 
@@ -40,6 +41,21 @@ Production stays on R6 until the owner approves. Nothing has been deployed.
   column; the test now adds the column the way the app does (`d197cf7c`, qa/ only). App code is identical to `a164961e`.
   Re-run: [49348324042](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49348324042) on `d197cf7c`.
 - Evidence: artifact `staging-qa-evidence` (results, logs, non-paid screenshots); paid screens are not uploaded.
+- **Re-run result (49348324042, `d197cf7c`, 17:29–19:47 UTC): failure.** t2 98/0, t3 20/0, t4 52/0, t5 28/0. The
+  session-expiry fix worked (that step passed). t1 failed in a new place, differently in its two passes:
+  - main pass: «login with the mobile number (second device)» did not reach `/app/` within 20 s; the next two steps
+    use that device and failed with it, and the suite's clean-up then crashed on the missing device, so the suite
+    printed no summary;
+  - mail-capture pass: the same login passed, but «verification e-mail is written» found no mail/reminder card.
+  Each failing step passed in the other pass. Not reproduced locally (t1: 28/0 on the current code). The cause is not
+  proven: a timing problem on the slower runner is likely, but a product defect is not ruled out.
+- Fixed since (qa/ only, branch head): the clean-up no longer crashes when a device was never created, so one failed
+  step cannot hide the rest of the suite's results.
+- Found while checking: the QA journey suites still waited for the old phone navigation (side tabs visible). With
+  the new bottom bar (recovery P1, not in `a164961e`) every phone persona in t1/t2/t3/t5 would have timed out. The
+  suites now open sections the way a student does on that screen (shared helper with `tests/`); t1's phone check now
+  asks for the owner's rule (bar with ≤ 5 destinations + Menu, every section reachable, overflow against the visual
+  viewport) instead of «more than 3 visible tabs».
 - Language switching: `lang_crawl` (412 checks), `langsw`, `books_lang`, `continue` in the regression.
 
 ### 3. Production compatibility
@@ -80,7 +96,7 @@ Production stays on R6 until the owner approves. Nothing has been deployed.
 
 | | |
 |---|---|
-| Technical release `a164961e` | **GO**, on two conditions: (1) staging re-run 49348324042 green; (2) the owner's explicit approval |
+| Technical release `a164961e` | **NO-GO for now**: the staging re-run 49348324042 was red (t1, see above). Needs a green staging run first, then the owner's explicit approval |
 | Commercial launch / marketing | **NO-GO** until the recovery acceptance criteria are met |
 
 
