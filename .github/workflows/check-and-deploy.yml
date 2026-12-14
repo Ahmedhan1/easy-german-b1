@@ -20,7 +20,7 @@ on:
         type: boolean
         default: true
       tests:
-        description: "Tests to run (empty = all), e.g. audit2 synctest – a partial run never deploys"
+        description: "Tests to run (empty = all), e.g. audit2 synctest – a partial run never deploys; none = no tests (e.g. only the test account)"
         default: ""
       shards:
         description: "Parallel test jobs (more = faster, but each job repeats ~4–5 min of setup in billed minutes)"
@@ -54,7 +54,7 @@ jobs:
 
   check:
     needs: plan
-    if: github.repository == 'ahmedhan1/easy-german-b1'
+    if: github.repository == 'ahmedhan1/easy-german-b1' && inputs.tests != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 180   # each shard downloads the live books test data on its own (65–100 min in run 49184465111) + ~20 min tests
     strategy:
