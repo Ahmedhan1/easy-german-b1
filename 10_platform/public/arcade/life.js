@@ -62,6 +62,9 @@
   // local display preferences (the German level, translation and speed are kept on the server with the life)
   const P = { size: 1, motion: !RMQ, vol: 0.8, caps: "auto", timer: true }; try { Object.assign(P, JSON.parse(localStorage.getItem("gl_prefs") || "{}")); } catch {}
   const saveP = () => { try { localStorage.setItem("gl_prefs", JSON.stringify(P)); } catch {} };
+  // game feel (fx.js): bursts, pops, shake and glow on the moments that matter; off with "picture motion"
+  const FX = (t, el, o) => { if (window.AFX) AFX.feedback(t, el, o); }; if (window.AFX) AFX.setMotion(P.motion);
+  let STREAK = 0;   // right answers in a row at the first try (shown as 🔥 ×n); a wrong answer or a new episode starts again
 
   // ================= sound: quiet ambience + small effects (WebAudio, made in the browser; no loud autoplay) =================
   const SND = {
@@ -92,6 +95,9 @@
       if (n === "knock") [0, 0.28, 0.56].forEach((w) => this.tone(110, 0.12, "sine", 0.22, w));
       if (n === "rattle") for (let i = 0; i < 6; i++) this.tone(900 + Math.random() * 500, 0.04, "square", 0.02, i * 0.07);
       if (n === "end") [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.9, "sine", 0.05, i * 0.16));
+      if (n === "ok") [659, 880, 1318].forEach((f, i) => this.tone(f, 0.22, "triangle", 0.06, i * 0.07));
+      if (n === "streak") [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.18, "triangle", 0.055, i * 0.055));
+      if (n === "bad") { this.tone(196, 0.18, "square", 0.035); this.tone(147, 0.28, "square", 0.03, 0.09); }
     },
   };
 
@@ -315,7 +321,7 @@
         if (b.overlay) { const o = document.createElement("span"); o.className = "gover"; o.style.cssText = `left:${b.overlay.x}%;top:${b.overlay.y}%;transform:rotate(${b.overlay.rot || 0}deg)`; o.textContent = b.overlay.t; $("#gspots", host).append(o); }
         if (b.hot) {
           const seen = () => !!(S && S.ep[eid] && S.ep[eid].seen.includes(b.id + ":" + b.hot.id));
-          spots([b.hot], seen, async (sp) => { if (!seen()) { const r = await act("inspect", sp.id); if (!r) return; } SND.fx("find"); await insert(sp); if (my === rendering) spots([b.hot], () => true, (x) => insert(x)); });
+          spots([b.hot], seen, async (sp) => { if (!seen()) { const r = await act("inspect", sp.id); if (!r) return; } SND.fx("find"); FX("find", document.activeElement); await insert(sp); if (my === rendering) spots([b.hot], () => true, (x) => insert(x)); });
         }
         await lines(b.lines);
         if (my !== rendering) return;
@@ -326,7 +332,7 @@
         const draw = () => spots(b.spots, (s) => S.ep[eid].seen.includes(b.id + ":" + s.id), pick);
         const pick = async (sp) => {
           if (!S.ep[eid].seen.includes(b.id + ":" + sp.id)) { const r = await act("inspect", sp.id); if (!r) return; }
-          SND.fx("find"); await insert(sp); if (my === rendering) { draw(); foot(); }
+          SND.fx("find"); FX("find", document.activeElement); await insert(sp); if (my === rendering) { draw(); foot(); }
         };
         const foot = () => {
           const P2 = $("#gpanel", host), n = seenN(), ok = n >= (b.need || 0);
@@ -403,22 +409,29 @@
           const ctl = document.createElement("div"); ctl.className = "gctl"; P2.append(ctl);
           const msg = (ok, o) => `<p class="${ok ? "gok" : "gno"}"><b>${ok ? "✓ " + T.right : "✗ " + T.wrong}</b>${o ? ` <span lang="de">${esc(o.de)}</span>${showTr() ? ` <small>${esc(TR(o))}</small>` : ""}` : ""}</p>`;
           const hintHtml = () => (q().hint && b.hint ? `<p class="ghint">💡 <span lang="de">${esc(b.hint.de)}</span>${showTr() ? ` <small>${esc(TR(b.hint))}</small>` : ""}</p>` : "");
-          const done = async (why) => { fb.innerHTML = msg(true, why) + hintHtml(); SND.fx("find"); ctl.innerHTML = ""; await nextBtn(P2); if (my === rendering) render(); };
+          let missed = false;   // a wrong try or the shown answer in this task: no streak for it
+          const done = async (why, el, dp) => {
+            fb.innerHTML = msg(true, why) + hintHtml(); ctl.innerHTML = "";
+            STREAK = missed ? 0 : STREAK + 1; SND.fx(STREAK >= 2 ? "streak" : "ok"); if (el) el.classList.add("yes");
+            FX("good", el || box, { pts: dp > 0 ? "+" + dp : "✓" });
+            if (STREAK >= 2) { setTimeout(() => FX("streak", el || box, { text: "🔥 ×" + STREAK }), 260); const h = $("b", fb); if (h) h.insertAdjacentHTML("beforeend", `<span class="afx-streak">🔥 ×${STREAK}</span>`); }
+            await nextBtn(P2); if (my === rendering) render();
+          };
           const solution = () => b.kind === "quiz" ? b.opts.find((o) => o.ok).de : b.kind === "order" ? b.answer.map((k) => b.items.find((x) => x.id === k).de).join(" ") : b.accept[0];
           const controls = () => {
             const t = q().tries;
             ctl.innerHTML = `${b.hint && !q().hint ? `<button class="abtn ghost sm" data-h>💡 ${T.hint}</button>` : ""}${t >= 3 ? `<button class="abtn ghost sm" data-rv>${T.reveal}</button>` : ""}<span class="sp"></span>${b.kind !== "quiz" ? `<button class="abtn" data-ck>${T.check}</button>` : ""}`;
             const h = $("[data-h]", ctl); if (h) h.onclick = async () => { if (await act("hint")) { fb.innerHTML = hintHtml(); controls(); } };
-            const rv = $("[data-rv]", ctl); if (rv) rv.onclick = async () => { const r = await act("answer", "_reveal"); if (r) done({ de: `${T.answerIs}: ${solution()}`, ar: b.why ? b.why.ar : "", en: b.why ? b.why.en : "" }); };
+            const rv = $("[data-rv]", ctl); if (rv) rv.onclick = async () => { const r = await act("answer", "_reveal"); missed = true; if (r) done({ de: `${T.answerIs}: ${solution()}`, ar: b.why ? b.why.ar : "", en: b.why ? b.why.en : "" }); };
             const ck = $("[data-ck]", ctl); if (ck) ck.onclick = () => check(b.kind === "order" ? picked.join(",") : ($("input", box).value || "").trim());
           };
           async function check(ans) {
             if (!ans) return;
-            const r = await act("answer", ans); if (!r) return;
-            const o = b.kind === "quiz" ? b.opts.find((x) => x.id === ans) : null;
-            if (r.right) return done(o ? o.why : b.why);
-            SND.fx("rattle");
-            if (o) { const btn = $(`[data-a="${o.id}"]`, box); if (btn) { btn.disabled = true; btn.classList.add("no"); } }
+            const p0 = (S && S.pts) || 0, r = await act("answer", ans); if (!r) return;
+            const o = b.kind === "quiz" ? b.opts.find((x) => x.id === ans) : null, el = o ? $(`[data-a="${o.id}"]`, box) : $("[data-ck]", ctl);
+            if (r.right) return done(o ? o.why : b.why, el, ((S && S.pts) || 0) - p0);
+            missed = true; STREAK = 0; SND.fx("bad"); FX("bad", el, { shake: box });
+            if (o && el) { el.disabled = true; el.classList.add("no"); }
             fb.innerHTML = msg(false, o ? o.why : b.wrong_why) + hintHtml();
             if (b.kind === "order") { picked = []; drawOrder(); }
             controls();
@@ -456,22 +469,22 @@
           c.innerHTML = b.opts.map((o) => `<button class="gcard" data-d="${o.id}">${o.img ? `<span class="gcimg" style="background-image:url('${img(o.img)}')"></span>` : ""}<span class="gcbd"><b lang="de">${esc(o.de)}</b><small>${esc(L(o))}</small></span></button>`).join("");
           P2.append(c); P2.classList.add("wide");
           const go = async (id, late) => { if (gone) return; gone = true; clearInterval(iv); SND.fx("decide"); P2.classList.remove("wide"); if (await act("decide", id, late ? { late: true } : null)) render(); else gone = false; };
-          $$("[data-d]", c).forEach((x) => (x.onclick = () => go(x.dataset.d, false)));
-          if (P.timer) iv = setInterval(() => { if (!document.body.contains(bar)) return clearInterval(iv); if (document.hidden || document.querySelector(".ov")) return; left -= 1; draw(); if (left <= 10) SND.tone(880, 0.06, "square", 0.03); if (left <= 0) go(b.timeout, true); }, 1000);
+          $$("[data-d]", c).forEach((x) => (x.onclick = () => { FX("tap", x); go(x.dataset.d, false); }));
+          if (P.timer) iv = setInterval(() => { if (!document.body.contains(bar)) return clearInterval(iv); if (document.hidden || document.querySelector(".ov")) return; left -= 1; draw(); if (left <= 10) { SND.tone(left <= 3 ? 1320 : 880, 0.06, "square", 0.03); bar.classList.add("low"); } if (left <= 0) go(b.timeout, true); }, 1000);
           const f = $("[data-d]", c); if (f) f.focus({ preventScroll: true });
         }
       } else if (b.kind === "recap") recap(false);
     }
     // the first screen of an episode (before the first action): title, premise, start
     function beatIntro() {
-      const b = E.beats[0]; host.dataset.kind = "intro"; picture(b.img, "push", false); SND.ambience(b.amb || "");
+      STREAK = 0; const b = E.beats[0]; host.dataset.kind = "intro"; picture(b.img, "push", false); SND.ambience(b.amb || "");
       const P2 = $("#gpanel", host);
       P2.innerHTML = `<div class="gtitle"><small>${T.season} ${E.season} · ${T.ep} ${E.episode} · ${esc(E.cefr)}</small><h2 lang="de">${esc(E.title.de)}</h2><p>${esc(L(E.title))} – ${esc(L(E.premise))}</p><p class="gsmall">ⓘ ${esc(T.note)}</p></div><div class="gctl"><span class="sp"></span><button class="abtn" data-go>${T.start} ▸</button></div>`;
       $("[data-go]", P2).focus();
       $("[data-go]", P2).onclick = () => { SND.init(); SND.fx("click"); introDone = true; render(); };
     }
     function recap(already) {
-      host.dataset.kind = "recap"; const e = S.ep[eid], P2 = $("#gpanel", host); picture(E.beats[E.beats.length - 1].img, "push", false); SND.ambience("night"); SND.fx("end");
+      host.dataset.kind = "recap"; const e = S.ep[eid], P2 = $("#gpanel", host); picture(E.beats[E.beats.length - 1].img, "push", false); SND.ambience("night"); SND.fx("end"); setTimeout(() => FX("win", $(".gtitle,h2", P2) || P2), 350);
       const dec = Object.entries(e.choice || {}).map(([bid, oid]) => { const bt = E.beats.find((x) => x.id === bid), o = bt && bt.opts.find((x) => x.id === oid); return o ? `<li><span lang="de">${esc(hi() && o.de_b ? o.de_b : o.de)}</span> <small>${esc(TR(o))}</small></li>` : ""; }).join("");
       const learned = S.learned.filter((x) => x.ep === eid).map((x) => `<li><b lang="de">${esc(x.de)}</b> <small>${esc(TR(x))}</small></li>`).join("");
       const jr = S.journal.filter((x) => x.ep === eid).map((x) => `<li><span lang="de">${esc(x.de)}</span>${showTr() ? `<small>${esc(TR(x))}</small>` : ""}</li>`).join("");
@@ -532,7 +545,7 @@
       o.onclick = (e) => { if (e.target === o || e.target.closest("[data-x]")) fin(); };
       $$("[data-k]", o).forEach((x) => (x.onchange = async () => {
         const k = x.dataset.k, v = x.value;
-        if (["size", "motion", "vol", "caps", "timer"].includes(k)) { P[k] = k === "motion" || k === "timer" ? v === "1" : k === "caps" ? v : +v; saveP(); host.style.setProperty("--ts", P.size); SND.vol(); return; }
+        if (["size", "motion", "vol", "caps", "timer"].includes(k)) { P[k] = k === "motion" || k === "timer" ? v === "1" : k === "caps" ? v : +v; saveP(); if (window.AFX) AFX.setMotion(P.motion); host.style.setProperty("--ts", P.size); SND.vol(); return; }
         const r = await api("/api/me/arcade/life/prefs", { game: G, ...(k === "level" ? { level: v } : k === "tr" ? { tr: v === "1" } : { speed: +v }) }).catch(() => ({}));
         if (r.ok) { S = r.state; hud(); } else toast(T.err, true);
       }));

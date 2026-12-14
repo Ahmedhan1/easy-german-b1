@@ -16,6 +16,8 @@
   ];
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  // game feel (fx.js): bursts, pops, shake and glow on the moments that matter (visual only)
+  const FX = (t, el, o) => { if (window.AFX) AFX.feedback(t, el, o); };
   const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2400); };
   async function api(p, b) {
     let r; try { r = await fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }); } catch { throw new Error(T.net); }
@@ -180,7 +182,7 @@
       });
     }
     const seq = async (ids) => { for (const id of ids) await say(id); };
-    function choose(html) { return new Promise((res) => { const d = document.createElement("div"); d.className = "ch"; d.innerHTML = html; box.append(d); $("button", d).focus(); d.onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) res(b.dataset.c); }; }); }
+    function choose(html) { return new Promise((res) => { const d = document.createElement("div"); d.className = "ch"; d.innerHTML = html; box.append(d); $("button", d).focus(); d.onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) FX("tap", b); if (b) res(b.dataset.c); }; }); }
 
     // ---- clues ----
     const CL = [["notice", "📄", T.notice], ["shift", "📝", T.shift], ["board", "🚆", T.board], ["map", "🗺", T.map], ["vm", "📞", T.vm]];
@@ -190,7 +192,7 @@
     }
     async function openClue(k) {
       const first = !Object.keys(S.seen).some((x) => x !== "vm"), was = S.seen[k];
-      S.seen[k] = 1; clueBar(true); save();
+      S.seen[k] = 1; clueBar(true); save(); if (!was) FX("find", $(`[data-k="${k}"]`, cluesEl));
       if (k === "vm") { await seq(["m_voicemail"]); await say("e_voicemail"); if (!was) await say("m_first_listen"); return investigateBox(); }
       const o = k === "board" ? overlay(boardHtml(false)) : overlay(docHtml(k));
       o.addEventListener("closed", async () => { if (!was && first && k !== "board") { await say("m_first_docs"); investigateBox(); } });
@@ -274,7 +276,7 @@
           <div class="sum"><div class="st"><span>${T.time}</span><b>${mins} ${T.min}</b></div><div class="st"><span>${T.tries}</span><b>${S.tries}</b></div><div class="st"><span>${T.hints}</span><b>${S.hints}</b></div><div class="st"><span>${T.clueN}</span><b>${seen} / ${CL.length}</b></div></div>
           <h3>${T.phrases}</h3><ul>${D.phrases.map((p) => `<li lang="de"><b>${esc(p)}</b></li>`).join("")}</ul><h3>${T.words}</h3><ul>${words}</ul>
           <div class="note"><h2>${T.nextC}: <span lang="de">${esc(D.next.de)}</span></h2><p>${esc(L(D.next))} · ${T.soonC}</p></div>${(C.credits || []).length ? `<details class="cred"><summary>Credits</summary><ul lang="de">${C.credits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>`);
-        $("[data-x]", o).textContent = T.toHub; o.addEventListener("closed", close);
+        $("[data-x]", o).textContent = T.toHub; o.addEventListener("closed", close); setTimeout(() => FX("win", $("h2", o)), 300);
       },
     };
     function investigateBox() {
@@ -297,7 +299,8 @@
       $("#ck", o).onclick = async () => {
         const row = C.canon.timetable.find((r) => r.id === tr), A2 = C.puzzle.answer, F = C.puzzle.feedback; S.tries += 1;
         const res = row.ziel !== C.canon.timetable.find((r) => r.id === A2.train).ziel ? "dest" : tr !== A2.train ? "time" : gl !== A2.gleis ? "gleis" : "right";
-        o.remove(); await say(F[res]);
+        o.remove(); if (res === "right") FX("good", box, { pts: "✓" }); else FX("bad", box, { shake: box });   // the answer line appears in the box: it glows or shakes
+        await say(F[res]);
         if (res === "right") return step("sixty");
         save(); solveBox();
       };

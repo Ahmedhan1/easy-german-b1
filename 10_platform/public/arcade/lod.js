@@ -331,6 +331,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
       const pane = document.createElement("div"); pane.className = "lres " + (r.correct ? "ok" : "bad"); pane.setAttribute("role", "status");
       pane.innerHTML = `<h3>${r.correct ? "✔ " + (okMsg || T.right) + (r.pts ? ` <em>+${r.pts}</em>` : "") : r.done ? "✖ " + T.reveal : "✖ " + T.wrong + ` · ${T.tryN(Math.min(3, (r.tries || 0) + 1))}`}</h3>${r.done ? whyBox(r) : ""}${r.done ? `<button class="abtn" data-n>${T.next} ▸</button>` : ""}`;
       ui.append(pane); SND.fx(r.correct ? "ok" : "bad"); flash(r.correct ? "hit-ok" : "hit-bad");
+      if (window.AFX && r.correct) { AFX.burst($("h3", pane) || pane, 12, "ok"); if (r.pts) AFX.pop($("h3", pane) || pane, "+" + r.pts); }
       if (r.done) { const b = $("[data-n]", pane); b.focus(); await new Promise((res) => (b.onclick = res)); }
       else { await sleep(1300); }
       pane.remove();
@@ -492,7 +493,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
         if (!r || !r.ok) { toast(T.err, true); k--; await sleep(1500); continue; }
         const btn = $(`[data-v="${pick}"]`, box); if (btn) btn.classList.add(r.correct ? "good" : "badv");
         const rb = $(`[data-v="${r.answer}"]`, box); if (rb && !r.correct) rb.classList.add("truth");
-        if (r.correct) { streak++; SND.fx(streak >= 2 ? "combo" : "ok"); flash("hit-ok"); }
+        if (r.correct) { streak++; SND.fx(streak >= 2 ? "combo" : "ok"); flash("hit-ok"); if (window.AFX) { AFX.burst(btn || box, streak >= 2 ? 18 : 10, streak >= 2 ? "gold" : "ok"); if (streak >= 2) AFX.pop(btn || box, "🔥 ×" + streak, "hot"); } }
         else { streak = 0; cred--; SND.fx("bad"); flash("hit-bad"); R.set({ shake: 1 }); setTimeout(() => R.set({ shake: 0 }), 500); }
         const w = document.createElement("div"); w.className = "lres " + (r.correct ? "ok" : "bad"); w.innerHTML = `<h3>${pick === "NONE" ? "⏱ " + T.timeUp : r.correct ? "✔ " + T.right : "✖ " + T.wrong} · ${T[r.answer]}</h3>${whyBox(r)}`; box.append(w);
         await waitTap(r.correct ? 2600 : 4500);
@@ -525,7 +526,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
         <div class="lbig"><b id="lcount">0</b><span>/100</span></div><div class="lstars">${[0, 1, 2].map((k) => `<i class="${k < f.stars ? "on" : ""}" style="--d:${0.4 + k * 0.25}s">★</i>`).join("")}</div>
         <dl><div><dt>${T.score}</dt><dd>${f.earned} / ${f.total}</dd></div><div><dt>${T.clean}</dt><dd>+${f.clean}</dd></div><div><dt>${T.hints}</dt><dd>${f.hints}</dd></div><div><dt>${T.wrongs}</dt><dd>${f.wrong}</dd></div><div><dt>${T.time}</dt><dd>${mm(f.secs)}</dd></div></dl>
         <p id="lrank" class="lmuted"></p><div class="ovbar"><button class="abtn ghost" data-m>${T.toMap}</button><button class="abtn" data-nx>${T.nextS} ▸</button></div></div>`;
-      host.append(o);
+      host.append(o); if (window.AFX && f.stars >= 2) setTimeout(() => AFX.confetti(f.stars >= 3 ? 90 : 50), 500);
       const c = $("#lcount", o); const t0 = performance.now(); const tick = (n) => { const k = Math.min(1, (n - t0) / 1400); c.textContent = Math.round(f.score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
       api("/api/me/arcade/lod?day=" + day()).then((j) => { if (j.ok && j.me) $("#lrank", o).textContent = `${T.rank}: #${j.me.rank} · ${j.me.pts}`; HOME = j; }).catch(() => {});
       const ids = (HOME.stages || []).map((x) => x.id), nx = ids[ids.indexOf(run.chapter) + 1];
