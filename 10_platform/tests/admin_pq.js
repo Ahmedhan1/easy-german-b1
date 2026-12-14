@@ -33,10 +33,10 @@ const SH = process.env.SHOTS;
     const q = await p.evaluate((name) => { const row = [...document.querySelectorAll('.odrow')].find((x) => x.textContent.includes(name)); if (!row) return null;
       const ul = row.querySelector('ul.odl'); if (!ul) return { items: 0, titles: [], note: 'no list' }; const btn = row.querySelector('a.btn'), lr = ul.getBoundingClientRect(), br = btn ? btn.getBoundingClientRect() : null;
       return { items: ul.querySelectorAll('li').length, titles: [...ul.querySelectorAll('li')].map((x) => x.textContent), overlap: br ? !(br.bottom <= lr.top || br.top >= lr.bottom || br.right <= lr.left || br.left >= lr.right) : false,
-        btnH: br ? br.height : 0, sx: Math.max(document.documentElement.scrollWidth, innerWidth) - visualViewport.width }; }, 'Queue');
+        btnH: br ? br.height : 0, below: br ? br.top >= lr.bottom - 0.5 : false, inside: [...ul.querySelectorAll('li')].every((li) => { const r = li.getBoundingClientRect(); return r.left >= lr.left - 0.5 && r.right <= lr.right + 0.5; }), sx: Math.max(document.documentElement.scrollWidth, innerWidth) - visualViewport.width }; }, 'Queue');
     const want = ((await api('/api/admin/queue', 'GET')).overdue.find((o) => o.id === uid) || {}).overdue || [];
     ok('PQ-26: each overdue homework is its own list item (exactly the server\'s overdue list)', q && want.length >= 2 && q.items === want.length && JSON.stringify(q.titles) === JSON.stringify(want), `${q && q.items} items, server ${want.length}`);
-    ok('PQ-26: the remind button does not sit over the list, ≥ 44 px, nothing scrolls sideways', q && !q.overlap && q.btnH >= 44 && q.sx <= 1, JSON.stringify(q));
+    ok('PQ-26: the remind button sits under the list (not beside or over it), items stay inside the card, ≥ 44 px, nothing scrolls sideways', q && !q.overlap && q.below && q.inside && q.btnH >= 44 && q.sx <= 1, JSON.stringify({ ...q, titles: undefined }));
     if (SH) await p.screenshot({ path: SH + '/admin_queue.png', fullPage: false });
 
     // PQ-27 trainers: the long e-mail only breaks before «@» or a dot

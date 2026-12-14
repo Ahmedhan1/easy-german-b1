@@ -13,6 +13,7 @@
 /* text: nothing under 12 px; Latin words and numbers inside Arabic keep their own direction */
 small,.small{font-size:max(var(--fs-xs),.85em)}
 bdi,.ltr-run{unicode-bidi:isolate;direction:ltr}
+.crumb a[hreflang]{unicode-bidi:isolate;white-space:nowrap}
 /* headings wrap in balanced lines: no single word («B2») left alone on the last line */
 h1,h2,h3,.ttl{text-wrap:balance}
 /* one digit system: numbers, dates and prices are formatted with Latin digits in every language (Intl "ar-EG-u-nu-latn") */

@@ -79,7 +79,7 @@ window.DD = (() => {
     // A div with role=main, so the page-level `body>main` rule (min-height) does not change the layout of these pages.
     if (!document.querySelector("main, [role=main]")) {
       const m = document.createElement("div"), hd = $("header.top"); m.setAttribute("role", "main"); m.id = "main";
-      [...document.body.children].filter((el) => el !== hd && !/^(SCRIPT|NOSCRIPT|TEMPLATE|FOOTER|IFRAME)$/.test(el.tagName)).forEach((el) => m.appendChild(el));
+      [...document.body.children].filter((el) => el !== hd && el.id !== "flash" && !/^(SCRIPT|NOSCRIPT|TEMPLATE|FOOTER|IFRAME)$/.test(el.tagName)).forEach((el) => m.appendChild(el));
       hd.after(m);
     }
     if (I18N.forced && I18N.pref !== I18N.forced && !I18N.twin(I18N.pref)) {   // only when this page has no version in the visitor's language
@@ -115,10 +115,10 @@ window.DD = (() => {
     };
     // first visit (nothing cached yet): keep the bar's usual space free until /api/config says whether an offer runs, so
     // the page does not jump down when the bar arrives (layout shift, PERF-01/02/03). The heights are those of the bar with one
-    // line (and three lines on a phone in English / German); the real bar replaces the placeholder.
+    // line (and two lines on a phone in English / German); the real bar replaces the placeholder.
     const c0 = cached();
     if (c0) flash(c0.flash);
-    else { const bar = $("#flash"); bar.classList.remove("hide"); bar.classList.add("pending"); bar.style.minHeight = innerWidth < 600 && (document.documentElement.lang || "ar").slice(0, 2) !== "ar" ? "99px" : "41px"; }
+    else { const bar = $("#flash"); bar.classList.remove("hide"); bar.classList.add("pending"); bar.style.minHeight = innerWidth < 600 && (document.documentElement.lang || "ar").slice(0, 2) !== "ar" ? "65px" : "41px"; }
     const c = await config();
     document.body.insertAdjacentHTML("beforeend", footer(c));
     flash(c.flash);

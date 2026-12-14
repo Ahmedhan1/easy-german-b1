@@ -67,6 +67,7 @@ section{padding:96px 0}.alt{background:#fff}.eyebrow{color:var(--red);font-weigh
 .pk ul{list-style:none;padding:0;margin:0 0 22px;flex:1}.pk li{display:flex;gap:10px;padding:7px 0;font-size:15px;line-height:1.5}.pk li .ic{color:var(--ok);width:18px;height:18px;margin-top:2px}
 .pk.soon{opacity:.85;background:repeating-linear-gradient(135deg,#fff 0 14px,#FAFBFD 14px 28px)}
 .cd{display:inline-flex;gap:6px}.cd span{background:var(--deep);color:#fff;border-radius:8px;padding:4px 8px;font:700 15px/1.1 var(--fl);min-width:46px;text-align:center}.cd small{display:block;font:500 10px var(--f);opacity:.7;margin-top:2px}.flash .cd span{background:rgba(0,0,0,.28)}
+.flash>span:not(.cd){flex:1 1 0;min-width:0;max-width:60ch}.flash>.ic{flex:none}   /* icon stays beside the text; the countdown wraps under it (PQ-11) */
 /* builder */
 .builder{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;align-items:start}@media(max-width:900px){.builder{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chip{position:relative}.chip input{position:absolute;opacity:0}.chip span{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;min-width:120px;background:#fff;transition:border-color .15s,background .15s}.chip span b{font:800 20px var(--fl)}.chip span small{color:var(--muted)}
