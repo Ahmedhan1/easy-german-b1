@@ -43,7 +43,11 @@ const J = { 'content-type': 'application/json' };
       ok(`[${lg}] the click sends the chosen language (lang=${lg})`, sent && new URL(sent).searchParams.get('lang') === lg, sent);
       await p.waitForLoadState('load').catch(() => {});
       ok(`[${lg}] the link opened the books`, p.url().startsWith(BK), p.url());
-      const bl = (await c.cookies(BK)).find((x) => x.name === 'bl');
+      // /sso activates the device and then moves on by itself (location.replace): wait for that before reading or navigating
+      await p.waitForURL((u) => u.href.startsWith(BK) && !new URL(u.href).pathname.startsWith('/sso'), { timeout: 30000 }).catch(() => {});
+      await p.waitForLoadState('load').catch(() => {});
+      // the cookie is Secure: Playwright leaves Secure cookies out when filtering by an http:// address, so read all and match the host
+      const bl = (await c.cookies()).find((x) => x.name === 'bl' && x.domain.replace(/^\./, '') === new URL(BK).hostname);
       ok(`[${lg}] the books remember the language (cookie bl=${lg})`, bl && bl.value === lg, bl ? bl.value : 'no cookie');
       await p.goto(BK + '/'); await p.waitForLoadState('load');
       const h = await p.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir }));
