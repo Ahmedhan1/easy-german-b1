@@ -1,16 +1,16 @@
 {
  "summary": {
   "suite": "prod_readonly",
-  "title": "Production – read-only visitor checks",
+  "title": "Read-only visitor checks",
   "env": "production",
   "base": "https://dabeideutsch.com",
-  "finished": "2026-12-14T02:47:03.896Z",
-  "passed": 87,
-  "failed": 1,
+  "finished": "2026-12-14T12:58:19.379Z",
+  "passed": 12,
+  "failed": 76,
   "blocked": 0,
   "skipped": 0,
-  "console_errors": 20,
-  "failed_requests": 7
+  "console_errors": 0,
+  "failed_requests": 0
  },
  "results": [
   {
@@ -31,11 +31,10 @@
    "route": "/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 2706,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1998,
    "evidence": [
-    "qa/evidence/prod_readonly/x/002-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/x/002-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -48,9 +47,8 @@
    "step": "desktop: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 2051,
+   "ms": 1075,
    "evidence": [
-    "qa/evidence/prod_readonly/test/003-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/test/003-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -63,9 +61,8 @@
    "step": "desktop: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 1644,
+   "ms": 1187,
    "evidence": [
-    "qa/evidence/prod_readonly/shop/004-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/shop/004-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -77,10 +74,9 @@
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
    "status": "Failed",
-   "reason": "axe: color-contrast(4)",
-   "ms": 4921,
+   "reason": "0 main landmarks; heading skips h1→h3; axe: color-contrast(4: .card:nth-child(1) > div:nth-child(2) > .wa.sm.btn, .card:nth-child(2) > div > .wa.sm.btn)",
+   "ms": 2209,
    "evidence": [
-    "qa/evidence/prod_readonly/contact/005-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/contact/005-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -91,11 +87,10 @@
    "route": "/account/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1932,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1528,
    "evidence": [
-    "qa/evidence/prod_readonly/account/006-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/account/006-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -106,11 +101,10 @@
    "route": "/verify/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1227,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 962,
    "evidence": [
-    "qa/evidence/prod_readonly/verify/007-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/verify/007-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -123,9 +117,8 @@
    "step": "desktop: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 1620,
+   "ms": 1338,
    "evidence": [
-    "qa/evidence/prod_readonly/privacy/008-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/privacy/008-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -136,11 +129,10 @@
    "route": "/courses/a1/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1462,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1195,
    "evidence": [
-    "qa/evidence/prod_readonly/courses-a1/009-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/courses-a1/009-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -151,11 +143,10 @@
    "route": "/en/courses/a1/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1412,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1023,
    "evidence": [
-    "qa/evidence/prod_readonly/en-courses-a1/010-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-courses-a1/010-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -166,11 +157,10 @@
    "route": "/courses/a2/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1889,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1202,
    "evidence": [
-    "qa/evidence/prod_readonly/courses-a2/011-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/courses-a2/011-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -181,11 +171,10 @@
    "route": "/en/courses/a2/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1398,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1044,
    "evidence": [
-    "qa/evidence/prod_readonly/en-courses-a2/012-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-courses-a2/012-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -196,11 +185,10 @@
    "route": "/courses/b1/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1833,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1165,
    "evidence": [
-    "qa/evidence/prod_readonly/courses-b1/013-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/courses-b1/013-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -211,11 +199,10 @@
    "route": "/en/courses/b1/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1355,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1002,
    "evidence": [
-    "qa/evidence/prod_readonly/en-courses-b1/014-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-courses-b1/014-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -226,11 +213,10 @@
    "route": "/courses/b2/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1836,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1093,
    "evidence": [
-    "qa/evidence/prod_readonly/courses-b2/015-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/courses-b2/015-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -241,11 +227,10 @@
    "route": "/en/courses/b2/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1530,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 976,
    "evidence": [
-    "qa/evidence/prod_readonly/en-courses-b2/016-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-courses-b2/016-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -256,11 +241,10 @@
    "route": "/goethe-telc/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1739,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1197,
    "evidence": [
-    "qa/evidence/prod_readonly/goethe-telc/017-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/goethe-telc/017-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -271,11 +255,10 @@
    "route": "/en/goethe-telc/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1354,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 922,
    "evidence": [
-    "qa/evidence/prod_readonly/en-goethe-telc/018-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-goethe-telc/018-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -286,11 +269,10 @@
    "route": "/german-for-work/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1888,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1057,
    "evidence": [
-    "qa/evidence/prod_readonly/german-for-work/019-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/german-for-work/019-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -301,11 +283,10 @@
    "route": "/en/german-for-work/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1408,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 916,
    "evidence": [
-    "qa/evidence/prod_readonly/en-german-for-work/020-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-german-for-work/020-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -316,11 +297,10 @@
    "route": "/german-online-egypt/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1590,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1092,
    "evidence": [
-    "qa/evidence/prod_readonly/german-online-egypt/021-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/german-online-egypt/021-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -331,11 +311,10 @@
    "route": "/en/german-online-egypt/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1597,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 978,
    "evidence": [
-    "qa/evidence/prod_readonly/en-german-online-egypt/022-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-german-online-egypt/022-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -346,11 +325,10 @@
    "route": "/guide/german-level-for-germany/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1954,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1228,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-german-level-for-germany/023-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-german-level-for-germany/023-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -361,11 +339,10 @@
    "route": "/en/guide/german-level-for-germany/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1373,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 911,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-german-level-for-germany/024-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-german-level-for-germany/024-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -376,11 +353,10 @@
    "route": "/guide/how-long-to-learn-german/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1757,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1076,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-how-long-to-learn-german/025-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-how-long-to-learn-german/025-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -391,11 +367,10 @@
    "route": "/en/guide/how-long-to-learn-german/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1368,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 919,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-how-long-to-learn-german/026-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-how-long-to-learn-german/026-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -406,11 +381,10 @@
    "route": "/german-for-nursing/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1852,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1106,
    "evidence": [
-    "qa/evidence/prod_readonly/german-for-nursing/027-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/german-for-nursing/027-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -421,11 +395,10 @@
    "route": "/en/german-for-nursing/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1347,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 928,
    "evidence": [
-    "qa/evidence/prod_readonly/en-german-for-nursing/028-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-german-for-nursing/028-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -436,11 +409,10 @@
    "route": "/ausbildung-germany/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1982,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1207,
    "evidence": [
-    "qa/evidence/prod_readonly/ausbildung-germany/029-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/ausbildung-germany/029-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -451,11 +423,10 @@
    "route": "/en/ausbildung-germany/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1455,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1006,
    "evidence": [
-    "qa/evidence/prod_readonly/en-ausbildung-germany/030-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-ausbildung-germany/030-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -466,11 +437,10 @@
    "route": "/german-family-reunion/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1775,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1048,
    "evidence": [
-    "qa/evidence/prod_readonly/german-family-reunion/031-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/german-family-reunion/031-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -481,11 +451,10 @@
    "route": "/en/german-family-reunion/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1275,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 905,
    "evidence": [
-    "qa/evidence/prod_readonly/en-german-family-reunion/032-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-german-family-reunion/032-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -496,11 +465,10 @@
    "route": "/learn-german-from-zero/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1454,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1033,
    "evidence": [
-    "qa/evidence/prod_readonly/learn-german-from-zero/033-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/learn-german-from-zero/033-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -511,11 +479,10 @@
    "route": "/en/learn-german-from-zero/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1463,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 911,
    "evidence": [
-    "qa/evidence/prod_readonly/en-learn-german-from-zero/034-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-learn-german-from-zero/034-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -526,11 +493,10 @@
    "route": "/guide/egypt-germany-official-route/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1534,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1070,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-egypt-germany-official-route/035-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-egypt-germany-official-route/035-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -541,11 +507,10 @@
    "route": "/en/guide/egypt-germany-official-route/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1379,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 917,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-egypt-germany-official-route/036-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-egypt-germany-official-route/036-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -556,11 +521,10 @@
    "route": "/guide/ausbildung-paths-curricula/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1464,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1061,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-ausbildung-paths-curricula/037-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-ausbildung-paths-curricula/037-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -571,11 +535,10 @@
    "route": "/en/guide/ausbildung-paths-curricula/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1340,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 951,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-ausbildung-paths-curricula/038-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-ausbildung-paths-curricula/038-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -586,11 +549,10 @@
    "route": "/guide/german-job-ads/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1656,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1145,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-german-job-ads/039-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-german-job-ads/039-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -601,11 +563,10 @@
    "route": "/en/guide/german-job-ads/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1348,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 945,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-german-job-ads/040-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-german-job-ads/040-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -616,11 +577,10 @@
    "route": "/guide/free-german-resources/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1782,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1075,
    "evidence": [
-    "qa/evidence/prod_readonly/guide-free-german-resources/041-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/guide-free-german-resources/041-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -631,11 +591,10 @@
    "route": "/en/guide/free-german-resources/",
    "who": "visitor@desktop",
    "step": "desktop: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1448,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 950,
    "evidence": [
-    "qa/evidence/prod_readonly/en-guide-free-german-resources/042-desktop-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/en-guide-free-german-resources/042-desktop-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -646,11 +605,10 @@
    "route": "/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 2132,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1665,
    "evidence": [
-    "qa/evidence/prod_readonly/x/043-phone-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/x/043-phone-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -663,9 +621,8 @@
    "step": "phone: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 1639,
+   "ms": 945,
    "evidence": [
-    "qa/evidence/prod_readonly/test/044-phone-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/test/044-phone-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -678,9 +635,8 @@
    "step": "phone: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 962,
+   "ms": 924,
    "evidence": [
-    "qa/evidence/prod_readonly/shop/045-phone-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/shop/045-phone-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -691,9 +647,9 @@
    "route": "/contact",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1453,
+   "status": "Failed",
+   "reason": "0 main landmarks; heading skips h1→h3",
+   "ms": 792,
    "evidence": [],
    "private": false
   },
@@ -703,11 +659,10 @@
    "route": "/account/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1254,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1101,
    "evidence": [
-    "qa/evidence/prod_readonly/account/047-phone-page-opens-clean-before.jpg",
     "qa/evidence/prod_readonly/account/047-phone-page-opens-clean-after.jpg"
    ],
    "private": false
@@ -718,9 +673,9 @@
    "route": "/verify/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1020,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 730,
    "evidence": [],
    "private": false
   },
@@ -732,7 +687,7 @@
    "step": "phone: page opens clean",
    "status": "Passed",
    "reason": "",
-   "ms": 1549,
+   "ms": 1090,
    "evidence": [],
    "private": false
   },
@@ -742,9 +697,9 @@
    "route": "/courses/a1/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1107,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1043,
    "evidence": [],
    "private": false
   },
@@ -754,9 +709,9 @@
    "route": "/en/courses/a1/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1078,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 804,
    "evidence": [],
    "private": false
   },
@@ -766,9 +721,9 @@
    "route": "/courses/a2/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1473,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 858,
    "evidence": [],
    "private": false
   },
@@ -778,9 +733,9 @@
    "route": "/en/courses/a2/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1037,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 780,
    "evidence": [],
    "private": false
   },
@@ -790,9 +745,9 @@
    "route": "/courses/b1/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1324,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 872,
    "evidence": [],
    "private": false
   },
@@ -802,9 +757,9 @@
    "route": "/en/courses/b1/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1145,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 731,
    "evidence": [],
    "private": false
   },
@@ -814,9 +769,9 @@
    "route": "/courses/b2/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1626,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 870,
    "evidence": [],
    "private": false
   },
@@ -826,9 +781,9 @@
    "route": "/en/courses/b2/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1182,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 742,
    "evidence": [],
    "private": false
   },
@@ -838,9 +793,9 @@
    "route": "/goethe-telc/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1424,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 856,
    "evidence": [],
    "private": false
   },
@@ -850,9 +805,9 @@
    "route": "/en/goethe-telc/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 981,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 744,
    "evidence": [],
    "private": false
   },
@@ -862,9 +817,9 @@
    "route": "/german-for-work/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1375,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 834,
    "evidence": [],
    "private": false
   },
@@ -874,9 +829,9 @@
    "route": "/en/german-for-work/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 933,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 756,
    "evidence": [],
    "private": false
   },
@@ -886,9 +841,9 @@
    "route": "/german-online-egypt/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1511,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 876,
    "evidence": [],
    "private": false
   },
@@ -898,9 +853,9 @@
    "route": "/en/german-online-egypt/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 820,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 763,
    "evidence": [],
    "private": false
   },
@@ -910,9 +865,9 @@
    "route": "/guide/german-level-for-germany/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1318,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 844,
    "evidence": [],
    "private": false
   },
@@ -922,9 +877,9 @@
    "route": "/en/guide/german-level-for-germany/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1086,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 724,
    "evidence": [],
    "private": false
   },
@@ -934,9 +889,9 @@
    "route": "/guide/how-long-to-learn-german/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1201,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 858,
    "evidence": [],
    "private": false
   },
@@ -946,9 +901,9 @@
    "route": "/en/guide/how-long-to-learn-german/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1175,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 769,
    "evidence": [],
    "private": false
   },
@@ -958,9 +913,9 @@
    "route": "/german-for-nursing/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1258,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 816,
    "evidence": [],
    "private": false
   },
@@ -970,9 +925,9 @@
    "route": "/en/german-for-nursing/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1104,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 756,
    "evidence": [],
    "private": false
   },
@@ -982,9 +937,9 @@
    "route": "/ausbildung-germany/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1614,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 851,
    "evidence": [],
    "private": false
   },
@@ -994,9 +949,9 @@
    "route": "/en/ausbildung-germany/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1107,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 724,
    "evidence": [],
    "private": false
   },
@@ -1006,9 +961,9 @@
    "route": "/german-family-reunion/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1033,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 902,
    "evidence": [],
    "private": false
   },
@@ -1018,9 +973,9 @@
    "route": "/en/german-family-reunion/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1151,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 730,
    "evidence": [],
    "private": false
   },
@@ -1030,9 +985,9 @@
    "route": "/learn-german-from-zero/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1592,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 842,
    "evidence": [],
    "private": false
   },
@@ -1042,9 +997,9 @@
    "route": "/en/learn-german-from-zero/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 828,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 757,
    "evidence": [],
    "private": false
   },
@@ -1054,9 +1009,9 @@
    "route": "/guide/egypt-germany-official-route/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1357,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 1043,
    "evidence": [],
    "private": false
   },
@@ -1066,9 +1021,9 @@
    "route": "/en/guide/egypt-germany-official-route/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1078,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 751,
    "evidence": [],
    "private": false
   },
@@ -1078,9 +1033,9 @@
    "route": "/guide/ausbildung-paths-curricula/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1114,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 917,
    "evidence": [],
    "private": false
   },
@@ -1090,9 +1045,9 @@
    "route": "/en/guide/ausbildung-paths-curricula/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1403,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 748,
    "evidence": [],
    "private": false
   },
@@ -1102,9 +1057,9 @@
    "route": "/guide/german-job-ads/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1470,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 805,
    "evidence": [],
    "private": false
   },
@@ -1114,9 +1069,9 @@
    "route": "/en/guide/german-job-ads/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 867,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 745,
    "evidence": [],
    "private": false
   },
@@ -1126,9 +1081,9 @@
    "route": "/guide/free-german-resources/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1232,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 902,
    "evidence": [],
    "private": false
   },
@@ -1138,9 +1093,9 @@
    "route": "/en/guide/free-german-resources/",
    "who": "visitor@phone",
    "step": "phone: page opens clean",
-   "status": "Passed",
-   "reason": "",
-   "ms": 1110,
+   "status": "Failed",
+   "reason": "0 main landmarks",
+   "ms": 750,
    "evidence": [],
    "private": false
   },
@@ -1152,7 +1107,7 @@
    "step": "every same-site link on the public pages answers (25)",
    "status": "Passed",
    "reason": "",
-   "ms": 6551,
+   "ms": 6170,
    "evidence": [],
    "private": false
   },
@@ -1164,7 +1119,7 @@
    "step": "security headers on the home page and the app",
    "status": "Passed",
    "reason": "",
-   "ms": 612,
+   "ms": 494,
    "evidence": [],
    "private": false
   },
@@ -1176,7 +1131,7 @@
    "step": "private API routes refuse a visitor",
    "status": "Passed",
    "reason": "",
-   "ms": 2463,
+   "ms": 2318,
    "evidence": [],
    "private": false
   },
@@ -1188,7 +1143,7 @@
    "step": "paid arcade media and learning files are not served to a visitor",
    "status": "Passed",
    "reason": "",
-   "ms": 1155,
+   "ms": 1014,
    "evidence": [],
    "private": false
   },
@@ -1200,7 +1155,7 @@
    "step": "the app and the admin panel send a visitor to sign in (no data shown)",
    "status": "Passed",
    "reason": "",
-   "ms": 8646,
+   "ms": 5788,
    "evidence": [],
    "private": false
   }

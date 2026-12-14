@@ -5,7 +5,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@desktop",
@@ -13,7 +13,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@phone",
@@ -21,7 +21,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@phone",
@@ -29,7 +29,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@desktop",
@@ -37,7 +37,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@desktop",
@@ -45,7 +45,7 @@
   "url": "/api/me",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  },
  {
   "who": "visitor@desktop",
@@ -53,6 +53,6 @@
   "url": "/api/admin/whoami",
   "method": "GET",
   "status": 401,
-  "expected": false
+  "expected": true
  }
 ]
