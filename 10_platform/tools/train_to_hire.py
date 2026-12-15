@@ -25,7 +25,7 @@ T = {
   "h1": "اتدرّب على الألماني اللي بيطلبوه في الكول سنتر… لحد ما تبقى جاهز للتعيين",
   "lead": "مش كورس لغة وبس: بنشتغل معاك على الألماني لحد B2، وعلى المكالمة نفسها، وعلى اختبارات التعيين والمقابلة. وأفضل المتدربين بنرشحهم لشركات بتدوّر على متكلمين ألماني.",
   "cta1": "قدّم في البرنامج", "cta2": "أنا شركة وعايز مرشحين",
-  "kpi": [("B2", "المستوى اللي أغلب الإعلانات بتطلبه"), ("6", "مراحل تدريب لحد الجاهزية"), ("AI", "محاكي مقابلة ومكالمات بالألماني"), ("1:1", "متابعة ترينر وتقييم جاهزية")],
+  "kpi": [("B2", "المستوى اللي أغلب الإعلانات بتطلبه"), ("6", "مراحل تدريب لحد الجاهزية"), ("24/7", "محاكي مقابلة ومكالمات بالألماني"), ("1:1", "متابعة ترينر وتقييم جاهزية")],
   "mod_h": "البرنامج: 6 مراحل",
   "mods": [
    ("clipboard-check", "1 · تحديد المستوى والخطة", ["اختبار مستوى مجاني (قراءة، سماع، قواعد، كتابة وكلام)", "خطة بالأسابيع لحد B2 حسب وقتك", "هدف واضح: أنهي حساب يناسبك"]),
@@ -62,12 +62,12 @@ T = {
  },
  "en": {
   "title": "Train to Hire: German for Call-Centre Jobs in Egypt – Train Until You Are Hire-Ready | dabei Deutsch",
-  "desc": "dabei Deutsch prepares you for German-language customer-service jobs in Cairo: German up to B2, real call practice, account types, an AI interview simulator, and recommendation of the best trainees to companies.",
+  "desc": "dabei Deutsch prepares you for German-language customer-service jobs in Cairo: German up to B2, real call practice, account types, an interview and call simulator, and recommendation of the best trainees to companies.",
   "crumb": "Train to Hire", "other": "العربية", "eyebrow": "Train to Hire · German call-centre track",
   "h1": "Learn the German call centres ask for… until you are ready to be hired",
   "lead": "Not just a language course: we work on your German up to B2, on the call itself, and on the hiring tests and interview. Our best trainees are recommended to companies looking for German speakers.",
   "cta1": "Apply to the programme", "cta2": "We are a company and need candidates",
-  "kpi": [("B2", "the level most job ads ask for"), ("6", "training stages to hire-readiness"), ("AI", "interview and call simulator in German"), ("1:1", "trainer follow-up and readiness check")],
+  "kpi": [("B2", "the level most job ads ask for"), ("6", "training stages to hire-readiness"), ("24/7", "interview and call simulator in German"), ("1:1", "trainer follow-up and readiness check")],
   "mod_h": "The programme: 6 stages",
   "mods": [
    ("clipboard-check", "1 · Level and plan", ["Free placement test (reading, listening, grammar, writing, speaking)", "A week-by-week plan to B2 that fits your time", "A clear target: which account suits you"]),

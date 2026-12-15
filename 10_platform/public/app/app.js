@@ -128,6 +128,9 @@
   const SECK = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
   const secOff = (k) => canLearn && !ENT.all && SECK.includes(k) && Array.isArray(ENT.sec) && !ENT.sec.includes(k);
   tabs.forEach((t) => { if (secOff(t[0])) t[2] = 1; });
+  // Train to Hire is a separate course (its own package): a subscriber without it does not get a locked tab in the menu,
+  // the shop and the «after subscribing» group still show it
+  if (active && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
   const lab = (k) => (k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
