@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Records every German sentence and word the platform reads aloud, once, with natural German voices.
 
-Voices (Piper, run offline – nothing is generated while a student uses the site):
-  f = de_DE-kerstin-medium (woman, speaker "A" in dialogues)
-  m = de_DE-thorsten-high  (man, speaker "B" and the narrator "N")
-  r = de_DE-ramona-low (a second woman, "C"), k = de_DE-karlsson-low (a second man, "D") – both trained on the M-AILABS speech dataset (free use)
+Voices (all cleared for commercial use; run offline – nothing is generated while a student uses the site):
+  f = Piper de_DE-kerstin-medium   (woman, speaker "A" in dialogues)            – CC0 data, base hifi_tts_92 (CC BY 4.0)
+  h = Piper de_DE-thorsten-medium  (man, speaker "B", the narrator "N", words)   – CC0 data, base rdh (CC0)
+  s = Supertonic 3, preset F2      (a second woman, "C")                        – OpenRAIL-M (commercial use allowed)
+  n = Supertonic 3, preset M3      (a second man, "D")                          – OpenRAIL-M
+  The earlier m/r/k voices (thorsten-high, ramona-low, karlsson-low) were fine-tuned from English bases whose licence does not
+  cover commercial use, and ramona-low was misheard in 13 % of its sentences (docs/qa/AUDIO_DEFECT_REPORT.md, AU-02): replaced 2026-12.
 
   python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
   python3 tools/voice_build.py --list     only count what would be recorded
   python3 tools/voice_build.py --qa       also let Whisper write down every recorded sentence and list the ones that differ
   python3 tools/voice_build.py --fix      listen again to the flagged ones with a larger model, record the unclear ones again
 
-Needs:  python3 -m venv /opt/tts && /opt/tts/bin/pip install piper-tts faster-whisper ; ffmpeg ;
-        the four voices (.onnx + .onnx.json) from huggingface.co/rhasspy/piper-voices in $VOICES (default /opt/voices).
+Needs:  python3 -m venv /opt/tts && /opt/tts/bin/pip install piper-tts faster-whisper supertonic ; ffmpeg ;
+        the two Piper voices (.onnx + .onnx.json) from huggingface.co/rhasspy/piper-voices in $VOICES (default /opt/voices);
+        Supertonic downloads its model (huggingface.co/Supertone/supertonic-3) on first use.
 The player is public/test/speak.js (DSpeak); split() and key() there must stay the same as here.
 """
 import json, os, re, shutil, subprocess, sys, tempfile, wave
@@ -21,9 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
-MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high", "r": "de_DE-ramona-low", "k": "de_DE-karlsson-low"}
-SPK = {}          # all four voices have one speaker (the multi-speaker MLS voice was dropped: Whisper understood under half of its sentences)
-VO = {"A": "f", "B": "m", "N": "m", "C": "r", "D": "k"}   # a new voice gets a new letter: file names change, so no browser keeps an old cached recording
+MODEL = {"f": "de_DE-kerstin-medium", "h": "de_DE-thorsten-medium", "s": "supertonic:F2", "n": "supertonic:M3"}
+SPK = {}          # one speaker per voice (the multi-speaker MLS voice was dropped: Whisper understood under half of its sentences)
+VO = {"A": "f", "B": "h", "N": "h", "C": "s", "D": "n"}   # a new voice gets a new letter: file names change, so no browser keeps an old cached recording
 
 AB = re.compile(r"^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$")
 END = re.compile(r"[.!?…]+[\"“”»«)']*(?= |$)")
@@ -66,7 +70,7 @@ def items():
         for s in split(txt): want.setdefault(key(VO[who], s), (VO[who], s))
     def word(w):
         w = clean(w)
-        if w: want.setdefault(key("m", w), ("m", w))
+        if w: want.setdefault(key(VO["N"], w), (VO["N"], w))
     R = json.load(open(os.path.join(PUB, "learn", "reading.json"), encoding="utf-8"))
     for t in R["texts"]:
         for p in t["paras"]: add("N", p)
@@ -127,20 +131,34 @@ def items():
     return want
 
 
+# ---------------------------------------------------------------- the two engines
+_ST = {}
+def synth(v, text, wav, slow=1.0):
+    """Writes `text` spoken by voice v to the WAV file `wav`. slow > 1 speaks more slowly (used by --fix)."""
+    if MODEL[v].startswith("supertonic:"):
+        import numpy as np, supertonic
+        if "tts" not in _ST: _ST["tts"] = supertonic.TTS(model="supertonic-3")
+        tts = _ST["tts"]; st = _ST.setdefault(v, tts.get_voice_style(MODEL[v].split(":")[1]))
+        a, _ = tts.synthesize(text, st, lang="de", speed=1.0 / slow, total_steps=8)
+        tts.save_audio(np.asarray(a).squeeze(), wav); return
+    from piper import PiperVoice, SynthesisConfig
+    if MODEL[v] not in _ST: _ST[MODEL[v]] = PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx"))
+    base = 1.05 if v == "f" else 1.0
+    cfg = SynthesisConfig(length_scale=base * slow, noise_scale=0.6 if slow == 1.0 else 0.5, noise_w_scale=0.7 if slow == 1.0 else 0.6)
+    with wave.open(wav, "wb") as w: _ST[MODEL[v]].synthesize_wav(text, w, syn_config=cfg)
+
+
+def to_mp3(wav, mp3):
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=60,apad=pad_dur=0.08", "-ac", "1", "-ar", "22050", "-b:a", "40k", mp3], check=True)
+
+
 # ---------------------------------------------------------------- recording
 def record(todo):
-    from piper import PiperVoice, SynthesisConfig
     os.makedirs(OUT, exist_ok=True)
-    M = {m: PiperVoice.load(os.path.join(VOICES, m + ".onnx")) for m in {MODEL[v] for v, _ in todo.values()}}
-    V = {v: M[MODEL[v]] for v in {v for v, _ in todo.values()}}
-    cfg = {"f": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "m": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7),
-           "r": SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7), "k": SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.7)}
     tmp = tempfile.mkdtemp()
     for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
         wav = os.path.join(tmp, k + ".wav")
-        with wave.open(wav, "wb") as w: V[v].synthesize_wav(spoken(t), w, syn_config=cfg[v])
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=60,apad=pad_dur=0.08", "-ac", "1", "-ar", "22050", "-b:a", "40k", os.path.join(OUT, k + ".mp3")], check=True)
-        os.remove(wav)
+        synth(v, spoken(t), wav); to_mp3(wav, os.path.join(OUT, k + ".mp3")); os.remove(wav)
         if n % 100 == 0: print(f"  {n}/{len(todo)}", flush=True)
 
 
@@ -178,7 +196,6 @@ def fix(want):
     import difflib, numpy as np
     from faster_whisper import WhisperModel
     from num2words import num2words
-    from piper import PiperVoice, SynthesisConfig
     out = os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")); log = out + ".fix"
     done = {json.loads(l)["k"] for l in open(log, encoding="utf-8")} if os.path.exists(log) else set()
     bad = [json.loads(l) for l in open(out, encoding="utf-8")]
@@ -192,19 +209,15 @@ def fix(want):
         a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
         seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=5)
         h = " ".join(x.text for x in seg).strip(); return difflib.SequenceMatcher(None, norm(t), norm(h)).ratio(), h
-    VO = {}; tmp = tempfile.mkdtemp(); fixed = kept = 0
+    tmp = tempfile.mkdtemp(); fixed = kept = 0
     with open(log, "a", encoding="utf-8") as f:
         for x in bad:
             k = x["k"]; v, t = want[k]; mp3 = os.path.join(OUT, k + ".mp3")
             r0, h0 = score(mp3, t); best = (r0, h0, None)
             if r0 < 0.85:
-                if MODEL[v] not in VO: VO[MODEL[v]] = PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx"))
                 for i, ls in enumerate([1.1, 1.15, 1.2]):
-                    kw = {"speaker_id": SPK[v]} if v in SPK else {}
-                    cfg = SynthesisConfig(length_scale=ls, noise_scale=0.5, noise_w_scale=0.6, **kw)
                     wav, cand = os.path.join(tmp, f"{k}{i}.wav"), os.path.join(tmp, f"{k}{i}.mp3")
-                    with wave.open(wav, "wb") as w: VO[MODEL[v]].synthesize_wav(spoken(t), w, syn_config=cfg)
-                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=60,apad=pad_dur=0.08", "-ac", "1", "-ar", "22050", "-b:a", "40k", cand], check=True)
+                    synth(v, spoken(t), wav, slow=ls); to_mp3(wav, cand)
                     r, h = score(cand, t)
                     if r > best[0]: best = (r, h, cand)
                     if r >= 0.95: break
@@ -220,7 +233,7 @@ def fix(want):
 def main():
     want = items(); have = {f[:-4] for f in os.listdir(OUT) if f.endswith(".mp3")} if os.path.isdir(OUT) else set()
     todo = {k: v for k, v in want.items() if k not in have}
-    print(f"{len(want)} recordings ({sum(1 for v, _ in want.values() if v == 'f')} woman, {sum(1 for v, _ in want.values() if v == 'm')} man), {len(todo)} to record, {len(have - set(want))} unused")
+    print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record, {len(have - set(want))} unused")
     if "--list" in sys.argv: return
     if todo: record(todo)
     for k in have - set(want): os.remove(os.path.join(OUT, k + ".mp3"))

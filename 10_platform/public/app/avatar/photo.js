@@ -104,7 +104,7 @@ window.DDPhotoAvatar = (() => {
       x.save(); path(); x.strokeStyle = "rgba(110,52,50,.4)"; x.lineWidth = D.w / 650; x.filter = soft; x.stroke(); x.restore();   // soft lip edge, no hard cut
     };
     let ENV_V = await env; requestAnimationFrame(frame);
-    const VO = { A: "f", B: "m", C: "r", D: "k", N: "m" };
+    const VO = { A: "f", B: "h", C: "s", D: "n", N: "h" };
     return {
       say: (text, rate) => new Promise((res) => { listening = false; talking = true; key = ""; const fin = () => { talking = false; res(); };
         if (window.DSpeak) DSpeak.speak([[who, text]], rate || 1, { onPart: (i, part) => (key = DSpeak.key(VO[who], part)), onEnd: fin }); else setTimeout(fin, 1500); }),

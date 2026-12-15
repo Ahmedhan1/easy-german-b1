@@ -5,7 +5,7 @@
 //   DSpeak.stop()   DSpeak.split(text) -> sentences   DSpeak.has(text, who)
 window.DSpeak = (() => {
   const base = (document.currentScript && /^https?:/.test(document.currentScript.src) ? new URL("/voice/", document.currentScript.src).href : "/voice/");
-  const VO = { A: "f", B: "m", N: "m", C: "r", D: "k" };
+  const VO = { A: "f", B: "h", N: "h", C: "s", D: "n" };
   // sentence split — the same rules as tools/voice_build.py (keep both in step)
   const AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
   const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -22,7 +22,7 @@ window.DSpeak = (() => {
   const key = (v, t) => { let h = 0x811c9dc5; for (const c of v + "|" + clean(t)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return v + h.toString(16).padStart(8, "0"); };
   let have = null;
   const ready = fetch(base.replace(/voice\/$/, "learn/voice.json")).then((r) => (r.ok ? r.json() : [])).then((a) => { have = new Set(a); }).catch(() => { have = new Set(); });
-  const has = (t, who = "N") => !!have && have.has(key(VO[who] || "m", t));
+  const has = (t, who = "N") => !!have && have.has(key(VO[who] || "h", t));
   // browser voice (fallback)
   const tts = "speechSynthesis" in window;
   const voices = () => (tts ? speechSynthesis.getVoices() || [] : []).filter((v) => /^de/i.test(v.lang));
@@ -44,12 +44,12 @@ window.DSpeak = (() => {
       const next = () => {
         if (my !== run) return;
         if (i >= parts.length) { o.onEnd && o.onEnd(); return; }
-        const [who, t] = parts[i], k = key(VO[who] || "m", t); o.onPart && o.onPart(i, t); i++;
+        const [who, t] = parts[i], k = key(VO[who] || "h", t); o.onPart && o.onPart(i, t); i++;
         if (have && have.has(k)) {
           au.src = base + k + ".mp3"; au.playbackRate = pr; au.preservesPitch = au.webkitPreservesPitch = true;
           au.onended = () => setTimeout(next, who === (parts[i] || [])[0] ? 180 : 320); au.onerror = () => { if (my === run) sayTTS(who, t, rate, next); };
           const p = au.play(); if (p && p.catch) p.catch(() => { if (my === run) sayTTS(who, t, rate, next); });
-          const n = parts[i]; if (n) { const nk = key(VO[n[0]] || "m", n[1]); if (have.has(nk)) fetch(base + nk + ".mp3").catch(() => {}); }
+          const n = parts[i]; if (n) { const nk = key(VO[n[0]] || "h", n[1]); if (have.has(nk)) fetch(base + nk + ".mp3").catch(() => {}); }
         } else sayTTS(who, t, rate, next);
       };
       next();

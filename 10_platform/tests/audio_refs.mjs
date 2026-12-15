@@ -13,7 +13,7 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(PUB, p), 'utf8'));
 // the player, loaded with a stub window (no fetch: we only need split/key/VO)
 const sb = { window: {}, document: { currentScript: null }, fetch: () => new Promise(() => {}), Audio: function () { return { pause() {}, removeAttribute() {}, load() {} }; }, URL, console };
 vm.createContext(sb); vm.runInContext(fs.readFileSync(path.join(PUB, 'test/speak.js'), 'utf8'), sb);
-const { split, key } = sb.window.DSpeak, VO = { A: 'f', B: 'm', N: 'm', C: 'r', D: 'k' };
+const { split, key } = sb.window.DSpeak, VO = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n' };
 const have = new Set(J('learn/voice.json')), files = new Set(fs.readdirSync(path.join(PUB, 'voice')).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
 
 ok('voice.json lists only files that exist', [...have].every((k) => files.has(k)), [...have].filter((k) => !files.has(k)).slice(0, 5).join(' '));
@@ -76,7 +76,7 @@ if (BANK) for (const [lv, clips] of Object.entries(BANK.listening)) clips.forEac
 // every sentence: recorded, and its recording belongs to it alone
 const missing = [];
 for (const [src, who, s] of spoken) {
-  const k = key(VO[who] || 'm', s);
+  const k = key(VO[who] || 'h', s);
   if (!have.has(k)) missing.push(`${src}: [${who}] ${s}`);
   const t = s.replace(/\s+/g, ' ').trim(); text2key.set(VO[who] + '|' + t, k);
 }
@@ -86,5 +86,5 @@ for (const [vt, k] of text2key) { if (key2text.has(k) && key2text.get(k) !== vt)
 ok('no two exam/listening sentences share one recording', true, `${key2text.size} distinct sentences`);
 
 // for the listening check with Whisper (tools/exam_audio_qa.py): every exam/listening sentence with its source and file
-if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify(spoken.map(([src, who, s]) => ({ src, who, t: s, k: key(VO[who] || 'm', s) }))));
+if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify(spoken.map(([src, who, s]) => ({ src, who, t: s, k: key(VO[who] || 'h', s) }))));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
