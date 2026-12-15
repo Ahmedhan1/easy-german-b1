@@ -66,7 +66,7 @@ window.DD = (() => {
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, askText(c)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
-      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
+      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
       <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
@@ -98,7 +98,7 @@ window.DD = (() => {
     // pages written in Arabic only (SEO guides): in English / German every link to them says so before the click (audit #53)
     if (I18N.pref !== "ar") {
       // these have an English version under /en/: links go straight there; pages still only in Arabic get a tag
-      const HAS_EN = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|guide\/[a-z-]+|learn-german-from-zero)\/?$/;
+      const HAS_EN = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|train-to-hire|guide\/[a-z-]+|learn-german-from-zero)\/?$/;
       const AR_ONLY = /^\/privacy\.html$/;
       const tag = { en: "Arabic page", de: "Seite auf Arabisch" }[I18N.pref] || "العربية";
       const mark = () => document.querySelectorAll("a[href]:not([data-arpg])").forEach((a) => { let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { return; }
