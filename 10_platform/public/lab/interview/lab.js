@@ -8,16 +8,19 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const now = () => performance.now();
-  const S = { track: "", level: "B1", voice: "piper", hist: [], gen: 0, state: "idle", ended: false, turns: [], events: [], live: null, cur: null, abort: null, mock: false };
+  const S = { track: "", level: "B1", voice: "piper", model: "", av: null, hist: [], gen: 0, state: "idle", ended: false, turns: [], events: [], live: null, cur: null, abort: null, mock: false };
   window.__lab = S;
   const ev = (k, x) => S.events.push(Object.assign({ k, t: Math.round(now()) }, x || {}));
-  const STATE = { idle: "", speaking: "Frau Schulz spricht – Sie können sie jederzeit unterbrechen", listening: "Ich höre Ihnen zu …", thinking: "Einen Moment …", done: "Gespräch beendet" };
+  const STATE = { idle: "", speaking: "Frau Schulz spricht · Sie können jederzeit unterbrechen", listening: "Ich höre Ihnen zu …", thinking: "Einen Moment …", done: "Gespräch beendet" };
   function setState(s) {
     S.state = s; $("lstate").textContent = STATE[s] || "";
-    $("lface").className = "lface" + (s === "speaking" ? " talk" : s === "listening" ? " hear" : "");
+    const st = $("lstage"); st.classList.toggle("talk", s === "speaking"); st.classList.toggle("hear", s === "listening");
+    if (S.av) { S.av.talk(s === "speaking"); S.av.listen(s === "listening"); }
     ev("state", { s });
   }
   const err = (t) => { const e = $("lerr"); e.textContent = t; e.hidden = !t; };
+  // Frau Schulz is a woman: the tracks whose interviewer portrait is a man use the call-centre portrait
+  const face = (id) => (["callcenter", "visum", "studium"].includes(id) ? id : "callcenter");
 
   // ---------- setup ----------
   async function init() {
@@ -27,6 +30,8 @@
     if (!r || !r.ok || !j.ok) { err(j.error === "preview" ? "الصفحة دي للفريق بس: ادخل بحساب المعاينة أو سجّل دخول الأدمن في نفس المتصفح." : "مش قادر أفتح النموذج دلوقتي."); $("lstart").disabled = true; return; }
     S.mock = !!j.mock;
     $("ltrack").innerHTML = j.tracks.map((t) => `<option value="${t.id}">${t.de} (${t.lv})</option>`).join("");
+    S.tracks = j.tracks; const pre = () => { $("lpre").style.backgroundImage = `url(/app/avatar/${face($("ltrack").value)}.webp)`; };
+    $("ltrack").addEventListener("change", pre); pre();
     if (!j.ai) { err("الذكاء الاصطناعي مش متاح دلوقتي (مفيش مفتاح Groq شغّال)."); $("lstart").disabled = true; }
   }
 
@@ -48,6 +53,13 @@
       if (cap) { cap.frames.push(x); cap.n += x.length; }
     };
     outGain = ac.createGain(); outAn = ac.createAnalyser(); outAn.fftSize = 1024; outGain.connect(outAn); outAn.connect(ac.destination);
+    // automated demo only (tools/ivchat_demo.js sets window.__labRecord before the call): her voice and the microphone
+    // mixed into one recording that the demo script saves. A person using the lab is never recorded.
+    if (window.__labRecord && window.MediaRecorder) {
+      const d = ac.createMediaStreamDestination(); outGain.connect(d); src.connect(d);
+      const r = new MediaRecorder(d.stream); S.rec = { chunks: [], t0: Date.now(), r };
+      r.ondataavailable = (e) => { if (e.data.size) S.rec.chunks.push(e.data); }; r.start(1000);
+    }
   }
   const rms = (a) => { const d = new Float32Array(a.fftSize); a.getFloatTimeDomainData(d); let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i]; return Math.sqrt(s / d.length); };
   function tick() {
@@ -132,7 +144,7 @@
   const turnRow = (m) => {
     let tr = m.tr; if (!tr) { tr = m.tr = document.createElement("tr"); $("ltimes").tBodies[0].appendChild(tr); }
     const f = (x) => (x == null ? "–" : Math.round(x) + " ms");
-    tr.innerHTML = `<td>${m.n}</td><td>${f(m.vad)}</td><td>${f(m.stt)}</td><td>${f(m.llm)}</td><td>${f(m.tts)}</td><td>${f(m.m2e)}</td><td>${f(m.barge)}</td>`;
+    tr.innerHTML = `<td>${m.n}</td><td>${f(m.vad)}</td><td>${f(m.stt)}</td><td>${f(m.llm)}</td><td>${f(m.tts)}</td><td>${f(m.m2e)}</td><td>${f(m.barge)}</td><td>${m.server && m.server.usage ? m.server.usage.in + "+" + m.server.usage.out : "–"}</td>`;
   };
   // she was interrupted: stop at once, cancel her text stream, keep in the history what the student actually heard
   function interrupt(t) {
@@ -182,12 +194,12 @@
       for (;;) {
         const k = pend.search(/[.!?…](\s|$)/);
         if (k >= 0 && (k < pend.length - 1 || /\s$/.test(pend))) { add(pend.slice(0, k + 1)); pend = pend.slice(k + 1).replace(/^\s+/, ""); continue; }
-        const c = pend.indexOf(", "); if (c > 70) { add(pend.slice(0, c + 1)); pend = pend.slice(c + 2); continue; }
+        const c = pend.indexOf(", "); if (c > (items.length ? 70 : 18)) { add(pend.slice(0, c + 1)); pend = pend.slice(c + 2); continue; }   // the first piece may end at an early comma: she starts sooner
         break;
       }
     };
     try {
-      const r = await fetch("/api/me/ivchat/turn", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ track: S.track, level: S.level, history: S.hist.map((h) => ({ r: h.r, t: h.t, cut: !!h.cut })) }) });
+      const r = await fetch("/api/me/ivchat/turn", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ track: S.track, level: S.level, model: S.model || undefined, history: S.hist.map((h) => ({ r: h.r, t: h.t, cut: !!h.cut })) }) });
       if (!r.ok || !r.body) throw new Error("turn " + r.status);
       const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "";
       for (;;) {
@@ -199,7 +211,7 @@
           const d = JSON.parse(line.slice(5));
           if (d.t) { if (m.llm == null) { m.llm = now() - t0; turnRow(m); } full += d.t; pend += d.t; cut(); }
           if (d.error) throw new Error("ai");
-          if (d.done) { m.model = d.model; m.server = { first: d.first_ms, total: d.total_ms, usage: d.usage }; }
+          if (d.done) { m.model = d.model; m.server = { first: d.first_ms, total: d.total_ms, usage: d.usage }; turnRow(m); }
         }
       }
       if (pend.trim()) add(pend); pend = "";
@@ -218,7 +230,8 @@
   // ---------- report ----------
   const med = (a) => { const x = a.filter((v) => v != null).sort((p, q) => p - q); return x.length ? Math.round(x[Math.floor(x.length / 2)]) : null; };
   async function finish() {
-    S.gen++; if (S.abort) S.abort.abort(); stopAudio(); cap = null; clearInterval(loop); setState("done");
+    S.gen++; if (S.abort) S.abort.abort(); stopAudio(); cap = null; clearInterval(loop); clearInterval(S.clock); setState("done");
+    if (S.av) { S.av.talk(false); S.av.listen(false); }
     if (mic) mic.getTracks().forEach((t) => t.stop());
     const R = $("lreport"); R.hidden = false; R.innerHTML = "<h2>التقرير</h2><p role='status'>بنجهّز التقرير …</p>";
     const r = await fetch("/api/me/ivchat/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ track: S.track, level: S.level, lang: "ar", history: S.hist.map((h) => ({ r: h.r, t: h.t, cut: !!h.cut })) }) }).catch(() => null);
@@ -239,7 +252,7 @@
   }
 
   $("lstart").addEventListener("click", async () => {
-    err(""); S.track = $("ltrack").value; S.level = $("llevel").value; S.voice = $("lvoice").value;
+    err(""); S.track = $("ltrack").value; S.level = $("llevel").value; S.voice = $("lvoice").value; S.model = $("lmodel").value;
     $("lstart").disabled = true;
     try { await audioStart(); }
     catch (e) { err(e && e.name === "NotAllowedError" ? "محتاجين إذن الميكروفون: اسمح بيه من إعدادات المتصفح وجرّب تاني." : "مفيش ميكروفون شغّال على الجهاز ده."); $("lstart").disabled = false; return; }
@@ -249,10 +262,16 @@
       catch (e) { S.voice = "browser"; st.textContent = "صوت Piper ما اتحمّلش، هنستخدم صوت الجهاز."; ev("piperFail", { e: String(e) }); }
     }
     $("lsetup").hidden = true; $("lroom").hidden = false;
+    $("ltname").textContent = "· " + ((S.tracks || []).find((t) => t.id === S.track) || {}).de;
+    // her face: the jaw follows the loudness of her voice as it is played (the output analyser), the eyes blink
+    try { S.av = await DDPhotoAvatar($("lstage"), "A", face(S.track), { level: () => (outAn && S.state === "speaking" ? Math.min(1, rms(outAn) * 7) : 0) }); }
+    catch (e) { ev("avatarFail", { e: String(e) }); }
+    const c0 = Date.now(); S.clock = setInterval(() => { const s = Math.floor((Date.now() - c0) / 1000); $("lclock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
     loop = setInterval(tick, 20);
     setState("thinking");
     speak(S.gen, { n: 0 });
   });
   $("lend").addEventListener("click", () => finish());
+  for (const [b, panel] of [["ltog", "lside"], ["lmtog", "lmside"]]) $(b).addEventListener("click", () => { const open = $(panel).hidden; $(panel).hidden = !open; $(b).setAttribute("aria-expanded", String(open)); });
   init();
 })();

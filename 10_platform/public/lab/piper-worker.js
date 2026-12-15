@@ -11,12 +11,21 @@ async function get(url, part) {
   const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
   return out.buffer;
 }
+// the voice comes in parts (each under the 25 MB file limit of Cloudflare Pages): kerstin.onnx.part0, part1, …
+async function voiceModel() {
+  const parts = []; for (let i = 0; i < 9; i++) { const r = await fetch(BASE + "kerstin.onnx.part" + i, { method: "HEAD" }); if (!r.ok) break; parts.push(i); }
+  if (!parts.length) throw new Error("voice missing");
+  const bufs = await Promise.all(parts.map((i) => get(BASE + "kerstin.onnx.part" + i, "model" + i))), out = new Uint8Array(bufs.reduce((a, b) => a + b.byteLength, 0));
+  let o = 0; for (const b of bufs) { out.set(new Uint8Array(b), o); o += b.byteLength; }
+  return out.buffer;
+}
 function load() {
   if (loading) return loading;
   loading = (async () => {
     importScripts(BASE + "ort.wasm.min.js", BASE + "piper_phonemize.js");
-    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = BASE;
-    const [c, model, data, wasm] = await Promise.all([fetch(BASE + "kerstin.onnx.json").then((r) => r.json()), get(BASE + "kerstin.onnx", "model"), get(BASE + "piper_phonemize.data", "data"), get(BASE + "piper_phonemize.wasm")]);
+    // several cores when the page is cross-origin isolated (COOP/COEP on /lab/*, public/_headers): about twice as fast
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1; ort.env.wasm.wasmPaths = BASE;
+    const [c, model, data, wasm] = await Promise.all([fetch(BASE + "kerstin.onnx.json").then((r) => r.json()), voiceModel(), get(BASE + "piper_phonemize.data", "data"), get(BASE + "piper_phonemize.wasm")]);
     cfg = c; dataBuf = data; wasmBuf = wasm;
     sess = await ort.InferenceSession.create(model, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
   })();
@@ -42,7 +51,7 @@ async function synth(text, speed) {
   };
   if (cfg.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([0n]), [1]);
   const { output } = await sess.run(feeds), pcm = new Float32Array(output.data), rate = cfg.audio.sample_rate;
-  return { pcm, rate, ms: Math.round(performance.now() - t0), phon_ms: Math.round(t1 - t0), sec: pcm.length / rate };
+  return { pcm, rate, ms: Math.round(performance.now() - t0), phon_ms: Math.round(t1 - t0), sec: pcm.length / rate, threads: ort.env.wasm.numThreads };
 }
 onmessage = async (e) => {
   const { id, op, text, speed } = e.data;

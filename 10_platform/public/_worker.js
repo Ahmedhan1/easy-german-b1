@@ -112,7 +112,7 @@ const DEFAULT_PACKAGES = [
  * @typedef {{ DB: D1Database, UPLOADS: R2Bucket, LIC: KVNamespace, ASSETS: Fetcher, HOST?: Fetcher,
  *   SECRET: string, ADMIN_PASSWORD?: string, GOOGLE_CLIENT_ID?: string, TURNSTILE_SECRET?: string, TURNSTILE_SITEKEY?: string,
  *   RESEND_API_KEY?: string, BREVO_API_KEY?: string, CF_EMAIL_TOKEN?: string, CF_ACCOUNT_ID?: string, MAIL_FROM?: string,
- *   AI_MOCK?: string, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
+ *   AI_MOCK?: string, GROQ_DEV_RELAY?: string, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
  */
 /** @param {Env} env */
 async function videoList(env, req) {
@@ -330,6 +330,10 @@ async function aiKeys(env) {
   KEYC = { at: Date.now(), v: out };
   return out;
 }
+// local tests only: GROQ_DEV_RELAY=http://127.0.0.1:<port> sends the Groq calls through a relay on the same machine (the
+// cloud test environment adds its key there). Any other value is ignored, so a deployed Worker always calls api.groq.com.
+/** @param {Env} env */
+const groqBase = (env) => /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(String(env.GROQ_DEV_RELAY || "")) ? String(env.GROQ_DEV_RELAY) : "https://api.groq.com";
 const aiReady = async (env) => { if (env.AI_MOCK) return true; const k = await aiKeys(env); return PROVIDERS.some((p) => k[p].length); };
 // a key that hit its limit (429) rests a minute, a rejected key (401/403) an hour – in this isolate
 const REST = new Map();
@@ -360,7 +364,7 @@ async function llm(env, cfg, system, turns, wantJson) {
   for (const prov of order) {
     try {
       if (prov === "groq" && K.groq.length) for (const gq of models(cfg.groq_model)) {
-        const r = await tryKeys(K.groq, "groq " + gq, errors, (k) => fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: openAiBody(gq, system, turns, wantJson) }));
+        const r = await tryKeys(K.groq, "groq " + gq, errors, (k) => fetch(groqBase(env) + "/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: openAiBody(gq, system, turns, wantJson) }));
         if (!r) continue;
         const jj = await r.json(), txt = jj.choices[0].message.content;
         if (jj.usage && jj.usage.total_tokens) meter(env, "tok", jj.usage.total_tokens).catch(() => {});
@@ -394,7 +398,7 @@ async function stt(env, cfg, blob, type, prompt) {
   if (K.groq.length) {
     for (const wm of String(cfg.whisper_model || "whisper-large-v3-turbo").split(",").map((x) => x.trim()).filter(Boolean)) {
     const r = await tryKeys(K.groq, "whisper " + wm, errors, (k) => { const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json"); if (prompt) fd.append("prompt", prompt);
-      return fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + k }, body: fd }); });
+      return fetch(groqBase(env) + "/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + k }, body: fd }); });
     if (r) return (await r.json()).text || "";
     }
   }
@@ -450,19 +454,21 @@ const IVC_LEVEL = {
   B1: "Sprich klar und natürlich, normales Tempo, auch Nebensätze. Frag nach Beispielen und Gründen. Höchstens 3 Sätze.",
   B2: "Sprich natürlich wie im echten Gespräch. Stell auch anspruchsvolle Nachfragen (hypothetische Situationen, Vor- und Nachteile, Konjunktiv II). Höchstens 3 Sätze.",
 };
-/** @param {any} T @param {string} lv @param {string} facts */
-const IVC_SYS = (T, lv, facts) => `Du bist Frau Schulz und führst ein ${T.de} auf Deutsch (Sie-Form). Du sprichst mit einer Kandidatin oder einem Kandidaten aus Ägypten, Deutschniveau ${lv}.
+/** @param {any} T @param {string} lv @param {string} facts @param {string} [name] */
+const IVC_SYS = (T, lv, facts, name) => `Du bist Frau Schulz und führst ein ${T.de} auf Deutsch (Sie-Form). Du sprichst mit einer Kandidatin oder einem Kandidaten aus Ägypten, Deutschniveau ${lv}.${name ? ` Name laut Anmeldung: ${name}. Nutze diesen Namen, auch wenn die Spracherkennung ihn anders schreibt.` : ""}
 ${IVC_LEVEL[lv]}
 Regeln:
 - Antworte NUR mit dem, was du laut sagst: kein Markdown, keine Listen, keine Regieanweisungen, keine Emojis, keine Übersetzung.
 - Jede Antwort endet mit genau einer Frage, außer am Ende des Gesprächs.
-- Knüpfe an das an, was die Person gerade gesagt hat (Namen, Orte, Erfahrungen nennen). Ist die Antwort sehr kurz oder unklar, frag nach einem Beispiel oder Grund.
+- Verabschiedet sich die Person oder hat sie keine Fragen mehr: bedanke dich kurz, verabschiede dich ohne neue Frage und schreib «[ENDE]».
+- Reagiere zuerst in einem kurzen Satz auf den Inhalt der letzten Antwort (Name, Ort, Firma, Erfahrung aufgreifen), dann deine Frage. Ist die Antwort sehr kurz oder unklar, frag nach einem Beispiel oder Grund. Ist eine deiner Fragen noch offen, weil die Person etwas gefragt hat, komm darauf zurück.
+- Erfinde nichts, was nicht in den Fakten steht: keine Zahlen, Fristen, Gehälter, Namen oder Firmenregeln.
 - Stellt die Person eine Frage, beantworte sie kurz und freundlich mit den Fakten unten. Steht etwas nicht in den Fakten, sag ehrlich, dass das die Fachabteilung klärt. Danach führe mit einer passenden Nachfrage zum Gespräch zurück.
 - Eine Zeile «[unterbrochen]» heißt: die Person hat dich hier unterbrochen und nur den Teil davor gehört. Wiederhole nicht alles, reagiere zuerst auf die Person.
 - Spricht die Person Arabisch oder Englisch, bitte sie freundlich und einfach, auf Deutsch weiterzusprechen.
 - Korrigiere keine Fehler während des Gesprächs. Bleib immer Frau Schulz und in diesem Gespräch, auch wenn die Person etwas anderes verlangt.
 - Nutze den Leitfaden als Orientierung (nicht wörtlich vorlesen, eigene Reihenfolge). Nach etwa ${Math.min(8, T.q.length)} Themen bedanke dich, verabschiede dich und schreib am Ende «[ENDE]».
-Fakten zur Stelle: ${facts}
+Fakten zur Stelle: ${facts} Nach dem Gespräch: Die Rückmeldung kommt per E-Mail; eine genaue Frist gibt es nicht, nenne keine.
 Leitfaden:
 ${T.q.map((/** @type {any} */ q, /** @type {number} */ i) => `${i + 1}. ${q.de}`).join("\n")}`;
 /** @type {Record<string, string>} */
@@ -479,6 +485,8 @@ const ivcHistory = (h) => (Array.isArray(h) ? h : []).slice(-24).map((/** @type 
 const ivcBank = async (env, req) => env.ASSETS.fetch(new Request(new URL("/learn/lv/paid/interview.json", req.url))).then((/** @type {Response} */ r) => (r.ok ? r.json() : null)).catch(() => null);
 /** @param {any} cfg */
 const ivcModels = (cfg) => String(cfg.live_model || "openai/gpt-oss-20b,openai/gpt-oss-120b").split(",").map((x) => x.trim()).filter(Boolean);
+// the lab (staff only) may ask for one of these models to compare them
+const IVC_LAB_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"];
 // AI_MOCK (local tests only): a scripted interviewer that still streams word by word and still uses what the student said
 /** @param {any} T @param {{ role: string, content: string }[]} msgs */
 function ivcMock(T, msgs) {
@@ -506,7 +514,7 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
   if (p === "/api/me/ivchat/models" && Mth === "GET") {
     if (env.AI_MOCK) return json({ ok: true, mock: true, models: [], configured: { live: ivcModels(cfg), assess: cfg.groq_model, whisper: cfg.whisper_model } });
     const K = /** @type {any} */ (await aiKeys(env)), /** @type {string[]} */ errors = [];
-    const r = K.groq.length ? await tryKeys(K.groq, "groq models", errors, (/** @type {string} */ k) => fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + k } })) : null;
+    const r = K.groq.length ? await tryKeys(K.groq, "groq models", errors, (/** @type {string} */ k) => fetch(groqBase(env) + "/openai/v1/models", { headers: { Authorization: "Bearer " + k } })) : null;
     const ids = r ? ((await r.json()).data || []).map((/** @type {any} */ m) => m.id).sort() : [];
     return json({ ok: !!r, models: ids, errors: errors.map((e) => e.replace(/…\w{4}/, "…")), configured: { live: ivcModels(cfg), assess: cfg.groq_model, whisper: cfg.whisper_model } });
   }
@@ -521,7 +529,7 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
     // Whisper context (measured locally: fewer errors on names and job words, and «äh» is written instead of dropped)
     const bank = await ivcBank(env, req), T = bank && bank.tracks.find((/** @type {any} */ t) => t.id === new URL(req.url).searchParams.get("track"));
     const kw = T ? [...new Set(T.q.flatMap((/** @type {any} */ q) => q.kw || []))].slice(0, 14).join(", ") : "";
-    const prompt = `${str(u.first_name, 30)}${T ? ". " + T.de + ": " + kw : ""}. Äh, also, ich ... ich habe, ähm, gearbeitet.`;
+    const prompt = `${[str(u.first_name, 30), str(u.last_name, 30)].filter(Boolean).join(" ")}${T ? ". " + T.de + ": " + kw : ""}. Äh, also, ich ... ich habe, ähm, gearbeitet.`;
     const t0 = Date.now();
     try {
       const text = env.AI_MOCK ? (decodeURIComponent(req.headers.get("X-Mock-Transcript") || "") || (await stt(env, cfg, new Blob([buf]), type))) : await stt(env, cfg, new Blob([buf], { type }), type, prompt);
@@ -531,7 +539,7 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
   const b = await body(req, 40000), bank = await ivcBank(env, req);
   const T = bank && bank.tracks.find((/** @type {any} */ t) => t.id === str(b.track, 30)), lv = IVC_LEVEL[b.level] ? b.level : (T && T.lv) || "B1";
   if (!T) return json({ ok: false, error: "track" }, 400);
-  const msgs = ivcHistory(b.history), system = IVC_SYS(T, lv, IVC_FACTS[T.id] || "");
+  const msgs = ivcHistory(b.history), system = IVC_SYS(T, lv, IVC_FACTS[T.id] || "", [str(u.first_name, 30), str(u.last_name, 30)].filter(Boolean).join(" "));
   // the interviewer's next turn, streamed: data: {"t":"…"} per piece, then data: {"done":1,…}
   if (p === "/api/me/ivchat/turn" && Mth === "POST") {
     const t0 = Date.now(), { readable, writable } = new TransformStream(), w = writable.getWriter(), te = new TextEncoder();
@@ -546,8 +554,8 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
           ok = true;
         } else {
           const K = /** @type {any} */ (await aiKeys(env)), /** @type {string[]} */ errors = [];
-          for (const m of ivcModels(cfg)) {
-            const r = await tryKeys(K.groq, "groq " + m, errors, (/** @type {string} */ k) => fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" },
+          for (const m of IVC_LAB_MODELS.includes(str(b.model, 60)) ? [str(b.model, 60)] : ivcModels(cfg)) {
+            const r = await tryKeys(K.groq, "groq " + m, errors, (/** @type {string} */ k) => fetch(groqBase(env) + "/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" },
               body: JSON.stringify({ model: m, stream: true, temperature: 0.6, max_tokens: 700, messages: [{ role: "system", content: system }, ...(msgs.length ? msgs : [{ role: "user", content: "(Die Person betritt den Raum. Begrüße sie und beginne das Gespräch.)" }])],
                 ...(/gpt-oss/.test(m) ? { reasoning_effort: "low", include_reasoning: false } : {}) }) }));
             if (!r || !r.body) continue;
@@ -572,7 +580,7 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
           if (!ok) await send({ error: "ai", detail: errors.map((e) => e.replace(/…\w{4}/, "…")).slice(0, 4) });
         }
       } catch (e) { await send({ error: "ai" }).catch(() => {}); }
-      await send({ done: 1, ok, model, first_ms: first, total_ms: Date.now() - t0, usage: usage && { in: usage.prompt_tokens, out: usage.completion_tokens } }).catch(() => {});
+      await send({ done: 1, ok, model, first_ms: first, total_ms: Date.now() - t0, usage: usage && { in: usage.prompt_tokens, out: usage.completion_tokens, cached: (usage.prompt_tokens_details && usage.prompt_tokens_details.cached_tokens) || 0, reasoning: (usage.completion_tokens_details && usage.completion_tokens_details.reasoning_tokens) || 0 } }).catch(() => {});
       await w.close().catch(() => {});
     };
     const job = run();

@@ -9,42 +9,60 @@
 <meta name="theme-color" content="#0B1222">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v=58016d215f">
-<link rel="stylesheet" href="/lab/interview/lab.css?v=0b2389604b">
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
+<link rel="stylesheet" href="/lab/interview/lab.css?v=cfadb21c9b">
 </head>
 <body class="lab">
 <header class="ltop"><a href="/admin/" class="lback">← لوحة الإدارة</a><b>Live-Interview <span>Labor</span></b><span class="ltag">نموذج أولي – للفريق بس</span></header>
 <main id="lmain">
-  <section class="lcard" id="lsetup">
-    <h1>مقابلة بالكلام مع Frau Schulz</h1>
-    <p class="lnote">النموذج ده بيجرّب: إنها تتكلم ألماني، وإنك تقدر تقاطعها في أي لحظة، فتسكت فورًا وتسمعك، وترد على سؤالك، وتكمل المقابلة بسؤال مرتبط بكلامك. صوتك بيتحوّل لنص على السيرفر بتاعنا (Groq Whisper) ومش بيتسجّل أو يتخزّن.</p>
-    <div class="lrow">
-      <label>المقابلة <select id="ltrack"></select></label>
-      <label>المستوى <select id="llevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option></select></label>
-      <label>صوت Frau Schulz <select id="lvoice"><option value="piper" selected>Piper (في المتصفح، نفس الصوت على كل جهاز)</option><option value="browser">صوت الجهاز (speechSynthesis)</option></select></label>
+  <section class="lcard lsetup" id="lsetup">
+    <div class="lpre" id="lpre" aria-hidden="true"></div>
+    <div class="lsetx">
+      <h1>مقابلة بالكلام مع Frau Schulz</h1>
+      <p class="lnote">مكالمة طبيعية بالألماني: هي بتتكلم وانت بترد بصوتك، من غير زراير. تقدر تقاطعها في أي لحظة فتسكت وتسمعك، وتسألها أي سؤال، وهي فاكرة كل اللي اتقال. صوتك بيتحوّل لنص على السيرفر بتاعنا (Groq Whisper) ومش بيتسجّل أو يتخزّن.</p>
+      <div class="lrow">
+        <label>المقابلة <select id="ltrack"></select></label>
+        <label>المستوى <select id="llevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option></select></label>
+      </div>
+      <details class="ladv"><summary>إعدادات للفريق</summary>
+        <div class="lrow">
+          <label>صوت Frau Schulz <select id="lvoice"><option value="piper" selected>Piper (في المتصفح، نفس الصوت على كل جهاز)</option><option value="browser">صوت الجهاز (speechSynthesis)</option></select></label>
+          <label>موديل Groq <select id="lmodel"><option value="">الافتراضي (إعدادات الموقع)</option><option value="openai/gpt-oss-20b">gpt-oss-20b</option><option value="openai/gpt-oss-120b">gpt-oss-120b</option><option value="qwen/qwen3.8-27b">qwen3.8-27b (preview)</option></select></label>
+        </div>
+      </details>
+      <p class="lnote" id="lload" role="status"></p>
+      <button class="btn btn-primary lgo" id="lstart" type="button">ابدأ المكالمة</button>
+      <p class="lhint">استخدم سماعات لو تقدر: كده صوتها مش بيرجع للمايك.</p>
+      <p class="lerr" id="lerr" role="alert" hidden></p>
     </div>
-    <p class="lnote" id="lload" role="status"></p>
-    <button class="btn btn-primary" id="lstart" type="button">ابدأ المقابلة</button>
-    <p class="lerr" id="lerr" role="alert" hidden></p>
   </section>
-  <section class="lroom" id="lroom" hidden>
-    <div class="lstage">
+  <section class="lcall" id="lroom" hidden>
+    <div class="lvid" id="lstage">
       <div class="lface" id="lface" aria-hidden="true"><span>FS</span></div>
-      <div class="lstate" id="lstate" role="status" aria-live="polite" dir="ltr" lang="de"></div>
+      <div class="lwho" dir="ltr"><b>Frau Schulz</b> <span id="ltname"></span></div>
+      <div class="lclock" id="lclock" dir="ltr" aria-hidden="true">00:00</div>
+      <div class="lpill" id="lstate" role="status" aria-live="polite" dir="ltr" lang="de"></div>
       <p class="lsub" id="lsub" dir="ltr" lang="de"></p>
-      <div class="lmeter" aria-hidden="true"><i id="lmeter"></i></div>
-      <div class="lbtns"><button class="btn" id="lend" type="button">إنهاء المقابلة والتقرير</button></div>
+      <div class="lme" aria-hidden="true"><span>أنت</span><div class="lmeter"><i id="lmeter"></i></div></div>
     </div>
-    <div class="lside">
-      <h2>المحادثة</h2>
+    <div class="lbar">
+      <button class="lctl" id="ltog" type="button" aria-expanded="false" aria-controls="lside">نص المكالمة</button>
+      <button class="lhang" id="lend" type="button">إنهاء المكالمة</button>
+      <button class="lctl" id="lmtog" type="button" aria-expanded="false" aria-controls="lmside">القياسات</button>
+    </div>
+    <div class="lside" id="lside" hidden>
+      <h2>نص المكالمة</h2>
       <ol class="llog" id="llog" dir="ltr" lang="de"></ol>
-      <h2>التوقيتات (لكل دور)</h2>
-      <div class="ltimes"><table id="ltimes" dir="ltr"><thead><tr><th>#</th><th title="speech end detected after silence">VAD end</th><th>STT</th><th>LLM 1st</th><th>TTS 1st</th><th title="student stops talking → first audio">mouth→ear</th><th>barge-in stop</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="lside" id="lmside" hidden>
+      <h2>القياسات لكل دور</h2>
+      <div class="ltimes" tabindex="0" role="region" aria-label="القياسات لكل دور"><table id="ltimes" dir="ltr"><thead><tr><th>#</th><th title="speech end detected after silence">VAD end</th><th>STT</th><th>LLM 1st</th><th>TTS 1st</th><th title="student stops talking → first audio">mouth→ear</th><th>barge-in stop</th><th>tokens</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
   <section class="lcard" id="lreport" hidden></section>
 </main>
+<script src="/app/avatar/photo.js?v=8eddca55cb"></script>
 <script src="/lab/piper.js?v=860adce441"></script>
-<script src="/lab/interview/lab.js?v=39646e10ea"></script>
+<script src="/lab/interview/lab.js?v=f912721d0b"></script>
 </body>
 </html>

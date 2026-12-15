@@ -78,8 +78,8 @@ async function account(b) {
       // the student answers; she reacts with the next question
       said = ANS.a1; await p.evaluate((x) => window.__play(x), CLIP.a1);
       // 2. she is talking (sound is coming out): the student interrupts her with a question
-      await p.waitForFunction(() => window.__lab.state === 'speaking' && window.__lab.hist.length === 2 && window.__lab.outRms > 0.02, null, { timeout: 60000, polling: 10 });
-      const before = await p.evaluate(() => ({ out: window.__lab.outRms, sub: document.getElementById('lsub').textContent }));
+      // her level is read in the same moment as the condition (a second read can fall into the gap between two words)
+      const before = await (await p.waitForFunction(() => { const L = window.__lab; return L.state === 'speaking' && L.hist.length === 2 && L.outRms > 0.02 && { out: L.outRms, sub: document.getElementById('lsub').textContent }; }, null, { timeout: 60000, polling: 10 })).jsonValue();
       said = ANS.q1; await p.evaluate((x) => window.__play(x), CLIP.q1);
       await p.waitForFunction(() => window.__lab.events.some((e) => e.k === 'interrupt'), null, { timeout: 5000 });
       const it = await p.evaluate(() => { const e = window.__lab.events.find((x) => x.k === 'interrupt'); return { stopMs: e.stopMs, wasPlaying: e.wasPlaying, afterPlay: Math.round(e.t - window.__playAt), state: window.__lab.state }; });

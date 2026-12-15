@@ -9,7 +9,7 @@ For each interview track (callcenter, ausbildung, visum, luftfahrt, studium):
   - MediaPipe Face Landmarker (Apache-2.0, face_landmarker.task in $FACE_MODEL) finds the face points once, here.
   - We keep the points around the eyes, mouth and jaw plus a ring around the face, triangulate them (Delaunay) and
     store how far each point moves when the mouth opens (jaw drop) and when the eyes close.
-  -> public/app/avatar/<track>.webp + <track>.json   (the browser warps only these triangles: public/app/interview.js)
+  -> public/app/avatar/<track>.webp + <track>.json   (the browser warps only these triangles: public/app/avatar/photo.js)
 Lip sync: for every line the interviewer speaks (content/learn/interview.json) the loudness of its recording
 (public/voice/<key>.mp3) every 40 ms -> public/app/avatar/env.json {key: "0-9 digits"}. Lines without a recording
 move the mouth with a generic rhythm in the browser.
