@@ -1,0 +1,145 @@
+@unit b2-04 | B2 | wrench | Technischer Support: Schritt für Schritt anleiten | الدعم الفني: إرشاد العميل خطوة بخطوة | Technical support: step-by-step guidance
+goal: Ich kann ein technisches Problem durch gezielte Fragen eingrenzen. | أقدر أحدد المشكلة الفنية بأسئلة مركزة.
+goal: Ich kann einen Kunden ohne Fachwörter Schritt für Schritt anleiten und nach jedem Schritt prüfen. | أقدر أوجّه العميل خطوة بخطوة من غير مصطلحات صعبة وأتأكد بعد كل خطوة.
+goal: Ich kann Ziele und Zwecke ausdrücken (um … zu, damit). | أقدر أعبّر عن الهدف والغرض (um … zu, damit).
+goal: Ich kann einen Fall dokumentieren und an den Second-Level-Support übergeben. | أقدر أوثّق الحالة وأسلّمها للدعم المستوى التاني.
+warm: Welche Technik zu Hause macht Ihnen oft Probleme (WLAN, Drucker, Handy)? | إيه الأجهزة اللي في البيت بتعملك مشاكل كتير (الواي فاي، الطابعة، الموبايل)؟
+warm: Wie erklären Sie Ihrer Oma, wie man ein Video-Telefonat startet? | هتشرح لجدتك إزاي تعمل مكالمة فيديو؟
+warm: Was ist frustrierender: ein Agent, der zu schnell erklärt, oder einer, der zu langsam erklärt? | إيه اللي بيضايق أكتر: موظف بيشرح بسرعة ولا بيشرح ببطء؟
+
+video: 27BJ_-VHmvU | 307 | 525 | einfach Deutsch mit Flora | B1–B2: So telefonierst du sicher auf Deutsch (Werkstatt)
+vpre: Flora ruft bei einer Fahrradwerkstatt an. Hören Sie, wie sie ein technisches Problem beschreibt und was sie sagt, wenn sie ein Fachwort nicht versteht. | فلورا بتتصل بورشة عجل. اسمع إزاي بتوصف مشكلة فنية، وبتقول إيه لما ماتفهمش مصطلح.
+vq: Was ist das Problem mit dem E-Bike? | Es macht ein klackendes Geräusch. ; Der Akku ist leer. ; Das Licht geht nicht. | صوت „تكتكة“.
+vq: Was fragt der Mechaniker, um das Problem einzugrenzen? | Kommt das Geräusch eher von vorne oder von hinten? ; Wie alt sind Sie? ; Wo wohnen Sie? | سؤال لتحديد المشكلة.
+vq: Was sagt Flora, als sie ein Fachwort nicht versteht? | Können Sie das kurz anders erklären? ; Ich weiß alles. ; Tschüss. | اطلب شرح أبسط.
+vq: Wann ist der Termin? | Donnerstag um 11 Uhr ; Dienstag um 9 Uhr ; Freitag um 14 Uhr | Donnerstag 11:00.
+vq: Was macht Flora mit der Adresse? | Sie wiederholt sie, um sie zu prüfen. ; Sie vergisst sie. ; Sie fragt nicht. | التكرار = التحقق.
+more: xFjAGKGXuoQ | DeutschLernSchritte | Deutsch lernen: Kundenservice | منتج وصل متضرر: اسمع إزاي الموظفة بتطلب صور عشان تحل المشكلة.
+listen: Easy German Podcast | https://www.easygerman.fm/ | اسمع حلقة عن التكنولوجيا واكتب 5 أفعال تقنية.
+
+w: der Router, - | الراوتر | router | Bitte schauen Sie auf Ihren Router.
+w: die Leuchte / das Lämpchen | اللمبة الصغيرة / الضوء | indicator light | Welche Lämpchen leuchten?
+w: leuchten / blinken | ينوّر / يرمش | to light up / to blink | Die Lampe „Internet“ blinkt rot.
+w: neu starten | يعيد التشغيل | to restart | Bitte starten Sie den Router neu.
+w: der Stecker, - | الفيشة | plug | Ziehen Sie bitte den Stecker.
+w: die Steckdose, -n | البريزة | socket | Stecken Sie das Kabel wieder in die Steckdose.
+w: das Kabel, - | السلك | cable | Ist das graue Kabel fest?
+w: die Verbindung, -en | الاتصال | connection | Die Verbindung bricht immer wieder ab.
+w: abbrechen (ist abgebrochen) | يقطع | to drop | Das WLAN bricht abends ab.
+w: die Störung, -en | العطل | outage, fault | In Ihrer Region gibt es keine Störung.
+w: eingrenzen (hat eingegrenzt) | يحدد / يضيّق | to narrow down | Ich möchte das Problem eingrenzen.
+w: die Einstellung, -en | الإعداد | setting | Öffnen Sie bitte die Einstellungen.
+w: tippen auf + Akk. | يدوس على (الشاشة) | to tap | Tippen Sie auf „WLAN“.
+w: das Passwort, -wörter | كلمة السر | password | Geben Sie das Passwort erneut ein.
+w: der Techniker, - | الفني | technician | Ein Techniker kommt am Freitag.
+w: der Second-Level-Support | الدعم الفني المستوى التاني | second-level support | Ich gebe den Fall an den Second-Level-Support weiter.
+w: die Ticketnummer, -n | رقم التذكرة | ticket number | Ihre Ticketnummer ist 77310.
+w: das Fachwort, -wörter | المصطلح التقني | technical term | Entschuldigung, das Fachwort kenne ich nicht.
+w: um … zu | عشان (هدف) | in order to | Ich frage das, um den Fehler zu finden.
+w: damit | عشان (هدف بفاعل تاني) | so that | Ich bleibe dran, damit Sie nicht allein sind.
+
+r: Eingrenzen | Seit wann haben Sie das Problem, und passiert es immer oder nur manchmal? | المشكلة من إمتى، وبتحصل على طول ولا ساعات؟
+r: Eingrenzen | Betrifft es alle Geräte oder nur ein Gerät? | ده في كل الأجهزة ولا جهاز واحد؟
+r: Anleiten | Ich führe Sie Schritt für Schritt durch. Sagen Sie mir bitte nach jedem Schritt, was Sie sehen. | هوجّهك خطوة بخطوة. قولّي بعد كل خطوة إنت شايف إيه.
+r: Anleiten | Ziehen Sie bitte zuerst den Stecker, warten Sie 30 Sekunden und stecken Sie ihn dann wieder ein. | اشيل الفيشة الأول، استنى 30 ثانية، وبعدين رجّعها تاني.
+r: Prüfen | Was sehen Sie jetzt? Leuchtet die Lampe grün oder blinkt sie noch? | شايف إيه دلوقتي؟ اللمبة منوّرة أخضر ولا لسه بترمش؟
+r: Zweck | Ich frage das, um herauszufinden, ob das Problem am Router liegt. | بسأل ده عشان أعرف لو المشكلة في الراوتر.
+r: Einfach | Anders gesagt: Das ist das kleine Kästchen mit den Lämpchen. | بمعنى تاني: ده الصندوق الصغير اللي عليه لمبات.
+r: Übergeben | Damit Sie nicht alles noch einmal erklären müssen, schreibe ich alles ins Ticket. | عشان ماتضطرش تشرح كل حاجة تاني، هكتب كل حاجة في التذكرة.
+r: Abschluss | Funktioniert jetzt alles? Dann schließe ich das Ticket. | كل حاجة شغالة دلوقتي؟ يبقى هقفل التذكرة.
+
+who: A | Mohamed Hany, Technischer Support NetzPlus | محمد هاني، الدعم الفني NetzPlus
+who: B | Frau Schuster, Kundin | فراو شوستر، عميلة
+sit: Frau Schuster (67) hat seit gestern Abend kein Internet. Sie ist nervös, weil sie morgen eine Videosprechstunde beim Arzt hat. | فراو شوستر (67 سنة) مفيش عندها إنترنت من امبارح بالليل. متوترة عشان عندها كشف فيديو مع الدكتور بكرة.
+A: NetzPlus Technischer Support, Mohamed Hany. Wie kann ich Ihnen helfen? | الدعم الفني NetzPlus، محمد هاني. أقدر أساعدك إزاي؟
+B: Guten Tag. Mein Internet geht seit gestern Abend nicht mehr. Und morgen habe ich eine Videosprechstunde beim Arzt! | أهلًا. الإنترنت عندي واقف من امبارح بالليل. وبكرة عندي كشف فيديو مع الدكتور!
+A: Das ist ärgerlich, Frau Schuster, aber keine Sorge – wir schauen das jetzt zusammen an. In Ihrer Region gibt es keine Störung. Betrifft es alle Geräte oder nur ein Gerät? | ده مزعج يا فراو شوستر، بس متقلقيش – هنبص عليه سوا دلوقتي. مفيش عطل في منطقتك. المشكلة في كل الأجهزة ولا جهاز واحد؟
+B: Alle. Das Tablet und das Handy. Beim Handy geht es nur mit den mobilen Daten. | كلهم. التابلت والموبايل. الموبايل شغال بس بالباقة.
+A: Danke, das hilft mir sehr. Ich führe Sie jetzt Schritt für Schritt durch. Können Sie bitte zu Ihrem Router gehen? Das ist das weiße Kästchen mit den kleinen Lämpchen. | شكرًا، ده بيساعدني جدًا. هوجّهك دلوقتي خطوة بخطوة. ممكن تروحي عند الراوتر؟ ده الصندوق الأبيض اللي عليه لمبات صغيرة.
+B: Ja, ich stehe davor. | أيوه، أنا واقفة قدامه.
+A: Sehr gut. Welche Lämpchen leuchten, und welche Farbe haben sie? | ممتاز. أنهي لمبات منوّرة، ولونها إيه؟
+B: „Power“ ist grün. Bei „Internet“ blinkt es rot. | „Power“ أخضر. و„Internet“ بيرمش أحمر.
+A: Danke. Jetzt ziehen Sie bitte den Stecker aus der Steckdose. Warten Sie 30 Sekunden, und stecken Sie ihn dann wieder ein. Ich bleibe so lange dran. | شكرًا. دلوقتي اشيلي الفيشة من البريزة. استني 30 ثانية، وبعدين رجّعيها. أنا معاكي على الخط.
+B: So … er ist wieder drin. Jetzt blinkt alles. | كده … رجعتها. دلوقتي كل حاجة بترمش.
+A: Das ist normal, der Router startet neu. Das dauert etwa drei Minuten. Darf ich Sie in der Zeit noch etwas fragen, um den Fehler besser zu verstehen? Haben Sie gestern etwas am Router verändert? | ده طبيعي، الراوتر بيعيد التشغيل. حوالي 3 دقايق. تسمحيلي أسألك حاجة في الوقت ده عشان أفهم الغلطة أحسن؟ غيرتي أي حاجة في الراوتر امبارح؟
+B: Na ja … Ich habe abgestaubt. Vielleicht habe ich ein Kabel berührt. | يعني … كنت بنضّف التراب. يمكن لمست سلك.
+A: Das ist eine wichtige Information! Sehen Sie hinten das graue Kabel mit der Aufschrift „DSL“? Drücken Sie es bitte fest hinein, bis es klickt. | دي معلومة مهمة جدًا! شايفة ورا السلك الرمادي اللي مكتوب عليه „DSL“؟ اضغطيه جامد لحد ما يعمل تكّة.
+B: Oh … es war ein bisschen locker. Jetzt hat es geklickt. | أوه … كان مرخي شوية. دلوقتي عمل تكّة.
+A: Perfekt. Und jetzt: Was sieht die Lampe „Internet“? | ممتاز. ودلوقتي: لمبة „Internet“ عاملة إيه؟
+B: Sie ist grün! Und das Tablet zeigt das WLAN-Zeichen! | بقت خضرا! والتابلت ظهر عليه علامة الواي فاي!
+A: Wunderbar. Öffnen Sie bitte einmal eine Internetseite, damit wir sicher sind, dass alles funktioniert. | رائع. افتحي أي صفحة إنترنت من فضلك، عشان نتأكد إن كل حاجة شغالة.
+B: Ja, die Seite der Arztpraxis geht auf. Vielen, vielen Dank! Sie haben das so ruhig erklärt. | أيوه، موقع العيادة فتح. شكرًا شكرًا جدًا! إنت شرحت بهدوء أوي.
+A: Sehr gern, Frau Schuster. Ich notiere den Fall unter der Ticketnummer 77310. Falls es morgen vor der Sprechstunde wieder Probleme gibt, nennen Sie einfach diese Nummer. Alles Gute für morgen! | العفو يا فراو شوستر. هسجّل الحالة برقم تذكرة 77310. لو حصلت مشكلة تاني بكرة قبل الكشف، قولي الرقم ده وبس. بالتوفيق بكرة!
+
+g: Finalsätze: um … zu und damit | جمل الغرض: um … zu و damit | Purpose clauses
+gr: um … zu + Infinitiv لما الفاعل في الجملتين واحد: Ich frage das, um den Fehler zu finden. (أنا بسأل – أنا بلاقي) | um … zu when both parts have the same subject.
+gr: damit + جملة فرعية لما الفاعل مختلف: Ich schreibe alles ins Ticket, damit Sie nichts wiederholen müssen. (أنا بكتب – إنت مش هتعيد) | damit when the subjects differ.
+gr: Imperativ رسمي للإرشاد: الفعل + Sie: Ziehen Sie bitte den Stecker. مع الأفعال المنفصلة: Stecken Sie das Kabel wieder ein. | Formal imperative: verb + Sie; separable prefix at the end.
+gt: Struktur | Subjekte | Beispiel
+gt: um … zu + Infinitiv | gleich | Ich frage, um das Problem einzugrenzen.
+gt: damit + Nebensatz | verschieden | Ich bleibe dran, damit Sie nicht allein sind.
+gt: Imperativ (Sie) | – | Starten Sie den Router bitte neu.
+gt: Imperativ trennbar | – | Stecken Sie den Stecker wieder ein.
+gx: Ich frage das, um den Fehler besser zu verstehen. | بسأل ده عشان أفهم الغلطة أحسن.
+gx: Öffnen Sie bitte eine Internetseite, damit wir sicher sind. | افتحي صفحة إنترنت عشان نتأكد.
+gx: Ziehen Sie bitte den Stecker und warten Sie 30 Sekunden. | اشيلي الفيشة واستني 30 ثانية.
+gq: Ich stelle diese Frage, ___ das Problem einzugrenzen. | um ; damit ; dass | نفس الفاعل → um … zu.
+gq: Ich notiere die Ticketnummer, ___ Sie sie morgen nennen können. | damit ; um ; weil | فاعل مختلف → damit.
+gq: Bitte starten Sie den Router neu, um die Verbindung zu ___. | prüfen ; prüft ; geprüft | um … zu + Infinitiv.
+gq: Um den Fehler ___, brauche ich die Seriennummer. | zu finden ; finden zu ; findet | zu قبل الـ Infinitiv في الآخر.
+gq: Stecken Sie das Kabel bitte wieder ___. | ein ; an ; zu | einstecken → ein في الآخر.
+gq: ___ Sie bitte auf „Einstellungen“. | Tippen ; Tippst ; Getippt | Imperativ Sie → Tippen Sie.
+gq: Wir schicken einen Techniker, ___ das Problem schnell gelöst wird. | damit ; um ; zu | جملة فرعية بفاعل مختلف → damit.
+gq: Sie müssen das Kabel fest hineindrücken, um eine stabile Verbindung zu ___. | haben ; hat ; gehabt | um … zu haben.
+mist: Ich frage, damit ich das Problem finde. | Ich frage, um das Problem zu finden. | نفس الفاعل → أحسن um … zu.
+mist: Um Sie nicht warten müssen, rufe ich zurück. | Damit Sie nicht warten müssen, rufe ich zurück. | فاعل مختلف → damit.
+mist: Sie müssen das DSL-Kabel am Splitter überprüfen und den Router resetten. | Sehen Sie hinten das graue Kabel? Drücken Sie es bitte fest hinein. | من غير مصطلحات: وصف بسيط ونقطة نقطة.
+
+q: Warum ist Frau Schuster nervös? | Sie hat morgen eine Videosprechstunde. ; Sie muss viel bezahlen. ; Ihr Handy ist kaputt. | كشف فيديو بكرة.
+q: Welche Information zeigt, dass es kein allgemeiner Fehler ist? | In ihrer Region gibt es keine Störung. ; Das Handy geht nicht. ; Der Router ist neu. | مفيش عطل في المنطقة.
+q: Was war die Ursache? | Das DSL-Kabel war locker. ; Der Router war kaputt. ; Das Passwort war falsch. | السلك مرخي بعد التنضيف.
+q: Warum macht Mohamed am Ende einen Test? | um sicher zu sein, dass alles funktioniert ; um Zeit zu sparen ; um zu verkaufen | يفتح صفحة.
+q: Was bekommt die Kundin am Ende? | eine Ticketnummer ; einen Techniker-Termin ; einen neuen Router | 77310.
+rf: Mohamed benutzt viele Fachwörter. | f | بيوصف ببساطة: „das weiße Kästchen“.
+rf: Mohamed bleibt am Telefon, während der Router neu startet. | r | „Ich bleibe so lange dran.“
+rf: Das Problem betrifft nur das Tablet. | f | كل الأجهزة.
+
+tr: المشكلة في كل الأجهزة ولا جهاز واحد؟ | Betrifft es alle Geräte oder nur ein Gerät?
+tr: هوجّهك خطوة بخطوة. | Ich führe Sie Schritt für Schritt durch.
+tr: اشيل الفيشة واستنى 30 ثانية. | Ziehen Sie den Stecker und warten Sie 30 Sekunden.
+tr: بسأل ده عشان أعرف لو المشكلة في الراوتر. | Ich frage das, um herauszufinden, ob das Problem am Router liegt.
+tr: أنا معاك على الخط. | Ich bleibe dran.
+tr: هكتب كل حاجة في التذكرة عشان ماتضطرش تشرح تاني. | Ich schreibe alles ins Ticket, damit Sie nicht alles noch einmal erklären müssen.
+tr: افتح صفحة إنترنت عشان نتأكد إن كل حاجة شغالة. | Öffnen Sie eine Internetseite, damit wir sicher sind, dass alles funktioniert.
+shadow: 3, 5, 9, 11, 13, 17, 19
+dict: 5, 9, 11, 13, 19
+
+role: A | Support-Agent/in | Ein Kunde kann nicht drucken (WLAN-Drucker). Grenzen Sie das Problem mit mindestens vier Fragen ein, leiten Sie ihn ohne Fachwörter an, prüfen Sie nach jedem Schritt. Wenn es nach drei Schritten nicht geht: Ticket an den Second-Level-Support. | عميل مش عارف يطبع (طابعة واي فاي). حدد المشكلة بـ 4 أسئلة على الأقل، وجّهه من غير مصطلحات، واتأكد بعد كل خطوة. لو ماتحلتش بعد 3 خطوات: تذكرة للدعم المستوى التاني.
+role: B | Kunde | Sie verstehen Technik schlecht und sagen oft „das Ding“. Sie haben gestern einen neuen Router bekommen (das wissen Sie aber nicht mehr sicher). Wenn ein Fachwort kommt, fragen Sie nach. | مش فاهم في التكنولوجيا وبتقول „الحاجة دي“ كتير. جالك راوتر جديد امبارح (بس مش متأكد). لو قال مصطلح، اسأل عن معناه.
+
+write: Schreiben Sie die Ticket-Notiz für den Second-Level-Support (Stichpunkte) und danach eine kurze Anleitung (fünf Schritte) für Kunden: „So starten Sie Ihren Router neu“. Benutzen Sie um … zu und damit. | اكتب نوتة التذكرة للدعم المستوى التاني (نقط)، وبعدين دليل قصير (5 خطوات) للعملاء: „إزاي تعمل ريستارت للراوتر“. استخدم um … zu و damit. | 80 | 120
+model: Ticket 77310 – Kundin: R. Schuster – Problem: kein Internet seit gestern Abend, alle Geräte betroffen, keine Störung in der Region. Ursache: DSL-Kabel war nach dem Putzen locker. Lösung: Neustart und Kabel fest eingesteckt, Test erfolgreich. Status: gelöst.
+model: So starten Sie Ihren Router neu:
+model: 1. Ziehen Sie den Stecker aus der Steckdose, um den Router auszuschalten.
+model: 2. Warten Sie 30 Sekunden, damit sich das Gerät ganz entlädt.
+model: 3. Prüfen Sie das graue Kabel hinten und drücken Sie es fest hinein, bis es klickt.
+model: 4. Stecken Sie den Stecker wieder ein und warten Sie etwa drei Minuten.
+model: 5. Öffnen Sie eine Internetseite, um die Verbindung zu testen. Leuchtet die Lampe „Internet“ noch rot, rufen Sie uns bitte an.
+speak: Erklären Sie einer älteren Person am Telefon, wie sie auf dem Handy das WLAN einschaltet – in fünf einfachen Schritten, mit Kontrollfragen. | اشرح لست كبيرة في السن على التليفون إزاي تشغّل الواي فاي على الموبايل – في 5 خطوات بسيطة، وبأسئلة للتأكد. | 75
+hw: Nehmen Sie sich selbst auf (Handy), wie Sie eine einfache technische Aufgabe erklären (z. B. Bluetooth verbinden). Hören Sie es an: Haben Sie Fachwörter benutzt? Wo waren Sie zu schnell? | سجّل لنفسك وإنت بتشرح مهمة فنية بسيطة (مثلًا توصيل البلوتوث). اسمعه: استخدمت مصطلحات؟ كنت سريع فين؟
+
+plan: S1 | 10 | Ankommen | „Mein größtes Technikproblem war …“ – Runde mit Passiv-Wiederholung.
+plan: S1 | 15 | Warm-up | Oma-Challenge: Eine Person erklärt, eine spielt eine Person ohne Technikwissen.
+plan: S1 | 20 | Video | Flora in der Werkstatt (5:07–8:45): Eingrenzungsfragen und Nachfragen bei Fachwörtern.
+plan: S1 | 25 | Grammatik | um … zu / damit (Subjekt-Test); Imperativ Sie mit trennbaren Verben.
+plan: S1 | 35 | Dialog | NetzPlus-Support: Ablauf als Flussdiagramm an die Tafel (fragen – anleiten – prüfen – testen – dokumentieren).
+plan: S1 | 10 | Shadowing | Sätze 9, 13, 19 – langsam, mit Pausen.
+plan: S1 | 5 | Hausaufgabe | Pflichtteile; Selbstaufnahme.
+plan: S2 | 15 | Check | Hausaufgaben; zwei Selbstaufnahmen gemeinsam anhören.
+plan: S2 | 35 | Rollenspiel | WLAN-Drucker; Rollen wechseln; Beobachter/in zählt Fachwörter und Prüffragen.
+plan: S2 | 25 | Blind-Anleitung | Rücken an Rücken: Eine Person baut nach Anleitung eine Figur aus Papier/Stiften.
+plan: S2 | 25 | Schreiben | Ticket-Notiz und Kundenanleitung; Peer-Check auf Klarheit.
+plan: S2 | 20 | Abschluss | Wochentest; Ausblick: E-Mails und Tickets.
+tip: Die wichtigste Fähigkeit im Support ist nicht Technik, sondern Geduld und Prüfen. Lassen Sie nie zwei Schritte ohne Kontrollfrage zu.
+tip: Für Teilnehmende ohne Technik-Hintergrund: Ein Foto eines Routers mit beschrifteten Lämpchen hilft sehr.
+key: Video: klackendes Geräusch; vorne oder hinten; anders erklären; Donnerstag 11 Uhr; Adresse wiederholen.
