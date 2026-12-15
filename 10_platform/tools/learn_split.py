@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
 OUT = os.path.join(PUB, "learn", "lv")
 LEVELS = ["A1", "A2", "B1", "B2"]
+OTHER = ["paid/hire.json", "teaser/hire.json"]   # written by tools/hire_build.py
 NAMES = ["grammar", "reading", "listening", "writing", "speaking", "fun", "exams"]
 TRIAL = json.load(open(os.path.join(ROOT, "content", "learn", "trial.json"), encoding="utf-8"))
 
@@ -54,7 +55,14 @@ def split(name, d):
 
 
 def main():
+    # files other builders write into lv/ (hire_build.py: the Train to Hire course) are kept, not deleted with the rest
+    keep = {}
+    for rel in OTHER:
+        f = os.path.join(OUT, rel)
+        if os.path.exists(f): keep[rel] = open(f, "rb").read()
     if os.path.isdir(OUT): shutil.rmtree(OUT)
+    for rel, b in keep.items():
+        os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True); open(os.path.join(OUT, rel), "wb").write(b)
     sizes = {}
     def write(bucket, name, obj):
         os.makedirs(os.path.join(OUT, bucket), exist_ok=True)
