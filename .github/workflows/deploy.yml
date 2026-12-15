@@ -121,7 +121,11 @@ jobs:
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
         working-directory: 10_platform
         id: site
-        run: npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
+        # Workers AI binding (free fallback after Groq; the Worker stops at 8,000 of the 10,000 free neurons a day, cfReserve)
+        # is added here and not in wrangler.toml, so that local `pages dev` and the CI tests run without a Cloudflare token.
+        run: |
+          grep -q '^\[ai\]' wrangler.toml || printf '\n[ai]\nbinding = "AI"\n' >> wrangler.toml
+          npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
       - name: Live checks (read-only; every fixed defect by what production serves)
         if: inputs.deploy == 'both'
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }

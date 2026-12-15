@@ -16,6 +16,9 @@ bucket_name = "dabei-uploads"
 binding = "LIC"
 id = "17a4d70090de4f6ebdebd0bcf622b5d2"
 
+# Workers AI (binding AI, the free fallback for the live interview) is added by the deploy workflow only (.github/workflows/
+# deploy.yml): an AI binding here makes `wrangler pages dev` ask for a Cloudflare token, which local checks and CI tests do not have.
+
 [vars]
 GOOGLE_CLIENT_ID = "1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAGYcaAV00RiRTjKf"

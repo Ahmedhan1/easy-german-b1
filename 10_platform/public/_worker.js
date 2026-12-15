@@ -1,5 +1,5 @@
 // dabei Deutsch – API (Cloudflare Pages advanced mode). Static files are served by Pages; only /api/* and /trial/book-data.js reach this code.
-// Bindings: DB (D1), UPLOADS (R2). Secrets: SECRET, ADMIN_PASSWORD (first login), TURNSTILE_SECRET, GROQ_API_KEY, GEMINI_API_KEY (optional).
+// Bindings: DB (D1), UPLOADS (R2), AI (Workers AI, free allocation only – see cfReserve). Secrets: SECRET, ADMIN_PASSWORD (first login), TURNSTILE_SECRET, GROQ_API_KEY, GEMINI_API_KEY (optional).
 
 const enc = new TextEncoder();
 const H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains" };   // HSTS also on API answers (ZAP passive scan, QA-SEC-01)
@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS = {
     ],
     discounts: { 2: 10, 3: 15, 4: 20 },
   },
-  ai: { enabled: true, order: ["groq", "openrouter", "gemini"], openrouter_model: "", groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
+  ai: { enabled: true, order: ["groq", "cf", "openrouter", "gemini"], openrouter_model: "", groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
   links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
@@ -112,7 +112,7 @@ const DEFAULT_PACKAGES = [
  * @typedef {{ DB: D1Database, UPLOADS: R2Bucket, LIC: KVNamespace, ASSETS: Fetcher, HOST?: Fetcher,
  *   SECRET: string, ADMIN_PASSWORD?: string, GOOGLE_CLIENT_ID?: string, TURNSTILE_SECRET?: string, TURNSTILE_SITEKEY?: string,
  *   RESEND_API_KEY?: string, BREVO_API_KEY?: string, CF_EMAIL_TOKEN?: string, CF_ACCOUNT_ID?: string, MAIL_FROM?: string,
- *   AI_MOCK?: string, GROQ_DEV_RELAY?: string, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
+ *   AI_MOCK?: string, GROQ_DEV_RELAY?: string, AI?: { run: (model: string, input: any) => Promise<any> }, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
  */
 /** @param {Env} env */
 async function videoList(env, req) {
@@ -334,7 +334,36 @@ async function aiKeys(env) {
 // cloud test environment adds its key there). Any other value is ignored, so a deployed Worker always calls api.groq.com.
 /** @param {Env} env */
 const groqBase = (env) => /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(String(env.GROQ_DEV_RELAY || "")) ? String(env.GROQ_DEV_RELAY) : "https://api.groq.com";
-const aiReady = async (env) => { if (env.AI_MOCK) return true; const k = await aiKeys(env); return PROVIDERS.some((p) => k[p].length); };
+const aiReady = async (env) => { if (env.AI_MOCK || env.AI) return true; const k = await aiKeys(env); return PROVIDERS.some((p) => k[p].length); };
+// ---------- Cloudflare Workers AI (binding AI): 10,000 free neurons a day per account (reset 00:00 UTC), shared by every model.
+// Above that the Paid plan bills $0.011 per 1,000, so every call reserves its worst case in neurons first (published per-model
+// rates, developers.cloudflare.com/workers-ai/platform/pricing) and is skipped once today's total would pass cfg.cf_neurons
+// (default 8,000, never above 9,500). The rest of the day the other providers answer.
+const CF_LLM = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", CF_STT = "@cf/openai/whisper-large-v3-turbo";
+/** neurons per 1M tokens [in, out] @type {Record<string, number[]>} */
+const CF_RATE = { "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [26668, 204805], "@cf/openai/gpt-oss-20b": [18182, 27273], "@cf/meta/llama-3.1-8b-instruct-fp8-fast": [4119, 34868] };
+const CF_STT_PER_MIN = 46.63;
+const cfModel = (/** @type {any} */ cfg) => (CF_RATE[String(cfg.cf_model || "")] ? String(cfg.cf_model) : CF_LLM);
+const cfCap = (/** @type {any} */ cfg) => Math.min(9500, Math.max(0, Number(cfg.cf_neurons ?? 8000) || 0));
+/** @param {Env} env @param {any} cfg @param {number} neurons @returns {Promise<boolean>} true = the neurons are reserved for this call */
+async function cfReserve(env, cfg, neurons) {
+  if (!env.AI || !cfCap(cfg)) return false;
+  const k = "cfn:" + new Date().toISOString().slice(0, 10), n = Math.ceil(neurons);
+  const r = /** @type {{ n: number }} */ (await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET n = n + ?2 RETURNING n").bind(k, n, Math.floor(Date.now() / 1000) + 172800).first());
+  if (r.n <= cfCap(cfg)) return true;
+  await env.DB.prepare("UPDATE hits SET n = n - ?2 WHERE k = ?1").bind(k, n).run();   // not used: give it back
+  return false;
+}
+/** after the call: give back what the reservation over-counted (actual tokens from usage, or the reply's characters / 3)
+ * @param {Env} env @param {number} reserved @param {string} model @param {number} inTok @param {number} outTok */
+async function cfSettle(env, reserved, model, inTok, outTok) {
+  const [a, b] = CF_RATE[model], back = Math.floor(reserved - (inTok * a + outTok * b) / 1e6);
+  if (back > 0) await env.DB.prepare("UPDATE hits SET n = MAX(0, n - ?2) WHERE k = ?1").bind("cfn:" + new Date().toISOString().slice(0, 10), back).run().catch(() => {});
+}
+const cfUsed = async (/** @type {Env} */ env) => /** @type {number} */ (((await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind("cfn:" + new Date().toISOString().slice(0, 10)).first()) || { n: 0 }).n);
+/** worst case of one chat call: input tokens estimated as characters / 3, output = max_tokens */
+/** @param {string} model @param {string} system @param {{ content: string }[]} turns @param {number} maxOut */
+const cfLlmCost = (model, system, turns, maxOut) => { const [a, b] = CF_RATE[model], chars = system.length + turns.reduce((/** @type {number} */ n, t) => n + String(t.content).length, 0); return (chars / 3 * a + maxOut * b) / 1e6; };
 // a key that hit its limit (429) rests a minute, a rejected key (401/403) an hour – in this isolate
 const REST = new Map();
 const restKey = (k, ms) => REST.set(k, Date.now() + ms);
@@ -360,9 +389,20 @@ async function llm(env, cfg, system, turns, wantJson) {
   if (env.AI_MOCK) return mockAI(system, wantJson);
   const errors = [], K = await aiKeys(env);
   const models = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
-  const order = [...new Set([...(cfg.order || PROVIDERS), ...PROVIDERS])];
+  const order = [...new Set([...(cfg.order || ["groq", "cf"]), ...PROVIDERS, "cf"])];
   for (const prov of order) {
     try {
+      if (prov === "cf" && env.AI) {
+        const cm = cfModel(cfg), max = 1800, cost = cfLlmCost(cm, system, turns, max);
+        if (!(await cfReserve(env, cfg, cost))) { errors.push("cf: free neurons used up today"); continue; }
+        const j = await env.AI.run(cm, { messages: [{ role: "system", content: system }, ...turns], max_tokens: max, temperature: 0.3, ...(wantJson ? { response_format: { type: "json_object" } } : {}) });
+        const txt = typeof j.response === "string" ? j.response : j.response ? JSON.stringify(j.response) : "";
+        const inTok = (j.usage && j.usage.prompt_tokens) || (system.length + turns.reduce((/** @type {number} */ n, /** @type {any} */ t) => n + String(t.content).length, 0)) / 3;
+        await cfSettle(env, Math.ceil(cost), cm, inTok, (j.usage && j.usage.completion_tokens) || txt.length / 3 + 1);
+        if (!txt) { errors.push("cf empty"); continue; }
+        if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) { errors.push("cf bad json"); continue; } }
+        return { text: txt, provider: "cf:" + cm };
+      }
       if (prov === "groq" && K.groq.length) for (const gq of models(cfg.groq_model)) {
         const r = await tryKeys(K.groq, "groq " + gq, errors, (k) => fetch(groqBase(env) + "/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: openAiBody(gq, system, turns, wantJson) }));
         if (!r) continue;
@@ -401,6 +441,17 @@ async function stt(env, cfg, blob, type, prompt) {
       return fetch(groqBase(env) + "/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + k }, body: fd }); });
     if (r) return (await r.json()).text || "";
     }
+  }
+  if (env.AI) {   // Workers AI Whisper, counted by length: WAV 16 kHz mono = 32,000 bytes a second, other types about 4,000
+    const bytes = blob.size, sec = /wav/.test(type) ? Math.max(1, (bytes - 44) / 32000) : Math.max(5, bytes / 4000);
+    if (await cfReserve(env, cfg, (Math.min(sec, 120) / 60) * CF_STT_PER_MIN + 1)) {
+      try {
+        const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
+        const j = await env.AI.run(CF_STT, { audio: btoa(s), language: "de", task: "transcribe", ...(prompt ? { initial_prompt: prompt } : {}) });
+        if (j && typeof j.text === "string") return j.text.trim();
+        errors.push("cf stt empty");
+      } catch (e) { errors.push("cf stt " + String(e.message || e).slice(0, 80)); }
+    } else errors.push("cf: free neurons used up today");
   }
   if (K.gemini.length) {
     const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
@@ -575,6 +626,31 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
               }
             }
             ok = true; break;
+          }
+          // all Groq models busy or over their daily limit: Workers AI, streamed the same way (data: {"response":"…"})
+          const cm = cfModel(cfg), turns = msgs.length ? msgs : [{ role: "user", content: "(Die Person betritt den Raum. Begrüße sie und beginne das Gespräch.)" }];
+          const cost = cfLlmCost(cm, system, turns, 400);
+          if (!ok && env.AI && !str(b.model, 60) && (await cfReserve(env, cfg, cost))) {
+            let said = "";
+            try {
+              const st = await env.AI.run(cm, { stream: true, max_tokens: 400, temperature: 0.6, messages: [{ role: "system", content: system }, ...turns] });
+              const rd = /** @type {ReadableStream} */ (st).pipeThrough(new TextDecoderStream()).getReader(); let buf = ""; model = cm;
+              for (;;) {
+                const { value, done } = await rd.read(); if (done) break;
+                buf += value; let i;
+                while ((i = buf.indexOf("\n")) >= 0) {
+                  const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+                  if (!line.startsWith("data:")) continue;
+                  const d = line.slice(5).trim(); if (d === "[DONE]") continue;
+                  let j; try { j = JSON.parse(d); } catch { continue; }
+                  const piece = typeof j.response === "string" ? j.response : j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+                  if (piece) { if (!first) first = Date.now() - t0; said += piece; await send({ t: piece }); }
+                  if (j.usage) usage = j.usage;
+                }
+              }
+              ok = !!first;
+            } catch (e) { errors.push("cf " + String(/** @type {any} */ (e).message || e).slice(0, 80)); }
+            await cfSettle(env, Math.ceil(cost), cm, (usage && usage.prompt_tokens) || (system.length + turns.reduce((/** @type {number} */ n, t) => n + String(t.content).length, 0)) / 3, (usage && usage.completion_tokens) || said.length / 3 + 1);
           }
           if (usage && usage.total_tokens) meter(env, "tok", usage.total_tokens).catch(() => {});
           if (!ok) await send({ error: "ai", detail: errors.map((e) => e.replace(/…\w{4}/, "…")).slice(0, 4) });
@@ -836,6 +912,7 @@ async function api(req, env, ctx, p) {
         students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
         queue: (await q("SELECT COUNT(*) n FROM submissions s JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND u.role = 'student'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
         ai_ready: await (async () => { const k = await aiKeys(env); return { groq: k.groq.length, openrouter: k.openrouter.length, gemini: k.gemini.length, mock: !!env.AI_MOCK }; })(),
+        ai_cf: env.AI ? { on: true, neurons_today: await cfUsed(env), cap: cfCap((await getSettings(env)).ai || {}) } : { on: false },
         levels: (await DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all()).results,
         goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
       });
