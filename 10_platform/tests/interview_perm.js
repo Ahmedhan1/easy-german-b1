@@ -1,7 +1,7 @@
 // Interview simulator: the real camera/microphone permission paths on a phone (Pixel 7), with the browser's own
 // getUserMedia: permission granted for both, camera refused/unavailable with the microphone allowed, and both denied.
-// Headless Chromium has no camera device: in the «granted» case only, a drawn picture stands in for the camera frames
-// (the permission request itself is the browser's). The two other cases use the browser as it is.
+// In the «granted» case the browser's real camera request runs first (permission policy + permission); only when no
+// camera device exists a drawn picture stands in for the frames. The two other cases use the browser as it is.
 // Checks what the student sees in each case, that «Enter» only opens with a working microphone, that a denied
 // permission explains how to fix it, and that no script error happens. Run from 10_platform (site on :8788).
 const { chromium, devices } = require('playwright'); const { appReady, openTab } = require('./_nav');
@@ -31,9 +31,13 @@ const SH = process.env.SHOTS;
       // pass-through record of every stream the page opens (to check nothing stays open after the camera check)
       await c.addInitScript(() => { window.__S = []; const g0 = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); navigator.mediaDevices.getUserMedia = async (cs) => { const s = await g0(cs); window.__S.push(s); return s; }; });
       if (tag === 'granted') await c.addInitScript(() => { const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-        navigator.mediaDevices.getUserMedia = async (cs) => { if (!cs.video) return g(cs); const s = await g({ audio: cs.audio }); const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const x = cv.getContext('2d'); setInterval(() => { x.fillStyle = '#' + Math.floor(Math.random() * 4095).toString(16).padStart(3, '0'); x.fillRect(0, 0, 160, 120); }, 200); s.addTrack(cv.captureStream(5).getVideoTracks()[0]); return s; }; });
+        navigator.mediaDevices.getUserMedia = async (cs) => { if (!cs.video) return g(cs);
+          // the real camera request runs first, so the page's permission policy and the browser decide (PQ-36); only a missing device falls back to the drawing
+          try { return await g(cs); } catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'NotReadableError') throw e; }
+          const s = await g({ audio: cs.audio }); const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const x = cv.getContext('2d'); setInterval(() => { x.fillStyle = '#' + Math.floor(Math.random() * 4095).toString(16).padStart(3, '0'); x.fillRect(0, 0, 160, 120); }, 200); s.addTrack(cv.captureStream(5).getVideoTracks()[0]); return s; }; });
       const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
       await p.goto(L + '/app/'); await appReady(p);
+      if (tag === 'granted') ok('the site lets the app use the camera and the microphone (Permissions-Policy)', await p.evaluate(() => !document.featurePolicy || (document.featurePolicy.allowsFeature('camera') && document.featurePolicy.allowsFeature('microphone'))));
       await openTab(p, 'interview'); await p.waitForSelector(`[data-ivgo='["interview","visum"]']`);
       await p.click(`[data-ivgo='["interview","visum"]']`); await p.waitForSelector('#ivGo'); await p.check('#ivDress');
       await p.click('#ivCam'); await p.waitForTimeout(1500);
