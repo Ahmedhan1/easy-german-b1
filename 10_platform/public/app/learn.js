@@ -42,6 +42,11 @@ window.DDLearn = (ctx) => {
     for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
     for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;
     if (S.goal && !P.goal) P.goal = S.goal;
+    // Train to Hire (hire.js): per unit the best score of every step, the finished flag and the typed/spoken items
+    const mx = (a, b) => { const o = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) if (typeof v === "number" && !(o[k] >= v)) o[k] = v; return o; };
+    for (const [id, v] of Object.entries(S.hire && typeof S.hire === "object" ? S.hire : {})) { if (!v || typeof v !== "object") continue; const h = (M("hire")[id] = M("hire")[id] || { st: {} });
+      h.st = mx(h.st, v.st); if (v.done && !h.done) h.done = v.done; if (v.heard) h.heard = 1; h.sh = mx(h.sh, v.sh);
+      if (v.ty) { h.ty = h.ty || {}; for (const [k, t] of Object.entries(v.ty)) h.ty[k] = mx(h.ty[k], t); } }
   };
   const synced = fetch("/api/me/learn").then((r) => (r.ok ? r.json() : null)).then((r) => { if (!r || !r.ok) return; const before = JSON.stringify(r.data || {}); merge(r.data); save(false); if (JSON.stringify(P) !== before) push(); }).catch(() => {});
   const ready = Promise.race([synced, new Promise((r) => setTimeout(r, 2500))]);
@@ -865,5 +870,6 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const f = views[v]; views[v] = async function (lv, id) { const r = await f.apply(this, arguments);
       if (id == null && trialA1(myLv(lv)) && !V.querySelector(".paycard")) { const T = await teaser(); V.insertAdjacentHTML("beforeend", teaseCard(T[k])); } return r; };
   }
-  return { views, labels: L, todayCard };
+  // the helpers Train to Hire (hire.js) builds on: same quizzes, voices, word check and progress store
+  return { views, labels: L, todayCard, kit: { quiz, wireQuiz, cmpWords, speak, hush, split, P, save, tick, saveAll, wgrid, shuffle, hash, css, ready } };
 };

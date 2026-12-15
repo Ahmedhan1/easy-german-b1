@@ -72,7 +72,9 @@ const DEFAULT_SETTINGS = {
   plan_access: { sections: {
     gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" },
     speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" },
-    beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] } } },
+    beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] },
+    // Train to Hire (B1 → C1 call-center course): only its own package «hire», so no existing plan changes
+    hire: { trial: false, pkgs: ["hire"] } } },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
 const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access"];
@@ -193,12 +195,33 @@ const maskMail = (e) => String(e || "").replace(/^(.).*?(@.*)$/, "$1***$2");
 const maskPhone = (p) => String(p || "").replace(/^(.*)(\d{3})$/, (m, a, b) => "*".repeat(Math.max(0, a.length)) + b);
 // looks like a test account (shown as a hint in the admin; only the admin's own mark counts for deleting)
 const looksTest = (u) => /@(example\.(com|org|net)|test\.|mailinator)/i.test(u.email || "") || /\b(test|qa|demo|تجرب|تست)\b/i.test([u.name, u.first_name, u.last_name, u.note].join(" "));
+// Train to Hire: the units whose self-study part the student finished (the app sets hire[unit].done)
+/** @param {any} d @returns {string[]} */
+const hireDone = (d) => Object.entries((d && d.hire && typeof d.hire === "object") ? d.hire : {}).filter(([k, v]) => /^(b1|b2|c1)-\d\d$/.test(k) && v && v.done).map(([k]) => k);
+// Train to Hire: unit ids in course order (b1-01 … b1-08, b2-01 … b2-08, c1-01 … c1-08); a unit is «ready» when the
+// app marked its self-study part done AND the writing and the voice memo of that unit were handed in to the trainers.
+const HIRE_RE = /^(b1|b2|c1)-(0[1-9]|1[0-9]|2[0-4])$/;
+/** @param {number} i 1-based position in the course */
+const hireId = (i) => ["b1", "b2", "c1"][Math.floor((i - 1) / 8)] + "-" + String(((i - 1) % 8) + 1).padStart(2, "0");
+/** @param {Env} env @param {number} uid */
+async function hireReady(env, uid) {
+  const r = await env.DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(uid).first().catch(() => null);
+  let d = {}; try { d = r ? JSON.parse(String(r.data)) : {}; } catch {}
+  const subs = (await env.DB.prepare("SELECT a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.src = 'hire'").bind(uid).all().catch(() => ({ results: [] }))).results || [];
+  const got = new Set(subs.map((x) => { try { return JSON.parse(String(x.ref)).join(":"); } catch { return ""; } }));
+  return hireDone(d).filter((u) => got.has(u + ":w") && got.has(u + ":s"));
+}
+/** @param {Env} env @param {number} uid how many Train to Hire sessions the student booked (not cancelled) */
+const hireBooked = async (env, uid) => Number(((await env.DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.level = 'HIRE' AND b.status = 'booked'").bind(uid).first()) || {}).n || 0);
+// two live sessions per unit: session n belongs to unit ceil(n/2); booking it needs every earlier unit ready
+/** @param {number} booked @param {string[]} ready */
+const hireNeed = (booked, ready) => { const unit = Math.ceil((booked + 1) / 2), miss = []; for (let i = 1; i < unit; i++) if (!ready.includes(hireId(i))) miss.push(hireId(i)); return { unit: hireId(Math.min(24, unit)), miss }; };
 function learnSummary(d) {
   const n = (o) => Object.keys((o && typeof o === "object") ? o : {}).length;
   const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
   const days = Object.keys(d.days || {}).sort();
   let streak = 0; for (let t = Date.now(); (d.days || {})[new Date(t).toISOString().slice(0, 10)] || (streak === 0 && (d.days || {})[new Date(t - 864e5).toISOString().slice(0, 10)]); t -= 864e5) { if ((d.days || {})[new Date(t).toISOString().slice(0, 10)]) streak++; else if (streak) break; if (streak > 400) break; }
-  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), beruf: n(d.beruf), gram: n(d.gram), voc: n(d.voc), streak, last: days[days.length - 1] || null };
+  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), beruf: n(d.beruf), gram: n(d.gram), voc: n(d.voc), hire: hireDone(d).length, streak, last: days[days.length - 1] || null };
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
@@ -1196,9 +1219,9 @@ async function graceEnd(env, e) {
   return a.enforce_end === false ? null : new Date(Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5).toISOString();
 }
 // sections of the app and the content file each one reads (public/learn/lv/<bucket>/<file>.json)
-const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview"];
+const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
 /** @type {Record<string, string>} */
-const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview" };
+const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview", hire: "hire" };
 // the section plan (settings «plan_access» over the default), read at most once a minute per worker instance
 /** @typedef {{ trial: boolean, pkgs: "*" | string[] }} SecRule */
 /** @type {{ t: number, v: Record<string, SecRule> } | null} */
@@ -1537,7 +1560,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB);
     const t = Date.now();
@@ -1651,6 +1674,39 @@ async function studentApi(req, env, p, ctx) {
   // sessions, level files. The enrolment row stays 'active' until the team changes it, so the date decides (ENT-01).
   if (!isPreview && (await subEnded(env, enr))) return json({ ok: false, error: "inactive", expired: enr.end }, 403);
 
+  // Train to Hire: the writing task and the voice memo of a unit go to the trainers' review queue (hidden assignment
+  // per unit and part, level 'HIRE', src 'hire'); GET = my hand-ins + whether I may book the next live session
+  if (p === "/api/me/hire") {
+    const E = await entitlements(env, req, u);
+    if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("hire")) return json({ ok: false, error: "plan" }, 403);
+    await hwTables(env);
+    if (Mth === "GET") {
+      const r = (await DB.prepare("SELECT a.ref, s.id, s.created, s.status, s.grade, s.feedback, s.reviewed FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.src = 'hire' ORDER BY s.id").bind(u.id).all()).results || [];
+      const ready = await hireReady(env, u.id), booked = await hireBooked(env, u.id);
+      return json({ ok: true, items: r.map((/** @type {any} */ x) => { let ref = []; try { ref = JSON.parse(String(x.ref)); } catch {} return { unit: ref[0], part: ref[1], id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback }; }), ready, booked, next: hireNeed(booked, ready) }, 200, { "Cache-Control": "private, no-store" });
+    }
+    if (Mth !== "POST") return json({ ok: false }, 405);
+    if (isPreview) return json({ ok: false, error: "preview" }, 403);
+    if (await limited(env, "hire:" + u.id, 40, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 12000), unit = String(b.unit || ""), part = b.part === "s" ? "s" : b.part === "w" ? "w" : "";
+    if (!HIRE_RE.test(unit) || !part) return json({ ok: false }, 400);
+    const text = str(b.text, 5000), key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
+    if (part === "w" && text.split(/\s+/).filter(Boolean).length < 20) return json({ ok: false, error: Mfor(req, b).empty }, 400);
+    if (part === "s") {
+      if (!key) return json({ ok: false, error: "audio" }, 400);
+      const head = await env.UPLOADS.head(key);
+      if (!head || (head.customMetadata || {}).user !== String(u.id)) return json({ ok: false, error: "audio" }, 403);
+      if (await DB.prepare("SELECT id FROM submissions WHERE audio_key = ?1").bind(key).first()) return json({ ok: false, error: "duplicate" }, 409);
+    }
+    const ref = JSON.stringify([unit, part]);
+    let a = await DB.prepare("SELECT id FROM assignments WHERE level = 'HIRE' AND src = 'hire' AND ref = ?1").bind(ref).first();
+    if (!a) a = await DB.prepare("INSERT INTO assignments (level, sort, title, task, kind, due_days, active, required, src, skill, ref) VALUES ('HIRE', ?1, ?2, ?3, ?4, 0, 0, 1, 'hire', ?5, ?6) RETURNING id")
+      .bind(900 + (["b1", "b2", "c1"].indexOf(unit.slice(0, 2)) * 8 + +unit.slice(3)) * 2 + (part === "s" ? 1 : 0), `Train to Hire · ${unit.toUpperCase()} · ${part === "w" ? "Schreiben" : "Sprachnachricht"}`,
+        part === "w" ? "Schreibaufgabe der Einheit (Aufgabe und Musterlösung: Trainerhandbuch / App → Train to Hire). Bitte korrigieren und kurz Feedback geben." : "Sprachnachricht der Einheit (Aufgabe: Trainerhandbuch / App → Train to Hire). Aussprache, Struktur, Wortschatz und Freundlichkeit bewerten.",
+        part === "w" ? "text" : "audio", part === "w" ? "schreiben" : "sprechen", ref).first();
+    const ins = await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, late, status) VALUES (?1,?2,?3,?4,?5,0,'submitted') RETURNING id").bind(u.id, a.id, now(), part === "w" ? text : str(b.text, 300), key || null).first();
+    return json({ ok: true, id: ins.id });
+  }
   if (p === "/api/me/assignments") {
     const as = await assignmentsFor(env, level), start = Date.parse(enr.start);
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
@@ -1794,12 +1850,19 @@ async function studentApi(req, env, p, ctx) {
       const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
       if (used >= enr.sessions_total) return json({ ok: false, error: Mfor(req, b).no_sessions }, 400);
       if (await DB.prepare("SELECT b.id FROM bookings b WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first()) return json({ ok: false }, 409);
-      const upd = await DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND kind = 'session' AND booked < capacity AND starts_at > ?2 AND (level IS NULL OR level = '' OR level = ?3)").bind(sid, now(), level).run();
+      const hs = await DB.prepare("SELECT level FROM slots WHERE id = ?1").bind(sid).first(), isHire = !!hs && hs.level === "HIRE";
+      if (isHire) {   // Train to Hire: no homework, no next session (the unit before must be ready)
+        const E = await entitlements(env, req, u); if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("hire")) return json({ ok: false, error: "plan" }, 403);
+        const need = hireNeed(await hireBooked(env, u.id), await hireReady(env, u.id));
+        if (need.miss.length) return json({ ok: false, error: (/** @type {Record<string, string>} */ ({ ar: `لازم تخلّص واجب ${need.miss.map((x) => x.toUpperCase()).join("، ")} الأول (كل الأجزاء + الكتابة + الرسالة الصوتية) عشان تحجز السيشن الجاية.`, en: `First finish the homework of ${need.miss.map((x) => x.toUpperCase()).join(", ")} (every part + writing + voice memo) to book the next session.`, de: `Bitte zuerst die Hausaufgaben von ${need.miss.map((x) => x.toUpperCase()).join(", ")} fertig machen (alle Teile + Schreiben + Sprachnachricht), dann kannst du die nächste Session buchen.` }))[lang(b.lang || u.lang)] || "", code: "hire_hw", miss: need.miss }, 400);
+      }
+      const upd = await DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND kind = 'session' AND booked < capacity AND starts_at > ?2 AND (level IS NULL OR level = '' OR level = ?3 OR (level = 'HIRE' AND ?4 = 1))").bind(sid, now(), level, isHire ? 1 : 0).run();
       if (!upd.meta.changes) return json({ ok: false, error: msg(req, "taken") }, 409);
       await DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, user_id) VALUES (?1,?2,?3,?4,?5)").bind(sid, now(), u.name, u.phone, u.id).run();
       return json({ ok: true });
     }
-    const open = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2) ORDER BY starts_at LIMIT 40").bind(now(), level).all()).results;
+    const hireOn = (/** @type {string[]} */ ((await entitlements(env, req, u)).sec || [])).includes("hire") ? 1 : 0;
+    const open = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
     const mine = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
     // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
     const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
@@ -2156,7 +2219,7 @@ async function staffApi(req, env, p, staff) {
     if (b.delete) { await DB.prepare("DELETE FROM slots WHERE id = ?1 AND kind = 'session' AND booked = 0").bind(int(b.delete)).run(); return json({ ok: true }); }
     if (b.update) { await DB.prepare("UPDATE slots SET link = ?2 WHERE id = ?1 AND kind = 'session'").bind(int(b.update), str(b.link, 300)).run(); return json({ ok: true }); }
     const list = (b.starts || []).filter((x) => !isNaN(Date.parse(x))).slice(0, 60);
-    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link) VALUES (?1,?2,'session',?3,?4,?5,?6)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) ? b.level : null, str(b.title, 120), str(b.link, 300))));
+    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link) VALUES (?1,?2,'session',?3,?4,?5,?6)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) || b.level === "HIRE" ? b.level : null, str(b.title, 120), str(b.link, 300))));
     return json({ ok: true, added: list.length });
   }
   if (p === "/api/admin/assignments") {
