@@ -1,0 +1,146 @@
+@unit c1-03 | C1 | lock | Datenschutz (DSGVO) am Telefon | حماية البيانات (DSGVO) على التليفون | Data protection (GDPR) on the phone
+goal: Ich kann die wichtigsten Kundenrechte nach DSGVO erklären (Auskunft, Berichtigung, Löschung, Widerspruch). | أقدر أشرح أهم حقوق العميل حسب DSGVO (الاطلاع، التصحيح، الحذف، الاعتراض).
+goal: Ich kann Auskünfte an Dritte freundlich, aber konsequent verweigern – auch bei Druck. | أقدر أرفض إعطاء معلومات لطرف تالت بلطف بس بحزم – حتى تحت الضغط.
+goal: Ich kann komplexe Abläufe im Nominalstil verständlich formulieren und bei Bedarf in einfache Sprache übersetzen. | أقدر أصيغ الإجراءات المعقدة بأسلوب الأسماء بشكل مفهوم، وأبسّطها لما يلزم.
+goal: Ich kann Passiversatzformen benutzen (ist zu prüfen, lässt sich löschen, ist löschbar). | أقدر أستخدم بدائل المبني للمجهول (ist zu prüfen, lässt sich löschen, ist löschbar).
+warm: Welche Daten von Ihnen haben Firmen? Wissen Sie es genau? | الشركات معاها إيه من بياناتك؟ إنت عارف بالظبط؟
+warm: Ein Mann ruft an und sagt: „Ich bin der Ehemann, sagen Sie mir die Rechnung meiner Frau.“ Was tun Sie? | راجل بيتصل وبيقول: „أنا جوزها، قولّي فاتورة مراتي.“ هتعمل إيه؟
+warm: Warum ist Datenschutz in Deutschland so ein großes Thema? | ليه حماية البيانات موضوع كبير كده في ألمانيا؟
+
+video: bPS3ojekcKw | 0 | 185 | explainity Erklärvideos | EU-Datenschutzgrundverordnung einfach erklärt
+vpre: Ein Erklärfilm über die DSGVO aus Sicht eines Datenschutzbeauftragten. Sammeln Sie: Datum, Grundsatz, Folgen für Firmen, Strafen. | فيلم شرح عن DSGVO من وجهة نظر مسؤول حماية بيانات. اجمع: التاريخ، المبدأ، التأثير على الشركات، الغرامات.
+vq: Seit wann gilt die DSGVO? | seit dem 25. Mai 2018 ; seit 2010 ; seit 2022 | 25 مايو 2018.
+vq: Was bedeutet „informationelle Selbstbestimmung“? | Jeder bestimmt selbst über die Verwendung seiner Daten. ; Firmen bestimmen alles. ; Daten sind öffentlich. | كل واحد بيتحكم في بياناته.
+vq: Was müssen Firmen jetzt mehr tun? | Prozesse prüfen, dokumentieren und transparent informieren ; weniger arbeiten ; Daten verkaufen | توثيق وشفافية.
+vq: Mit welcher Abteilung muss man enger zusammenarbeiten? | mit der IT ; mit der Kantine ; mit dem Empfang | الـ IT.
+vq: Wie hoch kann das Bußgeld sein? | bis zu vier Prozent des Jahresumsatzes ; 100 Euro ; es gibt keins | لحد 4% من الإيراد السنوي.
+more: lCtEbDuCWxE | Deutsch mit Rieke | So schreibst du bessere E-Mails | راجع شكل الإيميل الرسمي قبل ما تكتب رد على طلب حذف بيانات.
+listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | دوّر على خبر عن Datenschutz أو KI ولخّصه.
+
+w: die Datenschutz-Grundverordnung (DSGVO) | اللايحة العامة لحماية البيانات | GDPR | Die DSGVO gilt in der ganzen EU.
+w: personenbezogene Daten | البيانات الشخصية | personal data | Name und Adresse sind personenbezogene Daten.
+w: der/die Datenschutzbeauftragte | مسؤول حماية البيانات | data protection officer | Fragen Sie unsere Datenschutzbeauftragte.
+w: das Auskunftsrecht | حق الاطلاع | right of access | Sie haben ein Auskunftsrecht über Ihre Daten.
+w: die Löschung, -en | الحذف | deletion | Ihren Antrag auf Löschung habe ich aufgenommen.
+w: die Berichtigung, -en | التصحيح | rectification | Falsche Daten werden berichtigt.
+w: der Widerspruch, Widersprüche | الاعتراض | objection | Sie können der Werbung widersprechen.
+w: die Einwilligung, -en | الموافقة | consent | Ohne Ihre Einwilligung rufen wir nicht an.
+w: die Aufbewahrungsfrist, -en | مدة الحفظ القانونية | retention period | Rechnungen haben eine Aufbewahrungsfrist.
+w: Dritte (Pl.) | طرف تالت | third parties | Wir geben keine Daten an Dritte weiter.
+w: die Vollmacht, -en | التوكيل | power of attorney | Ohne Vollmacht darf ich nichts sagen.
+w: der Kontoinhaber, - / die Kontoinhaberin | صاحب الحساب | account holder | Ich spreche nur mit der Kontoinhaberin.
+w: die Aufzeichnung, -en | التسجيل | recording | Das Gespräch wird nur mit Ihrer Zustimmung aufgezeichnet.
+w: verweigern (hat verweigert) | يرفض (إعطاء) | to refuse | Ich muss die Auskunft leider verweigern.
+w: das Bußgeld, -er | الغرامة | fine | Verstöße kosten hohe Bußgelder.
+w: der Verstoß, Verstöße | المخالفة | violation | Das wäre ein Verstoß gegen die DSGVO.
+w: die Transparenz | الشفافية | transparency | Transparenz ist eine Pflicht.
+w: unverzüglich | من غير تأخير | without undue delay | Wir löschen die Daten unverzüglich.
+w: gesetzlich verpflichtet | ملزم قانونًا | legally obliged | Wir sind gesetzlich verpflichtet, Rechnungen zehn Jahre aufzubewahren.
+w: nachvollziehbar | مفهوم / ممكن يتتبع | comprehensible | Ich erkläre es Ihnen nachvollziehbar.
+
+r: Prüfung | Aus Datenschutzgründen darf ich Auskünfte nur der Vertragsinhaberin selbst geben. | عشان حماية البيانات، مسموح أدي معلومات لصاحبة العقد نفسها بس.
+r: Alternative | Ihre Frau kann uns gern selbst anrufen oder Ihnen eine Vollmacht geben. | مراتك تقدر تتصل بينا بنفسها أو تديلك توكيل.
+r: Druck | Ich verstehe, dass das umständlich ist. Die Regel schützt aber auch Ihre eigenen Daten. | فاهم إن ده متعب. بس القاعدة دي بتحمي بياناتك إنت كمان.
+r: Auskunft | Sie haben das Recht zu erfahren, welche Daten wir über Sie speichern. Die Auskunft bekommen Sie innerhalb eines Monats. | من حقك تعرف إحنا محتفظين بإيه من بياناتك. هيوصلك الرد خلال شهر.
+r: Löschung | Ihre Kontaktdaten für Werbung lassen sich sofort löschen. | بيانات التواصل للإعلانات ممكن تتمسح حالًا.
+r: Grenze | Ihre Rechnungen sind leider nicht sofort löschbar, weil wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. | فواتيرك للأسف مش ممكن تتمسح دلوقتي، عشان إحنا ملزمين قانونًا نحفظها 10 سنين.
+r: Einfach | Einfach gesagt: Werbung stoppen wir heute, Rechnungen müssen wir behalten. | بالبلدي: الإعلانات هنوقفها النهارده، والفواتير لازم نحتفظ بيها.
+r: Aufzeichnung | Dieses Gespräch wird nicht aufgezeichnet. Ihr Antrag ist aber im System dokumentiert. | المكالمة دي مش متسجلة. بس طلبك متوثّق في السيستم.
+r: Weiterleitung | Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. Sie meldet sich schriftlich. | طلبك لازم يتحوّل لمسؤولة حماية البيانات. هترد عليك كتابة.
+
+who: A | Rana Ibrahim, Kundenservice Stromio | رنا إبراهيم، خدمة عملاء Stromio
+who: B | Herr Becker, Anrufer | هير بيكر، المتصل
+who: C | Frau Lindner, Kundin | فراو ليندنر، عميلة
+sit: Teil 1: Ein Mann möchte Informationen über den Vertrag seiner Frau. Teil 2: Eine Kundin will „alle Daten löschen lassen“ und weiß nicht, dass manche Daten aufbewahrt werden müssen. | الجزء 1: راجل عايز معلومات عن عقد مراته. الجزء 2: عميلة عايزة „تمسح كل بياناتها“ ومش عارفة إن فيه بيانات لازم تتحفظ.
+B: Becker hier. Ich brauche die letzte Stromrechnung meiner Frau, Sabine Becker. Die Kundennummer habe ich hier. | معاك بيكر. محتاج آخر فاتورة كهربا لمراتي، سابينه بيكر. رقم العميل معايا.
+A: Guten Tag, Herr Becker. Aus Datenschutzgründen darf ich Auskünfte leider nur der Vertragsinhaberin selbst geben. | أهلًا يا هير بيكر. عشان حماية البيانات، للأسف مسموح أدي معلومات لصاحبة العقد نفسها بس.
+B: Das ist doch lächerlich! Wir sind seit zwanzig Jahren verheiratet und ich zahle die Rechnung! | ده كلام فارغ! إحنا متجوزين من 20 سنة وأنا اللي بدفع الفاتورة!
+A: Ich verstehe, dass das umständlich ist. Die Regel schützt aber auch Ihre eigenen Daten – niemand Fremdes könnte sich sonst als Ihr Partner ausgeben. | فاهمة إن ده متعب. بس القاعدة دي بتحمي بياناتك إنت كمان – وإلا أي حد غريب ممكن يدّعي إنه شريكك.
+B: Und was soll ich jetzt machen? Meine Frau liegt im Krankenhaus. | وأعمل إيه دلوقتي؟ مراتي في المستشفى.
+A: Das tut mir leid, gute Besserung für Ihre Frau. Es gibt zwei Wege: Ihre Frau ruft kurz selbst an, oder sie gibt Ihnen eine schriftliche Vollmacht, die Sie uns per Foto in der App schicken. Dann kann ich Ihnen alles sagen. | آسفة جدًا، ألف سلامة على مراتك. فيه طريقين: يا إما مراتك تتصل بنفسها بسرعة، يا إما تديلك توكيل مكتوب تبعتهولنا صورة في الأبلكيشن. ساعتها أقدر أقولك كل حاجة.
+B: Na gut. Dann mache ich das mit der Vollmacht. | ماشي. هعمل موضوع التوكيل.
+C: Lindner, guten Tag. Ich ziehe nach Österreich und möchte, dass Sie alle meine Daten löschen. Alles. Sofort. | ليندنر، أهلًا. أنا نقلت النمسا وعايزاكم تمسحوا كل بياناتي. كله. حالًا.
+A: Guten Tag, Frau Lindner. Das ist Ihr gutes Recht, und ich helfe Ihnen gern. Darf ich kurz erklären, was sofort geht und was nicht? | أهلًا يا فراو ليندنر. ده حقك تمامًا وأنا هساعدك بكل سرور. تسمحيلي أشرح بسرعة إيه اللي ينفع حالًا وإيه اللي لأ؟
+C: Wieso „nicht“? Die DSGVO sagt doch, Sie müssen löschen! | يعني إيه „لأ“؟ الـ DSGVO بتقول إنكم لازم تمسحوا!
+A: Grundsätzlich ja. Ihre Kontaktdaten für Werbung und Ihr Kundenkonto in der App lassen sich sofort löschen. Ihre Rechnungen sind aber nicht sofort löschbar, weil wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. | في الأساس أيوه. بيانات التواصل للإعلانات وحسابك في الأبلكيشن ممكن يتمسحوا حالًا. بس فواتيرك مش ممكن تتمسح دلوقتي، عشان إحنا ملزمين قانونًا نحتفظ بيها 10 سنين.
+C: Zehn Jahre? Und was machen Sie in der Zeit mit meinen Daten? | 10 سنين؟ وبتعملوا إيه ببياناتي في الوقت ده؟
+A: Nichts außer Aufbewahren. Sie werden gesperrt und dürfen nur noch für das Finanzamt verwendet werden. Einfach gesagt: Werbung stoppen wir heute, Rechnungen liegen nur noch im Archiv. | ولا حاجة غير الحفظ. بتتقفل ومسموح تتستخدم بس لمصلحة الضرايب. بالبلدي: الإعلانات هنوقفها النهارده، والفواتير بتفضل في الأرشيف وبس.
+C: Okay, das klingt fair. Und kann ich sehen, was Sie überhaupt alles über mich gespeichert haben? | تمام، ده عادل. وأقدر أشوف إنتوا محتفظين بإيه عني أصلًا؟
+A: Ja, das ist Ihr Auskunftsrecht. Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. Sie bekommen die Auskunft schriftlich, spätestens innerhalb eines Monats. | أيوه، ده حق الاطلاع. طلبك لازم يتحوّل لمسؤولة حماية البيانات. هيوصلك الرد كتابة، خلال شهر بالكتير.
+C: Wird dieses Gespräch eigentlich aufgezeichnet? | المكالمة دي بتتسجل أصلًا؟
+A: Nein, es wird nicht aufgezeichnet. Ihr Antrag ist aber mit Datum und Uhrzeit im System dokumentiert. Die Bestätigung schicke ich Ihnen per E-Mail. | لأ، مش بتتسجل. بس طلبك متوثّق بالتاريخ والساعة في السيستم. وهبعتلك التأكيد على الإيميل.
+C: Sehr gut. Das war viel einfacher, als ich dachte. | ممتاز. ده كان أسهل بكتير من ما كنت متخيلة.
+
+g: Passiversatz und Nominalstil | بدائل المبني للمجهول وأسلوب الأسماء | Passive alternatives and nominal style
+gr: بدائل الـ Passiv المشهورة في لغة الشركات: sein + zu + Infinitiv (= لازم/ممكن يتعمل): Die Anfrage ist weiterzuleiten. – sich lassen + Infinitiv (= ممكن يتعمل): Die Daten lassen sich löschen. – صفة بـ -bar (= ممكن): Die Rechnung ist nicht löschbar. | Passive substitutes: sein + zu, sich lassen, -bar adjectives.
+gr: أسلوب الأسماء: بنحوّل الفعل لاسم عشان الجملة تبقى رسمية ومختصرة: Wir löschen die Daten → die Löschung der Daten. بس على التليفون: بعد الجملة الرسمية دايمًا بسّط („Einfach gesagt: …“). | Nominal style: verb → noun. On the phone always add a simple version.
+gr: مع الأسماء المشتقة: -ung (löschen → die Löschung)، -e (auskunft geben → die Auskunft)، Infinitiv als Nomen (das Speichern). | Common noun endings: -ung, Infinitive as noun.
+gt: Form | Bedeutung | Beispiel
+gt: sein + zu + Infinitiv | muss / kann gemacht werden | Die Anfrage ist an die Datenschutzbeauftragte weiterzuleiten.
+gt: sich lassen + Infinitiv | kann gemacht werden | Ihre Werbedaten lassen sich sofort löschen.
+gt: Adjektiv auf -bar | kann (nicht) gemacht werden | Die Rechnungen sind nicht sofort löschbar.
+gt: Nominalisierung | Verb → Nomen | die Löschung der Daten, die Aufbewahrung der Rechnungen
+gx: Ihre Kontaktdaten lassen sich sofort löschen. | بيانات التواصل ممكن تتمسح حالًا.
+gx: Ihre Rechnungen sind nicht sofort löschbar. | فواتيرك مش ممكن تتمسح دلوقتي.
+gx: Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. | طلبك لازم يتحوّل لمسؤولة حماية البيانات.
+gq: Die Daten ___ sich leider nicht sofort löschen. | lassen ; sind ; werden zu | sich lassen + Infinitiv.
+gq: Der Antrag ist innerhalb eines Monats zu ___. | bearbeiten ; bearbeitet ; bearbeitend | sein + zu + Infinitiv.
+gq: Diese Rechnung ist nicht ___ (= kann nicht geändert werden). | änderbar ; änderlich ; geändert zu | -bar.
+gq: Wir löschen die Daten. → Die ___ der Daten erfolgt heute. | Löschung ; Löschen ; Gelöschte | Nominalisierung → die Löschung.
+gq: Die Aufbewahrung ___ Rechnungen ist gesetzlich vorgeschrieben. | der ; die ; den | Nominalstil + Genitiv Plural → der.
+gq: Das Problem ___ sich leicht lösen. | lässt ; ist ; wird | sich lassen.
+gq: Die Unterlagen sind bis Freitag ___ (müssen eingereicht werden). | einzureichen ; eingereicht ; zu einreichen | trennbares Verb: einzureichen.
+gq: Die Weitergabe von Daten ___ Dritte ist verboten. | an ; zu ; für | weitergeben an → die Weitergabe an.
+mist: Ich kann Ihnen das sagen, Sie klingen ja nett. | Aus Datenschutzgründen darf ich das nur der Vertragsinhaberin sagen. | ممنوع تدي معلومات لطرف تالت مهما كان لطيف.
+mist: Die Löschung Ihrer Daten ist aufgrund der Aufbewahrungspflicht der Rechnungsunterlagen nicht vollumfänglich durchführbar. (und dann nichts mehr) | … Einfach gesagt: Werbung stoppen wir heute, Rechnungen müssen wir behalten. | بعد الجملة الرسمية بسّط للعميل.
+mist: Die Daten lassen sich zu löschen. | Die Daten lassen sich löschen. | sich lassen + Infinitiv من غير zu.
+
+q: Warum bekommt Herr Becker keine Auskunft? | Er ist nicht der Vertragsinhaber. ; Er hat die falsche Nummer. ; Die Rechnung gibt es nicht. | مش صاحب العقد.
+q: Welche Lösung bietet Rana Herrn Becker an? | Seine Frau ruft selbst an oder gibt eine Vollmacht. ; Er soll zur Polizei. ; Gar keine. | طريقين.
+q: Welche Daten von Frau Lindner können sofort gelöscht werden? | Werbe-Kontaktdaten und App-Konto ; die Rechnungen ; alles | الإعلانات + الحساب.
+q: Warum werden Rechnungen nicht sofort gelöscht? | Es gibt eine gesetzliche Aufbewahrungsfrist von zehn Jahren. ; Rana ist faul. ; Das System ist alt. | الحفظ القانوني.
+q: Wie lange dauert die Auskunft höchstens? | einen Monat ; ein Jahr ; einen Tag | شهر.
+rf: Rana gibt Herrn Becker am Ende doch die Rechnung, weil seine Frau im Krankenhaus ist. | f | بتفضل ملتزمة وبتعرض حلول.
+rf: Das Gespräch mit Frau Lindner wird aufgezeichnet. | f | مش متسجل، بس الطلب متوثّق.
+rf: Gesperrte Rechnungsdaten dürfen nur noch für das Finanzamt verwendet werden. | r | للضرايب بس.
+
+tr: عشان حماية البيانات مسموح أدي معلومات لصاحبة العقد بس. | Aus Datenschutzgründen darf ich Auskünfte nur der Vertragsinhaberin geben.
+tr: القاعدة دي بتحمي بياناتك إنت كمان. | Diese Regel schützt auch Ihre eigenen Daten.
+tr: بيانات الإعلانات ممكن تتمسح حالًا. | Ihre Werbedaten lassen sich sofort löschen.
+tr: الفواتير مش ممكن تتمسح دلوقتي. | Die Rechnungen sind nicht sofort löschbar.
+tr: إحنا ملزمين قانونًا نحتفظ بيها 10 سنين. | Wir sind gesetzlich verpflichtet, sie zehn Jahre aufzubewahren.
+tr: هيوصلك الرد كتابة خلال شهر. | Sie bekommen die Auskunft schriftlich innerhalb eines Monats.
+tr: بالبلدي: الإعلانات هنوقفها النهارده. | Einfach gesagt: Die Werbung stoppen wir heute.
+shadow: 2, 4, 6, 11, 13, 15, 17
+dict: 2, 6, 11, 13, 15
+
+role: A | Agent/in | Eine Anruferin sagt, sie sei die Tochter eines Kunden, der dement ist, und möchte seine Bankverbindung ändern. Sie ist sehr freundlich, dann traurig, dann verärgert. Bleiben Sie konsequent, aber menschlich, und bieten Sie den richtigen Weg (Betreuungsvollmacht) an. | متصلة بتقول إنها بنت عميل عنده زهايمر وعايزة تغيّر حساب البنك بتاعه. بتبدأ لطيفة، بعدين حزينة، بعدين متعصبة. خليك ملتزم بس إنساني، واعرض الطريق الصح (توكيل رعاية).
+role: B | Anruferin | Sie versuchen dreimal, die Daten trotzdem zu bekommen (Mitleid, Zeitdruck, Drohung mit Beschwerde). Ändern Sie Ihre Strategie nur, wenn der Agent einen klaren Weg erklärt. | بتحاولي 3 مرات تاخدي البيانات برضه (استعطاف، ضيق وقت، تهديد بشكوى). غيّري أسلوبك بس لو الموظف شرح طريق واضح.
+
+write: Frau Lindner hat schriftlich „Löschung aller Daten nach DSGVO“ verlangt. Schreiben Sie die formelle Antwort: was gelöscht wurde, was aus welchem Grund gesperrt bleibt, Hinweis auf das Auskunftsrecht, Kontakt der Datenschutzbeauftragten. Benutzen Sie Passiversatzformen und mindestens einen Satz „Einfach gesagt: …“. | فراو ليندنر طلبت كتابة „حذف كل البيانات حسب DSGVO“. اكتب الرد الرسمي: إيه اللي اتمسح، وإيه اللي هيفضل مقفول وليه، وحق الاطلاع، وتواصل مسؤولة حماية البيانات. استخدم بدائل المبني للمجهول وجملة „Einfach gesagt: …“ على الأقل. | 120 | 180
+model: Betreff: Ihr Antrag auf Löschung Ihrer Daten vom 4. Juni
+model: Guten Tag Frau Lindner,
+model: vielen Dank für Ihre Nachricht. Wir bestätigen die Löschung Ihres Kundenkontos in unserer App sowie aller Kontaktdaten, die für Werbezwecke gespeichert waren. Sie erhalten von uns ab sofort keine Werbung mehr.
+model: Ihre Rechnungsunterlagen lassen sich leider nicht sofort löschen, da wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. Diese Daten sind ab heute gesperrt und ausschließlich für steuerliche Zwecke verwendbar. Einfach gesagt: Wir behalten nur Ihre Rechnungen im Archiv – sonst nichts.
+model: Selbstverständlich haben Sie das Recht auf Auskunft über alle gespeicherten Daten. Ihre Anfrage ist bereits an unsere Datenschutzbeauftragte weitergeleitet worden; Sie erhalten die Auskunft spätestens innerhalb eines Monats.
+model: Bei Fragen erreichen Sie unsere Datenschutzbeauftragte unter datenschutz@stromio-beispiel.de.
+model: Mit freundlichen Grüßen
+model: Rana Ibrahim, Stromio Kundenservice
+speak: Erklären Sie einer Kundin in 60 Sekunden einfach und korrekt, welche Rechte sie nach der DSGVO hat – erst im Nominalstil (zwei Sätze), dann „Einfach gesagt“. | اشرح لعميلة في 60 ثانية ببساطة ودقة حقوقها حسب DSGVO – الأول بأسلوب الأسماء (جملتين)، وبعدين „Einfach gesagt“. | 60
+hw: Lesen Sie die Datenschutzerklärung einer deutschen Firma Ihrer Wahl (Abschnitt „Ihre Rechte“). Schreiben Sie fünf Sätze mit Passiversatz, die die Rechte zusammenfassen. | اقرا سياسة الخصوصية لشركة ألمانية تختارها (جزء „حقوقك“). اكتب 5 جمل ببدائل المبني للمجهول تلخص الحقوق.
+
+plan: S1 | 10 | Ankommen | Blitzumfrage: Wer hat schon einmal eine Datenauskunft verlangt?
+plan: S1 | 15 | Warm-up | Fall „Ehemann am Telefon“: spontane Antworten sammeln und bewerten.
+plan: S1 | 20 | Video | Erklärfilm DSGVO (0:00–3:05); Fakten-Check; Trainer ergänzt die Kundenrechte.
+plan: S1 | 30 | Grammatik | Passiversatz (sein zu, sich lassen, -bar) und Nominalisierung; danach jeden Satz „einfach gesagt“ übersetzen.
+plan: S1 | 30 | Dialog | Stromio Teil 1 und 2: Strategien gegen Druck; Grenze vs. Lösung.
+plan: S1 | 10 | Shadowing | Sätze 4 und 11 – ruhig und bestimmt.
+plan: S1 | 5 | Hausaufgabe | Pflichtteile; Datenschutzerklärung lesen.
+plan: S2 | 15 | Check | Hausaufgaben; Rechte-Liste der Gruppe.
+plan: S2 | 35 | Rollenspiel | Tochter/Betreuung (A/B); Beobachter/in prüft: keine Datenherausgabe, klarer Weg, Empathie.
+plan: S2 | 25 | Social Engineering | Fünf Tricks von Betrügern am Telefon erkennen (Zeitdruck, Autorität, Mitleid …) und richtige Antworten üben.
+plan: S2 | 25 | Schreiben | Antwort an Frau Lindner.
+plan: S2 | 20 | Abschluss | Wochentest; Ausblick: Verhandeln und Einwände.
+tip: Rechtliche Details (Fristen, Ausnahmen) prüft im Job immer die Datenschutzabteilung. Agenten müssen die Grundregeln kennen und sicher kommunizieren – nicht juristisch beraten.
+tip: Datenschutzfehler sind ein häufiger Kündigungsgrund in der Probezeit. Machen Sie die Regel „nur mit der berechtigten Person“ zu einem Reflex.
+key: Video: 25. Mai 2018; Selbstbestimmung über die eigenen Daten; prüfen, dokumentieren, Transparenz; mit der IT; bis zu 4 % des Jahresumsatzes.
