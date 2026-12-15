@@ -1,5 +1,35 @@
 # Deployment report — end-to-end audit release
 
+## Staging on the latest commits (2026-12-15) – release stays NO-GO, production stays on R6
+
+The owner withdrew candidate `a164961e` (not to be released). The complete staging journey (isolated copy: local
+D1/KV/R2, read-only book data, AI/mail/Google mocks) ran on the branch head twice:
+
+| Run | Commit | t1 onboarding | t2 learning | t3 exams | t4 arcade | t5 cross-role |
+|---|---|---|---|---|---|---|
+| [49474361974](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49474361974) | `25305d77` | 28/0 | 98/0 | 20/0 | 52/0 | 28/0 |
+| [49486793686](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49486793686) | `5cdbfab1` (latest) | 28/0 | 98/0 | 20/0 | 52/0 | 28/0 |
+
+- **t1 «login with the mobile number (second device)»** (failed once in 49348324042 on `d197cf7c`): passed in both runs
+  (1.0–1.3 s). **The cause of that one failure is still unknown** – the failed run's screenshots show the first
+  device, and the crash meant no network log was written. It is not called flaky and not closed: the step now creates
+  the phone before the step (its screenshots show the phone) and reports the login answer (HTTP status, body,
+  on-screen message) if it ever fails again.
+- Errors logged by green runs, checked one by one:
+  - t2: about 5,260 requests (4,052 different files) for course-book pictures `/bandN/img/…` answered 404 on
+    the copy. The copy holds the book data from KV but not the pictures, which live in the books' static Pages files.
+    Read-only check on `easydeutsch.pages.dev`: 40 randomly chosen of those files → 40 × HTTP 200. So: a gap in what
+    staging covers (pictures inside books are not exercised there), not a product defect.
+  - t4: 34 × 404 for LIE OR DIE thumbnails `s0102…s0705/sc01a.webp`. `full_check.sh` loads only stage s0101 of the
+    private Arcade media into the local bucket (`ARCADE_ONLY`); the deploy workflow verifies the full bucket before
+    the website goes live. Same kind of coverage gap.
+  - t4: 2 × 403 on `/api/me/arcade/start` are the suite's own negative checks (start without a mission; locked
+    chapter c35). The harness lists them as «unexpected» – a labelling defect in `qa/`, not in the app.
+  - t3: one 401 on `/api/me/exam` (the session-expiry step ends the session on purpose) and one 403 on
+    `POST /api/me/exam` (the second device's duplicate hand-in, which the suite expects to be refused). Same
+    labelling defect.
+- t4 takes 32–45 min because it plays every GERMAN LIFE episode through (≈100 s each), not because steps hang.
+
 ## GO/NO-GO – release candidate `a164961e` (2026-12-14, waiting for the owner's decision)
 
 **Decision asked:** deploy `a164961e3ecb00a8ed115b55cf3a5f457a0816b6` over R6, Books Worker first, main domain last.
