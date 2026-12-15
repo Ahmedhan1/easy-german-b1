@@ -8,7 +8,7 @@
 .bar{display:flex;justify-content:center;gap:8px;padding:14px;flex-wrap:wrap}.bar button,.bar a{font:600 14px Inter;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#1E2A44;color:#fff;text-decoration:none}.bar .g{background:#F2B705;color:#0B1222}.bar .on{outline:3px solid #F2B705}
 .wrapP{display:flex;justify-content:center;padding-bottom:30px}
 /* ---- exam / placement certificate (A4 portrait) ---- */
-.cp{width:210mm;height:297mm;background:#FBFAF7;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.cp,.cl{flex:none}.cp{width:210mm;height:297mm;background:#FBFAF7;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}
 .cp .gl{position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23C9CFDB' stroke-width='.6'%3E%3Ccircle cx='80' cy='80' r='78'/%3E%3Ccircle cx='80' cy='80' r='64'/%3E%3Ccircle cx='80' cy='80' r='50'/%3E%3Cpath d='M0 80 Q40 20 80 80 T160 80'/%3E%3Cpath d='M0 80 Q40 140 80 80 T160 80'/%3E%3Cpath d='M80 0 Q20 40 80 80 T80 160'/%3E%3Cpath d='M80 0 Q140 40 80 80 T80 160'/%3E%3C/g%3E%3C/svg%3E");background-size:42mm}
 .cp .band{position:absolute;left:0;right:0;top:142mm;height:92mm;background:linear-gradient(180deg,rgba(30,42,68,.045),rgba(30,42,68,.08))}
 .cp .in{position:absolute;inset:16mm 18mm 14mm;display:flex;flex-direction:column}
@@ -20,7 +20,7 @@
 .cp table{width:100%;border-collapse:collapse;font:700 11pt Oswald,sans-serif;letter-spacing:.03em}.cp td{padding:1.6mm 0}.cp td.v{text-align:right;width:40mm;font-variant-numeric:tabular-nums}
 .cp tr.sp td{padding-top:5mm}.cp .pr td.v{font:700 11pt Oswald,sans-serif;width:auto}
 .cp .foot{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:end;font-family:"Source Serif 4",serif}.cp .foot small{display:block;font:500 7.5pt Inter;color:#5D6678}
-.cp .sig{border-top:.3mm solid #8A93A6;padding-top:1.5mm;font:500 8pt Inter;color:#5D6678;position:relative;min-height:16mm;display:flex;flex-direction:column;justify-content:flex-end}.cp .sig img{position:absolute;bottom:10mm;left:0;max-height:18mm;max-width:56mm}.cp .sig{padding-top:12mm}
+.cp .sig{font:500 8pt Inter;color:#5D6678}.cp .sig .mk{height:15mm;display:flex;align-items:flex-end}.cp .sig .mk img{max-height:15mm;max-width:56mm}.cp .sig .sl{border-top:.3mm solid #8A93A6;padding-top:1.5mm}.cp .sig small{display:block;font:500 7pt Inter;color:#8A93A6;margin-top:.5mm}
 .cp .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto}.cp .seal{width:27mm;height:27mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 17pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2mm #fff,0 0 0 .5mm #F2B705}
 .cp .brand{font:800 15pt Inter;color:#1E2A44;text-align:right;line-height:1.1}.cp .brand span{display:block;font:600 7.5pt Inter;color:#8A93A6;letter-spacing:.2em}
 .cp .side{position:absolute;left:5mm;bottom:22mm;transform:rotate(-90deg);transform-origin:left bottom;font:600 7pt Inter;color:#9AA1B2;letter-spacing:.08em}
@@ -35,14 +35,16 @@
 .cl .row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;font-size:9.5pt;color:#5D6678;text-align:left}
 .cl .seal{width:30mm;height:30mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 20pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2.2mm #fff,0 0 0 .6mm #F2B705}
 .cl .sg{border-top:1px solid #9AA1B2;padding-top:2mm;width:62mm;text-align:center;position:relative}.cl .sg img{position:absolute;bottom:11mm;left:50%;transform:translateX(-50%);max-height:20mm;max-width:58mm}
+.cl .can{margin-top:6mm;max-width:190mm;font-size:9.5pt;line-height:1.5;color:#3D4659;border:1px solid #EFE3B5;background:#FFFCF0;border-radius:3mm;padding:3mm 6mm}.cl .can b{color:#B98A00;letter-spacing:.06em;margin-right:2mm}.cl .can span{display:block;color:#7A8294;font-size:8.5pt}
 .rosette{width:31mm;height:31mm;display:block}.cl .rosette{width:34mm;height:34mm}
 .micro{position:absolute;left:12mm;right:12mm;font:600 4.2pt Inter;letter-spacing:.12em;color:#C9B26A;white-space:nowrap;overflow:hidden;text-align:center}.micro.mt{top:8.5mm}.micro.mb{bottom:8.5mm}
 .wm{position:absolute;left:50%;top:50%;width:120mm;height:120mm;transform:translate(-50%,-42%) rotate(-12deg);opacity:.045;pointer-events:none}
-.cp .sigs{display:flex;gap:10mm;align-items:flex-end}.cp .sigs .sig{flex:1}
+.cp .sigs{display:flex;gap:10mm;align-items:flex-start}.cp .sigs .sig{flex:1}
 .holo{position:absolute;right:5mm;top:150mm;width:16mm;height:40mm;border-radius:3mm;background:linear-gradient(160deg,#F7E9A6,#C8E6F5 30%,#E9C8F2 55%,#F2D785 80%,#D9F0E3);opacity:.55;box-shadow:inset 0 0 0 .4mm rgba(255,255,255,.8)}
 .err{max-width:520px;margin:12vh auto;background:#fff;border-radius:16px;padding:28px;text-align:center}
 @media print{body{background:#fff}.bar{display:none}.cp,.cl{box-shadow:none;margin:0}.wrapP{padding:0}}
 @media screen and (max-width:900px){.wrapP{transform-origin:top center}}
+.arn{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-style:normal!important;font-weight:600!important;direction:rtl;unicode-bidi:isolate}
 .tsig{display:block;font:400 22pt "Great Vibes","Brush Script MT",cursive;color:#1E2A44;line-height:1.1;margin-bottom:1mm}
 </style>
 <style id="pageSize">@page{size:A4 portrait;margin:0}</style>
@@ -50,7 +52,7 @@
 <body>
 <div class="bar" id="bar"></div>
 <div class="wrapP" id="root"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="/assets/vendor/qrcode.min.js?v=b1be286ba8"></script>
 <script>
 (async () => {
   const q = new URLSearchParams(location.search), id = q.get("id") || "";
@@ -66,6 +68,7 @@
   // no uploaded signature yet: a typed signature, never an empty signature line
   const sigImg = sig.img ? `<img src="${esc(sig.img)}" alt="">` : `<span class="tsig">${esc(sig.name || "dabei Deutsch")}</span>`;
   const isPl = c.type === "placement";
+  const nm = (s) => /[\u0600-\u06FF]/.test(s || "") ? `<span class="arn">${esc(s)}</span>` : esc(s);
   const rosette = (lv) => { const n = 64, pts = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = i % 2 ? 46 : 50; pts.push(`${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`); }
     return `<svg class="rosette" viewBox="0 0 100 100"><defs><radialGradient id="rg" cx="35%" cy="30%"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".55" stop-color="#F2B705"/><stop offset="1" stop-color="#B98A00"/></radialGradient><path id="cpth" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"/></defs>
       <polygon points="${pts.join(" ")}" fill="url(#rg)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="50" cy="50" r="27" fill="#fff" opacity=".93"/><circle cx="50" cy="50" r="27" fill="none" stroke="#C99400" stroke-width=".8"/>
@@ -80,23 +83,30 @@
       <div class="head"><img src="/assets/logo.svg" alt="dabei Deutsch"><div id="qr" class="qr"></div></div>
       <h1>${isPl ? `dabei Deutsch Einstufungstest<small>Placement test · Niveau ${esc(c.level)}</small>` : `Zertifikat Deutsch ${esc(c.level)}<small>Abschlussprüfung · Final exam</small>`}</h1>
       <div class="scale">${["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => l === c.level ? `<b>${l}</b>` : `<span>${l}</span>`).join("")}</div>
-      <div class="grid"><div>${esc(last || "—")}<small>Name · Surname</small></div><div>${esc(first)}<small>Vorname · First name</small></div>
-        <div>${c.birth_date ? de(c.birth_date) : "—"}<small>Geburtsdatum · Date of birth</small></div><div>${esc(c.birth_place || "—")}<small>Geburtsort · Place of birth</small></div>
+      <div class="grid"><div>${last ? nm(last) : "—"}<small>Name · Surname</small></div><div>${nm(first)}<small>Vorname · First name</small></div>
+        ${c.birth_date || c.birth_place ? `<div>${c.birth_date ? de(c.birth_date) : "—"}<small>Geburtsdatum · Date of birth</small></div><div>${c.birth_place ? nm(c.birth_place) : "—"}<small>Geburtsort · Place of birth</small></div>` : ""}
         <div>${de(d.exam_date || c.issued)}<small>Prüfungsdatum · Date of exam</small></div><div>${esc(d.place || "Online")} · dabei Deutsch<small>Prüfungsort · Place of exam</small></div></div>
       <div class="res"><h3>ERGEBNIS · RESULT <span>erreichte/maximale Punktzahl · attained/maximum score</span></h3>
         <table>${pts ? rows.map(([k, en]) => `<tr><td>${k === "Grammatik" ? "" : k.toUpperCase() + " · "}${en}</td><td class="v">${num(pts[k])} / 25</td></tr>`).join("") : `<tr><td>GESAMT · SCORE</td><td class="v">${c.score} %</td></tr>`}
         ${pts ? `<tr class="sp"><td>INSGESAMT · TOTAL</td><td class="v">${tot} / 100</td></tr>` : ""}
         <tr class="sp pr"><td>${isPl ? "EINSTUFUNG · LEVEL" : "PRÄDIKAT · GRADE"}</td><td class="v">${isPl ? `Niveau ${esc(c.level)}${d.start ? ` · Start ${esc(d.start)}` : ""}` : `${g[0]} · ${g[1]}`}</td></tr></table></div>
       <div class="foot"><div>Kairo / Online, ${de(c.issued)}<small>Ort, Datum · Place, Date</small></div><div style="text-align:right">${esc(c.id)}<small>Nummer · Number</small></div></div>
-      <div class="bottom"><div class="sigs" style="width:118mm"><div class="sig">${sigImg}${esc(sig.name || "Kursleitung")}${sig.title ? " · " + esc(sig.title) : ""}<small>Prüfungskommission · Examination committee</small></div><div class="sig"><span style="font-family:'Source Serif 4',serif;font-style:italic;color:#1E2A44">dabei Deutsch</span><small>Prüfer/in · Examiner</small></div></div>${rosette(c.level)}<div class="brand">dabei Deutsch<span>ICH BIN DABEI</span><small style="font:500 7pt Inter;color:#8A93A6;letter-spacing:0">${esc(location.host)}/verify</small></div></div>
+      <div class="bottom"><div class="sigs" style="width:118mm"><div class="sig"><div class="mk">${sigImg}</div><div class="sl">${esc(sig.name || "Kursleitung")}${sig.title ? " · " + esc(sig.title) : ""}<small>Prüfungskommission · Examination committee</small></div></div><div class="sig"><div class="mk"><span class="tsig" style="font-size:17pt">dabei Deutsch</span></div><div class="sl">dabei Deutsch · Online<small>Prüfer/in · Examiner</small></div></div></div>${rosette(c.level)}<div class="brand">dabei Deutsch<span>ICH BIN DABEI</span><small style="font:500 7pt Inter;color:#8A93A6;letter-spacing:0">${esc(location.host)}/verify</small></div></div>
     </div></div>`;
   };
+  const CAN = { A1: ["Versteht und verwendet vertraute Alltagsausdrücke und einfache Sätze, kann sich und andere vorstellen.", "Understands and uses familiar everyday expressions and basic phrases; can introduce themselves and others."],
+    A2: ["Verständigt sich in einfachen, routinemäßigen Situationen des Alltags und der Arbeit.", "Communicates in simple, routine everyday and work situations."],
+    B1: ["Kommt in vertrauten Situationen in Alltag und Beruf selbstständig zurecht und kann Erfahrungen, Pläne und Meinungen begründen.", "Handles familiar situations at work and in daily life independently; can describe experiences and give reasons for plans and opinions."],
+    B2: ["Spricht spontan und fließend mit Muttersprachlern und versteht komplexe Texte zu konkreten und abstrakten Themen.", "Interacts fluently and spontaneously with native speakers; understands complex texts on concrete and abstract topics."],
+    C1: ["Drückt sich fließend und präzise aus und nutzt die Sprache wirksam in Studium und Beruf.", "Expresses ideas fluently and precisely; uses the language effectively for study and work."],
+    C2: ["Versteht praktisch alles mühelos und drückt sich sehr differenziert aus.", "Understands virtually everything with ease and expresses themselves with fine nuance."] };
   const course = () => {
-    const g = grade(c.score);
+    const g = grade(c.score), can = CAN[String(c.level).slice(0, 2)];
     return `<div class="cl">${wm}<div class="corner c1"></div><div class="corner c2"></div><div class="frame"></div>${micro("mt")}${micro("mb")}<div class="in">
       <img class="logo" src="/assets/logo.svg" alt="dabei Deutsch"><div class="t">CERTIFICATE OF COMPLETION</div><div class="z">Zertifikat</div>
-      <div class="pre">Hiermit wird bestätigt, dass · This is to certify that</div><div class="nm">${esc(c.name)}</div>
+      <div class="pre">Hiermit wird bestätigt, dass · This is to certify that</div><div class="nm">${nm(c.name)}</div>
       <div class="txt">den Kurs <b>Deutsch ${esc(c.level)}</b> erfolgreich abgeschlossen und die Abschlussprüfung mit dem Prädikat <b>„${g[0]}“ (${c.score} %)</b> bestanden hat.<br><span style="color:#5D6678;font-size:11pt">has successfully completed <b>German ${esc(c.level)}</b> (CEFR) and passed the final exam with <b>${c.score}%</b>.</span></div>
+      ${can ? `<div class="can"><b>GER / CEFR ${esc(String(c.level).slice(0, 2))}</b> ${can[0]}<span>${can[1]}</span></div>` : ""}
       <div class="row"><div><div class="sg">${sigImg}${esc(sig.name || "dabei Deutsch · Kursleitung")}${sig.title ? "<br>" + esc(sig.title) : ""}</div><div style="margin-top:3mm">Ausgestellt / Issued: ${de(c.issued, true)}<br>ID: <b>${esc(c.id)}</b></div></div>${rosette(c.level)}<div style="text-align:right"><div id="qr" style="width:24mm;height:24mm;margin-left:auto"></div><div style="margin-top:2mm">Verify: ${esc(location.host)}/verify</div></div></div>
     </div></div>`;
   };
