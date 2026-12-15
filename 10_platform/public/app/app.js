@@ -120,7 +120,7 @@
   DL.labels.hire = DH.label; DL.labels.hireX = DH.labelX;
   const GL = { ar: ["اتعلّم", "الكورس", "أكتر"], en: ["Learn", "Course", "More"], de: ["Lernen", "Kurs", "Mehr"] }[lang];
   // tabs in three groups (a "-" entry starts a group): learning first, then the course with the trainer, then the rest
-  const tabs = onTrial && !active ? [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["-", GL[2]], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ["beruf", "briefcase", 1], ["interview", "video", 1], ["hire", "phone", 1]]
+  const tabs = onTrial && !active ? [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["-", GL[2]], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ["beruf", "briefcase", 1], ["interview", "video", 1]]
     : active ? [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"], ["-", GL[1]], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["-", GL[2]], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["placement", "school"], ["acct", "user-check"]]
     : [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ...[["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"]].map(([k, ic]) => [k, ic, 1])];
   if (active) tabs.splice(tabs.findIndex((t) => t[0] === "certs"), 0, ["shop", "shopping-cart"]);
@@ -128,8 +128,8 @@
   const SECK = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
   const secOff = (k) => canLearn && !ENT.all && SECK.includes(k) && Array.isArray(ENT.sec) && !ENT.sec.includes(k);
   tabs.forEach((t) => { if (secOff(t[0])) t[2] = 1; });
-  // Train to Hire is a separate course (its own package): a subscriber without it does not get a locked tab in the menu,
-  // the shop and the «after subscribing» group still show it
+  // Train to Hire is a separate course (its own package): a subscriber or a free-trial student without it gets no locked
+  // tab in the menu (the trial lists it nowhere); the shop and the «after subscribing» group of a new account show it
   if (active && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
