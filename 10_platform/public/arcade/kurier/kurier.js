@@ -1,0 +1,245 @@
+/* KIEZ-KURIER – an arcade game of der / die / das (recovery phase 3, staff preview).
+   You ride a cargo bike through six districts. Every parcel carries a noun; three doors come up the street, a blue one
+   for «der», a red one for «die», a green one for «das»: ride to the right door before you reach them. Deposit bottles
+   on the road are coins, traffic cones cost a heart. Twelve words per district, stars for clean deliveries, the next
+   district opens when this one is delivered. Bottles buy colours for the bike in the garage.
+   Everything is drawn here (canvas) and every sound is made here (Web Audio): no picture or sound files, no service.
+   Progress is kept on this device (localStorage). The words are general A1 vocabulary (words.json), the voice of each
+   word is our own recording (/voice/, tools/voice_build.py) through DSpeak. */
+(() => {
+  const lang = (window.I18N && I18N.lang) || "ar";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const T = {
+    ar: { title: "كيتس كورير", sub: "وصّل الطرد للباب الصح: der أزرق، die أحمر، das أخضر.", back: "الألعاب", play: "العب", locked: "مقفولة: وصّل الحي اللي قبلها", learn: "كلمات الحي", listen: "اسمع", start: "يلا نبدأ", how: "إزاي تلعب", howX: ["اسحب أو دوس يمين وشمال، أو دوس der / die / das تحت.", "وصّل الطرد للباب اللي لونه صح قبل ما توصله.", "لمّ إزايز البانت (Pfand) وابعد عن الأقماع."], score: "النقط", hearts: "القلوب", combo: "كومبو", pause: "إيقاف", resume: "كمّل", quit: "خروج للخريطة", sound: "الصوت", music: "الموسيقى", trans: "الترجمة", right: "صح!", wrong: "الصح:", done: "الحي اتوصّل!", fail: "الطرود باظت", failX: "القلوب خلصت. جرّب تاني – الكلمات هتفضل معاك.", retry: "جرّب تاني", map: "الخريطة", next: "الحي اللي بعده", acc: "الدقة", best: "أحسن كومبو", bottles: "إزايز", review: "راجع الكلمات دي", allOk: "ولا غلطة! برافو.", garage: "الجراج", garageX: "اشتري لون جديد للعجلة بالإزايز.", buy: "اشتري", use: "استخدم", inUse: "مستخدمة", total: "إزايزك", staffOnly: "اللعبة دي لسه نسخة تجريبية للفريق.", staffOnlyX: "هتتفتح للطلاب بعد موافقة الإدارة.", newBest: "رقم قياسي جديد!", left: "باقي", words: "كلمة", stars: "نجوم", ready: "استعد…" },
+    en: { title: "Kiez Courier", sub: "Deliver each parcel to the right door: der blue, die red, das green.", back: "Games", play: "Play", locked: "Locked: deliver the district before", learn: "Words of the district", listen: "Listen", start: "Let's go", how: "How to play", howX: ["Swipe or tap left and right, or tap der / die / das below.", "Ride to the door with the right colour before you reach it.", "Collect deposit bottles (Pfand) and avoid the cones."], score: "Score", hearts: "Hearts", combo: "Combo", pause: "Pause", resume: "Resume", quit: "Back to the map", sound: "Sound", music: "Music", trans: "Translation", right: "Right!", wrong: "Correct:", done: "District delivered!", fail: "Parcels damaged", failX: "No hearts left. Try again – the words stay with you.", retry: "Try again", map: "Map", next: "Next district", acc: "Accuracy", best: "Best combo", bottles: "Bottles", review: "Review these words", allOk: "Not a single mistake. Well done!", garage: "Garage", garageX: "Buy a new colour for your bike with bottles.", buy: "Buy", use: "Use", inUse: "In use", total: "Your bottles", staffOnly: "This game is still a staff preview.", staffOnlyX: "It opens for students once the admin approves it.", newBest: "New best score!", left: "left", words: "words", stars: "stars", ready: "Get ready…" },
+    de: { title: "Kiez-Kurier", sub: "Bring jedes Paket zur richtigen Tür: der blau, die rot, das grün.", back: "Spiele", play: "Spielen", locked: "Gesperrt: liefere erst den Kiez davor", learn: "Wörter im Kiez", listen: "Anhören", start: "Los geht's", how: "So geht's", howX: ["Wische oder tippe links und rechts, oder tippe unten auf der / die / das.", "Fahr zur Tür mit der richtigen Farbe, bevor du sie erreichst.", "Sammle Pfandflaschen und weiche den Hütchen aus."], score: "Punkte", hearts: "Herzen", combo: "Combo", pause: "Pause", resume: "Weiter", quit: "Zur Karte", sound: "Ton", music: "Musik", trans: "Übersetzung", right: "Richtig!", wrong: "Richtig wäre:", done: "Kiez beliefert!", fail: "Pakete kaputt", failX: "Keine Herzen mehr. Nochmal – die Wörter bleiben dir.", retry: "Nochmal", map: "Karte", next: "Nächster Kiez", acc: "Treffer", best: "Beste Combo", bottles: "Flaschen", review: "Diese Wörter wiederholen", allOk: "Kein einziger Fehler. Super!", garage: "Garage", garageX: "Kauf eine neue Farbe für dein Rad – mit Pfandflaschen.", buy: "Kaufen", use: "Nehmen", inUse: "Aktiv", total: "Deine Flaschen", staffOnly: "Dieses Spiel ist noch eine Team-Vorschau.", staffOnlyX: "Es öffnet für Lernende, sobald die Verwaltung zustimmt.", newBest: "Neuer Rekord!", left: "übrig", words: "Wörter", stars: "Sterne", ready: "Achtung…" },
+  }[lang] || {};
+  const tr = (d) => (lang === "ar" ? d[2] : d[3]);   // meaning of a word row [art, noun, ar, en]
+  const L3 = (o) => (o && (o[lang] || o.en)) || "";
+  const ART = ["der", "die", "das"], COL = { der: "#1D4ED8", die: "#C62828", das: "#15803D" }, COLD = { der: "#1E3A8A", die: "#7F1D1D", das: "#14532D" };   // white text on them ≥ 4.5:1 (WCAG AA)
+  const BIKES = [{ id: "gelb", c: "#F5B700", p: 0 }, { id: "mint", c: "#34D399", p: 15 }, { id: "lila", c: "#A78BFA", p: 30 }, { id: "koralle", c: "#FB7185", p: 45 }, { id: "nacht", c: "#1E293B", p: 70 }];
+
+  // ---------------------------------------------------------------- saved progress (this device)
+  const SK = "dd_kurier_v1";
+  const load = () => { try { return { stars: {}, best: {}, bottles: 0, bikes: ["gelb"], bike: "gelb", sound: true, music: true, trans: true, ...JSON.parse(localStorage.getItem(SK) || "{}") }; } catch { return { stars: {}, best: {}, bottles: 0, bikes: ["gelb"], bike: "gelb", sound: true, music: true, trans: true }; } };
+  let P = load(); const save = () => { try { localStorage.setItem(SK, JSON.stringify(P)); } catch {} };
+
+  // ---------------------------------------------------------------- sound: everything synthesised
+  const AU = (() => {
+    let ac = null, master = null, mus = null, seq = null, step = 0, tempo = 112;
+    const ctx = () => { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); master = ac.createGain(); master.gain.value = 0.55; master.connect(ac.destination); mus = ac.createGain(); mus.gain.value = 0.22; mus.connect(master); } if (ac.state === "suspended") ac.resume().catch(() => {}); return ac; };
+    const tone = (f, t0, d, type = "sine", v = 0.3, dest, glide) => { const a = ctx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t0 + d);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(g); g.connect(dest || master); o.start(t0); o.stop(t0 + d + 0.02); };
+    const noise = (t0, d, v = 0.2, hp = 6000, dest) => { const a = ctx(); if (!a) return; const b = a.createBuffer(1, Math.ceil(a.sampleRate * d), a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+      const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = "highpass"; f.frequency.value = hp; s.buffer = b; g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d); s.connect(f); f.connect(g); g.connect(dest || master); s.start(t0); };
+    const on = () => P.sound, now = () => (ctx() ? ac.currentTime : 0);
+    // a short original loop: bass on the beat, a chord stab off the beat, hi-hats; brighter when the combo is high
+    const BASS = [45, 45, 52, 45, 48, 48, 43, 47], CH = [[57, 60, 64], [57, 60, 64], [52, 55, 59], [55, 59, 62]];
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    let heat = 0;
+    const tick = () => { if (!ac || !P.music || !P.sound) return; const t = ac.currentTime + 0.05, beat = 60 / tempo / 2, bar = Math.floor(step / 8) % 4;
+      if (step % 2 === 0) tone(mtof(BASS[(step / 2) % 8] - 12), t, beat * 1.6, "triangle", 0.5, mus);
+      if (step % 4 === 2) CH[bar].forEach((m) => tone(mtof(m), t, beat * 0.9, "square", 0.06, mus));
+      noise(t, 0.04, step % 2 ? 0.05 : 0.09, 7000, mus); if (step % 8 === 4) noise(t, 0.12, 0.18, 1500, mus);
+      if (heat > 2 && step % 2 === 1) tone(mtof(CH[bar][step % 3] + 12), t, beat * 0.5, "sawtooth", 0.035, mus);
+      step++; };
+    return {
+      unlock: () => ctx(),
+      music(play) { if (seq) { clearInterval(seq); seq = null; } if (play && P.music && P.sound && ctx()) { step = 0; seq = setInterval(tick, (60 / tempo / 2) * 1000); } },
+      heat(h) { heat = h; },
+      sfx(k) { if (!on() || !ctx()) return; const t = now();
+        if (k === "move") noise(t, 0.07, 0.12, 2500);
+        if (k === "ok") { tone(784, t, 0.12, "triangle", 0.3); tone(1175, t + 0.07, 0.22, "triangle", 0.3); }
+        if (k === "combo") [880, 1109, 1319].forEach((f, i) => tone(f, t + i * 0.05, 0.18, "square", 0.08));
+        if (k === "bad") { tone(150, t, 0.35, "sawtooth", 0.25, null, 60); noise(t, 0.25, 0.25, 300); }
+        if (k === "cone") { noise(t, 0.18, 0.3, 800); tone(220, t, 0.2, "square", 0.12, null, 110); }
+        if (k === "bottle") { tone(1568, t, 0.08, "sine", 0.2); tone(2093, t + 0.05, 0.12, "sine", 0.18); }
+        if (k === "win") [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.1, 0.35, "triangle", 0.25));
+        if (k === "lose") [392, 330, 262, 196].forEach((f, i) => tone(f, t + i * 0.16, 0.3, "triangle", 0.22));
+        if (k === "count") tone(660, t, 0.1, "square", 0.1);
+        if (k === "go") tone(990, t, 0.25, "square", 0.12); },
+    };
+  })();
+  const say = (art, noun) => { if (P.sound && window.DSpeak) DSpeak.speak([["N", `${art} ${noun}`]], 1); };
+
+  // ---------------------------------------------------------------- screens
+  const M = $("#kmain"); let D = null;   // words.json
+  const show = (html) => { M.innerHTML = html; M.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const starRow = (n, max = 3) => `<span class="kstars" aria-label="${n} / ${max} ${T.stars}">${[0, 1, 2].map((i) => `<i class="${i < n ? "on" : ""}">★</i>`).join("")}</span>`;
+  const unlocked = (i) => i === 0 || (P.stars[D.d[i - 1].id] || 0) > 0;
+
+  function map() {
+    stop(); AU.music(false);
+    const nodes = D.d.map((d, i) => { const open = unlocked(i), st = P.stars[d.id] || 0;
+      return `<li class="knode${open ? "" : " lk"}${st ? " done" : ""}" style="--a:${d.sky[0]};--b:${d.sky[1]}"><span class="kn">${i + 1}</span><div class="kt"><b dir="ltr">${esc(d.de)}</b><small>${esc(lang === "ar" ? d.ar : d.en)} · ${esc(L3(d.theme))}</small>${st ? starRow(st) : ""}${P.best[d.id] ? `<small dir="ltr">${T.score}: ${P.best[d.id]}</small>` : ""}</div>${open ? `<button type="button" class="kbtn" data-go="${i}">${T.play}</button>` : `<span class="klock" title="${esc(T.locked)}" aria-label="${esc(T.locked)}">🔒</span>`}</li>`; }).join("");
+    show(`<section class="khero"><h1>${T.title}</h1><p>${T.sub}</p><div class="kleg">${ART.map((a) => `<span style="background:${COL[a]}" dir="ltr">${a}</span>`).join("")}</div></section>
+<ol class="kmap">${nodes}</ol>
+<section class="kcard"><h2>🍾 ${T.garage}</h2><p class="kmut">${T.garageX} · ${T.total}: <b id="kbt">${P.bottles}</b></p><div class="kgar">${BIKES.map((b) => { const own = P.bikes.includes(b.id);
+      return `<div class="kbike${P.bike === b.id ? " on" : ""}"><canvas width="120" height="80" data-bike="${b.c}" aria-hidden="true"></canvas>${own ? (P.bike === b.id ? `<span class="kmut">✓ ${T.inUse}</span>` : `<button type="button" class="kbtn sm ghost" data-use="${b.id}">${T.use}</button>`) : `<button type="button" class="kbtn sm" data-buy="${b.id}"${P.bottles < b.p ? " disabled" : ""}>${T.buy} · ${b.p} 🍾</button>`}</div>`; }).join("")}</div></section>
+<section class="kcard"><h2>${T.how}</h2><ol>${T.howX.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>`);
+    M.querySelectorAll("canvas[data-bike]").forEach((c) => { const x = c.getContext("2d"); x.scale(1, 1); drawBike(x, 60, 50, 0.9, c.dataset.bike, 0); });
+    M.onclick = (e) => { const g = e.target.closest("[data-go]"); if (g) return intro(+g.dataset.go);
+      const b = e.target.closest("[data-buy]"); if (b) { const k = BIKES.find((x) => x.id === b.dataset.buy); if (P.bottles >= k.p) { P.bottles -= k.p; P.bikes.push(k.id); P.bike = k.id; save(); AU.sfx("bottle"); map(); } return; }
+      const u = e.target.closest("[data-use]"); if (u) { P.bike = u.dataset.use; save(); map(); } };
+  }
+
+  function intro(i) {
+    const d = D.d[i]; AU.unlock();
+    show(`<section class="kcard kintro" style="--a:${d.sky[0]};--b:${d.sky[1]}"><p class="kmut">${i + 1} / ${D.d.length} · ${esc(L3(d.theme))}</p><h1 dir="ltr">${esc(d.de)}</h1><h2>${T.learn} (${d.w.length})</h2>
+<ul class="kwords">${d.w.map((w, k) => `<li><button type="button" class="kw" data-say="${k}" title="${esc(T.listen)}"><span class="ka" style="background:${COL[w[0]]}" dir="ltr">${w[0]}</span><b dir="ltr">${esc(w[1])}</b><small>${esc(tr(w))}</small><span aria-hidden="true">🔊</span></button></li>`).join("")}</ul>
+<div class="kact"><button type="button" class="kbtn big" id="kstart">${T.start} →</button><button type="button" class="kbtn ghost" id="kmap">← ${T.map}</button></div></section>`);
+    M.onclick = (e) => { const s = e.target.closest("[data-say]"); if (s) { const w = d.w[+s.dataset.say]; say(w[0], w[1]); return; } if (e.target.closest("#kstart")) return run(i); if (e.target.closest("#kmap")) return map(); };
+  }
+
+  // ---------------------------------------------------------------- the ride
+  let G = null;
+  const stop = () => { if (G) { G.alive = false; cancelAnimationFrame(G.raf); window.removeEventListener("keydown", G.key); window.removeEventListener("resize", G.fit); G = null; } };
+  function run(i) {
+    stop(); const d = D.d[i];
+    show(`<div class="kgame" id="kg" style="--a:${d.sky[0]};--b:${d.sky[1]}">
+<div class="khud"><button type="button" class="kib" id="kpause" aria-label="${T.pause}">❚❚</button><div class="kh" aria-label="${T.hearts}" id="khearts"></div><div class="kh"><small>${T.score}</small><b id="kscore" dir="ltr">0</b></div><div class="kh"><small>🍾</small><b id="kbot" dir="ltr">0</b></div><div class="kh"><small id="kleft"></small></div></div>
+<div class="kparcel" aria-live="polite"><span class="kpw" dir="ltr" id="kword"></span><small id="ktr"></small></div>
+<canvas id="kc" aria-label="${esc(T.title)}"></canvas>
+<div class="kmsg" id="kmsg" aria-live="assertive"></div>
+<div class="kpad" role="group">${ART.map((a, k) => `<button type="button" class="klane" data-lane="${k}" style="--c:${COL[a]}" dir="ltr">${a}</button>`).join("")}</div>
+<div class="kover" id="kover" hidden></div></div>`);
+    const cv = $("#kc"), x = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const words = d.w.map((w) => w).sort(() => Math.random() - 0.5);
+    G = { alive: true, i, d, words, k: 0, lane: 1, px: 1, score: 0, combo: 0, best: 0, hearts: 3, bottles: 0, ok: 0, bad: [], objs: [], t: 0, last: 0, speed: 0.27 + i * 0.025, shake: 0, flash: null, paused: false, wait: 0, gateOut: false, W: 0, H: 0, seed: 1, cones: i >= 2, ready: 2.4 };
+    const fit = () => { const r = cv.getBoundingClientRect(); G.W = r.width; G.H = r.height; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    G.fit = fit; fit(); window.addEventListener("resize", fit);
+    const hud = () => { $("#khearts").innerHTML = [0, 1, 2].map((h) => `<i class="${h < G.hearts ? "on" : ""}">♥</i>`).join(""); $("#kscore").textContent = G.score; $("#kbot").textContent = G.bottles; $("#kleft").textContent = `${Math.max(0, G.words.length - G.k)} ${T.left}`;
+      const w = G.words[G.k]; $("#kword").textContent = w ? w[1] : ""; $("#ktr").textContent = w && P.trans ? tr(w) : ""; };
+    const move = (to) => { if (G.paused || G.over) return; to = Math.max(0, Math.min(2, to)); if (to !== G.lane) { G.lane = to; AU.sfx("move"); } };
+    G.key = (e) => { if (!G || G.over) return; const k = e.key; if (k === "ArrowLeft" || k === "a") move(G.lane - 1); else if (k === "ArrowRight" || k === "d") move(G.lane + 1); else if (k === "1" || k === "2" || k === "3") move(+k - 1); else if (k === "Escape" || k === "p") pause(true); else return; e.preventDefault(); };
+    window.addEventListener("keydown", G.key);
+    // the lanes run left to right on the screen (der, die, das) in every language
+    let sx = null; cv.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+    cv.addEventListener("pointerup", (e) => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 28) move(G.lane + (dx > 0 ? 1 : -1)); else { const r = cv.getBoundingClientRect(); move(G.lane + (e.clientX - r.left < r.width / 2 ? -1 : 1)); } });
+    $("#kg").querySelector(".kpad").onclick = (e) => { const b = e.target.closest("[data-lane]"); if (b) move(+b.dataset.lane); };
+    $("#kpause").onclick = () => pause(true);
+    const pause = (on) => { if (!G || G.over) return; G.paused = on; const o = $("#kover"); o.hidden = !on; AU.music(!on);
+      if (on) { o.innerHTML = `<div class="kbox"><h2>${T.pause}</h2><label><input type="checkbox" id="ksnd"${P.sound ? " checked" : ""}> ${T.sound}</label><label><input type="checkbox" id="kmus"${P.music ? " checked" : ""}> ${T.music}</label><label><input type="checkbox" id="ktrn"${P.trans ? " checked" : ""}> ${T.trans}</label><div class="kact"><button type="button" class="kbtn big" id="kres">${T.resume}</button><button type="button" class="kbtn ghost" id="kquit">${T.quit}</button></div></div>`;
+        o.onchange = () => { P.sound = $("#ksnd").checked; P.music = $("#kmus").checked; P.trans = $("#ktrn").checked; save(); hud(); };
+        $("#kres").onclick = () => { G.last = 0; pause(false); }; $("#kquit").onclick = map; $("#kres").focus(); } };
+    G.pause = pause; G.move = move;
+    // objects travel from the horizon (z 0) to the rider (z 0.86); a gate is a row of three doors
+    const spawnGate = () => G.objs.push({ t: "gate", z: 0, w: G.words[G.k] });
+    const spawnExtra = () => { const lane = Math.floor(Math.random() * 3); if (G.cones && Math.random() < 0.55) G.objs.push({ t: "cone", z: 0, lane }); else G.objs.push({ t: "bottle", z: 0, lane }); };
+    const msg = (h, cls) => { const m = $("#kmsg"); m.className = "kmsg show " + (cls || ""); m.innerHTML = h; clearTimeout(G.mt); G.mt = setTimeout(() => (m.className = "kmsg"), 1300); };
+    const RZ = 0.86;
+    const judge = (o) => { const w = o.w, good = ART.indexOf(w[0]) === G.lane;
+      if (good) { G.ok++; G.combo++; G.best = Math.max(G.best, G.combo); const mult = Math.min(4, 1 + Math.floor(G.combo / 3)); G.score += 100 * mult; AU.sfx(G.combo % 3 === 0 ? "combo" : "ok"); AU.heat(mult);
+        msg(`<b>${T.right}</b> <span dir="ltr"><span style="color:${COL[w[0]]}">${w[0]}</span> ${esc(w[1])}</span>${mult > 1 ? ` <em dir="ltr">×${mult}</em>` : ""}`, "ok"); G.flash = { c: COL[w[0]], a: 0.35 }; burst(ART.indexOf(w[0]), COL[w[0]]); }
+      else { G.combo = 0; AU.heat(0); G.hearts--; G.bad.push(w); AU.sfx("bad"); G.shake = RM.matches ? 0 : 14; G.flash = { c: "#000", a: 0.35 };
+        msg(`${T.wrong} <span dir="ltr"><b style="color:${COL[w[0]]}">${w[0]}</b> ${esc(w[1])}</span>`, "bad"); }
+      say(w[0], w[1]); G.k++; G.wait = good ? 0.55 : 1.4; hud();
+      if (G.hearts <= 0) return end(false); if (G.k >= G.words.length) return end(true); };
+    const parts = []; const burst = (lane, c) => { if (RM.matches) return; const p = lanePos(lane, RZ); for (let n = 0; n < 18; n++) parts.push({ x: p.x, y: p.y - 30, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260 - 60, l: 0.8, c }); };
+    // perspective: the road narrows toward the horizon
+    const HZ = () => G.H * 0.26, lanePos = (lane, z) => { const e = Math.pow(z, 1.7), y = HZ() + (G.H - HZ()) * (0.04 + e * 0.96), half = (G.W * 0.08) + (G.W * 0.46) * e; return { x: G.W / 2 + (lane - 1) * half * 0.66, y, s: 0.18 + 0.82 * e, half }; };
+    const end = (won) => { if (G.over) return; G.over = true; AU.music(false); setTimeout(() => results(won), won ? 900 : 1200); AU.sfx(won ? "win" : "lose"); };
+    hud(); AU.music(true);
+    const frame = (ts) => { if (!G || !G.alive) return; G.raf = requestAnimationFrame(frame); const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts; if (G.paused) return draw(0);
+      G.t += dt; G.px += (G.lane - G.px) * Math.min(1, dt * 14);
+      if (G.ready > 0) { const b = Math.ceil(G.ready); G.ready -= dt; if (Math.ceil(G.ready) !== b && G.ready > 0) AU.sfx("count"); if (G.ready <= 0) { AU.sfx("go"); spawnGate(); } }
+      else if (!G.over) {
+        const v = G.speed * (1 + G.k * 0.035);
+        G.objs.forEach((o) => (o.z += v * dt));
+        if (G.wait > 0) { G.wait -= dt; if (G.wait <= 0 && G.k < G.words.length) { spawnGate(); G.extra = 0; } }
+        const gate = G.objs.find((o) => o.t === "gate" && !o.done); if (gate && G.extra === 0 && gate.z > 0.42) { G.extra = 1; if (G.k > 0 || G.i > 0) spawnExtra(); }
+        for (const o of G.objs) if (!G.over && !o.done && o.z >= RZ) { o.done = true;
+          if (o.t === "gate") judge(o);
+          else if (o.lane === G.lane) { if (o.t === "bottle") { G.bottles++; G.score += 25; AU.sfx("bottle"); burst(o.lane, "#A7F3D0"); } else { G.hearts--; G.combo = 0; AU.sfx("cone"); G.shake = RM.matches ? 0 : 10; G.flash = { c: "#F97316", a: 0.3 }; msg("⚠️", "bad"); if (G.hearts <= 0) end(false); } hud(); } }
+        G.objs = G.objs.filter((o) => o.z < 1.15);
+      }
+      for (const p of parts) { p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; } for (let n = parts.length - 1; n >= 0; n--) if (parts[n].l <= 0) parts.splice(n, 1);
+      if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 40); if (G.flash) { G.flash.a -= dt * 0.9; if (G.flash.a <= 0) G.flash = null; }
+      draw(dt); };
+    const draw = () => { const W = G.W, H = G.H, h0 = HZ(); x.save(); x.clearRect(0, 0, W, H); if (G.shake) x.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
+      // sky, sun, skyline (two layers of Altbau facades with lit windows), road with lane lines moving toward the rider
+      const sky = x.createLinearGradient(0, 0, 0, h0); sky.addColorStop(0, d.sky[1]); sky.addColorStop(1, d.sky[0]); x.fillStyle = sky; x.fillRect(0, 0, W, h0 + 2);
+      x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.arc(W * 0.78, h0 * 0.42, h0 * 0.18, 0, 7); x.fill();
+      skyline(x, W, h0, 0.35, "rgba(30,27,75,.35)", 11, G.t * 4); skyline(x, W, h0, 0.62, "rgba(30,27,75,.75)", 7, G.t * 9, true);
+      const g = x.createLinearGradient(0, h0, 0, H); g.addColorStop(0, "#3B3F58"); g.addColorStop(1, "#23263A"); x.fillStyle = g; x.fillRect(0, h0, W, H - h0);
+      const L0 = lanePos(-0.5, 0), R0 = lanePos(2.5, 0), L1 = lanePos(-0.5, 1.12), R1 = lanePos(2.5, 1.12);
+      x.fillStyle = "#4B5068"; x.beginPath(); x.moveTo(L0.x, L0.y); x.lineTo(R0.x, R0.y); x.lineTo(R1.x, R1.y); x.lineTo(L1.x, L1.y); x.fill();
+      x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 2; for (const ln of [0.5, 1.5]) for (let s = 0; s < 14; s++) { const z0 = ((s / 14) + (G.t * G.speed * 0.9)) % 1, z1 = z0 + 0.03; const a = lanePos(ln, z0), b = lanePos(ln, Math.min(1.1, z1)); x.lineWidth = 1 + a.s * 4; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+      // objects, far first
+      [...G.objs].sort((a, b) => a.z - b.z).forEach((o) => { if (o.done && o.t === "gate") return;
+        if (o.t === "gate") for (let l = 0; l < 3; l++) door(x, lanePos(l, o.z), ART[l]);
+        else if (o.t === "cone") cone(x, lanePos(o.lane, o.z)); else bottle(x, lanePos(o.lane, o.z), G.t); });
+      const rp = lanePos(G.px, RZ); drawBike(x, rp.x, rp.y, Math.max(0.55, Math.min(1.05, G.W / 520)) * 1.15, (BIKES.find((b) => b.id === P.bike) || BIKES[0]).c, G.t, G.words[G.k]);
+      for (const p of parts) { x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.c; x.fillRect(p.x, p.y, 5, 5); } x.globalAlpha = 1;
+      if (G.flash) { x.fillStyle = G.flash.c; x.globalAlpha = Math.max(0, G.flash.a) * 0.5; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+      if (G.ready > 0) { x.fillStyle = "rgba(11,18,34,.45)"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.font = `800 ${Math.round(Math.min(W, H) * 0.22)}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(Math.ceil(G.ready - 0.4) || "Los!"), W / 2, H * 0.45); x.font = `600 18px Inter,system-ui`; x.fillText(T.ready, W / 2, H * 0.45 + Math.min(W, H) * 0.16); }
+      x.restore(); };
+    requestAnimationFrame(frame);
+    window.__kurier = { state: () => G && { screen: G.over ? "end" : G.paused ? "pause" : G.ready > 0 ? "ready" : "ride", k: G.k, n: G.words.length, word: G.words[G.k] && G.words[G.k].slice(0, 2), lane: G.lane, gate: (G.objs.find((o) => o.t === "gate" && !o.done) || {}).z ?? null, hearts: G.hearts, score: G.score, combo: G.combo, bottles: G.bottles, extras: G.objs.filter((o) => o.t !== "gate" && !o.done).map((o) => ({ t: o.t, lane: o.lane, z: o.z })) }, move: (l) => G && G.move(l) };
+  }
+
+  // ---------------------------------------------------------------- drawing (all original, vector, no files)
+  function skyline(x, W, h0, top, col, n, off, lit) {
+    const bw = W / n; x.fillStyle = col;
+    for (let i = -1; i <= n + 1; i++) { const sx = ((i * bw - off) % (W + bw) + W + bw) % (W + bw) - bw, hh = h0 * (top * 0.6 + 0.4 * top * Math.abs(Math.sin(i * 12.9898) )), y = h0 - hh;
+      x.fillRect(sx, y, bw - 3, hh); x.beginPath(); x.moveTo(sx - 2, y); x.lineTo(sx + bw / 2 - 1, y - bw * 0.35); x.lineTo(sx + bw - 1, y); x.fill();   // gable roof
+      if (lit) { x.save(); x.fillStyle = "rgba(253,230,138,.85)"; for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) if ((i * 7 + r * 3 + c) % 4) x.fillRect(sx + 5 + c * (bw / 2 - 2), y + 8 + r * (hh / 4.5), bw / 4 - 2, hh / 9); x.restore(); x.fillStyle = col; } }
+  }
+  function door(x, p, art) {
+    const w = 120 * p.s * (window.innerWidth < 500 ? 0.62 : 0.9), h = w * 1.25, X = p.x - w / 2, Y = p.y - h;
+    x.fillStyle = "#F3E8D2"; x.fillRect(X, Y, w, h); x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(X, Y, w, h * 0.12);   // facade + cornice
+    x.fillStyle = COLD[art]; x.fillRect(X + w * 0.2, Y + h * 0.28, w * 0.6, h * 0.72);
+    x.fillStyle = COL[art]; x.beginPath(); x.moveTo(X + w * 0.24, Y + h); x.lineTo(X + w * 0.24, Y + h * 0.42); x.arc(X + w / 2, Y + h * 0.42, w * 0.26, Math.PI, 0); x.lineTo(X + w * 0.76, Y + h); x.fill();
+    x.fillStyle = "#FDE68A"; x.beginPath(); x.arc(X + w * 0.68, Y + h * 0.7, Math.max(1.2, w * 0.03), 0, 7); x.fill();
+    x.fillStyle = "#fff"; x.font = `800 ${Math.max(9, Math.round(w * 0.22))}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(art, X + w / 2, Y + h * 0.15);
+  }
+  function cone(x, p) { const s = 46 * p.s; x.fillStyle = "#F97316"; x.beginPath(); x.moveTo(p.x, p.y - s); x.lineTo(p.x + s * 0.36, p.y); x.lineTo(p.x - s * 0.36, p.y); x.fill(); x.fillStyle = "#fff"; x.fillRect(p.x - s * 0.2, p.y - s * 0.55, s * 0.4, s * 0.12); x.fillStyle = "#1F2937"; x.fillRect(p.x - s * 0.45, p.y - s * 0.06, s * 0.9, s * 0.1); }
+  function bottle(x, p, t) { const s = 40 * p.s, b = Math.sin(t * 6) * 3 * p.s; x.save(); x.translate(p.x, p.y - s * 0.6 + b); x.fillStyle = "rgba(167,243,208,.9)"; x.fillRect(-s * 0.16, -s * 0.3, s * 0.32, s * 0.6); x.fillRect(-s * 0.07, -s * 0.5, s * 0.14, s * 0.22); x.fillStyle = "#065F46"; x.fillRect(-s * 0.08, -s * 0.56, s * 0.16, s * 0.07); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(-s * 0.1, -s * 0.2, s * 0.05, s * 0.35); x.restore(); }
+  // the courier: cargo bike with a parcel box (the current word on its side), rider with helmet, pedalling
+  function drawBike(x, cx, cy, sc, col, t, w) {
+    x.save(); x.translate(cx, cy); x.scale(sc, sc); const pd = Math.sin(t * 9);
+    x.fillStyle = "rgba(0,0,0,.28)"; x.beginPath(); x.ellipse(0, 0, 58, 9, 0, 0, 7); x.fill();
+    const wheel = (wx) => { x.strokeStyle = "#111827"; x.lineWidth = 6; x.beginPath(); x.arc(wx, -18, 16, 0, 7); x.stroke(); x.strokeStyle = "#9CA3AF"; x.lineWidth = 1.5; for (let k = 0; k < 3; k++) { const a = t * 10 + k * 2.1; x.beginPath(); x.moveTo(wx, -18); x.lineTo(wx + Math.cos(a) * 14, -18 + Math.sin(a) * 14); x.stroke(); } };
+    wheel(-38); wheel(36);
+    x.fillStyle = col; x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 2;
+    x.beginPath(); x.roundRect ? x.roundRect(-58, -70, 56, 44, 6) : x.rect(-58, -70, 56, 44); x.fill(); x.stroke();   // cargo box
+    x.fillStyle = "#C08A4B"; x.fillRect(-52, -88, 44, 22); x.fillStyle = "#8A5A2B"; x.fillRect(-32, -88, 4, 22);   // parcel
+    if (w) { x.fillStyle = "#fff"; x.beginPath(); x.arc(-30, -48, 11, 0, 7); x.fill(); x.font = "800 15px Inter,system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#111827"; x.fillText("?", -30, -47); }   // the sticker never gives the article away
+    x.strokeStyle = "#374151"; x.lineWidth = 5; x.beginPath(); x.moveTo(-2, -36); x.lineTo(36, -18); x.moveTo(8, -36); x.lineTo(14, -60); x.moveTo(30, -64); x.lineTo(36, -18); x.stroke();   // frame
+    x.strokeStyle = "#111827"; x.lineWidth = 4; x.beginPath(); x.moveTo(24, -66); x.lineTo(38, -66); x.stroke();   // handlebar
+    x.strokeStyle = "#1E3A8A"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(12, -62); x.lineTo(6 + pd * 6, -36); x.lineTo(10 + pd * 8, -22); x.moveTo(12, -62); x.lineTo(14 - pd * 6, -38); x.lineTo(12 - pd * 8, -24); x.stroke();   // legs
+    x.fillStyle = "#F59E0B"; x.beginPath(); x.roundRect ? x.roundRect(4, -98, 22, 38, 8) : x.rect(4, -98, 22, 38); x.fill();   // jacket
+    x.strokeStyle = "#F59E0B"; x.lineWidth = 6; x.beginPath(); x.moveTo(20, -88); x.lineTo(32, -68); x.stroke();   // arm
+    x.fillStyle = "#E0AC7E"; x.beginPath(); x.arc(16, -108, 10, 0, 7); x.fill();
+    x.fillStyle = col; x.beginPath(); x.arc(16, -111, 11, Math.PI, 0); x.fill(); x.fillRect(5, -112, 22, 3);   // helmet
+    x.restore();
+  }
+
+  // ---------------------------------------------------------------- results
+  function results(won) {
+    const g = G; if (!g) return; const d = g.d, n = g.words.length, acc = Math.round((100 * g.ok) / Math.max(1, g.ok + g.bad.length)), stars = !won ? 0 : g.bad.length === 0 ? 3 : g.bad.length <= 2 ? 2 : 1;
+    const nb = won && g.score > (P.best[d.id] || 0), idx = g.i; stop();
+    if (won) { P.stars[d.id] = Math.max(P.stars[d.id] || 0, stars); P.best[d.id] = Math.max(P.best[d.id] || 0, g.score); }
+    P.bottles += g.bottles; save();
+    const nextOpen = won && idx + 1 < D.d.length;
+    show(`<section class="kcard kres ${won ? "win" : "lose"}" style="--a:${d.sky[0]};--b:${d.sky[1]}"><h1>${won ? T.done : T.fail}</h1>${won ? starRow(stars) : `<p>${T.failX}</p>`}${nb ? `<p class="kbest">🏆 ${T.newBest}</p>` : ""}
+<div class="kstats"><div><small>${T.score}</small><b dir="ltr">${g.score}</b></div><div><small>${T.acc}</small><b dir="ltr">${acc}%</b></div><div><small>${T.best}</small><b dir="ltr">×${g.best}</b></div><div><small>🍾 ${T.bottles}</small><b dir="ltr">+${g.bottles}</b></div></div>
+<h2>${g.bad.length ? T.review : T.allOk}</h2>${g.bad.length ? `<ul class="kwords">${g.bad.map((w, k) => `<li><button type="button" class="kw" data-say="${k}"><span class="ka" style="background:${COL[w[0]]}" dir="ltr">${w[0]}</span><b dir="ltr">${esc(w[1])}</b><small>${esc(tr(w))}</small><span aria-hidden="true">🔊</span></button></li>`).join("")}</ul>` : ""}
+<div class="kact">${nextOpen ? `<button type="button" class="kbtn big" id="knext">${T.next} →</button>` : ""}<button type="button" class="kbtn${nextOpen ? " ghost" : " big"}" id="kagain">${T.retry}</button><button type="button" class="kbtn ghost" id="kmap">${T.map}</button></div></section>`);
+    M.onclick = (e) => { const s = e.target.closest("[data-say]"); if (s) { const w = g.bad[+s.dataset.say]; say(w[0], w[1]); return; }
+      if (e.target.closest("#knext")) return intro(idx + 1); if (e.target.closest("#kagain")) return run(idx); if (e.target.closest("#kmap")) return map(); };
+  }
+
+  // ---------------------------------------------------------------- start: staff preview only (no change to who may play what)
+  (async () => {
+    $("#kback").textContent = (lang === "ar" ? "→ " : "← ") + T.back;
+    $("#klsw").innerHTML = ["ar", "en", "de"].map((l) => `<button type="button" data-l="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("");
+    $("#klsw").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b && window.I18N) I18N.set(b.dataset.l); });
+    const a = await fetch("/api/me/arcade", { cache: "no-store" }).then((r) => { if (r.status === 401) { location.replace("/account/?next=/arcade/kurier/"); throw new Error("401"); } return r.json(); }).catch(() => null);
+    if (!a || !a.ok || !a.arcade || !a.arcade.staff) { show(`<section class="kcard"><h1>${T.title}</h1><h2>${T.staffOnly}</h2><p>${T.staffOnlyX}</p><a class="kbtn" href="/arcade/">← ${T.back}</a></section>`); return; }
+    D = await fetch("/arcade/kurier/words.json").then((r) => r.json());
+    map();
+  })();
+})();

@@ -3,19 +3,35 @@
 Status: investigation only. Nothing here is wired, bought or deployed. Every option that costs money or needs a new
 server waits for the owner's approval (standing rule: no paid services, no new servers, no purchases).
 
-## 1. What the simulator does today (checked in the code, `10_platform/public/app/interview.js`)
+## 1. What the simulator does today (checked in the code, `10_platform/public/app/interview.js` + `ivlive.js`)
+
+Recovery phase 3 turned the fixed question list into a conversation, with free browser features only (no new
+service, no new server, no extra AI calls):
 
 | Part | Today | Honest label |
 |---|---|---|
-| Interviewer | Our own drawn or photo interviewer (a person who does not exist), with recorded German voices. The mouth follows the loudness of the recording. | "Virtual interviewer", not a live person |
-| Questions | Fixed per track (e.g. call centre, care, study), written by us. The interviewer does not react to what the student said. | Scripted questions |
-| Camera | Optional, shown only to the student as a mirror (posture, dress). It is never recorded or uploaded. | Self-view |
-| Microphone | Each answer is recorded (audio only), uploaded, and gets written feedback after the answer. | Recorded answers with feedback |
-| Turn-taking | The student presses "done", or the time runs out. | Not a real-time conversation |
+| Interviewer | Our own photo interviewer (a person who does not exist), recorded German voices (Piper, offline). The mouth follows the loudness of the recording. | "Virtual interviewer", not a live person |
+| Turn-taking | The microphone level is measured in the browser (Web Audio). The student's turn ends **by itself** after a pause of about 1.7 s (2.6 s after a very short answer such as «Ja.»); the «done» button still works. A live level meter shows that the microphone hears the student. | Real-time turn-taking |
+| Reactions | After each answer the interviewer decides by rules (`DDIvLive.next`), not by script position: nothing heard → «Ich höre Sie leider nicht…» (once), «Wie bitte? / wiederholen» (spoken or button) → repeats the question, the second time slower; short answer → «etwas genauer erklären»; «Warum…?» answered without a reason → «Und warum genau?»; strengths/experience question without an example → «ein konkretes Beispiel»; a full answer on experience → «die größte Herausforderung». At most one follow-up per question and about three per interview; never on questions marked `nofu` (spelling, questions to the company). | Adaptive follow-up questions (rule-based) |
+| Adaptation | After two answers the running quality (amount, linking words, key points) decides: a student who struggles is not given the questions marked `hard` and hears the questions a little slower. The report says how many were left out and why. | Adaptive difficulty |
+| Live words | **Opt-in, off by default.** Where the browser has speech recognition, the student can tick «show my words while I speak» in the briefing; the note says that Chrome sends the voice to Google and Safari to Apple for this. Without it, everything above works on the microphone level alone and the words come after the answer from the existing transcription. | Live subtitles (student's choice) |
+| Microphone | One recording per question (audio only, never the camera). The recorder **pauses** while the interviewer asks a follow-up, so the answer and the reply to the follow-up are one file → still **one** upload and **one** AI feedback call per question. | Recorded answers with feedback |
+| Camera | Optional, shown only to the student as a mirror. Never recorded or uploaded. | Self-view |
+| Report | Header (interview, interviewer, date, duration, questions, follow-ups), overall result, a competency list (AI: content, German, manner; measured by us: time to answer, speaking time, words per minute, linking words, answers with a reason, key points, hesitation words), strengths and points to work on, the **full transcript** in order, one card per question (recording, transcript, scores, corrections, improved answer, model answer), «Print / save as PDF» (print view shows only the report). | Written assessment |
 
-The intro text already says the interviewer is a virtual character. Per the owner's instruction, we do **not** call
-it "immersive" or "realistic" until a live, two-way conversation works and has been tested with real camera and
-microphone, with permission both granted and denied.
+Tests: `tests/interview_live.js` plays real German speech (fixtures made with a free Piper voice, `tests/fixtures/iv/`)
+into a stand-in microphone; the level measurement, turn ends, recorder and uploads are the real ones. The live-words
+path uses a **labelled stand-in** for the browser's speech recognition (headless Chromium has none that works).
+`tests/interview_perm.js` covers camera/microphone granted, camera refused, both refused.
+
+Not yet proven: behaviour on a real Android phone (microphone shared between speech recognition and the recorder,
+echo of the interviewer's voice on the phone speaker, noise in a real room). That needs a real device (see the
+recovery report).
+
+**Data flow, unchanged unless the student opts in:** the answer recording goes to our server and to the AI provider
+already configured in the admin (transcription + feedback), as before. Live words (opt-in) additionally send the voice
+to the browser maker's speech service while the student speaks. The owner decides whether that option stays offered
+and whether the privacy page should name it.
 
 ## 2. LiveKit
 

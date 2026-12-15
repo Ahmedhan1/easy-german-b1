@@ -88,7 +88,12 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     ok('room: fills the phone screen, no sideways scroll', box.w === box.vw && Math.abs(box.h - box.vh) < 2 && box.sx <= box.vw, JSON.stringify(box));
     await shot(p2, 'room'); await p2.click('#ivHear');
     const N = bank.tracks.find((t) => t.id === 'visum').q.length;
-    for (let i = 0; i < N; i++) { await p2.waitForFunction((n) => document.getElementById('ivN').textContent === n && /· [5-9]s/.test(document.getElementById('ivSt').textContent), `${i + 1}/${N}`, { timeout: 20000 }); await p2.click('#ivDone'); }
+    // the student presses «done» after 5-9 s of every turn; the interviewer may ask a follow-up or say it heard nothing
+    // (live conversation, tests/interview_live.js), so the turns are answered until the report appears
+    for (let k = 0; k < N * 4; k++) {
+      await p2.waitForFunction(() => document.getElementById('ivSum') || (document.querySelector('#ivDone:not([data-t])') && /· [5-9]s/.test(document.getElementById('ivSt').textContent)), null, { timeout: 30000 });
+      if (await p2.$('#ivSum')) break; await p2.evaluate(() => { document.getElementById('ivDone').dataset.t = '1'; document.getElementById('ivDone').click(); });
+    }
     await p2.waitForSelector('#ivSum:not([aria-busy])', { timeout: 30000 });
     ok('the interviewer said greeting, all questions and goodbye', await p2.evaluate((n) => window.__said.length >= n * 2 + 1, N), String(await p2.evaluate(() => window.__said.length)));
     ok('only audio was uploaded, one per answer', ups.length === N && ups.every((t) => /^audio\//.test(t)), ups.join());

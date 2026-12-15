@@ -101,6 +101,8 @@ def items():
         for who, xs in iv["fillers"].items():
             for x in xs: add(who, x)
         for who, x in iv["nudge"].items(): add(who, x)
+        for who, xs in iv.get("live", {}).get("follow", {}).items():   # the live conversation: follow-up questions and reactions
+            for x in xs.values(): add(who, x)
         for t in iv["tracks"]:
             who = t["iv"]["voice"]; add(who, t["open"]); add(who, t["close"])
             for q in t["q"]: add(who, q["de"]); add("N", q["model"])

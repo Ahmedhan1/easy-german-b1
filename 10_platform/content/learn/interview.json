@@ -196,7 +196,8 @@
             "Stärke",
             "Geduld",
             "Schwäche"
-          ]
+          ],
+          "hard": true
         },
         {
           "id": "cc7",
@@ -219,7 +220,8 @@
             "wie",
             "Punkt",
             "ät"
-          ]
+          ],
+          "nofu": true
         },
         {
           "id": "cc8",
@@ -242,7 +244,8 @@
             "Einarbeitung",
             "Schulung",
             "Team"
-          ]
+          ],
+          "nofu": true
         }
       ]
     },
@@ -351,7 +354,8 @@
             "Berufsschule",
             "Betrieb",
             "Praxis"
-          ]
+          ],
+          "hard": true
         },
         {
           "id": "au4",
@@ -420,7 +424,8 @@
             "Praktikum",
             "Aufgaben",
             "Kollegin"
-          ]
+          ],
+          "hard": true
         },
         {
           "id": "au7",
@@ -466,7 +471,8 @@
             "Wohnung",
             "Woche",
             "Betrieb"
-          ]
+          ],
+          "nofu": true
         }
       ]
     },
@@ -751,7 +757,8 @@
             "Bordkarte",
             "freundlich",
             "Lösung"
-          ]
+          ],
+          "hard": true
         },
         {
           "id": "lf4",
@@ -797,7 +804,8 @@
             "willkommen",
             "Bordkarte",
             "Platz"
-          ]
+          ],
+          "nofu": true
         },
         {
           "id": "lf6",
@@ -820,7 +828,8 @@
             "Schulung",
             "Flughafen",
             "Basis"
-          ]
+          ],
+          "nofu": true
         }
       ]
     },
@@ -950,7 +959,8 @@
             "Lernplan",
             "geübt",
             "gelernt"
-          ]
+          ],
+          "hard": true
         },
         {
           "id": "st5",
@@ -996,7 +1006,8 @@
             "Mentorenprogramm",
             "Semester",
             "Praxissemester"
-          ]
+          ],
+          "nofu": true
         }
       ]
     }
@@ -1392,5 +1403,63 @@
         }
       ]
     }
-  ]
+  ],
+  "live": {
+    "follow": {
+      "A": {
+        "elab": "Können Sie das bitte etwas genauer erklären?",
+        "example": "Können Sie mir dazu ein konkretes Beispiel nennen?",
+        "why": "Und warum genau? Können Sie das bitte begründen?",
+        "challenge": "Interessant. Was war dabei für Sie die größte Herausforderung?",
+        "repeat": "Natürlich. Ich wiederhole die Frage.",
+        "slow": "Kein Problem. Ich frage noch einmal, etwas langsamer.",
+        "noinput": "Ich höre Sie leider nicht. Bitte prüfen Sie kurz Ihr Mikrofon und antworten Sie dann.",
+        "next": "Gut, dann machen wir mit der nächsten Frage weiter."
+      },
+      "B": {
+        "elab": "Können Sie das bitte etwas genauer erklären?",
+        "example": "Können Sie mir dazu ein konkretes Beispiel nennen?",
+        "why": "Und warum genau? Können Sie das bitte begründen?",
+        "challenge": "Interessant. Was war dabei für Sie die größte Herausforderung?",
+        "repeat": "Natürlich. Ich wiederhole die Frage.",
+        "slow": "Kein Problem. Ich frage noch einmal, etwas langsamer.",
+        "noinput": "Ich höre Sie leider nicht. Bitte prüfen Sie kurz Ihr Mikrofon und antworten Sie dann.",
+        "next": "Gut, dann machen wir mit der nächsten Frage weiter."
+      }
+    },
+    "t": {
+      "elab": {
+        "ar": "ممكن توضّح أكتر؟",
+        "en": "Could you explain that in more detail?"
+      },
+      "example": {
+        "ar": "ممكن تديني مثال محدد؟",
+        "en": "Could you give me a concrete example?"
+      },
+      "why": {
+        "ar": "وليه بالظبط؟ ممكن تقول السبب؟",
+        "en": "And why exactly? Could you give your reasons?"
+      },
+      "challenge": {
+        "ar": "مثير للاهتمام. إيه كان أصعب حاجة بالنسبة لك؟",
+        "en": "Interesting. What was the biggest challenge for you?"
+      },
+      "repeat": {
+        "ar": "أكيد. هعيد السؤال.",
+        "en": "Of course. I'll repeat the question."
+      },
+      "slow": {
+        "ar": "ولا يهمك. هسأل تاني بشويش.",
+        "en": "No problem. I'll ask again, a little slower."
+      },
+      "noinput": {
+        "ar": "مش سامعك. اتأكد من المايك وجاوب.",
+        "en": "I can't hear you. Please check your microphone, then answer."
+      },
+      "next": {
+        "ar": "تمام، نكمّل بالسؤال اللي بعده.",
+        "en": "Good, let's go on with the next question."
+      }
+    }
+  }
 }

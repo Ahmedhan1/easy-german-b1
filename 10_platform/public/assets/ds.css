@@ -10,6 +10,12 @@
    Rules are written with logical properties (inline/block, start/end) so they work the same in RTL and LTR. */
 :root{--tap:44px;--tap-min:24px;--fs-xs:12px;--fs-s:14px;--fs-m:16px;--fs-l:20px;--fs-xl:26px}
 
+/* «hidden» always hides: .btn (display:inline-flex) and other display rules used to beat the browser's own [hidden] rule,
+   so a button meant to appear only after an error was on screen from the start (interview briefing, 320 px phones) */
+[hidden]{display:none!important}
+/* small phones (320-400 px): a long button label wraps inside its box instead of pushing the page sideways */
+@media (max-width:400px){.btn{white-space:normal;max-inline-size:100%;text-align:center}}
+
 /* text: nothing under 12 px; Latin words and numbers inside Arabic keep their own direction */
 small,.small{font-size:max(var(--fs-xs),.85em)}
 bdi,.ltr-run{unicode-bidi:isolate;direction:ltr}
