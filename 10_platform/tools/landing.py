@@ -125,8 +125,7 @@ def page(p0, lang="ar"):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{D}/assets/og.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1222">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/main.css">
 <script src="/assets/i18n.js"></script><link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{ld}</script>
 <style>.lh{{background:linear-gradient(150deg,{c1},{c2});color:#fff;padding:64px 0 70px}}.lh .crumb{{font-size:14px;opacity:.85}}.lh .crumb a{{color:#fff}}.lh h1{{font-size:clamp(30px,4vw,48px);margin:14px 0 12px}}.lh p{{font-size:19px;opacity:.92;max-width:760px}}.lh .lvb{{display:inline-block;font:900 20px var(--fl);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:4px 12px}}
