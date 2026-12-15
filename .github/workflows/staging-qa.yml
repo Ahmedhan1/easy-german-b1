@@ -46,6 +46,8 @@ jobs:
       - name: QA journey suites against the isolated copy
         env: { AXE: "${{ github.workspace }}/node_modules/axe-core/axe.min.js" }
         run: |
+          # this run's evidence only: the checkout also holds older evidence committed under qa/evidence (runner copy only)
+          rm -rf qa/evidence && mkdir -p qa/evidence
           bash qa/run.sh ${{ inputs.suites }} | tee "$RUNNER_TEMP/qa.txt"; rc=${PIPESTATUS[0]}
           { echo "### QA suites on the isolated copy"; echo '```'; cat "$RUNNER_TEMP/qa.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc

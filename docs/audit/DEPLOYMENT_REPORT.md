@@ -42,13 +42,16 @@ Production stays on R6 until the owner approves. Nothing has been deployed.
   Re-run: [49348324042](https://github.com/ahmedhan1/easy-german-b1/actions/runs/49348324042) on `d197cf7c`.
 - Evidence: artifact `staging-qa-evidence` (results, logs, non-paid screenshots); paid screens are not uploaded.
 - **Re-run result (49348324042, `d197cf7c`, 17:29–19:47 UTC): failure.** t2 98/0, t3 20/0, t4 52/0, t5 28/0. The
-  session-expiry fix worked (that step passed). t1 failed in a new place, differently in its two passes:
-  - main pass: «login with the mobile number (second device)» did not reach `/app/` within 20 s; the next two steps
-    use that device and failed with it, and the suite's clean-up then crashed on the missing device, so the suite
-    printed no summary;
-  - mail-capture pass: the same login passed, but «verification e-mail is written» found no mail/reminder card.
-  Each failing step passed in the other pass. Not reproduced locally (t1: 28/0 on the current code). The cause is not
-  proven: a timing problem on the slower runner is likely, but a product defect is not ruled out.
+  session-expiry fix worked (that step passed). t1 failed in one place: «login with the mobile number (second
+  device)» did not reach `/app/` within 20 s. The next two steps use that device and failed with it, and the suite's
+  clean-up then crashed on the missing device, so the suite printed no summary and wrote no results or network log.
+  - Correction (2026-12-15): an earlier note said a second «mail-capture» pass failed differently. That log
+    (`qa/evidence/t1_onboarding_mailcap.log`) is old evidence committed in `4c3e0e14`; the artifact uploads all of
+    `qa/evidence/`, so it was not part of this run.
+  - Cause: **not known yet.** Not reproduced locally (t1 28/0). The login API limits 40 attempts per 15 min per
+    address and t1 makes far fewer, so that limit alone does not explain it. No evidence either way, so it is not
+    called flaky: the step now records the login answer (status, message) and screenshots of the phone itself, and
+    the next staging run on the branch head will show what happened.
 - Fixed since (qa/ only, branch head): the clean-up no longer crashes when a device was never created, so one failed
   step cannot hide the rest of the suite's results.
 - Found while checking: the QA journey suites still waited for the old phone navigation (side tabs visible). With

@@ -86,11 +86,16 @@ const api = (page, p, body) => page.evaluate(([p, body]) => fetch(p, body ? { me
   await S.step(A, 'login with the e-mail works', async () => {
     await p.fill('#fL [name=password]', pw); await Promise.all([p.waitForURL(/\/app\//, { timeout: 20000 }), p.click('#bL')]); await appReady(p); return true;
   });
-  await S.step(A, 'login with the mobile number works (second device)', async () => {
-    const B = await S.person('new-student', 'phone'); await B.page.goto(BASE + '/account/?lang=de');
+  // the second device exists before its step, so the step's screenshots show the phone itself (staging 49348324042 only
+  // had the first device's screen when this step failed); the login answer is reported when it is not a success
+  S._B = await S.person('new-student', 'phone');
+  await S.step(S._B, 'login with the mobile number works (second device)', async () => {
+    const B = S._B; await B.page.goto(BASE + '/account/?lang=de');
     await B.page.fill('#fL [name=login]', phone); await B.page.fill('#fL [name=password]', pw);
-    await Promise.all([B.page.waitForURL(/\/app\//, { timeout: 20000 }), B.page.click('#bL')]); await appReady(B.page);
-    S._B = B; return true;
+    const [res] = await Promise.all([B.page.waitForResponse((r) => r.url().includes('/api/auth/login'), { timeout: 20000 }), B.page.click('#bL')]);
+    if (!res.ok()) return `login answered HTTP ${res.status()}: ${(await res.text()).slice(0, 160)} · message: ${(await B.page.textContent('#m').catch(() => '')) || '-'}`;
+    await B.page.waitForURL(/\/app\//, { timeout: 20000 }); await appReady(B.page);
+    return true;
   }, { at: '/account/ (phone)' });
   await S.step(S._B, 'phone: navigation tabs are reachable and the layout has no horizontal scroll', async () => {
     // phone navigation (recovery P1, owner's rule «at most five primary destinations»): a bottom bar with 1–5 destinations
