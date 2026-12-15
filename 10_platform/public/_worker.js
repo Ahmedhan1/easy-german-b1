@@ -2156,8 +2156,13 @@ async function staffApi(req, env, p, staff) {
       const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted'${mineOnly} ORDER BY s.id LIMIT 200`).all()).results;
       const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active'${mineOnly}`).all()).results;
       const overdue = [];
-      for (const st of late) { const as = await assignmentsFor(env, st.current_level); const done = (await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(st.id).all()).results.map((x) => x.a);
-        const od = as.filter((a) => a.required && !done.includes(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
+      // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
+      const doneBy = new Map(), perLevel = new Map();
+      for (const x of (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN users u ON u.id = s.user_id JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active'${mineOnly}`).all()).results || []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
+      for (const st of late) {
+        if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
+        const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set();
+        const od = as.filter((a) => a.required && !done.has(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
       return json({ items: r.map((x) => ({ ...x, ai: x.ai ? JSON.parse(x.ai) : null })), overdue });
     }
     const b = await body(req, 8000);
