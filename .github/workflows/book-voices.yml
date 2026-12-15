@@ -26,11 +26,11 @@ jobs:
         with: { python-version: "3.12" }
       - run: (command -v ffmpeg || sudo apt-get install -y -q ffmpeg > /dev/null) && pip install -q requests piper-tts
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
-        with: { path: ~/voices, key: piper-de-v1 }
+        with: { path: ~/voices, key: piper-de-v2 }
       - name: Voices (Piper, from huggingface.co/rhasspy/piper-voices)
         run: |
           mkdir -p ~/voices && cd ~/voices
-          for m in thorsten/high/de_DE-thorsten-high kerstin/medium/de_DE-kerstin-medium; do for x in onnx onnx.json; do
+          for m in thorsten/medium/de_DE-thorsten-medium kerstin/medium/de_DE-kerstin-medium; do for x in onnx onnx.json; do
             f=$(basename $m).$x; [ -s $f ] || curl -sSfL -o $f "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/$m.$x"; done; done; ls -la
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with: { path: ~/bookvoice, key: "bookvoice-v1-${{ github.run_id }}", restore-keys: bookvoice-v1- }

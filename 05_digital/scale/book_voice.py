@@ -13,7 +13,7 @@ Chapters whose text did not change are taken from --cache (CI keeps it between r
 --minutes stops recording after that time (what is finished is kept; the rest falls back to the platform voice).
 
   python3 book_voice.py --books /tmp/bk --cache ~/.cache/bookvoice --out dist/_dabei/v [--voices /opt/voices] [--minutes 150]
-Needs: piper-tts (python), ffmpeg, the voices de_DE-thorsten-high and de_DE-kerstin-medium (.onnx + .onnx.json).
+Needs: piper-tts (python), ffmpeg, the voices de_DE-thorsten-medium and de_DE-kerstin-medium (both cleared for commercial use: CC0 data and CC0 / CC BY 4.0 base models) (.onnx + .onnx.json).
 """
 import argparse, hashlib, io, json, os, re, shutil, subprocess, sys, time, wave
 
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "10_platform", "tools"))
 from voice_build import clean, split, spoken  # noqa: E402  (one set of rules for the whole platform)
 
-MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-high"}
+MODEL = {"f": "de_DE-kerstin-medium", "m": "de_DE-thorsten-medium"}
 VERSION = "1"            # change to re-record everything
 SR, GAP, LEAD = 22050, 0.45, 0.25
 
