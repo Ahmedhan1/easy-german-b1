@@ -88,9 +88,14 @@ window.DD_SITE = "https://dabeideutsch.com";
   const LANGS = ["ar", "en", "de"];
   const q = new URLSearchParams(location.search).get("lang");
   let cur = LANGS.includes(q) ? q : (() => { try { return localStorage.getItem("dd_lang"); } catch { return null; } })();
-  if (!LANGS.includes(cur)) cur = (navigator.language || "ar").slice(0, 2) === "de" ? "de" : "ar"; // first visit: Arabic (audit #18), German browsers get German
+  const chosen = LANGS.includes(cur);
+  if (!chosen) cur = (navigator.language || "ar").slice(0, 2) === "de" ? "de" : "ar"; // first visit: Arabic (audit #18), German browsers get German
+  const root = document.documentElement, forced = root.getAttribute("data-force-lang");
+  // first visit straight onto a page written in one language (a search result for /en/…): keep the reader on that page in
+  // its language instead of sending them to the Arabic twin (it also keeps the English pages indexable as themselves)
+  if (!chosen && LANGS.includes(forced) && cur !== "de") cur = forced;
   try { localStorage.setItem("dd_lang", cur); } catch {}
-  const root = document.documentElement, pref = cur, forced = root.getAttribute("data-force-lang");
+  const pref = cur;
   // page written in one language only (SEO pages): it may have a version in another language (<link rel=alternate hreflang>).
   // A visitor who chose another language goes to that version (German readers: the English one until a German one exists).
   const alt = (l) => { const x = document.querySelector(`link[rel=alternate][hreflang="${l}"]`); return x ? new URL(x.href).pathname : null; };
