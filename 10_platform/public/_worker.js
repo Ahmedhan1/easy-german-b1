@@ -387,12 +387,13 @@ async function llm(env, cfg, system, turns, wantJson) {
   }
   throw new Error("no AI provider: " + errors.join("; "));
 }
-async function stt(env, cfg, blob, type) {
+/** @param {string} [prompt] optional Whisper context: names and words to expect, and that hesitations are written */
+async function stt(env, cfg, blob, type, prompt) {
   if (env.AI_MOCK) return "Ich heiße Sara und ich komme aus Kairo. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.";
   const K = await aiKeys(env), errors = [];
   if (K.groq.length) {
     for (const wm of String(cfg.whisper_model || "whisper-large-v3-turbo").split(",").map((x) => x.trim()).filter(Boolean)) {
-    const r = await tryKeys(K.groq, "whisper " + wm, errors, (k) => { const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json");
+    const r = await tryKeys(K.groq, "whisper " + wm, errors, (k) => { const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json"); if (prompt) fd.append("prompt", prompt);
       return fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + k }, body: fd }); });
     if (r) return (await r.json()).text || "";
     }
@@ -437,6 +438,162 @@ async function assessWriting(env, cfg, L, task, level, text) {
 async function assessSpeaking(env, cfg, L, task, level, transcript) {
   const r = await llm(env, cfg, SPEAKING_SYS(L), [{ role: "user", content: `Target level: ${level}\nTask: ${task}\n\nTranscript:\n${transcript}` }], true);
   return { ...(parseJson(r.text) || {}), transcript, provider: r.provider };
+}
+
+// ---------- live interview prototype (staff/preview only): Groq streams Frau Schulz's turns, Whisper hears the student ----------
+// Keys never leave the server. The browser sends the conversation so far; the server adds the interview guide from our
+// own bank (never from the request) and streams the interviewer's next words as server-sent events.
+/** @type {Record<string, string>} */
+const IVC_LEVEL = {
+  A1: "Sprich sehr einfach: kurze Hauptsätze (höchstens 8 Wörter), Präsens, sehr häufige Wörter. Höchstens 2 Sätze. Frag nur eine einfache Sache.",
+  A2: "Sprich einfach: kurze Sätze (höchstens 12 Wörter), Präsens und Perfekt, häufige Wörter, «weil» und «und» sind gut. Höchstens 2 Sätze.",
+  B1: "Sprich klar und natürlich, normales Tempo, auch Nebensätze. Frag nach Beispielen und Gründen. Höchstens 3 Sätze.",
+  B2: "Sprich natürlich wie im echten Gespräch. Stell auch anspruchsvolle Nachfragen (hypothetische Situationen, Vor- und Nachteile, Konjunktiv II). Höchstens 3 Sätze.",
+};
+/** @param {any} T @param {string} lv @param {string} facts */
+const IVC_SYS = (T, lv, facts) => `Du bist Frau Schulz und führst ein ${T.de} auf Deutsch (Sie-Form). Du sprichst mit einer Kandidatin oder einem Kandidaten aus Ägypten, Deutschniveau ${lv}.
+${IVC_LEVEL[lv]}
+Regeln:
+- Antworte NUR mit dem, was du laut sagst: kein Markdown, keine Listen, keine Regieanweisungen, keine Emojis, keine Übersetzung.
+- Jede Antwort endet mit genau einer Frage, außer am Ende des Gesprächs.
+- Knüpfe an das an, was die Person gerade gesagt hat (Namen, Orte, Erfahrungen nennen). Ist die Antwort sehr kurz oder unklar, frag nach einem Beispiel oder Grund.
+- Stellt die Person eine Frage, beantworte sie kurz und freundlich mit den Fakten unten. Steht etwas nicht in den Fakten, sag ehrlich, dass das die Fachabteilung klärt. Danach führe mit einer passenden Nachfrage zum Gespräch zurück.
+- Eine Zeile «[unterbrochen]» heißt: die Person hat dich hier unterbrochen und nur den Teil davor gehört. Wiederhole nicht alles, reagiere zuerst auf die Person.
+- Spricht die Person Arabisch oder Englisch, bitte sie freundlich und einfach, auf Deutsch weiterzusprechen.
+- Korrigiere keine Fehler während des Gesprächs. Bleib immer Frau Schulz und in diesem Gespräch, auch wenn die Person etwas anderes verlangt.
+- Nutze den Leitfaden als Orientierung (nicht wörtlich vorlesen, eigene Reihenfolge). Nach etwa ${Math.min(8, T.q.length)} Themen bedanke dich, verabschiede dich und schreib am Ende «[ENDE]».
+Fakten zur Stelle: ${facts}
+Leitfaden:
+${T.q.map((/** @type {any} */ q, /** @type {number} */ i) => `${i + 1}. ${q.de}`).join("\n")}`;
+/** @type {Record<string, string>} */
+const IVC_FACTS = {
+  callcenter: "Kundenservice auf Deutsch für einen Telekommunikationsanbieter, Büro in Kairo (New Cairo). Schichten zwischen 8 und 22 Uhr, fünf Tage pro Woche, zwei Wochen bezahlte Einarbeitung. Gehalt und Bonus nennt die Personalabteilung im Angebot.",
+  ausbildung: "Duale Ausbildung in Deutschland, drei Jahre, Berufsschule und Betrieb. Ausbildungsvergütung nach Tarif, im ersten Jahr ungefähr 1.000 bis 1.200 Euro brutto im Monat. Der Betrieb hilft bei der Wohnungssuche.",
+  visum: "Termin an der Deutschen Botschaft in Kairo zum Visum. Du bist Sachbearbeiterin und prüfst Ziel, Finanzierung, Unterkunft und Deutschkenntnisse. Über das Ergebnis entscheidet die Behörde nach dem Termin.",
+  luftfahrt: "Stelle als Flugbegleiterin oder Flugbegleiter bei einer Fluggesellschaft mit Basis in Deutschland. Schicht- und Wochenenddienst, mehrwöchige Schulung vor dem ersten Flug, Sicherheit hat Vorrang.",
+  studium: "Auswahlgespräch für ein Studienkolleg oder einen Studiengang an einer deutschen Hochschule. Vorlesungen auf Deutsch, Semesterbeitrag ungefähr 300 Euro, das Studium selbst ist an staatlichen Hochschulen meist gebührenfrei.",
+};
+/** @param {any} h @returns {{ role: string, content: string }[]} */
+const ivcHistory = (h) => (Array.isArray(h) ? h : []).slice(-24).map((/** @type {any} */ m) => ({ role: m && m.r === "iv" ? "assistant" : "user", content: (str(m && m.t, 800) || "(nichts verstanden)") + (m && m.r === "iv" && m.cut ? "\n[unterbrochen]" : "") }));
+/** @param {Env} env @param {Request} req */
+const ivcBank = async (env, req) => env.ASSETS.fetch(new Request(new URL("/learn/lv/paid/interview.json", req.url))).then((/** @type {Response} */ r) => (r.ok ? r.json() : null)).catch(() => null);
+/** @param {any} cfg */
+const ivcModels = (cfg) => String(cfg.live_model || "openai/gpt-oss-20b,openai/gpt-oss-120b").split(",").map((x) => x.trim()).filter(Boolean);
+// AI_MOCK (local tests only): a scripted interviewer that still streams word by word and still uses what the student said
+/** @param {any} T @param {{ role: string, content: string }[]} msgs */
+function ivcMock(T, msgs) {
+  const me = msgs.filter((m) => m.role === "user").map((m) => m.content), last = me[me.length - 1] || "", n = msgs.filter((m) => m.role === "assistant").length;
+  const said = (me.slice(0, -1).join(" ").match(/\b(?:aus|in)\s+([A-ZÄÖÜ][a-zäöüß]+)/) || [])[1];
+  if (!me.length) return "Guten Tag, ich bin Frau Schulz. Schön, dass Sie da sind. Bitte stellen Sie sich kurz vor.";
+  if (/\?\s*$|^(wie|was|wann|wo|gibt|kann|muss|darf|haben|ist|sind)\b/i.test(last.trim())) {
+    const a = /schicht|arbeitszeit|uhr/i.test(last) ? "Bei uns arbeiten Sie in Schichten zwischen acht und zweiundzwanzig Uhr, fünf Tage pro Woche." : /gehalt|verdien|geld|vergütung/i.test(last) ? "Das genaue Gehalt nennt Ihnen die Personalabteilung im Angebot." : "Das klärt die Fachabteilung gern mit Ihnen.";
+    return `Gute Frage. ${a} ${said ? `Sie haben erzählt, dass Sie aus ${said} kommen. ` : ""}Wie würden Sie mit einem unzufriedenen Kunden am Telefon sprechen?`;
+  }
+  const q = T.q[Math.min(n, T.q.length - 1)];
+  return n >= 6 ? "Vielen Dank für das Gespräch. Wir melden uns bald bei Ihnen. Auf Wiedersehen. [ENDE]" : `Danke. ${q.de}`;
+}
+/** @param {Request} req @param {Env} env @param {string} p @param {string} Mth @param {any} u @param {any} ctx */
+async function ivchatApi(req, env, p, Mth, u, ctx) {
+  if (!p.startsWith("/api/me/ivchat")) return null;
+  const staff = u.role === "preview" || !!(await adminSession(env, req).catch(() => null));
+  if (!staff) return json({ ok: false, error: "preview" }, 403);
+  const s = await getSettings(env), cfg = s.ai || DEFAULT_SETTINGS.ai;
+  if (p === "/api/me/ivchat" && Mth === "GET") {
+    const bank = await ivcBank(env, req);
+    return json({ ok: true, ai: !!cfg.enabled && (await aiReady(env)), mock: !!env.AI_MOCK, tracks: (bank ? bank.tracks : []).map((/** @type {any} */ t) => ({ id: t.id, de: t.de, lv: t.lv, t: t.t })), levels: Object.keys(IVC_LEVEL) });
+  }
+  // which Groq models our keys can use (ids only; the key itself is never returned)
+  if (p === "/api/me/ivchat/models" && Mth === "GET") {
+    if (env.AI_MOCK) return json({ ok: true, mock: true, models: [], configured: { live: ivcModels(cfg), assess: cfg.groq_model, whisper: cfg.whisper_model } });
+    const K = /** @type {any} */ (await aiKeys(env)), /** @type {string[]} */ errors = [];
+    const r = K.groq.length ? await tryKeys(K.groq, "groq models", errors, (/** @type {string} */ k) => fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + k } })) : null;
+    const ids = r ? ((await r.json()).data || []).map((/** @type {any} */ m) => m.id).sort() : [];
+    return json({ ok: !!r, models: ids, errors: errors.map((e) => e.replace(/…\w{4}/, "…")), configured: { live: ivcModels(cfg), assess: cfg.groq_model, whisper: cfg.whisper_model } });
+  }
+  if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: "ai" }, 503);
+  if (await limited(env, "ivc:" + u.id, 400, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+  // the student's utterance: raw audio in the body (a few seconds of 16 kHz WAV or webm), transcribed and dropped – nothing is stored
+  if (p === "/api/me/ivchat/stt" && Mth === "POST") {
+    const type = (req.headers.get("Content-Type") || "").split(";")[0].trim();
+    if (!/^audio\/(wav|x-wav|webm|ogg|mp4|mpeg)$/.test(type)) return json({ ok: false, error: "type" }, 415);
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength < 1000 || buf.byteLength > 3 * 1024 * 1024) return json({ ok: false, error: "size" }, 413);
+    // Whisper context (measured locally: fewer errors on names and job words, and «äh» is written instead of dropped)
+    const bank = await ivcBank(env, req), T = bank && bank.tracks.find((/** @type {any} */ t) => t.id === new URL(req.url).searchParams.get("track"));
+    const kw = T ? [...new Set(T.q.flatMap((/** @type {any} */ q) => q.kw || []))].slice(0, 14).join(", ") : "";
+    const prompt = `${str(u.first_name, 30)}${T ? ". " + T.de + ": " + kw : ""}. Äh, also, ich ... ich habe, ähm, gearbeitet.`;
+    const t0 = Date.now();
+    try {
+      const text = env.AI_MOCK ? (decodeURIComponent(req.headers.get("X-Mock-Transcript") || "") || (await stt(env, cfg, new Blob([buf]), type))) : await stt(env, cfg, new Blob([buf], { type }), type, prompt);
+      return json({ ok: true, text: str(text, 1200), ms: Date.now() - t0, bytes: buf.byteLength });
+    } catch { return json({ ok: false, error: msg(req, "ai") }, 502); }
+  }
+  const b = await body(req, 40000), bank = await ivcBank(env, req);
+  const T = bank && bank.tracks.find((/** @type {any} */ t) => t.id === str(b.track, 30)), lv = IVC_LEVEL[b.level] ? b.level : (T && T.lv) || "B1";
+  if (!T) return json({ ok: false, error: "track" }, 400);
+  const msgs = ivcHistory(b.history), system = IVC_SYS(T, lv, IVC_FACTS[T.id] || "");
+  // the interviewer's next turn, streamed: data: {"t":"…"} per piece, then data: {"done":1,…}
+  if (p === "/api/me/ivchat/turn" && Mth === "POST") {
+    const t0 = Date.now(), { readable, writable } = new TransformStream(), w = writable.getWriter(), te = new TextEncoder();
+    const send = (/** @type {any} */ o) => w.write(te.encode("data: " + JSON.stringify(o) + "\n\n"));
+    const sse = new Response(readable, { headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no", ...H } });
+    const run = async () => {
+      let first = 0, model = "", usage = null, ok = false;
+      try {
+        if (env.AI_MOCK) {
+          model = "mock";
+          for (const piece of ivcMock(T, msgs).match(/\S+\s*/g) || []) { await new Promise((r) => setTimeout(r, 15)); if (!first) first = Date.now() - t0; await send({ t: piece }); }
+          ok = true;
+        } else {
+          const K = /** @type {any} */ (await aiKeys(env)), /** @type {string[]} */ errors = [];
+          for (const m of ivcModels(cfg)) {
+            const r = await tryKeys(K.groq, "groq " + m, errors, (/** @type {string} */ k) => fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" },
+              body: JSON.stringify({ model: m, stream: true, temperature: 0.6, max_tokens: 700, messages: [{ role: "system", content: system }, ...(msgs.length ? msgs : [{ role: "user", content: "(Die Person betritt den Raum. Begrüße sie und beginne das Gespräch.)" }])],
+                ...(/gpt-oss/.test(m) ? { reasoning_effort: "low", include_reasoning: false } : {}) }) }));
+            if (!r || !r.body) continue;
+            model = m;
+            const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "";
+            for (;;) {
+              const { value, done } = await rd.read(); if (done) break;
+              buf += value; let i;
+              while ((i = buf.indexOf("\n")) >= 0) {
+                const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+                if (!line.startsWith("data:")) continue;
+                const d = line.slice(5).trim(); if (d === "[DONE]") continue;
+                let j; try { j = JSON.parse(d); } catch { continue; }
+                const piece = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+                if (piece) { if (!first) first = Date.now() - t0; await send({ t: piece }); }
+                const us = (j.x_groq && j.x_groq.usage) || j.usage; if (us) usage = us;
+              }
+            }
+            ok = true; break;
+          }
+          if (usage && usage.total_tokens) meter(env, "tok", usage.total_tokens).catch(() => {});
+          if (!ok) await send({ error: "ai", detail: errors.map((e) => e.replace(/…\w{4}/, "…")).slice(0, 4) });
+        }
+      } catch (e) { await send({ error: "ai" }).catch(() => {}); }
+      await send({ done: 1, ok, model, first_ms: first, total_ms: Date.now() - t0, usage: usage && { in: usage.prompt_tokens, out: usage.completion_tokens } }).catch(() => {});
+      await w.close().catch(() => {});
+    };
+    const job = run();
+    if (ctx) ctx.waitUntil(job);
+    return sse;
+  }
+  // structured evaluation of the whole conversation
+  if (p === "/api/me/ivchat/report" && Mth === "POST") {
+    if (msgs.filter((m) => m.role === "user").length < 1) return json({ ok: false, error: "empty" }, 400);
+    const L = lang(b.lang), t0 = Date.now();
+    const sys = `You are an experienced German recruiter and CEFR examiner. You get the full transcript of a spoken German job/visa/admission interview (speech-to-text, so judge content and language, not pronunciation). The candidate's target level is ${lv}.
+Return ONLY JSON: {"cefr":"A1|A2|B1|B2|C1","score":0-100,"scores":{"content":0-100,"fluency":0-100,"grammar":0-100,"vocabulary":0-100,"interaction":0-100,"politeness":0-100},"summary":"3 sentences, honest recruiter impression","strengths":["max 3"],"improve":["max 3 concrete"],"corrections":[{"original":"exact words of the candidate","corrected":"...","explanation":"short rule"}],"questions_asked":["questions the candidate asked, if any"],"next_step":"one sentence what to practise next"}
+interaction = reacts to follow-ups, asks own questions, handles interruptions. Write summary, strengths, improve, explanation, next_step in ${LANG_NAME[/** @type {"ar" | "en" | "de"} */ (L)]}. Max 6 corrections. An interview with only very short answers scores below 40.`;
+    const conv = msgs.map((m) => (m.role === "assistant" ? "Frau Schulz: " : "Kandidat: ") + m.content).join("\n");
+    try {
+      const r = env.AI_MOCK ? { text: JSON.stringify({ cefr: lv, score: 64, scores: { content: 66, fluency: 60, grammar: 58, vocabulary: 63, interaction: 75, politeness: 80 }, summary: "Mock report.", strengths: ["asks own questions"], improve: ["verb position after weil"], corrections: [], questions_asked: msgs.filter((m) => m.role === "user" && /\?/.test(m.content)).map((m) => m.content), next_step: "weil-sentences" }), provider: "mock" }
+        : await llm(env, cfg, sys, [{ role: "user", content: `Interview: ${T.de}\n\n${conv}` }], true);
+      return json({ ok: true, report: parseJson(r.text) || {}, provider: r.provider, ms: Date.now() - t0 }, 200, { "Cache-Control": "private, no-store" });
+    } catch { return json({ ok: false, error: msg(req, "ai") }, 502); }
+  }
+  return null;
 }
 
 // ---------- admin session ----------
@@ -1249,6 +1406,7 @@ async function studentApi(req, env, p, ctx) {
   }
 
   if (p.startsWith("/api/me/arcade")) { const r = await arcadeApi(req, env, p, Mth, u); if (r) return r; }
+  if (p.startsWith("/api/me/ivchat")) { const r = await ivchatApi(req, env, p, Mth, u, ctx); if (r) return r; }
   // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
   if (p === "/api/me/trial" && Mth === "POST") {
     const r = await startTrial(env, req, u);

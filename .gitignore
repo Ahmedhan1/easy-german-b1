@@ -22,3 +22,6 @@ out/
 12_ops/release/deploy_*.log
 12_ops/release/rollback_ids.env
 /.wrangler/
+
+# in-browser voice for the live-interview lab: open-source binaries assembled by 10_platform/tools/piper_web.sh (~48 MB)
+10_platform/public/lab/piper/
