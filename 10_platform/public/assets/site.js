@@ -27,6 +27,14 @@ window.DD = (() => {
   const fmt = (n) => Number(n || 0).toLocaleString(lang === "de" ? "de-DE" : "en-US");
   const intl = (num) => { const d = String(num).replace(/\D/g, ""); return d.startsWith("0") ? "20" + d.slice(1) : d; };
   const wa = (num, text) => `https://wa.me/${intl(num)}?text=${encodeURIComponent(text || "")}`;
+  // the visitor's question with what sales needs to answer it at once: the page they wrote from and, after the placement
+  // test, their result (the greeting itself is the approved wording from the settings, wa_ask)
+  const askText = (c) => {
+    const page = (document.querySelector("h1") || {}).textContent || document.title.split("|")[0];
+    let lv = ""; try { lv = localStorage.getItem("dd_level") || ""; } catch {}
+    const lab = { ar: ["الصفحة", "نتيجة اختبار المستوى"], en: ["Page", "Placement test result"], de: ["Seite", "Ergebnis Einstufungstest"] }[lang] || ["Page", "Level"];
+    return [L(c.wa_ask), "", `${lab[0]}: ${String(page).replace(/\s+/g, " ").trim().slice(0, 90)}`, location.origin + location.pathname, lv ? `${lab[1]}: ${lv}` : ""].filter((x, i) => x || i === 1).join("\n").trim();
+  };
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
   let CFG = null;
   async function config() {
@@ -56,13 +64,13 @@ window.DD = (() => {
     return a.length ? `<p class="fh" style="margin-top:14px">${t("f_follow")}</p>` + a.join("") : "";
   }
   function footer(c) {
-    const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, L(c.wa_ask)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
+    const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, askText(c)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
       <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
       <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
-      <a class="fab" href="${wa(salesNumber(c), L(c.wa_ask))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("brand-whatsapp")}</a>`;
+      <a class="fab" href="${wa(salesNumber(c), askText(c))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("brand-whatsapp")}</a>`;
   }
   function countdown(el, endsAt) {
     const end = Date.parse(endsAt); if (!end || !el) return false;

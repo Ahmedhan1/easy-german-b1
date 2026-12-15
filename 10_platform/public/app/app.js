@@ -86,7 +86,11 @@
   const subMsg = () => { const pl = ME.placement, lv = pl && pl.level ? pl.level + (pl.final && pl.final.start ? " · " + pl.final.start : "") : "";
     return { ar: `أهلاً، أنا ${ME.user.name} وعايز أشترك في dabei Deutsch.${lv ? ` نتيجة اختبار المستوى: ${lv}.` : ""} ممكن ترشحلي الباقة المناسبة وطرق الدفع؟`,
       en: `Hi, I'm ${ME.user.name} and I'd like to subscribe to dabei Deutsch.${lv ? ` My placement result: ${lv}.` : ""} Could you recommend the right package and payment options?`,
-      de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang]; };
+      de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang] + subInfo(); };
+  // the account details sales needs to find the student at once (email, account number, current plan)
+  const subInfo = () => { const u = ME.user || {}, lab = { ar: ["الإيميل", "رقم الحساب", "الاشتراك الحالي"], en: ["Email", "Account", "Current plan"], de: ["E-Mail", "Konto", "Aktuelles Paket"] }[lang] || ["Email", "Account", "Plan"];
+    const plan = ME.enrollment ? [ME.enrollment.package || ME.enrollment.title || "", (ME.ent || {}).expired ? "(expired)" : ""].join(" ").trim() : "";
+    return "\n\n" + [u.email ? `${lab[0]}: ${u.email}` : "", u.id ? `${lab[1]}: #${u.id}` : "", plan ? `${lab[2]}: ${plan}` : ""].filter(Boolean).join("\n"); };
   const active = ME.user.status === "active" && ME.enrollment && !(ME.ent || {}).expired;   // a subscription that ran out shows the renew card
   // the learning sections: subscribers (their levels), the free trial (A1.1 sample), staff preview (everything);
   // the server refuses every other file (entitlements() in _worker.js)
