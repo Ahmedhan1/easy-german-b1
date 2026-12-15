@@ -99,6 +99,13 @@ def items():
             for de, *_ in f["p"]: add("N", de)
             for u in f["units"]:
                 for who, txt in u["lines"]: add(who, txt)
+    H = os.path.join(PUB, "learn", "lv", "paid", "hire.json")   # Train to Hire (hire_build.py): dialogues (A–D), key phrases, words + examples, grammar examples
+    if os.path.exists(H):
+        for u in json.load(open(H, encoding="utf-8"))["units"]:
+            for who, txt, *_ in u["lines"]: add(who, txt)
+            for _, de, *_ in u["r"]: add("N", de)
+            for w in u["w"]: word(w[0]); add("N", w[3])
+            for de, *_ in u["gx"]: add("N", de)
     I = os.path.join(SRC, "interview.json")   # interview simulator: the interviewer (voice of the track) and the model answers
     if os.path.exists(I):
         iv = json.load(open(I, encoding="utf-8"))

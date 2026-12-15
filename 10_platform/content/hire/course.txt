@@ -14,7 +14,7 @@ honest: Wir versprechen keinen Job. Wer das Abschluss-Assessment besteht, wird m
 
 phase: P1 | B1 → B1+ | b1-01..b1-08 | Sicher am Telefon | ثابت على التليفون | Anrufe annehmen, Daten aufnehmen, Bestellungen, Rückgaben, höflich bitten, Notizen schreiben. | ترد على المكالمات، وتاخد البيانات، والطلبات، والمرتجعات، وتطلب بأدب، وتكتب ملاحظات المكالمة.
 phase: P2 | B1+ → B2 | b2-01..b2-08 | Kundenservice professionell | خدمة عملاء باحتراف | Reklamationen, Verträge und Kündigungen, technischer Support, E-Mails und Tickets, Bewerbung. | الشكاوى، والعقود والإلغاء، والدعم الفني، والإيميلات والتيكتات، والتقديم على الشغل.
-phase: P3 | B2 → C1 | c1-01..c1-08 | Expertin, Experte am Telefon | خبير على التليفون | Deeskalation, Verkauf, Datenschutz, Meetings, Feedback, Qualität, Präsentieren, Abschluss-Assessment. | تهدئة العميل العصبي، والبيع، وحماية البيانات، والاجتماعات، والفيدباك، والجودة، والعرض، والتقييم النهائي.
+phase: P3 | B2 → C1 | c1-01..c1-08 | Expertin, Experte am Telefon | خبير على التليفون | Deeskalation, Verkauf, Datenschutz, Meetings, Feedback, Präsentieren, Gehalt verhandeln, Einwände und Abschluss-Assessment. | تهدئة العميل العصبي، والبيع، وحماية البيانات، والاجتماعات، والفيدباك، والعرض، والتفاوض على المرتب، والاعتراضات، والتقييم النهائي.
 
 week: S1 | 120 | Input und Training: Warm-up mit dem Thema der Woche, Video mit Transkript, Musterdialog, Redemittel, Grammatik im Kontext, erste Rollenspiele in Paaren. | السيشن الأولى: مدخل وتدريب: تسخين بموضوع الأسبوع، فيديو بالنص، الحوار النموذجي، الجمل الجاهزة، القواعد جوه الموقف، وأول رول بلاي في ثنائيات.
 week: S2 | 120 | Anwenden und Prüfen: Hausaufgaben-Check, Fehler der Woche, Rollenspiele mit Bewertungsbogen, Live-Anrufsimulation, Schreiben (Ticket, E-Mail, Notiz), kurzer Test. | السيشن التانية: تطبيق واختبار: مراجعة الواجب، غلطات الأسبوع، رول بلاي بورقة تقييم، محاكاة مكالمة لايف، كتابة (تيكت، إيميل، ملاحظة)، واختبار قصير.
@@ -40,6 +40,6 @@ refer: mindestens 85 % Anwesenheit | حضور 85% على الأقل
 refer: schriftliche Zustimmung, dass wir Profil, Bewertung und eine Sprachprobe an Firmen weitergeben | موافقة مكتوبة إننا نبعت البروفايل والتقييم وعينة صوت للشركات
 
 listen: Easy German Podcast | https://www.easygerman.fm/ | بودكاست عن الحياة في ألمانيا بكلام طبيعي – حلقة في الأسبوع وإنت في الطريق.
-listen: DW – Langsam gesprochene Nachrichten | https://www.dw.com/de/deutsch-lernen/nachrichten/s-8030 | أخبار كل يوم بسرعة أبطأ ومعاها النص – 10 دقايق كل صبح.
+listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | أخبار كل يوم بسرعة أبطأ ومعاها النص – 10 دقايق كل صبح.
 listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | أخبار بالسرعة الطبيعية لمرحلة B2 و C1.
 listen: Deutsch – warum nicht? / DW Deutschkurse | https://learngerman.dw.com/de/overview | كورسات DW المجانية لو محتاج تراجع حاجة.

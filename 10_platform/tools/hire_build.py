@@ -146,7 +146,7 @@ def check(u, problems):
         if not os.path.exists(f): p(f'no transcript content/hire/video/{v["id"]}.json (run hire_video.py)')
         elif not (0 <= v['a'] < v['b']): p('video start/end')
     wc = len(' '.join(u['model']).split())
-    if 'write' in u and not (u['write']['min'] * 0.8 <= wc <= u['write']['max'] * 1.3): p(f'model answer has {wc} words for {u["write"]["min"]}–{u["write"]["max"]}')
+    if 'write' in u and not (u['write']['min'] <= wc <= u['write']['max'] * 1.3): p(f'model answer has {wc} words for {u["write"]["min"]}–{u["write"]["max"]}')
 
 
 def main():
@@ -179,6 +179,15 @@ def main():
     out = {'v': 1, 'course': course, 'units': units}
     stats = {k: sum(len(u[k]) for u in units) for k in ('w', 'r', 'lines', 'gq', 'q', 'rf', 'vq', 'tr')}
     print(f'hire_build: {len(units)} units ·', ' · '.join(f'{k} {v}' for k, v in stats.items()))
+    if '--online' in sys.argv:   # every video must allow embedding (YouTube oembed answers 401 when the creator turned it off)
+        import urllib.request
+        ids = sorted({u['video']['id'] for u in units} | {m['id'] for u in units for m in u['more']})
+        bad = []
+        for i in ids:
+            try: urllib.request.urlopen(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={i}&format=json', timeout=20).read()
+            except Exception as e: bad.append(f'{i} ({getattr(e, "code", e)})')
+        print(f'hire_build: {len(ids)} videos, {len(bad)} not embeddable', *bad)
+        if bad: sys.exit(1)
     if only_check: return
     os.makedirs(os.path.dirname(OUT), exist_ok=True); os.makedirs(os.path.dirname(TEASE), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

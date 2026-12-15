@@ -73,7 +73,8 @@ def from_words(d, a, b):
         for s in e['segs']:
             x = s.get('utf8', '').replace('\n', ' ').strip()
             if not x or NOISE.match(x): continue
-            words.append([(t0 + s.get('tOffsetMs', 0)) / 1000, x])
+            # a caption piece can hold several words ("nicht gelesen?"): one entry per word, so every word has a time
+            for k, part in enumerate(x.split()): words.append([(t0 + s.get('tOffsetMs', 0)) / 1000 + k * 0.12, part])
     words.sort(key=lambda w: w[0])
     words = [w for w in words if a <= w[0] < b]
     lines, cur = [], []

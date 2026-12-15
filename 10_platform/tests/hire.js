@@ -101,7 +101,8 @@ async function browser(H) {
     ok(`${name}: unit 2 locked until unit 1 is done locally`, await p.$eval('.hz-u:nth-of-type(2)', (e) => e.disabled).catch(() => null) !== null);
     const ov = async () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${name}: map has no horizontal overflow`, (await ov()) <= 1, String(await ov()));
-    await p.click('.hz-hero .btn.gold'); await p.waitForSelector('.hz-steps');
+    // unit 1 is already complete on the server (API part above), so «continue» opens unit 2: open unit 1 from the map
+    await p.click('.hz-u >> nth=0'); await p.waitForSelector('.hz-steps');
     ok(`${name}: unit opens on the start step with 13 steps`, (await p.$$('.hz-steps [data-hst]')).length === 13);
     // video: transcript, cursor moves with the (mocked) player clock, tap a line to seek
     await p.click('[data-hst="video"]'); await p.waitForSelector('#hzTx .hz-l');

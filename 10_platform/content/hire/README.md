@@ -8,9 +8,9 @@ used so the cursor follows the speaker; a creator's wish to remove one is follow
 
 ```bash
 python3 tools/hire_video.py <dir with *.json3>   # captions of the video segments -> content/hire/video/<id>.json
-python3 tools/hire_build.py                      # units -> public/learn/lv/paid/hire.json (checks every unit)
+python3 tools/hire_build.py [--online]           # units -> public/learn/lv/paid/hire.json (checks every unit; --online: every video embeddable)
 /opt/tts/bin/python3 tools/voice_build.py        # records the dialogue lines, phrases and words (hire.json is a source)
-node tools/hire_book.js                          # student book + trainer handbook (PDF) from the same data
+node tools/hire_book.js [outdir] [--licensee "Name"]  # Arbeitsbuch + Trainerhandbuch (A4 PDF) -> ../out/hire (not in git)
 node tests/hire.js                               # site on :8788
 ```
 
@@ -57,4 +57,17 @@ node tests/hire.js                               # site on :8788
 | `tip` | trainer tip (de) |
 | `key` | answer-key note for the trainer (de) |
 
-The right option of every question is always first; the app shuffles.
+The right option of every question is always first; the app shuffles. The books shuffle with a fixed seed (unit id + part +
+number), so the letters in the trainer's key match the student's page. The model answer must have at least `min` words.
+
+## The two books (`hire_book.js`)
+
+- **Arbeitsbuch** (student, ~260 pages): course map, rules and the homework gate, daily listening with QR codes, the rubric;
+  per unit a homework checklist, video (QR to the segment) with questions, word table + matching, Redemittel, dialogue with
+  questions, grammar with exercises, translation, dictation and shadowing sheets, role cards, writing and speaking tasks with
+  lines, extra homework and a self-check signed by the trainer.
+- **Trainerhandbuch** (~130 pages): how to run the course, the 24-week curriculum table, the rubric; per unit both
+  120-minute session plans with clock times, trainer tips, role cards and every answer (letters + words), the model text,
+  the dialogue with translation; at the end a homework tracker and an assessment sheet to copy.
+- The books are paid content: they are written to `out/` (ignored by git), never to `public/`. `--licensee` prints the buyer
+  on every page.
