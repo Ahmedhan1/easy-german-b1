@@ -77,7 +77,7 @@ const DEFAULT_SETTINGS = {
     hire: { trial: false, pkgs: ["hire"] } } },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access", "reading"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
@@ -1580,6 +1580,144 @@ const sessMsg = (/** @type {Request} */ req, /** @type {any} */ b, /** @type {nu
 // may this student book (or join) a session of a level? the session of week w opens when week w of the course is complete
 /** @param {any} S @param {number | null} w */
 const sessionWeekOk = (S, w) => { if (!S || !S.gate) return { ok: true }; const wk = S.weeks[Math.max(1, Math.min(S.n, w || 1)) - 1]; return wk && wk.done ? { ok: true, w: wk.w } : { ok: false, w: wk ? wk.w : w, miss: wk ? wk.miss : [] }; };
+// ---------- Daily reading (docs/social_reading): articles with a 7-day life, words analysed once, vocabulary, XP ledger ----------
+// An article is ACTIVE while status = 'published' and published_at > now − days (UTC; at exactly 7 × 24 h it has expired).
+// Expired and archived articles are never deleted: the student's history, quiz results, saved words and XP stay.
+// The text is stored as tokens: a paragraph is a list of strings (spaces, punctuation) and [surface, w] pairs, where w points
+// into the article's word records {l lemma, p part of speech, g article, pl plural, inf infinitive, sep separable prefix,
+// ar, en (meaning in this text), src: "lex" (checked against the platform lexicon) | "ai" (automatic) | "" (no meaning)}.
+const RD_CATS = ["Wissenschaft", "Technologie", "KI", "Gesundheit", "Psychologie", "Wirtschaft", "Karriere", "Bildung", "Umwelt", "Geschichte", "Kultur", "Reisen", "Lifestyle", "Sport", "Gesellschaft", "Politik", "Unterhaltung", "Ernährung", "Natur", "Persönliche Entwicklung"];
+const RD_LV = ["A1", "A2", "B1", "B2", "C1"];
+const RD_WORD = /([A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*)/;
+let RDT = false;
+/** @param {Env} env */
+async function readTables(env) {
+  if (RDT) return;
+  await env.DB.batch([
+    "CREATE TABLE IF NOT EXISTS reading_articles (id INTEGER PRIMARY KEY AUTOINCREMENT, lv TEXT NOT NULL, cat TEXT, title TEXT NOT NULL, summary TEXT, paras TEXT NOT NULL, words TEXT, quiz TEXT, src TEXT, img TEXT, alt TEXT, minutes INTEGER, status TEXT NOT NULL DEFAULT 'draft', published_at TEXT, created TEXT NOT NULL, updated TEXT, by TEXT, checks TEXT, topic TEXT)",
+    "CREATE INDEX IF NOT EXISTS reading_live ON reading_articles (status, published_at)",
+    "CREATE TABLE IF NOT EXISTS reading_progress (user_id INTEGER NOT NULL, article_id INTEGER NOT NULL, opened TEXT, done TEXT, best INTEGER, tries INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, article_id))",
+    "CREATE TABLE IF NOT EXISTS user_vocab (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, lemma TEXT NOT NULL, info TEXT, sentence TEXT, article_id INTEGER, created TEXT NOT NULL, box INTEGER NOT NULL DEFAULT 0, due TEXT, UNIQUE (user_id, lemma))",
+    "CREATE INDEX IF NOT EXISTS user_vocab_due ON user_vocab (user_id, due)",
+    "CREATE TABLE IF NOT EXISTS xp_events (user_id INTEGER NOT NULL, ev TEXT NOT NULL, pts INTEGER NOT NULL, created TEXT NOT NULL, PRIMARY KEY (user_id, ev))",
+    "CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL, ref TEXT, note TEXT, created TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open')",
+    "CREATE INDEX IF NOT EXISTS reports_open ON reports (status, id)",
+  ].map((s) => env.DB.prepare(s))).catch(() => {});
+  RDT = true;
+}
+/** @param {any} s */
+const rdCfg = (s) => ({ enabled: false, who: "enrolled", days: 7, pass: 60, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, ...((s && s.reading) || {}) });
+/** @param {number} days */
+const rdSince = (days) => new Date(Date.now() - days * 864e5).toISOString();
+// who may read: staff and preview always; students when the module is on and (who = all, or they have an open level)
+/** @param {any} cfg @param {any} E */
+const rdMay = (cfg, E) => !!(E.all || (cfg.enabled && (cfg.who === "all" || (Array.isArray(E.levels) && E.levels.length))));
+
+// ---- the platform lexicon as a form table: lemma, plural and 3rd-person verb forms → [lemma, article, plural, inf, sep, ar, en]
+/** @type {any} */ let RDLEX = null;
+/** @type {Record<string, string>} */ const UML = { a: "ä", o: "ö", u: "ü", au: "äu", A: "Ä", O: "Ö", U: "Ü", Au: "Äu" };
+/** @param {string} w */
+const umlaut = (w) => w.replace(/(au|a|o|u)(?=[^aouäöü]*$)/i, (m) => UML[m] || m);
+/** @param {Env} env */
+async function rdLexicon(env) {
+  if (RDLEX) return RDLEX;
+  const R = await env.ASSETS.fetch(new Request("https://assets.local/learn/reading.json")).then((r) => r.json()).catch(() => ({ lex: [] }));
+  /** @type {Record<string, any>} */ const M = {};
+  /** @type {Record<string, any[]>} */ const V = {};   // conjugated form → every verb with it («nimmt»: annehmen, teilnehmen, nehmen)
+  for (const e of R.lex || []) {
+    const [lemma, gram, ar, en] = e; if (!lemma) continue;
+    const rec = { l: lemma, p: "", g: "", pl: "", inf: "", sep: "", ar: ar || "", en: en || "", src: "lex" };
+    const nm = /^(der|die|das)(?:\/(?:der|die|das))? ([^,(]+?)(?:,\s*([^\s(]+))?(?:\s|\(|$)/.exec(gram || "");
+    const vm = /^Verb:\s*(?:er|sie|es|man)\s+(\S+)(?:\s+([a-zäöü]+))?(?:,|$)/.exec(gram || "") || (/^[a-zäöüß].*(en|ern|eln)$/.test(lemma) ? /^([a-zäöüß]+)(?:\s+([a-zäöü]+))?,/.exec(gram || "") : null);   // «Verb: er nimmt teil» or «fängt an, fing an, …»
+    if (nm) { rec.p = "Nomen"; rec.g = nm[1]; const pl = nm[3] || "";
+      // «-» same as the singular, «-e» suffix, «¨-e» / «¨e» umlaut + suffix, otherwise the plural is written out
+      rec.pl = !pl ? "" : pl === "-" ? lemma : pl.startsWith("¨") ? umlaut(lemma) + pl.replace(/^¨-?/, "") : pl.startsWith("-") ? lemma + pl.slice(1) : pl; }
+    else if (vm) { rec.p = "Verb"; rec.l = rec.inf = lemma[0].toLowerCase() + lemma.slice(1); if (vm[2] && rec.l.startsWith(vm[2])) rec.sep = vm[2];
+      const f = vm[1].toLowerCase(); (V[f] = V[f] || []).push(rec); M[f] = M[f] || rec; }
+    else if (/^(Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Name|Stadt|Land)/.test(gram || "")) rec.p = String(gram).split(/[\s:,]/)[0];
+    M[lemma.toLowerCase()] = M[lemma.toLowerCase()] || rec;
+    if (rec.pl && rec.pl !== lemma) M[rec.pl.toLowerCase()] = M[rec.pl.toLowerCase()] || rec;
+  }
+  Object.defineProperty(M, "_v", { value: V }); RDLEX = M; return M;
+}
+/** split a paragraph into word and non-word pieces @param {string} t */
+const rdSplit = (t) => String(t).split(RD_WORD).filter((x) => x !== "");
+/**
+ * Analyse the words of an article. Each word gets a record; the lexicon checks lemma, article and plural. Words the lexicon
+ * does not know are analysed in their sentence by the text model (src "ai", shown as an automatic meaning); without a model
+ * (or under AI_MOCK) they keep no meaning (src "") rather than an invented one.
+ * @param {Env} env @param {any} cfg @param {string[]} paras @param {string} lv
+ */
+async function rdAnalyze(env, cfg, paras, lv) {
+  /** @type {any[]} */ const words = []; /** @type {any[]} */ const out = [];
+  const LX = await rdLexicon(env), key = new Map();
+  /** @param {any} r */
+  const add = (r) => { const k = [r.l, r.p, r.ar].join("|"); if (!key.has(k)) { key.set(k, words.length); words.push(r); } return key.get(k); };
+  const unknown = [];   // [paragraph, piece index, surface, sentence]
+  for (const [pi, t] of paras.entries()) {
+    const parts = rdSplit(t), row = [];
+    for (const [i, s] of parts.entries()) {
+      if (!RD_WORD.test(s) || !/^[A-Za-zÄÖÜäöüß]/.test(s)) { row.push(s); continue; }
+      // a conjugated verb: the candidate whose separable prefix ends the clause («nimmt … teil» → teilnehmen),
+      // otherwise the one without a prefix; a prefixed verb without its prefix in the sentence is not that verb (no lexicon hit)
+      const vs = LX._v[s.toLowerCase()];
+      if (vs) {
+        // the prefix closes the clause: «Lina nimmt jeden Tag an einem Kurs teil.» → «teil», not the preposition «an»
+        const end = parts.findIndex((x, j) => j > i && /[.,!?;:]/.test(x)), last = parts.slice(i + 1, end < 0 ? undefined : end).filter((x) => RD_WORD.test(x)).pop();
+        const v = vs.find((/** @type {any} */ r) => r.sep && last && last.toLowerCase() === r.sep) || vs.find((/** @type {any} */ r) => !r.sep);
+        if (v) row.push([s, add({ ...v })]); else { row.push([s, -1]); unknown.push([pi, i, s]); }
+        continue;
+      }
+      const hit = LX[s.toLowerCase()] || (s.endsWith("en") && LX[s.toLowerCase().slice(0, -1)]) || (s.endsWith("n") && LX[s.toLowerCase().slice(0, -1)]) || null;
+      if (hit) row.push([s, add({ ...hit })]); else { row.push([s, -1]); unknown.push([pi, i, s]); }
+    }
+    out.push(row);
+  }
+  let aiN = 0;
+  if (unknown.length && !env.AI_MOCK && (await aiReady(env))) {
+    for (const [pi, row] of out.entries()) {
+      const todo = row.map((x, i) => [x, i]).filter(([x]) => Array.isArray(x) && x[1] === -1); if (!todo.length) continue;
+      const sys = "You annotate German text for Arabic-speaking learners. Reply with JSON only: {\"w\":[[n, lemma, pos, article, plural, infinitive, separable_prefix, arabic, english], ...]} for every numbered word. pos is one of Nomen, Verb, Adjektiv, Adverb, Präposition, Konjunktion, Pronomen, Artikel, Zahl, Name. Give the meaning the word has in THIS sentence (Egyptian-friendly Modern Standard Arabic, short). article/plural only for nouns, infinitive and separable_prefix only for verbs (e.g. «fängt … an» → anfangen, an). Use \"\" when not applicable. If you are not sure of a meaning, give \"\" – never guess.";
+      const numbered = row.map((x, i) => (Array.isArray(x) ? (x[1] === -1 ? `${x[0]}[${i}]` : x[0]) : x)).join("");
+      const r = await llm(env, cfg.ai || {}, sys, [{ role: "user", content: `Level ${lv}. Text:\n${numbered}` }], true).catch(() => null);
+      /** @type {any} */ let J = null; try { J = r && JSON.parse(String(r.text).replace(/^```json|```$/g, "")); } catch {}
+      for (const w of (J && Array.isArray(J.w) ? J.w : [])) {
+        const i = int(w[0], -1), x = row[i]; if (!Array.isArray(x) || x[1] !== -1) continue;
+        const rec = { l: str(w[1], 60) || x[0], p: str(w[2], 20), g: /^(der|die|das)$/.test(w[3]) ? w[3] : "", pl: str(w[4], 60), inf: str(w[5], 60), sep: str(w[6], 20), ar: str(w[7], 120), en: str(w[8], 120), src: "ai" };
+        const chk = LX[rec.l.toLowerCase()];   // the model named a lemma the lexicon knows: the lexicon's article and plural win
+        if (chk) Object.assign(rec, { g: chk.g || rec.g, pl: chk.pl || rec.pl, src: rec.ar ? "ai" : "lex", ar: rec.ar || chk.ar, en: rec.en || chk.en });
+        x[1] = add(rec); aiN++;
+      }
+    }
+  }
+  for (const row of out) for (const x of row) if (Array.isArray(x) && x[1] === -1) x[1] = add({ l: x[0], p: "", g: "", pl: "", inf: "", sep: "", ar: "", en: "", src: "" });
+  const n = out.flat().filter((x) => Array.isArray(x)).length, known = out.flat().filter((x) => Array.isArray(x) && words[x[1]].src).length;
+  return { paras: out, words, stats: { words: n, known, ai: aiN } };
+}
+/** XP once per event (the key decides; a replay or a second device adds nothing). Also a row in points (leaderboard, «my points»).
+ * @param {Env} env @param {number} uid @param {string} ev @param {number} pts @param {string} reason */
+async function xpAdd(env, uid, ev, pts, reason) {
+  if (!(pts > 0)) return 0;
+  // RETURNING gives a row only when the event was really written (meta.changes is not reliable for an ignored insert)
+  const r = await env.DB.prepare("INSERT INTO xp_events (user_id, ev, pts, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id, ev) DO NOTHING RETURNING ev").bind(uid, ev, pts, now()).first();
+  if (!r) return 0;
+  await env.DB.prepare("INSERT INTO points (user_id, created, pts, reason) VALUES (?1,?2,?3,?4)").bind(uid, now(), pts, reason).run();
+  return pts;
+}
+/** days in a row with a «day:» event, ending today or yesterday (UTC) @param {Env} env @param {number} uid */
+async function xpStreak(env, uid) {
+  const from = "day:" + new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+  const days = new Set(((await env.DB.prepare("SELECT ev FROM xp_events WHERE user_id = ?1 AND ev >= ?2 AND ev < 'day;'").bind(uid, from).all()).results || []).map((r) => String(r.ev).slice(4)));
+  let n = 0, d = new Date(); if (!days.has(d.toISOString().slice(0, 10))) d = new Date(Date.now() - 864e5);
+  while (days.has(d.toISOString().slice(0, 10))) { n++; d = new Date(d.getTime() - 864e5); }
+  return n;
+}
+/** the card of an article in a list @param {any} a @param {any} pr */
+const rdCard = (a, pr) => { let src = /** @type {any} */ ({}); try { src = JSON.parse(a.src || "{}"); } catch {}
+  return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: a.img, alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null }; };
+/** @param {any} a @param {number} days */
+const rdActive = (a, days) => a.status === "published" && !!a.published_at && a.published_at > rdSince(days);
+
 async function examStatus(env, uid, level) {
   const as = (await assignmentsFor(env, level)).filter((a) => a.required);
   const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
@@ -1728,6 +1866,96 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  // daily reading (docs/social_reading): active articles (7 days), history, one article with its word records, the quiz graded
+  // here, saved words (independent of the article's life), reports of wrong meanings, XP
+  if (p.startsWith("/api/me/reading") || p.startsWith("/api/me/vocab") || p === "/api/me/xp") {
+    await readTables(env);
+    const cfg = rdCfg(await getSettings(env)), E = await entitlements(env, req, u);
+    if (!rdMay(cfg, E)) return json({ ok: false, error: "off" }, 403);
+    const sp = new URL(req.url).searchParams, b = Mth === "POST" ? await body(req, 8000) : {};
+    /** the article if this student may open it: active, or in their history (opened before); staff also see drafts @param {number} id */
+    const rdGet = async (id) => { const a = /** @type {any} */ (await DB.prepare("SELECT * FROM reading_articles WHERE id = ?1").bind(id).first());
+      const pr = a ? /** @type {any} */ (await DB.prepare("SELECT * FROM reading_progress WHERE user_id = ?1 AND article_id = ?2").bind(u.id, a.id).first()) : null;
+      const live = !!a && rdActive(a, cfg.days), may = !!a && (E.all || live || (!!pr && ["published", "archived"].includes(a.status)));
+      return may ? { a, pr, live } : null; };
+    if (p === "/api/me/reading" && Mth === "GET") {
+      const live = (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status FROM reading_articles WHERE status = 'published' AND published_at > ?1 ORDER BY published_at DESC LIMIT 60").bind(rdSince(cfg.days)).all()).results || [];
+      const mine = (await DB.prepare("SELECT p.article_id, p.opened, p.done, p.best, a.id, a.lv, a.cat, a.title, a.summary, a.img, a.alt, a.minutes, a.published_at, a.src, a.status FROM reading_progress p JOIN reading_articles a ON a.id = p.article_id WHERE p.user_id = ?1 ORDER BY p.opened DESC LIMIT 100").bind(u.id).all()).results || [];
+      const PR = new Map(mine.map((/** @type {any} */ r) => [r.article_id, r]));
+      return json({ ok: true, days: cfg.days, xp: cfg.xp, items: live.map((/** @type {any} */ a) => rdCard(a, PR.get(a.id))), history: mine.map((/** @type {any} */ a) => ({ ...rdCard(a, a), expired: !rdActive(a, cfg.days) })), streak: await xpStreak(env, u.id) });
+    }
+    if (p === "/api/me/reading/a" && Mth === "GET") {
+      const G = await rdGet(int(sp.get("id"))); if (!G) return json({ ok: false, error: "gone" }, 404);
+      const { a, pr, live } = G, done = !!(pr && pr.done);
+      if (!pr && a.status === "published") await DB.prepare("INSERT OR IGNORE INTO reading_progress (user_id, article_id, opened) VALUES (?1,?2,?3)").bind(u.id, a.id, now()).run();
+      const Q = /** @type {any[]} */ (JSON.parse(a.quiz || "[]"));
+      return json({ ok: true, a: { ...rdCard(a, pr), status: a.status, expired: !live, paras: JSON.parse(a.paras), words: JSON.parse(a.words || "[]"), src: JSON.parse(a.src || "{}"),
+        quiz: Q.map((q) => (done ? { q: q.q, o: q.o, a: q.o[q.a], x: q.x || "" } : { q: q.q, o: q.o })), xp: cfg.xp } });
+    }
+    if (p === "/api/me/reading/done" && Mth === "POST") {
+      const G = await rdGet(int(b.id)); if (!G) return json({ ok: false, error: "gone" }, 404);
+      const { a, pr, live } = G, Q = /** @type {any[]} */ (JSON.parse(a.quiz || "[]")), ans = Array.isArray(b.ans) ? b.ans : [];
+      if (await limited(env, "rdq:" + u.id + ":" + a.id, 8, 6 * 3600)) return json({ ok: false, error: "tries" }, 429);
+      const right = Q.map((q, i) => String(ans[i] ?? "") === String(q.o[q.a])), n = Q.length, ok = right.filter(Boolean).length;
+      const score = n ? Math.floor((ok * 100) / n) : 100, pass = ok * 100 >= cfg.pass * n;
+      await DB.prepare("INSERT INTO reading_progress (user_id, article_id, opened, done, best, tries) VALUES (?1,?2,?3,?4,?5,1) ON CONFLICT(user_id, article_id) DO UPDATE SET tries = tries + 1, best = MAX(COALESCE(best, 0), excluded.best), done = COALESCE(done, excluded.done)")
+        .bind(u.id, a.id, now(), pass ? now() : null, score).run();
+      let xp = 0;
+      // XP only while the article is active and only once per event (replays, other devices and expired articles add nothing)
+      if (pass && live && a.status === "published" && !E.all) {
+        xp += await xpAdd(env, u.id, "read:" + a.id, cfg.xp.read, "reading");
+        if (n) xp += await xpAdd(env, u.id, "quiz:" + a.id, cfg.xp.quiz, "reading quiz");
+        if (n && ok === n) xp += await xpAdd(env, u.id, "perfect:" + a.id, cfg.xp.perfect, "reading quiz 100%");
+        xp += await xpAdd(env, u.id, "day:" + now().slice(0, 10), cfg.xp.day, "streak day");
+      }
+      return json({ ok: true, score, pass, need: cfg.pass, right, keys: pass || (pr && pr.done) ? Q.map((q) => ({ a: q.o[q.a], x: q.x || "" })) : null, xp, expired: !live, streak: await xpStreak(env, u.id) });
+    }
+    if (p === "/api/me/reading/report" && Mth === "POST") {
+      const G = await rdGet(int(b.a)); if (!G) return json({ ok: false, error: "gone" }, 404);
+      if (await limited(env, "rdrep:" + u.id, 20, 86400)) return json({ ok: false, error: "many" }, 429);
+      await DB.prepare("INSERT INTO reports (user_id, kind, ref, note, created) VALUES (?1,'word',?2,?3,?4)").bind(u.id, `${G.a.id}:${int(b.pi)}:${int(b.ti)}`, str(b.note, 300), now()).run();
+      return json({ ok: true });
+    }
+    if (p === "/api/me/vocab" && Mth === "POST") {
+      // the word record comes from the stored article, not from the browser
+      const G = await rdGet(int(b.a)); if (!G) return json({ ok: false, error: "gone" }, 404);
+      const row = (JSON.parse(G.a.paras) || [])[int(b.pi)] || [], tok = row[int(b.ti)], W = JSON.parse(G.a.words || "[]");
+      if (!Array.isArray(tok) || !W[tok[1]]) return json({ ok: false, error: "word" }, 400);
+      if (((await DB.prepare("SELECT COUNT(*) n FROM user_vocab WHERE user_id = ?1").bind(u.id).first()) || { n: 0 }).n >= 5000) return json({ ok: false, error: "full" }, 400);
+      const w = W[tok[1]], text = row.map((/** @type {any} */ x) => (Array.isArray(x) ? x[0] : x)).join(""), at = row.slice(0, int(b.ti)).map((/** @type {any} */ x) => (Array.isArray(x) ? x[0] : x)).join("").length;
+      const st = Math.max(0, text.lastIndexOf(".", at - 1) + 1, text.lastIndexOf("!", at - 1) + 1, text.lastIndexOf("?", at - 1) + 1), en = [".", "!", "?"].map((c) => text.indexOf(c, at)).filter((i) => i >= 0);
+      const sentence = text.slice(st, en.length ? Math.min(...en) + 1 : text.length).trim().slice(0, 400);
+      await DB.prepare("INSERT INTO user_vocab (user_id, lemma, info, sentence, article_id, created, box, due) VALUES (?1,?2,?3,?4,?5,?6,0,?6) ON CONFLICT(user_id, lemma) DO UPDATE SET info = excluded.info, sentence = excluded.sentence, article_id = excluded.article_id")
+        .bind(u.id, str(w.l, 60), JSON.stringify({ ...w, s: tok[0], lv: G.a.lv }), sentence, G.a.id, now()).run();
+      return json({ ok: true, lemma: w.l });
+    }
+    if (p === "/api/me/vocab" && Mth === "GET") {
+      const q = str(sp.get("q"), 40), lv = str(sp.get("lv"), 3), stf = str(sp.get("st"), 8), page = Math.max(0, int(sp.get("page"))), t = now();
+      const where = ["v.user_id = ?1"], args = [u.id];
+      if (q) { args.push("%" + q.replace(/[%_]/g, "") + "%"); where.push(`(v.lemma LIKE ?${args.length} OR v.info LIKE ?${args.length})`); }
+      if (RD_LV.includes(lv)) { args.push(`%"lv":"${lv}"%`); where.push(`v.info LIKE ?${args.length}`); }
+      if (stf === "due") { args.push(t); where.push(`v.due <= ?${args.length} AND v.box < 5`); }
+      if (stf === "learned") where.push("v.box >= 5");
+      const items = ((await DB.prepare(`SELECT v.id, v.lemma, v.info, v.sentence, v.article_id, v.created, v.box, v.due, a.title FROM user_vocab v LEFT JOIN reading_articles a ON a.id = v.article_id WHERE ${where.join(" AND ")} ORDER BY v.created DESC LIMIT 50 OFFSET ${page * 50}`).bind(...args).all()).results || [])
+        .map((/** @type {any} */ r) => ({ ...r, info: JSON.parse(String(r.info || "{}")) }));
+      const c = /** @type {any} */ (await DB.prepare("SELECT COUNT(*) total, SUM(CASE WHEN box >= 5 THEN 1 ELSE 0 END) learned, SUM(CASE WHEN box < 5 AND due <= ?2 THEN 1 ELSE 0 END) due FROM user_vocab WHERE user_id = ?1").bind(u.id, t).first());
+      return json({ ok: true, items, total: c.total || 0, learned: c.learned || 0, due: c.due || 0, page });
+    }
+    if (p === "/api/me/vocab/review" && Mth === "POST") {
+      const v = /** @type {any} */ (await DB.prepare("SELECT id, box FROM user_vocab WHERE id = ?1 AND user_id = ?2").bind(int(b.id), u.id).first()); if (!v) return json({ ok: false }, 404);
+      const box = b.ok ? Math.min(6, (v.box || 0) + 1) : 0, wait = b.ok ? [0, 1, 2, 4, 8, 16, 32][box] * 864e5 : 10 * 6e4;
+      await DB.prepare("UPDATE user_vocab SET box = ?3, due = ?4 WHERE id = ?1 AND user_id = ?2").bind(v.id, u.id, box, new Date(Date.now() + wait).toISOString()).run();
+      return json({ ok: true, box });
+    }
+    if (p === "/api/me/vocab/del" && Mth === "POST") { await DB.prepare("DELETE FROM user_vocab WHERE id = ?1 AND user_id = ?2").bind(int(b.id), u.id).run(); return json({ ok: true }); }
+    if (p === "/api/me/xp" && Mth === "GET") {
+      const t = /** @type {any} */ (await DB.prepare("SELECT COALESCE(SUM(pts), 0) n FROM xp_events WHERE user_id = ?1").bind(u.id).first());
+      const recent = (await DB.prepare("SELECT ev, pts, created FROM xp_events WHERE user_id = ?1 ORDER BY created DESC LIMIT 20").bind(u.id).all()).results;
+      return json({ ok: true, total: t.n, streak: await xpStreak(env, u.id), recent });
+    }
+    return json({ ok: false }, 404);
+  }
+
   // the mastery course (courseState): where the student is, a graded check of one lesson, the vocabulary questions of a text
   if (p === "/api/me/course" || p === "/api/me/course/voc" || p === "/api/me/course/check") {
     const E = await entitlements(env, req, u), sp = new URL(req.url).searchParams, b = Mth === "POST" ? await body(req, 20000) : {};
@@ -1842,7 +2070,7 @@ async function studentApi(req, env, p, ctx) {
     if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
-    return json({ ok: true, ent, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    return json({ ok: true, ent, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "ده وضع معاينة: الاختبار مش بيتسجل ولا بيروح للمراجعة. جرّبه بحساب طالب لو عاوز تشوف النتيجة." }, 400);
@@ -2162,6 +2390,48 @@ async function staffApi(req, env, p, staff) {
   const canSee = async (uid) => !!(await DB.prepare(`SELECT u.id FROM users u WHERE u.id = ?1${mineOnly}`).bind(int(uid)).first());
   // the mastery course of one student, lesson by lesson and week by week (the admin and the student's trainer); the admin
   // can record a documented decision that weeks 1..upto count as complete (audited; 0 removes it)
+  // daily reading, admin: every article (draft, published, expired, archived), editor with word analysis, publish / archive /
+  // republish, reports of wrong word meanings. Admin only; every change is in the audit log.
+  if (p === "/api/admin/reading") {
+    if (!isAdmin) return json({ ok: false, error: "دي صلاحية الأدمن بس" }, 403);
+    await readTables(env); const S = await getSettings(env), cfg = rdCfg(S);
+    if (Mth === "GET") {
+      const q = new URL(req.url).searchParams;
+      if (q.get("id")) { const a = /** @type {any} */ (await DB.prepare("SELECT * FROM reading_articles WHERE id = ?1").bind(int(q.get("id"))).first());
+        return a ? json({ ok: true, a: { ...a, paras: JSON.parse(a.paras), words: JSON.parse(a.words || "[]"), quiz: JSON.parse(a.quiz || "[]"), src: JSON.parse(a.src || "{}"), checks: JSON.parse(a.checks || "{}"), active: rdActive(a, cfg.days) } }) : json({ ok: false }, 404); }
+      if (q.get("reports")) return json({ ok: true, reports: (await DB.prepare("SELECT r.id, r.ref, r.note, r.created, r.status, u.name FROM reports r JOIN users u ON u.id = r.user_id WHERE r.status = 'open' ORDER BY r.id DESC LIMIT 100").all()).results });
+      const st = str(q.get("status"), 12), since = rdSince(cfg.days);
+      const cond = st === "active" ? "status = 'published' AND published_at > ?1" : st === "expired" ? "status = 'published' AND published_at <= ?1" : ["draft", "archived"].includes(st) ? `status = '${st}' AND ?1 = ?1` : "?1 = ?1";
+      const rows = (await DB.prepare(`SELECT id, lv, cat, title, status, published_at, created, updated, minutes, img FROM reading_articles WHERE ${cond} ORDER BY id DESC LIMIT 100`).bind(since).all()).results || [];
+      const live = /** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM reading_articles WHERE status = 'published' AND published_at > ?1").bind(since).first());
+      return json({ ok: true, days: cfg.days, enabled: !!cfg.enabled, active: live.n, cats: RD_CATS, items: rows.map((/** @type {any} */ r) => ({ ...r, active: rdActive(r, cfg.days) })) });
+    }
+    const b = await body(req, 120000), act = str(b.action, 12);
+    if (act === "save") {
+      const lv = str(b.lv, 3), title = str(b.title, 160), paras = String(b.text || "").replace(/\r/g, "").split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 40);
+      if (!RD_LV.includes(lv) || title.length < 3 || !paras.length) return json({ ok: false, error: "المستوى والعنوان والنص لازم" }, 400);
+      const quiz = (Array.isArray(b.quiz) ? b.quiz : []).slice(0, 12).map((/** @type {any} */ q) => ({ q: str(q.q, 300), o: (Array.isArray(q.o) ? q.o : []).map((/** @type {any} */ o) => str(o, 160)).filter(Boolean).slice(0, 5), a: int(q.a), x: str(q.x, 400) }))
+        .filter((/** @type {any} */ q) => q.q && q.o.length >= 2 && q.a >= 0 && q.a < q.o.length);
+      const src = { name: str(b.src && b.src.name, 120), url: /^https:\/\//.test(String(b.src && b.src.url)) ? str(b.src.url, 400) : "", lic: str(b.src && b.src.lic, 80), lic_url: /^https:\/\//.test(String(b.src && b.src.lic_url)) ? str(b.src.lic_url, 300) : "" };
+      const A = await rdAnalyze(env, S, paras, lv), words = paras.join(" ").split(/\s+/).length;
+      const vals = [lv, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", title, str(b.summary, 400), JSON.stringify(A.paras), JSON.stringify(A.words), JSON.stringify(quiz), JSON.stringify(src), /^(\/|https:\/\/)/.test(String(b.img || "")) ? str(b.img, 300) : "", str(b.alt, 300), Math.max(1, Math.round(words / 120)), now(), JSON.stringify(A.stats)];
+      let id = int(b.id);
+      if (id) await DB.prepare("UPDATE reading_articles SET lv=?2, cat=?3, title=?4, summary=?5, paras=?6, words=?7, quiz=?8, src=?9, img=?10, alt=?11, minutes=?12, updated=?13, checks=?14 WHERE id = ?1").bind(id, ...vals).run();
+      else id = /** @type {any} */ (await DB.prepare("INSERT INTO reading_articles (lv, cat, title, summary, paras, words, quiz, src, img, alt, minutes, created, checks, status, by) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,'draft',?14) RETURNING id").bind(...vals, "admin").first()).id;
+      await audit(env, staff, "reading.save", id, { title, lv, words: A.stats });
+      return json({ ok: true, id, stats: A.stats });
+    }
+    if (act === "report") { await DB.prepare("UPDATE reports SET status = 'done' WHERE id = ?1 AND kind = 'word'").bind(int(b.id)).run(); await audit(env, staff, "reading.report", int(b.id), {}); return json({ ok: true }); }
+    const id = int(b.id), a = /** @type {any} */ (await DB.prepare("SELECT id, status, published_at FROM reading_articles WHERE id = ?1").bind(id).first());
+    if (!a) return json({ ok: false }, 404);
+    // publish: keeps the first publication time; republish: a new 7-day life from now (history, words and XP are untouched)
+    if (act === "publish") await DB.prepare("UPDATE reading_articles SET status = 'published', published_at = COALESCE(published_at, ?2), updated = ?2 WHERE id = ?1").bind(id, now()).run();
+    else if (act === "republish") await DB.prepare("UPDATE reading_articles SET status = 'published', published_at = ?2, updated = ?2 WHERE id = ?1").bind(id, now()).run();
+    else if (act === "archive") await DB.prepare("UPDATE reading_articles SET status = 'archived', updated = ?2 WHERE id = ?1").bind(id, now()).run();
+    else return json({ ok: false, error: "action" }, 400);
+    await audit(env, staff, "reading." + act, id, {});
+    return json({ ok: true });
+  }
   if (p === "/api/admin/course") {
     if (Mth === "GET") {
       const q = new URL(req.url).searchParams, uid = int(q.get("user"));
@@ -2363,6 +2633,10 @@ async function staffApi(req, env, p, staff) {
         const receipts = (await DB.prepare("SELECT receipt_key FROM shop_orders WHERE user_id = ?1 AND receipt_key IS NOT NULL").bind(u.id).all()).results.map((r) => r.receipt_key);
         const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
+        // the course and reading data (their tables exist only once the module was used: a missing table would fail the whole batch)
+        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports"];
+        const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
+        for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
         await DB.batch(del);
         for (const k of receipts) { try { await env.UPLOADS.delete(k); } catch {} }

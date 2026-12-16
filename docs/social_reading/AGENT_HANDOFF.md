@@ -8,9 +8,12 @@ the chat history.
 - Repository `ahmedhan1/easy-german-b1`, branch `claude/peaceful-hopper-z1wh4p`. No PR (the owner has not asked for one).
 - Production: unchanged by this package. Nothing is deployed, migrated or switched on.
 - Done: Phase 0. See `AUDIT.md`, `DECISIONS.md`, `ROADMAP.md` and `RISKS_AND_APPROVALS.md`.
-- In progress: **M1 reading core** (Worker module `readTables` … `rdActive` and the routes `/api/me/reading*`,
-  `/api/me/vocab*`, `/api/me/xp` and `/api/admin/reading`; client `public/app/reading.js`; test `tests/reading.js`;
-  migration `migrations/0014_reading.sql`).
+- Done: **M1 reading core** (Worker module `readTables` … `rdActive` and the routes `/api/me/reading*`, `/api/me/vocab*`,
+  `/api/me/xp` and `/api/admin/reading`; client `public/app/reading.js`; test `tests/reading.js`, 73 checks, local only;
+  migration `migrations/0014_reading.sql`, not applied in production). Mutation-proved: lifecycle boundary, XP replay, and
+  account deletion (reading and course data are now deleted with a test account).
+- Lesson learnt: do not change `public/_worker.js` with `sed -i` or `cp` while the local server runs. The file watcher stops
+  reloading and the server keeps the old code; edit in place (Python write) or restart the server.
 - The flag `settings.reading.enabled` defaults to **off**. While it is off, students see no tab and the API answers 403. Staff
   and preview accounts can always open it.
 
@@ -34,12 +37,10 @@ python3 tools/stamp_assets.py                                                   
 
 ## Next exact steps
 
-1. Finish M1: run `tests/reading.js` and fix any failures, add it to `full_check.sh`, `durations.tsv` and
-   `tests/README.md`, run the fast check, commit and push.
-2. M2 (my words is mostly done in M1): flash-card polish, collections.
-3. M3 pipeline: source registry (Wikipedia, Wikinews), briefs, generation, checks, drafts, the daily lock `reading_runs`, and
+1. M2 (my words is mostly done in M1): flash-card polish, collections.
+2. M3 pipeline: source registry (Wikipedia, Wikinews), briefs, generation, checks, drafts, the daily lock `reading_runs`, and
    the admin pipeline page. Tests run under AI_MOCK.
-4. M4 images, M5 knowledge centre, M6–M7 community, M8 rewards, M9 analytics and the regression.
+3. M4 images, M5 knowledge centre, M6–M7 community, M8 rewards, M9 analytics and the regression.
 
 ## Pending owner decisions
 

@@ -114,6 +114,8 @@
   }
   // the learning area (learn.js): path, reading, writing, exam training, videos – static content, open to every student
   const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, ent: ME.ent, uid: ME.user.id, level: ME.level || (ME.placement && ME.placement.level) || "" });
+  // daily reading (reading.js): only when the server says this account may read (settings.reading)
+  const DR = ME.reading && window.DDReading ? window.DDReading({ V, lang, esc, icon, api, post, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` }) : null;
   const DI = window.DDInterview({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, uid: ME.user.id });
   DL.labels.interview = DI.label; DL.labels.interviewX = DI.labelX;
   const DH = window.DDHire({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
@@ -127,13 +129,14 @@
   // sections outside this account's plan (server: plan_access): the tab stays visible with a lock and opens the packages
   const SECK = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
   const secOff = (k) => canLearn && !ENT.all && SECK.includes(k) && Array.isArray(ENT.sec) && !ENT.sec.includes(k);
+  if (DR) { const i = tabs.findIndex((t) => t[0] === "words"); tabs.splice(i >= 0 ? i + 1 : tabs.length, 0, ["mag", "sparkles"]); }
   tabs.forEach((t) => { if (secOff(t[0])) t[2] = 1; });
   // Train to Hire is a separate course (its own package): a subscriber or a free-trial student without it gets no locked
   // tab in the menu (the trial lists it nowhere); the shop and the «after subscribing» group of a new account show it
   if (active && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
-  const lab = (k) => (k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
+  const lab = (k) => (k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
   const MN = { ar: { menu: "القائمة", close: "قفل", main: "التنقل الرئيسي" }, en: { menu: "Menu", close: "Close", main: "Main navigation" }, de: { menu: "Menü", close: "Schließen", main: "Hauptnavigation" } }[lang];
   const BK = (active ? ["home", "learn", "hw", "msgs"] : onTrial ? ["home", "learn", "shop", "msgs"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
   $("#nav").innerHTML = `<a href="/" aria-label="dabei Deutsch"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs" id="navSheet" aria-label="${MN.menu}"><div class="mhead"><b>${MN.menu}</b><button type="button" class="mx" data-mclose aria-label="${MN.close}">${icon("x")}</button></div>${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${lab(k)}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}<button type="button" class="mout" data-logout>${icon("logout")} ${X.out}</button></div>
@@ -504,7 +507,7 @@
         if (res.ok) { $("#pfN").value = ""; $("#pfC").value = ""; if (d.email !== undefined) { U.email = d.email; U.email_verified = false; } if (d.lang !== lang) I18N.set(d.lang); } };
     },
   };
-  Object.assign(views, DL.views);
+  Object.assign(views, DL.views); if (DR) Object.assign(views, DR.views);
   views.interview = (id) => DI.views.interview(id);
   views.hire = (id, step) => DH.view(id, step);
   // packages with their prices (same list as the home page), each with its own WhatsApp button

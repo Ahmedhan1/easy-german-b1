@@ -12,7 +12,7 @@ const src = fs.readFileSync(path.join(plat, 'public', '_worker.js'), 'utf8');
 // tables the Worker creates on first use (not in schema/migrations) are created the same way here
 for (const m of src.matchAll(/prepare\("((?:CREATE (?:TABLE|INDEX) IF NOT EXISTS|ALTER TABLE \w+ ADD COLUMN)[^"]*)"\)/g)) try { db.exec(m[1]); } catch {}
 // tables that grow with students, attempts or traffic: a full read of these on a request path does not scale
-const GROW = new Set(['course_progress', 'course_tries', 'course_override', 'users', 'mail_log', 'submissions', 'bookings', 'enrollments', 'exams', 'points', 'arcade_runs', 'learn_progress', 'shop_orders', 'email_tokens', 'exam_attempts', 'messages', 'leads', 'audit', 'life_log', 'l60_log', 'downloads']);
+const GROW = new Set(['xp_events', 'user_vocab', 'reading_progress', 'course_progress', 'course_tries', 'course_override', 'users', 'mail_log', 'submissions', 'bookings', 'enrollments', 'exams', 'points', 'arcade_runs', 'learn_progress', 'shop_orders', 'email_tokens', 'exam_attempts', 'messages', 'leads', 'audit', 'life_log', 'l60_log', 'downloads']);
 // statements that may read a whole table, with the reason (matched by their start)
 const ALLOW = [
   ["SELECT id, name FROM users WHERE role = 'trainer'", 'admin panel only: trainer list'],
