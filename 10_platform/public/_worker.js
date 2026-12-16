@@ -1560,7 +1560,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "bm"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB);
     const t = Date.now();

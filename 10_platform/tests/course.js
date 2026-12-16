@@ -43,12 +43,14 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     const n1 = (await rowsOf(p, 1)).length;
     await p.click('#cPro [data-lgo]'); await p.waitForSelector('#cNav');
     ok(lg + ': «start» opens week 1, lesson 1 of ' + n1, new RegExp(`1\\D+1\\D+${n1}\\b`).test(await p.$eval('#cNav .cpos', (e) => e.textContent)), await p.$eval('#cNav .cpos', (e) => e.textContent));
-    ok(lg + ': first lesson has «next» and no «previous»', (await p.$$('#cNav .btn.navy')).length === 1 && (await p.$$('#cNav .btn.soft')).length === 1);
+    ok(lg + ': first lesson has «next» and no «previous»', (await p.$$('#cNav .btn.navy')).length === 1 && (await p.$$('#cNav .btn.soft:not(#cBm)')).length === 1);
     ok(lg + ': lesson page fits the screen', (await over()) <= 1);
     await p.click('#cNav .btn.navy'); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
-    ok(lg + ': «next» goes to lesson 2, which has «previous»', (await p.$$('#cNav .btn')).length === 3);
+    ok(lg + ': «next» goes to lesson 2, which has «previous»', (await p.$$('#cNav .btn:not(#cBm)')).length === 3);
+    if (lg === 'en') { await p.click('#cBm'); ok('en: «save lesson» marks the lesson as saved', (await p.getAttribute('#cBm', 'aria-pressed')) === 'true' && /Saved/.test(await p.textContent('#cBm'))); await p.waitForTimeout(1800); }
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('#cPro');
     ok(lg + ': «course outline» leads back to the course', !!(await p.$('.cw')));
+    if (lg === 'en') ok('en: the saved lesson is listed on the course page', (await p.$$('#cBms [data-lgo]')).length === 1);
     await c.close();
   }
   // progress from another device (server store): the first lesson is done → course moves on, Home names the same step
@@ -60,6 +62,11 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     const sv = await p.evaluate((id) => fetch('/api/me/learn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: { gram: { [id]: 90 } } }) }).then((x) => x.json()), first.id);
     ok('progress stored on the server', sv.ok, JSON.stringify(sv).slice(0, 80));
     await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('.cw');
+    ok('the saved lesson follows to the other device (server)', (await p.$$('#cBms [data-lgo]')).length === 1);
+    await p.click('#cBms [data-lgo]'); await p.waitForSelector('#cBm'); await p.click('#cBm');
+    ok('a saved lesson can be removed again', (await p.getAttribute('#cBm', 'aria-pressed')) === 'false');
+    await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('.cw');
+    ok('removed lesson no longer listed', !(await p.$('#cBms')));
     const pct = await p.$eval('#cPro b', (e) => e.textContent), rows = await rowsOf(p, 1);
     ok('done lesson is ticked and the course shows progress', rows[0].ok && /[1-9]\d*%/.test(pct), pct);
     const nx = await p.$eval('#cPro [data-lgo]', (e) => e.dataset.lgo);

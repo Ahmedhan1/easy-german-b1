@@ -56,7 +56,7 @@ Books (separate Worker):
 | LX-05 | Medium | Content | Grammar topics A1 10, A2 8, B1 8, B2 6: in 12-week levels some weeks bring no new grammar topic | course outline A2–B2 | Open: about 4 topics more for A2/B1 and 6 for B2 (same format: rule, forms, mistakes, 6 exercises, 2 checked videos) |
 | LX-06 | Low | Video | B2 has 1 episode in «Series» (B1 has 10) | `fun.json` | Open: research and check B2 videos (official embeds only) |
 | LX-07 | Medium | Admin | Learning content is static JSON built by tools. There is no admin editor for courses, modules or lessons, and no draft/publish, scheduling or versioning in the panel | `/admin/` | Open: needs new database tables (needs owner approval) |
-| LX-08 | Low | Learning UX | No bookmarks / «saved lessons» in the app (the books have bookmarks) | — | Open |
+| LX-08 | Low | Learning UX | No bookmarks / «saved lessons» in the app (the books have bookmarks) | — | **Fixed**: «Save lesson» on every course lesson; saved lessons listed on the course page; kept with the progress on the server (key `bm`), so they follow to other devices; removable |
 | LX-09 | Low | Video | Video watch position is not kept; an episode counts as done when the student marks it | series page | Open |
 | LX-10 | Info | Devices | Checked in Chromium phone emulation only; no real Android device is reachable from this environment (AD1) | — | Open: check on a real Android phone |
 | LX-11 | Low | Navigation | On a phone, a grammar lesson opened from the course lights up «Menu» in the bottom bar (grammar lives in the menu) rather than «Learning path» | phone screenshot below | Open (cosmetic) |
@@ -93,7 +93,7 @@ Screenshot of a lesson on a phone: `qa/evidence-private/lx/after_phone_lesson.pn
 
 ### Tests
 
-`10_platform/tests/course.js` (new, in `full_check.sh` and the tests README) passed 35 of 35 locally, Arabic phone and English desktop. It checks:
+`10_platform/tests/course.js` (new, in `full_check.sh` and the tests README) passed 40 of 40 locally, Arabic phone and English desktop. It checks:
 - 8 weeks for A1.
 - Overview content.
 - The skill library still below the course.
@@ -105,6 +105,7 @@ Screenshot of a lesson on a phone: `qa/evidence-private/lx/after_phone_lesson.pn
 - No horizontal overflow.
 - «Start» opens lesson 1 of *n*; next and previous; back to the outline.
 - Progress saved from another device ticks the lesson and moves «continue»; Home names the same lesson.
+- A lesson can be saved, appears on the course page and on a second device, and can be removed again.
 - No JS errors.
 
 The test was shown to catch the defect: with the course switched off (`canCourse` returning false) it fails.
