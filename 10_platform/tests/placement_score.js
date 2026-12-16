@@ -56,7 +56,8 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
   // ---------- 2. the real page ----------
   let chromium; try { ({ chromium } = require('playwright')); } catch { console.log('(playwright not found: page and server parts skipped)'); }
   const up = chromium && await fetch(L + '/test/').then((r) => r.ok).catch(() => false);
-  if (!up) { console.log('(no local site on ' + L + ': page and server parts skipped)'); }
+  // without the site the run fails (a skipped part must not look green); UNIT_ONLY=1 runs part 1 alone on purpose
+  if (!up) { if (!process.env.UNIT_ONLY) ok('the local site answers on ' + L + ' (parts 2–3)', false); else console.log('(UNIT_ONLY: page and server parts not run)'); }
   else {
     const browser = await chromium.launch();
     // robot: 'right' answers every question right; 'first' always the first option shown; 'toA2' right up to A2, first option above
@@ -66,7 +67,7 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
       await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
       await p.goto(L + '/test/?lang=de'); await p.waitForSelector('#go');
       await p.selectOption('#goal', { index: 1 }); await p.selectOption('#self', String(self)); await p.click('#go');
-      const seen = [];
+      const seen = [], moved = [0, 0];
       for (let step = 0; step < 40; step++) {
         await p.waitForSelector('#nx, #rf, #sendL, #skip', { timeout: 15000 });
         const t = await p.$eval('#app', (e) => (e.querySelector('.tcard .eyebrow') || e).textContent.slice(0, 120));
@@ -81,15 +82,17 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
             const right = it && [...ins].find((i) => +i.value === it.a);
             const low = it && (it.lv === 'A1' || it.lv === 'A2');
             (mode === 'right' || (mode === 'toA2' && low) ? right : ins[0]).click(); out.push(it ? it.lv : '?');
+            if (ins.length > 2) window.__moved = (window.__moved || 0) + ([...ins].some((x, k) => +x.value !== k) ? 1 : 0), window.__multi = (window.__multi || 0) + 1;
           });
           return out;
         }, mode);
         if (/Grammatik/.test(t)) seen.push(...lvs);
+        const mv = await p.evaluate(() => [window.__moved || 0, window.__multi || 0]); moved[0] += mv[0]; moved[1] += mv[1]; await p.evaluate(() => { window.__moved = 0; window.__multi = 0; });
         await p.click('#nx');
       }
       await p.waitForSelector('#rf, #sendL', { timeout: 15000 });
       const lvl = await p.evaluate(() => localStorage.getItem('dd_level'));
-      await ctx.close(); return { lvl: String(lvl || ''), seen, errs };
+      await ctx.close(); return { lvl: String(lvl || ''), seen, errs, moved };
     };
     const essay = 'Sehr geehrte Damen und Herren, ich habe im letzten Monat einen Intensivkurs an Ihrer Schule besucht und bin leider sehr unzufrieden. Obwohl im Prospekt zwölf Teilnehmer versprochen wurden, waren wir fast zwanzig Personen im Raum. Außerdem fiel der Unterricht dreimal aus, ohne dass wir rechtzeitig informiert wurden. Deshalb konnte ich mich nicht richtig auf meine Prüfung vorbereiten, und ich musste einen neuen Termin bezahlen. Einerseits verstehe ich, dass Lehrkräfte krank werden können, andererseits erwarte ich als Kundin eine zuverlässige Organisation. Ich bitte Sie daher, mir einen Teil der Kursgebühr zu erstatten oder mir einen kostenlosen Aufbaukurs anzubieten. Sollte ich bis Ende des Monats nichts von Ihnen hören, werde ich mich an die Verbraucherzentrale wenden. Ich freue mich auf Ihre baldige Antwort, weil ich die Angelegenheit gern schnell klären möchte. Mit freundlichen Grüßen';
     ok('the B2 letter of the robot is long enough (≥ 120 words)', SC.writingOf(essay, 120).words >= 120, String(SC.writingOf(essay, 120).words));
@@ -97,6 +100,7 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
     ok('page: every answer right with a B2 complaint letter → B2', /^B2 /.test(R.lvl), R.lvl);
     ok('page: a run that climbs to B2 also asks A1 (floor check)', R.seen.includes('A1') && R.seen.includes('A2'), R.seen.join(','));
     ok('page: no script errors (right)', !R.errs.length, R.errs.join(' | '));
+    ok('page: options of 3+ choices appear in a new order (the right answer is not always in the same place)', R.moved[1] >= 10 && R.moved[0] >= R.moved[1] / 2, R.moved.join(' of '));
     R = await robot('first', 1, 'Hallo Anna, ich kann am Samstag nicht kommen, weil ich arbeiten muss. Hast du am Sonntag Zeit?');
     ok('page: always the first option (options shuffled) → A1 at most', /A1\.[12]$/.test(R.lvl), R.lvl);
     R = await robot('toA2', 1, 'Liebe Mona, am Samstag war ich auf der Hochzeit von meinem Cousin. Viele Leute waren da, weil die Familie sehr groß ist. Wir haben getanzt und viel gegessen, aber die Musik war zu laut. Trotzdem war es ein schöner Abend und ich bin erst um drei Uhr nach Hause gekommen. Wie war dein Wochenende? Viele Grüße');
