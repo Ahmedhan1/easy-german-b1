@@ -1606,7 +1606,7 @@ async function readTables(env) {
   RDT = true;
 }
 /** @param {any} s */
-const rdCfg = (s) => ({ enabled: false, who: "enrolled", days: 7, pass: 60, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, ...((s && s.reading) || {}) });
+const rdCfg = (s) => ({ enabled: false, who: "enrolled", days: 7, pass: 60, auto: false, daily: false, target: 5, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, ...((s && s.reading) || {}) });
 /** @param {number} days */
 const rdSince = (days) => new Date(Date.now() - days * 864e5).toISOString();
 // who may read: staff and preview always; students when the module is on and (who = all, or they have an open level)
@@ -1717,6 +1717,101 @@ const rdCard = (a, pr) => { let src = /** @type {any} */ ({}); try { src = JSON.
   return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: a.img, alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null }; };
 /** @param {any} a @param {number} days */
 const rdActive = (a, days) => a.status === "published" && !!a.published_at && a.published_at > rdSince(days);
+
+// ---- Reading pipeline (M3): brief → original article at a CEFR level → checks → draft, or published when «auto» is on and
+// every check passes. A brief holds the facts and the source (with its licence) that an editor took from a source the owner
+// allowed; the model writes its own text from those facts only. One automatic run per UTC day (reading_runs: the first
+// insert of the day wins); fewer good briefs make fewer articles, never filler.
+/** @type {Record<string, number[]>} */
+const RD_RANGE = { A1: [70, 260, 11], A2: [110, 340, 13], B1: [180, 500, 17], B2: [240, 680, 22], C1: [300, 900, 28] };   // words min, max, average sentence length
+let RDP = false;   // the pipeline tables exist
+/** @param {Env} env */
+async function rdPipeTables(env) {
+  if (RDP) return;
+  await env.DB.batch([
+    "CREATE TABLE IF NOT EXISTS reading_briefs (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, topic TEXT NOT NULL, cat TEXT, lv TEXT, facts TEXT NOT NULL, src TEXT, status TEXT NOT NULL DEFAULT 'new', reason TEXT, article_id INTEGER)",
+    "CREATE INDEX IF NOT EXISTS reading_briefs_new ON reading_briefs (status, id)",
+    "CREATE TABLE IF NOT EXISTS reading_runs (day TEXT PRIMARY KEY, started TEXT NOT NULL, finished TEXT, state TEXT)",
+  ].map((s) => env.DB.prepare(s))).catch(() => {});
+  RDP = true;
+}
+/** @param {any} t */
+const rdWordsOf = (t) => String(t).toLowerCase().match(/[a-zäöüß]{2,}/g) || [];
+/** the checks of a generated article; every failure has a reason (fail closed) @param {any} G @param {any} brief @param {string[]} recent */
+function rdChecks(G, brief, recent) {
+  const out = [], lv = brief.lv, R = RD_RANGE[lv] || RD_RANGE.B1, text = (Array.isArray(G.paras) ? G.paras : []).join(" "), words = rdWordsOf(text);
+  const sents = text.split(/(?<=[.!?])\s+/).filter((/** @type {string} */ s) => s.trim()), avg = sents.length ? words.length / sents.length : 99;
+  if (!G.title || !Array.isArray(G.paras) || G.paras.length < 2) out.push("structure: title and at least 2 paragraphs");
+  if (words.length < R[0] || words.length > R[1]) out.push(`length: ${words.length} words (${lv}: ${R[0]}–${R[1]})`);
+  if (avg > R[2]) out.push(`sentences: ${avg.toFixed(1)} words on average (${lv}: at most ${R[2]})`);
+  const Q = Array.isArray(G.quiz) ? G.quiz : [];
+  if (Q.length < 3) out.push("quiz: at least 3 questions");
+  const tw = new Set(words);
+  Q.forEach((/** @type {any} */ q, /** @type {number} */ i) => { const right = q && Array.isArray(q.o) ? q.o[q.a] : null;
+    if (!right || q.o.length < 3 || new Set(q.o).size !== q.o.length) out.push(`quiz ${i + 1}: three different options with one answer`);
+    else if (!rdWordsOf(right).filter((w) => w.length >= 4).some((w) => tw.has(w))) out.push(`quiz ${i + 1}: the answer is not supported by the text`); });
+  // own wording: no run of 12 words copied from the brief
+  const sw = rdWordsOf(brief.facts), grams = new Set(); for (let i = 0; i + 12 <= sw.length; i++) grams.add(sw.slice(i, i + 12).join(" "));
+  for (let i = 0; i + 12 <= words.length; i++) if (grams.has(words.slice(i, i + 12).join(" "))) { out.push("wording: 12 or more words in a row copied from the source"); break; }
+  // the same topic again within 30 days (title words, Jaccard ≥ 0.6)
+  const tset = new Set(rdWordsOf(G.title).filter((w) => w.length > 3));
+  for (const t of recent) { const o = new Set(rdWordsOf(t).filter((w) => w.length > 3)), inter = [...tset].filter((w) => o.has(w)).length, uni = new Set([...tset, ...o]).size;
+    if (uni && inter / uni >= 0.6) { out.push("duplicate: a recent article has nearly the same title: " + t); break; } }
+  if (!G.factcheck || G.factcheck.ok !== true) out.push("facts: " + ((G.factcheck && G.factcheck.issues) || ["not confirmed"]).slice(0, 3).join("; "));
+  return out;
+}
+/** write one article from a brief @param {Env} env @param {any} S @param {any} brief */
+async function rdWrite(env, S, brief) {
+  if (env.AI_MOCK) {
+    // local tests: a mechanical rewrite (every sentence after the first gets a connector, so no 12 words stay in a row);
+    // «[mock-copy]» keeps the brief verbatim and «[mock-unsure]» makes the fact check fail, to test those checks
+    const copy = /\[mock-copy\]/.test(brief.facts), s = String(brief.facts).replace(/\[mock-[a-z]+\]\s*/g, "").split(/(?<=[.!?])\s+/).filter(Boolean);
+    const t = s.map((x, i) => (copy || !i ? x : (i % 2 ? "Außerdem: " : "Und: ") + x)), half = Math.ceil(t.length / 2);
+    return { title: brief.topic, summary: s[0] || "", paras: [t.slice(0, half).join(" "), t.slice(half).join(" ")].filter(Boolean), alt: brief.topic,
+      quiz: s.slice(0, 3).map((x) => ({ q: "Welcher Satz passt zum Text?", o: [x, "Das steht nicht im Text.", "Darüber spricht der Text nicht."], a: 0, x: "" })),
+      factcheck: /\[mock-unsure\]/.test(brief.facts) ? { ok: false, issues: ["a number is not in the brief"] } : { ok: true } };
+  }
+  const easy = brief.lv === "A1" || brief.lv === "A2";
+  const sys = `You are an editor of a German learning magazine for Arabic speakers. Write an ORIGINAL German article at CEFR ${brief.lv} using only the facts in the brief (no other facts, numbers, names or quotes). Do not copy sentences from the brief; use your own words. ${easy ? "Short main clauses, present tense and Perfekt, everyday words." : "Clear structure, connectors, a few subordinate clauses."} Then 4 comprehension questions answerable only from the article, each with 3 options (one right) and a one-sentence German explanation. Reply JSON only: {"title":"","summary":"","paras":["",""],"quiz":[{"q":"","o":["","",""],"a":0,"x":""}],"alt":"short German description of a suitable illustration"}`;
+  const r = await llm(env, S.ai || {}, sys, [{ role: "user", content: `Topic: ${brief.topic}\nCategory: ${brief.cat}\nBrief (facts from the source):\n${String(brief.facts).slice(0, 6000)}` }], true);
+  const G = parseJson(r.text) || {};
+  // second reading: every statement must be supported by the brief (no answer = not confirmed = draft)
+  const fc = await llm(env, S.ai || {}, "You check a German article against its source brief. Reply JSON only: {\"ok\":true|false,\"issues\":[\"…\"]}. ok is false if any statement in the article is not supported by the brief or contradicts it.", [{ role: "user", content: `BRIEF:\n${String(brief.facts).slice(0, 6000)}\n\nARTICLE:\n${(Array.isArray(G.paras) ? G.paras : []).join("\n\n")}` }], true).catch(() => null);
+  G.factcheck = (fc && parseJson(fc.text)) || { ok: false, issues: ["fact check did not answer"] };
+  return G;
+}
+/** a run: the daily one (once per UTC day, counting today's articles) or a manual one (force) @param {Env} env @param {boolean} force @returns {Promise<any>} */
+async function rdRun(env, force) {
+  await readTables(env); await rdPipeTables(env);
+  const S = await getSettings(env), cfg = rdCfg(S), day = now().slice(0, 10), target = Math.max(1, Math.min(10, int(cfg.target, 5)));
+  const first = await env.DB.prepare("INSERT INTO reading_runs (day, started, state) VALUES (?1,?2,'{}') ON CONFLICT(day) DO NOTHING RETURNING day").bind(day, now()).first();
+  if (!first && !force) return { ok: true, skipped: "already ran today" };
+  const made = force ? 0 : /** @type {any} */ (await env.DB.prepare("SELECT COUNT(*) n FROM reading_articles WHERE by = 'pipeline' AND created >= ?1").bind(day).first()).n;
+  const briefs = /** @type {any[]} */ ((await env.DB.prepare("SELECT * FROM reading_briefs WHERE status = 'new' ORDER BY id LIMIT 30").all()).results || []);
+  // one brief per category first (variety), then the rest in order
+  const seen = new Set(), one = [], rest = [];
+  for (const b of briefs) { if (seen.has(b.cat)) rest.push(b); else { seen.add(b.cat); one.push(b); } }
+  const pick = [...one, ...rest].slice(0, Math.max(0, target - made));
+  const recent = ((await env.DB.prepare("SELECT title FROM reading_articles WHERE created >= ?1").bind(rdSince(30)).all()).results || []).map((/** @type {any} */ r) => String(r.title));
+  const state = { target, made: 0, published: 0, drafts: 0, failed: /** @type {any[]} */ ([]), articles: /** @type {any[]} */ ([]) };
+  for (const br of pick) {
+    let G = null, why = "";
+    for (let t = 0; t < 2 && !G; t++) G = await rdWrite(env, S, br).catch((e) => { why = String(e && e.message || e).slice(0, 200); return null; });   // bounded retry
+    if (!G) { await env.DB.prepare("UPDATE reading_briefs SET status = 'failed', reason = ?2 WHERE id = ?1").bind(br.id, why || "no answer").run(); state.failed.push({ brief: br.id, why }); continue; }
+    const issues = rdChecks(G, br, recent);
+    const A = await rdAnalyze(env, S, (Array.isArray(G.paras) ? G.paras : []).map((/** @type {any} */ p) => String(p).replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 40), br.lv);
+    const pub = !!cfg.auto && !issues.length;
+    const quiz = (Array.isArray(G.quiz) ? G.quiz : []).slice(0, 8).map((/** @type {any} */ q) => ({ q: str(q.q, 300), o: (Array.isArray(q.o) ? q.o : []).map((/** @type {any} */ o) => str(o, 160)).slice(0, 5), a: int(q.a), x: str(q.x, 400) }));
+    const row = /** @type {any} */ (await env.DB.prepare("INSERT INTO reading_articles (lv, cat, title, summary, paras, words, quiz, src, img, alt, minutes, created, checks, status, published_at, by, topic) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,'',?9,?10,?11,?12,?13,?14,'pipeline',?15) RETURNING id")
+      .bind(br.lv, br.cat, str(G.title, 160) || br.topic, str(G.summary, 400), JSON.stringify(A.paras), JSON.stringify(A.words), JSON.stringify(quiz), br.src || "{}", str(G.alt, 300), Math.max(1, Math.round(A.stats.words / 120)), now(), JSON.stringify({ ...A.stats, issues }), pub ? "published" : "draft", pub ? now() : null, br.topic).first());
+    await env.DB.prepare("UPDATE reading_briefs SET status = 'used', article_id = ?2, reason = ?3 WHERE id = ?1").bind(br.id, row.id, issues.join(" | ").slice(0, 500)).run();
+    recent.push(str(G.title, 160)); state.made++; if (pub) state.published++; else state.drafts++; state.articles.push({ id: row.id, brief: br.id, status: pub ? "published" : "draft", issues });
+  }
+  const short = Math.max(0, target - made - state.made);
+  const out = { ...state, short, why_short: short ? (state.failed.length ? "some briefs failed" : "not enough new briefs") : "", force };
+  await env.DB.prepare("UPDATE reading_runs SET finished = ?2, state = ?3 WHERE day = ?1").bind(day, now(), JSON.stringify(out)).run();
+  return { ok: true, ...out };
+}
 
 async function examStatus(env, uid, level) {
   const as = (await assignmentsFor(env, level)).filter((a) => a.required);
@@ -1879,6 +1974,8 @@ async function studentApi(req, env, p, ctx) {
       const live = !!a && rdActive(a, cfg.days), may = !!a && (E.all || live || (!!pr && ["published", "archived"].includes(a.status)));
       return may ? { a, pr, live } : null; };
     if (p === "/api/me/reading" && Mth === "GET") {
+      // no cron in Pages: the first visit of the day starts the daily run (one read per visit; the run row is the lock)
+      if (cfg.daily && ctx && ctx.waitUntil && !(await DB.prepare("SELECT 1 FROM reading_runs WHERE day = ?1").bind(now().slice(0, 10)).first().catch(() => null))) ctx.waitUntil(rdRun(env, false).catch(() => {}));
       const live = (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status FROM reading_articles WHERE status = 'published' AND published_at > ?1 ORDER BY published_at DESC LIMIT 60").bind(rdSince(cfg.days)).all()).results || [];
       const mine = (await DB.prepare("SELECT p.article_id, p.opened, p.done, p.best, a.id, a.lv, a.cat, a.title, a.summary, a.img, a.alt, a.minutes, a.published_at, a.src, a.status FROM reading_progress p JOIN reading_articles a ON a.id = p.article_id WHERE p.user_id = ?1 ORDER BY p.opened DESC LIMIT 100").bind(u.id).all()).results || [];
       const PR = new Map(mine.map((/** @type {any} */ r) => [r.article_id, r]));
@@ -2399,6 +2496,9 @@ async function staffApi(req, env, p, staff) {
       const q = new URL(req.url).searchParams;
       if (q.get("id")) { const a = /** @type {any} */ (await DB.prepare("SELECT * FROM reading_articles WHERE id = ?1").bind(int(q.get("id"))).first());
         return a ? json({ ok: true, a: { ...a, paras: JSON.parse(a.paras), words: JSON.parse(a.words || "[]"), quiz: JSON.parse(a.quiz || "[]"), src: JSON.parse(a.src || "{}"), checks: JSON.parse(a.checks || "{}"), active: rdActive(a, cfg.days) } }) : json({ ok: false }, 404); }
+      if (q.get("briefs")) { await rdPipeTables(env);
+        return json({ ok: true, auto: !!cfg.auto, daily: !!cfg.daily, target: cfg.target, briefs: (await DB.prepare("SELECT id, created, topic, cat, lv, status, reason, article_id, length(facts) chars FROM reading_briefs ORDER BY id DESC LIMIT 100").all()).results,
+          runs: ((await DB.prepare("SELECT day, started, finished, state FROM reading_runs ORDER BY day DESC LIMIT 14").all()).results || []).map((/** @type {any} */ r) => ({ ...r, state: JSON.parse(String(r.state || "{}")) })) }); }
       if (q.get("reports")) return json({ ok: true, reports: (await DB.prepare("SELECT r.id, r.ref, r.note, r.created, r.status, u.name FROM reports r JOIN users u ON u.id = r.user_id WHERE r.status = 'open' ORDER BY r.id DESC LIMIT 100").all()).results });
       const st = str(q.get("status"), 12), since = rdSince(cfg.days);
       const cond = st === "active" ? "status = 'published' AND published_at > ?1" : st === "expired" ? "status = 'published' AND published_at <= ?1" : ["draft", "archived"].includes(st) ? `status = '${st}' AND ?1 = ?1` : "?1 = ?1";
@@ -2422,6 +2522,15 @@ async function staffApi(req, env, p, staff) {
       return json({ ok: true, id, stats: A.stats });
     }
     if (act === "report") { await DB.prepare("UPDATE reports SET status = 'done' WHERE id = ?1 AND kind = 'word'").bind(int(b.id)).run(); await audit(env, staff, "reading.report", int(b.id), {}); return json({ ok: true }); }
+    // briefs: the facts and the source an editor took from an allowed source; the pipeline writes the article from them
+    if (act === "brief") { await rdPipeTables(env);
+      const lv = str(b.lv, 3), topic = str(b.topic, 160), facts = String(b.facts || "").replace(/\r/g, "").trim().slice(0, 8000);
+      const src = { name: str(b.src && b.src.name, 120), url: /^https:\/\//.test(String(b.src && b.src.url)) ? str(b.src.url, 400) : "", lic: str(b.src && b.src.lic, 80), lic_url: /^https:\/\//.test(String(b.src && b.src.lic_url)) ? str(b.src.lic_url, 300) : "" };
+      if (!RD_LV.includes(lv) || topic.length < 3 || facts.length < 200 || !src.name || !src.url || !src.lic) return json({ ok: false, error: "المستوى والموضوع والحقائق (200 حرف على الأقل) والمصدر برخصته لازم" }, 400);
+      const id = /** @type {any} */ (await DB.prepare("INSERT INTO reading_briefs (created, topic, cat, lv, facts, src) VALUES (?1,?2,?3,?4,?5,?6) RETURNING id").bind(now(), topic, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", lv, facts, JSON.stringify(src)).first()).id;
+      await audit(env, staff, "reading.brief", id, { topic, lv }); return json({ ok: true, id }); }
+    if (act === "skip") { await rdPipeTables(env); await DB.prepare("UPDATE reading_briefs SET status = 'skipped' WHERE id = ?1 AND status = 'new'").bind(int(b.id)).run(); await audit(env, staff, "reading.skip", int(b.id), {}); return json({ ok: true }); }
+    if (act === "run") { const r = await rdRun(env, true); await audit(env, staff, "reading.run", 0, { made: r.made, published: r.published, short: r.short }); return json(r); }
     const id = int(b.id), a = /** @type {any} */ (await DB.prepare("SELECT id, status, published_at FROM reading_articles WHERE id = ?1").bind(id).first());
     if (!a) return json({ ok: false }, 404);
     // publish: keeps the first publication time; republish: a new 7-day life from now (history, words and XP are untouched)

@@ -9,3 +9,7 @@ CREATE INDEX IF NOT EXISTS user_vocab_due ON user_vocab (user_id, due);
 CREATE TABLE IF NOT EXISTS xp_events (user_id INTEGER NOT NULL, ev TEXT NOT NULL, pts INTEGER NOT NULL, created TEXT NOT NULL, PRIMARY KEY (user_id, ev));
 CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL, ref TEXT, note TEXT, created TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open');
 CREATE INDEX IF NOT EXISTS reports_open ON reports (status, id);
+-- milestone 3: the pipeline (briefs = facts and source with licence; one automatic run per UTC day)
+CREATE TABLE IF NOT EXISTS reading_briefs (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, topic TEXT NOT NULL, cat TEXT, lv TEXT, facts TEXT NOT NULL, src TEXT, status TEXT NOT NULL DEFAULT 'new', reason TEXT, article_id INTEGER);
+CREATE INDEX IF NOT EXISTS reading_briefs_new ON reading_briefs (status, id);
+CREATE TABLE IF NOT EXISTS reading_runs (day TEXT PRIMARY KEY, started TEXT NOT NULL, finished TEXT, state TEXT);

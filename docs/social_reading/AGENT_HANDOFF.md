@@ -12,6 +12,10 @@ the chat history.
   `/api/me/xp` and `/api/admin/reading`; client `public/app/reading.js`; test `tests/reading.js`, 73 checks, local only;
   migration `migrations/0014_reading.sql`, not applied in production). Mutation-proved: lifecycle boundary, XP replay, and
   account deletion (reading and course data are now deleted with a test account).
+- Done: **M3 pipeline, manual-source version** (`rdPipeTables` … `rdRun` in the Worker; admin actions `brief`, `skip`, `run` and
+  `GET /api/admin/reading?briefs=1`; lazy daily run on the first student visit when `settings.reading.daily` is on; admin page
+  `public/admin/reading.js`; test `tests/reading_pipeline.js`, 46 checks, local only). Briefs are entered by an editor;
+  fetching from Wikipedia/Wikinews automatically waits for owner decision A3 (the API contact). `auto` and `daily` default to off.
 - Lesson learnt: do not change `public/_worker.js` with `sed -i` or `cp` while the local server runs. The file watcher stops
   reloading and the server keeps the old code; edit in place (Python write) or restart the server.
 - The flag `settings.reading.enabled` defaults to **off**. While it is off, students see no tab and the API answers 403. Staff
@@ -38,8 +42,7 @@ python3 tools/stamp_assets.py                                                   
 ## Next exact steps
 
 1. M2 (my words is mostly done in M1): flash-card polish, collections.
-2. M3 pipeline: source registry (Wikipedia, Wikinews), briefs, generation, checks, drafts, the daily lock `reading_runs`, and
-   the admin pipeline page. Tests run under AI_MOCK.
+2. M3 rest: automatic briefs from Wikipedia/Wikinews once A3 is decided (source registry, licence fields filled from the API).
 3. M4 images, M5 knowledge centre, M6–M7 community, M8 rewards, M9 analytics and the regression.
 
 ## Pending owner decisions
