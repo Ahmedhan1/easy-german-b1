@@ -127,21 +127,39 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const bar = (p) => `<div style="height:10px;background:#E9ECF4;border-radius:10px;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:var(--gold)"></i></div>`;
 
   // --- multiple-choice quiz block: items [{q, o:[…], a, x}] ; returns html + wire(onDone)
-  const quiz = (id, items) => {
-    const html = `<div id="qz-${id}">` + items.map((q, i) => {
-      if (q.t === "order") return `<div class="qz card" data-order="1" style="margin-bottom:10px"><div class="qn">${i + 1}. ${esc(L.orderQ)}</div><ol class="ordA"></ol><div class="ordP">${shuffle(q.o, hash(id + i)).map(([o, k]) => `<button type="button" class="o" data-k="${k}">${esc(o)}</button>`).join("")}</div><ol class="x ordR">${q.o.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>${q.x ? `<div class="x muted">${esc(txa(q.x))}</div>` : ""}</div>`;
+  // kx: the server sent the lesson without its answer key (mastery course, not passed yet): the server marks it (srvCheck)
+  const quiz = (id, items, kx) => {
+    const html = `<div id="qz-${id}"${kx ? ' data-srv="1"' : ""}>` + (kx ? `<p class="small muted mt0">${esc(CL.need)}</p>` : "") + items.map((q, i) => {
+      if (q.t === "order") return `<div class="qz card" data-order="1" style="margin-bottom:10px"><div class="qn">${i + 1}. ${esc(L.orderQ)}</div><ol class="ordA"></ol><div class="ordP">${shuffle(q.o, hash(id + i)).map(([o, k]) => `<button type="button" class="o" data-k="${k}">${esc(o)}</button>`).join("")}</div>${kx ? "" : `<ol class="x ordR">${q.o.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`}${q.x ? `<div class="x muted">${esc(txa(q.x))}</div>` : ""}</div>`;
       const opts = q.t === "rf" ? [["Richtig", 0], ["Falsch", 1]] : shuffle(q.o, hash(id + i)).map(([o, k]) => [o, k]);
-      return `<div class="qz card" data-a="${q.a}" style="margin-bottom:10px"><div class="qn">${i + 1}. ${esc(q.q)}</div>${opts.map(([o, k]) => `<button type="button" class="o" data-k="${k}">${esc(o)}</button>`).join("")}${q.x ? `<div class="x muted">${esc(txa(q.x))}</div>` : ""}</div>`;
-    }).join("") + `<button type="button" class="btn gold" data-qcheck="${id}">${L.check}</button> <b class="qres" style="margin-inline-start:10px"></b></div>`;
+      return `<div class="qz card"${kx ? "" : ` data-a="${q.a}"`}${q.t === "rf" ? ' data-rf="1"' : ""} style="margin-bottom:10px"><div class="qn">${i + 1}. ${esc(q.q)}</div>${opts.map(([o, k]) => `<button type="button" class="o" data-k="${k}">${esc(o)}</button>`).join("")}${q.x ? `<div class="x muted">${esc(txa(q.x))}</div>` : ""}</div>`;
+    }).join("") + `<button type="button" class="btn gold" data-qcheck="${id}">${L.check}</button> <b class="qres" role="status" style="margin-inline-start:10px"></b></div>`;
     return html;
   };
-  const wireQuiz = (id, onDone) => {
+  // the server marks a lesson of the mastery course: right / wrong per question; the answers and explanations after a pass
+  const srvCheck = async (box, c, srv, onDone) => {
+    const qs = [...box.querySelectorAll(".qz")], res = box.querySelector(".qres");
+    const ans = qs.map((q) => { if (q.dataset.order) return [...q.querySelectorAll(".ordA .o")].map((b) => b.textContent); const s = q.querySelector(".o.sel"); return !s ? null : q.dataset.rf ? +s.dataset.k : s.textContent; });
+    c.disabled = true; res.textContent = "…";
+    const r = await fetch("/api/me/course/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lv: srv.lv, k: srv.k, id: srv.id, ans, lang }) }).then((x) => x.json()).catch(() => ({}));
+    c.disabled = false;
+    if (!r.ok) { res.textContent = r.error === "tries" ? CL.tries(Math.max(1, Math.ceil((r.wait_ms || 0) / 6e4))) : r.error === "locked" ? lockText(r.lock) : CL.err; return; }
+    qs.forEach((q, i) => { q.classList.add("done"); const ok = !!(r.res || [])[i], K = r.keys && r.keys[i];
+      if (q.dataset.order) { q.querySelectorAll(".ordA .o").forEach((b) => b.classList.add(ok ? "ok" : "no")); if (K && !q.querySelector(".ordR")) q.insertAdjacentHTML("beforeend", `<ol class="x ordR">${K.a.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`); }
+      else { const sel = q.querySelector(".o.sel"); if (sel) sel.classList.add(ok ? "ok" : "no"); if (K) q.querySelectorAll(".o").forEach((b) => { if (q.dataset.rf ? +b.dataset.k === +K.a : b.textContent === String(K.a)) b.classList.add("ok"); }); }
+      if (K && K.x && !q.querySelector(".x.xs")) q.insertAdjacentHTML("beforeend", `<div class="x xs muted">${esc(txa(K.x))}</div>`); });
+    res.textContent = "✓ " + L.result(r.right, r.n) + " · " + (r.pass ? CL.passed(r.score) : CL.failed(r.score)); c.textContent = L.again; c.dataset.again = "1";
+    if (r.pass) { cRefresh(srv.lv); if (r.next) res.insertAdjacentHTML("afterend", ` <span class="cnext">${r.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} →</button>` : goBtn(r.next.go, esc(CX.next) + " →")}</span>`); }
+    onDone && onDone(r.score, r.pass);
+  };
+  const wireQuiz = (id, onDone, srv) => {
     const box = document.getElementById("qz-" + id); if (!box) return;
     box.addEventListener("click", (e) => {
       const oo = e.target.closest("[data-order] .o"); if (oo) { const q = oo.closest(".qz"); if (!q.classList.contains("done")) { if (oo.closest(".ordP")) { const li = document.createElement("li"); li.appendChild(oo); q.querySelector(".ordA").appendChild(li); } else { const li = oo.parentElement; q.querySelector(".ordP").appendChild(oo); li.remove(); } } return; }
       const o = e.target.closest(".o"); if (o && !o.closest(".qz").classList.contains("done")) { o.parentElement.querySelectorAll(".o").forEach((b) => b.classList.remove("sel")); o.classList.add("sel"); return; }
       const c = e.target.closest("[data-qcheck]"); if (!c) return;
-      if (c.dataset.again) { box.querySelectorAll(".qz").forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".o").forEach((b) => b.classList.remove("sel", "ok", "no")); if (q.dataset.order) { q.querySelectorAll(".ordA .o").forEach((b) => q.querySelector(".ordP").appendChild(b)); q.querySelector(".ordA").innerHTML = ""; } }); c.textContent = L.check; delete c.dataset.again; box.querySelector(".qres").textContent = ""; return; }
+      if (c.dataset.again) { const nx = box.querySelector(".cnext"); if (nx) nx.remove(); box.querySelectorAll(".qz").forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".o").forEach((b) => b.classList.remove("sel", "ok", "no")); if (q.dataset.order) { q.querySelectorAll(".ordA .o").forEach((b) => q.querySelector(".ordP").appendChild(b)); q.querySelector(".ordA").innerHTML = ""; } }); c.textContent = L.check; delete c.dataset.again; box.querySelector(".qres").textContent = ""; return; }
+      if (box.dataset.srv && srv) { srvCheck(box, c, srv, onDone); return; }
       let ok = 0; const qs = [...box.querySelectorAll(".qz")];
       const ordOk = (q) => { const seq = [...q.querySelectorAll(".ordA .o")].map((b) => +b.dataset.k); q.querySelectorAll(".ordA .o").forEach((b, j) => b.classList.add(+b.dataset.k === j ? "ok" : "no")); return seq.length === q.querySelectorAll(".o").length && seq.every((k, j) => k === j); };
       qs.forEach((q) => { if (q.dataset.order) { q.classList.add("done"); if (ordOk(q)) ok++; return; } q.classList.add("done"); const a = q.dataset.a, s = q.querySelector(".o.sel"); q.querySelectorAll(".o").forEach((b) => { if (b.dataset.k === a) b.classList.add("ok"); }); if (s && s.dataset.k === a) ok++; else if (s) s.classList.add("no"); });
@@ -221,7 +239,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const CWEEKS = { A1: 8, A2: 12, B1: 12, B2: 12 };
   const CX = {
     ar: { h: (lv, n) => `كورس ${lv} · ${n} أسابيع`, ov: "عن الكورس", obj: "في آخر الكورس هتقدر", gram: "القواعد اللي هتتعلمها", pre: "المطلوب قبل ما تبدأ", pre0: "مفيش – الكورس بيبدأ من الصفر.", preN: (p) => `مستوى ${p} أو نتيجة اختبار تحديد المستوى.`, dur: "المدة", durX: (n) => `${n} أسابيع – مقترح: حوالي ساعة في اليوم، 5 أيام في الأسبوع.`, how: "إزاي تخلّص الكورس",
-      howX: ["خلّص دروس كل أسبوع بالترتيب. التقدّم بيتحسب من الدروس الأساسية، والدروس «الإضافية» للي عايز يتمرّن أكتر.", "سلّم واجبات الكتابة والكلام كل أسبوع: الترينر بيصححها، ولازم تكون كلها متسلّمة قبل امتحان المستوى.", "الاختبارات الدورية والامتحان التجريبي بيوروك مستواك قبل الامتحان الحقيقي.", "امتحان المستوى: بتنجح لو متوسطك 60% أو أكتر ومفيش جزء أقل من 40%، وبعدها بتاخد شهادة ليها رقم تحقق."],
+      howX: ["الدروس بتتفتح بالترتيب: كل درس فيه أسئلة لازم تجيب فيه 80% أو أكتر علشان اللي بعده يتفتح. تقدر تعيد أي درس خلّصته في أي وقت، والدروس «الإضافية» مش بتقفل حاجة.", "الأسبوع اللي بعده بيتفتح لما الأسبوع ده يكمل: كل الدروس بـ 80% أو أكتر، وواجب الكتابة والكلام متسلّم ومتصحّح بـ 80% أو أكتر (تصحيح الذكاء الاصطناعي بيتحسب على طول، والترينر ممكن يطلب تعديل). سيشن الأسبوع بتتفتح للحجز بعد ما الأسبوع يكمل.", "الاختبارات الدورية والامتحان التجريبي بيوروك مستواك قبل الامتحان الحقيقي.", "امتحان المستوى: بتنجح لو متوسطك 60% أو أكتر ومفيش جزء أقل من 40%، وبعدها بتاخد شهادة ليها رقم تحقق."],
       pro: "تقدّمك في الكورس", wkOf: (w, n) => `الأسبوع ${w} من ${n}`, wk: (w) => `الأسبوع ${w}`, cont: "كمّل من هنا", start: "ابدأ الكورس", les: (d, t) => `${d} من ${t} دروس`, opt: "إضافي", hw: "واجب", hwW: (d, t) => `الواجبات المطلوبة: ${d} من ${t} اتسلّموا`, ext: (n) => `تمارين إضافية (${n})`, hwGo: "واجبات الأسبوع",
       k: { gram: "قواعد", voc: "مفردات", read: "قراءة", hear: "استماع", fun: "فيديو", dict: "إملاء", speak: "كلام", write: "كتابة", test: "اختبار دوري", mock: "امتحان تجريبي", exam: "امتحان المستوى" }, mock: "الامتحان التجريبي الكامل", exam: "امتحان المستوى والشهادة",
       allDone: "خلّصت كل الدروس الأساسية ✓ اعمل الامتحان التجريبي وبعدين امتحان المستوى.", lib: "كل المواد حسب المهارة", libX: "نفس الدروس متقسمة بالمهارة، لو عايز تتمرّن أكتر على حاجة معينة.", pos: (w, i, t) => `الأسبوع ${w} · الدرس ${i} من ${t}`, sv: ["احفظ الدرس", "محفوظ"], svT: "الدروس اللي حفظتها", prev: "السابق", next: "التالي", outline: "محتوى الكورس", of: (lv) => `كورس ${lv}`,
@@ -230,7 +248,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         B1: ["تتعامل مع أغلب مواقف السفر والشغل والحياة في ألمانيا.", "تحكي عن تجارب وخطط وتشرح رأيك وأسبابك.", "تفهم الأفكار الرئيسية في كلام واضح عن الشغل والدراسة والأخبار.", "تكتب نص مترابط: إيميل رسمي، رأي، أو وصف تجربة."],
         B2: ["تفهم نصوص ومناقشات معقّدة عن الشغل والدراسة والأخبار.", "تتكلم بطلاقة وتلقائية مع متحدثين ألمان.", "تدافع عن رأي، تقارن بين حلول، وتشرح المزايا والعيوب.", "تكتب نصوص واضحة ومفصّلة ورسائل رسمية بأسلوب مناسب."] } },
     en: { h: (lv, n) => `${lv} course · ${n} weeks`, ov: "About this course", obj: "By the end you can", gram: "Grammar you will learn", pre: "Before you start", pre0: "Nothing – the course starts from zero.", preN: (p) => `Level ${p} or a placement test result.`, dur: "Duration", durX: (n) => `${n} weeks – suggested: about one hour a day, 5 days a week.`, how: "How to complete the course",
-      howX: ["Finish each week's lessons in order. Progress counts the core lessons; «extra» lessons are for more practice.", "Hand in the writing and speaking homework every week: your trainer marks it, and all of it must be handed in before the level exam.", "The periodic tests and the mock exam show your level before the real exam.", "Level exam: you pass with an average of 60% or more and no part below 40%, and you get a certificate with a verification number."],
+      howX: ["Lessons open in order: a lesson with questions needs 80% or more before the next one opens. You can repeat any finished lesson at any time; «extra» lessons never block anything.", "The next week opens when this week is complete: every lesson at 80% or more and the writing and speaking homework handed in and marked 80% or more (the AI mark counts at once; your trainer may ask for corrections). The week's session can be booked once the week is complete.", "The periodic tests and the mock exam show your level before the real exam.", "Level exam: you pass with an average of 60% or more and no part below 40%, and you get a certificate with a verification number."],
       pro: "Your course progress", wkOf: (w, n) => `Week ${w} of ${n}`, wk: (w) => `Week ${w}`, cont: "Continue here", start: "Start the course", les: (d, t) => `${d} of ${t} lessons`, opt: "Extra", hw: "Homework", hwW: (d, t) => `Required homework: ${d} of ${t} handed in`, ext: (n) => `Extra practice (${n})`, hwGo: "This week's homework",
       k: { gram: "Grammar", voc: "Vocabulary", read: "Reading", hear: "Listening", fun: "Video", dict: "Dictation", speak: "Speaking", write: "Writing", test: "Periodic test", mock: "Mock exam", exam: "Level exam" }, mock: "The full mock exam", exam: "Level exam and certificate",
       allDone: "All core lessons done ✓ Take the mock exam, then the level exam.", lib: "All materials by skill", libX: "The same lessons sorted by skill, for extra practice on one thing.", pos: (w, i, t) => `Week ${w} · Lesson ${i} of ${t}`, sv: ["Save lesson", "Saved"], svT: "Your saved lessons", prev: "Previous", next: "Next", outline: "Course outline", of: (lv) => `${lv} course`,
@@ -239,7 +257,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         B1: ["Manage most situations of travel, work and life in Germany.", "Describe experiences and plans and give your opinion with reasons.", "Understand the main points of clear speech about work, study and the news.", "Write connected text: a formal email, an opinion or an account of an experience."],
         B2: ["Understand complex texts and discussions about work, study and the news.", "Speak fluently and spontaneously with German speakers.", "Argue a point of view, compare solutions and explain pros and cons.", "Write clear, detailed texts and formal letters in a suitable style."] } },
     de: { h: (lv, n) => `Kurs ${lv} · ${n} Wochen`, ov: "Über den Kurs", obj: "Am Ende kannst du", gram: "Grammatik in diesem Kurs", pre: "Voraussetzungen", pre0: "Keine – der Kurs beginnt bei null.", preN: (p) => `Niveau ${p} oder ein Ergebnis im Einstufungstest.`, dur: "Dauer", durX: (n) => `${n} Wochen – Vorschlag: etwa eine Stunde am Tag, 5 Tage pro Woche.`, how: "So schließt du den Kurs ab",
-      howX: ["Arbeite die Lektionen jeder Woche der Reihe nach durch. Der Fortschritt zählt die Kernlektionen; «Extra»-Lektionen sind zusätzliche Übung.", "Gib jede Woche die Schreib- und Sprechaufgaben ab: dein Trainer korrigiert sie, und alle müssen vor der Niveauprüfung abgegeben sein.", "Die Zwischentests und die Probeprüfung zeigen dein Niveau vor der echten Prüfung.", "Niveauprüfung: bestanden mit durchschnittlich mindestens 60 % und keinem Teil unter 40 %; danach bekommst du ein Zertifikat mit Prüfnummer."],
+      howX: ["Die Lektionen öffnen sich der Reihe nach: eine Lektion mit Fragen braucht mindestens 80 %, bevor die nächste aufgeht. Abgeschlossene Lektionen kannst du jederzeit wiederholen; «Extra»-Lektionen sperren nichts.", "Die nächste Woche öffnet sich, wenn diese Woche abgeschlossen ist: jede Lektion mit mindestens 80 % und die Schreib- und Sprechaufgabe abgegeben und mit mindestens 80 % bewertet (die KI-Bewertung zählt sofort; dein Trainer kann eine Korrektur verlangen). Die Sitzung der Woche ist danach buchbar.", "Die Zwischentests und die Probeprüfung zeigen dein Niveau vor der echten Prüfung.", "Niveauprüfung: bestanden mit durchschnittlich mindestens 60 % und keinem Teil unter 40 %; danach bekommst du ein Zertifikat mit Prüfnummer."],
       pro: "Dein Kursfortschritt", wkOf: (w, n) => `Woche ${w} von ${n}`, wk: (w) => `Woche ${w}`, cont: "Hier weitermachen", start: "Kurs beginnen", les: (d, t) => `${d} von ${t} Lektionen`, opt: "Extra", hw: "Hausaufgabe", hwW: (d, t) => `Pflichtaufgaben: ${d} von ${t} abgegeben`, ext: (n) => `Zusätzliche Übungen (${n})`, hwGo: "Hausaufgaben der Woche",
       k: { gram: "Grammatik", voc: "Wortschatz", read: "Lesen", hear: "Hören", fun: "Video", dict: "Diktat", speak: "Sprechen", write: "Schreiben", test: "Zwischentest", mock: "Probeprüfung", exam: "Niveauprüfung" }, mock: "Die komplette Probeprüfung", exam: "Niveauprüfung und Zertifikat",
       allDone: "Alle Kernlektionen erledigt ✓ Mach die Probeprüfung, dann die Niveauprüfung.", lib: "Alle Materialien nach Fertigkeit", libX: "Dieselben Lektionen nach Fertigkeit sortiert – für mehr Übung in einem Bereich.", pos: (w, i, t) => `Woche ${w} · Lektion ${i} von ${t}`, sv: ["Lektion merken", "Gemerkt"], svT: "Deine gemerkten Lektionen", prev: "Zurück", next: "Weiter", outline: "Kursübersicht", of: (lv) => `Kurs ${lv}`,
@@ -248,51 +266,76 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         B1: ["Die meisten Situationen auf Reisen, bei der Arbeit und im Leben in Deutschland bewältigen.", "Erfahrungen und Pläne beschreiben und deine Meinung begründen.", "Die Hauptpunkte klarer Sprache über Arbeit, Studium und Nachrichten verstehen.", "Zusammenhängende Texte schreiben: eine formelle E-Mail, eine Meinung oder einen Erfahrungsbericht."],
         B2: ["Komplexe Texte und Diskussionen über Arbeit, Studium und Nachrichten verstehen.", "Fließend und spontan mit Deutschsprachigen sprechen.", "Einen Standpunkt vertreten, Lösungen vergleichen sowie Vor- und Nachteile erklären.", "Klare, detaillierte Texte und formelle Briefe in passendem Stil schreiben."] } },
   }[lang] || {};
+  // the mastery course: locks, the 80 % mark, homework marks
+  const CL = {
+    ar: { lockT: "الدرس ده لسه مقفول", lockPrev: (t) => `بيتفتح لما تخلّص الدرس اللي قبله: «${t}».`, lockWeek: (w) => `الأسبوع ده بيتفتح لما تخلّص الأسبوع ${w} كله.`, need: "علشان الدرس يتحسب لازم 80% أو أكتر. التصحيح بيتم على السيرفر.",
+      passed: (s) => `نجحت بـ ${s}% – الدرس اللي بعده اتفتح`, failed: (s) => `${s}% – محتاج 80% على الأقل. راجع الأسئلة اللي عليها ✗ وجرّب تاني.`, tries: (m) => `استخدمت كل المحاولات المتاحة دلوقتي. راجع الدرس وجرّب تاني بعد حوالي ${m} دقيقة.`, err: "حصلت مشكلة في التصحيح، جرّب تاني.",
+      st: { wait: "متسلّم – مستني تصحيح الترينر", low: (g) => `الدرجة ${g}% – محتاج 80%: حسّن وسلّم تاني`, redo: "الترينر طلب تعديل – سلّم تاني", todo: "لسه متسلّمش", ai: (g) => `✓ ${g}% (تصحيح مبدئي بالذكاء الاصطناعي، الترينر ممكن يغيّره)`, staff: "✓ معتمد من الإدارة", best: (g) => `أحسن نتيجة ${g}% – محتاج 80%`, open: "لسه" },
+      miss: (w) => `الباقي علشان الأسبوع ${w} يكمل:`, waiting: (w) => `خلّصت دروس الأسبوع ${w} – الأسبوع اللي بعده بيتفتح أول ما الواجب يتصحّح بـ 80% أو أكتر.`, go: "روح للخطوة دي", close: "تمام", hwK: "واجب", vocQ: "اختبار المفردات", vocQX: "اختار المعنى الصح لكل كلمة. 80% أو أكتر علشان الدرس يتحسب.", wkLock: (w) => `🔒 بيتفتح بعد الأسبوع ${w}` },
+    en: { lockT: "This lesson is still locked", lockPrev: (t) => `It opens when you finish the lesson before it: “${t}”.`, lockWeek: (w) => `This week opens when week ${w} is complete.`, need: "This lesson counts with 80% or more. It is marked on the server.",
+      passed: (s) => `Passed with ${s}% – the next lesson is open`, failed: (s) => `${s}% – you need at least 80%. Look at the questions marked ✗ and try again.`, tries: (m) => `You have used all attempts for now. Review the lesson and try again in about ${m} minutes.`, err: "Marking failed, please try again.",
+      st: { wait: "Handed in – waiting for your trainer's grade", low: (g) => `Grade ${g}% – you need 80%: improve it and hand it in again`, redo: "Your trainer asked for corrections – hand it in again", todo: "Not handed in yet", ai: (g) => `✓ ${g}% (provisional AI mark, your trainer may change it)`, staff: "✓ Approved by the school", best: (g) => `Best result ${g}% – you need 80%`, open: "To do" },
+      miss: (w) => `Still needed to complete week ${w}:`, waiting: (w) => `You finished the lessons of week ${w} – the next week opens as soon as the homework is marked 80% or more.`, go: "Go to that step", close: "OK", hwK: "Homework", vocQ: "Vocabulary check", vocQX: "Choose the right meaning of each word. 80% or more counts the lesson.", wkLock: (w) => `🔒 Opens after week ${w}` },
+    de: { lockT: "Diese Lektion ist noch gesperrt", lockPrev: (t) => `Sie öffnet sich, wenn du die Lektion davor abschließt: „${t}“.`, lockWeek: (w) => `Diese Woche öffnet sich, wenn Woche ${w} abgeschlossen ist.`, need: "Die Lektion zählt ab 80 %. Bewertet wird auf dem Server.",
+      passed: (s) => `Bestanden mit ${s} % – die nächste Lektion ist offen`, failed: (s) => `${s} % – du brauchst mindestens 80 %. Sieh dir die mit ✗ markierten Fragen an und versuch es noch einmal.`, tries: (m) => `Alle Versuche sind im Moment verbraucht. Wiederhole die Lektion und versuch es in etwa ${m} Minuten noch einmal.`, err: "Die Bewertung hat nicht geklappt, bitte noch einmal.",
+      st: { wait: "Abgegeben – wartet auf die Bewertung deines Trainers", low: (g) => `Note ${g} % – du brauchst 80 %: verbessern und neu abgeben`, redo: "Dein Trainer möchte eine Korrektur – bitte neu abgeben", todo: "Noch nicht abgegeben", ai: (g) => `✓ ${g} % (vorläufige KI-Bewertung, dein Trainer kann sie ändern)`, staff: "✓ Von der Schule bestätigt", best: (g) => `Bestes Ergebnis ${g} % – du brauchst 80 %`, open: "Offen" },
+      miss: (w) => `Noch offen, um Woche ${w} abzuschließen:`, waiting: (w) => `Die Lektionen von Woche ${w} sind fertig – die nächste Woche öffnet sich, sobald die Hausaufgabe mit mindestens 80 % bewertet ist.`, go: "Zu diesem Schritt", close: "OK", hwK: "Hausaufgabe", vocQ: "Wortschatz-Check", vocQX: "Wähle die richtige Bedeutung jedes Wortes. Ab 80 % zählt die Lektion.", wkLock: (w) => `🔒 Öffnet nach Woche ${w}` },
+  }[lang] || {};
   const canCourse = (lv) => !!CWEEKS[lv] && isOpen(lv);
   const CK = { gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 };
-  async function course(lv) {
-    await ready;
-    const [R, W, F, E, H, SP, GR] = await Promise.all([data("reading"), data("writing"), data("fun"), data("exams"), data("listening"), data("speaking").catch(() => ({ units: [] })), data("grammar").catch(() => ({ topics: [] }))]);
-    const n = CWEEKS[lv], M = Array.from({ length: n }, (_, i) => ({ w: i + 1, items: [] }));
-    // homework-aligned lists: item j < n is week j+1 (as in hw_plan.py), the rest spread over the weeks as extra practice
-    const wkOf = (j, m, hw) => hw ? (j < n ? j : Math.min(n - 1, Math.floor(((j - n) * n) / Math.max(1, m - n)))) : Math.min(n - 1, Math.floor((j * n) / Math.max(1, m)));
-    const add = (w, k, id, t, go, o = {}) => M[w].items.push({ k, id, t, go, done: got(k, id), r: CK[k] + (o.opt ? 8 : 0), ...o });
-    const rd = R.texts.filter((t) => t.lv === lv), hr = H.items.filter((t) => t.lv === lv), wr = W.tasks.filter((t) => t.lv === lv), sp = SP.units.filter((u) => u.lv === lv && u.t);
-    const gr = GR.topics.filter((g) => g.lv === lv), fn = F.items.filter((t) => t.lv === lv), ts = E.tests[lv] || [];
-    gr.forEach((g, j) => add(wkOf(j, gr.length), "gram", g.id, g.de, ["gram", lv, g.id]));
-    rd.forEach((t, j) => { const w = wkOf(j, rd.length, 1), opt = j >= n;
-      if (!opt && (t.voc || []).length) add(w, "voc", t.id, t.title, ["words", lv, "t:" + t.id]);
-      add(w, "read", t.id, t.title, ["read", lv, t.id], { opt, hw: !opt });
-      add(w, "dict", t.id, t.title, ["dict", lv, t.id], { opt: true }); });
-    hr.forEach((t, j) => add(wkOf(j, hr.length, 1), "hear", t.id, t.t, ["hear", lv, t.id], { opt: j >= n, hw: j < n }));
-    fn.forEach((t, j) => add(wkOf(j, fn.length), "fun", t.id, t.t, ["fun", lv, t.id]));
-    sp.forEach((u, j) => add(wkOf(j, sp.length, 1), "speak", u.id, u.title, ["speak", lv, u.id], { opt: j >= n, hw: j < n }));
-    wr.forEach((t, j) => add(wkOf(j, wr.length, 1), "write", t.id, (String(t.t).match(/^.*?[.!?](?=\s|$)/) || [t.exam])[0], ["write", lv, t.id], { opt: j >= n, hw: j < n }));
-    ts.forEach((t, j) => add(Math.max(0, Math.round(((j + 1) * n) / ts.length) - 1), "test", t.id, t.t, ["prep", lv, t.id]));
-    add(n - 1, "mock", lv, CX.mock, ["prep", lv, "mock"]);
-    M[n - 1].items.push({ k: "exam", id: lv, t: CX.exam, go: ["exam"], done: false, r: CK.exam });
-    M.forEach((m) => { m.items.sort((a, b) => a.r - b.r); m.core = m.items.filter((i) => !i.opt && i.k !== "exam"); m.nd = m.core.filter((i) => i.done).length; });
+  // the course comes from the server (/api/me/course): the same weeks and lessons for every device, with what is passed
+  // (marked on the server, 80 % or more), what is open and what is locked and why. Staff and the preview see everything.
+  const CQ = {}, CS = {};
+  const cSig = (S) => S ? JSON.stringify(S.weeks.map((w) => [w.open, w.items.map((i) => i.st + (i.lock ? "L" : ""))])) : "";
+  const cState = (lv, fresh) => { if (!fresh && CQ[lv]) return CQ[lv];
+    return (CQ[lv] = fetch("/api/me/course?lv=" + encodeURIComponent(lv)).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((S) => {
+      if (!S || !S.ok) { delete CQ[lv]; return null; }
+      if (CS[lv] && cSig(CS[lv]) !== cSig(S)) for (const k of Object.keys(cache)) delete cache[k];   // a lesson opened or closed: fetch the lessons again
+      CS[lv] = S; return S; })); };
+  const cRefresh = (lv) => { delete CQ[lv]; for (const k of Object.keys(cache)) delete cache[k]; return cState(lv, true); };
+  async function course(lv, fresh) {
+    await ready; const S = await cState(lv, fresh); if (!S) throw new Error("course");
+    const M = S.weeks.map((wk) => { const items = wk.items.map((o) => ({ ...o, t: o.k === "mock" ? CX.mock : o.k === "exam" ? CX.exam : o.t, done: o.st === "pass" || (!S.gate && got(o.k, o.id)) }));
+      const core = items.filter((i) => !i.opt && i.k !== "exam"); return { w: wk.w, items, core, nd: core.filter((i) => i.done).length, open: wk.open, wdone: wk.done, miss: wk.miss || [], extra: wk.extra || [] }; });
     const core = M.flatMap((m) => m.core.map((i) => ({ ...i, w: m.w }))), done = core.filter((i) => i.done).length;
-    const next = core.find((i) => !i.done) || null, cur = next ? next.w : n;
-    return { lv, n, M, pct: core.length ? Math.round((done / core.length) * 100) : 0, next, cur, gram: gr, seq: M.flatMap((m) => m.items.filter((i) => i.go[0] !== "exam").map((i) => ({ ...i, w: m.w }))), core };
+    const next = S.gate ? (S.next ? core.find((i) => i.k === S.next.k && i.id === S.next.id) || { ...S.next } : null) : core.find((i) => !i.done) || null;
+    const gram = M.flatMap((m) => m.items.filter((i) => i.k === "gram")).map((i) => ({ id: i.id, de: i.t }));
+    return { lv, n: S.n, M, pct: S.gate ? S.pct : core.length ? Math.round((done / core.length) * 100) : 0, next, cur: S.gate ? S.cur : next ? next.w : S.n, gram, gate: S.gate, waiting: S.waiting,
+      seq: M.flatMap((m) => m.items.filter((i) => i.go[0] !== "exam").map((i) => ({ ...i, w: m.w }))), core };
   }
+  // a lesson of the course that is locked: which one, and why (the lesson before it, or the week before it)
+  const cLock = (g) => { if (!Array.isArray(g) || !g[1]) return null; const S = CS[g[1]]; if (!S || !S.gate) return null;
+    const m = g[0] === "prep" && g[2] === "mock" ? ["mock", g[1]] : seqKey(g[0], g[2]); if (!m) return null;
+    for (const wk of S.weeks) { const it = wk.items.find((o) => o.k === m[0] && o.id === String(m[1])); if (it) return it.lock ? { it, wk, S } : null; } return null; };
+  const lockText = (x) => !x ? CL.lockT : x.r === "prev" ? CL.lockPrev("\u2068" + x.t + "\u2069") : CL.lockWeek(x.w);
+  const stText = (o) => o.st === "pass" ? (o.by === "staff" ? CL.st.staff : o.by === "ai" ? CL.st.ai(o.g) : "✓") : o.st === "wait" ? CL.st.wait : o.st === "low" ? CL.st.low(o.g) : o.st === "redo" ? CL.st.redo : o.st === "todo" ? CL.st.todo : o.g != null ? CL.st.best(o.g) : CL.st.open;
+  const missHtml = (S, w) => { const wk = S && S.weeks[w - 1]; if (!wk || wk.done) return ""; return `<p class="small" style="margin:10px 0 4px"><b>${esc(CL.miss(w))}</b></p><ul class="cmiss">${wk.miss.map((o) => `<li><span class="muted">${esc(CX.k[o.k] || CL.hwK)}</span> · <bdi class="de" lang="de">${esc(o.t)}</bdi> – ${esc(stText(o))}</li>`).join("")}</ul>`; };
+  const nextBtn = (S) => !S || !S.next ? "" : S.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} →</button>` : goBtn(S.next.go, esc(CL.go) + " →");
+  const cAsk = (x) => { const old = document.getElementById("seqDlg"); if (old) old.remove(); const L0 = x.it.lock;
+    document.body.insertAdjacentHTML("beforeend", `<div id="seqDlg" role="dialog" aria-modal="true" aria-labelledby="cDlgT" style="position:fixed;inset:0;z-index:300;background:rgba(11,18,34,.55);display:grid;place-items:center;padding:16px"><div class="card" style="max-width:460px;text-align:start;max-height:90vh;overflow:auto"><h3 id="cDlgT" style="margin-top:0">🔒 ${esc(CL.lockT)}</h3><p>${esc(lockText(L0))}</p>${L0.r === "week" ? missHtml(x.S, L0.w) : ""}${x.S.waiting ? `<p class="small muted">${esc(CL.waiting(x.S.waiting.w))}</p>` : ""}<p style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0">${nextBtn(x.S).replace('class="btn', 'id="seqGo" class="btn')}<button type="button" class="btn soft sm" id="seqNo">${esc(CL.close)}</button></p></div></div>`);
+    const d = document.getElementById("seqDlg"), close = () => d.remove(); document.getElementById("seqNo").onclick = close; d.onclick = (e) => { if (e.target === d || e.target.closest("#seqGo")) setTimeout(close, 0); }; (document.getElementById("seqGo") || document.getElementById("seqNo")).focus(); };
   // the course block on the learning path: overview (folded once started), progress with «continue», the weeks as modules
   const courseHtml = (c, hwr) => {
     const lv = c.lv, ic = { gram: "language", voc: "cards", read: "notebook", hear: "headset", fun: "movie", dict: "volume", speak: "microphone", write: "notebook", test: "target", mock: "shield-check", exam: "certificate" };
     const prevLv = LV[LV.indexOf(lv) - 1], hwBy = {};
     for (const a of (hwr && hwr.items) || []) { const w = a.week || 0; if (!w || !a.required) continue; const o = (hwBy[w] = hwBy[w] || { d: 0, t: 0 }); o.t++; if (["submitted", "reviewed", "done"].includes(a.status)) o.d++; }
-    const row = (i) => `<li><button type="button" class="crow${i.done ? " ok" : ""}" data-lgo='${esc(JSON.stringify(i.go))}'><span class="ci" aria-hidden="true">${i.done ? "✓" : icon(ic[i.k] || "check")}</span><span class="cb"><small>${esc(CX.k[i.k] || i.k)}${i.hw ? ` · <b class="chw">${CX.hw}</b>` : ""}${i.opt ? ` · <span class="copt">${CX.opt}</span>` : ""}</small><span class="ct de">${esc(i.t)}</span></span>${i.done ? `<span class="sr-only">✓</span>` : ""}</button></li>`;
+    // a locked lesson stays a button: it opens the dialog that says why it is locked and where to go (cAsk)
+    const stx = (i) => c.gate && i.k !== "exam" && (i.asg || (!i.done && i.best != null)) ? `<small class="cst${i.st === "pass" ? " ok" : ["low", "redo"].includes(i.st) ? " no" : ""}">${esc(stText(i))}</small>` : "";
+    const row = (i) => `<li><button type="button" class="crow${i.done ? " ok" : ""}${i.lock ? " clk" : ""}" data-lgo='${esc(JSON.stringify(i.go))}'${i.lock ? ` title="${esc(lockText(i.lock))}"` : ""}><span class="ci" aria-hidden="true">${i.done ? "✓" : i.lock ? "🔒" : icon(ic[i.k] || "check")}</span><span class="cb"><small>${esc(CX.k[i.k] || i.k)}${i.hw ? ` · <b class="chw">${CX.hw}</b>` : ""}${i.opt ? ` · <span class="copt">${CX.opt}</span>` : ""}</small><span class="ct de">${esc(i.t)}</span>${stx(i)}</span>${i.done ? `<span class="sr-only">✓</span>` : i.lock ? `<span class="sr-only">${esc(CL.lockT)}</span>` : ""}</button></li>`;
     const ov = `<details class="card cov"${c.pct === 0 ? " open" : ""}><summary><b>${icon("school")} ${CX.ov}</b></summary><div class="covb">
       <div><h4>${CX.obj}</h4><ul>${(CX.objL[lv] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div><h4>${CX.gram}</h4><p class="de" style="line-height:1.9">${c.gram.map((g) => `<span class="pill">${esc(g.de)}</span>`).join(" ")}</p>
       <h4>${CX.pre}</h4><p class="mt0">${prevLv ? CX.preN(prevLv) : CX.pre0}</p><h4>${CX.dur}</h4><p class="mt0">${CX.durX(c.n)}</p></div>
       <div style="grid-column:1/-1"><h4>${CX.how}</h4><ol>${CX.howX.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div></div></details>`;
     const pro = `<div class="card cpro" id="cPro"><div class="cph"><b>${CX.pro}: ${c.pct}%</b><small class="muted">${CX.wkOf(c.cur, c.n)}</small></div>${bar(c.pct)}
-      ${c.next ? `<p style="margin:12px 0 8px"><small class="muted">${esc(CX.wk(c.next.w))} · ${esc(CX.k[c.next.k] || "")}</small><br><b class="de">${esc(c.next.t)}</b></p>${goBtn(c.next.go, (c.pct ? CX.cont : CX.start) + " →")}` : `<p style="margin:12px 0 8px">${CX.allDone}</p><button type="button" class="btn gold sm" data-go="exam">${CX.exam} →</button>`}</div>`;
+      ${c.next ? `<p style="margin:12px 0 8px"><small class="muted">${esc(CX.wk(c.next.w))} · ${esc(CX.k[c.next.k] || CL.hwK)}</small><br><b class="de">${esc(c.next.t)}</b>${c.gate && c.next.st && c.next.st !== "open" ? `<br><small class="cst no">${esc(stText(c.next))}</small>` : ""}</p>${c.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} →</button>` : goBtn(c.next.go, (c.pct ? CX.cont : CX.start) + " →")}`
+        : c.waiting ? `<p style="margin:12px 0 8px" id="cWait">⏳ ${esc(CL.waiting(c.waiting.w))}</p>${missHtml(CS[lv], c.waiting.w)}<button type="button" class="btn soft sm" data-go="hw">${esc(CX.hwGo)} →</button>`
+        : `<p style="margin:12px 0 8px">${CX.allDone}</p><button type="button" class="btn gold sm" data-go="exam">${CX.exam} →</button>`}</div>`;
     const mods = c.M.map((m) => { const h = hwBy[m.w], all = m.core.length && m.nd === m.core.length, cur = m.w === c.cur;
       const sub = [...new Set(m.items.filter((i) => ["gram", "read"].includes(i.k) && !i.opt).map((i) => i.t))].slice(0, 3).join(" · ");
-      return `<details class="card cw${all ? " ok" : ""}${cur ? " cur" : ""}" id="cw${m.w}"${cur ? " open" : ""}><summary><span class="n">${all ? "✓" : m.w}</span><span class="b"><b>${CX.wk(m.w)}</b><small class="de">${esc(sub)}</small><span class="cm">${bar(m.core.length ? Math.round((m.nd / m.core.length) * 100) : 0)}<small>${CX.les(m.nd, m.core.length)}${h ? ` · ${CX.hwW(h.d, h.t)}` : ""}</small></span></span></summary>
-        <ol class="cl">${m.items.filter((i) => !i.opt).map(row).join("")}</ol>${m.items.some((i) => i.opt) ? `<details class="cx"><summary>${CX.ext(m.items.filter((i) => i.opt).length)}</summary><ol class="cl">${m.items.filter((i) => i.opt).map(row).join("")}</ol></details>` : ""}${h ? `<p style="margin:10px 0 0"><button type="button" class="btn soft sm" data-go="hw">${icon("checklist")} ${CX.hwGo}</button></p>` : ""}</details>`; }).join("");
+      const shut = c.gate && !m.open, wsub = c.gate && m.open && !m.wdone && m.core.length && m.nd === m.core.length && m.extra.length ? missHtml(CS[lv], m.w) : "";
+      return `<details class="card cw${all ? " ok" : ""}${cur ? " cur" : ""}${shut ? " wlk" : ""}" id="cw${m.w}"${cur ? " open" : ""}><summary><span class="n">${all ? "✓" : shut ? "🔒" : m.w}</span><span class="b"><b>${CX.wk(m.w)}</b>${shut ? `<small class="cwl">${esc(CL.wkLock(m.w - 1))}</small>` : ""}<small class="de">${esc(sub)}</small><span class="cm">${bar(m.core.length ? Math.round((m.nd / m.core.length) * 100) : 0)}<small>${CX.les(m.nd, m.core.length)}${h ? ` · ${CX.hwW(h.d, h.t)}` : ""}</small></span></span></summary>
+        ${wsub}<ol class="cl">${m.items.filter((i) => !i.opt).map(row).join("")}</ol>${m.items.some((i) => i.opt) ? `<details class="cx"><summary>${CX.ext(m.items.filter((i) => i.opt).length)}</summary><ol class="cl">${m.items.filter((i) => i.opt).map(row).join("")}</ol></details>` : ""}${h ? `<p style="margin:10px 0 0"><button type="button" class="btn soft sm" data-go="hw">${icon("checklist")} ${CX.hwGo}</button></p>` : ""}</details>`; }).join("");
     const bms = Object.entries(P.bm || {}).filter(([k, v]) => v && k.startsWith(lv + "|")).sort((a, b) => b[1].at - a[1].at);
     const saved = bms.length ? `<div class="card" id="cBms" style="margin-bottom:12px"><b>★ ${CX.svT}</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${bms.map(([, v]) => goBtn(v.go, esc(v.t), "soft")).join("")}</div></div>` : "";
     return `<section class="course" aria-label="${esc(CX.h(lv, c.n))}"><h2 class="mt0" style="margin-bottom:10px">${esc(CX.h(lv, c.n))}</h2>${ov}${pro}${saved}${mods}</section>`;
@@ -306,10 +349,18 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     .cw .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cw .b small{color:var(--muted,#6B7385);overflow-wrap:anywhere}.cw .cm{display:block;margin-top:6px;max-width:420px}.cw .cm small{display:block;margin-top:4px}
     .cl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.crow{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:start;background:#F7F8FB;border:1px solid var(--line,#E4E7EE);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit;color:inherit}
     .crow:hover{border-color:var(--navy2,#1E2A44)}.crow:focus-visible{outline:3px solid var(--gold,#F5B800);outline-offset:2px}.crow.ok{background:#F1FAF4}.crow .ci{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line,#E4E7EE)}.crow.ok .ci{background:#E3F4EA;color:#1F7A4D;font-weight:800;border-color:#BFE3CD}
-    .crow .cb{flex:1;min-width:0;display:flex;flex-direction:column}.crow .cb small{color:var(--muted,#6B7385);font-size:13px}.crow .ct{font-weight:600;overflow-wrap:anywhere;direction:ltr;text-align:${lang === "ar" ? "right" : "left"}}.cw .b small.de,.cpro b.de{direction:ltr;text-align:${lang === "ar" ? "right" : "left"};display:block}.cx{margin-top:10px}.cx>summary{cursor:pointer;color:var(--muted,#6B7385);font-weight:600;min-height:32px;display:flex;align-items:center}.chw{color:#B45309}.copt{color:#6B7385}
+    .crow .cb{flex:1;min-width:0;display:flex;flex-direction:column}.crow .cb small{color:var(--muted,#6B7385);font-size:13px}.crow .ct{font-weight:600;overflow-wrap:anywhere;direction:ltr;text-align:${lang === "ar" ? "right" : "left"}}.cw .b small.de,.cpro b.de{direction:ltr;text-align:${lang === "ar" ? "right" : "left"};display:block}.cx{margin-top:10px}.cx>summary{cursor:pointer;color:var(--muted,#6B7385);font-weight:600;min-height:44px;display:flex;align-items:center}.chw{color:#B45309}.copt{color:#6B7385}
     .cnav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line,#E4E7EE);border-radius:12px;background:#fff}.cnav .cpos{flex:1 1 180px;min-width:0;font-size:14px;color:var(--muted,#6B7385)}.cnav .cpos b{color:var(--ink,#0B1222)}
-    .lpH{margin:26px 0 4px}`; document.head.appendChild(s); };
+    .lpH{margin:26px 0 4px}.crow.clk{background:#F3F4F7;color:#4B5263}.crow.clk .ct{color:#4B5263}.cw.wlk>summary .n{background:#E9EBF0}.cwl{color:#8A5A00!important;font-weight:600}
+    .cst{display:block;margin-top:2px;font-size:13px;color:#8A5A00}.cst.ok{color:#1F7A4D}.cst.no{color:#B42318}.cmiss{margin:0 0 8px;padding-inline-start:20px;line-height:1.8;font-size:14px}`; document.head.appendChild(s); };
   // on a lesson of the course: where am I (week, lesson i of n), previous / next lesson and the way back to the outline
+  // the vocabulary lesson of the course: after the cards, a short check marked on the server (the meanings of the text's words)
+  const vocCheck = async (lv, id) => { const S = await cState(lv, true).catch(() => null), x = S && courseItemC(S, "voc", id); if (!x || x.st === "pass" || x.lock) return;
+    const r = await fetch(`/api/me/course/voc?lv=${encodeURIComponent(lv)}&id=${encodeURIComponent(id)}&lang=${lang}`).then((y) => y.json()).catch(() => ({})); if (!r.ok || !(r.items || []).length) return;
+    const fc = V.querySelector(".fc"); if (!fc) return;
+    fc.insertAdjacentHTML("afterend", `<div class="card" id="vocQ" style="max-width:860px;margin:14px auto 0"><h3 class="mt0">${icon("cards")} ${esc(CL.vocQ)}</h3><p class="muted mt0">${esc(CL.vocQX)}</p>${quiz("voc-" + id, r.items, 1)}</div>`);
+    wireQuiz("voc-" + id, (sc, ok) => { if (ok) mark("voc", id, sc); }, { lv, k: "voc", id }); };
+  const courseItemC = (S, k, id) => { for (const wk of S.weeks) { const it = wk.items.find((o) => o.k === k && o.id === String(id)); if (it) return it; } return null; };
   const courseNav = async (v, lv, id) => {
     if (id == null || !canCourse(lv)) return; const g = v === "words" ? "voc" : v === "prep" ? (id === "mock" ? "mock" : "test") : v;
     const c = await course(lv).catch(() => null); if (!c) return; const key = g === "mock" ? lv : String(id).replace(/^t:/, "");
@@ -333,7 +384,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   // switches it on with localStorage dd_seq=1. It is a guide for students, the server does not depend on it.
   const SEQ_ON = !ENT.all && (!navigator.webdriver || (() => { try { return localStorage.getItem("dd_seq") === "1"; } catch { return false; } })());
   const seqBlock = (v, lv, id) => {
-    if (!SEQ_ON) return null;
+    if (!SEQ_ON || (CS[lv] && CS[lv].gate)) return null;
     const m = seqKey(v, id), list = m && SEQ[lv] && SEQ[lv][m[0]]; if (!list) return null;
     const i = list.findIndex((x) => String(x.id) === String(m[1])); if (i <= 0 || got(m[0], m[1])) return null;
     const first = list.findIndex((x) => !got(m[0], x.id)); return first >= 0 && i > first ? list[first] : null;
@@ -354,6 +405,18 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     if (!SEQ[g[1]]) { e.preventDefault(); e.stopImmediatePropagation(); plan(g[1]).then(() => b.click()).catch(() => {}); return; }
     const bl = seqBlock(g[0], g[1], g[2]); if (bl) { e.preventDefault(); e.stopImmediatePropagation(); seqAsk(bl); } }, true);
   new MutationObserver(() => { clearTimeout(seqMark.t); seqMark.t = setTimeout(seqMark, 60); }).observe(V, { childList: true, subtree: true });
+  // the mastery course: a locked lesson does not open (any link to it, on any page); its button says why. The server sends no
+  // content for it either, so this is the explanation, not the protection.
+  const cTried = {}, cOn = (lv) => !ENT.all && canCourse(lv);
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lgo]"); if (!b || b.closest("#seqDlg")) return; let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
+    if (!g[1] || !cOn(g[1]) || g[2] == null) return;
+    if (!CS[g[1]] && !cTried[g[1]]) { cTried[g[1]] = 1; e.preventDefault(); e.stopImmediatePropagation(); cState(g[1]).then(() => b.click()); return; }
+    const x = cLock(g); if (x) { e.preventDefault(); e.stopImmediatePropagation(); cAsk(x); } }, true);
+  const cMark = () => document.querySelectorAll("#view [data-lgo]").forEach((b) => { let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; } if (!g[1] || !cOn(g[1]) || g[2] == null) return;
+    if (!CS[g[1]]) { if (!cTried[g[1]]) { cTried[g[1]] = 1; cState(g[1]).then(cMark); } return; }
+    const x = cLock(g); b.classList.toggle("clk", !!x); if (x) { b.title = lockText(x.it.lock); if (!b.querySelector(".cli") && !b.classList.contains("crow")) b.insertAdjacentHTML("afterbegin", `<span class="cli" role="img" aria-label="${esc(CL.lockT)}">🔒 </span>`); }
+    else { const q = b.querySelector(".cli"); if (q) q.remove(); } });
+  new MutationObserver(() => { clearTimeout(cMark.t); cMark.t = setTimeout(cMark, 80); }).observe(V, { childList: true, subtree: true });
   // buttons with data-lgo='["view", level, id]' are opened by the app (one click handler for every page, see app.js)
   const goBtn = (g, label, cls = "gold") => `<button type="button" class="btn ${cls} sm" data-lgo='${esc(JSON.stringify(g))}'>${label}</button>`;
   const onLv = (e) => { const b = e.target.closest("[data-lv]"); if (!b) return false; views[b.dataset.view](b.dataset.lv); return true; };
@@ -415,8 +478,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const KEY = mockKey(lv, no), Lget = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
     const [R, H, W, S, E] = await Promise.all([data("reading"), data("listening"), data("writing"), data("speaking").catch(() => ({ units: [] })), data("exams")]);
     const pick = (arr, n, k) => { const a = arr.slice().sort((x, y) => (x.id < y.id ? -1 : 1)); return a.length ? Array.from({ length: Math.min(n, a.length) }, (_, i) => a[(k * n + i) % a.length]) : []; };
-    const rT = R.texts.filter((t) => t.lv === lv && (t.q || []).some((q) => q.t === "mc" || q.t === "rf")), hT = H.items.filter((t) => t.lv === lv && (t.q || []).length);
-    const wT = W.tasks.filter((t) => t.lv === lv), sT = (S.units || []).filter((u) => u.lv === lv && u.t);
+    // (mastery course: only texts whose answers the browser has, i.e. passed lessons; never a locked title card)
+    const rT = R.texts.filter((t) => t.lv === lv && !t.lock && !t.kx && (t.q || []).some((q) => q.t === "mc" || q.t === "rf")), hT = H.items.filter((t) => t.lv === lv && !t.lock && !t.kx && (t.q || []).length);
+    const wT = W.tasks.filter((t) => t.lv === lv && !t.lock), sT = (S.units || []).filter((u) => u.lv === lv && u.t && !u.lock);
     const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv]))}'>${icon("arrow-left")} ${MX.back}</button>`;
     if (!rT.length || !hT.length || !wT.length) { V.innerHTML = top(MX.t, back) + `<div class="card">${MX.noContent}</div>`; V.onclick = (e) => { onLv(e); }; return; }
     let st = Lget();
@@ -514,9 +578,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   }
   const views = {
     async learn(lv) {
-      css(); lv = myLv(lv); const p = await plan(lv);
+      css(); lv = myLv(lv);
       // a level of the student's plan opens as a course (weeks → lessons); the skill sections follow as the library
-      const c = canCourse(lv) ? await course(lv).catch(() => null) : null, hwr = c ? await api("/api/me/assignments").catch(() => null) : null; if (c) courseCss();
+      const c = canCourse(lv) ? await course(lv, true).catch(() => null) : null, p = await plan(lv), hwr = c ? await api("/api/me/assignments").catch(() => null) : null; if (c) courseCss();
       V.innerHTML = top(L.learn + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.learnX}</p>` + lvBar(lv, "learn") + daily() +
         (c ? courseHtml(c, hwr) + `<h2 class="lpH">${CX.lib}</h2><p class="muted mt0">${CX.libX}</p>` : "") +
         `<div class="card" id="lpP" style="margin-bottom:14px"><b>${L.progress}: ${p.pct}%</b>${bar(p.pct)}${p.next && !c ? `<p style="margin:12px 0 6px"><b>${icon("rocket")} ${L.todayX}:</b> ${esc(p.next.st)} – <span class="de">${esc(p.next.t)}</span></p>${goBtn(p.next.go, L.go + " →")}` : ""}</div>` +
@@ -548,8 +612,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         ${(t.voc || []).length ? `<div class="card" style="max-width:860px;margin-top:12px"><h3 class="mt0">${L.vocT}</h3><p class="mt0">${goBtn(["words", t.lv, "t:" + t.id], "🃏 " + L.vocSet, "soft")}</p><table class="vtab">${t.voc.map((k) => { const e = R.lex[k]; return `<tr><td>${esc(e[0])} <span class="g">${esc(e[1])}</span></td><td>${esc(lang === "ar" ? e[2] : e[3])}</td></tr>`; }).join("")}</table></div>` : ""}
         ${(t.ex || []).length ? `<div class="card" style="max-width:860px;margin-top:12px"><h3 class="mt0">${L.exT}</h3><table class="vtab">${t.ex.map((e) => `<tr><td style="white-space:normal">${esc(e[0])}</td><td>${esc(lang === "ar" ? e[1] : e[2])}</td></tr>`).join("")}</table></div>` : ""}
         ${t.gram ? `<div class="card" style="max-width:860px;margin-top:12px;background:#F1F4FB"><b>📐 ${L.gramT}:</b> <span class="de" style="direction:ltr">${esc(t.gram)}</span></div>` : ""}
-        <h3>${icon("checklist")} ${L.questions}</h3><div style="max-width:860px">${quiz(t.id, t.q)}</div>`;
-      wireQuiz(t.id, (s) => mark("read", t.id, Math.max(s, (P.read || {})[t.id] || 0)));
+        <h3>${icon("checklist")} ${L.questions}</h3><div style="max-width:860px">${quiz(t.id, t.q, t.kx)}</div>`;
+      wireQuiz(t.id, (s) => mark("read", t.id, Math.max(s, (P.read || {})[t.id] || 0)), { lv: t.lv, k: "read", id: t.id });
       const SN = [...V.querySelectorAll(".rd .sn")], cur = (i) => SN.forEach((x, j) => x.classList.toggle("cur", j === i));
       const read = (r) => speak(t.paras.map((p) => ["N", p]), r, { onPart: (i) => { cur(i); const e = SN[i]; if (e && e.getBoundingClientRect().bottom > innerHeight - 80) e.scrollIntoView({ block: "center", behavior: "smooth" }); }, onEnd: () => cur(-1) });
       $("#rdPlay").onclick = () => read(0.95); $("#rdSlow").onclick = () => read(0.7); $("#rdStop").onclick = () => { hush(); cur(-1); };
@@ -617,8 +681,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (testId) {
         const t = (E.tests[lv] || []).find((x) => x.id === testId); if (!t) return views.prep(lv);
         V.innerHTML = top(`<span class="de">${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
-          `<div style="max-width:860px">${quiz(t.id, t.items.map(([q, o, a]) => ({ t: "mc", q, o, a })))}</div>`;
-        wireQuiz(t.id, (s) => mark("test", t.id, Math.max(s, (P.test || {})[t.id] || 0)));
+          `<div style="max-width:860px">${quiz(t.id, t.items.map(([q, o, a]) => ({ t: "mc", q, o, a })), t.kx)}</div>`;
+        wireQuiz(t.id, (s) => mark("test", t.id, Math.max(s, (P.test || {})[t.id] || 0)), { lv, k: "test", id: t.id });
         V.onclick = null; return;
       }
       V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep") +
@@ -664,8 +728,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         <p class="muted small">${esc(s.by)}</p>
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
         <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button> <button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}' style="padding:2px 8px">${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
-        <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })))}</div></div>`;
-      wireQuiz(t.id, () => mark("fun", t.id)); wireCC();
+        <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })), t.kx)}</div></div>`;
+      wireQuiz(t.id, () => mark("fun", t.id), { lv: t.lv || lv, k: "fun", id: t.id }); wireCC();
       V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.85);
         if (e.target.closest("[data-saveall]")) { const n = saveAll(t.words); $("#saR").textContent = L.savedAll(n); document.querySelectorAll("[data-svw]").forEach((v) => (v.textContent = "★ " + L.saveW)); return; }
         const v = e.target.closest("[data-svw]"); if (!v) return; const [de, ar, en] = JSON.parse(v.dataset.svw); P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); v.textContent = (P.words[de] ? "★ " : "☆ ") + L.saveW; };
@@ -710,7 +774,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const norm = (x) => x.trim().replace(/\s+/g, " ").replace(/[.!?]$/, "");
       const card = () => {
         const w = Q[0];
-        if (!w) { if (done) tick(); if (vocSet && done && !got("voc", vocSet)) mark("voc", vocSet); save(); V.innerHTML = top(L.vocab, back) + `<div class="card fc"><div class="done-ic" aria-hidden="true">✓</div><h3>${L.finished}</h3><p>${L.result(right, done)}</p>${goBtn(["words", lv], L.back, "navy")}</div>`; V.onclick = null; return; }
+        if (!w) { if (done) tick(); if (vocSet && done && !got("voc", vocSet)) mark("voc", vocSet); /* practice record only: the course counts the set once the server vocabulary quiz is passed */ save(); V.innerHTML = top(L.vocab, back) + `<div class="card fc"><div class="done-ic" aria-hidden="true">✓</div><h3>${L.finished}</h3><p>${L.result(right, done)}</p>${goBtn(["words", lv], L.back, "navy")}</div>`; V.onclick = null; if (vocSet && cOn(lv)) vocCheck(lv, vocSet); return; }
         const prog = `<p class="muted small" style="text-align:center">${done + 1} / ${done + Q.length}</p>`;
         if (mode === "type") {
           V.innerHTML = top(L.typeIt, back) + prog + `<div class="card fc"><div class="m">${esc(mean(w))}</div>${w.g ? `<div class="g">${esc(w.g.replace(new RegExp(w.de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "…"))}</div>` : ""}<input id="wIn" class="dinp" style="margin-top:14px;text-align:center" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deutsch…"><div id="wFb" style="margin-top:12px;min-height:30px"></div><button type="button" class="btn gold" id="wChk">${L.check}</button></div>`;
@@ -757,10 +821,10 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         <style>.gnext .btn,.it .btn{white-space:normal;text-align:start;max-width:100%}@media (max-width:640px){.gtab tr:first-child{display:none}.gtab tr{display:block;border-bottom:1px solid #E6EAF0;padding:4px 0}.gtab,.gtab tbody{display:block;width:100%}.gtab td{display:block;border:0;white-space:normal!important;overflow-wrap:anywhere}.gtab td[data-h]::before{content:attr(data-h);display:block;font-size:.75em;color:var(--muted);font-family:var(--fb)}}</style><div class="card" style="margin-top:12px"><h3 class="mt0">${L.gForms}</h3><div><table class="vtab gtab"><tr><th>${L.gAff}</th><th>${L.gNeg}</th><th>${L.gQ}</th></tr>${g.f.map((r) => `<tr>${r.map((c, j) => `<td class="de" dir="ltr" data-h="${[L.gAff, L.gNeg, L.gQ][j]}">${c === "–" ? "" : `<button type="button" class="lnk" data-say="${esc(c)}">🔊</button> ${esc(c)}`}</td>`).join("")}</tr>`).join("")}</table></div></div>
         <div class="card" style="margin-top:12px"><h3 class="mt0">${L.gMist}</h3>${g.x.map(([w, r, a, e]) => `<div style="margin:8px 0;padding:8px 10px;background:#FBF7F2;border-radius:10px"><span class="de" dir="ltr" style="color:#B42318;text-decoration:line-through">${esc(w)}</span> → <b class="de" dir="ltr" style="color:#1E7A4F">${esc(r)}</b><div class="small muted">${esc(lang === "ar" ? a : e)}</div></div>`).join("")}</div>
         ${g.v.length ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${L.gVid}</h3><div class="grid g2">${g.v.map((v) => `<div><button type="button" class="gvp" data-id="${esc(v.y)}" aria-label="▶ ${esc(v.t)}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;cursor:pointer;background:#111 url(https://i.ytimg.com/vi/${esc(v.y)}/mqdefault.jpg) center/cover;color:#fff;font-size:30px">▶</button><p class="de small" style="margin:6px 0 0"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.ch)} · ${esc(v.d)}</span></p></div>`).join("")}</div></div>` : ""}
-        <h3>${L.gEx}</h3>${quiz("g-" + g.id, g.q)}
+        <h3>${L.gEx}</h3>${quiz("g-" + g.id, g.q, g.kx)}
         ${rd.length ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${L.gUse}</h3><div class="it">${rd.map((t) => goBtn(["read", t.lv, t.id], `${esc(t.title)} <span class="muted">${t.lv}</span>`, "soft")).join("")}</div></div>` : ""}
         ${nx ? `<p class="gnext" style="margin-top:14px">${goBtn(["gram", lv, nx.id], esc(nx.de) + " →", "navy")}</p>` : ""}`;
-      wireQuiz("g-" + g.id, (sc) => { mark("gram", g.id, Math.max(sc, PG[g.id] || 0)); });
+      wireQuiz("g-" + g.id, (sc) => { mark("gram", g.id, Math.max(sc, PG[g.id] || 0)); }, { lv: g.lv, k: "gram", id: g.id });
       V.onclick = (e) => {
         const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.9);
         const v = e.target.closest(".gvp"); if (!v) return;
@@ -818,9 +882,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
           <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn navy" id="hP">🔊 ${L.play}</button><button type="button" class="btn soft" id="hS">${L.slow}</button><button type="button" class="btn soft" id="hX">■ ${L.stop}</button><label class="small" style="display:inline-flex;gap:4px;align-items:center">${L.speedT} <select id="hR" class="inp" style="width:auto;padding:4px 6px">${[0.7, 0.85, 1, 1.15].map((r) => `<option value="${r}"${r === 1 ? " selected" : ""}>${r}×</option>`).join("")}</select></label><button type="button" class="btn soft sm" id="hT">${L.trans}</button></div>
           <div id="hTx" class="rd" lang="de" style="display:none;margin-top:12px;font-size:17px">${d.lines.map(([w, t], i) => `<p class="sn" data-l="${i}" style="margin:0 0 8px;padding:2px 6px"><b style="color:${SPC[w] || "var(--navy2)"}">${esc(d.who[w])}:</b> ${esc(t)}</p>`).join("")}</div></div>
         <div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p>${wgrid(d.words.map(([de, ar, en]) => [de, lang === "ar" ? ar : en]))}</div></div>
-        <div><h3 class="mt0">${L.qT}</h3>${quiz(d.id, d.q.map(([q, o, a, x]) => ({ t: "mc", q, o, a, x })))}</div></div>`;
+        <div><h3 class="mt0">${L.qT}</h3>${quiz(d.id, d.q.map(([q, o, a, x]) => ({ t: "mc", q, o, a, x })), d.kx)}</div></div>`;
       let heard = got("hear", d.id); const unlock = () => { heard = true; const b = $("#hT"); if (b) { b.disabled = false; b.title = ""; } };
-      wireQuiz(d.id, (sc) => { unlock(); mark("hear", d.id, Math.max(sc, (P.hear || {})[d.id] || 0)); });
+      wireQuiz(d.id, (sc) => { unlock(); mark("hear", d.id, Math.max(sc, (P.hear || {})[d.id] || 0)); }, { lv: d.lv, k: "hear", id: d.id });
       if (!heard) { $("#hT").disabled = true; $("#hT").title = L.trLock; $("#hTx").insertAdjacentHTML("beforebegin", `<p class="small muted" id="hLk">🔒 ${L.trLock}</p>`); }
       const LN = [...V.querySelectorAll("#hTx .sn")], cur = (i) => LN.forEach((x, j) => x.classList.toggle("cur", j === i));
       let started = false; const lk = () => { const e = $("#hLk"); if (e) e.remove(); unlock(); };
@@ -974,15 +1038,20 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   // card for the home page: next step of the learning path
   async function todayCard(lv) {
     if (ENT.trial && !ENT.paid && !ENT.all && (await tasterDone().catch(() => false))) return tasterCard();
-    lv = myLv(lv); const p = await plan(lv);
+    lv = myLv(lv);
     // a course level: today's step is the next lesson of the course (week, kind, title) and the course progress
-    const c = canCourse(lv) ? await course(lv).catch(() => null) : null;
-    if (c) { p.pct = c.pct; p.next = c.next ? { st: CX.wk(c.next.w) + " · " + (CX.k[c.next.k] || ""), t: c.next.t, go: c.next.go } : null; }
+    const c = canCourse(lv) ? await course(lv, true).catch(() => null) : null, p = await plan(lv);
+    if (c) { p.pct = c.pct; p.next = c.next ? { st: CX.wk(c.next.w) + " · " + (CX.k[c.next.k] || CL.hwK), t: c.next.t, go: c.next.k === "hw" ? ["learn", lv] : c.next.go }
+      : c.waiting ? { st: CX.wk(c.waiting.w), t: CL.waiting(c.waiting.w), go: ["learn", lv] } : null; }
     return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${streak() === 1 ? L.streak1 : L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
   }
   // every lesson of a course level shows where it sits in the course, with previous / next (courseNav above)
   for (const v of ["gram", "words", "read", "hear", "dict", "fun", "speak", "write", "prep"]) {
-    const f = views[v]; if (!f) continue; views[v] = async function (lv, id) { const r = await f.apply(this, arguments); await courseNav(v, myLv(lv), id).catch(() => {}); return r; };
+    const f = views[v]; if (!f) continue; views[v] = async function (lv, id) {
+      const l = myLv(lv);
+      if (id != null && cOn(l)) { const S = await cState(l, true).catch(() => null), x = S && cLock([v, l, id]);
+        if (x) { courseCss(); V.innerHTML = top(CL.lockT, goBtn(["learn", l], icon("arrow-left") + " " + CX.outline, "soft")) + `<div class="card lockc" id="cLockV" style="border:2px solid var(--gold);background:#FFFBEA"><h3 class="mt0">🔒 <span class="de">${esc(x.it.t)}</span></h3><p>${esc(lockText(x.it.lock))}</p>${x.it.lock.r === "week" ? missHtml(S, x.it.lock.w) : ""}${S.waiting ? `<p class="small muted">${esc(CL.waiting(S.waiting.w))}</p>` : ""}<p style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0">${nextBtn(S)}${goBtn(["learn", l], CX.outline, "soft")}</p></div>`; V.onclick = null; return; } }
+      const r = await f.apply(this, arguments); await courseNav(v, l, id).catch(() => {}); return r; };
   }
   // list pages of the trial: the locked rest of A1 below the open items
   for (const [v, k] of [["read", "read"], ["hear", "hear"], ["write", "write"], ["speak", "speak"], ["gram", "gram"], ["fun", "fun"], ["dict", "dict"], ["prep", "test"]]) {

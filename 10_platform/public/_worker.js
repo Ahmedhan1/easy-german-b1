@@ -409,7 +409,9 @@ const openAiBody = (model, system, turns, wantJson, extra = {}) => JSON.stringif
 
 /** @param {Env} env */
 async function llm(env, cfg, system, turns, wantJson) {
-  if (env.AI_MOCK) return mockAI(system, wantJson);
+  if (env.AI_MOCK) { const r = mockAI(system, wantJson), m = /\[mock-score:(\d{1,3})\]/.exec(JSON.stringify(turns || []));
+    // local tests only: «[mock-score:NN]» in the learner's text sets the mock mark (the 80 % homework rule is tested at 79 and 80)
+    if (m && wantJson) { const o = JSON.parse(r.text); o.score = Math.min(100, +m[1]); r.text = JSON.stringify(o); } return r; }
   const errors = [], K = await aiKeys(env);
   const models = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
   const order = [...new Set([...(cfg.order || ["groq", "cf"]), ...PROVIDERS, "cf"])];
@@ -1318,6 +1320,11 @@ async function enrollUser(env, u, b) {
   let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
   const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
   await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
+  // local tests only (AI_MOCK and COURSE_TEST_EXEMPT, never set in production): the older test suites open any lesson, so a
+  // student they enrol gets the admin's documented exemption (course_override, like an admin decision); the mastery tests
+  // ask for the real course with course_gate: true. The course rules themselves are the same either way.
+  if (env.AI_MOCK && env.COURSE_TEST_EXEMPT && !b.course_gate) { await courseTables(env);
+    for (const l of levels) if (CWEEKS[l]) await env.DB.prepare("INSERT INTO course_override (user_id, level, upto, by, at, note) VALUES (?1,?2,?3,'test',?4,'local test fixture') ON CONFLICT(user_id, level) DO NOTHING").bind(u.id, l, CWEEKS[l], now()).run(); }
   return { ok: true, lic_key: lic, levels, end };
 }
 // what must be in place before selling (shown at the top of the admin overview)
@@ -1365,6 +1372,214 @@ async function setBooksActive(env, key, active) {
   if (!lic || !String(lic.note || "").startsWith("dabei:") || lic.active === active) return;
   lic.active = active; await env.LIC.put("lic:" + key, JSON.stringify(lic));
 }
+// ---------- mastery course (server-enforced): the course map, graded lessons, week and session gates ----------
+// The course of a level = its weeks; every week holds lessons (grammar, vocabulary, reading, listening, video, speaking,
+// writing, tests) in a fixed order, built from the platform's own content (same placement as the course page in
+// app/learn.js). A lesson opens only when the one before it is done; a week opens only when the week before it is complete:
+// every graded lesson at 80 % or more (graded here, on the server) and the week's required homework handed in and marked
+// 80 % or more (the AI mark counts at once, the trainer's grade replaces it; «redo» or a grade under 80 closes the next week
+// again). Locked lessons are not sent to the browser (only their titles), open lessons come without the answer key until
+// they are passed. Staff and the preview account see everything. Additive tables: migrations/0013_course_mastery.sql.
+const CWEEKS = /** @type {Record<string, number>} */ ({ A1: 8, A2: 12, B1: 12, B2: 12 });
+const CRANK = /** @type {Record<string, number>} */ ({ gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 });
+const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = ["speak", "write"], CTRY = { n: 5, ms: 6 * 3600e3 };
+// a pass is exact: ok / n ≥ 80 % (4 of 5 passes, 79.2 % does not); the score shown is rounded down so it never says 80 for less
+const coursePass = (/** @type {number} */ ok, /** @type {number} */ n) => n > 0 && ok * 100 >= CPASS * n;
+const courseScore = (/** @type {number} */ ok, /** @type {number} */ n) => (n > 0 ? Math.floor((ok * 100) / n) : 0);
+let courseReady = false;
+/** @param {Env} env */
+async function courseTables(env) {
+  if (courseReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS course_progress (user_id INTEGER NOT NULL, level TEXT NOT NULL, k TEXT NOT NULL, item TEXT NOT NULL, best INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, passed TEXT, last TEXT, PRIMARY KEY (user_id, level, k, item))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS course_tries (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, k TEXT NOT NULL, item TEXT NOT NULL, created TEXT NOT NULL, score INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS course_tries_user ON course_tries(user_id, level, k, item, created)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS course_override (user_id INTEGER NOT NULL, level TEXT NOT NULL, upto INTEGER NOT NULL, by TEXT, at TEXT NOT NULL, note TEXT, PRIMARY KEY (user_id, level))"),
+  ]);
+  await env.DB.prepare("ALTER TABLE slots ADD COLUMN week INTEGER").run().catch(() => {});
+  courseReady = true;
+}
+// the whole content files (every level, with the answer keys), read once per worker instance: they change only with a deploy
+/** @type {Record<string, any> | null} */ let courseFilesC = null;
+/** @param {Env} env */
+async function courseFiles(env) {
+  if (courseFilesC) return courseFilesC;
+  const v = /** @type {Record<string, any>} */ ({});
+  await Promise.all(["grammar", "reading", "listening", "speaking", "writing", "fun", "exams"].map(async (n) => {
+    const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/" + n + ".json")).catch(() => null);
+    v[n] = r && r.ok ? await r.json().catch(() => ({})) : {}; }));
+  if (Object.values(v).every((x) => Object.keys(x).length)) courseFilesC = v;
+  return v;
+}
+/** @typedef {{ k: string, id: string, t: string, go: any[], r: number, opt?: boolean, hw?: boolean, w?: number }} CItem */
+// the course of one level for the sections of a plan (a section outside the plan is not part of the course, as on the page)
+/** @param {Record<string, any>} F @param {string} lv @param {string[] | null} sec */
+function courseMap(F, lv, sec) {
+  const n = CWEEKS[lv]; if (!n) return null;
+  const has = (/** @type {string} */ s) => !sec || sec.includes(s);
+  const M = Array.from({ length: n }, (_, i) => ({ w: i + 1, items: /** @type {CItem[]} */ ([]) }));
+  const wkOf = (/** @type {number} */ j, /** @type {number} */ m, hw = 0) => hw ? (j < n ? j : Math.min(n - 1, Math.floor(((j - n) * n) / Math.max(1, m - n)))) : Math.min(n - 1, Math.floor((j * n) / Math.max(1, m)));
+  const add = (/** @type {number} */ w, /** @type {string} */ k, /** @type {any} */ id, /** @type {any} */ t, /** @type {any[]} */ go, o = {}) => M[w].items.push({ k, id: String(id), t: String(t || ""), go, r: CRANK[k] + (/** @type {any} */ (o).opt ? 8 : 0), ...o });
+  const of = (/** @type {string} */ f, /** @type {string} */ key) => /** @type {any[]} */ (((F[f] || {})[key]) || []).filter((x) => x && x.lv === lv);
+  const rd = has("read") ? of("reading", "texts") : [], hr = has("hear") ? of("listening", "items") : [], wr = has("write") ? of("writing", "tasks") : [];
+  const sp = has("speak") ? of("speaking", "units").filter((u) => u.t) : [], gr = has("gram") ? of("grammar", "topics") : [], fn = has("fun") ? of("fun", "items") : [];
+  const ts = has("prep") ? /** @type {any[]} */ ((((F.exams || {}).tests || {})[lv]) || []) : [];
+  gr.forEach((g, j) => add(wkOf(j, gr.length), "gram", g.id, g.de, ["gram", lv, g.id]));
+  rd.forEach((t, j) => { const w = wkOf(j, rd.length, 1), opt = j >= n;
+    if (!opt && (t.voc || []).length) add(w, "voc", t.id, t.title, ["words", lv, "t:" + t.id]);
+    add(w, "read", t.id, t.title, ["read", lv, t.id], { opt, hw: !opt });
+    add(w, "dict", t.id, t.title, ["dict", lv, t.id], { opt: true }); });
+  hr.forEach((t, j) => add(wkOf(j, hr.length, 1), "hear", t.id, t.t, ["hear", lv, t.id], { opt: j >= n, hw: j < n }));
+  fn.forEach((t, j) => add(wkOf(j, fn.length), "fun", t.id, t.t, ["fun", lv, t.id]));
+  sp.forEach((u, j) => add(wkOf(j, sp.length, 1), "speak", u.id, u.title, ["speak", lv, u.id], { opt: j >= n, hw: j < n }));
+  wr.forEach((t, j) => add(wkOf(j, wr.length, 1), "write", t.id, (String(t.t).match(/^.*?[.!?](?=\s|$)/) || [t.exam])[0], ["write", lv, t.id], { opt: j >= n, hw: j < n }));
+  ts.forEach((t, j) => add(Math.max(0, Math.round(((j + 1) * n) / ts.length) - 1), "test", t.id, t.t, ["prep", lv, t.id]));
+  if (has("prep")) add(n - 1, "mock", lv, "Modelltest", ["prep", lv, "mock"], { opt: true });   // practice for the level exam: never blocks
+  M[n - 1].items.push({ k: "exam", id: lv, t: "Prüfung " + lv, go: ["exam"], r: CRANK.exam });
+  M.forEach((m) => m.items.sort((a, b) => a.r - b.r));
+  return { lv, n, M };
+}
+// the mark of a homework hand-in: the trainer's grade, otherwise the AI's (the lower one if both text and voice were marked)
+const aiMark = (/** @type {any} */ ai) => { let a = ai; if (typeof a === "string") { try { a = JSON.parse(a); } catch { return null; } } if (!a || typeof a !== "object") return null;
+  const v = /** @type {number[]} */ ([]); if (a.writing && Number.isFinite(+a.writing.score)) v.push(+a.writing.score);
+  if (a.speaking && typeof a.speaking === "object") { const s = a.speaking; if (Number.isFinite(+s.score)) v.push(+s.score);
+    else { const p = ["fluency", "grammar", "vocabulary", "task"].map((k) => +s[k]).filter(Number.isFinite); if (p.length) v.push(p.reduce((x, y) => x + y, 0) / p.length); } }
+  return v.length ? Math.round(Math.min(...v)) : null; };
+/** @returns {{ st: string, g?: number | null, by?: string, sub?: number }} */
+const hwMark = (/** @type {any} */ s) => {
+  if (!s) return { st: "todo" };
+  if (s.status === "redo") return { st: "redo", g: s.grade, by: "trainer", sub: s.id };
+  if (s.status === "reviewed") return { st: s.grade != null && s.grade >= CPASS ? "pass" : "low", g: s.grade, by: "trainer", sub: s.id };
+  if (s.status === "done") return { st: "pass", by: "practice", sub: s.id };
+  const g = aiMark(s.ai); if (g == null) return { st: "wait", sub: s.id };   // no AI mark: the trainer's grade decides
+  return { st: g >= CPASS ? "pass" : "low", g, by: "ai", sub: s.id };
+};
+// the state of one student's course: every lesson with pass / open / lock and why, every week, the next step
+/** @param {Env} env @param {{ id: number }} u @param {string} lv @param {any} E */
+async function courseState(env, u, lv, E) {
+  await courseTables(env);
+  const map = courseMap(await courseFiles(env), lv, E && E.all ? null : (E && E.sec) || null); if (!map) return null;
+  const gate = !(E && E.all);
+  const DB = env.DB;
+  const [pr, ov, as, subs] = await Promise.all([
+    DB.prepare("SELECT k, item, best, tries, passed FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).all().then((r) => r.results || []),
+    DB.prepare("SELECT upto, by, at, note FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).first(),
+    assignmentsFor(env, lv),
+    DB.prepare("SELECT s.id, s.assignment_id, s.status, s.grade, s.ai, s.created, s.feedback FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 ORDER BY s.id").bind(u.id, lv).all().then((r) => r.results || [])]);
+  const P = /** @type {Record<string, any>} */ ({}); for (const r of /** @type {any[]} */ (pr)) P[r.k + "|" + r.item] = r;
+  const last = /** @type {Record<number, any>} */ ({}); for (const s of /** @type {any[]} */ (subs)) last[s.assignment_id] = s;
+  const upto = ov ? int(/** @type {any} */ (ov).upto) : 0;
+  const byRef = /** @type {Record<string, any>} */ ({}); for (const a of as) if (a.ref) byRef[a.ref] = a;
+  /** @type {any[]} */ const weeks = [];
+  let open = true, total = 0, passed = 0;
+  for (const m of map.M) {
+    const w = m.w, staff = w <= upto;
+    // required homework of this week that is not one of its lessons (the team's own assignments with a week)
+    const linked = new Set(); const items = m.items.map((it) => {
+      const o = /** @type {any} */ ({ k: it.k, id: it.id, t: it.t, go: it.go, opt: !!it.opt, hw: !!it.hw });
+      if (it.k === "exam") { o.st = "exam"; return o; }
+      if (CHW.includes(it.k) && it.hw) { const a = byRef[JSON.stringify([it.k, lv, it.id])];
+        if (a && a.active !== 0) { linked.add(a.id); o.asg = a.id; o.req = !!a.required; Object.assign(o, hwMark(last[a.id])); if (!a.required && o.st !== "todo") o.st = "pass"; }
+        else { o.opt = true; o.st = "open"; } }
+      else { const r = P[it.k + "|" + it.id]; o.best = r ? r.best : null; o.tries = r ? r.tries : 0; o.st = r && r.passed ? "pass" : "open"; }
+      if (staff && !o.opt && o.st !== "pass") { o.st = "pass"; o.by = "staff"; }
+      return o; });
+    const extra = as.filter((/** @type {any} */ a) => a.required && a.week === w && !linked.has(a.id) && a.src !== "hire").map((/** @type {any} */ a) => {
+      const o = /** @type {any} */ ({ k: "hw", id: String(a.id), t: a.title, asg: a.id, req: true, ...hwMark(last[a.id]) }); if (staff && o.st !== "pass") { o.st = "pass"; o.by = "staff"; } return o; });
+    // inside an open week the lessons open one after the other: a graded lesson must be passed, a homework handed in
+    // completed lessons always stay open (revision), also when a later grade closes the week again
+    let prev = /** @type {any} */ (null);
+    for (const o of items) {
+      if (!gate || o.k === "exam" || o.st === "pass") continue;
+      if (!open) { o.lock = { r: "week", w: w - 1 }; continue; }
+      if (o.opt) continue;
+      if (prev) { o.lock = { r: "prev", k: prev.k, id: prev.id, t: prev.t }; continue; }
+      if (!(CHW.includes(o.k) && !["todo", "redo"].includes(o.st))) prev = o;
+    }
+    const core = items.filter((o) => !o.opt && o.k !== "exam"), req = [...core, ...extra];
+    const done = req.every((o) => o.st === "pass");
+    total += core.length; passed += core.filter((o) => o.st === "pass").length;
+    weeks.push({ w, open: !gate || open, done, staff, items, extra, miss: done ? [] : req.filter((o) => o.st !== "pass").map((o) => ({ k: o.k, id: o.id, t: o.t, st: o.st, g: o.g ?? o.best ?? null })) });
+    if (gate && !done) open = false;
+  }
+  // the one next step: the first lesson to do (open, not passed, not just waiting for a grade); else what the course waits for
+  let next = null, waiting = null;
+  for (const wk of weeks) { if (!wk.open) break;
+    const it = [...wk.items.filter((/** @type {any} */ o) => !o.opt && o.k !== "exam"), ...wk.extra].find((/** @type {any} */ o) => o.st !== "pass" && !o.lock && o.st !== "wait");
+    if (it) { next = { k: it.k, id: it.id, t: it.t, go: it.go || ["hw"], w: wk.w, st: it.st }; break; }
+    if (!wk.done) { waiting = { w: wk.w, items: wk.miss }; break; } }
+  const cur = next ? next.w : waiting ? waiting.w : (weeks.find((x) => !x.done) || { w: map.n }).w;
+  return { ok: true, lv, n: map.n, gate, pass: CPASS, pct: total ? Math.round((passed / total) * 100) : 0, done: passed, total, cur, next, waiting, weeks,
+    override: ov ? { upto, by: /** @type {any} */ (ov).by, at: /** @type {any} */ (ov).at, note: /** @type {any} */ (ov).note } : null };
+}
+// one lesson of a state (k, id) and its week
+/** @param {any} S @param {string} k @param {string} id */
+const courseItem = (S, k, id) => { for (const wk of S.weeks) { const it = wk.items.find((/** @type {any} */ o) => o.k === k && o.id === String(id)); if (it) return { it, wk }; } return null; };
+// a shuffle nobody can repeat in the browser (seeded with the server secret): the first option is not the answer any more
+/** @param {string} s */
+const cHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/** @param {any[]} a @param {string} seed */
+const cShuffle = (a, seed) => { const r = a.slice(); let s = cHash(seed) || 1; for (let i = r.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+// the questions of a graded lesson in one shape: { t: mc|rf|order, q, o, a, x }
+/** @param {Record<string, any>} F @param {string} lv @param {string} k @param {string} id @param {string} L */
+function courseQuestions(F, lv, k, id, L) {
+  const arr = (/** @type {any[]} */ q) => (q || []).map((x) => Array.isArray(x) ? { t: "mc", q: x[0], o: x[1], a: x[2], x: x[3] } : x);
+  if (k === "gram") { const g = ((F.grammar || {}).topics || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); return g ? arr(g.q) : null; }
+  if (k === "read") { const t = ((F.reading || {}).texts || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); return t ? arr(t.q) : null; }
+  if (k === "hear") { const t = ((F.listening || {}).items || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); return t ? arr(t.q) : null; }
+  if (k === "fun") { const t = ((F.fun || {}).items || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); return t ? arr(t.q) : null; }
+  if (k === "test") { const t = ((((F.exams || {}).tests || {})[lv]) || []).find((/** @type {any} */ x) => x.id === id); return t ? arr(t.items) : null; }
+  if (k === "voc") {   // the key words of a text: «what does it mean?» with the meanings of the other words as wrong answers
+    const R = F.reading || {}, t = (R.texts || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); if (!t || !(t.voc || []).length) return null;
+    const ix = L === "ar" ? 2 : 3, W = (/** @type {number[]} */ (t.voc)).map((i) => (R.lex || [])[i]).filter(Boolean), mean = [...new Set(W.map((e) => String(e[ix])))];
+    return W.map((e, i) => { const right = String(e[ix]), wrong = cShuffle(mean.filter((x) => x !== right), "voc|" + id + "|" + i).slice(0, 3);
+      return { t: "mc", q: "«" + (e[1] || e[0]) + "»", o: [right, ...wrong], a: 0 }; }).filter((q) => q.o.length >= 2);
+  }
+  return null;
+}
+// what the browser gets of a question that is not passed yet: options mixed with a secret seed, no answer, no explanation
+/** @param {any} q @param {string} seed */
+const cBare = (q, seed) => q.t === "rf" ? { t: "rf", q: q.q } : { t: q.t || "mc", q: q.q, o: cShuffle(q.o || [], seed) };
+/** @param {any} q @param {any} a */
+const cRight = (q, a) => q.t === "order" ? Array.isArray(a) && a.length === q.o.length && a.every((x, i) => String(x) === String(q.o[i])) : q.t === "rf" ? +a === +q.a : String(a) === String(q.o[q.a]);
+// the lesson files for a student (/learn/lv/<level>/<file>.json): a locked lesson is a title card, an open one has no answer
+// key until it is passed (then everything is there again for revision)
+/** @param {string} file @param {any} J @param {any} S @param {string} seed */
+function courseFilter(file, J, S, seed) {
+  if (!S || !S.gate || !J || typeof J !== "object") return J;
+  const lv = S.lv, st = (/** @type {string} */ k, /** @type {any} */ id) => { const x = courseItem(S, k, String(id)); return x ? x.it : null; };
+  const locked = (/** @type {any} */ it) => !!(it && it.lock), passed = (/** @type {any} */ it) => !!(it && it.st === "pass");
+  const KEEP = ["id", "lv", "title", "t", "de", "ar", "en", "img", "min", "words", "s", "exam", "kind", "len"];
+  const stub = (/** @type {any} */ x, extra = {}) => { const o = /** @type {any} */ ({ lock: 1 }); for (const k of KEEP) if (k in x) o[k] = k === "t" && typeof x.t === "string" ? x.t.slice(0, 160) : x[k]; return { ...o, ...extra }; };
+  const bareQ = (/** @type {any[]} */ q, /** @type {string} */ key) => (q || []).map((x, i) => { const n = Array.isArray(x) ? { t: "mc", q: x[0], o: x[1] } : x, b = cBare(n, seed + "|" + key + "|" + i);
+    return Array.isArray(x) ? [b.q, b.o] : b; });
+  const out = { ...J };
+  const list = (/** @type {string} */ key, /** @type {(x: any) => any} */ f) => { if (Array.isArray(J[key])) out[key] = J[key].map((x) => (x && x.lv === lv ? f(x) : x)); };
+  if (file === "grammar") list("topics", (g) => { const it = st("gram", g.id); return !it ? g : locked(it) ? stub(g) : passed(it) ? g : { ...g, q: bareQ(g.q, "gram|" + g.id), kx: 1 }; });
+  if (file === "listening") list("items", (d) => { const it = st("hear", d.id); return !it ? d : locked(it) ? stub(d) : passed(it) ? d : { ...d, q: bareQ(d.q, "hear|" + d.id), kx: 1 }; });
+  if (file === "fun") list("items", (d) => { const it = st("fun", d.id); return !it ? d : locked(it) ? stub(d) : passed(it) ? d : { ...d, q: bareQ(d.q, "fun|" + d.id), kx: 1 }; });
+  if (file === "speaking") list("units", (d) => { const it = st("speak", d.id); return it && locked(it) ? stub(d) : d; });
+  if (file === "writing") list("tasks", (d) => { const it = st("write", d.id); return it && locked(it) ? stub(d) : d; });
+  if (file === "reading") list("texts", (t) => { const r = st("read", t.id), v = st("voc", t.id), d = st("dict", t.id); if (!r && !v && !d) return t;
+    if ([r, v, d].every((x) => !x || locked(x))) return stub(t);
+    if (r && locked(r)) return stub(t, v && !locked(v) ? { voc: t.voc } : {});
+    return passed(r) ? t : { ...t, q: bareQ(t.q, "read|" + t.id), kx: 1 }; });
+  if (file === "exams" && J.tests && Array.isArray(J.tests[lv])) out.tests = { ...J.tests, [lv]: J.tests[lv].map((/** @type {any} */ t) => { const it = st("test", t.id);
+    return !it ? t : locked(it) ? stub(t) : passed(it) ? t : { ...t, items: bareQ(t.items, "test|" + t.id), kx: 1 }; }) };
+  return out;
+}
+// the student's booked course sessions of a level (no Train to Hire), oldest first: the n-th one belongs to week n unless it has its own week
+/** @param {Env} env @param {number} uid @param {string} lv @param {string} start */
+async function sessWeeks(env, uid, lv, start) {
+  const r = (await env.DB.prepare("SELECT s.id, s.week FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.kind = 'session' AND (s.level IS NULL OR s.level = '' OR s.level = ?2) AND s.starts_at >= ?3 ORDER BY s.starts_at, s.id").bind(uid, lv, start || "").all()).results || [];
+  return r.map((x, i) => ({ id: x.id, w: x.week ? int(x.week) : i + 1 }));
+}
+const sessMsg = (/** @type {Request} */ req, /** @type {any} */ b, /** @type {number} */ w) => (/** @type {Record<string, string>} */ ({ ar: `السيشن دي بتاعة الأسبوع ${w}. بتتفتح للحجز لما تخلّص الأسبوع ${w} كله: كل الدروس بـ 80% أو أكتر، والواجب المطلوب متسلّم ومتصحّح بـ 80% أو أكتر.`,
+  en: `This session belongs to week ${w}. You can book it once week ${w} is complete: every lesson at 80% or more and the required homework handed in and marked 80% or more.`,
+  de: `Diese Sitzung gehört zu Woche ${w}. Du kannst sie buchen, sobald Woche ${w} abgeschlossen ist: jede Lektion mit mindestens 80 % und die Pflicht-Hausaufgabe abgegeben und mit mindestens 80 % bewertet.` }))[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || "")];
+// may this student book (or join) a session of a level? the session of week w opens when week w of the course is complete
+/** @param {any} S @param {number | null} w */
+const sessionWeekOk = (S, w) => { if (!S || !S.gate) return { ok: true }; const wk = S.weeks[Math.max(1, Math.min(S.n, w || 1)) - 1]; return wk && wk.done ? { ok: true, w: wk.w } : { ok: false, w: wk ? wk.w : w, miss: wk ? wk.miss : [] }; };
 async function examStatus(env, uid, level) {
   const as = (await assignmentsFor(env, level)).filter((a) => a.required);
   const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
@@ -1513,6 +1728,36 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  // the mastery course (courseState): where the student is, a graded check of one lesson, the vocabulary questions of a text
+  if (p === "/api/me/course" || p === "/api/me/course/voc" || p === "/api/me/course/check") {
+    const E = await entitlements(env, req, u), sp = new URL(req.url).searchParams, b = Mth === "POST" ? await body(req, 20000) : {};
+    const lv = str(b.lv || sp.get("lv") || level || "", 4), may = !!CWEEKS[lv] && (E.all || (/** @type {string[]} */ (E.levels || [])).includes(lv));
+    if (!may) return json({ ok: false, error: "level" }, 403);
+    if (p === "/api/me/course" && Mth === "GET") return json(await courseState(env, u, lv, E));
+    const k = p === "/api/me/course/voc" ? "voc" : str(b.k, 8), id = str(b.id || sp.get("id"), 80), L = lang(b.lang || sp.get("lang"));
+    if (!CQUIZ.includes(k)) return json({ ok: false, error: "kind" }, 400);
+    const S = /** @type {any} */ (await courseState(env, u, lv, E)), x = courseItem(S, k, id);
+    if (!x) return json({ ok: false, error: "not found" }, 404);
+    if (x.it.lock) return json({ ok: false, error: "locked", lock: x.it.lock }, 403);
+    const Q = courseQuestions(await courseFiles(env), lv, k, id, L); if (!Q || !Q.length) return json({ ok: false, error: "not found" }, 404);
+    const seed = String(env.SECRET) + "|" + u.id + "|" + k + "|" + id;
+    if (p === "/api/me/course/voc") return json({ ok: true, items: Q.map((q, i) => cBare(q, seed + "|" + i)) });
+    if (Mth !== "POST") return json({ ok: false }, 405);
+    const was = x.it.st === "pass", DBc = env.DB;
+    if (S.gate && !was) {   // a few attempts per lesson and 6 hours, so guessing through the options does not pay
+      const t = await DBc.prepare("SELECT COUNT(*) n, MIN(created) f FROM course_tries WHERE user_id = ?1 AND level = ?2 AND k = ?3 AND item = ?4 AND created > ?5").bind(u.id, lv, k, id, new Date(Date.now() - CTRY.ms).toISOString()).first();
+      if (t && t.n >= CTRY.n) return json({ ok: false, error: "tries", wait_ms: Math.max(0, Date.parse(String(t.f)) + CTRY.ms - Date.now()) }, 429); }
+    const ans = Array.isArray(b.ans) ? b.ans.slice(0, Q.length) : [], res = Q.map((q, i) => cRight(q, ans[i]));
+    const right = res.filter(Boolean).length, score = courseScore(right, Q.length), pass = coursePass(right, Q.length);
+    if (S.gate) {
+      await DBc.batch([DBc.prepare("INSERT INTO course_tries (user_id, level, k, item, created, score) VALUES (?1,?2,?3,?4,?5,?6)").bind(u.id, lv, k, id, now(), score),
+        DBc.prepare("INSERT INTO course_progress (user_id, level, k, item, best, tries, passed, last) VALUES (?1,?2,?3,?4,?5,1,?6,?7) ON CONFLICT(user_id, level, k, item) DO UPDATE SET best = MAX(best, excluded.best), tries = tries + 1, passed = COALESCE(passed, excluded.passed), last = excluded.last")
+          .bind(u.id, lv, k, id, score, pass ? now() : null, now())]); }
+    // the right answers and the explanations come only with a pass (and stay there for revision)
+    const keys = pass || was ? Q.map((q) => ({ a: q.t === "order" ? q.o : q.t === "rf" ? q.a : q.o[q.a], x: q.x || null })) : null;
+    const S2 = S.gate ? /** @type {any} */ (await courseState(env, u, lv, E)) : S;
+    return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting });
+  }
   if (p.startsWith("/api/me/arcade")) { const r = await arcadeApi(req, env, p, Mth, u); if (r) return r; }
   if (p.startsWith("/api/me/ivchat")) { const r = await ivchatApi(req, env, p, Mth, u, ctx); if (r) return r; }
   // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
@@ -1593,6 +1838,10 @@ async function studentApi(req, env, p, ctx) {
     const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
     const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
     const ent = await entitlements(env, req, u);
+    // the link of a course session only once its week of the course is complete (mastery course)
+    if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
+      const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
+      if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
     return json({ ok: true, ent, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
@@ -1712,9 +1961,13 @@ async function studentApi(req, env, p, ctx) {
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
     const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
     const ref = (x) => { try { const r = JSON.parse(x || "null"); return Array.isArray(r) ? r : null; } catch { return null; } };
-    return json({ ok: true, level, week, start: enr.start, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+    // the mastery course: the homework of a lesson or week that is not open yet is shown locked (and cannot be handed in)
+    const CS = CWEEKS[level] ? /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u))) : null, lockOf = (/** @type {number} */ id) => {
+      if (!CS || !CS.gate) return null; for (const w of CS.weeks) { const it = [...w.items, ...w.extra].find((/** @type {any} */ o) => o.asg === id); if (it) return !w.open ? { r: "week", w: w.w - 1 } : it.lock || null; } return null; };
+    const markOf = (/** @type {number} */ id) => { if (!CS) return null; for (const w of CS.weeks) { const it = [...w.items, ...w.extra].find((/** @type {any} */ o) => o.asg === id); if (it) return { st: it.st, g: it.g ?? null, by: it.by || null }; } return null; };
+    return json({ ok: true, level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
       const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : Date.parse(due) < Date.now() ? "late" : "open";
-      return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status,
+      return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
         model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
         submission: s ? { ...s, ai: s.ai ? JSON.parse(s.ai) : null } : null,
         history: mine.slice(0, -1).reverse().map((x) => ({ id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback, late: x.late, text: (x.text || "").slice(0, 600), audio: !!x.audio_key })) }; }) });
@@ -1724,6 +1977,9 @@ async function studentApi(req, env, p, ctx) {
     await hwTables(env);
     const b = await body(req, 20000), a = await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.assignment_id)).first();
     if (!a || a.level !== level || !a.active) return json({ ok: false }, 400);
+    if (CWEEKS[level]) { const S = /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u)));
+      const wk = S && S.gate ? S.weeks.find((/** @type {any} */ w) => [...w.items, ...w.extra].some((/** @type {any} */ o) => o.asg === a.id)) : null, it = wk ? [...wk.items, ...wk.extra].find((/** @type {any} */ o) => o.asg === a.id) : null;
+      if (wk && (!wk.open || (it && it.lock))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
@@ -1850,7 +2106,12 @@ async function studentApi(req, env, p, ctx) {
       const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
       if (used >= enr.sessions_total) return json({ ok: false, error: Mfor(req, b).no_sessions }, 400);
       if (await DB.prepare("SELECT b.id FROM bookings b WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first()) return json({ ok: false }, 409);
-      const hs = await DB.prepare("SELECT level FROM slots WHERE id = ?1").bind(sid).first(), isHire = !!hs && hs.level === "HIRE";
+      await courseTables(env);
+      const hs = await DB.prepare("SELECT level, week FROM slots WHERE id = ?1").bind(sid).first(), isHire = !!hs && hs.level === "HIRE";
+      // the mastery course: the session of week w can be booked once week w is complete (its own week, or the next one)
+      if (hs && !isHire) { const lv = hs.level && CWEEKS[String(hs.level)] ? String(hs.level) : level;
+        if (lv && CWEEKS[lv]) { const S = await courseState(env, u, lv, await entitlements(env, req, u)), need = hs.week ? int(hs.week) : (await sessWeeks(env, u.id, lv, enr.start)).length + 1, g = sessionWeekOk(S, need);
+          if (!g.ok) return json({ ok: false, error: sessMsg(req, b, g.w || need), need: g }, 403); } }
       if (isHire) {   // Train to Hire: no homework, no next session (the unit before must be ready)
         const E = await entitlements(env, req, u); if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("hire")) return json({ ok: false, error: "plan" }, 403);
         const need = hireNeed(await hireBooked(env, u.id), await hireReady(env, u.id));
@@ -1861,9 +2122,15 @@ async function studentApi(req, env, p, ctx) {
       await DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, user_id) VALUES (?1,?2,?3,?4,?5)").bind(sid, now(), u.name, u.phone, u.id).run();
       return json({ ok: true });
     }
-    const hireOn = (/** @type {string[]} */ ((await entitlements(env, req, u)).sec || [])).includes("hire") ? 1 : 0;
-    const open = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
-    const mine = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
+    const Es = await entitlements(env, req, u), hireOn = (/** @type {string[]} */ (Es.sec || [])).includes("hire") ? 1 : 0;
+    await courseTables(env);
+    const open0 = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level, week FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
+    const mine0 = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, s.level, s.week, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
+    // every session shows the course week it belongs to and whether that week is complete (to book it and to join it)
+    const CSs = level && CWEEKS[level] ? await courseState(env, u, level, Es) : null, booked = CSs ? await sessWeeks(env, u.id, level, enr.start) : [];
+    const wkOf = (/** @type {any} */ s, /** @type {boolean} */ isMine) => s.level === "HIRE" || !CSs ? null : s.week ? int(s.week) : isMine ? (booked.find((x) => x.id === s.id) || { w: null }).w : booked.length + 1;
+    const open = open0.map((/** @type {any} */ s) => { const w = wkOf(s, false), g = w ? sessionWeekOk(CSs, w) : { ok: true }; return { ...s, cw: w, cw_ok: g.ok, cw_miss: g.ok ? undefined : /** @type {any} */ (g).miss }; });
+    const mine = mine0.map((/** @type {any} */ s) => { const w = wkOf(s, true), g = w ? sessionWeekOk(CSs, w) : { ok: true }; return { ...s, cw: w, cw_ok: g.ok, link: g.ok ? s.link : null }; });
     // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
     const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
     return json({ ok: true, open, mine: mine.map((m) => ({ ...m, link: Date.parse(m.starts_at) - Date.now() < 3600e3 ? m.link : null })), total: enr.sessions_total, used, start: enr.start, end: enr.end || null });
@@ -1893,6 +2160,28 @@ async function staffApi(req, env, p, staff) {
   const seeAll = staff.can("all_students") || staff.can("assign_students");
   const mineOnly = " AND u.role = 'student'" + (seeAll ? "" : ` AND (u.trainer_id = ${int(staff.uid)} OR u.trainer_id IS NULL OR u.trainer_id NOT IN (SELECT id FROM users WHERE role = 'trainer' AND status = 'active'))`);
   const canSee = async (uid) => !!(await DB.prepare(`SELECT u.id FROM users u WHERE u.id = ?1${mineOnly}`).bind(int(uid)).first());
+  // the mastery course of one student, lesson by lesson and week by week (the admin and the student's trainer); the admin
+  // can record a documented decision that weeks 1..upto count as complete (audited; 0 removes it)
+  if (p === "/api/admin/course") {
+    if (Mth === "GET") {
+      const q = new URL(req.url).searchParams, uid = int(q.get("user"));
+      if (!(await canSee(uid))) return json({ ok: false, error: "forbidden" }, 403);
+      const su = /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()), E = await entitlements(env, req, su), en = await enrollment(env, uid);
+      const lvs = q.get("level") ? [String(q.get("level"))] : (/** @type {string[]} */ (E.levels || [])).filter((l) => CWEEKS[l]);
+      const out = /** @type {Record<string, any>} */ ({}); for (const lv of lvs) { const S = CWEEKS[lv] ? await courseState(env, su, lv, { ...E, all: false }) : null; if (S) out[lv] = S; }
+      const tries = (await DB.prepare("SELECT level, k, item, created, score FROM course_tries WHERE user_id = ?1 ORDER BY id DESC LIMIT 30").bind(uid).all()).results;
+      return json({ ok: true, user: uid, current: en ? en.current_level : null, courses: out, tries });
+    }
+    if (!isAdmin) return json({ ok: false, error: "دي صلاحية الأدمن بس" }, 403);
+    const b = await body(req, 4000), uid = int(b.user), lv = str(b.level, 4), note = str(b.note, 300);
+    if (!CWEEKS[lv] || !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'student'").bind(uid).first())) return json({ ok: false, error: "level / student" }, 400);
+    if (note.length < 3) return json({ ok: false, error: "اكتب سبب القرار (بيتسجل في السجل)" }, 400);
+    const upto = Math.max(0, Math.min(CWEEKS[lv], int(b.upto))); await courseTables(env);
+    if (upto) await DB.prepare("INSERT INTO course_override (user_id, level, upto, by, at, note) VALUES (?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id, level) DO UPDATE SET upto = excluded.upto, by = excluded.by, at = excluded.at, note = excluded.note").bind(uid, lv, upto, staff.role, now(), note).run();
+    else await DB.prepare("DELETE FROM course_override WHERE user_id = ?1 AND level = ?2").bind(uid, lv).run();
+    await audit(env, staff, "course.override", uid, { level: lv, upto, note });
+    return json({ ok: true, upto });
+  }
   if ((p === "/api/admin/file" || p === "/api/admin/hwfile") && Mth === "GET") {
     const key = new URL(req.url).searchParams.get("key") || "";
     if (!/^(tests|hw)\/[\w.-]+$/.test(key)) return json({ ok: false }, 400);
@@ -2224,7 +2513,9 @@ async function staffApi(req, env, p, staff) {
     if (b.delete) { await DB.prepare("DELETE FROM slots WHERE id = ?1 AND kind = 'session' AND booked = 0").bind(int(b.delete)).run(); return json({ ok: true }); }
     if (b.update) { await DB.prepare("UPDATE slots SET link = ?2 WHERE id = ?1 AND kind = 'session'").bind(int(b.update), str(b.link, 300)).run(); return json({ ok: true }); }
     const list = (b.starts || []).filter((x) => !isNaN(Date.parse(x))).slice(0, 60);
-    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link) VALUES (?1,?2,'session',?3,?4,?5,?6)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) || b.level === "HIRE" ? b.level : null, str(b.title, 120), str(b.link, 300))));
+    // the course week the session belongs to (1–12; empty = the student's next session follows the next completed week)
+    await courseTables(env); const wk = int(b.week) >= 1 && int(b.week) <= 12 ? int(b.week) : null;
+    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link, week) VALUES (?1,?2,'session',?3,?4,?5,?6,?7)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) || b.level === "HIRE" ? b.level : null, str(b.title, 120), str(b.link, 300), b.level === "HIRE" ? null : wk)));
     return json({ ok: true, added: list.length });
   }
   if (p === "/api/admin/assignments") {
@@ -3059,6 +3350,13 @@ export default {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1], lvm[2])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
+      // mastery course: a student gets locked lessons as title cards and open ones without the answer key (courseFilter)
+      if (lvm && r.ok && E && !E.all && CWEEKS[lvm[1]] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(lvm[2])) {
+        const u = await userSession(env, req).catch(() => null), S = u ? await courseState(env, u, lvm[1], E).catch(() => null) : null;
+        if (!S) return new Response(JSON.stringify({ ok: false, error: "course" }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+        h.delete("ETag"); h.delete("Content-Length"); h.set("Content-Type", "application/json; charset=utf-8");
+        return new Response(JSON.stringify(courseFilter(lvm[2], await r.json(), S, String(env.SECRET) + "|" + u.id)), { status: 200, headers: h });
+      }
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }

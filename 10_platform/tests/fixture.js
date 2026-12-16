@@ -27,10 +27,12 @@ async function ensureStudent(L, adminPw = 'local-test-pass-123') {
   return STUDENT;
 }
 // the learning area is for subscribers only: a freshly registered test student is enrolled like the admin does it
-async function enrolEmail(L, email, levels = ['A1', 'A2', 'B1', 'B2'], adminPw = 'local-test-pass-123') {
+// opts.gate: enrol into the real mastery course (80 % rules); without it a local test student gets the documented exemption
+// (COURSE_TEST_EXEMPT in .dev.vars, see enrollUser in _worker.js) because the older suites open any lesson
+async function enrolEmail(L, email, levels = ['A1', 'A2', 'B1', 'B2'], adminPw = 'local-test-pass-123', opts = {}) {
   const a = await call(L, '/api/admin/login', { password: adminPw }); const ac = cookieOf(a.r);
   const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
-  const e = await call(L, '/api/admin/students', { id: uid, action: 'enroll', levels, package: 'test', months: 6, sessions: 0, trainer_id: '' }, ac);
+  const e = await call(L, '/api/admin/students', { id: uid, action: 'enroll', levels, package: 'test', months: 6, sessions: opts.sessions || 0, trainer_id: '', ...(opts.gate ? { course_gate: true } : {}) }, ac);
   if (!e.j.ok) throw new Error('fixture: could not enrol ' + email + ': ' + JSON.stringify(e.j));
   return e.j;
 }
