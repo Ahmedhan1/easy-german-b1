@@ -303,6 +303,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     return { lv, n: S.n, M, pct: S.gate ? S.pct : core.length ? Math.round((done / core.length) * 100) : 0, next, cur: S.gate ? S.cur : next ? next.w : S.n, gram, gate: S.gate, waiting: S.waiting,
       seq: M.flatMap((m) => m.items.filter((i) => i.go[0] !== "exam").map((i) => ({ ...i, w: m.w }))), core };
   }
+  // how many questions / videos / lines a card has: a locked card (lock: 1) has no lists, only their lengths in cnt
+  const NN = (x, k) => (x && x.cnt && x.cnt[k] != null ? x.cnt[k] : ((x && x[k]) || []).length);
   // a lesson of the course that is locked: which one, and why (the lesson before it, or the week before it)
   const cLock = (g) => { if (!Array.isArray(g) || !g[1]) return null; const S = CS[g[1]]; if (!S || !S.gate) return null;
     const m = g[0] === "prep" && g[2] === "mock" ? ["mock", g[1]] : seqKey(g[0], g[2]); if (!m) return null;
@@ -597,7 +599,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!CRED && R.texts.some((t) => /^de\//.test(t.img))) CRED = await fetch("/learn/img/de/credits.json").then((r) => r.json()).catch(() => ({}));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
-        V.innerHTML = top(L.read) + `<p class="muted">${L.readX}</p>` + lvBar(lv, "read") + `<div class="grid g2">` + T.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["read", lv, t.id]))}'>${t.img ? `<img src="/learn/img/${esc(t.img)}" alt="" loading="lazy" style="background:#EEF2F8">` : `<div style="height:8px"></div>`}<div class="b"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)}</p><span class="pill">${t.words} ${L.words}</span> <span class="pill">${t.min} ${L.min}</span> <span class="pill">${t.q.length} ${L.qs}</span>${got("read", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓ ${P.read[t.id]}%</span>` : ""}</div></div>`).join("") + `</div>` + myWords(R);
+        V.innerHTML = top(L.read) + `<p class="muted">${L.readX}</p>` + lvBar(lv, "read") + `<div class="grid g2">` + T.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["read", lv, t.id]))}'>${t.img ? `<img src="/learn/img/${esc(t.img)}" alt="" loading="lazy" style="background:#EEF2F8">` : `<div style="height:8px"></div>`}<div class="b"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)}</p><span class="pill">${t.words} ${L.words}</span> <span class="pill">${t.min} ${L.min}</span> <span class="pill">${NN(t, "q")} ${L.qs}</span>${got("read", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓ ${P.read[t.id]}%</span>` : ""}</div></div>`).join("") + `</div>` + myWords(R);
         V.onclick = (e) => onLv(e); return;
       }
       const t = R.texts.find((x) => x.id === id); if (!t) return views.read(lv);
@@ -692,7 +694,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         `<div class="card" style="margin-bottom:14px"><h3 class="mt0 de">${esc(X.exam)}</h3><p class="muted mt0">${esc(tx(X.x))}</p><p class="small muted" style="margin:0">${esc(tx(E.note))}</p></div>` +
         `<h3>${icon("checklist")} ${L.parts}</h3><div class="grid g2">` + X.parts.map((p) => `<div class="card"><h3 class="mt0"><span class="de">${esc(p.m)}</span> <span class="pill">${p.min} ${L.min}</span></h3><ul class="de" style="direction:ltr;text-align:left;padding-inline-start:18px;margin:0 0 8px">${p.teile.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p style="margin:0;background:#FFF8E1;border-radius:10px;padding:8px 10px">${esc(tx(p.tip))}</p></div>`).join("") + `</div>` +
         (X.telc ? `<div class="card" style="margin-top:12px"><b class="de">telc</b>: ${esc(tx(X.telc))}</div>` : "") +
-        `<h3>${icon("target")} ${L.tests}</h3><div class="grid g2">` + (E.tests[lv] || []).map((t) => `<div class="card"><h3 class="mt0 de">${esc(t.t)}</h3><p class="muted mt0">${t.items.length} ${L.qs}${got("test", t.id) ? ` · ✓ ${P.test[t.id]}%` : ""}</p>${goBtn(["prep", lv, t.id], L.start + " →")}</div>`).join("") + `</div>` +
+        `<h3>${icon("target")} ${L.tests}</h3><div class="grid g2">` + (E.tests[lv] || []).map((t) => `<div class="card"><h3 class="mt0 de">${esc(t.t)}</h3><p class="muted mt0">${NN(t, "items")} ${L.qs}${got("test", t.id) ? ` · ✓ ${P.test[t.id]}%` : ""}</p>${goBtn(["prep", lv, t.id], L.start + " →")}</div>`).join("") + `</div>` +
         `<h3>${icon("world")} ${L.official}</h3><div class="card rel">${X.official.map((o) => `<a href="${esc(o.u)}" target="_blank" rel="noopener" class="de" style="display:block;margin:6px 0">${esc(o.t)} ↗</a>`).join("")}</div>` +
         (X.kb ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${icon("book-2")} ${L.kb}</h3><p class="de mt0">${esc(X.kb.t)}</p><a class="btn navy sm" href="${esc(booksTo("/band" + X.kb.band + "/"))}">${L.open} ↗</a></div>` : "") +
         `<h3>${icon("sparkles")} ${L.tips}</h3><div class="card"><ul style="margin:0">${E.general.map((g) => `<li>${esc(tx(g))}</li>`).join("")}</ul></div>`;
@@ -810,7 +812,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!id) {
         const T = G.topics.filter((g) => g.lv === lv), weak = T.filter((g) => PG[g.id] > 1 && PG[g.id] < 70);
         V.innerHTML = top(L.gram) + `<p class="muted">${L.gramX}</p>` + lvBar(lv, "gram") + (weak.length ? `<div class="card" style="margin-bottom:12px;border-inline-start:4px solid var(--gold)"><b>${L.gRev}</b><div class="it" style="margin-top:8px">${weak.map((g) => goBtn(["gram", lv, g.id], `${esc(g.de)} · ${PG[g.id]}%`, "soft")).join("")}</div></div>` : "") +
-          `<div class="grid g2">` + T.map((g, i) => `<div class="card pc">${pic(g.id)}<span class="pill">${i + 1}</span>${PG[g.id] ? ` <span class="pill" style="background:${PG[g.id] >= 70 ? "#E8F7EE" : "#FFF4E0"}">${PG[g.id] > 1 ? PG[g.id] + "%" : "✓"}</span>` : ""}<h3 style="margin:8px 0 4px">${ttl(g)}</h3><p class="muted mt0 small">${g.q.length} ${L.qs} · ${g.v.length} </p>${goBtn(["gram", lv, g.id], L.open + " →")}</div>`).join("") + `</div>`;
+          `<div class="grid g2">` + T.map((g, i) => `<div class="card pc">${pic(g.id)}<span class="pill">${i + 1}</span>${PG[g.id] ? ` <span class="pill" style="background:${PG[g.id] >= 70 ? "#E8F7EE" : "#FFF4E0"}">${PG[g.id] > 1 ? PG[g.id] + "%" : "✓"}</span>` : ""}<h3 style="margin:8px 0 4px">${ttl(g)}</h3><p class="muted mt0 small">${NN(g, "q")} ${L.qs} · ${NN(g, "v")} </p>${goBtn(["gram", lv, g.id], L.open + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
       const g = G.topics.find((x) => x.id === id); if (!g) return views.gram(lv);
@@ -871,7 +873,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!id) {
         const T = H.items.filter((t) => t.lv === lv);
         V.innerHTML = top(L.hear) + `<p class="muted">${L.hearX}</p><details class="vcred small"><summary>${L.credL}</summary><p dir="ltr">${L.voicesCr.replace(/^[^:]*:\s*/, "").replace(/،/g, ",").replace(/؛/g, ";")}</p></details>` + lvBar(lv, "hear") + `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(H.how))}</div><div class="grid g2">` +
-          T.map((t) => `<div class="card pc">${pic(t.id)}<h3 class="mt0 de">${KIND[t.kind] || ""} ${esc(t.t)}</h3>${t.kind ? `<span class="pill">${esc(L.kinds[t.kind] || t.kind)}</span> ` : ""}<p class="muted mt0">${esc(tx(t.sit))}</p><p class="small muted">${t.lines.length} ${L.linesN} · ${t.q.length} ${L.qs}${got("hear", t.id) ? ` · ✓ ${P.hear[t.id]}%` : ""}</p>${goBtn(["hear", lv, t.id], L.go + " →")}</div>`).join("") + `</div>`;
+          T.map((t) => `<div class="card pc">${pic(t.id)}<h3 class="mt0 de">${KIND[t.kind] || ""} ${esc(t.t)}</h3>${t.kind ? `<span class="pill">${esc(L.kinds[t.kind] || t.kind)}</span> ` : ""}<p class="muted mt0">${esc(tx(t.sit))}</p><p class="small muted">${NN(t, "lines")} ${L.linesN} · ${NN(t, "q")} ${L.qs}${got("hear", t.id) ? ` · ✓ ${P.hear[t.id]}%` : ""}</p>${goBtn(["hear", lv, t.id], L.go + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
       const d = H.items.find((x) => x.id === id); if (!d) return views.hear(lv);

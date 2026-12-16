@@ -1550,7 +1550,11 @@ function courseFilter(file, J, S, seed) {
   const lv = S.lv, st = (/** @type {string} */ k, /** @type {any} */ id) => { const x = courseItem(S, k, String(id)); return x ? x.it : null; };
   const locked = (/** @type {any} */ it) => !!(it && it.lock), passed = (/** @type {any} */ it) => !!(it && it.st === "pass");
   const KEEP = ["id", "lv", "title", "t", "de", "ar", "en", "img", "min", "words", "s", "exam", "kind", "len"];
-  const stub = (/** @type {any} */ x, extra = {}) => { const o = /** @type {any} */ ({ lock: 1 }); for (const k of KEEP) if (k in x) o[k] = k === "t" && typeof x.t === "string" ? x.t.slice(0, 160) : x[k]; return { ...o, ...extra }; };
+  // the lists show «12 questions · 2 videos» on every card: a locked card sends no lists, only their lengths in cnt
+  const stub = (/** @type {any} */ x, extra = {}) => { const o = /** @type {any} */ ({ lock: 1 }), cnt = /** @type {Record<string, number>} */ ({});
+    for (const k of KEEP) if (k in x) o[k] = k === "t" && typeof x.t === "string" ? x.t.slice(0, 160) : x[k];
+    for (const k of Object.keys(x)) if (Array.isArray(x[k]) && !(k in o)) cnt[k] = x[k].length;
+    return { ...o, cnt, ...extra }; };
   const bareQ = (/** @type {any[]} */ q, /** @type {string} */ key) => (q || []).map((x, i) => { const n = Array.isArray(x) ? { t: "mc", q: x[0], o: x[1] } : x, b = cBare(n, seed + "|" + key + "|" + i);
     return Array.isArray(x) ? [b.q, b.o] : b; });
   const out = { ...J };

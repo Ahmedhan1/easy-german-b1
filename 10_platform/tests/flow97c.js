@@ -28,18 +28,32 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
     const uidOf = async (email) => (await call(ap, '/api/admin/students')).j.students.find((s) => s.email === email)?.id;
 
     // ---------------- 1. one lesson after the other ----------------
+    // Since the mastery course (80 %, enforced on the server) the order is the course's own (grammar → words → text …) and the
+    // locks come from the server (class clk, dialog #seqDlg); the browser-only guide (seqlock) is only for accounts outside
+    // the course. So this student is enrolled in the real course (course_gate), not with the local test exemption.
     const c1 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en' }), p1 = await c1.newPage(); watch(p1, 'seq');
     await c1.addInitScript(() => { localStorage.setItem('dd_seq', '1'); localStorage.setItem('dd_wl', '1'); });
     const s1 = await register(p1, 'seq'); const id1 = await uidOf(s1.email);
-    await call(ap, '/api/admin/students', 'POST', { id: id1, action: 'enroll', levels: ['A1'], package: 'pro', months: 3, sessions: 0, trainer_id: '' });
+    await call(ap, '/api/admin/students', 'POST', { id: id1, action: 'enroll', levels: ['A1'], package: 'pro', months: 3, sessions: 0, trainer_id: '', course_gate: true });
+    const next = (await call(p1, '/api/me/course?level=A1')).j;
+    const step = next && next.next ? next.next : (next && next.course && next.course.next) || null;
     await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view [data-lgo]', { timeout: 20000 }); await p1.waitForTimeout(800);
-    const locks = await p1.$$('#view .seqlock'); ok('reading list: later texts carry a lock', locks.length >= 2, String(locks.length));
-    ok('reading list: the first text is open', !(await p1.$eval('#view [data-lgo*="\\"a1-"]', (e) => e.classList.contains('seqlock')).catch(() => true)));
-    await locks[locks.length - 1].click(); await p1.waitForSelector('#seqDlg', { timeout: 5000 }).catch(() => {});
-    ok('a later lesson opens the «finish the one before» dialog', !!(await p1.$('#seqDlg')) && /one after the other/i.test(await p1.textContent('#seqDlg')));
+    ok('reading list renders for a course student (locked cards are title cards)', !/Cannot read|✗/.test(await p1.$eval('#view', (e) => e.innerText)));
+    const locks = await p1.$$('#view .clk'); ok('reading list: later texts carry a lock', locks.length >= 2, String(locks.length));
+    const lockedQs = await p1.$$eval('#view .clk', (bs) => bs.map((x) => +((x.innerText.match(/(\d+)\s+questions/) || [])[1] || 0)));
+    ok('a locked card still shows how many questions it has (counts kept, content not sent)', lockedQs.length > 0 && lockedQs.every((n) => n > 0), lockedQs.join(','));
+    await p1.goto(L + '/app/?lang=en#gram'); await p1.waitForSelector('#view [data-lgo]', { timeout: 20000 }); await p1.waitForTimeout(800);
+    for (const v of ['gram', 'hear', 'prep', 'fun']) { if (v !== 'gram') { await p1.goto(L + '/app/?lang=en#' + v); await p1.waitForTimeout(1500); }
+      const tx = await p1.$eval('#view', (e) => e.innerText); ok(`${v} list renders for a course student`, !/Cannot read|✗/.test(tx) && tx.length > 80, tx.slice(0, 60)); }
+    await p1.goto(L + '/app/?lang=en#gram'); await p1.waitForSelector('#view [data-lgo]', { timeout: 20000 }); await p1.waitForTimeout(800);
+    ok('the first lesson of the course (grammar) is open', !(await p1.$eval('#view [data-lgo*="\\"a1-"]', (e) => e.classList.contains('clk')).catch(() => true)));
+    await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await p1.waitForTimeout(500);
+    await (await p1.$$('#view .clk')).pop().click(); await p1.waitForSelector('#seqDlg', { timeout: 5000 }).catch(() => {});
+    ok('a later lesson opens the «still locked» dialog with what is missing', !!(await p1.$('#seqDlg')) && /still locked/i.test(await p1.textContent('#seqDlg')) && !!(await p1.$('#seqDlg #seqGo')));
     await p1.click('#seqGo'); await p1.waitForTimeout(1500);
-    ok('«go to that step» opens the first open lesson', !(await p1.$('#seqDlg')) && /read/.test(await p1.evaluate(() => JSON.stringify(history.state))));
-    await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .seqlock'); await (await p1.$$('#view .seqlock'))[0].click(); await p1.waitForSelector('#seqDlg');
+    const hs = await p1.evaluate(() => history.state);
+    ok('«go to that step» opens the step the student is on', !(await p1.$('#seqDlg')) && !!hs && !!hs.id && !(await p1.$('#view .clk[aria-current]')) && (!step || !step.id || String(hs.id) === String(step.id)), JSON.stringify(hs) + ' next=' + JSON.stringify(step));
+    await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await (await p1.$$('#view .clk'))[0].click(); await p1.waitForSelector('#seqDlg');
     await p1.click('#seqNo'); ok('«not now» closes the dialog', !(await p1.$('#seqDlg')));
     ok('no sideways scrolling on the phone', await p1.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 
