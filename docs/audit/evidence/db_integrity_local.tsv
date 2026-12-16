@@ -1,0 +1,32 @@
+check	rows	must_be_0	result	meaning
+orphan enrollments	0	yes	ok	enrollment of a user that does not exist
+orphan submissions (user)	0	yes	ok	homework of a user that does not exist
+orphan submissions (assignment)	0	yes	ok	homework for an assignment that does not exist
+orphan bookings	0	yes	ok	booking of a slot that does not exist
+overbooked slots	0	yes	ok	more active bookings than places
+slot counter drift	0	no	ok	slots.booked differs from the active bookings (display only; the booking rule counts bookings)
+orphan certificates	0	no	ok	certificate of a deleted account (kept on purpose: certificates stay verifiable)
+orphan exam results	0	yes	ok	exam result of a user that does not exist
+orphan messages	0	yes	ok	message thread of a user that does not exist
+orphan points	0	yes	ok	points of a user that does not exist
+orphan downloads	0	no	ok	download counter of a removed file (harmless)
+orphan learn progress	0	yes	ok	learning progress of a user that does not exist
+orphan shop orders	0	no	ok	order of a deleted account (kept for the accounts)
+orphan pdf grants	0	yes	ok	PDF right of a user that does not exist
+trainer link to a non-trainer	0	yes	ok	student assigned to a trainer account that is missing or not a trainer
+duplicate e-mails	0	yes	ok	two accounts with the same e-mail
+duplicate Google accounts	0	yes	ok	two accounts linked to the same Google account
+students with two active enrollments	0	no	ok	more than one active plan (the newest one counts)
+enrollment ends before it starts	4	yes	FAIL	impossible dates
+enrollment levels not JSON	0	yes	ok	levels must be a JSON list
+learn progress not JSON	0	yes	ok	unreadable progress
+book progress not JSON	0	yes	ok	unreadable book progress
+book progress rows	0	no	ok	licence × book copies (information)
+open exam attempts	0	no	ok	attempts not handed in (information; running now = deadline in the future)
+exam attempts running now	0	no	ok	students inside a level exam right now: do not deploy while > 0
+exam attempts of unknown users	0	yes	ok	attempt of a user that does not exist
+two open attempts for one level	0	yes	ok	EX-08: one open attempt per student and level
+e-mail tokens past expiry, unused	0	no	ok	stale links (they are refused; cleanup only)
+arcade runs of unknown users	0	yes	ok	game run of a user that does not exist
+users	227	no	ok	accounts (information)
+active enrollments	121	no	ok	information
