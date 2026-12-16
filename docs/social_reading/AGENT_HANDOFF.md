@@ -6,7 +6,12 @@ the chat history.
 ## State (2026-12-16, UTC)
 
 - Repository `ahmedhan1/easy-german-b1`, branch `claude/peaceful-hopper-z1wh4p`. No PR (the owner has not asked for one).
-- Production: unchanged by this package. Nothing is deployed, migrated or switched on.
+- Production: **deployed in fb3c68c0** (run 49833886312, 2026-12-16 17:58 UTC; see `PROJECT_STATUS.md` for versions and
+  rollback targets). Tables 0013/0014 are created lazily by the Worker; 0012 not applied. The reading flags `enabled`,
+  `auto` and `daily` are **off** in production and stay off until the owner approves activation.
+- Verified on production as a visitor only (41/41 + 29/29). Student/admin production tests: **NOT RUN** (no credentials).
+- Release fixes this round: placement A2 writing measured against the A2 length (fb3c68c0); Kiez-Kurier test robot dodges
+  cones during the pause after a door (d9d5c4da); mastery locked-card counts (8686b5be).
 - Done: Phase 0. See `AUDIT.md`, `DECISIONS.md`, `ROADMAP.md` and `RISKS_AND_APPROVALS.md`.
 - Done: **M1 reading core** (Worker module `readTables` … `rdActive` and the routes `/api/me/reading*`, `/api/me/vocab*`,
   `/api/me/xp` and `/api/admin/reading`; client `public/app/reading.js`; test `tests/reading.js`, 73 checks, local only;
@@ -41,6 +46,7 @@ python3 tools/stamp_assets.py                                                   
 
 ## Next exact steps
 
+0. Update `tests/live_smoke.js` (learn/*.json are subscribers-only; voice.json format).
 1. M2 (my words is mostly done in M1): flash-card polish, collections.
 2. M3 rest: automatic briefs from Wikipedia/Wikinews once A3 is decided (source registry, licence fields filled from the API).
 3. M4 images, M5 knowledge centre, M6–M7 community, M8 rewards, M9 analytics and the regression.
