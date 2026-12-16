@@ -394,7 +394,7 @@
         const navOff = () => { const nv = $("#nav"); return nv && getComputedStyle(nv).position === "sticky" && nv.offsetWidth >= innerWidth - 2 ? nv.offsetHeight : 0; };
         const placeBar = () => { const xb = $(".exbar"); if (xb) xb.style.top = navOff() + "px"; }; placeBar(); window.addEventListener("resize", placeBar);
         const nQ = new Set([...V.querySelectorAll("input[type=radio]")].map((x) => x.name)).size;
-        const cnt = () => { const d = new Set([...V.querySelectorAll("input[type=radio]:checked")].map((x) => x.name)).size, c = $("#exCnt"); if (c) c.textContent = `${d} / ${nQ} ${XB[0]}`; };
+        const cnt = () => { const d = new Set([...V.querySelectorAll("input[type=radio]:checked")].map((x) => x.name)).size, c = $("#exCnt"); if (c) c.textContent = `\u2066${d} / ${nQ}\u2069 ${XB[0]}`; };
         const flash = () => { const e2 = $("#exSaved"); if (!e2) return; e2.style.color = "var(--ok)"; clearTimeout(flash.t); flash.t = setTimeout(() => (e2.style.color = ""), 900); };
         cnt();
         V.onchange = (ev) => { if (ev.target.type === "radio") { sv.ans[ev.target.name] = +ev.target.value; keepX(); cnt(); flash(); } };

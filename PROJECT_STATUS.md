@@ -50,9 +50,15 @@ Production checks after the deploy, read-only, as a visitor (from the session, n
 
 Local regression on fb3c68c0 / 27e7b690 (local server, not CI): all suites listed in docs/social_reading/AGENT_HANDOFF.md.
 
+## After the release (branch only, NOT deployed)
+
+Global Transformation Pack, step 01 (`docs/transformation/GT_PHASE_REPORT_01.md`): interview room phase chip, waveform and
+interrupt button (0e9c4a9c); game fixes, background pause and readable door signs (adbcb537); Arabic counters in games
+and app (30e061d5 + this step). Local evidence only. Production unchanged (fb3c68c0).
+
 ## Open
 
-- Books CSP fix (98c312d4) waits for the next CI + deploy (owner's go).
+- Books CSP fix (98c312d4) and the transformation step 01 changes wait for the next CI + deploy (owner's go).
 - Authenticated student/admin production smoke: NOT RUN; needs a dedicated test account and an admin session from the owner.
 - Repository privacy: read-only report `docs/ops/REPO_PRIVACY_REPORT.md` (Actions minutes, Cloudflare tokens, the
   dabei-deutsch mirror's own deploy workflows and token, owner checks). Visibility unchanged; owner decides.

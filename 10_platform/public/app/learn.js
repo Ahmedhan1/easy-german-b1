@@ -647,7 +647,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         const v = ta.value.trim(), n = (v.match(/[A-Za-zÄÖÜäöüß0-9-]+/g) || []).length, lines = v.split(/\n+/).map((x) => x.trim()).filter(Boolean);
         const conn = new Set((v.match(CONN) || []).map((x) => x.toLowerCase())).size, need = t.lv === "A1" ? 1 : t.lv === "A2" ? 2 : 3;
         const sents = v.split(/(?<=[.!?])\s+/).filter((x) => /[A-Za-zÄÖÜäöüß]/.test(x)), caps = sents.every((x) => /^[„"(]?[A-ZÄÖÜ0-9]/.test(x.trim()));
-        const R = [[n >= t.words[0] && n <= t.words[1] * 1.25, `${L.cWords}: ${n} / ${t.words[0]}–${t.words[1]}`]];
+        const R = [[n >= t.words[0] && n <= t.words[1] * 1.25, `${L.cWords}: \u2066${n} / ${t.words[0]}–${t.words[1]}\u2069`]];
         if (mail) R.push([/^(Liebe|Lieber|Hallo|Sehr geehrte|Guten Tag|Hi)\b/.test(lines[0] || ""), L.cHello], [/(Grüße|Grüßen|Gruß|Bis bald|Dein|Deine|Ihr|Ihre)\b/.test(lines.slice(-3).join(" ")), L.cBye]);
         R.push([conn >= need, `${L.cConn}: ${conn}`], [!!v && caps, L.cCaps]);
         $("#wtSelf").innerHTML = R.map(([ok, x]) => `<li style="margin:4px 0">${ok ? "✓" : "○"} ${esc(x).replace(/\(([^)]*)\)/g, '<bdi dir="ltr" class="de">($1)</bdi>')}</li>`).join("");
@@ -777,7 +777,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const card = () => {
         const w = Q[0];
         if (!w) { if (done) tick(); if (vocSet && done && !got("voc", vocSet)) mark("voc", vocSet); /* practice record only: the course counts the set once the server vocabulary quiz is passed */ save(); V.innerHTML = top(L.vocab, back) + `<div class="card fc"><div class="done-ic" aria-hidden="true">✓</div><h3>${L.finished}</h3><p>${L.result(right, done)}</p>${goBtn(["words", lv], L.back, "navy")}</div>`; V.onclick = null; if (vocSet && cOn(lv)) vocCheck(lv, vocSet); return; }
-        const prog = `<p class="muted small" style="text-align:center">${done + 1} / ${done + Q.length}</p>`;
+        const prog = `<p class="muted small" style="text-align:center"><bdi dir="ltr">${done + 1} / ${done + Q.length}</bdi></p>`;
         if (mode === "type") {
           V.innerHTML = top(L.typeIt, back) + prog + `<div class="card fc"><div class="m">${esc(mean(w))}</div>${w.g ? `<div class="g">${esc(w.g.replace(new RegExp(w.de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "…"))}</div>` : ""}<input id="wIn" class="dinp" style="margin-top:14px;text-align:center" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deutsch…"><div id="wFb" style="margin-top:12px;min-height:30px"></div><button type="button" class="btn gold" id="wChk">${L.check}</button></div>`;
           const inp = $("#wIn"); inp.focus();

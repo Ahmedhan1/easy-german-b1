@@ -47,6 +47,7 @@ python3 tools/stamp_assets.py                                                   
 ## Next exact steps
 
 0. Done: `tests/live_smoke.js` updated (98c312d4). Books CSP fix waits for a deploy (owner's go).
+   Transformation pack step 01 done (`docs/transformation/GT_PHASE_REPORT_01.md`); next pack phase needs the owner's choice.
    Audits: `DAILY_READING_AUDIT.md` (close G1, G6, G4, then G8, each test-first) and `COMMUNITY_PLAN.md` (C0–C7).
 1. M2 (my words is mostly done in M1): flash-card polish, collections.
 2. M3 rest: automatic briefs from Wikipedia/Wikinews once A3 is decided (source registry, licence fields filled from the API).
