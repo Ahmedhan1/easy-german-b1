@@ -8,7 +8,7 @@
 //  - district 2 (phone, the der/die/das buttons): two wrong doors on purpose → 2 stars, both words in the review list
 //  - district 3 (phone, swipes): three wrong doors → parcels damaged, no stars, district 4 stays locked; then again, clean
 //  - districts 4-6 (phone, cones on the road avoided): all delivered; bottles buy a new bike colour in the garage
-//  - pause: settings (translation off), resume; nothing sideways, controls ≥ 44 px, lane buttons ≥ 60 px, no script errors
+//  - pause: settings (translation off), resume; leaving the app pauses by itself; nothing sideways, controls ≥ 44 px, lane buttons ≥ 60 px, no script errors
 const { chromium, devices } = require('playwright'); const fs = require('fs');
 const B = process.env.BASE || 'http://127.0.0.1:8788', SH = process.env.SHOTS;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
@@ -103,6 +103,14 @@ const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const sm
     await pp.waitForFunction(() => __kurier.state().screen === 'ride', null, { timeout: 8000 }); await pp.click('#kpause'); await pp.waitForSelector('#kover:not([hidden])'); await shot(pp, 'pause');
     const zp = await pp.evaluate(() => __kurier.state().gate); await pp.waitForTimeout(700); ok('pause stops the street', (await pp.evaluate(() => __kurier.state().gate)) === zp);
     await pp.uncheck('#ktrn'); await pp.click('#kres'); ok('translation switched off from the pause menu', (await pp.textContent('#ktr')) === '');
+    // leaving the app (another tab, a phone call): the ride pauses by itself and waits in the pause menu
+    await pp.waitForFunction(() => __kurier.state().screen === 'ride', null, { timeout: 8000 });
+    await pp.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+    const hid = await pp.evaluate(() => ({ s: __kurier.state().screen, menu: !document.getElementById('kover').hidden }));
+    await pp.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
+    const back = await pp.evaluate(() => __kurier.state().screen);
+    ok('leaving the app pauses the ride (pause menu), coming back keeps it paused until «resume»', hid.s === 'pause' && hid.menu && back === 'pause', JSON.stringify({ hid, back }));
+    await pp.click('#kres');
     const bad2 = new Set([2, 6]);
     await pp.waitForFunction(() => __kurier.state().gate > 0.55, null, { timeout: 8000 }); await shot(pp, 'ride_phone');
     const r2 = await ride(pp, (k, w) => (bad2.has(k) ? (ART.indexOf(w[0]) + 1) % 3 : null), 'buttons');

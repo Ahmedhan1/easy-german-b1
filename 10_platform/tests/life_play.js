@@ -150,6 +150,10 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
         if (eid === 's07e05') await shot('15_finale_recap');
       }
     }
+    // leaving the tab or the app silences the ambience; coming back brings it back
+    const snd = await p.evaluate(async () => { const st = window.__lifeSound, w = () => new Promise((r) => setTimeout(r, 300)), hide = (h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); };
+      const s0 = st(); hide(true); await w(); const s1 = st(); hide(false); await w(); return [s0, s1, st()]; });
+    ok(snd[0] === 'running' && snd[1] === 'suspended' && snd[2] === 'running', `${name}: sound pauses in the background and comes back ${snd.join(' → ')}`);
     ok(!errs.length, `${name}: no script errors ${errs.slice(0, 3).join(' | ')}`);
     await c.close();
   }

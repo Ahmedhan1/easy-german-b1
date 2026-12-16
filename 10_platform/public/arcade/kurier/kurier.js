@@ -96,6 +96,8 @@
   // ---------------------------------------------------------------- the ride
   let G = null;
   const stop = () => { if (G) { G.alive = false; cancelAnimationFrame(G.raf); window.removeEventListener("keydown", G.key); window.removeEventListener("resize", G.fit); G = null; } };
+  // leaving the tab or the app (a call, another app) pauses the ride and the music; the pause menu waits for the player
+  document.addEventListener("visibilitychange", () => { if (document.hidden && G && G.alive && !G.over && !G.paused && G.pause) G.pause(true); });
   function run(i) {
     stop(); const d = D.d[i];
     show(`<div class="kgame" id="kg" style="--a:${d.sky[0]};--b:${d.sky[1]}">
@@ -189,11 +191,13 @@
   }
   function door(x, p, art) {
     const w = 120 * p.s * (window.innerWidth < 500 ? 0.62 : 0.9), h = w * 1.25, X = p.x - w / 2, Y = p.y - h;
-    x.fillStyle = "#F3E8D2"; x.fillRect(X, Y, w, h); x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(X, Y, w, h * 0.12);   // facade + cornice
+    x.fillStyle = "#F3E8D2"; x.fillRect(X, Y, w, h);   // facade
+    // the article sign over the door: white on the door's dark colour, readable from far away (was white on the facade)
+    x.fillStyle = COLD[art]; x.fillRect(X - w * 0.04, Y - h * 0.06, w * 1.08, h * 0.26); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(X - w * 0.04, Y - h * 0.06, w * 1.08, Math.max(1, h * 0.02));
     x.fillStyle = COLD[art]; x.fillRect(X + w * 0.2, Y + h * 0.28, w * 0.6, h * 0.72);
     x.fillStyle = COL[art]; x.beginPath(); x.moveTo(X + w * 0.24, Y + h); x.lineTo(X + w * 0.24, Y + h * 0.42); x.arc(X + w / 2, Y + h * 0.42, w * 0.26, Math.PI, 0); x.lineTo(X + w * 0.76, Y + h); x.fill();
     x.fillStyle = "#FDE68A"; x.beginPath(); x.arc(X + w * 0.68, Y + h * 0.7, Math.max(1.2, w * 0.03), 0, 7); x.fill();
-    x.fillStyle = "#fff"; x.font = `800 ${Math.max(9, Math.round(w * 0.22))}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(art, X + w / 2, Y + h * 0.15);
+    x.fillStyle = "#fff"; x.font = `800 ${Math.max(11, Math.round(w * 0.27))}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(art, X + w / 2, Y + h * 0.07);
   }
   function cone(x, p) { const s = 46 * p.s; x.fillStyle = "#F97316"; x.beginPath(); x.moveTo(p.x, p.y - s); x.lineTo(p.x + s * 0.36, p.y); x.lineTo(p.x - s * 0.36, p.y); x.fill(); x.fillStyle = "#fff"; x.fillRect(p.x - s * 0.2, p.y - s * 0.55, s * 0.4, s * 0.12); x.fillStyle = "#1F2937"; x.fillRect(p.x - s * 0.45, p.y - s * 0.06, s * 0.9, s * 0.1); }
   function bottle(x, p, t) { const s = 40 * p.s, b = Math.sin(t * 6) * 3 * p.s; x.save(); x.translate(p.x, p.y - s * 0.6 + b); x.fillStyle = "rgba(167,243,208,.9)"; x.fillRect(-s * 0.16, -s * 0.3, s * 0.32, s * 0.6); x.fillRect(-s * 0.07, -s * 0.5, s * 0.14, s * 0.22); x.fillStyle = "#065F46"; x.fillRect(-s * 0.08, -s * 0.56, s * 0.16, s * 0.07); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(-s * 0.1, -s * 0.2, s * 0.05, s * 0.35); x.restore(); }

@@ -69,8 +69,10 @@
   // ================= sound: quiet ambience + small effects (WebAudio, made in the browser; no loud autoplay) =================
   const SND = {
     ctx: null, g: null, amb: null, ambName: "",
-    init() { if (this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.g = this.ctx.createGain(); this.g.gain.value = P.vol * 0.5; this.g.connect(this.ctx.destination); } catch { this.ctx = null; } },
+    init() { if (this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.g = this.ctx.createGain(); this.g.gain.value = P.vol * 0.5; this.g.connect(this.ctx.destination); this.watch(); } catch { this.ctx = null; } },
     vol() { if (this.g) this.g.gain.value = P.vol * 0.5; },
+    // no ambience while the tab or the app is in the background
+    watch() { document.addEventListener("visibilitychange", () => { if (!this.ctx) return; if (document.hidden) this.ctx.suspend().catch(() => {}); else this.ctx.resume().catch(() => {}); }); },
     noise(sec) { const c = this.ctx, b = c.createBuffer(1, c.sampleRate * sec, c.sampleRate), d = b.getChannelData(0); let last = 0; for (let i = 0; i < d.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; } return b; },
     ambience(name) {
       if (!this.ctx || name === this.ambName) return; this.ambName = name;
@@ -150,6 +152,7 @@
       o.onkeydown = (e) => { if (e.key === "Escape") { o.remove(); res(false); } };
     });
   }
+  window.__lifeSound = () => (SND.ctx ? SND.ctx.state : "none");   // for the tests: is the ambience playing
   async function begin(eid, btn) {
     SND.init(); SND.fx("click");
     const j = HOME, r = (j.runs || []).find((x) => x.chapter === eid);
