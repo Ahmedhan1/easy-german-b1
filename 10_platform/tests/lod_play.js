@@ -86,6 +86,13 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     // rhythm round: three wrong calls kill the truth, the round restarts, then all right
     const [iR, kR] = stepOf('rhythm'); const st = STAGE.steps[+iR].stmts;
     ok(await until('.lvb [data-v]:not([disabled])', 90000), `${name}: rhythm round started`); await shot('11_rhythm');
+    // «a / b» counters read left to right also on the Arabic screen (they showed as «59 / 20» and «6 / 1»), and the German
+    // stage title is cut at its end, not at its start
+    const bidi = await p.evaluate(() => { const order = (el) => { const tn = [...el.childNodes].length && document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode(); if (!tn) return null;
+        const t = tn.textContent, i = t.indexOf('/'), r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, 1); const a = r.getBoundingClientRect().left; r.setStart(tn, t.length - 1); r.setEnd(tn, t.length); return { t, ltr: a < r.getBoundingClientRect().left && i > 0 }; };
+      const tt = document.querySelector('#lttl [lang="de"]'), cut = tt && tt.scrollWidth > tt.clientWidth;
+      return { score: order(document.getElementById('lsc')), count: order(document.querySelector('.lrh .lmuted')), title: tt ? { cut, dir: getComputedStyle(tt).direction, start: tt.getBoundingClientRect().left <= tt.parentElement.getBoundingClientRect().right } : null }; });
+    ok(bidi.score && bidi.score.ltr && bidi.count && bidi.count.ltr && bidi.title && bidi.title.dir === 'ltr', `${name}: score and statement counters read left to right, German title isolated left to right ${JSON.stringify(bidi)}`);
     for (let k = 0; k < 3; k++) {
       if (k) await until('.lvb [data-v]:not([disabled])', 30000);
       const want = kR.answers[st[k].id], wrong = ['WAHR', 'LUEGE', 'IRRTUM'].find((v) => v !== want);

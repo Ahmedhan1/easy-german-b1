@@ -47,7 +47,7 @@
       else note = `<div class="note"><h2>${A.reason === "expired" ? T.expired : T.sub}</h2>${A.trial && A.trial.expires ? `<p>${T.trialUsed}</p>` : ""}<a class="abtn" href="/app/#shop">${T.subGo}</a></div>`;
     } else if (A.mission && !A.mission.done) note = `<div class="note"><h2>🎯 ${T.mission}</h2><p>${T.missionNeed}</p><a class="abtn" href="/app/">${T.missionGo}</a></div>`;
     else if (A.left <= 0) note = `<div class="note"><h2>🌙 ${T.limit}</h2></div>`;
-    const stats = A.paid && !A.staff ? `<div class="stat"><div class="st"><span>${T.left}</span><b>${A.left} / ${A.daily}</b></div><div class="st"><span>${T.mission}</span><b>${A.mission.done ? "✓" : ""} ${T.missionX(Math.min(A.mission.n, A.mission.goal), A.mission.goal)}</b><div class="bar"><i style="width:${Math.round(100 * Math.min(1, A.mission.n / Math.max(1, A.mission.goal)))}%"></i></div></div><div class="st"><span>${T.tier}</span><b>${esc(A.tier)}</b></div></div>` : "";
+    const stats = A.paid && !A.staff ? `<div class="stat"><div class="st"><span>${T.left}</span><b dir="ltr">${A.left} / ${A.daily}</b></div><div class="st"><span>${T.mission}</span><b>${A.mission.done ? "✓" : ""} ${T.missionX(Math.min(A.mission.n, A.mission.goal), A.mission.goal)}</b><div class="bar"><i style="width:${Math.round(100 * Math.min(1, A.mission.n / Math.max(1, A.mission.goal)))}%"></i></div></div><div class="st"><span>${T.tier}</span><b>${esc(A.tier)}</b></div></div>` : "";
     const cards = GAMES.map((g) => {
       const rel = (A.released[g.id] || []), mine = A.staff || A.games.includes(g.id) || (A.trial && A.trial.active && A.trial.game === g.id);
       // LIE OR DIE has its own level map (lod.js); its picture comes from the private media, so only when the account may open it
@@ -282,7 +282,7 @@
     function investigateBox() {
       const need = C.puzzle.required_clues.map((k) => (k === "voicemail" ? "vm" : k));
       box.innerHTML = `<p class="cap" lang="de" style="font-size:19px">${esc(C.puzzle.question[S.lv].de)}</p><p class="tr" lang="${tl}" ${P.tr ? "" : "hidden"}>${esc(C.puzzle.question[S.lv][tl] || "")}</p>
-        <div class="next"><span class="muted" style="margin-inline-end:auto;align-self:center">${need.filter((k) => S.seen[k]).length} / ${need.length} ${T.clues}</span><button class="abtn" id="slv">${T.solveB}</button></div>`;
+        <div class="next"><span class="muted" style="margin-inline-end:auto;align-self:center"><bdi dir="ltr">${need.filter((k) => S.seen[k]).length} / ${need.length}</bdi> ${T.clues}</span><button class="abtn" id="slv">${T.solveB}</button></div>`;
       $("#slv", box).onclick = () => step("solve");
     }
     function solveBox() {

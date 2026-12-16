@@ -87,7 +87,7 @@
 
   function intro(i) {
     const d = D.d[i]; AU.unlock();
-    show(`<section class="kcard kintro" style="--a:${d.sky[0]};--b:${d.sky[1]}"><p class="kmut">${i + 1} / ${D.d.length} · ${esc(L3(d.theme))}</p><h1 dir="ltr">${esc(d.de)}</h1><h2>${T.learn} (${d.w.length})</h2>
+    show(`<section class="kcard kintro" style="--a:${d.sky[0]};--b:${d.sky[1]}"><p class="kmut"><bdi dir="ltr">${i + 1} / ${D.d.length}</bdi> · ${esc(L3(d.theme))}</p><h1 dir="ltr">${esc(d.de)}</h1><h2>${T.learn} (${d.w.length})</h2>
 <ul class="kwords">${d.w.map((w, k) => `<li><button type="button" class="kw" data-say="${k}" title="${esc(T.listen)}"><span class="ka" style="background:${COL[w[0]]}" dir="ltr">${w[0]}</span><b dir="ltr">${esc(w[1])}</b><small>${esc(tr(w))}</small><span aria-hidden="true">🔊</span></button></li>`).join("")}</ul>
 <div class="kact"><button type="button" class="kbtn big" id="kstart">${T.start} →</button><button type="button" class="kbtn ghost" id="kmap">← ${T.map}</button></div></section>`);
     M.onclick = (e) => { const s = e.target.closest("[data-say]"); if (s) { const w = d.w[+s.dataset.say]; say(w[0], w[1]); return; } if (e.target.closest("#kstart")) return run(i); if (e.target.closest("#kmap")) return map(); };

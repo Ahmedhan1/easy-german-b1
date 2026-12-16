@@ -252,7 +252,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
     const base = `/arcade/media/lieordie/${run.chapter}/`;
     const host = document.createElement("div"); host.className = "lstage"; host.setAttribute("role", "region");
     host.innerHTML = `<div class="lview" id="lv"></div><div class="lletter" aria-hidden="true"></div>
-      <div class="lhud"><span class="lttl" id="lttl"></span><span class="lsc" id="lsc" aria-live="polite"></span><span class="sp"></span>
+      <div class="lhud"><span class="lttl" id="lttl"></span><span class="lsc" id="lsc" dir="ltr" aria-live="polite"></span><span class="sp"></span>
         <button class="ib" id="lnote"><span aria-hidden="true">📓</span><span class="sr">${T.notes}</span><i id="lnn"></i></button><button class="ib" id="lset" aria-label="${T.settings}">⚙</button><button class="ib" id="lexit" aria-label="${T.exit}">⏸</button></div>
       <div class="lsteps" id="lsteps" aria-hidden="true"></div>
       <div class="lui" id="lui"></div><div class="lsub" id="lsub" aria-live="polite"></div>
@@ -261,7 +261,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
     const view = $("#lv", host), ui = $("#lui", host), sub = $("#lsub", host);
     let S; try { const r = await fetch(base + "stage.json", { cache: "no-store" }); if (!r.ok) throw 0; S = await r.json(); } catch { host.remove(); document.body.style.overflow = ""; M.inert = false; M.removeAttribute("aria-hidden"); toast(T.err, true); return home(M); }
     host.setAttribute("aria-label", S.meta.title);
-    $("#lttl", host).innerHTML = `<b>${T.level} ${S.meta.level}.${S.meta.n}</b> <span lang="de">${esc(S.meta.title)}</span>`;
+    $("#lttl", host).innerHTML = `<b>${T.level} <bdi dir="ltr">${S.meta.level}.${S.meta.n}</bdi></b> <bdi lang="de" dir="ltr">${esc(S.meta.title)}</bdi>`;
     const R = Renderer(view);
     const st = Object.assign({ i: 0, notes: [], ver: run.ver || 0 }, run.state || {}); st.ver = Math.max(st.ver || 0, run.ver || 0);
     const srv = run.srv || { steps: {} }; let score = Object.values(srv.steps || {}).reduce((a, x) => a + (x.pts || 0), 0), final = srv.final || null, alive = true;
@@ -478,7 +478,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
       for (let k = 0; k < s.stmts.length; k++) {
         const x = s.stmts[k]; if (doneIds.has(x.id)) continue; if (!alive) return;
         box.innerHTML = `${credHtml()}<div class="lstreak${streak >= 2 ? " hot" : ""}">${streak >= 2 ? `🔥 ${T.streak} ×${streak}` : ""}</div><div class="lstm" style="--c:${COLORS[x.who] || "#ccc"}"><span class="lwho">${esc((S.cast[x.who] || {}).name || x.who)}</span><p lang="de">${glossify(x.de)}</p>${P.tr ? `<p class="ltr">${esc(TR(x))}</p>` : ""}<div class="lring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="rg" cx="22" cy="22" r="19" style="animation-duration:${secs}s"/></svg><b id="lsec">${secs}</b></div></div>
-          <div class="lvb">${["WAHR", "LUEGE", "IRRTUM"].map((v, n) => `<button class="lv-${v}" data-v="${v}" disabled><b>${T[v]}</b><small lang="de">${{ WAHR: "Wahr", LUEGE: "Lüge", IRRTUM: "Irrtum" }[v]}</small><em>${T[v + "x"]}</em><kbd>${n + 1}</kbd></button>`).join("")}</div><p class="lmuted">${k + 1} / ${s.stmts.length}</p>`;
+          <div class="lvb">${["WAHR", "LUEGE", "IRRTUM"].map((v, n) => `<button class="lv-${v}" data-v="${v}" disabled><b>${T[v]}</b><small lang="de">${{ WAHR: "Wahr", LUEGE: "Lüge", IRRTUM: "Irrtum" }[v]}</small><em>${T[v + "x"]}</em><kbd>${n + 1}</kbd></button>`).join("")}</div><p class="lmuted"><bdi dir="ltr">${k + 1} / ${s.stmts.length}</bdi></p>`;
         SND.fx("beat");
         await say(x.audio); if (!alive) return;
         const pick = await new Promise((res) => {
@@ -524,7 +524,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
       const mm = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
       o.innerHTML = `<div class="lsc-in"><small>${T.level} ${S.meta.level}.${S.meta.n} · <span lang="de">${esc(S.meta.title)}</span></small><div class="lstamp">${T.verdict}</div>
         <div class="lbig"><b id="lcount">0</b><span>/100</span></div><div class="lstars">${[0, 1, 2].map((k) => `<i class="${k < f.stars ? "on" : ""}" style="--d:${0.4 + k * 0.25}s">★</i>`).join("")}</div>
-        <dl><div><dt>${T.score}</dt><dd>${f.earned} / ${f.total}</dd></div><div><dt>${T.clean}</dt><dd>+${f.clean}</dd></div><div><dt>${T.hints}</dt><dd>${f.hints}</dd></div><div><dt>${T.wrongs}</dt><dd>${f.wrong}</dd></div><div><dt>${T.time}</dt><dd>${mm(f.secs)}</dd></div></dl>
+        <dl><div><dt>${T.score}</dt><dd dir="ltr">${f.earned} / ${f.total}</dd></div><div><dt>${T.clean}</dt><dd>+${f.clean}</dd></div><div><dt>${T.hints}</dt><dd>${f.hints}</dd></div><div><dt>${T.wrongs}</dt><dd>${f.wrong}</dd></div><div><dt>${T.time}</dt><dd>${mm(f.secs)}</dd></div></dl>
         <p id="lrank" class="lmuted"></p><div class="ovbar"><button class="abtn ghost" data-m>${T.toMap}</button><button class="abtn" data-nx>${T.nextS} ▸</button></div></div>`;
       host.append(o); if (window.AFX && f.stars >= 2) setTimeout(() => AFX.confetti(f.stars >= 3 ? 90 : 50), 500);
       const c = $("#lcount", o); const t0 = performance.now(); const tick = (n) => { const k = Math.min(1, (n - t0) / 1400); c.textContent = Math.round(f.score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
