@@ -20,16 +20,16 @@ SRC = [("Concentrix · Indeed", "https://eg.indeed.com/q-call-center-german-%D9%
 T = {
  "ar": {
   "title": "Train to Hire: ألماني للكول سنتر في مصر – اتدرّب لحد ما تبقى جاهز للتعيين | dabei Deutsch",
-  "desc": "برنامج dabei Deutsch لتجهيزك لوظايف خدمة العملاء بالألماني في القاهرة: لغة لحد B2، مكالمات حقيقية، أنواع الحسابات، محاكي مقابلة بالذكاء الاصطناعي، وترشيح أفضل المتدربين للشركات.",
+  "desc": "برنامج dabei Deutsch لتجهيزك لوظايف خدمة العملاء بالألماني في القاهرة: لغة من B1 لحد C1، مكالمات حقيقية، أنواع الحسابات، محاكي مقابلة بالذكاء الاصطناعي، وترشيح أفضل المتدربين للشركات.",
   "crumb": "Train to Hire", "other": "English", "eyebrow": "برنامج Train to Hire · كول سنتر ألماني",
   "h1": "اتدرّب على الألماني اللي بيطلبوه في الكول سنتر… لحد ما تبقى جاهز للتعيين",
-  "lead": "مش كورس لغة وبس: بنشتغل معاك على الألماني لحد B2، وعلى المكالمة نفسها، وعلى اختبارات التعيين والمقابلة. وأفضل المتدربين بنرشحهم لشركات بتدوّر على متكلمين ألماني.",
+  "lead": "مش كورس لغة وبس: بنشتغل معاك على الألماني من B1 لحد C1، وعلى المكالمة نفسها، وعلى اختبارات التعيين والمقابلة. وأفضل المتدربين بنرشحهم لشركات بتدوّر على متكلمين ألماني.",
   "cta1": "قدّم في البرنامج", "cta2": "أنا شركة وعايز مرشحين",
   "kpi": [("B2", "المستوى اللي أغلب الإعلانات بتطلبه"), ("6", "مراحل تدريب لحد الجاهزية"), ("24/7", "محاكي مقابلة ومكالمات بالألماني"), ("1:1", "متابعة ترينر وتقييم جاهزية")],
   "mod_h": "البرنامج: 6 مراحل",
   "mods": [
-   ("clipboard-check", "1 · تحديد المستوى والخطة", ["اختبار مستوى مجاني (قراءة، سماع، قواعد، كتابة وكلام)", "خطة بالأسابيع لحد B2 حسب وقتك", "هدف واضح: أنهي حساب يناسبك"]),
-   ("book", "2 · الألماني لحد B1 ثم B2", ["كتب تفاعلية بفيديو وتفريغ وتمارين", "سيشن كلام أسبوعية مع ترينر", "تصحيح فوري للكتابة والكلام"]),
+   ("clipboard-check", "1 · تحديد المستوى والخطة", ["اختبار مستوى مجاني (قراءة، سماع، قواعد، كتابة وكلام)", "خطة بالأسابيع لحد B2 وبعدها C1 حسب وقتك", "هدف واضح: أنهي حساب يناسبك"]),
+   ("book", "2 · الألماني من B1 لـ B2 ثم C1", ["كتب تفاعلية بفيديو وتفريغ وتمارين", "سيشن كلام أسبوعية مع ترينر", "تصحيح فوري للكتابة والكلام"]),
    ("headset", "3 · ألماني المكالمة (Kundenservice)", ["الترحيب والتعريف وأسلوب «Sie»", "تفهم المشكلة وتسأل أسئلة توضيحية وتلخّص الحل", "تهجئة الأسامي والإيميلات والأرقام والعناوين والتواريخ", "العميل المتضايق: تهدية وتعاطف وتصعيد بأدب"]),
    ("layers", "4 · أنواع الحسابات", ["أوردرات أونلاين ومرتجعات واسترداد فلوس", "اتصالات وإنترنت: فواتير وأعطال", "IT Service Desk: باسورد وحسابات ودعم فني بسيط", "سفر وطيران: حجز وتغيير وإلغاء"]),
    ("keyboard", "5 · مهارات الشغل", ["كتابة إيميلات وشات بالألماني بسرعة وصح", "تذاكر الـ CRM ومؤشرات الأداء (مدة المكالمة، الحل من أول مرة، رضا العميل)", "سرعة الكتابة على الكيبورد وشغل الشيفتات"]),
@@ -62,16 +62,16 @@ T = {
  },
  "en": {
   "title": "Train to Hire: German for Call-Centre Jobs in Egypt – Train Until You Are Hire-Ready | dabei Deutsch",
-  "desc": "dabei Deutsch prepares you for German-language customer-service jobs in Cairo: German up to B2, real call practice, account types, an interview and call simulator, and recommendation of the best trainees to companies.",
+  "desc": "dabei Deutsch prepares you for German-language customer-service jobs in Cairo: German from B1 up to C1, real call practice, account types, an interview and call simulator, and recommendation of the best trainees to companies.",
   "crumb": "Train to Hire", "other": "العربية", "eyebrow": "Train to Hire · German call-centre track",
   "h1": "Learn the German call centres ask for… until you are ready to be hired",
-  "lead": "Not just a language course: we work on your German up to B2, on the call itself, and on the hiring tests and interview. Our best trainees are recommended to companies looking for German speakers.",
+  "lead": "Not just a language course: we work on your German from B1 up to C1, on the call itself, and on the hiring tests and interview. Our best trainees are recommended to companies looking for German speakers.",
   "cta1": "Apply to the programme", "cta2": "We are a company and need candidates",
   "kpi": [("B2", "the level most job ads ask for"), ("6", "training stages to hire-readiness"), ("24/7", "interview and call simulator in German"), ("1:1", "trainer follow-up and readiness check")],
   "mod_h": "The programme: 6 stages",
   "mods": [
-   ("clipboard-check", "1 · Level and plan", ["Free placement test (reading, listening, grammar, writing, speaking)", "A week-by-week plan to B2 that fits your time", "A clear target: which account suits you"]),
-   ("book", "2 · German to B1, then B2", ["Interactive books with video, transcript and exercises", "Weekly speaking sessions with a trainer", "Instant feedback on writing and speaking"]),
+   ("clipboard-check", "1 · Level and plan", ["Free placement test (reading, listening, grammar, writing, speaking)", "A week-by-week plan to B2 and on to C1 that fits your time", "A clear target: which account suits you"]),
+   ("book", "2 · German from B1 to B2, then C1", ["Interactive books with video, transcript and exercises", "Weekly speaking sessions with a trainer", "Instant feedback on writing and speaking"]),
    ("headset", "3 · Call German (Kundenservice)", ["Greeting, introducing yourself and the formal «Sie»", "Understanding the problem, asking follow-up questions, summarising the solution", "Spelling names, e-mails, numbers, addresses and dates", "Upset customers: calming, empathy, polite escalation"]),
    ("layers", "4 · Account types", ["Online orders, returns and refunds", "Telecom and internet: bills and faults", "IT service desk: passwords, accounts, first-level support", "Travel and airlines: booking, changes, cancellations"]),
    ("keyboard", "5 · Job skills", ["Writing e-mails and chats in German quickly and correctly", "CRM tickets and KPIs (call length, first-contact resolution, satisfaction)", "Typing speed and shift work"]),
@@ -122,7 +122,7 @@ def page(lang):
     url, alt = f"{D}{PRE[lang]}/{SLUG}/", f"{D}{PRE[other]}/{SLUG}/"
     f = t["f"]
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Course", "name": t["h1"], "description": t["desc"], "inLanguage": "de", "educationalLevel": "B1–B2",
+        {"@type": "Course", "name": t["h1"], "description": t["desc"], "inLanguage": "de", "educationalLevel": "B1–C1",
          "provider": {"@type": "EducationalOrganization", "name": "dabei Deutsch", "url": D + "/"},
          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": lang}, "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": url}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
