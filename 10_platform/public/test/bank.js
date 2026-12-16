@@ -13,6 +13,9 @@ window.BANK = {
       { q: "Der Kurs beginnt ___ 9 Uhr.", o: ["am", "um", "im"], a: 1, topic: "Zeitangaben" },
       { q: "Ich habe Hunger. Ich möchte etwas ___.", o: ["essen", "trinken", "schlafen"], a: 0, topic: "Wortschatz Alltag" },
       { q: "Das ist meine Mutter. ___ ist Lehrerin.", o: ["Er", "Sie", "Es"], a: 1, topic: "Personalpronomen" },
+      { q: "Wie ___ ist es? – Es ist halb acht.", o: ["spät", "viel", "lange", "alt"], a: 0, topic: "Uhrzeit" },
+      { q: "Mein Bruder ___ gern Pizza.", o: ["isst", "esst", "esse", "essen"], a: 0, topic: "Unregelmäßige Verben" },
+      { q: "___ du mir bitte helfen?", o: ["Kannst", "Kann", "Können", "Könnt"], a: 0, topic: "Modalverben" },
     ],
     A2: [
       { q: "Gestern ___ ich ins Kino gegangen.", o: ["habe", "bin", "war"], a: 1, topic: "Perfekt (haben/sein)" },
@@ -24,6 +27,9 @@ window.BANK = {
       { q: "Als Kind ___ ich nie Gemüse essen.", o: ["wollte", "will", "gewollt"], a: 0, topic: "Präteritum Modalverben" },
       { q: "Weißt du, ___ der Zug ankommt?", o: ["dass", "wann", "denn"], a: 1, topic: "Indirekte Fragen" },
       { q: "Ich muss zum Arzt. Ich habe um drei Uhr einen ___.", o: ["Termin", "Zeit", "Stunde"], a: 0, topic: "Wortschatz Alltag" },
+      { q: "Ich interessiere mich sehr ___ Musik.", o: ["für", "an", "über", "auf"], a: 0, topic: "Verben mit Präpositionen" },
+      { q: "Kannst du mir sagen, wo ___?", o: ["der Bahnhof ist", "ist der Bahnhof", "der Bahnhof sein", "ist Bahnhof"], a: 0, topic: "Nebensatz: Verb am Ende" },
+      { q: "Mein neues Handy ist viel ___ als mein altes.", o: ["besser", "gut", "am besten", "guter"], a: 0, topic: "Komparativ" },
     ],
     B1: [
       { q: "Das ist der Mann, ___ ich gestern geholfen habe.", o: ["den", "dem", "der"], a: 1, topic: "Relativsätze" },
@@ -35,6 +41,9 @@ window.BANK = {
       { q: "Je mehr du übst, ___ besser sprichst du.", o: ["als", "desto", "so"], a: 1, topic: "je … desto" },
       { q: "Er tut so, als ___ er alles wüsste.", o: ["ob", "wenn", "dass"], a: 0, topic: "als ob" },
       { q: "Ich möchte mich um die Stelle als Pflegekraft ___.", o: ["bewerben", "anmelden", "vorstellen"], a: 0, topic: "Wortschatz Beruf" },
+      { q: "Ich freue mich schon jetzt ___ den Urlaub im nächsten Sommer.", o: ["auf", "über", "an", "für"], a: 0, topic: "Verben mit Präpositionen" },
+      { q: "Nachdem er das Studium ___, fand er sofort eine Stelle.", o: ["beendet hatte", "beendet hat", "beenden wird", "beendet"], a: 0, topic: "Plusquamperfekt" },
+      { q: "Ich weiß noch nicht, ___ ich am Wochenende Zeit habe.", o: ["ob", "dass", "wenn", "weil"], a: 0, topic: "ob-Sätze" },
     ],
     B2: [
       { q: "Der Antrag muss bis Freitag ___ werden.", o: ["einreichen", "eingereicht", "einzureichen"], a: 1, topic: "Passiv mit Modalverben" },
@@ -46,6 +55,9 @@ window.BANK = {
       { q: "Der Zeuge behauptet, er ___ zur Tatzeit zu Hause gewesen.", o: ["ist", "sei", "wäre gewesen"], a: 1, topic: "Konjunktiv I (indirekte Rede)" },
       { q: "___ man es auch dreht und wendet – das Problem bleibt.", o: ["Wie", "Was", "Wo"], a: 0, topic: "Konzessive Sätze" },
       { q: "Wegen fehlender Mittel wurde das Projekt ___.", o: ["vorgestellt", "eingestellt", "ausgestellt"], a: 1, topic: "Wortschatz B2" },
+      { q: "Das Buch, ___ Ende mir nicht gefallen hat, war trotzdem spannend.", o: ["dessen", "deren", "dem", "das"], a: 0, topic: "Relativpronomen im Genitiv" },
+      { q: "___ seiner langjährigen Erfahrung wurde er bei der Beförderung übergangen.", o: ["Ungeachtet", "Aufgrund", "Infolge", "Anhand"], a: 0, topic: "Präpositionen mit Genitiv" },
+      { q: "Die Regierung will bis Ende des Jahres eine Entscheidung ___.", o: ["treffen", "machen", "tun", "stellen"], a: 0, topic: "Nomen-Verb-Verbindungen" },
     ],
   },
   reading: {

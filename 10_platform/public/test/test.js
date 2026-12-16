@@ -54,7 +54,8 @@
       <div class="card tcard"><div class="eyebrow">${esc(title)}</div><p class="muted mt0">${sub}</p>${inner}</div>`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  const mc = (it, name) => `<div class="mc">${it.o.map((o, i) => `<label class="opt"><input type="radio" name="${name}" value="${i}"><span class="de">${esc(o)}</span></label>`).join("")}</div>`;
+  // options in a new order on every run (richtig/falsch stays in place): the position of the right answer tells nothing
+  const mc = (it, name) => `<div class="mc">${(it.o.length > 2 ? shuffle(it.o.map((o, i) => [o, i])) : it.o.map((o, i) => [o, i])).map(([o, i]) => `<label class="opt"><input type="radio" name="${name}" value="${i}"><span class="de">${esc(o)}</span></label>`).join("")}</div>`;
   const val = (name) => { const x = document.querySelector(`input[name="${name}"]:checked`); return x ? +x.value : -1; };
   const nextBtn = (label = TX.next) => `<button class="btn navy block" id="nx">${label} ${icon("arrow-right", "ic flipx")}</button>`;
 
@@ -69,19 +70,30 @@
   }
   function grammar() {
     const used = Object.fromEntries(LV.map((l) => [l, shuffle(B.grammar[l].map((x, i) => i))]));
-    let lvl = S.start, block = 0; const MAXB = 6;
+    // adaptive: three questions per step, up after 3/3, down after ≤ 1/3; then the floor: every level below the highest one
+    // reached gets at least three questions of its own, so «B1» is never given to someone who was not checked at A1/A2
+    let lvl = S.start, block = 0, checking = false, done = false; const MAXB = 8, floor = [];
+    const floorCheck = () => {
+      checking = true;
+      const top = Math.max(0, ...S.g.map((x) => LV.indexOf(x.lv)));
+      for (let i = 0; i < top; i++) if (S.g.filter((x) => x.lv === LV[i]).length < 3 && used[LV[i]].length >= 3) floor.push(i);
+      if (!floor.length) return finish();
+      lvl = floor.shift(); ask();
+    };
     const ask = () => {
-      const lv = LV[lvl], idx = used[lv].splice(0, 3);
-      if (!idx.length || block >= MAXB) return finish();
-      const items = idx.map((i) => ({ ...B.grammar[lv][i], lv }));
-      frame(0, `Teil 1 · Grammatik und Wortschatz · ${block + 1}/${MAXB}`, TX.g, items.map((it, k) => `<div class="qq"><div class="de qt">${esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</div>${mc(it, "g" + k)}</div>`).join("") + nextBtn());
-      if (!block) clock(15 * 60, finish);
+      const lv = LV[lvl];
+      if (!checking && (!used[lv].length || block >= MAXB)) return floorCheck();
+      const items = used[lv].splice(0, 3).map((i) => ({ ...B.grammar[lv][i], lv }));
+      frame(0, `Teil 1 · Grammatik und Wortschatz · ${checking ? "✓" : `${block + 1}/${MAXB}`}`, TX.g, items.map((it, k) => `<div class="qq"><div class="de qt">${esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</div>${mc(it, "g" + k)}</div>`).join("") + nextBtn());
+      if (!block && !checking) clock(15 * 60, finish);
       $("#nx").onclick = () => {
-        let ok = 0; items.forEach((it, k) => { const v = val("g" + k), c = v === it.a; ok += c; S.g.push({ lv: it.lv, topic: it.topic, ok: c, skip: v < 0 }); });
+        let ok = 0; items.forEach((it, k) => { const v = val("g" + k), c = v === it.a; ok += c; S.g.push({ lv: it.lv, topic: it.topic, ok: c, skip: v < 0, n: it.o.length }); });
+        if (checking) { if (floor.length) { lvl = floor.shift(); return ask(); } return finish(); }
         block++; if (ok === 3 && lvl < 3) lvl++; else if (ok <= 1 && lvl > 0) lvl--; ask();
       };
     };
-    const finish = () => { let g = -1; LV.forEach((lv, i) => { const it = S.g.filter((x) => x.lv === lv); if (it.length >= 2 && it.filter((x) => x.ok).length / it.length >= 0.6) g = i; }); S.gLevel = Math.max(0, g); reading(); };
+    // the level the reading, listening and writing tasks are set at (routing only; the result comes from DDScore.decide)
+    const finish = () => { if (done) return; done = true; let g = -1; LV.forEach((lv, i) => { const it = S.g.filter((x) => x.lv === lv); if (it.length >= 3 && DDScore.corrected(it) >= 0.5) g = i; }); S.gLevel = Math.max(0, g); reading(); };
     ask();
   }
   function reading() {
@@ -91,7 +103,7 @@
       const lv = lvls[k], tx = B.reading[lv];
       frame(1, `Teil 2 · Lesen · Text ${k + 1}/${lvls.length}`, TX.r, `<div class="text de"><b>${esc(tx.title)}</b><br>${esc(tx.text).replace(/\n/g, "<br>")}</div>` + tx.items.map((it, j) => `<div class="qq"><div class="de qt">${j + 1}. ${esc(it.q)}</div>${mc(it, "r" + j)}</div>`).join("") + nextBtn());
       if (!k) clock(12 * 60, () => { k = 99; listening(); });
-      $("#nx").onclick = () => { tx.items.forEach((it, j) => { const v = val("r" + j); S.r.push({ lv, ok: v === it.a, skip: v < 0 }); }); k++; show(); };
+      $("#nx").onclick = () => { tx.items.forEach((it, j) => { const v = val("r" + j); S.r.push({ lv, ok: v === it.a, skip: v < 0, n: it.o.length }); }); k++; show(); };
     };
     show();
   }
@@ -107,11 +119,10 @@
       frame(2, `Teil 3 · Hören · ${k + 1}/${clips.length}`, TX.lis, `<div class="listen"><button class="btn gold" id="play">${icon("player-play")} ${TX.play}</button><span class="muted" id="pl">${TX.twoLeft}</span><span class="de muted">«${esc(c.title)}»</span></div>` + c.items.map((it, j) => `<div class="qq"><div class="de qt">${j + 1}. ${esc(it.q)}</div>${mc(it, "h" + j)}</div>`).join("") + nextBtn());
       if (!k) clock(10 * 60, () => { k = 99; DSpeak.stop(); writing(); });
       $("#play").onclick = () => { if (plays >= 2) return; plays++; speak(c.lines, c.lv === "A1" ? 0.85 : c.lv === "A2" ? 0.92 : 1); $("#pl").textContent = plays >= 2 ? TX.none : TX.oneLeft; if (plays >= 2) $("#play").disabled = true; };
-      $("#nx").onclick = () => { DSpeak.stop(); c.items.forEach((it, j) => { const v = val("h" + j); S.h.push({ lv: c.lv, ok: v === it.a, skip: v < 0 }); }); k++; show(); };   // the audio stops on Next (audit #58)
+      $("#nx").onclick = () => { DSpeak.stop(); c.items.forEach((it, j) => { const v = val("h" + j); S.h.push({ lv: c.lv, ok: v === it.a, skip: v < 0, n: it.o.length }); }); k++; show(); };   // the audio stops on Next (audit #58)
     };
     show();
   }
-  const CONNECT = /\b(weil|dass|obwohl|wenn|als|damit|deshalb|trotzdem|außerdem|aber|denn|sondern|jedoch|während|nachdem|bevor|ob|zum Beispiel|meiner Meinung nach|einerseits|andererseits)\b/gi;
   function writing() {
     const lv = LV[S.gLevel], w = B.writing[lv]; S.wLevel = lv; S.wTask = w.task;
     frame(3, `Teil 4 · Schreiben (${lv})`, TX.w, `<div class="text de">${esc(w.task)}<br><small class="muted">(ca. ${w.min} Wörter)</small></div><textarea class="f de" id="wt" rows="9" spellcheck="false" placeholder="Schreiben Sie hier…"></textarea><div class="muted" id="wc" style="font-size:14px">0 ${TX.words}</div><div style="margin-top:10px">${nextBtn()}</div>`);
@@ -142,24 +153,17 @@
     $("#skip").onclick = () => { if (!warnedS) { warnedS = true; $("#skip").textContent = TX.skipSGo; const m = Object.assign(document.createElement("div"), { className: "msg err" }); m.textContent = TX.skipS; $("#skip").insertAdjacentElement("beforebegin", m); return; } S.blob = null; contact(); };
     $("#nx").onclick = () => { if (rec && rec.state === "recording") { rec.onstop2 = true; rec.stop(); setTimeout(contact, 400); } else contact(); };
   }
+  // the level: DDScore.decide (score.js) – conservative, see the rules there
   function score() {
     const pct = (arr) => (arr.length ? Math.round((arr.filter((x) => x.ok).length / arr.length) * 100) : null);
-    const byLv = {}; LV.forEach((lv) => { const all = [...S.g, ...S.r, ...S.h].filter((x) => x.lv === lv); byLv[lv] = all.length ? { n: all.length, p: pct(all) } : null; });
-    let lvl = -1; LV.forEach((lv, i) => { if (byLv[lv] && byLv[lv].p >= 60) lvl = i; });
-    const next = lvl < 3 ? byLv[LV[lvl + 1]] : null;
-    const words = (S.w.match(/\p{L}+/gu) || []).length, conns = (S.w.match(CONNECT) || []).length, sentences = Math.max(1, (S.w.match(/[.!?]+/g) || []).length);
-    const wInd = Math.min(100, Math.round(Math.min(1, words / (S.wMin || 50)) * 60 + Math.min(25, conns * 5) + (words / sentences >= 7 ? 15 : 7)));
-    const overall = lvl < 0 ? "A1" : LV[lvl];
-    let startLv, startBook;
-    if (lvl < 0) { startLv = "A1"; startBook = byLv.A1 && byLv.A1.p >= 40 ? 2 : 1; }
-    else if (lvl === 3) { startLv = "B2"; startBook = byLv.B2.p >= 85 ? 4 : 3; }
-    else { startLv = LV[lvl + 1]; startBook = next && next.p >= 40 ? Math.ceil(B.books[startLv] / 2) : 1; }
-    const label = lvl < 0 ? (byLv.A1 && byLv.A1.p >= 40 ? TX.a1b : TX.begin) : next && next.p >= 40 ? TX.near(overall, LV[lvl + 1]) : overall;
+    const D = DDScore.decide({ g: S.g, r: S.r, h: S.hNoAudio ? [] : S.h, writing: { text: S.w, min: S.wMin || 50, taskLevel: LV.indexOf(S.wLevel) }, books: B.books });
+    const W = D.writing || { words: 0, conns: 0, ind: 0 };
+    const label = D.level < 0 ? (D.plus ? TX.a1b : TX.begin) : D.label;
     const weak = {}; S.g.filter((x) => !x.ok).forEach((x) => (weak[x.topic] = (weak[x.topic] || 0) + 1));
     const strong = [...new Set(S.g.filter((x) => x.ok).map((x) => x.topic))].filter((t) => !weak[t]);
-    const pkg = S.goal && TX.goals.indexOf(S.goal) <= 3 && lvl < 2 ? "ziel" : "pro";
-    return { overall, label, start: `${startLv}.${startBook}`, byLv, skills: { Grammatik: pct(S.g), Lesen: pct(S.r), Hören: S.hNoAudio ? null : pct(S.h), Schreiben: S.w ? wInd : 0 },
-      writing: { words, conns, level: S.wLevel }, weak: Object.entries(weak).sort((a, b) => b[1] - a[1]).map((x) => x[0]), strong, pkg, minutes: Math.round((Date.now() - S.t0) / 60000) };
+    const pkg = S.goal && TX.goals.indexOf(S.goal) <= 3 && D.level < 2 ? "ziel" : "pro";
+    return { overall: D.overall, label, plus: D.plus, start: D.start, byLv: D.byLv, why: D.why, rule: D.rule, skills: { Grammatik: pct(S.g), Lesen: pct(S.r), Hören: S.hNoAudio ? null : pct(S.h), Schreiben: S.w ? W.ind : 0 },
+      writing: { words: W.words, conns: W.conns, level: S.wLevel }, weak: Object.entries(weak).sort((a, b) => b[1] - a[1]).map((x) => x[0]), strong, pkg, minutes: Math.round((Date.now() - S.t0) / 60000) };
   }
   // ---------- after the test: blurred preview → registration → trainer review ----------
   const RX = {
@@ -189,7 +193,7 @@
     const submit = async () => {
       const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending; let key = null;
       if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; }
-      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask });
+      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes, plus: R.plus, why: R.why, rule: R.rule }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask });
       if (!r.ok) { m.className = "msg err"; m.textContent = r.error || "✗"; return; }
       box.innerHTML = `<div class="card tcard center"><h2 class="mt0">${RX.ok}</h2><p class="muted">${RX.okx}</p>${r.trial === "active" ? `<div class="trialok"><b>${RX.trial}</b><a class="btn gold" href="/trial/">${icon("player-play")} ${RX.openTrial}</a></div>` : ""}<a class="btn navy" href="/app/#placement">${icon("user-check")} ${RX.myAcc}</a></div>`;
     };

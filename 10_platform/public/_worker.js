@@ -2643,16 +2643,26 @@ async function staffApi(req, env, p, staff) {
     if (!l) return json({ ok: false }, 404);
     if (b.action === "status") { await DB.prepare("UPDATE leads SET status = ?2, note = ?3 WHERE id = ?1").bind(l.id, str(b.status, 20), str(b.note, 1000)).run(); return json({ ok: true }); }
     if (b.action === "release") {
-      const lvl = LEVELS.includes(b.level) ? b.level : l.level, pts = {};
+      const lvl = LEVELS.includes(b.level) ? b.level : l.level, pts = /** @type {Record<string, number>} */ ({});
       for (const k of ["Hören", "Lesen", "Schreiben", "Sprechen"]) pts[k] = Math.max(0, Math.min(25, Math.round(+((b.points || {})[k] || 0) * 100) / 100));
       const total = Math.round(Object.values(pts).reduce((a, c) => a + c, 0));
       // a certificate only for a complete, passed review signed by the school; otherwise a report without certificate
       const reportOnly = !!b.report_only;
+      // conservative: the reviewed level may be higher than the automatic one by one step at most, and only with a reason
+      // in the note (what the trainer heard or read that the online test could not show)
+      // (the automatic level is the label the test page sent, e.g. «A2+» → A2; leads.level changes with every release)
+      const lab = String((/** @type {any} */ (JSON.parse(l.scores || "{}"))).label || "").slice(0, 2), auto = LEVELS.includes(lab) ? LEVELS.indexOf(lab) : l.review === "released" ? -1 : LEVELS.indexOf(l.level);
+      const up = auto < 0 ? 0 : LEVELS.indexOf(lvl) - auto;
+      if (up > 1) return json({ ok: false, code: "raise2", error: `الاختبار الآلي طلّع ${LEVELS[auto]}، ومينفعش يتعتمد ${lvl} (أعلى بأكتر من مستوى). لو الطالب أقوى من كده فعلاً، اطلب منه يعيد الاختبار أو اعمله مقابلة واعتمد مستوى واحد أعلى بس.` }, 400);
+      if (up === 1 && str(b.note, 2000).trim().length < 20) return json({ ok: false, code: "raise", error: `المستوى ${lvl} أعلى من التقدير الآلي (${LEVELS[auto]}). اكتب في الملاحظة سبب الرفع (إيه اللي سمعته أو قريته يثبت المستوى ده) – 20 حرف على الأقل.` }, 400);
       if (!reportOnly) {
-        const NAMES = { Hören: "الاستماع", Lesen: "القراءة", Schreiben: "الكتابة", Sprechen: "الكلام" };
+        const NAMES = /** @type {Record<string, string>} */ ({ Hören: "الاستماع", Lesen: "القراءة", Schreiben: "الكتابة", Sprechen: "الكلام" });
         const missing = Object.keys(pts).filter((k) => !(pts[k] > 0)).map((k) => NAMES[k]);
         if (missing.length) return json({ ok: false, code: "missing", error: `مينفعش تطلع شهادة: ${missing.join(" و")} من غير درجة. اطلب من الطالب يعيد الجزء ده، أو اعتمد النتيجة كتقرير بس من غير شهادة.` }, 400);
         if (total < 60) return json({ ok: false, code: "low", error: `المجموع ${total}/100 أقل من 60، فمينفعش شهادة بمستوى ${lvl}. نزّل المستوى لمستوى الطالب الفعلي، أو اعتمد النتيجة كتقرير بس من غير شهادة.` }, 400);
+        // like the Goethe modules: every skill from 60 % (15 of 25), not only the total
+        const weak = Object.keys(pts).filter((k) => pts[k] < 15).map((k) => NAMES[k]);
+        if (weak.length) return json({ ok: false, code: "skill", error: `مينفعش شهادة بمستوى ${lvl}: ${weak.join(" و")} أقل من 15 من 25 (60%). زي امتحانات جوته، كل مهارة لازم تعدّي لوحدها. نزّل المستوى، أو اعتمد النتيجة كتقرير بس من غير شهادة.` }, 400);
         if (!((await getSettings(env)).signature || {}).img) return json({ ok: false, code: "nosig", error: "ارفع التوقيع الإلكتروني الأول (من «التوقيع على الشهادات») قبل إصدار أي شهادة." }, 400);
       }
       const final = { level: lvl, start: str(b.start, 10), points: pts, total, note: str(b.note, 2000), reviewer: staff.role, reviewed: now(), report_only: reportOnly };

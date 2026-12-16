@@ -37,6 +37,13 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
     sql("UPDATE reading_briefs SET status = 'skipped' WHERE status = 'new'");   // local copy: briefs left over by earlier runs
     // ---- who may add briefs, and what a brief needs
     ok('a visitor cannot add briefs', (await call('/api/admin/reading', { action: 'brief' })).s === 401);
+    // a trainer is staff, but the reading editor, the briefs and the run are the admin's alone
+    const tmail = `trp${Date.now()}@example.com`, tph = '017' + String(Date.now()).slice(-8);
+    await call('/api/admin/trainers', { name: 'Trainer ' + tag, phone: tph, email: tmail, password: 'trainerpass123' }, A);
+    const TR = cookieOf((await call('/api/admin/login', { email: tmail, password: 'trainerpass123' })).r);
+    const trs = [(await call('/api/admin/reading', null, TR)).s, (await call('/api/admin/reading?briefs=1', null, TR)).s,
+      (await call('/api/admin/reading', { action: 'run' }, TR)).s, (await call('/api/admin/reading', { action: 'brief', lv: 'A1', topic: 'x', facts: 'x' }, TR)).s];
+    ok('a trainer logs in, but cannot read, add briefs to or run the reading pipeline', !!TR && trs.every((s) => s === 403), trs.join(','));
     const add = (topic, cat, facts, extra = {}) => call('/api/admin/reading', { action: 'brief', lv: 'A1', topic, cat, facts, src: SRC, ...extra }, A);
     ok('a brief without a source licence is refused', (await add('Ohne Quelle ' + tag, 'Umwelt', FACTS('Ulm'), { src: { name: 'x', url: 'https://x.example' } })).s === 400);
     ok('a brief with too few facts is refused', (await add('Zu kurz ' + tag, 'Umwelt', 'Ein Satz. Noch ein Satz.')).s === 400);
