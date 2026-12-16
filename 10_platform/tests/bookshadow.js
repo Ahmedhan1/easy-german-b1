@@ -113,6 +113,9 @@ window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 
     // SEC-04: the books send a Content-Security-Policy, and the pages used above break none of it
     const hdr = await fetch(BK + '/band2/').then((r) => r.headers.get('content-security-policy') || '');
     ok('books: Content-Security-Policy on the book pages', /script-src 'self'/.test(hdr) && /object-src 'none'/.test(hdr) && hdr.includes("connect-src 'self' " + L), hdr.slice(0, 160));
+    // Cloudflare injects its Web Analytics beacon into the books zone: blocked by the CSP it was a console error on every page
+    const dir = (n) => (hdr.split(';').map((x) => x.trim()).find((x) => x.startsWith(n + ' ')) || '');
+    ok('books: the CSP allows the Cloudflare Web Analytics beacon (script + report), like the platform', dir('script-src').includes('https://static.cloudflareinsights.com') && dir('connect-src').includes('https://cloudflareinsights.com'), dir('script-src') + ' | ' + dir('connect-src'));
     const v = [];
     for (const u of ['/', '/band2/?lang=en#k1/grammar', '/band2/kursbuch']) { await p.goto(BK + u); await p.waitForTimeout(1500); v.push(...(await p.evaluate(() => window.__csp || []))); }
     ok('books: no CSP violation on the library, a book with videos, the course book and the send flow', !v.length, v.join(' | '));

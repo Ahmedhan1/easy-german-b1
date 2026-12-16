@@ -3,7 +3,8 @@
 // - the deployed files are the ones in this checkout (same bytes for learn.js, the learning data and new recordings);
 // - books site: sign-in page in three languages and three sizes, protected pages redirect, 403/404 pages, headers;
 // - platform: every public page on a phone and a desktop (status, JS errors, failed requests, broken images, sideways
-//   scrolling), the links on those pages, the learning data, every reading picture, recorded voices (and that they decode).
+//   scrolling), the links on those pages, that the learning data stays subscribers-only (403), every reading picture,
+//   recorded voices of every kind (and that they decode).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BK = process.env.LIVE_BOOKS || 'https://books.dabeideutsch.com', MAIN = process.env.LIVE_MAIN || 'https://dabeideutsch.com';
@@ -14,12 +15,29 @@ const live = async (u) => Buffer.from(await (await fetch(u, { cache: 'no-store' 
 const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verify/', '/cert/', '/courses/a1/', '/courses/b2/', '/guide/egypt-germany-official-route/', '/guide/free-german-resources/', '/goethe-telc/', '/learn-german-from-zero/', '/german-for-work/',
   '/german-for-nursing/', '/german-family-reunion/', '/german-online-egypt/', '/ausbildung-germany/', '/contact.html', '/privacy.html'];
 (async () => {
-  // 1. the live site serves this checkout
+  // 1. the live site serves this checkout (public files, byte for byte) …
+  //    voice.json is a list of recorded-sentence keys; one recording of each kind (f/h/s/n) is compared and must decode below
   const V = JSON.parse(fs.readFileSync(path.join(PUB, 'learn', 'voice.json'), 'utf8'));
-  const g = V.find((k) => k[0] === 'r'), h = V.find((k) => k[0] === 'k');
-  for (const f of ['app/learn.js', 'learn/voice.json', 'learn/reading.json', 'learn/listening.json', 'voice/' + g + '.mp3', 'voice/' + h + '.mp3']) {
+  const kinds = [...new Set(V.map((k) => k[0]))], picks = kinds.map((c) => V.find((k) => k[0] === c));
+  ok('voice.json: a list of recording keys of several kinds', Array.isArray(V) && V.length > 1000 && picks.length >= 2 && picks.every(Boolean), kinds.join(''));
+  for (const f of ['app/learn.js', 'learn/voice.json', 'test/score.js', ...picks.map((k) => 'voice/' + k + '.mp3')]) {
     const a = sha(fs.readFileSync(path.join(PUB, f))), b = sha(await live(MAIN + '/' + f));
     ok(`deployed = this checkout: ${f}`, a === b, a + ' / live ' + b);
+  }
+  // … and the learning content stays for subscribers: a visitor gets exactly 403 «subscribers only», never the file, never
+  // cached (whole files, per-level buckets including the teaser titles, the video list)
+  const LV = fs.readdirSync(path.join(PUB, 'learn', 'lv', 'A1')).filter((f) => f.endsWith('.json'))[0];
+  for (const u of ['/learn/reading.json', '/learn/listening.json', '/learn/grammar.json', '/app/videos.json', '/learn/lv/A1/' + LV, '/learn/lv/common/' + LV, '/learn/lv/trial/' + LV, '/learn/lv/paid/hire.json']) {
+    const r = await fetch(MAIN + u, { cache: 'no-store' }), t = await r.text();
+    ok(`subscribers only for a visitor: ${u}`, r.status === 403 && /"subscribers only"/.test(t) && /no-store/.test(r.headers.get('cache-control') || ''), r.status + ' ' + t.slice(0, 50));
+  }
+  // the teaser bucket is open on purpose (the blurred «locked» previews of the app and Train to Hire): titles only – no
+  // question, option, answer, text, word list or media link may ever be in it
+  const BAD = new Set(['q', 'o', 'a', 'ans', 'answer', 'answers', 'key', 'lines', 'paras', 'text', 'body', 'words', 'quiz', 'items_full', 'url', 'src', 'yt', 'video', 'audio', 'mp3', 'sol', 'solution']);
+  const badKeys = (x, out = []) => { if (Array.isArray(x)) x.forEach((v) => badKeys(v, out)); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (BAD.has(k)) out.push(k); badKeys(v, out); } return out; };
+  for (const f of fs.readdirSync(path.join(PUB, 'learn', 'lv', 'teaser'))) {
+    const r = await fetch(MAIN + '/learn/lv/teaser/' + f, { cache: 'no-store' }); const j = r.ok ? await r.json() : null, bk = j ? badKeys(j) : ['(no json)'];
+    ok(`teaser ${f}: titles only for a visitor (no content fields), not cached`, r.status === 200 && !bk.length && /no-store/.test(r.headers.get('cache-control') || ''), r.status + ' ' + [...new Set(bk)].join(','));
   }
   const b = await chromium.launch(), errs = [];
   // 2. books site
@@ -62,22 +80,18 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   { const dead = [];
     for (const u of links) { if (/\/(api|logout|admin)\b/.test(u)) continue; const r = await fetch(u, { redirect: 'manual' }); if (r.status >= 400) dead.push(r.status + ' ' + u); }
     ok(`platform: links on the public pages work (${links.size})`, !dead.length, dead.slice(0, 5).join(' | ')); }
-  // 4. learning data, pictures, voices
-  for (const f of ['grammar', 'speaking', 'listening', 'reading', 'writing']) {
-    const r = await fetch(MAIN + '/learn/' + f + '.json'); const j = r.ok ? await r.json() : {};
-    const n = (j.topics || j.units || j.items || j.texts || j.tasks || []).length;
-    ok(`platform: ${f}.json served (${n} items)`, r.ok && n >= ({ grammar: 32, speaking: 32, listening: 80, reading: 60, writing: 40 })[f]);
-  }
-  { const R = await (await fetch(MAIN + '/learn/reading.json')).json(), im = [...new Set(R.texts.map((t) => t.img).filter(Boolean))];
+  // 4. pictures and voices (public). The learning data itself is subscribers-only (checked in 1.); its pictures are public:
+  //    the list comes from the deployed reading.json of this checkout, every picture must be served
+  { const R = JSON.parse(fs.readFileSync(path.join(PUB, 'learn', 'reading.json'), 'utf8')), im = [...new Set(R.texts.map((t) => t.img).filter(Boolean))];
     const st = await Promise.all(im.map((i) => fetch(MAIN + '/learn/img/' + i, { method: 'HEAD' }).then((r) => r.status)));
-    ok(`platform: every reading picture is served (${im.length}, ${im.filter((i) => /^gen\//.test(i)).length} drawn)`, st.every((s) => s === 200), im.filter((_, i) => st[i] !== 200).slice(0, 4).join(',')); }
-  { const pick = [...'fmrk'].flatMap((v) => { const ks = V.filter((k) => k[0] === v); return [0, 1, 2, 3, 4].map((i) => ks[Math.floor(i * (ks.length - 1) / 4)]); });
+    ok(`platform: every reading picture is served (${im.length}, ${im.filter((i) => /^gen\//.test(i)).length} drawn)`, im.length >= 40 && st.every((s) => s === 200), im.filter((_, i) => st[i] !== 200).slice(0, 4).join(',')); }
+  { const pick = kinds.flatMap((v) => { const ks = V.filter((k) => k[0] === v); return [0, 1, 2, 3, 4].map((i) => ks[Math.floor(i * (ks.length - 1) / 4)]); });
     const st = await Promise.all(pick.map((k) => fetch(MAIN + '/voice/' + k + '.mp3', { method: 'HEAD' }).then((r) => r.status + ' ' + r.headers.get('content-type'))));
-    ok(`platform: recordings served as audio (20 of ${V.length}, all four voices)`, st.every((s) => /^200 audio\/mpeg/.test(s)), st.filter((s) => !/^200 audio/.test(s)).slice(0, 3).join(','));
+    ok(`platform: recordings served as audio (${pick.length} of ${V.length}, every kind: ${kinds.join('')})`, st.every((s) => /^200 audio\/mpeg/.test(s)), st.filter((s) => !/^200 audio/.test(s)).slice(0, 3).join(','));
     const c = await b.newContext(), p = await c.newPage(); await p.goto(MAIN + '/');
     const d = await p.evaluate(async (ks) => { const ac = new OfflineAudioContext(1, 1, 22050); const out = [];
-      for (const k of ks) { try { const a = await ac.decodeAudioData(await (await fetch('/voice/' + k + '.mp3')).arrayBuffer()); out.push(Math.round(a.duration * 10) / 10); } catch { out.push(0); } } return out; }, [g, h, V[0]]);
-    ok(`platform: recordings decode in the browser (${d.join(' s, ')} s)`, d.every((x) => x > 0.3)); await c.close(); }
+      for (const k of ks) { try { const a = await ac.decodeAudioData(await (await fetch('/voice/' + k + '.mp3')).arrayBuffer()); out.push(Math.round(a.duration * 10) / 10); } catch { out.push(0); } } return out; }, picks);
+    ok(`platform: recordings decode in the browser (${d.join(' s, ')} s)`, d.length === picks.length && d.every((x) => x > 0.3)); await c.close(); }
   ok('no JS errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

@@ -510,12 +510,13 @@ function kompassPage(K, L, lic, lang, vids) {
     <script>document.addEventListener("click",function(e){var b=e.target.closest(".vp");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.replaceWith(f)});</script>`;
 }
 // Content-Security-Policy for every HTML page of the books (SEC-04): scripts only from here, the platform (recorded voice)
-// and YouTube (the shadowing videos); connections only to here and the platform (progress, shadowing upload); no plugins,
+// and YouTube (the shadowing videos); connections only to here and the platform (progress, shadowing upload); Cloudflare
+// Web Analytics (injected by Cloudflare into the books zone, allowed on the platform too: beacon script + its report); no plugins,
 // no <base>, no framing by another site. Inline scripts stay allowed: the pages and the book app use them (as on the platform).
 function csp() {
   const m = MAIN;
-  return ["default-src 'self'", `script-src 'self' 'unsafe-inline' ${m} https://www.youtube.com https://s.ytimg.com`, "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${m} https://i.ytimg.com`, `media-src 'self' blob: data: ${m}`, `connect-src 'self' ${m}`, "font-src 'self' data:",
+  return ["default-src 'self'", `script-src 'self' 'unsafe-inline' ${m} https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com`, "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${m} https://i.ytimg.com`, `media-src 'self' blob: data: ${m}`, `connect-src 'self' ${m} https://cloudflareinsights.com`, "font-src 'self' data:",
     "frame-src https://www.youtube.com https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"].join("; ");
 }
 function withCsp(res) {
