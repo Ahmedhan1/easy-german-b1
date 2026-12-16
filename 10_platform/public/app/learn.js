@@ -213,6 +213,110 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     SEQ[lv] = Object.fromEntries(steps.filter((x) => x.items.length).map((x) => [x.k, x.items.map((i) => ({ id: i.id, t: i.t, go: i.go }))]));
     return { steps, pct: all.length ? Math.round((done / all.length) * 100) : 0, next, rec };
   }
+  // ---- the course of a level, week by week (like a course platform): one order through the same lessons as the skill
+  // sections. Week w holds the homework of week w (tools/hw_plan.py: reading, listening, writing and speaking item w of the
+  // level, so the course and the homework always agree); the level's grammar topics and videos are spread evenly over the
+  // weeks, the other texts are «extra» practice, a periodic test closes each third, the mock and level exam the last week.
+  // Done = the same progress store (P) as everywhere, nothing new is saved. Shown to students whose plan opens the level.
+  const CWEEKS = { A1: 8, A2: 12, B1: 12, B2: 12 };
+  const CX = {
+    ar: { h: (lv, n) => `كورس ${lv} · ${n} أسابيع`, ov: "عن الكورس", obj: "في آخر الكورس هتقدر", gram: "القواعد اللي هتتعلمها", pre: "المطلوب قبل ما تبدأ", pre0: "مفيش – الكورس بيبدأ من الصفر.", preN: (p) => `مستوى ${p} أو نتيجة اختبار تحديد المستوى.`, dur: "المدة", durX: (n) => `${n} أسابيع – مقترح: حوالي ساعة في اليوم، 5 أيام في الأسبوع.`, how: "إزاي تخلّص الكورس",
+      howX: ["خلّص دروس كل أسبوع بالترتيب. التقدّم بيتحسب من الدروس الأساسية، والدروس «الإضافية» للي عايز يتمرّن أكتر.", "سلّم واجبات الكتابة والكلام كل أسبوع: الترينر بيصححها، ولازم تكون كلها متسلّمة قبل امتحان المستوى.", "الاختبارات الدورية والامتحان التجريبي بيوروك مستواك قبل الامتحان الحقيقي.", "امتحان المستوى: بتنجح لو متوسطك 60% أو أكتر ومفيش جزء أقل من 40%، وبعدها بتاخد شهادة ليها رقم تحقق."],
+      pro: "تقدّمك في الكورس", wkOf: (w, n) => `الأسبوع ${w} من ${n}`, wk: (w) => `الأسبوع ${w}`, cont: "كمّل من هنا", start: "ابدأ الكورس", les: (d, t) => `${d} من ${t} دروس`, opt: "إضافي", hw: "واجب", hwW: (d, t) => `الواجبات المطلوبة: ${d} من ${t} اتسلّموا`, ext: (n) => `تمارين إضافية (${n})`, hwGo: "واجبات الأسبوع",
+      k: { gram: "قواعد", voc: "مفردات", read: "قراءة", hear: "استماع", fun: "فيديو", dict: "إملاء", speak: "كلام", write: "كتابة", test: "اختبار دوري", mock: "امتحان تجريبي", exam: "امتحان المستوى" }, mock: "الامتحان التجريبي الكامل", exam: "امتحان المستوى والشهادة",
+      allDone: "خلّصت كل الدروس الأساسية ✓ اعمل الامتحان التجريبي وبعدين امتحان المستوى.", lib: "كل المواد حسب المهارة", libX: "نفس الدروس متقسمة بالمهارة، لو عايز تتمرّن أكتر على حاجة معينة.", pos: (w, i, t) => `الأسبوع ${w} · الدرس ${i} من ${t}`, prev: "السابق", next: "التالي", outline: "محتوى الكورس", of: (lv) => `كورس ${lv}`,
+      objL: { A1: ["تعرّف بنفسك وتسأل وتردّ على أسئلة بسيطة عن الاسم والسكن والشغل والعيلة.", "تفهم جمل الحياة اليومية: التسوق، المواعيد، الأرقام، الأسعار والاتجاهات.", "تكتب رسالة قصيرة أو تملا استمارة ببياناتك.", "تتكلم في مواقف بسيطة لو اللي قدامك بيتكلم ببطء ووضوح."],
+        A2: ["تحكي عن يومك وشغلك وحاجات حصلت في الماضي.", "تتعامل في مواقف يومية: الدكتور، المواصلات، السكن، المحلات والمكاتب.", "تفهم النصوص القصيرة والإعلانات والرسايل البسيطة.", "تكتب إيميل بسيط تطلب فيه حاجة أو تعتذر أو تشرح موقف."],
+        B1: ["تتعامل مع أغلب مواقف السفر والشغل والحياة في ألمانيا.", "تحكي عن تجارب وخطط وتشرح رأيك وأسبابك.", "تفهم الأفكار الرئيسية في كلام واضح عن الشغل والدراسة والأخبار.", "تكتب نص مترابط: إيميل رسمي، رأي، أو وصف تجربة."],
+        B2: ["تفهم نصوص ومناقشات معقّدة عن الشغل والدراسة والأخبار.", "تتكلم بطلاقة وتلقائية مع متحدثين ألمان.", "تدافع عن رأي، تقارن بين حلول، وتشرح المزايا والعيوب.", "تكتب نصوص واضحة ومفصّلة ورسائل رسمية بأسلوب مناسب."] } },
+    en: { h: (lv, n) => `${lv} course · ${n} weeks`, ov: "About this course", obj: "By the end you can", gram: "Grammar you will learn", pre: "Before you start", pre0: "Nothing – the course starts from zero.", preN: (p) => `Level ${p} or a placement test result.`, dur: "Duration", durX: (n) => `${n} weeks – suggested: about one hour a day, 5 days a week.`, how: "How to complete the course",
+      howX: ["Finish each week's lessons in order. Progress counts the core lessons; «extra» lessons are for more practice.", "Hand in the writing and speaking homework every week: your trainer marks it, and all of it must be handed in before the level exam.", "The periodic tests and the mock exam show your level before the real exam.", "Level exam: you pass with an average of 60% or more and no part below 40%, and you get a certificate with a verification number."],
+      pro: "Your course progress", wkOf: (w, n) => `Week ${w} of ${n}`, wk: (w) => `Week ${w}`, cont: "Continue here", start: "Start the course", les: (d, t) => `${d} of ${t} lessons`, opt: "Extra", hw: "Homework", hwW: (d, t) => `Required homework: ${d} of ${t} handed in`, ext: (n) => `Extra practice (${n})`, hwGo: "This week's homework",
+      k: { gram: "Grammar", voc: "Vocabulary", read: "Reading", hear: "Listening", fun: "Video", dict: "Dictation", speak: "Speaking", write: "Writing", test: "Periodic test", mock: "Mock exam", exam: "Level exam" }, mock: "The full mock exam", exam: "Level exam and certificate",
+      allDone: "All core lessons done ✓ Take the mock exam, then the level exam.", lib: "All materials by skill", libX: "The same lessons sorted by skill, for extra practice on one thing.", pos: (w, i, t) => `Week ${w} · Lesson ${i} of ${t}`, prev: "Previous", next: "Next", outline: "Course outline", of: (lv) => `${lv} course`,
+      objL: { A1: ["Introduce yourself and ask and answer simple questions about name, home, work and family.", "Understand everyday phrases: shopping, appointments, numbers, prices and directions.", "Write a short message or fill in a form with your details.", "Talk in simple situations when the other person speaks slowly and clearly."],
+        A2: ["Talk about your day, your work and things that happened in the past.", "Manage everyday situations: doctor, transport, housing, shops and offices.", "Understand short texts, notices and simple messages.", "Write a simple email to ask for something, apologise or explain a situation."],
+        B1: ["Manage most situations of travel, work and life in Germany.", "Describe experiences and plans and give your opinion with reasons.", "Understand the main points of clear speech about work, study and the news.", "Write connected text: a formal email, an opinion or an account of an experience."],
+        B2: ["Understand complex texts and discussions about work, study and the news.", "Speak fluently and spontaneously with German speakers.", "Argue a point of view, compare solutions and explain pros and cons.", "Write clear, detailed texts and formal letters in a suitable style."] } },
+    de: { h: (lv, n) => `Kurs ${lv} · ${n} Wochen`, ov: "Über den Kurs", obj: "Am Ende kannst du", gram: "Grammatik in diesem Kurs", pre: "Voraussetzungen", pre0: "Keine – der Kurs beginnt bei null.", preN: (p) => `Niveau ${p} oder ein Ergebnis im Einstufungstest.`, dur: "Dauer", durX: (n) => `${n} Wochen – Vorschlag: etwa eine Stunde am Tag, 5 Tage pro Woche.`, how: "So schließt du den Kurs ab",
+      howX: ["Arbeite die Lektionen jeder Woche der Reihe nach durch. Der Fortschritt zählt die Kernlektionen; «Extra»-Lektionen sind zusätzliche Übung.", "Gib jede Woche die Schreib- und Sprechaufgaben ab: dein Trainer korrigiert sie, und alle müssen vor der Niveauprüfung abgegeben sein.", "Die Zwischentests und die Probeprüfung zeigen dein Niveau vor der echten Prüfung.", "Niveauprüfung: bestanden mit durchschnittlich mindestens 60 % und keinem Teil unter 40 %; danach bekommst du ein Zertifikat mit Prüfnummer."],
+      pro: "Dein Kursfortschritt", wkOf: (w, n) => `Woche ${w} von ${n}`, wk: (w) => `Woche ${w}`, cont: "Hier weitermachen", start: "Kurs beginnen", les: (d, t) => `${d} von ${t} Lektionen`, opt: "Extra", hw: "Hausaufgabe", hwW: (d, t) => `Pflichtaufgaben: ${d} von ${t} abgegeben`, ext: (n) => `Zusätzliche Übungen (${n})`, hwGo: "Hausaufgaben der Woche",
+      k: { gram: "Grammatik", voc: "Wortschatz", read: "Lesen", hear: "Hören", fun: "Video", dict: "Diktat", speak: "Sprechen", write: "Schreiben", test: "Zwischentest", mock: "Probeprüfung", exam: "Niveauprüfung" }, mock: "Die komplette Probeprüfung", exam: "Niveauprüfung und Zertifikat",
+      allDone: "Alle Kernlektionen erledigt ✓ Mach die Probeprüfung, dann die Niveauprüfung.", lib: "Alle Materialien nach Fertigkeit", libX: "Dieselben Lektionen nach Fertigkeit sortiert – für mehr Übung in einem Bereich.", pos: (w, i, t) => `Woche ${w} · Lektion ${i} von ${t}`, prev: "Zurück", next: "Weiter", outline: "Kursübersicht", of: (lv) => `Kurs ${lv}`,
+      objL: { A1: ["Dich vorstellen und einfache Fragen zu Name, Wohnort, Arbeit und Familie stellen und beantworten.", "Alltagssätze verstehen: Einkaufen, Termine, Zahlen, Preise und Wege.", "Eine kurze Nachricht schreiben oder ein Formular mit deinen Daten ausfüllen.", "In einfachen Situationen sprechen, wenn dein Gegenüber langsam und deutlich spricht."],
+        A2: ["Über deinen Tag, deine Arbeit und Vergangenes erzählen.", "Alltagssituationen bewältigen: Arzt, Verkehr, Wohnen, Geschäfte und Ämter.", "Kurze Texte, Aushänge und einfache Nachrichten verstehen.", "Eine einfache E-Mail schreiben, um etwas zu bitten, dich zu entschuldigen oder etwas zu erklären."],
+        B1: ["Die meisten Situationen auf Reisen, bei der Arbeit und im Leben in Deutschland bewältigen.", "Erfahrungen und Pläne beschreiben und deine Meinung begründen.", "Die Hauptpunkte klarer Sprache über Arbeit, Studium und Nachrichten verstehen.", "Zusammenhängende Texte schreiben: eine formelle E-Mail, eine Meinung oder einen Erfahrungsbericht."],
+        B2: ["Komplexe Texte und Diskussionen über Arbeit, Studium und Nachrichten verstehen.", "Fließend und spontan mit Deutschsprachigen sprechen.", "Einen Standpunkt vertreten, Lösungen vergleichen sowie Vor- und Nachteile erklären.", "Klare, detaillierte Texte und formelle Briefe in passendem Stil schreiben."] } },
+  }[lang] || {};
+  const canCourse = (lv) => !!CWEEKS[lv] && isOpen(lv);
+  const CK = { gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 };
+  async function course(lv) {
+    await ready;
+    const [R, W, F, E, H, SP, GR] = await Promise.all([data("reading"), data("writing"), data("fun"), data("exams"), data("listening"), data("speaking").catch(() => ({ units: [] })), data("grammar").catch(() => ({ topics: [] }))]);
+    const n = CWEEKS[lv], M = Array.from({ length: n }, (_, i) => ({ w: i + 1, items: [] }));
+    // homework-aligned lists: item j < n is week j+1 (as in hw_plan.py), the rest spread over the weeks as extra practice
+    const wkOf = (j, m, hw) => hw ? (j < n ? j : Math.min(n - 1, Math.floor(((j - n) * n) / Math.max(1, m - n)))) : Math.min(n - 1, Math.floor((j * n) / Math.max(1, m)));
+    const add = (w, k, id, t, go, o = {}) => M[w].items.push({ k, id, t, go, done: got(k, id), r: CK[k] + (o.opt ? 8 : 0), ...o });
+    const rd = R.texts.filter((t) => t.lv === lv), hr = H.items.filter((t) => t.lv === lv), wr = W.tasks.filter((t) => t.lv === lv), sp = SP.units.filter((u) => u.lv === lv && u.t);
+    const gr = GR.topics.filter((g) => g.lv === lv), fn = F.items.filter((t) => t.lv === lv), ts = E.tests[lv] || [];
+    gr.forEach((g, j) => add(wkOf(j, gr.length), "gram", g.id, g.de, ["gram", lv, g.id]));
+    rd.forEach((t, j) => { const w = wkOf(j, rd.length, 1), opt = j >= n;
+      if (!opt && (t.voc || []).length) add(w, "voc", t.id, t.title, ["words", lv, "t:" + t.id]);
+      add(w, "read", t.id, t.title, ["read", lv, t.id], { opt, hw: !opt });
+      add(w, "dict", t.id, t.title, ["dict", lv, t.id], { opt: true }); });
+    hr.forEach((t, j) => add(wkOf(j, hr.length, 1), "hear", t.id, t.t, ["hear", lv, t.id], { opt: j >= n, hw: j < n }));
+    fn.forEach((t, j) => add(wkOf(j, fn.length), "fun", t.id, t.t, ["fun", lv, t.id]));
+    sp.forEach((u, j) => add(wkOf(j, sp.length, 1), "speak", u.id, u.title, ["speak", lv, u.id], { opt: j >= n, hw: j < n }));
+    wr.forEach((t, j) => add(wkOf(j, wr.length, 1), "write", t.id, (String(t.t).match(/^.*?[.!?](?=\s|$)/) || [t.exam])[0], ["write", lv, t.id], { opt: j >= n, hw: j < n }));
+    ts.forEach((t, j) => add(Math.max(0, Math.round(((j + 1) * n) / ts.length) - 1), "test", t.id, t.t, ["prep", lv, t.id]));
+    add(n - 1, "mock", lv, CX.mock, ["prep", lv, "mock"]);
+    M[n - 1].items.push({ k: "exam", id: lv, t: CX.exam, go: ["exam"], done: false, r: CK.exam });
+    M.forEach((m) => { m.items.sort((a, b) => a.r - b.r); m.core = m.items.filter((i) => !i.opt && i.k !== "exam"); m.nd = m.core.filter((i) => i.done).length; });
+    const core = M.flatMap((m) => m.core.map((i) => ({ ...i, w: m.w }))), done = core.filter((i) => i.done).length;
+    const next = core.find((i) => !i.done) || null, cur = next ? next.w : n;
+    return { lv, n, M, pct: core.length ? Math.round((done / core.length) * 100) : 0, next, cur, gram: gr, seq: M.flatMap((m) => m.items.filter((i) => i.go[0] !== "exam").map((i) => ({ ...i, w: m.w }))), core };
+  }
+  // the course block on the learning path: overview (folded once started), progress with «continue», the weeks as modules
+  const courseHtml = (c, hwr) => {
+    const lv = c.lv, ic = { gram: "language", voc: "cards", read: "notebook", hear: "headset", fun: "movie", dict: "volume", speak: "microphone", write: "notebook", test: "target", mock: "shield-check", exam: "certificate" };
+    const prevLv = LV[LV.indexOf(lv) - 1], hwBy = {};
+    for (const a of (hwr && hwr.items) || []) { const w = a.week || 0; if (!w || !a.required) continue; const o = (hwBy[w] = hwBy[w] || { d: 0, t: 0 }); o.t++; if (["submitted", "reviewed", "done"].includes(a.status)) o.d++; }
+    const row = (i) => `<li><button type="button" class="crow${i.done ? " ok" : ""}" data-lgo='${esc(JSON.stringify(i.go))}'><span class="ci" aria-hidden="true">${i.done ? "✓" : icon(ic[i.k] || "check")}</span><span class="cb"><small>${esc(CX.k[i.k] || i.k)}${i.hw ? ` · <b class="chw">${CX.hw}</b>` : ""}${i.opt ? ` · <span class="copt">${CX.opt}</span>` : ""}</small><span class="ct de">${esc(i.t)}</span></span>${i.done ? `<span class="sr-only">✓</span>` : ""}</button></li>`;
+    const ov = `<details class="card cov"${c.pct === 0 ? " open" : ""}><summary><b>${icon("school")} ${CX.ov}</b></summary><div class="covb">
+      <div><h4>${CX.obj}</h4><ul>${(CX.objL[lv] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div><h4>${CX.gram}</h4><p class="de" style="line-height:1.9">${c.gram.map((g) => `<span class="pill">${esc(g.de)}</span>`).join(" ")}</p>
+      <h4>${CX.pre}</h4><p class="mt0">${prevLv ? CX.preN(prevLv) : CX.pre0}</p><h4>${CX.dur}</h4><p class="mt0">${CX.durX(c.n)}</p></div>
+      <div style="grid-column:1/-1"><h4>${CX.how}</h4><ol>${CX.howX.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div></div></details>`;
+    const pro = `<div class="card cpro" id="cPro"><div class="cph"><b>${CX.pro}: ${c.pct}%</b><small class="muted">${CX.wkOf(c.cur, c.n)}</small></div>${bar(c.pct)}
+      ${c.next ? `<p style="margin:12px 0 8px"><small class="muted">${esc(CX.wk(c.next.w))} · ${esc(CX.k[c.next.k] || "")}</small><br><b class="de">${esc(c.next.t)}</b></p>${goBtn(c.next.go, (c.pct ? CX.cont : CX.start) + " →")}` : `<p style="margin:12px 0 8px">${CX.allDone}</p><button type="button" class="btn gold sm" data-go="exam">${CX.exam} →</button>`}</div>`;
+    const mods = c.M.map((m) => { const h = hwBy[m.w], all = m.core.length && m.nd === m.core.length, cur = m.w === c.cur;
+      const sub = [...new Set(m.items.filter((i) => ["gram", "read"].includes(i.k) && !i.opt).map((i) => i.t))].slice(0, 3).join(" · ");
+      return `<details class="card cw${all ? " ok" : ""}${cur ? " cur" : ""}" id="cw${m.w}"${cur ? " open" : ""}><summary><span class="n">${all ? "✓" : m.w}</span><span class="b"><b>${CX.wk(m.w)}</b><small class="de">${esc(sub)}</small><span class="cm">${bar(m.core.length ? Math.round((m.nd / m.core.length) * 100) : 0)}<small>${CX.les(m.nd, m.core.length)}${h ? ` · ${CX.hwW(h.d, h.t)}` : ""}</small></span></span></summary>
+        <ol class="cl">${m.items.filter((i) => !i.opt).map(row).join("")}</ol>${m.items.some((i) => i.opt) ? `<details class="cx"><summary>${CX.ext(m.items.filter((i) => i.opt).length)}</summary><ol class="cl">${m.items.filter((i) => i.opt).map(row).join("")}</ol></details>` : ""}${h ? `<p style="margin:10px 0 0"><button type="button" class="btn soft sm" data-go="hw">${icon("checklist")} ${CX.hwGo}</button></p>` : ""}</details>`; }).join("");
+    return `<section class="course" aria-label="${esc(CX.h(lv, c.n))}"><h2 class="mt0" style="margin-bottom:10px">${esc(CX.h(lv, c.n))}</h2>${ov}${pro}${mods}</section>`;
+  };
+  const courseCss = () => { if (document.getElementById("courseCss")) return; const s = document.createElement("style"); s.id = "courseCss"; s.textContent = `
+    .course{margin-bottom:22px}.cov>summary,.cw>summary{cursor:pointer;list-style:none}.cov>summary::-webkit-details-marker,.cw>summary::-webkit-details-marker{display:none}
+    .covb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px;margin-top:10px}.covb h4{margin:12px 0 6px;font-size:15px}.covb ul,.covb ol{margin:0;padding-inline-start:20px;line-height:1.8}
+    .cpro{margin:12px 0;border:2px solid var(--gold)}.cph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+    .cw{margin-bottom:10px;padding:14px 16px}.cw>summary{display:flex;gap:12px;align-items:flex-start}.cw>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted,#6B7385);transition:transform .2s}.cw[open]>summary::after{transform:rotate(180deg)}
+    .cw .n{flex:none;width:34px;height:34px;border-radius:50%;background:#EEF1F7;display:grid;place-items:center;font-weight:800}.cw.cur .n{background:var(--gold);color:#111}.cw.ok .n{background:#E3F4EA;color:#1F7A4D}
+    .cw .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cw .b small{color:var(--muted,#6B7385);overflow-wrap:anywhere}.cw .cm{display:block;margin-top:6px;max-width:420px}.cw .cm small{display:block;margin-top:4px}
+    .cl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.crow{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:start;background:#F7F8FB;border:1px solid var(--line,#E4E7EE);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit;color:inherit}
+    .crow:hover{border-color:var(--navy2,#1E2A44)}.crow:focus-visible{outline:3px solid var(--gold,#F5B800);outline-offset:2px}.crow.ok{background:#F1FAF4}.crow .ci{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line,#E4E7EE)}.crow.ok .ci{background:#E3F4EA;color:#1F7A4D;font-weight:800;border-color:#BFE3CD}
+    .crow .cb{flex:1;min-width:0;display:flex;flex-direction:column}.crow .cb small{color:var(--muted,#6B7385);font-size:13px}.crow .ct{font-weight:600;overflow-wrap:anywhere;direction:ltr;text-align:${lang === "ar" ? "right" : "left"}}.cw .b small.de,.cpro b.de{direction:ltr;text-align:${lang === "ar" ? "right" : "left"};display:block}.cx{margin-top:10px}.cx>summary{cursor:pointer;color:var(--muted,#6B7385);font-weight:600;min-height:32px;display:flex;align-items:center}.chw{color:#B45309}.copt{color:#6B7385}
+    .cnav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line,#E4E7EE);border-radius:12px;background:#fff}.cnav .cpos{flex:1 1 180px;min-width:0;font-size:14px;color:var(--muted,#6B7385)}.cnav .cpos b{color:var(--ink,#0B1222)}
+    .lpH{margin:26px 0 4px}`; document.head.appendChild(s); };
+  // on a lesson of the course: where am I (week, lesson i of n), previous / next lesson and the way back to the outline
+  const courseNav = async (v, lv, id) => {
+    if (id == null || !canCourse(lv)) return; const g = v === "words" ? "voc" : v === "prep" ? (id === "mock" ? "mock" : "test") : v;
+    const c = await course(lv).catch(() => null); if (!c) return; const key = g === "mock" ? lv : String(id).replace(/^t:/, "");
+    const i = c.seq.findIndex((x) => x.k === g && String(x.id) === key); if (i < 0 || document.getElementById("cNav")) return;
+    // previous / next walk through the core lessons; an extra exercise leads back to the course (the next open lesson)
+    const it = c.seq[i], ci = c.core.findIndex((x) => x.k === it.k && String(x.id) === String(it.id)), wk = c.core.filter((x) => x.w === it.w);
+    const pv = ci > 0 ? c.core[ci - 1] : null, nx = ci >= 0 ? c.core[ci + 1] : c.next;
+    courseCss(); V.insertAdjacentHTML("afterbegin", `<nav class="cnav" id="cNav" aria-label="${esc(CX.of(lv))}"><span class="cpos"><b>${esc(CX.of(lv))}</b> · ${esc(ci >= 0 ? CX.pos(it.w, wk.findIndex((x) => x.k === it.k && String(x.id) === String(it.id)) + 1, wk.length) : CX.wk(it.w) + " · " + CX.opt)}</span>${pv ? goBtn(pv.go, `${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${CX.prev}`, "soft") : ""}${nx ? goBtn(nx.go, `${CX.next} ${icon(lang === "ar" ? "arrow-left" : "arrow-right")}`, "navy") : ""}<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["learn", lv]))}'>${icon("menu-2")} ${CX.outline}</button></nav>`);
+  };
   // ---- one step after the other (like a course platform): inside every part of a level the next lesson opens when the
   // one before it is done. Done lessons stay open for repetition. Series playlists, revision and the exam training stay free.
   const SEQ = {};
@@ -406,8 +510,11 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const views = {
     async learn(lv) {
       css(); lv = myLv(lv); const p = await plan(lv);
+      // a level of the student's plan opens as a course (weeks → lessons); the skill sections follow as the library
+      const c = canCourse(lv) ? await course(lv).catch(() => null) : null, hwr = c ? await api("/api/me/assignments").catch(() => null) : null; if (c) courseCss();
       V.innerHTML = top(L.learn + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.learnX}</p>` + lvBar(lv, "learn") + daily() +
-        `<div class="card" id="lpP" style="margin-bottom:14px"><b>${L.progress}: ${p.pct}%</b>${bar(p.pct)}${p.next ? `<p style="margin:12px 0 6px"><b>${icon("rocket")} ${L.todayX}:</b> ${esc(p.next.st)} – <span class="de">${esc(p.next.t)}</span></p>${goBtn(p.next.go, L.go + " →")}` : ""}</div>` +
+        (c ? courseHtml(c, hwr) + `<h2 class="lpH">${CX.lib}</h2><p class="muted mt0">${CX.libX}</p>` : "") +
+        `<div class="card" id="lpP" style="margin-bottom:14px"><b>${L.progress}: ${p.pct}%</b>${bar(p.pct)}${p.next && !c ? `<p style="margin:12px 0 6px"><b>${icon("rocket")} ${L.todayX}:</b> ${esc(p.next.st)} – <span class="de">${esc(p.next.t)}</span></p>${goBtn(p.next.go, L.go + " →")}` : ""}</div>` +
           (p.rec.length ? `<div class="card" style="margin-bottom:14px;border-inline-start:4px solid var(--gold)"><b>${icon("sparkles")} ${L.recT}</b>${p.rec.map((r) => `<p style="margin:10px 0 4px">${esc(r.t)}</p>${goBtn(r.it.go, esc(r.it.t) + " →", "soft")}`).join("")}</div>` : "") +
       p.steps.map((s, i) => { const d = s.items.length && s.items.every((x) => x.done), cur = !d && s.items.some((x) => !x.done) && p.next && p.next.k === s.k;
           const nd = s.items.filter((x) => x.done).length;
@@ -863,7 +970,14 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   async function todayCard(lv) {
     if (ENT.trial && !ENT.paid && !ENT.all && (await tasterDone().catch(() => false))) return tasterCard();
     lv = myLv(lv); const p = await plan(lv);
+    // a course level: today's step is the next lesson of the course (week, kind, title) and the course progress
+    const c = canCourse(lv) ? await course(lv).catch(() => null) : null;
+    if (c) { p.pct = c.pct; p.next = c.next ? { st: CX.wk(c.next.w) + " · " + (CX.k[c.next.k] || ""), t: c.next.t, go: c.next.go } : null; }
     return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${streak() === 1 ? L.streak1 : L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
+  }
+  // every lesson of a course level shows where it sits in the course, with previous / next (courseNav above)
+  for (const v of ["gram", "words", "read", "hear", "dict", "fun", "speak", "write", "prep"]) {
+    const f = views[v]; if (!f) continue; views[v] = async function (lv, id) { const r = await f.apply(this, arguments); await courseNav(v, myLv(lv), id).catch(() => {}); return r; };
   }
   // list pages of the trial: the locked rest of A1 below the open items
   for (const [v, k] of [["read", "read"], ["hear", "hear"], ["write", "write"], ["speak", "speak"], ["gram", "gram"], ["fun", "fun"], ["dict", "dict"], ["prep", "test"]]) {
