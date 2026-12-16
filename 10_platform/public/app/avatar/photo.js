@@ -111,6 +111,7 @@ window.DDPhotoAvatar = (() => {
       listen: (on) => { listening = !!on; },
       talk: (on) => { talking = !!on; if (on) listening = false; },   // a live voice (opts.level) starts or stops
       stop: () => { run = false; talking = false; if (window.DSpeak) DSpeak.stop(); },
+      hush: () => { talking = false; if (window.DSpeak) DSpeak.stop(); },   // the student interrupts: stops this line, the picture stays alive
     };
   };
 })();

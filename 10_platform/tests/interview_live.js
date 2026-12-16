@@ -11,6 +11,8 @@
 //     follow-ups up to the limit, the student who struggles is not given the hard question and hears slower questions,
 //     the button still ends a turn, the report takes the words from the feedback transcript
 //  C. the rules on their own (follow-up kinds, «no follow-up» questions, the limit)
+//  D. interrupting the interviewer (a real recording playing): it stops at once, a cut question starts the answer right
+//     away; the phase chip (interviewer speaking / your turn) and the waveform of the student's voice
 const { chromium, devices } = require('playwright'); const { appReady, openTab } = require('./_nav');
 const { execSync } = require('child_process'); const fs = require('fs'), __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..'), FX = __P.join(__dirname, 'fixtures', 'iv');
@@ -39,7 +41,10 @@ const MIC = (withSR) => {
   window.__play = async (b64, text) => { const bin = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)), buf = await ac.decodeAudioData(bin.buffer); const s = ac.createBufferSource(); s.buffer = buf; s.connect(dest); s.start();
     (window.__srs || []).forEach((r) => r._hear(text, buf.duration * 1000)); return buf.duration; };
   // the interviewer's recorded lines take seconds each: the test keeps who said what and at which speed, and ends at once
-  const w = setInterval(() => { if (window.DSpeak) { clearInterval(w); DSpeak.speak = (lines, r, o = {}) => { window.__said.push([lines[0][1], r]); setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5);
+  const w = setInterval(() => { if (window.DSpeak) { clearInterval(w); DSpeak.speak = (lines, r, o = {}) => { window.__said.push([lines[0][1], r]);
+    // D: a line that keeps playing a real recording until the student interrupts it (DSpeak.stop pauses DSpeak.el)
+    if (window.__long) { const a = DSpeak.el; a.onended = null; a.loop = true; a.src = '/voice/f00318dec.mp3'; a.play().catch(() => {}); return; }
+    setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5);
   if (!withSR) { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined; return; }
   // TEST STAND-IN for the browser's speech recognition (headless Chromium has no working one). While a clip plays it
   // reports the clip's known text word by word as «interim», then the whole sentence as «final», like Chrome does.
@@ -115,8 +120,8 @@ async function student(p, script, log) {
     await c0.close();
 
     // ---------------------------------------------------------------- A. visa interview with live words
-    const open = async (withSR, track, dev) => {
-      const c = await b.newContext({ ...devices[dev || 'Pixel 7'] }); await c.addCookies(cookies(P.c));
+    const open = async (withSR, track, dev, long) => {
+      const c = await b.newContext({ ...devices[dev || 'Pixel 7'] }); await c.addCookies(cookies(P.c)); if (long) await c.addInitScript(() => { window.__long = true; });
       await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
       await c.addInitScript(MIC, withSR);
       const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); 
@@ -127,7 +132,7 @@ async function student(p, script, log) {
       const lw = await p.$('#ivLW'); ok(`${dev || 'Pixel 7'}: «show my words» offered only where the browser has speech recognition, off by default, says where the voice goes`, withSR ? !!lw && !(await lw.isChecked()) && /Google/.test(await p.$eval('#ivLW', (x) => x.closest('label').textContent)) : !lw);
       if (withSR) await p.check('#ivLW');
       await p.check('#ivDress'); await p.click('#ivCam'); await p.waitForSelector('#ivPrev video');
-      await p.click('#ivGo'); await p.waitForSelector('#ivHear');
+      await p.click('#ivGo'); if (long) return { c, p, errs }; await p.waitForSelector('#ivHear');
       const room = await p.evaluate(() => { const r = document.getElementById('ivRoom').getBoundingClientRect(), h = document.getElementById('ivHear').getBoundingClientRect(), vw = visualViewport.width; return { w: Math.round(r.width), vw: Math.round(vw), btns: [...document.querySelectorAll('#ivRoom button')].every((b) => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= vw + 1; }), hear: h.bottom <= innerHeight }; });
       ok(`${dev || 'Pixel 7'}: the room fills the screen, every button inside it`, room.w === room.vw && room.btns && room.hear, JSON.stringify(room));
       await p.click('#ivHear');
@@ -187,6 +192,35 @@ async function student(p, script, log) {
     ok('B: report fits the phone, no script errors', repB.sx && B1.errs.length === 0, B1.errs.slice(0, 2).join(' | '));
     await shot(pB, 'report_weak_full', { fullPage: true });
     await B1.c.close();
+
+    // ---------------------------------------------------------------- D. interrupting the interviewer, phases, waveform
+    {
+      const D1 = await open(false, 'visum', 'Pixel 7', true), pD = D1.p;
+      // the opening line keeps playing (a real recording on loop) until the student interrupts it
+      await pD.waitForFunction(() => window.DSpeak && !DSpeak.el.paused && DSpeak.el.currentTime > 0.2 && document.getElementById('ivSkip'), null, { timeout: 20000 });
+      const ph0 = await pD.evaluate(() => ({ ph: document.getElementById('ivRoom').dataset.ph, chip: document.getElementById('ivPh').textContent, btn: document.getElementById('ivSkip').getAttribute('aria-label') }));
+      ok('D: while the interviewer speaks: phase chip «Interviewer speaking», interrupt button with a label', ph0.ph === 'iv' && /Interviewer speaking/.test(ph0.chip) && !!ph0.btn, JSON.stringify(ph0));
+      const cut = (sel) => pD.evaluate((sel) => { const t = performance.now(); document.getElementById('ivSkip').click(); return { paused: DSpeak.el.paused, ms: +(performance.now() - t).toFixed(1) }; });
+      const c0 = await cut();
+      ok('D: interrupting the greeting stops the recording at once (same task, under 50 ms)', c0.paused && c0.ms < 50, JSON.stringify(c0));
+      await pD.waitForSelector('#ivHear', { timeout: 3000 }); ok('D: after the interrupted greeting the room goes on (the «I can hear you» button)', true);
+      await pD.click('#ivHear');
+      await pD.waitForFunction(() => !DSpeak.el.paused && DSpeak.el.currentTime > 0.2 && document.getElementById('ivSkip') && document.getElementById('ivRoom').dataset.ph === 'iv', null, { timeout: 20000 });
+      const c1 = await cut(); const tq = Date.now();
+      await pD.waitForSelector('#ivDone', { timeout: 3000 }); const wait = Date.now() - tq;
+      const ph1 = await pD.evaluate(() => ({ ph: document.getElementById('ivRoom').dataset.ph, chip: document.getElementById('ivPh').textContent, skip: !!document.getElementById('ivSkip'), paused: DSpeak.el.paused }));
+      ok('D: interrupting a question: audio stopped, the answer starts right away (no 0.7 s pause), phase «Your turn»', c1.paused && ph1.paused && wait < 600 && ph1.ph === 'you' && /Your turn/.test(ph1.chip) && !ph1.skip, JSON.stringify({ c1, wait, ph1 }));
+      // the student speaks: the waveform shows the voice (bars drawn on the canvas)
+      await pD.evaluate(([b, t]) => window.__play(b, t), [CLIP.vi1, ANS.vi1]); await pD.waitForTimeout(900);
+      const wv = await pD.evaluate(() => { const c = document.getElementById('ivWave'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+        return { shown: !document.getElementById('ivMt').hidden, px: n, all: c.width * c.height }; });
+      ok('D: the waveform is visible and drawn while the student speaks', wv.shown && wv.px > wv.all * 0.04, JSON.stringify(wv));
+      await shot(pD, 'barge_turn');
+      pD.on('dialog', (d) => d.accept()); await pD.click('#ivEnd'); await pD.waitForFunction(() => !document.getElementById('ivRoom'), null, { timeout: 10000 });
+      ok('D: interview ended: no audio left playing, camera and microphone off', await pD.evaluate(() => DSpeak.el.paused && window.__S.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
+      ok('D: no script errors', D1.errs.length === 0, D1.errs.slice(0, 2).join(' | '));
+      await D1.c.close();
+    }
   } finally { await call('/api/admin/settings', { plan_access: { sections: {} } }, A, 'PUT').catch(() => {}); sql("DELETE FROM settings WHERE key = 'plan_access'"); await b.close(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); try { sql("DELETE FROM settings WHERE key = 'plan_access'"); } catch {} process.exit(1); });
